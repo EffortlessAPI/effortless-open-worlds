@@ -3086,7 +3086,7 @@ effortless-towns:Things
 effortless-towns:TownTemplates
     owl:hasKey ( erb:key ) .
 
-[] a owl:AllDifferent ; owl:distinctMembers ( effortless-towns:bremen-musician-town effortless-towns:st-petersburg effortless-towns:plainville effortless-towns:ascii-town effortless-towns:emoji-town effortless-towns:transitive-town effortless-towns:administration effortless-towns:rosas-garage effortless-towns:brake-job effortless-towns:family-fair effortless-towns:valley-line effortless-towns:corner-kitchen effortless-towns:linden-family effortless-towns:town-hall ) .
+[] a owl:AllDifferent ; owl:distinctMembers ( effortless-towns:bremen-musician-town effortless-towns:st-petersburg effortless-towns:plainville effortless-towns:ascii-town effortless-towns:emoji-town effortless-towns:transitive-town effortless-towns:administration effortless-towns:rosas-garage effortless-towns:brake-job effortless-towns:family-fair effortless-towns:valley-line effortless-towns:corner-kitchen effortless-towns:linden-family effortless-towns:town-hall effortless-towns:valley-line-day-one effortless-towns:anns-brakes ) .
 
 effortless-towns:TownTexts
     owl:hasKey ( erb:key ) .
@@ -45157,7 +45157,7 @@ effortless-towns:bremen-musician-town a owl:NamedIndividual , effortless-towns:T
     effortless-towns:file "bremen-musician-town.town.json" ;
     effortless-towns:isDefault true ;
     effortless-towns:isRandom false ;
-    effortless-towns:sortOrder 1 ;
+    effortless-towns:sortOrder 10 ;
     effortless-towns:worldType "Town" .
 
 effortless-towns:st-petersburg a owl:NamedIndividual , effortless-towns:TownTemplates ;
@@ -45168,7 +45168,7 @@ effortless-towns:st-petersburg a owl:NamedIndividual , effortless-towns:TownTemp
     effortless-towns:file "st-petersburg.town.json" ;
     effortless-towns:isDefault false ;
     effortless-towns:isRandom false ;
-    effortless-towns:sortOrder 2 ;
+    effortless-towns:sortOrder 13 ;
     effortless-towns:worldType "Town" .
 
 effortless-towns:plainville a owl:NamedIndividual , effortless-towns:TownTemplates ;
@@ -45179,7 +45179,7 @@ effortless-towns:plainville a owl:NamedIndividual , effortless-towns:TownTemplat
     effortless-towns:file "plainville.town.json" ;
     effortless-towns:isDefault false ;
     effortless-towns:isRandom true ;
-    effortless-towns:sortOrder 3 ;
+    effortless-towns:sortOrder 14 ;
     effortless-towns:worldType "Town" .
 
 effortless-towns:ascii-town a owl:NamedIndividual , effortless-towns:TownTemplates ;
@@ -45190,7 +45190,7 @@ effortless-towns:ascii-town a owl:NamedIndividual , effortless-towns:TownTemplat
     effortless-towns:file "ascii-town.town.json" ;
     effortless-towns:isDefault false ;
     effortless-towns:isRandom false ;
-    effortless-towns:sortOrder 4 ;
+    effortless-towns:sortOrder 11 ;
     effortless-towns:worldType "Town" .
 
 effortless-towns:emoji-town a owl:NamedIndividual , effortless-towns:TownTemplates ;
@@ -45201,7 +45201,7 @@ effortless-towns:emoji-town a owl:NamedIndividual , effortless-towns:TownTemplat
     effortless-towns:file "emoji-town.town.json" ;
     effortless-towns:isDefault false ;
     effortless-towns:isRandom false ;
-    effortless-towns:sortOrder 5 ;
+    effortless-towns:sortOrder 12 ;
     effortless-towns:worldType "Town" .
 
 effortless-towns:transitive-town a owl:NamedIndividual , effortless-towns:TownTemplates ;
@@ -45212,7 +45212,7 @@ effortless-towns:transitive-town a owl:NamedIndividual , effortless-towns:TownTe
     effortless-towns:file "transitive-town.town.json" ;
     effortless-towns:isDefault false ;
     effortless-towns:isRandom false ;
-    effortless-towns:sortOrder 6 ;
+    effortless-towns:sortOrder 15 ;
     effortless-towns:worldType "Town" .
 
 effortless-towns:administration a owl:NamedIndividual , effortless-towns:TownTemplates ;
@@ -45223,7 +45223,7 @@ effortless-towns:administration a owl:NamedIndividual , effortless-towns:TownTem
     effortless-towns:file "administration.town.json" ;
     effortless-towns:isDefault false ;
     effortless-towns:isRandom false ;
-    effortless-towns:sortOrder 7 ;
+    effortless-towns:sortOrder 9 ;
     effortless-towns:worldType "Administration" .
 
 effortless-towns:rosas-garage a owl:NamedIndividual , effortless-towns:TownTemplates ;
@@ -45234,7 +45234,7 @@ effortless-towns:rosas-garage a owl:NamedIndividual , effortless-towns:TownTempl
     effortless-towns:file "rosas-garage.town.json" ;
     effortless-towns:isDefault false ;
     effortless-towns:isRandom false ;
-    effortless-towns:sortOrder 8 ;
+    effortless-towns:sortOrder 2 ;
     effortless-towns:worldType "Town" .
 
 effortless-towns:brake-job a owl:NamedIndividual , effortless-towns:TownTemplates ;
@@ -45245,7 +45245,7 @@ effortless-towns:brake-job a owl:NamedIndividual , effortless-towns:TownTemplate
     effortless-towns:file "brake-job.town.json" ;
     effortless-towns:isDefault false ;
     effortless-towns:isRandom false ;
-    effortless-towns:sortOrder 9 ;
+    effortless-towns:sortOrder 7 ;
     effortless-towns:worldType "Process" .
 
 effortless-towns:family-fair a owl:NamedIndividual , effortless-towns:TownTemplates ;
@@ -45256,7 +45256,7 @@ effortless-towns:family-fair a owl:NamedIndividual , effortless-towns:TownTempla
     effortless-towns:file "family-fair.town.json" ;
     effortless-towns:isDefault false ;
     effortless-towns:isRandom false ;
-    effortless-towns:sortOrder 10 ;
+    effortless-towns:sortOrder 1 ;
     effortless-towns:worldType "Town" .
 
 effortless-towns:valley-line a owl:NamedIndividual , effortless-towns:TownTemplates ;
@@ -45267,7 +45267,7 @@ effortless-towns:valley-line a owl:NamedIndividual , effortless-towns:TownTempla
     effortless-towns:file "valley-line.town.json" ;
     effortless-towns:isDefault false ;
     effortless-towns:isRandom false ;
-    effortless-towns:sortOrder 11 ;
+    effortless-towns:sortOrder 3 ;
     effortless-towns:worldType "Town" .
 
 effortless-towns:corner-kitchen a owl:NamedIndividual , effortless-towns:TownTemplates ;
@@ -45278,7 +45278,7 @@ effortless-towns:corner-kitchen a owl:NamedIndividual , effortless-towns:TownTem
     effortless-towns:file "corner-kitchen.town.json" ;
     effortless-towns:isDefault false ;
     effortless-towns:isRandom false ;
-    effortless-towns:sortOrder 12 ;
+    effortless-towns:sortOrder 5 ;
     effortless-towns:worldType "Town" .
 
 effortless-towns:linden-family a owl:NamedIndividual , effortless-towns:TownTemplates ;
@@ -45289,7 +45289,7 @@ effortless-towns:linden-family a owl:NamedIndividual , effortless-towns:TownTemp
     effortless-towns:file "linden-family.town.json" ;
     effortless-towns:isDefault false ;
     effortless-towns:isRandom false ;
-    effortless-towns:sortOrder 13 ;
+    effortless-towns:sortOrder 16 ;
     effortless-towns:worldType "Town" .
 
 effortless-towns:town-hall a owl:NamedIndividual , effortless-towns:TownTemplates ;
@@ -45300,7 +45300,29 @@ effortless-towns:town-hall a owl:NamedIndividual , effortless-towns:TownTemplate
     effortless-towns:file "town-hall.town.json" ;
     effortless-towns:isDefault false ;
     effortless-towns:isRandom false ;
-    effortless-towns:sortOrder 14 ;
+    effortless-towns:sortOrder 6 ;
+    effortless-towns:worldType "Town" .
+
+effortless-towns:valley-line-day-one a owl:NamedIndividual , effortless-towns:TownTemplates ;
+    erb:key "valley-line-day-one" ;
+    effortless-towns:townTemplateId "valley-line-day-one" ;
+    effortless-towns:label "The Valley Line, day one" ;
+    effortless-towns:description "The Valley Line on the morning it opens, still to be built: two stations, one stretch of track, a train due out at 9:40 by the valley's own clock, an old freight engine with no platform, and every rule switched off. Grow the railway one rule and one station at a time. Shown on the Railway, and on every other visualizer with what it cannot draw carried." ;
+    effortless-towns:file "valley-line-day-one.town.json" ;
+    effortless-towns:isDefault false ;
+    effortless-towns:isRandom false ;
+    effortless-towns:sortOrder 4 ;
+    effortless-towns:worldType "Town" .
+
+effortless-towns:anns-brakes a owl:NamedIndividual , effortless-towns:TownTemplates ;
+    erb:key "anns-brakes" ;
+    effortless-towns:townTemplateId "anns-brakes" ;
+    effortless-towns:label "Ann's Brakes" ;
+    effortless-towns:description "Rosa's Garage at a quarter to twelve: Ann was quoted fifteen minutes for her brakes and her car is still up on the lift, and the brake job is four steps on a board, the invoice last. How late the job is, who is fuming, a test drive ticked too early and a car ready to go are the world's own conclusions, on its own clock. Shown on the Garage and the Workflow, and on every other visualizer with what it cannot draw carried." ;
+    effortless-towns:file "anns-brakes.town.json" ;
+    effortless-towns:isDefault false ;
+    effortless-towns:isRandom false ;
+    effortless-towns:sortOrder 8 ;
     effortless-towns:worldType "Town" .
 
 # === Individuals: TownTexts ===
@@ -47308,7 +47330,7 @@ effortless-towns:workflow-title a owl:NamedIndividual , effortless-towns:TownTex
 effortless-towns:workflow-lede a owl:NamedIndividual , effortless-towns:TownTexts ;
     erb:key "workflow-lede" ;
     effortless-towns:townTextId "workflow-lede" ;
-    effortless-towns:text "The steps of the work, in the order one leads to the next, with the skills each needs. Tick a step when it is done." .
+    effortless-towns:text "The steps of the work, in the order one leads to the next, with the skills each needs. Tick a step when it is done. Draw from a step's dot to another step to say it leads there, or onto the board for a new step; click an arrow to take it away." .
 
 effortless-towns:workflow-progress a owl:NamedIndividual , effortless-towns:TownTexts ;
     erb:key "workflow-progress" ;
@@ -47430,6 +47452,56 @@ effortless-towns:workflow-open-card a owl:NamedIndividual , effortless-towns:Tow
     effortless-towns:townTextId "workflow-open-card" ;
     effortless-towns:text "Open the card of {step}" .
 
+effortless-towns:workflow-handle a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "workflow-handle" ;
+    effortless-towns:townTextId "workflow-handle" ;
+    effortless-towns:text "Drag from here to another step to say that {step} {link} it, or onto the empty board for a new step" .
+
+effortless-towns:workflow-drop-link a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "workflow-drop-link" ;
+    effortless-towns:townTextId "workflow-drop-link" ;
+    effortless-towns:text "{from} {link} {to}" .
+
+effortless-towns:workflow-drop-has a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "workflow-drop-has" ;
+    effortless-towns:townTextId "workflow-drop-has" ;
+    effortless-towns:text "{from} {link} {to} is said already" .
+
+effortless-towns:workflow-drop-self a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "workflow-drop-self" ;
+    effortless-towns:townTextId "workflow-drop-self" ;
+    effortless-towns:text "Let go on another step than {step}" .
+
+effortless-towns:workflow-drop-new a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "workflow-drop-new" ;
+    effortless-towns:townTextId "workflow-drop-new" ;
+    effortless-towns:text "A new step: {from} {link} it" .
+
+effortless-towns:workflow-new-name a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "workflow-new-name" ;
+    effortless-towns:townTextId "workflow-new-name" ;
+    effortless-towns:text "Name the new step" .
+
+effortless-towns:workflow-new-add a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "workflow-new-add" ;
+    effortless-towns:townTextId "workflow-new-add" ;
+    effortless-towns:text "Add" .
+
+effortless-towns:workflow-arrow-title a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "workflow-arrow-title" ;
+    effortless-towns:townTextId "workflow-arrow-title" ;
+    effortless-towns:text "{from} {link} {to}. Click to pick it." .
+
+effortless-towns:workflow-unstate-arrow a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "workflow-unstate-arrow" ;
+    effortless-towns:townTextId "workflow-unstate-arrow" ;
+    effortless-towns:text "Take away: {from} {link} {to}" .
+
+effortless-towns:workflow-arrow-concluded a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "workflow-arrow-concluded" ;
+    effortless-towns:townTextId "workflow-arrow-concluded" ;
+    effortless-towns:text "{from} {link} {to} is concluded by {rules}: take away what it follows from" .
+
 effortless-towns:garage-title a owl:NamedIndividual , effortless-towns:TownTexts ;
     erb:key "garage-title" ;
     effortless-towns:townTextId "garage-title" ;
@@ -47438,7 +47510,7 @@ effortless-towns:garage-title a owl:NamedIndividual , effortless-towns:TownTexts
 effortless-towns:garage-lede a owl:NamedIndividual , effortless-towns:TownTexts ;
     erb:key "garage-lede" ;
     effortless-towns:townTextId "garage-lede" ;
-    effortless-towns:text "A repair shop drawn from the world's facts: each bay with the vehicle parked in it, each mechanic at the vehicle they are repairing, and each customer waiting by the bay their vehicle is in. Drag a vehicle into another bay, or out to the lot." .
+    effortless-towns:text "A repair shop drawn from the world's facts: each bay with the vehicle parked in it, each mechanic at the vehicle they are repairing, and each customer waiting by the bay their vehicle is in. Drag a vehicle into another bay, or out to the lot; drag a mechanic onto a vehicle to put them on its job, onto the workbench to take them off it, or out to the lot to clock out." .
 
 effortless-towns:garage-none a owl:NamedIndividual , effortless-towns:TownTexts ;
     erb:key "garage-none" ;
@@ -47520,6 +47592,21 @@ effortless-towns:garage-on-lift a owl:NamedIndividual , effortless-towns:TownTex
     effortless-towns:townTextId "garage-on-lift" ;
     effortless-towns:text "up on the {lift}" .
 
+effortless-towns:garage-job-title a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "garage-job-title" ;
+    effortless-towns:townTextId "garage-job-title" ;
+    effortless-towns:text "{vehicle}: quoted {quoted} minutes, dropped off at {dropped}, promised by {promised}. {state}." .
+
+effortless-towns:garage-job-late a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "garage-job-late" ;
+    effortless-towns:townTextId "garage-job-late" ;
+    effortless-towns:text "{time} late" .
+
+effortless-towns:garage-job-left a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "garage-job-left" ;
+    effortless-towns:townTextId "garage-job-left" ;
+    effortless-towns:text "{time} to go" .
+
 effortless-towns:garage-waits a owl:NamedIndividual , effortless-towns:TownTexts ;
     erb:key "garage-waits" ;
     effortless-towns:townTextId "garage-waits" ;
@@ -47533,7 +47620,7 @@ effortless-towns:kitchen-title a owl:NamedIndividual , effortless-towns:TownText
 effortless-towns:kitchen-lede a owl:NamedIndividual , effortless-towns:TownTexts ;
     erb:key "kitchen-lede" ;
     effortless-towns:townTextId "kitchen-lede" ;
-    effortless-towns:text "A restaurant kitchen seen from the pass, drawn from the world's facts: each cook at their stove with the ingredients they need, each dish up on the pass with its ticket and the suppliers it depends on, the pantry, and the suppliers' vans at the delivery door. Which ingredients a cook needs and which suppliers a dish depends on are the world's conclusions. Click a van to see what is at risk if it is late; drag an ingredient off a dish, or from the pantry onto one; drag a cook onto a dish to give it to them." .
+    effortless-towns:text "A restaurant kitchen seen from the pass, drawn from the world's facts: each cook at their stove with the ingredients they need, each dish up on the pass with its ticket and the suppliers it depends on, the pantry, and the suppliers' vans at the delivery door. Which ingredients a cook needs and which suppliers a dish depends on are the world's conclusions. Click a van to see what is at risk if it is late; drag an ingredient off a dish, or from the pantry onto one; drag a cook onto a dish to give it to them. A crate dragged off a van into the bin is no longer supplied by it; an ingredient dragged from the pantry onto a van is. Somebody new in the list is dragged onto the free stove to take them on as a line cook." .
 
 effortless-towns:kitchen-none a owl:NamedIndividual , effortless-towns:TownTexts ;
     erb:key "kitchen-none" ;
@@ -47605,6 +47692,16 @@ effortless-towns:kitchen-no-cook a owl:NamedIndividual , effortless-towns:TownTe
     effortless-towns:townTextId "kitchen-no-cook" ;
     effortless-towns:text "no cook yet" .
 
+effortless-towns:kitchen-free-stove a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "kitchen-free-stove" ;
+    effortless-towns:townTextId "kitchen-free-stove" ;
+    effortless-towns:text "Free stove" .
+
+effortless-towns:kitchen-free-stove-title a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "kitchen-free-stove-title" ;
+    effortless-towns:townTextId "kitchen-free-stove-title" ;
+    effortless-towns:text "A free stove. Drag somebody new from the list onto it to say they are a {cook}." .
+
 effortless-towns:kitchen-no-table a owl:NamedIndividual , effortless-towns:TownTexts ;
     erb:key "kitchen-no-table" ;
     effortless-towns:townTextId "kitchen-no-table" ;
@@ -47673,7 +47770,7 @@ effortless-towns:railway-title a owl:NamedIndividual , effortless-towns:TownText
 effortless-towns:railway-lede a owl:NamedIndividual , effortless-towns:TownTexts ;
     erb:key "railway-lede" ;
     effortless-towns:townTextId "railway-lede" ;
-    effortless-towns:text "A railway drawn from the world's facts: each station on its platform, the track between them, and each train at its station, heading for another. Which station can be reached from which is the world's conclusion, never the page's: click a station and every station it can reach lights up. Click a piece of track to take it up; drag from one station to another to lay a new one." .
+    effortless-towns:text "A railway drawn from the world's facts: each station on its platform, the track between them, and each train at its station, heading for another. Which station can be reached from which is the world's conclusion, never the page's: click a station and every station it can reach lights up. The picture is the editor, one fact a gesture: click a piece of track to take it up; drag from one station to another to join them, from a station onto open ground for a new stop, a train onto a station to put it there, or something from the list at the side onto a station." .
 
 effortless-towns:railway-none a owl:NamedIndividual , effortless-towns:TownTexts ;
     erb:key "railway-none" ;
@@ -47790,10 +47887,35 @@ effortless-towns:railway-departs a owl:NamedIndividual , effortless-towns:TownTe
     effortless-towns:townTextId "railway-departs" ;
     effortless-towns:text "dep. {time}" .
 
+effortless-towns:railway-leaves-in a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "railway-leaves-in" ;
+    effortless-towns:townTextId "railway-leaves-in" ;
+    effortless-towns:text "to {station}, leaves in {minutes} min" .
+
 effortless-towns:railway-lay a owl:NamedIndividual , effortless-towns:TownTexts ;
     erb:key "railway-lay" ;
     effortless-towns:townTextId "railway-lay" ;
-    effortless-towns:text "Let go on another station to lay track to it" .
+    effortless-towns:text "Let go on another station to join it, or on open ground for a new stop" .
+
+effortless-towns:railway-new-station a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "railway-new-station" ;
+    effortless-towns:townTextId "railway-new-station" ;
+    effortless-towns:text "New track from {station} to:" .
+
+effortless-towns:railway-put-train a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "railway-put-train" ;
+    effortless-towns:townTextId "railway-put-train" ;
+    effortless-towns:text "Let go on a station to put {train} there" .
+
+effortless-towns:railway-drop-thing a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "railway-drop-thing" ;
+    effortless-towns:townTextId "railway-drop-thing" ;
+    effortless-towns:text "Let go on a station to join {name} to it" .
+
+effortless-towns:railway-take-back a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "railway-take-back" ;
+    effortless-towns:townTextId "railway-take-back" ;
+    effortless-towns:text "Take back: {fact}" .
 
 effortless-towns:railway-open-card a owl:NamedIndividual , effortless-towns:TownTexts ;
     erb:key "railway-open-card" ;
@@ -48225,6 +48347,16 @@ effortless-towns:hall-drop-self a owl:NamedIndividual , effortless-towns:TownTex
     effortless-towns:townTextId "hall-drop-self" ;
     effortless-towns:text "Nobody votes for themselves" .
 
+effortless-towns:hall-drop-lives a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "hall-drop-lives" ;
+    effortless-towns:townTextId "hall-drop-lives" ;
+    effortless-towns:text "{who} lives in {ward}" .
+
+effortless-towns:hall-drop-business a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "hall-drop-business" ;
+    effortless-towns:townTextId "hall-drop-business" ;
+    effortless-towns:text "{business} is in {ward}" .
+
 effortless-towns:hall-clock a owl:NamedIndividual , effortless-towns:TownTexts ;
     erb:key "hall-clock" ;
     effortless-towns:townTextId "hall-clock" ;
@@ -48379,6 +48511,26 @@ effortless-towns:map-clash a owl:NamedIndividual , effortless-towns:TownTexts ;
     erb:key "map-clash" ;
     effortless-towns:townTextId "map-clash" ;
     effortless-towns:text "{a} {first} {b} and {second} {b}: these cannot both hold" .
+
+effortless-towns:map-born a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "map-born" ;
+    effortless-towns:townTextId "map-born" ;
+    effortless-towns:text "born {year}" .
+
+effortless-towns:map-born-unknown a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "map-born-unknown" ;
+    effortless-towns:townTextId "map-born-unknown" ;
+    effortless-towns:text "born ?" .
+
+effortless-towns:map-born-title a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "map-born-title" ;
+    effortless-towns:townTextId "map-born-title" ;
+    effortless-towns:text "The year {name} was born, as the world says it. Click to type it." .
+
+effortless-towns:map-take-back a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "map-take-back" ;
+    effortless-towns:townTextId "map-take-back" ;
+    effortless-towns:text "Take back: {fact}" .
 
 effortless-towns:props-kinds a owl:NamedIndividual , effortless-towns:TownTexts ;
     erb:key "props-kinds" ;

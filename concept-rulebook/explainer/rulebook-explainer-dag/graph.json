@@ -145,7 +145,7 @@
         "MetaKey": "world-views",
         "ValueType": "array",
         "StringValue": null,
-        "JsonValue": "[]",
+        "JsonValue": "[\"Street\", \"Graph\", \"OntologyEditor\", \"OwlAndShacl\", \"PostgresTables\", \"Docs\", \"Excel\"]",
         "Name": "world-views"
       },
       {

@@ -927,9 +927,9 @@ _ƒ markeert een berekende kolom._
 
 | Label | Description | File | Is Default | Is Random | Sort Order | World Type | Name ƒ |
 |---|---|---|---|---|---|---|---|
-| Bremen Musician Town | Four friends in third grade, nicknamed for the donkey, the dog, the cat and the rooster of the old tale, with their families, two schools, a teacher and the bandstand on the square. | bremen-musician-town.town.json | true | false | 1 | Town | Bremen Musician Town |
-| St. Petersburg | Tom Sawyer's village on the Mississippi: an aunt who is a guardian and not a parent, a judge and his daughter, a schoolmaster and a boy with no school at all. | st-petersburg.town.json | false | false | 2 | Town | St. Petersburg |
-| Plainville | A plain town of ordinary people that begins differently every time: who lives here and how they are related is drawn by chance. | plainville.town.json | false | true | 3 | Town | Plainville |
+| Bremen Musician Town | Four friends in third grade, nicknamed for the donkey, the dog, the cat and the rooster of the old tale, with their families, two schools, a teacher and the bandstand on the square. | bremen-musician-town.town.json | true | false | 10 | Town | Bremen Musician Town |
+| St. Petersburg | Tom Sawyer's village on the Mississippi: an aunt who is a guardian and not a parent, a judge and his daughter, a schoolmaster and a boy with no school at all. | st-petersburg.town.json | false | false | 13 | Town | St. Petersburg |
+| Plainville | A plain town of ordinary people that begins differently every time: who lives here and how they are related is drawn by chance. | plainville.town.json | false | true | 14 | Town | Plainville |
 
 _ƒ markeert een berekende kolom._
 

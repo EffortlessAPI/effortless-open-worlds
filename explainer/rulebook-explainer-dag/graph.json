@@ -145,7 +145,7 @@
         "MetaKey": "world-views",
         "ValueType": "array",
         "StringValue": null,
-        "JsonValue": "[]",
+        "JsonValue": "[\"Street\", \"Graph\", \"OntologyEditor\", \"OwlAndShacl\", \"PostgresTables\", \"Docs\", \"Excel\"]",
         "Name": "world-views"
       },
       {
@@ -194812,7 +194812,7 @@
       },
       {
         "TownTextId": "workflow-lede",
-        "Text": "The steps of the work, in the order one leads to the next, with the skills each needs. Tick a step when it is done.",
+        "Text": "The steps of the work, in the order one leads to the next, with the skills each needs. Tick a step when it is done. Draw from a step's dot to another step to say it leads there, or onto the board for a new step; click an arrow to take it away.",
         "Name": "workflow-lede"
       },
       {
@@ -194936,13 +194936,63 @@
         "Name": "workflow-open-card"
       },
       {
+        "TownTextId": "workflow-handle",
+        "Text": "Drag from here to another step to say that {step} {link} it, or onto the empty board for a new step",
+        "Name": "workflow-handle"
+      },
+      {
+        "TownTextId": "workflow-drop-link",
+        "Text": "{from} {link} {to}",
+        "Name": "workflow-drop-link"
+      },
+      {
+        "TownTextId": "workflow-drop-has",
+        "Text": "{from} {link} {to} is said already",
+        "Name": "workflow-drop-has"
+      },
+      {
+        "TownTextId": "workflow-drop-self",
+        "Text": "Let go on another step than {step}",
+        "Name": "workflow-drop-self"
+      },
+      {
+        "TownTextId": "workflow-drop-new",
+        "Text": "A new step: {from} {link} it",
+        "Name": "workflow-drop-new"
+      },
+      {
+        "TownTextId": "workflow-new-name",
+        "Text": "Name the new step",
+        "Name": "workflow-new-name"
+      },
+      {
+        "TownTextId": "workflow-new-add",
+        "Text": "Add",
+        "Name": "workflow-new-add"
+      },
+      {
+        "TownTextId": "workflow-arrow-title",
+        "Text": "{from} {link} {to}. Click to pick it.",
+        "Name": "workflow-arrow-title"
+      },
+      {
+        "TownTextId": "workflow-unstate-arrow",
+        "Text": "Take away: {from} {link} {to}",
+        "Name": "workflow-unstate-arrow"
+      },
+      {
+        "TownTextId": "workflow-arrow-concluded",
+        "Text": "{from} {link} {to} is concluded by {rules}: take away what it follows from",
+        "Name": "workflow-arrow-concluded"
+      },
+      {
         "TownTextId": "garage-title",
         "Text": "Garage",
         "Name": "garage-title"
       },
       {
         "TownTextId": "garage-lede",
-        "Text": "A repair shop drawn from the world's facts: each bay with the vehicle parked in it, each mechanic at the vehicle they are repairing, and each customer waiting by the bay their vehicle is in. Drag a vehicle into another bay, or out to the lot.",
+        "Text": "A repair shop drawn from the world's facts: each bay with the vehicle parked in it, each mechanic at the vehicle they are repairing, and each customer waiting by the bay their vehicle is in. Drag a vehicle into another bay, or out to the lot; drag a mechanic onto a vehicle to put them on its job, onto the workbench to take them off it, or out to the lot to clock out.",
         "Name": "garage-lede"
       },
       {
@@ -195026,6 +195076,21 @@
         "Name": "garage-on-lift"
       },
       {
+        "TownTextId": "garage-job-title",
+        "Text": "{vehicle}: quoted {quoted} minutes, dropped off at {dropped}, promised by {promised}. {state}.",
+        "Name": "garage-job-title"
+      },
+      {
+        "TownTextId": "garage-job-late",
+        "Text": "{time} late",
+        "Name": "garage-job-late"
+      },
+      {
+        "TownTextId": "garage-job-left",
+        "Text": "{time} to go",
+        "Name": "garage-job-left"
+      },
+      {
         "TownTextId": "garage-waits",
         "Text": "{customer} waits by {bay}",
         "Name": "garage-waits"
@@ -195037,7 +195102,7 @@
       },
       {
         "TownTextId": "kitchen-lede",
-        "Text": "A restaurant kitchen seen from the pass, drawn from the world's facts: each cook at their stove with the ingredients they need, each dish up on the pass with its ticket and the suppliers it depends on, the pantry, and the suppliers' vans at the delivery door. Which ingredients a cook needs and which suppliers a dish depends on are the world's conclusions. Click a van to see what is at risk if it is late; drag an ingredient off a dish, or from the pantry onto one; drag a cook onto a dish to give it to them.",
+        "Text": "A restaurant kitchen seen from the pass, drawn from the world's facts: each cook at their stove with the ingredients they need, each dish up on the pass with its ticket and the suppliers it depends on, the pantry, and the suppliers' vans at the delivery door. Which ingredients a cook needs and which suppliers a dish depends on are the world's conclusions. Click a van to see what is at risk if it is late; drag an ingredient off a dish, or from the pantry onto one; drag a cook onto a dish to give it to them. A crate dragged off a van into the bin is no longer supplied by it; an ingredient dragged from the pantry onto a van is. Somebody new in the list is dragged onto the free stove to take them on as a line cook.",
         "Name": "kitchen-lede"
       },
       {
@@ -195111,6 +195176,16 @@
         "Name": "kitchen-no-cook"
       },
       {
+        "TownTextId": "kitchen-free-stove",
+        "Text": "Free stove",
+        "Name": "kitchen-free-stove"
+      },
+      {
+        "TownTextId": "kitchen-free-stove-title",
+        "Text": "A free stove. Drag somebody new from the list onto it to say they are a {cook}.",
+        "Name": "kitchen-free-stove-title"
+      },
+      {
         "TownTextId": "kitchen-no-table",
         "Text": "no table",
         "Name": "kitchen-no-table"
@@ -195177,7 +195252,7 @@
       },
       {
         "TownTextId": "railway-lede",
-        "Text": "A railway drawn from the world's facts: each station on its platform, the track between them, and each train at its station, heading for another. Which station can be reached from which is the world's conclusion, never the page's: click a station and every station it can reach lights up. Click a piece of track to take it up; drag from one station to another to lay a new one.",
+        "Text": "A railway drawn from the world's facts: each station on its platform, the track between them, and each train at its station, heading for another. Which station can be reached from which is the world's conclusion, never the page's: click a station and every station it can reach lights up. The picture is the editor, one fact a gesture: click a piece of track to take it up; drag from one station to another to join them, from a station onto open ground for a new stop, a train onto a station to put it there, or something from the list at the side onto a station.",
         "Name": "railway-lede"
       },
       {
@@ -195296,9 +195371,34 @@
         "Name": "railway-departs"
       },
       {
+        "TownTextId": "railway-leaves-in",
+        "Text": "to {station}, leaves in {minutes} min",
+        "Name": "railway-leaves-in"
+      },
+      {
         "TownTextId": "railway-lay",
-        "Text": "Let go on another station to lay track to it",
+        "Text": "Let go on another station to join it, or on open ground for a new stop",
         "Name": "railway-lay"
+      },
+      {
+        "TownTextId": "railway-new-station",
+        "Text": "New track from {station} to:",
+        "Name": "railway-new-station"
+      },
+      {
+        "TownTextId": "railway-put-train",
+        "Text": "Let go on a station to put {train} there",
+        "Name": "railway-put-train"
+      },
+      {
+        "TownTextId": "railway-drop-thing",
+        "Text": "Let go on a station to join {name} to it",
+        "Name": "railway-drop-thing"
+      },
+      {
+        "TownTextId": "railway-take-back",
+        "Text": "Take back: {fact}",
+        "Name": "railway-take-back"
       },
       {
         "TownTextId": "railway-open-card",
@@ -195731,6 +195831,16 @@
         "Name": "hall-drop-self"
       },
       {
+        "TownTextId": "hall-drop-lives",
+        "Text": "{who} lives in {ward}",
+        "Name": "hall-drop-lives"
+      },
+      {
+        "TownTextId": "hall-drop-business",
+        "Text": "{business} is in {ward}",
+        "Name": "hall-drop-business"
+      },
+      {
         "TownTextId": "hall-clock",
         "Text": "The world's own clock: {time}",
         "Name": "hall-clock"
@@ -195884,6 +195994,26 @@
         "TownTextId": "map-clash",
         "Text": "{a} {first} {b} and {second} {b}: these cannot both hold",
         "Name": "map-clash"
+      },
+      {
+        "TownTextId": "map-born",
+        "Text": "born {year}",
+        "Name": "map-born"
+      },
+      {
+        "TownTextId": "map-born-unknown",
+        "Text": "born ?",
+        "Name": "map-born-unknown"
+      },
+      {
+        "TownTextId": "map-born-title",
+        "Text": "The year {name} was born, as the world says it. Click to type it.",
+        "Name": "map-born-title"
+      },
+      {
+        "TownTextId": "map-take-back",
+        "Text": "Take back: {fact}",
+        "Name": "map-take-back"
       },
       {
         "TownTextId": "props-kinds",
@@ -196855,7 +196985,7 @@
         "File": "bremen-musician-town.town.json",
         "IsDefault": true,
         "IsRandom": false,
-        "SortOrder": 1,
+        "SortOrder": 10,
         "WorldType": "Town",
         "Name": "Bremen Musician Town"
       },
@@ -196866,7 +196996,7 @@
         "File": "st-petersburg.town.json",
         "IsDefault": false,
         "IsRandom": false,
-        "SortOrder": 2,
+        "SortOrder": 13,
         "WorldType": "Town",
         "Name": "St. Petersburg"
       },
@@ -196877,7 +197007,7 @@
         "File": "plainville.town.json",
         "IsDefault": false,
         "IsRandom": true,
-        "SortOrder": 3,
+        "SortOrder": 14,
         "WorldType": "Town",
         "Name": "Plainville"
       },
@@ -196888,7 +197018,7 @@
         "File": "ascii-town.town.json",
         "IsDefault": false,
         "IsRandom": false,
-        "SortOrder": 4,
+        "SortOrder": 11,
         "WorldType": "Town",
         "Name": "ASCII Town"
       },
@@ -196899,7 +197029,7 @@
         "File": "emoji-town.town.json",
         "IsDefault": false,
         "IsRandom": false,
-        "SortOrder": 5,
+        "SortOrder": 12,
         "WorldType": "Town",
         "Name": "Emoji Town"
       },
@@ -196910,7 +197040,7 @@
         "File": "transitive-town.town.json",
         "IsDefault": false,
         "IsRandom": false,
-        "SortOrder": 6,
+        "SortOrder": 15,
         "WorldType": "Town",
         "Name": "Transitive Town"
       },
@@ -196921,7 +197051,7 @@
         "File": "administration.town.json",
         "IsDefault": false,
         "IsRandom": false,
-        "SortOrder": 7,
+        "SortOrder": 9,
         "WorldType": "Administration",
         "Name": "The Platform"
       },
@@ -196932,7 +197062,7 @@
         "File": "rosas-garage.town.json",
         "IsDefault": false,
         "IsRandom": false,
-        "SortOrder": 8,
+        "SortOrder": 2,
         "WorldType": "Town",
         "Name": "Rosa's Garage"
       },
@@ -196943,7 +197073,7 @@
         "File": "brake-job.town.json",
         "IsDefault": false,
         "IsRandom": false,
-        "SortOrder": 9,
+        "SortOrder": 7,
         "WorldType": "Process",
         "Name": "A Brake Job"
       },
@@ -196954,7 +197084,7 @@
         "File": "family-fair.town.json",
         "IsDefault": false,
         "IsRandom": false,
-        "SortOrder": 10,
+        "SortOrder": 1,
         "WorldType": "Town",
         "Name": "Family Fair"
       },
@@ -196965,7 +197095,7 @@
         "File": "valley-line.town.json",
         "IsDefault": false,
         "IsRandom": false,
-        "SortOrder": 11,
+        "SortOrder": 3,
         "WorldType": "Town",
         "Name": "The Valley Line"
       },
@@ -196976,7 +197106,7 @@
         "File": "corner-kitchen.town.json",
         "IsDefault": false,
         "IsRandom": false,
-        "SortOrder": 12,
+        "SortOrder": 5,
         "WorldType": "Town",
         "Name": "The Corner Kitchen"
       },
@@ -196987,7 +197117,7 @@
         "File": "linden-family.town.json",
         "IsDefault": false,
         "IsRandom": false,
-        "SortOrder": 13,
+        "SortOrder": 16,
         "WorldType": "Town",
         "Name": "The Linden Family"
       },
@@ -196998,9 +197128,31 @@
         "File": "town-hall.town.json",
         "IsDefault": false,
         "IsRandom": false,
-        "SortOrder": 14,
+        "SortOrder": 6,
         "WorldType": "Town",
         "Name": "Town Hall"
+      },
+      {
+        "TownTemplateId": "valley-line-day-one",
+        "Label": "The Valley Line, day one",
+        "Description": "The Valley Line on the morning it opens, still to be built: two stations, one stretch of track, a train due out at 9:40 by the valley's own clock, an old freight engine with no platform, and every rule switched off. Grow the railway one rule and one station at a time. Shown on the Railway, and on every other visualizer with what it cannot draw carried.",
+        "File": "valley-line-day-one.town.json",
+        "IsDefault": false,
+        "IsRandom": false,
+        "SortOrder": 4,
+        "WorldType": "Town",
+        "Name": "The Valley Line, day one"
+      },
+      {
+        "TownTemplateId": "anns-brakes",
+        "Label": "Ann's Brakes",
+        "Description": "Rosa's Garage at a quarter to twelve: Ann was quoted fifteen minutes for her brakes and her car is still up on the lift, and the brake job is four steps on a board, the invoice last. How late the job is, who is fuming, a test drive ticked too early and a car ready to go are the world's own conclusions, on its own clock. Shown on the Garage and the Workflow, and on every other visualizer with what it cannot draw carried.",
+        "File": "anns-brakes.town.json",
+        "IsDefault": false,
+        "IsRandom": false,
+        "SortOrder": 8,
+        "WorldType": "Town",
+        "Name": "Ann's Brakes"
       }
     ]
   },
@@ -197040,7 +197192,7 @@
         "datatype": "datetime",
         "type": "raw",
         "nullable": true,
-        "Description": "When the version was saved."
+        "Description": "When the version was last saved: a Save of rows that a kept version already says saves that version again, so it is the newest."
       },
       {
         "name": "BaseNumber",

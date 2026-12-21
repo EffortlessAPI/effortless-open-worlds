@@ -2890,7 +2890,7 @@ export interface RulebookVersionsRow {
   version_name: string | null;
   /** SHA-256 of what the version says: every table's fields and stored rows, without the __meta__ rows that only name the version (rulebook-version, version-name). Two versions that say the same have the same hash. */
   hash: string | null;
-  /** When the version was saved. */
+  /** When the version was last saved: a Save of rows that a kept version already says saves that version again, so it is the newest. */
   saved_at: string | null;
   /** The version the rows were changed from when this one was saved. */
   base_number: number | null;
@@ -4466,7 +4466,7 @@ export const erbTables: TableSpec[] = [
       { field: "name", deps: ["page_text_id"], run: (tc: any) => calcGuard(tc, pageTextsFieldTypes, "name", () => { tc.name = calcPageTextsName(tc as PageTextsRow); }) },],
     lookups: [],
     aggregations: [] },
-  { name: "TownTexts", file: "town_texts", rulebookRows: 619, fields: townTextsFieldTypes,
+  { name: "TownTexts", file: "town_texts", rulebookRows: 645, fields: townTextsFieldTypes,
     columns: { town_text_id: "TownTextId", text: "Text", name: "Name" },
     stored: ["town_text_id", "text"],
     compute: (row: any) => computeTownTexts(row as TownTextsRow),
@@ -4514,7 +4514,7 @@ export const erbTables: TableSpec[] = [
       { field: "name", deps: ["label"], run: (tc: any) => calcGuard(tc, streetFeaturesFieldTypes, "name", () => { tc.name = calcStreetFeaturesName(tc as StreetFeaturesRow); }) },],
     lookups: [],
     aggregations: [] },
-  { name: "TownTemplates", file: "town_templates", rulebookRows: 14, fields: townTemplatesFieldTypes,
+  { name: "TownTemplates", file: "town_templates", rulebookRows: 16, fields: townTemplatesFieldTypes,
     columns: { town_template_id: "TownTemplateId", label: "Label", description: "Description", file: "File", is_default: "IsDefault", is_random: "IsRandom", sort_order: "SortOrder", world_type: "WorldType", name: "Name" },
     stored: ["town_template_id", "label", "description", "file", "is_default", "is_random", "sort_order", "world_type"],
     compute: (row: any) => computeTownTemplates(row as TownTemplatesRow),

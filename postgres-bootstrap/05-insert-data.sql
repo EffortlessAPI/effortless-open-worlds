@@ -14542,7 +14542,7 @@ INSERT INTO town_texts (town_text_id, text)
 VALUES ('workflow-title', 'Workflow') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)
-VALUES ('workflow-lede', 'The steps of the work, in the order one leads to the next, with the skills each needs. Tick a step when it is done.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('workflow-lede', 'The steps of the work, in the order one leads to the next, with the skills each needs. Tick a step when it is done. Draw from a step''s dot to another step to say it leads there, or onto the board for a new step; click an arrow to take it away.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)
 VALUES ('workflow-progress', '{done} of {count} steps done') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -14617,10 +14617,40 @@ INSERT INTO town_texts (town_text_id, text)
 VALUES ('workflow-open-card', 'Open the card of {step}') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)
+VALUES ('workflow-handle', 'Drag from here to another step to say that {step} {link} it, or onto the empty board for a new step') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('workflow-drop-link', '{from} {link} {to}') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('workflow-drop-has', '{from} {link} {to} is said already') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('workflow-drop-self', 'Let go on another step than {step}') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('workflow-drop-new', 'A new step: {from} {link} it') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('workflow-new-name', 'Name the new step') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('workflow-new-add', 'Add') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('workflow-arrow-title', '{from} {link} {to}. Click to pick it.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('workflow-unstate-arrow', 'Take away: {from} {link} {to}') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('workflow-arrow-concluded', '{from} {link} {to} is concluded by {rules}: take away what it follows from') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
 VALUES ('garage-title', 'Garage') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)
-VALUES ('garage-lede', 'A repair shop drawn from the world''s facts: each bay with the vehicle parked in it, each mechanic at the vehicle they are repairing, and each customer waiting by the bay their vehicle is in. Drag a vehicle into another bay, or out to the lot.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('garage-lede', 'A repair shop drawn from the world''s facts: each bay with the vehicle parked in it, each mechanic at the vehicle they are repairing, and each customer waiting by the bay their vehicle is in. Drag a vehicle into another bay, or out to the lot; drag a mechanic onto a vehicle to put them on its job, onto the workbench to take them off it, or out to the lot to clock out.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)
 VALUES ('garage-none', '{world} has no garage: nothing in it is stated or concluded to be a {garage}. Everything it holds is carried, and listed at the side.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -14671,13 +14701,22 @@ INSERT INTO town_texts (town_text_id, text)
 VALUES ('garage-on-lift', 'up on the {lift}') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)
+VALUES ('garage-job-title', '{vehicle}: quoted {quoted} minutes, dropped off at {dropped}, promised by {promised}. {state}.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('garage-job-late', '{time} late') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('garage-job-left', '{time} to go') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
 VALUES ('garage-waits', '{customer} waits by {bay}') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)
 VALUES ('kitchen-title', 'Kitchen') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)
-VALUES ('kitchen-lede', 'A restaurant kitchen seen from the pass, drawn from the world''s facts: each cook at their stove with the ingredients they need, each dish up on the pass with its ticket and the suppliers it depends on, the pantry, and the suppliers'' vans at the delivery door. Which ingredients a cook needs and which suppliers a dish depends on are the world''s conclusions. Click a van to see what is at risk if it is late; drag an ingredient off a dish, or from the pantry onto one; drag a cook onto a dish to give it to them.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('kitchen-lede', 'A restaurant kitchen seen from the pass, drawn from the world''s facts: each cook at their stove with the ingredients they need, each dish up on the pass with its ticket and the suppliers it depends on, the pantry, and the suppliers'' vans at the delivery door. Which ingredients a cook needs and which suppliers a dish depends on are the world''s conclusions. Click a van to see what is at risk if it is late; drag an ingredient off a dish, or from the pantry onto one; drag a cook onto a dish to give it to them. A crate dragged off a van into the bin is no longer supplied by it; an ingredient dragged from the pantry onto a van is. Somebody new in the list is dragged onto the free stove to take them on as a line cook.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)
 VALUES ('kitchen-none', '{world} has no kitchen: nothing in it is stated or concluded to be a {dish}, a {cook}, an {ingredient} or a {supplier}. Everything it holds is carried, and listed at the side.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -14722,6 +14761,12 @@ INSERT INTO town_texts (town_text_id, text)
 VALUES ('kitchen-no-cook', 'no cook yet') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)
+VALUES ('kitchen-free-stove', 'Free stove') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('kitchen-free-stove-title', 'A free stove. Drag somebody new from the list onto it to say they are a {cook}.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
 VALUES ('kitchen-no-table', 'no table') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)
@@ -14761,7 +14806,7 @@ INSERT INTO town_texts (town_text_id, text)
 VALUES ('railway-title', 'Railway') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)
-VALUES ('railway-lede', 'A railway drawn from the world''s facts: each station on its platform, the track between them, and each train at its station, heading for another. Which station can be reached from which is the world''s conclusion, never the page''s: click a station and every station it can reach lights up. Click a piece of track to take it up; drag from one station to another to lay a new one.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('railway-lede', 'A railway drawn from the world''s facts: each station on its platform, the track between them, and each train at its station, heading for another. Which station can be reached from which is the world''s conclusion, never the page''s: click a station and every station it can reach lights up. The picture is the editor, one fact a gesture: click a piece of track to take it up; drag from one station to another to join them, from a station onto open ground for a new stop, a train onto a station to put it there, or something from the list at the side onto a station.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)
 VALUES ('railway-none', '{world} has no railway: nothing in it is stated or concluded to be a {station}. Everything it holds is carried, and listed at the side.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -14833,7 +14878,22 @@ INSERT INTO town_texts (town_text_id, text)
 VALUES ('railway-departs', 'dep. {time}') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)
-VALUES ('railway-lay', 'Let go on another station to lay track to it') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('railway-leaves-in', 'to {station}, leaves in {minutes} min') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('railway-lay', 'Let go on another station to join it, or on open ground for a new stop') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('railway-new-station', 'New track from {station} to:') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('railway-put-train', 'Let go on a station to put {train} there') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('railway-drop-thing', 'Let go on a station to join {name} to it') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('railway-take-back', 'Take back: {fact}') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)
 VALUES ('railway-open-card', 'Open the card of {name}') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -15094,6 +15154,12 @@ INSERT INTO town_texts (town_text_id, text)
 VALUES ('hall-drop-self', 'Nobody votes for themselves') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)
+VALUES ('hall-drop-lives', '{who} lives in {ward}') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('hall-drop-business', '{business} is in {ward}') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
 VALUES ('hall-clock', 'The world''s own clock: {time}') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)
@@ -15185,6 +15251,18 @@ VALUES ('map-oldest-none', 'not known') ON CONFLICT (town_text_id) DO UPDATE SET
 
 INSERT INTO town_texts (town_text_id, text)
 VALUES ('map-clash', '{a} {first} {b} and {second} {b}: these cannot both hold') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('map-born', 'born {year}') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('map-born-unknown', 'born ?') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('map-born-title', 'The year {name} was born, as the world says it. Click to type it.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
+VALUES ('map-take-back', 'Take back: {fact}') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)
 VALUES ('props-kinds', 'Kinds of thing') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -15379,46 +15457,52 @@ VALUES ('emptySchool', 'The EMPTY sign', 'A building nobody attends (an empty bu
 -- TownTemplates: The towns this platform ships with: each is a town file of the towns folder (towns/README.md says what a town file is), offered at home when a town is added. A town is data, never part of the rules: these rows say only that the files exist, which one a new person starts with, and in what order they are offered. Any other town file can be dropped onto the home page.
 -- ----------------------------------------------------------------------------
 INSERT INTO town_templates (town_template_id, label, description, file, is_default, is_random, sort_order, world_type)
-VALUES ('bremen-musician-town', 'Bremen Musician Town', 'Four friends in third grade, nicknamed for the donkey, the dog, the cat and the rooster of the old tale, with their families, two schools, a teacher and the bandstand on the square.', 'bremen-musician-town.town.json', TRUE, FALSE, 1, 'Town') ON CONFLICT (town_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
+VALUES ('bremen-musician-town', 'Bremen Musician Town', 'Four friends in third grade, nicknamed for the donkey, the dog, the cat and the rooster of the old tale, with their families, two schools, a teacher and the bandstand on the square.', 'bremen-musician-town.town.json', TRUE, FALSE, 10, 'Town') ON CONFLICT (town_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
 
 INSERT INTO town_templates (town_template_id, label, description, file, is_default, is_random, sort_order, world_type)
-VALUES ('st-petersburg', 'St. Petersburg', 'Tom Sawyer''s village on the Mississippi: an aunt who is a guardian and not a parent, a judge and his daughter, a schoolmaster and a boy with no school at all.', 'st-petersburg.town.json', FALSE, FALSE, 2, 'Town') ON CONFLICT (town_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
+VALUES ('st-petersburg', 'St. Petersburg', 'Tom Sawyer''s village on the Mississippi: an aunt who is a guardian and not a parent, a judge and his daughter, a schoolmaster and a boy with no school at all.', 'st-petersburg.town.json', FALSE, FALSE, 13, 'Town') ON CONFLICT (town_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
 
 INSERT INTO town_templates (town_template_id, label, description, file, is_default, is_random, sort_order, world_type)
-VALUES ('plainville', 'Plainville', 'A plain town of ordinary people that begins differently every time: who lives here and how they are related is drawn by chance.', 'plainville.town.json', FALSE, TRUE, 3, 'Town') ON CONFLICT (town_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
+VALUES ('plainville', 'Plainville', 'A plain town of ordinary people that begins differently every time: who lives here and how they are related is drawn by chance.', 'plainville.town.json', FALSE, TRUE, 14, 'Town') ON CONFLICT (town_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
 
 INSERT INTO town_templates (town_template_id, label, description, file, is_default, is_random, sort_order, world_type)
-VALUES ('ascii-town', 'ASCII Town', 'A small town where everybody and everything is named for a keyboard symbol (Caret, Tilde, Asterisk) and drawn in a few lines of coloured typewriter characters.', 'ascii-town.town.json', FALSE, FALSE, 4, 'Town') ON CONFLICT (town_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
+VALUES ('ascii-town', 'ASCII Town', 'A small town where everybody and everything is named for a keyboard symbol (Caret, Tilde, Asterisk) and drawn in a few lines of coloured typewriter characters.', 'ascii-town.town.json', FALSE, FALSE, 11, 'Town') ON CONFLICT (town_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
 
 INSERT INTO town_templates (town_template_id, label, description, file, is_default, is_random, sort_order, world_type)
-VALUES ('emoji-town', 'Emoji Town', 'A small town whose every face and building is one emoji.', 'emoji-town.town.json', FALSE, FALSE, 5, 'Town') ON CONFLICT (town_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
+VALUES ('emoji-town', 'Emoji Town', 'A small town whose every face and building is one emoji.', 'emoji-town.town.json', FALSE, FALSE, 12, 'Town') ON CONFLICT (town_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
 
 INSERT INTO town_templates (town_template_id, label, description, file, is_default, is_random, sort_order, world_type)
-VALUES ('transitive-town', 'Transitive Town', 'Five generations of one family on one street, with only who is whose parent stated: every ancestor above somebody follows from the town''s rule that an ancestor of an ancestor is an ancestor, and goes when one parent link in the middle is pulled out.', 'transitive-town.town.json', FALSE, FALSE, 6, 'Town') ON CONFLICT (town_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
+VALUES ('transitive-town', 'Transitive Town', 'Five generations of one family on one street, with only who is whose parent stated: every ancestor above somebody follows from the town''s rule that an ancestor of an ancestor is an ancestor, and goes when one parent link in the middle is pulled out.', 'transitive-town.town.json', FALSE, FALSE, 15, 'Town') ON CONFLICT (town_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
 
 INSERT INTO town_templates (town_template_id, label, description, file, is_default, is_random, sort_order, world_type)
-VALUES ('administration', 'The Platform', 'The platform described as a world of its own type: which visualizers show which kinds of world, which widgets each implements, which stories plug words into which widgets, and which engines compute them.', 'administration.town.json', FALSE, FALSE, 7, 'Administration') ON CONFLICT (town_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
+VALUES ('administration', 'The Platform', 'The platform described as a world of its own type: which visualizers show which kinds of world, which widgets each implements, which stories plug words into which widgets, and which engines compute them.', 'administration.town.json', FALSE, FALSE, 9, 'Administration') ON CONFLICT (town_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
 
 INSERT INTO town_templates (town_template_id, label, description, file, is_default, is_random, sort_order, world_type)
-VALUES ('rosas-garage', 'Rosa''s Garage', 'A repair shop with two bays: two mechanics, two customers, a car and a truck waiting to be fixed, and the lift they share. Shown on the Garage, and on the Street and the Board with what they cannot draw carried.', 'rosas-garage.town.json', FALSE, FALSE, 8, 'Town') ON CONFLICT (town_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
+VALUES ('rosas-garage', 'Rosa''s Garage', 'A repair shop with two bays: two mechanics, two customers, a car and a truck waiting to be fixed, and the lift they share. Shown on the Garage, and on the Street and the Board with what they cannot draw carried.', 'rosas-garage.town.json', FALSE, FALSE, 2, 'Town') ON CONFLICT (town_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
 
 INSERT INTO town_templates (town_template_id, label, description, file, is_default, is_random, sort_order, world_type)
-VALUES ('brake-job', 'A Brake Job', 'No street and no houses: the steps of one brake job from the car coming in to the invoice, which step leads to which, and the skills each step needs. Shown on the Workflow, and on the Street and the Board with what they cannot draw carried.', 'brake-job.town.json', FALSE, FALSE, 9, 'Process') ON CONFLICT (town_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
+VALUES ('brake-job', 'A Brake Job', 'No street and no houses: the steps of one brake job from the car coming in to the invoice, which step leads to which, and the skills each step needs. Shown on the Workflow, and on the Street and the Board with what they cannot draw carried.', 'brake-job.town.json', FALSE, FALSE, 7, 'Process') ON CONFLICT (town_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
 
 INSERT INTO town_templates (town_template_id, label, description, file, is_default, is_random, sort_order, world_type)
-VALUES ('family-fair', 'Family Fair', 'A fair on the green for one afternoon: a Ferris wheel, a roller coaster and a carousel, a hot dog stand and a cotton candy cart, and a family going from ride to ride. Shown on the Fair, and on every other visualizer with what it cannot draw carried.', 'family-fair.town.json', FALSE, FALSE, 10, 'Town') ON CONFLICT (town_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
+VALUES ('family-fair', 'Family Fair', 'A fair on the green for one afternoon: a Ferris wheel, a roller coaster and a carousel, a hot dog stand and a cotton candy cart, and a family going from ride to ride. Shown on the Fair, and on every other visualizer with what it cannot draw carried.', 'family-fair.town.json', FALSE, FALSE, 1, 'Town') ON CONFLICT (town_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
 
 INSERT INTO town_templates (town_template_id, label, description, file, is_default, is_random, sort_order, world_type)
-VALUES ('valley-line', 'The Valley Line', 'A small railway: stations joined by track, two trains and where each one is, and which station can be reached from which. Shown on the Railway, and on every other visualizer with what it cannot draw carried.', 'valley-line.town.json', FALSE, FALSE, 11, 'Town') ON CONFLICT (town_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
+VALUES ('valley-line', 'The Valley Line', 'A small railway: stations joined by track, two trains and where each one is, and which station can be reached from which. Shown on the Railway, and on every other visualizer with what it cannot draw carried.', 'valley-line.town.json', FALSE, FALSE, 3, 'Town') ON CONFLICT (town_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
 
 INSERT INTO town_templates (town_template_id, label, description, file, is_default, is_random, sort_order, world_type)
-VALUES ('corner-kitchen', 'The Corner Kitchen', 'A restaurant kitchen on a busy night: cooks at their stations, the dishes on the pass, what each dish is made of and who supplies it. Shown on the Kitchen, and on every other visualizer with what it cannot draw carried.', 'corner-kitchen.town.json', FALSE, FALSE, 12, 'Town') ON CONFLICT (town_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
+VALUES ('corner-kitchen', 'The Corner Kitchen', 'A restaurant kitchen on a busy night: cooks at their stations, the dishes on the pass, what each dish is made of and who supplies it. Shown on the Kitchen, and on every other visualizer with what it cannot draw carried.', 'corner-kitchen.town.json', FALSE, FALSE, 5, 'Town') ON CONFLICT (town_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
 
 INSERT INTO town_templates (town_template_id, label, description, file, is_default, is_random, sort_order, world_type)
-VALUES ('linden-family', 'The Linden Family', 'Four generations of one family and the people they married, with only a few links stated: who hangs from whom, who stands beside whom, every grandparent and every ancestor are the town''s conclusions. Shown on the Family Tree, and on every other visualizer with what it cannot draw carried.', 'linden-family.town.json', FALSE, FALSE, 13, 'Town') ON CONFLICT (town_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
+VALUES ('linden-family', 'The Linden Family', 'Four generations of one family and the people they married, with only a few links stated: who hangs from whom, who stands beside whom, every grandparent and every ancestor are the town''s conclusions. Shown on the Family Tree, and on every other visualizer with what it cannot draw carried.', 'linden-family.town.json', FALSE, FALSE, 16, 'Town') ON CONFLICT (town_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
 
 INSERT INTO town_templates (town_template_id, label, description, file, is_default, is_random, sort_order, world_type)
-VALUES ('town-hall', 'Town Hall', 'Harbor Hall on election day: the council in its chamber, two candidates, two wards with a resident each, a bakery and a café on the square, and a rule that takes effect at three. Shown on the Town Hall, and on every other visualizer with what it cannot draw carried.', 'town-hall.town.json', FALSE, FALSE, 14, 'Town') ON CONFLICT (town_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
+VALUES ('town-hall', 'Town Hall', 'Harbor Hall on election day: the council in its chamber, two candidates, two wards with a resident each, a bakery and a café on the square, and a rule that takes effect at three. Shown on the Town Hall, and on every other visualizer with what it cannot draw carried.', 'town-hall.town.json', FALSE, FALSE, 6, 'Town') ON CONFLICT (town_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
+
+INSERT INTO town_templates (town_template_id, label, description, file, is_default, is_random, sort_order, world_type)
+VALUES ('valley-line-day-one', 'The Valley Line, day one', 'The Valley Line on the morning it opens, still to be built: two stations, one stretch of track, a train due out at 9:40 by the valley''s own clock, an old freight engine with no platform, and every rule switched off. Grow the railway one rule and one station at a time. Shown on the Railway, and on every other visualizer with what it cannot draw carried.', 'valley-line-day-one.town.json', FALSE, FALSE, 4, 'Town') ON CONFLICT (town_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
+
+INSERT INTO town_templates (town_template_id, label, description, file, is_default, is_random, sort_order, world_type)
+VALUES ('anns-brakes', 'Ann''s Brakes', 'Rosa''s Garage at a quarter to twelve: Ann was quoted fifteen minutes for her brakes and her car is still up on the lift, and the brake job is four steps on a board, the invoice last. How late the job is, who is fuming, a test drive ticked too early and a car ready to go are the world''s own conclusions, on its own clock. Shown on the Garage and the Workflow, and on every other visualizer with what it cannot draw carried.', 'anns-brakes.town.json', FALSE, FALSE, 8, 'Town') ON CONFLICT (town_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
 
 -- ----------------------------------------------------------------------------
 -- ERBRoles: A named role that users hold. Its default CRUD and default row filter apply to every table unless an ERBRoleTablePermissions row overrides them. Each role becomes a database role and gets its own schema of permitted views.
