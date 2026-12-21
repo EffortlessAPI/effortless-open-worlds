@@ -45,7 +45,8 @@ main { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 16px; al
   background-image: radial-gradient(circle, #dfe6f0 1px, transparent 1.3px); background-size: 22px 22px; box-shadow: 0 1px 3px rgba(20,40,70,.06); }
 .flow { position: relative; margin: 0 auto; }
 .arrows { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
-.cards { position: absolute; inset: 0; }
+.cards { position: absolute; inset: 0; pointer-events: none; }
+.cards .step { pointer-events: auto; }
 .none, .cycle { margin: 18px; padding: 14px 16px; border-radius: 12px; background: var(--wait-soft); color: var(--ink); font-size: .95rem; }
 .cycle { background: var(--before-soft); margin-bottom: 0; }
 .no-workflow .board { min-height: 0; }
@@ -145,3 +146,33 @@ main { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 16px; al
 
 /* narrower (a stop's frame): the side goes under the board, its panels side by side */
 @media (max-width: 1100px) { main { grid-template-columns: 1fr; } .side { flex-direction: row; flex-wrap: wrap; align-items: flex-start; } .side .panel { flex: 1 1 240px; } .skill-list { flex-direction: row; flex-wrap: wrap; } .skill { flex: 1 1 150px; } }
+
+/* ---------------------------------------------------------------- the board is an editor: a step's handle, a link drawn, an arrow picked, a new step */
+/* the handle: a dot on a step's right edge, where its arrows leave; drawn from, it states that the step leads to wherever it is let go */
+.handle { position: absolute; right: -9px; top: 50%; width: 18px; height: 18px; margin-top: -9px; padding: 0; border-radius: 50%; border: 2px solid var(--ready);
+  background: #fff; cursor: crosshair; opacity: .35; transition: opacity .15s, transform .15s, background .15s; z-index: 3; touch-action: none; }
+.handle::after { content: ''; position: absolute; inset: 3px; border-radius: 50%; background: var(--ready); opacity: .55; }
+.step:hover .handle, .step.focus .handle, .step.picked .handle, .step.linking .handle { opacity: 1; }
+.handle:hover, .step.linking .handle { transform: scale(1.3); background: var(--ready-soft); }
+.step.linking { box-shadow: 0 0 0 3px var(--ready-soft), 0 10px 26px rgba(75,50,195,.22); }
+.step.drop-target { border-color: var(--ready); border-style: solid; box-shadow: 0 0 0 4px rgba(75,50,195,.35), 0 10px 26px rgba(75,50,195,.22); transform: scale(1.03); }
+.board.drop-new { outline: 3px dashed var(--ready); outline-offset: -6px; }
+.rubber { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 40; overflow: visible; }
+.rubber path { fill: none; stroke: var(--ready); stroke-width: 3; stroke-dasharray: 7 6; stroke-linecap: round; }
+.drop-hint { position: fixed; z-index: 41; margin: 0; padding: 5px 10px; border-radius: 9px; background: #1b2636; color: #fff; font-size: .82rem; font-weight: 600;
+  pointer-events: none; white-space: nowrap; box-shadow: 0 6px 18px rgba(20,40,70,.25); }
+.new-step { position: fixed; z-index: 42; display: flex; gap: 6px; padding: 6px; border-radius: 12px; background: #fff; border: 2px solid var(--ready);
+  box-shadow: 0 10px 28px rgba(75,50,195,.25); }
+.new-step input { font: inherit; width: 190px; padding: 5px 8px; border: 1px solid var(--line); border-radius: 8px; outline: none; }
+.new-step input:focus { border-color: var(--ready); }
+.new-step button { padding: 5px 12px; border: 0; border-radius: 8px; background: var(--ready); color: #fff; font-weight: 700; cursor: pointer; }
+/* an arrow is picked by a wide unseen stroke over it; the one picked is drawn strong, with a cross at its middle */
+.arrow-hit { fill: none; stroke: transparent; stroke-width: 16; pointer-events: stroke; cursor: pointer; }
+#arrow-hits .arrow-hit:hover { stroke: rgba(75,50,195,.12); }
+.arrow.picked { stroke: var(--ready); stroke-width: 4; opacity: 1; stroke-dasharray: none; animation: none; }
+.arrow-x { pointer-events: all; cursor: pointer; }
+.arrow-x circle { fill: #fff; stroke: #b4232c; stroke-width: 2; }
+.arrow-x path { stroke: #b4232c; stroke-width: 2.4; stroke-linecap: round; }
+.arrow-x:hover circle { fill: #fde8e8; }
+.arrow-x.concluded { cursor: help; }
+.arrow-x.concluded circle, .arrow-x.concluded path { stroke: var(--quiet); }

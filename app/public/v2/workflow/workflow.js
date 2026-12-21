@@ -10,8 +10,15 @@
 // What it decides is presentation of stated and concluded facts only: which column a step stands in (how many steps lead to it, at the longest), and whether a
 // step is done (its done flag holds), ready (every step that leads to it or comes before it is done) or waiting. It concludes nothing: "comes before" is the
 // world's own conclusion (in A Brake Job: "leads to" is a subproperty of it, and it is transitive), drawn when a step is pointed at.
-// What it writes: a tick on a step states (or takes back) its done flag through POST /api/town/edit, the pages' own way. A click on a step opens the same card
-// the Street opens (../street/scene/card.js), where anything about it can be said.
+// What it writes: the board is an editor (owner, 2026-12-21: "The whole thing should be a really nice workflow editor ... the bespoke editor is the conceptual
+// front end for the entire ontology"), and every gesture on it is one change of the world, said as the facts it is through POST /api/town/edit, the pages'
+// own way. The page decides nothing about what follows: the world's rules do, and the board draws their answer.
+//  - a tick on a step states (or takes back) its done flag;
+//  - a step's handle (the dot on its right edge) dragged onto another step states "<the step> leads to <that step>" (the drop hint says the fact first);
+//  - the handle dragged onto the empty board asks a name there, and states "<the step> leads to <the name>" in one change: a newcomer by that name joins the
+//    world (objectNamed, the server's own), and whatever the world then concludes it is (a step, by Domain and range) is what the board draws;
+//  - an arrow clicked is picked, and its cross takes the stated fact away (an arrow the world concluded has no cross: what it follows from is what goes);
+//  - a click on a step opens the same card the Street opens (../street/scene/card.js), where anything about it can be said or renamed.
 import { esc } from '../street/scene/svg.js';
 import { cardPopup } from '../street/scene/card.js';
 import { worldBar } from '../street/scene/worldbar.js';
@@ -43,7 +50,7 @@ const T = {
 const BOUND = new Set(Object.values(T));
 
 // ---------------------------------------------------------------------------------------------- the world, as the page reads it
-let view = null, signature = '', focus = null, litSkill = null, writing = 0;
+let view = null, signature = '', focus = null, litSkill = null, writing = 0, arrowPicked = null, gesture = null;
 const words = (key, values) => {
   const t = view?.texts?.[key];
   if (t == null) throw new Error(`The world has no page text ${key}`);
@@ -169,6 +176,7 @@ function stepHtml(s) {
   const tick = words(st === 'done' ? 'workflow-mark-undone' : 'workflow-mark-done', { step: name });
   const min = W.minutes.get(s.id);
   return `<article class="step ${st}" data-step="${esc(s.id)}" data-state="${st}" tabindex="0" aria-label="${esc(`${name}: ${status}`)}" title="${esc(words('workflow-open-card', { step: name }))}">
+    ${linking() ? `<button type="button" class="handle" data-handle="${esc(s.id)}" title="${esc(words('workflow-handle', { step: name, link: linkWords() }))}" aria-label="${esc(words('workflow-handle', { step: name, link: linkWords() }))}"></button>` : ''}
     <span class="tag before">${esc(words('workflow-before'))}</span><span class="tag after">${esc(words('workflow-after'))}</span>
     <div class="head">
       <span class="pic">${portrait(s)}</span>
@@ -192,11 +200,12 @@ function drawCards() {
     el.addEventListener('pointerleave', () => { if (Pick.hovered() === id) Pick.point(null); });
     el.addEventListener('focus', () => Pick.point(id));
     el.addEventListener('blur', () => { if (Pick.hovered() === id) Pick.point(null); });
-    el.addEventListener('click', (e) => { if (e.target.closest('.tick, .chip, .pencil-host')) return; Pick.pick(id); });
+    el.addEventListener('click', (e) => { if (e.target.closest('.tick, .chip, .pencil-host, .handle')) return; Pick.pick(id); });
     el.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target === el) Card.show(id, el); });
   }
   for (const b of box.querySelectorAll('[data-tick]')) b.addEventListener('click', (e) => { e.stopPropagation(); tick(b.dataset.tick); });
   for (const b of box.querySelectorAll('.chip')) b.addEventListener('click', (e) => { e.stopPropagation(); pickSkill(b.dataset.skill); });
+  for (const h of box.querySelectorAll('.handle')) h.addEventListener('pointerdown', (e) => startLink(e, h.dataset.handle));
   layout();
   Pick.sync((id) => cards.has(id));
   pencils(box, { ...STEP, open: (id, el) => Card.show(id, el) });
@@ -240,6 +249,22 @@ function layout() {
     return `<path class="arrow ${kind}${l.stated ? '' : ' concluded'}" d="${d}" marker-end="url(#wf-head)" data-from="${esc(l.subject)}" data-to="${esc(l.object)}"><title>${esc(`${W.label.get(l.subject)} ${l.words} ${W.label.get(l.object)}`)}</title></path>`;
   });
   $('arrow-paths').innerHTML = paths.join('');
+  // A wide, unseen stroke over each arrow, so an arrow is easy to point at and pick; the one picked wears its cross at its middle.
+  $('arrow-hits').innerHTML = W.next.map((l, n) => `<path class="arrow-hit" d="${paths[n].match(/ d="([^"]+)"/)[1]}" data-from="${esc(l.subject)}" data-to="${esc(l.object)}"><title>${esc(words('workflow-arrow-title', { from: W.label.get(l.subject), link: l.words, to: W.label.get(l.object) }))}</title></path>`).join('');
+  drawPickedArrow();
+}
+// The arrow picked: drawn strong, with its cross (a button in the drawing) at its middle when the fact is stated; a concluded one says what it follows from.
+function drawPickedArrow() {
+  const g = $('arrow-picked');
+  g.innerHTML = '';
+  for (const p of document.querySelectorAll('#arrow-paths .arrow')) p.classList.toggle('picked', !!arrowPicked && p.dataset.from === arrowPicked.from && p.dataset.to === arrowPicked.to);
+  if (!arrowPicked) return;
+  const l = W.next.find((x) => x.subject === arrowPicked.from && x.object === arrowPicked.to);
+  const path = document.querySelector(`#arrow-paths .arrow[data-from="${CSS.escape(arrowPicked.from)}"][data-to="${CSS.escape(arrowPicked.to)}"]`);
+  if (!l || !path) { arrowPicked = null; return; }
+  const m = path.getPointAtLength(path.getTotalLength() / 2), said = { from: W.label.get(l.subject), link: l.words, to: W.label.get(l.object) };
+  const title = l.stated ? words('workflow-unstate-arrow', said) : words('workflow-arrow-concluded', { ...said, rules: list(ruleLabels(l.rules ?? [])) });
+  g.innerHTML = `<g class="arrow-x${l.stated ? '' : ' concluded'}" data-from="${esc(l.subject)}" data-to="${esc(l.object)}" transform="translate(${m.x.toFixed(1)} ${m.y.toFixed(1)})" role="button" tabindex="0" aria-label="${esc(title)}"><title>${esc(title)}</title><circle r="12"/>${l.stated ? '<path d="M-4.5 -4.5 L4.5 4.5 M4.5 -4.5 L-4.5 4.5"/>' : '<path d="M-5 0 H5"/>'}</g>`;
 }
 
 function drawSkills() {
@@ -309,6 +334,131 @@ function drawFocus(before, after) {
     + section(words('workflow-after'), ordered(after), (id) => link(focus, id));
 }
 
+// ---------------------------------------------------------------------------------------------- the board as an editor: each gesture one fact
+// The link a step's handle draws is the catalog's "next" (in A Brake Job, leads to), in the world's own words; with that kind of fact out of the world the
+// steps have no handle.
+const linking = () => !!view && active(view, 'FlowArrows');
+const linkWords = () => view.properties.find((p) => p.PropertyId === T.next)?.Label ?? T.next;
+// One change of the world, said as facts: written, then the board (and the graph beside it) look again.
+async function change(ops) {
+  writing += 1;
+  try {
+    const res = await fetch('/api/town/edit', { method: 'POST', headers: { 'content-type': 'application/json', ...headers() }, body: JSON.stringify({ ops }) });
+    const body = await res.json();
+    if (!res.ok) throw new Error(body.error || `/api/town/edit answered ${res.status}`);
+    writing -= 1;
+    await look(true);
+    toParent();
+    return true;
+  } catch (e) { writing = Math.max(0, writing - 1); console.error(e); say(e.message); return false; }
+}
+// Where the pointer is: a step (not the one the link is drawn from), or the empty board, or neither.
+function dropAt(x, y, from) {
+  const el = document.elementFromPoint(x, y);
+  const step = el?.closest?.('.step[data-step]');
+  if (step) return { step: step.dataset.step };
+  if (el?.closest?.('#board') && !el.closest('.handle, button, .panel')) return { board: true };
+  return {};
+}
+// What letting go there would state, in words (the drop hint), and whether it would state anything.
+function dropSays(from, at) {
+  const f = W.label.get(from), link = linkWords();
+  if (at.step === from) return { text: words('workflow-drop-self', { step: f }) };
+  if (at.step) {
+    const to = W.label.get(at.step);
+    if (W.next.some((l) => l.subject === from && l.object === at.step)) return { text: words('workflow-drop-has', { from: f, link, to }) };
+    return { text: words('workflow-drop-link', { from: f, link, to }), ok: true };
+  }
+  if (at.board) return { text: words('workflow-drop-new', { from: f, link }), ok: true };
+  return { text: '' };
+}
+const rubber = (x1, y1, x2, y2) => {
+  const bend = Math.max(30, Math.abs(x2 - x1) * 0.45);
+  $('rubber-path').setAttribute('d', `M${x1} ${y1} C${x1 + bend} ${y1}, ${x2 - bend} ${y2}, ${x2} ${y2}`);
+};
+function hint(text, x, y) {
+  const h = $('drop-hint');
+  h.hidden = !text; h.textContent = text || '';
+  if (text) { h.style.left = `${Math.min(x + 16, innerWidth - h.offsetWidth - 8)}px`; h.style.top = `${Math.max(6, y - 40)}px`; }
+}
+function endGesture() {
+  gesture = null;
+  $('rubber').hidden = true; hint('');
+  $('board').classList.remove('drop-new');
+  for (const el of document.querySelectorAll('.step.drop-target, .step.linking')) el.classList.remove('drop-target', 'linking');
+}
+// A press on a step's handle draws a link from it: the rubber band follows the pointer, the step under it (or the empty board) is lit, and the drop hint
+// says the fact about to be stated. Letting go on a step states it; on the board, a new step is named there; anywhere else (or Escape), nothing.
+function startLink(e, from) {
+  if (e.button !== 0) return;
+  e.preventDefault(); e.stopPropagation();
+  const h = e.currentTarget, r = h.getBoundingClientRect(), x0 = r.left + r.width / 2, y0 = r.top + r.height / 2;
+  h.setPointerCapture(e.pointerId);
+  closeNewStep();
+  gesture = { from, pointer: e.pointerId };
+  cards.get(from)?.classList.add('linking');
+  $('rubber').hidden = false; rubber(x0, y0, e.clientX, e.clientY);
+  const move = (ev) => {
+    if (ev.pointerId !== gesture?.pointer) return;
+    rubber(x0, y0, ev.clientX, ev.clientY);
+    const at = dropAt(ev.clientX, ev.clientY, from), says = dropSays(from, at);
+    for (const [id, el] of cards) el.classList.toggle('drop-target', !!says.ok && id === at.step);
+    $('board').classList.toggle('drop-new', !!says.ok && !!at.board);
+    hint(says.text, ev.clientX, ev.clientY);
+  };
+  const up = (ev) => {
+    if (ev.pointerId !== gesture?.pointer) return;
+    h.removeEventListener('pointermove', move); h.removeEventListener('pointerup', up); h.removeEventListener('pointercancel', up);
+    const at = ev.type === 'pointerup' ? dropAt(ev.clientX, ev.clientY, from) : {}, says = dropSays(from, at);
+    endGesture();
+    if (!says.ok) return;
+    if (at.step) change([{ op: 'state', subject: from, property: T.next, object: at.step }]);
+    else openNewStep(from, ev.clientX, ev.clientY);
+  };
+  h.addEventListener('pointermove', move); h.addEventListener('pointerup', up); h.addEventListener('pointercancel', up);
+}
+// The name of a new step, asked where the link was let go: Enter states "<from> leads to <name>" (the newcomer joins in the same change); Escape forgets it.
+let newFrom = null;
+function openNewStep(from, x, y) {
+  newFrom = from;
+  const f = $('new-step'), input = $('new-step-name');
+  input.value = ''; input.placeholder = words('workflow-new-name'); input.setAttribute('aria-label', words('workflow-drop-new', { from: W.label.get(from), link: linkWords() }));
+  $('new-step-add').textContent = words('workflow-new-add');
+  f.hidden = false;
+  f.style.left = `${Math.max(6, Math.min(x - 20, innerWidth - f.offsetWidth - 8))}px`; f.style.top = `${Math.max(6, Math.min(y - 18, innerHeight - f.offsetHeight - 8))}px`;
+  input.focus();
+}
+function closeNewStep() { newFrom = null; $('new-step').hidden = true; }
+$('new-step').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const name = $('new-step-name').value.trim(), from = newFrom;
+  if (!name || !from) return;
+  closeNewStep();
+  await change([{ op: 'state', subject: from, property: T.next, objectNamed: name }]);
+});
+// An arrow picked (a click on it, or on its wide unseen stroke); its cross takes the stated fact away.
+function pickArrow(from, to) {
+  arrowPicked = from && to && !(arrowPicked?.from === from && arrowPicked?.to === to) ? { from, to } : null;
+  if (W) drawPickedArrow();
+}
+$('arrow-hits').addEventListener('click', (e) => { const p = e.target.closest('.arrow-hit'); if (p) { e.stopPropagation(); pickArrow(p.dataset.from, p.dataset.to); } });
+$('arrow-picked').addEventListener('click', (e) => {
+  const x = e.target.closest('.arrow-x');
+  if (!x) return;
+  e.stopPropagation();
+  if (x.classList.contains('concluded')) return;
+  arrowPicked = null;
+  change([{ op: 'unstate', subject: x.dataset.from, property: T.next, object: x.dataset.to }]);
+});
+// (the name asked for a new step goes when the pointer goes down anywhere else)
+document.addEventListener('pointerdown', (e) => { if (!$('new-step').hidden && !e.target.closest('#new-step')) closeNewStep(); }, true);
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape') return;
+  if (gesture) endGesture();
+  if (!$('new-step').hidden) closeNewStep();
+  if (arrowPicked) pickArrow(null);
+});
+
 // ---------------------------------------------------------------------------------------------- writing, and looking again
 async function tick(id) {
   const on = !W.done.has(id);
@@ -329,7 +479,7 @@ async function look(force = false) {
   const res = await fetch('/api/town', { headers: headers() });
   const v = await res.json();
   if (!res.ok) throw new Error(v.error || `/api/town answered ${res.status}`);
-  if (writing && !force) return;
+  if ((writing || gesture) && !force) return;
   const sig = JSON.stringify([v.individuals, v.links, v.isA, v.values, v.classes, v.properties.map((p) => [p.PropertyId, p.IsOutOfOntology]), v.rules.map((r) => r.IsEnabled), v.world.Label, v.texts]);
   view = v;
   if (sig === signature && !force) return;
@@ -354,6 +504,12 @@ window.workflow = {
   carried: () => W.carried.map((i) => i.id),
   kinds: () => W.kinds.map((k) => k.property),
   pick: (id) => Pick.pick(id), picked: () => Pick.picked(),
+  arrows: () => W.next.map((l) => [l.subject, l.object]),
+  arrowPicked: () => (arrowPicked ? [arrowPicked.from, arrowPicked.to] : null),
 };
 // A click on the board where no step is lets the one picked go.
-$('board').addEventListener('click', (e) => { if (!e.target.closest('.step, .skill, .chip, button, a') && Pick.picked()) Pick.pick(null); });
+$('board').addEventListener('click', (e) => {
+  if (e.target.closest('.step, .skill, .chip, button, a, .arrow-hit, .arrow-x')) return;
+  if (Pick.picked()) Pick.pick(null);
+  if (arrowPicked) pickArrow(null);
+});

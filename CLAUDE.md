@@ -93,6 +93,12 @@ repair shops and some other workflow based thing". A visualizer is an individual
 - **Each reads only `GET /api/town` and its widgets' bindings** (`GET /api/visualizers/<id>`): the terms it draws are the catalog's `binds role=Term`,
   never typed into the drawing code (the Garage's `plan.js` and the Workflow's tests hold it). What a world has that a visualizer cannot draw is listed
   at its side as carried (`unknownsInto` in `street/widgets/unknowns.js`), and a world with none of its terms opens and says so.
+- **A visualizer is an editor** (owner, 2026-12-21: "The whole thing should be a really nice workflow editor ... the bespoke editor is the conceptual front end
+  for the entire ontology, tip-to-tail"): a change is made on the picture itself, and each gesture is one change of the world said as the facts it is
+  (`POST /api/town/edit`), the page deciding nothing about what follows. The Workflow: a step's handle (the dot on its right edge) dragged onto another
+  step states "leads to" (a drop hint says the fact first), dragged onto the empty board asks a name there and states "leads to" a newcomer in one change
+  (`objectNamed`; Domain and range then makes it a step), and an arrow clicked is picked and its cross takes the stated fact away (a concluded one has no
+  cross). `node --test testing/app/workflow-editor.test.mjs`. A visualizer that can only be looked at, with every change sent to a card's form, is not done.
 - **Their pieces are shared, never copied**: the card that opens on a click (`street/scene/card.js`), a person's body (`street/scene/person.js`), the
   links drawn on hover (`street/widgets/links.js`, with `anchorOf` for a scene of its own), the list of what is carried.
 - **Every gear is one picks box** (2026-12-21; owner: "the advanced version of the settings page has both the settings AND the rules ... just one nice

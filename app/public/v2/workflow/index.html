@@ -43,6 +43,8 @@
           <marker id="wf-head" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="context-stroke"/></marker>
         </defs>
         <g id="arrow-paths"></g>
+        <g id="arrow-hits"></g>
+        <g id="arrow-picked"></g>
       </svg>
       <div id="cards" class="cards"></div>
     </div>
@@ -66,6 +68,11 @@
     </section>
   </aside>
 </main>
+<!-- The board is an editor: a link drawn from a step's handle (the rubber band and the words of the fact about to be stated), and a new step named
+     where it was let go. They stand over everything, in the page's own coordinates. -->
+<svg id="rubber" class="rubber" aria-hidden="true" hidden><path id="rubber-path" d=""/></svg>
+<p id="drop-hint" class="drop-hint" role="status" hidden></p>
+<form id="new-step" class="new-step" hidden><input id="new-step-name" autocomplete="off" spellcheck="false"><button type="submit" id="new-step-add"></button></form>
 <script type="module" src="workflow.js"></script>
 </body>
 </html>
