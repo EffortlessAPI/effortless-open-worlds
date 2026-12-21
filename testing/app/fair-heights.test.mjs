@@ -3,7 +3,8 @@
 // starts riding a ride, it should start a timer, and after 30 seconds the ride should be completed"; "The ride should have a settings for how long the
 // ride lasts"; and of the world's own clock: "I want to be able to have time based computations and conclusions": a ride's end and the seconds left are
 // derived values of the town, and who is still riding and who has finished are concluded from them at the world's clock, which can be stopped, sped
-// up or wound back; the page writes nothing when a ride ends).
+// up or wound back; a Fair page clears a finished ride from its rider: "When a player finishes a ride, it needs to remove that ride from them", "The
+// fair page should clear it").
 //
 // Too short and too tall are defined classes of the Family Fair (towns/family-fair.town.json): rows of ClassDefinitions that COMPARE two values
 // (CompareValue heightCm, CompareOp, CompareToValue minHeight / maxHeight) across isRiding. The platform writes them as formulas of the town's tables
@@ -107,7 +108,7 @@ test('on the Fair, a rider who is too short or too tall waits beside the ride un
 test('a ride is timed by the world: a drag states the start at the world\'s clock, the world works out the seconds left and who has finished, and the clock stops, speeds and winds them', { timeout: 300000 }, async () => {
   const port = 44063, app = await startApp({ port, env: { RULEBOOK_PATH: familyFair() } });
   const page = await openPage(`http://127.0.0.1:${port}/v2/fair/`);
-  const second = await openPage(`http://127.0.0.1:${port}/v2/fair/`);      // a second page on the same world: neither writes when a ride ends
+  const second = await openPage(`http://127.0.0.1:${port}/v2/fair/`);      // a second page on the same world: when a ride ends, the two clear it once between them
   const clock = (op) => app.api('POST', '/api/town/edit', { ops: [{ op: 'clock', ...op }] });
   const valueOf = (town, who, property) => town.values.find((v) => v.individual === who && v.property === property)?.value ?? null;
   const isOf = (town, who, c) => town.isA.some((m) => m.individual === who && m.class === c);
@@ -144,27 +145,24 @@ test('a ride is timed by the world: a drag states the start at the world\'s cloc
     town = await app.api('GET', '/api/town');
     assert.equal(Number(valueOf(town, 'Ivy', 'secondsLeft')), stood, 'the seconds left stand still while the clock is stopped');
     assert.ok(Math.abs((await page.run('window.fair.countdown("Ivy")')) - stood) <= 1, 'and so does the ring');
-    // Run at 10 times as fast, her ride is over in a couple of seconds: the world concludes she has finished. The pages write nothing.
-    const before = (await app.api('GET', '/api/town')).unsaved;
+    // Run at 10 times as fast, her ride is over in a couple of seconds: the world concludes she has finished, and the Fair page clears the ride from
+    // her: she has ridden it (stated), rides it no more, and her start is taken back.
     await clock({ running: true, speed: 10 });
-    await page.until('window.fair.plan().people.find((q) => q.id === "Ivy").finished', 'Ivy has finished, concluded', 20000);
-    town = await app.api('GET', '/api/town');
-    assert.ok(isOf(town, 'Ivy', 'FinishedRide') && !isOf(town, 'Ivy', 'StillRiding') && Number(valueOf(town, 'Ivy', 'secondsLeft')) <= 0, 'finished, concluded');
-    assert.ok(town.isA.some((m) => m.individual === 'Ivy' && m.class === 'FinishedRide' && !m.stated), 'nobody stated it');
-    assert.ok(town.links.some((l) => l.subject === 'Ivy' && l.property === 'isRiding' && l.object === 'BigWheel' && l.stated), 'her riding is still the fact stated');
-    assert.ok(!town.links.some((l) => l.subject === 'Ivy' && l.property === 'hasRidden'), 'no page stated that she has ridden it');
-    assert.equal(town.unsaved, before, 'nothing was written when her ride ended');
+    for (let i = 0; i < 80; i++) { town = await app.api('GET', '/api/town'); if (!town.links.some((l) => l.subject === 'Ivy' && l.property === 'isRiding' && l.object === 'BigWheel')) break; await new Promise((r) => setTimeout(r, 250)); }
+    assert.ok(!town.links.some((l) => l.subject === 'Ivy' && l.property === 'isRiding' && l.object === 'BigWheel'), 'she rides the wheel no more');
+    assert.ok(town.links.some((l) => l.subject === 'Ivy' && l.property === 'hasRidden' && l.object === 'BigWheel' && l.stated), 'she has ridden it, stated');
+    assert.equal(valueOf(town, 'Ivy', 'startedRidingAt'), null, 'and her start is taken back');
+    assert.ok(!isOf(town, 'Ivy', 'StillRiding'), 'not still riding');
     await page.until('window.fair.plan().people.find((q) => q.id === "Ivy").where !== "riding"', 'Ivy off the wheel');
     await page.until('window.fair.moment("Ivy")', 'the moment over Ivy');
     assert.equal(await page.run('window.fair.moment("Ivy")'), 'Rode Big Wheel ✓');
     assert.match(await page.run('document.getElementById("ridden").textContent'), /Ivy: Big Wheel/, 'the list of what each has ridden');
     await shot(page, 'rode.png');
-    // Wound back a minute, the world's clock is before her ride ended: she is riding again, and both pages draw her on the wheel.
+    // Wound back a minute, the ride stays cleared: what a page stated when it ended is the world's facts now, and both pages have her off the wheel.
     await clock({ running: false, speed: 1, by: -60 });
     town = await app.api('GET', '/api/town');
-    assert.ok(isOf(town, 'Ivy', 'StillRiding') && !isOf(town, 'Ivy', 'FinishedRide'), 'wound back, she is still riding');
-    await page.until('window.fair.plan().people.find((q) => q.id === "Ivy").where === "riding"', 'Ivy back on the wheel');
-    await second.until('window.fair.plan().people.find((q) => q.id === "Ivy").where === "riding"', 'and on the second page');
+    assert.ok(!isOf(town, 'Ivy', 'StillRiding') && !town.links.some((l) => l.subject === 'Ivy' && l.property === 'isRiding'), 'wound back, she is still off the wheel');
+    await second.until('window.fair.plan().people.find((q) => q.id === "Ivy").where !== "riding"', 'and off it on the second page');
     await clock({ running: true });
     // A rider who is too short gets no start and no timer: Max, taken off the Comet and dragged onto it again, is riding it (stated), in its
     // too-short line, and no start is stated for him.
@@ -217,7 +215,7 @@ test('the plan puts nobody the world says is too short or too tall in a seat, an
 // counted every stated isRiding fact, so the Comet said BUSY after both its riders had finished and stepped off.
 test('a ride is busy only while two are still riding it, on every engine: once their rides have ended by the world\'s clock it is busy no more', { timeout: 300000 }, async () => {
   const port = 44081, app = await startApp({ port, env: { RULEBOOK_PATH: familyFair() } });
-  const page = await openPage(`http://127.0.0.1:${port}/v2/fair/`);
+  let page = await openPage(`http://127.0.0.1:${port}/v2/fair/`);
   const clock = (op) => app.api('POST', '/api/town/edit', { ops: [{ op: 'clock', ...op }] });
   const busy = (town) => membersOf(town, 'BusyRide');
   try {
@@ -231,7 +229,9 @@ test('a ride is busy only while two are still riding it, on every engine: once t
     await page.until('window.fair?.plan()?.rides.find((r) => r.id === "Comet")?.busy && document.querySelector(".busy-sign")', 'the BUSY sign on the Comet');
     await new Promise((r) => setTimeout(r, 1500));
     await shot(page, 'busy-while-riding.png');
-    // Wound on 25 s: both rides have ended. They are still stated riding it, and the Comet is busy no more.
+    // With no Fair page open (one clears a finished ride from its rider), wound on 25 s: both rides have ended. They are still stated riding it, and
+    // the Comet is busy no more.
+    await page.close(); page = null;
     await clock({ by: 25 });
     for (const engine of ENGINES) {
       const town = await ask(port, engine, 'GET', '/api/town');
@@ -239,12 +239,19 @@ test('a ride is busy only while two are still riding it, on every engine: once t
       assert.ok(['Leo', 'Ivy'].every((p) => town.links.some((l) => l.subject === p && l.property === 'isRiding' && l.object === 'Comet' && l.stated)), `${engine}: still stated riding it`);
       assert.deepEqual(busy(town), [], `${engine}: a ride whose riders have finished is not busy`);
     }
-    await page.until('!window.fair.plan().rides.find((r) => r.id === "Comet").busy && !document.querySelector(".busy-sign")', 'the BUSY sign gone');
-    await new Promise((r) => setTimeout(r, 2500));
-    await shot(page, 'not-busy-after-riders-finish.png');
     // Wound back: both are riding again, and the Comet is busy again.
     await clock({ by: -20 });
     for (const engine of ENGINES) assert.deepEqual(busy(await ask(port, engine, 'GET', '/api/town')), ['Comet'], `${engine}: wound back, busy again`);
+    // A Fair page open, wound on again: their rides end, the page clears them (both have ridden the Comet), and the BUSY sign is gone.
+    page = await openPage(`http://127.0.0.1:${port}/v2/fair/`);
+    await page.until('window.fair?.plan()?.rides.find((r) => r.id === "Comet")?.busy', 'the Comet busy on the page');
+    await clock({ by: 25 });
+    await page.until('!window.fair.plan().rides.find((r) => r.id === "Comet").busy && !document.querySelector(".busy-sign")', 'the BUSY sign gone');
+    let town = null;
+    for (let i = 0; i < 60; i++) { town = await app.api('GET', '/api/town'); if (['Leo', 'Ivy'].every((p) => town.links.some((l) => l.subject === p && l.property === 'hasRidden' && l.object === 'Comet' && l.stated))) break; await new Promise((r) => setTimeout(r, 250)); }
+    assert.ok(['Leo', 'Ivy'].every((p) => town.links.some((l) => l.subject === p && l.property === 'hasRidden' && l.object === 'Comet' && l.stated) && !town.links.some((l) => l.subject === p && l.property === 'isRiding' && l.object === 'Comet')), 'both have ridden the Comet, and ride it no more');
+    await new Promise((r) => setTimeout(r, 2500));
+    await shot(page, 'not-busy-after-riders-finish.png');
     assert.deepEqual(await page.errors(), []);
-  } finally { await page.close(); app.stop(); }
+  } finally { if (page) await page.close(); app.stop(); }
 });

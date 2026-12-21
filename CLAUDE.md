@@ -872,7 +872,8 @@ runtime - so that we can reclaim that whole top computed by section".
 ## Values worked out by a formula, and the world's own clock (2026-12-20)
 
 Owner, 2026-12-20: "I want to be able to have time based computations and conclusions", and "the full rulebook capabilities in the UI". Decided:
-derived values are RULEBOOK FORMULAS; NOW() is THE WORLD'S OWN CLOCK, never the wall clock; a finished ride is CONCLUDED, never written by a page.
+derived values are RULEBOOK FORMULAS; NOW() is THE WORLD'S OWN CLOCK, never the wall clock; a finished ride is CONCLUDED (and, since the owner's word of the
+same evening, then CLEARED by the Fair page: below).
 
 - **A derived value is a Properties row with a `ValueFormula`** (the stored rulebook's column; `formula` of a value property in a town file;
   `erb:valueFormula` in OWL; `ERBFields.ValueFormula` on the town's tables). The formula is in the ontology's own names (`{{heightCm}}`,
@@ -891,7 +892,11 @@ derived values are RULEBOOK FORMULAS; NOW() is THE WORLD'S OWN CLOCK, never the 
   reading), and what an engine keeps is kept for the rows AND that instant. Stopped, nothing depends on the time outside. Never cache a value that
   reads the clock: the tables never mark one `Cache` (a write refills a cache; time passing writes nothing).
 - **The Fair is timed by conclusions**: `rideEndsAt`, `secondsLeft`, `rideIsOn` (towns/family-fair.town.json), `StillRiding` and `FinishedRide`.
-  A drag states `startedRidingAt` at the world's now; a finished rider steps off with "Rode the Comet"; the page writes nothing when a ride ends.
+  A drag states `startedRidingAt` at the world's now; a finished rider steps off with "Rode the Comet". **The Fair page clears a finished ride**
+  (owner, 2026-12-20: "When a player finishes a ride, it needs to remove that ride from them"; asked whether the page or the server should: "The fair
+  page should clear it"): once the world concludes `FinishedRide`, `clearFinished` in `v2/fair/fair.js` states `hasRidden`, takes back the stated
+  riding link (either end) and the start, in one change. It happens while a Fair page is open: a world nobody looks at keeps a finished ride until
+  one does, and a wound-back clock does not put a cleared rider back on. `node --test testing/app/fair-finished-ride-cleared.test.mjs`.
   **BUSY counts who is still riding** (`BusyRide` `OnClass` `StillRiding`, as BigSchool counts Students): a rider whose ride is over, or who never
   started (the file's own riders), is riding it and is not counted, so the opening Comet is not busy until two are started on it
   (`fair-heights.test.mjs`). The Fairgoer widget binds `rideIsOn` (the countdown runs while it is true), so it is no carried fact.

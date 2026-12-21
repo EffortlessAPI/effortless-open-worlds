@@ -8,8 +8,11 @@
 // started riding at the world's now (startedAt, read off the world's own clock), and the world works out when the ride ends and how many seconds are
 // left at its clock (derived values), and concludes who is still riding and who has finished. A ring counts the world's seconds left down over a
 // rider (drawn smoothly between two looks, at the clock's speed: drawing only); a rider the world concludes has finished steps off onto the green
-// with "Rode the Comet" over them. The page writes nothing when a ride ends: stop the world's clock and every ride stands still, speed it up and
-// they run faster, wind it back and the riders are back on. A rider with no start in the world (one the world file states riding) has no countdown.
+// with "Rode the Comet" over them, and the page clears the ride from them (owner, 2026-12-20: "When a player finishes a ride, it needs to remove that
+// ride from them"; asked whether the Fair page or the server should, "The fair page should clear it"): it states that they have ridden it and takes
+// back their riding it and its start (clearFinished). So it happens while a Fair page is open: a world nobody looks at keeps a finished ride until one
+// does. Stop the world's clock and every ride stands still, speed it up and they run faster. A rider with no start in the world (one the world file
+// states riding) has no countdown.
 //
 // Shared with the Street, never copied: the drawing helpers (../street/scene/svg.js), a person's body (../street/scene/person.js), one individual's card
 // (../street/scene/card.js) and its edit pencil (../street/scene/pencil.js), the links drawn on hover (the LinksOnHover widget, ../street/widgets/links.js) and the list of what is not drawn (the Unknowns
@@ -769,6 +772,33 @@ function carriedList() {
   aside.hidden = !plan.carried.length && !plan.carriedKinds.length;
 }
 
+// A rider the world concludes has finished a ride (the plan's rode: FinishedRide, on a ride they fit) has the ride cleared from them, in one change: they
+// have ridden it (stated, unless it is), they are riding it no more (the stated link, from either end: isRiding, or the ride's isRiddenBy), and its start
+// is taken back. Once per rider and ride while the change is on its way; a change refused is said (unless another page cleared it first), and tried
+// again at the next look.
+const clearing = new Set();
+function clearFinished(p) {
+  const T = p.terms;
+  for (const q of p.people) {
+    if (!q.rode) continue;
+    const key = `${q.id}|${q.rode}`;
+    if (clearing.has(key)) continue;
+    const stated = (property, subject, object) => view.links.some((l) => l.property === property && l.subject === subject && l.object === object && l.stated);
+    const ops = [];
+    if (!stated(T.hasRidden, q.id, q.rode)) ops.push({ op: 'state', subject: q.id, property: T.hasRidden, object: q.rode });
+    if (stated(T.rides, q.id, q.rode)) ops.push({ op: 'unstate', subject: q.id, property: T.rides, object: q.rode });
+    if (stated(T.riders, q.rode, q.id)) ops.push({ op: 'unstate', subject: q.rode, property: T.riders, object: q.id });
+    for (const v of view.values.filter((x) => x.property === T.startedAt && x.individual === q.id)) ops.push({ op: 'unstate', subject: q.id, property: T.startedAt, value: v.value });
+    if (!ops.some((o) => o.op === 'unstate' && o.property !== T.startedAt)) continue;     // (riding it by a conclusion only: nothing stated to take back)
+    clearing.add(key);
+    // (another page on the same world may have cleared it first: a change refused is an error only while the ride is still there to clear)
+    edit(ops).catch(async (e) => {
+      await look().catch(() => null);
+      if (plan?.people.find((x) => x.id === q.id)?.rode === q.rode) { console.error(e); say(e.message); }
+    }).finally(() => clearing.delete(key));
+  }
+}
+
 // ------------------------------------------------------------------------------------------------ the world, looked at every couple of seconds
 async function look() {
   const res = await fetch('/api/town', { headers: headers() });
@@ -776,6 +806,7 @@ async function look() {
   if (!res.ok) throw new Error(next.error || `/api/town answered ${res.status}`);
   view = next; lookedAt = Date.now();
   const p = fairPlan(view, BINDINGS), key = JSON.stringify([p, view.links, view.isA, view.values, view.world?.Label, view.texts?.['fair-title']]);
+  clearFinished(p);
   Card.lookAgain();
   if (key === seen) return;
   Bar.lookAgain();                                   // (the world changed: the bar's counts and who could join with it)
