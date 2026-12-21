@@ -95,8 +95,9 @@ function places() {
   for (const r of plan.residents) {
     const side = sideOf(r.ward);
     if (side === null) { loose.push(r.id); continue; }
-    const k = count[side]++, row = Math.floor(k / 4), col = k % 4;
-    at.set(r.id, { x: side === 0 ? 560 - col * 84 - row * 30 : 940 + col * 84 + row * 30, y: FEET - row * 84, s: PERSON, where: 'square' });
+    // (140 apart: the label under a resident, "represented by <councillor>", is about 125 wide; at 84 two neighbours' labels printed over each other)
+    const k = count[side]++, row = Math.floor(k / 3), col = k % 3;
+    at.set(r.id, { x: side === 0 ? 560 - col * 140 - row * 70 : 940 + col * 140 + row * 70, y: FEET - row * 84, s: PERSON, where: 'square' });
   }
   loose.forEach((id, k) => at.set(id, { x: 700 + (k % 2 ? 1 : -1) * (40 + Math.floor(k / 2) * 60), y: FEET + 10, s: PERSON, where: 'square' }));
   plan.onSteps.forEach((id, k) => at.set(id, { x: 540 + k * 64, y: STEP_FEET, s: PERSON, where: 'steps' }));
