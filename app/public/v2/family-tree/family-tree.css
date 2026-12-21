@@ -53,6 +53,13 @@ h1 { margin: 0; font-size: 1.35rem; }
 .person.related .ring { stroke: var(--accent); stroke-width: 4; }
 .person.picked .ring { stroke: var(--accent); stroke-width: 5; }
 .person .halo { fill: none; stroke-width: 6; opacity: 0; }
+/* A pet at its person's feet (the widget Pets): a small ring with its face, its name under it. */
+.pet { cursor: default; }
+.pet .ring { fill: #fff; stroke: #6b4a2b; stroke-width: 2; }
+.pet .halo { fill: none; stroke-width: 5; opacity: 0; }
+.pet.related .ring, .pet.picked .ring { stroke: var(--accent); stroke-width: 3.5; }
+.pet .initial { font: 700 11px Figtree, system-ui, sans-serif; fill: #1c2a3a; text-anchor: middle; }
+.pet .name { font: 800 10px Figtree, system-ui, sans-serif; fill: #1c2a3a; text-anchor: middle; paint-order: stroke; stroke: #ffffffdd; stroke-width: 3.5px; stroke-linejoin: round; }
 .person.ancestor .halo { opacity: 1; stroke: var(--gold); filter: drop-shadow(0 0 6px rgb(242 176 30 / 0.9)); animation: glow 1.6s ease-in-out infinite alternate; }
 .person.descendant .halo { opacity: 1; stroke: var(--kin); filter: drop-shadow(0 0 5px rgb(46 157 107 / 0.8)); }
 @keyframes glow { from { stroke-width: 5; } to { stroke-width: 8; } }

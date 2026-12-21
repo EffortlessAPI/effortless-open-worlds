@@ -10,6 +10,12 @@
 //   Couples      somebody's spouse (spouseOf)
 //   SiblingBar   somebody's sibling (siblingOf): a sibling whose parents the world does not say hangs under the same bar as the one they are a sibling of
 //   Lineage      who is an ancestor and a grandparent of whom (ancestorOf, grandparentOf): what lights when somebody is picked
+//   Pets         a pet (pet) and whose pet it is (petOf): it sits at the feet of the one it is the pet of, read one way round (the pet's own link)
+//
+// WHAT THE CATALOG SAYS THE TREE IMPLEMENTS (owner, 2026-12-21, of video 08: "every picture draws exactly the widgets the catalog says it implements, and
+// lists the rest"). The bindings are the widgets the catalog states the Family Tree implements, and nothing else: a widget it does not state is not drawn
+// (its roles name no term, so what it would have drawn is carried and listed at the side), as the street does with a widget whose required terms the
+// world lacks. Without Generations the tree has nobody to draw. A widget the catalog states and whose role it does not bind is an error that says so.
 //
 // THE GENERATIONS. A parent is one row above each child: a child is a row below the lowest of its parents (the longest line of parents down to it), and a
 // parent with no parents of their own stands one row above their lowest child (somebody who married in stands beside the one they married). Somebody with no parent and no child of their own
@@ -17,19 +23,23 @@
 // so the youngest of every family stand side by side. A person nothing places is `loose`: drawn apart, under the tree, never guessed into it.
 // Each row is in an order the families make: couples side by side, children under their parents, each family's children in the world's order.
 export function familyTreePlan(view, bindings) {
+  if (!bindings || typeof bindings !== 'object') throw new Error('The Family Tree needs the catalog\'s bindings of its widgets');
   const term = (widget, role) => {
-    const t = bindings?.[widget]?.roles?.[role];
-    if (!t) throw new Error(`The catalog says nothing of the role ${role} of the widget ${widget}`);
+    if (!bindings[widget]) return null;                    // (a widget the catalog does not say the tree implements: not drawn)
+    const t = bindings[widget].roles?.[role];
+    if (!t) throw new Error(`The catalog says nothing of the role ${role} of the widget ${widget}, which it says the Family Tree implements`);
     return t;
   };
   const T = {
     person: term('Generations', 'person'), parentOf: term('Generations', 'parentOf'), born: term('Generations', 'born'),
     spouseOf: term('Couples', 'spouseOf'), siblingOf: term('SiblingBar', 'siblingOf'),
     ancestorOf: term('Lineage', 'ancestorOf'), grandparentOf: term('Lineage', 'grandparentOf'),
+    pet: term('Pets', 'pet'), petOf: term('Pets', 'petOf'),
   };
+  const implemented = ['Generations', 'Couples', 'SiblingBar', 'Lineage', 'Pets'].filter((w) => bindings[w]);
   for (const key of ['individuals', 'isA', 'links', 'values']) if (!Array.isArray(view?.[key])) throw new Error(`The world's answer has no list of ${key}`);
   const who = new Map(view.individuals.map((i, n) => [i.id, { ...i, n }]));
-  const isPerson = new Set(view.isA.filter((m) => m.class === T.person).map((m) => m.individual));
+  const isPerson = new Set(T.person ? view.isA.filter((m) => m.class === T.person).map((m) => m.individual) : []);
   const people = view.individuals.filter((i) => isPerson.has(i.id)).map((i) => i.id);
   const among = (l) => isPerson.has(l.subject) && isPerson.has(l.object) && l.subject !== l.object;
   const linksOf = (property) => view.links.filter((l) => l.property === property && among(l));
@@ -135,8 +145,15 @@ export function familyTreePlan(view, bindings) {
   }));
   const face = (id) => ({ id, label: who.get(id).label ?? id, image: who.get(id).image ?? null });
   const person = (id) => ({ ...face(id), generation: gen.has(id) ? gen.get(id) : null, placedBy: placedBy.get(id) ?? null, born: valueOf(T.born, id) });
-  const carried = view.individuals.filter((i) => !isPerson.has(i.id)).map((i) => face(i.id));
-  const read = new Set(Object.values(T));
+  // A pet sits at the feet of the one it is the pet of, by its own link to somebody on the tree (Pets: pet, petOf); any other pet is carried.
+  const isPet = new Set(T.pet ? view.isA.filter((m) => m.class === T.pet).map((m) => m.individual) : []);
+  const pets = T.pet ? order(view.individuals.map((i) => i.id).filter((id) => isPet.has(id) && !isPerson.has(id))).map((id) => {
+    const l = view.links.find((x) => x.property === T.petOf && x.subject === id && gen.has(x.object));
+    return l ? { ...face(id), of: l.object, state: l.stated ? 'stated' : 'concluded' } : null;
+  }).filter(Boolean) : [];
+  const drawnPet = new Set(pets.map((p) => p.id));
+  const carried = view.individuals.filter((i) => !isPerson.has(i.id) && !drawnPet.has(i.id)).map((i) => face(i.id));
+  const read = new Set(Object.values(T).filter(Boolean));
   const kinds = new Map();
   for (const f of [...view.links, ...view.values]) {
     if (read.has(f.property)) continue;
@@ -144,10 +161,10 @@ export function familyTreePlan(view, bindings) {
     k.count += 1; kinds.set(f.property, k);
   }
   // Whether the world's ontology has the lineage's kinds of fact in it (a kind that is out keeps its facts, and none of them holds): the tree offers to bring one in.
-  const inOntology = (property) => view.properties?.find((p) => p.PropertyId === property)?.IsOutOfOntology !== true;
+  const inOntology = (property) => property !== null && view.properties?.find((p) => p.PropertyId === property)?.IsOutOfOntology !== true;
   return {
     terms: T, people: order(placed).map(person), lineageIn: { ancestorOf: inOntology(T.ancestorOf), grandparentOf: inOntology(T.grandparentOf) }, loose: order(people.filter((p) => !gen.has(p))).map(person), rows, couples, families: [...families.values()],
-    halves, lineage, carried, carriedKinds: [...kinds.values()], none: !parentLinks.length && !couples.length,
+    halves, lineage, pets, carried, carriedKinds: [...kinds.values()], none: !parentLinks.length && !couples.length, implemented,
   };
 }
 

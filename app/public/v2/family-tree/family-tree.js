@@ -36,7 +36,7 @@ const BINDINGS = await (async () => {
 })();
 
 // ------------------------------------------------------------------------------------------------ the scene's measures
-const SLOT = 118, TOP = 92, ROW_H = 160, FEET = 106, PERSON = 1.2, HEAD = 45 * PERSON + 2, TRUNK = 130, GROUND = 64, MIN_W = 1300;
+const SLOT = 118, TOP = 92, ROW_H = 160, FEET = 106, PERSON = 1.2, HEAD = 45 * PERSON + 2, TRUNK = 130, GROUND = 64, MIN_W = 1300, PET_DX = 30, PET_UP = 17;
 const feetOf = (g) => TOP + g * ROW_H + FEET;
 
 const svg = $('tree');
@@ -44,6 +44,7 @@ const layers = {};
 for (const name of ['back', 'tree', 'branches', 'lines', 'bonds', 'people', 'links', 'link-words', 'drag']) layers[name] = mk('g', { id: `layer-${name}` }, svg);
 const defs = mk('defs', {}, svg);
 mk('circle', { r: 16 }, mk('clipPath', { id: 'face' }, defs));
+mk('circle', { r: 12 }, mk('clipPath', { id: 'pet-face' }, defs));
 for (const [kind, size] of [['stated', 7], ['concluded', 6], ['bad', 5]]) {       // the arrowheads of the links widget (the graph's own)
   const m = mk('marker', { id: `rel-arrow-${kind}`, class: `rel-arrow ${kind}`, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: size, markerHeight: size, orient: 'auto-start-reverse' }, defs);
   mk('path', { d: 'M0 0L10 5L0 10z' }, m);
@@ -84,6 +85,8 @@ function layout() {
   for (const p of plan.people) target.set(p.id, { x: lay.x.get(p.id) + shift, y: feetOf(p.generation) });
   const bench = { x: 70, w: benchW + 80, y: TOP + rowsH + 92 };
   plan.loose.forEach((p, i) => target.set(p.id, { x: bench.x + 40 + SLOT / 2 + i * SLOT, y: bench.y }));
+  // A pet sits at the feet of the one it is the pet of, a little to their right (Pets, when the catalog says the tree implements it).
+  for (const q of plan.pets) { const o = target.get(q.of); if (o) target.set(q.id, { x: o.x + PET_DX, y: o.y }); }
   const branches = lay.rows.map((r) => { const xs = r.ids.map((id) => target.get(id).x); return { generation: r.generation, x0: Math.min(...xs) - SLOT / 2 - 10, x1: Math.max(...xs) + SLOT / 2 + 10, y: feetOf(r.generation) }; });
   L = { W, H, target, branches, bench, trunk: W / 2 };
 }
@@ -190,16 +193,30 @@ function makePerson(q) {
   return { g, parts, born };
 }
 function syncPeople() {
-  const want = new Map([...plan.people, ...plan.loose].map((q) => [q.id, q]));
-  for (const [id, t] of things) if (!want.has(id) || t.sig !== `${want.get(id).label}|${want.get(id).image}`) { t.g.remove(); things.delete(id); people.delete(id); }
+  const want = new Map([...plan.people, ...plan.loose, ...plan.pets.map((q) => ({ ...q, pet: true }))].map((q) => [q.id, q]));
+  const sigOf = (q) => `${q.pet ? 'pet' : 'person'}|${q.label}|${q.image}`;
+  for (const [id, t] of things) if (!want.has(id) || t.sig !== sigOf(want.get(id))) { t.g.remove(); things.delete(id); people.delete(id); }
   for (const [id, q] of want) {
     let t = things.get(id);
     const to = L.target.get(id);
-    if (!t) { t = { ...makePerson(q), sig: `${q.label}|${q.image}`, x: to.x, y: to.y }; things.set(id, t); people.set(id, t); wire(id, t); }
+    if (!t) { t = { ...(q.pet ? makePet(q) : makePerson(q)), sig: sigOf(q), x: to.x, y: to.y }; things.set(id, t); people.set(id, t); if (!q.pet) wire(id, t); }
     t.tx = to.x; t.ty = to.y;
-    t.born.textContent = q.born != null ? words('tree-born', { year: q.born }) : '';
+    if (t.born) t.born.textContent = q.born != null ? words('tree-born', { year: q.born }) : '';
     t.g.querySelector(':scope > title').textContent = describe(id);
   }
+}
+// A pet: its face in a small ring at its person's feet, its name under it, and a pencil to its card (Pets: when the catalog says the tree implements it).
+function makePet(q) {
+  const g = mk('g', { class: 'thing pet', 'data-thing': q.id, 'data-pet': q.id, 'data-pet-of': q.of }, layers.people);
+  const head = mk('g', { class: 'head' }, g);
+  mk('circle', { class: 'halo', r: 17 }, head);
+  mk('circle', { class: 'ring', r: 13 }, head);
+  const initial = mk('text', { class: 'initial', y: 4 }, head); initial.textContent = String(q.label).slice(0, 1);
+  if (q.image) { const img = mk('image', { href: q.image, x: -12, y: -12, width: 24, height: 24, preserveAspectRatio: 'xMidYMin slice', 'clip-path': 'url(#pet-face)' }, head); img.setAttribute('referrerpolicy', 'no-referrer'); }
+  const name = mk('text', { class: 'name', y: 26 }, g); name.textContent = q.label;
+  pencil(g, { x: 11, y: -11, r: 7, label: q.label, open: (el) => Card.show(q.id, el) });
+  mk('title', {}, g);
+  return { g, parts: null, born: null, pet: true };
 }
 // What a person's hover says: every fact about them that holds, in the world's words.
 function describe(id) {
@@ -445,7 +462,7 @@ setInterval(guard, 2500);
 
 // ------------------------------------------------------------------------------------------------ the scene's motion
 const scene = { svg, layers, defs, people, anchorOf, L: null };
-function anchorOf(id) { const t = things.get(id); return t ? { x: t.x, y: t.y - HEAD, r: 17 * PERSON + 2 } : null; }
+function anchorOf(id) { const t = things.get(id); return t ? (t.pet ? { x: t.x, y: t.y - PET_UP, r: 15 } : { x: t.x, y: t.y - HEAD, r: 17 * PERSON + 2 }) : null; }
 Links.install(scene);
 let last = performance.now();
 function frame(now) {
@@ -461,6 +478,7 @@ function frame(now) {
       if (d > 0.3) { t.x += ((t.tx - t.x) / d) * step; t.y += ((t.ty - t.y) / d) * step; walking = true; } else { t.x = t.tx; t.y = t.ty; }
     }
     const bob = walking ? Math.abs(Math.sin(now / 120)) * -2 : Math.sin(now / 800 + id.length) * 0.7;
+    if (t.pet) { t.g.setAttribute('transform', `translate(${t.x.toFixed(1)} ${(t.y - PET_UP + bob * 1.5).toFixed(1)})`); continue; }
     t.g.setAttribute('transform', `translate(${t.x.toFixed(1)} ${(t.y - HEAD + bob).toFixed(1)})`);
     const swing = walking ? Math.sin(now / 120) * 24 : 0;
     t.parts.legL.setAttribute('transform', `translate(-4 33) rotate(${swing.toFixed(1)})`);
