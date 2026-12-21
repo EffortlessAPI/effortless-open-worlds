@@ -108,7 +108,7 @@ html.in-frame body { padding: 0; background: #fff; }
 html.in-frame header { padding: 4px 12px; }
 html.in-frame header h1, html.in-frame .lede { display: none; }
 html.in-frame #map { border: 0; border-radius: 0; }
-html.in-frame .map-carried { right: 54px; }
+html.in-frame .map-carried { top: 54px; right: 10px; }
 html.in-frame .lineage { margin: 6px 10px; }
 html.in-frame #message:empty { display: none; }
 @media (prefers-reduced-motion: reduce) { .ripple, .person.ancestor .halo, .car .zz { animation: none; } }

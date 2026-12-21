@@ -160,6 +160,7 @@ test('the map is the editor: dragged from the list, a parent; a year typed under
   const page = await openPage('http://127.0.0.1:43469/v2/family-map/');
   const settled = (id) => page.until(`(() => { const a = window.familyMap.at(${JSON.stringify(id)}); return a && !a.hidden && Math.abs(a.x - a.tx) < 1 && Math.abs(a.y - a.ty) < 1; })()`, `${id} in place`);
   try {
+    await page.size(1500, 1000);                         // (the whole map in the window: a drag is made on what can be seen)
     await page.until('window.familyMap?.plan() && document.querySelectorAll(".person").length === 10', 'the map');
     // Pip, who is no person, waits at the front door of Flat 4B: in front of the building, above the row of the people who live there.
     await settled('Pip');

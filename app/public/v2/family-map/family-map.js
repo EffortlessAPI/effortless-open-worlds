@@ -39,7 +39,7 @@ const BINDINGS = await (async () => {
 })();
 
 // ------------------------------------------------------------------------------------------------ the scene's measures
-const H = 760, HORIZON = 400, BASE = 560, FEET = 628, ROAD = 694, SLOT = 64, HEAD = 47, CLOUD_FEET = 178, CAR_SPEED = 300, WALK = 150;
+const H = 700, HORIZON = 340, BASE = 500, FEET = 578, ROAD = 640, SLOT = 72, PERSON = 1.2, HEAD = 47 * PERSON, CLOUD_FEET = 158, CAR_SPEED = 300, WALK = 150;
 const svg = $('map');
 const layers = {};
 for (const name of ['sky', 'land', 'places', 'road', 'cars', 'cloud', 'people', 'clashes', 'links', 'link-words', 'night', 'drag']) layers[name] = mk('g', { id: `layer-${name}` }, svg);
@@ -73,7 +73,7 @@ const nowHour = () => { const n = worldNowOf(view?.clock, readAt); if (!n) retur
 
 // Where everything stands: each part of the map and its places across, each person in front of the place they live, visitors beside them.
 function layout() {
-  const lay = mapLayout(plan, { slot: SLOT, gap: 90, margin: 40, minWidth: 1500, roomFor: 2 });
+  const lay = mapLayout(plan, { slot: SLOT, gap: 90, margin: 40, minWidth: 1500, roomFor: 1 });
   const W = lay.width;
   const cloud = { x: W / 2, w: Math.max(240, plan.cloud.length * SLOT + 90) };
   const target = new Map();
@@ -216,7 +216,7 @@ const things = new Map();         // id -> { g, parts, x, y, hidden, sig }
 const people = new Map();         // what the links widget lights and steps back
 function makePerson(q) {
   const g = mk('g', { class: `thing person${q.isPerson ? '' : ' pet'}`, 'data-thing': q.id, 'data-person': q.id }, layers.people);
-  const inner = mk('g', { class: 'figure' }, g);
+  const inner = mk('g', { class: 'figure', transform: `scale(${PERSON})` }, g);
   const parts = q.isPerson ? bodyOf(inner, q.id) : null;
   const head = mk('g', { class: 'head' }, inner);
   mk('circle', { class: 'halo', r: 22 }, head);
@@ -642,7 +642,7 @@ setInterval(guard, 2500);
 const scene = { svg, layers, defs, people, anchorOf, L: null, bowOf: (A, B) => 24 + Math.abs(B.x - A.x) * 0.26 };
 function anchorOf(id) {
   const t = things.get(id);
-  if (t && !t.hidden) return { x: t.x, y: t.y - HEAD - (personOf(id)?.isPerson ? 0 : -24), r: 19 };
+  if (t && !t.hidden) return { x: t.x, y: t.y - HEAD - (personOf(id)?.isPerson ? 0 : -26 * PERSON), r: 19 * PERSON };
   for (const c of cars.values()) if (c.aboard.has(id)) return { x: c.x, y: ROAD - 34, r: 12 };
   const p = places.get(id);
   if (p) return { x: L.lay.place.get(id), y: BASE - 60, r: 40 };
@@ -676,7 +676,7 @@ function frame(now) {
         }
       }
       t.g.style.display = t.hidden && drag?.t !== t ? 'none' : '';
-      const q = personOf(id), lift = q && !q.isPerson ? -26 : 0;
+      const q = personOf(id), lift = q && !q.isPerson ? -26 * PERSON : 0;
       const bob = walking ? Math.abs(Math.sin(now / 120)) * -2 : Math.sin(now / 800 + id.length) * 0.7;
       t.g.setAttribute('transform', `translate(${t.x.toFixed(1)} ${(t.y - HEAD - lift + bob).toFixed(1)})`);
       if (t.parts) {
