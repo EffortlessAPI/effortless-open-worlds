@@ -12,7 +12,7 @@ import { widgetBindings, visualizers } from '../../app/lib/catalog.mjs';
 const STREET = path.join(PROJECT, 'app/public/v2/street');
 const catalogFile = () => JSON.parse(fs.readFileSync(path.join(PROJECT, 'towns/administration.town.json'), 'utf8'));
 const planWith = (() => { const module = { exports: {} }; new Function('module', fs.readFileSync(path.join(STREET, 'plan.js'), 'utf8'))(module); return module.exports.plan; })();
-const NS = 'https://effortlessapi.github.io/effortless-rulebooks/ns/towns#';
+const NS = 'https://effortlessapi.github.io/effortless-open-worlds/ns/towns#';
 
 test('plan.js and the widgets name no term of the town as a string', () => {
   const bindings = widgetBindings(catalogFile());

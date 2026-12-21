@@ -20,13 +20,13 @@ database, load it with its generated reset script, `./start.sh`.
 Build after a change to the rules (the rulebook, `effortless-rulebook/effortless-rulebook.json`):
 
 ```bash
-npm install -g @effortlessapi/cli      # once: the effortless CLI (Node is all it needs)
+npm install -g @effortlessapi/cli      # once: the effortless CLI (open source, MIT; Node is all it needs)
 tools/build.sh                         # every step of effortless.json, then the database loaded again
 ```
 
-Of the build's steps, all but four call the hosted Effortless catalog tools (`compile-rulebook`,
-`rulebook-to-postgres`, `rulebook-to-typescript`, `rulebook-to-ontology` and the rest): free, and reached by the CLI
-over the network. The other four are this repository's own scripts in [`tools/`](../tools/), over the Python in
+Of the build's steps, all but four call the Effortless tools (`compile-rulebook`, `rulebook-to-postgres`,
+`rulebook-to-typescript`, `rulebook-to-ontology` and the rest), which the CLI reaches over the network. They are free
+to use, with no account and no licence. The other four are this repository's own scripts in [`tools/`](../tools/), over the Python in
 [`app/platform/`](../app/platform/README.md):
 
 - `/ontology`: [`tools/ontology-to-owl.py`](../tools/ontology-to-owl.py) writes the ontology as OWL;
@@ -56,7 +56,7 @@ node --test testing/app/street.test.mjs          # needs Google Chrome
 
 | What | Needs |
 |---|---|
-| The Excel stop's export and import, the LinkML stop | The network: they call hosted catalog tools through the `effortless` CLI, which `npm install` brings with the app |
+| The Excel stop's export and import, the LinkML stop | The network: they call the Effortless tools through the `effortless` CLI, which `npm install` brings with the app |
 | Ask HermiT | Docker with the `obolibrary/robot` image, or the network once (a private Java runtime and ROBOT are fetched) |
 | The Rulebook stop | Docker, or without it a local run of the same editor; a first start takes a few minutes |
 | Discuss | `ANTHROPIC_API_KEY` in the environment |

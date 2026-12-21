@@ -1237,27 +1237,27 @@
     [
       "Dwelling",
       "requiresTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#Person"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Person"
     ],
     [
       "Dwelling",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#isSpouseOf"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isSpouseOf"
     ],
     [
       "Dwelling",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#isParentOf"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isParentOf"
     ],
     [
       "Dwelling",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#hasAddress"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#hasAddress"
     ],
     [
       "Dwelling",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#Student"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Student"
     ],
     [
       "Dwelling",
@@ -1292,12 +1292,12 @@
     [
       "Place",
       "requiresTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#Building"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Building"
     ],
     [
       "Place",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#School"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#School"
     ],
     [
       "Place",
@@ -1317,7 +1317,7 @@
     [
       "Lane",
       "requiresTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#hasAddress"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#hasAddress"
     ],
     [
       "Lane",
@@ -1342,12 +1342,12 @@
     [
       "DailyTrip",
       "requiresTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#attends"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#attends"
     ],
     [
       "DailyTrip",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#teaches"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#teaches"
     ],
     [
       "DailyTrip",
@@ -1367,7 +1367,7 @@
     [
       "Ride",
       "requiresTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#BigSchoolStudent"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#BigSchoolStudent"
     ],
     [
       "Ride",
@@ -1382,7 +1382,7 @@
     [
       "Gathering",
       "requiresTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#isFriendOf"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isFriendOf"
     ],
     [
       "Gathering",
@@ -1397,7 +1397,7 @@
     [
       "Quarrel",
       "requiresTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#isSiblingOf"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isSiblingOf"
     ],
     [
       "Quarrel",
@@ -1412,12 +1412,12 @@
     [
       "Sign",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#BigSchool"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#BigSchool"
     ],
     [
       "Sign",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#EmptyBuilding"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#EmptyBuilding"
     ],
     [
       "Sign",
@@ -1437,17 +1437,17 @@
     [
       "Badge",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#Student"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Student"
     ],
     [
       "Badge",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#BigSchoolStudent"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#BigSchoolStudent"
     ],
     [
       "Badge",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#hasGradeLevel"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#hasGradeLevel"
     ],
     [
       "Badge",
@@ -1472,7 +1472,7 @@
     [
       "Ring",
       "requiresTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#hasFavoriteColor"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#hasFavoriteColor"
     ],
     [
       "Ring",
@@ -1487,7 +1487,7 @@
     [
       "Act",
       "requiresTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#isJuggler"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isJuggler"
     ],
     [
       "Act",
@@ -1722,17 +1722,17 @@
     [
       "StepCard",
       "requiresTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/process#Step"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/process#Step"
     ],
     [
       "StepCard",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/process#isDone"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/process#isDone"
     ],
     [
       "StepCard",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/process#takesMinutes"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/process#takesMinutes"
     ],
     [
       "StepCard",
@@ -1757,12 +1757,12 @@
     [
       "FlowArrows",
       "requiresTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/process#leadsTo"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/process#leadsTo"
     ],
     [
       "FlowArrows",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/process#comesBefore"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/process#comesBefore"
     ],
     [
       "FlowArrows",
@@ -1782,12 +1782,12 @@
     [
       "SkillChips",
       "requiresTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/process#needsSkill"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/process#needsSkill"
     ],
     [
       "SkillChips",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/process#Skill"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/process#Skill"
     ],
     [
       "SkillChips",
@@ -1807,22 +1807,22 @@
     [
       "Workshop",
       "requiresTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#Garage"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Garage"
     ],
     [
       "Workshop",
       "requiresTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#Bay"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Bay"
     ],
     [
       "Workshop",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#hasBay"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#hasBay"
     ],
     [
       "Workshop",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#worksAt"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#worksAt"
     ],
     [
       "Workshop",
@@ -1847,7 +1847,7 @@
     [
       "Workshop",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#ClosedGarage"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#ClosedGarage"
     ],
     [
       "Workshop",
@@ -1862,32 +1862,32 @@
     [
       "ParkedVehicle",
       "requiresTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#Vehicle"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Vehicle"
     ],
     [
       "ParkedVehicle",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#isParkedIn"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isParkedIn"
     ],
     [
       "ParkedVehicle",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#Car"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Car"
     ],
     [
       "ParkedVehicle",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#Truck"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Truck"
     ],
     [
       "ParkedVehicle",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#hasPlate"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#hasPlate"
     ],
     [
       "ParkedVehicle",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#hasProblem"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#hasProblem"
     ],
     [
       "ParkedVehicle",
@@ -1922,7 +1922,7 @@
     [
       "ParkedVehicle",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#isBrandNew"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isBrandNew"
     ],
     [
       "ParkedVehicle",
@@ -1937,22 +1937,22 @@
     [
       "Repair",
       "requiresTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#Mechanic"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Mechanic"
     ],
     [
       "Repair",
       "requiresTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#isRepairing"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isRepairing"
     ],
     [
       "Repair",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#usesTool"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#usesTool"
     ],
     [
       "Repair",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#Tool"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Tool"
     ],
     [
       "Repair",
@@ -1982,17 +1982,17 @@
     [
       "Hoist",
       "requiresTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#CarLift"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#CarLift"
     ],
     [
       "Hoist",
       "requiresTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#usesTool"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#usesTool"
     ],
     [
       "Hoist",
       "requiresTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#isRepairing"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isRepairing"
     ],
     [
       "Hoist",
@@ -2017,12 +2017,12 @@
     [
       "WaitingRoom",
       "requiresTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#Customer"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Customer"
     ],
     [
       "WaitingRoom",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#waitsBy"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#waitsBy"
     ],
     [
       "WaitingRoom",
@@ -2137,17 +2137,17 @@
     [
       "RailStation",
       "requiresTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#Station"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Station"
     ],
     [
       "RailStation",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#Junction"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Junction"
     ],
     [
       "RailStation",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#Terminus"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Terminus"
     ],
     [
       "RailStation",
@@ -2172,7 +2172,7 @@
     [
       "RailTrack",
       "requiresTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#isTrackTo"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isTrackTo"
     ],
     [
       "RailTrack",
@@ -2187,7 +2187,7 @@
     [
       "Reach",
       "requiresTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#canReach"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#canReach"
     ],
     [
       "Reach",
@@ -2202,37 +2202,37 @@
     [
       "RailTrain",
       "requiresTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#Train"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Train"
     ],
     [
       "RailTrain",
       "requiresTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#isAt"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isAt"
     ],
     [
       "RailTrain",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#Express"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Express"
     ],
     [
       "RailTrain",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#Freight"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Freight"
     ],
     [
       "RailTrain",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#headsTo"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#headsTo"
     ],
     [
       "RailTrain",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#canGetTo"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#canGetTo"
     ],
     [
       "RailTrain",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#departsAt"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#departsAt"
     ],
     [
       "RailTrain",
@@ -2277,12 +2277,12 @@
     [
       "Signalling",
       "requiresTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#SignalBox"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#SignalBox"
     ],
     [
       "Signalling",
       "requiresTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#controls"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#controls"
     ],
     [
       "Signalling",
@@ -2372,37 +2372,37 @@
     [
       "Stove",
       "requiresTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#Cook"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Cook"
     ],
     [
       "Stove",
       "requiresTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#cooks"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#cooks"
     ],
     [
       "Stove",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#Chef"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Chef"
     ],
     [
       "Stove",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#LineCook"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#LineCook"
     ],
     [
       "Stove",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#worksStation"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#worksStation"
     ],
     [
       "Stove",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#needsIngredient"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#needsIngredient"
     ],
     [
       "Stove",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#reliesOn"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#reliesOn"
     ],
     [
       "Stove",
@@ -2447,42 +2447,42 @@
     [
       "Pass",
       "requiresTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#Dish"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Dish"
     ],
     [
       "Pass",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#Soup"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Soup"
     ],
     [
       "Pass",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#Main"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Main"
     ],
     [
       "Pass",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#Dessert"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Dessert"
     ],
     [
       "Pass",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#isForTable"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isForTable"
     ],
     [
       "Pass",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#isCookedBy"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isCookedBy"
     ],
     [
       "Pass",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#needs"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#needs"
     ],
     [
       "Pass",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#dependsOn"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#dependsOn"
     ],
     [
       "Pass",
@@ -2532,12 +2532,12 @@
     [
       "Pantry",
       "requiresTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#Ingredient"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Ingredient"
     ],
     [
       "Pantry",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#comesFrom"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#comesFrom"
     ],
     [
       "Pantry",
@@ -2557,22 +2557,22 @@
     [
       "DeliveryDoor",
       "requiresTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#Supplier"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Supplier"
     ],
     [
       "DeliveryDoor",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#Farm"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Farm"
     ],
     [
       "DeliveryDoor",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#Bakery"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Bakery"
     ],
     [
       "DeliveryDoor",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#supplies"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#supplies"
     ],
     [
       "DeliveryDoor",
@@ -2662,37 +2662,37 @@
     [
       "Midway",
       "requiresTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#Ride"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Ride"
     ],
     [
       "Midway",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#FerrisWheel"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#FerrisWheel"
     ],
     [
       "Midway",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#RollerCoaster"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#RollerCoaster"
     ],
     [
       "Midway",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#Carousel"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Carousel"
     ],
     [
       "Midway",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#isRiddenBy"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isRiddenBy"
     ],
     [
       "Midway",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#minHeight"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#minHeight"
     ],
     [
       "Midway",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#BusyRide"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#BusyRide"
     ],
     [
       "Midway",
@@ -2732,22 +2732,22 @@
     [
       "Midway",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#maxHeight"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#maxHeight"
     ],
     [
       "Midway",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#rideSeconds"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#rideSeconds"
     ],
     [
       "Midway",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#TooShortToRide"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#TooShortToRide"
     ],
     [
       "Midway",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#TooTallToRide"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#TooTallToRide"
     ],
     [
       "Midway",
@@ -2772,7 +2772,7 @@
     [
       "Midway",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#NoStartTime"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#NoStartTime"
     ],
     [
       "Midway",
@@ -2782,7 +2782,7 @@
     [
       "Midway",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#ReadyToRide"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#ReadyToRide"
     ],
     [
       "Midway",
@@ -2797,22 +2797,22 @@
     [
       "Concession",
       "requiresTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#Vendor"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Vendor"
     ],
     [
       "Concession",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#HotDogStand"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#HotDogStand"
     ],
     [
       "Concession",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#CottonCandyCart"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#CottonCandyCart"
     ],
     [
       "Concession",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#boughtFrom"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#boughtFrom"
     ],
     [
       "Concession",
@@ -2842,7 +2842,7 @@
     [
       "RideQueue",
       "requiresTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#isQueuingFor"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isQueuingFor"
     ],
     [
       "RideQueue",
@@ -2857,7 +2857,7 @@
     [
       "Onlookers",
       "requiresTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#isWatching"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isWatching"
     ],
     [
       "Onlookers",
@@ -2872,27 +2872,27 @@
     [
       "Fairgoer",
       "requiresTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#Person"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Person"
     ],
     [
       "Fairgoer",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#isWith"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isWith"
     ],
     [
       "Fairgoer",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#heightCm"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#heightCm"
     ],
     [
       "Fairgoer",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#isRiding"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isRiding"
     ],
     [
       "Fairgoer",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#ThrillSeeker"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#ThrillSeeker"
     ],
     [
       "Fairgoer",
@@ -2922,12 +2922,12 @@
     [
       "Fairgoer",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#startedRidingAt"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#startedRidingAt"
     ],
     [
       "Fairgoer",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#hasRidden"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#hasRidden"
     ],
     [
       "Fairgoer",
@@ -2942,22 +2942,22 @@
     [
       "Fairgoer",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#rideEndsAt"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#rideEndsAt"
     ],
     [
       "Fairgoer",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#secondsLeft"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#secondsLeft"
     ],
     [
       "Fairgoer",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#StillRiding"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#StillRiding"
     ],
     [
       "Fairgoer",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#FinishedRide"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#FinishedRide"
     ],
     [
       "Fairgoer",
@@ -2982,7 +2982,7 @@
     [
       "Fairgoer",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#rideIsOn"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#rideIsOn"
     ],
     [
       "Fairgoer",
@@ -3087,17 +3087,17 @@
     [
       "Generations",
       "requiresTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#Person"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Person"
     ],
     [
       "Generations",
       "requiresTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#isParentOf"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isParentOf"
     ],
     [
       "Generations",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#bornIn"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#bornIn"
     ],
     [
       "Generations",
@@ -3122,7 +3122,7 @@
     [
       "Couples",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#isSpouseOf"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isSpouseOf"
     ],
     [
       "Couples",
@@ -3137,7 +3137,7 @@
     [
       "SiblingBar",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#isSiblingOf"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isSiblingOf"
     ],
     [
       "SiblingBar",
@@ -3152,12 +3152,12 @@
     [
       "Lineage",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#isAncestorOf"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isAncestorOf"
     ],
     [
       "Lineage",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#isGrandparentOf"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isGrandparentOf"
     ],
     [
       "Lineage",
@@ -3892,7 +3892,7 @@
     [
       "Capitol",
       "requiresTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#Capitol"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Capitol"
     ],
     [
       "Capitol",
@@ -3907,27 +3907,27 @@
     [
       "Council",
       "requiresTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#CouncilMember"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#CouncilMember"
     ],
     [
       "Council",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#Mayor"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Mayor"
     ],
     [
       "Council",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#sitsFor"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#sitsFor"
     ],
     [
       "Council",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#hasCouncillor"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#hasCouncillor"
     ],
     [
       "Council",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#Ward"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Ward"
     ],
     [
       "Council",
@@ -3962,27 +3962,27 @@
     [
       "Ballot",
       "requiresTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#Candidate"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Candidate"
     ],
     [
       "Ballot",
       "requiresTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#votesFor"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#votesFor"
     ],
     [
       "Ballot",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#isVotedForBy"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isVotedForBy"
     ],
     [
       "Ballot",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#voteCount"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#voteCount"
     ],
     [
       "Ballot",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#ElectedCandidate"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#ElectedCandidate"
     ],
     [
       "Ballot",
@@ -4017,17 +4017,17 @@
     [
       "Constituency",
       "requiresTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#Resident"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Resident"
     ],
     [
       "Constituency",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#livesInWard"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#livesInWard"
     ],
     [
       "Constituency",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#isRepresentedBy"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isRepresentedBy"
     ],
     [
       "Constituency",
@@ -4052,42 +4052,42 @@
     [
       "Ordinance",
       "requiresTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#Regulation"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Regulation"
     ],
     [
       "Ordinance",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#Business"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Business"
     ],
     [
       "Ordinance",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#isInWard"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isInWard"
     ],
     [
       "Ordinance",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#appliesIn"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#appliesIn"
     ],
     [
       "Ordinance",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#isSubjectTo"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isSubjectTo"
     ],
     [
       "Ordinance",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#takesEffectAt"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#takesEffectAt"
     ],
     [
       "Ordinance",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#RegulationInForce"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#RegulationInForce"
     ],
     [
       "Ordinance",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#hasRuleText"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#hasRuleText"
     ],
     [
       "Ordinance",

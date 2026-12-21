@@ -9,8 +9,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "StringValue", "datatype": "string", "type": "raw", "nullable": true}
     ],
     "data": [
-      {"MetaKey": "model_namespace", "ValueType": "string", "StringValue": "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#"},
-      {"MetaKey": "model_iri", "ValueType": "string", "StringValue": "https://effortlessapi.github.io/effortless-rulebooks/ns/towns"},
+      {"MetaKey": "model_namespace", "ValueType": "string", "StringValue": "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#"},
+      {"MetaKey": "model_iri", "ValueType": "string", "StringValue": "https://effortlessapi.github.io/effortless-open-worlds/ns/towns"},
       {"MetaKey": "model_title", "ValueType": "string", "StringValue": "Effortless Towns, with a rulebook underneath"},
       {"MetaKey": "model_comment", "ValueType": "string", "StringValue": "Generated from a rulebook in the ontology form by the Effortless tool rulebook-to-ontology: every class, property, axiom and fact here is a row of that rulebook."},
       {"MetaKey": "model_source_1", "ValueType": "string", "StringValue": "https://jessicatalisman.substack.com/p/what-is-an-ontology"},
@@ -122662,4 +122662,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ClassDefinitions": "class definition"
     }
   }
-}, stamp: "b286d66249d03ffd" };
+}, stamp: "449ae3dce5c2d204" };

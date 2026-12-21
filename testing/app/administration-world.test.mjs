@@ -15,7 +15,7 @@ import { layTown } from '../../app/lib/laytown.mjs';
 
 const FILE = path.join(PROJECT, 'towns', 'administration.town.json');
 const PORT = 43951;
-const NS = 'https://effortlessapi.github.io/effortless-rulebooks/ns/towns#';
+const NS = 'https://effortlessapi.github.io/effortless-open-worlds/ns/towns#';
 
 test('the file is read with its type, and a type that is no type is refused', () => {
   const file = readTownFile(fs.readFileSync(FILE, 'utf8'));

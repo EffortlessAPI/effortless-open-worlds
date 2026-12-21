@@ -26,12 +26,12 @@
       {
         "MetaKey": "model_namespace",
         "ValueType": "string",
-        "StringValue": "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#"
+        "StringValue": "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#"
       },
       {
         "MetaKey": "model_iri",
         "ValueType": "string",
-        "StringValue": "https://effortlessapi.github.io/effortless-rulebooks/ns/towns"
+        "StringValue": "https://effortlessapi.github.io/effortless-open-worlds/ns/towns"
       },
       {
         "MetaKey": "model_title",

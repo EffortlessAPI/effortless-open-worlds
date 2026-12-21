@@ -11,7 +11,7 @@ views it starts with. A type is declared in four places, and `testing/app/namesp
 - `WORLD_TYPES` in `app/lib/townfile.mjs`;
 - the `__meta__` row `type-namespaces`;
 - a `WorldType` individual of the platform's catalog;
-- its namespace page, which `tools/publish-namespace.py` publishes under `effortlessapi.github.io/effortless-rulebooks/ns/`.
+- its namespace page, which `tools/publish-namespace.py` publishes under `effortlessapi.github.io/effortless-open-worlds/ns/`.
 
 | Type | What it is | Prefix of its terms |
 |---|---|---|

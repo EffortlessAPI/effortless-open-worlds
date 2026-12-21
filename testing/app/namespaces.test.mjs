@@ -14,9 +14,9 @@ import { visualizersFor } from '../../app/lib/catalog.mjs';
 import { Workspace } from '../../app/lib/workspace.mjs';
 import { layTown } from '../../app/lib/laytown.mjs';
 
-const TOWNS = 'https://effortlessapi.github.io/effortless-rulebooks/ns/towns#';
-const ADMIN = 'https://effortlessapi.github.io/effortless-rulebooks/ns/administration#';
-const PROCESS = 'https://effortlessapi.github.io/effortless-rulebooks/ns/process#';
+const TOWNS = 'https://effortlessapi.github.io/effortless-open-worlds/ns/towns#';
+const ADMIN = 'https://effortlessapi.github.io/effortless-open-worlds/ns/administration#';
+const PROCESS = 'https://effortlessapi.github.io/effortless-open-worlds/ns/process#';
 
 const turtleOf = async (port) => {
   const res = await fetch(`http://127.0.0.1:${port}/api/owl/ontology.ttl`, { headers: { 'X-ERB-Backend': 'typescript' } });
@@ -93,7 +93,7 @@ test('every type of world is declared in all four places: WORLD_TYPES, type-name
     const shown = visualizersFor(ws, path.join(PROJECT, 'towns'), type, { file: catalog });
     assert.ok(shown.some((v) => v.id === 'Board'), `${type}: the Board shows any world`);
     if (type !== 'Town') {
-      const folder = path.join(PROJECT, 'docs', new URL(namespaces[type].iri).pathname.replace(/^\/effortless-rulebooks\//, '').replace(/#$/, ''));
+      const folder = path.join(PROJECT, 'docs', new URL(namespaces[type].iri).pathname.replace(/^\/effortless-open-worlds\//, '').replace(/#$/, ''));
       for (const file of ['index.html', `${namespaces[type].prefix}.ttl`]) assert.ok(fs.existsSync(path.join(folder, file)), `${type}: ${path.relative(PROJECT, folder)}/${file} is published (python3 tools/publish-namespace.py)`);
     }
     assert.ok(doc.PageTexts.data.some((r) => r.PageTextId === `world-in-${type}`), `${type}: home's cards have its words (PageTexts world-in-${type})`);

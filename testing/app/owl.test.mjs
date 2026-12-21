@@ -45,7 +45,7 @@ test('the download is the platform tool\'s own writing of the rows, every term i
     assert.equal(text, fs.readFileSync(out, 'utf8'));
     // Every term is in this ontology's own namespace.
     assert.doesNotMatch(text, /chatgpt\.site|@prefix explainer:/);
-    assert.match(text, /@prefix towns: <https:\/\/effortlessapi\.github\.io\/effortless-rulebooks\/ns\/towns#> \./);
+    assert.match(text, /@prefix towns: <https:\/\/effortlessapi\.github\.io\/effortless-open-worlds\/ns\/towns#> \./);
     // (the committed town is the default built-in one: its teacher is a Person and a Teacher, a class the town carried)
     assert.match(text, /towns:MsCarter a owl:NamedIndividual, towns:Person, towns:Teacher ;/);
     assert.match(text, /towns:Teacher a owl:Class ;/);
