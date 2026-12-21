@@ -6,23 +6,17 @@ formulas. Three engines generated from that rulebook compute it (TypeScript, Pos
 are held to the same answer. The HermiT reasoner checks the conclusions, and any number of views show the world.
 Every view that can change the world changes the same rows.
 
-> **Status: a working research prototype**, MIT licensed, built since November 2026 by one maintainer working
-> with AI assistants. **The whole app runs from a clone**: every view, all three engines, the explainer, OWL,
-> LinkML and Excel both ways, and HermiT. It needs no build, because what the build generates is committed. Only
-> the build itself (needed after a change to the rules) does not run from a clone yet: 25 of its 28 steps are
-> hosted catalog tools, and 3 still call scripts of effortless-rulebooks ([Building and running](docs/building.md)).
-> `main` holds one squashed commit per day. The repository is named `effortless-open-worlds` on GitHub. Its folder is
-> `effortless-open-worlds` and its database `erb_effortless_open_worlds` (since 2026-12-20); its namespace still says `towns`.
+> **A working research prototype**, [MIT licensed](LICENSE), built since November 2026 by one maintainer working
+> with AI assistants. Everything is in this repository: clone it, and the app runs, the build runs and the tests
+> run. The build's generators are the free hosted Effortless tools, called by the `effortless` CLI
+> (`npm install -g @effortlessapi/cli`). What they generate is committed, so the app needs no build to start.
 
 ![The street on the left, the world's graph on the right, and the row of views above them](assets/the-street-and-the-graph.png)
 
 ## Where this sits
 
-This is one project of [effortless-rulebooks](https://github.com/effortlessapi/effortless-rulebooks), and it
-was moved out of that repository on 2026-12-17. That repository is the platform: the rulebook format, the build
-that turns a rulebook into code for many targets, and a harness that grades the same rulebooks (banking,
-medicine, state machines, statistics and others) on every target. This project asks a
-narrower question:
+It is built on the [Effortless Rulebook](https://github.com/effortlessapi/effortless-rulebooks) format: one rulebook
+compiled into code for many targets by the Effortless tools. This repository asks one question:
 
 **Can an ontology, the kind of model OWL is written for, be kept as rows and spreadsheet-style formulas, and still
 be checked by an OWL reasoner, opened by an ontologist, and edited by anyone?**
@@ -115,7 +109,7 @@ HermiT numbers in full.
 ## Run it
 
 It needs Node, Python 3 and a local Postgres that lets the user `postgres` in on `localhost` without a password.
-Last checked from a fresh clone on 2026-12-17.
+Last checked from a fresh clone on 2026-12-21.
 
 ```bash
 git clone https://github.com/EffortlessAPI/effortless-open-worlds.git
@@ -127,6 +121,9 @@ bash postgres-bootstrap/reset-rulebook-db.sh postgresql://postgres@localhost:543
 
 ./start.sh            # http://localhost:43210/  (stays in the foreground; Ctrl-C stops it)
 ```
+
+After a change to the rules, build: `npm install -g @effortlessapi/cli`, then `tools/build.sh`. It regenerates every
+engine, the explainer, the OWL and the docs, and loads the database again ([Building and running](docs/building.md)).
 
 The database is named after the folder (`erb_<folder>`), so a clone keeps the folder's name `effortless-open-worlds`.
 Pick who you are at the door, then start a world. The Excel and LinkML files need the network; Discuss needs
@@ -146,7 +143,7 @@ Pick who you are at the door, then start a world. The Excel and LinkML files nee
 | [For ontologists](docs/ontologists.md) | The OWL mapping, how it reasons, where it differs from OWL. |
 | [Editing the model](docs/editing.md) | The rulebook editors, the two forms, candidate rows. |
 | [How the model works](docs/model.md) | The tables. |
-| [Building and running](docs/building.md) | The three build steps a clone cannot run yet. |
+| [Building and running](docs/building.md) | The build, the database, the tests. |
 | [Where it came from](docs/origin.md) | The explainer this began as a rebuild of, and what was added. |
 
 What is still being built: [TOWNS-PLAN.md](TOWNS-PLAN.md), and the hosted service (sign in, your own worlds and
@@ -159,24 +156,3 @@ It began as a rebuild of Jessica Talisman's interactive ontology explainer, the 
 ontology through a town, and the five rules the model starts from, are hers. [Where it came from](docs/origin.md)
 says what is hers and what was added. The code is under the [MIT License](LICENSE).
 
----
-
-## Local transpiler bus (`127.0.0.1:4242`)
-
-> **All 15 local transpilers are hosted by the effortless CLI itself.** Start
-> the bus with `effortless serve -port 4242` from the repo root; it serves every
-> tool under `effortless-tools/<name>/` — `oss-postgres-calculated-to-rulebook`,
-> `oss-rulebook-to-python`, `oss-rulebook-to-golang`, `oss-rulebook-to-cobol`,
-> `oss-rulebook-to-owl`, and more — as a first-class route any `effortless
-> build` can call. `GET /` lists them.
->
-> **Address it as `127.0.0.1`, never `localhost`.** The host binds the literal
-> prefix `http://127.0.0.1:<port>/`, so a request carrying a `localhost` Host
-> header gets a bare 404 with no explanation.
->
-> **Every repo-local route carries the `oss-` prefix.** The bare names
-> (`rulebook-to-python`, `rulebook-to-xlsx`, `rulebook-to-owl`,
-> `rulebook-to-airtable`, `airtable-to-rulebook`) belong to the commercial
-> catalog as `effortless/effortless/<tool>`; the prefix is the only thing
-> keeping a repo-local route from shadowing one.
-> `orchestration/local_tool_shim.py` refuses to run if any tool is missing it.

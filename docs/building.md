@@ -2,17 +2,11 @@
 
 [Back to the front page](../README.md)
 
-## What runs from a clone today
+## Running the app
 
-Checked on 2026-12-17 from a fresh clone, with Node 21, Python 3.13 and Postgres 16.
-
-**The app runs.** What the build generates is committed (the SQL, the TypeScript, Python and OWL substrates, the
-workbook, the explainer), so no build is needed. The steps are on the [front page](../README.md#run-it): make the
-database, load it with its generated reset script, `./start.sh`. In that check a simulated person signed in and
-started a town from a template, and the street, OWL and Concepts stops were opened in a browser (the two pictures
-on these pages are from it).
-
-Three things to know:
+What the build generates is committed (the SQL, the TypeScript, Python and OWL substrates, the workbook, the
+explainer), so a clone runs with no build. The steps are on the [front page](../README.md#run-it): make the
+database, load it with its generated reset script, `./start.sh`.
 
 - **`unset DATABASE_URL` before loading a database.** The generated `reset-rulebook-db.sh` takes the address in
   `DATABASE_URL` in place of the one it is given as an argument. With that variable set in your shell, the script
@@ -21,41 +15,42 @@ Three things to know:
   schema of it, `town_tables`, which the app makes the first time they are asked of Postgres.
 - **`./start.sh` takes port 43210** and stops whatever was listening there.
 
-**Tests that run from a clone** use databases of their own (`erb_<folder>_test`, made on first use) and temporary
-copies of the rulebook, so they never touch a running app. For example:
+## Building
+
+Build after a change to the rules (the rulebook, `effortless-rulebook/effortless-rulebook.json`):
 
 ```bash
-node --test testing/app/open-world.test.mjs      # 4 of 4 from a fresh clone
-node --test testing/app/street.test.mjs          # needs Google Chrome
-node --test testing/app/town-files.test.mjs
+npm install -g @effortlessapi/cli      # once: the effortless CLI (Node is all it needs)
+tools/build.sh                         # every step of effortless.json, then the database loaded again
 ```
 
-Run the one test that covers what you changed. The whole folder takes about 25 minutes.
+Of the build's steps, all but four call the hosted Effortless catalog tools (`compile-rulebook`,
+`rulebook-to-postgres`, `rulebook-to-typescript`, `rulebook-to-ontology` and the rest): free, and reached by the CLI
+over the network. The other four are this repository's own scripts in [`tools/`](../tools/), over the Python in
+[`app/platform/`](../app/platform/README.md):
 
-## What does not run from a clone yet
+- `/ontology`: [`tools/ontology-to-owl.py`](../tools/ontology-to-owl.py) writes the ontology as OWL;
+- `/concept-rulebook`: [`tools/extract-concept-rulebook.py`](../tools/extract-concept-rulebook.py) writes the concept form;
+- `/town-tables/effortless-typescript`: [`tools/compile-tables-engine.mjs`](../tools/compile-tables-engine.mjs) compiles the tables' engine;
+- `/postgres-bootstrap`, last: [`tools/reset-db.py`](../tools/reset-db.py) drops `erb_<folder>`, makes it again and loads
+  it. The tables `effortless.json` names under `keepAcrossDatabaseReset` (the people who joined, their towns, every
+  saved version, the sign-in's key) are copied out right before the drop and put back right after. With
+  `DATABASE_URL` set, that database is loaded in place and never dropped.
 
-This project was a folder of a larger repository, `effortless-rulebooks`, until 2026-12-17, and it still borrows
-that repository's platform by path (`../../orchestration`, `../../scripts`). Inside that repository it is checked
-out as a sub-repo and everything below works. On its own:
+`tools/build.sh` fails when a step failed or the build could not run, and prints where its log is.
+[`testing/app/standalone.test.mjs`](../testing/app/standalone.test.mjs) holds that nothing in the build, the app or
+the tests reads outside this repository.
 
-- **`effortless build` does not complete.** It is needed only after a change to the rules. 25 of its 28 steps call
-  the hosted Effortless catalog tools, which need the `effortless` CLI and the network, and nothing else. The other
-  3 use the larger repository:
-  - the `/ontology` step calls its local tool `oss-ontology-rulebook-to-owl` on `127.0.0.1:4242`;
-  - the `/concept-rulebook` step runs its `scripts/extract-concept-rulebook.py`;
-  - the database step runs its `scripts/reset-project-db.py`.
-- **These tests read the larger repository** and so cannot pass without it:
-  [`owl.test.mjs`](../testing/app/owl.test.mjs), [`owl-reasoner.test.mjs`](../testing/app/owl-reasoner.test.mjs),
-  [`town-tables.test.mjs`](../testing/tables/town-tables.test.mjs),
-  [`rulebook-files.test.mjs`](../testing/app/rulebook-files.test.mjs),
-  [`readme.test.mjs`](../testing/app/readme.test.mjs),
-  [`tables-engines.test.mjs`](../testing/tables/tables-engines.test.mjs) and the scripts under
-  [`session-tests/`](../session-tests/README.md).
-- Links on these pages that begin `../../../` point into the larger repository.
+## Tests
 
-What the running app itself needs from the platform is carried in [`app/platform/`](../app/platform/README.md).
-Making this repository build with nothing around it is the last step of [TOWNS-PLAN.md](../TOWNS-PLAN.md): what it
-borrows will arrive through published tools, never as a copy.
+The tests use databases of their own (`erb_<folder>_test`, made on first use) and temporary copies of the rulebook,
+so they never touch a running app. Run the one that covers what you changed; the whole folder takes about 25 minutes.
+
+```bash
+node --test testing/app/open-world.test.mjs      # the three engines, open world
+node --test testing/app/standalone.test.mjs      # nothing outside this repository is read
+node --test testing/app/street.test.mjs          # needs Google Chrome
+```
 
 ## What needs more than Node, Python and Postgres
 
@@ -79,24 +74,8 @@ entry by entry. It is long, and it is not the way in: the front page is.
 `app/public/rulespeak/documentation.html` holds all 16 languages and is 28 MB, so it is generated by
 the build and not committed; the per-language Markdown files (`documentation.<lang>.md`, beside it)
 are. The step writes inside the app's folder so that a published site makes the page when it is
-published: from the project root the page was missing there. The step is still named
-`rulebooktorulespeak` and calls `rulebook-to-documentation` itself, the tool `rulebook-to-rulespeak`
-forwards to (the forwarder could not hand back all 16 languages until 2026-12-01, root finding `cr-29-03`).
-
-The build's last step (`init-db`) loads the database: `scripts/reset-project-db.py` drops
-`erb_effortless_open_worlds`, creates it again and runs the generated reset script with
-`bash`. `erb_project.py --reset-db` does the same by hand.
-
-**What needs the network, and what does not.** `effortless build` calls the hosted Effortless
-catalog tools (`compile-rulebook`, `rulebook-to-postgres`, `rulebook-to-typescript` and the rest);
-those are not in this repository. What they generate is committed (the SQL, the TypeScript, Python
-and OWL substrates, the workbook, the explainer), so the app runs from a clone with Node, Python
-and Postgres and no build. The mapping between the two forms, the OWL writer and reader, and the
-comparison with HermiT are plain Python in this repository ([`orchestration/`](../../../orchestration/)).
-Of the tests, the Excel round trip calls hosted tools, the HermiT check needs Docker and the
-`obolibrary/robot` image, and the comparison with her page downloads her page.
+published. The step is named `rulebooktorulespeak` and calls `rulebook-to-documentation` itself.
 
 `./start.sh` keeps the server in the foreground. On a machine with Postgres.app, a
 detached server is refused by its client check, and the Postgres engine then reports
 itself unavailable (the other engines keep working).
-

@@ -64,8 +64,8 @@ files or in its history.
    (`PageTexts` `landing-video-url`, `landing-short-*`). They are filmed again on the default town in
    `effortless-videos`; until then the rows link the old ones.
 5. **The framed pages move under `/v2/`**, and the Graph stop's page loses what it kept from the four-tab app.
-6. **Last**: publish town files; make this repository build with no big repository around it (what it borrows arrives
-   through published tools, never a copy).
+6. **Last**: publish town files. (This repository builds with nothing around it since 2026-12-21: the build calls the
+   hosted tools and `tools/`, over this repository's own `app/platform/`; `testing/app/standalone.test.mjs`.)
 
 ## One stored rulebook; the town as tables is generated (owner, 2026-12-17)
 

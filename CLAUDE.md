@@ -1,7 +1,7 @@
 # effortless-open-worlds (it was talismans-towns until 2026-12-20)
 
 This project follows the Effortless Rulebook (ERB) methodology. Load the
-`effortless-orchestrator` skill first, and read the repo root's `CLAUDE.md`.
+`effortless-orchestrator` skill first. It is a repository of its own (below).
 
 ## The public name is effortless-open-worlds (2026-12-19)
 
@@ -50,16 +50,24 @@ show's name, its people and links to pictures of them were in rows, tests, page 
   the layout is `subject-details`, the browser's keys are `towns.*`, the street's handle is `window.townStreet`, the test
   people are `admin@towns.test` and `donny@towns.test`. `PageTexts` `record-subject` says who the Graph stop's summary is about.
 
-## This project is a repository of its own (2026-12-17)
+## This repository stands alone: nothing outside it is read (2026-12-21)
 
-`EffortlessAPI/talismans-towns` (private), moved out of `effortless-rulebooks` with its history (main's, 151 commits). It is
-checked out where it always was, `effortless-rulebooks/rulebook-examples/talismans-towns`, as a sub-repo of that
-repository, and it still borrows the platform from there by path (`../../orchestration`, `../../scripts`): a clone of this
-repository alone runs the app (`app/platform/` carries what a published site needs) but cannot build or run every test until
-`TOWNS-PLAN.md` step 7. Commit and push HERE (`git` in this folder is this repository; `tools/push-with-loops.sh` as before);
-`effortless-rulebooks` only records which commit of this repository it points at (`git add rulebook-examples/talismans-towns`
-there, after a push here, when the pointer should move). Where a rule below says "the repo root" or `../../`, it means
-`effortless-rulebooks`. `TOWNS-PLAN.md` is what is being built: towns as files, a generic default town, the first town out of every name.
+`EffortlessAPI/effortless-open-worlds` (public, MIT). Owner, 2026-12-21: "There IS no parent repository - and the app should
+have no dependencies on it." It is still checked out on this machine inside `effortless-rulebooks` (which records it as a
+sub-repo), but nothing here reads, runs or links to a folder above this one:
+
+- **The build** is `effortless.json`: the hosted catalog tools (the `effortless` CLI, `npm install -g @effortlessapi/cli`) and
+  four scripts of `tools/` (`ontology-to-owl.py`, `extract-concept-rulebook.py`, `compile-tables-engine.mjs`, `reset-db.py`)
+  over `app/platform/`. No step calls a local transpiler bus (`127.0.0.1:4242`): that is `effortless-rulebooks`' own.
+- **`app/platform/` is this repository's own Python** (the ontology form and its OWL writer, the live engines, the layout, the
+  database reset), used by the app, the build, `tools/` and the tests. It began as copies of `effortless-rulebooks`' scripts;
+  change it here. `tools/platform_path.py` puts it on `sys.path` for a script of `tools/`.
+- **The namespace pages are `docs/ns/<type>/`** (`tools/publish-namespace.py`). The IRIs still say
+  `effortlessapi.github.io/effortless-rulebooks/ns/...`, served from that repository's Pages until the owner decides otherwise.
+- `node --test testing/app/standalone.test.mjs` fails when a step, a source file or a link of the docs reaches outside.
+- Commit and push HERE (`tools/push-with-loops.sh`). Where a rule below says "the repo root", `../../scripts/...` or
+  `../../orchestration/...`, it is history: the same code is `app/platform/` now, and the platform's own tests of it are in
+  `effortless-rulebooks`. `TOWNS-PLAN.md` is what is being built.
 
 ## Seven visualizers, each a tab of stop 1 (2026-12-20)
 
