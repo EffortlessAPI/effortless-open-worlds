@@ -32,7 +32,7 @@ import { PROJECT, committed, committedHub, seeded } from '../her-app/lib.mjs';
 import { Workspace } from '../../app/lib/workspace.mjs';
 import { createEngines, ensurePythonPackages, pythonEnv } from '../../app/lib/engines.mjs';
 import { drawWorld, readWorldFile, worldRows } from '../../app/lib/worldfile.mjs';
-import { stepByStepUpTo } from '../../app/lib/candidates.mjs';
+import { stepByStepOf } from '../../app/lib/candidates.mjs';
 
 const TABLES = 'world-tables/effortless-rulebook.rulebook.json';
 const PLATFORM = path.join(PROJECT, 'testing', 'tables', 'platform.py');
@@ -359,7 +359,8 @@ test('every built-in world: its tables, written and compiled for it, conclude wh
     // A world past the step-by-step size (candidates.mjs: the Administration world is 27 individuals) has no candidate rows, so the stored
     // rulebook's own engine concludes nothing of it: its tables are held to the reasoner instead, link for link and class for class, with every
     // rule on (the OWL says no switch). A world within the size is held to the stored rulebook's engine, with the rules as stored and one off.
-    const stepByStep = rows.Things.filter((thing) => thing.Kind === 'individual').length <= stepByStepUpTo(ws);
+    // (the one reading of it: a world whose chain through a class has something to go through is reasoned from its tables too)
+    const { stepByStep } = stepByStepOf({ rows: (name) => rows[name] ?? ws.rows(name) });
     const tables = tablesSay(sdk, model);
     const byReasoner = { links: new Set(reasoner.links.filter(([, a, b]) => a !== b).map((l) => l.join('|'))), classes: new Set(reasoner.classes.map((c) => c.join('|'))) };
     const carried = new Set(rows.Properties.filter((p) => p.IsCarried === true).map((p) => p.PropertyId));

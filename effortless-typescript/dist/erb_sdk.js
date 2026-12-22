@@ -358,6 +358,7 @@ const propertyAxiomsFieldTypes = {
     property: "string",
     first: "string",
     second: "*string",
+    through: "*string",
     is_carried: "*bool",
     name: "*string",
 };
@@ -2029,8 +2030,8 @@ export const erbTables = [
         lookups: [],
         aggregations: [] },
     { name: "PropertyAxioms", file: "property_axioms", rulebookRows: 5, fields: propertyAxiomsFieldTypes,
-        columns: { property_axiom_id: "PropertyAxiomId", kind: "Kind", property: "Property", first: "First", second: "Second", is_carried: "IsCarried", name: "Name" },
-        stored: ["property_axiom_id", "kind", "property", "first", "second", "is_carried"],
+        columns: { property_axiom_id: "PropertyAxiomId", kind: "Kind", property: "Property", first: "First", second: "Second", through: "Through", is_carried: "IsCarried", name: "Name" },
+        stored: ["property_axiom_id", "kind", "property", "first", "second", "through", "is_carried"],
         compute: (row) => computePropertyAxioms(row),
         calcs: [
             { field: "name", deps: ["property_axiom_id"], run: (tc) => calcGuard(tc, propertyAxiomsFieldTypes, "name", () => { tc.name = calcPropertyAxiomsName(tc); }) },

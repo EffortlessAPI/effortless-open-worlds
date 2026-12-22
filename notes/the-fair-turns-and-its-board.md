@@ -183,8 +183,8 @@ Where each OWL idea the films use lives now:
   through-class chains to HermiT and everything else to owlrl as today, and says so.
 - **The two forms.** The step-by-step form (stored candidate rows, reasoned in rounds) cannot hold a premise that reads the
   clock: the stored rulebook's engine computes no derived value. So a chain through a class gets no candidate rows (as a carried
-  kind gets none), and a world that has one switched on is reasoned from its tables at any size, which `size` says in words
-  (`stepByStep: false`, with the reason). The Family Fair file opens with no turns (11 individuals with its fairground), so the
+  kind gets none), and a world in which one has something to go through (a stated fact of either link, or of a kind either follows
+  from) is reasoned from its tables at any size, which `size` says (`stepByStep: false`, `why: 'clock'`). The Family Fair file opens with no turns (11 individuals with its fairground), so the
   committed world's two forms still agree in `world-tables.test.mjs`; its first drop makes it a tables world. Every other world
   keeps the step-by-step form exactly as it is. (A question for the owner, below.)
 - **Past the threshold** nothing changes: a turn is one more individual and five facts. A long afternoon of 200 turns is a world
@@ -336,6 +336,40 @@ Each slice ships with a test that fails without it (shown failing, then passing)
   Max's turn on the Comet; scene 4 is unchanged in its beats (chain off, Theo leaves, Max still riding); scene 6 is a second turn on
   the Comet; scene 7's "one row" is the formula `isTooShort`; and a new last scene on the board: Max's dossier, three turns, every
   stage timed, and the machinery under it. That repository is the film's: its changes are made there when the Fair is built.
+
+## The step-by-step form and the clock: the way it could hold a stage (2026-12-22)
+
+The owner's answer to question 3 is open ("the step-by-step form is part of what we are demonstrating here. A big part"), so the build
+keeps the Fair step by step until its first turn (`stepByStepOf` in `candidates.mjs`: `why` is `'size'` past the threshold, `'clock'`
+once a chain through a class has a fact to go through, `null` otherwise), and nothing is done that a "no" could not undo. If the answer
+is no, here is how the step-by-step form could hold a stage, the way the HermiT export does:
+
+- **A snapshot as input.** At each look the tables already compute, at the look's pinned instant, who is of each class that reads the
+  clock (`RidingTurn` and the other stages). Those memberships are handed to the stored rulebook's own evaluation as input rows: a
+  `Statements` row per (turn, `type`, stage class) marked as the look's (`IsAsOfTheLook`, never saved, never counted as stated, gone at
+  the next look), exactly as Ask HermiT is handed the stage classes of the instant it asks about.
+- **A three-premise rule application.** A chain through a class becomes a `FiringKinds` row `chain-through` whose `Firings` read a
+  third premise (`Third`: the snapshot fact "the turn between is a RidingTurn"); `candidates.mjs` writes one per (person, turn, ride)
+  where the turn is a turn of the person on the ride, so the candidates grow with the turns, not with the cube of the world.
+- **Then it reasons in rounds as always**: "Max is riding the Comet" fires in round 1 from "Max has the turn", "the turn is on the
+  ride (as of 15:00:12)" and "the turn is a turn on the Comet", "Theo is watching" in round 2, and the explainer opens the snapshot
+  premise as what it is: a conclusion of the tables at that instant, by the clock.
+- **The price**: a column of the model (`Firings.Third`) and a FiringKinds row, an evaluation of the stored engine per look with rows
+  that are not the world's (they must never reach Save, Undo or a version), and `world-tables.test.mjs` comparing the two forms at a
+  pinned instant rather than once. None of it is built until the owner says which way.
+
+## Slice 0, as built (2026-12-22)
+
+- **The tool** (Versioned-Stable-SSoTme-Tools `rulebook-to-ontology`, committed on that repository's main, not yet pushed or published:
+  publishing needs the owner's yes): a chain through a class (`PropertyAxioms.Through`; in the tables `ChainThrough` and a
+  `MiddleIs<Class>` lookup on each path; in OWL the rolification, outside OWL 2 RL; in the concept form a `ChainThrough` column present
+  only when used), also through a class the rulebook only defines (the Fair's stages have no Things row: the file declares the class for
+  the chain and reading it back adds no class); a derived value with a `DomainClass` worked out for that class's members only and never
+  concluding its domain; `<Class>MemberCount` on the world's one row. `tests/test_chain_through.py` (random parks against a direct reading
+  and HermiT, the clock-defined class, every form out and back, the refusals, the counts) fails on the tool before the change.
+- **Here**: `PropertyAxioms.Through` in the stored rulebook; a world file's `through` (`worldfile.mjs`), the class it keeps in the world
+  (`world-kinds.mjs`), no candidate rows for it and the step-by-step reading above (`candidates.mjs`, the explainer's `size`, the
+  world-tables test), and `axioms` in `GET /api/world`. `testing/app/chain-through-a-class.test.mjs`.
 
 ## Questions for the owner
 

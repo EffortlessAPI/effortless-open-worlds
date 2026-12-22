@@ -2,7 +2,7 @@
 // Reads go to the engine (computed values) or the workspace (stored values);
 // writes go to the workspace. No rule lives here: a conclusion, card, alert,
 // count, button state or next number is always a field some engine computed.
-import { syncCandidates, stepByStepUpTo } from './candidates.mjs';
+import { syncCandidates, stepByStepOf } from './candidates.mjs';
 
 const snake = (name) => name.replace(/([a-z0-9])([A-Z])/g, '$1_$2').toLowerCase();
 const snakeRow = (row) => Object.fromEntries(Object.entries(row).map(([k, v]) => [snake(k), v]));
@@ -73,11 +73,10 @@ export function createExplainer({ ws, definedSwitches = () => [] }) {
     const rules = [...ws.rows('Rules')].sort(bySort);
     for (const r of ws.rows('NodeLayouts')) (layouts[r.Layout] ||= {})[r.NodeKey] = [r.X, r.Y];
     // (whether this world is small enough to be reasoned step by step here: past that size it has no candidate rows, and this page says where
-    // its conclusions are instead of showing none; candidates.mjs, stepByStepUpTo)
-    const individuals = things.filter((thing) => thing.Kind === 'individual').length, upTo = stepByStepUpTo(ws);
+    // its conclusions are instead of showing none; candidates.mjs, stepByStepOf: past the size, or with a chain through a class that reads the clock)
     return {
       texts: texts(),
-      size: { individuals, upTo, stepByStep: individuals <= upTo },
+      size: stepByStepOf(ws),
       graph: snakeRow(graph),
       rules: rules.filter((r) => !r.IsAddition).map(snakeRow),
       addedRules: rules.filter((r) => r.IsAddition).map(snakeRow),

@@ -46,12 +46,38 @@ export function stepByStepUpTo(ws) {
   if (!row || !Number.isInteger(n) || n < 0) throw new Error('The rulebook says nothing of how big a world is reasoned step by step: __meta__ step-by-step-reasoning-up-to (a whole number) is missing or not a number');
   return n;
 }
-export const isStepByStep = (ws) => ws.rows('Things').filter((t) => t.Kind === 'individual').length <= stepByStepUpTo(ws);
+// A chain through a class (PropertyAxioms.Through: the Family Fair's "is riding" holds through a turn that is on the ride, a class the world works
+// out from its clock) has a premise the stored rulebook cannot hold: whether the individual between the two links is of the class, which the world's
+// tables compute and the step-by-step form never does (it computes no derived value). So such a chain has no candidate rows, and a world in which one
+// has something to go through (a fact of either of its links, or of a kind of fact either follows from, is stated) is reasoned from its tables, however
+// small: what its pages show is the tables' (owner, 2026-12-22, of the Fair: step by step until its first turn; notes/the-fair-turns-and-its-board.md).
+const throughChains = (ws) => ws.rows('PropertyAxioms').filter((a) => a.Kind === 'chain' && a.Through != null && a.Through !== '');
+function goesThroughSomething(ws) {
+  const chains = throughChains(ws);
+  if (!chains.length) return false;
+  const axioms = ws.rows('PropertyAxioms');
+  const feeding = new Set(chains.flatMap((c) => [c.First, c.Second]));
+  for (let grew = true; grew;) {          // (a link of the chain follows from its inverse's facts, and from a narrower kind's)
+    grew = false;
+    for (const a of axioms) {
+      const from = a.Kind === 'inverse' && feeding.has(a.Property) ? a.First : a.Kind === 'subproperty' && feeding.has(a.First) ? a.Property : null;
+      if (from && !feeding.has(from)) { feeding.add(from); grew = true; }
+    }
+  }
+  return ws.rows('Statements').some((s) => s.IsStated === true && feeding.has(s.Property));
+}
+// Whether the world is reasoned step by step, and if not why: { stepByStep, individuals, upTo, why: null | 'size' | 'clock' }. The one reading of it.
+export function stepByStepOf(ws) {
+  const individuals = ws.rows('Things').filter((t) => t.Kind === 'individual').length, upTo = stepByStepUpTo(ws);
+  const why = individuals > upTo ? 'size' : goesThroughSomething(ws) ? 'clock' : null;
+  return { stepByStep: why === null, individuals, upTo, why };
+}
+export const isStepByStep = (ws) => stepByStepOf(ws).stepByStep;
 
 export function expectedCandidates(ws) {
   const things = ws.rows('Things');
   const individuals = things.filter((t) => t.Kind === 'individual').map((t) => t.ThingId);
-  const stepByStep = individuals.length <= stepByStepUpTo(ws);
+  const stepByStep = isStepByStep(ws);
   const classes = things.filter((t) => t.Kind === 'class').map((t) => t.ThingId);
   const thingIds = new Set(things.map((t) => t.ThingId));
   const properties = ws.rows('Properties');
@@ -122,7 +148,7 @@ export function expectedCandidates(ws) {
   // a link from a thing to itself when a reader stated one, and such a fact is a row only then (fire() skips
   // an application whose premise is no row).
   const twoLinks = [
-    ...axiomsOf('chain').filter((x) => x.Second != null).map((g) => ({ kind: 'chain', target: g.Property, first: g.First, second: g.Second })),
+    ...axiomsOf('chain').filter((x) => x.Second != null && (x.Through == null || x.Through === '')).map((g) => ({ kind: 'chain', target: g.Property, first: g.First, second: g.Second })),
     ...properties.filter((p) => p.IsTransitive && p.PropertyKind === 'object').map((p) => ({ kind: 'transitive', target: p.PropertyId, first: p.PropertyId, second: p.PropertyId })),
   ];
   for (const g of twoLinks) {

@@ -1449,6 +1449,9 @@ async function worldNow(req) {
     portraits: inOrder(ws.rows('Portraits')),
     world: { ...worldRow() },
     definitions: inOrder(ws.rows('ClassDefinitions').filter((d) => !hidden.definitions.has(d.ClassDefinitionId))), properties: inOrder(ws.rows('Properties').filter((p) => !hidden.properties.has(p.PropertyId))), rules: inOrder(ws.rows('Rules')),
+    // (how the kinds of fact relate: inverse, subproperty, chain (through a class or none) and disjoint, each the stored row; none that names a kind the world does not hold)
+    axioms: ws.rows('PropertyAxioms').filter((a) => ![a.Property, a.First, a.Second].some((p) => p != null && hidden.properties.has(p)))
+      .map((a) => ({ id: a.PropertyAxiomId, kind: a.Kind, property: a.Property, first: a.First, second: a.Second ?? null, through: a.Through ?? null, carried: a.IsCarried === true })),
     street: { features: inOrder(ws.rows('StreetFeatures')), groups: inOrder(ws.rows('StreetFeatureGroups')), settings: metaList('street-settings') },
     picks: { groups: inOrder(ws.rows('PickGroups')), links: ws.rows('PickLinks') },
     texts: worldTexts(),
