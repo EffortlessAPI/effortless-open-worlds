@@ -106,7 +106,7 @@ Kept until the owner says otherwise, each a name outside this repository's files
 | names, the namespace, standing alone | [notes/names-and-standing-alone.md](notes/names-and-standing-alone.md) |
 | (what is gone: the hand-written model, the four tabs) | [notes/history.md](notes/history.md) |
 
-`TOWNS-PLAN.md` and `SAAS-PLAN.md` are what is being built. `FINDINGS.md` is the digest of the session this began from.
+`WORLDS-PLAN.md` is what is being done now (one app, one way of reasoning, "town" is "world"); `TOWNS-PLAN.md` and `SAAS-PLAN.md` are the plans before it. `FINDINGS.md` is the digest of the session this began from.
 
 ## Effortless Loops
 
