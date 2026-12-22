@@ -371,8 +371,11 @@ test('every built-in town: its tables, written and compiled for it, conclude wha
     const sized = await stored(withSize(withRules(rows, () => true), 2));
     const of = await tablesOf(sized.doc, `${id}-sized`);
     // (what a closed-world definition says is read off what holds: the stored rulebook's answer for a small world, the reasoner's for a large one)
-    const holding = stepByStep ? sized : { ...sized, links: byReasoner.links, classes: byReasoner.classes };
     const all = tablesSay(sdk, of.model);
+    // (the stored rulebook's engine models the platform's own kinds only: the links a world's own kinds hold, and what follows from them, are carried, so they are
+    // read from the tables, which the test above holds to the reasoner. Ann's Brakes' Waiting step reads comesBefore, which its leadsTo makes and Transitive carries on.)
+    const carriedLink = (l) => carried.has(l.split('|')[0]);
+    const holding = stepByStep ? { ...sized, links: new Set([...[...sized.links].filter((l) => !carriedLink(l)), ...[...all.links].filter(carriedLink)]) } : { ...sized, links: byReasoner.links, classes: byReasoner.classes };
     const held = await definedAsHermitSays(t, definedBy(all.classes, defs), holding, of.from, `${id}, when a big school has at least 2 students`, { defs, all });
     if (!held) return;
     leftOutMembers += held.leftOut;
