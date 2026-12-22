@@ -12,7 +12,7 @@ import { townRows } from '../../app/lib/townfile.mjs';
 import { layTown } from '../../app/lib/laytown.mjs';
 import { openPage } from './browser.mjs';
 
-const SHOTS = '/private/tmp/claude-502/s/661955676885/scratchpad/p08c';
+const SHOTS = tempDir('tree-pet-shots-');
 test('Pip at Hugo\'s feet overlaps nobody', { timeout: 300000 }, async () => {
   const hubPath = path.join(tempDir('tree-pet-'), 'effortless-rulebook.json');
   fs.copyFileSync(committedHub(), hubPath);
@@ -43,5 +43,8 @@ test('Pip at Hugo\'s feet overlaps nobody', { timeout: 300000 }, async () => {
     const pip = boxes.Pip;
     assert.ok(pip, 'Pip is drawn');
     for (const [id, b] of Object.entries(boxes)) if (id !== 'Pip') assert.ok(Math.hypot(b.x - pip.x, b.y - pip.y) >= b.r + pip.r - 1, `Pip's ring clears ${id}'s (${Math.round(Math.hypot(b.x - pip.x, b.y - pip.y))} apart, radii ${Math.round(b.r)} + ${Math.round(pip.r)})`);
+    // ... and clears the words under every person too (the name and the year born): Pip stood over Hugo's name in the first look at the film
+    const hit = await page.run(`(() => { const pip = document.querySelector('.pet .halo').getBoundingClientRect(), out = []; for (const el of document.querySelectorAll('.thing:not(.pet)')) for (const w of el.querySelectorAll('text.name, text.born')) { const r = w.getBoundingClientRect(); if (r.width && r.left < pip.right && r.right > pip.left && r.top < pip.bottom && r.bottom > pip.top) out.push(el.dataset.thing + ' ' + w.getAttribute('class')); } return out; })()`);
+    assert.deepEqual(hit, [], 'Pip stands over no name or year');
   } finally { await page.close(); proxy.close(); app.stop(); }
 });

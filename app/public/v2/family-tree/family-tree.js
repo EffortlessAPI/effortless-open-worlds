@@ -36,7 +36,7 @@ const BINDINGS = await (async () => {
 })();
 
 // ------------------------------------------------------------------------------------------------ the scene's measures
-const SLOT = 118, TOP = 92, ROW_H = 160, FEET = 106, PERSON = 1.2, HEAD = 45 * PERSON + 2, TRUNK = 130, GROUND = 64, MIN_W = 1300, PET_DX = 30, PET_UP = 17;
+const SLOT = 118, TOP = 92, ROW_H = 160, FEET = 106, PERSON = 1.2, HEAD = 45 * PERSON + 2, TRUNK = 130, GROUND = 64, MIN_W = 1300, PET_DX = 54, PET_UP = 17;
 const feetOf = (g) => TOP + g * ROW_H + FEET;
 
 const svg = $('tree');
