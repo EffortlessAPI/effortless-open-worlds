@@ -78,7 +78,7 @@ for (const [engine, port] of [['typescript', 43441], ['postgres', 43442], ['owl'
         try {
           await graph.size(1200, 800);
           await graph.until('document.querySelector("#alarms .alarm")', 'the contradiction in words');
-          assert.match(await graph.run('document.querySelector("#alarms .alarm").textContent'), /South Ward is both a Person and a Ward/);
+          assert.match(await graph.run('document.querySelector("#alarms .alarm").textContent'), /South Ward is both a (Ward and a Person|Person and a Ward)/);
           assert.deepEqual(graph.errors().filter((e) => !/favicon/.test(e)), []);
         } finally { await graph.close(); }
       }

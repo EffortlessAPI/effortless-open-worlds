@@ -114,7 +114,7 @@ test('a town goes out as a file and comes back the same town, row for row, with 
     const rows = townRows(file, HUB);
     const out = townFile(holding(rows));
     assert.deepEqual(out.facts, [...new Map(file.facts.map((f) => [f.join('|'), f])).values()], `${t.id}: the facts, in the order they were said`);
-    assert.deepEqual(out.classes ?? [], (file.classes ?? []).map((c) => ({ id: c.id, label: c.label ?? c.id, ...(c.subClassOf ? { subClassOf: c.subClassOf } : {}) })), `${t.id}: its carried classes`);
+    assert.deepEqual(out.classes ?? [], (file.classes ?? []).map((c) => ({ id: c.id, label: c.label ?? c.id, ...(c.subClassOf ? { subClassOf: c.subClassOf } : {}), ...(c.disjointWith?.length ? { disjointWith: c.disjointWith } : {}) })), `${t.id}: its carried classes`);
     assert.deepEqual((out.properties ?? []).map((p) => p.id), (file.properties ?? []).map((p) => p.id), `${t.id}: its carried kinds of fact`);
     assert.deepEqual(out.individuals.map((i) => [i.id, i.label, i.portrait]), file.individuals.map((i) => [i.id, i.label, i.portrait]), `${t.id}: who is in it, with the portraits as the file described them`);
     assert.deepEqual([out.id, out.name, out.description, out.source], [file.id, file.name, file.description, file.source]);
