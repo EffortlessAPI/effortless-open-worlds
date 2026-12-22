@@ -60,7 +60,8 @@ test('what the town offers to change it with is read from its own answer: who co
     assert.deepEqual(needs('isParentOf'), ['rule:domain', 'type:Person']);
     assert.deepEqual(needs('isSpouseOf'), ['rule:domain', 'rule:symmetric', 'type:Person']);
     assert.deepEqual(needs('isChildOf'), ['rule:inverse']);
-    assert.deepEqual(needs('isFriendOf'), ['rule:symmetric']);
+    // And since 2026-12-21 (358c8b6, "is friend of between Persons") a friend link has domain and range Person too, so it needs Domain and range and Person as well.
+    assert.deepEqual(needs('isFriendOf'), ['rule:domain', 'rule:symmetric', 'type:Person']);
     assert.deepEqual(needs('attends'), ['rule:domain', 'type:School', 'type:Student']);
     assert.deepEqual(needs('class:BigSchoolStudent'), ['attends', 'class:BigSchool', 'rule:domain', 'type:School', 'type:Student']);
     assert.ok(P.byId.get('rule:inverse').heldBy.includes('is child of'), 'a rule something ticked needs says by what it is held');
