@@ -11,7 +11,7 @@ let S, layers, people;
 // graph's own facts, handed over with the message: the street works none of them out.
 let related = null;
 // A chosen set of links held lit (light below): while one is held, a person pointed at or picked, and the graph beside a stop, draw nothing over it.
-let held = false;
+let held = false, quietOn = false;
 function showRelated(links, focus) {
   clear(layers.links); clear(layers['link-words']);
   for (const p of people.values()) p.g.classList.remove('related');
@@ -98,7 +98,7 @@ export default {
   // they do not touch steps back. It stays lit, over a hover or a pick, until light([]) lets it go.
   // (light([], facts, true) draws nothing and keeps drawing nothing: a hover or a pick draws no links either, for a film that wants none until it lights its own)
   light(chosen, facts, quiet = false) {
-    if (!chosen?.length) { held = !!quiet; showRelated([], null); return []; }
+    if (!chosen?.length) { held = quietOn = !!quiet; showRelated([], null); return []; }
     const lines = chosen.map(([subject, property, object]) => {
       const f = facts.find((x) => x.subject === subject && x.property === property && x.object === object);
       if (!f) throw new Error(`The world holds no fact "${subject} ${property} ${object}" to light`);
@@ -107,5 +107,7 @@ export default {
     held = false; showRelated(lines, [...new Set(lines.flatMap((l) => [l.s, l.o]))]); held = true;
     return lines.map((l) => ({ s: l.s, o: l.o, words: l.words, state: l.state }));
   },
+  // whether the last light([]) asked for quiet: a facts list's hover that lights nothing (a value line) lets go back to quiet, not to the pick's whole hover
+  quiet: () => quietOn,
   lines: () => (related ? related.lines : []),
 };

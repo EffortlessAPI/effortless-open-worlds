@@ -156,6 +156,7 @@ export function lightFacts({ Links, pick, view }) {
   return (chosen) => {
     const links = chosen.filter((f) => f.kind === 'link').map((f) => [f.subject, f.property, f.object]);
     if (links.length) { on = true; Links.light(links, view().links); return; }
-    if (on) { on = false; Links.light([]); pick().sync(); }
+    // (a page that asked for quiet, light([], facts, true), is let go back to quiet: a line that lights no link must not bring the whole hover of the pick back)
+    if (on) { on = false; const quiet = !!Links.quiet?.(); Links.light([], undefined, quiet); if (!quiet) pick().sync(); }
   };
 }
