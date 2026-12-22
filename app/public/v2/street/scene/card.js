@@ -8,6 +8,9 @@
 // very things it says something about). The candidates are beside the thing it belongs to, and the window's margins; each is scored by the area of what it would
 // cover: the scene's things (`[data-thing]`, `.person`, `.unknowns`, `.board` ...), the thing itself weighing most; a place near the thing breaks a tie.
 // Exported for the test that holds it.
+// A card is dragged by its grip (the bar over it) anywhere inside the visible frame and stays where it is put until it is closed (2026-12-22, Platform film: a card
+// stood where a story did not want it): `card.moveTo(x, y)` (also `window.card.moveTo`) puts it there for a film, and `card.show(id, el, { at: 'left' | 'right' | { x, y } })`
+// opens it at a side of the frame or at a point. A card is whole inside the frame after any of them. A new card opens at its auto place again.
 // The part of this frame a person can see (2026-12-21, film 10's second cut: at the film's size the Garage's frame is 891 px tall and the stop page shows 845 of
 // them, so a card placed inside the frame's own window ended 38 px below the page): the frame's window clipped by every window around it, in this frame's coordinates.
 export function visibleBox(win = window) {
@@ -43,11 +46,36 @@ export function placeCard(el, w, h, { vw = innerWidth, vh = innerHeight, box = {
   }
   return best;
 }
+// Where a card goes by a story's choice: a side of the visible frame, or a point; always whole inside it. (Exported for the test.)
+export function keepInside(x, y, w, h, box, m = 8) {
+  return { x: Math.max(box.x0 + m, Math.min(box.x1 - w - m, x)), y: Math.max(box.y0 + m, Math.min(box.y1 - h - m, y)) };
+}
+export const GRIP = 22;
 export function cardPopup({ engine, onChanged = () => {}, keepOpenOn = null }) {
-  let frame = null, pop = null, ready = false, forId = null;
+  let frame = null, pop = null, ready = false, forId = null, moved = false;
+  function put(x, y) {
+    const box = visibleBox(), w = pop.offsetWidth, h = pop.offsetHeight, at = keepInside(x, y, w, h, box);
+    pop.style.left = `${at.x}px`; pop.style.top = `${at.y}px`;
+  }
+  function moveTo(x, y) { if (!pop || pop.hidden) return false; moved = true; put(x, y); return true; }
+  function grip() {
+    const g = document.createElement('div');
+    g.className = 'card-grip'; g.title = 'Drag the card'; g.innerHTML = '<span></span>';
+    let from = null;
+    g.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0) return;
+      const r = pop.getBoundingClientRect(); from = { dx: e.clientX - r.left, dy: e.clientY - r.top };
+      g.setPointerCapture(e.pointerId); e.preventDefault(); e.stopPropagation();
+    });
+    g.addEventListener('pointermove', (e) => { if (from) { moved = true; put(e.clientX - from.dx, e.clientY - from.dy); } });
+    const end = () => { from = null; };
+    g.addEventListener('pointerup', end); g.addEventListener('pointercancel', end);
+    return g;
+  }
   function make() {
     pop = document.createElement('div');
     pop.id = 'card-pop';
+    pop.append(grip());
     frame = document.createElement('iframe');
     frame.title = 'A card';
     frame.src = `/v2/graph.html?frame=card${engine() ? `&backend=${encodeURIComponent(engine())}` : ''}`;
@@ -62,12 +90,22 @@ export function cardPopup({ engine, onChanged = () => {}, keepOpenOn = null }) {
     document.addEventListener('pointerdown', (e) => { if (pop && !pop.hidden && !pop.contains(e.target) && !(keepOpenOn && e.target.closest?.(keepOpenOn))) hide(); }, true);
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hide(); });
   }
-  function show(id, el) {
+  function show(id, el, { at: where = null } = {}) {
     if (!pop) make();
+    const stays = moved && !pop.hidden && forId === id && !where;      // (the same card asked for again while it stands where it was put)
     forId = id;
-    const at = placeCard(el, 360, 520, { box: visibleBox() });
-    pop.style.width = `${at.w}px`; pop.style.height = `${at.h}px`;
-    pop.style.left = `${at.x}px`; pop.style.top = `${at.y}px`;
+    const box = visibleBox();
+    const auto = placeCard(el, 360, 520 + GRIP, { box });
+    pop.style.width = `${auto.w}px`; pop.style.height = `${auto.h}px`;
+    if (!stays) {
+      moved = !!where;
+      let x = auto.x, y = auto.y;
+      if (where === 'left') { x = box.x0; y = el.getBoundingClientRect().top - 20; }
+      else if (where === 'right') { x = box.x1; y = el.getBoundingClientRect().top - 20; }
+      else if (where && typeof where === 'object') { x = where.x; y = where.y; }
+      const k = keepInside(x, y, auto.w, auto.h, box);
+      pop.style.left = `${k.x}px`; pop.style.top = `${k.y}px`;
+    }
     pop.hidden = false;
     // Looking again first: a card that was last drawn a while ago is made from the town as it is now, not as it was.
     if (ready) { frame.contentWindow.postMessage({ type: 'erb-look', force: true }, location.origin); frame.contentWindow.postMessage({ type: 'erb-card', id }, location.origin); }
@@ -75,5 +113,7 @@ export function cardPopup({ engine, onChanged = () => {}, keepOpenOn = null }) {
   // The card on show looks again whenever anything of the town changed, so what it shows never lags what the rest of the page shows.
   const lookAgain = () => { if (frame && ready && pop && !pop.hidden) frame.contentWindow.postMessage({ type: 'erb-look', force: true }, location.origin); };
   function hide() { if (pop) pop.hidden = true; forId = null; }
-  return { show, hide, lookAgain, isOpen: () => !!pop && !pop.hidden, shownFor: () => forId };
+  const api = { show, hide, lookAgain, moveTo, isOpen: () => !!pop && !pop.hidden, shownFor: () => forId };
+  window.card = api;
+  return api;
 }
