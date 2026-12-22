@@ -4439,6 +4439,16 @@
     ],
     [
       "Ballot",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#hasLost"
+    ],
+    [
+      "Ballot",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#LostCandidate"
+    ],
+    [
+      "Ballot",
       "binds",
       "candidate=Candidate"
     ],
@@ -4516,6 +4526,16 @@
       "Ballot",
       "binds",
       "elected=ElectedCandidate"
+    ],
+    [
+      "Ballot",
+      "binds",
+      "hasLost=hasLost"
+    ],
+    [
+      "Ballot",
+      "binds",
+      "lost=LostCandidate"
     ],
     [
       "Constituency",
@@ -4649,6 +4669,11 @@
     ],
     [
       "Ordinance",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#FailedRegulation"
+    ],
+    [
+      "Ordinance",
       "binds",
       "championedBy=isChampionedBy"
     ],
@@ -4656,6 +4681,11 @@
       "Ordinance",
       "binds",
       "passed=PassedRegulation"
+    ],
+    [
+      "Ordinance",
+      "binds",
+      "failed=FailedRegulation"
     ],
     [
       "Ordinance",
@@ -4980,6 +5010,31 @@
     [
       "DeliveryClock",
       "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#dueSoonMinutes"
+    ],
+    [
+      "DeliveryClock",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isNearDue"
+    ],
+    [
+      "DeliveryClock",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#hasLeft"
+    ],
+    [
+      "DeliveryClock",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#DueSoon"
+    ],
+    [
+      "DeliveryClock",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Departed"
+    ],
+    [
+      "DeliveryClock",
+      "supportsTerm",
       "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#AtRiskDish"
     ],
     [
@@ -5011,6 +5066,31 @@
       "DeliveryClock",
       "binds",
       "pastDue=hasPassedDue"
+    ],
+    [
+      "DeliveryClock",
+      "binds",
+      "window=dueSoonMinutes"
+    ],
+    [
+      "DeliveryClock",
+      "binds",
+      "soon=DueSoon"
+    ],
+    [
+      "DeliveryClock",
+      "binds",
+      "departed=Departed"
+    ],
+    [
+      "DeliveryClock",
+      "binds",
+      "nearDue=isNearDue"
+    ],
+    [
+      "DeliveryClock",
+      "binds",
+      "hasLeft=hasLeft"
     ],
     [
       "DeliveryClock",

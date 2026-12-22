@@ -35,7 +35,7 @@ export function kitchenPlan(view, bindings) {
     ingredient: term('Pantry', 'ingredient'), comesFrom: term('Pantry', 'comesFrom'),
     supplier: term('DeliveryDoor', 'supplier'), farm: term('DeliveryDoor', 'farm'), bakery: term('DeliveryDoor', 'bakery'), supplies: term('DeliveryDoor', 'supplies'),
     due: term('DeliveryClock', 'due'), arrived: term('DeliveryClock', 'arrived'), secondsLate: term('DeliveryClock', 'secondsLate'), minutesLate: term('DeliveryClock', 'minutesLate'),
-    pastDue: term('DeliveryClock', 'pastDue'), late: term('DeliveryClock', 'late'), atRisk: term('DeliveryClock', 'atRisk'), worried: term('DeliveryClock', 'worried'),
+    pastDue: term('DeliveryClock', 'pastDue'), window: term('DeliveryClock', 'window'), soon: term('DeliveryClock', 'soon'), departed: term('DeliveryClock', 'departed'), nearDue: term('DeliveryClock', 'nearDue'), hasLeft: term('DeliveryClock', 'hasLeft'), late: term('DeliveryClock', 'late'), atRisk: term('DeliveryClock', 'atRisk'), worried: term('DeliveryClock', 'worried'),
   };
   for (const key of ['individuals', 'isA', 'links', 'values']) if (!Array.isArray(view?.[key])) throw new Error(`The world's answer has no list of ${key}`);
   const who = new Map(view.individuals.map((i) => [i.id, i]));
@@ -62,7 +62,9 @@ export function kitchenPlan(view, bindings) {
     supplies: objects(T.supplies, id).filter(among(ingredientIds)),
     // (the delivery on the world's clock: the world's own values and classes, read as they are; null where the world says nothing)
     due: T.due ? valueOf(T.due, id) : null, arrived: !!T.arrived && valueOf(T.arrived, id) === 'true', secondsLate: T.secondsLate ? number(T.secondsLate, id) : null,
-    minutesLate: T.minutesLate ? number(T.minutesLate, id) : null, late: !!T.late && is(id, T.late) }));
+    minutesLate: T.minutesLate ? number(T.minutesLate, id) : null, late: !!T.late && is(id, T.late),
+    // (the delivery's state, as the world's classes say it: due soon inside its warning window, past due, arrived, left; the window is the world's own value, in minutes)
+    window: T.window ? number(T.window, id) : null, soon: !!T.soon && is(id, T.soon), left: !!T.departed && is(id, T.departed) }));
 
   // Where a dish is up on the pass: under the stove of the first cook its ticket names, or at the end of the pass when no drawn cook is named.
   const stoveOf = new Map(dishes.map((d) => [d.id, d.cookedBy[0] ?? null]));

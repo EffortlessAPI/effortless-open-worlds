@@ -76,7 +76,7 @@ test('the Kitchen draws the delivery: the wall clock, a van sign that says when 
   const port = 44059, app = await startApp({ port, env: { RULEBOOK_PATH: world() } });
   const page = await openPage(`http://127.0.0.1:${port}/kitchen/`);
   try {
-    await page.until('window.kitchen?.plan() && document.querySelectorAll(".van").length === 2 && !document.getElementById("late").hidden', 'the late banner');
+    await page.until('window.kitchen?.plan() && document.querySelectorAll(".van").length === 3 && !document.getElementById("late").hidden', 'the late banner');
     assert.equal(await page.run('document.querySelector("#wall-clock .wall-clock-digits").textContent'), '5:40 pm', 'the wall clock says the world\'s time');
     const sign = (id) => page.run(`[...document.querySelectorAll(".van[data-supplier=${id}] .van-sign text")].map((t) => t.textContent)`);
     assert.deepEqual(await sign('GreenAcre'), ['due 5:30 pm', '10 min late']);
@@ -104,7 +104,7 @@ test('the Kitchen draws the delivery: the wall clock, a van sign that says when 
     // a click on a van is no statement of anything
     const box = await page.run('(() => { const r = document.querySelector(".van[data-supplier=CrumbBakery] .van-body").getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()');
     await page.click(box[0], box[1]);
-    assert.deepEqual((await ask(port, null, 'GET', '/api/world')).values.filter((v) => v.property === 'hasArrived'), []);
+    assert.deepEqual((await ask(port, null, 'GET', '/api/world')).values.filter((v) => v.property === 'hasArrived' && v.individual !== 'HillFarm'), []);
     // the button: Crumb Bakery arrives
     await page.run('document.querySelector("#late .late-row[data-supplier=CrumbBakery] .late-arrives").click()');
     await page.until('document.querySelectorAll("#late .late-row").length === 1', 'the bakery no longer late');
@@ -114,7 +114,7 @@ test('the Kitchen draws the delivery: the wall clock, a van sign that says when 
     await edit(port, { op: 'uses', class: 'Bakery', on: false }, { op: 'uses', class: 'LineCook', on: false });
     await page.until('!document.getElementById("carried").hidden && document.querySelectorAll("#carried [data-unknown]").length === 2', 'the list of what is not drawn');
     const hit = await page.run(`(() => { const b = document.getElementById('carried').getBoundingClientRect(); const over = (sel) => [...document.querySelectorAll(sel)].some((e) => { const r = e.getBoundingClientRect(); return r.left < b.right && r.right > b.left && r.top < b.bottom && r.bottom > b.top; }); return ['.van', '.van-sign', '#wall-clock', '.ticket', '.dish .plate', '.ingredient'].filter(over); })()`);
-    assert.deepEqual(hit, [], 'the list covers neither a sign, nor the clock, nor a ticket');
+    assert.deepEqual(hit, [], 'the list covers neither a sign, nor the clock, nor a ticket (' + hit + ')');
     assert.deepEqual(await page.errors(), []);
   } finally { await page.close(); app.stop(); }
 });

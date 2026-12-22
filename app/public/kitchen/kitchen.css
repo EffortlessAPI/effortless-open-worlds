@@ -141,3 +141,17 @@ html.in-frame #message:empty { display: none; }
 
 /* calm: the links of a pointed-at thing are not drawn (window.kitchen.calm). */
 #kitchen.calm #layer-links, #kitchen.calm #layer-link-words { display: none; }
+
+/* The delivery strip under a van: green on its way, yellow inside its warning window, red once past due, green and full once arrived; a van that has left is gone. */
+.delivery-strip .strip-track { fill: #e3e7ea; stroke: #1c2a3a; stroke-width: 1.5; }
+.delivery-strip .strip-fill { fill: #3fae5a; transition: width 0.9s linear, fill 0.4s; }
+.delivery-strip[data-stage="soon"] .strip-fill { fill: #f2b01e; }
+.delivery-strip[data-stage="late"] .strip-fill { fill: var(--risk); }
+.delivery-strip[data-stage="none"] { display: none; }
+.van.has-left { display: none; }
+
+/* Red means at risk, wherever it is true: the badge and the ingredient chip on a ticket that bring the risk. */
+.chip.at-risk .chip-box { stroke: var(--risk); stroke-width: 2.5; fill: #fde8ea; }
+.chip.at-risk .chip-ring { stroke: var(--risk); stroke-width: 2.5; fill: #fde8ea; }
+.stamp { cursor: pointer; }
+.van-words { paint-order: stroke; stroke: #ffffffe6; stroke-width: 3px; stroke-linejoin: round; }

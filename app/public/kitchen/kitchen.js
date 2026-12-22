@@ -42,7 +42,9 @@ const BINDINGS = await (async () => {
 // stoves and the staff are along the BOTTOM, each under the dishes they cook; the pantry is in the MIDDLE, at the right end of the kitchen; and the delivery
 // door and the vans are down the RIGHT, the first van at the top right, the next below it (never at the bottom).
 const CEIL = 44, PASS_Y = 268, PASS_FRONT = 308, TICKET_TOP = 50, GANTRY = PASS_Y - 68, DY = 261, FEET = 470 + DY, FLOOR = 440 + DY, H = 752;
-const K_X = 24, PANTRY_W = 300, STOVE_MIN = 270, FREE_W = 230, SLOT = 156, DOOR_W = 100, YARD_W = 252, VAN_Y0 = 280, VAN_PITCH = 190, SHELF_PITCH = 128;
+const K_X = 24, PANTRY_W = 300, STOVE_MIN = 270, FREE_W = 230, SLOT = 156, DOOR_W = 100, YARD_W = 252, VAN_Y0 = 280, VAN_PITCH = 190, VAN_PITCH_TIGHT = 128, SHELF_PITCH = 128;
+// three vans or more stand closer, so the yard is no taller than the pantry's shelves need
+const vanPitch = (n) => (n > 2 ? VAN_PITCH_TIGHT : VAN_PITCH);
 const PERSON = 1.6, COOK_W = 112, HEAD_ABOVE_FEET = 45 * PERSON + 2;
 const PAINT = { farm: '#4f9a58', bakery: '#e3a15a', supplier: '#3d7cc9' };
 
@@ -123,8 +125,8 @@ function layout() {
   for (const s of [...stoves, ...(spare ? [spare] : [])]) s.dishes.forEach((d, k) => target.set(d, { x: s.first + SLOT / 2 + k * SLOT + (s.x + s.w - 16 - s.first - s.dishes.length * SLOT) / 2, y: PASS_Y }));
   for (const s of stoves) target.set(s.id, { x: s.x + 62, y: FEET });
   plan.ingredients.forEach((g, i) => target.set(g.id, { x: pantry.x + 18 + itemW * (i % perShelf) + itemW / 2, y: shelfY(Math.floor(i / perShelf)) }));
-  plan.suppliers.forEach((s, i) => target.set(s.id, { x: yard.x + 112, y: VAN_Y0 + i * VAN_PITCH }));
-  const H2 = Math.max(H, ...plan.suppliers.map((_, i) => VAN_Y0 + i * VAN_PITCH + 60));
+  plan.suppliers.forEach((s, i) => target.set(s.id, { x: yard.x + 112, y: VAN_Y0 + i * vanPitch(plan.suppliers.length) }));
+  const H2 = Math.max(H, ...plan.suppliers.map((_, i) => VAN_Y0 + i * vanPitch(plan.suppliers.length) + 60));
   L = { W, H: H2, K0, KX1, stoves, free, spare, pantry, door, yard, target, itemW, shelves, perShelf };
 }
 
@@ -159,7 +161,7 @@ function drawStatic() {
   }
   mk('rect', { x: L.door.x, y: HY, width: L.W - L.door.x, height: L.H - HY, fill: '#6b737c' }, B);
   mk('rect', { x: L.door.x, y: HY - 4, width: L.W - L.door.x, height: 6, fill: '#959ea7' }, B);
-  plan.suppliers.forEach((_, i) => { for (let x = L.yard.x + 14; x < L.W - 20; x += 60) mk('rect', { x, y: VAN_Y0 + i * VAN_PITCH + 30, width: 34, height: 4, fill: '#e8e2a0', opacity: 0.7 }, B); });
+  plan.suppliers.forEach((_, i) => { for (let x = L.yard.x + 14; x < L.W - 20; x += 60) mk('rect', { x, y: VAN_Y0 + i * vanPitch(plan.suppliers.length) + 30, width: 34, height: 4, fill: '#e8e2a0', opacity: 0.7 }, B); });
 
   // The kitchen: a dark ceiling with its lights, tiles on the wall, and the checkered floor along the bottom, under the stoves and the cooks.
   const R = layers.room;
@@ -424,8 +426,15 @@ function makeVan(s) {
   // facing the door (left): the cab at the left, the box behind it
   mk('path', { d: 'M-92 -20V-62Q-92 -70 -84 -74L-62 -96H-34V-20Z', fill: paint, ...ink }, body);
   mk('path', { d: 'M-80 -66L-62 -86H-44V-66Z', fill: '#cfe8ff', ...ink, 'stroke-width': 1.5 }, body);
-  mk('rect', { x: -34, y: -112, width: 128, height: 92, rx: 6, fill: '#fffaf0', ...ink }, body);
-  mk('rect', { x: -34, y: -112, width: 128, height: 14, rx: 6, fill: paint, ...ink, 'stroke-width': 1.5 }, body);
+  if (s.kind === 'farm') {
+    // a farm comes in a pickup: the cab, then an open bed with slatted sides, low enough to see the crates stacked beside it (the bakery's is a box van)
+    mk('path', { d: 'M-34 -54H94V-20H-34Z', fill: '#e9dcc4', ...ink }, body);
+    mk('path', { d: 'M-24 -54V-20M-6 -54V-20M12 -54V-20M30 -54V-20M48 -54V-20M66 -54V-20M84 -54V-20', stroke: '#8a6c43', 'stroke-width': 2 }, body);
+    mk('rect', { x: -34, y: -60, width: 128, height: 8, rx: 3, fill: paint, ...ink, 'stroke-width': 1.5 }, body);
+  } else {
+    mk('rect', { x: -34, y: -112, width: 128, height: 92, rx: 6, fill: '#fffaf0', ...ink }, body);
+    mk('rect', { x: -34, y: -112, width: 128, height: 14, rx: 6, fill: paint, ...ink, 'stroke-width': 1.5 }, body);
+  }
   mk('rect', { x: -96, y: -26, width: 20, height: 7, rx: 3, fill: '#5d6874' }, body); mk('rect', { x: 82, y: -26, width: 16, height: 7, rx: 3, fill: '#5d6874' }, body);
   mk('rect', { x: -95, y: -50, width: 7, height: 8, rx: 2, fill: '#fff6b0', stroke: '#1c2a3a', 'stroke-width': 1 }, body);
   // the supplier's name and picture painted on the side
@@ -434,7 +443,7 @@ function makeVan(s) {
   const img = imageOf(s.id);
   if (img) mk('image', { 'clip-path': 'url(#round)', href: img, x: -15, y: -15, width: 30, height: 30 }, badge);
   const lines = wrap(s.label, 9);
-  lines.forEach((l, k) => { const t = mk('text', { class: 'van-words', x: 54, y: -58 + k * 15 - (lines.length - 1) * 7.5, fill: paint }, body); t.textContent = l; });
+  lines.forEach((l, k) => { const t = mk('text', { class: 'van-words', x: 54, y: (s.kind === 'farm' ? -36 : -58) + k * 15 - (lines.length - 1) * 7.5, fill: paint }, body); t.textContent = l; });
   const wheels = [[-62, -18], [60, -18]].map(([x, y]) => {
     const w = mk('g', { class: 'wheel', transform: `translate(${x} ${y})` }, g);
     mk('circle', { r: 16, fill: '#22272e', stroke: '#111', 'stroke-width': 1.5 }, w); mk('circle', { r: 7, fill: '#c3cad1' }, w);
@@ -454,8 +463,12 @@ function makeVan(s) {
   mk('rect', { class: 'van-sign-board', x: -88, y: -38, width: 176, height: 52, rx: 9 }, sg);
   mk('text', { class: 'van-sign-due', y: -17 }, sg);
   mk('text', { class: 'van-sign-state', y: 5 }, sg);
+  // under it, the delivery's progress: green while it is on its way, yellow inside its warning window, red once it is past due (painted from the world's classes each look)
+  const strip = mk('g', { class: 'delivery-strip', 'data-strip': s.id, transform: 'translate(0 24)' }, g);
+  mk('rect', { class: 'strip-track', x: -88, y: 0, width: 176, height: 11, rx: 5.5 }, strip);
+  mk('rect', { class: 'strip-fill', x: -88, y: 0, width: 0, height: 11, rx: 5.5 }, strip);
   mk('title', {}, g);
-  return { g, role: 'van', body, wheels, sign: sg };
+  return { g, role: 'van', body, wheels, sign: sg, strip };
 }
 
 function wrap(text, n) {
@@ -502,6 +515,13 @@ function paintSigns() {
     const state = sp.arrived ? 'arrived' : sp.late ? 'late' : sp.secondsLate != null ? 'ahead' : 'unknown';
     t.g.dataset.state = state;
     t.sign.dataset.state = state;
+    // the delivery strip: the state the world's classes give (left, arrived, late, due soon, else on its way) and how far along the time to the due time is
+    const stage = sp.left ? 'left' : sp.arrived ? 'arrived' : sp.late ? 'late' : sp.soon ? 'soon' : sp.secondsLate != null ? 'ahead' : 'none';
+    t.g.dataset.stage = stage; t.strip.dataset.stage = stage;
+    t.g.classList.toggle('has-left', stage === 'left');
+    const horizon = Math.max(1, (sp.window ?? 15) * 60 * 3), toGo = sp.secondsLate == null ? horizon : Math.max(0, -sp.secondsLate);
+    const frac = stage === 'late' || stage === 'arrived' ? 1 : stage === 'none' ? 0 : Math.min(1, Math.max(0.05, 1 - toGo / horizon));
+    t.strip.querySelector('.strip-fill').setAttribute('width', (176 * frac).toFixed(1));
     t.sign.querySelector('.van-sign-due').textContent = sp.due ? words('kitchen-van-due', { time: timeOf(sp.due) }) : words('kitchen-van-nodue');
     t.sign.querySelector('.van-sign-state').textContent = state === 'arrived' ? words('kitchen-van-arrived') : state === 'late' ? words('kitchen-van-late', { minutes: sp.minutesLate })
       : state === 'ahead' ? words('kitchen-van-ahead', { minutes: minutesAhead(sp) }) : '';
@@ -525,6 +545,9 @@ function applyLate() {
     t.g.classList.toggle('at-risk', !!lit && !lateIds.includes(id) && lit.has(id));
     t.g.classList.toggle('is-late', lateIds.includes(id));
   }
+  // the badges and ingredients on a ticket that bring the risk, red too
+  for (const chip of svg.querySelectorAll('.dish [data-depends]')) chip.classList.toggle('at-risk', lateIds.includes(chip.dataset.depends) && plan.risks[chip.dataset.depends].dishes.includes(chip.closest('.dish').dataset.dish));
+  for (const chip of svg.querySelectorAll('.dish [data-chip]')) chip.classList.toggle('at-risk', lateIds.some((id) => plan.risks[id].dishes.includes(chip.closest('.dish').dataset.dish) && plan.risks[id].ingredients.includes(chip.dataset.chip)));
   const atRisk = new Set(lateIds.flatMap((id) => plan.risks[id].dishes));
   for (const el of svg.querySelectorAll('[data-lamp]')) el.classList.toggle('at-risk', atRisk.has(el.dataset.lamp));
   const box = $('late');
@@ -570,7 +593,15 @@ const Bar = worldBar({ engine, onChanged: () => { look(); tellParent(); } });
 const Facts = factsBar({ tools: await loadTools(), words, view: () => view, picked: () => Pick.picked(), draw: lightFacts({ Links, pick: () => Pick, view: () => view }), watch: true });
 const tellParent = () => { if (window.parent !== window) window.parent.postMessage({ type: 'erb-changed', reload: true }, location.origin); };
 const linksOf = (id) => view.links.filter((l) => (l.subject === id || l.object === id) && things.has(l.subject) && things.has(l.object))
-  .map((l) => ({ s: l.subject, o: l.object, words: l.words || l.property, state: l.stated ? 'stated' : 'concluded' }));
+  .map((l) => ({ s: l.subject, o: l.object, words: l.words || l.property, state: l.stated ? 'stated' : 'concluded', bad: isRisky(l) }));
+// Red means at risk wherever it is true: a link is red when it runs to a late supplier from a dish or cook the world says is at risk, or from an ingredient that comes from one.
+const isRisky = (l) => {
+  const late = Object.keys(plan.risks), risk = (s) => late.some((id) => plan.risks[id].dishes.includes(s) || plan.risks[id].cooks.includes(s));
+  if (['dependsOn', 'reliesOn'].includes(l.property)) return late.includes(l.object) && risk(l.subject);
+  if (l.property === 'comesFrom') return late.includes(l.object);
+  if (l.property === 'needs') return late.some((id) => plan.risks[id].dishes.includes(l.subject) && plan.risks[id].ingredients.includes(l.object));
+  return false;
+};
 // What the pointer is on has its links drawn, else the one picked; a click picks, the graph beside the stop picks the same one, and the card is the
 // thing's pencil's (../street/scene/pick.js, the same in every visualizer).
 const Pick = picking({ root: svg, label: (id) => labelOf(id), changed: (id) => {
@@ -605,7 +636,7 @@ let drag = null;
 function startDrag(id, t, e, { from = null, role = t?.role ?? 'chip' } = {}) {
   if (e.button !== 0 || drag) return;
   e.preventDefault(); e.stopPropagation();
-  drag = { id, t, role, from, pointer: e.pointerId, start: toSvg(e), at: toSvg(e), origin: t ? { x: t.x, y: t.y } : null, moved: false, ghost: null };
+  drag = { id, t, role, from, pointer: e.pointerId, start: toSvg(e), at: toSvg(e), origin: t ? { x: t.x, y: t.y } : null, moved: false, ghost: null, on: e.target.closest?.('.stamp') };
   svg.setPointerCapture(e.pointerId);
 }
 const draggable = (d) => d.role === 'dish' || d.role === 'ingredient' || d.role === 'chip' || d.role === 'crate';
@@ -635,7 +666,7 @@ svg.addEventListener('pointermove', (e) => {
 });
 async function endDrag(e) {
   if (!drag || e.pointerId !== drag.pointer) return;
-  const { id, t, role, from, moved, ghost } = drag;
+  const { id, t, role, from, moved, ghost, on } = drag;
   try { svg.releasePointerCapture(e.pointerId); } catch { /* let go already */ }
   for (const el of svg.querySelectorAll('.drop')) el.classList.remove('drop');
   t?.g.classList.remove('dragging');
@@ -643,7 +674,10 @@ async function endDrag(e) {
   drag = null;
   if (!moved) {
     if (e.type !== 'pointerup') return;
-    return Pick.pick(id);
+    Pick.pick(id);
+    // the red AT RISK tag on a ticket opens the ticket's own card: the values the ticket shows, and nothing it does not show
+    if (on) openCard(id, on);
+    return;
   }
   const dish = e.type === 'pointerup' ? (under(e, '[data-dish]')?.dataset.dish ?? null) : null;
   const cook = e.type === 'pointerup' ? (under(e, '[data-cook]')?.dataset.cook ?? null) : null;
@@ -811,7 +845,7 @@ function frame(now) {
       t.parts.armL.setAttribute('transform', `translate(-9 17) rotate(${(walking ? swing : 18 + Math.sin(now / 800) * 5).toFixed(1)})`);
     } else if (t.role === 'van') {
       const idle = Math.sin(now / 70 + id.length) * 0.7;
-      t.g.setAttribute('transform', `translate(${t.x.toFixed(1)} ${t.y.toFixed(1)})`);
+      t.g.setAttribute('transform', `translate(${t.x.toFixed(1)} ${t.y.toFixed(1)}) scale(${plan.suppliers.length > 2 ? 0.66 : 1})`);
       t.body.setAttribute('transform', `translate(0 ${idle.toFixed(2)})`);
     } else t.g.setAttribute('transform', `translate(${t.x.toFixed(1)} ${t.y.toFixed(1)})`);
   }

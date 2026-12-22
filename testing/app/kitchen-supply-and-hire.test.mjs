@@ -29,7 +29,7 @@ test('a crate dragged off a van into the bin takes back what it supplies; the pa
   const page = await openPage('http://127.0.0.1:44055/kitchen/');
   await page.size(1500, 1200);
   try {
-    await page.until('window.kitchen?.plan() && document.querySelectorAll(".dish").length === 2', 'the dishes');
+    await page.until('window.kitchen?.plan() && document.querySelectorAll(".dish").length === 3', 'the dishes');
     assert.deepEqual((await dishOf(page, 'PlumTart')).dependsOn.sort(), ['CrumbBakery', 'GreenAcre']);
     // The bakery's one sentence, "Crumb Bakery supplies Pastry", dragged out of its van into the bin: the pastry has its supplier not specified, the tart has no bakery.
     const crate = await centre(page, '.van[data-supplier=CrumbBakery] [data-crate=Pastry]');
@@ -71,7 +71,7 @@ test('somebody new waits in the list, a free stove stands at the end of the line
   const page = await openPage('http://127.0.0.1:44056/kitchen/');
   await page.size(1500, 1200);
   try {
-    await page.until('window.kitchen?.plan() && document.querySelectorAll(".dish").length === 2', 'the dishes');
+    await page.until('window.kitchen?.plan() && document.querySelectorAll(".dish").length === 3', 'the dishes');
     assert.equal(await page.run('document.querySelectorAll(".free-stove").length'), 0, 'no free stove while nobody is waiting');
     await app.api('POST', '/api/world/edit', { ops: [{ op: 'join', label: 'Ines', portrait: 'Ines' }] });
     await page.until('document.querySelector(".free-stove") && window.kitchen.plan().newcomers.join() === "Ines"', 'the free stove and Ines in the list');
