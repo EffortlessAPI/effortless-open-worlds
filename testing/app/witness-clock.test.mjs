@@ -30,7 +30,10 @@ function familyFair() {
 test('the tables\' rows say the instant they were computed at while the world\'s clock runs, and none while it is stopped', { timeout: 300000 }, async () => {
   const port = 44085, app = await startApp({ engine: 'typescript', port, env: { RULEBOOK_PATH: familyFair() } });
   try {
-    await app.api('POST', '/api/town/edit', { ops: [{ op: 'clock', running: true, speed: 1 }] });
+    // The world's clock keeps its own time when it is run (it reads the file's instant, 2026-12-20 14:00, from when the town was laid), so the
+    // world is set to the outside instant here: a world's now is its own, never the wall clock's (changed 2026-12-22; this once leaned on
+    // the Fair file's instant being "today").
+    await app.api('POST', '/api/town/edit', { ops: [{ op: 'clock', running: true, speed: 1, at: new Date().toISOString() }] });
     const before = Date.now();
     const running = await app.api('GET', '/api/tables/rows');
     assert.ok(typeof running.at === 'string' && Math.abs(Date.parse(running.at) - before) < 5000, `the instant of the look: ${running.at}`);
