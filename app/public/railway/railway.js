@@ -301,15 +301,15 @@ function drawBox(b) {
 }
 
 // The station clock (owner, 2026-12-22: "the town needs a train station clock somewhere on the screen so that the time is measured against that"): the
-// world's own clock on a tall post beside the first station of the line, high over its roof, telling the time as the trains' tags say it (the shared clock
-// face of ../street/scene/clock.js; painted every frame from the world's reading, frame below). None in a world with no clock or no station.
+// world's own clock in a turret on the roof of the first station of the line, telling the time as the trains' tags say it (the shared clock face of
+// ../street/scene/clock.js; painted every frame from the world's reading, frame below). On the roof, it is clear of the track, the trains and a signal box
+// beside the next station. None in a world with no clock or no station.
 function drawStationClock() {
   clockEls = null;
   const first = plan.stations[0];
   if (!first || !view.clock?.now) return;
-  const p = L.at.get(first.id), g = mk('g', { class: 'station-clock', id: 'station-clock', transform: `translate(${p.x + 88} ${p.y - 170})` }, layers.stations);
-  mk('rect', { x: -3.5, y: 58, width: 7, height: 170 - 58 - 12, fill: '#3b3f46' }, g);
-  mk('rect', { x: -12, y: 170 - 16, width: 24, height: 6, rx: 2, fill: '#2c3138' }, g);
+  const p = L.at.get(first.id), g = mk('g', { class: 'station-clock', id: 'station-clock', transform: `translate(${p.x} ${p.y - 196})` }, layers.stations);
+  mk('rect', { x: -5, y: 58, width: 10, height: 24, fill: '#7a5a36', stroke: '#3b2a1a', 'stroke-width': 1.5 }, g);       // the turret, down to the roof's ridge
   clockEls = clockFace(mk, g, { r: 32, digitsClass: 'station-clock-digits', faceClass: 'station-clock-face' });
   mk('title', {}, g).textContent = words('railway-clock-title');
 }
