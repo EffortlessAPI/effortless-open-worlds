@@ -1,0 +1,57 @@
+// A rider's open card counts down every second (owner, 2026-12-22: "THE MOST IMPORTANT THING ... the timing when someone is riding a ride. Having the UI show the
+// card for that person, with all of the values worked out, including how long they still have... counting down"). The page looks at the world every 2 seconds while
+// its clock runs, and a value that reads NOW() ("seconds left on the ride") would step by two; between looks the shared countdown (street/scene/countdown.js, the
+// Fair's ring's too) moves it on, a second at a time, and when it reaches zero the next look says the ride has ended.
+// Run: node --test testing/app/card-counts-down.test.mjs        (port 44103)
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { PROJECT, startApp, committedHub, tempDir } from '../her-app/lib.mjs';
+import { worldRows } from '../../app/lib/worldfile.mjs';
+import { layWorld } from '../../app/lib/layworld.mjs';
+import { worldOf, CARD, showCard } from './world.mjs';
+import { openPage } from './browser.mjs';
+
+function familyFair() {
+  const hubPath = path.join(tempDir('card-counts-down-'), 'effortless-rulebook.json');
+  fs.copyFileSync(committedHub(), hubPath);
+  const rows = worldRows(fs.readFileSync(path.join(PROJECT, 'worlds', 'family-fair.world.json'), 'utf8'), hubPath);
+  layWorld({ hubPath, world: Object.fromEntries(Object.entries(rows).map(([name, data]) => [name, { data }])) });
+  return hubPath;
+}
+const SECONDS = '#person-pop .person[data-id="Leo"] [data-derived="secondsLeft"] .count-down';
+const ON = '#person-pop .person[data-id="Leo"] [data-derived="rideIsOn"]';
+
+test('a rider\'s open card shows the seconds left going down one at a time with the clock running, and the ride ended once they run out', { timeout: 300000 }, async () => {
+  const app = await startApp({ port: 44103, engine: 'typescript', env: { RULEBOOK_PATH: familyFair() } });
+  const page = await openPage(`http://127.0.0.1:44103${CARD}`);
+  try {
+    await page.size(420, 900);
+    // The Comet lasts 12 seconds here; Leo is on it from the world's now, with the clock running at its own speed.
+    await app.api('POST', '/api/world/edit', { ops: [{ op: 'clock', running: true, speed: 1 }] });
+    const now = (await worldOf(app)).clock.now;
+    await app.api('POST', '/api/world/edit', { ops: [
+      { op: 'unstate', subject: 'Comet', property: 'rideSeconds', value: 30 }, { op: 'state', subject: 'Comet', property: 'rideSeconds', value: 12 },
+      { op: 'unstate', subject: 'Leo', property: 'isQueuingFor', object: 'Comet' }, { op: 'state', subject: 'Leo', property: 'isRiding', object: 'Comet' },
+      { op: 'state', subject: 'Leo', property: 'startedRidingAt', value: now }] });
+    await page.run('location.reload()');
+    await new Promise((r) => setTimeout(r, 1000));
+    await showCard(page, 'Leo');
+    await page.until(`!!document.querySelector(${JSON.stringify(SECONDS)})`, 'Leo\'s seconds left on his card, as a count');
+    const yes = await page.run(`document.querySelector(${JSON.stringify(ON)}).textContent`);
+    // Sampled every 100 ms for 5 seconds: the number goes down by ONE each time it changes (a look every 2 s alone would step it by two), and changes at least
+    // 3 times in 5 seconds (it moves between looks, a second at a time).
+    const seen = [];
+    for (let i = 0; i < 50; i++) {
+      const v = Number(await page.run(`document.querySelector(${JSON.stringify(SECONDS)})?.textContent ?? null`));
+      if (!seen.length || seen.at(-1) !== v) seen.push(v);
+      await new Promise((r) => setTimeout(r, 100));
+    }
+    assert.ok(seen.length >= 4, `the number changed at least three times in five seconds: ${seen}`);
+    for (let i = 1; i < seen.length; i++) assert.equal(seen[i - 1] - seen[i], 1, `it goes down one at a time: ${seen}`);
+    // Out of seconds: the ride has ended, said by the world at the next look.
+    await page.until(`document.querySelector(${JSON.stringify(SECONDS)})?.textContent === '0'`, 'zero seconds left');
+    await page.until(`document.querySelector(${JSON.stringify(ON)})?.textContent !== ${JSON.stringify(yes)}`, 'the card says the ride is over');
+  } finally { await page.close(); await app.stop(); }
+});

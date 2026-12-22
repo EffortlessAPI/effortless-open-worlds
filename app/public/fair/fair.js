@@ -26,7 +26,7 @@ import { notesInto } from '../street/widgets/notes.js';
 import { pencil } from '../street/scene/pencil.js';
 import Links from '../street/widgets/links.js';
 import { picking } from '../street/scene/pick.js';
-import { unknownsInto } from '../street/widgets/unknowns.js';
+import { unknownsInto, dragOutOfList } from '../street/widgets/unknowns.js';
 import { worldNowOf } from '../street/scene/clock.js';
 import { countdownRing, passed } from '../street/scene/countdown.js';
 import { fairPlan, SEATS } from './plan.js';
@@ -49,6 +49,7 @@ const H = 600, FLOOR = 432, QUEUE_Y = 510, TURNED_Y = 540, FENCE_Y = 488, GREEN_
 const SLOT_W = { wheel: 300, coaster: 470, carousel: 290, ride: 220, hotdog: 200, candy: 180, vendor: 180 };
 const PERSON = 1.3, CM = (62 * PERSON) / 165;     // a person of 165 cm is drawn at size PERSON, the top of their head 62 * PERSON over their feet; the height boards use the same measure
 const WHEEL_R = 132, HUB_UP = 196;
+const COUNTER_Y = FLOOR + 40, HAND_MS = 1100;      // where a buyer's feet stand at a counter, and how long the vendor takes to hand it over (outside time)
 const PAINT = ['#e84a3b', '#2f7fd6', '#f0b429', '#3aa776', '#7a5bd6', '#e07b39', '#2fb5b0', '#e86aa6'];
 const sizeOf = (p) => (p?.height ? Math.max(0.72, Math.min(1.14, p.height / 165)) : 1) * PERSON;
 const headAbove = (s) => 45 * s + 2;               // from a person's feet to the middle of their head
@@ -108,6 +109,7 @@ function layout() {
 // ------------------------------------------------------------------------------------------------ the static scene
 function drawStatic() {
   for (const n of ['back', 'lights', 'rides', 'ride-mid', 'ride-front', 'front']) clear(layers[n]);
+  vendorArms.clear();
   rides.clear();
   svg.setAttribute('viewBox', `0 0 ${L.W} ${H}`);
   const back = layers.back;
@@ -466,6 +468,7 @@ function drawVendor(v, s) {
     const cloud = mk('g', { transform: `translate(${cx + 60} ${FLOOR - 206})` }, g);
     mk('line', { x1: 0, y1: 10, x2: 0, y2: 50, stroke: '#fffdf5', 'stroke-width': 3 }, cloud);
     for (const [dx, dy, r] of [[0, 0, 18], [-14, 6, 13], [14, 6, 13], [-6, -12, 12], [8, -10, 12]]) mk('circle', { cx: dx, cy: dy, r, fill: '#ffb3d9', stroke: '#e86aa6', 'stroke-width': 1 }, cloud);
+    vendorFigure(g, v, cx - 30, FLOOR - 90);
     mk('rect', { x: cx - 62, y: FLOOR - 66, width: 124, height: 50, rx: 10, fill: '#f27fb8', ...ink }, g);
     mk('rect', { x: cx - 56, y: FLOOR - 60, width: 112, height: 10, rx: 4, fill: '#fff', opacity: 0.55 }, g);
     for (const x of [cx - 38, cx + 38]) { mk('circle', { cx: x, cy: FLOOR - 12, r: 13, fill: '#22272e' }, g); mk('circle', { cx: x, cy: FLOOR - 12, r: 5, fill: '#c3cad1' }, g); }
@@ -477,6 +480,7 @@ function drawVendor(v, s) {
     mk('rect', { x: cx - 70, y: FLOOR - 112, width: 140, height: 58, fill: '#5a3a22', ...ink }, g);
     mk('rect', { x: cx - 64, y: FLOOR - 106, width: 128, height: 46, fill: '#ffd98a' }, g);
     for (let k = 0; k < 4; k++) mk('rect', { x: cx - 58 + k * 32, y: FLOOR - 86, width: 22, height: 26, rx: 3, fill: ['#e23b4b', '#f0b429', '#3aa776', '#3b7fd9'][k], opacity: 0.85 }, g);
+    vendorFigure(g, v, cx, FLOOR - 96);
     mk('rect', { x: cx - 92, y: FLOOR - 58, width: 184, height: 12, rx: 3, fill: '#a0703f', ...ink }, g);
     mk('path', { d: `M${cx - 96} ${FLOOR - 128}L${cx - 82} ${FLOOR - 162}L${cx + 82} ${FLOOR - 162}L${cx + 96} ${FLOOR - 128}Z`, fill: v.kind === 'hotdog' ? 'url(#stripe-red)' : 'url(#stripe-blue)', ...ink }, g);
     for (let k = 0; k < 8; k++) mk('path', { d: `M${cx - 96 + k * 24} ${FLOOR - 128}q12 12 24 0`, fill: k % 2 ? '#fff' : v.kind === 'hotdog' ? '#e23b4b' : '#3b7fd9', ...ink, 'stroke-width': 1 }, g);
@@ -497,6 +501,28 @@ function drawVendor(v, s) {
   }
   pencil(g, { x: s.x + s.w - 16, y: FLOOR - 236, label: v.label, open: (el) => Card.show(v.id, el) });
   mk('title', {}, g).textContent = describe(v.id);
+}
+
+// The vendor behind a counter: a small figure in the Fair's own drawing, pure drawing (not an individual of the world). Its arm reaches over the counter with
+// what it sells while somebody is being handed theirs (frame(): `handing`).
+const vendorArms = new Map();     // vendor id -> { arm, offer } (the arm that reaches out, and what is in its hand)
+function vendorFigure(g, v, x, y) {
+  const ink = { stroke: '#1c2a3a', 'stroke-width': 1.4, 'stroke-linejoin': 'round' };
+  const f = mk('g', { class: 'vendor-figure', 'data-vendor-figure': v.id, transform: `translate(${x} ${y})` }, g);
+  const apron = v.kind === 'hotdog' ? '#e23b4b' : v.kind === 'candy' ? '#f27fb8' : '#3b7fd9';
+  mk('rect', { x: -12, y: 10, width: 24, height: 36, rx: 8, fill: apron, ...ink }, f);
+  mk('rect', { x: -7, y: 14, width: 14, height: 22, rx: 4, fill: '#fffdf5', opacity: 0.9 }, f);
+  mk('circle', { r: 11, fill: '#f2c7a5', ...ink }, f);
+  mk('path', { d: 'M-11 -3Q0 -22 11 -3Z', fill: v.kind === 'hotdog' ? '#fffdf5' : apron, ...ink }, f);
+  mk('circle', { cx: -4, cy: 1, r: 1.3, fill: '#1c2a3a' }, f); mk('circle', { cx: 4, cy: 1, r: 1.3, fill: '#1c2a3a' }, f);
+  mk('path', { d: 'M-4 5Q0 9 4 5', fill: 'none', stroke: '#1c2a3a', 'stroke-width': 1.2, 'stroke-linecap': 'round' }, f);
+  const arm = mk('g', { class: 'vendor-arm', transform: 'translate(10 18) rotate(20)' }, f);
+  mk('rect', { x: -3, y: -3, width: 22, height: 6, rx: 3, fill: '#f2c7a5', ...ink }, arm);
+  const offer = mk('g', { class: 'offer', transform: 'translate(22 0)', display: 'none' }, arm);
+  if (v.kind === 'candy') { mk('line', { x1: 0, y1: 0, x2: 0, y2: 10, stroke: '#fffdf5', 'stroke-width': 1.6 }, offer); mk('circle', { cy: -3, r: 6, fill: '#ffb3d9', stroke: '#e86aa6', 'stroke-width': 0.6 }, offer); }
+  else if (v.kind === 'hotdog') { mk('rect', { x: -7, y: -3, width: 14, height: 6, rx: 3, fill: '#e8b46a', stroke: '#1c2a3a', 'stroke-width': 0.8 }, offer); mk('rect', { x: -8, y: -1.5, width: 16, height: 3, rx: 1.5, fill: '#c2452d' }, offer); }
+  else mk('path', { d: 'M-5 -4h10l-1 10h-8z', fill: '#c9a36a', stroke: '#7a5a3a', 'stroke-width': 0.8 }, offer);
+  vendorArms.set(v.id, { arm, offer });
 }
 
 // ------------------------------------------------------------------------------------------------ the people
@@ -532,17 +558,42 @@ function holdItems(t, kinds) {
   });
 }
 
+// A purchase you can see happen (owner, 2026-12-22: "the time it takes to go get the hotdog should happen visually"): somebody who NEWLY holds something from a
+// stand (a boughtFrom fact the previous look did not have) walks to its counter, waits there while the vendor hands it over, and walks on to where the plan puts
+// them. Somebody newly drawn at all (a person the world only now concludes is one) first comes in through the gate. What the first look of a page shows is
+// where everybody stands, nobody walks then. Pure motion: the facts are the world's, and the plan has already put each one where they belong.
+const errands = new Map();         // person id -> { vendor, phase: 'go' | 'hand', until }
+let heldBefore = null;             // 'person\u0000vendor' of every purchase at the previous look; null before the first
+const everDrawn = new Set();
+let peopleSeen = false;            // true once the first look has drawn the people: whoever is drawn after it comes in through the gate
+function noteBought() {
+  const held = new Set(plan.vendors.flatMap((v) => v.customers.map((c) => `${c}\u0000${v.id}`)));
+  const here = new Set(plan.people.map((p) => p.id));
+  if (heldBefore) for (const k of held) if (!heldBefore.has(k)) { const [who, vendor] = k.split('\u0000'); if (here.has(who)) errands.set(who, { vendor, phase: 'go', until: 0 }); }
+  heldBefore = held;
+  for (const id of [...errands.keys()]) if (!here.has(id)) errands.delete(id);
+}
+const counterOf = (p) => {
+  const e = errands.get(p.id), s = e && L?.vendors.get(e.vendor);
+  if (!s) return null;
+  const k = [...errands].filter(([, x]) => x.vendor === e.vendor).findIndex(([id]) => id === p.id);
+  return { x: s.cx - 30 + k * 34, y: COUNTER_Y };
+};
+
 function syncPeople() {
+  noteBought();
   const want = new Map(plan.people.map((p) => [p.id, p]));
   for (const [id, t] of things) if (!want.has(id) || t.sig !== `${labelOf(id)}|${want.get(id).image}`) { t.g.remove(); things.delete(id); people.delete(id); }
   for (const p of plan.people) {
     let t = things.get(p.id);
-    if (!t) { t = makePerson(p); t.sig = `${labelOf(p.id)}|${p.image}`; things.set(p.id, t); people.set(p.id, t); wire(p.id, t); }
+    if (!t) { t = makePerson(p); t.sig = `${labelOf(p.id)}|${p.image}`; t.fresh = peopleSeen && !everDrawn.has(p.id); things.set(p.id, t); people.set(p.id, t); wire(p.id, t); }
+    everDrawn.add(p.id);
     t.p = p;
     t.thrill.style.display = p.thrill ? '' : 'none';
     holdItems(t, p.holds);
     t.g.querySelector(':scope > title').textContent = describe(p.id);
   }
+  peopleSeen = true;
 }
 
 // Where a person's head is meant to be now, its size and its turn, and how they stand: in a seat of a ride, in a line, at a fence, or with their group.
@@ -572,6 +623,8 @@ function turnedLines(r, s) {
 function targetOf(t, now) {
   const p = t.p, s = sizeOf(p);
   if (p.where === 'riding') { const st = rides.get(p.at); if (st) return { ...st.seat(p.seat, now / 1000), seated: true }; }
+  const counter = p.where === 'riding' ? null : counterOf(p);
+  if (counter) return { x: counter.x, y: counter.y - headAbove(s), r: 0, s, pose: 'walk', seated: false };
   const at = L.stand.get(p.id) ?? greenAt(p, now);
   return { x: at.x, y: at.y - headAbove(s), r: 0, s, pose: at.watching ? 'wave' : p.where === 'queue' ? 'wait' : 'walk', seated: false };
 }
@@ -629,6 +682,7 @@ function dropAt(e) {
 function startDrag(id, t, e) {
   if (e.button !== 0 || drag) return;
   e.preventDefault(); e.stopPropagation();
+  errands.delete(id);
   drag = { id, t, pointer: e.pointerId, start: toSvg(e), from: { x: t.hx, y: t.hy }, moved: false };
   svg.setPointerCapture(e.pointerId);
 }
@@ -755,11 +809,21 @@ function paintCountdowns() {
 }
 
 // ------------------------------------------------------------------------------------------------ the list of what is not drawn
+// Somebody the Fair does not draw, dragged out of its list onto a stand, bought from it (the picture is the editor): the world then says who they are (a
+// buyer is a person) and they come in through the gate and walk to the counter. A press that does not move opens their card.
+function fromList(b, e) {
+  dragOutOfList(b, e, {
+    onto: (ev) => under(ev, '[data-vendor]')?.dataset.vendor ?? null,
+    show: (vendor) => { for (const el of svg.querySelectorAll('[data-vendor]')) el.classList.toggle('drop', el.dataset.vendor === vendor); },
+    drop: (id, vendor) => edit([{ op: 'state', subject: id, property: plan.terms.boughtFrom, object: vendor }]).catch((err) => { console.error(err); say(err.message); }),
+    press: (id, el) => Card.show(id, el),
+  });
+}
 function carriedList() {
   const aside = $('carried'), kinds = $('carried-kinds');
   unknownsInto($('carried-things'), plan.carried, {
     heading: words('fair-carried'), headingTitle: words('fair-carried-title'),
-    itemTitle: (p) => words('fair-carried-item', { name: p.label }), onPress: (b, e) => { if (e.button === 0) Card.show(b.dataset.unknown, b); },
+    itemTitle: (p) => words('fair-carried-item', { name: p.label }), onPress: fromList,
   });
   kinds.innerHTML = plan.carriedKinds.length ? `<h3 class="not-drawn" title="${esc(words('fair-carried-kinds-title'))}">${esc(words('fair-carried-kinds'))}</h3>`
     + plan.carriedKinds.map((k) => `<div class="carried-kind" data-kind="${esc(k.property)}"><span>${esc(k.words)}</span><b>${k.count}</b></div>`).join('') : '';
@@ -866,7 +930,7 @@ function frame(now) {
     th.g.classList.toggle('seated', want.seated);
     let speed = 0;
     if (drag?.t !== th) {
-      if (th.hx === null) { th.hx = want.x; th.hy = want.y; th.s = want.s; }
+      if (th.hx === null) { th.hx = th.fresh ? 20 + ARCH_W / 2 : want.x; th.hy = th.fresh ? GREEN_TOP + 14 - headAbove(want.s) : want.y; th.s = want.s; th.fresh = false; }      // (a person newly drawn comes in through the gate)
       const d = Math.hypot(want.x - th.hx, want.y - th.hy);
       if ((want.seated && th.settled) || still) { th.hx = want.x; th.hy = want.y; th.settled = want.seated; }      // (stopped: put where they are, no walking)
       else {
@@ -895,6 +959,18 @@ function frame(now) {
     if (th.p.holds.length && !walking && want.pose !== 'wheee') armL = 30;
     th.parts.armL.setAttribute('transform', `translate(-9 17) rotate(${armL.toFixed(1)})`);
     th.parts.armR.setAttribute('transform', `translate(9 17) rotate(${armR.toFixed(1)})`);
+    const e = errands.get(th.p.id);
+    if (e && drag?.t !== th) {
+      const at = Math.hypot(want.x - th.hx, want.y - th.hy) < 3;
+      if (e.phase === 'go' && at) { e.phase = 'hand'; e.until = performance.now() + HAND_MS; }
+      else if (e.phase === 'hand' && performance.now() >= e.until) errands.delete(th.p.id);
+    }
+    th.g.classList.toggle('errand-go', errands.get(th.p.id)?.phase === 'go');      // (they hold nothing yet)
+  }
+  for (const [id, { arm, offer }] of vendorArms) {
+    const handing = [...errands.values()].some((x) => x.vendor === id && x.phase === 'hand');
+    arm.setAttribute('transform', `translate(10 18) rotate(${handing ? 64 + Math.sin(performance.now() / 90) * 6 : 20})`);
+    offer.setAttribute('display', handing ? 'inline' : 'none');
   }
   paintCountdowns();
   Links.paint();
@@ -917,6 +993,7 @@ window.fair = {
   wheelTurn: (id) => { const st = rides.get(id); return st?.angle ? (st.angle(motion) * 180) / Math.PI : null; },
   motion: () => motion,
   countdown: (id) => { const el = svg.querySelector(`[data-countdown="${CSS.escape(id)}"]`); return el ? Number(el.dataset.left) : null; },
+  errand: (id) => { const e = errands.get(id); return e ? { vendor: e.vendor, phase: e.phase } : null; },
   moment: (id) => svg.querySelector(`[data-moment="${CSS.escape(id)}"] text`)?.textContent ?? null,
 };
 guard().then(() => requestAnimationFrame(frame));

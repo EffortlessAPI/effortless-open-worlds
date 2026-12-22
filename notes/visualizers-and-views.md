@@ -142,3 +142,14 @@ header's look: the feed the stop already had), and its edits are ops of `POST /a
 platform's words. Only the origin the catalog names is answered, only from its own frame, and only that origin is written to. The example is
 `testing/app/hosted-example/`, served from another site by `node --test testing/app/hosted-visualizer.test.mjs`; `page.frame(origin)` (`browser.mjs`)
 reaches into such a frame.
+
+## The Fair shows a purchase, and a card counts down (2026-12-22)
+
+Owner, 2026-12-22: "the vending needs better animation ... the time it takes to go get the hotdog (for gran for example) should happen visually", and "THE MOST
+IMPORTANT THING ... how long they still have... counting down". Each Fair stand has a vendor behind its counter (drawing only). Whoever NEWLY holds something from a
+stand (a boughtFrom the previous look did not have) walks to the counter, waits while the vendor hands it over (about a second), and walks on; somebody newly drawn
+comes in through the gate first; the first look of a page has nobody walk (`errands`, `noteBought` in `fair/fair.js`); an individual dragged out of "not drawn here"
+onto a stand is stated to have bought from it. A card's "seconds left" (a derived value whose formula is the seconds from NOW() to an instant) counts down each second
+between looks with the shared `street/scene/countdown.js` `passed`, and looks again when it reaches zero (`graph.js`, `.count-down`). Tests: `fair-purchase-is-seen`,
+`card-counts-down`. The Family Fair file starts nobody riding (Leo, Ivy, Max queue for the Comet, Theo has no ride), so nobody starts under "No start time"; a test of
+riders with no start lays the old start with `testing/app/fair-as-once-stated.mjs`.

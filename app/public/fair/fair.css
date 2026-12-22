@@ -103,3 +103,7 @@ html.in-frame #message:empty { display: none; }
 @media (prefers-reduced-motion: reduce) { .bulb, .chase, .busy-sign text, .steam path, .flag, .balloon { animation: none; } }
 /* The parts of a ride that move are drawn over it, and a press on them is a press on the ride. */
 .gondola, .gondola-front, .horses, .coaster-car { pointer-events: none; }
+
+/* Who is on the way to a counter holds nothing yet: what they bought is handed over there. */
+.person.errand-go .item { display: none; }
+.vendor-figure, .vendor-arm { pointer-events: none; }
