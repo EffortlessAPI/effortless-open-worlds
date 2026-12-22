@@ -114,11 +114,22 @@ of it is refused). The formula is the rulebook's formula language (`IF`, `AND`, 
 | `NOW()` | the world's now, from its own clock: never the time outside it (`TODAY()` is refused: write `NOW()`) |
 
 A value is blank while any value it reads is blank (an unknown start has no end), except a SUM or a COUNT, which read
-the facts in hand. A defined class can read it (`"OnProperty": "rideIsOn", "HasValue": "true"`), so whoever has it is
-concluded, and follows the clock: the Family Fair works out `rideEndsAt` (its start and the ride's length),
-`secondsLeft` (to the world's now) and `rideIsOn`, and concludes `StillRiding` and `FinishedRide` from it; a busy ride counts the riders
-still riding it (`"OnClass": "StillRiding"`), so a ride whose riders have all finished is busy no more. Stop the
-clock and every ride stands still, speed it up and they run faster, wind it back and the riders are back on.
+the facts in hand (so a ride's own number read along one link is `SUM({{isTurnOn.rideSeconds}})`: 0 where the ride says
+none). A value with a `"domain"` is worked out for the members of that class only, and never makes anything one. A
+defined class can read it (`"OnProperty": "stage", "HasValue": "riding"`), so whoever has it is concluded, and follows
+the clock: the Family Fair's turn works out when it reaches the front of its line, when its height check, its ride and
+its way out end, the stage it is in now and the seconds left in it, and concludes a class for each stage. Stop the clock
+and every turn stands in its stage, speed it up and they move faster, wind it back and a rider is on the ride again.
+
+### A chain through a class
+
+A chain axiom may say the class it goes through: `{ "kind": "chain", "property": "isRiding", "first": "hasTurn",
+"second": "isTurnOn", "through": "RidingTurn" }`. It holds only where the individual between its two links is a member
+of that class: Max is riding the Comet while his turn on it is on the ride, and not while it is in the line or after it
+was turned away. The class may be one the world defines (a stage, over the clock). In OWL it is the middle link of the
+chain, the class's own property of being itself (`owl:hasSelf`; OWL 2 DL, outside OWL 2 RL). A world in which such a
+chain has something to go through is reasoned from its tables, whatever its size: the step-by-step form cannot read a
+class that reads the clock.
 
 The platform writes each as formulas of the world's tables (rulebook-to-ontology's `reasoning.py`), so every engine
 computes it; the world's now is the tables' `Reasoning.WorldNow` (the clock's instant, and while it runs, the seconds

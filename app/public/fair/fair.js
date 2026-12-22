@@ -3,16 +3,13 @@
 // cars run the loop with theirs, the carousel spins, the lines shuffle, the onlookers wave, and the people who are together stroll the green. Nothing is
 // stored here and nothing about the facts is decided here. A change to the world (any page, the graph beside a stop) is picked up within a couple of seconds.
 //
-// Heights are the world's: whoever it concludes is too short or too tall to ride (classes defined by comparing their height with the ride's limits)
-// waits in a line beside the ride under its sign, never in a seat. A ride is timed by the world: put on a ride by a drag, a rider is stated to have
-// started riding at the world's now (startedAt, read off the world's own clock), and the world works out when the ride ends and how many seconds are
-// left at its clock (derived values), and concludes who is still riding and who has finished. A ring counts the world's seconds left down over a
-// rider (drawn smoothly between two looks, at the clock's speed: drawing only); a rider the world concludes has finished steps off onto the green
-// with "Rode the Comet" over them, and the page clears the ride from them (owner, 2026-12-20: "When a player finishes a ride, it needs to remove that
-// ride from them"; asked whether the Fair page or the server should, "The fair page should clear it"): it states that they have ridden it and takes
-// back their riding it and its start (clearFinished). So it happens while a Fair page is open: a world nobody looks at keeps a finished ride until one
-// does. Stop the world's clock and every ride stands still, speed it up and they run faster. A rider with no start in the world (one the world file
-// states riding) has no countdown.
+// A go on a ride is a turn of the world's (notes/the-fair-turns-and-its-board.md): a drag onto a ride or its line states it (whose, which ride, joined at
+// the world's now, whose turn it stood behind when there is a line) and the world works out the rest against its own clock: the line, the height check
+// at the ride's board, the ride, the way out, or turned away (too short, too tall), with the seconds left in each stage. The page draws each rider where
+// their turn's stage puts them, a ring over them with that stage's seconds left (drawn smoothly between two looks at the clock's speed: drawing only),
+// the board's lamp amber while somebody is measured and green or red with the world's answer, and "Rode the Comet" when the world concludes they have
+// ridden it. As the clock moves the page writes nothing: who is riding, watching and has ridden is the world's, by a Property chain through the turn's
+// stage. Stop the world's clock and every ride stands still, speed it up and they run faster, wind it back and a rider is on again.
 //
 // Shared with the Street, never copied: the drawing helpers (../street/scene/svg.js), a person's body (../street/scene/person.js), one individual's card
 // (../street/scene/card.js) and its edit pencil (../street/scene/pencil.js), the links drawn on hover (the LinksOnHover widget, ../street/widgets/links.js) and the list of what is not drawn (the Unknowns
@@ -102,7 +99,9 @@ function layout() {
     const s = L.rides.get(r.id);
     // (the line starts beyond whoever the ride turned away, who stand beside it under their signs: nobody stands on another)
     const lines = turnedLines(r, s), kept = lines.length ? lines[lines.length - 1].cx + lines[lines.length - 1].w / 2 - s.x + 24 : 0;
-    r.queue.forEach((id, k) => stand.set(id, { x: s.x + Math.max(78, kept) + k * 34, y: QUEUE_Y }));
+    r.queue.forEach((id, k) => stand.set(id, { x: s.x + Math.max(84, kept) + k * 34, y: QUEUE_Y }));
+    // (whoever the world says is at the height check stands at the board, being measured)
+    r.check.forEach((id, k) => stand.set(id, { x: s.x + 50 + k * 30, y: QUEUE_Y, checking: true }));
     r.watchers.forEach((id, k) => stand.set(id, { x: s.x + s.w - 36 - k * 40, y: FENCE_Y, watching: true }));
     for (const line of lines) line.who.forEach((id, k) => stand.set(id, { x: line.xs[k], y: TURNED_Y, turned: true }));
   }
@@ -238,6 +237,11 @@ function drawRide(r, s) {
   plate(g, s.x + s.w / 2, FLOOR + 22, r.label);
   pencil(g, { x: s.x + s.w - 16, y: FLOOR - 4, label: r.label, open: (el) => Card.show(r.id, el) });
   if (r.minHeight || r.maxHeight) heightBoard(g, s.x + 24, r.minHeight, r.maxHeight);
+  // the lamp and the measuring bar of the height check, beside the board (paintChecks lights them)
+  const lamp = mk('g', { class: 'check-lamp', 'data-check': r.id, 'data-state': 'idle' }, layers.front);
+  mk('rect', { class: 'check-bar', x: s.x + 34, y: QUEUE_Y - 120, width: 34, height: 4, rx: 2 }, lamp);
+  mk('circle', { class: 'lamp', cx: s.x + 24, cy: QUEUE_Y - Math.max(r.minHeight ?? 0, r.maxHeight ?? 0) * CM - 82, r: 9 }, lamp);
+  drawExit(r, s);
   for (const { who, key, kind, cx: at } of turnedLines(r, s)) {
     const sign = plate(layers.front, at, TURNED_Y + 36, words(key), `turned-sign ${kind}`);
     sign.dataset.turned = kind; sign.dataset.ride = r.id;
@@ -252,6 +256,30 @@ function drawRide(r, s) {
     mk('title', {}, sign).textContent = `${r.label}: ${classLabel(plan.terms.busy)}`;
   }
   mk('title', {}, g).textContent = describe(r.id);
+}
+
+// The way out of a ride: from the end of its fence down to the green, a path with its sign.
+const exitPath = (s) => ({ x0: s.x + s.w - 14, y0: FENCE_Y + 8, x1: s.x + s.w + GAP / 2 + 4, y1: GREEN_TOP + 18 });
+function drawExit(r, s) {
+  const e = exitPath(s), g = mk('g', { class: 'exit-path', 'data-exit': r.id }, layers.back);
+  mk('path', { d: `M${e.x0} ${e.y0 + 26}L${e.x1} ${e.y1 + 6}`, class: 'exit-track' }, g);
+  const sign = plate(layers.front, e.x0 + 6, FENCE_Y - 18, words('fair-exit'), 'exit-sign');
+  sign.dataset.exit = r.id;
+}
+// The height check: a lamp on the board's post, lit while somebody is being measured (amber), and with the world's answer as their check ends
+// (green: the turn fits the ride; red: too short or too tall, the classes the world concludes). The bar comes down to the top of their head.
+function paintChecks(now) {
+  for (const r of plan?.rides ?? []) {
+    const s = L?.rides.get(r.id), g = svg.querySelector(`.check-lamp[data-check="${CSS.escape(r.id)}"]`);
+    if (!s || !g) continue;
+    const id = r.check[0], th = id && things.get(id), turn = th?.p?.turn, c = th ? countdownOf(th.p) : null;
+    const u = c ? Math.max(0, Math.min(1, 1 - c.left / c.total)) : 0;
+    const verdict = !turn ? 'idle' : u < 0.7 ? 'measuring' : turn.tooShort || turn.tooTall ? 'fail' : 'pass';
+    g.dataset.state = verdict;
+    const bar = g.querySelector('.check-bar');
+    if (th && th.hy !== null) { const top = th.hy - 17 * th.s, start = QUEUE_Y - 200; bar.setAttribute('y', String(start + (top - start) * Math.min(1, u / 0.7))); bar.style.display = ''; }
+    else bar.style.display = 'none';
+  }
 }
 
 // How long a ride lasts, the ride's own setting (rideSeconds), on a plate on top of its fence over its name: − and + state a new value of it.
@@ -611,7 +639,7 @@ const greenAt = (p, now) => {
 };
 // The lines of riders a ride turns away, one beside the next, each as wide as its sign or its people: no sign covers another (2026-12-20: with one
 // rider too short and one with no start time at the Comet, the second sign hid the first).
-const TURNED = [['tooShort', 'fair-too-short', 'short'], ['tooTall', 'fair-too-tall', 'tall'], ['noStart', 'fair-no-start', 'no-start']];
+const TURNED = [['tooShort', 'fair-too-short', 'short'], ['tooTall', 'fair-too-tall', 'tall'], ['noTime', 'fair-no-time', 'no-time']];
 function turnedLines(r, s) {
   const lines = [];
   let x = s.x + 3;
@@ -626,7 +654,12 @@ function turnedLines(r, s) {
 }
 function targetOf(t, now) {
   const p = t.p, s = sizeOf(p);
-  if (p.where === 'riding') { const st = rides.get(p.at); if (st) return { ...st.seat(p.seat, now / 1000), seated: true }; }
+  if (p.where === 'riding' && p.seat !== null) { const st = rides.get(p.at); if (st) return { ...st.seat(p.seat, now / 1000), seated: true }; }
+  // On the way out: along the ride's exit path, as far as the world's seconds left in the stage say (drawing; the stage is the world's)
+  if (p.where === 'exiting') {
+    const e = exitPath(L.rides.get(p.at)), c = countdownOf(p), u = c ? Math.max(0, Math.min(1, 1 - c.left / c.total)) : 0;
+    return { x: e.x0 + (e.x1 - e.x0) * u, y: e.y0 + (e.y1 - e.y0) * u - headAbove(s), r: 0, s, pose: 'walk', seated: false, jump: true };
+  }
   const counter = p.where === 'riding' ? null : counterOf(p);
   if (counter) return { x: counter.x, y: counter.y - headAbove(s), r: 0, s, pose: 'walk', seated: false };
   const at = L.stand.get(p.id) ?? greenAt(p, now);
@@ -718,36 +751,49 @@ async function endDrag(e) {
 svg.addEventListener('pointerup', endDrag);
 svg.addEventListener('pointercancel', endDrag);
 
-// Dropped on a ride, a person is riding it and nothing else, and out of its line; dropped on a stand they bought from it, and are out of its line;
-// dropped on the green they are off every ride and out of every line. Each is the world's own fact, stated or taken back (only stated facts can be).
+// Dropped on a ride (or its line), a person takes a turn on it, said to the world in one change: a new turn, whose it is, on which ride, when they joined
+// (the world's now, to the second), and, when the ride has a line (a turn of it the world says is in the line or at the height check), whose turn they
+// stood behind: the last of that line. Everything else about the turn is the world's to work out (notes/the-fair-turns-and-its-board.md). A turn of
+// theirs still waiting (in a line, at a check, or with no time) is given up first: it leaves the world, and whoever stood behind it stands behind the one
+// it stood behind. A rider on a ride or on the way out stays there (the hint says so). Dropped on a stand they bought from it; on the green they leave
+// whatever line they are in. Each is the world's own fact, stated or taken back (only stated facts can be).
 async function moveTo(id, { ride, vendor, green }) {
-  const T = plan.terms, mine = (property) => view.links.filter((l) => l.property === property && l.subject === id && l.stated);
-  const started = () => view.values.filter((v) => v.property === T.startedAt && v.individual === id);
+  const T = plan.terms, q = plan.people.find((x) => x.id === id), turn = q?.turn ?? null;
+  if (turn && ['riding', 'exiting'].includes(turn.stage) && (ride || vendor || green)) { say(words('fair-drop-on-ride', { person: labelOf(id), ride: labelOf(turn.on) })); return; }
+  // (a turn still waiting, or one the ride turned away, holds its rider at the ride: dragged off, it is given up; one dragged to another ride keeps
+  // the turned-away one, as the record of it, and the new turn puts them there)
+  const waiting = !!turn && (['queuing', 'qualifying'].includes(turn.stage) || turn.noTime || (turn.stage === 'turnedAway' && !ride));
   const ops = [];
-  if (ride) {
-    for (const l of mine(T.rides)) if (l.object !== ride) ops.push({ op: 'unstate', subject: id, property: T.rides, object: l.object });
-    if (!view.links.some((l) => l.property === T.rides && l.subject === id && l.object === ride)) ops.push({ op: 'state', subject: id, property: T.rides, object: ride });
-    for (const l of mine(T.queuesFor)) if (l.object === ride) ops.push({ op: 'unstate', subject: id, property: T.queuesFor, object: ride });
-  } else if (vendor) {
+  if (waiting && (green || vendor || (ride && ride !== turn.on))) ops.push(...leaveLine(turn));
+  if (ride && !(waiting && ride === turn.on)) ops.push(...takeTurn(id, ride));
+  const mine = (property) => view.links.filter((l) => l.property === property && l.subject === id && l.stated);
+  if (vendor) {
     if (!view.links.some((l) => l.property === T.boughtFrom && l.subject === id && l.object === vendor)) ops.push({ op: 'state', subject: id, property: T.boughtFrom, object: vendor });
     for (const l of mine(T.queuesFor)) if (l.object === vendor) ops.push({ op: 'unstate', subject: id, property: T.queuesFor, object: vendor });
   } else if (green) {
-    for (const l of [...mine(T.rides), ...mine(T.queuesFor)]) ops.push({ op: 'unstate', subject: id, property: l.property, object: l.object });
+    for (const l of mine(T.queuesFor)) ops.push({ op: 'unstate', subject: id, property: T.queuesFor, object: l.object });
   }
-  // (a rider who has finished a ride and is dragged on has ridden it: the world said so, and it is stated before they leave it)
-  const was = plan.people.find((x) => x.id === id);
-  if (was?.rode && (green || (ride && ride !== was.rode) || vendor) && !view.links.some((l) => l.property === T.hasRidden && l.subject === id && l.object === was.rode && l.stated))
-    ops.push({ op: 'state', subject: id, property: T.hasRidden, object: was.rode });
-  if (vendor && was?.rode) ops.push({ op: 'unstate', subject: id, property: T.rides, object: was.rode });
-  const boarding = ride && (ops.some((o) => o.op === 'state' && o.property === T.rides) || was?.rode === ride);     // (onto a ride, or the same one again)
-  const waiting = ride && was?.where === 'no-start' && was.at === ride;     // (dragged onto the ride that turned them away for want of a start)
-  if (boarding || green || (vendor && was?.rode)) for (const v of started()) ops.push({ op: 'unstate', subject: id, property: T.startedAt, value: v.value });      // (a ride left, or another begun)
-  if (!ops.length && !waiting) return;
   if (ops.length) await edit(ops);
-  // On the ride, the ride begins now, at the world's own clock: its start is stated once the world has them in a seat, or turned away for want of one
-  // (one it concludes is too short or too tall gets none). A world with no clock has no now, and its rides are not timed.
-  const q = plan.people.find((x) => x.id === id), now = worldNow();
-  if ((boarding || waiting) && now && (q?.where === 'riding' || q?.where === 'no-start') && q.at === ride) await edit([{ op: 'state', subject: id, property: T.startedAt, value: now }]);
+}
+function takeTurn(id, ride) {
+  const T = plan.terms, now = worldNow();
+  const label = words('fair-turn-label', { person: labelOf(id), ride: labelOf(ride), time: now ? now.slice(11, 19) : '' });
+  // (the last of the ride's line: of its turns the world says are in the line or at the check, the one with the most turns ahead of it)
+  const line = plan.turns.filter((t) => t.on === ride && (t.stage === 'queuing' || t.stage === 'qualifying')).sort((a, b) => (b.ahead ?? 0) - (a.ahead ?? 0));
+  return [
+    { op: 'join', label },
+    { op: 'state', subjectNamed: label, property: 'isA', object: T.turn },
+    { op: 'state', subjectNamed: label, property: T.of, object: id },
+    { op: 'state', subjectNamed: label, property: T.on, object: ride },
+    ...(now ? [{ op: 'state', subjectNamed: label, property: T.joined, value: now }] : []),
+    ...(line.length ? [{ op: 'state', subjectNamed: label, property: T.behind, object: line[0].id }] : []),
+  ];
+}
+function leaveLine(turn) {
+  const T = plan.terms, stated = (s, o) => view.links.some((l) => l.property === T.behind && l.subject === s && l.object === o && l.stated);
+  const before = view.links.find((l) => l.property === T.behind && l.subject === turn.id && l.stated)?.object ?? null;
+  const after = plan.turns.filter((t) => stated(t.id, turn.id)).map((t) => t.id);
+  return [...(before ? after.map((t) => ({ op: 'state', subject: t, property: T.behind, object: before })) : []), { op: 'leave', id: turn.id }];
 }
 // The world's now, to the second: the engine's reading of its clock (the world's WorldNow), moved on at the clock's speed since the page looked (drawing).
 function worldNow() { return worldNowOf(view?.clock, lookedAt); }
@@ -764,10 +810,11 @@ async function edit(ops) {
 // standing still while it is stopped, for as long as the world says the rider is still on the ride (its derived rideIsOn, of which StillRiding is
 // concluded). When it reaches zero the page looks again (a reading, never a write): the world then says the ride is off, and that they finished.
 const countdownOf = (p) => {
-  if (p.where !== 'riding' || p.secondsLeft == null || p.rideIsOn !== true || !p.stillRiding) return null;
-  const r = plan.rides.find((x) => x.id === p.at), c = view?.clock;
-  if (!r?.rideSeconds) return null;
-  return { ride: r, total: r.rideSeconds, left: p.secondsLeft - passed(c, lookedAt) };
+  const t = p?.turn;
+  if (!t || !['queue', 'check', 'riding', 'exiting'].includes(p.where) || t.left == null || !t.length) return null;
+  const r = plan.rides.find((x) => x.id === p.at);
+  if (!r) return null;
+  return { ride: r, stage: t.stage, total: t.length, left: t.left - passed(view?.clock, lookedAt) };
 };
 let lookingAtTheEnd = 0;
 const atTheEnd = () => { if (performance.now() - lookingAtTheEnd > 1000) { lookingAtTheEnd = performance.now(); guard(); } };
@@ -797,10 +844,11 @@ function paintCountdowns() {
     let ring = rings.get(id);
     if (!c) { if (ring) { ring.remove(); rings.delete(id); } continue; }
     if (!ring) { ring = countdownRing(layers.timers, { cls: 'countdown', data: { countdown: id } }); rings.set(id, ring); }
+    ring.g.dataset.stage = c.stage;
     const left = Math.max(0, Math.ceil(c.left));
     // (a rider hung upside down under a car on its way back is drawn there, but its ring never covers the ride's name plate under the fence)
     const r = 17 * th.s + RING_PAD, y = p.where === 'riding' ? Math.min(th.hy, PLATE_TOP - 3 - r) : th.hy;
-    ring.paint({ x: th.hx, y, r, frac: c.left / c.total, text: String(left), title: words('fair-countdown-title', { person: p.label, ride: c.ride.label, n: left }) });
+    ring.paint({ x: th.hx, y, r, frac: c.left / c.total, text: String(left), title: words('fair-stage-title', { person: p.label, ride: c.ride.label, stage: words(`fair-stage-${c.stage}`), n: left }) });
     ring.g.dataset.left = String(left);
     if (c.left <= 0) atTheEnd();
   }
@@ -836,33 +884,6 @@ function carriedList() {
   aside.hidden = !plan.carried.length && !plan.carriedKinds.length;
 }
 
-// A rider the world concludes has finished a ride (the plan's rode: FinishedRide, on a ride they fit) has the ride cleared from them, in one change: they
-// have ridden it (stated, unless it is), they are riding it no more (the stated link, from either end: isRiding, or the ride's isRiddenBy), and its start
-// is taken back. Once per rider and ride while the change is on its way; a change refused is said (unless another page cleared it first), and tried
-// again at the next look.
-const clearing = new Set();
-function clearFinished(p) {
-  const T = p.terms;
-  for (const q of p.people) {
-    if (!q.rode) continue;
-    const key = `${q.id}|${q.rode}`;
-    if (clearing.has(key)) continue;
-    const stated = (property, subject, object) => view.links.some((l) => l.property === property && l.subject === subject && l.object === object && l.stated);
-    const ops = [];
-    if (!stated(T.hasRidden, q.id, q.rode)) ops.push({ op: 'state', subject: q.id, property: T.hasRidden, object: q.rode });
-    if (stated(T.rides, q.id, q.rode)) ops.push({ op: 'unstate', subject: q.id, property: T.rides, object: q.rode });
-    if (stated(T.riders, q.rode, q.id)) ops.push({ op: 'unstate', subject: q.rode, property: T.riders, object: q.id });
-    for (const v of view.values.filter((x) => x.property === T.startedAt && x.individual === q.id)) ops.push({ op: 'unstate', subject: q.id, property: T.startedAt, value: v.value });
-    if (!ops.some((o) => o.op === 'unstate' && o.property !== T.startedAt)) continue;     // (riding it by a conclusion only: nothing stated to take back)
-    clearing.add(key);
-    // (another page on the same world may have cleared it first: a change refused is an error only while the ride is still there to clear)
-    edit(ops).catch(async (e) => {
-      await look().catch(() => null);
-      if (plan?.people.find((x) => x.id === q.id)?.rode === q.rode) { console.error(e); say(e.message); }
-    }).finally(() => clearing.delete(key));
-  }
-}
-
 // ------------------------------------------------------------------------------------------------ the world, looked at every couple of seconds
 async function look() {
   const res = await fetch('/api/world', { headers: headers() });
@@ -870,13 +891,12 @@ async function look() {
   if (!res.ok) throw new Error(next.error || `/api/world answered ${res.status}`);
   view = next; lookedAt = Date.now();
   const p = fairPlan(view, BINDINGS), key = JSON.stringify([p, view.links, view.isA, view.values, view.world?.Label, view.texts?.['fair-title']]);
-  clearFinished(p);
   Card.lookAgain();
   Facts.render();
   if (key === seen) return;
   Bar.lookAgain();                                   // (the world changed: the bar's counts and who could join with it)
   notesInto(document.querySelector('main'), view, { words, onPick: (id) => Pick.pick(id) });      // (what the world holds, in words, under the picture: widgets/notes.js)
-  const drawn = (q) => [q.rides.map((r) => [r.id, r.kind, r.label, r.minHeight, r.maxHeight, r.rideSeconds, r.busy, r.tooShort, r.tooTall, r.noStart]), q.vendors.map((v) => [v.id, v.kind, v.label])];
+  const drawn = (q) => [q.rides.map((r) => [r.id, r.kind, r.label, r.minHeight, r.maxHeight, r.rideSeconds, r.busy, r.tooShort, r.tooTall, r.noTime]), q.vendors.map((v) => [v.id, v.kind, v.label])];
   const relayout = !plan || JSON.stringify([...drawn(p), view.world?.Label]) !== JSON.stringify([...drawn(plan), plan.world]);
   seen = key; plan = p; plan.world = view.world?.Label;
   $('title').textContent = words('fair-title');
@@ -940,6 +960,8 @@ function frame(now) {
       // Turned away from a ride they were put on (dropped on its car, or in a seat): they stand beside it under their sign at once, never walking
       // through the car and its riders to get there.
       if (want.turned && th.hy + headAbove(th.s) < FENCE_Y - 10) { th.hx = want.x; th.hy = want.y; th.s = want.s; }
+      // Off the ride and onto its way out: they step off at the exit at once, never walking back through the ride and over its name plate.
+      if (want.jump && Math.hypot(want.x - th.hx, want.y - th.hy) > 40) { th.hx = want.x; th.hy = want.y; th.s = want.s; }
       const d = Math.hypot(want.x - th.hx, want.y - th.hy);
       if ((want.seated && th.settled) || still) { th.hx = want.x; th.hy = want.y; th.settled = want.seated; }      // (stopped: put where they are, no walking)
       else {
@@ -982,6 +1004,7 @@ function frame(now) {
     offer.setAttribute('display', handing ? 'inline' : 'none');
   }
   paintCountdowns();
+  paintChecks(mnow);
   Links.paint();
   requestAnimationFrame(frame);
 }

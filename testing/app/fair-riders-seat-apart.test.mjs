@@ -3,7 +3,8 @@
 //     ride's name plate ("ne Comet"). Each rider of a ride has a seat of their own, a ring's width apart, and no ring covers the plate.
 //  2. A rider the ride keeps off (Max, 104 cm, on the Comet that wants 120), dropped on the car, stood at the boarding spot over the car and its riders
 //     while his red sign was far below. He stands beside the ride at once, right over his sign, clear of the car, the riders and the line.
-// Drawing only: who rides and who is too short comes from the world (GET /api/world), never from the page.
+// Drawing only: who rides and who is too short comes from the world (GET /api/world), never from the page. (Since 2026-12-22 a drop is a turn:
+// the line, the height check, the ride; notes/the-fair-turns-and-its-board.md.)
 // Run: node --test testing/app/fair-riders-seat-apart.test.mjs        (ports 44151-44152)
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -73,11 +74,12 @@ test('two riders of one ride are drawn a ring apart at every moment of the ride,
 test('a rider the ride keeps off, dropped on the car, stands beside it right over their red sign, clear of the car and its riders', { timeout: 300000 }, async () => {
   const { app, page } = await openFair(44152);
   try {
-    await app.api('POST', '/api/world/edit', { ops: [{ op: 'clock', running: true, speed: 1 }] });
+    // (each drop is a turn: Ivy, then Leo behind her, then Max behind Leo; the clock at three times its speed so Max's height check comes soon)
+    await app.api('POST', '/api/world/edit', { ops: [{ op: 'clock', running: true, speed: 3 }] });
     await dragOnto(page, 'Ivy', 'Comet');
     await dragOnto(page, 'Leo', 'Comet');
-    await page.until(`['Ivy', 'Leo'].every((id) => window.fair.plan().people.find((p) => p.id === id).where === 'riding')`, 'Ivy and Leo riding');
     await dragOnto(page, 'Max', 'Comet');
+    await page.until(`['Ivy', 'Leo'].every((id) => window.fair.plan().people.find((p) => p.id === id).where === 'riding')`, 'Ivy and Leo riding');
     await page.until(`window.fair.plan().people.find((p) => p.id === 'Max').where === 'too-short' && !!document.querySelector('.turned-sign[data-turned="short"]')`, 'the world turns Max away, under a red sign');
     await wait(200);                                                                 // (a frame or two: he is placed at once, not walked through the car)
     const max = await rect(page, '.person[data-person="Max"] .hit'), sign = await rect(page, '.turned-sign[data-turned="short"] rect');
@@ -88,6 +90,8 @@ test('a rider the ride keeps off, dropped on the car, stands beside it right ove
     for (const sel of ['.countdown .track', '.coaster-car']) for (const r of await page.run(`[...document.querySelectorAll(${JSON.stringify(sel)})].map((e) => { const r = e.getBoundingClientRect(); return { x: r.x, y: r.y, width: r.width, height: r.height }; })`)) hit.push([sel, box(r)]);
     assert.ok(hit.length >= 4, 'two rings and two cars to keep clear of');
     for (const [sel, r] of hit) assert.ok(!meets(max, r), `Max's box does not meet ${sel} (him ${JSON.stringify(max)}, it ${JSON.stringify(r)})`);
-    assert.ok((await worldOf(app)).links.some((l) => l.subject === 'Max' && l.object === 'Comet' && l.property === 'isRiding'), 'the world still says he is riding it: the page only draws him apart');
+    const world = await worldOf(app);
+    assert.ok(!world.links.some((l) => l.subject === 'Max' && l.object === 'Comet' && l.property === 'isRiding'), 'the world says he is not riding it: his turn was turned away');
+    assert.ok(world.isA.some((m) => m.class === 'TurnedAway' && world.links.some((l) => l.subject === m.individual && l.property === 'isTurnOf' && l.object === 'Max')), 'his turn is of the class Turned away');
   } finally { await page.close(); await app.stop(); }
 });

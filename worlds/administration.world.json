@@ -728,6 +728,14 @@
       }
     },
     {
+      "id": "Turns",
+      "label": "Turns",
+      "name": "Turns",
+      "portrait": {
+        "emoji": "🎟️"
+      }
+    },
+    {
       "id": "DayAtTheFair",
       "label": "A day at the fair",
       "name": "A day at the fair",
@@ -2870,16 +2878,6 @@
     ],
     [
       "Midway",
-      "supportsTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#TooShortToRide"
-    ],
-    [
-      "Midway",
-      "supportsTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#TooTallToRide"
-    ],
-    [
-      "Midway",
       "binds",
       "maxHeight=maxHeight"
     ],
@@ -2887,36 +2885,6 @@
       "Midway",
       "binds",
       "rideSeconds=rideSeconds"
-    ],
-    [
-      "Midway",
-      "binds",
-      "tooShort=TooShortToRide"
-    ],
-    [
-      "Midway",
-      "binds",
-      "tooTall=TooTallToRide"
-    ],
-    [
-      "Midway",
-      "supportsTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#NoStartTime"
-    ],
-    [
-      "Midway",
-      "binds",
-      "noStart=NoStartTime"
-    ],
-    [
-      "Midway",
-      "supportsTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#ReadyToRide"
-    ],
-    [
-      "Midway",
-      "binds",
-      "onRide=ReadyToRide"
     ],
     [
       "Concession",
@@ -3051,17 +3019,7 @@
     [
       "Fairgoer",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#startedRidingAt"
-    ],
-    [
-      "Fairgoer",
-      "supportsTerm",
       "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#hasRidden"
-    ],
-    [
-      "Fairgoer",
-      "binds",
-      "startedAt=startedRidingAt"
     ],
     [
       "Fairgoer",
@@ -3069,54 +3027,259 @@
       "hasRidden=hasRidden"
     ],
     [
-      "Fairgoer",
+      "Midway",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#qualifySeconds"
+    ],
+    [
+      "Midway",
+      "binds",
+      "qualifySeconds=qualifySeconds"
+    ],
+    [
+      "Midway",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#exitSeconds"
+    ],
+    [
+      "Midway",
+      "binds",
+      "exitSeconds=exitSeconds"
+    ],
+    [
+      "Midway",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Fairground"
+    ],
+    [
+      "Midway",
+      "binds",
+      "park=Fairground"
+    ],
+    [
+      "Turns",
+      "isA",
+      "Widget"
+    ],
+    [
+      "Turns",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Turn"
+    ],
+    [
+      "Turns",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isTurnOf"
+    ],
+    [
+      "Turns",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isTurnOn"
+    ],
+    [
+      "Turns",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isBehind"
+    ],
+    [
+      "Turns",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#joinedLineAt"
+    ],
+    [
+      "Turns",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#turnsAhead"
+    ],
+    [
+      "Turns",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#stage"
+    ],
+    [
+      "Turns",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#secondsLeftInStage"
+    ],
+    [
+      "Turns",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#stageSeconds"
+    ],
+    [
+      "Turns",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#reachesFrontAt"
+    ],
+    [
+      "Turns",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#checkDoneAt"
+    ],
+    [
+      "Turns",
       "supportsTerm",
       "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#rideEndsAt"
     ],
     [
-      "Fairgoer",
+      "Turns",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#secondsLeft"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#exitDoneAt"
     ],
     [
-      "Fairgoer",
+      "Turns",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#StillRiding"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#QueuingTurn"
     ],
     [
-      "Fairgoer",
+      "Turns",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#FinishedRide"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#QualifyingTurn"
     ],
     [
-      "Fairgoer",
-      "binds",
-      "endsAt=rideEndsAt"
-    ],
-    [
-      "Fairgoer",
-      "binds",
-      "secondsLeft=secondsLeft"
-    ],
-    [
-      "Fairgoer",
-      "binds",
-      "stillRiding=StillRiding"
-    ],
-    [
-      "Fairgoer",
-      "binds",
-      "finished=FinishedRide"
-    ],
-    [
-      "Fairgoer",
+      "Turns",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#rideIsOn"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#RidingTurn"
     ],
     [
-      "Fairgoer",
+      "Turns",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#ExitingTurn"
+    ],
+    [
+      "Turns",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#DoneTurn"
+    ],
+    [
+      "Turns",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#TurnedAway"
+    ],
+    [
+      "Turns",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#TooShortForTheRide"
+    ],
+    [
+      "Turns",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#TooTallForTheRide"
+    ],
+    [
+      "Turns",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#TurnWithNoTime"
+    ],
+    [
+      "Turns",
       "binds",
-      "rideIsOn=rideIsOn"
+      "turn=Turn"
+    ],
+    [
+      "Turns",
+      "binds",
+      "of=isTurnOf"
+    ],
+    [
+      "Turns",
+      "binds",
+      "on=isTurnOn"
+    ],
+    [
+      "Turns",
+      "binds",
+      "behind=isBehind"
+    ],
+    [
+      "Turns",
+      "binds",
+      "joined=joinedLineAt"
+    ],
+    [
+      "Turns",
+      "binds",
+      "ahead=turnsAhead"
+    ],
+    [
+      "Turns",
+      "binds",
+      "stage=stage"
+    ],
+    [
+      "Turns",
+      "binds",
+      "left=secondsLeftInStage"
+    ],
+    [
+      "Turns",
+      "binds",
+      "length=stageSeconds"
+    ],
+    [
+      "Turns",
+      "binds",
+      "front=reachesFrontAt"
+    ],
+    [
+      "Turns",
+      "binds",
+      "checked=checkDoneAt"
+    ],
+    [
+      "Turns",
+      "binds",
+      "ends=rideEndsAt"
+    ],
+    [
+      "Turns",
+      "binds",
+      "out=exitDoneAt"
+    ],
+    [
+      "Turns",
+      "binds",
+      "queuing=QueuingTurn"
+    ],
+    [
+      "Turns",
+      "binds",
+      "qualifying=QualifyingTurn"
+    ],
+    [
+      "Turns",
+      "binds",
+      "riding=RidingTurn"
+    ],
+    [
+      "Turns",
+      "binds",
+      "exiting=ExitingTurn"
+    ],
+    [
+      "Turns",
+      "binds",
+      "done=DoneTurn"
+    ],
+    [
+      "Turns",
+      "binds",
+      "turnedAway=TurnedAway"
+    ],
+    [
+      "Turns",
+      "binds",
+      "tooShort=TooShortForTheRide"
+    ],
+    [
+      "Turns",
+      "binds",
+      "tooTall=TooTallForTheRide"
+    ],
+    [
+      "Turns",
+      "binds",
+      "noTime=TurnWithNoTime"
     ],
     [
       "Fair",
@@ -3154,6 +3317,11 @@
       "LinksOnHover"
     ],
     [
+      "Fair",
+      "implements",
+      "Turns"
+    ],
+    [
       "DayAtTheFair",
       "isA",
       "Story"
@@ -3187,6 +3355,11 @@
       "DayAtTheFair",
       "uses",
       "Fairgoer"
+    ],
+    [
+      "DayAtTheFair",
+      "uses",
+      "Turns"
     ],
     [
       "FamilyTree",

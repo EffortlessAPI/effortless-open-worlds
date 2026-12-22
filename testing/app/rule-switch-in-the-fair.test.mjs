@@ -10,6 +10,7 @@ import { PROJECT, startApp, committedHub, tempDir } from '../her-app/lib.mjs';
 import { worldRows } from '../../app/lib/worldfile.mjs';
 import { layWorld } from '../../app/lib/layworld.mjs';
 import { openPage } from './browser.mjs';
+import { ridingAt } from './fair-turn.mjs';
 
 function world() {
   const hubPath = path.join(tempDir('rule-fair-'), 'effortless-rulebook.json');
@@ -23,7 +24,8 @@ test('Property chain off and on from the Fair\'s gear: no failed fetch, and Theo
   const port = 43483, app = await startApp({ port, env: { RULEBOOK_PATH: world() } });
   const page = await openPage(`http://127.0.0.1:${port}/?stop=Fair`);
   try {
-    await app.api('POST', '/api/facts', { subject: 'Max', property: 'isRiding', object: 'Big Wheel' });
+    // (Max on the Big Wheel: a turn whose check is over, with the clock stopped so he stays on)
+    await app.api('POST', '/api/world/edit', { ops: [{ op: 'clock', at: '2026-12-20T15:00:00Z', running: false }, ...ridingAt('Max', 'BigWheel', '2026-12-20T15:00:00Z')] });
     await page.size(1920, 1080);
     await page.until(`location.href.startsWith('http') && document.readyState === 'complete'`, 'the page');
     await page.run(`localStorage.setItem('worlds.stops.split.Fair', JSON.stringify({ left: null, max: 'left' }))`);

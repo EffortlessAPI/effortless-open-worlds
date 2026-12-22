@@ -11,12 +11,12 @@ import { PROJECT, startApp, committedHub, tempDir } from '../her-app/lib.mjs';
 import { worldRows } from '../../app/lib/worldfile.mjs';
 import { layWorld } from '../../app/lib/layworld.mjs';
 import { openPage } from './browser.mjs';
-import { asOnceStated } from './fair-as-once-stated.mjs';
+import { ridingAt } from './fair-turn.mjs';
 
 function familyFair() {
   const hubPath = path.join(tempDir('fair-light-'), 'effortless-rulebook.json');
   fs.copyFileSync(committedHub(), hubPath);
-  const rows = worldRows(asOnceStated(fs.readFileSync(path.join(PROJECT, 'worlds', 'family-fair.world.json'), 'utf8')), hubPath);
+  const rows = worldRows(fs.readFileSync(path.join(PROJECT, 'worlds', 'family-fair.world.json'), 'utf8'), hubPath);
   layWorld({ hubPath, world: Object.fromEntries(Object.entries(rows).map(([name, data]) => [name, { data }])) });
   return hubPath;
 }
@@ -29,7 +29,9 @@ test('a film lights exactly the facts a conclusion rests on, and a hover does no
   try {
     await page.size(1500, 820);
     await page.until('window.fair?.plan() && document.querySelectorAll(".ride").length === 3 && document.querySelectorAll(".person").length === 5', 'the fair');
-    await app.api('POST', '/api/world/edit', { ops: [{ op: 'clock', running: false }] });
+    // (Leo on the Comet: a turn whose check is over, the clock stopped so he stays on; Nora is with him, so she watches)
+    await app.api('POST', '/api/world/edit', { ops: [{ op: 'clock', at: '2026-12-20T15:00:00Z', running: false }, ...ridingAt('Leo', 'Comet', '2026-12-20T15:00:00Z')] });
+    await page.run('window.postMessage({ type: "erb-look" }, location.origin)');
     await page.until('window.fair.plan().people.find((q) => q.id === "Nora").where === "watching"', 'Nora at the Comet\'s fence');
 
     // The first premise alone: Leo is with Nora, stated from Leo's end. One line is drawn, and nothing else.
@@ -40,7 +42,7 @@ test('a film lights exactly the facts a conclusion rests on, and a hover does no
     await page.run(`window.fair.lightLinks([['Leo', 'isWith', 'Nora'], ['Nora', 'isWith', 'Leo']])`);
     assert.deepEqual(await drawn(page), ['Leo|Nora|stated', 'Nora|Leo|concluded']);
     await page.run(`window.fair.lightLinks([['Leo', 'isWith', 'Nora'], ['Nora', 'isWith', 'Leo'], ['Leo', 'isRiding', 'Comet'], ['Nora', 'isWatching', 'Comet']])`);
-    assert.deepEqual(await drawn(page), ['Leo|Comet|stated', 'Leo|Nora|stated', 'Nora|Comet|concluded', 'Nora|Leo|concluded']);
+    assert.deepEqual(await drawn(page), ['Leo|Comet|concluded', 'Leo|Nora|stated', 'Nora|Comet|concluded', 'Nora|Leo|concluded'], 'is riding is concluded too, from his turn on the ride');
     // Everybody the chosen links do not touch steps back; those they touch do not.
     assert.deepEqual(await page.run(`[...document.querySelectorAll('.person.stepback')].map((g) => g.dataset.person).sort()`), ['Ivy', 'Max', 'Theo']);
 

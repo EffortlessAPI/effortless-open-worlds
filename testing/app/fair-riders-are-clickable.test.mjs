@@ -9,12 +9,12 @@ import { PROJECT, startApp, committedHub, tempDir } from '../her-app/lib.mjs';
 import { worldRows } from '../../app/lib/worldfile.mjs';
 import { layWorld } from '../../app/lib/layworld.mjs';
 import { openPage } from './browser.mjs';
-import { asOnceStated } from './fair-as-once-stated.mjs';
+import { ridingAt } from './fair-turn.mjs';
 
 function familyFair() {
   const hubPath = path.join(tempDir('fair-hit-'), 'effortless-rulebook.json');
   fs.copyFileSync(committedHub(), hubPath);
-  const rows = worldRows(asOnceStated(fs.readFileSync(path.join(PROJECT, 'worlds', 'family-fair.world.json'), 'utf8')), hubPath);
+  const rows = worldRows(fs.readFileSync(path.join(PROJECT, 'worlds', 'family-fair.world.json'), 'utf8'), hubPath);
   layWorld({ hubPath, world: Object.fromEntries(Object.entries(rows).map(([n, data]) => [n, { data }])) });
   return hubPath;
 }
@@ -26,9 +26,10 @@ test('every point of a seated rider\'s body picks the rider, on the Big Wheel, t
   try {
     await page.size(1500, 820);
     await page.until('window.fair?.plan() && document.querySelectorAll(".ride").length === 3', 'the fair');
-    const now = (await app.api('GET', '/api/world')).clock.now;
-    await edit({ op: 'unstate', subject: 'Leo', property: 'isRiding', object: 'Comet' }, { op: 'state', subject: 'Leo', property: 'isRiding', object: 'MerryGoRound' }, { op: 'state', subject: 'Leo', property: 'startedRidingAt', value: now },
-      { op: 'state', subject: 'Nora', property: 'isRiding', object: 'BigWheel' }, { op: 'state', subject: 'Nora', property: 'startedRidingAt', value: now }, { op: 'state', subject: 'Ivy', property: 'startedRidingAt', value: now });
+    // (three riders, each a turn whose check is over, the clock stopped so they stay on)
+    const now = '2026-12-20T15:00:00Z';
+    await edit({ op: 'clock', at: now, running: false }, ...ridingAt('Leo', 'MerryGoRound', now), ...ridingAt('Nora', 'BigWheel', now), ...ridingAt('Ivy', 'Comet', now));
+    await page.run('window.postMessage({ type: "erb-look" }, location.origin)');
     await page.until(`['Leo', 'Nora', 'Ivy'].every((id) => window.fair.plan().people.find((p) => p.id === id).where === 'riding')`, 'three riders');
     for (let round = 0; round < 3; round++) {
       // (points of the body in the person's own drawing, from the top of the head to the hips (below, the ride's own timer board may stand), mapped to the screen: the ride turns them as it moves)

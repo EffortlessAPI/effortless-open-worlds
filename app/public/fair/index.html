@@ -12,8 +12,8 @@
 <!-- The Fair, a visualizer of a world of type Town: a fairground on a green drawn from the world's own answer (GET /api/world). Which classes and kinds of
      fact it draws are the catalog's (GET /api/visualizers/Fair: its widgets and the terms each binds); plan.js works out where each thing is from the
      facts that hold, and fair.js draws it and keeps it moving: the wheel turns, the coaster runs its loop, the carousel spins. It states nothing, except
-     when somebody is dragged onto a ride (and when the ride began), onto a stand, or back onto the green, when a ride's time is up, and when a
-     ride's length is changed on it. Every word it shows is a WorldTexts row (fair-*). -->
+     when somebody is dragged onto a ride or its line (a turn: whose, which ride, when they joined, whose turn they stood behind), onto a stand, or
+     back onto the green, and when a ride's length is changed on it. As time passes it writes nothing: the turns' stages are the world's. Every word it shows is a WorldTexts row (fair-*). -->
 <body>
 <header>
   <h1 id="title"></h1>
@@ -27,7 +27,7 @@
     <aside id="carried" class="unknowns fair-carried" aria-label="Not drawn here" hidden><div id="carried-things"></div><div id="carried-kinds"></div></aside>
     <svg id="fair" role="img" aria-label="The fair: its rides and the people on them, its stands and their lines, and the green" preserveAspectRatio="xMidYMid meet"></svg>
   </div>
-  <!-- What each person has ridden (hasRidden): stated by the fair when a ride's time is up. -->
+  <!-- What each person has ridden (hasRidden): concluded by the world when a turn is through the exit. -->
   <p id="ridden" class="ridden" hidden></p>
 </main>
 <script type="module" src="fair.js"></script>

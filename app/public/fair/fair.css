@@ -107,3 +107,25 @@ html.in-frame #message:empty { display: none; }
 /* Who is on the way to a counter holds nothing yet: what they bought is handed over there. */
 .person.errand-go .item { display: none; }
 .vendor-figure, .vendor-arm { pointer-events: none; }
+
+/* A turn's stage on its rider's ring (the world's class of the turn): the line, the height check, the ride, the way out. */
+.countdown[data-stage="queuing"] .arc { stroke: #3b7fd9; }
+.countdown[data-stage="queuing"] .left { stroke: #3b7fd9; }
+.countdown[data-stage="qualifying"] .arc { stroke: #f0b429; }
+.countdown[data-stage="qualifying"] .left { stroke: #c78a00; }
+.countdown[data-stage="riding"] .arc { stroke: #ff3d6e; }
+.countdown[data-stage="exiting"] .arc { stroke: #3aa776; }
+.countdown[data-stage="exiting"] .left { stroke: #2b7d57; }
+.turned-sign.no-time rect { fill: #c76a00; stroke: #6b3900; }
+/* The height check: a lamp over the board (amber while measuring, green or red with the world's answer) and the bar that comes down to the head. */
+.check-lamp .lamp { fill: #4a4f57; stroke: #1c2a3a; stroke-width: 2; }
+.check-lamp .check-bar { fill: #1c2a3a; display: none; }
+.check-lamp[data-state="measuring"] .lamp { fill: #f0b429; filter: drop-shadow(0 0 6px #f0b429); }
+.check-lamp[data-state="pass"] .lamp { fill: #3aa776; filter: drop-shadow(0 0 7px #3aa776); }
+.check-lamp[data-state="fail"] .lamp { fill: #e23b4b; filter: drop-shadow(0 0 7px #e23b4b); }
+.check-lamp:not([data-state="idle"]) .check-bar { display: inline; }
+/* The way out of a ride, down to the green. */
+.exit-track { stroke: #e9d29f; stroke-width: 18; stroke-linecap: round; fill: none; opacity: 0.85; }
+.exit-sign rect { fill: #2b7d57; stroke: #11402b; stroke-width: 2; }
+.exit-sign text { font: 900 12px Figtree, system-ui, sans-serif; fill: #fff; text-anchor: middle; letter-spacing: 0.6px; }
+

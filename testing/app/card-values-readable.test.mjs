@@ -43,7 +43,8 @@ test('the Garage\'s card for Ann\'s car shows "dropped off at" whole', { timeout
 });
 
 test('a Fair card shows "started riding at" whole', { timeout: 300000 }, async () => {
-  const port = 43477, app = await startApp({ port, env: { RULEBOOK_PATH: world('family-fair.world.json') } });
+  // (the Fair as it was, the timed-rides fixture, whose riders state when they started: a card with a datetime box of a person)
+  const port = 43477, app = await startApp({ port, env: { RULEBOOK_PATH: world('../testing/fixtures/timed-rides.world.json') } });
   const page = await openPage(`http://127.0.0.1:${port}/fair/`);
   try {
     await page.size(1500, 820);

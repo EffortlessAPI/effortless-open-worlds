@@ -23,7 +23,7 @@ import { layWorld } from '../../app/lib/layworld.mjs';
 import { Workspace } from '../../app/lib/workspace.mjs';
 import { asOnceStated } from './fair-as-once-stated.mjs';
 
-const FAIR = path.join(PROJECT, 'worlds', 'family-fair.world.json');
+const FAIR = path.join(PROJECT, 'testing', 'fixtures', 'timed-rides.world.json');
 function familyFair() {
   const hubPath = path.join(tempDir('clock-'), 'effortless-rulebook.json');
   fs.copyFileSync(committedHub(), hubPath);

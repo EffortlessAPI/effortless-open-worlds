@@ -1,4 +1,4 @@
-// The Family Fair as its file stated it until 2026-12-22: Leo, Ivy and Max riding the Comet and Theo the merry-go-round, with no start said. The file now has the
+// The Family Fair as its file stated it until 2026-12-22 (testing/fixtures/timed-rides.world.json keeps that file for the tests of the clock, derived values and cards): Leo, Ivy and Max riding the Comet and Theo the merry-go-round, with no start said. The file now has the
 // three queuing for the Comet and Theo with no ride (nobody starts under "No start time": fair-starts-with-nobody-without-a-start.test.mjs), but a test of
 // what the world concludes about riders who ride with no start, or of a ride a rider is on, starts from riders who are riding: this puts them there, as the file
 // text a test hands to worldRows(). It changes the four facts and nothing else.
