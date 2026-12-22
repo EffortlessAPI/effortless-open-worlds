@@ -70,7 +70,11 @@ def reasoner(stored: Path, tables: Path) -> dict:
         _, only_stored, only_tables = graph_diff(to_isomorphic(a), to_isomorphic(b))
         differences = [f"only the stored rulebook's: {' '.join(local(x) for x in t)}" for t in sorted(only_stored)[:8]] \
             + [f"only the tables': {' '.join(local(x) for x in t)}" for t in sorted(only_tables)[:8]]
-    g = Graph().parse(data=first, format="turtle")
+    # What a reasoner concludes is asked of the ontology the world HOLDS: a kind switched out of it (Properties.IsOutOfOntology, Things.IsOutOfOntology: a
+    # world that uses isDescendantOf and not isAncestorOf, no grandparent) goes with its facts and every axiom naming it, as the tables hold it (every rule
+    # is on in the rows handed here, so `switched` leaves no axiom out). The ontology compared above is the whole file, which says neither switch.
+    held = oo.to_owl(json.loads(stored.read_text(encoding="utf-8")), switched=True)
+    g = Graph().parse(data=held, format="turtle")
     owlrl.DeductiveClosure(owlrl.OWLRL_Semantics).expand(g)
     ids = {r["IndividualId"] for r in model["Individuals"]["data"]}
     sources = model["ERBFactSources"]["data"]
