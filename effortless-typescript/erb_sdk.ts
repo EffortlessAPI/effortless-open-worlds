@@ -4472,7 +4472,7 @@ export const erbTables: TableSpec[] = [
       { field: "name", deps: ["page_text_id"], run: (tc: any) => calcGuard(tc, pageTextsFieldTypes, "name", () => { tc.name = calcPageTextsName(tc as PageTextsRow); }) },],
     lookups: [],
     aggregations: [] },
-  { name: "WorldTexts", file: "world_texts", rulebookRows: 538, fields: worldTextsFieldTypes,
+  { name: "WorldTexts", file: "world_texts", rulebookRows: 541, fields: worldTextsFieldTypes,
     columns: { world_text_id: "WorldTextId", text: "Text", name: "Name" },
     stored: ["world_text_id", "text"],
     compute: (row: any) => computeWorldTexts(row as WorldTextsRow),

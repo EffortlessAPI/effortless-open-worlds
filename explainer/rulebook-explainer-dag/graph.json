@@ -203859,6 +203859,21 @@
         "Name": "hall-polls-closed"
       },
       {
+        "WorldTextId": "hall-polls-in",
+        "Text": "POLLS CLOSE IN",
+        "Name": "hall-polls-in"
+      },
+      {
+        "WorldTextId": "hall-failed",
+        "Text": "FAILED",
+        "Name": "hall-failed"
+      },
+      {
+        "WorldTextId": "hall-lost",
+        "Text": "LOST",
+        "Name": "hall-lost"
+      },
+      {
         "WorldTextId": "hall-square-clock",
         "Text": "The town square's clock: {time}",
         "Name": "hall-square-clock"

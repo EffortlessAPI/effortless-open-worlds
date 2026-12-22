@@ -45767,6 +45767,21 @@ effortless-open-worlds:hall-polls-closed a effortless-open-worlds:WorldTexts ;
     effortless-open-worlds:worldTextId "hall-polls-closed" ;
     effortless-open-worlds:text "POLLS CLOSED" .
 
+effortless-open-worlds:hall-polls-in a effortless-open-worlds:WorldTexts ;
+    erb:key "hall-polls-in" ;
+    effortless-open-worlds:worldTextId "hall-polls-in" ;
+    effortless-open-worlds:text "POLLS CLOSE IN" .
+
+effortless-open-worlds:hall-failed a effortless-open-worlds:WorldTexts ;
+    erb:key "hall-failed" ;
+    effortless-open-worlds:worldTextId "hall-failed" ;
+    effortless-open-worlds:text "FAILED" .
+
+effortless-open-worlds:hall-lost a effortless-open-worlds:WorldTexts ;
+    erb:key "hall-lost" ;
+    effortless-open-worlds:worldTextId "hall-lost" ;
+    effortless-open-worlds:text "LOST" .
+
 effortless-open-worlds:hall-square-clock a effortless-open-worlds:WorldTexts ;
     erb:key "hall-square-clock" ;
     effortless-open-worlds:worldTextId "hall-square-clock" ;
