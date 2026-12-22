@@ -44,4 +44,5 @@
 /* In a visualizer other than the street the bar and its list are fixed to the window, left of the world's bar (scene/worldbar.css). */
 .world-facts.fixed { position: fixed; top: 14px; right: 166px; z-index: 40; }
 .facts-pop.fixed { position: fixed; top: 52px; right: 12px; left: auto; z-index: 44; max-height: calc(100vh - 64px); }
+.facts-pop.fixed.left { left: 12px; right: auto; }
 html.in-frame .world-facts.fixed { top: 10px; }

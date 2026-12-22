@@ -36,5 +36,12 @@ test('town hall: after quiet, picking a person and pointing at a value line and 
     await page.until(`window.townHall.related().length === 1`, 'the one link lit');
     await leave();
     await page.until(`window.townHall.related().length === 0`, 'quiet again');
+    // the list can stand on the left of the page, so the results board it covers on the right can be read beside it
+    const side = () => page.run(`(() => { const r = document.getElementById('facts-pop').getBoundingClientRect(); return r.left + r.width / 2 < innerWidth / 2 ? 'left' : 'right'; })()`);
+    assert.equal(await side(), 'right', 'the list is on the right by default');
+    await page.run(`window.townHall.facts.place('left'); true`);
+    assert.equal(await side(), 'left', 'placed on the left');
+    await page.run(`window.townHall.facts.place('right'); true`);
+    assert.equal(await side(), 'right', 'and back');
   } finally { await page.close(); await app.stop(); }
 });

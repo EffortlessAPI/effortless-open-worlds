@@ -10,7 +10,7 @@
 //
 //   const facts = factsBar({ tools, words, view: () => view, picked: () => Pick.picked(), draw: (chosen) => {...}, edit: { unstate, plus } });
 //   facts.render()            (the world changed: the counts and the open list are drawn from it again; a visualizer calls it after every look)
-//   facts.open('follows')     (for a film: the list that follows is open)      facts.pin(key, on)      facts.facts()      facts.chosen()
+//   facts.open('follows')     (for a film: the list that follows is open)      facts.pin(key, on)      facts.facts()      facts.chosen()      facts.place('left' | 'right')
 //
 //   tools     WorldTools (world-tools.js; `await loadTools()` brings it to a page that did not load it)
 //   words     (key, values) => the page's own text (a WorldTexts row)
@@ -143,6 +143,8 @@ export function factsBar({ tools, words, view, picked = () => null, draw = () =>
 
   return {
     render, open: (kind) => { open = kind ?? null; byHover = false; hover = null; render(); },
+    // which side of the page the open list stands on ('left' | 'right', right by default): a picture whose result sits under the list (the Town Hall's board) is read with the list on its other side
+    place: (side) => { box.classList.toggle('left', side === 'left'); },
     pin: (key, on = true) => { if (on) pinned.add(key); else pinned.delete(key); render(); },
     facts: () => now, chosen, isOpen: () => !!open,
   };

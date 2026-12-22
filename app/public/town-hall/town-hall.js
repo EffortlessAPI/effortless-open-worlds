@@ -783,7 +783,7 @@ window.townHall = {
   // light exactly the chosen facts, [[subject, property, object], ...], and nothing else, until lightLinks([]) lets them go (street/widgets/links.js)
   lightLinks: (chosen, quiet) => Links.light(chosen, view.links, quiet),
   // the three counts' lists (street/scene/factsbar.js): open('stated' | 'follows' | 'defined') opens one, pin(key) keeps a line lit, all() is what they hold
-  facts: { open: (kind) => Facts.open(kind), pin: (key, on) => Facts.pin(key, on), chosen: () => Facts.chosen(), all: () => Facts.facts() },
+  facts: { open: (kind) => Facts.open(kind), place: (side) => Facts.place(side), pin: (key, on) => Facts.pin(key, on), chosen: () => Facts.chosen(), all: () => Facts.facts() },
   related: () => Links.lines().map((l) => ({ s: l.s, o: l.o, words: l.words, state: l.state })),
   voteFor: (voter, candidate) => voteFor(voter, candidate),
   moveTo: (subject, ward) => moveTo(subject, plan.businesses.some((b) => b.id === subject) ? plan.terms.inWard : plan.terms.livesIn, ward),
