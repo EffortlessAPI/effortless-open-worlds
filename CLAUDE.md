@@ -66,6 +66,9 @@ seconds of a change on each of the three engines, and they agree cell for cell.
 - **On this machine you may always stop, build, test and start the app** (`./start.sh`, in the foreground, port 43210). An app a
   session starts has no chat (no `ANTHROPIC_API_KEY`: never read or set it): say so, and let the owner restart his own.
 - A published stage is production: nothing there without the owner's yes.
+- **The films are made from this checkout's commits, and borrow its installed packages.** The videos repository serves each film from a
+  pinned commit of this one (so a rename here never changes a finished film), and starts that pinned app with the `node_modules`
+  folders of this working tree: do not delete or reinstall them while films are being made.
 
 ## Committing
 
