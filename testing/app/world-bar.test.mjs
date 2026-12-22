@@ -8,15 +8,15 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { PROJECT, startApp, committedHub, tempDir } from '../her-app/lib.mjs';
-import { townRows } from '../../app/lib/townfile.mjs';
-import { layTown } from '../../app/lib/laytown.mjs';
+import { worldRows } from '../../app/lib/worldfile.mjs';
+import { layWorld } from '../../app/lib/layworld.mjs';
 import { openPage } from './browser.mjs';
 
 function world(file) {
   const hubPath = path.join(tempDir('bar-'), 'effortless-rulebook.json');
   fs.copyFileSync(committedHub(), hubPath);
-  const rows = townRows(fs.readFileSync(path.join(PROJECT, 'towns', file), 'utf8'), hubPath);
-  layTown({ hubPath, town: Object.fromEntries(Object.entries(rows).map(([name, data]) => [name, { data }])) });
+  const rows = worldRows(fs.readFileSync(path.join(PROJECT, 'worlds', file), 'utf8'), hubPath);
+  layWorld({ hubPath, world: Object.fromEntries(Object.entries(rows).map(([name, data]) => [name, { data }])) });
   return hubPath;
 }
 const inBar = (js) => `(() => { const d = document.querySelector('#world-bar iframe').contentDocument; return (${js})(d); })()`;
@@ -24,7 +24,7 @@ const at = (sel) => `(() => { const f = document.querySelector('#world-bar ifram
 const hostWidth = `document.getElementById('world-bar').getBoundingClientRect().width`;
 
 test('the Garage has the world\'s bar: the plus adds somebody, the gear shows what the world includes, the ? its own words; a press elsewhere closes them', { timeout: 180000 }, async () => {
-  const port = 44123, app = await startApp({ port, env: { RULEBOOK_PATH: world('rosas-garage.town.json') } });
+  const port = 44123, app = await startApp({ port, env: { RULEBOOK_PATH: world('rosas-garage.world.json') } });
   const page = await openPage(`http://127.0.0.1:${port}/v2/garage/`);
   try {
     await page.size(1500, 900);
@@ -36,12 +36,12 @@ test('the Garage has the world\'s bar: the plus adds somebody, the gear shows wh
     await page.click(plus[0], plus[1]);
     await page.until(inBar((d) => !d.getElementById('join-pop').hidden), 'the plus\'s box');
     await page.until(`${hostWidth} > 400`, 'the frame grows to the box');
-    const before = (await app.api('GET', '/api/town')).individuals.length;
+    const before = (await app.api('GET', '/api/world')).individuals.length;
     await page.run(inBar((d) => { d.querySelector('#join-pop [data-join-new]').click(); return 1; }));
     await page.until(inBar((d) => !!d.getElementById('join-new-name')), 'the name box');
     await page.run(inBar((d) => { const i = d.getElementById('join-new-name'); i.value = 'Gus'; i.form.requestSubmit(); return 1; }));
-    for (let i = 0; i < 40 && (await app.api('GET', '/api/town')).individuals.length === before; i++) await new Promise((r) => setTimeout(r, 250));
-    assert.ok((await app.api('GET', '/api/town')).individuals.some((x) => x.label === 'Gus'), 'Gus joined the world');
+    for (let i = 0; i < 40 && (await app.api('GET', '/api/world')).individuals.length === before; i++) await new Promise((r) => setTimeout(r, 250));
+    assert.ok((await app.api('GET', '/api/world')).individuals.some((x) => x.label === 'Gus'), 'Gus joined the world');
     await page.until(`window.garage.plan().carried.some((c) => c.label === 'Gus') || !!document.querySelector('[data-thing="Gus"]') || [...document.querySelectorAll('.unknown')].some((u) => u.textContent.includes('Gus'))`, 'and the garage has him at once');
     // The gear: what the world includes.
     const gear = await page.run(at('#props-open'));
@@ -65,9 +65,9 @@ test('the Garage has the world\'s bar: the plus adds somebody, the gear shows wh
 // nice blue button"): it is the street's own picks box (v2/picks-box.js), Simple and Advanced, so a rule is switched from a visualizer's gear on camera and
 // never from the versions panel. Until this date the world bar's gear listed kinds of thing and kinds of fact and no rule.
 test('the world bar\'s gear on the Garage switches a rule: Advanced lists the rules, unticking Property chain takes the chain\'s conclusions away', { timeout: 180000 }, async () => {
-  const port = 43471, app = await startApp({ port, env: { RULEBOOK_PATH: world('rosas-garage.town.json') } });
+  const port = 43471, app = await startApp({ port, env: { RULEBOOK_PATH: world('rosas-garage.world.json') } });
   const page = await openPage(`http://127.0.0.1:${port}/v2/garage/`);
-  const chainOn = async () => (await app.api('GET', '/api/town')).rules.find((r) => r.RuleId === 'chain').IsEnabled === true;
+  const chainOn = async () => (await app.api('GET', '/api/world')).rules.find((r) => r.RuleId === 'chain').IsEnabled === true;
   try {
     await page.size(1500, 900);
     await page.until('window.garage?.plan() && document.querySelector("#world-bar iframe")', 'the garage and its bar');
@@ -84,17 +84,17 @@ test('the world bar\'s gear on the Garage switches a rule: Advanced lists the ru
     assert.ok(await page.run(`document.getElementById('world-bar').getBoundingClientRect().bottom <= innerHeight`), 'the long box is never taller than the window: it scrolls inside its frame');
     await page.run(inBar((d) => { d.querySelector('#props-pop input[data-pick="rule:chain"]').scrollIntoView({ block: 'center' }); return 1; }));
     assert.equal(await chainOn(), true);
-    const before = (await app.api('GET', '/api/town')).links.filter((l) => l.property === 'isServedBy').length;
+    const before = (await app.api('GET', '/api/world')).links.filter((l) => l.property === 'isServedBy').length;
     assert.ok(before > 0, 'the chain concludes who serves whom');
     const chain = await page.run(at('#props-pop input[data-pick="rule:chain"]'));
     await page.click(chain[0], chain[1]);
     for (let i = 0; i < 60 && (await chainOn()); i++) await new Promise((r) => setTimeout(r, 250));
     assert.equal(await chainOn(), false, 'Property chain is off');
-    assert.equal((await app.api('GET', '/api/town')).links.filter((l) => l.property === 'isServedBy').length, 0, 'and nobody is served by anybody');
+    assert.equal((await app.api('GET', '/api/world')).links.filter((l) => l.property === 'isServedBy').length, 0, 'and nobody is served by anybody');
     await page.until(inBar((d) => !d.querySelector('#props-pop input[data-pick="rule:chain"]').checked), 'the gear says so');
     await page.until(`window.garage.plan().customers.every((c) => !c.bay)`, 'the garage draws it: nobody waits by a bay');
     // Advanced is the person's own way of looking: it stays, here and on the street.
-    assert.equal(await page.run(`localStorage.getItem('towns.street.picks')`), 'advanced');
+    assert.equal(await page.run(`localStorage.getItem('worlds.street.picks')`), 'advanced');
     assert.deepEqual(await page.errors(), []);
   } finally { await page.close(); app.stop(); }
 });

@@ -13,11 +13,11 @@ import path from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { Workspace } from '../../app/lib/workspace.mjs';
 import { expectedCandidates, syncCandidates } from '../../app/lib/candidates.mjs';
-import { PROJECT, everyRuleOff, loadDatabase, startApp, tempDir, townHub } from '../her-app/lib.mjs';
+import { PROJECT, everyRuleOff, loadDatabase, startApp, tempDir, worldHub } from '../her-app/lib.mjs';
 
-const HUB = townHub();   // the tests' own town over the committed build (lib.mjs townHub), never the project's own file
+const HUB = worldHub();   // the tests' own world over the committed build (lib.mjs worldHub), never the project's own file
 function copyOfHub() {
-  const dir = tempDir('towns-hub-');
+  const dir = tempDir('worlds-hub-');
   const file = path.join(dir, 'effortless-rulebook.json');
   fs.copyFileSync(HUB, file);
   return file;
@@ -41,10 +41,10 @@ test('a new individual gets its candidates, and loses them when it goes', () => 
   const before = { s: ws.rows('Statements').length, f: ws.rows('Firings').length, d: ws.rows('DisjointChecks').length };
   ws.insert('Things', { ThingId: 'Wendy', Label: 'Wendy', Kind: 'individual', SortOrder: 99, Portrait: null });
   const added = syncCandidates(ws, 500000);
-  // The tests' town has 8 individuals before, and 8 object properties (her six, isAncestorOf and isSiblingOf): each property in both
+  // The tests' world has 8 individuals before, and 8 object properties (her six, isAncestorOf and isSiblingOf): each property in both
   // directions with each of them, and membership of 4 classes (Person, Building, School and Student).
   assert.deepEqual([ws.rows('Things').filter((t) => t.Kind === 'individual').length - 1, ws.rows('Properties').filter((p) => p.PropertyKind === 'object').length,
-    ws.rows('Things').filter((t) => t.Kind === 'class').length], [8, 8, 4], 'the town the test starts from');
+    ws.rows('Things').filter((t) => t.Kind === 'class').length], [8, 8, 4], 'the world the test starts from');
   assert.equal(ws.rows('Statements').length - before.s, 8 * 2 * 8 + 4);
   assert.ok(ws.get('Firings', 'subproperty:Martin|isParentOf|Wendy>Martin|isAncestorOf|Wendy'), 'a parent is an ancestor');
   assert.ok(ws.get('Firings', 'transitive:Otto|isAncestorOf|Martin+Martin|isAncestorOf|Wendy>Otto|isAncestorOf|Wendy'), 'and an ancestor of an ancestor');
@@ -72,7 +72,7 @@ test('the workspace refuses what the rulebook does not allow', () => {
 test('the file is written (by Make v1) with the stored rows, as UTF-8, as version 1, and only when nobody else changed it', () => {
   const file = copyOfHub();
   const ws = new Workspace(file);
-  // The tests' town has every rule on: a change to a rule is the rule switched the other way from what the town says.
+  // The tests' world has every rule on: a change to a rule is the rule switched the other way from what the world says.
   const was = { inverse: ws.get('Rules', 'inverse').IsEnabled, symmetric: ws.get('Rules', 'symmetric').IsEnabled };
   ws.patch('Rules', 'inverse', { IsEnabled: !was.inverse });
   assert.equal(ws.changes().total, 1, 'the rule switched is a change');
@@ -102,7 +102,7 @@ test('the rows are made a version without writing the file, and Discard goes bac
   const file = copyOfHub();
   const before = fs.readFileSync(file, 'utf8');
   const ws = new Workspace(file);
-  // Each rule is switched the other way from what the tests' town says (every rule on), so each is a change.
+  // Each rule is switched the other way from what the tests' world says (every rule on), so each is a change.
   const was = { inverse: ws.get('Rules', 'inverse').IsEnabled, symmetric: ws.get('Rules', 'symmetric').IsEnabled };
   ws.patch('Rules', 'inverse', { IsEnabled: !was.inverse });
   assert.equal(ws.changes().total, 1);
@@ -142,7 +142,7 @@ for (const engine of ['typescript', 'owl', 'postgres']) {
     try {
       const { api } = app;
       // 1. A property the original page does not have, wired to the Symmetric rule by a row.
-      const made = await api('POST', '/api/town-admin/tables/Properties/rows', { PropertyId: 'isCousinOf', Label: 'is cousin of', PropertyKind: 'object',
+      const made = await api('POST', '/api/world-admin/tables/Properties/rows', { PropertyId: 'isCousinOf', Label: 'is cousin of', PropertyKind: 'object',
         IsUserAddable: true, HasOneCurrentValue: false, IsSymmetric: true, SortOrder: 11 });
       assert.equal(made.candidates.added, 56 + 56, 'a candidate fact for every ordered pair of the eight, and a symmetric application for each');
       let page = await api('GET', '/api/page');
@@ -157,19 +157,19 @@ for (const engine of ['typescript', 'owl', 'postgres']) {
       const cards = page.conclusions.map((c) => `${c.target_subject_label} ${c.target_property_label} ${c.target_object_text} | ${c.card_text}`);
       assert.ok(cards.includes('Milo Novak is cousin of Donny | Worked out by the symmetric rule from “Donny is cousin of Milo Novak”.'), cards.join('\n'));
       // 3. Wording is a row too.
-      await api('PATCH', '/api/town-admin/tables/FiringKinds/rows/symmetric', { Wording: 'both-ways rule' });
+      await api('PATCH', '/api/world-admin/tables/FiringKinds/rows/symmetric', { Wording: 'both-ways rule' });
       page = await api('GET', '/api/page');
       assert.ok(page.conclusions.some((c) => c.card_text.startsWith('Worked out by the both-ways rule from')));
       // 4. Save keeps it all as the next version (in the app's database, not the file); Discard after a further edit returns to what was saved.
       const version = (await api('GET', '/api/page')).version;
-      const saved = await api('POST', '/api/town-admin/save', { name: 'A test' });
+      const saved = await api('POST', '/api/world-admin/save', { name: 'A test' });
       assert.ok(saved.rows > 100);
       assert.equal(saved.version, version + 1, 'Save answers with the version it made');
       assert.equal((await api('GET', '/api/page')).version, version + 1, 'and the page shows it');
       assert.equal(JSON.parse(fs.readFileSync(file, 'utf8')).Properties.data.some((p) => p.PropertyId === 'isCousinOf'), false, 'the rulebook file is not written');
       await api('POST', '/api/rules/inverse/switch', { on: false });   // (on in version 1)
-      assert.equal((await api('GET', '/api/town-admin/changes')).changes.total, 1);
-      await api('POST', '/api/town-admin/discard');
+      assert.equal((await api('GET', '/api/world-admin/changes')).changes.total, 1);
+      await api('POST', '/api/world-admin/discard');
       page = await api('GET', '/api/page');
       assert.equal(page.unsaved, 0);
       assert.ok(page.properties.some((p) => p.label === 'is cousin of'), 'the saved property is still there');
@@ -191,7 +191,7 @@ for (const engine of ['typescript', 'owl', 'postgres']) {
 // must still reach the page, quickly. (Until 2026-11-26 every click went
 // python3 -> node -> temp files, about 0.5 s each.)
 test('the TypeScript engine computes in the app process, with no python3 on the PATH', async () => {
-  const bin = tempDir('towns-bin-');
+  const bin = tempDir('worlds-bin-');
   for (const tool of ['node', 'npm']) {
     const found = spawnSync('which', [tool], { encoding: 'utf8' }).stdout.trim();
     assert.ok(found, `${tool} is on this machine`);
@@ -202,7 +202,7 @@ test('the TypeScript engine computes in the app process, with no python3 on the 
   const app = await startApp({ engine: 'typescript', port: 43294, env: { RULEBOOK_PATH: copyOfHub(), PATH } });
   try {
     const { api } = app;
-    await everyRuleOff(api);   // the tests' town has every rule on
+    await everyRuleOff(api);   // the tests' world has every rule on
     assert.deepEqual((await api('GET', '/api/page')).conclusions, [], 'with every rule off nothing is concluded');
     const timings = [];
     for (const on of [true, false, true]) {
@@ -265,20 +265,20 @@ test('the time beside the engine is its computation time, not the time to read a
     // Postgres keeps no answer: it computes a view each time the view is read.
     const keeping = (await get('/api/engines')).engines.filter((e) => e.ok && e.id !== 'postgres');
     assert.ok(keeping.some((e) => e.id === 'typescript'), 'TypeScript is available');
-    // The world's clock runs in the built-in town, and a running clock's answer is kept only within the second (instantOf in tables-engine.mjs),
+    // The world's clock runs in the built-in the world, and a running clock's answer is kept only within the second (instantOf in tables-engine.mjs),
     // so two reads that straddle a second were two computations with two times (a 145 ms against 148 ms flake, 2026-12-22). Stopped, the answer
     // is kept while the rows stand, which is what this test is about.
-    await fetch(`http://127.0.0.1:${port}/api/town/edit`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ops: [{ op: 'clock', running: false }] }) });
+    await fetch(`http://127.0.0.1:${port}/api/world/edit`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ops: [{ op: 'clock', running: false }] }) });
     const wrong = [];
     for (const e of keeping) {
       for (const read of ['first', 'second']) {
         const hers = await get(`/api/page?backend=${e.id}`);
         const took = (await get('/api/engines')).engines.find((x) => x.id === e.id).lastMs;
         if (hers.pageMs !== took) wrong.push(`her page, ${e.label}, ${read} read: shown ${hers.pageMs} ms, the computation took ${took} ms`);
-        // (the town's pages: the time is the one the town's tables took on that engine, for the same rows)
-        const town = await get(`/api/town?backend=${e.id}`);
+        // (the world's pages: the time is the one the world's tables took on that engine, for the same rows)
+        const world = await get(`/api/world?backend=${e.id}`);
         const tablesTook = (await get(`/api/tables/facts?backend=${e.id}`)).ms;
-        if (town.ms !== tablesTook || town.engine !== e.id) wrong.push(`the town's pages, ${e.label}, ${read} read: shown ${town.ms} ms on ${town.engine}, the tables took ${tablesTook} ms`);
+        if (world.ms !== tablesTook || world.engine !== e.id) wrong.push(`the world's pages, ${e.label}, ${read} read: shown ${world.ms} ms on ${world.engine}, the tables took ${tablesTook} ms`);
       }
     }
     assert.deepEqual(wrong, []);
@@ -299,7 +299,7 @@ test('the Postgres engine mirrors the live rows again after its database is load
   try {
     const { api } = app;
     const cards = async () => (await api('GET', '/api/page')).conclusions.map((c) => `${c.target_subject_label} ${c.target_property_label} ${c.target_object_text}`).sort();
-    // The file's rows (the tests' town) have every rule on, and the database a reload makes holds the build's rows. The app's rows: every rule off but one.
+    // The file's rows (the tests' world) have every rule on, and the database a reload makes holds the build's rows. The app's rows: every rule off but one.
     const fromFile = await cards();
     assert.ok(fromFile.length > 3, `the file's rows conclude more than the one rule does (${fromFile.join('; ')})`);
     await everyRuleOff(api);
@@ -325,8 +325,8 @@ test('the Postgres engine mirrors a changed table that other tables point at, wi
     const { api } = app;
     await api('GET', '/api/page');
     psql('ALTER TABLE disjoint_checks ADD CONSTRAINT fk_disjoint_checks_graph FOREIGN KEY (graph) REFERENCES graphs(graph_id)');
-    const graph = (await api('GET', '/api/town-admin/tables/Graphs')).rows[0];
-    await api('PATCH', `/api/town-admin/tables/Graphs/rows/${encodeURIComponent(graph.GraphId)}`, { Label: `${graph.Label} (edited)` });
+    const graph = (await api('GET', '/api/world-admin/tables/Graphs')).rows[0];
+    await api('PATCH', `/api/world-admin/tables/Graphs/rows/${encodeURIComponent(graph.GraphId)}`, { Label: `${graph.Label} (edited)` });
     const page = await api('GET', '/api/page');
     assert.ok(page, 'the page answers');
     assert.equal(psql('SELECT label FROM graphs LIMIT 1').toString().trim(), `${graph.Label} (edited)`, 'the edited graph reached the database');
@@ -364,7 +364,7 @@ if hits != 1:
 // once; the page polls the job, exactly as runJob does here.
 async function runJob(base, kind, body) {
   const started = Date.now();
-  const answer = await fetch(`${base}/api/town-admin/jobs/${kind}`, { method: 'POST', ...(body ? { body } : { headers: { 'content-type': 'application/json' } }) });
+  const answer = await fetch(`${base}/api/world-admin/jobs/${kind}`, { method: 'POST', ...(body ? { body } : { headers: { 'content-type': 'application/json' } }) });
   const job = await answer.json();
   assert.equal(answer.status, 200, job.error);
   assert.equal(job.running, true, `starting the ${kind} answers while it runs`);
@@ -373,7 +373,7 @@ async function runJob(base, kind, body) {
 }
 async function waitForJob(base, kind) {
   for (;;) {
-    const job = await (await fetch(`${base}/api/town-admin/jobs/${kind}`)).json();
+    const job = await (await fetch(`${base}/api/world-admin/jobs/${kind}`)).json();
     if (!job.running) return job;
     await new Promise((r) => setTimeout(r, 250));
   }
@@ -387,9 +387,9 @@ test('Excel round trip, in the background: the export with one cell edited impor
     const base = `http://127.0.0.1:${port}`;
     const exportJob = await (await runJob(base, 'export')).done();
     assert.equal(exportJob.ok, true, exportJob.error);
-    const exported = await fetch(`${base}/api/town-admin/jobs/export/download`);
+    const exported = await fetch(`${base}/api/world-admin/jobs/export/download`);
     assert.equal(exported.status, 200, 'the finished export downloads');
-    const dir = tempDir('towns-xlsx-');
+    const dir = tempDir('worlds-xlsx-');
     const original = path.join(dir, 'exported.xlsx'), edited = path.join(dir, 'edited.xlsx');
     fs.writeFileSync(original, Buffer.from(await exported.arrayBuffer()));
     assert.equal(fs.statSync(original).size, exportJob.result.bytes);
@@ -409,13 +409,13 @@ test('Excel round trip, in the background: the export with one cell edited impor
     // would then undo that edit, the import refuses instead.
     const racing = await runJob(base, 'import', asThePageSendsIt(edited));
     const editStarted = Date.now();
-    await app.api('PATCH', '/api/town-admin/tables/PageTexts/rows/admin-intro', { Text: 'Edited while the workbook was read' });
+    await app.api('PATCH', '/api/world-admin/tables/PageTexts/rows/admin-intro', { Text: 'Edited while the workbook was read' });
     assert.ok(Date.now() - editStarted < 1500, `an edit during the import waited ${Date.now() - editStarted} ms`);
     const refused = await racing.done();
     assert.equal(refused.ok, false, 'the import refuses to undo the edit');
     assert.equal(refused.error, new Workspace(file).get('PageTexts', 'admin-import-stale').Text);
-    assert.equal((await app.api('GET', '/api/town-admin/changes')).changes.total, 1, 'only the edit is pending');
-    await app.api('POST', '/api/town-admin/discard');
+    assert.equal((await app.api('GET', '/api/world-admin/changes')).changes.total, 1, 'only the edit is pending');
+    await app.api('POST', '/api/world-admin/discard');
 
     const imported = await runJob(base, 'import', asThePageSendsIt(edited));
     const job = await imported.done();
@@ -426,7 +426,7 @@ test('Excel round trip, in the background: the export with one cell edited impor
     assert.deepEqual(job.result.schemaDiffers, []);
     assert.deepEqual(job.result.summary.warnings, [], 'the workbook carried its stored results');
     // The same workbook unedited changes nothing.
-    await app.api('POST', '/api/town-admin/discard');
+    await app.api('POST', '/api/world-admin/discard');
     const same = await (await runJob(base, 'import', asThePageSendsIt(original))).done();
     assert.equal(same.ok, true, same.error);
     assert.equal(same.result.changes.total, 0);

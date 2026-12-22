@@ -9,7 +9,7 @@
 .ss-picks button.linkish:hover { color: #0f4f46; }
 .ss-picks .pk-group { margin: 10px 0 0; padding-top: 8px; border-top: 1px solid #e3e9ee; }
 .ss-picks .pk-name { display: block; margin: 0 0 6px; font-size: 13px; }
-/* Pills in rows that all start at the same left edge. A link is a round teal pill; a rule is 80% of its size, light blue, on a blue rail; a class the town works out is the same
+/* Pills in rows that all start at the same left edge. A link is a round teal pill; a rule is 80% of its size, light blue, on a blue rail; a class the world works out is the same
    size, dashed lavender, on a violet rail. The colour and the rail say what each is, so no row needs a label. */
 .ss-picks .pk-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 6px; }
 .ss-picks .pk-row-rules, .ss-picks .pk-row-classes { gap: 5px; padding: 4px 0 4px 8px; border-left: 3px solid #9cc4ea; }

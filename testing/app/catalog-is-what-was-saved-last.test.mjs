@@ -32,34 +32,34 @@ test('the catalog is the version an admin\'s Save made current last, even when t
     const page = async () => (await donny.ok('GET', '/api/visualizers/HostedApp')).page;
     const fair = async () => { const m = (await donny.ok('GET', '/api/visualizers/Fair')).widgets.Midway.roles; return [m.tooShort, m.tooTall]; };
     const { slug } = await admin.ok('POST', '/api/administration');
-    const houses = async () => (await admin.ok('GET', '/api/home')).towns.find((t) => t.slug === slug).houses.map((h) => h.number);
+    const houses = async () => (await admin.ok('GET', '/api/home')).worlds.find((t) => t.slug === slug).houses.map((h) => h.number);
     // From version 1, a page for the hosted app (saved: v2); from version 1 again, another page (saved: v3)
     const from1 = async (value, name) => {
-      await admin.ok('POST', '/api/houses/open', { at: { town: slug, number: 1 } });
-      await admin.ok('POST', '/api/town/edit', { ops: [{ op: 'state', subject: 'HostedApp', property: 'hasPage', value }] });
-      await admin.ok('POST', '/api/town-admin/save', { name });
+      await admin.ok('POST', '/api/houses/open', { at: { world: slug, number: 1 } });
+      await admin.ok('POST', '/api/world/edit', { ops: [{ op: 'state', subject: 'HostedApp', property: 'hasPage', value }] });
+      await admin.ok('POST', '/api/world-admin/save', { name });
       await admin.ok('POST', '/api/copies/site/pull');
     };
-    await from1('https://a.example.org/town/', 'page a');
-    assert.equal(await page(), 'https://a.example.org/town/');
-    await from1('https://b.example.org/town/', 'page b');
-    assert.equal(await page(), 'https://b.example.org/town/');
+    await from1('https://a.example.org/world/', 'page a');
+    assert.equal(await page(), 'https://a.example.org/world/');
+    await from1('https://b.example.org/world/', 'page b');
+    assert.equal(await page(), 'https://b.example.org/world/');
     assert.deepEqual(await houses(), [1, 2, 3]);
     // From version 1, page a again: the same rows as v2, so the Save IS v2 (no new house). The admin's Save made v2 current: it is the catalog.
-    await from1('https://a.example.org/town/', 'page a, again');
+    await from1('https://a.example.org/world/', 'page a, again');
     assert.deepEqual(await houses(), [1, 2, 3], 'no fourth house: the rows ARE version 2');
-    assert.equal(await page(), 'https://a.example.org/town/', 'the version the admin\'s Save made current (v2) is the catalog, not the highest number (v3)');
+    assert.equal(await page(), 'https://a.example.org/world/', 'the version the admin\'s Save made current (v2) is the catalog, not the highest number (v3)');
     assert.equal((await admin.ok('POST', '/api/administration')).number, 2, 'and Administration opens the catalog\'s own version');
     // Words swapped and put back by hand (crosses and pluses), each saved: the words put back are the catalog
-    await admin.ok('POST', '/api/houses/open', { at: { town: slug, number: 2 } });
-    await admin.ok('POST', '/api/town/edit', { ops: swap(RIGHT, SWAPPED) });
-    await admin.ok('POST', '/api/town-admin/save', { name: 'too short and too tall, the other way round' });
+    await admin.ok('POST', '/api/houses/open', { at: { world: slug, number: 2 } });
+    await admin.ok('POST', '/api/world/edit', { ops: swap(RIGHT, SWAPPED) });
+    await admin.ok('POST', '/api/world-admin/save', { name: 'too short and too tall, the other way round' });
     await admin.ok('POST', '/api/copies/site/pull');
     assert.deepEqual(await fair(), SWAPPED, 'the swap saved is the catalog');
     const latest = (await admin.ok('POST', '/api/administration')).number;
-    await admin.ok('POST', '/api/houses/open', { at: { town: slug, number: latest } });
-    await admin.ok('POST', '/api/town/edit', { ops: swap(SWAPPED, RIGHT) });
-    await admin.ok('POST', '/api/town-admin/save', { name: 'put back' });
+    await admin.ok('POST', '/api/houses/open', { at: { world: slug, number: latest } });
+    await admin.ok('POST', '/api/world/edit', { ops: swap(SWAPPED, RIGHT) });
+    await admin.ok('POST', '/api/world-admin/save', { name: 'put back' });
     await admin.ok('POST', '/api/copies/site/pull');
     assert.deepEqual(await fair(), RIGHT, 'the words put back are the catalog');
   } finally { app.stop(); }

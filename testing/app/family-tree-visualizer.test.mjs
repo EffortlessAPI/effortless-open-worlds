@@ -1,6 +1,6 @@
-// The Family Tree (app/public/v2/family-tree/), a visualizer of a world of type Town: the world's families drawn as a family tree from GET /api/town, with
-// the terms it draws bound by the platform's catalog (towns/administration.town.json: the tree's widgets). The Linden Family (towns/linden-family.town.json)
-// is the built-in town that shows it: a child stated from the child's end hangs from that parent only by the Inverse rule, a marriage stated once puts the
+// The Family Tree (app/public/v2/family-tree/), a visualizer of a world of type Town: the world's families drawn as a family tree from GET /api/world, with
+// the terms it draws bound by the platform's catalog (worlds/administration.world.json: the tree's widgets). The Linden Family (worlds/linden-family.world.json)
+// is the built-in the world that shows it: a child stated from the child's end hangs from that parent only by the Inverse rule, a marriage stated once puts the
 // other spouse beside them only by the Symmetric rule, a grandparent is the Property chain's, and every ancestor above a parent is the Transitive rule's.
 // Run: node --test testing/app/family-tree-visualizer.test.mjs        (ports 44111-44115)
 import test from 'node:test';
@@ -8,8 +8,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { PROJECT, startApp, committedHub, tempDir } from '../her-app/lib.mjs';
-import { townRows } from '../../app/lib/townfile.mjs';
-import { layTown } from '../../app/lib/laytown.mjs';
+import { worldRows } from '../../app/lib/worldfile.mjs';
+import { layWorld } from '../../app/lib/layworld.mjs';
 import { familyTreePlan, treeLayout } from '../../app/public/v2/family-tree/plan.js';
 import { openPage } from './browser.mjs';
 import { shotsDir } from '../her-app/lib.mjs';
@@ -17,12 +17,12 @@ import { shotsDir } from '../her-app/lib.mjs';
 const SHOTS = shotsDir('D');
 const shot = (page, name) => { fs.mkdirSync(SHOTS, { recursive: true }); return page.shot(path.join(SHOTS, name), { width: 1500, height: 1160 }); };
 
-// A built-in town, laid over a copy of the build's rulebook file: the rows a copy of the site is handed its town by.
+// A built-in the world, laid over a copy of the build's rulebook file: the rows a copy of the site is handed its world by.
 function world(file) {
   const hubPath = path.join(tempDir('family-tree-'), 'effortless-rulebook.json');
   fs.copyFileSync(committedHub(), hubPath);
-  const rows = townRows(fs.readFileSync(path.join(PROJECT, 'towns', file), 'utf8'), hubPath);
-  layTown({ hubPath, town: Object.fromEntries(Object.entries(rows).map(([name, data]) => [name, { data }])) });
+  const rows = worldRows(fs.readFileSync(path.join(PROJECT, 'worlds', file), 'utf8'), hubPath);
+  layWorld({ hubPath, world: Object.fromEntries(Object.entries(rows).map(([name, data]) => [name, { data }])) });
   return hubPath;
 }
 const plan = (page) => page.run('window.familyTree.plan()');
@@ -32,7 +32,7 @@ const centre = (page, selector) => page.run(`(() => { const r = document.querySe
 const settled = (page) => page.until('window.familyTree.plan().people.every((p) => { const a = window.familyTree.at(p.id); return a && Math.abs(a.x - a.tx) < 1 && Math.abs(a.y - a.ty) < 1; })', 'everybody in their place');
 
 test('The Linden Family: four generations, couples side by side, each child under the parents the world concludes, ancestors lit when one is picked', { timeout: 300000 }, async () => {
-  const app = await startApp({ port: 44111, env: { RULEBOOK_PATH: world('linden-family.town.json') } });
+  const app = await startApp({ port: 44111, env: { RULEBOOK_PATH: world('linden-family.world.json') } });
   const page = await openPage('http://127.0.0.1:44111/v2/family-tree/');
   try {
     await page.until('window.familyTree?.plan() && document.querySelectorAll(".person").length === 9', 'the nine people');
@@ -59,7 +59,7 @@ test('The Linden Family: four generations, couples side by side, each child unde
     assert.ok(Math.abs((await at('Hugo')).x - (await at('Ella')).x) < 130, 'Hugo under his mother');
     await shot(page, 'family-tree.png');
 
-    // Picked, Hugo has no ancestor yet: like every built-in town, this one starts with grandparent and ancestor out of its ontology. The tree offers both,
+    // Picked, Hugo has no ancestor yet: like every built-in the world, this one starts with grandparent and ancestor out of its ontology. The tree offers both,
     // and a press brings each in (the world's own switch): then Hugo lights every ancestor the world has for him: his mother (Subproperty), and above her
     // (Transitive); his grandparents are the chain's.
     await page.run('window.familyTree.pick("Hugo")');
@@ -71,7 +71,7 @@ test('The Linden Family: four generations, couples side by side, each child unde
       await page.click(at[0], at[1]);
       await page.until(`!document.querySelector('#lineage [data-bring-in=${kind}]')`, `${kind} brought in`);
     }
-    assert.equal((await app.api('GET', '/api/town')).properties.find((p) => p.PropertyId === 'isAncestorOf').IsOutOfOntology, false, 'in the world\'s ontology now');
+    assert.equal((await app.api('GET', '/api/world')).properties.find((p) => p.PropertyId === 'isAncestorOf').IsOutOfOntology, false, 'in the world\'s ontology now');
     await page.run('window.scrollTo(0, 0)');
     await page.until('window.familyTree.lit().ancestors.length === 5 && window.familyTree.lit().grandparents.length === 2', 'five ancestors lit');
     assert.deepEqual(await page.run('window.familyTree.lit()'), { ancestors: ['Ada', 'Bruno', 'Carla', 'Desmond', 'Ella'], grandparents: ['Carla', 'Desmond'], descendants: [], lines: await page.run('window.familyTree.lit().lines') });
@@ -89,17 +89,17 @@ test('The Linden Family: four generations, couples side by side, each child unde
     await shot(page, 'family-tree-hugo.png');
 
     // Transitive off: only Hugo's mother is still his ancestor (a parent is one by the Subproperty rule); the gold goes from everybody above her.
-    await app.api('POST', '/api/town/edit', { ops: [{ op: 'rule', rule: 'transitive', on: false }] });
+    await app.api('POST', '/api/world/edit', { ops: [{ op: 'rule', rule: 'transitive', on: false }] });
     await page.until('JSON.stringify(window.familyTree.lit().ancestors) === JSON.stringify(["Ella"])', 'only Ella lit');
     assert.deepEqual((await page.run('window.familyTree.lit()')).grandparents, ['Carla', 'Desmond'], 'the grandparents are still the chain\'s');
     await new Promise((r) => setTimeout(r, 600));
     await shot(page, 'family-tree-no-transitive.png');
-    await app.api('POST', '/api/town/edit', { ops: [{ op: 'rule', rule: 'transitive', on: true }] });
+    await app.api('POST', '/api/world/edit', { ops: [{ op: 'rule', rule: 'transitive', on: true }] });
     await page.until('window.familyTree.lit().ancestors.length === 5', 'the five again');
     await page.run('window.familyTree.unpick()');
 
     // Inverse off: Bruno is no parent of Carla and Desmond none of Finn (both were stated from the child's end); Finn hangs from his mother alone.
-    await app.api('POST', '/api/town/edit', { ops: [{ op: 'rule', rule: 'inverse', on: false }] });
+    await app.api('POST', '/api/world/edit', { ops: [{ op: 'rule', rule: 'inverse', on: false }] });
     await page.until('window.familyTree.plan().families.find((f) => f.children.includes("Finn")).parents.join() === "Carla"', 'Finn under Carla alone');
     assert.deepEqual((await familyOf(page, 'Carla')).parents, ['Ada']);
     assert.deepEqual((await familyOf(page, 'Ella')).parents, ['Carla', 'Desmond']);
@@ -107,17 +107,17 @@ test('The Linden Family: four generations, couples side by side, each child unde
     await new Promise((r) => setTimeout(r, 1500));
     await shot(page, 'family-tree-no-inverse.png');
     // Symmetric off: Iris and Gus are said to be somebody's spouse and sibling only from the other end: nothing places them, nothing says they are people.
-    await app.api('POST', '/api/town/edit', { ops: [{ op: 'rule', rule: 'inverse', on: true }, { op: 'rule', rule: 'symmetric', on: false }] });
+    await app.api('POST', '/api/world/edit', { ops: [{ op: 'rule', rule: 'inverse', on: true }, { op: 'rule', rule: 'symmetric', on: false }] });
     await page.until('window.familyTree.plan().carried.map((c) => c.id).sort().join() === "Flat4B,Flat7A,Gus,HollyFarm,Iris,MapleCourt,Pip"', 'Iris and Gus carried');
     assert.deepEqual((await plan(page)).couples.map((c) => [c.a, c.b, c.ab, c.ba]), [['Ada', 'Bruno', 'stated', null], ['Carla', 'Desmond', 'stated', null]], 'each marriage one way only');
     assert.equal(await page.run('document.querySelectorAll(".bond.one-way").length'), 2, 'drawn as one way, with an arrow');
     await new Promise((r) => setTimeout(r, 1500));
     await shot(page, 'family-tree-no-symmetric.png');
-    await app.api('POST', '/api/town/edit', { ops: [{ op: 'rule', rule: 'symmetric', on: true }] });
+    await app.api('POST', '/api/world/edit', { ops: [{ op: 'rule', rule: 'symmetric', on: true }] });
     await page.until('window.familyTree.plan().people.length === 9', 'the nine again');
 
     // A fact changed elsewhere is drawn again within seconds: Iris is Hugo's parent too, so he hangs from both of them.
-    await app.api('POST', '/api/town/edit', { ops: [{ op: 'state', subject: 'Iris', property: 'isParentOf', object: 'Hugo' }] });
+    await app.api('POST', '/api/world/edit', { ops: [{ op: 'state', subject: 'Iris', property: 'isParentOf', object: 'Hugo' }] });
     await page.until('window.familyTree.plan().families.find((f) => f.children.includes("Hugo")).parents.join() === "Ella,Iris"', 'Hugo under Ella and Iris');
 
     // Dragged with the mouse onto Desmond, Gus is said to be Desmond's child: stated, and he hangs from Desmond.
@@ -129,8 +129,8 @@ test('The Linden Family: four generations, couples side by side, each child unde
     assert.match(await page.run('document.getElementById("link-menu").textContent'), /Gus is a child of Desmond/);
     await page.run('document.querySelector("#link-menu [data-choice=child]").click()');
     await page.until('window.familyTree.plan().lineage.Gus.parents.join() === "Desmond"', 'Gus under Desmond');
-    const town = await app.api('GET', '/api/town');
-    assert.ok(town.links.some((l) => l.subject === 'Desmond' && l.property === 'isParentOf' && l.object === 'Gus' && l.stated), 'stated in the town');
+    const world = await app.api('GET', '/api/world');
+    assert.ok(world.links.some((l) => l.subject === 'Desmond' && l.property === 'isParentOf' && l.object === 'Gus' && l.stated), 'stated in the world');
     assert.equal((await plan(page)).people.find((x) => x.id === 'Gus').placedBy, 'parents');
     await new Promise((r) => setTimeout(r, 1800));
     await shot(page, 'family-tree-after.png');
@@ -138,7 +138,7 @@ test('The Linden Family: four generations, couples side by side, each child unde
   } finally { await page.close(); app.stop(); }
 });
 
-test('the tests\' town (the default town\'s people): Otto above Martin above Donny, Clara beside Martin, whoever has no family on the bench', { timeout: 180000 }, async () => {
+test('the tests\' world (the default world\'s people): Otto above Martin above Donny, Clara beside Martin, whoever has no family on the bench', { timeout: 180000 }, async () => {
   const app = await startApp({ port: 44112 });
   const page = await openPage('http://127.0.0.1:44112/v2/family-tree/');
   try {
@@ -147,7 +147,7 @@ test('the tests\' town (the default town\'s people): Otto above Martin above Don
     assert.ok(g.Otto < g.Martin && g.Martin < g.Donny, 'three generations');
     assert.equal(g.Clara, g.Martin, 'Clara in Martin\'s row');
     assert.ok((await plan(page)).couples.some((c) => [c.a, c.b].sort().join() === 'Clara,Martin'));
-    assert.ok(await page.run('document.getElementById("note").hidden'), 'a town with families says nothing of having none');
+    assert.ok(await page.run('document.getElementById("note").hidden'), 'a world with families says nothing of having none');
     await new Promise((r) => setTimeout(r, 1500));
     await shot(page, 'family-tree-default.png');
     assert.deepEqual(await page.errors(), []);
@@ -155,7 +155,7 @@ test('the tests\' town (the default town\'s people): Otto above Martin above Don
 });
 
 test('Transitive Town: five generations from parent links alone, every ancestor of the youngest lit', { timeout: 180000 }, async () => {
-  const app = await startApp({ port: 44113, env: { RULEBOOK_PATH: world('transitive-town.town.json') } });
+  const app = await startApp({ port: 44113, env: { RULEBOOK_PATH: world('transitive-town.world.json') } });
   const page = await openPage('http://127.0.0.1:44113/v2/family-tree/');
   try {
     await page.until('window.familyTree?.plan()?.people.length === 6', 'the six people');
@@ -170,14 +170,14 @@ test('Transitive Town: five generations from parent links alone, every ancestor 
 });
 
 test('a world with no family opens, says so in words, and lists everything it carries', { timeout: 180000 }, async () => {
-  const app = await startApp({ port: 44114, env: { RULEBOOK_PATH: world('brake-job.town.json') } });
+  const app = await startApp({ port: 44114, env: { RULEBOOK_PATH: world('brake-job.world.json') } });
   const page = await openPage('http://127.0.0.1:44114/v2/family-tree/');
   try {
-    const town = await app.api('GET', '/api/town');
+    const world = await app.api('GET', '/api/world');
     await page.until('window.familyTree?.plan() && !document.getElementById("note").hidden', 'the note');
-    assert.match(await page.run('document.getElementById("note").textContent'), new RegExp(`^${town.world.Label} has no family`));
+    assert.match(await page.run('document.getElementById("note").textContent'), new RegExp(`^${world.world.Label} has no family`));
     assert.equal(await page.run('document.querySelectorAll(".person").length'), 0, 'nothing drawn as what it is not');
-    assert.equal(await page.run('document.querySelectorAll("#carried-things [data-unknown]").length'), town.individuals.length, 'every individual is listed as carried');
+    assert.equal(await page.run('document.querySelectorAll("#carried-things [data-unknown]").length'), world.individuals.length, 'every individual is listed as carried');
     await shot(page, 'family-tree-none.png');
     assert.deepEqual(await page.errors(), []);
   } finally { await page.close(); app.stop(); }
@@ -185,9 +185,9 @@ test('a world with no family opens, says so in words, and lists everything it ca
 
 test('the Family Tree is one + away on every world of type Town, and a view once installed', { timeout: 120000 }, async () => {
   const app = await startApp({ port: 44115 });
-  // (the tests' town names no views, and its type suggests the Street and the forms: the FamilyTree is one + away, and installed here; owner, 2026-12-20)
+  // (the tests' world names no views, and its type suggests the Street and the forms: the FamilyTree is one + away, and installed here; owner, 2026-12-20)
   assert.ok((await app.api('GET', '/api/views')).available.some((v) => v.id === 'FamilyTree'), 'the + offers the FamilyTree');
-  await app.api('POST', '/api/town/edit', { ops: [{ op: 'view', id: 'FamilyTree', on: true, at: 1 }] });
+  await app.api('POST', '/api/world/edit', { ops: [{ op: 'view', id: 'FamilyTree', on: true, at: 1 }] });
   const page = await openPage('http://127.0.0.1:44115/v2/?stop=street&visualizer=FamilyTree');
   try {
     const { type, visualizers } = await app.api('GET', '/api/visualizers');

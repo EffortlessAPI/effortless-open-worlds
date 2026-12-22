@@ -1,4 +1,4 @@
-// The town's graph beside a stop (owner, 2026-12-13: "organize the graph at (or near) the top of the page ... we can expand the graph down ... multi-select
+// The world's graph beside a stop (owner, 2026-12-13: "organize the graph at (or near) the top of the page ... we can expand the graph down ... multi-select
 // items and drag them around as a group ... a lot of wasted space"): the picture is at the top of its room and as tall as it is, the rules come up under
 // it, it grows down when somebody is dragged below it, and a group (Shift or Ctrl-click, or a box drawn on the canvas) is dragged together.
 //

@@ -1,13 +1,13 @@
 // The left side of the stop OWL and SHACL (stop-owl.html). The Turtle is the server's (GET /api/owl/ontology.ttl:
 // the live rows through the platform's one writer); Apply the text hands it back the way an uploaded file is
 // handed back (POST /api/owl/import: the platform's one reader), so nothing about OWL is decided here. The SHACL
-// is what the platform writes from the town's tables as they are now (GET /api/tables/shapes.ttl) and is only read.
+// is what the platform writes from the world's tables as they are now (GET /api/tables/shapes.ttl) and is only read.
 (function () {
   const $ = (id) => document.getElementById(id);
   let fromServer = '';                 // the Turtle as last read
   let tab = 'owl';
   const owl = window.CodeView.edit($('owl-text'), 'turtle'), shacl = window.CodeView.read($('shacl-text'), 'turtle');
-  // Whoever the town's graph picked: the line of the text that is about them.
+  // Whoever the world's graph picked: the line of the text that is about them.
   window.erbReveal = ({ id, label }) => (tab === 'owl' ? owl : shacl).reveal(id ? [id, label] : null);
   const edited = () => $('owl-text').value !== fromServer;
   const H = window.RulebookAdmin.header({

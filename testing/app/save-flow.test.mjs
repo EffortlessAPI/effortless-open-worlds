@@ -8,14 +8,14 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { startApp, tempDir, townHub } from '../her-app/lib.mjs';
+import { startApp, tempDir, worldHub } from '../her-app/lib.mjs';
 import { openPage } from './browser.mjs';
 
 const PORT = 43252;
 const BASE = `http://127.0.0.1:${PORT}`;
 const env = () => {
-  const dir = tempDir('towns-save-flow-'), file = path.join(dir, path.basename(townHub()));
-  fs.copyFileSync(townHub(), file);
+  const dir = tempDir('worlds-save-flow-'), file = path.join(dir, path.basename(worldHub()));
+  fs.copyFileSync(worldHub(), file);
   return { RULEBOOK_PATH: file };
 };
 const key = (page, k, mods = {}) => page.run(`document.dispatchEvent(new KeyboardEvent('keydown', { key: ${JSON.stringify(k)}, bubbles: true, cancelable: true, ${Object.entries(mods).map(([m, v]) => `${m}: ${v}`).join(', ')} })) || true`);
@@ -61,11 +61,11 @@ test('Save: the pill says which version it makes; its arrow carries the count an
     await page.until(`document.getElementById('save').disabled && document.getElementById('save-pop').hidden`, 'discarded');
     // More than ten changes are a "10+" badge.
     for (const who of ['Donny', 'Tessa', 'Liam']) for (const other of ['Dax']) await app.api('POST', '/api/facts', { subject: who, property: 'isFriendOf', object: other }).catch(() => {});
-    const n = (await app.api('GET', '/api/town-admin/changes')).unsavedTotal;
+    const n = (await app.api('GET', '/api/world-admin/changes')).unsavedTotal;
     assert.ok(n > 10, `${n} changes made`);
     await page.until(`!document.getElementById('save-badge').hidden && document.getElementById('save-badge').textContent === '10+'`, 'the badge says 10+');
     assert.equal(await page.run(`document.getElementById('save-badge').textContent`), n > 10 ? '10+' : String(n));
-    await app.api('POST', '/api/town-admin/discard', {}).catch(() => {});
+    await app.api('POST', '/api/world-admin/discard', {}).catch(() => {});
     // The next change is v3; opened from the header's version (nothing unsaved) there is no row to name.
     await app.api('POST', '/api/facts', { subject: 'Dax', property: 'isFriendOf', object: 'Donny' });
     await page.until(`!document.getElementById('save').disabled`, 'a change');
@@ -80,7 +80,7 @@ test('Save: the pill says which version it makes; its arrow carries the count an
     assert.ok(await page.run(`!document.getElementById('reset').disabled && document.getElementById('locked').hidden`), 'and the page works again');
     // Saved from the server with no name: refused, in words.
     await app.api('POST', '/api/facts', { subject: 'Dax', property: 'isFriendOf', object: 'Donny' });
-    await assert.rejects(app.api('POST', '/api/town-admin/save', {}), /needs a name/);
+    await assert.rejects(app.api('POST', '/api/world-admin/save', {}), /needs a name/);
   } finally { await page.close(); app.stop(); }
 });
 
@@ -121,13 +121,13 @@ test('Undo and Redo: the two buttons and Ctrl or Command Z take the last change 
     await page.run(`document.getElementById('undo').click()`);
     await page.until(`document.getElementById('undo').disabled && !document.getElementById('redo').disabled && document.getElementById('save').disabled`, 'taken back: nothing to save, and it can be done again');
     assert.match(await page.run(`document.getElementById('redo').title`), /^Redo: changed IsListed, IsStated, ActivationSeq, SortOrder of Dax\|isFriendOf\|Tessa/);
-    assert.equal(await app.api('GET', '/api/town-admin/changes').then((s) => s.unsavedTotal), 0);
-    // The key does the same, and the town's graph beside the stop follows.
+    assert.equal(await app.api('GET', '/api/world-admin/changes').then((s) => s.unsavedTotal), 0);
+    // The key does the same, and the world's graph beside the stop follows.
     await key(page, 'z', { metaKey: true, shiftKey: true });
     await page.until(`!document.getElementById('save').disabled`, 'Command Shift Z: done again');
-    await page.until(inFrame('stop-town', `!!d.querySelector('#graph .edge[data-edge="Dax|isFriendOf|Tessa"]')`), 'and in the graph');
+    await page.until(inFrame('stop-world', `!!d.querySelector('#graph .edge[data-edge="Dax|isFriendOf|Tessa"]')`), 'and in the graph');
     await key(page, 'z', { ctrlKey: true });
     await page.until(`document.getElementById('save').disabled`, 'Control Z: taken back');
-    await page.until(inFrame('stop-town', `!d.querySelector('#graph .edge[data-edge="Dax|isFriendOf|Tessa"]')`), 'and gone from the graph');
+    await page.until(inFrame('stop-world', `!d.querySelector('#graph .edge[data-edge="Dax|isFriendOf|Tessa"]')`), 'and gone from the graph');
   } finally { await page.close(); app.stop(); }
 });

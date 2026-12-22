@@ -34,7 +34,7 @@ test('nothing of the previous app is in the source', () => {
   assert.ok(!/LEGACY_STOP|['"`]\/v1\b/.test(server), 'the server has no /v1 alias and no redirects from the old tabs');
   for (const word of ['V1', 'TABS', 'peekOpen', 'to-v2', 'data-app', 'withFrom']) assert.ok(!new RegExp(`\\b${word}\\b`).test(header), `the header says nothing of ${word}`);
   assert.ok(!/data-app|peek|\.to-v2|\.flip\b|\.coin\b/.test(looks), 'and its styles nothing of the tabs, the second colour or the peek panel');
-  const catalog = read('towns/administration.town.json');
+  const catalog = read('worlds/administration.world.json');
   assert.ok(!catalog.includes('/v1/'), 'the catalog names no page under /v1/');
 });
 
@@ -68,9 +68,9 @@ test('a catalog saved before is read in today\'s words: its pages lose /v1/, and
   try {
     const admin = await signIn(PORT + 1);
     const { slug, number } = await admin.ok('POST', '/api/administration');
-    await admin.ok('POST', '/api/houses/open', { at: { town: slug, number } });
-    await admin.ok('POST', '/api/town/edit', { ops: [{ op: 'state', subject: 'HostedApp', property: 'hasPage', value: 'https://a.example.org/world/' }] });
-    await admin.ok('POST', '/api/town-admin/save', { name: 'a catalog an administrator saved' });
+    await admin.ok('POST', '/api/houses/open', { at: { world: slug, number } });
+    await admin.ok('POST', '/api/world/edit', { ops: [{ op: 'state', subject: 'HostedApp', property: 'hasPage', value: 'https://a.example.org/world/' }] });
+    await admin.ok('POST', '/api/world-admin/save', { name: 'a catalog an administrator saved' });
     await admin.ok('POST', '/api/copies/site/pull');
   } finally { first.stop(); }
   const changed = execFileSync('psql', ['-d', first.databaseUrl, '-v', 'ON_ERROR_STOP=1', '-qAtc',

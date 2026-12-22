@@ -11,8 +11,8 @@ database, load it with its generated reset script, `./start.sh`.
 - **`unset DATABASE_URL` before loading a database.** The generated `reset-rulebook-db.sh` takes the address in
   `DATABASE_URL` in place of the one it is given as an argument. With that variable set in your shell, the script
   loads that database and not the one you named.
-- **The database is named for the folder**, `erb_<folder>` with hyphens as underscores. The town's tables are in a
-  schema of it, `town_tables`, which the app makes the first time they are asked of Postgres.
+- **The database is named for the folder**, `erb_<folder>` with hyphens as underscores. The world's tables are in a
+  schema of it, `world_tables`, which the app makes the first time they are asked of Postgres.
 - **`./start.sh` takes port 43210** and stops whatever was listening there.
 
 ## Building
@@ -31,9 +31,9 @@ to use, with no account and no licence. The other four are this repository's own
 
 - `/ontology`: [`tools/ontology-to-owl.py`](../tools/ontology-to-owl.py) writes the ontology as OWL;
 - `/concept-rulebook`: [`tools/extract-concept-rulebook.py`](../tools/extract-concept-rulebook.py) writes the concept form;
-- `/town-tables/effortless-typescript`: [`tools/compile-tables-engine.mjs`](../tools/compile-tables-engine.mjs) compiles the tables' engine;
+- `/world-tables/effortless-typescript`: [`tools/compile-tables-engine.mjs`](../tools/compile-tables-engine.mjs) compiles the tables' engine;
 - `/postgres-bootstrap`, last: [`tools/reset-db.py`](../tools/reset-db.py) drops `erb_<folder>`, makes it again and loads
-  it. The tables `effortless.json` names under `keepAcrossDatabaseReset` (the people who joined, their towns, every
+  it. The tables `effortless.json` names under `keepAcrossDatabaseReset` (the people who joined, their worlds, every
   saved version, the sign-in's key) are copied out right before the drop and put back right after. With
   `DATABASE_URL` set, that database is loaded in place and never dropped.
 

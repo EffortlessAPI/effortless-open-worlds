@@ -39,7 +39,7 @@ function draw() {
     { const g = playground(layers.places, L.park.x0, L.park.k); g.classList.add('park'); g.querySelector('title').remove();          // (no tooltip: the park says who plays here in a popup of its own)
       // Who plays here and why (hover the park): the friends, each with whose friend they are; a juggler is beside it instead.
       const name = (id) => plan.people.find((q) => q.id === id)?.label ?? id, pals = plan.people.filter((q) => (plan.friends[q.id] || []).length);
-      why(g, 'The park', pals.length ? 'Friends go to the park every afternoon and play there until it is time to go home.' : 'Nobody in town is a friend of anybody yet. Friends go to the park every afternoon and play there.',
+      why(g, 'The park', pals.length ? 'Friends go to the park every afternoon and play there until it is time to go home.' : 'Nobody in the world is a friend of anybody yet. Friends go to the park every afternoon and play there.',
         { facts: ['is friend of', 'every afternoon'], rows: pals.map((q) => ({ id: q.id, chips: [`friend of ${plan.friends[q.id].map(name).join(' and ')}`, ...(q.juggler ? ['juggles beside it instead'] : [])] })) }); }
     { const sign = mk('text', { class: 'sign park-name', x: L.park.x0 + L.park.w / 2, y: 252 - 66 }, layers.places); sign.textContent = 'Park'; }
 }

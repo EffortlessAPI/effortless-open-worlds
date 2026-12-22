@@ -8,16 +8,16 @@ import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
 import { PROJECT, startApp, committedHub, tempDir } from '../her-app/lib.mjs';
-import { townRows } from '../../app/lib/townfile.mjs';
-import { layTown } from '../../app/lib/laytown.mjs';
+import { worldRows } from '../../app/lib/worldfile.mjs';
+import { layWorld } from '../../app/lib/layworld.mjs';
 import { openPage } from './browser.mjs';
 
 const SHOTS = tempDir('tree-pet-shots-');
 test('Pip at Hugo\'s feet overlaps nobody', { timeout: 300000 }, async () => {
   const hubPath = path.join(tempDir('tree-pet-'), 'effortless-rulebook.json');
   fs.copyFileSync(committedHub(), hubPath);
-  const rows = townRows(fs.readFileSync(path.join(PROJECT, 'towns/linden-family.town.json'), 'utf8'), hubPath);
-  layTown({ hubPath, town: Object.fromEntries(Object.entries(rows).map(([name, data]) => [name, { data }])) });
+  const rows = worldRows(fs.readFileSync(path.join(PROJECT, 'worlds/linden-family.world.json'), 'utf8'), hubPath);
+  layWorld({ hubPath, world: Object.fromEntries(Object.entries(rows).map(([name, data]) => [name, { data }])) });
   const app = await startApp({ port: 43457, env: { RULEBOOK_PATH: hubPath } });
   const proxy = http.createServer((req, res) => {
     const up = http.request({ host: '127.0.0.1', port: 43457, path: req.url, method: req.method, headers: req.headers }, (r) => {

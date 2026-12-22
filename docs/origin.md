@@ -3,7 +3,7 @@
 [Back to the front page](../README.md)
 
 Jessica Talisman's article [What is an Ontology?](https://jessicatalisman.substack.com/p/what-is-an-ontology)
-explains ontologies through the people of a small town, and an interactive explainer goes with it: switch facts
+explains ontologies through the people of a small world, and an interactive explainer goes with it: switch facts
 and rules on and watch conclusions appear. This project began in November 2026 as that explainer rebuilt on one
 rulebook, to see whether a rulebook's formulas could reach the conclusions her reasoner reaches.
 
@@ -12,15 +12,15 @@ properties, the layout and wording of the Graph stop's cards. Her article and he
 illustrations are hers and are not copied here. The Graph stop says it is a rebuild of her explainer and links to
 her article.
 
-**What was added:** the links to outside vocabularies, the three engines, the other nine stops, versions, town files
+**What was added:** the links to outside vocabularies, the three engines, the other nine stops, versions, world files
 and sign-in. Three rules this rebuild added (Subproperty, Transitive, Subclass) are listed under her five at the
 Graph stop, marked as ours. [For ontologists](ontologists.md#what-this-rebuild-added-to-her-ontology) lists
 the additions to the ontology itself.
 
-**The town is this project's own.** Her article tells its story with the cast of a television show. Nothing in
-this repository names or shows that cast: the built-in towns were made here
-([Towns and versions](towns-and-versions.md)), the portraits are drawn by the app from each town's description of
-a face, and a town of somebody else's is a file a person brings and keeps on their own machine.
+**The world is this project's own.** Her article tells its story with the cast of a television show. Nothing in
+this repository names or shows that cast: the built-in worlds were made here
+([Worlds and versions](worlds-and-versions.md)), the portraits are drawn by the app from each world's description of
+a face, and a world of somebody else's is a file a person brings and keeps on their own machine.
 
 ## What differs from her explainer
 
@@ -30,8 +30,8 @@ The Graph stop is her page's layout, cards and wording on this project's rows. W
   and Student illustrations are hers and are not copied. Those three nodes use simple icons, and the page links to
   her article instead.
 - **Attribution.** The page says it is a rebuild of her explainer.
-- **Towns of one's own.** Her page keeps its state in the visitor's browser. Here a town is rows on a server: each
-  person who signs in has their own towns ([Towns and versions](towns-and-versions.md)).
+- **Worlds of one's own.** Her page keeps its state in the visitor's browser. Here a world is rows on a server: each
+  person who signs in has their own worlds ([Worlds and versions](worlds-and-versions.md)).
 - **A link to a class.** Her page lets a class name (Person) be typed as an ordinary name. Here that fact is stored
   and shown (and written to the OWL file, where a class used as an individual is a pun), but no rule concludes
   anything from it; her page and HermiT do.
@@ -42,15 +42,15 @@ The Graph stop is her page's layout, cards and wording on this project's rows. W
 - **Every term is in this project's own namespace.** Her page offers a small Turtle model of its own; none of its
   addresses is used here. A term is linked to schema.org, FOAF or RELATIONSHIP where one fits.
 - **No comparison with her live page any more.** Until 2026-12-17 the tests downloaded her page, ran her own
-  script beside this app and gave both the same clicks. Her script names her town's people, so those tests went
-  when the town became this project's own. What holds the rules now is in [Checks](checks.md): three engines on the
+  script beside this app and gave both the same clicks. Her script names her world's people, so those tests went
+  when the world became this project's own. What holds the rules now is in [Checks](checks.md): three engines on the
   same rows, and HermiT as an outside answer key.
 
 ## The session this started from
 
 This project began in a chat session that tested whether a rulebook can answer what an
 ontology stack answers: open-world conclusions, schema-level reasoning against HermiT with
-no data, the Pizza tutorial ontology, and then a first rulebook of a town.
+no data, the Pizza tutorial ontology, and then a first rulebook of a world.
 [`FINDINGS.md`](../FINDINGS.md) is the digest: each claim, its test, the result, the limits
 recorded with it, and which results can be checked from this repo. The transcript itself is
 not in the repository.

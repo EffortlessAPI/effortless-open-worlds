@@ -1,6 +1,6 @@
-// The Town Hall's plan: what of a world it draws, and where each thing stands. Pure: the world's own answer (GET /api/town) and the catalog's bindings of
+// The Town Hall's plan: what of a world it draws, and where each thing stands. Pure: the world's own answer (GET /api/world) and the catalog's bindings of
 // the Town Hall's widgets (GET /api/visualizers/TownHall: widgets) in, the plan out. It names no class and no property: every term it reads is a role of one
-// of its widgets, as the catalog binds it (towns/administration.town.json: `Ballot binds votedBy=isVotedForBy`, ...). It concludes nothing either: who is
+// of its widgets, as the catalog binds it (worlds/administration.world.json: `Ballot binds votedBy=isVotedForBy`, ...). It concludes nothing either: who is
 // of which class, which links hold and every value worked out by a formula (a candidate's count, whether a regulation is in force) are the world's answer
 // (stated, or concluded by a rule that is on), read as they are. In particular it never counts votes: the count on the board is the world's own value.
 //
@@ -12,7 +12,7 @@
 //                 candidate is voted for by (votedBy), who has the most votes so far (leading), who shares the most votes with another (tied) and who is
 //                 elected (elected: the most votes once the polls have closed). How many votes it takes to win is nowhere: it is not known until the polls close.
 //   Constituency  a resident (resident) on the square, in the ward they live in (livesIn), with whom the world says represents them (representedBy)
-//   Ordinance     a regulation (regulation) on the town's notice board, what it says (says), when it takes effect (effective), whether it is in force
+//   Ordinance     a regulation (regulation) on the world's notice board, what it says (says), when it takes effect (effective), whether it is in force
 //                 (inForce) and where it applies (appliesIn); a business (business) on the square, in its ward (inWard), with each regulation it is subject to
 //                 (subjectTo) posted in its window; whether it has passed (passed: its champion, championedBy, is elected)
 //

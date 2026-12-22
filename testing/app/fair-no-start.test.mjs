@@ -2,9 +2,9 @@
 // for some riders now. The ride should refuse entry if they don't have a start riding time unless the ride has no duration"). The file's own riders were
 // stated riding with no start: they sat in the ride with no countdown, and a busy ride did not count them.
 //
-// "No start time" is a class the Family Fair defines (towns/family-fair.town.json): riding a ride that has a length (the derived value onATimedRide,
+// "No start time" is a class the Family Fair defines (worlds/family-fair.world.json): riding a ride that has a length (the derived value onATimedRide,
 // MAX of the rides' seconds > 0, read by the class On a timed ride) with no start time said (OnProperty startedRidingAt, MaxCount 0, IsClosedWorld: a
-// count over the facts in hand, which rulebook-to-ontology writes as formulas of the town's tables and never as OWL). The Fair turns such a rider away
+// count over the facts in hand, which rulebook-to-ontology writes as formulas of the world's tables and never as OWL). The Fair turns such a rider away
 // beside the ride under a sign, as it does one too short or too tall, and a drag onto the ride says the start and lets them on.
 // Run: node --test testing/app/fair-no-start.test.mjs        (ports 44096-44097)
 import test from 'node:test';
@@ -12,8 +12,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { PROJECT, startApp, committedHub, tempDir } from '../her-app/lib.mjs';
-import { townRows } from '../../app/lib/townfile.mjs';
-import { layTown } from '../../app/lib/laytown.mjs';
+import { worldRows } from '../../app/lib/worldfile.mjs';
+import { layWorld } from '../../app/lib/layworld.mjs';
 import { openPage } from './browser.mjs';
 
 const ENGINES = ['typescript', 'postgres', 'owl'];
@@ -21,8 +21,8 @@ const ENGINES = ['typescript', 'postgres', 'owl'];
 function familyFair() {
   const hubPath = path.join(tempDir('fair-no-start-'), 'effortless-rulebook.json');
   fs.copyFileSync(committedHub(), hubPath);
-  const rows = townRows(fs.readFileSync(path.join(PROJECT, 'towns', 'family-fair.town.json'), 'utf8'), hubPath);
-  layTown({ hubPath, town: Object.fromEntries(Object.entries(rows).map(([name, data]) => [name, { data }])) });
+  const rows = worldRows(fs.readFileSync(path.join(PROJECT, 'worlds', 'family-fair.world.json'), 'utf8'), hubPath);
+  layWorld({ hubPath, world: Object.fromEntries(Object.entries(rows).map(([name, data]) => [name, { data }])) });
   return hubPath;
 }
 const ask = async (port, engine, method, url, body) => {
@@ -31,19 +31,19 @@ const ask = async (port, engine, method, url, body) => {
   if (!r.ok) throw new Error(`${method} ${url} on ${engine || 'the running engine'}: ${j.error}`);
   return j;
 };
-const membersOf = (town, c) => town.isA.filter((m) => m.class === c).map((m) => m.individual).sort();
+const membersOf = (world, c) => world.isA.filter((m) => m.class === c).map((m) => m.individual).sort();
 
 test('who rides a ride that has a length with no start said is the world\'s conclusion on every engine; a start, or a ride with no length, ends it', { timeout: 20 * 60 * 1000 }, async () => {
   const port = 44096, app = await startApp({ port, env: { RULEBOOK_PATH: familyFair() } });
   try {
     // The file's riders: Leo, Ivy and Max on the Comet (30 s), Theo on the merry-go-round (20 s); nobody said when they started.
-    for (const engine of ENGINES) assert.deepEqual(membersOf(await ask(port, engine, 'GET', '/api/town'), 'NoStartTime'), ['Ivy', 'Leo', 'Max', 'Theo'], `${engine}: the file's riders`);
+    for (const engine of ENGINES) assert.deepEqual(membersOf(await ask(port, engine, 'GET', '/api/world'), 'NoStartTime'), ['Ivy', 'Leo', 'Max', 'Theo'], `${engine}: the file's riders`);
     // Ivy's start is said: she is on. The Comet loses its length: nobody on it needs a start, and Theo on the merry-go-round still does.
-    const now = (await ask(port, 'typescript', 'GET', '/api/town')).clock.now;
-    await ask(port, 'typescript', 'POST', '/api/town/edit', { ops: [{ op: 'state', subject: 'Ivy', property: 'startedRidingAt', value: now }] });
-    for (const engine of ENGINES) assert.deepEqual(membersOf(await ask(port, engine, 'GET', '/api/town'), 'NoStartTime'), ['Leo', 'Max', 'Theo'], `${engine}: Ivy has a start`);
-    await ask(port, 'typescript', 'POST', '/api/town/edit', { ops: [{ op: 'unstate', subject: 'Comet', property: 'rideSeconds', value: 30 }] });
-    for (const engine of ENGINES) assert.deepEqual(membersOf(await ask(port, engine, 'GET', '/api/town'), 'NoStartTime'), ['Theo'], `${engine}: a ride with no length needs no start`);
+    const now = (await ask(port, 'typescript', 'GET', '/api/world')).clock.now;
+    await ask(port, 'typescript', 'POST', '/api/world/edit', { ops: [{ op: 'state', subject: 'Ivy', property: 'startedRidingAt', value: now }] });
+    for (const engine of ENGINES) assert.deepEqual(membersOf(await ask(port, engine, 'GET', '/api/world'), 'NoStartTime'), ['Leo', 'Max', 'Theo'], `${engine}: Ivy has a start`);
+    await ask(port, 'typescript', 'POST', '/api/world/edit', { ops: [{ op: 'unstate', subject: 'Comet', property: 'rideSeconds', value: 30 }] });
+    for (const engine of ENGINES) assert.deepEqual(membersOf(await ask(port, engine, 'GET', '/api/world'), 'NoStartTime'), ['Theo'], `${engine}: a ride with no length needs no start`);
     // A closed-world count is never OWL.
     const turtle = await (await fetch(`http://127.0.0.1:${port}/api/owl/ontology.ttl`, { headers: { 'X-ERB-Backend': 'typescript' } })).text();
     assert.ok(!/NoStartTime/.test(turtle), 'no start time said is a count over the facts in hand, which OWL never concludes');

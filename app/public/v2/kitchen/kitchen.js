@@ -1,9 +1,9 @@
-// The Kitchen (see index.html): a restaurant kitchen seen from the pass, drawn from the world's own answer (GET /api/town). What it draws is plan.js's, from
+// The Kitchen (see index.html): a restaurant kitchen seen from the pass, drawn from the world's own answer (GET /api/world). What it draws is plan.js's, from
 // the terms the catalog binds to its widgets (GET /api/visualizers/Kitchen); this file draws the plan and keeps it moving: the pots steam, the cooks stir,
 // the heat lamps glow, the vans idle at the delivery door, and a dish that is somebody else's now slides along the pass to their stove. Nothing is stored here
 // and nothing about the facts is decided here. A change to the world (any page, the graph beside a stop) is picked up within a couple of seconds.
 //
-// What it writes, each through POST /api/town/edit, the pages' own way: an ingredient dragged off a dish's ticket is no longer needed by it; one dragged from
+// What it writes, each through POST /api/world/edit, the pages' own way: an ingredient dragged off a dish's ticket is no longer needed by it; one dragged from
 // the pantry (or another ticket) onto a dish is; a dish (or its ticket) dragged onto a cook is handed to them: they cook it, and nobody else does. A van wears the time it is due and how late the
 // world says it is (the world works that out on its own clock: a supplier past its due time that has not arrived is late, and the dishes that depend on it are
 // at risk); the button on a late van's banner says it arrived (one fact, "has arrived"). A click on a van only picks it and draws its lines.
@@ -131,7 +131,7 @@ function layout() {
 function drawStatic() {
   for (const n of ['back', 'room', 'stoves', 'pots', 'pass', 'yard', 'front']) clear(layers[n]);
   svg.setAttribute('viewBox', `0 0 ${L.W} ${L.H}`);
-  const B = layers.back, HY = 140;      // (the yard's pavement starts at HY; the town's roofs stand on it behind the vans)
+  const B = layers.back, HY = 140;      // (the yard's pavement starts at HY; the world's roofs stand on it behind the vans)
   // The yard first (it shows through the door), then the kitchen's walls over it.
   mk('rect', { x: L.door.x, y: 0, width: L.W - L.door.x, height: L.H, fill: 'url(#sky)' }, B);
   mk('circle', { cx: L.W - 70, cy: 40, r: 22, fill: '#fff1b8', opacity: 0.95 }, B);
@@ -139,7 +139,7 @@ function drawStatic() {
     const c = mk('g', { class: 'cloud', 'data-speed': String(5 + i * 3), 'data-x': String(i * 140), 'data-y': String(30 + i * 22) }, B);
     for (const [dx, dy, r] of [[0, 0, 12], [14, -5, 15], [30, 0, 11], [14, 4, 12]]) mk('circle', { cx: dx, cy: dy, r, fill: '#fff', opacity: 0.9 }, c);
   }
-  // the town behind the yard: a row of little houses with their windows lit for the evening, then the yard's fence
+  // the world behind the yard: a row of little houses with their windows lit for the evening, then the yard's fence
   for (let x = L.yard.x - 10, k = 0; x < L.W + 40; x += 92, k++) {
     const h = 56 + (k % 3) * 16, top = HY - 14 - h, wall = ['#e8c39e', '#d9a98a', '#f0d6b0'][k % 3], roof = ['#9b4a3a', '#7d5a8a', '#4f7a8a'][k % 3];
     mk('rect', { x, y: top, width: 76, height: h + 20, fill: wall, stroke: '#8a6a50', 'stroke-width': 1.2 }, B);
@@ -695,9 +695,9 @@ async function giveDish(cook, dish) {
 }
 async function edit(ops) {
   if (!ops.length) return;
-  const res = await fetch('/api/town/edit', { method: 'POST', headers: { 'content-type': 'application/json', ...headers() }, body: JSON.stringify({ ops }) });
+  const res = await fetch('/api/world/edit', { method: 'POST', headers: { 'content-type': 'application/json', ...headers() }, body: JSON.stringify({ ops }) });
   const body = await res.json();
-  if (!res.ok) throw new Error(body.error || `/api/town/edit answered ${res.status}`);
+  if (!res.ok) throw new Error(body.error || `/api/world/edit answered ${res.status}`);
   await look();
   tellParent();
 }
@@ -742,9 +742,9 @@ function carriedList() {
 
 // ------------------------------------------------------------------------------------------------ the world, looked at every couple of seconds
 async function look() {
-  const res = await fetch('/api/town', { headers: headers() });
+  const res = await fetch('/api/world', { headers: headers() });
   const next = await res.json();
-  if (!res.ok) throw new Error(next.error || `/api/town answered ${res.status}`);
+  if (!res.ok) throw new Error(next.error || `/api/world answered ${res.status}`);
   view = next;
   const p = kitchenPlan(view, BINDINGS);
   clockRead = { clock: view.clock ?? null, at: Date.now() };

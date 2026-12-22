@@ -1,10 +1,10 @@
 // The world's own clock, on the band of every page of the line (beside the chat button): what time it is in the world, and
 // its controls: run or stop it, how fast it runs, wind it back or on, or set it to a time.
 //
-// The clock is the town's (fields of its one world row: ClockInstant, ClockSetAt, ClockIsRunning, ClockSpeed), a setting like
-// any other: an unsaved change, in every saved version, carried by a town's file. Its time now is the tables' WorldNow, computed
-// by the engine like every other value (GET /api/town/clock, the same reading as /api/town's `clock`); between two readings the
-// time shown moves on at the clock's speed, which is drawing only. Every change is POST /api/town/edit { op: 'clock' }, and the
+// The clock is the world's (fields of its one world row: ClockInstant, ClockSetAt, ClockIsRunning, ClockSpeed), a setting like
+// any other: an unsaved change, in every saved version, carried by a world's file. Its time now is the tables' WorldNow, computed
+// by the engine like every other value (GET /api/world/clock, the same reading as /api/world's `clock`); between two readings the
+// time shown moves on at the clock's speed, which is drawing only. Every change is POST /api/world/edit { op: 'clock' }, and the
 // pages beside it are told to look again (erb-changed), so a ride's seconds left follow at once. The words are PageTexts clock-*.
 // The time and whether the clock runs are readable at a glance at every width of the band (owner, 2026-12-20: "the time should start by default, and
 // should maybe be more prominent"): a dot that pulses while it runs, a "stopped" badge while it does not (stops.css).
@@ -64,7 +64,7 @@
     }
     async function read() {
       try {
-        const r = await fetch('/api/town/clock', { cache: 'no-store' });
+        const r = await fetch('/api/world/clock', { cache: 'no-store' });
         const body = await r.json();
         if (!r.ok) throw new Error(body.error || r.statusText);
         clock = body.clock; readAt = Date.now();
@@ -75,7 +75,7 @@
       busy = true; draw();
       const error = wrap.querySelector('.clock-error');
       try {
-        const r = await fetch('/api/town/edit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ops: [{ op: 'clock', ...op }] }) });
+        const r = await fetch('/api/world/edit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ops: [{ op: 'clock', ...op }] }) });
         const body = await r.json();
         if (!r.ok) throw new Error(body.error || r.statusText);
         error.hidden = true;

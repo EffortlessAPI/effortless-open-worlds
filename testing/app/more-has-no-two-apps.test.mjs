@@ -1,6 +1,6 @@
-// More has no "two ways through the same town" (owner, 2026-12-19: "The 'More' Button from like 3 days ago seems to be back. We retired the
+// More has no "two ways through the same world" (owner, 2026-12-19: "The 'More' Button from like 3 days ago seems to be back. We retired the
 // entire legacy talismans 2 sided coin concept last week."). The four-tab app was retired on 2026-12-17 (its pages redirect to the stops), but
-// More still opened on two cards, the line of stops and "One town, four sides", the second a link to /v1/. They are gone; the rest of More stays.
+// More still opened on two cards, the line of stops and "One world, four sides", the second a link to /v1/. They are gone; the rest of More stays.
 //
 // Run: node --test testing/app/more-has-no-two-apps.test.mjs
 import test from 'node:test';
@@ -28,7 +28,7 @@ test('More on a stop and on the versions page offers no second app and no link t
       }; })()`);
       assert.equal(seen.apps, false, `${at}: More holds no cards of the two apps`);
       assert.deepEqual(seen.v1, [], `${at}: More links to nothing under /v1/`);
-      assert.doesNotMatch(seen.words, /Two ways through the same (town|world)|One (town|world), four sides|two sides of one coin/, `${at}: none of the two apps' words`);
+      assert.doesNotMatch(seen.words, /Two ways through the same (world|world)|One (world|world), four sides|two sides of one coin/, `${at}: none of the two apps' words`);
       assert.ok(seen.engine && seen.blank, `${at}: the rest of More is still there (the engine, Start blank)`);
     }
   } finally { await page.close(); app.stop(); }

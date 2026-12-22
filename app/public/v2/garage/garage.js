@@ -1,4 +1,4 @@
-// The Garage (see index.html): a repair shop drawn from the world's own answer (GET /api/town). What it draws is plan.js's, from the terms the catalog binds to
+// The Garage (see index.html): a repair shop drawn from the world's own answer (GET /api/world). What it draws is plan.js's, from the terms the catalog binds to
 // its widgets (GET /api/visualizers/Garage); this file draws the plan and keeps it moving: the mechanics work, a lift rises, the customers drink their coffee,
 // a vehicle that is parked somewhere else drives there, and a job on the world's clock wears a ring that counts down to its promise and then, in red,
 // how late it is. Nothing is stored here and nothing about the facts is decided here. A change to the world (any
@@ -554,9 +554,9 @@ async function park(id, bay) {
   const ops = mine.filter((l) => l.stated && l.object !== bay).map((l) => ({ op: 'unstate', subject: id, property: term, object: l.object }));
   if (bay && !mine.some((l) => l.object === bay)) ops.push({ op: 'state', subject: id, property: term, object: bay });
   if (!ops.length) return;
-  const res = await fetch('/api/town/edit', { method: 'POST', headers: { 'content-type': 'application/json', ...headers() }, body: JSON.stringify({ ops }) });
+  const res = await fetch('/api/world/edit', { method: 'POST', headers: { 'content-type': 'application/json', ...headers() }, body: JSON.stringify({ ops }) });
   const body = await res.json();
-  if (!res.ok) throw new Error(body.error || `/api/town/edit answered ${res.status}`);
+  if (!res.ok) throw new Error(body.error || `/api/world/edit answered ${res.status}`);
   await look();
   tellParent();
 }
@@ -576,9 +576,9 @@ async function putMechanic(id, where) {
     if (where.lot) for (const l of mine(T.worksAt)) ops.push({ op: 'unstate', subject: id, property: T.worksAt, object: l.object });
   }
   if (!ops.length) return;
-  const res = await fetch('/api/town/edit', { method: 'POST', headers: { 'content-type': 'application/json', ...headers() }, body: JSON.stringify({ ops }) });
+  const res = await fetch('/api/world/edit', { method: 'POST', headers: { 'content-type': 'application/json', ...headers() }, body: JSON.stringify({ ops }) });
   const body = await res.json();
-  if (!res.ok) throw new Error(body.error || `/api/town/edit answered ${res.status}`);
+  if (!res.ok) throw new Error(body.error || `/api/world/edit answered ${res.status}`);
   await look();
   tellParent();
 }
@@ -597,9 +597,9 @@ function carriedList() {
 
 // ------------------------------------------------------------------------------------------------ the world, looked at every couple of seconds
 async function look() {
-  const res = await fetch('/api/town', { headers: headers() });
+  const res = await fetch('/api/world', { headers: headers() });
   const next = await res.json();
-  if (!res.ok) throw new Error(next.error || `/api/town answered ${res.status}`);
+  if (!res.ok) throw new Error(next.error || `/api/world answered ${res.status}`);
   view = next; lookedAt = Date.now();
   const p = garagePlan(view, BINDINGS), key = JSON.stringify([p, view.links, view.isA, view.values, view.texts?.['garage-title']]);
   Card.lookAgain();

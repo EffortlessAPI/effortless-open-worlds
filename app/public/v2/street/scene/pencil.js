@@ -1,6 +1,6 @@
-// The edit pencil on a thing a visualizer draws, as on the town's graph and the street: pointed at for a moment, or pressed, it opens that
+// The edit pencil on a thing a visualizer draws, as on the world's graph and the street: pointed at for a moment, or pressed, it opens that
 // individual's card beside it (card.js). Shared by every visualizer that draws one, never copied (owner, 2026-12-19, of the Fair: "it should have
-// an edit pencil just like the main town graph").
+// an edit pencil just like the main world graph").
 //   pencil(parent, { x, y, label, open, title })   draws it at (x, y) inside `parent`; open(itsElement) opens the card; title, if given, is what its
 //   hover says (a page's own words), else "Edit <label>". Returns the pencil's <g>.
 // It shows while the pointer is on what it belongs to (the nearest `.thing`, or `parent`), or while that is picked (`.picked`), and is always there

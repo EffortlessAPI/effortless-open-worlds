@@ -12,7 +12,7 @@ const THIRTY_DAYS = 30 * 24 * 3600;
 
 test('a session, and its cookie, last thirty days', { timeout: 120000 }, async () => {
   const port = 44117;
-  const app = await startApp({ engine: 'typescript', port, env: { TOWN_COPY_START: path.join(PROJECT, 'testing/app/copy-as-process/start-copy.mjs'), TOWN_COPY_STOP: path.join(PROJECT, 'testing/app/copy-as-process/stop-copy.mjs') } });
+  const app = await startApp({ engine: 'typescript', port, env: { WORLD_COPY_START: path.join(PROJECT, 'testing/app/copy-as-process/start-copy.mjs'), WORLD_COPY_STOP: path.join(PROJECT, 'testing/app/copy-as-process/stop-copy.mjs') } });
   try {
     const origin = `http://localhost:${port}`;
     await fetch(`${origin}/api/join`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: 'long@towns.test' }) });

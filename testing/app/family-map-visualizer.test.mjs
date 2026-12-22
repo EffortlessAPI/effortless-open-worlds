@@ -1,36 +1,36 @@
-// The Family Map (app/public/v2/family-map/), a visualizer of a world of type Town: where a family lives, drawn as a map from GET /api/town, with the terms
-// it draws bound by the platform's catalog (towns/administration.town.json: the map's widgets). The Linden Family (towns/linden-family.town.json) is the
-// built-in town that shows it: four places (two flats in the city, a farm in the country, Maple Court by the lake), whether Maple Court is open for visits
+// The Family Map (app/public/v2/family-map/), a visualizer of a world of type Town: where a family lives, drawn as a map from GET /api/world, with the terms
+// it draws bound by the platform's catalog (worlds/administration.world.json: the map's widgets). The Linden Family (worlds/linden-family.world.json) is the
+// built-in the world that shows it: four places (two flats in the city, a farm in the country, Maple Court by the lake), whether Maple Court is open for visits
 // worked out from the world's own clock, the year somebody's oldest ancestor was born worked out over all their ancestors (a formula over "is a descendant of",
 // the inverse of "is ancestor of"), a visit drawn as a car that drives from the visitor's home, and two who could join (Lena and Greta) and live nowhere
 // the map can draw.
-// The world is past the step-by-step size (12): 14 individuals and 16 with both who could join, reasoned by its tables (towns/README.md, "Small";
-// town-files.test.mjs holds the one exception to the cap of 10). The last test holds the three engines to it at 16, within the scale test's ten seconds.
+// The world is past the step-by-step size (12): 14 individuals and 16 with both who could join, reasoned by its tables (worlds/README.md, "Small";
+// world-files.test.mjs holds the one exception to the cap of 10). The last test holds the three engines to it at 16, within the scale test's ten seconds.
 // Run: node --test testing/app/family-map-visualizer.test.mjs        (ports 43465-43467)
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { PROJECT, startApp, committedHub, tempDir } from '../her-app/lib.mjs';
-import { townRows } from '../../app/lib/townfile.mjs';
-import { layTown } from '../../app/lib/laytown.mjs';
+import { worldRows } from '../../app/lib/worldfile.mjs';
+import { layWorld } from '../../app/lib/layworld.mjs';
 import { openPage } from './browser.mjs';
 
-// A built-in town, laid over a copy of the build's rulebook file: the rows a copy of the site is handed its town by.
+// A built-in the world, laid over a copy of the build's rulebook file: the rows a copy of the site is handed its world by.
 function world(file) {
   const hubPath = path.join(tempDir('family-map-'), 'effortless-rulebook.json');
   fs.copyFileSync(committedHub(), hubPath);
-  const rows = townRows(fs.readFileSync(path.join(PROJECT, 'towns', file), 'utf8'), hubPath);
-  layTown({ hubPath, town: Object.fromEntries(Object.entries(rows).map(([name, data]) => [name, { data }])) });
+  const rows = worldRows(fs.readFileSync(path.join(PROJECT, 'worlds', file), 'utf8'), hubPath);
+  layWorld({ hubPath, world: Object.fromEntries(Object.entries(rows).map(([name, data]) => [name, { data }])) });
   return hubPath;
 }
 const plan = (page) => page.run('window.familyMap.plan()');
 const centre = (page, selector) => page.run(`(() => { const r = document.querySelector(${JSON.stringify(selector)}).getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`);
-const edit = (app, ...ops) => app.api('POST', '/api/town/edit', { ops });
-const valueOf = (town, individual, property) => town.values.find((v) => v.individual === individual && v.property === property)?.value ?? null;
+const edit = (app, ...ops) => app.api('POST', '/api/world/edit', { ops });
+const valueOf = (world, individual, property) => world.values.find((v) => v.individual === individual && v.property === property)?.value ?? null;
 
 test('The Linden Family on the map: who lives where, Maple Court open by the world\'s clock, a visit by car, ancestors lit across it, the oldest one\'s year', { timeout: 300000 }, async () => {
-  const app = await startApp({ port: 43465, env: { RULEBOOK_PATH: world('linden-family.town.json') } });
+  const app = await startApp({ port: 43465, env: { RULEBOOK_PATH: world('linden-family.world.json') } });
   const page = await openPage('http://127.0.0.1:43465/v2/family-map/');
   try {
     await page.until('window.familyMap?.plan() && document.querySelectorAll(".person").length === 10', 'the ten who live somewhere');
@@ -47,7 +47,7 @@ test('The Linden Family on the map: who lives where, Maple Court open by the wor
     assert.equal((await page.run('window.familyMap.signs()')).MapleCourt.open, 'false');
     assert.match((await page.run('window.familyMap.signs()')).MapleCourt.text, /Visiting 10:00 to 18:00\s*CLOSED/);
 
-    // Picked, Hugo has no ancestor while the kind is out of the world's ontology (as in every town): the map offers it, and a press brings it in.
+    // Picked, Hugo has no ancestor while the kind is out of the world's ontology (as in every world): the map offers it, and a press brings it in.
     await page.run('window.familyMap.pick("Hugo")');
     await page.until('document.querySelector("#lineage [data-bring-in=isAncestorOf]")', 'ancestor offered');
     assert.equal((await page.run('window.familyMap.lit()')).oldest, 'not known');
@@ -82,8 +82,8 @@ test('The Linden Family on the map: who lives where, Maple Court open by the wor
     await page.run('document.querySelector("#link-menu [data-choice=visits]").click()');
     await page.until('window.familyMap.cars().some((c) => c.moving && c.aboard.includes("Hugo"))', 'the car on its way, Hugo in it');
     await page.until('window.familyMap.cars()[0].at === "MapleCourt" && !window.familyMap.at("Hugo").hidden', 'there, and Hugo out', 20000);
-    const town = await app.api('GET', '/api/town');
-    assert.ok(town.links.some((l) => l.subject === 'Hugo' && l.property === 'isVisiting' && l.object === 'MapleCourt' && l.stated), 'stated in the world');
+    const world = await app.api('GET', '/api/world');
+    assert.ok(world.links.some((l) => l.subject === 'Hugo' && l.property === 'isVisiting' && l.object === 'MapleCourt' && l.stated), 'stated in the world');
     await page.until(`Math.abs(window.familyMap.at("Hugo").x - window.familyMap.at("Hugo").tx) < 1`, 'Hugo beside Maple Court');
     assert.ok((await page.run('window.familyMap.at("Hugo").x')) > (await page.run('window.familyMap.placeX("MapleCourt")')), 'beside Maple Court, right of the ones who live there');
 
@@ -102,7 +102,7 @@ test('The Linden Family on the map: who lives where, Maple Court open by the wor
     await edit(app, { op: 'state', subject: 'Ada', property: 'isSpouseOf', objectNamed: 'Lena' });
     await page.until('window.familyMap.clashes().length === 1', 'the clash drawn');
     assert.match(await page.run('document.querySelector(".clash-line text").textContent'), /Lena is parent of Ada and is spouse of Ada/);
-    await edit(app, { op: 'unstate', subject: 'Ada', property: 'isSpouseOf', object: (await app.api('GET', '/api/town')).individuals.find((i) => i.label === 'Lena').id });
+    await edit(app, { op: 'unstate', subject: 'Ada', property: 'isSpouseOf', object: (await app.api('GET', '/api/world')).individuals.find((i) => i.label === 'Lena').id });
     await page.until('window.familyMap.clashes().length === 0', 'gone');
 
     // Six o'clock: closed, and Hugo dropped on his own home goes home (his visit taken back): the car drives him back.
@@ -114,7 +114,7 @@ test('The Linden Family on the map: who lives where, Maple Court open by the wor
   } finally { await page.close(); app.stop(); }
 });
 
-test('a world with nobody living anywhere (the tests\' town) opens on the map, says so, and lists what it holds', { timeout: 120000 }, async () => {
+test('a world with nobody living anywhere (the tests\' world) opens on the map, says so, and lists what it holds', { timeout: 120000 }, async () => {
   const app = await startApp({ port: 43466 });
   const page = await openPage('http://127.0.0.1:43466/v2/family-map/');
   try {
@@ -125,25 +125,25 @@ test('a world with nobody living anywhere (the tests\' town) opens on the map, s
   } finally { await page.close(); app.stop(); }
 });
 
-// The one exception to the cap of ten individuals of a built-in town (town-files.test.mjs). Measured on 2026-12-21: laid, the stored rulebook of the
+// The one exception to the cap of ten individuals of a built-in the world (world-files.test.mjs). Measured on 2026-12-21: laid, the stored rulebook of the
 // Linden Family at 10 individuals held 780 candidate statements and 2,542 rule applications (1.24 MB); at 14 it holds its 39 stated facts and none
 // (0.48 MB), because past 12 a world is reasoned by its tables. Through the app, each engine's first answer (its tables made for this world's fields)
 // took TypeScript 3.1 s, Postgres 10.4 s and the OWL rules 6.8 s (at 10: 0.6, 8.5 and 7.7 s); after a change, with both who could join in (16), each
 // answered in under a second (TypeScript 5 ms, Postgres 0.7 s, the OWL rules 0.7 s), and the three engines agreed on every one of 2,401 cells.
 test('at sixteen individuals the three engines answer within ten seconds of a change and agree cell for cell', { timeout: 300000 }, async () => {
-  const app = await startApp({ port: 43467, env: { RULEBOOK_PATH: world('linden-family.town.json') } });
-  const get = async (engine) => { const r = await fetch('http://127.0.0.1:43467/api/town', { headers: { 'X-ERB-Backend': engine } }); const j = await r.json(); assert.ok(r.ok, j.error); return j; };
+  const app = await startApp({ port: 43467, env: { RULEBOOK_PATH: world('linden-family.world.json') } });
+  const get = async (engine) => { const r = await fetch('http://127.0.0.1:43467/api/world', { headers: { 'X-ERB-Backend': engine } }); const j = await r.json(); assert.ok(r.ok, j.error); return j; };
   try {
     for (const e of ['typescript', 'postgres', 'owl']) await get(e);
     await edit(app, { op: 'property', property: 'isAncestorOf', on: true }, { op: 'join', label: 'Lena', portrait: 'Lena' }, { op: 'join', label: 'Greta', portrait: 'Greta' });
     await edit(app, { op: 'state', subject: 'Ada', property: 'isChildOf', objectNamed: 'Lena' }, { op: 'state', subject: 'Lena', property: 'isChildOf', objectNamed: 'Greta' },
       { op: 'state', subject: 'Greta', property: 'bornIn', value: 1882 }, { op: 'clock', at: '2026-12-21T16:00:00Z' });
     for (const e of ['typescript', 'postgres', 'owl']) {
-      const t = Date.now(), town = await get(e), ms = Date.now() - t;
-      assert.equal(town.individuals.length, 16);
+      const t = Date.now(), world = await get(e), ms = Date.now() - t;
+      assert.equal(world.individuals.length, 16);
       assert.ok(ms < 10000, `${e} answered in ${ms} ms`);
-      assert.equal(valueOf(town, 'Hugo', 'oldestAncestorBornIn'), 1882, `${e}: Hugo's oldest ancestor was born in 1882`);
-      assert.equal(valueOf(town, 'MapleCourt', 'isOpenNow'), true, `${e}: open at four`);
+      assert.equal(valueOf(world, 'Hugo', 'oldestAncestorBornIn'), 1882, `${e}: Hugo's oldest ancestor was born in 1882`);
+      assert.equal(valueOf(world, 'MapleCourt', 'isOpenNow'), true, `${e}: open at four`);
     }
     const c = await app.api('POST', '/api/tables/conformance', {});
     assert.equal(c.differingCount, 0, JSON.stringify(c.differing?.slice(0, 5)));
@@ -156,7 +156,7 @@ test('at sixteen individuals the three engines answer within ten seconds of a ch
 // their parent; the year somebody was born is typed where it is shown, under their name; one person dropped on another is said to be their spouse (the
 // slip the Disjoint rule catches); and the dog waits at his own front door.
 test('the map is the editor: dragged from the list, a parent; a year typed under a name; a spouse by a drop, taken back from the red line; the dog at his door', { timeout: 300000 }, async () => {
-  const app = await startApp({ port: 43469, env: { RULEBOOK_PATH: world('linden-family.town.json') } });
+  const app = await startApp({ port: 43469, env: { RULEBOOK_PATH: world('linden-family.world.json') } });
   const page = await openPage('http://127.0.0.1:43469/v2/family-map/');
   const settled = (id) => page.until(`(() => { const a = window.familyMap.at(${JSON.stringify(id)}); return a && !a.hidden && Math.abs(a.x - a.tx) < 1 && Math.abs(a.y - a.ty) < 1; })()`, `${id} in place`);
   try {
@@ -177,7 +177,7 @@ test('the map is the editor: dragged from the list, a parent; a year typed under
     assert.match(await page.run('document.getElementById("link-menu").textContent'), /Lena is a parent of Ada/);
     await page.run('document.querySelector("#link-menu [data-choice=parent]").click()');
     await page.until('window.familyMap.plan().cloud.join() === "Lena"', 'Lena on the cloud');
-    assert.ok((await app.api('GET', '/api/town')).links.some((l) => l.subject === 'Lena' && l.property === 'isParentOf' && l.object === 'Ada' && l.stated));
+    assert.ok((await app.api('GET', '/api/world')).links.some((l) => l.subject === 'Lena' && l.property === 'isParentOf' && l.object === 'Ada' && l.stated));
     // Her year, typed under her name: "born ?" until it is said.
     await settled('Lena');
     assert.equal(await page.run('window.familyMap.born("Lena")'), 'born ?');
@@ -187,7 +187,7 @@ test('the map is the editor: dragged from the list, a parent; a year typed under
     await page.type('1913');
     await page.run('document.getElementById("year-box").dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }))');
     await page.until('window.familyMap.born("Lena") === "born 1913"', 'her year');
-    assert.equal(valueOf(await app.api('GET', '/api/town'), 'Lena', 'bornIn'), 1913);
+    assert.equal(valueOf(await app.api('GET', '/api/world'), 'Lena', 'bornIn'), 1913);
     // Ada dropped on Lena, and the wrong line picked: married. The Disjoint rule's check fails, drawn red between them.
     await settled('Ada');
     const a2 = await centre(page, '.person[data-person=Ada] .ring'), l2 = await centre(page, '.person[data-person=Lena] .ring');
@@ -204,7 +204,7 @@ test('the map is the editor: dragged from the list, a parent; a year typed under
     assert.match(await page.run('document.getElementById("link-menu").textContent'), /Take back: Ada is spouse of Lena/);
     await page.run('[...document.querySelectorAll("#link-menu [data-choice]")].find((b) => /spouse/.test(b.textContent)).click()');
     await page.until('window.familyMap.clashes().length === 0', 'taken back');
-    assert.ok(!(await app.api('GET', '/api/town')).links.some((l) => l.property === 'isSpouseOf' && l.subject === 'Ada' && l.object === 'Lena' && l.stated));
+    assert.ok(!(await app.api('GET', '/api/world')).links.some((l) => l.property === 'isSpouseOf' && l.subject === 'Ada' && l.object === 'Lena' && l.stated));
     assert.deepEqual(await page.errors(), []);
   } finally { await page.close(); app.stop(); }
 });

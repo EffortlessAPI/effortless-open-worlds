@@ -1,27 +1,27 @@
-// The town's graph beside a stop stands its people by generation (owner, 2026-12-19: "we seem to have lost all of the fantastic layout that we had
-// before on the town graph. Now it's just a grid with every arrow going every which way"). The graph (layout in v2/graph.js) places a parent a row
+// The world's graph beside a stop stands its people by generation (owner, 2026-12-19: "we seem to have lost all of the fantastic layout that we had
+// before on the world graph. Now it's just a grid with every arrow going every which way"). The graph (layout in v2/graph.js) places a parent a row
 // above their child by the property's Lineage (Properties.Lineage: is parent of 'above', is child of 'below'). A house saved with that column blank
-// (his "My first town": v1 of 2026-12-17 had no Lineage at all, v2 saved that night said null) was laid with the blank, so nobody had a generation and
-// everybody stood in a plain grid. A kind of fact of the platform's own is laid with this build's Lineage and InverseWording wherever the town's row
-// says nothing (layTownInto in app/lib/laytown.mjs), as its DomainClass and RangeClass are.
+// (his "My first world": v1 of 2026-12-17 had no Lineage at all, v2 saved that night said null) was laid with the blank, so nobody had a generation and
+// everybody stood in a plain grid. A kind of fact of the platform's own is laid with this build's Lineage and InverseWording wherever the world's row
+// says nothing (layWorldInto in app/lib/layworld.mjs), as its DomainClass and RangeClass are.
 //
 // Run: node --test testing/app/graph-layout.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { startApp, committedTown, PROJECT } from '../her-app/lib.mjs';
-import { layTown } from '../../app/lib/laytown.mjs';
+import { startApp, committedWorld, PROJECT } from '../her-app/lib.mjs';
+import { layWorld } from '../../app/lib/layworld.mjs';
 import { openPage } from './browser.mjs';
 
 const PORT = 43882;
 
-// The tests' town as a house saved with Lineage and InverseWording blank on every kind of fact.
+// The tests' world as a house saved with Lineage and InverseWording blank on every kind of fact.
 function savedWithoutLineage() {
-  const town = JSON.parse(fs.readFileSync(path.join(PROJECT, 'testing', 'fixtures', 'full-town.json'), 'utf8'));
-  town.Properties.data = town.Properties.data.map((p) => ({ ...p, Lineage: null, InverseWording: null }));
-  const hub = committedTown();
-  layTown({ hubPath: hub, town });
+  const world = JSON.parse(fs.readFileSync(path.join(PROJECT, 'testing', 'fixtures', 'full-world.json'), 'utf8'));
+  world.Properties.data = world.Properties.data.map((p) => ({ ...p, Lineage: null, InverseWording: null }));
+  const hub = committedWorld();
+  layWorld({ hubPath: hub, world });
   return hub;
 }
 

@@ -18,18 +18,18 @@ const PORT = 43291;
 
 // A property like an existing one, added the way the ontology form adds a row.
 async function addProperty(app, id, like, changes = {}) {
-  const { rows } = await app.api('GET', '/api/town-admin/tables/Properties');
+  const { rows } = await app.api('GET', '/api/world-admin/tables/Properties');
   const template = rows.find((r) => r.PropertyId === like);
   const sortOrder = Math.max(...rows.map((r) => r.SortOrder)) + 1;
-  await app.api('POST', '/api/town-admin/tables/Properties/rows', { ...template, PropertyId: id, Label: id, SortOrder: sortOrder, ...changes });
+  await app.api('POST', '/api/world-admin/tables/Properties/rows', { ...template, PropertyId: id, Label: id, SortOrder: sortOrder, ...changes });
 }
-const addAxiom = (app, kind, property, first, second = null) => app.api('POST', '/api/town-admin/tables/PropertyAxioms/rows',
+const addAxiom = (app, kind, property, first, second = null) => app.api('POST', '/api/world-admin/tables/PropertyAxioms/rows',
   { PropertyAxiomId: kind === 'inverse' || kind === 'chain' ? `${kind}:${property}` : `${kind}:${property}~${first}`, Kind: kind, Property: property, First: first, Second: second });
 const rules = async (app, ...ids) => { for (const id of ids) await app.api('POST', `/api/rules/${id}/switch`, { on: true }); };
-const statements = async (app) => Object.fromEntries((await app.api('GET', '/api/town-admin/tables/Statements?computed=1')).rows.map((r) => [r.StatementId, r]));
+const statements = async (app) => Object.fromEntries((await app.api('GET', '/api/world-admin/tables/Statements?computed=1')).rows.map((r) => [r.StatementId, r]));
 const graph = async (app) => (await app.api('GET', '/api/page')).graph;
 
-// The rounds are fields the tool writes, and it says how many there are (the town's tables need none: their transitive rule is a closure).
+// The rounds are fields the tool writes, and it says how many there are (the world's tables need none: their transitive rule is a closure).
 test('the rulebook applies every rule three times over, as its tool says', () => {
   const run = spawnSync('python3', [path.join(PROJECT, 'tools', 'set-rounds.py')], { encoding: 'utf8' });
   assert.equal(run.status, 0, `${run.stdout}${run.stderr}`);
@@ -122,15 +122,15 @@ for (const engine of ENGINES) {
   test(`${engine}: the subclass rule concludes membership of the broader class`, async () => {
     const app = await startApp({ engine, port: PORT });
     try {
-      // The tests' town has every rule on (Subclass too, and Domain and range concludes that Dax, a friend, is a Person): off first, so that
+      // The tests' world has every rule on (Subclass too, and Domain and range concludes that Dax, a friend, is a Person): off first, so that
       // what is concluded below is the Subclass rule's own work.
       await everyRuleOff(app.api);
-      const { rows } = await app.api('GET', '/api/town-admin/tables/Things');
+      const { rows } = await app.api('GET', '/api/world-admin/tables/Things');
       assert.equal(rows.find((r) => r.ThingId === 'Student')?.SubClassOf, 'Person', 'the seed\'s Student is a kind of Person');
       const sortOrder = Math.max(...rows.map((r) => r.SortOrder)) + 1;
-      await app.api('POST', '/api/town-admin/tables/Things/rows', { ThingId: 'FourthGrader', Label: 'Fourth grader', Kind: 'class', SortOrder: sortOrder, SubClassOf: 'Student' });
+      await app.api('POST', '/api/world-admin/tables/Things/rows', { ThingId: 'FourthGrader', Label: 'Fourth grader', Kind: 'class', SortOrder: sortOrder, SubClassOf: 'Student' });
       // Her form offers no class to state, so the candidate fact the class brought is stated in the admin, as tab 2 does.
-      await app.api('PATCH', `/api/town-admin/tables/Statements/rows/${encodeURIComponent('Dax|isA|FourthGrader')}`, { IsStated: true, IsListed: true, ActivationSeq: 99 });
+      await app.api('PATCH', `/api/world-admin/tables/Statements/rows/${encodeURIComponent('Dax|isA|FourthGrader')}`, { IsStated: true, IsListed: true, ActivationSeq: 99 });
       let s = await statements(app);
       assert.notEqual(s['Dax|isA|Student']?.Holds, true, 'with the rule off, Dax is a fourth grader and nothing more');
       assert.notEqual(s['Dax|isA|Person']?.Holds, true);

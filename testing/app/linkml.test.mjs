@@ -1,4 +1,4 @@
-// LinkML, both ways, on each form of the rulebook (the ontology form, the concept form, the town's model), through
+// LinkML, both ways, on each form of the rulebook (the ontology form, the concept form, the world's model), through
 // the catalog's own tools: rulebook-to-linkml writes the form as a LinkML schema and its rows as LinkML data, and
 // linkml-to-rulebook lays LinkML data back into the form's rows.
 //
@@ -20,21 +20,21 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { startApp, committed, tempDir, townHub } from '../her-app/lib.mjs';
+import { startApp, committed, tempDir, worldHub } from '../her-app/lib.mjs';
 import { openPage } from './browser.mjs';
 
 const SLUG = 'effortless-open-worlds';
 function copyOfHub(name) {
   const file = path.join(tempDir(name), 'effortless-rulebook.json');
-  fs.copyFileSync(townHub(), file);
+  fs.copyFileSync(worldHub(), file);
   return file;
 }
 async function job(base, kind, body) {
-  const answer = await fetch(`${base}/api/town-admin/jobs/${kind}`, { method: 'POST', ...(body ? { body } : { headers: { 'content-type': 'application/json' } }) });
+  const answer = await fetch(`${base}/api/world-admin/jobs/${kind}`, { method: 'POST', ...(body ? { body } : { headers: { 'content-type': 'application/json' } }) });
   const started = await answer.json();
   assert.equal(answer.status, 200, started.error);
   for (;;) {
-    const now = await (await fetch(`${base}/api/town-admin/jobs/${kind.split('?')[0]}`)).json();
+    const now = await (await fetch(`${base}/api/world-admin/jobs/${kind.split('?')[0]}`)).json();
     if (!now.running) return now;
     await new Promise((r) => setTimeout(r, 250));
   }
@@ -45,7 +45,7 @@ async function exported(base, kind, name) {
   assert.equal(done.ok, true, done.error);
   assert.deepEqual(done.result.files, { schema: `${name}.linkml.yaml`, data: `${name}.data.json` });
   const file = async (which) => {
-    const res = await fetch(`${base}/api/town-admin/jobs/${kind}/download?file=${which}`);
+    const res = await fetch(`${base}/api/world-admin/jobs/${kind}/download?file=${which}`);
     assert.equal(res.status, 200, `the ${which} downloads`);
     assert.match(res.headers.get('content-disposition'), new RegExp(`filename="${done.result.files[which].replaceAll('.', '\\.')}"`));
     return res.text();
@@ -57,16 +57,16 @@ const bytes = (text) => new TextEncoder().encode(text).buffer;
 
 test('the ontology form as LinkML: its tables are classes, its formulas are carried, and one value changed in the data is that one change', async () => {
   const port = 43274, base = `http://127.0.0.1:${port}`;
-  const app = await startApp({ port, engine: 'typescript', env: { RULEBOOK_PATH: copyOfHub('towns-linkml-') } });
+  const app = await startApp({ port, engine: 'typescript', env: { RULEBOOK_PATH: copyOfHub('worlds-linkml-') } });
   try {
-    assert.equal((await fetch(`${base}/api/town-admin/jobs/linkml-export/download?file=schema`)).status, 400, 'nothing to download before an export');
+    assert.equal((await fetch(`${base}/api/world-admin/jobs/linkml-export/download?file=schema`)).status, 400, 'nothing to download before an export');
     const { schema, data } = await exported(base, 'linkml-export', SLUG);
     // The schema: the ontology's own IRI, a class per table, a link as a range, a formula as it is written.
-    assert.match(schema, /^id: https:\/\/effortlessapi\.github\.io\/effortless-open-worlds\/ns\/towns$/m);
+    assert.match(schema, /^id: https:\/\/effortlessapi\.github\.io\/effortless-open-worlds\/ns\/worlds$/m);
     assert.match(schema, /^  Statements:$/m);
     assert.match(schema, /^  Things:$/m);
     assert.match(schema, /^        range: Things$/m, 'a link is a range: the other table\'s class');
-    const rulebook = JSON.parse(fs.readFileSync(townHub(), 'utf8'));
+    const rulebook = JSON.parse(fs.readFileSync(worldHub(), 'utf8'));
     const holds = rulebook.Statements.schema.find((f) => f.name === 'Holds');
     assert.ok(schema.includes(`erb:formula: ${holds.formula}`) || schema.includes(`erb:formula: '${holds.formula.replaceAll("'", "''")}'`), 'Statements.Holds carries its formula as the rulebook writes it');
     assert.ok(!schema.includes('equals_expression'), 'and nothing is translated into LinkML\'s own expressions');
@@ -76,31 +76,31 @@ test('the ontology form as LinkML: its tables are classes, its formulas are carr
     assert.equal(rows.Things.find((t) => t.ThingId === 'Donny').Label, 'Donny');
 
     // Read back as it was written, it changes nothing.
-    const same = await job(base, 'linkml-import?name=town.data.json', bytes(data));
+    const same = await job(base, 'linkml-import?name=world.data.json', bytes(data));
     assert.equal(same.ok, true, same.error);
     assert.equal(same.result.changes.total, 0);
     assert.deepEqual(same.result.schemaDiffers, []);
 
     // One value changed in the data is that one change, unsaved.
     rows.Things.find((t) => t.ThingId === 'Donny').Label = 'Stanley';
-    const imported = await job(base, 'linkml-import?name=town.data.json', bytes(JSON.stringify(rows)));
+    const imported = await job(base, 'linkml-import?name=world.data.json', bytes(JSON.stringify(rows)));
     assert.equal(imported.ok, true, imported.error);
     assert.deepEqual(imported.result.changes.tables, { Things: { added: [], removed: [], changed: [{ key: 'Donny', fields: { Label: ['Donny', 'Stanley'] } }] } });
     assert.equal(imported.result.message, 'Imported 1 changed rows from the LinkML data. Review them, then save.');
-    assert.equal((await app.api('GET', '/api/town-admin/changes')).changes.total, 1, 'it waits to be saved or discarded');
+    assert.equal((await app.api('GET', '/api/world-admin/changes')).changes.total, 1, 'it waits to be saved or discarded');
 
     // The same data as YAML (JSON is YAML) is read the same way.
-    await app.api('POST', '/api/town-admin/discard');
-    const yaml = await job(base, 'linkml-import?name=town.data.yaml', bytes(JSON.stringify(rows)));
+    await app.api('POST', '/api/world-admin/discard');
+    const yaml = await job(base, 'linkml-import?name=world.data.yaml', bytes(JSON.stringify(rows)));
     assert.equal(yaml.ok, true, yaml.error);
     assert.equal(yaml.result.changes.total, 1);
 
     // Data for a table the rulebook does not have is refused in the tool's words, and nothing changes.
-    await app.api('POST', '/api/town-admin/discard');
+    await app.api('POST', '/api/world-admin/discard');
     const refused = await job(base, 'linkml-import?name=other.data.json', bytes(JSON.stringify({ Teachers: [{ TeacherId: 'garrison' }] })));
     assert.equal(refused.ok, false);
     assert.match(refused.error, /The data lists 'Teachers', which is no table of the schema/);
-    assert.equal((await app.api('GET', '/api/town-admin/changes')).changes.total, 0);
+    assert.equal((await app.api('GET', '/api/world-admin/changes')).changes.total, 0);
   } finally {
     app.stop();
   }
@@ -108,7 +108,7 @@ test('the ontology form as LinkML: its tables are classes, its formulas are carr
 
 test('the concept form as LinkML: a class per class of the ontology, and a role changed in the data is the matching change of the ontology', async () => {
   const port = 43275, base = `http://127.0.0.1:${port}`;
-  const app = await startApp({ port, engine: 'typescript', env: { RULEBOOK_PATH: copyOfHub('towns-linkml-concepts-') } });
+  const app = await startApp({ port, engine: 'typescript', env: { RULEBOOK_PATH: copyOfHub('worlds-linkml-concepts-') } });
   try {
     const { schema, data } = await exported(base, 'concept-linkml-export', `${SLUG}-concepts`);
     for (const table of ['Things', 'Person', 'Student', 'isParentOf', 'ERBTables', 'ERBFields']) assert.match(schema, new RegExp(`^  ${table}:$`, 'm'), `the schema has a ${table} class`);
@@ -124,7 +124,7 @@ test('the concept form as LinkML: a class per class of the ontology, and a role 
     assert.deepEqual(changed.Statements.changed, [{ key: 'Donny|hasRole|Student', fields: { IsStated: [true, false] } }]);
     assert.deepEqual(Object.keys(changed).sort(), ['Firings', 'Statements'], 'nothing else of the ontology changed');
     // The data as it was written changes nothing.
-    await app.api('POST', '/api/town-admin/discard');
+    await app.api('POST', '/api/world-admin/discard');
     const same = await job(base, 'concept-linkml-import?name=concepts.data.json', bytes(data));
     assert.equal(same.ok, true, same.error);
     assert.equal(same.result.changes.total, 0);
@@ -135,7 +135,7 @@ test('the concept form as LinkML: a class per class of the ontology, and a role 
 
 test('the header\'s More menu: LinkML schema and data to download, LinkML data to read back, each control saying what kind it is', async () => {
   const port = 43277;
-  const app = await startApp({ port, engine: 'typescript', env: { RULEBOOK_PATH: copyOfHub('towns-linkml-page-') } });
+  const app = await startApp({ port, engine: 'typescript', env: { RULEBOOK_PATH: copyOfHub('worlds-linkml-page-') } });
   const controls = `(() => ({
     title: document.getElementById('linkml-menu').title,
     schema: [document.getElementById('linkml-schema').textContent, document.getElementById('linkml-schema').dataset.kind, document.getElementById('linkml-schema').disabled],
@@ -164,14 +164,14 @@ test('the header\'s More menu: LinkML schema and data to download, LinkML data t
 // job and never loaded what it took in. Found by the LinkML stop of the line, which starts the same job.
 test('the header\'s Import LinkML data: a data file picked there is taken, and the page says what the tool answered', async () => {
   const port = 43278, base = `http://127.0.0.1:${port}`;
-  const app = await startApp({ port, engine: 'typescript', env: { RULEBOOK_PATH: copyOfHub('towns-linkml-upload-') } });
+  const app = await startApp({ port, engine: 'typescript', env: { RULEBOOK_PATH: copyOfHub('worlds-linkml-upload-') } });
   const page = await openPage(`${base}/admin.html`, { timeoutMs: 60000 });
   try {
     await page.until(`document.getElementById('linkml-import-text').textContent && !document.body.classList.contains('busy')`, 'the ontology form, loaded');
     // The form's own data, with one fact switched on in it, picked in the header's file control as a reader would.
     const out = await job(base, 'linkml-export');
     assert.ok(out.ok, out.error);
-    const data = JSON.parse(await (await fetch(`${base}/api/town-admin/jobs/linkml-export/download?file=data`)).text());
+    const data = JSON.parse(await (await fetch(`${base}/api/world-admin/jobs/linkml-export/download?file=data`)).text());
     const fact = data.Statements.find((s) => s.StatementId === 'Dax|isFriendOf|Tessa');
     assert.ok(fact && !fact.IsStated, 'the candidate fact is there, not stated');
     fact.IsStated = true;

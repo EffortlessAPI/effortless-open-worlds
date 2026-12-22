@@ -1,12 +1,12 @@
-// The Town Hall (see index.html): the capitol on its hill, its council chamber, an election's results board, the town's notices and the square below, drawn
-// from the world's own answer (GET /api/town). What it draws is plan.js's, from the terms the catalog binds to its widgets (GET /api/visualizers/TownHall);
+// The Town Hall (see index.html): the capitol on its hill, its council chamber, an election's results board, the world's notices and the square below, drawn
+// from the world's own answer (GET /api/world). What it draws is plan.js's, from the terms the catalog binds to its widgets (GET /api/visualizers/TownHall);
 // this file draws the plan and keeps it moving: the flag flies, the fountain plays, the mayor's gavel knocks, a ballot flies into the box when a vote is
 // stated, the board's bars grow to the world's own count, the elected candidate's row shines, and a regulation is stamped IN FORCE when the world's clock
 // passes the time it takes effect. Nothing is stored here and nothing about the facts is decided here: who sits in the chamber, who is a candidate, each
 // count, who is elected, who represents whom and which business a regulation applies to are the world's (stated, or concluded by its rules). A change to
 // the world (any page, the graph beside a stop) is picked up within a couple of seconds.
 //
-// What it writes, through POST /api/town/edit, the pages' own way: somebody dragged onto a candidate (their row on the board, or the candidate in person)
+// What it writes, through POST /api/world/edit, the pages' own way: somebody dragged onto a candidate (their row on the board, or the candidate in person)
 // votes for that candidate, and their stated vote for anybody else is taken back. A click picks somebody (their links are drawn); the pencil on a head,
 // or a click on a building, a banner or a notice, opens its card.
 //
@@ -144,11 +144,11 @@ function drawStatic() {
 const noneWords = () => words('hall-none', { world: view.world?.Label ?? '', capitol: classLabel(plan.terms.capitol), councillor: classLabel(plan.terms.councillor), candidate: classLabel(plan.terms.candidate),
   resident: classLabel(plan.terms.resident), business: classLabel(plan.terms.business), regulation: classLabel(plan.terms.regulation) });
 
-// The capitol: a dome with a flag and a lantern, a pediment with the town's own clock, a frieze with its name, six columns with the council chamber behind
+// The capitol: a dome with a flag and a lantern, a pediment with the world's own clock, a frieze with its name, six columns with the council chamber behind
 // them (its seats drawn here; who sits in them is the people's layer), and three wide steps down to the square. Without a capitol the chamber stands alone.
 function drawCapitol(capitol) {
   const C = layers.chamber, F = layers.front;
-  // the chamber, behind the columns: a warm room, the town's seal on the back wall, the mayor's high chair, the curved desk in front
+  // the chamber, behind the columns: a warm room, the world's seal on the back wall, the mayor's high chair, the curved desk in front
   mk('rect', { x: 480, y: 280, width: 540, height: 132, fill: 'url(#chamber-glow)' }, C);
   mk('rect', { x: 480, y: 280, width: 540, height: 14, fill: '#c98a4b', opacity: 0.5 }, C);
   const seal = mk('g', { transform: `translate(${CX} 312)` }, C);
@@ -261,7 +261,7 @@ function drawBoard() {
   }
 }
 
-// The town's notices: a cork board with each regulation pinned to it, what it says, where it applies, and its stamp: IN FORCE (the world's conclusion) or
+// The world's notices: a cork board with each regulation pinned to it, what it says, where it applies, and its stamp: IN FORCE (the world's conclusion) or
 // the time it takes effect.
 function drawNotices() {
   const g = mk('g', { class: 'notices' }, layers.things), n = NOTICES;
@@ -327,7 +327,7 @@ function drawBallotBox() {
 // The time as a clock face says it, 12 hours (the world's UTC clock: a world has no zone of its own).
 const clockWords = (ms) => { if (Number.isNaN(ms)) return '?'; const d = new Date(ms), h = d.getUTCHours(); return `${h % 12 || 12}:${String(d.getUTCMinutes()).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`; };
 
-// The town square's clock, on a post by the ballot box: the world's own clock (its time and no other), big enough to read from across the square.
+// The world square's clock, on a post by the ballot box: the world's own clock (its time and no other), big enough to read from across the square.
 function drawSquareClock() {
   const g = mk('g', { class: 'square-clock', transform: 'translate(640 518)' }, layers.things);
   mk('rect', { x: -4, y: 30, width: 8, height: 100, fill: '#3b3f46' }, g);
@@ -598,9 +598,9 @@ async function moveTo(subject, property, ward) {
   const ops = mine.filter((l) => l.stated && l.object !== ward).map((l) => ({ op: 'unstate', subject, property, object: l.object }));
   if (!mine.some((l) => l.object === ward)) ops.push({ op: 'state', subject, property, object: ward });
   if (!ops.length) return;
-  const res = await fetch('/api/town/edit', { method: 'POST', headers: { 'content-type': 'application/json', ...headers() }, body: JSON.stringify({ ops }) });
+  const res = await fetch('/api/world/edit', { method: 'POST', headers: { 'content-type': 'application/json', ...headers() }, body: JSON.stringify({ ops }) });
   const body = await res.json();
-  if (!res.ok) throw new Error(body.error || `/api/town/edit answered ${res.status}`);
+  if (!res.ok) throw new Error(body.error || `/api/world/edit answered ${res.status}`);
   await look();
   tellParent();
 }
@@ -642,9 +642,9 @@ async function voteFor(voter, candidate) {
   const ops = mine.filter((l) => l.stated && l.object !== candidate).map((l) => ({ op: 'unstate', subject: voter, property: T.votesFor, object: l.object }));
   if (!mine.some((l) => l.object === candidate)) ops.push({ op: 'state', subject: voter, property: T.votesFor, object: candidate });
   if (!ops.length) return;
-  const res = await fetch('/api/town/edit', { method: 'POST', headers: { 'content-type': 'application/json', ...headers() }, body: JSON.stringify({ ops }) });
+  const res = await fetch('/api/world/edit', { method: 'POST', headers: { 'content-type': 'application/json', ...headers() }, body: JSON.stringify({ ops }) });
   const body = await res.json();
-  if (!res.ok) throw new Error(body.error || `/api/town/edit answered ${res.status}`);
+  if (!res.ok) throw new Error(body.error || `/api/world/edit answered ${res.status}`);
   await look();
   tellParent();
 }
@@ -686,9 +686,9 @@ function carriedList() {
 
 // ------------------------------------------------------------------------------------------------ the world, looked at every couple of seconds
 async function look() {
-  const res = await fetch('/api/town', { headers: headers() });
+  const res = await fetch('/api/world', { headers: headers() });
   const next = await res.json();
-  if (!res.ok) throw new Error(next.error || `/api/town answered ${res.status}`);
+  if (!res.ok) throw new Error(next.error || `/api/world answered ${res.status}`);
   view = next; lookedAt = Date.now();
   // (what is drawn again is what the plan says, the links and the classes: a value that only counts the clock down, seconds until a rule takes effect, is
   // in the notes under the picture and in each hover, and must not redraw the whole square every look while the world's clock runs)
@@ -737,7 +737,7 @@ function frame(now) {
     const x = ((Number(c.dataset.x) + (now / 1000) * Number(c.dataset.speed)) % (W + 160)) - 80;
     c.setAttribute('transform', `translate(${x.toFixed(1)} ${c.dataset.y})`);
   }
-  // The town's own clock on the pediment (the engine's reading of it, moved on at its speed while it runs).
+  // The world's own clock on the pediment (the engine's reading of it, moved on at its speed while it runs).
   const t = worldNow();
   if (t !== null) for (const clock of svg.querySelectorAll('.clock')) {
     const d = new Date(t), m = d.getUTCMinutes() + d.getUTCSeconds() / 60, h = (d.getUTCHours() % 12) + m / 60;

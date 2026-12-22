@@ -6,7 +6,7 @@ import { DY, DOOR_Y, WINDOW_ROW_Y } from '../scene/constants.js';
 
 let S;
 const signW = () => S.w.sign;
-// The pencil of a school or any other building, as a person's has: pointed at (or pressed) it opens that individual's card right beside it, the town page's own.
+// The pencil of a school or any other building, as a person's has: pointed at (or pressed) it opens that individual's card right beside it, the world page's own.
 function structurePencil(parent, id, label, x, y) {
   pencil(parent, { x, y, label, open: (el) => S.showCard(id, el) });
 }
@@ -14,7 +14,7 @@ const STRUCTURES = {
   school(s) {
     // A small school is a small kind of building: one low floor, narrow, sandy. A big school is another kind: two floors, wider (layout),
     // brick red, a taller flagpole, the neon sign in the middle of the front. Each carries its name in white on the dark bar across its top.
-    // A school nobody attends is the town's "Empty building" (Individuals.IsEmptyBuilding): shuttered, and it takes whoever is dropped on it.
+    // A school nobody attends is the world's "Empty building" (Individuals.IsEmptyBuilding): shuttered, and it takes whoever is dropped on it.
     const st = signW().staging.get(s.id), growing = st?.kind === 'up' && performance.now() - st.at < signW().GROW_MS;
     const g = mk('g', { class: `school${s.big ? ' big' : ''}${s.empty ? ' empty' : ''}${growing ? ' grow' : ''}`, 'data-school': s.id }, S.layers.row2), top = s.big ? 122 : 186, roof = top - 14;
     if (growing) g.style.animationDelay = `-${Math.round(performance.now() - st.at)}ms`;
@@ -73,7 +73,7 @@ const STRUCTURES = {
     const name = trim(b.label, 26), pw = Math.min(b.w + 40, name.length * 8 + 22), py = top - 74;
     mk('rect', { class: 'plaque', x: b.cx - pw / 2, y: py, width: pw, height: 24, rx: 6, fill: '#fffdf6', stroke: '#1c2a3a', 'stroke-width': 2 }, g);
     const sign = mk('text', { class: 'sign', x: b.cx, y: py + 16 }, g); sign.textContent = name;
-    // The EMPTY sign is the town's isEmpty (the building is of the class EmptyBuilding), the same neon as a school's, over the door.
+    // The EMPTY sign is the world's isEmpty (the building is of the class EmptyBuilding), the same neon as a school's, over the door.
     signW().emptyNeon(g, b, top + 46);
     mk('title', {}, g).textContent = b.empty ? `${b.label}: an empty building. ${b.emptyMeaning || ''}` : `${b.label}: ${b.types?.length ? `a ${b.types.join(' and a ')}, ` : ''}a building.`;
     structurePencil(g, b.id, b.label, b.x + b.w + 2, top - 70);

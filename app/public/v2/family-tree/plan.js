@@ -1,7 +1,7 @@
 // The Family Tree's plan: who of a world is drawn in its tree, in which generation and next to whom, which parents each child hangs from, and who is an
-// ancestor or a grandparent of whom. Pure: the world's own answer (GET /api/town) and the catalog's bindings of the tree's widgets (GET
+// ancestor or a grandparent of whom. Pure: the world's own answer (GET /api/world) and the catalog's bindings of the tree's widgets (GET
 // /api/visualizers/FamilyTree: widgets) in, the plan out. It names no class and no property: every term it reads is a role of one of its widgets, as the
-// catalog binds it (towns/administration.town.json: `Generations binds parentOf=isParentOf`, ...). It concludes nothing either: who is a person and which
+// catalog binds it (worlds/administration.world.json: `Generations binds parentOf=isParentOf`, ...). It concludes nothing either: who is a person and which
 // links hold are the world's answer (stated, or concluded by a rule that is on), read as they are, and read ONE WAY ROUND: a child hangs from a parent
 // only by a parent link that holds from the parent's end, and somebody stands beside a spouse or a sibling only by a link of their OWN. So a link stated
 // from the other end (a child's "is child of", a marriage said once) places nobody until a rule of the world concludes it.

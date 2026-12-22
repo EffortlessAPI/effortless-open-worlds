@@ -8,15 +8,15 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { PROJECT, startApp, committedHub, tempDir } from '../her-app/lib.mjs';
-import { townRows } from '../../app/lib/townfile.mjs';
-import { layTown } from '../../app/lib/laytown.mjs';
+import { worldRows } from '../../app/lib/worldfile.mjs';
+import { layWorld } from '../../app/lib/layworld.mjs';
 import { openPage } from './browser.mjs';
 
 function townHall() {
   const hubPath = path.join(tempDir('hall-pick-'), 'effortless-rulebook.json');
   fs.copyFileSync(committedHub(), hubPath);
-  const rows = townRows(fs.readFileSync(path.join(PROJECT, 'towns', 'town-hall.town.json'), 'utf8'), hubPath);
-  layTown({ hubPath, town: Object.fromEntries(Object.entries(rows).map(([name, data]) => [name, { data }])) });
+  const rows = worldRows(fs.readFileSync(path.join(PROJECT, 'worlds', 'town-hall.world.json'), 'utf8'), hubPath);
+  layWorld({ hubPath, world: Object.fromEntries(Object.entries(rows).map(([name, data]) => [name, { data }])) });
   return hubPath;
 }
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -26,11 +26,11 @@ test('Town Hall beside the graph: a person clicked in the hall is picked on the 
   const page = await openPage(`http://127.0.0.1:${port}/v2/?stop=TownHall`);
   const inFrame = (frame, js) => page.run(`(() => { const w = document.getElementById(${JSON.stringify(frame)}).contentWindow; return w.eval(${JSON.stringify(js)}); })()`);
   const at = (frame, sel) => page.run(`(() => { const f = document.getElementById(${JSON.stringify(frame)}); const el = f.contentDocument.querySelector(${JSON.stringify(sel)}); if (!el) return null; const a = f.getBoundingClientRect(), r = el.getBoundingClientRect(); return [a.x + r.x + r.width / 2, a.y + r.y + r.height / 2]; })()`);
-  const lit = `[...document.getElementById('stop-town').contentDocument.querySelectorAll('.node.sel')].map((e) => e.dataset.node)`;
+  const lit = `[...document.getElementById('stop-world').contentDocument.querySelectorAll('.node.sel')].map((e) => e.dataset.node)`;
   try {
     await page.size(1800, 872);
     await page.until(`(() => { const w = document.getElementById('stop-editor').contentWindow; return w.townHall?.plan() && w.document.querySelector('.person[data-person="Tomas"]'); })()`, 'the Town Hall in the left frame');
-    await page.until(`!!document.getElementById('stop-town').contentDocument?.querySelector('.node[data-node="Tomas"]')`, 'Tomas on the graph');
+    await page.until(`!!document.getElementById('stop-world').contentDocument?.querySelector('.node[data-node="Tomas"]')`, 'Tomas on the graph');
     await sleep(1500);
     // Pointing at Tomas draws his links in the picture and picks nobody on the graph.
     const tomas = await at('stop-editor', '.person[data-person="Tomas"] .ring');
@@ -43,7 +43,7 @@ test('Town Hall beside the graph: a person clicked in the hall is picked on the 
     assert.deepEqual(await page.run(lit), ['Tomas']);
     assert.equal(await inFrame('stop-editor', 'window.townHall.picked()'), 'Tomas');
     // Pia picked on the graph is picked in the hall.
-    const pia = await at('stop-town', '.node[data-node="Pia"]');
+    const pia = await at('stop-world', '.node[data-node="Pia"]');
     await page.click(pia[0], pia[1]);
     await page.until(`document.getElementById('stop-editor').contentWindow.townHall.picked() === 'Pia'`, 'Pia picked in the hall');
     assert.deepEqual(await inFrame('stop-editor', `[...document.querySelectorAll('.picked')].map((el) => el.dataset.thing)`), ['Pia']);

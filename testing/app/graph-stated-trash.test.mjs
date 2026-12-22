@@ -5,7 +5,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { startApp } from '../her-app/lib.mjs';
 import { openPage } from './browser.mjs';
-import { townOf } from './town.mjs';
+import { worldOf } from './world.mjs';
 
 test('every line of What is stated has a trash can that takes that fact back', { timeout: 120000 }, async () => {
   const app = await startApp({ engine: 'typescript', port: 44115 });
@@ -14,13 +14,13 @@ test('every line of What is stated has a trash can that takes that fact back', {
     await page.size(1300, 1000);
     await page.until(`document.querySelectorAll('#stated li').length > 0`, 'What is stated');
     assert.equal(await page.run(`[...document.querySelectorAll('#stated li')].every((li) => li.querySelector('button.trash[data-unstate-said]'))`), true, 'a trash can on every line');
-    const before = await townOf(app);
+    const before = await worldOf(app);
     const link = before.links.find((l) => l.stated);
     const key = `${link.subject}|${link.property}|${link.object}`;
     assert.ok(await page.run(`!!document.querySelector('#stated [data-unstate-said="${key}"]')`), `the line ${key} has one`);
     await page.run(`document.querySelector('#stated [data-unstate-said="${key}"]').click()`);
     await page.until(`!document.querySelector('#stated [data-unstate-said="${key}"]')`, 'the line goes');
-    const after = await townOf(app);
+    const after = await worldOf(app);
     assert.ok(!after.links.some((l) => l.stated && l.subject === link.subject && l.property === link.property && l.object === link.object), 'the fact is taken back');
     // a value, too
     const value = after.values.find((v) => !v.derived);

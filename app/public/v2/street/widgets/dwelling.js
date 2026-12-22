@@ -55,7 +55,7 @@ function draw() {
         const plate = mk('g', { class: 'address-indicator' }, g);
         mk('rect', { class: 'address-plate', x: h.cx - plateW / 2, y: h.top - 25, width: plateW, height: 17, rx: 4 }, plate);
         const t = mk('text', { class: 'address', x: h.cx, y: h.top - 12.5 }, plate); t.textContent = text;
-        // Why these people live here (hover the plate, not the house): each one's reason, as the plan decided it from the town's facts.
+        // Why these people live here (hover the plate, not the house): each one's reason, as the plan decided it from the world's facts.
         why(plate, h.address, h.members.length === 1 ? 'One person lives here:' : `${h.members.length} people live here:`, { rows: h.members.map((m) => ({ id: m, chips: plan.reasons?.[m] ?? [] })) });
       }
       h.windows = [h.x + 14, h.x + h.w - 36].map((wx) => mk('rect', { class: 'window', x: wx, y: h.top + 14, width: 22, height: 20 }, g));

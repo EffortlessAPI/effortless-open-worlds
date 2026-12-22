@@ -44,12 +44,12 @@ test('a catalog that omits a widget of a picture never makes it throw, and with 
     const made = new Map();
     for (const { visualizer, template, plan } of PICTURES) {
       if (!made.has(template)) {
-        await donny.ok('POST', '/api/towns', { from: `town:${template}`, label: template });
+        await donny.ok('POST', '/api/worlds', { from: `world:${template}`, label: template });
         const home = await donny.ok('GET', '/api/home');
-        made.set(template, home.towns.find((t) => t.label === template).slug);
+        made.set(template, home.worlds.find((t) => t.label === template).slug);
       }
-      await donny.ok('POST', '/api/houses/open', { at: { town: made.get(template), number: 1 } });
-      const view = await donny.ok('GET', '/api/town');
+      await donny.ok('POST', '/api/houses/open', { at: { world: made.get(template), number: 1 } });
+      const view = await donny.ok('GET', '/api/world');
       const widgets = (await donny.ok('GET', `/api/visualizers/${visualizer}`)).widgets;
       assert.ok(Object.keys(widgets).length > 1, `${visualizer}: the catalog binds its widgets`);
       assert.doesNotThrow(() => plan(view, widgets), `${visualizer}: all of its widgets`);

@@ -8,22 +8,22 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { PROJECT, startApp, committedHub, tempDir } from '../her-app/lib.mjs';
-import { townRows } from '../../app/lib/townfile.mjs';
-import { layTown } from '../../app/lib/laytown.mjs';
+import { worldRows } from '../../app/lib/worldfile.mjs';
+import { layWorld } from '../../app/lib/layworld.mjs';
 import { openPage } from './browser.mjs';
 
 function world(file) {
   const hubPath = path.join(tempDir('family-tree-list-'), 'effortless-rulebook.json');
   fs.copyFileSync(committedHub(), hubPath);
-  const rows = townRows(fs.readFileSync(path.join(PROJECT, 'towns', file), 'utf8'), hubPath);
-  layTown({ hubPath, town: Object.fromEntries(Object.entries(rows).map(([name, data]) => [name, { data }])) });
+  const rows = worldRows(fs.readFileSync(path.join(PROJECT, 'worlds', file), 'utf8'), hubPath);
+  layWorld({ hubPath, world: Object.fromEntries(Object.entries(rows).map(([name, data]) => [name, { data }])) });
   return hubPath;
 }
 const centre = (page, selector) => page.run(`(() => { const r = document.querySelector(${JSON.stringify(selector)}).getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`);
-const edit = (app, ...ops) => app.api('POST', '/api/town/edit', { ops });
+const edit = (app, ...ops) => app.api('POST', '/api/world/edit', { ops });
 
 test('the tree is the editor: Wren is dragged out of the list of what is not drawn onto Ella and is a child there; Iris dragged onto her is a second parent', { timeout: 300000 }, async () => {
-  const app = await startApp({ port: 43461, env: { RULEBOOK_PATH: world('linden-family.town.json') } });
+  const app = await startApp({ port: 43461, env: { RULEBOOK_PATH: world('linden-family.world.json') } });
   const page = await openPage('http://127.0.0.1:43461/v2/family-tree/');
   const settled = () => page.until('window.familyTree.plan().people.every((p) => { const a = window.familyTree.at(p.id); return a && Math.abs(a.x - a.tx) < 1 && Math.abs(a.y - a.ty) < 1; })', 'everybody in place');
   try {
@@ -37,18 +37,21 @@ test('the tree is the editor: Wren is dragged out of the list of what is not dra
     await page.drag(wren[0], wren[1], ella[0], ella[1], { steps: 16 });
     await page.until('!document.getElementById("link-menu").hidden', 'the menu');
     assert.match(await page.run('document.getElementById("link-menu").textContent'), /Wren is a child of Ella/);
-    await page.run('document.querySelector("#link-menu [data-choice=child]").click()');
+    const child = await centre(page, '#link-menu [data-choice=child]');
+    await page.click(child[0], child[1]);                       // (a real press on the menu's line, as the film makes it)
     await page.until('window.familyTree.plan().people.some((p) => p.id === "Wren")', 'Wren drawn');
-    const town = await app.api('GET', '/api/town');
-    assert.ok(town.links.some((l) => l.subject === 'Ella' && l.property === 'isParentOf' && l.object === 'Wren' && l.stated), 'the link the tree states is the parent link, from Ella');
+    const world = await app.api('GET', '/api/world');
+    assert.ok(world.links.some((l) => l.subject === 'Ella' && l.property === 'isParentOf' && l.object === 'Wren' && l.stated), 'the link the tree states is the parent link, from Ella');
     await settled();
     assert.deepEqual((await page.run('window.familyTree.plan().families.find((f) => f.children.includes("Wren")).parents')), ['Ella']);
     // Iris dragged onto her: a parent too.
     const iris = await centre(page, '.person[data-person=Iris] .ring'), w2 = await centre(page, '.person[data-person=Wren] .ring');
     await page.drag(iris[0], iris[1], w2[0], w2[1], { steps: 16 });
     await page.until('!document.getElementById("link-menu").hidden', 'the second menu');
-    await page.run('document.querySelector("#link-menu [data-choice=parent]").click()');
+    const parent = await centre(page, '#link-menu [data-choice=parent]');
+    await page.click(parent[0], parent[1]);
     await page.until('window.familyTree.plan().families.some((f) => f.children.includes("Wren") && f.parents.length === 2)', 'two parents');
+    assert.ok(!(await page.run('!!document.querySelector("#card-pop iframe") && !document.getElementById("card-pop").hidden')), 'no card was opened by the drags');
     // The press that does not move still opens a card (Gus has nothing to do with it: a second newcomer waits in the list).
     await edit(app, { op: 'join', label: 'Lena', portrait: 'Lena' });
     await page.until('document.querySelector("#carried-things [data-unknown=Lena]")', 'Lena in the list');

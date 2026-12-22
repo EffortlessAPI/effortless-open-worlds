@@ -1,5 +1,5 @@
 // The versions page after "Just Rules" and "Just Data" went (owner, 2026-12-13: "There is ONLY switch to ... And then we can import facts"):
-// Switch is exactly that version with all its settings, and Pull facts takes only some kinds of facts (test: town-panel). What is left here:
+// Switch is exactly that version with all its settings, and Pull facts takes only some kinds of facts (test: world-panel). What is left here:
 // a row never moves when another version becomes current, and a switch in the line of stops goes back to the street.
 //
 // Run: node --test testing/app/take-versions.test.mjs
@@ -7,13 +7,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { startApp, tempDir, townHub } from '../her-app/lib.mjs';
+import { startApp, tempDir, worldHub } from '../her-app/lib.mjs';
 import { openPage } from './browser.mjs';
 
 const PORT = 43253;
 const env = () => {
-  const dir = tempDir('towns-take-'), file = path.join(dir, path.basename(townHub()));
-  fs.copyFileSync(townHub(), file);
+  const dir = tempDir('worlds-take-'), file = path.join(dir, path.basename(worldHub()));
+  fs.copyFileSync(worldHub(), file);
   return { RULEBOOK_PATH: file };
 };
 const facts = async (app) => (await app.api('GET', '/api/rows')).Statements.filter((r) => r.IsStated).map((r) => r.StatementId).sort();
@@ -31,9 +31,9 @@ test('every row of the versions page is as tall, and the current row holds the s
   try {
     await page.size(1300, 900);
     await app.api('POST', '/api/facts', { subject: 'Dax', property: 'isFriendOf', object: 'Tessa' });
-    await app.api('POST', '/api/town-admin/save', { name: 'Tessa is a friend of Dax' });
+    await app.api('POST', '/api/world-admin/save', { name: 'Tessa is a friend of Dax' });
     await app.api('POST', '/api/facts', { subject: 'Tessa', property: 'isFriendOf', object: 'Otto' });
-    await app.api('POST', '/api/town-admin/save', { name: 'Tessa is a friend of Otto as well' });
+    await app.api('POST', '/api/world-admin/save', { name: 'Tessa is a friend of Otto as well' });
     await page.run('location.reload()');
     await page.until(`document.querySelectorAll('#list tr').length === 3 && document.querySelector('#list tr.here td').textContent === 'v3'`, 'three versions, at v3');
     await new Promise((r) => setTimeout(r, 1500));   // (the header finishes drawing its line under the page: measured before that, the rows were 36 px higher than after the switch)
@@ -46,15 +46,15 @@ test('every row of the versions page is as tall, and the current row holds the s
   } finally { await page.close(); app.stop(); }
 });
 
-// Changing to a version goes back to the street (owner, 2026-12-13): in the line of stops a Switch ends on the first stop, where the town is as that version says it.
-// Since 2026-12-20 that is the world's first view, at its id (the tests' town's is Street).
+// Changing to a version goes back to the street (owner, 2026-12-13): in the line of stops a Switch ends on the first stop, where the world is as that version says it.
+// Since 2026-12-20 that is the world's first view, at its id (the tests' world's is Street).
 test('switching to a version in the line of stops goes back to the street, on that version', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT + 7, env: env() });
   const page = await openPage(`http://127.0.0.1:${PORT + 7}/versions.html`);
   try {
     await page.size(1300, 900);
     await app.api('POST', '/api/facts', { subject: 'Dax', property: 'isFriendOf', object: 'Tessa' });
-    await app.api('POST', '/api/town-admin/save', { name: 'Tessa is a friend of Dax' });
+    await app.api('POST', '/api/world-admin/save', { name: 'Tessa is a friend of Dax' });
     await page.run('location.reload()');
     await page.until(`document.querySelectorAll('#list tr').length === 2 && document.querySelector('#list tr.here td').textContent === 'v2'`, 'two versions, at v2');
     await page.run(`document.querySelector('[data-switch="1"]').click()`);

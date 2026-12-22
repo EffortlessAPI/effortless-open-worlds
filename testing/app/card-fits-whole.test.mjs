@@ -7,15 +7,15 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { PROJECT, startApp, committedHub, tempDir } from '../her-app/lib.mjs';
-import { townRows } from '../../app/lib/townfile.mjs';
-import { layTown } from '../../app/lib/laytown.mjs';
+import { worldRows } from '../../app/lib/worldfile.mjs';
+import { layWorld } from '../../app/lib/layworld.mjs';
 import { openPage } from './browser.mjs';
 
 function world() {
   const hubPath = path.join(tempDir('card-fits-'), 'effortless-rulebook.json');
   fs.copyFileSync(committedHub(), hubPath);
-  const rows = townRows(fs.readFileSync(path.join(PROJECT, 'towns', 'family-fair.town.json'), 'utf8'), hubPath);
-  layTown({ hubPath, town: Object.fromEntries(Object.entries(rows).map(([n, data]) => [n, { data }])) });
+  const rows = worldRows(fs.readFileSync(path.join(PROJECT, 'worlds', 'family-fair.world.json'), 'utf8'), hubPath);
+  layWorld({ hubPath, world: Object.fromEntries(Object.entries(rows).map(([n, data]) => [n, { data }])) });
   return hubPath;
 }
 
@@ -25,7 +25,7 @@ for (const [port, W, H, label] of [[43477, 1800, 979, 'the film\'s size'], [4347
   try {
     await page.size(W, H);
     await page.until(`location.href.startsWith('http') && document.readyState === 'complete'`, 'the page');
-    await page.run(`localStorage.setItem('towns.stops.split.Fair', JSON.stringify({ left: null, max: 'left' }))`);
+    await page.run(`localStorage.setItem('worlds.stops.split.Fair', JSON.stringify({ left: null, max: 'left' }))`);
     await page.run(`location.reload()`);
     await page.until(`(() => { const d = document.getElementById('stop-editor')?.contentDocument; return d && d.defaultView.fair?.plan() && d.querySelector('.ride .pencil'); })()`, 'the fair');
     await new Promise((r) => setTimeout(r, 2500));

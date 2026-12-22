@@ -1,7 +1,7 @@
 """What the generated tables are held to, asked of the platform's own runtime (app/platform).
 
     python3 platform.py tables <stored-rulebook.json> <out.json>
-        The town as tables with their reasoning, as the build step `towntables` writes it: the same call, with the same
+        The world as tables with their reasoning, as the build step `worldtables` writes it: the same call, with the same
         options (no rule concludes a self link; a switch for each property).
 
     python3 platform.py reasoner <stored-rulebook.json> <tables.json>
@@ -60,9 +60,9 @@ def reasoner(stored: Path, tables: Path) -> dict:
     import owlrl
     from rdflib import Graph, OWL, RDF, URIRef
     from rdflib.compare import graph_diff, isomorphic, to_isomorphic
-    first = rto.forms(json.loads(stored.read_text(encoding="utf-8")), "town")["town.ttl"]
+    first = rto.forms(json.loads(stored.read_text(encoding="utf-8")), "world")["world.ttl"]
     model = json.loads(tables.read_text(encoding="utf-8"))
-    back = rto.forms(json.loads(json.dumps(model)), "town")["town.ttl"]
+    back = rto.forms(json.loads(json.dumps(model)), "world")["world.ttl"]
     a, b = without_notes(first), without_notes(back)
     same = isomorphic(a, b)
     differences = []
@@ -98,7 +98,7 @@ def defined(stored: Path, without_distinct: bool) -> dict:
         if not answer["ran"]:
             return answer
         if not answer["consistent"]:
-            raise SystemExit("HermiT says the town with its definitions is inconsistent")
+            raise SystemExit("HermiT says the world with its definitions is inconsistent")
         return {name: sorted({local(s) for s, p, o in answer["assertions"] if local(o) == name and p.endswith("#type")}) for name in names}
 
     classes = members(turtle)
@@ -108,7 +108,7 @@ def defined(stored: Path, without_distinct: bool) -> dict:
     if without_distinct:
         plain, cut = re.subn(r"\[\] a owl:AllDifferent ;\n\s+owl:distinctMembers \([^)]*\) \.\n", "", turtle)
         if cut != 1:
-            raise SystemExit("the town's OWL with its definitions declares no individuals distinct: nothing to take away")
+            raise SystemExit("the world's OWL with its definitions declares no individuals distinct: nothing to take away")
         out["withoutDistinct"] = members(plain)
     return out
 

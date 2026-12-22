@@ -1,11 +1,11 @@
-// The left side of the stop Postgres database (stop-tables.html): the town's tables, as the platform writes them from the
+// The left side of the stop Postgres database (stop-tables.html): the world's tables, as the platform writes them from the
 // stored rulebook's rows (GET /api/tables/view: each table with its fields and every value the request's engine computed).
 //
-// The page lists them one at a time, the way a database tool shows a database. It decides nothing about the town: what a
+// The page lists them one at a time, the way a database tool shows a database. It decides nothing about the world: what a
 // table is, which of its fields says a fact was stated and which column of the individuals is which property are rows of
 // the tables' own (ERBTables, ERBFields, ERBFactSources: the platform's Schema rows and its contract), read here. A stored
-// cell that says a fact is ticked or typed like any other fact of the town: the change is sent as the fact it is
-// (POST /api/town/edit: state or unstate), and the stored rulebook is what changes. Every other cell is read.
+// cell that says a fact is ticked or typed like any other fact of the world: the change is sent as the fact it is
+// (POST /api/world/edit: state or unstate), and the stored rulebook is what changes. Every other cell is read.
 (function () {
   const $ = (id) => document.getElementById(id);
   const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -19,7 +19,7 @@
     quiet: () => document.activeElement?.matches?.('#model input[type="text"], #model input[type="number"]') === true,
   });
   const T = (key, values = {}) => {
-    if (V.texts[key] == null) throw new Error(`The rulebook has no town text "${key}"`);
+    if (V.texts[key] == null) throw new Error(`The rulebook has no world text "${key}"`);
     return V.texts[key].replace(/\{(\w+)\}/g, (_, k) => values[k]);
   };
   async function api(method, url, body) {
@@ -30,7 +30,7 @@
   }
   const table = (name) => V.tables.find((t) => t.name === name);
   const rowsOf = (name) => table(name)?.rows || [];
-  // The tables' own account of themselves: which are the town's (a Schema row each), where each kind of fact is stated,
+  // The tables' own account of themselves: which are the world's (a Schema row each), where each kind of fact is stated,
   // and which stored column of the individuals is a class said of them or a value they say.
   const schemaRows = () => rowsOf('ERBTables');
   const sources = (name) => rowsOf('ERBFactSources').filter((s) => s.TableName === name);
@@ -47,7 +47,7 @@
     if (column) return (value, was) => (blank(value) ? { op: 'unstate', subject: row[t.key], property: column.OntologyLabel, value: was } : { op: 'state', subject: row[t.key], property: column.OntologyLabel, value });
     return null;
   }
-  // The property a class is said with (is a): the one the town's own answer names for its class facts.
+  // The property a class is said with (is a): the one the world's own answer names for its class facts.
   const classProperty = () => V.classProperty;
   // A candidate row is a row of a table of links (every pair a fact could be about): it is in use when a fact of it holds or is stated.
   // The rows of any other table (the individuals above all) are what they are, and are all listed.
@@ -61,7 +61,7 @@
     const text = f.datatype === 'boolean' ? (v === true ? '✓' : v === false ? T('value-no') : '') : (v ?? '');
     return `<td class="${f.stored ? '' : 'computed'}" title="${esc(f.formula || '')}">${f.stored ? esc(text) : `<span data-er-dag="${esc(t.name)}.${esc(f.name)}" data-er-row="${esc(row[t.key])}">${esc(text)}</span>`}</td>`;
   }
-  // A row to add, where a row is a fact a reader can state: a link between two of the town's individuals in the table of its
+  // A row to add, where a row is a fact a reader can state: a link between two of the world's individuals in the table of its
   // property (the table's own Schema row says which property, and which fields are its two ends), or somebody new in the
   // table of the individuals. What is added is the fact, stated; the row is then the platform's to write.
   const people = () => { const home = schemaRows().find((r) => r.OntologyRole === 'individuals'); if (!home) return null; const t = table(home.TableName), label = columnsOf(home.TableName).find((f) => f.OntologyRole === 'label')?.FieldName; return { t, label }; };
@@ -100,10 +100,10 @@
     render();
   }
   const act = async (fn) => { H.say(''); try { await fn(); } catch (e) { console.error(e); H.say(e.message, true); await load().catch(() => {}); } };
-  // A change of the town made here: sent as the fact it is; the tables are then written again from the stored rulebook, and
-  // the page beside this one (the town's graph) looks at once.
+  // A change of the world made here: sent as the fact it is; the tables are then written again from the stored rulebook, and
+  // the page beside this one (the world's graph) looks at once.
   async function change(op) {
-    await api('POST', '/api/town/edit', { ops: [op] });
+    await api('POST', '/api/world/edit', { ops: [op] });
     await load();
     await H.refresh();
     if (window.parent !== window) window.parent.postMessage({ type: 'erb-changed', reload: true }, location.origin);

@@ -1,10 +1,10 @@
-// The Family Tree (see index.html): the world's families drawn as a family tree, from the world's own answer (GET /api/town). What it draws is plan.js's,
+// The Family Tree (see index.html): the world's families drawn as a family tree, from the world's own answer (GET /api/world). What it draws is plan.js's,
 // from the terms the catalog binds to its widgets (GET /api/visualizers/FamilyTree); this file draws the plan and keeps it gently moving: the tree's canopy
 // sways, a leaf falls, the people breathe, and somebody whose place in the tree changed walks to it. Nothing is stored here and nothing about the facts is
 // decided here: who is a parent of whom, who is married to whom, who is an ancestor or a grandparent of whom are the world's (stated, or concluded by its
 // rules), and a change to the world (any page, the graph beside a stop) is picked up within a couple of seconds.
 //
-// What it writes, through POST /api/town/edit, the pages' own way: one person dragged onto another opens a small menu of the links the tree draws (a parent,
+// What it writes, through POST /api/world/edit, the pages' own way: one person dragged onto another opens a small menu of the links the tree draws (a parent,
 // a child, a spouse, a sibling), and the one picked is stated. A click picks somebody: every ancestor the world says they have lights gold, a grandparent
 // is marked, their descendants light green. Taking a link back is the card's (the pencil on a head).
 //
@@ -336,7 +336,7 @@ function syncPicked() {
   box.hidden = false;
   if (!picked || !plan.lineage[picked]) { box.innerHTML = `<span class="none">${esc(words('tree-lineage-hint'))}</span>`; return; }
   const chips = (ids, k) => (ids.length ? ids.map((x) => `<span class="chip ${k}" data-${k}="${esc(x)}">${esc(labelOf(x))}</span>`).join('') : `<span class="none">${esc(words('tree-lineage-none'))}</span>`);
-  // A lineage kind the world's ontology does not have yet is offered: one press brings it in (the world's own switch, as the Town panel's tick is).
+  // A lineage kind the world's ontology does not have yet is offered: one press brings it in (the world's own switch, as the World panel's tick is).
   const out = [['ancestorOf', plan.terms.ancestorOf], ['grandparentOf', plan.terms.grandparentOf]].filter(([role]) => !plan.lineageIn[role]);
   box.innerHTML = `<b>${esc(labelOf(picked))}</b> · ${esc(words('tree-lineage-ancestors'))} ${chips(lin.ancestors, 'ancestor')} · ${esc(words('tree-lineage-grandparents'))} ${chips(lin.grandparents, 'grandparent')} · ${esc(words('tree-lineage-descendants'))} ${chips(lin.descendants, 'descendant')}`
     + out.map(([role, term]) => ` <button type="button" class="bring-in" data-bring-in="${esc(term)}" title="${esc(words('tree-out', { kind: wordsOf(term) }))}">${esc(words('tree-bring-in', { kind: wordsOf(term) }))}</button>`).join('');
@@ -414,9 +414,9 @@ function hideMenu() { menu.hidden = true; }
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hideMenu(); });
 document.addEventListener('pointerdown', (e) => { if (!menu.hidden && !menu.contains(e.target)) hideMenu(); }, true);
 async function edit(ops) {
-  const res = await fetch('/api/town/edit', { method: 'POST', headers: { 'content-type': 'application/json', ...headers() }, body: JSON.stringify({ ops }) });
+  const res = await fetch('/api/world/edit', { method: 'POST', headers: { 'content-type': 'application/json', ...headers() }, body: JSON.stringify({ ops }) });
   const body = await res.json();
-  if (!res.ok) throw new Error(body.error || `/api/town/edit answered ${res.status}`);
+  if (!res.ok) throw new Error(body.error || `/api/world/edit answered ${res.status}`);
   await look();
   tellParent();
 }
@@ -446,9 +446,9 @@ function carriedList() {
 
 // ------------------------------------------------------------------------------------------------ the world, looked at every couple of seconds
 async function look() {
-  const res = await fetch('/api/town', { headers: headers() });
+  const res = await fetch('/api/world', { headers: headers() });
   const next = await res.json();
-  if (!res.ok) throw new Error(next.error || `/api/town answered ${res.status}`);
+  if (!res.ok) throw new Error(next.error || `/api/world answered ${res.status}`);
   view = next;
   const p = familyTreePlan(view, BINDINGS), key = JSON.stringify([p, view.world?.Label, view.texts?.['tree-title'], view.properties?.map((x) => x.Label)]);
   Card.lookAgain();

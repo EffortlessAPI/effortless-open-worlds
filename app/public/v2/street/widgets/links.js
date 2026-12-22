@@ -1,10 +1,10 @@
-// Links on hover: the links the town's graph beside a stop asks for (erb-links) drawn between the people and the buildings as they move,
+// Links on hover: the links the world's graph beside a stop asks for (erb-links) drawn between the people and the buildings as they move,
 // the way the graph draws them (stated solid, concluded dashed, a contradiction red, several fanned apart). The links are the graph's own, handed over by message.
 import { mk, clear } from '../scene/svg.js';
 import { DY } from '../scene/constants.js';
 
 let S, layers, people;
-// ---- the links the town's graph beside a stop asks for (erb-links): every link of a name pointed at there, the one link of a
+// ---- the links the world's graph beside a stop asks for (erb-links): every link of a name pointed at there, the one link of a
 // predicate pointed at, and the links of the lines marked with Ctrl-click. They are drawn here between the people (and the schools
 // and buildings) as they move, the way the graph draws them: a straight line with an arrow to its object and its words beside it, a
 // stated link solid, a concluded one dashed, a contradiction red, and several between the same two fanned apart. The links are the

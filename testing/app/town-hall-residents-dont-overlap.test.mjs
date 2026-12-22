@@ -6,15 +6,15 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { PROJECT, startApp, committedHub, tempDir } from '../her-app/lib.mjs';
-import { townRows } from '../../app/lib/townfile.mjs';
-import { layTown } from '../../app/lib/laytown.mjs';
+import { worldRows } from '../../app/lib/worldfile.mjs';
+import { layWorld } from '../../app/lib/layworld.mjs';
 import { openPage } from './browser.mjs';
 
 function townHall() {
   const hubPath = path.join(tempDir('hall-labels-'), 'effortless-rulebook.json');
   fs.copyFileSync(committedHub(), hubPath);
-  const rows = townRows(fs.readFileSync(path.join(PROJECT, 'towns', 'town-hall.town.json'), 'utf8'), hubPath);
-  layTown({ hubPath, town: Object.fromEntries(Object.entries(rows).map(([n, data]) => [n, { data }])) });
+  const rows = worldRows(fs.readFileSync(path.join(PROJECT, 'worlds', 'town-hall.world.json'), 'utf8'), hubPath);
+  layWorld({ hubPath, world: Object.fromEntries(Object.entries(rows).map(([n, data]) => [n, { data }])) });
   return hubPath;
 }
 
@@ -24,7 +24,7 @@ test('two residents in one ward: their "represented by" labels (and their pictur
   try {
     await page.size(1500, 900);
     await page.until('window.townHall?.plan() && document.querySelectorAll(".person .rep").length >= 2', 'the residents');
-    await app.api('POST', '/api/town/edit', { ops: [{ op: 'state', subject: 'Pia', property: 'livesInWard', object: 'SouthWard' }, { op: 'unstate', subject: 'Pia', property: 'livesInWard', object: 'NorthWard' }] });
+    await app.api('POST', '/api/world/edit', { ops: [{ op: 'state', subject: 'Pia', property: 'livesInWard', object: 'SouthWard' }, { op: 'unstate', subject: 'Pia', property: 'livesInWard', object: 'NorthWard' }] });
     await page.until(`window.townHall.plan().residents.every((r) => r.ward === 'SouthWard')`, 'both residents in the South Ward');
     await page.until(`['Pia', 'Tomas'].every((id) => { const a = window.townHall.at(id); return a.x === a.tx && a.y === a.ty; })`, 'both have walked to their places');
     const labels = await page.run(`[...document.querySelectorAll('.person[data-person] .rep')].filter((t) => t.textContent).map((t) => { const r = t.getBoundingClientRect(); return { who: t.closest('.person').dataset.person, x: r.x, r: r.right, y: r.y, b: r.bottom }; })`);
@@ -43,8 +43,8 @@ test('four residents of one ward (two arrive late): no label is printed over ano
   try {
     await page.size(1500, 900);
     await page.until('window.townHall?.plan() && document.querySelectorAll(".person .rep").length >= 2', 'the residents');
-    await app.api('POST', '/api/town/edit', { ops: [{ op: 'join', label: 'Ana' }, { op: 'join', label: 'Ben' }] });
-    await app.api('POST', '/api/town/edit', { ops: ['Ana', 'Ben'].map((who) => ({ op: 'state', subject: who, property: 'livesInWard', object: 'SouthWard' })) });
+    await app.api('POST', '/api/world/edit', { ops: [{ op: 'join', label: 'Ana' }, { op: 'join', label: 'Ben' }] });
+    await app.api('POST', '/api/world/edit', { ops: ['Ana', 'Ben'].map((who) => ({ op: 'state', subject: who, property: 'livesInWard', object: 'SouthWard' })) });
     await page.until(`['Ivo', 'Tomas', 'Ana', 'Ben'].every((id) => { const a = window.townHall.at(id); return a && a.x === a.tx && a.y === a.ty; })`, 'all four have walked to their places');
     await page.until(`document.querySelectorAll('.person[data-person=Ben] .rep').length && document.querySelector('.person[data-person=Ben] .rep').textContent`, 'Ben is represented');
     const boxes = await page.run(`[...document.querySelectorAll('.person[data-person]')].filter((p) => ['Ivo', 'Tomas', 'Ana', 'Ben'].includes(p.dataset.person)).map((p) => { const rect = (e) => { const r = e.getBoundingClientRect(); return { x: r.x, r: r.right, y: r.y, b: r.bottom }; }; return { who: p.dataset.person, label: rect(p.querySelector('.rep')), head: rect(p.querySelector('.ring')) }; })`);

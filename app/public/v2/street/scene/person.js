@@ -1,4 +1,4 @@
-// A person as every visualizer draws one: a big head on a small body (the town's look). The body is a coat of the person's own colour (from their id),
+// A person as every visualizer draws one: a big head on a small body (the world's look). The body is a coat of the person's own colour (from their id),
 // with arms and legs a visualizer swings as it likes; the head (a ring and the picture) is the visualizer's own, drawn after it so it is over the body.
 import { mk } from './svg.js';
 

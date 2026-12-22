@@ -1106,22 +1106,22 @@ RETURNS TEXT AS $$
   SELECT (SELECT label FROM graphs WHERE graph_id = p_graph_id);
 $$ LANGUAGE sql STABLE;
 
--- get_graphs_town_description
--- Helper function: Get TownDescription from Graphs by GraphId
+-- get_graphs_world_description
+-- Helper function: Get WorldDescription from Graphs by GraphId
 -- Used for join-free cross-table references in aggregations
 
-CREATE OR REPLACE FUNCTION get_graphs_town_description(p_graph_id TEXT)
+CREATE OR REPLACE FUNCTION get_graphs_world_description(p_graph_id TEXT)
 RETURNS TEXT AS $$
-  SELECT (SELECT town_description FROM graphs WHERE graph_id = p_graph_id);
+  SELECT (SELECT world_description FROM graphs WHERE graph_id = p_graph_id);
 $$ LANGUAGE sql STABLE;
 
--- get_graphs_town_source
--- Helper function: Get TownSource from Graphs by GraphId
+-- get_graphs_world_source
+-- Helper function: Get WorldSource from Graphs by GraphId
 -- Used for join-free cross-table references in aggregations
 
-CREATE OR REPLACE FUNCTION get_graphs_town_source(p_graph_id TEXT)
+CREATE OR REPLACE FUNCTION get_graphs_world_source(p_graph_id TEXT)
 RETURNS TEXT AS $$
-  SELECT (SELECT town_source FROM graphs WHERE graph_id = p_graph_id);
+  SELECT (SELECT world_source FROM graphs WHERE graph_id = p_graph_id);
 $$ LANGUAGE sql STABLE;
 
 -- get_graphs_world_type
@@ -2653,14 +2653,14 @@ RETURNS TEXT AS $$
   SELECT ((SELECT NULLIF(page_text_id, '') FROM page_texts WHERE page_text_id = p_page_text_id))::text;
 $$ LANGUAGE sql STABLE;
 
--- calc_town_texts_name
--- Field: TownTexts.Name
+-- calc_world_texts_name
+-- Field: WorldTexts.Name
 -- Type: calculated | DataType: string | Returns: TEXT
 
 
-CREATE OR REPLACE FUNCTION calc_town_texts_name(p_town_text_id TEXT)
+CREATE OR REPLACE FUNCTION calc_world_texts_name(p_world_text_id TEXT)
 RETURNS TEXT AS $$
-  SELECT ((SELECT NULLIF(town_text_id, '') FROM town_texts WHERE town_text_id = p_town_text_id))::text;
+  SELECT ((SELECT NULLIF(world_text_id, '') FROM world_texts WHERE world_text_id = p_world_text_id))::text;
 $$ LANGUAGE sql STABLE;
 
 -- calc_engines_name
@@ -2740,14 +2740,14 @@ RETURNS TEXT AS $$
   SELECT ((SELECT NULLIF(label, '') FROM street_features WHERE street_feature_id = p_street_feature_id))::text;
 $$ LANGUAGE sql STABLE;
 
--- calc_town_templates_name
--- Field: TownTemplates.Name
+-- calc_world_templates_name
+-- Field: WorldTemplates.Name
 -- Type: calculated | DataType: string | Returns: TEXT
 
 
-CREATE OR REPLACE FUNCTION calc_town_templates_name(p_town_template_id TEXT)
+CREATE OR REPLACE FUNCTION calc_world_templates_name(p_world_template_id TEXT)
 RETURNS TEXT AS $$
-  SELECT ((SELECT NULLIF(label, '') FROM town_templates WHERE town_template_id = p_town_template_id))::text;
+  SELECT ((SELECT NULLIF(label, '') FROM world_templates WHERE world_template_id = p_world_template_id))::text;
 $$ LANGUAGE sql STABLE;
 
 -- get_engines_label
@@ -2795,31 +2795,31 @@ RETURNS INTEGER AS $$
   SELECT (SELECT sort_order FROM engines WHERE engine_id = p_engine_id);
 $$ LANGUAGE sql STABLE;
 
--- get_towns_label
--- Helper function: Get Label from Towns by TownId
+-- get_worlds_label
+-- Helper function: Get Label from Worlds by WorldId
 -- Used for join-free cross-table references in aggregations
 
-CREATE OR REPLACE FUNCTION get_towns_label(p_town_id TEXT)
+CREATE OR REPLACE FUNCTION get_worlds_label(p_world_id TEXT)
 RETURNS TEXT AS $$
-  SELECT (SELECT label FROM towns WHERE town_id = p_town_id);
+  SELECT (SELECT label FROM worlds WHERE world_id = p_world_id);
 $$ LANGUAGE sql STABLE;
 
--- get_towns_created_at
--- Helper function: Get CreatedAt from Towns by TownId
+-- get_worlds_created_at
+-- Helper function: Get CreatedAt from Worlds by WorldId
 -- Used for join-free cross-table references in aggregations
 
-CREATE OR REPLACE FUNCTION get_towns_created_at(p_town_id TEXT)
+CREATE OR REPLACE FUNCTION get_worlds_created_at(p_world_id TEXT)
 RETURNS TIMESTAMPTZ AS $$
-  SELECT (SELECT created_at FROM towns WHERE town_id = p_town_id);
+  SELECT (SELECT created_at FROM worlds WHERE world_id = p_world_id);
 $$ LANGUAGE sql STABLE;
 
--- get_towns_started_from
--- Helper function: Get StartedFrom from Towns by TownId
+-- get_worlds_started_from
+-- Helper function: Get StartedFrom from Worlds by WorldId
 -- Used for join-free cross-table references in aggregations
 
-CREATE OR REPLACE FUNCTION get_towns_started_from(p_town_id TEXT)
+CREATE OR REPLACE FUNCTION get_worlds_started_from(p_world_id TEXT)
 RETURNS TEXT AS $$
-  SELECT (SELECT started_from FROM towns WHERE town_id = p_town_id);
+  SELECT (SELECT started_from FROM worlds WHERE world_id = p_world_id);
 $$ LANGUAGE sql STABLE;
 
 -- calc_rulebook_versions_name
@@ -3456,14 +3456,14 @@ RETURNS BOOLEAN AS $$
   SELECT (SELECT is_active FROM app_users WHERE app_user_id = p_app_user_id);
 $$ LANGUAGE sql STABLE;
 
--- calc_towns_name
--- Field: Towns.Name
+-- calc_worlds_name
+-- Field: Worlds.Name
 -- Type: calculated | DataType: string | Returns: TEXT
 
 
-CREATE OR REPLACE FUNCTION calc_towns_name(p_town_id TEXT)
+CREATE OR REPLACE FUNCTION calc_worlds_name(p_world_id TEXT)
 RETURNS TEXT AS $$
-  SELECT ((SELECT NULLIF(label, '') FROM towns WHERE town_id = p_town_id))::text;
+  SELECT ((SELECT NULLIF(label, '') FROM worlds WHERE world_id = p_world_id))::text;
 $$ LANGUAGE sql STABLE;
 
 -- ============================================================================
@@ -5213,12 +5213,12 @@ DROP TRIGGER IF EXISTS erb_memo_upd ON page_texts;
 DROP TRIGGER IF EXISTS erb_memo_del ON page_texts;
 DROP TRIGGER IF EXISTS erb_memo_trunc ON page_texts;
 DROP TRIGGER IF EXISTS erb_memo_old ON page_texts;
-DROP TRIGGER IF EXISTS erb_memo_invalidate ON town_texts;
-DROP TRIGGER IF EXISTS erb_memo_ins ON town_texts;
-DROP TRIGGER IF EXISTS erb_memo_upd ON town_texts;
-DROP TRIGGER IF EXISTS erb_memo_del ON town_texts;
-DROP TRIGGER IF EXISTS erb_memo_trunc ON town_texts;
-DROP TRIGGER IF EXISTS erb_memo_old ON town_texts;
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON world_texts;
+DROP TRIGGER IF EXISTS erb_memo_ins ON world_texts;
+DROP TRIGGER IF EXISTS erb_memo_upd ON world_texts;
+DROP TRIGGER IF EXISTS erb_memo_del ON world_texts;
+DROP TRIGGER IF EXISTS erb_memo_trunc ON world_texts;
+DROP TRIGGER IF EXISTS erb_memo_old ON world_texts;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON engines;
 DROP TRIGGER IF EXISTS erb_memo_ins ON engines;
 DROP TRIGGER IF EXISTS erb_memo_upd ON engines;
@@ -5249,12 +5249,12 @@ DROP TRIGGER IF EXISTS erb_memo_upd ON street_features;
 DROP TRIGGER IF EXISTS erb_memo_del ON street_features;
 DROP TRIGGER IF EXISTS erb_memo_trunc ON street_features;
 DROP TRIGGER IF EXISTS erb_memo_old ON street_features;
-DROP TRIGGER IF EXISTS erb_memo_invalidate ON town_templates;
-DROP TRIGGER IF EXISTS erb_memo_ins ON town_templates;
-DROP TRIGGER IF EXISTS erb_memo_upd ON town_templates;
-DROP TRIGGER IF EXISTS erb_memo_del ON town_templates;
-DROP TRIGGER IF EXISTS erb_memo_trunc ON town_templates;
-DROP TRIGGER IF EXISTS erb_memo_old ON town_templates;
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON world_templates;
+DROP TRIGGER IF EXISTS erb_memo_ins ON world_templates;
+DROP TRIGGER IF EXISTS erb_memo_upd ON world_templates;
+DROP TRIGGER IF EXISTS erb_memo_del ON world_templates;
+DROP TRIGGER IF EXISTS erb_memo_trunc ON world_templates;
+DROP TRIGGER IF EXISTS erb_memo_old ON world_templates;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON rulebook_versions;
 DROP TRIGGER IF EXISTS erb_memo_ins ON rulebook_versions;
 DROP TRIGGER IF EXISTS erb_memo_upd ON rulebook_versions;
@@ -5399,9 +5399,9 @@ DROP TRIGGER IF EXISTS erb_memo_upd ON app_roles;
 DROP TRIGGER IF EXISTS erb_memo_del ON app_roles;
 DROP TRIGGER IF EXISTS erb_memo_trunc ON app_roles;
 DROP TRIGGER IF EXISTS erb_memo_old ON app_roles;
-DROP TRIGGER IF EXISTS erb_memo_invalidate ON towns;
-DROP TRIGGER IF EXISTS erb_memo_ins ON towns;
-DROP TRIGGER IF EXISTS erb_memo_upd ON towns;
-DROP TRIGGER IF EXISTS erb_memo_del ON towns;
-DROP TRIGGER IF EXISTS erb_memo_trunc ON towns;
-DROP TRIGGER IF EXISTS erb_memo_old ON towns;
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON worlds;
+DROP TRIGGER IF EXISTS erb_memo_ins ON worlds;
+DROP TRIGGER IF EXISTS erb_memo_upd ON worlds;
+DROP TRIGGER IF EXISTS erb_memo_del ON worlds;
+DROP TRIGGER IF EXISTS erb_memo_trunc ON worlds;
+DROP TRIGGER IF EXISTS erb_memo_old ON worlds;

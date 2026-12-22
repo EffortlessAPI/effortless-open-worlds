@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="railway.css">
 <script>if (self !== top) { document.documentElement.classList.add('in-frame'); }</script>
 </head>
-<!-- The Railway, a visualizer of a world of type Town: a line of stations in a valley drawn from the world's own answer (GET /api/town). Which classes and
+<!-- The Railway, a visualizer of a world of type Town: a line of stations in a valley drawn from the world's own answer (GET /api/world). Which classes and
      kinds of fact it draws are the catalog's (GET /api/visualizers/Railway: its widgets and the terms each binds); plan.js reads what holds, and railway.js
      draws it and keeps the trains running. The picture is the editor: one fact a gesture (railway.js: track laid by a drag between stations, a new stop
      by a drag onto open ground, a train put at a station, something of the list joined to a station, a piece of track clicked away). -->
@@ -31,7 +31,7 @@
     <svg id="railway" role="img" aria-label="The railway: its stations, the track between them and the trains on it" preserveAspectRatio="xMidYMid meet"></svg>
   </div>
 </main>
-<script src="/v2/town-tools.js"></script>
+<script src="/v2/world-tools.js"></script>
 <script type="module" src="railway.js"></script>
 </body>
 </html>

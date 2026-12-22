@@ -1,4 +1,4 @@
-// The town's graph lays out any kind of world, not only a family (owner, 2026-12-19, of Rosa's Garage standing in a plain grid: "make it generic
+// The world's graph lays out any kind of world, not only a family (owner, 2026-12-19, of Rosa's Garage standing in a plain grid: "make it generic
 // so that it just groups things by their is-a type - rather than in a grid. The graph is not visualizer specific ... I want to be able to tackle
 // lots of different domains"). Until this date only a link whose property has a Lineage (is parent of) placed anybody, so a world with no family
 // stood in rows of six in the order it was written. Now a stated link points down the picture, things of one type share a row and stand together,
@@ -10,17 +10,17 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { startApp, committedTown, PROJECT } from '../her-app/lib.mjs';
-import { layTown } from '../../app/lib/laytown.mjs';
-import { townRows } from '../../app/lib/townfile.mjs';
+import { startApp, committedWorld, PROJECT } from '../her-app/lib.mjs';
+import { layWorld } from '../../app/lib/layworld.mjs';
+import { worldRows } from '../../app/lib/worldfile.mjs';
 import { openPage } from './browser.mjs';
 
 const PORT = 43874;
 
 function garage() {
-  const hub = committedTown();
-  const rows = townRows(JSON.parse(fs.readFileSync(path.join(PROJECT, 'towns', 'rosas-garage.town.json'), 'utf8')), hub);
-  layTown({ hubPath: hub, town: Object.fromEntries(Object.entries(rows).map(([k, v]) => [k, { data: v }])) });
+  const hub = committedWorld();
+  const rows = worldRows(JSON.parse(fs.readFileSync(path.join(PROJECT, 'worlds', 'rosas-garage.world.json'), 'utf8')), hub);
+  layWorld({ hubPath: hub, world: Object.fromEntries(Object.entries(rows).map(([k, v]) => [k, { data: v }])) });
   return hub;
 }
 
@@ -46,7 +46,7 @@ test('Rosa\'s Garage stands by what points at what and by type, the classes unde
     const lowest = Math.max(...individuals.map(y));
     for (const c of classes) assert.ok(y(c) > lowest, `${c} stands under everybody: ${where}`);
     assert.ok(y('class:Mechanic') < y('class:Person') && y('class:Car') < y('class:Vehicle'), `a broader class stands under its kinds: ${where}`);
-    // Not a grid: a row is not filled six at a time in the order the town was written.
+    // Not a grid: a row is not filled six at a time in the order the world was written.
     assert.notEqual(y('Rosa'), y('RosasGarage'), 'not the old grid');
     // Everything drawn is inside the picture: the lines, their words and the faces.
     const cut = await page.run(`(() => { const svg = document.querySelector('#graph'), vb = svg.viewBox.baseVal, out = [];

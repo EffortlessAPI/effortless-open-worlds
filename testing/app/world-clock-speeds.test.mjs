@@ -17,6 +17,6 @@ test('the clock box offers 1, 2, 5, 10 (and 60), each setting the world\'s speed
     await page.until(`!document.querySelector('.world-clock [data-speed="5"]').disabled`, 'the 5 times button ready');
     await page.run(`document.querySelector('.world-clock [data-speed="5"]').click()`);
     await page.until(`document.querySelector('.world-clock [data-speed="5"]').classList.contains('on')`, '5 times on');
-    assert.equal(Number((await app.api('GET', '/api/town')).clock.speed), 5);
+    assert.equal(Number((await app.api('GET', '/api/world')).clock.speed), 5);
   } finally { await page.close(); app.stop(); }
 });

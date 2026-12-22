@@ -7,22 +7,22 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { PROJECT, startApp, committedHub, tempDir } from '../her-app/lib.mjs';
-import { townRows } from '../../app/lib/townfile.mjs';
-import { layTown } from '../../app/lib/laytown.mjs';
+import { worldRows } from '../../app/lib/worldfile.mjs';
+import { layWorld } from '../../app/lib/layworld.mjs';
 import { openPage } from './browser.mjs';
 
 function familyFair() {
   const hubPath = path.join(tempDir('fair-rode-'), 'effortless-rulebook.json');
   fs.copyFileSync(committedHub(), hubPath);
-  const rows = townRows(fs.readFileSync(path.join(PROJECT, 'towns', 'family-fair.town.json'), 'utf8'), hubPath);
-  layTown({ hubPath, town: Object.fromEntries(Object.entries(rows).map(([n, data]) => [n, { data }])) });
+  const rows = worldRows(fs.readFileSync(path.join(PROJECT, 'worlds', 'family-fair.world.json'), 'utf8'), hubPath);
+  layWorld({ hubPath, world: Object.fromEntries(Object.entries(rows).map(([n, data]) => [n, { data }])) });
   return hubPath;
 }
 const moments = (page) => page.run(`[...document.querySelectorAll('[data-moment]')].map((g) => g.dataset.moment + ': ' + g.textContent)`);
 
 test('switching Ride, or the Subclass rule, out and in does not give everybody who rode earlier a "Rode ..." note again', { timeout: 300000 }, async () => {
   const port = 43444, app = await startApp({ port, engine: 'typescript', env: { RULEBOOK_PATH: familyFair() } });
-  const edit = (...ops) => app.api('POST', '/api/town/edit', { ops });
+  const edit = (...ops) => app.api('POST', '/api/world/edit', { ops });
   const page = await openPage(`http://127.0.0.1:${port}/v2/fair/`);
   try {
     await edit({ op: 'clock', running: false, at: '2026-12-20T15:00:00Z' });

@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="board.css">
 <script>if (self !== top) { document.documentElement.classList.add('in-frame'); }</script>
 </head>
-<!-- The Board, a second visualizer of the same world: boxes, arrows and lanes. It knows no particular world; it reads GET /api/town
+<!-- The Board, a second visualizer of the same world: boxes, arrows and lanes. It knows no particular world; it reads GET /api/world
      and draws what it is given (see board.js). Each gesture on it is one fact (see board.js). -->
 <body>
 <header>
@@ -28,7 +28,7 @@
 <p id="drop-hint" class="drop-hint" role="status" hidden></p>
 <div id="bin" class="bin" hidden><span>&#128465;</span> <span id="bin-words"></span></div>
 <div id="board-menu" class="board-menu" role="menu" hidden></div>
-<script src="/v2/town-tools.js"></script>
+<script src="/v2/world-tools.js"></script>
 <script type="module" src="board.js"></script>
 </body>
 </html>

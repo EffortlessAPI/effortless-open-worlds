@@ -73,13 +73,13 @@ text.address { font: 700 9.5px Figtree, system-ui, sans-serif; fill: #1c2a3a; te
 @keyframes school-grow { from { transform: scale(0.8, 0.62); } to { transform: scale(1, 1); } }
 @media (prefers-reduced-motion: reduce) { .school.grow { animation-duration: 0.01s; } }
 
-/* One individual's card, beside the avatar it is of (the town page in a frame). */
+/* One individual's card, beside the avatar it is of (the world page in a frame). */
 
 /* At night the dark bar and flagpole of a school keep their edge against the dark lawn. */
 #street.night .school > rect:nth-of-type(2) { stroke: #7088b4; }
 #street.night .school > line { stroke: #9fb3d6; }
 #street.night .school .student-count { fill: #fff; }       /* the count over a school is dark ink: white on the dark sky */
-/* The links the town's graph beside the street asks for (a name or a predicate pointed at there, or lines marked with Ctrl-click),
+/* The links the world's graph beside the street asks for (a name or a predicate pointed at there, or lines marked with Ctrl-click),
    drawn as the graph draws them (style.css and sdlaf.css, the graph's own: .edge): a stated link a thin solid line, a concluded one dashed, a
    contradiction red, the words beside it in small type with a halo. A faint white halo keeps a line seen over the houses. */
 .person.related .ring { stroke: var(--accent); stroke-width: 4; }
@@ -114,7 +114,7 @@ html.in-frame #trees { margin: 10px 12px; width: calc(100% - 24px); }
 .fight { pointer-events: all; cursor: help; }
 .why-target, .address-indicator, .neon, .empty-neon, .person .clown, .person .balls, .person .badge, .person .juggle-badge, .person .student-badge { pointer-events: all; cursor: help; }
 
-/* The rules, as chips under the street (the same switches as under the town's graph). */
+/* The rules, as chips under the street (the same switches as under the world's graph). */
 .rules-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; }
 html.in-frame .rules-row { margin: 8px 12px 0; }
 .rules-row label { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px 3px 7px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); font-size: 0.82rem; font-weight: 600; cursor: pointer; }
@@ -123,7 +123,7 @@ html.in-frame .rules-row { margin: 8px 12px 0; }
 .rules-row input { margin: 0; accent-color: #17635a; }
 
 /* The scene's tools, top right: the gear, the ? (while the note is closed) and the clock. The clock keeps its place; the others take the room to its left. */
-.town-name { max-width: 40%; padding: 4px 12px; border-radius: 999px; background: rgba(255, 255, 255, .88); color: #1c2a3a; font: 700 15px/1.3 system-ui, sans-serif; box-shadow: 0 1px 4px rgba(0, 0, 0, .25); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; pointer-events: none; }
+.world-name { max-width: 40%; padding: 4px 12px; border-radius: 999px; background: rgba(255, 255, 255, .88); color: #1c2a3a; font: 700 15px/1.3 system-ui, sans-serif; box-shadow: 0 1px 4px rgba(0, 0, 0, .25); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; pointer-events: none; }
 .scene-tools { position: absolute; top: 8px; right: 10px; z-index: 5; display: flex; align-items: center; gap: 8px; }
 html.in-frame .scene-tools { right: 54px; }
 .gear { position: relative; flex: none; width: 34px; height: 34px; padding: 0; display: grid; place-items: center; border-radius: 50%; background: #fff; border: 1.5px solid #1c2a3a; color: #1c2a3a; box-shadow: 0 2px 6px rgb(0 0 0 / 0.2); cursor: pointer; }
@@ -171,7 +171,7 @@ html:not(.in-frame) .street-settings { right: 10px; }
 
 html.in-frame .unknowns { right: 54px; }
 
-/* Picked, as on the town's graph: the one thing a click chose stands out; a second click lets it go. */
+/* Picked, as on the world's graph: the one thing a click chose stands out; a second click lets it go. */
 .person.picked .ring { stroke: var(--accent); stroke-width: 4; }
 .person.picked { filter: drop-shadow(0 0 5px var(--accent)); }
 .school.picked > rect:first-of-type, .building.picked > rect:first-of-type { stroke: var(--accent); stroke-width: 5; }
@@ -199,12 +199,12 @@ html.in-frame .unknowns { right: 54px; }
 .why-size button:disabled { opacity: 0.35; cursor: default; }
 .why-size b { min-width: 14px; text-align: center; }
 
-/* The town, from the street (owner, 2026-12-18): its name and three counts (stated, concluded, defined) top left, each opening its list; the plus beside the
-   gear, top right; the town's picks inside the gear's box; and the menu that asks what one person dropped on another is to them. */
+/* The world, from the street (owner, 2026-12-18): its name and three counts (stated, concluded, defined) top left, each opening its list; the plus beside the
+   gear, top right; the world's picks inside the gear's box; and the menu that asks what one person dropped on another is to them. */
 .scene-head { position: absolute; top: 8px; left: 12px; z-index: 5; display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; max-width: calc(100% - 250px); }
-.scene-head .town-name { flex: none; max-width: 100%; }
-.town-facts { display: flex; gap: 5px; }
-.town-facts[hidden] { display: none; }
+.scene-head .world-name { flex: none; max-width: 100%; }
+.world-facts { display: flex; gap: 5px; }
+.world-facts[hidden] { display: none; }
 .fact-count { padding: 3px 9px; border-radius: 999px; border: 1.5px solid #1c2a3a; background: rgb(255 255 255 / 0.92); color: #1c2a3a; font: 500 12px/1.35 Figtree, system-ui, sans-serif; box-shadow: 0 1px 4px rgb(0 0 0 / 0.22); cursor: pointer; white-space: nowrap; }
 .fact-count b { font-weight: 800; }
 .fact-count.follows { border-color: #0d7d6c; color: #0a5c50; border-style: dashed; }
@@ -271,7 +271,7 @@ html:not(.in-frame) .street-join-pop { right: 10px; }
 .link-menu button.linkish { align-self: flex-end; border: 0; padding: 0; background: none; color: #62707d; text-decoration: underline; }
 @media (max-width: 480px) { .street-join-pop { left: 10px; right: 10px; width: auto; } .scene-head { max-width: calc(100% - 24px); top: 50px; } }
 
-/* The gear's two halves: what the street draws (UI/UX) and what the town keeps (Ontology). */
+/* The gear's two halves: what the street draws (UI/UX) and what the world keeps (Ontology). */
 .street-settings .ss-tabs { display: flex; margin: 0 0 8px; padding: 3px; gap: 3px; border-radius: 999px; background: #eef3f8; }
 .street-settings .ss-tabs button { flex: 1; padding: 5px 10px; border: 0; border-radius: 999px; background: none; color: #33475b; font: 700 12.5px/1.2 Figtree, system-ui, sans-serif; cursor: pointer; }
 .street-settings .ss-tabs button[aria-selected="true"] { background: #1c2a3a; color: #fff; }
@@ -300,6 +300,6 @@ html:not(.in-frame) .street-join-pop { right: 10px; }
 .cp-row button { flex: 1; padding: 4px 8px; border: 1px solid #c9cfda; border-radius: 8px; background: #f6f7fb; color: #1c2a3a; font: 700 12px/16px Figtree, system-ui, sans-serif; cursor: pointer; white-space: nowrap; }
 .cp-row button:hover { background: #e9e6fb; }
 .cp-row button[aria-pressed="true"] { background: #4b32c3; border-color: #4b32c3; color: #fff; }
-/* The other worlds' portraits, under the + after this world's (TownTools.otherWorldsHtml). */
+/* The other worlds' portraits, under the + after this world's (WorldTools.otherWorldsHtml). */
 .join-elsewhere { max-height: 46vh; overflow: auto; margin-top: 8px; padding-top: 6px; border-top: 1px solid #d6dde4; }
 .join-elsewhere h4 { margin: 8px 0 4px; font: 700 11px/1.2 Figtree, system-ui, sans-serif; text-transform: uppercase; letter-spacing: 0.06em; color: #6b7682; }

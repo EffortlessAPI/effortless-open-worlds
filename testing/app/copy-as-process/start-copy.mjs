@@ -1,16 +1,16 @@
 #!/usr/bin/env node
 // For the tests of the front (houses-open.test.mjs): a copy of the site as a process on this machine, where the real thing is a container
-// (town-copy/start-copy.sh). It is the same app, run as a town on COPY_PORT, on the committed build's files and a database of its own made the way
-// every test app's is. What it is told is what the container is told: COPY_ID, COPY_PORT, RUN_AS, TOWN_TOKEN, TOWN_TICKET, TOWN_FRONT_ORIGIN.
+// (world-copy/start-copy.sh). It is the same app, run as a world on COPY_PORT, on the committed build's files and a database of its own made the way
+// every test app's is. What it is told is what the container is told: COPY_ID, COPY_PORT, RUN_AS, WORLD_TOKEN, WORLD_TICKET, WORLD_FRONT_ORIGIN.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { committedHub, freshDatabase, PROJECT } from '../../her-app/lib.mjs';
 
-for (const name of ['COPY_ID', 'COPY_PORT', 'RUN_AS', 'TOWN_TOKEN', 'TOWN_TICKET', 'TOWN_FRONT_ORIGIN']) if (!process.env[name]) { console.error(`start-copy.mjs: ${name} is not set`); process.exit(1); }
+for (const name of ['COPY_ID', 'COPY_PORT', 'RUN_AS', 'WORLD_TOKEN', 'WORLD_TICKET', 'WORLD_FRONT_ORIGIN']) if (!process.env[name]) { console.error(`start-copy.mjs: ${name} is not set`); process.exit(1); }
 const { COPY_ID: id, COPY_PORT: port } = process.env;
-const dir = path.join(os.tmpdir(), `towns-copyproc-${id}`);
+const dir = path.join(os.tmpdir(), `worlds-copyproc-${id}`);
 fs.mkdirSync(dir, { recursive: true });
 const hub = path.join(dir, path.basename(committedHub()));
 fs.copyFileSync(committedHub(), hub);
@@ -20,7 +20,7 @@ const db = `erb_effortless_open_worlds_test_copy_${port}`;
 fs.writeFileSync(path.join(dir, 'db'), db);
 const child = spawn('node', ['server.js'], { cwd: path.join(PROJECT, 'app'), detached: true, stdio: ['ignore', log, log],
   env: { ...process.env, PORT: port, RULEBOOK_PATH: hub, DATABASE_URL: freshDatabase(db, { keep: true }), TABLES_EDITOR_PG_PORT: '1', TABLES_EDITOR_UI_PORT: '1',
-    TOWN_COPY_START: '', TOWN_COPY_STOP: '' } });
+    WORLD_COPY_START: '', WORLD_COPY_STOP: '' } });
 fs.writeFileSync(path.join(dir, 'pid'), String(child.pid));
 child.unref();
 console.log(`http://localhost:${port}`);

@@ -2,22 +2,22 @@
    the stop's page has the header's rows, so here only its tray is drawn (what an action answered, a conflict). */
 html.framed .app-header .band { display: none; }
 html.framed .backline { display: none; }
-/* ?frame=graph: the town's graph alone (its key, its alarms and the rule switches under it), on the right of every stop. */
-html.framed-graph .town-head, html.framed-graph #tabs, html.framed-graph #tab-model, html.framed-graph .town-foot { display: none; }
-/* The town's totals on top; under them the graph, with what follows as a narrow list to its right (a panel of its
+/* ?frame=graph: the world's graph alone (its key, its alarms and the rule switches under it), on the right of every stop. */
+html.framed-graph .world-head, html.framed-graph #tabs, html.framed-graph #tab-model, html.framed-graph .world-foot { display: none; }
+/* The world's totals on top; under them the graph, with what follows as a narrow list to its right (a panel of its
    own that scrolls, there only while something follows); then the key and the rule switches. The graph keeps its
    room: in a frame too short for all of it the page scrolls, and the graph stays at the top. */
 html.framed-graph, html.framed-graph body { height: 100%; }
 html.framed-graph body { margin: 0; padding: 0; display: flex; flex-direction: column; overflow: hidden auto; }
-html.framed-graph .town-grid { flex: 1 1 0; min-height: 420px; display: grid; grid-template-columns: minmax(0, 1fr) var(--follows, minmax(200px, 34%)); grid-template-rows: auto minmax(0, 1fr) auto auto auto; gap: 0 8px; padding: 6px 10px 3px; align-items: stretch; }
+html.framed-graph .world-grid { flex: 1 1 0; min-height: 420px; display: grid; grid-template-columns: minmax(0, 1fr) var(--follows, minmax(200px, 34%)); grid-template-rows: auto minmax(0, 1fr) auto auto auto; gap: 0 8px; padding: 6px 10px 3px; align-items: stretch; }
 /* The graph takes the height the foot leaves (owner, 2026-12-13: "compress that bottom section so that it is just pinned at the bottom of that
    page, and the graph can take as much room as is left"): the key, the alarms and the rule switches are the last rows, small, against the bottom
    of the frame; a frame too short for it all scrolls. */
 html.framed-graph .stage { display: contents; }
 html.framed-graph .stage > * { grid-column: 1 / -1; }
 html.framed-graph .stage > svg#graph { grid-column: 1; grid-row: 2; width: 100%; height: 100%; min-height: 0; max-height: none; margin: 0; }
-html.framed-graph .town-grid.nothing-follows .stage > svg#graph { grid-column: 1 / -1; }
-html.framed-graph .town-grid.nothing-follows .town-main { display: none; }
+html.framed-graph .world-grid.nothing-follows .stage > svg#graph { grid-column: 1 / -1; }
+html.framed-graph .world-grid.nothing-follows .world-main { display: none; }
 html.framed-graph .stage-head { flex-wrap: nowrap; align-items: flex-start; }
 html.framed-graph .stage-head h2 { display: none; }
 html.framed-graph .headline div { min-width: 0; flex-direction: row; align-items: baseline; gap: 6px; padding: 2px 10px; }
@@ -29,23 +29,23 @@ html.framed-graph .key [data-text="key-help-graph"] { display: none; }
 html.framed-graph body[data-pop-open="help"] .key [data-text="key-help-graph"] { display: block; flex-basis: 100%; }
 /* What follows: plain small text in the colour of a conclusion, the two ends of each in bold; the rule that drew it
    shows on hover, and pointing at one lights it in the graph. The panel is as tall as the graph and scrolls. */
-html.framed-graph .town-main { display: block; grid-column: 2; grid-row: 2; height: 0; min-height: 100%; overflow: hidden auto; padding: 0 0 0 8px; border-left: 4px solid var(--line); position: relative; }
-html.framed-graph .town-main:hover, html.framed-graph body.resizing-follows .town-main { border-left-color: var(--fx); }
+html.framed-graph .world-main { display: block; grid-column: 2; grid-row: 2; height: 0; min-height: 100%; overflow: hidden auto; padding: 0 0 0 8px; border-left: 4px solid var(--line); position: relative; }
+html.framed-graph .world-main:hover, html.framed-graph body.resizing-follows .world-main { border-left-color: var(--fx); }
 /* A frame taller than wide (a phone, a vertical film; owner, 2026-12-12: "put the graph at the top of the page, and the rules at
    the bottom"): the graph across the top, what is stated and what follows under it, the key and the rule switches at the bottom,
    so pointing at a line lights the graph above it. The bar that widens the list has nothing to do here. */
 @media (max-aspect-ratio: 4/5) {
-  html.framed-graph .town-grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(300px, 46vh) minmax(200px, 1fr) auto auto auto; }
-  html.framed-graph .town-grid.nothing-follows { grid-template-rows: auto minmax(300px, 1fr) auto auto auto; }
+  html.framed-graph .world-grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(300px, 46vh) minmax(200px, 1fr) auto auto auto; }
+  html.framed-graph .world-grid.nothing-follows { grid-template-rows: auto minmax(300px, 1fr) auto auto auto; }
   html.framed-graph .stage > svg#graph { grid-column: 1; grid-row: 2; }
-  html.framed-graph .town-main { grid-column: 1; grid-row: 3; padding: 6px 0 0; border-left: 0; border-top: 4px solid var(--line); }
-  html.framed-graph .town-main:hover { border-top-color: var(--fx); }
+  html.framed-graph .world-main { grid-column: 1; grid-row: 3; padding: 6px 0 0; border-left: 0; border-top: 4px solid var(--line); }
+  html.framed-graph .world-main:hover { border-top-color: var(--fx); }
   html.framed-graph .follows-bar { display: none; }
 }
 /* The bar down the panel's edge: dragged to give what follows more or less room. */
 .follows-bar { position: absolute; left: -6px; top: 0; bottom: 0; width: 10px; cursor: col-resize; z-index: 2; touch-action: none; }
 body.resizing-follows { cursor: col-resize; user-select: none; }
-html.framed-graph .town-main > :not(.follows):not(.follows-bar) { display: none; }
+html.framed-graph .world-main > :not(.follows):not(.follows-bar) { display: none; }
 html.framed-graph .follows { border: 0; padding: 0; background: transparent; box-shadow: none; }
 html.framed-graph .follows .defined-title { margin: 8px 0 4px; font-size: 0.66rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--quiet); border-top: 1px dashed var(--line); padding-top: 6px; }
 html.framed-graph .follows h2 { position: sticky; top: 0; margin: 0 0 4px; padding-bottom: 2px; background: var(--snow); font-size: 0.66rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--quiet); }
@@ -88,11 +88,11 @@ html.framed-graph .rules .effect:not(.some) { display: none; }
 html.framed-graph .rules .effect b { font-size: 0.72rem; padding: 0 5px; border-radius: 999px; background: var(--fx); color: var(--on-accent); }
 html.framed-graph .rules .effect.clash b { background: var(--alarm); }
 html.framed-graph .rules .setting .setting-value { width: 3.6em; margin: 0 2px; padding: 0 4px; }
-html.framed-graph .town .key, html.framed-graph .key { font-size: 0.66rem; line-height: 1.2; padding: 1px 0 0; margin: 0; gap: 0 12px; }
-/* ?frame=tables: the town without its graph, which is beside it. */
-html.framed-tables .town-head, html.framed-tables .town-grid { display: none; }
+html.framed-graph .world .key, html.framed-graph .key { font-size: 0.66rem; line-height: 1.2; padding: 1px 0 0; margin: 0; gap: 0 12px; }
+/* ?frame=tables: the world without its graph, which is beside it. */
+html.framed-tables .world-head, html.framed-tables .world-grid { display: none; }
 
-/* ---- ?frame=graph: the town's graph beside a stop, edited by hand ---- */
+/* ---- ?frame=graph: the world's graph beside a stop, edited by hand ---- */
 html.framed-graph .key [data-text="key-help"] { flex-basis: 100%; }
 /* The link about to be stated: an arrow from the edge of one person to the pointer, or to the edge of the other. */
 #graph #rubber { stroke: var(--fx); stroke-width: 2.5; stroke-dasharray: 6 5; stroke-linecap: round; pointer-events: none; }
@@ -153,7 +153,7 @@ html.framed-card, html.framed-card body { height: 100%; margin: 0; overflow: hid
 html.framed-card dialog.person-pop { position: fixed; inset: 0; width: 100%; height: 100%; max-height: none; border: 0; border-radius: 0; box-shadow: none; left: 0 !important; top: 0 !important; }
 
 /* ---- ?frame=tables: the whole model, as a database tool shows a database ---- */
-html.framed-tables #tabs, html.framed-tables .town-main, html.framed-tables .town-foot, html.framed-tables [data-text="model-hint"] { display: none; }
+html.framed-tables #tabs, html.framed-tables .world-main, html.framed-tables .world-foot, html.framed-tables [data-text="model-hint"] { display: none; }
 html.framed-tables #tab-model { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 0; margin: 0; min-height: 100vh; }
 html.framed-tables #model-index { display: flex; flex-direction: column; align-items: stretch; gap: 1px; padding: 10px 8px; margin: 0; border-right: 1px solid var(--line); background: var(--panel);
   font: 0.8rem/1.3 ui-monospace, "SF Mono", Menlo, monospace; position: sticky; top: 0; align-self: start; max-height: 100vh; overflow: auto; }
@@ -176,7 +176,7 @@ html.framed-tables #model table.rows td input:focus, html.framed-tables #model t
 html.framed-tables .gridwrap { overflow: auto; max-height: calc(100vh - 120px); border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
 @media (max-width: 700px) { html.framed-tables #tab-model { grid-template-columns: 1fr; } html.framed-tables #model-index { position: static; max-height: none; border-right: 0; border-bottom: 1px solid var(--line); } }
 
-/* What the town's graph has picked, found on the page beside it. */
+/* What the world's graph has picked, found on the page beside it. */
 .erb-found { outline: 3px solid var(--fx-base, #5746d8); outline-offset: 2px; border-radius: 4px; }
 svg .erb-found .shape { stroke: var(--fx-base, #5746d8); stroke-width: 4; }
 
@@ -238,30 +238,30 @@ html.framed-editor:not(.show-id) #grid:not(:has(#new-row)) th.pin-next { z-index
 /* the stripes of the Postgres stop's tables are see-through; a pinned cell must not be */
 html.framed-tables #model table.rows tbody tr:nth-child(even) td:first-child { background: color-mix(in srgb, var(--snow) 60%, var(--panel)); }
 
-/* ?frame=town: the Town panel alone, the whole page of its frame (the stop's page puts the frame over the street's side). Only the header's tray (what an action answered) and the panel are drawn. */
-html.framed-town, html.framed-town body { height: 100%; margin: 0; padding: 0; background: var(--panel); }
-html.framed-town body > *:not(#town-pop):not(#app-header):not(script) { display: none !important; }
-html.framed-town #town-pop { position: static; display: block; width: auto; max-width: none; max-height: none; height: auto; border: 0; border-radius: 0; box-shadow: none; padding: 14px 14px 24px; overflow: visible; }
-html.framed-town .town-head { display: none; }
-html.framed-town #town-pop[hidden] { display: block; }
-html.framed-town #app-header { position: static; }   /* scrolls away: a sticky header, its message above all, covered the row scrolled under it (found 2026-12-14) */
-/* the rule and relationship chips in the Town panel are the same pills the graph's rule switches were */
-html.framed-town ul.rules { display: flex; flex-direction: row; flex-wrap: wrap; gap: 2px 4px; align-items: center; margin: 0; }
-html.framed-town ul.rules li { flex: none; }
-html.framed-town ul.rules li.rules-added { margin: 0 2px 0 4px; padding: 0; border: 0; font-size: 0.62rem; line-height: 1.15; max-width: 15em; }
-html.framed-town .rules label.row { height: auto; padding: 0 8px 0 6px; gap: 4px; border-radius: 999px; font-size: 0.74rem; line-height: 1.5; align-items: center; }
-html.framed-town .rules label.row > span { display: inline-flex; align-items: center; gap: 5px; }
-html.framed-town .rules .effects { display: inline-flex; gap: 3px; margin: 0; }
-html.framed-town .rules .effect { font-size: 0; padding: 0; border: 0; background: none; }
-html.framed-town .rules .effect:not(.some) { display: none; }
-html.framed-town .rules .effect b { font-size: 0.72rem; padding: 0 5px; border-radius: 999px; background: var(--fx); color: var(--on-accent); }
-html.framed-town .rules .effect.clash b { background: var(--alarm); }
-html.framed-town .rules .setting .setting-value { width: 3.6em; margin: 0 2px; padding: 0 4px; }
-html.framed-town .rules .rule-desc { display: none; }
-html.framed-town .pick-group .rules .effect { font-size: 0.7rem; padding: 0 6px; border-radius: 999px; border: 0; background: none; }
-html.framed-town .pick-group li.rule-tab .effects .effect:not(.some), html.framed-town .pick-group li.class-eq .effects .effect:not(.some) { display: none; }
-html.framed-town .pick-group li.rule-tab .effect b, html.framed-town .pick-group li.class-eq .effect b { font-size: 0.72rem; padding: 0 5px; border-radius: 999px; background: var(--fx); color: var(--on-accent, #fff); }
-html.framed-town .pick-group li.rule-tab .rule-desc { display: none; }
+/* ?frame=world: the World panel alone, the whole page of its frame (the stop's page puts the frame over the street's side). Only the header's tray (what an action answered) and the panel are drawn. */
+html.framed-world, html.framed-world body { height: 100%; margin: 0; padding: 0; background: var(--panel); }
+html.framed-world body > *:not(#world-pop):not(#app-header):not(script) { display: none !important; }
+html.framed-world #world-pop { position: static; display: block; width: auto; max-width: none; max-height: none; height: auto; border: 0; border-radius: 0; box-shadow: none; padding: 14px 14px 24px; overflow: visible; }
+html.framed-world .world-head { display: none; }
+html.framed-world #world-pop[hidden] { display: block; }
+html.framed-world #app-header { position: static; }   /* scrolls away: a sticky header, its message above all, covered the row scrolled under it (found 2026-12-14) */
+/* the rule and relationship chips in the World panel are the same pills the graph's rule switches were */
+html.framed-world ul.rules { display: flex; flex-direction: row; flex-wrap: wrap; gap: 2px 4px; align-items: center; margin: 0; }
+html.framed-world ul.rules li { flex: none; }
+html.framed-world ul.rules li.rules-added { margin: 0 2px 0 4px; padding: 0; border: 0; font-size: 0.62rem; line-height: 1.15; max-width: 15em; }
+html.framed-world .rules label.row { height: auto; padding: 0 8px 0 6px; gap: 4px; border-radius: 999px; font-size: 0.74rem; line-height: 1.5; align-items: center; }
+html.framed-world .rules label.row > span { display: inline-flex; align-items: center; gap: 5px; }
+html.framed-world .rules .effects { display: inline-flex; gap: 3px; margin: 0; }
+html.framed-world .rules .effect { font-size: 0; padding: 0; border: 0; background: none; }
+html.framed-world .rules .effect:not(.some) { display: none; }
+html.framed-world .rules .effect b { font-size: 0.72rem; padding: 0 5px; border-radius: 999px; background: var(--fx); color: var(--on-accent); }
+html.framed-world .rules .effect.clash b { background: var(--alarm); }
+html.framed-world .rules .setting .setting-value { width: 3.6em; margin: 0 2px; padding: 0 4px; }
+html.framed-world .rules .rule-desc { display: none; }
+html.framed-world .pick-group .rules .effect { font-size: 0.7rem; padding: 0 6px; border-radius: 999px; border: 0; background: none; }
+html.framed-world .pick-group li.rule-tab .effects .effect:not(.some), html.framed-world .pick-group li.class-eq .effects .effect:not(.some) { display: none; }
+html.framed-world .pick-group li.rule-tab .effect b, html.framed-world .pick-group li.class-eq .effect b { font-size: 0.72rem; padding: 0 5px; border-radius: 999px; background: var(--fx); color: var(--on-accent, #fff); }
+html.framed-world .pick-group li.rule-tab .rule-desc { display: none; }
 
 /* ?frame=bar: the graph's bar alone, + ⚙ ?, in the corner of a visualizer (street/scene/worldbar.js). Nothing else of the page is shown; the boxes the
    plus and the gear open drop under it, inside the frame, which the page around it sizes to them. */

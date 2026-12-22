@@ -1,7 +1,7 @@
 // Every indicator on the street says WHY it is there when it is pointed at (owner, 2026-12-18: "a hover popup for each behavior that explains WHY the UI is doing that ...
 // like the fighting symbol, and the balls being juggled, or the BIG sign, etc. The address of the house - explaining why those people live there ... each hover should be
 // over a relatively small, very specific INDICATOR of the behavior, rather than the house itself"), and not as a tooltip: "a bespoke popup (like the user popup, but on hover) with an
-// arrow pointing to the thing itself, and an explanation", and the big school's lets its size be changed there. The words are the indicator's own data, built from the town's facts.
+// arrow pointing to the thing itself, and an explanation", and the big school's lets its size be changed there. The words are the indicator's own data, built from the world's facts.
 //
 //   node --test testing/app/street-why.test.mjs
 import test from 'node:test';
@@ -30,7 +30,7 @@ test('the address plate, the juggler\'s hat and balls, the student\'s cap, the B
     assert.deepEqual(side, { left: true, below: true }, 'the juggler wears the balls at the bottom left');
     // a student's cap
     const caps = await texts('.person .student-badge');
-    assert.ok(caps.length > 0 && caps.every((t) => /The town says so/.test(t.lead) && t.facts.includes('is a Student')), `the cap says why: ${JSON.stringify(caps)}`);
+    assert.ok(caps.length > 0 && caps.every((t) => /The world says so/.test(t.lead) && t.facts.includes('is a Student')), `the cap says why: ${JSON.stringify(caps)}`);
     assert.equal(await page.run(`document.querySelectorAll('.why-target title, .address-indicator title, .neon title, .fight title').length`), 0, 'none of them is a tooltip');
     // pointed at, the plate opens a popup of its own with an arrow to it, above or below it, and it goes when the pointer leaves
     const at = (sel, n = 0) => page.run(`(() => { const r = document.querySelectorAll(${JSON.stringify(sel)})[${n}].getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`);
@@ -51,20 +51,20 @@ test('the address plate, the juggler\'s hat and balls, the student\'s cap, the B
     const far = await page.run(`(() => { const p = document.getElementById('why-pop').getBoundingClientRect(), a = document.querySelector('.address-indicator').getBoundingClientRect(); const dist = (x, y, r) => Math.hypot(Math.max(r.left - x, 0, x - r.right), Math.max(r.top - y, 0, y - r.bottom)); return [[5, 5], [1290, 5], [5, 890], [1290, 890]].sort((u, v) => Math.min(dist(v[0], v[1], p), dist(v[0], v[1], a)) - Math.min(dist(u[0], u[1], p), dist(u[0], u[1], a)))[0]; })()`);
     await page.hover(far[0], far[1]);
     await page.until(`document.getElementById('why-pop').hidden`, 'the popup goes');
-    // the BIG sign, once the town says a school is big (one student is enough): its popup has the size, and changing it there makes the school small and big again
-    await app.api('POST', '/api/town/edit', { ops: [{ op: 'set', values: { BigSchoolMinSize: 1 } }] });
+    // the BIG sign, once the world says a school is big (one student is enough): its popup has the size, and changing it there makes the school small and big again
+    await app.api('POST', '/api/world/edit', { ops: [{ op: 'set', values: { BigSchoolMinSize: 1 } }] });
     await page.until(`document.querySelector('.neon')`, 'the BIG sign');
     const [nx, ny] = await at('.neon');
     await page.hover(nx, ny);
     await page.until(`!document.getElementById('why-pop').hidden && document.querySelector('#why-pop .why-head').textContent === 'Bremen Elementary: BIG school'`, 'the BIG popup');
-    assert.match(await page.run(`document.querySelector('#why-pop .why-lead').textContent`), /This school is big because it has \d+ students?, and the town says a school with at least 1 is big/);
+    assert.match(await page.run(`document.querySelector('#why-pop .why-lead').textContent`), /This school is big because it has \d+ students?, and the world says a school with at least 1 is big/);
     const size = () => page.run(`document.querySelector('#why-pop .why-size b').textContent`);
     assert.equal(await size(), '1');
     const press = async (step) => { const [x, y] = await at(`#why-pop [data-why-step="${step}"]`); await page.click(x, y); };
     await press(1);
     await page.until(`document.querySelector('#why-pop .why-head').textContent === 'Bremen Elementary: small school' && !document.querySelector('.neon')`, 'the school is small, the sign gone, the popup still open');
     assert.equal(await size(), '2');
-    assert.equal((await app.api('GET', '/api/town')).world.BigSchoolMinSize, 2, 'the town has it');
+    assert.equal((await app.api('GET', '/api/world')).world.BigSchoolMinSize, 2, 'the world has it');
     await press(-1);
     await page.until(`document.querySelector('#why-pop .why-head').textContent === 'Bremen Elementary: BIG school'`, 'big again');
     assert.equal(await size(), '1');

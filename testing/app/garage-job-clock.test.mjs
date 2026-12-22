@@ -1,11 +1,11 @@
-// Ann's Brakes (towns/anns-brakes.town.json): Rosa's Garage at a quarter to twelve, a brake job of four steps, and the world's own clock (owner,
+// Ann's Brakes (worlds/anns-brakes.world.json): Rosa's Garage at a quarter to twelve, a brake job of four steps, and the world's own clock (owner,
 // 2026-12-21: "let's extend the story to have each job work like the ferris wheel. Let's put a clock on it, where Ann can start out as being very frustrated,
 // because it was estimated that her repairs were going to take 15 minutes"; then "combine the invoice story with her garage": the invoice wants to be paid,
 // the brakes are not done, and the world's own rules hold the line).
 //
 // Everything here is the world's: when the car was promised (dropped off, plus its quote), how far past that the world's clock is, the work its steps add
 // up to, who is fuming (owns an overdue vehicle) or furious (nobody is repairing it), which step waits on one not done, a test drive ticked too early, an
-// invoice ready to pay and a car ready to go. The Garage reads them from GET /api/town and draws them: a ring that counts down to the promise and then, red,
+// invoice ready to pay and a car ready to go. The Garage reads them from GET /api/world and draws them: a ring that counts down to the promise and then, red,
 // how late it is, a word over the customer, a sign on the car, and the car coming down off the lift. A mechanic is dragged onto a car (its job), the bench
 // (no job) or the lot (clocked out): each a fact of the world.
 // Run: node --test testing/app/garage-job-clock.test.mjs        (ports 43473-43474)
@@ -14,15 +14,15 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { PROJECT, startApp, committedHub, tempDir } from '../her-app/lib.mjs';
-import { townRows } from '../../app/lib/townfile.mjs';
-import { layTown } from '../../app/lib/laytown.mjs';
+import { worldRows } from '../../app/lib/worldfile.mjs';
+import { layWorld } from '../../app/lib/layworld.mjs';
 import { openPage } from './browser.mjs';
 
 function world() {
   const hubPath = path.join(tempDir('anns-brakes-'), 'effortless-rulebook.json');
   fs.copyFileSync(committedHub(), hubPath);
-  const rows = townRows(fs.readFileSync(path.join(PROJECT, 'towns', 'anns-brakes.town.json'), 'utf8'), hubPath);
-  layTown({ hubPath, town: Object.fromEntries(Object.entries(rows).map(([name, data]) => [name, { data }])) });
+  const rows = worldRows(fs.readFileSync(path.join(PROJECT, 'worlds', 'anns-brakes.world.json'), 'utf8'), hubPath);
+  layWorld({ hubPath, world: Object.fromEntries(Object.entries(rows).map(([name, data]) => [name, { data }])) });
   return hubPath;
 }
 const ask = async (port, engine, method, url, body) => {
@@ -33,13 +33,13 @@ const ask = async (port, engine, method, url, body) => {
 };
 const are = (t, c) => t.isA.filter((m) => m.class === c).map((m) => m.individual).sort();
 const value = (t, id, p) => t.values.find((v) => v.individual === id && v.property === p)?.value ?? null;
-const edit = (port, ...ops) => ask(port, null, 'POST', '/api/town/edit', { ops });
+const edit = (port, ...ops) => ask(port, null, 'POST', '/api/world/edit', { ops });
 
 test('the world works out the job on its own clock, on every engine: promised by 11:15, thirty minutes late at 11:45, seventy minutes of work, Ann fuming', { timeout: 15 * 60 * 1000 }, async () => {
   const port = 43473, app = await startApp({ port, env: { RULEBOOK_PATH: world() } });
   try {
     for (const engine of ['typescript', 'postgres', 'owl']) {
-      const t = await ask(port, engine, 'GET', '/api/town');
+      const t = await ask(port, engine, 'GET', '/api/world');
       assert.equal(new Date(value(t, 'AnnsCar', 'promisedBy')).toISOString(), '2026-12-21T11:15:00.000Z', `${engine}: dropped off at 11:00, quoted fifteen minutes`);
       assert.equal(Number(value(t, 'AnnsCar', 'secondsPastPromise')), 1800, `${engine}: the world's clock stands at 11:45`);
       assert.equal(Number(value(t, 'AnnsCar', 'minutesOfWork')), 70, `${engine}: the work in its four steps`);
@@ -52,7 +52,7 @@ test('the world works out the job on its own clock, on every engine: promised by
     }
     // Wound back to 11:05, the promise is ten minutes ahead and nobody is fuming.
     await edit(port, { op: 'clock', at: '2026-12-21T11:05:00Z' });
-    let t = await ask(port, null, 'GET', '/api/town');
+    let t = await ask(port, null, 'GET', '/api/world');
     assert.equal(Number(value(t, 'AnnsCar', 'secondsPastPromise')), -600);
     assert.deepEqual(are(t, 'Fuming'), []);
     await edit(port, { op: 'clock', at: '2026-12-21T11:45:00Z' });
@@ -61,7 +61,7 @@ test('the world works out the job on its own clock, on every engine: promised by
     // still waits, because Transitive says replacing the pads comes before it.
     await edit(port, { op: 'state', subject: 'TestDrive', property: 'isDone', value: true });
     for (const engine of ['typescript', 'postgres', 'owl']) {
-      t = await ask(port, engine, 'GET', '/api/town');
+      t = await ask(port, engine, 'GET', '/api/world');
       assert.deepEqual(are(t, 'TickedTooEarly'), ['TestDrive'], engine);
       assert.deepEqual(are(t, 'NotSafeToDrive'), ['AnnsCar'], engine);
       assert.deepEqual(are(t, 'ReadyToPay'), [], `${engine}: the invoice waits for the pads`);
@@ -69,7 +69,7 @@ test('the world works out the job on its own clock, on every engine: promised by
     // Transitive off: the invoice is ready to pay, and the car is still not safe to drive, so it is not ready to go.
     await edit(port, { op: 'rule', rule: 'transitive', on: false });
     for (const engine of ['typescript', 'postgres', 'owl']) {
-      t = await ask(port, engine, 'GET', '/api/town');
+      t = await ask(port, engine, 'GET', '/api/world');
       assert.deepEqual(are(t, 'ReadyToPay'), ['Invoice'], `${engine}: with Transitive off, only the test drive comes before the invoice`);
       assert.deepEqual(are(t, 'NotSafeToDrive'), ['AnnsCar'], `${engine}: Subproperty alone still says the pads come before the test drive`);
       assert.deepEqual(are(t, 'ReadyToGo'), [], `${engine}: the car stays up`);
@@ -79,7 +79,7 @@ test('the world works out the job on its own clock, on every engine: promised by
     await edit(port, { op: 'state', subject: 'ReplacePads', property: 'isDone', value: true });
     await edit(port, { op: 'state', subject: 'TestDrive', property: 'isDone', value: true });
     for (const engine of ['typescript', 'postgres', 'owl']) {
-      t = await ask(port, engine, 'GET', '/api/town');
+      t = await ask(port, engine, 'GET', '/api/world');
       assert.deepEqual(are(t, 'TickedTooEarly'), [], engine);
       assert.deepEqual(are(t, 'ReadyToPay'), ['Invoice'], engine);
       assert.deepEqual(are(t, 'ReadyToGo'), ['AnnsCar'], engine);

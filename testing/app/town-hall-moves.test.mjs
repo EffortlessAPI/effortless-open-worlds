@@ -1,21 +1,21 @@
 // The Town Hall is an editor of where things stand, not only of who votes for whom (owner, 2026-12-21: "the bespoke editor is the conceptual front end for the
 // entire ontology"): a shop dragged onto a ward is in that ward (and in no other), a resident dragged onto a ward lives there, and somebody waiting in the
-// list at the side dragged onto a ward moves in. Each drop is one change of facts through /api/town/edit.
+// list at the side dragged onto a ward moves in. Each drop is one change of facts through /api/world/edit.
 // Run: node --test testing/app/town-hall-moves.test.mjs        (port 43431)
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { PROJECT, startApp, committedHub, tempDir } from '../her-app/lib.mjs';
-import { townRows } from '../../app/lib/townfile.mjs';
-import { layTown } from '../../app/lib/laytown.mjs';
+import { worldRows } from '../../app/lib/worldfile.mjs';
+import { layWorld } from '../../app/lib/layworld.mjs';
 import { openPage } from './browser.mjs';
 
 function townHall() {
   const hubPath = path.join(tempDir('town-hall-moves-'), 'effortless-rulebook.json');
   fs.copyFileSync(committedHub(), hubPath);
-  const rows = townRows(fs.readFileSync(path.join(PROJECT, 'towns', 'town-hall.town.json'), 'utf8'), hubPath);
-  layTown({ hubPath, town: Object.fromEntries(Object.entries(rows).map(([name, data]) => [name, { data }])) });
+  const rows = worldRows(fs.readFileSync(path.join(PROJECT, 'worlds', 'town-hall.world.json'), 'utf8'), hubPath);
+  layWorld({ hubPath, world: Object.fromEntries(Object.entries(rows).map(([name, data]) => [name, { data }])) });
   return hubPath;
 }
 const centre = (page, selector) => page.run(`(() => { const r = document.querySelector(${JSON.stringify(selector)}).getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`);
@@ -32,7 +32,7 @@ test('a shop is dragged onto a ward, a resident onto a ward, and somebody from t
     const from = await centre(page, '.business[data-business="CopperKettle"] .shop-sign'), to = await centre(page, '.ward-banner[data-ward="SouthWard"]');
     await page.drag(from[0], from[1], to[0], to[1], { steps: 16 });
     await page.until('window.townHall.plan().businesses.find((b) => b.id === "CopperKettle").ward === "SouthWard"', 'the Kettle in the South Ward');
-    const links = (await app.api('GET', '/api/town')).links.filter((l) => l.subject === 'CopperKettle' && l.property === 'isInWard');
+    const links = (await app.api('GET', '/api/world')).links.filter((l) => l.subject === 'CopperKettle' && l.property === 'isInWard');
     assert.deepEqual(links.map((l) => l.object), ['SouthWard'], 'the North Ward is taken back, not left beside it');
     // the rule applies in the North Ward only, so the chain takes the notice out of the Kettle's window once it is in the South Ward
     await page.until('!document.querySelector(".business[data-business=CopperKettle] .posted")', 'the notice gone from the Kettle\'s window');
@@ -47,9 +47,9 @@ test('a shop is dragged onto a ward, a resident onto a ward, and somebody from t
     const p = await centre(page, '.person[data-person="Pia"] .ring'), sw = await centre(page, '.ward-banner[data-ward="SouthWard"]');
     await page.drag(p[0], p[1], sw[0], sw[1], { steps: 16 });
     await page.until('window.townHall.plan().residents.find((r) => r.id === "Pia").ward === "SouthWard"', 'Pia in the South Ward');
-    assert.deepEqual((await app.api('GET', '/api/town')).links.filter((l) => l.subject === 'Pia' && l.property === 'livesInWard').map((l) => l.object), ['SouthWard']);
+    assert.deepEqual((await app.api('GET', '/api/world')).links.filter((l) => l.subject === 'Pia' && l.property === 'livesInWard').map((l) => l.object), ['SouthWard']);
     // somebody who joined and is listed as not drawn moves in when dropped on a ward
-    await app.api('POST', '/api/town/edit', { ops: [{ op: 'join', label: 'Wim', portrait: 'Wim' }] });
+    await app.api('POST', '/api/world/edit', { ops: [{ op: 'join', label: 'Wim', portrait: 'Wim' }] });
     await page.until('document.querySelector("#carried [data-unknown=Wim]")', 'Wim in the list');
     const w = await centre(page, '#carried [data-unknown="Wim"]'), nw = await centre(page, '.ward-banner[data-ward="NorthWard"]');
     await page.drag(w[0], w[1], nw[0], nw[1], { steps: 16 });

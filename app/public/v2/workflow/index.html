@@ -10,10 +10,10 @@
 <script>if (self !== top) { document.documentElement.classList.add('in-frame'); }</script>
 </head>
 <!-- The Workflow, a visualizer of any world that has steps: each step a card on a flowing board, left to right in the order one leads to the next,
-     with the skills it needs as chips, what is done and what can start next readable at a glance. It reads GET /api/town and writes through
-     POST /api/town/edit; WHICH terms it draws (the class of a step, the link that leads to the next...) are its widgets' bindings in the platform's
+     with the skills it needs as chips, what is done and what can start next readable at a glance. It reads GET /api/world and writes through
+     POST /api/world/edit; WHICH terms it draws (the class of a step, the link that leads to the next...) are its widgets' bindings in the platform's
      catalog (GET /api/visualizers/Workflow), never words of this page. What a world says that it cannot draw is listed beside it, carried.
-     Every word it shows is a TownTexts row (workflow-*). See workflow.js. -->
+     Every word it shows is a WorldTexts row (workflow-*). See workflow.js. -->
 <body>
 <header class="top">
   <div class="titles">

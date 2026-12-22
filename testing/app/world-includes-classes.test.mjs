@@ -1,7 +1,7 @@
 // What a world includes is classes as well as kinds of fact (owner, 2026-12-20, approving the class switch: a world that is no school has no School
 // and no Student). A class is a row of Things; Things.IsOutOfOntology switches it out of the world's ontology, as Properties.IsOutOfOntology does a
-// kind of fact: nobody is one, stated or concluded, nothing follows from being one, and the facts that say somebody is one are kept. The town's
-// tables carry it as <Class>ClassIsIn (rulebook-to-ontology), a town file as "uses": { "<Class>": false }, a page as the pick type:<ClassId> and the
+// kind of fact: nobody is one, stated or concluded, nothing follows from being one, and the facts that say somebody is one are kept. The world's
+// tables carry it as <Class>ClassIsIn (rulebook-to-ontology), a world file as "uses": { "<Class>": false }, a page as the pick type:<ClassId> and the
 // op { op: 'uses', class, on }, the conversation as the tool include. A kind of fact that is on needs the classes it is said of (its domain and range).
 //
 // Run: node --test testing/app/world-includes-classes.test.mjs
@@ -10,52 +10,52 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { PROJECT, committedHub, tempDir, startApp } from '../her-app/lib.mjs';
-import { townRows, townFile } from '../../app/lib/townfile.mjs';
-import { layTownInto } from '../../app/lib/laytown.mjs';
+import { worldRows, worldFile } from '../../app/lib/worldfile.mjs';
+import { layWorldInto } from '../../app/lib/layworld.mjs';
 import { Workspace } from '../../app/lib/workspace.mjs';
-import { townOf, change, are } from './town.mjs';
+import { worldOf, change, are } from './world.mjs';
 
-// town-tools.js is a page's script that also answers Node (module.exports): read as the page reads it, since the app's folder is a package of ES modules.
-const TownTools = (() => { const module = { exports: {} }; new Function('module', fs.readFileSync(path.join(PROJECT, 'app/public/v2/town-tools.js'), 'utf8'))(module); return module.exports; })();
-const fileOf = (id) => fs.readFileSync(path.join(PROJECT, 'towns', `${id}.town.json`), 'utf8');
-const hubCopy = () => { const hub = path.join(tempDir('towns-classes-'), 'effortless-rulebook.json'); fs.copyFileSync(committedHub(), hub); return hub; };
-const asTown = (rows) => Object.fromEntries(Object.entries(rows).map(([k, v]) => [k, { data: Array.isArray(v) ? v : v.data }]));
+// world-tools.js is a page's script that also answers Node (module.exports): read as the page reads it, since the app's folder is a package of ES modules.
+const WorldTools = (() => { const module = { exports: {} }; new Function('module', fs.readFileSync(path.join(PROJECT, 'app/public/v2/world-tools.js'), 'utf8'))(module); return module.exports; })();
+const fileOf = (id) => fs.readFileSync(path.join(PROJECT, 'worlds', `${id}.world.json`), 'utf8');
+const hubCopy = () => { const hub = path.join(tempDir('worlds-classes-'), 'effortless-rulebook.json'); fs.copyFileSync(committedHub(), hub); return hub; };
+const asWorld = (rows) => Object.fromEntries(Object.entries(rows).map(([k, v]) => [k, { data: Array.isArray(v) ? v : v.data }]));
 const outOf = (ws) => ws.rows('Things').filter((t) => t.Kind === 'class' && t.IsOutOfOntology === true).map((t) => t.ThingId).sort();
 
 test('the stored rulebook says of a class whether the world includes it', () => {
   const ws = new Workspace(committedHub());
   assert.ok(ws.table('Things').byName.IsOutOfOntology, 'Things has IsOutOfOntology');
-  assert.deepEqual(outOf(ws), [], 'version 1 (a town with schools) includes every class');
+  assert.deepEqual(outOf(ws), [], 'version 1 (a world with schools) includes every class');
 });
 
 test('a built-in world that is no school leaves School and Student out, and its file says so again', () => {
   const hub = hubCopy();
   for (const [id, out] of [['rosas-garage', ['School', 'Student']], ['family-fair', ['Building', 'School', 'Student']], ['brake-job', ['Building', 'Person', 'School', 'Student']], ['bremen-musician-town', []]]) {
     const ws = new Workspace(hub);
-    ws.replaceAll(townRows(fileOf(id), hub));
+    ws.replaceAll(worldRows(fileOf(id), hub));
     assert.deepEqual(outOf(ws), out, `${id}: the classes it leaves out`);
-    const back = townFile(ws);
+    const back = worldFile(ws);
     // (a class the world does not hold is simply not in its file: world-kinds.mjs; laid again from the file, the same classes are out)
     const again = new Workspace(hub);
-    again.replaceAll(townRows(back, hub));
+    again.replaceAll(worldRows(back, hub));
     assert.deepEqual(outOf(again), out, `${id}: its file says them again`);
   }
 });
 
-test('a town saved before classes could be left out is laid with every class in, whatever world was laid before it', () => {
+test('a world saved before classes could be left out is laid with every class in, whatever world was laid before it', () => {
   const hub = hubCopy(), ws = new Workspace(hub);
-  layTownInto(ws, asTown(townRows(fileOf('rosas-garage'), hub)));
+  layWorldInto(ws, asWorld(worldRows(fileOf('rosas-garage'), hub)));
   assert.deepEqual(outOf(ws), ['School', 'Student']);
-  const old = asTown(townRows(fileOf('bremen-musician-town'), hub));
+  const old = asWorld(worldRows(fileOf('bremen-musician-town'), hub));
   old.Things.data = old.Things.data.map(({ IsOutOfOntology, ...t }) => t);
-  layTownInto(ws, old);
+  layWorldInto(ws, old);
   assert.deepEqual(outOf(ws), [], 'every class in');
 });
 
-test('a town file that says a class is out with anything but false or true is refused, and one that names no class or kind of fact too', () => {
+test('a world file that says a class is out with anything but false or true is refused, and one that names no class or kind of fact too', () => {
   const hub = hubCopy(), file = JSON.parse(fileOf('rosas-garage'));
-  assert.throws(() => townRows(JSON.stringify({ ...file, uses: { ...file.uses, School: 'no' } }), hub), /uses the class School with "no"/);
-  assert.throws(() => townRows(JSON.stringify({ ...file, uses: { ...file.uses, Dragon: false } }), hub), /no kind of fact, and no class/);
+  assert.throws(() => worldRows(JSON.stringify({ ...file, uses: { ...file.uses, School: 'no' } }), hub), /uses the class School with "no"/);
+  assert.throws(() => worldRows(JSON.stringify({ ...file, uses: { ...file.uses, Dragon: false } }), hub), /no kind of fact, and no class/);
 });
 
 test('the picks: a class is a pick of its own, a kind of fact that is on holds the classes it is said of, and ticking one brings them in', () => {
@@ -65,30 +65,30 @@ test('the picks: a class is a pick of its own, a kind of fact that is on holds t
     properties: [{ PropertyId: 'attends', Label: 'attends', PropertyKind: 'object', DomainClass: 'Student', RangeClass: 'School', IsOutOfOntology: true },
       { PropertyId: 'hasAddress', Label: 'has address', PropertyKind: 'datatype', DomainClass: 'Person', IsOutOfOntology: false }],
   };
-  const P = TownTools.picks(view);
+  const P = WorldTools.picks(view);
   assert.deepEqual(P.groups[0].kinds.map((p) => [p.id, p.on]), [['type:Person', true], ['type:School', false], ['type:Student', false]], 'the kinds of thing lead');
   assert.deepEqual(P.byId.get('type:Person').heldBy, ['has address'], 'a kind of fact that is on holds its class');
-  assert.deepEqual(TownTools.pickOps(view, ['attends'], true).ops, [{ op: 'property', property: 'attends', on: true }, { op: 'uses', class: 'Student', on: true }, { op: 'uses', class: 'School', on: true }]);
-  assert.deepEqual(TownTools.pickOps(view, ['type:Person'], false).ops, [{ op: 'uses', class: 'Person', on: false }]);
+  assert.deepEqual(WorldTools.pickOps(view, ['attends'], true).ops, [{ op: 'property', property: 'attends', on: true }, { op: 'uses', class: 'Student', on: true }, { op: 'uses', class: 'School', on: true }]);
+  assert.deepEqual(WorldTools.pickOps(view, ['type:Person'], false).ops, [{ op: 'uses', class: 'Person', on: false }]);
 });
 
 test('in the running app: a class left out has nobody in it and its facts are kept; brought back, they hold again; saying somebody is one brings it in', async () => {
   const app = await startApp({ engine: 'typescript', port: 44141 });
   try {
-    let t = await townOf(app);
+    let t = await worldOf(app);
     const students = are(t, 'Student');
-    assert.ok(students.length, 'the tests\' town has students');
+    assert.ok(students.length, 'the tests\' world has students');
     assert.equal(t.classes.find((c) => c.id === 'Student').in, true);
     await change(app, { op: 'uses', class: 'Student', on: false });
-    t = await townOf(app);
-    assert.equal(t.classes.find((c) => c.id === 'Student').in, false, '/api/town says the class is out');
+    t = await worldOf(app);
+    assert.equal(t.classes.find((c) => c.id === 'Student').in, false, '/api/world says the class is out');
     assert.deepEqual(are(t, 'Student'), [], 'nobody is a Student, stated or concluded');
     await change(app, { op: 'uses', class: 'Student', on: true });
-    assert.deepEqual(are(await townOf(app), 'Student'), students, 'brought back, the same students');
+    assert.deepEqual(are(await worldOf(app), 'Student'), students, 'brought back, the same students');
     // Out again, and somebody said to be one: the class comes back with the fact.
     await change(app, { op: 'uses', class: 'Student', on: false });
     await change(app, { op: 'state', subject: students[0], property: 'isA', objectNamed: 'Student' });
-    t = await townOf(app);
+    t = await worldOf(app);
     assert.equal(t.classes.find((c) => c.id === 'Student').in, true, 'saying somebody is a Student brings the class in');
     await assert.rejects(change(app, { op: 'uses', class: 'Dragon', on: false }), /"Dragon" is not a class of this world/);
     await assert.rejects(change(app, { op: 'uses', on: false }), /Say what the world includes or leaves out/);

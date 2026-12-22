@@ -1,17 +1,17 @@
 // The Workflow (see index.html): the steps of a world's work as cards on a board, left to right in the order one leads to the next.
 //
 // What it reads, and where the words of it come from:
-//  - GET /api/town, the world's own answer: who is of which class (isA), which links hold (stated or concluded, and by which rules), which values are said.
+//  - GET /api/world, the world's own answer: who is of which class (isA), which links hold (stated or concluded, and by which rules), which values are said.
 //  - GET /api/visualizers/Workflow, the platform's catalog: the widgets this visualizer implements and the TERM each of their roles reads (StepCard: the class
 //    of a step, its done flag, its minutes; FlowArrows: the link that leads to the next step, and the one that says a step comes before another; SkillChips:
 //    the link to a skill a step needs, and the class of a skill). This file names no term of any world: a world whose terms are other ones is drawn when the
 //    catalog binds those.
-//  - Every word it shows: the world's TownTexts rows (workflow-*), and the words of each link and value as the world gives them.
+//  - Every word it shows: the world's WorldTexts rows (workflow-*), and the words of each link and value as the world gives them.
 // What it decides is presentation of stated and concluded facts only: which column a step stands in (how many steps lead to it, at the longest), and whether a
 // step is done (its done flag holds), ready (every step that leads to it or comes before it is done) or waiting. It concludes nothing: "comes before" is the
 // world's own conclusion (in A Brake Job: "leads to" is a subproperty of it, and it is transitive), drawn when a step is pointed at.
 // What it writes: the board is an editor (owner, 2026-12-21: "The whole thing should be a really nice workflow editor ... the bespoke editor is the conceptual
-// front end for the entire ontology"), and every gesture on it is one change of the world, said as the facts it is through POST /api/town/edit, the pages'
+// front end for the entire ontology"), and every gesture on it is one change of the world, said as the facts it is through POST /api/world/edit, the pages'
 // own way. The page decides nothing about what follows: the world's rules do, and the board draws their answer.
 //  - a tick on a step states (or takes back) its done flag;
 //  - a step's handle (the dot on its right edge) dragged onto another step states "<the step> leads to <that step>" (the drop hint says the fact first);
@@ -270,9 +270,9 @@ const linkWords = () => view.properties.find((p) => p.PropertyId === T.next)?.La
 async function change(ops) {
   writing += 1;
   try {
-    const res = await fetch('/api/town/edit', { method: 'POST', headers: { 'content-type': 'application/json', ...headers() }, body: JSON.stringify({ ops }) });
+    const res = await fetch('/api/world/edit', { method: 'POST', headers: { 'content-type': 'application/json', ...headers() }, body: JSON.stringify({ ops }) });
     const body = await res.json();
-    if (!res.ok) throw new Error(body.error || `/api/town/edit answered ${res.status}`);
+    if (!res.ok) throw new Error(body.error || `/api/world/edit answered ${res.status}`);
     writing -= 1;
     await look(true);
     toParent();
@@ -393,9 +393,9 @@ async function tick(id) {
   el?.classList.add('busy');
   writing += 1;
   try {
-    const res = await fetch('/api/town/edit', { method: 'POST', headers: { 'content-type': 'application/json', ...headers() }, body: JSON.stringify({ ops: [{ op: on ? 'state' : 'unstate', subject: id, property: T.done, value: true }] }) });
+    const res = await fetch('/api/world/edit', { method: 'POST', headers: { 'content-type': 'application/json', ...headers() }, body: JSON.stringify({ ops: [{ op: on ? 'state' : 'unstate', subject: id, property: T.done, value: true }] }) });
     const body = await res.json();
-    if (!res.ok) throw new Error(body.error || `/api/town/edit answered ${res.status}`);
+    if (!res.ok) throw new Error(body.error || `/api/world/edit answered ${res.status}`);
     writing -= 1;
     await look(true);
     toParent();
@@ -403,9 +403,9 @@ async function tick(id) {
 }
 
 async function look(force = false) {
-  const res = await fetch('/api/town', { headers: headers() });
+  const res = await fetch('/api/world', { headers: headers() });
   const v = await res.json();
-  if (!res.ok) throw new Error(v.error || `/api/town answered ${res.status}`);
+  if (!res.ok) throw new Error(v.error || `/api/world answered ${res.status}`);
   if ((writing || gesture) && !force) return;
   const sig = JSON.stringify([v.individuals, v.links, v.isA, v.values, v.classes, v.properties.map((p) => [p.PropertyId, p.IsOutOfOntology]), v.rules.map((r) => r.IsEnabled), v.world.Label, v.texts]);
   view = v;

@@ -1,5 +1,5 @@
-// A click on the Fair picks what it is on, and each person, ride and stand has an edit pencil that opens its card, as on the town's graph (owner,
-// 2026-12-19: "The click in the fair should select that thing - and it should have an edit pencil just like the main town graph?"). Until this date a
+// A click on the Fair picks what it is on, and each person, ride and stand has an edit pencil that opens its card, as on the world's graph (owner,
+// 2026-12-19: "The click in the fair should select that thing - and it should have an edit pencil just like the main world graph?"). Until this date a
 // click opened the card at once. The pencil is the one every visualizer draws (street/scene/pencil.js).
 // Run: node --test testing/app/fair-pick-and-pencil.test.mjs        (port 44044)
 import test from 'node:test';
@@ -7,15 +7,15 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { PROJECT, startApp, committedHub, tempDir } from '../her-app/lib.mjs';
-import { townRows } from '../../app/lib/townfile.mjs';
-import { layTown } from '../../app/lib/laytown.mjs';
+import { worldRows } from '../../app/lib/worldfile.mjs';
+import { layWorld } from '../../app/lib/layworld.mjs';
 import { openPage } from './browser.mjs';
 
 function familyFair() {
   const hubPath = path.join(tempDir('fair-pick-'), 'effortless-rulebook.json');
   fs.copyFileSync(committedHub(), hubPath);
-  const rows = townRows(fs.readFileSync(path.join(PROJECT, 'towns', 'family-fair.town.json'), 'utf8'), hubPath);
-  layTown({ hubPath, town: Object.fromEntries(Object.entries(rows).map(([name, data]) => [name, { data }])) });
+  const rows = worldRows(fs.readFileSync(path.join(PROJECT, 'worlds', 'family-fair.world.json'), 'utf8'), hubPath);
+  layWorld({ hubPath, world: Object.fromEntries(Object.entries(rows).map(([name, data]) => [name, { data }])) });
   return hubPath;
 }
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

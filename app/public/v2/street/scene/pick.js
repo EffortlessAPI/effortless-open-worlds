@@ -1,5 +1,5 @@
 // Picking, the same in every visualizer and in the world's graph beside it (owner, 2026-12-20: "I clicked on sam, so it popped up his profile, but then
-// as soon as I moved my mouse away he was no longer selected. By contrast, when I click on sam in the town graph - everything highlights sam, his
+// as soon as I moved my mouse away he was no longer selected. By contrast, when I click on sam in the world graph - everything highlights sam, his
 // relationships, and facts/conclusions/defined values as well. ... This should be true throughout all of the visualizers").
 //
 // A click picks a thing and it STAYS picked: it wears .picked, its links stay drawn (the visualizer's own `changed` draws what the pointer is on, else

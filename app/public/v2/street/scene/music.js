@@ -4,7 +4,7 @@
 // A day on the street is short (half a minute at 2x), so a part of it lasts a few seconds. Every track therefore keeps ONE pulse and one key (C major
 // and its relative minor): the tune changes at the next half bar, in time, and the day is heard as one piece whose arrangement follows the clock.
 // A browser plays nothing until somebody asks for it, so the music is off until the note button is pressed; whether it is on is the PERSON's (kept in
-// this browser), never the town's.
+// this browser), never the world's.
 import { GO, IN_CLASS, BELL, HOME_BY, hourOf, isNight } from './clock.js';
 
 // Which part of the day it is: the clock's own phases, with the night (the hours the picture is dark for) as a part of its own.
@@ -39,7 +39,7 @@ export const TRACKS = {
     tune: [9, _, _, _, _, _, 7, _,  _, _, 7, _, _, _, 5, _,  9, _, _, _, _, _, 11, _,  _, _, 6, _, _, _, _, _] },
 };
 
-const KEY = 'towns.music', LOUD = 0.55;
+const KEY = 'worlds.music', LOUD = 0.55;
 let ctx = null, master = null, echo = null, hiss = null, timer = null;
 let on = false, wanted = 'waking', playing = 'waking', step = 0, nextAt = 0;
 

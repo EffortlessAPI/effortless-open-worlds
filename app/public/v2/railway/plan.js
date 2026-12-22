@@ -1,6 +1,6 @@
-// The Railway's plan: what of a world it draws. Pure: the world's own answer (GET /api/town) and the catalog's bindings of the Railway's widgets
+// The Railway's plan: what of a world it draws. Pure: the world's own answer (GET /api/world) and the catalog's bindings of the Railway's widgets
 // (GET /api/visualizers/Railway: widgets) in, the plan out. It names no class and no property: every term it reads is a role of one of its widgets, as the
-// catalog binds it (towns/administration.town.json: `RailStation binds station=Station`, ...). It concludes nothing either: which stations are stations, which
+// catalog binds it (worlds/administration.world.json: `RailStation binds station=Station`, ...). It concludes nothing either: which stations are stations, which
 // pieces of track hold either way, which station can reach which and which train can get where it heads are the world's answer (stated, or concluded by a
 // rule that is on), read as they are.
 //

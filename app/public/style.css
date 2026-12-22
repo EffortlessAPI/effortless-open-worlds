@@ -53,67 +53,67 @@ svg#graph { display: block; width: 100%; height: auto; touch-action: pan-y; user
 .graph-bar button.small b { font-weight: 700; color: var(--fx, var(--ink)); }
 .join-pop { position: fixed; z-index: 40; right: 10px; top: 120px; width: min(560px, calc(100vw - 20px)); max-height: 62vh; overflow: auto; padding: 8px 12px 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 18px 40px -14px rgb(0 0 0 / 0.45); }
 .join-pop[hidden] { display: none; }
-/* The one pop-up beside a stop: Town v<n> (owner, 2026-12-13). Sections that fold, each with a one-line summary; chips as the rule box draws them. */
-.town-btn .badge { display: inline-block; margin-left: 5px; padding: 0 5px; border-radius: 999px; background: var(--alarm, #b42318); color: #fff; font-size: 0.7rem; font-weight: 700; line-height: 1.5; }
-.town-btn.dirty { border-style: dashed; }
-.town-pop { width: min(640px, calc(100vw - 16px)); max-height: calc(100vh - 60px); padding: 8px 12px 10px; }
-.town-pop .town-head { display: flex; align-items: center; justify-content: space-between; margin: 0 0 4px; font-size: 0.95rem; }
-.town-pop .town-head .x { width: 24px; height: 24px; padding: 0; border: 0; border-radius: 50%; background: transparent; font-size: 1.1rem; line-height: 1; color: var(--quiet); cursor: pointer; }
-.town-pop .town-head .x:hover { background: var(--line); color: var(--ink); }
-.town-setting { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 2px 0 6px; padding: 4px 10px; border-radius: 12px; background: color-mix(in srgb, var(--fx) 10%, var(--panel)); border: 1px solid color-mix(in srgb, var(--fx) 35%, var(--line)); }
-.town-setting-label { font-weight: 700; font-size: 0.9rem; min-width: 0; }
-.town-setting-choices { display: inline-flex; gap: 4px; flex: none; }
-.town-num { width: 38px; height: 34px; padding: 0; border-radius: 10px; border: 1.5px solid var(--line); background: var(--panel); font: 800 1.2rem/1 Figtree, system-ui, sans-serif; color: var(--quiet); cursor: pointer; }
-.town-num:hover { border-color: var(--fx); color: var(--fx); }
-.town-num.on { background: var(--fx); border-color: var(--fx); color: var(--on-accent, #fff); }
-details.town-sec { border-top: 1px solid var(--line); padding: 4px 0 6px; }
-details.town-sec summary { display: flex; align-items: baseline; gap: 8px; cursor: pointer; list-style: none; font-size: 0.86rem; padding: 4px 0; }
-details.town-sec summary::-webkit-details-marker { display: none; }
-details.town-sec summary::before { content: "▸"; font-size: 0.7rem; color: var(--quiet); }
-details.town-sec[open] summary::before { content: "▾"; }
-details.town-sec summary .sum { color: var(--quiet); font-size: 0.78rem; flex: 1; min-width: 0; }
-details.town-sec summary .sum .dirty { color: var(--alarm, #b42318); font-weight: 600; }
-details.town-sec summary .all-leave { font-size: 0.74rem; color: var(--quiet); }
-details.town-sec .sec-body { padding: 2px 0 0 14px; }
-.town-pop h4 { margin: 8px 0 4px; font-size: 0.7rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--quiet); font-weight: 700; }
-.town-pop ul.definitions { display: flex; flex-wrap: wrap; gap: 2px 4px; margin: 0; padding: 0; list-style: none; }
-.town-pop ul.definitions label.row { height: auto; padding: 0 8px 0 6px; gap: 4px; border-radius: 999px; font-size: 0.74rem; line-height: 1.5; align-items: center; }
-.town-pop .town-only { margin-left: 4px; padding: 0 5px; border-radius: 999px; border: 1px solid var(--line); font-size: 0.6rem; color: var(--quiet); }
-.town-pop .rulebox { margin: 6px 0 0; padding: 0; border-top: 0; }
+/* The one pop-up beside a stop: World v<n> (owner, 2026-12-13). Sections that fold, each with a one-line summary; chips as the rule box draws them. */
+.world-btn .badge { display: inline-block; margin-left: 5px; padding: 0 5px; border-radius: 999px; background: var(--alarm, #b42318); color: #fff; font-size: 0.7rem; font-weight: 700; line-height: 1.5; }
+.world-btn.dirty { border-style: dashed; }
+.world-pop { width: min(640px, calc(100vw - 16px)); max-height: calc(100vh - 60px); padding: 8px 12px 10px; }
+.world-pop .world-head { display: flex; align-items: center; justify-content: space-between; margin: 0 0 4px; font-size: 0.95rem; }
+.world-pop .world-head .x { width: 24px; height: 24px; padding: 0; border: 0; border-radius: 50%; background: transparent; font-size: 1.1rem; line-height: 1; color: var(--quiet); cursor: pointer; }
+.world-pop .world-head .x:hover { background: var(--line); color: var(--ink); }
+.world-setting { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 2px 0 6px; padding: 4px 10px; border-radius: 12px; background: color-mix(in srgb, var(--fx) 10%, var(--panel)); border: 1px solid color-mix(in srgb, var(--fx) 35%, var(--line)); }
+.world-setting-label { font-weight: 700; font-size: 0.9rem; min-width: 0; }
+.world-setting-choices { display: inline-flex; gap: 4px; flex: none; }
+.world-num { width: 38px; height: 34px; padding: 0; border-radius: 10px; border: 1.5px solid var(--line); background: var(--panel); font: 800 1.2rem/1 Figtree, system-ui, sans-serif; color: var(--quiet); cursor: pointer; }
+.world-num:hover { border-color: var(--fx); color: var(--fx); }
+.world-num.on { background: var(--fx); border-color: var(--fx); color: var(--on-accent, #fff); }
+details.world-sec { border-top: 1px solid var(--line); padding: 4px 0 6px; }
+details.world-sec summary { display: flex; align-items: baseline; gap: 8px; cursor: pointer; list-style: none; font-size: 0.86rem; padding: 4px 0; }
+details.world-sec summary::-webkit-details-marker { display: none; }
+details.world-sec summary::before { content: "▸"; font-size: 0.7rem; color: var(--quiet); }
+details.world-sec[open] summary::before { content: "▾"; }
+details.world-sec summary .sum { color: var(--quiet); font-size: 0.78rem; flex: 1; min-width: 0; }
+details.world-sec summary .sum .dirty { color: var(--alarm, #b42318); font-weight: 600; }
+details.world-sec summary .all-leave { font-size: 0.74rem; color: var(--quiet); }
+details.world-sec .sec-body { padding: 2px 0 0 14px; }
+.world-pop h4 { margin: 8px 0 4px; font-size: 0.7rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--quiet); font-weight: 700; }
+.world-pop ul.definitions { display: flex; flex-wrap: wrap; gap: 2px 4px; margin: 0; padding: 0; list-style: none; }
+.world-pop ul.definitions label.row { height: auto; padding: 0 8px 0 6px; gap: 4px; border-radius: 999px; font-size: 0.74rem; line-height: 1.5; align-items: center; }
+.world-pop .world-only { margin-left: 4px; padding: 0 5px; border-radius: 999px; border: 1px solid var(--line); font-size: 0.6rem; color: var(--quiet); }
+.world-pop .rulebox { margin: 6px 0 0; padding: 0; border-top: 0; }
 html.framed-graph .rulebox { display: none; }
 .pick-group { margin: 8px 0 0; padding: 4px 8px 6px; border-radius: 12px; background: color-mix(in srgb, var(--fx) 5%, var(--panel)); border: 1px solid var(--line); }
 .pick-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
-.town-pop .pick-head h4 { margin: 4px 0; font-size: 0.8rem; text-transform: none; letter-spacing: 0; color: var(--ink); }
+.world-pop .pick-head h4 { margin: 4px 0; font-size: 0.8rem; text-transform: none; letter-spacing: 0; color: var(--ink); }
 .pick-head .sum { margin-left: 6px; font-weight: 400; color: var(--quiet); font-size: 0.72rem; }
 .pick-bulk { display: inline-flex; gap: 8px; }
 .linkish { background: none; border: 0; padding: 0; font: inherit; font-size: 0.72rem; color: var(--quiet); text-decoration: underline; cursor: pointer; }
 .linkish:hover { color: var(--fx); }
-.town-pop small.carried { margin-left: 4px; padding: 0 5px; border-radius: 999px; background: #eef1f5; border: 1px dashed #8a96a3; color: #4f5b68; font-size: 0.6rem; cursor: help; }
-.town-pop small.needs { margin-left: 4px; padding: 0 5px; border-radius: 999px; background: #fdf0d5; border: 1px solid #e0b92e; color: #7a5b00; font-size: 0.6rem; }
-.town-pop .rulebox h3 { display: block !important; margin: 8px 0 4px; font-size: 0.7rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--quiet); font-weight: 700; }
-.town-pop .rulebox .hint { display: none; }
+.world-pop small.carried { margin-left: 4px; padding: 0 5px; border-radius: 999px; background: #eef1f5; border: 1px dashed #8a96a3; color: #4f5b68; font-size: 0.6rem; cursor: help; }
+.world-pop small.needs { margin-left: 4px; padding: 0 5px; border-radius: 999px; background: #fdf0d5; border: 1px solid #e0b92e; color: #7a5b00; font-size: 0.6rem; }
+.world-pop .rulebox h3 { display: block !important; margin: 8px 0 4px; font-size: 0.7rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--quiet); font-weight: 700; }
+.world-pop .rulebox .hint { display: none; }
 /* versions: each row is the button */
-.town-pop .vrow { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name act" "says act" "pull pull"; gap: 0 8px; align-items: center; padding: 4px 6px; border-radius: 10px; }
-.town-pop .vrow.here { background: color-mix(in srgb, var(--fx) 10%, var(--panel)); }
-.town-pop .vrow.pending { border: 1.5px solid var(--alarm, #b42318); margin-bottom: 4px; grid-template-areas: "name name" "says says" "act act" "pull pull"; }
-.town-pop .vrow .vname { grid-area: name; text-align: left; background: none; border: 0; padding: 2px 0; font: inherit; font-size: 0.86rem; color: var(--ink); cursor: pointer; }
-.town-pop .vrow .vname:disabled { cursor: default; }
-.town-pop .vrow .vname[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
-.town-pop .vrow .vname:not(:disabled):hover b { text-decoration: underline; }
-.town-pop .vrow .here-mark { margin-left: 6px; padding: 0 6px; border-radius: 999px; border: 1px solid var(--fx); color: var(--fx); font-size: 0.68rem; }
-.town-pop .vrow .vsays { grid-area: says; font-size: 0.72rem; color: var(--quiet); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.town-pop .vrow .vact { grid-area: act; display: flex; gap: 6px; align-items: center; justify-content: flex-end; flex-wrap: wrap; }
-.town-pop .vrow .vact input[type="text"] { min-width: 180px; flex: 1; padding: 3px 8px; font-size: 0.84rem; }
-.town-pop .vrow .pull-slot { grid-area: pull; }
-.town-pop .vhead { margin: 8px 0 2px; font-size: 0.7rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--quiet); font-weight: 700; }
-.town-pop .vfoot { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; font-size: 0.78rem; }
-.town-pop .vfoot button { margin-left: 4px; }
+.world-pop .vrow { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name act" "says act" "pull pull"; gap: 0 8px; align-items: center; padding: 4px 6px; border-radius: 10px; }
+.world-pop .vrow.here { background: color-mix(in srgb, var(--fx) 10%, var(--panel)); }
+.world-pop .vrow.pending { border: 1.5px solid var(--alarm, #b42318); margin-bottom: 4px; grid-template-areas: "name name" "says says" "act act" "pull pull"; }
+.world-pop .vrow .vname { grid-area: name; text-align: left; background: none; border: 0; padding: 2px 0; font: inherit; font-size: 0.86rem; color: var(--ink); cursor: pointer; }
+.world-pop .vrow .vname:disabled { cursor: default; }
+.world-pop .vrow .vname[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
+.world-pop .vrow .vname:not(:disabled):hover b { text-decoration: underline; }
+.world-pop .vrow .here-mark { margin-left: 6px; padding: 0 6px; border-radius: 999px; border: 1px solid var(--fx); color: var(--fx); font-size: 0.68rem; }
+.world-pop .vrow .vsays { grid-area: says; font-size: 0.72rem; color: var(--quiet); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.world-pop .vrow .vact { grid-area: act; display: flex; gap: 6px; align-items: center; justify-content: flex-end; flex-wrap: wrap; }
+.world-pop .vrow .vact input[type="text"] { min-width: 180px; flex: 1; padding: 3px 8px; font-size: 0.84rem; }
+.world-pop .vrow .pull-slot { grid-area: pull; }
+.world-pop .vhead { margin: 8px 0 2px; font-size: 0.7rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--quiet); font-weight: 700; }
+.world-pop .vfoot { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; font-size: 0.78rem; }
+.world-pop .vfoot button { margin-left: 4px; }
 .pull-chooser { margin: 4px 0 2px; padding: 6px 10px; border-radius: 10px; border: 1px dashed var(--line); background: var(--snow, #fafafa); font-size: 0.8rem; }
 .pull-chooser b { display: block; margin-bottom: 4px; }
 .pull-chooser label.row { display: inline-flex; align-items: center; gap: 4px; margin: 2px 8px 2px 0; height: auto; }
 .pull-chooser p { margin: 6px 0 0; }
 /* avatars */
-.town-pop .avatar-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 6px; }
+.world-pop .avatar-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 6px; }
 .avatar-cell { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px 2px; border: 1px solid transparent; border-radius: 10px; background: transparent; cursor: pointer; font: inherit; }
 .avatar-cell img, .avatar-cell .join-blank { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; object-position: top; background: var(--line); border: 2px solid var(--line); }
 .avatar-cell .nm { font-size: 0.66rem; line-height: 1.1; color: var(--ink); text-align: center; }
@@ -124,7 +124,7 @@ html.framed-graph .rulebox { display: none; }
 .avatar-cell.in img, .avatar-cell.in .join-blank { opacity: 0.45; border-color: var(--fx); }
 .avatar-cell.in .cap { opacity: 1; background: var(--fx); width: 16px; height: 16px; padding: 0; left: auto; right: 6px; top: 36px; transform: none; border-radius: 50%; line-height: 16px; text-align: center; }
 .avatar-cell.in .nm { color: var(--quiet); }
-@media (max-width: 480px) { .town-pop { width: calc(100vw - 16px); } .town-pop .vrow { grid-template-areas: "name name" "says says" "act act" "pull pull"; } .town-pop .avatar-grid { grid-template-columns: repeat(5, 1fr); } }
+@media (max-width: 480px) { .world-pop { width: calc(100vw - 16px); } .world-pop .vrow { grid-template-areas: "name name" "says says" "act act" "pull pull"; } .world-pop .avatar-grid { grid-template-columns: repeat(5, 1fr); } }
 .join-pop h3 { margin: 2px 0 8px; font-size: 0.8rem; color: var(--quiet); font-weight: 600; }
 .join-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); gap: 6px; }
 .join-item { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 4px; border: 1px solid transparent; border-radius: 12px; background: none; cursor: pointer; font-size: 0.8rem; font-weight: 600; color: var(--ink); }
@@ -423,7 +423,7 @@ body.admin.concepts { --fx: var(--concept); --fx-soft: var(--concept-soft); }
 .app-header .brand { display: inline-flex; align-items: center; gap: 9px; color: #fff; text-decoration: none; white-space: nowrap; }
 .brand-mark { width: 26px; height: 26px; color: var(--spark); flex: none; }
 .brand-name { font-family: var(--display); font-weight: 700; font-size: 1.05rem; letter-spacing: 0.01em; }
-/* The name is Effortless Town Designer; what this town shows (one model, ten forms) is its subtitle, smaller, under it. */
+/* The name is Effortless World Designer; what this world shows (one model, ten forms) is its subtitle, smaller, under it. */
 .app-header .brand { display: inline-grid; grid-template-columns: auto auto; grid-template-rows: auto auto; column-gap: 9px; align-items: center; }
 .app-header .brand .brand-mark { grid-row: 1 / span 2; width: 30px; height: 30px; }
 .app-header .brand .brand-name { line-height: 1.1; }
@@ -435,7 +435,7 @@ body.admin.concepts { --fx: var(--concept); --fx-soft: var(--concept-soft); }
 .app-header .admin-entry, .front-band .admin-entry { padding: 4px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.45); background: rgba(255,255,255,0.12); color: #fff; font-weight: 700; font-size: 0.82rem; white-space: nowrap; text-decoration: none; }
 .app-header .admin-entry:hover, .front-band .admin-entry:hover { background: rgba(255,255,255,0.26); }
 .app-header .admin-entry[hidden], .front-band .admin-entry[hidden] { display: none; }
-/* Home, in the line of stops: the town's saved versions as houses (v2/towns.html). */
+/* Home, in the line of stops: the world's saved versions as houses (v2/worlds.html). */
 .app-header .home-link { display: inline-flex; align-items: center; gap: 5px; padding: 3px 11px 3px 9px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.45); color: #fff; font-weight: 600; font-size: 0.85rem; text-decoration: none; white-space: nowrap; }
 .app-header .home-link svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .app-header .home-link:hover { background: rgba(255, 255, 255, 0.16); }
@@ -626,8 +626,8 @@ button.danger { border-color: #b3261e; color: #b3261e; }
 /* Beside a stop the totals and the graph's buttons share a line, and wrap when the frame is narrow. */
 html.framed-graph .stage-head.stage-head { flex-wrap: wrap; row-gap: 4px; }
 
-/* The Town panel's picks: three kinds of thing that look different and are connected. A LINK is a round pill (with a badge for each rule acting on it); a RULE is a square tab
-   with a glyph and the line of what it acts on; a CLASS the town works out is a dashed equation. Pointing at one keeps what it is connected to at full strength. */
+/* The World panel's picks: three kinds of thing that look different and are connected. A LINK is a round pill (with a badge for each rule acting on it); a RULE is a square tab
+   with a glyph and the line of what it acts on; a CLASS the world works out is a dashed equation. Pointing at one keeps what it is connected to at full strength. */
 .pick-group .pick-band { display: grid; grid-template-columns: 4.2rem minmax(0, 1fr); gap: 4px 8px; align-items: start; margin: 4px 0 0; }
 .pick-group .pick-band-name { padding-top: 5px; font-size: 0.6rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--quiet); font-weight: 700; }
 .pick-group ul.pick-list { list-style: none; margin: 0; padding: 0; }
@@ -648,8 +648,8 @@ html.framed-graph .stage-head.stage-head { flex-wrap: wrap; row-gap: 4px; }
 .pick-group li.held label::after { content: "🔒"; font-size: 0.65rem; margin-left: 4px; opacity: 0.7; }
 .pick-group li.flash { animation: pick-flash .9s ease-out; }
 @keyframes pick-flash { 0% { box-shadow: 0 0 0 3px var(--fx); } 100% { box-shadow: 0 0 0 0 transparent; } }
-.town-pop.lighting [data-pick]:not(.connected) { opacity: 0.38; transition: opacity .1s; }
-.town-pop.lighting [data-pick].connected { opacity: 1; }
+.world-pop.lighting [data-pick]:not(.connected) { opacity: 0.38; transition: opacity .1s; }
+.world-pop.lighting [data-pick].connected { opacity: 1; }
 .pick-group li.rule-tab .effects, .pick-group li.class-eq .effects { display: inline-flex; gap: 3px; margin-left: auto; }
 @media (max-width: 520px) { .pick-group .pick-band { grid-template-columns: 1fr; } .pick-group .pick-band-name { padding-top: 0; } }
 
@@ -683,7 +683,7 @@ li.held .held-note { display: block; margin: 4px 0 0 2px; font-size: 0.78rem; fo
 @keyframes holds-it { 0%, 100% { box-shadow: 0 0 0 0 transparent; } 50% { box-shadow: 0 0 0 3px var(--alarm, #b3261e); } }
 
 /* The setting a class reads (how many students make a school big) sits at the foot of the gear's box, there only while that class is on. */
-.props-pop .town-setting { margin: 8px 0 2px; }
+.props-pop .world-setting { margin: 8px 0 2px; }
 
 /* The explainer's mark after a concluded fact: a small i that opens the rule and the facts behind it when it is pointed at. */
 .why-icon { display: inline-flex; align-items: center; justify-content: center; width: 14px; height: 14px; margin-left: 6px; border: 1px solid var(--fx, #5b3fd4); border-radius: 50%;
@@ -696,8 +696,8 @@ li.held .held-note { display: block; margin: 4px 0 0 2px; font-size: 0.78rem; fo
 .why-icon.why-icon .dag-cell-badge-wrap { display: block !important; position: absolute; inset: -4px; }
 .why-icon.why-icon.why-icon.why-icon .dag-cell-fx { display: block !important; width: 100%; height: 100%; border: 0; opacity: 0 !important; transform: none; pointer-events: auto !important; box-shadow: none; cursor: help; }
 
-/* Add property in the link menu: what the town does not have yet, set apart under the kinds it has. */
+/* Add property in the link menu: what the world does not have yet, set apart under the kinds it has. */
 .link-menu .menu-add { margin-top: 4px; border-top: 1px solid var(--line, #d5dde5); font-weight: 600; color: var(--fx, #5b3fd4); }
-/* The other worlds' portraits, under the + after this world's (TownTools.otherWorldsHtml): a heading and a grid for each world. */
+/* The other worlds' portraits, under the + after this world's (WorldTools.otherWorldsHtml): a heading and a grid for each world. */
 .join-elsewhere { max-height: 46vh; overflow: auto; margin-top: 8px; padding-top: 6px; border-top: 1px solid var(--line); }
 .join-elsewhere h4 { margin: 8px 0 4px; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--quiet); }

@@ -1,10 +1,10 @@
-// The town, as a page shows it: the graph beside a stop, the Town panel, and one individual's card.
+// The world, as a page shows it: the graph beside a stop, the World panel, and one individual's card.
 //
-// This page decides nothing about facts or rules. It draws what the town answers (GET /api/town): who is in it, the
+// This page decides nothing about facts or rules. It draws what the world answers (GET /api/world): who is in it, the
 // links that hold between them, what each is and says, each as stated or as concluded and by which kinds of rule (the
-// answer of the town's tables, which the platform writes from the stored rulebook), and the rules, kinds of fact and
+// answer of the world's tables, which the platform writes from the stored rulebook), and the rules, kinds of fact and
 // classes there are, which are rows of the stored rulebook. A change made here is sent as what it is (POST
-// /api/town/edit: a fact stated or taken back, a rule switched, somebody joining), and every view of the town then
+// /api/world/edit: a fact stated or taken back, a rule switched, somebody joining), and every view of the world then
 // shows it its own way. No table of any rulebook is named here.
 //
 // What the page does itself is presentation: where a portrait stands in the graph, which line is solid or dashed,
@@ -13,14 +13,14 @@
   const $ = (id) => document.getElementById(id);
   const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const svg = $('graph');
-  let V = null;                                  // the town, as the server last answered
+  let V = null;                                  // the world, as the server last answered
   let F = null;                                  // its facts, as the page draws them (readFacts)
   let G = null;                                  // the graph as last drawn: where everybody stands
   // This page is one of three things, each inside a frame of another page:
-  // ?frame=graph   the town's graph, on the right of every stop, where the town is edited by hand: a drag from the ring
+  // ?frame=graph   the world's graph, on the right of every stop, where the world is edited by hand: a drag from the ring
   //                round one person to another draws the link to be, a menu says which link; a mark on each person
   //                opens their card; whoever no link names waits under the picture to be dragged in.
-  // ?frame=town    the Town panel alone (what the town runs, who is in it, which version it is), which the stop's page
+  // ?frame=world    the World panel alone (what the world runs, who is in it, which version it is), which the stop's page
   //                drops from the header's version (owner, 2026-12-13).
   // ?frame=card    one individual's card, alone, in a frame of another page (the street's).
   // ?frame=bar     the graph's bar alone, + ⚙ ?, in the corner of a visualizer (street/scene/worldbar.js; owner, 2026-12-20: "This construct needs to
@@ -28,7 +28,7 @@
   //                (erb-bar-size), closes what it has open when told (erb-bar-close), and its ? asks that page for the page's own words (erb-bar-help).
   const FRAMED = new URLSearchParams(location.search).get('frame');
   const GRAPH = FRAMED === 'graph', CARD = FRAMED === 'card', BAR = FRAMED === 'bar', BARRED = GRAPH || BAR;
-  const TOWN = FRAMED === 'town', PANEL = GRAPH || TOWN;
+  const WORLD = FRAMED === 'world', PANEL = GRAPH || WORLD;
   let popped = null;                             // ?frame=graph: the individual whose card is open over the graph
   // Beside a stop the key under the graph says what a hand does there (its own text row).
   if (GRAPH) for (const el of document.querySelectorAll('[data-text="key-help"]')) el.dataset.text = 'key-help-graph';
@@ -41,14 +41,14 @@
   let wore = new Set();                          // the badges the graph wore when it was last drawn
 
   // The header every page wears (the line of stops, Save, the engine, More). ?backend= names an engine for one visit. An
-  // engine that cannot compute the town says why, and the page stays with the one that can (load throws; the bar goes back).
+  // engine that cannot compute the world says why, and the page stays with the one that can (load throws; the bar goes back).
   const H = window.RulebookAdmin.header({
     el: $('app-header'), step: 4, form: 'tables', engine: new URLSearchParams(location.search).get('backend'),
     onEngine: () => load(), reload: () => load(),
     quiet: () => !!drag || !!document.getElementById('person-pop')?.open,
   });
   const T = (key, values = {}) => {
-    if (V.texts[key] == null) throw new Error(`The rulebook has no town text "${key}": the app was started before this page was made, so stop it and start it again (./start.sh)`);
+    if (V.texts[key] == null) throw new Error(`The rulebook has no world text "${key}": the app was started before this page was made, so stop it and start it again (./start.sh)`);
     return V.texts[key].replace(/\{(\w+)\}/g, (_, k) => values[k]);
   };
   // A name of the rulebook as the page says it: its own text row when it has one, the name itself otherwise.
@@ -58,12 +58,12 @@
     const headers = raw ? {} : { 'content-type': 'application/json' };
     headers['X-ERB-Backend'] = H.engine();
     const asking = fetch(url, { method, headers, body: raw || (body ? JSON.stringify(body) : undefined) }).then(async (r) => [r, await r.json()]);
-    const [res, json] = await (/^\/api\/town(\/edit)?$/.test(url) ? computing.track(asking) : asking);     // a request to the town wears the cue while it is out
+    const [res, json] = await (/^\/api\/world(\/edit)?$/.test(url) ? computing.track(asking) : asking);     // a request to the world wears the cue while it is out
     if (!res.ok) throw new Error(json.error || `${method} ${url} answered ${res.status}`);
     return json;
   }
   // What came of a change is said in the header's tray, and inside a card that is open: framed as the card alone (?frame=card, beside an avatar
-  // on the street) the tray is not shown, and a refusal (a formula the town cannot work out) would never be seen.
+  // on the street) the tray is not shown, and a refusal (a formula the world cannot work out) would never be seen.
   let cardSaid = null;
   const paintSaid = (el) => { el.textContent = cardSaid?.message ?? ''; el.hidden = !cardSaid; el.classList.toggle('bad', !!cardSaid?.bad); };
   const say = (message, bad) => {
@@ -72,13 +72,13 @@
     const el = document.querySelector('#person-pop .card-said');
     if (el) paintSaid(el);
   };
-  // While the town is being computed (a change on its way, a look that takes the engine's time), the stop around this page says so over the
+  // While the world is being computed (a change on its way, a look that takes the engine's time), the stop around this page says so over the
   // graph, and the counts and lists here are dimmed (computing.js).
-  const computing = window.TownComputing({ marks: () => [$('headline'), document.querySelector('.town-main')], label: () => V?.engineLabels?.[H.engine() || V.engine] ?? '' });
+  const computing = window.WorldComputing({ marks: () => [$('headline'), document.querySelector('.world-main')], label: () => V?.engineLabels?.[H.engine() || V.engine] ?? '' });
 
-  // ---- the town, as it answers
+  // ---- the world, as it answers
   const isBlank = (v) => v === null || v === undefined || v === '';
-  const things = () => V.individuals;                                       // who is in town, in the cast's order: { id, label, image, portrait, ... }
+  const things = () => V.individuals;                                       // who is in the world, in the cast's order: { id, label, image, portrait, ... }
   const person = (id) => V.individuals.find((r) => r.id === String(id));
   const nameOf = (id) => person(id)?.label ?? id;
   const world = () => V.world;                                              // the one world row: the settings, and what the pages show
@@ -86,12 +86,12 @@
   // The property a class is said with (is a): the one the rulebook marks as that.
   const typeProperty = () => { const p = V.properties.find((x) => x.PropertyKind === 'type'); if (!p) throw new Error('The rulebook has no property that says what somebody is (PropertyKind type)'); return p; };
   // The kinds of thing the page draws and switches, each as rows of the rulebook say it. The id of a kind (FactPatternId) is what a
-  // pick, a menu or a form names it by: a link's or a value's is its property's id, a rule's rule:<id>, a class the town works
+  // pick, a menu or a form names it by: a link's or a value's is its property's id, a rule's rule:<id>, a class the world works
   // out class:<id>, a setting setting:<the field of the world row>.
   const KINDS = {
     link: () => V.properties.filter((p) => p.PropertyKind === 'object').map((p) => ({ FactPatternId: p.PropertyId, Kind: 'link', Property: p.PropertyId, Wording: p.Label, InverseWording: p.InverseWording ?? null, lineage: p.Lineage ?? null })),
     value: () => V.properties.filter((p) => p.PropertyKind === 'datatype').map((p) => ({ FactPatternId: p.PropertyId, Kind: 'value', Property: p.PropertyId, Wording: p.Label, number: p.Datatype === 'xsd:integer', boolean: p.Datatype === 'xsd:boolean',
-      formula: isBlank(p.ValueFormula) ? null : String(p.ValueFormula) })),     // (a value worked out by a formula, Properties.ValueFormula: computed by the town, never stated)
+      formula: isBlank(p.ValueFormula) ? null : String(p.ValueFormula) })),     // (a value worked out by a formula, Properties.ValueFormula: computed by the world, never stated)
     // (a class the world leaves out of its ontology is offered nowhere: nobody is one, stated or concluded)
     class: () => { const defined = new Set(V.definitions.map((d) => d.ClassDefinitionId)); return V.classes.filter((c) => !defined.has(c.id) && c.in !== false).map((c) => ({ FactPatternId: `isA:${c.id}`, Kind: 'class', Property: typeProperty().PropertyId, ObjectClass: c.id, Label: c.label ?? c.id, Wording: typeProperty().Label, Badge: c.badge ?? null })); },
     defined: () => V.definitions.map((d) => ({ FactPatternId: `class:${d.ClassDefinitionId}`, Kind: 'defined', Property: typeProperty().PropertyId, ObjectClass: d.ClassDefinitionId, Wording: typeProperty().Label, SwitchField: d.SwitchField ?? null, Badge: d.Badge ?? null, PickGroup: d.PickGroup ?? null, row: d })),
@@ -99,8 +99,8 @@
     setting: () => [...new Set(V.definitions.map((d) => d.MinCountFrom).filter((x) => !isBlank(x)).map((x) => String(x).split('.').pop()))].map((field) => ({ FactPatternId: `setting:${field}`, Kind: 'setting', ObjectField: field })),
   };
   const kind = (k) => { if (!KINDS[k]) throw new Error(`This page draws no kind of thing called ${k}`); return KINDS[k](); };
-  const classText = (p) => (isBlank(p.ObjectClass) ? p.Wording : `${TownTools.isWording(p.Wording, p.ObjectClass)} ${p.ObjectClass}`);
-  // A change of the town, said as what it is.
+  const classText = (p) => (isBlank(p.ObjectClass) ? p.Wording : `${WorldTools.isWording(p.Wording, p.ObjectClass)} ${p.ObjectClass}`);
+  // A change of the world, said as what it is.
   const stateOp = (subject, property, object) => ({ op: 'state', subject, property, object });
   const unstateOp = (subject, property, object) => ({ op: 'unstate', subject, property, object });
   const saidOps = new Map();          // the change that takes back each line of What is stated (its trash can), by the line's key
@@ -109,18 +109,18 @@
   async function edit(ops) {
     say('');
     try {
-      const r = await api('POST', '/api/town/edit', { ops });
+      const r = await api('POST', '/api/world/edit', { ops });
       V = r.view;
       render();
       await H.refresh();   // the bar's count of what is unsaved
-      if (TOWN) await loadVersions();      // and the panel's unsaved row
+      if (WORLD) await loadVersions();      // and the panel's unsaved row
       return true;
     } catch (e) { console.error(e); say(e.message, true); await load(); return false; }
   }
-  // A new property of the town, added on a card: the stored rulebook's own way of adding one (the concept form's column, for a
+  // A new property of the world, added on a card: the stored rulebook's own way of adding one (the concept form's column, for a
   // person or for a school: the platform's mapping makes it), and every card can then state it.
   const camel = (text) => text.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean).map((w, i) => (i ? w[0].toUpperCase() + w.slice(1) : w)).join('');
-  // A value worked out by a formula is the town's own change for one (POST /api/town/edit { op: 'derive' }, as Discuss adds one): the formula is in
+  // A value worked out by a formula is the world's own change for one (POST /api/world/edit { op: 'derive' }, as Discuss adds one): the formula is in
   // the ontology's own names, the platform writes it as the tables' formulas, and one it cannot compute is refused in its words.
   async function addProperty(form) {
     const label = form.querySelector('input[type="text"]').value.trim(), type = form.querySelector('input[type="radio"]:checked').value;
@@ -143,9 +143,9 @@
     } catch (e) { console.error(e); say(e.message, true); await load(); }
   }
   async function load() {
-    V = await api('GET', '/api/town');
+    V = await api('GET', '/api/world');
     render();
-    if (TOWN && !load.versions) { load.versions = true; loadVersions(); }
+    if (WORLD && !load.versions) { load.versions = true; loadVersions(); }
     ticking();
   }
   // While the world's clock runs and something the world works out reads it (a value whose formula says NOW()), what follows changes with no fact
@@ -159,14 +159,14 @@
     if (V.clock?.running && readsNow) clockTimer = setTimeout(() => { if (!document.hidden) load().catch((e) => console.error(e)); else ticking(); }, CLOCK_LOOK_MS);
   }
 
-  // ---- which rules answer for a conclusion: the kinds of rule the town's tables say a fact of its kind can come from, that are on.
+  // ---- which rules answer for a conclusion: the kinds of rule the world's tables say a fact of its kind can come from, that are on.
   const ruled = (ids) => kind('switch').filter((s) => (ids || []).includes(s.Property) && s.on);
   const ruleNames = (rules) => rules.map((r) => r.Wording).join(', ');
   // the rules behind a concluded chip or row, as the ids a rule switch lights (data-light="rule:<id>"): hovering a rule lights them
   const ruleAttr = (rules) => ` data-rules="${esc((rules || []).map((r) => r.Property).join(' '))}"`;
   const ruleIds = (rules) => rules.map((r) => r.Property).join(' ');
 
-  // ---- the facts of the town: every link that holds, stated or concluded, and every contradiction, as the town's tables
+  // ---- the facts of the world: every link that holds, stated or concluded, and every contradiction, as the world's tables
   // answer them. The page only gathers them.
   function readFacts() {
     const links = new Map(kind('link').map((p) => [p.Property, p]));
@@ -192,7 +192,7 @@
     }
     return { facts, clashes, clashing, is: (id, state) => facts.some((f) => f.id === id && f.state === state) };
   }
-  // What an individual is known to be: each class as stated, concluded or not known; and each class the town works out that it is.
+  // What an individual is known to be: each class as stated, concluded or not known; and each class the world works out that it is.
   const classesOf = (id) => {
     const mine = V.isA.filter((m) => String(m.individual) === String(id));
     return [...kind('class').map((c) => {
@@ -200,25 +200,25 @@
       const state = m?.stated ? 'stated' : (m ? 'concluded' : 'off');
       return { c, state, at: m?.at ?? null, rules: state === 'concluded' ? ruled(m.rules) : [] };
     }),
-    // A class the town defines: concluded by its definition, never stated, and only shown while it holds and its switch is on.
+    // A class the world defines: concluded by its definition, never stated, and only shown while it holds and its switch is on.
     ...kind('defined').filter((c) => classOn(c) && mine.some((x) => x.class === c.ObjectClass)).map((c) => ({ c, state: 'defined', at: mine.find((x) => x.class === c.ObjectClass).at, rules: [] }))];
   };
-  // A class the town works out is computed from the facts whatever any switch says; the pages show it only while its switch (a field of the world row) is on.
+  // A class the world works out is computed from the facts whatever any switch says; the pages show it only while its switch (a field of the world row) is on.
   const classOn = (c) => isBlank(c.SwitchField) || world()?.[c.SwitchField] !== false;
   const className = (c) => worded(`class-name-${c.ObjectClass}`, c.row?.Label ?? c.ObjectClass);
   const clashesOf = (id) => F.clashes.filter((c) => c.s === id || c.o === id);
   // What an individual says in a property whose values are not individuals: the current value of each.
   const valuesOf = (id) => { const mine = V.values.filter((v) => String(v.individual) === String(id)); return kind('value').filter((p) => isDefined(p.Property)).map((p) => { const v = mine.find((x) => x.property === p.Property); return { p, value: v?.value ?? null, at: v?.at ?? null }; }); };
 
-  // ---- which kinds of fact are part of the town's ontology now (a row per property; its switch is the stored rulebook's
+  // ---- which kinds of fact are part of the world's ontology now (a row per property; its switch is the stored rulebook's
   // IsOutOfOntology). One that is not is offered nowhere; its facts are kept, none in effect.
-  // A kind of fact the town brought that the platform does not model (IsCarried) is listed in a group of its own, whatever else is said of it.
+  // A kind of fact the world brought that the platform does not model (IsCarried) is listed in a group of its own, whatever else is said of it.
   const CARRIED = '~carried';
   const definitions = () => V.properties.map((r) => ({ id: r.PropertyId, label: r.Label, on: r.IsOutOfOntology !== true, sort: Number(r.SortOrder) || 0, group: r.IsCarried === true ? CARRIED : r.PickGroup ?? null, carried: r.IsCarried === true, kind: r.PropertyKind }));
   const isDefined = (property) => definitions().find((d) => d.id === property)?.on !== false;
   const linkKinds = () => kind('link').filter((p) => isDefined(p.Property));
   const patternById = (id) => [...kind('link'), ...kind('value')].find((p) => p.FactPatternId === id);
-  // The kinds of link the town can have but does not yet (the property is out of its ontology in this version).
+  // The kinds of link the world can have but does not yet (the property is out of its ontology in this version).
   const absentKinds = () => kind('link').filter((p) => !isDefined(p.Property));
   // The explainer's visible mark (owner, 2026-12-18: "All of the concluded facts need an explainer icon"): a small i after a fact, with the same marker as the
   // fact, so pointing at it opens the rule and the facts behind it. The icon IS the marked value: the explainer puts its own mark inside it, and the stylesheet
@@ -235,15 +235,15 @@
   }
   // (the ids of the two ends, when they are individuals, ride on their names: data-who, which a page beside a stop is told of on hover)
   const who = (id) => (id == null ? '' : ` data-who="${esc(id)}"`);
-  const triple = (s, wording, o, sid = null, oid = null) => `<span class="triple"><b${who(sid)}>${esc(s)}</b><i>${esc(TownTools.isWording(wording, o))}</i><b${who(oid)}>${esc(o)}</b></span>`;
+  const triple = (s, wording, o, sid = null, oid = null) => `<span class="triple"><b${who(sid)}>${esc(s)}</b><i>${esc(WorldTools.isWording(wording, o))}</i><b${who(oid)}>${esc(o)}</b></span>`;
   // A derived value the explainer opens: hover it for its rule and the values it came from, down to what was stated. The mark is
-  // where the town's tables hold the fact (at: the table, the row's key, and the field that says it holds or that it is concluded).
+  // where the world's tables hold the fact (at: the table, the row's key, and the field that says it holds or that it is concluded).
   const dag = (at, field, inner) => (at && field ? `<span data-er-dag="${esc(at.table)}.${esc(field)}" data-er-row="${esc(at.key)}">${inner}</span>` : inner);
-  // One of the town's own totals (a field of the tables' one world row).
-  const townCount = (fieldName, inner) => dag(V.totalsAt, fieldName, inner);
+  // One of the world's own totals (a field of the tables' one world row).
+  const worldCount = (fieldName, inner) => dag(V.totalsAt, fieldName, inner);
 
   // =====================================================================================
-  // The graph: everybody in town as a portrait, generations top to bottom. A stated link is
+  // The graph: everybody in the world as a portrait, generations top to bottom. A stated link is
   // a solid line, a concluded one is dashed in the page's colour, a contradiction is red.
   // =====================================================================================
   // Beside the cards the graph is as wide as it is tall (a family tree); on a phone it stands taller, like hers.
@@ -514,7 +514,7 @@
         reach.push(best.box);
         for (const u of [0.25, 0.5, 0.75]) reach.push([(1 - u) ** 2 * a[0] + 2 * (1 - u) * u * c[0] + u ** 2 * b[0], (1 - u) ** 2 * a[1] + 2 * (1 - u) * u * c[1] + u ** 2 * b[1]]);
         const lx = best.x, ly = best.y;
-        const target = classLabel.get(e.o) ?? nameOf(e.o), sentence = `${nameOf(e.s)} ${TownTools.isWording(e.p.Wording, target)} ${target}`;
+        const target = classLabel.get(e.o) ?? nameOf(e.o), sentence = `${nameOf(e.s)} ${WorldTools.isWording(e.p.Wording, target)} ${target}`;
         const why = e.state === 'stated' ? T('stated-tag') : T('concluded-by', { rule: ruleNames(e.rules) });
         const key = `${e.state} ${e.id}`;
         const cls = ['edge', e.state === 'concluded' ? 'con' : '', e.bad ? 'bad' : '', selected && e.s !== selected && e.o !== selected ? 'dim' : '', selected && (e.s === selected || e.o === selected) ? 'incident' : '', before.has(key) ? '' : 'fresh'].filter(Boolean).join(' ');
@@ -533,7 +533,7 @@
       const classes = row.isClass ? [] : classesOf(id).filter((c) => c.state !== 'off');
       // What is said of them that is a value, not a link to somebody.
       const values = row.isClass ? [] : valuesOf(id).filter((v) => !isBlank(v.value)).map((v) => [v.p.Wording, v.value]);
-      const known = [...classes.map((c) => (c.state === 'defined' ? `${TownTools.isWording(c.c.Wording, className(c.c))} ${className(c.c)}` : classText(c.c))), ...values.map((v) => v.join(' '))];
+      const known = [...classes.map((c) => (c.state === 'defined' ? `${WorldTools.isWording(c.c.Wording, className(c.c))} ${className(c.c)}` : classText(c.c))), ...values.map((v) => v.join(' '))];
       // Beside a stop, whoever is picked shows their values beside them (her page draws each as a node of its own).
       if (GRAPH && selected === id && values.length) {
         const w = Math.max(...values.map(([p, v]) => `${p} ${v}`.length)) * 6.1 + 16, h = values.length * 15 + 8;
@@ -618,7 +618,7 @@
   function groupLit() {
     const { who, facts } = picked();
     // A line is lit when it is a fact picked, or names an individual picked: as the subject or the object of a fact (its id is subject|property|object,
-    // so "Bremen Elementary is a School" names the school as well as "Donny attends Bremen Elementary" does), or a line the town defines
+    // so "Bremen Elementary is a School" names the school as well as "Donny attends Bremen Elementary" does), or a line the world defines
     // for it (who:<id>: "Bremen Elementary is a Big school").
     const isPicked = (li) => {
       const k = li.dataset.light || '';
@@ -628,7 +628,7 @@
       return facts.has(id) || who.has(subject) || who.has(object.join('|'));
     };
     // The lists follow the one picked on the graph or on the street (owner, 2026-12-19: "The conclusions and stated facts are not following the currently
-    // selected thing"): while an individual is picked there, each list shows only the lines that name it; let go, the whole town again. (A line or a
+    // selected thing"): while an individual is picked there, each list shows only the lines that name it; let go, the whole world again. (A line or a
     // name clicked in the lists only lights, so a click never moves the line under the pointer.)
     const follow = selected && !(G && G.classes.has(selected)) ? selected : null;
     const names = (li, id) => {
@@ -675,14 +675,14 @@
     }
   }
 
-  // ---- the town in numbers, the rules, and what follows from them
+  // ---- the world in numbers, the rules, and what follows from them
   function renderWorld() {
     const switches = kind('switch');
-    // The headline: the town's totals, as its tables count them.
+    // The headline: the world's totals, as its tables count them.
     const TOTALS = [['CountOfStatedFacts', 'total-stated', 'Stated facts', ''], ['CountOfConclusions', 'total-concluded', 'Conclusions', 'concluded'], ['CountOfContradictions', 'total-contradiction', 'Contradictions', 'clash']];
     $('headline').innerHTML = TOTALS.map(([field, key, words, cls]) => {
       const n = V.totals[field] ?? 0;
-      return `<div class="${cls === 'clash' ? `clash${n > 0 ? ' some' : ''}` : cls}"><dt>${esc(worded(key, words))}</dt><dd>${townCount(field, esc(n))}</dd></div>`;
+      return `<div class="${cls === 'clash' ? `clash${n > 0 ? ' some' : ''}` : cls}"><dt>${esc(worded(key, words))}</dt><dd>${worldCount(field, esc(n))}</dd></div>`;
     }).join('');
     // Beside a stop the rule switches stay under the graph and what follows is a list beside it; the how-to is one
     // pop-up, opened from the question mark.
@@ -702,25 +702,25 @@
     // A contradiction is an alarm.
     $('alarms').innerHTML = F.clashes.map((c) => `<div class="alarm">${esc(T('contradiction', { sentence: c.sentence }))}</div>`).join('');
 
-    // Each rule is a checkbox, with the kinds of fact it concludes: the ones the town's tables say a fact of that kind can come from it
+    // Each rule is a checkbox, with the kinds of fact it concludes: the ones the world's tables say a fact of that kind can come from it
     // (lit while one does right now), and the checks it makes.
     const effectsOf = (p) => V.kinds.filter((k) => k.rules.includes(p.Property)).map((k) => {
       const some = k.kind === 'class' ? V.isA.some((m) => m.class === k.term && m.concluded) : V.links.some((l) => l.property === k.term && l.concluded);
-      return `<span class="effect${some ? ' some' : ''}">${esc(k.kind === 'class' ? `${TownTools.isWording(typeProperty().Label, k.words)} ${k.words}` : k.words)}</span>`;
+      return `<span class="effect${some ? ' some' : ''}">${esc(k.kind === 'class' ? `${WorldTools.isWording(typeProperty().Label, k.words)} ${k.words}` : k.words)}</span>`;
     }).join('') + V.checkKinds.filter((k) => k.kind === p.Property).map((k) => `<span class="effect clash${F.clashes.length ? ' some' : ''}">${esc(String(k.terms).split(/,\s*/).map((t) => kind('link').find((l) => l.Property === t)?.Wording ?? t).join(' / '))}</span>`).join('');
     ruleEffectsOf = effectsOf;
     const ruleRow = (p) => {
       const effects = effectsOf(p);
       // Its hover: what the rule does, and (beside a stop) the relationships it touches.
       const touches = PANEL ? governedBy(p).map((d) => d.label) : [];
-      const hover = `${p.description}${touches.length ? ` · ${T('town-reads', { what: touches.join(', ') })}` : ''}${templateLine('rule', p.Property)}`;
+      const hover = `${p.description}${touches.length ? ` · ${T('world-reads', { what: touches.join(', ') })}` : ''}${templateLine('rule', p.Property)}`;
       return `<li data-light="rule:${esc(p.Property)}"><label class="row" title="${esc(PANEL ? hover : p.description)}"><input type="checkbox" data-rule="${esc(p.Property)}" ${p.on ? 'checked' : ''}>` +
         `<span><span class="rule-name">${esc(p.Wording)}</span><span class="rule-desc">${esc(p.description)}</span>` +
         `<span class="effects" aria-label="${esc(T('rule-effects', { rule: p.Wording }))}">${effects}</span></span></label></li>`;
     };
     ruleChipOf = ruleRow;      // the pop-up draws each rule's chip inside its group
     if (BARRED) { renderPlus(); renderProps(); }
-    if (TOWN) renderTownPop();
+    if (WORLD) renderWorldPop();
     // Her five rules, then the ones this rebuild added (the rule's own row says which: IsAddition).
     const hers = switches.filter((p) => !p.IsAddition), added = switches.filter((p) => p.IsAddition);
     $('rules').innerHTML = hers.map(ruleRow).join('') +
@@ -765,7 +765,7 @@
     if (!$('stated-title').querySelector('[data-stated-plus]')) $('stated-title').insertAdjacentHTML('beforeend', ` <button type="button" class="fact-plus" data-stated-plus title="${esc(T('fact-pop-title'))}" aria-label="${esc(T('fact-pop-title'))}">+</button>`);
     $('stated').innerHTML = stated.join('');
     $('inferences').innerHTML = [...clashes, ...concluded].join('') || `<li class="none">${esc(T('none-concluded'))}</li>`;
-    // What the town defines (a class its definition decides, never stated and never concluded by a rule): each individual that is one
+    // What the world defines (a class its definition decides, never stated and never concluded by a rule): each individual that is one
     // now, as a sentence of its own, under What follows. Its hover is the definition, in the rulebook's own words.
     const definedNow = kind('defined').filter(classOn).flatMap((c) => V.isA.filter((m) => m.class === c.ObjectClass).map((m) => {
       const id = String(m.individual);
@@ -773,7 +773,7 @@
     })).sort(alpha).map((x) => x.html);
     $('defined-title').hidden = $('defined').hidden = !definedNow.length;
     $('defined').innerHTML = definedNow.join('');
-    document.querySelector('.town-grid').classList.toggle('nothing-follows', !stated.length && !concluded.length && !clashes.length && !definedNow.length);
+    document.querySelector('.world-grid').classList.toggle('nothing-follows', !stated.length && !concluded.length && !clashes.length && !definedNow.length);
 
     const credited = new Map(things().filter((p) => p.portraitPage && /^https?:/.test(p.portraitPage)).map((p) => [p.portraitPage, p]));
     $('credits').innerHTML = [...credited.values()].map((p) => `<li><a href="${esc(p.portraitPage)}" target="_blank" rel="noopener noreferrer" data-kind="newtab">${esc(p.portraitName)}</a></li>`).join('');
@@ -783,11 +783,11 @@
   // A card starts as small as a business card; its state-a-fact form and buttons are one fold, kept open across redraws.
   const openMore = new Set();
   const openChips = new Set();                  // a card's folds (its portrait picker, its new property), kept open across redraws: `<id>|portrait`
-  // The portraits nobody wears yet, in their own order: people who have not joined the town. (A portrait is a row of the rulebook's
-  // portraits: a drawing made from a town's description of a face, or the address of an image.)
-  // (Who could join, what a pick needs, who holds it on and the change that switches picks are the shared reading of the town's answer,
-  // v2/town-tools.js, which the street uses too: never a second reading here.)
-  const Tools = window.TownTools;
+  // The portraits nobody wears yet, in their own order: people who have not joined the world. (A portrait is a row of the rulebook's
+  // portraits: a drawing made from a world's description of a face, or the address of an image.)
+  // (Who could join, what a pick needs, who holds it on and the change that switches picks are the shared reading of the world's answer,
+  // v2/world-tools.js, which the street uses too: never a second reading here.)
+  const Tools = window.WorldTools;
   const Picks = window.PicksBox.make({ tools: Tools, words: (key, values) => T(key, values), wordsOr: (key, fallback) => (V?.texts?.[key] ?? fallback) });
   const joinable = () => Tools.waiting(V);                       // { id, label, name, image }
   const portraitLabel = (row) => Tools.spaced(row.PortraitId);       // as the cast's own are (Martin, Bremen Elementary)
@@ -805,28 +805,28 @@
       const id = done ? things().find((r) => !before.has(r.id))?.id : null;
       if (!id) return;
       say(T('join-done', { name: nameOf(id) }));
-      if (TOWN && from) parent.postMessage({ type: 'erb-person-added', id, from }, location.origin); else if (from && at) linkMenu(from, id, at);
+      if (WORLD && from) parent.postMessage({ type: 'erb-person-added', id, from }, location.origin); else if (from && at) linkMenu(from, id, at);
     });
   }
   // (or somebody new by the name typed after the portraits: Tools.newOp)
   function joinAs(op, from = null, at = null) {
     const label = op.label;
     if (!label) return Promise.resolve();
-    if (things().some((r) => r.label === label)) { say(`${label} is in the town already`); return Promise.resolve(); }
+    if (things().some((r) => r.label === label)) { say(`${label} is in the world already`); return Promise.resolve(); }
     return edit([op]).then(() => {
       const id = things().find((r) => r.label === label)?.id;
       say(T('join-done', { name: label }));
-      if (TOWN && from) parent.postMessage({ type: 'erb-person-added', id, from }, location.origin); else if (from && at && id) linkMenu(from, id, at);
+      if (WORLD && from) parent.postMessage({ type: 'erb-person-added', id, from }, location.origin); else if (from && at && id) linkMenu(from, id, at);
     });
   }
-  // ---- the one pop-up beside a stop: Town v<n> (owner, 2026-12-13: "combine the whole 'the town' functionality along with the versioning ...
-  // fewer buttons - and the whole process should be more coherent"). Everything that says what the town IS is in it, top to bottom: the
-  // town's one big setting, the versions (switch to one, save the unsaved rows as the next, pull facts from one, start again from a
-  // template), the avatars (click one to add that person) and the picks (the classes the town works out, the rules, the relationships and
+  // ---- the one pop-up beside a stop: World v<n> (owner, 2026-12-13: "combine the whole 'the world' functionality along with the versioning ...
+  // fewer buttons - and the whole process should be more coherent"). Everything that says what the world IS is in it, top to bottom: the
+  // world's one big setting, the versions (switch to one, save the unsaved rows as the next, pull facts from one, start again from a
+  // template), the avatars (click one to add that person) and the picks (the classes the world works out, the rules, the relationships and
   // values a fact can be stated with). Every pick is a row of the rulebook, read here, never a list in code; every chip's hover is its
-  // definition, built from the rows that define it (the axioms of a relationship as the town's tables state them, a class's definition).
-  let versionsView = null, resets = null, townOpen = new Set(JSON.parse(localStorage.getItem('towns.town.open') || '["rules","avatars","versions"]'));
-  // What a relationship or a value is in the ontology: the Schema row of its table in the town's tables (named for it, or naming it as its
+  // definition, built from the rows that define it (the axioms of a relationship as the world's tables state them, a class's definition).
+  let versionsView = null, resets = null, worldOpen = new Set(JSON.parse(localStorage.getItem('worlds.world.open') || '["rules","avatars","versions"]'));
+  // What a relationship or a value is in the ontology: the Schema row of its table in the world's tables (named for it, or naming it as its
   // inverse), or of its column. The axioms are that row's columns, in the platform's own words (InverseLabel, IsSymmetric, ChainOf...).
   const AXIOMS = ['IsSymmetric', 'IsTransitive', 'IsIrreflexive', 'IsAsymmetric', 'InverseLabel', 'SubPropertyOf', 'DisjointWith', 'ChainOf', 'DomainClass', 'RangeClass'];
   const axiomWords = (row) => AXIOMS.filter((a) => row && !isBlank(row[a]) && row[a] !== false).map((a) => T(`axiom-${a}`, { value: row[a] }));
@@ -838,15 +838,15 @@
   const touchedBy = (row) => kind('switch').filter((s) => axiomCols(s).some((c) => setCell(row, c))).map((s) => s.Wording);
   function defineProperty(d) {
     const lines = [], row = axiomRowOf(d);
-    if (d.kind === 'type') lines.push(`${T('town-relationships-title')}: ${V.classes.map((c) => c.label).join(', ')}`);
+    if (d.kind === 'type') lines.push(`${T('world-relationships-title')}: ${V.classes.map((c) => c.label).join(', ')}`);
     else if (row && row.TableName) lines.push(T('pick-kind-relationship', { table: row.TableName, subject: row.SubjectField, object: row.ObjectField }));
     else if (d.kind === 'datatype') lines.push(worded('pick-kind-value', 'a value each individual says'));
     lines.push(...axiomWords(row));
-    const by = touchedBy(row); if (by.length) lines.push(T('town-touched-by', { rules: by.join(', ') }));
-    lines.push(T('town-off-means'));
+    const by = touchedBy(row); if (by.length) lines.push(T('world-touched-by', { rules: by.join(', ') }));
+    lines.push(T('world-off-means'));
     return `${d.label} — ${lines.join(' · ')}`;
   }
-  // The equation of a class the town works out, from its row of the rulebook's definitions.
+  // The equation of a class the world works out, from its row of the rulebook's definitions.
   function classFormula(p) {
     const d = p.row, parts = [];
     if (!isBlank(d.IntersectionOf)) parts.push(d.IntersectionOf);
@@ -866,7 +866,7 @@
     const d = p.row, lines = [];
     if (!isBlank(d.Meaning)) lines.push(d.Meaning);
     lines.push(`${className(p)} ≡ ${classFormula(p)}`);
-    if (d.IsClosedWorld === true) lines.push(T('town-defined-town-only-hint'));
+    if (d.IsClosedWorld === true) lines.push(T('world-defined-world-only-hint'));
     if (!isBlank(p.SwitchField)) lines.push(T('pick-kind-defined', { field: d.ClassDefinitionId, switch: p.SwitchField }));
     return `${className(p)} — ${lines.join(' · ')}`;
   }
@@ -876,19 +876,19 @@
   // What a link needs, from rows (owner, 2026-12-13: "if we turn on parent of, that does not REQUIRE inverse - but child of does"): a required rule is needed by the link that
   // IS its other end (is child of is the inverse of is parent of: it cannot exist without the Inverse rule), and by a link whose axiom cell is simply true (a friend link,
   // Symmetric) or names a class (attends, Domain and range); the link a cell names as its OTHER end is not needed by it (is parent of works without Inverse).
-  // (read by the shared town tools; on this page a link is the pick `rel:<id>`, there it is the bare id)
+  // (read by the shared world tools; on this page a link is the pick `rel:<id>`, there it is the bare id)
   const toTool = (pickId) => (pickId.startsWith('rel:') ? pickId.slice(4) : pickId);
   const fromTool = (id) => (/^(rule|class|type):/.test(id) ? id : `rel:${id}`);
   let picksOf = null, picksAre = null;
-  const townPicks = () => { if (picksOf !== V) { picksOf = V; picksAre = Tools.picks(V); } return picksAre; };
-  const needsOf = (d) => { const needs = townPicks().byId.get(d.id)?.needs ?? []; return kind('switch').filter((r) => needs.includes(r.FactPatternId)); };
+  const worldPicks = () => { if (picksOf !== V) { picksOf = V; picksAre = Tools.picks(V); } return picksAre; };
+  const needsOf = (d) => { const needs = worldPicks().byId.get(d.id)?.needs ?? []; return kind('switch').filter((r) => needs.includes(r.FactPatternId)); };
   // Which templates a pick is in (the template's own rows, read with the resets): a hover line.
   const templatesOf = (pickKind, key) => (resetsCache || []).filter((r) => { const row = r.picks.find((x) => x.kind === pickKind && x.pick === key); return row ? row.on : r.picksDefault === true; }).map((r) => r.label);
-  const templateLine = (pickKind, key) => { if (!resetsCache) return ''; const names = templatesOf(pickKind, key); return ` · ${names.length ? T('town-in-templates', { names: names.join(', ') }) : T('town-in-no-template')}`; };
+  const templateLine = (pickKind, key) => { if (!resetsCache) return ''; const names = templatesOf(pickKind, key); return ` · ${names.length ? T('world-in-templates', { names: names.join(', ') }) : T('world-in-no-template')}`; };
   // ------------------------------------------------------------------------------------------------------------------------------------------
   // The picks are three kinds of thing that LOOK different and are CONNECTED (owner, 2026-12-13: "the RULES and properties and classes are all totally mixed together ...
   // Inverse is a parent of certain property. Symmetry of others. Transitive of others ... Big School and the subclass and its properties"): a LINK (a relationship: a round
-  // pill), a RULE (a square tab with a glyph and one line naming the links it acts on) and a CLASS the town works out (a dashed equation). Every connection is read from rows,
+  // pill), a RULE (a square tab with a glyph and one line naming the links it acts on) and a CLASS the world works out (a dashed equation). Every connection is read from rows,
   // never listed twice: a rule acts on the links whose axiom row has the rule's axiom set, and the other end of its line is the value in that cell; a class reads what its
   // definition names; what no column can say is a row of the rulebook's pick links.
   const relPick = (id) => `rel:${id}`;
@@ -907,9 +907,9 @@
   const isPickOn = (pickId) => { if (pickId.startsWith('type:')) return V.classes.find((c) => c.id === pickId.slice(5))?.in !== false; if (pickId.startsWith('rel:')) return !!definitions().find((d) => d.id === pickId.slice(4))?.on; const p = patternOf(pickId); return !!p && (p.Kind === 'switch' ? p.on : world()[p.SwitchField] === true); };
   const pickLabel = (pickId) => (pickId.startsWith('type:') ? (V.classes.find((c) => c.id === pickId.slice(5))?.label ?? pickId.slice(5)) : pickId.startsWith('rel:') ? labelOfRel(pickId.slice(4)) : patternOf(pickId) ? (patternOf(pickId).Kind === 'switch' ? patternOf(pickId).Wording : className(patternOf(pickId))) : pickId);
   // What a pick cannot work without (transitively): the required rule of a link, and the pick links that are required.
-  const requiredOf = (pickId) => (townPicks().byId.get(toTool(pickId))?.needs ?? []).map(fromTool);
+  const requiredOf = (pickId) => (worldPicks().byId.get(toTool(pickId))?.needs ?? []).map(fromTool);
   // Who holds a pick on: the ticked picks that need it. A pick that is held cannot be switched off (it is locked, and says by whom).
-  const heldBy = (pickId) => { const id = toTool(pickId); return townPicks().all.filter((x) => x.id !== id && x.on && x.needs.includes(id)).map((x) => fromTool(x.id)); };
+  const heldBy = (pickId) => { const id = toTool(pickId); return worldPicks().all.filter((x) => x.id !== id && x.on && x.needs.includes(id)).map((x) => fromTool(x.id)); };
   // What a pick is connected to, either way (the set that stays lit when it is pointed at).
   function relatedOf(pickId) {
     const out = new Set();
@@ -962,11 +962,11 @@
   });
   function relationshipChip(d) {
     const pick = relPick(d.id), needed = needsOf(d), missing = d.on ? needed.filter((s) => !s.on) : [], rules = governingOf(d);
-    const carriedTag = d.carried ? `<small class="carried" title="${esc(T('town-carried-title', { what: d.label }))}">${esc(T('town-carried-tag'))}</small>` : '';
-    const tag = carriedTag + (missing.length ? `<small class="needs" title="${esc(T('town-needs-title', { rules: missing.map((s) => s.Wording).join(', '), what: d.label }))}">${esc(T('town-needs', { rules: missing.map((s) => s.Wording).join(', ') }))}</small>` : '');
+    const carriedTag = d.carried ? `<small class="carried" title="${esc(T('world-carried-title', { what: d.label }))}">${esc(T('world-carried-tag'))}</small>` : '';
+    const tag = carriedTag + (missing.length ? `<small class="needs" title="${esc(T('world-needs-title', { rules: missing.map((s) => s.Wording).join(', '), what: d.label }))}">${esc(T('world-needs', { rules: missing.map((s) => s.Wording).join(', ') }))}</small>` : '');
     const badges = rules.map((r) => `<i class="rule-badge${r.on ? ' on' : ''}" data-badge="${esc(r.FactPatternId)}" title="${esc(r.Wording)}">${esc(r.RuleGlyph || '•')}</i>`).join('');
     const held = heldNote(pick);
-    const hover = `${held ? `${held} · ` : ''}${defineProperty(d)}${needed.length ? ` · ${T('town-needs-hover', { rules: needed.map((s) => s.Wording).join(', ') })}` : ''}${templateLine('relationship', d.id)}`;
+    const hover = `${held ? `${held} · ` : ''}${defineProperty(d)}${needed.length ? ` · ${T('world-needs-hover', { rules: needed.map((s) => s.Wording).join(', ') })}` : ''}${templateLine('relationship', d.id)}`;
     return `<li class="link-pill${held ? ' held' : ''}"${heldAttr(pick)} data-pick="${esc(pick)}" data-related="${esc(relatedOf(pick).join(' '))}" data-light="rel:${esc(d.id)}"><label class="row" title="${esc(hover)}"><input type="checkbox" data-define="${esc(d.id)}" ${d.on ? 'checked' : ''}${held ? ' disabled' : ''}><span><span class="rule-name">${esc(d.label)}</span>${badges ? `<span class="badges">${badges}</span>` : ''}${tag}</span></label></li>`;
   }
   // A rule's tab: its switch, its glyph, its name, and the line that names the links it acts on (the effects it has now beside it).
@@ -974,19 +974,19 @@
     const pick = p.FactPatternId, sentence = ruleSentence(p), held = heldNote(pick);
     if (ghostOf) return `<li class="rule-tab ghost" data-pick="${esc(pick)}" data-related="${esc(relatedOf(pick).join(' '))}" data-goto="${esc(pick)}" title="${esc(T('pick-ghost', { rule: p.Wording, links: ghostOf.join(', '), group: groupLabel(p.PickGroup) }))}"><span class="glyph">${esc(p.RuleGlyph || '•')}</span><b>${esc(p.Wording)}</b><span class="sentence">${esc(ghostOf.join(', '))}</span></li>`;
     const touches = governedBy(p).map((d) => d.label);
-    const hover = `${held ? `${held} · ` : ''}${p.description}${touches.length ? ` · ${T('town-reads', { what: touches.join(', ') })}` : ''}${templateLine('rule', p.Property)}`;
+    const hover = `${held ? `${held} · ` : ''}${p.description}${touches.length ? ` · ${T('world-reads', { what: touches.join(', ') })}` : ''}${templateLine('rule', p.Property)}`;
     return `<li class="rule-tab${held ? ' held' : ''}"${heldAttr(pick)} data-pick="${esc(pick)}" data-related="${esc(relatedOf(pick).join(' '))}" data-light="rule:${esc(p.Property)}" id="pick-${esc(pick.replace(/\W/g, '-'))}"><label class="row" title="${esc(hover)}"><input type="checkbox" data-rule="${esc(p.Property)}" ${p.on ? 'checked' : ''}${held ? ' disabled' : ''}>` +
       `<span class="glyph">${esc(p.RuleGlyph || '•')}</span><span class="rule-main"><b class="rule-name">${esc(p.Wording)}</b><span class="sentence">${esc(sentence)}</span></span><span class="effects">${ruleEffectsOf ? ruleEffectsOf(p) : ''}</span></label></li>`;
   }
-  // A class the town works out: a dashed equation, with the number a class reads (the big-school minimum) kept where it is read.
+  // A class the world works out: a dashed equation, with the number a class reads (the big-school minimum) kept where it is read.
   function definedChip(p, w) {
     const pick = p.FactPatternId, held = heldNote(pick), some = V.isA.some((m) => m.class === p.ObjectClass);
     return `<li class="class-eq${held ? ' held' : ''}"${heldAttr(pick)} data-pick="${esc(pick)}" data-related="${esc(relatedOf(pick).join(' '))}" data-light="class:${esc(p.ObjectClass)}" id="pick-${esc(pick.replace(/\W/g, '-'))}"><label class="row" title="${esc((held ? `${held} · ` : '') + defineClass(p) + templateLine('defined', p.SwitchField))}"><input type="checkbox" data-world="${esc(p.SwitchField)}" ${w[p.SwitchField] ? 'checked' : ''}${held ? ' disabled' : ''}>` +
-      `<span class="glyph">≡</span><span class="rule-main"><b class="rule-name">${esc(className(p))}</b><span class="sentence">${esc(classFormula(p))}</span></span>${p.row.IsClosedWorld === true ? `<small class="town-only" title="${esc(T('town-defined-town-only-hint'))}">${esc(T('town-defined-town-only'))}</small>` : ''}` +
+      `<span class="glyph">≡</span><span class="rule-main"><b class="rule-name">${esc(className(p))}</b><span class="sentence">${esc(classFormula(p))}</span></span>${p.row.IsClosedWorld === true ? `<small class="world-only" title="${esc(T('world-defined-world-only-hint'))}">${esc(T('world-defined-world-only'))}</small>` : ''}` +
       `<span class="effects"><span class="effect${some ? ' some' : ''}">${esc(className(p))}</span></span></label></li>`;
   }
   const groupsOf = () => V.picks.groups.map((r) => ({ id: String(r.PickGroupId), label: r.Label, about: r.Description, sort: Number(r.SortOrder) || 0 })).sort((a, b) => a.sort - b.sort);
-  const groupLabel = (id) => groupsOf().find((x) => x.id === id)?.label ?? T('town-group-other');
+  const groupLabel = (id) => groupsOf().find((x) => x.id === id)?.label ?? T('world-group-other');
   // Ticking or unticking a pick: ticking switches on everything it needs (a friend link brings Symmetric, Big school brings attends and Domain and range), in one change.
   // The changes that switch picks on or off (on: with everything they need), as one change; `also` names what came with them.
   function pickEdits(picks, on) {
@@ -996,16 +996,16 @@
   function togglePick(pickId, on) {
     const { edits, also } = pickEdits([pickId], on);
     if (!edits.length) return null;
-    return edit(edits).then(() => { if (also.length) say(T(on ? 'town-also-on' : 'town-also-off', { rules: also.join(', '), what: pickLabel(pickId) })); });
+    return edit(edits).then(() => { if (also.length) say(T(on ? 'world-also-on' : 'world-also-off', { rules: also.join(', '), what: pickLabel(pickId) })); });
   }
-  const says = (v) => T('town-says', { people: v.data.people.length, facts: v.data.facts, rules: v.rules.on.length, ruleCount: v.rules.count, props: v.rules.properties.length, propCount: v.rules.propertyCount, min: v.rules.bigSchoolMinSize ?? '' });
+  const says = (v) => T('world-says', { people: v.data.people.length, facts: v.data.facts, rules: v.rules.on.length, ruleCount: v.rules.count, props: v.rules.properties.length, propCount: v.rules.propertyCount, min: v.rules.bigSchoolMinSize ?? '' });
   async function loadVersions() {
-    try { [versionsView, resets] = await Promise.all([api('GET', '/api/versions'), resets ? Promise.resolve({ resets }) : api('GET', '/api/town/resets')]).then(([v, r]) => [v, r.resets]); resetsCache = resets; }
+    try { [versionsView, resets] = await Promise.all([api('GET', '/api/versions'), resets ? Promise.resolve({ resets }) : api('GET', '/api/world/resets')]).then(([v, r]) => [v, r.resets]); resetsCache = resets; }
     catch (e) { console.error(e); say(e.message, true); return; }
-    renderTownPop();
+    renderWorldPop();
   }
-  const townSection = (id, title, summary, body, extra = '') => `<details class="town-sec" data-sec="${id}"${townOpen.has(id) ? ' open' : ''}><summary><b>${esc(title)}</b> <span class="sum">${summary}</span>${extra}</summary><div class="sec-body">${body}</div></details>`;
-  // The town's one big setting as the numbers 1 to 5 (a value the rules read). Drawn in the Town panel and in the graph's relationships pop-up: one markup.
+  const worldSection = (id, title, summary, body, extra = '') => `<details class="world-sec" data-sec="${id}"${worldOpen.has(id) ? ' open' : ''}><summary><b>${esc(title)}</b> <span class="sum">${summary}</span>${extra}</summary><div class="sec-body">${body}</div></details>`;
+  // The world's one big setting as the numbers 1 to 5 (a value the rules read). Drawn in the World panel and in the graph's relationships pop-up: one markup.
   function settingsHtml() {
     const w = world();
     return kind('setting').map((p) => {
@@ -1014,61 +1014,61 @@
       const readers = pickLinkRows().filter((r) => r.to === p.FactPatternId).map((r) => asPick(r.from)).filter(Boolean);
       if (readers.length && !readers.some(isPickOn)) return '';
       const value = Number(w[p.ObjectField] ?? 0);
-      return `<div class="town-setting" data-pick="${esc(p.FactPatternId)}" title="${esc(T('town-setting-hint'))}"><span class="town-setting-label">${esc(T('town-setting-title', { count: value }))}</span>` +
-        `<span class="town-setting-choices" role="radiogroup" aria-label="${esc(T('town-setting-title', { count: value }))}">${[1, 2, 3, 4, 5].map((n) => `<button type="button" role="radio" aria-checked="${n === value}" class="town-num${n === value ? ' on' : ''}" data-setting="${esc(p.ObjectField)}" data-value="${n}">${n}</button>`).join('')}</span></div>`;
+      return `<div class="world-setting" data-pick="${esc(p.FactPatternId)}" title="${esc(T('world-setting-hint'))}"><span class="world-setting-label">${esc(T('world-setting-title', { count: value }))}</span>` +
+        `<span class="world-setting-choices" role="radiogroup" aria-label="${esc(T('world-setting-title', { count: value }))}">${[1, 2, 3, 4, 5].map((n) => `<button type="button" role="radio" aria-checked="${n === value}" class="world-num${n === value ? ' on' : ''}" data-setting="${esc(p.ObjectField)}" data-value="${n}">${n}</button>`).join('')}</span></div>`;
     }).join('');
   }
-  function renderTownPop() {
-    let pop = document.getElementById('town-pop');
-    if (!pop && TOWN) { pop = document.createElement('div'); pop.id = 'town-pop'; pop.className = 'town-pop panel-page'; document.body.append(pop); }
+  function renderWorldPop() {
+    let pop = document.getElementById('world-pop');
+    if (!pop && WORLD) { pop = document.createElement('div'); pop.id = 'world-pop'; pop.className = 'world-pop panel-page'; document.body.append(pop); }
     if (!pop) return;
     const w = world(), vv = versionsView;
     const number = vv ? vv.current : V.version ?? '';
     const total = vv ? vv.unsaved : 0;
-    // The stop's page draws the Town button; this frame tells it what to say (the version, and how many changes are unsaved).
+    // The stop's page draws the World button; this frame tells it what to say (the version, and how many changes are unsaved).
     const label = JSON.stringify([number, total, vv?.name ?? '']);
-    if (renderTownPop.told !== label) { renderTownPop.told = label; parent.postMessage({ type: 'erb-town-label', version: number, unsaved: total, name: vv?.name ?? '', text: T('town-button', { number }), title: T('town-open-title', { number, name: vv?.name ? ` · ${vv.name}` : '' }) }, location.origin); }
+    if (renderWorldPop.told !== label) { renderWorldPop.told = label; parent.postMessage({ type: 'erb-world-label', version: number, unsaved: total, name: vv?.name ?? '', text: T('world-button', { number }), title: T('world-open-title', { number, name: vv?.name ? ` · ${vv.name}` : '' }) }, location.origin); }
     // ① the one big setting (a value the rules read; the street's own input is the same cell)
     const settings = settingsHtml();
     // ② versions: the unsaved row, the saved versions (each the button), the templates, and the footer
     let versions = '';
     if (vv) {
       const p = vv.pending, locked = p ? ' aria-disabled="true"' : '';
-      const pending = p ? `<div class="vrow pending"><span class="vname"><b>${esc(T('town-unsaved-row', { count: vv.shown, number: p.number }))}</b></span>` +
-        `<span class="vsays">${esc(says(p))}</span><span class="vact">${p.twin ? `<span class="off">${esc(H.T('versions-twin-pending', { number: p.twin }))}</span>` : `<input type="text" id="town-save-name" autocomplete="off" placeholder="${esc(H.T('versions-name-placeholder'))}" aria-label="${esc(H.T('versions-col-name'))}" title="${esc(T('town-save-hint', { number: p.number }))}">`}` +
-        `<button type="button" class="small primary" id="town-save"${p.twin ? '' : ' disabled'}>${esc(H.T('versions-save-new', { number: p.number }))}</button><button type="button" class="small danger" id="town-discard">${esc(H.T('admin-discard'))}</button></span></div>` : '';
+      const pending = p ? `<div class="vrow pending"><span class="vname"><b>${esc(T('world-unsaved-row', { count: vv.shown, number: p.number }))}</b></span>` +
+        `<span class="vsays">${esc(says(p))}</span><span class="vact">${p.twin ? `<span class="off">${esc(H.T('versions-twin-pending', { number: p.twin }))}</span>` : `<input type="text" id="world-save-name" autocomplete="off" placeholder="${esc(H.T('versions-name-placeholder'))}" aria-label="${esc(H.T('versions-col-name'))}" title="${esc(T('world-save-hint', { number: p.number }))}">`}` +
+        `<button type="button" class="small primary" id="world-save"${p.twin ? '' : ' disabled'}>${esc(H.T('versions-save-new', { number: p.number }))}</button><button type="button" class="small danger" id="world-discard">${esc(H.T('admin-discard'))}</button></span></div>` : '';
       const rows = [...vv.versions].reverse().map((v) => {
         const here = v.number === vv.current, name = [v.number === 1 ? H.T('versions-original') : '', v.name || ''].filter(Boolean).join(' · ');
         return `<div class="vrow${here ? ' here' : ''}" data-version="${v.number}">` +
-          `<button type="button" class="vname" data-switch="${v.number}" title="${esc(T('town-go-version', { number: v.number }))}"${here ? ' disabled' : locked}><b>v${v.number}</b> ${esc(name)}${here ? ` <span class="here-mark">${esc(T('town-current'))}</span>` : ''}</button>` +
+          `<button type="button" class="vname" data-switch="${v.number}" title="${esc(T('world-go-version', { number: v.number }))}"${here ? ' disabled' : locked}><b>v${v.number}</b> ${esc(name)}${here ? ` <span class="here-mark">${esc(T('world-current'))}</span>` : ''}</button>` +
           `<span class="vsays" title="${esc(says(v))}">${esc(says(v))}</span>` +
-          `<span class="vact">${here ? '' : `<button type="button" class="small" data-pull="${v.number}" title="${esc(H.T('versions-pull-hint'))}"${locked}>${esc(T('town-pull'))}</button>`}</span><div class="pull-slot"></div></div>`;
+          `<span class="vact">${here ? '' : `<button type="button" class="small" data-pull="${v.number}" title="${esc(H.T('versions-pull-hint'))}"${locked}>${esc(T('world-pull'))}</button>`}</span><div class="pull-slot"></div></div>`;
       }).join('');
-      const templates = (resets || []).map((r) => `<div class="vrow template"><button type="button" class="vname" data-reset="${esc(r.id)}" title="${esc(T('town-go-template', { label: r.label }))} ${esc(r.note || '')}"${locked}>${esc(r.label)}</button><span class="vsays off">${esc(r.note || '')}</span></div>`).join('');
-      versions = pending + rows + (templates ? `<div class="vhead">${esc(T('town-resets-title'))}</div>${templates}` : '') +
-        `<div class="vfoot">${H.copy() ? '<span></span>' : `<a href="/v2/towns.html" target="_top" data-kind="page" id="town-through-time">${esc(H.T('towns-link'))}</a>`}` +
-        `<span><button type="button" class="small" id="town-undo" title="${esc(H.T('bar-undo'))}">↶</button><button type="button" class="small" id="town-redo" title="${esc(H.T('bar-redo'))}">↷</button></span></div>`;
+      const templates = (resets || []).map((r) => `<div class="vrow template"><button type="button" class="vname" data-reset="${esc(r.id)}" title="${esc(T('world-go-template', { label: r.label }))} ${esc(r.note || '')}"${locked}>${esc(r.label)}</button><span class="vsays off">${esc(r.note || '')}</span></div>`).join('');
+      versions = pending + rows + (templates ? `<div class="vhead">${esc(T('world-resets-title'))}</div>${templates}` : '') +
+        `<div class="vfoot">${H.copy() ? '<span></span>' : `<a href="/v2/worlds.html" target="_top" data-kind="page" id="world-through-time">${esc(H.T('worlds-link'))}</a>`}` +
+        `<span><button type="button" class="small" id="world-undo" title="${esc(H.T('bar-undo'))}">↶</button><button type="button" class="small" id="world-redo" title="${esc(H.T('bar-redo'))}">↷</button></span></div>`;
     } else versions = `<span class="off">…</span>`;
-    const vsum = vv ? (vv.pending ? `<span class="dirty">${esc(T('town-unsaved-row', { count: vv.shown, number: vv.pending.number }))}</span>` : esc(T('town-versions-summary', { number: vv.current, name: vv.name || '' }))) : '';
-    // ③ avatars: every portrait; the ones worn are in the town (disabled, ticked); the rest add that person on a click
+    const vsum = vv ? (vv.pending ? `<span class="dirty">${esc(T('world-unsaved-row', { count: vv.shown, number: vv.pending.number }))}</span>` : esc(T('world-versions-summary', { number: vv.current, name: vv.name || '' }))) : '';
+    // ③ avatars: every portrait; the ones worn are in the world (disabled, ticked); the rest add that person on a click
     const worn = new Map(things().filter((r) => !isBlank(r.portrait)).map((r) => [String(r.portrait), r]));
     const avatars = V.portraits.map((r) => {
       const id = String(r.PortraitId), who = worn.get(id), name = who ? who.label : portraitLabel(r);
-      return `<button type="button" class="avatar-cell${who ? ' in' : ''}" data-join="${esc(id)}"${who ? ' disabled' : ''} title="${esc(who ? T('town-avatar-in', { name }) : T('town-avatar-add', { name: r.DisplayName || name }))}">` +
-        `${r.Image ? `<img src="${esc(r.Image)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : '<span class="join-blank"></span>'}<span class="cap">${who ? '✓' : esc(T('town-avatar-add-cap'))}</span><span class="nm">${esc(name)}</span></button>`;
+      return `<button type="button" class="avatar-cell${who ? ' in' : ''}" data-join="${esc(id)}"${who ? ' disabled' : ''} title="${esc(who ? T('world-avatar-in', { name }) : T('world-avatar-add', { name: r.DisplayName || name }))}">` +
+        `${r.Image ? `<img src="${esc(r.Image)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : '<span class="join-blank"></span>'}<span class="cap">${who ? '✓' : esc(T('world-avatar-add-cap'))}</span><span class="nm">${esc(name)}</span></button>`;
     }).join('');
-    const asum = T('town-avatars-summary', { inTown: worn.size, count: V.portraits.length });
-    // ④ picks, GROUPED by story (the rulebook's pick groups): each group holds the relationships, the rules and the classes the town works out
+    const asum = T('world-avatars-summary', { inWorld: worn.size, count: V.portraits.length });
+    // ④ picks, GROUPED by story (the rulebook's pick groups): each group holds the relationships, the rules and the classes the world works out
     // that belong together (Family: parent, child, spouse, ancestor and what follows; Friends and siblings: friend, sibling and Symmetric; School...), with
     // what each needs (Inverse for a child link, Symmetric for a friend) read from rows, and the templates it is in on hover.
     const definedPatterns = kind('defined').filter((p) => !isBlank(p.SwitchField)), switches = kind('switch');
     const defs = definitions();
     const groups = groupsOf();
-    if (defs.some((d) => d.carried)) groups.push({ id: CARRIED, label: T('town-group-carried'), about: T('town-group-carried-about'), sort: 2e9 });
+    if (defs.some((d) => d.carried)) groups.push({ id: CARRIED, label: T('world-group-carried'), about: T('world-group-carried-about'), sort: 2e9 });
     const known = new Set(groups.map((g) => g.id));
     const inGroup = (g, id) => (g.id === '' ? isBlank(id) || !known.has(id) : id === g.id);
     const needOther = [...defs.map((d) => d.group), ...switches.map((p) => p.PickGroup), ...definedPatterns.map((p) => p.PickGroup)].some((x) => isBlank(x) || !known.has(x));
-    if (needOther) groups.push({ id: '', label: T('town-group-other'), about: '', sort: 1e9 });
+    if (needOther) groups.push({ id: '', label: T('world-group-other'), about: '', sort: 1e9 });
     // Every rule is ticked in ONE place (its own group); another group whose links it also acts on shows it as a ghost line that jumps to it.
     const picks = groups.map((g) => {
       const links = defs.filter((d) => inGroup(g, d.group)), rules = switches.filter((p) => inGroup(g, p.PickGroup)), classes = definedPatterns.filter((p) => inGroup(g, p.PickGroup));
@@ -1077,26 +1077,26 @@
       if (!count) return '';
       const on = links.filter((d) => d.on).length + rules.filter((p) => p.on).length + classes.filter((p) => w[p.SwitchField]).length;
       const band = (name, body) => (body ? `<div class="pick-band"><span class="pick-band-name">${esc(T(name))}</span>${body}</div>` : '');
-      return `<section class="pick-group" data-group="${esc(g.id)}"><div class="pick-head"><h4 title="${esc(g.about)}">${esc(g.label)} <span class="sum">${esc(T('town-group-count', { on, count }))}</span></h4>` +
-        `<span class="pick-bulk"><button type="button" class="linkish" data-group-all="${esc(g.id)}" title="${esc(T('town-group-all-title', { group: g.label }))}">${esc(T('town-group-all'))}</button><button type="button" class="linkish" data-group-none="${esc(g.id)}" title="${esc(T('town-group-none-title', { group: g.label }))}">${esc(T('town-group-none'))}</button></span></div>` +
+      return `<section class="pick-group" data-group="${esc(g.id)}"><div class="pick-head"><h4 title="${esc(g.about)}">${esc(g.label)} <span class="sum">${esc(T('world-group-count', { on, count }))}</span></h4>` +
+        `<span class="pick-bulk"><button type="button" class="linkish" data-group-all="${esc(g.id)}" title="${esc(T('world-group-all-title', { group: g.label }))}">${esc(T('world-group-all'))}</button><button type="button" class="linkish" data-group-none="${esc(g.id)}" title="${esc(T('world-group-none-title', { group: g.label }))}">${esc(T('world-group-none'))}</button></span></div>` +
         band('pick-band-links', links.length ? `<ul class="rules rows definitions pick-list link-list">${links.map((d) => relationshipChip(d)).join('')}</ul>` : '') +
         band('pick-band-rules', rules.length || ghosts.length ? `<ul class="pick-list rule-list">${rules.map((p) => ruleTab(p)).join('')}${ghosts.map((x) => ruleTab(x.p, x.links)).join('')}</ul>` : '') +
         band('pick-band-classes', classes.length ? `<ul class="pick-list class-list">${classes.map((p) => definedChip(p, w)).join('')}</ul>` : '') +
         `</section>`;
     }).join('');
-    const rsum = T('town-rules-summary', { rulesOn: switches.filter((p) => p.on).length, rules: switches.length, propsOn: defs.filter((d) => d.on).length, props: defs.length, definedOn: definedPatterns.filter((p) => w[p.SwitchField]).length, defined: definedPatterns.length });
-    const typed = document.getElementById('town-save-name')?.value ?? '', openPull = pop.querySelector('.pull-slot:not(:empty)')?.closest('[data-version]')?.dataset.version;
-    pop.innerHTML = `<div class="town-head"><b>${esc(T('town-open', { number }))}</b><button type="button" class="x" id="town-close" aria-label="${esc(T('close'))}">×</button></div>` +
-      townSection('rules', T('town-rules-title'), esc(rsum), picks + settings) +
-      townSection('avatars', T('town-avatars-title'), esc(asum), `<div class="avatar-grid">${avatars}</div>`, `<a href="#" class="all-leave" id="leave-all" title="${esc(T('leave-all-title'))}">${esc(T('town-all-leave'))}</a>`) +
-      townSection('versions', T('town-versions-title'), vsum, versions);
-    const name = document.getElementById('town-save-name');
-    if (name) { name.value = typed; const ready = () => { document.getElementById('town-save').disabled = !name.value.trim(); }; ready(); name.addEventListener('input', ready); name.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !document.getElementById('town-save').disabled) document.getElementById('town-save').click(); }); }
+    const rsum = T('world-rules-summary', { rulesOn: switches.filter((p) => p.on).length, rules: switches.length, propsOn: defs.filter((d) => d.on).length, props: defs.length, definedOn: definedPatterns.filter((p) => w[p.SwitchField]).length, defined: definedPatterns.length });
+    const typed = document.getElementById('world-save-name')?.value ?? '', openPull = pop.querySelector('.pull-slot:not(:empty)')?.closest('[data-version]')?.dataset.version;
+    pop.innerHTML = `<div class="world-head"><b>${esc(T('world-open', { number }))}</b><button type="button" class="x" id="world-close" aria-label="${esc(T('close'))}">×</button></div>` +
+      worldSection('rules', T('world-rules-title'), esc(rsum), picks + settings) +
+      worldSection('avatars', T('world-avatars-title'), esc(asum), `<div class="avatar-grid">${avatars}</div>`, `<a href="#" class="all-leave" id="leave-all" title="${esc(T('leave-all-title'))}">${esc(T('world-all-leave'))}</a>`) +
+      worldSection('versions', T('world-versions-title'), vsum, versions);
+    const name = document.getElementById('world-save-name');
+    if (name) { name.value = typed; const ready = () => { document.getElementById('world-save').disabled = !name.value.trim(); }; ready(); name.addEventListener('input', ready); name.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !document.getElementById('world-save').disabled) document.getElementById('world-save').click(); }); }
     if (openPull) openPullChooser(Number(openPull));
-    for (const d of pop.querySelectorAll('details.town-sec')) d.addEventListener('toggle', () => { if (d.open) townOpen.add(d.dataset.sec); else townOpen.delete(d.dataset.sec); localStorage.setItem('towns.town.open', JSON.stringify([...townOpen])); });
+    for (const d of pop.querySelectorAll('details.world-sec')) d.addEventListener('toggle', () => { if (d.open) worldOpen.add(d.dataset.sec); else worldOpen.delete(d.dataset.sec); localStorage.setItem('worlds.world.open', JSON.stringify([...worldOpen])); });
   }
   function openPullChooser(n) {
-    const row = document.querySelector(`#town-pop [data-version="${n}"]`), v = versionsView?.versions.find((x) => x.number === n);
+    const row = document.querySelector(`#world-pop [data-version="${n}"]`), v = versionsView?.versions.find((x) => x.number === n);
     if (!row || !v) return;
     const slot = row.querySelector('.pull-slot');
     if (slot.childElementCount) { slot.innerHTML = ''; return; }
@@ -1104,16 +1104,16 @@
   }
   // The panel is the whole page of its frame: the stop's page shows and hides the frame, and tells it which section to scroll to (and who an arrow was drawn from).
   function showSection(section) {
-    const pop = document.getElementById('town-pop');
+    const pop = document.getElementById('world-pop');
     if (!pop) return;
     loadVersions();
-    if (section) { townOpen.add(section); const d = pop.querySelector(`details[data-sec="${section}"]`); if (d) { d.open = true; d.scrollIntoView({ block: 'start' }); } }
+    if (section) { worldOpen.add(section); const d = pop.querySelector(`details[data-sec="${section}"]`); if (d) { d.open = true; d.scrollIntoView({ block: 'start' }); } }
   }
-  const closePanel = () => { joinFrom = null; parent.postMessage({ type: 'erb-town-close' }, location.origin); };
+  const closePanel = () => { joinFrom = null; parent.postMessage({ type: 'erb-world-close' }, location.origin); };
   // Pointing at (or focusing) a pick keeps it and what it is connected to at full strength and puts the rest of the panel back.
-  if (TOWN) {
+  if (WORLD) {
     const lit = (el) => {
-      const pop = document.getElementById('town-pop');
+      const pop = document.getElementById('world-pop');
       if (!pop) return;
       const mine = el?.closest('[data-pick]');
       const set = mine ? new Set([mine.dataset.pick, ...(mine.dataset.related || '').split(' ').filter(Boolean)]) : null;
@@ -1131,9 +1131,9 @@
       if (target) { target.scrollIntoView({ block: 'center' }); target.classList.add('flash'); setTimeout(() => target.classList.remove('flash'), 900); }
     });
   }
-  if (TOWN) window.addEventListener('message', (e) => {
+  if (WORLD) window.addEventListener('message', (e) => {
     if (e.origin !== location.origin) return;
-    if (e.data?.type === 'erb-town-open') { joinFrom = e.data.from ?? null; showSection(e.data.section ?? null); }
+    if (e.data?.type === 'erb-world-open') { joinFrom = e.data.from ?? null; showSection(e.data.section ?? null); }
   });
   // All or None for a group: every relationship, rule and defined class of it, in one change (All also switches on what the relationships need).
   function switchGroup(id, on) {
@@ -1144,22 +1144,22 @@
     const { edits } = pickEdits(picks, on);
     return edits.length ? edit(edits) : null;
   }
-  async function townAct(fn) {
+  async function worldAct(fn) {
     say('');
     try { const r = await fn(); await load(); await loadVersions(); await H.refresh(); if (r?.message) say(r.message); } catch (e) { console.error(e); say(e.message, true); await load(); await loadVersions(); }
   }
   // The gear on the graph's bar (and the world bar's, on every visualizer): the world's picks, the shared box (Picks), the setting a ticked pick reads,
-  // and Everyone leaves town.
+  // and Everyone leaves the world.
   function renderProps() {
     const list = document.getElementById('props-pop'), open = document.getElementById('props-open');
     if (!list || !open) return;
     const all = definitions(), classes = kind('defined').filter((p) => !isBlank(p.SwitchField)), on = all.filter((d) => d.on).length + classes.filter((p) => world()[p.SwitchField]).length, total = all.length + classes.length;
-    open.title = open.ariaLabel = `${T('town-relationships-title')} (${on} of ${total})`;
+    open.title = open.ariaLabel = `${T('world-relationships-title')} (${on} of ${total})`;
     // The picks are the shared box's (../v2/picks-box.js), the same the street's gear draws: the kinds of thing the world includes, the kinds of fact
     // it keeps, and in Advanced its rules and the classes it works out (owner, 2026-12-21: "the advanced version of the settings page has both the
-    // settings AND the rules ... just one nice blue button"). Under them the setting a ticked pick reads, and Everyone leaves town.
+    // settings AND the rules ... just one nice blue button"). Under them the setting a ticked pick reads, and Everyone leaves the world.
     list.innerHTML = Picks.html(V) + settingsHtml();
-    // Everyone leaves town from here too (owner, 2026-12-18: "from the settings page as well as the add people pop up"): the same two-step ask as the plus's foot.
+    // Everyone leaves the world from here too (owner, 2026-12-18: "from the settings page as well as the add people pop up"): the same two-step ask as the plus's foot.
     const here = things().length;
     if (!here) gearLeaveArmed = false;
     if (here) list.insertAdjacentHTML('beforeend', gearLeaveArmed
@@ -1185,8 +1185,8 @@
     document.addEventListener('keydown', (e) => { const list = document.getElementById('props-pop'); if (e.key === 'Escape' && list && !list.hidden) { list.hidden = true; document.getElementById('props-open')?.setAttribute('aria-expanded', 'false'); } });
   }
   // The gear's box is dragged by its title anywhere in the frame, and opens where it was left (owner, 2026-12-15: "remember it in local storage on that device",
-  // "based on my screen size"). Where a box sits is the person's layout of the screen, never the town's: kept in this browser, one place per window size.
-  const gearKey = () => `towns.gear.${innerWidth}x${innerHeight}`;
+  // "based on my screen size"). Where a box sits is the person's layout of the screen, never the world's: kept in this browser, one place per window size.
+  const gearKey = () => `worlds.gear.${innerWidth}x${innerHeight}`;
   let gearDragged = false;
   function placeGear(list, open) {
     let at = null;
@@ -1220,7 +1220,7 @@
     addEventListener('pointermove', move); addEventListener('pointerup', up);
   });
   // The plus on the graph's bar (owner, 2026-12-13): JUST the list of the portraits nobody wears yet, to add someone to the canvas; one click adds that person and the list goes.
-  // Its foot (owner, 2026-12-15): Everyone leaves town, asked twice: the first click asks "are you sure" in place, and only Yes takes everybody out (Undo brings them back).
+  // Its foot (owner, 2026-12-15): Everyone leaves the world, asked twice: the first click asks "are you sure" in place, and only Yes takes everybody out (Undo brings them back).
   let leaveArmed = false, newName = null, elsewhere = null;      // (elsewhere: the other worlds' portraits, once asked for)
   function renderPlus() {
     const list = document.getElementById('join-pop'), open = document.getElementById('join-open');
@@ -1273,7 +1273,7 @@
     });
     document.addEventListener('keydown', (e) => { const list = document.getElementById('join-pop'); if (e.key === 'Escape' && list && !list.hidden) { pendingJoin = null; list.hidden = true; document.getElementById('join-open')?.setAttribute('aria-expanded', 'false'); } });
   }
-  // An arrow dropped on the empty canvas (owner, 2026-12-13: "it should popup the people list like it does with the plus - not the one with the whole town"): the plus's list opens
+  // An arrow dropped on the empty canvas (owner, 2026-12-13: "it should popup the people list like it does with the plus - not the one with the whole world"): the plus's list opens
   // where the arrow was dropped, and the one picked joins and is asked which link it is from where the arrow was drawn.
   let pendingJoin = null;
   function offerJoin(from, e) {
@@ -1294,25 +1294,25 @@
     return edit(Tools.leaveOps(V)).then(() => say(T('leave-all-done')));
   }
   document.addEventListener('click', (e) => {
-    const t = e.target, pop = document.getElementById('town-pop');
-    const bigNum = BARRED && t.closest('#props-pop .town-num');
+    const t = e.target, pop = document.getElementById('world-pop');
+    const bigNum = BARRED && t.closest('#props-pop .world-num');
     // All and None on the gear: everything it lists (All with what each needs), in one change.
     // A press in the gear's picks (a pick, All, None, Simple or Advanced): what the shared box asks for, sent as one change (with what each pick needs).
     const asked = BARRED && t.closest('#props-pop .ss-picks') ? Picks.click(V, t) : null;
     if (asked?.redraw) { renderProps(); return null; }
-    if (asked) return asked.ops.length ? edit(asked.ops).then(() => { if (asked.also?.length && asked.ids.length === 1) say(T(asked.on ? 'town-also-on' : 'town-also-off', { rules: asked.also.join(', '), what: pickLabel(fromTool(asked.ids[0])) })); }) : (renderProps(), null);
+    if (asked) return asked.ops.length ? edit(asked.ops).then(() => { if (asked.also?.length && asked.ids.length === 1) say(T(asked.on ? 'world-also-on' : 'world-also-off', { rules: asked.also.join(', '), what: pickLabel(fromTool(asked.ids[0])) })); }) : (renderProps(), null);
     if (bigNum) return edit([setWorld({ [bigNum.dataset.setting]: Number(bigNum.dataset.value) })]);
-    if (!pop || !TOWN) return null;
-    if (t.closest('#town-close')) { closePanel(); return null; }
+    if (!pop || !WORLD) return null;
+    if (t.closest('#world-close')) { closePanel(); return null; }
     if (t.closest('#leave-all')) { e.preventDefault(); return everyoneLeaves(); }
-    const sw = t.closest('[data-switch]'); if (sw && !sw.disabled) return townAct(() => api('POST', `/api/versions/${sw.dataset.switch}/switch`));
-    const rs = t.closest('[data-reset]'); if (rs) return townAct(() => api('POST', `/api/town/reset/${encodeURIComponent(rs.dataset.reset)}`));
+    const sw = t.closest('[data-switch]'); if (sw && !sw.disabled) return worldAct(() => api('POST', `/api/versions/${sw.dataset.switch}/switch`));
+    const rs = t.closest('[data-reset]'); if (rs) return worldAct(() => api('POST', `/api/world/reset/${encodeURIComponent(rs.dataset.reset)}`));
     const pl = t.closest('[data-pull]'); if (pl) { openPullChooser(Number(pl.dataset.pull)); return null; }
-    if (t.closest('#town-save')) { const name = document.getElementById('town-save-name'); return townAct(() => api('POST', '/api/town-admin/save', { name: name ? name.value : '' })); }
-    if (t.closest('#town-discard')) return townAct(() => api('POST', '/api/town-admin/discard'));
-    if (t.closest('#town-undo')) return townAct(() => api('POST', '/api/edits/undo'));
-    if (t.closest('#town-redo')) return townAct(() => api('POST', '/api/edits/redo'));
-    const num = t.closest('.town-num');
+    if (t.closest('#world-save')) { const name = document.getElementById('world-save-name'); return worldAct(() => api('POST', '/api/world-admin/save', { name: name ? name.value : '' })); }
+    if (t.closest('#world-discard')) return worldAct(() => api('POST', '/api/world-admin/discard'));
+    if (t.closest('#world-undo')) return worldAct(() => api('POST', '/api/edits/undo'));
+    if (t.closest('#world-redo')) return worldAct(() => api('POST', '/api/edits/redo'));
+    const num = t.closest('.world-num');
     if (num) return edit([setWorld({ [num.dataset.setting]: Number(num.dataset.value) })]);
     const bulk = t.closest('[data-group-all], [data-group-none]');
     if (bulk) { e.preventDefault(); return switchGroup(bulk.dataset.groupAll ?? bulk.dataset.groupNone, bulk.dataset.groupAll !== undefined); }
@@ -1320,7 +1320,7 @@
     if (item && !item.disabled) { const from = joinFrom; joinFrom = null; return join(item.getAttribute('data-join'), from, e); }
     return null;
   });
-  document.addEventListener('keydown', (e) => { if (TOWN && e.key === 'Escape') closePanel(); });
+  document.addEventListener('keydown', (e) => { if (WORLD && e.key === 'Escape') closePanel(); });
   // A picture by its address, for one individual: the portrait of their own.
   function changePortrait(form) {
     const url = form.querySelector('input[type="text"]').value.trim();
@@ -1370,10 +1370,10 @@
         ? `<span class="chip stated${bad}" title="${esc(T('stated-tag'))}">${avatar(person(f.s), 'mini')}${esc(nameOf(f.s))}</span>`
         : `<span class="chip concluded${bad}" title="${esc(T('concluded-by', { rule: ruleNames(f.rules) }))}" data-light="fact:${esc(f.id)}"${ruleAttr(f.rules)}>${avatar(person(f.s), 'mini')}${dag(f.at, f.at.concluded, esc(nameOf(f.s)))}<small>${esc(T('concluded-tag'))}</small></span>`);
     }
-    // What they say of themselves: a box for each kind of value the town has, holding the current one. Typed in, it is stated; emptied, taken back.
+    // What they say of themselves: a box for each kind of value the world has, holding the current one. Typed in, it is stated; emptied, taken back.
     for (const { p, value, at } of valuesOf(id)) {
       const label = esc(`${row.label} ${p.Wording}`);
-      // A value worked out by a formula is the town's to compute: shown as computed (its formula on hover, the explainer's mark), never a box to type in.
+      // A value worked out by a formula is the world's to compute: shown as computed (its formula on hover, the explainer's mark), never a box to type in.
       if (p.formula) {
         if (!isBlank(value)) lineIn(p.Property, p.Wording).push(`<span class="chip concluded derived" data-derived="${esc(p.Property)}" title="${esc(T('derived-title', { formula: p.formula }))}">${dag(at, at?.field, esc(p.boolean ? T(String(value) === 'true' ? 'derived-yes' : 'derived-no') : String(value)))}<small>${esc(T('derived-tag'))}</small>${whyIcon(at, at?.field)}</span>`);
         continue;
@@ -1445,7 +1445,7 @@
     </article>`;
   }
 
-  // The names a field that takes an individual offers: everybody in town, and the portraits nobody wears yet (a name that is one of
+  // The names a field that takes an individual offers: everybody in the world, and the portraits nobody wears yet (a name that is one of
   // theirs is that individual, wearing the portrait: the stored rulebook's own rule for a name somebody types).
   const nameOptions = (skip = []) => [...things().filter((r) => !skip.includes(r.id)).map((r) => r.label), ...joinable().map((w) => w.label)].map((n) => `<option value="${esc(n)}">`).join('');
   // The change that states one link of a kind between two individuals.
@@ -1453,7 +1453,7 @@
     if (object === subject) throw new Error(T('same-person'));
     ops.push(stateOp(subject, pattern.Property, object));
   }
-  // The change that states one fact of a kind about a subject, from what a reader typed: a value, or a name (somebody in town, or
+  // The change that states one fact of a kind about a subject, from what a reader typed: a value, or a name (somebody in the world, or
   // a newcomer the stored rulebook makes for the name).
   function stating(pattern, subject, text, ops) {
     if (pattern.Kind === 'value') ops.push({ op: 'state', subject, property: pattern.Property, value: text });
@@ -1473,19 +1473,19 @@
   }
 
   // The explainer opens every value marked data-er-dag: the rule behind it and the values it came from, computed from the rows of the
-  // town's tables as they are now (GET /api/tables/rows) with the tables' own generated TypeScript.
+  // world's tables as they are now (GET /api/tables/rows) with the tables' own generated TypeScript.
   let explainerReady = false;
   async function explain() {
     const X = window.EffortlessExplainer;
     if (!X) return;                                 // the page was opened without the explainer's script: the marks stay, unopened
     // (a table link in the explainer's card opens its window: its own routing, left alone, leaves THIS page, and the profile with it)
-    // The explainer is the one of the town as it is: a kind of fact added since the page loaded (or since the build) has other tables, and
+    // The explainer is the one of the world as it is: a kind of fact added since the page loaded (or since the build) has other tables, and
     // the server then serves another explainer, named by its stamp. It is taken in place before a mark opens and before it is handed the
-    // town's rows, so what a card says was computed by this town's own rules (owner, 2026-12-19: a card said every value behind "Person,
+    // world's rows, so what a card says was computed by this world's own rules (owner, 2026-12-19: a card said every value behind "Person,
     // concluded" was blank). A making that failed is said.
-    const served = (await api('GET', '/town-tables/explainer/rulebook-explainer-dag/stamp.json')).stamp;
+    const served = (await api('GET', '/world-tables/explainer/rulebook-explainer-dag/stamp.json')).stamp;
     if (served !== window.__EFFORTLESS_EXPLAINER__?.stamp) await X.refresh();
-    if (served !== window.__EFFORTLESS_EXPLAINER__?.stamp) return;        // (not this town's yet: asked again at the next look)
+    if (served !== window.__EFFORTLESS_EXPLAINER__?.stamp) return;        // (not this world's yet: asked again at the next look)
     if (!explainerReady) { X.init({ mode: 'modal', corner: 'bottom-right', routing: { navigateTable: (table) => X.openModal(table || null) } }); explainerReady = true; } else X.enhanceCells(document);
     // (with the instant the engine computed them at: the witness's NOW() is the world's look, never this browser's clock)
     const { rows, at } = await api('GET', '/api/tables/rows');
@@ -1495,8 +1495,8 @@
   // ---- what a reader does
   document.addEventListener('change', (e) => {
     const el = e.target;
-    // Ticking a pick of the Town panel (a link, a rule or a class) switches on what it needs, in the same change.
-    if (TOWN && (el.dataset.define || el.dataset.rule || el.dataset.world) && el.closest('[data-pick]')) return togglePick(el.closest('[data-pick]').dataset.pick, el.checked);
+    // Ticking a pick of the World panel (a link, a rule or a class) switches on what it needs, in the same change.
+    if (WORLD && (el.dataset.define || el.dataset.rule || el.dataset.world) && el.closest('[data-pick]')) return togglePick(el.closest('[data-pick]').dataset.pick, el.checked);
     if (el.dataset.rule) return edit([{ op: 'rule', rule: el.dataset.rule, on: el.checked }]);
     if (el.dataset.world) return edit([setWorld({ [el.dataset.world]: el.checked })]);
     if (el.dataset.setting) return edit([setWorld({ [el.dataset.setting]: Number(el.value) })]);
@@ -1521,7 +1521,7 @@
       } else if (e.target.dataset.portrait !== undefined) {
         ops.push(...(changePortrait(e.target) ?? []));
       }
-      // What was typed has been said: the field is empty again (the card keeps what is typed in it while the town is looked at again).
+      // What was typed has been said: the field is empty again (the card keeps what is typed in it while the world is looked at again).
       if (ops.length) for (const el of e.target.querySelectorAll('input[type="text"]')) el.value = '';
       if (ops.length) edit(ops);
     } catch (err) { say(err.message, true); }
@@ -1685,7 +1685,7 @@
     if (fact) linkMenu(fact.s, fact.o, e, fact);
   });
 
-  // ---- the menu a drop or a click opens: every kind of link the town has (a property whose values are individuals), from
+  // ---- the menu a drop or a click opens: every kind of link the world has (a property whose values are individuals), from
   // the first to the second; for a link already stated, the others it can become, and taking it away.
   function linkMenu(s, o, e, fact = null) {
     let menu = document.getElementById('link-menu');
@@ -1703,7 +1703,7 @@
     const others = !GRAPH || !fact ? '' : `<label class="menu-retarget"><span>${esc(T('link-retarget', { start: `${nameOf(s)} ${fact.p.Wording}` }))}</span><input type="text" data-link-to list="link-names" autocomplete="off" placeholder="${esc(T('add-fact-placeholder'))}">` +
       `<datalist id="link-names">${nameOptions([s, o])}</datalist></label>`;
     const icon = (d) => `<svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="${d}"/></svg>`;
-    // Add property (owner, 2026-12-18): the links the town does not have yet, to choose one that is then switched on and used for this very link.
+    // Add property (owner, 2026-12-18): the links the world does not have yet, to choose one that is then switched on and used for this very link.
     const addBtn = fact || !absentKinds().length ? '' : `<button type="button" class="menu-add" data-link-add="1">+ ${esc(worded('link-add-property', 'Add property'))}</button>`;
     if (GRAPH) menu.innerHTML = `<p class="menu-title"><span>${esc(fact ? `${nameOf(s)} ${fact.p.Wording} ${nameOf(o)}` : T('link-menu-title', { s: nameOf(s), o: nameOf(o) }))}</span>` +
       (fact ? `<button type="button" class="icon danger" data-link-remove="1" title="${esc(T('link-remove'))}" aria-label="${esc(T('link-remove'))}">${icon('M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.6 8.5h5.8l.6-8.5M6.8 7v4M9.2 7v4')}</button>` : '') +
@@ -1734,9 +1734,9 @@
     menu.onclick = (ev) => {
       const b = ev.target.closest('button');
       if (!b) return;
-      // Add property: the same menu, now listing what the town does not have yet; Back is the first list again.
+      // Add property: the same menu, now listing what the world does not have yet; Back is the first list again.
       if (b.dataset.linkAdd) {
-        menu.innerHTML = `<p class="menu-title"><span>${esc(worded('link-add-title', 'Add a property to the town, and use it for this link'))}</span></p>` +
+        menu.innerHTML = `<p class="menu-title"><span>${esc(worded('link-add-title', 'Add a property to the world, and use it for this link'))}</span></p>` +
           absentKinds().sort((x, y) => x.Wording.localeCompare(y.Wording, undefined, { sensitivity: 'base' })).map((p) => `<button type="button" data-link-enable="${esc(p.FactPatternId)}">${esc(`${nameOf(s)} ${p.Wording} ${nameOf(o)}`)}</button>`).join('') +
           `<button type="button" data-link-back="1">${esc(worded('link-back', 'Back'))}</button>`;
         return null;
@@ -1744,7 +1744,7 @@
       if (b.dataset.linkBack) return linkMenu(s, o, e, fact);
       menu.hidden = true;
       if (b.dataset.linkCancel) return null;
-      // A property chosen from the ones the town does not have: switched on (with the rules it needs), and used to complete the link, in one change.
+      // A property chosen from the ones the world does not have: switched on (with the rules it needs), and used to complete the link, in one change.
       if (b.dataset.linkEnable) {
         const p = absentKinds().find((x) => x.FactPatternId === b.dataset.linkEnable);
         if (!p) return null;
@@ -1810,7 +1810,7 @@
   }
   // Beside a stop: the bar down the edge of What follows is dragged to give it more or less room; kept in this browser.
   if (GRAPH) {
-    const KEPT = 'towns.follows', grid = document.querySelector('.town-grid'), main = document.querySelector('.town-main');
+    const KEPT = 'worlds.follows', grid = document.querySelector('.world-grid'), main = document.querySelector('.world-main');
     const put = (px) => { if (px) grid.style.setProperty('--follows', `${Math.round(Math.max(160, Math.min(grid.getBoundingClientRect().width - 260, px)))}px`); };
     try { put(Number(localStorage.getItem(KEPT)) || 0); } catch { /* a private window: not kept */ }
     const bar = document.createElement('div');
@@ -1864,7 +1864,7 @@
     if (pop && pop.open && !pop.contains(e.target) && !e.target.closest('[data-edit-person], #link-menu, #detail, .dag-hovercard-shell, #effortless-explainer-modal')) pop.close();   // (the explainer's own card and window are drawn on the page, outside the profile: a press in them is theirs)
   }, true);
   document.addEventListener('keydown', (e) => { const pop = document.getElementById('person-pop'); if (e.key === 'Escape' && pop && pop.open) pop.close(); });
-  // Every look at the town (every few seconds) asks for the card again. It is drawn again only when what it says changed, never while a list of
+  // Every look at the world (every few seconds) asks for the card again. It is drawn again only when what it says changed, never while a list of
   // it is in use (drawing it again closed the list and put back the first kind of fact: owner, 2026-12-19, "as soon as we've picked a predicate,
   // the drop down goes away and it goes back to the default predicate"), and what the reader picked or typed in it stays as it was.
   let popDrawn = null, popWaiting = false;
@@ -1893,7 +1893,7 @@
       else if (el.matches('select') ? [...el.options].some((o) => o.value === k.value) : true) el.value = k.value;
       if (k.focused) { el.focus(); if (k.at) try { el.setSelectionRange(k.at[0], k.at[1]); } catch { /* a field with no caret */ } }
     });
-    if (explainerReady) window.EffortlessExplainer.enhanceCells(pop);      // a card opened between two looks at the town has its marks at once
+    if (explainerReady) window.EffortlessExplainer.enhanceCells(pop);      // a card opened between two looks at the world has its marks at once
   }
   svg.addEventListener('pointercancel', () => { if (drag && drag.link) rubber(null); drag = null; });
   svg.addEventListener('keydown', (e) => {
@@ -1925,8 +1925,8 @@
     const key = e.target.closest?.('[data-light]')?.dataset.light || '';
     if (key === lightKey) return;
     lightKey = key;
-    // The Town panel is over the street's side: what it points at (a rule) is lit on the graph and in its lists, in the graph's frame.
-    if (TOWN) parent.postMessage({ type: 'erb-lit', key }, location.origin);
+    // The World panel is over the street's side: what it points at (a rule) is lit on the graph and in its lists, in the graph's frame.
+    if (WORLD) parent.postMessage({ type: 'erb-lit', key }, location.origin);
     applyLight();
   });
   // Whoever the street picked (a click on them there): picked here too, or let go, without telling the street again.

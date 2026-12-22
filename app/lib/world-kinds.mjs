@@ -1,10 +1,10 @@
 // What a world HOLDS of the platform's own kinds of fact and kinds of thing (owner, 2026-12-21: "get rid of all the unused predicates like families,
-// parent of, grandparent of ... from the first town's ontology ... they just clutter up the board. Remove them from the templates themselves").
+// parent of, grandparent of ... from the first world's ontology ... they just clutter up the board. Remove them from the templates themselves").
 //
 // Every world is laid over the platform's own rows (is parent of, attends, has role ...; Person, Building, School, Student; the classes Big school ...).
 // A world uses some of them and not others. One that it does not use is NOT PART OF THE WORLD: not in the gear, not on the graph or the Board, not in
-// the world's file when it goes out. This module is the ONE place that says which (lay time: townfile.mjs `townRows`; view time: server.js `townNow`,
-// and the file out: `townFile`), over plain rows, so the three cannot drift apart.
+// the world's file when it goes out. This module is the ONE place that says which (lay time: worldfile.mjs `worldRows`; view time: server.js `worldNow`,
+// and the file out: `worldFile`), over plain rows, so the three cannot drift apart.
 //
 // A platform kind is the world's own when ANY of these holds:
 //   - its file says `uses: true` (a person bringing it in on purpose);

@@ -1,4 +1,4 @@
-// The Railway (see index.html): a line of stations in a valley, drawn from the world's own answer (GET /api/town). What it draws is plan.js's, from the terms
+// The Railway (see index.html): a line of stations in a valley, drawn from the world's own answer (GET /api/world). What it draws is plan.js's, from the terms
 // the catalog binds to its widgets (GET /api/visualizers/Railway); this file draws the plan and keeps it moving: the trains run along the track to where they
 // head (when the world says they can get there), puffing smoke, the river flows, the clouds drift, a signal arm drops and rises. Nothing is stored here and
 // nothing about the facts is decided here: which station can reach which is the world's conclusion (a station picked lights what the world says it can
@@ -553,9 +553,9 @@ svg.addEventListener('pointerout', (e) => {
 //   a train dragged onto a station   says it is at that station (the fact it was at before is taken back)
 //   a thing of the list at the side dragged onto a station   asks which kind of fact joins the two, and states it
 //   a piece of track clicked   takes it up (every way of it that is stated)
-// What the menus offer is read from the world's answer (TownTools: who could join, which kinds of fact a reader may state), never typed here.
+// What the menus offer is read from the world's answer (WorldTools: who could join, which kinds of fact a reader may state), never typed here.
 let drag = null;
-const Tools = window.TownTools;
+const Tools = window.WorldTools;
 // The kinds of fact a reader may state between a station and something else: those the world keeps (Tools.linkable), less the ones it works out from
 // others (a chain's, a subproperty's or a transitive property's: where a station can reach, where a train can get), the track's own first.
 function statable() { return Tools.statable(view).sort((a, b) => (b.id === plan.terms.track) - (a.id === plan.terms.track)); }
@@ -717,9 +717,9 @@ function carriedPress(b, e) {
 
 async function edit(ops) {
   if (!ops.length) return;
-  const res = await fetch('/api/town/edit', { method: 'POST', headers: { 'content-type': 'application/json', ...headers() }, body: JSON.stringify({ ops }) });
+  const res = await fetch('/api/world/edit', { method: 'POST', headers: { 'content-type': 'application/json', ...headers() }, body: JSON.stringify({ ops }) });
   const body = await res.json();
-  if (!res.ok) throw new Error(body.error || `/api/town/edit answered ${res.status}`);
+  if (!res.ok) throw new Error(body.error || `/api/world/edit answered ${res.status}`);
   await look();
   tellParent();
 }
@@ -750,9 +750,9 @@ function carriedList() {
 
 // ------------------------------------------------------------------------------------------------ the world, looked at every couple of seconds
 async function look() {
-  const res = await fetch('/api/town', { headers: headers() });
+  const res = await fetch('/api/world', { headers: headers() });
   const next = await res.json();
-  if (!res.ok) throw new Error(next.error || `/api/town answered ${res.status}`);
+  if (!res.ok) throw new Error(next.error || `/api/world answered ${res.status}`);
   view = next;
   const p = railwayPlan(view, BINDINGS), key = JSON.stringify([p, view.links, view.isA, view.values, view.texts?.['railway-title'], view.rules?.map((r) => r.IsEnabled)]);
   Card.lookAgain();

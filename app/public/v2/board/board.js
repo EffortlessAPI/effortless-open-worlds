@@ -1,11 +1,11 @@
-// The Board: boxes, arrows and lanes for any open world. It reads GET /api/town and names no class, property or table.
+// The Board: boxes, arrows and lanes for any open world. It reads GET /api/world and names no class, property or table.
 // The Board is an editor (owner, 2026-12-21: "the picture is the editor"): every gesture is one change of the world, said as the facts it is through
-// POST /api/town/edit, with the drop hint saying the fact first:
+// POST /api/world/edit, with the drop hint saying the fact first:
 //  - a box dragged onto another asks which kind of fact joins them (the kinds whose domain and range fit; a fact stated already is offered to be taken back);
 //  - an arrow clicked is picked, and its cross takes the stated fact away (an arrow the world concluded has no cross: what it follows from is what goes);
 //  - a box dragged onto the bin that shows while dragging takes the individual out of the world.
 // A box of the Unknown lane (what has no class yet) is dragged out of it onto a box of any lane the same way. What the menus offer is the world's answer
-// (TownTools.statable), never typed here.
+// (WorldTools.statable), never typed here.
 // Rules of the drawing:
 //  - A lane is a class something is of, in the order the class list gives; individuals of no class are in the "Unknown" lane (last).
 //  - An individual is a box in ONE lane: the lane of its most specific class (a class of it that is no broader class of another class of it;
@@ -27,18 +27,18 @@ const el = (name, attrs = {}, text) => {
 
 const params = new URLSearchParams(location.search);
 const backend = params.get('backend');
-let town, boxes = new Map(), arrows = [], picked = null, hovered = null, all = false, arrowPicked = null, writing = 0;
-const Tools = window.TownTools;
+let world, boxes = new Map(), arrows = [], picked = null, hovered = null, all = false, arrowPicked = null, writing = 0;
+const Tools = window.WorldTools;
 const words = (key, values) => {
-  const t = town?.texts?.[key];
+  const t = world?.texts?.[key];
   if (t == null) throw new Error(`The world has no page text ${key}`);
   return values ? t.replace(/\{(\w+)\}/g, (_, k) => values[k]) : t;
 };
-const nameOf = (id) => town.individuals.find((i) => i.id === id)?.label || id;
+const nameOf = (id) => world.individuals.find((i) => i.id === id)?.label || id;
 const say = (text) => { document.getElementById('message').textContent = text; };
 // A click picks a box, and the graph beside the stop picks the same one (and the other way round): ../street/scene/pick.js, the same in every visualizer.
-const Pick = picking({ selector: '.box[data-id]', idOf: (g) => g.dataset.id, label: (id) => town?.individuals.find((i) => i.id === id)?.label || id,
-  changed: (_, now) => { if (now === picked) return; picked = now; if (town) { refreshLit(); showPanel(); } } });
+const Pick = picking({ selector: '.box[data-id]', idOf: (g) => g.dataset.id, label: (id) => world?.individuals.find((i) => i.id === id)?.label || id,
+  changed: (_, now) => { if (now === picked) return; picked = now; if (world) { refreshLit(); showPanel(); } } });
 
 // The Board follows the world (owner's report on video 08, 2026-12-21: "the Board never redraws after a change"): it looks at the world when it opens,
 // when the page around it says the world changed (erb-look, as every visualizer hears it), and every 2.5 s; it draws again only when what the world
@@ -48,12 +48,12 @@ async function load() {
   if (looking) return;
   looking = true;
   try {
-    const r = await fetch('/api/town', { headers: backend ? { 'X-ERB-Backend': backend } : {} });
+    const r = await fetch('/api/world', { headers: backend ? { 'X-ERB-Backend': backend } : {} });
     const next = await r.json();
-    if (next.error || !r.ok) { document.getElementById('message').textContent = next.error || `/api/town answered ${r.status}`; return; }
+    if (next.error || !r.ok) { document.getElementById('message').textContent = next.error || `/api/world answered ${r.status}`; return; }
     const key = JSON.stringify([next.world?.Label, next.world?.WorldType, next.individuals, next.classes, next.isA, next.links, next.values, next.totals]);
     if (key === seen) return;
-    seen = key; town = next;
+    seen = key; world = next;
     document.getElementById('message').textContent = '';
     draw();
     if (picked) showPanel();
@@ -66,24 +66,24 @@ function tellParent() { if (window.parent !== window) window.parent.postMessage(
 window.addEventListener('message', (e) => { if (e.origin === location.origin && e.data?.type === 'erb-look') load().catch((err) => { document.getElementById('message').textContent = String(err); }); });
 setInterval(() => load().catch((err) => { document.getElementById('message').textContent = String(err); }), 2500);
 // (for a test or a film: the world as the Board last drew it)
-window.board = { town: () => town, picked: () => picked, look: () => load() };
+window.board = { world: () => world, picked: () => picked, look: () => load() };
 
 function lanes() {
-  const broader = (id) => { const out = new Set(); let c = town.classes.find((x) => x.id === id); while (c && c.subClassOf && !out.has(c.subClassOf)) { out.add(c.subClassOf); c = town.classes.find((x) => x.id === c.subClassOf); } return out; };
+  const broader = (id) => { const out = new Set(); let c = world.classes.find((x) => x.id === id); while (c && c.subClassOf && !out.has(c.subClassOf)) { out.add(c.subClassOf); c = world.classes.find((x) => x.id === c.subClassOf); } return out; };
   const classesOf = new Map();
-  for (const m of town.isA) (classesOf.get(m.individual) || classesOf.set(m.individual, []).get(m.individual)).push(m.class);
+  for (const m of world.isA) (classesOf.get(m.individual) || classesOf.set(m.individual, []).get(m.individual)).push(m.class);
   // A class an individual is of that the class list lacks (a defined class) follows the listed ones, in the order met.
-  const order = [...town.classes.map((c) => c.id), ...new Set(town.isA.map((m) => m.class).filter((c) => !town.classes.some((x) => x.id === c)))];
+  const order = [...world.classes.map((c) => c.id), ...new Set(world.isA.map((m) => m.class).filter((c) => !world.classes.some((x) => x.id === c)))];
   const laneOf = new Map();
-  for (const i of town.individuals) {
+  for (const i of world.individuals) {
     const mine = classesOf.get(i.id) || [];
     const specific = mine.filter((c) => !mine.some((o) => o !== c && broader(o).has(c)));
     specific.sort((a, b) => order.indexOf(a) - order.indexOf(b));
     laneOf.set(i.id, specific[0] || null);
   }
   const used = order.filter((c) => [...laneOf.values()].includes(c));
-  const out = used.map((c) => ({ id: c, label: town.classes.find((x) => x.id === c)?.label || town.isA.find((m) => m.class === c)?.words || c, members: town.individuals.filter((i) => laneOf.get(i.id) === c) }));
-  const unknown = town.individuals.filter((i) => !laneOf.get(i.id));
+  const out = used.map((c) => ({ id: c, label: world.classes.find((x) => x.id === c)?.label || world.isA.find((m) => m.class === c)?.words || c, members: world.individuals.filter((i) => laneOf.get(i.id) === c) }));
+  const unknown = world.individuals.filter((i) => !laneOf.get(i.id));
   if (unknown.length) out.push({ id: null, label: 'Unknown', members: unknown, unknown: true });
   return out;
 }
@@ -114,8 +114,8 @@ function draw() {
       boxes.set(m.id, { g, x, y, lane: li });
     });
   });
-  all = town.individuals.length <= ALL_ARROWS_UP_TO;
-  for (const l of town.links) {
+  all = world.individuals.length <= ALL_ARROWS_UP_TO;
+  for (const l of world.links) {
     const a = boxes.get(l.subject), b = boxes.get(l.object);
     if (!a || !b) continue;
     const concluded = l.concluded && !l.stated;
@@ -134,9 +134,9 @@ function draw() {
     }
     arrows.push({ link: l, d, lx, ly, concluded, path: null, label: null });
   }
-  document.getElementById('world-type').textContent = `${town.world.Label} \u2014 a world of type ${town.world.WorldType ?? 'Town'}`;
-  document.getElementById('totals').textContent = `${town.individuals.length} individuals · ${town.totals.CountOfStatedFacts} stated facts · ${town.totals.CountOfConclusions} conclusions · ${arrows.length} arrows`;
-  document.getElementById('note').textContent = all ? '' : `This world has ${town.individuals.length} individuals: arrows are drawn only for the box pointed at or picked.`;
+  document.getElementById('world-type').textContent = `${world.world.Label} \u2014 a world of type ${world.world.WorldType ?? 'Town'}`;
+  document.getElementById('totals').textContent = `${world.individuals.length} individuals · ${world.totals.CountOfStatedFacts} stated facts · ${world.totals.CountOfConclusions} conclusions · ${arrows.length} arrows`;
+  document.getElementById('note').textContent = all ? '' : `This world has ${world.individuals.length} individuals: arrows are drawn only for the box pointed at or picked.`;
   document.getElementById('bin-words').textContent = words('board-bin');
   if (arrowPicked && !arrows.some((a) => `${a.link.subject}|${a.link.property}|${a.link.object}` === arrowPicked)) arrowPicked = null;
   Pick.sync((id) => boxes.has(id));
@@ -175,7 +175,7 @@ function refreshLit() {
         change([{ op: 'unstate', subject: a.link.subject, property: a.link.property, object: a.link.object }]);
       });
     }
-    if (touches || town.links.length <= 40) g.appendChild(el('text', { x: a.lx, y: a.ly - 2, 'text-anchor': 'middle', class: 'arrow-label' }, a.link.words || a.link.property));
+    if (touches || world.links.length <= 40) g.appendChild(el('text', { x: a.lx, y: a.ly - 2, 'text-anchor': 'middle', class: 'arrow-label' }, a.link.words || a.link.property));
   }
   for (const [id, b] of boxes) {
     b.g.classList.toggle('picked', id === picked);
@@ -188,7 +188,7 @@ function showPanel() {
   const p = document.getElementById('panel');
   p.replaceChildren();
   if (!picked) { p.appendChild(el('p', { class: 'hint' })).textContent = 'Click a box to see its facts.'; return; }
-  const ind = town.individuals.find((i) => i.id === picked);
+  const ind = world.individuals.find((i) => i.id === picked);
   const h = document.createElement('h2'); h.textContent = ind.label || ind.id; p.appendChild(h);
   const section = (title, items) => {
     const t = document.createElement('strong'); t.textContent = title; p.appendChild(t);
@@ -197,10 +197,10 @@ function showPanel() {
     for (const [text, concluded] of items) { const li = document.createElement('li'); li.textContent = text + (concluded ? ' (concluded)' : ''); if (concluded) li.className = 'concluded'; ul.appendChild(li); }
     p.appendChild(ul);
   };
-  const name = (id) => town.individuals.find((i) => i.id === id)?.label || id;
-  section('Is a', town.isA.filter((m) => m.individual === picked).map((m) => [m.words || m.class, m.concluded && !m.stated]));
-  section('Links', town.links.filter((l) => l.subject === picked || l.object === picked).map((l) => [l.subject === picked ? `${l.words || l.property} ${name(l.object)}` : `${name(l.subject)} ${l.words || l.property} this`, l.concluded && !l.stated]));
-  section('Values', town.values.filter((v) => v.individual === picked).map((v) => [`${v.words || v.property}: ${v.value}`, false]));
+  const name = (id) => world.individuals.find((i) => i.id === id)?.label || id;
+  section('Is a', world.isA.filter((m) => m.individual === picked).map((m) => [m.words || m.class, m.concluded && !m.stated]));
+  section('Links', world.links.filter((l) => l.subject === picked || l.object === picked).map((l) => [l.subject === picked ? `${l.words || l.property} ${name(l.object)}` : `${name(l.subject)} ${l.words || l.property} this`, l.concluded && !l.stated]));
+  section('Values', world.values.filter((v) => v.individual === picked).map((v) => [`${v.words || v.property}: ${v.value}`, false]));
 }
 
 // ---------------------------------------------------------------------------------------------- the board as an editor: each gesture one fact
@@ -209,9 +209,9 @@ let lastDrag = 0;
 async function change(ops) {
   writing += 1;
   try {
-    const res = await fetch('/api/town/edit', { method: 'POST', headers: { 'content-type': 'application/json', ...(backend ? { 'X-ERB-Backend': backend } : {}) }, body: JSON.stringify({ ops }) });
+    const res = await fetch('/api/world/edit', { method: 'POST', headers: { 'content-type': 'application/json', ...(backend ? { 'X-ERB-Backend': backend } : {}) }, body: JSON.stringify({ ops }) });
     const body = await res.json();
-    if (!res.ok) throw new Error(body.error || `/api/town/edit answered ${res.status}`);
+    if (!res.ok) throw new Error(body.error || `/api/world/edit answered ${res.status}`);
     say('');
     writing -= 1;
     await load();
@@ -221,8 +221,8 @@ async function change(ops) {
 }
 // The classes an individual is of, with the classes those are kinds of.
 function classesOf(id) {
-  const out = new Set(town.isA.filter((m) => m.individual === id).map((m) => m.class));
-  for (const c of [...out]) { let k = town.classes.find((x) => x.id === c); while (k?.subClassOf && !out.has(k.subClassOf)) { out.add(k.subClassOf); k = town.classes.find((x) => x.id === k.subClassOf); } }
+  const out = new Set(world.isA.filter((m) => m.individual === id).map((m) => m.class));
+  for (const c of [...out]) { let k = world.classes.find((x) => x.id === c); while (k?.subClassOf && !out.has(k.subClassOf)) { out.add(k.subClassOf); k = world.classes.find((x) => x.id === k.subClassOf); } }
   return out;
 }
 // The facts that could join two boxes: each kind whose domain and range fit the way round the drag went, else the way back (a kind said of anything fits both).
@@ -231,11 +231,11 @@ function classesOf(id) {
 function kindsBetween(a, b) {
   const ca = classesOf(a), cb = classesOf(b), fits = (k, s, o) => (!k.domain || !s.size || s.has(k.domain)) && (!k.range || !o.size || o.has(k.range));
   const out = [];
-  for (const k of Tools.statable(town)) {
+  for (const k of Tools.statable(world)) {
     if (fits(k, ca, cb)) out.push({ ...k, s: a, o: b });
     else if (fits(k, cb, ca)) out.push({ ...k, s: b, o: a });
   }
-  return out.map((k) => ({ ...k, said: town.links.some((l) => l.subject === k.s && l.property === k.id && l.object === k.o && l.stated) }));
+  return out.map((k) => ({ ...k, said: world.links.some((l) => l.subject === k.s && l.property === k.id && l.object === k.o && l.stated) }));
 }
 const rubber = () => document.getElementById('rubber'), hintEl = () => document.getElementById('drop-hint'), binEl = () => document.getElementById('bin'), menuEl = () => document.getElementById('board-menu');
 function closeMenu() { const m = menuEl(); m.hidden = true; m.replaceChildren(); }
@@ -244,7 +244,7 @@ function openMenu(x, y, heading, items) {
   m.replaceChildren();
   const h = document.createElement('b'); h.textContent = heading; m.appendChild(h);
   for (const it of items) { const b = document.createElement('button'); b.type = 'button'; b.innerHTML = it.html; b.addEventListener('click', () => { closeMenu(); change(it.ops); }); m.appendChild(b); }
-  const c = document.createElement('button'); c.type = 'button'; c.className = 'linkish'; c.textContent = town.texts?.['link-cancel'] ?? 'Cancel'; c.addEventListener('click', closeMenu); m.appendChild(c);
+  const c = document.createElement('button'); c.type = 'button'; c.className = 'linkish'; c.textContent = world.texts?.['link-cancel'] ?? 'Cancel'; c.addEventListener('click', closeMenu); m.appendChild(c);
   m.hidden = false;
   const r = m.getBoundingClientRect();
   m.style.left = `${Math.max(4, Math.min(x + 8, innerWidth - r.width - 4))}px`; m.style.top = `${Math.max(4, Math.min(y + 8, innerHeight - r.height - 4))}px`;
@@ -269,7 +269,7 @@ function dropSays(from, at) {
 }
 // A press on a box that moves draws a link from it; let go on another box it asks which fact (a menu), on the bin it takes the box out of the world.
 function startDrag(e, from) {
-  if (e.button !== 0 || !town) return;
+  if (e.button !== 0 || !world) return;
   closeMenu();
   const g = boxes.get(from)?.g.getBoundingClientRect();
   const x0 = g.left + g.width / 2, y0 = g.top + g.height / 2, start = { x: e.clientX, y: e.clientY };

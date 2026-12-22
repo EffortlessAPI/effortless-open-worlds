@@ -9,24 +9,24 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { PROJECT, startApp, committedHub, tempDir } from '../her-app/lib.mjs';
-import { townRows } from '../../app/lib/townfile.mjs';
-import { layTown } from '../../app/lib/laytown.mjs';
+import { worldRows } from '../../app/lib/worldfile.mjs';
+import { layWorld } from '../../app/lib/layworld.mjs';
 import { openPage } from './browser.mjs';
 
 function familyFair() {
   const hubPath = path.join(tempDir('fair-cleared-'), 'effortless-rulebook.json');
   fs.copyFileSync(committedHub(), hubPath);
-  const rows = townRows(fs.readFileSync(path.join(PROJECT, 'towns', 'family-fair.town.json'), 'utf8'), hubPath);
-  layTown({ hubPath, town: Object.fromEntries(Object.entries(rows).map(([name, data]) => [name, { data }])) });
+  const rows = worldRows(fs.readFileSync(path.join(PROJECT, 'worlds', 'family-fair.world.json'), 'utf8'), hubPath);
+  layWorld({ hubPath, world: Object.fromEntries(Object.entries(rows).map(([name, data]) => [name, { data }])) });
   return hubPath;
 }
-const holds = (town, s, p, o) => town.links.some((l) => l.subject === s && l.property === p && l.object === o);
-const statedLink = (town, s, p, o) => town.links.some((l) => l.subject === s && l.property === p && l.object === o && l.stated);
-const startOf = (town, who) => town.values.find((v) => v.individual === who && v.property === 'startedRidingAt')?.value ?? null;
+const holds = (world, s, p, o) => world.links.some((l) => l.subject === s && l.property === p && l.object === o);
+const statedLink = (world, s, p, o) => world.links.some((l) => l.subject === s && l.property === p && l.object === o && l.stated);
+const startOf = (world, who) => world.values.find((v) => v.individual === who && v.property === 'startedRidingAt')?.value ?? null;
 
 test('the Fair page clears a finished ride from its rider: ridden, riding it no more, no start; a rider still on keeps it until their time is up', { timeout: 300000 }, async () => {
   const port = 44165, app = await startApp({ port, engine: 'typescript', env: { RULEBOOK_PATH: familyFair() } });
-  const edit = (...ops) => app.api('POST', '/api/town/edit', { ops });
+  const edit = (...ops) => app.api('POST', '/api/world/edit', { ops });
   const page = await openPage(`http://127.0.0.1:${port}/v2/fair/`);
   try {
     // The world's clock stopped at 15:00: Ivy started the Comet (30 s) 40 s ago, so her ride is over; Leo started it 10 s ago and has 20 s left.
@@ -34,17 +34,17 @@ test('the Fair page clears a finished ride from its rider: ridden, riding it no 
       { op: 'state', subject: 'Ivy', property: 'startedRidingAt', value: '2026-12-20T14:59:20Z' }, { op: 'state', subject: 'Leo', property: 'startedRidingAt', value: '2026-12-20T14:59:50Z' });
     await page.size(1500, 820);
     await page.until('window.fair?.plan() && document.querySelectorAll(".ride").length === 3', 'the fair');
-    let town = null;
-    for (let i = 0; i < 60; i++) { town = await app.api('GET', '/api/town'); if (!holds(town, 'Ivy', 'isRiding', 'Comet')) break; await new Promise((r) => setTimeout(r, 250)); }
-    assert.ok(!holds(town, 'Ivy', 'isRiding', 'Comet'), 'Ivy rides the Comet no more');
-    assert.ok(statedLink(town, 'Ivy', 'hasRidden', 'Comet'), 'she has ridden it');
-    assert.equal(startOf(town, 'Ivy'), null, 'and her start is taken back');
-    assert.ok(statedLink(town, 'Leo', 'isRiding', 'Comet') && startOf(town, 'Leo') !== null, 'Leo is still on the Comet, with his start');
+    let world = null;
+    for (let i = 0; i < 60; i++) { world = await app.api('GET', '/api/world'); if (!holds(world, 'Ivy', 'isRiding', 'Comet')) break; await new Promise((r) => setTimeout(r, 250)); }
+    assert.ok(!holds(world, 'Ivy', 'isRiding', 'Comet'), 'Ivy rides the Comet no more');
+    assert.ok(statedLink(world, 'Ivy', 'hasRidden', 'Comet'), 'she has ridden it');
+    assert.equal(startOf(world, 'Ivy'), null, 'and her start is taken back');
+    assert.ok(statedLink(world, 'Leo', 'isRiding', 'Comet') && startOf(world, 'Leo') !== null, 'Leo is still on the Comet, with his start');
 
     // The clock wound on 30 s: Leo's ride is over too, and the page clears it.
     await edit({ op: 'clock', running: false, at: '2026-12-20T15:00:30Z' });
-    for (let i = 0; i < 60; i++) { town = await app.api('GET', '/api/town'); if (!holds(town, 'Leo', 'isRiding', 'Comet')) break; await new Promise((r) => setTimeout(r, 250)); }
-    assert.ok(!holds(town, 'Leo', 'isRiding', 'Comet') && statedLink(town, 'Leo', 'hasRidden', 'Comet') && startOf(town, 'Leo') === null, 'Leo\'s ride is cleared when it is over');
+    for (let i = 0; i < 60; i++) { world = await app.api('GET', '/api/world'); if (!holds(world, 'Leo', 'isRiding', 'Comet')) break; await new Promise((r) => setTimeout(r, 250)); }
+    assert.ok(!holds(world, 'Leo', 'isRiding', 'Comet') && statedLink(world, 'Leo', 'hasRidden', 'Comet') && startOf(world, 'Leo') === null, 'Leo\'s ride is cleared when it is over');
     await page.until(`window.fair.plan().people.find((p) => p.id === 'Leo').where === 'green'`, 'Leo on the green');
     assert.deepEqual(await page.errors(), [], 'the page threw nothing');
   } finally { await page.close(); app.stop(); }

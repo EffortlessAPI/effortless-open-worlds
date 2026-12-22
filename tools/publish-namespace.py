@@ -98,7 +98,7 @@ def page(onto, turtle_name: str) -> str:
         lines.append(links(onto.property_links.get(pid, [])))
         properties.append(entry(iri, p["Label"], kind, "".join(lines)))
 
-    title = meta.get("title") or "town ontology"
+    title = meta.get("title") or "world ontology"
     source = meta.get("source_article")
     author = meta.get("source_author")
     return f"""<!DOCTYPE html>
@@ -137,18 +137,18 @@ term is in this namespace (<code>{e(onto.prefix)}:</code>) and linked, where one
 """
 
 
-# A world of another type (Administration, Process) is a town file laid over this build; its terms are in the namespace of its type
+# A world of another type (Administration, Process) is a world file laid over this build; its terms are in the namespace of its type
 # (__meta__ type-namespaces): each type's page is published from its built-in world. Its Turtle is what the running app exports for it, on the TypeScript engine (the one place that
 # knows which facts hold in a world past the step-by-step size), made here the way testing/app/namespaces.test.mjs makes it.
-WORLDS = {"Administration": "towns/administration.town.json", "Process": "towns/brake-job.town.json"}
+WORLDS = {"Administration": "worlds/administration.world.json", "Process": "worlds/brake-job.world.json"}
 EXPORT = """
 import fs from 'node:fs';
 import { startApp } from './testing/her-app/lib.mjs';
-import { townRows } from './app/lib/townfile.mjs';
-import { layTown } from './app/lib/laytown.mjs';
+import { worldRows } from './app/lib/worldfile.mjs';
+import { layWorld } from './app/lib/layworld.mjs';
 const [file, hub, port, out] = process.argv.slice(1);
-const rows = townRows(fs.readFileSync(file, 'utf8'), hub);
-layTown({ hubPath: hub, town: Object.fromEntries(Object.entries(rows).map(([name, data]) => [name, { data }])) });
+const rows = worldRows(fs.readFileSync(file, 'utf8'), hub);
+layWorld({ hubPath: hub, world: Object.fromEntries(Object.entries(rows).map(([name, data]) => [name, { data }])) });
 const app = await startApp({ port: Number(port), engine: 'typescript', env: { RULEBOOK_PATH: hub } });
 try {
   const r = await fetch(`http://127.0.0.1:${port}/api/owl/ontology.ttl`);
@@ -163,7 +163,7 @@ def world(kind: str):
     import shutil
     import subprocess
     import tempfile
-    folder = Path(tempfile.mkdtemp(prefix="towns-world-"))
+    folder = Path(tempfile.mkdtemp(prefix="worlds-world-"))
     try:
         hub, ttl = folder / RULEBOOK.name, folder / "world.ttl"
         shutil.copyfile(RULEBOOK, hub)

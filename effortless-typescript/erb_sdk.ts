@@ -1,6 +1,6 @@
 // ERB SDK (GENERATED - DO NOT EDIT)
 // ===================================
-// Generated from: effortless-rulebook/effortless-towns-rulebook.json
+// Generated from: effortless-rulebook/effortless-open-worlds-rulebook.json
 //
 // One interface per table, a calc<Table><Field>() function per calculated field,
 // the table registry main.ts runs, and evaluate(rows) for an app that computes
@@ -161,13 +161,13 @@ export interface GraphsRow {
   graph_id: string;
   /** Display name of the graph. */
   label: string;
-  /** The id of the town file this town began as (bremen-musician-town), kept so the town can be exported as a file again. Blank for a town made here from nothing. */
-  town_id: string | null;
-  /** What the town is, in a sentence or two, as its town file says it. */
-  town_description: string | null;
-  /** Where the town's story is from and why it is free to use, as its town file says it. */
-  town_source: string | null;
-  /** The type of this open world, as its world file says it: Town (people and places), Administration (the platform's own catalog) or Process (steps, skills and what leads to what). Kept so the world goes out as a file of the same type; blank is a Town. */
+  /** The id of the world file this world began as (bremen-musician-town), kept so the world can be exported as a file again. Blank for a world made here from nothing. */
+  world_id: string | null;
+  /** What the world is, in a sentence or two, as its world file says it. */
+  world_description: string | null;
+  /** Where the world's story is from and why it is free to use, as its world file says it. */
+  world_source: string | null;
+  /** The type of this open world, as its world file says it: World (people and places), Administration (the platform's own catalog) or Process (steps, skills and what leads to what). Kept so the world goes out as a file of the same type; blank is a Town. */
   world_type: string | null;
   /** The quote mark written around a literal value in a fact's wording. */
   literal_quote: string;
@@ -181,37 +181,37 @@ export interface GraphsRow {
   no_conclusions_text: string;
   /** How many times over every rule is applied (tools/set-rounds.py writes the fields of each round and this number). */
   rounds: number;
-  /** How many students a school needs to be a big school (the town reads it: a big school has at least this many). A setting of the world, never a line of code; the town model holds the same number in its Reasoning table. */
+  /** How many students a school needs to be a big school (the world reads it: a big school has at least this many). A setting of the world, never a line of code; the world model holds the same number in its Reasoning table. */
   big_school_min_size: number;
-  /** The town's switch of the defined class Big school; carried to the town's Reasoning.BigSchoolIsOn as BigSchoolMinSize is, so it is part of a version. */
+  /** The world's switch of the defined class Big school; carried to the world's Reasoning.BigSchoolIsOn as BigSchoolMinSize is, so it is part of a version. */
   big_school_is_on: boolean;
-  /** The town's switch of the defined class At a big school; carried to the town's Reasoning.BigSchoolStudentIsOn as BigSchoolMinSize is, so it is part of a version. */
+  /** The world's switch of the defined class At a big school; carried to the world's Reasoning.BigSchoolStudentIsOn as BigSchoolMinSize is, so it is part of a version. */
   big_school_student_is_on: boolean;
-  /** The town's switch of the defined class Empty building; carried to the town's Reasoning.EmptyBuildingIsOn as BigSchoolMinSize is, so it is part of a version. */
+  /** The world's switch of the defined class Empty building; carried to the world's Reasoning.EmptyBuildingIsOn as BigSchoolMinSize is, so it is part of a version. */
   empty_building_is_on: boolean;
-  /** Whether the street draws "Friends play at the park" (the StreetFeatures row friendsPlay names this field as its SwitchField). A stored value of the one world row, carried to and from the town's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says. */
+  /** Whether the street draws "Friends play at the park" (the StreetFeatures row friendsPlay names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says. */
   street_friends_play_is_on: boolean;
-  /** Whether the street draws "A juggler juggles" (the StreetFeatures row juggler names this field as its SwitchField). A stored value of the one world row, carried to and from the town's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says. */
+  /** Whether the street draws "A juggler juggles" (the StreetFeatures row juggler names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says. */
   street_juggler_is_on: boolean;
-  /** Whether the street draws "Siblings fight at night" (the StreetFeatures row siblingFights names this field as its SwitchField). A stored value of the one world row, carried to and from the town's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says. */
+  /** Whether the street draws "Siblings fight at night" (the StreetFeatures row siblingFights names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says. */
   street_sibling_fights_is_on: boolean;
-  /** Whether the street draws "A favorite color rings a picture" (the StreetFeatures row favoriteColor names this field as its SwitchField). A stored value of the one world row, carried to and from the town's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says. */
+  /** Whether the street draws "A favorite color rings a picture" (the StreetFeatures row favoriteColor names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says. */
   street_favorite_color_is_on: boolean;
-  /** Whether the street draws "A physical address is a house plate" (the StreetFeatures row address names this field as its SwitchField). A stored value of the one world row, carried to and from the town's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says. */
+  /** Whether the street draws "A physical address is a house plate" (the StreetFeatures row address names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says. */
   street_address_is_on: boolean;
-  /** Whether the street draws "A student wears a graduation cap" (the StreetFeatures row studentCap names this field as its SwitchField). A stored value of the one world row, carried to and from the town's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says. */
+  /** Whether the street draws "A student wears a graduation cap" (the StreetFeatures row studentCap names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says. */
   street_student_cap_is_on: boolean;
-  /** Whether the street draws "Children go to school" (the StreetFeatures row goToSchool names this field as its SwitchField). A stored value of the one world row, carried to and from the town's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says. */
+  /** Whether the street draws "Children go to school" (the StreetFeatures row goToSchool names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says. */
   street_go_to_school_is_on: boolean;
-  /** Whether the street draws "A big school is drawn big, with the BIG sign" (the StreetFeatures row bigSchool names this field as its SwitchField). A stored value of the one world row, carried to and from the town's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says. */
+  /** Whether the street draws "A big school is drawn big, with the BIG sign" (the StreetFeatures row bigSchool names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says. */
   street_big_school_is_on: boolean;
-  /** Whether the street draws "The big school's bus" (the StreetFeatures row schoolBus names this field as its SwitchField). A stored value of the one world row, carried to and from the town's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says. */
+  /** Whether the street draws "The big school's bus" (the StreetFeatures row schoolBus names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says. */
   street_school_bus_is_on: boolean;
-  /** Whether the street draws "The EMPTY sign" (the StreetFeatures row emptySchool names this field as its SwitchField). A stored value of the one world row, carried to and from the town's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says. */
+  /** Whether the street draws "The EMPTY sign" (the StreetFeatures row emptySchool names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says. */
   street_empty_school_is_on: boolean;
-  /** How fast the street's day goes by: 1, 2, 4 or 10 times its own pace (a press of the street's clock). A stored value of the one world row, carried to and from the town's Reasoning row field of the same name, so it is part of a version. */
+  /** How fast the street's day goes by: 1, 2, 4 or 10 times its own pace (a press of the street's clock). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version. */
   street_speed: number;
-  /** Whether the street's yellow note (the stop's own words) is closed to its question mark. A stored value of the one world row, carried to and from the town's Reasoning row field of the same name, so it is part of a version. */
+  /** Whether the street's yellow note (the stop's own words) is closed to its question mark. A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version. */
   street_note_is_closed: boolean;
   /** The world's own clock: the time it showed when it was last set (stopped, run, sped up, wound back or on). NOW() in a derived value is the world's now, never the time outside it. */
   clock_instant: string | null;
@@ -261,9 +261,9 @@ export interface GraphsRow {
 const graphsFieldTypes: Record<string, FieldType> = {
   graph_id: "string",
   label: "string",
-  town_id: "*string",
-  town_description: "*string",
-  town_source: "*string",
+  world_id: "*string",
+  world_description: "*string",
+  world_source: "*string",
   world_type: "*string",
   literal_quote: "string",
   literal_type_marker: "string",
@@ -404,11 +404,11 @@ export interface RulesRow {
   sort_order: number;
   /** TRUE for a rule this rebuild added. Her page has the five where it is FALSE, and shows no other. */
   is_addition: boolean;
-  /** The rule's mark in the town's panel and on the links it acts on (⇄ for Inverse). */
+  /** The rule's mark in the world's panel and on the links it acts on (⇄ for Inverse). */
   glyph: string | null;
-  /** The group of the town's panel the rule is ticked in (PickGroups). */
+  /** The group of the world's panel the rule is ticked in (PickGroups). */
   pick_group: string | null;
-  /** Which axiom of a property or class the rule acts on, as the platform's Schema rows name it (ERBTables and ERBFields of the town's tables: InverseLabel, IsSymmetric, ChainOf...; several are comma-separated). The panel reads from it which links a rule touches. */
+  /** Which axiom of a property or class the rule acts on, as the platform's Schema rows name it (ERBTables and ERBFields of the world's tables: InverseLabel, IsSymmetric, ChainOf...; several are comma-separated). The panel reads from it which links a rule touches. */
   axiom_column: string | null;
   /** TRUE when a link this rule gives its other end to cannot exist without it (is child of needs Inverse, a friend link needs Symmetric): ticking the link switches the rule on. FALSE for a rule that only adds conclusions. */
   is_required: boolean | null;
@@ -739,15 +739,15 @@ export interface PropertiesRow {
   is_symmetric: boolean;
   /** The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty). */
   is_transitive: boolean;
-  /** The property has been taken out of this town's ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in. */
+  /** The property has been taken out of this world's ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in. */
   is_out_of_ontology: boolean | null;
-  /** A kind of fact a town brought with it that the platform does not model: no rule, no table of the town model and no drawing of the street is about it. It arrives out of the town's ontology (IsOutOfOntology) with its facts kept, can be switched in like any other, and goes out again with the town when the town is exported. Blank or false for a kind of fact the platform has. */
+  /** A kind of fact a world brought with it that the platform does not model: no rule, no table of the world model and no drawing of the street is about it. It arrives out of the world's ontology (IsOutOfOntology) with its facts kept, can be switched in like any other, and goes out again with the world when the world is exported. Blank or false for a kind of fact the platform has. */
   is_carried: boolean | null;
-  /** The group of the town's pop-up this property is listed under (the town's PickGroups table; a property an AI adds leaves it blank and is listed under Other). */
+  /** The group of the world's pop-up this property is listed under (the world's PickGroups table; a property an AI adds leaves it blank and is listed under Other). */
   pick_group: string | null;
   /** How a fact of this property reads from its object's side (attends: is attended by), for a card that lists who points at it; blank when the page does not list it from that side. */
   inverse_wording: string | null;
-  /** For the town's graph: above when the subject of a stated fact of this property stands a generation above its object (is parent of), below when it stands a generation under it (is child of); blank for a property that says nothing about generations. */
+  /** For the world's graph: above when the subject of a stated fact of this property stands a generation above its object (is parent of), below when it stands a generation under it (is child of); blank for a property that says nothing about generations. */
   lineage: string | null;
   /** The class the domain rule gives this property's subject. */
   domain_class: string | null;
@@ -765,7 +765,7 @@ export interface PropertiesRow {
   record_kind: string | null;
   /** Position of this property in the current-record summary. */
   record_order: number | null;
-  /** A derived value: the formula that works out an individual's value of this property, in the ontology's own names: {{a value}} of the individual itself, {{a link.a value}} at the other end of one of its links, SUM, MIN, MAX({{a link.a value}}), COUNT({{a link}}), and NOW(), the world's own clock. Blank for a property whose values are stated. The platform writes it as the formulas of the town's tables (rulebook-to-ontology, reasoning.py) and carries it in OWL as erb:valueFormula; nobody states a value of it. */
+  /** A derived value: the formula that works out an individual's value of this property, in the ontology's own names: {{a value}} of the individual itself, {{a link.a value}} at the other end of one of its links, SUM, MIN, MAX({{a link.a value}}), COUNT({{a link}}), and NOW(), the world's own clock. Blank for a property whose values are stated. The platform writes it as the formulas of the world's tables (rulebook-to-ontology, reasoning.py) and carries it in OWL as erb:valueFormula; nobody states a value of it. */
   value_formula: string | null;
   /** Order 1. The property's wording. */
   name: string | null;
@@ -834,7 +834,7 @@ export interface PropertyAxiomsRow {
   first: string;
   /** The chain's second link. */
   second: string | null;
-  /** TRUE for an axiom the town wrote itself (through the conversation, a page or its town file): it is written into the town's file. Blank for the platform's own axioms. */
+  /** TRUE for an axiom the world wrote itself (through the conversation, a page or its world file): it is written into the world's file. Blank for the platform's own axioms. */
   is_carried: boolean | null;
   /** Order 1. The axiom's key. */
   name: string | null;
@@ -872,12 +872,12 @@ export function loadPropertyAxiomsRows(file: string): PropertyAxiomsRow[] {
 
 // =============================================================================
 // CLASSDEFINITIONS TABLE
-// Classes that are defined, never stated: who is one follows from other facts (a big school is a school with at least so many students who attend it). A row has what OWL's owl:equivalentClass has, the classes it is the intersection of and at most one restriction of one property (a value, some value of a class, a least number), and three things OWL cannot say: MinCountFrom names the setting that holds the number, MaxCount with IsClosedWorld counts over the facts in hand (a school nobody attends), and CompareValue, CompareOp and CompareToValue compare a value of the member with a value of what the property links it to (too short to ride: riding a ride whose minimum height is more than one's height). The platform writes each row as a formula of the town's tables (the build step towntables: ontology-to-rulebook with reasoning). A town may write a definition of its own or change one of these (IsCarried): the conversation and a page do it as a row, and the platform computes the town with it before it is kept. No page and no engine holds a definition anywhere else.
+// Classes that are defined, never stated: who is one follows from other facts (a big school is a school with at least so many students who attend it). A row has what OWL's owl:equivalentClass has, the classes it is the intersection of and at most one restriction of one property (a value, some value of a class, a least number), and three things OWL cannot say: MinCountFrom names the setting that holds the number, MaxCount with IsClosedWorld counts over the facts in hand (a school nobody attends), and CompareValue, CompareOp and CompareToValue compare a value of the member with a value of what the property links it to (too short to ride: riding a ride whose minimum height is more than one's height). The platform writes each row as a formula of the world's tables (the build step worldtables: ontology-to-rulebook with reasoning). A world may write a definition of its own or change one of these (IsCarried): the conversation and a page do it as a row, and the platform computes the world with it before it is kept. No page and no engine holds a definition anywhere else.
 // =============================================================================
 
 /** A row in the ClassDefinitions table. */
 export interface ClassDefinitionsRow {
-  /** Key: the defined class's name, as the town's tables and pages name it (BigSchool). */
+  /** Key: the defined class's name, as the world's tables and pages name it (BigSchool). */
   class_definition_id: string;
   /** The class in words. */
   label: string;
@@ -895,7 +895,7 @@ export interface ClassDefinitionsRow {
   some_values_from: string | null;
   /** The restriction is a least number: the member has the property to at least this many. */
   min_count: number | null;
-  /** The least number as a setting: Table.Field, the field of a one-row table that holds it (Graphs.BigSchoolMinSize). The town's tables get a setting of the same name, so the number is a row and changing it changes no formula. */
+  /** The least number as a setting: Table.Field, the field of a one-row table that holds it (Graphs.BigSchoolMinSize). The world's tables get a setting of the same name, so the number is a row and changing it changes no formula. */
   min_count_from: string | null;
   /** With a least or a most number: only the property's values that are of this class are counted. */
   on_class: string | null;
@@ -909,15 +909,15 @@ export interface ClassDefinitionsRow {
   compare_op: string | null;
   /** The value property of what the property links the member to that the member's CompareValue is compared with (minHeight). */
   compare_to_value: string | null;
-  /** The classes a member must NOT be of, comma-separated, as the town concludes them over the facts in hand (on the ride: still riding and none of TooShortToRide, TooTallToRide, NoStartTime). A closed-world reading (an open world concludes no absence), so a row that says this says IsClosedWorld too, and something a member IS (IntersectionOf or OnProperty); it is never written as OWL. */
+  /** The classes a member must NOT be of, comma-separated, as the world concludes them over the facts in hand (on the ride: still riding and none of TooShortToRide, TooTallToRide, NoStartTime). A closed-world reading (an open world concludes no absence), so a row that says this says IsClosedWorld too, and something a member IS (IntersectionOf or OnProperty); it is never written as OWL. */
   not_in: string | null;
   /** The field of the one Graphs row that says whether the pages show this class (BigSchoolIsOn). The class is computed from the facts whatever the switch says; only the pages read the switch. Blank: always shown. */
   switch_field: string | null;
   /** The marker somebody or something of this class wears on the graph and on the street (big, bus, empty); blank for none. */
   badge: string | null;
-  /** The group of the town's panel this class is listed under (PickGroups); blank is listed under Other. */
+  /** The group of the world's panel this class is listed under (PickGroups); blank is listed under Other. */
   pick_group: string | null;
-  /** TRUE for a definition the town wrote or changed itself (through the conversation, a page or its town file): it is the town's own, kept in its versions and written into its town file, and it wins over the platform's definition of the same name. Blank for the platform's own definitions, which every town is laid with as the build has them. */
+  /** TRUE for a definition the world wrote or changed itself (through the conversation, a page or its world file): it is the world's own, kept in its versions and written into its world file, and it wins over the platform's definition of the same name. Blank for the platform's own definitions, which every world is laid with as the build has them. */
   is_carried: boolean | null;
   /** The order the definitions are listed in. */
   sort_order: number | null;
@@ -973,7 +973,7 @@ export function loadClassDefinitionsRows(file: string): ClassDefinitionsRow[] {
 
 // =============================================================================
 // PICKGROUPS TABLE
-// The groups of the town's panel: the stories its picks (links, rules, classes the town works out) are listed under. A property, a rule and a defined class each name their group (PickGroup).
+// The groups of the world's panel: the stories its picks (links, rules, classes the world works out) are listed under. A property, a rule and a defined class each name their group (PickGroup).
 // =============================================================================
 
 /** A row in the PickGroups table. */
@@ -1020,7 +1020,7 @@ export function loadPickGroupsRows(file: string): PickGroupsRow[] {
 
 // =============================================================================
 // PICKLINKS TABLE
-// How the picks of the town's panel are connected where no axiom says it: a rule produces a class, a defined class counts a relationship, reads another class or a setting, or needs a rule. Ticking a pick switches on what it needs.
+// How the picks of the world's panel are connected where no axiom says it: a rule produces a class, a defined class counts a relationship, reads another class or a setting, or needs a rule. Ticking a pick switches on what it needs.
 // =============================================================================
 
 /** A row in the PickLinks table. */
@@ -2104,9 +2104,9 @@ export interface ScenariosRow {
   clears_selection: boolean;
   /** Clears the Add fact form's message. */
   clears_form_message: boolean;
-  /** Every individual leaves the town when this scenario runs (the whole cast, as Leave town did); their facts go with them. Undo brings them back. */
+  /** Every individual leaves the world when this scenario runs (the whole cast, as Leave world did); their facts go with them. Undo brings them back. */
   everyone_leaves: boolean;
-  /** For a template (ButtonGroup reset): whether a pick (a relationship, a rule or a defined class) with no ScenarioPicks row is on or off in it. Blank: the template does not touch the picks. A template lists only what differs from its default, so a relationship added later is in the full town and out of the others without anybody editing the others. */
+  /** For a template (ButtonGroup reset): whether a pick (a relationship, a rule or a defined class) with no ScenarioPicks row is on or off in it. Blank: the template does not touch the picks. A template lists only what differs from its default, so a relationship added later is in the full world and out of the others without anybody editing the others. */
   picks_default: boolean | null;
   /** Order 1. The button's text. */
   name: string | null;
@@ -2271,7 +2271,7 @@ export function loadScenarioRuleSettingsRows(file: string): ScenarioRuleSettings
 
 // =============================================================================
 // SCENARIOPICKS TABLE
-// What each template of the town's pop-up has on: a relationship, a rule or a defined class per row, beside the template's PicksDefault. Updating a template as a set is editing its rows here.
+// What each template of the world's pop-up has on: a relationship, a rule or a defined class per row, beside the template's PicksDefault. Updating a template as a set is editing its rows here.
 // =============================================================================
 
 /** A row in the ScenarioPicks table. */
@@ -2321,7 +2321,7 @@ export function loadScenarioPicksRows(file: string): ScenarioPicksRow[] {
 
 // =============================================================================
 // SCENARIODEPARTURES TABLE
-// An individual who leaves the town when a scenario runs.
+// An individual who leaves the world when a scenario runs.
 // =============================================================================
 
 /** A row in the ScenarioDepartures table. */
@@ -2330,7 +2330,7 @@ export interface ScenarioDeparturesRow {
   scenario_departure_id: string;
   /** The scenario. */
   scenario: string;
-  /** The individual who leaves the town when the scenario runs (a name, not a link: the row stays when they have gone). */
+  /** The individual who leaves the world when the scenario runs (a name, not a link: the row stays when they have gone). */
   thing: string;
   /** Order 1. The row's key. */
   name: string | null;
@@ -2502,14 +2502,14 @@ export function loadPageTextsRows(file: string): PageTextsRow[] {
 }
 
 // =============================================================================
-// TOWNTEXTS TABLE
-// The words of the pages that show the town (the street, the graph beside a stop, the town's panel, the cards): a key and its string. They are apart from PageTexts, the words of her page and of the header, because the two name different things with the same keys.
+// WORLDTEXTS TABLE
+// The words of the pages that show the world (the street, the graph beside a stop, the world's panel, the cards): a key and its string. They are apart from PageTexts, the words of her page and of the header, because the two name different things with the same keys.
 // =============================================================================
 
-/** A row in the TownTexts table. */
-export interface TownTextsRow {
+/** A row in the WorldTexts table. */
+export interface WorldTextsRow {
   /** Key of the string. */
-  town_text_id: string;
+  world_text_id: string;
   /** The string. */
   text: string;
   /** Order 1. The string's key. */
@@ -2517,29 +2517,29 @@ export interface TownTextsRow {
   _erb_errors?: Record<string, string>;
 }
 
-const townTextsFieldTypes: Record<string, FieldType> = {
-  town_text_id: "string",
+const worldTextsFieldTypes: Record<string, FieldType> = {
+  world_text_id: "string",
   text: "string",
   name: "*string",
 };
 
 /** Computes the Name calculated field.
  *  Order 1. The string's key.
- *  Formula: ={{TownTextId}} */
-export function calcTownTextsName(tc: TownTextsRow): string | null {
-  return toStringPtr(vStrPlain(tc.town_text_id));
+ *  Formula: ={{WorldTextId}} */
+export function calcWorldTextsName(tc: WorldTextsRow): string | null {
+  return toStringPtr(vStrPlain(tc.world_text_id));
 }
 
 /** Computes every calculated field of the row in dependency order. */
-export function computeTownTexts(tc: TownTextsRow): TownTextsRow {
+export function computeWorldTexts(tc: WorldTextsRow): WorldTextsRow {
   // Level 1
-  calcGuard(tc, townTextsFieldTypes, "name", () => { tc.name = calcTownTextsName(tc); });
+  calcGuard(tc, worldTextsFieldTypes, "name", () => { tc.name = calcWorldTextsName(tc); });
   return tc;
 }
 
-/** Reads TownTexts rows from a JSON array file. */
-export function loadTownTextsRows(file: string): TownTextsRow[] {
-  return loadRows(file, { fields: townTextsFieldTypes }) as unknown as TownTextsRow[];
+/** Reads WorldTexts rows from a JSON array file. */
+export function loadWorldTextsRows(file: string): WorldTextsRow[] {
+  return loadRows(file, { fields: worldTextsFieldTypes }) as unknown as WorldTextsRow[];
 }
 
 // =============================================================================
@@ -2653,7 +2653,7 @@ export function loadRulebookToolsRows(file: string): RulebookToolsRow[] {
 
 // =============================================================================
 // STOPS TABLE
-// The line of stops, where the app opens: the forms one rulebook is shown in, in walking order. Every stop is the same page: its own editor on the left, the town's graph on the right.
+// The line of stops, where the app opens: the forms one rulebook is shown in, in walking order. Every stop is the same page: its own editor on the left, the world's graph on the right.
 // =============================================================================
 
 /** A row in the Stops table. */
@@ -2670,13 +2670,13 @@ export interface StopsRow {
   shows: string;
   /** What a reader can add at this stop. */
   adds: string;
-  /** The page of this app the stop shows on its left side: the stop's own editor. The town's graph is on the right of every stop. */
+  /** The page of this app the stop shows on its left side: the stop's own editor. The world's graph is on the right of every stop. */
   editor_path: string;
   /** Which form of the rulebook the stop acts on (ontology, concept or sdlaf): the header's engines, tools and files are that form's. */
   form: string;
   /** The kind of file the stop sends out and takes back (owl, linkml or excel); blank for a stop that is edited in place or only read. */
   file_kind: string | null;
-  /** Which side of the stop opens with the whole page, until a reader shares it out in this browser (left or right; blank for both sides). The Graph stop opens on its own left side, her page, because the town's graph on the right is a graph of the same town. */
+  /** Which side of the stop opens with the whole page, until a reader shares it out in this browser (left or right; blank for both sides). The Graph stop opens on its own left side, her page, because the world's graph on the right is a graph of the same world. */
   opens_alone: string | null;
   /** Order 1. The stop's name. */
   name: string | null;
@@ -2765,7 +2765,7 @@ export function loadStreetFeatureGroupsRows(file: string): StreetFeatureGroupsRo
 
 // =============================================================================
 // STREETFEATURES TABLE
-// What the street can draw, a row each: its switch is a field of the one Graphs row (SwitchField), so which drawings are on is the town's, in every version. A feature is off only when its field says false. The street decides nothing about the facts it draws.
+// What the street can draw, a row each: its switch is a field of the one Graphs row (SwitchField), so which drawings are on is the world's, in every version. A feature is off only when its field says false. The street decides nothing about the facts it draws.
 // =============================================================================
 
 /** A row in the StreetFeatures table. */
@@ -2774,13 +2774,13 @@ export interface StreetFeaturesRow {
   street_feature_id: string;
   /** How the page words the drawing. */
   label: string;
-  /** What the street draws, in plain words, and which fact of the town it reads: the hover over the drawing's switch. */
+  /** What the street draws, in plain words, and which fact of the world it reads: the hover over the drawing's switch. */
   description: string;
   /** The group of the street's settings it is listed under. */
   street_feature_group: string | null;
   /** The field of the Graphs row that switches the drawing on and off. */
   switch_field: string;
-  /** The property the drawing reads (a PropertyId of Properties). The street offers the switch only while that property is in the town's ontology in the version that is open: a drawing nothing can feed is not an option. Blank: always offered. */
+  /** The property the drawing reads (a PropertyId of Properties). The street offers the switch only while that property is in the world's ontology in the version that is open: a drawing nothing can feed is not an option. Blank: always offered. */
   requires_property: string | null;
   /** Position in the street's settings. */
   sort_order: number;
@@ -2820,35 +2820,35 @@ export function loadStreetFeaturesRows(file: string): StreetFeaturesRow[] {
 }
 
 // =============================================================================
-// TOWNTEMPLATES TABLE
-// The towns this platform ships with: each is a town file of the towns folder (towns/README.md says what a town file is), offered at home when a town is added. A town is data, never part of the rules: these rows say only that the files exist, which one a new person starts with, and in what order they are offered. Any other town file can be dropped onto the home page.
+// WORLDTEMPLATES TABLE
+// The worlds this platform ships with: each is a world file of the worlds folder (worlds/README.md says what a world file is), offered at home when a world is added. A world is data, never part of the rules: these rows say only that the files exist, which one a new person starts with, and in what order they are offered. Any other world file can be dropped onto the home page.
 // =============================================================================
 
-/** A row in the TownTemplates table. */
-export interface TownTemplatesRow {
-  /** Key of the town: the id its town file states, and the file's name without .town.json. */
-  town_template_id: string;
-  /** The town's name, as home offers it. */
+/** A row in the WorldTemplates table. */
+export interface WorldTemplatesRow {
+  /** Key of the world: the id its world file states, and the file's name without .world.json. */
+  world_template_id: string;
+  /** The world's name, as home offers it. */
   label: string;
-  /** What the town is, in a sentence a person reads before picking it. */
+  /** What the world is, in a sentence a person reads before picking it. */
   description: string;
-  /** The town file, relative to the project's towns folder. */
+  /** The world file, relative to the project's worlds folder. */
   file: string;
-  /** The town a new person starts with, and the one the rulebook files hold as their version 1. Exactly one row says so. */
+  /** The world a new person starts with, and the one the rulebook files hold as their version 1. Exactly one row says so. */
   is_default: boolean;
-  /** The town begins differently each time it is started: its file names a pool of people, and who is in town and how they are related is drawn by chance. */
+  /** The world begins differently each time it is started: its file names a pool of people, and who is in the world and how they are related is drawn by chance. */
   is_random: boolean;
-  /** Position among the towns offered. */
+  /** Position among the worlds offered. */
   sort_order: number;
-  /** The type of the open world the file holds: Town (a town, reasoned over step by step while it is small), Administration (the platform's own catalog: visualizers, widgets, stories, engines) or Process (no street and no people as such: steps, the skills they need, which leads to which). A file that says no type is a Town. */
+  /** The type of the open world the file holds: World (a world, reasoned over step by step while it is small), Administration (the platform's own catalog: visualizers, widgets, stories, engines) or Process (no street and no people as such: steps, the skills they need, which leads to which). A file that says no type is a Town. */
   world_type: string;
-  /** Order 1. The town's name. */
+  /** Order 1. The world's name. */
   name: string | null;
   _erb_errors?: Record<string, string>;
 }
 
-const townTemplatesFieldTypes: Record<string, FieldType> = {
-  town_template_id: "string",
+const worldTemplatesFieldTypes: Record<string, FieldType> = {
+  world_template_id: "string",
   label: "string",
   description: "string",
   file: "string",
@@ -2860,27 +2860,27 @@ const townTemplatesFieldTypes: Record<string, FieldType> = {
 };
 
 /** Computes the Name calculated field.
- *  Order 1. The town's name.
+ *  Order 1. The world's name.
  *  Formula: ={{Label}} */
-export function calcTownTemplatesName(tc: TownTemplatesRow): string | null {
+export function calcWorldTemplatesName(tc: WorldTemplatesRow): string | null {
   return toStringPtr(vStrPlain(tc.label));
 }
 
 /** Computes every calculated field of the row in dependency order. */
-export function computeTownTemplates(tc: TownTemplatesRow): TownTemplatesRow {
+export function computeWorldTemplates(tc: WorldTemplatesRow): WorldTemplatesRow {
   // Level 1
-  calcGuard(tc, townTemplatesFieldTypes, "name", () => { tc.name = calcTownTemplatesName(tc); });
+  calcGuard(tc, worldTemplatesFieldTypes, "name", () => { tc.name = calcWorldTemplatesName(tc); });
   return tc;
 }
 
-/** Reads TownTemplates rows from a JSON array file. */
-export function loadTownTemplatesRows(file: string): TownTemplatesRow[] {
-  return loadRows(file, { fields: townTemplatesFieldTypes }) as unknown as TownTemplatesRow[];
+/** Reads WorldTemplates rows from a JSON array file. */
+export function loadWorldTemplatesRows(file: string): WorldTemplatesRow[] {
+  return loadRows(file, { fields: worldTemplatesFieldTypes }) as unknown as WorldTemplatesRow[];
 }
 
 // =============================================================================
 // RULEBOOKVERSIONS TABLE
-// The versions of the rulebook after version 1, one row per version. Version 1 is this rulebook file, what the platform builds; every later version is a Save in the app, kept here, in the app's own database, and never in this file. A database the build loads again from this file has none (Dev's versions go with it); a published stage's database keeps its own. The app reads them from the view and writes the base table, and keeps the table out of the town: its rows are no change to save, no engine mirrors them, and Excel and the concept form leave it out. Make v1 writes a version into the rulebook file as the new version 1.
+// The versions of the rulebook after version 1, one row per version. Version 1 is this rulebook file, what the platform builds; every later version is a Save in the app, kept here, in the app's own database, and never in this file. A database the build loads again from this file has none (Dev's versions go with it); a published stage's database keeps its own. The app reads them from the view and writes the base table, and keeps the table out of the world: its rows are no change to save, no engine mirrors them, and Excel and the concept form leave it out. Make v1 writes a version into the rulebook file as the new version 1.
 // =============================================================================
 
 /** A row in the RulebookVersions table. */
@@ -2897,11 +2897,11 @@ export interface RulebookVersionsRow {
   saved_at: string | null;
   /** The version the rows were changed from when this one was saved. */
   base_number: number | null;
-  /** The engine the town was computed by when this version was saved (an Engines row): the engine it runs on when it is opened again, unless another is picked. Blank on a version saved before this was kept: it then runs on the default engine. */
+  /** The engine the world was computed by when this version was saved (an Engines row): the engine it runs on when it is opened again, unless another is picked. Blank on a version saved before this was kept: it then runs on the default engine. */
   engine: string | null;
-  /** The town this is a version of (a Towns row), when the site keeps towns for the people who sign in: Number then counts within that town. Blank: a version of the site's own one town. */
-  town: string | null;
-  /** Whether this version is offered to everybody as a template to start a new town from. Only an admin marks one. */
+  /** The world this is a version of (a Worlds row), when the site keeps worlds for the people who sign in: Number then counts within that world. Blank: a version of the site's own one world. */
+  world: string | null;
+  /** Whether this version is offered to everybody as a template to start a new world from. Only an admin marks one. */
   is_template: boolean | null;
   /** Blank while the row is a version. Set when Make v1 made a version the new version 1: the versions kept until then are set aside, not deleted, and the Versions page no longer lists them. */
   set_aside_at: string | null;
@@ -2920,7 +2920,7 @@ const rulebookVersionsFieldTypes: Record<string, FieldType> = {
   saved_at: "*string",
   base_number: "*int",
   engine: "*string",
-  town: "*string",
+  world: "*string",
   is_template: "*bool",
   set_aside_at: "*string",
   rows_json: "*string",
@@ -2948,7 +2948,7 @@ export function loadRulebookVersionsRows(file: string): RulebookVersionsRow[] {
 
 // =============================================================================
 // RULEBOOKEDITS TABLE
-// The edits made to the rows since they were last a saved version, one row per changed row, so that Undo and Redo can take them back and forward change by change. The rows themselves are in the running app (they are the unsaved changes); this is their record, kept in the app's own database beside the versions, and never in this file. A Save, a Discard, a Switch, a file taken in and a database loaded again start the record over. The app reads and writes it with plain SQL and keeps the table out of the town: its rows are no change to save, no engine mirrors them, and Excel and the concept form leave it out.
+// The edits made to the rows since they were last a saved version, one row per changed row, so that Undo and Redo can take them back and forward change by change. The rows themselves are in the running app (they are the unsaved changes); this is their record, kept in the app's own database beside the versions, and never in this file. A Save, a Discard, a Switch, a file taken in and a database loaded again start the record over. The app reads and writes it with plain SQL and keeps the table out of the world: its rows are no change to save, no engine mirrors them, and Excel and the concept form leave it out.
 // =============================================================================
 
 /** A row in the RulebookEdits table. */
@@ -4072,29 +4072,29 @@ export function loadERBCustomizationsRows(file: string): ERBCustomizationsRow[] 
 }
 
 // =============================================================================
-// TOWNS TABLE
-// A person's towns (SAAS-PLAN.md). A town is a list of versions (RulebookVersions rows whose Town is this row): each a snapshot of the whole town at a moment, shown at home as a house. The rows are kept in the site's own database, like RulebookVersions; the rulebook file holds none.
+// WORLDS TABLE
+// A person's worlds (SAAS-PLAN.md). A world is a list of versions (RulebookVersions rows whose World is this row): each a snapshot of the whole world at a moment, shown at home as a house. The rows are kept in the site's own database, like RulebookVersions; the rulebook file holds none.
 // =============================================================================
 
-/** A row in the Towns table. */
-export interface TownsRow {
-  /** Key of the town: made when the town is. */
-  town_id: string;
-  /** Order 1. The town as it is named. */
+/** A row in the Worlds table. */
+export interface WorldsRow {
+  /** Key of the world: made when the world is. */
+  world_id: string;
+  /** Order 1. The world as it is named. */
   name: string | null;
-  /** The town's name, as its owner sees it at home. */
+  /** The world's name, as its owner sees it at home. */
   label: string;
-  /** The person whose town it is (an AppUsers row). Only that person sees it and opens its versions. */
+  /** The person whose world it is (an AppUsers row). Only that person sees it and opens its versions. */
   app_user: string;
-  /** When the town was made. */
+  /** When the world was made. */
   created_at: string;
-  /** What the town was started from: the name of the template its first version was copied from. */
+  /** What the world was started from: the name of the template its first version was copied from. */
   started_from: string | null;
   _erb_errors?: Record<string, string>;
 }
 
-const townsFieldTypes: Record<string, FieldType> = {
-  town_id: "string",
+const worldsFieldTypes: Record<string, FieldType> = {
+  world_id: "string",
   name: "*string",
   label: "string",
   app_user: "string",
@@ -4103,22 +4103,22 @@ const townsFieldTypes: Record<string, FieldType> = {
 };
 
 /** Computes the Name calculated field.
- *  Order 1. The town as it is named.
+ *  Order 1. The world as it is named.
  *  Formula: ={{Label}} */
-export function calcTownsName(tc: TownsRow): string | null {
+export function calcWorldsName(tc: WorldsRow): string | null {
   return toStringPtr(vStrPlain(tc.label));
 }
 
 /** Computes every calculated field of the row in dependency order. */
-export function computeTowns(tc: TownsRow): TownsRow {
+export function computeWorlds(tc: WorldsRow): WorldsRow {
   // Level 1
-  calcGuard(tc, townsFieldTypes, "name", () => { tc.name = calcTownsName(tc); });
+  calcGuard(tc, worldsFieldTypes, "name", () => { tc.name = calcWorldsName(tc); });
   return tc;
 }
 
-/** Reads Towns rows from a JSON array file. */
-export function loadTownsRows(file: string): TownsRow[] {
-  return loadRows(file, { fields: townsFieldTypes }) as unknown as TownsRow[];
+/** Reads Worlds rows from a JSON array file. */
+export function loadWorldsRows(file: string): WorldsRow[] {
+  return loadRows(file, { fields: worldsFieldTypes }) as unknown as WorldsRow[];
 }
 
 /** Bounds the runner's passes over the dataset. */
@@ -4135,8 +4135,8 @@ export const erbTables: TableSpec[] = [
     lookups: [],
     aggregations: [] },
   { name: "Graphs", file: "graphs", rulebookRows: 1, fields: graphsFieldTypes,
-    columns: { graph_id: "GraphId", label: "Label", town_id: "TownId", town_description: "TownDescription", town_source: "TownSource", world_type: "WorldType", literal_quote: "LiteralQuote", literal_type_marker: "LiteralTypeMarker", built_in_source_text: "BuiltInSourceText", user_source_text: "UserSourceText", no_conclusions_text: "NoConclusionsText", rounds: "Rounds", big_school_min_size: "BigSchoolMinSize", big_school_is_on: "BigSchoolIsOn", big_school_student_is_on: "BigSchoolStudentIsOn", empty_building_is_on: "EmptyBuildingIsOn", street_friends_play_is_on: "StreetFriendsPlayIsOn", street_juggler_is_on: "StreetJugglerIsOn", street_sibling_fights_is_on: "StreetSiblingFightsIsOn", street_favorite_color_is_on: "StreetFavoriteColorIsOn", street_address_is_on: "StreetAddressIsOn", street_student_cap_is_on: "StreetStudentCapIsOn", street_go_to_school_is_on: "StreetGoToSchoolIsOn", street_big_school_is_on: "StreetBigSchoolIsOn", street_school_bus_is_on: "StreetSchoolBusIsOn", street_empty_school_is_on: "StreetEmptySchoolIsOn", street_speed: "StreetSpeed", street_note_is_closed: "StreetNoteIsClosed", clock_instant: "ClockInstant", clock_set_at: "ClockSetAt", clock_is_running: "ClockIsRunning", clock_speed: "ClockSpeed", name: "Name", count_of_stated_facts: "CountOfStatedFacts", count_of_conclusions: "CountOfConclusions", count_of_violations: "CountOfViolations", is_consistent: "IsConsistent", count_of_pending_conclusions: "CountOfPendingConclusions", is_complete: "IsComplete", conclusions_message: "ConclusionsMessage", count_of_facts_to_add: "CountOfFactsToAdd", has_facts_to_add: "HasFactsToAdd", next_fact_sort_order: "NextFactSortOrder", max_activation_seq: "MaxActivationSeq", next_activation_seq: "NextActivationSeq", max_listed_sort_order: "MaxListedSortOrder", next_listed_sort_order: "NextListedSortOrder", max_sort_order: "MaxSortOrder", next_candidate_sort_order: "NextCandidateSortOrder" },
-    stored: ["graph_id", "label", "town_id", "town_description", "town_source", "world_type", "literal_quote", "literal_type_marker", "built_in_source_text", "user_source_text", "no_conclusions_text", "rounds", "big_school_min_size", "big_school_is_on", "big_school_student_is_on", "empty_building_is_on", "street_friends_play_is_on", "street_juggler_is_on", "street_sibling_fights_is_on", "street_favorite_color_is_on", "street_address_is_on", "street_student_cap_is_on", "street_go_to_school_is_on", "street_big_school_is_on", "street_school_bus_is_on", "street_empty_school_is_on", "street_speed", "street_note_is_closed", "clock_instant", "clock_set_at", "clock_is_running", "clock_speed"],
+    columns: { graph_id: "GraphId", label: "Label", world_id: "WorldId", world_description: "WorldDescription", world_source: "WorldSource", world_type: "WorldType", literal_quote: "LiteralQuote", literal_type_marker: "LiteralTypeMarker", built_in_source_text: "BuiltInSourceText", user_source_text: "UserSourceText", no_conclusions_text: "NoConclusionsText", rounds: "Rounds", big_school_min_size: "BigSchoolMinSize", big_school_is_on: "BigSchoolIsOn", big_school_student_is_on: "BigSchoolStudentIsOn", empty_building_is_on: "EmptyBuildingIsOn", street_friends_play_is_on: "StreetFriendsPlayIsOn", street_juggler_is_on: "StreetJugglerIsOn", street_sibling_fights_is_on: "StreetSiblingFightsIsOn", street_favorite_color_is_on: "StreetFavoriteColorIsOn", street_address_is_on: "StreetAddressIsOn", street_student_cap_is_on: "StreetStudentCapIsOn", street_go_to_school_is_on: "StreetGoToSchoolIsOn", street_big_school_is_on: "StreetBigSchoolIsOn", street_school_bus_is_on: "StreetSchoolBusIsOn", street_empty_school_is_on: "StreetEmptySchoolIsOn", street_speed: "StreetSpeed", street_note_is_closed: "StreetNoteIsClosed", clock_instant: "ClockInstant", clock_set_at: "ClockSetAt", clock_is_running: "ClockIsRunning", clock_speed: "ClockSpeed", name: "Name", count_of_stated_facts: "CountOfStatedFacts", count_of_conclusions: "CountOfConclusions", count_of_violations: "CountOfViolations", is_consistent: "IsConsistent", count_of_pending_conclusions: "CountOfPendingConclusions", is_complete: "IsComplete", conclusions_message: "ConclusionsMessage", count_of_facts_to_add: "CountOfFactsToAdd", has_facts_to_add: "HasFactsToAdd", next_fact_sort_order: "NextFactSortOrder", max_activation_seq: "MaxActivationSeq", next_activation_seq: "NextActivationSeq", max_listed_sort_order: "MaxListedSortOrder", next_listed_sort_order: "NextListedSortOrder", max_sort_order: "MaxSortOrder", next_candidate_sort_order: "NextCandidateSortOrder" },
+    stored: ["graph_id", "label", "world_id", "world_description", "world_source", "world_type", "literal_quote", "literal_type_marker", "built_in_source_text", "user_source_text", "no_conclusions_text", "rounds", "big_school_min_size", "big_school_is_on", "big_school_student_is_on", "empty_building_is_on", "street_friends_play_is_on", "street_juggler_is_on", "street_sibling_fights_is_on", "street_favorite_color_is_on", "street_address_is_on", "street_student_cap_is_on", "street_go_to_school_is_on", "street_big_school_is_on", "street_school_bus_is_on", "street_empty_school_is_on", "street_speed", "street_note_is_closed", "clock_instant", "clock_set_at", "clock_is_running", "clock_speed"],
     compute: (row: any) => computeGraphs(row as GraphsRow),
     calcs: [
       { field: "name", deps: ["label"], run: (tc: any) => calcGuard(tc, graphsFieldTypes, "name", () => { tc.name = calcGraphsName(tc as GraphsRow); }) },
@@ -4469,12 +4469,12 @@ export const erbTables: TableSpec[] = [
       { field: "name", deps: ["page_text_id"], run: (tc: any) => calcGuard(tc, pageTextsFieldTypes, "name", () => { tc.name = calcPageTextsName(tc as PageTextsRow); }) },],
     lookups: [],
     aggregations: [] },
-  { name: "TownTexts", file: "town_texts", rulebookRows: 654, fields: townTextsFieldTypes,
-    columns: { town_text_id: "TownTextId", text: "Text", name: "Name" },
-    stored: ["town_text_id", "text"],
-    compute: (row: any) => computeTownTexts(row as TownTextsRow),
+  { name: "WorldTexts", file: "world_texts", rulebookRows: 667, fields: worldTextsFieldTypes,
+    columns: { world_text_id: "WorldTextId", text: "Text", name: "Name" },
+    stored: ["world_text_id", "text"],
+    compute: (row: any) => computeWorldTexts(row as WorldTextsRow),
     calcs: [
-      { field: "name", deps: ["town_text_id"], run: (tc: any) => calcGuard(tc, townTextsFieldTypes, "name", () => { tc.name = calcTownTextsName(tc as TownTextsRow); }) },],
+      { field: "name", deps: ["world_text_id"], run: (tc: any) => calcGuard(tc, worldTextsFieldTypes, "name", () => { tc.name = calcWorldTextsName(tc as WorldTextsRow); }) },],
     lookups: [],
     aggregations: [] },
   { name: "Engines", file: "engines", rulebookRows: 3, fields: enginesFieldTypes,
@@ -4517,17 +4517,17 @@ export const erbTables: TableSpec[] = [
       { field: "name", deps: ["label"], run: (tc: any) => calcGuard(tc, streetFeaturesFieldTypes, "name", () => { tc.name = calcStreetFeaturesName(tc as StreetFeaturesRow); }) },],
     lookups: [],
     aggregations: [] },
-  { name: "TownTemplates", file: "town_templates", rulebookRows: 16, fields: townTemplatesFieldTypes,
-    columns: { town_template_id: "TownTemplateId", label: "Label", description: "Description", file: "File", is_default: "IsDefault", is_random: "IsRandom", sort_order: "SortOrder", world_type: "WorldType", name: "Name" },
-    stored: ["town_template_id", "label", "description", "file", "is_default", "is_random", "sort_order", "world_type"],
-    compute: (row: any) => computeTownTemplates(row as TownTemplatesRow),
+  { name: "WorldTemplates", file: "world_templates", rulebookRows: 16, fields: worldTemplatesFieldTypes,
+    columns: { world_template_id: "WorldTemplateId", label: "Label", description: "Description", file: "File", is_default: "IsDefault", is_random: "IsRandom", sort_order: "SortOrder", world_type: "WorldType", name: "Name" },
+    stored: ["world_template_id", "label", "description", "file", "is_default", "is_random", "sort_order", "world_type"],
+    compute: (row: any) => computeWorldTemplates(row as WorldTemplatesRow),
     calcs: [
-      { field: "name", deps: ["label"], run: (tc: any) => calcGuard(tc, townTemplatesFieldTypes, "name", () => { tc.name = calcTownTemplatesName(tc as TownTemplatesRow); }) },],
+      { field: "name", deps: ["label"], run: (tc: any) => calcGuard(tc, worldTemplatesFieldTypes, "name", () => { tc.name = calcWorldTemplatesName(tc as WorldTemplatesRow); }) },],
     lookups: [],
     aggregations: [] },
   { name: "RulebookVersions", file: "rulebook_versions", rulebookRows: 0, fields: rulebookVersionsFieldTypes,
-    columns: { rulebook_version_id: "RulebookVersionId", number: "Number", version_name: "VersionName", hash: "Hash", saved_at: "SavedAt", base_number: "BaseNumber", engine: "Engine", town: "Town", is_template: "IsTemplate", set_aside_at: "SetAsideAt", rows_json: "RowsJson", name: "Name" },
-    stored: ["rulebook_version_id", "number", "version_name", "hash", "saved_at", "base_number", "engine", "town", "is_template", "set_aside_at", "rows_json"],
+    columns: { rulebook_version_id: "RulebookVersionId", number: "Number", version_name: "VersionName", hash: "Hash", saved_at: "SavedAt", base_number: "BaseNumber", engine: "Engine", world: "World", is_template: "IsTemplate", set_aside_at: "SetAsideAt", rows_json: "RowsJson", name: "Name" },
+    stored: ["rulebook_version_id", "number", "version_name", "hash", "saved_at", "base_number", "engine", "world", "is_template", "set_aside_at", "rows_json"],
     compute: (row: any) => computeRulebookVersions(row as RulebookVersionsRow),
     calcs: [
       { field: "name", deps: ["number"], run: (tc: any) => calcGuard(tc, rulebookVersionsFieldTypes, "name", () => { tc.name = calcRulebookVersionsName(tc as RulebookVersionsRow); }) },],
@@ -4704,12 +4704,12 @@ export const erbTables: TableSpec[] = [
     calcs: [],
     lookups: [],
     aggregations: [] },
-  { name: "Towns", file: "towns", rulebookRows: 0, fields: townsFieldTypes,
-    columns: { town_id: "TownId", name: "Name", label: "Label", app_user: "AppUser", created_at: "CreatedAt", started_from: "StartedFrom" },
-    stored: ["town_id", "label", "app_user", "created_at", "started_from"],
-    compute: (row: any) => computeTowns(row as TownsRow),
+  { name: "Worlds", file: "worlds", rulebookRows: 0, fields: worldsFieldTypes,
+    columns: { world_id: "WorldId", name: "Name", label: "Label", app_user: "AppUser", created_at: "CreatedAt", started_from: "StartedFrom" },
+    stored: ["world_id", "label", "app_user", "created_at", "started_from"],
+    compute: (row: any) => computeWorlds(row as WorldsRow),
     calcs: [
-      { field: "name", deps: ["label"], run: (tc: any) => calcGuard(tc, townsFieldTypes, "name", () => { tc.name = calcTownsName(tc as TownsRow); }) },],
+      { field: "name", deps: ["label"], run: (tc: any) => calcGuard(tc, worldsFieldTypes, "name", () => { tc.name = calcWorldsName(tc as WorldsRow); }) },],
     lookups: [],
     aggregations: [] },
 ];

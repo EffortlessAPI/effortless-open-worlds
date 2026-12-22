@@ -38,8 +38,8 @@ test('every build step stays inside the repository and calls no local route', ()
 
 // Folders that are generated or are somebody else's code (the sign-in seed, the catalog tool's runtime), and the
 // working notes, which say how things were.
-const NOT_OURS = /^(postgres-bootstrap|effortless-(typescript|python|owl|xlsx)|explainer|concept-rulebook|town-tables|linkml|ontology|app\/public\/(rulespeak|town-docs)|server\/magic-links|app\/platform\/orchestration\/rulebook-to-ontology|town-copy)\//;
-const NOTES = /^(CLAUDE|TOWNS-PLAN|FINDINGS|SAAS-PLAN|LOOPS)\.md$/;
+const NOT_OURS = /^(postgres-bootstrap|effortless-(typescript|python|owl|xlsx)|explainer|concept-rulebook|world-tables|linkml|ontology|app\/public\/(rulespeak|world-docs)|server\/magic-links|app\/platform\/orchestration\/rulebook-to-ontology|world-copy)\//;
+const NOTES = /^(CLAUDE|WORLDS-PLAN|FINDINGS|SAAS-PLAN|LOOPS)\.md$/;
 const SOURCE = /\.(mjs|js|py|sh)$/;
 
 test('no source file reaches above the repository', () => {

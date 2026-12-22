@@ -8,26 +8,26 @@ Every world is open in the same way: it has facts somebody stated, rules that co
 them, and engines that compute them. What differs is its **type**, which says what kind of world it is and which
 views it starts with. A type is declared in four places, and `testing/app/namespaces.test.mjs` keeps them level:
 
-- `WORLD_TYPES` in `app/lib/townfile.mjs`;
+- `WORLD_TYPES` in `app/lib/worldfile.mjs`;
 - the `__meta__` row `type-namespaces`;
 - a `WorldType` individual of the platform's catalog;
 - its namespace page, which `tools/publish-namespace.py` publishes under `effortlessapi.github.io/effortless-open-worlds/ns/`.
 
 | Type | What it is | Prefix of its terms |
 |---|---|---|
-| **Town** | People, families, schools, buildings, a street. The first type, and what the project was first built around. | `towns:` |
+| **World** | People, families, schools, buildings, a street. The first type, and what the project was first built around. | `worlds:` |
 | **Administration** | The platform itself as a world: which visualizers there are, which kinds of world each shows, the widgets and engines. An admin edits it like any other world, and the newest saved version is the catalog every page reads. | `admin:` |
 | **Process** | No street and no people as such: steps, the skills they need, what leads to what. | `process:` |
 
 ## The worlds that come with it
 
-Each is one file under [`towns/`](../towns/README.md) and one row of the rulebook's `TownTemplates` table. A new
+Each is one file under [`worlds/`](../worlds/README.md) and one row of the rulebook's `WorldTemplates` table. A new
 world is a file and a row, never code. Built-in worlds are kept to at most ten individuals each, because each one
 is meant to teach a single idea.
 
 | World | Type | What it shows |
 |---|---|---|
-| Bremen Musician Town | Town | The town a new person starts with: four friends in third grade, a family of three generations, a teacher and a bandstand. |
+| Bremen Musician Town | Town | The world a new person starts with: four friends in third grade, a family of three generations, a teacher and a bandstand. |
 | St. Petersburg | Town | Tom Sawyer's village (public domain): a guardian who is not a parent, a judge, a boy with no school. |
 | Plainville | Town | Ordinary people, drawn by chance each time. |
 | ASCII Town, Emoji Town | Town | Every face and building drawn as typewriter characters, or as one emoji. Emoji Town's bakery is a kind of thing the platform does not model, so it is carried. |
@@ -65,13 +65,13 @@ Railway, Kitchen, Family tree, Family map, Town hall, and one example hosted on 
 **Standard views, on every world:** Graph, OWL and SHACL, LinkML, the Ontology editor, the Concept editor, the
 Postgres tables, the rulebook editor, Excel, Docs and Discuss.
 
-Every picture reads one call, `GET /api/town`, which returns what holds, stated or concluded, and by which kind of
-rule. A picture changes the world with `POST /api/town/edit`, as an operation such as "state this fact". The terms
+Every picture reads one call, `GET /api/world`, which returns what holds, stated or concluded, and by which kind of
+rule. A picture changes the world with `POST /api/world/edit`, as an operation such as "state this fact". The terms
 a picture draws are bound in the catalog and never typed into its drawing code. A picture works nothing out about
 the facts: the Garage's customer waits by a bay because a rule concludes it, not because the page decided it.
 
 **A visualizer hosted elsewhere** runs in a sandboxed frame. Its only connection to the platform is the view's
-page (`v2/bridge.js`): it is handed the same answer as `GET /api/town` after every change, and its edits are the
+page (`v2/bridge.js`): it is handed the same answer as `GET /api/world` after every change, and its edits are the
 same operations, which the platform applies or refuses. `testing/app/hosted-visualizer.test.mjs` serves one from
 another site.
 

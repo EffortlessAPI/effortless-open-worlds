@@ -1,5 +1,5 @@
 // Pages that ask Postgres for the same rows at the same time share one reading of the views.
-// Found 2026-12-13 while a video was filmed on a busy machine with Postgres computing: the street asks for the town every few
+// Found 2026-12-13 while a video was filmed on a busy machine with Postgres computing: the street asks for the world every few
 // seconds, the graph and the header ask too, and each asking read every view again (Postgres keeps no answer). With the database
 // slow, the readings took longer than the pages waited between asking: they piled up, and the graph showed a change a quarter of a
 // minute after the street did. Readings that overlap, for the same rows, are one reading; a reading after it is a new one.
@@ -9,10 +9,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { mirrorOf } from '../../app/lib/engines.mjs';
 import { Workspace } from '../../app/lib/workspace.mjs';
-import { freshDatabase, townHub } from '../her-app/lib.mjs';
+import { freshDatabase, worldHub } from '../her-app/lib.mjs';
 
 test('six pages asking at once read the views once, and the next asking reads them again', async () => {
-  const ws = new Workspace(townHub());
+  const ws = new Workspace(worldHub());
   const engine = mirrorOf({ ws, databaseUrl: freshDatabase('erb_effortless_open_worlds_shared_reads'), slug: 'effortless-open-worlds' });
   try {
     await engine.answers();                                        // (the rows are mirrored and the names read: the next readings are views only)

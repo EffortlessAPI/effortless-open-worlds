@@ -1,4 +1,4 @@
-// The Family Map (see index.html): where a family lives, drawn as a map from the world's own answer (GET /api/town). What it draws is plan.js's, from the
+// The Family Map (see index.html): where a family lives, drawn as a map from the world's own answer (GET /api/world). What it draws is plan.js's, from the
 // terms the catalog binds to its widgets (GET /api/visualizers/FamilyMap); this file draws the plan and keeps it moving: whoever is visiting a place walks
 // to the car of their home, the car drives them along the road and they step out at the place (a visitor who is no person stays in the car, asleep), and
 // back again when the visit is over. The sky and the light follow the world's own clock, and a place with visiting hours wears a clock and a sign that says
@@ -6,7 +6,7 @@
 // visiting where, whether a place is open, who is an ancestor of whom and the year somebody's oldest ancestor was born are the world's, and a change to
 // the world (any page, the graph beside a stop) is picked up within a couple of seconds.
 //
-// What it writes, through POST /api/town/edit, the pages' own way: somebody dragged onto a place opens a small menu (lives in, is visiting, goes home), and
+// What it writes, through POST /api/world/edit, the pages' own way: somebody dragged onto a place opens a small menu (lives in, is visiting, goes home), and
 // onto another person (a parent, a child, a spouse); the one picked is stated (a new visit takes the person's other visits back, in the same change). A click
 // picks somebody: every ancestor the world says they have lights gold wherever they live, and a line is drawn from each to them.
 //
@@ -557,9 +557,9 @@ function hideMenu() { menu.hidden = true; }
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hideMenu(); });
 document.addEventListener('pointerdown', (e) => { if (!menu.hidden && !menu.contains(e.target)) hideMenu(); }, true);
 async function edit(ops) {
-  const res = await fetch('/api/town/edit', { method: 'POST', headers: { 'content-type': 'application/json', ...headers() }, body: JSON.stringify({ ops }) });
+  const res = await fetch('/api/world/edit', { method: 'POST', headers: { 'content-type': 'application/json', ...headers() }, body: JSON.stringify({ ops }) });
   const body = await res.json();
-  if (!res.ok) throw new Error(body.error || `/api/town/edit answered ${res.status}`);
+  if (!res.ok) throw new Error(body.error || `/api/world/edit answered ${res.status}`);
   await look();
   tellParent();
 }
@@ -590,9 +590,9 @@ function carriedList() {
 // ------------------------------------------------------------------------------------------------ the world, looked at every couple of seconds
 let first = true;
 async function look() {
-  const res = await fetch('/api/town', { headers: headers() });
+  const res = await fetch('/api/world', { headers: headers() });
   const next = await res.json();
-  if (!res.ok) throw new Error(next.error || `/api/town answered ${res.status}`);
+  if (!res.ok) throw new Error(next.error || `/api/world answered ${res.status}`);
   view = next; readAt = Date.now();
   const p = familyMapPlan(view, BINDINGS), key = JSON.stringify([p, view.world?.Label, view.texts?.['map-title'], view.properties?.map((x) => x.Label)]);
   Card.lookAgain();

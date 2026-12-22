@@ -3,7 +3,7 @@
 // A database whose rulebook has the platform's sign-in seed holds every table to row-level security: on a published stage a connection that says
 // nothing sees no rows and may write none. The seed's answer for the app's own bookkeeping (the engine's mirror of the rows, the versions, the record of
 // changes) is `BEGIN; SELECT auth.as_system(); ...`. This pool does exactly that for every statement, when the database has that function, and runs the
-// statement as it is when it has not (a rulebook with no sign-in: the town model's own database). Which of the two a database is, is asked of the
+// statement as it is when it has not (a rulebook with no sign-in: the world model's own database). Which of the two a database is, is asked of the
 // database, once, and again after a statement fails (on this machine a database is rebuilt under a running app).
 import pg from 'pg';
 

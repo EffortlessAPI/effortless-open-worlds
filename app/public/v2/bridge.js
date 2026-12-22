@@ -3,29 +3,29 @@
 //
 // The catalog registers the visualizer (an individual of class Visualizer with hosting "external" and hasPage the whole address of its page, and the types of
 // world it shows). A stop shows it in a frame, at that address with ?platform=<the platform's own address> added, and that stop page is the page's ONLY
-// connection to the town: the outside page never calls the platform's API (it could not: the API answers only the platform's own pages).
+// connection to the world: the outside page never calls the platform's API (it could not: the API answers only the platform's own pages).
 //
 //   <script src="https://<the platform>/v2/bridge.js"></script>        (from the platform itself: the address this script came from is the only one it trusts)
-//   const bridge = TownBridge.connect({ onTown: (town) => draw(town), onError: (message) => say(message) });
+//   const bridge = WorldBridge.connect({ onWorld: (world) => draw(world), onError: (message) => say(message) });
 //   await bridge.edit([{ op: 'state', subject: 'Milo', property: 'isFriendOf', object: 'Donny' }]);
 //
-// onTown is handed the same answer as GET /api/town (individuals, links, isA, values, classes, properties, rules...) when the page connects and again after every
-// change to the town, made anywhere: on this stop, beside it, in another tab of the platform. edit sends ops of POST /api/town/edit ({ op: 'state' | 'unstate',
-// subject, property, object | value }, { op: 'rule', id, on }, { op: 'join', label }...), which the stop page performs; it resolves when the town took them,
+// onWorld is handed the same answer as GET /api/world (individuals, links, isA, values, classes, properties, rules...) when the page connects and again after every
+// change to the world, made anywhere: on this stop, beside it, in another tab of the platform. edit sends ops of POST /api/world/edit ({ op: 'state' | 'unstate',
+// subject, property, object | value }, { op: 'rule', id, on }, { op: 'join', label }...), which the stop page performs; it resolves when the world took them,
 // and rejects with the platform's own words when it did not. Messages from any other origin, or from any window but the page's own parent, are ignored.
 (function () {
   const script = document.currentScript;
   if (!script || !script.src) throw new Error('bridge.js is loaded by a <script src> tag of its own, from the platform: the address it came from is the platform it answers to');
   const PLATFORM = new URL(script.src).origin;
   const EDIT_LIMIT_MS = 30000;
-  function connect({ onTown = () => {}, onError = (message) => console.error(message) } = {}) {
-    if (window.parent === window) throw new Error(`This page is a visualizer of the platform at ${PLATFORM}: it is shown inside a stop of a town there, never on its own`);
-    let town = null, next = 1;
+  function connect({ onWorld = () => {}, onError = (message) => console.error(message) } = {}) {
+    if (window.parent === window) throw new Error(`This page is a visualizer of the platform at ${PLATFORM}: it is shown inside a stop of a world there, never on its own`);
+    let world = null, next = 1;
     const waiting = new Map();
     window.addEventListener('message', (e) => {
       if (e.origin !== PLATFORM || e.source !== window.parent) return;
       const d = e.data || {};
-      if (d.type === 'erb-bridge-town') { town = d.town; onTown(d.town); }
+      if (d.type === 'erb-bridge-world') { world = d.world; onWorld(d.world); }
       else if (d.type === 'erb-bridge-error') onError(d.error);
       else if (d.type === 'erb-bridge-done') {
         const w = waiting.get(d.id);
@@ -37,7 +37,7 @@
     window.parent.postMessage({ type: 'erb-bridge-hello' }, PLATFORM);
     return {
       platform: PLATFORM,
-      town: () => town,
+      world: () => world,
       edit(ops) {
         const id = next++;
         return new Promise((resolve, reject) => {
@@ -48,5 +48,5 @@
       },
     };
   }
-  window.TownBridge = { connect };
+  window.WorldBridge = { connect };
 })();

@@ -2,7 +2,7 @@
 //
 // Every app a test starts runs on a database of its own (freshDatabase, loadDatabase in
 // testing/her-app/lib.mjs), and nothing dropped them: on 2026-12-17 this machine held 170 of them
-// (erb_effortless_open_worlds_test_<port>, ..._test_copy_<port>, erb_town_model_test_<port>), and the
+// (erb_effortless_open_worlds_test_<port>, ..._test_copy_<port>, erb_world_model_test_<port>), and the
 // owner had them removed by hand. Now each one is dropped when the test's process ends, the way tempDir's folders are
 // removed; a copy of the site started as a process (copy-as-process/start-copy.mjs) outlives the process that made it,
 // so its database is dropped by stop-copy.mjs instead.

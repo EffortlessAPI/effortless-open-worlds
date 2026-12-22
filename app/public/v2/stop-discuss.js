@@ -1,19 +1,19 @@
-// The left side of the Discuss stop (stop-discuss.html): a conversation with the model that changes the town. The words kept
-// between messages are the town's, in this browser (localStorage, by the town's name), so another stop and back, or the town opened again, is the
-// same conversation, and another town has its own. What the model
-// did is the server's list of what it changed (POST /api/discuss answers it), shown under each reply; the town's graph beside this
-// page shows the town itself, and is told to look when something changed.
+// The left side of the Discuss stop (stop-discuss.html): a conversation with the model that changes the world. The words kept
+// between messages are the world's, in this browser (localStorage, by the world's name), so another stop and back, or the world opened again, is the
+// same conversation, and another world has its own. What the model
+// did is the server's list of what it changed (POST /api/discuss answers it), shown under each reply; the world's graph beside this
+// page shows the world itself, and is told to look when something changed.
 (function () {
   const $ = (id) => document.getElementById(id);
-  // Each town has a conversation of its own (owner, 2026-12-19: "The discussions are per town - not global"), kept in this browser by the town's name
-  // in the address: the page the town is shown in (v2/town.js) says which town it is. A town shown with no such page (a test, an engine on its own)
+  // Each world has a conversation of its own (owner, 2026-12-19: "The discussions are per world - not global"), kept in this browser by the world's name
+  // in the address: the page the world is shown in (v2/world.js) says which world it is. A world shown with no such page (a test, an engine on its own)
   // has the one conversation of this browser.
-  let KEPT = 'towns.discuss';
+  let KEPT = 'worlds.discuss';
   let turns = [];             // { role: 'user' | 'assistant', content, actions? }
-  const whichTown = () => (window.top === window ? Promise.resolve(null) : new Promise((resolve) => {
-    const heard = (e) => { if (e.source === window.top && e.data?.type === 'town-which') { removeEventListener('message', heard); resolve(e.data.town ?? null); } };
+  const whichWorld = () => (window.top === window ? Promise.resolve(null) : new Promise((resolve) => {
+    const heard = (e) => { if (e.source === window.top && e.data?.type === 'world-which') { removeEventListener('message', heard); resolve(e.data.world ?? null); } };
     addEventListener('message', heard);
-    window.top.postMessage({ type: 'town-which?' }, '*');
+    window.top.postMessage({ type: 'world-which?' }, '*');
     setTimeout(() => { removeEventListener('message', heard); resolve(null); }, 600);
   }));
   const H = window.RulebookAdmin.header({ el: $('app-header'), step: 0, form: 'ontology', onEngine: () => null, reload: () => null, quiet: () => true });
@@ -48,7 +48,7 @@
       const body = await res.json();
       if (!res.ok) throw new Error(body.error || `/api/discuss answered ${res.status}`);
       turns.push({ role: 'assistant', content: body.reply || '…', actions: body.actions });
-      if (body.actions.some((a) => !a.error)) await H.refresh();       // the header counts what is unsaved; the town beside this is told to look
+      if (body.actions.some((a) => !a.error)) await H.refresh();       // the header counts what is unsaved; the world beside this is told to look
     } catch (e) {
       console.error(e);
       turns.pop();                                                     // the words that got no answer are put back to be edited
@@ -66,8 +66,8 @@
   $('said').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('ask').requestSubmit(); } });
   $('clear').addEventListener('click', () => { turns = []; save(); draw(); });
   (async () => {
-    const town = await whichTown();
-    if (town) KEPT = `towns.discuss.${town}`;
+    const world = await whichWorld();
+    if (world) KEPT = `worlds.discuss.${world}`;
     try { turns = JSON.parse(localStorage.getItem(KEPT) || '[]'); } catch { /* not kept */ }
     await H.ready;
     $('send').textContent = H.T('stop-discuss-send');

@@ -23,7 +23,7 @@ read back into them.
 
 | Format | Out | Back in | Unchanged | Only carried | Refused |
 |---|---|---|---|---|---|
-| **World file** (`.town.json`) | `townFile` in `app/lib/townfile.mjs` | `townRows`, the same module, and the only reader | Everybody, every fact in the order it was said, which rules are on, the settings, the portraits, the world's views | A class or kind of fact the platform does not model: kept as rows, shown switched off, exported again | A stated value for a derived property; a fact whose subject or class is not there |
+| **World file** (`.world.json`) | `worldFile` in `app/lib/worldfile.mjs` | `worldRows`, the same module, and the only reader | Everybody, every fact in the order it was said, which rules are on, the settings, the portraits, the world's views | A class or kind of fact the platform does not model: kept as rows, shown switched off, exported again | A stated value for a derived property; a fact whose subject or class is not there |
 | **OWL 2 (Turtle) and SHACL** | `ontology_owl.to_owl`, the catalog's `rulebook-to-ontology` | `ontology_owl.from_owl`, laid over the rows as unsaved changes to review | Classes, properties and their axioms, individuals, the facts in effect, defined classes (`owl:equivalentClass`), links to outside vocabularies. A file this project wrote comes back as no change. | A derived value's formula, as `erb:valueFormula` (a reasoner computes no value) | The whole file, line by line, when it holds what the model cannot: a general class expression, a restriction, `owl:sameAs`, a chain of three links |
 | **LinkML** (schema and data) | The catalog's `rulebook-to-linkml` | `linkml-to-rulebook`: the data is laid in place of the rows | Tables as classes, fields as attributes, links as ranges, the rows as LinkML data that LinkML's own validator accepts. The tool will not write a schema that does not give its rulebook back byte for byte. | Every lookup, aggregation and formula, as `erb:formula`. LinkML has no word for them, and a partial translation would be an engine nothing grades. | See [Editing the model](editing.md) |
 | **Excel** | The catalog's `rulebook-to-xlsx`, from the world's tables: a sheet per table, every rule a live formula | `xlsx-to-rulebook`, then read as the ontology the tables state | A workbook unedited comes back as no change; one cell edited comes back as that one change; a rule's switch, a property's place in the ontology and a setting come back as the stored rulebook's | Nothing the stored rows hold is lost | See [Editing the model](editing.md) |
@@ -31,7 +31,7 @@ read back into them.
 
 Each of these is held by a test that sends the file out and straight back:
 
-- `testing/app/owl.test.mjs`, `linkml.test.mjs` and `town-files.test.mjs` hold one format each.
+- `testing/app/owl.test.mjs`, `linkml.test.mjs` and `world-files.test.mjs` hold one format each.
 - `testing/tables/tables-form.test.mjs` holds the workbook.
 - [`testing/app/lap.test.mjs`](../testing/app/lap.test.mjs) makes one change in every view, and after each change
   sends the OWL, the LinkML data and the workbook out and back with nothing changed.

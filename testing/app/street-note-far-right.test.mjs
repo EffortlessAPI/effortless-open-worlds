@@ -1,5 +1,5 @@
-// The street's note about the stop ("1 Street: a page made for a town...") stands at the far right of the street, after the
-// houses and the park, with its x (owner, 2026-12-13, on a film of the street: "the description of the town should be on the far
+// The street's note about the stop ("1 Street: a page made for a world...") stands at the far right of the street, after the
+// houses and the park, with its x (owner, 2026-12-13, on a film of the street: "the description of the world should be on the far
 // right of the screen. with an x"). It used to stand in the row of houses as one more house, which put it in the middle of the
 // picture, between the third house and the park, where every film of the street had it in the way of what was being said.
 //
@@ -8,15 +8,15 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { startApp, tempDir, townHub } from '../her-app/lib.mjs';
+import { startApp, tempDir, worldHub } from '../her-app/lib.mjs';
 import { openPage } from './browser.mjs';
 
 const PORT = 43268, BASE = `http://127.0.0.1:${PORT}`;
 const inFrame = (expression) => `(() => { const d = document.getElementById('stop-editor').contentDocument; return d && d.readyState === 'complete' ? (${expression}) : null; })()`;
 
 test('the street\'s note about the stop is at the far right, after the houses and the park, with its x', async () => {
-  const dir = tempDir('towns-note-'), hub = path.join(dir, path.basename(townHub()));
-  fs.copyFileSync(townHub(), hub);
+  const dir = tempDir('worlds-note-'), hub = path.join(dir, path.basename(worldHub()));
+  fs.copyFileSync(worldHub(), hub);
   const app = await startApp({ engine: 'typescript', port: PORT, env: { RULEBOOK_PATH: hub } });
   const page = await openPage(`${BASE}/v2/?stop=street`);
   try {

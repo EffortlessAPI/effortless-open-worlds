@@ -10,25 +10,25 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
-<link rel="stylesheet" href="/town-tables/explainer/rulebook-explainer-dag/dag.css">
+<link rel="stylesheet" href="/world-tables/explainer/rulebook-explainer-dag/dag.css">
 <link rel="stylesheet" href="/sdlaf.css">
 </head>
-<!-- The town, as a page shows it inside a frame of another page: the graph beside a stop (?frame=graph), the Town panel
-     (?frame=town) and one individual's card (?frame=card). It reads what the town answers (GET /api/town) and says a
-     change as the fact it is (POST /api/town/edit); see graph.js. Every word on it is a row of the rulebook's TownTexts. -->
-<body class="town">
+<!-- The world, as a page shows it inside a frame of another page: the graph beside a stop (?frame=graph), the World panel
+     (?frame=world) and one individual's card (?frame=card). It reads what the world answers (GET /api/world) and says a
+     change as the fact it is (POST /api/world/edit); see graph.js. Every word on it is a row of the rulebook's WorldTexts. -->
+<body class="world">
 <!-- One header on every page (RulebookAdmin.header): the four tabs, Save, the engine, and More for the model. -->
 <div id="app-header"></div>
-<header class="town-head">
-  <div class="town-title">
+<header class="world-head">
+  <div class="world-title">
     <h1 data-text="title"></h1>
     <p class="lede" data-text="lede"></p>
   </div>
 </header>
 
-<div class="town-grid">
-  <!-- The town itself: who is here, what links them, and her five rules. -->
-  <aside class="stage card" id="stage" data-label="aria-town">
+<div class="world-grid">
+  <!-- The world itself: who is here, what links them, and her five rules. -->
+  <aside class="stage card" id="stage" data-label="aria-world">
     <div class="stage-head">
       <h2 data-text="world-title"></h2>
       <dl id="headline" class="headline"></dl>
@@ -48,7 +48,7 @@
     </section>
   </aside>
 
-  <main class="town-main">
+  <main class="world-main">
     <section class="card follows">
       <h2 id="stated-title" data-text="stated-title" hidden></h2>
       <ul id="stated" class="rows inferred stated" hidden></ul>
@@ -61,7 +61,7 @@
   </main>
 </div>
 
-<footer class="town-foot">
+<footer class="world-foot">
   <details class="image-credits">
     <summary data-text="credits-summary"></summary>
     <p data-text="credits-note"></p>
@@ -69,13 +69,13 @@
   </details>
 </footer>
 
-<!-- The explainer of the town's tables: hover a derived value for its rule and the values it came from, down to what was stated. -->
-<script src="/town-tables/explainer/rulebook-explainer-dag/embedded-graph.js"></script>
-<script src="/town-tables/explainer/rulebook-explainer-dag/dag-resolver.js"></script>
-<script src="/town-tables/explainer/rulebook-explainer-dag/routing.js"></script>
-<script src="/town-tables/explainer/rulebook-explainer-dag/explainer-dag.js"></script>
+<!-- The explainer of the world's tables: hover a derived value for its rule and the values it came from, down to what was stated. -->
+<script src="/world-tables/explainer/rulebook-explainer-dag/embedded-graph.js"></script>
+<script src="/world-tables/explainer/rulebook-explainer-dag/dag-resolver.js"></script>
+<script src="/world-tables/explainer/rulebook-explainer-dag/routing.js"></script>
+<script src="/world-tables/explainer/rulebook-explainer-dag/explainer-dag.js"></script>
 <script src="/admin-shared.js"></script>
-<script src="/v2/town-tools.js"></script>
+<script src="/v2/world-tools.js"></script>
 <script src="/v2/picks-box.js"></script>
 <script src="/v2/fact-pop.js"></script>
 <script src="/v2/computing.js"></script>

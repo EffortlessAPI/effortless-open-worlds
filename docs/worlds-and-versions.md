@@ -1,0 +1,75 @@
+# Worlds and versions
+
+[Back to the front page](../README.md)
+
+## A world is a file
+
+A world is one JSON file, `<id>.world.json`: who and what is in it, the facts in the order they were said, which
+rules are on, its settings, and its portraits as descriptions (an emoji, a few typewriter characters, the parts of
+a face). It holds no rule of its own. [worlds/README.md](../worlds/README.md) is the format.
+
+These worlds come with the platform, listed by the rulebook's `WorldTemplates` table, beside the worlds of other kinds
+(a garage, a fair, a railway, a process) that [Worlds and visualizers](worlds.md) lists:
+
+| Town | What it is |
+|---|---|
+| **Bremen Musician Town** | The world a new person starts with: four friends in third grade, nicknamed for the donkey, the dog, the cat and the rooster of the old tale, with their families, a teacher and a bandstand. |
+| **St. Petersburg** | Tom Sawyer's village: an aunt who is a guardian and not a parent, a judge and his daughter, a boy with no school. |
+| **Plainville** | Ordinary people, drawn by chance each time it is started. |
+| **ASCII Town** | Every face and building is a few lines of typewriter characters. |
+| **Emoji Town** | Every face and building is one emoji. |
+| **Transitive Town** | Five generations of one family with only the parent links stated: every ancestor is concluded, and goes when a link in the middle is pulled out. |
+
+On the home page, "Design a new world" offers them. Any other world file can be dropped anywhere on that page, and
+every saved version downloads as a world file again.
+
+**A world may say more than the platform knows.** Bremen's file says Ms. Carter is a Teacher and `teaches` Donny,
+that Donny and Dax are classmates (`isClassmateOf`), and that the four play at the bandstand (`playsAt`). The platform has no rule about teachers or bandstands. Those kinds are
+*carried*: kept as rows like any others, listed in the World panel under "Carried with this world", switched off
+until somebody ticks them, and written out again unchanged. So nothing a world says is lost for want of a model,
+and nothing is shown as something it is not. [The street](street.md) describes the three layers.
+
+**Worlds stay small.** A built-in the world is at most ten people and places. Every pair of individuals is a candidate
+row for every kind of link the platform has a rule for, so the work grows steeply with the size of the world. A
+carried kind costs only its own facts.
+
+## Every Save is a version
+
+Version 1 of a world is where it started. Every Save is the next version, with a name. The home page shows a world
+as a street of houses, one house per saved version, newest first: who was in the world, what it says, and what changed
+since the version it was saved from.
+
+A version is the whole world at that moment: its people, its facts, which kinds of fact and which rules it uses,
+its settings, what the street draws. Nothing that belongs to the world is kept in the browser.
+
+- **Undo and Redo** go change by change, back to the last saved version.
+- **Opening a house** opens that version in the editor: the world's views, on exactly those rows.
+- **The engine** (Postgres, TypeScript or the OWL rules) is remembered per version.
+
+## One version's facts on another version's rules
+
+Facts and rules are separate parts of a version, so they can be recombined.
+
+On the home page, drag one house onto another. A list opens of what the dropped house brings: its people and
+places and each kind of its facts are ticked, and its settings are not. Confirm, and the world opens as the house
+you dropped *onto*, with the dropped house's facts laid over it. It is unsaved until you name it, and then it is
+the next house on that street.
+
+So the same facts can be read under different rules. A school with three students is a big school under a
+version whose setting says "three or more", and an ordinary school under one that says five. Nothing about the
+students changed.
+
+## A world designer for each person
+
+The first published version had no sign-in, and so one world. Everybody who opened it was looking at the same rows,
+and when one person changed a fact, the world changed under everybody else. That was confusing, and it is why
+versions and sign-in came next.
+
+- **On the published site**, a person signs in with an emailed code. Their worlds are theirs. A member's world runs
+  in a designer of its own, started when they arrive and stopped after thirty minutes with nothing done in it;
+  what was saved is kept first.
+- **On your own machine** (`./start.sh`), sign-in is "pick who you are", and every world runs inside the site
+  itself. No container is started. `./start.sh --front` starts a member's designer as a container on this machine
+  instead, which is what the published site does.
+
+[SAAS-PLAN.md](../SAAS-PLAN.md) is the design and says what is built.

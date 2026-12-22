@@ -1,4 +1,4 @@
-// The Fair (see index.html): a fairground drawn from the world's own answer (GET /api/town). What it draws is plan.js's, from the terms the catalog binds
+// The Fair (see index.html): a fairground drawn from the world's own answer (GET /api/world). What it draws is plan.js's, from the terms the catalog binds
 // to its widgets (GET /api/visualizers/Fair); this file draws the plan and keeps it moving: the wheel turns with its riders in the gondolas, the coaster's
 // cars run the loop with theirs, the carousel spins, the lines shuffle, the onlookers wave, and the people who are together stroll the green. Nothing is
 // stored here and nothing about the facts is decided here. A change to the world (any page, the graph beside a stop) is picked up within a couple of seconds.
@@ -591,7 +591,7 @@ const Bar = worldBar({ engine, onChanged: () => { look(); tellParent(); } });
 const tellParent = () => { if (window.parent !== window) window.parent.postMessage({ type: 'erb-changed', reload: true }, location.origin); };
 const linksOf = (id) => view.links.filter((l) => l.subject === id || l.object === id).map((l) => ({ s: l.subject, o: l.object, words: l.words || l.property, state: l.stated ? 'stated' : 'concluded' }));
 // What the pointer is on has its links drawn; with nothing pointed at, the one picked has (owner, 2026-12-19: "The click in the fair should select that
-// thing - and it should have an edit pencil just like the main town graph"). A click picks a person, a ride or a stand, a click on it again or on the
+// thing - and it should have an edit pencil just like the main world graph"). A click picks a person, a ride or a stand, a click on it again or on the
 // ground lets it go, and the graph beside the stop picks the same one: ../street/scene/pick.js, the same in every visualizer. Its card is its pencil's.
 const Pick = picking({ root: svg, label: (id) => labelOf(id), changed: (at) => {
   if (!at) return Links.show([], null);
@@ -688,12 +688,12 @@ async function moveTo(id, { ride, vendor, green }) {
   const q = plan.people.find((x) => x.id === id), now = worldNow();
   if ((boarding || waiting) && now && (q?.where === 'riding' || q?.where === 'no-start') && q.at === ride) await edit([{ op: 'state', subject: id, property: T.startedAt, value: now }]);
 }
-// The world's now, to the second: the engine's reading of its clock (the town's WorldNow), moved on at the clock's speed since the page looked (drawing).
+// The world's now, to the second: the engine's reading of its clock (the world's WorldNow), moved on at the clock's speed since the page looked (drawing).
 function worldNow() { return worldNowOf(view?.clock, lookedAt); }
 async function edit(ops) {
-  const res = await fetch('/api/town/edit', { method: 'POST', headers: { 'content-type': 'application/json', ...headers() }, body: JSON.stringify({ ops }) });
+  const res = await fetch('/api/world/edit', { method: 'POST', headers: { 'content-type': 'application/json', ...headers() }, body: JSON.stringify({ ops }) });
   const body = await res.json();
-  if (!res.ok) throw new Error(body.error || `/api/town/edit answered ${res.status}`);
+  if (!res.ok) throw new Error(body.error || `/api/world/edit answered ${res.status}`);
   await look();
   tellParent();
 }
@@ -792,9 +792,9 @@ function clearFinished(p) {
 
 // ------------------------------------------------------------------------------------------------ the world, looked at every couple of seconds
 async function look() {
-  const res = await fetch('/api/town', { headers: headers() });
+  const res = await fetch('/api/world', { headers: headers() });
   const next = await res.json();
-  if (!res.ok) throw new Error(next.error || `/api/town answered ${res.status}`);
+  if (!res.ok) throw new Error(next.error || `/api/world answered ${res.status}`);
   view = next; lookedAt = Date.now();
   const p = fairPlan(view, BINDINGS), key = JSON.stringify([p, view.links, view.isA, view.values, view.world?.Label, view.texts?.['fair-title']]);
   clearFinished(p);

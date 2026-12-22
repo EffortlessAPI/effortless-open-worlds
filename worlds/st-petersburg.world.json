@@ -1,0 +1,85 @@
+{
+  "format": "effortless-world/1",
+  "id": "st-petersburg",
+  "name": "St. Petersburg",
+  "description": "Tom Sawyer's village on the Mississippi: an aunt who is a guardian and not a parent, a judge with a courthouse, and one boy who goes to no school at all.",
+  "source": "Mark Twain, The Adventures of Tom Sawyer (1876), public domain. Grandpa Amos Thatcher, the grade levels, the house numbers and the favorite colors are invented for the town.",
+
+  "classes": [
+    { "id": "Judge", "label": "Judge" },
+    { "id": "Courthouse", "label": "Courthouse" }
+  ],
+  "properties": [
+    { "id": "isGuardianOf", "label": "is guardian of", "kind": "link" },
+    { "id": "presidesAt", "label": "presides at", "kind": "link" }
+  ],
+
+  "individuals": [
+    { "id": "Tom", "label": "Tom", "name": "Tom Sawyer", "portrait": { "face": { "age": "child", "skin": "#f0c8a0", "hair": "curly", "hairColor": "#6b4423", "shirt": "#3b6ea5" } } },
+    { "id": "Sid", "label": "Sid", "name": "Sid Sawyer", "portrait": { "face": { "age": "child", "skin": "#f6dcc4", "hair": "short", "hairColor": "#c9a66b", "shirt": "#e8e2d0" } } },
+    { "id": "AuntPolly", "label": "Aunt Polly", "name": "Aunt Polly", "portrait": { "face": { "age": "elder", "skin": "#ecc9ab", "hair": "bun", "hairColor": "#cfcfcf", "shirt": "#7b5e57", "glasses": true } } },
+    { "id": "Huck", "label": "Huck", "name": "Huckleberry Finn", "portrait": { "face": { "age": "child", "skin": "#d9a877", "hair": "spiky", "hairColor": "#8a5a2b", "shirt": "#7a6a4f" } } },
+    { "id": "Becky", "label": "Becky", "name": "Becky Thatcher", "portrait": { "face": { "age": "child", "skin": "#f8e0cc", "hair": "braids", "hairColor": "#e8c35a", "shirt": "#f4f1ea" } } },
+    { "id": "JudgeThatcher", "label": "Judge Thatcher", "name": "Judge Thatcher", "portrait": { "face": { "age": "adult", "skin": "#eec3a0", "hair": "short", "hairColor": "#7d7f85", "shirt": "#2b2b33" } } },
+    { "id": "MrsThatcher", "label": "Mrs. Thatcher", "name": "Mrs. Thatcher", "portrait": { "face": { "age": "adult", "skin": "#f5d7bf", "hair": "curly", "hairColor": "#b98b4e", "shirt": "#6d4c7d" } } },
+    { "id": "GrandpaThatcher", "label": "Grandpa Amos", "name": "Amos Thatcher", "portrait": { "face": { "age": "elder", "skin": "#e8bf9c", "hair": "bald", "hairColor": "#f2f2f2", "shirt": "#4a5d4a", "glasses": true, "beard": true } } },
+    { "id": "VillageSchool", "label": "Village School", "name": "The St. Petersburg Village School", "portrait": { "building": "school", "color": "#b5651d" } },
+    { "id": "StPetersburgCourthouse", "label": "Courthouse", "name": "The St. Petersburg Courthouse", "portrait": { "building": "hall", "color": "#9a8f80" } }
+  ],
+  "portraits": [
+    { "id": "Mary", "name": "Cousin Mary", "portrait": { "face": { "age": "child", "skin": "#f3d3b8", "hair": "long", "hairColor": "#7a4a2a", "shirt": "#8fa98c" } } },
+    { "id": "JoeHarper", "name": "Joe Harper", "portrait": { "face": { "age": "child", "skin": "#e3b68e", "hair": "short", "hairColor": "#2e2118", "shirt": "#a33b2f" } } },
+    { "id": "MrDobbins", "name": "Mr. Dobbins, the schoolmaster", "portrait": { "face": { "age": "adult", "skin": "#e6b995", "hair": "bald", "hairColor": "#5a4a3a", "shirt": "#3d3a36" } } },
+    { "id": "WidowDouglas", "name": "The Widow Douglas", "portrait": { "face": { "age": "adult", "skin": "#f2cfb3", "hair": "bun", "hairColor": "#4a3526", "shirt": "#26262b" } } },
+    { "id": "BenRogers", "name": "Ben Rogers", "portrait": { "face": { "age": "child", "skin": "#eac09a", "hair": "cap", "hairColor": "#5b3a22", "shirt": "#c9a227" } } },
+    { "id": "AmyLawrence", "name": "Amy Lawrence", "portrait": { "face": { "age": "child", "skin": "#f6dac6", "hair": "long", "hairColor": "#3a2a1e", "shirt": "#c97b8b" } } },
+    { "id": "MuffPotter", "name": "Muff Potter", "portrait": { "face": { "age": "adult", "skin": "#d8aa80", "hair": "spiky", "hairColor": "#6e6259", "shirt": "#6b5b45", "beard": true } } }
+  ],
+
+  "facts": [
+    ["GrandpaThatcher", "isA", "Person"],
+    ["GrandpaThatcher", "isParentOf", "JudgeThatcher"],
+    ["JudgeThatcher", "isA", "Person"],
+    ["JudgeThatcher", "isA", "Judge"],
+    ["MrsThatcher", "isA", "Person"],
+    ["JudgeThatcher", "isSpouseOf", "MrsThatcher"],
+    ["JudgeThatcher", "isParentOf", "Becky"],
+    ["Becky", "isChildOf", "MrsThatcher"],
+    ["JudgeThatcher", "hasAddress", "30 Main St"],
+    ["StPetersburgCourthouse", "isA", "Courthouse"],
+    ["JudgeThatcher", "presidesAt", "StPetersburgCourthouse"],
+
+    ["AuntPolly", "isA", "Person"],
+    ["AuntPolly", "isGuardianOf", "Tom"],
+    ["AuntPolly", "isGuardianOf", "Sid"],
+    ["Tom", "isSiblingOf", "Sid"],
+    ["AuntPolly", "hasAddress", "12 Main St"],
+    ["Tom", "hasAddress", "12 Main St"],
+    ["Sid", "hasAddress", "12 Main St"],
+
+    ["Huck", "isA", "Person"],
+
+    ["Tom", "attends", "VillageSchool"],
+    ["Sid", "attends", "VillageSchool"],
+    ["Becky", "attends", "VillageSchool"],
+    ["Tom", "hasGradeLevel", 5],
+    ["Becky", "hasGradeLevel", 5],
+    ["Sid", "hasGradeLevel", 4],
+
+    ["Tom", "isFriendOf", "Huck"],
+    ["Tom", "isFriendOf", "Becky"],
+
+    ["Tom", "hasRole", "Black Avenger of the Spanish Main"],
+    ["Sid", "isJuggler", true],
+    ["Tom", "hasFavoriteColor", "royalblue"],
+    ["Becky", "hasFavoriteColor", "gold"],
+    ["Huck", "hasFavoriteColor", "forestgreen"]
+  ],
+
+  "rules": { "inverse": true, "symmetric": true, "chain": true, "domain": true, "disjoint": true, "subproperty": true, "transitive": true, "subclass": true },
+  "uses": {
+    "hasFavoriteColor": false, "hasRole": false, "isJuggler": false
+  },
+  "settings": { "BigSchoolMinSize": 3 },
+  "views": ["Street", "Graph", "OntologyEditor", "Board", "Docs"]
+}

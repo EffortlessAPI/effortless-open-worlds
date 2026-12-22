@@ -1,5 +1,5 @@
-// The Town Hall (app/public/v2/town-hall/), a visualizer of a world of type Town: a town's government drawn from GET /api/town, with the terms it draws
-// bound by the platform's catalog (towns/administration.town.json: the Town Hall's widgets). Town Hall (towns/town-hall.town.json) is the built-in town that
+// The Town Hall (app/public/v2/town-hall/), a visualizer of a world of type Town: a world's government drawn from GET /api/world, with the terms it draws
+// bound by the platform's catalog (worlds/administration.world.json: the Town Hall's widgets). Town Hall (worlds/town-hall.world.json) is the built-in the world that
 // shows it: the mayor sits in the council chamber because a Mayor is a kind of Council member (Subclass), each candidate's count is a value the world works
 // out from who they are voted for by (the Inverse rule's, from each voter's "votes for"), who is elected is a class the world defines on it, each resident is
 // represented by the councillor of their ward (a Property chain over the Inverse rule's "has councillor"), a regulation is posted on the business in its
@@ -11,8 +11,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { PROJECT, startApp, committedHub, tempDir } from '../her-app/lib.mjs';
-import { townRows } from '../../app/lib/townfile.mjs';
-import { layTown } from '../../app/lib/laytown.mjs';
+import { worldRows } from '../../app/lib/worldfile.mjs';
+import { layWorld } from '../../app/lib/layworld.mjs';
 import { townHallPlan } from '../../app/public/v2/town-hall/plan.js';
 import { openPage } from './browser.mjs';
 import { shotsDir } from '../her-app/lib.mjs';
@@ -20,21 +20,21 @@ import { shotsDir } from '../her-app/lib.mjs';
 const SHOTS = shotsDir('D');
 const shot = (page, name) => { fs.mkdirSync(SHOTS, { recursive: true }); return page.shot(path.join(SHOTS, name), { width: 1500, height: 1000 }); };
 
-// Town Hall, laid over a copy of the build's rulebook file: the rows a copy of the site is handed its town by.
+// Town Hall, laid over a copy of the build's rulebook file: the rows a copy of the site is handed its world by.
 function townHall() {
   const hubPath = path.join(tempDir('town-hall-'), 'effortless-rulebook.json');
   fs.copyFileSync(committedHub(), hubPath);
-  const rows = townRows(fs.readFileSync(path.join(PROJECT, 'towns', 'town-hall.town.json'), 'utf8'), hubPath);
-  layTown({ hubPath, town: Object.fromEntries(Object.entries(rows).map(([name, data]) => [name, { data }])) });
+  const rows = worldRows(fs.readFileSync(path.join(PROJECT, 'worlds', 'town-hall.world.json'), 'utf8'), hubPath);
+  layWorld({ hubPath, world: Object.fromEntries(Object.entries(rows).map(([name, data]) => [name, { data }])) });
   return hubPath;
 }
-// The built-in town begins with Tomas's ballot uncast (a tied race, one vote each: Ivo for Odile, Pia for June); these tests are about a count with a lead, so he votes for Odile first (a vote is cast once and never changed).
-const decided = (app) => app.api('POST', '/api/town/edit', { ops: [{ op: 'state', subject: 'Tomas', property: 'votesFor', object: 'Odile' }] });
+// The built-in the world begins with Tomas's ballot uncast (a tied race, one vote each: Ivo for Odile, Pia for June); these tests are about a count with a lead, so he votes for Odile first (a vote is cast once and never changed).
+const decided = (app) => app.api('POST', '/api/world/edit', { ops: [{ op: 'state', subject: 'Tomas', property: 'votesFor', object: 'Odile' }] });
 const plan = (page) => page.run('window.townHall.plan()');
 const board = (page) => page.run('Object.fromEntries(window.townHall.plan().candidates.map((c) => [c.id, [c.count, c.elected]]))');
 // The race as the world concludes it: [count, leading, tied, elected] for each candidate.
 const race = (page) => page.run('Object.fromEntries(window.townHall.plan().candidates.map((c) => [c.id, [c.count, c.leading, c.tied, c.elected]]))');
-const clockAt = (app, at) => app.api('POST', '/api/town/edit', { ops: [{ op: 'clock', at }] });
+const clockAt = (app, at) => app.api('POST', '/api/world/edit', { ops: [{ op: 'clock', at }] });
 const centre = (page, selector) => page.run(`(() => { const r = document.querySelector(${JSON.stringify(selector)}).getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`);
 
 test('Town Hall: the mayor and a councillor in the chamber, the board with the world\'s counts, each resident represented, the rule posted on the café', { timeout: 300000 }, async () => {
@@ -68,12 +68,12 @@ test('Town Hall: the mayor and a councillor in the chamber, the board with the w
     assert.deepEqual([p.regulations[0].championedBy, p.regulations[0].passed, p.regulations[0].inForce], [['Odile'], false, false], 'a draft: its champion leads but is not elected');
     assert.match(await page.run('document.querySelector("[data-posted=\'CopperKettle|SidewalkRule\'] .stamp").textContent'), /DRAFT/);
     assert.match(await page.run('document.querySelector(".notice[data-regulation=SidewalkRule]").textContent'), /backed by Odile/);
-    // The polls close at three (the world's value), and the town square's clock is the world's: it says two.
+    // The polls close at three (the world's value), and the world square's clock is the world's: it says two.
     assert.equal(p.capitols[0].closed, false);
     assert.ok(String(p.capitols[0].closesAt).startsWith('2026-12-20T15:00:00'));
     assert.match(await page.run('document.querySelector(".polls").textContent'), /POLLS CLOSE 3:00 PM/);
     assert.equal(await page.run('document.querySelector(".square-clock .digital").textContent'), '2:00 PM');
-    assert.deepEqual(p.carried, [], 'everything in this town is drawn');
+    assert.deepEqual(p.carried, [], 'everything in this world is drawn');
     assert.ok(p.carriedKinds.some((k) => k.property === 'isFriendOf'), 'who is friends with whom is carried');
     assert.deepEqual(p.carriedKinds.map((k) => k.property), ['isFriendOf'], 'how the race is worked out (stands for election at, the most votes, leading, tied, has won) is read by the board, never listed as carried');
     // Hover draws links among what is drawn (the shared LinksOnHover widget): Tomas's vote, stated; who represents him, concluded.
@@ -106,21 +106,21 @@ test('Town Hall: the mayor and a councillor in the chamber, the board with the w
     await page.until('window.townHall.plan().regulations[0].inForce === false && window.townHall.plan().regulations[0].passed === false && !window.townHall.plan().candidates.some((c) => c.elected)', 'the polls open again: nobody elected, the rule a draft');
 
     // Nobody changes a vote: two more people arrive and cast theirs, for June. June now has the most (3 to 2), Odile is no longer ahead, and the rule is still a draft.
-    await app.api('POST', '/api/town/edit', { ops: [{ op: 'join', label: 'Ana' }, { op: 'join', label: 'Ben' }] });
-    await app.api('POST', '/api/town/edit', { ops: [{ op: 'state', subject: 'Ana', property: 'livesInWard', object: 'SouthWard' }, { op: 'state', subject: 'Ana', property: 'votesFor', object: 'June' }] });
+    await app.api('POST', '/api/world/edit', { ops: [{ op: 'join', label: 'Ana' }, { op: 'join', label: 'Ben' }] });
+    await app.api('POST', '/api/world/edit', { ops: [{ op: 'state', subject: 'Ana', property: 'livesInWard', object: 'SouthWard' }, { op: 'state', subject: 'Ana', property: 'votesFor', object: 'June' }] });
     await page.until('window.townHall.plan().candidates.find((c) => c.id === "June").count === 2', 'Ana\'s vote counted');
     assert.deepEqual(await race(page), { Odile: [2, false, true, false], June: [2, false, true, false] }, 'two and two: tied, and a tie leads nobody');
     assert.deepEqual(await page.run('[...document.querySelectorAll(".board-tag")].map((t) => t.dataset.tag + ":" + t.textContent)'), ['Odile:TIED', 'June:TIED']);
-    await app.api('POST', '/api/town/edit', { ops: [{ op: 'state', subject: 'Ben', property: 'livesInWard', object: 'SouthWard' }] });
+    await app.api('POST', '/api/world/edit', { ops: [{ op: 'state', subject: 'Ben', property: 'livesInWard', object: 'SouthWard' }] });
     await page.until('window.townHall.plan().residents.some((r) => r.id === "Ben")', 'Ben on the square');
     // The last arrival is dragged with the mouse onto June's row: that is his vote, and nobody else's has moved.
     const ben = await centre(page, '.person[data-person=Ben] .ring');
     const row = await centre(page, '.board-row[data-candidate=June] .row-bg');
     await page.drag(ben[0], ben[1], row[0], row[1], { steps: 14 });
     await page.until('JSON.stringify(Object.fromEntries(window.townHall.plan().candidates.map((c) => [c.id, [c.count, c.leading]]))) === JSON.stringify({ Odile: [2, false], June: [3, true] })', 'June leads');
-    const town = await app.api('GET', '/api/town');
-    assert.ok(town.links.some((l) => l.subject === 'Ben' && l.property === 'votesFor' && l.object === 'June' && l.stated), 'stated in the town');
-    for (const [who, whom] of [['Pia', 'June'], ['Ivo', 'Odile'], ['Tomas', 'Odile'], ['Ana', 'June']]) assert.ok(town.links.some((l) => l.subject === who && l.property === 'votesFor' && l.object === whom && l.stated), `${who}'s vote for ${whom} stands`);
+    const world = await app.api('GET', '/api/world');
+    assert.ok(world.links.some((l) => l.subject === 'Ben' && l.property === 'votesFor' && l.object === 'June' && l.stated), 'stated in the world');
+    for (const [who, whom] of [['Pia', 'June'], ['Ivo', 'Odile'], ['Tomas', 'Odile'], ['Ana', 'June']]) assert.ok(world.links.some((l) => l.subject === who && l.property === 'votesFor' && l.object === whom && l.stated), `${who}'s vote for ${whom} stands`);
     await page.until('document.querySelector(".board-tag[data-tag=June]")?.textContent === "LEADING" && !document.querySelector(".board-tag[data-tag=Odile]")', 'the lead moved');
     assert.match(await page.run('document.querySelector("[data-posted=\'CopperKettle|SidewalkRule\'] .stamp").textContent'), /DRAFT/);
     // The polls close with June ahead: June is elected, Odile is not, and the rule never passes: after its time it is still not in force.
@@ -134,7 +134,7 @@ test('Town Hall: the mayor and a councillor in the chamber, the board with the w
     await shot(page, 'town-hall-after-vote.png');
 
     // A fact changed elsewhere is drawn again within seconds: Pia moves to the South Ward, and is represented by its councillor.
-    await app.api('POST', '/api/town/edit', { ops: [{ op: 'state', subject: 'Pia', property: 'livesInWard', object: 'SouthWard' }, { op: 'unstate', subject: 'Pia', property: 'livesInWard', object: 'NorthWard' }] });
+    await app.api('POST', '/api/world/edit', { ops: [{ op: 'state', subject: 'Pia', property: 'livesInWard', object: 'SouthWard' }, { op: 'unstate', subject: 'Pia', property: 'livesInWard', object: 'NorthWard' }] });
     await page.until('window.townHall.plan().residents.find((r) => r.id === "Pia").representedBy.join() === "June"', 'Pia represented by June');
     assert.ok((await page.run('window.townHall.at("Pia")')).tx > 750, 'and standing in the South Ward');
     assert.deepEqual(await page.errors(), []);
@@ -147,7 +147,7 @@ test('the rules visibly matter: without Inverse there are no counts and nobody i
   const page = await openPage('http://127.0.0.1:44117/v2/town-hall/');
   try {
     await page.until('window.townHall?.plan()?.candidates.length === 2', 'the candidates');
-    await app.api('POST', '/api/town/edit', { ops: [{ op: 'rule', rule: 'inverse', on: false }] });
+    await app.api('POST', '/api/world/edit', { ops: [{ op: 'rule', rule: 'inverse', on: false }] });
     await page.until('window.townHall.plan().candidates.every((c) => c.count === 0 && !c.leading && !c.elected)', 'no counts, nobody leading');
     assert.deepEqual(await board(page), { Odile: [0, false], June: [0, false] }, 'the votes are stated from the voters\' end: nobody is voted for BY anybody');
     assert.match(await page.run('document.querySelector(".ward-banner[data-ward=NorthWard]").textContent'), /no councillor known/);
@@ -155,11 +155,11 @@ test('the rules visibly matter: without Inverse there are no counts and nobody i
     assert.deepEqual((await plan(page)).businesses.find((b) => b.id === 'CopperKettle').subjectTo, [], 'nor the one over has regulation');
     await new Promise((r) => setTimeout(r, 1500));
     await shot(page, 'town-hall-no-inverse.png');
-    await app.api('POST', '/api/town/edit', { ops: [{ op: 'rule', rule: 'inverse', on: true }, { op: 'rule', rule: 'chain', on: false }] });
+    await app.api('POST', '/api/world/edit', { ops: [{ op: 'rule', rule: 'inverse', on: true }, { op: 'rule', rule: 'chain', on: false }] });
     await page.until('window.townHall.plan().candidates.find((c) => c.id === "Odile").leading && window.townHall.plan().residents.every((r) => !r.representedBy.length)', 'counts back, nobody represented');
     assert.equal(await page.run('document.querySelector(".person[data-person=Pia] .rep").textContent'), '');
     assert.equal(await page.run('document.querySelectorAll("[data-posted]").length'), 0, 'no rule posted on any business');
-    await app.api('POST', '/api/town/edit', { ops: [{ op: 'rule', rule: 'chain', on: true }, { op: 'rule', rule: 'subclass', on: false }] });
+    await app.api('POST', '/api/world/edit', { ops: [{ op: 'rule', rule: 'chain', on: true }, { op: 'rule', rule: 'subclass', on: false }] });
     await page.until('window.townHall.plan().councillors.map((c) => c.id).join() === "June"', 'only June is a council member');
     assert.equal((await page.run('window.townHall.at("Odile")'))?.where, 'steps', 'Odile, a Mayor and a candidate but no Council member, stands on the steps');
     assert.ok((await plan(page)).carried.some((c) => c.id === 'LarkspurBakery'), 'the bakery is a Shop, a kind of Business only by the Subclass rule: carried');
@@ -173,11 +173,11 @@ test('a world with no town hall opens, says so in words, and lists everything it
   const app = await startApp({ port: 44118 });
   const page = await openPage('http://127.0.0.1:44118/v2/town-hall/');
   try {
-    const town = await app.api('GET', '/api/town');
+    const world = await app.api('GET', '/api/world');
     await page.until('window.townHall?.plan() && !document.getElementById("note").hidden', 'the note');
-    assert.match(await page.run('document.getElementById("note").textContent'), new RegExp(`^${town.world.Label} has no town hall`));
+    assert.match(await page.run('document.getElementById("note").textContent'), new RegExp(`^${world.world.Label} has no town hall`));
     assert.equal(await page.run('document.querySelectorAll(".person, .board-row, .business, .notice").length'), 0, 'nothing drawn as what it is not');
-    assert.equal(await page.run('document.querySelectorAll("#carried-things [data-unknown]").length'), town.individuals.length, 'every individual is listed as carried');
+    assert.equal(await page.run('document.querySelectorAll("#carried-things [data-unknown]").length'), world.individuals.length, 'every individual is listed as carried');
     assert.ok(await page.run('document.querySelectorAll("#carried-kinds .carried-kind").length') > 0, 'and its kinds of fact');
     await shot(page, 'town-hall-none.png');
     assert.deepEqual(await page.errors(), []);
@@ -236,22 +236,22 @@ test('the plan reads only the terms the catalog binds: other terms, other drawin
   assert.throws(() => townHallPlan(view, { ...bindings, Ballot: roles({}) }), /role candidate of the widget Ballot/);
 });
 
-test('the town begins as a tied race: Tomas has not voted, nobody leads, nobody is elected even when the polls close, and not voting is not known, never a vote against', { timeout: 120000 }, async () => {
+test('the world begins as a tied race: Tomas has not voted, nobody leads, nobody is elected even when the polls close, and not voting is not known, never a vote against', { timeout: 120000 }, async () => {
   const app = await startApp({ port: 44115, env: { RULEBOOK_PATH: townHall() } });
   try {
-    const town = await app.api('GET', '/api/town');
-    assert.ok(!town.links.some((l) => l.subject === 'Tomas' && l.property === 'votesFor'), 'Tomas has stated no vote');
-    const counts = Object.fromEntries(town.values.filter((v) => v.property === 'voteCount').map((v) => [v.individual, Number(v.value)]));
+    const world = await app.api('GET', '/api/world');
+    assert.ok(!world.links.some((l) => l.subject === 'Tomas' && l.property === 'votesFor'), 'Tomas has stated no vote');
+    const counts = Object.fromEntries(world.values.filter((v) => v.property === 'voteCount').map((v) => [v.individual, Number(v.value)]));
     assert.deepEqual([counts.Odile, counts.June], [1, 1]);
     const classesOf = (t, id) => t.isA.filter((m) => m.individual === id).map((m) => m.class).sort();
-    assert.deepEqual([classesOf(town, 'Odile').includes('TiedCandidate'), classesOf(town, 'June').includes('TiedCandidate')], [true, true], 'one and one: tied');
-    assert.ok(!town.isA.some((m) => m.class === 'LeadingCandidate'), 'a tie leads nobody');
-    assert.ok(!town.isA.some((m) => m.class === 'ElectedCandidate' || m.class === 'Elected'), 'nobody is elected yet');
-    assert.ok(!town.isA.some((m) => m.class === 'PassedRegulation'), 'and the rule, backed by a candidate who is not elected, has not passed');
-    assert.ok(town.links.some((l) => l.subject === 'SidewalkRule' && l.property === 'isChampionedBy' && l.object === 'Odile' && l.stated), 'Odile backs it');
+    assert.deepEqual([classesOf(world, 'Odile').includes('TiedCandidate'), classesOf(world, 'June').includes('TiedCandidate')], [true, true], 'one and one: tied');
+    assert.ok(!world.isA.some((m) => m.class === 'LeadingCandidate'), 'a tie leads nobody');
+    assert.ok(!world.isA.some((m) => m.class === 'ElectedCandidate' || m.class === 'Elected'), 'nobody is elected yet');
+    assert.ok(!world.isA.some((m) => m.class === 'PassedRegulation'), 'and the rule, backed by a candidate who is not elected, has not passed');
+    assert.ok(world.links.some((l) => l.subject === 'SidewalkRule' && l.property === 'isChampionedBy' && l.object === 'Odile' && l.stated), 'Odile backs it');
     // The polls close on a tie: a tie is not a win, so nobody is elected and the rule does not pass.
-    await app.api('POST', '/api/town/edit', { ops: [{ op: 'clock', at: '2026-12-20T15:10:00Z' }] });
-    const closed = await app.api('GET', '/api/town');
+    await app.api('POST', '/api/world/edit', { ops: [{ op: 'clock', at: '2026-12-20T15:10:00Z' }] });
+    const closed = await app.api('GET', '/api/world');
     assert.equal(closed.values.find((v) => v.property === 'pollsAreClosed' && v.individual === 'HarborHall')?.value === true || closed.values.find((v) => v.property === 'pollsAreClosed' && v.individual === 'HarborHall')?.value === 'true', true, 'the polls have closed');
     assert.ok(!closed.isA.some((m) => m.class === 'ElectedCandidate'), 'a tie at the close elects nobody');
     assert.ok(!closed.isA.some((m) => m.class === 'PassedRegulation'));

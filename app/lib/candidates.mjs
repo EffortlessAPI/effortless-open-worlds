@@ -37,7 +37,7 @@ export function keyFor(table, values) {
 // 2026-12-19: "we should only need to store the full reasoning for a small subset of the things"). Up to it, every fact a rule could conclude is a
 // row here, every way a rule could conclude it is a row of Firings, and the rulebook reasons in rounds: what her page shows, card by card. Past it
 // there are no candidate rows at all: Statements holds what was stated (and what was stated and switched off), Firings and DisjointChecks are
-// empty, and the town's tables, which the platform writes from those facts and computes on every engine, are where its conclusions are. The
+// empty, and the world's tables, which the platform writes from those facts and computes on every engine, are where its conclusions are. The
 // candidates grow with the cube of the world's size (65 individuals: 600,000 rows, a file of 128 MB), the tables with what holds
 // (testing/scale/scale.test.mjs).
 export function stepByStepUpTo(ws) {
@@ -70,10 +70,10 @@ export function expectedCandidates(ws) {
     const id = statementId(s, p, o ?? value);
     if (!statements.has(id)) statements.set(id, { StatementId: id, Graph: graph, Subject: s, Property: p, ObjectThing: o ?? null, ObjectValue: o == null ? value : null });
   };
-  // A kind of link a town brought that the platform does not model (Properties.IsCarried) has no candidates: no rule reads it, so nothing could ever
+  // A kind of link a world brought that the platform does not model (Properties.IsCarried) has no candidates: no rule reads it, so nothing could ever
   // switch one on but a person stating it, and stating a fact that has no row makes the row (explainer.stateFact). Only what is stated of it is a row
-  // (kept below, as every stored fact is). A town may carry any number of such kinds at the cost of its facts alone; every candidate of a modelled
-  // kind is a row each rule reads, and a town of 15 individuals with three carried kinds was 2,400 statements the build's tools timed out on (2026-12-17).
+  // (kept below, as every stored fact is). A world may carry any number of such kinds at the cost of its facts alone; every candidate of a modelled
+  // kind is a row each rule reads, and a world of 15 individuals with three carried kinds was 2,400 statements the build's tools timed out on (2026-12-17).
   if (stepByStep) {
     for (const p of properties.filter((x) => x.PropertyKind === 'object' && x.IsCarried !== true)) {
       for (const s of individuals) for (const o of individuals) if (s !== o) add(s, p.PropertyId, o);

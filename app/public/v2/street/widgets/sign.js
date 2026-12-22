@@ -25,7 +25,7 @@ function visualBig(id, planBig) {
   if (st?.kind === 'up' && e >= GROW_MS + FLICKER_MS) staging.delete(id);
   return planBig;
 }
-// An empty school or building (the town's EmptyBuilding) has its windows boarded up: two planks of light wood across each (owner, 2026-12-19: "The boards should be a lighter color").
+// An empty school or building (the world's EmptyBuilding) has its windows boarded up: two planks of light wood across each (owner, 2026-12-19: "The boards should be a lighter color").
 // Planks hammered over a window, haphazard and uneven (owner, 2026-12-19: "make them not an exact X, it should be more haphazard and not even so that it looks like they were
 // hammered up"; "the boards on the building need to be a different color than the house"): three or four planks at different slants, lengths and thicknesses, each sticking out
 // a little differently, in a weathered silver-grey that no wall of the street is, with a nail at each end. The same window always gets the same planks (from where it is).
@@ -66,7 +66,7 @@ function neon(parent, s, top = 178) {
   n.classList.add('why-target'); n.dataset.whySchool = s.id;
 }
 // EMPTY is a neon sign too (owner, 2026-12-11: "Just like we get the BIG sign, we need an EMPTY sign"), across the front of a school
-// nobody attends: the town's Empty building (Individuals.IsEmptyBuilding, the plan's `empty`). It flickers on when the school becomes
+// nobody attends: the world's Empty building (Individuals.IsEmptyBuilding, the plan's `empty`). It flickers on when the school becomes
 // empty (after the BIG sign has flickered out, when the last student of a big school goes) and out when somebody attends it again, for
 // FLICKER_MS; a drawing of the street while it flickers joins it part way, as the BIG sign does. The first drawing shows it as it is.
 const emptyStage = new Map(), seenEmpty = new Map();
@@ -98,12 +98,12 @@ function emptyNeon(parent, s, top) {
   mk('rect', { class: 'plate', x: s.cx - 38, y: top, width: 76, height: 28, rx: 4 }, n);
   mk('rect', { class: 'tube', x: s.cx - 35, y: top + 3, width: 70, height: 22, rx: 3 }, n);
   const word = mk('text', { x: s.cx, y: top + 20 }, n); word.textContent = 'EMPTY';
-  why(n, `${s.label}: EMPTY`, s.emptyMeaning ? `${s.emptyMeaning} So the town says it is empty.` : 'Nobody attends it, so the building is empty. Drop somebody here and they will.', { facts: ['0 students', ...(s.workers ? ['nobody works here'] : [])] });
+  why(n, `${s.label}: EMPTY`, s.emptyMeaning ? `${s.emptyMeaning} So the world says it is empty.` : 'Nobody attends it, so the building is empty. Drop somebody here and they will.', { facts: ['0 students', ...(s.workers ? ['nobody works here'] : [])] });
 }
 
 export default {
   id: 'sign',
-  roles: { requires: ['a school or building the town says is big or empty (plan.big, plan.empty)'], supports: ['place'] },
+  roles: { requires: ['a school or building the world says is big or empty (plan.big, plan.empty)'], supports: ['place'] },
   install(scene) { S = scene; },
   watch() { watchBig(); watchEmpty(); },
   visualBig, neon, emptyNeon, emptyNeonShows, boardUp, staging, GROW_MS, FLICKER_MS,

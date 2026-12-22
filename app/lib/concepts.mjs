@@ -56,7 +56,7 @@ export function createConcepts({ ws }) {
   }
   const mapping = (args) => platform('ontology_form.py', args);
   async function inTemp(fn) {
-    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'towns-concepts-'));
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'worlds-concepts-'));
     try { return await fn(dir); } finally { fs.rmSync(dir, { recursive: true, force: true }); }
   }
   const put = (dir, name, value) => { const file = path.join(dir, name); fs.writeFileSync(file, JSON.stringify(value)); return file; };

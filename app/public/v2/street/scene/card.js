@@ -1,8 +1,8 @@
-// One individual's card, beside the thing it is of: the town page in a frame (/v2/graph.html?frame=card), kept loaded and asked for the next by a message.
+// One individual's card, beside the thing it is of: the world page in a frame (/v2/graph.html?frame=card), kept loaded and asked for the next by a message.
 // It goes with its Close, Escape or a press anywhere else (but on `keepOpenOn`, what opens it), and a change made in it is the page's to look at (onChanged).
 // Shared by every visualizer that opens a card (the Street, the Workflow): one card, never a copy of it.
 //   const card = cardPopup({ engine: () => '<engine id or blank>', onChanged: () => {...}, keepOpenOn: '.pencil' });
-//   card.show(id, element)   card.hide()   card.lookAgain()   (the card on show draws again from the town as it is now)
+//   card.show(id, element)   card.hide()   card.lookAgain()   (the card on show draws again from the world as it is now)
 // Its looks are `#card-pop` (card.css beside this file).
 // Where a card goes: the place that covers least of the scene (Small Worlds films, 2026-12-21: Rosa's card opened to her right and covered Bay 1 and Bay 2, the
 // very things it says something about). The candidates are beside the thing it belongs to, and the window's margins; each is scored by the area of what it would
@@ -133,10 +133,10 @@ export function cardPopup({ engine, onChanged = () => {}, keepOpenOn = null }) {
     }
     pop.hidden = false;
     if (!fitting) fitting = setInterval(fit, 120);
-    // Looking again first: a card that was last drawn a while ago is made from the town as it is now, not as it was.
+    // Looking again first: a card that was last drawn a while ago is made from the world as it is now, not as it was.
     if (ready) { frame.contentWindow.postMessage({ type: 'erb-look', force: true }, location.origin); frame.contentWindow.postMessage({ type: 'erb-card', id }, location.origin); }
   }
-  // The card on show looks again whenever anything of the town changed, so what it shows never lags what the rest of the page shows.
+  // The card on show looks again whenever anything of the world changed, so what it shows never lags what the rest of the page shows.
   const lookAgain = () => { if (frame && ready && pop && !pop.hidden) frame.contentWindow.postMessage({ type: 'erb-look', force: true }, location.origin); };
   function hide() { if (pop) pop.hidden = true; forId = null; if (fitting) { clearInterval(fitting); fitting = null; } }
   const api = { show, hide, lookAgain, moveTo, isOpen: () => !!pop && !pop.hidden, shownFor: () => forId };

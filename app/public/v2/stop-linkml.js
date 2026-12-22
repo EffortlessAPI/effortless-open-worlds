@@ -14,7 +14,7 @@
 
   let fromServer = '';                 // the data as last written
   const schema = window.CodeView.read($('schema-text'), 'yaml'), data = window.CodeView.edit($('data-text'), 'json');
-  // Whoever the town's graph picked: the line of the data, and of the schema, that names them.
+  // Whoever the world's graph picked: the line of the data, and of the schema, that names them.
   window.erbReveal = ({ id, label }) => { schema.reveal(id ? [id, label] : null, true); data.reveal(id ? [`"${id}"`, id, label] : null); };
   let writing = false;                 // the tool is writing the LinkML of the rows
   let taking = false;                  // the tool is taking the reader's data in
@@ -38,7 +38,7 @@
     $('data-lines').textContent = $('data-text').value ? H.T('stop-owl-lines', { count: lines($('data-text').value) }) : '';
   }
   async function file(which) {
-    const r = await fetch(`/api/town-admin/jobs/${EXPORT}/download?file=${which}`);
+    const r = await fetch(`/api/world-admin/jobs/${EXPORT}/download?file=${which}`);
     if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || `The ${which} file did not come (${r.status})`);
     return r.text();
   }

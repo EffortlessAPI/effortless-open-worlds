@@ -1,5 +1,5 @@
 // A click picks, in every visualizer, as on the world's graph beside it (owner, 2026-12-20: "I clicked on sam, so it popped up his profile, but then as
-// soon as I moved my mouse away he was no longer selected. By contrast, when I click on sam in the town graph - everything highlights sam, his
+// soon as I moved my mouse away he was no longer selected. By contrast, when I click on sam in the world graph - everything highlights sam, his
 // relationships, and facts/conclusions/defined values as well. The behavior in the visualizer ... needs to integrate with the full platform. This should
 // be true throughout all of the visualizers"). One implementation, app/public/v2/street/scene/pick.js: a click picks a thing and it stays picked (it
 // wears .picked, its links stay drawn), its edit pencil opens its card (the click opens none), a click on nothing lets it go, and the graph beside the
@@ -10,15 +10,15 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { PROJECT, startApp, committedHub, tempDir } from '../her-app/lib.mjs';
-import { townRows } from '../../app/lib/townfile.mjs';
-import { layTown } from '../../app/lib/laytown.mjs';
+import { worldRows } from '../../app/lib/worldfile.mjs';
+import { layWorld } from '../../app/lib/layworld.mjs';
 import { openPage } from './browser.mjs';
 
 function world(file) {
   const hubPath = path.join(tempDir('pick-'), 'effortless-rulebook.json');
   fs.copyFileSync(committedHub(), hubPath);
-  const rows = townRows(fs.readFileSync(path.join(PROJECT, 'towns', file), 'utf8'), hubPath);
-  layTown({ hubPath, town: Object.fromEntries(Object.entries(rows).map(([name, data]) => [name, { data }])) });
+  const rows = worldRows(fs.readFileSync(path.join(PROJECT, 'worlds', file), 'utf8'), hubPath);
+  layWorld({ hubPath, world: Object.fromEntries(Object.entries(rows).map(([name, data]) => [name, { data }])) });
   return hubPath;
 }
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -28,14 +28,14 @@ const pickedHere = `[...new Set([...document.querySelectorAll('.picked')].map((e
 
 // Each visualizer, its world, the thing clicked (and where on it), and its page's handle.
 const CASES = [
-  { name: 'Garage', file: 'rosas-garage.town.json', page: '/v2/garage/', ready: 'window.garage?.plan() && document.querySelectorAll(".vehicle").length === 2', thing: '.person[data-thing="Sam"] .ring', id: 'Sam', api: 'garage', port: 44101 },
-  { name: 'Kitchen', file: 'corner-kitchen.town.json', page: '/v2/kitchen/', ready: 'window.kitchen?.plan() && document.querySelectorAll(".cook").length > 0', thing: '.cook', api: 'kitchen', port: 44102 },
-  { name: 'Railway', file: 'valley-line.town.json', page: '/v2/railway/', ready: 'window.railway?.plan() && document.querySelectorAll(".train").length > 0', thing: '.train .loco', api: 'railway', port: 44103, prep: 'window.railway.hold(true)' },
-  { name: 'Workflow', file: 'brake-job.town.json', page: '/v2/workflow/', ready: 'window.workflow && document.querySelectorAll(".step").length > 0', thing: '.step h3', api: 'workflow', port: 44104 },
-  { name: 'Family Tree', file: 'linden-family.town.json', page: '/v2/family-tree/', ready: 'window.familyTree?.plan?.() && document.querySelectorAll(".person").length > 0', thing: '.person .ring', api: 'familyTree', port: 44106 },
-  { name: 'Family Map', file: 'linden-family.town.json', page: '/v2/family-map/', ready: 'window.familyMap?.plan?.() && document.querySelectorAll(".person").length > 0', thing: '.person[data-thing="Hugo"] .ring', id: 'Hugo', api: 'familyMap', port: 43468 },
-  { name: 'Town Hall', file: 'town-hall.town.json', page: '/v2/town-hall/', ready: 'window.townHall?.plan?.() && document.querySelectorAll(".static-thing").length > 0', thing: '.static-thing.business', api: 'townHall', port: 44108 },
-  { name: 'Fair', file: 'family-fair.town.json', page: '/v2/fair/', ready: 'window.fair?.plan() && document.querySelectorAll(".person").length > 0', thing: '.person[data-thing="Nora"] .ring', id: 'Nora', api: 'fair', port: 44105 },
+  { name: 'Garage', file: 'rosas-garage.world.json', page: '/v2/garage/', ready: 'window.garage?.plan() && document.querySelectorAll(".vehicle").length === 2', thing: '.person[data-thing="Sam"] .ring', id: 'Sam', api: 'garage', port: 44101 },
+  { name: 'Kitchen', file: 'corner-kitchen.world.json', page: '/v2/kitchen/', ready: 'window.kitchen?.plan() && document.querySelectorAll(".cook").length > 0', thing: '.cook', api: 'kitchen', port: 44102 },
+  { name: 'Railway', file: 'valley-line.world.json', page: '/v2/railway/', ready: 'window.railway?.plan() && document.querySelectorAll(".train").length > 0', thing: '.train .loco', api: 'railway', port: 44103, prep: 'window.railway.hold(true)' },
+  { name: 'Workflow', file: 'brake-job.world.json', page: '/v2/workflow/', ready: 'window.workflow && document.querySelectorAll(".step").length > 0', thing: '.step h3', api: 'workflow', port: 44104 },
+  { name: 'Family Tree', file: 'linden-family.world.json', page: '/v2/family-tree/', ready: 'window.familyTree?.plan?.() && document.querySelectorAll(".person").length > 0', thing: '.person .ring', api: 'familyTree', port: 44106 },
+  { name: 'Family Map', file: 'linden-family.world.json', page: '/v2/family-map/', ready: 'window.familyMap?.plan?.() && document.querySelectorAll(".person").length > 0', thing: '.person[data-thing="Hugo"] .ring', id: 'Hugo', api: 'familyMap', port: 43468 },
+  { name: 'Town Hall', file: 'town-hall.world.json', page: '/v2/town-hall/', ready: 'window.townHall?.plan?.() && document.querySelectorAll(".static-thing").length > 0', thing: '.static-thing.business', api: 'townHall', port: 44108 },
+  { name: 'Fair', file: 'family-fair.world.json', page: '/v2/fair/', ready: 'window.fair?.plan() && document.querySelectorAll(".person").length > 0', thing: '.person[data-thing="Nora"] .ring', id: 'Nora', api: 'fair', port: 44105 },
 ];
 
 for (const c of CASES) {
@@ -76,25 +76,25 @@ for (const c of CASES) {
 }
 
 test('the Garage beside the world\'s graph: Sam clicked in the Garage is picked on the graph, and somebody picked on the graph is picked in the Garage', { timeout: 300000 }, async () => {
-  const port = 44107, app = await startApp({ port, env: { RULEBOOK_PATH: world('rosas-garage.town.json') } });
+  const port = 44107, app = await startApp({ port, env: { RULEBOOK_PATH: world('rosas-garage.world.json') } });
   const page = await openPage(`http://127.0.0.1:${port}/v2/?stop=Garage`);
   const inFrame = (frame, js) => page.run(`(() => { const w = document.getElementById(${JSON.stringify(frame)}).contentWindow; return w.eval(${JSON.stringify(js)}); })()`);
   const at = (frame, sel) => page.run(`(() => { const f = document.getElementById(${JSON.stringify(frame)}); const el = f.contentDocument.querySelector(${JSON.stringify(sel)}); if (!el) return null; const a = f.getBoundingClientRect(), r = el.getBoundingClientRect(); return [a.x + r.x + r.width / 2, a.y + r.y + r.height / 2]; })()`);
   try {
     await page.size(1700, 1000);
     await page.until(`(() => { const w = document.getElementById('stop-editor').contentWindow; return w.garage?.plan() && w.document.querySelector('.person[data-thing="Sam"]'); })()`, 'the Garage in the left frame');
-    await page.until(`!!document.getElementById('stop-town').contentDocument?.querySelector('.node[data-node="Sam"]')`, 'Sam on the graph');
+    await page.until(`!!document.getElementById('stop-world').contentDocument?.querySelector('.node[data-node="Sam"]')`, 'Sam on the graph');
     await sleep(1500);
     // Sam clicked in the Garage: picked on the graph (which lights his links and his facts there).
     const sam = await at('stop-editor', '.person[data-thing="Sam"] .ring');
     await page.click(sam[0], sam[1]);
-    await page.until(`!!document.getElementById('stop-town').contentDocument.querySelector('.node.sel[data-node="Sam"]')`, 'Sam picked on the graph');
+    await page.until(`!!document.getElementById('stop-world').contentDocument.querySelector('.node.sel[data-node="Sam"]')`, 'Sam picked on the graph');
     await page.hover(sam[0] + 600, sam[1] + 200);
     await sleep(800);
     assert.equal(await inFrame('stop-editor', 'window.garage.picked()'), 'Sam', 'still picked in the Garage');
-    assert.ok(await page.run(`!!document.getElementById('stop-town').contentDocument.querySelector('.node.sel[data-node="Sam"]')`), 'and on the graph');
+    assert.ok(await page.run(`!!document.getElementById('stop-world').contentDocument.querySelector('.node.sel[data-node="Sam"]')`), 'and on the graph');
     // Ann picked on the graph: picked in the Garage.
-    const ann = await at('stop-town', '.node[data-node="Ann"]');
+    const ann = await at('stop-world', '.node[data-node="Ann"]');
     await page.click(ann[0], ann[1]);
     await page.until(`document.getElementById('stop-editor').contentWindow.garage.picked() === 'Ann'`, 'Ann picked in the Garage');
     assert.deepEqual(await inFrame('stop-editor', `[...document.querySelectorAll('.picked')].map((el) => el.dataset.thing)`), ['Ann']);

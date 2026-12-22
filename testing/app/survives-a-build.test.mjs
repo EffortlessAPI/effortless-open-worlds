@@ -37,7 +37,7 @@ test('the app lives through its database connections being ended, as a build\'s 
 
 test('the TypeScript engine takes in sources a build wrote again under it', { timeout: 5 * 60 * 1000 }, async () => {
   // A project folder of this test's own: the generated TypeScript as built, with the project's compiler.
-  const dir = tempDir('towns-engine-reload-'), from = path.join(PROJECT, 'effortless-typescript'), to = path.join(dir, 'effortless-typescript');
+  const dir = tempDir('worlds-engine-reload-'), from = path.join(PROJECT, 'effortless-typescript'), to = path.join(dir, 'effortless-typescript');
   fs.mkdirSync(to);
   for (const f of fs.readdirSync(from)) if (f !== 'node_modules') fs.cpSync(path.join(from, f), path.join(to, f), { recursive: true });
   fs.symlinkSync(path.join(from, 'node_modules'), path.join(to, 'node_modules'));

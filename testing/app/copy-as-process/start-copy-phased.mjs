@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// For the tests of the front: start-copy.mjs, saying on the way the PHASE lines the Control Plane start command says (town-copy/cpln/start-copy.mjs), a
+// For the tests of the front: start-copy.mjs, saying on the way the PHASE lines the Control Plane start command says (world-copy/cpln/start-copy.mjs), a
 // moment apart, so the front's steps can be watched as they go (app/lib/copies.mjs). The copy itself starts after them, as the real one answers after them.
 import { execFileSync } from 'node:child_process';
 import path from 'node:path';

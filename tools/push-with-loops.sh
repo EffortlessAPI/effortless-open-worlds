@@ -69,7 +69,7 @@ if git diff --quiet origin/main HEAD; then echo "nothing here that main lacks: n
 BODY="$(printf 'Squash and merge this: main takes no merge commits.\n\nThe changes, oldest first:\n\n'; git log --reverse --no-merges --format='- %s' origin/main..HEAD | grep -v -e "(git)$" -e '^- The ontology rulebook as laid out here' -e "^- Take the Loops engine's rulebook" -e '^- Take main into')"
 PR=$(gh pr list --head "$B" --base main --state open --json url -q '.[0].url')
 if [ -z "$PR" ]; then
-  PR=$(gh pr create --base main --head "$B" --title "Towns: the Loops line of work, $(date +%Y-%m-%d)" --body "$BODY")
+  PR=$(gh pr create --base main --head "$B" --title "Worlds: the Loops line of work, $(date +%Y-%m-%d)" --body "$BODY")
   echo "OPENED $PR"
 else
   gh pr edit "$PR" --body "$BODY" >/dev/null && echo "UPDATED $PR"

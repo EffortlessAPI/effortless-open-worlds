@@ -14,7 +14,7 @@ more are added.
     python3 tools/set-rounds.py           say how many rounds the rulebook has
     python3 tools/set-rounds.py 8         write the fields for eight rounds (and remove a ninth if there is one)
 
-The town's tables (town-tables/, written by the platform from this rulebook) need no rounds: their transitive rule is
+The world's tables (world-tables/, written by the platform from this rulebook) need no rounds: their transitive rule is
 a closure, at any depth.
 
 It writes the rulebook file's schema and the Postgres step's memo_fields in effortless.json, and nothing else: build

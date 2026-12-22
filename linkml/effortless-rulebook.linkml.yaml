@@ -1,15 +1,15 @@
-# Effortless Towns
+# Effortless Open Worlds
 # Written by rulebook-to-linkml from a rulebook; linkml-to-rulebook reads the rulebook back from it.
 # A table is a class, a field an attribute, a link a range; the erb: annotations carry what LinkML has no
 # word for (a field's formula above all), exactly as the rulebook writes it.
 id: https://effortlessapi.github.io/effortless-open-worlds/ns/towns
-name: effortless_towns
-title: Effortless Towns
+name: effortless_open_worlds
+title: Effortless Open Worlds
 description: 'Jessica Talisman''s ontology explainer, as a rulebook: the page''s ten facts, five rule switches, property wiring, provenance wording and current-value policy are rows, and every conclusion is a formula. Every rule is applied to everything known, six times over, the way her page''s own reasoner loops; the rulebook then counts what a seventh round would add (Graphs.IsComplete), so a conclusion it did not reach is reported and never passed over. This rebuild added two rules (Subproperty, Transitive), the ancestor property and the links to outside vocabularies. Every fact that could hold over the cast is a candidate row; app/lib/candidates.mjs writes the candidates when a thing, value or property is added.'
 annotations:
   erb:schema: https://example.com/cmcc-schema/v1
   erb:json: '{"_meta": {"erb": {"modules": {"schema": {"enabled": true}, "security": {"identity": "jwt", "enabled": true}, "delivery": {"enabled": true}}}}}'
-  erb:keys: $schema Name Description __meta__ Graphs Rules FiringKinds Things Portraits PortraitAliases Properties PropertyAxioms ClassDefinitions PickGroups PickLinks Statements Firings DisjointChecks Vocabularies VocabularyLinks CompetencyQuestions Scenarios ScenarioFactChanges ScenarioRuleSettings ScenarioPicks ScenarioDepartures NodeLayouts LayoutSlots PageTexts TownTexts Engines RulebookTools Stops StreetFeatureGroups StreetFeatures TownTemplates RulebookVersions RulebookEdits ERBTables ERBFields ERBRoles ERBUsers ERBRoleTablePermissions ERBRoleFieldPermissions ERBContextVariables ERBPackages ERBEpics ERBFeatures ERBEffortClasses ERBDeliveryDisciplines ERBBuildPhases ERBUserStories ERBAcceptanceCriteria ERBProposalSections ERBStatusSnapshots ERBStoryDependencies ERBProposalLines ERBDiscountTiers _meta AppUsers AppRoles ERBCustomizations Towns
+  erb:keys: $schema Name Description __meta__ Graphs Rules FiringKinds Things Portraits PortraitAliases Properties PropertyAxioms ClassDefinitions PickGroups PickLinks Statements Firings DisjointChecks Vocabularies VocabularyLinks CompetencyQuestions Scenarios ScenarioFactChanges ScenarioRuleSettings ScenarioPicks ScenarioDepartures NodeLayouts LayoutSlots PageTexts WorldTexts Engines RulebookTools Stops StreetFeatureGroups StreetFeatures WorldTemplates RulebookVersions RulebookEdits ERBTables ERBFields ERBRoles ERBUsers ERBRoleTablePermissions ERBRoleFieldPermissions ERBContextVariables ERBPackages ERBEpics ERBFeatures ERBEffortClasses ERBDeliveryDisciplines ERBBuildPhases ERBUserStories ERBAcceptanceCriteria ERBProposalSections ERBStatusSnapshots ERBStoryDependencies ERBProposalLines ERBDiscountTiers _meta AppUsers AppRoles ERBCustomizations Worlds
 prefixes:
   linkml: https://w3id.org/linkml/
   towns: https://effortlessapi.github.io/effortless-open-worlds/ns/towns#
@@ -129,8 +129,8 @@ classes:
         range: PageTexts
         multivalued: true
         inlined_as_list: true
-      TownTexts:
-        range: TownTexts
+      WorldTexts:
+        range: WorldTexts
         multivalued: true
         inlined_as_list: true
       Engines:
@@ -153,8 +153,8 @@ classes:
         range: StreetFeatures
         multivalued: true
         inlined_as_list: true
-      TownTemplates:
-        range: TownTemplates
+      WorldTemplates:
+        range: WorldTemplates
         multivalued: true
         inlined_as_list: true
       RulebookVersions:
@@ -257,8 +257,8 @@ classes:
         range: ERBCustomizations
         multivalued: true
         inlined_as_list: true
-      Towns:
-        range: Towns
+      Worlds:
+        range: Worlds
         multivalued: true
         inlined_as_list: true
   __meta__:
@@ -296,17 +296,17 @@ classes:
         description: Display name of the graph.
         range: string
         required: true
-      TownId:
-        description: The id of the town file this town began as (bremen-musician-town), kept so the town can be exported as a file again. Blank for a town made here from nothing.
+      WorldId:
+        description: The id of the world file this world began as (bremen-musician-town), kept so the world can be exported as a file again. Blank for a world made here from nothing.
         range: string
-      TownDescription:
-        description: What the town is, in a sentence or two, as its town file says it.
+      WorldDescription:
+        description: What the world is, in a sentence or two, as its world file says it.
         range: string
-      TownSource:
-        description: Where the town's story is from and why it is free to use, as its town file says it.
+      WorldSource:
+        description: Where the world's story is from and why it is free to use, as its world file says it.
         range: string
       WorldType:
-        description: 'The type of this open world, as its world file says it: Town (people and places), Administration (the platform''s own catalog) or Process (steps, skills and what leads to what). Kept so the world goes out as a file of the same type; blank is a Town.'
+        description: 'The type of this open world, as its world file says it: World (people and places), Administration (the platform''s own catalog) or Process (steps, skills and what leads to what). Kept so the world goes out as a file of the same type; blank is a Town.'
         range: string
       LiteralQuote:
         description: The quote mark written around a literal value in a fact's wording.
@@ -333,67 +333,67 @@ classes:
         range: integer
         required: true
       BigSchoolMinSize:
-        description: 'How many students a school needs to be a big school (the town reads it: a big school has at least this many). A setting of the world, never a line of code; the town model holds the same number in its Reasoning table.'
+        description: 'How many students a school needs to be a big school (the world reads it: a big school has at least this many). A setting of the world, never a line of code; the world model holds the same number in its Reasoning table.'
         range: integer
         required: true
       BigSchoolIsOn:
-        description: The town's switch of the defined class Big school; carried to the town's Reasoning.BigSchoolIsOn as BigSchoolMinSize is, so it is part of a version.
+        description: The world's switch of the defined class Big school; carried to the world's Reasoning.BigSchoolIsOn as BigSchoolMinSize is, so it is part of a version.
         range: boolean
         required: true
       BigSchoolStudentIsOn:
-        description: The town's switch of the defined class At a big school; carried to the town's Reasoning.BigSchoolStudentIsOn as BigSchoolMinSize is, so it is part of a version.
+        description: The world's switch of the defined class At a big school; carried to the world's Reasoning.BigSchoolStudentIsOn as BigSchoolMinSize is, so it is part of a version.
         range: boolean
         required: true
       EmptyBuildingIsOn:
-        description: The town's switch of the defined class Empty building; carried to the town's Reasoning.EmptyBuildingIsOn as BigSchoolMinSize is, so it is part of a version.
+        description: The world's switch of the defined class Empty building; carried to the world's Reasoning.EmptyBuildingIsOn as BigSchoolMinSize is, so it is part of a version.
         range: boolean
         required: true
       StreetFriendsPlayIsOn:
-        description: 'Whether the street draws "Friends play at the park" (the StreetFeatures row friendsPlay names this field as its SwitchField). A stored value of the one world row, carried to and from the town''s Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says.'
+        description: 'Whether the street draws "Friends play at the park" (the StreetFeatures row friendsPlay names this field as its SwitchField). A stored value of the one world row, carried to and from the world''s Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says.'
         range: boolean
         required: true
       StreetJugglerIsOn:
-        description: 'Whether the street draws "A juggler juggles" (the StreetFeatures row juggler names this field as its SwitchField). A stored value of the one world row, carried to and from the town''s Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says.'
+        description: 'Whether the street draws "A juggler juggles" (the StreetFeatures row juggler names this field as its SwitchField). A stored value of the one world row, carried to and from the world''s Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says.'
         range: boolean
         required: true
       StreetSiblingFightsIsOn:
-        description: 'Whether the street draws "Siblings fight at night" (the StreetFeatures row siblingFights names this field as its SwitchField). A stored value of the one world row, carried to and from the town''s Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says.'
+        description: 'Whether the street draws "Siblings fight at night" (the StreetFeatures row siblingFights names this field as its SwitchField). A stored value of the one world row, carried to and from the world''s Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says.'
         range: boolean
         required: true
       StreetFavoriteColorIsOn:
-        description: 'Whether the street draws "A favorite color rings a picture" (the StreetFeatures row favoriteColor names this field as its SwitchField). A stored value of the one world row, carried to and from the town''s Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says.'
+        description: 'Whether the street draws "A favorite color rings a picture" (the StreetFeatures row favoriteColor names this field as its SwitchField). A stored value of the one world row, carried to and from the world''s Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says.'
         range: boolean
         required: true
       StreetAddressIsOn:
-        description: 'Whether the street draws "A physical address is a house plate" (the StreetFeatures row address names this field as its SwitchField). A stored value of the one world row, carried to and from the town''s Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says.'
+        description: 'Whether the street draws "A physical address is a house plate" (the StreetFeatures row address names this field as its SwitchField). A stored value of the one world row, carried to and from the world''s Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says.'
         range: boolean
         required: true
       StreetStudentCapIsOn:
-        description: 'Whether the street draws "A student wears a graduation cap" (the StreetFeatures row studentCap names this field as its SwitchField). A stored value of the one world row, carried to and from the town''s Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says.'
+        description: 'Whether the street draws "A student wears a graduation cap" (the StreetFeatures row studentCap names this field as its SwitchField). A stored value of the one world row, carried to and from the world''s Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says.'
         range: boolean
         required: true
       StreetGoToSchoolIsOn:
-        description: 'Whether the street draws "Children go to school" (the StreetFeatures row goToSchool names this field as its SwitchField). A stored value of the one world row, carried to and from the town''s Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says.'
+        description: 'Whether the street draws "Children go to school" (the StreetFeatures row goToSchool names this field as its SwitchField). A stored value of the one world row, carried to and from the world''s Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says.'
         range: boolean
         required: true
       StreetBigSchoolIsOn:
-        description: 'Whether the street draws "A big school is drawn big, with the BIG sign" (the StreetFeatures row bigSchool names this field as its SwitchField). A stored value of the one world row, carried to and from the town''s Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says.'
+        description: 'Whether the street draws "A big school is drawn big, with the BIG sign" (the StreetFeatures row bigSchool names this field as its SwitchField). A stored value of the one world row, carried to and from the world''s Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says.'
         range: boolean
         required: true
       StreetSchoolBusIsOn:
-        description: 'Whether the street draws "The big school''s bus" (the StreetFeatures row schoolBus names this field as its SwitchField). A stored value of the one world row, carried to and from the town''s Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says.'
+        description: 'Whether the street draws "The big school''s bus" (the StreetFeatures row schoolBus names this field as its SwitchField). A stored value of the one world row, carried to and from the world''s Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says.'
         range: boolean
         required: true
       StreetEmptySchoolIsOn:
-        description: 'Whether the street draws "The EMPTY sign" (the StreetFeatures row emptySchool names this field as its SwitchField). A stored value of the one world row, carried to and from the town''s Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says.'
+        description: 'Whether the street draws "The EMPTY sign" (the StreetFeatures row emptySchool names this field as its SwitchField). A stored value of the one world row, carried to and from the world''s Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says.'
         range: boolean
         required: true
       StreetSpeed:
-        description: 'How fast the street''s day goes by: 1, 2, 4 or 10 times its own pace (a press of the street''s clock). A stored value of the one world row, carried to and from the town''s Reasoning row field of the same name, so it is part of a version.'
+        description: 'How fast the street''s day goes by: 1, 2, 4 or 10 times its own pace (a press of the street''s clock). A stored value of the one world row, carried to and from the world''s Reasoning row field of the same name, so it is part of a version.'
         range: integer
         required: true
       StreetNoteIsClosed:
-        description: Whether the street's yellow note (the stop's own words) is closed to its question mark. A stored value of the one world row, carried to and from the town's Reasoning row field of the same name, so it is part of a version.
+        description: Whether the street's yellow note (the stop's own words) is closed to its question mark. A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version.
         range: boolean
         required: true
       ClockInstant:
@@ -555,13 +555,13 @@ classes:
         range: boolean
         required: true
       Glyph:
-        description: The rule's mark in the town's panel and on the links it acts on (⇄ for Inverse).
+        description: The rule's mark in the world's panel and on the links it acts on (⇄ for Inverse).
         range: string
       PickGroup:
-        description: The group of the town's panel the rule is ticked in (PickGroups).
+        description: The group of the world's panel the rule is ticked in (PickGroups).
         range: string
       AxiomColumn:
-        description: 'Which axiom of a property or class the rule acts on, as the platform''s Schema rows name it (ERBTables and ERBFields of the town''s tables: InverseLabel, IsSymmetric, ChainOf...; several are comma-separated). The panel reads from it which links a rule touches.'
+        description: 'Which axiom of a property or class the rule acts on, as the platform''s Schema rows name it (ERBTables and ERBFields of the world''s tables: InverseLabel, IsSymmetric, ChainOf...; several are comma-separated). The panel reads from it which links a rule touches.'
         range: string
       IsRequired:
         description: 'TRUE when a link this rule gives its other end to cannot exist without it (is child of needs Inverse, a friend link needs Symmetric): ticking the link switches the rule on. FALSE for a rule that only adds conclusions.'
@@ -813,19 +813,19 @@ classes:
         range: boolean
         required: true
       IsOutOfOntology:
-        description: 'The property has been taken out of this town''s ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in.'
+        description: 'The property has been taken out of this world''s ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in.'
         range: boolean
       IsCarried:
-        description: 'A kind of fact a town brought with it that the platform does not model: no rule, no table of the town model and no drawing of the street is about it. It arrives out of the town''s ontology (IsOutOfOntology) with its facts kept, can be switched in like any other, and goes out again with the town when the town is exported. Blank or false for a kind of fact the platform has.'
+        description: 'A kind of fact a world brought with it that the platform does not model: no rule, no table of the world model and no drawing of the street is about it. It arrives out of the world''s ontology (IsOutOfOntology) with its facts kept, can be switched in like any other, and goes out again with the world when the world is exported. Blank or false for a kind of fact the platform has.'
         range: boolean
       PickGroup:
-        description: The group of the town's pop-up this property is listed under (the town's PickGroups table; a property an AI adds leaves it blank and is listed under Other).
+        description: The group of the world's pop-up this property is listed under (the world's PickGroups table; a property an AI adds leaves it blank and is listed under Other).
         range: string
       InverseWording:
         description: 'How a fact of this property reads from its object''s side (attends: is attended by), for a card that lists who points at it; blank when the page does not list it from that side.'
         range: string
       Lineage:
-        description: 'For the town''s graph: above when the subject of a stated fact of this property stands a generation above its object (is parent of), below when it stands a generation under it (is child of); blank for a property that says nothing about generations.'
+        description: 'For the world''s graph: above when the subject of a stated fact of this property stands a generation above its object (is parent of), below when it stands a generation under it (is child of); blank for a property that says nothing about generations.'
         range: string
       DomainClass:
         description: The class the domain rule gives this property's subject.
@@ -853,7 +853,7 @@ classes:
         description: Position of this property in the current-record summary.
         range: integer
       ValueFormula:
-        description: 'A derived value: the formula that works out an individual''s value of this property, in the ontology''s own names: {{a value}} of the individual itself, {{a link.a value}} at the other end of one of its links, SUM, MIN, MAX({{a link.a value}}), COUNT({{a link}}), and NOW(), the world''s own clock. Blank for a property whose values are stated. The platform writes it as the formulas of the town''s tables (rulebook-to-ontology, reasoning.py) and carries it in OWL as erb:valueFormula; nobody states a value of it.'
+        description: 'A derived value: the formula that works out an individual''s value of this property, in the ontology''s own names: {{a value}} of the individual itself, {{a link.a value}} at the other end of one of its links, SUM, MIN, MAX({{a link.a value}}), COUNT({{a link}}), and NOW(), the world''s own clock. Blank for a property whose values are stated. The platform writes it as the formulas of the world''s tables (rulebook-to-ontology, reasoning.py) and carries it in OWL as erb:valueFormula; nobody states a value of it.'
         range: string
       Name:
         description: Order 1. The property's wording.
@@ -885,7 +885,7 @@ classes:
         description: The chain's second link.
         range: Properties
       IsCarried:
-        description: 'TRUE for an axiom the town wrote itself (through the conversation, a page or its town file): it is written into the town''s file. Blank for the platform''s own axioms.'
+        description: 'TRUE for an axiom the world wrote itself (through the conversation, a page or its world file): it is written into the world''s file. Blank for the platform''s own axioms.'
         range: boolean
       Name:
         description: Order 1. The axiom's key.
@@ -895,10 +895,10 @@ classes:
           erb:nullable: false
           erb:formula: ={{PropertyAxiomId}}
   ClassDefinitions:
-    description: 'Classes that are defined, never stated: who is one follows from other facts (a big school is a school with at least so many students who attend it). A row has what OWL''s owl:equivalentClass has, the classes it is the intersection of and at most one restriction of one property (a value, some value of a class, a least number), and three things OWL cannot say: MinCountFrom names the setting that holds the number, MaxCount with IsClosedWorld counts over the facts in hand (a school nobody attends), and CompareValue, CompareOp and CompareToValue compare a value of the member with a value of what the property links it to (too short to ride: riding a ride whose minimum height is more than one''s height). The platform writes each row as a formula of the town''s tables (the build step towntables: ontology-to-rulebook with reasoning). A town may write a definition of its own or change one of these (IsCarried): the conversation and a page do it as a row, and the platform computes the town with it before it is kept. No page and no engine holds a definition anywhere else.'
+    description: 'Classes that are defined, never stated: who is one follows from other facts (a big school is a school with at least so many students who attend it). A row has what OWL''s owl:equivalentClass has, the classes it is the intersection of and at most one restriction of one property (a value, some value of a class, a least number), and three things OWL cannot say: MinCountFrom names the setting that holds the number, MaxCount with IsClosedWorld counts over the facts in hand (a school nobody attends), and CompareValue, CompareOp and CompareToValue compare a value of the member with a value of what the property links it to (too short to ride: riding a ride whose minimum height is more than one''s height). The platform writes each row as a formula of the world''s tables (the build step worldtables: ontology-to-rulebook with reasoning). A world may write a definition of its own or change one of these (IsCarried): the conversation and a page do it as a row, and the platform computes the world with it before it is kept. No page and no engine holds a definition anywhere else.'
     attributes:
       ClassDefinitionId:
-        description: 'Key: the defined class''s name, as the town''s tables and pages name it (BigSchool).'
+        description: 'Key: the defined class''s name, as the world''s tables and pages name it (BigSchool).'
         range: string
         identifier: true
       Label:
@@ -927,7 +927,7 @@ classes:
         description: 'The restriction is a least number: the member has the property to at least this many.'
         range: integer
       MinCountFrom:
-        description: 'The least number as a setting: Table.Field, the field of a one-row table that holds it (Graphs.BigSchoolMinSize). The town''s tables get a setting of the same name, so the number is a row and changing it changes no formula.'
+        description: 'The least number as a setting: Table.Field, the field of a one-row table that holds it (Graphs.BigSchoolMinSize). The world''s tables get a setting of the same name, so the number is a row and changing it changes no formula.'
         range: string
       OnClass:
         description: 'With a least or a most number: only the property''s values that are of this class are counted.'
@@ -948,7 +948,7 @@ classes:
         description: The value property of what the property links the member to that the member's CompareValue is compared with (minHeight).
         range: string
       NotIn:
-        description: 'The classes a member must NOT be of, comma-separated, as the town concludes them over the facts in hand (on the ride: still riding and none of TooShortToRide, TooTallToRide, NoStartTime). A closed-world reading (an open world concludes no absence), so a row that says this says IsClosedWorld too, and something a member IS (IntersectionOf or OnProperty); it is never written as OWL.'
+        description: 'The classes a member must NOT be of, comma-separated, as the world concludes them over the facts in hand (on the ride: still riding and none of TooShortToRide, TooTallToRide, NoStartTime). A closed-world reading (an open world concludes no absence), so a row that says this says IsClosedWorld too, and something a member IS (IntersectionOf or OnProperty); it is never written as OWL.'
         range: string
       SwitchField:
         description: 'The field of the one Graphs row that says whether the pages show this class (BigSchoolIsOn). The class is computed from the facts whatever the switch says; only the pages read the switch. Blank: always shown.'
@@ -957,10 +957,10 @@ classes:
         description: The marker somebody or something of this class wears on the graph and on the street (big, bus, empty); blank for none.
         range: string
       PickGroup:
-        description: The group of the town's panel this class is listed under (PickGroups); blank is listed under Other.
+        description: The group of the world's panel this class is listed under (PickGroups); blank is listed under Other.
         range: string
       IsCarried:
-        description: 'TRUE for a definition the town wrote or changed itself (through the conversation, a page or its town file): it is the town''s own, kept in its versions and written into its town file, and it wins over the platform''s definition of the same name. Blank for the platform''s own definitions, which every town is laid with as the build has them.'
+        description: 'TRUE for a definition the world wrote or changed itself (through the conversation, a page or its world file): it is the world''s own, kept in its versions and written into its world file, and it wins over the platform''s definition of the same name. Blank for the platform''s own definitions, which every world is laid with as the build has them.'
         range: boolean
       SortOrder:
         description: The order the definitions are listed in.
@@ -973,7 +973,7 @@ classes:
           erb:nullable: false
           erb:formula: ={{ClassDefinitionId}}
   PickGroups:
-    description: 'The groups of the town''s panel: the stories its picks (links, rules, classes the town works out) are listed under. A property, a rule and a defined class each name their group (PickGroup).'
+    description: 'The groups of the world''s panel: the stories its picks (links, rules, classes the world works out) are listed under. A property, a rule and a defined class each name their group (PickGroup).'
     attributes:
       PickGroupId:
         description: The key of a group of picks.
@@ -999,7 +999,7 @@ classes:
           erb:nullable: false
           erb:formula: ={{Label}}
   PickLinks:
-    description: 'How the picks of the town''s panel are connected where no axiom says it: a rule produces a class, a defined class counts a relationship, reads another class or a setting, or needs a rule. Ticking a pick switches on what it needs.'
+    description: 'How the picks of the world''s panel are connected where no axiom says it: a rule produces a class, a defined class counts a relationship, reads another class or a setting, or needs a rule. Ticking a pick switches on what it needs.'
     attributes:
       PickLinkId:
         description: 'The key: FromPick|Relation|ToPick.'
@@ -1973,11 +1973,11 @@ classes:
         range: boolean
         required: true
       EveryoneLeaves:
-        description: Every individual leaves the town when this scenario runs (the whole cast, as Leave town did); their facts go with them. Undo brings them back.
+        description: Every individual leaves the world when this scenario runs (the whole cast, as Leave world did); their facts go with them. Undo brings them back.
         range: boolean
         required: true
       PicksDefault:
-        description: 'For a template (ButtonGroup reset): whether a pick (a relationship, a rule or a defined class) with no ScenarioPicks row is on or off in it. Blank: the template does not touch the picks. A template lists only what differs from its default, so a relationship added later is in the full town and out of the others without anybody editing the others.'
+        description: 'For a template (ButtonGroup reset): whether a pick (a relationship, a rule or a defined class) with no ScenarioPicks row is on or off in it. Blank: the template does not touch the picks. A template lists only what differs from its default, so a relationship added later is in the full world and out of the others without anybody editing the others.'
         range: boolean
       Name:
         description: Order 1. The button's text.
@@ -2067,7 +2067,7 @@ classes:
           erb:nullable: false
           erb:formula: ={{ScenarioRuleSettingId}}
   ScenarioPicks:
-    description: 'What each template of the town''s pop-up has on: a relationship, a rule or a defined class per row, beside the template''s PicksDefault. Updating a template as a set is editing its rows here.'
+    description: 'What each template of the world''s pop-up has on: a relationship, a rule or a defined class per row, beside the template''s PicksDefault. Updating a template as a set is editing its rows here.'
     attributes:
       ScenarioPickId:
         description: The template and the pick, as scenario:pick.
@@ -2097,7 +2097,7 @@ classes:
           erb:nullable: false
           erb:formula: ={{ScenarioPickId}}
   ScenarioDepartures:
-    description: An individual who leaves the town when a scenario runs.
+    description: An individual who leaves the world when a scenario runs.
     attributes:
       ScenarioDepartureId:
         description: The scenario and the individual, as scenario:individual.
@@ -2108,7 +2108,7 @@ classes:
         range: Scenarios
         required: true
       Thing:
-        description: 'The individual who leaves the town when the scenario runs (a name, not a link: the row stays when they have gone).'
+        description: 'The individual who leaves the world when the scenario runs (a name, not a link: the row stays when they have gone).'
         range: string
         required: true
       Name:
@@ -2192,10 +2192,10 @@ classes:
           erb:fieldType: calculated
           erb:nullable: false
           erb:formula: ={{PageTextId}}
-  TownTexts:
-    description: 'The words of the pages that show the town (the street, the graph beside a stop, the town''s panel, the cards): a key and its string. They are apart from PageTexts, the words of her page and of the header, because the two name different things with the same keys.'
+  WorldTexts:
+    description: 'The words of the pages that show the world (the street, the graph beside a stop, the world''s panel, the cards): a key and its string. They are apart from PageTexts, the words of her page and of the header, because the two name different things with the same keys.'
     attributes:
-      TownTextId:
+      WorldTextId:
         description: Key of the string.
         range: string
         identifier: true
@@ -2209,7 +2209,7 @@ classes:
         annotations:
           erb:fieldType: calculated
           erb:nullable: false
-          erb:formula: ={{TownTextId}}
+          erb:formula: ={{WorldTextId}}
   Engines:
     description: The execution engines the page can be computed by. Each is a build output of this rulebook.
     attributes:
@@ -2281,7 +2281,7 @@ classes:
           erb:nullable: false
           erb:formula: ={{Label}}
   Stops:
-    description: 'The line of stops, where the app opens: the forms one rulebook is shown in, in walking order. Every stop is the same page: its own editor on the left, the town''s graph on the right.'
+    description: 'The line of stops, where the app opens: the forms one rulebook is shown in, in walking order. Every stop is the same page: its own editor on the left, the world''s graph on the right.'
     attributes:
       StopId:
         description: Key of the stop; the address of its page names it (/v2/?stop=<StopId>).
@@ -2308,7 +2308,7 @@ classes:
         range: string
         required: true
       EditorPath:
-        description: 'The page of this app the stop shows on its left side: the stop''s own editor. The town''s graph is on the right of every stop.'
+        description: 'The page of this app the stop shows on its left side: the stop''s own editor. The world''s graph is on the right of every stop.'
         range: string
         required: true
       Form:
@@ -2319,7 +2319,7 @@ classes:
         description: The kind of file the stop sends out and takes back (owl, linkml or excel); blank for a stop that is edited in place or only read.
         range: string
       OpensAlone:
-        description: Which side of the stop opens with the whole page, until a reader shares it out in this browser (left or right; blank for both sides). The Graph stop opens on its own left side, her page, because the town's graph on the right is a graph of the same town.
+        description: Which side of the stop opens with the whole page, until a reader shares it out in this browser (left or right; blank for both sides). The Graph stop opens on its own left side, her page, because the world's graph on the right is a graph of the same world.
         range: string
       Name:
         description: Order 1. The stop's name.
@@ -2355,7 +2355,7 @@ classes:
           erb:nullable: false
           erb:formula: ={{Label}}
   StreetFeatures:
-    description: 'What the street can draw, a row each: its switch is a field of the one Graphs row (SwitchField), so which drawings are on is the town''s, in every version. A feature is off only when its field says false. The street decides nothing about the facts it draws.'
+    description: 'What the street can draw, a row each: its switch is a field of the one Graphs row (SwitchField), so which drawings are on is the world''s, in every version. A feature is off only when its field says false. The street decides nothing about the facts it draws.'
     attributes:
       StreetFeatureId:
         description: The key of one thing the street can draw.
@@ -2366,7 +2366,7 @@ classes:
         range: string
         required: true
       Description:
-        description: 'What the street draws, in plain words, and which fact of the town it reads: the hover over the drawing''s switch.'
+        description: 'What the street draws, in plain words, and which fact of the world it reads: the hover over the drawing''s switch.'
         range: string
         required: true
       StreetFeatureGroup:
@@ -2377,7 +2377,7 @@ classes:
         range: string
         required: true
       RequiresProperty:
-        description: 'The property the drawing reads (a PropertyId of Properties). The street offers the switch only while that property is in the town''s ontology in the version that is open: a drawing nothing can feed is not an option. Blank: always offered.'
+        description: 'The property the drawing reads (a PropertyId of Properties). The street offers the switch only while that property is in the world''s ontology in the version that is open: a drawing nothing can feed is not an option. Blank: always offered.'
         range: string
       SortOrder:
         description: Position in the street's settings.
@@ -2390,50 +2390,50 @@ classes:
           erb:fieldType: calculated
           erb:nullable: false
           erb:formula: ={{Label}}
-  TownTemplates:
-    description: 'The towns this platform ships with: each is a town file of the towns folder (towns/README.md says what a town file is), offered at home when a town is added. A town is data, never part of the rules: these rows say only that the files exist, which one a new person starts with, and in what order they are offered. Any other town file can be dropped onto the home page.'
+  WorldTemplates:
+    description: 'The worlds this platform ships with: each is a world file of the worlds folder (worlds/README.md says what a world file is), offered at home when a world is added. A world is data, never part of the rules: these rows say only that the files exist, which one a new person starts with, and in what order they are offered. Any other world file can be dropped onto the home page.'
     attributes:
-      TownTemplateId:
-        description: 'Key of the town: the id its town file states, and the file''s name without .town.json.'
+      WorldTemplateId:
+        description: 'Key of the world: the id its world file states, and the file''s name without .world.json.'
         range: string
         identifier: true
       Label:
-        description: The town's name, as home offers it.
+        description: The world's name, as home offers it.
         range: string
         required: true
       Description:
-        description: What the town is, in a sentence a person reads before picking it.
+        description: What the world is, in a sentence a person reads before picking it.
         range: string
         required: true
       File:
-        description: The town file, relative to the project's towns folder.
+        description: The world file, relative to the project's worlds folder.
         range: string
         required: true
       IsDefault:
-        description: The town a new person starts with, and the one the rulebook files hold as their version 1. Exactly one row says so.
+        description: The world a new person starts with, and the one the rulebook files hold as their version 1. Exactly one row says so.
         range: boolean
         required: true
       IsRandom:
-        description: 'The town begins differently each time it is started: its file names a pool of people, and who is in town and how they are related is drawn by chance.'
+        description: 'The world begins differently each time it is started: its file names a pool of people, and who is in the world and how they are related is drawn by chance.'
         range: boolean
         required: true
       SortOrder:
-        description: Position among the towns offered.
+        description: Position among the worlds offered.
         range: integer
         required: true
       WorldType:
-        description: 'The type of the open world the file holds: Town (a town, reasoned over step by step while it is small), Administration (the platform''s own catalog: visualizers, widgets, stories, engines) or Process (no street and no people as such: steps, the skills they need, which leads to which). A file that says no type is a Town.'
+        description: 'The type of the open world the file holds: World (a world, reasoned over step by step while it is small), Administration (the platform''s own catalog: visualizers, widgets, stories, engines) or Process (no street and no people as such: steps, the skills they need, which leads to which). A file that says no type is a Town.'
         range: string
         required: true
       Name:
-        description: Order 1. The town's name.
+        description: Order 1. The world's name.
         range: string
         annotations:
           erb:fieldType: calculated
           erb:nullable: false
           erb:formula: ={{Label}}
   RulebookVersions:
-    description: 'The versions of the rulebook after version 1, one row per version. Version 1 is this rulebook file, what the platform builds; every later version is a Save in the app, kept here, in the app''s own database, and never in this file. A database the build loads again from this file has none (Dev''s versions go with it); a published stage''s database keeps its own. The app reads them from the view and writes the base table, and keeps the table out of the town: its rows are no change to save, no engine mirrors them, and Excel and the concept form leave it out. Make v1 writes a version into the rulebook file as the new version 1.'
+    description: 'The versions of the rulebook after version 1, one row per version. Version 1 is this rulebook file, what the platform builds; every later version is a Save in the app, kept here, in the app''s own database, and never in this file. A database the build loads again from this file has none (Dev''s versions go with it); a published stage''s database keeps its own. The app reads them from the view and writes the base table, and keeps the table out of the world: its rows are no change to save, no engine mirrors them, and Excel and the concept form leave it out. Make v1 writes a version into the rulebook file as the new version 1.'
     attributes:
       RulebookVersionId:
         description: 'Key of the row: an id the app gives each saved version.'
@@ -2455,13 +2455,13 @@ classes:
         description: The version the rows were changed from when this one was saved.
         range: integer
       Engine:
-        description: 'The engine the town was computed by when this version was saved (an Engines row): the engine it runs on when it is opened again, unless another is picked. Blank on a version saved before this was kept: it then runs on the default engine.'
+        description: 'The engine the world was computed by when this version was saved (an Engines row): the engine it runs on when it is opened again, unless another is picked. Blank on a version saved before this was kept: it then runs on the default engine.'
         range: Engines
-      Town:
-        description: 'The town this is a version of (a Towns row), when the site keeps towns for the people who sign in: Number then counts within that town. Blank: a version of the site''s own one town.'
-        range: Towns
+      World:
+        description: 'The world this is a version of (a Worlds row), when the site keeps worlds for the people who sign in: Number then counts within that world. Blank: a version of the site''s own one world.'
+        range: Worlds
       IsTemplate:
-        description: Whether this version is offered to everybody as a template to start a new town from. Only an admin marks one.
+        description: Whether this version is offered to everybody as a template to start a new world from. Only an admin marks one.
         range: boolean
       SetAsideAt:
         description: 'Blank while the row is a version. Set when Make v1 made a version the new version 1: the versions kept until then are set aside, not deleted, and the Versions page no longer lists them.'
@@ -2477,7 +2477,7 @@ classes:
           erb:nullable: false
           erb:formula: =CONCAT("v", {{Number}})
   RulebookEdits:
-    description: 'The edits made to the rows since they were last a saved version, one row per changed row, so that Undo and Redo can take them back and forward change by change. The rows themselves are in the running app (they are the unsaved changes); this is their record, kept in the app''s own database beside the versions, and never in this file. A Save, a Discard, a Switch, a file taken in and a database loaded again start the record over. The app reads and writes it with plain SQL and keeps the table out of the town: its rows are no change to save, no engine mirrors them, and Excel and the concept form leave it out.'
+    description: 'The edits made to the rows since they were last a saved version, one row per changed row, so that Undo and Redo can take them back and forward change by change. The rows themselves are in the running app (they are the unsaved changes); this is their record, kept in the app''s own database beside the versions, and never in this file. A Save, a Discard, a Switch, a file taken in and a database loaded again start the record over. The app reads and writes it with plain SQL and keeps the table out of the world: its rows are no change to save, no engine mirrors them, and Excel and the concept form leave it out.'
     attributes:
       RulebookEditId:
         description: 'Key of the row: an id the app gives each edit.'
@@ -3175,32 +3175,32 @@ classes:
       SQLTarget:
         description: Empty or Postgres.
         range: string
-  Towns:
-    description: 'A person''s towns (SAAS-PLAN.md). A town is a list of versions (RulebookVersions rows whose Town is this row): each a snapshot of the whole town at a moment, shown at home as a house. The rows are kept in the site''s own database, like RulebookVersions; the rulebook file holds none.'
+  Worlds:
+    description: 'A person''s worlds (SAAS-PLAN.md). A world is a list of versions (RulebookVersions rows whose World is this row): each a snapshot of the whole world at a moment, shown at home as a house. The rows are kept in the site''s own database, like RulebookVersions; the rulebook file holds none.'
     attributes:
-      TownId:
-        description: 'Key of the town: made when the town is.'
+      WorldId:
+        description: 'Key of the world: made when the world is.'
         range: string
         identifier: true
       Name:
-        description: Order 1. The town as it is named.
+        description: Order 1. The world as it is named.
         range: string
         annotations:
           erb:fieldType: calculated
           erb:nullable: false
           erb:formula: ={{Label}}
       Label:
-        description: The town's name, as its owner sees it at home.
+        description: The world's name, as its owner sees it at home.
         range: string
         required: true
       AppUser:
-        description: The person whose town it is (an AppUsers row). Only that person sees it and opens its versions.
+        description: The person whose world it is (an AppUsers row). Only that person sees it and opens its versions.
         range: AppUsers
         required: true
       CreatedAt:
-        description: When the town was made.
+        description: When the world was made.
         range: datetime
         required: true
       StartedFrom:
-        description: 'What the town was started from: the name of the template its first version was copied from.'
+        description: 'What the world was started from: the name of the template its first version was copied from.'
         range: string

@@ -1,6 +1,6 @@
 # Effortless Open Worlds
 
-**An Open World Editor.** A world (a town, a repair shop, a railway, a kitchen, a process) is kept as **one
+**An Open World Editor.** A world (a world, a repair shop, a railway, a kitchen, a process) is kept as **one
 rulebook**: the facts somebody stated, the rules that draw conclusions from them, and values worked out by
 formulas. Three engines generated from that rulebook compute it (TypeScript, Postgres, OWL and SHACL rules) and
 are held to the same answer. The HermiT reasoner checks the conclusions, and any number of views show the world.
@@ -54,7 +54,7 @@ that rule read, down to the facts somebody stated ([The tools and the engines](d
 
 ## Worlds, and what a world says that nothing draws
 
-A world has a **type**. **Town** is the first: families, schools, a street. **Administration** is the second: the
+A world has a **type**. **World** is the first: families, schools, a street. **Administration** is the second: the
 platform's own catalog of visualizers and engines, held as a world that an admin edits like any other.
 **Process** is the third: steps, the skills they need, what leads to what. Fourteen worlds come with it, and each
 chooses its own row of views.
@@ -89,7 +89,7 @@ Dated figures: [How it is checked](docs/checks.md) has every test, [For ontologi
 HermiT numbers in full.
 
 - **Against HermiT.** HermiT is a reasoner that knows nothing of this project. On 2026-12-01 it read the exported
-  OWL of 128 random towns, with axioms added at random and rules switched on and off. In 124 of the towns HermiT
+  OWL of 128 random worlds, with axioms added at random and rules switched on and off. In 124 of the worlds HermiT
   and the rulebook held exactly the same facts. In the other 4, HermiT also concluded links from a thing to
   itself, which this rulebook never concludes. Once those links were stated, the two
   agreed fact for fact. The defined classes are also held to HermiT, at every setting, on every built-in world.
@@ -144,7 +144,7 @@ Pick who you are at the door, then start a world. The Excel and LinkML files nee
 | [Worlds and visualizers](docs/worlds.md) | The types, the built-in worlds, the visualizers. |
 | [Formats and round trips](docs/formats.md) | Each format both ways: what comes back, is carried, is refused. |
 | [The street](docs/street.md) | The first visualizer: what it draws. |
-| [Towns and versions](docs/towns-and-versions.md) | A world is a file; every Save is a version. |
+| [Worlds and versions](docs/worlds-and-versions.md) | A world is a file; every Save is a version. |
 | [The tools and the engines](docs/tools-and-engines.md) | The engines, Compare, the explainer and its witness. |
 | [How it is checked](docs/checks.md) | HermiT, the engines, the harness. |
 | [For ontologists](docs/ontologists.md) | The OWL mapping, how it reasons, where it differs from OWL. |
@@ -153,14 +153,14 @@ Pick who you are at the door, then start a world. The Excel and LinkML files nee
 | [Building and running](docs/building.md) | The build, the database, the tests. |
 | [Where it came from](docs/origin.md) | The explainer this began as a rebuild of, and what was added. |
 
-What is still being built: [TOWNS-PLAN.md](TOWNS-PLAN.md), and the hosted service (sign in, your own worlds and
+What is still being built: [WORLDS-PLAN.md](WORLDS-PLAN.md), and the hosted service (sign in, your own worlds and
 versions, an engine per person) in [SAAS-PLAN.md](SAAS-PLAN.md).
 
 ## Credits and license
 
 It began as a rebuild of Jessica Talisman's interactive ontology explainer, the companion to her article
 [What is an Ontology?](https://jessicatalisman.substack.com/p/what-is-an-ontology). The idea of teaching an
-ontology through a town, and the five rules the model starts from, are hers. [Where it came from](docs/origin.md)
+ontology through a world, and the five rules the model starts from, are hers. [Where it came from](docs/origin.md)
 says what is hers and what was added. It is built with the Effortless Rulebook methodology
 ([effortless-rulebooks](https://github.com/effortlessapi/effortless-rulebooks)). The code is under the
 [MIT License](LICENSE).

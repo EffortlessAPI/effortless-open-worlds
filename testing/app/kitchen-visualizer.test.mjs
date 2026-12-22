@@ -1,5 +1,5 @@
-// The Kitchen (app/public/v2/kitchen/), a visualizer of a world of type Town: a restaurant kitchen drawn from GET /api/town, with the terms it draws bound by
-// the platform's catalog (towns/administration.town.json: the Kitchen's widgets). The Corner Kitchen (towns/corner-kitchen.town.json) is the built-in town
+// The Kitchen (app/public/v2/kitchen/), a visualizer of a world of type Town: a restaurant kitchen drawn from GET /api/world, with the terms it draws bound by
+// the platform's catalog (worlds/administration.world.json: the Kitchen's widgets). The Corner Kitchen (worlds/corner-kitchen.world.json) is the built-in the world
 // that shows it: what each cook needs and which suppliers each dish depends on are property chains, where an ingredient comes from is partly the Inverse
 // rule's, and who is a cook, a dish or a supplier is the Subclass rule's.
 // Run: node --test testing/app/kitchen-visualizer.test.mjs        (ports 44051-44059)
@@ -8,20 +8,20 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { PROJECT, startApp, committedHub, tempDir } from '../her-app/lib.mjs';
-import { townRows } from '../../app/lib/townfile.mjs';
-import { layTown } from '../../app/lib/laytown.mjs';
+import { worldRows } from '../../app/lib/worldfile.mjs';
+import { layWorld } from '../../app/lib/layworld.mjs';
 import { kitchenPlan } from '../../app/public/v2/kitchen/plan.js';
 import { openPage } from './browser.mjs';
 
 const SHOTS = process.env.KITCHEN_SHOTS || path.join(tempDir('kitchen-shots-'));
 const shot = (page, name) => { fs.mkdirSync(SHOTS, { recursive: true }); return page.shot(path.join(SHOTS, name), { width: 1500, height: 900 }); };
 
-// The Corner Kitchen, laid over a copy of the build's rulebook file: the rows a copy of the site is handed its town by.
+// The Corner Kitchen, laid over a copy of the build's rulebook file: the rows a copy of the site is handed its world by.
 function cornerKitchen() {
   const hubPath = path.join(tempDir('kitchen-'), 'effortless-rulebook.json');
   fs.copyFileSync(committedHub(), hubPath);
-  const rows = townRows(fs.readFileSync(path.join(PROJECT, 'towns', 'corner-kitchen.town.json'), 'utf8'), hubPath);
-  layTown({ hubPath, town: Object.fromEntries(Object.entries(rows).map(([name, data]) => [name, { data }])) });
+  const rows = worldRows(fs.readFileSync(path.join(PROJECT, 'worlds', 'corner-kitchen.world.json'), 'utf8'), hubPath);
+  layWorld({ hubPath, world: Object.fromEntries(Object.entries(rows).map(([name, data]) => [name, { data }])) });
   return hubPath;
 }
 const plan = (page) => page.run('window.kitchen.plan()');
@@ -91,10 +91,10 @@ test('The Corner Kitchen: each cook at a stove with what the chains say they nee
     await page.run('document.querySelector("#late .late-arrives").click()');
     await page.until('!window.kitchen.lateNow().length', 'nothing late');
     assert.deepEqual(await page.run('window.kitchen.atRisk()'), []);
-    assert.ok((await app.api('GET', '/api/town')).values.some((v) => v.individual === 'GreenAcre' && v.property === 'hasArrived' && String(v.value) === 'true'), 'one stated fact: it has arrived');
+    assert.ok((await app.api('GET', '/api/world')).values.some((v) => v.individual === 'GreenAcre' && v.property === 'hasArrived' && String(v.value) === 'true'), 'one stated fact: it has arrived');
 
     // A fact changed elsewhere is drawn again within seconds: the soup needs pastry too, so it depends on the bakery and Mara still does.
-    await app.api('POST', '/api/town/edit', { ops: [{ op: 'state', subject: 'TomatoSoup', property: 'needs', object: 'Pastry' }] });
+    await app.api('POST', '/api/world/edit', { ops: [{ op: 'state', subject: 'TomatoSoup', property: 'needs', object: 'Pastry' }] });
     await page.until('window.kitchen.plan().dishes.find((d) => d.id === "TomatoSoup").dependsOn.includes("CrumbBakery")', 'the soup depends on the bakery');
     assert.ok(await page.run('!!document.querySelector(".dish[data-dish=TomatoSoup] [data-chip=Pastry]")'));
 
@@ -104,8 +104,8 @@ test('The Corner Kitchen: each cook at a stove with what the chains say they nee
     await page.drag(chip[0], chip[1], bin[0], bin[1], { steps: 12 });
     await page.until('!window.kitchen.plan().dishes.find((d) => d.id === "PlumTart").needs.includes("Pastry")', 'the tart without pastry');
     assert.deepEqual((await dishOf(page, 'PlumTart')).dependsOn, ['GreenAcre']);
-    let town = await app.api('GET', '/api/town');
-    assert.ok(!town.links.some((l) => l.subject === 'PlumTart' && l.property === 'needs' && l.object === 'Pastry'), 'taken back in the town');
+    let world = await app.api('GET', '/api/world');
+    assert.ok(!world.links.some((l) => l.subject === 'PlumTart' && l.property === 'needs' && l.object === 'Pastry'), 'taken back in the world');
 
     // A cook dragged onto a dish does nothing: a dish is handed TO a cook, never the cook onto the dish.
     const theo = await centre(page, '.cook[data-cook=Theo] .ring');
@@ -119,8 +119,8 @@ test('The Corner Kitchen: each cook at a stove with what the chains say they nee
     await page.until('window.kitchen.plan().dishes.find((d) => d.id === "TomatoSoup").cookedBy.join() === "Theo"', 'the soup is Theo\'s');
     assert.ok((await cookOf(page, 'Theo')).needs.includes('Pastry'), 'Theo needs the pastry now');
     assert.ok(!(await cookOf(page, 'Mara')).cooks.includes('TomatoSoup'), 'and Mara no longer cooks the soup');
-    town = await app.api('GET', '/api/town');
-    assert.ok(town.links.some((l) => l.subject === 'Theo' && l.property === 'cooks' && l.object === 'TomatoSoup' && l.stated), 'stated in the town');
+    world = await app.api('GET', '/api/world');
+    assert.ok(world.links.some((l) => l.subject === 'Theo' && l.property === 'cooks' && l.object === 'TomatoSoup' && l.stated), 'stated in the world');
     await settled(page, 'TomatoSoup');
     const [at, stove] = [await page.run('window.kitchen.at("TomatoSoup")'), await page.run('window.kitchen.stoveAt("Theo")')];
     assert.ok(at.x >= stove.x && at.x <= stove.x + stove.w, 'the soup is under Theo\'s stove');
@@ -141,7 +141,7 @@ test('The Corner Kitchen: each cook at a stove with what the chains say they nee
     await new Promise((r) => setTimeout(r, 1500));
     await shot(page, 'kitchen-after.png');
     assert.deepEqual(await page.errors(), []);
-    // The same kitchen as the first stop's left side, beside the town's graph.
+    // The same kitchen as the first stop's left side, beside the world's graph.
     const stop = await openPage('http://127.0.0.1:44051/v2/?stop=street&visualizer=Kitchen');
     try {
       await stop.until(`(() => { const d = document.getElementById('stop-editor').contentDocument; return d && d.defaultView.kitchen?.plan()?.dishes.length === 2; })()`, 'the kitchen in the left frame');
@@ -157,15 +157,15 @@ test('the rules visibly matter: with Subclass off nothing is a cook or a dish; w
   const page = await openPage('http://127.0.0.1:44052/v2/kitchen/');
   try {
     await page.until('window.kitchen?.plan()?.dishes.length === 2', 'the dishes');
-    await app.api('POST', '/api/town/edit', { ops: [{ op: 'rule', rule: 'chain', on: false }] });
+    await app.api('POST', '/api/world/edit', { ops: [{ op: 'rule', rule: 'chain', on: false }] });
     await page.until('window.kitchen.plan().dishes.every((d) => !d.dependsOn.length)', 'no dish depends on a supplier');
     assert.ok(await page.run('window.kitchen.plan().cooks.every((c) => !c.needs.length)'), 'and no cook needs an ingredient');
     assert.ok(await page.run('[...document.querySelectorAll(".ticket .ticket-none")].length === 2'), 'each ticket says no supplier is known');
     assert.equal(await page.run('document.querySelectorAll(".thing.stepback").length'), 0, 'a late van dims nothing: what is at risk is marked, the rest stays readable');
-    await app.api('POST', '/api/town/edit', { ops: [{ op: 'rule', rule: 'chain', on: true }, { op: 'rule', rule: 'subclass', on: false }] });
+    await app.api('POST', '/api/world/edit', { ops: [{ op: 'rule', rule: 'chain', on: true }, { op: 'rule', rule: 'subclass', on: false }] });
     await page.until('window.kitchen.plan().dishes.length === 0 && window.kitchen.plan().cooks.length === 0', 'no dishes and no cooks');
     assert.ok(await page.run('window.kitchen.plan().carried.some((c) => c.id === "Mara")'), 'Mara is carried: nothing concludes she is a cook');
-    await app.api('POST', '/api/town/edit', { ops: [{ op: 'rule', rule: 'subclass', on: true }, { op: 'rule', rule: 'inverse', on: false }] });
+    await app.api('POST', '/api/world/edit', { ops: [{ op: 'rule', rule: 'subclass', on: true }, { op: 'rule', rule: 'inverse', on: false }] });
     await page.until('window.kitchen.plan().dishes.length === 2 && !window.kitchen.plan().dishes.find((d) => d.id === "PlumTart").cookedBy.length', 'the tickets without their cooks');
     assert.deepEqual((await dishOf(page, 'PlumTart')).cookedBy, [], 'Mara\'s tart has no cook on its ticket: she is stated to cook it, from her end');
     assert.deepEqual((await dishOf(page, 'PlumTart')).dependsOn, ['GreenAcre'], 'and no bakery: the pastry comes from it only by the inverse');
@@ -179,11 +179,11 @@ test('a world with no kitchen opens, says so in words, and lists everything it c
   const app = await startApp({ port: 44053 });
   const page = await openPage('http://127.0.0.1:44053/v2/kitchen/');
   try {
-    const town = await app.api('GET', '/api/town');
+    const world = await app.api('GET', '/api/world');
     await page.until('window.kitchen?.plan() && !document.getElementById("note").hidden', 'the note');
-    assert.match(await page.run('document.getElementById("note").textContent'), new RegExp(`^${town.world.Label} has no kitchen`));
+    assert.match(await page.run('document.getElementById("note").textContent'), new RegExp(`^${world.world.Label} has no kitchen`));
     assert.equal(await page.run('document.querySelectorAll(".dish, .cook, .ingredient, .van").length'), 0, 'nothing drawn as what it is not');
-    assert.equal(await page.run('document.querySelectorAll("#carried-things [data-unknown]").length'), town.individuals.length, 'every individual is listed as carried');
+    assert.equal(await page.run('document.querySelectorAll("#carried-things [data-unknown]").length'), world.individuals.length, 'every individual is listed as carried');
     assert.ok(await page.run('document.querySelectorAll("#carried-kinds .carried-kind").length') > 0, 'and its kinds of fact');
     await shot(page, 'kitchen-none.png');
     assert.deepEqual(await page.errors(), []);
@@ -192,9 +192,9 @@ test('a world with no kitchen opens, says so in words, and lists everything it c
 
 test('the Kitchen is one + away on a world of type Town, and a tab once installed', { timeout: 120000 }, async () => {
   const app = await startApp({ port: 44054 });
-  // (the tests' town names no views, and its type suggests the Street and the forms: the Kitchen is one + away, and installed here; owner, 2026-12-20)
+  // (the tests' world names no views, and its type suggests the Street and the forms: the Kitchen is one + away, and installed here; owner, 2026-12-20)
   assert.ok((await app.api('GET', '/api/views')).available.some((v) => v.id === 'Kitchen'), 'the + offers the Kitchen');
-  await app.api('POST', '/api/town/edit', { ops: [{ op: 'view', id: 'Kitchen', on: true, at: 1 }] });
+  await app.api('POST', '/api/world/edit', { ops: [{ op: 'view', id: 'Kitchen', on: true, at: 1 }] });
   const page = await openPage('http://127.0.0.1:44054/v2/?stop=street&visualizer=Kitchen');
   try {
     const { type, visualizers } = await app.api('GET', '/api/visualizers');

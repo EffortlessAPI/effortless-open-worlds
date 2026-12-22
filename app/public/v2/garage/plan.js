@@ -1,6 +1,6 @@
-// The Garage's plan: what of a world it draws, and where each thing stands. Pure: the world's own answer (GET /api/town) and the catalog's bindings of
+// The Garage's plan: what of a world it draws, and where each thing stands. Pure: the world's own answer (GET /api/world) and the catalog's bindings of
 // the Garage's widgets (GET /api/visualizers/Garage: widgets) in, the plan out. It names no class and no property: every term it reads is a role of one of
-// its widgets, as the catalog binds it (towns/administration.town.json: `Workshop binds garage=Garage`, ...). It concludes nothing either: who is of which
+// its widgets, as the catalog binds it (worlds/administration.world.json: `Workshop binds garage=Garage`, ...). It concludes nothing either: who is of which
 // class and which links hold are the world's answer (stated, or concluded by a rule that is on), read as they are.
 //
 //   Workshop       a garage (garage) and the bays it has (bay, hasBay); a mechanic with nothing to repair stands at the bench of the garage they work at (worksAt)

@@ -1,5 +1,5 @@
 // The Board is an editor (owner, 2026-12-21: "the picture is the editor"). Each gesture is one change of the world, said as the facts it is through
-// POST /api/town/edit, and the drop hint says the fact before the button is let go. Real drags in headless Chrome, on the tests' town:
+// POST /api/world/edit, and the drop hint says the fact before the button is let go. Real drags in headless Chrome, on the tests' world:
 //  - a box dragged onto another asks which kind of fact joins them (a menu), states the one chosen; the hint says the fact first;
 //  - a fact stated already is offered to be taken back by the same gesture;
 //  - an arrow clicked is picked and its cross takes the stated fact away; an arrow the world concluded has a cross that takes nothing;
@@ -23,7 +23,7 @@ const open = async () => {
   await page.until('document.querySelectorAll(".box").length >= 8 && document.querySelectorAll("path.arrow").length > 0', 'the board');
   return page;
 };
-const links = async () => (await app.api('GET', '/api/town')).links;
+const links = async () => (await app.api('GET', '/api/world')).links;
 const stated = async (s, p, o) => (await links()).some((l) => l.subject === s && l.property === p && l.object === o && l.stated);
 const menuButton = (text) => `(() => { const b = [...document.querySelectorAll('#board-menu button')].find((x) => x.textContent.trim() === ${JSON.stringify(text)}); if (!b) return null; const r = b.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; })()`;
 
@@ -45,7 +45,7 @@ test('a box dragged onto another asks which fact joins them, says it first, and 
     await page.until('[...document.querySelectorAll("path.arrow")].some((p) => p.dataset.subject === "Otto" && p.dataset.object === "Tessa" && p.dataset.property === "isFriendOf")', 'the arrow drawn');
     assert.ok(await stated('Otto', 'isFriendOf', 'Tessa'), 'the world holds the fact');
     assert.deepEqual(await page.errors(), []);
-  } finally { await page.close(); await app.api('POST', '/api/town/edit', { ops: [{ op: 'unstate', subject: 'Otto', property: 'isFriendOf', object: 'Tessa' }] }); }
+  } finally { await page.close(); await app.api('POST', '/api/world/edit', { ops: [{ op: 'unstate', subject: 'Otto', property: 'isFriendOf', object: 'Tessa' }] }); }
 });
 
 test('the same gesture over a fact stated already offers to take it back', { timeout: 180000 }, async () => {
@@ -62,7 +62,7 @@ test('the same gesture over a fact stated already offers to take it back', { tim
     await page.click(b.x, b.y);
     await page.until('!document.querySelector("path.arrow[data-subject=Donny][data-object=Dax][data-property=isFriendOf]")', 'the arrow gone');
     assert.ok(!(await stated('Donny', 'isFriendOf', 'Dax')));
-  } finally { await page.close(); await app.api('POST', '/api/town/edit', { ops: [{ op: 'state', subject: 'Donny', property: 'isFriendOf', object: 'Dax' }] }); }
+  } finally { await page.close(); await app.api('POST', '/api/world/edit', { ops: [{ op: 'state', subject: 'Donny', property: 'isFriendOf', object: 'Dax' }] }); }
 });
 
 test('an arrow clicked is picked and its cross takes a stated fact away; a concluded arrow has a cross that takes nothing', { timeout: 180000 }, async () => {
@@ -78,12 +78,12 @@ test('an arrow clicked is picked and its cross takes a stated fact away; a concl
     await page.click(x.x, x.y);
     await page.until('!document.querySelector("path.arrow[data-subject=Martin][data-object=Donny][data-property=isParentOf]")', 'the arrow taken away');
     assert.ok(!(await stated('Martin', 'isParentOf', 'Donny')), 'the world no longer holds the fact');
-    await app.api('POST', '/api/town/edit', { ops: [{ op: 'state', subject: 'Martin', property: 'isParentOf', object: 'Donny' }] });
+    await app.api('POST', '/api/world/edit', { ops: [{ op: 'state', subject: 'Martin', property: 'isParentOf', object: 'Donny' }] });
     await page.run('window.board.look()');
     // a concluded fact: its cross is drawn differently and does nothing
-    const town = await app.api('GET', '/api/town');
-    const c = town.links.find((l) => l.concluded && !l.stated);
-    assert.ok(c, 'the town has a concluded link');
+    const world = await app.api('GET', '/api/world');
+    const c = world.links.find((l) => l.concluded && !l.stated);
+    assert.ok(c, 'the world has a concluded link');
     // (a concluded arrow often lies over its stated mirror: take one whose middle is its own)
     const cm = await page.run(`(() => { const c = document.querySelector('svg#board').getScreenCTM(); for (const p of document.querySelectorAll('path.arrow.concluded')) {
       const hit = document.querySelector('path.arrow-hit[data-key="' + p.dataset.subject + '|' + p.dataset.property + '|' + p.dataset.object + '"]'), m = hit.getPointAtLength(hit.getTotalLength() / 2), pt = { x: m.x * c.a + c.e, y: m.y * c.d + c.f };
@@ -91,20 +91,20 @@ test('an arrow clicked is picked and its cross takes a stated fact away; a concl
     assert.ok(cm, 'a concluded arrow can be pointed at');
     await page.click(cm.x, cm.y);
     await page.until('document.querySelector(".arrow-x.concluded")', 'a cross that says the fact follows from others');
-    const before = (await app.api('GET', '/api/town')).totals.CountOfStatedFacts;
+    const before = (await app.api('GET', '/api/world')).totals.CountOfStatedFacts;
     const cx = await page.run(at('.arrow-x.concluded'));
     await page.click(cx.x, cx.y);
     await new Promise((r) => setTimeout(r, 600));
-    assert.equal((await app.api('GET', '/api/town')).totals.CountOfStatedFacts, before, 'nothing was taken away');
+    assert.equal((await app.api('GET', '/api/world')).totals.CountOfStatedFacts, before, 'nothing was taken away');
     assert.deepEqual(await page.errors(), []);
   } finally { await page.close(); }
 });
 
 test('a box of the Unknown lane is dragged out of it onto a box and joined to it', { timeout: 180000 }, async () => {
-  await app.api('POST', '/api/town/edit', { ops: [{ op: 'join', label: 'Zed' }] });
+  await app.api('POST', '/api/world/edit', { ops: [{ op: 'join', label: 'Zed' }] });
   const page = await open();
   try {
-    const zed = (await app.api('GET', '/api/town')).individuals.find((i) => i.label === 'Zed').id;
+    const zed = (await app.api('GET', '/api/world')).individuals.find((i) => i.label === 'Zed').id;
     await page.until(`document.querySelector('.box[data-id="${zed}"]')`, 'Zed drawn');
     assert.ok(await page.run(`!!document.querySelector('.lane-title[data-lane="unknown"]')`), 'Zed is in the Unknown lane');
     const from = await page.run(box(zed)), to = await page.run(box('Otto'));
@@ -133,7 +133,7 @@ test('a box dragged onto the bin leaves the world', { timeout: 180000 }, async (
     assert.match(await page.run('document.getElementById("drop-hint").textContent'), /^Let go to take Dax out of the world$/);
     await page.click(bin.x, bin.y);
     await page.until('!document.querySelector(".box[data-id=Dax]")', 'Dax gone from the board');
-    assert.ok(!(await app.api('GET', '/api/town')).individuals.some((i) => i.id === 'Dax'), 'Dax left the world');
+    assert.ok(!(await app.api('GET', '/api/world')).individuals.some((i) => i.id === 'Dax'), 'Dax left the world');
     assert.deepEqual(await page.errors(), []);
   } finally { await page.close(); }
 });

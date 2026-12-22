@@ -24,6 +24,21 @@ export const UPGRADES = [
       return rows;
     },
   },
+  {
+    since: '2026-12-22',
+    what: 'a town became one type of world: the world row\'s TownId, TownDescription and TownSource are WorldId, WorldDescription and WorldSource, and a built-in world\'s portraits are keyed world:<id> (they were town:<id>)',
+    apply(rows) {
+      for (const g of rows.Graphs ?? []) {
+        for (const [was, now] of [['TownId', 'WorldId'], ['TownDescription', 'WorldDescription'], ['TownSource', 'WorldSource']]) {
+          if (was in g) { if (!(now in g)) g[now] = g[was]; delete g[was]; }
+        }
+      }
+      const page = (v) => (typeof v === 'string' && v.startsWith('town:') ? `world:${v.slice('town:'.length)}` : v);
+      for (const p of rows.Portraits ?? []) if ('Page' in p) p.Page = page(p.Page);
+      for (const thing of rows.Things ?? []) if ('PortraitPage' in thing) thing.PortraitPage = page(thing.PortraitPage);
+      return rows;
+    },
+  },
 ];
 
 export function upgraded(rows) {

@@ -97,7 +97,7 @@ test('the rounds, and what a new name adds, are the rulebook\'s and the generato
   const individuals = rows('Things').filter((t) => t.Kind === 'individual').length;
   assert.deepEqual([number(cast), Number(statements), Number(firings), ORDINALS.indexOf(which)], [individuals, rows('Statements').length, rows('Firings').length, individuals + 1]);
   // One more individual, through the app's own generator, on a copy of the committed rulebook.
-  const copy = path.join(tempDir('towns-readme-'), 'effortless-rulebook.json');
+  const copy = path.join(tempDir('worlds-readme-'), 'effortless-rulebook.json');
   fs.copyFileSync(committedHub(), copy);
   const ws = new Workspace(copy);
   const before = { s: ws.rows('Statements').length, f: ws.rows('Firings').length };
@@ -109,10 +109,10 @@ test('the rounds, and what a new name adds, are the rulebook\'s and the generato
   assert.deepEqual([ORDINALS.indexOf(whichAgain), Number(again), Number(againFirings)], [individuals + 1, Number(moreStatements), Number(moreFirings)]);
 });
 
-// Version 1 is whatever town was last made the starting point (2026-12-14: a town of six with three rules on, where the README still said
+// Version 1 is whatever world was last made the starting point (2026-12-14: a world of six with three rules on, where the README still said
 // "the ten teaching facts on, every rule off"). The sentence that says what the seed data is, is held to the rulebook like every count.
 test('the seed data: version 1\'s cast, its stated facts and the rules that are on', () => {
-  const [, cast, facts, on] = said(/The seed data \(version 1\) is a town of (\w+): (\w+) facts stated, with (.*?) rules? on\./, 'what the seed data is');
+  const [, cast, facts, on] = said(/The seed data \(version 1\) is a world of (\w+): (\w+) facts stated, with (.*?) rules? on\./, 'what the seed data is');
   const enabled = rows('Rules').filter((r) => r.IsEnabled).map((r) => r.Label);
   const listed = enabled.length ? `the ${enabled.length > 1 ? `${enabled.slice(0, -1).join(', ')} and ${enabled.at(-1)}` : enabled[0]}` : 'no';
   assert.deepEqual([number(cast), number(facts), on],

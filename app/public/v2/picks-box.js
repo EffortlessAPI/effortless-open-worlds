@@ -1,18 +1,18 @@
 // The picks of a world, as one box: the kinds of thing it includes, the kinds of fact it keeps, the rules that are on and the classes it works
-// out, grouped as the world's rows group them (TownTools.picks), with a Simple / Advanced switch (owner, 2026-12-18 of the street's gear; 2026-12-21:
+// out, grouped as the world's rows group them (WorldTools.picks), with a Simple / Advanced switch (owner, 2026-12-18 of the street's gear; 2026-12-21:
 // "the advanced version of the settings page has both the settings AND the rules ... just one nice blue button"). Simple shows the links and the
 // kinds of thing; Advanced adds the rules (small light-blue pills) and the classes the world works out (dashed lavender ones). Which of the two a
-// person looks at is theirs, kept in this browser (`towns.street.picks`), never the world's.
+// person looks at is theirs, kept in this browser (`worlds.street.picks`), never the world's.
 //
 // ONE box for every gear: the street's own (street/street.js, in its Ontology half) and the world bar's on every other visualizer and beside every
 // view (graph.js, `?frame=bar` and `?frame=graph`). Nothing here sends anything: `click` answers what a press in the box asks for (the changes, as
-// TownTools.pickOps says them, or "draw me again"), and the page sends them its own way.
-//   const box = PicksBox.make({ tools: TownTools, words: (key, values) => '...', wordsOr: (key, fallback) => '...' });
-//   el.innerHTML = box.html(view);                                    (the world's answer, GET /api/town)
+// WorldTools.pickOps says them, or "draw me again"), and the page sends them its own way.
+//   const box = PicksBox.make({ tools: WorldTools, words: (key, values) => '...', wordsOr: (key, fallback) => '...' });
+//   el.innerHTML = box.html(view);                                    (the world's answer, GET /api/world)
 //   const asked = box.click(view, event.target);                       null | { redraw: true } | { ops, also, ids, on }
 // Its looks are picks-box.css beside this file (loaded by `make`).
 (function (root, factory) { if (typeof module === 'object' && module.exports) module.exports = factory(); else root.PicksBox = factory(); })(this, function () {
-  const MODE = 'towns.street.picks';
+  const MODE = 'worlds.street.picks';
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   const mode = () => { try { return localStorage.getItem(MODE) === 'advanced' ? 'advanced' : 'simple'; } catch { return 'simple'; } };
   const setMode = (m) => { try { localStorage.setItem(MODE, m === 'advanced' ? 'advanced' : 'simple'); } catch { /* not kept */ } };
@@ -32,8 +32,8 @@
     const about = (p) => {
       if (p.heldBy.length && p.on) return words('pick-locked', { links: p.heldBy.join(', ') });
       const needs = p.needs.map((id) => last.byId.get(id)?.label).filter(Boolean);
-      const what = p.kind === 'type' ? tools.articled(words(p.on ? 'class-in-title' : 'class-out-title', { name: p.label }), p.label) : p.about || (p.on ? '' : words('town-off-means'));
-      return [what, needs.length && p.kind !== 'rule' ? words('town-needs-hover', { rules: needs.join(', ') }) : ''].filter(Boolean).join(' ') || p.label;
+      const what = p.kind === 'type' ? tools.articled(words(p.on ? 'class-in-title' : 'class-out-title', { name: p.label }), p.label) : p.about || (p.on ? '' : words('world-off-means'));
+      return [what, needs.length && p.kind !== 'rule' ? words('world-needs-hover', { rules: needs.join(', ') }) : ''].filter(Boolean).join(' ') || p.label;
     };
     // (the count, All and None are the kinds of fact and the classes the world works out: a kind of thing the world includes is switched by its own tick)
     const kept = () => last.all.filter((p) => p.kind !== 'rule' && p.kind !== 'type');
@@ -45,8 +45,8 @@
       // violet rail. A person who only wants the basic settings sees the links alone (the rules still apply; they are just not listed).
       const advanced = mode() === 'advanced';
       const band = (kind, items) => (items.length ? `<div class="pk-row pk-row-${kind}">${items.map(chip).join('')}</div>` : '');
-      return `<div class="ss-picks"><div class="ss-head"><b>${esc(words('town-relationships-title').replace(/\s*\(.*\)\s*$/, ''))} <span class="ss-count">${keep.filter((p) => p.on).length} of ${keep.length}</span></b><span class="ss-bulk"><button type="button" class="linkish" data-picks-all title="${esc(words('props-all-title'))}">${esc(words('town-group-all'))}</button><button type="button" class="linkish" data-picks-none title="${esc(words('props-none-title'))}">${esc(words('town-group-none'))}</button></span></div><span class="ss-mode" role="group" aria-label="${esc(wordsOr('street-picks-mode', 'How much to show'))}"><button type="button" data-picks-mode="simple" aria-pressed="${!advanced}">${esc(wordsOr('street-picks-simple', 'Simple'))}</button><button type="button" data-picks-mode="advanced" aria-pressed="${advanced}">${esc(wordsOr('street-picks-advanced', 'Advanced'))}</button></span>` +
-        P.groups.map((g) => `<div class="pk-group" data-pick-group="${esc(g.id)}"><b class="pk-name" title="${esc(g.id === P.CARRIED ? words('town-group-carried-about') : g.id === P.KINDS ? words('props-kinds-title') : g.about)}">${esc(g.label ?? words(g.id === P.CARRIED ? 'town-group-carried' : g.id === P.KINDS ? 'props-kinds' : 'town-group-other'))}</b>${band('kinds', g.kinds)}${band('links', g.facts)}${advanced ? band('rules', g.rules) + band('classes', g.classes) : ''}</div>`).join('') + '</div>';
+      return `<div class="ss-picks"><div class="ss-head"><b>${esc(words('world-relationships-title').replace(/\s*\(.*\)\s*$/, ''))} <span class="ss-count">${keep.filter((p) => p.on).length} of ${keep.length}</span></b><span class="ss-bulk"><button type="button" class="linkish" data-picks-all title="${esc(words('props-all-title'))}">${esc(words('world-group-all'))}</button><button type="button" class="linkish" data-picks-none title="${esc(words('props-none-title'))}">${esc(words('world-group-none'))}</button></span></div><span class="ss-mode" role="group" aria-label="${esc(wordsOr('street-picks-mode', 'How much to show'))}"><button type="button" data-picks-mode="simple" aria-pressed="${!advanced}">${esc(wordsOr('street-picks-simple', 'Simple'))}</button><button type="button" data-picks-mode="advanced" aria-pressed="${advanced}">${esc(wordsOr('street-picks-advanced', 'Advanced'))}</button></span>` +
+        P.groups.map((g) => `<div class="pk-group" data-pick-group="${esc(g.id)}"><b class="pk-name" title="${esc(g.id === P.CARRIED ? words('world-group-carried-about') : g.id === P.KINDS ? words('props-kinds-title') : g.about)}">${esc(g.label ?? words(g.id === P.CARRIED ? 'world-group-carried' : g.id === P.KINDS ? 'props-kinds' : 'world-group-other'))}</b>${band('kinds', g.kinds)}${band('links', g.facts)}${advanced ? band('rules', g.rules) + band('classes', g.classes) : ''}</div>`).join('') + '</div>';
     }
     // A press in the box: the mode (draw again), a pick (its changes, with what it needs), All or None (every kind of fact and class, in one change).
     function click(view, target) {

@@ -1,6 +1,6 @@
 {
   "SSoTmeProjectId": "06cb7b60-d048-4ad0-864b-ab86fc599fa9",
-  "Name": "Effortless Towns, with a rulebook underneath",
+  "Name": "Effortless Open Worlds, with a rulebook underneath",
   "Description": "Jessica Talisman's interactive ontology explainer rebuilt on one rulebook: the same facts, rule switches and conclusions in Postgres, TypeScript, Python, Excel, OWL and documentation in 16 languages.",
   "ProjectSettings": [
     {
@@ -25,11 +25,11 @@
     },
     {
       "Name": "project-name",
-      "Value": "Effortless Towns, with a rulebook underneath"
+      "Value": "Effortless Open Worlds, with a rulebook underneath"
     },
     {
       "Name": "keepAcrossDatabaseReset",
-      "Value": "app_users,towns,rulebook_versions,auth.ml_key=replace"
+      "Value": "app_users,worlds,rulebook_versions,auth.ml_key=replace"
     }
   ],
   "ProjectTranspilers": [
@@ -53,56 +53,56 @@
     },
     {
       "IsSSoTTranspiler": false,
-      "Name": "towntables",
-      "RelativePath": "/town-tables",
+      "Name": "worldtables",
+      "RelativePath": "/world-tables",
       "CommandLine": "rulebook-to-ontology -i ../effortless-rulebook/effortless-rulebook.json -p direction=to-rulebook -p reasoning=true -p self_links=false -p property_switches=true",
       "IsDisabled": false,
       "LastVersionUsed": "v2026.12.21.2213",
       "LastUrl": "https://effortless-rulebook-to-ontology-v2026-12-21-2213-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
-      "Description": "The town as ordinary tables, written from the stored rulebook by the platform (town-tables/effortless-rulebook.rulebook.json): Individuals, a table for each property, and formulas that conclude what the ontology's axioms state (ontology-to-rulebook with reasoning; the transitive rule is a closure field). No rule is written here by hand: an axiom is its row of the stored rulebook, and a formula is what the tool makes of it. testing/tables/ holds its answers to the stored rulebook's own and to a reasoner's."
+      "Description": "The world as ordinary tables, written from the stored rulebook by the platform (world-tables/effortless-rulebook.rulebook.json): Individuals, a table for each property, and formulas that conclude what the ontology's axioms state (ontology-to-rulebook with reasoning; the transitive rule is a closure field). No rule is written here by hand: an axiom is its row of the stored rulebook, and a formula is what the tool makes of it. testing/tables/ holds its answers to the stored rulebook's own and to a reasoner's."
     },
     {
       "IsSSoTTranspiler": false,
-      "Name": "towntablestypescript",
-      "RelativePath": "/town-tables/effortless-typescript",
+      "Name": "worldtablestypescript",
+      "RelativePath": "/world-tables/effortless-typescript",
       "CommandLine": "rulebook-to-typescript -i ../effortless-rulebook.rulebook.json",
       "IsDisabled": false,
       "LastVersionUsed": "v2026.12.20.0412",
       "LastUrl": "https://effortless-rulebook-to-typescrip-v2026-12-20-0412-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
-      "Description": "The generated tables' TypeScript, where every engine of the platform looks for it (town-tables/ is laid out like any project the engines run: lib/tables-engine.mjs)."
+      "Description": "The generated tables' TypeScript, where every engine of the platform looks for it (world-tables/ is laid out like any project the engines run: lib/tables-engine.mjs)."
     },
     {
       "IsSSoTTranspiler": false,
-      "Name": "towntablesengine",
-      "RelativePath": "/town-tables/effortless-typescript",
+      "Name": "worldtablesengine",
+      "RelativePath": "/world-tables/effortless-typescript",
       "CommandLine": "-exec ../../tools/compile-tables-engine.mjs",
       "IsDisabled": false,
       "Description": "Compile the generated tables' TypeScript engine into its dist/, so the committed dist/ is always the committed sources' (tools/compile-tables-engine.mjs)."
     },
     {
       "IsSSoTTranspiler": false,
-      "Name": "towntablespostgres",
-      "RelativePath": "/town-tables/postgres-bootstrap",
-      "CommandLine": "rulebook-to-postgres -i ../effortless-rulebook.rulebook.json -p stage=dev -p database=erb_town_tables -p memo_closures=true",
+      "Name": "worldtablespostgres",
+      "RelativePath": "/world-tables/postgres-bootstrap",
+      "CommandLine": "rulebook-to-postgres -i ../effortless-rulebook.rulebook.json -p stage=dev -p database=erb_world_tables -p memo_closures=true",
       "IsDisabled": false,
       "LastVersionUsed": "v2026.12.20.1323",
       "LastUrl": "https://effortless-rulebook-to-postgres-v2026-12-20-1323-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
-      "Description": "The generated tables as a Postgres database: its tables, the vw_* views that compute every formula, and the script that loads them. The running app loads it into a database of its own when the town's tables are asked of Postgres (lib/tables-engine.mjs); no build step loads one."
+      "Description": "The generated tables as a Postgres database: its tables, the vw_* views that compute every formula, and the script that loads them. The running app loads it into a database of its own when the world's tables are asked of Postgres (lib/tables-engine.mjs); no build step loads one."
     },
     {
       "IsSSoTTranspiler": false,
-      "Name": "towntablesowl",
-      "RelativePath": "/town-tables/effortless-owl",
+      "Name": "worldtablesowl",
+      "RelativePath": "/world-tables/effortless-owl",
       "CommandLine": "rulebook-to-owl -i ../effortless-rulebook.rulebook.json",
       "IsDisabled": false,
       "LastVersionUsed": "v2026.12.20.0506",
       "LastUrl": "https://effortless-rulebook-to-owl-v2026-12-20-0506-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
-      "Description": "The generated tables as OWL and SHACL rules: what the rules engine runs when the town's tables are asked of it."
+      "Description": "The generated tables as OWL and SHACL rules: what the rules engine runs when the world's tables are asked of it."
     },
     {
       "IsSSoTTranspiler": false,
-      "Name": "towntablesxlsx",
-      "RelativePath": "/town-tables/workbook",
+      "Name": "worldtablesxlsx",
+      "RelativePath": "/world-tables/workbook",
       "CommandLine": "rulebook-to-xlsx -i ../effortless-rulebook.rulebook.json",
       "IsDisabled": false,
       "LastVersionUsed": "v2026.12.03.2331",
@@ -111,8 +111,8 @@
     },
     {
       "IsSSoTTranspiler": false,
-      "Name": "towntablesexplainerdag",
-      "RelativePath": "/town-tables/explainer",
+      "Name": "worldtablesexplainerdag",
+      "RelativePath": "/world-tables/explainer",
       "CommandLine": "rulebook-to-explainer-dag -i ../effortless-rulebook.rulebook.json -p languages=all",
       "IsDisabled": false,
       "LastVersionUsed": "v2026.12.20.1134",
@@ -121,8 +121,8 @@
     },
     {
       "IsSSoTTranspiler": false,
-      "Name": "towntablesexplainertypescript",
-      "RelativePath": "/town-tables/explainer/rulebook-explainer-dag/typescript",
+      "Name": "worldtablesexplainertypescript",
+      "RelativePath": "/world-tables/explainer/rulebook-explainer-dag/typescript",
       "CommandLine": "rulebook-to-typescript -i ../../../effortless-rulebook.rulebook.json",
       "IsDisabled": false,
       "LastVersionUsed": "v2026.12.20.0412",
@@ -131,13 +131,13 @@
     },
     {
       "IsSSoTTranspiler": false,
-      "Name": "towntableseditor",
-      "RelativePath": "/town-tables",
+      "Name": "worldtableseditor",
+      "RelativePath": "/world-tables",
       "CommandLine": "effortless-rulebook-editor -i effortless-rulebook.rulebook.json -p rulebookPath=effortless-rulebook.rulebook.json -p dockerfilePath=docker/Dockerfile",
       "IsDisabled": false,
       "LastVersionUsed": "v2026.12.18.1917",
       "LastUrl": "https://effortless-effortless-rulebook-e-v2026-12-18-1917-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
-      "Description": "The generated rulebook editor for the town's tables (the Rulebook stop). It is run on a copy of the tables in a folder of the running app's own (.run/tables-editor/), never on the build's file here."
+      "Description": "The generated rulebook editor for the world's tables (the Rulebook stop). It is run on a copy of the tables in a folder of the running app's own (.run/tables-editor/), never on the build's file here."
     },
     {
       "IsSSoTTranspiler": false,
@@ -211,13 +211,13 @@
     },
     {
       "IsSSoTTranspiler": false,
-      "Name": "townrulebooktodocumentation",
-      "RelativePath": "/app/public/town-docs",
-      "CommandLine": "rulebook-to-documentation -i ../../../town-tables/effortless-rulebook.rulebook.json -p languages=all -p rulespeak=true",
+      "Name": "worldrulebooktodocumentation",
+      "RelativePath": "/app/public/world-docs",
+      "CommandLine": "rulebook-to-documentation -i ../../../world-tables/effortless-rulebook.rulebook.json -p languages=all -p rulespeak=true",
       "IsDisabled": false,
       "LastVersionUsed": "v2026.12.04.1411",
       "LastUrl": "https://effortless-rulebook-to-documenta-v2026-12-04-1411-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
-      "Description": "The rules of the town's tables in plain language, in 16 languages, with the language picker (the Docs stop, /town-docs/documentation.html). The tables are the ones the step towntables writes from the stored rulebook, so every rule documented here is a formula the platform made from an axiom. Written inside the app's folder for the same reason as the ontology's: the page is large, is not committed, and a published stage makes it at publish."
+      "Description": "The rules of the world's tables in plain language, in 16 languages, with the language picker (the Docs stop, /world-docs/documentation.html). The tables are the ones the step worldtables writes from the stored rulebook, so every rule documented here is a formula the platform made from an axiom. Written inside the app's folder for the same reason as the ontology's: the page is large, is not committed, and a published stage makes it at publish."
     },
     {
       "IsSSoTTranspiler": false,

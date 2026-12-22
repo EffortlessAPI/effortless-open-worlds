@@ -10,7 +10,7 @@ read the note for an area before changing it. A new ruling goes here in a line o
 
 An editor for open worlds. A world is facts somebody stated, rules that conclude more, views that show them, and engines that
 compute them (generated TypeScript, Postgres views, OWL and SHACL rules), all of it rows of one rulebook. A world has a type:
-Town, Administration (the platform's own catalog, as a world) and Process so far. The product a person uses is the **Open World
+World, Administration (the platform's own catalog, as a world) and Process so far. The product a person uses is the **Open World
 Editor**; the project is **Effortless Open Worlds**. "Town" is the word for a world of type Town only.
 
 The README is the front page (under 12,000 characters, held by `readme.test.mjs`) and `docs/` the public detail, every page of
@@ -20,16 +20,16 @@ it linked from the README. `notes/` is working notes for whoever changes the cod
 
 - **One stored rulebook**: `effortless-rulebook/effortless-rulebook.json` (the ontology form). A version, Undo, a world file laid
   over the build: all are its stored rows. A rule is a row (an axiom, a rule's switch, a class definition), never code.
-- **The world as tables is written from it by the platform**, never by hand: `town-tables/` at build time, and for the live rows
+- **The world as tables is written from it by the platform**, never by hand: `world-tables/` at build time, and for the live rows
   on request (`app/lib/tables.mjs`, `tables-engine.mjs`). Every property is a table, every conclusion a formula, a transitive
   rule a `closure` field. What a page shows is what the tables conclude, on the engine the request names.
-- **A world is one file**, `towns/<id>.town.json`; `app/lib/townfile.mjs` is the one mapping both ways. The built-in worlds are
-  rows of `TownTemplates`. The platform carries what it does not model (`IsCarried`): nothing is dropped because nothing draws it.
-- **A page asks `GET /api/town` and changes the world with `POST /api/town/edit`**, each change said as the fact it is. A page
-  names properties and classes, never a table. A test does the same through `testing/app/town.mjs`.
+- **A world is one file**, `worlds/<id>.world.json`; `app/lib/worldfile.mjs` is the one mapping both ways. The built-in worlds are
+  rows of `WorldTemplates`. The platform carries what it does not model (`IsCarried`): nothing is dropped because nothing draws it.
+- **A page asks `GET /api/world` and changes the world with `POST /api/world/edit`**, each change said as the fact it is. A page
+  names properties and classes, never a table. A test does the same through `testing/app/world.mjs`.
 - **The app holds no rules.** If a page needs code that decides something about facts, the rulebook is missing a field. Words a
-  person reads are rows (`TownTexts`, `PageTexts`). What a picture draws is what the catalog says its visualizer implements.
-- **Every view is a visualizer of the catalog** (`towns/administration.town.json`, read by `app/lib/catalog.mjs`); a world names
+  person reads are rows (`WorldTexts`, `PageTexts`). What a picture draws is what the catalog says its visualizer implements.
+- **Every view is a visualizer of the catalog** (`worlds/administration.world.json`, read by `app/lib/catalog.mjs`); a world names
   its views (`__meta__` `world-views`). A visualizer is an editor: a gesture on the picture is one change of the world.
 - **A saved world is read in today's words**: when the platform renames something a saved version's rows say (a page's address,
   a table), an entry of `app/lib/upgrades.mjs` brings those rows level as they are read; nothing is written back. A page, a route
@@ -49,7 +49,7 @@ seconds of a change on each of the three engines, and they agree cell for cell.
   and reasons over them in rounds: the conceptually friendly form, and the default for a small world on every engine. Never
   delete it or make it optional. Its price is size (6 MB for ten individuals, growing with the cube).
 - Past the threshold there are no candidate rows: the stored rulebook holds what was stated, and the tables hold the
-  conclusions. The two forms are held to each other by `testing/tables/town-tables.test.mjs`; where they differ, the tables
+  conclusions. The two forms are held to each other by `testing/tables/world-tables.test.mjs`; where they differ, the tables
   are right.
 
 ## Building, running, testing
@@ -57,11 +57,11 @@ seconds of a change on each of the three engines, and they agree cell for cell.
 - **Build with `tools/build.sh`, and nothing else.** `effortless build -id <step>` runs every step, the database reset with it.
   From a session's shell: `export PATH="/usr/local/bin:/usr/local/share/dotnet:$PATH"` first (the CLI is a .NET program; the
   tests need the `python3` that has `psycopg2`, `rdflib` and `owlrl`).
-- **Never edit a build output**: `town-tables/`, `effortless-*/`, `postgres-bootstrap/`, `ontology/`, `linkml/`, `explainer/`,
-  `concept-rulebook/`, `app/public/rulespeak/`, `app/public/town-docs/`. Fix the rulebook, or the tool that wrote it.
+- **Never edit a build output**: `world-tables/`, `effortless-*/`, `postgres-bootstrap/`, `ontology/`, `linkml/`, `explainer/`,
+  `concept-rulebook/`, `app/public/rulespeak/`, `app/public/world-docs/`. Fix the rulebook, or the tool that wrote it.
 - **Tests run on demand**, the one that covers the change, before a commit. `node testing/run-all.mjs` runs every file one at a
   time (`--under 30` the quick ones, `--red` the ones red in the record, `--record` writes `testing/test-record.json`, which says
-  what is green and how long each takes). A test of behaviour starts from the tests' own world (`townHub()`, `startApp` in
+  what is green and how long each takes). A test of behaviour starts from the tests' own world (`worldHub()`, `startApp` in
   `testing/her-app/lib.mjs`), never from version 1; a temporary folder is `tempDir(prefix)`.
 - **On this machine you may always stop, build, test and start the app** (`./start.sh`, in the foreground, port 43210). An app a
   session starts has no chat (no `ANTHROPIC_API_KEY`: never read or set it): say so, and let the owner restart his own.
@@ -98,7 +98,7 @@ Kept until the owner says otherwise, each a name outside this repository's files
 
 | Before changing | Read |
 |---|---|
-| the stored rulebook, the tables, `/api/town`, class definitions, the Rulebook view's editor | [notes/one-rulebook-and-its-tables.md](notes/one-rulebook-and-its-tables.md) |
+| the stored rulebook, the tables, `/api/world`, class definitions, the Rulebook view's editor | [notes/one-rulebook-and-its-tables.md](notes/one-rulebook-and-its-tables.md) |
 | a world file, carried kinds, which kinds a world holds, the tests' world | [notes/worlds-are-files.md](notes/worlds-are-files.md) |
 | a visualizer, the views row, a hosted visualizer | [notes/visualizers-and-views.md](notes/visualizers-and-views.md) |
 | the engines, candidate rows, rounds, what the app may compute | [notes/engines-and-reasoning.md](notes/engines-and-reasoning.md) |
@@ -112,7 +112,7 @@ Kept until the owner says otherwise, each a name outside this repository's files
 | names, the namespace, standing alone | [notes/names-and-standing-alone.md](notes/names-and-standing-alone.md) |
 | (what is gone: the hand-written model, the four tabs) | [notes/history.md](notes/history.md) |
 
-`WORLDS-PLAN.md` is what is being done now (one app, one way of reasoning, "town" is "world"); `TOWNS-PLAN.md` and `SAAS-PLAN.md` are the plans before it. `FINDINGS.md` is the digest of the session this began from.
+`WORLDS-PLAN.md` is what is being done now (one app, one way of reasoning, "world" is "world"); `WORLDS-PLAN.md` and `SAAS-PLAN.md` are the plans before it. `FINDINGS.md` is the digest of the session this began from.
 
 ## Effortless Loops
 

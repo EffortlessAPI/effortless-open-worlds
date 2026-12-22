@@ -7,21 +7,21 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { PROJECT, startApp, committedHub, tempDir } from '../her-app/lib.mjs';
-import { townRows } from '../../app/lib/townfile.mjs';
-import { layTown } from '../../app/lib/laytown.mjs';
+import { worldRows } from '../../app/lib/worldfile.mjs';
+import { layWorld } from '../../app/lib/layworld.mjs';
 import { openPage } from './browser.mjs';
 
 function world(file) {
   const hubPath = path.join(tempDir('notes-'), 'effortless-rulebook.json');
   fs.copyFileSync(committedHub(), hubPath);
-  const rows = townRows(fs.readFileSync(path.join(PROJECT, 'towns', file), 'utf8'), hubPath);
-  layTown({ hubPath, town: Object.fromEntries(Object.entries(rows).map(([name, data]) => [name, { data }])) });
+  const rows = worldRows(fs.readFileSync(path.join(PROJECT, 'worlds', file), 'utf8'), hubPath);
+  layWorld({ hubPath, world: Object.fromEntries(Object.entries(rows).map(([name, data]) => [name, { data }])) });
   return hubPath;
 }
 const sections = `[...document.querySelectorAll('.world-notes section')].map((s) => [s.querySelector('h2').textContent, [...s.querySelectorAll('li')].map((li) => li.dataset.thing ?? li.querySelector('b').textContent)])`;
 
 test('the Garage has notes by class under it, and a line is the thing it is about: a click picks it', { timeout: 180000 }, async () => {
-  const app = await startApp({ port: 44121, env: { RULEBOOK_PATH: world('rosas-garage.town.json') } });
+  const app = await startApp({ port: 44121, env: { RULEBOOK_PATH: world('rosas-garage.world.json') } });
   const page = await openPage('http://127.0.0.1:44121/v2/garage/');
   try {
     await page.until('window.garage?.plan() && document.querySelectorAll(".world-notes section").length > 0', 'the notes');

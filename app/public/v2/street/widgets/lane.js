@@ -8,7 +8,7 @@ function drawGround() {
   const { L, layers } = S;
     // The main road is named for the street of the first house that says an address (owner, 2026-12-19: "make the main road the main street name, and then add the up
     // streets only when a house has a street name that is different than the first"); a house on any other street has a lane up from the road, named for it, to the
-    // left of the house (between the houses), its sign on a post. A house with no address, and every building (a building has none in the town), is on the main street.
+    // left of the house (between the houses), its sign on a post. A house with no address, and every building (a building has none in the world), is on the main street.
     const streetOf = (address) => (address ? String(address).replace(/^\s*\d+[\w-]*\s+/, '').trim() : '');
     const mainStreet = streetOf((L.houses.find((h) => streetOf(h.address)) || {}).address) || 'Main St';
     // The signs only explain the cross streets, so they are small and quiet (owner, 2026-12-19): 10 px, regular, no outline, a slim border.

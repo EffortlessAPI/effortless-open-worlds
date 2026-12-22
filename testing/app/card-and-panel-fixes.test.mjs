@@ -1,12 +1,12 @@
 // Four small things a film of the first stop found (2026-12-14): a card offers only what is ticked; a ring at the top of the "not linked yet" row can be
-// grabbed; the Town panel's header and message never cover the row scrolled under them.
+// grabbed; the World panel's header and message never cover the row scrolled under them.
 //
 // Run: node --test testing/app/card-and-panel-fixes.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { startApp } from '../her-app/lib.mjs';
 import { openPage } from './browser.mjs';
-import { townOf, isIn, CARD, showCard } from './town.mjs';
+import { worldOf, isIn, CARD, showCard } from './world.mjs';
 
 const PORT = 43691;
 
@@ -16,7 +16,7 @@ test('a card offers "has age" only while it is ticked; a ring at the top of the 
   const cards = await openPage(`http://127.0.0.1:${PORT}${CARD}`);
   try {
     await graph.size(1300, 1000);
-    await app.api('POST', '/api/town/reset/empty-town');
+    await app.api('POST', '/api/world/reset/empty-world');
     await graph.run(`location.reload()`);
     await new Promise((r) => setTimeout(r, 1200));
     await graph.until(`document.getElementById('join-open') && !document.getElementById('join-open').hidden`, 'the plus');
@@ -39,19 +39,19 @@ test('a card offers "has age" only while it is ticked; a ring at the top of the 
   } finally { await graph.close(); await cards.close(); app.stop(); }
 });
 
-test('the Town panel\'s header does not cover what is scrolled to the top of it', async () => {
+test('the World panel\'s header does not cover what is scrolled to the top of it', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT + 1 });
-  const page = await openPage(`http://127.0.0.1:${PORT + 1}/v2/graph.html?frame=town&backend=typescript`);
+  const page = await openPage(`http://127.0.0.1:${PORT + 1}/v2/graph.html?frame=world&backend=typescript`);
   try {
     await page.size(640, 764);
-    await app.api('POST', '/api/town/reset/empty-town');
+    await app.api('POST', '/api/world/reset/empty-world');
     await page.run(`location.reload()`);
     await new Promise((r) => setTimeout(r, 1200));
-    await page.until(`document.getElementById('town-save-name')`, 'the unsaved row');
+    await page.until(`document.getElementById('world-save-name')`, 'the unsaved row');
     // a saved version puts a message in the header; it is that message that covered the row scrolled under it
-    await page.run(`(() => { const n = document.getElementById('town-save-name'); n.value = 'a name'; n.dispatchEvent(new Event('input')); document.getElementById('town-save').click(); })()`);
+    await page.run(`(() => { const n = document.getElementById('world-save-name'); n.value = 'a name'; n.dispatchEvent(new Event('input')); document.getElementById('world-save').click(); })()`);
     await page.until(`(document.getElementById('message')?.textContent || '').trim().length > 0`, 'the message after Save');
-    const hits = await page.run(`(() => [...document.querySelectorAll('#town-pop [data-rule], #town-pop [data-define]')].slice(0, 6).map((el) => { const li = el.closest('li') || el;
+    const hits = await page.run(`(() => [...document.querySelectorAll('#world-pop [data-rule], #world-pop [data-define]')].slice(0, 6).map((el) => { const li = el.closest('li') || el;
       li.scrollIntoView({ block: 'start' }); const r = li.getBoundingClientRect(); const hit = document.elementFromPoint(r.left + 6, r.top + r.height / 2); return !!hit && li.contains(hit); }))()`);
     assert.ok(hits.length > 0 && hits.every(Boolean), `each pick scrolled to the top is what a click lands on (${hits})`);
   } finally { await page.close(); app.stop(); }
@@ -62,7 +62,7 @@ test('the Town panel\'s header does not cover what is scrolled to the top of it'
 test('a profile\'s values line up in one column, and a yes/no value is a tick box', async () => {
   const { startApp } = await import('../her-app/lib.mjs');
   const { openPage } = await import('./browser.mjs');
-  const { CARD, showCard, townOf, valueOf } = await import('./town.mjs');
+  const { CARD, showCard, worldOf, valueOf } = await import('./world.mjs');
   const port = 43905, app = await startApp({ engine: 'typescript', port });
   const page = await openPage(`http://127.0.0.1:${port}${CARD}`);
   try {
@@ -75,12 +75,12 @@ test('a profile\'s values line up in one column, and a yes/no value is a tick bo
     assert.equal(new Set(boxes.map((b) => b.left)).size, 1, `every box starts at one left edge: ${JSON.stringify(boxes)}`);
     assert.equal(new Set(texts.map((b) => b.width)).size, 1, `and the text boxes are one width: ${JSON.stringify(texts)}`);
     await page.click(...(await page.run(`(() => { const r = document.querySelector('#person-pop [data-value="isJuggler"]').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; })()`)));
-    for (let i = 0; i < 40 && valueOf(await townOf(app), 'Otto', 'isJuggler') !== true; i++) await new Promise((r) => setTimeout(r, 150));
-    assert.equal(valueOf(await townOf(app), 'Otto', 'isJuggler'), true, 'ticked, it is stated');
+    for (let i = 0; i < 40 && valueOf(await worldOf(app), 'Otto', 'isJuggler') !== true; i++) await new Promise((r) => setTimeout(r, 150));
+    assert.equal(valueOf(await worldOf(app), 'Otto', 'isJuggler'), true, 'ticked, it is stated');
     await page.until(`document.querySelector('#person-pop [data-value="isJuggler"]')?.checked === true`, 'and shown ticked');
     await page.click(...(await page.run(`(() => { const r = document.querySelector('#person-pop [data-value="isJuggler"]').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; })()`)));
-    for (let i = 0; i < 40 && valueOf(await townOf(app), 'Otto', 'isJuggler') !== null; i++) await new Promise((r) => setTimeout(r, 150));
-    assert.equal(valueOf(await townOf(app), 'Otto', 'isJuggler'), null, 'cleared, it is taken back');
+    for (let i = 0; i < 40 && valueOf(await worldOf(app), 'Otto', 'isJuggler') !== null; i++) await new Promise((r) => setTimeout(r, 150));
+    assert.equal(valueOf(await worldOf(app), 'Otto', 'isJuggler'), null, 'cleared, it is taken back');
   } finally { await page.close(); app.stop(); }
 });
 

@@ -3,12 +3,12 @@
 // let them be enabled"; "every visualizer can be added to any world - because it is truly an open world, from tip-to-tail").
 //
 // The views are the world's __meta__ row world-views (the view part of a saved world; none: the ones the catalog suggests for its type), written by the op
-// { op: 'view', id, on, at? } of POST /api/town/edit. Held here: the suggestion is the type's, as the catalog says it (the picture it opensIn, then what
+// { op: 'view', id, on, at? } of POST /api/world/edit. Held here: the suggestion is the type's, as the catalog says it (the picture it opensIn, then what
 // it startsWith: the Graph and the Ontology; owner, 2026-12-20: "a demo can start with one world, and add the [visualizers] themselves - rather than
 // having them pre-installed", and a world starts with "its domain-specific visualizer and the Graph, and the Ontology view"), the + offers what the
 // type offersNext first (Docs, then Discuss), and a built-in world made for one picture names its own (that picture first) and its own picture;
 // install, move and remove; the + is exactly the visualizers not installed; an
-// installed view is saved with a version and back after a switch, and taken back by Undo; it goes out in the town file and comes back; the line draws one
+// installed view is saved with a version and back after a switch, and taken back by Undo; it goes out in the world file and comes back; the line draws one
 // row of tabs with a + after the last, and the + and the tab's menu change it; F5 at a view's address comes back to it; and every visualizer of the
 // catalog opens with no error on a Town, an Administration and a Process world.
 //
@@ -18,8 +18,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { PROJECT, startApp, committedHub, tempDir } from '../her-app/lib.mjs';
-import { townRows, townFile } from '../../app/lib/townfile.mjs';
-import { layTown } from '../../app/lib/laytown.mjs';
+import { worldRows, worldFile } from '../../app/lib/worldfile.mjs';
+import { layWorld } from '../../app/lib/layworld.mjs';
 import { Workspace } from '../../app/lib/workspace.mjs';
 import { openPage } from './browser.mjs';
 import { shotsDir } from '../her-app/lib.mjs';
@@ -28,23 +28,23 @@ const SHOTS = shotsDir('G');
 const STARTS = ['Graph', 'OntologyEditor'];
 const shoot = async (page, name) => { if (fs.existsSync(SHOTS)) await page.shot(path.join(SHOTS, name)); };
 const ids = (body) => body.views.map((v) => v.id);
-const view = (app, ...ops) => app.api('POST', '/api/town/edit', { ops: ops.map((o) => ({ op: 'view', ...o })) });
-const catalog = () => JSON.parse(fs.readFileSync(path.join(PROJECT, 'towns/administration.town.json'), 'utf8'));
+const view = (app, ...ops) => app.api('POST', '/api/world/edit', { ops: ops.map((o) => ({ op: 'view', ...o })) });
+const catalog = () => JSON.parse(fs.readFileSync(path.join(PROJECT, 'worlds/administration.world.json'), 'utf8'));
 const visualizerIds = () => { const c = catalog(); return c.facts.filter(([, p, o]) => p === 'isA' && o === 'Visualizer').map(([s]) => s); };
 // A built-in world laid over a copy of the committed rulebook (as process-world.test.mjs lays A Brake Job).
 // `unnamed` takes the world's own list of views out of its file, to test what a type suggests (the built-in worlds all name theirs).
 const worldHub = (file, { unnamed = false } = {}) => {
   const hubPath = path.join(tempDir('world-views-'), 'effortless-rulebook.json');
   fs.copyFileSync(committedHub(), hubPath);
-  const text = fs.readFileSync(path.join(PROJECT, 'towns', file), 'utf8');
-  const rows = townRows(unnamed ? JSON.stringify(Object.fromEntries(Object.entries(JSON.parse(text)).filter(([k]) => k !== 'views'))) : text, hubPath);
-  layTown({ hubPath, town: Object.fromEntries(Object.entries(rows).map(([name, data]) => [name, { data }])) });
+  const text = fs.readFileSync(path.join(PROJECT, 'worlds', file), 'utf8');
+  const rows = worldRows(unnamed ? JSON.stringify(Object.fromEntries(Object.entries(JSON.parse(text)).filter(([k]) => k !== 'views'))) : text, hubPath);
+  layWorld({ hubPath, world: Object.fromEntries(Object.entries(rows).map(([name, data]) => [name, { data }])) });
   return hubPath;
 };
 
 test('a world names its views: suggested by its type, installed, moved, removed, saved, undone, carried in its file', { timeout: 4 * 60 * 1000 }, async () => {
   // (Bremen's file names seven views; here its list is taken out, to see what its type suggests)
-  const app = await startApp({ port: 44131, engine: 'typescript', env: { RULEBOOK_PATH: worldHub('bremen-musician-town.town.json', { unnamed: true }) } });
+  const app = await startApp({ port: 44131, engine: 'typescript', env: { RULEBOOK_PATH: worldHub('bremen-musician-town.world.json', { unnamed: true }) } });
   try {
     const first = await app.api('GET', '/api/views');
     assert.equal(first.type, 'Town');
@@ -81,7 +81,7 @@ test('a world names its views: suggested by its type, installed, moved, removed,
     assert.deepEqual(ids(await app.api('GET', '/api/views')), custom, 'Redo: gone again');
 
     // Saved with a version, and back after a switch away and back.
-    await app.api('POST', '/api/town-admin/save', { name: 'with my views' });
+    await app.api('POST', '/api/world-admin/save', { name: 'with my views' });
     const mine = (await app.api('GET', '/api/versions')).current;
     assert.ok(mine > 1, `saved as a version of its own (v${mine})`);
     await app.api('POST', '/api/versions/1/switch', {});
@@ -96,24 +96,24 @@ test('a world names its views: suggested by its type, installed, moved, removed,
   } finally { app.stop(); }
 });
 
-test('a town file says its views, and they come back from it', () => {
+test('a world file says its views, and they come back from it', () => {
   const hubPath = path.join(tempDir('world-views-file-'), 'effortless-rulebook.json');
   fs.copyFileSync(committedHub(), hubPath);
-  const file = JSON.parse(fs.readFileSync(path.join(PROJECT, 'towns/brake-job.town.json'), 'utf8'));
+  const file = JSON.parse(fs.readFileSync(path.join(PROJECT, 'worlds/brake-job.world.json'), 'utf8'));
   delete file.views;
   const ws = new Workspace(hubPath);
-  ws.replaceAll(townRows({ ...file, views: ['Board', 'Docs'] }, hubPath));
+  ws.replaceAll(worldRows({ ...file, views: ['Board', 'Docs'] }, hubPath));
   assert.equal(ws.get('__meta__', 'world-views').JsonValue, '["Board","Docs"]');
-  assert.deepEqual(townFile(ws).views, ['Board', 'Docs'], 'out again in the file, in order');
-  ws.replaceAll(townRows(file, hubPath));
+  assert.deepEqual(worldFile(ws).views, ['Board', 'Docs'], 'out again in the file, in order');
+  ws.replaceAll(worldRows(file, hubPath));
   assert.equal(ws.get('__meta__', 'world-views').JsonValue, null, 'a file that names no views lays none');
-  assert.equal('views' in townFile(ws), false, 'and goes out naming none');
-  assert.throws(() => townRows({ ...file, views: ['Board', 'Board'] }, hubPath), /twice/);
+  assert.equal('views' in worldFile(ws), false, 'and goes out naming none');
+  assert.throws(() => worldRows({ ...file, views: ['Board', 'Board'] }, hubPath), /twice/);
 });
 
 // Every built-in world names a small collection of views, 3 to 7, so a person sees the mix-and-match at once (owner, 2026-12-21: "they don't always need
 // to be exactly the same 3 or 5 ... the initial template should demonstrate a small collection"). A world made for one picture opens in it, and says its
-// own picture; a plain Town opens on the Street. Every id is a visualizer of the catalog, and the lists are not all one list.
+// own picture; a plain World opens on the Street. Every id is a visualizer of the catalog, and the lists are not all one list.
 const MADE_FOR = { 'rosas-garage': 'Garage', 'brake-job': 'Workflow', 'family-fair': 'Fair', 'valley-line': 'Railway', 'corner-kitchen': 'Kitchen',
   'linden-family': 'FamilyTree', 'town-hall': 'TownHall', administration: 'Board', 'anns-brakes': 'Garage', 'valley-line-day-one': 'Railway' };
 const PICTURE = { 'rosas-garage': '🔧', 'brake-job': '🧭', 'family-fair': '🎡', 'valley-line': '🚂', 'corner-kitchen': '🍳', 'linden-family': '🌳', 'town-hall': '🏛️', administration: '🗂️', 'anns-brakes': '🧾', 'valley-line-day-one': '🚂' };
@@ -121,32 +121,32 @@ test('every built-in world names 3 to 7 views (its picture first, and the Graph)
   const hubPath = path.join(tempDir('world-views-built-in-'), 'effortless-rulebook.json');
   fs.copyFileSync(committedHub(), hubPath);
   const known = new Set(visualizerIds()), lists = new Set();
-  for (const name of fs.readdirSync(path.join(PROJECT, 'towns')).filter((f) => f.endsWith('.town.json'))) {
-    const id = name.replace('.town.json', '');
-    const file = JSON.parse(fs.readFileSync(path.join(PROJECT, 'towns', name), 'utf8'));
+  for (const name of fs.readdirSync(path.join(PROJECT, 'worlds')).filter((f) => f.endsWith('.world.json'))) {
+    const id = name.replace('.world.json', '');
+    const file = JSON.parse(fs.readFileSync(path.join(PROJECT, 'worlds', name), 'utf8'));
     assert.ok(file.views.length >= 3 && file.views.length <= 7, `${name} names ${file.views.length} views; a built-in world shows 3 to 7`);
     assert.equal(file.views[0], MADE_FOR[id] ?? 'Street', `${name} opens in its own picture`);
     assert.ok(file.views.includes('Graph'), `${name} shows the Graph`);
     assert.equal(new Set(file.views).size, file.views.length, `${name} names no view twice`);
     for (const v of file.views) assert.ok(known.has(v), `${name}: ${v} is no visualizer of the catalog`);
-    assert.equal(townRows(file, hubPath).__meta__.find((r) => r.MetaKey === 'world-views').JsonValue, JSON.stringify(file.views), `${name}: laid as its world-views`);
+    assert.equal(worldRows(file, hubPath).__meta__.find((r) => r.MetaKey === 'world-views').JsonValue, JSON.stringify(file.views), `${name}: laid as its world-views`);
     lists.add(JSON.stringify(file.views.slice(1)));
     if (MADE_FOR[id]) {
       assert.deepEqual(file.picture, { emoji: PICTURE[id] }, `${name}: its own picture`);
-      assert.equal(townFile((() => { const ws = new Workspace(hubPath); ws.replaceAll(townRows(file, hubPath)); return ws; })()).picture.emoji, PICTURE[id], `${name}: its picture goes out in its file again`);
+      assert.equal(worldFile((() => { const ws = new Workspace(hubPath); ws.replaceAll(worldRows(file, hubPath)); return ws; })()).picture.emoji, PICTURE[id], `${name}: its picture goes out in its file again`);
     } else assert.equal(file.picture, undefined, `${name} states no picture: it is shown with its type's`);
   }
   assert.ok(lists.size >= 6, 'the built-in worlds do not all show the same views: the mix is the point');
 });
 
 test('Rosa\'s Garage opens on its Garage tab, and the + lists every other visualizer, Docs and Discuss first', { timeout: 4 * 60 * 1000 }, async () => {
-  const app = await startApp({ port: 44136, engine: 'typescript', env: { RULEBOOK_PATH: worldHub('rosas-garage.town.json') } });
+  const app = await startApp({ port: 44136, engine: 'typescript', env: { RULEBOOK_PATH: worldHub('rosas-garage.world.json') } });
   const page = await openPage('http://127.0.0.1:44136/v2/', { timeoutMs: 30000 });
   try {
     await page.size(1500, 900);
     const { named, views, available } = await app.api('GET', '/api/views');
     assert.equal(named, true);
-    const own = JSON.parse(fs.readFileSync(path.join(PROJECT, 'towns/rosas-garage.town.json'), 'utf8')).views;
+    const own = JSON.parse(fs.readFileSync(path.join(PROJECT, 'worlds/rosas-garage.world.json'), 'utf8')).views;
     assert.deepEqual(ids({ views }), own);
     assert.equal(own[0], 'Garage');
     assert.deepEqual(available.map((v) => v.id).sort(), visualizerIds().filter((id) => !own.includes(id)).sort(), 'the + is every other visualizer');
@@ -215,7 +215,7 @@ test('the line is one row of views with a + after the last: the + installs, the 
 });
 
 // Every visualizer of the catalog, installed or not, on a world of each type: its page opens and throws nothing.
-for (const [n, label, file] of [[3, 'a Town', null], [4, 'an Administration world', 'administration.town.json'], [5, 'a Process', 'brake-job.town.json']]) {
+for (const [n, label, file] of [[3, 'a Town', null], [4, 'an Administration world', 'administration.world.json'], [5, 'a Process', 'brake-job.world.json']]) {
   test(`every visualizer of the catalog opens on ${label}`, { timeout: 15 * 60 * 1000 }, async () => {
     const port = 44130 + n;
     const app = await startApp({ port, engine: 'typescript', env: file ? { RULEBOOK_PATH: worldHub(file) } : {} });
@@ -235,7 +235,7 @@ for (const [n, label, file] of [[3, 'a Town', null], [4, 'an Administration worl
           await new Promise((r) => setTimeout(r, 2500));
           const bad = await page.run(`document.getElementById('message').classList.contains('bad') ? document.getElementById('message').textContent : ''`);
           assert.equal(bad, '', `${id} on ${label}: no error is shown`);
-          if (['Board', 'Graph', 'OwlAndShacl', 'PostgresTables', 'Excel', 'Docs', views[0].id].includes(id)) await shoot(page, `view-${file ? file.split('.')[0] : 'town'}-${id}.png`);
+          if (['Board', 'Graph', 'OwlAndShacl', 'PostgresTables', 'Excel', 'Docs', views[0].id].includes(id)) await shoot(page, `view-${file ? file.split('.')[0] : 'world'}-${id}.png`);
           assert.deepEqual(page.errors(), [], `${id} on ${label}: the page threw nothing`);
         } finally { await page.close(); }
       }

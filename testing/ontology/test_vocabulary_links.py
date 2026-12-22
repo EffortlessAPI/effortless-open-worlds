@@ -5,7 +5,7 @@ RELATIONSHIP (http://purl.org/vocab/relationship/) words its family terms from o
 this person". Whichever way the definitions are read, one of them is reversed, so none of them is linked; its
 symmetric `spouseOf` and `friendOf` are safe. `ancestorOf` was linked until an ontologist's review (2026-12-03).
 
-Both rulebooks are held: the town model's and her ontology's.
+Both rulebooks are held: the world model's and her ontology's.
 
 Run from the project folder: python3 testing/ontology/test_vocabulary_links.py
 """

@@ -6,26 +6,26 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { PROJECT, startApp, committedHub, tempDir } from '../her-app/lib.mjs';
-import { townRows } from '../../app/lib/townfile.mjs';
-import { layTown } from '../../app/lib/laytown.mjs';
+import { worldRows } from '../../app/lib/worldfile.mjs';
+import { layWorld } from '../../app/lib/layworld.mjs';
 import { openPage } from './browser.mjs';
 
 function familyFair() {
   const hubPath = path.join(tempDir('fair-hit-'), 'effortless-rulebook.json');
   fs.copyFileSync(committedHub(), hubPath);
-  const rows = townRows(fs.readFileSync(path.join(PROJECT, 'towns', 'family-fair.town.json'), 'utf8'), hubPath);
-  layTown({ hubPath, town: Object.fromEntries(Object.entries(rows).map(([n, data]) => [n, { data }])) });
+  const rows = worldRows(fs.readFileSync(path.join(PROJECT, 'worlds', 'family-fair.world.json'), 'utf8'), hubPath);
+  layWorld({ hubPath, world: Object.fromEntries(Object.entries(rows).map(([n, data]) => [n, { data }])) });
   return hubPath;
 }
 
 test('every point of a seated rider\'s body picks the rider, on the Big Wheel, the Merry-go-round and the Comet', { timeout: 300000 }, async () => {
   const port = 43445, app = await startApp({ port, engine: 'typescript', env: { RULEBOOK_PATH: familyFair() } });
-  const edit = (...ops) => app.api('POST', '/api/town/edit', { ops });
+  const edit = (...ops) => app.api('POST', '/api/world/edit', { ops });
   const page = await openPage(`http://127.0.0.1:${port}/v2/fair/`);
   try {
     await page.size(1500, 820);
     await page.until('window.fair?.plan() && document.querySelectorAll(".ride").length === 3', 'the fair');
-    const now = (await app.api('GET', '/api/town')).clock.now;
+    const now = (await app.api('GET', '/api/world')).clock.now;
     await edit({ op: 'unstate', subject: 'Leo', property: 'isRiding', object: 'Comet' }, { op: 'state', subject: 'Leo', property: 'isRiding', object: 'MerryGoRound' }, { op: 'state', subject: 'Leo', property: 'startedRidingAt', value: now },
       { op: 'state', subject: 'Nora', property: 'isRiding', object: 'BigWheel' }, { op: 'state', subject: 'Nora', property: 'startedRidingAt', value: now }, { op: 'state', subject: 'Ivy', property: 'startedRidingAt', value: now });
     await page.until(`['Leo', 'Nora', 'Ivy'].every((id) => window.fair.plan().people.find((p) => p.id === id).where === 'riding')`, 'three riders');

@@ -1,6 +1,6 @@
-// The Fair's plan: what of a world it draws, and where each thing is. Pure: the world's own answer (GET /api/town) and the catalog's bindings of the
+// The Fair's plan: what of a world it draws, and where each thing is. Pure: the world's own answer (GET /api/world) and the catalog's bindings of the
 // Fair's widgets (GET /api/visualizers/Fair: widgets) in, the plan out. It names no class and no property: every term it reads is a role of one of its
-// widgets, as the catalog binds it (towns/administration.town.json: `Midway binds ride=Ride`, ...). It concludes nothing either: who is of which class
+// widgets, as the catalog binds it (worlds/administration.world.json: `Midway binds ride=Ride`, ...). It concludes nothing either: who is of which class
 // and which links hold are the world's answer (stated, or concluded by a rule that is on), read as they are.
 //
 //   Midway      a ride (ride), drawn as what it most specifically is (a wheel, a coaster, a carousel, or a plain ride tent), carrying the riders the

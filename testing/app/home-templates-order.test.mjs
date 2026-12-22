@@ -1,17 +1,17 @@
-// Home's "Design a new town" list shows the newer worlds first (owner, Small Worlds films, 2026-12-21): Family Fair, Rosa's Garage, The Valley Line, The
-// Corner Kitchen, Town Hall and A Brake Job above the older towns (Bremen, ASCII, Emoji, St. Petersburg, Plainville, Transitive, The Linden Family). The order
-// is rows (TownTemplates.SortOrder), never code; Bremen stays the default (IsDefault), wherever it is listed.
+// Home's "Design a new world" list shows the newer worlds first (owner, Small Worlds films, 2026-12-21): Family Fair, Rosa's Garage, The Valley Line, The
+// Corner Kitchen, Town Hall and A Brake Job above the older worlds (Bremen, ASCII, Emoji, St. Petersburg, Plainville, Transitive, The Linden Family). The order
+// is rows (WorldTemplates.SortOrder), never code; Bremen stays the default (IsDefault), wherever it is listed.
 // Run: node --test testing/app/home-templates-order.test.mjs        (port 43449)
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
 import { startApp, PROJECT } from '../her-app/lib.mjs';
 
-const launcher = { TOWN_COPY_START: path.join(PROJECT, 'testing/app/copy-as-process/start-copy.mjs'), TOWN_COPY_STOP: path.join(PROJECT, 'testing/app/copy-as-process/stop-copy.mjs') };
+const launcher = { WORLD_COPY_START: path.join(PROJECT, 'testing/app/copy-as-process/start-copy.mjs'), WORLD_COPY_STOP: path.join(PROJECT, 'testing/app/copy-as-process/stop-copy.mjs') };
 const NEWER = ['Family Fair', "Rosa's Garage", 'The Valley Line', 'The Corner Kitchen', 'Town Hall', 'A Brake Job'];
 const OLDER = ['Bremen Musician Town', 'ASCII Town', 'Emoji Town', 'St. Petersburg', 'Plainville', 'Transitive Town', 'The Linden Family'];
 
-test('the newer worlds head the list of templates at home, the older towns follow, Bremen is still the default', { timeout: 300000 }, async () => {
+test('the newer worlds head the list of templates at home, the older worlds follow, Bremen is still the default', { timeout: 300000 }, async () => {
   const port = 43449, app = await startApp({ engine: 'typescript', port, env: launcher });
   try {
     let cookie = null;

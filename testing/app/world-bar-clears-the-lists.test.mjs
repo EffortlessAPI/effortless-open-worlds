@@ -8,15 +8,15 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { PROJECT, startApp, committedHub, tempDir } from '../her-app/lib.mjs';
-import { townRows } from '../../app/lib/townfile.mjs';
-import { layTown } from '../../app/lib/laytown.mjs';
+import { worldRows } from '../../app/lib/worldfile.mjs';
+import { layWorld } from '../../app/lib/layworld.mjs';
 import { openPage } from './browser.mjs';
 
 function world(file) {
   const hubPath = path.join(tempDir('barclear-'), 'effortless-rulebook.json');
   fs.copyFileSync(committedHub(), hubPath);
-  const rows = townRows(fs.readFileSync(path.join(PROJECT, 'towns', file), 'utf8'), hubPath);
-  layTown({ hubPath, town: Object.fromEntries(Object.entries(rows).map(([n, data]) => [n, { data }])) });
+  const rows = worldRows(fs.readFileSync(path.join(PROJECT, 'worlds', file), 'utf8'), hubPath);
+  layWorld({ hubPath, world: Object.fromEntries(Object.entries(rows).map(([n, data]) => [n, { data }])) });
   return hubPath;
 }
 const FRAMED = `[...document.querySelectorAll('iframe')].map((f) => { try { return f.contentDocument; } catch { return null; } }).find((d) => d && d.getElementById('world-bar'))`;
@@ -28,12 +28,12 @@ const rects = (selectors) => `(() => { const d = ${FRAMED}; const box = (el) => 
 const meets = (a, b) => a.x < b.r && a.r > b.x && a.y < b.b && a.b > b.y;
 
 const CASES = [
-  { view: 'Garage', file: 'rosas-garage.town.json', must: ['.unknowns'] },
-  { view: 'Fair', file: 'family-fair.town.json', must: ['.unknowns'] },
-  { view: 'Railway', file: 'valley-line.town.json', must: ['.unknowns'] },
-  { view: 'FamilyTree', file: 'linden-family.town.json', must: ['.unknowns'] },
-  { view: 'Workflow', file: 'brake-job.town.json', must: ['#legend', '#progress'] },
-  { view: 'TownHall', file: 'town-hall.town.json', must: ['.unknowns'], apart: ['.notices', '.ward-banner', '.person'] },
+  { view: 'Garage', file: 'rosas-garage.world.json', must: ['.unknowns'] },
+  { view: 'Fair', file: 'family-fair.world.json', must: ['.unknowns'] },
+  { view: 'Railway', file: 'valley-line.world.json', must: ['.unknowns'] },
+  { view: 'FamilyTree', file: 'linden-family.world.json', must: ['.unknowns'] },
+  { view: 'Workflow', file: 'brake-job.world.json', must: ['#legend', '#progress'] },
+  { view: 'TownHall', file: 'town-hall.world.json', must: ['.unknowns'], apart: ['.notices', '.ward-banner', '.person'] },
 ];
 
 test('the world bar covers no list, no legend and no heading of any visualizer, and Town Hall\'s list leaves the notices board alone', { timeout: 900000 }, async () => {

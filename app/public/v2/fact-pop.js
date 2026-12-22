@@ -3,15 +3,15 @@
 // that is being added. Consistent user experience anywhere that we are looking at facts"). A + opens it beside itself: who (the one the + is beside, or a
 // pick), what (the kind of fact the + is beside, or a pick of every kind the world states: its links and its values), and whom or what value. The fact is
 // stated as soon as that is entered (a name picked from the list, Enter, or the box left with something in it) and the popup goes; Escape or a press
-// anywhere else closes it. It reads the world's own answer (GET /api/town) and draws only itself; the page that opens it says the change (`edit`).
+// anywhere else closes it. It reads the world's own answer (GET /api/world) and draws only itself; the page that opens it says the change (`edit`).
 //   FactPop.open({ anchor, view, words, edit, subject?, property? })    edit(ops) -> Promise (true when the change was made)
 (function (root) {
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   let pop = null, closing = null;
 
-  // The kinds of fact a reader may state: the links the world keeps (TownTools.linkable) and its values, less those worked out by a formula.
+  // The kinds of fact a reader may state: the links the world keeps (WorldTools.linkable) and its values, less those worked out by a formula.
   function kinds(view) {
-    const links = root.TownTools.linkable(view).map((k) => ({ ...k, link: true }));
+    const links = root.WorldTools.linkable(view).map((k) => ({ ...k, link: true }));
     const values = (view.properties || []).filter((p) => p.PropertyKind === 'datatype' && p.IsOutOfOntology !== true && p.IsUserAddable === true && !p.ValueFormula)
       .map((p) => ({ id: p.PropertyId, label: p.Label, link: false, datatype: p.Datatype }));
     return [...links, ...values];

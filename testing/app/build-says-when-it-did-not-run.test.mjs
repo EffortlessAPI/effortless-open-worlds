@@ -13,10 +13,10 @@ import { PROJECT, tempDir } from '../her-app/lib.mjs';
 
 // The build script run with an `effortless` of the test's own, and a database that does not exist (so nothing of anybody's is copied out or put back).
 function build(script) {
-  const bin = tempDir('towns-build-bin-');
+  const bin = tempDir('worlds-build-bin-');
   fs.writeFileSync(path.join(bin, 'effortless'), `#!/bin/bash\n${script}\n`, { mode: 0o755 });
   const psql = path.dirname(execFileSync('bash', ['-lc', 'command -v psql'], { encoding: 'utf8' }).trim());
-  return spawnSync('bash', [path.join(PROJECT, 'tools', 'build.sh')], { encoding: 'utf8', env: { ...process.env, PATH: `${bin}:${psql}:/usr/bin:/bin`, TOWNS_DATABASE: 'erb_no_such_database_for_the_build_test', TMPDIR: tempDir('towns-build-log-') } });
+  return spawnSync('bash', [path.join(PROJECT, 'tools', 'build.sh')], { encoding: 'utf8', env: { ...process.env, PATH: `${bin}:${psql}:/usr/bin:/bin`, WORLDS_DATABASE: 'erb_no_such_database_for_the_build_test', TMPDIR: tempDir('worlds-build-log-') } });
 }
 
 test('a build whose command died before any step fails, and says what the command said', () => {
@@ -27,9 +27,9 @@ test('a build whose command died before any step fails, and says what the comman
 });
 
 test('a build with a failed step fails by the step\'s name; a clean one is built', () => {
-  const failed = build('echo "[cli]   FAILED: towntables"; exit 0');
+  const failed = build('echo "[cli]   FAILED: worldtables"; exit 0');
   assert.notEqual(failed.status, 0);
-  assert.match(failed.stderr, /FAILED: towntables/);
+  assert.match(failed.stderr, /FAILED: worldtables/);
   const clean = build('echo "[cli] all steps ran"; exit 0');
   assert.equal(clean.status, 0, clean.stderr);
   assert.match(clean.stdout, /^built/m);

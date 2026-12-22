@@ -8,15 +8,15 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { PROJECT, startApp, committedHub, tempDir } from '../her-app/lib.mjs';
-import { townRows } from '../../app/lib/townfile.mjs';
-import { layTown } from '../../app/lib/laytown.mjs';
+import { worldRows } from '../../app/lib/worldfile.mjs';
+import { layWorld } from '../../app/lib/layworld.mjs';
 import { openPage } from './browser.mjs';
 
 function world(file) {
   const hubPath = path.join(tempDir('bargear-'), 'effortless-rulebook.json');
   fs.copyFileSync(committedHub(), hubPath);
-  const rows = townRows(fs.readFileSync(path.join(PROJECT, 'towns', file), 'utf8'), hubPath);
-  layTown({ hubPath, town: Object.fromEntries(Object.entries(rows).map(([n, data]) => [n, { data }])) });
+  const rows = worldRows(fs.readFileSync(path.join(PROJECT, 'worlds', file), 'utf8'), hubPath);
+  layWorld({ hubPath, world: Object.fromEntries(Object.entries(rows).map(([n, data]) => [n, { data }])) });
   return hubPath;
 }
 const FRAMED = `[...document.querySelectorAll('iframe')].map((f) => { try { return f.contentDocument; } catch { return null; } }).find((d) => d && d.getElementById('world-bar'))`;
@@ -24,7 +24,7 @@ const rect = (sel) => `(() => { const d = ${FRAMED}; const el = d.querySelector(
 const meets = (a, b) => a.x < b.r && a.r > b.x && a.y < b.b && a.b > b.y;
 
 test('with the gear open the world bar\'s box covers neither the Town Hall\'s results board nor the bakery', { timeout: 300000 }, async () => {
-  const app = await startApp({ port: 43442, env: { RULEBOOK_PATH: world('town-hall.town.json') } });
+  const app = await startApp({ port: 43442, env: { RULEBOOK_PATH: world('town-hall.world.json') } });
   const page = await openPage('http://127.0.0.1:43442/v2/?stop=TownHall');
   try {
     await page.size(1800, 979);

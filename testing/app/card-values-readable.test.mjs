@@ -6,15 +6,15 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { PROJECT, startApp, committedHub, tempDir } from '../her-app/lib.mjs';
-import { townRows } from '../../app/lib/townfile.mjs';
-import { layTown } from '../../app/lib/laytown.mjs';
+import { worldRows } from '../../app/lib/worldfile.mjs';
+import { layWorld } from '../../app/lib/layworld.mjs';
 import { openPage } from './browser.mjs';
 
 function world(file) {
   const hubPath = path.join(tempDir('card-values-'), 'effortless-rulebook.json');
   fs.copyFileSync(committedHub(), hubPath);
-  const rows = townRows(fs.readFileSync(path.join(PROJECT, 'towns', file), 'utf8'), hubPath);
-  layTown({ hubPath, town: Object.fromEntries(Object.entries(rows).map(([n, data]) => [n, { data }])) });
+  const rows = worldRows(fs.readFileSync(path.join(PROJECT, 'worlds', file), 'utf8'), hubPath);
+  layWorld({ hubPath, world: Object.fromEntries(Object.entries(rows).map(([n, data]) => [n, { data }])) });
   return hubPath;
 }
 // Opens the card of `thing` through its pencil and answers each datetime box: its text and whether all of it shows.
@@ -30,7 +30,7 @@ const readBoxes = (page, thing, selector) => page.run(`(async () => {
 })()`);
 
 test('the Garage\'s card for Ann\'s car shows "dropped off at" whole', { timeout: 300000 }, async () => {
-  const port = 43476, app = await startApp({ port, env: { RULEBOOK_PATH: world('anns-brakes.town.json') } });
+  const port = 43476, app = await startApp({ port, env: { RULEBOOK_PATH: world('anns-brakes.world.json') } });
   const page = await openPage(`http://127.0.0.1:${port}/v2/garage/`);
   try {
     await page.size(1800, 979);
@@ -43,11 +43,11 @@ test('the Garage\'s card for Ann\'s car shows "dropped off at" whole', { timeout
 });
 
 test('a Fair card shows "started riding at" whole', { timeout: 300000 }, async () => {
-  const port = 43477, app = await startApp({ port, env: { RULEBOOK_PATH: world('family-fair.town.json') } });
+  const port = 43477, app = await startApp({ port, env: { RULEBOOK_PATH: world('family-fair.world.json') } });
   const page = await openPage(`http://127.0.0.1:${port}/v2/fair/`);
   try {
     await page.size(1500, 820);
-    await app.api('POST', '/api/town/edit', { ops: [{ op: 'state', subject: 'Max', property: 'startedRidingAt', value: '2026-12-20T10:00:00Z' }] });
+    await app.api('POST', '/api/world/edit', { ops: [{ op: 'state', subject: 'Max', property: 'startedRidingAt', value: '2026-12-20T10:00:00Z' }] });
     await page.until('window.fair?.plan() && document.querySelector(".person[data-person=Max] .pencil")', 'Max and his pencil');
     await new Promise((r) => setTimeout(r, 1500));
     const boxes = await readBoxes(page, 'Max', '.person[data-person=Max] .pencil');
@@ -57,7 +57,7 @@ test('a Fair card shows "started riding at" whole', { timeout: 300000 }, async (
 });
 
 test('the Garage\'s clock ring holds its whole word ("+30:00" ran past the ring)', { timeout: 300000 }, async () => {
-  const port = 43476, app = await startApp({ port, env: { RULEBOOK_PATH: world('anns-brakes.town.json') } });
+  const port = 43476, app = await startApp({ port, env: { RULEBOOK_PATH: world('anns-brakes.world.json') } });
   const page = await openPage(`http://127.0.0.1:${port}/v2/garage/`);
   try {
     await page.size(1800, 979);

@@ -1,10 +1,10 @@
-// "Computing with <engine>…": the cue a page that shows the town wears while the town is being computed (owner, 2026-12-19: "OWL/SHACL
+// "Computing with <engine>…": the cue a page that shows the world wears while the world is being computed (owner, 2026-12-19: "OWL/SHACL
 // takes a minute for it to compute - and we need to know that ... right now, the UI just looked broken"). The street, the graph and the
 // stop's page around them use it; see testing/app/computing-cue.test.mjs.
 //
-// What it watches is the page's own requests to the town: a change on its way (POST /api/town/edit) and a look at the town
-// (GET /api/town). Every engine's answer is kept for the rows it was computed from (lib/tables-engine.mjs), so a look at a town that did
-// not change answers at once, and a request still out after WAIT_MS is the engine computing the town for rows that changed. While it is
+// What it watches is the page's own requests to the world: a change on its way (POST /api/world/edit) and a look at the world
+// (GET /api/world). Every engine's answer is kept for the rows it was computed from (lib/tables-engine.mjs), so a look at a world that did
+// not change answers at once, and a request still out after WAIT_MS is the engine computing the world for rows that changed. While it is
 // out, the pill says so, the marks (the numbers that are about to change) wear the class `stale`, and the page tells the page around it
 // (`erb-computing`), which tells its other frames (stops.js): the graph beside the street is dimmed while the street's change is made.
 // A frame that is computing says so again every BEAT_MS, and a cue told by another frame lapses after LAPSE_MS without it, so a frame
@@ -12,7 +12,7 @@
 (function () {
   const WAIT_MS = 300, BEAT_MS = 2000, LAPSE_MS = 6000;
   const me = Math.random().toString(36).slice(2);
-  // The words. The town's page texts (TownTexts) have none for this yet and the rulebook is not edited from here: they are the page's own
+  // The words. The world's page texts (WorldTexts) have none for this yet and the rulebook is not edited from here: they are the page's own
   // until a row `computing` says them ({engine}).
   const words = (engine) => `Computing with ${engine || 'the engine'}…`;
   const style = document.createElement('style');
@@ -28,7 +28,7 @@
   document.head.appendChild(style);
 
   // pill: the element that says it; marks(): the elements to dim; label(): the engine's name as the page shows it.
-  window.TownComputing = function ({ pill, marks = () => [], label = () => '' }) {
+  window.WorldComputing = function ({ pill, marks = () => [], label = () => '' }) {
     let mine = 0, timer = null, beat = null, shown = false;
     const others = new Map();                                    // another frame's cue: its id -> { label, at }
     const tell = (on) => { if (window.parent !== window) window.parent.postMessage({ type: 'erb-computing', id: me, on, label: label() }, location.origin); };
@@ -56,7 +56,7 @@
     });
     setInterval(() => { if (others.size) draw(); }, 1000);     // a cue whose frame stopped saying it lapses
     return {
-      // a request to the town: the cue is on while it is out
+      // a request to the world: the cue is on while it is out
       track: async (promise) => { begin(); try { return await promise; } finally { end(); } },
       draw,
     };

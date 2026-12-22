@@ -1,25 +1,25 @@
-// The Fair (app/public/v2/fair/), a visualizer of a world of type Town: a fairground drawn from GET /api/town, with the terms it draws bound by the
-// platform's catalog (towns/administration.town.json: the Fair's widgets). The Family Fair (towns/family-fair.town.json) is the built-in town that shows it.
+// The Fair (app/public/v2/fair/), a visualizer of a world of type Town: a fairground drawn from GET /api/world, with the terms it draws bound by the
+// platform's catalog (worlds/administration.world.json: the Fair's widgets). The Family Fair (worlds/family-fair.world.json) is the built-in the world that shows it.
 // Run: node --test testing/app/fair-visualizer.test.mjs        (ports 44031-44039)
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { PROJECT, startApp, committedHub, tempDir } from '../her-app/lib.mjs';
-import { townRows } from '../../app/lib/townfile.mjs';
-import { layTown } from '../../app/lib/laytown.mjs';
+import { worldRows } from '../../app/lib/worldfile.mjs';
+import { layWorld } from '../../app/lib/layworld.mjs';
 import { fairPlan } from '../../app/public/v2/fair/plan.js';
 import { openPage } from './browser.mjs';
 import { shotsDir } from '../her-app/lib.mjs';
 
 const SHOTS = shotsDir('fair');
 
-// The Family Fair, laid over a copy of the build's rulebook file: the rows a copy of the site is handed its town by.
+// The Family Fair, laid over a copy of the build's rulebook file: the rows a copy of the site is handed its world by.
 function familyFair() {
   const hubPath = path.join(tempDir('fair-'), 'effortless-rulebook.json');
   fs.copyFileSync(committedHub(), hubPath);
-  const rows = townRows(fs.readFileSync(path.join(PROJECT, 'towns', 'family-fair.town.json'), 'utf8'), hubPath);
-  layTown({ hubPath, town: Object.fromEntries(Object.entries(rows).map(([name, data]) => [name, { data }])) });
+  const rows = worldRows(fs.readFileSync(path.join(PROJECT, 'worlds', 'family-fair.world.json'), 'utf8'), hubPath);
+  layWorld({ hubPath, world: Object.fromEntries(Object.entries(rows).map(([name, data]) => [name, { data }])) });
   return hubPath;
 }
 const plan = (page) => page.run('window.fair.plan()');
@@ -30,33 +30,33 @@ const shot = async (page, name) => { fs.mkdirSync(SHOTS, { recursive: true }); a
 const headOf = (page, id) => page.run(`(() => { const r = document.querySelector('.person[data-person="${id}"] .ring').getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`);
 const zoneOf = (page, selector, fy = 0.5) => page.run(`(() => { const r = document.querySelector('${selector} .drop-zone').getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height * ${fy}]; })()`);
 
-test('the Family Fair: each ride drawn as what it is, carrying the riders the town concludes, whoever watches at its fence, the family on the green', { timeout: 300000 }, async () => {
+test('the Family Fair: each ride drawn as what it is, carrying the riders the world concludes, whoever watches at its fence, the family on the green', { timeout: 300000 }, async () => {
   const app = await startApp({ port: 44031, env: { RULEBOOK_PATH: familyFair() } });
   const page = await openPage('http://127.0.0.1:44031/v2/fair/');
   try {
     await page.until('window.fair?.plan() && document.querySelectorAll(".ride").length === 3 && document.querySelectorAll(".person").length === 5', 'the three rides and the five people');
-    // The town file states Leo and Ivy riding the Comet and no start: neither is still riding, so the Comet is not busy (BusyRide counts riders still
+    // The world file states Leo and Ivy riding the Comet and no start: neither is still riding, so the Comet is not busy (BusyRide counts riders still
     // riding: fair-heights.test.mjs). With the world's clock stopped, both are started at its now, as a drag starts a rider, and stay on for the test.
-    const stopped = await app.api('POST', '/api/town/edit', { ops: [{ op: 'clock', running: false }] });
-    const worldNow = (await app.api('GET', '/api/town')).clock.now;
+    const stopped = await app.api('POST', '/api/world/edit', { ops: [{ op: 'clock', running: false }] });
+    const worldNow = (await app.api('GET', '/api/world')).clock.now;
     assert.ok(stopped && worldNow, 'the world\'s clock is stopped at its now');
-    await app.api('POST', '/api/town/edit', { ops: ['Leo', 'Ivy'].map((subject) => ({ op: 'state', subject, property: 'startedRidingAt', value: worldNow })) });
+    await app.api('POST', '/api/world/edit', { ops: ['Leo', 'Ivy'].map((subject) => ({ op: 'state', subject, property: 'startedRidingAt', value: worldNow })) });
     await page.until('window.fair.plan().rides.find((r) => r.id === "Comet").busy', 'the Comet busy while two are still riding it');
     const p = await plan(page);
-    // Subclass: the town states a Ferris wheel, a roller coaster and a carousel; that each is a Ride (and so drawn among the rides) is the Subclass rule's.
+    // Subclass: the world states a Ferris wheel, a roller coaster and a carousel; that each is a Ride (and so drawn among the rides) is the Subclass rule's.
     assert.deepEqual(p.rides.map((r) => [r.id, r.kind]), [['BigWheel', 'wheel'], ['Comet', 'coaster'], ['MerryGoRound', 'carousel']]);
     assert.deepEqual(p.vendors.map((v) => [v.id, v.kind]), [['DotsDogs', 'hotdog'], ['CloudNine', 'candy']]);
-    const town = await app.api('GET', '/api/town');
-    assert.ok(town.isA.some((m) => m.individual === 'Comet' && m.class === 'Ride' && !m.stated), 'the Comet is a ride, concluded');
-    assert.ok(town.isA.some((m) => m.individual === 'Leo' && m.class === 'Person' && !m.stated), 'Leo is a person, concluded (Domain and range)');
+    const world = await app.api('GET', '/api/world');
+    assert.ok(world.isA.some((m) => m.individual === 'Comet' && m.class === 'Ride' && !m.stated), 'the Comet is a ride, concluded');
+    assert.ok(world.isA.some((m) => m.individual === 'Leo' && m.class === 'Person' && !m.stated), 'Leo is a person, concluded (Domain and range)');
     // Inverse: a ride carries whoever it is ridden by, and nobody states that: it is the mirror of who is riding it.
     assert.deepEqual(p.rides.map((r) => [r.id, r.riders]), [['BigWheel', []], ['Comet', ['Ivy', 'Leo']], ['MerryGoRound', []]]);
-    assert.ok(town.links.some((l) => l.subject === 'Comet' && l.property === 'isRiddenBy' && l.object === 'Leo' && !l.stated));
+    assert.ok(world.links.some((l) => l.subject === 'Comet' && l.property === 'isRiddenBy' && l.object === 'Leo' && !l.stated));
     await page.until('window.fair.at("Leo")?.settled && window.fair.at("Ivy")?.settled', 'the riders in their seats');
     // Symmetric, then the chain: Leo is with Nora (stated from Leo's end), so Nora is with Leo, so Nora is watching the ride Leo is on.
     assert.deepEqual(await where(page, 'Nora'), ['watching', 'Comet']);
-    assert.ok(town.links.some((l) => l.subject === 'Nora' && l.property === 'isWatching' && l.object === 'Comet' && !l.stated), 'is watching, concluded');
-    // Max (104 cm) is riding the Comet (at least 120 cm) and Theo (181 cm) the merry-go-round (at most 140 cm): the town concludes each is too short, or
+    assert.ok(world.links.some((l) => l.subject === 'Nora' && l.property === 'isWatching' && l.object === 'Comet' && !l.stated), 'is watching, concluded');
+    // Max (104 cm) is riding the Comet (at least 120 cm) and Theo (181 cm) the merry-go-round (at most 140 cm): the world concludes each is too short, or
     // too tall, to ride, so they wait in a line beside the ride, not in a seat (fair-heights.test.mjs holds the rest).
     assert.deepEqual([await where(page, 'Max'), await where(page, 'Theo')], [['too-short', 'Comet'], ['too-tall', 'MerryGoRound']]);
     assert.deepEqual(p.groups, []);
@@ -65,11 +65,11 @@ test('the Family Fair: each ride drawn as what it is, carrying the riders the to
     assert.equal(await page.run('document.querySelectorAll(".busy-sign").length'), 1);
     assert.deepEqual(p.people.filter((q) => q.thrill).map((q) => q.id).sort(), ['Ivy', 'Leo', 'Max'], 'riding a roller coaster, whether or not one is let on');
     assert.deepEqual(p.people.map((q) => [q.id, q.holds]).filter(([, h]) => h.length), [['Nora', ['hotdog']], ['Theo', ['hotdog']], ['Max', ['candy']]], 'what each holds is what the stand they bought from sells');
-    assert.equal(await page.run('document.querySelectorAll(".height-board").length'), 3, 'a height board at each ride the town gives a minimum height');
+    assert.equal(await page.run('document.querySelectorAll(".height-board").length'), 3, 'a height board at each ride the world gives a minimum height');
     assert.deepEqual(p.carried, [], 'every individual is drawn');
     assert.ok(p.carriedKinds.some((k) => k.property === 'isSiblingOf'), 'the family\'s own links are carried');
     // Whether a rider is still on the ride is the world's derived value, which the Fairgoer widget binds (rideIsOn): read, so never listed as carried.
-    assert.ok(town.values.some((v) => v.individual === 'Leo' && v.property === 'rideIsOn' && v.value === true), 'Leo is still on the ride, worked out by the world');
+    assert.ok(world.values.some((v) => v.individual === 'Leo' && v.property === 'rideIsOn' && v.value === true), 'Leo is still on the ride, worked out by the world');
     assert.deepEqual([p.people.find((q) => q.id === 'Leo').rideIsOn, p.people.find((q) => q.id === 'Nora').rideIsOn], [true, null], 'read by the plan');
     assert.ok(!p.carriedKinds.some((k) => k.property === 'rideIsOn'), `"is still on the ride" is no carried fact: ${JSON.stringify(p.carriedKinds)}`);
     assert.ok(!(await page.run('document.getElementById("carried-kinds")?.textContent || ""')).includes('still on the ride'), 'and the list does not show it');
@@ -86,7 +86,7 @@ test('the Family Fair: each ride drawn as what it is, carrying the riders the to
     await shot(page, 'fair.png');
 
     // The rules, switched off and on from elsewhere, are drawn again within seconds. Symmetric off: nothing says Nora is with Leo, so she watches nothing.
-    const rule = (id, on) => app.api('POST', '/api/town/edit', { ops: [{ op: 'rule', rule: id, on }] });
+    const rule = (id, on) => app.api('POST', '/api/world/edit', { ops: [{ op: 'rule', rule: id, on }] });
     await rule('symmetric', false);
     await page.until('window.fair.plan().people.find((q) => q.id === "Nora").where === "green"', 'Nora off to the green');
     await rule('symmetric', true);
@@ -105,16 +105,16 @@ test('the Family Fair: each ride drawn as what it is, carrying the riders the to
     await page.until('document.querySelectorAll(".ride").length === 3 && window.fair.plan().rides.find((r) => r.id === "Comet").riders.length === 2', 'the rides back');
 
     // The two who were turned away leave their rides (taken back elsewhere), and a fact stated elsewhere: Max is in the line for the Big Wheel.
-    await app.api('POST', '/api/town/edit', { ops: [{ op: 'unstate', subject: 'Max', property: 'isRiding', object: 'Comet' }, { op: 'unstate', subject: 'Theo', property: 'isRiding', object: 'MerryGoRound' }] });
-    await app.api('POST', '/api/town/edit', { ops: [{ op: 'state', subject: 'Max', property: 'isQueuingFor', object: 'BigWheel' }] });
+    await app.api('POST', '/api/world/edit', { ops: [{ op: 'unstate', subject: 'Max', property: 'isRiding', object: 'Comet' }, { op: 'unstate', subject: 'Theo', property: 'isRiding', object: 'MerryGoRound' }] });
+    await app.api('POST', '/api/world/edit', { ops: [{ op: 'state', subject: 'Max', property: 'isQueuingFor', object: 'BigWheel' }] });
     await page.until('window.fair.plan().people.find((q) => q.id === "Max").where === "queue"', 'Max in the line');
     await page.until('(() => { const a = window.fair.at("Max"); return a && Math.hypot(a.x - a.tx, a.y - a.ty) < 1; })()', 'Max at the line');
     // Dragged with the mouse from the line onto the wheel, Max rides it: stated, and out of the line. Theo, who is with him, now watches the wheel (the chain).
     let [from, to] = [await headOf(page, 'Max'), await zoneOf(page, '.ride[data-ride="BigWheel"]', 0.4)];
     await page.drag(from[0], from[1], to[0], to[1], { steps: 14 });
     await page.until('window.fair.plan().rides.find((r) => r.id === "BigWheel").riders.includes("Max")', 'Max on the wheel');
-    let now = await app.api('GET', '/api/town');
-    assert.ok(now.links.some((l) => l.subject === 'Max' && l.property === 'isRiding' && l.object === 'BigWheel' && l.stated), 'stated in the town');
+    let now = await app.api('GET', '/api/world');
+    assert.ok(now.links.some((l) => l.subject === 'Max' && l.property === 'isRiding' && l.object === 'BigWheel' && l.stated), 'stated in the world');
     assert.ok(!now.links.some((l) => l.subject === 'Max' && l.property === 'isQueuingFor'), 'and out of the line');
     await page.until('window.fair.plan().people.find((q) => q.id === "Theo").where === "watching"', 'Theo at the wheel\'s fence');
     assert.ok(now.links.some((l) => l.subject === 'Theo' && l.property === 'isWatching' && l.object === 'BigWheel' && !l.stated), 'Theo is watching the wheel, concluded');
@@ -125,7 +125,7 @@ test('the Family Fair: each ride drawn as what it is, carrying the riders the to
       await new Promise((r) => setTimeout(r, 1500));
     }
     await page.until('window.fair.plan().people.find((q) => q.id === "Leo").where === "green"', 'Leo on the green');
-    now = await app.api('GET', '/api/town');
+    now = await app.api('GET', '/api/world');
     assert.ok(!now.links.some((l) => l.subject === 'Leo' && l.property === 'isRiding'), 'Leo is riding nothing');
     await page.until('!window.fair.plan().rides.find((r) => r.id === "Comet").busy && !document.querySelector(".busy-sign")', 'the Comet no longer busy');
     await page.until('JSON.stringify(window.fair.plan().groups.find((g) => g.includes("Leo"))) === JSON.stringify(["Nora", "Leo"])', 'Nora with Leo on the green');
@@ -149,14 +149,14 @@ test('a world with no rides or stands opens, says so in words, and lists everyth
   const app = await startApp({ port: 44032 });
   const page = await openPage('http://127.0.0.1:44032/v2/fair/');
   try {
-    const town = await app.api('GET', '/api/town');
+    const world = await app.api('GET', '/api/world');
     await page.until('window.fair?.plan() && !document.getElementById("note").hidden', 'the note');
-    assert.match(await page.run('document.getElementById("note").textContent'), new RegExp(`^${town.world.Label} has no fair`));
+    assert.match(await page.run('document.getElementById("note").textContent'), new RegExp(`^${world.world.Label} has no fair`));
     assert.equal(await page.run('document.querySelectorAll(".ride, .vendor").length'), 0, 'nothing drawn as what it is not');
     const p = await plan(page);
-    const people = town.isA.filter((m) => m.class === 'Person').map((m) => m.individual);
+    const people = world.isA.filter((m) => m.class === 'Person').map((m) => m.individual);
     assert.deepEqual(p.people.map((q) => q.id).sort(), [...new Set(people)].sort(), 'its people walk the green');
-    assert.equal(await page.run('document.querySelectorAll("#carried-things [data-unknown]").length'), town.individuals.length - p.people.length, 'everything else is listed as carried');
+    assert.equal(await page.run('document.querySelectorAll("#carried-things [data-unknown]").length'), world.individuals.length - p.people.length, 'everything else is listed as carried');
     assert.ok(await page.run('document.querySelectorAll("#carried-kinds .carried-kind").length') > 0, 'and its kinds of fact');
     await new Promise((r) => setTimeout(r, 1500));
     await page.shot(path.join(SHOTS, 'fair-none.png'), { width: 1500, height: 900 });
@@ -166,9 +166,9 @@ test('a world with no rides or stands opens, says so in words, and lists everyth
 
 test('the Fair is one + away on a world of type Town, and a tab once installed', { timeout: 120000 }, async () => {
   const app = await startApp({ port: 44033 });
-  // (the tests' town names no views, and its type suggests the Street and the forms: the Fair is one + away, and installed here; owner, 2026-12-20)
+  // (the tests' world names no views, and its type suggests the Street and the forms: the Fair is one + away, and installed here; owner, 2026-12-20)
   assert.ok((await app.api('GET', '/api/views')).available.some((v) => v.id === 'Fair'), 'the + offers the Fair');
-  await app.api('POST', '/api/town/edit', { ops: [{ op: 'view', id: 'Fair', on: true, at: 1 }] });
+  await app.api('POST', '/api/world/edit', { ops: [{ op: 'view', id: 'Fair', on: true, at: 1 }] });
   const page = await openPage('http://127.0.0.1:44033/v2/?stop=street&visualizer=Fair');
   try {
     const { type, visualizers } = await app.api('GET', '/api/visualizers');

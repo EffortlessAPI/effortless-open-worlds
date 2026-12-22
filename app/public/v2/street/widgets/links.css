@@ -1,4 +1,4 @@
-/* The links widget (links.js): links drawn between the things of a scene, the way the town's graph draws them (style.css and sdlaf.css, the graph's own:
+/* The links widget (links.js): links drawn between the things of a scene, the way the world's graph draws them (style.css and sdlaf.css, the graph's own:
    .edge): a stated link a thin solid line, a concluded one dashed, a contradiction red, the words beside it in small type with a halo. A faint white halo keeps
    a line seen over what is under it. Shared by every visualizer that draws links (the Street, the Garage). */
 #layer-links, #layer-link-words { pointer-events: none; }

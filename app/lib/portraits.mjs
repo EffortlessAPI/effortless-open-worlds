@@ -1,11 +1,11 @@
-// A portrait as a town file says it (towns/README.md, "Portraits"), drawn as the picture a Portraits row holds.
+// A portrait as a world file says it (worlds/README.md, "Portraits"), drawn as the picture a Portraits row holds.
 //
-// A town file is one file with nothing beside it, so a picture is not a link to somewhere: it is a short description
-// (an emoji, a few lines of typewriter characters, the parts of a face, a kind of building, or the town's own drawing)
+// A world file is one file with nothing beside it, so a picture is not a link to somewhere: it is a short description
+// (an emoji, a few lines of typewriter characters, the parts of a face, a kind of building, or the world's own drawing)
 // and this module draws it as an SVG, held in the row as a data URI. The description rides inside the drawing
-// (<metadata>), so the town goes out again with the description it came in with (portraitSpec), never a blob.
-// A picture that IS a link ({ url }) stays one: that is how a town of somebody else's pictures is carried, and such a
-// town is never one of this project's own.
+// (<metadata>), so the world goes out again with the description it came in with (portraitSpec), never a blob.
+// A picture that IS a link ({ url }) stays one: that is how a world of somebody else's pictures is carried, and such a
+// world is never one of this project's own.
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const MARK = 'effortless-town-portrait';
 

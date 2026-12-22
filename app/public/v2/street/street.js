@@ -1,6 +1,6 @@
-// Town Street (see index.html). The facts come from the town's own answer (GET /api/town); plan.js works out who lives
+// World Street (see index.html). The facts come from the world's own answer (GET /api/world); plan.js works out who lives
 // with whom and who goes to which school; this file draws the street and runs the day: nothing is stored, and nothing
-// about the facts is decided here. A change to the town (any tab, the graph beside this page) is picked up within a
+// about the facts is decided here. A change to the world (any tab, the graph beside this page) is picked up within a
 // couple of seconds and the people walk to their new places.
 import { mk, esc, clear, trim, ordinal, why } from './scene/svg.js';
 import { CLOCK, GO, ARRIVE, IN_CLASS, BELL, HOME_BY, hourOf, clamp01, NIGHT_PACE, isNight, advance, phaseOf, SKY, mix, skyOf, STAND, TRANSIT, schoolTimes, DAY, daylight } from './scene/clock.js';
@@ -26,13 +26,13 @@ const termOf = (widget, role) => {
   return term;
 };
   const $ = (id) => document.getElementById(id);
-  const Tools = window.TownTools;              // what the town offers to change it with, read from its own answer (../town-tools.js)
-  // The town is computed by the engine it runs on (the app's own; nothing is kept in the browser), unless this page's address names one (?backend=).
+  const Tools = window.WorldTools;              // what the world offers to change it with, read from its own answer (../world-tools.js)
+  // The world is computed by the engine it runs on (the app's own; nothing is kept in the browser), unless this page's address names one (?backend=).
   const engine = () => new URLSearchParams(location.search).get('backend') || '';
   const say = (text) => { $('message').textContent = text || ''; };
-  // While the town is being computed (a change on its way, a look that takes the engine's time), the street says so beside its name and counts,
+  // While the world is being computed (a change on its way, a look that takes the engine's time), the street says so beside its name and counts,
   // and dims the counts (../computing.js; owner, 2026-12-19: "right now, the UI just looked broken").
-  const computing = window.TownComputing({ pill: () => $('town-computing'), marks: () => [$('town-facts')], label: () => lastView?.engineLabels?.[engine() || lastView.engine] ?? '' });
+  const computing = window.WorldComputing({ pill: () => $('world-computing'), marks: () => [$('world-facts')], label: () => lastView?.engineLabels?.[engine() || lastView.engine] ?? '' });
 
 
   // ---------------------------------------------------------------------------------------------- the street
@@ -43,17 +43,17 @@ const termOf = (widget, role) => {
   // Children get to school and stand at its front for a couple of seconds (so you can see who they are, and move one to another school), then
   // play, then come back to the front and stand a couple of seconds more before they go home or the bus comes. The two seconds are the clock's:
   // the day goes by 2x, 4x or 10x, so the standing is that much of the day (never more than a tenth of it).
-  // Whether the note is closed is the town's (Reasoning.StreetNoteIsClosed: part of a version, an unsaved change), never the browser's (owner, 2026-12-14).
+  // Whether the note is closed is the world's (Reasoning.StreetNoteIsClosed: part of a version, an unsaved change), never the browser's (owner, 2026-12-14).
   function toggleWords(closed) {
     wordsClosed = closed;
     layout(); drawStatic(); syncPeople(); notes(); syncPicked();        // the note's slot in the row of houses comes and goes with it
     patchWorld({ StreetNoteIsClosed: closed });
   }
-  let wordsClosed = true;             // the note starts closed (its ? in the corner opens it), and a town that says nothing about it has it closed (owner, 2026-12-16)
+  let wordsClosed = true;             // the note starts closed (its ? in the corner opens it), and a world that says nothing about it has it closed (owner, 2026-12-16)
   let stopWords = null;                // a stop's own words (its number and name, and what it shows), when this page is a stop's: they take the place of one more house in the row
-  let townPace = null;               // the speed the town last said (Reasoning.StreetSpeed): the day follows it when it changes
+  let worldPace = null;               // the speed the world last said (Reasoning.StreetSpeed): the day follows it when it changes
   let plan = null, L = null, playing = true, paused = false, level = 2, speed = 2, u = 0.05, day = 1, last = 0;
-  const DEFAULT_PACE = 2;          // the day starts at 2x, and a town that says no speed runs at it (owner, 2026-12-16: "the speed should be 2x by default")
+  const DEFAULT_PACE = 2;          // the day starts at 2x, and a world that says no speed runs at it (owner, 2026-12-16: "the speed should be 2x by default")
   const SPEEDS = [0.5, 1, 2, 5, 10];    // the day starts at DEFAULT_PACE; each press of the clock goes faster, and after the fastest it is back to 1x, with nothing shown (owner, 2026-12-13)
   const people = new Map();          // id -> { g, cur: {x, y}, lit }
   const wasBig = new Map();          // school id -> was it big when the street was last drawn (the neon sign flickers when that changes)
@@ -168,7 +168,7 @@ const termOf = (widget, role) => {
       if (!p) {
         const wrap = mk('g', { class: 'clipper' }, layers.people);          // in the street's coordinates, so it can show only the windows of a school
         const g = mk('g', { class: 'person', 'data-person': q.id }, wrap);
-        // A body under the head (the town's: a big head on a small body): a coat, arms and legs that swing when they walk. It is drawn
+        // A body under the head (the world's: a big head on a small body): a coat, arms and legs that swing when they walk. It is drawn
         // first, so the head is over it; the colour of the coat is the person's own, from their name.
         const parts = bodyOf(g, q.id);
         const body = mk('g', { class: 'body' }, g);
@@ -182,7 +182,7 @@ const termOf = (widget, role) => {
         const inside = mk('text', { class: 'name-in', y: 31 }, g); inside.textContent = q.label;
         for (const w of WIDGETS) w.buildActor?.(g, q);
         mk('title', {}, g);
-        // The pencil, as on the town's graph: pointed at (or pressed), that person's card opens right here, beside them. It is the town page's
+        // The pencil, as on the world's graph: pointed at (or pressed), that person's card opens right here, beside them. It is the world page's
         // own card (that page, framed: ?frame=card), never a card in some other part of the screen.
         pencil(g, { x: 13, y: -13, r: 9, label: q.label, open: () => showCard(q.id, g) });
         g.addEventListener('pointerdown', (e) => startDrag(q.id, e));
@@ -196,8 +196,8 @@ const termOf = (widget, role) => {
     }
   }
   // Dragging, in two ways. Anybody dragged onto a school or any other building attends it from then on, and what is big is worked out
-  // again at once (the town's own rows say so, on the engine picked in the header). Who lives in which house is who is married: a spouse
-  // who is at home is dragged out of the house and the marriage is gone (the town's own row, so every tab says it); somebody who has no
+  // again at once (the world's own rows say so, on the engine picked in the header). Who lives in which house is who is married: a spouse
+  // who is at home is dragged out of the house and the marriage is gone (the world's own row, so every tab says it); somebody who has no
   // spouse is dragged onto a house and is married to the one who lives there with no spouse. A drop anywhere else puts them back.
   let drag = null, lastView = null;
   const toSvg = (e) => { const m = svg.getScreenCTM().inverse(), pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; const r = pt.matrixTransform(m); return { x: r.x, y: r.y }; };
@@ -237,7 +237,7 @@ const termOf = (widget, role) => {
   const endDrag = async (e) => {
     if (!drag || e.pointerId !== drag.pointer) return;
     const { id, from, home, mode } = drag, p = people.get(id), dropped = e.type === 'pointerup';
-    // A press that did not move them is a click: it picks them (or lets them go), as a click on a person does on the town's graph.
+    // A press that did not move them is a click: it picks them (or lets them go), as a click on a person does on the world's graph.
     if (dropped && Math.hypot(drag.pos.x - drag.start.x, drag.pos.y - drag.start.y) < 5) {
       for (const el of svg.querySelectorAll('.drop')) el.classList.remove('drop');
       svg.classList.remove('dragging');
@@ -245,7 +245,7 @@ const termOf = (widget, role) => {
       drag = null; p?.g.classList.remove('dragging');
       return pick(id);
     }
-    // Dropped on somebody else: what links the two is asked there and then (a kind of link the town keeps), and they go back to where they were.
+    // Dropped on somebody else: what links the two is asked there and then (a kind of link the world keeps), and they go back to where they were.
     const onto = dropped ? personAt(e, id) : null;
     if (onto) {
       for (const el of svg.querySelectorAll('.drop')) el.classList.remove('drop');
@@ -263,22 +263,22 @@ const termOf = (widget, role) => {
     const putBack = () => { drag = null; p?.g.classList.remove('dragging'); };
     if (place) {                           // onto a school or a building: they attend it
       if (place === from) return putBack();
-      p.hold = true;                       // stays where it was dropped until the town has answered
+      p.hold = true;                       // stays where it was dropped until the world has answered
       try { await moveStudent(id, from, place); } catch (err) { console.error(err); say(err.message); } finally { done(); }
       return;
     }
     // Not onto a building: out of the house (a spouse who is at home, dropped anywhere but their own house), or onto the house of
     // somebody they can be married to.
     const leaving = dropped && mode === 'home' && spousesHere(id).length > 0 && house !== home;
-    // Dropped on bare ground, where it changes nothing in the town: they are SET ASIDE there (owner, 2026-12-13: "we need to be able to move them out of the way if they are
+    // Dropped on bare ground, where it changes nothing in the world: they are SET ASIDE there (owner, 2026-12-13: "we need to be able to move them out of the way if they are
     // blocking something. It can forget when they go away"): they stay where they were put for as long as they are doing what they were doing, and the street forgets it when they go.
     if (dropped && !leaving && marry === null) aside.set(id, { x: drag.pos.x, y: drag.pos.y - 6, mode });
     if (!leaving && marry === null) return putBack();
-    p.hold = true;                         // stays where it was dropped until the town has answered
+    p.hold = true;                         // stays where it was dropped until the world has answered
     try { await (leaving ? separate(id) : marryTo(id, marry)); } catch (err) { console.error(err); say(err.message); } finally { done(); }
   };
   svg.addEventListener('pointerup', endDrag);
-  // Picking somebody or something, as on the town's graph (owner, 2026-12-18: "click on things in the Street view and have that become the selected node (toggle
+  // Picking somebody or something, as on the world's graph (owner, 2026-12-18: "click on things in the Street view and have that become the selected node (toggle
   // the selected node) like it does in the graph view"). A click on a school or any other building picks it; on a person it is the end of a press that did not move
   // them (endDrag). The graph beside a stop is told (erb-select) and picks the same one, and what the graph picks is picked here.
   let picked = null;
@@ -298,7 +298,7 @@ const termOf = (widget, role) => {
       const sc = plan?.schools?.find((x) => x.id === whyKey.slice(7));
       if (!sc) return null;
       const n = sc.students.length, big = !!sc.big, w = world();
-      const lead = `This school is ${big ? 'big' : 'small'} because it has ${n} student${n === 1 ? '' : 's'}` + (sc.minSize != null ? (big ? `, and the town says a school with at least ${sc.minSize} is big.` : `, and the town says a school needs at least ${sc.minSize} to be big.`) : '.');
+      const lead = `This school is ${big ? 'big' : 'small'} because it has ${n} student${n === 1 ? '' : 's'}` + (sc.minSize != null ? (big ? `, and the world says a school with at least ${sc.minSize} is big.` : `, and the world says a school needs at least ${sc.minSize} to be big.`) : '.');
       const size = sc.minSize != null && w && w.row.BigSchoolMinSize !== undefined
         ? `<div class="why-size"><span>${esc(words('street-bigsize-before'))}</span><button type="button" data-why-step="-1" aria-label="${esc(words('street-bigsize-fewer'))}"${Number(w.row.BigSchoolMinSize) <= 1 ? ' disabled' : ''}>-</button><b>${Number(w.row.BigSchoolMinSize)}</b><button type="button" data-why-step="1" aria-label="${esc(words('street-bigsize-more'))}"${Number(w.row.BigSchoolMinSize) >= 9 ? ' disabled' : ''}>+</button><span>${esc(words('street-bigsize-after'))}</span></div>` : '';
       return { head: `${sc.label}: ${big ? 'BIG school' : 'small school'}`, lead: lead + (big ? ' A bus takes its children there and back.' : ''), facts: [`${n} student${n === 1 ? '' : 's'}`, ...(sc.minSize != null ? [`big from ${sc.minSize}`] : []), big ? 'big school' : 'small school'], rows: [], extra: size };
@@ -375,18 +375,18 @@ const termOf = (widget, role) => {
     syncPicked();
   });
   svg.addEventListener('pointercancel', endDrag);
-  // One request to the town: its edits, then the street and the graph beside it look again at once.
-  const postEdits = (ops, landed) => computing.track(postEditsNow(ops, landed));        // the cue is on until the street has the town's answer
+  // One request to the world: its edits, then the street and the graph beside it look again at once.
+  const postEdits = (ops, landed) => computing.track(postEditsNow(ops, landed));        // the cue is on until the street has the world's answer
   async function postEditsNow(ops, landed = () => {}) {
-    const res = await fetch('/api/town/edit', { method: 'POST', headers: { 'content-type': 'application/json', ...(engine() ? { 'X-ERB-Backend': engine() } : {}) }, body: JSON.stringify({ ops }) });
+    const res = await fetch('/api/world/edit', { method: 'POST', headers: { 'content-type': 'application/json', ...(engine() ? { 'X-ERB-Backend': engine() } : {}) }, body: JSON.stringify({ ops }) });
     const body = await res.json();
     landed();
-    if (!res.ok) throw new Error(body.error || `/api/town/edit answered ${res.status}`);
+    if (!res.ok) throw new Error(body.error || `/api/world/edit answered ${res.status}`);
     await refresh();
-    if (window.parent !== window) window.parent.postMessage({ type: 'erb-changed', reload: true }, location.origin);       // the town's graph beside this page draws again at once
+    if (window.parent !== window) window.parent.postMessage({ type: 'erb-changed', reload: true }, location.origin);       // the world's graph beside this page draws again at once
   }
   // The marriages of somebody who is at home with a spouse are taken away: they live in a house of their own from then on.
-  // A link is a fact of the town: taking it away is the fact stated from either end taken back, and making one is the fact stated.
+  // A link is a fact of the world: taking it away is the fact stated from either end taken back, and making one is the fact stated.
   const statedLinks = (property) => lastView.links.filter((l) => l.property === property && l.stated);
   async function separate(id) {
     const here = new Set(spousesHere(id));
@@ -405,7 +405,7 @@ const termOf = (widget, role) => {
     if (!ops.length) return;
     await postEdits(ops);
   }
-  // One individual's card, beside the avatar it is of: the town page in a frame (scene/card.js, shared with every visualizer that opens one). A change
+  // One individual's card, beside the avatar it is of: the world page in a frame (scene/card.js, shared with every visualizer that opens one). A change
   // made in it is the street's to look at (and the stop's graph's).
   const Card = cardPopup({ engine, keepOpenOn: '.pencil', onChanged: () => { guard(); if (window.parent !== window) window.parent.postMessage({ type: 'erb-changed', reload: true }, location.origin); } });
   const showCard = (id, g) => Card.show(id, g);
@@ -427,14 +427,14 @@ const termOf = (widget, role) => {
     notesInto(document.querySelector('main'), lastView, { words, sections: [
       { title: 'Who lives where', id: 'lives', empty: 'Nobody lives on this street yet.',
         lines: plan.households.map((h) => ({ label: h.label, lights: h.members, tag: h.address || null, said: h.members.map((m) => `${esc(name(m))}: ${esc((plan.why[m] || [''])[0])}`).join(' · ') })) },
-      { title: 'Schools and buildings', id: 'schools', empty: 'There is no school or building in town yet: a place becomes a school when somebody attends it, once the rule that concludes it is on.',
+      { title: 'Schools and buildings', id: 'schools', empty: 'There is no school or building in the world yet: a place becomes a school when somebody attends it, once the rule that concludes it is on.',
         lines: [
           ...plan.schools.map((s) => ({ label: s.label, lights: s.students,
             tag: !plan.toSchool ? 'nobody goes' : !s.students.length ? 'empty building' : s.bus ? 'bus' : 'on foot', tagClass: !plan.toSchool ? 'empty' : s.students.length ? (s.bus ? '' : 'walk') : 'empty',
             said: !plan.toSchool ? 'Going to school is switched off in the street\'s settings: everybody stays home today.' : !s.students.length ? 'A school, and nobody goes here yet: 0 students.'
               : `${count(s.students.length)}: ${names(s.students)}. ${s.bus ? `A big school${s.minSize != null ? ` (${esc(s.minSize)} students or more)` : ''}: a bus takes them there and back.` : `${s.students.length === 1 ? 'Walks' : 'They walk'} there and back${s.minSize != null ? ` (it takes ${esc(s.minSize)} for a bus)` : ''}.`}` })),
           ...plan.unknown.map((p) => ({ label: p.label, lights: p.students, tag: 'building', said: `${count(p.students.length)} attend${p.students.length === 1 ? 's' : ''} it (${names(p.students)}), but nothing says it is a school yet, so nobody walks there.` })),
-          ...plan.structures.filter((b) => b.kind === 'building' && b.types.length).map((p) => ({ label: p.label, tag: p.types.join(', '), said: `A ${esc(p.types.join(' and a '))}, drawn as a building: the town says it is one.` })),
+          ...plan.structures.filter((b) => b.kind === 'building' && b.types.length).map((p) => ({ label: p.label, tag: p.types.join(', '), said: `A ${esc(p.types.join(' and a '))}, drawn as a building: the world says it is one.` })),
         ] },
     ] });
   }
@@ -538,52 +538,52 @@ const termOf = (widget, role) => {
     Links.paint();
   }
 
-  // ---------------------------------------------------------------------------------------------- the town
+  // ---------------------------------------------------------------------------------------------- the world
   let seen = '';
-  // The street for a view of the town.
+  // The street for a view of the world.
   let signature = '';
   function apply(view, mine = false) {
     lastView = view;
-    const nameBox = $('town-name'), named = String(view?.world?.Label ?? '').trim();   // the town's name, top left: the world row's Label
+    const nameBox = $('world-name'), named = String(view?.world?.Label ?? '').trim();   // the world's name, top left: the world row's Label
     if (nameBox) { nameBox.hidden = !named; if (nameBox.textContent !== named) nameBox.textContent = named; }
-    // The street's own settings are the town's: which features are off, whether the note is closed, how fast the day goes. `mine` is a change made here a moment
-    // ago, drawn before the town has answered.
+    // The street's own settings are the world's: which features are off, whether the note is closed, how fast the day goes. `mine` is a change made here a moment
+    // ago, drawn before the world has answered.
     const w = world();
     if (w && !mine && !writing) {
-      if (!fromAddress) { const next = townOff(); if (next.size !== off.size || [...next].some((id) => !off.has(id))) { off = next; renderSettings(); } }
+      if (!fromAddress) { const next = worldOff(); if (next.size !== off.size || [...next].some((id) => !off.has(id))) { off = next; renderSettings(); } }
       const closed = w.row.StreetNoteIsClosed !== false; if (closed !== wordsClosed) { wordsClosed = closed; seen = ''; }
       const pace = w.row.StreetSpeed;
-      if (pace !== townPace) { townPace = pace; level = pace == null ? SPEEDS.indexOf(DEFAULT_PACE) : (SPEEDS.includes(pace) ? SPEEDS.indexOf(pace) : SPEEDS.indexOf(1)); setSpeed(); if (pace != null && !SPEEDS.includes(pace)) say(`The town says the day goes by at ${pace}x, a speed the clock does not have (${SPEEDS.join(', ')}): it runs at 1x.`); }
+      if (pace !== worldPace) { worldPace = pace; level = pace == null ? SPEEDS.indexOf(DEFAULT_PACE) : (SPEEDS.includes(pace) ? SPEEDS.indexOf(pace) : SPEEDS.indexOf(1)); setSpeed(); if (pace != null && !SPEEDS.includes(pace)) say(`The world says the day goes by at ${pace}x, a speed the clock does not have (${SPEEDS.join(', ')}): it runs at 1x.`); }
     }
     const sig = JSON.stringify([view.individuals, view.links, view.isA, view.values, view.world]);
     if (sig !== signature) { signature = sig; lookAgainAtCard(); }
-    // The town's own tools on the street (who could join, what is stated and what follows, the picks) show more than the plan reads: a rule switched, a kind
+    // The world's own tools on the street (who could join, what is stated and what follows, the picks) show more than the plan reads: a rule switched, a kind
     // of fact taken out of the ontology. They are drawn again whenever what they show changed, whether or not the street itself did.
     const tools = JSON.stringify([sig, view.properties, view.rules, (view.portraits || []).length]), toolsChanged = tools !== toolsSeen;
     toolsSeen = tools;
     const next = window.StreetPlan.plan(view, { off, bindings: BINDINGS }), key = JSON.stringify(next);
-    if (key === seen) { if (toolsChanged) { renderSettings(); renderTownTools(); } return; }
+    if (key === seen) { if (toolsChanged) { renderSettings(); renderWorldTools(); } return; }
     seen = key; plan = next;
     $('hint').textContent = plan.unknown.length ? `${plan.unknown.map((p) => p.label).join(' and ')} ${plan.unknown.length === 1 ? 'is' : 'are'} attended, but nothing says ${plan.unknown.length === 1 ? 'it is a school' : 'they are schools'} yet: a rule concludes that (the Domain and range rule). Until then nobody walks there.` : '';
     layout(); drawStatic(); syncPeople(); notes(); syncPicked();
-    renderSettings(); renderTownTools();
+    renderSettings(); renderWorldTools();
     say('');
   }
   let toolsSeen = '';
   async function refresh() {
     const asked = epoch;
-    const [res, view] = await computing.track(fetch('/api/town', { headers: engine() ? { 'X-ERB-Backend': engine() } : {} }).then(async (r) => [r, await r.json()]));
-    if (!res.ok) throw new Error(view.error || `/api/town answered ${res.status}`);
+    const [res, view] = await computing.track(fetch('/api/world', { headers: engine() ? { 'X-ERB-Backend': engine() } : {} }).then(async (r) => [r, await r.json()]));
+    if (!res.ok) throw new Error(view.error || `/api/world answered ${res.status}`);
     apply(view, asked !== epoch);
   }
   // ---------------------------------------------------------------------------------------------- the street's settings (the gear)
-  // What the street can draw (the town's StreetFeatures catalog, grouped by StreetFeatureGroups) is switched on and off here, and each switch is a field of the town's
-  // one world row (the feature's SwitchField; owner, 2026-12-14: a town is a complete snapshot, "there don't need to be ANY browser based settings"): a change is an
-  // edit of the town like any other, so it is an unsaved change, part of the version a Save makes, and undone by Undo. A feature is off only when its field says false.
+  // What the street can draw (the world's StreetFeatures catalog, grouped by StreetFeatureGroups) is switched on and off here, and each switch is a field of the world's
+  // one world row (the feature's SwitchField; owner, 2026-12-14: a world is a complete snapshot, "there don't need to be ANY browser based settings"): a change is an
+  // edit of the world like any other, so it is an unsaved change, part of the version a Save makes, and undone by Undo. A feature is off only when its field says false.
   // `?features=all|none|a,b|-a,-b` (on this page or the stop's) is for a film or a test: it writes nothing, and the panel is read-only while it is in force.
   const world = () => (lastView?.world ? { row: lastView.world } : null);
-  // While a change made here is on its way to the town, an answer asked for before it landed is older than the street: `writing` counts the street's own writes
-  // in flight, and apply() leaves the settings as they are until the last of them has come back (its own refresh then brings the town's answer).
+  // While a change made here is on its way to the world, an answer asked for before it landed is older than the street: `writing` counts the street's own writes
+  // in flight, and apply() leaves the settings as they are until the last of them has come back (its own refresh then brings the world's answer).
   // And an answer asked for before a write began or landed, arriving after it, is older too: `epoch` moves at both, and refresh() hands apply() such an answer as
   // one whose settings are not to be taken.
   let writing = 0, epoch = 0;
@@ -593,7 +593,7 @@ const termOf = (widget, role) => {
     writing += 1; epoch += 1;
     return postEdits([{ op: 'set', values }], land).catch((e) => { console.error(e); say(e.message); }).finally(land);
   };
-  const townOff = () => { const w = world(); return new Set(w ? catalog().features.filter((f) => w.row[f.SwitchField] === false).map((f) => f.StreetFeatureId) : []); };
+  const worldOff = () => { const w = world(); return new Set(w ? catalog().features.filter((f) => w.row[f.SwitchField] === false).map((f) => f.StreetFeatureId) : []); };
   const asked = (() => { for (const w of [window, window.top]) { try { const q = new URLSearchParams(w.location.search).get('features'); if (q !== null) return q; } catch { /* another origin */ } } return null; })();
   let fromAddress = asked !== null;
   const catalog = () => ({ groups: lastView?.street?.groups || [], features: lastView?.street?.features || [] });
@@ -614,12 +614,12 @@ const termOf = (widget, role) => {
     if (w && Object.keys(values).length) patchWorld(values);
   };
   let settingsOpen = false;
-  const words = (key, values) => { const t = lastView?.texts?.[key]; if (t == null) throw new Error(`The town has no page text ${key}`); return values ? t.replace(/\{(\w+)\}/g, (_, k) => values[k]) : t; };
+  const words = (key, values) => { const t = lastView?.texts?.[key]; if (t == null) throw new Error(`The world has no page text ${key}`); return values ? t.replace(/\{(\w+)\}/g, (_, k) => values[k]) : t; };
   function renderSettings() {
-    // A switch is offered only while what the drawing reads is in the town's ontology in the version that is open (the feature's RequiresProperty; blank:
-    // always): no juggling switch while is juggler is not one of the town's properties (owner, 2026-12-18).
-    const inTown = (id) => (lastView?.properties || []).some((p) => p.PropertyId === id && !p.IsOutOfOntology);
-    const gear = $('street-gear'), panel = $('street-settings'), groups = catalog().groups, features = catalog().features.filter((f) => !f.RequiresProperty || inTown(f.RequiresProperty));
+    // A switch is offered only while what the drawing reads is in the world's ontology in the version that is open (the feature's RequiresProperty; blank:
+    // always): no juggling switch while is juggler is not one of the world's properties (owner, 2026-12-18).
+    const inWorld = (id) => (lastView?.properties || []).some((p) => p.PropertyId === id && !p.IsOutOfOntology);
+    const gear = $('street-gear'), panel = $('street-settings'), groups = catalog().groups, features = catalog().features.filter((f) => !f.RequiresProperty || inWorld(f.RequiresProperty));
     if (!features.length) { gear.hidden = true; panel.hidden = true; return; }
     if (fromAddress && !renderSettings.applied) { renderSettings.applied = true; off = overrideOff(asked); apply(lastView); }
     gear.hidden = false;
@@ -645,13 +645,13 @@ const termOf = (widget, role) => {
     for (const box of panel.querySelectorAll('[data-group-box]')) { const g = sections.find((x) => x.id === box.dataset.groupBox); const n = g.items.filter((f) => !off.has(f.StreetFeatureId)).length; box.indeterminate = n > 0 && n < g.items.length; box.setAttribute('aria-checked', box.indeterminate ? 'mixed' : String(box.checked)); }
     for (const b of panel.querySelectorAll('input[data-feature], input[data-group-box]')) b.disabled = fromAddress;
   }
-  // What the town keeps (owner, 2026-12-18: "fully do everything we want to with the town right from here without leaving ... the settings lets us pick which
-  // behaviors we want"; "just say the only thing we're going to track is parents"): under the street's own features, the kinds of fact the town keeps, the rules
-  // that are on and the classes it works out, grouped as the town's rows group them (TownTools.picks). Ticking one brings what it needs (a child link brings
-  // Inverse); one that something ticked needs is held, and says by what. Each is a change of the town like any other.
+  // What the world keeps (owner, 2026-12-18: "fully do everything we want to with the world right from here without leaving ... the settings lets us pick which
+  // behaviors we want"; "just say the only thing we're going to track is parents"): under the street's own features, the kinds of fact the world keeps, the rules
+  // that are on and the classes it works out, grouped as the world's rows group them (WorldTools.picks). Ticking one brings what it needs (a child link brings
+  // Inverse); one that something ticked needs is held, and says by what. Each is a change of the world like any other.
   // The gear has two halves (owner, 2026-12-18: "the toggle between UI/UX and Ontology"): UI/UX is what the street draws (its features and how big a big school is), Ontology is what the
-  // town keeps (the kinds of fact, the rules, the classes) with Everyone leaves town. Which half is open is the person's own way of looking, kept in this browser.
-  const settingsTab = () => { try { return localStorage.getItem('towns.street.tab') === 'ontology' ? 'ontology' : 'ui'; } catch { return 'ui'; } };
+  // world keeps (the kinds of fact, the rules, the classes) with Everyone leaves the world. Which half is open is the person's own way of looking, kept in this browser.
+  const settingsTab = () => { try { return localStorage.getItem('worlds.street.tab') === 'ontology' ? 'ontology' : 'ui'; } catch { return 'ui'; } };
   const tabsHtml = () => `<div class="ss-tabs" role="tablist"><button type="button" role="tab" data-ss-tab="ui" aria-selected="${settingsTab() === 'ui'}">${esc(wordsOr('street-tab-ui', 'UI/UX'))}</button><button type="button" role="tab" data-ss-tab="ontology" aria-selected="${settingsTab() === 'ontology'}">${esc(wordsOr('street-tab-ontology', 'Ontology'))}</button></div>`;
   let gearLeaveArmed = false;
   const leaveHtml = () => {
@@ -662,7 +662,7 @@ const termOf = (widget, role) => {
       : `<div class="ss-leave"><button type="button" class="linkish" data-gleave-all title="${esc(words('leave-all-title'))}">${esc(words('leave-all'))}</button></div>`;
   };
   const wordsOr = (key, fallback) => lastView?.texts?.[key] ?? fallback;
-  // The picks (the kinds of fact the town keeps, the rules that are on, the classes it works out, with Simple and Advanced) are the shared box's, the same
+  // The picks (the kinds of fact the world keeps, the rules that are on, the classes it works out, with Simple and Advanced) are the shared box's, the same
   // box the world bar's gear draws on every other visualizer (../picks-box.js): never a second one here.
   const Picks = window.PicksBox.make({ tools: Tools, words, wordsOr });
   const picksHtml = () => Picks.html(lastView);
@@ -672,10 +672,10 @@ const termOf = (widget, role) => {
     return postEdits(ops).catch((e) => { console.error(e); say(e.message); renderSettings(); });
   };
   // How many students make a school big (owner, 2026-12-18: "bring back the big school size so that we can change that in the street view and see how it works"): the
-  // one world row's BigSchoolMinSize, at the foot of the box and there only while the big school is drawn. A change is the town's like any other.
+  // one world row's BigSchoolMinSize, at the foot of the box and there only while the big school is drawn. A change is the world's like any other.
   const sizeRow = () => {
     const w = world();
-    if (!w || w.row.BigSchoolMinSize === undefined || off.has('bigSchool') || !catalog().features.some((f) => f.StreetFeatureId === 'bigSchool' && (!f.RequiresProperty || inTownNow(f.RequiresProperty)))) return '';
+    if (!w || w.row.BigSchoolMinSize === undefined || off.has('bigSchool') || !catalog().features.some((f) => f.StreetFeatureId === 'bigSchool' && (!f.RequiresProperty || inWorldNow(f.RequiresProperty)))) return '';
     const n = Number(w.row.BigSchoolMinSize);
     return `<div class="ss-size"><span>${esc(words('street-bigsize-before'))}</span><button type="button" class="step" data-size-step="-1" aria-label="${esc(words('street-bigsize-fewer'))}"${n <= 1 ? ' disabled' : ''}>-</button><b data-size>${n}</b>` +
       `<button type="button" class="step" data-size-step="1" aria-label="${esc(words('street-bigsize-more'))}"${n >= 9 ? ' disabled' : ''}>+</button><span>${esc(words('street-bigsize-after'))}</span></div>`;
@@ -687,17 +687,17 @@ const termOf = (widget, role) => {
     w.row.BigSchoolMinSize = next; renderSettings(); whyRefresh();
     return patchWorld({ BigSchoolMinSize: next }).then(whyRefresh);
   };
-  const inTownNow = (id) => (lastView?.properties || []).some((p) => p.PropertyId === id && !p.IsOutOfOntology);
+  const inWorldNow = (id) => (lastView?.properties || []).some((p) => p.PropertyId === id && !p.IsOutOfOntology);
   function openSettings(open) { settingsOpen = open; renderSettings(); if (!open) $('street-gear').focus?.(); }
   $('street-gear').addEventListener('click', () => { settingsOpen = !settingsOpen; renderSettings(); });
   $('street-settings').addEventListener('click', (e) => {
     const t = e.target, ids = catalog().features.map((f) => f.StreetFeatureId), inGroup = (g) => catalog().features.filter((f) => (g === '' ? !catalog().groups.some((x) => x.StreetFeatureGroupId === f.StreetFeatureGroup) : f.StreetFeatureGroup === g)).map((f) => f.StreetFeatureId);
-    const tab = t.closest('[data-ss-tab]'); if (tab) { try { localStorage.setItem('towns.street.tab', tab.dataset.ssTab); } catch { /* not kept */ } gearLeaveArmed = false; return renderSettings(); }
+    const tab = t.closest('[data-ss-tab]'); if (tab) { try { localStorage.setItem('worlds.street.tab', tab.dataset.ssTab); } catch { /* not kept */ } gearLeaveArmed = false; return renderSettings(); }
     if (t.closest('[data-gleave-all]')) { gearLeaveArmed = true; return renderSettings(); }
     if (t.closest('[data-gleave-no]')) { gearLeaveArmed = false; return renderSettings(); }
     if (t.closest('[data-gleave-yes]')) { gearLeaveArmed = false; settingsOpen = false; renderSettings(); return everyoneLeaves(); }
     const asked = Picks.click(lastView, t); if (asked) return asked.redraw ? renderSettings() : togglePicks(asked.ids, asked.on);
-    if (t.closest('[data-saved]')) { fromAddress = false; off = townOff(); seen = ''; const u = new URL(location.href); u.searchParams.delete('features'); history.replaceState(null, '', u); apply(lastView); renderSettings(); return; }
+    if (t.closest('[data-saved]')) { fromAddress = false; off = worldOff(); seen = ''; const u = new URL(location.href); u.searchParams.delete('features'); history.replaceState(null, '', u); apply(lastView); renderSettings(); return; }
     if (fromAddress) return;
     if (t.closest('[data-all]')) return setOff([]);
     if (t.closest('[data-none]')) return setOff(ids);
@@ -710,16 +710,16 @@ const termOf = (widget, role) => {
   });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && settingsOpen) openSettings(false); });
   document.addEventListener('pointerdown', (e) => { if (settingsOpen && !e.target.closest('#street-settings, #street-gear')) { settingsOpen = false; renderSettings(); } });
-  // ---------------------------------------------------------------------------------------------- the town, from the street
-  // Everything a town is made with is here on the street (owner, 2026-12-18: "a settings and a plus button here where we can fully do everything we want to with
-  // the town right from here without leaving"): the plus (who could still join, and everyone leaves town), the gear (above: what the street draws and what the
-  // town keeps), three counts beside the town's name that open what is stated, what follows and what is defined, and one person dropped on another to say what
-  // links them. What each offers is read from the town's answer by TownTools; each change is one request to the town (postEdits), an unsaved change like any other.
+  // ---------------------------------------------------------------------------------------------- the world, from the street
+  // Everything a world is made with is here on the street (owner, 2026-12-18: "a settings and a plus button here where we can fully do everything we want to with
+  // the world right from here without leaving"): the plus (who could still join, and everyone leaves the world), the gear (above: what the street draws and what the
+  // world keeps), three counts beside the world's name that open what is stated, what follows and what is defined, and one person dropped on another to say what
+  // links them. What each offers is read from the world's answer by WorldTools; each change is one request to the world (postEdits), an unsaved change like any other.
   const put = (el, html) => { if (el.__html !== html) { el.__html = html; el.innerHTML = html; } };       // drawn again only when it says something else (a look every few seconds must not undo a hover)
   const labelOf = (id) => plan?.people.find((q) => q.id === id)?.label ?? lastView?.individuals.find((i) => i.id === id)?.label ?? id;
   const act = (ops) => (ops.length ? postEdits(ops).catch((e) => { console.error(e); say(e.message); }) : Promise.resolve());
-  // -- the plus: the portraits nobody wears yet. A click adds that one to the town and the list goes; with nothing known about them yet they wait in the list of
-  // unknowns. Its foot: everyone leaves town, asked twice (Undo brings them back).
+  // -- the plus: the portraits nobody wears yet. A click adds that one to the world and the list goes; with nothing known about them yet they wait in the list of
+  // unknowns. Its foot: everyone leaves the world, asked twice (Undo brings them back).
   // After the portraits, a + adds somebody (something) new by a name typed there (Tools.newOp).
   let joinOpen = false, leaveArmed = false, newName = null, elsewhere = null;      // (elsewhere: the other worlds' portraits, once asked for)
   function renderJoin() {
@@ -770,7 +770,7 @@ const termOf = (widget, role) => {
     joinOpen = false; newName = null; renderJoin();
     return op.label ? act([op]) : undefined;
   });
-  // -- what is stated, what follows, what is defined: three counts beside the town's name, each opening its list. A line pointed at is drawn on the street (the
+  // -- what is stated, what follows, what is defined: three counts beside the world's name, each opening its list. A line pointed at is drawn on the street (the
   // link between its two ends, as the graph draws it; everybody else steps back), and a click keeps it drawn until it is clicked again. A stated line has an x
   // that takes the statement back; a line that follows says which rules conclude a fact of its kind, and a defined one what the class is.
   const FACTS = [['stated', 'stated-title', 'stated-tag'], ['follows', 'inferences-title', 'concluded-tag'], ['defined', 'defined-title', 'defined-tag']];
@@ -792,7 +792,7 @@ const termOf = (widget, role) => {
   // that states a fact anywhere (v2/fact-pop.js), about whoever is picked on the street (or, nobody picked, about whoever the popup is told).
   const TRASH = Tools.TRASH;
   function renderFacts() {
-    const bar = $('town-facts'), box = $('facts-pop');
+    const bar = $('world-facts'), box = $('facts-pop');
     if (!lastView?.texts || !Array.isArray(lastView.links)) { bar.hidden = true; box.hidden = true; return; }
     factsNow = Tools.facts(lastView);
     for (const key of [...pinned]) if (!factOf(key)) pinned.delete(key);
@@ -805,7 +805,7 @@ const termOf = (widget, role) => {
       const used = kind === 'follows' ? [...new Map(all.flatMap((f) => f.rules).map((r) => [r.id, r])).values()] : [];
       for (const id of [...ruleFilter]) if (!used.some((r) => r.id === id)) ruleFilter.delete(id);
       // The lists follow the one picked (on the street or on the graph beside it; owner, 2026-12-19: "The conclusions and stated facts are not following the
-      // currently selected thing"): while somebody or something is picked, each list is the facts that name it; let go, the whole town again.
+      // currently selected thing"): while somebody or something is picked, each list is the facts that name it; let go, the whole world again.
       const rows = (kind === 'follows' && ruleFilter.size ? all.filter((f) => f.rules.some((r) => ruleFilter.has(r.id))) : all)
         .filter((f) => !picked || f.subject === picked || (f.kind !== 'value' && f.object === picked));
       const chips = used.length > 1 ? `<span class="rule-chips">${used.map((r) => `<button type="button" class="rule-chip${ruleFilter.has(r.id) ? ' on' : ''}" data-rule-filter="${esc(r.id)}" aria-pressed="${ruleFilter.has(r.id)}" title="${esc(`${r.label}: ${r.explanation}`)}">${esc(r.glyph || r.label)}</button>`).join('')}</span>` : '';
@@ -824,17 +824,17 @@ const termOf = (widget, role) => {
   }
   // Pointed at, a count opens its list (owner, 2026-12-18: "a popup or hover where we can see the facts stated, and another one for the inferences ... as 2 hovers in the street"); it
   // goes when the pointer is more than half an inch (48 px) from the count and the list, as the reasons do. A click keeps it open, and a click again closes it.
-  $('town-facts').addEventListener('pointerover', (e) => {
+  $('world-facts').addEventListener('pointerover', (e) => {
     const b = e.target.closest?.('[data-facts]'); if (!b || factsOpen === b.dataset.facts) return;
     clearTimeout(factsTimer); factsTimer = setTimeout(() => { if (factsOpen && !factsByHover) return; factsOpen = b.dataset.facts; factsByHover = true; hoverFact = null; renderFacts(); }, 120);
   });
-  $('town-facts').addEventListener('pointerout', (e) => { if (e.target.closest?.('[data-facts]')) clearTimeout(factsTimer); });
+  $('world-facts').addEventListener('pointerout', (e) => { if (e.target.closest?.('[data-facts]')) clearTimeout(factsTimer); });
   document.addEventListener('pointermove', (e) => {
     if (!factsOpen || !factsByHover) return;
     const near = (el) => { const r = el.getBoundingClientRect(); return e.clientX > r.left - 48 && e.clientX < r.right + 48 && e.clientY > r.top - 48 && e.clientY < r.bottom + 48; };
-    if (!near($('facts-pop')) && !near($('town-facts'))) { factsOpen = null; factsByHover = false; hoverFact = null; renderFacts(); }
+    if (!near($('facts-pop')) && !near($('world-facts'))) { factsOpen = null; factsByHover = false; hoverFact = null; renderFacts(); }
   });
-  $('town-facts').addEventListener('click', (e) => { const b = e.target.closest('[data-facts]'); if (!b) return; clearTimeout(factsTimer); if (factsOpen === b.dataset.facts && factsByHover) { factsByHover = false; return; } factsOpen = factsOpen === b.dataset.facts ? null : b.dataset.facts; factsByHover = false; hoverFact = null; renderFacts(); });
+  $('world-facts').addEventListener('click', (e) => { const b = e.target.closest('[data-facts]'); if (!b) return; clearTimeout(factsTimer); if (factsOpen === b.dataset.facts && factsByHover) { factsByHover = false; return; } factsOpen = factsOpen === b.dataset.facts ? null : b.dataset.facts; factsByHover = false; hoverFact = null; renderFacts(); });
   $('facts-pop').addEventListener('click', (e) => {
     if (e.target.closest('[data-facts-close]')) { factsOpen = null; factsByHover = false; hoverFact = null; return renderFacts(); }
     const plus = e.target.closest('[data-stated-plus]');
@@ -853,7 +853,7 @@ const termOf = (widget, role) => {
   $('facts-pop').addEventListener('pointerleave', () => lightRule(null));
   $('facts-pop').addEventListener('pointerover', (e) => { const key = e.target.closest?.('[data-fact]')?.dataset.fact ?? null; if (key !== hoverFact) { hoverFact = key; drawFacts(); } });
   $('facts-pop').addEventListener('pointerleave', () => { if (hoverFact) { hoverFact = null; drawFacts(); } });
-  // -- one person dropped on another (on the street or in the list of unknowns): what is the first to the second? The kinds of link the town keeps are
+  // -- one person dropped on another (on the street or in the list of unknowns): what is the first to the second? The kinds of link the world keeps are
   // offered where they were dropped, and the one picked is stated, the way the graph beside a stop asks when an arrow is drawn from one to another.
   let linking = null;
   function linkMenu(s, o, at) {
@@ -879,7 +879,7 @@ const termOf = (widget, role) => {
     }
     return null;
   };
-  function renderTownTools() { renderJoin(); renderFacts(); }
+  function renderWorldTools() { renderJoin(); renderFacts(); }
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;
     if (joinOpen) { joinOpen = false; renderJoin(); }
@@ -890,10 +890,10 @@ const termOf = (widget, role) => {
     if (joinOpen && !e.target.closest('#street-join-pop, #street-join')) { joinOpen = false; renderJoin(); }
     if (linking && !e.target.closest('#link-menu')) closeLinkMenu();
   });
-  // Framed in a stop, the street tells the page around it that it was pressed, as every framed page does (admin-shared.js): that is what closes the chat and the Town panel
+  // Framed in a stop, the street tells the page around it that it was pressed, as every framed page does (admin-shared.js): that is what closes the chat and the World panel
   // when the focus was already in another frame, where no window loses its focus and nothing else says so.
   if (window.parent !== window) document.addEventListener('pointerdown', () => parent.postMessage({ type: 'erb-pointer' }, location.origin), true);
-  window.townStreet = {
+  window.worldStreet = {
     picked: () => picked, pick: (id) => pick(id),
     facts: () => Tools.facts(lastView), openFacts: (kind) => { factsOpen = kind ?? null; hoverFact = null; renderFacts(); }, pinFact: (key, on = true) => { if (on) pinned.add(key); else pinned.delete(key); renderFacts(); },
     waiting: () => Tools.waiting(lastView), join: (portraitId) => join(portraitId), everyoneLeaves: () => everyoneLeaves(),
@@ -909,7 +909,7 @@ const termOf = (widget, role) => {
   addEventListener('pagehide', () => { leaving = true; });
   const guard = () => refresh().catch((e) => { if (leaving) return; console.error(e); say(e.message); });
   // The day goes at 1x, and a press of the clock in the corner makes it faster (2x, 4x, 10x), shown beside the clock while it is faster; after the fastest the next press
-  // is back to 1x, with nothing shown. The speed is the town's (Reasoning.StreetSpeed): part of a version, never the browser's.
+  // is back to 1x, with nothing shown. The speed is the world's (Reasoning.StreetSpeed): part of a version, never the browser's.
   let handPace = null;             // a pace set by hand through window.street (a film, a test): kept until a pace the clock offers is picked
   const setSpeed = () => {
     speed = handPace ?? SPEEDS[level];
@@ -923,7 +923,7 @@ const termOf = (widget, role) => {
     for (const x of document.querySelectorAll('#clock-pop [data-speed]')) x.setAttribute('aria-pressed', String(x.dataset.speed === 'pause' ? paused : !paused && Number(x.dataset.speed) === speed));
   };
   // The picker under the clock (owner, 2026-12-19): Pause, 0.5x, 1x, 2x, 5x, 10x, and Morning, Day, Evening, Night. A film pauses the day to talk about this
-  // moment, lets the night go by at half speed, and goes to a time of day; it never loops the town to cover a cut. Only a speed is the town's; a pause is not.
+  // moment, lets the night go by at half speed, and goes to a time of day; it never loops the world to cover a cut. Only a speed is the world's; a pause is not.
   const WHEN = { morning: 0.05, day: 0.4, evening: 0.64, night: 0.86 };
   const goTo = (at) => { u = at; paused = true; for (const p of people.values()) p.cur = null; setSpeed(); };
   $('wall-clock').addEventListener('click', () => { $('clock-pop').hidden = !$('clock-pop').hidden; });
@@ -931,12 +931,12 @@ const termOf = (widget, role) => {
   for (const b of document.querySelectorAll('#clock-pop [data-speed]')) b.addEventListener('click', () => {
     if (b.dataset.speed === 'pause') { paused = !paused; setSpeed(); return; }
     paused = false; handPace = null; level = SPEEDS.indexOf(Number(b.dataset.speed)); setSpeed();
-    // (the town's StreetSpeed is a whole number: half speed is a way of watching, like a pause, and is not saved)
-    if (Number.isInteger(speed)) { townPace = speed; patchWorld({ StreetSpeed: speed }); }
+    // (the world's StreetSpeed is a whole number: half speed is a way of watching, like a pause, and is not saved)
+    if (Number.isInteger(speed)) { worldPace = speed; patchWorld({ StreetSpeed: speed }); }
   });
   for (const b of document.querySelectorAll('#clock-pop [data-when]')) b.addEventListener('click', () => goTo(WHEN[b.dataset.when]));
   $('words-open').addEventListener('click', () => toggleWords(false));
-  // The music: a tune for each part of the day (scene/music.js). The note button switches it; what it says is the town's page text, with the tune now playing.
+  // The music: a tune for each part of the day (scene/music.js). The note button switches it; what it says is the world's page text, with the tune now playing.
   let musicSaid = null;
   function musicSays(part) {
     if (!lastView?.texts) return;

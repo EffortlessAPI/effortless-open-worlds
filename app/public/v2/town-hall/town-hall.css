@@ -74,7 +74,7 @@ h1 { margin: 0; font-size: 1.35rem; }
 .ballot-words { font: 900 9px Figtree, system-ui, sans-serif; letter-spacing: 1.5px; fill: #fff; text-anchor: middle; }
 .ballot-paper { fill: #fffdf5; stroke: #1c2a3a; stroke-width: 1; }
 
-/* The polls' plaque by the ballot box, the town square's clock on its post. */
+/* The polls' plaque by the ballot box, the world square's clock on its post. */
 .polls rect { fill: #16202c; stroke: #ffd84a; stroke-width: 2; }
 .polls text { font: 900 10px Figtree, system-ui, sans-serif; letter-spacing: 0.3px; fill: #ffd84a; text-anchor: middle; }
 .polls .polls-sub { font-size: 9px; fill: #cdd8e3; }

@@ -134,7 +134,7 @@ function layoutBuses() {
     // east, up the right side and west along the road under the houses (a stop at each house with a child, nearest the right side first),
     // to the end of it, turns round, and comes back the same way to the school's front. It passes its place, and backs into it, side on.
     const LAW = LANE_Y - 16, LAE = LANE_Y + 8, LBW = LAW + DY, LBE = LAE + DY, VS = RX - 13, VN = RX + 13;
-    for (const s of schools.filter((z) => z.big && z.bus && z.students.length)) {          // the big school's bus (the plan says whether it runs: a feature the town can switch off)
+    for (const s of schools.filter((z) => z.big && z.bus && z.students.length)) {          // the big school's bus (the plan says whether it runs: a feature the world can switch off)
       const stops = [...new Set(s.students.map((m) => L.home.get(m).i))].sort((p, q) => houses[q].cx - houses[p].cx);
       const park = { x: s.lotX, y: PARK_Y + DY }, stop = { x: s.lotX - 46, y: LBW };
       const endB = 72, endA = Math.max(72, houses[stops.at(-1)].cx - 70);          // (room at the west end for the bus to turn on its circle without leaving the picture)

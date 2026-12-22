@@ -72,12 +72,12 @@ const LIVE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../plat
 // its own) were read before 3.13's own, pyshacl could not be imported, and OWL stopped ("OWL needs the
 // Python packages ...") in an app whose Python had everything.
 let pydepsDir = null;
-const pydeps = () => (pydepsDir ??= path.join(os.tmpdir(), `towns-pydeps-${execFileSync('python3', ['-c', 'import sys; print(sys.implementation.cache_tag)'], { encoding: 'utf8' }).trim()}`));
+const pydeps = () => (pydepsDir ??= path.join(os.tmpdir(), `worlds-pydeps-${execFileSync('python3', ['-c', 'import sys; print(sys.implementation.cache_tag)'], { encoding: 'utf8' }).trim()}`));
 let packages = null, ownPackages = false;
 export const pythonEnv = () => (ownPackages ? { ...process.env } : { ...process.env, PYTHONPATH: [pydeps(), process.env.PYTHONPATH].filter(Boolean).join(path.delimiter) });
 export function ensurePythonPackages() {
   if (!packages) {
-    // rdflib and pyoxigraph for the OWL engine; pyshacl (with owlrl) for the town's open- and closed-world readings.
+    // rdflib and pyoxigraph for the OWL engine; pyshacl (with owlrl) for the world's open- and closed-world readings.
     const check = ['-c', 'import rdflib, pyoxigraph, pyshacl, owlrl'];
     packages = run('python3', check, { env: process.env }).then(() => { ownPackages = true; }, () =>
       run('python3', check, { env: pythonEnv() }).catch(() =>
@@ -89,7 +89,7 @@ export function ensurePythonPackages() {
   return packages;
 }
 
-// The instant an engine's NOW() reads, when whoever holds the rows pins it (ws.now: an ISO-8601 instant; the town's tables,
+// The instant an engine's NOW() reads, when whoever holds the rows pins it (ws.now: an ISO-8601 instant; the world's tables,
 // whose world clock reads it), by the platform's own way of handing engines a now: FORMULA_NOW for the generated runtimes and
 // the OWL rules' runner, erb.now for Postgres (orchestration/test-orchestrator.py clock_environment). Unpinned (null), an
 // engine reads its own clock. What an engine keeps between askings is kept for the rows AND the instant.
@@ -165,7 +165,7 @@ class TypeScriptSdkEngine {
       if (reload) {
         // Node keeps a module for good by its address, so the rebuilt SDK is imported from a copy named for what
         // its sources say (its runtime beside it, which the module also keeps).
-        const copy = path.join(os.tmpdir(), `towns-sdk-${hash.slice(0, 16)}`);
+        const copy = path.join(os.tmpdir(), `worlds-sdk-${hash.slice(0, 16)}`);
         fs.mkdirSync(copy, { recursive: true });
         for (const f of ['erb_sdk.js', 'erb_runtime.js']) fs.copyFileSync(path.join(path.dirname(built), f), path.join(copy, f));
         // ... and the package.json that says what kind of modules they are: without it Node reads them as CommonJS and refuses
@@ -202,7 +202,7 @@ class TypeScriptSdkEngine {
   }
 
   // The SDK computes every table of the rulebook and must be handed each one, and no other. A table of this
-  // rulebook whose rows live in the app's database and are no part of the town (hub.mjs DATABASE_TABLES: the
+  // rulebook whose rows live in the app's database and are no part of the world (hub.mjs DATABASE_TABLES: the
   // versions) is handed empty; a rulebook that has no such table (the model's) is handed none.
   run(sdk, data) {
     const kept = [...DATABASE_TABLES].filter((name) => Array.isArray(this.ws.hub.doc[name]?.schema));
@@ -255,11 +255,11 @@ class LiveSubstrateEngine {
     const version = this.ws.version, now = nowOf(this.ws);
     if (this.cache && this.cache.version === version && this.cache.now === now) return this.cache.promise;
     const promise = (async () => {
-      const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'towns-live-'));
+      const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'worlds-live-'));
       try {
         const rowsFile = path.join(dir, 'rows.json'), outFile = path.join(dir, 'out.json');
         // The runner wants exactly the tables the rulebook declares; the app's own database tables
-        // (the versions) hold no part of the town, so they go over empty where this rulebook
+        // (the versions) hold no part of the world, so they go over empty where this rulebook
         // declares them (the ontology's does, the model's does not) and are left out where not.
         const declared = this.declaredTables();
         const rows = { ...this.ws.data };
@@ -517,7 +517,7 @@ export const mirrorOf = (options) => new PostgresEngine(options);
 // rulebook (engineRows); a second rulebook of the same app (the SDLAF model) is run by the
 // same engines over its own rows, folder and database.
 // rulebookFile: the rulebook the substrates were generated from, when it is not where the platform's convention puts it
-// (the town's tables, which a build step writes from the stored rulebook).
+// (the world's tables, which a build step writes from the stored rulebook).
 // settingsDir: the project whose effortless.json holds the build parameters the substrates were generated under, when the folder has none of its own.
 export function createEngines({ ws, projectDir, databaseUrl, engineRows = () => ws.rows('Engines'), rulebookFile = null, settingsDir = null }) {
   const slug = path.basename(projectDir);
@@ -553,7 +553,7 @@ export function createEngines({ ws, projectDir, databaseUrl, engineRows = () => 
     // conformance harness's own rule (orchestration/live_substrates.py compare).
     async compare() {
       const started = Date.now();
-      const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'towns-compare-'));
+      const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'worlds-compare-'));
       try {
         const args = [LIVE, 'compare', '--project-dir', projectDir, ...(rulebookFile ? ['--rulebook', rulebookFile] : []), ...(settingsDir ? ['--settings', settingsDir] : []), '--answers'];
         const used = [], skipped = [];

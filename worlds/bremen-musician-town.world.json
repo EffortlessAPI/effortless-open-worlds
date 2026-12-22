@@ -1,0 +1,582 @@
+{
+  "format": "effortless-world/1",
+  "id": "bremen-musician-town",
+  "name": "Bremen Musician Town",
+  "description": "Four friends in third grade at Bremen Elementary, nicknamed for the donkey, the dog, the cat and the rooster of the old tale, with a family of three generations, their teacher and the bandstand on the square.",
+  "source": "After \"The Town Musicians of Bremen\" (Brothers Grimm, 1819), which is in the public domain. Only the four nicknames come from the tale; every person and place is invented for this project.",
+  "classes": [
+    {
+      "id": "Teacher",
+      "label": "Teacher"
+    },
+    {
+      "id": "Bandstand",
+      "label": "Bandstand"
+    }
+  ],
+  "properties": [
+    {
+      "id": "teaches",
+      "label": "teaches",
+      "kind": "link"
+    },
+    {
+      "id": "isClassmateOf",
+      "label": "is classmate of",
+      "kind": "link",
+      "symmetric": true
+    },
+    {
+      "id": "playsAt",
+      "label": "plays at",
+      "kind": "link"
+    }
+  ],
+  "individuals": [
+    {
+      "id": "Otto",
+      "label": "Otto",
+      "name": "Otto Miller",
+      "portrait": {
+        "face": {
+          "age": "elder",
+          "hair": "bald",
+          "skin": "#f2c7a5",
+          "shirt": "#6b7a5a",
+          "glasses": true
+        }
+      }
+    },
+    {
+      "id": "Martin",
+      "label": "Martin",
+      "name": "Martin Miller",
+      "portrait": {
+        "face": {
+          "age": "adult",
+          "hair": "short",
+          "hairColor": "#5a3a22",
+          "skin": "#f2c7a5",
+          "shirt": "#3b6fb6",
+          "beard": true
+        }
+      }
+    },
+    {
+      "id": "Clara",
+      "label": "Clara",
+      "name": "Clara Miller",
+      "portrait": {
+        "face": {
+          "age": "adult",
+          "hair": "bun",
+          "hairColor": "#8a5a2b",
+          "skin": "#f6d3b3",
+          "shirt": "#b65b8a"
+        }
+      }
+    },
+    {
+      "id": "Donny",
+      "label": "Donny",
+      "name": "Donny \"Donkey\" Miller",
+      "portrait": {
+        "face": {
+          "age": "child",
+          "hair": "short",
+          "hairColor": "#5a3a22",
+          "skin": "#f2c7a5",
+          "shirt": "#8f8a86",
+          "ears": "donkey"
+        }
+      }
+    },
+    {
+      "id": "Dax",
+      "label": "Dax",
+      "name": "Dax \"Dog\" Bennett",
+      "portrait": {
+        "face": {
+          "age": "child",
+          "hair": "curly",
+          "hairColor": "#2b1d14",
+          "skin": "#a56b43",
+          "shirt": "#c98a2b",
+          "ears": "dog"
+        }
+      }
+    },
+    {
+      "id": "Cleo",
+      "label": "Cleo",
+      "name": "Cleo \"Cat\" Carter",
+      "portrait": {
+        "face": {
+          "age": "child",
+          "hair": "long",
+          "hairColor": "#1b1b1f",
+          "skin": "#e9b98f",
+          "shirt": "#3a3a40",
+          "ears": "cat"
+        }
+      }
+    },
+    {
+      "id": "Rory",
+      "label": "Rory",
+      "name": "Rory \"Rooster\" Carter",
+      "portrait": {
+        "face": {
+          "age": "child",
+          "hair": "spiky",
+          "hairColor": "#d8552b",
+          "skin": "#c98d62",
+          "shirt": "#b6423b",
+          "ears": "rooster"
+        }
+      }
+    },
+    {
+      "id": "MsCarter",
+      "label": "Ms. Carter",
+      "name": "Diane Carter",
+      "portrait": {
+        "face": {
+          "age": "adult",
+          "hair": "bun",
+          "hairColor": "#c9953c",
+          "skin": "#c98d62",
+          "shirt": "#2f8f9b",
+          "glasses": true
+        }
+      }
+    },
+    {
+      "id": "BremenElementary",
+      "label": "Bremen Elementary",
+      "portrait": {
+        "building": "school",
+        "color": "#b5651d"
+      }
+    },
+    {
+      "id": "TownBandstand",
+      "label": "Town Square Bandstand",
+      "portrait": {
+        "building": "hall",
+        "color": "#e8dcc0"
+      }
+    }
+  ],
+  "portraits": [
+    {
+      "id": "Tessa",
+      "name": "Tessa Miller",
+      "portrait": {
+        "face": {
+          "age": "child",
+          "hair": "braids",
+          "hairColor": "#8a5a2b",
+          "skin": "#f6d3b3",
+          "shirt": "#2f8f9b"
+        }
+      }
+    },
+    {
+      "id": "Hannah",
+      "name": "Hannah Bennett",
+      "portrait": {
+        "face": {
+          "age": "adult",
+          "hair": "curly",
+          "hairColor": "#2b1d14",
+          "skin": "#a56b43",
+          "shirt": "#3b9b6f"
+        }
+      }
+    },
+    {
+      "id": "Milo",
+      "name": "Milo Novak",
+      "portrait": {
+        "face": {
+          "age": "child",
+          "hair": "spiky",
+          "hairColor": "#1b1b1f",
+          "skin": "#e9b98f",
+          "shirt": "#d8552b"
+        }
+      }
+    },
+    {
+      "id": "Elena",
+      "name": "Elena Novak",
+      "portrait": {
+        "face": {
+          "age": "adult",
+          "hair": "long",
+          "hairColor": "#1b1b1f",
+          "skin": "#e9b98f",
+          "shirt": "#8a5bb6",
+          "glasses": true
+        }
+      }
+    },
+    {
+      "id": "Greg",
+      "name": "Greg Bennett",
+      "portrait": {
+        "face": {
+          "age": "adult",
+          "hair": "short",
+          "hairColor": "#2b1d14",
+          "skin": "#7b4a2b",
+          "shirt": "#3b6fb6"
+        }
+      }
+    },
+    {
+      "id": "Liam",
+      "name": "Liam Foster",
+      "portrait": {
+        "face": {
+          "age": "child",
+          "hair": "short",
+          "hairColor": "#c9953c",
+          "skin": "#f6d3b3",
+          "shirt": "#3b9b6f"
+        }
+      }
+    },
+    {
+      "id": "Maya",
+      "name": "Maya Lin",
+      "portrait": {
+        "face": {
+          "age": "child",
+          "hair": "long",
+          "hairColor": "#1b1b1f",
+          "skin": "#f2c7a5",
+          "shirt": "#b65b8a"
+        }
+      }
+    },
+    {
+      "id": "PrincipalReid",
+      "name": "Thomas Reid",
+      "portrait": {
+        "face": {
+          "age": "elder",
+          "hair": "short",
+          "skin": "#a56b43",
+          "shirt": "#4a4a55",
+          "glasses": true
+        }
+      }
+    }
+  ],
+  "facts": [
+    [
+      "Otto",
+      "isParentOf",
+      "Martin"
+    ],
+    [
+      "Martin",
+      "isParentOf",
+      "Donny"
+    ],
+    [
+      "Martin",
+      "isSpouseOf",
+      "Clara"
+    ],
+    [
+      "Donny",
+      "isFriendOf",
+      "Dax"
+    ],
+    [
+      "Donny",
+      "isFriendOf",
+      "Cleo"
+    ],
+    [
+      "Cleo",
+      "isFriendOf",
+      "Rory"
+    ],
+    [
+      "Donny",
+      "attends",
+      "BremenElementary"
+    ],
+    [
+      "Donny",
+      "hasGradeLevel",
+      3
+    ],
+    [
+      "Donny",
+      "hasRole",
+      "Band leader"
+    ],
+    [
+      "Dax",
+      "attends",
+      "BremenElementary"
+    ],
+    [
+      "Dax",
+      "hasGradeLevel",
+      3
+    ],
+    [
+      "Cleo",
+      "attends",
+      "BremenElementary"
+    ],
+    [
+      "Cleo",
+      "hasGradeLevel",
+      3
+    ],
+    [
+      "Rory",
+      "attends",
+      "BremenElementary"
+    ],
+    [
+      "Rory",
+      "hasGradeLevel",
+      3
+    ],
+    [
+      "MsCarter",
+      "isParentOf",
+      "Cleo"
+    ],
+    [
+      "MsCarter",
+      "isParentOf",
+      "Rory"
+    ],
+    [
+      "Cleo",
+      "isSiblingOf",
+      "Rory"
+    ],
+    [
+      "Rory",
+      "isJuggler",
+      true
+    ],
+    [
+      "Donny",
+      "hasFavoriteColor",
+      "slategray"
+    ],
+    [
+      "Dax",
+      "hasFavoriteColor",
+      "peru"
+    ],
+    [
+      "Cleo",
+      "hasFavoriteColor",
+      "orange"
+    ],
+    [
+      "Rory",
+      "hasFavoriteColor",
+      "crimson"
+    ],
+    [
+      "Otto",
+      "hasAddress",
+      "14 Old Mill Rd"
+    ],
+    [
+      "Martin",
+      "hasAddress",
+      "12 Old Mill Rd"
+    ],
+    [
+      "Clara",
+      "hasAddress",
+      "12 Old Mill Rd"
+    ],
+    [
+      "Donny",
+      "hasAddress",
+      "12 Old Mill Rd"
+    ],
+    [
+      "Dax",
+      "hasAddress",
+      "16 Old Mill Rd"
+    ],
+    [
+      "MsCarter",
+      "hasAddress",
+      "3 Market Sq"
+    ],
+    [
+      "Cleo",
+      "hasAddress",
+      "3 Market Sq"
+    ],
+    [
+      "Rory",
+      "hasAddress",
+      "3 Market Sq"
+    ],
+    [
+      "MsCarter",
+      "isA",
+      "Person"
+    ],
+    [
+      "MsCarter",
+      "isA",
+      "Teacher"
+    ],
+    [
+      "TownBandstand",
+      "isA",
+      "Bandstand"
+    ],
+    [
+      "MsCarter",
+      "teaches",
+      "Donny"
+    ],
+    [
+      "MsCarter",
+      "teaches",
+      "Dax"
+    ],
+    [
+      "MsCarter",
+      "teaches",
+      "Cleo"
+    ],
+    [
+      "MsCarter",
+      "teaches",
+      "Rory"
+    ],
+    [
+      "Donny",
+      "isClassmateOf",
+      "Dax"
+    ],
+    [
+      "Cleo",
+      "isClassmateOf",
+      "Rory"
+    ],
+    [
+      "Donny",
+      "playsAt",
+      "TownBandstand"
+    ],
+    [
+      "Dax",
+      "playsAt",
+      "TownBandstand"
+    ],
+    [
+      "Cleo",
+      "playsAt",
+      "TownBandstand"
+    ],
+    [
+      "Rory",
+      "playsAt",
+      "TownBandstand"
+    ]
+  ],
+  "rules": {
+    "inverse": true,
+    "symmetric": true,
+    "chain": true,
+    "domain": true,
+    "disjoint": true,
+    "subproperty": true,
+    "transitive": true,
+    "subclass": true
+  },
+  "uses": {
+    "hasRole": false, "hasFavoriteColor": false, "isJuggler": false
+  },
+  "settings": {
+    "BigSchoolMinSize": 3
+  },
+  "questions": [
+    {
+      "question": "Is Donny a child of Martin?",
+      "subject": "Donny",
+      "property": "isChildOf",
+      "object": "Martin",
+      "expected": "holds",
+      "rulesOn": "inverse",
+      "source": "The inverse rule: a parent link read the other way."
+    },
+    {
+      "question": "Is Clara Martin's spouse?",
+      "subject": "Clara",
+      "property": "isSpouseOf",
+      "object": "Martin",
+      "expected": "holds",
+      "rulesOn": "symmetric",
+      "source": "The symmetric rule: a marriage holds both ways."
+    },
+    {
+      "question": "Is Dax Donny's friend?",
+      "subject": "Dax",
+      "property": "isFriendOf",
+      "object": "Donny",
+      "expected": "holds",
+      "rulesOn": "symmetric",
+      "source": "The symmetric rule: a friendship holds both ways."
+    },
+    {
+      "question": "Is Otto Donny's grandparent?",
+      "subject": "Otto",
+      "property": "isGrandparentOf",
+      "object": "Donny",
+      "expected": "holds",
+      "rulesOn": "chain",
+      "source": "The property chain: a parent of a parent is a grandparent."
+    },
+    {
+      "question": "Is Bremen Elementary a school?",
+      "subject": "BremenElementary",
+      "property": "isA",
+      "object": "School",
+      "expected": "holds",
+      "rulesOn": "domain",
+      "source": "Domain and range: what Donny attends is a school."
+    },
+    {
+      "question": "Is Martin Donny's spouse?",
+      "subject": "Martin",
+      "property": "isSpouseOf",
+      "object": "Donny",
+      "expected": "does-not-hold",
+      "rulesOn": "disjoint",
+      "source": "Disjoint properties: no one is both the parent and the spouse of the same person, and Martin is Donny's parent."
+    },
+    {
+      "question": "Is Clara Donny's parent?",
+      "subject": "Clara",
+      "property": "isParentOf",
+      "object": "Donny",
+      "expected": "not-known",
+      "rulesOn": "inverse,symmetric,chain,domain,disjoint",
+      "source": "The open world: nothing says she is, and nothing says she is not; with every rule on, the answer stays unknown."
+    }
+  ],
+  "views": ["Street", "Graph", "OntologyEditor", "OwlAndShacl", "PostgresTables", "Docs", "Excel"]
+}

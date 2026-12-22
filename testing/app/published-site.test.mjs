@@ -41,17 +41,17 @@ test('the documentation page is such a file, and the app serves it from its own 
   assert.ok(fs.existsSync(committed('app/public/rulespeak/documentation.md')), 'the per-language Markdown is committed beside it');
 });
 
-// The town's tables are run from a folder the build writes outside the app's folder (town-tables/), so what the app reads there must be
+// The world's tables are run from a folder the build writes outside the app's folder (world-tables/), so what the app reads there must be
 // committed, the compiled TypeScript included: git ignores every effortless-typescript/dist/, and the tables' engine refuses to run the
-// build's folder without it ("town-tables/effortless-typescript/dist/erb_sdk.js is not there: the build writes it"). Found 2026-12-18,
+// build's folder without it ("world-tables/effortless-typescript/dist/erb_sdk.js is not there: the build writes it"). Found 2026-12-18,
 // before a publish: the street, the graph and the cards ask the tables for everything, so a published site would have shown none of them.
-test('what the app reads of the town\'s tables is committed, the compiled engine included', () => {
-  const tracked = new Set(execFileSync('git', ['ls-files', 'town-tables'], { cwd: PROJECT, encoding: 'utf8' }).split('\n').filter(Boolean));
-  const needed = ['town-tables/effortless-rulebook.rulebook.json',
-    'town-tables/effortless-typescript/dist/erb_sdk.js', 'town-tables/effortless-typescript/dist/erb_runtime.js',     // the TypeScript engine (lib/tables-engine.mjs)
-    'town-tables/postgres-bootstrap/reset-rulebook-db.sh', 'town-tables/effortless-owl/src/manifest.json',                // the Postgres and the rules engines
-    'town-tables/explainer/rulebook-explainer-dag/explainer-dag.js', 'town-tables/explainer/rulebook-explainer-dag/embedded-graph.js',   // what opens behind a concluded fact
-    'town-tables/explainer/rulebook-explainer-dag/typescript/erb_sdk.ts',
-    'town-tables/docker/Dockerfile', 'town-tables/edit-rulebook.sh'];                                                    // the Rulebook stop's editor
+test('what the app reads of the world\'s tables is committed, the compiled engine included', () => {
+  const tracked = new Set(execFileSync('git', ['ls-files', 'world-tables'], { cwd: PROJECT, encoding: 'utf8' }).split('\n').filter(Boolean));
+  const needed = ['world-tables/effortless-rulebook.rulebook.json',
+    'world-tables/effortless-typescript/dist/erb_sdk.js', 'world-tables/effortless-typescript/dist/erb_runtime.js',     // the TypeScript engine (lib/tables-engine.mjs)
+    'world-tables/postgres-bootstrap/reset-rulebook-db.sh', 'world-tables/effortless-owl/src/manifest.json',                // the Postgres and the rules engines
+    'world-tables/explainer/rulebook-explainer-dag/explainer-dag.js', 'world-tables/explainer/rulebook-explainer-dag/embedded-graph.js',   // what opens behind a concluded fact
+    'world-tables/explainer/rulebook-explainer-dag/typescript/erb_sdk.ts',
+    'world-tables/docker/Dockerfile', 'world-tables/edit-rulebook.sh'];                                                    // the Rulebook stop's editor
   assert.deepEqual(needed.filter((f) => !tracked.has(f)), [], 'a published site would not have these files');
 });

@@ -1,7 +1,7 @@
 // The Family Map's plan: who of a world lives where on the map, which places are drawn in which part of it (the city, the country, by the lake), who is
 // visiting where and so rides in which car, whether a place is open for visits now, and who is an ancestor of whom. Pure: the world's own answer (GET
-// /api/town) and the catalog's bindings of the map's widgets (GET /api/visualizers/FamilyMap: widgets) in, the plan out. It names no class and no
-// property: every term it reads is a role of one of its widgets, as the catalog binds it (towns/administration.town.json: `Homes binds livesIn=livesIn`,
+// /api/world) and the catalog's bindings of the map's widgets (GET /api/visualizers/FamilyMap: widgets) in, the plan out. It names no class and no
+// property: every term it reads is a role of one of its widgets, as the catalog binds it (worlds/administration.world.json: `Homes binds livesIn=livesIn`,
 // ...). It concludes nothing: who is a person, what is a building, where somebody lives, whether a place is open now and the year somebody's oldest
 // ancestor was born are the world's answer (stated, or concluded by a rule that is on, or worked out by a formula on the world's own clock), read as they are.
 //

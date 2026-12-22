@@ -1,6 +1,6 @@
-// The Kitchen's plan: what of a world it draws, and where each thing belongs. Pure: the world's own answer (GET /api/town) and the catalog's bindings of the
+// The Kitchen's plan: what of a world it draws, and where each thing belongs. Pure: the world's own answer (GET /api/world) and the catalog's bindings of the
 // Kitchen's widgets (GET /api/visualizers/Kitchen: widgets) in, the plan out. It names no class and no property: every term it reads is a role of one of its
-// widgets, as the catalog binds it (towns/administration.town.json: `Stove binds cook=Cook`, ...). It concludes nothing either: who is of which class and
+// widgets, as the catalog binds it (worlds/administration.world.json: `Stove binds cook=Cook`, ...). It concludes nothing either: who is of which class and
 // which links hold are the world's answer (stated, or concluded by a rule that is on), read as they are. A link read from one end is never read back from the
 // other: a stove's pots are what its cook cooks (cooks), a ticket's cook is who the dish is cooked by (cookedBy), so the two agree only where the world says
 // both (the Inverse rule).

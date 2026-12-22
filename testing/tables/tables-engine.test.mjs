@@ -1,13 +1,13 @@
-// The town's tables compute in the running app, by their own engine, and say what the stored rulebook's engine says
+// The world's tables compute in the running app, by their own engine, and say what the stored rulebook's engine says
 // after every change.
 //
 // The tables are written from the live rows by the platform, and their engine is the TypeScript written for their
 // fields (app/lib/tables-engine.mjs). This walks a running app through the kinds of change a person makes and, after
 // each, holds the two computations to each other: the stored rulebook's own (statements and rule applications, GET
-// /api/town-admin/tables/Statements?computed=1) and the tables' (GET /api/tables/facts, read through their
+// /api/world-admin/tables/Statements?computed=1) and the tables' (GET /api/tables/facts, read through their
 // ERBFactSources rows). They share no formula.
 //
-// - as the town stands; with a rule switched off; with a fact stated; with a fact taken away;
+// - as the world stands; with a rule switched off; with a fact stated; with a fact taken away;
 // - with a kind of fact the build never saw (a symmetric property added in the concept form, and a fact of it): the
 //   tables gain a table, so their engine is written and compiled again for them (the catalog's rulebook-to-typescript:
 //   this needs the `effortless` command and the network), and the Symmetric rule holds for the new kind in both;
@@ -20,11 +20,11 @@ test('after every kind of change, the tables\' engine and the stored rulebook\'s
   const port = 43873;
   const app = await startApp({ port, engine: 'typescript' });
   try {
-    const defined = new Set((await app.api('GET', '/api/town-admin/tables/ClassDefinitions')).rows.map((r) => r.ClassDefinitionId));
+    const defined = new Set((await app.api('GET', '/api/world-admin/tables/ClassDefinitions')).rows.map((r) => r.ClassDefinitionId));
     assert.ok(defined.size >= 3, 'the stored rulebook defines its classes as rows');
     // What the stored rulebook's own engine holds: the links and the class memberships among its statements.
     const stored = async () => {
-      const statements = (await app.api('GET', '/api/town-admin/tables/Statements?computed=1')).rows.filter((s) => s.Holds === true);
+      const statements = (await app.api('GET', '/api/world-admin/tables/Statements?computed=1')).rows.filter((s) => s.Holds === true);
       return { links: new Set(statements.filter((s) => s.Property !== 'isA' && s.ObjectThing).map((s) => `${s.Subject} ${s.Property} ${s.ObjectThing}`)),
         classes: new Set(statements.filter((s) => s.Property === 'isA').map((s) => `${s.Subject} isA ${s.ObjectThing}`)) };
     };
@@ -44,8 +44,8 @@ test('after every kind of change, the tables\' engine and the stored rulebook\'s
       return a;
     };
 
-    // ---- as the town stands, and its engine is the build's when the fields are the build's
-    const first = await same('as the town stands');
+    // ---- as the world stands, and its engine is the build's when the fields are the build's
+    const first = await same('as the world stands');
     assert.ok(first.said.links.length > 10 && first.said.ms < 1000, `the tables hold ${first.said.links.length} links, computed in ${first.said.ms} ms`);
     assert.ok(first.said.links.some((l) => l.concluded && l.rules.length) && first.said.links.some((l) => l.stated), 'a link says whether it was stated or concluded, and by which kinds of rule');
 
@@ -57,9 +57,9 @@ test('after every kind of change, the tables\' engine and the stored rulebook\'s
     await app.api('POST', '/api/rules/symmetric/switch', { on: true });
 
     // ---- a fact stated, then taken away
-    const people = (await app.api('GET', '/api/town-admin/tables/Things')).rows.filter((t) => t.Kind === 'individual').map((t) => t.ThingId);
+    const people = (await app.api('GET', '/api/world-admin/tables/Things')).rows.filter((t) => t.Kind === 'individual').map((t) => t.ThingId);
     const pair = people.flatMap((a) => people.map((b) => [a, b])).find(([a, b]) => a !== b && !first.links.has(`${a} isFriendOf ${b}`) && !first.links.has(`${b} isFriendOf ${a}`));
-    assert.ok(pair, 'two individuals of the town who are not friends yet');
+    assert.ok(pair, 'two individuals of the world who are not friends yet');
     await app.api('POST', '/api/facts', { subject: pair[0], property: 'isFriendOf', object: pair[1] });
     const friends = await same('a friendship stated');
     assert.ok(friends.links.has(`${pair[1]} isFriendOf ${pair[0]}`), 'the tables conclude the friendship the other way round');
@@ -82,10 +82,10 @@ test('after every kind of change, the tables\' engine and the stored rulebook\'s
     await app.api('POST', '/api/rules/symmetric/switch', { on: true });
 
     // ---- the classes the stored rulebook defines move with the setting, which is a row
-    const world = (await app.api('GET', '/api/town-admin/tables/Graphs')).rows[0];
+    const world = (await app.api('GET', '/api/world-admin/tables/Graphs')).rows[0];
     const sizes = {};
     for (const size of [1, 99]) {
-      await app.api('PATCH', `/api/town-admin/tables/Graphs/rows/${encodeURIComponent(world.GraphId)}`, { BigSchoolMinSize: size });
+      await app.api('PATCH', `/api/world-admin/tables/Graphs/rows/${encodeURIComponent(world.GraphId)}`, { BigSchoolMinSize: size });
       const now = await same(`a big school has at least ${size} students`);
       sizes[size] = now.members('BigSchool');
     }

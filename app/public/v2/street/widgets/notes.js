@@ -2,7 +2,7 @@
 // the bottom of each visualizer - like the street view already does"). The Street writes its own (who lives where, the schools); every other visualizer
 // gets these by default: a section for each class, whoever and whatever is most specifically of it (a class no other class of theirs is a kind of), each
 // with what the world says of them: its links and its values, a conclusion in italics with the rules that drew it on hover. Nothing is worked out here:
-// the classes, links and values are the world's answer (GET /api/town) as it is. A visualizer may hand its own sections instead.
+// the classes, links and values are the world's answer (GET /api/world) as it is. A visualizer may hand its own sections instead.
 //   notesInto(main, view, { words, onPick, sections })     sections: [{ title, id?, empty?, lines: [{ id?, label, said?, tag?, tagClass?, lights? }] }]
 //   (said: HTML; tag: a word in a pill after the name; lights: the ids a line is about, which the page lights with it: data-lives), or the default
 import { esc } from '../scene/svg.js';

@@ -1,9 +1,9 @@
-// Home, on the front (SAAS-PLAN.md): the towns of whoever is signed in. Each town is a street of houses, a house for every version saved in it,
-// newest first; the last card starts a new town from a template. A house is opened in the person's town engine, a copy of the site that is theirs (the
-// server starts it as soon as they are home, and town.html shows it), or it is dragged onto another house to bring its facts into that house's rules. Sign-in is the platform's sign-in seed's own gate (<ml-gate>): on this machine it
-// is "pick who you are", on a published site an emailed code; somebody new types their email and is given a town.
+// Home, on the front (SAAS-PLAN.md): the worlds of whoever is signed in. Each world is a street of houses, a house for every version saved in it,
+// newest first; the last card starts a new world from a template. A house is opened in the person's world engine, a copy of the site that is theirs (the
+// server starts it as soon as they are home, and world.html shows it), or it is dragged onto another house to bring its facts into that house's rules. Sign-in is the platform's sign-in seed's own gate (<ml-gate>): on this machine it
+// is "pick who you are", on a published site an emailed code; somebody new types their email and is given a world.
 //
-// The page decides nothing about a town or about who may see it: GET /api/home is the signed-in person's towns, houses and the templates, with
+// The page decides nothing about a world or about who may see it: GET /api/home is the signed-in person's worlds, houses and the templates, with
 // what each house says; the houses are drawn by houses.js.
 (async function () {
   const $ = (id) => document.getElementById(id);
@@ -29,8 +29,8 @@
   $('front').hidden = false;
   $('front-name').textContent = T('brand');
   $('front-sub').textContent = T('brand-v2');
-  for (const id of ['title', 'count', 'to-town', 'rail', 'copies-hint']) $(id).hidden = true;
-  // The landing page around the door (owner, 2026-12-15 and 2026-12-17: the designer's own landing page, then "a full how to on the town", for
+  for (const id of ['title', 'count', 'to-world', 'rail', 'copies-hint']) $(id).hidden = true;
+  // The landing page around the door (owner, 2026-12-15 and 2026-12-17: the designer's own landing page, then "a full how to on the world", for
   // ontology and knowledge-management people first and legible to anybody): what it is and the sign-in, beside the film; who it is for; the steps,
   // each in plain words and then in ontology terms; the ten forms (the Stops rows, with their pictures); where it stops; the films. Every word is a
   // PageTexts row landing-*, and every numbered list is as long as its rows: another step, limit or short is a row, never code. A film is a YouTube
@@ -63,7 +63,7 @@
   };
   $('landing-film').innerHTML = film(T('landing-video-url'), T('landing-video-title'));
   $('landing-shorts').innerHTML = each('landing-short-', '-url').map((n) => `<figure class="landing-short">${film(T(`landing-short-${n}-url`), T(`landing-short-${n}-title`), true)}</figure>`).join('');
-  document.querySelector('.towns-intro').hidden = true;
+  document.querySelector('.worlds-intro').hidden = true;
   // Somebody new, on this machine: their email makes them a person, and the gate's list then has them. (On a published site the gate's own email
   // form does it: an address that asks for a code is made a person first.)
   $('join-title').textContent = T('home-join-title'); $('join-hint').textContent = T('home-join-hint'); $('join-go').textContent = T('home-join-go');
@@ -81,12 +81,12 @@
   document.body.classList.add('signed-in');
   $('landing').hidden = true;
   texts = (await api('GET', '/api/frame?form=ontology')).texts;
-  document.title = T('home-your-towns');
-  $('title').hidden = false; $('title').textContent = T('home-your-towns');
-  const intro = document.querySelector('.towns-intro'); intro.hidden = false; intro.textContent = T('home-intro');
-  $('copies-hint').hidden = false; $('copies-hint').textContent = T('towns-copies-hint');
+  document.title = T('home-your-worlds');
+  $('title').hidden = false; $('title').textContent = T('home-your-worlds');
+  const intro = document.querySelector('.worlds-intro'); intro.hidden = false; intro.textContent = T('home-intro');
+  $('copies-hint').hidden = false; $('copies-hint').textContent = T('worlds-copies-hint');
   drawAccount(session);
-  // Administration, for an admin (the header of a town has the same entry): The Platform, the platform's own catalog as a world, at its own address.
+  // Administration, for an admin (the header of a world has the same entry): The Platform, the platform's own catalog as a world, at its own address.
   if (session.admin) {
     const entry = $('home-administration');
     entry.hidden = false; entry.textContent = T('bar-administration'); entry.title = T('bar-administration-hint');
@@ -96,15 +96,15 @@
     });
   }
 
-  // ------------------------------------------------------------------ the person's town engine
+  // ------------------------------------------------------------------ the person's world engine
   // One for each person (the server's lib/copies.mjs): it starts when they are home, from any browser, and every house they open is put in it. While it
   // starts, the bottom of the page lists what it is putting in place, as the engine itself reports each step; then one line. Asking how it is (GET
   // /api/copies/mine) does not hold it: something done on a page does (active, below); thirty minutes after the last, it is switched off.
   // In the band at the top right (owner, 2026-12-15: "This should move up into title bar next to an account/logout icon"): one line that says how the designer
   // is (the step it is on while it starts); a click on it shows every step, and Start, or Restart and Stop.
   let ENGINE = null, enginePop = false;
-  const inEngine = (h) => ENGINE?.state === 'ready' && ENGINE.of && ENGINE.of.town === h.town && ENGINE.of.number === h.number;
-  const parkedIn = (h) => !!ENGINE?.parked?.includes(`${h.town}#${h.number}`);
+  const inEngine = (h) => ENGINE?.state === 'ready' && ENGINE.of && ENGINE.of.world === h.world && ENGINE.of.number === h.number;
+  const parkedIn = (h) => !!ENGINE?.parked?.includes(`${h.world}#${h.number}`);
   const MARK = { waiting: '○', working: '◐', done: '✓', failed: '✗' };
   function drawEngine() {
     const el = $('engine-status');
@@ -173,17 +173,17 @@
   }
   document.addEventListener('visibilitychange', () => { if (!document.hidden) lookAtEngine(); });
 
-  // ------------------------------------------------------------------ the towns
-  const all = () => [...HOME.towns.flatMap((t) => t.houses), ...HOME.templates];
+  // ------------------------------------------------------------------ the worlds
+  const all = () => [...HOME.worlds.flatMap((t) => t.houses), ...HOME.templates];
   const find = (key) => all().find((h) => h.key === key);
-  const mine = (key) => HOME.towns.some((t) => t.houses.some((h) => h.key === key));
+  const mine = (key) => HOME.worlds.some((t) => t.houses.some((h) => h.key === key));
   function houseCard(h) {
     // A house is opened by a click on it, and dragged onto another to bring its facts into that house's rules (owner, 2026-12-15).
     // The world's name leads the card, large (owner, 2026-12-20: "move the name up to the top of the card, and maybe make it POP just a little bit more"),
     // then its picture with who is in it, then when it was saved and what it says.
     return `<article class="house-card${h.key === fresh ? ' fresh' : ''}" draggable="true" data-house="${esc(h.key)}" data-version="${h.number}" title="${esc(T('home-drag-hint'))}">
-      <h3 class="house-name">${esc(h.name || T('towns-unnamed'))}<a class="house-file" href="/api/houses/${encodeURIComponent(h.key)}/town-file" download title="${esc(T('home-house-file'))}" aria-label="${esc(T('home-house-file'))}" draggable="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M5 7.5l3 3 3-3M3 13h10"/></svg></a><button type="button" class="house-delete" data-delete-house="${esc(h.key)}" title="${esc(T('home-house-delete'))}" aria-label="${esc(T('home-house-delete'))} v${h.number}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4h10M6 4V2.5h4V4M4.5 4l.7 9.5h5.6l.7-9.5M7 6.5v5M9 6.5v5"/></svg></button></h3>
-      <button type="button" class="house-open" data-open="${esc(h.key)}" title="${esc(T('home-drag-hint'))}" aria-label="${esc(`${T('towns-open')} v${h.number} ${draw.nameOf(h)}`)}">${draw.worldFace(h)}</button>
+      <h3 class="house-name">${esc(h.name || T('worlds-unnamed'))}<a class="house-file" href="/api/houses/${encodeURIComponent(h.key)}/world-file" download title="${esc(T('home-house-file'))}" aria-label="${esc(T('home-house-file'))}" draggable="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M5 7.5l3 3 3-3M3 13h10"/></svg></a><button type="button" class="house-delete" data-delete-house="${esc(h.key)}" title="${esc(T('home-house-delete'))}" aria-label="${esc(T('home-house-delete'))} v${h.number}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4h10M6 4V2.5h4V4M4.5 4l.7 9.5h5.6l.7-9.5M7 6.5v5M9 6.5v5"/></svg></button></h3>
+      <button type="button" class="house-open" data-open="${esc(h.key)}" title="${esc(T('home-drag-hint'))}" aria-label="${esc(`${T('worlds-open')} v${h.number} ${draw.nameOf(h)}`)}">${draw.worldFace(h)}</button>
       <div class="house-body">
         <p class="when" title="${esc(h.savedAt ? draw.exactly(h.savedAt) : '')}">${esc(draw.savedLine(h))}</p>
         ${inEngine(h) ? `<p class="engine-mark">${esc(T('home-in-engine'))}</p>` : ''}${parkedIn(h) ? `<p class="engine-mark parked">${esc(T('home-in-engine-unsaved'))}</p>` : ''}
@@ -196,31 +196,31 @@
   // world states, else its type's), the name the new world will have and the button that makes it.
   function templateCard(t, i) {
     return `<article class="model-card template-card" data-house="${esc(t.key)}" data-start="${esc(t.key)}"><div class="house-open still world-picture"><img src="${esc(t.picture)}" alt="${esc(t.name || '')}" draggable="false"></div>
-      <h3>${esc(t.name || T('towns-unnamed'))}${t.isDefault ? `<span class="template-mark" title="${esc(T('home-template-default'))}">★</span>` : ''}${t.isRandom ? `<span class="template-mark" title="${esc(T('home-template-random'))}">⚄</span>` : ''}</h3>${t.by ? `<p class="says">${esc(T('home-template-by', { name: t.by }))}</p>` : ''}
+      <h3>${esc(t.name || T('worlds-unnamed'))}${t.isDefault ? `<span class="template-mark" title="${esc(T('home-template-default'))}">★</span>` : ''}${t.isRandom ? `<span class="template-mark" title="${esc(T('home-template-random'))}">⚄</span>` : ''}</h3>${t.by ? `<p class="says">${esc(T('home-template-by', { name: t.by }))}</p>` : ''}
       ${t.description ? `<p class="says template-about">${esc(t.description)}</p>` : ''}
       <div class="template-says">${t.data ? draw.saysLines(t) : `<p class="says">${esc(T('home-template-random'))}</p>`}</div>
-      <input type="text" class="new-town-name" data-name-for="${esc(t.key)}" autocomplete="off" value="${esc(t.name || T('home-town-new-name', { name: HOME.who.name, number: HOME.towns.length + 1 }))}" aria-label="${esc(T('home-new-town'))}">
-      <div class="house-actions"><button type="button" class="primary small">${esc(T('towns-model-go'))}</button></div></article>`;
+      <input type="text" class="new-world-name" data-name-for="${esc(t.key)}" autocomplete="off" value="${esc(t.name || T('home-world-new-name', { name: HOME.who.name, number: HOME.worlds.length + 1 }))}" aria-label="${esc(T('home-new-world'))}">
+      <div class="house-actions"><button type="button" class="primary small">${esc(T('worlds-model-go'))}</button></div></article>`;
   }
-  // A town somebody brought: a town file (.town.json) dropped anywhere on this page, or picked here, becomes a new town (POST /api/towns/import). What
-  // the file says that the platform does not model comes with it (owner, 2026-12-17: the towns are files; the platform ships a few and reads any other).
+  // A world somebody brought: a world file (.world.json) dropped anywhere on this page, or picked here, becomes a new world (POST /api/worlds/import). What
+  // the file says that the platform does not model comes with it (owner, 2026-12-17: the worlds are files; the platform ships a few and reads any other).
   function fileCard() {
-    return `<article class="model-card file-card" id="town-file-card"><div class="file-drop" aria-hidden="true"><span class="file-icon">{ }</span></div>
+    return `<article class="model-card file-card" id="world-file-card"><div class="file-drop" aria-hidden="true"><span class="file-icon">{ }</span></div>
       <h3>${esc(T('home-drop-file'))}</h3>
       <p class="says template-about">${esc(T('home-drop-file-hint'))}</p>
-      <div class="house-actions"><label class="primary small file-pick">${esc(T('home-file-pick'))}<input type="file" id="town-file" accept=".json,application/json" hidden></label></div></article>`;
+      <div class="house-actions"><label class="primary small file-pick">${esc(T('home-file-pick'))}<input type="file" id="world-file" accept=".json,application/json" hidden></label></div></article>`;
   }
-  async function importTown(file) {
+  async function importWorld(file) {
     try {
       const text = await file.text();
-      const made = await api('POST', '/api/towns/import', { file: text });
+      const made = await api('POST', '/api/worlds/import', { file: text });
       adding = false;
       await load();
-      fresh = HOME.towns.find((x) => x.id === made.town)?.houses[0]?.key ?? null;
+      fresh = HOME.worlds.find((x) => x.id === made.world)?.houses[0]?.key ?? null;
       render();
-      document.querySelector(`.town[data-town="${CSS.escape(made.town)}"]`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      document.querySelector(`.world[data-world="${CSS.escape(made.world)}"]`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
       const brought = [...made.carried.classes, ...made.carried.kinds];
-      say(T('home-town-from-file', { label: made.label }) + (brought.length ? ` ${T('home-town-carried', { count: brought.length, names: brought.join(', ') })}` : ''));
+      say(T('home-world-from-file', { label: made.label }) + (brought.length ? ` ${T('home-world-carried', { count: brought.length, names: brought.join(', ') })}` : ''));
     } catch (err) { console.error(err); say(err.message, true); }
   }
   const draggingFile = (e) => [...(e.dataTransfer?.types || [])].includes('Files');
@@ -231,21 +231,21 @@
     e.preventDefault();
     document.body.classList.remove('file-over');
     const file = e.dataTransfer.files[0];
-    if (file) importTown(file);
+    if (file) importWorld(file);
   });
-  document.addEventListener('change', (e) => { if (e.target.id === 'town-file' && e.target.files[0]) importTown(e.target.files[0]); });
-  // The town changed last is first, so the house top left is always the one saved most recently (owner, 2026-12-15).
+  document.addEventListener('change', (e) => { if (e.target.id === 'world-file' && e.target.files[0]) importWorld(e.target.files[0]); });
+  // The world changed last is first, so the house top left is always the one saved most recently (owner, 2026-12-15).
   const lastSaved = (t) => Math.max(0, ...t.houses.map((h) => (h.savedAt ? Date.parse(h.savedAt) : 0)), t.createdAt ? Date.parse(t.createdAt) : 0);
   // A world's logo beside its name: the picture its newest house says (the world it was started from; owner, 2026-12-20: "We also need to use that world
   // logo in the world instance"). The server says which picture each house has (GET /api/home); none is said only of a world with no house.
   const worldLogo = (t) => { const h = [...t.houses].sort((a, b) => b.number - a.number)[0]; return h?.picture ? `<img class="world-logo" src="${esc(h.picture)}" alt="" draggable="false">` : ''; };
   function render() {
-    $('street').className = 'towns-of-person';
-    $('street').innerHTML = [...HOME.towns].sort((a, b) => lastSaved(b) - lastSaved(a)).map((t) => `<section class="town" data-town="${esc(t.id)}">
-        <h2 class="town-name">${esc(t.label)}${worldLogo(t)}<span class="towns-count">${esc(t.houses.length === 1 ? T('towns-count-one') : T('towns-count', { count: t.houses.length }))}</span>
-          <button type="button" class="town-delete" data-delete-town="${esc(t.id)}" title="${esc(T('home-town-delete'))}" aria-label="${esc(T('home-town-delete'))} ${esc(t.label)}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4h10M6 4V2.5h4V4M4.5 4l.7 9.5h5.6l.7-9.5M7 6.5v5M9 6.5v5"/></svg></button></h2>
+    $('street').className = 'worlds-of-person';
+    $('street').innerHTML = [...HOME.worlds].sort((a, b) => lastSaved(b) - lastSaved(a)).map((t) => `<section class="world" data-world="${esc(t.id)}">
+        <h2 class="world-name">${esc(t.label)}${worldLogo(t)}<span class="worlds-count">${esc(t.houses.length === 1 ? T('worlds-count-one') : T('worlds-count', { count: t.houses.length }))}</span>
+          <button type="button" class="world-delete" data-delete-world="${esc(t.id)}" title="${esc(T('home-world-delete'))}" aria-label="${esc(T('home-world-delete'))} ${esc(t.label)}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4h10M6 4V2.5h4V4M4.5 4l.7 9.5h5.6l.7-9.5M7 6.5v5M9 6.5v5"/></svg></button></h2>
         <div class="street-of-houses">${[...t.houses].sort((a, b) => b.number - a.number).map(houseCard).join('')}</div></section>`).join('') +
-      `<button type="button" class="add-town" id="add-town" aria-expanded="${adding}" aria-controls="models"><span class="plus" aria-hidden="true">+</span><span>${esc(T('home-new-town'))}</span></button>`;
+      `<button type="button" class="add-world" id="add-world" aria-expanded="${adding}" aria-controls="models"><span class="plus" aria-hidden="true">+</span><span>${esc(T('home-new-world'))}</span></button>`;
     $('models').hidden = !adding;
     $('models').querySelector('h2').textContent = T('home-templates-title');
     $('models').querySelector('.hint').hidden = true;
@@ -290,7 +290,7 @@
     return drawDrop();
   }
   document.addEventListener('dragstart', (e) => {
-    const card = e.target.closest?.('.town .house-card');
+    const card = e.target.closest?.('.world .house-card');
     if (!card) return;
     dragged = card.dataset.house;
     e.dataTransfer?.setData('text/plain', dragged);
@@ -299,7 +299,7 @@
   });
   document.addEventListener('dragend', () => { dragged = null; document.querySelectorAll('.house-card.dragging, .house-card.drop-here').forEach((c) => c.classList.remove('dragging', 'drop-here')); });
   document.addEventListener('dragover', (e) => {
-    const card = e.target.closest?.('.town .house-card');
+    const card = e.target.closest?.('.world .house-card');
     document.querySelectorAll('.house-card.drop-here').forEach((c) => { if (c !== card) c.classList.remove('drop-here'); });
     if (!card || !dragged || card.dataset.house === dragged) return;
     e.preventDefault();
@@ -307,7 +307,7 @@
     if (!card.classList.contains('drop-here')) { card.classList.add('drop-here'); card.dataset.dropHint = T('home-drop-here', { from: find(dragged).number }); }
   });
   document.addEventListener('drop', (e) => {
-    const card = e.target.closest?.('.town .house-card');
+    const card = e.target.closest?.('.world .house-card');
     if (!card || !dragged) return;
     e.preventDefault();
     const from = dragged;
@@ -330,15 +330,15 @@
     if (drop && (!find(drop.from) || !find(drop.into))) drop = null;
     render();
   }
-  // A house opened: the copy is started and handed its town, then town.html shows it.
+  // A house opened: the copy is started and handed its world, then world.html shows it.
   async function open(what, words) {
     const veil = document.createElement('div');
     veil.className = 'opening-veil'; veil.setAttribute('role', 'status');
     veil.innerHTML = `<div class="veil-box"><b>${esc(words)}</b><div class="veil-steps"></div></div>`;
     document.body.append(veil);
     drawEngine();
-    // (an admin's towns run in this site itself: the town is this site's own pages, not a frame of another)
-    try { const r = await api('POST', '/api/houses/open', what); location.href = `/towns/${encodeURIComponent(r.at.town)}/v${r.at.number}`; } catch (e) { veil.remove(); throw e; }      // the house's own address (town.js shows it)
+    // (an admin's worlds run in this site itself: the world is this site's own pages, not a frame of another)
+    try { const r = await api('POST', '/api/houses/open', what); location.href = `/worlds/${encodeURIComponent(r.at.world)}/v${r.at.number}`; } catch (e) { veil.remove(); throw e; }      // the house's own address (world.js shows it)
   }
 
   document.addEventListener('click', async (e) => {
@@ -351,21 +351,21 @@
       if (!$('account-pop').hidden && !t.closest('#account-pop')) { $('account-pop').hidden = true; $('account-open').setAttribute('aria-expanded', 'false'); }
       const by = t.closest('[data-engine]');
       if (by) { by.disabled = true; ENGINE = (await api('POST', `/api/copies/mine/${by.dataset.engine}`)).engine; drawEngine(); render(); return lookAtEngine(); }
-      const gone = t.closest('[data-delete-town]');
+      const gone = t.closest('[data-delete-world]');
       if (gone) {
-        const town = HOME.towns.find((x) => x.id === gone.dataset.deleteTown);
-        if (!window.confirm(T('home-town-delete-confirm', { label: town.label, count: town.houses.length }))) return undefined;
-        await api('DELETE', `/api/towns/${encodeURIComponent(town.id)}`);
+        const world = HOME.worlds.find((x) => x.id === gone.dataset.deleteWorld);
+        if (!window.confirm(T('home-world-delete-confirm', { label: world.label, count: world.houses.length }))) return undefined;
+        await api('DELETE', `/api/worlds/${encodeURIComponent(world.id)}`);
         await load();
-        return say(T('home-town-deleted', { label: town.label }));
+        return say(T('home-world-deleted', { label: world.label }));
       }
       const bin = t.closest('[data-delete-house]');
       if (bin) {
-        const h = find(bin.dataset.deleteHouse), town = HOME.towns.find((x) => x.id === h.town), last = town.houses.length === 1;
-        if (!window.confirm(T(last ? 'home-house-delete-last-confirm' : 'home-house-delete-confirm', { number: h.number, label: town.label }))) return undefined;
+        const h = find(bin.dataset.deleteHouse), world = HOME.worlds.find((x) => x.id === h.world), last = world.houses.length === 1;
+        if (!window.confirm(T(last ? 'home-house-delete-last-confirm' : 'home-house-delete-confirm', { number: h.number, label: world.label }))) return undefined;
         const r = await api('DELETE', `/api/houses/${encodeURIComponent(h.key)}`);
         await load();
-        return say(T(r.townDeleted ? 'home-town-deleted' : 'home-house-deleted', { number: h.number, label: town.label }));
+        return say(T(r.worldDeleted ? 'home-world-deleted' : 'home-house-deleted', { number: h.number, label: world.label }));
       }
       const run = t.closest('[data-run]');
       if (run && !run.disabled) {
@@ -386,25 +386,25 @@
         const d = drop, into = find(d.into);
         drop = null; drawDrop();
         // (no person and no kind of fact ticked: none of its facts is taken, so its rules or how it is shown can be taken on their own)
-        return await open({ into: d.into, from: d.from, take: { people: [...d.people], kinds: [...d.kinds], settings: d.settings, view: d.view, facts: d.people.size + d.kinds.size > 0 }, engine: picked.get(d.into) }, T('towns-opening-mix', { number: into.number }));
+        return await open({ into: d.into, from: d.from, take: { people: [...d.people], kinds: [...d.kinds], settings: d.settings, view: d.view, facts: d.people.size + d.kinds.size > 0 }, engine: picked.get(d.into) }, T('worlds-opening-mix', { number: into.number }));
       }
       const opened = t.closest('[data-open]');
-      if (opened) { const h = find(opened.dataset.open); return await open({ facts: h.key, engine: picked.get(h.key) }, T('towns-opening', { number: h.number })); }
-      if (t.closest('#add-town')) { adding = !adding; render(); if (adding) $('models').scrollIntoView({ behavior: 'smooth', block: 'center' }); return undefined; }
-      // A click anywhere on a template's card starts the town (the name box is for typing in), and goes right into it, not to home (owner, 2026-12-19).
+      if (opened) { const h = find(opened.dataset.open); return await open({ facts: h.key, engine: picked.get(h.key) }, T('worlds-opening', { number: h.number })); }
+      if (t.closest('#add-world')) { adding = !adding; render(); if (adding) $('models').scrollIntoView({ behavior: 'smooth', block: 'center' }); return undefined; }
+      // A click anywhere on a template's card starts the world (the name box is for typing in), and goes right into it, not to home (owner, 2026-12-19).
       const start = t.closest('[data-start]');
       if (start && !t.closest('input')) {
         const name = document.querySelector(`[data-name-for="${CSS.escape(start.dataset.start)}"]`).value.trim();
         if (start.dataset.starting) return undefined;
         start.dataset.starting = '1';
         start.classList.add('starting');
-        const { town } = await api('POST', '/api/towns', { from: start.dataset.start, label: name });
+        const { world } = await api('POST', '/api/worlds', { from: start.dataset.start, label: name });
         adding = false;
         await load();
-        const made = HOME.towns.find((x) => x.id === town);
+        const made = HOME.worlds.find((x) => x.id === world);
         const first = made.houses[0];
-        if (!first) { render(); return say(T('home-town-made', { label: made.label })); }
-        return await open({ facts: first.key, engine: picked.get(first.key) }, T('towns-opening', { number: first.number }));
+        if (!first) { render(); return say(T('home-world-made', { label: made.label })); }
+        return await open({ facts: first.key, engine: picked.get(first.key) }, T('worlds-opening', { number: first.number }));
       }
     } catch (err) { console.error(err); say(err.message, true); await load().catch(() => {}); }
     return undefined;

@@ -1,6 +1,6 @@
-// The Railway (app/public/v2/railway/), a visualizer of a world of type Town: a line of stations in a valley drawn from GET /api/town, with the terms it
-// draws bound by the platform's catalog (towns/administration.town.json: the Railway's widgets). The Valley Line (towns/valley-line.town.json) is the
-// built-in town that shows it. What it holds: each piece of track is stated once, one way, and drawn once; the way back is the Symmetric rule's; which
+// The Railway (app/public/v2/railway/), a visualizer of a world of type Town: a line of stations in a valley drawn from GET /api/world, with the terms it
+// draws bound by the platform's catalog (worlds/administration.world.json: the Railway's widgets). The Valley Line (worlds/valley-line.world.json) is the
+// built-in the world that shows it. What it holds: each piece of track is stated once, one way, and drawn once; the way back is the Symmetric rule's; which
 // station can reach which is concluded (track is a subproperty of "can reach", which is transitive) and lit when a station is picked; whether a train can
 // get where it heads is a chain (is at, then can reach); a click on a piece of track takes it up and the line splits, a drag from station to station lays
 // one; and the page names no term of any world.
@@ -10,8 +10,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { PROJECT, startApp, committedHub, tempDir } from '../her-app/lib.mjs';
-import { townRows } from '../../app/lib/townfile.mjs';
-import { layTown } from '../../app/lib/laytown.mjs';
+import { worldRows } from '../../app/lib/worldfile.mjs';
+import { layWorld } from '../../app/lib/layworld.mjs';
 import { widgetBindings } from '../../app/lib/catalog.mjs';
 import { railwayPlan, mapOf, riverOf } from '../../app/public/v2/railway/plan.js';
 import { openPage } from './browser.mjs';
@@ -28,14 +28,14 @@ let app;
 before(async () => {
   const hubPath = path.join(tempDir('railway-'), 'effortless-rulebook.json');
   fs.copyFileSync(committedHub(), hubPath);
-  const rows = townRows(fs.readFileSync(path.join(PROJECT, 'towns/valley-line.town.json'), 'utf8'), hubPath);
-  layTown({ hubPath, town: Object.fromEntries(Object.entries(rows).map(([name, data]) => [name, { data }])) });
+  const rows = worldRows(fs.readFileSync(path.join(PROJECT, 'worlds/valley-line.world.json'), 'utf8'), hubPath);
+  layWorld({ hubPath, world: Object.fromEntries(Object.entries(rows).map(([name, data]) => [name, { data }])) });
   app = await startApp({ port: 44041, env: { RULEBOOK_PATH: hubPath } });
 });
 after(() => app?.stop());
 
 test('the page names no term of any world: the catalog binds every one it draws', () => {
-  const bindings = widgetBindings(JSON.parse(fs.readFileSync(path.join(PROJECT, 'towns/administration.town.json'), 'utf8')));
+  const bindings = widgetBindings(JSON.parse(fs.readFileSync(path.join(PROJECT, 'worlds/administration.world.json'), 'utf8')));
   const terms = new Set(WIDGETS.flatMap((w) => Object.values(bindings[w].roles)));
   assert.deepEqual([...terms].sort(), ['Express', 'Freight', 'Junction', 'SignalBox', 'Station', 'Terminus', 'Train', 'canGetTo', 'canReach', 'controls', 'departsAt', 'hasLeft', 'headsTo', 'isAt', 'isTrackTo', 'minutesToGo']);
   const found = [];
@@ -47,13 +47,13 @@ test('the page names no term of any world: the catalog binds every one it draws'
 });
 
 test('The Valley Line: six stations and the track between them drawn once; a station picked lights what the world says it can reach; a track clicked away splits the line, a drag lays it again', { timeout: 300000 }, async () => {
-  const town = await app.api('GET', '/api/town');
+  const world = await app.api('GET', '/api/world');
   // What the rules conclude, before anything is drawn: the way back of every piece of track, where every station can reach, which train can get where.
-  const holds = (s, p, o) => town.links.find((l) => l.subject === s && l.property === p && l.object === o);
+  const holds = (s, p, o) => world.links.find((l) => l.subject === s && l.property === p && l.object === o);
   assert.ok(holds('Ashford', 'isTrackTo', 'Millbrook') && !holds('Ashford', 'isTrackTo', 'Millbrook').stated && holds('Ashford', 'isTrackTo', 'Millbrook').rules.includes('symmetric'), 'the way back is concluded');
   assert.ok(holds('HollowEnd', 'canReach', 'Pinecrest')?.rules.includes('transitive'), 'Hollow End can reach Pinecrest, four pieces of track away, concluded');
   assert.ok(holds('ValleyFlyer', 'canGetTo', 'HollowEnd')?.rules.includes('chain'), 'the Valley Flyer can get to Hollow End, by the chain');
-  assert.ok(town.isA.some((m) => m.individual === 'Ashford' && m.class === 'Station' && !m.stated && m.rules.includes('domain')), 'Ashford is a station because track goes there');
+  assert.ok(world.isA.some((m) => m.individual === 'Ashford' && m.class === 'Station' && !m.stated && m.rules.includes('domain')), 'Ashford is a station because track goes there');
 
   const page = await openPage('http://127.0.0.1:44041/v2/railway/', { timeoutMs: 30000 });
   try {
@@ -77,7 +77,7 @@ test('The Valley Line: six stations and the track between them drawn once; a sta
     assert.deepEqual(routes.ValleyFlyer, ['Millbrook', 'Ashford', 'Riverside', 'Pinecrest', 'Riverside', 'Stonebridge', 'HollowEnd']);
     assert.deepEqual(routes.OldBess, ['Stonebridge', 'HollowEnd', 'Stonebridge', 'Riverside', 'Ashford', 'Millbrook', 'Ashford', 'Riverside', 'Pinecrest']);
     for (const t of ['ValleyFlyer', 'OldBess']) {
-      const gets = town.links.filter((l) => l.subject === t && l.property === 'canGetTo').map((l) => l.object).sort();
+      const gets = world.links.filter((l) => l.subject === t && l.property === 'canGetTo').map((l) => l.object).sort();
       assert.deepEqual([...new Set(routes[t].filter((s) => s !== routes[t][0]))].sort(), gets.filter((g) => g !== routes[t][0]), `${t} calls at every station it can get to`);
     }
     // The Valley Flyer runs the walk in legs, turning round at Pinecrest's buffers: two legs there and two back.
@@ -91,7 +91,7 @@ test('The Valley Line: six stations and the track between them drawn once; a sta
     const mill = await page.run(box('.station[data-station="Millbrook"] .board'));
     await page.click(mill.x, mill.y);
     await page.until('window.railway.picked() === "Millbrook"', 'Millbrook picked');
-    const reach = (from) => town.links.filter((l) => l.property === 'canReach' && l.subject === from && l.object !== from).map((l) => l.object).sort();
+    const reach = (from) => world.links.filter((l) => l.property === 'canReach' && l.subject === from && l.object !== from).map((l) => l.object).sort();
     assert.deepEqual(await page.run('window.railway.lit()'), reach('Millbrook'));
     assert.deepEqual(reach('Millbrook'), ['Ashford', 'HollowEnd', 'Pinecrest', 'Riverside', 'Stonebridge']);
     assert.match(await page.run('document.getElementById("reach-head").textContent'), /^Millbrook can reach 5/);
@@ -120,7 +120,7 @@ test('The Valley Line: six stations and the track between them drawn once; a sta
     await page.click(mid.x, mid.y);
     await page.run('window.railway.hold(false)');
     await page.until('document.querySelectorAll(".track").length === 4', 'the track taken up');
-    let now = await app.api('GET', '/api/town');
+    let now = await app.api('GET', '/api/world');
     assert.ok(!now.links.some((l) => l.property === 'isTrackTo' && [l.subject, l.object].sort().join() === 'Riverside,Stonebridge'), 'neither way holds any more');
     await page.until('window.railway.lit().join() === "Ashford,Pinecrest,Riverside"', 'Millbrook reaches only its side of the line');
     assert.match(await page.run('document.getElementById("reach-head").textContent'), /^Millbrook can reach 3/);
@@ -137,14 +137,14 @@ test('The Valley Line: six stations and the track between them drawn once; a sta
     const to = await page.run(box('.station[data-station="Stonebridge"] .board'));
     await page.drag(from.x, from.y, to.x, to.y, { steps: 14 });
     await page.until('document.querySelectorAll(".track").length === 5', 'the track laid again');
-    now = await app.api('GET', '/api/town');
-    assert.ok(now.links.some((l) => l.subject === 'Riverside' && l.property === 'isTrackTo' && l.object === 'Stonebridge' && l.stated), 'stated in the town');
+    now = await app.api('GET', '/api/world');
+    assert.ok(now.links.some((l) => l.subject === 'Riverside' && l.property === 'isTrackTo' && l.object === 'Stonebridge' && l.stated), 'stated in the world');
     assert.ok(now.links.some((l) => l.subject === 'Stonebridge' && l.property === 'isTrackTo' && l.object === 'Riverside' && !l.stated), 'the way back concluded');
     await page.until('window.railway.lit().length === 5 && !document.querySelector(".train-tag.cannot")', 'Millbrook reaches the whole line, and both trains can go');
     await page.hover(5, 895);
 
     // A fact changed elsewhere is drawn within seconds: with the Symmetric rule off the track holds only the way it is stated, and Hollow End reaches nothing.
-    await app.api('POST', '/api/town/edit', { ops: [{ op: 'rule', rule: 'symmetric', on: false }] });
+    await app.api('POST', '/api/world/edit', { ops: [{ op: 'rule', rule: 'symmetric', on: false }] });
     await page.until('document.querySelectorAll(".track[data-one-way=yes]").length === 5', 'every piece one way');
     await page.run('window.railway.pick("HollowEnd")');
     await page.until('window.railway.lit().length === 0 && /no other station/.test(document.getElementById("reach-head").textContent)', 'Hollow End reaches nothing');
@@ -153,7 +153,7 @@ test('The Valley Line: six stations and the track between them drawn once; a sta
     await page.hover(5, 895);
     await new Promise((r) => setTimeout(r, 900));
     await page.shot(path.join(SHOTS, 'railway-one-way.png'), { width: 1500, height: 900 });
-    await app.api('POST', '/api/town/edit', { ops: [{ op: 'rule', rule: 'symmetric', on: true }] });
+    await app.api('POST', '/api/world/edit', { ops: [{ op: 'rule', rule: 'symmetric', on: true }] });
     await page.until('document.querySelectorAll(".track[data-one-way=yes]").length === 0', 'both ways again');
 
     // A click on a station's pencil opens the card the Street opens, for that station.
@@ -189,11 +189,11 @@ test('a world with no railway opens, says so in words, and lists everything it c
   const other = await startApp({ port: 44042 });
   const page = await openPage('http://127.0.0.1:44042/v2/railway/', { timeoutMs: 30000 });
   try {
-    const town = await other.api('GET', '/api/town');
+    const world = await other.api('GET', '/api/world');
     await page.until('window.railway?.plan() && !document.getElementById("note").hidden', 'the note');
-    assert.match(await page.run('document.getElementById("note").textContent'), new RegExp(`^${town.world.Label} has no railway`));
+    assert.match(await page.run('document.getElementById("note").textContent'), new RegExp(`^${world.world.Label} has no railway`));
     assert.equal(await page.run('document.querySelectorAll(".station, .train, .track").length'), 0, 'nothing drawn as what it is not');
-    assert.equal(await page.run('document.querySelectorAll("#carried-things [data-unknown]").length'), town.individuals.length, 'every individual is listed as carried');
+    assert.equal(await page.run('document.querySelectorAll("#carried-things [data-unknown]").length'), world.individuals.length, 'every individual is listed as carried');
     assert.ok(await page.run('document.querySelectorAll("#carried-kinds .carried-kind").length') > 0, 'and its kinds of fact');
     await page.size(1500, 900);
     await page.shot(path.join(SHOTS, 'railway-none.png'), { width: 1500, height: 900 });
@@ -278,10 +278,10 @@ test('a station laid into the line goes between the two it joins, and the river 
 test('The Valley Line, day one: grown one rule and one station at a time, a train that waits for its departure by the world\'s clock, a junction and the ends of the line by definition', { timeout: 300000 }, async () => {
   const hubPath = path.join(tempDir('railway-day-one-'), 'effortless-rulebook.json');
   fs.copyFileSync(committedHub(), hubPath);
-  const rows = townRows(fs.readFileSync(path.join(PROJECT, 'towns/valley-line-day-one.town.json'), 'utf8'), hubPath);
-  layTown({ hubPath, town: Object.fromEntries(Object.entries(rows).map(([name, data]) => [name, { data }])) });
+  const rows = worldRows(fs.readFileSync(path.join(PROJECT, 'worlds/valley-line-day-one.world.json'), 'utf8'), hubPath);
+  layWorld({ hubPath, world: Object.fromEntries(Object.entries(rows).map(([name, data]) => [name, { data }])) });
   const day = await startApp({ port: 44043, env: { RULEBOOK_PATH: hubPath } });
-  const edit = (...ops) => day.api('POST', '/api/town/edit', { ops });
+  const edit = (...ops) => day.api('POST', '/api/world/edit', { ops });
   const page = await openPage('http://127.0.0.1:44043/v2/railway/', { timeoutMs: 30000 });
   const plan = (expr) => page.run(`(() => { const p = window.railway.plan(); return ${expr}; })()`);
   try {
@@ -336,7 +336,7 @@ test('The Valley Line, day one: grown one rule and one station at a time, a trai
     await page.until('document.querySelectorAll(".track").length === 0', 'the old stretch taken up');
     await drag('.station[data-station="Millbrook"] .board', () => ground('Millbrook', 115, 600));
     await choose('Ashford');
-    let now = await day.api('GET', '/api/town');
+    let now = await day.api('GET', '/api/world');
     assert.ok(now.links.some((l) => l.subject === 'Millbrook' && l.property === 'isTrackTo' && l.object === 'Ashford' && l.stated), 'the new track is one stated fact');
     assert.equal(now.individuals.find((i) => i.id === 'Ashford')?.portrait, 'Ashford', 'Ashford came in wearing its portrait');
     await page.until('window.railway.plan().carried.some((c) => c.id === "Ashford")', 'Ashford, not known to be a station, carried');
@@ -365,7 +365,7 @@ test('The Valley Line, day one: grown one rule and one station at a time, a trai
     assert.ok(await page.run('[...document.querySelectorAll(".bridge")].some((b) => b.dataset.track.split("|").sort().join() === "Ashford,HollowEnd")'), 'and the bridge stays where it was');
     await drag('.train[data-train="OldBess"] .loco', '.station[data-station="Pinecrest"] .board');
     await page.until('window.railway.trainAt("OldBess")?.runs', 'Old Bess runs: a train with no departure goes when it can');
-    now = await day.api('GET', '/api/town');
+    now = await day.api('GET', '/api/world');
     assert.deepEqual(now.links.filter((l) => l.subject === 'OldBess' && l.property === 'isAt' && l.stated).map((l) => l.object), ['Pinecrest'], 'one stated fact: where she is');
 
     // The signal box, from the list at the side dropped on Ashford: the fact said from the station's end. Drawn beside Ashford once Inverse says it controls it.
@@ -385,18 +385,18 @@ test('The Valley Line, day one: grown one rule and one station at a time, a trai
     await drag('.station[data-station="Millbrook"] .board', '.station[data-station="HollowEnd"] .board');
     await choose('Millbrook is cut off from Hollow End');
     await edit({ op: 'rule', rule: 'disjoint', on: true });
-    assert.equal((await day.api('GET', '/api/town')).totals.CountOfContradictions, 0, 'the notice agrees with the world');
+    assert.equal((await day.api('GET', '/api/world')).totals.CountOfContradictions, 0, 'the notice agrees with the world');
     await drag('.station[data-station="Pinecrest"] .board', '.station[data-station="HollowEnd"] .board');
     await choose('Pinecrest has track to Hollow End');
     await page.until('window.railway.plan().trains.every((t) => t.canGet)', 'both trains can get to Hollow End again, the long way');
-    const after = await day.api('GET', '/api/town');
+    const after = await day.api('GET', '/api/world');
     assert.equal(after.totals.CountOfContradictions, 1, 'the notice clashes with what the world concluded');
     assert.deepEqual(await plan('p.stations.filter((s) => s.kind === "terminus").map((s) => s.id).sort()'), ['HollowEnd', 'Millbrook'], 'Pinecrest is the end of a line no longer');
     assert.deepEqual(await page.run('["Millbrook", "Ashford", "HollowEnd"].map((s) => window.railway.stationAt(s))'), [M1, A1, H1], 'nothing moved');
     // The same drag takes the notice back: the world consistent again.
     await drag('.station[data-station="Millbrook"] .board', '.station[data-station="HollowEnd"] .board');
     await choose('Take back: Millbrook is cut off from Hollow End');
-    assert.equal((await day.api('GET', '/api/town')).totals.CountOfContradictions, 0, 'the notice taken back on the picture');
+    assert.equal((await day.api('GET', '/api/world')).totals.CountOfContradictions, 0, 'the notice taken back on the picture');
     await page.hover(5, 895);
     fs.mkdirSync(SHOTS, { recursive: true });
     await page.shot(path.join(SHOTS, 'railway-day-one.png'), { width: 1500, height: 900 });

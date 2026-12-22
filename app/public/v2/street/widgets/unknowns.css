@@ -6,7 +6,7 @@
 .unknowns .unknown:hover, .unknowns .unknown:focus-visible { background: #eef2f6; }
 .unknowns .unknown img, .unknowns .unknown .face { flex: none; width: 28px; height: 28px; border-radius: 50%; object-fit: cover; object-position: top; border: 1.5px solid #8a96a3; filter: grayscale(0.6); }
 .unknowns .unknown .face { display: grid; place-items: center; background: #dde3e9; font-weight: 700; color: #5b6774; }
-/* What is in town and is of a kind the street has no drawing for (plan.others): listed under the unknowns, with what each one is. */
+/* What is in the world and is of a kind the street has no drawing for (plan.others): listed under the unknowns, with what each one is. */
 .unknowns h3.not-drawn { margin-top: 8px; padding-top: 6px; border-top: 1px dashed #b9c2cc; }
 .unknowns h3:first-child.not-drawn { margin-top: 0; padding-top: 0; border-top: 0; }
 .unknowns .unknown.other { touch-action: auto; cursor: pointer; }

@@ -1,8 +1,8 @@
-// Nothing kept in this repository names or links to somebody else's town.
+// Nothing kept in this repository names or links to somebody else's world.
 //
 // Owner, 2026-12-17: "ZERO references to any trademark IP in the public repo". The project began as a rebuild of an explainer whose example is the cast
 // of a television show, and for three weeks that show's name, its people's names and links to pictures of them were in rows, tests, page words, folder
-// names and screenshots. They went on 2026-12-17: the tests' town has the default town's people, every term is in this project's own namespace, portraits
+// names and screenshots. They went on 2026-12-17: the tests' world has the default world's people, every term is in this project's own namespace, portraits
 // are drawn by the app. This test is what keeps them out: it reads every file git tracks.
 //
 // What it cannot read is a picture: a screenshot that shows somebody else's characters is never committed (CLAUDE.md), and nothing checks that but a person.
@@ -26,14 +26,14 @@ const STILL_LIVE = [
 ];
 const HELD_ELSEWHERE = [
   ['migrations/', 'what was run on the live stage\'s database: a record, changed only with that database'],
-  ['town-copy/', 'the engine\'s image: its own folders and names, published with the owner\'s yes'],
+  ['world-copy/', 'the engine\'s image: its own folders and names, published with the owner\'s yes'],
   ['app/platform/', 'the platform\'s own files, copied here: changed in the platform'],
   ['server/magic-links/', 'the sign-in seed: never edited here'],
 ];
 const NAMES = /south[ _-]?park|fandom|wikia\.|broflovski|cartman|mccormick|stotch/i;
 const NOT_TEXT = /\.(png|jpe?g|gif|ico|xlsx|woff2?|mp4|zip|pdf)$/i;
 
-test('no file git tracks names somebody else\'s town, its people or their pictures', () => {
+test('no file git tracks names somebody else\'s world, its people or their pictures', () => {
   const files = execFileSync('git', ['ls-files', '-z'], { cwd: PROJECT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 }).split('\0').filter(Boolean);
   const found = [];
   for (const file of files) {
@@ -46,5 +46,5 @@ test('no file git tracks names somebody else\'s town, its people or their pictur
     const hit = NAMES.exec(text);
     if (at || hit) found.push(`${file}: ${at || JSON.stringify(text.slice(Math.max(0, hit.index - 40), hit.index + 50).replace(/\s+/g, ' '))}`);
   }
-  assert.deepEqual(found.slice(0, 40), [], `${found.length} file(s) name somebody else's town`);
+  assert.deepEqual(found.slice(0, 40), [], `${found.length} file(s) name somebody else's world`);
 });
