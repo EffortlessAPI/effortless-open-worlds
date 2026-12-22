@@ -5676,7 +5676,7 @@
       {"TownTextId": "kitchen-van-late", "Text": "{minutes} min late", "Name": "kitchen-van-late"},
       {"TownTextId": "kitchen-van-ahead", "Text": "{minutes} min to go", "Name": "kitchen-van-ahead"},
       {"TownTextId": "kitchen-clock-title", "Text": "The kitchen's clock: the world's own time", "Name": "kitchen-clock-title"},
-      {"TownTextId": "kitchen-late-head", "Text": "{supplier}'s van was due at {due} and is {minutes} minutes late.", "Name": "kitchen-late-head"},
+      {"TownTextId": "kitchen-late-head", "Text": "{supplier}'s van, due at {due}, is {minutes} minutes late.", "Name": "kitchen-late-head"},
       {"TownTextId": "kitchen-late", "Text": "At risk: {dishes}.", "Name": "kitchen-late"},
       {"TownTextId": "kitchen-late-cooks", "Text": "Who relies on it: {cooks}.", "Name": "kitchen-late-cooks"},
       {"TownTextId": "kitchen-late-nothing", "Text": "Nothing on the pass depends on it.", "Name": "kitchen-late-nothing"},
