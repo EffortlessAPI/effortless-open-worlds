@@ -100,3 +100,38 @@ test('the Garage beside the world\'s graph: Sam clicked in the Garage is picked 
     assert.deepEqual(await inFrame('stop-editor', `[...document.querySelectorAll('.picked')].map((el) => el.dataset.thing)`), ['Ann']);
   } finally { await page.close(); app.stop(); }
 });
+
+// Hover, as well as click (owner, 2026-12-22: hovering a person in a picture "should also select them on the graph ... in every picture"): the one
+// the pointer is on in the picture is shown on the graph as though picked there, while the pointer stays on them; the pointer leaving brings back the one
+// picked before; a hover picks nothing in the picture. One implementation, pick.js (erb-hover through the stop's page), so every picture that picks with
+// it hovers with it: shown here on two of them.
+for (const c of [
+  { name: 'Garage', file: 'rosas-garage.world.json', stop: 'Garage', api: 'garage', ready: 'w.garage?.plan() && w.document.querySelector(\'.person[data-thing="Sam"]\')', hover: '.person[data-thing="Ann"] .ring', hoverId: 'Ann', pick: '.person[data-thing="Sam"] .ring', pickId: 'Sam', port: 44109 },
+  { name: 'Fair', file: 'family-fair.world.json', stop: 'Fair', api: 'fair', ready: 'w.fair?.plan() && w.document.querySelector(\'.person[data-thing="Nora"]\')', hover: '.person[data-thing="Theo"] .ring', hoverId: 'Theo', pick: '.person[data-thing="Nora"] .ring', pickId: 'Nora', port: 44110 },
+]) {
+  test(`the ${c.name} beside the world's graph: the person the pointer is on is shown picked on the graph until the pointer leaves, and the pick comes back`, { timeout: 300000 }, async () => {
+    const app = await startApp({ port: c.port, env: { RULEBOOK_PATH: world(c.file) } });
+    const page = await openPage(`http://127.0.0.1:${c.port}/?stop=${c.stop}`);
+    const at = (frame, sel) => page.run(`(() => { const f = document.getElementById(${JSON.stringify(frame)}); const el = f.contentDocument.querySelector(${JSON.stringify(sel)}); if (!el) return null; const a = f.getBoundingClientRect(), r = el.getBoundingClientRect(); return [a.x + r.x + r.width / 2, a.y + r.y + r.height / 2]; })()`);
+    const selOnGraph = `[...document.getElementById('stop-world').contentDocument.querySelectorAll('.node.sel')].map((g) => g.dataset.node)`;
+    try {
+      await page.size(1700, 1000);
+      await page.until(`(() => { const w = document.getElementById('stop-editor').contentWindow; return ${c.ready}; })()`, `the ${c.name} in the left frame`);
+      await page.until(`!!document.getElementById('stop-world').contentDocument?.querySelector('.node[data-node="${c.hoverId}"]')`, `${c.hoverId} on the graph`);
+      await sleep(1500);
+      // A pick first: it is the one the graph goes back to.
+      const p = await at('stop-editor', c.pick);
+      await page.click(p[0], p[1]);
+      await page.until(`${selOnGraph}.join() === ${JSON.stringify(c.pickId)}`, `${c.pickId} picked on the graph`);
+      // The pointer on another person: shown picked on the graph, and not picked in the picture.
+      const h = await at('stop-editor', c.hover);
+      await page.hover(h[0], h[1]);
+      await page.until(`${selOnGraph}.join() === ${JSON.stringify(c.hoverId)}`, `${c.hoverId}, pointed at, shown picked on the graph`);
+      assert.equal(await page.run(`document.getElementById('stop-editor').contentWindow.${c.api}.picked()`), c.pickId, 'a hover picks nothing in the picture');
+      // The pointer leaves: the pick is back on the graph.
+      await page.hover(4, 990);
+      await page.until(`${selOnGraph}.join() === ${JSON.stringify(c.pickId)}`, `${c.pickId} picked on the graph again once the pointer left`);
+      assert.deepEqual(await page.errors(), []);
+    } finally { await page.close(); app.stop(); }
+  });
+}

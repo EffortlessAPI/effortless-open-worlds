@@ -33,6 +33,7 @@
   // Beside a stop the key under the graph says what a hand does there (its own text row).
   if (GRAPH) for (const el of document.querySelectorAll('[data-text="key-help"]')) el.dataset.text = 'key-help-graph';
   let selected = null;                           // the individual picked in the graph or on a card
+  let beforeHover;                               // while a person pointed at in the picture beside is shown as picked: the one picked before (erb-hover)
   const group = new Set();                       // the individuals gathered with Shift or Ctrl-click, or a box drawn on the canvas: dragged together (beside a stop)
   let lightKey = '';                             // what the pointer is on: 'rule:<id>', 'fact:<id>' or 'who:<id>'
   let drag = null;
@@ -677,6 +678,7 @@
 
   // Picking somebody: the graph marks them and who they are linked to, and their card comes into view.
   function select(id, from) {
+    beforeHover = undefined;                     // a pick (here, on a card or in the picture) ends any hover shown
     selected = selected === id ? null : id;
     drawGraph();
     markSelected();
@@ -1955,8 +1957,23 @@
   // Whoever the street picked (a click on them there): picked here too, or let go, without telling the street again.
   if (GRAPH) window.addEventListener('message', (e) => {
     if (e.origin !== location.origin || e.source === window || e.data?.type !== 'erb-select') return;
+    beforeHover = undefined;                           // a pick wins over a hover: letting the pointer go does not bring the old one back
     const want = e.data.id && person(e.data.id) ? String(e.data.id) : null;
     if ((selected || null) !== want) select(want ?? selected, 'street');
+  });
+  // Whoever the pointer is on in the picture beside (erb-hover, pick.js): shown here as though picked, for as long as the pointer stays on them, then
+  // the one picked before comes back. Nothing is told back to the picture (it is not a pick there).
+  if (GRAPH) window.addEventListener('message', (e) => {
+    if (e.origin !== location.origin || e.source === window || e.data?.type !== 'erb-hover') return;
+    const want = e.data.id && person(e.data.id) ? String(e.data.id) : null;
+    if (want) {
+      if (beforeHover === undefined) beforeHover = selected;
+      if (selected !== want) { selected = want; drawGraph(); markSelected(); }
+    } else if (beforeHover !== undefined) {
+      const back = beforeHover && person(beforeHover) ? beforeHover : null;
+      beforeHover = undefined;
+      if (selected !== back) { selected = back; drawGraph(); markSelected(); }
+    }
   });
   if (GRAPH) window.addEventListener('message', (e) => {
     if (e.origin !== location.origin || e.data?.type !== 'erb-lit') return;

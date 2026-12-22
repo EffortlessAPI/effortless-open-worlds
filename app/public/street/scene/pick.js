@@ -9,6 +9,9 @@
 // card is opened by the thing's edit pencil (pencil.js), never by the click: `pencils` gives every thing that has none the one every visualizer draws.
 import { pencil } from './pencil.js';
 
+// The thing the pointer is on is shown on the graph beside the stop too, as though it were picked there, for as long as the pointer stays on it (owner,
+// 2026-12-22: hovering a person "should also select them on the graph ... in every picture"): erb-hover to the page around this one, which hands it on;
+// the pointer leaving says erb-hover with no id, and the graph goes back to the one picked. A hover picks nothing: only a click does.
 // root: where the things are; selector and idOf: what a thing is and its id (default: [data-thing], its dataset.thing); label: a thing's name, said with
 // the pick; changed(shown, picked): draw again (shown is what the pointer is on, else the one picked).
 export function picking({ root = document, selector = '[data-thing]', idOf = (el) => el.dataset.thing, label = (id) => id, changed = () => {} } = {}) {
@@ -16,6 +19,12 @@ export function picking({ root = document, selector = '[data-thing]', idOf = (el
   const draw = () => changed(hovered ?? picked, picked);
   const mark = () => { for (const el of root.querySelectorAll(selector)) el.classList.toggle('picked', idOf(el) === picked); };
   const tell = () => { if (window.parent !== window) window.parent.postMessage({ type: 'erb-select', id: picked, label: picked ? label(picked) : null }, location.origin); };
+  let toldHover = null;
+  const tellHover = () => {
+    if (window.parent === window || hovered === toldHover) return;
+    toldHover = hovered;
+    window.parent.postMessage({ type: 'erb-hover', id: hovered, label: hovered ? label(hovered) : null }, location.origin);
+  };
   window.addEventListener('message', (e) => {
     if (e.origin !== location.origin || window.parent === window || e.source !== window.parent || e.data?.type !== 'erb-select') return;
     picked = e.data.id ? String(e.data.id) : null;
@@ -28,20 +37,20 @@ export function picking({ root = document, selector = '[data-thing]', idOf = (el
   const under = (x, y) => { const el = document.elementFromPoint(x, y)?.closest?.(selector); return el && root.contains(el) ? idOf(el) : null; };
   document.addEventListener('pointermove', (e) => {
     if (!redrawn || hovered == null) return;
-    if (under(e.clientX, e.clientY) !== hovered) { redrawn = false; hovered = null; draw(); }
+    if (under(e.clientX, e.clientY) !== hovered) { redrawn = false; hovered = null; draw(); tellHover(); }
   }, { capture: true, passive: true });
   return {
     // a click on a thing: picked, or let go when it was the one picked; pick(null) lets go
     pick(id) { picked = id != null && String(id) !== picked ? String(id) : null; mark(); draw(); tell(); },
     // the pointer is on a thing (null: on none)
-    point(id) { hovered = id ?? null; redrawn = false; draw(); },
+    point(id) { hovered = id ?? null; redrawn = false; draw(); tellHover(); },
     // after the things are drawn again: one gone from the world is let go (has(id) says whether it is still drawn), the one pointed at until the pointer
     // moves off it; the rest wear .picked again
     sync(has = null) {
       if (picked && has && !has(picked)) { picked = null; tell(); }
       if (hovered && has && !has(hovered)) hovered = null;
       redrawn = hovered != null;
-      mark(); draw();
+      mark(); draw(); tellHover();
     },
     picked: () => picked,
     hovered: () => hovered,

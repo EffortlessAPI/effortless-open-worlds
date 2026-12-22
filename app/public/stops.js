@@ -113,6 +113,8 @@
     }
     // Whoever the graph picked: the page on the other side finds them.
     if (e.origin === location.origin && e.data?.type === 'erb-select') return tell(e.data, e.source);
+    // Whoever the pointer is on in the picture: shown on the graph as though picked there, until the pointer leaves (pick.js).
+    if (e.origin === location.origin && e.data?.type === 'erb-hover') return tell(e.data, e.source);
     // The links the world's graph asks the page beside it to draw (the street does): a name or a predicate pointed at, lines marked.
     if (e.origin === location.origin && e.data?.type === 'erb-links') return tell(e.data, e.source);
     // The World panel: its button says what the panel tells it (the version, and the unsaved count); it opens over this side and goes with its button, Escape, or a click on
