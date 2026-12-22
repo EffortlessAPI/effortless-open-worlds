@@ -20,7 +20,7 @@ const hubOf = (file) => {
   return hubPath;
 };
 // [page, the world it shows, its window.<name>, port]
-const VISUALIZERS = [['garage', 'rosas-garage.world.json', 'garage', 44091], ['kitchen', 'corner-kitchen.world.json', 'kitchen', 44092]];
+const VISUALIZERS = [['garage', 'rosas-garage.world.json', 'garage', 44091], ['kitchen', 'corner-kitchen.world.json', 'kitchen', 44092], ['railway', 'valley-line.world.json', 'railway', 44093]];
 
 for (const [dir, file, name, port] of VISUALIZERS) {
   test(`${dir}: the stated, follows and defined counts open their lists, follow what is picked, and a line pointed at is lit on the picture`, { timeout: 240000 }, async () => {
@@ -53,7 +53,7 @@ for (const [dir, file, name, port] of VISUALIZERS) {
       // A line pointed at is lit: only its link is drawn, with its words; let go, nothing is (nobody is picked).
       const link = mine.find((k) => { const [s, p, o] = k.split('|'); return world.links.some((l) => l.subject === s && l.property === p && l.object === o); });
       assert.ok(link, 'a link among them');
-      await page.run(`window.${name}.pick(${JSON.stringify(who)}); true`);                 // (let go of the pick: the whole world's list again)
+      await page.run(`window.${name}.pick(null); true`);                 // (let go of the pick: the whole world's list again)
       await page.until(`document.querySelectorAll('#facts-pop li.fact').length === ${all}`, 'the whole list again');
       assert.equal(await page.run(`window.${name}.related().length`), 0, 'nothing is drawn while nothing is picked or pointed at');
       await page.run(`document.querySelector('#facts-pop li.fact[data-fact=${JSON.stringify(link)}]').dispatchEvent(new PointerEvent('pointerover', { bubbles: true })); true`);

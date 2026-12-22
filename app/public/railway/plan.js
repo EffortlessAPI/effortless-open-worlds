@@ -5,7 +5,9 @@
 // rule that is on), read as they are.
 //
 //   RailStation  a station (station), drawn as what it most specifically is: a junction, a terminus (its buffers) or a plain station
-//   RailTrack    a piece of track between two stations (track), drawn once whichever way it is said; a piece that holds only one way says so (a ONE WAY sign)
+//   RailTrack    a piece of track between two stations (track), drawn once whichever way it is said; a piece that holds only one way says so (a ONE WAY sign).
+//                A piece the world says is out of service (closed; owner, 2026-12-22: "mark the track in between as being OUT OF SERVICE rather than deleting
+//                it entirely") is drawn where it lies, barred: no train runs on it, and no reach is lit over it (it is no track to the world's rules either)
 //   Reach        the stations a station can reach (reaches): lit when it is picked
 //   RailTrain    a train (train), drawn as an express, a freight train or a plain train, at the station it is at (at), heading for the station it heads to
 //                (heads), with the time it departs (departs); it runs there only when the world says it can get there (gets), and calls on the way at every
@@ -24,7 +26,7 @@ export function railwayPlan(view, bindings) {
   };
   const T = {
     station: term('RailStation', 'station'), junction: term('RailStation', 'junction'), terminus: term('RailStation', 'terminus'),
-    track: term('RailTrack', 'track'), reaches: term('Reach', 'reaches'),
+    track: term('RailTrack', 'track'), closed: bindings?.RailTrack?.roles?.closed ?? null /* (a term the widget supports, not one it requires: a catalog may leave it out) */, reaches: term('Reach', 'reaches'),
     train: term('RailTrain', 'train'), express: term('RailTrain', 'express'), freight: term('RailTrain', 'freight'), at: term('RailTrain', 'at'),
     headsTo: term('RailTrain', 'heads'), canGetTo: term('RailTrain', 'gets'), departs: term('RailTrain', 'departs'), left: term('RailTrain', 'left'), wait: term('RailTrain', 'wait'),
     box: term('Signalling', 'box'), controls: term('Signalling', 'runs'),
@@ -57,7 +59,16 @@ export function railwayPlan(view, bindings) {
     if (!tracks.has(key)) tracks.set(key, { key, a, b, ab: null, ba: null });
     tracks.get(key)[l.subject === a ? 'ab' : 'ba'] = { stated: !!l.stated, rules: l.rules ?? [] };
   }
-  for (const t of tracks.values()) t.oneWay = !t.ab || !t.ba;
+  for (const t of tracks.values()) { t.oneWay = !t.ab || !t.ba; t.closed = false; }
+  // A piece out of service, where no track in service lies between the same two stations: drawn there, barred, never run on.
+  for (const l of T.closed ? linksOf(T.closed) : []) {
+    if (!station.has(l.subject) || !station.has(l.object)) continue;
+    const [a, b] = [l.subject, l.object].sort((x, y) => stations.findIndex((s) => s.id === x) - stations.findIndex((s) => s.id === y));
+    const key = `${a}|${b}`;
+    if (tracks.has(key) && !tracks.get(key).closed) continue;
+    if (!tracks.has(key)) tracks.set(key, { key, a, b, ab: null, ba: null, oneWay: false, closed: true });
+    tracks.get(key)[l.subject === a ? 'ab' : 'ba'] = { stated: !!l.stated, rules: l.rules ?? [] };
+  }
 
   // Where each station can reach: the world's own conclusion, read as it is.
   const reach = Object.fromEntries(stations.map((s) => [s.id, objects(T.reaches, s.id).filter((o) => station.has(o))]));
@@ -81,7 +92,7 @@ export function railwayPlan(view, bindings) {
   // picture's: the fewest pieces of track, the first station of the world's order first where two walks are as short.)
   function routeOf(from, to, visit) {
     const next = new Map(stations.map((s) => [s.id, []]));
-    for (const t of tracks.values()) { if (t.ab) next.get(t.a).push(t.b); if (t.ba) next.get(t.b).push(t.a); }
+    for (const t of tracks.values()) { if (t.closed) continue; if (t.ab) next.get(t.a).push(t.b); if (t.ba) next.get(t.b).push(t.a); }
     const ways = new Map();       // station -> the fewest pieces of track from it to each station it reaches over the track: { station: [path] }
     const waysFrom = (a) => {
       if (ways.has(a)) return ways.get(a);

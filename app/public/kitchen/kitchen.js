@@ -21,7 +21,7 @@ import Links from '../street/widgets/links.js';
 import { picking, pencils } from '../street/scene/pick.js';
 import { unknownsInto } from '../street/widgets/unknowns.js';
 import { kitchenPlan } from './plan.js';
-import { worldNowOf } from '../street/scene/clock.js';
+import { worldNowOf, clockFace, paintClockFace } from '../street/scene/clock.js';
 
 const $ = (id) => document.getElementById(id);
 const engine = () => new URLSearchParams(location.search).get('backend') || '';
@@ -154,15 +154,8 @@ function drawStatic() {
   // the kitchen's clock on the yard's wall: the world's own now (drawn here, worked out by the world's clock)
   {
     const c = mk('g', { class: 'wall-clock', id: 'wall-clock', transform: `translate(${L.yard.x + 56} 44)` }, B);
-    mk('circle', { r: 32, fill: '#fffdf5', stroke: '#1c2a3a', 'stroke-width': 4 }, c);
-    for (let h = 0; h < 12; h++) { const a = (h / 12) * Math.PI * 2; mk('path', { d: `M${(Math.sin(a) * 26).toFixed(1)} ${(-Math.cos(a) * 26).toFixed(1)}L${(Math.sin(a) * 30).toFixed(1)} ${(-Math.cos(a) * 30).toFixed(1)}`, stroke: '#1c2a3a', 'stroke-width': 2 }, c); }
-    const hour = mk('path', { class: 'hour', d: 'M0 0V-17', stroke: '#1c2a3a', 'stroke-width': 4, 'stroke-linecap': 'round' }, c);
-    const minute = mk('path', { class: 'minute', d: 'M0 0V-26', stroke: '#1c2a3a', 'stroke-width': 2.6, 'stroke-linecap': 'round' }, c);
-    mk('circle', { r: 3, fill: '#1c2a3a' }, c);
-    mk('rect', { x: -38, y: 35, width: 76, height: 24, rx: 6, fill: '#1c2a3a' }, c);
-    const digits = mk('text', { class: 'wall-clock-digits', y: 53 }, c);
+    clockEls = clockFace(mk, c, { r: 32, digitsClass: 'wall-clock-digits' });
     mk('title', {}, c).textContent = words('kitchen-clock-title');
-    clockEls = { hour, minute, digits };
   }
   mk('rect', { x: L.door.x, y: HY, width: L.W - L.door.x, height: L.H - HY, fill: '#6b737c' }, B);
   mk('rect', { x: L.door.x, y: HY - 4, width: L.W - L.door.x, height: 6, fill: '#959ea7' }, B);
@@ -516,10 +509,7 @@ function paintClock() {
   if (!clockEls || !clockRead) return;
   const now = worldNowOf(clockRead.clock, clockRead.at);
   if (!now) return;
-  const d = new Date(now), h = d.getUTCHours() % 12, m = d.getUTCMinutes();
-  clockEls.hour.setAttribute('transform', `rotate(${(h * 30 + m / 2).toFixed(1)})`);
-  clockEls.minute.setAttribute('transform', `rotate(${(m * 6).toFixed(1)})`);
-  clockEls.digits.textContent = timeOf(now);
+  paintClockFace(clockEls, now, timeOf(now));
 }
 // A supplier the world says is late, and what it puts at risk (the dishes the world says are at risk, the cooks it says are worried): stamped on the picture, said
 // in the banner, with the button that says the van arrived.

@@ -12,9 +12,11 @@ import { cardPopup } from '../street/scene/card.js';
 import { worldBar } from '../street/scene/worldbar.js';
 import { notesInto } from '../street/widgets/notes.js';
 import Links from '../street/widgets/links.js';
+import { factsBar, lightFacts, loadTools } from '../street/scene/factsbar.js';
 import { picking, pencils } from '../street/scene/pick.js';
 import { unknownsInto } from '../street/widgets/unknowns.js';
 import { railwayPlan, mapOf, riverOf } from './plan.js';
+import { worldNowOf, clockFace, paintClockFace } from '../street/scene/clock.js';
 
 const $ = (id) => document.getElementById(id);
 const engine = () => new URLSearchParams(location.search).get('backend') || '';
@@ -52,7 +54,7 @@ for (const [kind, size] of [['stated', 7], ['concluded', 6], ['bad', 5]]) {     
 }
 
 // ------------------------------------------------------------------------------------------------ what the world says, and the plan
-let view = null, plan = null, L = null, seen = '', kept = {}, keptRiver = null;
+let view = null, plan = null, L = null, seen = '', kept = {}, keptRiver = null, readAt = 0, clockEls = null;
 const words = (key, values) => {
   const t = view?.texts?.[key];
   if (t == null) throw new Error(`The world has no page text ${key}`);
@@ -152,6 +154,7 @@ function drawStatic() {
   for (const t of L.tracks) drawTrack(t);
   for (const s of plan.stations) drawStation(s);
   for (const b of plan.boxes) drawBox(b);
+  drawStationClock();
   if (L.depot) drawDepot();
   drawTrees();
   if (plan.none) {
@@ -184,9 +187,10 @@ function drawBridges() {
   }
 }
 
-// A piece of track: ballast, sleepers, two rails; a wide invisible band to click it by; a ONE WAY sign when only one way holds.
+// A piece of track: ballast, sleepers, two rails; a wide invisible band to click it by; a ONE WAY sign when only one way holds; barriers at both ends and an
+// OUT OF SERVICE board when the world says it is out of service (its rails dull: no train runs on it).
 function drawTrack(t) {
-  const g = mk('g', { class: 'track', 'data-track': t.key, 'data-a': t.a, 'data-b': t.b, 'data-one-way': t.oneWay ? 'yes' : 'no' }, layers.tracks);
+  const g = mk('g', { class: 'track', 'data-track': t.key, 'data-a': t.a, 'data-b': t.b, 'data-one-way': t.oneWay ? 'yes' : 'no', 'data-closed': t.closed ? 'yes' : 'no' }, layers.tracks);
   const { A, B } = t, d = `M${A.x} ${A.y}L${B.x} ${B.y}`, len = Math.hypot(B.x - A.x, B.y - A.y) || 1, nx = -(B.y - A.y) / len, ny = (B.x - A.x) / len;
   mk('path', { d, class: 'ballast', stroke: '#bfae94', 'stroke-width': 20, 'stroke-linecap': 'round' }, g);
   mk('path', { d, class: 'sleepers', stroke: '#7a5633', 'stroke-width': 15, 'stroke-dasharray': '3.5 7.5' }, g);
@@ -201,13 +205,29 @@ function drawTrack(t) {
     const w = mk('text', { y: -1.5 }, s); w.textContent = words('railway-one-way');
     mk('path', { d: 'M-14 -26h22v-5l10 8l-10 8v-5h-22z', fill: '#1c4fa0', stroke: '#fff', 'stroke-width': 1, transform: `rotate(${ang.toFixed(1)} 0 -23)` }, s);
   }
-  const how = t.oneWay ? words('railway-track-one-way')
+  if (t.closed) {
+    const ang = Math.atan2(B.y - A.y, B.x - A.x) * 180 / Math.PI;
+    // a barrier across the rails a little way out from each station, red and white
+    for (const f of [0.16, 0.84]) {
+      const bx = A.x + (B.x - A.x) * f, by = A.y + (B.y - A.y) * f, bar = mk('g', { class: 'barrier', transform: `translate(${bx.toFixed(1)} ${by.toFixed(1)}) rotate(${(ang + 90).toFixed(1)})` }, g);
+      mk('rect', { x: -15, y: -4, width: 30, height: 8, rx: 2, fill: '#fff', stroke: '#6e1a14', 'stroke-width': 1.2 }, bar);
+      for (const x of [-11, -1, 9]) mk('rect', { x, y: -4, width: 5, height: 8, fill: '#d23b2f' }, bar);
+    }
+    // the board, on a post beside the track half way along
+    const mx = (A.x + B.x) / 2, my = (A.y + B.y) / 2, text = words('railway-out-of-service'), bw = text.length * 7.4 + 20;
+    const board = mk('g', { class: 'out-of-service', transform: `translate(${(mx - nx * 30).toFixed(1)} ${(my - ny * 30).toFixed(1)})` }, g);
+    mk('rect', { x: -2, y: 0, width: 4, height: 22, fill: '#5d6874' }, board);
+    mk('rect', { x: -bw / 2, y: -18, width: bw, height: 22, rx: 4, fill: '#d23b2f', stroke: '#fff', 'stroke-width': 2 }, board);
+    const w = mk('text', { y: -2.5 }, board); w.textContent = text;
+  }
+  const how = t.closed ? null : t.oneWay ? words('railway-track-one-way')
     : t.ab.stated && t.ba.stated ? words('railway-track-both')
       : words('railway-track-mirrored', { rules: rulesWords([...new Set([...(t.ab.stated ? [] : t.ab.rules), ...(t.ba.stated ? [] : t.ba.rules)])]) });
   const hit = mk('path', { d, class: 'track-hit', stroke: 'transparent', 'stroke-width': 26, 'stroke-linecap': 'butt' }, g);
   // (the band stops short of each station, so a press on a station picks the station)
   hit.setAttribute('stroke-dasharray', `0 34 ${Math.max(0, len - 68).toFixed(1)} 34`);
-  mk('title', {}, g).textContent = words('railway-track-title', { a: labelOf(t.ab ? t.a : t.b), b: labelOf(t.ab ? t.b : t.a), how });
+  mk('title', {}, g).textContent = t.closed ? words('railway-track-closed-title', { a: labelOf(t.ab ? t.a : t.b), b: labelOf(t.ab ? t.b : t.a) })
+    : words('railway-track-title', { a: labelOf(t.ab ? t.a : t.b), b: labelOf(t.ab ? t.b : t.a), how });
 }
 
 // A station: its house behind the track with the name board on its front, a platform in front of it, a lamp that lights when it can be reached, buffers at
@@ -258,7 +278,7 @@ function drawStation(s) {
 }
 // From a station, the way along which no track goes on (for a terminus' buffers): away from its one neighbour, or along the line when it has none.
 function awayFrom(id) {
-  const p = L.at.get(id), n = L.tracks.filter((t) => t.a === id || t.b === id).map((t) => L.at.get(t.a === id ? t.b : t.a));
+  const p = L.at.get(id), n = L.tracks.filter((t) => !t.closed && (t.a === id || t.b === id)).map((t) => L.at.get(t.a === id ? t.b : t.a));
   if (n.length !== 1) return n.length ? null : { x: -1, y: 0 };
   const dx = p.x - n[0].x, dy = p.y - n[0].y, len = Math.hypot(dx, dy) || 1;
   return { x: dx / len, y: dy / len };
@@ -280,12 +300,26 @@ function drawBox(b) {
   mk('title', {}, g).textContent = describe(b.id);
 }
 
+// The station clock (owner, 2026-12-22: "the town needs a train station clock somewhere on the screen so that the time is measured against that"): the
+// world's own clock on a tall post beside the first station of the line, high over its roof, telling the time as the trains' tags say it (the shared clock
+// face of ../street/scene/clock.js; painted every frame from the world's reading, frame below). None in a world with no clock or no station.
+function drawStationClock() {
+  clockEls = null;
+  const first = plan.stations[0];
+  if (!first || !view.clock?.now) return;
+  const p = L.at.get(first.id), g = mk('g', { class: 'station-clock', id: 'station-clock', transform: `translate(${p.x + 88} ${p.y - 170})` }, layers.stations);
+  mk('rect', { x: -3.5, y: 58, width: 7, height: 170 - 58 - 12, fill: '#3b3f46' }, g);
+  mk('rect', { x: -12, y: 170 - 16, width: 24, height: 6, rx: 2, fill: '#2c3138' }, g);
+  clockEls = clockFace(mk, g, { r: 32, digitsClass: 'station-clock-digits', faceClass: 'station-clock-face' });
+  mk('title', {}, g).textContent = words('railway-clock-title');
+}
+
 function drawDepot() {
   const { x, y, w } = L.depot, g = mk('g', { class: 'depot', transform: `translate(${x} ${y})` }, layers.tracks);
-  mk('path', { d: `M0 0H${w}`, stroke: '#bfae94', 'stroke-width': 20, 'stroke-linecap': 'round' }, g);
+  mk('path', { class: 'depot-track', d: `M0 0H${w}`, stroke: '#bfae94', 'stroke-width': 20, 'stroke-linecap': 'round' }, g);
   mk('path', { d: `M0 0H${w}`, stroke: '#7a5633', 'stroke-width': 15, 'stroke-dasharray': '3.5 7.5' }, g);
   for (const k of [-4.2, 4.2]) mk('path', { d: `M0 ${k}H${w}`, stroke: '#5d6874', 'stroke-width': 2.4 }, g);
-  mk('rect', { x: w - 70, y: -54, width: 80, height: 50, fill: '#8a6d4a', stroke: '#4a3522', 'stroke-width': 2 }, g);
+  mk('rect', { class: 'depot-shed', x: w - 70, y: -54, width: 80, height: 50, fill: '#8a6d4a', stroke: '#4a3522', 'stroke-width': 2 }, g);
   mk('path', { d: `M${w - 76} -52L${w - 30} -76L${w + 16} -52Z`, fill: '#5d6874', stroke: '#2c3138', 'stroke-width': 2 }, g);
   const t = mk('text', { class: 'depot-word', x: w - 30, y: -26 }, g); t.textContent = words('railway-depot');
   mk('title', {}, g).textContent = words('railway-depot-title');
@@ -409,9 +443,10 @@ function legsOf(route) {
   return legs;
 }
 function journeyOf(t) {
-  if (!t.at) { const d = L.depot; return [[{ x: d.x + 40, y: d.y }, { x: d.x + 200, y: d.y }]]; }
+  // (a train in the depot stands on the depot's track, its engine at the open end, facing out towards the line and its wagons behind it, clear of the shed)
+  if (!t.at) { const d = L.depot; return [[{ x: d.x + 60, y: d.y }, { x: d.x + 20, y: d.y }]]; }
   if (t.route) return [...legsOf(t.route), ...legsOf([...t.route].reverse())].map((leg) => leg.map((id) => L.at.get(id)));
-  const first = L.tracks.find((x) => x.a === t.at || x.b === t.at), from = L.at.get(t.at);
+  const first = L.tracks.find((x) => !x.closed && (x.a === t.at || x.b === t.at)) ?? L.tracks.find((x) => x.a === t.at || x.b === t.at), from = L.at.get(t.at);
   return [[from, first ? L.at.get(first.a === t.at ? first.b : first.a) : { x: from.x + 120, y: from.y }]];
 }
 // A train begins a leg of its journey: the stations on the way are where it calls.
@@ -494,7 +529,7 @@ function lightUp() {
     el.classList.toggle('unreached', !!focus && id !== from && !lit.has(id));
   }
   const on = new Set([...lit, from].filter(Boolean));
-  for (const el of svg.querySelectorAll('.track')) el.classList.toggle('lit', !!focus && on.has(el.dataset.a) && on.has(el.dataset.b));
+  for (const el of svg.querySelectorAll('.track')) el.classList.toggle('lit', !!focus && el.dataset.closed !== 'yes' && on.has(el.dataset.a) && on.has(el.dataset.b));
   const banner = $('reach'), head = $('reach-head'), why = $('reach-why');
   if (!plan.stations.length) { banner.hidden = true; return; }
   banner.hidden = false;
@@ -509,6 +544,8 @@ function lightUp() {
 const Card = cardPopup({ engine, keepOpenOn: '.pencil, .unknown', onChanged: () => { look(); tellParent(); } });
 // The world's own + ⚙ ? in the corner (the graph's bar, framed: ../street/scene/worldbar.js, the same on every visualizer).
 const Bar = worldBar({ engine, onChanged: () => { look(); tellParent(); } });
+// What is stated, what follows and what is defined (scene/factsbar.js): while something is picked, the facts that name it; a line pointed at is lit on the picture.
+const Facts = factsBar({ tools: await loadTools(), words, view: () => view, picked: () => Pick.picked(), draw: lightFacts({ Links, pick: () => Pick, view: () => view }), watch: true });
 const tellParent = () => { if (window.parent !== window) window.parent.postMessage({ type: 'erb-changed', reload: true }, location.origin); };
 // The links drawn on hover are the thing's own, less where it can reach and what a train can get to: those light up the stations instead.
 function linksOf(id) {
@@ -615,7 +652,7 @@ svg.addEventListener('pointerdown', (e) => {
   const train = e.target.closest?.('.train'), box = e.target.closest?.('.signal-box');
   if (box) return pick(box.dataset.thing);
   const hit = e.target.closest?.('.track-hit');
-  if (hit && !train) { const tr = hit.closest('.track'); e.preventDefault(); return cut(tr.dataset.a, tr.dataset.b).catch((err) => { console.error(err); say(err.message); }); }
+  if (hit && !train) { const tr = hit.closest('.track'); e.preventDefault(); return trackClicked(e, tr.dataset.a, tr.dataset.b).catch((err) => { console.error(err); say(err.message); }); }
   const st = e.target.closest?.('.station');
   if (!train && !st) return;
   e.preventDefault();
@@ -729,6 +766,24 @@ function cut(a, b) {
   return edit(view.links.filter((l) => l.property === term && l.stated && ((l.subject === a && l.object === b) || (l.subject === b && l.object === a)))
     .map((l) => ({ op: 'unstate', subject: l.subject, property: term, object: l.object })));
 }
+// A piece of track clicked. In a world that says nothing of track out of service, it is taken up at once (as it always was). In one that does, the reader
+// says what it is now, in a menu of the facts it can be: track in service, or out of service (the one taken back and the other stated, in one change), or
+// taken up altogether (owner, 2026-12-22: "mark the track in between as being OUT OF SERVICE rather than deleting it entirely").
+function trackClicked(e, a, b) {
+  const open = plan.terms.track, shut = plan.terms.closed, kinds = statable();
+  const kind = (id) => kinds.find((k) => k.id === id);
+  if (!shut || !kind(shut) || !kind(open)) return cut(a, b);
+  const t = plan.tracks.find((x) => x.key === `${a}|${b}` || x.key === `${b}|${a}`);
+  const isNow = t?.closed ? shut : open, other = t?.closed ? open : shut;
+  const stated = view.links.filter((l) => l.property === isNow && l.stated && ((l.subject === a && l.object === b) || (l.subject === b && l.object === a)));
+  const [s, o] = stated.length ? [stated[0].subject, stated[0].object] : [a, b];
+  const unstate = stated.map((l) => ({ op: 'unstate', subject: l.subject, property: isNow, object: l.object }));
+  openMenu(e, words('link-menu-title', { s: labelOf(s), o: labelOf(o) }), [
+    { html: factHtml(s, kind(other), o), ops: [...unstate, { op: 'state', subject: s, property: other, object: o }] },
+    { html: esc(words('railway-take-back', { fact: '\u0000' })).replace('\u0000', factHtml(s, kind(isNow), o)), ops: unstate },
+  ]);
+  return Promise.resolve();
+}
 // A piece of track laid from one station to another: stated that way, once, unless track holds between them already.
 function lay(a, b) {
   const term = plan.terms.track;
@@ -753,9 +808,10 @@ async function look() {
   const res = await fetch('/api/world', { headers: headers() });
   const next = await res.json();
   if (!res.ok) throw new Error(next.error || `/api/world answered ${res.status}`);
-  view = next;
+  view = next; readAt = Date.now();
   const p = railwayPlan(view, BINDINGS), key = JSON.stringify([p, view.links, view.isA, view.values, view.texts?.['railway-title'], view.rules?.map((r) => r.IsEnabled)]);
   Card.lookAgain();
+  Facts.render();
   if (key === seen) return pencils(svg, { label: (id) => labelOf(id), open: (id, el) => Card.show(id, el), into: (el) => el.querySelector(':scope > .loco') });
   Bar.lookAgain();                                   // (the world changed: the bar's counts and who could join with it)
   notesInto(document.querySelector('main'), view, { words, onPick: (id) => Pick.pick(id) });      // (what the world holds, in words, under the picture: widgets/notes.js)
@@ -840,6 +896,7 @@ function frame(now) {
     p.el.setAttribute('r', (4 + p.age * 7).toFixed(1));
     p.el.setAttribute('opacity', Math.max(0, 0.85 - p.age / 2.4).toFixed(2));
   }
+  if (clockEls) { const now = worldNowOf(view.clock, readAt); if (now) paintClockFace(clockEls, now, clockTime(now)); }
   for (const arm of svg.querySelectorAll('.semaphore .arm')) arm.setAttribute('transform', `translate(0 -70) rotate(${(Math.sin(now / 2600) > 0.3 ? 40 : 0)})`);
   Links.paint();
   requestAnimationFrame(frame);
@@ -855,6 +912,10 @@ window.railway = {
   point, pick: (id) => { if (Pick.picked() !== (id ?? null)) pick(id); },
   related: () => Links.lines().map((l) => ({ s: l.s, o: l.o, words: l.words, state: l.state })),
   cut: (a, b) => cut(a, b), lay: (a, b) => lay(a, b),
+  // light exactly the chosen facts, [[subject, property, object], ...], and nothing else, until lightLinks([]) lets them go (street/widgets/links.js)
+  lightLinks: (chosen, quiet) => Links.light(chosen, view.links, quiet),
+  // the three counts' lists (street/scene/factsbar.js): open('stated' | 'follows' | 'defined') opens one, pin(key) keeps a line lit (a fact's key is 'subject|property|object'), facts() is what they hold
+  facts: { open: (kind) => Facts.open(kind), pin: (key, on) => Facts.pin(key, on), chosen: () => Facts.chosen(), all: () => Facts.facts() },
   hold: (on) => { held = !!on; return held; },          // the trains stand where they are (a test clicks the track where none is)
 };
 guard().then(() => requestAnimationFrame(frame));

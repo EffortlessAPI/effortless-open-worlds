@@ -25,3 +25,25 @@ export const worldNowOf = (clock, readAt) => {
   const t = Date.parse(clock.now) + (clock.running ? (Date.now() - readAt) * (Number(clock.speed) || 0) : 0);
   return new Date(Math.floor(t / 1000) * 1000).toISOString().replace('.000Z', 'Z');
 };
+// A clock face in a picture, telling the world's own time (the kitchen's wall clock, the railway's station clock; owner, 2026-12-22: "the town needs a train
+// station clock somewhere on the screen so that the time is measured against that"): a round face with its hours marked, two hands, and the time in digits
+// on a dark plate under it. Drawn with the page's own `mk` into `parent` (its centre at the parent's origin); `r` is the face's radius, `digitsClass` the
+// class the page styles the digits by. paintClockFace sets it to an instant (the world's UTC, as worldNowOf gives it) and the words for the digits.
+export function clockFace(mk, parent, { r = 32, digitsClass = 'clock-face-digits', faceClass = 'clock-face-dial' } = {}) {
+  const k = r / 32;
+  mk('circle', { class: faceClass, r, fill: '#fffdf5', stroke: '#1c2a3a', 'stroke-width': 4 * k }, parent);
+  for (let h = 0; h < 12; h++) { const a = (h / 12) * Math.PI * 2; mk('path', { d: `M${(Math.sin(a) * 26 * k).toFixed(1)} ${(-Math.cos(a) * 26 * k).toFixed(1)}L${(Math.sin(a) * 30 * k).toFixed(1)} ${(-Math.cos(a) * 30 * k).toFixed(1)}`, stroke: '#1c2a3a', 'stroke-width': 2 * k }, parent); }
+  const hour = mk('path', { class: 'hour', d: `M0 0V${(-17 * k).toFixed(1)}`, stroke: '#1c2a3a', 'stroke-width': 4 * k, 'stroke-linecap': 'round' }, parent);
+  const minute = mk('path', { class: 'minute', d: `M0 0V${(-26 * k).toFixed(1)}`, stroke: '#1c2a3a', 'stroke-width': 2.6 * k, 'stroke-linecap': 'round' }, parent);
+  mk('circle', { r: 3 * k, fill: '#1c2a3a' }, parent);
+  mk('rect', { x: -38 * k, y: 35 * k, width: 76 * k, height: 24 * k, rx: 6 * k, fill: '#1c2a3a' }, parent);
+  const digits = mk('text', { class: digitsClass, y: 53 * k }, parent);
+  return { hour, minute, digits };
+}
+export function paintClockFace(els, iso, text) {
+  if (!els || !iso) return;
+  const d = new Date(iso), h = d.getUTCHours() % 12, m = d.getUTCMinutes();
+  els.hour.setAttribute('transform', `rotate(${(h * 30 + m / 2).toFixed(1)})`);
+  els.minute.setAttribute('transform', `rotate(${(m * 6).toFixed(1)})`);
+  if (els.digits.textContent !== text) els.digits.textContent = text;
+}

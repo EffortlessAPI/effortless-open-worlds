@@ -37,7 +37,7 @@ after(() => app?.stop());
 test('the page names no term of any world: the catalog binds every one it draws', () => {
   const bindings = widgetBindings(JSON.parse(fs.readFileSync(path.join(PROJECT, 'worlds/administration.world.json'), 'utf8')));
   const terms = new Set(WIDGETS.flatMap((w) => Object.values(bindings[w].roles)));
-  assert.deepEqual([...terms].sort(), ['Express', 'Freight', 'Junction', 'SignalBox', 'Station', 'Terminus', 'Train', 'canGetTo', 'canReach', 'controls', 'departsAt', 'hasLeft', 'headsTo', 'isAt', 'isTrackTo', 'minutesToGo']);
+  assert.deepEqual([...terms].sort(), ['Express', 'Freight', 'Junction', 'SignalBox', 'Station', 'Terminus', 'Train', 'canGetTo', 'canReach', 'controls', 'departsAt', 'hasLeft', 'headsTo', 'isAt', 'isOutOfServiceTo', 'isTrackTo', 'minutesToGo']);
   const found = [];
   for (const file of fs.readdirSync(RAILWAY).filter((f) => f.endsWith('.js'))) fs.readFileSync(path.join(RAILWAY, file), 'utf8').split('\n').forEach((line, i) => {
     const code = line.replace(/^\s*\/\/.*$/, '').replace(/\s\/\/\s.*$/, '');
@@ -296,8 +296,28 @@ test('The Valley Line, day one: grown one rule and one station at a time, a trai
     await edit({ op: 'rule', rule: 'symmetric', on: true }, { op: 'rule', rule: 'subclass', on: true });
     await page.until('document.querySelectorAll(".track[data-one-way=yes]").length === 0 && document.querySelectorAll(".train").length === 2', 'both ways, and two trains');
     assert.equal(await plan('p.trains.find((t) => t.id === "OldBess").at'), null, 'Old Bess is at no station: the depot');
+    await page.until('[...document.querySelectorAll(".train-tag")].find((t) => /Old Bess/.test(t.textContent))?.transform.baseVal.numberOfItems > 0', 'Old Bess drawn in the depot');
     const inside = await page.run(`(() => { const s = document.getElementById('railway'), v = s.viewBox.baseVal, tag = [...document.querySelectorAll('.train-tag')].find((t) => /Old Bess/.test(t.textContent)), b = tag.getBBox(), m = tag.transform.baseVal.consolidate().matrix; return { bottom: m.f + b.y + b.height, height: v.height }; })()`);
     assert.ok(inside.bottom <= inside.height, `Old Bess's tag in the depot is inside the picture (${inside.bottom} of ${inside.height})`);
+    // (owner, 2026-12-22, a still of the film: "Old Bess is not on the line. it's like off the tracks, and it's facing the wrong way if it is going to
+    // drive out of there at some point") She stands on the depot's own track, every wagon of her, clear of the shed, her engine at the open end: facing out.
+    const depot = await page.run(`(() => {
+      const r = (el) => { const b = el.getBoundingClientRect(); return { left: b.left, right: b.right, top: b.top, bottom: b.bottom, cx: b.left + b.width / 2 }; };
+      const d = document.querySelector('.depot'), bess = document.querySelector('.train[data-train="OldBess"]');
+      return { track: r(d.querySelector('.depot-track')), shed: r(d.querySelector('.depot-shed')), loco: r(bess.querySelector('.loco')), cars: [...bess.querySelectorAll('.car')].map(r) };
+    })()`);
+    for (const [what, b] of [['her engine', depot.loco], ...depot.cars.map((c, i) => [`wagon ${i + 1}`, c])]) {
+      assert.ok(b.left >= depot.track.left - 2 && b.right <= depot.shed.left + 2, `Old Bess, ${what}: stands on the depot's track, clear of the shed (${Math.round(b.left)}..${Math.round(b.right)} on ${Math.round(depot.track.left)}..${Math.round(depot.shed.left)})`);
+      // (the track's box is its centre line: the ballast is 20 wide around it)
+      assert.ok(Math.abs(b.bottom - depot.track.top) <= 10, `Old Bess, ${what}: wheels on the rails (${Math.round(b.bottom)}, the rails at ${Math.round(depot.track.top)})`);
+    }
+    assert.ok(depot.cars.every((c) => depot.loco.cx < c.cx), 'her engine is at the open end of the depot, ahead of her wagons: she faces the line, the way out');
+    // The station's clock (owner, 2026-12-22: "the town needs a train station clock somewhere on the screen so that the time is measured against that"): the
+    // world's own clock, in the picture, saying the time as the trains' tags say it.
+    const clockSays = () => page.run('document.querySelector("#station-clock .station-clock-digits")?.textContent ?? null');
+    assert.equal(await clockSays(), '09:12', 'the station clock says the world\'s time');
+    const face = await page.run(`(() => { const s = document.getElementById('railway').getBoundingClientRect(), c = document.querySelector('#station-clock .station-clock-face').getBoundingClientRect(); return { inside: c.left >= s.left && c.right <= s.right && c.top >= s.top && c.bottom <= s.bottom, size: c.width }; })()`);
+    assert.ok(face.inside && face.size >= 40, `the clock's face is in the picture and big enough to read (${JSON.stringify(face)})`);
     assert.match(await page.run('[...document.querySelectorAll(".train-tag.cannot .tag-where")].map((t) => t.textContent).join()'), /can't reach Hollow End/, 'track is not reach while Subproperty is off');
 
     // Track is a kind of reach, and a train gets where its station reaches: it can go, and the world says it has not left yet (9:12 by its clock).
@@ -312,6 +332,7 @@ test('The Valley Line, day one: grown one rule and one station at a time, a trai
     assert.match(tag, /leaves in 28 min/);
     await edit({ op: 'clock', at: '2026-12-21T09:40:05Z' });
     await page.until('window.railway.trainAt("ValleyFlyer")?.runs', 'at 9:40 the world says it has left, and it runs');
+    await page.until('document.querySelector("#station-clock .station-clock-digits")?.textContent === "09:40"', 'the station clock at 9:40');
     await edit({ op: 'clock', at: '2026-12-21T09:12:00Z' });
     await page.until('!window.railway.trainAt("ValleyFlyer")?.runs || window.railway.plan().trains.find((t) => t.id === "ValleyFlyer").waits', 'wound back, it waits again');
 
@@ -378,10 +399,33 @@ test('The Valley Line, day one: grown one rule and one station at a time, a trai
     await edit({ op: 'rule', rule: 'inverse', on: true });
     await page.until('document.querySelectorAll(".signal-box").length === 1', 'the box beside Ashford, by Inverse');
 
-    // The bridge taken up: Ashford is no junction any more, neither train can get to Hollow End. A notice that Millbrook is cut off, dragged from
-    // Millbrook to Hollow End, is consistent, until track down the hill gives Millbrook its reach again: Disjoint finds the clash with a conclusion.
-    await page.run('window.railway.cut("Ashford", "HollowEnd")');
+    // The signal box's one fact, lit alone (the shared links widget's light, as the Fair and the family tree have it): the box controls Ashford, by Inverse.
+    assert.deepEqual(await page.run(`window.railway.lightLinks([['AshfordBox', 'controls', 'Ashford']])`), [{ s: 'AshfordBox', o: 'Ashford', words: 'controls', state: 'concluded' }]);
+    assert.deepEqual(await page.run('window.railway.related().map((l) => `${l.s}|${l.o}|${l.state}`)'), ['AshfordBox|Ashford|concluded']);
+    await page.run('window.railway.lightLinks([])');
+
+    // The bridge closed (owner, 2026-12-22: "let's have it mark the track in between as being OUT OF SERVICE rather than deleting it entirely"): a click on
+    // the piece of track asks what it now is, since this world has track out of service as a kind of fact of its own. The track stays on the map, barred,
+    // over its bridge; it is no track a train can run on, so Ashford is no junction any more and neither train can get to Hollow End.
+    const clickTrack = async (a, b) => {
+      const [P, Q] = await page.run(`[window.railway.stationAt(${JSON.stringify(a)}), window.railway.stationAt(${JSON.stringify(b)})]`);
+      const at = await page.run(onScreen(P.x + (Q.x - P.x) * 0.3, P.y + (Q.y - P.y) * 0.3));
+      await page.until(`window.railway.hold(document.elementFromPoint(${at.x}, ${at.y})?.classList.contains('track-hit'))`, 'the track clear of trains');
+      await page.click(at.x, at.y);
+      await page.run('window.railway.hold(false)');
+    };
+    await page.size(1500, 1150);
+    await clickTrack('Ashford', 'HollowEnd');
+    await menuHas('Take back: Ashford has track to Hollow End');
+    await choose('Ashford has track out of service to Hollow End');
     await page.until('window.railway.plan().stations.find((s) => s.id === "Ashford").kind === "station" && document.querySelectorAll(".train-tag.cannot").length === 2', 'no junction, both trains stuck');
+    now = await day.api('GET', '/api/world');
+    assert.ok(!now.links.some((l) => l.property === 'isTrackTo' && [l.subject, l.object].sort().join() === 'Ashford,HollowEnd'), 'no track in service between Ashford and Hollow End');
+    assert.deepEqual(now.links.filter((l) => l.property === 'isOutOfServiceTo' && l.stated).map((l) => [l.subject, l.object]), [['Ashford', 'HollowEnd']], 'one stated fact: the track is out of service');
+    assert.equal(await page.run('document.querySelectorAll(".track[data-closed=yes]").length'), 1, 'the closed track is still drawn');
+    assert.ok(await page.run('!!document.querySelector(".track[data-closed=yes] .out-of-service")'), 'with its OUT OF SERVICE board');
+    assert.ok(await page.run('[...document.querySelectorAll(".bridge")].some((b) => b.dataset.track.split("|").sort().join() === "Ashford,HollowEnd")'), 'over its bridge, which stays');
+    assert.deepEqual(await page.run('["Millbrook", "Ashford", "HollowEnd"].map((s) => window.railway.stationAt(s))'), [M1, A1, H1], 'nothing moved');
     await drag('.station[data-station="Millbrook"] .board', '.station[data-station="HollowEnd"] .board');
     await choose('Millbrook is cut off from Hollow End');
     await edit({ op: 'rule', rule: 'disjoint', on: true });
@@ -397,6 +441,15 @@ test('The Valley Line, day one: grown one rule and one station at a time, a trai
     await drag('.station[data-station="Millbrook"] .board', '.station[data-station="HollowEnd"] .board');
     await choose('Take back: Millbrook is cut off from Hollow End');
     assert.equal((await day.api('GET', '/api/world')).totals.CountOfContradictions, 0, 'the notice taken back on the picture');
+    // A closed piece of track lit by nobody's reach, and back in service with a click: the same menu says what it is now.
+    await page.run('window.railway.pick("Millbrook")');
+    await page.until('window.railway.lit().includes("HollowEnd")', 'Millbrook reaches Hollow End the long way');
+    assert.equal(await page.run('document.querySelectorAll(".track.lit[data-closed=yes]").length'), 0, 'the closed track is not lit: no reach runs over it');
+    await page.run('window.railway.pick(null)');
+    await clickTrack('Ashford', 'HollowEnd');
+    await menuHas('Take back: Ashford has track out of service to Hollow End');
+    await choose('Ashford has track to Hollow End');
+    await page.until('document.querySelectorAll(".track[data-closed=yes]").length === 0 && window.railway.plan().stations.find((s) => s.id === "Ashford").kind === "junction"', 'back in service: Ashford a junction again');
     await page.hover(5, 895);
     fs.mkdirSync(SHOTS, { recursive: true });
     await page.shot(path.join(SHOTS, 'railway-day-one.png'), { width: 1500, height: 900 });

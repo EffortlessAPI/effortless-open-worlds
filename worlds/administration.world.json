@@ -2259,8 +2259,18 @@
     ],
     [
       "RailTrack",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isOutOfServiceTo"
+    ],
+    [
+      "RailTrack",
       "binds",
       "track=isTrackTo"
+    ],
+    [
+      "RailTrack",
+      "binds",
+      "closed=isOutOfServiceTo"
     ],
     [
       "Reach",

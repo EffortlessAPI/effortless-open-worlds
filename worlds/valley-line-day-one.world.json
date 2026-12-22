@@ -22,6 +22,7 @@
     {"id": "canGetTo", "label": "can get to", "kind": "link", "domain": "Train", "range": "Station"},
     {"id": "controls", "label": "controls", "kind": "link", "domain": "SignalBox", "range": "Station"},
     {"id": "isWorkedFrom", "label": "is worked from", "kind": "link", "domain": "Station", "range": "SignalBox"},
+    {"id": "isOutOfServiceTo", "label": "has track out of service to", "kind": "link", "symmetric": true, "domain": "Station", "range": "Station"},
     {"id": "isCutOffFrom", "label": "is cut off from", "kind": "link", "domain": "Station", "range": "Station"},
     {"id": "napsAt", "label": "naps at", "kind": "link"},
     {"id": "departsAt", "label": "departs at", "kind": "value", "datatype": "datetime", "single": true, "domain": "Train"},
@@ -64,7 +65,7 @@
   ],
   "rules": {"inverse": false, "symmetric": false, "chain": false, "domain": false, "disjoint": false, "subproperty": false, "transitive": false, "subclass": false},
   "uses": {
-    "isTrackTo": true, "canReach": true, "isAt": true, "headsTo": true, "canGetTo": true, "controls": true, "isWorkedFrom": true, "isCutOffFrom": true,
+    "isTrackTo": true, "canReach": true, "isAt": true, "headsTo": true, "canGetTo": true, "controls": true, "isWorkedFrom": true, "isOutOfServiceTo": true, "isCutOffFrom": true,
     "napsAt": true, "departsAt": true, "minutesToGo": true, "hasLeft": true
   },
   "settings": {"BigSchoolMinSize": 3, "BigSchoolIsOn": false, "BigSchoolStudentIsOn": false, "EmptyBuildingIsOn": false, "ClockInstant": "2026-12-21T09:12:00Z", "ClockSetAt": "2026-12-21T09:12:00Z", "ClockIsRunning": false, "ClockSpeed": 1},
