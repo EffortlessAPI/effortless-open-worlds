@@ -10,7 +10,7 @@
 // should maybe be more prominent"): a dot that pulses while it runs, a "stopped" badge while it does not (stops.css).
 (function () {
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const SPEEDS = [1, 2, 10, 60];
+  const SPEEDS = [1, 2, 5, 10, 60];
   const STEPS = [-600, -60, -10, 10, 60, 600];
 
   function worldClock(el, S) {
