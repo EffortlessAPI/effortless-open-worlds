@@ -11,6 +11,7 @@ import { mk, esc, clear } from '../street/scene/svg.js';
 import { bodyOf } from '../street/scene/person.js';
 import { cardPopup } from '../street/scene/card.js';
 import { worldBar } from '../street/scene/worldbar.js';
+import { factsBar, lightFacts, loadTools } from '../street/scene/factsbar.js';
 import { notesInto } from '../street/widgets/notes.js';
 import Links from '../street/widgets/links.js';
 import { picking, pencils } from '../street/scene/pick.js';
@@ -474,6 +475,8 @@ function describe(id) {
 const Card = cardPopup({ engine, keepOpenOn: '.pencil, .unknown', onChanged: () => { look(); tellParent(); } });
 // The world's own + ⚙ ? in the corner (the graph's bar, framed: ../street/scene/worldbar.js, the same on every visualizer).
 const Bar = worldBar({ engine, onChanged: () => { look(); tellParent(); } });
+// What is stated, what follows and what is defined (scene/factsbar.js): while something is picked, the facts that name it; a line pointed at is lit on the picture.
+const Facts = factsBar({ tools: await loadTools(), words, view: () => view, picked: () => Pick.picked(), draw: lightFacts({ Links, pick: () => Pick, view: () => view }), watch: true });
 const tellParent = () => { if (window.parent !== window) window.parent.postMessage({ type: 'erb-changed', reload: true }, location.origin); };
 const linksOf = (id) => view.links.filter((l) => l.subject === id || l.object === id).map((l) => ({ s: l.subject, o: l.object, words: l.words || l.property, state: l.stated ? 'stated' : 'concluded' }));
 // What the pointer is on has its links drawn, else the one picked; a click picks, the graph beside the stop picks the same one, and the card is the
@@ -603,6 +606,7 @@ async function look() {
   view = next; lookedAt = Date.now();
   const p = garagePlan(view, BINDINGS), key = JSON.stringify([p, view.links, view.isA, view.values, view.texts?.['garage-title']]);
   Card.lookAgain();
+  Facts.render();
   if (key === seen) return pencils(svg, { label: (id) => labelOf(id), open: (id, el) => Card.show(id, el) });
   Bar.lookAgain();                                   // (the world changed: the bar's counts and who could join with it)
   notesInto(document.querySelector('main'), view, { words, onPick: (id) => Pick.pick(id) });      // (what the world holds, in words, under the picture: widgets/notes.js)
@@ -721,6 +725,8 @@ window.garage = {
   point, pick: (id) => Pick.pick(id), picked: () => Pick.picked(),
   // light exactly the chosen facts, [[subject, property, object], ...], and nothing else, until lightLinks([]) lets them go (street/widgets/links.js)
   lightLinks: (chosen, quiet) => Links.light(chosen, view.links, quiet),
+  // the three counts' lists (street/scene/factsbar.js): open('stated' | 'follows' | 'defined') opens one, pin(key) keeps a line lit (a fact's key is 'subject|property|object'), facts() is what they hold
+  facts: { open: (kind) => Facts.open(kind), pin: (key, on) => Facts.pin(key, on), chosen: () => Facts.chosen(), all: () => Facts.facts() },
   related: () => Links.lines().map((l) => ({ s: l.s, o: l.o, words: l.words, state: l.state })),
   park: (id, bay) => park(id, bay), put: (id, where) => putMechanic(id, where),
   job: (id) => { const v = plan?.vehicles.find((x) => x.id === id); return v ? { ...v.job, pastNow: pastNow(v), ring: !!rings.get(id) } : null; },

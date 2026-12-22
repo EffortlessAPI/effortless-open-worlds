@@ -13,6 +13,7 @@ import { pencil } from './scene/pencil.js';
 import { bodyOf } from './scene/person.js';
 import { WIDGETS, byId } from './widgets/index.js';
 import { notesInto } from './widgets/notes.js';
+import { factsBar } from './scene/factsbar.js';
 // Which words the street draws are the platform's catalog's (owner, 2026-12-19): the widgets of this visualizer and the terms each reads, asked before anything is drawn.
 // A catalog that does not answer is an error, never a street with words of its own.
 const BINDINGS = await (async () => {
@@ -770,89 +771,29 @@ const termOf = (widget, role) => {
     joinOpen = false; newName = null; renderJoin();
     return op.label ? act([op]) : undefined;
   });
-  // -- what is stated, what follows, what is defined: three counts beside the world's name, each opening its list. A line pointed at is drawn on the street (the
-  // link between its two ends, as the graph draws it; everybody else steps back), and a click keeps it drawn until it is clicked again. A stated line has an x
-  // that takes the statement back; a line that follows says which rules conclude a fact of its kind, and a defined one what the class is.
-  const FACTS = [['stated', 'stated-title', 'stated-tag'], ['follows', 'inferences-title', 'concluded-tag'], ['defined', 'defined-title', 'defined-tag']];
-  let factsOpen = null, factsNow = null, hoverFact = null, factsByHover = false, factsTimer = null;
-  const ruleFilter = new Set();      // rules whose conclusions the follows list is kept to (their icons in its header)
-  const pinned = new Set();
-  const factOf = (key) => { for (const [kind] of FACTS) { const f = factsNow?.[kind].find((x) => x.key === key); if (f) return { ...f, list: kind }; } return null; };
-  function drawFacts() {
-    // Somebody (or a school, a building) picked on the street has every link they have drawn (owner, 2026-12-19: "click them individually so that their friend
-    // group is shown"), with the lines of the lists pointed at or clicked.
-    const ofPicked = picked && factsNow ? [...factsNow.stated, ...factsNow.follows].filter((f) => f.kind === 'link' && (f.subject === picked || f.object === picked)).map((f) => f.key) : [];
-    const chosen = [...new Set([...pinned, ...(hoverFact ? [hoverFact] : []), ...ofPicked])].map(factOf).filter(Boolean);
-    if (!chosen.length && !drawFacts.drew) return;                // nothing of the street's own to draw or to clear: what the graph beside it asked for stays
-    drawFacts.drew = chosen.length > 0;
-    Links.show(chosen.filter((f) => f.kind === 'link').map((f) => ({ s: f.subject, o: f.object, words: f.words, state: f.list === 'stated' ? 'stated' : 'concluded' })),
-      chosen.length ? [...new Set(chosen.flatMap((f) => (f.kind === 'link' ? [f.subject, f.object] : [f.subject])))] : null);
-  }
-  // A small trash can takes a stated fact back at once (no question asked: Undo brings it back), and a + beside the list's name states one more: the one popup
-  // that states a fact anywhere (fact-pop.js), about whoever is picked on the street (or, nobody picked, about whoever the popup is told).
-  const TRASH = Tools.TRASH;
-  function renderFacts() {
-    const bar = $('world-facts'), box = $('facts-pop');
-    if (!lastView?.texts || !Array.isArray(lastView.links)) { bar.hidden = true; box.hidden = true; return; }
-    factsNow = Tools.facts(lastView);
-    for (const key of [...pinned]) if (!factOf(key)) pinned.delete(key);
-    if (hoverFact && !factOf(hoverFact)) hoverFact = null;
-    bar.hidden = false;
-    put(bar, FACTS.map(([kind, title, tag]) => `<button type="button" class="fact-count ${kind}${factsOpen === kind ? ' open' : ''}" data-facts="${kind}" aria-expanded="${factsOpen === kind}" title="${esc(words(title))}"><b>${factsNow[kind].length}</b> ${esc(words(tag))}</button>`).join(''));
-    box.hidden = !factsOpen;
-    if (factsOpen) {
-      const [kind, title] = FACTS.find((x) => x[0] === factsOpen), all = factsNow[kind];
-      const used = kind === 'follows' ? [...new Map(all.flatMap((f) => f.rules).map((r) => [r.id, r])).values()] : [];
-      for (const id of [...ruleFilter]) if (!used.some((r) => r.id === id)) ruleFilter.delete(id);
-      // The lists follow the one picked (on the street or on the graph beside it; owner, 2026-12-19: "The conclusions and stated facts are not following the
-      // currently selected thing"): while somebody or something is picked, each list is the facts that name it; let go, the whole world again.
-      const rows = (kind === 'follows' && ruleFilter.size ? all.filter((f) => f.rules.some((r) => ruleFilter.has(r.id))) : all)
-        .filter((f) => !picked || f.subject === picked || (f.kind !== 'value' && f.object === picked));
-      const chips = used.length > 1 ? `<span class="rule-chips">${used.map((r) => `<button type="button" class="rule-chip${ruleFilter.has(r.id) ? ' on' : ''}" data-rule-filter="${esc(r.id)}" aria-pressed="${ruleFilter.has(r.id)}" title="${esc(`${r.label}: ${r.explanation}`)}">${esc(r.glyph || r.label)}</button>`).join('')}</span>` : '';
-      // (a value worked out by its formula says so, with the formula on hover: it is concluded by no rule)
-      const formulaOf = (f) => (lastView.properties || []).find((p) => p.PropertyId === f.property)?.ValueFormula ?? '';
-      const by = (f) => (kind === 'follows' && f.derived ? `<i class="by" title="${esc(words('derived-title', { formula: formulaOf(f) }))}">${esc(words('derived-tag'))}</i>` : kind === 'follows' ? f.rules.map((r) => `<i class="by" title="${esc(`${words('concluded-by', { rule: r.label })} ${r.explanation}`)}">${esc(r.glyph || r.label)}</i>`).join('')
-        : kind === 'defined' && f.definition ? `<i class="by" title="${esc(f.definition.Meaning || '')}">≡</i>` : '');
-      const more = (f) => (kind === 'follows' ? f.rules.map((r) => `${r.label}: ${r.explanation}`).join(' ') : kind === 'defined' ? f.definition?.Meaning ?? '' : '');
-      const plus = kind === 'stated' ? `<button type="button" class="fact-plus" data-stated-plus title="${esc(words('fact-pop-title'))}" aria-label="${esc(words('fact-pop-title'))}">+</button>` : '';
-      put(box, `<div class="facts-head"><b>${esc(words(title))}</b><span class="ss-count">${rows.length}</span>${plus}${chips}<button type="button" class="x" data-facts-close aria-label="${esc(words('close'))}">×</button></div>` +
-        (rows.length ? `<ul>${rows.map((f) => `<li class="fact ${kind}${pinned.has(f.key) ? ' pinned' : ''}" data-fact="${esc(f.key)}" data-rules="${esc(f.rules.map((r) => r.id).join(' '))}"><span class="f-line"><span class="f-text"><b>${esc(f.subjectLabel)}</b> ${esc(f.words)} <b>${esc(f.objectLabel)}</b></span>${by(f)}` +
-          `${kind === 'stated' ? `<button type="button" class="trash" data-unstate="${esc(f.key)}" title="${esc(words('fact-trash'))}" aria-label="${esc(words('fact-trash'))}">${TRASH}</button>` : ''}</span>${more(f) ? `<small class="f-why">${esc(more(f))}</small>` : ''}</li>`).join('')}</ul>`
-          : kind === 'follows' ? `<p class="none">${esc(words('none-concluded'))}</p>` : ''));
-    }
-    drawFacts();
-  }
-  // Pointed at, a count opens its list (owner, 2026-12-18: "a popup or hover where we can see the facts stated, and another one for the inferences ... as 2 hovers in the street"); it
-  // goes when the pointer is more than half an inch (48 px) from the count and the list, as the reasons do. A click keeps it open, and a click again closes it.
-  $('world-facts').addEventListener('pointerover', (e) => {
-    const b = e.target.closest?.('[data-facts]'); if (!b || factsOpen === b.dataset.facts) return;
-    clearTimeout(factsTimer); factsTimer = setTimeout(() => { if (factsOpen && !factsByHover) return; factsOpen = b.dataset.facts; factsByHover = true; hoverFact = null; renderFacts(); }, 120);
+  // -- what is stated, what follows, what is defined: three counts beside the world's name, each opening its list (scene/factsbar.js, the one drawing of them, which every
+  // visualizer mounts). A line pointed at is drawn on the street (the link between its two ends, as the graph draws it; everybody else steps back), and a click keeps it drawn
+  // until it is clicked again. A stated line has an x that takes the statement back; a + beside the list's name states one more: the one popup that states a fact anywhere
+  // (fact-pop.js), about whoever is picked on the street (or, nobody picked, about whoever the popup is told). An unstate is a small trash can: no question asked, Undo brings it back.
+  let drewFacts = false;
+  const Facts = factsBar({
+    tools: Tools, words, view: () => lastView, picked: () => picked, bar: $('world-facts'), box: $('facts-pop'),
+    draw: (chosen, now) => {
+      // Somebody (or a school, a building) picked on the street has every link they have drawn (owner, 2026-12-19: "click them individually so that their friend
+      // group is shown"), with the lines of the lists pointed at or clicked.
+      const ofPicked = picked && now ? [...now.stated, ...now.follows].filter((f) => f.kind === 'link' && (f.subject === picked || f.object === picked)).map((f) => ({ ...f, list: now.stated.includes(f) ? 'stated' : 'follows' })) : [];
+      const all = [...new Map([...ofPicked, ...chosen].map((f) => [f.key, f])).values()];
+      if (!all.length && !drewFacts) return;                // nothing of the street's own to draw or to clear: what the graph beside it asked for stays
+      drewFacts = all.length > 0;
+      Links.show(all.filter((f) => f.kind === 'link').map((f) => ({ s: f.subject, o: f.object, words: f.words, state: f.list === 'stated' ? 'stated' : 'concluded' })),
+        all.length ? [...new Set(all.flatMap((f) => (f.kind === 'link' ? [f.subject, f.object] : [f.subject])))] : null);
+    },
+    edit: {
+      unstate: (f) => act([Tools.unstateOp(f)]),
+      plus: (anchor) => window.FactPop.open({ anchor, view: lastView, words, edit: (ops) => postEdits(ops).then(() => true), subject: picked && lastView.individuals.some((i) => i.id === picked) ? picked : null }),
+    },
   });
-  $('world-facts').addEventListener('pointerout', (e) => { if (e.target.closest?.('[data-facts]')) clearTimeout(factsTimer); });
-  document.addEventListener('pointermove', (e) => {
-    if (!factsOpen || !factsByHover) return;
-    const near = (el) => { const r = el.getBoundingClientRect(); return e.clientX > r.left - 48 && e.clientX < r.right + 48 && e.clientY > r.top - 48 && e.clientY < r.bottom + 48; };
-    if (!near($('facts-pop')) && !near($('world-facts'))) { factsOpen = null; factsByHover = false; hoverFact = null; renderFacts(); }
-  });
-  $('world-facts').addEventListener('click', (e) => { const b = e.target.closest('[data-facts]'); if (!b) return; clearTimeout(factsTimer); if (factsOpen === b.dataset.facts && factsByHover) { factsByHover = false; return; } factsOpen = factsOpen === b.dataset.facts ? null : b.dataset.facts; factsByHover = false; hoverFact = null; renderFacts(); });
-  $('facts-pop').addEventListener('click', (e) => {
-    if (e.target.closest('[data-facts-close]')) { factsOpen = null; factsByHover = false; hoverFact = null; return renderFacts(); }
-    const plus = e.target.closest('[data-stated-plus]');
-    if (plus) { factsByHover = false; window.FactPop.open({ anchor: plus, view: lastView, words, edit: (ops) => postEdits(ops).then(() => true), subject: picked && lastView.individuals.some((i) => i.id === picked) ? picked : null }); return undefined; }
-    const rc = e.target.closest('[data-rule-filter]');
-    if (rc) { const id = rc.dataset.ruleFilter; if (ruleFilter.has(id)) ruleFilter.delete(id); else ruleFilter.add(id); return renderFacts(); }
-    const un = e.target.closest('[data-unstate]');
-    if (un) { const f = factOf(un.dataset.unstate); return f ? act([Tools.unstateOp(f)]) : undefined; }
-    const li = e.target.closest('[data-fact]'); if (!li) return undefined;
-    if (pinned.has(li.dataset.fact)) pinned.delete(li.dataset.fact); else pinned.add(li.dataset.fact);
-    return renderFacts();
-  });
-  // A rule's icon pointed at lights the conclusions it drew (a class on the lines, so the list is not drawn again under the pointer).
-  const lightRule = (id) => { const box = $('facts-pop'); box.classList.toggle('lighting', !!id); for (const li of box.querySelectorAll('.fact')) li.classList.toggle('lit', !!id && (li.dataset.rules || '').split(' ').includes(id)); };
-  $('facts-pop').addEventListener('pointerover', (e) => lightRule(e.target.closest?.('[data-rule-filter]')?.dataset.ruleFilter ?? null));
-  $('facts-pop').addEventListener('pointerleave', () => lightRule(null));
-  $('facts-pop').addEventListener('pointerover', (e) => { const key = e.target.closest?.('[data-fact]')?.dataset.fact ?? null; if (key !== hoverFact) { hoverFact = key; drawFacts(); } });
-  $('facts-pop').addEventListener('pointerleave', () => { if (hoverFact) { hoverFact = null; drawFacts(); } });
+  const renderFacts = () => Facts.render();
   // -- one person dropped on another (on the street or in the list of unknowns): what is the first to the second? The kinds of link the world keeps are
   // offered where they were dropped, and the one picked is stated, the way the graph beside a stop asks when an arrow is drawn from one to another.
   let linking = null;
@@ -883,7 +824,6 @@ const termOf = (widget, role) => {
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;
     if (joinOpen) { joinOpen = false; renderJoin(); }
-    if (factsOpen) { factsOpen = null; hoverFact = null; renderFacts(); }
     if (linking) closeLinkMenu();
   });
   document.addEventListener('pointerdown', (e) => {
@@ -895,7 +835,7 @@ const termOf = (widget, role) => {
   if (window.parent !== window) document.addEventListener('pointerdown', () => parent.postMessage({ type: 'erb-pointer' }, location.origin), true);
   window.worldStreet = {
     picked: () => picked, pick: (id) => pick(id),
-    facts: () => Tools.facts(lastView), openFacts: (kind) => { factsOpen = kind ?? null; hoverFact = null; renderFacts(); }, pinFact: (key, on = true) => { if (on) pinned.add(key); else pinned.delete(key); renderFacts(); },
+    facts: () => Tools.facts(lastView), openFacts: (kind) => Facts.open(kind), pinFact: (key, on = true) => Facts.pin(key, on),
     waiting: () => Tools.waiting(lastView), join: (portraitId) => join(portraitId), everyoneLeaves: () => everyoneLeaves(),
     picks: () => Tools.picks(lastView).all.map((p) => ({ id: p.id, kind: p.kind, label: p.label, on: p.on, needs: p.needs, heldBy: p.heldBy })), setPicks: (ids, on) => togglePicks(ids, on),
     link: (s, property, o) => act([{ op: 'state', subject: s, property, object: o }]),
