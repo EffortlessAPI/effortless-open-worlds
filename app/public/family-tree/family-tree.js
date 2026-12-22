@@ -15,6 +15,7 @@ import { mk, esc, clear } from '../street/scene/svg.js';
 import { bodyOf } from '../street/scene/person.js';
 import { cardPopup } from '../street/scene/card.js';
 import { worldBar } from '../street/scene/worldbar.js';
+import { factsBar, lightFacts, loadTools } from '../street/scene/factsbar.js';
 import { notesInto } from '../street/widgets/notes.js';
 import { pencil } from '../street/scene/pencil.js';
 import Links from '../street/widgets/links.js';
@@ -311,6 +312,8 @@ const Pick = picking({ root: svg, label: (id) => labelOf(id), changed: (on, now)
   Links.show(lines, [on, ...lines.flatMap((l) => [l.s, l.o])]);
 } });
 const point = (id) => Pick.point(id);
+// What is stated, what follows and what is defined (scene/factsbar.js): while somebody is picked (on the tree or on the graph), the facts that name them; a line pointed at is lit on the picture.
+const Facts = factsBar({ tools: await loadTools(), words, view: () => view, picked: () => Pick.picked(), draw: lightFacts({ Links, pick: () => Pick, view: () => view }), watch: true });
 // The picked one's lineage, as the world says it (the Lineage widget): their ancestors gold, grandparents marked, descendants green, and the tree's own
 // lines between the picked one and their ancestors lit.
 function lineageOf(id) { return (id && plan?.lineage[id]) || { ancestors: [], grandparents: [], descendants: [], grandchildren: [] }; }
@@ -452,6 +455,7 @@ async function look() {
   view = next;
   const p = familyTreePlan(view, BINDINGS), key = JSON.stringify([p, view.world?.Label, view.texts?.['tree-title'], view.properties?.map((x) => x.Label)]);
   Card.lookAgain();
+  Facts.render();
   if (key === seen) return;
   Bar.lookAgain();                                   // (the world changed: the bar's counts and who could join with it)
   notesInto(document.querySelector('main'), view, { words, onPick: (id) => Pick.pick(id) });      // (what the world holds, in words, under the picture: widgets/notes.js)
@@ -516,5 +520,7 @@ window.familyTree = {
   // light exactly the chosen facts, [[subject, property, object], ...], and nothing else, until lightLinks([]) lets them go (street/widgets/links.js, as the Fair, the Garage and the Family Map have it)
   lightLinks: (chosen, quiet) => Links.light(chosen, view.links, quiet),
   related: () => Links.lines().map((l) => ({ s: l.s, o: l.o, words: l.words, state: l.state })),
+  // the three counts' lists (street/scene/factsbar.js): open('stated' | 'follows' | 'defined') opens one, pin(key) keeps a line lit, all() is what they hold
+  facts: { open: (kind) => Facts.open(kind), pin: (key, on) => Facts.pin(key, on), chosen: () => Facts.chosen(), all: () => Facts.facts() },
 };
 guard().then(() => requestAnimationFrame(frame));
