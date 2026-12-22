@@ -57,8 +57,8 @@
       "RelativePath": "/world-tables",
       "CommandLine": "rulebook-to-ontology -i ../effortless-rulebook/effortless-rulebook.json -p direction=to-rulebook -p reasoning=true -p self_links=false -p property_switches=true",
       "IsDisabled": false,
-      "LastVersionUsed": "v2026.12.21.2213",
-      "LastUrl": "https://effortless-rulebook-to-ontology-v2026-12-21-2213-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
+      "LastVersionUsed": "v2026.12.22.1458",
+      "LastUrl": "https://effortless-rulebook-to-ontology-v2026-12-22-1458-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
       "Description": "The world as ordinary tables, written from the stored rulebook by the platform (world-tables/effortless-rulebook.rulebook.json): Individuals, a table for each property, and formulas that conclude what the ontology's axioms state (ontology-to-rulebook with reasoning; the transitive rule is a closure field). No rule is written here by hand: an axiom is its row of the stored rulebook, and a formula is what the tool makes of it. testing/tables/ holds its answers to the stored rulebook's own and to a reasoner's."
     },
     {
@@ -308,6 +308,6 @@
   ],
   "ShowHidden": false,
   "ShowAllFiles": false,
-  "CurrentPath": "/.run/44135/tables-editor",
+  "CurrentPath": "/.run/44133/tables-editor",
   "SSoTmeProjectFiles": null
 }
