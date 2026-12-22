@@ -226,8 +226,10 @@ function classesOf(id) {
   return out;
 }
 // The facts that could join two boxes: each kind whose domain and range fit the way round the drag went, else the way back (a kind said of anything fits both).
+// A box nothing is known of (no class: the Unknown lane's) fits any domain or range: stating the fact is how the world learns what it is (the Domain and range
+// rule concludes it), so "is friend of" (Person to Person, since 2026-12-21) is still offered between Zed, who is nothing yet, and Otto.
 function kindsBetween(a, b) {
-  const ca = classesOf(a), cb = classesOf(b), fits = (k, s, o) => (!k.domain || s.has(k.domain)) && (!k.range || o.has(k.range));
+  const ca = classesOf(a), cb = classesOf(b), fits = (k, s, o) => (!k.domain || !s.size || s.has(k.domain)) && (!k.range || !o.size || o.has(k.range));
   const out = [];
   for (const k of Tools.statable(town)) {
     if (fits(k, ca, cb)) out.push({ ...k, s: a, o: b });
