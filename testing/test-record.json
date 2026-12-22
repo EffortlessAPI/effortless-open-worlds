@@ -2,7 +2,7 @@
  "files": {
   "testing/app/administration-entry.test.mjs": {
    "green": true,
-   "seconds": 23,
+   "seconds": 24,
    "pass": 3,
    "fail": 0,
    "skipped": 0
@@ -23,7 +23,7 @@
   },
   "testing/app/app.test.mjs": {
    "green": true,
-   "seconds": 119,
+   "seconds": 198,
    "pass": 15,
    "fail": 0,
    "skipped": 0
@@ -44,7 +44,7 @@
   },
   "testing/app/board-editor.test.mjs": {
    "green": true,
-   "seconds": 9,
+   "seconds": 8,
    "pass": 5,
    "fail": 0,
    "skipped": 0
@@ -163,21 +163,21 @@
   },
   "testing/app/computing-cue.test.mjs": {
    "green": true,
-   "seconds": 12,
+   "seconds": 13,
    "pass": 2,
    "fail": 0,
    "skipped": 0
   },
   "testing/app/concepts.test.mjs": {
    "green": true,
-   "seconds": 84,
+   "seconds": 81,
    "pass": 8,
    "fail": 0,
    "skipped": 0
   },
   "testing/app/concluded-icons.test.mjs": {
    "green": true,
-   "seconds": 49,
+   "seconds": 50,
    "pass": 4,
    "fail": 0,
    "skipped": 0
@@ -212,14 +212,14 @@
   },
   "testing/app/discuss.test.mjs": {
    "green": true,
-   "seconds": 26,
+   "seconds": 27,
    "pass": 8,
    "fail": 0,
    "skipped": 0
   },
   "testing/app/editors.test.mjs": {
    "green": true,
-   "seconds": 41,
+   "seconds": 43,
    "pass": 10,
    "fail": 0,
    "skipped": 0
@@ -240,7 +240,7 @@
   },
   "testing/app/explainer-follows-the-world.test.mjs": {
    "green": true,
-   "seconds": 6,
+   "seconds": 4,
    "pass": 1,
    "fail": 0,
    "skipped": 0
@@ -254,7 +254,7 @@
   },
   "testing/app/exports-are-each-apps-own.test.mjs": {
    "green": true,
-   "seconds": 6,
+   "seconds": 17,
    "pass": 1,
    "fail": 0,
    "skipped": 0
@@ -275,14 +275,14 @@
   },
   "testing/app/fair-finished-ride-cleared.test.mjs": {
    "green": true,
-   "seconds": 3,
+   "seconds": 4,
    "pass": 1,
    "fail": 0,
    "skipped": 0
   },
   "testing/app/fair-heights.test.mjs": {
    "green": true,
-   "seconds": 78,
+   "seconds": 83,
    "pass": 5,
    "fail": 0,
    "skipped": 0
@@ -296,7 +296,7 @@
   },
   "testing/app/fair-no-start.test.mjs": {
    "green": true,
-   "seconds": 21,
+   "seconds": 19,
    "pass": 2,
    "fail": 0,
    "skipped": 0
@@ -331,21 +331,28 @@
   },
   "testing/app/fair-rode-notes-not-repeated.test.mjs": {
    "green": true,
-   "seconds": 26,
+   "seconds": 24,
    "pass": 1,
    "fail": 0,
    "skipped": 0
   },
   "testing/app/fair-visualizer.test.mjs": {
    "green": true,
-   "seconds": 38,
+   "seconds": 39,
    "pass": 4,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/family-map-lights-chosen-links.test.mjs": {
+   "green": true,
+   "seconds": 2,
+   "pass": 1,
    "fail": 0,
    "skipped": 0
   },
   "testing/app/family-map-visualizer.test.mjs": {
    "green": true,
-   "seconds": 45,
+   "seconds": 42,
    "pass": 4,
    "fail": 0,
    "skipped": 0
@@ -353,6 +360,13 @@
   "testing/app/family-tree-drag-from-list.test.mjs": {
    "green": true,
    "seconds": 7,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/family-tree-lights-chosen-links.test.mjs": {
+   "green": true,
+   "seconds": 2,
    "pass": 1,
    "fail": 0,
    "skipped": 0
@@ -368,6 +382,13 @@
    "green": true,
    "seconds": 4,
    "pass": 2,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/family-tree-plus-box-keeps-the-tree.test.mjs": {
+   "green": true,
+   "seconds": 5,
+   "pass": 1,
    "fail": 0,
    "skipped": 0
   },
@@ -399,9 +420,16 @@
    "fail": 0,
    "skipped": 0
   },
+  "testing/app/four-generations.test.mjs": {
+   "green": true,
+   "seconds": 8,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
   "testing/app/front.test.mjs": {
    "green": true,
-   "seconds": 110,
+   "seconds": 112,
    "pass": 10,
    "fail": 0,
    "skipped": 0
@@ -415,7 +443,7 @@
   },
   "testing/app/garage-job-clock.test.mjs": {
    "green": true,
-   "seconds": 57,
+   "seconds": 56,
    "pass": 2,
    "fail": 0,
    "skipped": 0
@@ -499,7 +527,7 @@
   },
   "testing/app/graph-portrait.test.mjs": {
    "green": true,
-   "seconds": 3,
+   "seconds": 2,
    "pass": 1,
    "fail": 0,
    "skipped": 0
@@ -555,7 +583,7 @@
   },
   "testing/app/join-new-by-name.test.mjs": {
    "green": true,
-   "seconds": 7,
+   "seconds": 9,
    "pass": 3,
    "fail": 0,
    "skipped": 0
@@ -576,14 +604,14 @@
   },
   "testing/app/kitchen-visualizer.test.mjs": {
    "green": true,
-   "seconds": 33,
+   "seconds": 32,
    "pass": 6,
    "fail": 0,
    "skipped": 0
   },
   "testing/app/lap.test.mjs": {
    "green": true,
-   "seconds": 100,
+   "seconds": 101,
    "pass": 35,
    "fail": 0,
    "skipped": 3
@@ -611,7 +639,7 @@
   },
   "testing/app/linkml.test.mjs": {
    "green": true,
-   "seconds": 67,
+   "seconds": 65,
    "pass": 4,
    "fail": 0,
    "skipped": 0
@@ -646,7 +674,7 @@
   },
   "testing/app/one-app.test.mjs": {
    "green": true,
-   "seconds": 3,
+   "seconds": 4,
    "pass": 3,
    "fail": 0,
    "skipped": 0
@@ -681,14 +709,14 @@
   },
   "testing/app/owl-reasoner.test.mjs": {
    "green": true,
-   "seconds": 182,
+   "seconds": 186,
    "pass": 11,
    "fail": 0,
    "skipped": 0
   },
   "testing/app/owl.test.mjs": {
    "green": true,
-   "seconds": 15,
+   "seconds": 13,
    "pass": 8,
    "fail": 0,
    "skipped": 0
@@ -723,14 +751,14 @@
   },
   "testing/app/postgres-writes-what-changed.test.mjs": {
    "green": true,
-   "seconds": 6,
+   "seconds": 7,
    "pass": 1,
    "fail": 0,
    "skipped": 0
   },
   "testing/app/process-world.test.mjs": {
    "green": true,
-   "seconds": 20,
+   "seconds": 21,
    "pass": 2,
    "fail": 0,
    "skipped": 0
@@ -744,7 +772,7 @@
   },
   "testing/app/railway-visualizer.test.mjs": {
    "green": true,
-   "seconds": 68,
+   "seconds": 67,
    "pass": 8,
    "fail": 0,
    "skipped": 0
@@ -758,7 +786,7 @@
   },
   "testing/app/rounds.test.mjs": {
    "green": true,
-   "seconds": 56,
+   "seconds": 58,
    "pass": 13,
    "fail": 0,
    "skipped": 0
@@ -931,6 +959,13 @@
    "fail": 0,
    "skipped": 0
   },
+  "testing/app/texts-are-read.test.mjs": {
+   "green": true,
+   "seconds": 1,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
   "testing/app/town-hall-disjoint.test.mjs": {
    "green": true,
    "seconds": 24,
@@ -940,7 +975,7 @@
   },
   "testing/app/town-hall-moves.test.mjs": {
    "green": true,
-   "seconds": 8,
+   "seconds": 7,
    "pass": 1,
    "fail": 0,
    "skipped": 0
@@ -961,7 +996,7 @@
   },
   "testing/app/town-hall-visualizer.test.mjs": {
    "green": true,
-   "seconds": 34,
+   "seconds": 33,
    "pass": 6,
    "fail": 0,
    "skipped": 0
@@ -996,14 +1031,14 @@
   },
   "testing/app/version-schools.test.mjs": {
    "green": true,
-   "seconds": 5,
+   "seconds": 4,
    "pass": 2,
    "fail": 0,
    "skipped": 0
   },
   "testing/app/versions.test.mjs": {
    "green": true,
-   "seconds": 30,
+   "seconds": 29,
    "pass": 8,
    "fail": 0,
    "skipped": 0
@@ -1066,7 +1101,7 @@
   },
   "testing/app/workflow-editor.test.mjs": {
    "green": true,
-   "seconds": 10,
+   "seconds": 9,
    "pass": 4,
    "fail": 0,
    "skipped": 0
@@ -1101,7 +1136,7 @@
   },
   "testing/app/world-bar-clears-the-lists.test.mjs": {
    "green": true,
-   "seconds": 23,
+   "seconds": 22,
    "pass": 1,
    "fail": 0,
    "skipped": 0
@@ -1122,7 +1157,7 @@
   },
   "testing/app/world-clock.test.mjs": {
    "green": true,
-   "seconds": 26,
+   "seconds": 24,
    "pass": 4,
    "fail": 0,
    "skipped": 0
@@ -1171,21 +1206,21 @@
   },
   "testing/app/world-views.test.mjs": {
    "green": true,
-   "seconds": 226,
+   "seconds": 227,
    "pass": 8,
    "fail": 0,
    "skipped": 0
   },
   "testing/app/worlds-hold-only-their-own.test.mjs": {
    "green": true,
-   "seconds": 16,
+   "seconds": 15,
    "pass": 9,
    "fail": 0,
    "skipped": 0
   },
   "testing/scale/scale.test.mjs": {
    "green": true,
-   "seconds": 32,
+   "seconds": 33,
    "pass": 4,
    "fail": 0,
    "skipped": 0
@@ -1206,28 +1241,28 @@
   },
   "testing/tables/tables-engines.test.mjs": {
    "green": true,
-   "seconds": 20,
+   "seconds": 19,
    "pass": 1,
    "fail": 0,
    "skipped": 0
   },
   "testing/tables/tables-form.test.mjs": {
    "green": true,
-   "seconds": 24,
+   "seconds": 84,
    "pass": 1,
    "fail": 0,
    "skipped": 0
   },
   "testing/tables/tables-need-a-database.test.mjs": {
    "green": true,
-   "seconds": 13,
+   "seconds": 12,
    "pass": 2,
    "fail": 0,
    "skipped": 0
   },
   "testing/tables/world-tables.test.mjs": {
    "green": true,
-   "seconds": 97,
+   "seconds": 96,
    "pass": 5,
    "fail": 0,
    "skipped": 0

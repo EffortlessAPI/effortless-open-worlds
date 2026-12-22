@@ -70,7 +70,7 @@ test('the door: nobody is answered before they sign in; anybody with an email jo
     assert.deepEqual(home.worlds.map((t) => [t.label, t.houses.map((h) => [h.number, h.name])]), [['My first world', [[1, 'The starter world']]]], 'a starter world with a first house');
     assert.ok(home.worlds[0].houses[0].data.people.some((p) => p.label === 'Donny'), 'the house says who is in the world');
     assert.deepEqual(home.templates.map((t) => [t.key, t.name]), [['world:four-generations', 'Four Generations'], ['world:family-fair', 'Family Fair'], ['world:rosas-garage', "Rosa's Garage"], ['world:valley-line', 'The Valley Line'], ['world:valley-line-day-one', 'The Valley Line, day one'], ['world:corner-kitchen', 'The Corner Kitchen'], ['world:town-hall', 'Town Hall'], ['world:brake-job', 'A Brake Job'], ['world:anns-brakes', "Ann's Brakes"], ['world:administration', 'The Platform'], ['world:bremen-musician-town', 'Bremen Musician Town'], ['world:ascii-town', 'ASCII Town'], ['world:emoji-town', 'Emoji Town'], ['world:st-petersburg', 'St. Petersburg'], ['world:plainville', 'Plainville'], ['world:transitive-town', 'Transitive Town'], ['world:linden-family', 'The Linden Family']], 'the worlds the platform ships with (the rulebook\'s WorldTemplates rows)');
-    assert.deepEqual(home.templates.map((t) => [!!t.isDefault, !!t.isRandom, !!t.data]), [[false, false, true], [false, false, true], [false, false, true], [false, false, true], [false, false, true], [false, false, true], [false, false, true], [false, false, true], [false, false, true], [true, false, true], [false, false, true], [false, false, true], [false, false, true], [false, true, false], [false, false, true], [false, false, true]], 'one is the default; the one drawn by chance says nothing of who is in it yet');
+    assert.deepEqual(home.templates.map((t) => [!!t.isDefault, !!t.isRandom, !!t.data]), [[false, false, true], [false, false, true], [false, false, true], [false, false, true], [false, false, true], [false, false, true], [false, false, true], [false, false, true], [false, false, true], [false, false, true], [true, false, true], [false, false, true], [false, false, true], [false, false, true], [false, true, false], [false, false, true], [false, false, true]], 'one is the default; the one drawn by chance says nothing of who is in it yet');
     // each card shows the world's own picture (owner, 2026-12-20): the one its file states, else its type's, from the catalog
     for (const t of home.templates) assert.match(t.picture ?? '', /^data:image\/svg\+xml/, `${t.name}: a picture`);
     const pictured = (key) => portraitSpec(home.templates.find((t) => t.key === key).picture);
@@ -195,7 +195,8 @@ test('an admin\'s worlds run in the site itself; each at its newest is a templat
     const made = await admin.ok('POST', '/api/houses/open', { facts: first.key });
     assert.deepEqual(made, { copy: 'site', url: '/index.html', site: true, at: { world: home.worlds[0].slug, number: first.number } }, 'the house is laid into the site\'s own rows');
     // (owner, 2026-12-15: "The world is not opening": the page / sent a signed-in admin home, because the sign-in reads its session only under /api)
-    for (const page of ['/', '/?stop=street', '/graph.html?frame=graph']) assert.equal((await admin.ask('GET', page)).status, 200, `${page} is his`);
+    for (const page of ['/index.html', '/?stop=street', '/graph.html?frame=graph']) assert.equal((await admin.ask('GET', page)).status, 200, `${page} is his`);
+    assert.deepEqual([(await admin.ask('GET', '/')).status, (await admin.ask('GET', '/')).location], [302, '/worlds'], 'and the bare address is home, for him as for anybody');
     assert.ok((await people(admin)).includes('Donny'));
     assert.deepEqual((await admin.ok('GET', '/api/frame?form=ontology')).copy.site, true, 'the header knows its world runs in the site');
     // he changes and saves it in the site itself: kept as house 2 of his world
@@ -421,7 +422,7 @@ test('without the two commands the site is still the front: the door, people and
     const engine = await startApp({ engine: 'typescript', port: PORT + 6 });
     try {
       assert.equal((await engine.api('GET', '/api/health')).front, false);
-      assert.equal((await fetch(`http://localhost:${PORT + 6}/`, { redirect: 'manual' })).headers.get('location'), '/');
+      assert.equal((await fetch(`http://localhost:${PORT + 6}/`, { redirect: 'manual' })).status, 200, 'its bare address is the page of its views');
     } finally { engine.stop(); }
     await assert.rejects(startApp({ engine: 'typescript', port: PORT + 5, env: { WORLD_COPY_START: '/bin/true' } }), /WORLD_COPY_START and WORLD_COPY_STOP go together/);
   } finally { app.stop(); }
@@ -474,7 +475,7 @@ test('in a browser: pick who you are, see your world\'s houses, open one in its 
     // the last card: a new world from a template
     await page.run(`document.getElementById('add-world').click()`);
     await page.until(`document.querySelectorAll('#model-list [data-start]').length === 17 && document.getElementById('world-file-card')`, 'the built-in worlds, and the card a world file is dropped on');
-    assert.equal(await page.run(`document.querySelectorAll('#model-list [data-start] .world-picture img[src^="data:image/svg"]').length`), 16, 'each with its world\'s own picture at the top');
+    assert.equal(await page.run(`document.querySelectorAll('#model-list [data-start] .world-picture img[src^="data:image/svg"]').length`), 17, 'each with its world\'s own picture at the top');
     assert.equal(await page.run(`document.querySelectorAll('#model-list [data-start] .world-picture svg').length`), 0, 'and no house for all');
     // a click anywhere on a template's card (here its picture) starts the world AND goes right into it, not back to home (owner, 2026-12-19)
     await page.run(`(() => { const c = document.querySelector('#model-list [data-start="world:bremen-musician-town"]'); c.querySelector('.new-world-name').value = 'Second world'; c.querySelector('.house-open').click(); })()`);      // (the default world by name: the templates last used come first since 2026-12-20)
