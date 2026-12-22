@@ -16,7 +16,8 @@ import { notesInto } from '../street/widgets/notes.js';
 import Links from '../street/widgets/links.js';
 import { picking, pencils } from '../street/scene/pick.js';
 import { unknownsInto } from '../street/widgets/unknowns.js';
-import { countdownRing, passed, clockText } from '../street/scene/countdown.js';
+import { countdownRing, passed } from '../street/scene/countdown.js';
+import { worldNowOf, clockFace, paintClockFace } from '../street/scene/clock.js';
 import { garagePlan } from './plan.js';
 
 const $ = (id) => document.getElementById(id);
@@ -60,7 +61,7 @@ for (const [kind, size] of [['stated', 7], ['concluded', 6], ['bad', 5]]) {     
 }
 
 // ------------------------------------------------------------------------------------------------ what the world says, and the plan
-let view = null, plan = null, L = null, seen = '', lookedAt = 0;
+let view = null, plan = null, L = null, seen = '', lookedAt = 0, clockEls = null;
 const words = (key, values) => {
   const t = view?.texts?.[key];
   if (t == null) throw new Error(`The world has no page text ${key}`);
@@ -116,6 +117,7 @@ function layout() {
 
 // ------------------------------------------------------------------------------------------------ the static scene
 function drawStatic() {
+  clockEls = null;
   for (const n of ['back', 'building', 'bays', 'front']) clear(layers[n]);
   svg.setAttribute('viewBox', `0 0 ${L.W} ${H}`);
   const back = layers.back;
@@ -192,6 +194,12 @@ function drawGarage(g) {
   const t = mk('text', { class: 'roof-words', y: 9 }, sign); t.textContent = name;
   const bulbs = Math.floor(sw / 22);
   for (let i = 0; i < bulbs; i++) for (const y of [-28, 24]) mk('circle', { class: `bulb ${i % 2 ? 'odd' : 'even'}`, cx: -sw / 2 + 11 + i * ((sw - 22) / Math.max(1, bulbs - 1)), cy: y, r: 3.2 }, sign);
+  // The shop's wall clock over the first garage's left corner: the world's own now, which a job's quote, promise and lateness are all read against.
+  if (!clockEls) {
+    const c = mk('g', { class: 'wall-clock', id: 'wall-clock', transform: `translate(${g.x0 + 52} 66)` }, front);
+    clockEls = clockFace(mk, c, { r: 26, digitsClass: 'wall-clock-digits' });
+    mk('title', {}, c).textContent = words('garage-clock-title');
+  }
   // The insides first (the bench, each bay), then the wall over them with the openings cut out.
   const inside = (x, w) => {
     mk('rect', { x, y: OPEN_TOP, width: w, height: FLOOR - OPEN_TOP, fill: '#3a3f47' }, B);
@@ -683,6 +691,7 @@ function frame(now) {
     }
   }
   paintJobs();
+  paintWallClock();
   Links.paint();
   requestAnimationFrame(frame);
 }
@@ -694,7 +703,17 @@ function frame(now) {
 // (a reading, never a write): the world then says the vehicle is overdue, and who is fuming.
 const rings = new Map();
 let lookingAtTheEnd = 0;
+// A job is counted in minutes (owner, 2026-12-22: "seconds was right for the fair, but it is the wrong order of magnitude for an auto repair job"): the world's
+// seconds, rounded up to whole minutes, so a car a second late is one minute late.
+const minutesOf = (seconds) => Math.max(0, Math.ceil(Math.abs(seconds) / 60));
 const pastNow = (v) => (v.job.pastPromise == null ? null : v.job.pastPromise + passed(view?.clock, lookedAt));
+// The wall clock: the world's now, moved on at the clock's speed since it was read (a world with no clock has none to tell).
+const clockTime = (iso) => new Date(iso).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'UTC' }).toLowerCase();
+function paintWallClock() {
+  if (!clockEls || !view?.clock) return;
+  const now = worldNowOf(view.clock, lookedAt);
+  if (now) paintClockFace(clockEls, now, clockTime(now));
+}
 function paintJobs() {
   if (!plan) return;
   const want = new Set();
@@ -705,10 +724,10 @@ function paintJobs() {
     let ring = rings.get(v.id);
     if (!ring) { ring = countdownRing(layers.timers, { cls: 'countdown job', data: { job: v.id } }); rings.set(v.id, ring); }
     const quote = (v.job.quoted ?? 0) * 60, late = past > 0;
-    ring.paint({ x: t.x + 62, y: t.y - t.lift - 124, r: 22, frac: late ? 1 : quote ? -past / quote : 0, late, textInside: true,
-      text: late ? `+${clockText(past)}` : clockText(-past),
+    ring.paint({ x: t.x + 62, y: t.y - t.lift - 124, r: 26, frac: late ? 1 : quote ? -past / quote : 0, late, textInside: true,
+      text: late ? `+${minutesOf(past)} min` : `${minutesOf(past)} min`,
       title: words('garage-job-title', { vehicle: v.label, quoted: v.job.quoted ?? '?', dropped: hhmm(v.job.droppedOff), promised: hhmm(v.job.promisedBy),
-        state: words(late ? 'garage-job-late' : 'garage-job-left', { time: clockText(Math.abs(past)) }) }) });
+        state: words(late ? 'garage-job-late' : 'garage-job-left', { time: `${minutesOf(past)} min` }) }) });
     ring.g.dataset.past = String(Math.round(past));
     if (past > 0 && !v.job.late && performance.now() - lookingAtTheEnd > 1000) { lookingAtTheEnd = performance.now(); guard(); }
   }
@@ -720,6 +739,7 @@ const hhmm = (iso) => { const d = iso ? new Date(iso) : null; return d && !Numbe
 // For the tests: the plan, where each thing is drawn now, how high a vehicle is lifted, and what is drawn on hover.
 window.garage = {
   plan: () => plan,
+  clock: () => (view?.clock ? worldNowOf(view.clock, lookedAt) : null),
   at: (id) => { const t = things.get(id); return t ? { x: t.x, y: t.y, tx: t.tx, ty: t.ty, lift: t.lift ?? 0 } : null; },
   bayAt: (id) => { const b = L?.bays.get(id); return b ? { x: b.x, w: b.w, cx: b.cx } : null; },
   point, pick: (id) => Pick.pick(id), picked: () => Pick.picked(),

@@ -14584,6 +14584,9 @@ INSERT INTO world_texts (world_text_id, text)
 VALUES ('garage-job-left', '{time} to go') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
+VALUES ('garage-clock-title', 'The shop''s clock: the world''s own time') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
 VALUES ('kitchen-title', 'Kitchen') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
@@ -14762,6 +14765,15 @@ VALUES ('railway-depot', 'Depot') ON CONFLICT (world_text_id) DO UPDATE SET text
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('railway-depot-title', 'Trains the world says are at no station on the line wait here.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('railway-clock-title', 'The station clock: the world''s own time, which every departure is measured against.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('railway-out-of-service', 'OUT OF SERVICE') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('railway-track-closed-title', '{a} to {b}: out of service. The track is there, and no train runs on it. Click to put it back in service, or to take it up.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('railway-departs', 'dep. {time}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;

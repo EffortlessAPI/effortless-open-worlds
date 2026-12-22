@@ -110,3 +110,6 @@ html.in-frame #message:empty { display: none; }
 .bench-zone.drop { fill: rgb(75 50 195 / 0.28); stroke: #4b32c3; stroke-width: 4; stroke-dasharray: 10 6; }
 .vehicle.drop .vehicle-body { filter: drop-shadow(0 0 8px #4b32c3); }
 @media (prefers-reduced-motion: reduce) { .countdown.job.late .track, .mood .puff, .person.furious .figure { animation: none; } }
+
+/* The shop's wall clock (garage.js, the shared clock face of ../street/scene/clock.js): the digits on its dark plate. */
+.wall-clock-digits { font: 800 14px Figtree, system-ui, sans-serif; fill: #ffe9a8; text-anchor: middle; }

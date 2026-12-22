@@ -48065,6 +48065,11 @@ effortless-open-worlds:garage-job-left a owl:NamedIndividual , effortless-open-w
     effortless-open-worlds:worldTextId "garage-job-left" ;
     effortless-open-worlds:text "{time} to go" .
 
+effortless-open-worlds:garage-clock-title a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
+    erb:key "garage-clock-title" ;
+    effortless-open-worlds:worldTextId "garage-clock-title" ;
+    effortless-open-worlds:text "The shop's clock: the world's own time" .
+
 effortless-open-worlds:kitchen-title a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "kitchen-title" ;
     effortless-open-worlds:worldTextId "kitchen-title" ;
@@ -48364,6 +48369,21 @@ effortless-open-worlds:railway-depot-title a owl:NamedIndividual , effortless-op
     erb:key "railway-depot-title" ;
     effortless-open-worlds:worldTextId "railway-depot-title" ;
     effortless-open-worlds:text "Trains the world says are at no station on the line wait here." .
+
+effortless-open-worlds:railway-clock-title a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
+    erb:key "railway-clock-title" ;
+    effortless-open-worlds:worldTextId "railway-clock-title" ;
+    effortless-open-worlds:text "The station clock: the world's own time, which every departure is measured against." .
+
+effortless-open-worlds:railway-out-of-service a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
+    erb:key "railway-out-of-service" ;
+    effortless-open-worlds:worldTextId "railway-out-of-service" ;
+    effortless-open-worlds:text "OUT OF SERVICE" .
+
+effortless-open-worlds:railway-track-closed-title a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
+    erb:key "railway-track-closed-title" ;
+    effortless-open-worlds:worldTextId "railway-track-closed-title" ;
+    effortless-open-worlds:text "{a} to {b}: out of service. The track is there, and no train runs on it. Click to put it back in service, or to take it up." .
 
 effortless-open-worlds:railway-departs a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "railway-departs" ;

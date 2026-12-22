@@ -101,7 +101,11 @@ test('the Garage draws the job: a red ring counting how late, still while the cl
     assert.equal(j.late, true, 'late');
     assert.equal(Math.round(j.pastNow), 1800, 'thirty minutes past the promise');
     assert.equal(await page.run(`document.querySelector('[data-job="AnnsCar"]').classList.contains('late')`), true, 'the ring is red');
-    assert.match(await page.run(`document.querySelector('[data-job="AnnsCar"] .left').textContent`), /^\+30:00$/);
+    // a job is counted in minutes, never m:ss (owner, 2026-12-22), and the shop has a wall clock on the picture that tells the world's own time
+    assert.match(await page.run(`document.querySelector('[data-job="AnnsCar"] .left').textContent`), /^\+30 min$/);
+    assert.match(await page.run(`document.querySelector('[data-job="AnnsCar"] title').textContent`), /30 min late/);
+    assert.equal(await page.run(`document.querySelector('#wall-clock .wall-clock-digits').textContent`), '11:45 am', 'the wall clock tells 11:45');
+    assert.equal(await page.run(`window.garage.clock().slice(0, 16)`), '2026-12-21T11:45', 'and it is the world\'s clock');
     await new Promise((r) => setTimeout(r, 2000));
     assert.equal(Math.round((await job()).pastNow), 1800, 'the clock is stopped: the ring stands still');
     assert.equal(await page.run(`document.querySelector('[data-thing="Ann"]').dataset.mood`), 'fuming', 'Ann wears Fuming');

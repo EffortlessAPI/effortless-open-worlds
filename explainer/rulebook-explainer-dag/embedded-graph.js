@@ -5421,6 +5421,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"WorldTextId": "garage-job-title", "Text": "{vehicle}: quoted {quoted} minutes, dropped off at {dropped}, promised by {promised}. {state}.", "Name": "garage-job-title"},
       {"WorldTextId": "garage-job-late", "Text": "{time} late", "Name": "garage-job-late"},
       {"WorldTextId": "garage-job-left", "Text": "{time} to go", "Name": "garage-job-left"},
+      {"WorldTextId": "garage-clock-title", "Text": "The shop's clock: the world's own time", "Name": "garage-clock-title"},
       {"WorldTextId": "kitchen-title", "Text": "Kitchen", "Name": "kitchen-title"},
       {"WorldTextId": "kitchen-lede", "Text": "A restaurant kitchen seen from the pass, drawn from the world's facts: each cook at their stove with the ingredients they need, each dish up on the pass with its ticket and the suppliers it depends on, the pantry, and the suppliers' vans at the delivery door. Which ingredients a cook needs and which suppliers a dish depends on are the world's conclusions. Click a van to see what is at risk if it is late; drag an ingredient off a dish, or from the pantry onto one; drag a cook onto a dish to give it to them. A crate dragged off a van into the bin is no longer supplied by it; an ingredient dragged from the pantry onto a van is. Somebody new in the list is dragged onto the free stove to take them on as a line cook.", "Name": "kitchen-lede"},
       {"WorldTextId": "kitchen-none", "Text": "{world} has no kitchen: nothing in it is stated or concluded to be a {dish}, a {cook}, an {ingredient} or a {supplier}. Everything it holds is carried, and listed at the side.", "Name": "kitchen-none"},
@@ -5481,6 +5482,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"WorldTextId": "railway-no-destination", "Text": "going nowhere", "Name": "railway-no-destination"},
       {"WorldTextId": "railway-depot", "Text": "Depot", "Name": "railway-depot"},
       {"WorldTextId": "railway-depot-title", "Text": "Trains the world says are at no station on the line wait here.", "Name": "railway-depot-title"},
+      {"WorldTextId": "railway-clock-title", "Text": "The station clock: the world's own time, which every departure is measured against.", "Name": "railway-clock-title"},
+      {"WorldTextId": "railway-out-of-service", "Text": "OUT OF SERVICE", "Name": "railway-out-of-service"},
+      {"WorldTextId": "railway-track-closed-title", "Text": "{a} to {b}: out of service. The track is there, and no train runs on it. Click to put it back in service, or to take it up.", "Name": "railway-track-closed-title"},
       {"WorldTextId": "railway-departs", "Text": "dep. {time}", "Name": "railway-departs"},
       {"WorldTextId": "railway-leaves-in", "Text": "to {station}, leaves in {minutes} min", "Name": "railway-leaves-in"},
       {"WorldTextId": "railway-lay", "Text": "Let go on another station to join it, or on open ground for a new stop", "Name": "railway-lay"},
@@ -89019,4 +89023,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Worlds": "world"
     }
   }
-}, stamp: "e24ba04f255f6163" };
+}, stamp: "cdefa4178fa1dfef" };

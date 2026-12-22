@@ -203037,6 +203037,11 @@
         "Name": "garage-job-left"
       },
       {
+        "WorldTextId": "garage-clock-title",
+        "Text": "The shop's clock: the world's own time",
+        "Name": "garage-clock-title"
+      },
+      {
         "WorldTextId": "kitchen-title",
         "Text": "Kitchen",
         "Name": "kitchen-title"
@@ -203335,6 +203340,21 @@
         "WorldTextId": "railway-depot-title",
         "Text": "Trains the world says are at no station on the line wait here.",
         "Name": "railway-depot-title"
+      },
+      {
+        "WorldTextId": "railway-clock-title",
+        "Text": "The station clock: the world's own time, which every departure is measured against.",
+        "Name": "railway-clock-title"
+      },
+      {
+        "WorldTextId": "railway-out-of-service",
+        "Text": "OUT OF SERVICE",
+        "Name": "railway-out-of-service"
+      },
+      {
+        "WorldTextId": "railway-track-closed-title",
+        "Text": "{a} to {b}: out of service. The track is there, and no train runs on it. Click to put it back in service, or to take it up.",
+        "Name": "railway-track-closed-title"
       },
       {
         "WorldTextId": "railway-departs",
