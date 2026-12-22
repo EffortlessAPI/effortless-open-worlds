@@ -399,7 +399,7 @@ function makeIngredient(i) {
   const img = imageOf(i.id);
   if (img) mk('image', { 'clip-path': 'url(#round)', href: img, x: -18, y: -6, width: 36, height: 36 }, g);
   const t = mk('text', { class: 'item-name', y: 50 }, g); t.textContent = i.label;
-  wrap(i.from.length ? words('kitchen-from', { supplier: listed(i.from) }) : words('kitchen-from-none'), 18).forEach((l, k) => { const t = mk('text', { class: 'item-from', y: 62 + k * 11 }, g); t.textContent = l; });
+  wrap(i.from.length ? words('kitchen-from', { supplier: listed(i.from) }) : words('kitchen-from-none'), 14).forEach((l, k) => { const t = mk('text', { class: 'item-from', y: 62 + k * 11 }, g); t.textContent = l; });
   mk('title', {}, g);
   return { g, role: 'ingredient' };
 }
