@@ -48,8 +48,20 @@
     const world = view.world || {}, rules = new Map((view.rules || []).map((r) => [r.RuleId, r])), definitions = new Map((view.definitions || []).map((d) => [d.ClassDefinitionId, d]));
     const name = new Map([...need(view, 'individuals').map((i) => [i.id, i.label]), ...(view.classes || []).map((c) => [c.id, c.label])]);
     const label = (id) => name.get(id) ?? id;
-    const by = (ids) => (ids || []).map((id) => rules.get(id)).filter((r) => r && r.IsEnabled === true).map((r) => ({ id: r.RuleId, label: r.Label, glyph: r.Glyph || '', explanation: r.Explanation || '' }));
-    const link = (l) => ({ key: `${l.subject}|${l.property}|${l.object}`, kind: 'link', subject: l.subject, property: l.property, object: l.object, words: l.words, subjectLabel: label(l.subject), objectLabel: label(l.object), rules: by(l.rules) });
+    // A rule's one line is the example of the platform's first world (a parent of a parent is a grandparent), so for a fact it concluded the line says what THIS world's own
+    // axiom does to the kind of fact (the garage's chain is owns, then is repaired by); a rule with no axiom to read keeps the rule's own line.
+    const propLabel = (id) => (view.properties || []).find((p) => p.PropertyId === id)?.Label ?? id;
+    const axioms = view.axioms || [];
+    const explain = (r, property) => {
+      const a = (kind, pred) => axioms.find((x) => x.kind === kind && pred(x));
+      if (r.RuleId === 'chain') { const x = a('chain', (y) => y.property === property); if (x) return `${propLabel(x.first)}, then ${propLabel(x.second)}, gives ${propLabel(property)}.`; }
+      if (r.RuleId === 'inverse') { const x = a('inverse', (y) => y.property === property); if (x) return `${propLabel(property)} is the inverse of ${propLabel(x.first)}.`; }
+      if (r.RuleId === 'subproperty') { const x = a('subproperty', (y) => y.first === property); if (x) return `${propLabel(x.property)} is a kind of ${propLabel(property)}.`; }
+      if (r.RuleId === 'transitive' && (view.properties || []).some((p) => p.PropertyId === property && p.IsTransitive === true)) return `${propLabel(property)} carries on: one step and then another is a step from the first to the last.`;
+      return r.Explanation || '';
+    };
+    const by = (ids, property) => (ids || []).map((id) => rules.get(id)).filter((r) => r && r.IsEnabled === true).map((r) => ({ id: r.RuleId, label: r.Label, glyph: r.Glyph || '', explanation: explain(r, property) }));
+    const link = (l) => ({ key: `${l.subject}|${l.property}|${l.object}`, kind: 'link', subject: l.subject, property: l.property, object: l.object, words: l.words, subjectLabel: label(l.subject), objectLabel: label(l.object), rules: by(l.rules, l.property) });
     const isA = (m) => ({ key: `${m.individual}|isA|${m.class}`, kind: 'isA', subject: m.individual, property: 'isA', object: m.class, words: isWording('is a', m.words || label(m.class)), subjectLabel: label(m.individual), objectLabel: m.words || label(m.class), rules: by(m.rules), definition: definitions.get(m.class) || null });
     const value = (v) => ({ key: `${v.individual}|${v.property}|${v.value}`, kind: 'value', subject: v.individual, property: v.property, value: v.value, words: v.words, subjectLabel: label(v.individual), objectLabel: String(v.value), rules: [] });
     const inOrder = (rows) => rows.sort((a, b) => a.subjectLabel.localeCompare(b.subjectLabel) || a.words.localeCompare(b.words) || a.objectLabel.localeCompare(b.objectLabel));
