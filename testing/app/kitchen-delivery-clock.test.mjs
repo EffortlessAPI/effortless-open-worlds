@@ -94,6 +94,12 @@ test('the Kitchen draws the delivery: the wall clock, a van sign that says when 
     await page.run('document.querySelector("#late .late-row[data-supplier=CrumbBakery] .late-arrives").click()');
     await page.until('document.querySelectorAll("#late .late-row").length === 1', 'the bakery no longer late');
     assert.deepEqual(await sign('CrumbBakery'), ['due 6:00 pm', 'arrived']);
+    // What the world holds and the kitchen does not draw (a kind switched out: Crumb Bakery and Theo) is listed over the kitchen's own wall, never over the yard where
+    // the clock and the vans' signs are read (owner, 2026-12-21: the list covered the sign's due time)
+    await edit(port, { op: 'uses', class: 'Bakery', on: false }, { op: 'uses', class: 'LineCook', on: false });
+    await page.until('!document.getElementById("carried").hidden && document.querySelectorAll("#carried [data-unknown]").length === 2', 'the list of what is not drawn');
+    const hit = await page.run(`(() => { const b = document.getElementById('carried').getBoundingClientRect(); const over = (sel) => [...document.querySelectorAll(sel)].some((e) => { const r = e.getBoundingClientRect(); return r.left < b.right && r.right > b.left && r.top < b.bottom && r.bottom > b.top; }); return ['.van', '.van-sign', '#wall-clock', '.ticket', '.dish .plate', '.ingredient'].filter(over); })()`);
+    assert.deepEqual(hit, [], 'the list covers neither a sign, nor the clock, nor a ticket');
     assert.deepEqual(await page.errors(), []);
   } finally { await page.close(); app.stop(); }
 });
