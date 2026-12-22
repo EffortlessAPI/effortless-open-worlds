@@ -94,7 +94,9 @@ test('saves are versions, named by a hash; any of them can be switched to, and r
     assert.deepEqual(kept(a), ['2|Milo moves in|f', '3|A test|f']);
     const third = { hash: v.hash, facts: await listed(a), town: await town(a) };
     // Milo's friendship is one fact more, and one conclusion more (Donny is his friend too); the three child links are no longer concluded.
-    assert.equal(third.town, '22 stated facts, 21 conclusions, 0 contradictions');
+    // 2026-12-22: and one more again: since 358c8b6 (2026-12-21, owner: "is friend of between Persons") the domain of isFriendOf is Person, so
+    // Milo, who was said to be nothing, is concluded a Person by his new friendship: 22 conclusions, where it was 21.
+    assert.equal(third.town, '22 stated facts, 22 conclusions, 0 contradictions');
 
     // Switching is refused over unsaved changes, and changes nothing.
     await a.api('POST', '/api/rules/chain/switch', { on: false });
