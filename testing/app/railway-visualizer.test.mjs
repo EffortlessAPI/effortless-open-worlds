@@ -350,6 +350,16 @@ test('The Valley Line, day one: grown one rule and one station at a time, a trai
     assert.deepEqual([flyer.left, flyer.waits, flyer.minutes], [false, true, 28], 'it waits: 28 minutes to go by the world\'s clock');
     await new Promise((r) => setTimeout(r, 2500));
     assert.equal((await page.run('window.railway.trainAt("ValleyFlyer")')).runs, false, 'it stands at its platform');
+    // Standing at the end of the line, the whole train is on the track: its coaches between the buffers and the way out, none past the buffers on the grass
+    // (the same as Old Bess in the depot, owner 2026-12-22: "not on the line ... like off the tracks").
+    const atEnd = await page.run(`(() => {
+      const r = (el) => { const b = el.getBoundingClientRect(); return { left: b.left, right: b.right }; };
+      return { buffers: r(document.querySelector('.station[data-station="Millbrook"] .buffers')), loco: r(document.querySelector('.train[data-train="ValleyFlyer"] .loco')),
+        cars: [...document.querySelectorAll('.train[data-train="ValleyFlyer"] .car')].map(r) };
+    })()`);
+    for (const [what, b] of [['its engine', atEnd.loco], ...atEnd.cars.map((c, i) => [`coach ${i + 1}`, c])]) {
+      assert.ok(b.left >= atEnd.buffers.left - 2, `the Valley Flyer, ${what}: on the track, not past Millbrook's buffers (${Math.round(b.left)} against the buffers at ${Math.round(atEnd.buffers.left)})`);
+    }
     const tag = await page.run('[...document.querySelectorAll(".train-tag")].find((t) => /Valley Flyer/.test(t.textContent)).textContent');
     assert.match(tag, /dep\. 09:40/, 'the departure said as the clock says it');
     assert.match(tag, /leaves in 28 min/);

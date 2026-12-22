@@ -445,13 +445,20 @@ function legsOf(route) {
 function journeyOf(t) {
   // (a train in the depot stands on the depot's track, its engine at the open end, facing out towards the line and its wagons behind it, clear of the shed)
   if (!t.at) { const d = L.depot; return [[{ x: d.x + 60, y: d.y }, { x: d.x + 20, y: d.y }]]; }
-  if (t.route) return [...legsOf(t.route), ...legsOf([...t.route].reverse())].map((leg) => leg.map((id) => L.at.get(id)));
+  // (a leg that starts at the end of a line, where no track goes on behind the train, says so: the train stands there with its whole length on the track)
+  const ends = (leg, ids) => Object.assign(leg, { deadStart: L.tracks.filter((x) => !x.closed && (x.a === ids[0] || x.b === ids[0])).length <= 1 });
+  if (t.route) return [...legsOf(t.route), ...legsOf([...t.route].reverse())].map((leg) => ends(leg.map((id) => L.at.get(id)), leg));
   const first = L.tracks.find((x) => !x.closed && (x.a === t.at || x.b === t.at)) ?? L.tracks.find((x) => x.a === t.at || x.b === t.at), from = L.at.get(t.at);
-  return [[from, first ? L.at.get(first.a === t.at ? first.b : first.a) : { x: from.x + 120, y: from.y }]];
+  return [ends([from, first ? L.at.get(first.a === t.at ? first.b : first.a) : { x: from.x + 120, y: from.y }], [t.at])];
 }
+// How long a train is along the track, from the front of its engine to the end of its last car (the cars are drawn 46 and then 42 apart, frame below).
+const lengthOf = (x) => 46 + (x.cars.length - 1) * 42 + 22;
 // A train begins a leg of its journey: the stations on the way are where it calls.
 function onLeg(x, k) {
   x.leg = k; x.path = x.legs[k]; x.lens = cumulative(x.path); x.len = x.lens[x.lens.length - 1]; x.calls = x.lens.slice(1, -1); x.s = 0;
+  // (at the end of a line the engine is drawn a train's length out from the station, so no car stands past the buffers; it moves off once the train has
+  // run that far: owner, 2026-12-22, of Old Bess "not on the line ... like off the tracks")
+  x.minS = x.path.deadStart ? Math.min(lengthOf(x), x.len) : 0;
 }
 function syncTrains() {
   const want = new Map(plan.trains.map((t) => [t.id, `${t.kind}:${t.label}`]));
@@ -869,7 +876,7 @@ function frame(now) {
       }
       if (x.s >= x.len && x.wait <= 0) { onLeg(x, (x.leg + 1) % x.legs.length); x.wait = 0; }
     }
-    const s = x.s + (x.offset ?? 0);
+    const s = Math.max(x.s, x.minS ?? 0) + (x.offset ?? 0);
     const head = along(x.path, x.lens, s);
     x.at = head;
     x.loco.setAttribute('transform', facing(head));
