@@ -137,3 +137,6 @@ html.in-frame #message:empty { display: none; }
 
 /* The heat lamps over the dishes take no pointer: a dish is pointed at, clicked and dragged on its plate. */
 .gantry { pointer-events: none; }
+
+/* calm: the links of a pointed-at thing are not drawn (window.kitchen.calm). */
+#kitchen.calm #layer-links, #kitchen.calm #layer-link-words { display: none; }

@@ -820,6 +820,8 @@ window.kitchen = {
   stoveAt: (id) => { const s = L?.stoves.find((x) => x.id === id); return s ? { x: s.x, w: s.w, cx: s.cx } : null; },
   point, pick: (id) => Pick.pick(id), picked: () => Pick.picked(),
   related: () => Links.lines().map((l) => ({ s: l.s, o: l.o, words: l.words, state: l.state })),
+  // (a film pointing at things before the lines are explained: the lines a pointed-at thing is part of stay undrawn until it is let go)
+  calm: (on) => svg.classList.toggle('calm', !!on),
   lateNow: () => Object.keys(plan.risks),
   arrives: (id) => arrives(id),
   clock: () => (clockRead ? worldNowOf(clockRead.clock, clockRead.at) : null),

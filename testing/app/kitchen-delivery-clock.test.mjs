@@ -90,6 +90,11 @@ test('the Kitchen draws the delivery: the wall clock, a van sign that says when 
     const plate = await page.run('(() => { const r = document.querySelector(".dish[data-dish=PlumTart] .plate image").getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()');
     await page.hover(plate[0], plate[1]);
     await page.until('window.kitchen.related().some((l) => l.s === "PlumTart")', 'the tart\'s lines');
+    // calm: a pointed-at dish draws no lines while a film points at things before the lines are explained
+    await page.run('window.kitchen.calm(true)');
+    assert.equal(await page.run('getComputedStyle(document.getElementById("layer-links")).display'), 'none');
+    await page.run('window.kitchen.calm(false)');
+    assert.notEqual(await page.run('getComputedStyle(document.getElementById("layer-links")).display'), 'none');
     await page.hover(5, 5);
     // a click on a van is no statement of anything
     const box = await page.run('(() => { const r = document.querySelector(".van[data-supplier=CrumbBakery] .van-body").getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()');
