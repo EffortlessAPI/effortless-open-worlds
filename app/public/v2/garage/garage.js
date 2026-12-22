@@ -719,6 +719,8 @@ window.garage = {
   at: (id) => { const t = things.get(id); return t ? { x: t.x, y: t.y, tx: t.tx, ty: t.ty, lift: t.lift ?? 0 } : null; },
   bayAt: (id) => { const b = L?.bays.get(id); return b ? { x: b.x, w: b.w, cx: b.cx } : null; },
   point, pick: (id) => Pick.pick(id), picked: () => Pick.picked(),
+  // light exactly the chosen facts, [[subject, property, object], ...], and nothing else, until lightLinks([]) lets them go (street/widgets/links.js)
+  lightLinks: (chosen, quiet) => Links.light(chosen, view.links, quiet),
   related: () => Links.lines().map((l) => ({ s: l.s, o: l.o, words: l.words, state: l.state })),
   park: (id, bay) => park(id, bay), put: (id, where) => putMechanic(id, where),
   job: (id) => { const v = plan?.vehicles.find((x) => x.id === id); return v ? { ...v.job, pastNow: pastNow(v), ring: !!rings.get(id) } : null; },
