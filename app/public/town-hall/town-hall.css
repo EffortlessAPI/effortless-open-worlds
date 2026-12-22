@@ -117,7 +117,7 @@ h1 { margin: 0; font-size: 1.35rem; }
 html.in-frame body { padding: 0; background: #fff; }
 html.in-frame header { padding: 4px 12px; }
 html.in-frame header h1, html.in-frame .lede { display: none; }
-html.in-frame #hall { border: 0; border-radius: 0; }
+html.in-frame #hall { border: 0; border-radius: 0; max-height: calc(100vh - 14px); }   /* (the whole picture fits the frame, however wide the frame is: a maximized hall is not cut off at the foot) */
 html.in-frame #message:empty { display: none; }
 @media (prefers-reduced-motion: reduce) { .flag, .elected-ribbon, .confetti, .water, .ward-banner .cloth, .stamp.passed, .stamp.in-force { animation: none; } }
 

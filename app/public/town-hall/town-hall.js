@@ -245,7 +245,7 @@ function drawBoard() {
     const kind = c.elected ? 'elected' : c.leading ? 'leading' : c.tied ? 'tied' : c.lost ? 'lost' : null;
     if (!kind) return;
     const y = b.y + 54 + i * b.row, row = g.querySelector(`.board-row[data-candidate="${CSS.escape(c.id)}"]`);
-    const at = mk('g', { transform: `translate(${b.x + 80} ${y + 45})` }, row);
+    const at = mk('g', { transform: `translate(${b.x + 98} ${y + 45})` }, row);
     const tag = mk('g', { class: kind === 'elected' ? 'elected-ribbon' : `board-tag ${kind}`, 'data-tag': c.id }, at);
     mk('rect', { x: -46, y: -11, width: 92, height: 22, rx: 4 }, tag);
     const tt = mk('text', { y: 5 }, tag); tt.textContent = words(`hall-${kind}`);
