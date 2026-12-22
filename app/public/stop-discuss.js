@@ -6,7 +6,7 @@
 (function () {
   const $ = (id) => document.getElementById(id);
   // Each world has a conversation of its own (owner, 2026-12-19: "The discussions are per world - not global"), kept in this browser by the world's name
-  // in the address: the page the world is shown in (v2/world.js) says which world it is. A world shown with no such page (a test, an engine on its own)
+  // in the address: the page the world is shown in (world.js) says which world it is. A world shown with no such page (a test, an engine on its own)
   // has the one conversation of this browser.
   let KEPT = 'worlds.discuss';
   let turns = [];             // { role: 'user' | 'assistant', content, actions? }

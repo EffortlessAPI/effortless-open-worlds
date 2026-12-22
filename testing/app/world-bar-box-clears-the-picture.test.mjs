@@ -25,7 +25,7 @@ const meets = (a, b) => a.x < b.r && a.r > b.x && a.y < b.b && a.b > b.y;
 
 test('with the gear open the world bar\'s box covers neither the Town Hall\'s results board nor the bakery', { timeout: 300000 }, async () => {
   const app = await startApp({ port: 43442, env: { RULEBOOK_PATH: world('town-hall.world.json') } });
-  const page = await openPage('http://127.0.0.1:43442/v2/?stop=TownHall');
+  const page = await openPage('http://127.0.0.1:43442/?stop=TownHall');
   try {
     await page.size(1800, 979);
     await page.until(`(() => { const d = ${FRAMED}; return !!d && !!d.querySelector('#world-bar iframe') && !!d.querySelector('g.board') && !!d.querySelector('[data-business="LarkspurBakery"]'); })()`, 'the Town Hall and its bar');

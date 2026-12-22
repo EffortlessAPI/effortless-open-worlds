@@ -1,7 +1,7 @@
 // Every place in a world has an address of its own, and F5 comes back to it (owner, 2026-12-19: "the entire app needs to use /urls/like/this/
 // {with_world_names for example}/and/other urls. F5 should always take us back to the same place we were. (including the active tab that we are on)").
 // Home is /worlds; a house is /worlds/<world>/v<number>; a stop in it is /worlds/<world>/v<number>/<stop>, and the versions page /.../versions. The page at that
-// address (v2/world.js) opens the house it names and frames the world; the world's pages say where they are (world-at), and the address follows them.
+// address (world.js) opens the house it names and frames the world; the world's pages say where they are (world-at), and the address follows them.
 // Here the world runs in the site itself (no copy commands), so the frame is of this site and the test can move about inside it; front.test.mjs holds the
 // same addresses for a world in a copy of its own.
 //
@@ -36,7 +36,7 @@ test('a house, a stop in it and the versions page each have an address, and a re
     await page.until(`location.pathname === ${JSON.stringify(`${house}/OwlAndShacl`)}`, 'the view picked is in the address (the visualizer that wears the stop owl)');
     // F5: the same house, the same stop
     await page.run(`location.reload()`);
-    await page.until(inside(`return w.location.pathname === '/v2/' && new URLSearchParams(w.location.search).get('stop') === 'OwlAndShacl'`), 'after a reload, the same view');
+    await page.until(inside(`return w.location.pathname === '/' && new URLSearchParams(w.location.search).get('stop') === 'OwlAndShacl'`), 'after a reload, the same view');
     assert.equal(await page.run(`location.pathname`), `${house}/OwlAndShacl`, 'and the same address');
     // a pasted address of a view opens it, and one of a stop of before (street) the view that wears it, at the view's own address
     await page.run(`location.href = ${JSON.stringify(`${house}/Docs`)}`);

@@ -45,11 +45,11 @@ test('A Brake Job is a Process: it opens in the Workflow, the Street and the Boa
     if (wanted.length) await app.api('POST', '/api/world/edit', { ops: wanted.map((id) => ({ op: 'view', id, on: true })) });
     const { views } = await app.api('GET', '/api/views');
     for (const [i, view] of views.entries()) {
-      const page = await openPage(`http://127.0.0.1:44126/v2/?stop=${view.id}`, { timeoutMs: 30000 });
+      const page = await openPage(`http://127.0.0.1:44126/?stop=${view.id}`, { timeoutMs: 30000 });
       try {
         await page.size(1500, 900);
         await page.until(`document.getElementById('next').getAttribute('href')`, `${view.id}: the page is drawn`);
-        assert.equal(await page.run(`document.getElementById('next').getAttribute('href')`), `/v2/?stop=${views[(i + 1) % views.length].id}`);
+        assert.equal(await page.run(`document.getElementById('next').getAttribute('href')`), `/?stop=${views[(i + 1) % views.length].id}`);
         assert.equal(await page.run(`document.querySelector('#steps .step.here')?.dataset.view`), view.id, `${view.id}: its tab is the one shown`);
         // The world's graph is beside the view, or, for the Graph view (its visualizer says it stands alone: graphBeside false), the view itself.
         const graphIn = view.graphBeside === false ? 'stop-editor' : 'stop-world';

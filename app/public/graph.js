@@ -607,7 +607,7 @@
   // is picked or takes it away, a click on the only one picked lets it go, and Escape lets everything go. What is picked stays
   // as though it were pointed at: its lines are lit here (an individual's: every line that names it, the ones that say what it is too) and the page on the other
   // side draws its links (tellBeside). Lit lines next to each other are one box: the first of a run has its top edge, the last
-  // its bottom one (hl-first, hl-last; the box is v2/framed.css), so a film can point at several facts at once.
+  // its bottom one (hl-first, hl-last; the box is framed.css), so a film can point at several facts at once.
   const picks = new Set();                             // 'who:<id>' and 'fact:<id>'
   // The individuals and the facts picked here, with the person picked on the graph (select), as two sets.
   function picked() {
@@ -761,7 +761,7 @@
       ...V.isA.filter((m) => m.stated).map((m) => said(String(m.individual), isA.Label, classLabel(m.class), isA.PropertyId)),
       ...V.values.filter((v) => isDefined(v.property) && !v.derived).map((v) => said(String(v.individual), v.words, v.value, v.property))].sort(alpha).map((x) => x.html);   // (a derived value is worked out, never stated)
     $('stated-title').hidden = $('stated').hidden = !stated.length;
-    // (a + beside the heading states one more: the one popup, v2/fact-pop.js, about whoever is picked)
+    // (a + beside the heading states one more: the one popup, fact-pop.js, about whoever is picked)
     if (!$('stated-title').querySelector('[data-stated-plus]')) $('stated-title').insertAdjacentHTML('beforeend', ` <button type="button" class="fact-plus" data-stated-plus title="${esc(T('fact-pop-title'))}" aria-label="${esc(T('fact-pop-title'))}">+</button>`);
     $('stated').innerHTML = stated.join('');
     $('inferences').innerHTML = [...clashes, ...concluded].join('') || `<li class="none">${esc(T('none-concluded'))}</li>`;
@@ -786,7 +786,7 @@
   // The portraits nobody wears yet, in their own order: people who have not joined the world. (A portrait is a row of the rulebook's
   // portraits: a drawing made from a world's description of a face, or the address of an image.)
   // (Who could join, what a pick needs, who holds it on and the change that switches picks are the shared reading of the world's answer,
-  // v2/world-tools.js, which the street uses too: never a second reading here.)
+  // world-tools.js, which the street uses too: never a second reading here.)
   const Tools = window.WorldTools;
   const Picks = window.PicksBox.make({ tools: Tools, words: (key, values) => T(key, values), wordsOr: (key, fallback) => (V?.texts?.[key] ?? fallback) });
   const joinable = () => Tools.waiting(V);                       // { id, label, name, image }
@@ -1046,7 +1046,7 @@
       }).join('');
       const templates = (resets || []).map((r) => `<div class="vrow template"><button type="button" class="vname" data-reset="${esc(r.id)}" title="${esc(T('world-go-template', { label: r.label }))} ${esc(r.note || '')}"${locked}>${esc(r.label)}</button><span class="vsays off">${esc(r.note || '')}</span></div>`).join('');
       versions = pending + rows + (templates ? `<div class="vhead">${esc(T('world-resets-title'))}</div>${templates}` : '') +
-        `<div class="vfoot">${H.copy() ? '<span></span>' : `<a href="/v2/worlds.html" target="_top" data-kind="page" id="world-through-time">${esc(H.T('worlds-link'))}</a>`}` +
+        `<div class="vfoot">${H.copy() ? '<span></span>' : `<a href="/worlds.html" target="_top" data-kind="page" id="world-through-time">${esc(H.T('worlds-link'))}</a>`}` +
         `<span><button type="button" class="small" id="world-undo" title="${esc(H.T('bar-undo'))}">↶</button><button type="button" class="small" id="world-redo" title="${esc(H.T('bar-redo'))}">↷</button></span></div>`;
     } else versions = `<span class="off">…</span>`;
     const vsum = vv ? (vv.pending ? `<span class="dirty">${esc(T('world-unsaved-row', { count: vv.shown, number: vv.pending.number }))}</span>` : esc(T('world-versions-summary', { number: vv.current, name: vv.name || '' }))) : '';
@@ -1155,7 +1155,7 @@
     if (!list || !open) return;
     const all = definitions(), classes = kind('defined').filter((p) => !isBlank(p.SwitchField)), on = all.filter((d) => d.on).length + classes.filter((p) => world()[p.SwitchField]).length, total = all.length + classes.length;
     open.title = open.ariaLabel = `${T('world-relationships-title')} (${on} of ${total})`;
-    // The picks are the shared box's (../v2/picks-box.js), the same the street's gear draws: the kinds of thing the world includes, the kinds of fact
+    // The picks are the shared box's (./picks-box.js), the same the street's gear draws: the kinds of thing the world includes, the kinds of fact
     // it keeps, and in Advanced its rules and the classes it works out (owner, 2026-12-21: "the advanced version of the settings page has both the
     // settings AND the rules ... just one nice blue button"). Under them the setting a ticked pick reads, and Everyone leaves the world.
     list.innerHTML = Picks.html(V) + settingsHtml();
@@ -1329,7 +1329,7 @@
     return [{ op: 'picture', id: form.closest('.person').dataset.id, image: url }];
   }
   // A line of links on a card ends with a small + that states one more of them (owner, 2026-12-20: "I want to be able to add or remove facts. Maybe the
-  // plus goes after the list of things and is just always there (but small - just a '+')"): the one popup that states a fact anywhere (v2/fact-pop.js),
+  // plus goes after the list of things and is just always there (but small - just a '+')"): the one popup that states a fact anywhere (fact-pop.js),
   // with who and what already said. The card stays open.
   function linkPlus(id, wording, pattern) {
     if (!pattern) return '';                                                  // (a line read from the other end, or of values: not here)

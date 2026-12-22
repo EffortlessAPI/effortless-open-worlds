@@ -39,7 +39,7 @@ test('ASCII Town: the library is a building, not a school, and is empty by what 
 
 test('the street: the library\'s EMPTY sign is the world\'s isEmpty, it says the world\'s own reason, and a definition is no kind of building', async () => {
   const app = await startApp({ engine: 'typescript', port: 43292, env: { RULEBOOK_PATH: hubOf() } });
-  const page = await openPage('http://127.0.0.1:43292/v2/street/');
+  const page = await openPage('http://127.0.0.1:43292/street/');
   try {
     await app.api('POST', '/api/scenarios/all/run', {});
     const lib = `document.querySelector('[data-building="BracketLibrary"]')`;

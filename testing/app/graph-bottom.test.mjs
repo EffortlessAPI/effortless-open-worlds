@@ -17,7 +17,7 @@ const boxes = `(() => { const r = (q) => { const b = document.querySelector(q).g
 
 test('beside a stop the key, the rule switches and the settings are one small block at the bottom, and the graph takes the height that is left', async () => {
   const app = await startApp({ engine: 'typescript', port: 43319 });
-  const page = await openPage('http://127.0.0.1:43319/v2/graph.html?frame=graph');
+  const page = await openPage('http://127.0.0.1:43319/graph.html?frame=graph');
   try {
     for (const [w, h] of [[1000, 800], [1000, 1000]]) {
       await page.size(w, h);

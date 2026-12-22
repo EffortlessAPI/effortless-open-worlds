@@ -35,7 +35,7 @@ test('her graph and the world\'s draw every picture with the one crop', async ()
   fs.copyFileSync(worldHub(), hub);
   const app = await startApp({ engine: 'typescript', port: PORT, env: { RULEBOOK_PATH: hub } });
   try {
-    for (const [address, where] of [['/v2/graph.html?frame=graph&backend=typescript', '#graph']]) {
+    for (const [address, where] of [['/graph.html?frame=graph&backend=typescript', '#graph']]) {
       const page = await openPage(`http://127.0.0.1:${PORT}${address}`);
       try {
         await page.until(`document.querySelectorAll('${where} image').length >= 7`, `${address}: a picture for each of the seven individuals`);
@@ -108,7 +108,7 @@ test('a page newer than the app that serves it says the app has to be started ag
   rulebook.WorldTexts.data = rulebook.WorldTexts.data.filter((r) => r.WorldTextId !== 'title');           // (the words of the pages that show the world)
   fs.writeFileSync(hub, JSON.stringify(rulebook));
   const app = await startApp({ engine: 'typescript', port: PORT + 101, env: { RULEBOOK_PATH: hub } });
-  const page = await openPage(`http://127.0.0.1:${PORT + 101}/v2/graph.html?frame=graph&backend=typescript`);
+  const page = await openPage(`http://127.0.0.1:${PORT + 101}/graph.html?frame=graph&backend=typescript`);
   try {
     await page.until(`document.getElementById('message').textContent.includes('"title"')`, 'the missing text is said');
     const said = await page.run(`document.getElementById('message').textContent`);

@@ -9,7 +9,7 @@ import { openPage } from './browser.mjs';
 
 test('a drop onto another individual opens the menu at once, and its links are in order', async () => {
   const app = await startApp({ engine: 'typescript', port: 43283 });
-  const page = await openPage('http://127.0.0.1:43283/v2/graph.html?frame=graph');
+  const page = await openPage('http://127.0.0.1:43283/graph.html?frame=graph');
   try {
     await page.size(1300, 900);
     await page.until(`document.querySelector('#graph [data-node="Otto"]') && document.querySelector('#graph [data-node="Dax"]')`, 'the graph');
@@ -29,7 +29,7 @@ test('a drop onto another individual opens the menu at once, and its links are i
 // order to complete the edge."): the menu offers what the world does not have yet, and the one chosen is switched on and states this very link.
 test('the menu\'s Add property lists the links the world does not have, and the one chosen is switched on and used for the link', async () => {
   const app = await startApp({ engine: 'typescript', port: 43284 });
-  const page = await openPage('http://127.0.0.1:43284/v2/graph.html?frame=graph');
+  const page = await openPage('http://127.0.0.1:43284/graph.html?frame=graph');
   try {
     await page.size(1300, 900);
     await app.api('POST', '/api/world/edit', { ops: [{ op: 'property', property: 'isFriendOf', on: false }] });

@@ -4,7 +4,7 @@
 // for what is stated, one for what is inferred and one for what is defined, so that all of those can be accessed right up here at the top"). Until this date the
 // plus, the kinds of fact the world keeps and the lists of what is stated and what follows were only on the graph beside the street.
 //
-// What each of them offers is read from the world's own answer (GET /api/world) by app/public/v2/world-tools.js, and each change is said to the world as what it is
+// What each of them offers is read from the world's own answer (GET /api/world) by app/public/world-tools.js, and each change is said to the world as what it is
 // (POST /api/world/edit): the first part holds that reading in Node, the rest drives the street in a real browser with the mouse.
 //
 //   node --test testing/app/street-builds-a-world.test.mjs
@@ -18,7 +18,7 @@ import { worldSays } from './world.mjs';
 
 const PORT = 43647;
 // world-tools.js is a page's script that also answers Node (module.exports): read as the page reads it, since the app's folder is a package of ES modules.
-const Tools = (() => { const module = { exports: {} }; new Function('module', fs.readFileSync(path.join(PROJECT, 'app/public/v2/world-tools.js'), 'utf8'))(module); return module.exports; })();
+const Tools = (() => { const module = { exports: {} }; new Function('module', fs.readFileSync(path.join(PROJECT, 'app/public/world-tools.js'), 'utf8'))(module); return module.exports; })();
 const worldNow = (app) => app.api('GET', '/api/world');
 const edit = (app, ops) => app.api('POST', '/api/world/edit', { ops });
 const sentence = (f) => `${f.subjectLabel} ${f.words} ${f.objectLabel}`;
@@ -94,7 +94,7 @@ test('what the world offers to change it with is read from its own answer: who c
 
 test('a world is built on the street from nothing: everyone leaves, the world keeps only parents, two join from the plus, one is dropped on the other, and the lists say what is stated and what follows', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT + 1 });
-  const page = await openPage(`http://127.0.0.1:${PORT + 1}/v2/street/`);
+  const page = await openPage(`http://127.0.0.1:${PORT + 1}/street/`);
   const text = (selector) => page.run(`document.querySelector(${JSON.stringify(selector)})?.textContent.replace(/\\s+/g, ' ').trim() ?? null`);
   const counts = () => page.run(`[...document.querySelectorAll('#world-facts [data-facts]')].map((b) => b.textContent.replace(/\\s+/g, ' ').trim())`);
   try {
@@ -226,7 +226,7 @@ test('a world is built on the street from nothing: everyone leaves, the world ke
 
 test('on the street one person dropped on another is asked what links them; the park says who plays there and why', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT + 2 });
-  const page = await openPage(`http://127.0.0.1:${PORT + 2}/v2/street/`);
+  const page = await openPage(`http://127.0.0.1:${PORT + 2}/street/`);
   const friends = async () => (await worldNow(app)).links.filter((l) => l.property === 'isFriendOf' && l.stated).map((l) => `${l.subject}>${l.object}`).sort();
   try {
     await page.size(1500, 1900);
@@ -264,7 +264,7 @@ test('on the street one person dropped on another is asked what links them; the 
 
 test('the list of what is stated has a trash can on every fact and a + that states one more in the one popup (who, what, whom)', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT + 9 });
-  const page = await openPage(`http://127.0.0.1:${PORT + 9}/v2/street/`);
+  const page = await openPage(`http://127.0.0.1:${PORT + 9}/street/`);
   const has = async (s, p, o) => (await worldNow(app)).links.some((l) => l.subject === s && l.property === p && l.object === o && l.stated);
   try {
     await page.size(1500, 1900);

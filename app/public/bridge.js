@@ -1,11 +1,11 @@
 // The bridge between the platform and a visualizer hosted outside it (owner, 2026-12-19: "It is ESSENTIAL that the iframe ... NOT LOSE A SINGLE STATE
-// CONNECTION WITH THE REST OF THE PLATFORM"). This is the outside page's side; the other side is the stop page that frames it (v2/stops.js, `bridge`).
+// CONNECTION WITH THE REST OF THE PLATFORM"). This is the outside page's side; the other side is the stop page that frames it (stops.js, `bridge`).
 //
 // The catalog registers the visualizer (an individual of class Visualizer with hosting "external" and hasPage the whole address of its page, and the types of
 // world it shows). A stop shows it in a frame, at that address with ?platform=<the platform's own address> added, and that stop page is the page's ONLY
 // connection to the world: the outside page never calls the platform's API (it could not: the API answers only the platform's own pages).
 //
-//   <script src="https://<the platform>/v2/bridge.js"></script>        (from the platform itself: the address this script came from is the only one it trusts)
+//   <script src="https://<the platform>/bridge.js"></script>        (from the platform itself: the address this script came from is the only one it trusts)
 //   const bridge = WorldBridge.connect({ onWorld: (world) => draw(world), onError: (message) => say(message) });
 //   await bridge.edit([{ op: 'state', subject: 'Milo', property: 'isFriendOf', object: 'Donny' }]);
 //

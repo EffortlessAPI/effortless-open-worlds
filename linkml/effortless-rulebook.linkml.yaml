@@ -2284,7 +2284,7 @@ classes:
     description: 'The line of stops, where the app opens: the forms one rulebook is shown in, in walking order. Every stop is the same page: its own editor on the left, the world''s graph on the right.'
     attributes:
       StopId:
-        description: Key of the stop; the address of its page names it (/v2/?stop=<StopId>).
+        description: Key of the stop; the address of its page names it (/?stop=<StopId>).
         range: string
         identifier: true
       Number:

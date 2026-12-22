@@ -1,4 +1,4 @@
-// World Street, the world stop (app/public/v2/street/, served at /v2/street/): who lives with whom and who goes to which
+// World Street, the world stop (app/public/street/, served at /street/): who lives with whom and who goes to which
 // school on foot or by bus is worked out in the page from what the world answers (GET /api/world: the facts that hold in
 // the world's tables, which the platform writes from the stored rulebook). Held here: the rules of the street on answers
 // made for the purpose (plan.js, in Node), and the day in a real browser on the real world: who is where at which time,
@@ -14,7 +14,7 @@ import { openPage } from './browser.mjs';
 import { widgetBindings } from '../../app/lib/catalog.mjs';
 
 // plan.js is a page's script that also answers Node (module.exports): read as the page reads it, since the app's folder is a package of ES modules.
-const { plan: planWith } = (() => { const module = { exports: {} }; new Function('module', fs.readFileSync(path.join(PROJECT, 'app/public/v2/street/plan.js'), 'utf8'))(module); return module.exports; })();
+const { plan: planWith } = (() => { const module = { exports: {} }; new Function('module', fs.readFileSync(path.join(PROJECT, 'app/public/street/plan.js'), 'utf8'))(module); return module.exports; })();
 // The words the street reads are the catalog's (worlds/administration.world.json), handed to plan as the page hands them (GET /api/visualizers/Street). The answers made for
 // the purpose below carry the classes and properties the world has, as a real answer does.
 const BINDINGS = widgetBindings(JSON.parse(fs.readFileSync(path.join(PROJECT, 'worlds/administration.world.json'), 'utf8')));
@@ -204,7 +204,7 @@ test('siblings (is sibling of, said from either end: a parent in common is not e
 
 test('every afternoon the friends play at the park and the juggler juggles beside it, siblings fight at night, a school has a pencil, and the rules are switched under the street', async () => {
   const app = await startOneSchool({ engine: 'typescript', port: 43264 });
-  const page = await openPage('http://127.0.0.1:43264/v2/street/');
+  const page = await openPage('http://127.0.0.1:43264/street/');
   const at = (id, t) => page.run(`street.where(${JSON.stringify(id)}, ${t})`);
   try {
     await app.api('POST', '/api/scenarios/all/run', {});
@@ -249,7 +249,7 @@ test('every afternoon the friends play at the park and the juggler juggles besid
 
 test('after school the friends who go to a small school walk to the park, to the right of the houses, play there and walk home; the others go home', async () => {
   const app = await startOneSchool({ engine: 'typescript', port: 43265 });
-  const page = await openPage('http://127.0.0.1:43265/v2/street/');
+  const page = await openPage('http://127.0.0.1:43265/street/');
   const at = (id, t) => page.run(`street.where(${JSON.stringify(id)}, ${t})`);
   try {
     await app.api('POST', '/api/scenarios/all/run', {});
@@ -280,7 +280,7 @@ test('after school the friends who go to a small school walk to the park, to the
 
 test('the day on the street, on the real model: on foot to a small school, by bus to a big one, back home in the afternoon; the street follows the world', async () => {
   const app = await startOneSchool({ engine: 'typescript', port: 43267 });
-  const page = await openPage('http://127.0.0.1:43267/v2/street/');
+  const page = await openPage('http://127.0.0.1:43267/street/');
   const at = (id, t) => page.run(`street.where(${JSON.stringify(id)}, ${t})`);
   try {
     // her seed with every teaching fact in effect and the Domain and range rule on: Donny attends Bremen Elementary, so it is a school
@@ -425,7 +425,7 @@ test('the day on the street, on the real model: on foot to a small school, by bu
 
 test('children at school are dragged from one school to another: the world changes at once and what is big is worked out again; a child at a big school wears a bus', async () => {
   const app = await startOneSchool({ engine: 'typescript', port: 43268 });
-  const page = await openPage('http://127.0.0.1:43268/v2/street/');
+  const page = await openPage('http://127.0.0.1:43268/street/');
   const NORTH = 'NorthsideElementary';
   const centre = (selector) => page.run(`(() => { const r = document.querySelector(${JSON.stringify(selector)}).getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`);
   const attends = async () => (await worldNow(app)).links.filter((l) => l.property === 'attends' && l.stated).map((l) => `${l.subject}>${l.object}`).sort();
@@ -507,7 +507,7 @@ test('children at school are dragged from one school to another: the world chang
 
 test('a school nobody attends is the empty building, shuttered on the street, and whoever is dropped on it attends it', async () => {
   const app = await startOneSchool({ engine: 'typescript', port: 43273 });
-  const page = await openPage('http://127.0.0.1:43273/v2/street/');
+  const page = await openPage('http://127.0.0.1:43273/street/');
   const NORTH = 'NorthsideElementary';
   const centre = (selector) => page.run(`(() => { const r = document.querySelector(${JSON.stringify(selector)}).getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`);
   try {
@@ -543,7 +543,7 @@ test('a school nobody attends is the empty building, shuttered on the street, an
 
 test('nobody walks a child to school: a parent stays at home all day, and a school\'s name is in blue under it while a house has no name', async () => {
   const app = await startOneSchool({ engine: 'typescript', port: 43269 });
-  const page = await openPage('http://127.0.0.1:43269/v2/street/');
+  const page = await openPage('http://127.0.0.1:43269/street/');
   try {
     await app.api('POST', '/api/scenarios/all/run', {});
     await app.api('POST', '/api/rules/domain/switch', { on: true });
@@ -565,7 +565,7 @@ test('nobody walks a child to school: a parent stays at home all day, and a scho
 
 test('a spouse dragged out of the house is no longer married and lives in a house of her own; dragged onto her husband\'s house, they are spouses again', async () => {
   const app = await startOneSchool({ engine: 'typescript', port: 43298 });
-  const page = await openPage('http://127.0.0.1:43298/v2/street/');
+  const page = await openPage('http://127.0.0.1:43298/street/');
   const centre = (selector) => page.run(`(() => { const r = document.querySelector(${JSON.stringify(selector)}).getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`);
   const homes = () => page.run(`street.plan().households.map((h) => [...h.members].sort().join('+')).sort()`);
   const married = async () => (await worldNow(app)).links.filter((l) => l.property === 'isSpouseOf' && l.stated).map((l) => [l.subject, l.object].sort().join('+'));
@@ -607,7 +607,7 @@ test('a spouse dragged out of the house is no longer married and lives in a hous
 
 test('an avatar has the world\'s pencil and opens the same card on the graph beside it', async () => {
   const app = await startOneSchool({ engine: 'typescript', port: 43273 });
-  const street = await openPage('http://127.0.0.1:43273/v2/?stop=street');
+  const street = await openPage('http://127.0.0.1:43273/?stop=street');
   const inStreet = (expression) => `(() => { const w = document.getElementById('stop-editor').contentWindow, d = w && w.document; return d && d.readyState === 'complete' && w.street && w.street.plan() ? (${expression}) : null; })()`;
   const inGraph = (expression) => `(() => { const d = document.getElementById('stop-world').contentDocument; return d && d.readyState === 'complete' ? (${expression}) : null; })()`;
   try {
@@ -636,7 +636,7 @@ test('an avatar has the world\'s pencil and opens the same card on the graph bes
 
 test('at school the children play in the playground, not in front of it', async () => {
   const app = await startOneSchool({ engine: 'typescript', port: 43277 });
-  const page = await openPage('http://127.0.0.1:43277/v2/street/');
+  const page = await openPage('http://127.0.0.1:43277/street/');
   try {
     await page.size(1500, 1900);
     await app.api('POST', '/api/scenarios/all/run', {});
@@ -659,7 +659,7 @@ test('at school the children play in the playground, not in front of it', async 
 // goes to that window and stays at it through the day instead of going out to the yard; the windows are big enough to show a face.
 test('a school counts its students, writes their grades under its windows, and a student with a grade stands at that window instead of playing in the yard', async () => {
   const app = await startOneSchool({ engine: 'typescript', port: 43284 });
-  const page = await openPage('http://127.0.0.1:43284/v2/street/');
+  const page = await openPage('http://127.0.0.1:43284/street/');
   try {
     await page.size(1500, 1900);
     await app.api('POST', '/api/scenarios/all/run', {});
@@ -691,7 +691,7 @@ test('a school counts its students, writes their grades under its windows, and a
 // attribute's translate; the browser throws the whole transform away).
 test('a child who is at home when the day is moved to school time is still drawn: nobody has a size that is not a number', async () => {
   const app = await startOneSchool({ engine: 'typescript', port: 43277 });
-  const page = await openPage('http://127.0.0.1:43277/v2/street/');
+  const page = await openPage('http://127.0.0.1:43277/street/');
   try {
     await page.size(1500, 1900);
     await app.api('POST', '/api/scenarios/all/run', {});
@@ -714,7 +714,7 @@ test('a child who is at home when the day is moved to school time is still drawn
 
 test('the bus turns: down the right side nose on and tail on, round the end of the street, and backs into its place side on', async () => {
   const app = await startOneSchool({ engine: 'typescript', port: 43279 });
-  const page = await openPage('http://127.0.0.1:43279/v2/street/');
+  const page = await openPage('http://127.0.0.1:43279/street/');
   try {
     await app.api('POST', '/api/scenarios/all/run', {});
     await app.api('POST', '/api/rules/domain/switch', { on: true });
@@ -740,7 +740,7 @@ test('the bus turns: down the right side nose on and tail on, round the end of t
 
 test('at school the children stand at the front, go in through the front door, show at the windows behind the wall, play in the playground, and come back the same way', async () => {
   const app = await startOneSchool({ engine: 'typescript', port: 43280 });
-  const page = await openPage('http://127.0.0.1:43280/v2/street/');
+  const page = await openPage('http://127.0.0.1:43280/street/');
   try {
     await page.size(1500, 1900);
     await app.api('POST', '/api/scenarios/all/run', {});
@@ -770,7 +770,7 @@ test('at school the children stand at the front, go in through the front door, s
 
 test('the ground goes dark at night, and small trees and shrubs fill the yard, never the alley, a building or the playground', async () => {
   const app = await startOneSchool({ engine: 'typescript', port: 43284 });
-  const page = await openPage('http://127.0.0.1:43284/v2/street/');
+  const page = await openPage('http://127.0.0.1:43284/street/');
   try {
     await app.api('POST', '/api/scenarios/all/run', {});
     await app.api('POST', '/api/rules/domain/switch', { on: true });
@@ -788,7 +788,7 @@ test('the ground goes dark at night, and small trees and shrubs fill the yard, n
 
 test('the children ride in the bus, not behind it: at its windows, clipped to them, carried with it all the way round', async () => {
   const app = await startOneSchool({ engine: 'typescript', port: 43286 });
-  const page = await openPage('http://127.0.0.1:43286/v2/street/');
+  const page = await openPage('http://127.0.0.1:43286/street/');
   try {
     await page.size(900, 1100);
     await app.api('POST', '/api/scenarios/all/run', {});
@@ -823,7 +823,7 @@ test('the children ride in the bus, not behind it: at its windows, clipped to th
 // whoever says it lives in; with nobody saying either the street is what it always was.
 test('a favorite color colours the outside of a picture, and a house is added for an address somebody says', async () => {
   const app = await startOneSchool({ engine: 'typescript', port: 43266 });
-  const page = await openPage('http://127.0.0.1:43266/v2/street/');
+  const page = await openPage('http://127.0.0.1:43266/street/');
   try {
     await app.api('POST', '/api/scenarios/all/run', {});
     // Version 1 says colours and addresses for the cast: they are taken back first, so the street starts as it is with nobody saying either.
@@ -857,7 +857,7 @@ test('a favorite color colours the outside of a picture, and a house is added fo
 // and the fence only; once somebody attends it, the swings, the slide and the seesaw are back.
 test('an empty school\'s playground has no equipment; somebody attending it brings the equipment back', async () => {
   const app = await startApp({ engine: 'typescript', port: 43278 });
-  const page = await openPage('http://127.0.0.1:43278/v2/street/');
+  const page = await openPage('http://127.0.0.1:43278/street/');
   const kit = (id) => page.run(`document.querySelectorAll('.school[data-school="${id}"] .playground polyline, .school[data-school="${id}"] .playground polygon').length`);
   try {
     await page.until(`document.querySelector('.school[data-school="BremenHigh"] .playground') && document.querySelector('.school[data-school="BremenElementary"] .playground')`, 'both schools, each with its yard');
@@ -954,7 +954,7 @@ test('a street feature that is switched off is not drawn and has no effect on th
 // something." A drop on bare ground (where it changes nothing in the world) sets somebody aside there; the street forgets it when they go on to something else.
 test('somebody dragged onto bare ground stays where they were put, and the street forgets it when they go', async () => {
   const app = await startOneSchool({ engine: 'typescript', port: 43279 });
-  const page = await openPage('http://127.0.0.1:43279/v2/street/');
+  const page = await openPage('http://127.0.0.1:43279/street/');
   const centre = (selector) => page.run(`(() => { const r = document.querySelector(${JSON.stringify(selector)}).getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`);
   try {
     await page.size(1500, 1900);
@@ -991,7 +991,7 @@ test('somebody dragged onto bare ground stays where they were put, and the stree
 // The children of a big school go to the park on its bus (owner, 2026-12-18: "The kids all go to the park after school, but they currently ALL WALK, even those that go to a big school").
 test('a child of a big school who goes to the park rides the school bus there, steps off at the park, plays and walks home', async () => {
   const app = await startOneSchool({ engine: 'typescript', port: 43266 });
-  const page = await openPage('http://127.0.0.1:43266/v2/street/');
+  const page = await openPage('http://127.0.0.1:43266/street/');
   const at = (id, t) => page.run(`street.where(${JSON.stringify(id)}, ${t})`);
   try {
     await app.api('POST', '/api/scenarios/all/run', {});

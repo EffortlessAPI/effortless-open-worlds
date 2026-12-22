@@ -1,0 +1,1220 @@
+{
+  "format": "effortless-world/1",
+  "id": "four-generations",
+  "name": "Four Generations",
+  "description": "One family over four generations: 53 people and their school, 54 individuals in all. Agnes and Walter have three children; each marries and has three; each of those marries and has three. Only who is whose parent, who is married to whom and who goes to school is stated (118 facts); every grandparent, ancestor and descendant, who is a person and a student, and that the school is a big one are the world's conclusions, on every engine. A world this size keeps no row for every fact that might be concluded: it is computed from the tables the platform writes from what was stated.",
+  "source": "The family and its people are invented for this project; nothing is taken from any existing work. The portraits are drawn by the app from each person's description.",
+  "individuals": [
+    {
+      "id": "Agnes",
+      "label": "Agnes",
+      "name": "Agnes Marlow",
+      "portrait": {
+        "face": {
+          "age": "elder",
+          "hair": "short"
+        }
+      }
+    },
+    {
+      "id": "Walter",
+      "label": "Walter",
+      "name": "Walter Marlow",
+      "portrait": {
+        "face": {
+          "age": "elder",
+          "hair": "long"
+        }
+      }
+    },
+    {
+      "id": "Beatrix",
+      "label": "Beatrix",
+      "name": "Beatrix Marlow",
+      "portrait": {
+        "face": {
+          "age": "elder",
+          "hair": "short"
+        }
+      }
+    },
+    {
+      "id": "Conrad",
+      "label": "Conrad",
+      "name": "Conrad Marlow",
+      "portrait": {
+        "face": {
+          "age": "elder",
+          "hair": "long"
+        }
+      }
+    },
+    {
+      "id": "Dora",
+      "label": "Dora",
+      "name": "Dora Marlow",
+      "portrait": {
+        "face": {
+          "age": "elder",
+          "hair": "long"
+        }
+      }
+    },
+    {
+      "id": "Emil",
+      "label": "Emil",
+      "name": "Emil Marlow",
+      "portrait": {
+        "face": {
+          "age": "elder",
+          "hair": "bun"
+        }
+      }
+    },
+    {
+      "id": "Flora",
+      "label": "Flora",
+      "name": "Flora Marlow",
+      "portrait": {
+        "face": {
+          "age": "elder",
+          "hair": "bun"
+        }
+      }
+    },
+    {
+      "id": "Gustav",
+      "label": "Gustav",
+      "name": "Gustav Marlow",
+      "portrait": {
+        "face": {
+          "age": "elder",
+          "hair": "curly"
+        }
+      }
+    },
+    {
+      "id": "Hazel",
+      "label": "Hazel",
+      "name": "Hazel Marlow",
+      "portrait": {
+        "face": {
+          "age": "adult",
+          "hair": "short"
+        }
+      }
+    },
+    {
+      "id": "Ivor",
+      "label": "Ivor",
+      "name": "Ivor Marlow",
+      "portrait": {
+        "face": {
+          "age": "adult",
+          "hair": "long"
+        }
+      }
+    },
+    {
+      "id": "Jonas",
+      "label": "Jonas",
+      "name": "Jonas Marlow",
+      "portrait": {
+        "face": {
+          "age": "adult",
+          "hair": "long"
+        }
+      }
+    },
+    {
+      "id": "Kira",
+      "label": "Kira",
+      "name": "Kira Marlow",
+      "portrait": {
+        "face": {
+          "age": "adult",
+          "hair": "bun"
+        }
+      }
+    },
+    {
+      "id": "Lars",
+      "label": "Lars",
+      "name": "Lars Marlow",
+      "portrait": {
+        "face": {
+          "age": "adult",
+          "hair": "bun"
+        }
+      }
+    },
+    {
+      "id": "Mabel",
+      "label": "Mabel",
+      "name": "Mabel Marlow",
+      "portrait": {
+        "face": {
+          "age": "adult",
+          "hair": "curly"
+        }
+      }
+    },
+    {
+      "id": "Nils",
+      "label": "Nils",
+      "name": "Nils Marlow",
+      "portrait": {
+        "face": {
+          "age": "adult",
+          "hair": "curly"
+        }
+      }
+    },
+    {
+      "id": "Opal",
+      "label": "Opal",
+      "name": "Opal Marlow",
+      "portrait": {
+        "face": {
+          "age": "adult",
+          "hair": "braids"
+        }
+      }
+    },
+    {
+      "id": "Pascal",
+      "label": "Pascal",
+      "name": "Pascal Marlow",
+      "portrait": {
+        "face": {
+          "age": "adult",
+          "hair": "braids"
+        }
+      }
+    },
+    {
+      "id": "Quinn",
+      "label": "Quinn",
+      "name": "Quinn Marlow",
+      "portrait": {
+        "face": {
+          "age": "adult",
+          "hair": "spiky"
+        }
+      }
+    },
+    {
+      "id": "Rosa",
+      "label": "Rosa",
+      "name": "Rosa Marlow",
+      "portrait": {
+        "face": {
+          "age": "adult",
+          "hair": "spiky"
+        }
+      }
+    },
+    {
+      "id": "Stefan",
+      "label": "Stefan",
+      "name": "Stefan Marlow",
+      "portrait": {
+        "face": {
+          "age": "adult",
+          "hair": "short"
+        }
+      }
+    },
+    {
+      "id": "Tilda",
+      "label": "Tilda",
+      "name": "Tilda Marlow",
+      "portrait": {
+        "face": {
+          "age": "adult",
+          "hair": "short"
+        }
+      }
+    },
+    {
+      "id": "Ulric",
+      "label": "Ulric",
+      "name": "Ulric Marlow",
+      "portrait": {
+        "face": {
+          "age": "adult",
+          "hair": "long"
+        }
+      }
+    },
+    {
+      "id": "Vera",
+      "label": "Vera",
+      "name": "Vera Marlow",
+      "portrait": {
+        "face": {
+          "age": "adult",
+          "hair": "long"
+        }
+      }
+    },
+    {
+      "id": "Wim",
+      "label": "Wim",
+      "name": "Wim Marlow",
+      "portrait": {
+        "face": {
+          "age": "adult",
+          "hair": "bun"
+        }
+      }
+    },
+    {
+      "id": "Xenia",
+      "label": "Xenia",
+      "name": "Xenia Marlow",
+      "portrait": {
+        "face": {
+          "age": "adult",
+          "hair": "bun"
+        }
+      }
+    },
+    {
+      "id": "Yann",
+      "label": "Yann",
+      "name": "Yann Marlow",
+      "portrait": {
+        "face": {
+          "age": "adult",
+          "hair": "curly"
+        }
+      }
+    },
+    {
+      "id": "Zelda",
+      "label": "Zelda",
+      "name": "Zelda Marlow",
+      "portrait": {
+        "face": {
+          "age": "child",
+          "hair": "short"
+        }
+      }
+    },
+    {
+      "id": "Arno",
+      "label": "Arno",
+      "name": "Arno Marlow",
+      "portrait": {
+        "face": {
+          "age": "child",
+          "hair": "long"
+        }
+      }
+    },
+    {
+      "id": "Birgit",
+      "label": "Birgit",
+      "name": "Birgit Marlow",
+      "portrait": {
+        "face": {
+          "age": "child",
+          "hair": "bun"
+        }
+      }
+    },
+    {
+      "id": "Cleo",
+      "label": "Cleo",
+      "name": "Cleo Marlow",
+      "portrait": {
+        "face": {
+          "age": "child",
+          "hair": "curly"
+        }
+      }
+    },
+    {
+      "id": "Dag",
+      "label": "Dag",
+      "name": "Dag Marlow",
+      "portrait": {
+        "face": {
+          "age": "child",
+          "hair": "braids"
+        }
+      }
+    },
+    {
+      "id": "Elin",
+      "label": "Elin",
+      "name": "Elin Marlow",
+      "portrait": {
+        "face": {
+          "age": "child",
+          "hair": "spiky"
+        }
+      }
+    },
+    {
+      "id": "Finn",
+      "label": "Finn",
+      "name": "Finn Marlow",
+      "portrait": {
+        "face": {
+          "age": "child",
+          "hair": "short"
+        }
+      }
+    },
+    {
+      "id": "Gerda",
+      "label": "Gerda",
+      "name": "Gerda Marlow",
+      "portrait": {
+        "face": {
+          "age": "child",
+          "hair": "long"
+        }
+      }
+    },
+    {
+      "id": "Hugo",
+      "label": "Hugo",
+      "name": "Hugo Marlow",
+      "portrait": {
+        "face": {
+          "age": "child",
+          "hair": "bun"
+        }
+      }
+    },
+    {
+      "id": "Ines",
+      "label": "Ines",
+      "name": "Ines Marlow",
+      "portrait": {
+        "face": {
+          "age": "child",
+          "hair": "curly"
+        }
+      }
+    },
+    {
+      "id": "Jost",
+      "label": "Jost",
+      "name": "Jost Marlow",
+      "portrait": {
+        "face": {
+          "age": "child",
+          "hair": "braids"
+        }
+      }
+    },
+    {
+      "id": "Kaja",
+      "label": "Kaja",
+      "name": "Kaja Marlow",
+      "portrait": {
+        "face": {
+          "age": "child",
+          "hair": "spiky"
+        }
+      }
+    },
+    {
+      "id": "Leif",
+      "label": "Leif",
+      "name": "Leif Marlow",
+      "portrait": {
+        "face": {
+          "age": "child",
+          "hair": "short"
+        }
+      }
+    },
+    {
+      "id": "Mira",
+      "label": "Mira",
+      "name": "Mira Marlow",
+      "portrait": {
+        "face": {
+          "age": "child",
+          "hair": "long"
+        }
+      }
+    },
+    {
+      "id": "Noel",
+      "label": "Noel",
+      "name": "Noel Marlow",
+      "portrait": {
+        "face": {
+          "age": "child",
+          "hair": "bun"
+        }
+      }
+    },
+    {
+      "id": "Oda",
+      "label": "Oda",
+      "name": "Oda Marlow",
+      "portrait": {
+        "face": {
+          "age": "child",
+          "hair": "curly"
+        }
+      }
+    },
+    {
+      "id": "Per",
+      "label": "Per",
+      "name": "Per Marlow",
+      "portrait": {
+        "face": {
+          "age": "child",
+          "hair": "braids"
+        }
+      }
+    },
+    {
+      "id": "Runa",
+      "label": "Runa",
+      "name": "Runa Marlow",
+      "portrait": {
+        "face": {
+          "age": "child",
+          "hair": "spiky"
+        }
+      }
+    },
+    {
+      "id": "Sven",
+      "label": "Sven",
+      "name": "Sven Marlow",
+      "portrait": {
+        "face": {
+          "age": "child",
+          "hair": "short"
+        }
+      }
+    },
+    {
+      "id": "Thea",
+      "label": "Thea",
+      "name": "Thea Marlow",
+      "portrait": {
+        "face": {
+          "age": "child",
+          "hair": "long"
+        }
+      }
+    },
+    {
+      "id": "Ugo",
+      "label": "Ugo",
+      "name": "Ugo Marlow",
+      "portrait": {
+        "face": {
+          "age": "child",
+          "hair": "bun"
+        }
+      }
+    },
+    {
+      "id": "Vida",
+      "label": "Vida",
+      "name": "Vida Marlow",
+      "portrait": {
+        "face": {
+          "age": "child",
+          "hair": "curly"
+        }
+      }
+    },
+    {
+      "id": "Wolf",
+      "label": "Wolf",
+      "name": "Wolf Marlow",
+      "portrait": {
+        "face": {
+          "age": "child",
+          "hair": "braids"
+        }
+      }
+    },
+    {
+      "id": "Ylva",
+      "label": "Ylva",
+      "name": "Ylva Marlow",
+      "portrait": {
+        "face": {
+          "age": "child",
+          "hair": "spiky"
+        }
+      }
+    },
+    {
+      "id": "Zeno",
+      "label": "Zeno",
+      "name": "Zeno Marlow",
+      "portrait": {
+        "face": {
+          "age": "child",
+          "hair": "short"
+        }
+      }
+    },
+    {
+      "id": "Anke",
+      "label": "Anke",
+      "name": "Anke Marlow",
+      "portrait": {
+        "face": {
+          "age": "child",
+          "hair": "long"
+        }
+      }
+    },
+    {
+      "id": "Bram",
+      "label": "Bram",
+      "name": "Bram Marlow",
+      "portrait": {
+        "face": {
+          "age": "child",
+          "hair": "bun"
+        }
+      }
+    },
+    {
+      "id": "MarlowPrimary",
+      "label": "Marlow Primary",
+      "name": "Marlow Primary School",
+      "portrait": {
+        "building": "school",
+        "color": "#b5651d"
+      }
+    }
+  ],
+  "facts": [
+    [
+      "Agnes",
+      "isSpouseOf",
+      "Walter"
+    ],
+    [
+      "Agnes",
+      "isParentOf",
+      "Beatrix"
+    ],
+    [
+      "Beatrix",
+      "isChildOf",
+      "Walter"
+    ],
+    [
+      "Beatrix",
+      "isSpouseOf",
+      "Conrad"
+    ],
+    [
+      "Agnes",
+      "isParentOf",
+      "Dora"
+    ],
+    [
+      "Dora",
+      "isChildOf",
+      "Walter"
+    ],
+    [
+      "Dora",
+      "isSpouseOf",
+      "Emil"
+    ],
+    [
+      "Agnes",
+      "isParentOf",
+      "Flora"
+    ],
+    [
+      "Flora",
+      "isChildOf",
+      "Walter"
+    ],
+    [
+      "Flora",
+      "isSpouseOf",
+      "Gustav"
+    ],
+    [
+      "Beatrix",
+      "isParentOf",
+      "Hazel"
+    ],
+    [
+      "Hazel",
+      "isChildOf",
+      "Conrad"
+    ],
+    [
+      "Hazel",
+      "isSpouseOf",
+      "Ivor"
+    ],
+    [
+      "Beatrix",
+      "isParentOf",
+      "Jonas"
+    ],
+    [
+      "Jonas",
+      "isChildOf",
+      "Conrad"
+    ],
+    [
+      "Jonas",
+      "isSpouseOf",
+      "Kira"
+    ],
+    [
+      "Beatrix",
+      "isParentOf",
+      "Lars"
+    ],
+    [
+      "Lars",
+      "isChildOf",
+      "Conrad"
+    ],
+    [
+      "Lars",
+      "isSpouseOf",
+      "Mabel"
+    ],
+    [
+      "Dora",
+      "isParentOf",
+      "Nils"
+    ],
+    [
+      "Nils",
+      "isChildOf",
+      "Emil"
+    ],
+    [
+      "Nils",
+      "isSpouseOf",
+      "Opal"
+    ],
+    [
+      "Dora",
+      "isParentOf",
+      "Pascal"
+    ],
+    [
+      "Pascal",
+      "isChildOf",
+      "Emil"
+    ],
+    [
+      "Pascal",
+      "isSpouseOf",
+      "Quinn"
+    ],
+    [
+      "Dora",
+      "isParentOf",
+      "Rosa"
+    ],
+    [
+      "Rosa",
+      "isChildOf",
+      "Emil"
+    ],
+    [
+      "Rosa",
+      "isSpouseOf",
+      "Stefan"
+    ],
+    [
+      "Flora",
+      "isParentOf",
+      "Tilda"
+    ],
+    [
+      "Tilda",
+      "isChildOf",
+      "Gustav"
+    ],
+    [
+      "Tilda",
+      "isSpouseOf",
+      "Ulric"
+    ],
+    [
+      "Flora",
+      "isParentOf",
+      "Vera"
+    ],
+    [
+      "Vera",
+      "isChildOf",
+      "Gustav"
+    ],
+    [
+      "Vera",
+      "isSpouseOf",
+      "Wim"
+    ],
+    [
+      "Flora",
+      "isParentOf",
+      "Xenia"
+    ],
+    [
+      "Xenia",
+      "isChildOf",
+      "Gustav"
+    ],
+    [
+      "Xenia",
+      "isSpouseOf",
+      "Yann"
+    ],
+    [
+      "Hazel",
+      "isParentOf",
+      "Zelda"
+    ],
+    [
+      "Zelda",
+      "isChildOf",
+      "Ivor"
+    ],
+    [
+      "Zelda",
+      "attends",
+      "MarlowPrimary"
+    ],
+    [
+      "Hazel",
+      "isParentOf",
+      "Arno"
+    ],
+    [
+      "Arno",
+      "isChildOf",
+      "Ivor"
+    ],
+    [
+      "Arno",
+      "attends",
+      "MarlowPrimary"
+    ],
+    [
+      "Hazel",
+      "isParentOf",
+      "Birgit"
+    ],
+    [
+      "Birgit",
+      "isChildOf",
+      "Ivor"
+    ],
+    [
+      "Birgit",
+      "attends",
+      "MarlowPrimary"
+    ],
+    [
+      "Jonas",
+      "isParentOf",
+      "Cleo"
+    ],
+    [
+      "Cleo",
+      "isChildOf",
+      "Kira"
+    ],
+    [
+      "Cleo",
+      "attends",
+      "MarlowPrimary"
+    ],
+    [
+      "Jonas",
+      "isParentOf",
+      "Dag"
+    ],
+    [
+      "Dag",
+      "isChildOf",
+      "Kira"
+    ],
+    [
+      "Dag",
+      "attends",
+      "MarlowPrimary"
+    ],
+    [
+      "Jonas",
+      "isParentOf",
+      "Elin"
+    ],
+    [
+      "Elin",
+      "isChildOf",
+      "Kira"
+    ],
+    [
+      "Elin",
+      "attends",
+      "MarlowPrimary"
+    ],
+    [
+      "Lars",
+      "isParentOf",
+      "Finn"
+    ],
+    [
+      "Finn",
+      "isChildOf",
+      "Mabel"
+    ],
+    [
+      "Finn",
+      "attends",
+      "MarlowPrimary"
+    ],
+    [
+      "Lars",
+      "isParentOf",
+      "Gerda"
+    ],
+    [
+      "Gerda",
+      "isChildOf",
+      "Mabel"
+    ],
+    [
+      "Gerda",
+      "attends",
+      "MarlowPrimary"
+    ],
+    [
+      "Lars",
+      "isParentOf",
+      "Hugo"
+    ],
+    [
+      "Hugo",
+      "isChildOf",
+      "Mabel"
+    ],
+    [
+      "Hugo",
+      "attends",
+      "MarlowPrimary"
+    ],
+    [
+      "Nils",
+      "isParentOf",
+      "Ines"
+    ],
+    [
+      "Ines",
+      "isChildOf",
+      "Opal"
+    ],
+    [
+      "Ines",
+      "attends",
+      "MarlowPrimary"
+    ],
+    [
+      "Nils",
+      "isParentOf",
+      "Jost"
+    ],
+    [
+      "Jost",
+      "isChildOf",
+      "Opal"
+    ],
+    [
+      "Jost",
+      "attends",
+      "MarlowPrimary"
+    ],
+    [
+      "Nils",
+      "isParentOf",
+      "Kaja"
+    ],
+    [
+      "Kaja",
+      "isChildOf",
+      "Opal"
+    ],
+    [
+      "Kaja",
+      "attends",
+      "MarlowPrimary"
+    ],
+    [
+      "Pascal",
+      "isParentOf",
+      "Leif"
+    ],
+    [
+      "Leif",
+      "isChildOf",
+      "Quinn"
+    ],
+    [
+      "Leif",
+      "attends",
+      "MarlowPrimary"
+    ],
+    [
+      "Pascal",
+      "isParentOf",
+      "Mira"
+    ],
+    [
+      "Mira",
+      "isChildOf",
+      "Quinn"
+    ],
+    [
+      "Mira",
+      "attends",
+      "MarlowPrimary"
+    ],
+    [
+      "Pascal",
+      "isParentOf",
+      "Noel"
+    ],
+    [
+      "Noel",
+      "isChildOf",
+      "Quinn"
+    ],
+    [
+      "Noel",
+      "attends",
+      "MarlowPrimary"
+    ],
+    [
+      "Rosa",
+      "isParentOf",
+      "Oda"
+    ],
+    [
+      "Oda",
+      "isChildOf",
+      "Stefan"
+    ],
+    [
+      "Oda",
+      "attends",
+      "MarlowPrimary"
+    ],
+    [
+      "Rosa",
+      "isParentOf",
+      "Per"
+    ],
+    [
+      "Per",
+      "isChildOf",
+      "Stefan"
+    ],
+    [
+      "Per",
+      "attends",
+      "MarlowPrimary"
+    ],
+    [
+      "Rosa",
+      "isParentOf",
+      "Runa"
+    ],
+    [
+      "Runa",
+      "isChildOf",
+      "Stefan"
+    ],
+    [
+      "Runa",
+      "attends",
+      "MarlowPrimary"
+    ],
+    [
+      "Tilda",
+      "isParentOf",
+      "Sven"
+    ],
+    [
+      "Sven",
+      "isChildOf",
+      "Ulric"
+    ],
+    [
+      "Sven",
+      "attends",
+      "MarlowPrimary"
+    ],
+    [
+      "Tilda",
+      "isParentOf",
+      "Thea"
+    ],
+    [
+      "Thea",
+      "isChildOf",
+      "Ulric"
+    ],
+    [
+      "Thea",
+      "attends",
+      "MarlowPrimary"
+    ],
+    [
+      "Tilda",
+      "isParentOf",
+      "Ugo"
+    ],
+    [
+      "Ugo",
+      "isChildOf",
+      "Ulric"
+    ],
+    [
+      "Ugo",
+      "attends",
+      "MarlowPrimary"
+    ],
+    [
+      "Vera",
+      "isParentOf",
+      "Vida"
+    ],
+    [
+      "Vida",
+      "isChildOf",
+      "Wim"
+    ],
+    [
+      "Vida",
+      "attends",
+      "MarlowPrimary"
+    ],
+    [
+      "Vera",
+      "isParentOf",
+      "Wolf"
+    ],
+    [
+      "Wolf",
+      "isChildOf",
+      "Wim"
+    ],
+    [
+      "Wolf",
+      "attends",
+      "MarlowPrimary"
+    ],
+    [
+      "Vera",
+      "isParentOf",
+      "Ylva"
+    ],
+    [
+      "Ylva",
+      "isChildOf",
+      "Wim"
+    ],
+    [
+      "Ylva",
+      "attends",
+      "MarlowPrimary"
+    ],
+    [
+      "Xenia",
+      "isParentOf",
+      "Zeno"
+    ],
+    [
+      "Zeno",
+      "isChildOf",
+      "Yann"
+    ],
+    [
+      "Zeno",
+      "attends",
+      "MarlowPrimary"
+    ],
+    [
+      "Xenia",
+      "isParentOf",
+      "Anke"
+    ],
+    [
+      "Anke",
+      "isChildOf",
+      "Yann"
+    ],
+    [
+      "Anke",
+      "attends",
+      "MarlowPrimary"
+    ],
+    [
+      "Xenia",
+      "isParentOf",
+      "Bram"
+    ],
+    [
+      "Bram",
+      "isChildOf",
+      "Yann"
+    ],
+    [
+      "Bram",
+      "attends",
+      "MarlowPrimary"
+    ]
+  ],
+  "rules": {
+    "inverse": true,
+    "symmetric": true,
+    "chain": true,
+    "domain": true,
+    "disjoint": true,
+    "subproperty": true,
+    "transitive": true,
+    "subclass": true
+  },
+  "uses": {
+    "isAncestorOf": true,
+    "isGrandparentOf": true
+  },
+  "settings": {
+    "BigSchoolMinSize": 20
+  },
+  "views": [
+    "FamilyTree",
+    "Graph",
+    "Board",
+    "OntologyEditor",
+    "PostgresTables"
+  ],
+  "picture": {
+    "emoji": "🌳"
+  }
+}

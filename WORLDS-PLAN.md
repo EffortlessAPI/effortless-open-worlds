@@ -35,7 +35,7 @@ Steps:
 - [x] `testing/app/one-app.test.mjs` fails if `/v1/`, `LEGACY_STOP` or the old tabs come back. A world saved before is read in
       today's words by `app/lib/upgrades.mjs` (the one place: the rename adds its entries there).
 
-Open: `/v2/` stays in the addresses of the pages for now (every film and 170 tests name them). It can be dropped in one
+Open: `/` stays in the addresses of the pages for now (every film and 170 tests name them). It can be dropped in one
 mechanical step once nothing else is moving.
 
 ## 2. Two ways of reasoning, said as what they are (the scale story, with nothing to explain away)

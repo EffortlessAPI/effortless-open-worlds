@@ -1,7 +1,7 @@
 // A rider whose ride is over has it cleared from them by the Fair page (owner, 2026-12-20: "When a player finishes a ride, it needs to remove that ride
 // from them. They're not watching it any more"; asked whether the Fair page or the server should do it: "The fair page should clear it"). The world
 // concludes who has finished (FinishedRide, by the derived seconds left at its own clock); the page then states that they have ridden the ride and
-// takes back their riding it and its start (clearFinished in v2/fair/fair.js). A rider still on the ride keeps it until their time is up.
+// takes back their riding it and its start (clearFinished in fair/fair.js). A rider still on the ride keeps it until their time is up.
 //
 // Run: node --test testing/app/fair-finished-ride-cleared.test.mjs        (port 44165)
 import test from 'node:test';
@@ -27,7 +27,7 @@ const startOf = (world, who) => world.values.find((v) => v.individual === who &&
 test('the Fair page clears a finished ride from its rider: ridden, riding it no more, no start; a rider still on keeps it until their time is up', { timeout: 300000 }, async () => {
   const port = 44165, app = await startApp({ port, engine: 'typescript', env: { RULEBOOK_PATH: familyFair() } });
   const edit = (...ops) => app.api('POST', '/api/world/edit', { ops });
-  const page = await openPage(`http://127.0.0.1:${port}/v2/fair/`);
+  const page = await openPage(`http://127.0.0.1:${port}/fair/`);
   try {
     // The world's clock stopped at 15:00: Ivy started the Comet (30 s) 40 s ago, so her ride is over; Leo started it 10 s ago and has 20 s left.
     await edit({ op: 'clock', running: false, at: '2026-12-20T15:00:00Z' },

@@ -1,7 +1,7 @@
 // The street has music, a tune for each part of its day (owner, 2026-12-19: "Let's give the UI music. A track for each part of the day."), and its
 // picture ends at the road down its right side (the same day, of the strip of ground to the right of that road: "This right margin can be clipped").
 //
-// The tunes are notes written in app/public/v2/street/scene/music.js and played by the browser's own synthesiser: nothing is loaded. A browser plays
+// The tunes are notes written in app/public/street/scene/music.js and played by the browser's own synthesiser: nothing is loaded. A browser plays
 // nothing unasked, so the music is off until the note button is pressed. What is held here: every part of the day has a track of four bars, the part
 // follows the clock, the button switches the music and says which tune plays in the world's own page words, and the choice is the person's (the
 // browser's), no row of the world.
@@ -12,7 +12,7 @@ import assert from 'node:assert/strict';
 import { startApp } from '../her-app/lib.mjs';
 import { worldOf } from './world.mjs';
 import { openPage } from './browser.mjs';
-import { PARTS, TRACKS, partOf } from '../../app/public/v2/street/scene/music.js';
+import { PARTS, TRACKS, partOf } from '../../app/public/street/scene/music.js';
 
 test('every part of the day has a track of four bars of eight steps, and the day goes through every part', () => {
   assert.deepEqual(Object.keys(TRACKS).sort(), [...PARTS].sort(), 'a track for each part, and no other');
@@ -28,7 +28,7 @@ test('every part of the day has a track of four bars of eight steps, and the day
 
 test('the street: the note button switches the music, the tune follows the clock, and the picture ends at the road down its right side', async () => {
   const app = await startApp({ engine: 'typescript', port: 43896 });
-  const page = await openPage('http://127.0.0.1:43896/v2/street/');
+  const page = await openPage('http://127.0.0.1:43896/street/');
   try {
     const texts = (await worldOf(app)).texts;
     const button = `document.getElementById('street-music')`;

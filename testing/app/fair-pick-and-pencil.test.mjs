@@ -25,7 +25,7 @@ const picked = `[...document.querySelectorAll('.thing.picked')].map((el) => el.d
 
 test('a click picks a person, a ride or a stand; its pencil opens its card', { timeout: 300000 }, async () => {
   const app = await startApp({ port: 44044, env: { RULEBOOK_PATH: familyFair() } });
-  const page = await openPage('http://127.0.0.1:44044/v2/fair/');
+  const page = await openPage('http://127.0.0.1:44044/fair/');
   try {
     await page.size(1500, 820);
     await page.until('window.fair?.plan() && document.querySelectorAll(".ride").length === 3 && document.querySelectorAll(".person").length === 5', 'the fair');

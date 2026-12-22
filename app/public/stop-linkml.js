@@ -1,4 +1,4 @@
-// The left side of the stop LinkML (v2/stop-linkml.html?stop=<StopId>). Nothing about LinkML is decided here: the
+// The left side of the stop LinkML (stop-linkml.html?stop=<StopId>). Nothing about LinkML is decided here: the
 // schema and the data are what the catalog's rulebook-to-linkml writes from the live rows of the stop's form (the
 // server's linkml-export job, the one the header's More starts), and Apply the text sends the data back through
 // linkml-to-rulebook (the linkml-import job), as an uploaded data file goes. The data is the whole data.

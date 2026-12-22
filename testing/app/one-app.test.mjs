@@ -35,19 +35,21 @@ test('nothing of the previous app is in the source', () => {
   for (const word of ['V1', 'TABS', 'peekOpen', 'to-v2', 'data-app', 'withFrom']) assert.ok(!new RegExp(`\\b${word}\\b`).test(header), `the header says nothing of ${word}`);
   assert.ok(!/data-app|peek|\.to-v2|\.flip\b|\.coin\b/.test(looks), 'and its styles nothing of the tabs, the second colour or the peek panel');
   const catalog = read('worlds/administration.world.json');
-  assert.ok(!catalog.includes('/v1/'), 'the catalog names no page under /v1/');
+  assert.ok(!catalog.includes('/v1/') && !catalog.includes('/v2/'), 'the catalog names no page under /v1/ or /v2/');
+  assert.ok(!fs.existsSync(path.join(PROJECT, 'app/public/v2')), 'the pages are app/public/ itself: there is no v2 folder (2026-12-22: with one app, a version in its addresses said there was another)');
+  assert.ok(!/['"`]\/v2\//.test(server) && !/['"`]\/v2\//.test(header), 'and neither the server nor the header names an address under /v2/');
 });
 
 test('the old addresses answer nothing, and the pages a view frames answer at their own', { timeout: 5 * 60 * 1000 }, async () => {
   const app = await startApp({ engine: 'typescript', port: PORT });
   try {
     const at = async (url) => { const r = await fetch(`http://localhost:${PORT}${url}`, { redirect: 'manual' }); return r.status; };
-    for (const gone of ['/v1/', '/v1/index.html', '/v1/admin.html', '/v1/admin.html?frame=editor', '/v1/versions.html', '/index.html', '/index.html?frame=editor', '/sdlaf.html', '/owl.html'])
+    for (const gone of ['/v1/', '/v1/index.html', '/v1/admin.html', '/v1/admin.html?frame=editor', '/v1/versions.html', '/sdlaf.html', '/owl.html', '/v2/', '/v2/?stop=street', '/v2/street/', '/v2/graph.html?frame=graph', '/v2/worlds.html'])
       assert.equal(await at(gone), 404, `${gone} is gone: no page, no redirect`);
-    for (const here of ['/admin.html?frame=editor', '/concepts.html?frame=editor', '/versions.html', '/file.html', '/v2/?stop=street', '/v2/graph.html?frame=graph'])
+    for (const here of ['/', '/index.html', '/admin.html?frame=editor', '/concepts.html?frame=editor', '/versions.html', '/file.html', '/?stop=street', '/street/', '/graph.html?frame=graph'])
       assert.equal(await at(here), 200, `${here} answers`);
     const pages = Object.fromEntries((await app.api('GET', '/api/visualizers')).visualizers.map((v) => [v.id, v.page]));
-    for (const [id, page] of Object.entries(pages)) assert.ok(!String(page).startsWith('/v1/'), `${id} is at ${page}`);
+    for (const [id, page] of Object.entries(pages)) assert.ok(!/^\/v[12]\//.test(String(page)), `${id} is at ${page}`);
   } finally { app.stop(); }
 });
 
@@ -56,10 +58,12 @@ test('a catalog saved before is read in today\'s words: its pages lose /v1/, and
   const saved = { Statements: [
     { StatementId: 'OntologyEditor|hasPage|/v1/admin.html?frame=editor', Subject: 'OntologyEditor', Property: 'hasPage', ObjectThing: null, ObjectValue: '/v1/admin.html?frame=editor', IsStated: true },
     { StatementId: 'Street|hasPage|/v2/street/', Subject: 'Street', Property: 'hasPage', ObjectThing: null, ObjectValue: '/v2/street/', IsStated: true },
+    { StatementId: 'Hosted|hasPage|https://a.example.org/v2/', Subject: 'Hosted', Property: 'hasPage', ObjectThing: null, ObjectValue: 'https://a.example.org/v2/', IsStated: true },
     { StatementId: 'Otto|hasAddress|/v1/ Main St', Subject: 'Otto', Property: 'hasAddress', ObjectThing: null, ObjectValue: '/v1/ Main St', IsStated: true }] };
   const now = upgraded(structuredClone(saved)).Statements;
   assert.deepEqual([now[0].ObjectValue, now[0].StatementId], ['/admin.html?frame=editor', 'OntologyEditor|hasPage|/admin.html?frame=editor']);
-  assert.deepEqual(now.slice(1), saved.Statements.slice(1), 'a page of today and a fact that is no page are as they were saved');
+  assert.deepEqual([now[1].ObjectValue, now[1].StatementId], ['/street/', 'Street|hasPage|/street/'], 'and /v2/ (2026-12-22)');
+  assert.deepEqual(now.slice(2), saved.Statements.slice(2), 'a page of another site and a fact that is no page are as they were saved');
 
   // ...and through the site. An administrator saves a catalog; its rows in the database are then put as a catalog saved before 2026-12-22
   // says them (/v1/ in front of the page), and a site started on that database reads it: the view's page is where it is now, and answers.

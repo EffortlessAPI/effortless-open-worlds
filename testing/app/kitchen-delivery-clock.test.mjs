@@ -74,7 +74,7 @@ test('the world works out which van is late, how many minutes, and what it puts 
 
 test('the Kitchen draws the delivery: the wall clock, a van sign that says when it is due and how late, a banner, and the button that says it arrived', { timeout: 240000 }, async () => {
   const port = 44059, app = await startApp({ port, env: { RULEBOOK_PATH: world() } });
-  const page = await openPage(`http://127.0.0.1:${port}/v2/kitchen/`);
+  const page = await openPage(`http://127.0.0.1:${port}/kitchen/`);
   try {
     await page.until('window.kitchen?.plan() && document.querySelectorAll(".van").length === 2 && !document.getElementById("late").hidden', 'the late banner');
     assert.equal(await page.run('document.querySelector("#wall-clock .wall-clock-digits").textContent'), '5:40 pm', 'the wall clock says the world\'s time');

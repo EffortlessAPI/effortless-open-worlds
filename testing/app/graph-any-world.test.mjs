@@ -2,7 +2,7 @@
 // so that it just groups things by their is-a type - rather than in a grid. The graph is not visualizer specific ... I want to be able to tackle
 // lots of different domains"). Until this date only a link whose property has a Lineage (is parent of) placed anybody, so a world with no family
 // stood in rows of six in the order it was written. Now a stated link points down the picture, things of one type share a row and stand together,
-// and the classes stand under everybody, broader under narrower (layout in v2/graph.js). And a line between two of the top row bows above it:
+// and the classes stand under everybody, broader under narrower (layout in graph.js). And a line between two of the top row bows above it:
 // the picture is made to hold it and its words (owner: "the edge connecting them and the label is off the top of the screen").
 //
 // Run: node --test testing/app/graph-any-world.test.mjs
@@ -26,7 +26,7 @@ function garage() {
 
 test('Rosa\'s Garage stands by what points at what and by type, the classes under it all, and nothing drawn is cut off', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT, env: { RULEBOOK_PATH: garage() } });
-  const page = await openPage(`http://127.0.0.1:${PORT}/v2/graph.html?frame=graph&backend=typescript`);
+  const page = await openPage(`http://127.0.0.1:${PORT}/graph.html?frame=graph&backend=typescript`);
   try {
     await page.size(1000, 1400);
     await page.until(`document.querySelector('#graph [data-node="Rosa"]') && document.querySelector('#graph [data-node="Bay1"]') && document.querySelector('#graph [data-node="class:Vehicle"]')`, 'the graph');

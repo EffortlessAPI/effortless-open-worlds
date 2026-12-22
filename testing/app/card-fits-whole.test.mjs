@@ -21,7 +21,7 @@ function world() {
 
 for (const [port, W, H, label] of [[43477, 1800, 979, 'the film\'s size'], [43478, 1400, 640, 'a short window (the card is scaled to the room)']]) test(`the Comet's card is whole at ${label}: inside the frame, title and every row in view`, { timeout: 300000 }, async () => {
   const app = await startApp({ port, env: { RULEBOOK_PATH: world() } });
-  const page = await openPage(`http://127.0.0.1:${port}/v2/?stop=Fair`);
+  const page = await openPage(`http://127.0.0.1:${port}/?stop=Fair`);
   try {
     await page.size(W, H);
     await page.until(`location.href.startsWith('http') && document.readyState === 'complete'`, 'the page');

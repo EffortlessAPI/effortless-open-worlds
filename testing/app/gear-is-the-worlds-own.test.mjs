@@ -14,7 +14,7 @@ import { Workspace } from '../../app/lib/workspace.mjs';
 import { openPage } from './browser.mjs';
 
 // (world-tools.js is a page's script that also answers Node: read as the page reads it, since the app's folder is a package of ES modules)
-const WorldTools = (() => { const module = { exports: {} }; new Function('module', fs.readFileSync(path.join(PROJECT, 'app/public/v2/world-tools.js'), 'utf8'))(module); return module.exports; })();
+const WorldTools = (() => { const module = { exports: {} }; new Function('module', fs.readFileSync(path.join(PROJECT, 'app/public/world-tools.js'), 'utf8'))(module); return module.exports; })();
 function world(file) {
   const hubPath = path.join(tempDir('gear-'), 'effortless-rulebook.json');
   fs.copyFileSync(committedHub(), hubPath);
@@ -40,7 +40,7 @@ test('The Platform\'s gear: its own groups, the rules where they work, no family
     assert.deepEqual(byLabel('Pictures').rules.map((r) => r.id), ['rule:inverse', 'rule:domain']);
     assert.ok(byLabel('Stories').facts.some((p) => p.id === 'canPartlyShow'));
     // In the page: the gear of the world's bar on the Board, Advanced
-    const page = await openPage(`http://127.0.0.1:${port}/v2/board/`, { timeoutMs: 60000 });
+    const page = await openPage(`http://127.0.0.1:${port}/board/`, { timeoutMs: 60000 });
     try {
       await page.size(1500, 900);
       await page.until(`document.querySelector('#world-bar iframe')?.contentDocument?.getElementById('props-open')`, 'the bar\'s gear');

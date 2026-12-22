@@ -366,8 +366,8 @@ if (FRONT) {
     try { const r = await people.join({ email: req.body?.email, name: req.body?.name, role: MEMBER }); res.json({ joined: r.created, mode: signIn.mode }); } catch (e) { res.status(400).json({ error: e.message }); }
   });
   app.use(signIn.middleware);
-  // The sign-in reads its session only under /api. A page is the admin's too (their world runs in the site itself: /v2/ and every page of it), so for a
-  // page the session is read here, from the seed's own cookie, by the seed's own readSession. (Owner, 2026-12-15: "The world is not opening": /v2/ sent a
+  // The sign-in reads its session only under /api. A page is the admin's too (their world runs in the site itself: / and every page of it), so for a
+  // page the session is read here, from the seed's own cookie, by the seed's own readSession. (Owner, 2026-12-15: "The world is not opening": / sent a
   // signed-in admin home.)
   app.use(async (req, res, next) => {
     if (req.signIn || req.path.startsWith('/api/')) return next();
@@ -378,7 +378,7 @@ if (FRONT) {
     } catch (e) { next(e); }
   });
   const FRONT_API = [/^\/api\/health$/, /^\/api\/frame$/, /^\/api\/home$/, /^\/api\/worlds(\/|$)/, /^\/api\/houses\/[^/]+(\/engine|\/world-file)?$/, /^\/api\/copies\//];
-  const FRONT_PAGES = ['/worlds', '/v2/worlds.html', '/v2/world.html'];
+  const FRONT_PAGES = ['/worlds', '/worlds.html', '/world.html'];
   app.use((req, res, next) => {
     if (siteAsks(req)) return next();                   // whose worlds run in the site itself: every page and route is theirs
     if (req.path.startsWith('/api/')) return FRONT_API.some((re) => re.test(req.path)) ? next() : res.status(403).json({ error: 'This site keeps worlds for the people who sign in, and runs none itself: open a house to change a world.' });
@@ -406,7 +406,7 @@ const action = (fn) => route((req) => write(async () => {
 // (The front's door is drawn before anybody is signed in: its few words are said here, with the health check, which is open.) The landing page around the
 // door (owner, 2026-12-15: the designer's own landing page, with its film and its shorts) is every PageTexts row whose key starts landing-: a short more is
 // a row (landing-short-<n>-title and -url), never code.
-const DOOR_WORDS = ['brand', 'brand-v2', 'home-join-title', 'home-join-hint', 'home-join-go', 'home-join-done'];
+const DOOR_WORDS = ['brand', 'brand-tagline', 'home-join-title', 'home-join-hint', 'home-join-go', 'home-join-done'];
 const doorWords = () => ({ ...Object.fromEntries(DOOR_WORDS.map((k) => [k, explainer.text(k)])),
   ...Object.fromEntries(ws.rows('PageTexts').filter((r) => r.PageTextId.startsWith('landing-')).map((r) => [r.PageTextId, r.Text])) });
 // The landing page's tour of the ten forms is the Stops rows themselves (owner, 2026-12-17: "a full how to on the world"), never a second list of them.
@@ -539,7 +539,7 @@ async function bootChecks() {
     }],
   ]);
   await step('moving-in', [[explainer.text('boot-part-street'), async () => {
-    if (!fs.existsSync(path.join(HERE, 'public', 'v2', 'street', 'street.js'))) throw new Error('the street\'s pages are not in this copy');
+    if (!fs.existsSync(path.join(HERE, 'public', 'street', 'street.js'))) throw new Error('the street\'s pages are not in this copy');
     await worldNow({ get: () => undefined, query: {} });
   }]]);
   BOOT.done = true;
@@ -562,7 +562,7 @@ app.post('/api/facts', action((req, engine) => explainer.addFact(engine, req.bod
 app.post('/api/rules/:id/switch', action((req) => explainer.switchRule(req.params.id, !!req.body.on)));
 app.post('/api/scenarios/:id/run', action((req, engine) => explainer.runScenario(engine, req.params.id)));
 app.post('/api/conformance', route(() => engines.compare()));
-// The line of stops, where the app opens: the rulebook's Stops rows in their order (/v2/ draws one; the
+// The line of stops, where the app opens: the rulebook's Stops rows in their order (/ draws one; the
 // header of a stop draws the line). A rulebook with no stops says so.
 app.get('/api/stops', route(async (req) => {
   const stops = (await engineOf(req).read('Stops', ['StopId', 'Number', 'Name', 'Label', 'ChipLabel', 'Shows', 'Adds', 'EditorPath', 'Form', 'FileKind', 'OpensAlone'])).sort((a, b) => a.Number - b.Number);
@@ -1455,7 +1455,7 @@ async function worldNow(req) {
     // (the world's own clock, as the engine computed it: its now (WorldNow) at the instant `at` outside it, and its fields)
     clock: facts.clock,
     engine: facts.by, ms: facts.ms,
-    // (each engine's name as the pages show it: what a page says while one of them computes the world, v2/computing.js)
+    // (each engine's name as the pages show it: what a page says while one of them computes the world, computing.js)
     engineLabels: Object.fromEntries(ws.rows('Engines').map((e) => [e.EngineId, explainer.text(`engine-short-${e.EngineId}`)])),
     unsaved: ws.changes().total, conflict: conflict(), version: ws.rulebookVersion(), hash: contentHash(ws.hub, ws.saved),
   };
@@ -1962,8 +1962,8 @@ app.post('/api/versions/:number/switch', route((req) => write(async () => {
 // (an unsaved world that began as a mix says so on its house, until it is saved or discarded: a Save, a Discard and a Switch each begin a new baseline)
 let mixed = null;
 // ------------------------------------------------------------------ the front: people, their worlds, and a house opened in a copy of its own (SAAS-PLAN.md)
-// A person's worlds are streets of houses at home (/v2/worlds.html): each house a version of that world, a whole rulebook's rows. A house is opened in a copy
-// of the site started for it (lib/copies.mjs) and shown in a frame (/v2/world.html); what is saved in the copy is pulled and kept as the world's next
+// A person's worlds are streets of houses at home (/worlds.html): each house a version of that world, a whole rulebook's rows. A house is opened in a copy
+// of the site started for it (lib/copies.mjs) and shown in a frame (/world.html); what is saved in the copy is pulled and kept as the world's next
 // version; what is not saved goes with the copy. A new world starts from a template: the rulebook file's own version 1, or a version an admin marked.
 const whoIs = (req) => {
   const c = req.signIn?.claims;
@@ -2005,7 +2005,7 @@ async function fromCatalog(fn) {
 }
 // The visualizers the platform's catalog says can show the type of world these rows are: a stop's left side has one tab for each, the one the type opens in
 // first (catalog.mjs visualizersFor). A visualizer hosted outside the platform is shown once the catalog states its page (canShow), framed by the stop's page and
-// connected through its bridge (v2/bridge.js). pages: the page of every visualizer of the platform's own, so a stop knows its left side is a visualizer's
+// connected through its bridge (bridge.js). pages: the page of every visualizer of the platform's own, so a stop knows its left side is a visualizer's
 // whatever type of world is open.
 // The portraits of the other built-in worlds, to mix into this one (owner, 2026-12-20: "an add profile plus (to the portraits list) that brings up all of the
 // portraits from all of the other worlds. It would be great to be able to mix and match"): each world's own people and spare portraits, less any picture
@@ -2417,7 +2417,7 @@ app.post('/api/houses/open', route(async (req) => {
     });
   } catch (e) { throw new Error(fill(explainer.text('home-open-failed'), { reason: e.message })); }
   const at = { world: await slugOfWorld(who, facts.world), number: facts.number };
-  return copy === SITE ? { copy: SITE.id, url: '/v2/', site: true, at } : { copy: copy.id, url: `${copy.url}/v2/?ticket=${copy.ticket}`, at };
+  return copy === SITE ? { copy: SITE.id, url: '/index.html', site: true, at } : { copy: copy.id, url: `${copy.url}/index.html?ticket=${copy.ticket}`, at };
 }));
 // The page that shows the engine says it is still looked at, and asks for what was saved in it to be kept. Closing it is for going away for good (what is
 // not saved goes with it); going home leaves it running.
@@ -2664,16 +2664,18 @@ app.get('/world-tables/effortless-rulebook.rulebook.json', (req, res) => res.sen
 // The bare address is home (owner, 2026-12-14: "The landing page should show a single world version ... when they click it THEN and only then would it show
 // this full page"): the world's saved versions as houses, and a new world from a template. A house opens the line of stops.
 // (A copy has no home of its own: its houses are the front's. Its bare address, and the pages of versions, are the world.)
-if (AS_WORLD || ENGINE_ONLY) app.get(['/', '/v2/worlds.html', ...(AS_WORLD ? ['/versions.html'] : [])], (req, res) => res.redirect('/v2/'));
-app.get('/', (req, res) => res.redirect('/worlds'));
+if (AS_WORLD || ENGINE_ONLY) app.get(['/worlds.html', ...(AS_WORLD ? ['/versions.html'] : [])], (req, res) => res.redirect('/'));
+// The site's bare address is home; the page of a world's views is the same address with what to show (/?stop=<view>), or /index.html.
+// (A copy and the tests' one world have no home: their bare address is the page of views.)
+app.get('/', (req, res, next) => (AS_WORLD || ENGINE_ONLY || Object.keys(req.query).length ? next() : res.redirect('/worlds')));
 // Home is /worlds, and a house and the place in it are /worlds/<slug>/v<number>/<stop or page> (see worldSlugs). The page there is the one that frames the world
-// (v2/world.html): it opens the house the address names, wherever the world runs (a copy, or the site itself), and keeps the address where its person is.
+// (world.html): it opens the house the address names, wherever the world runs (a copy, or the site itself), and keeps the address where its person is.
 if (FRONT) {
-  app.get('/worlds', (req, res) => res.sendFile(path.join(HERE, 'public/v2/worlds.html')));
-  app.get(['/v2/worlds.html', '/v2/world.html'], (req, res) => res.redirect('/worlds'));
-  app.get(WORLD_ADDRESS, (req, res) => res.sendFile(path.join(HERE, 'public/v2/world.html')));
+  app.get('/worlds', (req, res) => res.sendFile(path.join(HERE, 'public/worlds.html')));
+  app.get(['/worlds.html', '/world.html'], (req, res) => res.redirect('/worlds'));
+  app.get(WORLD_ADDRESS, (req, res) => res.sendFile(path.join(HERE, 'public/world.html')));
 }
-// There is one app. Its pages are the files of public/ (the pages a view frames, the versions, a file, starting an editor) and of public/v2/.
+// There is one app. Its pages are the files of public/ (the pages a view frames, the versions, a file, starting an editor) and of public/.
 app.use('/', express.static(path.join(HERE, 'public')));
 
 // The app answers on this machine only, unless it is told otherwise: a copy of the site in a container of its own (SAAS-PLAN.md) is reached from

@@ -18,7 +18,7 @@ test('the street\'s note about the stop is at the far right, after the houses an
   const dir = tempDir('worlds-note-'), hub = path.join(dir, path.basename(worldHub()));
   fs.copyFileSync(worldHub(), hub);
   const app = await startApp({ engine: 'typescript', port: PORT, env: { RULEBOOK_PATH: hub } });
-  const page = await openPage(`${BASE}/v2/?stop=street`);
+  const page = await openPage(`${BASE}/?stop=street`);
   try {
     await page.size(1500, 900);
     // the note starts closed, as a question mark (owner, 2026-12-16); pressing it opens the note

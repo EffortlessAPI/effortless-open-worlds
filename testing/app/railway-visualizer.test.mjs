@@ -1,4 +1,4 @@
-// The Railway (app/public/v2/railway/), a visualizer of a world of type Town: a line of stations in a valley drawn from GET /api/world, with the terms it
+// The Railway (app/public/railway/), a visualizer of a world of type Town: a line of stations in a valley drawn from GET /api/world, with the terms it
 // draws bound by the platform's catalog (worlds/administration.world.json: the Railway's widgets). The Valley Line (worlds/valley-line.world.json) is the
 // built-in world that shows it. What it holds: each piece of track is stated once, one way, and drawn once; the way back is the Symmetric rule's; which
 // station can reach which is concluded (track is a subproperty of "can reach", which is transitive) and lit when a station is picked; whether a train can
@@ -13,12 +13,12 @@ import { PROJECT, startApp, committedHub, tempDir } from '../her-app/lib.mjs';
 import { worldRows } from '../../app/lib/worldfile.mjs';
 import { layWorld } from '../../app/lib/layworld.mjs';
 import { widgetBindings } from '../../app/lib/catalog.mjs';
-import { railwayPlan, mapOf, riverOf } from '../../app/public/v2/railway/plan.js';
+import { railwayPlan, mapOf, riverOf } from '../../app/public/railway/plan.js';
 import { openPage } from './browser.mjs';
 import { shotsDir } from '../her-app/lib.mjs';
 
 const SHOTS = shotsDir('railway');
-const RAILWAY = path.join(PROJECT, 'app/public/v2/railway');
+const RAILWAY = path.join(PROJECT, 'app/public/railway');
 const WIDGETS = ['RailStation', 'RailTrack', 'Reach', 'RailTrain', 'Signalling'];
 const box = (sel) => `(() => { const r = document.querySelector(${JSON.stringify(sel)}).getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; })()`;
 // A point of the map (its own measures) on the screen.
@@ -55,7 +55,7 @@ test('The Valley Line: six stations and the track between them drawn once; a sta
   assert.ok(holds('ValleyFlyer', 'canGetTo', 'HollowEnd')?.rules.includes('chain'), 'the Valley Flyer can get to Hollow End, by the chain');
   assert.ok(world.isA.some((m) => m.individual === 'Ashford' && m.class === 'Station' && !m.stated && m.rules.includes('domain')), 'Ashford is a station because track goes there');
 
-  const page = await openPage('http://127.0.0.1:44041/v2/railway/', { timeoutMs: 30000 });
+  const page = await openPage('http://127.0.0.1:44041/railway/', { timeoutMs: 30000 });
   try {
     await page.size(1500, 900);
     await page.until('window.railway?.plan() && document.querySelectorAll(".station").length === 6', 'the six stations');
@@ -169,14 +169,14 @@ test('the Railway is a tab of the first stop for a world of type Town', { timeou
   const { type, visualizers } = await app.api('GET', '/api/visualizers');
   assert.equal(type, 'Town');
   const railway = visualizers.find((v) => v.id === 'Railway');
-  assert.deepEqual([railway?.page, railway?.hosting, railway?.canShow], ['/v2/railway/', 'in-page', true]);
+  assert.deepEqual([railway?.page, railway?.hosting, railway?.canShow], ['/railway/', 'in-page', true]);
   assert.deepEqual(Object.keys(railway.widgets).sort(), [...WIDGETS, 'LinksOnHover', 'Unknowns'].sort());
   assert.equal(railway.widgets.Reach.roles.reaches, 'canReach', 'the terms are the catalog\'s');
-  const page = await openPage('http://127.0.0.1:44041/v2/?stop=street&visualizer=Railway', { timeoutMs: 30000 });
+  const page = await openPage('http://127.0.0.1:44041/?stop=street&visualizer=Railway', { timeoutMs: 30000 });
   try {
     await page.until(`document.querySelector('#steps .step[data-view=Railway]')`, 'the Railway tab');
     assert.equal(await page.run(`document.querySelector('#steps .step.here').dataset.view`), 'Railway');
-    assert.match(await page.run(`document.getElementById('stop-editor').src`), /\/v2\/railway\//);
+    assert.match(await page.run(`document.getElementById('stop-editor').src`), /\/railway\//);
     await page.until(`(() => { const d = document.getElementById('stop-editor').contentDocument; return d && d.defaultView.railway?.plan() && d.querySelectorAll('.station').length === 6; })()`, 'the railway in the left frame');
     await page.size(1500, 900);
     await new Promise((r) => setTimeout(r, 800));
@@ -187,7 +187,7 @@ test('the Railway is a tab of the first stop for a world of type Town', { timeou
 
 test('a world with no railway opens, says so in words, and lists everything it carries', { timeout: 120000 }, async () => {
   const other = await startApp({ port: 44042 });
-  const page = await openPage('http://127.0.0.1:44042/v2/railway/', { timeoutMs: 30000 });
+  const page = await openPage('http://127.0.0.1:44042/railway/', { timeoutMs: 30000 });
   try {
     const world = await other.api('GET', '/api/world');
     await page.until('window.railway?.plan() && !document.getElementById("note").hidden', 'the note');
@@ -282,7 +282,7 @@ test('The Valley Line, day one: grown one rule and one station at a time, a trai
   layWorld({ hubPath, world: Object.fromEntries(Object.entries(rows).map(([name, data]) => [name, { data }])) });
   const day = await startApp({ port: 44043, env: { RULEBOOK_PATH: hubPath } });
   const edit = (...ops) => day.api('POST', '/api/world/edit', { ops });
-  const page = await openPage('http://127.0.0.1:44043/v2/railway/', { timeoutMs: 30000 });
+  const page = await openPage('http://127.0.0.1:44043/railway/', { timeoutMs: 30000 });
   const plan = (expr) => page.run(`(() => { const p = window.railway.plan(); return ${expr}; })()`);
   try {
     await page.size(1500, 900);

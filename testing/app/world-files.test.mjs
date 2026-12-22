@@ -71,8 +71,11 @@ test('every built-in world lays over this build: small enough to reason about, e
     // And Town Hall (2026-12-21): 11, one more than the cap, for the baker who is the second person with something at stake in the vote (a tied race needs two
     // voters beside the undecided one, and nobody votes for themselves). Measured: TypeScript, Postgres and the OWL rules agree on all 1,725 cells of its tables
     // before the vote, after it and with the clock past the rule's time (differingCount 0); after the first answer, a change took 12 ms, 1.5 s and 2.8 s.
-    const cap = { 'linden-family': 14, 'town-hall': 11 }[t.id] ?? 10;
-    if ((file.type ?? 'Town') === 'Town') assert.ok(individuals.length <= cap, `${t.id}: ${individuals.length} individuals; a built-in world is at most ${cap}, people and places together (the rules' work grows about as the fifth power of that)`);
+    // And Four Generations (2026-12-22): 54, the built-in world that shows the platform past what a small example reaches. It has no candidate rows (it
+    // is past the size the stored rulebook reasons step by step) and is computed from its tables; testing/app/four-generations.test.mjs holds the three
+    // engines to each other and to ten seconds on it.
+    const cap = { 'linden-family': 14, 'town-hall': 11, 'four-generations': 54 }[t.id] ?? 10;
+    if ((file.type ?? 'Town') === 'Town') assert.ok(individuals.length <= cap, `${t.id}: ${individuals.length} individuals; a built-in world is at most ${cap}, people and places together, unless it is one of the worlds named here for their size (small is the form that reasons step by step, row by row; a larger world is computed from its tables)`);
     const carriedKinds = new Set(rows.Properties.filter((p) => p.IsCarried === true).map((p) => p.PropertyId));
     assert.deepEqual(rows.Statements.filter((r) => carriedKinds.has(r.Property) && !r.IsStated), [], `${t.id}: a carried kind of link has no candidate rows, only what is stated of it`);
     assert.equal(stated(rows).length, new Set(file.facts.map(([s, p, o]) => `${s}|${p}|${o}`)).size, `${t.id}: every fact the file says is stated`);

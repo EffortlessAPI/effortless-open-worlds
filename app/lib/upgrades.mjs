@@ -26,6 +26,18 @@ export const UPGRADES = [
   },
   {
     since: '2026-12-22',
+    what: 'the pages lost /v2/ (there is one app, at the site\'s own addresses): a catalog saved before states a visualizer\'s page as /v2/street/, /v2/graph.html?frame=graph ...',
+    apply(rows) {
+      for (const s of rows.Statements ?? []) {
+        if (s.Property !== 'hasPage' || typeof s.ObjectValue !== 'string' || !s.ObjectValue.startsWith('/v2/')) continue;
+        s.ObjectValue = s.ObjectValue.slice('/v2'.length);
+        s.StatementId = statementId(s);
+      }
+      return rows;
+    },
+  },
+  {
+    since: '2026-12-22',
     what: 'a town became one type of world: the world row\'s TownId, TownDescription and TownSource are WorldId, WorldDescription and WorldSource, and a built-in world\'s portraits are keyed world:<id> (they were town:<id>)',
     apply(rows) {
       for (const g of rows.Graphs ?? []) {

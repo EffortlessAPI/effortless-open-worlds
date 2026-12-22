@@ -17,7 +17,7 @@ test('a car the world says is brand new sparkles, as long as it is; the others d
   const rows = worldRows(fs.readFileSync(path.join(PROJECT, 'worlds', 'rosas-garage.world.json'), 'utf8'), hubPath);
   layWorld({ hubPath, world: Object.fromEntries(Object.entries(rows).map(([name, data]) => [name, { data }])) });
   const port = 44125, app = await startApp({ port, env: { RULEBOOK_PATH: hubPath } });
-  const page = await openPage(`http://127.0.0.1:${port}/v2/garage/`);
+  const page = await openPage(`http://127.0.0.1:${port}/garage/`);
   try {
     await page.size(1500, 900);
     await page.until('window.garage?.plan() && document.querySelectorAll(".vehicle").length === 2', 'the two vehicles');

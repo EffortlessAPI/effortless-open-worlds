@@ -23,7 +23,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 test('Town Hall beside the graph: a person clicked in the hall is picked on the graph (and their links lit there), and a person picked on the graph is picked in the hall', { timeout: 300000 }, async () => {
   const port = 43437, app = await startApp({ port, env: { RULEBOOK_PATH: townHall() } });
-  const page = await openPage(`http://127.0.0.1:${port}/v2/?stop=TownHall`);
+  const page = await openPage(`http://127.0.0.1:${port}/?stop=TownHall`);
   const inFrame = (frame, js) => page.run(`(() => { const w = document.getElementById(${JSON.stringify(frame)}).contentWindow; return w.eval(${JSON.stringify(js)}); })()`);
   const at = (frame, sel) => page.run(`(() => { const f = document.getElementById(${JSON.stringify(frame)}); const el = f.contentDocument.querySelector(${JSON.stringify(sel)}); if (!el) return null; const a = f.getBoundingClientRect(), r = el.getBoundingClientRect(); return [a.x + r.x + r.width / 2, a.y + r.y + r.height / 2]; })()`);
   const lit = `[...document.getElementById('stop-world').contentDocument.querySelectorAll('.node.sel')].map((e) => e.dataset.node)`;

@@ -68,13 +68,13 @@ for (const [engine, port] of [['typescript', 43441], ['postgres', 43442], ['owl'
       assert.match(now.checks[0].terms, /Ward/);
       if (engine === 'typescript') {
         // the Town Hall's picture marks the ward in red, and the world's graph says it in words
-        const page = await openPage(`http://127.0.0.1:${port}/v2/town-hall/`);
+        const page = await openPage(`http://127.0.0.1:${port}/town-hall/`);
         try {
           await page.size(1500, 1000);
           await page.until('document.querySelector(".ward-banner[data-ward=SouthWard].clash")', 'the South Ward marked');
           assert.equal(await page.run('document.querySelectorAll(".ward-banner.clash").length'), 1, 'only the South Ward');
         } finally { await page.close(); }
-        const graph = await openPage(`http://127.0.0.1:${port}/v2/graph.html?frame=graph&backend=typescript`);
+        const graph = await openPage(`http://127.0.0.1:${port}/graph.html?frame=graph&backend=typescript`);
         try {
           await graph.size(1200, 800);
           await graph.until('document.querySelector("#alarms .alarm")', 'the contradiction in words');

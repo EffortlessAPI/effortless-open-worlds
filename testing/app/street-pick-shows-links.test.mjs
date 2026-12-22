@@ -10,7 +10,7 @@ import { worldOf } from './world.mjs';
 
 test('a click on somebody draws their links on the street, and a click again takes them away', async () => {
   const app = await startApp({ engine: 'typescript', port: 43291 });
-  const page = await openPage('http://127.0.0.1:43291/v2/street/');
+  const page = await openPage('http://127.0.0.1:43291/street/');
   try {
     await page.until(`window.street && street.plan() && document.querySelector('[data-person="Donny"]')`, 'the street');
     await page.run(`street.setTime(0.05)`);

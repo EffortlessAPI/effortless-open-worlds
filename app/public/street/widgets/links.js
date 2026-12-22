@@ -57,7 +57,7 @@ function drawRelated() {
     const A = anchorOf(line.first), B = anchorOf(line.second);
     line.g.style.display = line.text.style.display = A && B ? '' : 'none';
     if (!A || !B) continue;
-    // As on the graph (drawGraph in v2/graph.js): one link between two is straight; several fan out, each bent 32 further than the last,
+    // As on the graph (drawGraph in graph.js): one link between two is straight; several fan out, each bent 32 further than the last,
     // its words on the outer side of its own line.
     const vx = B.x - A.x, vy = B.y - A.y, len = Math.hypot(vx, vy) || 1, px = -vy / len, py = vx / len;
     const fan = (line.i - (line.n - 1) / 2) * 32;

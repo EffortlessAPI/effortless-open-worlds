@@ -715,7 +715,7 @@ FROM rulebook_tools t;
 DROP VIEW IF EXISTS vw_stops CASCADE;
 CREATE VIEW vw_stops WITH (security_invoker = ON) AS
 SELECT
-  t.stop_id,                                                                    -- Key of the stop; the address of its page names it (/v2/?stop=<StopId>).
+  t.stop_id,                                                                    -- Key of the stop; the address of its page names it (/?stop=<StopId>).
   t.number,                                                                     -- The stop's place in the line, from 1. The line returns to its first stop after its last.
   t.label,                                                                      -- The stop's name.
   t.chip_label,                                                                 -- The stop's name in the line of stops in the header, where there is little room.

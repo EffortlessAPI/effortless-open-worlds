@@ -9,7 +9,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { PROJECT, startApp } from '../her-app/lib.mjs';
-import { familyTreePlan } from '../../app/public/v2/family-tree/plan.js';
+import { familyTreePlan } from '../../app/public/family-tree/plan.js';
 import { widgetBindings } from '../../app/lib/catalog.mjs';
 
 const PORT = 43453;

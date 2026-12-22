@@ -1,4 +1,4 @@
-// The Fair (app/public/v2/fair/), a visualizer of a world of type Town: a fairground drawn from GET /api/world, with the terms it draws bound by the
+// The Fair (app/public/fair/), a visualizer of a world of type Town: a fairground drawn from GET /api/world, with the terms it draws bound by the
 // platform's catalog (worlds/administration.world.json: the Fair's widgets). The Family Fair (worlds/family-fair.world.json) is the built-in world that shows it.
 // Run: node --test testing/app/fair-visualizer.test.mjs        (ports 44031-44039)
 import test from 'node:test';
@@ -8,7 +8,7 @@ import path from 'node:path';
 import { PROJECT, startApp, committedHub, tempDir } from '../her-app/lib.mjs';
 import { worldRows } from '../../app/lib/worldfile.mjs';
 import { layWorld } from '../../app/lib/layworld.mjs';
-import { fairPlan } from '../../app/public/v2/fair/plan.js';
+import { fairPlan } from '../../app/public/fair/plan.js';
 import { openPage } from './browser.mjs';
 import { shotsDir } from '../her-app/lib.mjs';
 
@@ -32,7 +32,7 @@ const zoneOf = (page, selector, fy = 0.5) => page.run(`(() => { const r = docume
 
 test('the Family Fair: each ride drawn as what it is, carrying the riders the world concludes, whoever watches at its fence, the family on the green', { timeout: 300000 }, async () => {
   const app = await startApp({ port: 44031, env: { RULEBOOK_PATH: familyFair() } });
-  const page = await openPage('http://127.0.0.1:44031/v2/fair/');
+  const page = await openPage('http://127.0.0.1:44031/fair/');
   try {
     await page.until('window.fair?.plan() && document.querySelectorAll(".ride").length === 3 && document.querySelectorAll(".person").length === 5', 'the three rides and the five people');
     // The world file states Leo and Ivy riding the Comet and no start: neither is still riding, so the Comet is not busy (BusyRide counts riders still
@@ -147,7 +147,7 @@ test('the Family Fair: each ride drawn as what it is, carrying the riders the wo
 
 test('a world with no rides or stands opens, says so in words, and lists everything it carries', { timeout: 120000 }, async () => {
   const app = await startApp({ port: 44032 });
-  const page = await openPage('http://127.0.0.1:44032/v2/fair/');
+  const page = await openPage('http://127.0.0.1:44032/fair/');
   try {
     const world = await app.api('GET', '/api/world');
     await page.until('window.fair?.plan() && !document.getElementById("note").hidden', 'the note');
@@ -169,17 +169,17 @@ test('the Fair is one + away on a world of type Town, and a tab once installed',
   // (the tests' world names no views, and its type suggests the Street and the forms: the Fair is one + away, and installed here; owner, 2026-12-20)
   assert.ok((await app.api('GET', '/api/views')).available.some((v) => v.id === 'Fair'), 'the + offers the Fair');
   await app.api('POST', '/api/world/edit', { ops: [{ op: 'view', id: 'Fair', on: true, at: 1 }] });
-  const page = await openPage('http://127.0.0.1:44033/v2/?stop=street&visualizer=Fair');
+  const page = await openPage('http://127.0.0.1:44033/?stop=street&visualizer=Fair');
   try {
     const { type, visualizers } = await app.api('GET', '/api/visualizers');
     assert.equal(type, 'Town');
     const fair = visualizers.find((v) => v.id === 'Fair');
-    assert.deepEqual([fair?.page, fair?.hosting, fair?.canShow], ['/v2/fair/', 'in-page', true]);
+    assert.deepEqual([fair?.page, fair?.hosting, fair?.canShow], ['/fair/', 'in-page', true]);
     assert.ok(['Midway', 'Concession', 'RideQueue', 'Onlookers', 'Fairgoer', 'Unknowns', 'LinksOnHover'].every((w) => fair.implements.includes(w)));
     assert.equal(fair.widgets.Midway.roles.coaster, 'RollerCoaster', 'the terms are the catalog\'s');
     await page.until(`document.querySelector('#steps .step[data-view=Fair]')`, 'the Fair tab');
     assert.equal(await page.run(`document.querySelector('#steps .step.here').dataset.view`), 'Fair');
-    assert.match(await page.run(`document.getElementById('stop-editor').src`), /\/v2\/fair\//);
+    assert.match(await page.run(`document.getElementById('stop-editor').src`), /\/fair\//);
     await page.until(`(() => { const d = document.getElementById('stop-editor').contentDocument; return d && d.defaultView.fair?.plan(); })()`, 'the fair in the left frame');
     assert.deepEqual(await page.errors(), []);
   } finally { await page.close(); app.stop(); }

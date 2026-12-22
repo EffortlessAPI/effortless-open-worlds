@@ -435,7 +435,7 @@ body.admin.concepts { --fx: var(--concept); --fx-soft: var(--concept-soft); }
 .app-header .admin-entry, .front-band .admin-entry { padding: 4px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.45); background: rgba(255,255,255,0.12); color: #fff; font-weight: 700; font-size: 0.82rem; white-space: nowrap; text-decoration: none; }
 .app-header .admin-entry:hover, .front-band .admin-entry:hover { background: rgba(255,255,255,0.26); }
 .app-header .admin-entry[hidden], .front-band .admin-entry[hidden] { display: none; }
-/* Home, in the line of stops: the world's saved versions as houses (v2/worlds.html). */
+/* Home, in the line of stops: the world's saved versions as houses (worlds.html). */
 .app-header .home-link { display: inline-flex; align-items: center; gap: 5px; padding: 3px 11px 3px 9px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.45); color: #fff; font-weight: 600; font-size: 0.85rem; text-decoration: none; white-space: nowrap; }
 .app-header .home-link svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .app-header .home-link:hover { background: rgba(255, 255, 255, 0.16); }
@@ -458,7 +458,7 @@ body.admin.concepts { --fx: var(--concept); --fx-soft: var(--concept-soft); }
 .bar .switch > button .ms { font-weight: 500; font-size: 0.78em; opacity: 0.75; margin-left: 2px; }
 .band .pop-body { color: var(--ink); }
 
-/* The row of views: the one you are on is filled. (Its looks on the band are /v2/stops.css.) */
+/* The row of views: the one you are on is filled. (Its looks on the band are /stops.css.) */
 .steps { display: flex; align-items: center; gap: 6px 6px; min-width: 0; flex-wrap: wrap; }
 .steps .step { --tab: var(--ink); position: relative; display: inline-flex; align-items: center; padding: 6px 14px; min-height: 36px; border: 1px solid var(--line);
   border-radius: 999px; text-decoration: none; color: var(--ink); background: var(--panel); white-space: nowrap; }
@@ -676,7 +676,7 @@ html.framed-graph .stage-head.stage-head { flex-wrap: wrap; row-gap: 4px; }
 /* (The graph's thumbnail gear is in the graph's bar, beside the plus: `.pop-open.gear` above. Its pop-up opens under the bar, at the right, as the plus's does.) */
 .props-chip.works { border-style: dashed; }
 
-/* A locked pick, clicked: what holds it lights up for a moment, and it says so under itself (v2/graph.js, heldAttr). */
+/* A locked pick, clicked: what holds it lights up for a moment, and it says so under itself (graph.js, heldAttr). */
 li.held { cursor: help; }
 li.held .held-note { display: block; margin: 4px 0 0 2px; font-size: 0.78rem; font-weight: 600; color: var(--alarm, #b3261e); }
 .holds-it { animation: holds-it 0.8s ease-in-out 3; border-radius: 10px; }

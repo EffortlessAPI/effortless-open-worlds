@@ -40,7 +40,7 @@ test('the world bar covers no list, no legend and no heading of any visualizer, 
   let port = 43442;
   for (const c of CASES) {
     const app = await startApp({ port, env: { RULEBOOK_PATH: world(c.file) } });
-    const page = await openPage(`http://127.0.0.1:${port++}/v2/?stop=${c.view}`);
+    const page = await openPage(`http://127.0.0.1:${port++}/?stop=${c.view}`);
     try {
       await page.size(1500, 816);
       await page.until(`(() => { const d = ${FRAMED}; return !!d && !!d.querySelector('#world-bar iframe') && d.querySelectorAll('.unknowns:not([hidden]), #legend:not([hidden])').length > 0; })()`, `${c.view}: its bar and its list`);

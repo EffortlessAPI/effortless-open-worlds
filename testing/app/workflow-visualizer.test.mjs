@@ -1,4 +1,4 @@
-// The Workflow (app/public/v2/workflow/), a visualizer of any world that has steps, and A Brake Job (worlds/brake-job.world.json), the built-in world that
+// The Workflow (app/public/workflow/), a visualizer of any world that has steps, and A Brake Job (worlds/brake-job.world.json), the built-in world that
 // shows it off (2026-12-19). Held here: the steps stand left to right in the order "leads to" gives, each with the skills it needs; a tick states the step
 // done through the pages' own edit and the steps after it redraw; a skill picked lights the steps that need it; a step pointed at shows what comes before
 // it, the transitive part concluded by the world's own rules; a click opens the card the Street opens; the page names no term of any world (the catalog
@@ -17,7 +17,7 @@ import { openPage } from './browser.mjs';
 import { shotsDir } from '../her-app/lib.mjs';
 
 const SHOTS = shotsDir('workflow');
-const WORKFLOW = path.join(PROJECT, 'app/public/v2/workflow');
+const WORKFLOW = path.join(PROJECT, 'app/public/workflow');
 const brakeJob = () => JSON.parse(fs.readFileSync(path.join(PROJECT, 'worlds/brake-job.world.json'), 'utf8'));
 const box = (sel) => `(() => { const r = document.querySelector(${JSON.stringify(sel)}).getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; })()`;
 
@@ -53,7 +53,7 @@ test('A Brake Job: every step in "leads to" order with its skills; a tick states
   const before = world.links.filter((l) => l.property === 'comesBefore');
   assert.ok(before.some((l) => l.subject === 'CarComesIn' && l.object === 'Invoice' && !l.stated && l.rules.includes('transitive')), 'the car coming in comes before the invoice, concluded');
 
-  const page = await openPage('http://127.0.0.1:44021/v2/workflow/', { timeoutMs: 30000 });
+  const page = await openPage('http://127.0.0.1:44021/workflow/', { timeoutMs: 30000 });
   try {
     await page.size(1500, 900);
     await page.until('document.querySelectorAll(".step").length === 6', 'six steps');
@@ -132,14 +132,14 @@ test('the Workflow is the first view of a world of type Process, and the Street,
   assert.equal(type, 'Process');
   assert.equal(visualizers[0].id, 'Workflow', 'a Process opens in the Workflow');
   const wf = visualizers.find((v) => v.id === 'Workflow');
-  assert.deepEqual([wf?.page, wf?.hosting, wf?.canShow], ['/v2/workflow/', 'in-page', true]);
+  assert.deepEqual([wf?.page, wf?.hosting, wf?.canShow], ['/workflow/', 'in-page', true]);
   assert.deepEqual(Object.keys(wf.widgets).sort(), ['FlowArrows', 'LinksOnHover', 'SkillChips', 'StepCard', 'Unknowns']);
   // A Brake Job's file names its views (the Workflow, the Graph and the forms); the Street is one + away, and installed here.
   const { views, available } = await app.api('GET', '/api/views');
   assert.equal(views[0].id, 'Workflow', 'A Brake Job opens in the Workflow');
   assert.ok(available.some((v) => v.id === 'Street'), 'the + offers the Street');
   await app.api('POST', '/api/world/edit', { ops: [{ op: 'view', id: 'Street', on: true }] });
-  const page = await openPage('http://127.0.0.1:44021/v2/?stop=street&visualizer=Street', { timeoutMs: 30000 });
+  const page = await openPage('http://127.0.0.1:44021/?stop=street&visualizer=Street', { timeoutMs: 30000 });
   const left = (expr) => `(() => { const d = document.getElementById('stop-editor').contentDocument; return ${expr}; })()`;
   try {
     // The Street, asked for by the address: a world with no person, school or building has everybody in its list of unknowns.
@@ -147,7 +147,7 @@ test('the Workflow is the first view of a world of type Process, and the Street,
     await page.until('document.querySelector("#steps .step[data-view=Workflow]")', 'the Workflow tab');
     await page.run('document.querySelector("#steps .step[data-view=Workflow]").click()');
     await page.until(left('d && d.querySelectorAll(".step").length === 6'), 'the steps in the left frame');
-    assert.match(await page.run('document.getElementById("stop-editor").src'), /\/v2\/workflow\//);
+    assert.match(await page.run('document.getElementById("stop-editor").src'), /\/workflow\//);
     assert.match(await page.run('location.search'), /stop=Workflow/);
     assert.equal(await page.run(left('getComputedStyle(d.querySelector("header h1")).display')), 'none', 'no second heading inside the frame');
     await page.size(1500, 900);
@@ -159,7 +159,7 @@ test('the Workflow is the first view of a world of type Process, and the Street,
 
 test('the default world opens on the Workflow and says it has no workflow, listing what it carries', { timeout: 180000 }, async () => {
   const bremen = await startApp({ port: 44022 });
-  const page = await openPage('http://127.0.0.1:44022/v2/workflow/', { timeoutMs: 30000 });
+  const page = await openPage('http://127.0.0.1:44022/workflow/', { timeoutMs: 30000 });
   try {
     const world = await bremen.api('GET', '/api/world');
     assert.ok((await bremen.api('GET', '/api/visualizers')).visualizers.some((v) => v.id === 'Workflow' && v.canShow), 'a tab of the default world too');

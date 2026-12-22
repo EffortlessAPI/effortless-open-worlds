@@ -32,7 +32,7 @@ test('Pip at Hugo\'s feet overlaps nobody', { timeout: 300000 }, async () => {
     });
     req.pipe(up);
   }).listen(43458, '127.0.0.1');
-  const page = await openPage('http://127.0.0.1:43458/v2/family-tree/');
+  const page = await openPage('http://127.0.0.1:43458/family-tree/');
   try {
     await page.size(1500, 1160);
     await page.until('window.familyTree?.plan()?.pets?.length === 1 && document.querySelector(".pet")', 'Pip drawn');

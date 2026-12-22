@@ -1,4 +1,4 @@
-// One individual's card, beside the thing it is of: the world page in a frame (/v2/graph.html?frame=card), kept loaded and asked for the next by a message.
+// One individual's card, beside the thing it is of: the world page in a frame (/graph.html?frame=card), kept loaded and asked for the next by a message.
 // It goes with its Close, Escape or a press anywhere else (but on `keepOpenOn`, what opens it), and a change made in it is the page's to look at (onChanged).
 // Shared by every visualizer that opens a card (the Street, the Workflow): one card, never a copy of it.
 //   const card = cardPopup({ engine: () => '<engine id or blank>', onChanged: () => {...}, keepOpenOn: '.pencil' });
@@ -103,7 +103,7 @@ export function cardPopup({ engine, onChanged = () => {}, keepOpenOn = null }) {
     pop.append(grip());
     frame = document.createElement('iframe');
     frame.title = 'A card';
-    frame.src = `/v2/graph.html?frame=card${engine() ? `&backend=${encodeURIComponent(engine())}` : ''}`;
+    frame.src = `/graph.html?frame=card${engine() ? `&backend=${encodeURIComponent(engine())}` : ''}`;
     pop.append(frame);
     document.body.append(pop);
     window.addEventListener('message', (e) => {

@@ -1,7 +1,7 @@
 // A card's "State a fact" keeps the kind of fact picked and what is typed while the world is looked at again (owner, 2026-12-19: "The popups in the
 // visualizers allow for adding a fact, but as soon as we've picked a predicate, the drop down goes away and it goes back to the default predicate.
 // It's like there's a timing loop running in the background."). There is: a visualizer asks the card it shows to look at the world again on each
-// of its own looks (Card.lookAgain, every couple of seconds), and the card (fillPop in v2/graph.js) was drawn again each time, which closed the
+// of its own looks (Card.lookAgain, every couple of seconds), and the card (fillPop in graph.js) was drawn again each time, which closed the
 // list and put back the first kind of fact. Now it is drawn again only when
 // what it says changed, never while its list is in use, and what was picked or typed stays.
 //

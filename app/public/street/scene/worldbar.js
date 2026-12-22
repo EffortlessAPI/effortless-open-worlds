@@ -1,6 +1,6 @@
 // The world's bar, + ⚙ ?, in the top right corner of a visualizer (owner, 2026-12-20, of the graph's bar: "This construct needs to also appear on the
 // visualizers page. It is a little disorienting not having these controls on the bespoke editor"). It is the graph's own bar, never a copy of it: the
-// graph page in a frame that shows only its bar (/v2/graph.html?frame=bar): the + (who could join, somebody new, the other worlds' portraits, everyone
+// graph page in a frame that shows only its bar (/graph.html?frame=bar): the + (who could join, somebody new, the other worlds' portraits, everyone
 // leaves), the gear (the kinds of fact, the rules and the classes the world works out) and the ?. Shared by every visualizer, as the card is (card.js).
 //   const bar = worldBar({ engine: () => '<engine id or blank>', onChanged: () => {...} });
 //   bar.lookAgain()   (the bar draws again from the world as it is now: its counts, who could join)
@@ -19,7 +19,7 @@ export function worldBar({ engine = () => '', onChanged = () => {} } = {}) {
   host.id = 'world-bar';
   const frame = document.createElement('iframe');
   frame.title = 'The world: add somebody, what it works out, help';
-  frame.src = `/v2/graph.html?frame=bar${engine() ? `&backend=${encodeURIComponent(engine())}` : ''}`;
+  frame.src = `/graph.html?frame=bar${engine() ? `&backend=${encodeURIComponent(engine())}` : ''}`;
   host.append(frame);
   document.body.append(host);
   let ready = false, open = false;

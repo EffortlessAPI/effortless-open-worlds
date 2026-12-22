@@ -89,7 +89,7 @@ test('the world works out the job on its own clock, on every engine: promised by
 
 test('the Garage draws the job: a red ring counting how late, still while the clock is stopped; Ann fuming, then furious when Rosa is dragged off the job; CLOSED when she is dragged out; the car down off the lift when it is ready to go', { timeout: 15 * 60 * 1000 }, async () => {
   const port = 43474, app = await startApp({ port, engine: 'typescript', env: { RULEBOOK_PATH: world() } });
-  const page = await openPage(`http://127.0.0.1:${port}/v2/garage/`);
+  const page = await openPage(`http://127.0.0.1:${port}/garage/`);
   const job = () => page.run(`window.garage.job('AnnsCar')`);
   // (a person who is walking is pressed where they stand once they stop: a drag starts where they are)
   const settled = (id) => page.until(`(() => { const a = window.garage.at(${JSON.stringify(id)}); return a && Math.abs(a.x - a.tx) < 0.5 && Math.abs(a.y - a.ty) < 0.5; })()`, `${id} standing still`);

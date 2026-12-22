@@ -1,12 +1,12 @@
 // What the pages share (the ontology form in admin.js, the concept form in concepts.js, the world's
-// pages in v2/, versions, a file, starting an editor): the one
+// pages, versions, a file, starting an editor): the one
 // header every page wears, escaping, what each kind of control does, the list of unsaved changes,
 // Compare the engines, and watching a server job.
 window.RulebookAdmin = (function () {
   // The topmost window of THIS site. A copy of the site that runs one world is shown inside a page of another site (SAAS-PLAN.md): its pages must
   // never reach for window.top, which is that other site's page.
   const ROOT = (() => { let w = window; for (;;) { try { if (w.parent === w || w.parent.location.origin !== location.origin || w.parent.worldDoor) return w; } catch { return w; } w = w.parent; } })();
-  // The page a world is shown in at its address (/worlds/<world>/v<n>/..., v2/world.js) is around ROOT: in a copy (another site) or in the site itself. ROOT
+  // The page a world is shown in at its address (/worlds/<world>/v<n>/..., world.js) is around ROOT: in a copy (another site) or in the site itself. ROOT
   // tells it where it is each time a page of the world is loaded, so the address in the browser is the stop or page the person is on (F5 comes back to it).
   const DOOR = ROOT.parent !== ROOT;
   if (DOOR && window === ROOT) {
@@ -15,14 +15,14 @@ window.RulebookAdmin = (function () {
     addEventListener('popstate', at);
     for (const name of ['pushState', 'replaceState']) { const was = history[name].bind(history); history[name] = (...a) => { const r = was(...a); at(); return r; }; }
   }
-  // A page shown inside a stop of the line (/v2/ puts it in a frame and adds ?frame=editor, or ?frame=graph
+  // A page shown inside a stop of the line (/ puts it in a frame and adds ?frame=editor, or ?frame=graph
   // for the world's graph alone): it is the same page with the same header at work (its words, its engine, its
   // look at how things stand), but the header's own rows are not drawn there, since the stop's page has them.
   // What changes for a framed page is in framed.css; a link in it opens in the whole window.
   const FRAME = new URLSearchParams(location.search).get('frame');
   if (FRAME) {
     document.documentElement.classList.add('framed', `framed-${FRAME}`);
-    document.head.insertAdjacentHTML('beforeend', '<link rel="stylesheet" href="/v2/framed.css"><base target="_top">');
+    document.head.insertAdjacentHTML('beforeend', '<link rel="stylesheet" href="/framed.css"><base target="_top">');
   }
   // A grid inside a stop: what is done to a row (take it away; Add, on the new line) is at the END of the row, and
   // taking away is a bin. Anywhere else it leads the row, in words. lead: the cell's html; cells: the row's others.
@@ -101,17 +101,17 @@ window.RulebookAdmin = (function () {
 
   // The line of views (owner, 2026-12-20: "let's change the interface to make that list of tabs extensible, and itself (potentially) part of the world"):
   // ONE row of tabs, the views this world is shown in, in its order (GET /api/views: the world's WorldViews rows, or the ones the catalog suggests for its
-  // type), each at its address (/v2/?stop=<view id>; in a world, /worlds/<world>/v<n>/<view id>). here: the view this page shows. After the last a + lists
+  // type), each at its address (/?stop=<view id>; in a world, /worlds/<world>/v<n>/<view id>). here: the view this page shows. After the last a + lists
   // every visualizer of the catalog this world does not show yet, with what it is and what it reads; a click installs it ({ op: 'view', id, on: true } of
   // POST /api/world/edit: an unsaved change, saved with a version, undone by Undo) and goes to it. The tab shown has a small menu: move it left or right,
   // or take it away. Each tab's hover is its whole name and what it is: when the band narrows a tab is only its number. The chat button ends the row.
   // A tab is data-view (the visualizer's id) and data-stop (the Stops row it wears, for the platform's own pages, else its id).
   function line(el, texts, views, here) {
     const S = (key) => { if (texts[key] == null) throw new Error(`The rulebook has no page text "${key}": the app was started before this page was made, so stop it and start it again (./start.sh)`); return texts[key]; };
-    // The line's looks are /v2/stops.css. The stop page links it; a page that is no stop (the versions, a file, starting an
+    // The line's looks are /stops.css. The stop page links it; a page that is no stop (the versions, a file, starting an
     // editor) wears the line too and links only the shared sheet, so whoever draws the line brings its looks with it.
-    if (!document.querySelector('link[href="/v2/stops.css"]')) {
-      const sheet = document.createElement('link'); sheet.rel = 'stylesheet'; sheet.href = '/v2/stops.css'; document.head.appendChild(sheet);
+    if (!document.querySelector('link[href="/stops.css"]')) {
+      const sheet = document.createElement('link'); sheet.rel = 'stylesheet'; sheet.href = '/stops.css'; document.head.appendChild(sheet);
     }
     el.classList.add('line');
     el.setAttribute('aria-label', S('line-views-label'));
@@ -123,7 +123,7 @@ window.RulebookAdmin = (function () {
       const marks = `data-view="${esc(v.id)}" data-stop="${esc(v.stop?.StopId ?? v.id)}" title="${esc(hoverOf(v))}"${v.missing ? ' data-missing=""' : ''}`;
       return v.id === here
         ? `<span class="step here" aria-current="page" ${marks}>${words}<button type="button" class="step-menu" aria-haspopup="menu" aria-label="${esc(S('line-view-menu'))}" title="${esc(S('line-view-menu'))}"><span aria-hidden="true">\u25be</span></button></span>`
-        : `<a class="step" href="/v2/?stop=${encodeURIComponent(v.id)}" ${marks} aria-label="${esc(v.label)}">${words}</a>`;
+        : `<a class="step" href="/?stop=${encodeURIComponent(v.id)}" ${marks} aria-label="${esc(v.label)}">${words}</a>`;
     }).join('');
     // (the + is the last of the row, drawn with it, so the line runs on to it)
     const add = document.createElement('button');
@@ -162,7 +162,7 @@ window.RulebookAdmin = (function () {
         bad.textContent = e.message;
       }
     };
-    const go = (id) => { location.href = `/v2/?stop=${encodeURIComponent(id)}`; };
+    const go = (id) => { location.href = `/?stop=${encodeURIComponent(id)}`; };
     add.onclick = async () => {
       let body;
       try { const res = await fetch('/api/views'); body = await res.json(); if (!res.ok) throw new Error(body.error || `/api/views answered ${res.status}`); } catch (e) { console.error(e); body = { available: [], error: e.message }; }
@@ -190,12 +190,12 @@ window.RulebookAdmin = (function () {
     if (!FRAME && !el.querySelector('.world-clock')) worldClockOn(el, S);
   }
 
-  // The world's own clock, before the chat button (v2/world-clock.js, loaded once by whoever draws the line).
+  // The world's own clock, before the chat button (world-clock.js, loaded once by whoever draws the line).
   function worldClockOn(el, S) {
     const attach = () => { if (!el.querySelector('.world-clock')) window.WorldClock.attach(el, S); };
     if (window.WorldClock) return attach();
-    let script = document.querySelector('script[src="/v2/world-clock.js"]');
-    if (!script) { script = document.createElement('script'); script.src = '/v2/world-clock.js'; document.head.appendChild(script); }
+    let script = document.querySelector('script[src="/world-clock.js"]');
+    if (!script) { script = document.createElement('script'); script.src = '/world-clock.js'; document.head.appendChild(script); }
     script.addEventListener('load', attach, { once: true });
   }
 
@@ -245,7 +245,7 @@ window.RulebookAdmin = (function () {
       if (on && !frame) {
         frame = document.createElement('iframe');
         frame.title = S('chat-open');
-        frame.src = '/v2/stop-discuss.html?frame=editor';
+        frame.src = '/stop-discuss.html?frame=editor';
         body.append(frame);
       }
       const was = pop.hidden;
@@ -518,7 +518,7 @@ window.RulebookAdmin = (function () {
     if (!lone && !FRAME) { try { sessionStorage.setItem(AT, JSON.stringify({ stop })); } catch { /* not kept */ } }
     el.setAttribute('role', 'banner');
     el.innerHTML = `<div class="band"><div class="hdr-in">
-        <a class="brand" id="brand" href="/v2/worlds.html">${MARK}<span class="brand-name" data-h="brand"></span><span class="brand-app" id="brand-app"></span></a>
+        <a class="brand" id="brand" href="/worlds.html">${MARK}<span class="brand-name" data-h="brand"></span><span class="brand-app" id="brand-app"></span></a>
         <div class="hdr-actions">
           <a class="admin-entry" id="administration" href="/worlds" data-kind="page" data-h="bar-administration" hidden></a>
           <button type="button" id="ask-hermit" class="small hermit" data-h="bar-reasoner"></button>
@@ -527,7 +527,7 @@ window.RulebookAdmin = (function () {
             <button type="button" id="redo" class="small icon" disabled><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M10 3l3.5 3.5L10 10M13 6.5H6.5a3.5 3.5 0 0 0 0 7H9"/></svg></button>
           </span>
           <span id="unsaved" class="savegroup">
-            <a class="version" id="version" href="/v2/worlds.html" data-kind="page"></a>
+            <a class="version" id="version" href="/worlds.html" data-kind="page"></a>
             <span class="save-wrap">
               <button type="button" class="primary" id="save"><span id="save-label"></span></button>
               <button type="button" class="primary caret" id="save-caret" aria-expanded="false" aria-controls="save-pop"><span class="caret-mark" aria-hidden="true"></span><span id="save-badge" class="badge" hidden></span></button>
@@ -577,7 +577,7 @@ window.RulebookAdmin = (function () {
               <div class="pop-actions" id="form-actions">${
                 form === 'ontology' ? '<button type="button" id="rebuild" data-h="admin-rebuild"></button>'
                 : form === 'concept' ? '<button type="button" id="load-file" data-h="concepts-load-file"></button>' : ''}
-                <a href="/v2/worlds.html" id="to-worlds" data-kind="page" data-h="worlds-link"></a>
+                <a href="/worlds.html" id="to-worlds" data-kind="page" data-h="worlds-link"></a>
                 <a href="/versions.html" data-kind="page" data-h="bar-versions-link"></a></div>
               <p class="kinds-key" aria-hidden="true"><span data-kind-key="page" data-h="kind-page"></span><span data-kind-key="newtab" data-h="kind-newtab"></span><span data-kind-key="download" data-h="kind-download"></span><span data-kind-key="upload" data-h="kind-upload"></span></p>
             </div>
@@ -921,7 +921,7 @@ window.RulebookAdmin = (function () {
       // page's), the logo asks that page to show them, and that page is told when a version is saved (it then keeps it in the person's own list).
       copy = f.copy;
       if (copy) {
-        for (const a of el.querySelectorAll('a[href*="versions.html"], a[href="/v2/worlds.html"]:not(#brand)')) (a.id === 'version' ? a.removeAttribute('href') : a.remove());
+        for (const a of el.querySelectorAll('a[href*="versions.html"], a[href="/worlds.html"]:not(#brand)')) (a.id === 'version' ? a.removeAttribute('href') : a.remove());
         // (an admin's worlds run in the front itself, at the top of the browser: its logo keeps what was saved and goes home, here)
         $('brand').addEventListener('click', async (e) => {
           e.preventDefault();
@@ -949,7 +949,7 @@ window.RulebookAdmin = (function () {
       }
       // Administration, for an admin (owner, 2026-12-20: "where is the admin functionality? I am logged in as an admin but I am not seeing ..."): The Platform,
       // the platform's own catalog as a world, opened as a house of its own at its own address (POST /api/administration says which; the first time it is begun
-      // from the built-in world). The whole tab goes there: the page a world is shown in (v2/world.js) is asked to, when this page is inside one.
+      // from the built-in world). The whole tab goes there: the page a world is shown in (world.js) is asked to, when this page is inside one.
       if (f.who?.admin) {
         const entry = $('administration');
         entry.hidden = false;
@@ -970,7 +970,7 @@ window.RulebookAdmin = (function () {
       $('save').title = T('bar-save-hint');
       $('save-caret').title = T('bar-save-list-hint');
       $('undo').title = T('undo-none'); $('redo').title = T('redo-none');
-      $('brand-app').textContent = T('brand-v2');
+      $('brand-app').textContent = T('brand-tagline');
       $('brand').title = T('brand-home-worlds');
       $('compare').title = T('conformance-button');
       if ($('ask-reasoner')) $('ask-reasoner').title = T('reasoner-button');
@@ -991,7 +991,7 @@ window.RulebookAdmin = (function () {
       // A page that is no view goes back to the view it was opened from (the world's first view when none is remembered).
       if ($('back')) {
         const from = stops.find((x) => x.id === at?.stop) || stops[0];
-        $('back').href = `/v2/?stop=${encodeURIComponent(from.id)}`;
+        $('back').href = `/?stop=${encodeURIComponent(from.id)}`;
         $('back').textContent = T('back-to', { tab: from.label });
       }
       nameKinds(T, texts, el);

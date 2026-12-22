@@ -2379,7 +2379,7 @@ effortless-open-worlds:stopId a owl:DatatypeProperty ;
     rdfs:domain effortless-open-worlds:Stops ;
     rdfs:range xsd:string ;
     rdfs:label "StopId" ;
-    rdfs:comment "Key of the stop; the address of its page names it (/v2/?stop=<StopId>)." .
+    rdfs:comment "Key of the stop; the address of its page names it (/?stop=<StopId>)." .
 
 effortless-open-worlds:storiesInScope a owl:DatatypeProperty ;
     rdfs:domain effortless-open-worlds:ERBStatusSnapshots ;
@@ -3106,7 +3106,7 @@ effortless-open-worlds:VocabularyLinks
 effortless-open-worlds:WorldTemplates
     owl:hasKey ( erb:key ) .
 
-[] a owl:AllDifferent ; owl:distinctMembers ( effortless-open-worlds:bremen-musician-town effortless-open-worlds:st-petersburg effortless-open-worlds:plainville effortless-open-worlds:ascii-town effortless-open-worlds:emoji-town effortless-open-worlds:transitive-town effortless-open-worlds:administration effortless-open-worlds:rosas-garage effortless-open-worlds:brake-job effortless-open-worlds:family-fair effortless-open-worlds:valley-line effortless-open-worlds:corner-kitchen effortless-open-worlds:linden-family effortless-open-worlds:town-hall effortless-open-worlds:valley-line-day-one effortless-open-worlds:anns-brakes ) .
+[] a owl:AllDifferent ; owl:distinctMembers ( effortless-open-worlds:bremen-musician-town effortless-open-worlds:st-petersburg effortless-open-worlds:plainville effortless-open-worlds:ascii-town effortless-open-worlds:emoji-town effortless-open-worlds:transitive-town effortless-open-worlds:administration effortless-open-worlds:rosas-garage effortless-open-worlds:brake-job effortless-open-worlds:family-fair effortless-open-worlds:valley-line effortless-open-worlds:corner-kitchen effortless-open-worlds:linden-family effortless-open-worlds:town-hall effortless-open-worlds:valley-line-day-one effortless-open-worlds:anns-brakes effortless-open-worlds:four-generations ) .
 
 effortless-open-worlds:WorldTexts
     owl:hasKey ( erb:key ) .
@@ -29644,25 +29644,10 @@ effortless-open-worlds:page-title a owl:NamedIndividual , effortless-open-worlds
     effortless-open-worlds:pageTextId "page-title" ;
     effortless-open-worlds:text "Open World Editor: an ontology explainer, on one rulebook" .
 
-effortless-open-worlds:byline-prefix a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "byline-prefix" ;
-    effortless-open-worlds:pageTextId "byline-prefix" ;
-    effortless-open-worlds:text "A rulebook rebuild of the explainer by" .
-
-effortless-open-worlds:byline-author a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "byline-author" ;
-    effortless-open-worlds:pageTextId "byline-author" ;
-    effortless-open-worlds:text "Jessica Talisman" .
-
 effortless-open-worlds:byline-author-url a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
     erb:key "byline-author-url" ;
     effortless-open-worlds:pageTextId "byline-author-url" ;
     effortless-open-worlds:text "https://substack.com/@jessicatalisman" .
-
-effortless-open-worlds:byline-suffix a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "byline-suffix" ;
-    effortless-open-worlds:pageTextId "byline-suffix" ;
-    effortless-open-worlds:text "· Intentional Arrangement" .
 
 effortless-open-worlds:PageTexts-title a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
     erb:key "title" ;
@@ -29674,11 +29659,6 @@ effortless-open-worlds:intro a owl:NamedIndividual , effortless-open-worlds:Page
     effortless-open-worlds:pageTextId "intro" ;
     effortless-open-worlds:text "An ontology defines kinds of things, their properties and rules. This knowledge graph uses those definitions to connect facts about one small world. Donny’s school facts can change while Donny stays the same person." .
 
-effortless-open-worlds:link-article a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "link-article" ;
-    effortless-open-worlds:pageTextId "link-article" ;
-    effortless-open-worlds:text "Read the article" .
-
 effortless-open-worlds:link-article-url a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
     erb:key "link-article-url" ;
     effortless-open-worlds:pageTextId "link-article-url" ;
@@ -29688,21 +29668,6 @@ effortless-open-worlds:PageTexts-key-stated a owl:NamedIndividual , effortless-o
     erb:key "key-stated" ;
     effortless-open-worlds:pageTextId "key-stated" ;
     effortless-open-worlds:text "a fact we stated" .
-
-effortless-open-worlds:key-conclusion a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "key-conclusion" ;
-    effortless-open-worlds:pageTextId "key-conclusion" ;
-    effortless-open-worlds:text "a conclusion from a rule" .
-
-effortless-open-worlds:key-class a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "key-class" ;
-    effortless-open-worlds:pageTextId "key-class" ;
-    effortless-open-worlds:text "a class" .
-
-effortless-open-worlds:key-individual a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "key-individual" ;
-    effortless-open-worlds:pageTextId "key-individual" ;
-    effortless-open-worlds:text "an individual or value" .
 
 effortless-open-worlds:PageTexts-key-help a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
     erb:key "key-help" ;
@@ -29714,75 +29679,25 @@ effortless-open-worlds:image-note a owl:NamedIndividual , effortless-open-worlds
     effortless-open-worlds:pageTextId "image-note" ;
     effortless-open-worlds:text "Portraits are drawn by this app from each world’s own description of what is in it. Dashed circles mark classes; solid circles show individual things or values." .
 
-effortless-open-worlds:statements-heading a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "statements-heading" ;
-    effortless-open-worlds:pageTextId "statements-heading" ;
-    effortless-open-worlds:text "Statements connect things and values" .
-
 effortless-open-worlds:statements-hint a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
     erb:key "statements-hint" ;
     effortless-open-worlds:pageTextId "statements-hint" ;
     effortless-open-worlds:text "Each statement has three parts, called a triple. The subject identifies what we describe. The predicate tells how it is connected to the object. The object is the related thing or value. Select a fact to show it." .
-
-effortless-open-worlds:scenario-heading a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "scenario-heading" ;
-    effortless-open-worlds:pageTextId "scenario-heading" ;
-    effortless-open-worlds:text "Donny can change while his identity stays the same" .
 
 effortless-open-worlds:scenario-hint a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
     erb:key "scenario-hint" ;
     effortless-open-worlds:pageTextId "scenario-hint" ;
     effortless-open-worlds:text "The grade-5 and leaving-school buttons imagine future changes so you can see how the model responds. Donny is allowed to graduate. The database does not get a vote." .
 
-effortless-open-worlds:rules-heading a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "rules-heading" ;
-    effortless-open-worlds:pageTextId "rules-heading" ;
-    effortless-open-worlds:text "Rules add facts to the graph" .
-
 effortless-open-worlds:PageTexts-rules-hint a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
     erb:key "rules-hint" ;
     effortless-open-worlds:pageTextId "rules-hint" ;
     effortless-open-worlds:text "An inference is a new conclusion from facts and a rule. Reasoning means following rules step by step to reach or check conclusions. Here the rulebook does that work: each rule is a switch, and every conclusion is a formula." .
 
-effortless-open-worlds:conclusions-heading a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "conclusions-heading" ;
-    effortless-open-worlds:pageTextId "conclusions-heading" ;
-    effortless-open-worlds:text "Rules produce new conclusions" .
-
-effortless-open-worlds:add-heading a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "add-heading" ;
-    effortless-open-worlds:pageTextId "add-heading" ;
-    effortless-open-worlds:text "Your statements extend the graph" .
-
 effortless-open-worlds:add-hint a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
     erb:key "add-hint" ;
     effortless-open-worlds:pageTextId "add-hint" ;
     effortless-open-worlds:text "Try Clara, is parent of, Donny. Then try Clara, is parent of, Martin with the disjoint rule on." .
-
-effortless-open-worlds:label-subject a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "label-subject" ;
-    effortless-open-worlds:pageTextId "label-subject" ;
-    effortless-open-worlds:text "Subject" .
-
-effortless-open-worlds:label-predicate a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "label-predicate" ;
-    effortless-open-worlds:pageTextId "label-predicate" ;
-    effortless-open-worlds:text "Predicate / property" .
-
-effortless-open-worlds:label-object a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "label-object" ;
-    effortless-open-worlds:pageTextId "label-object" ;
-    effortless-open-worlds:text "Object or value" .
-
-effortless-open-worlds:add-button a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "add-button" ;
-    effortless-open-worlds:pageTextId "add-button" ;
-    effortless-open-worlds:text "Add fact" .
-
-effortless-open-worlds:grade-input-note a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "grade-input-note" ;
-    effortless-open-worlds:pageTextId "grade-input-note" ;
-    effortless-open-worlds:text "For has grade level, enter an integer (a number with no fractional part), such as 4 or 5. This form checks integer input as an application check. For has role, enter text such as Student. A new grade or role replaces that person’s previous active value in this page’s current record. Uncheck a role fact to clear it." .
 
 effortless-open-worlds:integer-error a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
     erb:key "integer-error" ;
@@ -29798,36 +29713,6 @@ effortless-open-worlds:PageTexts-remove a owl:NamedIndividual , effortless-open-
     erb:key "remove" ;
     effortless-open-worlds:pageTextId "remove" ;
     effortless-open-worlds:text "Remove" .
-
-effortless-open-worlds:remove-label a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "remove-label" ;
-    effortless-open-worlds:pageTextId "remove-label" ;
-    effortless-open-worlds:text "Remove this fact" .
-
-effortless-open-worlds:focus-appears a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "focus-appears" ;
-    effortless-open-worlds:pageTextId "focus-appears" ;
-    effortless-open-worlds:text "{name} appears in {count} facts." .
-
-effortless-open-worlds:focus-appears-one a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "focus-appears-one" ;
-    effortless-open-worlds:pageTextId "focus-appears-one" ;
-    effortless-open-worlds:text "{name} appears in 1 fact." .
-
-effortless-open-worlds:focus-source a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "focus-source" ;
-    effortless-open-worlds:pageTextId "focus-source" ;
-    effortless-open-worlds:text "Source of this fact" .
-
-effortless-open-worlds:portrait-source a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "portrait-source" ;
-    effortless-open-worlds:pageTextId "portrait-source" ;
-    effortless-open-worlds:text "Where {name}'s picture is from" .
-
-effortless-open-worlds:original-image a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "original-image" ;
-    effortless-open-worlds:pageTextId "original-image" ;
-    effortless-open-worlds:text "Original image" .
 
 effortless-open-worlds:record-subject a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
     erb:key "record-subject" ;
@@ -29853,36 +29738,6 @@ effortless-open-worlds:record-none a owl:NamedIndividual , effortless-open-world
     erb:key "record-none" ;
     effortless-open-worlds:pageTextId "record-none" ;
     effortless-open-worlds:text "No current {kind} is recorded." .
-
-effortless-open-worlds:sublabel-class a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "sublabel-class" ;
-    effortless-open-worlds:pageTextId "sublabel-class" ;
-    effortless-open-worlds:text "class" .
-
-effortless-open-worlds:title-class a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "title-class" ;
-    effortless-open-worlds:pageTextId "title-class" ;
-    effortless-open-worlds:text "class" .
-
-effortless-open-worlds:title-literal a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "title-literal" ;
-    effortless-open-worlds:pageTextId "title-literal" ;
-    effortless-open-worlds:text "literal" .
-
-effortless-open-worlds:mode-label a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "mode-label" ;
-    effortless-open-worlds:pageTextId "mode-label" ;
-    effortless-open-worlds:text "Showing" .
-
-effortless-open-worlds:mode-original a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "mode-original" ;
-    effortless-open-worlds:pageTextId "mode-original" ;
-    effortless-open-worlds:text "The original explainer" .
-
-effortless-open-worlds:mode-tools a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "mode-tools" ;
-    effortless-open-worlds:pageTextId "mode-tools" ;
-    effortless-open-worlds:text "With the rulebook tools" .
 
 effortless-open-worlds:PageTexts-engine-label a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
     erb:key "engine-label" ;
@@ -29953,11 +29808,6 @@ effortless-open-worlds:admin-intro a owl:NamedIndividual , effortless-open-world
     erb:key "admin-intro" ;
     effortless-open-worlds:pageTextId "admin-intro" ;
     effortless-open-worlds:text "Every table of the rulebook, the ontology's own first. Edit a stored value and the explainer follows at once, on every engine. Computed values are read-only: they come from the engine. Save keeps the rows as the next version." .
-
-effortless-open-worlds:admin-save a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "admin-save" ;
-    effortless-open-worlds:pageTextId "admin-save" ;
-    effortless-open-worlds:text "Save as the next version" .
 
 effortless-open-worlds:admin-discard a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
     erb:key "admin-discard" ;
@@ -30089,11 +29939,6 @@ effortless-open-worlds:admin-imported a owl:NamedIndividual , effortless-open-wo
     effortless-open-worlds:pageTextId "admin-imported" ;
     effortless-open-worlds:text "Imported {rows} changed rows from the workbook. Review them, then save." .
 
-effortless-open-worlds:admin-conformance-heading a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "admin-conformance-heading" ;
-    effortless-open-worlds:pageTextId "admin-conformance-heading" ;
-    effortless-open-worlds:text "Conformance" .
-
 effortless-open-worlds:admin-build-running a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
     erb:key "admin-build-running" ;
     effortless-open-worlds:pageTextId "admin-build-running" ;
@@ -30139,21 +29984,6 @@ effortless-open-worlds:record-class a owl:NamedIndividual , effortless-open-worl
     effortless-open-worlds:pageTextId "record-class" ;
     effortless-open-worlds:text "Person" .
 
-effortless-open-worlds:hood-consistent a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "hood-consistent" ;
-    effortless-open-worlds:pageTextId "hood-consistent" ;
-    effortless-open-worlds:text "consistent" .
-
-effortless-open-worlds:focus-children a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "focus-children" ;
-    effortless-open-worlds:pageTextId "focus-children" ;
-    effortless-open-worlds:text "children" .
-
-effortless-open-worlds:focus-grandchildren a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "focus-grandchildren" ;
-    effortless-open-worlds:pageTextId "focus-grandchildren" ;
-    effortless-open-worlds:text "grandchildren" .
-
 effortless-open-worlds:workbook-url a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
     erb:key "workbook-url" ;
     effortless-open-worlds:pageTextId "workbook-url" ;
@@ -30163,11 +29993,6 @@ effortless-open-worlds:PageTexts-credits-summary a owl:NamedIndividual , effortl
     erb:key "credits-summary" ;
     effortless-open-worlds:pageTextId "credits-summary" ;
     effortless-open-worlds:text "Where the pictures come from" .
-
-effortless-open-worlds:footer-credit a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "footer-credit" ;
-    effortless-open-worlds:pageTextId "footer-credit" ;
-    effortless-open-worlds:text "A rebuild of Jessica Talisman’s ontology explainer for Intentional Arrangement, made from a rulebook. The model, wording and layout of this page follow hers; the world and its people are this project’s own." .
 
 effortless-open-worlds:form-switch-ontology a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
     erb:key "form-switch-ontology" ;
@@ -30188,11 +30013,6 @@ effortless-open-worlds:concepts-intro a owl:NamedIndividual , effortless-open-wo
     erb:key "concepts-intro" ;
     effortless-open-worlds:pageTextId "concepts-intro" ;
     effortless-open-worlds:text "The same ontology as ordinary tables: a table of individuals, a table for each class, and a table or a column for each property. An edit here is written straight to the rows the explainer runs on, as the matching change of its things, properties and statements; nothing is kept twice. What a table is comes from its fields. What its fields cannot say (a label, symmetric, inverse of) is on its row of ERBTables or ERBFields." .
-
-effortless-open-worlds:concepts-see-page a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "concepts-see-page" ;
-    effortless-open-worlds:pageTextId "concepts-see-page" ;
-    effortless-open-worlds:text "See it on the explainer" .
 
 effortless-open-worlds:concepts-applied a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
     erb:key "concepts-applied" ;
@@ -30524,11 +30344,6 @@ effortless-open-worlds:effortless-tag a owl:NamedIndividual , effortless-open-wo
     effortless-open-worlds:pageTextId "effortless-tag" ;
     effortless-open-worlds:text "Effortless" .
 
-effortless-open-worlds:tool-here a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "tool-here" ;
-    effortless-open-worlds:pageTextId "tool-here" ;
-    effortless-open-worlds:text "You are on this page." .
-
 effortless-open-worlds:editor-starts a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
     erb:key "editor-starts" ;
     effortless-open-worlds:pageTextId "editor-starts" ;
@@ -30684,35 +30499,15 @@ effortless-open-worlds:jsonfile-behind-folded a owl:NamedIndividual , effortless
     effortless-open-worlds:pageTextId "jsonfile-behind-folded" ;
     effortless-open-worlds:text "The {count} tables behind the page are one line each: pick one under Go to and it opens." .
 
-effortless-open-worlds:step-label a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "step-label" ;
-    effortless-open-worlds:pageTextId "step-label" ;
-    effortless-open-worlds:text "One world, two sides of one coin:" .
-
-effortless-open-worlds:step-1 a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "step-1" ;
-    effortless-open-worlds:pageTextId "step-1" ;
-    effortless-open-worlds:text "Talisman's explainer" .
-
 effortless-open-worlds:step-1-hint a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
     erb:key "step-1-hint" ;
     effortless-open-worlds:pageTextId "step-1-hint" ;
     effortless-open-worlds:text "One side of the coin: Talisman's page, rebuilt on the rulebook. Hover a dotted value for the rule behind it." .
 
-effortless-open-worlds:step-2 a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "step-2" ;
-    effortless-open-worlds:pageTextId "step-2" ;
-    effortless-open-worlds:text "2 · The ontology form" .
-
 effortless-open-worlds:step-2-hint a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
     erb:key "step-2-hint" ;
     effortless-open-worlds:pageTextId "step-2-hint" ;
     effortless-open-worlds:text "Things, properties and statements: one row per fact, as the graph draws them." .
-
-effortless-open-worlds:step-3 a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "step-3" ;
-    effortless-open-worlds:pageTextId "step-3" ;
-    effortless-open-worlds:text "1 · The concept form" .
 
 effortless-open-worlds:step-3-hint a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
     erb:key "step-3-hint" ;
@@ -30743,11 +30538,6 @@ effortless-open-worlds:versions-unsaved a owl:NamedIndividual , effortless-open-
     erb:key "versions-unsaved" ;
     effortless-open-worlds:pageTextId "versions-unsaved" ;
     effortless-open-worlds:text "{count} changes are not saved yet: save them as a new version, or discard them, before switching." .
-
-effortless-open-worlds:versions-name-label a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "versions-name-label" ;
-    effortless-open-worlds:pageTextId "versions-name-label" ;
-    effortless-open-worlds:text "Name for the new version (optional):" .
 
 effortless-open-worlds:versions-col-number a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
     erb:key "versions-col-number" ;
@@ -30869,16 +30659,6 @@ effortless-open-worlds:versions-name-from-file a owl:NamedIndividual , effortles
     effortless-open-worlds:pageTextId "versions-name-from-file" ;
     effortless-open-worlds:text "Taken in from {file}" .
 
-effortless-open-worlds:versions-take-data a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "versions-take-data" ;
-    effortless-open-worlds:pageTextId "versions-take-data" ;
-    effortless-open-worlds:text "Just Data" .
-
-effortless-open-worlds:versions-take-rules a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "versions-take-rules" ;
-    effortless-open-worlds:pageTextId "versions-take-rules" ;
-    effortless-open-worlds:text "Just Rules" .
-
 effortless-open-worlds:versions-take-data-hint a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
     erb:key "versions-take-data-hint" ;
     effortless-open-worlds:pageTextId "versions-take-data-hint" ;
@@ -30888,16 +30668,6 @@ effortless-open-worlds:versions-take-rules-hint a owl:NamedIndividual , effortle
     erb:key "versions-take-rules-hint" ;
     effortless-open-worlds:pageTextId "versions-take-rules-hint" ;
     effortless-open-worlds:text "Keep the facts as they are now and make the rules (which are on, the properties and their axioms, the vocabularies) those of this version. Not saved yet: saved, it is a version of its own." .
-
-effortless-open-worlds:versions-took-data a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "versions-took-data" ;
-    effortless-open-worlds:pageTextId "versions-took-data" ;
-    effortless-open-worlds:text "The facts are now those of version {number}; the rules are as they were. This combination is not saved yet: name it and save it, or discard it." .
-
-effortless-open-worlds:versions-took-rules a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "versions-took-rules" ;
-    effortless-open-worlds:pageTextId "versions-took-rules" ;
-    effortless-open-worlds:text "The rules are now those of version {number}; the facts are as they were. This combination is not saved yet: name it and save it, or discard it." .
 
 effortless-open-worlds:versions-took-nothing a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
     erb:key "versions-took-nothing" ;
@@ -31134,11 +30904,6 @@ effortless-open-worlds:bar-versions-link a owl:NamedIndividual , effortless-open
     effortless-open-worlds:pageTextId "bar-versions-link" ;
     effortless-open-worlds:text "All versions of the rulebook" .
 
-effortless-open-worlds:bar-excel a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "bar-excel" ;
-    effortless-open-worlds:pageTextId "bar-excel" ;
-    effortless-open-worlds:text "Excel" .
-
 effortless-open-worlds:bar-excel-heading a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
     erb:key "bar-excel-heading" ;
     effortless-open-worlds:pageTextId "bar-excel-heading" ;
@@ -31179,75 +30944,20 @@ effortless-open-worlds:jsonfile-show-live a owl:NamedIndividual , effortless-ope
     effortless-open-worlds:pageTextId "jsonfile-show-live" ;
     effortless-open-worlds:text "Show the rows here, unsaved changes included" .
 
-effortless-open-worlds:step-4 a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "step-4" ;
-    effortless-open-worlds:pageTextId "step-4" ;
-    effortless-open-worlds:text "The world: a rulebook" .
-
 effortless-open-worlds:step-4-hint a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
     erb:key "step-4-hint" ;
     effortless-open-worlds:pageTextId "step-4-hint" ;
     effortless-open-worlds:text "The other side of the coin: the same world, said only as what it is (people, families, schools), with everything that follows about each." .
-
-effortless-open-worlds:step-1-short a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "step-1-short" ;
-    effortless-open-worlds:pageTextId "step-1-short" ;
-    effortless-open-worlds:text "Explainer" .
-
-effortless-open-worlds:step-2-short a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "step-2-short" ;
-    effortless-open-worlds:pageTextId "step-2-short" ;
-    effortless-open-worlds:text "2 · Ontology" .
-
-effortless-open-worlds:step-3-short a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "step-3-short" ;
-    effortless-open-worlds:pageTextId "step-3-short" ;
-    effortless-open-worlds:text "1 · Concepts" .
-
-effortless-open-worlds:step-4-short a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "step-4-short" ;
-    effortless-open-worlds:pageTextId "step-4-short" ;
-    effortless-open-worlds:text "The world" .
-
-effortless-open-worlds:step-5 a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "step-5" ;
-    effortless-open-worlds:pageTextId "step-5" ;
-    effortless-open-worlds:text "3 · OWL and SHACL" .
-
-effortless-open-worlds:step-5-short a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "step-5-short" ;
-    effortless-open-worlds:pageTextId "step-5-short" ;
-    effortless-open-worlds:text "3 · OWL" .
 
 effortless-open-worlds:step-5-hint a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
     erb:key "step-5-hint" ;
     effortless-open-worlds:pageTextId "step-5-hint" ;
     effortless-open-worlds:text "The end of the line: the world written as OWL 2 for a reasoner and SHACL for the closed world, by the build, and what each concludes." .
 
-effortless-open-worlds:step-down-label a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "step-down-label" ;
-    effortless-open-worlds:pageTextId "step-down-label" ;
-    effortless-open-worlds:text "Down the line:" .
-
-effortless-open-worlds:flip a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "flip" ;
-    effortless-open-worlds:pageTextId "flip" ;
-    effortless-open-worlds:text "Flip" .
-
 effortless-open-worlds:flip-hint a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
     erb:key "flip-hint" ;
     effortless-open-worlds:pageTextId "flip-hint" ;
     effortless-open-worlds:text "Turn the coin over: the same world, from the other side." .
-
-effortless-open-worlds:step-changed a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "step-changed" ;
-    effortless-open-worlds:pageTextId "step-changed" ;
-    effortless-open-worlds:text "Changed since you last looked here" .
-
-effortless-open-worlds:bar-more-heading-explainer a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "bar-more-heading-explainer" ;
-    effortless-open-worlds:pageTextId "bar-more-heading-explainer" ;
-    effortless-open-worlds:text "Talisman's explainer is computed from the ontology rulebook" .
 
 effortless-open-worlds:version-label-short a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
     erb:key "version-label-short" ;
@@ -31259,11 +30969,6 @@ effortless-open-worlds:bar-save-hint a owl:NamedIndividual , effortless-open-wor
     effortless-open-worlds:pageTextId "bar-save-hint" ;
     effortless-open-worlds:text "Opens the Versions page, where this version is named and saved as the next one, in this app's database. No rulebook file is written: Make v1 there does that. Ctrl or Command S does the same." .
 
-effortless-open-worlds:peek-button a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "peek-button" ;
-    effortless-open-worlds:pageTextId "peek-button" ;
-    effortless-open-worlds:text "Graph" .
-
 effortless-open-worlds:peek-hint a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
     erb:key "peek-hint" ;
     effortless-open-worlds:pageTextId "peek-hint" ;
@@ -31273,16 +30978,6 @@ effortless-open-worlds:peek-title a owl:NamedIndividual , effortless-open-worlds
     erb:key "peek-title" ;
     effortless-open-worlds:pageTextId "peek-title" ;
     effortless-open-worlds:text "Talisman's graph, computed by {engine}" .
-
-effortless-open-worlds:peek-redrawn a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "peek-redrawn" ;
-    effortless-open-worlds:pageTextId "peek-redrawn" ;
-    effortless-open-worlds:text "Redrawn {time}" .
-
-effortless-open-worlds:peek-open-tab a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "peek-open-tab" ;
-    effortless-open-worlds:pageTextId "peek-open-tab" ;
-    effortless-open-worlds:text "Open Talisman's explainer" .
 
 effortless-open-worlds:back-to a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
     erb:key "back-to" ;
@@ -31294,11 +30989,6 @@ effortless-open-worlds:hood-line a owl:NamedIndividual , effortless-open-worlds:
     effortless-open-worlds:pageTextId "hood-line" ;
     effortless-open-worlds:text "{stated} facts in effect · {conclusions} conclusions · {consistent} · {complete}" .
 
-effortless-open-worlds:hood-inconsistent a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "hood-inconsistent" ;
-    effortless-open-worlds:pageTextId "hood-inconsistent" ;
-    effortless-open-worlds:text "a contradiction" .
-
 effortless-open-worlds:editor-unavailable a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
     erb:key "editor-unavailable" ;
     effortless-open-worlds:pageTextId "editor-unavailable" ;
@@ -31309,35 +30999,10 @@ effortless-open-worlds:editor-unavailable-page a owl:NamedIndividual , effortles
     effortless-open-worlds:pageTextId "editor-unavailable-page" ;
     effortless-open-worlds:text "The rulebook editor runs in its own Docker container, and a published site has none. It is part of the project's preview in Effortless. Here, the ontology and concept forms edit every table, and Excel (under More) takes a whole workbook out and back in." .
 
-effortless-open-worlds:hood-complete a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "hood-complete" ;
-    effortless-open-worlds:pageTextId "hood-complete" ;
-    effortless-open-worlds:text "nothing left to conclude" .
-
-effortless-open-worlds:hood-incomplete a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "hood-incomplete" ;
-    effortless-open-worlds:pageTextId "hood-incomplete" ;
-    effortless-open-worlds:text "{count} more to conclude" .
-
-effortless-open-worlds:big-world-note a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "big-world-note" ;
-    effortless-open-worlds:pageTextId "big-world-note" ;
-    effortless-open-worlds:text "This world has {individuals} individuals. Up to {upTo}, this page reasons step by step and shows each conclusion as a card. A larger world is reasoned by its tables instead: its conclusions are in the graph beside this page, and on every other stop." .
-
 effortless-open-worlds:PageTexts-incomplete-note a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
     erb:key "incomplete-note" ;
     effortless-open-worlds:pageTextId "incomplete-note" ;
     effortless-open-worlds:text "The rules that are switched on conclude {count} more facts than this page shows: every rule is applied {rounds} times over, and these need more. What is shown is right; the list is not finished." .
-
-effortless-open-worlds:rules-added-note a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "rules-added-note" ;
-    effortless-open-worlds:pageTextId "rules-added-note" ;
-    effortless-open-worlds:text "Three more rules, added by this rebuild. Her page has the five above." .
-
-effortless-open-worlds:focus-descendants a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "focus-descendants" ;
-    effortless-open-worlds:pageTextId "focus-descendants" ;
-    effortless-open-worlds:text "descendants" .
 
 effortless-open-worlds:bar-reasoner a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
     erb:key "bar-reasoner" ;
@@ -31474,75 +31139,25 @@ effortless-open-worlds:linkml-import-stale a owl:NamedIndividual , effortless-op
     effortless-open-worlds:pageTextId "linkml-import-stale" ;
     effortless-open-worlds:text "The rows changed while the LinkML data was being read (an edit, a click on the explainer, or Discard), so nothing was imported: importing now would undo that change. Import the file again." .
 
-effortless-open-worlds:footer-swap a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "footer-swap" ;
-    effortless-open-worlds:pageTextId "footer-swap" ;
-    effortless-open-worlds:text "In this rebuild the Domain and range rule concludes Student where Talisman’s explainer concludes Person; Person is stated." .
-
 effortless-open-worlds:bar-blank a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
     erb:key "bar-blank" ;
     effortless-open-worlds:pageTextId "bar-blank" ;
     effortless-open-worlds:text "Start blank" .
-
-effortless-open-worlds:line-label a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "line-label" ;
-    effortless-open-worlds:pageTextId "line-label" ;
-    effortless-open-worlds:text "One model, any view:" .
 
 effortless-open-worlds:brand a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
     erb:key "brand" ;
     effortless-open-worlds:pageTextId "brand" ;
     effortless-open-worlds:text "Effortless Open World Editor" .
 
-effortless-open-worlds:brand-v2 a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "brand-v2" ;
-    effortless-open-worlds:pageTextId "brand-v2" ;
+effortless-open-worlds:brand-tagline a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
+    erb:key "brand-tagline" ;
+    effortless-open-worlds:pageTextId "brand-tagline" ;
     effortless-open-worlds:text "One model, any view" .
-
-effortless-open-worlds:brand-v1 a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "brand-v1" ;
-    effortless-open-worlds:pageTextId "brand-v1" ;
-    effortless-open-worlds:text "One world, four sides" .
 
 effortless-open-worlds:brand-home-hint a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
     erb:key "brand-home-hint" ;
     effortless-open-worlds:pageTextId "brand-home-hint" ;
     effortless-open-worlds:text "{app}: back to where it starts" .
-
-effortless-open-worlds:brand-to-v2 a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "brand-to-v2" ;
-    effortless-open-worlds:pageTextId "brand-to-v2" ;
-    effortless-open-worlds:text "New: {app}" .
-
-effortless-open-worlds:brand-to-v2-hint a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "brand-to-v2-hint" ;
-    effortless-open-worlds:pageTextId "brand-to-v2-hint" ;
-    effortless-open-worlds:text "The new way through this world: a row of views, each showing the model in one more form with the world's graph beside it." .
-
-effortless-open-worlds:apps-heading a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "apps-heading" ;
-    effortless-open-worlds:pageTextId "apps-heading" ;
-    effortless-open-worlds:text "Two ways through the same world" .
-
-effortless-open-worlds:app-v2-text a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "app-v2-text" ;
-    effortless-open-worlds:pageTextId "app-v2-text" ;
-    effortless-open-worlds:text "A row of views. Each shows the model in one more form, with the world's graph beside it." .
-
-effortless-open-worlds:app-v1-text a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "app-v1-text" ;
-    effortless-open-worlds:pageTextId "app-v1-text" ;
-    effortless-open-worlds:text "Four tabs: Talisman's explainer and the world as two sides of one coin, then the forms down the line. The five-part series One World, One Ontology shows this one." .
-
-effortless-open-worlds:app-here a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "app-here" ;
-    effortless-open-worlds:pageTextId "app-here" ;
-    effortless-open-worlds:text "You are here" .
-
-effortless-open-worlds:app-open a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "app-open" ;
-    effortless-open-worlds:pageTextId "app-open" ;
-    effortless-open-worlds:text "Open" .
 
 effortless-open-worlds:stop-page-title a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
     erb:key "stop-page-title" ;
@@ -31904,11 +31519,6 @@ effortless-open-worlds:worlds-open-hint a owl:NamedIndividual , effortless-open-
     effortless-open-worlds:pageTextId "worlds-open-hint" ;
     effortless-open-worlds:text "Open the world exactly as it was here: its individuals, facts, rules and settings." .
 
-effortless-open-worlds:worlds-here a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "worlds-here" ;
-    effortless-open-worlds:pageTextId "worlds-here" ;
-    effortless-open-worlds:text "You are here" .
-
 effortless-open-worlds:worlds-here-hint a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
     erb:key "worlds-here-hint" ;
     effortless-open-worlds:pageTextId "worlds-here-hint" ;
@@ -32074,20 +31684,10 @@ effortless-open-worlds:worlds-more-people a owl:NamedIndividual , effortless-ope
     effortless-open-worlds:pageTextId "worlds-more-people" ;
     effortless-open-worlds:text "and {count} more" .
 
-effortless-open-worlds:worlds-take-rules a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "worlds-take-rules" ;
-    effortless-open-worlds:pageTextId "worlds-take-rules" ;
-    effortless-open-worlds:text "Rules" .
-
 effortless-open-worlds:worlds-take-rules-hint a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
     erb:key "worlds-take-rules-hint" ;
     effortless-open-worlds:pageTextId "worlds-take-rules-hint" ;
     effortless-open-worlds:text "Put this snapshot's rules in the mix: which rules are on, the relationships and the settings." .
-
-effortless-open-worlds:worlds-take-facts a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "worlds-take-facts" ;
-    effortless-open-worlds:pageTextId "worlds-take-facts" ;
-    effortless-open-worlds:text "Facts" .
 
 effortless-open-worlds:worlds-take-facts-hint a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
     erb:key "worlds-take-facts-hint" ;
@@ -32108,11 +31708,6 @@ effortless-open-worlds:worlds-mix-facts-slot a owl:NamedIndividual , effortless-
     erb:key "worlds-mix-facts-slot" ;
     effortless-open-worlds:pageTextId "worlds-mix-facts-slot" ;
     effortless-open-worlds:text "Facts from" .
-
-effortless-open-worlds:worlds-mix-now a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "worlds-mix-now" ;
-    effortless-open-worlds:pageTextId "worlds-mix-now" ;
-    effortless-open-worlds:text "the world as it is now" .
 
 effortless-open-worlds:worlds-mix-go a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
     erb:key "worlds-mix-go" ;
@@ -32138,11 +31733,6 @@ effortless-open-worlds:worlds-mix-done a owl:NamedIndividual , effortless-open-w
     erb:key "worlds-mix-done" ;
     effortless-open-worlds:pageTextId "worlds-mix-done" ;
     effortless-open-worlds:text "The mix is open and not saved yet: name it and save it to keep it, or discard it." .
-
-effortless-open-worlds:worlds-mix-same a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "worlds-mix-same" ;
-    effortless-open-worlds:pageTextId "worlds-mix-same" ;
-    effortless-open-worlds:text "Nothing changes: the world already says exactly that." .
 
 effortless-open-worlds:worlds-pending-title a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
     erb:key "worlds-pending-title" ;
@@ -32174,11 +31764,6 @@ effortless-open-worlds:worlds-model-go a owl:NamedIndividual , effortless-open-w
     effortless-open-worlds:pageTextId "worlds-model-go" ;
     effortless-open-worlds:text "Start from this" .
 
-effortless-open-worlds:worlds-more a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "worlds-more" ;
-    effortless-open-worlds:pageTextId "worlds-more" ;
-    effortless-open-worlds:text "More" .
-
 effortless-open-worlds:worlds-see-world a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
     erb:key "worlds-see-world" ;
     effortless-open-worlds:pageTextId "worlds-see-world" ;
@@ -32194,30 +31779,10 @@ effortless-open-worlds:worlds-empty-window a owl:NamedIndividual , effortless-op
     effortless-open-worlds:pageTextId "worlds-empty-window" ;
     effortless-open-worlds:text "Nobody is at this window" .
 
-effortless-open-worlds:worlds-mix-of a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "worlds-mix-of" ;
-    effortless-open-worlds:pageTextId "worlds-mix-of" ;
-    effortless-open-worlds:text "The rules of v{rules} with the facts of v{facts}" .
-
-effortless-open-worlds:worlds-mix-of-rules a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "worlds-mix-of-rules" ;
-    effortless-open-worlds:pageTextId "worlds-mix-of-rules" ;
-    effortless-open-worlds:text "The rules of v{rules} with the facts as they were" .
-
-effortless-open-worlds:worlds-mix-of-facts a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "worlds-mix-of-facts" ;
-    effortless-open-worlds:pageTextId "worlds-mix-of-facts" ;
-    effortless-open-worlds:text "The facts of v{facts} under the rules as they were" .
-
 effortless-open-worlds:worlds-saved a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
     erb:key "worlds-saved" ;
     effortless-open-worlds:pageTextId "worlds-saved" ;
     effortless-open-worlds:text "saved {ago}" .
-
-effortless-open-worlds:worlds-add a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "worlds-add" ;
-    effortless-open-worlds:pageTextId "worlds-add" ;
-    effortless-open-worlds:text "Design a new world from a template" .
 
 effortless-open-worlds:brand-home-worlds a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
     erb:key "brand-home-worlds" ;
@@ -32269,11 +31834,6 @@ effortless-open-worlds:worlds-opening-mix a owl:NamedIndividual , effortless-ope
     effortless-open-worlds:pageTextId "worlds-opening-mix" ;
     effortless-open-worlds:text "Opening the mix…" .
 
-effortless-open-worlds:worlds-opening-template a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "worlds-opening-template" ;
-    effortless-open-worlds:pageTextId "worlds-opening-template" ;
-    effortless-open-worlds:text "Preparing a new world from {label}…" .
-
 effortless-open-worlds:worlds-copies-hint a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
     erb:key "worlds-copies-hint" ;
     effortless-open-worlds:pageTextId "worlds-copies-hint" ;
@@ -32283,16 +31843,6 @@ effortless-open-worlds:home-your-worlds a owl:NamedIndividual , effortless-open-
     erb:key "home-your-worlds" ;
     effortless-open-worlds:pageTextId "home-your-worlds" ;
     effortless-open-worlds:text "Your worlds" .
-
-effortless-open-worlds:home-signed-in a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "home-signed-in" ;
-    effortless-open-worlds:pageTextId "home-signed-in" ;
-    effortless-open-worlds:text "Signed in as {name}" .
-
-effortless-open-worlds:home-sign-out a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "home-sign-out" ;
-    effortless-open-worlds:pageTextId "home-sign-out" ;
-    effortless-open-worlds:text "Sign out" .
 
 effortless-open-worlds:home-join-title a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
     erb:key "home-join-title" ;
@@ -32472,7 +32022,7 @@ effortless-open-worlds:landing-step-1-expert a owl:NamedIndividual , effortless-
 effortless-open-worlds:landing-step-1-picture a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
     erb:key "landing-step-1-picture" ;
     effortless-open-worlds:pageTextId "landing-step-1-picture" ;
-    effortless-open-worlds:text "/v2/landing/worlds.jpg" .
+    effortless-open-worlds:text "/landing/worlds.jpg" .
 
 effortless-open-worlds:landing-step-2-title a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
     erb:key "landing-step-2-title" ;
@@ -32507,7 +32057,7 @@ effortless-open-worlds:landing-step-3-expert a owl:NamedIndividual , effortless-
 effortless-open-worlds:landing-step-3-picture a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
     erb:key "landing-step-3-picture" ;
     effortless-open-worlds:pageTextId "landing-step-3-picture" ;
-    effortless-open-worlds:text "/v2/landing/graph.jpg" .
+    effortless-open-worlds:text "/landing/graph.jpg" .
 
 effortless-open-worlds:landing-step-4-title a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
     erb:key "landing-step-4-title" ;
@@ -32557,7 +32107,7 @@ effortless-open-worlds:landing-step-6-expert a owl:NamedIndividual , effortless-
 effortless-open-worlds:landing-step-6-picture a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
     erb:key "landing-step-6-picture" ;
     effortless-open-worlds:pageTextId "landing-step-6-picture" ;
-    effortless-open-worlds:text "/v2/landing/street.jpg" .
+    effortless-open-worlds:text "/landing/street.jpg" .
 
 effortless-open-worlds:landing-step-7-title a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
     erb:key "landing-step-7-title" ;
@@ -32764,11 +32314,6 @@ effortless-open-worlds:home-world-made a owl:NamedIndividual , effortless-open-w
     effortless-open-worlds:pageTextId "home-world-made" ;
     effortless-open-worlds:text "{label} is yours: open its first house and start designing." .
 
-effortless-open-worlds:home-world-rename a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "home-world-rename" ;
-    effortless-open-worlds:pageTextId "home-world-rename" ;
-    effortless-open-worlds:text "Rename" .
-
 effortless-open-worlds:home-intro a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
     erb:key "home-intro" ;
     effortless-open-worlds:pageTextId "home-intro" ;
@@ -32798,16 +32343,6 @@ effortless-open-worlds:boot-step-moving-in a owl:NamedIndividual , effortless-op
     erb:key "boot-step-moving-in" ;
     effortless-open-worlds:pageTextId "boot-step-moving-in" ;
     effortless-open-worlds:text "Opening the world in its views" .
-
-effortless-open-worlds:boot-show a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "boot-show" ;
-    effortless-open-worlds:pageTextId "boot-show" ;
-    effortless-open-worlds:text "Show what it did" .
-
-effortless-open-worlds:boot-hide a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "boot-hide" ;
-    effortless-open-worlds:pageTextId "boot-hide" ;
-    effortless-open-worlds:text "Hide" .
 
 effortless-open-worlds:boot-off a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
     erb:key "boot-off" ;
@@ -46222,7 +45757,7 @@ effortless-open-worlds:street a owl:NamedIndividual , effortless-open-worlds:Sto
     effortless-open-worlds:chipLabel "Street" ;
     effortless-open-worlds:shows "The world as a picture, one tab for each visualizer of its type: the Street draws a world (who lives where, who goes to school), the Workflow a process (its steps in order)." ;
     effortless-open-worlds:adds "A person, a marriage, a parent or a school place, on the graph beside it: the street rearranges itself." ;
-    effortless-open-worlds:editorPath "/v2/street/" ;
+    effortless-open-worlds:editorPath "/street/" ;
     effortless-open-worlds:form "tables" .
 
 effortless-open-worlds:graph a owl:NamedIndividual , effortless-open-worlds:Stops ;
@@ -46233,7 +45768,7 @@ effortless-open-worlds:graph a owl:NamedIndividual , effortless-open-worlds:Stop
     effortless-open-worlds:chipLabel "Graph" ;
     effortless-open-worlds:shows "Talisman's explainer: the cast, the links between them and what follows." ;
     effortless-open-worlds:adds "A fact, by the form or by dragging one person onto another; a rule, by its switch." ;
-    effortless-open-worlds:editorPath "/v2/graph.html?frame=graph" ;
+    effortless-open-worlds:editorPath "/graph.html?frame=graph" ;
     effortless-open-worlds:form "ontology" ;
     effortless-open-worlds:opensAlone "left" .
 
@@ -46245,7 +45780,7 @@ effortless-open-worlds:Stops-owl a owl:NamedIndividual , effortless-open-worlds:
     effortless-open-worlds:chipLabel "OWL and SHACL" ;
     effortless-open-worlds:shows "The Turtle an ontologist opens, edited on the page, and the SHACL checks beside it, which are only read." ;
     effortless-open-worlds:adds "An axiom or a fact, typed into the text, or into the file in a tool such as Protégé." ;
-    effortless-open-worlds:editorPath "/v2/stop-owl.html?frame=editor" ;
+    effortless-open-worlds:editorPath "/stop-owl.html?frame=editor" ;
     effortless-open-worlds:form "ontology" ;
     effortless-open-worlds:fileKind "owl" .
 
@@ -46257,7 +45792,7 @@ effortless-open-worlds:Stops-linkml a owl:NamedIndividual , effortless-open-worl
     effortless-open-worlds:chipLabel "LinkML" ;
     effortless-open-worlds:shows "The same model as a LinkML schema and its data; the data is edited on the page." ;
     effortless-open-worlds:adds "An individual or a fact, in the data file." ;
-    effortless-open-worlds:editorPath "/v2/stop-linkml.html?stop=linkml&frame=editor" ;
+    effortless-open-worlds:editorPath "/stop-linkml.html?stop=linkml&frame=editor" ;
     effortless-open-worlds:form "concept" ;
     effortless-open-worlds:fileKind "linkml" .
 
@@ -46291,7 +45826,7 @@ effortless-open-worlds:Stops-postgres a owl:NamedIndividual , effortless-open-wo
     effortless-open-worlds:chipLabel "Postgres" ;
     effortless-open-worlds:shows "The world as the tables the platform writes from the rulebook, where a fact is a row and a rule is a column: every value is computed by the engine picked above, Postgres among them." ;
     effortless-open-worlds:adds "A fact: tick the box of its row, or type a value in its cell." ;
-    effortless-open-worlds:editorPath "/v2/stop-tables.html?frame=tables" ;
+    effortless-open-worlds:editorPath "/stop-tables.html?frame=tables" ;
     effortless-open-worlds:form "tables" .
 
 effortless-open-worlds:Stops-rulebook a owl:NamedIndividual , effortless-open-worlds:Stops ;
@@ -46313,7 +45848,7 @@ effortless-open-worlds:excel a owl:NamedIndividual , effortless-open-worlds:Stop
     effortless-open-worlds:chipLabel "Excel" ;
     effortless-open-worlds:shows "The world's tables as a workbook: a sheet for each property, and every rule a live formula the platform wrote from an axiom." ;
     effortless-open-worlds:adds "A row or a cell, in Excel." ;
-    effortless-open-worlds:editorPath "/v2/stop-file.html?stop=excel&frame=editor" ;
+    effortless-open-worlds:editorPath "/stop-file.html?stop=excel&frame=editor" ;
     effortless-open-worlds:form "tables" ;
     effortless-open-worlds:fileKind "excel" .
 
@@ -46882,6 +46417,17 @@ effortless-open-worlds:anns-brakes a owl:NamedIndividual , effortless-open-world
     effortless-open-worlds:sortOrder 8 ;
     effortless-open-worlds:worldType "Town" .
 
+effortless-open-worlds:four-generations a owl:NamedIndividual , effortless-open-worlds:WorldTemplates ;
+    erb:key "four-generations" ;
+    effortless-open-worlds:worldTemplateId "four-generations" ;
+    effortless-open-worlds:label "Four Generations" ;
+    effortless-open-worlds:description "One family over four generations: 53 people and their school. Only who is whose parent, who is married and who goes to school is stated; every grandparent, ancestor and descendant is the world's conclusion, on every engine. The built-in world that shows the platform at a size no small example reaches: 54 individuals, with no row kept for a fact that might be concluded. Shown on the Family Tree, the Graph and the Board." ;
+    effortless-open-worlds:file "four-generations.world.json" ;
+    effortless-open-worlds:isDefault false ;
+    effortless-open-worlds:isRandom false ;
+    effortless-open-worlds:sortOrder 17 ;
+    effortless-open-worlds:worldType "Town" .
+
 # === Individuals: WorldTexts ===
 
 effortless-open-worlds:WorldTexts-title a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
@@ -46899,45 +46445,10 @@ effortless-open-worlds:WorldTexts-engine-label a owl:NamedIndividual , effortles
     effortless-open-worlds:worldTextId "engine-label" ;
     effortless-open-worlds:text "Computed by" .
 
-effortless-open-worlds:engine-ms a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "engine-ms" ;
-    effortless-open-worlds:worldTextId "engine-ms" ;
-    effortless-open-worlds:text "{ms} ms" .
-
 effortless-open-worlds:compare a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "compare" ;
     effortless-open-worlds:worldTextId "compare" ;
     effortless-open-worlds:text "Compare the engines" .
-
-effortless-open-worlds:compare-running a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "compare-running" ;
-    effortless-open-worlds:worldTextId "compare-running" ;
-    effortless-open-worlds:text "Comparing every engine's answers on these rows…" .
-
-effortless-open-worlds:compare-agree a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "compare-agree" ;
-    effortless-open-worlds:worldTextId "compare-agree" ;
-    effortless-open-worlds:text "{engines} engines agree on all {cells} computed values." .
-
-effortless-open-worlds:compare-differ a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "compare-differ" ;
-    effortless-open-worlds:worldTextId "compare-differ" ;
-    effortless-open-worlds:text "{count} of {cells} computed values differ between the engines." .
-
-effortless-open-worlds:save-clean a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "save-clean" ;
-    effortless-open-worlds:worldTextId "save-clean" ;
-    effortless-open-worlds:text "Saved" .
-
-effortless-open-worlds:save-dirty a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "save-dirty" ;
-    effortless-open-worlds:worldTextId "save-dirty" ;
-    effortless-open-worlds:text "Save {count} changes" .
-
-effortless-open-worlds:saved-model a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "saved-model" ;
-    effortless-open-worlds:worldTextId "saved-model" ;
-    effortless-open-worlds:text "{rows} rows of the model were saved to {file}." .
 
 effortless-open-worlds:WorldTexts-version-label a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "version-label" ;
@@ -47029,11 +46540,6 @@ effortless-open-worlds:fact-add-whom a owl:NamedIndividual , effortless-open-wor
     effortless-open-worlds:worldTextId "fact-add-whom" ;
     effortless-open-worlds:text "Whom" .
 
-effortless-open-worlds:fact-add-go a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "fact-add-go" ;
-    effortless-open-worlds:worldTextId "fact-add-go" ;
-    effortless-open-worlds:text "Add this fact" .
-
 effortless-open-worlds:class-concluded a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "class-concluded" ;
     effortless-open-worlds:worldTextId "class-concluded" ;
@@ -47044,75 +46550,20 @@ effortless-open-worlds:class-off a owl:NamedIndividual , effortless-open-worlds:
     effortless-open-worlds:worldTextId "class-off" ;
     effortless-open-worlds:text "Not known. Click to state it." .
 
-effortless-open-worlds:record-current a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "record-current" ;
-    effortless-open-worlds:worldTextId "record-current" ;
-    effortless-open-worlds:text "In effect: the latest one stated. Click the value to switch it off." .
-
-effortless-open-worlds:record-replaced a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "record-replaced" ;
-    effortless-open-worlds:worldTextId "record-replaced" ;
-    effortless-open-worlds:text "Replaced by a later one. Click the value to switch it off." .
-
-effortless-open-worlds:record-off a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "record-off" ;
-    effortless-open-worlds:worldTextId "record-off" ;
-    effortless-open-worlds:text "Switched off. Click the value to switch it on." .
-
 effortless-open-worlds:tools-title a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "tools-title" ;
     effortless-open-worlds:worldTextId "tools-title" ;
     effortless-open-worlds:text "The model's own rulebook" .
-
-effortless-open-worlds:tool-editor a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "tool-editor" ;
-    effortless-open-worlds:worldTextId "tool-editor" ;
-    effortless-open-worlds:text "Rulebook editor" .
-
-effortless-open-worlds:tool-docs a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "tool-docs" ;
-    effortless-open-worlds:worldTextId "tool-docs" ;
-    effortless-open-worlds:text "Documentation" .
-
-effortless-open-worlds:tool-explainer a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "tool-explainer" ;
-    effortless-open-worlds:worldTextId "tool-explainer" ;
-    effortless-open-worlds:text "Explainer: any value, down to the facts it came from" .
-
-effortless-open-worlds:tool-file a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "tool-file" ;
-    effortless-open-worlds:worldTextId "tool-file" ;
-    effortless-open-worlds:text "The rulebook file" .
 
 effortless-open-worlds:tab-people a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "tab-people" ;
     effortless-open-worlds:worldTextId "tab-people" ;
     effortless-open-worlds:text "People and places" .
 
-effortless-open-worlds:tab-relationships a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "tab-relationships" ;
-    effortless-open-worlds:worldTextId "tab-relationships" ;
-    effortless-open-worlds:text "Relationships" .
-
 effortless-open-worlds:tab-model a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "tab-model" ;
     effortless-open-worlds:worldTextId "tab-model" ;
     effortless-open-worlds:text "The whole model" .
-
-effortless-open-worlds:new-person-label a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "new-person-label" ;
-    effortless-open-worlds:worldTextId "new-person-label" ;
-    effortless-open-worlds:text "Someone new in the world:" .
-
-effortless-open-worlds:new-person-button a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "new-person-button" ;
-    effortless-open-worlds:worldTextId "new-person-button" ;
-    effortless-open-worlds:text "Add" .
-
-effortless-open-worlds:already-here a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "already-here" ;
-    effortless-open-worlds:worldTextId "already-here" ;
-    effortless-open-worlds:text "{name} is already in the world." .
 
 effortless-open-worlds:name-label a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "name-label" ;
@@ -47154,16 +46605,6 @@ effortless-open-worlds:same-person a owl:NamedIndividual , effortless-open-world
     effortless-open-worlds:worldTextId "same-person" ;
     effortless-open-worlds:text "A link needs two different individuals." .
 
-effortless-open-worlds:not-a-number a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "not-a-number" ;
-    effortless-open-worlds:worldTextId "not-a-number" ;
-    effortless-open-worlds:text "{value} is not a number, and {field} is one." .
-
-effortless-open-worlds:details-button a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "details-button" ;
-    effortless-open-worlds:worldTextId "details-button" ;
-    effortless-open-worlds:text "Everything known" .
-
 effortless-open-worlds:details-title a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "details-title" ;
     effortless-open-worlds:worldTextId "details-title" ;
@@ -47173,31 +46614,6 @@ effortless-open-worlds:details-hint a owl:NamedIndividual , effortless-open-worl
     erb:key "details-hint" ;
     effortless-open-worlds:worldTextId "details-hint" ;
     effortless-open-worlds:text "Grouped by how it is known. Only what has a value is listed." .
-
-effortless-open-worlds:detail-raw a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "detail-raw" ;
-    effortless-open-worlds:worldTextId "detail-raw" ;
-    effortless-open-worlds:text "Stated" .
-
-effortless-open-worlds:detail-relationship a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "detail-relationship" ;
-    effortless-open-worlds:worldTextId "detail-relationship" ;
-    effortless-open-worlds:text "Linked" .
-
-effortless-open-worlds:detail-lookup a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "detail-lookup" ;
-    effortless-open-worlds:worldTextId "detail-lookup" ;
-    effortless-open-worlds:text "Looked up" .
-
-effortless-open-worlds:detail-aggregation a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "detail-aggregation" ;
-    effortless-open-worlds:worldTextId "detail-aggregation" ;
-    effortless-open-worlds:text "Rolled up" .
-
-effortless-open-worlds:detail-calculated a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "detail-calculated" ;
-    effortless-open-worlds:worldTextId "detail-calculated" ;
-    effortless-open-worlds:text "Worked out" .
 
 effortless-open-worlds:WorldTexts-remove a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "remove" ;
@@ -47259,75 +46675,15 @@ effortless-open-worlds:kind-closure a owl:NamedIndividual , effortless-open-worl
     effortless-open-worlds:worldTextId "kind-closure" ;
     effortless-open-worlds:text "closure" .
 
-effortless-open-worlds:value-yes a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "value-yes" ;
-    effortless-open-worlds:worldTextId "value-yes" ;
-    effortless-open-worlds:text "yes" .
-
 effortless-open-worlds:value-no a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "value-no" ;
     effortless-open-worlds:worldTextId "value-no" ;
     effortless-open-worlds:text "no" .
 
-effortless-open-worlds:export-button a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "export-button" ;
-    effortless-open-worlds:worldTextId "export-button" ;
-    effortless-open-worlds:text "Export to Excel" .
-
-effortless-open-worlds:export-running a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "export-running" ;
-    effortless-open-worlds:worldTextId "export-running" ;
-    effortless-open-worlds:text "Exporting ({seconds} s)…" .
-
 effortless-open-worlds:export-done a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "export-done" ;
     effortless-open-worlds:worldTextId "export-done" ;
     effortless-open-worlds:text "The workbook is in your downloads: every table of the model, formulas included." .
-
-effortless-open-worlds:import-button a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "import-button" ;
-    effortless-open-worlds:worldTextId "import-button" ;
-    effortless-open-worlds:text "Import from Excel" .
-
-effortless-open-worlds:import-running a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "import-running" ;
-    effortless-open-worlds:worldTextId "import-running" ;
-    effortless-open-worlds:text "Importing ({seconds} s)…" .
-
-effortless-open-worlds:imported-model a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "imported-model" ;
-    effortless-open-worlds:worldTextId "imported-model" ;
-    effortless-open-worlds:text "The workbook was read. Rows of Talisman's ontology changed to match it: {rows}." .
-
-effortless-open-worlds:import-stale a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "import-stale" ;
-    effortless-open-worlds:worldTextId "import-stale" ;
-    effortless-open-worlds:text "The facts changed while the workbook was being read, so it was not loaded. Import it again." .
-
-effortless-open-worlds:import-schema a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "import-schema" ;
-    effortless-open-worlds:worldTextId "import-schema" ;
-    effortless-open-worlds:text "The workbook also changes the model itself ({count} fields or formulas). Those are not loaded here: change them in the rulebook." .
-
-effortless-open-worlds:imported-linkml a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "imported-linkml" ;
-    effortless-open-worlds:worldTextId "imported-linkml" ;
-    effortless-open-worlds:text "The LinkML data was read. Rows of Talisman's ontology changed to match it: {rows}." .
-
-effortless-open-worlds:import-stale-linkml a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "import-stale-linkml" ;
-    effortless-open-worlds:worldTextId "import-stale-linkml" ;
-    effortless-open-worlds:text "The facts changed while the LinkML data was being read, so it was not loaded. Import it again." .
-
-effortless-open-worlds:aria-views a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "aria-views" ;
-    effortless-open-worlds:worldTextId "aria-views" ;
-    effortless-open-worlds:text "Views of the world" .
-
-effortless-open-worlds:aria-tabs a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "aria-tabs" ;
-    effortless-open-worlds:worldTextId "aria-tabs" ;
-    effortless-open-worlds:text "What to show" .
 
 effortless-open-worlds:aria-world a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "aria-world" ;
@@ -47388,16 +46744,6 @@ effortless-open-worlds:add-fact-title a owl:NamedIndividual , effortless-open-wo
     erb:key "add-fact-title" ;
     effortless-open-worlds:worldTextId "add-fact-title" ;
     effortless-open-worlds:text "State a fact" .
-
-effortless-open-worlds:add-fact-who a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "add-fact-who" ;
-    effortless-open-worlds:worldTextId "add-fact-who" ;
-    effortless-open-worlds:text "Who" .
-
-effortless-open-worlds:add-fact-whom a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "add-fact-whom" ;
-    effortless-open-worlds:worldTextId "add-fact-whom" ;
-    effortless-open-worlds:text "Whom" .
 
 effortless-open-worlds:add-property-title a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "add-property-title" ;
@@ -47484,20 +46830,10 @@ effortless-open-worlds:derived-no a owl:NamedIndividual , effortless-open-worlds
     effortless-open-worlds:worldTextId "derived-no" ;
     effortless-open-worlds:text "no" .
 
-effortless-open-worlds:graph-clear a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "graph-clear" ;
-    effortless-open-worlds:worldTextId "graph-clear" ;
-    effortless-open-worlds:text "Clear graph" .
-
 effortless-open-worlds:graph-clear-title a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "graph-clear-title" ;
     effortless-open-worlds:worldTextId "graph-clear-title" ;
     effortless-open-worlds:text "Switch every stated fact off. Everybody stays in the world." .
-
-effortless-open-worlds:graph-cleared a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "graph-cleared" ;
-    effortless-open-worlds:worldTextId "graph-cleared" ;
-    effortless-open-worlds:text "Every fact is off" .
 
 effortless-open-worlds:leave-all a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "leave-all" ;
@@ -47619,195 +46955,10 @@ effortless-open-worlds:portrait-bad-address a owl:NamedIndividual , effortless-o
     effortless-open-worlds:worldTextId "portrait-bad-address" ;
     effortless-open-worlds:text "That is no image address: it starts with http:// or https://" .
 
-effortless-open-worlds:add-fact-value a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "add-fact-value" ;
-    effortless-open-worlds:worldTextId "add-fact-value" ;
-    effortless-open-worlds:text "What value" .
-
-effortless-open-worlds:group-Parenthoods a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "group-Parenthoods" ;
-    effortless-open-worlds:worldTextId "group-Parenthoods" ;
-    effortless-open-worlds:text "Family" .
-
-effortless-open-worlds:group-Grandparenthoods a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "group-Grandparenthoods" ;
-    effortless-open-worlds:worldTextId "group-Grandparenthoods" ;
-    effortless-open-worlds:text "Family" .
-
-effortless-open-worlds:group-Marriages a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "group-Marriages" ;
-    effortless-open-worlds:worldTextId "group-Marriages" ;
-    effortless-open-worlds:text "Family" .
-
-effortless-open-worlds:group-Friendships a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "group-Friendships" ;
-    effortless-open-worlds:worldTextId "group-Friendships" ;
-    effortless-open-worlds:text "Friends" .
-
-effortless-open-worlds:group-Enrollments a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "group-Enrollments" ;
-    effortless-open-worlds:worldTextId "group-Enrollments" ;
-    effortless-open-worlds:text "School" .
-
-effortless-open-worlds:group-GradeLevelRecords a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "group-GradeLevelRecords" ;
-    effortless-open-worlds:worldTextId "group-GradeLevelRecords" ;
-    effortless-open-worlds:text "School" .
-
-effortless-open-worlds:group-RoleRecords a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "group-RoleRecords" ;
-    effortless-open-worlds:worldTextId "group-RoleRecords" ;
-    effortless-open-worlds:text "School" .
-
-effortless-open-worlds:group-Individuals a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "group-Individuals" ;
-    effortless-open-worlds:worldTextId "group-Individuals" ;
-    effortless-open-worlds:text "About" .
-
-effortless-open-worlds:stat-ChildCount a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "stat-ChildCount" ;
-    effortless-open-worlds:worldTextId "stat-ChildCount" ;
-    effortless-open-worlds:text "Children" .
-
-effortless-open-worlds:stat-ParentCount a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "stat-ParentCount" ;
-    effortless-open-worlds:worldTextId "stat-ParentCount" ;
-    effortless-open-worlds:text "Parents" .
-
-effortless-open-worlds:stat-GrandchildCount a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "stat-GrandchildCount" ;
-    effortless-open-worlds:worldTextId "stat-GrandchildCount" ;
-    effortless-open-worlds:text "Grandchildren" .
-
-effortless-open-worlds:stat-GrandparentCount a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "stat-GrandparentCount" ;
-    effortless-open-worlds:worldTextId "stat-GrandparentCount" ;
-    effortless-open-worlds:text "Grandparents" .
-
-effortless-open-worlds:stat-DescendantCount a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "stat-DescendantCount" ;
-    effortless-open-worlds:worldTextId "stat-DescendantCount" ;
-    effortless-open-worlds:text "Descendants" .
-
-effortless-open-worlds:stat-AncestorCount a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "stat-AncestorCount" ;
-    effortless-open-worlds:worldTextId "stat-AncestorCount" ;
-    effortless-open-worlds:text "Ancestors" .
-
-effortless-open-worlds:stat-SpouseCount a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "stat-SpouseCount" ;
-    effortless-open-worlds:worldTextId "stat-SpouseCount" ;
-    effortless-open-worlds:text "Spouses" .
-
-effortless-open-worlds:stat-FriendCount a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "stat-FriendCount" ;
-    effortless-open-worlds:worldTextId "stat-FriendCount" ;
-    effortless-open-worlds:text "Friends" .
-
-effortless-open-worlds:stat-SchoolCount a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "stat-SchoolCount" ;
-    effortless-open-worlds:worldTextId "stat-SchoolCount" ;
-    effortless-open-worlds:text "Schools" .
-
-effortless-open-worlds:stat-StudentCount a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "stat-StudentCount" ;
-    effortless-open-worlds:worldTextId "stat-StudentCount" ;
-    effortless-open-worlds:text "Students" .
-
-effortless-open-worlds:stat-ChildCount-one a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "stat-ChildCount-one" ;
-    effortless-open-worlds:worldTextId "stat-ChildCount-one" ;
-    effortless-open-worlds:text "Child" .
-
-effortless-open-worlds:stat-ParentCount-one a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "stat-ParentCount-one" ;
-    effortless-open-worlds:worldTextId "stat-ParentCount-one" ;
-    effortless-open-worlds:text "Parent" .
-
-effortless-open-worlds:stat-GrandchildCount-one a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "stat-GrandchildCount-one" ;
-    effortless-open-worlds:worldTextId "stat-GrandchildCount-one" ;
-    effortless-open-worlds:text "Grandchild" .
-
-effortless-open-worlds:stat-GrandparentCount-one a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "stat-GrandparentCount-one" ;
-    effortless-open-worlds:worldTextId "stat-GrandparentCount-one" ;
-    effortless-open-worlds:text "Grandparent" .
-
-effortless-open-worlds:stat-DescendantCount-one a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "stat-DescendantCount-one" ;
-    effortless-open-worlds:worldTextId "stat-DescendantCount-one" ;
-    effortless-open-worlds:text "Descendant" .
-
-effortless-open-worlds:stat-AncestorCount-one a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "stat-AncestorCount-one" ;
-    effortless-open-worlds:worldTextId "stat-AncestorCount-one" ;
-    effortless-open-worlds:text "Ancestor" .
-
-effortless-open-worlds:stat-SpouseCount-one a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "stat-SpouseCount-one" ;
-    effortless-open-worlds:worldTextId "stat-SpouseCount-one" ;
-    effortless-open-worlds:text "Spouse" .
-
-effortless-open-worlds:stat-FriendCount-one a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "stat-FriendCount-one" ;
-    effortless-open-worlds:worldTextId "stat-FriendCount-one" ;
-    effortless-open-worlds:text "Friend" .
-
-effortless-open-worlds:stat-SchoolCount-one a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "stat-SchoolCount-one" ;
-    effortless-open-worlds:worldTextId "stat-SchoolCount-one" ;
-    effortless-open-worlds:text "School" .
-
-effortless-open-worlds:stat-StudentCount-one a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "stat-StudentCount-one" ;
-    effortless-open-worlds:worldTextId "stat-StudentCount-one" ;
-    effortless-open-worlds:text "Student" .
-
-effortless-open-worlds:count-CountOfPeople a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "count-CountOfPeople" ;
-    effortless-open-worlds:worldTextId "count-CountOfPeople" ;
-    effortless-open-worlds:text "in the class Person" .
-
-effortless-open-worlds:count-CountOfSchools a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "count-CountOfSchools" ;
-    effortless-open-worlds:worldTextId "count-CountOfSchools" ;
-    effortless-open-worlds:text "in the class School" .
-
-effortless-open-worlds:record-tag-current a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "record-tag-current" ;
-    effortless-open-worlds:worldTextId "record-tag-current" ;
-    effortless-open-worlds:text "in effect" .
-
-effortless-open-worlds:record-tag-replaced a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "record-tag-replaced" ;
-    effortless-open-worlds:worldTextId "record-tag-replaced" ;
-    effortless-open-worlds:text "replaced" .
-
-effortless-open-worlds:record-tag-off a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "record-tag-off" ;
-    effortless-open-worlds:worldTextId "record-tag-off" ;
-    effortless-open-worlds:text "switched off" .
-
-effortless-open-worlds:record-on a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "record-on" ;
-    effortless-open-worlds:worldTextId "record-on" ;
-    effortless-open-worlds:text "Switched on" .
-
 effortless-open-worlds:pairs-none a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "pairs-none" ;
     effortless-open-worlds:worldTextId "pairs-none" ;
     effortless-open-worlds:text "Candidates that conclude nothing right now" .
-
-effortless-open-worlds:pair-from a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "pair-from" ;
-    effortless-open-worlds:worldTextId "pair-from" ;
-    effortless-open-worlds:text "From {upper} and {lower}." .
-
-effortless-open-worlds:no-rows a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "no-rows" ;
-    effortless-open-worlds:worldTextId "no-rows" ;
-    effortless-open-worlds:text "No rows yet." .
 
 effortless-open-worlds:model-index a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "model-index" ;
@@ -47824,26 +46975,6 @@ effortless-open-worlds:credits-note a owl:NamedIndividual , effortless-open-worl
     effortless-open-worlds:worldTextId "credits-note" ;
     effortless-open-worlds:text "The portraits are drawn by the app from the world's own description of each face and place." .
 
-effortless-open-worlds:reset-button a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "reset-button" ;
-    effortless-open-worlds:worldTextId "reset-button" ;
-    effortless-open-worlds:text "Reset to version 1" .
-
-effortless-open-worlds:reset-confirm a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "reset-confirm" ;
-    effortless-open-worlds:worldTextId "reset-confirm" ;
-    effortless-open-worlds:text "Go back to version 1, the world as the repo has it, and delete every later version on this machine? Unsaved changes are lost too." .
-
-effortless-open-worlds:detail-other a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "detail-other" ;
-    effortless-open-worlds:worldTextId "detail-other" ;
-    effortless-open-worlds:text "Stated, with no column of its own" .
-
-effortless-open-worlds:detail-other-rule a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "detail-other-rule" ;
-    effortless-open-worlds:worldTextId "detail-other-rule" ;
-    effortless-open-worlds:text "Her property {property}: an other fact here until it gets a column or a table of its own." .
-
 effortless-open-worlds:rules-added-title a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "rules-added-title" ;
     effortless-open-worlds:worldTextId "rules-added-title" ;
@@ -47854,30 +46985,10 @@ effortless-open-worlds:WorldTexts-incomplete-note a owl:NamedIndividual , effort
     effortless-open-worlds:worldTextId "incomplete-note" ;
     effortless-open-worlds:text "Not finished: {count} {what}. The rules are applied six times over and these need more. What is shown is right; the list is not complete." .
 
-effortless-open-worlds:group-Ancestries a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "group-Ancestries" ;
-    effortless-open-worlds:worldTextId "group-Ancestries" ;
-    effortless-open-worlds:text "Family" .
-
-effortless-open-worlds:grid-candidates a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "grid-candidates" ;
-    effortless-open-worlds:worldTextId "grid-candidates" ;
-    effortless-open-worlds:text "{count} candidate rows" .
-
 effortless-open-worlds:ontology-hint a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "ontology-hint" ;
     effortless-open-worlds:worldTextId "ontology-hint" ;
     effortless-open-worlds:text "The world read by rulebook-to-ontology: what its tables and fields are as OWL 2 RL, said by the world's own rows about them, and the same world read in the open world and in the closed world. Edit the world anywhere, and it is here at once." .
-
-effortless-open-worlds:ontology-download-owl a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "ontology-download-owl" ;
-    effortless-open-worlds:worldTextId "ontology-download-owl" ;
-    effortless-open-worlds:text "Download the world's model as OWL (read only)" .
-
-effortless-open-worlds:ontology-download-shacl a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "ontology-download-shacl" ;
-    effortless-open-worlds:worldTextId "ontology-download-shacl" ;
-    effortless-open-worlds:text "Download its SHACL checks" .
 
 effortless-open-worlds:ontology-terms-title a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "ontology-terms-title" ;
@@ -47909,145 +47020,15 @@ effortless-open-worlds:cases-hint a owl:NamedIndividual , effortless-open-worlds
     effortless-open-worlds:worldTextId "cases-hint" ;
     effortless-open-worlds:text "Each case makes its change on a copy of the world (the world itself is not changed) and asks both readings." .
 
-effortless-open-worlds:onto-links a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "onto-links" ;
-    effortless-open-worlds:worldTextId "onto-links" ;
-    effortless-open-worlds:text "links two things" .
-
-effortless-open-worlds:onto-holds a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "onto-holds" ;
-    effortless-open-worlds:worldTextId "onto-holds" ;
-    effortless-open-worlds:text "holds a value" .
-
-effortless-open-worlds:onto-functional a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "onto-functional" ;
-    effortless-open-worlds:worldTextId "onto-functional" ;
-    effortless-open-worlds:text "functional (one cell)" .
-
-effortless-open-worlds:onto-one-current a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "onto-one-current" ;
-    effortless-open-worlds:worldTextId "onto-one-current" ;
-    effortless-open-worlds:text "one current value (a check)" .
-
-effortless-open-worlds:onto-symmetric a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "onto-symmetric" ;
-    effortless-open-worlds:worldTextId "onto-symmetric" ;
-    effortless-open-worlds:text "symmetric" .
-
-effortless-open-worlds:onto-transitive a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "onto-transitive" ;
-    effortless-open-worlds:worldTextId "onto-transitive" ;
-    effortless-open-worlds:text "transitive" .
-
-effortless-open-worlds:onto-inverse a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "onto-inverse" ;
-    effortless-open-worlds:worldTextId "onto-inverse" ;
-    effortless-open-worlds:text "inverse of {first}" .
-
-effortless-open-worlds:onto-subproperty a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "onto-subproperty" ;
-    effortless-open-worlds:worldTextId "onto-subproperty" ;
-    effortless-open-worlds:text "narrower than {first}" .
-
-effortless-open-worlds:onto-chain a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "onto-chain" ;
-    effortless-open-worlds:worldTextId "onto-chain" ;
-    effortless-open-worlds:text "chain of {first} then {second}" .
-
-effortless-open-worlds:onto-disjoint a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "onto-disjoint" ;
-    effortless-open-worlds:worldTextId "onto-disjoint" ;
-    effortless-open-worlds:text "never with {first}" .
-
-effortless-open-worlds:onto-domain a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "onto-domain" ;
-    effortless-open-worlds:worldTextId "onto-domain" ;
-    effortless-open-worlds:text "said of a {class}" .
-
-effortless-open-worlds:onto-range a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "onto-range" ;
-    effortless-open-worlds:worldTextId "onto-range" ;
-    effortless-open-worlds:text "links to a {class}" .
-
-effortless-open-worlds:onto-from a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "onto-from" ;
-    effortless-open-worlds:worldTextId "onto-from" ;
-    effortless-open-worlds:text "From: {from}" .
-
 effortless-open-worlds:onto-edit-hint a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "onto-edit-hint" ;
     effortless-open-worlds:worldTextId "onto-edit-hint" ;
     effortless-open-worlds:text "To change what a table or a field means in the ontology, edit its row under The whole model." .
 
-effortless-open-worlds:world-closed a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "world-closed" ;
-    effortless-open-worlds:worldTextId "world-closed" ;
-    effortless-open-worlds:text "Closed world (SHACL, as stated)" .
-
-effortless-open-worlds:world-closed-after a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "world-closed-after" ;
-    effortless-open-worlds:worldTextId "world-closed-after" ;
-    effortless-open-worlds:text "Closed world, after the open-world conclusions are added" .
-
-effortless-open-worlds:world-consistent a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "world-consistent" ;
-    effortless-open-worlds:worldTextId "world-consistent" ;
-    effortless-open-worlds:text "Consistent; {count} facts concluded." .
-
-effortless-open-worlds:world-inconsistent a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "world-inconsistent" ;
-    effortless-open-worlds:worldTextId "world-inconsistent" ;
-    effortless-open-worlds:text "Inconsistent: a rule that ends in a contradiction fired." .
-
-effortless-open-worlds:world-concluded a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "world-concluded" ;
-    effortless-open-worlds:worldTextId "world-concluded" ;
-    effortless-open-worlds:text "The {count} conclusions" .
-
-effortless-open-worlds:world-no-violations a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "world-no-violations" ;
-    effortless-open-worlds:worldTextId "world-no-violations" ;
-    effortless-open-worlds:text "No violations." .
-
-effortless-open-worlds:case-ask a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "case-ask" ;
-    effortless-open-worlds:worldTextId "case-ask" ;
-    effortless-open-worlds:text "Ask both worlds" .
-
-effortless-open-worlds:case-asking a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "case-asking" ;
-    effortless-open-worlds:worldTextId "case-asking" ;
-    effortless-open-worlds:text "Asking both worlds..." .
-
 effortless-open-worlds:case-nothing a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "case-nothing" ;
     effortless-open-worlds:worldTextId "case-nothing" ;
     effortless-open-worlds:text "Nothing." .
-
-effortless-open-worlds:case-edits a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "case-edits" ;
-    effortless-open-worlds:worldTextId "case-edits" ;
-    effortless-open-worlds:text "On a copy of the world, with {count} change(s):" .
-
-effortless-open-worlds:case-as-is a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "case-as-is" ;
-    effortless-open-worlds:worldTextId "case-as-is" ;
-    effortless-open-worlds:text "The world as it is." .
-
-effortless-open-worlds:case-added a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "case-added" ;
-    effortless-open-worlds:worldTextId "case-added" ;
-    effortless-open-worlds:text "Concluded now that was not before" .
-
-effortless-open-worlds:case-gone a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "case-gone" ;
-    effortless-open-worlds:worldTextId "case-gone" ;
-    effortless-open-worlds:text "No longer concluded" .
-
-effortless-open-worlds:case-violations-now a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "case-violations-now" ;
-    effortless-open-worlds:worldTextId "case-violations-now" ;
-    effortless-open-worlds:text "Violations" .
 
 effortless-open-worlds:link-menu-title a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "link-menu-title" ;
@@ -48074,25 +47055,10 @@ effortless-open-worlds:owl-title a owl:NamedIndividual , effortless-open-worlds:
     effortless-open-worlds:worldTextId "owl-title" ;
     effortless-open-worlds:text "The end of the line: the world as OWL and SHACL" .
 
-effortless-open-worlds:owl-lede a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "owl-lede" ;
-    effortless-open-worlds:worldTextId "owl-lede" ;
-    effortless-open-worlds:text "The same world, written by the build from its rulebook: OWL 2 for what a reasoner may conclude in an open world, SHACL for what must be checked against the rows in hand. Nobody writes these files; change the world and they follow." .
-
 effortless-open-worlds:owl-files-title a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "owl-files-title" ;
     effortless-open-worlds:worldTextId "owl-files-title" ;
     effortless-open-worlds:text "The files themselves" .
-
-effortless-open-worlds:onto-irreflexive a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "onto-irreflexive" ;
-    effortless-open-worlds:worldTextId "onto-irreflexive" ;
-    effortless-open-worlds:text "irreflexive: nobody to themselves" .
-
-effortless-open-worlds:onto-asymmetric a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "onto-asymmetric" ;
-    effortless-open-worlds:worldTextId "onto-asymmetric" ;
-    effortless-open-worlds:text "asymmetric: never both ways" .
 
 effortless-open-worlds:class-name-BigSchool a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "class-name-BigSchool" ;
@@ -48118,11 +47084,6 @@ effortless-open-worlds:defined-tag a owl:NamedIndividual , effortless-open-world
     erb:key "defined-tag" ;
     effortless-open-worlds:worldTextId "defined-tag" ;
     effortless-open-worlds:text "defined" .
-
-effortless-open-worlds:setting-BigSchoolMinSize a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "setting-BigSchoolMinSize" ;
-    effortless-open-worlds:worldTextId "setting-BigSchoolMinSize" ;
-    effortless-open-worlds:text "Big School Min Size:" .
 
 effortless-open-worlds:settings-title a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "settings-title" ;
@@ -48219,11 +47180,6 @@ effortless-open-worlds:world-properties-title a owl:NamedIndividual , effortless
     effortless-open-worlds:worldTextId "world-properties-title" ;
     effortless-open-worlds:text "Properties (a fact can be stated with)" .
 
-effortless-open-worlds:leave-world a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "leave-world" ;
-    effortless-open-worlds:worldTextId "leave-world" ;
-    effortless-open-worlds:text "Leave the world: nobody, no properties, no rules" .
-
 effortless-open-worlds:leave-world-title a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "leave-world-title" ;
     effortless-open-worlds:worldTextId "leave-world-title" ;
@@ -48233,11 +47189,6 @@ effortless-open-worlds:leave-world-done a owl:NamedIndividual , effortless-open-
     erb:key "leave-world-done" ;
     effortless-open-worlds:worldTextId "leave-world-done" ;
     effortless-open-worlds:text "The world is empty: add people, properties and rules back from here" .
-
-effortless-open-worlds:world-features-note a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "world-features-note" ;
-    effortless-open-worlds:worldTextId "world-features-note" ;
-    effortless-open-worlds:text "Switch off what the street should not draw yet: the world keeps the facts, and the graph and the lists still show them. The switches are saved with the world's versions." .
 
 effortless-open-worlds:world-setting-title a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "world-setting-title" ;
@@ -48279,11 +47230,6 @@ effortless-open-worlds:world-go-template a owl:NamedIndividual , effortless-open
     effortless-open-worlds:worldTextId "world-go-template" ;
     effortless-open-worlds:text "Start again from version 1 as {label}. The result is unsaved: save it as the next version, or undo." .
 
-effortless-open-worlds:world-locked-row a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "world-locked-row" ;
-    effortless-open-worlds:worldTextId "world-locked-row" ;
-    effortless-open-worlds:text "Save or discard the unsaved changes first." .
-
 effortless-open-worlds:world-current a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "world-current" ;
     effortless-open-worlds:worldTextId "world-current" ;
@@ -48308,21 +47254,6 @@ effortless-open-worlds:world-pull-hint a owl:NamedIndividual , effortless-open-w
     erb:key "world-pull-hint" ;
     effortless-open-worlds:worldTextId "world-pull-hint" ;
     effortless-open-worlds:text "Only the kinds ticked are taken: those facts of v{number} replace today's of the same kind; everything else stays as it is. The result is unsaved. The ticks are remembered." .
-
-effortless-open-worlds:world-pull-people a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "world-pull-people" ;
-    effortless-open-worlds:worldTextId "world-pull-people" ;
-    effortless-open-worlds:text "People: whoever v{number} has in the world joins" .
-
-effortless-open-worlds:world-pull-kind a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "world-pull-kind" ;
-    effortless-open-worlds:worldTextId "world-pull-kind" ;
-    effortless-open-worlds:text "{label} ({count})" .
-
-effortless-open-worlds:world-pull-go a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "world-pull-go" ;
-    effortless-open-worlds:worldTextId "world-pull-go" ;
-    effortless-open-worlds:text "Pull" .
 
 effortless-open-worlds:world-pull-done a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "world-pull-done" ;
@@ -48403,21 +47334,6 @@ effortless-open-worlds:world-off-means a owl:NamedIndividual , effortless-open-w
     erb:key "world-off-means" ;
     effortless-open-worlds:worldTextId "world-off-means" ;
     effortless-open-worlds:text "Off: its facts are kept and none is in effect." .
-
-effortless-open-worlds:world-now a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "world-now" ;
-    effortless-open-worlds:worldTextId "world-now" ;
-    effortless-open-worlds:text "Right now: {count}" .
-
-effortless-open-worlds:world-street-summary a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "world-street-summary" ;
-    effortless-open-worlds:worldTextId "world-street-summary" ;
-    effortless-open-worlds:text "{on} of {count} · picture, not ontology" .
-
-effortless-open-worlds:world-all-versions a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "world-all-versions" ;
-    effortless-open-worlds:worldTextId "world-all-versions" ;
-    effortless-open-worlds:text "All versions →" .
 
 effortless-open-worlds:WorldTexts-world-reset-done a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "world-reset-done" ;
@@ -48753,11 +47669,6 @@ effortless-open-worlds:world-button a owl:NamedIndividual , effortless-open-worl
     erb:key "world-button" ;
     effortless-open-worlds:worldTextId "world-button" ;
     effortless-open-worlds:text "World v{number}" .
-
-effortless-open-worlds:world-button-open a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "world-button-open" ;
-    effortless-open-worlds:worldTextId "world-button-open" ;
-    effortless-open-worlds:text "Close the World panel" .
 
 effortless-open-worlds:street-settings-off-count a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "street-settings-off-count" ;
@@ -49129,20 +48040,10 @@ effortless-open-worlds:garage-workbench a owl:NamedIndividual , effortless-open-
     effortless-open-worlds:worldTextId "garage-workbench" ;
     effortless-open-worlds:text "Workbench" .
 
-effortless-open-worlds:garage-free a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "garage-free" ;
-    effortless-open-worlds:worldTextId "garage-free" ;
-    effortless-open-worlds:text "free" .
-
 effortless-open-worlds:garage-no-garage a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "garage-no-garage" ;
     effortless-open-worlds:worldTextId "garage-no-garage" ;
     effortless-open-worlds:text "no garage has it" .
-
-effortless-open-worlds:garage-repairing a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "garage-repairing" ;
-    effortless-open-worlds:worldTextId "garage-repairing" ;
-    effortless-open-worlds:text "{mechanic} is repairing {vehicle}" .
 
 effortless-open-worlds:garage-on-lift a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "garage-on-lift" ;
@@ -49163,11 +48064,6 @@ effortless-open-worlds:garage-job-left a owl:NamedIndividual , effortless-open-w
     erb:key "garage-job-left" ;
     effortless-open-worlds:worldTextId "garage-job-left" ;
     effortless-open-worlds:text "{time} to go" .
-
-effortless-open-worlds:garage-waits a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "garage-waits" ;
-    effortless-open-worlds:worldTextId "garage-waits" ;
-    effortless-open-worlds:text "{customer} waits by {bay}" .
 
 effortless-open-worlds:kitchen-title a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "kitchen-title" ;
@@ -49223,11 +48119,6 @@ effortless-open-worlds:kitchen-delivery a owl:NamedIndividual , effortless-open-
     erb:key "kitchen-delivery" ;
     effortless-open-worlds:worldTextId "kitchen-delivery" ;
     effortless-open-worlds:text "DELIVERIES" .
-
-effortless-open-worlds:kitchen-order-up a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "kitchen-order-up" ;
-    effortless-open-worlds:worldTextId "kitchen-order-up" ;
-    effortless-open-worlds:text "ORDER UP" .
 
 effortless-open-worlds:kitchen-from a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "kitchen-from" ;
@@ -49618,16 +48509,6 @@ effortless-open-worlds:fair-cm a owl:NamedIndividual , effortless-open-worlds:Wo
     erb:key "fair-cm" ;
     effortless-open-worlds:worldTextId "fair-cm" ;
     effortless-open-worlds:text "{n} cm" .
-
-effortless-open-worlds:fair-queue a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "fair-queue" ;
-    effortless-open-worlds:worldTextId "fair-queue" ;
-    effortless-open-worlds:text "{person} is in the line for {thing}" .
-
-effortless-open-worlds:fair-green a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "fair-green" ;
-    effortless-open-worlds:worldTextId "fair-green" ;
-    effortless-open-worlds:text "The green" .
 
 effortless-open-worlds:fair-drop-ride a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "fair-drop-ride" ;

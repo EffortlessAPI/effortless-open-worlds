@@ -21,7 +21,7 @@ import { PROJECT, startApp, committedHub, tempDir } from '../her-app/lib.mjs';
 import { worldRows } from '../../app/lib/worldfile.mjs';
 import { layWorld, layWorldInto, CLOCK } from '../../app/lib/layworld.mjs';
 import { Workspace } from '../../app/lib/workspace.mjs';
-import { fairPlan } from '../../app/public/v2/fair/plan.js';
+import { fairPlan } from '../../app/public/fair/plan.js';
 import { openPage } from './browser.mjs';
 
 const SHOTS = process.env.SHOTS_DIR;
@@ -129,7 +129,7 @@ test('the Fair moves by the world\'s clock: stopped, the wheel stands still; run
   const { hubPath, world } = aHouseWithNoClock();
   layWorld({ hubPath, world });
   const port = 44152, app = await startApp({ port, env: { RULEBOOK_PATH: hubPath } });
-  const page = await openPage(`http://127.0.0.1:${port}/v2/fair/`);
+  const page = await openPage(`http://127.0.0.1:${port}/fair/`);
   try {
     await page.size(1500, 820);
     await page.until('window.fair?.plan() && document.querySelectorAll(".ride").length === 3', 'the fair');
@@ -146,7 +146,7 @@ test('the Fair moves by the world\'s clock: stopped, the wheel stands still; run
     assert.deepEqual(await page.errors(), []);
   } finally { await page.close(); }
   // The band: the time, and the state, at a wide and a narrow width.
-  const band = await openPage(`http://127.0.0.1:${port}/v2/?stop=street&visualizer=Fair`);
+  const band = await openPage(`http://127.0.0.1:${port}/?stop=street&visualizer=Fair`);
   try {
     await band.until(`!!window.worldClock && !!document.querySelector('.world-clock')`, 'the band\'s clock');
     for (const [width, label] of [[1700, 'wide'], [1300, 'middle'], [900, 'narrow']]) {

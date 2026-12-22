@@ -10,7 +10,7 @@ import { openPage } from './browser.mjs';
 
 test('the clock picks a speed, pauses the day, and goes to a time of day', async () => {
   const app = await startApp({ engine: 'typescript', port: 43288 });
-  const page = await openPage('http://127.0.0.1:43288/v2/street/');
+  const page = await openPage('http://127.0.0.1:43288/street/');
   try {
     await page.until(`window.street && street.plan()`, 'the street');
     const click = (sel) => page.run(`document.querySelector(${JSON.stringify(sel)}).click()`);

@@ -37,7 +37,7 @@ before(async () => {
 after(() => app?.stop());
 
 const open = async () => {
-  const page = await openPage('http://127.0.0.1:43491/v2/workflow/', { timeoutMs: 30000 });
+  const page = await openPage('http://127.0.0.1:43491/workflow/', { timeoutMs: 30000 });
   await page.size(1500, 900);
   await page.until('document.querySelectorAll(".step").length >= 6', 'the steps');
   return page;

@@ -53,7 +53,7 @@ test('laid into an app, the catalog says what it states and the rules conclude t
     assert.ok(link('Board', 'implements', 'BoxesAndArrows')?.stated && link('Board', 'shows', 'Administration')?.stated);
     assert.ok(isA('HostedApp', 'Visualizer')?.stated);
     assert.deepEqual(value('HostedApp', 'hosting'), ['external']);
-    assert.deepEqual(value('Street', 'hasPage'), ['/v2/street/']);
+    assert.deepEqual(value('Street', 'hasPage'), ['/street/']);
     assert.deepEqual(value('Ring', 'requiresTerm'), [`${NS}hasFavoriteColor`]);
     assert.deepEqual(value('Dwelling', 'supportsTerm'), [NS + 'Student', NS + 'hasAddress', NS + 'isParentOf', NS + 'isSpouseOf'].sort());
     // A defined class, closed world: the one widget no story uses (the street's hover on links is drawn by every story's lines, and by none of them as a part)

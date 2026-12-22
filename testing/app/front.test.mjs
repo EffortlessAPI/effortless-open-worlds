@@ -56,9 +56,9 @@ test('the door: nobody is answered before they sign in; anybody with an email jo
     assert.deepEqual(Object.keys(health.door.words).filter((k) => /^landing-short-\d+-url$/.test(k)).length, 3, 'three shorts');
     assert.equal((await stranger.ask('GET', '/api/home')).status, 401, 'home needs somebody');
     assert.equal((await stranger.ask('GET', '/api/versions')).status, 401);
-    for (const page of ['/', '/v2/', '/versions.html', '/admin.html']) assert.deepEqual([(await stranger.ask('GET', page)).status, (await stranger.ask('GET', page)).location], [302, '/worlds'], `${page} is home`);
+    for (const page of ['/', '/', '/versions.html', '/admin.html']) assert.deepEqual([(await stranger.ask('GET', page)).status, (await stranger.ask('GET', page)).location], [302, '/worlds'], `${page} is home`);
     assert.equal((await stranger.ask('GET', '/worlds')).status, 200);
-    assert.deepEqual([(await stranger.ask('GET', '/v2/worlds.html')).status, (await stranger.ask('GET', '/v2/worlds.html')).location], [302, '/worlds'], 'home of before goes home');
+    assert.deepEqual([(await stranger.ask('GET', '/worlds.html')).status, (await stranger.ask('GET', '/worlds.html')).location], [302, '/worlds'], 'home of before goes home');
     assert.equal((await stranger.ask('POST', '/api/auth/simulated/sign-in', { email: 'nobody@example.org' })).status, 403, 'an address nobody joined with is not let in');
     assert.equal((await stranger.ask('POST', '/api/join', { email: 'not an address' })).status, 400);
     // Wendy joins and signs in: she is a person now, with one world and one house, the rulebook file's version 1
@@ -129,7 +129,7 @@ test('a person has one world engine, started when they are home: every house the
     const first = housesOf(home, 'My first world')[0];
     const opened = await wendy.ok('POST', '/api/houses/open', { facts: first.key });
     assert.equal(opened.copy, id, 'the house runs in her engine');
-    assert.match(opened.url, /^http:\/\/localhost:437\d\d\/v2\/\?ticket=[0-9a-f]{48}$/, 'the front says where it is, with a ticket for her browsers');
+    assert.match(opened.url, /^http:\/\/localhost:437\d\d\/\?ticket=[0-9a-f]{48}$/, 'the front says where it is, with a ticket for her browsers');
     const copy = await inCopy(opened.url);
     assert.ok((await people(copy)).includes('Donny'), 'it runs the house');
     assert.deepEqual([(await copy.ok('GET', '/api/world-admin/changes')).version, (await copy.ok('GET', '/api/world-admin/changes')).unsavedTotal], [1, 0], 'as its own version 1, with nothing unsaved');
@@ -193,9 +193,9 @@ test('an admin\'s worlds run in the site itself; each at its newest is a templat
     assert.match((await admin.ask('POST', '/api/copies/mine/restart')).body.error, /open in this site itself/, 'there is nothing of his to restart');
     const first = home.worlds[0].houses[0];
     const made = await admin.ok('POST', '/api/houses/open', { facts: first.key });
-    assert.deepEqual(made, { copy: 'site', url: '/v2/', site: true, at: { world: home.worlds[0].slug, number: first.number } }, 'the house is laid into the site\'s own rows');
-    // (owner, 2026-12-15: "The world is not opening": the page /v2/ sent a signed-in admin home, because the sign-in reads its session only under /api)
-    for (const page of ['/v2/', '/v2/?stop=street', '/v2/graph.html?frame=graph']) assert.equal((await admin.ask('GET', page)).status, 200, `${page} is his`);
+    assert.deepEqual(made, { copy: 'site', url: '/', site: true, at: { world: home.worlds[0].slug, number: first.number } }, 'the house is laid into the site\'s own rows');
+    // (owner, 2026-12-15: "The world is not opening": the page / sent a signed-in admin home, because the sign-in reads its session only under /api)
+    for (const page of ['/', '/?stop=street', '/graph.html?frame=graph']) assert.equal((await admin.ask('GET', page)).status, 200, `${page} is his`);
     assert.ok((await people(admin)).includes('Donny'));
     assert.deepEqual((await admin.ok('GET', '/api/frame?form=ontology')).copy.site, true, 'the header knows its world runs in the site');
     // he changes and saves it in the site itself: kept as house 2 of his world
@@ -386,21 +386,21 @@ test('without the two commands the site is still the front: the door, people and
     assert.deepEqual([(await stranger.ask('GET', '/')).status, (await stranger.ask('GET', '/')).location], [302, '/worlds'], 'the bare address is home');
     assert.equal((await stranger.ask('GET', '/api/versions')).status, 401, 'nobody is answered before they sign in');
     const home = await (await fetch(`http://localhost:${PORT + 4}/worlds`)).text();
-    assert.match(home, /src="\/v2\/home\.js"/, 'home is a person\'s worlds');
+    assert.match(home, /src="\/home\.js"/, 'home is a person\'s worlds');
     assert.doesNotMatch(home, /worlds\.js/, 'and there is no other home: the old one world\'s list is gone');
-    assert.equal((await stranger.ask('GET', '/v2/worlds.js')).status, 404);
+    assert.equal((await stranger.ask('GET', '/worlds.js')).status, 404);
     // a member (not an admin): their worlds, and a house opens in the site itself, with every page and route theirs
     const donny = await signedIn(PORT + 4, 'donny@towns.test');
     const mine = await donny.ok('GET', '/api/home');
     assert.deepEqual([mine.who.admin, mine.engine.site, mine.engine.state], [false, true, 'ready']);
     const made = await donny.ok('POST', '/api/houses/open', { facts: mine.worlds[0].houses[0].key });
-    assert.deepEqual(made, { copy: 'site', url: '/v2/', site: true, at: { world: mine.worlds[0].slug, number: mine.worlds[0].houses[0].number } }, 'and says the house\'s own address');
+    assert.deepEqual(made, { copy: 'site', url: '/', site: true, at: { world: mine.worlds[0].slug, number: mine.worlds[0].houses[0].number } }, 'and says the house\'s own address');
     // a house has an address of its own, /worlds/<world>/v<number>/<stop> (owner, 2026-12-19): it answers with the page around a world, and opens by it
     assert.match(mine.worlds[0].slug, /^[a-z0-9-]+$/, 'a world\'s name as it is in an address');
     for (const at of ['', '/street', '/versions']) assert.equal((await donny.ask('GET', `/worlds/${mine.worlds[0].slug}/v1${at}`)).status, 200, `/worlds/<world>/v1${at}`);
     assert.deepEqual((await donny.ok('POST', '/api/houses/open', { at: { world: mine.worlds[0].slug, number: 1 } })).at, made.at, 'opened by its address');
     assert.match((await donny.ask('POST', '/api/houses/open', { at: { world: 'no-such-world', number: 1 } })).body.error, /There is no house of yours at \/worlds\/no-such-world\/v1/);
-    assert.equal((await donny.ask('GET', '/v2/?stop=street')).status, 200);
+    assert.equal((await donny.ask('GET', '/?stop=street')).status, 200);
     assert.ok((await people(donny)).includes('Donny'));
     // ... and the world's own routes are hers too: the header's look at how things stand, a change and a Save (the sign-in keeps /api/world-admin/ for admins,
     // which is why the world's are not there: owner, 2026-12-17, "admin_only" on donny's first world)
@@ -421,7 +421,7 @@ test('without the two commands the site is still the front: the door, people and
     const engine = await startApp({ engine: 'typescript', port: PORT + 6 });
     try {
       assert.equal((await engine.api('GET', '/api/health')).front, false);
-      assert.equal((await fetch(`http://localhost:${PORT + 6}/`, { redirect: 'manual' })).headers.get('location'), '/v2/');
+      assert.equal((await fetch(`http://localhost:${PORT + 6}/`, { redirect: 'manual' })).headers.get('location'), '/');
     } finally { engine.stop(); }
     await assert.rejects(startApp({ engine: 'typescript', port: PORT + 5, env: { WORLD_COPY_START: '/bin/true' } }), /WORLD_COPY_START and WORLD_COPY_STOP go together/);
   } finally { app.stop(); }

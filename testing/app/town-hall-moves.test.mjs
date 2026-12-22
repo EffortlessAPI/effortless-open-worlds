@@ -23,7 +23,7 @@ const plan = (page) => page.run('window.townHall.plan()');
 
 test('a shop is dragged onto a ward, a resident onto a ward, and somebody from the list onto a ward', { timeout: 300000 }, async () => {
   const app = await startApp({ port: 43431, env: { RULEBOOK_PATH: townHall() } });
-  const page = await openPage('http://127.0.0.1:43431/v2/town-hall/');
+  const page = await openPage('http://127.0.0.1:43431/town-hall/');
   try {
     await page.size(1500, 1000);
     await page.until('window.townHall?.plan() && document.querySelectorAll(".board-row").length >= 1', 'the board');

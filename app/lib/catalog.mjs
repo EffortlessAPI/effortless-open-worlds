@@ -70,7 +70,7 @@ export function visualizers(ws, worldsDir, { file: given } = {}) {
   const found = (file.individuals ?? []).filter((i) => facts.some(([s, p, o]) => s === i.id && p === 'isA' && o === 'Visualizer'));
   if (!found.length) throw new Error(`The catalog (${file.name}) states no individual to be a Visualizer`);
   // A visualizer hosted outside the platform states the address of its page (hasPage) once it has one: a whole http(s) address, of another site. Until it
-  // states one it is listed and cannot be shown (canShow false). Shown, it is framed by the stop's page, whose bridge (v2/bridge.js) is its only connection.
+  // states one it is listed and cannot be shown (canShow false). Shown, it is framed by the stop's page, whose bridge (bridge.js) is its only connection.
   return found.map((i) => {
     const hosting = one(i.id, 'hosting');
     if (!HOSTING.includes(hosting)) throw new Error(`The catalog says the visualizer ${i.id} is hosted "${hosting}": it is ${HOSTING.join(' or ')}`);

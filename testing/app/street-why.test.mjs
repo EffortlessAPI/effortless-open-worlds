@@ -13,7 +13,7 @@ const PORT = 43897;
 
 test('the address plate, the juggler\'s hat and balls, the student\'s cap, the BIG sign and the grade labels each have their own reason', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT });
-  const page = await openPage(`http://127.0.0.1:${PORT}/v2/street/`);
+  const page = await openPage(`http://127.0.0.1:${PORT}/street/`);
   try {
     await page.size(1300, 900);
     await page.until(`window.street && window.street.plan() && document.querySelector('.address-indicator')`, 'the street');

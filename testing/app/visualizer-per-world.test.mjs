@@ -1,6 +1,6 @@
 // A world opens in the view it was last shown in (owner, 2026-12-19: "It also needs to remember which visualizer is active - per world"). Since 2026-12-20
 // every view is a tab of one row (the line of views) at its own address (/worlds/<world>/v<n>/<view>, so F5 comes back to it); when the address names none
-// (a house opened from home at its bare address) the page the world is shown in (v2/world.js) says which one this world was last shown in, kept in the
+// (a house opened from home at its bare address) the page the world is shown in (world.js) says which one this world was last shown in, kept in the
 // browser by the world's name. Another world is not changed by it.
 //
 // Run: node --test testing/app/visualizer-per-world.test.mjs

@@ -47,7 +47,7 @@ test('the tables\' rows say the instant they were computed at while the world\'s
 
 test('in the browser, the witness computes the world\'s now the engine computed, even at a thousand times as fast', { timeout: 300000 }, async () => {
   const port = 44086, app = await startApp({ engine: 'typescript', port, env: { RULEBOOK_PATH: familyFair() } });
-  const page = await openPage(`http://127.0.0.1:${port}/v2/graph.html?frame=graph&backend=typescript`);
+  const page = await openPage(`http://127.0.0.1:${port}/graph.html?frame=graph&backend=typescript`);
   try {
     const served = await (await fetch(`http://127.0.0.1:${port}/world-tables/explainer/rulebook-explainer-dag/witness.js`)).text();
     assert.ok(/FORMULA_NOW = String\(now\)/.test(served), 'the explainer served cannot be handed an instant (setRows(tables, { now })): publish rulebook-to-explainer-dag and build the project (tools/build.sh)');

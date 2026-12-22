@@ -4,14 +4,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { startApp } from '../her-app/lib.mjs';
-import { garagePlan } from '../../app/public/v2/garage/plan.js';
-import { fairPlan } from '../../app/public/v2/fair/plan.js';
-import { railwayPlan } from '../../app/public/v2/railway/plan.js';
-import { kitchenPlan } from '../../app/public/v2/kitchen/plan.js';
-import { townHallPlan } from '../../app/public/v2/town-hall/plan.js';
-import { familyMapPlan } from '../../app/public/v2/family-map/plan.js';
-import { familyTreePlan } from '../../app/public/v2/family-tree/plan.js';
-import { readWorld } from '../../app/public/v2/workflow/read.js';
+import { garagePlan } from '../../app/public/garage/plan.js';
+import { fairPlan } from '../../app/public/fair/plan.js';
+import { railwayPlan } from '../../app/public/railway/plan.js';
+import { kitchenPlan } from '../../app/public/kitchen/plan.js';
+import { townHallPlan } from '../../app/public/town-hall/plan.js';
+import { familyMapPlan } from '../../app/public/family-map/plan.js';
+import { familyTreePlan } from '../../app/public/family-tree/plan.js';
+import { readWorld } from '../../app/public/workflow/read.js';
 
 const PORT = 43456;
 const PICTURES = [

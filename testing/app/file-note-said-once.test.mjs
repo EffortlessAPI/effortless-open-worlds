@@ -18,7 +18,7 @@ test('the concept file changed on disk is said once on the LinkML stop, by the s
   fs.copyFileSync(worldHub(), hub);
   fs.writeFileSync(path.join(dir, 'effortless-open-worlds-concepts.json'), '{"not": "this"}');
   const app = await startApp({ engine: 'typescript', port: PORT, env: { RULEBOOK_PATH: hub } });
-  const page = await openPage(`http://127.0.0.1:${PORT}/v2/?stop=linkml`);
+  const page = await openPage(`http://127.0.0.1:${PORT}/?stop=linkml`);
   try {
     await page.size(1400, 900);
     assert.equal((await app.api('GET', '/api/world-admin/changes?form=concept')).file.changedOnDisk, true, 'the file is changed on disk');

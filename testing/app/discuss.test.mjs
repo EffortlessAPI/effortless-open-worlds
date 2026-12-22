@@ -297,7 +297,7 @@ test('without ANTHROPIC_API_KEY there is no conversation, and the error says why
 test('the chat button ends the line of stops: its window floats over the page, changes the world, stays while the world is clicked, moves by its title bar and closes by its x', async () => {
   const model = await fakeModel((req) => (lastResults(req).length ? says('Maya is Dax\'s child now.') : calls(use('a1', 'state_fact', { subject: 'Dax', property: 'isParentOf', object: 'Maya' }))));
   const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
-  const page = await openPage(`http://127.0.0.1:${PORT}/v2/?stop=postgres`);
+  const page = await openPage(`http://127.0.0.1:${PORT}/?stop=postgres`);
   const chat = (expression) => `(() => { const d = document.querySelector('.chat-pop iframe')?.contentDocument; return d && d.readyState === 'complete' ? (${expression}) : null; })()`;
   const right = (expression) => `(() => { const d = document.getElementById('stop-world').contentDocument; return d && d.readyState === 'complete' ? (${expression}) : null; })()`;
   const centre = (selector) => page.run(`(() => { const r = document.querySelector(${JSON.stringify(selector)}).getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`);
@@ -308,7 +308,7 @@ test('the chat button ends the line of stops: its window floats over the page, c
     assert.equal(stops.length, 10, 'the line is ten stops: Discuss is a button, not a stop');
     assert.ok(!stops.some((s) => s.StopId === 'discuss') && stops.some((s) => s.Label === 'Street' && s.Number === 1), 'stop 1 is the street');
     await page.until(`document.querySelectorAll('#steps.line .step').length === 10 && document.querySelector('#steps .chat-open')`, 'the line, with the chat button');
-    // (the world's own clock stands before it: v2/world-clock.js)
+    // (the world's own clock stands before it: world-clock.js)
     assert.equal(await page.run(`[...document.querySelectorAll('#steps > *')].map((e) => e.className.split(' ')[0]).join()`), 'line-stops,world-clock,chat-wrap', 'the button is the last thing on the row');
     assert.ok(await page.run(`document.querySelector('.chat-open').getBoundingClientRect().right > document.querySelector('.line-stops').getBoundingClientRect().right`), 'at its right end');
     assert.equal(await open(), false, 'it starts closed');
@@ -352,7 +352,7 @@ test('the chat button ends the line of stops: its window floats over the page, c
     await page.run(chat(`d.getElementById('said').dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))`));
     await page.until(`document.querySelector('.chat-pop').hidden`, 'the window gone after Escape');
     // The conversation is kept for this tab: another stop and back is the same words.
-    await page.run(`location.href = '/v2/?stop=docs'`);
+    await page.run(`location.href = '/?stop=docs'`);
     await page.until(`document.body.dataset.stop === 'docs' && document.querySelector('.chat-open')`, 'the Docs stop');
     await page.click(...await centre('.chat-open'));
     await page.until(chat(`d.querySelectorAll('.turn.user').length === 1`), 'the same conversation');
@@ -361,7 +361,7 @@ test('the chat button ends the line of stops: its window floats over the page, c
 
 test('when the line narrows its stops are numbers, and each says its whole name on hover', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
-  const page = await openPage(`http://127.0.0.1:${PORT}/v2/?stop=graph`);
+  const page = await openPage(`http://127.0.0.1:${PORT}/?stop=graph`);
   try {
     await page.size(1000, 800);
     await page.until(`document.querySelectorAll('#steps.line .step').length === 10`, 'the line');

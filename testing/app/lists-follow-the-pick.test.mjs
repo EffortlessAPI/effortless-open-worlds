@@ -16,7 +16,7 @@ test('on the Street stop the lists beside the graph and the street\'s own lists 
   const app = await startApp({ engine: 'typescript', port: PORT });
   await app.api('POST', '/api/rules/domain/switch', { on: true });
   await app.api('POST', '/api/world/edit', { ops: [{ op: 'set', values: { BigSchoolMinSize: 1 } }] });
-  const page = await openPage(`http://127.0.0.1:${PORT}/v2/?stop=street`, { timeoutMs: 40000 });
+  const page = await openPage(`http://127.0.0.1:${PORT}/?stop=street`, { timeoutMs: 40000 });
   const world = `document.getElementById('stop-world').contentDocument`, street = `document.getElementById('stop-editor').contentWindow`;
   // Every line the graph's lists SHOW (a line that is hidden or not laid out is not shown), by list, with what it names.
   const shown = () => page.run(`[...${world}.querySelectorAll('.follows ul.inferred > li[data-light]')].filter((li) => li.getClientRects().length > 0)

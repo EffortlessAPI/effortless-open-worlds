@@ -12,11 +12,11 @@ const PORT = 43884;
 
 test('More on a stop and on the versions page offers no second app and no link to /v1/', { timeout: 5 * 60 * 1000 }, async () => {
   const app = await startApp({ engine: 'typescript', port: PORT });
-  const page = await openPage(`http://127.0.0.1:${PORT}/v2/?stop=street`);
+  const page = await openPage(`http://127.0.0.1:${PORT}/?stop=street`);
   try {
     await page.size(1400, 900);
     // (a view's address is its visualizer's id since 2026-12-20: ?stop=street becomes ?stop=Street)
-    for (const at of ['/v2/?stop=Street', '/v2/?stop=OntologyEditor', '/versions.html']) {
+    for (const at of ['/?stop=Street', '/?stop=OntologyEditor', '/versions.html']) {
       await page.run(`location.assign(${JSON.stringify(`http://127.0.0.1:${PORT}${at}`)})`);
       await page.until(`(location.pathname + location.search).startsWith(${JSON.stringify(at)}) && document.getElementById('more-menu') && document.getElementById('blank')?.textContent.trim() !== ''`, `the header of ${at}, with its words`);
       await page.run(`document.getElementById('more-menu').open = true`);

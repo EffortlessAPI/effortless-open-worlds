@@ -21,7 +21,7 @@
   function style() {
     if (typeof document === 'undefined' || document.getElementById('picks-box-style')) return;
     const link = document.createElement('link');
-    link.id = 'picks-box-style'; link.rel = 'stylesheet'; link.href = HERE ? new URL('picks-box.css', HERE).href : '/v2/picks-box.css';
+    link.id = 'picks-box-style'; link.rel = 'stylesheet'; link.href = HERE ? new URL('picks-box.css', HERE).href : '/picks-box.css';
     document.head.append(link);
   }
 

@@ -8,7 +8,7 @@ import { openPage } from './browser.mjs';
 
 test('the clock box offers 1, 2, 5, 10 (and 60), each setting the world\'s speed', { timeout: 120000 }, async () => {
   const app = await startApp({ port: 44037 });
-  const page = await openPage('http://127.0.0.1:44037/v2/?stop=street');
+  const page = await openPage('http://127.0.0.1:44037/?stop=street');
   try {
     await page.size(1500, 800);
     await page.until(`!!window.worldClock && !!document.querySelector('.world-clock .clock-open')`, 'the band\'s clock');

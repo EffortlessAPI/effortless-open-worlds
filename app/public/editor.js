@@ -5,7 +5,7 @@
 (function () {
   const $ = (id) => document.getElementById(id);
   const form = new URLSearchParams(location.search).get('form') || '';
-  const PAGE = { ontology: '/admin.html', concept: '/concepts.html', tables: '/v2/?stop=rulebook' };      // (the forms that have an editor)
+  const PAGE = { ontology: '/admin.html', concept: '/concepts.html', tables: '/?stop=rulebook' };      // (the forms that have an editor)
   let texts = {};
   // The header every page wears: the four tabs, Save, the engine, and More for this editor's form.
   const H = window.RulebookAdmin.header({ el: $('app-header'), form: PAGE[form] ? form : 'ontology' });

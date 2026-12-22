@@ -80,7 +80,7 @@ test('who is too short or too tall to ride is the world\'s conclusion on every e
 
 test('on the Fair, a rider who is too short or too tall waits beside the ride under its sign; a height stated elsewhere puts them on it', { timeout: 300000 }, async () => {
   const port = 44062, app = await startApp({ port, env: { RULEBOOK_PATH: familyFair() } });
-  const page = await openPage(`http://127.0.0.1:${port}/v2/fair/`);
+  const page = await openPage(`http://127.0.0.1:${port}/fair/`);
   try {
     await page.until('window.fair?.plan() && document.querySelectorAll(".ride").length === 3', 'the three rides');
     const p = await plan(page);
@@ -108,8 +108,8 @@ test('on the Fair, a rider who is too short or too tall waits beside the ride un
 
 test('a ride is timed by the world: a drag states the start at the world\'s clock, the world works out the seconds left and who has finished, and the clock stops, speeds and winds them', { timeout: 300000 }, async () => {
   const port = 44063, app = await startApp({ port, env: { RULEBOOK_PATH: familyFair() } });
-  const page = await openPage(`http://127.0.0.1:${port}/v2/fair/`);
-  const second = await openPage(`http://127.0.0.1:${port}/v2/fair/`);      // a second page on the same world: when a ride ends, the two clear it once between them
+  const page = await openPage(`http://127.0.0.1:${port}/fair/`);
+  const second = await openPage(`http://127.0.0.1:${port}/fair/`);      // a second page on the same world: when a ride ends, the two clear it once between them
   const clock = (op) => app.api('POST', '/api/world/edit', { ops: [{ op: 'clock', ...op }] });
   const valueOf = (world, who, property) => world.values.find((v) => v.individual === who && v.property === property)?.value ?? null;
   const isOf = (world, who, c) => world.isA.some((m) => m.individual === who && m.class === c);
@@ -186,7 +186,7 @@ test('a ride is timed by the world: a drag states the start at the world\'s cloc
 });
 
 test('the plan puts nobody the world says is too short or too tall in a seat, and compares no heights itself', async () => {
-  const { fairPlan } = await import('../../app/public/v2/fair/plan.js');
+  const { fairPlan } = await import('../../app/public/fair/plan.js');
   const view = {
     individuals: ['Spin', 'Ann', 'Bo', 'Cy'].map((id) => ({ id, label: id })),
     isA: [{ individual: 'Spin', class: 'Attraction' }, ...['Ann', 'Bo', 'Cy'].map((i) => ({ individual: i, class: 'Guest' })), { individual: 'Ann', class: 'Tiny' }, { individual: 'Cy', class: 'Giant' }, { individual: 'Bo', class: 'Aboard' }],
@@ -216,7 +216,7 @@ test('the plan puts nobody the world says is too short or too tall in a seat, an
 // counted every stated isRiding fact, so the Comet said BUSY after both its riders had finished and stepped off.
 test('a ride is busy only while two are still riding it, on every engine: once their rides have ended by the world\'s clock it is busy no more', { timeout: 300000 }, async () => {
   const port = 44081, app = await startApp({ port, env: { RULEBOOK_PATH: familyFair() } });
-  let page = await openPage(`http://127.0.0.1:${port}/v2/fair/`);
+  let page = await openPage(`http://127.0.0.1:${port}/fair/`);
   const clock = (op) => app.api('POST', '/api/world/edit', { ops: [{ op: 'clock', ...op }] });
   const busy = (world) => membersOf(world, 'BusyRide');
   try {
@@ -244,7 +244,7 @@ test('a ride is busy only while two are still riding it, on every engine: once t
     await clock({ by: -20 });
     for (const engine of ENGINES) assert.deepEqual(busy(await ask(port, engine, 'GET', '/api/world')), ['Comet'], `${engine}: wound back, busy again`);
     // A Fair page open, wound on again: their rides end, the page clears them (both have ridden the Comet), and the BUSY sign is gone.
-    page = await openPage(`http://127.0.0.1:${port}/v2/fair/`);
+    page = await openPage(`http://127.0.0.1:${port}/fair/`);
     await page.until('window.fair?.plan()?.rides.find((r) => r.id === "Comet")?.busy', 'the Comet busy on the page');
     await clock({ by: 25 });
     await page.until('!window.fair.plan().rides.find((r) => r.id === "Comet").busy && !document.querySelector(".busy-sign")', 'the BUSY sign gone');

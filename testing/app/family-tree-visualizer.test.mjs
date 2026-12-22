@@ -1,4 +1,4 @@
-// The Family Tree (app/public/v2/family-tree/), a visualizer of a world of type Town: the world's families drawn as a family tree from GET /api/world, with
+// The Family Tree (app/public/family-tree/), a visualizer of a world of type Town: the world's families drawn as a family tree from GET /api/world, with
 // the terms it draws bound by the platform's catalog (worlds/administration.world.json: the tree's widgets). The Linden Family (worlds/linden-family.world.json)
 // is the built-in world that shows it: a child stated from the child's end hangs from that parent only by the Inverse rule, a marriage stated once puts the
 // other spouse beside them only by the Symmetric rule, a grandparent is the Property chain's, and every ancestor above a parent is the Transitive rule's.
@@ -10,7 +10,7 @@ import path from 'node:path';
 import { PROJECT, startApp, committedHub, tempDir } from '../her-app/lib.mjs';
 import { worldRows } from '../../app/lib/worldfile.mjs';
 import { layWorld } from '../../app/lib/layworld.mjs';
-import { familyTreePlan, treeLayout } from '../../app/public/v2/family-tree/plan.js';
+import { familyTreePlan, treeLayout } from '../../app/public/family-tree/plan.js';
 import { openPage } from './browser.mjs';
 import { shotsDir } from '../her-app/lib.mjs';
 
@@ -33,7 +33,7 @@ const settled = (page) => page.until('window.familyTree.plan().people.every((p) 
 
 test('The Linden Family: four generations, couples side by side, each child under the parents the world concludes, ancestors lit when one is picked', { timeout: 300000 }, async () => {
   const app = await startApp({ port: 44111, env: { RULEBOOK_PATH: world('linden-family.world.json') } });
-  const page = await openPage('http://127.0.0.1:44111/v2/family-tree/');
+  const page = await openPage('http://127.0.0.1:44111/family-tree/');
   try {
     await page.until('window.familyTree?.plan() && document.querySelectorAll(".person").length === 9', 'the nine people');
     // The generations are the parent links' (Desmond and Iris married in, Gus is a sibling of Finn: each stands in the row of who places them).
@@ -140,7 +140,7 @@ test('The Linden Family: four generations, couples side by side, each child unde
 
 test('the tests\' world (the default world\'s people): Otto above Martin above Donny, Clara beside Martin, whoever has no family on the bench', { timeout: 180000 }, async () => {
   const app = await startApp({ port: 44112 });
-  const page = await openPage('http://127.0.0.1:44112/v2/family-tree/');
+  const page = await openPage('http://127.0.0.1:44112/family-tree/');
   try {
     await page.until('window.familyTree?.plan()?.people.length > 0', 'the tree');
     const g = await genOf(page);
@@ -156,7 +156,7 @@ test('the tests\' world (the default world\'s people): Otto above Martin above D
 
 test('Transitive Town: five generations from parent links alone, every ancestor of the youngest lit', { timeout: 180000 }, async () => {
   const app = await startApp({ port: 44113, env: { RULEBOOK_PATH: world('transitive-town.world.json') } });
-  const page = await openPage('http://127.0.0.1:44113/v2/family-tree/');
+  const page = await openPage('http://127.0.0.1:44113/family-tree/');
   try {
     await page.until('window.familyTree?.plan()?.people.length === 6', 'the six people');
     assert.deepEqual(await genOf(page), { Greta: 0, Hanne: 1, Otto: 2, Lena: 3, Piet: 4, Nina: 4 });
@@ -171,7 +171,7 @@ test('Transitive Town: five generations from parent links alone, every ancestor 
 
 test('a world with no family opens, says so in words, and lists everything it carries', { timeout: 180000 }, async () => {
   const app = await startApp({ port: 44114, env: { RULEBOOK_PATH: world('brake-job.world.json') } });
-  const page = await openPage('http://127.0.0.1:44114/v2/family-tree/');
+  const page = await openPage('http://127.0.0.1:44114/family-tree/');
   try {
     const world = await app.api('GET', '/api/world');
     await page.until('window.familyTree?.plan() && !document.getElementById("note").hidden', 'the note');
@@ -188,17 +188,17 @@ test('the Family Tree is one + away on every world of type Town, and a view once
   // (the tests' world names no views, and its type suggests the Street and the forms: the FamilyTree is one + away, and installed here; owner, 2026-12-20)
   assert.ok((await app.api('GET', '/api/views')).available.some((v) => v.id === 'FamilyTree'), 'the + offers the FamilyTree');
   await app.api('POST', '/api/world/edit', { ops: [{ op: 'view', id: 'FamilyTree', on: true, at: 1 }] });
-  const page = await openPage('http://127.0.0.1:44115/v2/?stop=street&visualizer=FamilyTree');
+  const page = await openPage('http://127.0.0.1:44115/?stop=street&visualizer=FamilyTree');
   try {
     const { type, visualizers } = await app.api('GET', '/api/visualizers');
     assert.equal(type, 'Town');
     const tree = visualizers.find((v) => v.id === 'FamilyTree');
-    assert.deepEqual([tree?.page, tree?.hosting, tree?.canShow], ['/v2/family-tree/', 'in-page', true]);
+    assert.deepEqual([tree?.page, tree?.hosting, tree?.canShow], ['/family-tree/', 'in-page', true]);
     assert.ok(['Generations', 'Couples', 'SiblingBar', 'Lineage', 'Unknowns', 'LinksOnHover'].every((w) => tree.implements.includes(w)));
     assert.equal(tree.widgets.Generations.roles.parentOf, 'isParentOf', 'the terms are the catalog\'s');
     assert.ok((await app.api('GET', '/api/views')).views.some((v) => v.id === 'FamilyTree'), 'the Family Tree is one of the world\'s views, once installed');
     await page.until(`document.body.dataset.visualizer === 'FamilyTree'`, 'the Family Tree view');
-    assert.match(await page.run(`document.getElementById('stop-editor').src`), /\/v2\/family-tree\//);
+    assert.match(await page.run(`document.getElementById('stop-editor').src`), /\/family-tree\//);
     await page.until(`(() => { const d = document.getElementById('stop-editor').contentDocument; return d && d.defaultView.familyTree?.plan(); })()`, 'the tree in the left frame');
     await new Promise((r) => setTimeout(r, 2500));
     await shot(page, 'family-tree-in-stop.png');

@@ -1,5 +1,5 @@
 // Every visualizer has notes under its picture: what the world holds, in words (owner, 2026-12-20: "There should be a default 'extra info' underneath the
-// visualizer - or at the bottom of each visualizer - like the street view already does"). One widget (v2/street/widgets/notes.js): by default a section for
+// visualizer - or at the bottom of each visualizer - like the street view already does"). One widget (street/widgets/notes.js): by default a section for
 // each class, whoever is most specifically of it with what the world says of them; the Street hands it its own sections (who lives where, the schools).
 // Run: node --test testing/app/visualizer-notes.test.mjs        (ports 44121-44122)
 import test from 'node:test';
@@ -22,7 +22,7 @@ const sections = `[...document.querySelectorAll('.world-notes section')].map((s)
 
 test('the Garage has notes by class under it, and a line is the thing it is about: a click picks it', { timeout: 180000 }, async () => {
   const app = await startApp({ port: 44121, env: { RULEBOOK_PATH: world('rosas-garage.world.json') } });
-  const page = await openPage('http://127.0.0.1:44121/v2/garage/');
+  const page = await openPage('http://127.0.0.1:44121/garage/');
   try {
     await page.until('window.garage?.plan() && document.querySelectorAll(".world-notes section").length > 0', 'the notes');
     const notes = Object.fromEntries(await page.run(sections));
@@ -37,7 +37,7 @@ test('the Garage has notes by class under it, and a line is the thing it is abou
 
 test('the Street hands the same notes its own two sections', { timeout: 180000 }, async () => {
   const app = await startApp({ engine: 'typescript', port: 44122 });
-  const page = await openPage('http://127.0.0.1:44122/v2/street/');
+  const page = await openPage('http://127.0.0.1:44122/street/');
   try {
     await page.until('window.street?.plan() && document.querySelectorAll(".world-notes section").length === 2', 'the street\'s notes');
     assert.deepEqual((await page.run(sections)).map(([title]) => title), ['Who lives where', 'Schools and buildings']);

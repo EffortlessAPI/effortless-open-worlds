@@ -24,7 +24,7 @@ const edit = (app, ...ops) => app.api('POST', '/api/world/edit', { ops });
 
 test('the tree is the editor: Wren is dragged out of the list of what is not drawn onto Ella and is a child there; Iris dragged onto her is a second parent', { timeout: 300000 }, async () => {
   const app = await startApp({ port: 43461, env: { RULEBOOK_PATH: world('linden-family.world.json') } });
-  const page = await openPage('http://127.0.0.1:43461/v2/family-tree/');
+  const page = await openPage('http://127.0.0.1:43461/family-tree/');
   const settled = () => page.until('window.familyTree.plan().people.every((p) => { const a = window.familyTree.at(p.id); return a && Math.abs(a.x - a.tx) < 1 && Math.abs(a.y - a.ty) < 1; })', 'everybody in place');
   try {
     await page.size(1500, 1000);

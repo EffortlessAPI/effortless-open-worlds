@@ -20,7 +20,7 @@ const copy = () => { const dir = tempDir('worlds-big-setting-'), file = path.joi
 
 test('the gear shows the big school\'s size only while Big school is on, at the foot of the box, so ticking it moves nothing above it', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT, env: { RULEBOOK_PATH: copy() } });
-  const page = await openPage(`http://127.0.0.1:${PORT}/v2/graph.html?frame=graph&backend=typescript`);
+  const page = await openPage(`http://127.0.0.1:${PORT}/graph.html?frame=graph&backend=typescript`);
   const setting = `document.querySelector('#props-pop .world-setting')`;
   const big = `document.querySelector('#props-pop input[data-pick="class:BigSchool"]')`;
   // how far down its box each tick box is (a tick box that is ticked is drawn a little wider, so only its line is held)

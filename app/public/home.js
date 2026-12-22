@@ -28,7 +28,7 @@
   $('app-header').hidden = true;
   $('front').hidden = false;
   $('front-name').textContent = T('brand');
-  $('front-sub').textContent = T('brand-v2');
+  $('front-sub').textContent = T('brand-tagline');
   for (const id of ['title', 'count', 'to-world', 'rail', 'copies-hint']) $(id).hidden = true;
   // The landing page around the door (owner, 2026-12-15 and 2026-12-17: the designer's own landing page, then "a full how to on the world", for
   // ontology and knowledge-management people first and legible to anybody): what it is and the sign-in, beside the film; who it is for; the steps,
@@ -53,7 +53,7 @@
       <p>${esc(T(`landing-step-${n}-body`))}</p>${expert(T(`landing-step-${n}-expert`))}</div>
       ${picture ? `<img class="step-picture" src="${esc(picture)}" alt="${esc(T(`landing-step-${n}-title`))}" loading="lazy">` : ''}</li>`;
   }).join('');
-  $('landing-forms').innerHTML = door.stops.map((s) => `<article class="landing-form"><img src="/v2/landing/stop-${esc(s.id)}.jpg" alt="${esc(s.label)}" loading="lazy">
+  $('landing-forms').innerHTML = door.stops.map((s) => `<article class="landing-form"><img src="/landing/stop-${esc(s.id)}.jpg" alt="${esc(s.label)}" loading="lazy">
     <h3><span class="step-number">${s.number}</span>${esc(s.label)}</h3><p>${esc(s.shows)}</p></article>`).join('');
   $('landing-limits').innerHTML = each('landing-limit-', '').map((n) => `<li>${esc(T(`landing-limit-${n}`))}</li>`).join('');
   const film = (url, title, short) => {

@@ -12,7 +12,7 @@ const PORT = 43691;
 
 test('a card offers "has age" only while it is ticked; a ring at the top of the not-linked-yet row is grabbable', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT });
-  const graph = await openPage(`http://127.0.0.1:${PORT}/v2/graph.html?frame=graph&backend=typescript`);
+  const graph = await openPage(`http://127.0.0.1:${PORT}/graph.html?frame=graph&backend=typescript`);
   const cards = await openPage(`http://127.0.0.1:${PORT}${CARD}`);
   try {
     await graph.size(1300, 1000);
@@ -41,7 +41,7 @@ test('a card offers "has age" only while it is ticked; a ring at the top of the 
 
 test('the World panel\'s header does not cover what is scrolled to the top of it', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT + 1 });
-  const page = await openPage(`http://127.0.0.1:${PORT + 1}/v2/graph.html?frame=world&backend=typescript`);
+  const page = await openPage(`http://127.0.0.1:${PORT + 1}/graph.html?frame=world&backend=typescript`);
   try {
     await page.size(640, 764);
     await app.api('POST', '/api/world/reset/empty-world');

@@ -132,7 +132,7 @@
       await H.refresh();
       // A switch goes back to the first view of the version switched to: the world as that version says it (owner, 2026-12-13).
       const { views } = await api('GET', '/api/views');
-      location.href = `/v2/?stop=${encodeURIComponent(views[0].id)}`;
+      location.href = `/?stop=${encodeURIComponent(views[0].id)}`;
     } catch (err) { say(err.message, true); b.disabled = false; }
   });
 

@@ -21,7 +21,7 @@ function world() {
 
 test('every pencil of the Garage opens a card that lies whole inside the visible page, at the film\'s size', { timeout: 600000 }, async () => {
   const port = 43475, app = await startApp({ port, env: { RULEBOOK_PATH: world() } });
-  const page = await openPage(`http://127.0.0.1:${port}/v2/?stop=Garage`);
+  const page = await openPage(`http://127.0.0.1:${port}/?stop=Garage`);
   try {
     await page.size(1800, 979);
     const inFrame = (js) => page.run(`(() => { const f = document.getElementById('stop-editor'); const w = f.contentWindow; return (${js})(w, f); })()`);

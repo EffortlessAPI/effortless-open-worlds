@@ -9,7 +9,7 @@ import path from 'node:path';
 import { PROJECT, startApp, committedHub, tempDir } from '../her-app/lib.mjs';
 import { worldRows } from '../../app/lib/worldfile.mjs';
 import { layWorld } from '../../app/lib/layworld.mjs';
-import { keepInside } from '../../app/public/v2/street/scene/card.js';
+import { keepInside } from '../../app/public/street/scene/card.js';
 import { openPage } from './browser.mjs';
 
 function world() {
@@ -29,7 +29,7 @@ test('keepInside holds a card whole at every edge', () => {
 
 test('the Family Tree: every pencil opens a whole card; a card is dragged by its grip, stays put, and is placed by a film', { timeout: 600000 }, async () => {
   const port = 43476, app = await startApp({ port, env: { RULEBOOK_PATH: world() } });
-  const page = await openPage(`http://127.0.0.1:${port}/v2/?stop=FamilyTree`);
+  const page = await openPage(`http://127.0.0.1:${port}/?stop=FamilyTree`);
   try {
     await page.size(1800, 979);
     const inFrame = (js) => page.run(`(() => { const f = document.getElementById('stop-editor'); const w = f.contentWindow; return (${js})(w, f); })()`);

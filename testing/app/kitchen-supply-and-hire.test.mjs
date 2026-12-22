@@ -26,7 +26,7 @@ const centre = (page, selector) => page.run(`(() => { const r = document.querySe
 
 test('a crate dragged off a van into the bin takes back what it supplies; the pantry onto a van states it; a crate moves to the other van', { timeout: 240000 }, async () => {
   const app = await startApp({ port: 44055, env: { RULEBOOK_PATH: cornerKitchen() } });
-  const page = await openPage('http://127.0.0.1:44055/v2/kitchen/');
+  const page = await openPage('http://127.0.0.1:44055/kitchen/');
   await page.size(1500, 1200);
   try {
     await page.until('window.kitchen?.plan() && document.querySelectorAll(".dish").length === 2', 'the dishes');
@@ -68,7 +68,7 @@ test('a crate dragged off a van into the bin takes back what it supplies; the pa
 
 test('somebody new waits in the list, a free stove stands at the end of the line, and dropped on it they are a line cook with a stove of their own', { timeout: 240000 }, async () => {
   const app = await startApp({ port: 44056, env: { RULEBOOK_PATH: cornerKitchen() } });
-  const page = await openPage('http://127.0.0.1:44056/v2/kitchen/');
+  const page = await openPage('http://127.0.0.1:44056/kitchen/');
   await page.size(1500, 1200);
   try {
     await page.until('window.kitchen?.plan() && document.querySelectorAll(".dish").length === 2', 'the dishes');

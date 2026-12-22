@@ -14,7 +14,7 @@ import { layWorld } from '../../app/lib/layworld.mjs';
 import { Workspace } from '../../app/lib/workspace.mjs';
 import { worldOf, change } from './world.mjs';
 
-const WorldTools = (() => { const module = { exports: {} }; new Function('module', fs.readFileSync(path.join(PROJECT, 'app/public/v2/world-tools.js'), 'utf8'))(module); return module.exports; })();
+const WorldTools = (() => { const module = { exports: {} }; new Function('module', fs.readFileSync(path.join(PROJECT, 'app/public/world-tools.js'), 'utf8'))(module); return module.exports; })();
 const FAMILY = ['isParentOf', 'isChildOf', 'isGrandparentOf', 'isAncestorOf', 'isSiblingOf', 'isSpouseOf', 'isFriendOf'];
 const PERSON = ['hasRole', 'hasFavoriteColor', 'hasAddress', 'isJuggler'];
 const SCHOOL = ['attends', 'hasGradeLevel'];

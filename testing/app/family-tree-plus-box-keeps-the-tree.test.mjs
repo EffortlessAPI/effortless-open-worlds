@@ -25,7 +25,7 @@ const meets = (a, b) => a.x < b.r && a.r > b.x && a.y < b.b && a.b > b.y;
 
 test('the tree is as wide with the + box open as with it shut', { timeout: 300000 }, async () => {
   const app = await startApp({ port: 44046, env: { RULEBOOK_PATH: lindens() } });
-  const page = await openPage('http://127.0.0.1:44046/v2/?stop=FamilyTree');
+  const page = await openPage('http://127.0.0.1:44046/?stop=FamilyTree');
   try {
     await page.size(1800, 979);
     await page.until(`(() => { const d = ${FRAMED}; return !!d && !!d.querySelector('#world-bar iframe') && d.querySelectorAll('.person').length === 9; })()`, 'the tree and its bar');

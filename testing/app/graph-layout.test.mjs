@@ -1,5 +1,5 @@
 // The world's graph beside a stop stands its people by generation (owner, 2026-12-19: "we seem to have lost all of the fantastic layout that we had
-// before on the world graph. Now it's just a grid with every arrow going every which way"). The graph (layout in v2/graph.js) places a parent a row
+// before on the world graph. Now it's just a grid with every arrow going every which way"). The graph (layout in graph.js) places a parent a row
 // above their child by the property's Lineage (Properties.Lineage: is parent of 'above', is child of 'below'). A house saved with that column blank
 // (his "My first world": v1 of 2026-12-17 had no Lineage at all, v2 saved that night said null) was laid with the blank, so nobody had a generation and
 // everybody stood in a plain grid. A kind of fact of the platform's own is laid with this build's Lineage and InverseWording wherever the world's row
@@ -29,7 +29,7 @@ test('a house saved with no Lineage is laid with the build\'s, so the graph stan
   const hub = savedWithoutLineage();
 
   const app = await startApp({ engine: 'typescript', port: PORT, env: { RULEBOOK_PATH: hub } });
-  const page = await openPage(`http://127.0.0.1:${PORT}/v2/graph.html?frame=graph&backend=typescript`);
+  const page = await openPage(`http://127.0.0.1:${PORT}/graph.html?frame=graph&backend=typescript`);
   try {
     await page.size(1000, 800);
     await page.until(`document.querySelector('#graph [data-node="Donny"]') && document.querySelector('#graph [data-node="Otto"]')`, 'the graph');

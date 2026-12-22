@@ -58,7 +58,7 @@ test('switching to a version in the line of stops goes back to the street, on th
     await page.run('location.reload()');
     await page.until(`document.querySelectorAll('#list tr').length === 2 && document.querySelector('#list tr.here td').textContent === 'v2'`, 'two versions, at v2');
     await page.run(`document.querySelector('[data-switch="1"]').click()`);
-    await page.until(`location.pathname === '/v2/' && new URLSearchParams(location.search).get('stop') === 'Street'`, 'the street');
+    await page.until(`location.pathname === '/' && new URLSearchParams(location.search).get('stop') === 'Street'`, 'the street');
     assert.equal(Number((await app.api('GET', '/api/versions')).current), 1, 'and the rows are at version 1');
   } finally { await page.close(); app.stop(); }
 });

@@ -13,7 +13,7 @@ import { openPage } from './browser.mjs';
 const PORT = 43695;
 test('pressing Export to Excel on the Excel stop saves the workbook through a named link, leaves the page where it is, and leaves a link to the file that a click can use', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT });
-  const page = await openPage(`http://127.0.0.1:${PORT}/v2/stop-file.html?stop=excel&frame=editor`);
+  const page = await openPage(`http://127.0.0.1:${PORT}/stop-file.html?stop=excel&frame=editor`);
   try {
     await page.size(1300, 900);
     await page.until(`document.getElementById('export') && document.getElementById('file-download') && document.getElementById('file-download').textContent.trim() === document.getElementById('export').textContent.trim() && !document.getElementById('file-download').disabled`, 'the Export button, worded by the header');

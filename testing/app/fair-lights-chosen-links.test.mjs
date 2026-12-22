@@ -24,7 +24,7 @@ const drawn = (page) => page.run(`[...document.querySelectorAll('#layer-links .r
 
 test('a film lights exactly the facts a conclusion rests on, and a hover does not draw the rest over them', { timeout: 300000 }, async () => {
   const app = await startApp({ port: 44036, env: { RULEBOOK_PATH: familyFair() } });
-  const page = await openPage('http://127.0.0.1:44036/v2/fair/');
+  const page = await openPage('http://127.0.0.1:44036/fair/');
   try {
     await page.size(1500, 820);
     await page.until('window.fair?.plan() && document.querySelectorAll(".ride").length === 3 && document.querySelectorAll(".person").length === 5', 'the fair');

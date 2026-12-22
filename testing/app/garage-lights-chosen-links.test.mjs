@@ -25,7 +25,7 @@ const drawn = (page) => page.run(`[...document.querySelectorAll('#layer-links .r
 
 test('the garage lights exactly the facts a conclusion rests on, and a hover does not draw the rest over them', { timeout: 300000 }, async () => {
   const app = await startApp({ port: 44037, env: { RULEBOOK_PATH: annsBrakes() } });
-  const page = await openPage('http://127.0.0.1:44037/v2/garage/');
+  const page = await openPage('http://127.0.0.1:44037/garage/');
   try {
     await page.size(1500, 900);
     await page.until(`window.garage?.plan() && window.garage.job('AnnsCar')?.ring`, 'the garage, with the car\'s ring');

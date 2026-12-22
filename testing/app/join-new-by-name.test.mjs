@@ -13,7 +13,7 @@ const named = async (app, label) => (await worldOf(app)).individuals.find((i) =>
 
 test('the graph\'s plus ends with a + that adds somebody new by the name typed', { timeout: 120000 }, async () => {
   const app = await startApp({ engine: 'typescript', port: 44111 });
-  const page = await openPage('http://127.0.0.1:44111/v2/graph.html?frame=graph&backend=typescript');
+  const page = await openPage('http://127.0.0.1:44111/graph.html?frame=graph&backend=typescript');
   try {
     await page.size(1300, 1000);
     await page.until(`document.querySelector('#graph [data-node="Martin"]') && document.getElementById('join-open')`, 'the graph and its plus');
@@ -35,7 +35,7 @@ test('the graph\'s plus ends with a + that adds somebody new by the name typed',
 
 test('the street\'s plus ends with the same +', { timeout: 120000 }, async () => {
   const app = await startApp({ engine: 'typescript', port: 44112 });
-  const page = await openPage('http://127.0.0.1:44112/v2/street/?backend=typescript');
+  const page = await openPage('http://127.0.0.1:44112/street/?backend=typescript');
   try {
     await page.size(1400, 900);
     await page.until(`document.getElementById('street-join') && !document.getElementById('street-join').hidden`, 'the street and its plus');
@@ -58,7 +58,7 @@ test('the street\'s plus ends with the same +', { timeout: 120000 }, async () =>
 // portrait into this world and somebody in wearing it.
 test('the plus offers the portraits of the other worlds, and one click brings that one in', { timeout: 120000 }, async () => {
   const app = await startApp({ engine: 'typescript', port: 44116 });
-  const page = await openPage('http://127.0.0.1:44116/v2/graph.html?frame=graph&backend=typescript');
+  const page = await openPage('http://127.0.0.1:44116/graph.html?frame=graph&backend=typescript');
   try {
     await page.size(1300, 1000);
     await page.until(`document.querySelector('#graph [data-node="Martin"]') && document.getElementById('join-open')`, 'the graph and its plus');

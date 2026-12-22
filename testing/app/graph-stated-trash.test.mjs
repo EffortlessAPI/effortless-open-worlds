@@ -9,7 +9,7 @@ import { worldOf } from './world.mjs';
 
 test('every line of What is stated has a trash can that takes that fact back', { timeout: 120000 }, async () => {
   const app = await startApp({ engine: 'typescript', port: 44115 });
-  const page = await openPage('http://127.0.0.1:44115/v2/graph.html?frame=graph&backend=typescript');
+  const page = await openPage('http://127.0.0.1:44115/graph.html?frame=graph&backend=typescript');
   try {
     await page.size(1300, 1000);
     await page.until(`document.querySelectorAll('#stated li').length > 0`, 'What is stated');

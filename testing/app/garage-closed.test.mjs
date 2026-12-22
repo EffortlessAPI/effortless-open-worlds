@@ -44,7 +44,7 @@ test('Rosa\'s Garage: OPEN while somebody works there, CLOSED on every engine on
   const rows = worldRows(file('rosas-garage.world.json'), hub);
   layWorld({ hubPath: hub, world: Object.fromEntries(Object.entries(rows).map(([name, data]) => [name, { data }])) });
   const port = 44114, app = await startApp({ port, env: { RULEBOOK_PATH: hub } });
-  const page = await openPage(`http://127.0.0.1:${port}/v2/garage/`);
+  const page = await openPage(`http://127.0.0.1:${port}/garage/`);
   const members = async (engine, c) => (await (await fetch(`http://127.0.0.1:${port}/api/world`, { headers: { 'X-ERB-Backend': engine } })).json()).isA.filter((m) => m.class === c).map((m) => m.individual).sort();
   try {
     await page.until('window.garage?.plan() && document.querySelector(".open-sign")', 'the garage');

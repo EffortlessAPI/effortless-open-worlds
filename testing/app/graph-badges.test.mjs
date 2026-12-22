@@ -15,7 +15,7 @@ const badgesOf = (id) => `[...document.querySelectorAll('#graph [data-node="${id
 for (const [engine, port] of [['typescript', 43301], ['postgres', 43303]]) {
   test(`the graph beside a stop wears the street's badges and follows the world at once (${engine})`, async () => {
     const app = await startApp({ engine, port });
-    const page = await openPage(`http://127.0.0.1:${port}/v2/graph.html?frame=graph`);
+    const page = await openPage(`http://127.0.0.1:${port}/graph.html?frame=graph`);
     try {
       await page.size(1300, 900);
       await page.until(`document.querySelector('#graph [data-node="Donny"]')`, 'the graph');
@@ -43,7 +43,7 @@ for (const [engine, port] of [['typescript', 43301], ['postgres', 43303]]) {
 // we get the BIG sign, we need an EMPTY sign and badge"); the sign goes as soon as somebody attends it.
 test('a school nobody attends wears an EMPTY badge beside a stop, until somebody attends it', async () => {
   const app = await startApp({ engine: 'typescript', port: 43307 });
-  const page = await openPage('http://127.0.0.1:43307/v2/graph.html?frame=graph');
+  const page = await openPage('http://127.0.0.1:43307/graph.html?frame=graph');
   const NORTH = 'NorthsideElementary';
   try {
     await page.size(1300, 900);

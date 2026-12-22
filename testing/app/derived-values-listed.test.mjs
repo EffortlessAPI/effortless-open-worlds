@@ -18,7 +18,7 @@ import { layWorld } from '../../app/lib/layworld.mjs';
 import { openPage } from './browser.mjs';
 
 // world-tools.js is a page's script that also answers Node (module.exports): read as the page reads it, since the app's folder is a package of ES modules.
-const Tools = (() => { const module = { exports: {} }; new Function('module', fs.readFileSync(path.join(PROJECT, 'app/public/v2/world-tools.js'), 'utf8'))(module); return module.exports; })();
+const Tools = (() => { const module = { exports: {} }; new Function('module', fs.readFileSync(path.join(PROJECT, 'app/public/world-tools.js'), 'utf8'))(module); return module.exports; })();
 function familyFair() {
   const hubPath = path.join(tempDir('derived-listed-'), 'effortless-rulebook.json');
   fs.copyFileSync(committedHub(), hubPath);
@@ -49,7 +49,7 @@ test('every engine counts a derived value among the conclusions, and What follow
 
 test('the graph\'s What follows lists Ivy\'s ride end, the seconds left and whether she is still on, each with its formula and the explainer\'s mark', { timeout: 300000 }, async () => {
   const port = 44164, app = await startApp({ port, engine: 'typescript', env: { RULEBOOK_PATH: familyFair() } });
-  const page = await openPage(`http://127.0.0.1:${port}/v2/graph.html?frame=graph&backend=typescript`);
+  const page = await openPage(`http://127.0.0.1:${port}/graph.html?frame=graph&backend=typescript`);
   try {
     await setUp(app);
     await page.size(1300, 1000);

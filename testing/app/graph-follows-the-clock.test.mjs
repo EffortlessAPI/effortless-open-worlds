@@ -18,7 +18,7 @@ test('beside the Fair, the graph drops "Still riding" when the ride ends by the 
   const rows = worldRows(fs.readFileSync(path.join(PROJECT, 'worlds', 'family-fair.world.json'), 'utf8'), hubPath);
   layWorld({ hubPath, world: Object.fromEntries(Object.entries(rows).map(([name, data]) => [name, { data }])) });
   const port = 44127, app = await startApp({ port, engine: 'typescript', env: { RULEBOOK_PATH: hubPath } });
-  const page = await openPage(`http://127.0.0.1:${port}/v2/graph.html?frame=graph&backend=typescript`);
+  const page = await openPage(`http://127.0.0.1:${port}/graph.html?frame=graph&backend=typescript`);
   try {
     await page.size(1300, 1000);
     await page.until(`!!document.querySelector('#graph [data-node="Ivy"]')`, 'the graph');

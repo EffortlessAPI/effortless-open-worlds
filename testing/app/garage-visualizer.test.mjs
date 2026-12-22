@@ -1,4 +1,4 @@
-// The Garage (app/public/v2/garage/), a visualizer of a world of type Town: a repair shop drawn from GET /api/world, with the terms it draws bound by the
+// The Garage (app/public/garage/), a visualizer of a world of type Town: a repair shop drawn from GET /api/world, with the terms it draws bound by the
 // platform's catalog (worlds/administration.world.json: the Garage's widgets). Rosa's Garage (worlds/rosas-garage.world.json) is the built-in world that shows it.
 // Run: node --test testing/app/garage-visualizer.test.mjs        (ports 44011-44019)
 import test from 'node:test';
@@ -8,7 +8,7 @@ import path from 'node:path';
 import { PROJECT, startApp, committedHub, tempDir } from '../her-app/lib.mjs';
 import { worldRows } from '../../app/lib/worldfile.mjs';
 import { layWorld } from '../../app/lib/layworld.mjs';
-import { garagePlan } from '../../app/public/v2/garage/plan.js';
+import { garagePlan } from '../../app/public/garage/plan.js';
 import { openPage } from './browser.mjs';
 import { shotsDir } from '../her-app/lib.mjs';
 
@@ -28,7 +28,7 @@ const inBay = async (page, id, bay) => { const [p, b] = [await at(page, id), awa
 
 test('Rosa\'s Garage: two bays, the car in Bay 1 and the truck up on the lift in Bay 2, each mechanic at what they repair, each customer by their bay', { timeout: 240000 }, async () => {
   const app = await startApp({ port: 44011, env: { RULEBOOK_PATH: rosasGarage() } });
-  const page = await openPage('http://127.0.0.1:44011/v2/garage/');
+  const page = await openPage('http://127.0.0.1:44011/garage/');
   try {
     await page.until('window.garage?.plan() && document.querySelectorAll(".vehicle").length === 2', 'the two vehicles');
     assert.equal(await page.run('document.querySelectorAll(".bay").length'), 2);
@@ -86,7 +86,7 @@ test('Rosa\'s Garage: two bays, the car in Bay 1 and the truck up on the lift in
 
 test('a world with no garage opens, says so in words, and lists everything it carries', { timeout: 120000 }, async () => {
   const app = await startApp({ port: 44012 });
-  const page = await openPage('http://127.0.0.1:44012/v2/garage/');
+  const page = await openPage('http://127.0.0.1:44012/garage/');
   try {
     const world = await app.api('GET', '/api/world');
     await page.until('window.garage?.plan() && !document.getElementById("note").hidden', 'the note');
@@ -103,17 +103,17 @@ test('the Garage is one + away on a world of type Town, and a tab once installed
   // (the tests' world names no views, and its type suggests the Street and the forms: the Garage is one + away, and installed here; owner, 2026-12-20)
   assert.ok((await app.api('GET', '/api/views')).available.some((v) => v.id === 'Garage'), 'the + offers the Garage');
   await app.api('POST', '/api/world/edit', { ops: [{ op: 'view', id: 'Garage', on: true, at: 1 }] });
-  const page = await openPage('http://127.0.0.1:44013/v2/?stop=street&visualizer=Garage');
+  const page = await openPage('http://127.0.0.1:44013/?stop=street&visualizer=Garage');
   try {
     const { type, visualizers } = await app.api('GET', '/api/visualizers');
     assert.equal(type, 'Town');
     const garage = visualizers.find((v) => v.id === 'Garage');
-    assert.deepEqual([garage?.page, garage?.hosting, garage?.canShow], ['/v2/garage/', 'in-page', true]);
+    assert.deepEqual([garage?.page, garage?.hosting, garage?.canShow], ['/garage/', 'in-page', true]);
     assert.ok(['Workshop', 'ParkedVehicle', 'Repair', 'Hoist', 'WaitingRoom', 'Unknowns', 'LinksOnHover'].every((w) => garage.implements.includes(w)));
     assert.equal(garage.widgets.ParkedVehicle.roles.truck, 'Truck', 'the terms are the catalog\'s');
     await page.until(`document.querySelector('#steps .step[data-view=Garage]')`, 'the Garage tab');
     assert.equal(await page.run(`document.querySelector('#steps .step.here').dataset.view`), 'Garage');
-    assert.match(await page.run(`document.getElementById('stop-editor').src`), /\/v2\/garage\//);
+    assert.match(await page.run(`document.getElementById('stop-editor').src`), /\/garage\//);
     await page.until(`(() => { const d = document.getElementById('stop-editor').contentDocument; return d && d.defaultView.garage?.plan(); })()`, 'the garage in the left frame');
     assert.deepEqual(await page.errors(), []);
   } finally { await page.close(); app.stop(); }

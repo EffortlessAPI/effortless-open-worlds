@@ -1,7 +1,7 @@
 // A click picks, in every visualizer, as on the world's graph beside it (owner, 2026-12-20: "I clicked on sam, so it popped up his profile, but then as
 // soon as I moved my mouse away he was no longer selected. By contrast, when I click on sam in the world graph - everything highlights sam, his
 // relationships, and facts/conclusions/defined values as well. The behavior in the visualizer ... needs to integrate with the full platform. This should
-// be true throughout all of the visualizers"). One implementation, app/public/v2/street/scene/pick.js: a click picks a thing and it stays picked (it
+// be true throughout all of the visualizers"). One implementation, app/public/street/scene/pick.js: a click picks a thing and it stays picked (it
 // wears .picked, its links stay drawn), its edit pencil opens its card (the click opens none), a click on nothing lets it go, and the graph beside the
 // stop picks the same one, both ways (erb-select through the stop's page).
 // Run: node --test testing/app/visualizers-pick.test.mjs        (ports 44101-44108, and 43468)
@@ -28,14 +28,14 @@ const pickedHere = `[...new Set([...document.querySelectorAll('.picked')].map((e
 
 // Each visualizer, its world, the thing clicked (and where on it), and its page's handle.
 const CASES = [
-  { name: 'Garage', file: 'rosas-garage.world.json', page: '/v2/garage/', ready: 'window.garage?.plan() && document.querySelectorAll(".vehicle").length === 2', thing: '.person[data-thing="Sam"] .ring', id: 'Sam', api: 'garage', port: 44101 },
-  { name: 'Kitchen', file: 'corner-kitchen.world.json', page: '/v2/kitchen/', ready: 'window.kitchen?.plan() && document.querySelectorAll(".cook").length > 0', thing: '.cook', api: 'kitchen', port: 44102 },
-  { name: 'Railway', file: 'valley-line.world.json', page: '/v2/railway/', ready: 'window.railway?.plan() && document.querySelectorAll(".train").length > 0', thing: '.train .loco', api: 'railway', port: 44103, prep: 'window.railway.hold(true)' },
-  { name: 'Workflow', file: 'brake-job.world.json', page: '/v2/workflow/', ready: 'window.workflow && document.querySelectorAll(".step").length > 0', thing: '.step h3', api: 'workflow', port: 44104 },
-  { name: 'Family Tree', file: 'linden-family.world.json', page: '/v2/family-tree/', ready: 'window.familyTree?.plan?.() && document.querySelectorAll(".person").length > 0', thing: '.person .ring', api: 'familyTree', port: 44106 },
-  { name: 'Family Map', file: 'linden-family.world.json', page: '/v2/family-map/', ready: 'window.familyMap?.plan?.() && document.querySelectorAll(".person").length > 0', thing: '.person[data-thing="Hugo"] .ring', id: 'Hugo', api: 'familyMap', port: 43468 },
-  { name: 'Town Hall', file: 'town-hall.world.json', page: '/v2/town-hall/', ready: 'window.townHall?.plan?.() && document.querySelectorAll(".static-thing").length > 0', thing: '.static-thing.business', api: 'townHall', port: 44108 },
-  { name: 'Fair', file: 'family-fair.world.json', page: '/v2/fair/', ready: 'window.fair?.plan() && document.querySelectorAll(".person").length > 0', thing: '.person[data-thing="Nora"] .ring', id: 'Nora', api: 'fair', port: 44105 },
+  { name: 'Garage', file: 'rosas-garage.world.json', page: '/garage/', ready: 'window.garage?.plan() && document.querySelectorAll(".vehicle").length === 2', thing: '.person[data-thing="Sam"] .ring', id: 'Sam', api: 'garage', port: 44101 },
+  { name: 'Kitchen', file: 'corner-kitchen.world.json', page: '/kitchen/', ready: 'window.kitchen?.plan() && document.querySelectorAll(".cook").length > 0', thing: '.cook', api: 'kitchen', port: 44102 },
+  { name: 'Railway', file: 'valley-line.world.json', page: '/railway/', ready: 'window.railway?.plan() && document.querySelectorAll(".train").length > 0', thing: '.train .loco', api: 'railway', port: 44103, prep: 'window.railway.hold(true)' },
+  { name: 'Workflow', file: 'brake-job.world.json', page: '/workflow/', ready: 'window.workflow && document.querySelectorAll(".step").length > 0', thing: '.step h3', api: 'workflow', port: 44104 },
+  { name: 'Family Tree', file: 'linden-family.world.json', page: '/family-tree/', ready: 'window.familyTree?.plan?.() && document.querySelectorAll(".person").length > 0', thing: '.person .ring', api: 'familyTree', port: 44106 },
+  { name: 'Family Map', file: 'linden-family.world.json', page: '/family-map/', ready: 'window.familyMap?.plan?.() && document.querySelectorAll(".person").length > 0', thing: '.person[data-thing="Hugo"] .ring', id: 'Hugo', api: 'familyMap', port: 43468 },
+  { name: 'Town Hall', file: 'town-hall.world.json', page: '/town-hall/', ready: 'window.townHall?.plan?.() && document.querySelectorAll(".static-thing").length > 0', thing: '.static-thing.business', api: 'townHall', port: 44108 },
+  { name: 'Fair', file: 'family-fair.world.json', page: '/fair/', ready: 'window.fair?.plan() && document.querySelectorAll(".person").length > 0', thing: '.person[data-thing="Nora"] .ring', id: 'Nora', api: 'fair', port: 44105 },
 ];
 
 for (const c of CASES) {
@@ -77,7 +77,7 @@ for (const c of CASES) {
 
 test('the Garage beside the world\'s graph: Sam clicked in the Garage is picked on the graph, and somebody picked on the graph is picked in the Garage', { timeout: 300000 }, async () => {
   const port = 44107, app = await startApp({ port, env: { RULEBOOK_PATH: world('rosas-garage.world.json') } });
-  const page = await openPage(`http://127.0.0.1:${port}/v2/?stop=Garage`);
+  const page = await openPage(`http://127.0.0.1:${port}/?stop=Garage`);
   const inFrame = (frame, js) => page.run(`(() => { const w = document.getElementById(${JSON.stringify(frame)}).contentWindow; return w.eval(${JSON.stringify(js)}); })()`);
   const at = (frame, sel) => page.run(`(() => { const f = document.getElementById(${JSON.stringify(frame)}); const el = f.contentDocument.querySelector(${JSON.stringify(sel)}); if (!el) return null; const a = f.getBoundingClientRect(), r = el.getBoundingClientRect(); return [a.x + r.x + r.width / 2, a.y + r.y + r.height / 2]; })()`);
   try {

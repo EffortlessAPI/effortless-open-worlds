@@ -1,4 +1,4 @@
-/* The line of stops (the second row of the header's band, on every page of /v2/): ten numbered stops joined by a
+/* The line of stops (the second row of the header's band, on every page of /): ten numbered stops joined by a
    line, the one shown filled; the chat button ends the row. */
 .band .steps.line { gap: 6px 12px; align-items: center; flex-wrap: nowrap; }   /* the clock and the chat stay at the end of the one row; the tabs wrap inside .line-stops if they must */
 .band .steps.line .line-stops { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 0; min-width: 0; flex: 0 1 auto; }
@@ -67,7 +67,7 @@ body[data-alone] #stop-right, body[data-alone] .splitter, body[data-alone] #stop
 .stop-text textarea, .stop-text pre.turtle, .stop-text pre.code { width: 100%; box-sizing: border-box; height: calc(100vh - 170px); min-height: 240px; margin: 0; padding: 12px; border: 1px solid var(--line); border-radius: 10px;
   background: var(--panel); color: var(--ink); font: 0.82rem/1.5 ui-monospace, "SF Mono", Menlo, monospace; white-space: pre; overflow: auto; resize: none; tab-size: 4; }
 .stop-text textarea.edited { border-color: var(--fx-base); box-shadow: inset 4px 0 0 var(--fx-base); }
-/* Text as code (v2/code.js): each piece in the colour of what it is. A text that is typed in is a see-through box
+/* Text as code (code.js): each piece in the colour of what it is. A text that is typed in is a see-through box
    over a sheet that carries the colours, the two kept in step. */
 .code { --j-str: #1f6b4f; --j-num: #b4530f; --j-lit: #a8201a; --j-punct: var(--quiet); }
 @media (prefers-color-scheme: dark) { .code { --j-str: #8fd8b4; --j-num: #ffb27a; --j-lit: #ff9d96; } }
@@ -149,7 +149,7 @@ body[data-alone] #stop-right, body[data-alone] .splitter, body[data-alone] #stop
 .visualizer-external { margin: 0; padding: 24px 16px; color: var(--quiet); }
 .visualizer-tabs[hidden], .visualizer-external[hidden], .stop-pane iframe[hidden] { display: none; }
 
-/* The world's own clock (v2/world-clock.js), on the band before the chat button. */
+/* The world's own clock (world-clock.js), on the band before the chat button. */
 .world-clock { position: relative; margin-left: auto; flex: none; }
 .world-clock + .chat-wrap { margin-left: 8px; }
 .world-clock .clock-open { display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px; min-height: 30px; border-radius: 999px; border: 1px solid rgb(255 255 255 / 0.5); background: var(--glass); color: #fff; font-weight: 600; cursor: pointer; font-variant-numeric: tabular-nums; }

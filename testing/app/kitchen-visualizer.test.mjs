@@ -1,4 +1,4 @@
-// The Kitchen (app/public/v2/kitchen/), a visualizer of a world of type Town: a restaurant kitchen drawn from GET /api/world, with the terms it draws bound by
+// The Kitchen (app/public/kitchen/), a visualizer of a world of type Town: a restaurant kitchen drawn from GET /api/world, with the terms it draws bound by
 // the platform's catalog (worlds/administration.world.json: the Kitchen's widgets). The Corner Kitchen (worlds/corner-kitchen.world.json) is the built-in world
 // that shows it: what each cook needs and which suppliers each dish depends on are property chains, where an ingredient comes from is partly the Inverse
 // rule's, and who is a cook, a dish or a supplier is the Subclass rule's.
@@ -10,7 +10,7 @@ import path from 'node:path';
 import { PROJECT, startApp, committedHub, tempDir } from '../her-app/lib.mjs';
 import { worldRows } from '../../app/lib/worldfile.mjs';
 import { layWorld } from '../../app/lib/layworld.mjs';
-import { kitchenPlan } from '../../app/public/v2/kitchen/plan.js';
+import { kitchenPlan } from '../../app/public/kitchen/plan.js';
 import { openPage } from './browser.mjs';
 
 const SHOTS = process.env.KITCHEN_SHOTS || path.join(tempDir('kitchen-shots-'));
@@ -32,7 +32,7 @@ const settled = (page, id) => page.until(`(() => { const a = window.kitchen.at($
 
 test('The Corner Kitchen: each cook at a stove with what the chains say they need, each dish on the pass under its cook with the suppliers it depends on', { timeout: 240000 }, async () => {
   const app = await startApp({ port: 44051, env: { RULEBOOK_PATH: cornerKitchen() } });
-  const page = await openPage('http://127.0.0.1:44051/v2/kitchen/');
+  const page = await openPage('http://127.0.0.1:44051/kitchen/');
   try {
     await page.until('window.kitchen?.plan() && document.querySelectorAll(".dish").length === 2', 'the two dishes');
     // Subclass: a Chef and a Line cook are Cooks, a Soup and a Dessert are Dishes, a Farm and a Bakery are Suppliers: none of it is stated.
@@ -142,7 +142,7 @@ test('The Corner Kitchen: each cook at a stove with what the chains say they nee
     await shot(page, 'kitchen-after.png');
     assert.deepEqual(await page.errors(), []);
     // The same kitchen as the first stop's left side, beside the world's graph.
-    const stop = await openPage('http://127.0.0.1:44051/v2/?stop=street&visualizer=Kitchen');
+    const stop = await openPage('http://127.0.0.1:44051/?stop=street&visualizer=Kitchen');
     try {
       await stop.until(`(() => { const d = document.getElementById('stop-editor').contentDocument; return d && d.defaultView.kitchen?.plan()?.dishes.length === 2; })()`, 'the kitchen in the left frame');
       await new Promise((r) => setTimeout(r, 2500));
@@ -154,7 +154,7 @@ test('The Corner Kitchen: each cook at a stove with what the chains say they nee
 
 test('the rules visibly matter: with Subclass off nothing is a cook or a dish; with the chain off no dish depends on anybody', { timeout: 180000 }, async () => {
   const app = await startApp({ port: 44052, env: { RULEBOOK_PATH: cornerKitchen() } });
-  const page = await openPage('http://127.0.0.1:44052/v2/kitchen/');
+  const page = await openPage('http://127.0.0.1:44052/kitchen/');
   try {
     await page.until('window.kitchen?.plan()?.dishes.length === 2', 'the dishes');
     await app.api('POST', '/api/world/edit', { ops: [{ op: 'rule', rule: 'chain', on: false }] });
@@ -177,7 +177,7 @@ test('the rules visibly matter: with Subclass off nothing is a cook or a dish; w
 
 test('a world with no kitchen opens, says so in words, and lists everything it carries', { timeout: 120000 }, async () => {
   const app = await startApp({ port: 44053 });
-  const page = await openPage('http://127.0.0.1:44053/v2/kitchen/');
+  const page = await openPage('http://127.0.0.1:44053/kitchen/');
   try {
     const world = await app.api('GET', '/api/world');
     await page.until('window.kitchen?.plan() && !document.getElementById("note").hidden', 'the note');
@@ -195,17 +195,17 @@ test('the Kitchen is one + away on a world of type Town, and a tab once installe
   // (the tests' world names no views, and its type suggests the Street and the forms: the Kitchen is one + away, and installed here; owner, 2026-12-20)
   assert.ok((await app.api('GET', '/api/views')).available.some((v) => v.id === 'Kitchen'), 'the + offers the Kitchen');
   await app.api('POST', '/api/world/edit', { ops: [{ op: 'view', id: 'Kitchen', on: true, at: 1 }] });
-  const page = await openPage('http://127.0.0.1:44054/v2/?stop=street&visualizer=Kitchen');
+  const page = await openPage('http://127.0.0.1:44054/?stop=street&visualizer=Kitchen');
   try {
     const { type, visualizers } = await app.api('GET', '/api/visualizers');
     assert.equal(type, 'Town');
     const kitchen = visualizers.find((v) => v.id === 'Kitchen');
-    assert.deepEqual([kitchen?.page, kitchen?.hosting, kitchen?.canShow], ['/v2/kitchen/', 'in-page', true]);
+    assert.deepEqual([kitchen?.page, kitchen?.hosting, kitchen?.canShow], ['/kitchen/', 'in-page', true]);
     assert.ok(['Stove', 'Pass', 'Pantry', 'DeliveryDoor', 'DeliveryClock', 'Unknowns', 'LinksOnHover'].every((w) => kitchen.implements.includes(w)));
     assert.equal(kitchen.widgets.Stove.roles.needsIngredient, 'needsIngredient', 'the terms are the catalog\'s');
     await page.until(`document.querySelector('#steps .step[data-view=Kitchen]')`, 'the Kitchen tab');
     assert.equal(await page.run(`document.querySelector('#steps .step.here').dataset.view`), 'Kitchen');
-    assert.match(await page.run(`document.getElementById('stop-editor').src`), /\/v2\/kitchen\//);
+    assert.match(await page.run(`document.getElementById('stop-editor').src`), /\/kitchen\//);
     await page.until(`(() => { const d = document.getElementById('stop-editor').contentDocument; return d && d.defaultView.kitchen?.plan(); })()`, 'the kitchen in the left frame');
     assert.deepEqual(await page.errors(), []);
   } finally { await page.close(); app.stop(); }
@@ -241,7 +241,7 @@ test('the plan reads only the terms the catalog binds: other terms, other drawin
 // the bottom, the pantry in the middle, the vans down the right from the top, never below the pantry.
 test('the layout keeps the lines readable: tickets on top, staff at the bottom, the pantry in the middle, the vans down the right from the top', { timeout: 120000 }, async () => {
   const app = await startApp({ port: 44055, env: { RULEBOOK_PATH: cornerKitchen() } });
-  const page = await openPage('http://127.0.0.1:44055/v2/kitchen/');
+  const page = await openPage('http://127.0.0.1:44055/kitchen/');
   try {
     await page.until('window.kitchen?.plan() && document.querySelectorAll(".dish").length === 2', 'the dishes');
     await page.until('document.querySelectorAll(".van").length === 2', 'the vans');

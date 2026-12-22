@@ -18,7 +18,7 @@ after(() => app?.stop());
 const at = (sel) => `(() => { const e = document.querySelector(${JSON.stringify(sel)}); if (!e) return null; const r = e.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; })()`;
 const box = (id) => at(`.box[data-id="${id}"]`);
 const open = async () => {
-  const page = await openPage('http://127.0.0.1:43441/v2/board/index.html', { timeoutMs: 30000 });
+  const page = await openPage('http://127.0.0.1:43441/board/index.html', { timeoutMs: 30000 });
   await page.size(1700, 900);
   await page.until('document.querySelectorAll(".box").length >= 8 && document.querySelectorAll("path.arrow").length > 0', 'the board');
   return page;

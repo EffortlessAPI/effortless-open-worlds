@@ -21,7 +21,7 @@ const meets = (a, b) => a.x < b.right && a.right > b.x && a.y < b.bottom && a.bo
 
 test('Rosa\'s card covers neither Bay 1 nor Bay 2, nor Rosa', { timeout: 300000 }, async () => {
   const port = 43442, app = await startApp({ port, env: { RULEBOOK_PATH: garage() } });
-  const page = await openPage(`http://127.0.0.1:${port}/v2/garage/`);
+  const page = await openPage(`http://127.0.0.1:${port}/garage/`);
   try {
     await page.size(1500, 816);
     await page.until('window.garage?.plan() && document.querySelector(".person[data-person=Rosa] .pencil")', 'Rosa and her pencil');

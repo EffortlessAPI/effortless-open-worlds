@@ -15,7 +15,7 @@ const boxes = `(() => { const r = (q) => { const b = document.querySelector(q).g
 
 test('a tall frame puts the graph on top and the lists under it; a wide one keeps them side by side (the rule switches are in the gear and the World panel)', async () => {
   const app = await startApp({ engine: 'typescript', port: 43309 });
-  const page = await openPage('http://127.0.0.1:43309/v2/graph.html?frame=graph');
+  const page = await openPage('http://127.0.0.1:43309/graph.html?frame=graph');
   try {
     await page.size(760, 1180);
     await page.until(`document.querySelector('#graph [data-node="Donny"]') && document.querySelector('#inferences li')`, 'the graph and what follows');

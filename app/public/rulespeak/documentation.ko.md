@@ -765,8 +765,8 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 | Text | Name ƒ |
 |---|---|
 | Open World Editor: an ontology explainer, on one rulebook | page-title |
-| A rulebook rebuild of the explainer by | byline-prefix |
-| Jessica Talisman | byline-author |
+| https://substack.com/@jessicatalisman | byline-author-url |
+| A world’s facts form a knowledge graph | title |
 
 _ƒ 표시는 계산된 열을 나타냅니다._
 
@@ -857,9 +857,9 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 
 | Number | Label | Chip Label | Shows | Adds | Editor Path | Form | File Kind | Opens Alone | Name ƒ |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | Street | Street | The world as a picture, one tab for each visualizer of its type: the Street draws a world (who lives where, who goes to school), the Workflow a process (its steps in order). | A person, a marriage, a parent or a school place, on the graph beside it: the street rearranges itself. | /v2/street/ | tables | — | — | Street |
-| 2 | Graph | Graph | Talisman's explainer: the cast, the links between them and what follows. | A fact, by the form or by dragging one person onto another; a rule, by its switch. | /v2/graph.html?frame=graph | ontology | — | left | Graph |
-| 3 | OWL and SHACL | OWL and SHACL | The Turtle an ontologist opens, edited on the page, and the SHACL checks beside it, which are only read. | An axiom or a fact, typed into the text, or into the file in a tool such as Protégé. | /v2/stop-owl.html?frame=editor | ontology | owl | — | OWL and SHACL |
+| 1 | Street | Street | The world as a picture, one tab for each visualizer of its type: the Street draws a world (who lives where, who goes to school), the Workflow a process (its steps in order). | A person, a marriage, a parent or a school place, on the graph beside it: the street rearranges itself. | /street/ | tables | — | — | Street |
+| 2 | Graph | Graph | Talisman's explainer: the cast, the links between them and what follows. | A fact, by the form or by dragging one person onto another; a rule, by its switch. | /graph.html?frame=graph | ontology | — | left | Graph |
+| 3 | OWL and SHACL | OWL and SHACL | The Turtle an ontologist opens, edited on the page, and the SHACL checks beside it, which are only read. | An axiom or a fact, typed into the text, or into the file in a tool such as Protégé. | /stop-owl.html?frame=editor | ontology | owl | — | OWL and SHACL |
 
 _ƒ 표시는 계산된 열을 나타냅니다._
 

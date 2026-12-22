@@ -20,7 +20,7 @@ function townHall() {
 
 test('two residents in one ward: their "represented by" labels (and their pictures) do not overlap', { timeout: 300000 }, async () => {
   const port = 43448, app = await startApp({ port, env: { RULEBOOK_PATH: townHall() } });
-  const page = await openPage(`http://127.0.0.1:${port}/v2/town-hall/`);
+  const page = await openPage(`http://127.0.0.1:${port}/town-hall/`);
   try {
     await page.size(1500, 900);
     await page.until('window.townHall?.plan() && document.querySelectorAll(".person .rep").length >= 2', 'the residents');
@@ -39,7 +39,7 @@ test('two residents in one ward: their "represented by" labels (and their pictur
 
 test('four residents of one ward (two arrive late): no label is printed over another resident or label (the Town Hall film, 2026-12-22: Ben\'s "represented by" ran over Ivo)', { timeout: 300000 }, async () => {
   const port = 43449, app = await startApp({ port, env: { RULEBOOK_PATH: townHall() } });
-  const page = await openPage(`http://127.0.0.1:${port}/v2/town-hall/`);
+  const page = await openPage(`http://127.0.0.1:${port}/town-hall/`);
   try {
     await page.size(1500, 900);
     await page.until('window.townHall?.plan() && document.querySelectorAll(".person .rep").length >= 2', 'the residents');

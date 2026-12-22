@@ -18,20 +18,20 @@ window.worldDoor = true;        // the world's own pages stop here when they loo
   document.title = T('world-open-title');
   $('opening').textContent = T('world-open-opening');
 
-  // The place in the world, both ways: /v2/?stop=street is /street, /versions.html is /versions; anything else the world's pages are at keeps no address.
+  // The place in the world, both ways: /?stop=street is /street, /versions.html is /versions; anything else the world's pages are at keeps no address.
   const PAGES = ['versions', 'file', 'editor'];
   const inner = (place, search) => {
     const q = new URLSearchParams(search);
-    if (!place) return `/v2/${q.size ? `?${q}` : ''}`;
+    if (!place) return `/index.html${q.size ? `?${q}` : ''}`;       // (the page of views, by its name: the site's bare address is home)
     if (PAGES.includes(place)) return `/${place}.html${q.size ? `?${q}` : ''}`;
     const stop = new URLSearchParams([['stop', place], ...q]);
-    return `/v2/?${stop}`;
+    return `/?${stop}`;
   };
   const outer = (pathname, search) => {
     const q = new URLSearchParams(search);
     q.delete('ticket');
     let place;
-    if (pathname === '/v2/' || pathname === '/v2/index.html') { place = q.get('stop') ?? ''; q.delete('stop'); } else {
+    if (pathname === '/' || pathname === '/index.html') { place = q.get('stop') ?? ''; q.delete('stop'); } else {
       place = /^\/([a-z]+)\.html$/.exec(pathname)?.[1];
       if (!PAGES.includes(place)) return null;
     }
@@ -44,7 +44,7 @@ window.worldDoor = true;        // the world's own pages stop here when they loo
   // browser by the world's name in the address, like the rest of how the screen is laid out: the view's page says it in the address it is at (?stop=<view>).
   const VISUALIZER = () => `worlds.visualizer.${at.world}`;
   const remembered = () => { try { return localStorage.getItem(VISUALIZER()); } catch { return null; } };
-  const keepVisualizer = () => { const u = new URL(here, location.origin), v = /^\/v2\/(index\.html)?$/.test(u.pathname) ? u.searchParams.get('stop') : null; if (v) try { localStorage.setItem(VISUALIZER(), v); } catch { /* a private window: not kept */ } };
+  const keepVisualizer = () => { const u = new URL(here, location.origin), v = /^\/(index\.html)?$/.test(u.pathname) ? u.searchParams.get('stop') : null; if (v) try { localStorage.setItem(VISUALIZER(), v); } catch { /* a private window: not kept */ } };
   let open;
   try { open = await post('/api/houses/open', { at }); } catch (e) { $('opening').textContent = e.message; setTimeout(() => location.replace('/worlds'), 4000); return; }
   at = open.at;

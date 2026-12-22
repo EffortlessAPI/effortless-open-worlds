@@ -23,7 +23,7 @@ const drawn = (page) => page.run(`[...document.querySelectorAll('#layer-links .r
 
 test('the family tree lights exactly the facts a conclusion rests on, one after the other, and lets go', { timeout: 300000 }, async () => {
   const app = await startApp({ port: 44039, env: { RULEBOOK_PATH: lindens() } });
-  const page = await openPage('http://127.0.0.1:44039/v2/family-tree/');
+  const page = await openPage('http://127.0.0.1:44039/family-tree/');
   try {
     await page.size(1500, 900);
     await page.until('window.familyTree?.plan() && document.querySelectorAll(".person").length === 9', 'the tree');

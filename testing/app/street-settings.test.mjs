@@ -19,7 +19,7 @@ const unsaved = async (app) => (await app.api('GET', '/api/world-admin/changes')
 
 test('the gear opens grouped settings; a feature switched off is not drawn and is the world\'s: an unsaved change, in a version, undone by Undo, and nothing in the browser', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT });
-  const page = await openPage(`http://127.0.0.1:${PORT}/v2/street/`);
+  const page = await openPage(`http://127.0.0.1:${PORT}/street/`);
   try {
     await page.size(1300, 900);
     await page.until(`document.getElementById('street-gear') && !document.getElementById('street-gear').hidden && window.street && window.street.plan()`, 'the street, with its gear');
@@ -133,7 +133,7 @@ test('the gear opens grouped settings; a feature switched off is not drawn and i
 
 test('?features= sets the street for a film or a test and never touches the world; an id the street does not have is ignored', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT + 1 });
-  const page = await openPage(`http://127.0.0.1:${PORT + 1}/v2/street/?features=none`);
+  const page = await openPage(`http://127.0.0.1:${PORT + 1}/street/?features=none`);
   try {
     await page.size(1300, 900);
     await page.until(`window.street && window.street.plan() && window.worldStreet && window.worldStreet.features().on.length === 0`, 'every feature off by the address');
@@ -148,7 +148,7 @@ test('?features= sets the street for a film or a test and never touches the worl
     await page.until(`window.worldStreet.features().off.length === 0`, 'the world\'s own setting (nothing off) is back');
     assert.equal(await unsaved(app), 0);
     // -a,-b: all but these; unknown ids are ignored
-    const second = await openPage(`http://127.0.0.1:${PORT + 1}/v2/street/?features=-juggler,-address,-noSuchThing`);
+    const second = await openPage(`http://127.0.0.1:${PORT + 1}/street/?features=-juggler,-address,-noSuchThing`);
     try {
       await second.until(`window.street && window.street.plan() && window.worldStreet && window.worldStreet.features().off.length === 2`, 'all but two');
       assert.deepEqual(await second.run(`window.worldStreet.features().off.sort()`), ['address', 'juggler']);
@@ -161,7 +161,7 @@ test('?features= sets the street for a film or a test and never touches the worl
 // property is out of the world's ontology the gear has no switch for it, and the count says how many there are to choose from.
 test('the gear offers a feature only while the property it reads is in the world\'s ontology', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT + 3 });
-  const page = await openPage(`http://127.0.0.1:${PORT + 3}/v2/street/`);
+  const page = await openPage(`http://127.0.0.1:${PORT + 3}/street/`);
   try {
     await page.size(1300, 900);
     await page.until(`document.getElementById('street-gear') && !document.getElementById('street-gear').hidden && window.street && window.street.plan()`, 'the street, with its gear');
@@ -181,7 +181,7 @@ test('the gear offers a feature only while the property it reads is in the world
 // The world's name is in the top left corner of the street (owner, 2026-12-18): the one world row's Label.
 test('the street says the world\'s name in its top left corner', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT + 4 });
-  const page = await openPage(`http://127.0.0.1:${PORT + 4}/v2/street/`);
+  const page = await openPage(`http://127.0.0.1:${PORT + 4}/street/`);
   try {
     await page.size(1300, 900);
     await page.until(`window.street && window.street.plan() && document.getElementById('world-name') && !document.getElementById('world-name').hidden`, 'the world\'s name');
@@ -197,7 +197,7 @@ test('the street says the world\'s name in its top left corner', async () => {
 // and see how it works"): a stepper at the foot of the box while the big school is drawn, writing the world's one setting; the street shows the result at once.
 test('the gear has the big school size, and changing it changes which schools are big', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT + 5 });
-  const page = await openPage(`http://127.0.0.1:${PORT + 5}/v2/street/`);
+  const page = await openPage(`http://127.0.0.1:${PORT + 5}/street/`);
   try {
     await page.size(1300, 900);
     await page.until(`window.street && window.street.plan() && !document.getElementById('street-gear').hidden`, 'the street, with its gear');
@@ -226,7 +226,7 @@ test('the gear has the big school size, and changing it changes which schools ar
 // graph view"): a person or a building; a second click lets go; the graph beside it picks the same one, and what the graph picks is picked on the street.
 test('a click on the street picks somebody, as on the graph, and a second click lets go', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT + 6 });
-  const page = await openPage(`http://127.0.0.1:${PORT + 6}/v2/?stop=street`, { timeoutMs: 40000 });
+  const page = await openPage(`http://127.0.0.1:${PORT + 6}/?stop=street`, { timeoutMs: 40000 });
   const street = `document.getElementById('stop-editor').contentWindow`, graph = `document.getElementById('stop-world').contentDocument`;
   const centre = (selector) => page.run(`(() => { const el = ${street}.document.querySelector(${JSON.stringify(selector)}); const f = document.getElementById('stop-editor').getBoundingClientRect(), r = el.getBoundingClientRect(); return [f.x + r.x + r.width / 2, f.y + r.y + r.height / 2]; })()`);
   const onGraph = () => page.run(`[...${graph}.querySelectorAll('#graph g.node.sel')].map((g) => g.dataset.node)`);
@@ -265,7 +265,7 @@ test('a click on the street picks somebody, as on the graph, and a second click 
 // advanced adds the rules (light blue, 80% of a link's size) and the classes the world works out, in rows that start at one left edge, with nothing written beside them.
 test('the gear lists links alone in simple and adds the small blue rules in advanced, with no labels', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT + 7 });
-  const page = await openPage(`http://127.0.0.1:${PORT + 7}/v2/street/`);
+  const page = await openPage(`http://127.0.0.1:${PORT + 7}/street/`);
   try {
     await page.size(1300, 1500);
     await page.until(`window.street && window.street.plan()`, 'the street');
@@ -297,7 +297,7 @@ test('the gear lists links alone in simple and adds the small blue rules in adva
 // integrate it as 2 hovers in the street"): pointed at, a count opens its list; the pointer more than half an inch from both closes it; a click keeps it open.
 test('the stated and the follows counts open their lists on hover, close when the pointer leaves, and stay when clicked', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT + 8 });
-  const page = await openPage(`http://127.0.0.1:${PORT + 8}/v2/street/`);
+  const page = await openPage(`http://127.0.0.1:${PORT + 8}/street/`);
   try {
     await page.size(1300, 900);
     await page.until(`window.street && window.street.plan() && document.querySelector('#world-facts [data-facts="stated"]')`, 'the counts');
@@ -331,7 +331,7 @@ test('the stated and the follows counts open their lists on hover, close when th
 // world keeps, with Everyone leaves the world (asked twice, as in the plus). The half open is kept in the browser.
 test('the gear toggles between UI/UX and Ontology, and the Ontology half has Everyone leaves the world', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT + 9 });
-  const page = await openPage(`http://127.0.0.1:${PORT + 9}/v2/street/`);
+  const page = await openPage(`http://127.0.0.1:${PORT + 9}/street/`);
   try {
     await page.size(1300, 1500);
     await page.until(`window.street && window.street.plan() && window.street.plan().people.length`, 'the street');
@@ -371,7 +371,7 @@ test('the gear toggles between UI/UX and Ontology, and the Ontology half has Eve
 // the line taller and moved every line under the pointer: it flickered. Pointed at, a line changes colour and nothing else; a click opens its explanation and keeps it.
 test('the follows list does not move when its lines are pointed at; a click opens a line\'s explanation', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT + 10 });
-  const page = await openPage(`http://127.0.0.1:${PORT + 10}/v2/street/`);
+  const page = await openPage(`http://127.0.0.1:${PORT + 10}/street/`);
   try {
     await page.size(1300, 900);
     await page.until(`window.street && window.street.plan() && document.querySelector('#world-facts [data-facts="follows"]')`, 'the counts');
@@ -397,7 +397,7 @@ test('the follows list does not move when its lines are pointed at; a click open
 // Owner, 2026-12-19: the rules' icons in the concluded list's header, light blue as in the settings, filter it; pointed at, one lights the conclusions it drew.
 test('the follows list has its rules as icons in the header: pointing at one lights its conclusions, a click filters the list to them', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT + 11 });
-  const page = await openPage(`http://127.0.0.1:${PORT + 11}/v2/street/`);
+  const page = await openPage(`http://127.0.0.1:${PORT + 11}/street/`);
   try {
     await page.size(1300, 900);
     await page.until(`window.street && window.street.plan() && document.querySelector('#world-facts [data-facts="follows"]')`, 'the counts');
@@ -426,7 +426,7 @@ test('the follows list has its rules as icons in the header: pointing at one lig
 // Owner, 2026-12-19: "The student counts over the schools need to be white at night." (dark ink on the dark sky was unreadable)
 test('the student count over a school is dark by day and white at night', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT + 12 });
-  const page = await openPage(`http://127.0.0.1:${PORT + 12}/v2/street/`);
+  const page = await openPage(`http://127.0.0.1:${PORT + 12}/street/`);
   try {
     await page.size(1300, 900);
     await page.until(`window.street && window.street.plan()?.schools.length && document.querySelector('.student-count')`, 'a school with its count');
@@ -445,7 +445,7 @@ test('the student count over a school is dark by day and white at night', async 
 // open; what stays of this test is that the street, like every framed page, tells the page around it that it was pressed (the World panel closes on it).
 test('the chat stays when the street, in its frame, is pressed, and the street says it was pressed', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT + 13 });
-  const page = await openPage(`http://127.0.0.1:${PORT + 13}/v2/?stop=street`);
+  const page = await openPage(`http://127.0.0.1:${PORT + 13}/?stop=street`);
   try {
     await page.size(1300, 900);
     await page.until(`document.querySelector('.chat-open')`, 'the chat button');

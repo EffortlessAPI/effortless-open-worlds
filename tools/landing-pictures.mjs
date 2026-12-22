@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// The pictures of the front's landing page (app/public/v2/landing/), taken from the app itself so they show what the app is now: a picture for each
+// The pictures of the front's landing page (app/public/landing/), taken from the app itself so they show what the app is now: a picture for each
 // Stops row (stop-<StopId>.jpg, drawn on the landing page beside the stop's Shows), the world's versions (worlds.jpg), the graph beside a stop
 // (graph.jpg) and the street (street.jpg), which the PageTexts rows landing-step-<n>-picture name. Run it after a change to a page they show:
 //   node tools/landing-pictures.mjs
@@ -12,20 +12,20 @@ import { startApp, PROJECT, tempDir } from '../testing/her-app/lib.mjs';
 import { openPage } from '../testing/app/browser.mjs';
 
 const PORT = 43897;
-const OUT = path.join(PROJECT, 'app/public/v2/landing');
+const OUT = path.join(PROJECT, 'app/public/landing');
 const hub = JSON.parse(fs.readFileSync(path.join(PROJECT, 'effortless-rulebook/effortless-rulebook.json'), 'utf8'));
 const stops = hub.Stops.data.map((r) => r.StopId);
 // name -> [address, width, height, wait in ms]
 const PICTURES = {
-  ...Object.fromEntries(stops.map((id) => [`stop-${id}`, [`/v2/?stop=${id}`, 1500, 900, 7000]])),
-  street: ['/v2/?stop=street', 1500, 900, 7000],
-  graph: ['/v2/graph.html?frame=graph', 900, 760, 6000],
-  worlds: ['/v2/worlds.html', 1100, 760, 4000],
+  ...Object.fromEntries(stops.map((id) => [`stop-${id}`, [`/?stop=${id}`, 1500, 900, 7000]])),
+  street: ['/?stop=street', 1500, 900, 7000],
+  graph: ['/graph.html?frame=graph', 900, 760, 6000],
+  worlds: ['/worlds.html', 1100, 760, 4000],
 };
 fs.mkdirSync(OUT, { recursive: true });
 const work = tempDir('worlds-landing-');
 const app = await startApp({ engine: 'typescript', port: PORT });
-const page = await openPage(`http://127.0.0.1:${PORT}/v2/worlds.html`, { timeoutMs: 60000 });
+const page = await openPage(`http://127.0.0.1:${PORT}/worlds.html`, { timeoutMs: 60000 });
 await new Promise((r) => setTimeout(r, 3000));   // the first page settles, or it takes the next address over
 try {
   for (const [name, [address, width, height, wait]] of Object.entries(PICTURES)) {

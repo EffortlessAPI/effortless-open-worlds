@@ -13,7 +13,7 @@ const PORT = 43896;
 
 test('every line of What follows has the explainer icon, and the icon names the same row as its fact', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT });
-  const page = await openPage(`http://127.0.0.1:${PORT}/v2/graph.html?frame=graph&backend=typescript`);
+  const page = await openPage(`http://127.0.0.1:${PORT}/graph.html?frame=graph&backend=typescript`);
   try {
     await page.size(1300, 900);
     await page.until(`document.querySelectorAll('#inferences li:not(.none)').length > 3`, 'what follows from the facts');
@@ -54,7 +54,7 @@ async function pointsAt(page, sel, what) {
 
 test('pointing at the icon of a class the world works out opens its explainer, in the lists beside a stop', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT + 1 });
-  const page = await openPage(`http://127.0.0.1:${PORT + 1}/v2/graph.html?frame=graph&backend=typescript`);
+  const page = await openPage(`http://127.0.0.1:${PORT + 1}/graph.html?frame=graph&backend=typescript`);
   try {
     await page.size(900, 900);
     await change(app, { op: 'set', values: { BigSchoolMinSize: 1 } });

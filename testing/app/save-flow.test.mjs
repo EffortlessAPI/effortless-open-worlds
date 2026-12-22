@@ -23,7 +23,7 @@ const inFrame = (id, expression) => `(() => { const d = document.getElementById(
 
 test('Save: the pill says which version it makes; its arrow carries the count and lists the changes with the name in focus and saves right there; Save itself goes to the Versions page', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
-  const page = await openPage(`${BASE}/v2/?stop=OntologyEditor`);
+  const page = await openPage(`${BASE}/?stop=OntologyEditor`);
   try {
     await page.size(1400, 800);
     await page.until(`document.getElementById('save')?.textContent && document.querySelector('#steps.line .step')`, 'the stop');
@@ -35,7 +35,7 @@ test('Save: the pill says which version it makes; its arrow carries the count an
 
     await page.run(`document.getElementById('save-caret').click()`);
     await page.until(`!document.getElementById('save-pop').hidden && document.activeElement === document.getElementById('save-name')`, 'the list of changes opens with the name in focus');
-    assert.equal(await page.run(`location.pathname`), '/v2/', 'no navigation');
+    assert.equal(await page.run(`location.pathname`), '/', 'no navigation');
     assert.ok(await page.run(`document.querySelectorAll('#change-list li').length > 0`), 'the changes are listed');
     assert.ok(await page.run(`document.getElementById('save-now').disabled && document.getElementById('save-now').textContent === 'Save v2'`), 'Save v2 waits for a name');
     assert.match(await page.run(`document.querySelector('#save-pop a[href^="/versions.html"]').getAttribute('href')`), /^\/versions\.html/, 'a link to the versions page');
@@ -46,7 +46,7 @@ test('Save: the pill says which version it makes; its arrow carries the count an
     assert.equal(await page.run(`document.getElementById('save-now').disabled`), false);
     await page.run(`document.getElementById('save-now').click()`);
     await page.until(`document.getElementById('save').disabled && document.getElementById('save-pop').hidden && document.getElementById('version')?.textContent.includes('v2')`, 'saved right there, on version 2');
-    assert.equal(await page.run(`location.pathname + location.search`), '/v2/?stop=OntologyEditor', 'still on the stop (the view the address names: its visualizer id since 2026-12-20)');
+    assert.equal(await page.run(`location.pathname + location.search`), '/?stop=OntologyEditor', 'still on the stop (the view the address names: its visualizer id since 2026-12-20)');
     assert.equal(await page.run(`document.getElementById('save-label').textContent`), 'Saved');
     const versions = await app.api('GET', '/api/versions');
     assert.equal(versions.versions.find((v) => v.number === 2)?.name, 'Dax and Tessa', 'version 2 has the name it was given');
@@ -86,7 +86,7 @@ test('Save: the pill says which version it makes; its arrow carries the count an
 
 test('Ctrl or Command S: a text typed on the stop is taken in first, then Save goes to the Versions page; the browser\'s own Save never opens', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
-  const page = await openPage(`${BASE}/v2/?stop=linkml`);
+  const page = await openPage(`${BASE}/?stop=linkml`);
   try {
     await page.size(1400, 800);
     await page.until(inFrame('stop-editor', `!!d.getElementById('data-text') && d.getElementById('data-text').value.includes('Dax') && !d.getElementById('refresh').disabled`), 'the LinkML data');
@@ -96,7 +96,7 @@ test('Ctrl or Command S: a text typed on the stop is taken in first, then Save g
     const prevented = await page.run(inFrame('stop-editor', `(() => { const e = new KeyboardEvent('keydown', { key: 's', metaKey: true, bubbles: true, cancelable: true }); d.getElementById('data-text').dispatchEvent(e); return e.defaultPrevented; })()`));
     assert.equal(prevented, true, 'the browser does not save the page');
     await page.until(`!document.getElementById('save').disabled`, 'the text was taken in: there is something to save');
-    assert.equal(await page.run(`location.pathname`), '/v2/', 'and the stop stays');
+    assert.equal(await page.run(`location.pathname`), '/', 'and the stop stays');
     await page.until(inFrame('stop-editor', `d.getElementById('apply').disabled && !d.getElementById('data-text').classList.contains('edited')`), 'nothing is left to apply');
     // Pressed again, from the top page: the Versions page.
     await key(page, 's', { ctrlKey: true });
@@ -110,7 +110,7 @@ test('Ctrl or Command S: a text typed on the stop is taken in first, then Save g
 
 test('Undo and Redo: the two buttons and Ctrl or Command Z take the last change back and do it again, on every side of a stop', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
-  const page = await openPage(`${BASE}/v2/?stop=ontology`);
+  const page = await openPage(`${BASE}/?stop=ontology`);
   try {
     await page.size(1400, 800);
     await page.until(`document.getElementById('undo') && document.getElementById('undo').title === 'Nothing to undo' && document.getElementById('redo').disabled`, 'nothing to undo yet');

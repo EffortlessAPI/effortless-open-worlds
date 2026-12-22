@@ -1,7 +1,7 @@
 // A visualizer hosted outside the platform (owner, 2026-12-19: "It is ESSENTIAL that the iframe ... NOT LOSE A SINGLE STATE CONNECTION WITH THE REST OF THE
 // PLATFORM ... like websocket level connected"; 2026-12-20: get every open item done). It is registered in the catalog (hosting external, hasPage the whole
-// address of its page, shows Town) by an admin in The Platform, and its tab frames that page. The stop page is its only connection (v2/stops.js `bridge`, and
-// the page's side v2/bridge.js over postMessage): the page is handed the same answer as GET /api/world when it says hello and after every change the stop sees,
+// address of its page, shows Town) by an admin in The Platform, and its tab frames that page. The stop page is its only connection (stops.js `bridge`, and
+// the page's side bridge.js over postMessage): the page is handed the same answer as GET /api/world when it says hello and after every change the stop sees,
 // and its edits are ops of POST /api/world/edit, which the stop performs and confirms. Only the origin the catalog names is answered, and only from its frame.
 // The outside page here is testing/app/hosted-example/, served by this test from another site (127.0.0.1, where the platform is localhost).
 //

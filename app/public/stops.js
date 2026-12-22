@@ -1,4 +1,4 @@
-// One view of the world (/v2/?stop=<view id>, v2/index.html; owner, 2026-12-20: "can the OWL & SHACL, Postgres, etc all just be 'standard
+// One view of the world (/?stop=<view id>, index.html; owner, 2026-12-20: "can the OWL & SHACL, Postgres, etc all just be 'standard
 // visualizers'?"). The views, their order, what each is and the page each shows on the left are the world's own list and the platform's catalog
 // (GET /api/views: catalog.mjs viewsOf); a view that is one of the platform's own pages wears its Stops row (its form, its file buttons, which side opens
 // alone, what can be added there). This page decides nothing about the world: it puts the view's page in the left frame and the world's graph in the
@@ -15,7 +15,7 @@
   const q = new URLSearchParams(location.search);
   const asked = q.get('visualizer') ?? q.get('stop');
   const named = (id) => views.find((v) => v.id === id) ?? views.find((v) => v.stop?.StopId === id);
-  // The address names no view: the one this world was last shown in (the page the world is shown in keeps it, v2/world.js), or its first.
+  // The address names no view: the one this world was last shown in (the page the world is shown in keeps it, world.js), or its first.
   const remembered = asked != null || window.parent === window ? null : await new Promise((resolve) => {
     const heard = (e) => { if (e.source === window.parent && e.data?.type === 'world-visualizer') { removeEventListener('message', heard); resolve(e.data.id ?? null); } };
     addEventListener('message', heard);
@@ -44,7 +44,7 @@
   // REST OF THE PLATFORM"). This page is its only connection: the outside page never calls the API. It is handed the same answer as GET /api/world when it
   // says hello and after every change this page sees (a frame's erb-changed, the header's look finding the rows moved on: the feed the stop already has), and
   // its edits are the ops of POST /api/world/edit, which this page performs and confirms (or refuses, with the error). Only the origin the catalog names for the
-  // page is answered, only from the frame it is in, and only that origin is written to. Its side is v2/bridge.js.
+  // page is answered, only from the frame it is in, and only that origin is written to. Its side is bridge.js.
   const bridge = (() => {
     let to = null;                                    // { origin } of the visualizer shown, while it is one hosted outside
     const win = () => $('stop-editor').contentWindow;
@@ -76,7 +76,7 @@
     return { to: (v) => { to = v ? { origin: v.origin } : null; }, push: (world) => push(world) };
   })();
   // The left side is the view's page. A visualizer hosted outside the platform (catalog: hosting external, hasPage a whole address of another site) is
-  // framed here and is told this page's own address, from which it loads its side of the bridge (/v2/bridge.js); it is kept from navigating this page
+  // framed here and is told this page's own address, from which it loads its side of the bridge (/bridge.js); it is kept from navigating this page
   // (sandbox without allow-top-navigation). One the catalog has no page for, or does not have at all, is said so in words.
   const external = $('visualizer-external');
   const backend = q.get('backend');
@@ -171,7 +171,7 @@
   });
   window.addEventListener('resize', () => { if (panelOpen) place(); });
   new MutationObserver(mark).observe(document.getElementById('app-header') || document.body, { childList: true, subtree: true });
-  panel.src = '/v2/graph.html?frame=world';
+  panel.src = '/graph.html?frame=world';
 
   const { texts } = await H.ready;
   const T = H.T;
@@ -187,8 +187,8 @@
   // A view whose visualizer says the world's graph does not stand beside it (the catalog's showsGraphBeside false: the Graph view, which IS that graph;
   // owner, 2026-12-20: "Going to that tab should use the full screen version of exactly the same widget") has the whole width, no bar and no second graph.
   const alone = view?.graphBeside === false;
-  if (alone) document.body.dataset.alone = ''; else $('stop-world').src = '/v2/graph.html?frame=graph';
-  $('next').href = `/v2/?stop=${encodeURIComponent(next.id)}`;
+  if (alone) document.body.dataset.alone = ''; else $('stop-world').src = '/graph.html?frame=graph';
+  $('next').href = `/?stop=${encodeURIComponent(next.id)}`;
   $('next').textContent = T(next === views[0] ? 'stop-next-first' : 'stop-next', { stop: next.label });
 
   // The two sides: how the page is shared between them, and whether one has all of it, kept in this browser for

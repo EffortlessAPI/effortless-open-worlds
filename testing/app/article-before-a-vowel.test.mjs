@@ -1,5 +1,5 @@
 // "Valley Flyer is a Express" (Small Worlds films, 2026-12-21): the article before a class's name is "an" before a vowel sound. One place says it,
-// WorldTools.isWording / articled (v2/world-tools.js); the graph's facts, its rule effects and the picks' hovers all go through it.
+// WorldTools.isWording / articled (world-tools.js); the graph's facts, its rule effects and the picks' hovers all go through it.
 // Run: node --test testing/app/article-before-a-vowel.test.mjs        (port 43449)
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -11,7 +11,7 @@ import { layWorld } from '../../app/lib/layworld.mjs';
 import { openPage } from './browser.mjs';
 
 // (world-tools.js is a page's script that also answers Node: read as the page reads it, since the app's folder is a package of ES modules)
-const WorldTools = (() => { const module = { exports: {} }; new Function('module', fs.readFileSync(path.join(PROJECT, 'app/public/v2/world-tools.js'), 'utf8'))(module); return module.exports; })();
+const WorldTools = (() => { const module = { exports: {} }; new Function('module', fs.readFileSync(path.join(PROJECT, 'app/public/world-tools.js'), 'utf8'))(module); return module.exports; })();
 
 test('a / an before a class name', () => {
   for (const w of ['Express', 'Ice cream', 'Orchard', 'Apple', 'Hour', 'Umbrella']) assert.equal(WorldTools.isWording('is a', w), 'is an', w);
@@ -27,7 +27,7 @@ test('the graph of The Valley Line says "Valley Flyer is an Express"', { timeout
   const rows = worldRows(fs.readFileSync(path.join(PROJECT, 'worlds', 'valley-line.world.json'), 'utf8'), hubPath);
   layWorld({ hubPath, world: Object.fromEntries(Object.entries(rows).map(([n, data]) => [n, { data }])) });
   const port = 43449, app = await startApp({ port, env: { RULEBOOK_PATH: hubPath } });
-  const page = await openPage(`http://127.0.0.1:${port}/v2/graph.html?frame=graph`);
+  const page = await openPage(`http://127.0.0.1:${port}/graph.html?frame=graph`);
   try {
     await page.until(`/Valley Flyer is an? Express/.test(document.body.textContent)`, 'the fact in the list of what is stated');
     const text = await page.run('document.body.textContent');

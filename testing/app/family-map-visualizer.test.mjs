@@ -1,4 +1,4 @@
-// The Family Map (app/public/v2/family-map/), a visualizer of a world of type Town: where a family lives, drawn as a map from GET /api/world, with the terms
+// The Family Map (app/public/family-map/), a visualizer of a world of type Town: where a family lives, drawn as a map from GET /api/world, with the terms
 // it draws bound by the platform's catalog (worlds/administration.world.json: the map's widgets). The Linden Family (worlds/linden-family.world.json) is the
 // built-in world that shows it: four places (two flats in the city, a farm in the country, Maple Court by the lake), whether Maple Court is open for visits
 // worked out from the world's own clock, the year somebody's oldest ancestor was born worked out over all their ancestors (a formula over "is a descendant of",
@@ -31,7 +31,7 @@ const valueOf = (world, individual, property) => world.values.find((v) => v.indi
 
 test('The Linden Family on the map: who lives where, Maple Court open by the world\'s clock, a visit by car, ancestors lit across it, the oldest one\'s year', { timeout: 300000 }, async () => {
   const app = await startApp({ port: 43465, env: { RULEBOOK_PATH: world('linden-family.world.json') } });
-  const page = await openPage('http://127.0.0.1:43465/v2/family-map/');
+  const page = await openPage('http://127.0.0.1:43465/family-map/');
   try {
     await page.until('window.familyMap?.plan() && document.querySelectorAll(".person").length === 10', 'the ten who live somewhere');
     const p = await plan(page);
@@ -116,7 +116,7 @@ test('The Linden Family on the map: who lives where, Maple Court open by the wor
 
 test('a world with nobody living anywhere (the tests\' world) opens on the map, says so, and lists what it holds', { timeout: 120000 }, async () => {
   const app = await startApp({ port: 43466 });
-  const page = await openPage('http://127.0.0.1:43466/v2/family-map/');
+  const page = await openPage('http://127.0.0.1:43466/family-map/');
   try {
     await page.until('window.familyMap?.plan() && !document.getElementById("note").hidden', 'the note');
     assert.equal((await plan(page)).places.length, 0);
@@ -157,7 +157,7 @@ test('at sixteen individuals the three engines answer within ten seconds of a ch
 // slip the Disjoint rule catches); and the dog waits at his own front door.
 test('the map is the editor: dragged from the list, a parent; a year typed under a name; a spouse by a drop, taken back from the red line; the dog at his door', { timeout: 300000 }, async () => {
   const app = await startApp({ port: 43469, env: { RULEBOOK_PATH: world('linden-family.world.json') } });
-  const page = await openPage('http://127.0.0.1:43469/v2/family-map/');
+  const page = await openPage('http://127.0.0.1:43469/family-map/');
   const settled = (id) => page.until(`(() => { const a = window.familyMap.at(${JSON.stringify(id)}); return a && !a.hidden && Math.abs(a.x - a.tx) < 1 && Math.abs(a.y - a.ty) < 1; })()`, `${id} in place`);
   try {
     await page.size(1500, 1000);                         // (the whole map in the window: a drag is made on what can be seen)

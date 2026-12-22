@@ -325,5 +325,5 @@ body.owl pre.turtle { max-height: 60vh; overflow: auto; font-size: 0.8rem; backg
 #stated li .trash:hover { background: #fbe4e0; color: #b3261e; }
 @media (hover: none) { #stated li .trash { opacity: 1; } }
 
-/* A line of links on a card ends with a small + (graph.js linkPlus; its looks and its popup are v2/fact-pop.js). */
+/* A line of links on a card ends with a small + (graph.js linkPlus; its looks and its popup are fact-pop.js). */
 .person .facts .fact-plus { margin-left: 4px; }

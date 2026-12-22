@@ -9,7 +9,7 @@ import path from 'node:path';
 import { PROJECT, startApp } from '../her-app/lib.mjs';
 import { widgetBindings, visualizers } from '../../app/lib/catalog.mjs';
 
-const STREET = path.join(PROJECT, 'app/public/v2/street');
+const STREET = path.join(PROJECT, 'app/public/street');
 const catalogFile = () => JSON.parse(fs.readFileSync(path.join(PROJECT, 'worlds/administration.world.json'), 'utf8'));
 const planWith = (() => { const module = { exports: {} }; new Function('module', fs.readFileSync(path.join(STREET, 'plan.js'), 'utf8'))(module); return module.exports.plan; })();
 const NS = 'https://effortlessapi.github.io/effortless-open-worlds/ns/towns#';

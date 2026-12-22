@@ -1,5 +1,5 @@
 // State a fact: one small popup wherever facts are looked at (owner, 2026-12-20: "click the plus - get a little popup with the state facts UI/UX ... So + next to
-// all of the different lists of facts ... Consistent user experience anywhere that we are looking at facts"). v2/fact-pop.js: the + after a card's line of links
+// all of the different lists of facts ... Consistent user experience anywhere that we are looking at facts"). fact-pop.js: the + after a card's line of links
 // (who and what already said), the + beside the graph's What is stated (who and what picked in it), and the street's list (street-builds-a-world.test.mjs).
 // The fact is stated once its object is entered, and the popup goes.
 // Run: node --test testing/app/fact-pop.test.mjs        (ports 44118-44120)
@@ -37,7 +37,7 @@ test('a card\'s line of links ends with a +: the popup with who and what said; t
 
 test('the graph\'s What is stated has a + beside its name: who, what and whom in the one popup', { timeout: 120000 }, async () => {
   const app = await startApp({ engine: 'typescript', port: 44119 });
-  const page = await openPage('http://127.0.0.1:44119/v2/graph.html?frame=graph&backend=typescript');
+  const page = await openPage('http://127.0.0.1:44119/graph.html?frame=graph&backend=typescript');
   try {
     await page.size(1300, 1000);
     await page.until(`!!document.querySelector('#stated-title [data-stated-plus]')`, 'the + beside What is stated');

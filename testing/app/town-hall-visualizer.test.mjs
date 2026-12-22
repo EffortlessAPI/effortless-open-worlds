@@ -1,4 +1,4 @@
-// The Town Hall (app/public/v2/town-hall/), a visualizer of a world of type Town: a world's government drawn from GET /api/world, with the terms it draws
+// The Town Hall (app/public/town-hall/), a visualizer of a world of type Town: a world's government drawn from GET /api/world, with the terms it draws
 // bound by the platform's catalog (worlds/administration.world.json: the Town Hall's widgets). Town Hall (worlds/town-hall.world.json) is the built-in world that
 // shows it: the mayor sits in the council chamber because a Mayor is a kind of Council member (Subclass), each candidate's count is a value the world works
 // out from who they are voted for by (the Inverse rule's, from each voter's "votes for"), who is elected is a class the world defines on it, each resident is
@@ -13,7 +13,7 @@ import path from 'node:path';
 import { PROJECT, startApp, committedHub, tempDir } from '../her-app/lib.mjs';
 import { worldRows } from '../../app/lib/worldfile.mjs';
 import { layWorld } from '../../app/lib/layworld.mjs';
-import { townHallPlan } from '../../app/public/v2/town-hall/plan.js';
+import { townHallPlan } from '../../app/public/town-hall/plan.js';
 import { openPage } from './browser.mjs';
 import { shotsDir } from '../her-app/lib.mjs';
 
@@ -40,7 +40,7 @@ const centre = (page, selector) => page.run(`(() => { const r = document.querySe
 test('Town Hall: the mayor and a councillor in the chamber, the board with the world\'s counts, each resident represented, the rule posted on the café', { timeout: 300000 }, async () => {
   const app = await startApp({ port: 44116, env: { RULEBOOK_PATH: townHall() } });
   await decided(app);
-  const page = await openPage('http://127.0.0.1:44116/v2/town-hall/');
+  const page = await openPage('http://127.0.0.1:44116/town-hall/');
   try {
     await page.until('window.townHall?.plan() && document.querySelectorAll(".board-row").length === 2', 'the board');
     const p = await plan(page);
@@ -144,7 +144,7 @@ test('Town Hall: the mayor and a councillor in the chamber, the board with the w
 test('the rules visibly matter: without Inverse there are no counts and nobody is elected; without the chain nobody is represented; without Subclass the mayor leaves the chamber', { timeout: 240000 }, async () => {
   const app = await startApp({ port: 44117, env: { RULEBOOK_PATH: townHall() } });
   await decided(app);
-  const page = await openPage('http://127.0.0.1:44117/v2/town-hall/');
+  const page = await openPage('http://127.0.0.1:44117/town-hall/');
   try {
     await page.until('window.townHall?.plan()?.candidates.length === 2', 'the candidates');
     await app.api('POST', '/api/world/edit', { ops: [{ op: 'rule', rule: 'inverse', on: false }] });
@@ -171,7 +171,7 @@ test('the rules visibly matter: without Inverse there are no counts and nobody i
 
 test('a world with no town hall opens, says so in words, and lists everything it carries', { timeout: 120000 }, async () => {
   const app = await startApp({ port: 44118 });
-  const page = await openPage('http://127.0.0.1:44118/v2/town-hall/');
+  const page = await openPage('http://127.0.0.1:44118/town-hall/');
   try {
     const world = await app.api('GET', '/api/world');
     await page.until('window.townHall?.plan() && !document.getElementById("note").hidden', 'the note');
@@ -186,18 +186,18 @@ test('a world with no town hall opens, says so in words, and lists everything it
 
 test('the Town Hall is a view of every world of type Town', { timeout: 180000 }, async () => {
   const app = await startApp({ port: 44119, env: { RULEBOOK_PATH: townHall() } });
-  const page = await openPage('http://127.0.0.1:44119/v2/?stop=street&visualizer=TownHall');
+  const page = await openPage('http://127.0.0.1:44119/?stop=street&visualizer=TownHall');
   try {
     const { type, visualizers } = await app.api('GET', '/api/visualizers');
     assert.equal(type, 'Town');
     const hall = visualizers.find((v) => v.id === 'TownHall');
-    assert.deepEqual([hall?.page, hall?.hosting, hall?.canShow], ['/v2/town-hall/', 'in-page', true]);
+    assert.deepEqual([hall?.page, hall?.hosting, hall?.canShow], ['/town-hall/', 'in-page', true]);
     assert.ok(['Capitol', 'Council', 'Ballot', 'Constituency', 'Ordinance', 'Unknowns', 'LinksOnHover'].every((w) => hall.implements.includes(w)));
     assert.equal(hall.widgets.Ballot.roles.count, 'voteCount', 'the terms are the catalog\'s');
     // (Town Hall's file names its views, the Town Hall first)
     assert.ok((await app.api('GET', '/api/views')).views.some((v) => v.id === 'TownHall'), 'the Town Hall is one of the world\'s views');
     await page.until(`document.body.dataset.visualizer === 'TownHall'`, 'the Town Hall view');
-    assert.match(await page.run(`document.getElementById('stop-editor').src`), /\/v2\/town-hall\//);
+    assert.match(await page.run(`document.getElementById('stop-editor').src`), /\/town-hall\//);
     await page.until(`(() => { const d = document.getElementById('stop-editor').contentDocument; return d && d.defaultView.townHall?.plan()?.candidates.length === 2; })()`, 'the town hall in the left frame');
     await new Promise((r) => setTimeout(r, 2500));
     await shot(page, 'town-hall-in-stop.png');

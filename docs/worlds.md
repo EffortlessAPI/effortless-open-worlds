@@ -71,7 +71,7 @@ a picture draws are bound in the catalog and never typed into its drawing code. 
 the facts: the Garage's customer waits by a bay because a rule concludes it, not because the page decided it.
 
 **A visualizer hosted elsewhere** runs in a sandboxed frame. Its only connection to the platform is the view's
-page (`v2/bridge.js`): it is handed the same answer as `GET /api/world` after every change, and its edits are the
+page (`bridge.js`): it is handed the same answer as `GET /api/world` after every change, and its edits are the
 same operations, which the platform applies or refuses. `testing/app/hosted-visualizer.test.mjs` serves one from
 another site.
 

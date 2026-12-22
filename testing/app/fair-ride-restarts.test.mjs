@@ -49,7 +49,7 @@ test('a start time read from any engine is taken back by that reading; one nobod
 
 test('on the Fair, a rider dropped on a ride rides it from the world\'s now: one whose ride is over, onto it again, and one still riding, onto another', { timeout: 300000 }, async () => {
   const port = 44162, app = await startApp({ port, engine: 'typescript', env: { RULEBOOK_PATH: familyFair() } });
-  const page = await openPage(`http://127.0.0.1:${port}/v2/fair/`);
+  const page = await openPage(`http://127.0.0.1:${port}/fair/`);
   try {
     // The world's clock stopped at 15:00: Ivy started the Comet (30 s) 40 s ago, so her ride is over; Leo started it 10 s ago and has 20 s left.
     await app.api('POST', '/api/world/edit', { ops: [{ op: 'clock', running: false, at: NOW },

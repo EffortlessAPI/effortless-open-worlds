@@ -21,7 +21,7 @@ function world(file) {
 
 test('a fact stated and a rule switched beside the Board are on the Board without opening it again', { timeout: 240000 }, async () => {
   const port = 43450, app = await startApp({ port, env: { RULEBOOK_PATH: world('administration.world.json') } });
-  const page = await openPage(`http://127.0.0.1:${port}/v2/board/`, { timeoutMs: 60000 });
+  const page = await openPage(`http://127.0.0.1:${port}/board/`, { timeoutMs: 60000 });
   try {
     await page.size(1500, 900);
     await page.until(`document.querySelector('.box[data-id="Generations"]')`, 'the Board, drawn');

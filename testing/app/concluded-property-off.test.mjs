@@ -56,7 +56,7 @@ for (const engine of ['typescript', 'postgres', 'owl']) {
 
 test('the graph gear lists grandparent, unticking it takes grandparents off the graph, and All and None switch everything it lists', async () => {
   const app = await startApp({ engine: 'typescript', port: 43282, env: env() });
-  const page = await openPage('http://127.0.0.1:43282/v2/graph.html?frame=graph&backend=typescript');
+  const page = await openPage('http://127.0.0.1:43282/graph.html?frame=graph&backend=typescript');
   // (All and None are the kinds of fact and the classes the world works out; the kinds of thing the world includes, type:<class>, are switched one by one)
   const boxes = `[...document.querySelectorAll('#props-pop input[type=checkbox]:not([data-pick^="type:"])')]`;
   try {
@@ -84,7 +84,7 @@ test('the graph gear lists grandparent, unticking it takes grandparents off the 
 // types of rules enabled by default?" A rule is needed by more than the picks that name it, so unticking a kind of fact leaves every rule as it is.)
 test('a rule follows its relationships on the gear: ticked, a relationship brings the rules it needs; unticked, every rule stays as it is', async () => {
   const app = await startApp({ engine: 'typescript', port: 43283, env: env() });
-  const page = await openPage('http://127.0.0.1:43283/v2/graph.html?frame=graph&backend=typescript');
+  const page = await openPage('http://127.0.0.1:43283/graph.html?frame=graph&backend=typescript');
   // (the rules as the fields this test names them by: <Rule>IsOn)
   const FIELD = { inverse: 'InverseIsOn', symmetric: 'SymmetricIsOn', chain: 'ChainIsOn', domain: 'DomainRangeIsOn', disjoint: 'DisjointIsOn', subproperty: 'SubpropertyIsOn', transitive: 'TransitiveIsOn', subclass: 'SubclassIsOn' };
   const rules = async () => Object.fromEntries((await world(app)).rules.map((r) => [FIELD[r.RuleId], r.IsEnabled === true]));
@@ -121,7 +121,7 @@ test('a rule follows its relationships on the gear: ticked, a relationship bring
 // remember it in local storage on that device.") The layout of the screen is the person's, never the world's: it is kept in the browser, per window size.
 test('the gear\'s box is dragged by its title anywhere in the frame, and opens there again at the same window size', async () => {
   const app = await startApp({ engine: 'typescript', port: 43284, env: env() });
-  const page = await openPage('http://127.0.0.1:43284/v2/graph.html?frame=graph&backend=typescript');
+  const page = await openPage('http://127.0.0.1:43284/graph.html?frame=graph&backend=typescript');
   const where = `(() => { const r = document.getElementById('props-pop').getBoundingClientRect(); return [Math.round(r.left), Math.round(r.top)]; })()`;
   try {
     await page.size(1300, 1000);

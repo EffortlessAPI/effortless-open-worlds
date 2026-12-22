@@ -23,7 +23,7 @@ const drawn = (page) => page.run(`[...document.querySelectorAll('#layer-links .r
 
 test('the family map lights exactly the facts a conclusion rests on, one after the other, and lets go', { timeout: 300000 }, async () => {
   const app = await startApp({ port: 44038, env: { RULEBOOK_PATH: lindens() } });
-  const page = await openPage('http://127.0.0.1:44038/v2/family-map/');
+  const page = await openPage('http://127.0.0.1:44038/family-map/');
   try {
     await page.size(1500, 900);
     await page.until('window.familyMap?.plan() && document.querySelectorAll(".person").length === 10', 'the map');

@@ -16,7 +16,7 @@ import { Workspace } from '../../app/lib/workspace.mjs';
 import { worldOf, change, are } from './world.mjs';
 
 // world-tools.js is a page's script that also answers Node (module.exports): read as the page reads it, since the app's folder is a package of ES modules.
-const WorldTools = (() => { const module = { exports: {} }; new Function('module', fs.readFileSync(path.join(PROJECT, 'app/public/v2/world-tools.js'), 'utf8'))(module); return module.exports; })();
+const WorldTools = (() => { const module = { exports: {} }; new Function('module', fs.readFileSync(path.join(PROJECT, 'app/public/world-tools.js'), 'utf8'))(module); return module.exports; })();
 const fileOf = (id) => fs.readFileSync(path.join(PROJECT, 'worlds', `${id}.world.json`), 'utf8');
 const hubCopy = () => { const hub = path.join(tempDir('worlds-classes-'), 'effortless-rulebook.json'); fs.copyFileSync(committedHub(), hub); return hub; };
 const asWorld = (rows) => Object.fromEntries(Object.entries(rows).map(([k, v]) => [k, { data: Array.isArray(v) ? v : v.data }]));

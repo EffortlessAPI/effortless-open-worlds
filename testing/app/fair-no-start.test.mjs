@@ -52,7 +52,7 @@ test('who rides a ride that has a length with no start said is the world\'s conc
 
 test('on the Fair, a rider with no start time waits beside the ride under its sign, and a drag onto the ride starts it with a countdown', { timeout: 300000 }, async () => {
   const port = 44097, app = await startApp({ port, env: { RULEBOOK_PATH: familyFair() } });
-  const page = await openPage(`http://127.0.0.1:${port}/v2/fair/`);
+  const page = await openPage(`http://127.0.0.1:${port}/fair/`);
   try {
     await page.size(1500, 820);
     await page.until('window.fair?.plan() && document.querySelectorAll(".ride").length === 3 && document.querySelectorAll(".person").length === 5', 'the fair');

@@ -789,7 +789,7 @@ const termOf = (widget, role) => {
       chosen.length ? [...new Set(chosen.flatMap((f) => (f.kind === 'link' ? [f.subject, f.object] : [f.subject])))] : null);
   }
   // A small trash can takes a stated fact back at once (no question asked: Undo brings it back), and a + beside the list's name states one more: the one popup
-  // that states a fact anywhere (v2/fact-pop.js), about whoever is picked on the street (or, nobody picked, about whoever the popup is told).
+  // that states a fact anywhere (fact-pop.js), about whoever is picked on the street (or, nobody picked, about whoever the popup is told).
   const TRASH = Tools.TRASH;
   function renderFacts() {
     const bar = $('world-facts'), box = $('facts-pop');

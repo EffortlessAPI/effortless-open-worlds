@@ -13,8 +13,8 @@ export const everybody = (t) => t.individuals.map((i) => i.id).sort();
 // The three switches of the classes the world works out, as the world row's fields; the rules by their ids.
 export const CLASS_SWITCHES = ['BigSchoolIsOn', 'BigSchoolStudentIsOn', 'EmptyBuildingIsOn'];
 
-// Somebody's card, in the page that is only a card (/v2/graph.html?frame=card): asked for as the street asks for it, by a message.
-export const CARD = '/v2/graph.html?frame=card&backend=typescript';
+// Somebody's card, in the page that is only a card (/graph.html?frame=card): asked for as the street asks for it, by a message.
+export const CARD = '/graph.html?frame=card&backend=typescript';
 export async function showCard(page, id) {
   // (asked again until the page has the world and answers: a message sent before that is not kept)
   await page.until(`(() => { const open = document.querySelector('#person-pop[open] .person[data-id=${JSON.stringify(id)}]'); if (!open) window.postMessage({ type: 'erb-card', id: ${JSON.stringify(id)} }, location.origin); return !!open; })()`, `${id}'s card`);

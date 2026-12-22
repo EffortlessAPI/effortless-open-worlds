@@ -10,7 +10,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { PROJECT, startApp } from '../her-app/lib.mjs';
 // (the street's plan is a page's script that also answers Node: read as the page reads it, and handed the world's own answer, GET /api/world)
-const { plan: planWith } = (() => { const module = { exports: {} }; new Function('module', fs.readFileSync(path.join(PROJECT, 'app/public/v2/street/plan.js'), 'utf8'))(module); return module.exports; })();
+const { plan: planWith } = (() => { const module = { exports: {} }; new Function('module', fs.readFileSync(path.join(PROJECT, 'app/public/street/plan.js'), 'utf8'))(module); return module.exports; })();
 // The street reads the words the catalog binds its widgets to (GET /api/visualizers/Street), as the page hands them over.
 const BINDINGS = widgetBindings(JSON.parse(fs.readFileSync(path.join(PROJECT, 'worlds/administration.world.json'), 'utf8')));
 const plan = (view, options = {}) => planWith(view, { bindings: BINDINGS, ...options });
@@ -97,7 +97,7 @@ test('Pull facts takes only the kinds ticked (school attendance, and nothing els
 
 test('the pop-up: big setting slider, versions, avatars that add a person and go grey, picks with definitions on hover, and no street switches in it', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT + 3 });
-  const page = await openPage(`http://127.0.0.1:${PORT + 3}/v2/graph.html?frame=world&backend=typescript`);
+  const page = await openPage(`http://127.0.0.1:${PORT + 3}/graph.html?frame=world&backend=typescript`);
   try {
     await page.size(700, 1100);
     await page.until(`document.querySelector('#world-pop .pick-group') && document.querySelector('#world-pop .world-num')`, 'the graph');
@@ -149,7 +149,7 @@ test('the pop-up: big setting slider, versions, avatars that add a person and go
 // relationship's axiom row, and the rule's IsRequired), and a template lists only what differs from its PicksDefault.
 test('picks are grouped by rows; ticking a relationship switches on what it needs; All and None act on a group; templates follow their defaults for a new property', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT + 4 });
-  const page = await openPage(`http://127.0.0.1:${PORT + 4}/v2/graph.html?frame=world&backend=typescript`);
+  const page = await openPage(`http://127.0.0.1:${PORT + 4}/graph.html?frame=world&backend=typescript`);
   try {
     await page.size(700, 1300);
     await page.until(`document.querySelector('#world-pop .pick-group') && document.querySelector('#world-pop .world-num')`, 'the graph');
@@ -225,7 +225,7 @@ test('a template lists only what differs from its default: a relationship an AI 
 // the street has no button of its own; Escape or a click elsewhere closes it.
 test('the header\'s version opens the World panel from the top right (the street has no button of its own); it goes with Escape and a click elsewhere, and the graph bar has the +, the gear and the ?', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT + 6 });
-  const page = await openPage(`http://127.0.0.1:${PORT + 6}/v2/?stop=street`);
+  const page = await openPage(`http://127.0.0.1:${PORT + 6}/?stop=street`);
   try {
     await page.size(1500, 900);
     await page.until(`document.getElementById('version') && document.getElementById('version').hasAttribute('data-popup') && /v1/.test(document.getElementById('version').textContent)`, 'the header\'s version is the opener');
@@ -261,7 +261,7 @@ test('the header\'s version opens the World panel from the top right (the street
 // one keeps what it is connected to; a rule that also acts in another group is a ghost line there; a required rule or class that is held is locked, and says by whom.
 test('links, rules and classes are bands of a group, a rule names the links it acts on, pointing keeps what is connected, a ghost line jumps to its rule, a held pick is locked', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT + 7 });
-  const page = await openPage(`http://127.0.0.1:${PORT + 7}/v2/graph.html?frame=world&backend=typescript`);
+  const page = await openPage(`http://127.0.0.1:${PORT + 7}/graph.html?frame=world&backend=typescript`);
   try {
     await page.size(700, 1400);
     await page.until(`document.querySelectorAll('#world-pop .pick-group').length === 4`, 'the groups');
@@ -306,7 +306,7 @@ test('links, rules and classes are bands of a group, a rule names the links it a
 // of, that does not REQUIRE inverse - but child of does - so that would turn it on."
 test('the gear on the graph bar is a thumbnail of the usable relationships; parent of needs nothing, child of brings Inverse, a friend link brings Symmetric', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT + 8 });
-  const page = await openPage(`http://127.0.0.1:${PORT + 8}/v2/graph.html?frame=graph&backend=typescript`);
+  const page = await openPage(`http://127.0.0.1:${PORT + 8}/graph.html?frame=graph&backend=typescript`);
   try {
     await page.size(1300, 1000);
     await page.until(`document.querySelector('#graph [data-node="Martin"]') && document.getElementById('props-open')`, 'the graph and its gear');
@@ -346,7 +346,7 @@ test('the gear on the graph bar is a thumbnail of the usable relationships; pare
 
 test('the graph\'s relationships pop-up carries the big-school size, 1 to 5, and pressing a number changes the world\'s setting', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT + 30 });
-  const page = await openPage(`http://127.0.0.1:${PORT + 30}/v2/graph.html?frame=graph&backend=typescript`);
+  const page = await openPage(`http://127.0.0.1:${PORT + 30}/graph.html?frame=graph&backend=typescript`);
   try {
     await page.size(1300, 1000);
     await page.until(`document.querySelector('#graph [data-node="Martin"]') && document.getElementById('props-open')`, 'the graph and its gear');

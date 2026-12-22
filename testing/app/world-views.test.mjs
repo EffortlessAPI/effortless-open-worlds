@@ -141,7 +141,7 @@ test('every built-in world names 3 to 7 views (its picture first, and the Graph)
 
 test('Rosa\'s Garage opens on its Garage tab, and the + lists every other visualizer, Docs and Discuss first', { timeout: 4 * 60 * 1000 }, async () => {
   const app = await startApp({ port: 44136, engine: 'typescript', env: { RULEBOOK_PATH: worldHub('rosas-garage.world.json') } });
-  const page = await openPage('http://127.0.0.1:44136/v2/', { timeoutMs: 30000 });
+  const page = await openPage('http://127.0.0.1:44136/', { timeoutMs: 30000 });
   try {
     await page.size(1500, 900);
     const { named, views, available } = await app.api('GET', '/api/views');
@@ -166,7 +166,7 @@ test('the line is one row of views with a + after the last: the + installs, the 
   const app = await startApp({ port: 44132, engine: 'typescript' });
   // (the Garage installed first, for the address of before that names it)
   await view(app, { id: 'Garage', on: true });
-  const page = await openPage('http://127.0.0.1:44132/v2/?stop=Street', { timeoutMs: 30000 });
+  const page = await openPage('http://127.0.0.1:44132/?stop=Street', { timeoutMs: 30000 });
   const tabs = `[...document.querySelectorAll('#steps .line-stops .step')].map((s) => s.dataset.view)`;
   try {
     await page.size(1500, 900);
@@ -175,12 +175,12 @@ test('the line is one row of views with a + after the last: the + installs, the 
     assert.deepEqual(await page.run(tabs), views.map((v) => v.id), 'one tab for each view, in order');
     assert.equal(await page.run(`document.querySelector('#steps .step.here').dataset.view`), 'Street');
     assert.equal(await page.run(`document.querySelector('#visualizer-tabs')`), null, 'no second row of tabs');
-    assert.match(await page.run(`document.getElementById('stop-editor').getAttribute('src')`), /^\/v2\/street\//);
+    assert.match(await page.run(`document.getElementById('stop-editor').getAttribute('src')`), /^\/street\//);
     assert.ok(await page.run(`(() => { const tops = [...document.querySelectorAll('#steps .line-stops .step, #steps .line-add')].map((s) => s.getBoundingClientRect().top); return Math.max(...tops) - Math.min(...tops) < 12; })()`), 'the tabs and the + are one row');
     // An address of before: the street stop and a visualizer named beside it.
-    await page.run(`location.href = '/v2/?stop=street&visualizer=Garage'`);
+    await page.run(`location.href = '/?stop=street&visualizer=Garage'`);
     await page.until(`document.querySelector('#steps .step.here')?.dataset.view === 'Garage' && location.search === '?stop=Garage'`, 'an address of before is the view it named, and the address says it');
-    await page.run(`location.href = '/v2/?stop=owl'`);
+    await page.run(`location.href = '/?stop=owl'`);
     await page.until(`document.querySelector('#steps .step.here')?.dataset.view === 'OwlAndShacl'`, 'a stop of before is the view that wears it');
 
     // The + lists exactly the views not installed.
@@ -226,7 +226,7 @@ for (const [n, label, file] of [[3, 'a Town', null], [4, 'an Administration worl
       const all = ids(await app.api('GET', '/api/views'));
       assert.deepEqual([...all].sort(), visualizerIds().sort(), 'every visualizer of the catalog is a view of the world');
       for (const id of all) {
-        const page = await openPage(`http://127.0.0.1:${port}/v2/?stop=${id}`, { timeoutMs: 40000 });
+        const page = await openPage(`http://127.0.0.1:${port}/?stop=${id}`, { timeoutMs: 40000 });
         try {
           await page.size(1500, 900);
           await page.until(`document.querySelector('#steps .step.here')?.dataset.view === ${JSON.stringify(id)} && document.body.dataset.view === ${JSON.stringify(id)}`, `${id}: the view is drawn`);

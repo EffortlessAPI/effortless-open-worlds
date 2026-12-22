@@ -23,7 +23,7 @@ const moments = (page) => page.run(`[...document.querySelectorAll('[data-moment]
 test('switching Ride, or the Subclass rule, out and in does not give everybody who rode earlier a "Rode ..." note again', { timeout: 300000 }, async () => {
   const port = 43444, app = await startApp({ port, engine: 'typescript', env: { RULEBOOK_PATH: familyFair() } });
   const edit = (...ops) => app.api('POST', '/api/world/edit', { ops });
-  const page = await openPage(`http://127.0.0.1:${port}/v2/fair/`);
+  const page = await openPage(`http://127.0.0.1:${port}/fair/`);
   try {
     await edit({ op: 'clock', running: false, at: '2026-12-20T15:00:00Z' });
     await page.size(1500, 820);

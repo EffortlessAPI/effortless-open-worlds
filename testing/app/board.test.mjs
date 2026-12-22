@@ -1,4 +1,4 @@
-// The Board (app/public/v2/board/): a second visualizer of the world, boxes, arrows and lanes, drawn from GET /api/world alone.
+// The Board (app/public/board/): a second visualizer of the world, boxes, arrows and lanes, drawn from GET /api/world alone.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -14,7 +14,7 @@ const SHOTS = shotsDir('board-agent');
 
 test('the board of the default world: a box per individual, an arrow per link, concluded ones dashed', { timeout: 120000 }, async () => {
   const app = await startApp({ port: 43941 });
-  const page = await openPage('http://127.0.0.1:43941/v2/board/index.html');
+  const page = await openPage('http://127.0.0.1:43941/board/index.html');
   try {
     const said = await app.api('GET', '/api/world');
     await page.until('document.querySelectorAll(".box").length > 0', 'boxes');
@@ -40,13 +40,13 @@ test('the board is a view of the world: its frame shows the board and names the 
   // (the tests' world names no views, and its type suggests the Street and the forms: the Board is one + away, and installed here; owner, 2026-12-20)
   assert.ok((await app.api('GET', '/api/views')).available.some((v) => v.id === 'Board'), 'the + offers the Board');
   await app.api('POST', '/api/world/edit', { ops: [{ op: 'view', id: 'Board', on: true, at: 1 }] });
-  const page = await openPage('http://127.0.0.1:43943/v2/?stop=street&visualizer=Board');
+  const page = await openPage('http://127.0.0.1:43943/?stop=street&visualizer=Board');
   try {
     const said = await app.api('GET', '/api/world');
     const left = (expr) => `(() => { const d = document.getElementById('stop-editor').contentDocument; return ${expr}; })()`;
     await page.until(left('d.querySelectorAll(".box").length > 0'), 'the board in the left frame');
     assert.equal(await page.run(left('d.querySelectorAll(".box").length')), said.individuals.length);
-    assert.match(await page.run('document.getElementById("stop-editor").src'), /\/v2\/board\//);
+    assert.match(await page.run('document.getElementById("stop-editor").src'), /\/board\//);
     await page.until('document.getElementById("stop-name").textContent === "2 Board"', 'the board is a view of its own, installed second of a Town (2026-12-20: one row of views)');
     assert.equal(await page.run('document.querySelector("#steps .step.here").dataset.view'), 'Board');
     assert.match(await page.run(left('d.getElementById("world-type").textContent')), /a world of type Town$/);
@@ -64,7 +64,7 @@ test('a world of 65 loads in under 10 s and shows every individual', { timeout: 
   try {
     await app.api('GET', '/api/world'); // the first asking may have the catalog make an engine's part: not held to the limit
     const n = (await app.api('GET', '/api/world')).individuals.length;
-    const page = await openPage('http://127.0.0.1:43942/v2/board/index.html', { timeoutMs: 30000 });
+    const page = await openPage('http://127.0.0.1:43942/board/index.html', { timeoutMs: 30000 });
     try {
       const t0 = Date.now();
       await page.until(`document.querySelectorAll(".box").length === ${n}`, 'every individual as a box');

@@ -32,14 +32,14 @@ test('a copy answers the site that started it and the browser that site gave a t
     const bare = await fetch(`${copyAt(PORT)}/api/world`);
     assert.equal(bare.status, 403, 'a stranger is refused');
     // (the app's own pages and scripts are code, open to anybody: a page loads before it can show its ticket; everything that reads or changes the world is closed)
-    assert.equal((await fetch(`${copyAt(PORT)}/v2/`)).status, 200, 'its pages are code, open');
+    assert.equal((await fetch(`${copyAt(PORT)}/`)).status, 200, 'its pages are code, open');
     for (const url of ['/api/world', '/api/world/saved', '/world-tables/effortless-rulebook.rulebook.json', '/rulebook/effortless-rulebook.json', '/editor/ontology/', '/world-tables/explainer/rulebook-explainer-dag/embedded-graph.js']) {
       assert.equal((await fetch(copyAt(PORT) + url)).status, 403, `${url} needs the ticket`);
     }
-    assert.equal((await fetch(`${copyAt(PORT)}/v2/..%2f..%2fserver.js`)).status, 403, 'and nothing outside the public folder is open');
+    assert.equal((await fetch(`${copyAt(PORT)}/..%2f..%2fserver.js`)).status, 403, 'and nothing outside the public folder is open');
     assert.equal((await fetch(`${copyAt(PORT)}/api/health`)).status, 200, 'but it says it is up');
-    assert.equal((await fetch(`${copyAt(PORT)}/v2/?ticket=not-the-ticket-not-the-ticket-000`, { redirect: 'manual' })).status, 403, 'a wrong ticket is refused');
-    const shown = await fetch(`${copyAt(PORT)}/v2/?stop=street&ticket=${TICKET}`, { redirect: 'manual' });
+    assert.equal((await fetch(`${copyAt(PORT)}/?ticket=not-the-ticket-not-the-ticket-000`, { redirect: 'manual' })).status, 403, 'a wrong ticket is refused');
+    const shown = await fetch(`${copyAt(PORT)}/?stop=street&ticket=${TICKET}`, { redirect: 'manual' });
     assert.equal(shown.status, 200, 'the page is shown with the ticket in its address: the page takes it (public/ticket.js), and is not sent away');
     const cookie = shown.headers.get('set-cookie');
     assert.match(cookie, /^world=the-browser-shows-this-ticket-0001; Path=\/; HttpOnly; SameSite=Lax$/, 'kept as a cookie the page cannot read');
@@ -58,9 +58,9 @@ test('a copy answers the site that started it and the browser that site gave a t
       assert.match((await r.json()).error, /Only the site that started this copy/);
     }
     // a copy has no home and no versions page of its own
-    for (const url of ['/', '/v2/worlds.html', '/versions.html']) {
+    for (const url of ['/', '/worlds.html', '/versions.html']) {
       const r = await fetch(copyAt(PORT) + url, { redirect: 'manual', headers: { 'X-World-Token': TOKEN } });
-      assert.deepEqual([r.status, r.headers.get('location')], [302, '/v2/'], `${url} is the world`);
+      assert.deepEqual([r.status, r.headers.get('location')], [302, '/'], `${url} is the world`);
     }
     assert.deepEqual((await asFront(PORT, 'GET', '/api/frame?form=ontology')).copy, { front: FRONT }, 'and its pages are told they are a copy');
   } finally { app.stop(); }
@@ -112,7 +112,7 @@ test('inside the page that shows it: the copy\'s header has no versions to go to
   const front = http.createServer((req, res) => {
     res.setHeader('content-type', 'text/html');
     res.end(`<!doctype html><title>front</title><script>window.told = []; addEventListener('message', (e) => { if (e.origin === '${copyAt(PORT + 3)}') told.push(e.data); });</script>
-      <iframe id="world" style="width:1300px;height:800px" src="${copyAt(PORT + 3)}/v2/?stop=street&ticket=${TICKET}"></iframe>`);
+      <iframe id="world" style="width:1300px;height:800px" src="${copyAt(PORT + 3)}/?stop=street&ticket=${TICKET}"></iframe>`);
   });
   await new Promise((r) => front.listen(FRONT_PORT, '127.0.0.1', r));
   const page = await openPage(`${FRONT}/`);
@@ -138,7 +138,7 @@ test('inside a page of another site, with no cookie sent back, the copy still wo
   const front = http.createServer((req, res) => {
     res.setHeader('content-type', 'text/html');
     res.end(`<!doctype html><title>front</title><script>window.told = []; addEventListener('message', (e) => { if (e.origin === '${copyAt(PORT + 5)}') told.push(e.data); });</script>
-      <iframe id="world" style="width:1300px;height:800px" src="${copyAt(PORT + 5)}/v2/?stop=street&ticket=${TICKET}"></iframe>`);
+      <iframe id="world" style="width:1300px;height:800px" src="${copyAt(PORT + 5)}/?stop=street&ticket=${TICKET}"></iframe>`);
   });
   await new Promise((r) => front.listen(FRONT_PORT, '127.0.0.1', r));
   const page = await openPage(`${OTHER}/`);

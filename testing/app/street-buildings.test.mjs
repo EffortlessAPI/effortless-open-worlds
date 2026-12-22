@@ -14,7 +14,7 @@ const PORT = 43931;
 
 test('a Building is drawn as a hall with a plaque and no school things; EMPTY follows the world\'s EmptyBuilding', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT });
-  const page = await openPage(`http://127.0.0.1:${PORT}/v2/street/`);
+  const page = await openPage(`http://127.0.0.1:${PORT}/street/`);
   try {
     await page.size(1500, 1100);
     await change(app, { op: 'join', label: 'Annex' }, { op: 'state', subject: 'Annex', property: 'isA', object: 'Building' });
@@ -31,7 +31,7 @@ test('a Building is drawn as a hall with a plaque and no school things; EMPTY fo
 // Owner, 2026-12-19: "Let's make empty board up the windows too." A school or a building the world says is an EmptyBuilding has planks across every window; one in use has none.
 test('an empty school or building has its windows boarded up; one in use has none', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT + 1 });
-  const page = await openPage(`http://127.0.0.1:${PORT + 1}/v2/street/`);
+  const page = await openPage(`http://127.0.0.1:${PORT + 1}/street/`);
   try {
     await page.size(1500, 1100);
     await change(app, { op: 'join', label: 'Annex' }, { op: 'state', subject: 'Annex', property: 'isA', object: 'Building' });
@@ -63,7 +63,7 @@ test('an empty school or building has its windows boarded up; one in use has non
 // name, and then add the up streets only when a house has a street name that is different than the first").
 test('the main road has the first house\'s street name, and a lane only for a house on another street', { timeout: 5 * 60 * 1000 }, async () => {
   const app = await startApp({ engine: 'typescript', port: PORT + 1 });
-  const page = await openPage(`http://127.0.0.1:${PORT + 1}/v2/street/?backend=typescript`);
+  const page = await openPage(`http://127.0.0.1:${PORT + 1}/street/?backend=typescript`);
   const signs = `[...document.querySelectorAll('.lane-sign')].map((g) => [g.dataset.lane, g.querySelector('text').textContent])`;
   try {
     await page.size(1300, 900);
@@ -90,7 +90,7 @@ test('the main road has the first house\'s street name, and a lane only for a ho
 // Owner, 2026-12-19: "People linked to any building should walk there during the day" ("Why are you working on the streets before asterisk is walking to work?").
 test('somebody linked to a building walks there by day, on foot, and is home at night', { timeout: 5 * 60 * 1000 }, async () => {
   const app = await startApp({ engine: 'typescript', port: PORT + 2 });
-  const page = await openPage(`http://127.0.0.1:${PORT + 2}/v2/street/`);
+  const page = await openPage(`http://127.0.0.1:${PORT + 2}/street/`);
   try {
     await page.size(1500, 1100);
     await change(app, { op: 'join', label: 'Annex' }, { op: 'state', subject: 'Annex', property: 'isA', object: 'Building' }, { op: 'state', subject: 'Otto', property: 'isFriendOf', object: 'Annex' });
@@ -112,7 +112,7 @@ test('somebody linked to a building walks there by day, on foot, and is home at 
 // street (owner, 2026-12-19: "the mountains overflow the world when the world is empty"). They are clipped to the street's own width.
 test('the mountains end where the street ends, in an empty world too', { timeout: 5 * 60 * 1000 }, async () => {
   const app = await startApp({ engine: 'typescript', port: PORT + 3 });
-  const page = await openPage(`http://127.0.0.1:${PORT + 3}/v2/street/?backend=typescript`);
+  const page = await openPage(`http://127.0.0.1:${PORT + 3}/street/?backend=typescript`);
   try {
     await page.size(1300, 900);
     await page.until(`window.street && document.querySelector('#mountains polygon')`, 'the street');

@@ -11722,16 +11722,7 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('page-title', 'Open World Editor: an ontology explainer, on one rulebook') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('byline-prefix', 'A rulebook rebuild of the explainer by') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
-VALUES ('byline-author', 'Jessica Talisman') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
 VALUES ('byline-author-url', 'https://substack.com/@jessicatalisman') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
-VALUES ('byline-suffix', '· Intentional Arrangement') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('title', 'A world’s facts form a knowledge graph') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -11740,22 +11731,10 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('intro', 'An ontology defines kinds of things, their properties and rules. This knowledge graph uses those definitions to connect facts about one small world. Donny’s school facts can change while Donny stays the same person.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('link-article', 'Read the article') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
 VALUES ('link-article-url', 'https://jessicatalisman.substack.com/p/what-is-an-ontology') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('key-stated', 'a fact we stated') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
-VALUES ('key-conclusion', 'a conclusion from a rule') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
-VALUES ('key-class', 'a class') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
-VALUES ('key-individual', 'an individual or value') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('key-help', 'Drag a circle to move it. Tap a circle or a line to read its facts and sources.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -11764,46 +11743,16 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('image-note', 'Portraits are drawn by this app from each world’s own description of what is in it. Dashed circles mark classes; solid circles show individual things or values.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('statements-heading', 'Statements connect things and values') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
 VALUES ('statements-hint', 'Each statement has three parts, called a triple. The subject identifies what we describe. The predicate tells how it is connected to the object. The object is the related thing or value. Select a fact to show it.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
-VALUES ('scenario-heading', 'Donny can change while his identity stays the same') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('scenario-hint', 'The grade-5 and leaving-school buttons imagine future changes so you can see how the model responds. Donny is allowed to graduate. The database does not get a vote.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('rules-heading', 'Rules add facts to the graph') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
 VALUES ('rules-hint', 'An inference is a new conclusion from facts and a rule. Reasoning means following rules step by step to reach or check conclusions. Here the rulebook does that work: each rule is a switch, and every conclusion is a formula.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('conclusions-heading', 'Rules produce new conclusions') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
-VALUES ('add-heading', 'Your statements extend the graph') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
 VALUES ('add-hint', 'Try Clara, is parent of, Donny. Then try Clara, is parent of, Martin with the disjoint rule on.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
-VALUES ('label-subject', 'Subject') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
-VALUES ('label-predicate', 'Predicate / property') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
-VALUES ('label-object', 'Object or value') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
-VALUES ('add-button', 'Add fact') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
-VALUES ('grade-input-note', 'For has grade level, enter an integer (a number with no fractional part), such as 4 or 5. This form checks integer input as an application check. For has role, enter text such as Student. A new grade or role replaces that person’s previous active value in this page’s current record. Uncheck a role fact to clear it.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('integer-error', 'Enter an integer (a number with no fractional part) for {field}. This is an application input check.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -11813,24 +11762,6 @@ VALUES ('form-replaced', '{subject} now has {kind} {value} in this page’s curr
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('remove', 'Remove') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
-VALUES ('remove-label', 'Remove this fact') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
-VALUES ('focus-appears', '{name} appears in {count} facts.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
-VALUES ('focus-appears-one', '{name} appears in 1 fact.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
-VALUES ('focus-source', 'Source of this fact') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
-VALUES ('portrait-source', 'Where {name}''s picture is from') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
-VALUES ('original-image', 'Original image') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('record-subject', 'Donny') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -11846,24 +11777,6 @@ VALUES ('record-value', 'His recorded {kind} is {values}.') ON CONFLICT (page_te
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('record-none', 'No current {kind} is recorded.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
-VALUES ('sublabel-class', 'class') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
-VALUES ('title-class', 'class') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
-VALUES ('title-literal', 'literal') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
-VALUES ('mode-label', 'Showing') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
-VALUES ('mode-original', 'The original explainer') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
-VALUES ('mode-tools', 'With the rulebook tools') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('engine-label', 'Computed by') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -11906,9 +11819,6 @@ VALUES ('admin-title', 'Rulebook admin') ON CONFLICT (page_text_id) DO UPDATE SE
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('admin-intro', 'Every table of the rulebook, the ontology''s own first. Edit a stored value and the explainer follows at once, on every engine. Computed values are read-only: they come from the engine. Save keeps the rows as the next version.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
-VALUES ('admin-save', 'Save as the next version') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('admin-discard', 'Discard changes') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -11989,9 +11899,6 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('admin-imported', 'Imported {rows} changed rows from the workbook. Review them, then save.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('admin-conformance-heading', 'Conformance') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
 VALUES ('admin-build-running', 'Rebuilding: this runs every generator and takes a few minutes.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
@@ -12019,22 +11926,10 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('record-class', 'Person') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('hood-consistent', 'consistent') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
-VALUES ('focus-children', 'children') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
-VALUES ('focus-grandchildren', 'grandchildren') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
 VALUES ('workbook-url', '/effortless-xlsx/effortless-open-worlds.xlsx') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('credits-summary', 'Where the pictures come from') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
-VALUES ('footer-credit', 'A rebuild of Jessica Talisman’s ontology explainer for Intentional Arrangement, made from a rulebook. The model, wording and layout of this page follow hers; the world and its people are this project’s own.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('form-switch-ontology', 'The ontology form') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -12047,9 +11942,6 @@ VALUES ('concepts-title', 'The concept form') ON CONFLICT (page_text_id) DO UPDA
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('concepts-intro', 'The same ontology as ordinary tables: a table of individuals, a table for each class, and a table or a column for each property. An edit here is written straight to the rows the explainer runs on, as the matching change of its things, properties and statements; nothing is kept twice. What a table is comes from its fields. What its fields cannot say (a label, symmetric, inverse of) is on its row of ERBTables or ERBFields.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
-VALUES ('concepts-see-page', 'See it on the explainer') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('concepts-applied', 'Applied to the ontology.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -12250,9 +12142,6 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('effortless-tag', 'Effortless') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('tool-here', 'You are on this page.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
 VALUES ('editor-starts', 'Not running yet: it starts when you open it. The first start takes a few minutes.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
@@ -12346,22 +12235,10 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('jsonfile-behind-folded', 'The {count} tables behind the page are one line each: pick one under Go to and it opens.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('step-label', 'One world, two sides of one coin:') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
-VALUES ('step-1', 'Talisman''s explainer') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
 VALUES ('step-1-hint', 'One side of the coin: Talisman''s page, rebuilt on the rulebook. Hover a dotted value for the rule behind it.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('step-2', '2 · The ontology form') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
 VALUES ('step-2-hint', 'Things, properties and statements: one row per fact, as the graph draws them.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
-VALUES ('step-3', '1 · The concept form') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('step-3-hint', 'Ordinary tables: one per class, one per relationship, a column per value.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -12380,9 +12257,6 @@ VALUES ('versions-current', 'The rulebook is on version {number} ({hash}).') ON 
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('versions-unsaved', '{count} changes are not saved yet: save them as a new version, or discard them, before switching.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
-VALUES ('versions-name-label', 'Name for the new version (optional):') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('versions-col-number', 'Version') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -12457,22 +12331,10 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('versions-name-from-file', 'Taken in from {file}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('versions-take-data', 'Just Data') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
-VALUES ('versions-take-rules', 'Just Rules') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
 VALUES ('versions-take-data-hint', 'Keep the rules as they are now and make the facts (who is in the world, and what is stated about them) those of this version. Not saved yet: saved, it is a version of its own.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('versions-take-rules-hint', 'Keep the facts as they are now and make the rules (which are on, the properties and their axioms, the vocabularies) those of this version. Not saved yet: saved, it is a version of its own.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
-VALUES ('versions-took-data', 'The facts are now those of version {number}; the rules are as they were. This combination is not saved yet: name it and save it, or discard it.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
-VALUES ('versions-took-rules', 'The rules are now those of version {number}; the facts are as they were. This combination is not saved yet: name it and save it, or discard it.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('versions-took-nothing', 'Nothing changes: the {part} are already those of version {number}.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -12616,9 +12478,6 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('bar-versions-link', 'All versions of the rulebook') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('bar-excel', 'Excel') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
 VALUES ('bar-excel-heading', '{form}: export or import a workbook') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
@@ -12643,46 +12502,13 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('jsonfile-show-live', 'Show the rows here, unsaved changes included') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('step-4', 'The world: a rulebook') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
 VALUES ('step-4-hint', 'The other side of the coin: the same world, said only as what it is (people, families, schools), with everything that follows about each.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
-VALUES ('step-1-short', 'Explainer') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
-VALUES ('step-2-short', '2 · Ontology') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
-VALUES ('step-3-short', '1 · Concepts') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
-VALUES ('step-4-short', 'The world') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
-VALUES ('step-5', '3 · OWL and SHACL') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
-VALUES ('step-5-short', '3 · OWL') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('step-5-hint', 'The end of the line: the world written as OWL 2 for a reasoner and SHACL for the closed world, by the build, and what each concludes.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('step-down-label', 'Down the line:') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
-VALUES ('flip', 'Flip') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
 VALUES ('flip-hint', 'Turn the coin over: the same world, from the other side.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
-VALUES ('step-changed', 'Changed since you last looked here') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
-VALUES ('bar-more-heading-explainer', 'Talisman''s explainer is computed from the ontology rulebook') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('version-label-short', 'v{number}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -12691,19 +12517,10 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('bar-save-hint', 'Opens the Versions page, where this version is named and saved as the next one, in this app''s database. No rulebook file is written: Make v1 there does that. Ctrl or Command S does the same.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('peek-button', 'Graph') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
 VALUES ('peek-hint', 'Keep Talisman''s graph open beside any tab: change something and watch it redraw.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('peek-title', 'Talisman''s graph, computed by {engine}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
-VALUES ('peek-redrawn', 'Redrawn {time}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
-VALUES ('peek-open-tab', 'Open Talisman''s explainer') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('back-to', 'Back to {tab}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -12712,31 +12529,13 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('hood-line', '{stated} facts in effect · {conclusions} conclusions · {consistent} · {complete}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('hood-inconsistent', 'a contradiction') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
 VALUES ('editor-unavailable', 'Not available on this site: the editor runs in Docker, which only the project''s own preview has.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('editor-unavailable-page', 'The rulebook editor runs in its own Docker container, and a published site has none. It is part of the project''s preview in Effortless. Here, the ontology and concept forms edit every table, and Excel (under More) takes a whole workbook out and back in.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('hood-complete', 'nothing left to conclude') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
-VALUES ('hood-incomplete', '{count} more to conclude') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
-VALUES ('big-world-note', 'This world has {individuals} individuals. Up to {upTo}, this page reasons step by step and shows each conclusion as a card. A larger world is reasoned by its tables instead: its conclusions are in the graph beside this page, and on every other stop.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
 VALUES ('incomplete-note', 'The rules that are switched on conclude {count} more facts than this page shows: every rule is applied {rounds} times over, and these need more. What is shown is right; the list is not finished.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
-VALUES ('rules-added-note', 'Three more rules, added by this rebuild. Her page has the five above.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
-VALUES ('focus-descendants', 'descendants') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('bar-reasoner', 'Ask HermiT') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -12820,46 +12619,16 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('linkml-import-stale', 'The rows changed while the LinkML data was being read (an edit, a click on the explainer, or Discard), so nothing was imported: importing now would undo that change. Import the file again.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('footer-swap', 'In this rebuild the Domain and range rule concludes Student where Talisman’s explainer concludes Person; Person is stated.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
 VALUES ('bar-blank', 'Start blank') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
-VALUES ('line-label', 'One model, any view:') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('brand', 'Effortless Open World Editor') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('brand-v2', 'One model, any view') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
-VALUES ('brand-v1', 'One world, four sides') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('brand-tagline', 'One model, any view') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('brand-home-hint', '{app}: back to where it starts') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
-VALUES ('brand-to-v2', 'New: {app}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
-VALUES ('brand-to-v2-hint', 'The new way through this world: a row of views, each showing the model in one more form with the world''s graph beside it.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
-VALUES ('apps-heading', 'Two ways through the same world') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
-VALUES ('app-v2-text', 'A row of views. Each shows the model in one more form, with the world''s graph beside it.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
-VALUES ('app-v1-text', 'Four tabs: Talisman''s explainer and the world as two sides of one coin, then the forms down the line. The five-part series One World, One Ontology shows this one.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
-VALUES ('app-here', 'You are here') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
-VALUES ('app-open', 'Open') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('stop-page-title', 'Open World Editor: {stop}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -13078,9 +12847,6 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('worlds-open-hint', 'Open the world exactly as it was here: its individuals, facts, rules and settings.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('worlds-here', 'You are here') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
 VALUES ('worlds-here-hint', 'The world is on this snapshot now.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
@@ -13180,13 +12946,7 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('worlds-more-people', 'and {count} more') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('worlds-take-rules', 'Rules') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
 VALUES ('worlds-take-rules-hint', 'Put this snapshot''s rules in the mix: which rules are on, the relationships and the settings.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
-VALUES ('worlds-take-facts', 'Facts') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('worlds-take-facts-hint', 'Put this snapshot''s facts in the mix: who is in the world and what is stated about them.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -13199,9 +12959,6 @@ VALUES ('worlds-mix-rules-slot', 'Rules from') ON CONFLICT (page_text_id) DO UPD
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('worlds-mix-facts-slot', 'Facts from') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
-VALUES ('worlds-mix-now', 'the world as it is now') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('worlds-mix-go', 'Open this mix') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -13217,9 +12974,6 @@ VALUES ('worlds-mix-nothing', 'Pick a snapshot''s rules, its facts, or both, to 
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('worlds-mix-done', 'The mix is open and not saved yet: name it and save it to keep it, or discard it.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
-VALUES ('worlds-mix-same', 'Nothing changes: the world already says exactly that.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('worlds-pending-title', 'Not saved yet') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -13240,9 +12994,6 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('worlds-model-go', 'Start from this') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('worlds-more', 'More') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
 VALUES ('worlds-see-world', 'Back to the world') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
@@ -13252,19 +13003,7 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('worlds-empty-window', 'Nobody is at this window') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('worlds-mix-of', 'The rules of v{rules} with the facts of v{facts}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
-VALUES ('worlds-mix-of-rules', 'The rules of v{rules} with the facts as they were') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
-VALUES ('worlds-mix-of-facts', 'The facts of v{facts} under the rules as they were') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
 VALUES ('worlds-saved', 'saved {ago}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
-VALUES ('worlds-add', 'Design a new world from a template') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('brand-home-worlds', 'Back to your worlds, to open another or to mix two') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -13297,19 +13036,10 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('worlds-opening-mix', 'Opening the mix…') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('worlds-opening-template', 'Preparing a new world from {label}…') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
 VALUES ('worlds-copies-hint', 'Your worlds open in an Open World Editor of your own: it starts when you sign in and stays on while you use this site, from any browser. Opening a house puts that world in it; what you have not saved yet is kept until you open that house again. Thirty minutes after the last thing you did on this site it is switched off, and what was not saved goes with it.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('home-your-worlds', 'Your worlds') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
-VALUES ('home-signed-in', 'Signed in as {name}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
-VALUES ('home-sign-out', 'Sign out') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('home-join-title', 'New here?') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -13417,7 +13147,7 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('landing-step-1-expert', 'Each world is a knowledge base of its own. Its schema (classes, properties and axioms) and its facts (individuals and their assertions) travel together, and a template is a starting point for both.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('landing-step-1-picture', '/v2/landing/worlds.jpg') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('landing-step-1-picture', '/landing/worlds.jpg') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('landing-step-2-title', 'Add people and places') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -13438,7 +13168,7 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('landing-step-3-expert', 'Object property assertions (isParentOf, isSpouseOf, isFriendOf, isSiblingOf, attends) and datatype property assertions (hasAddress, hasFavoriteColor). A property added from a card is a new property of the ontology, for people or for schools.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('landing-step-3-picture', '/v2/landing/graph.jpg') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('landing-step-3-picture', '/landing/graph.jpg') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('landing-step-4-title', 'Switch on the rules') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -13468,7 +13198,7 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('landing-step-6-expert', 'An application that holds no rules of its own: everything it shows is a question asked of the model. It is what competency questions look like when an application answers them.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('landing-step-6-picture', '/v2/landing/street.jpg') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('landing-step-6-picture', '/landing/street.jpg') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('landing-step-7-title', 'Ask why') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -13594,9 +13324,6 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('home-world-made', '{label} is yours: open its first house and start designing.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('home-world-rename', 'Rename') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
 VALUES ('home-intro', 'Each world you design is a street of houses: every Save is a house, the whole world as it was at that moment. Open a house to carry on designing from there. Or take the rules of one world and the facts of another, and see what happens.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
@@ -13613,12 +13340,6 @@ VALUES ('boot-failed', 'Your Open World Editor could not start: {reason}') ON CO
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('boot-step-moving-in', 'Opening the world in its views') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
-VALUES ('boot-show', 'Show what it did') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
-VALUES ('boot-hide', 'Hide') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('boot-off', 'Your Open World Editor is off') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -13891,28 +13612,7 @@ INSERT INTO world_texts (world_text_id, text)
 VALUES ('engine-label', 'Computed by') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
-VALUES ('engine-ms', '{ms} ms') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
 VALUES ('compare', 'Compare the engines') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('compare-running', 'Comparing every engine''s answers on these rows…') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('compare-agree', '{engines} engines agree on all {cells} computed values.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('compare-differ', '{count} of {cells} computed values differ between the engines.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('save-clean', 'Saved') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('save-dirty', 'Save {count} changes') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('saved-model', '{rows} rows of the model were saved to {file}.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('version-label', 'Version {number} · {hash}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -13969,55 +13669,19 @@ INSERT INTO world_texts (world_text_id, text)
 VALUES ('fact-add-whom', 'Whom') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
-VALUES ('fact-add-go', 'Add this fact') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
 VALUES ('class-concluded', 'Concluded by the Domain and range rule, not stated. Click to state it.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('class-off', 'Not known. Click to state it.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
-VALUES ('record-current', 'In effect: the latest one stated. Click the value to switch it off.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('record-replaced', 'Replaced by a later one. Click the value to switch it off.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('record-off', 'Switched off. Click the value to switch it on.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
 VALUES ('tools-title', 'The model''s own rulebook') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('tool-editor', 'Rulebook editor') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('tool-docs', 'Documentation') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('tool-explainer', 'Explainer: any value, down to the facts it came from') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('tool-file', 'The rulebook file') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('tab-people', 'People and places') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
-VALUES ('tab-relationships', 'Relationships') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
 VALUES ('tab-model', 'The whole model') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('new-person-label', 'Someone new in the world:') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('new-person-button', 'Add') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('already-here', '{name} is already in the world.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('name-label', 'Name') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -14044,31 +13708,10 @@ INSERT INTO world_texts (world_text_id, text)
 VALUES ('same-person', 'A link needs two different individuals.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
-VALUES ('not-a-number', '{value} is not a number, and {field} is one.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('details-button', 'Everything known') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
 VALUES ('details-title', 'Everything the model knows about {name}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('details-hint', 'Grouped by how it is known. Only what has a value is listed.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('detail-raw', 'Stated') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('detail-relationship', 'Linked') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('detail-lookup', 'Looked up') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('detail-aggregation', 'Rolled up') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('detail-calculated', 'Worked out') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('remove', 'Remove') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -14107,46 +13750,10 @@ INSERT INTO world_texts (world_text_id, text)
 VALUES ('kind-closure', 'closure') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
-VALUES ('value-yes', 'yes') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
 VALUES ('value-no', 'no') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
-VALUES ('export-button', 'Export to Excel') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('export-running', 'Exporting ({seconds} s)…') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
 VALUES ('export-done', 'The workbook is in your downloads: every table of the model, formulas included.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('import-button', 'Import from Excel') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('import-running', 'Importing ({seconds} s)…') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('imported-model', 'The workbook was read. Rows of Talisman''s ontology changed to match it: {rows}.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('import-stale', 'The facts changed while the workbook was being read, so it was not loaded. Import it again.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('import-schema', 'The workbook also changes the model itself ({count} fields or formulas). Those are not loaded here: change them in the rulebook.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('imported-linkml', 'The LinkML data was read. Rows of Talisman''s ontology changed to match it: {rows}.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('import-stale-linkml', 'The facts changed while the LinkML data was being read, so it was not loaded. Import it again.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('aria-views', 'Views of the world') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('aria-tabs', 'What to show') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('aria-world', 'The world, its graph and its rules') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -14183,12 +13790,6 @@ VALUES ('numbers-title', 'The world in numbers') ON CONFLICT (world_text_id) DO 
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('add-fact-title', 'State a fact') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('add-fact-who', 'Who') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('add-fact-whom', 'Whom') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('add-property-title', 'Add a property') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -14242,13 +13843,7 @@ INSERT INTO world_texts (world_text_id, text)
 VALUES ('derived-no', 'no') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
-VALUES ('graph-clear', 'Clear graph') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
 VALUES ('graph-clear-title', 'Switch every stated fact off. Everybody stays in the world.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('graph-cleared', 'Every fact is off') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('leave-all', 'Everyone leaves the world') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -14323,118 +13918,7 @@ INSERT INTO world_texts (world_text_id, text)
 VALUES ('portrait-bad-address', 'That is no image address: it starts with http:// or https://') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
-VALUES ('add-fact-value', 'What value') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('group-Parenthoods', 'Family') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('group-Grandparenthoods', 'Family') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('group-Marriages', 'Family') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('group-Friendships', 'Friends') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('group-Enrollments', 'School') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('group-GradeLevelRecords', 'School') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('group-RoleRecords', 'School') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('group-Individuals', 'About') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('stat-ChildCount', 'Children') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('stat-ParentCount', 'Parents') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('stat-GrandchildCount', 'Grandchildren') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('stat-GrandparentCount', 'Grandparents') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('stat-DescendantCount', 'Descendants') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('stat-AncestorCount', 'Ancestors') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('stat-SpouseCount', 'Spouses') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('stat-FriendCount', 'Friends') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('stat-SchoolCount', 'Schools') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('stat-StudentCount', 'Students') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('stat-ChildCount-one', 'Child') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('stat-ParentCount-one', 'Parent') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('stat-GrandchildCount-one', 'Grandchild') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('stat-GrandparentCount-one', 'Grandparent') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('stat-DescendantCount-one', 'Descendant') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('stat-AncestorCount-one', 'Ancestor') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('stat-SpouseCount-one', 'Spouse') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('stat-FriendCount-one', 'Friend') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('stat-SchoolCount-one', 'School') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('stat-StudentCount-one', 'Student') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('count-CountOfPeople', 'in the class Person') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('count-CountOfSchools', 'in the class School') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('record-tag-current', 'in effect') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('record-tag-replaced', 'replaced') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('record-tag-off', 'switched off') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('record-on', 'Switched on') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
 VALUES ('pairs-none', 'Candidates that conclude nothing right now') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('pair-from', 'From {upper} and {lower}.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('no-rows', 'No rows yet.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('model-index', 'Jump to a table:') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -14446,37 +13930,13 @@ INSERT INTO world_texts (world_text_id, text)
 VALUES ('credits-note', 'The portraits are drawn by the app from the world''s own description of each face and place.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
-VALUES ('reset-button', 'Reset to version 1') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('reset-confirm', 'Go back to version 1, the world as the repo has it, and delete every later version on this machine? Unsaved changes are lost too.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('detail-other', 'Stated, with no column of its own') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('detail-other-rule', 'Her property {property}: an other fact here until it gets a column or a table of its own.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
 VALUES ('rules-added-title', 'Three more rules, added by this rebuild') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('incomplete-note', 'Not finished: {count} {what}. The rules are applied six times over and these need more. What is shown is right; the list is not complete.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
-VALUES ('group-Ancestries', 'Family') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('grid-candidates', '{count} candidate rows') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
 VALUES ('ontology-hint', 'The world read by rulebook-to-ontology: what its tables and fields are as OWL 2 RL, said by the world''s own rows about them, and the same world read in the open world and in the closed world. Edit the world anywhere, and it is here at once.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('ontology-download-owl', 'Download the world''s model as OWL (read only)') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('ontology-download-shacl', 'Download its SHACL checks') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('ontology-terms-title', 'Properties, and where each came from') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -14497,88 +13957,10 @@ INSERT INTO world_texts (world_text_id, text)
 VALUES ('cases-hint', 'Each case makes its change on a copy of the world (the world itself is not changed) and asks both readings.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
-VALUES ('onto-links', 'links two things') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('onto-holds', 'holds a value') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('onto-functional', 'functional (one cell)') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('onto-one-current', 'one current value (a check)') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('onto-symmetric', 'symmetric') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('onto-transitive', 'transitive') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('onto-inverse', 'inverse of {first}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('onto-subproperty', 'narrower than {first}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('onto-chain', 'chain of {first} then {second}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('onto-disjoint', 'never with {first}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('onto-domain', 'said of a {class}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('onto-range', 'links to a {class}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('onto-from', 'From: {from}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
 VALUES ('onto-edit-hint', 'To change what a table or a field means in the ontology, edit its row under The whole model.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
-VALUES ('world-closed', 'Closed world (SHACL, as stated)') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('world-closed-after', 'Closed world, after the open-world conclusions are added') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('world-consistent', 'Consistent; {count} facts concluded.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('world-inconsistent', 'Inconsistent: a rule that ends in a contradiction fired.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('world-concluded', 'The {count} conclusions') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('world-no-violations', 'No violations.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('case-ask', 'Ask both worlds') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('case-asking', 'Asking both worlds...') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
 VALUES ('case-nothing', 'Nothing.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('case-edits', 'On a copy of the world, with {count} change(s):') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('case-as-is', 'The world as it is.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('case-added', 'Concluded now that was not before') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('case-gone', 'No longer concluded') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('case-violations-now', 'Violations') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('link-menu-title', 'What is {s} to {o}?') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -14596,16 +13978,7 @@ INSERT INTO world_texts (world_text_id, text)
 VALUES ('owl-title', 'The end of the line: the world as OWL and SHACL') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
-VALUES ('owl-lede', 'The same world, written by the build from its rulebook: OWL 2 for what a reasoner may conclude in an open world, SHACL for what must be checked against the rows in hand. Nobody writes these files; change the world and they follow.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
 VALUES ('owl-files-title', 'The files themselves') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('onto-irreflexive', 'irreflexive: nobody to themselves') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('onto-asymmetric', 'asymmetric: never both ways') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('class-name-BigSchool', 'Big school') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -14621,9 +13994,6 @@ VALUES ('class-defined', 'Defined by the world: concluded from what it is, never
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('defined-tag', 'defined') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('setting-BigSchoolMinSize', 'Big School Min Size:') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('settings-title', 'The world''s settings: values the rules read, never lines of code') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -14683,16 +14053,10 @@ INSERT INTO world_texts (world_text_id, text)
 VALUES ('world-properties-title', 'Properties (a fact can be stated with)') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
-VALUES ('leave-world', 'Leave the world: nobody, no properties, no rules') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
 VALUES ('leave-world-title', 'Take everybody, every property and every rule out of the world. The facts of a property are kept; tick it again to bring them back. Undo brings everything back.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('leave-world-done', 'The world is empty: add people, properties and rules back from here') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('world-features-note', 'Switch off what the street should not draw yet: the world keeps the facts, and the graph and the lists still show them. The switches are saved with the world''s versions.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('world-setting-title', 'A big school has at least {count} students') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -14719,9 +14083,6 @@ INSERT INTO world_texts (world_text_id, text)
 VALUES ('world-go-template', 'Start again from version 1 as {label}. The result is unsaved: save it as the next version, or undo.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
-VALUES ('world-locked-row', 'Save or discard the unsaved changes first.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
 VALUES ('world-current', 'current') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
@@ -14735,15 +14096,6 @@ VALUES ('world-pull-title', 'Pull facts from v{number}') ON CONFLICT (world_text
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('world-pull-hint', 'Only the kinds ticked are taken: those facts of v{number} replace today''s of the same kind; everything else stays as it is. The result is unsaved. The ticks are remembered.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('world-pull-people', 'People: whoever v{number} has in the world joins') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('world-pull-kind', '{label} ({count})') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('world-pull-go', 'Pull') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('world-pull-done', 'Pulled {count} kinds of facts from v{number}: unsaved, so Undo takes it back.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -14792,15 +14144,6 @@ VALUES ('world-touched-by', 'Touched by the {rules} rule(s)') ON CONFLICT (world
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('world-off-means', 'Off: its facts are kept and none is in effect.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('world-now', 'Right now: {count}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('world-street-summary', '{on} of {count} · picture, not ontology') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('world-all-versions', 'All versions →') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('world-reset-done', 'The world is {world} again: unsaved, so Undo takes it back.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -15002,9 +14345,6 @@ VALUES ('pick-sentence-subclass', '{sub} is a kind of {super}') ON CONFLICT (wor
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('world-button', 'World v{number}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('world-button-open', 'Close the World panel') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('street-settings-off-count', '{count} switched off: the world still works; the street just does not draw them.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -15229,13 +14569,7 @@ INSERT INTO world_texts (world_text_id, text)
 VALUES ('garage-workbench', 'Workbench') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
-VALUES ('garage-free', 'free') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
 VALUES ('garage-no-garage', 'no garage has it') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('garage-repairing', '{mechanic} is repairing {vehicle}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('garage-on-lift', 'up on the {lift}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -15248,9 +14582,6 @@ VALUES ('garage-job-late', '{time} late') ON CONFLICT (world_text_id) DO UPDATE 
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('garage-job-left', '{time} to go') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('garage-waits', '{customer} waits by {bay}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('kitchen-title', 'Kitchen') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -15284,9 +14615,6 @@ VALUES ('kitchen-pass', 'THE PASS') ON CONFLICT (world_text_id) DO UPDATE SET te
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('kitchen-delivery', 'DELIVERIES') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('kitchen-order-up', 'ORDER UP') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('kitchen-from', 'from {supplier}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -15521,12 +14849,6 @@ VALUES ('fair-tall', 'You must be this tall') ON CONFLICT (world_text_id) DO UPD
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('fair-cm', '{n} cm') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('fair-queue', '{person} is in the line for {thing}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('fair-green', 'The green') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('fair-drop-ride', 'Let go to put {person} on {ride}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -15985,16 +15307,16 @@ VALUES ('tables-rulebook', 'The rulebook', 'The world''s tables as one rulebook,
 -- Stops: The line of stops, where the app opens: the forms one rulebook is shown in, in walking order. Every stop is the same page: its own editor on the left, the world's graph on the right.
 -- ----------------------------------------------------------------------------
 INSERT INTO stops (stop_id, number, label, chip_label, shows, adds, editor_path, form, file_kind, opens_alone)
-VALUES ('street', 1, 'Street', 'Street', 'The world as a picture, one tab for each visualizer of its type: the Street draws a world (who lives where, who goes to school), the Workflow a process (its steps in order).', 'A person, a marriage, a parent or a school place, on the graph beside it: the street rearranges itself.', '/v2/street/', 'tables', NULL, NULL) ON CONFLICT (stop_id) DO UPDATE SET number = EXCLUDED.number, label = EXCLUDED.label, chip_label = EXCLUDED.chip_label, shows = EXCLUDED.shows, adds = EXCLUDED.adds, editor_path = EXCLUDED.editor_path, form = EXCLUDED.form, file_kind = EXCLUDED.file_kind, opens_alone = EXCLUDED.opens_alone;
+VALUES ('street', 1, 'Street', 'Street', 'The world as a picture, one tab for each visualizer of its type: the Street draws a world (who lives where, who goes to school), the Workflow a process (its steps in order).', 'A person, a marriage, a parent or a school place, on the graph beside it: the street rearranges itself.', '/street/', 'tables', NULL, NULL) ON CONFLICT (stop_id) DO UPDATE SET number = EXCLUDED.number, label = EXCLUDED.label, chip_label = EXCLUDED.chip_label, shows = EXCLUDED.shows, adds = EXCLUDED.adds, editor_path = EXCLUDED.editor_path, form = EXCLUDED.form, file_kind = EXCLUDED.file_kind, opens_alone = EXCLUDED.opens_alone;
 
 INSERT INTO stops (stop_id, number, label, chip_label, shows, adds, editor_path, form, file_kind, opens_alone)
-VALUES ('graph', 2, 'Graph', 'Graph', 'Talisman''s explainer: the cast, the links between them and what follows.', 'A fact, by the form or by dragging one person onto another; a rule, by its switch.', '/v2/graph.html?frame=graph', 'ontology', NULL, 'left') ON CONFLICT (stop_id) DO UPDATE SET number = EXCLUDED.number, label = EXCLUDED.label, chip_label = EXCLUDED.chip_label, shows = EXCLUDED.shows, adds = EXCLUDED.adds, editor_path = EXCLUDED.editor_path, form = EXCLUDED.form, file_kind = EXCLUDED.file_kind, opens_alone = EXCLUDED.opens_alone;
+VALUES ('graph', 2, 'Graph', 'Graph', 'Talisman''s explainer: the cast, the links between them and what follows.', 'A fact, by the form or by dragging one person onto another; a rule, by its switch.', '/graph.html?frame=graph', 'ontology', NULL, 'left') ON CONFLICT (stop_id) DO UPDATE SET number = EXCLUDED.number, label = EXCLUDED.label, chip_label = EXCLUDED.chip_label, shows = EXCLUDED.shows, adds = EXCLUDED.adds, editor_path = EXCLUDED.editor_path, form = EXCLUDED.form, file_kind = EXCLUDED.file_kind, opens_alone = EXCLUDED.opens_alone;
 
 INSERT INTO stops (stop_id, number, label, chip_label, shows, adds, editor_path, form, file_kind, opens_alone)
-VALUES ('owl', 3, 'OWL and SHACL', 'OWL and SHACL', 'The Turtle an ontologist opens, edited on the page, and the SHACL checks beside it, which are only read.', 'An axiom or a fact, typed into the text, or into the file in a tool such as Protégé.', '/v2/stop-owl.html?frame=editor', 'ontology', 'owl', NULL) ON CONFLICT (stop_id) DO UPDATE SET number = EXCLUDED.number, label = EXCLUDED.label, chip_label = EXCLUDED.chip_label, shows = EXCLUDED.shows, adds = EXCLUDED.adds, editor_path = EXCLUDED.editor_path, form = EXCLUDED.form, file_kind = EXCLUDED.file_kind, opens_alone = EXCLUDED.opens_alone;
+VALUES ('owl', 3, 'OWL and SHACL', 'OWL and SHACL', 'The Turtle an ontologist opens, edited on the page, and the SHACL checks beside it, which are only read.', 'An axiom or a fact, typed into the text, or into the file in a tool such as Protégé.', '/stop-owl.html?frame=editor', 'ontology', 'owl', NULL) ON CONFLICT (stop_id) DO UPDATE SET number = EXCLUDED.number, label = EXCLUDED.label, chip_label = EXCLUDED.chip_label, shows = EXCLUDED.shows, adds = EXCLUDED.adds, editor_path = EXCLUDED.editor_path, form = EXCLUDED.form, file_kind = EXCLUDED.file_kind, opens_alone = EXCLUDED.opens_alone;
 
 INSERT INTO stops (stop_id, number, label, chip_label, shows, adds, editor_path, form, file_kind, opens_alone)
-VALUES ('linkml', 4, 'LinkML', 'LinkML', 'The same model as a LinkML schema and its data; the data is edited on the page.', 'An individual or a fact, in the data file.', '/v2/stop-linkml.html?stop=linkml&frame=editor', 'concept', 'linkml', NULL) ON CONFLICT (stop_id) DO UPDATE SET number = EXCLUDED.number, label = EXCLUDED.label, chip_label = EXCLUDED.chip_label, shows = EXCLUDED.shows, adds = EXCLUDED.adds, editor_path = EXCLUDED.editor_path, form = EXCLUDED.form, file_kind = EXCLUDED.file_kind, opens_alone = EXCLUDED.opens_alone;
+VALUES ('linkml', 4, 'LinkML', 'LinkML', 'The same model as a LinkML schema and its data; the data is edited on the page.', 'An individual or a fact, in the data file.', '/stop-linkml.html?stop=linkml&frame=editor', 'concept', 'linkml', NULL) ON CONFLICT (stop_id) DO UPDATE SET number = EXCLUDED.number, label = EXCLUDED.label, chip_label = EXCLUDED.chip_label, shows = EXCLUDED.shows, adds = EXCLUDED.adds, editor_path = EXCLUDED.editor_path, form = EXCLUDED.form, file_kind = EXCLUDED.file_kind, opens_alone = EXCLUDED.opens_alone;
 
 INSERT INTO stops (stop_id, number, label, chip_label, shows, adds, editor_path, form, file_kind, opens_alone)
 VALUES ('ontology', 5, 'Ontology editor', 'Ontology', 'The OWL as tables: things, properties, statements, axioms and rules.', 'A property, an axiom or a statement.', '/admin.html?frame=editor', 'ontology', NULL, NULL) ON CONFLICT (stop_id) DO UPDATE SET number = EXCLUDED.number, label = EXCLUDED.label, chip_label = EXCLUDED.chip_label, shows = EXCLUDED.shows, adds = EXCLUDED.adds, editor_path = EXCLUDED.editor_path, form = EXCLUDED.form, file_kind = EXCLUDED.file_kind, opens_alone = EXCLUDED.opens_alone;
@@ -16003,13 +15325,13 @@ INSERT INTO stops (stop_id, number, label, chip_label, shows, adds, editor_path,
 VALUES ('concepts', 6, 'Concept editor', 'Concepts', 'A table per class and per property, as a domain expert would lay it out.', 'A class, a property or a row.', '/concepts.html?frame=editor', 'concept', NULL, NULL) ON CONFLICT (stop_id) DO UPDATE SET number = EXCLUDED.number, label = EXCLUDED.label, chip_label = EXCLUDED.chip_label, shows = EXCLUDED.shows, adds = EXCLUDED.adds, editor_path = EXCLUDED.editor_path, form = EXCLUDED.form, file_kind = EXCLUDED.file_kind, opens_alone = EXCLUDED.opens_alone;
 
 INSERT INTO stops (stop_id, number, label, chip_label, shows, adds, editor_path, form, file_kind, opens_alone)
-VALUES ('postgres', 7, 'Postgres database', 'Postgres', 'The world as the tables the platform writes from the rulebook, where a fact is a row and a rule is a column: every value is computed by the engine picked above, Postgres among them.', 'A fact: tick the box of its row, or type a value in its cell.', '/v2/stop-tables.html?frame=tables', 'tables', NULL, NULL) ON CONFLICT (stop_id) DO UPDATE SET number = EXCLUDED.number, label = EXCLUDED.label, chip_label = EXCLUDED.chip_label, shows = EXCLUDED.shows, adds = EXCLUDED.adds, editor_path = EXCLUDED.editor_path, form = EXCLUDED.form, file_kind = EXCLUDED.file_kind, opens_alone = EXCLUDED.opens_alone;
+VALUES ('postgres', 7, 'Postgres database', 'Postgres', 'The world as the tables the platform writes from the rulebook, where a fact is a row and a rule is a column: every value is computed by the engine picked above, Postgres among them.', 'A fact: tick the box of its row, or type a value in its cell.', '/stop-tables.html?frame=tables', 'tables', NULL, NULL) ON CONFLICT (stop_id) DO UPDATE SET number = EXCLUDED.number, label = EXCLUDED.label, chip_label = EXCLUDED.chip_label, shows = EXCLUDED.shows, adds = EXCLUDED.adds, editor_path = EXCLUDED.editor_path, form = EXCLUDED.form, file_kind = EXCLUDED.file_kind, opens_alone = EXCLUDED.opens_alone;
 
 INSERT INTO stops (stop_id, number, label, chip_label, shows, adds, editor_path, form, file_kind, opens_alone)
 VALUES ('rulebook', 8, 'Rulebook editor', 'Rulebook', 'The general-purpose editor every Effortless rulebook gets, on the world''s tables: a tool that knows nothing about the world edits it.', 'A row or a cell; its own Save brings it back as the fact, the rule switch or the setting it is.', '/editor.html?form=tables&frame=editor', 'tables', NULL, NULL) ON CONFLICT (stop_id) DO UPDATE SET number = EXCLUDED.number, label = EXCLUDED.label, chip_label = EXCLUDED.chip_label, shows = EXCLUDED.shows, adds = EXCLUDED.adds, editor_path = EXCLUDED.editor_path, form = EXCLUDED.form, file_kind = EXCLUDED.file_kind, opens_alone = EXCLUDED.opens_alone;
 
 INSERT INTO stops (stop_id, number, label, chip_label, shows, adds, editor_path, form, file_kind, opens_alone)
-VALUES ('excel', 9, 'Excel', 'Excel', 'The world''s tables as a workbook: a sheet for each property, and every rule a live formula the platform wrote from an axiom.', 'A row or a cell, in Excel.', '/v2/stop-file.html?stop=excel&frame=editor', 'tables', 'excel', NULL) ON CONFLICT (stop_id) DO UPDATE SET number = EXCLUDED.number, label = EXCLUDED.label, chip_label = EXCLUDED.chip_label, shows = EXCLUDED.shows, adds = EXCLUDED.adds, editor_path = EXCLUDED.editor_path, form = EXCLUDED.form, file_kind = EXCLUDED.file_kind, opens_alone = EXCLUDED.opens_alone;
+VALUES ('excel', 9, 'Excel', 'Excel', 'The world''s tables as a workbook: a sheet for each property, and every rule a live formula the platform wrote from an axiom.', 'A row or a cell, in Excel.', '/stop-file.html?stop=excel&frame=editor', 'tables', 'excel', NULL) ON CONFLICT (stop_id) DO UPDATE SET number = EXCLUDED.number, label = EXCLUDED.label, chip_label = EXCLUDED.chip_label, shows = EXCLUDED.shows, adds = EXCLUDED.adds, editor_path = EXCLUDED.editor_path, form = EXCLUDED.form, file_kind = EXCLUDED.file_kind, opens_alone = EXCLUDED.opens_alone;
 
 INSERT INTO stops (stop_id, number, label, chip_label, shows, adds, editor_path, form, file_kind, opens_alone)
 VALUES ('docs', 10, 'Docs', 'Docs', 'The rules of the world''s tables in plain language, in 16 languages: each one a formula the platform wrote from an axiom.', 'Nothing: this stop is only read.', '/world-docs/documentation.html', 'tables', NULL, NULL) ON CONFLICT (stop_id) DO UPDATE SET number = EXCLUDED.number, label = EXCLUDED.label, chip_label = EXCLUDED.chip_label, shows = EXCLUDED.shows, adds = EXCLUDED.adds, editor_path = EXCLUDED.editor_path, form = EXCLUDED.form, file_kind = EXCLUDED.file_kind, opens_alone = EXCLUDED.opens_alone;
@@ -16109,6 +15431,9 @@ VALUES ('valley-line-day-one', 'The Valley Line, day one', 'The Valley Line on t
 
 INSERT INTO world_templates (world_template_id, label, description, file, is_default, is_random, sort_order, world_type)
 VALUES ('anns-brakes', 'Ann''s Brakes', 'Rosa''s Garage at a quarter to twelve: Ann was quoted fifteen minutes for her brakes and her car is still up on the lift, and the brake job is four steps on a board, the invoice last. How late the job is, who is fuming, a test drive ticked too early and a car ready to go are the world''s own conclusions, on its own clock. Shown on the Garage and the Workflow, and on every other visualizer with what it cannot draw carried.', 'anns-brakes.world.json', FALSE, FALSE, 8, 'Town') ON CONFLICT (world_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
+
+INSERT INTO world_templates (world_template_id, label, description, file, is_default, is_random, sort_order, world_type)
+VALUES ('four-generations', 'Four Generations', 'One family over four generations: 53 people and their school. Only who is whose parent, who is married and who goes to school is stated; every grandparent, ancestor and descendant is the world''s conclusion, on every engine. The built-in world that shows the platform at a size no small example reaches: 54 individuals, with no row kept for a fact that might be concluded. Shown on the Family Tree, the Graph and the Board.', 'four-generations.world.json', FALSE, FALSE, 17, 'Town') ON CONFLICT (world_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
 
 -- ----------------------------------------------------------------------------
 -- ERBRoles: A named role that users hold. Its default CRUD and default row filter apply to every table unless an ERBRoleTablePermissions row overrides them. Each role becomes a database role and gets its own schema of permitted views.

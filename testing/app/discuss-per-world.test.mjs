@@ -1,5 +1,5 @@
-// Each world has a conversation of its own (owner, 2026-12-19: "The discussions are per world - not global"). The Discuss panel (v2/stop-discuss.js)
-// keeps its words in this browser by the world's name, asked of the page the world is shown in (v2/world.js, world-which); until this date one
+// Each world has a conversation of its own (owner, 2026-12-19: "The discussions are per world - not global"). The Discuss panel (stop-discuss.js)
+// keeps its words in this browser by the world's name, asked of the page the world is shown in (world.js, world-which); until this date one
 // conversation was kept for every world of the browser tab.
 //
 // Run: node --test testing/app/discuss-per-world.test.mjs

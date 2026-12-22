@@ -23,7 +23,7 @@ const shown = (doc, id) => `(() => { const el = ${doc}.getElementById('${id}'); 
 
 test('the street says it is computing while a change is made, dims its counts, and the cue goes when the answer is in', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT });
-  const page = await openPage(`http://127.0.0.1:${PORT}/v2/street/?backend=typescript`);
+  const page = await openPage(`http://127.0.0.1:${PORT}/street/?backend=typescript`);
   try {
     await page.size(1300, 900);
     await page.until(`window.street && window.street.plan() && document.getElementById('street-gear') && !document.getElementById('street-gear').hidden`, 'the street');
@@ -41,7 +41,7 @@ test('the street says it is computing while a change is made, dims its counts, a
 
 test('a stop says it over the graph, and each frame is told while the other computes', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT });
-  const page = await openPage(`http://127.0.0.1:${PORT}/v2/?stop=street&backend=typescript`);
+  const page = await openPage(`http://127.0.0.1:${PORT}/?stop=street&backend=typescript`);
   const street = `document.getElementById('stop-editor').contentWindow`, graph = `document.getElementById('stop-world').contentWindow`;
   try {
     await page.size(1500, 950);

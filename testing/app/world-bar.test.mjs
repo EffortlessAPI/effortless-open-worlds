@@ -1,5 +1,5 @@
 // Every visualizer has the world's bar, + ⚙ ?, in its top right corner (owner, 2026-12-20: "This construct needs to also appear on the visualizers page.
-// It is a little disorienting not having these controls on the bespoke editor"). It is the graph's own bar (/v2/graph.html?frame=bar, framed by
+// It is a little disorienting not having these controls on the bespoke editor"). It is the graph's own bar (/graph.html?frame=bar, framed by
 // street/scene/worldbar.js): the plus's people and somebody new, the gear's kinds of fact and rules, and a ? that shows the visualizer's own words. The
 // frame grows to the box it opens, a press anywhere else closes it, and a change made in it is the visualizer's to draw at once.
 // Run: node --test testing/app/world-bar.test.mjs        (port 44123)
@@ -25,7 +25,7 @@ const hostWidth = `document.getElementById('world-bar').getBoundingClientRect().
 
 test('the Garage has the world\'s bar: the plus adds somebody, the gear shows what the world includes, the ? its own words; a press elsewhere closes them', { timeout: 180000 }, async () => {
   const port = 44123, app = await startApp({ port, env: { RULEBOOK_PATH: world('rosas-garage.world.json') } });
-  const page = await openPage(`http://127.0.0.1:${port}/v2/garage/`);
+  const page = await openPage(`http://127.0.0.1:${port}/garage/`);
   try {
     await page.size(1500, 900);
     await page.until('window.garage?.plan() && document.querySelector("#world-bar iframe")', 'the garage and its bar');
@@ -62,11 +62,11 @@ test('the Garage has the world\'s bar: the plus adds somebody, the gear shows wh
 });
 
 // The world bar's gear holds the rules too (owner, 2026-12-21: "the advanced version of the settings page has both the settings AND the rules ... just one
-// nice blue button"): it is the street's own picks box (v2/picks-box.js), Simple and Advanced, so a rule is switched from a visualizer's gear on camera and
+// nice blue button"): it is the street's own picks box (picks-box.js), Simple and Advanced, so a rule is switched from a visualizer's gear on camera and
 // never from the versions panel. Until this date the world bar's gear listed kinds of thing and kinds of fact and no rule.
 test('the world bar\'s gear on the Garage switches a rule: Advanced lists the rules, unticking Property chain takes the chain\'s conclusions away', { timeout: 180000 }, async () => {
   const port = 43471, app = await startApp({ port, env: { RULEBOOK_PATH: world('rosas-garage.world.json') } });
-  const page = await openPage(`http://127.0.0.1:${port}/v2/garage/`);
+  const page = await openPage(`http://127.0.0.1:${port}/garage/`);
   const chainOn = async () => (await app.api('GET', '/api/world')).rules.find((r) => r.RuleId === 'chain').IsEnabled === true;
   try {
     await page.size(1500, 900);

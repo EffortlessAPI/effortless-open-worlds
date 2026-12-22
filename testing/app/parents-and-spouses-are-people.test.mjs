@@ -27,7 +27,7 @@ test('the platform says the subject of is parent of and of is spouse of is a Per
 
 test('the street: a grandparent, a parent and a child stated with nothing else; the child is a person and lives with the parent', async () => {
   const app = await startApp({ engine: 'typescript', port: 43879 });
-  const page = await openPage('http://127.0.0.1:43879/v2/street/');
+  const page = await openPage('http://127.0.0.1:43879/street/');
   try {
     await change(app, { op: 'join', label: 'Milo' }, { op: 'join', label: 'Maya' }, { op: 'join', label: 'Liam' });
     await change(app, { op: 'state', subject: 'Milo', property: 'isParentOf', object: 'Maya' }, { op: 'state', subject: 'Maya', property: 'isParentOf', object: 'Liam' });
@@ -73,7 +73,7 @@ for (const engine of ['typescript', 'postgres']) {
 
 test('the street: a parent with nothing else said of them is in a house, not in the list of unknowns', async () => {
   const app = await startApp({ engine: 'typescript', port: 43895 });
-  const page = await openPage('http://127.0.0.1:43895/v2/street/');
+  const page = await openPage('http://127.0.0.1:43895/street/');
   try {
     await change(app, { op: 'join', label: 'Milo' });
     await page.until(`window.street && street.plan()?.unknowns.some((x) => x.id === 'Milo')`, 'Milo among the unknowns');

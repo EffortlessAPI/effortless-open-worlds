@@ -2379,7 +2379,7 @@ effortless-open-worlds:stopId a owl:DatatypeProperty ;
     rdfs:domain effortless-open-worlds:Stops ;
     rdfs:range xsd:string ;
     rdfs:label "StopId" ;
-    rdfs:comment "Key of the stop; the address of its page names it (/v2/?stop=<StopId>)." .
+    rdfs:comment "Key of the stop; the address of its page names it (/?stop=<StopId>)." .
 
 effortless-open-worlds:storiesInScope a owl:DatatypeProperty ;
     rdfs:domain effortless-open-worlds:ERBStatusSnapshots ;
@@ -3106,7 +3106,7 @@ effortless-open-worlds:VocabularyLinks
 effortless-open-worlds:WorldTemplates
     owl:hasKey ( erb:key ) .
 
-[] a owl:AllDifferent ; owl:distinctMembers ( effortless-open-worlds:bremen-musician-town effortless-open-worlds:st-petersburg effortless-open-worlds:plainville effortless-open-worlds:ascii-town effortless-open-worlds:emoji-town effortless-open-worlds:transitive-town effortless-open-worlds:administration effortless-open-worlds:rosas-garage effortless-open-worlds:brake-job effortless-open-worlds:family-fair effortless-open-worlds:valley-line effortless-open-worlds:corner-kitchen effortless-open-worlds:linden-family effortless-open-worlds:town-hall effortless-open-worlds:valley-line-day-one effortless-open-worlds:anns-brakes ) .
+[] a owl:AllDifferent ; owl:distinctMembers ( effortless-open-worlds:bremen-musician-town effortless-open-worlds:st-petersburg effortless-open-worlds:plainville effortless-open-worlds:ascii-town effortless-open-worlds:emoji-town effortless-open-worlds:transitive-town effortless-open-worlds:administration effortless-open-worlds:rosas-garage effortless-open-worlds:brake-job effortless-open-worlds:family-fair effortless-open-worlds:valley-line effortless-open-worlds:corner-kitchen effortless-open-worlds:linden-family effortless-open-worlds:town-hall effortless-open-worlds:valley-line-day-one effortless-open-worlds:anns-brakes effortless-open-worlds:four-generations ) .
 
 effortless-open-worlds:WorldTexts
     owl:hasKey ( erb:key ) .

@@ -1,4 +1,4 @@
-// The line of stops (/v2/: app/public/v2/, the rulebook's Stops rows): where the app opens. In a real browser:
+// The line of stops (/: app/public/, the rulebook's Stops rows): where the app opens. In a real browser:
 // every stop is the same page, with its own editor on the left and the world's graph on the right; a change made on
 // one side is on the other; a stop's file goes out and comes back with the buttons under it; and the previous app
 // (the four tabs) is one click away in More, and it links back.
@@ -44,10 +44,10 @@ test('the app opens on the line of stops, and the old four-tab addresses go to i
   try {
     const bare = await fetch(`${BASE}/`, { redirect: 'manual' });
     assert.equal(bare.status, 302);
-    assert.equal(bare.headers.get('location'), '/v2/', 'the tests\' one world has no home: its bare address is the world (the site\'s home is a person\'s worlds: front.test.mjs)');
+    assert.equal(bare.headers.get('location'), '/', 'the tests\' one world has no home: its bare address is the world (the site\'s home is a person\'s worlds: front.test.mjs)');
     // The pages a view frames, and the pages Save and More link to, answer at their own addresses (the addresses of the app this began as answer
     // nothing: one-app.test.mjs).
-    for (const inside of ['/admin.html?frame=editor', '/concepts.html?frame=editor', '/v2/graph.html?frame=graph', '/versions.html', '/file.html?form=tables']) assert.equal((await fetch(BASE + inside, { redirect: 'manual' })).status, 200, `${inside} answers`);
+    for (const inside of ['/admin.html?frame=editor', '/concepts.html?frame=editor', '/graph.html?frame=graph', '/versions.html', '/file.html?form=tables']) assert.equal((await fetch(BASE + inside, { redirect: 'manual' })).status, 200, `${inside} answers`);
     const { stops } = await app.api('GET', '/api/stops');
     assert.deepEqual(stops.map((s) => s.StopId), stopsOf().sort((a, b) => a.Number - b.Number).map((s) => s.StopId), 'the stops are the rulebook\'s rows, in their order');
     assert.deepEqual(stops.map((s) => s.Number), stops.map((_, i) => i + 1), 'numbered from 1 with no gap');
@@ -60,7 +60,7 @@ test('the app opens on the line of stops, and the old four-tab addresses go to i
 
 test('beside the graph\'s title: the engine it is computed by and how long it took (owner, 2026-12-15)', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
-  const page = await openPage(`${BASE}/v2/?stop=street`);
+  const page = await openPage(`${BASE}/?stop=street`);
   try {
     await page.size(1400, 900);
     await page.until(`/^TypeScript · \\d+ ms$/.test(document.getElementById('graph-engine')?.textContent ?? '')`, 'TypeScript and its time, beside the title');
@@ -69,7 +69,7 @@ test('beside the graph\'s title: the engine it is computed by and how long it to
 
 test('the header scrolls off the top with the page, and the street fills the whole left side (owner, 2026-12-12)', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
-  const page = await openPage(`${BASE}/v2/?stop=street`);
+  const page = await openPage(`${BASE}/?stop=street`);
   try {
     await page.size(1500, 900);
     await page.until(`document.getElementById('next').getAttribute('href')`, 'the page is drawn');
@@ -107,7 +107,7 @@ test('the header scrolls off the top with the page, and the street fills the who
 
 test('the street\'s note about the stop is yellow with an x; closed, it is a question mark in the top right corner, beside the clock, that opens it again (owner, 2026-12-13)', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
-  const page = await openPage(`${BASE}/v2/?stop=street`);
+  const page = await openPage(`${BASE}/?stop=street`);
   try {
     await page.size(1500, 900);
     // it starts closed (owner, 2026-12-16: "the help should be hidden right out of the gate (until someone presses the ? button)")
@@ -135,7 +135,7 @@ test('every stop is the same page: its editor on the left, the world\'s graph on
   const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
   // (since 2026-12-20 the line is the world's views, GET /api/views: each a visualizer of the catalog, and one of the platform's own pages wears its Stops row)
   const { views } = await app.api('GET', '/api/views');
-  let page = await openPage(`${BASE}/v2/`);        // (the bare address is home, the houses; the line of views is /v2/)
+  let page = await openPage(`${BASE}/`);        // (the bare address is home, the houses; the line of views is /)
   try {
     await page.until(`document.querySelectorAll('#steps.line .step').length === ${views.length}`, 'the line of views');
     assert.equal(await page.run(`document.querySelector('#steps [aria-current="page"]').dataset.view`), views[0].id, 'the app opens on the first view');
@@ -144,12 +144,12 @@ test('every stop is the same page: its editor on the left, the world\'s graph on
     await page.close(); page = null;
     for (const [i, view] of views.entries()) {
       const next = views[(i + 1) % views.length], stop = { StopId: view.id, FileKind: view.stop?.FileKind };
-      page = await openPage(`${BASE}/v2/?stop=${view.id}`);
+      page = await openPage(`${BASE}/?stop=${view.id}`);
       await page.until(`document.getElementById('next').getAttribute('href')`, `${view.id}: the page is drawn`);
       assert.equal(await page.run(`document.querySelector('#steps [aria-current="page"]').dataset.view`), view.id);
       assert.equal(await page.run(`document.getElementById('stop-name').textContent`), `${i + 1} ${view.label}`);
       assert.ok((await page.run(`document.getElementById('stop-editor').getAttribute('src')`)).startsWith(view.page), `${view.id}: the left side is the page the catalog names (${view.page})`);
-      assert.equal(await page.run(`document.getElementById('next').getAttribute('href')`), `/v2/?stop=${next.id}`, `${view.id}: Next goes to ${next.id}`);
+      assert.equal(await page.run(`document.getElementById('next').getAttribute('href')`), `/?stop=${next.id}`, `${view.id}: Next goes to ${next.id}`);
       assert.ok((await page.run(`document.getElementById('next').textContent`)).includes(next.label));
       // (a view whose visualizer says showsGraphBeside false, the Graph, IS that graph: it is on the left, and nothing is beside it)
       await page.until(inFrame(view.graphBeside ? 'stop-world' : 'stop-editor', `d.querySelectorAll('#graph image').length === 8`), `${stop.StopId}: the world's graph, with its eight portraits, ${view.graphBeside ? 'on the right' : 'the view itself'}`);
@@ -175,11 +175,11 @@ test('the Graph view is the world\'s graph, alone: a rule ticked on it is ticked
   const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
   for (const rule of ['inverse', 'symmetric', 'chain', 'domain', 'disjoint', 'subproperty', 'transitive', 'subclass']) await app.api('POST', `/api/rules/${rule}/switch`, { on: false });   // (every rule is on in version 1)
   await app.api('POST', '/api/world-admin/save', { name: 'Every rule off' });
-  const page = await openPage(`${BASE}/v2/?stop=graph`);
+  const page = await openPage(`${BASE}/?stop=graph`);
   try {
     await page.size(1500, 900);
     await page.until(inFrame('stop-editor', `d.querySelector('#rules input[data-rule="inverse"]')`), 'the world\'s graph, on the left');
-    assert.ok((await page.run(`document.getElementById('stop-editor').getAttribute('src')`)).startsWith('/v2/graph.html?frame=graph'), 'the page beside every view');
+    assert.ok((await page.run(`document.getElementById('stop-editor').getAttribute('src')`)).startsWith('/graph.html?frame=graph'), 'the page beside every view');
     // (the catalog says the Graph showsGraphBeside false: the view decides, and stops.js names no visualizer)
     assert.equal((await app.api('GET', '/api/views')).views.find((v) => v.id === 'Graph').graphBeside, false);
     assert.equal(await page.run(`document.body.dataset.alone`), '', 'full width: no second graph beside it');
@@ -192,11 +192,11 @@ test('the Graph view is the world\'s graph, alone: a rule ticked on it is ticked
     await page.until(`!document.getElementById('save').disabled`, 'the header of the view offers to save it');
     assert.ok((await app.api('GET', '/api/page')).rules.find((r) => r.rule_id === 'inverse').is_enabled);
     // the graph beside the Ontology view has the same rule ticked
-    await page.run(`location.href = '/v2/?stop=OntologyEditor'`);
+    await page.run(`location.href = '/?stop=OntologyEditor'`);
     await page.until(inFrame('stop-world', `d.querySelector('#rules input[data-rule="inverse"]')?.checked === true`), 'the graph beside the Ontology view shows the rule ticked');
     assert.notEqual(await page.run(`getComputedStyle(document.getElementById('stop-right')).display`), 'none', 'the Ontology view keeps the graph on its right');
     assert.equal(await page.run(`document.body.dataset.alone`), undefined);
-    await page.run(`location.href = '/v2/?stop=Street'`);
+    await page.run(`location.href = '/?stop=Street'`);
     await page.until(inFrame('stop-world', `!!d.querySelector('#graph')`), 'the Street has the graph beside it');
     assert.notEqual(await page.run(`getComputedStyle(document.getElementById('stop-right')).display`), 'none');
     await noError(page);
@@ -205,7 +205,7 @@ test('the Graph view is the world\'s graph, alone: a rule ticked on it is ticked
 
 test('OWL and SHACL: the Turtle is edited on the page and Apply the text takes it in; a text that cannot be read takes nothing; the SHACL is only read', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
-  const page = await openPage(`${BASE}/v2/?stop=owl`);
+  const page = await openPage(`${BASE}/?stop=owl`);
   const type = (text) => inFrame('stop-editor', `(() => { const t = d.getElementById('owl-text'); t.value = ${text}; t.dispatchEvent(new Event('input', { bubbles: true })); return true; })()`);
   const message = inFrame('stop-editor', `d.getElementById('message').textContent`);
   try {
@@ -249,7 +249,7 @@ test('OWL and SHACL: the Turtle is edited on the page and Apply the text takes i
 
 test('LinkML: the schema and the data are on the page, and a fact typed into the data is taken with Apply the text', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
-  const page = await openPage(`${BASE}/v2/?stop=linkml`, { timeoutMs: 90000 });
+  const page = await openPage(`${BASE}/?stop=linkml`, { timeoutMs: 90000 });
   const stated = async () => (await app.api('GET', '/api/page')).facts.filter((f) => f.is_in_effect).map((f) => `${f.subject} ${f.property} ${f.object_text}`);
   try {
     await page.until(inFrame('stop-editor', `d.getElementById('schema-text').textContent.includes('classes:') && d.getElementById('data-text').value.includes('"isFriendOf"')`), 'the LinkML schema and data, written by the tool from the live rows');
@@ -280,7 +280,7 @@ test('the graph beside a stop: from blank, an arrow drawn from a ring states a l
   const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
   await app.api('POST', '/api/scenarios/blank/run');
   // (the Graph view has no graph beside it since 2026-12-20: it IS that graph; the Ontology view keeps the graph on its right)
-  const page = await openPage(`${BASE}/v2/?stop=OntologyEditor`);
+  const page = await openPage(`${BASE}/?stop=OntologyEditor`);
   await page.until(`document.body.dataset.stop === 'ontology'`, 'the Ontology view');
   const world = (expression) => inFrame('stop-world', expression);
   const centre = (id) => world(`(() => { const b = d.querySelector('#graph [data-node="${id}"] circle.shape').getBoundingClientRect(); return [b.x + b.width / 2, b.y + b.height / 2]; })()`);
@@ -485,7 +485,7 @@ test('the line of stops looks the same on a page that is no stop (the versions, 
     if (!step || !icon) return null;
     const s = getComputedStyle(step), i = getComputedStyle(icon);
     return { minHeight: s.minHeight, background: s.backgroundColor, color: s.color, iconWidth: i.width, iconHeight: i.height }; })()`;
-  const page = await openPage(`${BASE}/v2/?stop=owl`);
+  const page = await openPage(`${BASE}/?stop=owl`);
   try {
     await page.until(`document.body.dataset.stop === 'owl' && ${looks}`, 'the OWL stop');
     const onAStop = await page.run(looks);
@@ -501,7 +501,7 @@ test('the line of stops looks the same on a page that is no stop (the versions, 
 // Owner, 2026-12-09: the table editors inside a stop spent inches on paragraphs and a wide list before the rows.
 test('a table editor inside a stop gives the rows the room: one line of tools, a bin at the end of each row, the key column and the list of tables shown or put away, and kept', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
-  const page = await openPage(`${BASE}/v2/?stop=ontology`);
+  const page = await openPage(`${BASE}/?stop=ontology`);
   const left = (expression) => inFrame('stop-editor', expression);
   const shown = (q) => left(`!!d.querySelector('${q}') && getComputedStyle(d.querySelector('${q}')).display !== 'none'`);
   try {
@@ -533,7 +533,7 @@ test('a table editor inside a stop gives the rows the room: one line of tools, a
     assert.equal(await page.run(shown('#tables')), true);
     await page.run(left(`d.querySelector('[data-switch="hide-nav"]').click() || true`));
     assert.equal(await page.run(shown('#tables')), false, 'the list of tables is put away');
-    await page.run(`location.href = '/v2/?stop=concepts'`);
+    await page.run(`location.href = '/?stop=concepts'`);
     await page.until(`document.body.dataset.stop === 'concepts'`, 'the concept form\'s stop');
     await page.until(left(`!!d.querySelector('#grid tbody tr') && !!d.querySelector('.editor-switches')`), 'the concept form, in the stop');
     assert.equal(await page.run(shown('#tables')), false, 'still put away');
@@ -546,11 +546,11 @@ test('a table editor inside a stop gives the rows the room: one line of tools, a
 
 test('the two sides of a stop are resized by the bar, either can have the whole page, and each stop keeps its own; the Graph view opens alone', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
-  const page = await openPage(`${BASE}/v2/?stop=owl`);
+  const page = await openPage(`${BASE}/?stop=owl`);
   const widths = `(() => { const w = (id) => Math.round(document.getElementById(id).getBoundingClientRect().width); return [w('stop-left'), w('stop-right'), Math.round(document.querySelector('.stop-page').getBoundingClientRect().width)]; })()`;
   const display = (id) => page.run(`getComputedStyle(document.getElementById('${id}')).display`);
   const fire = (type, x) => page.run(`document.getElementById('splitter').dispatchEvent(new PointerEvent('${type}', { bubbles: true, clientX: ${x}, clientY: 300, pointerId: 1, button: 0 })) || true`);
-  const arrive = async (stop) => { await page.run(`location.href = '/v2/?stop=${stop}'`); await page.until(`document.body.dataset.stop === '${stop}' && document.getElementById('splitter').title`, `the ${stop} stop`); };
+  const arrive = async (stop) => { await page.run(`location.href = '/?stop=${stop}'`); await page.until(`document.body.dataset.stop === '${stop}' && document.getElementById('splitter').title`, `the ${stop} stop`); };
   try {
     await page.size(1400, 800);
     await page.until(`document.getElementById('splitter').title && document.querySelector('.max[data-max="left"]').title`, 'the bar between the sides and the two buttons, each saying what it does');
@@ -593,7 +593,7 @@ test('the two sides of a stop are resized by the bar, either can have the whole 
 
 test('a text typed on a stop goes where the caret is, the colours stay under it, and nothing reads the text again over what is typed', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
-  const page = await openPage(`${BASE}/v2/stop-owl.html?frame=editor`);
+  const page = await openPage(`${BASE}/stop-owl.html?frame=editor`);
   // What the sheet of colours shows at a point: the line, and the character under it.
   const under = (x, y) => `(() => { const lines = [...document.querySelectorAll('.code-sheet .ln')]; const i = lines.findIndex((l) => { const r = l.getBoundingClientRect(); return r.top <= ${y} && r.bottom > ${y}; });
     const w = document.createTreeWalker(lines[i], NodeFilter.SHOW_TEXT); let n, col = 0, hit = -1;
@@ -627,7 +627,7 @@ test('a text typed on a stop goes where the caret is, the colours stay under it,
 
 test('the Excel stop has the download and a drop box on its own page, the footer has the buttons, and More does not offer Excel or OWL again', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
-  const page = await openPage(`${BASE}/v2/?stop=excel`);
+  const page = await openPage(`${BASE}/?stop=excel`);
   const hidden = (id) => `(!document.getElementById('${id}') || getComputedStyle(document.getElementById('${id}')).display === 'none')`;   // the model's header has no OWL group at all
   try {
     await page.size(1400, 800);
@@ -635,10 +635,10 @@ test('the Excel stop has the download and a drop box on its own page, the footer
     await page.until(`document.querySelectorAll('#stop-files [data-file]').length === 2`, 'the two buttons under the stop');
     assert.deepEqual(await page.run(`[${hidden('export')}, ${hidden('import-label')}, ${hidden('owl-menu')}]`), [true, true, true], 'More offers no Excel and no OWL: the stop has them');
     assert.equal(await page.run(`getComputedStyle(document.getElementById('linkml-menu')).display !== 'none'`), true, 'the rest of More is as it was');
-    await page.run(`location.href = '/v2/?stop=owl'`);
+    await page.run(`location.href = '/?stop=owl'`);
     await page.until(`document.body.dataset.stop === 'owl' && document.getElementById('owl-menu')`, 'the OWL stop');
     assert.equal(await page.run(hidden('owl-menu')), true, 'and More offers no OWL on the OWL stop either');
-    await page.run(`location.href = '/v2/?stop=excel'`);
+    await page.run(`location.href = '/?stop=excel'`);
     await page.until(inFrame('stop-editor', `d.getElementById('file-download')?.textContent`), 'the Excel stop again');
     // A file dropped on the box is handed to the one import: the header's own control sees it as a chosen file.
     assert.equal(await page.run(`(() => { const d = document.getElementById('stop-editor').contentDocument; window.handed = []; d.getElementById('import').addEventListener('change', (e) => window.handed.push(e.target.files[0]?.name)); const handed = new DataTransfer(); handed.items.add(new File(['not a workbook'], 'world.xlsx')); d.getElementById('drop').dispatchEvent(new DragEvent('drop', { bubbles: true, cancelable: true, dataTransfer: handed })); return true; })()`), true);
@@ -651,7 +651,7 @@ test('the Excel stop has the download and a drop box on its own page, the footer
 
 test('every grid keeps its first column in view when scrolled sideways, and remembers its table and where it was scrolled', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
-  const page = await openPage(`${BASE}/v2/?stop=postgres`);
+  const page = await openPage(`${BASE}/?stop=postgres`);
   const left = (expression) => inFrame('stop-editor', expression);
   const pinned = (cell) => `(() => { const w = d.querySelector('.gridwrap'), c = w.querySelector('${cell}'); return [Math.round(c.getBoundingClientRect().left - w.getBoundingClientRect().left), Math.round(w.scrollLeft), w.scrollWidth > w.clientWidth + 100]; })()`;
   try {
@@ -681,13 +681,13 @@ test('every grid keeps its first column in view when scrolled sideways, and reme
     await page.until(left(`d.querySelector('.gridwrap[data-scroll-key="tables:${other}"]')`), 'another table');
     assert.equal(await page.run(left(`Math.round(d.querySelector('.gridwrap').scrollLeft)`)), 0, 'which was not scrolled');
     // The ontology form's grid (its key column is hidden inside a stop: the next one is pinned) and the concept form's.
-    await page.run(`location.href = '/v2/?stop=ontology'`);
+    await page.run(`location.href = '/?stop=ontology'`);
     await page.until(left(`d.querySelector('#grid tbody td.pin') && d.querySelector('#grid tbody td.pin-next')`), 'the ontology form\'s grid, drawn with its pinned columns');
     await page.run(left(`(d.documentElement.classList.add('show-id'), true)`));
     assert.equal(await page.run(left(`getComputedStyle(d.querySelector('#grid tbody td.pin')).position`)), 'sticky', 'with its key column shown, the key is pinned');
     await page.run(left(`(d.documentElement.classList.remove('show-id'), true)`));
     assert.equal(await page.run(left(`getComputedStyle(d.querySelector('#grid tbody td.pin-next')).position`)), 'sticky', 'with it hidden, the next column is');
-    await page.run(`location.href = '/v2/?stop=concepts'`);
+    await page.run(`location.href = '/?stop=concepts'`);
     await page.until(left(`d.querySelector('#grid tbody td.pin-next')`), 'the concept form\'s grid');
     assert.equal(await page.run(left(`getComputedStyle(d.querySelector('#grid tbody td.pin-next')).position`)), 'sticky');
   } finally { await page.close(); app.stop(); }
@@ -696,7 +696,7 @@ test('every grid keeps its first column in view when scrolled sideways, and reme
 test('the Postgres stop: the world\'s tables as a database tool shows them, one table at a time, without the candidate rows nothing uses; a fact is a box of its row', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
   await app.api('POST', '/api/rules/chain/switch', { on: false });      // (every rule is on in version 1)
-  const page = await openPage(`${BASE}/v2/?stop=postgres`);
+  const page = await openPage(`${BASE}/?stop=postgres`);
   const left = (expression) => inFrame('stop-editor', expression);
   const show = (name) => page.run(left(`d.querySelector('#model-index [data-show-table="${name}"]').click() || true`));
   const listed = (name, count) => left(`d.querySelector('#model table.rows').dataset.table === '${name}' && d.querySelectorAll('#model table.rows tbody tr[data-key]').length === ${count}`);

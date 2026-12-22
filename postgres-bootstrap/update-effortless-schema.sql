@@ -695,7 +695,7 @@ COMMENT ON COLUMN rulebook_tools.form IS 'Which form of the rulebook the tool is
 -- Stops: The line of stops, where the app opens: the forms one rulebook is shown in, in walking order. Every stop is the same page: its own editor on the left, the world's graph on the right.
 -- ----------------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS stops (
-  stop_id                             TEXT                 PRIMARY KEY          -- Key of the stop; the address of its page names it (/v2/?stop=<StopId>).
+  stop_id                             TEXT                 PRIMARY KEY          -- Key of the stop; the address of its page names it (/?stop=<StopId>).
 );
 ALTER TABLE stops ADD COLUMN IF NOT EXISTS number INTEGER;                                          -- The stop's place in the line, from 1. The line returns to its first stop after its last.
 ALTER TABLE stops ADD COLUMN IF NOT EXISTS label TEXT;                                              -- The stop's name.
@@ -707,7 +707,7 @@ ALTER TABLE stops ADD COLUMN IF NOT EXISTS form TEXT;                           
 ALTER TABLE stops ADD COLUMN IF NOT EXISTS file_kind TEXT;                                          -- The kind of file the stop sends out and takes back (owl, linkml or excel); blank for a stop that is edited in place or only read.
 ALTER TABLE stops ADD COLUMN IF NOT EXISTS opens_alone TEXT;                                        -- Which side of the stop opens with the whole page, until a reader shares it out in this browser (left or right; blank for both sides). The Graph stop opens on its own left side, her page, because the world's graph on the right is a graph of the same world.
 COMMENT ON TABLE stops IS 'The line of stops, where the app opens: the forms one rulebook is shown in, in walking order. Every stop is the same page: its own editor on the left, the world''s graph on the right.';
-COMMENT ON COLUMN stops.stop_id IS 'Key of the stop; the address of its page names it (/v2/?stop=<StopId>).';
+COMMENT ON COLUMN stops.stop_id IS 'Key of the stop; the address of its page names it (/?stop=<StopId>).';
 COMMENT ON COLUMN stops.number IS 'The stop''s place in the line, from 1. The line returns to its first stop after its last.';
 COMMENT ON COLUMN stops.label IS 'The stop''s name.';
 COMMENT ON COLUMN stops.chip_label IS 'The stop''s name in the line of stops in the header, where there is little room.';
@@ -5982,7 +5982,7 @@ FROM rulebook_tools t;
 DROP VIEW IF EXISTS vw_stops CASCADE;
 CREATE VIEW vw_stops WITH (security_invoker = ON) AS
 SELECT
-  t.stop_id,                                                                    -- Key of the stop; the address of its page names it (/v2/?stop=<StopId>).
+  t.stop_id,                                                                    -- Key of the stop; the address of its page names it (/?stop=<StopId>).
   t.number,                                                                     -- The stop's place in the line, from 1. The line returns to its first stop after its last.
   t.label,                                                                      -- The stop's name.
   t.chip_label,                                                                 -- The stop's name in the line of stops in the header, where there is little room.

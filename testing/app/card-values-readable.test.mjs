@@ -31,7 +31,7 @@ const readBoxes = (page, thing, selector) => page.run(`(async () => {
 
 test('the Garage\'s card for Ann\'s car shows "dropped off at" whole', { timeout: 300000 }, async () => {
   const port = 43476, app = await startApp({ port, env: { RULEBOOK_PATH: world('anns-brakes.world.json') } });
-  const page = await openPage(`http://127.0.0.1:${port}/v2/garage/`);
+  const page = await openPage(`http://127.0.0.1:${port}/garage/`);
   try {
     await page.size(1800, 979);
     await page.until('window.garage?.plan() && document.querySelector(".vehicle .pencil, [data-thing=AnnsCar] .pencil")', 'the car and its pencil');
@@ -44,7 +44,7 @@ test('the Garage\'s card for Ann\'s car shows "dropped off at" whole', { timeout
 
 test('a Fair card shows "started riding at" whole', { timeout: 300000 }, async () => {
   const port = 43477, app = await startApp({ port, env: { RULEBOOK_PATH: world('family-fair.world.json') } });
-  const page = await openPage(`http://127.0.0.1:${port}/v2/fair/`);
+  const page = await openPage(`http://127.0.0.1:${port}/fair/`);
   try {
     await page.size(1500, 820);
     await app.api('POST', '/api/world/edit', { ops: [{ op: 'state', subject: 'Max', property: 'startedRidingAt', value: '2026-12-20T10:00:00Z' }] });
@@ -58,7 +58,7 @@ test('a Fair card shows "started riding at" whole', { timeout: 300000 }, async (
 
 test('the Garage\'s clock ring holds its whole word ("+30:00" ran past the ring)', { timeout: 300000 }, async () => {
   const port = 43476, app = await startApp({ port, env: { RULEBOOK_PATH: world('anns-brakes.world.json') } });
-  const page = await openPage(`http://127.0.0.1:${port}/v2/garage/`);
+  const page = await openPage(`http://127.0.0.1:${port}/garage/`);
   try {
     await page.size(1800, 979);
     await page.until('window.garage?.plan() && document.querySelector(".countdown.job .left")?.textContent', 'the ring and its word');

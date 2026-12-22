@@ -17,7 +17,7 @@ const centre = (selector) => `(() => { const r = document.querySelector('${selec
 // menu of what links the two comes next, as for an arrow dropped on somebody who is there.
 test('an arrow dropped on the empty canvas pops up the people list, as the plus does (not the whole world), and the one picked is linked from where it was drawn', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT + 1 });
-  const page = await openPage(`http://127.0.0.1:${PORT + 1}/v2/graph.html?frame=graph&backend=typescript`);
+  const page = await openPage(`http://127.0.0.1:${PORT + 1}/graph.html?frame=graph&backend=typescript`);
   try {
     await page.size(1300, 1100);
     await page.until(`document.querySelector('#graph [data-node="Martin"]')`, 'the graph');
@@ -44,7 +44,7 @@ test('an arrow dropped on the empty canvas pops up the people list, as the plus 
 // The plus on the graph's bar (owner, 2026-12-13: "a plus in the top right corner that JUST brings up the list of remaining portraits to add someone to the canvas").
 test('the plus on the graph bar lists the portraits nobody wears, and one click adds that person', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT + 4 });
-  const page = await openPage(`http://127.0.0.1:${PORT + 4}/v2/graph.html?frame=graph&backend=typescript`);
+  const page = await openPage(`http://127.0.0.1:${PORT + 4}/graph.html?frame=graph&backend=typescript`);
   try {
     await page.size(1300, 1000);
     await page.until(`document.querySelector('#graph [data-node="Martin"]') && document.getElementById('join-open')`, 'the graph and its plus');
@@ -70,7 +70,7 @@ test('the plus on the graph bar lists the portraits nobody wears, and one click 
 // The graph's own pointer is the page's: the browser's menu is never wanted over it.
 test('an edge drawn with the right button leaves the browser\'s own menu out of it, and its menu is there at the drop', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT + 2 });
-  const page = await openPage(`http://127.0.0.1:${PORT + 2}/v2/graph.html?frame=graph&backend=typescript`);
+  const page = await openPage(`http://127.0.0.1:${PORT + 2}/graph.html?frame=graph&backend=typescript`);
   try {
     await page.size(1300, 1100);
     await page.until(`document.querySelector('#graph [data-node="Martin"]')`, 'the graph');
@@ -113,7 +113,7 @@ test('a name typed as the object of a fact that is a portrait nobody wears is th
 // before completing it)"): the first click only asks, Cancel leaves the world as it was, and Yes takes everybody out.
 test('the plus\'s list ends with Everyone leaves the world, which asks first and only Yes empties the world', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT + 5 });
-  const page = await openPage(`http://127.0.0.1:${PORT + 5}/v2/graph.html?frame=graph&backend=typescript`);
+  const page = await openPage(`http://127.0.0.1:${PORT + 5}/graph.html?frame=graph&backend=typescript`);
   const people = async () => (await worldOf(app)).individuals.length;
   try {
     await page.size(1300, 1000);
@@ -143,7 +143,7 @@ test('the plus\'s list ends with Everyone leaves the world, which asks first and
 // pop up"): the same ask, the same Cancel, the same Yes.
 test('the settings\' list ends with Everyone leaves the world as well, which asks first and only Yes empties the world', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT + 6 });
-  const page = await openPage(`http://127.0.0.1:${PORT + 6}/v2/graph.html?frame=graph&backend=typescript`);
+  const page = await openPage(`http://127.0.0.1:${PORT + 6}/graph.html?frame=graph&backend=typescript`);
   const people = async () => (await worldOf(app)).individuals.length;
   try {
     await page.size(1300, 1000);

@@ -21,7 +21,7 @@ function familyFair() {
 test('every point of a seated rider\'s body picks the rider, on the Big Wheel, the Merry-go-round and the Comet', { timeout: 300000 }, async () => {
   const port = 43445, app = await startApp({ port, engine: 'typescript', env: { RULEBOOK_PATH: familyFair() } });
   const edit = (...ops) => app.api('POST', '/api/world/edit', { ops });
-  const page = await openPage(`http://127.0.0.1:${port}/v2/fair/`);
+  const page = await openPage(`http://127.0.0.1:${port}/fair/`);
   try {
     await page.size(1500, 820);
     await page.until('window.fair?.plan() && document.querySelectorAll(".ride").length === 3', 'the fair');

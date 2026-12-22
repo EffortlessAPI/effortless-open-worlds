@@ -18,7 +18,7 @@ const card = `!!document.querySelector('.dag-hovercard-shell .dag-hovercard')`;
 
 test('the badge\'s card waits a second under the pointer, opens at once on a click, and no value says how to use it', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT });
-  const page = await openPage(`http://127.0.0.1:${PORT}/v2/graph.html?frame=graph&backend=typescript`);
+  const page = await openPage(`http://127.0.0.1:${PORT}/graph.html?frame=graph&backend=typescript`);
   try {
     await page.size(1300, 900);
     await page.until(`document.querySelectorAll(${JSON.stringify(ICON)}).length > 3 && window.EffortlessExplainer && document.querySelector(${JSON.stringify(ICON)} + '.dag-cell, ' + ${JSON.stringify(ICON)}.replace('.why-icon', '.why-icon.dag-cell'))`, 'what follows, with the explainer\'s marks');
