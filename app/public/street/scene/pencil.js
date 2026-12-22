@@ -26,7 +26,14 @@ export function pencil(parent, { x, y, label, open, r = 10, title = null }) {
   mk('title', {}, g).textContent = title ?? `Edit ${label}`;
   let wait = null;
   const go = () => { clearTimeout(wait); open(g); };
-  g.addEventListener('pointerenter', () => { clearTimeout(wait); wait = setTimeout(go, 220); });
+  // (pointed at for a moment means the pointer came to rest on it: a pencil on something moving, a train, that slides under a pointer resting
+  // elsewhere is not pointed at, and opens nothing; owner, 2026-12-22, the Valley Flyer film: Old Bess's card opened as she ran under the pointer)
+  const where = () => { const r = g.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; };
+  g.addEventListener('pointerenter', () => {
+    clearTimeout(wait);
+    const at = where();
+    wait = setTimeout(() => { const now = where(); if (Math.hypot(now.x - at.x, now.y - at.y) < 4) go(); }, 220);
+  });
   g.addEventListener('pointerleave', () => clearTimeout(wait));
   g.addEventListener('pointerdown', (e) => { e.stopPropagation(); e.preventDefault(); go(); });
   g.addEventListener('click', (e) => e.stopPropagation());              // the press opened it: the click after it picks nothing

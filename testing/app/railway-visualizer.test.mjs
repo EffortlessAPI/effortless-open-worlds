@@ -92,6 +92,21 @@ test('The Valley Line: six stations and the track between them drawn once; a sta
     await page.run('window.railway.hold(false)');
     assert.ok(Math.abs(out) > 6 && Math.abs(back) > 6 && Math.sign(out) !== Math.sign(back), `out on one line, back on the other (${out.toFixed(1)}, ${back.toFixed(1)} from the middle)`);
 
+    // A train running under a pointer that rests on the map opens no card: its pencil slides under the pointer, nobody pointed at it (owner, 2026-12-22,
+    // the Valley Flyer film: Old Bess's card opened as she ran under the pointer). Pointed at while it stands, its card opens as before.
+    const flyerPen = `(() => { const r = document.querySelector('.train[data-train="ValleyFlyer"] .pencil').getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; })()`;
+    let ahead = null;
+    for (let i = 0; i < 40 && !ahead; i++) {
+      const a = await page.run(flyerPen); await new Promise((r) => setTimeout(r, 120)); const b = await page.run(flyerPen);
+      const d = Math.hypot(b.x - a.x, b.y - a.y);
+      if (d > 4) ahead = { x: b.x + (b.x - a.x) / d * 14, y: b.y + (b.y - a.y) / d * 14 };
+    }
+    assert.ok(ahead, 'the Valley Flyer moving');
+    await page.hover(ahead.x, ahead.y);
+    await new Promise((r) => setTimeout(r, 1500));
+    assert.equal(await page.run('!!document.getElementById("card-pop") && !document.getElementById("card-pop").hidden'), false, 'no card opened by a train running under the pointer');
+    await page.hover(5, 895);
+
     // A click on Millbrook picks it: every station the world says it can reach lights up.
     const mill = await page.run(box('.station[data-station="Millbrook"] .board'));
     await page.click(mill.x, mill.y);
