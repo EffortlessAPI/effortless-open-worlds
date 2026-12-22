@@ -9,7 +9,8 @@
 //   Council       a council member (councillor), seated in the chamber; a mayor (mayor) among them in the high chair; the ward each sits for (sitsFor), and
 //                 the councillor a ward has (hasCouncillor: who its banner names)
 //   Ballot        a candidate (candidate) on the results board with the world's count of their votes (count), who votes for whom (votesFor), who a
-//                 candidate is voted for by (votedBy) and who is elected (elected); the least count to be elected is the definition's own (MinCount)
+//                 candidate is voted for by (votedBy), who has the most votes so far (leading), who shares the most votes with another (tied) and who is
+//                 elected (elected: the most votes once the polls have closed). How many votes it takes to win is nowhere: it is not known until the polls close.
 //   Constituency  a resident (resident) on the square, in the ward they live in (livesIn), with whom the world says represents them (representedBy)
 //   Ordinance     a regulation (regulation) on the town's notice board, what it says (says), when it takes effect (effective), whether it is in force
 //                 (inForce) and where it applies (appliesIn); a business (business) on the square, in its ward (inWard), with each regulation it is subject to
@@ -28,7 +29,7 @@ export function townHallPlan(view, bindings) {
   const T = {
     capitol: term('Capitol', 'capitol'), closesAt: term('Capitol', 'closesAt'), closed: term('Capitol', 'closed'), closeCountdown: term('Capitol', 'countdown'),
     councillor: term('Council', 'councillor'), mayor: term('Council', 'mayor'), sitsFor: term('Council', 'sitsFor'), hasCouncillor: term('Council', 'hasCouncillor'), ward: term('Council', 'ward'),
-    candidate: term('Ballot', 'candidate'), votesFor: term('Ballot', 'votesFor'), votedBy: term('Ballot', 'votedBy'), count: term('Ballot', 'count'), elected: term('Ballot', 'elected'),
+    candidate: term('Ballot', 'candidate'), votesFor: term('Ballot', 'votesFor'), votedBy: term('Ballot', 'votedBy'), count: term('Ballot', 'count'), leading: term('Ballot', 'leading'), tied: term('Ballot', 'tied'), elected: term('Ballot', 'elected'),
     resident: term('Constituency', 'resident'), livesIn: term('Constituency', 'livesIn'), representedBy: term('Constituency', 'representedBy'),
     regulation: term('Ordinance', 'regulation'), business: term('Ordinance', 'business'), inWard: term('Ordinance', 'inWard'), appliesIn: term('Ordinance', 'appliesIn'),
     subjectTo: term('Ordinance', 'subjectTo'), effective: term('Ordinance', 'effective'), inForce: term('Ordinance', 'inForce'), says: term('Ordinance', 'says'),
@@ -80,9 +81,8 @@ export function townHallPlan(view, bindings) {
   });
   for (const b of businesses) b.subjectTo = objects(T.subjectTo, b.id).filter((r) => regulations.some((x) => x.id === r));
   const candidates = view.individuals.filter((i) => is(i.id, T.candidate)).map((i) => ({
-    ...face(i.id), count: valueOf(T.count, i.id), voters: objects(T.votedBy, i.id), elected: is(i.id, T.elected), onSteps: onSteps.has(i.id),
+    ...face(i.id), count: valueOf(T.count, i.id), voters: objects(T.votedBy, i.id), leading: is(i.id, T.leading), tied: is(i.id, T.tied), elected: is(i.id, T.elected), onSteps: onSteps.has(i.id),
   }));
-  const definition = view.definitions?.find((d) => d.ClassDefinitionId === T.elected) ?? null;
   // Everybody drawn as a person can vote: each vote is the world's votesFor link, as it holds (stated by the voter).
   const persons = [...councillors.map((c) => c.id), ...residents.map((r) => r.id), ...[...onSteps]];
   const votes = view.links.filter((l) => l.property === T.votesFor && persons.includes(l.subject) && candidates.some((c) => c.id === l.object))
@@ -99,7 +99,7 @@ export function townHallPlan(view, bindings) {
     terms: T, capitols, wards, councillors, residents, candidates, onSteps: [...onSteps], businesses, regulations, votes, persons,
     // who the world says contradicts itself (a Ward that is, stated or concluded, also a Person): the picture marks each in red; the world's checks, read as they are
     clashes: [...new Set((view.checks ?? []).map((c) => String(c.subject)))].sort(),
-    toBeElected: definition?.MinCount ?? null, carried, carriedKinds: [...kinds.values()],
+    carried, carriedKinds: [...kinds.values()],
     none: !capitols.length && !councillors.length && !residents.length && !candidates.length && !regulations.length && !businesses.length,
   };
 }

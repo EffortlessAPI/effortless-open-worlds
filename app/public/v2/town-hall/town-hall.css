@@ -35,8 +35,12 @@ h1 { margin: 0; font-size: 1.35rem; }
 .board-count.unknown { fill: #8a96a3; font-size: 14px; }
 .board-bar { transition: width 0.8s cubic-bezier(.3,1.4,.5,1); }
 .board-row.drop .row-bg { fill: rgb(255 216 74 / 0.35); stroke: #ffd84a; stroke-width: 3; stroke-dasharray: 8 5; }
-.threshold { stroke: #ff6b6b; stroke-width: 2; stroke-dasharray: 5 4; }
-.threshold-words { font: 700 10px Figtree, system-ui, sans-serif; fill: #ffb3b3; text-anchor: middle; }
+.board-tag text { font: 900 11px Figtree, system-ui, sans-serif; letter-spacing: 1.5px; text-anchor: middle; }
+.board-tag.leading rect { fill: #2fb57a; stroke: #14684a; stroke-width: 1.5; } .board-tag.leading text { fill: #04301f; }
+.board-tag.tied rect { fill: #b9c4d0; stroke: #5b6b7d; stroke-width: 1.5; } .board-tag.tied text { fill: #1c2a3a; }
+.board-row.leading .board-bar { filter: drop-shadow(0 0 4px #2fb57a); }
+.board-polls { font: 800 12px Figtree, system-ui, sans-serif; letter-spacing: 1px; fill: #ffd84a; text-anchor: middle; }
+.board-polls.closed { fill: #ff8f8f; }
 .elected-ribbon rect { fill: #f2b01e; stroke: #8a5a06; stroke-width: 1.5; }
 .elected-ribbon text { font: 900 11px Figtree, system-ui, sans-serif; letter-spacing: 1.5px; fill: #5a3a06; text-anchor: middle; }
 .elected-ribbon { animation: pulse 1.4s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 50%; }

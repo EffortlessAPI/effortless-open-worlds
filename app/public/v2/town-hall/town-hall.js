@@ -212,8 +212,8 @@ function drawCapitol(capitol) {
 }
 const seatX = (id) => { const p = placesNow?.get(id); return p?.where === 'chamber' ? p.x : null; };
 
-// The results board: one row a candidate, with their picture, their name, a bar as long as the world's own count, the count, and the definition's own
-// least count to be elected marked across the bars. A row is where a voter is dropped.
+// The results board: one row a candidate, with their picture, their name, a bar as long as the world's own count, the count, and what the world says of the
+// race: LEADING, TIED, and ELECTED only once the polls have closed; under the rows, when they close. No line marks a number of votes to win: it is not known. A row is where a voter is dropped.
 function drawBoard() {
   const g = mk('g', { class: 'board' }, layers.things), b = BOARD, rows = plan.candidates.length, h = 70 + rows * b.row;
   for (const lx of [b.x + 40, b.x + b.w - 40]) mk('rect', { x: lx - 5, y: b.y + h, width: 10, height: PLAZA - b.y - h + 6, fill: '#3b3f46' }, g);
@@ -221,10 +221,10 @@ function drawBoard() {
   mk('rect', { x: b.x, y: b.y, width: b.w, height: h, rx: 6, fill: 'url(#board)' }, g);
   const title = mk('text', { class: 'board-title', x: b.x + b.w / 2, y: b.y + 26 }, g); title.textContent = words('hall-results');
   for (let i = 0; i < 9; i++) mk('circle', { class: 'bulb', cx: b.x + 18 + i * ((b.w - 36) / 8), cy: b.y + 40, r: 2.4, fill: i % 2 ? '#ffd84a' : '#ff6b6b' }, g);
-  const max = Math.max(3, (plan.toBeElected ?? 0) + 1, ...plan.candidates.map((c) => Number(c.count) || 0));
+  const max = Math.max(3, ...plan.candidates.map((c) => Number(c.count) || 0));
   const barX = b.x + 132, barW = b.w - 132 - 54, unit = barW / max;
   plan.candidates.forEach((c, i) => {
-    const y = b.y + 54 + i * b.row, row = mk('g', { class: `board-row${c.elected ? ' elected' : ''}`, 'data-candidate': c.id }, g);
+    const y = b.y + 54 + i * b.row, row = mk('g', { class: `board-row${c.elected ? ' elected' : c.leading ? ' leading' : c.tied ? ' tied' : ''}`, 'data-candidate': c.id }, g);
     mk('rect', { class: 'row-bg', x: b.x + 6, y, width: b.w - 12, height: b.row - 6, rx: 6, fill: i % 2 ? '#22303f' : '#2a394b' }, row);
     const head = mk('g', { transform: `translate(${b.x + 28} ${y + 25})` }, row);
     mk('circle', { r: 17, fill: '#fff', stroke: colorOf(c.id), 'stroke-width': 3 }, head);
@@ -246,10 +246,18 @@ function drawBoard() {
     const tt = mk('text', { y: 3.5 }, rib); tt.textContent = words('hall-elected');
     for (let k = 0; k < 8; k++) mk('rect', { class: 'confetti', x: b.x + 130 + k * 24, y: y - 2, width: 5, height: 8, fill: PAINT[k % PAINT.length], style: `animation-delay:${-k * 0.33}s` }, row);
   });
-  if (plan.toBeElected != null) {
-    const x = barX + plan.toBeElected * unit;
-    mk('line', { class: 'threshold', x1: x, x2: x, y1: b.y + 50, y2: b.y + 50 + rows * b.row }, g);
-    const tt = mk('text', { class: 'threshold-words', x, y: b.y + 60 + rows * b.row + 2 }, g); tt.textContent = words('hall-threshold', { n: plan.toBeElected });
+  // What the race is as it stands: who leads or ties (the world's classes), and when the polls close (the world's value). Nobody is elected until they have.
+  plan.candidates.forEach((c, i) => {
+    if (c.elected || !(c.leading || c.tied)) return;
+    const y = b.y + 54 + i * b.row, row = g.querySelector(`.board-row[data-candidate="${CSS.escape(c.id)}"]`);
+    const at = mk('g', { transform: `translate(${b.x + 78} ${y + 44})` }, row), tag = mk('g', { class: `board-tag ${c.leading ? 'leading' : 'tied'}`, 'data-tag': c.id }, at);
+    mk('rect', { x: -32, y: -8, width: 64, height: 15, rx: 3 }, tag);
+    const tt = mk('text', { y: 3.5 }, tag); tt.textContent = words(c.leading ? 'hall-leading' : 'hall-tied');
+  });
+  const hall = plan.capitols.find((c) => c.closesAt || c.closed);
+  if (hall) {
+    const t = mk('text', { class: `board-polls${hall.closed ? ' closed' : ''}`, x: b.x + b.w / 2, y: b.y + h - 14 }, g);
+    t.textContent = hall.closed ? words('hall-polls-closed') : words('hall-polls-open', { time: clockWords(Date.parse(hall.closesAt)) });
   }
 }
 

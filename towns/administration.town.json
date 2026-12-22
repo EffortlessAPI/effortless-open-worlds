@@ -4370,6 +4370,16 @@
     [
       "Ballot",
       "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#LeadingCandidate"
+    ],
+    [
+      "Ballot",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#TiedCandidate"
+    ],
+    [
+      "Ballot",
+      "supportsTerm",
       "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#ElectedCandidate"
     ],
     [
@@ -4391,6 +4401,16 @@
       "Ballot",
       "binds",
       "count=voteCount"
+    ],
+    [
+      "Ballot",
+      "binds",
+      "leading=LeadingCandidate"
+    ],
+    [
+      "Ballot",
+      "binds",
+      "tied=TiedCandidate"
     ],
     [
       "Ballot",
