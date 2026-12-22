@@ -41,7 +41,7 @@ test('the world works out the job on its own clock, on every engine: promised by
     for (const engine of ['typescript', 'postgres', 'owl']) {
       const t = await ask(port, engine, 'GET', '/api/world');
       assert.equal(new Date(value(t, 'AnnsCar', 'promisedBy')).toISOString(), '2026-12-21T11:15:00.000Z', `${engine}: dropped off at 11:00, quoted fifteen minutes`);
-      assert.equal(Number(value(t, 'AnnsCar', 'secondsPastPromise')), 1800, `${engine}: the world's clock stands at 11:45`);
+      assert.equal(Number(value(t, 'AnnsCar', 'minutesPastPromise')), 30, `${engine}: the world's clock stands at 11:45`);
       assert.equal(Number(value(t, 'AnnsCar', 'minutesOfWork')), 70, `${engine}: the work in its four steps`);
       assert.deepEqual(are(t, 'Overdue'), ['AnnsCar'], engine);
       assert.deepEqual(are(t, 'Fuming'), ['Ann'], `${engine}: Ann owns an overdue car`);
@@ -53,7 +53,7 @@ test('the world works out the job on its own clock, on every engine: promised by
     // Wound back to 11:05, the promise is ten minutes ahead and nobody is fuming.
     await edit(port, { op: 'clock', at: '2026-12-21T11:05:00Z' });
     let t = await ask(port, null, 'GET', '/api/world');
-    assert.equal(Number(value(t, 'AnnsCar', 'secondsPastPromise')), -600);
+    assert.equal(Number(value(t, 'AnnsCar', 'minutesPastPromise')), -10);
     assert.deepEqual(are(t, 'Fuming'), []);
     await edit(port, { op: 'clock', at: '2026-12-21T11:45:00Z' });
 

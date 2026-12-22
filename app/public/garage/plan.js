@@ -10,7 +10,7 @@
 //   Hoist          a vehicle repaired by somebody who uses a car lift (lift) is up on the lift, and so is a vehicle stated to be up on one (raisedOn), whoever
 //                  repairs it or nobody; a vehicle the world concludes is ready to go (JobClock's readyToGo) comes down off it
 //   JobClock       a job on the world's clock: how many minutes it was quoted (quoted), when it was dropped off and promised by (droppedOff, promisedBy), how
-//                  many seconds past the promise the world's clock is (pastPromise: below zero, still to come), whether it is late (late), the minutes of
+//                  many seconds past the promise the world's clock is (pastPromise, the world's minutes made seconds: below zero, still to come), whether it is late (late), the minutes of
 //                  work in its steps (work); a vehicle the world concludes is not safe to drive (notSafe) or ready to go (readyToGo)
 //   WaitingRoom    a customer (customer) waits by the bay the world says they wait by (waitsBy), or in the lot; one the world concludes is fuming or
 //                  furious (fuming, furious) is drawn so
@@ -59,7 +59,7 @@ export function garagePlan(view, bindings) {
   const vehicles = claim(T.vehicle).map((id) => {
     const v = { ...face(id), kind: is(id, T.truck) ? 'truck' : is(id, T.car) ? 'car' : 'vehicle', plate: valueOf(T.plate, id), problem: valueOf(T.problem, id), brandNew: valueOf(T.brandNew, id) === 'true', bay: null, crowded: null, mechanics: [], lift: null,
       // (the job on the world's clock: the world's own values and classes, read as they are; null where the world says nothing)
-      job: { quoted: number(T.quoted, id), droppedOff: valueOf(T.droppedOff, id), promisedBy: valueOf(T.promisedBy, id), pastPromise: number(T.pastPromise, id),
+      job: { quoted: number(T.quoted, id), droppedOff: valueOf(T.droppedOff, id), promisedBy: valueOf(T.promisedBy, id), pastPromise: number(T.pastPromise, id) == null ? null : number(T.pastPromise, id) * 60,
         late: valueOf(T.late, id) === 'true', work: number(T.work, id), notSafe: is(id, T.notSafe), readyToGo: is(id, T.readyToGo) } };
     // In the first bay it is parked in that holds no other vehicle; a bay that holds one already leaves it in the lot (and says so).
     for (const b of objects(T.parkedIn, id)) {

@@ -4825,7 +4825,7 @@
     [
       "JobClock",
       "requiresTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#secondsPastPromise"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#minutesPastPromise"
     ],
     [
       "JobClock",
@@ -4880,7 +4880,7 @@
     [
       "JobClock",
       "binds",
-      "pastPromise=secondsPastPromise"
+      "pastPromise=minutesPastPromise"
     ],
     [
       "JobClock",
