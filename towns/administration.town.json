@@ -3735,7 +3735,7 @@
     [
       "OntologyEditor",
       "hasPage",
-      "/v1/admin.html?frame=editor"
+      "/admin.html?frame=editor"
     ],
     [
       "OntologyEditor",
@@ -3785,7 +3785,7 @@
     [
       "ConceptEditor",
       "hasPage",
-      "/v1/concepts.html?frame=editor"
+      "/concepts.html?frame=editor"
     ],
     [
       "ConceptEditor",
@@ -3885,7 +3885,7 @@
     [
       "RulebookEditor",
       "hasPage",
-      "/v1/editor.html?form=tables&frame=editor"
+      "/editor.html?form=tables&frame=editor"
     ],
     [
       "RulebookEditor",

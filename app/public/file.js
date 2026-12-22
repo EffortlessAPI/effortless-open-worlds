@@ -21,7 +21,7 @@
     tables: { file: '/town-tables/effortless-rulebook.rulebook.json', live: '/api/tables/rulebook.json' },
   };
   // The header every page wears: the four tabs, Save, the engine, and More for this file's form.
-  const H = window.RulebookAdmin.header({ el: $('app-header'), step: 0, form: FORMS[form] ? form : 'ontology' });
+  const H = window.RulebookAdmin.header({ el: $('app-header'), form: FORMS[form] ? form : 'ontology' });
   let texts = {};
   const T = (key, values) => {
     if (texts[key] == null) throw new Error(`The rulebook has no page text "${key}": the app was started before this page was made, so stop it and start it again (./start.sh)`);

@@ -9,6 +9,7 @@
 // row-level security, and only a statement run that way is let through. Who may see what is decided HERE, in the WHERE of each
 // statement and by the callers in server.js (a person's own towns; a template, an admin's town at its newest, is everybody's to read), never by the page.
 import crypto from 'node:crypto';
+import { upgraded } from './upgrades.mjs';
 import { openTable } from './dbtable.mjs';
 
 const USERS = ['AppUserId', 'EmailAddress', 'DisplayName', 'AppRole', 'IsActive'];
@@ -118,7 +119,7 @@ export function createPeople({ databaseUrl, run, adminRole }) {
       const { v } = await names();
       const found = await rows(`SELECT ${v.col.RowsJson} AS rows FROM ${v.view} WHERE ${v.col.RulebookVersionId} = $1`, [key]);
       if (found.length !== 1) throw new Error('There is no such version');
-      return JSON.parse(found[0].rows);
+      return upgraded(JSON.parse(found[0].rows));       // (in today's words: upgrades.mjs)
     },
     // A version kept in a town: the next number there. Rows that say what a version of that town says already are that version.
     async record({ town, name, hash, baseNumber, engine, rows: kept }) {

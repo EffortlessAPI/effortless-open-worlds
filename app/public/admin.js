@@ -13,7 +13,7 @@
   const hasStatus = (table) => !!table && table.fields.some((f) => f.name === 'Holds' && !f.stored);
   // The header every page wears: the four tabs, Save, the engine, and More for the ontology form.
   const H = window.RulebookAdmin.header({
-    el: $('app-header'), step: 2, form: 'ontology',
+    el: $('app-header'), form: 'ontology',
     onEngine: async () => { if ($('show-computed').checked) await loadTable(current); },
     reload: async () => { await loadTables(); if (current) await loadTable(current); },
   });

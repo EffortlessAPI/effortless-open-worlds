@@ -56,7 +56,7 @@ test('the door: nobody is answered before they sign in; anybody with an email jo
     assert.deepEqual(Object.keys(health.door.words).filter((k) => /^landing-short-\d+-url$/.test(k)).length, 3, 'three shorts');
     assert.equal((await stranger.ask('GET', '/api/home')).status, 401, 'home needs somebody');
     assert.equal((await stranger.ask('GET', '/api/versions')).status, 401);
-    for (const page of ['/', '/v2/', '/v1/index.html', '/versions.html', '/admin.html']) assert.deepEqual([(await stranger.ask('GET', page)).status, (await stranger.ask('GET', page)).location], [302, '/towns'], `${page} is home`);
+    for (const page of ['/', '/v2/', '/versions.html', '/admin.html']) assert.deepEqual([(await stranger.ask('GET', page)).status, (await stranger.ask('GET', page)).location], [302, '/towns'], `${page} is home`);
     assert.equal((await stranger.ask('GET', '/towns')).status, 200);
     assert.deepEqual([(await stranger.ask('GET', '/v2/towns.html')).status, (await stranger.ask('GET', '/v2/towns.html')).location], [302, '/towns'], 'home of before goes home');
     assert.equal((await stranger.ask('POST', '/api/auth/simulated/sign-in', { email: 'nobody@example.org' })).status, 403, 'an address nobody joined with is not let in');

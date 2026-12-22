@@ -402,10 +402,9 @@ body.admin.concepts { --fx: var(--concept); --fx-soft: var(--concept-soft); }
 .j-punct { color: var(--j-punct); }
 
 /* ---- The header every page wears (RulebookAdmin.header in admin-shared.js) ----
-   One Effortless band, on every page of both apps, in a colour the pages under it never use: the mark and the
-   app's name, the engine, the version with Save, More; under them the app's way round (the line of stops, or the
-   four tabs). The line of stops wears it in indigo, the previous app in deep teal (data-app). Under the band, the
-   tray. It stays at the top while the page scrolls. */
+   One Effortless band, on every page, in a colour the pages under it never use: the mark and the app's name, the
+   engine, the version with Save, More; under them the row of views. Under the band, the tray. It stays at the top
+   while the page scrolls. */
 .app-header { --fx: var(--fx-base); --fx-soft: var(--fx-base-soft); position: sticky; top: 0; z-index: 30;
   background: var(--snow); border-bottom: 1px solid var(--line); box-shadow: 0 6px 16px -14px rgb(0 0 0 / 0.5); }
 .app-header[data-form="ontology"] { --form: var(--onto); --form-soft: var(--onto-soft); }
@@ -413,7 +412,6 @@ body.admin.concepts { --fx: var(--concept); --fx-soft: var(--concept-soft); }
 .app-header[data-form="sdlaf"] { --form: var(--sdlaf); --form-soft: var(--sdlaf-soft); }
 .band { --band: #1d1670; --band-2: #4534c4; --spark: #ffc857; --glass: rgb(255 255 255 / 0.14); --edge: rgb(255 255 255 / 0.4);
   background: linear-gradient(100deg, var(--band), var(--band-2)); color: #fff; border-bottom: 3px solid var(--spark); }
-.app-header[data-app="v1"] .band { --band: #0c2a33; --band-2: #17635a; }
 .hdr-in { padding: 8px 16px 9px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
 .app-header button { padding: 5px 12px; font-size: 0.88rem; border-radius: 9px; }
 .app-header .buttonish { padding: 5px 12px; font-size: 0.88rem; border-radius: 9px; border-color: var(--fx); }
@@ -433,9 +431,6 @@ body.admin.concepts { --fx: var(--concept); --fx-soft: var(--concept-soft); }
 .more-engine .bar-settings { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 4px 0; }
 .more-engine .hint { margin: 4px 0 0; }
 .brand:hover .brand-app { color: #fff; text-decoration: underline; }
-/* On the previous app: the way to the line of stops, where the app opens. */
-.app-header .to-v2 { padding: 3px 12px; border-radius: 999px; background: var(--spark); color: #1d1670; font-weight: 700; font-size: 0.85rem; white-space: nowrap; }
-.to-v2:hover { background: #fff; }
 /* Administration, for an admin: The Platform, the catalog as a world (the header's entry, and home's) */
 .app-header .admin-entry, .front-band .admin-entry { padding: 4px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.45); background: rgba(255,255,255,0.12); color: #fff; font-weight: 700; font-size: 0.82rem; white-space: nowrap; text-decoration: none; }
 .app-header .admin-entry:hover, .front-band .admin-entry:hover { background: rgba(255,255,255,0.26); }
@@ -449,17 +444,11 @@ body.admin.concepts { --fx: var(--concept); --fx-soft: var(--concept-soft); }
 
 .hdr-actions { margin-left: auto; display: flex; align-items: center; gap: 10px; flex: none; }
 .band .steps { flex: 1 1 100%; }
-.band .steps .steps-label { color: rgb(255 255 255 / 0.78); }
 .band .steps .step { border-color: var(--edge); }
 .band .steps .step.here { box-shadow: 0 0 0 2px #fff; }
-.band .steps .coin-group, .band .steps .down-the-line { border-color: var(--edge); }
-.band .steps .flip { color: rgb(255 255 255 / 0.85); }
-.band .steps .flip:hover { color: #fff; background: var(--glass); }
-.band .steps .changed { background: var(--spark); box-shadow: 0 0 0 2px var(--band); }
 /* What stands on the band is glass: white words, a pale edge. What opens from it (a menu) is a panel again. */
-.app-header .band .bar > button, .app-header .band button.peek-button { background: var(--glass); border-color: var(--edge); color: #fff; }
-.app-header .band .bar > button:hover, .app-header .band button.peek-button:hover { background: rgb(255 255 255 / 0.26); }
-.app-header .band button.peek-button[aria-pressed="true"] { background: #fff; color: var(--band); }
+.app-header .band .bar > button { background: var(--glass); border-color: var(--edge); color: #fff; }
+.app-header .band .bar > button:hover { background: rgb(255 255 255 / 0.26); }
 .band .bar { border-left: 0; padding: 0 0 0 6px; }
 .band .engine-label, .band .engine-timing { color: rgb(255 255 255 / 0.8); }
 .band .bar .switch { background: var(--glass); border-color: transparent; }
@@ -469,28 +458,13 @@ body.admin.concepts { --fx: var(--concept); --fx-soft: var(--concept-soft); }
 .bar .switch > button .ms { font-weight: 500; font-size: 0.78em; opacity: 0.75; margin-left: 2px; }
 .band .pop-body { color: var(--ink); }
 
-/* The tabs: the one you are on is filled with its form's colour; a dot says its rows changed since you looked. */
+/* The row of views: the one you are on is filled. (Its looks on the band are /v2/stops.css.) */
 .steps { display: flex; align-items: center; gap: 6px 6px; min-width: 0; flex-wrap: wrap; }
-.steps .steps-label { color: var(--quiet); font-size: 0.85rem; margin-right: 2px; white-space: nowrap; }
 .steps .step { --tab: var(--ink); position: relative; display: inline-flex; align-items: center; padding: 6px 14px; min-height: 36px; border: 1px solid var(--line);
   border-radius: 999px; text-decoration: none; color: var(--ink); background: var(--panel); white-space: nowrap; }
-.steps .step.t2 { --tab: var(--onto); }
-.steps .step.t3 { --tab: var(--concept); }
-.steps .step.t4 { --tab: var(--sdlaf); }
-.steps .step.t5 { --tab: var(--owl); }
-/* The coin: her explainer and the town, its two faces, with Flip between them; the forms down the line after it. */
-.steps .coin-group { display: inline-flex; align-items: center; gap: 4px; padding: 3px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel-soft, transparent); }
-.steps .flip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; min-height: 30px; border-radius: 999px; color: var(--quiet); text-decoration: none; font-size: 0.85rem; white-space: nowrap; }
-.steps .flip:hover { color: var(--ink); background: var(--line); }
-.steps .flip .coin { width: 16px; height: 16px; border-radius: 50%; background: linear-gradient(90deg, var(--ink) 50%, var(--sdlaf) 50%); box-shadow: 0 0 0 1px var(--line); transition: transform .4s; }
-.steps .flip:hover .coin { transform: rotateY(180deg); }
-.steps .down-the-line { display: inline-flex; align-items: center; gap: 6px; margin-left: 10px; padding-left: 12px; border-left: 1px dashed var(--line); }
 .steps a.step:hover { border-color: var(--tab); color: var(--tab); }
 .steps .step.here { border-color: var(--tab); background: var(--tab); color: var(--on-accent); }
-.steps .step.t1.here { color: var(--panel); }
-.steps a.step.related { box-shadow: inset 0 -3px 0 var(--tab); }
 .steps b { font-family: var(--display); font-weight: 600; font-size: 0.95rem; }
-.steps .changed { position: absolute; top: 3px; right: 6px; width: 8px; height: 8px; border-radius: 50%; background: var(--fx-base); box-shadow: 0 0 0 2px var(--panel); }
 
 /* Row 2: which engine computes. Its edge wears the colour of the tab's form. */
 .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 3px 8px 3px 10px; border-left: 4px solid var(--form, var(--fx)); }
@@ -500,21 +474,6 @@ body.admin.concepts { --fx: var(--concept); --fx-soft: var(--concept-soft); }
 .bar #compare { padding: 3px 12px; }
 
 /* The picture of her page, beside any other tab. */
-.peek-button { display: inline-flex; align-items: center; gap: 6px; }
-.peek-icon { width: 14px; height: 11px; border: 2px solid currentColor; border-radius: 3px; position: relative; }
-.peek-icon::after { content: ""; position: absolute; right: 1px; top: 1px; width: 4px; height: 5px; background: currentColor; border-radius: 1px; }
-.app-header .peek-button[aria-pressed="true"] { background: var(--fx); color: var(--on-accent); }
-.peek-panel { position: fixed; z-index: 25; right: 16px; top: calc(var(--header-h, 100px) + 12px); width: 440px; height: min(640px, calc(100vh - var(--header-h, 100px) - 24px));
-  display: flex; flex-direction: column; background: var(--panel); border: 2px solid var(--fx-base); border-radius: 14px; box-shadow: 0 18px 40px rgb(0 0 0 / 0.22); overflow: hidden; }
-.peek-head { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; padding: 8px 10px 8px 14px; background: var(--fx-base-soft); font-size: 0.85rem; }
-.peek-head b { font-family: var(--display); color: var(--fx-base); }
-.peek-head a { color: var(--fx-base); font-weight: 600; margin-left: auto; }
-.peek-head .x { padding: 2px 9px; }
-.peek-redrawn { color: var(--quiet); }
-.peek-panel iframe { flex: 1; width: 100%; border: 0; background: var(--snow); }
-.peek-panel.pulse { animation: peek-pulse 0.7s ease-out; }
-@keyframes peek-pulse { from { box-shadow: 0 0 0 6px color-mix(in srgb, var(--fx-base) 45%, transparent), 0 18px 40px rgb(0 0 0 / 0.22); } }
-@media (prefers-reduced-motion: reduce) { .peek-panel.pulse { animation: none; } }
 /* Her page in the picture: the graph card alone. */
 body.embed .wrap { padding: 8px; }
 body.embed .wrap > header, body.embed .side, body.embed footer, body.embed #app-header { display: none; }
@@ -592,7 +551,6 @@ details.pop > summary::-webkit-details-marker { display: none; }
   .app-header .version .short { display: inline; }
 }
 @media (max-width: 1279px) {
-  .steps .steps-label, .peek-button .long { display: none; }
 }
 /* Narrower still: the engine has a row of its own, between the name and the way round. */
 @media (max-width: 1180px) {
@@ -611,15 +569,13 @@ details.pop > summary::-webkit-details-marker { display: none; }
   .steps { gap: 3px; }
   .steps .step { flex: 1 1 auto; justify-content: center; padding: 6px 7px; min-width: 0; }
   .steps b { font-size: 0.76rem; overflow: hidden; text-overflow: ellipsis; }
-  .steps .changed { top: 1px; right: 2px; }
   .hdr-actions { margin-left: 0; flex: 1 1 100%; justify-content: flex-end; }
-  .brand-app, .to-v2 { font-size: 0.8rem; }
+  .brand-app { font-size: 0.8rem; }
   .bar { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
   .bar .switch { flex-wrap: nowrap; flex: none; }
   .bar .switch > button, .bar > button { white-space: nowrap; flex: none; }
   .bar .engine-timing { display: none; }
   .pop-body, .pop-body.wide, .pop-body.from-left { position: fixed; left: 12px; right: 12px; top: var(--header-h, 120px); width: auto; max-height: calc(100vh - var(--header-h, 120px) - 12px); }
-  .peek-panel { left: 0; right: 0; top: auto; bottom: 0; width: auto; height: 70vh; border-radius: 16px 16px 0 0; border-bottom: 0; }
 }
 
 /* The rulebook's versions (/versions.html). */
@@ -661,7 +617,7 @@ button.danger { border-color: #b3261e; color: #b3261e; }
 
 /* The line of stops has the Excel and the OWL files under the stop itself (the buttons in the footer, and the drop box on the
    Excel stop): More does not offer them again. The controls stay in the header, since the stop's buttons press them. */
-#more-menu[data-app="v2"] #export, #more-menu[data-app="v2"] #import-label, #more-menu[data-app="v2"] #owl-menu { display: none; }
+#more-menu #export, #more-menu #import-label, #more-menu #owl-menu { display: none; }
 
 /* ---- the first column of every grid stays in view when the grid is scrolled sideways (the key, or its name) ---- */
 #grid .pin, table.rows :is(th, td):first-child { position: sticky; left: 0; z-index: 2; background: var(--panel); box-shadow: 1px 0 0 var(--line); }

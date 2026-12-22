@@ -19,6 +19,7 @@
 import crypto from 'node:crypto';
 import { contentOf, storedRows } from './hub.mjs';
 import { openTable } from './dbtable.mjs';
+import { upgraded } from './upgrades.mjs';
 
 export const VERSION_KEY = 'rulebook-version';
 export const NAME_KEY = 'version-name';
@@ -58,7 +59,7 @@ export function createVersions({ databaseUrl }) {
       const { view, col } = await mapping();
       const r = await pool.query(`SELECT ${col.RowsJson} AS rows FROM ${view} WHERE ${col.Number} = $1 AND ${col.SetAsideAt} IS NULL AND ${col.Town} IS NULL`, [number]);
       if (r.rows.length !== 1) throw new Error(`There is no version ${number} in this app's database; there are ${[1, ...(await list()).map((v) => v.number)].join(', ')}`);
-      return JSON.parse(r.rows[0].rows);
+      return upgraded(JSON.parse(r.rows[0].rows));       // (in today's words: upgrades.mjs)
     },
     // The number a new version takes: one more than any version there is, or than the one the rows are at.
     async next(current) { return Math.max(1, floor, current, ...(await list()).map((v) => v.number)) + 1; },

@@ -45,15 +45,9 @@ test('the app opens on the line of stops, and the old four-tab addresses go to i
     const bare = await fetch(`${BASE}/`, { redirect: 'manual' });
     assert.equal(bare.status, 302);
     assert.equal(bare.headers.get('location'), '/v2/', 'the tests\' one town has no home: its bare address is the town (the site\'s home is a person\'s towns: front.test.mjs)');
-    // The old tabs, her page and the bare address with a query go to the stop that shows the same thing; the same pages INSIDE a stop (?frame=) still answer,
-    // because the stops are built from them, and the pages Save and More still link to (versions, file, editor) are not tabs.
-    for (const [old, now] of [['/v1/', '/v2/towns.html'], ['/v1/index.html', '/v2/?stop=graph'], ['/index.html', '/v2/?stop=graph'], ['/?step=1', '/v2/'], ['/admin.html', '/v2/?stop=ontology'], ['/v1/concepts.html', '/v2/?stop=concepts'], ['/sdlaf.html', '/v2/?stop=postgres'], ['/owl.html', '/v2/?stop=owl']]) {
-      const res = await fetch(BASE + old, { redirect: 'manual' });
-      assert.deepEqual([res.status, res.headers.get('location')], [302, now], `${old} goes to the line of stops`);
-    }
-    const framed = await fetch(`${BASE}/v1/sdlaf.html?frame=graph&backend=typescript`, { redirect: 'manual' });
-    assert.deepEqual([framed.status, framed.headers.get('location')], [302, '/v2/graph.html?frame=graph&backend=typescript'], 'the town\'s graph was a mode of the fourth tab\'s page: its address goes to the page it is now');
-    for (const inside of ['/index.html?frame=editor', '/admin.html?frame=editor', '/v2/graph.html?frame=graph', '/?embed=1', '/versions.html', '/file.html?form=tables']) assert.equal((await fetch(BASE + inside, { redirect: 'manual' })).status, 200, `${inside} still answers`);
+    // The pages a view frames, and the pages Save and More link to, answer at their own addresses (the addresses of the app this began as answer
+    // nothing: one-app.test.mjs).
+    for (const inside of ['/admin.html?frame=editor', '/concepts.html?frame=editor', '/v2/graph.html?frame=graph', '/versions.html', '/file.html?form=tables']) assert.equal((await fetch(BASE + inside, { redirect: 'manual' })).status, 200, `${inside} answers`);
     const { stops } = await app.api('GET', '/api/stops');
     assert.deepEqual(stops.map((s) => s.StopId), stopsOf().sort((a, b) => a.Number - b.Number).map((s) => s.StopId), 'the stops are the rulebook\'s rows, in their order');
     assert.deepEqual(stops.map((s) => s.Number), stops.map((_, i) => i + 1), 'numbered from 1 with no gap');
@@ -176,7 +170,7 @@ test('every stop is the same page: its editor on the left, the town\'s graph on 
 });
 
 // The Graph view IS the world's graph (owner, 2026-12-20: the same graph that sits on the right of every stop, standalone as a view, full width, no
-// second graph beside it). Her explainer's page (/index.html?frame=editor) still answers, and no view shows it.
+// second graph beside it). (The explainer page this began as is gone: one-app.test.mjs.)
 test('the Graph view is the world\'s graph, alone: a rule ticked on it is ticked on the graph beside every other view, and can be saved from the header', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
   for (const rule of ['inverse', 'symmetric', 'chain', 'domain', 'disjoint', 'subproperty', 'transitive', 'subclass']) await app.api('POST', `/api/rules/${rule}/switch`, { on: false });   // (every rule is on in version 1)

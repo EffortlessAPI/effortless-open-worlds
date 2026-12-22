@@ -2653,17 +2653,11 @@ app.use('/town-tables/explainer', async (req, res, next) => {
 });
 // (the tables as the build wrote them from version 1: what the rulebook file page shows as "the file as saved")
 app.get('/town-tables/effortless-rulebook.rulebook.json', (req, res) => res.sendFile(path.join(PROJECT, 'town-tables', 'effortless-rulebook.rulebook.json')));
-// (the street was a page of the hand-written model's folder until 2026-12-18: an address of before goes to where it is now, a page of the app)
-app.use('/sdlaf-model/street', (req, res) => res.redirect(`/v2/street${req.url}`));
-// Two sets of pages (owner, 2026-12-08: "the new app should be at a different route. Like /v1/ old pages, /v2/ new
-// pages"). /v2/ is the line of stops (public/v2/), and the app opens there. /v1/ is the previous app, the four tabs:
-// the pages of public/ itself, which also keep the addresses they always had (/index.html, /admin.html, and / with
-// anything after it: /?step=1, /?embed=1), so a link of before and a film's address still answer.
 // The bare address is home (owner, 2026-12-14: "The landing page should show a single town version ... when they click it THEN and only then would it show
 // this full page"): the town's saved versions as houses, and a new town from a template. A house opens the line of stops.
 // (A copy has no home of its own: its houses are the front's. Its bare address, and the pages of versions, are the town.)
-if (AS_TOWN || ENGINE_ONLY) app.get(['/', '/v2/towns.html', ...(AS_TOWN ? ['/versions.html', '/v1/versions.html'] : [])], (req, res, next) => (req.path === '/' && Object.keys(req.query).length ? next() : res.redirect('/v2/')));
-app.get('/', (req, res, next) => (Object.keys(req.query).length ? next() : res.redirect('/towns')));
+if (AS_TOWN || ENGINE_ONLY) app.get(['/', '/v2/towns.html', ...(AS_TOWN ? ['/versions.html'] : [])], (req, res) => res.redirect('/v2/'));
+app.get('/', (req, res) => res.redirect('/towns'));
 // Home is /towns, and a house and the place in it are /towns/<slug>/v<number>/<stop or page> (see townSlugs). The page there is the one that frames the town
 // (v2/town.html): it opens the house the address names, wherever the town runs (a copy, or the site itself), and keeps the address where its person is.
 if (FRONT) {
@@ -2671,21 +2665,7 @@ if (FRONT) {
   app.get(['/v2/towns.html', '/v2/town.html'], (req, res) => res.redirect('/towns'));
   app.get(TOWN_ADDRESS, (req, res) => res.sendFile(path.join(HERE, 'public/v2/town.html')));
 }
-// There is one app: the line of stops (owner, 2026-12-17: "remove the legacy view - just show the new view ... ALWAYS go to v2"). The pages of the four-tab app
-// answer only INSIDE a stop (a request that says ?frame= or ?embed=: the stops are built from them); asked for on their own, at /index.html, /admin.html, /v1/..., or
-// the bare address with a query, they go to the stop that shows the same thing, or home. (An address in a film or a link of before lands in the right place.)
-const LEGACY_STOP = { 'index.html': 'graph', 'admin.html': 'ontology', 'concepts.html': 'concepts', 'sdlaf.html': 'postgres', 'owl.html': 'owl' };   // the tabs (file, versions and editor are not tabs: the header's More and Save still go to them)
-app.use((req, res, next) => {
-  if (req.method !== 'GET' && req.method !== 'HEAD') return next();
-  const page = /^(?:\/v1)?\/([a-z]+\.html)$/.exec(req.path)?.[1], bare = req.path === '/' || req.path === '/v1/' || req.path === '/v1';
-  if (!bare && !LEGACY_STOP[page]) return next();
-  // (the town's graph, panel and card were modes of the fourth tab's page until 2026-12-18: they are the page /v2/graph.html)
-  if (page === 'sdlaf.html' && req.query.frame !== undefined) return res.redirect(`/v2/graph.html${req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : ''}`);
-  if (req.query.frame !== undefined || req.query.embed !== undefined) return next();
-  if (bare) return res.redirect(Object.keys(req.query).length ? '/v2/' : FRONT ? '/towns' : '/v2/towns.html');
-  return res.redirect(`/v2/?stop=${LEGACY_STOP[page]}`);
-});
-app.use('/v1', (req, res, next) => (req.path.startsWith('/v2') || req.path.startsWith('/v1') ? res.status(404).end() : next()), express.static(path.join(HERE, 'public')));
+// There is one app. Its pages are the files of public/ (the pages a view frames, the versions, a file, starting an editor) and of public/v2/.
 app.use('/', express.static(path.join(HERE, 'public')));
 
 // The app answers on this machine only, unless it is told otherwise: a copy of the site in a container of its own (SAAS-PLAN.md) is reached from

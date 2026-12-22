@@ -19,7 +19,7 @@
   let texts = {}, view = null, current = window.RulebookAdmin.recall('concepts:@table') || 'Things', creating = null, armed = null, otherOpen = false;
   // The header every page wears: the four tabs, Save, the engine, and More for the concept form.
   const H = window.RulebookAdmin.header({
-    el: $('app-header'), step: 3, form: 'concept',
+    el: $('app-header'), form: 'concept',
     onEngine: () => load(), reload: () => load(),
   });
   const T = (key, values) => {

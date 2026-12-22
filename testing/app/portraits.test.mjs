@@ -35,7 +35,7 @@ test('her graph and the town\'s draw every picture with the one crop', async () 
   fs.copyFileSync(townHub(), hub);
   const app = await startApp({ engine: 'typescript', port: PORT, env: { RULEBOOK_PATH: hub } });
   try {
-    for (const [address, where] of [['/index.html?frame=editor&backend=typescript', '#graph'], ['/v2/graph.html?frame=graph&backend=typescript', '#graph']]) {
+    for (const [address, where] of [['/v2/graph.html?frame=graph&backend=typescript', '#graph']]) {
       const page = await openPage(`http://127.0.0.1:${PORT}${address}`);
       try {
         await page.until(`document.querySelectorAll('${where} image').length >= 7`, `${address}: a picture for each of the seven individuals`);

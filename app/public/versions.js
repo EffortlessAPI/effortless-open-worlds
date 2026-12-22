@@ -7,7 +7,7 @@
   const { esc } = window.RulebookAdmin;
   // The header every page wears: the four tabs, Save, the engine, and More for the ontology form. Its
   // Save (with a name for the version) and Discard are this page's too.
-  const H = window.RulebookAdmin.header({ el: $('app-header'), step: 0, form: 'ontology', reload: () => load(), quiet: () => !!document.getElementById('version-name')?.value });
+  const H = window.RulebookAdmin.header({ el: $('app-header'), form: 'ontology', reload: () => load(), quiet: () => !!document.getElementById('version-name')?.value });
   let texts = {}, V = null;
   const T = (key, values) => {
     if (texts[key] == null) throw new Error(`The rulebook has no page text "${key}": the app was started before this page was made, so stop it and start it again (./start.sh)`);
@@ -130,9 +130,9 @@
       const r = await api('POST', `/api/versions/${b.dataset.switch}/switch`);
       V = r;
       await H.refresh();
-      // In the line of views a switch goes back to the first view of the version switched to: the world as that version says it (owner, 2026-12-13). The previous app's page stays.
-      if ($('app-header').dataset.app === 'v2') { const { views } = await api('GET', '/api/views'); location.href = `/v2/?stop=${encodeURIComponent(views[0].id)}`; return; }
-      render();
+      // A switch goes back to the first view of the version switched to: the world as that version says it (owner, 2026-12-13).
+      const { views } = await api('GET', '/api/views');
+      location.href = `/v2/?stop=${encodeURIComponent(views[0].id)}`;
     } catch (err) { say(err.message, true); b.disabled = false; }
   });
 

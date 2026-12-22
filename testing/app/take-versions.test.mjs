@@ -26,7 +26,7 @@ const take = (app, n, part) => app.api('POST', `/api/versions/${n}/take/${part}`
 // scroll up"). The current row holds the same buttons, unseen, and "current" sits where its Switch would be.
 test('switching versions moves no row of the versions page: every row holds the same buttons in the same places', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
-  const page = await openPage(`http://127.0.0.1:${PORT}/v1/versions.html`);
+  const page = await openPage(`http://127.0.0.1:${PORT}/versions.html`);
   const geometry = `[...document.querySelectorAll('#list tr')].map((tr) => { const r = tr.getBoundingClientRect(); return [tr.querySelector('td').textContent, Math.round(r.top), Math.round(r.height)]; })`;
   try {
     await page.size(1300, 900);
