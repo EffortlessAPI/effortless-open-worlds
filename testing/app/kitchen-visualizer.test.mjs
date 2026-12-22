@@ -52,7 +52,7 @@ test('The Corner Kitchen: each cook at a stove with what the chains say they nee
     // The pastry comes from the bakery only by the Inverse rule (the bakery supplies it), so the tart depends on the bakery by the inverse and then the chain.
     assert.deepEqual((await dishOf(page, 'PlumTart')).dependsOn.sort(), ['CrumbBakery', 'GreenAcre']);
     assert.deepEqual(await page.run('[...document.querySelectorAll(".dish[data-dish=PlumTart] [data-depends]")].map((b) => b.dataset.depends).sort()'), ['CrumbBakery', 'GreenAcre']);
-    assert.match(await page.run('document.querySelector(".ingredient[data-ingredient=Pastry] .item-from").textContent'), /Crumb Bakery/);
+    assert.match(await page.run('[...document.querySelectorAll(".ingredient[data-ingredient=Pastry] .item-from")].map((t) => t.textContent).join(" ")'), /Crumb Bakery/);
     assert.deepEqual((await page.run('[...document.querySelectorAll(".van[data-supplier=GreenAcre] [data-crate]")].map((c) => c.dataset.crate).sort()')), ['Eggs', 'Tomatoes'], 'the farm\'s crates: what it supplies, by the Inverse rule');
     // Each dish is up on the pass under its cook's stove.
     for (const [dish, cook] of [['Omelette', 'Theo'], ['TomatoSoup', 'Mara'], ['PlumTart', 'Mara']]) {
