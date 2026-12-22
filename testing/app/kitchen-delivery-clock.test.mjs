@@ -86,6 +86,11 @@ test('the Kitchen draws the delivery: the wall clock, a van sign that says when 
     await edit(port, { op: 'clock', at: '2026-12-21T18:05:00Z' });
     await page.until('document.querySelectorAll("#late .late-row").length === 2', 'both vans late');
     assert.deepEqual(await sign('CrumbBakery'), ['due 6:00 pm', '5 min late']);
+    // The banner closes (the x at its corner) so it covers nothing being looked at, and comes back when the late vans change.
+    await page.run('document.querySelector("#late .late-close").click()');
+    assert.equal(await page.run('document.getElementById("late").hidden'), true, 'the banner is closed');
+    await new Promise((r) => setTimeout(r, 3500));
+    assert.equal(await page.run('document.getElementById("late").hidden'), true, 'and stays closed while the same vans are late');
     // a real pointer resting on a dish's plate draws its lines (the heat lamp over it takes no pointer: the tart could not be pointed at before)
     const plate = await page.run('(() => { const r = document.querySelector(".dish[data-dish=PlumTart] .plate image").getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()');
     await page.hover(plate[0], plate[1]);

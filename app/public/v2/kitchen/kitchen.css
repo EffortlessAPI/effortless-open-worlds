@@ -9,6 +9,7 @@ h1 { margin: 0; font-size: 1.35rem; }
 .note { margin: 0 0 8px; padding: 8px 12px; border-radius: 10px; background: #fff3c4; color: #6b4e00; max-width: 80ch; }
 .note[hidden], .late[hidden] { display: none; }
 .late { position: absolute; z-index: 5; top: 40%; left: 2%; width: max-content; max-width: 62%; box-shadow: 0 8px 22px -10px rgb(0 0 0 / 0.45); display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 4px 10px; border-radius: 10px; background: #ffe1e4; color: #7d1020; font-weight: 600; }
+.late .late-close { position: absolute; top: -9px; right: -9px; width: 22px; height: 22px; padding: 0; line-height: 1; border-radius: 50%; font-size: 15px; display: grid; place-items: center; }
 .late-row { display: flex; align-items: center; gap: 10px; font-size: 13.5px; line-height: 1.25; }
 .late-row .late-words { flex: 1 1 auto; }
 .late button { font: inherit; font-weight: 600; white-space: nowrap; padding: 3px 10px; border-radius: 8px; border: 1px solid #b5485a; background: #fff; color: #7d1020; cursor: pointer; }

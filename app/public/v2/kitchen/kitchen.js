@@ -522,6 +522,7 @@ function paintClock() {
 }
 // A supplier the world says is late, and what it puts at risk (the dishes the world says are at risk, the cooks it says are worried): stamped on the picture, said
 // in the banner, with the button that says the van arrived.
+let dismissedKey = null;
 function applyLate() {
   const lateIds = Object.keys(plan.risks);
   // (what is at risk is marked; nothing else is dimmed because of it: the cook and the soup the story talks about stay as readable as the tart)
@@ -533,7 +534,15 @@ function applyLate() {
   const atRisk = new Set(lateIds.flatMap((id) => plan.risks[id].dishes));
   for (const el of svg.querySelectorAll('[data-lamp]')) el.classList.toggle('at-risk', atRisk.has(el.dataset.lamp));
   const box = $('late');
-  box.hidden = !lateIds.length;
+  // A person can close the banner to look at what it covers; it comes back when the late vans change (one arrives, or another is late).
+  const lateKey = lateIds.slice().sort().join();
+  if (lateKey !== dismissedKey) dismissedKey = null;
+  box.hidden = !lateIds.length || dismissedKey === lateKey;
+  if (!box.querySelector('.late-close')) {
+    const x = document.createElement('button'); x.type = 'button'; x.className = 'late-close'; x.textContent = '×'; x.title = 'Close this warning'; x.setAttribute('aria-label', 'Close this warning');
+    x.addEventListener('click', () => { dismissedKey = [...document.querySelectorAll('#late .late-row')].map((r) => r.dataset.supplier).sort().join(); box.hidden = true; });
+    box.prepend(x);
+  }
   if (lateIds.length) {
     // the banner sits in the empty band between the pass and the stoves, at the left, so it covers neither a ticket nor a cook
     box.style.top = `${((PASS_FRONT + 10) / L.H) * 100}%`; box.style.maxWidth = `${((L.pantry.x - L.K0 - 24) / L.W) * 100}%`; box.style.left = `${(L.K0 / L.W) * 100}%`;
