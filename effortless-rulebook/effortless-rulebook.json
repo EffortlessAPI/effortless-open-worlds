@@ -5477,7 +5477,7 @@
       {"WorldTextId": "railway-track-one-way", "Text": "holds one way only: nothing says the way back", "Name": "railway-track-one-way"},
       {"WorldTextId": "railway-one-way", "Text": "ONE WAY", "Name": "railway-one-way"},
       {"WorldTextId": "railway-heads", "Text": "to {station}", "Name": "railway-heads"},
-      {"WorldTextId": "railway-cannot", "Text": "can't reach {station}", "Name": "railway-cannot"},
+      {"WorldTextId": "railway-cannot", "Text": "no known way to {station}", "Name": "railway-cannot"},
       {"WorldTextId": "railway-there", "Text": "at {station}", "Name": "railway-there"},
       {"WorldTextId": "railway-no-destination", "Text": "going nowhere", "Name": "railway-no-destination"},
       {"WorldTextId": "railway-depot", "Text": "Depot", "Name": "railway-depot"},
