@@ -43772,6 +43772,11 @@ effortless-towns:contradiction a effortless-towns:TownTexts ;
     effortless-towns:townTextId "contradiction" ;
     effortless-towns:text "Contradiction: {sentence}." .
 
+effortless-towns:check-disjoint-classes a effortless-towns:TownTexts ;
+    erb:key "check-disjoint-classes" ;
+    effortless-towns:townTextId "check-disjoint-classes" ;
+    effortless-towns:text "{name} is both a {a} and a {b}, which share no member" .
+
 effortless-towns:concluded-tag a effortless-towns:TownTexts ;
     erb:key "concluded-tag" ;
     effortless-towns:townTextId "concluded-tag" ;

@@ -201972,6 +201972,11 @@
         "Name": "contradiction"
       },
       {
+        "TownTextId": "check-disjoint-classes",
+        "Text": "{name} is both a {a} and a {b}, which share no member",
+        "Name": "check-disjoint-classes"
+      },
+      {
         "TownTextId": "concluded-tag",
         "Text": "concluded",
         "Name": "concluded-tag"

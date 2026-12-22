@@ -46880,6 +46880,11 @@ effortless-towns:contradiction a owl:NamedIndividual , effortless-towns:TownText
     effortless-towns:townTextId "contradiction" ;
     effortless-towns:text "Contradiction: {sentence}." .
 
+effortless-towns:check-disjoint-classes a owl:NamedIndividual , effortless-towns:TownTexts ;
+    erb:key "check-disjoint-classes" ;
+    effortless-towns:townTextId "check-disjoint-classes" ;
+    effortless-towns:text "{name} is both a {a} and a {b}, which share no member" .
+
 effortless-towns:concluded-tag a owl:NamedIndividual , effortless-towns:TownTexts ;
     erb:key "concluded-tag" ;
     effortless-towns:townTextId "concluded-tag" ;

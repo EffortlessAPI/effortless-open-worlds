@@ -5208,6 +5208,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"TownTextId": "stated-title", "Text": "What is stated", "Name": "stated-title"},
       {"TownTextId": "none-concluded", "Text": "Nothing is concluded yet. Switch a rule on.", "Name": "none-concluded"},
       {"TownTextId": "contradiction", "Text": "Contradiction: {sentence}.", "Name": "contradiction"},
+      {"TownTextId": "check-disjoint-classes", "Text": "{name} is both a {a} and a {b}, which share no member", "Name": "check-disjoint-classes"},
       {"TownTextId": "concluded-tag", "Text": "concluded", "Name": "concluded-tag"},
       {"TownTextId": "class-stated", "Text": "Stated. Click to take the statement back.", "Name": "class-stated"},
       {"TownTextId": "fact-trash", "Text": "Take this fact back", "Name": "fact-trash"},
@@ -89230,4 +89231,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Towns": "town"
     }
   }
-}, stamp: "8d70a075385c4867" };
+}, stamp: "5d06495ab8c1fd9c" };

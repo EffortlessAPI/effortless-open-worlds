@@ -2301,7 +2301,7 @@ export const erbTables = [
         ],
         lookups: [],
         aggregations: [] },
-    { name: "TownTexts", file: "town_texts", rulebookRows: 653, fields: townTextsFieldTypes,
+    { name: "TownTexts", file: "town_texts", rulebookRows: 654, fields: townTextsFieldTypes,
         columns: { town_text_id: "TownTextId", text: "Text", name: "Name" },
         stored: ["town_text_id", "text"],
         compute: (row) => computeTownTexts(row),

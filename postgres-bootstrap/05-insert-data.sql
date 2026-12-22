@@ -13945,6 +13945,9 @@ INSERT INTO town_texts (town_text_id, text)
 VALUES ('contradiction', 'Contradiction: {sentence}.') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)
+VALUES ('check-disjoint-classes', '{name} is both a {a} and a {b}, which share no member') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO town_texts (town_text_id, text)
 VALUES ('concluded-tag', 'concluded') ON CONFLICT (town_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO town_texts (town_text_id, text)
