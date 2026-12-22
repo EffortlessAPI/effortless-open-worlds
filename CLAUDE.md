@@ -99,6 +99,12 @@ repair shops and some other workflow based thing". A visualizer is an individual
   step states "leads to" (a drop hint says the fact first), dragged onto the empty board asks a name there and states "leads to" a newcomer in one change
   (`objectNamed`; Domain and range then makes it a step), and an arrow clicked is picked and its cross takes the stated fact away (a concluded one has no
   cross). `node --test testing/app/workflow-editor.test.mjs`. A visualizer that can only be looked at, with every change sent to a card's form, is not done.
+  **The Board is one too** (2026-12-21; any world, the Platform's catalog most of all): a box dragged onto another asks which kind of fact joins them
+  (`TownTools.statable`: the kinds a reader may state, their domain and range read against the classes of the two boxes, the way round that fits; the
+  Railway's drop menu reads the same function), the drop hint says the fact first (or "choose how ... are linked"), and a fact stated already is offered to be
+  taken back; an arrow clicked is picked and its cross takes the stated fact away (a concluded one has a grey cross that takes nothing); a box dragged onto the
+  bin that shows while dragging leaves the world (`leave`); a box of the Unknown lane is dragged out of it onto any box the same way. Words are `board-*` of
+  `TownTexts`. `node --test testing/app/board-editor.test.mjs` (43441).
 - **Their pieces are shared, never copied**: the card that opens on a click (`street/scene/card.js`), a person's body (`street/scene/person.js`), the
   links drawn on hover (`street/widgets/links.js`, with `anchorOf` for a scene of its own), the list of what is carried.
 - **A job on the Garage runs on the world's clock** (2026-12-21; owner: "have each job work like the ferris wheel"): the catalog's widget `JobClock`

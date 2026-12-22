@@ -158,8 +158,15 @@
   }
   // The links one individual can be stated to have to another: the kinds of link the town keeps that a reader may state.
   const linkable = (view) => need(view, 'properties').filter((p) => p.PropertyKind === 'object' && p.IsOutOfOntology !== true && p.IsUserAddable === true).map((p) => ({ id: p.PropertyId, label: p.Label }));
+  // The kinds of fact a reader may state between two things, with the classes their domain and range name (null: said of anything), less the ones the
+  // world works out from others (a chain's, a subproperty's or a transitive property's), the one place every visualizer's drop menu reads them.
+  const statable = (view) => {
+    const worked = new Set((view.kinds ?? []).filter((k) => k.kind === 'link' && k.rules.some((r) => ['chain', 'subproperty', 'transitive'].includes(r))).map((k) => k.term));
+    const rows = new Map(need(view, 'properties').map((p) => [p.PropertyId, p]));
+    return linkable(view).filter((k) => !worked.has(k.id)).map((k) => ({ ...k, domain: rows.get(k.id)?.DomainClass ?? null, range: rows.get(k.id)?.RangeClass ?? null }));
+  };
 
   // The small trash can beside a stated fact, on the street's lists and the graph's (its only drawing: one icon, so both draw the same one).
   const TRASH = '<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.6 8.2c0 .4.4.8.8.8h4.2c.4 0 .8-.4.8-.8l.6-8.2M7 7v4M9 7v4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  return { isWording, articled, needsAn, waiting, joinOp, newOp, fromOp, otherWorldsHtml, leaveOps, facts, unstateOp, picks, pickOps, linkable, spaced, TRASH };
+  return { isWording, articled, needsAn, waiting, joinOp, newOp, fromOp, otherWorldsHtml, leaveOps, facts, unstateOp, picks, pickOps, linkable, statable, spaced, TRASH };
 });

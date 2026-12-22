@@ -1,4 +1,11 @@
 // The Board: boxes, arrows and lanes for any open world. It reads GET /api/town and names no class, property or table.
+// The Board is an editor (owner, 2026-12-21: "the picture is the editor"): every gesture is one change of the world, said as the facts it is through
+// POST /api/town/edit, with the drop hint saying the fact first:
+//  - a box dragged onto another asks which kind of fact joins them (the kinds whose domain and range fit; a fact stated already is offered to be taken back);
+//  - an arrow clicked is picked, and its cross takes the stated fact away (an arrow the world concluded has no cross: what it follows from is what goes);
+//  - a box dragged onto the bin that shows while dragging takes the individual out of the world.
+// A box of the Unknown lane (what has no class yet) is dragged out of it onto a box of any lane the same way. What the menus offer is the world's answer
+// (TownTools.statable), never typed here.
 // Rules of the drawing:
 //  - A lane is a class something is of, in the order the class list gives; individuals of no class are in the "Unknown" lane (last).
 //  - An individual is a box in ONE lane: the lane of its most specific class (a class of it that is no broader class of another class of it;
@@ -20,7 +27,15 @@ const el = (name, attrs = {}, text) => {
 
 const params = new URLSearchParams(location.search);
 const backend = params.get('backend');
-let town, boxes = new Map(), arrows = [], picked = null, hovered = null, all = false;
+let town, boxes = new Map(), arrows = [], picked = null, hovered = null, all = false, arrowPicked = null, writing = 0;
+const Tools = window.TownTools;
+const words = (key, values) => {
+  const t = town?.texts?.[key];
+  if (t == null) throw new Error(`The world has no page text ${key}`);
+  return values ? t.replace(/\{(\w+)\}/g, (_, k) => values[k]) : t;
+};
+const nameOf = (id) => town.individuals.find((i) => i.id === id)?.label || id;
+const say = (text) => { document.getElementById('message').textContent = text; };
 // A click picks a box, and the graph beside the stop picks the same one (and the other way round): ../street/scene/pick.js, the same in every visualizer.
 const Pick = picking({ selector: '.box[data-id]', idOf: (g) => g.dataset.id, label: (id) => town?.individuals.find((i) => i.id === id)?.label || id,
   changed: (_, now) => { if (now === picked) return; picked = now; if (town) { refreshLit(); showPanel(); } } });
@@ -94,7 +109,8 @@ function draw() {
       g.appendChild(el('title', {}, m.label || m.id));
       g.addEventListener('mouseenter', () => { hovered = m.id; refreshLit(); });
       g.addEventListener('mouseleave', () => { hovered = null; refreshLit(); });
-      g.addEventListener('click', () => Pick.pick(m.id));
+      g.addEventListener('click', () => { if (Date.now() - lastDrag < 300) return; Pick.pick(m.id); });
+      g.addEventListener('pointerdown', (e) => startDrag(e, m.id));
       boxes.set(m.id, { g, x, y, lane: li });
     });
   });
@@ -121,11 +137,13 @@ function draw() {
   document.getElementById('world-type').textContent = `${town.world.Label} \u2014 a world of type ${town.world.WorldType ?? 'Town'}`;
   document.getElementById('totals').textContent = `${town.individuals.length} individuals · ${town.totals.CountOfStatedFacts} stated facts · ${town.totals.CountOfConclusions} conclusions · ${arrows.length} arrows`;
   document.getElementById('note').textContent = all ? '' : `This world has ${town.individuals.length} individuals: arrows are drawn only for the box pointed at or picked.`;
+  document.getElementById('bin-words').textContent = words('board-bin');
+  if (arrowPicked && !arrows.some((a) => `${a.link.subject}|${a.link.property}|${a.link.object}` === arrowPicked)) arrowPicked = null;
   Pick.sync((id) => boxes.has(id));
   refreshLit();
 }
 
-function isShown(a) { return all || (picked && (a.link.subject === picked || a.link.object === picked)) || (hovered && (a.link.subject === hovered || a.link.object === hovered)); }
+function isShown(a) { return all || arrowPicked === `${a.link.subject}|${a.link.property}|${a.link.object}` || (picked && (a.link.subject === picked || a.link.object === picked)) || (hovered && (a.link.subject === hovered || a.link.object === hovered)); }
 
 function refreshLit() {
   const g = document.getElementById('arrows');
@@ -139,6 +157,24 @@ function refreshLit() {
     const path = el('path', { d: a.d, class: `arrow${a.concluded ? ' concluded' : ''}${touches ? ' lit' : ''}`, 'data-subject': a.link.subject, 'data-object': a.link.object, 'data-property': a.link.property });
     path.appendChild(el('title', {}, `${a.link.subject} ${a.link.words || a.link.property} ${a.link.object}${a.concluded ? ' (concluded)' : ''}`));
     g.appendChild(path);
+    const key = `${a.link.subject}|${a.link.property}|${a.link.object}`;
+    const hit = g.appendChild(el('path', { d: a.d, class: 'arrow-hit', 'data-key': key }));
+    hit.addEventListener('click', (ev) => { ev.stopPropagation(); arrowPicked = arrowPicked === key ? null : key; refreshLit(); });
+    if (arrowPicked === key) {
+      path.classList.add('picked');
+      const m = path.getPointAtLength(path.getTotalLength() / 2), stated = a.link.stated;
+      const title = stated ? words('board-cross', { s: nameOf(a.link.subject), link: a.link.words || a.link.property, o: nameOf(a.link.object) })
+        : words('board-cross-concluded', { s: nameOf(a.link.subject), link: a.link.words || a.link.property, o: nameOf(a.link.object) });
+      const x = g.appendChild(el('g', { class: `arrow-x${stated ? '' : ' concluded'}`, 'data-key': key, transform: `translate(${m.x.toFixed(1)} ${m.y.toFixed(1)})`, role: 'button', tabindex: 0, 'aria-label': title }));
+      x.appendChild(el('title', {}, title)); x.appendChild(el('circle', { r: 12 }));
+      x.appendChild(el('path', { d: stated ? 'M-4.5 -4.5 L4.5 4.5 M4.5 -4.5 L-4.5 4.5' : 'M-5 0 H5' }));
+      x.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        if (!stated) return;
+        arrowPicked = null;
+        change([{ op: 'unstate', subject: a.link.subject, property: a.link.property, object: a.link.object }]);
+      });
+    }
     if (touches || town.links.length <= 40) g.appendChild(el('text', { x: a.lx, y: a.ly - 2, 'text-anchor': 'middle', class: 'arrow-label' }, a.link.words || a.link.property));
   }
   for (const [id, b] of boxes) {
@@ -166,5 +202,112 @@ function showPanel() {
   section('Links', town.links.filter((l) => l.subject === picked || l.object === picked).map((l) => [l.subject === picked ? `${l.words || l.property} ${name(l.object)}` : `${name(l.subject)} ${l.words || l.property} this`, l.concluded && !l.stated]));
   section('Values', town.values.filter((v) => v.individual === picked).map((v) => [`${v.words || v.property}: ${v.value}`, false]));
 }
+
+// ---------------------------------------------------------------------------------------------- the board as an editor: each gesture one fact
+let lastDrag = 0;
+// One change of the world, said as facts: written, then the board (and the graph beside it) look again.
+async function change(ops) {
+  writing += 1;
+  try {
+    const res = await fetch('/api/town/edit', { method: 'POST', headers: { 'content-type': 'application/json', ...(backend ? { 'X-ERB-Backend': backend } : {}) }, body: JSON.stringify({ ops }) });
+    const body = await res.json();
+    if (!res.ok) throw new Error(body.error || `/api/town/edit answered ${res.status}`);
+    say('');
+    writing -= 1;
+    await load();
+    tellParent();
+    return true;
+  } catch (e) { writing = Math.max(0, writing - 1); console.error(e); say(e.message); return false; }
+}
+// The classes an individual is of, with the classes those are kinds of.
+function classesOf(id) {
+  const out = new Set(town.isA.filter((m) => m.individual === id).map((m) => m.class));
+  for (const c of [...out]) { let k = town.classes.find((x) => x.id === c); while (k?.subClassOf && !out.has(k.subClassOf)) { out.add(k.subClassOf); k = town.classes.find((x) => x.id === k.subClassOf); } }
+  return out;
+}
+// The facts that could join two boxes: each kind whose domain and range fit the way round the drag went, else the way back (a kind said of anything fits both).
+function kindsBetween(a, b) {
+  const ca = classesOf(a), cb = classesOf(b), fits = (k, s, o) => (!k.domain || s.has(k.domain)) && (!k.range || o.has(k.range));
+  const out = [];
+  for (const k of Tools.statable(town)) {
+    if (fits(k, ca, cb)) out.push({ ...k, s: a, o: b });
+    else if (fits(k, cb, ca)) out.push({ ...k, s: b, o: a });
+  }
+  return out.map((k) => ({ ...k, said: town.links.some((l) => l.subject === k.s && l.property === k.id && l.object === k.o && l.stated) }));
+}
+const rubber = () => document.getElementById('rubber'), hintEl = () => document.getElementById('drop-hint'), binEl = () => document.getElementById('bin'), menuEl = () => document.getElementById('board-menu');
+function closeMenu() { const m = menuEl(); m.hidden = true; m.replaceChildren(); }
+function openMenu(x, y, heading, items) {
+  const m = menuEl();
+  m.replaceChildren();
+  const h = document.createElement('b'); h.textContent = heading; m.appendChild(h);
+  for (const it of items) { const b = document.createElement('button'); b.type = 'button'; b.innerHTML = it.html; b.addEventListener('click', () => { closeMenu(); change(it.ops); }); m.appendChild(b); }
+  const c = document.createElement('button'); c.type = 'button'; c.className = 'linkish'; c.textContent = town.texts?.['link-cancel'] ?? 'Cancel'; c.addEventListener('click', closeMenu); m.appendChild(c);
+  m.hidden = false;
+  const r = m.getBoundingClientRect();
+  m.style.left = `${Math.max(4, Math.min(x + 8, innerWidth - r.width - 4))}px`; m.style.top = `${Math.max(4, Math.min(y + 8, innerHeight - r.height - 4))}px`;
+}
+const escHtml = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const factHtml = (k) => `${escHtml(nameOf(k.s))} <i>${escHtml(k.label)}</i> ${escHtml(nameOf(k.o))}`;
+// What is under the pointer: a box (not the one dragged), the bin, or nothing.
+function targetAt(x, y, from) {
+  const e = document.elementFromPoint(x, y);
+  if (e?.closest?.('#bin')) return { bin: true };
+  const b = e?.closest?.('.box[data-id]');
+  return b && b.dataset.id !== from ? { box: b.dataset.id } : {};
+}
+// What letting go there would state, in words (the drop hint).
+function dropSays(from, at) {
+  if (at.bin) return words('board-drop-bin', { s: nameOf(from) });
+  if (!at.box) return '';
+  const kinds = kindsBetween(from, at.box);
+  if (!kinds.length) return words('board-drop-none', { s: nameOf(from), o: nameOf(at.box) });
+  if (kinds.length === 1) return kinds[0].said ? words('board-take-back', { fact: `${nameOf(kinds[0].s)} ${kinds[0].label} ${nameOf(kinds[0].o)}` }) : words('board-drop-link', { s: nameOf(kinds[0].s), link: kinds[0].label, o: nameOf(kinds[0].o) });
+  return words('board-drop-choose', { s: nameOf(from), o: nameOf(at.box) });
+}
+// A press on a box that moves draws a link from it; let go on another box it asks which fact (a menu), on the bin it takes the box out of the world.
+function startDrag(e, from) {
+  if (e.button !== 0 || !town) return;
+  closeMenu();
+  const g = boxes.get(from)?.g.getBoundingClientRect();
+  const x0 = g.left + g.width / 2, y0 = g.top + g.height / 2, start = { x: e.clientX, y: e.clientY };
+  let moved = false;
+  const clear = () => {
+    rubber().hidden = true; hintEl().hidden = true; binEl().hidden = true;
+    for (const b of document.querySelectorAll('.box.drop-target')) b.classList.remove('drop-target');
+    binEl().classList.remove('drop-target');
+  };
+  const move = (ev) => {
+    if (!moved && Math.hypot(ev.clientX - start.x, ev.clientY - start.y) > 6) { moved = true; binEl().hidden = false; rubber().hidden = false; }
+    if (!moved) return;
+    rubber().querySelector('line').setAttribute('x1', x0); rubber().querySelector('line').setAttribute('y1', y0);
+    rubber().querySelector('line').setAttribute('x2', ev.clientX); rubber().querySelector('line').setAttribute('y2', ev.clientY);
+    const at = targetAt(ev.clientX, ev.clientY, from), text = dropSays(from, at);
+    for (const [id, b] of boxes) b.g.classList.toggle('drop-target', id === at.box);
+    binEl().classList.toggle('drop-target', !!at.bin);
+    const h = hintEl(); h.hidden = !text; h.textContent = text;
+    if (text) { h.style.left = `${Math.max(6, Math.min(ev.clientX + 16, innerWidth - h.offsetWidth - 8))}px`; h.style.top = `${Math.max(6, ev.clientY - 40)}px`; }
+  };
+  const up = (ev) => {
+    document.removeEventListener('pointermove', move); document.removeEventListener('pointerup', up); document.removeEventListener('pointercancel', up); document.removeEventListener('keydown', esc, true);
+    const at = moved && ev.type === 'pointerup' ? targetAt(ev.clientX, ev.clientY, from) : {};
+    clear();
+    if (!moved) return;
+    lastDrag = Date.now();
+    if (at.bin) { change([{ op: 'leave', id: from }]); return; }
+    if (!at.box) return;
+    const kinds = kindsBetween(from, at.box);
+    if (!kinds.length) return;
+    openMenu(ev.clientX, ev.clientY, words('link-menu-title', { s: nameOf(from), o: nameOf(at.box) }), kinds.map((k) => (k.said
+      ? { html: escHtml(words('board-take-back', { fact: '\u0000' })).replace('\u0000', factHtml(k)), ops: [{ op: 'unstate', subject: k.s, property: k.id, object: k.o }] }
+      : { html: factHtml(k), ops: [{ op: 'state', subject: k.s, property: k.id, object: k.o }] })));
+  };
+  const esc = (ev) => { if (ev.key === 'Escape') { moved = false; up({ type: 'cancel' }); } };
+  document.addEventListener('pointermove', move); document.addEventListener('pointerup', up); document.addEventListener('pointercancel', up); document.addEventListener('keydown', esc, true);
+}
+document.addEventListener('pointerdown', (e) => { if (!document.getElementById('board-menu').hidden && !e.target.closest('#board-menu')) closeMenu(); }, true);
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeMenu(); if (arrowPicked) { arrowPicked = null; refreshLit(); } } });
+// A click on the empty board lets an arrow go.
+document.getElementById('stage').addEventListener('click', (e) => { if (arrowPicked && !e.target.closest('.arrow-hit, .arrow-x')) { arrowPicked = null; refreshLit(); } });
 
 load().catch((e) => { document.getElementById('message').textContent = String(e); });

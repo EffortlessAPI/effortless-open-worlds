@@ -558,12 +558,7 @@ let drag = null;
 const Tools = window.TownTools;
 // The kinds of fact a reader may state between a station and something else: those the world keeps (Tools.linkable), less the ones it works out from
 // others (a chain's, a subproperty's or a transitive property's: where a station can reach, where a train can get), the track's own first.
-function statable() {
-  const worked = new Set((view.kinds ?? []).filter((k) => k.kind === 'link' && k.rules.some((r) => ['chain', 'subproperty', 'transitive'].includes(r))).map((k) => k.term));
-  const rows = new Map((view.properties ?? []).map((p) => [p.PropertyId, p]));
-  return Tools.linkable(view).filter((k) => !worked.has(k.id)).map((k) => ({ ...k, domain: rows.get(k.id)?.DomainClass ?? null, range: rows.get(k.id)?.RangeClass ?? null }))
-    .sort((a, b) => (b.id === plan.terms.track) - (a.id === plan.terms.track));
-}
+function statable() { return Tools.statable(view).sort((a, b) => (b.id === plan.terms.track) - (a.id === plan.terms.track)); }
 const isStation = (cls) => cls === plan.terms.station;
 // Between two stations: the kinds said of a station at both ends.
 const betweenStations = () => statable().filter((k) => isStation(k.domain) && isStation(k.range));
