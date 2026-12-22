@@ -82,6 +82,8 @@
   const things = () => V.individuals;                                       // who is in the world, in the cast's order: { id, label, image, portrait, ... }
   const person = (id) => V.individuals.find((r) => r.id === String(id));
   const nameOf = (id) => person(id)?.label ?? id;
+  // An individual named on a card is a link to its card, whatever it is (a person, a ride, a turn): clicked, the card shows that one (see `to-card` below).
+  const toCard = (id) => (person(id) ? `<a href="#" class="to-card" data-to-card="${esc(id)}">${esc(nameOf(id))}</a>` : esc(nameOf(id)));
   const world = () => V.world;                                              // the one world row: the settings, and what the pages show
   const factId = (s, p, o) => `${s}|${p}|${o}`;    // a fact's key, as the stored rulebook gives it
   // The property a class is said with (is a): the one the rulebook marks as that.
@@ -1383,8 +1385,8 @@
       if (f.s !== id) continue;
       const bad = f.bad ? ' bad' : '';
       lineIn(f.p.Property, f.p.Wording).push(f.state === 'stated'
-        ? `<span class="chip stated${bad}" title="${esc(T('stated-tag'))}">${avatar(person(f.o), 'mini')}${esc(nameOf(f.o))}<button type="button" class="x" data-unstate="${esc(f.id)}" aria-label="${esc(T('remove'))}">×</button></span>`
-        : `<span class="chip concluded${bad}" title="${esc(T('concluded-by', { rule: ruleNames(f.rules) }))}" data-light="fact:${esc(f.id)}"${ruleAttr(f.rules)}>${avatar(person(f.o), 'mini')}${dag(f.at, f.at.concluded, esc(nameOf(f.o)))}<small>${esc(T('concluded-tag'))}</small>${whyIcon(f.at, f.at.concluded)}</span>`);
+        ? `<span class="chip stated${bad}" title="${esc(T('stated-tag'))}">${avatar(person(f.o), 'mini')}${toCard(f.o)}<button type="button" class="x" data-unstate="${esc(f.id)}" aria-label="${esc(T('remove'))}">×</button></span>`
+        : `<span class="chip concluded${bad}" title="${esc(T('concluded-by', { rule: ruleNames(f.rules) }))}" data-light="fact:${esc(f.id)}"${ruleAttr(f.rules)}>${avatar(person(f.o), 'mini')}${dag(f.at, f.at.concluded, toCard(f.o))}<small>${esc(T('concluded-tag'))}</small>${whyIcon(f.at, f.at.concluded)}</span>`);
     }
     // A fact read from its object's side (the property's own wording for that): the school lists who attends it, a grandchild
     // its grandparents, so a card says everything that names it.
@@ -1392,8 +1394,8 @@
       if (f.o !== id || isBlank(f.p.InverseWording)) continue;
       const bad = f.bad ? ' bad' : '';
       lineIn(f.p.Property, f.p.InverseWording).push(f.state === 'stated'
-        ? `<span class="chip stated${bad}" title="${esc(T('stated-tag'))}">${avatar(person(f.s), 'mini')}${esc(nameOf(f.s))}</span>`
-        : `<span class="chip concluded${bad}" title="${esc(T('concluded-by', { rule: ruleNames(f.rules) }))}" data-light="fact:${esc(f.id)}"${ruleAttr(f.rules)}>${avatar(person(f.s), 'mini')}${dag(f.at, f.at.concluded, esc(nameOf(f.s)))}<small>${esc(T('concluded-tag'))}</small></span>`);
+        ? `<span class="chip stated${bad}" title="${esc(T('stated-tag'))}">${avatar(person(f.s), 'mini')}${toCard(f.s)}</span>`
+        : `<span class="chip concluded${bad}" title="${esc(T('concluded-by', { rule: ruleNames(f.rules) }))}" data-light="fact:${esc(f.id)}"${ruleAttr(f.rules)}>${avatar(person(f.s), 'mini')}${dag(f.at, f.at.concluded, toCard(f.s))}<small>${esc(T('concluded-tag'))}</small></span>`);
     }
     // What they say of themselves: a box for each kind of value the world has, holding the current one. Typed in, it is stated; emptied, taken back.
     for (const { p, value, at } of valuesOf(id)) {
@@ -1578,6 +1580,14 @@
     const form = e.target.closest?.('form[data-add]');
     if (form && e.target.matches('input[type="text"]') && (e.inputType === 'insertReplacementText' || e.inputType === undefined)) stateFromCard(form);
   });
+  // A name on a card (a link's other end) opens that one's card in the card's place, as a click on a person's does.
+  document.addEventListener('click', (e) => {
+    const to = e.target.closest?.('[data-to-card]');
+    if (!to || !document.getElementById('person-pop')?.contains(to)) return;
+    e.preventDefault(); e.stopPropagation();
+    if (!person(to.dataset.toCard)) return;
+    popped = to.dataset.toCard; openMore.add(popped); fillPop();
+  }, true);
   document.addEventListener('click', async (e) => {
     const b = e.target.closest('button');
     if (!b || b.closest('#app-header')) return;   // the header's own controls are the header's

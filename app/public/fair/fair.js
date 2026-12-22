@@ -845,13 +845,20 @@ function paintCountdowns() {
     const p = th.p, c = p && th.hx !== null ? countdownOf(p) : null;
     let ring = rings.get(id);
     if (!c) { if (ring) { ring.remove(); rings.delete(id); } continue; }
-    if (!ring) { ring = countdownRing(layers.timers, { cls: 'countdown', data: { countdown: id } }); rings.set(id, ring); }
+    if (!ring) {
+      ring = countdownRing(layers.timers, { cls: 'countdown', data: { countdown: id } }); rings.set(id, ring);
+      // The ring's pencil opens the card of the rider's current turn (the one the ring counts), as a ride's or a person's pencil opens theirs.
+      ring.pencil = pencil(ring.g, { x: 0, y: 0, r: 8, label: '', open: (el) => { const turn = things.get(id)?.p?.turn; if (turn) Card.show(turn.id, el); } });
+    }
+    ring.pencil.querySelector('title').textContent = `Edit ${things.get(id).p.turn.label}`;
+    ring.pencil.setAttribute('aria-label', `Edit ${things.get(id).p.turn.label}`);
     ring.g.dataset.stage = c.stage;
     const left = Math.max(0, Math.ceil(c.left));
     // (a rider hung upside down under a car on its way back is drawn there, but its ring never covers the ride's name plate under the fence)
     const r = 17 * th.s + RING_PAD, y = p.where === 'riding' ? Math.min(th.hy, PLATE_TOP - 3 - r) : th.hy;
     ring.paint({ x: th.hx, y, r, frac: c.left / c.total, text: String(left), title: words('fair-stage-title', { person: p.label, ride: c.ride.label, stage: words(`fair-stage-${c.stage}`), n: left }) });
     ring.g.dataset.left = String(left);
+    ring.pencil.setAttribute('transform', `translate(${(r * 0.72).toFixed(1)} ${(-r * 0.72).toFixed(1)})`);
     if (c.left <= 0) atTheEnd();
   }
   for (const [id, m] of moments) {

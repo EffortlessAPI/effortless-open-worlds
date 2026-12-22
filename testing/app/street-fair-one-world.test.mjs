@@ -61,3 +61,17 @@ test('the Fair\'s lede describes the Fair of turns, and no leftover words of the
   assert.doesNotMatch(lede, /carrying the riders/, 'not the old Fair');
   assert.deepEqual(rows.filter((r) => ['tree-bring-in', 'tree-out'].includes(r.WorldTextId)), [], 'texts of the lineage strip\'s retired bring-in pills');
 });
+
+test('the Fair\'s second face is the Dashboard (the tab row\'s Board is the catalog\'s lanes view), and its address key is the same', { timeout: 5 * 60 * 1000 }, async () => {
+  const port = 44213, app = await startApp({ port, env: { RULEBOOK_PATH: familyFair() } });
+  try {
+    const fair = await openPage(`http://127.0.0.1:${port}/fair/?face=board`);
+    try {
+      await fair.size(1500, 900);
+      await fair.until('window.fair?.plan() && document.querySelector("#faces [data-face=board]")?.textContent.trim()', 'the Fair');
+      assert.deepEqual(await fair.run('[...document.querySelectorAll("#faces [data-face]")].map((b) => b.textContent.trim())'), ['Picture', 'Dashboard']);
+      assert.equal(await fair.run('window.fair.face()'), 'board', 'the address key still opens it');
+      assert.ok(!/\bBoard\b/.test(await fair.run('document.querySelector("#faces").title + document.querySelector("#faces").textContent')), 'no second "Board" beside the tab row\'s');
+    } finally { await fair.close(); }
+  } finally { app.stop(); }
+});
