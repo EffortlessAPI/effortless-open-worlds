@@ -288,8 +288,15 @@ test('the committed world: a reasoner that knows nothing of rulebooks concludes 
 // rulebook's document) and the tables' derived values (`all.derived`).
 // (Until 2026-12-18 the answer key was the model written by hand, whose OWL said the definitions; they are the stored rulebook's rows now.)
 // Gives how many members the tables found, or null when HermiT cannot be asked here (the reason is the skip's).
-async function definedAsHermitSays(t, tables, holding, from, where, { alsoWithoutDistinct = false, defs = DEFINED, all = { derived: new Map() } } = {}) {
+// The built-in worlds whose ontology HermiT says is outside OWL 2 DL ("Use of non-simple property in an axiom": The Valley Line, day one's canReach is
+// transitive, and an axiom of that world uses it where OWL 2 DL allows only simple properties; The Valley Line itself is inside). OWL 2 RL, which the
+// engines and owlrl run, has no such limit, so such a world's links and classes are still held to a reasoner.
+const OUTSIDE_OWL_2_DL = ['valley-line-day-one'];
+async function definedAsHermitSays(t, tables, holding, from, where, { alsoWithoutDistinct = false, defs = DEFINED, all = { derived: new Map() }, outsideDlIsAnAnswer = false } = {}) {
   const hermit = JSON.parse(await python('defined', from, ...(alsoWithoutDistinct ? ['--also-without-distinct'] : [])));
+  // (a world whose OWL is outside OWL 2 DL is one HermiT refuses to answer completely: where the caller holds a list of such worlds that is an answer,
+  // { refused }, never a reason to stop asking about the worlds after it)
+  if (!hermit.ran && outsideDlIsAnAnswer && /outside OWL 2 DL/.test(hermit.reason)) return { refused: hermit.reason };
   if (!hermit.ran) { t.skip(`HermiT could not be asked: ${hermit.reason}`); return null; }
   const properties = holding.doc.Properties.data;
   const leftOut = leftOutOfOwl(defs, properties);
@@ -333,6 +340,7 @@ test('every built-in world: its tables, written and compiled for it, conclude wh
   const worlds = fs.readdirSync(path.join(PROJECT, 'worlds')).filter((f) => f.endsWith('.world.json')).sort();
   assert.ok(worlds.length >= 5, `worlds/ holds ${worlds.length} world files`);
   let leftOutMembers = 0;
+  const outsideDl = [];
   for (const name of worlds) {
     const id = name.replace('.world.json', '');
     const file = drawWorld(readWorldFile(JSON.parse(fs.readFileSync(path.join(PROJECT, 'worlds', name), 'utf8'))), seeded(7).random);
@@ -376,9 +384,12 @@ test('every built-in world: its tables, written and compiled for it, conclude wh
     // read from the tables, which the test above holds to the reasoner. Ann's Brakes' Waiting step reads comesBefore, which its leadsTo makes and Transitive carries on.)
     const carriedLink = (l) => carried.has(l.split('|')[0]);
     const holding = stepByStep ? { ...sized, links: new Set([...[...sized.links].filter((l) => !carriedLink(l)), ...[...all.links].filter(carriedLink)]) } : { ...sized, links: byReasoner.links, classes: byReasoner.classes };
-    const held = await definedAsHermitSays(t, definedBy(all.classes, defs), holding, of.from, `${id}, when a big school has at least 2 students`, { defs, all });
+    const held = await definedAsHermitSays(t, definedBy(all.classes, defs), holding, of.from, `${id}, when a big school has at least 2 students`, { defs, all, outsideDlIsAnAnswer: true });
     if (!held) return;
+    if (held.refused) { outsideDl.push(id); t.diagnostic(`${id}: ${held.refused}`); continue; }
     leftOutMembers += held.leftOut;
   }
+  // Until 2026-12-22 the first such world ended the whole test as a skip: every world after it went unchecked, and the fourteen before it read as skipped.
+  assert.deepEqual(outsideDl, OUTSIDE_OWL_2_DL, 'the built-in worlds whose OWL is outside OWL 2 DL, so that HermiT cannot say who is of their defined classes (their links and classes are still held to owlrl above): a new one is named here on purpose, never met by chance');
   assert.ok(leftOutMembers > 0, 'no built-in world has a member of a definition left out of the OWL: what they say is held to nothing');
 });

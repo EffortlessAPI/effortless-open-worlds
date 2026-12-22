@@ -1226,10 +1226,10 @@
    "skipped": 0
   },
   "testing/tables/world-tables.test.mjs": {
-   "green": false,
-   "seconds": 85,
-   "pass": 4,
-   "fail": 1,
+   "green": true,
+   "seconds": 97,
+   "pass": 5,
+   "fail": 0,
    "skipped": 0
   }
  }
