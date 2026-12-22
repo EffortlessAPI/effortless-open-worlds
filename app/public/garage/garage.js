@@ -724,7 +724,7 @@ function paintJobs() {
     let ring = rings.get(v.id);
     if (!ring) { ring = countdownRing(layers.timers, { cls: 'countdown job', data: { job: v.id } }); rings.set(v.id, ring); }
     const quote = (v.job.quoted ?? 0) * 60, late = past > 0;
-    ring.paint({ x: t.x + 62, y: t.y - t.lift - 124, r: 26, frac: late ? 1 : quote ? -past / quote : 0, late, textInside: true,
+    ring.paint({ x: t.x + 70, y: t.y - t.lift - 124, r: 26, frac: late ? 1 : quote ? -past / quote : 0, late, textInside: true,
       text: late ? `+${minutesOf(past)} min` : `${minutesOf(past)} min`,
       title: words('garage-job-title', { vehicle: v.label, quoted: v.job.quoted ?? '?', dropped: hhmm(v.job.droppedOff), promised: hhmm(v.job.promisedBy),
         state: words(late ? 'garage-job-late' : 'garage-job-left', { time: `${minutesOf(past)} min` }) }) });
