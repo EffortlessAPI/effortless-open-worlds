@@ -1471,6 +1471,7 @@ app.get('/api/world/clock', route(async (req) => ({ clock: (await tablesEngine.f
 // a request in one write, so it is undone and saved like any other change.
 //   { op: 'state' | 'unstate', subject, property, object }      a link between two individuals
 //   { op: 'state' | 'unstate', subject, property, value }       a value
+//   (subjectNamed in place of subject: somebody by that name, made by an earlier op of the same change; objectNamed in place of object: the same, or a newcomer)
 //   { op: 'rule', rule, on }    { op: 'property', property, on }    { op: 'set', values: { <a field of the world row>: value } }
 //   { op: 'join', label, portrait? }    { op: 'leave', id }    { op: 'rename', id, label }    { op: 'portrait', id, portrait }
 //   { op: 'clock', running?, speed?, at?, by? }    the world's clock run or stopped, sped up or slowed, set to the instant `at`, or wound on (or back) by `by` seconds
@@ -1523,7 +1524,10 @@ async function changeWorld(req, ops) {
     // (the object of is a is a class: one there is, by its id, or by its name when a reader typed it; never a newcomer. stateFact holds both ends.)
     const isClass = prop.PropertyKind === 'type';
     const typed = () => { const c = explainer.classSaid(op.objectNamed); if (!c) throw new Error(`"${String(op.objectNamed ?? '').trim()}" is not a class of this world: add the class first ({ op: 'class', label })`); return c.ThingId; };
-    const subject = individual(op.subject), object = literal ? null : (op.object != null ? ws.need('Things', String(op.object)).ThingId : (isClass ? typed() : named(op.objectNamed)));
+    // (the subject may be said by its name too, subjectNamed: somebody in the world by that name, an earlier op of the same change included, as
+    // when the Fair's drop makes a turn and says whose it is and on which ride in one change; never a newcomer)
+    const subjectNamed = () => { const t = ws.rows('Things').find((x) => x.Label === String(op.subjectNamed ?? '').trim()); if (!t) throw new Error(`Nobody in the world is named "${op.subjectNamed}"`); return individual(t.ThingId); };
+    const subject = op.subject == null && op.subjectNamed != null ? subjectNamed() : individual(op.subject), object = literal ? null : (op.object != null ? ws.need('Things', String(op.object)).ThingId : (isClass ? typed() : named(op.objectNamed)));
     if (!literal && object === subject) throw new Error(`${prop.Label} is said of two different individuals`);
     return { prop, subject, object, value };
   };

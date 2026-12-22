@@ -76,7 +76,9 @@ test('every built-in world lays over this build: small enough to reason about, e
     // And Four Generations (2026-12-22): 54, the built-in world that shows the platform past what a small example reaches. It has no candidate rows (it
     // is past the size the stored rulebook reasons step by step) and is computed from its tables; testing/app/four-generations.test.mjs holds the three
     // engines to each other and to ten seconds on it.
-    const cap = { 'linden-family': 14, 'town-hall': 11, 'corner-kitchen': 12, 'four-generations': 54 }[t.id] ?? 10;
+    // And the Family Fair (2026-12-22): 11, for the fairground whose values add up the park for the Fair's board; it opens with no turns, so it is
+    // reasoned step by step until its first turn, and from its tables after (owner: "yes", candidates.mjs stepByStepOf; testing/app/fair-turns.test.mjs).
+    const cap = { 'linden-family': 14, 'town-hall': 11, 'corner-kitchen': 12, 'four-generations': 54, 'family-fair': 11 }[t.id] ?? 10;
     if ((file.type ?? 'Town') === 'Town') assert.ok(individuals.length <= cap, `${t.id}: ${individuals.length} individuals; a built-in world is at most ${cap}, people and places together, unless it is one of the worlds named here for their size (small is the form that reasons step by step, row by row; a larger world is computed from its tables)`);
     const carriedKinds = new Set(rows.Properties.filter((p) => p.IsCarried === true).map((p) => p.PropertyId));
     assert.deepEqual(rows.Statements.filter((r) => carriedKinds.has(r.Property) && !r.IsStated), [], `${t.id}: a carried kind of link has no candidate rows, only what is stated of it`);
