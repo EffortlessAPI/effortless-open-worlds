@@ -10,6 +10,8 @@ let S, layers, people;
 // stated link solid, a concluded one dashed, a contradiction red, and several between the same two fanned apart. The links are the
 // graph's own facts, handed over with the message: the street works none of them out.
 let related = null;
+// A chosen set of links held lit (light below): while one is held, a person pointed at or picked, and the graph beside a stop, draw nothing over it.
+let held = false;
 function showRelated(links, focus) {
   clear(layers.links); clear(layers['link-words']);
   for (const p of people.values()) p.g.classList.remove('related');
@@ -85,9 +87,24 @@ export default {
   roles: { requires: ['the graph beside the street (erb-links messages)'], supports: ['dwelling', 'place'] },
   install(scene) {
     S = scene; layers = scene.layers; people = scene.people;
-    window.addEventListener('message', (e) => { if (e.origin === location.origin && e.data?.type === 'erb-links') showRelated(e.data.links, e.data.focus); });
+    window.addEventListener('message', (e) => { if (!held && e.origin === location.origin && e.data?.type === 'erb-links') showRelated(e.data.links, e.data.focus); });
   },
   paint: drawRelated,
-  show: showRelated,
+  show: (links, focus) => { if (!held) showRelated(links, focus); },
+  // Light a CHOSEN set of links and nothing else (owner, 2026-12-21: to explain a conclusion, light only the facts it rests on, one after the
+  // other; a person's hover draws every link they have). `chosen` is [[subject, property, object], ...] and `facts` the visualizer's own
+  // links ({ subject, property, object, words, stated }); each chosen fact must be one the world holds (stated or concluded), else this throws
+  // naming it. Only those links are drawn, with the words and the stated (solid) or concluded (dashed) look the graph gives them, and everybody
+  // they do not touch steps back. It stays lit, over a hover or a pick, until light([]) lets it go.
+  light(chosen, facts) {
+    if (!chosen?.length) { held = false; showRelated([], null); return []; }
+    const lines = chosen.map(([subject, property, object]) => {
+      const f = facts.find((x) => x.subject === subject && x.property === property && x.object === object);
+      if (!f) throw new Error(`The world holds no fact "${subject} ${property} ${object}" to light`);
+      return { s: subject, o: object, words: f.words || property, state: f.stated ? 'stated' : 'concluded' };
+    });
+    held = false; showRelated(lines, [...new Set(lines.flatMap((l) => [l.s, l.o]))]); held = true;
+    return lines.map((l) => ({ s: l.s, o: l.o, words: l.words, state: l.state }));
+  },
   lines: () => (related ? related.lines : []),
 };
