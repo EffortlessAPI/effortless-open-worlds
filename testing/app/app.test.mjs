@@ -265,7 +265,7 @@ test('the time beside the engine is its computation time, not the time to read a
     // Postgres keeps no answer: it computes a view each time the view is read.
     const keeping = (await get('/api/engines')).engines.filter((e) => e.ok && e.id !== 'postgres');
     assert.ok(keeping.some((e) => e.id === 'typescript'), 'TypeScript is available');
-    // The world's clock runs in the built-in the world, and a running clock's answer is kept only within the second (instantOf in tables-engine.mjs),
+    // The world's clock runs in the built-in world, and a running clock's answer is kept only within the second (instantOf in tables-engine.mjs),
     // so two reads that straddle a second were two computations with two times (a 145 ms against 148 ms flake, 2026-12-22). Stopped, the answer
     // is kept while the rows stand, which is what this test is about.
     await fetch(`http://127.0.0.1:${port}/api/world/edit`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ops: [{ op: 'clock', running: false }] }) });

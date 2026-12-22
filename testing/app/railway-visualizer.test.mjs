@@ -1,6 +1,6 @@
 // The Railway (app/public/v2/railway/), a visualizer of a world of type Town: a line of stations in a valley drawn from GET /api/world, with the terms it
 // draws bound by the platform's catalog (worlds/administration.world.json: the Railway's widgets). The Valley Line (worlds/valley-line.world.json) is the
-// built-in the world that shows it. What it holds: each piece of track is stated once, one way, and drawn once; the way back is the Symmetric rule's; which
+// built-in world that shows it. What it holds: each piece of track is stated once, one way, and drawn once; the way back is the Symmetric rule's; which
 // station can reach which is concluded (track is a subproperty of "can reach", which is transitive) and lit when a station is picked; whether a train can
 // get where it heads is a chain (is at, then can reach); a click on a piece of track takes it up and the line splits, a drag from station to station lays
 // one; and the page names no term of any world.

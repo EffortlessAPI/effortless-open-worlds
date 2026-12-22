@@ -1,6 +1,6 @@
 # Effortless Open Worlds
 
-**An Open World Editor.** A world (a world, a repair shop, a railway, a kitchen, a process) is kept as **one
+**An Open World Editor.** A world (a town, a repair shop, a railway, a kitchen, a process) is kept as **one
 rulebook**: the facts somebody stated, the rules that draw conclusions from them, and values worked out by
 formulas. Three engines generated from that rulebook compute it (TypeScript, Postgres, OWL and SHACL rules) and
 are held to the same answer. The HermiT reasoner checks the conclusions, and any number of views show the world.
@@ -54,7 +54,7 @@ that rule read, down to the facts somebody stated ([The tools and the engines](d
 
 ## Worlds, and what a world says that nothing draws
 
-A world has a **type**. **World** is the first: families, schools, a street. **Administration** is the second: the
+A world has a **type**. **Town** is the first: families, schools, a street. **Administration** is the second: the
 platform's own catalog of visualizers and engines, held as a world that an admin edits like any other.
 **Process** is the third: steps, the skills they need, what leads to what. Fourteen worlds come with it, and each
 chooses its own row of views.
@@ -160,7 +160,7 @@ versions, an engine per person) in [SAAS-PLAN.md](SAAS-PLAN.md).
 
 It began as a rebuild of Jessica Talisman's interactive ontology explainer, the companion to her article
 [What is an Ontology?](https://jessicatalisman.substack.com/p/what-is-an-ontology). The idea of teaching an
-ontology through a world, and the five rules the model starts from, are hers. [Where it came from](docs/origin.md)
+ontology through a town, and the five rules the model starts from, are hers. [Where it came from](docs/origin.md)
 says what is hers and what was added. It is built with the Effortless Rulebook methodology
 ([effortless-rulebooks](https://github.com/effortlessapi/effortless-rulebooks)). The code is under the
 [MIT License](LICENSE).

@@ -1,5 +1,5 @@
 // The Kitchen (app/public/v2/kitchen/), a visualizer of a world of type Town: a restaurant kitchen drawn from GET /api/world, with the terms it draws bound by
-// the platform's catalog (worlds/administration.world.json: the Kitchen's widgets). The Corner Kitchen (worlds/corner-kitchen.world.json) is the built-in the world
+// the platform's catalog (worlds/administration.world.json: the Kitchen's widgets). The Corner Kitchen (worlds/corner-kitchen.world.json) is the built-in world
 // that shows it: what each cook needs and which suppliers each dish depends on are property chains, where an ingredient comes from is partly the Inverse
 // rule's, and who is a cook, a dish or a supplier is the Subclass rule's.
 // Run: node --test testing/app/kitchen-visualizer.test.mjs        (ports 44051-44059)

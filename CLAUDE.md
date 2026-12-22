@@ -10,7 +10,7 @@ read the note for an area before changing it. A new ruling goes here in a line o
 
 An editor for open worlds. A world is facts somebody stated, rules that conclude more, views that show them, and engines that
 compute them (generated TypeScript, Postgres views, OWL and SHACL rules), all of it rows of one rulebook. A world has a type:
-World, Administration (the platform's own catalog, as a world) and Process so far. The product a person uses is the **Open World
+Town, Administration (the platform's own catalog, as a world) and Process so far. The product a person uses is the **Open World
 Editor**; the project is **Effortless Open Worlds**. "Town" is the word for a world of type Town only.
 
 The README is the front page (under 12,000 characters, held by `readme.test.mjs`) and `docs/` the public detail, every page of

@@ -59,7 +59,7 @@ a courthouse, who teaches whom).
   `app/lib/worldfile.mjs` only. The catalog states each type a `WorldType` individual, which visualizers show it (`shows`)
   and the one it opens in (`opensIn`: stop 1's first tab; `visualizersFor` in `app/lib/catalog.mjs`).
   **Every term of a world has an address in the namespace of its type**: the rulebook's `__meta__` row `type-namespaces`
-  says `Town` is `.../ns/towns#` (`worlds:`), `Administration` is `.../ns/administration#` (`admin:`) and `Process` is
+  says `Town` is `.../ns/towns#` (`towns:`), `Administration` is `.../ns/administration#` (`admin:`) and `Process` is
   `.../ns/process#` (`process:`); laying a world
   (`layNamespace` in `app/lib/layworld.mjs`) sets the OWL export's namespace from it, and `tools/publish-namespace.py`
   publishes each type's page and Turtle under `docs/ns/` of the platform repository.
@@ -191,8 +191,8 @@ One of:
   the world carried.
 - **Make one the build's own**: `node tools/lay-world.mjs [<id> | <file>]` makes a world version 1 of the rulebook
   files (with no argument, the default world), then build.
-- **Add a built-in the world**: its file here and a row of the rulebook's `WorldTemplates`. `testing/app/world-files.test.mjs`
-  holds every built-in the world to this page.
+- **Add a built-in world**: its file here and a row of the rulebook's `WorldTemplates`. `testing/app/world-files.test.mjs`
+  holds every built-in world to this page.
 - **See it another way**: stop 1 has a tab for each visualizer the platform's catalog lists (`administration.world.json`): the
   Street, the Board, the Garage, the Workflow, the Fair, the Railway and the Kitchen. Every world opens in every one of them; what a visualizer cannot draw is listed
   beside it as carried. Rosa's Garage (`rosas-garage.world.json`) is made for the Garage, A Brake Job (`brake-job.world.json`) for the

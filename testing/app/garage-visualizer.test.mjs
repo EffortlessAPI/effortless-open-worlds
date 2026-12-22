@@ -1,5 +1,5 @@
 // The Garage (app/public/v2/garage/), a visualizer of a world of type Town: a repair shop drawn from GET /api/world, with the terms it draws bound by the
-// platform's catalog (worlds/administration.world.json: the Garage's widgets). Rosa's Garage (worlds/rosas-garage.world.json) is the built-in the world that shows it.
+// platform's catalog (worlds/administration.world.json: the Garage's widgets). Rosa's Garage (worlds/rosas-garage.world.json) is the built-in world that shows it.
 // Run: node --test testing/app/garage-visualizer.test.mjs        (ports 44011-44019)
 import test from 'node:test';
 import assert from 'node:assert/strict';

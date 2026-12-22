@@ -1,6 +1,6 @@
 // The Family Tree (app/public/v2/family-tree/), a visualizer of a world of type Town: the world's families drawn as a family tree from GET /api/world, with
 // the terms it draws bound by the platform's catalog (worlds/administration.world.json: the tree's widgets). The Linden Family (worlds/linden-family.world.json)
-// is the built-in the world that shows it: a child stated from the child's end hangs from that parent only by the Inverse rule, a marriage stated once puts the
+// is the built-in world that shows it: a child stated from the child's end hangs from that parent only by the Inverse rule, a marriage stated once puts the
 // other spouse beside them only by the Symmetric rule, a grandparent is the Property chain's, and every ancestor above a parent is the Transitive rule's.
 // Run: node --test testing/app/family-tree-visualizer.test.mjs        (ports 44111-44115)
 import test from 'node:test';
@@ -17,7 +17,7 @@ import { shotsDir } from '../her-app/lib.mjs';
 const SHOTS = shotsDir('D');
 const shot = (page, name) => { fs.mkdirSync(SHOTS, { recursive: true }); return page.shot(path.join(SHOTS, name), { width: 1500, height: 1160 }); };
 
-// A built-in the world, laid over a copy of the build's rulebook file: the rows a copy of the site is handed its world by.
+// A built-in world, laid over a copy of the build's rulebook file: the rows a copy of the site is handed its world by.
 function world(file) {
   const hubPath = path.join(tempDir('family-tree-'), 'effortless-rulebook.json');
   fs.copyFileSync(committedHub(), hubPath);
@@ -59,7 +59,7 @@ test('The Linden Family: four generations, couples side by side, each child unde
     assert.ok(Math.abs((await at('Hugo')).x - (await at('Ella')).x) < 130, 'Hugo under his mother');
     await shot(page, 'family-tree.png');
 
-    // Picked, Hugo has no ancestor yet: like every built-in the world, this one starts with grandparent and ancestor out of its ontology. The tree offers both,
+    // Picked, Hugo has no ancestor yet: like every built-in world, this one starts with grandparent and ancestor out of its ontology. The tree offers both,
     // and a press brings each in (the world's own switch): then Hugo lights every ancestor the world has for him: his mother (Subproperty), and above her
     // (Transitive); his grandparents are the chain's.
     await page.run('window.familyTree.pick("Hugo")');

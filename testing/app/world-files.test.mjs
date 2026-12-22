@@ -2,14 +2,14 @@
 //
 // Owner, 2026-12-17: the worlds are data, never part of the platform; "the rulebook stores all facts even if it does not
 // model them beyond that". Held here, with no app running (lib/worldfile.mjs on the committed rulebook file):
-//   - every built-in the world is there, reads, and lays over this build as a world like any other;
+//   - every built-in world is there, reads, and lays over this build as a world like any other;
 //   - a world goes out as a file and comes back the same world, row for row;
 //   - what a world says that the platform does not model (a class, a kind of link) is CARRIED: a row marked so, its
 //     facts stated like any others, and a carried kind of fact arrives out of the world's ontology (kept, not in effect);
-//   - the world the rulebook files hold as version 1 is the default built-in the world;
+//   - the world the rulebook files hold as version 1 is the default built-in world;
 //   - a world that begins by chance is a whole world every time;
 //   - a file that says something that cannot be laid is refused, by name;
-//   - no built-in the world links to a picture somewhere else.
+//   - no built-in world links to a picture somewhere else.
 //
 // Run: node --test testing/app/world-files.test.mjs
 import test from 'node:test';
@@ -39,7 +39,7 @@ test('the platform ships its built-in worlds: each WorldTemplates row has its fi
     assert.equal(file.format, FORMAT);
     assert.equal(t.worldType, file.type ?? 'Town', `${t.id}: the row says the type the file says (a file that says none is a Town)`);
     const pictures = [...(file.individuals || []), ...(file.portraits || [])].map((i) => i.portrait).filter(Boolean);
-    assert.deepEqual(pictures.filter((p) => 'url' in p), [], `${t.id}: a built-in the world draws its own pictures`);
+    assert.deepEqual(pictures.filter((p) => 'url' in p), [], `${t.id}: a built-in world draws its own pictures`);
     assert.equal(Boolean(file.random), t.isRandom, `${t.id}: the row says whether the world begins by chance`);
   }
 });
@@ -56,7 +56,7 @@ test('a world remembers its type: worldRows lays it in the world row and worldFi
   assert.ok(WORLDS.some((t) => t.worldType === 'Administration'), 'there is a world of type Administration to hold this to');
 });
 
-test('every built-in the world lays over this build: small enough to reason about, every fact stated, something carried', () => {
+test('every built-in world lays over this build: small enough to reason about, every fact stated, something carried', () => {
   for (const t of WORLDS) {
     const file = drawWorld(t.read(), seeded(7));
     const rows = worldRows(file, HUB, { random: seeded(7) });
@@ -72,7 +72,7 @@ test('every built-in the world lays over this build: small enough to reason abou
     // voters beside the undecided one, and nobody votes for themselves). Measured: TypeScript, Postgres and the OWL rules agree on all 1,725 cells of its tables
     // before the vote, after it and with the clock past the rule's time (differingCount 0); after the first answer, a change took 12 ms, 1.5 s and 2.8 s.
     const cap = { 'linden-family': 14, 'town-hall': 11 }[t.id] ?? 10;
-    if ((file.type ?? 'Town') === 'Town') assert.ok(individuals.length <= cap, `${t.id}: ${individuals.length} individuals; a built-in the world is at most ${cap}, people and places together (the rules' work grows about as the fifth power of that)`);
+    if ((file.type ?? 'Town') === 'Town') assert.ok(individuals.length <= cap, `${t.id}: ${individuals.length} individuals; a built-in world is at most ${cap}, people and places together (the rules' work grows about as the fifth power of that)`);
     const carriedKinds = new Set(rows.Properties.filter((p) => p.IsCarried === true).map((p) => p.PropertyId));
     assert.deepEqual(rows.Statements.filter((r) => carriedKinds.has(r.Property) && !r.IsStated), [], `${t.id}: a carried kind of link has no candidate rows, only what is stated of it`);
     assert.equal(stated(rows).length, new Set(file.facts.map(([s, p, o]) => `${s}|${p}|${o}`)).size, `${t.id}: every fact the file says is stated`);
@@ -130,7 +130,7 @@ test('a world goes out as a file and comes back the same world, row for row, wit
   }
 });
 
-test('the world the rulebook files hold as version 1 is the default built-in the world', () => {
+test('the world the rulebook files hold as version 1 is the default built-in world', () => {
   const file = WORLDS.find((t) => t.isDefault).read();
   const first = new Workspace(HUB);
   const out = worldFile(first);
@@ -209,7 +209,7 @@ test('ASCII Town is named for keyboard symbols and draws each in a colour of the
 
 // (owner, 2026-12-19: "Let's have all of these on by default on all of the starter worlds" (the eight rules), "The two things we don't want on all the
 // time is grandparent and ancestor ... domain and range is what puts people on the graph.")
-test('every built-in the world starts with every rule on, and with grandparent and ancestor out of its ontology', () => {
+test('every built-in world starts with every rule on, and with grandparent and ancestor out of its ontology', () => {
   const ws = new Workspace(HUB), rules = ws.rows('Rules').map((r) => r.RuleId);
   for (const file of fs.readdirSync(path.join(PROJECT, 'worlds')).filter((f) => f.endsWith('.world.json'))) {
     const world = JSON.parse(fs.readFileSync(path.join(PROJECT, 'worlds', file), 'utf8'));

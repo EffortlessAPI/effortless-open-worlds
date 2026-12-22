@@ -66,7 +66,7 @@ export function dropOrphans(ws, tables) {
 
 // Every term of a world has an address in the namespace of the world's TYPE: __meta__ `type-namespaces` is { <WorldType>: { iri, prefix } }, and the
 // world row (Graphs.WorldType) says which. The three rows the OWL export reads (model_namespace, model_iri, model_prefix) are set from it each time a
-// world is laid, so a Town keeps worlds: and an Administration world is exported as admin: (2026-12-19). __meta__ is no world table (worldTables), so it is set here.
+// world is laid, so a Town keeps towns: and an Administration world is exported as admin: (2026-12-19). __meta__ is no world table (worldTables), so it is set here.
 export function layNamespace(ws) {
   const row = ws.get('__meta__', 'type-namespaces');
   if (!row) throw new Error(`${ws.hubPath}: its __meta__ has no row type-namespaces, which says the namespace of each type of world`);

@@ -1,5 +1,5 @@
 // The Fair (app/public/v2/fair/), a visualizer of a world of type Town: a fairground drawn from GET /api/world, with the terms it draws bound by the
-// platform's catalog (worlds/administration.world.json: the Fair's widgets). The Family Fair (worlds/family-fair.world.json) is the built-in the world that shows it.
+// platform's catalog (worlds/administration.world.json: the Fair's widgets). The Family Fair (worlds/family-fair.world.json) is the built-in world that shows it.
 // Run: node --test testing/app/fair-visualizer.test.mjs        (ports 44031-44039)
 import test from 'node:test';
 import assert from 'node:assert/strict';

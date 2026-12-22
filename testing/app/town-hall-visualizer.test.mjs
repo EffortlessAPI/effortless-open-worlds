@@ -1,5 +1,5 @@
 // The Town Hall (app/public/v2/town-hall/), a visualizer of a world of type Town: a world's government drawn from GET /api/world, with the terms it draws
-// bound by the platform's catalog (worlds/administration.world.json: the Town Hall's widgets). Town Hall (worlds/town-hall.world.json) is the built-in the world that
+// bound by the platform's catalog (worlds/administration.world.json: the Town Hall's widgets). Town Hall (worlds/town-hall.world.json) is the built-in world that
 // shows it: the mayor sits in the council chamber because a Mayor is a kind of Council member (Subclass), each candidate's count is a value the world works
 // out from who they are voted for by (the Inverse rule's, from each voter's "votes for"), who is elected is a class the world defines on it, each resident is
 // represented by the councillor of their ward (a Property chain over the Inverse rule's "has councillor"), a regulation is posted on the business in its
@@ -28,7 +28,7 @@ function townHall() {
   layWorld({ hubPath, world: Object.fromEntries(Object.entries(rows).map(([name, data]) => [name, { data }])) });
   return hubPath;
 }
-// The built-in the world begins with Tomas's ballot uncast (a tied race, one vote each: Ivo for Odile, Pia for June); these tests are about a count with a lead, so he votes for Odile first (a vote is cast once and never changed).
+// The built-in world begins with Tomas's ballot uncast (a tied race, one vote each: Ivo for Odile, Pia for June); these tests are about a count with a lead, so he votes for Odile first (a vote is cast once and never changed).
 const decided = (app) => app.api('POST', '/api/world/edit', { ops: [{ op: 'state', subject: 'Tomas', property: 'votesFor', object: 'Odile' }] });
 const plan = (page) => page.run('window.townHall.plan()');
 const board = (page) => page.run('Object.fromEntries(window.townHall.plan().candidates.map((c) => [c.id, [c.count, c.elected]]))');

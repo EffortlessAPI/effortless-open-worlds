@@ -37,7 +37,7 @@ test('the download is the platform tool\'s own writing of the rows, every term i
   try {
     const { text, type, disposition } = await turtleOf(app);
     assert.match(type, /^text\/turtle/);
-    assert.match(disposition, /^attachment; filename="worlds\.ttl"$/);
+    assert.match(disposition, /^attachment; filename="towns\.ttl"$/);
     // The same file the build writes from the committed rulebook (ontology/): one writer, the platform's.
     const dir = tempDir('worlds-owl-');
     const out = path.join(dir, 'file.ttl');
@@ -45,7 +45,7 @@ test('the download is the platform tool\'s own writing of the rows, every term i
     assert.equal(text, fs.readFileSync(out, 'utf8'));
     // Every term is in this ontology's own namespace.
     assert.doesNotMatch(text, /chatgpt\.site|@prefix explainer:/);
-    assert.match(text, /@prefix worlds: <https:\/\/effortlessapi\.github\.io\/effortless-open-worlds\/ns\/towns#> \./);
+    assert.match(text, /@prefix towns: <https:\/\/effortlessapi\.github\.io\/effortless-open-worlds\/ns\/towns#> \./);
     // (the committed world is the default built-in one: its teacher is a Person and a Teacher, a class the world carried)
     assert.match(text, /towns:MsCarter a owl:NamedIndividual, towns:Person, towns:Teacher ;/);
     assert.match(text, /towns:Teacher a owl:Class ;/);
@@ -195,7 +195,7 @@ test('the OWL download works on a Python that has no rdflib of its own, before a
   try {
     const { text, disposition } = await turtleOf(app);
     assert.match(text, /a owl:Ontology/);
-    assert.match(disposition, /filename="worlds\.ttl"/);
+    assert.match(disposition, /filename="towns\.ttl"/);
   } finally { await app.stop(); }
 });
 

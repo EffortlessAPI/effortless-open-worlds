@@ -15,7 +15,7 @@ views it starts with. A type is declared in four places, and `testing/app/namesp
 
 | Type | What it is | Prefix of its terms |
 |---|---|---|
-| **World** | People, families, schools, buildings, a street. The first type, and what the project was first built around. | `worlds:` |
+| **Town** | People, families, schools, buildings, a street. The first type, and what the project was first built around. | `towns:` |
 | **Administration** | The platform itself as a world: which visualizers there are, which kinds of world each shows, the widgets and engines. An admin edits it like any other world, and the newest saved version is the catalog every page reads. | `admin:` |
 | **Process** | No street and no people as such: steps, the skills they need, what leads to what. | `process:` |
 

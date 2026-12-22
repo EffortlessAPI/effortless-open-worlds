@@ -1,6 +1,6 @@
 // The Family Map (app/public/v2/family-map/), a visualizer of a world of type Town: where a family lives, drawn as a map from GET /api/world, with the terms
 // it draws bound by the platform's catalog (worlds/administration.world.json: the map's widgets). The Linden Family (worlds/linden-family.world.json) is the
-// built-in the world that shows it: four places (two flats in the city, a farm in the country, Maple Court by the lake), whether Maple Court is open for visits
+// built-in world that shows it: four places (two flats in the city, a farm in the country, Maple Court by the lake), whether Maple Court is open for visits
 // worked out from the world's own clock, the year somebody's oldest ancestor was born worked out over all their ancestors (a formula over "is a descendant of",
 // the inverse of "is ancestor of"), a visit drawn as a car that drives from the visitor's home, and two who could join (Lena and Greta) and live nowhere
 // the map can draw.
@@ -16,7 +16,7 @@ import { worldRows } from '../../app/lib/worldfile.mjs';
 import { layWorld } from '../../app/lib/layworld.mjs';
 import { openPage } from './browser.mjs';
 
-// A built-in the world, laid over a copy of the build's rulebook file: the rows a copy of the site is handed its world by.
+// A built-in world, laid over a copy of the build's rulebook file: the rows a copy of the site is handed its world by.
 function world(file) {
   const hubPath = path.join(tempDir('family-map-'), 'effortless-rulebook.json');
   fs.copyFileSync(committedHub(), hubPath);
@@ -125,7 +125,7 @@ test('a world with nobody living anywhere (the tests\' world) opens on the map, 
   } finally { await page.close(); app.stop(); }
 });
 
-// The one exception to the cap of ten individuals of a built-in the world (world-files.test.mjs). Measured on 2026-12-21: laid, the stored rulebook of the
+// The one exception to the cap of ten individuals of a built-in world (world-files.test.mjs). Measured on 2026-12-21: laid, the stored rulebook of the
 // Linden Family at 10 individuals held 780 candidate statements and 2,542 rule applications (1.24 MB); at 14 it holds its 39 stated facts and none
 // (0.48 MB), because past 12 a world is reasoned by its tables. Through the app, each engine's first answer (its tables made for this world's fields)
 // took TypeScript 3.1 s, Postgres 10.4 s and the OWL rules 6.8 s (at 10: 0.6, 8.5 and 7.7 s); after a change, with both who could join in (16), each

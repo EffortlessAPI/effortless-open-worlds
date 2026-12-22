@@ -187,7 +187,7 @@ test('a contradiction here is an inconsistency for HermiT, and only then', { ski
 
 // A kind of fact switched out of the ontology concludes nothing here (Properties.IsOutOfOntology: "its facts are kept, none in effect, and no rule concludes
 // it"), so the file HermiT is asked about says nothing of it either. Until 2026-12-19 the file still carried its axioms: with grandparent and ancestor off
-// (how every built-in the world starts since that day; owner: "that is too many relationships by default") HermiT concluded every ancestor and grandparent link
+// (how every built-in world starts since that day; owner: "that is too many relationships by default") HermiT concluded every ancestor and grandparent link
 // and the page said the two disagreed.
 test('a kind of fact switched out of the ontology is not in the file HermiT is asked about: the two still agree', { skip }, async () => {
   const app = await startApp({ engine: 'typescript', port: PORT });

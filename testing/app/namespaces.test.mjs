@@ -1,6 +1,6 @@
 // Every world's terms have addresses (IRIs) in the namespace of the world's TYPE (2026-12-19): __meta__ type-namespaces says which, laying a world sets
 // model_namespace / model_iri / model_prefix from it (app/lib/layworld.mjs layNamespace), and tools/publish-namespace.py publishes each type's page.
-// A World keeps worlds:, an Administration world is exported as admin:, a Process world (2026-12-20: A Brake Job) as process:. A type is declared in four
+// A Town keeps towns:, an Administration world is exported as admin:, a Process world (2026-12-20: A Brake Job) as process:. A type is declared in four
 // places and they are held level here: WORLD_TYPES (worldfile.mjs), type-namespaces, the catalog's WorldType individuals (each with the visualizer it opens
 // in), and the published page of its namespace.
 // Run: node --test testing/app/namespaces.test.mjs
@@ -14,7 +14,7 @@ import { visualizersFor } from '../../app/lib/catalog.mjs';
 import { Workspace } from '../../app/lib/workspace.mjs';
 import { layWorld } from '../../app/lib/layworld.mjs';
 
-const WORLDS = 'https://effortlessapi.github.io/effortless-open-worlds/ns/towns#';
+const TOWNS = 'https://effortlessapi.github.io/effortless-open-worlds/ns/towns#';
 const ADMIN = 'https://effortlessapi.github.io/effortless-open-worlds/ns/administration#';
 const PROCESS = 'https://effortlessapi.github.io/effortless-open-worlds/ns/process#';
 
@@ -36,16 +36,16 @@ test('the rulebook says the namespace of each type of world, as data', () => {
   const doc = JSON.parse(fs.readFileSync(committedHub(), 'utf8'));
   const row = doc.__meta__.data.find((r) => r.MetaKey === 'type-namespaces');
   assert.ok(row, '__meta__ has the row type-namespaces');
-  assert.deepEqual(JSON.parse(row.JsonValue), { World: { iri: WORLDS, prefix: 'towns' }, Administration: { iri: ADMIN, prefix: 'admin' }, Process: { iri: PROCESS, prefix: 'process' } });
+  assert.deepEqual(JSON.parse(row.JsonValue), { Town: { iri: TOWNS, prefix: 'towns' }, Administration: { iri: ADMIN, prefix: 'admin' }, Process: { iri: PROCESS, prefix: 'process' } });
   for (const t of doc.WorldTemplates.data) assert.ok(JSON.parse(row.JsonValue)[t.WorldType], `${t.WorldTemplateId} is of type ${t.WorldType}, which has a namespace`);
 });
 
-test('a Town is exported under worlds:, as before', async () => {
+test('a Town is exported under towns:, as before', async () => {
   const app = await startApp({ port: 43971, engine: 'typescript' });
   try {
     const { text, disposition } = await turtleOf(43971);
-    assert.match(disposition, /filename="worlds\.ttl"/);
-    assert.ok(text.includes(`@prefix worlds: <${WORLDS}> .`));
+    assert.match(disposition, /filename="towns\.ttl"/);
+    assert.ok(text.includes(`@prefix towns: <${TOWNS}> .`));
     assert.doesNotMatch(text, /@prefix admin:/);
   } finally { app.stop(); }
 });
@@ -56,17 +56,17 @@ test('an Administration world is exported with every term under the administrati
     const { text, disposition } = await turtleOf(43972);
     assert.match(disposition, /filename="admin\.ttl"/);
     assert.ok(text.includes(`@prefix admin: <${ADMIN}> .`));
-    assert.doesNotMatch(text, /@prefix worlds:/);
+    assert.doesNotMatch(text, /@prefix towns:/);
     assert.match(text, /^admin:Visualizer a owl:Class/m);
     assert.match(text, /^admin:implements a owl:ObjectProperty/m);
     assert.match(text, /^admin:Street a owl:NamedIndividual, admin:Visualizer/m);
-    // One IRI for each term: every subject is written under admin: (none under worlds: or a second prefix of this ontology), and none twice.
-    const subjects = [...text.matchAll(/^(admin|worlds):(\w+) a /gm)];
+    // One IRI for each term: every subject is written under admin: (none under towns: or a second prefix of this ontology), and none twice.
+    const subjects = [...text.matchAll(/^(admin|towns):(\w+) a /gm)];
     assert.ok(subjects.length > 40);
-    assert.ok(subjects.every((m) => m[1] === 'admin'), 'no term of the world is written in the worlds namespace');
+    assert.ok(subjects.every((m) => m[1] === 'admin'), 'no term of the world is written in the towns namespace');
     const names = subjects.map((m) => m[2]);
     assert.equal(new Set(names).size, names.length, 'a term is declared once');
-    assert.ok(!text.includes(`<${WORLDS}`), 'no term of the world is an IRI of the worlds namespace (the worlds IRIs the catalog names are values, quoted)');
+    assert.ok(!text.includes(`<${TOWNS}`), 'no term of the world is an IRI of the towns namespace (the towns IRIs the catalog names are values, quoted)');
   } finally { app.stop(); }
 });
 
@@ -119,13 +119,13 @@ test('a Process world (A Brake Job) is exported with every term under the proces
     const { text, disposition } = await turtleOf(44124);
     assert.match(disposition, /filename="process\.ttl"/);
     assert.ok(text.includes(`@prefix process: <${PROCESS}> .`));
-    assert.doesNotMatch(text, /@prefix (worlds|admin):/);
+    assert.doesNotMatch(text, /@prefix (towns|admin):/);
     assert.match(text, /^process:Step a owl:Class/m);
     assert.match(text, /^process:leadsTo a owl:ObjectProperty/m);
     assert.match(text, /^process:Inspect a owl:NamedIndividual ;/m);
-    const subjects = [...text.matchAll(/^(process|admin|worlds):(\w+) a /gm)];
+    const subjects = [...text.matchAll(/^(process|admin|towns):(\w+) a /gm)];
     assert.ok(subjects.length > 20 && subjects.every((m) => m[1] === 'process'), 'no term of the world is written in another namespace');
-    assert.ok(!text.includes(`<${WORLDS}`) && !text.includes(`<${ADMIN}`));
+    assert.ok(!text.includes(`<${TOWNS}`) && !text.includes(`<${ADMIN}`));
     const published = path.join(PROJECT, 'docs', 'ns', 'process', 'process.ttl');
     assert.equal(fs.readFileSync(published, 'utf8'), text, 'docs/ns/process/process.ttl is not the export: python3 tools/publish-namespace.py');
     const page = fs.readFileSync(path.join(PROJECT, 'docs', 'ns', 'process', 'index.html'), 'utf8');

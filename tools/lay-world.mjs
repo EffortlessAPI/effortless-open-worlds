@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 // Makes a world the rulebook files' version 1: the world the build is made from, and the one a site with no worlds of its
-// own opens on. With no argument it is the built-in the world the rulebook marks as the default (WorldTemplates.IsDefault).
+// own opens on. With no argument it is the built-in world the rulebook marks as the default (WorldTemplates.IsDefault).
 //
 //   node tools/lay-world.mjs                         the default world
-//   node tools/lay-world.mjs emoji-town              a built-in the world, by its id
+//   node tools/lay-world.mjs emoji-town              a built-in world, by its id
 //   node tools/lay-world.mjs path/to/a.world.json     any world file
 //
 // It writes the rulebook file (lib/layworld.mjs), stored rows only. Build afterwards (tools/build.sh): the generated

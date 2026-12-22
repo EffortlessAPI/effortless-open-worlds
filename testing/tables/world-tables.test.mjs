@@ -17,7 +17,7 @@
 // - the classes the stored rulebook DEFINES (its ClassDefinitions rows: a big school, somebody at one, an empty
 //   building) are, in the tables, what HermiT concludes from the same definitions written as OWL, at every setting of
 //   "a big school has at least N students" (the closed-world one is held to what it says);
-// - the same on every built-in the world (worlds/*.world.json), each laid over this build: for those the tables' TypeScript is
+// - the same on every built-in world (worlds/*.world.json), each laid over this build: for those the tables' TypeScript is
 //   made by the catalog's rulebook-to-typescript, so that test needs the `effortless` command and the network.
 //
 // The facts of the tables are read through their ERBFactSources rows (which table and field hold each kind of fact):
@@ -327,7 +327,7 @@ test('the committed world: the classes the stored rulebook defines are what Herm
   assert.ok(members > 0, 'no setting made anybody a member of a defined class: the test proves nothing');
 });
 
-test('every built-in the world: its tables, written and compiled for it, conclude what the stored rulebook concludes of it', { timeout: 20 * 60 * 1000 }, async (t) => {
+test('every built-in world: its tables, written and compiled for it, conclude what the stored rulebook concludes of it', { timeout: 20 * 60 * 1000 }, async (t) => {
   const tsc = path.join(PROJECT, 'effortless-typescript', 'node_modules', '.bin', 'tsc');
   assert.ok(fs.existsSync(tsc), `${tsc} is not there: start the app once (it installs the generated TypeScript's compiler), or npm install in effortless-typescript/`);
   const worlds = fs.readdirSync(path.join(PROJECT, 'worlds')).filter((f) => f.endsWith('.world.json')).sort();
@@ -380,5 +380,5 @@ test('every built-in the world: its tables, written and compiled for it, conclud
     if (!held) return;
     leftOutMembers += held.leftOut;
   }
-  assert.ok(leftOutMembers > 0, 'no built-in the world has a member of a definition left out of the OWL: what they say is held to nothing');
+  assert.ok(leftOutMembers > 0, 'no built-in world has a member of a definition left out of the OWL: what they say is held to nothing');
 });

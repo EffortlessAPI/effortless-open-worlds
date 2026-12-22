@@ -29,7 +29,7 @@ that Donny and Dax are classmates (`isClassmateOf`), and that the four play at t
 until somebody ticks them, and written out again unchanged. So nothing a world says is lost for want of a model,
 and nothing is shown as something it is not. [The street](street.md) describes the three layers.
 
-**Worlds stay small.** A built-in the world is at most ten people and places. Every pair of individuals is a candidate
+**Worlds stay small.** A built-in world is at most ten people and places. Every pair of individuals is a candidate
 row for every kind of link the platform has a rule for, so the work grows steeply with the size of the world. A
 carried kind costs only its own facts.
 
