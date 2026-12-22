@@ -49379,12 +49379,12 @@ effortless-open-worlds:fair-face-picture a owl:NamedIndividual , effortless-open
 effortless-open-worlds:fair-face-board a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "fair-face-board" ;
     effortless-open-worlds:worldTextId "fair-face-board" ;
-    effortless-open-worlds:text "Board" .
+    effortless-open-worlds:text "Dashboard" .
 
 effortless-open-worlds:fair-face-title a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "fair-face-title" ;
     effortless-open-worlds:worldTextId "fair-face-title" ;
-    effortless-open-worlds:text "The Fair as a picture, or as the board: every number the world works out" .
+    effortless-open-worlds:text "The Fair as a picture, or as the dashboard: every number the world works out" .
 
 effortless-open-worlds:fair-board-park a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "fair-board-park" ;
@@ -49434,7 +49434,7 @@ effortless-open-worlds:fair-board-person a owl:NamedIndividual , effortless-open
 effortless-open-worlds:fair-board-pick a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "fair-board-pick" ;
     effortless-open-worlds:worldTextId "fair-board-pick" ;
-    effortless-open-worlds:text "Pick somebody, on the board or the picture, to see what the world knows about them." .
+    effortless-open-worlds:text "Pick somebody, on the dashboard or the picture, to see what the world knows about them." .
 
 effortless-open-worlds:fair-board-people a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "fair-board-people" ;

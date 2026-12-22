@@ -168,7 +168,7 @@
     ["Comet", "rideSeconds", 30],
     ["Comet", "exitSeconds", 10],
     ["BigWheel", "qualifySeconds", 5],
-    ["BigWheel", "rideSeconds", 30],
+    ["BigWheel", "rideSeconds", 90],
     ["BigWheel", "exitSeconds", 10],
     ["MerryGoRound", "qualifySeconds", 5],
     ["MerryGoRound", "rideSeconds", 20],

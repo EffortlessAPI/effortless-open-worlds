@@ -858,7 +858,8 @@ function paintCountdowns() {
     const r = 17 * th.s + RING_PAD, y = p.where === 'riding' ? Math.min(th.hy, PLATE_TOP - 3 - r) : th.hy;
     ring.paint({ x: th.hx, y, r, frac: c.left / c.total, text: String(left), title: words('fair-stage-title', { person: p.label, ride: c.ride.label, stage: words(`fair-stage-${c.stage}`), n: left }) });
     ring.g.dataset.left = String(left);
-    ring.pencil.setAttribute('transform', `translate(${(r * 0.72).toFixed(1)} ${(-r * 0.72).toFixed(1)})`);
+    // (beside the ring, clear of the rider's body: every point of it is the rider's to click)
+    ring.pencil.setAttribute('transform', `translate(${(r * 0.72 + 14).toFixed(1)} ${(-r * 0.72 - 14).toFixed(1)})`);
     if (c.left <= 0) atTheEnd();
   }
   for (const [id, m] of moments) {

@@ -15367,10 +15367,10 @@ INSERT INTO world_texts (world_text_id, text)
 VALUES ('fair-face-picture', 'Picture') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
-VALUES ('fair-face-board', 'Board') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('fair-face-board', 'Dashboard') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
-VALUES ('fair-face-title', 'The Fair as a picture, or as the board: every number the world works out') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('fair-face-title', 'The Fair as a picture, or as the dashboard: every number the world works out') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('fair-board-park', 'The park') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -15400,7 +15400,7 @@ INSERT INTO world_texts (world_text_id, text)
 VALUES ('fair-board-person', 'What the world knows about {person}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
-VALUES ('fair-board-pick', 'Pick somebody, on the board or the picture, to see what the world knows about them.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('fair-board-pick', 'Pick somebody, on the dashboard or the picture, to see what the world knows about them.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('fair-board-people', 'The people') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;

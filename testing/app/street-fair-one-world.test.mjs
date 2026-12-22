@@ -75,3 +75,9 @@ test('the Fair\'s second face is the Dashboard (the tab row\'s Board is the cata
     } finally { await fair.close(); }
   } finally { app.stop(); }
 });
+
+test('in the built-in Family Fair a Ferris wheel is slow: the Big Wheel\'s ride lasts 90 seconds, the Comet\'s 30 and the merry-go-round\'s 20', () => {
+  const file = JSON.parse(fs.readFileSync(path.join(PROJECT, 'worlds', 'family-fair.world.json'), 'utf8'));
+  const seconds = Object.fromEntries(file.facts.filter(([, property]) => property === 'rideSeconds').map(([ride, , value]) => [ride, value]));
+  assert.deepEqual(seconds, { Comet: 30, BigWheel: 90, MerryGoRound: 20 });
+});

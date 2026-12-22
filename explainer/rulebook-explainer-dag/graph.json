@@ -204355,12 +204355,12 @@
       },
       {
         "WorldTextId": "fair-face-board",
-        "Text": "Board",
+        "Text": "Dashboard",
         "Name": "fair-face-board"
       },
       {
         "WorldTextId": "fair-face-title",
-        "Text": "The Fair as a picture, or as the board: every number the world works out",
+        "Text": "The Fair as a picture, or as the dashboard: every number the world works out",
         "Name": "fair-face-title"
       },
       {
@@ -204410,7 +204410,7 @@
       },
       {
         "WorldTextId": "fair-board-pick",
-        "Text": "Pick somebody, on the board or the picture, to see what the world knows about them.",
+        "Text": "Pick somebody, on the dashboard or the picture, to see what the world knows about them.",
         "Name": "fair-board-pick"
       },
       {

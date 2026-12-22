@@ -5683,8 +5683,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"WorldTextId": "fair-turn-label", "Text": "{person}'s turn on {ride}, {time}", "Name": "fair-turn-label"},
       {"WorldTextId": "fair-drop-on-ride", "Text": "{person} stays on {ride} until the ride and the way out are over: the world says so", "Name": "fair-drop-on-ride"},
       {"WorldTextId": "fair-face-picture", "Text": "Picture", "Name": "fair-face-picture"},
-      {"WorldTextId": "fair-face-board", "Text": "Board", "Name": "fair-face-board"},
-      {"WorldTextId": "fair-face-title", "Text": "The Fair as a picture, or as the board: every number the world works out", "Name": "fair-face-title"},
+      {"WorldTextId": "fair-face-board", "Text": "Dashboard", "Name": "fair-face-board"},
+      {"WorldTextId": "fair-face-title", "Text": "The Fair as a picture, or as the dashboard: every number the world works out", "Name": "fair-face-title"},
       {"WorldTextId": "fair-board-park", "Text": "The park", "Name": "fair-board-park"},
       {"WorldTextId": "fair-board-people-here", "Text": "people here", "Name": "fair-board-people-here"},
       {"WorldTextId": "fair-board-rides", "Text": "The rides", "Name": "fair-board-rides"},
@@ -5694,7 +5694,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"WorldTextId": "fair-board-timings", "Text": "check · ride · way out", "Name": "fair-board-timings"},
       {"WorldTextId": "fair-board-on-it", "Text": "on it now", "Name": "fair-board-on-it"},
       {"WorldTextId": "fair-board-person", "Text": "What the world knows about {person}", "Name": "fair-board-person"},
-      {"WorldTextId": "fair-board-pick", "Text": "Pick somebody, on the board or the picture, to see what the world knows about them.", "Name": "fair-board-pick"},
+      {"WorldTextId": "fair-board-pick", "Text": "Pick somebody, on the dashboard or the picture, to see what the world knows about them.", "Name": "fair-board-pick"},
       {"WorldTextId": "fair-board-people", "Text": "The people", "Name": "fair-board-people"},
       {"WorldTextId": "fair-board-stated", "Text": "stated", "Name": "fair-board-stated"},
       {"WorldTextId": "fair-board-concluded", "Text": "concluded: {rules}", "Name": "fair-board-concluded"},
@@ -89111,4 +89111,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Worlds": "world"
     }
   }
-}, stamp: "6dfd13a822f61416" };
+}, stamp: "1e4580bf70aad08e" };
