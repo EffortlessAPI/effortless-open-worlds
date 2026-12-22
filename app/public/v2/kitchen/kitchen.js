@@ -152,14 +152,14 @@ function drawStatic() {
   mk('circle', { class: 'street-light', cy: -104, r: 8, fill: '#ffe9a8' }, post);
   // the kitchen's clock on the yard's wall: the world's own now (drawn here, worked out by the world's clock)
   {
-    const c = mk('g', { class: 'wall-clock', id: 'wall-clock', transform: `translate(${L.yard.x + 56} 58)` }, B);
+    const c = mk('g', { class: 'wall-clock', id: 'wall-clock', transform: `translate(${L.yard.x + 56} 44)` }, B);
     mk('circle', { r: 32, fill: '#fffdf5', stroke: '#1c2a3a', 'stroke-width': 4 }, c);
     for (let h = 0; h < 12; h++) { const a = (h / 12) * Math.PI * 2; mk('path', { d: `M${(Math.sin(a) * 26).toFixed(1)} ${(-Math.cos(a) * 26).toFixed(1)}L${(Math.sin(a) * 30).toFixed(1)} ${(-Math.cos(a) * 30).toFixed(1)}`, stroke: '#1c2a3a', 'stroke-width': 2 }, c); }
     const hour = mk('path', { class: 'hour', d: 'M0 0V-17', stroke: '#1c2a3a', 'stroke-width': 4, 'stroke-linecap': 'round' }, c);
     const minute = mk('path', { class: 'minute', d: 'M0 0V-26', stroke: '#1c2a3a', 'stroke-width': 2.6, 'stroke-linecap': 'round' }, c);
     mk('circle', { r: 3, fill: '#1c2a3a' }, c);
-    mk('rect', { x: -40, y: 38, width: 80, height: 26, rx: 6, fill: '#1c2a3a' }, c);
-    const digits = mk('text', { class: 'wall-clock-digits', y: 57 }, c);
+    mk('rect', { x: -38, y: 35, width: 76, height: 24, rx: 6, fill: '#1c2a3a' }, c);
+    const digits = mk('text', { class: 'wall-clock-digits', y: 53 }, c);
     mk('title', {}, c).textContent = words('kitchen-clock-title');
     clockEls = { hour, minute, digits };
   }
@@ -453,7 +453,7 @@ function makeVan(s) {
     mk('title', {}, c).textContent = labelOf(ing);
   });
   // its sign over the cab: when it is due, and (painted from the world's answer each look) whether it is on its way, late or arrived
-  const sg = mk('g', { class: 'van-sign', 'data-sign': s.id, transform: 'translate(0 -140)' }, g);
+  const sg = mk('g', { class: 'van-sign', 'data-sign': s.id, transform: 'translate(0 -122)' }, g);
   mk('rect', { class: 'van-sign-board', x: -88, y: -38, width: 176, height: 52, rx: 9 }, sg);
   mk('text', { class: 'van-sign-due', y: -17 }, sg);
   mk('text', { class: 'van-sign-state', y: 5 }, sg);
@@ -740,7 +740,7 @@ async function look() {
   const timeless = { ...p, clock: null, suppliers: p.suppliers.map((x) => ({ ...x, secondsLate: null, minutesLate: null })) };
   const key = JSON.stringify([timeless, view.links, view.isA, view.values.filter((v) => !(p.suppliers.length && [p.terms.secondsLate, p.terms.minutesLate].includes(v.property))), view.texts?.['kitchen-title']]);
   Card.lookAgain();
-  if (key === seen) { plan = p; paintSigns(); paintClock(); if (!Pick.hovered() && !Pick.picked()) applyLate(); return pencils(svg, { label: (id) => labelOf(id), open: openCard }); }
+  if (key === seen) { plan = p; paintSigns(); paintClock(); applyLate(); return pencils(svg, { label: (id) => labelOf(id), open: openCard }); }
   Bar.lookAgain();                                   // (the world changed: the bar's counts and who could join with it)
   notesInto(document.querySelector('main'), view, { words, onPick: (id) => Pick.pick(id) });      // (what the world holds, in words, under the picture: widgets/notes.js)
   seen = key; plan = p;
@@ -753,7 +753,7 @@ async function look() {
   layout(); drawStatic(); syncThings(); carriedList();
   Pick.sync((id) => things.has(id) || !!svg.querySelector(`.station-sign[data-thing="${CSS.escape(id)}"]`));
   paintSigns(); paintClock();
-  if (!Pick.hovered() && !Pick.picked()) applyLate();
+  applyLate();
   pencils(svg, { label: (id) => labelOf(id), open: openCard });
   say('');
 }

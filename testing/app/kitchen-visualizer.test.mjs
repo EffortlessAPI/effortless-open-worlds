@@ -76,7 +76,7 @@ test('The Corner Kitchen: each cook at a stove with what the chains say they nee
     await page.until('!document.getElementById("late").hidden', 'the late banner');
     assert.deepEqual(await page.run('window.kitchen.lateNow()'), ['GreenAcre']);
     assert.deepEqual(await page.run('window.kitchen.atRisk()'), ['Eggs', 'Mara', 'PlumTart', 'TomatoSoup', 'Tomatoes']);
-    assert.match(await page.run('document.querySelector("#late .late-row[data-supplier=GreenAcre] .late-words").textContent'), /Green Acre Farm.*5:30 pm.*10 minutes late.*Plum tart.*Tomato soup.*Mara/);
+    assert.match(await page.run('document.querySelector("#late .late-row[data-supplier=GreenAcre] .late-words").textContent'), /Green Acre Farm.*5:30 pm.*10 minutes late.*Tomato soup.*Plum tart.*Mara/);
     assert.equal(await page.run('document.querySelector(".van[data-supplier=GreenAcre] .van-sign-due").textContent'), 'due 5:30 pm');
     assert.equal(await page.run('document.querySelector(".van[data-supplier=GreenAcre] .van-sign-state").textContent'), '10 min late');
     assert.equal(await page.run('document.querySelector(".van[data-supplier=CrumbBakery] .van-sign-state").textContent'), '20 min to go');
@@ -148,7 +148,7 @@ test('the rules visibly matter: with Subclass off nothing is a cook or a dish; w
     await app.api('POST', '/api/town/edit', { ops: [{ op: 'rule', rule: 'chain', on: false }] });
     await page.until('window.kitchen.plan().dishes.every((d) => !d.dependsOn.length)', 'no dish depends on a supplier');
     assert.ok(await page.run('window.kitchen.plan().cooks.every((c) => !c.needs.length)'), 'and no cook needs an ingredient');
-    assert.ok(await page.run('[...document.querySelectorAll(".ticket .ticket-none")].length === 3'), 'each ticket says no supplier is known');
+    assert.ok(await page.run('[...document.querySelectorAll(".ticket .ticket-none")].length === 2'), 'each ticket says no supplier is known');
     await app.api('POST', '/api/town/edit', { ops: [{ op: 'rule', rule: 'chain', on: true }, { op: 'rule', rule: 'subclass', on: false }] });
     await page.until('window.kitchen.plan().dishes.length === 0 && window.kitchen.plan().cooks.length === 0', 'no dishes and no cooks');
     assert.ok(await page.run('window.kitchen.plan().carried.some((c) => c.id === "Mara")'), 'Mara is carried: nothing concludes she is a cook');

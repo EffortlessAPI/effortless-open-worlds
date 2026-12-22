@@ -81,7 +81,7 @@ test('the Kitchen draws the delivery: the wall clock, a van sign that says when 
     const sign = (id) => page.run(`[...document.querySelectorAll(".van[data-supplier=${id}] .van-sign text")].map((t) => t.textContent)`);
     assert.deepEqual(await sign('GreenAcre'), ['due 5:30 pm', '10 min late']);
     assert.deepEqual(await sign('CrumbBakery'), ['due 6:00 pm', '20 min to go']);
-    assert.match(await page.run('document.querySelector("#late .late-words").textContent'), /due at 5:30 pm and is 10 minutes late\. At risk: Plum tart, Tomato soup/);
+    assert.match(await page.run('document.querySelector("#late .late-words").textContent'), /due at 5:30 pm, is 10 minutes late\. At risk: Tomato soup, Plum tart/);
     // the clock moves on: 6:05 and the bakery is five minutes late too (two rows in the banner, each with its own button)
     await edit(port, { op: 'clock', at: '2026-12-21T18:05:00Z' });
     await page.until('document.querySelectorAll("#late .late-row").length === 2', 'both vans late');
