@@ -31,6 +31,9 @@ it linked from the README. `notes/` is working notes for whoever changes the cod
   person reads are rows (`TownTexts`, `PageTexts`). What a picture draws is what the catalog says its visualizer implements.
 - **Every view is a visualizer of the catalog** (`towns/administration.town.json`, read by `app/lib/catalog.mjs`); a world names
   its views (`__meta__` `world-views`). A visualizer is an editor: a gesture on the picture is one change of the world.
+- **A saved world is read in today's words**: when the platform renames something a saved version's rows say (a page's address,
+  a table), an entry of `app/lib/upgrades.mjs` brings those rows level as they are read; nothing is written back. A page, a route
+  or a file of before gets no alias anywhere (`one-app.test.mjs`).
 - **Open world**: a fact is TRUE or not known, never FALSE. No rule concludes a self link (decided; do not offer to change it).
 - **`app/platform/` is this repository's own Python** (the ontology form, its OWL writer, the live engines). Nothing outside the
   repository is read (`standalone.test.mjs`). The hosted Effortless tools are free and open: run them, never avoid them.

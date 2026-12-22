@@ -26,12 +26,14 @@ What is left of the four-tab app, measured on 2026-12-22:
 
 Steps:
 
-- [ ] The pages a view frames (`admin.html`, `concepts.html`, `versions.html`, `file.html`, `editor.html`) are addressed without
+- [x] The pages a view frames (`admin.html`, `concepts.html`, `versions.html`, `file.html`, `editor.html`) are addressed without
       `/v1/`; the catalog, `Stops`, the header and the tests follow; `/v1/` answers nothing.
-- [ ] The first explainer page and everything only it reads are deleted (page, script, styles, `GET /api/page` if nothing else
-      asks it, its `PageTexts` rows).
-- [ ] The header has one band and one way round (the row of views); `V1`, `#steps`, `#to-v2`, `data-app` are gone.
-- [ ] A test that fails if `/v1/`, `LEGACY_STOP` or the old tabs come back.
+- [x] The first explainer page is deleted (page, script, styles). Still to go with the rename's build: the `PageTexts` rows only
+      it read. `GET /api/page` stays: it is the stored rulebook's own reading (the friendly form), which the tests and the
+      conversation read.
+- [x] The header has one band and one way round (the row of views); `V1`, the tabs, `#peek`, `#to-v2`, `data-app` are gone.
+- [x] `testing/app/one-app.test.mjs` fails if `/v1/`, `LEGACY_STOP` or the old tabs come back. A world saved before is read in
+      today's words by `app/lib/upgrades.mjs` (the one place: the rename adds its entries there).
 
 Open: `/v2/` stays in the addresses of the pages for now (every film and 170 tests name them). It can be dropped in one
 mechanical step once nothing else is moving.
