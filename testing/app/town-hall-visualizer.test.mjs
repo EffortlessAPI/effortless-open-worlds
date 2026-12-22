@@ -56,7 +56,7 @@ test('Town Hall: the mayor and a councillor in the chamber, the board with the w
     assert.equal(await page.run('document.querySelector(".board-tag[data-tag=Odile]").textContent'), 'LEADING');
     assert.ok(await page.run('!document.querySelector(".board-tag[data-tag=June]")'), 'June leads nothing');
     assert.ok(await page.run('!document.querySelector(".elected-ribbon") && !document.querySelector(".threshold")'), 'nobody is ELECTED yet, and no line marks a number to win');
-    assert.match(await page.run('document.querySelector(".board-polls").textContent'), /POLLS CLOSE 3:00 PM/, 'the board says when the polls close');
+    assert.match(await page.run('document.querySelector(".board-polls").textContent'), /POLLS CLOSE IN\s*1:00:00/, 'the board says how long until the polls close (the clock stands at two, the polls close at three)');
     assert.ok(await page.run('!document.querySelector(".person[data-person=Odile]").classList.contains("elected")'));
     // Inverse: each ward's banner names the councillor the ward has, from the councillor's "sits for". Chain: each resident is represented by them.
     assert.match(await page.run('document.querySelector(".ward-banner[data-ward=NorthWard]").textContent'), /North Ward.*Councillor: Odile/);
@@ -66,12 +66,14 @@ test('Town Hall: the mayor and a councillor in the chamber, the board with the w
     // while the polls are open, so it is a draft.
     assert.deepEqual(p.businesses.map((b) => [b.id, b.kind, b.ward, b.subjectTo]), [['LarkspurBakery', 'Shop', 'SouthWard', []], ['CopperKettle', 'Café', 'NorthWard', ['SidewalkRule']]]);
     assert.deepEqual([p.regulations[0].championedBy, p.regulations[0].passed, p.regulations[0].inForce], [['Odile'], false, false], 'a draft: its champion leads but is not elected');
-    assert.match(await page.run('document.querySelector("[data-posted=\'CopperKettle|SidewalkRule\'] .stamp").textContent'), /DRAFT/);
+    assert.match(await page.run('document.querySelector(".notice[data-regulation=SidewalkRule] .stamp").textContent'), /DRAFT/);
+    assert.equal(await page.run('document.querySelectorAll("[data-posted]").length'), 0, 'a draft is not posted in the café\'s window: only a rule that has passed is');
+    assert.equal(await page.run('document.querySelectorAll(".sidewalk .sitter").length'), 8, 'two tables of two at each of the two businesses, busy');
     assert.match(await page.run('document.querySelector(".notice[data-regulation=SidewalkRule]").textContent'), /backed by Odile/);
     // The polls close at three (the world's value), and the world square's clock is the world's: it says two.
     assert.equal(p.capitols[0].closed, false);
     assert.ok(String(p.capitols[0].closesAt).startsWith('2026-12-20T15:00:00'));
-    assert.match(await page.run('document.querySelector(".polls").textContent'), /POLLS CLOSE 3:00 PM/);
+    assert.match(await page.run('document.querySelector(".polls").textContent'), /POLLS CLOSE IN\s*1:00:00/);
     assert.equal(await page.run('document.querySelector(".square-clock .digital").textContent'), '2:00 PM');
     assert.deepEqual(p.carried, [], 'everything in this world is drawn');
     assert.ok(p.carriedKinds.some((k) => k.property === 'isFriendOf'), 'who is friends with whom is carried');
@@ -92,11 +94,13 @@ test('Town Hall: the mayor and a councillor in the chamber, the board with the w
     await page.until('window.townHall.plan().candidates.find((c) => c.id === "Odile").elected', 'Odile elected once the polls have closed');
     assert.deepEqual(await race(page), { Odile: [2, true, false, true], June: [1, false, false, false] });
     assert.ok(await page.run('!!document.querySelector(".board-row[data-candidate=Odile] .elected-ribbon")'), 'Odile\'s row says ELECTED');
-    assert.ok(await page.run('!document.querySelector(".board-tag")'), 'ELECTED replaces LEADING');
+    assert.ok(await page.run('!document.querySelector(".board-tag.leading, .board-tag.tied")'), 'ELECTED replaces LEADING');
+    assert.equal(await page.run('document.querySelector(".board-tag.lost[data-tag=June]")?.textContent'), 'LOST', 'and the other candidate has lost');
     assert.match(await page.run('document.querySelector(".board-polls").textContent'), /POLLS CLOSED/);
     await page.until('document.querySelector(".person[data-person=Odile]").classList.contains("elected")', 'Odile in her medal');
     await page.until('window.townHall.plan().regulations[0].passed === true', 'the rule has passed');
     assert.match(await page.run('document.querySelector("[data-posted=\'CopperKettle|SidewalkRule\'] .stamp").textContent'), /PASSED 3:30 PM/);
+    assert.deepEqual(await page.run('[...document.querySelectorAll(".sidewalk.cleared")].map((e) => e.dataset.sidewalk)'), ['CopperKettle'], 'the rule has passed: the café it covers has its sidewalk cleared, the bakery\'s tables stay');
     await clockAt(app, '2026-12-20T15:30:00Z');
     await page.until('window.townHall.plan().regulations[0].inForce === true && window.townHall.plan().capitols[0].closed === true', 'the rule in force, the polls closed');
     assert.match(await page.run('document.querySelector("[data-posted=\'CopperKettle|SidewalkRule\'] .stamp").textContent'), /IN FORCE/);
@@ -122,13 +126,24 @@ test('Town Hall: the mayor and a councillor in the chamber, the board with the w
     assert.ok(world.links.some((l) => l.subject === 'Ben' && l.property === 'votesFor' && l.object === 'June' && l.stated), 'stated in the world');
     for (const [who, whom] of [['Pia', 'June'], ['Ivo', 'Odile'], ['Tomas', 'Odile'], ['Ana', 'June']]) assert.ok(world.links.some((l) => l.subject === who && l.property === 'votesFor' && l.object === whom && l.stated), `${who}'s vote for ${whom} stands`);
     await page.until('document.querySelector(".board-tag[data-tag=June]")?.textContent === "LEADING" && !document.querySelector(".board-tag[data-tag=Odile]")', 'the lead moved');
-    assert.match(await page.run('document.querySelector("[data-posted=\'CopperKettle|SidewalkRule\'] .stamp").textContent'), /DRAFT/);
+    assert.equal(await page.run('document.querySelectorAll("[data-posted]").length'), 0, 'still a draft: nothing posted');
     // The polls close with June ahead: June is elected, Odile is not, and the rule never passes: after its time it is still not in force.
     await clockAt(app, '2026-12-20T15:45:00Z');
     await page.until('window.townHall.plan().candidates.find((c) => c.id === "June").elected && window.townHall.plan().capitols[0].closed', 'June elected at the close');
     assert.deepEqual(await race(page), { Odile: [2, false, false, false], June: [3, true, false, true] });
     await new Promise((r) => setTimeout(r, 2500));
     assert.deepEqual([(await plan(page)).regulations[0].passed, (await plan(page)).regulations[0].inForce], [false, false], 'a rule whose champion did not win is never in force');
+    // The state machine: the champion lost, so the rule has FAILED (a class the world concludes): its notice says so and is struck through, nothing is posted in
+    // the café's window, and the café's sidewalk stays full. June is celebrated (fireworks), Odile's row says LOST.
+    assert.deepEqual([(await plan(page)).regulations[0].failed, (await plan(page)).candidates.map((c) => c.lost)], [true, [true, false]]);
+    assert.match(await page.run('document.querySelector(".notice[data-regulation=SidewalkRule] .stamp").textContent'), /FAILED/);
+    assert.ok(await page.run('document.querySelector(".notice[data-regulation=SidewalkRule]").classList.contains("failed")'));
+    assert.equal(await page.run('document.querySelectorAll("[data-posted]").length'), 0, 'a failed rule is never posted');
+    assert.equal(await page.run('document.querySelectorAll(".sidewalk.cleared").length'), 0, 'and no sidewalk is cleared');
+    assert.equal(await page.run('document.querySelector(".board-tag.lost[data-tag=Odile]").textContent'), 'LOST');
+    assert.equal(await page.run('document.querySelector(".elected-ribbon[data-tag=June]").textContent'), 'ELECTED');
+    assert.ok(await page.run('document.querySelectorAll("#layer-party .firework").length') >= 5, 'fireworks over the elected candidate');
+    assert.ok(await page.run('document.querySelectorAll("#layer-party .star-twinkle").length') >= 5, 'and stars about her');
     await clockAt(app, '2026-12-20T14:30:00Z');
     await new Promise((r) => setTimeout(r, 1600));
     await shot(page, 'town-hall-after-vote.png');
@@ -218,9 +233,9 @@ test('the plan reads only the terms the catalog binds: other terms, other drawin
   };
   const roles = (r) => ({ roles: r });
   const bindings = { Capitol: roles({ capitol: 'Seat', closesAt: 'shuts', closed: 'isShut', countdown: 'shutsIn' }), Council: roles({ councillor: 'Elder', mayor: 'Chief', sitsFor: 'servesFor', hasCouncillor: 'servedBy', ward: 'District' }),
-    Ballot: roles({ candidate: 'Runner', votesFor: 'backs', votedBy: 'backedBy', count: 'tally', leading: 'Ahead', tied: 'Level', elected: 'Winner', standsAt: 'pstandsAt', hasCandidate: 'phasCandidate', mostVotes: 'pmostVotes', hasTheMost: 'phasTheMost', leaderMark: 'pleaderMark', leaderCount: 'pleaderCount', isLeading: 'pisLeading', isTied: 'pisTied', isWinner: 'pisWinner' }),
+    Ballot: roles({ candidate: 'Runner', votesFor: 'backs', votedBy: 'backedBy', count: 'tally', leading: 'Ahead', tied: 'Level', elected: 'Winner', lost: 'Beaten', hasLost: 'phasLost', standsAt: 'pstandsAt', hasCandidate: 'phasCandidate', mostVotes: 'pmostVotes', hasTheMost: 'phasTheMost', leaderMark: 'pleaderMark', leaderCount: 'pleaderCount', isLeading: 'pisLeading', isTied: 'pisTied', isWinner: 'pisWinner' }),
     Constituency: roles({ resident: 'Local', livesIn: 'dwells', representedBy: 'speaksFor' }),
-    Ordinance: roles({ regulation: 'Rule', business: 'Trade', inWard: 'sitsIn', appliesIn: 'covers', subjectTo: 'bound', effective: 'from', inForce: 'Live', says: 'text', passed: 'Passed', championedBy: 'backedBy', champions: 'backs', posted: 'posts', countdown: 'left', due: 'isDue' }) };
+    Ordinance: roles({ regulation: 'Rule', business: 'Trade', inWard: 'sitsIn', appliesIn: 'covers', subjectTo: 'bound', effective: 'from', inForce: 'Live', says: 'text', passed: 'Passed', failed: 'Failed', championedBy: 'backedBy', champions: 'backs', posted: 'posts', countdown: 'left', due: 'isDue' }) };
   const plan = townHallPlan(view, bindings);
   assert.deepEqual(plan.capitols.map((c) => c.id), ['Dome']);
   assert.deepEqual(plan.councillors.map((c) => [c.id, c.mayor, c.wards]), [['Boss', true, ['Zone']]]);

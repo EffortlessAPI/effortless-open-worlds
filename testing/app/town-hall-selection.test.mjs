@@ -32,10 +32,13 @@ test('Town Hall beside the graph: a person clicked in the hall is picked on the 
     await page.until(`(() => { const w = document.getElementById('stop-editor').contentWindow; return w.townHall?.plan() && w.document.querySelector('.person[data-person="Tomas"]'); })()`, 'the Town Hall in the left frame');
     await page.until(`!!document.getElementById('stop-world').contentDocument?.querySelector('.node[data-node="Tomas"]')`, 'Tomas on the graph');
     await sleep(1500);
-    // Pointing at Tomas draws his links in the picture and picks nobody on the graph.
+    // Pointing at Tomas draws his links in the picture and shows him on the graph while the pointer is on him (f18543b: a hover shows the person there, picks nothing); letting go takes it back.
     const tomas = await at('stop-editor', '.person[data-person="Tomas"] .ring');
     await page.hover(tomas[0], tomas[1]); await sleep(700);
-    assert.deepEqual(await page.run(lit), [], 'pointing picks nobody on the graph');
+    assert.deepEqual(await page.run(lit), ['Tomas'], 'the one the pointer is on is shown on the graph');
+    assert.equal(await inFrame('stop-editor', 'window.townHall.picked()'), null, 'but a hover picks nothing in the hall');
+    await page.hover(tomas[0] - 500, tomas[1] - 300); await sleep(800);
+    assert.deepEqual(await page.run(lit), [], 'and when the pointer leaves, nobody is shown there');
     // A click on Tomas picks him on the graph, and he stays picked when the pointer leaves.
     await page.click(tomas[0], tomas[1]);
     await page.until(`${lit}.join() === 'Tomas'`, 'Tomas picked on the graph');

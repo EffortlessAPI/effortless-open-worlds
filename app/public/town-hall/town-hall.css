@@ -35,14 +35,17 @@ h1 { margin: 0; font-size: 1.35rem; }
 .board-count.unknown { fill: #8a96a3; font-size: 14px; }
 .board-bar { transition: width 0.8s cubic-bezier(.3,1.4,.5,1); }
 .board-row.drop .row-bg { fill: rgb(255 216 74 / 0.35); stroke: #ffd84a; stroke-width: 3; stroke-dasharray: 8 5; }
-.board-tag text { font: 900 11px Figtree, system-ui, sans-serif; letter-spacing: 1.5px; text-anchor: middle; }
-.board-tag.leading rect { fill: #2fb57a; stroke: #14684a; stroke-width: 1.5; } .board-tag.leading text { fill: #04301f; }
-.board-tag.tied rect { fill: #b9c4d0; stroke: #5b6b7d; stroke-width: 1.5; } .board-tag.tied text { fill: #1c2a3a; }
+.board-tag text { font: 900 15px Figtree, system-ui, sans-serif; letter-spacing: 2px; text-anchor: middle; }
+.board-tag.leading rect { fill: #2fb57a; stroke: #14684a; stroke-width: 2; } .board-tag.leading text { fill: #04301f; }
+.board-tag.tied rect { fill: #b9c4d0; stroke: #5b6b7d; stroke-width: 2; } .board-tag.tied text { fill: #1c2a3a; }
+.board-tag.lost rect { fill: #7a2b2b; stroke: #ff8f8f; stroke-width: 2; } .board-tag.lost text { fill: #ffd2d2; }
+.board-row.lost .board-bar { opacity: 0.5; } .board-row.lost .board-name { fill: #aab4bf; }
 .board-row.leading .board-bar { filter: drop-shadow(0 0 4px #2fb57a); }
-.board-polls { font: 800 12px Figtree, system-ui, sans-serif; letter-spacing: 1px; fill: #ffd84a; text-anchor: middle; }
-.board-polls.closed { fill: #ff8f8f; }
-.elected-ribbon rect { fill: #f2b01e; stroke: #8a5a06; stroke-width: 1.5; }
-.elected-ribbon text { font: 900 11px Figtree, system-ui, sans-serif; letter-spacing: 1.5px; fill: #5a3a06; text-anchor: middle; }
+.board-polls { font: 800 14px Figtree, system-ui, sans-serif; letter-spacing: 1px; fill: #ffd84a; text-anchor: middle; }
+.board-polls .board-polls-digits { font: 900 28px ui-monospace, Menlo, monospace; letter-spacing: 0; }
+.board-polls.closed { fill: #ff8f8f; font-size: 22px; }
+.elected-ribbon rect { fill: #f2b01e; stroke: #8a5a06; stroke-width: 2; }
+.elected-ribbon text { font: 900 16px Figtree, system-ui, sans-serif; letter-spacing: 2px; fill: #5a3a06; text-anchor: middle; }
 .elected-ribbon { animation: pulse 1.4s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 50%; }
 @keyframes pulse { from { transform: scale(1); } to { transform: scale(1.08); } }
 .confetti { animation: confetti 2.6s linear infinite; }
@@ -54,12 +57,20 @@ h1 { margin: 0; font-size: 1.35rem; }
 .notice-head { font: 800 11px Figtree, system-ui, sans-serif; fill: #1c2a3a; }
 .notice-body { font: 600 9.5px Figtree, system-ui, sans-serif; fill: #3c4a58; }
 .notice-where { font: italic 600 9px Figtree, system-ui, sans-serif; fill: #5b6b7d; }
+/* a notice that has the board to itself is set in letters that read from across the square */
+.notice.big .notice-head { font-size: 26px; }
+.notice.big .notice-body { font-size: 20px; font-weight: 700; fill: #1c2a3a; }
+.notice.big .notice-where { font-size: 15px; }
+.notice.failed .notice-body, .notice.failed .notice-head { text-decoration: line-through; text-decoration-thickness: 2px; fill: #8a96a3; }
+.notice.failed rect:first-of-type { fill: #f1ece0; }
 .stamp rect { fill: none; stroke-width: 2.4; }
 .stamp text { font: 900 10.5px Figtree, system-ui, sans-serif; letter-spacing: 1px; text-anchor: middle; }
 .stamp.in-force rect { stroke: #1f8a4c; } .stamp.in-force text { fill: #1f8a4c; }
 .stamp.pending rect { stroke: #c27a06; stroke-dasharray: 4 2; } .stamp.pending text { fill: #c27a06; }
 .stamp.passed rect { stroke: #c27a06; } .stamp.passed text { fill: #c27a06; }
 .stamp.draft rect { stroke: #8a96a3; stroke-dasharray: 4 3; } .stamp.draft text { fill: #8a96a3; }
+.stamp.failed rect { stroke: #c0392b; stroke-width: 3; } .stamp.failed text { fill: #c0392b; }
+.stamp.failed { animation: stamp 0.5s cubic-bezier(.2,1.6,.4,1) 1; transform-box: fill-box; transform-origin: 50% 50%; }
 .stamp.passed, .stamp.in-force { animation: stamp 0.5s cubic-bezier(.2,1.6,.4,1) 1; transform-box: fill-box; transform-origin: 50% 50%; }
 @keyframes stamp { from { transform: scale(2.2) rotate(-14deg); opacity: 0; } to { transform: scale(1) rotate(-8deg); opacity: 1; } }
 .shop-sign text { font: 900 13px Figtree, system-ui, sans-serif; fill: #fff; text-anchor: middle; letter-spacing: 0.5px; }
@@ -75,8 +86,9 @@ h1 { margin: 0; font-size: 1.35rem; }
 .ballot-paper { fill: #fffdf5; stroke: #1c2a3a; stroke-width: 1; }
 
 /* The polls' plaque by the ballot box, the world square's clock on its post. */
-.polls rect { fill: #16202c; stroke: #ffd84a; stroke-width: 2; }
-.polls text { font: 900 10px Figtree, system-ui, sans-serif; letter-spacing: 0.3px; fill: #ffd84a; text-anchor: middle; }
+.polls rect { fill: #16202c; stroke: #ffd84a; stroke-width: 2.5; }
+.polls text { font: 900 13px Figtree, system-ui, sans-serif; letter-spacing: 1px; fill: #ffd84a; text-anchor: middle; }
+.polls text.polls-digits { font: 900 26px ui-monospace, Menlo, monospace; letter-spacing: 0; fill: #fff; }
 .polls .polls-sub { font-size: 9px; fill: #cdd8e3; }
 .polls.closed rect { stroke: #ff6b6b; } .polls.closed text { fill: #ff8f8f; }
 .slot-shut { fill: #ff6b6b; }
@@ -117,3 +129,17 @@ html.in-frame #message:empty { display: none; }
 /* the world says it contradicts itself (a Ward that is also a Person, say): red, dashed, where it stands */
 .thing.clash { filter: drop-shadow(0 0 3px #d62f2f) drop-shadow(0 0 7px #d62f2f); }
 .thing.clash path, .thing.clash rect { stroke: #d62f2f; stroke-dasharray: 5 3; }
+
+/* the celebration of whoever is elected: fireworks over them and over their row, stars about their head */
+.firework .fw-burst { transform-box: fill-box; transform-origin: 50% 50%; animation: firework 1.9s ease-out infinite; animation-delay: var(--fw-delay, 0s); }
+@keyframes firework { 0% { transform: scale(0.08); opacity: 1; } 55% { opacity: 1; } 100% { transform: scale(1.25); opacity: 0; } }
+.star-twinkle { transform-box: fill-box; transform-origin: 50% 50%; animation: twinkle 1.1s ease-in-out infinite alternate; }
+@keyframes twinkle { from { opacity: 0.55; filter: none; } to { opacity: 1; filter: drop-shadow(0 0 4px #ffd84a); } }
+#layer-party { pointer-events: none; }
+
+/* the sidewalk at a business: little people at round tables */
+.sitter { animation: sit 1.6s ease-in-out infinite alternate; }
+@keyframes sit { from { transform: translateY(0); } to { transform: translateY(-1.6px); } }
+.sidewalk .steam { animation: steam 2.4s ease-in-out infinite; }
+@keyframes steam { 0% { opacity: 0; transform: translateY(2px); } 50% { opacity: 0.9; } 100% { opacity: 0; transform: translateY(-5px); } }
+@media (prefers-reduced-motion: reduce) { .firework .fw-burst, .star-twinkle, .sitter, .sidewalk .steam { animation: none; } }

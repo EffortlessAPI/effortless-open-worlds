@@ -19,8 +19,8 @@
     dcterms:description "Generated from a rulebook in the ontology form by the Effortless tool rulebook-to-ontology: every class, property, axiom and fact here is a row of that rulebook." ;
     dcterms:source <https://jessicatalisman.substack.com/p/what-is-an-ontology> ;
     rdfs:comment "Outside OWL 2 RL (inside OWL 2 DL): the definition of admin:BigSchool (a minimum cardinality); the definition of admin:BigSchoolStudent (an existential, owl:someValuesFrom, in an equivalence)." ;
-    owl:versionIRI <https://effortlessapi.github.io/effortless-open-worlds/ns/administration/version/31035a6393847308> ;
-    owl:versionInfo "31035a6393847308" .
+    owl:versionIRI <https://effortlessapi.github.io/effortless-open-worlds/ns/administration/version/5626f0701fe00ea0> ;
+    owl:versionInfo "5626f0701fe00ea0" .
 
 dcterms:title a owl:AnnotationProperty .
 dcterms:description a owl:AnnotationProperty .
@@ -941,4 +941,4 @@ admin:DeliveryClock a owl:NamedIndividual, admin:Widget ;
     rdfs:seeAlso <world:administration> ;
     admin:requiresTerm "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#LateSupplier"^^xsd:string ;
     admin:supportsTerm "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#dueAt"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#hasArrived"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#secondsLate"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#minutesLate"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#hasPassedDue"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#dueSoonMinutes"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isNearDue"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#hasLeft"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#DueSoon"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Departed"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#AtRiskDish"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#WorriedCook"^^xsd:string ;
-    admin:binds "due=dueAt"^^xsd:string, "arrived=hasArrived"^^xsd:string, "secondsLate=secondsLate"^^xsd:string, "minutesLate=minutesLate"^^xsd:string, "pastDue=hasPassedDue"^^xsd:string, "window=dueSoonMinutes"^^xsd:string, "soon=DueSoon"^^xsd:string, "departed=Departed"^^xsd:string, "late=LateSupplier"^^xsd:string, "atRisk=AtRiskDish"^^xsd:string, "worried=WorriedCook"^^xsd:string .
+    admin:binds "due=dueAt"^^xsd:string, "arrived=hasArrived"^^xsd:string, "secondsLate=secondsLate"^^xsd:string, "minutesLate=minutesLate"^^xsd:string, "pastDue=hasPassedDue"^^xsd:string, "window=dueSoonMinutes"^^xsd:string, "soon=DueSoon"^^xsd:string, "departed=Departed"^^xsd:string, "nearDue=isNearDue"^^xsd:string, "hasLeft=hasLeft"^^xsd:string, "late=LateSupplier"^^xsd:string, "atRisk=AtRiskDish"^^xsd:string, "worried=WorriedCook"^^xsd:string .

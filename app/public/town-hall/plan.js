@@ -10,10 +10,10 @@
 //                 the councillor a ward has (hasCouncillor: who its banner names)
 //   Ballot        a candidate (candidate) on the results board with the world's count of their votes (count), who votes for whom (votesFor), who a
 //                 candidate is voted for by (votedBy), who has the most votes so far (leading), who shares the most votes with another (tied) and who is
-//                 elected (elected: the most votes once the polls have closed). How many votes it takes to win is nowhere: it is not known until the polls close.
+//                 elected (elected: the most votes once the polls have closed) and who has lost (lost: the polls have closed and they are not elected). How many votes it takes to win is nowhere: it is not known until the polls close.
 //   Constituency  a resident (resident) on the square, in the ward they live in (livesIn), with whom the world says represents them (representedBy)
 //   Ordinance     a regulation (regulation) on the world's notice board, what it says (says), when it takes effect (effective), whether it is in force
-//                 (inForce) and where it applies (appliesIn); a business (business) on the square, in its ward (inWard), with each regulation it is subject to
+//                 (inForce), whether its champion lost so that it failed (failed), and where it applies (appliesIn); a business (business) on the square, in its ward (inWard), with each regulation it is subject to
 //                 (subjectTo) posted in its window; whether it has passed (passed: its champion, championedBy, is elected)
 //
 // Each individual is drawn as ONE thing, the first of: capitol, ward, council member, resident, business, regulation, a candidate who is none of those (on
@@ -29,13 +29,13 @@ export function townHallPlan(view, bindings) {
   const T = {
     capitol: term('Capitol', 'capitol'), closesAt: term('Capitol', 'closesAt'), closed: term('Capitol', 'closed'), closeCountdown: term('Capitol', 'countdown'),
     councillor: term('Council', 'councillor'), mayor: term('Council', 'mayor'), sitsFor: term('Council', 'sitsFor'), hasCouncillor: term('Council', 'hasCouncillor'), ward: term('Council', 'ward'),
-    candidate: term('Ballot', 'candidate'), votesFor: term('Ballot', 'votesFor'), votedBy: term('Ballot', 'votedBy'), count: term('Ballot', 'count'), leading: term('Ballot', 'leading'), tied: term('Ballot', 'tied'), elected: term('Ballot', 'elected'),
+    candidate: term('Ballot', 'candidate'), votesFor: term('Ballot', 'votesFor'), votedBy: term('Ballot', 'votedBy'), count: term('Ballot', 'count'), leading: term('Ballot', 'leading'), tied: term('Ballot', 'tied'), elected: term('Ballot', 'elected'), lost: term('Ballot', 'lost'),
     resident: term('Constituency', 'resident'), livesIn: term('Constituency', 'livesIn'), representedBy: term('Constituency', 'representedBy'),
     regulation: term('Ordinance', 'regulation'), business: term('Ordinance', 'business'), inWard: term('Ordinance', 'inWard'), appliesIn: term('Ordinance', 'appliesIn'),
     subjectTo: term('Ordinance', 'subjectTo'), effective: term('Ordinance', 'effective'), inForce: term('Ordinance', 'inForce'), says: term('Ordinance', 'says'),
-    passed: term('Ordinance', 'passed'), championedBy: term('Ordinance', 'championedBy'),
+    passed: term('Ordinance', 'passed'), failed: term('Ordinance', 'failed'), championedBy: term('Ordinance', 'championedBy'),
     // (how the world works the race out, read by this picture through the classes above, so listed nowhere as carried)
-    standsAt: term('Ballot', 'standsAt'), hasCandidate: term('Ballot', 'hasCandidate'), mostVotes: term('Ballot', 'mostVotes'), hasTheMost: term('Ballot', 'hasTheMost'), leaderMark: term('Ballot', 'leaderMark'), leaderCount: term('Ballot', 'leaderCount'), isLeading: term('Ballot', 'isLeading'), isTied: term('Ballot', 'isTied'), isWinner: term('Ballot', 'isWinner'),
+    standsAt: term('Ballot', 'standsAt'), hasCandidate: term('Ballot', 'hasCandidate'), mostVotes: term('Ballot', 'mostVotes'), hasTheMost: term('Ballot', 'hasTheMost'), leaderMark: term('Ballot', 'leaderMark'), leaderCount: term('Ballot', 'leaderCount'), isLeading: term('Ballot', 'isLeading'), isTied: term('Ballot', 'isTied'), isWinner: term('Ballot', 'isWinner'), hasLost: term('Ballot', 'hasLost'),
     // (the same facts the world holds from the other end, and the figures it counts down: read by this picture, so listed nowhere as carried)
     champions: term('Ordinance', 'champions'), posted: term('Ordinance', 'posted'), countdown: term('Ordinance', 'countdown'), due: term('Ordinance', 'due'),
   };
@@ -77,13 +77,13 @@ export function townHallPlan(view, bindings) {
     return b;
   });
   const regulations = claim(T.regulation).map((id) => {
-    const r = { ...face(id), says: valueOf(T.says, id), effective: valueOf(T.effective, id), inForce: is(id, T.inForce), passed: T.passed ? is(id, T.passed) : false, championedBy: T.championedBy ? objects(T.championedBy, id) : [], wards: objects(T.appliesIn, id).filter((w) => ward.has(w)) };
+    const r = { ...face(id), says: valueOf(T.says, id), effective: valueOf(T.effective, id), inForce: is(id, T.inForce), passed: T.passed ? is(id, T.passed) : false, failed: T.failed ? is(id, T.failed) : false, championedBy: T.championedBy ? objects(T.championedBy, id) : [], wards: objects(T.appliesIn, id).filter((w) => ward.has(w)) };
     for (const w of r.wards) ward.get(w).regulations.push(id);
     return r;
   });
   for (const b of businesses) b.subjectTo = objects(T.subjectTo, b.id).filter((r) => regulations.some((x) => x.id === r));
   const candidates = view.individuals.filter((i) => is(i.id, T.candidate)).map((i) => ({
-    ...face(i.id), count: valueOf(T.count, i.id), voters: objects(T.votedBy, i.id), leading: is(i.id, T.leading), tied: is(i.id, T.tied), elected: is(i.id, T.elected), onSteps: onSteps.has(i.id),
+    ...face(i.id), count: valueOf(T.count, i.id), voters: objects(T.votedBy, i.id), leading: is(i.id, T.leading), tied: is(i.id, T.tied), elected: is(i.id, T.elected), lost: T.lost ? is(i.id, T.lost) : false, onSteps: onSteps.has(i.id),
   }));
   // Everybody drawn as a person can vote: each vote is the world's votesFor link, as it holds (stated by the voter).
   const persons = [...councillors.map((c) => c.id), ...residents.map((r) => r.id), ...[...onSteps]];

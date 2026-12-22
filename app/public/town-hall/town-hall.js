@@ -41,14 +41,14 @@ const BINDINGS = await (async () => {
 // ------------------------------------------------------------------------------------------------ the scene's measures
 const W = 1500, H = 800, CX = 750, PLAZA = 470, FEET = 752, STEP_FEET = 436;
 const COLS = [495, 597, 699, 801, 903, 1005], GAPS = [750, 648, 852, 546, 954];     // the chamber's seats, the middle one the mayor's
-const SEAT_Y = 380, BOARD = { x: 1086, y: 112, w: 360, row: 56 }, NOTICES = { x: 64, y: 206, w: 330, h: 236 }, BOX = { x: 750, y: 512 };
+const SEAT_Y = 380, BOARD = { x: 1086, y: 112, w: 360, row: 66 }, NOTICES = { x: 64, y: 206, w: 330, h: 236 }, BOX = { x: 750, y: 512 };
 const PERSON = 1.4, HEAD = 45 + 2, CHAMBER = 1.05;
 const PAINT = ['#d6336c', '#2f6fd6', '#2fb57a', '#e07b39', '#7a5bd6', '#2fb5b0'];
 
 const svg = $('hall');
 svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
 const layers = {};
-for (const name of ['back', 'chamber', 'seated', 'front', 'plaza', 'things', 'people', 'papers', 'links', 'link-words', 'drag']) layers[name] = mk('g', { id: `layer-${name}` }, svg);
+for (const name of ['back', 'chamber', 'seated', 'front', 'plaza', 'things', 'people', 'papers', 'party', 'links', 'link-words', 'drag']) layers[name] = mk('g', { id: `layer-${name}` }, svg);
 const defs = mk('defs', {}, svg);
 mk('circle', { r: 16 }, mk('clipPath', { id: 'face' }, defs));
 for (const [kind, size] of [['stated', 7], ['concluded', 6], ['bad', 5]]) {       // the arrowheads of the links widget (the graph's own)
@@ -107,7 +107,7 @@ function places() {
 
 // ------------------------------------------------------------------------------------------------ the static scene
 function drawStatic() {
-  for (const n of ['back', 'chamber', 'front', 'plaza', 'things']) clear(layers[n]);
+  for (const n of ['back', 'chamber', 'front', 'plaza', 'things', 'party']) clear(layers[n]);
   const back = layers.back;
   mk('rect', { x: 0, y: 0, width: W, height: H, fill: 'url(#hall-sky)' }, back);
   mk('circle', { cx: 1400, cy: 64, r: 26, fill: '#ffe27a' }, back);
@@ -213,10 +213,11 @@ function drawCapitol(capitol) {
 }
 const seatX = (id) => { const p = placesNow?.get(id); return p?.where === 'chamber' ? p.x : null; };
 
-// The results board: one row a candidate, with their picture, their name, a bar as long as the world's own count, the count, and what the world says of the
-// race: LEADING, TIED, and ELECTED only once the polls have closed; under the rows, when they close. No line marks a number of votes to win: it is not known. A row is where a voter is dropped.
+// The results board: one row a candidate, with their picture, their name, a bar as long as the world's own count, the count, and under the name what the world
+// says of the race: LEADING (the one ahead), TIED, ELECTED once the polls have closed and LOST when they have and the candidate is not elected; under the rows,
+// the clock to the close, counting down (the world's value, ticked between looks). No line marks a number of votes to win: it is not known. A row is where a voter is dropped.
 function drawBoard() {
-  const g = mk('g', { class: 'board' }, layers.things), b = BOARD, rows = plan.candidates.length, h = 70 + rows * b.row;
+  const g = mk('g', { class: 'board' }, layers.things), b = BOARD, rows = plan.candidates.length, h = 70 + rows * b.row + 44;
   for (const lx of [b.x + 40, b.x + b.w - 40]) mk('rect', { x: lx - 5, y: b.y + h, width: 10, height: PLAZA - b.y - h + 6, fill: '#3b3f46' }, g);
   mk('rect', { x: b.x - 6, y: b.y - 6, width: b.w + 12, height: h + 12, rx: 10, fill: '#8a6d3b' }, g);
   mk('rect', { x: b.x, y: b.y, width: b.w, height: h, rx: 6, fill: 'url(#board)' }, g);
@@ -225,7 +226,7 @@ function drawBoard() {
   const max = Math.max(3, ...plan.candidates.map((c) => Number(c.count) || 0));
   const barX = b.x + 132, barW = b.w - 132 - 54, unit = barW / max;
   plan.candidates.forEach((c, i) => {
-    const y = b.y + 54 + i * b.row, row = mk('g', { class: `board-row${c.elected ? ' elected' : c.leading ? ' leading' : c.tied ? ' tied' : ''}`, 'data-candidate': c.id }, g);
+    const y = b.y + 54 + i * b.row, row = mk('g', { class: `board-row${c.elected ? ' elected' : c.leading ? ' leading' : c.tied ? ' tied' : c.lost ? ' lost' : ''}`, 'data-candidate': c.id }, g);
     mk('rect', { class: 'row-bg', x: b.x + 6, y, width: b.w - 12, height: b.row - 6, rx: 6, fill: i % 2 ? '#22303f' : '#2a394b' }, row);
     const head = mk('g', { transform: `translate(${b.x + 28} ${y + 25})` }, row);
     mk('circle', { r: 17, fill: '#fff', stroke: colorOf(c.id), 'stroke-width': 3 }, head);
@@ -238,27 +239,24 @@ function drawBoard() {
     count.textContent = c.count == null ? words('hall-no-count') : String(c.count);
     mk('title', {}, row).textContent = describe(c.id);
   });
-  // The elected: a gold ribbon over the picture and confetti over the row (drawn after every row, so no row covers them).
+  // Under each name, what the world says of the candidate: the elected one's gold ribbon (with confetti over the row, drawn after every row so no row covers it),
+  // the leader's green LEADING, a tie's grey TIED, a loser's red LOST. The leader's and the elected one's are the ones the eye is meant to find.
   plan.candidates.forEach((c, i) => {
-    if (!c.elected) return;
+    const kind = c.elected ? 'elected' : c.leading ? 'leading' : c.tied ? 'tied' : c.lost ? 'lost' : null;
+    if (!kind) return;
     const y = b.y + 54 + i * b.row, row = g.querySelector(`.board-row[data-candidate="${CSS.escape(c.id)}"]`);
-    const at = mk('g', { transform: `translate(${b.x + 78} ${y + 44})` }, row), rib = mk('g', { class: 'elected-ribbon' }, at);
-    mk('rect', { x: -32, y: -8, width: 64, height: 15, rx: 3 }, rib);
-    const tt = mk('text', { y: 3.5 }, rib); tt.textContent = words('hall-elected');
-    for (let k = 0; k < 8; k++) mk('rect', { class: 'confetti', x: b.x + 130 + k * 24, y: y - 2, width: 5, height: 8, fill: PAINT[k % PAINT.length], style: `animation-delay:${-k * 0.33}s` }, row);
+    const at = mk('g', { transform: `translate(${b.x + 80} ${y + 45})` }, row);
+    const tag = mk('g', { class: kind === 'elected' ? 'elected-ribbon' : `board-tag ${kind}`, 'data-tag': c.id }, at);
+    mk('rect', { x: -46, y: -11, width: 92, height: 22, rx: 4 }, tag);
+    const tt = mk('text', { y: 5 }, tag); tt.textContent = words(`hall-${kind}`);
+    if (kind === 'elected') for (let k = 0; k < 8; k++) mk('rect', { class: 'confetti', x: b.x + 150 + k * 22, y: y - 2, width: 5, height: 8, fill: PAINT[k % PAINT.length], style: `animation-delay:${-k * 0.33}s` }, row);
   });
-  // What the race is as it stands: who leads or ties (the world's classes), and when the polls close (the world's value). Nobody is elected until they have.
-  plan.candidates.forEach((c, i) => {
-    if (c.elected || !(c.leading || c.tied)) return;
-    const y = b.y + 54 + i * b.row, row = g.querySelector(`.board-row[data-candidate="${CSS.escape(c.id)}"]`);
-    const at = mk('g', { transform: `translate(${b.x + 78} ${y + 44})` }, row), tag = mk('g', { class: `board-tag ${c.leading ? 'leading' : 'tied'}`, 'data-tag': c.id }, at);
-    mk('rect', { x: -32, y: -8, width: 64, height: 15, rx: 3 }, tag);
-    const tt = mk('text', { y: 3.5 }, tag); tt.textContent = words(c.leading ? 'hall-leading' : 'hall-tied');
-  });
+  // When the polls close, or that they have: the clock to the close, counting down (data-countdown is ticked by frame()).
   const hall = plan.capitols.find((c) => c.closesAt || c.closed);
   if (hall) {
     const t = mk('text', { class: `board-polls${hall.closed ? ' closed' : ''}`, x: b.x + b.w / 2, y: b.y + h - 14 }, g);
-    t.textContent = hall.closed ? words('hall-polls-closed') : words('hall-polls-open', { time: clockWords(Date.parse(hall.closesAt)) });
+    if (hall.closed) t.textContent = words('hall-polls-closed');
+    else { mk('tspan', { class: 'board-polls-label' }, t).textContent = `${words('hall-polls-in')} `; mk('tspan', { class: 'board-polls-digits', 'data-countdown': hall.id }, t).textContent = fmtLeft(closeLeft(hall.id)); }
   }
 }
 
@@ -271,28 +269,30 @@ function drawNotices() {
   mk('rect', { x: n.x, y: n.y, width: n.w, height: n.h, rx: 4, fill: 'url(#cork)' }, g);
   mk('rect', { x: n.x + n.w / 2 - 90, y: n.y - 22, width: 180, height: 26, rx: 6, fill: '#4e3019' }, g);
   const t = mk('text', { class: 'notice-title', x: n.x + n.w / 2, y: n.y - 4 }, g); t.textContent = words('hall-notices');
-  const per = Math.min(2, plan.regulations.length), pw = (n.w - 30) / per;
-  plan.regulations.slice(0, 4).forEach((r, i) => {
-    const x = n.x + 15 + (i % 2) * pw, y = n.y + 18 + Math.floor(i / 2) * 120, w = pw - 12;
-    const paper = mk('g', { class: 'thing static-thing notice', 'data-thing': r.id, 'data-regulation': r.id, transform: `rotate(${i % 2 ? 1.5 : -1.2} ${x + w / 2} ${y + 50})` }, g);
-    mk('rect', { x, y, width: w, height: 104, fill: '#fffdf5', stroke: '#d8cfb8' }, paper);
+  // One regulation fills the board, in letters that read from across the square; with several, each gets a smaller paper (two to a row).
+  const shown = plan.regulations.slice(0, 4), big = shown.length === 1, per = Math.min(2, shown.length), pw = (n.w - 30) / per, K = big ? 1 : 0;
+  shown.forEach((r, i) => {
+    const x = n.x + 15 + (i % 2) * pw, y = n.y + 18 + Math.floor(i / 2) * (big ? 0 : 120), w = pw - 12, ph = big ? n.h - 36 : 104;
+    const paper = mk('g', { class: `thing static-thing notice${r.failed ? ' failed' : ''}${big ? ' big' : ''}`, 'data-thing': r.id, 'data-regulation': r.id, transform: `rotate(${i % 2 ? 1.5 : -1.2} ${x + w / 2} ${y + ph / 2})` }, g);
+    mk('rect', { x, y, width: w, height: ph, fill: '#fffdf5', stroke: '#d8cfb8' }, paper);
     mk('circle', { cx: x + w / 2, cy: y + 5, r: 4, fill: '#d6336c' }, paper);
-    const head = mk('text', { class: 'notice-head', x: x + 10, y: y + 24 }, paper); head.textContent = r.label;
-    wrap(r.says ?? '', Math.floor(w / 5.6)).forEach((line, k) => { const tl = mk('text', { class: 'notice-body', x: x + 10, y: y + 40 + k * 12 }, paper); tl.textContent = line; });
-    const where = mk('text', { class: 'notice-where', x: x + 10, y: y + 96 }, paper);
+    const head = mk('text', { class: 'notice-head', x: x + 10, y: y + (K ? 32 : 24) }, paper); head.textContent = r.label;
+    wrap(r.says ?? '', K ? Math.floor(w / 10.2) : Math.floor(w / 5.6)).forEach((line, k) => { const tl = mk('text', { class: 'notice-body', x: x + 10, y: y + (K ? 62 + k * 24 : 40 + k * 12) }, paper); tl.textContent = line; });
+    const where = mk('text', { class: 'notice-where', x: x + 10, y: y + (K ? ph - 14 : 96) }, paper);
     where.textContent = r.wards.length ? words('hall-applies', { wards: r.wards.map(labelOf).join(', ') }) : '';
-    if (r.championedBy.length) { const by = mk('text', { class: 'notice-where', x: x + 10, y: y + 84 }, paper); by.textContent = words('hall-backed', { name: r.championedBy.map(labelOf).join(', ') }); }
-    stamp(paper, x + w - 66, y + 74, r);
+    if (r.championedBy.length) { const by = mk('text', { class: 'notice-where', x: x + 10, y: y + (K ? ph - 36 : 84) }, paper); by.textContent = words('hall-backed', { name: r.championedBy.map(labelOf).join(', ') }); }
+    if (K) stamp(paper, x + w - 12, y + ph - 62, r, { scale: 1.45, edge: true }); else stamp(paper, x + w - 66, y + 74, r);
     mk('title', {}, paper).textContent = describe(r.id);
   });
 }
 // A regulation's stamp is what the world concludes of it: IN FORCE (passed, and its time has come), PASSED with the time it takes effect (its champion is
 // elected), or a DRAFT (the vote has not made it law). With no champion in the world a regulation is stamped with the time it takes effect, as before.
-function stamp(parent, x, y, r) {
-  const state = r.inForce ? 'in-force' : r.passed ? 'passed' : plan.terms.passed ? 'draft' : 'pending';
-  const at = mk('g', { transform: `translate(${x} ${y}) rotate(-8)` }, parent), s = mk('g', { class: `stamp ${state}`, 'data-stamp': r.id }, at);
+function stamp(parent, x, y, r, { scale = 1, edge = false } = {}) {
+  const state = r.inForce ? 'in-force' : r.passed ? 'passed' : r.failed ? 'failed' : plan.terms.passed ? 'draft' : 'pending';
   const time = r.effective ? hhmm(r.effective) : '?';
-  const text = state === 'in-force' ? words('hall-in-force') : state === 'passed' ? words('hall-passed', { time: r.effective ? clockWords(Date.parse(r.effective)) : '?' }) : state === 'draft' ? words('hall-draft') : words('hall-from', { time }), w = text.length * 7.2 + 12;
+  const text = state === 'in-force' ? words('hall-in-force') : state === 'passed' ? words('hall-passed', { time: r.effective ? clockWords(Date.parse(r.effective)) : '?' }) : state === 'failed' ? words('hall-failed') : state === 'draft' ? words('hall-draft') : words('hall-from', { time }), w = text.length * 7.2 + 12;
+  // (edge: x is where the stamp's right edge is, so a wide stamp never runs off the paper)
+  const at = mk('g', { transform: `translate(${edge ? x - (w / 2) * scale : x} ${y}) rotate(-8) scale(${scale})` }, parent), s = mk('g', { class: `stamp ${state}`, 'data-stamp': r.id }, at);
   mk('rect', { x: -w / 2, y: -10, width: w, height: 20, rx: 4 }, s);
   const t = mk('text', { y: 4 }, s); t.textContent = text;
   return at;
@@ -314,16 +314,24 @@ function drawBallotBox() {
   mk('rect', { x: -14, y: -50, width: 28, height: 4, rx: 2, fill: '#0f2447' }, g);
   const t = mk('text', { class: 'ballot-words', y: -22 }, g); t.textContent = words('hall-ballot');
   mk('path', { d: 'M-8 -10l4 4l8 -9', stroke: '#fff', 'stroke-width': 2.4, fill: 'none', 'stroke-linecap': 'round' }, g);
-  // the polls' hours, on a plaque beside the box: when they close, or that they have (the world's own value)
+  // the polls' hours, on a plaque beside the box: the time left to the close, counting down (the world's own value), or that they have closed
   const hall = plan.capitols.find((c) => c.closesAt || c.closed);
   if (hall) {
-    const closed = hall.closed, p = mk('g', { class: `polls${closed ? ' closed' : ''}`, 'data-polls': hall.id, transform: 'translate(44 -40)' }, g);
-    mk('rect', { x: 0, y: 0, width: 140, height: 34, rx: 6 }, p);
-    const t = mk('text', { x: 70, y: 14 }, p); t.textContent = closed ? words('hall-polls-closed') : words('hall-polls-open', { time: clockWords(Date.parse(hall.closesAt)) });
-    const u = mk('text', { class: 'polls-sub', x: 70, y: 27 }, p); u.textContent = closed ? hhmm(hall.closesAt) : words('hall-ballot');
+    const closed = hall.closed, p = mk('g', { class: `polls${closed ? ' closed' : ''}`, 'data-polls': hall.id, transform: 'translate(40 -52)' }, g);
+    mk('rect', { x: 0, y: 0, width: 150, height: 56, rx: 7 }, p);
+    const t = mk('text', { x: 75, y: 17 }, p); t.textContent = closed ? words('hall-polls-closed') : words('hall-polls-in');
+    const u = mk('text', { class: 'polls-digits', x: 75, y: 45, ...(closed ? {} : { 'data-countdown': hall.id }) }, p); u.textContent = closed ? hhmm(hall.closesAt) : fmtLeft(closeLeft(hall.id));
     if (closed) mk('rect', { class: 'slot-shut', x: -14, y: -50, width: 28, height: 4, rx: 2 }, g);
     mk('title', {}, p).textContent = describe(hall.id);
   }
+}
+// The time left to the polls' close as a clock reads it, m:ss (h:mm:ss from an hour), from the world's value (seconds until the polls close) at the last look,
+// run down at the world clock's own speed while it runs: drawing only, as the hands of the clocks are.
+const fmtLeft = (secs) => { if (secs == null) return '--:--'; const n = Math.max(0, Math.ceil(secs)), h = Math.floor(n / 3600), m = Math.floor((n % 3600) / 60), r = n % 60; return `${h ? `${h}:${String(m).padStart(2, '0')}` : m}:${String(r).padStart(2, '0')}`; };
+function closeLeft(capitol) {
+  const v = view?.values?.filter((x) => x.individual === capitol && x.property === plan?.terms.closeCountdown).pop(), c = view?.clock;
+  if (!v || v.value == null || v.value === '') return null;
+  return Number(v.value) - (c?.running ? ((Date.now() - lookedAt) / 1000) * (Number(c.speed) || 0) : 0);
 }
 // The time as a clock face says it, 12 hours (the world's UTC clock: a world has no zone of its own).
 const clockWords = (ms) => { if (Number.isNaN(ms)) return '?'; const d = new Date(ms), h = d.getUTCHours(); return `${h % 12 || 12}:${String(d.getUTCMinutes()).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`; };
@@ -375,7 +383,7 @@ function drawSquare() {
     const i = plan.wards.findIndex((w) => w.id === b.ward), side = i < 0 ? null : i % 2, k = perWard.get(side) ?? 0;
     perWard.set(side, k + 1);
     const x = side === 0 ? 24 + k * 238 : side === 1 ? W - 254 - k * 238 : CX - 115 + k * 238;
-    shopfront(b, x, side === null ? 560 : 548, i);
+    shopfront(b, x, side === null ? 520 : 508, i);
   });
 }
 function shopfront(b, x, y, wardIndex) {
@@ -398,7 +406,7 @@ function shopfront(b, x, y, wardIndex) {
   mk('ellipse', { cx: x + 50, cy: y + 160, rx: 18, ry: 8, fill: '#d99a4e', stroke: '#8a5a22' }, g);
   mk('ellipse', { cx: x + 100, cy: y + 162, rx: 12, ry: 6, fill: '#e3b06a', stroke: '#8a5a22' }, g);
   // each regulation it is subject to (the world's conclusion), posted in its window with its stamp
-  b.subjectTo.forEach((rid, i) => {
+  b.subjectTo.filter((rid) => plan.regulations.find((q) => q.id === rid)?.passed).forEach((rid, i) => {
     const r = plan.regulations.find((q) => q.id === rid), px = x + 22 + i * 60, py = y + 86;
     const paper = mk('g', { class: 'posted', 'data-posted': `${b.id}|${rid}`, transform: `rotate(${i % 2 ? 2 : -2} ${px + 50} ${py + 40})` }, g);
     mk('rect', { x: px, y: py, width: 100, height: 82, fill: '#fffdf5', stroke: '#c9bea6' }, paper);
@@ -408,7 +416,40 @@ function shopfront(b, x, y, wardIndex) {
     const st = stamp(paper, px + 52, py + 68, r);
     st.setAttribute('transform', `translate(${px + 52} ${py + 68}) rotate(-8) scale(0.8)`);
   });
+  sidewalk(b, g, x, y, w, h);
   mk('title', {}, g).textContent = describe(b.id);
+}
+// The business's sidewalk: a strip of pavement at the foot of its front with two round tables and little people at them (chatting, a cup in hand), the day's
+// activity. A business a regulation that has PASSED covers (the world's class and chain, read as they are) has its sidewalk cleared: this world's regulation is
+// about tables on the sidewalk, so the tables are stacked behind a rope. Failed, or only proposed, the tables stay busy.
+const SITTERS = ['#d6336c', '#2f6fd6', '#2fb57a', '#e07b39', '#7a5bd6', '#2fb5b0'];
+function sidewalk(b, g, x, y, w, h) {
+  const top = y + h - 96, base = y + h - 24, walk = mk('g', { class: 'sidewalk', 'data-sidewalk': b.id }, g);
+  mk('rect', { x, y: top, width: 152, height: y + h - top, fill: '#d9d2c3', stroke: '#8a7d63', 'stroke-width': 1.5 }, walk);
+  mk('path', { d: `M${x} ${top + 10}H${x + 152}`, stroke: '#bdb39f', 'stroke-width': 1.5 }, walk);
+  const cleared = b.subjectTo.some((rid) => plan.regulations.find((q) => q.id === rid)?.passed);
+  walk.classList.toggle('cleared', cleared);
+  const seed = [...b.id].reduce((a, ch) => a + ch.charCodeAt(0), 0);
+  if (cleared) {
+    for (const px of [x + 14, x + 138]) mk('rect', { x: px - 2, y: base - 34, width: 4, height: 34, rx: 1, fill: '#5d5548' }, walk);
+    mk('path', { d: `M${x + 14} ${base - 30}Q${x + 76} ${base - 6} ${x + 138} ${base - 30}`, stroke: '#c0392b', 'stroke-width': 3, fill: 'none' }, walk);
+    for (let k = 0; k < 2; k++) { const cx = x + 50 + k * 36; mk('rect', { x: cx, y: base - 20 - k * 6, width: 26, height: 5, fill: '#8a6d3b' }, walk); mk('rect', { x: cx + 3, y: base - 15 - k * 6, width: 3, height: 15, fill: '#8a6d3b' }, walk); mk('rect', { x: cx + 20, y: base - 15 - k * 6, width: 3, height: 15, fill: '#8a6d3b' }, walk); }
+    return;
+  }
+  [x + 42, x + 112].forEach((tx, t) => {
+    const table = mk('g', { class: 'table' }, walk);
+    mk('rect', { x: tx - 2, y: base - 20, width: 4, height: 20, fill: '#5d5548' }, table);
+    mk('ellipse', { cx: tx, cy: base - 22, rx: 25, ry: 7, fill: '#fffdf5', stroke: '#5d5548', 'stroke-width': 2 }, table);
+    mk('rect', { x: tx - 3, y: base - 31, width: 6, height: 7, rx: 1.5, fill: '#fff', stroke: '#5d5548' }, table);   // a cup
+    mk('path', { class: 'steam', d: `M${tx} ${base - 33}q-3 -5 0 -9q3 -4 0 -8`, stroke: '#9aa5b1', 'stroke-width': 1.6, fill: 'none', style: `animation-delay:${-t * 0.9}s` }, table);
+    [-1, 1].forEach((side, k) => {
+      const px = tx + side * 34, col = SITTERS[(seed + t * 2 + k) % SITTERS.length];
+      const sitter = mk('g', { class: 'sitter', style: `animation-delay:${-(t * 2 + k) * 0.55}s` }, mk('g', { transform: `translate(${px} ${base - 4})` }, walk));
+      mk('rect', { x: -7, y: -22, width: 14, height: 20, rx: 6, fill: col, stroke: '#1c2a3a', 'stroke-width': 1.2 }, sitter);
+      mk('circle', { cy: -29, r: 8, fill: ['#f2c7a5', '#c68d64', '#8d5a3b', '#f6d3b3'][(seed + t + k) % 4], stroke: '#1c2a3a', 'stroke-width': 1.2 }, sitter);
+      mk('rect', { x: side * -1 - 7, y: -2, width: 14, height: 4, rx: 2, fill: '#6b4a2b' }, sitter);
+    });
+  });
 }
 
 // ------------------------------------------------------------------------------------------------ the people
@@ -470,6 +511,36 @@ function describe(id) {
   for (const l of view.links.filter((x) => x.subject === id)) lines.push(`${l.words || l.property} ${labelOf(l.object)}${l.stated ? '' : ' (concluded)'}`);
   for (const v of view.values.filter((x) => x.individual === id)) lines.push(`${v.words || v.property}: ${v.value}`);
   return lines.join('\n');
+}
+
+// ------------------------------------------------------------------------------------------------ the celebration
+// Whoever the world says is ELECTED is celebrated where they stand (fireworks bursting over them and stars about their head) and over their row on the board.
+// It is the world's conclusion drawn, never a thing the picture decides: the polls close with June ahead and June's sky lights up; wind the clock back and it goes.
+function celebrate() {
+  clear(layers.party);
+  const rank = [['#ffd84a', '#ff6b6b'], ['#7cc4f2', '#ffd84a'], ['#ff8fd0', '#9fe870']];
+  const burst = (cx, cy, r, delay, k) => {
+    const g = mk('g', { class: 'firework', transform: `translate(${cx.toFixed(0)} ${cy.toFixed(0)})`, style: `--fw-delay:${delay}s` }, layers.party), [c1, c2] = rank[k % rank.length], inner = mk('g', { class: 'fw-burst' }, g);
+    for (let a = 0; a < 16; a++) {
+      const t = (a / 16) * Math.PI * 2, c = a % 2 ? c1 : c2;
+      mk('line', { x1: Math.cos(t) * r * 0.35, y1: Math.sin(t) * r * 0.35, x2: Math.cos(t) * r, y2: Math.sin(t) * r, stroke: c, 'stroke-width': 4, 'stroke-linecap': 'round' }, inner);
+      mk('circle', { cx: Math.cos(t) * r * 1.12, cy: Math.sin(t) * r * 1.12, r: 3.4, fill: c }, inner);
+    }
+    return g;
+  };
+  const star = (cx, cy, size, delay) => mk('path', { class: 'star-twinkle', transform: `translate(${cx.toFixed(0)} ${cy.toFixed(0)}) scale(${size})`, style: `animation-delay:${delay}s`, fill: '#ffd84a', stroke: '#b8860b', 'stroke-width': 1,
+    d: 'M0 -10l2.9 6.4l7 .8l-5.2 4.7l1.5 6.9l-6.2 -3.6l-6.2 3.6l1.5 -6.9l-5.2 -4.7l7 -.8z' }, layers.party);
+  plan.candidates.forEach((c, i) => {
+    if (!c.elected) return;
+    const t = things.get(c.id), row = BOARD.y + 54 + plan.candidates.indexOf(c) * BOARD.row;
+    if (t) {
+      const hx = t.tx, hy = t.ty - HEAD * t.ts;
+      [[-120, -70, 62], [110, -86, 70], [0, -150, 80], [-70, 40, 44], [80, 36, 48]].forEach(([dx, dy, r], k) => burst(hx + dx, hy + dy, r, -k * 0.55, k));
+      [[-46, -22], [48, -30], [-30, -62], [34, -64], [0, -80]].forEach(([dx, dy], k) => star(hx + dx, hy + dy, 1.1 + (k % 3) * 0.3, -k * 0.37));
+    }
+    burst(BOARD.x - 30, row + 20, 46, -0.2, 1); burst(BOARD.x + BOARD.w + 30, row + 20, 46, -0.9, 2);
+    [[BOARD.x + 100, row - 2], [BOARD.x + 250, row - 2], [BOARD.x + 330, row + 52]].forEach(([x, y], k) => star(x, y, 1.0 + k * 0.15, -k * 0.5));
+  });
 }
 
 // ------------------------------------------------------------------------------------------------ ballots flying into the box
@@ -710,7 +781,7 @@ async function look() {
   note.hidden = !plan.none;
   note.textContent = plan.none ? noneWords() : '';
   placesNow = places();
-  drawStatic(); syncPeople(); carriedList(); noteVotes();
+  drawStatic(); syncPeople(); carriedList(); noteVotes(); celebrate();
   markClashes();
   Pick.sync((id) => things.has(id) || !!svg.querySelector(`.static-thing[data-thing="${CSS.escape(id)}"]`));
   pencils(svg, { label: (id) => labelOf(id), open: (id, el) => Card.show(id, el) });
@@ -752,6 +823,7 @@ function frame(now) {
     const digital = clock.parentElement.querySelector('.digital');
     if (digital) digital.textContent = clockWords(t);
   }
+  for (const el of svg.querySelectorAll('[data-countdown]')) el.textContent = fmtLeft(closeLeft(el.dataset.countdown));
   for (const [id, th] of things) {
     let walking = false;
     if (drag?.t !== th) {
