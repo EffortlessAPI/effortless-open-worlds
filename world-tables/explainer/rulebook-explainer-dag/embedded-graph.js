@@ -760,6 +760,15 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "PlaysAtLinksStatedCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many facts this row states, over every row of PlaysAtLinks.", "formula": "=SUMIFS(PlaysAtLinks!{{StatedCount}}, PlaysAtLinks!{{Reasoning}}, Reasoning!{{ReasoningId}})", "Cache": true},
       {"name": "TeachesLinksConclusionCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many conclusions are counted on this row, over every row of TeachesLinks.", "formula": "=SUMIFS(TeachesLinks!{{ConclusionCount}}, TeachesLinks!{{Reasoning}}, Reasoning!{{ReasoningId}})", "Cache": true},
       {"name": "TeachesLinksStatedCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many facts this row states, over every row of TeachesLinks.", "formula": "=SUMIFS(TeachesLinks!{{StatedCount}}, TeachesLinks!{{Reasoning}}, Reasoning!{{ReasoningId}})", "Cache": true},
+      {"name": "BandstandMemberCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many individuals are a Bandstand: stated, concluded or by its definition.", "formula": "=COUNTIFS(Individuals!{{Reasoning}}, Reasoning!{{ReasoningId}}, Individuals!{{IsBandstand}}, TRUE())", "Cache": true},
+      {"name": "BigSchoolMemberCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many individuals are a BigSchool: stated, concluded or by its definition.", "formula": "=COUNTIFS(Individuals!{{Reasoning}}, Reasoning!{{ReasoningId}}, Individuals!{{IsBigSchool}}, TRUE())", "Cache": true},
+      {"name": "BigSchoolStudentMemberCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many individuals are a BigSchoolStudent: stated, concluded or by its definition.", "formula": "=COUNTIFS(Individuals!{{Reasoning}}, Reasoning!{{ReasoningId}}, Individuals!{{IsBigSchoolStudent}}, TRUE())", "Cache": true},
+      {"name": "BuildingMemberCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many individuals are a Building: stated, concluded or by its definition.", "formula": "=COUNTIFS(Individuals!{{Reasoning}}, Reasoning!{{ReasoningId}}, Individuals!{{IsBuilding}}, TRUE())", "Cache": true},
+      {"name": "EmptyBuildingMemberCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many individuals are a EmptyBuilding: stated, concluded or by its definition.", "formula": "=COUNTIFS(Individuals!{{Reasoning}}, Reasoning!{{ReasoningId}}, Individuals!{{IsEmptyBuilding}}, TRUE())", "Cache": true},
+      {"name": "PersonMemberCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many individuals are a Person: stated, concluded or by its definition.", "formula": "=COUNTIFS(Individuals!{{Reasoning}}, Reasoning!{{ReasoningId}}, Individuals!{{IsPerson}}, TRUE())", "Cache": true},
+      {"name": "SchoolMemberCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many individuals are a School: stated, concluded or by its definition.", "formula": "=COUNTIFS(Individuals!{{Reasoning}}, Reasoning!{{ReasoningId}}, Individuals!{{IsSchool}}, TRUE())", "Cache": true},
+      {"name": "StudentMemberCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many individuals are a Student: stated, concluded or by its definition.", "formula": "=COUNTIFS(Individuals!{{Reasoning}}, Reasoning!{{ReasoningId}}, Individuals!{{IsStudent}}, TRUE())", "Cache": true},
+      {"name": "TeacherMemberCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many individuals are a Teacher: stated, concluded or by its definition.", "formula": "=COUNTIFS(Individuals!{{Reasoning}}, Reasoning!{{ReasoningId}}, Individuals!{{IsTeacher}}, TRUE())", "Cache": true},
       {"name": "CountOfStatedFacts", "datatype": "integer", "type": "calculated", "nullable": true, "Description": "How many facts are stated.", "formula": "={{AttendsLinksStatedCount}} + {{IndividualsStatedCount}} + {{IsAncestorOfLinksStatedCount}} + {{IsClassmateOfLinksStatedCount}} + {{IsFriendOfLinksStatedCount}} + {{IsGrandparentOfLinksStatedCount}} + {{IsParentOfLinksStatedCount}} + {{IsSiblingOfLinksStatedCount}} + {{IsSpouseOfLinksStatedCount}} + {{PlaysAtLinksStatedCount}} + {{TeachesLinksStatedCount}}"},
       {"name": "CountOfConclusions", "datatype": "integer", "type": "calculated", "nullable": true, "Description": "How many facts hold that nobody stated, each counted once.", "formula": "={{AttendsLinksConclusionCount}} + {{IndividualsConclusionCount}} + {{IsAncestorOfLinksConclusionCount}} + {{IsClassmateOfLinksConclusionCount}} + {{IsFriendOfLinksConclusionCount}} + {{IsGrandparentOfLinksConclusionCount}} + {{IsParentOfLinksConclusionCount}} + {{IsSiblingOfLinksConclusionCount}} + {{IsSpouseOfLinksConclusionCount}} + {{PlaysAtLinksConclusionCount}} + {{TeachesLinksConclusionCount}}"},
       {"name": "CountOfContradictions", "datatype": "integer", "type": "calculated", "nullable": true, "Description": "How many times two disjoint properties, or two disjoint classes, both hold.", "formula": "={{IsParentOfLinksContradictionCount}}"},
@@ -7697,6 +7706,231 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Reasoning",
             "field": "ReasoningId",
             "label": "reasoning ID"
+          }
+        ],
+        "structure": null
+      },
+      "Reasoning.BandstandMemberCount": {
+        "table": "Reasoning",
+        "field": "BandstandMemberCount",
+        "kind": "rollup",
+        "rule": "A reasoning's bandstand member count is the number of the reasoning's individuals that are bandstands.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBandstand",
+            "label": "is bandstand"
+          }
+        ],
+        "structure": null
+      },
+      "Reasoning.BigSchoolMemberCount": {
+        "table": "Reasoning",
+        "field": "BigSchoolMemberCount",
+        "kind": "rollup",
+        "rule": "A reasoning's big school member count is the number of the reasoning's individuals that are big schools.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBigSchool",
+            "label": "is big school"
+          }
+        ],
+        "structure": null
+      },
+      "Reasoning.BigSchoolStudentMemberCount": {
+        "table": "Reasoning",
+        "field": "BigSchoolStudentMemberCount",
+        "kind": "rollup",
+        "rule": "A reasoning's big school student member count is the number of the reasoning's individuals that are big school students.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBigSchoolStudent",
+            "label": "is big school student"
+          }
+        ],
+        "structure": null
+      },
+      "Reasoning.BuildingMemberCount": {
+        "table": "Reasoning",
+        "field": "BuildingMemberCount",
+        "kind": "rollup",
+        "rule": "A reasoning's building member count is the number of the reasoning's individuals that are building.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBuilding",
+            "label": "is building"
+          }
+        ],
+        "structure": null
+      },
+      "Reasoning.EmptyBuildingMemberCount": {
+        "table": "Reasoning",
+        "field": "EmptyBuildingMemberCount",
+        "kind": "rollup",
+        "rule": "A reasoning's empty building member count is the number of the reasoning's individuals that are empty-building.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsEmptyBuilding",
+            "label": "is empty building"
+          }
+        ],
+        "structure": null
+      },
+      "Reasoning.PersonMemberCount": {
+        "table": "Reasoning",
+        "field": "PersonMemberCount",
+        "kind": "rollup",
+        "rule": "A reasoning's person member count is the number of the reasoning's individuals that are people.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsPerson",
+            "label": "is person"
+          }
+        ],
+        "structure": null
+      },
+      "Reasoning.SchoolMemberCount": {
+        "table": "Reasoning",
+        "field": "SchoolMemberCount",
+        "kind": "rollup",
+        "rule": "A reasoning's school member count is the number of the reasoning's individuals that are schools.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsSchool",
+            "label": "is school"
+          }
+        ],
+        "structure": null
+      },
+      "Reasoning.StudentMemberCount": {
+        "table": "Reasoning",
+        "field": "StudentMemberCount",
+        "kind": "rollup",
+        "rule": "A reasoning's student member count is the number of the reasoning's individuals that are students.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsStudent",
+            "label": "is student"
+          }
+        ],
+        "structure": null
+      },
+      "Reasoning.TeacherMemberCount": {
+        "table": "Reasoning",
+        "field": "TeacherMemberCount",
+        "kind": "rollup",
+        "rule": "A reasoning's teacher member count is the number of the reasoning's individuals that are teachers.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsTeacher",
+            "label": "is teacher"
           }
         ],
         "structure": null
@@ -15374,6 +15608,240 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null,
         "plain": "مجموع «stated count» في جميع سجلات «teaches links» التي يتحقق فيها أنّ حقل «reasoning» يساوي reasoning ID"
+      },
+      "Reasoning.BandstandMemberCount": {
+        "table": "Reasoning",
+        "field": "BandstandMemberCount",
+        "kind": "rollup",
+        "rule": "حقل «bandstand member count» في سجل «reasoning» هو عدد سجلات «individuals» المرتبطة بسجل «reasoning» التي تُصنّف على أنها «bandstand».",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBandstand",
+            "label": "is bandstand"
+          }
+        ],
+        "structure": null,
+        "plain": "عدد سجلات «individuals» التي يتحقق فيها أنّ حقل «reasoning» يساوي reasoning ID وحقل «is bandstand» يساوي true()"
+      },
+      "Reasoning.BigSchoolMemberCount": {
+        "table": "Reasoning",
+        "field": "BigSchoolMemberCount",
+        "kind": "rollup",
+        "rule": "حقل «big school member count» في سجل «reasoning» هو عدد سجلات «individuals» المرتبطة بسجل «reasoning» التي تُصنّف على أنها «big school».",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBigSchool",
+            "label": "is big school"
+          }
+        ],
+        "structure": null,
+        "plain": "عدد سجلات «individuals» التي يتحقق فيها أنّ حقل «reasoning» يساوي reasoning ID وحقل «is big school» يساوي true()"
+      },
+      "Reasoning.BigSchoolStudentMemberCount": {
+        "table": "Reasoning",
+        "field": "BigSchoolStudentMemberCount",
+        "kind": "rollup",
+        "rule": "حقل «big school student member count» في سجل «reasoning» هو عدد سجلات «individuals» المرتبطة بسجل «reasoning» التي تُصنّف على أنها «big school student».",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBigSchoolStudent",
+            "label": "is big school student"
+          }
+        ],
+        "structure": null,
+        "plain": "عدد سجلات «individuals» التي يتحقق فيها أنّ حقل «reasoning» يساوي reasoning ID وحقل «is big school student» يساوي true()"
+      },
+      "Reasoning.BuildingMemberCount": {
+        "table": "Reasoning",
+        "field": "BuildingMemberCount",
+        "kind": "rollup",
+        "rule": "حقل «building member count» في سجل «reasoning» هو عدد سجلات «individuals» المرتبطة بسجل «reasoning» التي تُصنّف على أنها «building».",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBuilding",
+            "label": "is building"
+          }
+        ],
+        "structure": null,
+        "plain": "عدد سجلات «individuals» التي يتحقق فيها أنّ حقل «reasoning» يساوي reasoning ID وحقل «is building» يساوي true()"
+      },
+      "Reasoning.EmptyBuildingMemberCount": {
+        "table": "Reasoning",
+        "field": "EmptyBuildingMemberCount",
+        "kind": "rollup",
+        "rule": "حقل «empty building member count» في سجل «reasoning» هو عدد سجلات «individuals» المرتبطة بسجل «reasoning» التي تُصنّف على أنها «empty building».",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsEmptyBuilding",
+            "label": "is empty building"
+          }
+        ],
+        "structure": null,
+        "plain": "عدد سجلات «individuals» التي يتحقق فيها أنّ حقل «reasoning» يساوي reasoning ID وحقل «is empty building» يساوي true()"
+      },
+      "Reasoning.PersonMemberCount": {
+        "table": "Reasoning",
+        "field": "PersonMemberCount",
+        "kind": "rollup",
+        "rule": "حقل «person member count» في سجل «reasoning» هو عدد سجلات «individuals» المرتبطة بسجل «reasoning» التي تُصنّف على أنها «person».",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsPerson",
+            "label": "is person"
+          }
+        ],
+        "structure": null,
+        "plain": "عدد سجلات «individuals» التي يتحقق فيها أنّ حقل «reasoning» يساوي reasoning ID وحقل «is person» يساوي true()"
+      },
+      "Reasoning.SchoolMemberCount": {
+        "table": "Reasoning",
+        "field": "SchoolMemberCount",
+        "kind": "rollup",
+        "rule": "حقل «school member count» في سجل «reasoning» هو عدد سجلات «individuals» المرتبطة بسجل «reasoning» التي تُصنّف على أنها «school».",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsSchool",
+            "label": "is school"
+          }
+        ],
+        "structure": null,
+        "plain": "عدد سجلات «individuals» التي يتحقق فيها أنّ حقل «reasoning» يساوي reasoning ID وحقل «is school» يساوي true()"
+      },
+      "Reasoning.StudentMemberCount": {
+        "table": "Reasoning",
+        "field": "StudentMemberCount",
+        "kind": "rollup",
+        "rule": "حقل «student member count» في سجل «reasoning» هو عدد سجلات «individuals» المرتبطة بسجل «reasoning» التي تُصنّف على أنها «student».",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsStudent",
+            "label": "is student"
+          }
+        ],
+        "structure": null,
+        "plain": "عدد سجلات «individuals» التي يتحقق فيها أنّ حقل «reasoning» يساوي reasoning ID وحقل «is student» يساوي true()"
+      },
+      "Reasoning.TeacherMemberCount": {
+        "table": "Reasoning",
+        "field": "TeacherMemberCount",
+        "kind": "rollup",
+        "rule": "حقل «teacher member count» في سجل «reasoning» هو عدد سجلات «individuals» المرتبطة بسجل «reasoning» التي تُصنّف على أنها «teacher».",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsTeacher",
+            "label": "is teacher"
+          }
+        ],
+        "structure": null,
+        "plain": "عدد سجلات «individuals» التي يتحقق فيها أنّ حقل «reasoning» يساوي reasoning ID وحقل «is teacher» يساوي true()"
       },
       "Reasoning.CountOfStatedFacts": {
         "table": "Reasoning",
@@ -23069,6 +23537,240 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Summe von Stated Count über alle Teaches Links, deren Reasoning ist Reasoning ID"
       },
+      "Reasoning.BandstandMemberCount": {
+        "table": "Reasoning",
+        "field": "BandstandMemberCount",
+        "kind": "rollup",
+        "rule": "Ein Reasoning: Bandstand Member Count ist die Anzahl der Individuals des Reasoning, die bandstand sind.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBandstand",
+            "label": "is bandstand"
+          }
+        ],
+        "structure": null,
+        "plain": "Anzahl der Individuals, deren Reasoning ist Reasoning ID und Is Bandstand ist true()"
+      },
+      "Reasoning.BigSchoolMemberCount": {
+        "table": "Reasoning",
+        "field": "BigSchoolMemberCount",
+        "kind": "rollup",
+        "rule": "Ein Reasoning: Big School Member Count ist die Anzahl der Individuals des Reasoning, die big school sind.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBigSchool",
+            "label": "is big school"
+          }
+        ],
+        "structure": null,
+        "plain": "Anzahl der Individuals, deren Reasoning ist Reasoning ID und Is Big School ist true()"
+      },
+      "Reasoning.BigSchoolStudentMemberCount": {
+        "table": "Reasoning",
+        "field": "BigSchoolStudentMemberCount",
+        "kind": "rollup",
+        "rule": "Ein Reasoning: Big School Student Member Count ist die Anzahl der Individuals des Reasoning, die big school student sind.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBigSchoolStudent",
+            "label": "is big school student"
+          }
+        ],
+        "structure": null,
+        "plain": "Anzahl der Individuals, deren Reasoning ist Reasoning ID und Is Big School Student ist true()"
+      },
+      "Reasoning.BuildingMemberCount": {
+        "table": "Reasoning",
+        "field": "BuildingMemberCount",
+        "kind": "rollup",
+        "rule": "Ein Reasoning: Building Member Count ist die Anzahl der Individuals des Reasoning, die building sind.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBuilding",
+            "label": "is building"
+          }
+        ],
+        "structure": null,
+        "plain": "Anzahl der Individuals, deren Reasoning ist Reasoning ID und Is Building ist true()"
+      },
+      "Reasoning.EmptyBuildingMemberCount": {
+        "table": "Reasoning",
+        "field": "EmptyBuildingMemberCount",
+        "kind": "rollup",
+        "rule": "Ein Reasoning: Empty Building Member Count ist die Anzahl der Individuals des Reasoning, die empty building sind.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsEmptyBuilding",
+            "label": "is empty building"
+          }
+        ],
+        "structure": null,
+        "plain": "Anzahl der Individuals, deren Reasoning ist Reasoning ID und Is Empty Building ist true()"
+      },
+      "Reasoning.PersonMemberCount": {
+        "table": "Reasoning",
+        "field": "PersonMemberCount",
+        "kind": "rollup",
+        "rule": "Ein Reasoning: Person Member Count ist die Anzahl der Individuals des Reasoning, die person sind.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsPerson",
+            "label": "is person"
+          }
+        ],
+        "structure": null,
+        "plain": "Anzahl der Individuals, deren Reasoning ist Reasoning ID und Is Person ist true()"
+      },
+      "Reasoning.SchoolMemberCount": {
+        "table": "Reasoning",
+        "field": "SchoolMemberCount",
+        "kind": "rollup",
+        "rule": "Ein Reasoning: School Member Count ist die Anzahl der Individuals des Reasoning, die school sind.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsSchool",
+            "label": "is school"
+          }
+        ],
+        "structure": null,
+        "plain": "Anzahl der Individuals, deren Reasoning ist Reasoning ID und Is School ist true()"
+      },
+      "Reasoning.StudentMemberCount": {
+        "table": "Reasoning",
+        "field": "StudentMemberCount",
+        "kind": "rollup",
+        "rule": "Ein Reasoning: Student Member Count ist die Anzahl der Individuals des Reasoning, die student sind.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsStudent",
+            "label": "is student"
+          }
+        ],
+        "structure": null,
+        "plain": "Anzahl der Individuals, deren Reasoning ist Reasoning ID und Is Student ist true()"
+      },
+      "Reasoning.TeacherMemberCount": {
+        "table": "Reasoning",
+        "field": "TeacherMemberCount",
+        "kind": "rollup",
+        "rule": "Ein Reasoning: Teacher Member Count ist die Anzahl der Individuals des Reasoning, die teacher sind.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsTeacher",
+            "label": "is teacher"
+          }
+        ],
+        "structure": null,
+        "plain": "Anzahl der Individuals, deren Reasoning ist Reasoning ID und Is Teacher ist true()"
+      },
       "Reasoning.CountOfStatedFacts": {
         "table": "Reasoning",
         "field": "CountOfStatedFacts",
@@ -30762,6 +31464,240 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null,
         "plain": "Suma de stated count entre todos los teaches links cuyo reasoning es reasoning ID"
+      },
+      "Reasoning.BandstandMemberCount": {
+        "table": "Reasoning",
+        "field": "BandstandMemberCount",
+        "kind": "rollup",
+        "rule": "Un reasoning: bandstand member count es el número de individuals del reasoning que son bandstand.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBandstand",
+            "label": "is bandstand"
+          }
+        ],
+        "structure": null,
+        "plain": "Recuento de individuals cuyo reasoning es reasoning ID y is bandstand es true()"
+      },
+      "Reasoning.BigSchoolMemberCount": {
+        "table": "Reasoning",
+        "field": "BigSchoolMemberCount",
+        "kind": "rollup",
+        "rule": "Un reasoning: big school member count es el número de individuals del reasoning que son big school.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBigSchool",
+            "label": "is big school"
+          }
+        ],
+        "structure": null,
+        "plain": "Recuento de individuals cuyo reasoning es reasoning ID y is big school es true()"
+      },
+      "Reasoning.BigSchoolStudentMemberCount": {
+        "table": "Reasoning",
+        "field": "BigSchoolStudentMemberCount",
+        "kind": "rollup",
+        "rule": "Un reasoning: big school student member count es el número de individuals del reasoning que son big school student.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBigSchoolStudent",
+            "label": "is big school student"
+          }
+        ],
+        "structure": null,
+        "plain": "Recuento de individuals cuyo reasoning es reasoning ID y is big school student es true()"
+      },
+      "Reasoning.BuildingMemberCount": {
+        "table": "Reasoning",
+        "field": "BuildingMemberCount",
+        "kind": "rollup",
+        "rule": "Un reasoning: building member count es el número de individuals del reasoning que son building.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBuilding",
+            "label": "is building"
+          }
+        ],
+        "structure": null,
+        "plain": "Recuento de individuals cuyo reasoning es reasoning ID y is building es true()"
+      },
+      "Reasoning.EmptyBuildingMemberCount": {
+        "table": "Reasoning",
+        "field": "EmptyBuildingMemberCount",
+        "kind": "rollup",
+        "rule": "Un reasoning: empty building member count es el número de individuals del reasoning que son empty building.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsEmptyBuilding",
+            "label": "is empty building"
+          }
+        ],
+        "structure": null,
+        "plain": "Recuento de individuals cuyo reasoning es reasoning ID y is empty building es true()"
+      },
+      "Reasoning.PersonMemberCount": {
+        "table": "Reasoning",
+        "field": "PersonMemberCount",
+        "kind": "rollup",
+        "rule": "Un reasoning: person member count es el número de individuals del reasoning que son person.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsPerson",
+            "label": "is person"
+          }
+        ],
+        "structure": null,
+        "plain": "Recuento de individuals cuyo reasoning es reasoning ID y is person es true()"
+      },
+      "Reasoning.SchoolMemberCount": {
+        "table": "Reasoning",
+        "field": "SchoolMemberCount",
+        "kind": "rollup",
+        "rule": "Un reasoning: school member count es el número de individuals del reasoning que son school.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsSchool",
+            "label": "is school"
+          }
+        ],
+        "structure": null,
+        "plain": "Recuento de individuals cuyo reasoning es reasoning ID y is school es true()"
+      },
+      "Reasoning.StudentMemberCount": {
+        "table": "Reasoning",
+        "field": "StudentMemberCount",
+        "kind": "rollup",
+        "rule": "Un reasoning: student member count es el número de individuals del reasoning que son student.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsStudent",
+            "label": "is student"
+          }
+        ],
+        "structure": null,
+        "plain": "Recuento de individuals cuyo reasoning es reasoning ID y is student es true()"
+      },
+      "Reasoning.TeacherMemberCount": {
+        "table": "Reasoning",
+        "field": "TeacherMemberCount",
+        "kind": "rollup",
+        "rule": "Un reasoning: teacher member count es el número de individuals del reasoning que son teacher.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsTeacher",
+            "label": "is teacher"
+          }
+        ],
+        "structure": null,
+        "plain": "Recuento de individuals cuyo reasoning es reasoning ID y is teacher es true()"
       },
       "Reasoning.CountOfStatedFacts": {
         "table": "Reasoning",
@@ -38457,6 +39393,240 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Somme de stated count sur tous les teaches links dont reasoning est reasoning ID"
       },
+      "Reasoning.BandstandMemberCount": {
+        "table": "Reasoning",
+        "field": "BandstandMemberCount",
+        "kind": "rollup",
+        "rule": "Un reasoning : bandstand member count est le nombre de individuals du reasoning qui sont bandstand.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBandstand",
+            "label": "is bandstand"
+          }
+        ],
+        "structure": null,
+        "plain": "Décompte des individuals dont reasoning est reasoning ID et is bandstand est true()"
+      },
+      "Reasoning.BigSchoolMemberCount": {
+        "table": "Reasoning",
+        "field": "BigSchoolMemberCount",
+        "kind": "rollup",
+        "rule": "Un reasoning : big school member count est le nombre de individuals du reasoning qui sont big school.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBigSchool",
+            "label": "is big school"
+          }
+        ],
+        "structure": null,
+        "plain": "Décompte des individuals dont reasoning est reasoning ID et is big school est true()"
+      },
+      "Reasoning.BigSchoolStudentMemberCount": {
+        "table": "Reasoning",
+        "field": "BigSchoolStudentMemberCount",
+        "kind": "rollup",
+        "rule": "Un reasoning : big school student member count est le nombre de individuals du reasoning qui sont big school student.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBigSchoolStudent",
+            "label": "is big school student"
+          }
+        ],
+        "structure": null,
+        "plain": "Décompte des individuals dont reasoning est reasoning ID et is big school student est true()"
+      },
+      "Reasoning.BuildingMemberCount": {
+        "table": "Reasoning",
+        "field": "BuildingMemberCount",
+        "kind": "rollup",
+        "rule": "Un reasoning : building member count est le nombre de individuals du reasoning qui sont building.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBuilding",
+            "label": "is building"
+          }
+        ],
+        "structure": null,
+        "plain": "Décompte des individuals dont reasoning est reasoning ID et is building est true()"
+      },
+      "Reasoning.EmptyBuildingMemberCount": {
+        "table": "Reasoning",
+        "field": "EmptyBuildingMemberCount",
+        "kind": "rollup",
+        "rule": "Un reasoning : empty building member count est le nombre de individuals du reasoning qui sont empty building.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsEmptyBuilding",
+            "label": "is empty building"
+          }
+        ],
+        "structure": null,
+        "plain": "Décompte des individuals dont reasoning est reasoning ID et is empty building est true()"
+      },
+      "Reasoning.PersonMemberCount": {
+        "table": "Reasoning",
+        "field": "PersonMemberCount",
+        "kind": "rollup",
+        "rule": "Un reasoning : person member count est le nombre de individuals du reasoning qui sont person.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsPerson",
+            "label": "is person"
+          }
+        ],
+        "structure": null,
+        "plain": "Décompte des individuals dont reasoning est reasoning ID et is person est true()"
+      },
+      "Reasoning.SchoolMemberCount": {
+        "table": "Reasoning",
+        "field": "SchoolMemberCount",
+        "kind": "rollup",
+        "rule": "Un reasoning : school member count est le nombre de individuals du reasoning qui sont school.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsSchool",
+            "label": "is school"
+          }
+        ],
+        "structure": null,
+        "plain": "Décompte des individuals dont reasoning est reasoning ID et is school est true()"
+      },
+      "Reasoning.StudentMemberCount": {
+        "table": "Reasoning",
+        "field": "StudentMemberCount",
+        "kind": "rollup",
+        "rule": "Un reasoning : student member count est le nombre de individuals du reasoning qui sont student.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsStudent",
+            "label": "is student"
+          }
+        ],
+        "structure": null,
+        "plain": "Décompte des individuals dont reasoning est reasoning ID et is student est true()"
+      },
+      "Reasoning.TeacherMemberCount": {
+        "table": "Reasoning",
+        "field": "TeacherMemberCount",
+        "kind": "rollup",
+        "rule": "Un reasoning : teacher member count est le nombre de individuals du reasoning qui sont teacher.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsTeacher",
+            "label": "is teacher"
+          }
+        ],
+        "structure": null,
+        "plain": "Décompte des individuals dont reasoning est reasoning ID et is teacher est true()"
+      },
       "Reasoning.CountOfStatedFacts": {
         "table": "Reasoning",
         "field": "CountOfStatedFacts",
@@ -46150,6 +47320,240 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null,
         "plain": "उन सभी “teaches links” पर योग stated count, जिनका reasoning reasoning ID है"
+      },
+      "Reasoning.BandstandMemberCount": {
+        "table": "Reasoning",
+        "field": "BandstandMemberCount",
+        "kind": "rollup",
+        "rule": "reasoning का “bandstand member count” reasoning के उन “individuals” की संख्या, जो “bandstand” हैं है।",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBandstand",
+            "label": "is bandstand"
+          }
+        ],
+        "structure": null,
+        "plain": "उन “individuals” की संख्या, जिनका reasoning reasoning ID है और is bandstand true() है"
+      },
+      "Reasoning.BigSchoolMemberCount": {
+        "table": "Reasoning",
+        "field": "BigSchoolMemberCount",
+        "kind": "rollup",
+        "rule": "reasoning का “big school member count” reasoning के उन “individuals” की संख्या, जो “big school” हैं है।",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBigSchool",
+            "label": "is big school"
+          }
+        ],
+        "structure": null,
+        "plain": "उन “individuals” की संख्या, जिनका reasoning reasoning ID है और is big school true() है"
+      },
+      "Reasoning.BigSchoolStudentMemberCount": {
+        "table": "Reasoning",
+        "field": "BigSchoolStudentMemberCount",
+        "kind": "rollup",
+        "rule": "reasoning का “big school student member count” reasoning के उन “individuals” की संख्या, जो “big school student” हैं है।",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBigSchoolStudent",
+            "label": "is big school student"
+          }
+        ],
+        "structure": null,
+        "plain": "उन “individuals” की संख्या, जिनका reasoning reasoning ID है और is big school student true() है"
+      },
+      "Reasoning.BuildingMemberCount": {
+        "table": "Reasoning",
+        "field": "BuildingMemberCount",
+        "kind": "rollup",
+        "rule": "reasoning का “building member count” reasoning के उन “individuals” की संख्या, जो “building” हैं है।",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBuilding",
+            "label": "is building"
+          }
+        ],
+        "structure": null,
+        "plain": "उन “individuals” की संख्या, जिनका reasoning reasoning ID है और is building true() है"
+      },
+      "Reasoning.EmptyBuildingMemberCount": {
+        "table": "Reasoning",
+        "field": "EmptyBuildingMemberCount",
+        "kind": "rollup",
+        "rule": "reasoning का “empty building member count” reasoning के उन “individuals” की संख्या, जो “empty building” हैं है।",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsEmptyBuilding",
+            "label": "is empty building"
+          }
+        ],
+        "structure": null,
+        "plain": "उन “individuals” की संख्या, जिनका reasoning reasoning ID है और is empty building true() है"
+      },
+      "Reasoning.PersonMemberCount": {
+        "table": "Reasoning",
+        "field": "PersonMemberCount",
+        "kind": "rollup",
+        "rule": "reasoning का “person member count” reasoning के उन “individuals” की संख्या, जो “person” हैं है।",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsPerson",
+            "label": "is person"
+          }
+        ],
+        "structure": null,
+        "plain": "उन “individuals” की संख्या, जिनका reasoning reasoning ID है और is person true() है"
+      },
+      "Reasoning.SchoolMemberCount": {
+        "table": "Reasoning",
+        "field": "SchoolMemberCount",
+        "kind": "rollup",
+        "rule": "reasoning का “school member count” reasoning के उन “individuals” की संख्या, जो “school” हैं है।",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsSchool",
+            "label": "is school"
+          }
+        ],
+        "structure": null,
+        "plain": "उन “individuals” की संख्या, जिनका reasoning reasoning ID है और is school true() है"
+      },
+      "Reasoning.StudentMemberCount": {
+        "table": "Reasoning",
+        "field": "StudentMemberCount",
+        "kind": "rollup",
+        "rule": "reasoning का “student member count” reasoning के उन “individuals” की संख्या, जो “student” हैं है।",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsStudent",
+            "label": "is student"
+          }
+        ],
+        "structure": null,
+        "plain": "उन “individuals” की संख्या, जिनका reasoning reasoning ID है और is student true() है"
+      },
+      "Reasoning.TeacherMemberCount": {
+        "table": "Reasoning",
+        "field": "TeacherMemberCount",
+        "kind": "rollup",
+        "rule": "reasoning का “teacher member count” reasoning के उन “individuals” की संख्या, जो “teacher” हैं है।",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsTeacher",
+            "label": "is teacher"
+          }
+        ],
+        "structure": null,
+        "plain": "उन “individuals” की संख्या, जिनका reasoning reasoning ID है और is teacher true() है"
       },
       "Reasoning.CountOfStatedFacts": {
         "table": "Reasoning",
@@ -53845,6 +55249,240 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Total stated count pada semua teaches links dengan syarat reasoning adalah reasoning ID"
       },
+      "Reasoning.BandstandMemberCount": {
+        "table": "Reasoning",
+        "field": "BandstandMemberCount",
+        "kind": "rollup",
+        "rule": "Untuk setiap reasoning, bandstand member count adalah jumlah individuals dari reasoning tersebut yang tergolong “bandstand”.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBandstand",
+            "label": "is bandstand"
+          }
+        ],
+        "structure": null,
+        "plain": "Jumlah individuals dengan syarat reasoning adalah reasoning ID dan is bandstand adalah true()"
+      },
+      "Reasoning.BigSchoolMemberCount": {
+        "table": "Reasoning",
+        "field": "BigSchoolMemberCount",
+        "kind": "rollup",
+        "rule": "Untuk setiap reasoning, big school member count adalah jumlah individuals dari reasoning tersebut yang tergolong “big school”.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBigSchool",
+            "label": "is big school"
+          }
+        ],
+        "structure": null,
+        "plain": "Jumlah individuals dengan syarat reasoning adalah reasoning ID dan is big school adalah true()"
+      },
+      "Reasoning.BigSchoolStudentMemberCount": {
+        "table": "Reasoning",
+        "field": "BigSchoolStudentMemberCount",
+        "kind": "rollup",
+        "rule": "Untuk setiap reasoning, big school student member count adalah jumlah individuals dari reasoning tersebut yang tergolong “big school student”.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBigSchoolStudent",
+            "label": "is big school student"
+          }
+        ],
+        "structure": null,
+        "plain": "Jumlah individuals dengan syarat reasoning adalah reasoning ID dan is big school student adalah true()"
+      },
+      "Reasoning.BuildingMemberCount": {
+        "table": "Reasoning",
+        "field": "BuildingMemberCount",
+        "kind": "rollup",
+        "rule": "Untuk setiap reasoning, building member count adalah jumlah individuals dari reasoning tersebut yang tergolong “building”.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBuilding",
+            "label": "is building"
+          }
+        ],
+        "structure": null,
+        "plain": "Jumlah individuals dengan syarat reasoning adalah reasoning ID dan is building adalah true()"
+      },
+      "Reasoning.EmptyBuildingMemberCount": {
+        "table": "Reasoning",
+        "field": "EmptyBuildingMemberCount",
+        "kind": "rollup",
+        "rule": "Untuk setiap reasoning, empty building member count adalah jumlah individuals dari reasoning tersebut yang tergolong “empty building”.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsEmptyBuilding",
+            "label": "is empty building"
+          }
+        ],
+        "structure": null,
+        "plain": "Jumlah individuals dengan syarat reasoning adalah reasoning ID dan is empty building adalah true()"
+      },
+      "Reasoning.PersonMemberCount": {
+        "table": "Reasoning",
+        "field": "PersonMemberCount",
+        "kind": "rollup",
+        "rule": "Untuk setiap reasoning, person member count adalah jumlah individuals dari reasoning tersebut yang tergolong “person”.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsPerson",
+            "label": "is person"
+          }
+        ],
+        "structure": null,
+        "plain": "Jumlah individuals dengan syarat reasoning adalah reasoning ID dan is person adalah true()"
+      },
+      "Reasoning.SchoolMemberCount": {
+        "table": "Reasoning",
+        "field": "SchoolMemberCount",
+        "kind": "rollup",
+        "rule": "Untuk setiap reasoning, school member count adalah jumlah individuals dari reasoning tersebut yang tergolong “school”.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsSchool",
+            "label": "is school"
+          }
+        ],
+        "structure": null,
+        "plain": "Jumlah individuals dengan syarat reasoning adalah reasoning ID dan is school adalah true()"
+      },
+      "Reasoning.StudentMemberCount": {
+        "table": "Reasoning",
+        "field": "StudentMemberCount",
+        "kind": "rollup",
+        "rule": "Untuk setiap reasoning, student member count adalah jumlah individuals dari reasoning tersebut yang tergolong “student”.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsStudent",
+            "label": "is student"
+          }
+        ],
+        "structure": null,
+        "plain": "Jumlah individuals dengan syarat reasoning adalah reasoning ID dan is student adalah true()"
+      },
+      "Reasoning.TeacherMemberCount": {
+        "table": "Reasoning",
+        "field": "TeacherMemberCount",
+        "kind": "rollup",
+        "rule": "Untuk setiap reasoning, teacher member count adalah jumlah individuals dari reasoning tersebut yang tergolong “teacher”.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsTeacher",
+            "label": "is teacher"
+          }
+        ],
+        "structure": null,
+        "plain": "Jumlah individuals dengan syarat reasoning adalah reasoning ID dan is teacher adalah true()"
+      },
       "Reasoning.CountOfStatedFacts": {
         "table": "Reasoning",
         "field": "CountOfStatedFacts",
@@ -61538,6 +63176,240 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null,
         "plain": "Somma di stated count su tutti i teaches links il cui reasoning è reasoning ID"
+      },
+      "Reasoning.BandstandMemberCount": {
+        "table": "Reasoning",
+        "field": "BandstandMemberCount",
+        "kind": "rollup",
+        "rule": "Un reasoning: bandstand member count è il numero di individuals del reasoning che sono bandstand.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBandstand",
+            "label": "is bandstand"
+          }
+        ],
+        "structure": null,
+        "plain": "Conteggio dei individuals il cui reasoning è reasoning ID e is bandstand è true()"
+      },
+      "Reasoning.BigSchoolMemberCount": {
+        "table": "Reasoning",
+        "field": "BigSchoolMemberCount",
+        "kind": "rollup",
+        "rule": "Un reasoning: big school member count è il numero di individuals del reasoning che sono big school.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBigSchool",
+            "label": "is big school"
+          }
+        ],
+        "structure": null,
+        "plain": "Conteggio dei individuals il cui reasoning è reasoning ID e is big school è true()"
+      },
+      "Reasoning.BigSchoolStudentMemberCount": {
+        "table": "Reasoning",
+        "field": "BigSchoolStudentMemberCount",
+        "kind": "rollup",
+        "rule": "Un reasoning: big school student member count è il numero di individuals del reasoning che sono big school student.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBigSchoolStudent",
+            "label": "is big school student"
+          }
+        ],
+        "structure": null,
+        "plain": "Conteggio dei individuals il cui reasoning è reasoning ID e is big school student è true()"
+      },
+      "Reasoning.BuildingMemberCount": {
+        "table": "Reasoning",
+        "field": "BuildingMemberCount",
+        "kind": "rollup",
+        "rule": "Un reasoning: building member count è il numero di individuals del reasoning che sono building.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBuilding",
+            "label": "is building"
+          }
+        ],
+        "structure": null,
+        "plain": "Conteggio dei individuals il cui reasoning è reasoning ID e is building è true()"
+      },
+      "Reasoning.EmptyBuildingMemberCount": {
+        "table": "Reasoning",
+        "field": "EmptyBuildingMemberCount",
+        "kind": "rollup",
+        "rule": "Un reasoning: empty building member count è il numero di individuals del reasoning che sono empty building.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsEmptyBuilding",
+            "label": "is empty building"
+          }
+        ],
+        "structure": null,
+        "plain": "Conteggio dei individuals il cui reasoning è reasoning ID e is empty building è true()"
+      },
+      "Reasoning.PersonMemberCount": {
+        "table": "Reasoning",
+        "field": "PersonMemberCount",
+        "kind": "rollup",
+        "rule": "Un reasoning: person member count è il numero di individuals del reasoning che sono person.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsPerson",
+            "label": "is person"
+          }
+        ],
+        "structure": null,
+        "plain": "Conteggio dei individuals il cui reasoning è reasoning ID e is person è true()"
+      },
+      "Reasoning.SchoolMemberCount": {
+        "table": "Reasoning",
+        "field": "SchoolMemberCount",
+        "kind": "rollup",
+        "rule": "Un reasoning: school member count è il numero di individuals del reasoning che sono school.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsSchool",
+            "label": "is school"
+          }
+        ],
+        "structure": null,
+        "plain": "Conteggio dei individuals il cui reasoning è reasoning ID e is school è true()"
+      },
+      "Reasoning.StudentMemberCount": {
+        "table": "Reasoning",
+        "field": "StudentMemberCount",
+        "kind": "rollup",
+        "rule": "Un reasoning: student member count è il numero di individuals del reasoning che sono student.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsStudent",
+            "label": "is student"
+          }
+        ],
+        "structure": null,
+        "plain": "Conteggio dei individuals il cui reasoning è reasoning ID e is student è true()"
+      },
+      "Reasoning.TeacherMemberCount": {
+        "table": "Reasoning",
+        "field": "TeacherMemberCount",
+        "kind": "rollup",
+        "rule": "Un reasoning: teacher member count è il numero di individuals del reasoning che sono teacher.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsTeacher",
+            "label": "is teacher"
+          }
+        ],
+        "structure": null,
+        "plain": "Conteggio dei individuals il cui reasoning è reasoning ID e is teacher è true()"
       },
       "Reasoning.CountOfStatedFacts": {
         "table": "Reasoning",
@@ -69233,6 +71105,240 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Reasoning が reasoning ID であるすべての「teaches links」にわたる stated count の合計"
       },
+      "Reasoning.BandstandMemberCount": {
+        "table": "Reasoning",
+        "field": "BandstandMemberCount",
+        "kind": "rollup",
+        "rule": "reasoningの「bandstand member count」は reasoningの「individuals」のうち、「Bandstand」であるものの件数 です。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBandstand",
+            "label": "is bandstand"
+          }
+        ],
+        "structure": null,
+        "plain": "Reasoning が reasoning IDおよびis bandstand が true() である「individuals」の件数"
+      },
+      "Reasoning.BigSchoolMemberCount": {
+        "table": "Reasoning",
+        "field": "BigSchoolMemberCount",
+        "kind": "rollup",
+        "rule": "reasoningの「big school member count」は reasoningの「individuals」のうち、「Big School」であるものの件数 です。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBigSchool",
+            "label": "is big school"
+          }
+        ],
+        "structure": null,
+        "plain": "Reasoning が reasoning IDおよびis big school が true() である「individuals」の件数"
+      },
+      "Reasoning.BigSchoolStudentMemberCount": {
+        "table": "Reasoning",
+        "field": "BigSchoolStudentMemberCount",
+        "kind": "rollup",
+        "rule": "reasoningの「big school student member count」は reasoningの「individuals」のうち、「Big School Student」であるものの件数 です。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBigSchoolStudent",
+            "label": "is big school student"
+          }
+        ],
+        "structure": null,
+        "plain": "Reasoning が reasoning IDおよびis big school student が true() である「individuals」の件数"
+      },
+      "Reasoning.BuildingMemberCount": {
+        "table": "Reasoning",
+        "field": "BuildingMemberCount",
+        "kind": "rollup",
+        "rule": "reasoningの「building member count」は reasoningの「individuals」のうち、「Building」であるものの件数 です。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBuilding",
+            "label": "is building"
+          }
+        ],
+        "structure": null,
+        "plain": "Reasoning が reasoning IDおよびis building が true() である「individuals」の件数"
+      },
+      "Reasoning.EmptyBuildingMemberCount": {
+        "table": "Reasoning",
+        "field": "EmptyBuildingMemberCount",
+        "kind": "rollup",
+        "rule": "reasoningの「empty building member count」は reasoningの「individuals」のうち、「Empty Building」であるものの件数 です。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsEmptyBuilding",
+            "label": "is empty building"
+          }
+        ],
+        "structure": null,
+        "plain": "Reasoning が reasoning IDおよびis empty building が true() である「individuals」の件数"
+      },
+      "Reasoning.PersonMemberCount": {
+        "table": "Reasoning",
+        "field": "PersonMemberCount",
+        "kind": "rollup",
+        "rule": "reasoningの「person member count」は reasoningの「individuals」のうち、「Person」であるものの件数 です。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsPerson",
+            "label": "is person"
+          }
+        ],
+        "structure": null,
+        "plain": "Reasoning が reasoning IDおよびis person が true() である「individuals」の件数"
+      },
+      "Reasoning.SchoolMemberCount": {
+        "table": "Reasoning",
+        "field": "SchoolMemberCount",
+        "kind": "rollup",
+        "rule": "reasoningの「school member count」は reasoningの「individuals」のうち、「School」であるものの件数 です。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsSchool",
+            "label": "is school"
+          }
+        ],
+        "structure": null,
+        "plain": "Reasoning が reasoning IDおよびis school が true() である「individuals」の件数"
+      },
+      "Reasoning.StudentMemberCount": {
+        "table": "Reasoning",
+        "field": "StudentMemberCount",
+        "kind": "rollup",
+        "rule": "reasoningの「student member count」は reasoningの「individuals」のうち、「Student」であるものの件数 です。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsStudent",
+            "label": "is student"
+          }
+        ],
+        "structure": null,
+        "plain": "Reasoning が reasoning IDおよびis student が true() である「individuals」の件数"
+      },
+      "Reasoning.TeacherMemberCount": {
+        "table": "Reasoning",
+        "field": "TeacherMemberCount",
+        "kind": "rollup",
+        "rule": "reasoningの「teacher member count」は reasoningの「individuals」のうち、「Teacher」であるものの件数 です。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsTeacher",
+            "label": "is teacher"
+          }
+        ],
+        "structure": null,
+        "plain": "Reasoning が reasoning IDおよびis teacher が true() である「individuals」の件数"
+      },
       "Reasoning.CountOfStatedFacts": {
         "table": "Reasoning",
         "field": "CountOfStatedFacts",
@@ -76926,6 +79032,240 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null,
         "plain": "조건(reasoning 값이 reasoning ID임)에 맞는 모든 teaches links 레코드의 stated count 합계"
+      },
+      "Reasoning.BandstandMemberCount": {
+        "table": "Reasoning",
+        "field": "BandstandMemberCount",
+        "kind": "rollup",
+        "rule": "‘reasoning’ 레코드의 ‘bandstand member count’ 값은 해당 ‘reasoning’ 레코드에 연결된 ‘individuals’ 레코드 중 ‘bandstand’에 해당하는 것의 개수입니다.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBandstand",
+            "label": "is bandstand"
+          }
+        ],
+        "structure": null,
+        "plain": "조건(reasoning 값이 reasoning ID임 및 is bandstand 값이 true()임)에 맞는 individuals 레코드의 개수"
+      },
+      "Reasoning.BigSchoolMemberCount": {
+        "table": "Reasoning",
+        "field": "BigSchoolMemberCount",
+        "kind": "rollup",
+        "rule": "‘reasoning’ 레코드의 ‘big school member count’ 값은 해당 ‘reasoning’ 레코드에 연결된 ‘individuals’ 레코드 중 ‘big school’에 해당하는 것의 개수입니다.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBigSchool",
+            "label": "is big school"
+          }
+        ],
+        "structure": null,
+        "plain": "조건(reasoning 값이 reasoning ID임 및 is big school 값이 true()임)에 맞는 individuals 레코드의 개수"
+      },
+      "Reasoning.BigSchoolStudentMemberCount": {
+        "table": "Reasoning",
+        "field": "BigSchoolStudentMemberCount",
+        "kind": "rollup",
+        "rule": "‘reasoning’ 레코드의 ‘big school student member count’ 값은 해당 ‘reasoning’ 레코드에 연결된 ‘individuals’ 레코드 중 ‘big school student’에 해당하는 것의 개수입니다.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBigSchoolStudent",
+            "label": "is big school student"
+          }
+        ],
+        "structure": null,
+        "plain": "조건(reasoning 값이 reasoning ID임 및 is big school student 값이 true()임)에 맞는 individuals 레코드의 개수"
+      },
+      "Reasoning.BuildingMemberCount": {
+        "table": "Reasoning",
+        "field": "BuildingMemberCount",
+        "kind": "rollup",
+        "rule": "‘reasoning’ 레코드의 ‘building member count’ 값은 해당 ‘reasoning’ 레코드에 연결된 ‘individuals’ 레코드 중 ‘building’에 해당하는 것의 개수입니다.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBuilding",
+            "label": "is building"
+          }
+        ],
+        "structure": null,
+        "plain": "조건(reasoning 값이 reasoning ID임 및 is building 값이 true()임)에 맞는 individuals 레코드의 개수"
+      },
+      "Reasoning.EmptyBuildingMemberCount": {
+        "table": "Reasoning",
+        "field": "EmptyBuildingMemberCount",
+        "kind": "rollup",
+        "rule": "‘reasoning’ 레코드의 ‘empty building member count’ 값은 해당 ‘reasoning’ 레코드에 연결된 ‘individuals’ 레코드 중 ‘empty building’에 해당하는 것의 개수입니다.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsEmptyBuilding",
+            "label": "is empty building"
+          }
+        ],
+        "structure": null,
+        "plain": "조건(reasoning 값이 reasoning ID임 및 is empty building 값이 true()임)에 맞는 individuals 레코드의 개수"
+      },
+      "Reasoning.PersonMemberCount": {
+        "table": "Reasoning",
+        "field": "PersonMemberCount",
+        "kind": "rollup",
+        "rule": "‘reasoning’ 레코드의 ‘person member count’ 값은 해당 ‘reasoning’ 레코드에 연결된 ‘individuals’ 레코드 중 ‘person’에 해당하는 것의 개수입니다.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsPerson",
+            "label": "is person"
+          }
+        ],
+        "structure": null,
+        "plain": "조건(reasoning 값이 reasoning ID임 및 is person 값이 true()임)에 맞는 individuals 레코드의 개수"
+      },
+      "Reasoning.SchoolMemberCount": {
+        "table": "Reasoning",
+        "field": "SchoolMemberCount",
+        "kind": "rollup",
+        "rule": "‘reasoning’ 레코드의 ‘school member count’ 값은 해당 ‘reasoning’ 레코드에 연결된 ‘individuals’ 레코드 중 ‘school’에 해당하는 것의 개수입니다.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsSchool",
+            "label": "is school"
+          }
+        ],
+        "structure": null,
+        "plain": "조건(reasoning 값이 reasoning ID임 및 is school 값이 true()임)에 맞는 individuals 레코드의 개수"
+      },
+      "Reasoning.StudentMemberCount": {
+        "table": "Reasoning",
+        "field": "StudentMemberCount",
+        "kind": "rollup",
+        "rule": "‘reasoning’ 레코드의 ‘student member count’ 값은 해당 ‘reasoning’ 레코드에 연결된 ‘individuals’ 레코드 중 ‘student’에 해당하는 것의 개수입니다.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsStudent",
+            "label": "is student"
+          }
+        ],
+        "structure": null,
+        "plain": "조건(reasoning 값이 reasoning ID임 및 is student 값이 true()임)에 맞는 individuals 레코드의 개수"
+      },
+      "Reasoning.TeacherMemberCount": {
+        "table": "Reasoning",
+        "field": "TeacherMemberCount",
+        "kind": "rollup",
+        "rule": "‘reasoning’ 레코드의 ‘teacher member count’ 값은 해당 ‘reasoning’ 레코드에 연결된 ‘individuals’ 레코드 중 ‘teacher’에 해당하는 것의 개수입니다.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsTeacher",
+            "label": "is teacher"
+          }
+        ],
+        "structure": null,
+        "plain": "조건(reasoning 값이 reasoning ID임 및 is teacher 값이 true()임)에 맞는 individuals 레코드의 개수"
       },
       "Reasoning.CountOfStatedFacts": {
         "table": "Reasoning",
@@ -84621,6 +86961,240 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Som van stated count over alle teaches links waarvan reasoning is reasoning ID"
       },
+      "Reasoning.BandstandMemberCount": {
+        "table": "Reasoning",
+        "field": "BandstandMemberCount",
+        "kind": "rollup",
+        "rule": "Een reasoning: bandstand member count is het aantal individuals van de reasoning dat bandstand zijn.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBandstand",
+            "label": "is bandstand"
+          }
+        ],
+        "structure": null,
+        "plain": "Aantal individuals waarvan reasoning is reasoning ID en is bandstand is true()"
+      },
+      "Reasoning.BigSchoolMemberCount": {
+        "table": "Reasoning",
+        "field": "BigSchoolMemberCount",
+        "kind": "rollup",
+        "rule": "Een reasoning: big school member count is het aantal individuals van de reasoning dat big school zijn.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBigSchool",
+            "label": "is big school"
+          }
+        ],
+        "structure": null,
+        "plain": "Aantal individuals waarvan reasoning is reasoning ID en is big school is true()"
+      },
+      "Reasoning.BigSchoolStudentMemberCount": {
+        "table": "Reasoning",
+        "field": "BigSchoolStudentMemberCount",
+        "kind": "rollup",
+        "rule": "Een reasoning: big school student member count is het aantal individuals van de reasoning dat big school student zijn.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBigSchoolStudent",
+            "label": "is big school student"
+          }
+        ],
+        "structure": null,
+        "plain": "Aantal individuals waarvan reasoning is reasoning ID en is big school student is true()"
+      },
+      "Reasoning.BuildingMemberCount": {
+        "table": "Reasoning",
+        "field": "BuildingMemberCount",
+        "kind": "rollup",
+        "rule": "Een reasoning: building member count is het aantal individuals van de reasoning dat building zijn.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBuilding",
+            "label": "is building"
+          }
+        ],
+        "structure": null,
+        "plain": "Aantal individuals waarvan reasoning is reasoning ID en is building is true()"
+      },
+      "Reasoning.EmptyBuildingMemberCount": {
+        "table": "Reasoning",
+        "field": "EmptyBuildingMemberCount",
+        "kind": "rollup",
+        "rule": "Een reasoning: empty building member count is het aantal individuals van de reasoning dat empty building zijn.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsEmptyBuilding",
+            "label": "is empty building"
+          }
+        ],
+        "structure": null,
+        "plain": "Aantal individuals waarvan reasoning is reasoning ID en is empty building is true()"
+      },
+      "Reasoning.PersonMemberCount": {
+        "table": "Reasoning",
+        "field": "PersonMemberCount",
+        "kind": "rollup",
+        "rule": "Een reasoning: person member count is het aantal individuals van de reasoning dat person zijn.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsPerson",
+            "label": "is person"
+          }
+        ],
+        "structure": null,
+        "plain": "Aantal individuals waarvan reasoning is reasoning ID en is person is true()"
+      },
+      "Reasoning.SchoolMemberCount": {
+        "table": "Reasoning",
+        "field": "SchoolMemberCount",
+        "kind": "rollup",
+        "rule": "Een reasoning: school member count is het aantal individuals van de reasoning dat school zijn.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsSchool",
+            "label": "is school"
+          }
+        ],
+        "structure": null,
+        "plain": "Aantal individuals waarvan reasoning is reasoning ID en is school is true()"
+      },
+      "Reasoning.StudentMemberCount": {
+        "table": "Reasoning",
+        "field": "StudentMemberCount",
+        "kind": "rollup",
+        "rule": "Een reasoning: student member count is het aantal individuals van de reasoning dat student zijn.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsStudent",
+            "label": "is student"
+          }
+        ],
+        "structure": null,
+        "plain": "Aantal individuals waarvan reasoning is reasoning ID en is student is true()"
+      },
+      "Reasoning.TeacherMemberCount": {
+        "table": "Reasoning",
+        "field": "TeacherMemberCount",
+        "kind": "rollup",
+        "rule": "Een reasoning: teacher member count is het aantal individuals van de reasoning dat teacher zijn.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsTeacher",
+            "label": "is teacher"
+          }
+        ],
+        "structure": null,
+        "plain": "Aantal individuals waarvan reasoning is reasoning ID en is teacher is true()"
+      },
       "Reasoning.CountOfStatedFacts": {
         "table": "Reasoning",
         "field": "CountOfStatedFacts",
@@ -92314,6 +94888,240 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null,
         "plain": "Soma de stated count entre todos os teaches links cujo reasoning é reasoning ID"
+      },
+      "Reasoning.BandstandMemberCount": {
+        "table": "Reasoning",
+        "field": "BandstandMemberCount",
+        "kind": "rollup",
+        "rule": "Um reasoning: bandstand member count é o número de individuals do reasoning que são bandstand.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBandstand",
+            "label": "is bandstand"
+          }
+        ],
+        "structure": null,
+        "plain": "Contagem de individuals cujo reasoning é reasoning ID e is bandstand é true()"
+      },
+      "Reasoning.BigSchoolMemberCount": {
+        "table": "Reasoning",
+        "field": "BigSchoolMemberCount",
+        "kind": "rollup",
+        "rule": "Um reasoning: big school member count é o número de individuals do reasoning que são big school.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBigSchool",
+            "label": "is big school"
+          }
+        ],
+        "structure": null,
+        "plain": "Contagem de individuals cujo reasoning é reasoning ID e is big school é true()"
+      },
+      "Reasoning.BigSchoolStudentMemberCount": {
+        "table": "Reasoning",
+        "field": "BigSchoolStudentMemberCount",
+        "kind": "rollup",
+        "rule": "Um reasoning: big school student member count é o número de individuals do reasoning que são big school student.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBigSchoolStudent",
+            "label": "is big school student"
+          }
+        ],
+        "structure": null,
+        "plain": "Contagem de individuals cujo reasoning é reasoning ID e is big school student é true()"
+      },
+      "Reasoning.BuildingMemberCount": {
+        "table": "Reasoning",
+        "field": "BuildingMemberCount",
+        "kind": "rollup",
+        "rule": "Um reasoning: building member count é o número de individuals do reasoning que são building.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBuilding",
+            "label": "is building"
+          }
+        ],
+        "structure": null,
+        "plain": "Contagem de individuals cujo reasoning é reasoning ID e is building é true()"
+      },
+      "Reasoning.EmptyBuildingMemberCount": {
+        "table": "Reasoning",
+        "field": "EmptyBuildingMemberCount",
+        "kind": "rollup",
+        "rule": "Um reasoning: empty building member count é o número de individuals do reasoning que são empty building.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsEmptyBuilding",
+            "label": "is empty building"
+          }
+        ],
+        "structure": null,
+        "plain": "Contagem de individuals cujo reasoning é reasoning ID e is empty building é true()"
+      },
+      "Reasoning.PersonMemberCount": {
+        "table": "Reasoning",
+        "field": "PersonMemberCount",
+        "kind": "rollup",
+        "rule": "Um reasoning: person member count é o número de individuals do reasoning que são person.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsPerson",
+            "label": "is person"
+          }
+        ],
+        "structure": null,
+        "plain": "Contagem de individuals cujo reasoning é reasoning ID e is person é true()"
+      },
+      "Reasoning.SchoolMemberCount": {
+        "table": "Reasoning",
+        "field": "SchoolMemberCount",
+        "kind": "rollup",
+        "rule": "Um reasoning: school member count é o número de individuals do reasoning que são school.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsSchool",
+            "label": "is school"
+          }
+        ],
+        "structure": null,
+        "plain": "Contagem de individuals cujo reasoning é reasoning ID e is school é true()"
+      },
+      "Reasoning.StudentMemberCount": {
+        "table": "Reasoning",
+        "field": "StudentMemberCount",
+        "kind": "rollup",
+        "rule": "Um reasoning: student member count é o número de individuals do reasoning que são student.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsStudent",
+            "label": "is student"
+          }
+        ],
+        "structure": null,
+        "plain": "Contagem de individuals cujo reasoning é reasoning ID e is student é true()"
+      },
+      "Reasoning.TeacherMemberCount": {
+        "table": "Reasoning",
+        "field": "TeacherMemberCount",
+        "kind": "rollup",
+        "rule": "Um reasoning: teacher member count é o número de individuals do reasoning que são teacher.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsTeacher",
+            "label": "is teacher"
+          }
+        ],
+        "structure": null,
+        "plain": "Contagem de individuals cujo reasoning é reasoning ID e is teacher é true()"
       },
       "Reasoning.CountOfStatedFacts": {
         "table": "Reasoning",
@@ -100009,6 +102817,240 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Сумма stated count по всем «teaches links», у которых reasoning равно reasoning ID"
       },
+      "Reasoning.BandstandMemberCount": {
+        "table": "Reasoning",
+        "field": "BandstandMemberCount",
+        "kind": "rollup",
+        "rule": "Reasoning: «bandstand member count» — это число записей «individuals» (reasoning), которые являются «bandstand».",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBandstand",
+            "label": "is bandstand"
+          }
+        ],
+        "structure": null,
+        "plain": "Число «individuals», у которых reasoning равно reasoning ID и is bandstand равно true()"
+      },
+      "Reasoning.BigSchoolMemberCount": {
+        "table": "Reasoning",
+        "field": "BigSchoolMemberCount",
+        "kind": "rollup",
+        "rule": "Reasoning: «big school member count» — это число записей «individuals» (reasoning), которые являются «big school».",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBigSchool",
+            "label": "is big school"
+          }
+        ],
+        "structure": null,
+        "plain": "Число «individuals», у которых reasoning равно reasoning ID и is big school равно true()"
+      },
+      "Reasoning.BigSchoolStudentMemberCount": {
+        "table": "Reasoning",
+        "field": "BigSchoolStudentMemberCount",
+        "kind": "rollup",
+        "rule": "Reasoning: «big school student member count» — это число записей «individuals» (reasoning), которые являются «big school student».",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBigSchoolStudent",
+            "label": "is big school student"
+          }
+        ],
+        "structure": null,
+        "plain": "Число «individuals», у которых reasoning равно reasoning ID и is big school student равно true()"
+      },
+      "Reasoning.BuildingMemberCount": {
+        "table": "Reasoning",
+        "field": "BuildingMemberCount",
+        "kind": "rollup",
+        "rule": "Reasoning: «building member count» — это число записей «individuals» (reasoning), которые являются «building».",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBuilding",
+            "label": "is building"
+          }
+        ],
+        "structure": null,
+        "plain": "Число «individuals», у которых reasoning равно reasoning ID и is building равно true()"
+      },
+      "Reasoning.EmptyBuildingMemberCount": {
+        "table": "Reasoning",
+        "field": "EmptyBuildingMemberCount",
+        "kind": "rollup",
+        "rule": "Reasoning: «empty building member count» — это число записей «individuals» (reasoning), которые являются «empty building».",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsEmptyBuilding",
+            "label": "is empty building"
+          }
+        ],
+        "structure": null,
+        "plain": "Число «individuals», у которых reasoning равно reasoning ID и is empty building равно true()"
+      },
+      "Reasoning.PersonMemberCount": {
+        "table": "Reasoning",
+        "field": "PersonMemberCount",
+        "kind": "rollup",
+        "rule": "Reasoning: «person member count» — это число записей «individuals» (reasoning), которые являются «person».",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsPerson",
+            "label": "is person"
+          }
+        ],
+        "structure": null,
+        "plain": "Число «individuals», у которых reasoning равно reasoning ID и is person равно true()"
+      },
+      "Reasoning.SchoolMemberCount": {
+        "table": "Reasoning",
+        "field": "SchoolMemberCount",
+        "kind": "rollup",
+        "rule": "Reasoning: «school member count» — это число записей «individuals» (reasoning), которые являются «school».",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsSchool",
+            "label": "is school"
+          }
+        ],
+        "structure": null,
+        "plain": "Число «individuals», у которых reasoning равно reasoning ID и is school равно true()"
+      },
+      "Reasoning.StudentMemberCount": {
+        "table": "Reasoning",
+        "field": "StudentMemberCount",
+        "kind": "rollup",
+        "rule": "Reasoning: «student member count» — это число записей «individuals» (reasoning), которые являются «student».",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsStudent",
+            "label": "is student"
+          }
+        ],
+        "structure": null,
+        "plain": "Число «individuals», у которых reasoning равно reasoning ID и is student равно true()"
+      },
+      "Reasoning.TeacherMemberCount": {
+        "table": "Reasoning",
+        "field": "TeacherMemberCount",
+        "kind": "rollup",
+        "rule": "Reasoning: «teacher member count» — это число записей «individuals» (reasoning), которые являются «teacher».",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsTeacher",
+            "label": "is teacher"
+          }
+        ],
+        "structure": null,
+        "plain": "Число «individuals», у которых reasoning равно reasoning ID и is teacher равно true()"
+      },
       "Reasoning.CountOfStatedFacts": {
         "table": "Reasoning",
         "field": "CountOfStatedFacts",
@@ -107702,6 +110744,240 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null,
         "plain": "Reasoning değeri reasoning ID olan tüm teaches links kayıtlarındaki stated count değerlerinin toplamı"
+      },
+      "Reasoning.BandstandMemberCount": {
+        "table": "Reasoning",
+        "field": "BandstandMemberCount",
+        "kind": "rollup",
+        "rule": "“reasoning” kaydının “bandstand member count” alanı, “reasoning” kaydıyla ilişkili, “bandstand” olan “individuals” kayıtlarının sayısı olarak belirlenir.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBandstand",
+            "label": "is bandstand"
+          }
+        ],
+        "structure": null,
+        "plain": "Reasoning değeri reasoning ID ve is bandstand değeri true() olan individuals kayıtlarının sayısı"
+      },
+      "Reasoning.BigSchoolMemberCount": {
+        "table": "Reasoning",
+        "field": "BigSchoolMemberCount",
+        "kind": "rollup",
+        "rule": "“reasoning” kaydının “big school member count” alanı, “reasoning” kaydıyla ilişkili, “big school” olan “individuals” kayıtlarının sayısı olarak belirlenir.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBigSchool",
+            "label": "is big school"
+          }
+        ],
+        "structure": null,
+        "plain": "Reasoning değeri reasoning ID ve is big school değeri true() olan individuals kayıtlarının sayısı"
+      },
+      "Reasoning.BigSchoolStudentMemberCount": {
+        "table": "Reasoning",
+        "field": "BigSchoolStudentMemberCount",
+        "kind": "rollup",
+        "rule": "“reasoning” kaydının “big school student member count” alanı, “reasoning” kaydıyla ilişkili, “big school student” olan “individuals” kayıtlarının sayısı olarak belirlenir.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBigSchoolStudent",
+            "label": "is big school student"
+          }
+        ],
+        "structure": null,
+        "plain": "Reasoning değeri reasoning ID ve is big school student değeri true() olan individuals kayıtlarının sayısı"
+      },
+      "Reasoning.BuildingMemberCount": {
+        "table": "Reasoning",
+        "field": "BuildingMemberCount",
+        "kind": "rollup",
+        "rule": "“reasoning” kaydının “building member count” alanı, “reasoning” kaydıyla ilişkili, “building” olan “individuals” kayıtlarının sayısı olarak belirlenir.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBuilding",
+            "label": "is building"
+          }
+        ],
+        "structure": null,
+        "plain": "Reasoning değeri reasoning ID ve is building değeri true() olan individuals kayıtlarının sayısı"
+      },
+      "Reasoning.EmptyBuildingMemberCount": {
+        "table": "Reasoning",
+        "field": "EmptyBuildingMemberCount",
+        "kind": "rollup",
+        "rule": "“reasoning” kaydının “empty building member count” alanı, “reasoning” kaydıyla ilişkili, “empty building” olan “individuals” kayıtlarının sayısı olarak belirlenir.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsEmptyBuilding",
+            "label": "is empty building"
+          }
+        ],
+        "structure": null,
+        "plain": "Reasoning değeri reasoning ID ve is empty building değeri true() olan individuals kayıtlarının sayısı"
+      },
+      "Reasoning.PersonMemberCount": {
+        "table": "Reasoning",
+        "field": "PersonMemberCount",
+        "kind": "rollup",
+        "rule": "“reasoning” kaydının “person member count” alanı, “reasoning” kaydıyla ilişkili, “person” olan “individuals” kayıtlarının sayısı olarak belirlenir.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsPerson",
+            "label": "is person"
+          }
+        ],
+        "structure": null,
+        "plain": "Reasoning değeri reasoning ID ve is person değeri true() olan individuals kayıtlarının sayısı"
+      },
+      "Reasoning.SchoolMemberCount": {
+        "table": "Reasoning",
+        "field": "SchoolMemberCount",
+        "kind": "rollup",
+        "rule": "“reasoning” kaydının “school member count” alanı, “reasoning” kaydıyla ilişkili, “school” olan “individuals” kayıtlarının sayısı olarak belirlenir.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsSchool",
+            "label": "is school"
+          }
+        ],
+        "structure": null,
+        "plain": "Reasoning değeri reasoning ID ve is school değeri true() olan individuals kayıtlarının sayısı"
+      },
+      "Reasoning.StudentMemberCount": {
+        "table": "Reasoning",
+        "field": "StudentMemberCount",
+        "kind": "rollup",
+        "rule": "“reasoning” kaydının “student member count” alanı, “reasoning” kaydıyla ilişkili, “student” olan “individuals” kayıtlarının sayısı olarak belirlenir.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsStudent",
+            "label": "is student"
+          }
+        ],
+        "structure": null,
+        "plain": "Reasoning değeri reasoning ID ve is student değeri true() olan individuals kayıtlarının sayısı"
+      },
+      "Reasoning.TeacherMemberCount": {
+        "table": "Reasoning",
+        "field": "TeacherMemberCount",
+        "kind": "rollup",
+        "rule": "“reasoning” kaydının “teacher member count” alanı, “reasoning” kaydıyla ilişkili, “teacher” olan “individuals” kayıtlarının sayısı olarak belirlenir.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsTeacher",
+            "label": "is teacher"
+          }
+        ],
+        "structure": null,
+        "plain": "Reasoning değeri reasoning ID ve is teacher değeri true() olan individuals kayıtlarının sayısı"
       },
       "Reasoning.CountOfStatedFacts": {
         "table": "Reasoning",
@@ -115397,6 +118673,240 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Tổng stated count trên tất cả teaches links có reasoning là reasoning ID"
       },
+      "Reasoning.BandstandMemberCount": {
+        "table": "Reasoning",
+        "field": "BandstandMemberCount",
+        "kind": "rollup",
+        "rule": "Trường “bandstand member count” của mỗi reasoning là số lượng individuals liên quan đến reasoning đó, chỉ tính các bản ghi là “bandstand”.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBandstand",
+            "label": "is bandstand"
+          }
+        ],
+        "structure": null,
+        "plain": "Số lượng individuals có reasoning là reasoning ID và is bandstand là true()"
+      },
+      "Reasoning.BigSchoolMemberCount": {
+        "table": "Reasoning",
+        "field": "BigSchoolMemberCount",
+        "kind": "rollup",
+        "rule": "Trường “big school member count” của mỗi reasoning là số lượng individuals liên quan đến reasoning đó, chỉ tính các bản ghi là “big school”.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBigSchool",
+            "label": "is big school"
+          }
+        ],
+        "structure": null,
+        "plain": "Số lượng individuals có reasoning là reasoning ID và is big school là true()"
+      },
+      "Reasoning.BigSchoolStudentMemberCount": {
+        "table": "Reasoning",
+        "field": "BigSchoolStudentMemberCount",
+        "kind": "rollup",
+        "rule": "Trường “big school student member count” của mỗi reasoning là số lượng individuals liên quan đến reasoning đó, chỉ tính các bản ghi là “big school student”.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBigSchoolStudent",
+            "label": "is big school student"
+          }
+        ],
+        "structure": null,
+        "plain": "Số lượng individuals có reasoning là reasoning ID và is big school student là true()"
+      },
+      "Reasoning.BuildingMemberCount": {
+        "table": "Reasoning",
+        "field": "BuildingMemberCount",
+        "kind": "rollup",
+        "rule": "Trường “building member count” của mỗi reasoning là số lượng individuals liên quan đến reasoning đó, chỉ tính các bản ghi là “building”.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBuilding",
+            "label": "is building"
+          }
+        ],
+        "structure": null,
+        "plain": "Số lượng individuals có reasoning là reasoning ID và is building là true()"
+      },
+      "Reasoning.EmptyBuildingMemberCount": {
+        "table": "Reasoning",
+        "field": "EmptyBuildingMemberCount",
+        "kind": "rollup",
+        "rule": "Trường “empty building member count” của mỗi reasoning là số lượng individuals liên quan đến reasoning đó, chỉ tính các bản ghi là “empty building”.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsEmptyBuilding",
+            "label": "is empty building"
+          }
+        ],
+        "structure": null,
+        "plain": "Số lượng individuals có reasoning là reasoning ID và is empty building là true()"
+      },
+      "Reasoning.PersonMemberCount": {
+        "table": "Reasoning",
+        "field": "PersonMemberCount",
+        "kind": "rollup",
+        "rule": "Trường “person member count” của mỗi reasoning là số lượng individuals liên quan đến reasoning đó, chỉ tính các bản ghi là “person”.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsPerson",
+            "label": "is person"
+          }
+        ],
+        "structure": null,
+        "plain": "Số lượng individuals có reasoning là reasoning ID và is person là true()"
+      },
+      "Reasoning.SchoolMemberCount": {
+        "table": "Reasoning",
+        "field": "SchoolMemberCount",
+        "kind": "rollup",
+        "rule": "Trường “school member count” của mỗi reasoning là số lượng individuals liên quan đến reasoning đó, chỉ tính các bản ghi là “school”.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsSchool",
+            "label": "is school"
+          }
+        ],
+        "structure": null,
+        "plain": "Số lượng individuals có reasoning là reasoning ID và is school là true()"
+      },
+      "Reasoning.StudentMemberCount": {
+        "table": "Reasoning",
+        "field": "StudentMemberCount",
+        "kind": "rollup",
+        "rule": "Trường “student member count” của mỗi reasoning là số lượng individuals liên quan đến reasoning đó, chỉ tính các bản ghi là “student”.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsStudent",
+            "label": "is student"
+          }
+        ],
+        "structure": null,
+        "plain": "Số lượng individuals có reasoning là reasoning ID và is student là true()"
+      },
+      "Reasoning.TeacherMemberCount": {
+        "table": "Reasoning",
+        "field": "TeacherMemberCount",
+        "kind": "rollup",
+        "rule": "Trường “teacher member count” của mỗi reasoning là số lượng individuals liên quan đến reasoning đó, chỉ tính các bản ghi là “teacher”.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsTeacher",
+            "label": "is teacher"
+          }
+        ],
+        "structure": null,
+        "plain": "Số lượng individuals có reasoning là reasoning ID và is teacher là true()"
+      },
       "Reasoning.CountOfStatedFacts": {
         "table": "Reasoning",
         "field": "CountOfStatedFacts",
@@ -123091,6 +126601,240 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "所有reasoning为reasoning ID的“teaches links”的stated count的总和"
       },
+      "Reasoning.BandstandMemberCount": {
+        "table": "Reasoning",
+        "field": "BandstandMemberCount",
+        "kind": "rollup",
+        "rule": "reasoning的“bandstand member count”为 reasoning的“individuals”中是“Bandstand”的数量。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBandstand",
+            "label": "is bandstand"
+          }
+        ],
+        "structure": null,
+        "plain": "Reasoning为reasoning ID且is bandstand为true()的“individuals”的数量"
+      },
+      "Reasoning.BigSchoolMemberCount": {
+        "table": "Reasoning",
+        "field": "BigSchoolMemberCount",
+        "kind": "rollup",
+        "rule": "reasoning的“big school member count”为 reasoning的“individuals”中是“Big School”的数量。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBigSchool",
+            "label": "is big school"
+          }
+        ],
+        "structure": null,
+        "plain": "Reasoning为reasoning ID且is big school为true()的“individuals”的数量"
+      },
+      "Reasoning.BigSchoolStudentMemberCount": {
+        "table": "Reasoning",
+        "field": "BigSchoolStudentMemberCount",
+        "kind": "rollup",
+        "rule": "reasoning的“big school student member count”为 reasoning的“individuals”中是“Big School Student”的数量。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBigSchoolStudent",
+            "label": "is big school student"
+          }
+        ],
+        "structure": null,
+        "plain": "Reasoning为reasoning ID且is big school student为true()的“individuals”的数量"
+      },
+      "Reasoning.BuildingMemberCount": {
+        "table": "Reasoning",
+        "field": "BuildingMemberCount",
+        "kind": "rollup",
+        "rule": "reasoning的“building member count”为 reasoning的“individuals”中是“Building”的数量。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsBuilding",
+            "label": "is building"
+          }
+        ],
+        "structure": null,
+        "plain": "Reasoning为reasoning ID且is building为true()的“individuals”的数量"
+      },
+      "Reasoning.EmptyBuildingMemberCount": {
+        "table": "Reasoning",
+        "field": "EmptyBuildingMemberCount",
+        "kind": "rollup",
+        "rule": "reasoning的“empty building member count”为 reasoning的“individuals”中是“Empty Building”的数量。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsEmptyBuilding",
+            "label": "is empty building"
+          }
+        ],
+        "structure": null,
+        "plain": "Reasoning为reasoning ID且is empty building为true()的“individuals”的数量"
+      },
+      "Reasoning.PersonMemberCount": {
+        "table": "Reasoning",
+        "field": "PersonMemberCount",
+        "kind": "rollup",
+        "rule": "reasoning的“person member count”为 reasoning的“individuals”中是“Person”的数量。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsPerson",
+            "label": "is person"
+          }
+        ],
+        "structure": null,
+        "plain": "Reasoning为reasoning ID且is person为true()的“individuals”的数量"
+      },
+      "Reasoning.SchoolMemberCount": {
+        "table": "Reasoning",
+        "field": "SchoolMemberCount",
+        "kind": "rollup",
+        "rule": "reasoning的“school member count”为 reasoning的“individuals”中是“School”的数量。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsSchool",
+            "label": "is school"
+          }
+        ],
+        "structure": null,
+        "plain": "Reasoning为reasoning ID且is school为true()的“individuals”的数量"
+      },
+      "Reasoning.StudentMemberCount": {
+        "table": "Reasoning",
+        "field": "StudentMemberCount",
+        "kind": "rollup",
+        "rule": "reasoning的“student member count”为 reasoning的“individuals”中是“Student”的数量。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsStudent",
+            "label": "is student"
+          }
+        ],
+        "structure": null,
+        "plain": "Reasoning为reasoning ID且is student为true()的“individuals”的数量"
+      },
+      "Reasoning.TeacherMemberCount": {
+        "table": "Reasoning",
+        "field": "TeacherMemberCount",
+        "kind": "rollup",
+        "rule": "reasoning的“teacher member count”为 reasoning的“individuals”中是“Teacher”的数量。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsTeacher",
+            "label": "is teacher"
+          }
+        ],
+        "structure": null,
+        "plain": "Reasoning为reasoning ID且is teacher为true()的“individuals”的数量"
+      },
       "Reasoning.CountOfStatedFacts": {
         "table": "Reasoning",
         "field": "CountOfStatedFacts",
@@ -123784,4 +127528,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ClassDefinitions": "class definition"
     }
   }
-}, stamp: "61c563069ad565b2" };
+}, stamp: "caaed3e23a584db0" };

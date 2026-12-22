@@ -580,6 +580,15 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 | Plays At Links Stated Count | 해당 ‘reasoning’ 레코드에 연결된 모든 ‘plays at links’ 레코드의 총 ‘stated count’. | _How many facts this row states, over every row of PlaysAtLinks._ |
 | Teaches Links Conclusion Count | 해당 ‘reasoning’ 레코드에 연결된 모든 ‘teaches links’ 레코드의 총 ‘conclusion count’. | _How many conclusions are counted on this row, over every row of TeachesLinks._ |
 | Teaches Links Stated Count | 해당 ‘reasoning’ 레코드에 연결된 모든 ‘teaches links’ 레코드의 총 ‘stated count’. | _How many facts this row states, over every row of TeachesLinks._ |
+| Bandstand Member Count | 해당 ‘reasoning’ 레코드에 연결된 ‘individuals’ 레코드 중 ‘bandstand’에 해당하는 것의 개수. | _How many individuals are a Bandstand: stated, concluded or by its definition._ |
+| Big School Member Count | 해당 ‘reasoning’ 레코드에 연결된 ‘individuals’ 레코드 중 ‘big school’에 해당하는 것의 개수. | _How many individuals are a BigSchool: stated, concluded or by its definition._ |
+| Big School Student Member Count | 해당 ‘reasoning’ 레코드에 연결된 ‘individuals’ 레코드 중 ‘big school student’에 해당하는 것의 개수. | _How many individuals are a BigSchoolStudent: stated, concluded or by its definition._ |
+| Building Member Count | 해당 ‘reasoning’ 레코드에 연결된 ‘individuals’ 레코드 중 ‘building’에 해당하는 것의 개수. | _How many individuals are a Building: stated, concluded or by its definition._ |
+| Empty Building Member Count | 해당 ‘reasoning’ 레코드에 연결된 ‘individuals’ 레코드 중 ‘empty building’에 해당하는 것의 개수. | _How many individuals are a EmptyBuilding: stated, concluded or by its definition._ |
+| Person Member Count | 해당 ‘reasoning’ 레코드에 연결된 ‘individuals’ 레코드 중 ‘person’에 해당하는 것의 개수. | _How many individuals are a Person: stated, concluded or by its definition._ |
+| School Member Count | 해당 ‘reasoning’ 레코드에 연결된 ‘individuals’ 레코드 중 ‘school’에 해당하는 것의 개수. | _How many individuals are a School: stated, concluded or by its definition._ |
+| Student Member Count | 해당 ‘reasoning’ 레코드에 연결된 ‘individuals’ 레코드 중 ‘student’에 해당하는 것의 개수. | _How many individuals are a Student: stated, concluded or by its definition._ |
+| Teacher Member Count | 해당 ‘reasoning’ 레코드에 연결된 ‘individuals’ 레코드 중 ‘teacher’에 해당하는 것의 개수. | _How many individuals are a Teacher: stated, concluded or by its definition._ |
 | Count of Stated Facts | 다음과 같이 계산됩니다: ‘attends links stated count’ 더하기 ‘individuals stated count’ 더하기 ‘is ancestor of links stated count’ 더하기 ‘is classmate of links stated count’ 더하기 ‘is friend of links stated count’ 더하기 ‘is grandparent of links stated count’ 더하기 ‘is parent of links stated count’ 더하기 ‘is sibling of links stated count’ 더하기 ‘is spouse of links stated count’ 더하기 ‘plays at links stated count’ 더하기 ‘teaches links stated count’. | _How many facts are stated._ |
 | Count of Conclusions | 다음과 같이 계산됩니다: ‘attends links conclusion count’ 더하기 ‘individuals conclusion count’ 더하기 ‘is ancestor of links conclusion count’ 더하기 ‘is classmate of links conclusion count’ 더하기 ‘is friend of links conclusion count’ 더하기 ‘is grandparent of links conclusion count’ 더하기 ‘is parent of links conclusion count’ 더하기 ‘is sibling of links conclusion count’ 더하기 ‘is spouse of links conclusion count’ 더하기 ‘plays at links conclusion count’ 더하기 ‘teaches links conclusion count’. | _How many facts hold that nobody stated, each counted once._ |
 | Count of Contradictions | 같은 레코드의 ‘is parent of links contradiction count’ 값과 같습니다. | _How many times two disjoint properties, or two disjoint classes, both hold._ |
@@ -589,9 +598,9 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 <details open>
 <summary>예시 데이터</summary>
 
-| Inverse is on | Symmetric is on | Subproperty is on | Chain is on | Transitive is on | Domain Range is on | Subclass is on | Disjoint is on | Attends is in | Is Ancestor of is in | Is Child of is in | Is Classmate of is in | Is Friend of is in | Is Grandparent of is in | Is Parent of is in | Is Sibling of is in | Is Spouse of is in | Plays At is in | Teaches is in | Bandstand Class is in | Big School Class is in | Big School Student Class is in | Building Class is in | Empty Building Class is in | Person Class is in | School Class is in | Student Class is in | Teacher Class is in | Clock Instant | Clock Set At | Clock is Running | Clock Speed | World Now ƒ | Big School Min Size | Attends Links Conclusion Count ƒ | Attends Links Stated Count ƒ | Individuals Conclusion Count ƒ | Individuals Stated Count ƒ | Is Ancestor of Links Conclusion Count ƒ | Is Ancestor of Links Stated Count ƒ | Is Classmate of Links Conclusion Count ƒ | Is Classmate of Links Stated Count ƒ | Is Friend of Links Conclusion Count ƒ | Is Friend of Links Stated Count ƒ | Is Grandparent of Links Conclusion Count ƒ | Is Grandparent of Links Stated Count ƒ | Is Parent of Links Conclusion Count ƒ | Is Parent of Links Contradiction Count ƒ | Is Parent of Links Stated Count ƒ | Is Sibling of Links Conclusion Count ƒ | Is Sibling of Links Stated Count ƒ | Is Spouse of Links Conclusion Count ƒ | Is Spouse of Links Stated Count ƒ | Plays At Links Conclusion Count ƒ | Plays At Links Stated Count ƒ | Teaches Links Conclusion Count ƒ | Teaches Links Stated Count ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Violations ƒ | Is Consistent ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| true | true | true | true | true | true | true | true | true | false | true | false | true | false | true | true | true | false | false | true | true | true | true | true | true | true | true | true | 2026-12-20T12:00:00Z | 2026-12-20T12:00:00Z | true | 1 | — | 3 | 0 | 4 | 18 | 15 | 0 | 0 | 0 | 0 | 3 | 3 | 0 | 0 | 4 | 0 | 4 | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 28 | 27 | 0 | 0 | true |
+| Inverse is on | Symmetric is on | Subproperty is on | Chain is on | Transitive is on | Domain Range is on | Subclass is on | Disjoint is on | Attends is in | Is Ancestor of is in | Is Child of is in | Is Classmate of is in | Is Friend of is in | Is Grandparent of is in | Is Parent of is in | Is Sibling of is in | Is Spouse of is in | Plays At is in | Teaches is in | Bandstand Class is in | Big School Class is in | Big School Student Class is in | Building Class is in | Empty Building Class is in | Person Class is in | School Class is in | Student Class is in | Teacher Class is in | Clock Instant | Clock Set At | Clock is Running | Clock Speed | World Now ƒ | Big School Min Size | Attends Links Conclusion Count ƒ | Attends Links Stated Count ƒ | Individuals Conclusion Count ƒ | Individuals Stated Count ƒ | Is Ancestor of Links Conclusion Count ƒ | Is Ancestor of Links Stated Count ƒ | Is Classmate of Links Conclusion Count ƒ | Is Classmate of Links Stated Count ƒ | Is Friend of Links Conclusion Count ƒ | Is Friend of Links Stated Count ƒ | Is Grandparent of Links Conclusion Count ƒ | Is Grandparent of Links Stated Count ƒ | Is Parent of Links Conclusion Count ƒ | Is Parent of Links Contradiction Count ƒ | Is Parent of Links Stated Count ƒ | Is Sibling of Links Conclusion Count ƒ | Is Sibling of Links Stated Count ƒ | Is Spouse of Links Conclusion Count ƒ | Is Spouse of Links Stated Count ƒ | Plays At Links Conclusion Count ƒ | Plays At Links Stated Count ƒ | Teaches Links Conclusion Count ƒ | Teaches Links Stated Count ƒ | Bandstand Member Count ƒ | Big School Member Count ƒ | Big School Student Member Count ƒ | Building Member Count ƒ | Empty Building Member Count ƒ | Person Member Count ƒ | School Member Count ƒ | Student Member Count ƒ | Teacher Member Count ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Violations ƒ | Is Consistent ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| true | true | true | true | true | true | true | true | true | false | true | false | true | false | true | true | true | false | false | true | true | true | true | true | true | true | true | true | 2026-12-20T12:00:00Z | 2026-12-20T12:00:00Z | true | 1 | — | 3 | 0 | 4 | 18 | 15 | 0 | 0 | 0 | 0 | 3 | 3 | 0 | 0 | 4 | 0 | 4 | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 1 | 1 | 4 | 1 | 0 | 8 | 1 | 4 | 1 | 28 | 27 | 0 | 0 | true |
 
 _ƒ 표시는 계산된 열을 나타냅니다._
 
@@ -958,26 +967,35 @@ _모든 문장은 비즈니스 영역에서 성립하는 사실을 서술하며,
 | **DR-201 Plays At Links Stated Count** | ‘reasoning’ 레코드의 ‘plays at links stated count’ 값은 해당 ‘reasoning’ 레코드에 연결된 모든 ‘plays at links’ 레코드의 총 ‘stated count’입니다. |
 | **DR-202 Teaches Links Conclusion Count** | ‘reasoning’ 레코드의 ‘teaches links conclusion count’ 값은 해당 ‘reasoning’ 레코드에 연결된 모든 ‘teaches links’ 레코드의 총 ‘conclusion count’입니다. |
 | **DR-203 Teaches Links Stated Count** | ‘reasoning’ 레코드의 ‘teaches links stated count’ 값은 해당 ‘reasoning’ 레코드에 연결된 모든 ‘teaches links’ 레코드의 총 ‘stated count’입니다. |
-| **DR-204 Count of Stated Facts** | ‘reasoning’ 레코드의 ‘count of stated facts’ 값은 다음과 같이 계산됩니다: ‘attends links stated count’ 더하기 ‘individuals stated count’ 더하기 ‘is ancestor of links stated count’ 더하기 ‘is classmate of links stated count’ 더하기 ‘is friend of links stated count’ 더하기 ‘is grandparent of links stated count’ 더하기 ‘is parent of links stated count’ 더하기 ‘is sibling of links stated count’ 더하기 ‘is spouse of links stated count’ 더하기 ‘plays at links stated count’ 더하기 ‘teaches links stated count’. |
-| **DR-205 Count of Conclusions** | ‘reasoning’ 레코드의 ‘count of conclusions’ 값은 다음과 같이 계산됩니다: ‘attends links conclusion count’ 더하기 ‘individuals conclusion count’ 더하기 ‘is ancestor of links conclusion count’ 더하기 ‘is classmate of links conclusion count’ 더하기 ‘is friend of links conclusion count’ 더하기 ‘is grandparent of links conclusion count’ 더하기 ‘is parent of links conclusion count’ 더하기 ‘is sibling of links conclusion count’ 더하기 ‘is spouse of links conclusion count’ 더하기 ‘plays at links conclusion count’ 더하기 ‘teaches links conclusion count’. |
-| **DR-206 Count of Contradictions** | ‘reasoning’ 레코드의 ‘count of contradictions’ 값은 같은 레코드의 ‘is parent of links contradiction count’ 값과 같습니다. |
-| **DR-207 Count of Violations** | ‘reasoning’ 레코드의 ‘count of violations’ 값은 다음과 같이 계산됩니다: 0. |
-| **DR-208 Is Consistent** | 다음 모두에 해당하는 경우(‘count of contradictions’ 값이 0인 경우 및 ‘count of violations’ 값이 0인 경우), ‘reasoning’ 레코드는 ‘consistent’에 해당하는 것으로 간주됩니다. |
-| **DR-209 Name** | ‘is grandparent of paths’ 레코드의 ‘name’ 값은 다음과 같이 계산됩니다: ‘path start label’, 이어서 “ is grandparent of ”, 이어서 ‘path end label’, 이어서 “ through ”, 이어서 ‘middle label’. |
-| **DR-210 Path Start** | ‘is grandparent of paths’ 레코드의 ‘path start’ 값은 연결된 ‘upper’ 레코드의 ‘subject’ 값입니다. |
-| **DR-211 Middle** | ‘is grandparent of paths’ 레코드의 ‘middle’ 값은 연결된 ‘upper’ 레코드의 ‘object’ 값입니다. |
-| **DR-212 Lower Start** | ‘is grandparent of paths’ 레코드의 ‘lower start’ 값은 연결된 ‘lower’ 레코드의 ‘subject’ 값입니다. |
-| **DR-213 Path End** | ‘is grandparent of paths’ 레코드의 ‘path end’ 값은 연결된 ‘lower’ 레코드의 ‘object’ 값입니다. |
-| **DR-214 Upper Holds** | ‘is grandparent of paths’ 레코드의 ‘upper holds’ 값은 연결된 ‘upper’ 레코드가 ‘parent of holds’에 해당하는 경우에 참입니다. |
-| **DR-215 Lower Holds** | ‘is grandparent of paths’ 레코드의 ‘lower holds’ 값은 연결된 ‘lower’ 레코드가 ‘parent of holds’에 해당하는 경우에 참입니다. |
-| **DR-216 Meets** | 다음 모두에 해당하는 경우(‘middle’ 값이 ‘lower start’인 경우 및 ‘path start’ 값이 ‘path end’ 이외의 값인 경우), ‘is grandparent of paths’ 레코드는 ‘meets’ 조건에 해당하는 것으로 간주됩니다. |
-| **DR-217 Chain is on** | ‘is grandparent of paths’ 레코드의 ‘chain is on’ 값은 연결된 ‘reasoning’ 레코드가 ‘on’에 해당하는 경우에 참입니다. |
-| **DR-218 Holds** | 다음 모두에 해당하는 경우(‘meets’ 플래그가 설정된 경우, ‘chain is on’ 플래그가 설정된 경우, ‘upper holds’ 플래그가 설정된 경우 및 ‘lower holds’ 플래그가 설정된 경우), ‘is grandparent of paths’ 레코드는 ‘holds’ 조건에 해당하는 것으로 간주됩니다. |
-| **DR-219 Is Grandparent of is in** | ‘is grandparent of paths’ 레코드의 ‘is grandparent of is in’ 값은 연결된 ‘reasoning’ 레코드가 ‘grandparent of is in’에 해당하는 경우에 참입니다. |
-| **DR-220 Is Grandparent of Holds** | 다음 모두에 해당하는 경우(‘holds’ 플래그가 설정된 경우 및 ‘grandparent of is in’ 플래그가 설정된 경우), ‘is grandparent of paths’ 레코드는 ‘grandparent of holds’에 해당하는 것으로 간주됩니다. |
-| **DR-221 Path Start Label** | ‘is grandparent of paths’ 레코드의 ‘path start label’ 값은 연결된 ‘upper’ 레코드의 ‘subject label’ 값입니다. |
-| **DR-222 Middle Label** | ‘is grandparent of paths’ 레코드의 ‘middle label’ 값은 연결된 ‘upper’ 레코드의 ‘object label’ 값입니다. |
-| **DR-223 Path End Label** | ‘is grandparent of paths’ 레코드의 ‘path end label’ 값은 연결된 ‘lower’ 레코드의 ‘object label’ 값입니다. |
+| **DR-204 Bandstand Member Count** | ‘reasoning’ 레코드의 ‘bandstand member count’ 값은 해당 ‘reasoning’ 레코드에 연결된 ‘individuals’ 레코드 중 ‘bandstand’에 해당하는 것의 개수입니다. |
+| **DR-205 Big School Member Count** | ‘reasoning’ 레코드의 ‘big school member count’ 값은 해당 ‘reasoning’ 레코드에 연결된 ‘individuals’ 레코드 중 ‘big school’에 해당하는 것의 개수입니다. |
+| **DR-206 Big School Student Member Count** | ‘reasoning’ 레코드의 ‘big school student member count’ 값은 해당 ‘reasoning’ 레코드에 연결된 ‘individuals’ 레코드 중 ‘big school student’에 해당하는 것의 개수입니다. |
+| **DR-207 Building Member Count** | ‘reasoning’ 레코드의 ‘building member count’ 값은 해당 ‘reasoning’ 레코드에 연결된 ‘individuals’ 레코드 중 ‘building’에 해당하는 것의 개수입니다. |
+| **DR-208 Empty Building Member Count** | ‘reasoning’ 레코드의 ‘empty building member count’ 값은 해당 ‘reasoning’ 레코드에 연결된 ‘individuals’ 레코드 중 ‘empty building’에 해당하는 것의 개수입니다. |
+| **DR-209 Person Member Count** | ‘reasoning’ 레코드의 ‘person member count’ 값은 해당 ‘reasoning’ 레코드에 연결된 ‘individuals’ 레코드 중 ‘person’에 해당하는 것의 개수입니다. |
+| **DR-210 School Member Count** | ‘reasoning’ 레코드의 ‘school member count’ 값은 해당 ‘reasoning’ 레코드에 연결된 ‘individuals’ 레코드 중 ‘school’에 해당하는 것의 개수입니다. |
+| **DR-211 Student Member Count** | ‘reasoning’ 레코드의 ‘student member count’ 값은 해당 ‘reasoning’ 레코드에 연결된 ‘individuals’ 레코드 중 ‘student’에 해당하는 것의 개수입니다. |
+| **DR-212 Teacher Member Count** | ‘reasoning’ 레코드의 ‘teacher member count’ 값은 해당 ‘reasoning’ 레코드에 연결된 ‘individuals’ 레코드 중 ‘teacher’에 해당하는 것의 개수입니다. |
+| **DR-213 Count of Stated Facts** | ‘reasoning’ 레코드의 ‘count of stated facts’ 값은 다음과 같이 계산됩니다: ‘attends links stated count’ 더하기 ‘individuals stated count’ 더하기 ‘is ancestor of links stated count’ 더하기 ‘is classmate of links stated count’ 더하기 ‘is friend of links stated count’ 더하기 ‘is grandparent of links stated count’ 더하기 ‘is parent of links stated count’ 더하기 ‘is sibling of links stated count’ 더하기 ‘is spouse of links stated count’ 더하기 ‘plays at links stated count’ 더하기 ‘teaches links stated count’. |
+| **DR-214 Count of Conclusions** | ‘reasoning’ 레코드의 ‘count of conclusions’ 값은 다음과 같이 계산됩니다: ‘attends links conclusion count’ 더하기 ‘individuals conclusion count’ 더하기 ‘is ancestor of links conclusion count’ 더하기 ‘is classmate of links conclusion count’ 더하기 ‘is friend of links conclusion count’ 더하기 ‘is grandparent of links conclusion count’ 더하기 ‘is parent of links conclusion count’ 더하기 ‘is sibling of links conclusion count’ 더하기 ‘is spouse of links conclusion count’ 더하기 ‘plays at links conclusion count’ 더하기 ‘teaches links conclusion count’. |
+| **DR-215 Count of Contradictions** | ‘reasoning’ 레코드의 ‘count of contradictions’ 값은 같은 레코드의 ‘is parent of links contradiction count’ 값과 같습니다. |
+| **DR-216 Count of Violations** | ‘reasoning’ 레코드의 ‘count of violations’ 값은 다음과 같이 계산됩니다: 0. |
+| **DR-217 Is Consistent** | 다음 모두에 해당하는 경우(‘count of contradictions’ 값이 0인 경우 및 ‘count of violations’ 값이 0인 경우), ‘reasoning’ 레코드는 ‘consistent’에 해당하는 것으로 간주됩니다. |
+| **DR-218 Name** | ‘is grandparent of paths’ 레코드의 ‘name’ 값은 다음과 같이 계산됩니다: ‘path start label’, 이어서 “ is grandparent of ”, 이어서 ‘path end label’, 이어서 “ through ”, 이어서 ‘middle label’. |
+| **DR-219 Path Start** | ‘is grandparent of paths’ 레코드의 ‘path start’ 값은 연결된 ‘upper’ 레코드의 ‘subject’ 값입니다. |
+| **DR-220 Middle** | ‘is grandparent of paths’ 레코드의 ‘middle’ 값은 연결된 ‘upper’ 레코드의 ‘object’ 값입니다. |
+| **DR-221 Lower Start** | ‘is grandparent of paths’ 레코드의 ‘lower start’ 값은 연결된 ‘lower’ 레코드의 ‘subject’ 값입니다. |
+| **DR-222 Path End** | ‘is grandparent of paths’ 레코드의 ‘path end’ 값은 연결된 ‘lower’ 레코드의 ‘object’ 값입니다. |
+| **DR-223 Upper Holds** | ‘is grandparent of paths’ 레코드의 ‘upper holds’ 값은 연결된 ‘upper’ 레코드가 ‘parent of holds’에 해당하는 경우에 참입니다. |
+| **DR-224 Lower Holds** | ‘is grandparent of paths’ 레코드의 ‘lower holds’ 값은 연결된 ‘lower’ 레코드가 ‘parent of holds’에 해당하는 경우에 참입니다. |
+| **DR-225 Meets** | 다음 모두에 해당하는 경우(‘middle’ 값이 ‘lower start’인 경우 및 ‘path start’ 값이 ‘path end’ 이외의 값인 경우), ‘is grandparent of paths’ 레코드는 ‘meets’ 조건에 해당하는 것으로 간주됩니다. |
+| **DR-226 Chain is on** | ‘is grandparent of paths’ 레코드의 ‘chain is on’ 값은 연결된 ‘reasoning’ 레코드가 ‘on’에 해당하는 경우에 참입니다. |
+| **DR-227 Holds** | 다음 모두에 해당하는 경우(‘meets’ 플래그가 설정된 경우, ‘chain is on’ 플래그가 설정된 경우, ‘upper holds’ 플래그가 설정된 경우 및 ‘lower holds’ 플래그가 설정된 경우), ‘is grandparent of paths’ 레코드는 ‘holds’ 조건에 해당하는 것으로 간주됩니다. |
+| **DR-228 Is Grandparent of is in** | ‘is grandparent of paths’ 레코드의 ‘is grandparent of is in’ 값은 연결된 ‘reasoning’ 레코드가 ‘grandparent of is in’에 해당하는 경우에 참입니다. |
+| **DR-229 Is Grandparent of Holds** | 다음 모두에 해당하는 경우(‘holds’ 플래그가 설정된 경우 및 ‘grandparent of is in’ 플래그가 설정된 경우), ‘is grandparent of paths’ 레코드는 ‘grandparent of holds’에 해당하는 것으로 간주됩니다. |
+| **DR-230 Path Start Label** | ‘is grandparent of paths’ 레코드의 ‘path start label’ 값은 연결된 ‘upper’ 레코드의 ‘subject label’ 값입니다. |
+| **DR-231 Middle Label** | ‘is grandparent of paths’ 레코드의 ‘middle label’ 값은 연결된 ‘upper’ 레코드의 ‘object label’ 값입니다. |
+| **DR-232 Path End Label** | ‘is grandparent of paths’ 레코드의 ‘path end label’ 값은 연결된 ‘lower’ 레코드의 ‘object label’ 값입니다. |
 
 ## 5 스키마 추적성
 
@@ -1189,6 +1207,15 @@ _표현식 열은 문서 표기법으로 적은 규칙의 정의입니다.
 | **Reasoning.PlaysAtLinksStatedCount** | 집계 | `Sum(PlaysAtLinks.StatedCount via Reasoning)` |
 | **Reasoning.TeachesLinksConclusionCount** | 집계 | `Sum(TeachesLinks.ConclusionCount via Reasoning)` |
 | **Reasoning.TeachesLinksStatedCount** | 집계 | `Sum(TeachesLinks.StatedCount via Reasoning)` |
+| **Reasoning.BandstandMemberCount** | 집계 | `Count(Individuals via Reasoning)` |
+| **Reasoning.BigSchoolMemberCount** | 집계 | `Count(Individuals via Reasoning)` |
+| **Reasoning.BigSchoolStudentMemberCount** | 집계 | `Count(Individuals via Reasoning)` |
+| **Reasoning.BuildingMemberCount** | 집계 | `Count(Individuals via Reasoning)` |
+| **Reasoning.EmptyBuildingMemberCount** | 집계 | `Count(Individuals via Reasoning)` |
+| **Reasoning.PersonMemberCount** | 집계 | `Count(Individuals via Reasoning)` |
+| **Reasoning.SchoolMemberCount** | 집계 | `Count(Individuals via Reasoning)` |
+| **Reasoning.StudentMemberCount** | 집계 | `Count(Individuals via Reasoning)` |
+| **Reasoning.TeacherMemberCount** | 집계 | `Count(Individuals via Reasoning)` |
 | **Reasoning.CountOfStatedFacts** | 수식 | `AttendsLinksStatedCount + IndividualsStatedCount + IsAncestorOfLinksStatedCount + IsClassmateOfLinksStatedCount + IsFriendOfLinksStatedCount + IsGrandparentOfLinksStatedCount + IsParentOfLinksStatedCount + IsSiblingOfLinksStatedCount + IsSpouseOfLinksStatedCount + PlaysAtLinksStatedCount + TeachesLinksStatedCount` |
 | **Reasoning.CountOfConclusions** | 수식 | `AttendsLinksConclusionCount + IndividualsConclusionCount + IsAncestorOfLinksConclusionCount + IsClassmateOfLinksConclusionCount + IsFriendOfLinksConclusionCount + IsGrandparentOfLinksConclusionCount + IsParentOfLinksConclusionCount + IsSiblingOfLinksConclusionCount + IsSpouseOfLinksConclusionCount + PlaysAtLinksConclusionCount + TeachesLinksConclusionCount` |
 | **Reasoning.CountOfContradictions** | 수식 | `IsParentOfLinksContradictionCount` |

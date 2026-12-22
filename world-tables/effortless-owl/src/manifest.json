@@ -490,6 +490,15 @@
         "PlaysAtLinksStatedCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#playsAtLinksStatedCount",
         "TeachesLinksConclusionCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#teachesLinksConclusionCount",
         "TeachesLinksStatedCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#teachesLinksStatedCount",
+        "BandstandMemberCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#bandstandMemberCount",
+        "BigSchoolMemberCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#bigSchoolMemberCount",
+        "BigSchoolStudentMemberCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#bigSchoolStudentMemberCount",
+        "BuildingMemberCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#buildingMemberCount",
+        "EmptyBuildingMemberCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#emptyBuildingMemberCount",
+        "PersonMemberCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#personMemberCount",
+        "SchoolMemberCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#schoolMemberCount",
+        "StudentMemberCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#studentMemberCount",
+        "TeacherMemberCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#teacherMemberCount",
         "CountOfStatedFacts": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#countOfStatedFacts",
         "CountOfConclusions": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#countOfConclusions",
         "CountOfContradictions": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#countOfContradictions",
@@ -586,8 +595,8 @@
   },
   "junctions": {},
   "conclusionsFromAbsence": {
-    "derivedFields": 223,
-    "fromAbsence": 123,
+    "derivedFields": 232,
+    "fromAbsence": 132,
     "neverFromAbsence": 100,
     "tablesCountedWithoutBeingDeclaredComplete": [
       "AttendsLinks",
@@ -1520,6 +1529,60 @@
       },
       {
         "table": "Reasoning",
+        "field": "BandstandMemberCount",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "Individuals",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": []
+      },
+      {
+        "table": "Reasoning",
+        "field": "BigSchoolMemberCount",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "Individuals",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": [
+          "Individuals.IsBigSchool"
+        ]
+      },
+      {
+        "table": "Reasoning",
+        "field": "BigSchoolStudentMemberCount",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "Individuals",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": [
+          "Individuals.IsBigSchoolStudent"
+        ]
+      },
+      {
+        "table": "Reasoning",
+        "field": "BuildingMemberCount",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "Individuals",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": [
+          "Individuals.IsBuilding"
+        ]
+      },
+      {
+        "table": "Reasoning",
         "field": "CountOfConclusions",
         "restsOn": [],
         "inherits": [
@@ -1560,6 +1623,20 @@
           "Reasoning.IsSpouseOfLinksStatedCount",
           "Reasoning.PlaysAtLinksStatedCount",
           "Reasoning.TeachesLinksStatedCount"
+        ]
+      },
+      {
+        "table": "Reasoning",
+        "field": "EmptyBuildingMemberCount",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "Individuals",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": [
+          "Individuals.IsEmptyBuilding"
         ]
       },
       {
@@ -1794,6 +1871,20 @@
       },
       {
         "table": "Reasoning",
+        "field": "PersonMemberCount",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "Individuals",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": [
+          "Individuals.IsPerson"
+        ]
+      },
+      {
+        "table": "Reasoning",
         "field": "PlaysAtLinksConclusionCount",
         "restsOn": [
           {
@@ -1811,6 +1902,46 @@
           {
             "kind": "rollup",
             "over": "PlaysAtLinks",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": []
+      },
+      {
+        "table": "Reasoning",
+        "field": "SchoolMemberCount",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "Individuals",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": [
+          "Individuals.IsSchool"
+        ]
+      },
+      {
+        "table": "Reasoning",
+        "field": "StudentMemberCount",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "Individuals",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": [
+          "Individuals.IsStudent"
+        ]
+      },
+      {
+        "table": "Reasoning",
+        "field": "TeacherMemberCount",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "Individuals",
             "declaredComplete": false
           }
         ],

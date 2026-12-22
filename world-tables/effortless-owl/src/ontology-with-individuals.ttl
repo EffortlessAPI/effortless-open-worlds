@@ -189,6 +189,12 @@ effortless-open-worlds-with-a-rulebook-underneath:bandstandClassIsIn a owl:Datat
     rdfs:range xsd:boolean ;
     rdfs:label "BandstandClassIsIn" .
 
+effortless-open-worlds-with-a-rulebook-underneath:bandstandMemberCount a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:Reasoning ;
+    rdfs:range xsd:integer ;
+    rdfs:label "BandstandMemberCount" ;
+    rdfs:comment "How many individuals are a Bandstand: stated, concluded or by its definition." .
+
 effortless-open-worlds-with-a-rulebook-underneath:bigSchoolClassIsIn a owl:DatatypeProperty ;
     rdfs:range xsd:boolean ;
     rdfs:label "BigSchoolClassIsIn" .
@@ -198,6 +204,12 @@ effortless-open-worlds-with-a-rulebook-underneath:bigSchoolCount a owl:DatatypeP
     rdfs:range xsd:integer ;
     rdfs:label "BigSchoolCount" ;
     rdfs:comment "How many attends facts to it whose other end is a Student hold: what BigSchool is defined by." .
+
+effortless-open-worlds-with-a-rulebook-underneath:bigSchoolMemberCount a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:Reasoning ;
+    rdfs:range xsd:integer ;
+    rdfs:label "BigSchoolMemberCount" ;
+    rdfs:comment "How many individuals are a BigSchool: stated, concluded or by its definition." .
 
 effortless-open-worlds-with-a-rulebook-underneath:bigSchoolMinSize a owl:DatatypeProperty ;
     rdfs:range xsd:integer ;
@@ -213,9 +225,21 @@ effortless-open-worlds-with-a-rulebook-underneath:bigSchoolStudentCount a owl:Da
     rdfs:label "BigSchoolStudentCount" ;
     rdfs:comment "How many attends facts of it whose other end is a BigSchool hold: what BigSchoolStudent is defined by." .
 
+effortless-open-worlds-with-a-rulebook-underneath:bigSchoolStudentMemberCount a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:Reasoning ;
+    rdfs:range xsd:integer ;
+    rdfs:label "BigSchoolStudentMemberCount" ;
+    rdfs:comment "How many individuals are a BigSchoolStudent: stated, concluded or by its definition." .
+
 effortless-open-worlds-with-a-rulebook-underneath:buildingClassIsIn a owl:DatatypeProperty ;
     rdfs:range xsd:boolean ;
     rdfs:label "BuildingClassIsIn" .
+
+effortless-open-worlds-with-a-rulebook-underneath:buildingMemberCount a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:Reasoning ;
+    rdfs:range xsd:integer ;
+    rdfs:label "BuildingMemberCount" ;
+    rdfs:comment "How many individuals are a Building: stated, concluded or by its definition." .
 
 effortless-open-worlds-with-a-rulebook-underneath:chainIsOn a owl:DatatypeProperty ;
     rdfs:range xsd:boolean ;
@@ -387,6 +411,12 @@ effortless-open-worlds-with-a-rulebook-underneath:emptyBuildingCount a owl:Datat
     rdfs:range xsd:integer ;
     rdfs:label "EmptyBuildingCount" ;
     rdfs:comment "How many attends facts to it hold: what EmptyBuilding is defined by." .
+
+effortless-open-worlds-with-a-rulebook-underneath:emptyBuildingMemberCount a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:Reasoning ;
+    rdfs:range xsd:integer ;
+    rdfs:label "EmptyBuildingMemberCount" ;
+    rdfs:comment "How many individuals are a EmptyBuilding: stated, concluded or by its definition." .
 
 effortless-open-worlds-with-a-rulebook-underneath:fieldName a owl:DatatypeProperty ;
     rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
@@ -1343,6 +1373,12 @@ effortless-open-worlds-with-a-rulebook-underneath:personClassIsIn a owl:Datatype
     rdfs:range xsd:boolean ;
     rdfs:label "PersonClassIsIn" .
 
+effortless-open-worlds-with-a-rulebook-underneath:personMemberCount a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:Reasoning ;
+    rdfs:range xsd:integer ;
+    rdfs:label "PersonMemberCount" ;
+    rdfs:comment "How many individuals are a Person: stated, concluded or by its definition." .
+
 effortless-open-worlds-with-a-rulebook-underneath:playsAtHolds a owl:DatatypeProperty ;
     rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:PlaysAtLinks ;
     rdfs:range xsd:boolean ;
@@ -1430,6 +1466,12 @@ effortless-open-worlds-with-a-rulebook-underneath:schoolClassIsIn a owl:Datatype
     rdfs:range xsd:boolean ;
     rdfs:label "SchoolClassIsIn" .
 
+effortless-open-worlds-with-a-rulebook-underneath:schoolMemberCount a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:Reasoning ;
+    rdfs:range xsd:integer ;
+    rdfs:label "SchoolMemberCount" ;
+    rdfs:comment "How many individuals are a School: stated, concluded or by its definition." .
+
 effortless-open-worlds-with-a-rulebook-underneath:seeAlso a owl:DatatypeProperty ;
     rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:Individuals ;
     rdfs:range xsd:string ;
@@ -1451,6 +1493,12 @@ effortless-open-worlds-with-a-rulebook-underneath:statedField a owl:DatatypeProp
 effortless-open-worlds-with-a-rulebook-underneath:studentClassIsIn a owl:DatatypeProperty ;
     rdfs:range xsd:boolean ;
     rdfs:label "StudentClassIsIn" .
+
+effortless-open-worlds-with-a-rulebook-underneath:studentMemberCount a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:Reasoning ;
+    rdfs:range xsd:integer ;
+    rdfs:label "StudentMemberCount" ;
+    rdfs:comment "How many individuals are a Student: stated, concluded or by its definition." .
 
 effortless-open-worlds-with-a-rulebook-underneath:subPropertyOf a owl:DatatypeProperty ;
     rdfs:range xsd:string ;
@@ -1498,6 +1546,12 @@ effortless-open-worlds-with-a-rulebook-underneath:tableName a owl:DatatypeProper
 effortless-open-worlds-with-a-rulebook-underneath:teacherClassIsIn a owl:DatatypeProperty ;
     rdfs:range xsd:boolean ;
     rdfs:label "TeacherClassIsIn" .
+
+effortless-open-worlds-with-a-rulebook-underneath:teacherMemberCount a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:Reasoning ;
+    rdfs:range xsd:integer ;
+    rdfs:label "TeacherMemberCount" ;
+    rdfs:comment "How many individuals are a Teacher: stated, concluded or by its definition." .
 
 effortless-open-worlds-with-a-rulebook-underneath:teachesHolds a owl:DatatypeProperty ;
     rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:TeachesLinks ;

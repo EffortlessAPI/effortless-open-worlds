@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="/ticket.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Service desk</title>
+<link rel="stylesheet" href="manager.css">
+<script>if (self !== top) { document.documentElement.classList.add('in-frame'); }</script>
+</head>
+<!-- The Manager's desk, a visualizer of a world that has tickets and deliveries: the same facts as the Kitchen, kept as a manager keeps them. It reads GET /api/world
+     through the Kitchen's plan.js (the terms are the catalog's: GET /api/visualizers/Manager) and writes through POST /api/world/edit: a call to a late supplier,
+     that a delivery arrived, that it left. Every word is a WorldTexts row (manager-*). -->
+<body>
+<header>
+  <h1 id="title"></h1>
+  <p id="lede" class="lede"></p>
+  <p id="message" role="status"></p>
+</header>
+<main>
+  <section><h2 id="tickets-title"></h2><table id="tickets"></table></section>
+  <section><h2 id="deliveries-title"></h2><div id="deliveries"></div></section>
+</main>
+<script type="module" src="manager.js"></script>
+</body>
+</html>

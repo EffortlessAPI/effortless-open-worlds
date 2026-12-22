@@ -551,6 +551,15 @@ SELECT
   calc_reasoning_plays_at_links_stated_count(t.reasoning_id) AS plays_at_links_stated_count,-- How many facts this row states, over every row of PlaysAtLinks.
   calc_reasoning_teaches_links_conclusion_count(t.reasoning_id) AS teaches_links_conclusion_count,-- How many conclusions are counted on this row, over every row of TeachesLinks.
   calc_reasoning_teaches_links_stated_count(t.reasoning_id) AS teaches_links_stated_count,-- How many facts this row states, over every row of TeachesLinks.
+  calc_reasoning_bandstand_member_count(t.reasoning_id) AS bandstand_member_count,-- How many individuals are a Bandstand: stated, concluded or by its definition.
+  calc_reasoning_big_school_member_count(t.reasoning_id) AS big_school_member_count,-- How many individuals are a BigSchool: stated, concluded or by its definition.
+  calc_reasoning_big_school_student_member_count(t.reasoning_id) AS big_school_student_member_count,-- How many individuals are a BigSchoolStudent: stated, concluded or by its definition.
+  calc_reasoning_building_member_count(t.reasoning_id) AS building_member_count,-- How many individuals are a Building: stated, concluded or by its definition.
+  calc_reasoning_empty_building_member_count(t.reasoning_id) AS empty_building_member_count,-- How many individuals are a EmptyBuilding: stated, concluded or by its definition.
+  calc_reasoning_person_member_count(t.reasoning_id) AS person_member_count,    -- How many individuals are a Person: stated, concluded or by its definition.
+  calc_reasoning_school_member_count(t.reasoning_id) AS school_member_count,    -- How many individuals are a School: stated, concluded or by its definition.
+  calc_reasoning_student_member_count(t.reasoning_id) AS student_member_count,  -- How many individuals are a Student: stated, concluded or by its definition.
+  calc_reasoning_teacher_member_count(t.reasoning_id) AS teacher_member_count,  -- How many individuals are a Teacher: stated, concluded or by its definition.
   calc_reasoning_count_of_stated_facts(t.reasoning_id) AS count_of_stated_facts,-- How many facts are stated.
   calc_reasoning_count_of_conclusions(t.reasoning_id) AS count_of_conclusions,  -- How many facts hold that nobody stated, each counted once.
   calc_reasoning_count_of_contradictions(t.reasoning_id) AS count_of_contradictions,-- How many times two disjoint properties, or two disjoint classes, both hold.

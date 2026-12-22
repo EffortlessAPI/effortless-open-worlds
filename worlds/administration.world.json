@@ -320,6 +320,22 @@
       }
     },
     {
+      "id": "Deliveries",
+      "label": "Deliveries",
+      "name": "Deliveries",
+      "portrait": {
+        "emoji": "🚚"
+      }
+    },
+    {
+      "id": "Manager",
+      "label": "Manager",
+      "name": "Manager",
+      "portrait": {
+        "emoji": "📋"
+      }
+    },
+    {
       "id": "HostedApp",
       "label": "Hosted app",
       "name": "Hosted app",
@@ -4203,6 +4219,106 @@
       "A kitchen: the stove, the pass, the pantry and the delivery door."
     ],
     [
+      "Deliveries",
+      "isA",
+      "Visualizer"
+    ],
+    [
+      "Deliveries",
+      "hasPage",
+      "/deliveries/"
+    ],
+    [
+      "Deliveries",
+      "hosting",
+      "in-page"
+    ],
+    [
+      "Deliveries",
+      "shows",
+      "Town"
+    ],
+    [
+      "Deliveries",
+      "implements",
+      "DeliveryDoor"
+    ],
+    [
+      "Deliveries",
+      "implements",
+      "DeliveryClock"
+    ],
+    [
+      "Deliveries",
+      "reads",
+      "facts"
+    ],
+    [
+      "Deliveries",
+      "writes",
+      "facts"
+    ],
+    [
+      "Deliveries",
+      "hasDescription",
+      "The deliveries of a world as a small state machine on its clock (on its way, due soon, past due, arrived, left), with its moves edited on the picture."
+    ],
+    [
+      "Manager",
+      "isA",
+      "Visualizer"
+    ],
+    [
+      "Manager",
+      "hasPage",
+      "/manager/"
+    ],
+    [
+      "Manager",
+      "hosting",
+      "in-page"
+    ],
+    [
+      "Manager",
+      "shows",
+      "Town"
+    ],
+    [
+      "Manager",
+      "implements",
+      "DeliveryDoor"
+    ],
+    [
+      "Manager",
+      "implements",
+      "DeliveryClock"
+    ],
+    [
+      "Manager",
+      "implements",
+      "Pass"
+    ],
+    [
+      "Manager",
+      "implements",
+      "Stove"
+    ],
+    [
+      "Manager",
+      "reads",
+      "facts"
+    ],
+    [
+      "Manager",
+      "writes",
+      "facts"
+    ],
+    [
+      "Manager",
+      "hasDescription",
+      "A restaurant manager's desk: the same tickets and deliveries as a list, with a button to call a late supplier."
+    ],
+    [
       "FamilyTree",
       "reads",
       "facts"
@@ -5025,6 +5141,11 @@
     [
       "DeliveryClock",
       "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#wasCalled"
+    ],
+    [
+      "DeliveryClock",
+      "supportsTerm",
       "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#DueSoon"
     ],
     [
@@ -5091,6 +5212,11 @@
       "DeliveryClock",
       "binds",
       "hasLeft=hasLeft"
+    ],
+    [
+      "DeliveryClock",
+      "binds",
+      "called=wasCalled"
     ],
     [
       "DeliveryClock",

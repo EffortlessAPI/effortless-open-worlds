@@ -36,7 +36,8 @@
     { "id": "hasPassedDue", "label": "has passed its due time", "kind": "value", "datatype": "boolean", "single": true, "formula": "={{secondsLate}} > 0" },
     { "id": "dueSoonMinutes", "label": "is due soon this many minutes before its due time", "kind": "value", "datatype": "integer", "single": true },
     { "id": "isNearDue", "label": "is near its due time", "kind": "value", "datatype": "boolean", "single": true, "formula": "=IF({{dueSoonMinutes}} > 0, AND({{secondsLate}} <= 0, {{secondsLate}} + {{dueSoonMinutes}} * 60 >= 0), FALSE)" },
-    { "id": "hasLeft", "label": "has left", "kind": "value", "datatype": "boolean", "single": true }
+    { "id": "hasLeft", "label": "has left", "kind": "value", "datatype": "boolean", "single": true },
+    { "id": "wasCalled", "label": "has been called", "kind": "value", "datatype": "boolean", "single": true }
   ],
   "definitions": [
     { "ClassDefinitionId": "PastDue", "Label": "Past its due time", "Meaning": "A delivery whose due time is behind the world's clock.", "OnProperty": "hasPassedDue", "HasValue": "true", "SortOrder": 40 },
@@ -114,9 +115,9 @@
   "uses": {
     "cooks": true, "isCookedBy": true, "needs": true, "comesFrom": true, "supplies": true, "needsIngredient": true, "dependsOn": true,
     "reliesOn": true, "worksStation": true, "isForTable": true,
-    "dueAt": true, "hasArrived": true, "secondsLate": true, "minutesLate": true, "hasPassedDue": true, "dueSoonMinutes": true, "isNearDue": true, "hasLeft": true
+    "dueAt": true, "hasArrived": true, "secondsLate": true, "minutesLate": true, "hasPassedDue": true, "dueSoonMinutes": true, "isNearDue": true, "hasLeft": true, "wasCalled": true
   },
   "settings": { "BigSchoolMinSize": 3, "BigSchoolIsOn": false, "BigSchoolStudentIsOn": false, "EmptyBuildingIsOn": false, "ClockInstant": "2026-12-21T17:40:00Z", "ClockSetAt": "2026-12-21T17:40:00Z", "ClockIsRunning": false, "ClockSpeed": 1 },
-  "views": ["Kitchen", "Graph", "OntologyEditor", "OwlAndShacl", "Docs"],
+  "views": ["Kitchen", "Deliveries", "Manager", "Graph", "OntologyEditor", "OwlAndShacl", "Docs"],
   "picture": {"emoji": "🍳"}
 }

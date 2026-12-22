@@ -581,6 +581,15 @@ _ƒ indica una columna calculada._
 | Plays At Links Stated Count | El total de stated count entre los plays at links relacionados con el reasoning. | _How many facts this row states, over every row of PlaysAtLinks._ |
 | Teaches Links Conclusion Count | El total de conclusion count entre los teaches links relacionados con el reasoning. | _How many conclusions are counted on this row, over every row of TeachesLinks._ |
 | Teaches Links Stated Count | El total de stated count entre los teaches links relacionados con el reasoning. | _How many facts this row states, over every row of TeachesLinks._ |
+| Bandstand Member Count | El número de individuals del reasoning que son bandstand. | _How many individuals are a Bandstand: stated, concluded or by its definition._ |
+| Big School Member Count | El número de individuals del reasoning que son big school. | _How many individuals are a BigSchool: stated, concluded or by its definition._ |
+| Big School Student Member Count | El número de individuals del reasoning que son big school student. | _How many individuals are a BigSchoolStudent: stated, concluded or by its definition._ |
+| Building Member Count | El número de individuals del reasoning que son building. | _How many individuals are a Building: stated, concluded or by its definition._ |
+| Empty Building Member Count | El número de individuals del reasoning que son empty building. | _How many individuals are a EmptyBuilding: stated, concluded or by its definition._ |
+| Person Member Count | El número de individuals del reasoning que son person. | _How many individuals are a Person: stated, concluded or by its definition._ |
+| School Member Count | El número de individuals del reasoning que son school. | _How many individuals are a School: stated, concluded or by its definition._ |
+| Student Member Count | El número de individuals del reasoning que son student. | _How many individuals are a Student: stated, concluded or by its definition._ |
+| Teacher Member Count | El número de individuals del reasoning que son teacher. | _How many individuals are a Teacher: stated, concluded or by its definition._ |
 | Count of Stated Facts | Calculado como el attends links stated count más el individuals stated count más el is ancestor of links stated count más el is classmate of links stated count más el is friend of links stated count más el is grandparent of links stated count más el is parent of links stated count más el is sibling of links stated count más el is spouse of links stated count más el plays at links stated count más el teaches links stated count. | _How many facts are stated._ |
 | Count of Conclusions | Calculado como el attends links conclusion count más el individuals conclusion count más el is ancestor of links conclusion count más el is classmate of links conclusion count más el is friend of links conclusion count más el is grandparent of links conclusion count más el is parent of links conclusion count más el is sibling of links conclusion count más el is spouse of links conclusion count más el plays at links conclusion count más el teaches links conclusion count. | _How many facts hold that nobody stated, each counted once._ |
 | Count of Contradictions | Igual a is parent of links contradiction count. | _How many times two disjoint properties, or two disjoint classes, both hold._ |
@@ -590,9 +599,9 @@ _ƒ indica una columna calculada._
 <details open>
 <summary>Datos de ejemplo</summary>
 
-| Inverse is on | Symmetric is on | Subproperty is on | Chain is on | Transitive is on | Domain Range is on | Subclass is on | Disjoint is on | Attends is in | Is Ancestor of is in | Is Child of is in | Is Classmate of is in | Is Friend of is in | Is Grandparent of is in | Is Parent of is in | Is Sibling of is in | Is Spouse of is in | Plays At is in | Teaches is in | Bandstand Class is in | Big School Class is in | Big School Student Class is in | Building Class is in | Empty Building Class is in | Person Class is in | School Class is in | Student Class is in | Teacher Class is in | Clock Instant | Clock Set At | Clock is Running | Clock Speed | World Now ƒ | Big School Min Size | Attends Links Conclusion Count ƒ | Attends Links Stated Count ƒ | Individuals Conclusion Count ƒ | Individuals Stated Count ƒ | Is Ancestor of Links Conclusion Count ƒ | Is Ancestor of Links Stated Count ƒ | Is Classmate of Links Conclusion Count ƒ | Is Classmate of Links Stated Count ƒ | Is Friend of Links Conclusion Count ƒ | Is Friend of Links Stated Count ƒ | Is Grandparent of Links Conclusion Count ƒ | Is Grandparent of Links Stated Count ƒ | Is Parent of Links Conclusion Count ƒ | Is Parent of Links Contradiction Count ƒ | Is Parent of Links Stated Count ƒ | Is Sibling of Links Conclusion Count ƒ | Is Sibling of Links Stated Count ƒ | Is Spouse of Links Conclusion Count ƒ | Is Spouse of Links Stated Count ƒ | Plays At Links Conclusion Count ƒ | Plays At Links Stated Count ƒ | Teaches Links Conclusion Count ƒ | Teaches Links Stated Count ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Violations ƒ | Is Consistent ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| true | true | true | true | true | true | true | true | true | false | true | false | true | false | true | true | true | false | false | true | true | true | true | true | true | true | true | true | 2026-12-20T12:00:00Z | 2026-12-20T12:00:00Z | true | 1 | — | 3 | 0 | 4 | 18 | 15 | 0 | 0 | 0 | 0 | 3 | 3 | 0 | 0 | 4 | 0 | 4 | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 28 | 27 | 0 | 0 | true |
+| Inverse is on | Symmetric is on | Subproperty is on | Chain is on | Transitive is on | Domain Range is on | Subclass is on | Disjoint is on | Attends is in | Is Ancestor of is in | Is Child of is in | Is Classmate of is in | Is Friend of is in | Is Grandparent of is in | Is Parent of is in | Is Sibling of is in | Is Spouse of is in | Plays At is in | Teaches is in | Bandstand Class is in | Big School Class is in | Big School Student Class is in | Building Class is in | Empty Building Class is in | Person Class is in | School Class is in | Student Class is in | Teacher Class is in | Clock Instant | Clock Set At | Clock is Running | Clock Speed | World Now ƒ | Big School Min Size | Attends Links Conclusion Count ƒ | Attends Links Stated Count ƒ | Individuals Conclusion Count ƒ | Individuals Stated Count ƒ | Is Ancestor of Links Conclusion Count ƒ | Is Ancestor of Links Stated Count ƒ | Is Classmate of Links Conclusion Count ƒ | Is Classmate of Links Stated Count ƒ | Is Friend of Links Conclusion Count ƒ | Is Friend of Links Stated Count ƒ | Is Grandparent of Links Conclusion Count ƒ | Is Grandparent of Links Stated Count ƒ | Is Parent of Links Conclusion Count ƒ | Is Parent of Links Contradiction Count ƒ | Is Parent of Links Stated Count ƒ | Is Sibling of Links Conclusion Count ƒ | Is Sibling of Links Stated Count ƒ | Is Spouse of Links Conclusion Count ƒ | Is Spouse of Links Stated Count ƒ | Plays At Links Conclusion Count ƒ | Plays At Links Stated Count ƒ | Teaches Links Conclusion Count ƒ | Teaches Links Stated Count ƒ | Bandstand Member Count ƒ | Big School Member Count ƒ | Big School Student Member Count ƒ | Building Member Count ƒ | Empty Building Member Count ƒ | Person Member Count ƒ | School Member Count ƒ | Student Member Count ƒ | Teacher Member Count ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Violations ƒ | Is Consistent ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| true | true | true | true | true | true | true | true | true | false | true | false | true | false | true | true | true | false | false | true | true | true | true | true | true | true | true | true | 2026-12-20T12:00:00Z | 2026-12-20T12:00:00Z | true | 1 | — | 3 | 0 | 4 | 18 | 15 | 0 | 0 | 0 | 0 | 3 | 3 | 0 | 0 | 4 | 0 | 4 | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 1 | 1 | 4 | 1 | 0 | 8 | 1 | 4 | 1 | 28 | 27 | 0 | 0 | true |
 
 _ƒ indica una columna calculada._
 
@@ -960,26 +969,35 @@ tosca — una señal para una reescritura opcional, no un defecto._
 | **DR-201 Plays At Links Stated Count** | Un reasoning: plays at links stated count es el total de stated count entre los plays at links relacionados con el reasoning. |
 | **DR-202 Teaches Links Conclusion Count** | Un reasoning: teaches links conclusion count es el total de conclusion count entre los teaches links relacionados con el reasoning. |
 | **DR-203 Teaches Links Stated Count** | Un reasoning: teaches links stated count es el total de stated count entre los teaches links relacionados con el reasoning. |
-| **DR-204 Count of Stated Facts** | Un reasoning: count of stated facts se calcula como el attends links stated count más el individuals stated count más el is ancestor of links stated count más el is classmate of links stated count más el is friend of links stated count más el is grandparent of links stated count más el is parent of links stated count más el is sibling of links stated count más el is spouse of links stated count más el plays at links stated count más el teaches links stated count. |
-| **DR-205 Count of Conclusions** | Un reasoning: count of conclusions se calcula como el attends links conclusion count más el individuals conclusion count más el is ancestor of links conclusion count más el is classmate of links conclusion count más el is friend of links conclusion count más el is grandparent of links conclusion count más el is parent of links conclusion count más el is sibling of links conclusion count más el is spouse of links conclusion count más el plays at links conclusion count más el teaches links conclusion count. |
-| **DR-206 Count of Contradictions** | Un reasoning: count of contradictions es igual a is parent of links contradiction count. |
-| **DR-207 Count of Violations** | Un reasoning: count of violations se calcula como 0. |
-| **DR-208 Is Consistent** | Un reasoning se considera consistent si se cumple todo lo siguiente: el count of contradictions es 0 y el count of violations es 0. |
-| **DR-209 Name** | Un is grandparent of paths: name se calcula como el path start label, seguido de « is grandparent of », seguido de el path end label, seguido de « through », seguido de el middle label. |
-| **DR-210 Path Start** | Un is grandparent of paths: path start es el subject del upper vinculado. |
-| **DR-211 Middle** | Un is grandparent of paths: middle es el object del upper vinculado. |
-| **DR-212 Lower Start** | Un is grandparent of paths: lower start es el subject del lower vinculado. |
-| **DR-213 Path End** | Un is grandparent of paths: path end es el object del lower vinculado. |
-| **DR-214 Upper Holds** | Un is grandparent of paths: upper holds es verdadero cuando el upper vinculado es un parent of holds. |
-| **DR-215 Lower Holds** | Un is grandparent of paths: lower holds es verdadero cuando el lower vinculado es un parent of holds. |
-| **DR-216 Meets** | Un is grandparent of paths se considera que cumple: si se cumple todo lo siguiente: el middle es el lower start y el path start no es el path end. |
-| **DR-217 Chain is on** | Un is grandparent of paths: chain is on es verdadero cuando el reasoning vinculado es on. |
-| **DR-218 Holds** | Un is grandparent of paths se considera que cumple: si se cumple todo lo siguiente: el indicador «meets» está activado; el indicador «chain is on» está activado; el indicador «upper holds» está activado; y el indicador «lower holds» está activado. |
-| **DR-219 Is Grandparent of is in** | Un is grandparent of paths: is grandparent of is in es verdadero cuando el reasoning vinculado es un grandparent of is in. |
-| **DR-220 Is Grandparent of Holds** | Un is grandparent of paths se considera un grandparent of holds si se cumple todo lo siguiente: el indicador «holds» está activado y el indicador «grandparent of is in» está activado. |
-| **DR-221 Path Start Label** | Un is grandparent of paths: path start label es el subject label del upper vinculado. |
-| **DR-222 Middle Label** | Un is grandparent of paths: middle label es el object label del upper vinculado. |
-| **DR-223 Path End Label** | Un is grandparent of paths: path end label es el object label del lower vinculado. |
+| **DR-204 Bandstand Member Count** | Un reasoning: bandstand member count es el número de individuals del reasoning que son bandstand. |
+| **DR-205 Big School Member Count** | Un reasoning: big school member count es el número de individuals del reasoning que son big school. |
+| **DR-206 Big School Student Member Count** | Un reasoning: big school student member count es el número de individuals del reasoning que son big school student. |
+| **DR-207 Building Member Count** | Un reasoning: building member count es el número de individuals del reasoning que son building. |
+| **DR-208 Empty Building Member Count** | Un reasoning: empty building member count es el número de individuals del reasoning que son empty building. |
+| **DR-209 Person Member Count** | Un reasoning: person member count es el número de individuals del reasoning que son person. |
+| **DR-210 School Member Count** | Un reasoning: school member count es el número de individuals del reasoning que son school. |
+| **DR-211 Student Member Count** | Un reasoning: student member count es el número de individuals del reasoning que son student. |
+| **DR-212 Teacher Member Count** | Un reasoning: teacher member count es el número de individuals del reasoning que son teacher. |
+| **DR-213 Count of Stated Facts** | Un reasoning: count of stated facts se calcula como el attends links stated count más el individuals stated count más el is ancestor of links stated count más el is classmate of links stated count más el is friend of links stated count más el is grandparent of links stated count más el is parent of links stated count más el is sibling of links stated count más el is spouse of links stated count más el plays at links stated count más el teaches links stated count. |
+| **DR-214 Count of Conclusions** | Un reasoning: count of conclusions se calcula como el attends links conclusion count más el individuals conclusion count más el is ancestor of links conclusion count más el is classmate of links conclusion count más el is friend of links conclusion count más el is grandparent of links conclusion count más el is parent of links conclusion count más el is sibling of links conclusion count más el is spouse of links conclusion count más el plays at links conclusion count más el teaches links conclusion count. |
+| **DR-215 Count of Contradictions** | Un reasoning: count of contradictions es igual a is parent of links contradiction count. |
+| **DR-216 Count of Violations** | Un reasoning: count of violations se calcula como 0. |
+| **DR-217 Is Consistent** | Un reasoning se considera consistent si se cumple todo lo siguiente: el count of contradictions es 0 y el count of violations es 0. |
+| **DR-218 Name** | Un is grandparent of paths: name se calcula como el path start label, seguido de « is grandparent of », seguido de el path end label, seguido de « through », seguido de el middle label. |
+| **DR-219 Path Start** | Un is grandparent of paths: path start es el subject del upper vinculado. |
+| **DR-220 Middle** | Un is grandparent of paths: middle es el object del upper vinculado. |
+| **DR-221 Lower Start** | Un is grandparent of paths: lower start es el subject del lower vinculado. |
+| **DR-222 Path End** | Un is grandparent of paths: path end es el object del lower vinculado. |
+| **DR-223 Upper Holds** | Un is grandparent of paths: upper holds es verdadero cuando el upper vinculado es un parent of holds. |
+| **DR-224 Lower Holds** | Un is grandparent of paths: lower holds es verdadero cuando el lower vinculado es un parent of holds. |
+| **DR-225 Meets** | Un is grandparent of paths se considera que cumple: si se cumple todo lo siguiente: el middle es el lower start y el path start no es el path end. |
+| **DR-226 Chain is on** | Un is grandparent of paths: chain is on es verdadero cuando el reasoning vinculado es on. |
+| **DR-227 Holds** | Un is grandparent of paths se considera que cumple: si se cumple todo lo siguiente: el indicador «meets» está activado; el indicador «chain is on» está activado; el indicador «upper holds» está activado; y el indicador «lower holds» está activado. |
+| **DR-228 Is Grandparent of is in** | Un is grandparent of paths: is grandparent of is in es verdadero cuando el reasoning vinculado es un grandparent of is in. |
+| **DR-229 Is Grandparent of Holds** | Un is grandparent of paths se considera un grandparent of holds si se cumple todo lo siguiente: el indicador «holds» está activado y el indicador «grandparent of is in» está activado. |
+| **DR-230 Path Start Label** | Un is grandparent of paths: path start label es el subject label del upper vinculado. |
+| **DR-231 Middle Label** | Un is grandparent of paths: middle label es el object label del upper vinculado. |
+| **DR-232 Path End Label** | Un is grandparent of paths: path end label es el object label del lower vinculado. |
 
 ## 5 Trazabilidad al esquema
 
@@ -1191,6 +1209,15 @@ la misma lógica que almacena el libro de reglas, escrita para un lector de nego
 | **Reasoning.PlaysAtLinksStatedCount** | agregado | `Sum(PlaysAtLinks.StatedCount via Reasoning)` |
 | **Reasoning.TeachesLinksConclusionCount** | agregado | `Sum(TeachesLinks.ConclusionCount via Reasoning)` |
 | **Reasoning.TeachesLinksStatedCount** | agregado | `Sum(TeachesLinks.StatedCount via Reasoning)` |
+| **Reasoning.BandstandMemberCount** | agregado | `Count(Individuals via Reasoning)` |
+| **Reasoning.BigSchoolMemberCount** | agregado | `Count(Individuals via Reasoning)` |
+| **Reasoning.BigSchoolStudentMemberCount** | agregado | `Count(Individuals via Reasoning)` |
+| **Reasoning.BuildingMemberCount** | agregado | `Count(Individuals via Reasoning)` |
+| **Reasoning.EmptyBuildingMemberCount** | agregado | `Count(Individuals via Reasoning)` |
+| **Reasoning.PersonMemberCount** | agregado | `Count(Individuals via Reasoning)` |
+| **Reasoning.SchoolMemberCount** | agregado | `Count(Individuals via Reasoning)` |
+| **Reasoning.StudentMemberCount** | agregado | `Count(Individuals via Reasoning)` |
+| **Reasoning.TeacherMemberCount** | agregado | `Count(Individuals via Reasoning)` |
 | **Reasoning.CountOfStatedFacts** | fórmula | `AttendsLinksStatedCount + IndividualsStatedCount + IsAncestorOfLinksStatedCount + IsClassmateOfLinksStatedCount + IsFriendOfLinksStatedCount + IsGrandparentOfLinksStatedCount + IsParentOfLinksStatedCount + IsSiblingOfLinksStatedCount + IsSpouseOfLinksStatedCount + PlaysAtLinksStatedCount + TeachesLinksStatedCount` |
 | **Reasoning.CountOfConclusions** | fórmula | `AttendsLinksConclusionCount + IndividualsConclusionCount + IsAncestorOfLinksConclusionCount + IsClassmateOfLinksConclusionCount + IsFriendOfLinksConclusionCount + IsGrandparentOfLinksConclusionCount + IsParentOfLinksConclusionCount + IsSiblingOfLinksConclusionCount + IsSpouseOfLinksConclusionCount + PlaysAtLinksConclusionCount + TeachesLinksConclusionCount` |
 | **Reasoning.CountOfContradictions** | fórmula | `IsParentOfLinksContradictionCount` |

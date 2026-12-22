@@ -143,6 +143,15 @@ BEGIN
   DELETE FROM erb_memo_reasoning_plays_at_links_stated_count;
   DELETE FROM erb_memo_reasoning_teaches_links_conclusion_count;
   DELETE FROM erb_memo_reasoning_teaches_links_stated_count;
+  DELETE FROM erb_memo_reasoning_bandstand_member_count;
+  DELETE FROM erb_memo_reasoning_big_school_member_count;
+  DELETE FROM erb_memo_reasoning_big_school_student_member_count;
+  DELETE FROM erb_memo_reasoning_building_member_count;
+  DELETE FROM erb_memo_reasoning_empty_building_member_count;
+  DELETE FROM erb_memo_reasoning_person_member_count;
+  DELETE FROM erb_memo_reasoning_school_member_count;
+  DELETE FROM erb_memo_reasoning_student_member_count;
+  DELETE FROM erb_memo_reasoning_teacher_member_count;
   DELETE FROM erb_memo_is_grandparent_of_paths_path_start;
   DELETE FROM erb_memo_is_grandparent_of_paths_middle;
   DELETE FROM erb_memo_is_grandparent_of_paths_lower_start;
@@ -282,6 +291,15 @@ BEGIN
   INSERT INTO erb_memo_reasoning_plays_at_links_stated_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_plays_at_links_stated_count__compute(c.reasoning_id) FROM reasoning c;
   INSERT INTO erb_memo_reasoning_teaches_links_conclusion_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_teaches_links_conclusion_count__compute(c.reasoning_id) FROM reasoning c;
   INSERT INTO erb_memo_reasoning_teaches_links_stated_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_teaches_links_stated_count__compute(c.reasoning_id) FROM reasoning c;
+  INSERT INTO erb_memo_reasoning_bandstand_member_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_bandstand_member_count__compute(c.reasoning_id) FROM reasoning c;
+  INSERT INTO erb_memo_reasoning_big_school_member_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_big_school_member_count__compute(c.reasoning_id) FROM reasoning c;
+  INSERT INTO erb_memo_reasoning_big_school_student_member_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_big_school_student_member_count__compute(c.reasoning_id) FROM reasoning c;
+  INSERT INTO erb_memo_reasoning_building_member_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_building_member_count__compute(c.reasoning_id) FROM reasoning c;
+  INSERT INTO erb_memo_reasoning_empty_building_member_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_empty_building_member_count__compute(c.reasoning_id) FROM reasoning c;
+  INSERT INTO erb_memo_reasoning_person_member_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_person_member_count__compute(c.reasoning_id) FROM reasoning c;
+  INSERT INTO erb_memo_reasoning_school_member_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_school_member_count__compute(c.reasoning_id) FROM reasoning c;
+  INSERT INTO erb_memo_reasoning_student_member_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_student_member_count__compute(c.reasoning_id) FROM reasoning c;
+  INSERT INTO erb_memo_reasoning_teacher_member_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_teacher_member_count__compute(c.reasoning_id) FROM reasoning c;
   INSERT INTO erb_memo_is_grandparent_of_paths_path_start(id, val) SELECT c.is_grandparent_of_paths_id::text, calc_is_grandparent_of_paths_path_start__compute(c.is_grandparent_of_paths_id) FROM is_grandparent_of_paths c;
   INSERT INTO erb_memo_is_grandparent_of_paths_middle(id, val) SELECT c.is_grandparent_of_paths_id::text, calc_is_grandparent_of_paths_middle__compute(c.is_grandparent_of_paths_id) FROM is_grandparent_of_paths c;
   INSERT INTO erb_memo_is_grandparent_of_paths_lower_start(id, val) SELECT c.is_grandparent_of_paths_id::text, calc_is_grandparent_of_paths_lower_start__compute(c.is_grandparent_of_paths_id) FROM is_grandparent_of_paths c;
@@ -684,6 +702,33 @@ BEGIN
   END IF;
   IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'reasoning.teaches_links_stated_count') THEN
     INSERT INTO erb_memo_reasoning_teaches_links_stated_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_teaches_links_stated_count__compute(c.reasoning_id) FROM reasoning c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_reasoning_teaches_links_stated_count m WHERE m.id = c.reasoning_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'reasoning.bandstand_member_count') THEN
+    INSERT INTO erb_memo_reasoning_bandstand_member_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_bandstand_member_count__compute(c.reasoning_id) FROM reasoning c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_reasoning_bandstand_member_count m WHERE m.id = c.reasoning_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'reasoning.big_school_member_count') THEN
+    INSERT INTO erb_memo_reasoning_big_school_member_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_big_school_member_count__compute(c.reasoning_id) FROM reasoning c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_reasoning_big_school_member_count m WHERE m.id = c.reasoning_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'reasoning.big_school_student_member_count') THEN
+    INSERT INTO erb_memo_reasoning_big_school_student_member_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_big_school_student_member_count__compute(c.reasoning_id) FROM reasoning c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_reasoning_big_school_student_member_count m WHERE m.id = c.reasoning_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'reasoning.building_member_count') THEN
+    INSERT INTO erb_memo_reasoning_building_member_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_building_member_count__compute(c.reasoning_id) FROM reasoning c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_reasoning_building_member_count m WHERE m.id = c.reasoning_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'reasoning.empty_building_member_count') THEN
+    INSERT INTO erb_memo_reasoning_empty_building_member_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_empty_building_member_count__compute(c.reasoning_id) FROM reasoning c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_reasoning_empty_building_member_count m WHERE m.id = c.reasoning_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'reasoning.person_member_count') THEN
+    INSERT INTO erb_memo_reasoning_person_member_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_person_member_count__compute(c.reasoning_id) FROM reasoning c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_reasoning_person_member_count m WHERE m.id = c.reasoning_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'reasoning.school_member_count') THEN
+    INSERT INTO erb_memo_reasoning_school_member_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_school_member_count__compute(c.reasoning_id) FROM reasoning c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_reasoning_school_member_count m WHERE m.id = c.reasoning_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'reasoning.student_member_count') THEN
+    INSERT INTO erb_memo_reasoning_student_member_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_student_member_count__compute(c.reasoning_id) FROM reasoning c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_reasoning_student_member_count m WHERE m.id = c.reasoning_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'reasoning.teacher_member_count') THEN
+    INSERT INTO erb_memo_reasoning_teacher_member_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_teacher_member_count__compute(c.reasoning_id) FROM reasoning c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_reasoning_teacher_member_count m WHERE m.id = c.reasoning_id::text);
   END IF;
   IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'is_grandparent_of_paths.path_start') THEN
     INSERT INTO erb_memo_is_grandparent_of_paths_path_start(id, val) SELECT c.is_grandparent_of_paths_id::text, calc_is_grandparent_of_paths_path_start__compute(c.is_grandparent_of_paths_id) FROM is_grandparent_of_paths c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_is_grandparent_of_paths_path_start m WHERE m.id = c.is_grandparent_of_paths_id::text);

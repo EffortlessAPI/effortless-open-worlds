@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="/ticket.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Deliveries</title>
+<link rel="stylesheet" href="deliveries.css">
+<script>if (self !== top) { document.documentElement.classList.add('in-frame'); }</script>
+</head>
+<!-- The Deliveries, a visualizer of a world that has deliveries on its clock: each delivery is a small state machine (on its way, due soon, past due, arrived, left),
+     drawn as its states and the moves between them, the state it is in lit, and edited on the picture (how soon "due soon" starts, that it arrived, that it left).
+     It reads GET /api/world through the Kitchen's plan.js (the terms are the catalog's: GET /api/visualizers/Deliveries) and writes through POST /api/world/edit.
+     Every word is a WorldTexts row (deliveries-*). -->
+<body>
+<header>
+  <h1 id="title"></h1>
+  <p id="lede" class="lede"></p>
+  <p id="message" role="status"></p>
+</header>
+<main id="machines"></main>
+<script type="module" src="deliveries.js"></script>
+</body>
+</html>

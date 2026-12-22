@@ -4497,6 +4497,249 @@ effortless-open-worlds-with-a-rulebook-underneath-shapes:Reasoning_TeachesLinksS
             }
         """ ;
     ] .
+effortless-open-worlds-with-a-rulebook-underneath-shapes:Reasoning_BandstandMemberCount a sh:NodeShape ;
+    sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:Reasoning ;
+    sh:order 3 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Reasoning_BandstandMemberCount" ;
+        sh:construct """
+            PREFIX effortless-open-worlds-with-a-rulebook-underneath: <https://example.org/effortless-open-worlds-with-a-rulebook-underneath#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
+            CONSTRUCT {
+                $this effortless-open-worlds-with-a-rulebook-underneath:bandstandMemberCount ?_result .
+            }
+            WHERE {
+    $this a effortless-open-worlds-with-a-rulebook-underneath:Reasoning .
+                OPTIONAL {
+                    SELECT $this (COUNT(?child) AS ?_agg1) WHERE {
+                        $this a effortless-open-worlds-with-a-rulebook-underneath:Reasoning .
+                    ?child a effortless-open-worlds-with-a-rulebook-underneath:Individuals .
+                    ?child effortless-open-worlds-with-a-rulebook-underneath:reasoning $this .
+                    OPTIONAL { ?child effortless-open-worlds-with-a-rulebook-underneath:isBandstand ?c2 . OPTIONAL { ?c2 erb:key ?c2__key . } }
+                    FILTER(BOUND(?c2) && ?c2 = true)
+                    } GROUP BY $this
+                }
+                BIND(COALESCE(?_agg1, 0) AS ?_result)
+            }
+        """ ;
+    ] .
+effortless-open-worlds-with-a-rulebook-underneath-shapes:Reasoning_BigSchoolMemberCount a sh:NodeShape ;
+    sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:Reasoning ;
+    sh:order 9 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Reasoning_BigSchoolMemberCount" ;
+        sh:construct """
+            PREFIX effortless-open-worlds-with-a-rulebook-underneath: <https://example.org/effortless-open-worlds-with-a-rulebook-underneath#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
+            CONSTRUCT {
+                $this effortless-open-worlds-with-a-rulebook-underneath:bigSchoolMemberCount ?_result .
+            }
+            WHERE {
+    $this a effortless-open-worlds-with-a-rulebook-underneath:Reasoning .
+                OPTIONAL {
+                    SELECT $this (COUNT(?child) AS ?_agg1) WHERE {
+                        $this a effortless-open-worlds-with-a-rulebook-underneath:Reasoning .
+                    ?child a effortless-open-worlds-with-a-rulebook-underneath:Individuals .
+                    ?child effortless-open-worlds-with-a-rulebook-underneath:reasoning $this .
+                    OPTIONAL { ?child effortless-open-worlds-with-a-rulebook-underneath:isBigSchool ?c2 . OPTIONAL { ?c2 erb:key ?c2__key . } }
+                    FILTER(BOUND(?c2) && ?c2 = true)
+                    } GROUP BY $this
+                }
+                BIND(COALESCE(?_agg1, 0) AS ?_result)
+            }
+        """ ;
+    ] .
+effortless-open-worlds-with-a-rulebook-underneath-shapes:Reasoning_BigSchoolStudentMemberCount a sh:NodeShape ;
+    sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:Reasoning ;
+    sh:order 12 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Reasoning_BigSchoolStudentMemberCount" ;
+        sh:construct """
+            PREFIX effortless-open-worlds-with-a-rulebook-underneath: <https://example.org/effortless-open-worlds-with-a-rulebook-underneath#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
+            CONSTRUCT {
+                $this effortless-open-worlds-with-a-rulebook-underneath:bigSchoolStudentMemberCount ?_result .
+            }
+            WHERE {
+    $this a effortless-open-worlds-with-a-rulebook-underneath:Reasoning .
+                OPTIONAL {
+                    SELECT $this (COUNT(?child) AS ?_agg1) WHERE {
+                        $this a effortless-open-worlds-with-a-rulebook-underneath:Reasoning .
+                    ?child a effortless-open-worlds-with-a-rulebook-underneath:Individuals .
+                    ?child effortless-open-worlds-with-a-rulebook-underneath:reasoning $this .
+                    OPTIONAL { ?child effortless-open-worlds-with-a-rulebook-underneath:isBigSchoolStudent ?c2 . OPTIONAL { ?c2 erb:key ?c2__key . } }
+                    FILTER(BOUND(?c2) && ?c2 = true)
+                    } GROUP BY $this
+                }
+                BIND(COALESCE(?_agg1, 0) AS ?_result)
+            }
+        """ ;
+    ] .
+effortless-open-worlds-with-a-rulebook-underneath-shapes:Reasoning_BuildingMemberCount a sh:NodeShape ;
+    sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:Reasoning ;
+    sh:order 8 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Reasoning_BuildingMemberCount" ;
+        sh:construct """
+            PREFIX effortless-open-worlds-with-a-rulebook-underneath: <https://example.org/effortless-open-worlds-with-a-rulebook-underneath#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
+            CONSTRUCT {
+                $this effortless-open-worlds-with-a-rulebook-underneath:buildingMemberCount ?_result .
+            }
+            WHERE {
+    $this a effortless-open-worlds-with-a-rulebook-underneath:Reasoning .
+                OPTIONAL {
+                    SELECT $this (COUNT(?child) AS ?_agg1) WHERE {
+                        $this a effortless-open-worlds-with-a-rulebook-underneath:Reasoning .
+                    ?child a effortless-open-worlds-with-a-rulebook-underneath:Individuals .
+                    ?child effortless-open-worlds-with-a-rulebook-underneath:reasoning $this .
+                    OPTIONAL { ?child effortless-open-worlds-with-a-rulebook-underneath:isBuilding ?c2 . OPTIONAL { ?c2 erb:key ?c2__key . } }
+                    FILTER(BOUND(?c2) && ?c2 = true)
+                    } GROUP BY $this
+                }
+                BIND(COALESCE(?_agg1, 0) AS ?_result)
+            }
+        """ ;
+    ] .
+effortless-open-worlds-with-a-rulebook-underneath-shapes:Reasoning_EmptyBuildingMemberCount a sh:NodeShape ;
+    sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:Reasoning ;
+    sh:order 9 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Reasoning_EmptyBuildingMemberCount" ;
+        sh:construct """
+            PREFIX effortless-open-worlds-with-a-rulebook-underneath: <https://example.org/effortless-open-worlds-with-a-rulebook-underneath#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
+            CONSTRUCT {
+                $this effortless-open-worlds-with-a-rulebook-underneath:emptyBuildingMemberCount ?_result .
+            }
+            WHERE {
+    $this a effortless-open-worlds-with-a-rulebook-underneath:Reasoning .
+                OPTIONAL {
+                    SELECT $this (COUNT(?child) AS ?_agg1) WHERE {
+                        $this a effortless-open-worlds-with-a-rulebook-underneath:Reasoning .
+                    ?child a effortless-open-worlds-with-a-rulebook-underneath:Individuals .
+                    ?child effortless-open-worlds-with-a-rulebook-underneath:reasoning $this .
+                    OPTIONAL { ?child effortless-open-worlds-with-a-rulebook-underneath:isEmptyBuilding ?c2 . OPTIONAL { ?c2 erb:key ?c2__key . } }
+                    FILTER(BOUND(?c2) && ?c2 = true)
+                    } GROUP BY $this
+                }
+                BIND(COALESCE(?_agg1, 0) AS ?_result)
+            }
+        """ ;
+    ] .
+effortless-open-worlds-with-a-rulebook-underneath-shapes:Reasoning_PersonMemberCount a sh:NodeShape ;
+    sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:Reasoning ;
+    sh:order 8 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Reasoning_PersonMemberCount" ;
+        sh:construct """
+            PREFIX effortless-open-worlds-with-a-rulebook-underneath: <https://example.org/effortless-open-worlds-with-a-rulebook-underneath#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
+            CONSTRUCT {
+                $this effortless-open-worlds-with-a-rulebook-underneath:personMemberCount ?_result .
+            }
+            WHERE {
+    $this a effortless-open-worlds-with-a-rulebook-underneath:Reasoning .
+                OPTIONAL {
+                    SELECT $this (COUNT(?child) AS ?_agg1) WHERE {
+                        $this a effortless-open-worlds-with-a-rulebook-underneath:Reasoning .
+                    ?child a effortless-open-worlds-with-a-rulebook-underneath:Individuals .
+                    ?child effortless-open-worlds-with-a-rulebook-underneath:reasoning $this .
+                    OPTIONAL { ?child effortless-open-worlds-with-a-rulebook-underneath:isPerson ?c2 . OPTIONAL { ?c2 erb:key ?c2__key . } }
+                    FILTER(BOUND(?c2) && ?c2 = true)
+                    } GROUP BY $this
+                }
+                BIND(COALESCE(?_agg1, 0) AS ?_result)
+            }
+        """ ;
+    ] .
+effortless-open-worlds-with-a-rulebook-underneath-shapes:Reasoning_SchoolMemberCount a sh:NodeShape ;
+    sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:Reasoning ;
+    sh:order 6 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Reasoning_SchoolMemberCount" ;
+        sh:construct """
+            PREFIX effortless-open-worlds-with-a-rulebook-underneath: <https://example.org/effortless-open-worlds-with-a-rulebook-underneath#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
+            CONSTRUCT {
+                $this effortless-open-worlds-with-a-rulebook-underneath:schoolMemberCount ?_result .
+            }
+            WHERE {
+    $this a effortless-open-worlds-with-a-rulebook-underneath:Reasoning .
+                OPTIONAL {
+                    SELECT $this (COUNT(?child) AS ?_agg1) WHERE {
+                        $this a effortless-open-worlds-with-a-rulebook-underneath:Reasoning .
+                    ?child a effortless-open-worlds-with-a-rulebook-underneath:Individuals .
+                    ?child effortless-open-worlds-with-a-rulebook-underneath:reasoning $this .
+                    OPTIONAL { ?child effortless-open-worlds-with-a-rulebook-underneath:isSchool ?c2 . OPTIONAL { ?c2 erb:key ?c2__key . } }
+                    FILTER(BOUND(?c2) && ?c2 = true)
+                    } GROUP BY $this
+                }
+                BIND(COALESCE(?_agg1, 0) AS ?_result)
+            }
+        """ ;
+    ] .
+effortless-open-worlds-with-a-rulebook-underneath-shapes:Reasoning_StudentMemberCount a sh:NodeShape ;
+    sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:Reasoning ;
+    sh:order 6 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Reasoning_StudentMemberCount" ;
+        sh:construct """
+            PREFIX effortless-open-worlds-with-a-rulebook-underneath: <https://example.org/effortless-open-worlds-with-a-rulebook-underneath#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
+            CONSTRUCT {
+                $this effortless-open-worlds-with-a-rulebook-underneath:studentMemberCount ?_result .
+            }
+            WHERE {
+    $this a effortless-open-worlds-with-a-rulebook-underneath:Reasoning .
+                OPTIONAL {
+                    SELECT $this (COUNT(?child) AS ?_agg1) WHERE {
+                        $this a effortless-open-worlds-with-a-rulebook-underneath:Reasoning .
+                    ?child a effortless-open-worlds-with-a-rulebook-underneath:Individuals .
+                    ?child effortless-open-worlds-with-a-rulebook-underneath:reasoning $this .
+                    OPTIONAL { ?child effortless-open-worlds-with-a-rulebook-underneath:isStudent ?c2 . OPTIONAL { ?c2 erb:key ?c2__key . } }
+                    FILTER(BOUND(?c2) && ?c2 = true)
+                    } GROUP BY $this
+                }
+                BIND(COALESCE(?_agg1, 0) AS ?_result)
+            }
+        """ ;
+    ] .
+effortless-open-worlds-with-a-rulebook-underneath-shapes:Reasoning_TeacherMemberCount a sh:NodeShape ;
+    sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:Reasoning ;
+    sh:order 3 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Reasoning_TeacherMemberCount" ;
+        sh:construct """
+            PREFIX effortless-open-worlds-with-a-rulebook-underneath: <https://example.org/effortless-open-worlds-with-a-rulebook-underneath#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
+            CONSTRUCT {
+                $this effortless-open-worlds-with-a-rulebook-underneath:teacherMemberCount ?_result .
+            }
+            WHERE {
+    $this a effortless-open-worlds-with-a-rulebook-underneath:Reasoning .
+                OPTIONAL {
+                    SELECT $this (COUNT(?child) AS ?_agg1) WHERE {
+                        $this a effortless-open-worlds-with-a-rulebook-underneath:Reasoning .
+                    ?child a effortless-open-worlds-with-a-rulebook-underneath:Individuals .
+                    ?child effortless-open-worlds-with-a-rulebook-underneath:reasoning $this .
+                    OPTIONAL { ?child effortless-open-worlds-with-a-rulebook-underneath:isTeacher ?c2 . OPTIONAL { ?c2 erb:key ?c2__key . } }
+                    FILTER(BOUND(?c2) && ?c2 = true)
+                    } GROUP BY $this
+                }
+                BIND(COALESCE(?_agg1, 0) AS ?_result)
+            }
+        """ ;
+    ] .
 effortless-open-worlds-with-a-rulebook-underneath-shapes:Reasoning_CountOfStatedFacts a sh:NodeShape ;
     sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:Reasoning ;
     sh:order 5 ;
@@ -4855,4 +5098,4 @@ effortless-open-worlds-with-a-rulebook-underneath-shapes:isAncestorOfEdge a sh:N
         """ ;
     ] .
 
-# Generated 223 SHACL rules
+# Generated 232 SHACL rules

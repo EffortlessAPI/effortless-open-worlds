@@ -580,6 +580,15 @@ _ƒ 表示计算列。_
 | Plays At Links Stated Count | 与reasoning相关的所有“plays at links”的“stated count”的总和。 | _How many facts this row states, over every row of PlaysAtLinks._ |
 | Teaches Links Conclusion Count | 与reasoning相关的所有“teaches links”的“conclusion count”的总和。 | _How many conclusions are counted on this row, over every row of TeachesLinks._ |
 | Teaches Links Stated Count | 与reasoning相关的所有“teaches links”的“stated count”的总和。 | _How many facts this row states, over every row of TeachesLinks._ |
+| Bandstand Member Count | Reasoning的“individuals”中是“Bandstand”的数量。 | _How many individuals are a Bandstand: stated, concluded or by its definition._ |
+| Big School Member Count | Reasoning的“individuals”中是“Big School”的数量。 | _How many individuals are a BigSchool: stated, concluded or by its definition._ |
+| Big School Student Member Count | Reasoning的“individuals”中是“Big School Student”的数量。 | _How many individuals are a BigSchoolStudent: stated, concluded or by its definition._ |
+| Building Member Count | Reasoning的“individuals”中是“Building”的数量。 | _How many individuals are a Building: stated, concluded or by its definition._ |
+| Empty Building Member Count | Reasoning的“individuals”中是“Empty Building”的数量。 | _How many individuals are a EmptyBuilding: stated, concluded or by its definition._ |
+| Person Member Count | Reasoning的“individuals”中是“Person”的数量。 | _How many individuals are a Person: stated, concluded or by its definition._ |
+| School Member Count | Reasoning的“individuals”中是“School”的数量。 | _How many individuals are a School: stated, concluded or by its definition._ |
+| Student Member Count | Reasoning的“individuals”中是“Student”的数量。 | _How many individuals are a Student: stated, concluded or by its definition._ |
+| Teacher Member Count | Reasoning的“individuals”中是“Teacher”的数量。 | _How many individuals are a Teacher: stated, concluded or by its definition._ |
 | Count of Stated Facts | 按 attends links stated count加individuals stated count加is ancestor of links stated count加is classmate of links stated count加is friend of links stated count加is grandparent of links stated count加is parent of links stated count加is sibling of links stated count加is spouse of links stated count加plays at links stated count加teaches links stated count 计算。 | _How many facts are stated._ |
 | Count of Conclusions | 按 attends links conclusion count加individuals conclusion count加is ancestor of links conclusion count加is classmate of links conclusion count加is friend of links conclusion count加is grandparent of links conclusion count加is parent of links conclusion count加is sibling of links conclusion count加is spouse of links conclusion count加plays at links conclusion count加teaches links conclusion count 计算。 | _How many facts hold that nobody stated, each counted once._ |
 | Count of Contradictions | 与 is parent of links contradiction count 相同。 | _How many times two disjoint properties, or two disjoint classes, both hold._ |
@@ -589,9 +598,9 @@ _ƒ 表示计算列。_
 <details open>
 <summary>示例数据</summary>
 
-| Inverse is on | Symmetric is on | Subproperty is on | Chain is on | Transitive is on | Domain Range is on | Subclass is on | Disjoint is on | Attends is in | Is Ancestor of is in | Is Child of is in | Is Classmate of is in | Is Friend of is in | Is Grandparent of is in | Is Parent of is in | Is Sibling of is in | Is Spouse of is in | Plays At is in | Teaches is in | Bandstand Class is in | Big School Class is in | Big School Student Class is in | Building Class is in | Empty Building Class is in | Person Class is in | School Class is in | Student Class is in | Teacher Class is in | Clock Instant | Clock Set At | Clock is Running | Clock Speed | World Now ƒ | Big School Min Size | Attends Links Conclusion Count ƒ | Attends Links Stated Count ƒ | Individuals Conclusion Count ƒ | Individuals Stated Count ƒ | Is Ancestor of Links Conclusion Count ƒ | Is Ancestor of Links Stated Count ƒ | Is Classmate of Links Conclusion Count ƒ | Is Classmate of Links Stated Count ƒ | Is Friend of Links Conclusion Count ƒ | Is Friend of Links Stated Count ƒ | Is Grandparent of Links Conclusion Count ƒ | Is Grandparent of Links Stated Count ƒ | Is Parent of Links Conclusion Count ƒ | Is Parent of Links Contradiction Count ƒ | Is Parent of Links Stated Count ƒ | Is Sibling of Links Conclusion Count ƒ | Is Sibling of Links Stated Count ƒ | Is Spouse of Links Conclusion Count ƒ | Is Spouse of Links Stated Count ƒ | Plays At Links Conclusion Count ƒ | Plays At Links Stated Count ƒ | Teaches Links Conclusion Count ƒ | Teaches Links Stated Count ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Violations ƒ | Is Consistent ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| true | true | true | true | true | true | true | true | true | false | true | false | true | false | true | true | true | false | false | true | true | true | true | true | true | true | true | true | 2026-12-20T12:00:00Z | 2026-12-20T12:00:00Z | true | 1 | — | 3 | 0 | 4 | 18 | 15 | 0 | 0 | 0 | 0 | 3 | 3 | 0 | 0 | 4 | 0 | 4 | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 28 | 27 | 0 | 0 | true |
+| Inverse is on | Symmetric is on | Subproperty is on | Chain is on | Transitive is on | Domain Range is on | Subclass is on | Disjoint is on | Attends is in | Is Ancestor of is in | Is Child of is in | Is Classmate of is in | Is Friend of is in | Is Grandparent of is in | Is Parent of is in | Is Sibling of is in | Is Spouse of is in | Plays At is in | Teaches is in | Bandstand Class is in | Big School Class is in | Big School Student Class is in | Building Class is in | Empty Building Class is in | Person Class is in | School Class is in | Student Class is in | Teacher Class is in | Clock Instant | Clock Set At | Clock is Running | Clock Speed | World Now ƒ | Big School Min Size | Attends Links Conclusion Count ƒ | Attends Links Stated Count ƒ | Individuals Conclusion Count ƒ | Individuals Stated Count ƒ | Is Ancestor of Links Conclusion Count ƒ | Is Ancestor of Links Stated Count ƒ | Is Classmate of Links Conclusion Count ƒ | Is Classmate of Links Stated Count ƒ | Is Friend of Links Conclusion Count ƒ | Is Friend of Links Stated Count ƒ | Is Grandparent of Links Conclusion Count ƒ | Is Grandparent of Links Stated Count ƒ | Is Parent of Links Conclusion Count ƒ | Is Parent of Links Contradiction Count ƒ | Is Parent of Links Stated Count ƒ | Is Sibling of Links Conclusion Count ƒ | Is Sibling of Links Stated Count ƒ | Is Spouse of Links Conclusion Count ƒ | Is Spouse of Links Stated Count ƒ | Plays At Links Conclusion Count ƒ | Plays At Links Stated Count ƒ | Teaches Links Conclusion Count ƒ | Teaches Links Stated Count ƒ | Bandstand Member Count ƒ | Big School Member Count ƒ | Big School Student Member Count ƒ | Building Member Count ƒ | Empty Building Member Count ƒ | Person Member Count ƒ | School Member Count ƒ | Student Member Count ƒ | Teacher Member Count ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Violations ƒ | Is Consistent ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| true | true | true | true | true | true | true | true | true | false | true | false | true | false | true | true | true | false | false | true | true | true | true | true | true | true | true | true | 2026-12-20T12:00:00Z | 2026-12-20T12:00:00Z | true | 1 | — | 3 | 0 | 4 | 18 | 15 | 0 | 0 | 0 | 0 | 3 | 3 | 0 | 0 | 4 | 0 | 4 | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 1 | 1 | 4 | 1 | 0 | 8 | 1 | 4 | 1 | 28 | 27 | 0 | 0 | true |
 
 _ƒ 表示计算列。_
 
@@ -956,26 +965,35 @@ _所有语句都表达业务领域中的真理;它们既不是过程,也不是�
 | **DR-201 Plays At Links Stated Count** | reasoning的“plays at links stated count”为 与reasoning相关的所有“plays at links”的“stated count”的总和。 |
 | **DR-202 Teaches Links Conclusion Count** | reasoning的“teaches links conclusion count”为 与reasoning相关的所有“teaches links”的“conclusion count”的总和。 |
 | **DR-203 Teaches Links Stated Count** | reasoning的“teaches links stated count”为 与reasoning相关的所有“teaches links”的“stated count”的总和。 |
-| **DR-204 Count of Stated Facts** | reasoning的“count of stated facts”按 attends links stated count加individuals stated count加is ancestor of links stated count加is classmate of links stated count加is friend of links stated count加is grandparent of links stated count加is parent of links stated count加is sibling of links stated count加is spouse of links stated count加plays at links stated count加teaches links stated count 计算。 |
-| **DR-205 Count of Conclusions** | reasoning的“count of conclusions”按 attends links conclusion count加individuals conclusion count加is ancestor of links conclusion count加is classmate of links conclusion count加is friend of links conclusion count加is grandparent of links conclusion count加is parent of links conclusion count加is sibling of links conclusion count加is spouse of links conclusion count加plays at links conclusion count加teaches links conclusion count 计算。 |
-| **DR-206 Count of Contradictions** | reasoning的“count of contradictions”与 is parent of links contradiction count 相同。 |
-| **DR-207 Count of Violations** | reasoning的“count of violations”按 0 计算。 |
-| **DR-208 Is Consistent** | 当以下全部成立:count of contradictions为0且count of violations为0时,reasoning被视为“Consistent”。 |
-| **DR-209 Name** | is grandparent of paths的“name”按 path start label,接着是“ is grandparent of ”,接着是path end label,接着是“ through ”,接着是middle label 计算。 |
-| **DR-210 Path Start** | is grandparent of paths的“path start”是所关联的“upper”的“subject”。 |
-| **DR-211 Middle** | is grandparent of paths的“middle”是所关联的“upper”的“object”。 |
-| **DR-212 Lower Start** | is grandparent of paths的“lower start”是所关联的“lower”的“subject”。 |
-| **DR-213 Path End** | is grandparent of paths的“path end”是所关联的“lower”的“object”。 |
-| **DR-214 Upper Holds** | is grandparent of paths的“upper holds”在所关联的“upper”是“Parent of Holds”时为真。 |
-| **DR-215 Lower Holds** | is grandparent of paths的“lower holds”在所关联的“lower”是“Parent of Holds”时为真。 |
-| **DR-216 Meets** | 当以下全部成立:middle为lower start且path start不为path end时,is grandparent of paths被视为满足“”。 |
-| **DR-217 Chain is on** | is grandparent of paths的“chain is on”在所关联的“reasoning”是“On”时为真。 |
-| **DR-218 Holds** | 当以下全部成立:标志“meets”已设置、标志“chain is on”已设置、标志“upper holds”已设置,且标志“lower holds”已设置时,is grandparent of paths被视为满足“”。 |
-| **DR-219 Is Grandparent of is in** | is grandparent of paths的“is grandparent of is in”在所关联的“reasoning”是“Grandparent of is in”时为真。 |
-| **DR-220 Is Grandparent of Holds** | 当以下全部成立:标志“holds”已设置且标志“grandparent of is in”已设置时,is grandparent of paths被视为“Grandparent of Holds”。 |
-| **DR-221 Path Start Label** | is grandparent of paths的“path start label”是所关联的“upper”的“subject label”。 |
-| **DR-222 Middle Label** | is grandparent of paths的“middle label”是所关联的“upper”的“object label”。 |
-| **DR-223 Path End Label** | is grandparent of paths的“path end label”是所关联的“lower”的“object label”。 |
+| **DR-204 Bandstand Member Count** | reasoning的“bandstand member count”为 reasoning的“individuals”中是“Bandstand”的数量。 |
+| **DR-205 Big School Member Count** | reasoning的“big school member count”为 reasoning的“individuals”中是“Big School”的数量。 |
+| **DR-206 Big School Student Member Count** | reasoning的“big school student member count”为 reasoning的“individuals”中是“Big School Student”的数量。 |
+| **DR-207 Building Member Count** | reasoning的“building member count”为 reasoning的“individuals”中是“Building”的数量。 |
+| **DR-208 Empty Building Member Count** | reasoning的“empty building member count”为 reasoning的“individuals”中是“Empty Building”的数量。 |
+| **DR-209 Person Member Count** | reasoning的“person member count”为 reasoning的“individuals”中是“Person”的数量。 |
+| **DR-210 School Member Count** | reasoning的“school member count”为 reasoning的“individuals”中是“School”的数量。 |
+| **DR-211 Student Member Count** | reasoning的“student member count”为 reasoning的“individuals”中是“Student”的数量。 |
+| **DR-212 Teacher Member Count** | reasoning的“teacher member count”为 reasoning的“individuals”中是“Teacher”的数量。 |
+| **DR-213 Count of Stated Facts** | reasoning的“count of stated facts”按 attends links stated count加individuals stated count加is ancestor of links stated count加is classmate of links stated count加is friend of links stated count加is grandparent of links stated count加is parent of links stated count加is sibling of links stated count加is spouse of links stated count加plays at links stated count加teaches links stated count 计算。 |
+| **DR-214 Count of Conclusions** | reasoning的“count of conclusions”按 attends links conclusion count加individuals conclusion count加is ancestor of links conclusion count加is classmate of links conclusion count加is friend of links conclusion count加is grandparent of links conclusion count加is parent of links conclusion count加is sibling of links conclusion count加is spouse of links conclusion count加plays at links conclusion count加teaches links conclusion count 计算。 |
+| **DR-215 Count of Contradictions** | reasoning的“count of contradictions”与 is parent of links contradiction count 相同。 |
+| **DR-216 Count of Violations** | reasoning的“count of violations”按 0 计算。 |
+| **DR-217 Is Consistent** | 当以下全部成立:count of contradictions为0且count of violations为0时,reasoning被视为“Consistent”。 |
+| **DR-218 Name** | is grandparent of paths的“name”按 path start label,接着是“ is grandparent of ”,接着是path end label,接着是“ through ”,接着是middle label 计算。 |
+| **DR-219 Path Start** | is grandparent of paths的“path start”是所关联的“upper”的“subject”。 |
+| **DR-220 Middle** | is grandparent of paths的“middle”是所关联的“upper”的“object”。 |
+| **DR-221 Lower Start** | is grandparent of paths的“lower start”是所关联的“lower”的“subject”。 |
+| **DR-222 Path End** | is grandparent of paths的“path end”是所关联的“lower”的“object”。 |
+| **DR-223 Upper Holds** | is grandparent of paths的“upper holds”在所关联的“upper”是“Parent of Holds”时为真。 |
+| **DR-224 Lower Holds** | is grandparent of paths的“lower holds”在所关联的“lower”是“Parent of Holds”时为真。 |
+| **DR-225 Meets** | 当以下全部成立:middle为lower start且path start不为path end时,is grandparent of paths被视为满足“”。 |
+| **DR-226 Chain is on** | is grandparent of paths的“chain is on”在所关联的“reasoning”是“On”时为真。 |
+| **DR-227 Holds** | 当以下全部成立:标志“meets”已设置、标志“chain is on”已设置、标志“upper holds”已设置,且标志“lower holds”已设置时,is grandparent of paths被视为满足“”。 |
+| **DR-228 Is Grandparent of is in** | is grandparent of paths的“is grandparent of is in”在所关联的“reasoning”是“Grandparent of is in”时为真。 |
+| **DR-229 Is Grandparent of Holds** | 当以下全部成立:标志“holds”已设置且标志“grandparent of is in”已设置时,is grandparent of paths被视为“Grandparent of Holds”。 |
+| **DR-230 Path Start Label** | is grandparent of paths的“path start label”是所关联的“upper”的“subject label”。 |
+| **DR-231 Middle Label** | is grandparent of paths的“middle label”是所关联的“upper”的“object label”。 |
+| **DR-232 Path End Label** | is grandparent of paths的“path end label”是所关联的“lower”的“object label”。 |
 
 ## 5 到模式的可追溯性
 
@@ -1187,6 +1205,15 @@ _表达式列是规则在 文档 记法中的定义——
 | **Reasoning.PlaysAtLinksStatedCount** | 汇总 | `Sum(PlaysAtLinks.StatedCount via Reasoning)` |
 | **Reasoning.TeachesLinksConclusionCount** | 汇总 | `Sum(TeachesLinks.ConclusionCount via Reasoning)` |
 | **Reasoning.TeachesLinksStatedCount** | 汇总 | `Sum(TeachesLinks.StatedCount via Reasoning)` |
+| **Reasoning.BandstandMemberCount** | 汇总 | `Count(Individuals via Reasoning)` |
+| **Reasoning.BigSchoolMemberCount** | 汇总 | `Count(Individuals via Reasoning)` |
+| **Reasoning.BigSchoolStudentMemberCount** | 汇总 | `Count(Individuals via Reasoning)` |
+| **Reasoning.BuildingMemberCount** | 汇总 | `Count(Individuals via Reasoning)` |
+| **Reasoning.EmptyBuildingMemberCount** | 汇总 | `Count(Individuals via Reasoning)` |
+| **Reasoning.PersonMemberCount** | 汇总 | `Count(Individuals via Reasoning)` |
+| **Reasoning.SchoolMemberCount** | 汇总 | `Count(Individuals via Reasoning)` |
+| **Reasoning.StudentMemberCount** | 汇总 | `Count(Individuals via Reasoning)` |
+| **Reasoning.TeacherMemberCount** | 汇总 | `Count(Individuals via Reasoning)` |
 | **Reasoning.CountOfStatedFacts** | 公式 | `AttendsLinksStatedCount + IndividualsStatedCount + IsAncestorOfLinksStatedCount + IsClassmateOfLinksStatedCount + IsFriendOfLinksStatedCount + IsGrandparentOfLinksStatedCount + IsParentOfLinksStatedCount + IsSiblingOfLinksStatedCount + IsSpouseOfLinksStatedCount + PlaysAtLinksStatedCount + TeachesLinksStatedCount` |
 | **Reasoning.CountOfConclusions** | 公式 | `AttendsLinksConclusionCount + IndividualsConclusionCount + IsAncestorOfLinksConclusionCount + IsClassmateOfLinksConclusionCount + IsFriendOfLinksConclusionCount + IsGrandparentOfLinksConclusionCount + IsParentOfLinksConclusionCount + IsSiblingOfLinksConclusionCount + IsSpouseOfLinksConclusionCount + PlaysAtLinksConclusionCount + TeachesLinksConclusionCount` |
 | **Reasoning.CountOfContradictions** | 公式 | `IsParentOfLinksContradictionCount` |

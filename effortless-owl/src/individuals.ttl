@@ -45107,6 +45107,191 @@ effortless-open-worlds:kitchen-van-late a effortless-open-worlds:WorldTexts ;
     effortless-open-worlds:worldTextId "kitchen-van-late" ;
     effortless-open-worlds:text "{minutes} min late" .
 
+effortless-open-worlds:deliveries-title a effortless-open-worlds:WorldTexts ;
+    erb:key "deliveries-title" ;
+    effortless-open-worlds:worldTextId "deliveries-title" ;
+    effortless-open-worlds:text "Deliveries" .
+
+effortless-open-worlds:deliveries-lede a effortless-open-worlds:WorldTexts ;
+    erb:key "deliveries-lede" ;
+    effortless-open-worlds:worldTextId "deliveries-lede" ;
+    effortless-open-worlds:text "Every delivery is a small state machine on the world's clock: on its way, due soon, past due, arrived, left. The clock moves it along, and somebody says it arrived and that it left. How soon due soon starts is the world's own value, and it is changed here." .
+
+effortless-open-worlds:deliveries-state-ahead a effortless-open-worlds:WorldTexts ;
+    erb:key "deliveries-state-ahead" ;
+    effortless-open-worlds:worldTextId "deliveries-state-ahead" ;
+    effortless-open-worlds:text "On its way" .
+
+effortless-open-worlds:deliveries-state-soon a effortless-open-worlds:WorldTexts ;
+    erb:key "deliveries-state-soon" ;
+    effortless-open-worlds:worldTextId "deliveries-state-soon" ;
+    effortless-open-worlds:text "Due soon" .
+
+effortless-open-worlds:deliveries-state-late a effortless-open-worlds:WorldTexts ;
+    erb:key "deliveries-state-late" ;
+    effortless-open-worlds:worldTextId "deliveries-state-late" ;
+    effortless-open-worlds:text "Past due" .
+
+effortless-open-worlds:deliveries-state-arrived a effortless-open-worlds:WorldTexts ;
+    erb:key "deliveries-state-arrived" ;
+    effortless-open-worlds:worldTextId "deliveries-state-arrived" ;
+    effortless-open-worlds:text "Arrived" .
+
+effortless-open-worlds:deliveries-state-left a effortless-open-worlds:WorldTexts ;
+    erb:key "deliveries-state-left" ;
+    effortless-open-worlds:worldTextId "deliveries-state-left" ;
+    effortless-open-worlds:text "Left" .
+
+effortless-open-worlds:deliveries-move-soon a effortless-open-worlds:WorldTexts ;
+    erb:key "deliveries-move-soon" ;
+    effortless-open-worlds:worldTextId "deliveries-move-soon" ;
+    effortless-open-worlds:text "the clock reaches {minutes} minutes before the due time" .
+
+effortless-open-worlds:deliveries-move-late a effortless-open-worlds:WorldTexts ;
+    erb:key "deliveries-move-late" ;
+    effortless-open-worlds:worldTextId "deliveries-move-late" ;
+    effortless-open-worlds:text "the clock passes the due time" .
+
+effortless-open-worlds:deliveries-move-arrived a effortless-open-worlds:WorldTexts ;
+    erb:key "deliveries-move-arrived" ;
+    effortless-open-worlds:worldTextId "deliveries-move-arrived" ;
+    effortless-open-worlds:text "somebody says it arrived" .
+
+effortless-open-worlds:deliveries-move-left a effortless-open-worlds:WorldTexts ;
+    erb:key "deliveries-move-left" ;
+    effortless-open-worlds:worldTextId "deliveries-move-left" ;
+    effortless-open-worlds:text "the van leaves" .
+
+effortless-open-worlds:deliveries-window a effortless-open-worlds:WorldTexts ;
+    erb:key "deliveries-window" ;
+    effortless-open-worlds:worldTextId "deliveries-window" ;
+    effortless-open-worlds:text "Due soon starts" .
+
+effortless-open-worlds:deliveries-window-unit a effortless-open-worlds:WorldTexts ;
+    erb:key "deliveries-window-unit" ;
+    effortless-open-worlds:worldTextId "deliveries-window-unit" ;
+    effortless-open-worlds:text "minutes before the due time" .
+
+effortless-open-worlds:deliveries-arrived-button a effortless-open-worlds:WorldTexts ;
+    erb:key "deliveries-arrived-button" ;
+    effortless-open-worlds:worldTextId "deliveries-arrived-button" ;
+    effortless-open-worlds:text "Arrived" .
+
+effortless-open-worlds:deliveries-left-button a effortless-open-worlds:WorldTexts ;
+    erb:key "deliveries-left-button" ;
+    effortless-open-worlds:worldTextId "deliveries-left-button" ;
+    effortless-open-worlds:text "Leaves" .
+
+effortless-open-worlds:deliveries-due a effortless-open-worlds:WorldTexts ;
+    erb:key "deliveries-due" ;
+    effortless-open-worlds:worldTextId "deliveries-due" ;
+    effortless-open-worlds:text "due {time}" .
+
+effortless-open-worlds:deliveries-none a effortless-open-worlds:WorldTexts ;
+    erb:key "deliveries-none" ;
+    effortless-open-worlds:worldTextId "deliveries-none" ;
+    effortless-open-worlds:text "This world has no deliveries." .
+
+effortless-open-worlds:manager-title a effortless-open-worlds:WorldTexts ;
+    erb:key "manager-title" ;
+    effortless-open-worlds:worldTextId "manager-title" ;
+    effortless-open-worlds:text "Service desk" .
+
+effortless-open-worlds:manager-lede a effortless-open-worlds:WorldTexts ;
+    erb:key "manager-lede" ;
+    effortless-open-worlds:worldTextId "manager-lede" ;
+    effortless-open-worlds:text "The same tickets and deliveries as the kitchen, kept as a manager keeps them: who is cooking what for which table, what is at risk, and which delivery is late. A late supplier is called from here." .
+
+effortless-open-worlds:manager-tickets a effortless-open-worlds:WorldTexts ;
+    erb:key "manager-tickets" ;
+    effortless-open-worlds:worldTextId "manager-tickets" ;
+    effortless-open-worlds:text "Tonight's tickets" .
+
+effortless-open-worlds:manager-deliveries a effortless-open-worlds:WorldTexts ;
+    erb:key "manager-deliveries" ;
+    effortless-open-worlds:worldTextId "manager-deliveries" ;
+    effortless-open-worlds:text "Deliveries" .
+
+effortless-open-worlds:manager-col-table a effortless-open-worlds:WorldTexts ;
+    erb:key "manager-col-table" ;
+    effortless-open-worlds:worldTextId "manager-col-table" ;
+    effortless-open-worlds:text "Table" .
+
+effortless-open-worlds:manager-col-dish a effortless-open-worlds:WorldTexts ;
+    erb:key "manager-col-dish" ;
+    effortless-open-worlds:worldTextId "manager-col-dish" ;
+    effortless-open-worlds:text "Dish" .
+
+effortless-open-worlds:manager-col-cook a effortless-open-worlds:WorldTexts ;
+    erb:key "manager-col-cook" ;
+    effortless-open-worlds:worldTextId "manager-col-cook" ;
+    effortless-open-worlds:text "Cook" .
+
+effortless-open-worlds:manager-col-status a effortless-open-worlds:WorldTexts ;
+    erb:key "manager-col-status" ;
+    effortless-open-worlds:worldTextId "manager-col-status" ;
+    effortless-open-worlds:text "Status" .
+
+effortless-open-worlds:manager-ok a effortless-open-worlds:WorldTexts ;
+    erb:key "manager-ok" ;
+    effortless-open-worlds:worldTextId "manager-ok" ;
+    effortless-open-worlds:text "On track" .
+
+effortless-open-worlds:manager-risk a effortless-open-worlds:WorldTexts ;
+    erb:key "manager-risk" ;
+    effortless-open-worlds:worldTextId "manager-risk" ;
+    effortless-open-worlds:text "At risk" .
+
+effortless-open-worlds:manager-call a effortless-open-worlds:WorldTexts ;
+    erb:key "manager-call" ;
+    effortless-open-worlds:worldTextId "manager-call" ;
+    effortless-open-worlds:text "Call" .
+
+effortless-open-worlds:manager-called a effortless-open-worlds:WorldTexts ;
+    erb:key "manager-called" ;
+    effortless-open-worlds:worldTextId "manager-called" ;
+    effortless-open-worlds:text "Called" .
+
+effortless-open-worlds:manager-arrived-button a effortless-open-worlds:WorldTexts ;
+    erb:key "manager-arrived-button" ;
+    effortless-open-worlds:worldTextId "manager-arrived-button" ;
+    effortless-open-worlds:text "Arrived" .
+
+effortless-open-worlds:manager-left-button a effortless-open-worlds:WorldTexts ;
+    erb:key "manager-left-button" ;
+    effortless-open-worlds:worldTextId "manager-left-button" ;
+    effortless-open-worlds:text "Leaves" .
+
+effortless-open-worlds:manager-late a effortless-open-worlds:WorldTexts ;
+    erb:key "manager-late" ;
+    effortless-open-worlds:worldTextId "manager-late" ;
+    effortless-open-worlds:text "{minutes} min late" .
+
+effortless-open-worlds:manager-ahead a effortless-open-worlds:WorldTexts ;
+    erb:key "manager-ahead" ;
+    effortless-open-worlds:worldTextId "manager-ahead" ;
+    effortless-open-worlds:text "{minutes} min to go" .
+
+effortless-open-worlds:manager-arrived a effortless-open-worlds:WorldTexts ;
+    erb:key "manager-arrived" ;
+    effortless-open-worlds:worldTextId "manager-arrived" ;
+    effortless-open-worlds:text "Arrived" .
+
+effortless-open-worlds:manager-left a effortless-open-worlds:WorldTexts ;
+    erb:key "manager-left" ;
+    effortless-open-worlds:worldTextId "manager-left" ;
+    effortless-open-worlds:text "Left" .
+
+effortless-open-worlds:manager-no-cook a effortless-open-worlds:WorldTexts ;
+    erb:key "manager-no-cook" ;
+    effortless-open-worlds:worldTextId "manager-no-cook" ;
+    effortless-open-worlds:text "nobody yet" .
+
+effortless-open-worlds:manager-none a effortless-open-worlds:WorldTexts ;
+    erb:key "manager-none" ;
+    effortless-open-worlds:worldTextId "manager-none" ;
+    effortless-open-worlds:text "Nothing on the board." .
+
 effortless-open-worlds:kitchen-van-ahead a effortless-open-worlds:WorldTexts ;
     erb:key "kitchen-van-ahead" ;
     effortless-open-worlds:worldTextId "kitchen-van-ahead" ;
@@ -45240,7 +45425,7 @@ effortless-open-worlds:railway-heads a effortless-open-worlds:WorldTexts ;
 effortless-open-worlds:railway-cannot a effortless-open-worlds:WorldTexts ;
     erb:key "railway-cannot" ;
     effortless-open-worlds:worldTextId "railway-cannot" ;
-    effortless-open-worlds:text "can't reach {station}" .
+    effortless-open-worlds:text "no known way to {station}" .
 
 effortless-open-worlds:railway-there a effortless-open-worlds:WorldTexts ;
     erb:key "railway-there" ;
