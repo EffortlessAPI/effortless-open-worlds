@@ -89,8 +89,10 @@ so the gear, the graph, the Board and the + menus never list them) and `townFile
   a class's broader classes). Anything else is NOT PART OF THE WORLD (hidden); a template file does not name it in `uses`. The rows stay in the rulebook
   (the engines' tables are written from them): `{ op: 'property' | 'uses', on: true }` brings one back, and `uses: true` in a file does.
 - **A world that brings no kinds of fact of its own** (a blank world, the hand-made ones) hides nothing: the platform's are its vocabulary.
-- **Shown off, on purpose**: a kind that is tied by an axiom to one in the world stays listed, off (the Fair states parent links, so grandparent
-  and ancestor, which the chain and the subproperty rule tie to it, stay one tick away; Bremen keeps its grandparent and ancestor off).
+- **An axiom keeps only what a kind that is in cannot do without**: an inverse's other end, and a chain's parts for the kind the chain concludes. What a
+  kind is a part of (grandparent over parent), a subproperty's broader kind, a disjoint or transitive partner are NOT kept by it: switched off, unstated and
+  unread, they are hidden (the Fair states parents, and lists no grandparent or ancestor; Bremen's off grandparent and ancestor are not listed either). A
+  world that wants one says `uses: true` (Transitive Town: `isAncestorOf`).
 - `testing/app/worlds-hold-only-their-own.test.mjs` (43456): the Garage, Kitchen, Railway, Town Hall and the brake job list no family, person-detail
   or school kind anywhere; the Fair keeps the family it states; Linden and Bremen keep theirs; the file says nothing of what is not held.
 - A page that asks whether a kind is in the world must treat a kind absent from `view.properties` as OUT (`family-map/plan.js`; `family-tree/plan.js`

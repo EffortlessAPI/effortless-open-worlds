@@ -183,9 +183,7 @@
     "transitive": true,
     "subclass": true
   },
-  "uses": {
-    "isGrandparentOf": false, "isSpouseOf": false
-  },
+  "uses": { "isAncestorOf": true },
   "settings": {
     "BigSchoolMinSize": 3
   },

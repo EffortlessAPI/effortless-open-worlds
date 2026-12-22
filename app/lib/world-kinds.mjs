@@ -9,14 +9,13 @@
 // A platform kind is the world's own when ANY of these holds:
 //   - its file says `uses: true` (a person bringing it in on purpose);
 //   - a fact of it is stated (a class: somebody is stated to be of it);
-//   - it is needed by a kind that is in (the closure below: a kind's domain and range, the other end of its inverse, the parts of its chain, whatever an
-//     axiom ties it to, the kinds a derived value's formula and a defined class of the world read, a class's broader classes);
+//   - it is needed by a kind that is in (the closure below: a kind's domain and range, the other end of its inverse, the parts of its chain, the kinds a derived value's formula and a defined class of the world read, a class's broader classes);
 // A world that brings no kinds of fact of its own (a blank one, a family's) has only the platform's to work with: it hides nothing, and a kind is in unless its
 // file says no (as it was before this module). What is none of the above, in a world with kinds of its own, and is switched out, is hidden. The rows stay in the rulebook (the engines' tables are written from them, and
 // `{ op: 'property' | 'uses', on: true }` brings one back); only the view and the file leave them out.
 const blank = (v) => v === null || v === undefined || v === '';
 
-// model: { properties: [{ id, kind, group, domain, range, formula, platform }], classes: [{ id, subClassOf, platform }], axioms: [{ property, first, second }],
+// model: { properties: [{ id, kind, group, domain, range, formula, platform }], classes: [{ id, subClassOf, platform }], axioms: [{ kind, property, first, second }],
 //          definitions: [{ onProperty, intersectionOf, onClass, someValuesFrom, own }], groups: Set (the platform's PickGroups) }
 // `in`: { properties: Set, classes: Set } seeds, grown to everything they need (an id in `except` is never brought in by need: the file said no).
 export function close(model, within, except = new Set()) {
@@ -32,9 +31,12 @@ export function close(model, within, except = new Set()) {
       changed = addClass(p.range) || changed;
       for (const word of String(p.formula ?? '').match(/[A-Za-z][A-Za-z0-9]*/g) ?? []) if (ids.has(word)) changed = addProperty(word) || changed;
     }
+    // An axiom needs only what a kind that is IN cannot do without: an inverse's other end, and a chain's parts for the kind the chain concludes. What a kind
+    // is a part of (grandparent over parent), a subproperty's broader kind, a disjoint or transitive partner are not needed by it: switched off and unstated
+    // they stay out of the world (bringing one in is a deliberate act).
     for (const a of model.axioms) {
-      const mates = [a.property, a.first, a.second].filter((x) => !blank(x));
-      if (mates.some((m) => within.properties.has(m))) for (const m of mates) changed = addProperty(m) || changed;
+      if (a.kind === 'inverse') { const mates = [a.property, a.first]; if (mates.some((m) => within.properties.has(m))) for (const m of mates) changed = addProperty(m) || changed; }
+      else if (a.kind === 'chain' && within.properties.has(a.property)) for (const m of [a.first, a.second]) changed = addProperty(m) || changed;
     }
     for (const id of [...within.classes]) changed = addClass(classes.get(id).subClassOf) || changed;
     for (const d of model.definitions) if (d.own) {
@@ -79,7 +81,7 @@ export function modelOfRows(ws) {
   const model = {
     properties: properties.map((p) => ({ id: p.PropertyId, kind: p.PropertyKind, group: p.PickGroup ?? null, domain: p.DomainClass ?? null, range: p.RangeClass ?? null, formula: p.ValueFormula ?? null, platform: platformProperties.has(p.PropertyId) })),
     classes: ws.rows('Things').filter((t) => t.Kind === 'class').map((t) => ({ id: t.ThingId, subClassOf: t.SubClassOf ?? null, platform: platformClasses.has(t.ThingId) })),
-    axioms: ws.rows('PropertyAxioms').map((a) => ({ property: a.Property, first: a.First, second: a.Second })),
+    axioms: ws.rows('PropertyAxioms').map((a) => ({ kind: a.Kind, property: a.Property, first: a.First, second: a.Second })),
     definitions: (ws.tables.ClassDefinitions ? ws.rows('ClassDefinitions') : []).map((d) => ({ id: d.ClassDefinitionId, onProperty: d.OnProperty, intersectionOf: d.IntersectionOf, onClass: d.OnClass, someValuesFrom: d.SomeValuesFrom, own: d.IsCarried === true })),
     groups: new Set(ws.rows('PickGroups').map((g) => g.PickGroupId)),
   };

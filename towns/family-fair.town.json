@@ -101,9 +101,9 @@
   ],
   "rules": { "inverse": true, "symmetric": true, "chain": true, "domain": true, "disjoint": true, "subproperty": true, "transitive": true, "subclass": true },
   "uses": {
-    "isGrandparentOf": false, "isAncestorOf": false, "isRiding": true, "isRiddenBy": true, "isQueuingFor": true, "boughtFrom": true, "isWith": true,
-    "isWatching": true, "minHeight": true, "heightCm": true, "maxHeight": true, "rideSeconds": true, "startedRidingAt": true, "hasRidden": true,
-    "rideEndsAt": true, "secondsLeft": true, "rideIsOn": true, "onATimedRide": true
+    "isRiding": true, "isRiddenBy": true, "isQueuingFor": true, "boughtFrom": true, "isWith": true, "isWatching": true, "minHeight": true,
+    "heightCm": true, "maxHeight": true, "rideSeconds": true, "startedRidingAt": true, "hasRidden": true, "rideEndsAt": true, "secondsLeft": true,
+    "rideIsOn": true, "onATimedRide": true
   },
   "settings": { "BigSchoolMinSize": 3, "ClockInstant": "2026-12-20T14:00:00Z", "ClockSetAt": "2026-12-20T14:00:00Z", "ClockIsRunning": true, "ClockSpeed": 1, "BigSchoolIsOn": false, "BigSchoolStudentIsOn": false, "EmptyBuildingIsOn": false },
   "views": ["Fair", "Graph", "OntologyEditor", "PostgresTables", "Board"],

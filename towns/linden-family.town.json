@@ -90,8 +90,8 @@
   ],
   "rules": { "inverse": true, "symmetric": true, "chain": true, "domain": true, "disjoint": true, "subproperty": true, "transitive": true, "subclass": true },
   "uses": {
-    "isGrandparentOf": false, "isAncestorOf": false, "bornIn": true, "isPetOf": true, "livesIn": true, "isVisiting": true, "visitingFrom": true,
-    "visitingUntil": true, "isOpenNow": true, "isDescendantOf": true, "oldestAncestorBornIn": true
+    "isAncestorOf": false, "bornIn": true, "isPetOf": true, "livesIn": true, "isVisiting": true, "visitingFrom": true, "visitingUntil": true,
+    "isOpenNow": true, "isDescendantOf": true, "oldestAncestorBornIn": true
   },
   "settings": { "BigSchoolMinSize": 3, "BigSchoolIsOn": false, "BigSchoolStudentIsOn": false, "EmptyBuildingIsOn": false, "ClockInstant": "2026-12-21T08:00:00Z", "ClockSetAt": "2026-12-21T08:00:00Z", "ClockIsRunning": false, "ClockSpeed": 1 },
   "views": ["FamilyTree", "FamilyMap", "Graph", "OntologyEditor", "Docs"],

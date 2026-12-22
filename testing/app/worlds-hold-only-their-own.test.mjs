@@ -47,18 +47,19 @@ for (const [file, keeps] of [['anns-brakes.town.json', []], ['corner-kitchen.tow
   });
 }
 
-test('the Family Fair keeps the family it states (parent, child, spouse, sibling) and has no friend, school or person-detail kind', { timeout: 300000 }, async () => {
+test('the Family Fair keeps the family it states (parent, child, spouse, sibling) and has no friend, grandparent, ancestor, school or person-detail kind', { timeout: 300000 }, async () => {
   const app = await startApp({ port: 43456, env: { RULEBOOK_PATH: world('family-fair.town.json') } });
   try {
     const l = listed(await townOf(app)), all = everything(l);
     for (const id of ['isParentOf', 'isChildOf', 'isSpouseOf', 'isSiblingOf']) assert.ok(all.includes(id), `the fair states ${id}`);
-    for (const id of ['isFriendOf', ...PERSON, ...SCHOOL, ...SCHOOL_CLASSES, 'Building']) assert.ok(!all.includes(id), `the fair lists ${id}`);
+    for (const id of ['isFriendOf', 'isGrandparentOf', 'isAncestorOf', ...PERSON, ...SCHOOL, ...SCHOOL_CLASSES, 'Building']) assert.ok(!all.includes(id), `the fair lists ${id}`);
   } finally { app.stop(); }
 });
 
 test('the family worlds keep what they use: Linden keeps its family, Bremen its family and its school', { timeout: 300000 }, async () => {
-  for (const [file, has, hasNot] of [['linden-family.town.json', ['isParentOf', 'isChildOf', 'isGrandparentOf'], [...SCHOOL, 'School', 'Student']],
-    ['bremen-musician-town.town.json', ['isParentOf', 'isGrandparentOf', 'isFriendOf', 'attends', 'hasGradeLevel', 'School', 'Student', 'class:BigSchool'], []]]) {
+  for (const [file, has, hasNot] of [['linden-family.town.json', ['isParentOf', 'isChildOf'], [...SCHOOL, 'School', 'Student', 'isGrandparentOf']],
+    ['bremen-musician-town.town.json', ['isParentOf', 'isFriendOf', 'attends', 'hasGradeLevel', 'School', 'Student', 'class:BigSchool'], ['isGrandparentOf']],
+    ['transitive-town.town.json', ['isParentOf', 'isAncestorOf'], ['isGrandparentOf']]]) {
     const app = await startApp({ port: 43456, env: { RULEBOOK_PATH: world(file) } });
     try {
       const all = everything(listed(await townOf(app)));

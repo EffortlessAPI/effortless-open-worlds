@@ -162,7 +162,7 @@ export function townRows(given, hubPath, { random = Math.random } = {}) {
     properties: [...platformProperties.map((p) => ({ id: p.PropertyId, kind: p.PropertyKind, group: p.PickGroup ?? null, domain: p.DomainClass ?? null, range: p.RangeClass ?? null, formula: p.ValueFormula ?? null, platform: true })),
       ...their.properties.map((p) => ({ id: p.id, kind: p.kind === 'link' ? 'object' : 'datatype', group: null, domain: p.domain ?? null, range: p.range ?? null, formula: p.formula ?? null, platform: false }))],
     classes: [...platformClasses.map((t) => ({ id: t.ThingId, subClassOf: t.SubClassOf ?? null, platform: true })), ...their.classes.map((c) => ({ id: c.id, subClassOf: c.subClassOf ?? null, platform: false }))],
-    axioms: [...ws.rows('PropertyAxioms').filter((x) => x.IsCarried !== true), ...list(file.axioms).map((a) => ({ Property: a.property, First: a.first, Second: a.second }))].map((a) => ({ property: a.Property, first: a.First, second: a.Second })),
+    axioms: [...ws.rows('PropertyAxioms').filter((x) => x.IsCarried !== true), ...list(file.axioms).map((a) => ({ Kind: a.kind, Property: a.property, First: a.first, Second: a.second }))].map((a) => ({ kind: a.Kind, property: a.Property, first: a.First, second: a.Second })),
     definitions: [...(ws.tables.ClassDefinitions ? ws.rows('ClassDefinitions').filter((d) => d.IsCarried !== true) : []).map((d) => ({ id: d.ClassDefinitionId, onProperty: d.OnProperty, intersectionOf: d.IntersectionOf, onClass: d.OnClass, someValuesFrom: d.SomeValuesFrom, own: false })),
       ...list(file.definitions).map((d) => ({ id: d.ClassDefinitionId, onProperty: d.OnProperty, intersectionOf: d.IntersectionOf, onClass: d.OnClass, someValuesFrom: d.SomeValuesFrom, own: true }))],
     groups: new Set(ws.rows('PickGroups').map((g) => g.PickGroupId)),
@@ -332,7 +332,9 @@ export function townFile(ws, as = {}) {
     uses: (() => {
       // What the file says of the platform's kinds is only where the world differs from what its facts and its own kinds already give (world-kinds.mjs inWorld):
       // a platform kind the world does not hold is simply not there, and one it holds because it states a fact of it needs no line either.
-      const { model, stated } = modelOfRows(ws), byDefault = inWorld(model, {}, stated), out = {};
+      const { model, stated } = modelOfRows(ws), out = {};
+      // (the default is what the file would give WITHOUT lines about the platform's kinds: the kinds the world brought and holds count as `uses: true`)
+      const byDefault = inWorld(model, Object.fromEntries(properties.filter((p) => own(p) && p.IsOutOfOntology !== true).map((p) => [p.PropertyId, true])), stated);
       for (const p of properties.slice().sort(bySort)) {
         const here = p.IsOutOfOntology !== true;
         if (own(p)) { if (here) out[p.PropertyId] = true; }
