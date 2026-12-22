@@ -26,6 +26,7 @@ import { worldBar } from '../street/scene/worldbar.js';
 import { notesInto } from '../street/widgets/notes.js';
 import { unknownsInto } from '../street/widgets/unknowns.js';
 import { picking, pencils } from '../street/scene/pick.js';
+import { factsBar, loadTools } from '../street/scene/factsbar.js';
 
 const $ = (id) => document.getElementById(id);
 const engine = () => new URLSearchParams(location.search).get('backend') || '';
@@ -62,6 +63,15 @@ const Bar = worldBar({ engine, onChanged: () => { look(true); toParent(); } });
 const STEP = { selector: '.step[data-step]', idOf: (el) => el.dataset.step, label: (id) => W?.label.get(id) ?? id };
 const Pick = picking({ ...STEP, changed: (shown) => { focus = shown; if (W) paint(); } });
 const toParent = () => { if (window.parent !== window) window.parent.postMessage({ type: 'erb-changed', reload: true }, location.origin); };
+// What is stated, what follows and what is defined (scene/factsbar.js, the same on every visualizer): while a step is picked, the facts that name it; a line pointed at
+// is lit on the board (the steps it joins, and the arrow between them when the board draws one).
+const litOnBoard = (chosen) => {
+  const steps = new Set(), arrows = new Set();
+  for (const f of chosen) { steps.add(f.subject); if (f.kind !== 'value') { steps.add(f.object); arrows.add(`${f.subject}|${f.object}`); } }
+  for (const el of document.querySelectorAll('.step[data-step]')) el.classList.toggle('fact-lit', steps.has(el.dataset.step));
+  for (const p of document.querySelectorAll('#arrow-paths .arrow')) p.classList.toggle('fact-lit', arrows.has(`${p.dataset.from}|${p.dataset.to}`));
+};
+const Facts = factsBar({ tools: await loadTools(), words, view: () => view, picked: () => Pick.picked(), draw: litOnBoard, watch: true });
 const portrait = (i) => (i?.image ? `<img src="${esc(i.image)}" alt="">` : `<span class="blank"></span>`);
 const ruleLabels = (ids) => ids.map((id) => view.rules.find((r) => r.RuleId === id)?.Label ?? id);
 
@@ -409,6 +419,7 @@ async function look(force = false) {
   if ((writing || gesture) && !force) return;
   const sig = JSON.stringify([v.individuals, v.links, v.isA, v.values, v.classes, v.properties.map((p) => [p.PropertyId, p.IsOutOfOntology]), v.rules.map((r) => r.IsEnabled), v.world.Label, v.texts]);
   view = v;
+  Facts.render();
   if (sig === signature && !force) return;
   if (sig !== signature) { Bar.lookAgain(); notesInto(document.querySelector('main'), view, { words, onPick: (id) => Pick.pick(id) }); } // (what the world holds, in words, under the picture: widgets/notes.js)
   signature = sig;
@@ -431,6 +442,8 @@ window.workflow = {
   carried: () => W.carried.map((i) => i.id),
   kinds: () => W.kinds.map((k) => k.property),
   pick: (id) => Pick.pick(id), picked: () => Pick.picked(),
+  // the three counts' lists (street/scene/factsbar.js): open('stated' | 'follows' | 'defined') opens one, pin(key) keeps a line lit, facts() is what they hold
+  facts: { open: (kind) => Facts.open(kind), pin: (key, on) => Facts.pin(key, on), chosen: () => Facts.chosen(), all: () => Facts.facts() },
   arrows: () => W.next.map((l) => [l.subject, l.object]),
   arrowPicked: () => (arrowPicked ? [arrowPicked.from, arrowPicked.to] : null),
 };

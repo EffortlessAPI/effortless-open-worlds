@@ -177,3 +177,7 @@ main { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 16px; al
 .arrow-x:hover circle { fill: #fde8e8; }
 .arrow-x.concluded { cursor: help; }
 .arrow-x.concluded circle, .arrow-x.concluded path { stroke: var(--quiet); }
+
+/* a fact of the lists pointed at (scene/factsbar.js): the steps it names and the arrow between them */
+.step.fact-lit { box-shadow: 0 0 0 4px #ffd54a, 0 8px 22px rgba(20,40,70,.2); }
+.arrow.fact-lit { stroke: #e0a800; stroke-width: 4.2; opacity: 1; }
