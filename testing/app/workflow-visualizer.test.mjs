@@ -14,8 +14,9 @@ import { townRows } from '../../app/lib/townfile.mjs';
 import { layTown } from '../../app/lib/laytown.mjs';
 import { widgetBindings } from '../../app/lib/catalog.mjs';
 import { openPage } from './browser.mjs';
+import { shotsDir } from '../her-app/lib.mjs';
 
-const SHOTS = '/private/tmp/claude-502/s/320288506669/scratchpad/workflow';
+const SHOTS = shotsDir('workflow');
 const WORKFLOW = path.join(PROJECT, 'app/public/v2/workflow');
 const brakeJob = () => JSON.parse(fs.readFileSync(path.join(PROJECT, 'towns/brake-job.town.json'), 'utf8'));
 const box = (sel) => `(() => { const r = document.querySelector(${JSON.stringify(sel)}).getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; })()`;

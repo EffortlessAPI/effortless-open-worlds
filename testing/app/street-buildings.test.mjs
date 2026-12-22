@@ -7,6 +7,8 @@ import assert from 'node:assert/strict';
 import { startApp } from '../her-app/lib.mjs';
 import { openPage } from './browser.mjs';
 import { change } from './town.mjs';
+import { shotsDir } from '../her-app/lib.mjs';
+import path from 'node:path';
 
 const PORT = 43931;
 
@@ -81,7 +83,7 @@ test('the main road has the first house\'s street name, and a lane only for a ho
     found = await page.run(signs);
     assert.equal(found.filter(([, name]) => name === 'Oak Lane').length, 1, 'one lane, named Oak Lane');
     assert.equal(found.filter(([who]) => who === 'main')[0][1], main, 'the main street keeps its name');
-    await page.shot('/private/tmp/claude-502/s/320288506669/scratchpad/g4/lanes.png', { width: 1300, height: 900 });
+    await page.shot(path.join(shotsDir('g4'), 'lanes.png'), { width: 1300, height: 900 });
   } finally { await page.close(); app.stop(); }
 });
 

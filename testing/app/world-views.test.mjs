@@ -22,8 +22,9 @@ import { townRows, townFile } from '../../app/lib/townfile.mjs';
 import { layTown } from '../../app/lib/laytown.mjs';
 import { Workspace } from '../../app/lib/workspace.mjs';
 import { openPage } from './browser.mjs';
+import { shotsDir } from '../her-app/lib.mjs';
 
-const SHOTS = '/private/tmp/claude-502/s/320288506669/scratchpad/G';
+const SHOTS = shotsDir('G');
 const STARTS = ['Graph', 'OntologyEditor'];
 const shoot = async (page, name) => { if (fs.existsSync(SHOTS)) await page.shot(path.join(SHOTS, name)); };
 const ids = (body) => body.views.map((v) => v.id);

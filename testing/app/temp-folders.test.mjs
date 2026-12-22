@@ -11,6 +11,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { PROJECT } from '../her-app/lib.mjs';
 
@@ -37,4 +38,19 @@ test('a folder a test asked for is gone when its process has ended', () => {
   const made = JSON.parse(execFileSync(process.execPath, ['--input-type=module', '-e', script], { encoding: 'utf8' }).trim().split('\n').pop());
   assert.equal(made.length, 2);
   for (const dir of made) assert.equal(fs.existsSync(dir), false, `${dir} was left behind`);
+});
+
+// A test names no folder of one machine (2026-12-22): twelve tests wrote their pictures into one session's scratch folder
+// (/private/tmp/claude-.../scratchpad/...), and failed for everybody else, and for that session once the folder was gone.
+// A test's pictures go to shotsDir(name) (testing/her-app/lib.mjs).
+test('no test names a folder of one machine', () => {
+  const here = path.dirname(fileURLToPath(import.meta.url));
+  const named = [];
+  for (const dir of [here, path.join(here, '../tables'), path.join(here, '../scale'), path.join(here, '../her-app')]) {
+    for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.mjs') && x !== 'temp-folders.test.mjs')) {
+      const text = fs.readFileSync(path.join(dir, f), 'utf8');
+      if (/['"`]\/(private\/tmp|Users|home)\/[\w.-]+\//.test(text)) named.push(f);
+    }
+  }
+  assert.deepEqual(named, [], `tests that name a folder of one machine: ${named.join(', ')}`);
 });

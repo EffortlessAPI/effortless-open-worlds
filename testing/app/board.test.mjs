@@ -8,8 +8,9 @@ import { townRows } from '../../app/lib/townfile.mjs';
 import { layTown } from '../../app/lib/laytown.mjs';
 import { world } from '../scale/world.mjs';
 import { openPage } from './browser.mjs';
+import { shotsDir } from '../her-app/lib.mjs';
 
-const SHOTS = '/private/tmp/claude-502/s/320288506669/scratchpad/board-agent';
+const SHOTS = shotsDir('board-agent');
 
 test('the board of the default town: a box per individual, an arrow per link, concluded ones dashed', { timeout: 120000 }, async () => {
   const app = await startApp({ port: 43941 });

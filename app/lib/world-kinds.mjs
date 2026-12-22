@@ -1,5 +1,5 @@
 // What a world HOLDS of the platform's own kinds of fact and kinds of thing (owner, 2026-12-21: "get rid of all the unused predicates like families,
-// parent of, grandparent of ... from the first South Park town ontology ... they just clutter up the board. Remove them from the templates themselves").
+// parent of, grandparent of ... from the first town's ontology ... they just clutter up the board. Remove them from the templates themselves").
 //
 // Every world is laid over the platform's own rows (is parent of, attends, has role ...; Person, Building, School, Student; the classes Big school ...).
 // A world uses some of them and not others. One that it does not use is NOT PART OF THE WORLD: not in the gear, not on the graph or the Board, not in

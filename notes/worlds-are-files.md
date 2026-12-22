@@ -70,7 +70,7 @@ a good town); `TOWNS-PLAN.md` is what is still to do.
 ## A world holds only its own kinds (2026-12-21)
 
 Owner, 2026-12-21: "in all of these videos/examples, can we get rid of all the unused predicates like families, parent of, grandparent of, etc.
-Those are all from the first South Park town ontology ... they just clutter up the board. Remove them from the templates themselves."
+Those are all from the first town's ontology ... they just clutter up the board. Remove them from the templates themselves."
 `app/lib/world-kinds.mjs` is the ONE place that says which of the platform's kinds (is parent of ... has role; Person, Building, School, Student;
 the school's defined classes) a world holds, and it is called by the three places that need it: `townRows` (lay time: which platform kinds a file's
 world has in), `townNow` in `server.js` (the view every page reads: hidden kinds are left out of `properties`, `classes`, `definitions` and `kinds`,

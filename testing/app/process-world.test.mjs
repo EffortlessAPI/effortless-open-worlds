@@ -12,8 +12,9 @@ import { PROJECT, startApp, committedHub, tempDir } from '../her-app/lib.mjs';
 import { townRows } from '../../app/lib/townfile.mjs';
 import { layTown } from '../../app/lib/laytown.mjs';
 import { openPage } from './browser.mjs';
+import { shotsDir } from '../her-app/lib.mjs';
 
-const SHOTS = '/private/tmp/claude-502/s/320288506669/scratchpad/G';
+const SHOTS = shotsDir('G');
 const brakeJob = () => {
   const hubPath = path.join(tempDir('process-world-'), 'effortless-rulebook.json');
   fs.copyFileSync(committedHub(), hubPath);
@@ -38,7 +39,10 @@ test('A Brake Job is a Process: it opens in the Workflow, the Street and the Boa
 
     // Its file names its views, the Workflow first; the Street and the Board are installed (they show any world, carrying what they cannot draw).
     assert.deepEqual((await app.api('GET', '/api/views')).views.map((v) => v.id)[0], 'Workflow', 'the Workflow is the first view of A Brake Job');
-    await app.api('POST', '/api/town/edit', { ops: [{ op: 'view', id: 'Street', on: true }, { op: 'view', id: 'Board', on: true }] });
+    // (its file names some of them already, the Board since the Workflow film: only what it does not show yet is installed)
+    const shown = (await app.api('GET', '/api/views')).views.map((v) => v.id);
+    const wanted = ['Street', 'Board'].filter((id) => !shown.includes(id));
+    if (wanted.length) await app.api('POST', '/api/town/edit', { ops: wanted.map((id) => ({ op: 'view', id, on: true })) });
     const { views } = await app.api('GET', '/api/views');
     for (const [i, view] of views.entries()) {
       const page = await openPage(`http://127.0.0.1:44126/v2/?stop=${view.id}`, { timeoutMs: 30000 });

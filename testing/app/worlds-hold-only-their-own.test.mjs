@@ -1,5 +1,5 @@
 // A world holds only its own kinds of fact and kinds of thing (owner, 2026-12-21: "in all of these videos/examples, can we get rid of all the unused
-// predicates like families, parent of, grandparent of, etc. Those are all from the first South Park town ontology, but they are not needed here, and
+// predicates like families, parent of, grandparent of, etc. Those are all from the first town's ontology, but they are not needed here, and
 // they just clutter up the board. Remove them from the templates themselves"). The platform's own kinds (is parent of, attends, has role ...; School,
 // Student ...) a world does not use are NOT PART OF IT (lib/world-kinds.mjs): not in the gear's lists, not in the graph's, not in the file it goes out
 // as, and the template files do not say "uses: false" for them. A world that uses a family keeps what it uses.

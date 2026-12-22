@@ -15,8 +15,9 @@ import { layTown } from '../../app/lib/laytown.mjs';
 import { widgetBindings } from '../../app/lib/catalog.mjs';
 import { railwayPlan, mapOf, riverOf } from '../../app/public/v2/railway/plan.js';
 import { openPage } from './browser.mjs';
+import { shotsDir } from '../her-app/lib.mjs';
 
-const SHOTS = '/private/tmp/claude-502/s/320288506669/scratchpad/railway';
+const SHOTS = shotsDir('railway');
 const RAILWAY = path.join(PROJECT, 'app/public/v2/railway');
 const WIDGETS = ['RailStation', 'RailTrack', 'Reach', 'RailTrain', 'Signalling'];
 const box = (sel) => `(() => { const r = document.querySelector(${JSON.stringify(sel)}).getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; })()`;

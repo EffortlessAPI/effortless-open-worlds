@@ -15,8 +15,9 @@ import { townRows } from '../../app/lib/townfile.mjs';
 import { layTown } from '../../app/lib/laytown.mjs';
 import { townHallPlan } from '../../app/public/v2/town-hall/plan.js';
 import { openPage } from './browser.mjs';
+import { shotsDir } from '../her-app/lib.mjs';
 
-const SHOTS = '/private/tmp/claude-502/s/320288506669/scratchpad/D';
+const SHOTS = shotsDir('D');
 const shot = (page, name) => { fs.mkdirSync(SHOTS, { recursive: true }); return page.shot(path.join(SHOTS, name), { width: 1500, height: 1000 }); };
 
 // Town Hall, laid over a copy of the build's rulebook file: the rows a copy of the site is handed its town by.

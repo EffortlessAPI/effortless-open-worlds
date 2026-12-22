@@ -18,8 +18,9 @@ import { PROJECT, startApp, committedHub, tempDir } from '../her-app/lib.mjs';
 import { townRows } from '../../app/lib/townfile.mjs';
 import { layTown } from '../../app/lib/laytown.mjs';
 import { openPage } from './browser.mjs';
+import { shotsDir } from '../her-app/lib.mjs';
 
-const SHOTS = '/private/tmp/claude-502/s/320288506669/scratchpad/fair-heights';
+const SHOTS = shotsDir('fair-heights');
 const ENGINES = ['typescript', 'postgres', 'owl'];
 
 function familyFair() {

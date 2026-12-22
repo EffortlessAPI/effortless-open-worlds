@@ -156,6 +156,16 @@ export function tempDir(prefix) {
   return dir;
 }
 
+// Where a test keeps the pictures it takes of a page: a folder of TEST_SHOTS when somebody wants to look at them afterwards
+// (TEST_SHOTS=/some/folder node --test ...), else a temporary folder that goes with the test. Until 2026-12-22 twelve tests
+// named a folder of one session's own scratch space on one machine, and failed for everybody once that folder was gone.
+export function shotsDir(name) {
+  if (!process.env.TEST_SHOTS) return tempDir(`shots-${name}-`);
+  const dir = path.join(process.env.TEST_SHOTS, name);
+  fs.mkdirSync(dir, { recursive: true });
+  return dir;
+}
+
 export function committed(relative) {
   if (!committedFiles[relative]) {
     const text = execFileSync('git', ['show', `HEAD:./${relative}`], { cwd: PROJECT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });

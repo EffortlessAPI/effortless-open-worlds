@@ -15,8 +15,9 @@ import { townRows } from '../../app/lib/townfile.mjs';
 import { layTown } from '../../app/lib/laytown.mjs';
 import { openPage } from './browser.mjs';
 import { townOf, valueOf, CARD, showCard } from './town.mjs';
+import { shotsDir } from '../her-app/lib.mjs';
 
-const SHOTS = '/private/tmp/claude-502/s/320288506669/scratchpad/leftover';
+const SHOTS = shotsDir('leftover');
 function familyFair() {
   const hubPath = path.join(tempDir('card-derived-'), 'effortless-rulebook.json');
   fs.copyFileSync(committedHub(), hubPath);
