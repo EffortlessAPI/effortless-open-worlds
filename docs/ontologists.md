@@ -136,6 +136,12 @@ orchestration/owl_reasoner.py ask <ontology.json>`) answers each three ways:
   transitive or chained, or chains that feed each other in a circle, are outside OWL 2 DL and HermiT will not reason
   over them. The rulebook has no such restriction and concludes anyway; there is then no answer to hold it against,
   and Ask HermiT says so in HermiT's words.
+  One built-in world is that case on purpose: in **The Valley Line, day one**, "is cut off from" is disjoint with "can
+  reach", and "can reach" is transitive, so the world's ontology is outside OWL 2 DL ("Use of non-simple property in
+  an axiom", in HermiT's words). Its links and classes are still held to an OWL 2 RL reasoner, which has no such
+  limit; only the question HermiT is asked (who is of each defined class) has no answer for that world.
+  [`world-tables.test.mjs`](../testing/tables/world-tables.test.mjs) names it, so a second such world is added on
+  purpose, never met by chance. The Valley Line itself, without that disjoint pair, is inside OWL 2 DL.
 - **One current value is the page's policy, not an axiom.** `Properties.HasOneCurrentValue` (grade level, role) keeps
   the value switched on most recently in effect and the earlier ones as a record. It is not `owl:FunctionalProperty`:
   the file states the one value in effect and no constraint, as her own Turtle file says of itself.

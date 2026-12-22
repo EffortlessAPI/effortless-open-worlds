@@ -288,9 +288,9 @@ test('the committed world: a reasoner that knows nothing of rulebooks concludes 
 // rulebook's document) and the tables' derived values (`all.derived`).
 // (Until 2026-12-18 the answer key was the model written by hand, whose OWL said the definitions; they are the stored rulebook's rows now.)
 // Gives how many members the tables found, or null when HermiT cannot be asked here (the reason is the skip's).
-// The built-in worlds whose ontology HermiT says is outside OWL 2 DL ("Use of non-simple property in an axiom": The Valley Line, day one's canReach is
-// transitive, and an axiom of that world uses it where OWL 2 DL allows only simple properties; The Valley Line itself is inside). OWL 2 RL, which the
-// engines and owlrl run, has no such limit, so such a world's links and classes are still held to a reasoner.
+// The built-in worlds whose ontology HermiT says is outside OWL 2 DL ("Use of non-simple property in an axiom"): in The Valley Line, day one, "is cut off
+// from" is disjoint with "can reach", which is transitive, and OWL 2 DL allows a disjoint pair only of simple properties (The Valley Line itself has no such
+// pair and is inside). OWL 2 RL, which the engines and owlrl run, has no such limit, so such a world's links and classes are still held to a reasoner.
 const OUTSIDE_OWL_2_DL = ['valley-line-day-one'];
 async function definedAsHermitSays(t, tables, holding, from, where, { alsoWithoutDistinct = false, defs = DEFINED, all = { derived: new Map() }, outsideDlIsAnAnswer = false } = {}) {
   const hermit = JSON.parse(await python('defined', from, ...(alsoWithoutDistinct ? ['--also-without-distinct'] : [])));
