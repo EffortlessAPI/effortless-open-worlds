@@ -819,7 +819,7 @@ export function loadPropertiesRows(file: string): PropertiesRow[] {
 
 // =============================================================================
 // PROPERTYAXIOMS TABLE
-// Axioms that relate one property to others, as OWL states them: an inverse (owl:inverseOf), a subproperty (rdfs:subPropertyOf), a two-link chain (owl:propertyChainAxiom) or a disjoint pair (owl:propertyDisjointWith). Property is the axiom's subject, as OWL writes it. The candidate generator reads these rows.
+// Axioms that relate one property to others, as OWL states them: an inverse (owl:inverseOf), a subproperty (rdfs:subPropertyOf), a two-link chain (owl:propertyChainAxiom), which may go through a class (Through), or a disjoint pair (owl:propertyDisjointWith). Property is the axiom's subject, as OWL writes it. The candidate generator reads these rows.
 // =============================================================================
 
 /** A row in the PropertyAxioms table. */
@@ -834,6 +834,8 @@ export interface PropertyAxiomsRow {
   first: string;
   /** The chain's second link. */
   second: string | null;
+  /** Of a chain: the class it goes through, blank for none. The chain holds only where the individual between its two links is a member of this class (OWL: the middle link is the class's own property of being itself, owl:hasSelf). The Family Fair's is riding is has turn, then is a turn on, through the class of turns that are on the ride. The class may be one the world only defines (a ClassDefinitions row), so it is not a link to Things. */
+  through: string | null;
   /** TRUE for an axiom the world wrote itself (through the conversation, a page or its world file): it is written into the world's file. Blank for the platform's own axioms. */
   is_carried: boolean | null;
   /** Order 1. The axiom's key. */
@@ -847,6 +849,7 @@ const propertyAxiomsFieldTypes: Record<string, FieldType> = {
   property: "string",
   first: "string",
   second: "*string",
+  through: "*string",
   is_carried: "*bool",
   name: "*string",
 };
@@ -4220,8 +4223,8 @@ export const erbTables: TableSpec[] = [
     lookups: [],
     aggregations: [] },
   { name: "PropertyAxioms", file: "property_axioms", rulebookRows: 5, fields: propertyAxiomsFieldTypes,
-    columns: { property_axiom_id: "PropertyAxiomId", kind: "Kind", property: "Property", first: "First", second: "Second", is_carried: "IsCarried", name: "Name" },
-    stored: ["property_axiom_id", "kind", "property", "first", "second", "is_carried"],
+    columns: { property_axiom_id: "PropertyAxiomId", kind: "Kind", property: "Property", first: "First", second: "Second", through: "Through", is_carried: "IsCarried", name: "Name" },
+    stored: ["property_axiom_id", "kind", "property", "first", "second", "through", "is_carried"],
     compute: (row: any) => computePropertyAxioms(row as PropertyAxiomsRow),
     calcs: [
       { field: "name", deps: ["property_axiom_id"], run: (tc: any) => calcGuard(tc, propertyAxiomsFieldTypes, "name", () => { tc.name = calcPropertyAxiomsName(tc as PropertyAxiomsRow); }) },],

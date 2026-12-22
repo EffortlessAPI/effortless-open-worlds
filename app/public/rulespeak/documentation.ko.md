@@ -241,22 +241,23 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 
 | 용어 | 설명 | 부연 설명 |
 |------|-------------|-------------------|
-| **Property Axiom** | Axioms that relate one property to others, as OWL states them: an inverse (owl:inverseOf), a subproperty (rdfs:subPropertyOf), a two-link chain (owl:propertyChainAxiom) or a disjoint pair (owl:propertyDisjointWith). Property is the axiom's subject, as OWL writes it. The candidate generator reads these rows. | — |
+| **Property Axiom** | Axioms that relate one property to others, as OWL states them: an inverse (owl:inverseOf), a subproperty (rdfs:subPropertyOf), a two-link chain (owl:propertyChainAxiom), which may go through a class (Through), or a disjoint pair (owl:propertyDisjointWith). Property is the axiom's subject, as OWL writes it. The candidate generator reads these rows. | — |
 | Kind | 정의된 속성입니다. | _inverse, subproperty, chain or disjoint._ |
 | Property | 정의된 속성입니다. | _The property the axiom is about: the one inverted, the narrower one of a subproperty, the one a chain derives, or the first of a disjoint pair._ |
 | First | 정의된 속성입니다. | _The inverse property, the broader property a subproperty implies, the chain's first link, or the other property of a disjoint pair._ |
 | Second | 정의된 속성입니다. | _The chain's second link._ |
+| Through | 정의된 속성입니다. | _Of a chain: the class it goes through, blank for none. The chain holds only where the individual between its two links is a member of this class (OWL: the middle link is the class's own property of being itself, owl:hasSelf). The Family Fair's is riding is has turn, then is a turn on, through the class of turns that are on the ride. The class may be one the world only defines (a ClassDefinitions row), so it is not a link to Things._ |
 | Is Carried | 빈 문자열에 참입니다. | _TRUE for an axiom the world wrote itself (through the conversation, a page or its world file): it is written into the world's file. Blank for the platform's own axioms._ |
 | Name | 같은 레코드의 ‘property axiom ID’ 값과 같습니다. | _Order 1. The axiom's key._ |
 
 <details open>
 <summary>예시 데이터</summary>
 
-| Is Carried | Name ƒ |
-|---|---|
-| — | inverse:isParentOf |
-| — | disjoint:isParentOf~isSpouseOf |
-| — | inverse:isChildOf |
+| Through | Is Carried | Name ƒ |
+|---|---|---|
+| — | — | inverse:isParentOf |
+| — | — | disjoint:isParentOf~isSpouseOf |
+| — | — | inverse:isChildOf |
 
 _ƒ 표시는 계산된 열을 나타냅니다._
 

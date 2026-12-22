@@ -454,7 +454,7 @@ def compute_properties_fields(record: dict) -> dict:
 
 # =============================================================================
 # PROPERTYAXIOMS
-# Axioms that relate one property to others, as OWL states them: an inverse (owl:inverseOf), a subproperty (rdfs:subPropertyOf), a two-link chain (owl:propertyChainAxiom) or a disjoint pair (owl:propertyDisjointWith). Property is the axiom's subject, as OWL writes it. The candidate generator reads these rows.
+# Axioms that relate one property to others, as OWL states them: an inverse (owl:inverseOf), a subproperty (rdfs:subPropertyOf), a two-link chain (owl:propertyChainAxiom), which may go through a class (Through), or a disjoint pair (owl:propertyDisjointWith). Property is the axiom's subject, as OWL writes it. The candidate generator reads these rows.
 # =============================================================================
 
 # Level 1
@@ -472,7 +472,7 @@ def compute_property_axioms_fields(record: dict) -> dict:
     """
     Compute all calculated fields for PropertyAxioms.
     
-    Axioms that relate one property to others, as OWL states them: an inverse (owl:inverseOf), a subproperty (rdfs:subPropertyOf), a two-link chain (owl:propertyChainAxiom) or a disjoint pair (owl:propertyDisjointWith). Property is the axiom's subject, as OWL writes it. The candidate generator reads these rows.
+    Axioms that relate one property to others, as OWL states them: an inverse (owl:inverseOf), a subproperty (rdfs:subPropertyOf), a two-link chain (owl:propertyChainAxiom), which may go through a class (Through), or a disjoint pair (owl:propertyDisjointWith). Property is the axiom's subject, as OWL writes it. The candidate generator reads these rows.
     """
     result = dict(record)
 
@@ -2756,7 +2756,7 @@ ERB_TABLES = [
      'aggregations': []},
     {'name': 'PropertyAxioms', 'file': 'property_axioms', 'rulebook_rows': 5, 'key': 'property_axiom_id',
      'compute': compute_property_axioms_fields,
-     'fields': ['property_axiom_id', 'kind', 'property', 'first', 'second', 'is_carried', 'name'],
+     'fields': ['property_axiom_id', 'kind', 'property', 'first', 'second', 'through', 'is_carried', 'name'],
      'datatypes': {'name': 'string'},
      'calculated': {'name'},
      'lookups': [],

@@ -214,7 +214,7 @@ effortless-open-worlds:Properties a owl:Class ;
 # === Class: PropertyAxioms ===
 effortless-open-worlds:PropertyAxioms a owl:Class ;
     rdfs:label "PropertyAxioms" ;
-    rdfs:comment "Axioms that relate one property to others, as OWL states them: an inverse (owl:inverseOf), a subproperty (rdfs:subPropertyOf), a two-link chain (owl:propertyChainAxiom) or a disjoint pair (owl:propertyDisjointWith). Property is the axiom's subject, as OWL writes it. The candidate generator reads these rows." .
+    rdfs:comment "Axioms that relate one property to others, as OWL states them: an inverse (owl:inverseOf), a subproperty (rdfs:subPropertyOf), a two-link chain (owl:propertyChainAxiom), which may go through a class (Through), or a disjoint pair (owl:propertyDisjointWith). Property is the axiom's subject, as OWL writes it. The candidate generator reads these rows." .
 
 # === Class: RulebookEdits ===
 effortless-open-worlds:RulebookEdits a owl:Class ;
@@ -2640,6 +2640,12 @@ effortless-open-worlds:thing_ScenarioDepartures a owl:DatatypeProperty ;
     rdfs:range xsd:string ;
     rdfs:label "Thing" ;
     rdfs:comment "The individual who leaves the world when the scenario runs (a name, not a link: the row stays when they have gone)." .
+
+effortless-open-worlds:through a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds:PropertyAxioms ;
+    rdfs:range xsd:string ;
+    rdfs:label "Through" ;
+    rdfs:comment "Of a chain: the class it goes through, blank for none. The chain holds only where the individual between its two links is a member of this class (OWL: the middle link is the class's own property of being itself, owl:hasSelf). The Family Fair's is riding is has turn, then is a turn on, through the class of turns that are on the ride. The class may be one the world only defines (a ClassDefinitions row), so it is not a link to Things." .
 
 effortless-open-worlds:title a owl:DatatypeProperty ;
     rdfs:range xsd:string ;

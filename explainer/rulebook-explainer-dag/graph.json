@@ -2511,7 +2511,7 @@
     ]
   },
   "PropertyAxioms": {
-    "Description": "Axioms that relate one property to others, as OWL states them: an inverse (owl:inverseOf), a subproperty (rdfs:subPropertyOf), a two-link chain (owl:propertyChainAxiom) or a disjoint pair (owl:propertyDisjointWith). Property is the axiom's subject, as OWL writes it. The candidate generator reads these rows.",
+    "Description": "Axioms that relate one property to others, as OWL states them: an inverse (owl:inverseOf), a subproperty (rdfs:subPropertyOf), a two-link chain (owl:propertyChainAxiom), which may go through a class (Through), or a disjoint pair (owl:propertyDisjointWith). Property is the axiom's subject, as OWL writes it. The candidate generator reads these rows.",
     "schema": [
       {
         "name": "PropertyAxiomId",
@@ -2553,6 +2553,13 @@
         "RelatedTo": "Properties"
       },
       {
+        "name": "Through",
+        "datatype": "string",
+        "type": "raw",
+        "nullable": true,
+        "Description": "Of a chain: the class it goes through, blank for none. The chain holds only where the individual between its two links is a member of this class (OWL: the middle link is the class's own property of being itself, owl:hasSelf). The Family Fair's is riding is has turn, then is a turn on, through the class of turns that are on the ride. The class may be one the world only defines (a ClassDefinitions row), so it is not a link to Things."
+      },
+      {
         "name": "IsCarried",
         "datatype": "boolean",
         "type": "raw",
@@ -2575,6 +2582,7 @@
         "Property": "isParentOf",
         "First": "isChildOf",
         "Second": null,
+        "Through": null,
         "IsCarried": null,
         "Name": "inverse:isParentOf"
       },
@@ -2584,6 +2592,7 @@
         "Property": "isParentOf",
         "First": "isSpouseOf",
         "Second": null,
+        "Through": null,
         "IsCarried": null,
         "Name": "disjoint:isParentOf~isSpouseOf"
       },
@@ -2593,6 +2602,7 @@
         "Property": "isChildOf",
         "First": "isParentOf",
         "Second": null,
+        "Through": null,
         "IsCarried": null,
         "Name": "inverse:isChildOf"
       },
@@ -2602,6 +2612,7 @@
         "Property": "isGrandparentOf",
         "First": "isParentOf",
         "Second": "isParentOf",
+        "Through": null,
         "IsCarried": null,
         "Name": "chain:isGrandparentOf"
       },
@@ -2611,6 +2622,7 @@
         "Property": "isParentOf",
         "First": "isAncestorOf",
         "Second": null,
+        "Through": null,
         "IsCarried": null,
         "Name": "subproperty:isParentOf~isAncestorOf"
       }

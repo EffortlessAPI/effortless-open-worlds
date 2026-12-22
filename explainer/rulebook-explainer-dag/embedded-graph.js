@@ -313,22 +313,23 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     ]
   },
   "PropertyAxioms": {
-    "Description": "Axioms that relate one property to others, as OWL states them: an inverse (owl:inverseOf), a subproperty (rdfs:subPropertyOf), a two-link chain (owl:propertyChainAxiom) or a disjoint pair (owl:propertyDisjointWith). Property is the axiom's subject, as OWL writes it. The candidate generator reads these rows.",
+    "Description": "Axioms that relate one property to others, as OWL states them: an inverse (owl:inverseOf), a subproperty (rdfs:subPropertyOf), a two-link chain (owl:propertyChainAxiom), which may go through a class (Through), or a disjoint pair (owl:propertyDisjointWith). Property is the axiom's subject, as OWL writes it. The candidate generator reads these rows.",
     "schema": [
       {"name": "PropertyAxiomId", "datatype": "string", "type": "raw", "nullable": false, "Description": "Key: kind:property, with ~other for a disjoint pair or a subproperty."},
       {"name": "Kind", "datatype": "string", "type": "relationship", "nullable": false, "Description": "inverse, subproperty, chain or disjoint.", "RelatedTo": "FiringKinds"},
       {"name": "Property", "datatype": "string", "type": "relationship", "nullable": false, "Description": "The property the axiom is about: the one inverted, the narrower one of a subproperty, the one a chain derives, or the first of a disjoint pair.", "RelatedTo": "Properties"},
       {"name": "First", "datatype": "string", "type": "relationship", "nullable": false, "Description": "The inverse property, the broader property a subproperty implies, the chain's first link, or the other property of a disjoint pair.", "RelatedTo": "Properties"},
       {"name": "Second", "datatype": "string", "type": "relationship", "nullable": true, "Description": "The chain's second link.", "RelatedTo": "Properties"},
+      {"name": "Through", "datatype": "string", "type": "raw", "nullable": true, "Description": "Of a chain: the class it goes through, blank for none. The chain holds only where the individual between its two links is a member of this class (OWL: the middle link is the class's own property of being itself, owl:hasSelf). The Family Fair's is riding is has turn, then is a turn on, through the class of turns that are on the ride. The class may be one the world only defines (a ClassDefinitions row), so it is not a link to Things."},
       {"name": "IsCarried", "datatype": "boolean", "type": "raw", "nullable": true, "Description": "TRUE for an axiom the world wrote itself (through the conversation, a page or its world file): it is written into the world's file. Blank for the platform's own axioms."},
       {"name": "Name", "datatype": "string", "type": "calculated", "nullable": false, "Description": "Order 1. The axiom's key.", "formula": "={{PropertyAxiomId}}"}
     ],
     "data": [
-      {"PropertyAxiomId": "inverse:isParentOf", "Kind": "inverse", "Property": "isParentOf", "First": "isChildOf", "Second": null, "IsCarried": null, "Name": "inverse:isParentOf"},
-      {"PropertyAxiomId": "disjoint:isParentOf~isSpouseOf", "Kind": "disjoint", "Property": "isParentOf", "First": "isSpouseOf", "Second": null, "IsCarried": null, "Name": "disjoint:isParentOf~isSpouseOf"},
-      {"PropertyAxiomId": "inverse:isChildOf", "Kind": "inverse", "Property": "isChildOf", "First": "isParentOf", "Second": null, "IsCarried": null, "Name": "inverse:isChildOf"},
-      {"PropertyAxiomId": "chain:isGrandparentOf", "Kind": "chain", "Property": "isGrandparentOf", "First": "isParentOf", "Second": "isParentOf", "IsCarried": null, "Name": "chain:isGrandparentOf"},
-      {"PropertyAxiomId": "subproperty:isParentOf~isAncestorOf", "Kind": "subproperty", "Property": "isParentOf", "First": "isAncestorOf", "Second": null, "IsCarried": null, "Name": "subproperty:isParentOf~isAncestorOf"}
+      {"PropertyAxiomId": "inverse:isParentOf", "Kind": "inverse", "Property": "isParentOf", "First": "isChildOf", "Second": null, "Through": null, "IsCarried": null, "Name": "inverse:isParentOf"},
+      {"PropertyAxiomId": "disjoint:isParentOf~isSpouseOf", "Kind": "disjoint", "Property": "isParentOf", "First": "isSpouseOf", "Second": null, "Through": null, "IsCarried": null, "Name": "disjoint:isParentOf~isSpouseOf"},
+      {"PropertyAxiomId": "inverse:isChildOf", "Kind": "inverse", "Property": "isChildOf", "First": "isParentOf", "Second": null, "Through": null, "IsCarried": null, "Name": "inverse:isChildOf"},
+      {"PropertyAxiomId": "chain:isGrandparentOf", "Kind": "chain", "Property": "isGrandparentOf", "First": "isParentOf", "Second": "isParentOf", "Through": null, "IsCarried": null, "Name": "chain:isGrandparentOf"},
+      {"PropertyAxiomId": "subproperty:isParentOf~isAncestorOf", "Kind": "subproperty", "Property": "isParentOf", "First": "isAncestorOf", "Second": null, "Through": null, "IsCarried": null, "Name": "subproperty:isParentOf~isAncestorOf"}
     ]
   },
   "ClassDefinitions": {
@@ -89023,4 +89024,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Worlds": "world"
     }
   }
-}, stamp: "527e0a52e588506d" };
+}, stamp: "7aec78712e4be4c3" };

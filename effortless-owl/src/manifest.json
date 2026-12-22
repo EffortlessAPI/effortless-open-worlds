@@ -194,6 +194,7 @@
         "Property": "https://example.org/effortless-open-worlds#property",
         "First": "https://example.org/effortless-open-worlds#first",
         "Second": "https://example.org/effortless-open-worlds#second",
+        "Through": "https://example.org/effortless-open-worlds#through",
         "IsCarried": "https://example.org/effortless-open-worlds#isCarried",
         "Name": "https://example.org/effortless-open-worlds#name"
       }

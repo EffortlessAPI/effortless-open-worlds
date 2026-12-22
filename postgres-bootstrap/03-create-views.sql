@@ -253,7 +253,7 @@ SELECT
 FROM properties t;
 
 -- ----------------------------------------------------------------------------
--- vw_property_axioms: Axioms that relate one property to others, as OWL states them: an inverse (owl:inverseOf), a subproperty (rdfs:subPropertyOf), a two-link chain (owl:propertyChainAxiom) or a disjoint pair (owl:propertyDisjointWith). Property is the axiom's subject, as OWL writes it. The candidate generator reads these rows.
+-- vw_property_axioms: Axioms that relate one property to others, as OWL states them: an inverse (owl:inverseOf), a subproperty (rdfs:subPropertyOf), a two-link chain (owl:propertyChainAxiom), which may go through a class (Through), or a disjoint pair (owl:propertyDisjointWith). Property is the axiom's subject, as OWL writes it. The candidate generator reads these rows.
 -- Combines base table columns with calculated/lookup/aggregation fields.
 -- ----------------------------------------------------------------------------
 DROP VIEW IF EXISTS vw_property_axioms CASCADE;
@@ -264,6 +264,7 @@ SELECT
   t.property,                                                                   -- The property the axiom is about: the one inverted, the narrower one of a subproperty, the one a chain derives, or the first of a disjoint pair.
   t.first,                                                                      -- The inverse property, the broader property a subproperty implies, the chain's first link, or the other property of a disjoint pair.
   t.second,                                                                     -- The chain's second link.
+  t.through,                                                                    -- Of a chain: the class it goes through, blank for none. The chain holds only where the individual between its two links is a member of this class (OWL: the middle link is the class's own property of being itself, owl:hasSelf). The Family Fair's is riding is has turn, then is a turn on, through the class of turns that are on the ride. The class may be one the world only defines (a ClassDefinitions row), so it is not a link to Things.
   t.is_carried,                                                                 -- TRUE for an axiom the world wrote itself (through the conversation, a page or its world file): it is written into the world's file. Blank for the platform's own axioms.
   calc_property_axioms_name(t.property_axiom_id) AS name                        -- Order 1. The axiom's key.
 FROM property_axioms t;
