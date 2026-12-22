@@ -57,6 +57,31 @@ export function cardPopup({ engine, onChanged = () => {}, keepOpenOn = null }) {
     const box = visibleBox(), w = pop.offsetWidth, h = pop.offsetHeight, at = keepInside(x, y, w, h, box);
     pop.style.left = `${at.x}px`; pop.style.top = `${at.y}px`;
   }
+  // The card is whole (owner, 2026-12-22: "a card is always whole on screen"): it is as tall as what it shows (title to last row), up to the room the visible
+  // frame has; where even that is not enough, its page is scaled down to the room, so the title and every row stay in view and nothing is scrolled out of sight.
+  let fitting = null;
+  function fit() {
+    if (!pop || pop.hidden || !frame) return;
+    let d = null, dlg = null;
+    try { d = frame.contentDocument; dlg = d?.getElementById('person-pop'); } catch { return; }
+    if (!dlg || !dlg.open) return;
+    const box = visibleBox(), room = box.y1 - box.y0 - 16;
+    const scale = Number(frame.dataset.scale || 1);
+    const need = Math.ceil(dlg.scrollHeight * scale) + 2;            // (the page's height as the frame shows it)
+    const wantRaw = need + GRIP + 2;
+    const s2 = wantRaw > room ? Math.max(0.5, (room - GRIP - 2) / (dlg.scrollHeight + 2)) : 1;
+    const h = Math.min(room, s2 < 1 ? room : wantRaw);
+    if (s2 !== scale) {
+      frame.dataset.scale = String(s2);
+      frame.style.cssText = s2 < 1 ? `width:${100 / s2}%;height:${100 / s2}%;flex:none;transform:scale(${s2});transform-origin:0 0;` : '';
+    }
+    // (it grows at once to show everything; it shrinks only when it is well too tall, so a card does not jitter under a pointer or a drag)
+    if (h > pop.offsetHeight + 1 || pop.offsetHeight - h > 24) {
+      pop.style.height = `${h}px`;
+      const r = pop.getBoundingClientRect(), at = keepInside(r.left, r.top, r.width, h, box);
+      pop.style.left = `${at.x}px`; pop.style.top = `${at.y}px`;
+    }
+  }
   function moveTo(x, y) { if (!pop || pop.hidden) return false; moved = true; put(x, y); return true; }
   function grip() {
     const g = document.createElement('div');
@@ -107,12 +132,13 @@ export function cardPopup({ engine, onChanged = () => {}, keepOpenOn = null }) {
       pop.style.left = `${k.x}px`; pop.style.top = `${k.y}px`;
     }
     pop.hidden = false;
+    if (!fitting) fitting = setInterval(fit, 120);
     // Looking again first: a card that was last drawn a while ago is made from the town as it is now, not as it was.
     if (ready) { frame.contentWindow.postMessage({ type: 'erb-look', force: true }, location.origin); frame.contentWindow.postMessage({ type: 'erb-card', id }, location.origin); }
   }
   // The card on show looks again whenever anything of the town changed, so what it shows never lags what the rest of the page shows.
   const lookAgain = () => { if (frame && ready && pop && !pop.hidden) frame.contentWindow.postMessage({ type: 'erb-look', force: true }, location.origin); };
-  function hide() { if (pop) pop.hidden = true; forId = null; }
+  function hide() { if (pop) pop.hidden = true; forId = null; if (fitting) { clearInterval(fitting); fitting = null; } }
   const api = { show, hide, lookAgain, moveTo, isOpen: () => !!pop && !pop.hidden, shownFor: () => forId };
   window.card = api;
   return api;

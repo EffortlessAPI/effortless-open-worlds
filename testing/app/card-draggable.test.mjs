@@ -49,6 +49,7 @@ test('the Family Tree: every pencil opens a whole card; a card is dragged by its
       assert.ok(r.x >= 0 && r.y >= 0 && r.right <= r.vr + 0.5 && r.bottom <= r.vb + 0.5, `pencil ${i}: card whole ${JSON.stringify(r)}`);
     }
     // The last card is open: drag it by its grip.
+    await new Promise((r) => setTimeout(r, 1200));      // (the card is as tall as what it shows, which it has once its page has drawn: street/scene/card.js `fit`)
     const g = await inFrame(`(w, f) => { const r = w.document.querySelector('#card-pop .card-grip').getBoundingClientRect(), fr = f.getBoundingClientRect(); return { x: fr.left + r.x + r.width / 2, y: fr.top + r.y + r.height / 2 }; }`);
     const before = await inFrame(box);
     await page.drag(g.x, g.y, g.x - 300, g.y - 30);
