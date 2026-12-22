@@ -4449,16 +4449,6 @@
     ],
     [
       "Ballot",
-      "supportsTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#hasLost"
-    ],
-    [
-      "Ballot",
-      "supportsTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#LostCandidate"
-    ],
-    [
-      "Ballot",
       "binds",
       "candidate=Candidate"
     ],
@@ -4536,16 +4526,6 @@
       "Ballot",
       "binds",
       "elected=ElectedCandidate"
-    ],
-    [
-      "Ballot",
-      "binds",
-      "hasLost=hasLost"
-    ],
-    [
-      "Ballot",
-      "binds",
-      "lost=LostCandidate"
     ],
     [
       "Ballot",
@@ -4694,11 +4674,6 @@
     ],
     [
       "Ordinance",
-      "supportsTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#FailedRegulation"
-    ],
-    [
-      "Ordinance",
       "binds",
       "championedBy=isChampionedBy"
     ],
@@ -4706,11 +4681,6 @@
       "Ordinance",
       "binds",
       "passed=PassedRegulation"
-    ],
-    [
-      "Ordinance",
-      "binds",
-      "failed=FailedRegulation"
     ],
     [
       "Ordinance",
