@@ -513,6 +513,8 @@ window.familyTree = {
   lit: () => ({ ancestors: [...svg.querySelectorAll('.person.ancestor')].map((g) => g.dataset.person).sort(), grandparents: [...svg.querySelectorAll('.person.grandparent')].map((g) => g.dataset.person).sort(),
     descendants: [...svg.querySelectorAll('.person.descendant')].map((g) => g.dataset.person).sort(), lines: svg.querySelectorAll('.kin-line.lit').length }),
   point,
+  // light exactly the chosen facts, [[subject, property, object], ...], and nothing else, until lightLinks([]) lets them go (street/widgets/links.js, as the Fair, the Garage and the Family Map have it)
+  lightLinks: (chosen, quiet) => Links.light(chosen, view.links, quiet),
   related: () => Links.lines().map((l) => ({ s: l.s, o: l.o, words: l.words, state: l.state })),
 };
 guard().then(() => requestAnimationFrame(frame));
