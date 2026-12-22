@@ -22,7 +22,7 @@ test('the world row is "world", and every row of version 1 names it', () => {
   assert.deepEqual(worlds(ws), ['world']);
 });
 
-test('a version saved while the world's id was "town", opened alone, keeps its id; its facts laid into a world of now name that world', () => {
+test('a version saved while the id of the world was "town", opened alone, keeps its id; its facts laid into a world of now name that world', () => {
   const hub = hubCopy(), ws = new Workspace(hub);
   const now = worldRows(fs.readFileSync(path.join(PROJECT, 'worlds', 'bremen-musician-town.world.json'), 'utf8'), hub);
   const saved = JSON.parse(JSON.stringify(now));

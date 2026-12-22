@@ -94,6 +94,14 @@ Kept until the owner says otherwise, each a name outside this repository's files
 - `HOUR()` is not translated by rulebook-to-typescript: compare instants with `DATETIME_DIFF`.
 - Never cache a value that reads the clock. `NOW()` is the world's own clock, pinned per look on every engine.
 
+## "Town" was the platform's word until 2026-12-22
+
+The notes below, the older plans and the git history say "town" where the platform now says "world": a route under /api/town is
+under `/api/world`, a file towns/(id).town.json is `worlds/<id>.world.json`, the table TownTexts is `WorldTexts`, the module
+townfile is `worldfile.mjs`, TownTools is `WorldTools`, the folder town-tables is `world-tables/`, and so on. Read them that way. What still says town on purpose: the type `Town`
+and its namespace (`ns/towns`, prefix `towns`), Town Hall and its words, the names of worlds and of things in them, a world's own
+description of itself, and the names outside the repository listed above. A new name never says town for "any world".
+
 ## Notes, by area
 
 | Before changing | Read |
@@ -112,7 +120,7 @@ Kept until the owner says otherwise, each a name outside this repository's files
 | names, the namespace, standing alone | [notes/names-and-standing-alone.md](notes/names-and-standing-alone.md) |
 | (what is gone: the hand-written model, the four tabs) | [notes/history.md](notes/history.md) |
 
-`WORLDS-PLAN.md` is what is being done now (one app, one way of reasoning, "world" is "world"); `WORLDS-PLAN.md` and `SAAS-PLAN.md` are the plans before it. `FINDINGS.md` is the digest of the session this began from.
+`WORLDS-PLAN.md` is what is being done now (one app, the two ways of reasoning said plainly, "town" is "world"); `TOWNS-PLAN.md` and `SAAS-PLAN.md` are the plans before it. `FINDINGS.md` is the digest of the session this began from.
 
 ## Effortless Loops
 

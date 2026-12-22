@@ -70,17 +70,21 @@ What still reads as "a toy", and its step:
 Kept, because it is right: Town is a TYPE of world (its namespace `ns/towns`, its visualizers the Street and the Town Hall,
 the names of built-in worlds such as Bremen Musician Town).
 
-Renamed, in this order (each a mechanical change with the whole record run after it):
+Done on 2026-12-22, in one pass (the code names text ids of the rulebook, so the two could not be renamed apart), by a script with a
+keep-list and a line-by-line review of what a blanket rename gets wrong (the type's own words, the Town Hall's, "in town" of a
+world of type Town, a world's own description, two tests that are about an earlier rename and hold the old value on purpose):
 
-- [ ] Words a person reads: the `PageTexts` and `TownTexts` rows where "town" means any world (199 rows mention it).
-- [ ] Addresses and the API: `/towns/<name>/v<n>/...` to `/worlds/...`; `GET /api/town`, `POST /api/town/edit` and the rest
-      to `/api/world...`.
-- [ ] Files: `towns/` to `worlds/`, `<id>.town.json` to `<id>.world.json`, `town-tables/` to `world-tables/`, `town-copy/`,
-      `TOWNS-PLAN.md`; code names (`townfile.mjs`, `laytown.mjs`, `TownTools`, `townNow`...).
-- [ ] (needs the owner's yes: a published stage's database) Tables and fields: `Towns`, `TownTexts`, `TownTemplates`,
-      `Graphs.TownId`..., `RulebookVersions.Town`, with a migration that carries the rows of a published stage.
-- [ ] (needs the owner's yes, each a production name) The Loops branch, the Control Plane GVC, the copy's image and service
-      account, the sign-in tenant.
+- [x] Words a person reads; addresses and the API; files, folders and code names; the rulebook's tables, fields and text ids;
+      build steps; this machine's database (its saved worlds and versions came through the build).
+- [x] A saved world is read in today's words (`app/lib/upgrades.mjs`); a world file written as `effortless-town/1` is still read.
+- [ ] (needs the owner's yes: a published stage's database) `migrations/0005-towns-are-worlds` carries a stage's towns and each
+      version's town into the renamed table and column. Written, not run; read the stage's schema before the first publish.
+- [ ] (needs the owner's yes: production) The copy's image must be published with the release that carries the rename: the site
+      and a copy now speak `X-World-Token`, `WORLD_*` settings and `RUN_AS=world`, and an image built before does not.
+- [ ] (needs the owner's yes, each a production name) The Loops branch, the Control Plane GVC, the copy's image name and service
+      account, the sign-in tenant, the stage's Secret `TOWN_COPY_CPLN_TOKEN`.
+- [ ] The rows of `PageTexts` and `WorldTexts` that only deleted pages read (`step-*`, `app-v1-*`, `ontology-*`, `cases-*`,
+      `owl-*`, `title`, `lede`) are still rows: delete them with a test that every text row is read somewhere.
 
 ## 4. Stop talking about it
 
