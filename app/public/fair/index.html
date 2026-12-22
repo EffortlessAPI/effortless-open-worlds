@@ -20,6 +20,8 @@
   <p id="lede" class="lede"></p>
   <p id="note" class="note" role="status" hidden></p>
   <p id="message" role="status"></p>
+  <!-- The Fair's two faces: the picture, and the board (board.js: every number the world works out, as tables). ?face=board opens on the board. -->
+  <div id="faces" class="faces" role="tablist"><button type="button" data-face="picture" role="tab"></button><button type="button" data-face="board" role="tab"></button></div>
 </header>
 <main>
   <div class="scene">
@@ -27,6 +29,7 @@
     <aside id="carried" class="unknowns fair-carried" aria-label="Not drawn here" hidden><div id="carried-things"></div><div id="carried-kinds"></div></aside>
     <svg id="fair" role="img" aria-label="The fair: its rides and the people on them, its stands and their lines, and the green" preserveAspectRatio="xMidYMid meet"></svg>
   </div>
+  <div id="board" class="board" hidden></div>
   <!-- What each person has ridden (hasRidden): concluded by the world when a turn is through the exit. -->
   <p id="ridden" class="ridden" hidden></p>
 </main>

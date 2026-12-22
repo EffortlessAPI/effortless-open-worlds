@@ -27,6 +27,7 @@ import { unknownsInto, dragOutOfList } from '../street/widgets/unknowns.js';
 import { worldNowOf } from '../street/scene/clock.js';
 import { countdownRing, passed } from '../street/scene/countdown.js';
 import { fairPlan, SEATS } from './plan.js';
+import { makeBoard } from './board.js';
 
 const $ = (id) => document.getElementById(id);
 const engine = () => new URLSearchParams(location.search).get('backend') || '';
@@ -687,6 +688,7 @@ const linksOf = (id) => view.links.filter((l) => l.subject === id || l.object ==
 // thing - and it should have an edit pencil just like the main world graph"). A click picks a person, a ride or a stand, a click on it again or on the
 // ground lets it go, and the graph beside the stop picks the same one: ../street/scene/pick.js, the same in every visualizer. Its card is its pencil's.
 const Pick = picking({ root: svg, label: (id) => labelOf(id), changed: (at) => {
+  if (face === 'board' && plan) Board.render(view, plan, at);          // (the board shows the same pick)
   if (!at) return Links.show([], null);
   const lines = linksOf(at);
   Links.show(lines, [at, ...lines.flatMap((l) => [l.s, l.o])]);
@@ -884,6 +886,27 @@ function carriedList() {
   aside.hidden = !plan.carried.length && !plan.carriedKinds.length;
 }
 
+// ------------------------------------------------------------------------------------------------ the two faces: the picture and the board
+// A switch on the page (owner, 2026-12-22: "a dashboard ... within the fair visualizer"): the picture, or the board (board.js), kept in the address
+// (?face=board) so a film and F5 land on it. A pick is one pick on both, and on the graph beside the stop; a rule switched on the board is the gear's op.
+let face = new URLSearchParams(location.search).get('face') === 'board' ? 'board' : 'picture';
+const Board = makeBoard({ root: $('board'), words: (k, v) => words(k, v), onPick: (id, rule) => {
+  if (rule) edit([{ op: 'rule', rule: rule.rule, on: rule.on }]).catch((err) => { console.error(err); say(err.message); });
+  else { Pick.pick(id); if (face === 'board' && plan) Board.render(view, plan, Pick.picked()); }
+} });
+function setFace(next) {
+  face = next === 'board' ? 'board' : 'picture';
+  document.querySelector('main .scene').hidden = face === 'board';
+  $('board').hidden = face !== 'board';
+  for (const b of document.querySelectorAll('#faces [data-face]')) b.setAttribute('aria-selected', String(b.dataset.face === face));
+  const u = new URL(location.href);
+  if (face === 'board') u.searchParams.set('face', 'board'); else u.searchParams.delete('face');
+  history.replaceState(null, '', u);
+  if (face === 'board' && plan) Board.render(view, plan, Pick.picked());
+}
+for (const b of document.querySelectorAll('#faces [data-face]')) b.addEventListener('click', () => setFace(b.dataset.face));
+setInterval(() => { if (face === 'board') Board.tick(); }, 1000);
+
 // ------------------------------------------------------------------------------------------------ the world, looked at every couple of seconds
 async function look() {
   const res = await fetch('/api/world', { headers: headers() });
@@ -893,6 +916,8 @@ async function look() {
   const p = fairPlan(view, BINDINGS), key = JSON.stringify([p, view.links, view.isA, view.values, view.world?.Label, view.texts?.['fair-title']]);
   Card.lookAgain();
   Facts.render();
+  for (const b of document.querySelectorAll('#faces [data-face]')) { b.textContent = words(`fair-face-${b.dataset.face}`); b.title = words('fair-face-title'); }
+  if (face === 'board') Board.render(view, p, Pick.picked());
   if (key === seen) return;
   Bar.lookAgain();                                   // (the world changed: the bar's counts and who could join with it)
   notesInto(document.querySelector('main'), view, { words, onPick: (id) => Pick.pick(id) });      // (what the world holds, in words, under the picture: widgets/notes.js)
@@ -1021,6 +1046,8 @@ window.fair = {
   facts: { open: (kind) => Facts.open(kind), pin: (key, on) => Facts.pin(key, on), chosen: () => Facts.chosen(), all: () => Facts.facts() },
   related: () => Links.lines().map((l) => ({ s: l.s, o: l.o, words: l.words, state: l.state })),
   moveTo: (id, where) => moveTo(id, where),
+  // the two faces: face('board') or face('picture'), and which is shown
+  face: (f) => (f ? setFace(f) : face),
   // the wheel's turn now (degrees) and the world seconds the scene has moved: a stopped clock holds both still
   wheelTurn: (id) => { const st = rides.get(id); return st?.angle ? (st.angle(motion) * 180) / Math.PI : null; },
   motion: () => motion,
@@ -1028,4 +1055,4 @@ window.fair = {
   errand: (id) => { const e = errands.get(id); return e ? { vendor: e.vendor, phase: e.phase } : null; },
   moment: (id) => svg.querySelector(`[data-moment="${CSS.escape(id)}"] text`)?.textContent ?? null,
 };
-guard().then(() => requestAnimationFrame(frame));
+guard().then(() => { setFace(face); requestAnimationFrame(frame); });

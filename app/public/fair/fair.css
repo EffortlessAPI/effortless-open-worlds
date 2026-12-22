@@ -129,3 +129,55 @@ html.in-frame #message:empty { display: none; }
 .exit-sign rect { fill: #2b7d57; stroke: #11402b; stroke-width: 2; }
 .exit-sign text { font: 900 12px Figtree, system-ui, sans-serif; fill: #fff; text-anchor: middle; letter-spacing: 0.6px; }
 
+/* The two faces, and the board (board.js): readable in a film at 1920 x 1080. */
+.faces { display: inline-flex; gap: 0; margin: 2px 0 8px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #fff; }
+.faces button { font: 700 14px Figtree, system-ui, sans-serif; padding: 6px 16px; border: 0; background: transparent; color: var(--quiet); cursor: pointer; }
+.faces button[aria-selected="true"] { background: var(--accent); color: #fff; }
+.board { font-size: 16px; display: grid; gap: 14px; }
+.board[hidden] { display: none; }
+.board section { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px; }
+.board h2 { margin: 0 0 8px; font-size: 1.15rem; }
+.board h3 { margin: 10px 0 4px; font-size: 1rem; color: var(--quiet); }
+.board table { border-collapse: collapse; width: 100%; }
+.board th { text-align: left; font-size: 13px; color: var(--quiet); font-weight: 700; padding: 3px 8px; border-bottom: 1px solid var(--line); }
+.board td { padding: 4px 8px; border-bottom: 1px solid #eef2f6; vertical-align: top; }
+.board tr.picked td { background: #efeaff; }
+.board .v { font-weight: 800; font-variant-numeric: tabular-nums; }
+.board .v.none { color: #aab4be; font-weight: 400; }
+.board .pick { color: var(--accent); font-weight: 700; text-decoration: none; }
+.board .pick.picked { background: var(--accent); color: #fff; border-radius: 6px; padding: 0 5px; }
+.board .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
+.board .tile { background: #f7f4ec; border-radius: 12px; padding: 8px 10px; display: flex; flex-direction: column; }
+.board .tile b, .board .tile .v.big { font-size: 1.9rem; font-weight: 900; line-height: 1.1; }
+.board .tile span:last-child { font-size: 13px; color: var(--quiet); }
+.board .middle { display: grid; grid-template-columns: 1.4fr 1fr; gap: 14px; align-items: start; }
+.board .middle > div { display: grid; gap: 14px; }
+.board .cls { display: inline-block; padding: 0 6px; border-radius: 6px; background: #e9eef4; font-weight: 700; font-size: 14px; }
+.board .cls.concluded { border: 1px dashed #7a8796; background: #f4f7fa; }
+.board .busy { color: #ff3d6e; font-weight: 900; font-size: 12px; }
+.board ul { margin: 0; padding-left: 18px; }
+.board .facts li, .board .derived li { margin: 2px 0; }
+.board .how { font-size: 12px; color: var(--quiet); }
+.board .how.concluded { color: #4b32c3; }
+.board .stage { font-weight: 800; padding: 0 6px; border-radius: 6px; background: #eef2f6; }
+.board .stage[data-stage="queuing"] { background: #dbe8fb; } .board .stage[data-stage="qualifying"] { background: #fdeebf; }
+.board .stage[data-stage="riding"] { background: #ffd9e3; } .board .stage[data-stage="exiting"] { background: #d6f1e2; }
+.board .stage[data-stage="turnedAway"] { background: #f9d3d0; }
+.board .left { font-variant-numeric: tabular-nums; font-weight: 800; color: #c2185b; }
+.board .hint { color: var(--quiet); }
+.board .machinery .cols { display: grid; grid-template-columns: 1fr 1.3fr 1.2fr; gap: 16px; }
+.board .counts { font-size: 14px; color: var(--quiet); font-weight: 600; margin-left: 10px; }
+.board .n { color: #4b32c3; margin-left: 4px; }
+.board .meaning { display: block; font-size: 13px; color: var(--quiet); margin: 0 0 4px; }
+.board .rules { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+.board .machine { width: 100%; height: auto; }
+.board .machine .state rect { fill: #f7f4ec; stroke: #1c2a3a; stroke-width: 2; }
+.board .machine .state text { font: 800 14px Figtree, system-ui, sans-serif; text-anchor: middle; fill: #1c2a3a; }
+.board .machine .state text.n { fill: #4b32c3; }
+.board .machine .move line { stroke: #5b6b7d; stroke-width: 2; }
+.board .machine .move text { font: 600 12px Figtree, system-ui, sans-serif; text-anchor: middle; fill: #5b6b7d; }
+.board .machine .move text.side { text-anchor: start; }
+.board .machine .move text.side.left { text-anchor: end; }
+.board .machine text.note { font: 600 12px Figtree, system-ui, sans-serif; text-anchor: middle; fill: #5b6b7d; }
+.board .machine marker path { fill: #5b6b7d; }
+.board .formula { white-space: pre-wrap; font-size: 11.5px; background: #f7f4ec; padding: 8px; border-radius: 8px; max-height: 9em; overflow: auto; }

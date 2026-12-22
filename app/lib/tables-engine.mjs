@@ -330,6 +330,9 @@ export function createTablesEngine({ tables, ws, projectDir, workDir, effortless
       }
       const world = computed.Reasoning[0];
       const totals = Object.fromEntries(['CountOfStatedFacts', 'CountOfConclusions', 'CountOfContradictions', 'CountOfViolations', 'IsConsistent'].map((f) => [f, world[f]]));
+      // (how many members each class has, stated, concluded or defined: <Class>MemberCount of the one Reasoning row, rulebook-to-ontology's; the Fair's board)
+      totals.members = Object.fromEntries(model.ERBFactSources.data.filter((s) => s.Kind === 'class').map((s) => [s.Term, `${s.Term[0].toUpperCase()}${s.Term.slice(1)}MemberCount`])
+        .filter(([, f]) => f in world).map(([c, f]) => [c, Number(world[f])]));
       // (schema: the tables' own Schema rows that say what a table or a column is in the ontology: its axioms, in the platform's words)
       const schema = { tables: model.ERBTables.data.filter((r) => r.OntologyRole && r.OntologyRole !== 'none'), fields: model.ERBFields.data.filter((r) => r.OntologyRole && r.OntologyRole !== 'none') };
       // (kinds: every kind of fact the tables hold, with the kinds of rule a fact of it can come from; checkKinds: every check they make;
