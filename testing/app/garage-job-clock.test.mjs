@@ -115,6 +115,10 @@ test('the Garage draws the job: a red ring counting how late, still while the cl
     await edit(port, { op: 'clock', running: true, speed: 10 });
     await page.until(`window.garage.job('AnnsCar').pastNow > 1830`, 'the ring counts on while the clock runs');
     await edit(port, { op: 'clock', running: false });
+    // how late is whole minutes gone by, as the world's list says it: 30 minutes and some seconds past is "+30 min", never "+31" (owner, 2026-12-22, the Garage film: the ring said 32 where the list said 30)
+    await new Promise((r) => setTimeout(r, 800));
+    const sc = await page.run(`({ past: window.garage.job('AnnsCar').pastNow, text: document.querySelector('[data-job="AnnsCar"] .left').textContent })`);
+    assert.equal(sc.text, `+${Math.floor(sc.past / 60)} min`, `the ring says the minutes gone by at ${Math.round(sc.past)} s`);
 
     // Rosa dragged off the car onto the bench: nobody repairs it, Ann is furious.
     await settled('Rosa');

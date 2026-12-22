@@ -706,6 +706,9 @@ let lookingAtTheEnd = 0;
 // A job is counted in minutes (owner, 2026-12-22: "seconds was right for the fair, but it is the wrong order of magnitude for an auto repair job"): the world's
 // seconds, rounded up to whole minutes, so a car a second late is one minute late.
 const minutesOf = (seconds) => Math.max(0, Math.ceil(Math.abs(seconds) / 60));
+// How late it is is whole minutes gone by, as the world's own minutesPastPromise and the lists say it (rounded up it said 32 where the list said 30 and the clock 30:49); the first
+// minute after the promise is one minute late.
+const minutesLate = (seconds) => Math.max(1, Math.floor(seconds / 60));
 const pastNow = (v) => (v.job.pastPromise == null ? null : v.job.pastPromise + passed(view?.clock, lookedAt));
 // The wall clock: the world's now, moved on at the clock's speed since it was read (a world with no clock has none to tell).
 const clockTime = (iso) => new Date(iso).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'UTC' }).toLowerCase();
@@ -725,9 +728,9 @@ function paintJobs() {
     if (!ring) { ring = countdownRing(layers.timers, { cls: 'countdown job', data: { job: v.id } }); rings.set(v.id, ring); }
     const quote = (v.job.quoted ?? 0) * 60, late = past > 0;
     ring.paint({ x: t.x + 70, y: t.y - t.lift - 124, r: 26, frac: late ? 1 : quote ? -past / quote : 0, late, textInside: true,
-      text: late ? `+${minutesOf(past)} min` : `${minutesOf(past)} min`,
+      text: late ? `+${minutesLate(past)} min` : `${minutesOf(past)} min`,
       title: words('garage-job-title', { vehicle: v.label, quoted: v.job.quoted ?? '?', dropped: hhmm(v.job.droppedOff), promised: hhmm(v.job.promisedBy),
-        state: words(late ? 'garage-job-late' : 'garage-job-left', { time: `${minutesOf(past)} min` }) }) });
+        state: words(late ? 'garage-job-late' : 'garage-job-left', { time: `${late ? minutesLate(past) : minutesOf(past)} min` }) }) });
     ring.g.dataset.past = String(Math.round(past));
     if (past > 0 && !v.job.late && performance.now() - lookingAtTheEnd > 1000) { lookingAtTheEnd = performance.now(); guard(); }
   }
