@@ -24,7 +24,7 @@ const take = (app, n, part) => app.api('POST', `/api/versions/${n}/take/${part}`
 // Every row is as tall and as wide whichever version is current, so switching moves no row (owner, 2026-12-11: "the version
 // height should be constant so that when 'current' at the top becomes a Switch To button, the version 1 doesn't immediately
 // scroll up"). The current row holds the same buttons, unseen, and "current" sits where its Switch would be.
-test('switching versions moves no row of the versions page: every row holds the same buttons in the same places', async () => {
+test('every row of the versions page is as tall, and the current row holds the same buttons in the same places, unseen', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
   const page = await openPage(`http://127.0.0.1:${PORT}/versions.html`);
   const geometry = `[...document.querySelectorAll('#list tr')].map((tr) => { const r = tr.getBoundingClientRect(); return [tr.querySelector('td').textContent, Math.round(r.top), Math.round(r.height)]; })`;
@@ -41,11 +41,8 @@ test('switching versions moves no row of the versions page: every row holds the 
     assert.equal(new Set(before.map((r) => r[2])).size, 1, `every row is as tall: ${JSON.stringify(before)}`);
     assert.ok(await page.run(`(() => { const m = document.querySelector('tr.here .here-mark').getBoundingClientRect(), b = document.querySelector('tr.here .here-slot .held').getBoundingClientRect(); return Math.abs(m.x - b.x) < 1 && Math.abs(m.width - b.width) < 1; })()`), '"current" sits where Switch is on the other rows');
     assert.ok(await page.run(`[...document.querySelectorAll('tr.here .held')].every((b) => getComputedStyle(b).visibility === 'hidden' && b.disabled)`), 'the held buttons are unseen and do nothing');
-    await page.run(`document.querySelector('[data-switch="1"]').click()`);
-    await page.until(`document.querySelector('#list tr.here td')?.textContent === 'v1'`, 'at version 1');
-    await new Promise((r) => setTimeout(r, 400));
-    assert.deepEqual(await page.run(geometry), before, 'no row moved and none changed size');
-    assert.match(await page.run(`document.getElementById('current').textContent`), /version 1\b/, 'the line above the list says where the rows are');
+    // (Since 2026-12-22 there is one app: a Switch always goes to the version's first view, the next test, so the page is never
+    // seen after a switch. What is held here is that the rows are one height and the current row keeps its buttons' places.)
   } finally { await page.close(); app.stop(); }
 });
 
