@@ -161,7 +161,8 @@ export function familyTreePlan(view, bindings) {
     k.count += 1; kinds.set(f.property, k);
   }
   // Whether the world's ontology has the lineage's kinds of fact in it (a kind that is out keeps its facts, and none of them holds): the tree offers to bring one in.
-  const inOntology = (property) => property !== null && view.properties?.find((p) => p.PropertyId === property)?.IsOutOfOntology !== true;
+  // A kind the world does not hold is absent from view.properties (world-kinds.mjs, 2026-12-21: hidden, not just switched out), and that is OUT, as the Family Map reads it.
+  const inOntology = (property) => property !== null && view.properties?.some((p) => p.PropertyId === property && p.IsOutOfOntology !== true) === true;
   return {
     terms: T, people: order(placed).map(person), lineageIn: { ancestorOf: inOntology(T.ancestorOf), grandparentOf: inOntology(T.grandparentOf) }, loose: order(people.filter((p) => !gen.has(p))).map(person), rows, couples, families: [...families.values()],
     halves, lineage, pets, carried, carriedKinds: [...kinds.values()], none: !parentLinks.length && !couples.length, implemented,
