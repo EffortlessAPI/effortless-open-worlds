@@ -1774,7 +1774,7 @@
     // ?frame=bar: the page around it (street/scene/worldbar.js) sizes the frame to what it shows (the bar, or the bar and the box it has open), closes what
     // it has open when a press lands anywhere else there, and shows its own words for the ? (a visualizer's words are its own, not the graph's how-to).
     if (BAR) {
-      const OPEN_WIDTH = 560;                         // (a box opens at most this wide; the frame is that wide while one is open)
+      const OPEN_WIDTH = 420;                         // (a box opens at most this wide; the frame is that wide while one is open, and the page gives it that room: worldbar.js)
       const boxes = () => ['join-pop', 'props-pop'].map((id) => document.getElementById(id)).filter((el) => el && !el.hidden);
       let said = '';
       const tell = () => {

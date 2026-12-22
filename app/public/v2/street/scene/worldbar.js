@@ -31,6 +31,10 @@ export function worldBar({ engine = () => '', onChanged = () => {} } = {}) {
       // (never taller than the window: a box longer than that scrolls inside the frame, so its foot can be reached; the gear's Advanced list is long)
       host.style.height = `${Math.min(Math.ceil(Number(e.data.height) || 0), Math.max(120, innerHeight - host.getBoundingClientRect().top - 8))}px`;
       host.classList.toggle('open', open);
+      // The box has a room of its own beside the picture and never lies over it (the Town Hall film, 2026-12-21: it covered the results board and the bakery):
+      // while one is open the page keeps that much of its right side free, and the picture, which is drawn to the width it has, is drawn in what is left.
+      document.documentElement.style.setProperty('--world-bar-reserve', `${open ? Math.ceil(Number(e.data.width) || 0) + 16 : 0}px`);
+      document.documentElement.classList.toggle('world-bar-open', open);
     }
     if (e.data?.type === 'erb-changed') onChanged();
     // The ? is the page's own words (its lede, what it shows), beside the bar.

@@ -13,3 +13,5 @@
    it is `data-placed` has a place of its own, away from the corner (Town Hall's, on the pavement). */
 html.has-world-bar body > header { padding-right: 150px; box-sizing: border-box; }
 html.in-frame.has-world-bar .unknowns[class]:not([data-placed]) { top: 58px; max-height: calc(100% - 68px); }
+/* The open box has its own room (worldbar.js sets the width): the page's right side is kept free, so the picture is drawn beside the box, never under it. */
+html.world-bar-open body { margin-right: var(--world-bar-reserve, 0); }
