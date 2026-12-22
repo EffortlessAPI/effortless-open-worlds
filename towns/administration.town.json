@@ -4258,6 +4258,36 @@
       "capitol=Capitol"
     ],
     [
+      "Capitol",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#pollsCloseAt"
+    ],
+    [
+      "Capitol",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#pollsAreClosed"
+    ],
+    [
+      "Capitol",
+      "binds",
+      "closesAt=pollsCloseAt"
+    ],
+    [
+      "Capitol",
+      "binds",
+      "closed=pollsAreClosed"
+    ],
+    [
+      "Capitol",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#secondsToClose"
+    ],
+    [
+      "Capitol",
+      "binds",
+      "countdown=secondsToClose"
+    ],
+    [
       "Council",
       "isA",
       "Widget"
@@ -4486,6 +4516,66 @@
       "Ordinance",
       "binds",
       "says=hasRuleText"
+    ],
+    [
+      "Ordinance",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isChampionedBy"
+    ],
+    [
+      "Ordinance",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#PassedRegulation"
+    ],
+    [
+      "Ordinance",
+      "binds",
+      "championedBy=isChampionedBy"
+    ],
+    [
+      "Ordinance",
+      "binds",
+      "passed=PassedRegulation"
+    ],
+    [
+      "Ordinance",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#champions"
+    ],
+    [
+      "Ordinance",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#hasRegulation"
+    ],
+    [
+      "Ordinance",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#secondsToForce"
+    ],
+    [
+      "Ordinance",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isDue"
+    ],
+    [
+      "Ordinance",
+      "binds",
+      "champions=champions"
+    ],
+    [
+      "Ordinance",
+      "binds",
+      "posted=hasRegulation"
+    ],
+    [
+      "Ordinance",
+      "binds",
+      "countdown=secondsToForce"
+    ],
+    [
+      "Ordinance",
+      "binds",
+      "due=isDue"
     ],
     [
       "TownHall",

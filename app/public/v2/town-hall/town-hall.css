@@ -54,7 +54,9 @@ h1 { margin: 0; font-size: 1.35rem; }
 .stamp text { font: 900 10.5px Figtree, system-ui, sans-serif; letter-spacing: 1px; text-anchor: middle; }
 .stamp.in-force rect { stroke: #1f8a4c; } .stamp.in-force text { fill: #1f8a4c; }
 .stamp.pending rect { stroke: #c27a06; stroke-dasharray: 4 2; } .stamp.pending text { fill: #c27a06; }
-.stamp.in-force { animation: stamp 0.5s cubic-bezier(.2,1.6,.4,1) 1; transform-box: fill-box; transform-origin: 50% 50%; }
+.stamp.passed rect { stroke: #c27a06; } .stamp.passed text { fill: #c27a06; }
+.stamp.draft rect { stroke: #8a96a3; stroke-dasharray: 4 3; } .stamp.draft text { fill: #8a96a3; }
+.stamp.passed, .stamp.in-force { animation: stamp 0.5s cubic-bezier(.2,1.6,.4,1) 1; transform-box: fill-box; transform-origin: 50% 50%; }
 @keyframes stamp { from { transform: scale(2.2) rotate(-14deg); opacity: 0; } to { transform: scale(1) rotate(-8deg); opacity: 1; } }
 .shop-sign text { font: 900 13px Figtree, system-ui, sans-serif; fill: #fff; text-anchor: middle; letter-spacing: 0.5px; }
 .shop-kind { font: 700 9px Figtree, system-ui, sans-serif; fill: #fff7e6; text-anchor: middle; letter-spacing: 2px; }
@@ -67,6 +69,15 @@ h1 { margin: 0; font-size: 1.35rem; }
 @keyframes water { to { stroke-dashoffset: -28; } }
 .ballot-words { font: 900 9px Figtree, system-ui, sans-serif; letter-spacing: 1.5px; fill: #fff; text-anchor: middle; }
 .ballot-paper { fill: #fffdf5; stroke: #1c2a3a; stroke-width: 1; }
+
+/* The polls' plaque by the ballot box, the town square's clock on its post. */
+.polls rect { fill: #16202c; stroke: #ffd84a; stroke-width: 2; }
+.polls text { font: 900 10px Figtree, system-ui, sans-serif; letter-spacing: 0.3px; fill: #ffd84a; text-anchor: middle; }
+.polls .polls-sub { font-size: 9px; fill: #cdd8e3; }
+.polls.closed rect { stroke: #ff6b6b; } .polls.closed text { fill: #ff8f8f; }
+.slot-shut { fill: #ff6b6b; }
+.square-clock .clock-hand { stroke: #1c2a3a; }
+.square-clock .digital { font: 900 15px ui-monospace, Menlo, monospace; fill: #ffd84a; text-anchor: middle; }
 
 /* The people: the Street's look, a big head on a small body. */
 .person { cursor: grab; }
@@ -92,7 +103,7 @@ html.in-frame header { padding: 4px 12px; }
 html.in-frame header h1, html.in-frame .lede { display: none; }
 html.in-frame #hall { border: 0; border-radius: 0; }
 html.in-frame #message:empty { display: none; }
-@media (prefers-reduced-motion: reduce) { .flag, .elected-ribbon, .confetti, .water, .ward-banner .cloth, .stamp.in-force { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .flag, .elected-ribbon, .confetti, .water, .ward-banner .cloth, .stamp.passed, .stamp.in-force { animation: none; } }
 
 /* a ward a thing is carried over: its banner and its ground light up */
 .ward-banner.drop .cloth path { stroke: #ffd84a; stroke-width: 4; stroke-dasharray: 6 4; }

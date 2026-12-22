@@ -4,7 +4,8 @@
 // of which class, which links hold and every value worked out by a formula (a candidate's count, whether a regulation is in force) are the world's answer
 // (stated, or concluded by a rule that is on), read as they are. In particular it never counts votes: the count on the board is the world's own value.
 //
-//   Capitol       the capitol (capitol): the building on the hill, with the council chamber behind its columns
+//   Capitol       the capitol (capitol): the building on the hill, with the council chamber behind its columns, when its polls close (closesAt) and whether
+//                 they have (closed)
 //   Council       a council member (councillor), seated in the chamber; a mayor (mayor) among them in the high chair; the ward each sits for (sitsFor), and
 //                 the councillor a ward has (hasCouncillor: who its banner names)
 //   Ballot        a candidate (candidate) on the results board with the world's count of their votes (count), who votes for whom (votesFor), who a
@@ -12,7 +13,7 @@
 //   Constituency  a resident (resident) on the square, in the ward they live in (livesIn), with whom the world says represents them (representedBy)
 //   Ordinance     a regulation (regulation) on the town's notice board, what it says (says), when it takes effect (effective), whether it is in force
 //                 (inForce) and where it applies (appliesIn); a business (business) on the square, in its ward (inWard), with each regulation it is subject to
-//                 (subjectTo) posted in its window
+//                 (subjectTo) posted in its window; whether it has passed (passed: its champion, championedBy, is elected)
 //
 // Each individual is drawn as ONE thing, the first of: capitol, ward, council member, resident, business, regulation, a candidate who is none of those (on
 // the capitol's steps). Being a candidate is drawn on the board, beside wherever they stand. Whatever is none of them is carried: kept in the world as it
@@ -25,12 +26,15 @@ export function townHallPlan(view, bindings) {
     return t;
   };
   const T = {
-    capitol: term('Capitol', 'capitol'),
+    capitol: term('Capitol', 'capitol'), closesAt: term('Capitol', 'closesAt'), closed: term('Capitol', 'closed'), closeCountdown: term('Capitol', 'countdown'),
     councillor: term('Council', 'councillor'), mayor: term('Council', 'mayor'), sitsFor: term('Council', 'sitsFor'), hasCouncillor: term('Council', 'hasCouncillor'), ward: term('Council', 'ward'),
     candidate: term('Ballot', 'candidate'), votesFor: term('Ballot', 'votesFor'), votedBy: term('Ballot', 'votedBy'), count: term('Ballot', 'count'), elected: term('Ballot', 'elected'),
     resident: term('Constituency', 'resident'), livesIn: term('Constituency', 'livesIn'), representedBy: term('Constituency', 'representedBy'),
     regulation: term('Ordinance', 'regulation'), business: term('Ordinance', 'business'), inWard: term('Ordinance', 'inWard'), appliesIn: term('Ordinance', 'appliesIn'),
     subjectTo: term('Ordinance', 'subjectTo'), effective: term('Ordinance', 'effective'), inForce: term('Ordinance', 'inForce'), says: term('Ordinance', 'says'),
+    passed: term('Ordinance', 'passed'), championedBy: term('Ordinance', 'championedBy'),
+    // (the same facts the world holds from the other end, and the figures it counts down: read by this picture, so listed nowhere as carried)
+    champions: term('Ordinance', 'champions'), posted: term('Ordinance', 'posted'), countdown: term('Ordinance', 'countdown'), due: term('Ordinance', 'due'),
   };
   for (const key of ['individuals', 'isA', 'links', 'values']) if (!Array.isArray(view?.[key])) throw new Error(`The world's answer has no list of ${key}`);
   const who = new Map(view.individuals.map((i) => [i.id, i]));
@@ -51,7 +55,7 @@ export function townHallPlan(view, bindings) {
   };
   const depth = (c) => { let n = 0; for (let at = c; at && n < 20; at = view.classes?.find((x) => x.id === at)?.subClassOf) n++; return n; };
 
-  const capitols = claim(T.capitol).map(face);
+  const capitols = claim(T.capitol).map((id) => ({ ...face(id), closesAt: T.closesAt ? valueOf(T.closesAt, id) : null, closed: T.closed ? valueOf(T.closed, id) === true || valueOf(T.closed, id) === 'true' : false }));
   const wards = claim(T.ward).map((id) => ({ ...face(id), councillors: [], residents: [], businesses: [], regulations: [] }));
   const ward = new Map(wards.map((w) => [w.id, w]));
   const councillors = claim(T.councillor).map((id) => ({ ...face(id), mayor: is(id, T.mayor), wards: objects(T.sitsFor, id).filter((w) => ward.has(w)) }));
@@ -70,7 +74,7 @@ export function townHallPlan(view, bindings) {
     return b;
   });
   const regulations = claim(T.regulation).map((id) => {
-    const r = { ...face(id), says: valueOf(T.says, id), effective: valueOf(T.effective, id), inForce: is(id, T.inForce), wards: objects(T.appliesIn, id).filter((w) => ward.has(w)) };
+    const r = { ...face(id), says: valueOf(T.says, id), effective: valueOf(T.effective, id), inForce: is(id, T.inForce), passed: T.passed ? is(id, T.passed) : false, championedBy: T.championedBy ? objects(T.championedBy, id) : [], wards: objects(T.appliesIn, id).filter((w) => ward.has(w)) };
     for (const w of r.wards) ward.get(w).regulations.push(id);
     return r;
   });

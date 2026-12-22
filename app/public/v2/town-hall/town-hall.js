@@ -130,6 +130,7 @@ function drawStatic() {
   if (plan.candidates.length) drawBoard();
   if (plan.regulations.length) drawNotices();
   if (plan.candidates.length) drawBallotBox();
+  drawSquareClock();
   drawSquare();
   if (plan.none) {
     const sign = mk('g', { transform: `translate(${CX} 300)` }, layers.front);
@@ -271,13 +272,18 @@ function drawNotices() {
     wrap(r.says ?? '', Math.floor(w / 5.6)).forEach((line, k) => { const tl = mk('text', { class: 'notice-body', x: x + 10, y: y + 40 + k * 12 }, paper); tl.textContent = line; });
     const where = mk('text', { class: 'notice-where', x: x + 10, y: y + 96 }, paper);
     where.textContent = r.wards.length ? words('hall-applies', { wards: r.wards.map(labelOf).join(', ') }) : '';
-    stamp(paper, x + w - 46, y + 74, r);
+    if (r.championedBy.length) { const by = mk('text', { class: 'notice-where', x: x + 10, y: y + 84 }, paper); by.textContent = words('hall-backed', { name: r.championedBy.map(labelOf).join(', ') }); }
+    stamp(paper, x + w - 66, y + 74, r);
     mk('title', {}, paper).textContent = describe(r.id);
   });
 }
+// A regulation's stamp is what the world concludes of it: IN FORCE (passed, and its time has come), PASSED with the time it takes effect (its champion is
+// elected), or a DRAFT (the vote has not made it law). With no champion in the world a regulation is stamped with the time it takes effect, as before.
 function stamp(parent, x, y, r) {
-  const at = mk('g', { transform: `translate(${x} ${y}) rotate(-8)` }, parent), s = mk('g', { class: `stamp ${r.inForce ? 'in-force' : 'pending'}`, 'data-stamp': r.id }, at);
-  const text = r.inForce ? words('hall-in-force') : words('hall-from', { time: r.effective ? hhmm(r.effective) : '?' }), w = text.length * 7.2 + 12;
+  const state = r.inForce ? 'in-force' : r.passed ? 'passed' : plan.terms.passed ? 'draft' : 'pending';
+  const at = mk('g', { transform: `translate(${x} ${y}) rotate(-8)` }, parent), s = mk('g', { class: `stamp ${state}`, 'data-stamp': r.id }, at);
+  const time = r.effective ? hhmm(r.effective) : '?';
+  const text = state === 'in-force' ? words('hall-in-force') : state === 'passed' ? words('hall-passed', { time: r.effective ? clockWords(Date.parse(r.effective)) : '?' }) : state === 'draft' ? words('hall-draft') : words('hall-from', { time }), w = text.length * 7.2 + 12;
   mk('rect', { x: -w / 2, y: -10, width: w, height: 20, rx: 4 }, s);
   const t = mk('text', { y: 4 }, s); t.textContent = text;
   return at;
@@ -299,6 +305,35 @@ function drawBallotBox() {
   mk('rect', { x: -14, y: -50, width: 28, height: 4, rx: 2, fill: '#0f2447' }, g);
   const t = mk('text', { class: 'ballot-words', y: -22 }, g); t.textContent = words('hall-ballot');
   mk('path', { d: 'M-8 -10l4 4l8 -9', stroke: '#fff', 'stroke-width': 2.4, fill: 'none', 'stroke-linecap': 'round' }, g);
+  // the polls' hours, on a plaque beside the box: when they close, or that they have (the world's own value)
+  const hall = plan.capitols.find((c) => c.closesAt || c.closed);
+  if (hall) {
+    const closed = hall.closed, p = mk('g', { class: `polls${closed ? ' closed' : ''}`, 'data-polls': hall.id, transform: 'translate(44 -40)' }, g);
+    mk('rect', { x: 0, y: 0, width: 140, height: 34, rx: 6 }, p);
+    const t = mk('text', { x: 70, y: 14 }, p); t.textContent = closed ? words('hall-polls-closed') : words('hall-polls-open', { time: clockWords(Date.parse(hall.closesAt)) });
+    const u = mk('text', { class: 'polls-sub', x: 70, y: 27 }, p); u.textContent = closed ? hhmm(hall.closesAt) : words('hall-ballot');
+    if (closed) mk('rect', { class: 'slot-shut', x: -14, y: -50, width: 28, height: 4, rx: 2 }, g);
+    mk('title', {}, p).textContent = describe(hall.id);
+  }
+}
+// The time as a clock face says it, 12 hours (the world's UTC clock: a world has no zone of its own).
+const clockWords = (ms) => { if (Number.isNaN(ms)) return '?'; const d = new Date(ms), h = d.getUTCHours(); return `${h % 12 || 12}:${String(d.getUTCMinutes()).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`; };
+
+// The town square's clock, on a post by the ballot box: the world's own clock (its time and no other), big enough to read from across the square.
+function drawSquareClock() {
+  const g = mk('g', { class: 'square-clock', transform: 'translate(640 518)' }, layers.things);
+  mk('rect', { x: -4, y: 30, width: 8, height: 100, fill: '#3b3f46' }, g);
+  mk('rect', { x: -16, y: 124, width: 32, height: 10, rx: 3, fill: '#2b2f36' }, g);
+  mk('circle', { r: 42, fill: '#8a6d3b', stroke: '#4e3019', 'stroke-width': 3 }, g);
+  const clock = mk('g', { class: 'clock big' }, g);
+  mk('circle', { class: 'clock-face', r: 36 }, clock);
+  for (let k = 0; k < 12; k++) { const a = (k / 12) * Math.PI * 2, long = k % 3 === 0; mk('line', { x1: Math.sin(a) * (long ? 27 : 30), y1: -Math.cos(a) * (long ? 27 : 30), x2: Math.sin(a) * 33, y2: -Math.cos(a) * 33, stroke: '#5d5548', 'stroke-width': long ? 2.6 : 1.4 }, clock); }
+  mk('line', { class: 'clock-hand hour', x1: 0, y1: 0, x2: 0, y2: -17, 'stroke-width': 4.4 }, clock);
+  mk('line', { class: 'clock-hand minute', x1: 0, y1: 0, x2: 0, y2: -28, 'stroke-width': 3 }, clock);
+  mk('circle', { r: 3.4, fill: '#1c2a3a' }, clock);
+  mk('rect', { x: -34, y: 48, width: 68, height: 20, rx: 5, fill: '#16202c', stroke: '#4e3019', 'stroke-width': 2 }, g);
+  mk('text', { class: 'digital', y: 63 }, g);
+  mk('title', {}, clock);
 }
 
 // The square: the fountain in the middle, a banner for each ward (its name and the councillor the ward has), and each business's shopfront in its ward,
@@ -647,11 +682,13 @@ async function look() {
   const next = await res.json();
   if (!res.ok) throw new Error(next.error || `/api/town answered ${res.status}`);
   view = next; lookedAt = Date.now();
-  const p = townHallPlan(view, BINDINGS), key = JSON.stringify([p, view.links, view.isA, view.values, view.world?.Label, view.texts?.['hall-title']]);
+  // (what is drawn again is what the plan says, the links and the classes: a value that only counts the clock down, seconds until a rule takes effect, is
+  // in the notes under the picture and in each hover, and must not redraw the whole square every look while the world's clock runs)
+  const p = townHallPlan(view, BINDINGS), key = JSON.stringify([p, view.links, view.isA, view.world?.Label, view.texts?.['hall-title']]);
   Card.lookAgain();
+  notesInto(document.querySelector('main'), view, { words, onPick: (id) => Pick.pick(id) });      // (what the world holds, in words, under the picture: widgets/notes.js)
   if (key === seen) return pencils(svg, { label: (id) => labelOf(id), open: (id, el) => Card.show(id, el) });
   Bar.lookAgain();                                   // (the world changed: the bar's counts and who could join with it)
-  notesInto(document.querySelector('main'), view, { words, onPick: (id) => Pick.pick(id) });      // (what the world holds, in words, under the picture: widgets/notes.js)
   seen = key; plan = p;
   $('title').textContent = words('hall-title');
   $('lede').textContent = words('hall-lede');
@@ -693,12 +730,14 @@ function frame(now) {
     c.setAttribute('transform', `translate(${x.toFixed(1)} ${c.dataset.y})`);
   }
   // The town's own clock on the pediment (the engine's reading of it, moved on at its speed while it runs).
-  const t = worldNow(), clock = svg.querySelector('.clock');
-  if (clock && t !== null) {
+  const t = worldNow();
+  if (t !== null) for (const clock of svg.querySelectorAll('.clock')) {
     const d = new Date(t), m = d.getUTCMinutes() + d.getUTCSeconds() / 60, h = (d.getUTCHours() % 12) + m / 60;
     clock.querySelector('.minute').setAttribute('transform', `rotate(${(m * 6).toFixed(1)})`);
     clock.querySelector('.hour').setAttribute('transform', `rotate(${(h * 30).toFixed(1)})`);
-    clock.querySelector('title').textContent = words('hall-clock', { time: d.toISOString().slice(11, 16) });
+    clock.querySelector('title').textContent = words(clock.classList.contains('big') ? 'hall-square-clock' : 'hall-clock', { time: d.toISOString().slice(11, 16) });
+    const digital = clock.parentElement.querySelector('.digital');
+    if (digital) digital.textContent = clockWords(t);
   }
   for (const [id, th] of things) {
     let walking = false;
