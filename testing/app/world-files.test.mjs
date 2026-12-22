@@ -29,7 +29,7 @@ const stated = (rows) => rows.Statements.filter((r) => r.IsStated).sort((a, b) =
 const seeded = (seed) => { let x = seed >>> 0 || 1; return () => { x ^= x << 13; x >>>= 0; x ^= x >> 17; x ^= x << 5; x >>>= 0; return x / 2 ** 32; }; };
 
 test('the platform ships its built-in worlds: each WorldTemplates row has its file, exactly one is the default, and none links to a picture somewhere else', () => {
-  assert.deepEqual(WORLDS.map((t) => t.id), ['family-fair', 'rosas-garage', 'valley-line', 'valley-line-day-one', 'corner-kitchen', 'town-hall', 'brake-job', 'anns-brakes', 'administration', 'bremen-musician-town', 'ascii-town', 'emoji-town', 'st-petersburg', 'plainville', 'transitive-town', 'linden-family'], 'the newer worlds are listed first (WorldTemplates.SortOrder), the older worlds after');
+  assert.deepEqual(WORLDS.map((t) => t.id), ['four-generations', 'family-fair', 'rosas-garage', 'valley-line', 'valley-line-day-one', 'corner-kitchen', 'town-hall', 'brake-job', 'anns-brakes', 'administration', 'bremen-musician-town', 'ascii-town', 'emoji-town', 'st-petersburg', 'plainville', 'transitive-town', 'linden-family'], 'the newer worlds are listed first (WorldTemplates.SortOrder), the older worlds after');
   assert.deepEqual(WORLDS.filter((t) => t.isDefault).map((t) => t.id), ['bremen-musician-town'], 'one default world');
   const onDisk = fs.readdirSync(path.join(PROJECT, 'worlds')).filter((f) => f.endsWith('.world.json')).map((f) => f.replace('.world.json', '')).sort();
   assert.deepEqual(onDisk, WORLDS.map((t) => t.id).sort(), 'every world file of worlds/ is a row of WorldTemplates, and the other way round');

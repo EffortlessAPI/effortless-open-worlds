@@ -205193,11 +205193,11 @@
       {
         "WorldTemplateId": "four-generations",
         "Label": "Four Generations",
-        "Description": "One family over four generations: 53 people and their school. Only who is whose parent, who is married and who goes to school is stated; every grandparent, ancestor and descendant is the world's conclusion, on every engine. The built-in world that shows the platform at a size no small example reaches: 54 individuals, with no row kept for a fact that might be concluded. Shown on the Family Tree, the Graph and the Board.",
+        "Description": "One family over four generations: 53 people and their school. Only who is whose parent, who is married and who goes to school is stated; bring grandparent and ancestor in and every one is the world's conclusion, on every engine. The built-in world that shows the platform at a size no small example reaches: 54 individuals, with no row kept for a fact that might be concluded. Shown on the Family Tree, the Graph and the Board.",
         "File": "four-generations.world.json",
         "IsDefault": false,
         "IsRandom": false,
-        "SortOrder": 17,
+        "SortOrder": 0,
         "WorldType": "Town",
         "Name": "Four Generations"
       }

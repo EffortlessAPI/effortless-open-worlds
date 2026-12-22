@@ -29,7 +29,8 @@ function visitor(origin) {
 
 test('nothing of the previous app is in the source', () => {
   const read = (f) => fs.readFileSync(path.join(PROJECT, f), 'utf8');
-  for (const gone of ['app/public/index.html', 'app/public/app.js']) assert.ok(!fs.existsSync(path.join(PROJECT, gone)), `${gone} is the first explainer page: deleted`);
+  assert.ok(!fs.existsSync(path.join(PROJECT, 'app/public/app.js')), 'the first explainer page\'s script is deleted');
+  assert.match(read('app/public/index.html'), /stops\.js/, 'index.html is the page of a world\'s views (the first explainer page, which had that name, is gone)');
   const server = read('app/server.js'), header = read('app/public/admin-shared.js'), looks = read('app/public/style.css');
   assert.ok(!/LEGACY_STOP|['"`]\/v1\b/.test(server), 'the server has no /v1 alias and no redirects from the old tabs');
   for (const word of ['V1', 'TABS', 'peekOpen', 'to-v2', 'data-app', 'withFrom']) assert.ok(!new RegExp(`\\b${word}\\b`).test(header), `the header says nothing of ${word}`);

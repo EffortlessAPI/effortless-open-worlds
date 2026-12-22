@@ -43,8 +43,7 @@ test('the app opens on the line of stops, and the old four-tab addresses go to i
   const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
   try {
     const bare = await fetch(`${BASE}/`, { redirect: 'manual' });
-    assert.equal(bare.status, 302);
-    assert.equal(bare.headers.get('location'), '/', 'the tests\' one world has no home: its bare address is the world (the site\'s home is a person\'s worlds: front.test.mjs)');
+    assert.equal(bare.status, 200, 'the tests\' one world has no home: its bare address is the page of its views (the site\'s home is a person\'s worlds: front.test.mjs)');
     // The pages a view frames, and the pages Save and More link to, answer at their own addresses (the addresses of the app this began as answer
     // nothing: one-app.test.mjs).
     for (const inside of ['/admin.html?frame=editor', '/concepts.html?frame=editor', '/graph.html?frame=graph', '/versions.html', '/file.html?form=tables']) assert.equal((await fetch(BASE + inside, { redirect: 'manual' })).status, 200, `${inside} answers`);

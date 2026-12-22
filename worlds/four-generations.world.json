@@ -2,8 +2,22 @@
   "format": "effortless-world/1",
   "id": "four-generations",
   "name": "Four Generations",
-  "description": "One family over four generations: 53 people and their school, 54 individuals in all. Agnes and Walter have three children; each marries and has three; each of those marries and has three. Only who is whose parent, who is married to whom and who goes to school is stated (118 facts); every grandparent, ancestor and descendant, who is a person and a student, and that the school is a big one are the world's conclusions, on every engine. A world this size keeps no row for every fact that might be concluded: it is computed from the tables the platform writes from what was stated.",
+  "description": "One family over four generations: 53 people and their school, 54 individuals in all. Agnes and Walter have three children; each marries and has three; each of those marries and has three. Only who is whose parent, who is married to whom, who goes to school and a few godparents is stated (123 facts). Bring grandparent and ancestor into the world and every one of them is concluded, on every engine: nobody states an ancestor. A world this size keeps no row for every fact that might be concluded: it is computed from the tables the platform writes from what was stated.",
   "source": "The family and its people are invented for this project; nothing is taken from any existing work. The portraits are drawn by the app from each person's description.",
+  "classes": [
+    {
+      "id": "Founder",
+      "label": "Founder",
+      "subClassOf": "Person"
+    }
+  ],
+  "properties": [
+    {
+      "id": "isGodparentOf",
+      "label": "is godparent of",
+      "kind": "link"
+    }
+  ],
   "individuals": [
     {
       "id": "Agnes",
@@ -1188,6 +1202,31 @@
       "Bram",
       "attends",
       "MarlowPrimary"
+    ],
+    [
+      "Agnes",
+      "isA",
+      "Founder"
+    ],
+    [
+      "Walter",
+      "isA",
+      "Founder"
+    ],
+    [
+      "Beatrix",
+      "isGodparentOf",
+      "Zelda"
+    ],
+    [
+      "Dora",
+      "isGodparentOf",
+      "Finn"
+    ],
+    [
+      "Flora",
+      "isGodparentOf",
+      "Mira"
     ]
   ],
   "rules": {
@@ -1199,10 +1238,6 @@
     "subproperty": true,
     "transitive": true,
     "subclass": true
-  },
-  "uses": {
-    "isAncestorOf": true,
-    "isGrandparentOf": true
   },
   "settings": {
     "BigSchoolMinSize": 20

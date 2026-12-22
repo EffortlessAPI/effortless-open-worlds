@@ -43313,11 +43313,11 @@ effortless-open-worlds:four-generations a effortless-open-worlds:WorldTemplates 
     erb:key "four-generations" ;
     effortless-open-worlds:worldTemplateId "four-generations" ;
     effortless-open-worlds:label "Four Generations" ;
-    effortless-open-worlds:description "One family over four generations: 53 people and their school. Only who is whose parent, who is married and who goes to school is stated; every grandparent, ancestor and descendant is the world's conclusion, on every engine. The built-in world that shows the platform at a size no small example reaches: 54 individuals, with no row kept for a fact that might be concluded. Shown on the Family Tree, the Graph and the Board." ;
+    effortless-open-worlds:description "One family over four generations: 53 people and their school. Only who is whose parent, who is married and who goes to school is stated; bring grandparent and ancestor in and every one is the world's conclusion, on every engine. The built-in world that shows the platform at a size no small example reaches: 54 individuals, with no row kept for a fact that might be concluded. Shown on the Family Tree, the Graph and the Board." ;
     effortless-open-worlds:file "four-generations.world.json" ;
     effortless-open-worlds:isDefault false ;
     effortless-open-worlds:isRandom false ;
-    effortless-open-worlds:sortOrder 17 ;
+    effortless-open-worlds:sortOrder 0 ;
     effortless-open-worlds:worldType "Town" .
 
 # === Individuals: WorldTexts ===

@@ -1,6 +1,6 @@
 // Four Generations: the built-in world that is not small (owner, 2026-12-22: "we definitely need this to NOT be dismissed as only a toy. It scales").
 //
-// 53 people and their school. Only who is whose parent, who is married to whom and who goes to school is stated (118 facts); the rest is concluded:
+// 53 people and their school. Only who is whose parent, who is married to whom and who goes to school is stated (123 facts); the rest is concluded:
 // every grandparent and ancestor, who is a person and a student, that the school is a big one. It is past the size the stored rulebook reasons
 // step by step, so it keeps no candidate rows and is computed from the tables the platform writes from what was stated. Held here, on the world
 // as home opens it: every engine says the same links and classes, the conclusions are the ones the family has, a change is answered by every
@@ -18,11 +18,11 @@ import { openPage } from './browser.mjs';
 
 const PORT = 43477, SECONDS = Number(process.env.FOUR_GENERATIONS_SECONDS || 10), ENGINES = ['typescript', 'postgres', 'owl'];
 const key = (f) => (f.property ? `${f.property}|${f.subject}|${f.object}` : `isA|${f.individual}|${f.class}`);
-const said = (w) => ({ links: w.links.map(key).sort(), classes: w.classes.map(key).sort() });
+const said = (w) => ({ links: w.links.map(key).sort(), isA: w.isA.map(key).sort() });
 
-test('Four Generations: 54 individuals, 118 stated facts, and every engine concludes the same family within the limit', { timeout: 30 * 60 * 1000 }, async (t) => {
+test('Four Generations: 54 individuals, 123 stated facts, and every engine concludes the same family within the limit', { timeout: 30 * 60 * 1000 }, async (t) => {
   const file = readWorldFile(fs.readFileSync(path.join(PROJECT, 'worlds', 'four-generations.world.json'), 'utf8'));
-  assert.deepEqual([file.individuals.length, file.facts.length], [54, 118], 'the file is the size its description says');
+  assert.deepEqual([file.individuals.length, file.facts.length], [54, 123], 'the file is the size its description says');
   const hubPath = path.join(tempDir('four-generations-'), 'effortless-rulebook.json');
   fs.copyFileSync(committedHub(), hubPath);
   const rows = worldRows(file, hubPath);
@@ -40,19 +40,26 @@ test('Four Generations: 54 individuals, 118 stated facts, and every engine concl
   try {
     // (the first asking of an engine has its part made for this world's fields: reported, not held to the limit)
     for (const engine of ENGINES) t.diagnostic(`${engine}, first asked: ${(await ask(engine)).s.toFixed(1)} s`);
+    // It starts, as every built-in world does, with grandparent and ancestor out of the world: nobody is anybody's ancestor yet.
+    const before = (await ask('typescript')).world;
+    assert.equal(before.links.filter((l) => l.property === 'isAncestorOf' || l.property === 'isGrandparentOf').length, 0, 'no ancestor and no grandparent while the kinds are out');
+    assert.equal(before.isA.filter((c) => c.class === 'Student').length, 27, 'the 27 who attend are students, by the domain of attends');
+    assert.ok(before.isA.some((c) => c.individual === 'MarlowPrimary' && c.class === 'BigSchool'), 'and a school of 27 is a big school (the world\'s setting says 20)');
+    // Brought in (the gear's two ticks, one change): every engine answers within the limit, and says the same.
+    const edit = (ops) => fetch(`http://127.0.0.1:${PORT}/api/world/edit`, { method: 'POST', headers: { 'content-type': 'application/json', 'X-ERB-Backend': 'typescript' }, body: JSON.stringify({ ops }) });
+    const brought = await edit([{ op: 'property', property: 'isAncestorOf', on: true }, { op: 'property', property: 'isGrandparentOf', on: true }]);
+    assert.equal(brought.status, 200, JSON.stringify(await brought.clone().json()).slice(0, 300));
+    for (const engine of ENGINES) t.diagnostic(`${engine}, the first answer with ancestor and grandparent in (its part made for the new fields): ${(await ask(engine)).s.toFixed(1)} s`);
     const first = (await ask('typescript')).world;
     const links = (property, subject) => first.links.filter((l) => l.property === property && l.subject === subject).map((l) => l.object).sort();
     assert.equal(links('isAncestorOf', 'Agnes').length, 39, 'Agnes is an ancestor of all 39 who descend from her (3 children, 9 grandchildren, 27 great-grandchildren)');
     assert.equal(links('isAncestorOf', 'Walter').length, 39, 'and so is Walter, whose children say it from their end (the Inverse rule)');
     assert.equal(links('isGrandparentOf', 'Agnes').length, 9, 'her nine grandchildren, by the chain');
     assert.equal(first.links.filter((l) => l.property === 'isAncestorOf' && l.stated).length, 0, 'nobody stated an ancestor: every one is concluded');
-    assert.equal(first.classes.filter((c) => c.class === 'Student').length, 27, 'the 27 who attend are students, by the domain of attends');
-    assert.ok(first.classes.some((c) => c.individual === 'MarlowPrimary' && c.class === 'BigSchool'), 'and a school of 27 is a big school (the world\'s setting says 20)');
-    t.diagnostic(`${first.links.length} links and ${first.classes.length} class memberships hold; ${first.totals.CountOfConclusions} conclusions from ${first.totals.CountOfStatedFacts ?? file.facts.length} stated facts`);
+    t.diagnostic(`${first.links.length} links and ${first.isA.length} class memberships hold; ${first.totals.CountOfConclusions} conclusions from ${file.facts.length} stated facts`);
 
     // A change, as a page makes it: one parent link in the middle is taken away. Every engine answers for the world after it within the limit, the same.
-    const change = await fetch(`http://127.0.0.1:${PORT}/api/world/edit`, { method: 'POST', headers: { 'content-type': 'application/json', 'X-ERB-Backend': 'typescript' },
-      body: JSON.stringify({ ops: [{ op: 'unstate', subject: 'Agnes', property: 'isParentOf', object: 'Beatrix' }] }) });
+    const change = await edit([{ op: 'unstate', subject: 'Agnes', property: 'isParentOf', object: 'Beatrix' }]);
     assert.equal(change.status, 200, JSON.stringify(await change.clone().json()).slice(0, 300));
     const after = {};
     for (const engine of ENGINES) {
