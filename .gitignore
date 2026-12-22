@@ -37,3 +37,6 @@ app/.env.local
 
 # Towns that are somebody else's (a show, a film): files on this machine only, dropped on the home page like any town file. Never committed.
 towns-local/
+
+# What testing/run-all.mjs keeps of each test file it runs
+testing/.run-all/
