@@ -34,6 +34,8 @@ export function townHallPlan(view, bindings) {
     regulation: term('Ordinance', 'regulation'), business: term('Ordinance', 'business'), inWard: term('Ordinance', 'inWard'), appliesIn: term('Ordinance', 'appliesIn'),
     subjectTo: term('Ordinance', 'subjectTo'), effective: term('Ordinance', 'effective'), inForce: term('Ordinance', 'inForce'), says: term('Ordinance', 'says'),
     passed: term('Ordinance', 'passed'), championedBy: term('Ordinance', 'championedBy'),
+    // (how the world works the race out, read by this picture through the classes above, so listed nowhere as carried)
+    standsAt: term('Ballot', 'standsAt'), hasCandidate: term('Ballot', 'hasCandidate'), mostVotes: term('Ballot', 'mostVotes'), hasTheMost: term('Ballot', 'hasTheMost'), leaderMark: term('Ballot', 'leaderMark'), leaderCount: term('Ballot', 'leaderCount'), isLeading: term('Ballot', 'isLeading'), isTied: term('Ballot', 'isTied'), isWinner: term('Ballot', 'isWinner'),
     // (the same facts the world holds from the other end, and the figures it counts down: read by this picture, so listed nowhere as carried)
     champions: term('Ordinance', 'champions'), posted: term('Ordinance', 'posted'), countdown: term('Ordinance', 'countdown'), due: term('Ordinance', 'due'),
   };

@@ -74,6 +74,7 @@ test('Town Hall: the mayor and a councillor in the chamber, the board with the w
     assert.equal(await page.run('document.querySelector(".square-clock .digital").textContent'), '2:00 PM');
     assert.deepEqual(p.carried, [], 'everything in this town is drawn');
     assert.ok(p.carriedKinds.some((k) => k.property === 'isFriendOf'), 'who is friends with whom is carried');
+    assert.deepEqual(p.carriedKinds.map((k) => k.property), ['isFriendOf'], 'how the race is worked out (stands for election at, the most votes, leading, tied, has won) is read by the board, never listed as carried');
     // Hover draws links among what is drawn (the shared LinksOnHover widget): Tomas's vote, stated; who represents him, concluded.
     await page.run('window.townHall.point("Tomas")');
     const related = await page.run('window.townHall.related()');
@@ -216,7 +217,7 @@ test('the plan reads only the terms the catalog binds: other terms, other drawin
   };
   const roles = (r) => ({ roles: r });
   const bindings = { Capitol: roles({ capitol: 'Seat', closesAt: 'shuts', closed: 'isShut', countdown: 'shutsIn' }), Council: roles({ councillor: 'Elder', mayor: 'Chief', sitsFor: 'servesFor', hasCouncillor: 'servedBy', ward: 'District' }),
-    Ballot: roles({ candidate: 'Runner', votesFor: 'backs', votedBy: 'backedBy', count: 'tally', leading: 'Ahead', tied: 'Level', elected: 'Winner' }),
+    Ballot: roles({ candidate: 'Runner', votesFor: 'backs', votedBy: 'backedBy', count: 'tally', leading: 'Ahead', tied: 'Level', elected: 'Winner', standsAt: 'pstandsAt', hasCandidate: 'phasCandidate', mostVotes: 'pmostVotes', hasTheMost: 'phasTheMost', leaderMark: 'pleaderMark', leaderCount: 'pleaderCount', isLeading: 'pisLeading', isTied: 'pisTied', isWinner: 'pisWinner' }),
     Constituency: roles({ resident: 'Local', livesIn: 'dwells', representedBy: 'speaksFor' }),
     Ordinance: roles({ regulation: 'Rule', business: 'Trade', inWard: 'sitsIn', appliesIn: 'covers', subjectTo: 'bound', effective: 'from', inForce: 'Live', says: 'text', passed: 'Passed', championedBy: 'backedBy', champions: 'backs', posted: 'posts', countdown: 'left', due: 'isDue' }) };
   const plan = townHallPlan(view, bindings);

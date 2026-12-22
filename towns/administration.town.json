@@ -4370,6 +4370,51 @@
     [
       "Ballot",
       "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#runsAt"
+    ],
+    [
+      "Ballot",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#hasRunner"
+    ],
+    [
+      "Ballot",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#mostVotes"
+    ],
+    [
+      "Ballot",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#hasTheMost"
+    ],
+    [
+      "Ballot",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#leaderMark"
+    ],
+    [
+      "Ballot",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#leaderCount"
+    ],
+    [
+      "Ballot",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isLeading"
+    ],
+    [
+      "Ballot",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isTied"
+    ],
+    [
+      "Ballot",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isWinner"
+    ],
+    [
+      "Ballot",
+      "supportsTerm",
       "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#LeadingCandidate"
     ],
     [
@@ -4401,6 +4446,51 @@
       "Ballot",
       "binds",
       "count=voteCount"
+    ],
+    [
+      "Ballot",
+      "binds",
+      "standsAt=runsAt"
+    ],
+    [
+      "Ballot",
+      "binds",
+      "hasCandidate=hasRunner"
+    ],
+    [
+      "Ballot",
+      "binds",
+      "mostVotes=mostVotes"
+    ],
+    [
+      "Ballot",
+      "binds",
+      "hasTheMost=hasTheMost"
+    ],
+    [
+      "Ballot",
+      "binds",
+      "leaderMark=leaderMark"
+    ],
+    [
+      "Ballot",
+      "binds",
+      "leaderCount=leaderCount"
+    ],
+    [
+      "Ballot",
+      "binds",
+      "isLeading=isLeading"
+    ],
+    [
+      "Ballot",
+      "binds",
+      "isTied=isTied"
+    ],
+    [
+      "Ballot",
+      "binds",
+      "isWinner=isWinner"
     ],
     [
       "Ballot",
