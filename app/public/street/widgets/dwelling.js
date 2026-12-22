@@ -23,15 +23,16 @@ function arrange() {
 function settle() {
   const { plan, L } = S;
   const { houses } = L;
-    // Where each lives inside a house (up to four): children upstairs, parents downstairs, in the corners; anybody over that shares a corner.
+    // Where each lives inside a house: children upstairs, parents downstairs, in the corners, and past four in the middle of a floor; each person in a place of their own (a place
+    // is a spot in the house, never a shared object: two people drawn on one spot hide each other, and the one behind shows only the ends of their name). Past six they share.
     for (const h of houses) {
       const kids = [...h.members, ...h.guests].filter((m) => (plan.parents[m] || []).some((p) => h.members.includes(p) || h.guests.includes(p)) || h.guests.includes(m));
       const adults = [...h.members, ...h.guests].filter((m) => !kids.includes(m));
-      const corner = (right, up) => ({ x: right ? h.cx + h.inX : h.cx - h.inX, y: up ? h.up : DOWN_Y });
-      const slots = { down: [corner(false, false), corner(true, false), corner(true, true), corner(false, true)], up: [corner(false, true), corner(true, true), corner(true, false), corner(false, false)] };
+      const spot = (right, up) => ({ x: right === null ? h.cx : right ? h.cx + h.inX : h.cx - h.inX, y: up ? h.up : DOWN_Y });
+      const slots = { down: [spot(false, false), spot(true, false), spot(null, false), spot(false, true), spot(true, true), spot(null, true)], up: [spot(false, true), spot(true, true), spot(null, true), spot(false, false), spot(true, false), spot(null, false)] };
       h.nests = {};
       const taken = [];
-      const give = (m, order) => { const i = order.findIndex((c) => !taken.includes(c)); const c = order[i === -1 ? taken.length % 4 : i]; taken.push(c); h.nests[m] = c; };
+      const give = (m, order) => { const i = order.findIndex((c) => !taken.some((t) => t.x === c.x && t.y === c.y)); const c = order[i === -1 ? taken.length % order.length : i]; taken.push(c); h.nests[m] = c; };
       for (const m of adults) give(m, slots.down);
       for (const m of kids) give(m, slots.up);
     }

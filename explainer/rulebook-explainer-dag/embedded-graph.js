@@ -5541,7 +5541,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"WorldTextId": "railway-open-card", "Text": "Open the card of {name}", "Name": "railway-open-card"},
       {"WorldTextId": "railway-concluded", "Text": "concluded by {rules}", "Name": "railway-concluded"},
       {"WorldTextId": "fair-title", "Text": "Fair", "Name": "fair-title"},
-      {"WorldTextId": "fair-lede", "Text": "A fairground drawn from the world's facts: each ride as what it is, carrying the riders the world says it is ridden by, each stand with its line, whoever is watching a ride at its fence, and the people who are together walking the green together. Drag somebody onto a ride to put them on it, onto a stand to buy something, or onto the green to take them off.", "Name": "fair-lede"},
+      {"WorldTextId": "fair-lede", "Text": "A fairground drawn from the world's facts: each ride with its line and its height board, each stand with its line, and whoever is watching a ride at its fence. Drag somebody onto a ride and they join its line; the board checks them against its height limits one at a time, and they ride, walk out, and the world works out who has ridden. Drag them onto a stand to buy something, or onto the green to take them away.", "Name": "fair-lede"},
       {"WorldTextId": "fair-none", "Text": "{world} has no fair: nothing in it is stated or concluded to be a {ride} or a {vendor}. Its people walk the green; everything else it holds is carried, and listed at the side.", "Name": "fair-none"},
       {"WorldTextId": "fair-no-rides", "Text": "No rides today", "Name": "fair-no-rides"},
       {"WorldTextId": "fair-carried", "Text": "Not drawn here", "Name": "fair-carried"},
@@ -5559,7 +5559,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"WorldTextId": "fair-too-tall", "Text": "Too tall to ride", "Name": "fair-too-tall"},
       {"WorldTextId": "fair-too-short-title", "Text": "{person} is too short for {ride}: the world concludes it from their height and the ride's minimum height. They wait here, off the ride.", "Name": "fair-too-short-title"},
       {"WorldTextId": "fair-too-tall-title", "Text": "{person} is too tall for {ride}: the world concludes it from their height and the ride's maximum height. They wait here, off the ride.", "Name": "fair-too-tall-title"},
-      {"WorldTextId": "fair-no-start", "Text": "No start time", "Name": "fair-no-start"},
       {"WorldTextId": "fair-no-start-title", "Text": "{person}: no start time is said for {ride}, and a ride that has a length lets nobody on without one. Drag them onto it to start the ride now.", "Name": "fair-no-start-title"},
       {"WorldTextId": "fair-max", "Text": "max {n} cm", "Name": "fair-max"},
       {"WorldTextId": "fair-ride-seconds", "Text": "{n} s", "Name": "fair-ride-seconds"},
@@ -5635,8 +5634,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"WorldTextId": "hall-drop-lives", "Text": "{who} lives in {ward}", "Name": "hall-drop-lives"},
       {"WorldTextId": "hall-drop-business", "Text": "{business} is in {ward}", "Name": "hall-drop-business"},
       {"WorldTextId": "hall-clock", "Text": "The world's own clock: {time}", "Name": "hall-clock"},
-      {"WorldTextId": "tree-bring-in", "Text": "Bring “{kind}” into this world", "Name": "tree-bring-in"},
-      {"WorldTextId": "tree-out", "Text": "“{kind}” is not in this world's ontology: its facts are kept, and none of them holds. Bring it in and the rules conclude it.", "Name": "tree-out"},
       {"WorldTextId": "map-title", "Text": "Family Map", "Name": "map-title"},
       {"WorldTextId": "map-lede", "Text": "Where the world's family lives, drawn as a map: the city, the country and the lake, each person in front of the place the world says they live. Whoever the world says is visiting a place rides there in the car of their home. The sky follows the world's own clock, and a place with visiting hours says whether it is open now, as the world works it out from that clock. Click somebody to light every ancestor the world says they have, wherever they live; drag somebody onto a place or onto another person to say something new.", "Name": "map-lede"},
       {"WorldTextId": "map-none", "Text": "{world} has nobody who lives anywhere: no {place} the world says somebody lives in. Everything it holds is listed at the side.", "Name": "map-none"},
@@ -5701,7 +5698,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"WorldTextId": "fair-board-people", "Text": "The people", "Name": "fair-board-people"},
       {"WorldTextId": "fair-board-stated", "Text": "stated", "Name": "fair-board-stated"},
       {"WorldTextId": "fair-board-concluded", "Text": "concluded: {rules}", "Name": "fair-board-concluded"},
-      {"WorldTextId": "fair-board-defined", "Text": "defined", "Name": "fair-board-defined"},
       {"WorldTextId": "fair-board-their-turns", "Text": "Their turns", "Name": "fair-board-their-turns"},
       {"WorldTextId": "fair-board-turn-stage", "Text": "stage now", "Name": "fair-board-turn-stage"},
       {"WorldTextId": "fair-board-turn-times", "Text": "joined · front · checked · ride ends · out", "Name": "fair-board-turn-times"},
@@ -5711,7 +5707,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"WorldTextId": "fair-board-machinery", "Text": "The machinery", "Name": "fair-board-machinery"},
       {"WorldTextId": "fair-board-classes", "Text": "Classes, and how many are of each", "Name": "fair-board-classes"},
       {"WorldTextId": "fair-board-properties", "Text": "Kinds of fact", "Name": "fair-board-properties"},
-      {"WorldTextId": "fair-board-axioms", "Text": "How kinds of fact follow from each other", "Name": "fair-board-axioms"},
       {"WorldTextId": "fair-board-definitions", "Text": "Defined classes", "Name": "fair-board-definitions"},
       {"WorldTextId": "fair-board-rules", "Text": "Rules", "Name": "fair-board-rules"},
       {"WorldTextId": "fair-board-counts", "Text": "{stated} facts stated, {concluded} concluded", "Name": "fair-board-counts"},
@@ -5724,8 +5719,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"WorldTextId": "fair-board-chain", "Text": "{first}, then {second}", "Name": "fair-board-chain"},
       {"WorldTextId": "fair-board-symmetric", "Text": "symmetric", "Name": "fair-board-symmetric"},
       {"WorldTextId": "fair-board-transitive", "Text": "transitive", "Name": "fair-board-transitive"},
-      {"WorldTextId": "fair-board-on", "Text": "on", "Name": "fair-board-on"},
-      {"WorldTextId": "fair-board-off", "Text": "off", "Name": "fair-board-off"},
       {"WorldTextId": "fair-board-none", "Text": "none yet", "Name": "fair-board-none"}
     ]
   },
@@ -89118,4 +89111,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Worlds": "world"
     }
   }
-}, stamp: "f3faf15fc5f29d84" };
+}, stamp: "6dfd13a822f61416" };

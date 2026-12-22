@@ -48669,7 +48669,7 @@ effortless-open-worlds:fair-title a owl:NamedIndividual , effortless-open-worlds
 effortless-open-worlds:fair-lede a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "fair-lede" ;
     effortless-open-worlds:worldTextId "fair-lede" ;
-    effortless-open-worlds:text "A fairground drawn from the world's facts: each ride as what it is, carrying the riders the world says it is ridden by, each stand with its line, whoever is watching a ride at its fence, and the people who are together walking the green together. Drag somebody onto a ride to put them on it, onto a stand to buy something, or onto the green to take them off." .
+    effortless-open-worlds:text "A fairground drawn from the world's facts: each ride with its line and its height board, each stand with its line, and whoever is watching a ride at its fence. Drag somebody onto a ride and they join its line; the board checks them against its height limits one at a time, and they ride, walk out, and the world works out who has ridden. Drag them onto a stand to buy something, or onto the green to take them away." .
 
 effortless-open-worlds:fair-none a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "fair-none" ;
@@ -48755,11 +48755,6 @@ effortless-open-worlds:fair-too-tall-title a owl:NamedIndividual , effortless-op
     erb:key "fair-too-tall-title" ;
     effortless-open-worlds:worldTextId "fair-too-tall-title" ;
     effortless-open-worlds:text "{person} is too tall for {ride}: the world concludes it from their height and the ride's maximum height. They wait here, off the ride." .
-
-effortless-open-worlds:fair-no-start a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "fair-no-start" ;
-    effortless-open-worlds:worldTextId "fair-no-start" ;
-    effortless-open-worlds:text "No start time" .
 
 effortless-open-worlds:fair-no-start-title a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "fair-no-start-title" ;
@@ -49136,16 +49131,6 @@ effortless-open-worlds:hall-clock a owl:NamedIndividual , effortless-open-worlds
     effortless-open-worlds:worldTextId "hall-clock" ;
     effortless-open-worlds:text "The world's own clock: {time}" .
 
-effortless-open-worlds:tree-bring-in a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "tree-bring-in" ;
-    effortless-open-worlds:worldTextId "tree-bring-in" ;
-    effortless-open-worlds:text "Bring “{kind}” into this world" .
-
-effortless-open-worlds:tree-out a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "tree-out" ;
-    effortless-open-worlds:worldTextId "tree-out" ;
-    effortless-open-worlds:text "“{kind}” is not in this world's ontology: its facts are kept, and none of them holds. Bring it in and the rules conclude it." .
-
 effortless-open-worlds:map-title a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "map-title" ;
     effortless-open-worlds:worldTextId "map-title" ;
@@ -49466,11 +49451,6 @@ effortless-open-worlds:fair-board-concluded a owl:NamedIndividual , effortless-o
     effortless-open-worlds:worldTextId "fair-board-concluded" ;
     effortless-open-worlds:text "concluded: {rules}" .
 
-effortless-open-worlds:fair-board-defined a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "fair-board-defined" ;
-    effortless-open-worlds:worldTextId "fair-board-defined" ;
-    effortless-open-worlds:text "defined" .
-
 effortless-open-worlds:fair-board-their-turns a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "fair-board-their-turns" ;
     effortless-open-worlds:worldTextId "fair-board-their-turns" ;
@@ -49515,11 +49495,6 @@ effortless-open-worlds:fair-board-properties a owl:NamedIndividual , effortless-
     erb:key "fair-board-properties" ;
     effortless-open-worlds:worldTextId "fair-board-properties" ;
     effortless-open-worlds:text "Kinds of fact" .
-
-effortless-open-worlds:fair-board-axioms a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "fair-board-axioms" ;
-    effortless-open-worlds:worldTextId "fair-board-axioms" ;
-    effortless-open-worlds:text "How kinds of fact follow from each other" .
 
 effortless-open-worlds:fair-board-definitions a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "fair-board-definitions" ;
@@ -49580,16 +49555,6 @@ effortless-open-worlds:fair-board-transitive a owl:NamedIndividual , effortless-
     erb:key "fair-board-transitive" ;
     effortless-open-worlds:worldTextId "fair-board-transitive" ;
     effortless-open-worlds:text "transitive" .
-
-effortless-open-worlds:fair-board-on a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "fair-board-on" ;
-    effortless-open-worlds:worldTextId "fair-board-on" ;
-    effortless-open-worlds:text "on" .
-
-effortless-open-worlds:fair-board-off a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "fair-board-off" ;
-    effortless-open-worlds:worldTextId "fair-board-off" ;
-    effortless-open-worlds:text "off" .
 
 effortless-open-worlds:fair-board-none a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "fair-board-none" ;

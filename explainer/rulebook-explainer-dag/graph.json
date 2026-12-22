@@ -203645,7 +203645,7 @@
       },
       {
         "WorldTextId": "fair-lede",
-        "Text": "A fairground drawn from the world's facts: each ride as what it is, carrying the riders the world says it is ridden by, each stand with its line, whoever is watching a ride at its fence, and the people who are together walking the green together. Drag somebody onto a ride to put them on it, onto a stand to buy something, or onto the green to take them off.",
+        "Text": "A fairground drawn from the world's facts: each ride with its line and its height board, each stand with its line, and whoever is watching a ride at its fence. Drag somebody onto a ride and they join its line; the board checks them against its height limits one at a time, and they ride, walk out, and the world works out who has ridden. Drag them onto a stand to buy something, or onto the green to take them away.",
         "Name": "fair-lede"
       },
       {
@@ -203732,11 +203732,6 @@
         "WorldTextId": "fair-too-tall-title",
         "Text": "{person} is too tall for {ride}: the world concludes it from their height and the ride's maximum height. They wait here, off the ride.",
         "Name": "fair-too-tall-title"
-      },
-      {
-        "WorldTextId": "fair-no-start",
-        "Text": "No start time",
-        "Name": "fair-no-start"
       },
       {
         "WorldTextId": "fair-no-start-title",
@@ -204114,16 +204109,6 @@
         "Name": "hall-clock"
       },
       {
-        "WorldTextId": "tree-bring-in",
-        "Text": "Bring “{kind}” into this world",
-        "Name": "tree-bring-in"
-      },
-      {
-        "WorldTextId": "tree-out",
-        "Text": "“{kind}” is not in this world's ontology: its facts are kept, and none of them holds. Bring it in and the rules conclude it.",
-        "Name": "tree-out"
-      },
-      {
         "WorldTextId": "map-title",
         "Text": "Family Map",
         "Name": "map-title"
@@ -204444,11 +204429,6 @@
         "Name": "fair-board-concluded"
       },
       {
-        "WorldTextId": "fair-board-defined",
-        "Text": "defined",
-        "Name": "fair-board-defined"
-      },
-      {
         "WorldTextId": "fair-board-their-turns",
         "Text": "Their turns",
         "Name": "fair-board-their-turns"
@@ -204492,11 +204472,6 @@
         "WorldTextId": "fair-board-properties",
         "Text": "Kinds of fact",
         "Name": "fair-board-properties"
-      },
-      {
-        "WorldTextId": "fair-board-axioms",
-        "Text": "How kinds of fact follow from each other",
-        "Name": "fair-board-axioms"
       },
       {
         "WorldTextId": "fair-board-definitions",
@@ -204557,16 +204532,6 @@
         "WorldTextId": "fair-board-transitive",
         "Text": "transitive",
         "Name": "fair-board-transitive"
-      },
-      {
-        "WorldTextId": "fair-board-on",
-        "Text": "on",
-        "Name": "fair-board-on"
-      },
-      {
-        "WorldTextId": "fair-board-off",
-        "Text": "off",
-        "Name": "fair-board-off"
       },
       {
         "WorldTextId": "fair-board-none",

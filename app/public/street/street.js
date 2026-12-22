@@ -425,6 +425,7 @@ const termOf = (widget, role) => {
     const name = (id) => plan.people.find((p) => p.id === id).label;
     // Every school and building, with how many go there: a school by its students (and whether it sends a bus), a place somebody
     // attends that nothing says is a school, and the empty buildings: individuals nothing is known about.
+    const aOrAn = (word) => (/^[aeiou]/i.test(word) ? 'An' : 'A');       // the article agrees with the word that follows
     const count = (n) => `${n} student${n === 1 ? '' : 's'}`;
     const names = (ids) => ids.map((m) => esc(plan.people.find((p) => p.id === m)?.label ?? m)).join(', ');
     notesInto(document.querySelector('main'), lastView, { words, sections: [
@@ -437,7 +438,7 @@ const termOf = (widget, role) => {
             said: !plan.toSchool ? 'Going to school is switched off in the street\'s settings: everybody stays home today.' : !s.students.length ? 'A school, and nobody goes here yet: 0 students.'
               : `${count(s.students.length)}: ${names(s.students)}. ${s.bus ? `A big school${s.minSize != null ? ` (${esc(s.minSize)} students or more)` : ''}: a bus takes them there and back.` : `${s.students.length === 1 ? 'Walks' : 'They walk'} there and back${s.minSize != null ? ` (it takes ${esc(s.minSize)} for a bus)` : ''}.`}` })),
           ...plan.unknown.map((p) => ({ label: p.label, lights: p.students, tag: 'building', said: `${count(p.students.length)} attend${p.students.length === 1 ? 's' : ''} it (${names(p.students)}), but nothing says it is a school yet, so nobody walks there.` })),
-          ...plan.structures.filter((b) => b.kind === 'building' && b.types.length).map((p) => ({ label: p.label, tag: p.types.join(', '), said: `A ${esc(p.types.join(' and a '))}, drawn as a building: the world says it is one.` })),
+          ...plan.structures.filter((b) => b.kind === 'building' && b.types.length).map((p) => ({ label: p.label, tag: p.types.join(', '), said: `${aOrAn(p.types[0])} ${esc(p.types[0])}${p.types.slice(1).map((t) => ` and ${aOrAn(t).toLowerCase()} ${esc(t)}`).join('')}, drawn as a building: the world says it is one.` })),
         ] },
     ] });
   }

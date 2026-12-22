@@ -72,7 +72,9 @@
     const attended = new Set(attending.map((l) => l.object));
     // What the street draws is a person, a school or a building; a class it has no drawing for (a Bandstand) is shown by the kind it is: a Building, or unknown.
     const drawn = new Set([...DRAWN, ...definitions.map((d) => d.ClassDefinitionId)]);
-    const classLabel = new Map((world.classes || []).map((c) => [c.id, c.label]));
+    // A class is named by its label, never its id: the world's classes carry theirs, and a class the platform concludes that this world does not hold (Empty building) has
+    // its words on each membership the world answers with (`isA[].words`).
+    const classLabel = new Map([...world.isA.filter((m) => m.words).map((m) => [m.class, m.words]), ...(world.classes || []).map((c) => [c.id, c.label])]);
     const typesOf = new Map();
     for (const m of world.isA) if (!drawn.has(m.class)) (typesOf.get(m.individual) || typesOf.set(m.individual, []).get(m.individual)).push(classLabel.get(m.class) || m.class);
     // A building is what the world says holds as `isA Building` (a Library is one because the class Library is a kind of Building and the Subclass rule concludes it:
