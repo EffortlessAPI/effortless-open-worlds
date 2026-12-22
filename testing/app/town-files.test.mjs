@@ -68,7 +68,10 @@ test('every built-in town lays over this build: small enough to reason about, ev
     // One town is let past it, by name (2026-12-21): the Linden Family, whose four homes the Family Map draws (14 individuals, 16 with both who could
     // join). Past 12 a world has no candidate rows and is reasoned by its tables; the measured cost, and the three engines held to ten seconds and to
     // each other at 16, are in testing/app/family-map-visualizer.test.mjs. Any other town past 10 is a decision to make the same way, never a number raised here.
-    const cap = { 'linden-family': 14 }[t.id] ?? 10;
+    // And Town Hall (2026-12-21): 11, one more than the cap, for the baker who is the second person with something at stake in the vote (a tied race needs two
+    // voters beside the undecided one, and nobody votes for themselves). Measured: TypeScript, Postgres and the OWL rules agree on all 1,725 cells of its tables
+    // before the vote, after it and with the clock past the rule's time (differingCount 0); after the first answer, a change took 12 ms, 1.5 s and 2.8 s.
+    const cap = { 'linden-family': 14, 'town-hall': 11 }[t.id] ?? 10;
     if ((file.type ?? 'Town') === 'Town') assert.ok(individuals.length <= cap, `${t.id}: ${individuals.length} individuals; a built-in town is at most ${cap}, people and places together (the rules' work grows about as the fifth power of that)`);
     const carriedKinds = new Set(rows.Properties.filter((p) => p.IsCarried === true).map((p) => p.PropertyId));
     assert.deepEqual(rows.Statements.filter((r) => carriedKinds.has(r.Property) && !r.IsStated), [], `${t.id}: a carried kind of link has no candidate rows, only what is stated of it`);

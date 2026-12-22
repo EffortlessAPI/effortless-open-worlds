@@ -34,8 +34,8 @@ test('a shop is dragged onto a ward, a resident onto a ward, and somebody from t
     await page.until('window.townHall.plan().businesses.find((b) => b.id === "CopperKettle").ward === "SouthWard"', 'the Kettle in the South Ward');
     const links = (await app.api('GET', '/api/town')).links.filter((l) => l.subject === 'CopperKettle' && l.property === 'isInWard');
     assert.deepEqual(links.map((l) => l.object), ['SouthWard'], 'the North Ward is taken back, not left beside it');
-    // the rule applies in the South Ward, so the chain posts it in the Kettle's window too
-    await page.until('document.querySelector(".business[data-business=CopperKettle] .posted")', 'the notice in the Kettle\'s window');
+    // the rule applies in the North Ward only, so the chain takes the notice out of the Kettle's window once it is in the South Ward
+    await page.until('!document.querySelector(".business[data-business=CopperKettle] .posted")', 'the notice gone from the Kettle\'s window');
     // a shop dropped on no ward is set back where it was
     const k2 = await centre(page, '.business[data-business="CopperKettle"] .shop-sign');
     await page.drag(k2[0], k2[1], 700, 300, { steps: 12 });

@@ -38,7 +38,7 @@ is meant to teach a single idea.
 | The Valley Line | Town | Six stations and five pieces of track, each stated once: where a train can get is a transitive reach over symmetric track, and which station is a junction or the end of a line is a defined class. |
 | The Valley Line, day one | Town | The same railway on its opening morning, still to be built: two stations, one stretch, every rule off, and a train due out at 9:40 by the world's own clock. Grown one rule and one station at a time. |
 | The Corner Kitchen | Town | Dishes, ingredients and suppliers: three chains, one over another. |
-| Town Hall | Town | An election day: wards, a council, a sidewalk rule that takes effect at three. |
+| Town Hall | Town | An election day: wards, a council, a tied race, polls that close at three, and a sidewalk rule that passes only if its champion is elected. |
 | A Brake Job | Process | Six steps of one repair and the skills each needs: "comes before" is concluded from "leads to". |
 | The Platform | Administration | The catalog of visualizers, widgets, stories and engines. |
 
