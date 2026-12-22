@@ -286,7 +286,12 @@ export function createExplainer({ ws, definedSwitches = () => [] }) {
       changes.Label = name;
     }
     if (!Object.keys(changes).length) throw new Error(`Say what to change of ${cls.Label}: what it is a kind of, or its name`);
-    return ws.patch('Things', cls.ThingId, changes);
+    const row = ws.patch('Things', cls.ThingId, changes);
+    // (a class made a kind of one the world does not hold, the platform's Building in the Family Fair, brings it in, and what it is a kind of: as a
+    // class added as a kind of one does (classNamed). Owner, 2026-12-22: "make all of the rides subclass of building. Then the rides will just show up
+    // as generic buildings on the street")
+    if (changes.SubClassOf) bringIn(ws.get('Things', changes.SubClassOf));
+    return row;
   }
 
   // A fact stated by its keys (a subject, a property, and a thing or a value): what the rulebook

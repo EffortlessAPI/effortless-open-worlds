@@ -371,6 +371,31 @@ is no, here is how the step-by-step form could hold a stage, the way the HermiT 
   (`world-kinds.mjs`), no candidate rows for it and the step-by-step reading above (`candidates.mjs`, the explainer's `size`, the
   world-tables test), and `axioms` in `GET /api/world`. `testing/app/chain-through-a-class.test.mjs`.
 
+## Slices 1 to 5, as built (2026-12-22)
+
+The owner said yes to the chain through a class (published: rulebook-to-ontology v2026.12.22.1458, with ontology-to-rulebook pinned to
+it), to the line's one bottleneck, to leaving a line taking the turn back, and to "the Fair is reasoned from its tables from its first
+turn". What differs from the design above:
+
+- **No Attraction class.** Ride and Vendor stay the top classes, so the owner's beat (below) can make Ride a kind of Building by one
+  change. The park is an individual of its own, `TheFairground` (class `Fairground`), with `hasAttraction` each ride and stand.
+- **A long sum is written in parts.** About seventy derived values made `Individuals.ConclusionCount` a sum of seventy terms, which
+  rulebook-to-postgres would not nest ("Maximum recursion depth (50)"): rulebook-to-ontology now writes any sum of more than 20 terms as
+  fields of 20 (`ConclusionCountPart<n>`), `tests/test_chain_through.py`.
+- **A change may name its subject by name** (`subjectNamed`, as `objectNamed` names an object), so one change makes a turn and says whose it
+  is, on which ride, when it joined and whose turn it stood behind.
+- **A turned-away rider dragged off the ride** (to the green or a stand) gives that turn up, as one still waiting does; dragged onto
+  another ride, they keep it as the record of being turned away, and the new turn puts them there.
+- **The old Fair is a test fixture** (`testing/fixtures/timed-rides.world.json`): the tests of the clock, derived values and cards read
+  it; the tests of the old Fair's picture (heights, no start time, a finished ride cleared, a drop that restarts a ride, nobody without a
+  start) are retired, each replaced by `fair-turns`, `fair-line-and-check` and `fair-board`.
+- **The rides as buildings** (owner, for the film's end: "add one beat near the end - where we add a new viewer - called street, and make
+  all of the rides subclass of building"): the Street is installed by the tab row's + (`{ op: 'view', id: 'Street', on: true }`), and Ride
+  is made a kind of Building in the Ontology view: its Things table, the row Ride, the SubClassOf cell, typed `Building`. That cell's
+  change is now the class changed as every page changes one (`explainer.changeClass`), and a class made a kind of one the world does not
+  hold brings it in (Building is not the Fair's until then). The Street draws the three rides as plain buildings, the Fair as rides.
+  `testing/app/fair-rides-as-buildings.test.mjs`.
+
 ## Questions for the owner
 
 1. **A chain through a class** (slice 0a) is what lets "is riding", "is watching" and "has ridden" follow from a turn's stage with

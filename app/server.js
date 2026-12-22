@@ -616,6 +616,13 @@ app.post('/api/world-admin/tables/:table/bulk', adminWrite((req, table) => {
 const FACT_PARTS = ['Subject', 'Property', 'ObjectThing', 'ObjectValue'];
 // (rowChange and rowAdd are the ontology form's own way of changing and adding a row; its routes and the rails of /api/world/edit both end in them)
 async function rowChange(engine, table, key, body, next) {
+  // What a class is a kind of, typed in the Ontology view's Things table, is the class changed the way every other page changes it
+  // (explainer.changeClass: a platform class's is the build's, a circle is refused, and a broader class the world does not hold is brought in).
+  if (table === 'Things' && 'SubClassOf' in body && ws.get('Things', key)?.Kind === 'class') {
+    explainer.changeClass(key, { subClassOf: body.SubClassOf });
+    const rest = Object.fromEntries(Object.entries(body).filter(([f]) => f !== 'SubClassOf'));
+    return Object.keys(rest).length ? ws.patch(table, key, rest) : ws.get(table, key);
+  }
   const was = table === 'Statements' ? ws.get(table, key) : null;
   const moved = was && FACT_PARTS.some((f) => f in body && (body[f] ?? null) !== (was[f] ?? null));
   if (!moved) return ws.patch(table, key, body);
