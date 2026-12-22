@@ -153,3 +153,11 @@ onto a stand is stated to have bought from it. A card's "seconds left" (a derive
 between looks with the shared `street/scene/countdown.js` `passed`, and looks again when it reaches zero (`graph.js`, `.count-down`). Tests: `fair-purchase-is-seen`,
 `card-counts-down`. The Family Fair file starts nobody riding (Leo, Ivy, Max queue for the Comet, Theo has no ride), so nobody starts under "No start time"; a test of
 riders with no start lays the old start with `testing/app/fair-as-once-stated.mjs`.
+
+## Riders sit a ring apart; a rider kept off stands at once beside the ride (2026-12-22)
+
+Film rehearsal: two riders of the Comet were drawn on one spot (rings overlapped, "2025"; on the car's way back, upside down, the rings covered the ride's name
+plate), and Max, kept off for his height and dropped on the car, stood over the car while his sign was far below. Riders of one ride sit `SEAT_GAP` apart
+(coaster, tent) with rings of `17 * size + RING_PAD`; a seated rider's ring never goes below the name plate (`PLATE_TOP`); a person the world turns away, who is
+still on the ride's side of the fence, is placed under their sign at once (`want.turned`), and the line starts beyond the turned-away signs. Test:
+`fair-riders-seat-apart`.

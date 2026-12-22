@@ -45,7 +45,9 @@ const BINDINGS = await (async () => {
 })();
 
 // ------------------------------------------------------------------------------------------------ the scene's measures
-const H = 600, FLOOR = 432, QUEUE_Y = 510, TURNED_Y = 540, FENCE_Y = 488, GREEN_TOP = 548, GREEN_BOTTOM = 586, ARCH_W = 180, GAP = 22;
+const H = 600, FLOOR = 432, PLATE_TOP = FLOOR + 22 - 13, QUEUE_Y = 510, TURNED_Y = 540, FENCE_Y = 488, GREEN_TOP = 548, GREEN_BOTTOM = 586, ARCH_W = 180, GAP = 22;
+// Riders of one ride sit a ring's width and a bit apart (their countdown rings, RING_R of a rider's size, never overlap: owner's film, 2026-12-22).
+const SEAT_GAP = 40, RING_PAD = 5;
 const SLOT_W = { wheel: 300, coaster: 470, carousel: 290, ride: 220, hotdog: 200, candy: 180, vendor: 180 };
 const PERSON = 1.3, CM = (62 * PERSON) / 165;     // a person of 165 cm is drawn at size PERSON, the top of their head 62 * PERSON over their feet; the height boards use the same measure
 const WHEEL_R = 132, HUB_UP = 196;
@@ -98,9 +100,11 @@ function layout() {
   const stand = new Map();
   for (const r of plan.rides) {
     const s = L.rides.get(r.id);
-    r.queue.forEach((id, k) => stand.set(id, { x: s.x + 78 + k * 34, y: QUEUE_Y }));
+    // (the line starts beyond whoever the ride turned away, who stand beside it under their signs: nobody stands on another)
+    const lines = turnedLines(r, s), kept = lines.length ? lines[lines.length - 1].cx + lines[lines.length - 1].w / 2 - s.x + 24 : 0;
+    r.queue.forEach((id, k) => stand.set(id, { x: s.x + Math.max(78, kept) + k * 34, y: QUEUE_Y }));
     r.watchers.forEach((id, k) => stand.set(id, { x: s.x + s.w - 36 - k * 40, y: FENCE_Y, watching: true }));
-    for (const line of turnedLines(r, s)) line.who.forEach((id, k) => stand.set(id, { x: line.xs[k], y: TURNED_Y }));
+    for (const line of lines) line.who.forEach((id, k) => stand.set(id, { x: line.xs[k], y: TURNED_Y, turned: true }));
   }
   for (const v of plan.vendors) { const s = L.vendors.get(v.id); v.queue.forEach((id, k) => stand.set(id, { x: s.cx - 20 + k * 34, y: QUEUE_Y })); }
   L.stand = stand;
@@ -375,7 +379,7 @@ function drawCoaster(st, r) {
   };
   st.carPose = (k) => pose(st.dist - k * 58);
   st.seat = (i) => {
-    const k = Math.floor(i / 2), c = st.carPose(k), along = i % 2 ? -12 : 10, up = -27;
+    const k = Math.floor(i / 2), c = st.carPose(k), along = i % 2 ? -SEAT_GAP / 2 : SEAT_GAP / 2, up = -27;      // (two to a car, a ring's width and a bit apart)
     return { x: c.x + Math.cos(c.a) * along - Math.sin(c.a) * up, y: c.y + Math.sin(c.a) * along + Math.cos(c.a) * up, r: (c.a * 180) / Math.PI, s: 0.66, pose: 'wheee' };
   };
   st.frame = (t) => {
@@ -451,7 +455,7 @@ function drawTent(st) {
   mk('path', { d: `M${cx - 40} ${FLOOR}L${cx - 40} ${FLOOR - 74}Q${cx} ${FLOOR - 104} ${cx + 40} ${FLOOR - 74}L${cx + 40} ${FLOOR}Z`, fill: '#3a2a4a' }, g);
   mk('line', { x1: cx, y1: FLOOR - 196, x2: cx, y2: FLOOR - 222, stroke: '#5a3a22', 'stroke-width': 2 }, g);
   mk('path', { class: 'flag', d: `M${cx} ${FLOOR - 222}l20 6l-20 6z`, fill: '#e23b4b' }, g);
-  st.seat = (i, t) => ({ x: cx - 24 + (i % 4) * 16, y: FLOOR - 40 + Math.sin(t * 3 + i) * 2, r: 0, s: 0.55, pose: 'hold' });
+  st.seat = (i, t) => ({ x: cx - 1.5 * SEAT_GAP + (i % 4) * SEAT_GAP, y: FLOOR - 40 + Math.sin(t * 3 + i) * 2, r: 0, s: 0.55, pose: 'hold' });
   st.frame = () => {};
 }
 
@@ -615,7 +619,7 @@ function turnedLines(r, s) {
     const who = r[field];
     if (!who.length) continue;
     const w = Math.max(who.length * 34, 118), cx = x + w / 2;
-    lines.push({ who, key, kind, cx, xs: who.map((_, k) => cx + (k - (who.length - 1) / 2) * 34) });
+    lines.push({ who, key, kind, cx, w, xs: who.map((_, k) => cx + (k - (who.length - 1) / 2) * 34) });
     x += w + 6;
   }
   return lines;
@@ -626,7 +630,7 @@ function targetOf(t, now) {
   const counter = p.where === 'riding' ? null : counterOf(p);
   if (counter) return { x: counter.x, y: counter.y - headAbove(s), r: 0, s, pose: 'walk', seated: false };
   const at = L.stand.get(p.id) ?? greenAt(p, now);
-  return { x: at.x, y: at.y - headAbove(s), r: 0, s, pose: at.watching ? 'wave' : p.where === 'queue' ? 'wait' : 'walk', seated: false };
+  return { x: at.x, y: at.y - headAbove(s), r: 0, s, pose: at.watching ? 'wave' : p.where === 'queue' ? 'wait' : 'walk', seated: false, turned: !!at.turned };
 }
 
 // ------------------------------------------------------------------------------------------------ what a thing's hover says
@@ -794,7 +798,9 @@ function paintCountdowns() {
     if (!c) { if (ring) { ring.remove(); rings.delete(id); } continue; }
     if (!ring) { ring = countdownRing(layers.timers, { cls: 'countdown', data: { countdown: id } }); rings.set(id, ring); }
     const left = Math.max(0, Math.ceil(c.left));
-    ring.paint({ x: th.hx, y: th.hy, r: 17 * th.s + 9, frac: c.left / c.total, text: String(left), title: words('fair-countdown-title', { person: p.label, ride: c.ride.label, n: left }) });
+    // (a rider hung upside down under a car on its way back is drawn there, but its ring never covers the ride's name plate under the fence)
+    const r = 17 * th.s + RING_PAD, y = p.where === 'riding' ? Math.min(th.hy, PLATE_TOP - 3 - r) : th.hy;
+    ring.paint({ x: th.hx, y, r, frac: c.left / c.total, text: String(left), title: words('fair-countdown-title', { person: p.label, ride: c.ride.label, n: left }) });
     ring.g.dataset.left = String(left);
     if (c.left <= 0) atTheEnd();
   }
@@ -931,6 +937,9 @@ function frame(now) {
     let speed = 0;
     if (drag?.t !== th) {
       if (th.hx === null) { th.hx = th.fresh ? 20 + ARCH_W / 2 : want.x; th.hy = th.fresh ? GREEN_TOP + 14 - headAbove(want.s) : want.y; th.s = want.s; th.fresh = false; }      // (a person newly drawn comes in through the gate)
+      // Turned away from a ride they were put on (dropped on its car, or in a seat): they stand beside it under their sign at once, never walking
+      // through the car and its riders to get there.
+      if (want.turned && th.hy + headAbove(th.s) < FENCE_Y - 10) { th.hx = want.x; th.hy = want.y; th.s = want.s; }
       const d = Math.hypot(want.x - th.hx, want.y - th.hy);
       if ((want.seated && th.settled) || still) { th.hx = want.x; th.hy = want.y; th.settled = want.seated; }      // (stopped: put where they are, no walking)
       else {
