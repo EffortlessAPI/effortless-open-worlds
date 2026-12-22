@@ -97,7 +97,7 @@ export function familyMapPlan(view, bindings) {
     const k = kinds.get(f.property) ?? { property: f.property, words: f.words || f.property, count: 0 };
     k.count += 1; kinds.set(f.property, k);
   }
-  const inOntology = (property) => view.properties?.find((p) => p.PropertyId === property)?.IsOutOfOntology !== true;
+  const inOntology = (property) => view.properties?.some((p) => p.PropertyId === property && p.IsOutOfOntology !== true) === true;
   return {
     terms: T, places, regions: REGIONS.filter((r) => places.some((p) => p.region === r)), people, trips, cloud, lineage,
     lineageIn: { ancestorOf: inOntology(T.ancestorOf) }, carried, carriedKinds: [...kinds.values()], none: !places.some((p) => p.residents.length),

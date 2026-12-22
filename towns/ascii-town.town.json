@@ -393,14 +393,7 @@
     "subclass": true
   },
   "uses": {
-    "isSiblingOf": true,
-    "hasAddress": true,
-    "hasFavoriteColor": false,
-    "isGrandparentOf": false,
-    "isAncestorOf": false,
-    "hasRole": false,
-    "isJuggler": false,
-    "worksAt": true
+    "hasFavoriteColor": false, "isGrandparentOf": false, "isAncestorOf": false, "hasRole": false, "isJuggler": false, "worksAt": true
   },
   "settings": {
     "BigSchoolMinSize": 3

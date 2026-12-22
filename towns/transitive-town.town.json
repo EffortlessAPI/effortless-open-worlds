@@ -184,15 +184,7 @@
     "subclass": true
   },
   "uses": {
-    "isSiblingOf": true,
-    "hasAddress": true,
-    "hasFavoriteColor": false,
-    "isGrandparentOf": false,
-    "isAncestorOf": true,
-    "hasRole": false,
-    "isJuggler": false,
-    "isSpouseOf": false,
-    "isFriendOf": false
+    "isGrandparentOf": false, "isSpouseOf": false
   },
   "settings": {
     "BigSchoolMinSize": 3

@@ -75,13 +75,17 @@ a courthouse, who teaches whom).
   `"kind": "value"` with `"datatype": "string" | "integer" | "number" | "boolean" | "datetime"` (a datetime is an
   ISO-8601 instant, `"2026-12-20T14:00:00Z"`). A value may be **worked out by a formula** instead of stated (below).
 - **`rules`**: which of the platform's rules are on. Leave one out and it is off.
-- **`uses`**: which kinds of fact are part of this town's ontology. Every kind the platform has is in unless the town
-  says `false`; a kind the town brought (`properties`) is out unless the town says `true`, so it arrives switched
-  off. A kind that is out keeps its facts; none of them is in effect, and one tick in the town's panel brings it in.
-  **A class is named here too**: every class, the platform's (`Person`, `Building`, `School`, `Student`) and the
-  town's own, is in unless the town says `false` (a garage: `"School": false, "Student": false`). Nobody is of a class
-  that is out, stated or concluded, and nothing follows from being one; the facts that say somebody is one are kept.
-  A kind of fact that is in needs the classes it is said of (its domain and range): the gear brings them in with it.
+- **`uses`**: which of the platform's kinds are part of this world (`app/lib/world-kinds.mjs`, the one place that decides). A world that
+  brings no kinds of its own (no `properties`) has the platform's: every one is in unless it says `false`. A world that brings its own
+  holds only its own: a platform kind (is parent of, attends, has role; the classes `Person`, `Building`, `School`, `Student`) is part of it
+  when the file states a fact of it (a class: somebody is stated to be of it), or says `true`, or a kind that is in needs it (its domain and
+  range, the other end of its inverse, the parts of its chain, what an axiom ties it to, what a formula or one of the world's own
+  definitions reads, a class's broader classes). **Any other platform kind is not part of the world: leave it out of `uses`**, say nothing
+  of it; it is not in the gear, the graph, the Board or the file the world goes out as. (A garage, a kitchen, a railway has no
+  `"isParentOf": false` lines.) A kind that is part of the world and that you want off says `false`. A kind the town brought (`properties`) is out
+  unless the town says `true`, so it arrives switched off. A kind that is out keeps its facts; none of them is in effect, and one tick in the
+  town's panel brings it in. Nobody is of a class that is out, stated or concluded, and nothing follows from being one; the facts that say
+  somebody is one are kept. A kind of fact that is in needs the classes it is said of (its domain and range): the gear brings them in with it.
 - **`groups`** (optional): the world's own headings for its gear (the ⚙ box), each `{ "label": "Pictures", "picks": ["isInverseOf", "rule:inverse"] }`:
   kinds of fact (a property's id) and rules (`rule:<RuleId>`) in the order they are listed. A pick is in one group only, and a label is the world's
   own, never one of the platform's (`Family`, `School`...). A platform group is listed in a world's gear only while a kind of fact in it is in the

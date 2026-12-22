@@ -118,13 +118,10 @@
   ],
   "rules": { "inverse": true, "symmetric": true, "chain": true, "domain": true, "disjoint": true, "subproperty": true, "transitive": true, "subclass": true },
   "uses": {
-    "isSiblingOf": false, "hasAddress": false, "hasFavoriteColor": false, "isGrandparentOf": false, "isAncestorOf": false, "hasRole": false,
-    "isJuggler": false, "isParentOf": false, "isChildOf": false, "isSpouseOf": false, "isFriendOf": false, "attends": false, "hasGradeLevel": false,
     "worksAt": true, "hasBay": true, "owns": true, "isOwnedBy": true, "isParkedIn": true, "isOnLift": true, "isRepairing": true, "isRepairedBy": true,
     "usesTool": true, "isServedBy": true, "waitsBy": true, "hasStep": true, "leadsTo": true, "comesBefore": true, "hasProblem": true, "hasPlate": true,
     "quotedMinutes": true, "droppedOffAt": true, "isDone": true, "takesMinutes": true, "promisedBy": true, "secondsPastPromise": true, "isLate": true,
-    "minutesOfWork": true,
-    "School": false, "Student": false
+    "minutesOfWork": true
   },
   "settings": { "BigSchoolMinSize": 3, "BigSchoolIsOn": false, "BigSchoolStudentIsOn": false, "EmptyBuildingIsOn": false,
     "ClockInstant": "2026-12-21T11:45:00Z", "ClockSetAt": "2026-12-21T11:45:00Z", "ClockIsRunning": false, "ClockSpeed": 1 },

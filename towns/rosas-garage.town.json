@@ -87,11 +87,8 @@
   ],
   "rules": { "inverse": true, "symmetric": true, "chain": true, "domain": true, "disjoint": true, "subproperty": true, "transitive": true, "subclass": true },
   "uses": {
-    "isSiblingOf": false, "hasAddress": false, "hasFavoriteColor": false, "isGrandparentOf": false, "isAncestorOf": false, "hasRole": false,
-    "isJuggler": false, "worksAt": true, "hasBay": true, "owns": true, "isOwnedBy": true, "isParkedIn": true, "isRepairing": true, "isRepairedBy": true,
-    "usesTool": true, "isServedBy": true, "waitsBy": true, "hasProblem": true, "hasPlate": true, "isBrandNew": true, "isParentOf": false, "isChildOf": false,
-    "isSpouseOf": false, "attends": false, "hasGradeLevel": false,
-    "School": false, "Student": false
+    "worksAt": true, "hasBay": true, "owns": true, "isOwnedBy": true, "isParkedIn": true, "isRepairing": true, "isRepairedBy": true, "usesTool": true,
+    "isServedBy": true, "waitsBy": true, "hasProblem": true, "hasPlate": true, "isBrandNew": true
   },
   "settings": { "BigSchoolMinSize": 3, "BigSchoolIsOn": false, "BigSchoolStudentIsOn": false, "EmptyBuildingIsOn": false },
   "views": ["Garage", "Graph", "OntologyEditor", "Board", "Excel"],

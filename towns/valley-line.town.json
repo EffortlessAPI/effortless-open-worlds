@@ -65,10 +65,7 @@
   ],
   "rules": { "inverse": true, "symmetric": true, "chain": true, "domain": true, "disjoint": true, "subproperty": true, "transitive": true, "subclass": true },
   "uses": {
-    "isParentOf": false, "isChildOf": false, "isSpouseOf": false, "isFriendOf": false, "attends": false, "hasGradeLevel": false, "hasRole": false,
-    "isGrandparentOf": false, "isAncestorOf": false, "hasFavoriteColor": false, "hasAddress": false, "isJuggler": false, "isSiblingOf": false,
-    "isTrackTo": true, "canReach": true, "isAt": true, "headsTo": true, "canGetTo": true, "controls": true, "napsAt": true, "departsAt": true,
-    "Person": false, "School": false, "Student": false
+    "isTrackTo": true, "canReach": true, "isAt": true, "headsTo": true, "canGetTo": true, "controls": true, "napsAt": true, "departsAt": true
   },
   "settings": { "BigSchoolMinSize": 3, "BigSchoolIsOn": false, "BigSchoolStudentIsOn": false, "EmptyBuildingIsOn": false },
   "views": ["Railway", "Graph", "OntologyEditor", "OwlAndShacl", "LinkML"],

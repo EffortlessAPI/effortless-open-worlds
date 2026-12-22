@@ -35,7 +35,10 @@ test('a built-in world that is no school leaves School and Student out, and its 
     ws.replaceAll(townRows(fileOf(id), hub));
     assert.deepEqual(outOf(ws), out, `${id}: the classes it leaves out`);
     const back = townFile(ws);
-    assert.deepEqual(Object.entries(back.uses).filter(([k, v]) => v === false && ws.get('Things', k)?.Kind === 'class').map(([k]) => k).sort(), out, `${id}: its file says them again`);
+    // (a class the world does not hold is simply not in its file: world-kinds.mjs; laid again from the file, the same classes are out)
+    const again = new Workspace(hub);
+    again.replaceAll(townRows(back, hub));
+    assert.deepEqual(outOf(again), out, `${id}: its file says them again`);
   }
 });
 

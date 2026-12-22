@@ -98,11 +98,13 @@ test('what the platform does not model is carried: a row marked so, its facts st
   assert.deepEqual(own.filter((p) => p.IsOutOfOntology !== false).map((p) => p.PropertyId).sort(), [...off].sort(), 'every kind the platform has is in, but the ones a town says no to');
   for (const id of ['bremen-musician-town', 'ascii-town', 'emoji-town', 'plainville', 'st-petersburg']) {
     const file = JSON.parse(fs.readFileSync(path.join(PROJECT, `towns/${id}.town.json`), 'utf8'));
-    assert.deepEqual(off.map((kind) => file.uses[kind]), off.map(() => false), `${id} starts with ${off.join(', ')} off`);
+    // (a file need not say no to a kind it does not hold: world-kinds.mjs; the rows above say which are out)
+    assert.deepEqual(off.map((kind) => file.uses?.[kind] === true), off.map(() => false), `${id} starts with ${off.join(', ')} off`);
   }
   // (Transitive Town is about ancestors: it keeps that one kind in, and the other four out.)
-  const transitive = JSON.parse(fs.readFileSync(path.join(PROJECT, 'towns/transitive-town.town.json'), 'utf8')).uses;
-  assert.deepEqual(off.map((kind) => transitive[kind]), off.map((kind) => kind === 'isAncestorOf'));
+  // (it need not say so in its file: whatever the parent link needs stays in, world-kinds.mjs; the rows say which are in)
+  const transitiveRows = townRows(JSON.parse(fs.readFileSync(path.join(PROJECT, 'towns/transitive-town.town.json'), 'utf8')), HUB).Properties;
+  assert.deepEqual(off.map((kind) => transitiveRows.find((p) => p.PropertyId === kind).IsOutOfOntology === false), off.map((kind) => kind === 'isAncestorOf'));
   // A carried kind the file says it uses arrives in.
   const using = townRows({ ...bremen, uses: { ...bremen.uses, teaches: true } }, HUB);
   assert.equal(using.Properties.find((p) => p.PropertyId === 'teaches').IsOutOfOntology, false);
@@ -213,6 +215,6 @@ test('every built-in town starts with every rule on, and with grandparent and an
     else assert.deepEqual(rules.filter((id) => town.rules?.[id] !== true), [], `${file}: every rule on`);
     // (Transitive Town is the ancestor link's own town: everybody's ancestors are the Transitive rule's, so it keeps the link)
     assert.notEqual(town.uses?.isA, false, `${file}: "is a" is kept (owner, 2026-12-19: "isA should also be on by default")`);
-    for (const id of ['isGrandparentOf', 'isAncestorOf']) if (!(file === 'transitive-town.town.json' && id === 'isAncestorOf')) assert.equal(town.uses?.[id], false, `${file}: ${id} off`);
+    for (const id of ['isGrandparentOf', 'isAncestorOf']) if (!(file === 'transitive-town.town.json' && id === 'isAncestorOf')) assert.notEqual(town.uses?.[id], true, `${file}: ${id} off`);
   }
 });

@@ -18,6 +18,7 @@ import fs from 'node:fs';
 import { Workspace } from './workspace.mjs';
 import { layTownInto, townTables } from './laytown.mjs';
 import { portraitImage, portraitSpec } from './portraits.mjs';
+import { inWorld, modelOfRows } from './world-kinds.mjs';
 
 export const FORMAT = 'effortless-town/1';
 const ID = /^[A-Za-z][A-Za-z0-9]*$/, TOWN_ID = /^[a-z0-9]+(-[a-z0-9]+)*$/;
@@ -154,11 +155,26 @@ export function townRows(given, hubPath, { random = Math.random } = {}) {
   // Which kinds of thing are part of the world's ontology (owner, 2026-12-20: a world that is no school has no School and no Student): every class,
   // the platform's and the town's, is in unless the file's "uses" says false; one that is out has nobody in it, stated or concluded, and its facts are kept.
   const uses = map(file.uses, 'uses');
-  const classIn = (id) => (uses[id] === false ? { IsOutOfOntology: true } : {});
+  // Which of the PLATFORM's kinds this world holds (world-kinds.mjs, the one place): the ones its file says `uses: true`, the ones it states a fact of, the ones
+  // those need, and the kinds of a group it uses (a family keeps "is grandparent of" beside "is parent of"). The rest are out, and the file need not say so.
+  const typeId = platformProperties.find((p) => p.PropertyKind === 'type')?.PropertyId;
+  const heldHere = inWorld({
+    properties: [...platformProperties.map((p) => ({ id: p.PropertyId, kind: p.PropertyKind, group: p.PickGroup ?? null, domain: p.DomainClass ?? null, range: p.RangeClass ?? null, formula: p.ValueFormula ?? null, platform: true })),
+      ...their.properties.map((p) => ({ id: p.id, kind: p.kind === 'link' ? 'object' : 'datatype', group: null, domain: p.domain ?? null, range: p.range ?? null, formula: p.formula ?? null, platform: false }))],
+    classes: [...platformClasses.map((t) => ({ id: t.ThingId, subClassOf: t.SubClassOf ?? null, platform: true })), ...their.classes.map((c) => ({ id: c.id, subClassOf: c.subClassOf ?? null, platform: false }))],
+    axioms: [...ws.rows('PropertyAxioms').filter((x) => x.IsCarried !== true), ...list(file.axioms).map((a) => ({ Property: a.property, First: a.first, Second: a.second }))].map((a) => ({ property: a.Property, first: a.First, second: a.Second })),
+    definitions: [...(ws.tables.ClassDefinitions ? ws.rows('ClassDefinitions').filter((d) => d.IsCarried !== true) : []).map((d) => ({ id: d.ClassDefinitionId, onProperty: d.OnProperty, intersectionOf: d.IntersectionOf, onClass: d.OnClass, someValuesFrom: d.SomeValuesFrom, own: false })),
+      ...list(file.definitions).map((d) => ({ id: d.ClassDefinitionId, onProperty: d.OnProperty, intersectionOf: d.IntersectionOf, onClass: d.OnClass, someValuesFrom: d.SomeValuesFrom, own: true }))],
+    groups: new Set(ws.rows('PickGroups').map((g) => g.PickGroupId)),
+  }, Object.fromEntries(Object.entries(uses).filter(([, v]) => v === true || v === false)), {
+    properties: new Set(list(file.facts).filter(([, p]) => p !== typeId).map(([, p]) => p)),
+    classes: new Set(list(file.facts).filter(([, p]) => p === typeId).map(([, , o]) => o)),
+  });
+  const classIn = (id) => (heldHere.classes.has(id) ? {} : { IsOutOfOntology: true });
   town.Things = [
     ...their.individuals.map((i, n) => ({ ThingId: i.id, Label: i.label, Kind: 'individual', SortOrder: n + 1, Portrait: i.portrait ? i.id : null, SubClassOf: null, IsCarried: false })),
     ...platformClasses.map((t) => ({ ...t, IsOutOfOntology: null, ...classIn(t.ThingId) })),
-    ...their.classes.map((c, n) => ({ ThingId: c.id, Label: c.label ?? c.id, Kind: 'class', SortOrder: order + their.individuals.length + n + 1, Portrait: null, SubClassOf: c.subClassOf ?? null, ...(ws.table('Things').byName.DisjointWith ? { DisjointWith: disjointCells.get(c.id) } : {}), IsCarried: true, ...classIn(c.id) })),
+    ...their.classes.map((c, n) => ({ ThingId: c.id, Label: c.label ?? c.id, Kind: 'class', SortOrder: order + their.individuals.length + n + 1, Portrait: null, SubClassOf: c.subClassOf ?? null, ...(ws.table('Things').byName.DisjointWith ? { DisjointWith: disjointCells.get(c.id) } : {}), IsCarried: true, ...(uses[c.id] === false ? { IsOutOfOntology: true } : {}) })),
   ];
   if (town.Things.some((t) => t.IsOutOfOntology === true) && !ws.table('Things').byName.IsOutOfOntology) fail("says a class is out of its ontology, and this build's Things has no IsOutOfOntology to hold it");
 
@@ -172,7 +188,7 @@ export function townRows(given, hubPath, { random = Math.random } = {}) {
   const classOf = (p, end) => { if (p[end] == null) return null; if (!classIds.has(p[end])) fail(`says the ${end} of ${p.id} is ${p[end]}, which is no class of the platform's or of the town's`); return p[end]; };
   const blankRow = Object.fromEntries(ws.table('Properties').stored.map((f) => [f, null]));
   town.Properties = [
-    ...platformProperties.map((p) => ({ ...p, IsOutOfOntology: uses[p.PropertyId] === false, IsCarried: false })),
+    ...platformProperties.map((p) => ({ ...p, IsOutOfOntology: p.PropertyKind === 'type' ? false : !heldHere.properties.has(p.PropertyId), IsCarried: false })),
     ...their.properties.map((p, n) => ({ ...blankRow, PropertyId: p.id, Label: p.label ?? p.id, PropertyKind: p.kind === 'link' ? 'object' : 'datatype', Datatype: p.kind === 'link' ? null : XSD[p.datatype],
       IsUserAddable: true, HasOneCurrentValue: p.single === true, IsSymmetric: p.symmetric === true, IsTransitive: p.transitive === true, DomainClass: classOf(p, 'domain'), RangeClass: classOf(p, 'range'),
       IsOutOfOntology: uses[p.id] !== true, IsCarried: true, SortOrder: last + n + 1,
@@ -313,8 +329,22 @@ export function townFile(ws, as = {}) {
     portraits: [...portraits.values()].filter((p) => !worn.has(p.PortraitId)).sort(bySort).map((p) => ({ id: p.PortraitId, name: p.DisplayName, portrait: pictureOf(p) })),
     facts: ws.rows('Statements').filter((r) => r.IsStated).sort((a, b) => (a.ActivationSeq - b.ActivationSeq) || bySort(a, b)).map((r) => [r.Subject, r.Property, valueOf(r)]),
     rules: Object.fromEntries(ws.rows('Rules').sort(bySort).map((r) => [r.RuleId, !!r.IsEnabled])),
-    uses: Object.fromEntries([...properties.sort(bySort).filter((p) => (own(p) ? p.IsOutOfOntology !== true : true)).map((p) => [p.PropertyId, p.IsOutOfOntology !== true]),
-      ...things.filter((t) => t.Kind === 'class' && t.IsOutOfOntology === true).sort(bySort).map((t) => [t.ThingId, false])]),
+    uses: (() => {
+      // What the file says of the platform's kinds is only where the world differs from what its facts and its own kinds already give (world-kinds.mjs inWorld):
+      // a platform kind the world does not hold is simply not there, and one it holds because it states a fact of it needs no line either.
+      const { model, stated } = modelOfRows(ws), byDefault = inWorld(model, {}, stated), out = {};
+      for (const p of properties.slice().sort(bySort)) {
+        const here = p.IsOutOfOntology !== true;
+        if (own(p)) { if (here) out[p.PropertyId] = true; }
+        else if (p.PropertyKind !== 'type' && here !== byDefault.properties.has(p.PropertyId)) out[p.PropertyId] = here;
+      }
+      const platformClass = new Set((ws.hub.doc.Things?.data || []).filter((t) => t.Kind === 'class' && t.IsCarried !== true).map((t) => t.ThingId));
+      for (const t of things.filter((x) => x.Kind === 'class').sort(bySort)) {
+        const here = t.IsOutOfOntology !== true;
+        if (platformClass.has(t.ThingId) ? here !== byDefault.classes.has(t.ThingId) : !here) out[t.ThingId] = here;
+      }
+      return out;
+    })(),
     settings: Object.fromEntries(fields.stored.filter((f) => f !== fields.key && !NOT_SETTINGS.includes(f) && world[f] !== null && world[f] !== undefined).map((f) => [f, world[f]])),
     views: JSON.parse(ws.get('__meta__', 'world-views')?.JsonValue ?? '[]'),
     picture: JSON.parse(ws.get('__meta__', 'world-picture')?.JsonValue ?? 'null') ?? undefined,

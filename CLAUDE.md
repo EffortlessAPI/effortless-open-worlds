@@ -76,6 +76,26 @@ sub-repo), but nothing here reads, runs or links to a folder above this one:
   `../../orchestration/...`, it is history: the same code is `app/platform/` now, and the platform's own tests of it are in
   `effortless-rulebooks`. `TOWNS-PLAN.md` is what is being built.
 
+## A world holds only its own kinds (2026-12-21)
+
+Owner, 2026-12-21: "in all of these videos/examples, can we get rid of all the unused predicates like families, parent of, grandparent of, etc.
+Those are all from the first South Park town ontology ... they just clutter up the board. Remove them from the templates themselves."
+`app/lib/world-kinds.mjs` is the ONE place that says which of the platform's kinds (is parent of ... has role; Person, Building, School, Student;
+the school's defined classes) a world holds, and it is called by the three places that need it: `townRows` (lay time: which platform kinds a file's
+world has in), `townNow` in `server.js` (the view every page reads: hidden kinds are left out of `properties`, `classes`, `definitions` and `kinds`,
+so the gear, the graph, the Board and the + menus never list them) and `townFile` (the file out: no line for a kind the world does not hold).
+- **A platform kind is the world's own** when its file says `uses: true`, a fact of it is stated (a class: somebody is of it), or a kind that is in
+  needs it (domain and range, an inverse's other end, a chain's parts, what an axiom ties it to, a formula or the world's own definition reads it,
+  a class's broader classes). Anything else is NOT PART OF THE WORLD (hidden); a template file does not name it in `uses`. The rows stay in the rulebook
+  (the engines' tables are written from them): `{ op: 'property' | 'uses', on: true }` brings one back, and `uses: true` in a file does.
+- **A world that brings no kinds of fact of its own** (a blank world, the hand-made ones) hides nothing: the platform's are its vocabulary.
+- **Shown off, on purpose**: a kind that is tied by an axiom to one in the world stays listed, off (the Fair states parent links, so grandparent
+  and ancestor, which the chain and the subproperty rule tie to it, stay one tick away; Bremen keeps its grandparent and ancestor off).
+- `testing/app/worlds-hold-only-their-own.test.mjs` (43456): the Garage, Kitchen, Railway, Town Hall and the brake job list no family, person-detail
+  or school kind anywhere; the Fair keeps the family it states; Linden and Bremen keep theirs; the file says nothing of what is not held.
+- A page that asks whether a kind is in the world must treat a kind absent from `view.properties` as OUT (`family-map/plan.js`; `family-tree/plan.js`
+  still reads absent as in: change `inOntology` there the same way when its rewrite lands).
+
 ## Seven visualizers, each a tab of stop 1 (2026-12-20)
 
 Owner, 2026-12-19: "we need 1 or 2 others so that the concept of the visualizer per tab makes more sense", REAL ones, "like we've talked about for

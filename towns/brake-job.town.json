@@ -267,25 +267,7 @@
     "subclass": true
   },
   "uses": {
-    "isGrandparentOf": false,
-    "isAncestorOf": false,
-    "hasRole": false,
-    "hasFavoriteColor": false,
-    "isJuggler": false,
-    "leadsTo": true,
-    "comesBefore": true,
-    "needsSkill": true,
-    "isDone": true,
-    "takesMinutes": true,
-    "isParentOf": false,
-    "isChildOf": false,
-    "isSpouseOf": false,
-    "isFriendOf": false,
-    "attends": false,
-    "hasGradeLevel": false,
-    "hasAddress": false,
-    "isSiblingOf": false,
-    "Person": false, "Building": false, "School": false, "Student": false
+    "leadsTo": true, "comesBefore": true, "needsSkill": true, "isDone": true, "takesMinutes": true
   },
   "settings": {
     "BigSchoolIsOn": false,
