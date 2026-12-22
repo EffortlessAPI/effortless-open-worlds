@@ -524,7 +524,9 @@ function paintClock() {
 // in the banner, with the button that says the van arrived.
 function applyLate() {
   const lateIds = Object.keys(plan.risks);
-  const lit = lateIds.length ? new Set(lateIds.flatMap((id) => [id, ...plan.risks[id].dishes, ...plan.risks[id].cooks, ...plan.risks[id].ingredients])) : null;
+  // (everything not at risk steps back only while something IS at risk: a late van that puts nothing at risk dims nothing)
+  const worries = lateIds.some((id) => plan.risks[id].dishes.length || plan.risks[id].cooks.length);
+  const lit = worries ? new Set(lateIds.flatMap((id) => [id, ...plan.risks[id].dishes, ...plan.risks[id].cooks, ...plan.risks[id].ingredients])) : null;
   for (const [id, t] of things) {
     t.g.classList.toggle('at-risk', !!lit && !lateIds.includes(id) && lit.has(id));
     t.g.classList.toggle('is-late', lateIds.includes(id));

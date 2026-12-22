@@ -149,6 +149,7 @@ test('the rules visibly matter: with Subclass off nothing is a cook or a dish; w
     await page.until('window.kitchen.plan().dishes.every((d) => !d.dependsOn.length)', 'no dish depends on a supplier');
     assert.ok(await page.run('window.kitchen.plan().cooks.every((c) => !c.needs.length)'), 'and no cook needs an ingredient');
     assert.ok(await page.run('[...document.querySelectorAll(".ticket .ticket-none")].length === 2'), 'each ticket says no supplier is known');
+    assert.equal(await page.run('document.querySelectorAll(".thing.stepback").length'), 0, 'a late van that puts nothing at risk dims nothing: the kitchen is blind, not gone');
     await app.api('POST', '/api/town/edit', { ops: [{ op: 'rule', rule: 'chain', on: true }, { op: 'rule', rule: 'subclass', on: false }] });
     await page.until('window.kitchen.plan().dishes.length === 0 && window.kitchen.plan().cooks.length === 0', 'no dishes and no cooks');
     assert.ok(await page.run('window.kitchen.plan().carried.some((c) => c.id === "Mara")'), 'Mara is carried: nothing concludes she is a cook');
