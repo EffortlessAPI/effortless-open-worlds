@@ -917,6 +917,13 @@
    "fail": 0,
    "skipped": 0
   },
+  "testing/app/test-apps-stop-with-their-test.test.mjs": {
+   "green": true,
+   "seconds": 2,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
   "testing/app/test-databases.test.mjs": {
    "green": true,
    "seconds": 1,

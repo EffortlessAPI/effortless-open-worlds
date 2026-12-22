@@ -93,7 +93,8 @@ export async function startApp({ port = 43298, engine, env = {} }) {
   const base = `http://127.0.0.1:${port}`;
   // The app runs on a copy of the tests' own world (worldHub) unless the test names a rulebook: never on the project's own file.
   const rulebook = env.RULEBOOK_PATH ? {} : { RULEBOOK_PATH: copyOf(worldHub()) };
-  const server = spawn('node', ['server.js'], { cwd: path.join(PROJECT, 'app'), env: { ...process.env, PORT: String(port), TABLES_EDITOR_PG_PORT: '1', TABLES_EDITOR_UI_PORT: '1', ...rulebook, ...(env.RUN_AS === undefined && !env.WORLD_COPY_START ? { RUN_AS: 'engine' } : {}), ...env, DATABASE_URL: databaseUrl }, stdio: ['ignore', 'pipe', 'pipe'] });
+  const server = spawn('node', ['server.js'], { cwd: path.join(PROJECT, 'app'), env: { ...process.env, PORT: String(port), TABLES_EDITOR_PG_PORT: '1', TABLES_EDITOR_UI_PORT: '1', ...rulebook, ...(env.RUN_AS === undefined && !env.WORLD_COPY_START ? { RUN_AS: 'engine' } : {}), ...env, DATABASE_URL: databaseUrl,
+    STOP_WHEN_PID_GONE: String(process.pid) }, stdio: ['ignore', 'pipe', 'pipe'] });   // (the app, and any copy of the site it starts, stops when this test's process is gone, however it went: server.js)
   let log = '';
   server.stdout.on('data', (d) => { log += d; });
   server.stderr.on('data', (d) => { log += d; });

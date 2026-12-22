@@ -40,6 +40,14 @@ const SLUG = path.basename(PROJECT);
 const HUB = process.env.RULEBOOK_PATH || path.join(PROJECT, 'effortless-rulebook', 'effortless-rulebook.json');
 const RUN_DIR = path.join(PROJECT, '.run');
 const PORT = Number(process.env.PORT || 43210);
+// An app a test started stops when that test is gone (STOP_WHEN_PID_GONE: the test's process). A test that is killed cannot stop the apps it
+// started, and a copy of the site is started detached on purpose: on 2026-12-22 three such apps were found still running hours after their
+// tests had been stopped, holding their ports (a later test failed with "Port 43465 is already in use") and code since moved. Never set outside a test.
+if (process.env.STOP_WHEN_PID_GONE) {
+  const starter = Number(process.env.STOP_WHEN_PID_GONE);
+  if (!Number.isInteger(starter) || starter <= 0) throw new Error(`STOP_WHEN_PID_GONE is ${JSON.stringify(process.env.STOP_WHEN_PID_GONE)}: it is the process id of the test that started this app`);
+  setInterval(() => { try { process.kill(starter, 0); } catch { process.exit(0); } }, 1000).unref();
+}
 // The database scripts/erb_project.py loads for this project; DATABASE_URL only overrides it.
 const DATABASE_URL = process.env.DATABASE_URL || `postgresql://postgres@localhost:5432/erb_${SLUG.replace(/-/g, '_')}`;
 // How long a rulebook editor's launcher is given before it is stopped and called failed.
