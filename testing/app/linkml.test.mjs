@@ -62,7 +62,7 @@ test('the ontology form as LinkML: its tables are classes, its formulas are carr
     assert.equal((await fetch(`${base}/api/world-admin/jobs/linkml-export/download?file=schema`)).status, 400, 'nothing to download before an export');
     const { schema, data } = await exported(base, 'linkml-export', SLUG);
     // The schema: the ontology's own IRI, a class per table, a link as a range, a formula as it is written.
-    assert.match(schema, /^id: https:\/\/effortlessapi\.github\.io\/effortless-open-worlds\/ns\/worlds$/m);
+    assert.match(schema, /^id: https:\/\/effortlessapi\.github\.io\/effortless-open-worlds\/ns\/towns$/m);
     assert.match(schema, /^  Statements:$/m);
     assert.match(schema, /^  Things:$/m);
     assert.match(schema, /^        range: Things$/m, 'a link is a range: the other table\'s class');
