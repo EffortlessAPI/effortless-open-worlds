@@ -160,7 +160,7 @@ test('a file that says what cannot be laid is refused, by name', () => {
   const refused = (change, words) => assert.throws(() => worldRows(change(structuredClone(good)), HUB), (e) => words.test(e.message), String(words));
   refused((f) => { f.format = 'something-else/9'; return f; }, /says its format is "something-else\/9"/);
   refused((f) => { f.facts.push([f.individuals[0].id, 'ownsAPony', f.individuals[1].id]); return f; }, /ownsAPony is no kind of fact of the platform's or of the world's/);
-  refused((f) => { f.facts.push(['Nobody', 'isFriendOf', f.individuals[0].id]); return f; }, /Nobody is no individual of world/);
+  refused((f) => { f.facts.push(['Nobody', 'isFriendOf', f.individuals[0].id]); return f; }, /Nobody is no individual of the world/);
   refused((f) => { f.facts.push([f.individuals[0].id, 'hasGradeLevel', 'third']); return f; }, /hasGradeLevel takes a whole number/);
   refused((f) => { f.facts.push([f.individuals[0].id, 'isA', 'Wizard']); return f; }, /Wizard is no class of the platform's or of the world's/);
   refused((f) => { f.properties.push({ id: 'isFriendOf', label: 'is friend of', kind: 'link' }); return f; }, /brings the property isFriendOf, which the platform has/);

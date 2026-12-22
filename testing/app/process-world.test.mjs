@@ -85,8 +85,8 @@ test('home: the card of a Process says how many are in the process, and no big s
     await page.until(says('A Brake Job'), 'the Process at home');
     const process = await page.run(says('A Brake Job')), starter = await page.run(says('My first world'));
     assert.match(process, /10 in the process/);
-    assert.doesNotMatch(process, /in the world|big school/i);
-    assert.match(starter, /\d+ in world/);
+    assert.doesNotMatch(process, /in town|big school/i);
+    assert.match(starter, /\d+ in town/);
     assert.match(starter, /big school: \d\+/);
     await shoot(page, 'process-home.png');
 

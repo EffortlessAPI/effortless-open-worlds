@@ -73,7 +73,7 @@ const homes = (p) => p.households.map((h) => [...h.members].sort().join('+')).so
 test('a grandparent whose child says an address of their own is not told they have nobody in the world', () => {
   const p = plan(world({ people: ['Otto', 'Martin', 'Donny'], parents: [['Otto', 'Martin'], ['Martin', 'Donny']], said: [['Martin', 'hasAddress', 'Miller Farm']] }));
   assert.deepEqual(homes(p), ['Donny+Martin', 'Otto']);
-  assert.doesNotMatch(p.why.Otto.join(' '), /no parent, child or spouse in world/, 'Martin is Otto\'s child, and is in the world');
+  assert.doesNotMatch(p.why.Otto.join(' '), /no parent, child or spouse in the world/, 'Martin is Otto\'s child, and is in the world');
   assert.match(p.why.Otto.join(' '), /Martin, a child, says they live at Miller Farm/);
 });
 

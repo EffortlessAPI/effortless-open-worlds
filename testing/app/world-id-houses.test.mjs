@@ -29,7 +29,7 @@ const before = () => {
 };
 // One more fact the other house states: Otto is a friend of Martin.
 const withFriend = (rows) => {
-  const most = Math.max(...world.Statements.data.map((r) => r.ActivationSeq));
+  const most = Math.max(...rows.Statements.data.map((r) => r.ActivationSeq));
   rows.Statements.data = rows.Statements.data.map((r) => (r.StatementId === 'Otto|isFriendOf|Martin' ? { ...r, IsStated: true, IsListed: true, ActivationSeq: most + 1 } : r));
   return rows;
 };

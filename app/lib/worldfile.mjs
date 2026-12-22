@@ -245,7 +245,7 @@ export function worldRows(given, hubPath, { random = Math.random } = {}) {
   // (the day the file was written), and a clock that runs from then reads the wall clock's day, not the world's (Small Worlds films, 2026-12-21: the Fair's
   // band said 20:06 where the world began at 14:00). The instant of laying is when a running clock starts.
   if (settings.ClockIsRunning === true && settings.ClockInstant) settings.ClockSetAt = new Date(Math.floor(Date.now() / 1000) * 1000).toISOString();
-  world.Graphs = [{ ...world, ...settings, Label: file.name, WorldId: file.id, WorldDescription: file.description ?? null, WorldSource: file.source ?? null, WorldType: file.type ?? 'Town' }];
+  world.Graphs = [{ ...worldRow, ...settings, Label: file.name, WorldId: file.id, WorldDescription: file.description ?? null, WorldSource: file.source ?? null, WorldType: file.type ?? 'Town' }];
 
   // The facts, each stated in the order the file says them.
   const typeProperty = world.Properties.find((p) => p.PropertyKind === 'type').PropertyId;

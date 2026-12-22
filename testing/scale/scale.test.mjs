@@ -113,7 +113,7 @@ for (const n of SIZES) {
         t.diagnostic(`${engine}: ${s.toFixed(1)} s, ${said.links.length} links, ${said.classes.length} classes, ${said.totals.CountOfConclusions} conclusions`);
         if (HELD.includes(engine)) assert.ok(s <= SECONDS, `${engine} took ${s.toFixed(1)} s over a world of ${n}`);
         // The message: every conclusion is somewhere the explainer can open.
-        const lost = [...world.links, ...world.classes].filter((f) => f.concluded && !(f.at && f.at.table && f.at.key && f.at.concluded));
+        const lost = [...said.links, ...said.classes].filter((f) => f.concluded && !(f.at && f.at.table && f.at.key && f.at.concluded));
         assert.deepEqual(lost.map(factKey).slice(0, 5), [], `${engine}: conclusions with nowhere to explain them from`);
         said[engine] = summary(said);
       }
