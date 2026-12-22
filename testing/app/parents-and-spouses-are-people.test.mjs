@@ -114,11 +114,14 @@ test('a town opened with is parent of kept and Domain and range off has the rule
 test('a town that named the domain itself and switched Domain and range off is laid as it says; one that keeps no parent link needs no rule', () => {
   const own = fixture();
   for (const r of own.Rules.data) if (r.RuleId === 'domain') r.IsEnabled = false;
-  for (const p of own.Properties.data) if (LINKS.includes(p.PropertyId)) { p.DomainClass = 'Person'; p.RangeClass = 'Person'; }
+  // (2026-12-22: since 358c8b6, 2026-12-21, "is friend of between Persons", the build gives is friend of a domain and range too, and a town that kept it
+  // and left its cells blank is laid with them, which switches Domain and range on: so a town that names the domain itself names it on every kind of
+  // fact the build gives one that it keeps, the friend link with the parent and spouse links.)
+  for (const p of own.Properties.data) if ([...LINKS, 'isFriendOf'].includes(p.PropertyId)) { p.DomainClass = 'Person'; p.RangeClass = 'Person'; }
   assert.equal(laid(own).get('Rules', 'domain').IsEnabled, false, 'the town\'s own say');
   const none = fixture();
   for (const r of none.Rules.data) if (r.RuleId === 'domain') r.IsEnabled = false;
-  for (const p of none.Properties.data) if (LINKS.includes(p.PropertyId)) p.IsOutOfOntology = true;
+  for (const p of none.Properties.data) if ([...LINKS, 'isFriendOf'].includes(p.PropertyId)) p.IsOutOfOntology = true;      // (the friend link too: it has a domain since 358c8b6, so a town that kept it would need the rule)
   assert.equal(laid(none).get('Rules', 'domain').IsEnabled, false, 'nothing kept needs it');
   const before = fixture();
   for (const r of before.Rules.data) if (r.RuleId === 'domain') r.IsEnabled = false;
