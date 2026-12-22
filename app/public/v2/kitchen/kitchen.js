@@ -4,7 +4,7 @@
 // and nothing about the facts is decided here. A change to the world (any page, the graph beside a stop) is picked up within a couple of seconds.
 //
 // What it writes, each through POST /api/town/edit, the pages' own way: an ingredient dragged off a dish's ticket is no longer needed by it; one dragged from
-// the pantry (or another ticket) onto a dish is; a cook dragged onto a dish cooks it, and nobody else does. A van wears the time it is due and how late the
+// the pantry (or another ticket) onto a dish is; a dish (or its ticket) dragged onto a cook is handed to them: they cook it, and nobody else does. A van wears the time it is due and how late the
 // world says it is (the world works that out on its own clock: a supplier past its due time that has not arrived is late, and the dishes that depend on it are
 // at risk); the button on a late van's banner says it arrived (one fact, "has arrived"). A click on a van only picks it and draws its lines.
 //
@@ -595,7 +595,7 @@ svg.addEventListener('click', (e) => {
   if (el) Pick.pick(el.dataset.station); else if (Pick.picked()) Pick.pick(null);
 });
 
-// What a drag carries: a cook (the cook moves), an ingredient from the pantry or off a ticket (a copy of its picture follows the pointer).
+// What a drag carries: a dish or its ticket (a copy of the dish's picture follows the pointer, to be handed to a cook), an ingredient from the pantry or off a ticket (a copy of its picture follows the pointer).
 let drag = null;
 function startDrag(id, t, e, { from = null, role = t?.role ?? 'chip' } = {}) {
   if (e.button !== 0 || drag) return;
@@ -603,15 +603,14 @@ function startDrag(id, t, e, { from = null, role = t?.role ?? 'chip' } = {}) {
   drag = { id, t, role, from, pointer: e.pointerId, start: toSvg(e), at: toSvg(e), origin: t ? { x: t.x, y: t.y } : null, moved: false, ghost: null };
   svg.setPointerCapture(e.pointerId);
 }
-const draggable = (d) => d.role === 'cook' || d.role === 'ingredient' || d.role === 'chip' || d.role === 'crate';
+const draggable = (d) => d.role === 'dish' || d.role === 'ingredient' || d.role === 'chip' || d.role === 'crate';
 svg.addEventListener('pointermove', (e) => {
   if (!drag || e.pointerId !== drag.pointer) return;
   const at = toSvg(e), dx = at.x - drag.start.x, dy = at.y - drag.start.y;
   drag.at = at;
   if (!drag.moved && Math.hypot(dx, dy) > 5 && draggable(drag)) {
     drag.moved = true; point(null);
-    if (drag.role === 'cook') drag.t.g.classList.add('dragging');
-    else {
+    {
       drag.ghost = mk('g', { class: 'drag-ghost' }, layers.drag);
       mk('circle', { r: 20, fill: '#fff', stroke: '#4b32c3', 'stroke-width': 2.5 }, drag.ghost);
       const img = imageOf(drag.id);
@@ -619,11 +618,12 @@ svg.addEventListener('pointermove', (e) => {
     }
   }
   if (!drag.moved) return;
-  if (drag.role === 'cook') { drag.t.x = drag.origin.x + dx; drag.t.y = drag.origin.y + dy; }
-  else drag.ghost.setAttribute('transform', `translate(${at.x.toFixed(1)} ${at.y.toFixed(1)})`);
+  drag.ghost.setAttribute('transform', `translate(${at.x.toFixed(1)} ${at.y.toFixed(1)})`);
   const dish = under(e, '[data-dish]')?.dataset.dish ?? null, van = under(e, '.van')?.dataset.supplier ?? null;
-  const toDish = drag.role !== 'crate' && drag.role !== 'cook' ? dish : drag.role === 'cook' ? dish : null;
+  const cook = under(e, '[data-cook]')?.dataset.cook ?? null, toDish = drag.role === 'ingredient' || drag.role === 'chip' ? dish : null;
   for (const el of svg.querySelectorAll('[data-dish]')) el.classList.toggle('drop', el.dataset.dish === toDish && toDish !== drag.from);
+  // a dish or its ticket dropped on a cook is handed to them
+  for (const el of svg.querySelectorAll('[data-cook]')) el.classList.toggle('drop', drag.role === 'dish' && el.dataset.cook === cook);
   // an ingredient from the pantry, or a crate off a van, dropped on a van is that supplier's to supply; a crate dropped on the bin is not supplied by anybody
   for (const el of svg.querySelectorAll('.van')) el.classList.toggle('drop', (drag.role === 'ingredient' || drag.role === 'crate') && el.dataset.supplier === van && van !== drag.from);
   svg.querySelector('.bin')?.classList.toggle('drop', (drag.role === 'chip' && !dish) || (drag.role === 'crate' && !van && !!under(e, '.bin')));
@@ -641,12 +641,13 @@ async function endDrag(e) {
     return Pick.pick(id);
   }
   const dish = e.type === 'pointerup' ? (under(e, '[data-dish]')?.dataset.dish ?? null) : null;
+  const cook = e.type === 'pointerup' ? (under(e, '[data-cook]')?.dataset.cook ?? null) : null;
   const van = e.type === 'pointerup' ? (under(e, '.van')?.dataset.supplier ?? null) : null, inBin = e.type === 'pointerup' && !!under(e, '.bin');
   try {
     if (role === 'ingredient' && van) return await edit(suppliesOps(van, id, true));
     if (role === 'crate' && (van || inBin) && van !== from) return await edit([...suppliesOps(from, id, false), ...(van ? suppliesOps(van, id, true) : [])]);
     if (role === 'crate') return;
-    if (role === 'cook' && dish) await giveDish(id, dish);
+    if (role === 'dish' && cook) await giveDish(cook, id);
     if (role === 'ingredient' && dish) await needs(dish, id, true);
     if (role === 'chip' && e.type === 'pointerup' && dish !== from) {
       const ops = [...needsOps(from, id, false), ...(dish ? needsOps(dish, id, true) : [])];

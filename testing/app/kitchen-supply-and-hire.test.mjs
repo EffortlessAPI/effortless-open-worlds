@@ -2,7 +2,7 @@
 //   - a crate dragged off a van into the bin takes back "supplies" (whichever end the world states it from); an ingredient dragged from the pantry onto a van
 //     states that it supplies it; a crate dropped on the other van moves it.
 //   - somebody new (nothing said of them) waits in the list of what is not drawn, a free stove stands at the end of the line, and dropped on it they are a
-//     line cook (one fact), so they get a stove of their own; a cook dragged onto a dish then cooks it.
+//     line cook (one fact), so they get a stove of their own; a dish dragged onto a cook is then theirs.
 // Run: node --test testing/app/kitchen-supply-and-hire.test.mjs        (ports 44055-44056)
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -82,9 +82,9 @@ test('somebody new waits in the list, a free stove stands at the end of the line
     assert.equal(await page.run('document.querySelectorAll(".free-stove").length'), 0, 'the stove is taken');
     const town = await app.api('GET', '/api/town');
     assert.ok(town.isA.some((m) => m.individual === 'Ines' && m.class === 'LineCook' && m.stated), 'one stated fact: Ines is a line cook');
-    // A cook dragged onto a dish cooks it.
+    // A dish dragged onto a cook is handed to them.
     const ines = await centre(page, '.cook[data-cook=Ines] .ring'), soup = await centre(page, '.dish[data-dish=TomatoSoup] .plate image');
-    await page.drag(ines[0], ines[1], soup[0], soup[1], { steps: 16 });
+    await page.drag(soup[0], soup[1], ines[0], ines[1], { steps: 16 });
     await page.until('window.kitchen.plan().dishes.find((d) => d.id === "TomatoSoup").cookedBy.join() === "Ines"', 'the soup is Ines\'s');
     assert.deepEqual(await page.errors(), []);
   } finally { await page.close(); app.stop(); }

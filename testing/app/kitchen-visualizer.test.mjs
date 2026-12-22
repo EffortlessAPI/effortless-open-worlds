@@ -107,10 +107,15 @@ test('The Corner Kitchen: each cook at a stove with what the chains say they nee
     let town = await app.api('GET', '/api/town');
     assert.ok(!town.links.some((l) => l.subject === 'PlumTart' && l.property === 'needs' && l.object === 'Pastry'), 'taken back in the town');
 
-    // A cook dragged onto a dish cooks it: Theo onto the soup. It slides along the pass to his stove, and what he needs follows (pastry, by the chain).
+    // A cook dragged onto a dish does nothing: a dish is handed TO a cook, never the cook onto the dish.
     const theo = await centre(page, '.cook[data-cook=Theo] .ring');
     const soup = await centre(page, '.dish[data-dish=TomatoSoup] .plate image');
     await page.drag(theo[0], theo[1], soup[0], soup[1], { steps: 14 });
+    await new Promise((r) => setTimeout(r, 800));
+    assert.ok(!(await dishOf(page, 'TomatoSoup')).cookedBy.includes('Theo'), 'a cook dragged onto a dish does not take it');
+    // The soup's TICKET dragged to Theo hands him the soup. It slides along the pass to his stove, and what he needs follows (pastry, by the chain).
+    const ticket = await centre(page, '.dish[data-dish=TomatoSoup] .ticket .ticket-dish');
+    await page.drag(ticket[0], ticket[1], theo[0], theo[1], { steps: 14 });
     await page.until('window.kitchen.plan().dishes.find((d) => d.id === "TomatoSoup").cookedBy.join() === "Theo"', 'the soup is Theo\'s');
     assert.ok((await cookOf(page, 'Theo')).needs.includes('Pastry'), 'Theo needs the pastry now');
     assert.ok(!(await cookOf(page, 'Mara')).cooks.includes('TomatoSoup'), 'and Mara no longer cooks the soup');
@@ -120,6 +125,13 @@ test('The Corner Kitchen: each cook at a stove with what the chains say they nee
     const [at, stove] = [await page.run('window.kitchen.at("TomatoSoup")'), await page.run('window.kitchen.stoveAt("Theo")')];
     assert.ok(at.x >= stove.x && at.x <= stove.x + stove.w, 'the soup is under Theo\'s stove');
 
+    // The dish itself (its plate), dragged to Mara, hands it back to her.
+    const plate = await centre(page, '.dish[data-dish=TomatoSoup] .plate image'), mara = await centre(page, '.cook[data-cook=Mara] .ring');
+    await page.drag(plate[0], plate[1], mara[0], mara[1], { steps: 14 });
+    await page.until('window.kitchen.plan().dishes.find((d) => d.id === "TomatoSoup").cookedBy.join() === "Mara"', 'the soup is Mara\'s again');
+    await page.drag(...(await centre(page, '.dish[data-dish=TomatoSoup] .ticket .ticket-dish')), theo[0], theo[1], { steps: 14 });
+    await page.until('window.kitchen.plan().dishes.find((d) => d.id === "TomatoSoup").cookedBy.join() === "Theo"', 'the soup is Theo\'s again');
+    await settled(page, 'TomatoSoup');
     // Dragged from the pantry onto the tart, the tomatoes are needed by it: stated.
     await settled(page, 'PlumTart');
     const tomatoes = await centre(page, '.ingredient[data-ingredient=Tomatoes] .jar');
