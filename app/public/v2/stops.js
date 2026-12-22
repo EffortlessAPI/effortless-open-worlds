@@ -106,6 +106,11 @@
       if (left || !timed) H.timing(e.data.ms);
       return null;
     }
+    // The world bar's box on the left has opened (or shut): the left side is widened over the graph's side by the room the box takes, so the picture keeps its width.
+    if (e.origin === location.origin && e.data?.type === 'erb-bar-room' && e.source === $('stop-editor').contentWindow) {
+      document.querySelector('.stop-page').style.setProperty('--bar-room', `${Math.max(0, Number(e.data.px) || 0)}px`);
+      return null;
+    }
     // Whoever the graph picked: the page on the other side finds them.
     if (e.origin === location.origin && e.data?.type === 'erb-select') return tell(e.data, e.source);
     // The links the world's graph asks the page beside it to draw (the street does): a name or a predicate pointed at, lines marked.

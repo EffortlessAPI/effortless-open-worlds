@@ -28,6 +28,9 @@ body.stops .app-header { position: static; }
 .splitter:hover::after, body.resizing .splitter::after { background: #fff; opacity: 1; }
 body.resizing { cursor: col-resize; user-select: none; }
 body.resizing iframe { pointer-events: none; }
+/* The world bar's box on the left (scene/worldbar.js) takes room from the page it is in; the stop gives that room back by widening the left side over the graph's side
+   (stops.js sets --bar-room), so the picture keeps the width it had and the box lies over the graph, never the picture. */
+body:not([data-max]):not([data-alone]) #stop-left { position: relative; z-index: 3; margin-right: calc(-1 * var(--bar-room, 0px)); }
 body[data-max="left"] .stop-page, body[data-max="right"] .stop-page { grid-template-columns: minmax(0, 1fr); }
 body[data-max="left"] #stop-right, body[data-max="right"] #stop-left, body[data-max] .splitter { display: none; }
 /* a view whose visualizer says the graph does not stand beside it (showsGraphBeside false): the whole width, no bar, no button to share it */

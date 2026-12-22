@@ -33,7 +33,11 @@ export function worldBar({ engine = () => '', onChanged = () => {} } = {}) {
       host.classList.toggle('open', open);
       // The box has a room of its own beside the picture and never lies over it (the Town Hall film, 2026-12-21: it covered the results board and the bakery):
       // while one is open the page keeps that much of its right side free, and the picture, which is drawn to the width it has, is drawn in what is left.
-      document.documentElement.style.setProperty('--world-bar-reserve', `${open ? Math.ceil(Number(e.data.width) || 0) + 16 : 0}px`);
+      const reserve = open ? Math.ceil(Number(e.data.width) || 0) + 16 : 0;
+      document.documentElement.style.setProperty('--world-bar-reserve', `${reserve}px`);
+      // In a stop the room is not taken from the picture: the stop widens this frame over the graph's side by as much (stops.js, `erb-bar-room`), so the picture keeps
+      // the width it had (2026-12-22, the Linden Family film: the tree was squeezed to half while a newcomer was chosen) and the box lies over the graph, not the picture.
+      if (window.parent !== window) window.parent.postMessage({ type: 'erb-bar-room', px: reserve }, location.origin);
       document.documentElement.classList.toggle('world-bar-open', open);
     }
     if (e.data?.type === 'erb-changed') onChanged();
