@@ -698,6 +698,8 @@ window.familyMap = {
   born: (id) => document.querySelector(`[data-born="${id}"]`)?.firstChild?.nodeValue ?? null,
   hour: () => nowHour(),
   point,
+  // Light a CHOSEN set of facts [[subject, property, object], ...] and nothing else (a film explains a conclusion by its premises, one at a time); [] lets go.
+  lightLinks: (chosen, quiet) => Links.light(chosen, view.links, quiet),
   related: () => Links.lines().map((l) => ({ s: l.s, o: l.o, words: l.words, state: l.state })),
 };
 guard().then(() => requestAnimationFrame(frame));
