@@ -91,16 +91,43 @@ function layout() {
     const t = i / 48, u = 1 - t;
     river.push({ x: u ** 3 * bez[0][0] + 3 * u * u * t * bez[1][0] + 3 * u * t * t * bez[2][0] + t ** 3 * bez[3][0], y: u ** 3 * bez[0][1] + 3 * u * u * t * bez[1][1] + 3 * u * t * t * bez[2][1] + t ** 3 * bez[3][1] });
   }
-  const tracks = plan.tracks.map((t) => ({ ...t, A: at.get(t.a), B: at.get(t.b) }));
+  const tracks = plan.tracks.map((t) => ({ ...t, A: at.get(t.a), B: at.get(t.b), pts: wayOf(at.get(t.a), at.get(t.b)) }));
   const bridges = [];
-  for (const t of tracks) for (let i = 1; i < river.length; i++) {
-    const c = cross(t.A, t.B, river[i - 1], river[i]);
-    if (c) bridges.push({ ...c, angle: Math.atan2(t.B.y - t.A.y, t.B.x - t.A.x), track: t.key });
+  for (const t of tracks) for (const [a, b] of segments(t.pts)) for (let i = 1; i < river.length; i++) {
+    const c = cross(a, b, river[i - 1], river[i]);
+    if (c) bridges.push({ ...c, angle: Math.atan2(b.y - a.y, b.x - a.x), track: t.key });
   }
   // the depot: in the meadow at the right end of the map, clear of the river and the line, high enough that a train's tag under it is inside the picture
   const depot = plan.trains.some((t) => !t.at) ? { x: W - 360, y: H - 80, w: 300 } : null;
   L = { W, rows, cols, at, place, river, tracks, bridges, depot };
 }
+// The way a piece of track runs between two stations: straight when they stand level; from a station up in the hills, down the hillside and then along
+// the lower station's platform for its last KNEE, so it comes in level and never runs through the station's house (owner, 2026-12-22, the triangle: the
+// spur came down through Hollow End's house, and Old Bess with it).
+const KNEE = 100;
+function wayOf(A, B) {
+  if (Math.abs(A.y - B.y) < 1) return [A, B];
+  const [hi, lo] = A.y < B.y ? [A, B] : [B, A], run = Math.min(KNEE, Math.abs(hi.x - lo.x) * 0.6);
+  return [A, { x: lo.x + Math.sign(hi.x - lo.x || 1) * run, y: lo.y }, B];
+}
+const segments = (pts) => pts.slice(1).map((b, i) => [pts[i], b]);
+// A point a fraction f of the way along a way, and the unit normal of the way there.
+function partWay(pts, f) {
+  const lens = cumulative(pts), at = f * lens[lens.length - 1];
+  let i = 1; while (i < pts.length - 1 && lens[i] < at) i++;
+  const a = pts[i - 1], b = pts[i], seg = (lens[i] - lens[i - 1]) || 1, u = (at - lens[i - 1]) / seg;
+  return { x: a.x + (b.x - a.x) * u, y: a.y + (b.y - a.y) * u, nx: -(b.y - a.y) / seg, ny: (b.x - a.x) / seg, ang: Math.atan2(b.y - a.y, b.x - a.x) };
+}
+// A way moved sideways by k (to its left as drawn from its first point), its corners mitred.
+function sideways(pts, k) {
+  const ns = segments(pts).map(([a, b]) => { const l = Math.hypot(b.x - a.x, b.y - a.y) || 1; return { x: -(b.y - a.y) / l, y: (b.x - a.x) / l }; });
+  return pts.map((p, i) => {
+    const n0 = ns[Math.max(0, i - 1)], n1 = ns[Math.min(ns.length - 1, i)], mx = n0.x + n1.x, my = n0.y + n1.y, ml = Math.hypot(mx, my) || 1;
+    const scale = k / Math.max(0.5, (mx / ml) * n1.x + (my / ml) * n1.y);
+    return { x: p.x + (mx / ml) * scale, y: p.y + (my / ml) * scale };
+  });
+}
+const pathOf = (pts) => pts.map((p, i) => `${i ? 'L' : 'M'}${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join('');
 // Where two segments cross, if they do.
 function cross(a, b, c, d) {
   const r = { x: b.x - a.x, y: b.y - a.y }, s = { x: d.x - c.x, y: d.y - c.y }, den = r.x * s.y - r.y * s.x;
@@ -197,17 +224,17 @@ function drawBridges() {
 // OUT OF SERVICE board when the world says it is out of service (its rails dull: no train runs on it).
 function drawTrack(t) {
   const g = mk('g', { class: 'track', 'data-track': t.key, 'data-a': t.a, 'data-b': t.b, 'data-one-way': t.oneWay ? 'yes' : 'no', 'data-closed': t.closed ? 'yes' : 'no' }, layers.tracks);
-  const { A, B } = t, d = `M${A.x} ${A.y}L${B.x} ${B.y}`, len = Math.hypot(B.x - A.x, B.y - A.y) || 1, nx = -(B.y - A.y) / len, ny = (B.x - A.x) / len;
-  const off = (k) => `M${A.x + nx * k} ${A.y + ny * k}L${B.x + nx * k} ${B.y + ny * k}`;
-  mk('path', { d, class: 'ballast', stroke: '#bfae94', 'stroke-width': 2 * LINE + 20, 'stroke-linecap': 'round' }, g);
+  const d = pathOf(t.pts), lens = cumulative(t.pts), len = lens[lens.length - 1] || 1, mid = partWay(t.pts, 0.5), nx = mid.nx, ny = mid.ny;
+  const off = (k) => pathOf(sideways(t.pts, k));
+  mk('path', { d, class: 'ballast', stroke: '#bfae94', 'stroke-width': 2 * LINE + 20, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', fill: 'none' }, g);
   for (const side of [-LINE, LINE]) {
     mk('path', { d: off(side), class: 'sleepers', stroke: '#7a5633', 'stroke-width': 15, 'stroke-dasharray': '3.5 7.5' }, g);
     for (const k of [-4.2, 4.2]) mk('path', { class: 'rail', d: off(side + k), stroke: '#5d6874', 'stroke-width': 2.4 }, g);
   }
-  mk('path', { d, class: 'lit-line', stroke: '#ffcf3a', 'stroke-width': 7, 'stroke-linecap': 'round', opacity: 0 }, g);
+  mk('path', { d, class: 'lit-line', stroke: '#ffcf3a', 'stroke-width': 7, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', fill: 'none', opacity: 0 }, g);
   if (t.oneWay) {
     // the way that holds: from its subject to its object
-    const [from, to] = t.ab ? [A, B] : [B, A], mx = (A.x + B.x) / 2, my = (A.y + B.y) / 2, ang = Math.atan2(to.y - from.y, to.x - from.x) * 180 / Math.PI;
+    const mx = mid.x, my = mid.y, ang = (mid.ang + (t.ab ? 0 : Math.PI)) * 180 / Math.PI;
     const s = mk('g', { class: 'one-way', transform: `translate(${(mx + nx * 34).toFixed(1)} ${(my + ny * 34).toFixed(1)})` }, g);
     mk('rect', { x: -2, y: 0, width: 4, height: 18, fill: '#5d6874' }, s);
     mk('rect', { x: -32, y: -14, width: 64, height: 18, rx: 4, fill: '#1c4fa0', stroke: '#fff', 'stroke-width': 1.5 }, s);
@@ -215,15 +242,14 @@ function drawTrack(t) {
     mk('path', { d: 'M-14 -26h22v-5l10 8l-10 8v-5h-22z', fill: '#1c4fa0', stroke: '#fff', 'stroke-width': 1, transform: `rotate(${ang.toFixed(1)} 0 -23)` }, s);
   }
   if (t.closed) {
-    const ang = Math.atan2(B.y - A.y, B.x - A.x) * 180 / Math.PI;
     // a barrier across the rails a little way out from each station, red and white
     for (const f of [0.16, 0.84]) {
-      const bx = A.x + (B.x - A.x) * f, by = A.y + (B.y - A.y) * f, bar = mk('g', { class: 'barrier', transform: `translate(${bx.toFixed(1)} ${by.toFixed(1)}) rotate(${(ang + 90).toFixed(1)})` }, g);
+      const q = partWay(t.pts, f), bar = mk('g', { class: 'barrier', transform: `translate(${q.x.toFixed(1)} ${q.y.toFixed(1)}) rotate(${(q.ang * 180 / Math.PI + 90).toFixed(1)})` }, g);
       mk('rect', { x: -24, y: -4, width: 48, height: 8, rx: 2, fill: '#fff', stroke: '#6e1a14', 'stroke-width': 1.2 }, bar);
       for (const x of [-20, -10, 0, 10, 18]) mk('rect', { x, y: -4, width: 5, height: 8, fill: '#d23b2f' }, bar);
     }
     // the board, on a post beside the track half way along
-    const mx = (A.x + B.x) / 2, my = (A.y + B.y) / 2, text = words('railway-out-of-service'), bw = text.length * 7.4 + 20;
+    const mx = mid.x, my = mid.y, text = words('railway-out-of-service'), bw = text.length * 7.4 + 20;
     const board = mk('g', { class: 'out-of-service', transform: `translate(${(mx - nx * 38).toFixed(1)} ${(my - ny * 38).toFixed(1)})` }, g);
     mk('rect', { x: -2, y: 0, width: 4, height: 22, fill: '#5d6874' }, board);
     mk('rect', { x: -bw / 2, y: -18, width: bw, height: 22, rx: 4, fill: '#d23b2f', stroke: '#fff', 'stroke-width': 2 }, board);
@@ -232,7 +258,7 @@ function drawTrack(t) {
   const how = t.closed ? null : t.oneWay ? words('railway-track-one-way')
     : t.ab.stated && t.ba.stated ? words('railway-track-both')
       : words('railway-track-mirrored', { rules: rulesWords([...new Set([...(t.ab.stated ? [] : t.ab.rules), ...(t.ba.stated ? [] : t.ba.rules)])]) });
-  const hit = mk('path', { d, class: 'track-hit', stroke: 'transparent', 'stroke-width': 26, 'stroke-linecap': 'butt' }, g);
+  const hit = mk('path', { d, class: 'track-hit', stroke: 'transparent', 'stroke-width': 26, 'stroke-linecap': 'butt', 'stroke-linejoin': 'round', fill: 'none' }, g);
   // (the band stops short of each station, so a press on a station picks the station)
   hit.setAttribute('stroke-dasharray', `0 34 ${Math.max(0, len - 68).toFixed(1)} 34`);
   mk('title', {}, g).textContent = t.closed ? words('railway-track-closed-title', { a: labelOf(t.ab ? t.a : t.b), b: labelOf(t.ab ? t.b : t.a) })
@@ -287,7 +313,7 @@ function drawStation(s) {
 }
 // From a station, the way along which no track goes on (for a terminus' buffers): away from its one neighbour, or along the line when it has none.
 function awayFrom(id) {
-  const p = L.at.get(id), n = L.tracks.filter((t) => !t.closed && (t.a === id || t.b === id)).map((t) => L.at.get(t.a === id ? t.b : t.a));
+  const p = L.at.get(id), n = L.tracks.filter((t) => !t.closed && (t.a === id || t.b === id)).map((t) => (t.a === id ? t.pts[1] : t.pts[t.pts.length - 2]));
   if (n.length !== 1) return n.length ? null : { x: -1, y: 0 };
   const dx = p.x - n[0].x, dy = p.y - n[0].y, len = Math.hypot(dx, dy) || 1;
   return { x: dx / len, y: dy / len };
@@ -342,7 +368,7 @@ function drawTrees() {
     const n = i * 3 + band, x = i * 26 + hash(n) * 22, y = [330, 400, 520][band] + hash(n + 0.5) * [40, 80, 90][band];
     if (hash(n + 0.25) < [0.45, 0.62, 0.7][band]) continue;
     const p = { x, y };
-    if (L.tracks.some((t) => distToSeg(p, t.A, t.B) < 34)) continue;
+    if (L.tracks.some((t) => segments(t.pts).some(([a, b]) => distToSeg(p, a, b) < 34))) continue;
     if ([...L.at.values()].some((s) => Math.abs(s.x - x) < 90 && y > s.y - 130 && y < s.y + 50)) continue;
     if (plan.boxes.some((b) => { const s = L.at.get(b.controls); return Math.abs(s.x - 120 - x) < 50 && Math.abs(s.y - 40 - y) < 70; })) continue;
     if (L.river.some((r) => Math.hypot(r.x - x, r.y - y) < 44)) continue;
@@ -361,7 +387,7 @@ function drawTrees() {
   // A few sheep grazing in the meadow, clear of the track and the river.
   for (let k = 0; k < Math.floor(L.W / 230); k++) {
     const p = { x: 70 + k * 230 + hash(k + 40) * 120, y: 528 + hash(k + 50) * 24 };
-    if (L.tracks.some((t) => distToSeg(p, t.A, t.B) < 50) || L.river.some((r) => Math.hypot(r.x - p.x, r.y - p.y) < 60)) continue;
+    if (L.tracks.some((t) => segments(t.pts).some(([a, b]) => distToSeg(p, a, b) < 50)) || L.river.some((r) => Math.hypot(r.x - p.x, r.y - p.y) < 60)) continue;
     if (L.depot && p.y > L.depot.y - 90 && p.x > L.depot.x - 40 && p.x < L.depot.x + L.depot.w + 40) continue;
     const sheep = mk('g', { class: 'sheep', transform: `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})${k % 2 ? ' scale(-1 1)' : ''}` }, g);
     const bob = mk('g', { class: 'graze', style: `animation-delay: ${(-hash(k + 60) * 4).toFixed(2)}s` }, sheep);
@@ -458,15 +484,26 @@ function journeyOf(t) {
   // came, or none. It stands there with its whole length on the track it leaves by, never hanging off past the station: Old Bess at the top of the
   // triangle, turning round at Pinecrest with track on to Hollow End beside her, hung her wagons up the hill into the sky)
   const ends = (leg) => Object.assign(leg, { deadStart: true });
-  if (t.route) return [...legsOf(t.route), ...legsOf([...t.route].reverse())].map((leg) => ends(leg.map((id) => L.at.get(id)), leg));
+  if (t.route) return [...legsOf(t.route), ...legsOf([...t.route].reverse())].map((leg) => ends(over(leg)));
   const first = L.tracks.find((x) => !x.closed && (x.a === t.at || x.b === t.at)) ?? L.tracks.find((x) => x.a === t.at || x.b === t.at), from = L.at.get(t.at);
-  return [ends([from, first ? L.at.get(first.a === t.at ? first.b : first.a) : { x: from.x + 120, y: from.y }], [t.at])];
+  return [ends(first ? over([t.at, first.a === t.at ? first.b : first.a]) : Object.assign([from, { x: from.x + 120, y: from.y }], { stops: [0, 1] }))];
+}
+// The points of a walk from station to station, along each piece of track's way, and which of them are stations (where a train calls).
+function over(ids) {
+  const pts = [L.at.get(ids[0])], stops = [0];
+  for (let i = 1; i < ids.length; i++) {
+    const t = L.tracks.find((x) => (x.a === ids[i - 1] && x.b === ids[i]) || (x.b === ids[i - 1] && x.a === ids[i]));
+    const way = t ? (t.a === ids[i - 1] ? t.pts : [...t.pts].reverse()) : [L.at.get(ids[i - 1]), L.at.get(ids[i])];
+    pts.push(...way.slice(1)); stops.push(pts.length - 1);
+  }
+  return Object.assign(pts, { stops });
 }
 // How long a train is along the track, from the front of its engine to the end of its last car (the cars are drawn 46 and then 42 apart, frame below).
 const lengthOf = (x) => 46 + (x.cars.length - 1) * 42 + 22;
 // A train begins a leg of its journey: the stations on the way are where it calls.
 function onLeg(x, k) {
-  x.leg = k; x.path = x.legs[k]; x.lens = cumulative(x.path); x.len = x.lens[x.lens.length - 1]; x.calls = x.lens.slice(1, -1); x.s = 0;
+  x.leg = k; x.path = x.legs[k]; x.lens = cumulative(x.path); x.len = x.lens[x.lens.length - 1]; x.s = 0;
+  x.calls = x.path.stops ? x.path.stops.slice(1, -1).map((i) => x.lens[i]) : x.lens.slice(1, -1);
   // (at the end of a line the engine is drawn a train's length out from the station, so no car stands past the buffers; it moves off once the train has
   // run that far: owner, 2026-12-22, of Old Bess "not on the line ... like off the tracks")
   x.minS = x.path.deadStart ? Math.min(lengthOf(x), x.len) : 0;

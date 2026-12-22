@@ -451,7 +451,7 @@ test('The Valley Line, day one: grown one rule and one station at a time, a trai
     // over its bridge; it is no track a train can run on, so Ashford is no junction any more and neither train can get to Hollow End.
     const clickTrack = async (a, b) => {
       const [P, Q] = await page.run(`[window.railway.stationAt(${JSON.stringify(a)}), window.railway.stationAt(${JSON.stringify(b)})]`);
-      const at = await page.run(onScreen(P.x + (Q.x - P.x) * 0.3, P.y + (Q.y - P.y) * 0.3));
+      const at = await page.run(onScreen(P.x + (Q.x - P.x) * 0.5, P.y + (Q.y - P.y) * 0.5));   // (half way: near a station a hill track comes in along the same platform)
       await page.until(`window.railway.hold(document.elementFromPoint(${at.x}, ${at.y})?.classList.contains('track-hit'))`, 'the track clear of trains');
       await page.click(at.x, at.y);
       await page.run('window.railway.hold(false)');
@@ -496,12 +496,16 @@ test('The Valley Line, day one: grown one rule and one station at a time, a trai
     // length on the track she leaves by, never hanging off past the station up the hill (owner, 2026-12-22: the trains crashing, the triangle).
     assert.deepEqual(await plan('p.trains.find((t) => t.id === "OldBess").route'), ['Pinecrest', 'HollowEnd'], 'straight down the spur');
     await page.run('window.railway.hold(true)'); await page.run('window.railway.place("OldBess", 0, 0)'); await new Promise((r) => setTimeout(r, 300));
-    const off = await page.run(`(() => { const p = window.railway.stationAt('Pinecrest'), q = window.railway.stationAt('HollowEnd');
+    const off = await page.run(`(() => { const way = document.querySelector('.track[data-a="HollowEnd"][data-b="Pinecrest"] .ballast, .track[data-a="Pinecrest"][data-b="HollowEnd"] .ballast');
       return [...document.querySelectorAll('.train[data-train="OldBess"] .car')].map((c) => { const m = /translate\\(([-\\d.]+) ([-\\d.]+)\\)/.exec(c.getAttribute('transform'));
-        const x = +m[1], y = +m[2], vx = q.x - p.x, vy = q.y - p.y, t = ((x - p.x) * vx + (y - p.y) * vy) / (vx * vx + vy * vy);
-        return t < -0.02 ? 999 : Math.abs((x - p.x) * vy - (y - p.y) * vx) / Math.hypot(vx, vy); }); })()`);
+        return way.isPointInStroke(new DOMPoint(+m[1], +m[2])); }); })()`);
     await page.run('window.railway.hold(false)');
-    assert.ok(off.length === 3 && off.every((d) => d < 16), `every wagon on the spur, none behind Pinecrest (${off.map((d) => d.toFixed(1)).join(', ')})`);
+    assert.ok(off.length === 3 && off.every(Boolean), `every wagon on the spur's track, none behind Pinecrest (${off.join(', ')})`);
+    // The spur comes into Hollow End along its platform, level, and never through its house.
+    const through = await page.run(`(() => { const way = document.querySelector('.track[data-a="HollowEnd"][data-b="Pinecrest"] .ballast, .track[data-a="Pinecrest"][data-b="HollowEnd"] .ballast');
+      const h = document.querySelector('.station[data-station="HollowEnd"] .house rect:nth-of-type(3)').getBBox(), p = window.railway.stationAt('HollowEnd');
+      let hits = 0; for (let x = h.x; x <= h.x + h.width; x += 4) for (let y = h.y; y <= h.y + h.height; y += 4) if (way.isPointInStroke(new DOMPoint(p.x + x, p.y - 24 + y))) hits++; return hits; })()`);
+    assert.equal(through, 0, 'no track runs through Hollow End\'s house');
     await page.hover(5, 895);
     fs.mkdirSync(SHOTS, { recursive: true });
     await page.shot(path.join(SHOTS, 'railway-day-one.png'), { width: 1500, height: 900 });

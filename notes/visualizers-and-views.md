@@ -59,7 +59,8 @@ repair shops and some other workflow based thing". A visualizer is an individual
   picture is never taller than the frame, so maximised it is not cut off. Later the same day (the owner, of take 6): every piece of track is double
   (`LINE`), a train on the line on its left so two trains pass; the line is spread across the picture (its last station at the right); a station grown out
   of one whose next column is taken rises over the gap between them (`grow` in `mapOf`: Millbrook, Ashford, up to Pinecrest, down to Hollow End, a
-  triangle); a train sets out from every leg's start with its whole length on the track; a train with no known way says "no known way to", never "can't
+  triangle), and a piece of track from a station up in the hills comes into the lower station level along its platform (`wayOf`: its last `KNEE`), so
+  it never runs through a house; a train calls only at stations, never at those bends; a train sets out from every leg's start with its whole length on the track; a train with no known way says "no known way to", never "can't
   reach" (an open world); `railway.place(id, leg, s)` puts a train where another page left it (a film's next scene). Tests: `testing/app/railway-visualizer.test.mjs`.
 - Their words are `garage-*` and `workflow-*` rows of `TownTexts`. Tests: `testing/app/garage-visualizer.test.mjs` (44011-44013),
   `workflow-visualizer.test.mjs` (44021-44022), `visualizers.test.mjs`.
