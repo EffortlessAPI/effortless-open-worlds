@@ -185,6 +185,29 @@ test('the Railway is a tab of the first stop for a world of type Town', { timeou
   } finally { await page.close(); }
 });
 
+test('given the whole page in a stop, the picture fits the frame: nothing of it is below the frame\'s foot', { timeout: 120000 }, async () => {
+  // (owner, 2026-12-22, of the film: "most of the first 5m (at least) should be with the picture full screen". Maximised, the picture was sized by its width
+  // alone, so on a wide screen it ran taller than the frame and its foot (the trains' tags, the depot) was cut off.)
+  // (the day-one world: two stations, so the narrowest map, the tallest for its width)
+  const hubPath = path.join(tempDir('railway-fit-'), 'effortless-rulebook.json');
+  fs.copyFileSync(committedHub(), hubPath);
+  const rows = worldRows(fs.readFileSync(path.join(PROJECT, 'worlds/valley-line-day-one.world.json'), 'utf8'), hubPath);
+  layWorld({ hubPath, world: Object.fromEntries(Object.entries(rows).map(([name, data]) => [name, { data }])) });
+  const fit = await startApp({ port: 44044, env: { RULEBOOK_PATH: hubPath } });
+  const page = await openPage('http://127.0.0.1:44044/?stop=Railway', { timeoutMs: 30000 });
+  try {
+    await page.size(1800, 979);
+    const inside = () => page.run(`(() => { const f = document.getElementById('stop-editor'), d = f.contentDocument, s = d?.getElementById('railway'); if (!s || !d.querySelector('.station')) return null; const r = s.getBoundingClientRect(); return { bottom: Math.round(r.bottom), height: f.clientHeight, width: Math.round(r.width) }; })()`);
+    await page.until(`(${inside.toString().length} && (() => { const d = document.getElementById('stop-editor').contentDocument; return !!d?.querySelector('.station'); })())`, 'the Railway drawn in the stop');
+    await page.run(`document.querySelector('#stop-left .max').click(); true`);
+    await page.until(`document.body.dataset.max === 'left'`, 'the picture given the whole page');
+    await new Promise((r) => setTimeout(r, 800));
+    const at = await inside();
+    assert.ok(at && at.bottom <= at.height, `the picture's foot is inside the frame (${JSON.stringify(at)})`);
+    assert.ok(at.width > 1200, `and it is wide (${at.width} px)`);
+  } finally { await page.close(); fit.stop(); }
+});
+
 test('a world with no railway opens, says so in words, and lists everything it carries', { timeout: 120000 }, async () => {
   const other = await startApp({ port: 44042 });
   const page = await openPage('http://127.0.0.1:44042/railway/', { timeoutMs: 30000 });

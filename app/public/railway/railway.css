@@ -87,6 +87,9 @@ html.in-frame body { padding: 0; background: #fff; }
 html.in-frame header { padding: 4px 12px; }
 html.in-frame header h1, html.in-frame .lede { display: none; }
 html.in-frame #railway { border: 0; border-radius: 0; }
+/* In a stop's frame the picture is never taller than the frame (owner, 2026-12-22: the picture given the whole page, for most of a film): sized by its width it ran
+   past the frame's foot on a wide screen, cutting off the trains' tags and the depot. Capped, the drawing keeps its proportions in the middle of the sky's colour. */
+html.in-frame #railway { max-height: calc(100vh - 12px); }    /* (less the frame's header band, 8 px with nothing to say) */
 html.in-frame .railway-carried { right: 54px; }
 html.in-frame #message:empty { display: none; }
 @media (prefers-reduced-motion: reduce) { .ripple, .sun, .pick-ring, .train.stuck, .graze { animation: none !important; } }
