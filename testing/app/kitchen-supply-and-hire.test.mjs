@@ -39,7 +39,7 @@ test('a crate dragged off a van into the bin takes back what it supplies; the pa
     assert.deepEqual((await dishOf(page, 'PlumTart')).dependsOn, ['GreenAcre']);
     let town = await app.api('GET', '/api/town');
     assert.ok(!town.links.some((l) => l.property === 'supplies' && l.subject === 'CrumbBakery' && l.stated), 'taken back in the world');
-    assert.match(await page.run('document.querySelector(".ingredient[data-ingredient=Pastry] .item-from").textContent'), /nobody known/);
+    assert.match(await page.run('[...document.querySelectorAll(".ingredient[data-ingredient=Pastry] .item-from")].map((t) => t.textContent).join(" ")'), /nobody known/);
     // The pantry's pastry dropped on the bakery's van: it supplies it again, and the tart depends on the bakery again.
     const pastry = await centre(page, '.ingredient[data-ingredient=Pastry] .jar');
     const van = await centre(page, '.van[data-supplier=CrumbBakery] .van-body');
