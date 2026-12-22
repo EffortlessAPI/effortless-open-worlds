@@ -11,6 +11,7 @@ import { layWorld } from '../../app/lib/layworld.mjs';
 import { fairPlan } from '../../app/public/fair/plan.js';
 import { openPage } from './browser.mjs';
 import { shotsDir } from '../her-app/lib.mjs';
+import { asOnceStated } from './fair-as-once-stated.mjs';
 
 const SHOTS = shotsDir('fair');
 
@@ -18,7 +19,7 @@ const SHOTS = shotsDir('fair');
 function familyFair() {
   const hubPath = path.join(tempDir('fair-'), 'effortless-rulebook.json');
   fs.copyFileSync(committedHub(), hubPath);
-  const rows = worldRows(fs.readFileSync(path.join(PROJECT, 'worlds', 'family-fair.world.json'), 'utf8'), hubPath);
+  const rows = worldRows(asOnceStated(fs.readFileSync(path.join(PROJECT, 'worlds', 'family-fair.world.json'), 'utf8')), hubPath);
   layWorld({ hubPath, world: Object.fromEntries(Object.entries(rows).map(([name, data]) => [name, { data }])) });
   return hubPath;
 }

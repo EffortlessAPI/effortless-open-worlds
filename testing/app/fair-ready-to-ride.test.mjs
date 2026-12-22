@@ -23,9 +23,10 @@ import { layWorld, layWorldInto, CLOCK } from '../../app/lib/layworld.mjs';
 import { Workspace } from '../../app/lib/workspace.mjs';
 import { fairPlan } from '../../app/public/fair/plan.js';
 import { openPage } from './browser.mjs';
+import { asOnceStated } from './fair-as-once-stated.mjs';
 
 const SHOTS = process.env.SHOTS_DIR;
-const FAIR = fs.readFileSync(path.join(PROJECT, 'worlds', 'family-fair.world.json'), 'utf8');
+const FAIR = asOnceStated(fs.readFileSync(path.join(PROJECT, 'worlds', 'family-fair.world.json'), 'utf8'));
 const membersOf = (world, c) => world.isA.filter((m) => m.class === c).map((m) => m.individual).sort();
 
 // The Family Fair as a house saved before the clock: its world row's four clock fields blank, as the owner's v2 of 2026-12-20 is. The Comet lasts a

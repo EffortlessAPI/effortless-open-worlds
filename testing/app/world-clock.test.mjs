@@ -21,12 +21,13 @@ import { PROJECT, startApp, committedHub, tempDir } from '../her-app/lib.mjs';
 import { worldRows, worldFile } from '../../app/lib/worldfile.mjs';
 import { layWorld } from '../../app/lib/layworld.mjs';
 import { Workspace } from '../../app/lib/workspace.mjs';
+import { asOnceStated } from './fair-as-once-stated.mjs';
 
 const FAIR = path.join(PROJECT, 'worlds', 'family-fair.world.json');
 function familyFair() {
   const hubPath = path.join(tempDir('clock-'), 'effortless-rulebook.json');
   fs.copyFileSync(committedHub(), hubPath);
-  const rows = worldRows(fs.readFileSync(FAIR, 'utf8'), hubPath);
+  const rows = worldRows(asOnceStated(fs.readFileSync(FAIR, 'utf8')), hubPath);
   layWorld({ hubPath, world: Object.fromEntries(Object.entries(rows).map(([name, data]) => [name, { data }])) });
   return hubPath;
 }
