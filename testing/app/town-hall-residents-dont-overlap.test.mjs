@@ -36,3 +36,23 @@ test('two residents in one ward: their "represented by" labels (and their pictur
     assert.deepEqual(await page.errors(), []);
   } finally { await page.close(); app.stop(); }
 });
+
+test('four residents of one ward (two arrive late): no label is printed over another resident or label (the Town Hall film, 2026-12-22: Ben\'s "represented by" ran over Ivo)', { timeout: 300000 }, async () => {
+  const port = 43449, app = await startApp({ port, env: { RULEBOOK_PATH: townHall() } });
+  const page = await openPage(`http://127.0.0.1:${port}/v2/town-hall/`);
+  try {
+    await page.size(1500, 900);
+    await page.until('window.townHall?.plan() && document.querySelectorAll(".person .rep").length >= 2', 'the residents');
+    await app.api('POST', '/api/town/edit', { ops: [{ op: 'join', label: 'Ana' }, { op: 'join', label: 'Ben' }] });
+    await app.api('POST', '/api/town/edit', { ops: ['Ana', 'Ben'].map((who) => ({ op: 'state', subject: who, property: 'livesInWard', object: 'SouthWard' })) });
+    await page.until(`['Ivo', 'Tomas', 'Ana', 'Ben'].every((id) => { const a = window.townHall.at(id); return a && a.x === a.tx && a.y === a.ty; })`, 'all four have walked to their places');
+    await page.until(`document.querySelectorAll('.person[data-person=Ben] .rep').length && document.querySelector('.person[data-person=Ben] .rep').textContent`, 'Ben is represented');
+    const boxes = await page.run(`[...document.querySelectorAll('.person[data-person]')].filter((p) => ['Ivo', 'Tomas', 'Ana', 'Ben'].includes(p.dataset.person)).map((p) => { const rect = (e) => { const r = e.getBoundingClientRect(); return { x: r.x, r: r.right, y: r.y, b: r.bottom }; }; return { who: p.dataset.person, label: rect(p.querySelector('.rep')), head: rect(p.querySelector('.ring')) }; })`);
+    const hit = (a, b) => a.x < b.r && a.r > b.x && a.y < b.b && a.b > b.y;
+    for (const a of boxes) for (const b of boxes) {
+      assert.ok(a.who === b.who || !hit(a.label, b.label), `${a.who}'s label overlaps ${b.who}'s label`);
+      assert.ok(a.who === b.who || !hit(a.label, b.head), `${a.who}'s label is printed over ${b.who}'s head`);
+    }
+    assert.deepEqual(await page.errors(), []);
+  } finally { await page.close(); app.stop(); }
+});
