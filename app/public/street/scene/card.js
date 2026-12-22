@@ -67,9 +67,15 @@ export function cardPopup({ engine, onChanged = () => {}, keepOpenOn = null }) {
     if (!dlg || !dlg.open) return;
     const box = visibleBox(), room = box.y1 - box.y0 - 16;
     const scale = Number(frame.dataset.scale || 1);
-    const need = Math.ceil(dlg.scrollHeight * scale) + 2;            // (the page's height as the frame shows it)
-    const wantRaw = need + GRIP + 2;
-    const s2 = wantRaw > room ? Math.max(0.5, (room - GRIP - 2) / (dlg.scrollHeight + 2)) : 1;
+    // (the card's own height, from its title to its last row: never the dialog's `scrollHeight`, which is at least the dialog's own height, and the dialog fills
+    // the frame, which is 1/scale as tall once it is scaled: measured that way a card took itself a little smaller on every tick, down to half size, though it fitted)
+    const top = dlg.getBoundingClientRect().top - dlg.scrollTop;
+    const content = Math.ceil(Math.max(0, ...[...dlg.children].filter((e) => e.getBoundingClientRect().height > 0).map((e) => e.getBoundingClientRect().bottom - top)));
+    const wantRaw = content + 2 + GRIP + 2;                          // (the card at full size: whole, from its title to its last row)
+    let s2 = wantRaw > room ? Math.max(0.5, (room - GRIP - 2) / (content + 2)) : 1;
+    // (a scaled card is laid out 1/scale as wide, so its rows wrap a little less than at full size: a card that only just did not fit would measure as fitting at once,
+    // go back to full size and not fit again, every tick. It goes back to full size only when it fits with room to spare, and its scale moves only by a visible step.)
+    if (scale < 1 && (s2 === 1 ? wantRaw > room * 0.94 : Math.abs(s2 - scale) < 0.015)) s2 = scale;
     const h = Math.min(room, s2 < 1 ? room : wantRaw);
     if (s2 !== scale) {
       frame.dataset.scale = String(s2);
