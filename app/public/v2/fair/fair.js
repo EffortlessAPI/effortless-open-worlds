@@ -904,7 +904,7 @@ window.fair = {
   rideAt: (id) => { const s = L?.rides.get(id) ?? L?.vendors.get(id); return s ? { x: s.x, w: s.w, cx: s.cx } : null; },
   point, pick: (id) => Pick.pick(id), picked: () => Pick.picked(),
   // light exactly the chosen facts, [[subject, property, object], ...], and nothing else, until lightLinks([]) lets them go (street/widgets/links.js)
-  lightLinks: (chosen) => Links.light(chosen, view.links),
+  lightLinks: (chosen, quiet) => Links.light(chosen, view.links, quiet),
   related: () => Links.lines().map((l) => ({ s: l.s, o: l.o, words: l.words, state: l.state })),
   moveTo: (id, where) => moveTo(id, where),
   // the wheel's turn now (degrees) and the world seconds the scene has moved: a stopped clock holds both still

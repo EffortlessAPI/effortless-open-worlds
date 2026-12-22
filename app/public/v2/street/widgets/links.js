@@ -96,8 +96,9 @@ export default {
   // links ({ subject, property, object, words, stated }); each chosen fact must be one the world holds (stated or concluded), else this throws
   // naming it. Only those links are drawn, with the words and the stated (solid) or concluded (dashed) look the graph gives them, and everybody
   // they do not touch steps back. It stays lit, over a hover or a pick, until light([]) lets it go.
-  light(chosen, facts) {
-    if (!chosen?.length) { held = false; showRelated([], null); return []; }
+  // (light([], facts, true) draws nothing and keeps drawing nothing: a hover or a pick draws no links either, for a film that wants none until it lights its own)
+  light(chosen, facts, quiet = false) {
+    if (!chosen?.length) { held = !!quiet; showRelated([], null); return []; }
     const lines = chosen.map(([subject, property, object]) => {
       const f = facts.find((x) => x.subject === subject && x.property === property && x.object === object);
       if (!f) throw new Error(`The world holds no fact "${subject} ${property} ${object}" to light`);

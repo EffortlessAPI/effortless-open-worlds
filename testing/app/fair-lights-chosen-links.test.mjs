@@ -60,5 +60,13 @@ test('a film lights exactly the facts a conclusion rests on, and a hover does no
     await page.until('window.fair.related().length === 0', 'nothing lit');
     await page.hover(nora[0], nora[1]);
     await page.until('window.fair.related().length > 4', 'Nora\'s own hover again');
+    // Quiet: nothing lit and a hover draws nothing either, until lightLinks([]) lets go.
+    await page.run(`window.fair.lightLinks([], true)`);
+    await page.hover(2, 2); await page.hover(nora[0], nora[1]);
+    await new Promise((r) => setTimeout(r, 700));
+    assert.equal((await drawn(page)).length, 0, 'a quiet fair draws no hover links');
+    await page.run(`window.fair.lightLinks([])`);
+    await page.hover(2, 2); await page.hover(nora[0], nora[1]);
+    await page.until('window.fair.related().length > 4', 'Nora\'s own hover again, after the quiet');
   } finally { await page.close(); app.stop(); }
 });
