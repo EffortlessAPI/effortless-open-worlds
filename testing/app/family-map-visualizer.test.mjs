@@ -47,13 +47,12 @@ test('The Linden Family on the map: who lives where, Maple Court open by the wor
     assert.equal((await page.run('window.familyMap.signs()')).MapleCourt.open, 'false');
     assert.match((await page.run('window.familyMap.signs()')).MapleCourt.text, /Visiting 10:00 to 18:00\s*CLOSED/);
 
-    // Picked, Hugo has no ancestor while the kind is out of the world's ontology (as in every world): the map offers it, and a press brings it in.
+    // Picked, Hugo has no ancestor while the kind is out of this world (its `uses` says false): the strip offers no pill for it (the gear brings a kind in).
     await page.run('window.familyMap.pick("Hugo")');
-    await page.until('document.querySelector("#lineage [data-bring-in=isAncestorOf]")', 'ancestor offered');
+    await page.until('document.querySelector("#lineage .chip, #lineage .none")', 'the strip is drawn');
+    assert.equal(await page.run('document.querySelectorAll("#lineage [data-bring-in]").length'), 0, 'no pill for a kind the world does not use');
     assert.equal((await page.run('window.familyMap.lit()')).oldest, 'not known');
-    await page.run('document.querySelector("#lineage [data-bring-in=isAncestorOf]").scrollIntoView({ block: "center" })');
-    const bring = await centre(page, '#lineage [data-bring-in=isAncestorOf]');
-    await page.click(bring[0], bring[1]);
+    await edit(app, { op: 'property', property: 'isAncestorOf', on: true });
     await page.until('window.familyMap.lit().ancestors.length === 5', 'five ancestors lit');
     assert.deepEqual(await page.run('window.familyMap.lit()'), { lines: ['Ada', 'Bruno', 'Carla', 'Desmond', 'Ella'], ancestors: ['Ada', 'Bruno', 'Carla', 'Desmond', 'Ella'], oldest: '1939' },
       'his ancestors in the city, on the farm and at Maple Court, a line from each, and the year the oldest was born: Bruno, 1939');

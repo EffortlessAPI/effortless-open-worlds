@@ -339,11 +339,8 @@ function syncPicked() {
   box.hidden = false;
   if (!picked || !plan.lineage[picked]) { box.innerHTML = `<span class="none">${esc(words('tree-lineage-hint'))}</span>`; return; }
   const chips = (ids, k) => (ids.length ? ids.map((x) => `<span class="chip ${k}" data-${k}="${esc(x)}">${esc(labelOf(x))}</span>`).join('') : `<span class="none">${esc(words('tree-lineage-none'))}</span>`);
-  // A lineage kind the world's ontology does not have yet is offered: one press brings it in (the world's own switch, as the World panel's tick is).
-  const out = [['ancestorOf', plan.terms.ancestorOf], ['grandparentOf', plan.terms.grandparentOf]].filter(([role]) => !plan.lineageIn[role]);
-  box.innerHTML = `<b>${esc(labelOf(picked))}</b> · ${esc(words('tree-lineage-ancestors'))} ${chips(lin.ancestors, 'ancestor')} · ${esc(words('tree-lineage-grandparents'))} ${chips(lin.grandparents, 'grandparent')} · ${esc(words('tree-lineage-descendants'))} ${chips(lin.descendants, 'descendant')}`
-    + out.map(([role, term]) => ` <button type="button" class="bring-in" data-bring-in="${esc(term)}" title="${esc(words('tree-out', { kind: wordsOf(term) }))}">${esc(words('tree-bring-in', { kind: wordsOf(term) }))}</button>`).join('');
-  for (const b of box.querySelectorAll('[data-bring-in]')) b.addEventListener('click', () => edit([{ op: 'property', property: b.dataset.bringIn, on: true }]).catch((e) => { console.error(e); say(e.message); }));
+  // The strip offers no bring-in button: a world shows only its own kinds of fact, and bringing a kind in is the gear's job (owner, 2026-12-22).
+  box.innerHTML = `<b>${esc(labelOf(picked))}</b> · ${esc(words('tree-lineage-ancestors'))} ${chips(lin.ancestors, 'ancestor')} · ${esc(words('tree-lineage-grandparents'))} ${chips(lin.grandparents, 'grandparent')} · ${esc(words('tree-lineage-descendants'))} ${chips(lin.descendants, 'descendant')}`;
 }
 const pick = (id) => Pick.pick(id);
 const toSvg = (e) => { const m = svg.getScreenCTM().inverse(), pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; const r = pt.matrixTransform(m); return { x: r.x, y: r.y }; };

@@ -25,6 +25,7 @@ function world(file) {
   layWorld({ hubPath, world: Object.fromEntries(Object.entries(rows).map(([name, data]) => [name, { data }])) });
   return hubPath;
 }
+const edit = (app, ...ops) => app.api('POST', '/api/world/edit', { ops });
 const plan = (page) => page.run('window.familyTree.plan()');
 const genOf = async (page) => Object.fromEntries((await plan(page)).people.map((p) => [p.id, p.generation]));
 const familyOf = async (page, child) => (await plan(page)).families.find((f) => f.children.includes(child));
@@ -59,18 +60,14 @@ test('The Linden Family: four generations, couples side by side, each child unde
     assert.ok(Math.abs((await at('Hugo')).x - (await at('Ella')).x) < 130, 'Hugo under his mother');
     await shot(page, 'family-tree.png');
 
-    // Picked, Hugo has no ancestor yet: like every built-in world, this one starts with grandparent and ancestor out of its ontology. The tree offers both,
-    // and a press brings each in (the world's own switch): then Hugo lights every ancestor the world has for him: his mother (Subproperty), and above her
-    // (Transitive); his grandparents are the chain's.
+    // Picked, Hugo has no ancestor yet: this world's `uses` switches isAncestorOf out and never states isGrandparentOf, so the strip offers neither (a world shows only
+    // its own kinds, 2026-12-22: bringing a kind in is the gear's job). The gear's own switch (the world edit it sends) brings each in: then Hugo lights every
+    // ancestor the world has for him: his mother (Subproperty), and above her (Transitive); his grandparents are the chain's.
     await page.run('window.familyTree.pick("Hugo")');
-    await page.until('document.querySelectorAll("#lineage [data-bring-in]").length === 2', 'the two kinds offered');
+    await page.until('document.querySelector("#lineage .chip, #lineage .none")', 'the strip is drawn');
+    assert.equal(await page.run('document.querySelectorAll("#lineage [data-bring-in]").length'), 0, 'no pill for a kind the world does not use');
     assert.deepEqual((await page.run('window.familyTree.lit()')).ancestors, [], 'no ancestor while the kind is out of the ontology');
-    for (const kind of ['isAncestorOf', 'isGrandparentOf']) {
-      await page.run(`document.querySelector('#lineage [data-bring-in=${kind}]').scrollIntoView({ block: 'center' })`);
-      const at = await centre(page, `#lineage [data-bring-in=${kind}]`);
-      await page.click(at[0], at[1]);
-      await page.until(`!document.querySelector('#lineage [data-bring-in=${kind}]')`, `${kind} brought in`);
-    }
+    for (const kind of ['isAncestorOf', 'isGrandparentOf']) await edit(app, { op: 'property', property: kind, on: true });
     assert.equal((await app.api('GET', '/api/world')).properties.find((p) => p.PropertyId === 'isAncestorOf').IsOutOfOntology, false, 'in the world\'s ontology now');
     await page.run('window.scrollTo(0, 0)');
     await page.until('window.familyTree.lit().ancestors.length === 5 && window.familyTree.lit().grandparents.length === 2', 'five ancestors lit');

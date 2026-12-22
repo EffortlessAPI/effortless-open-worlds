@@ -445,9 +445,7 @@ function syncPicked() {
   const chips = (ids) => (ids.length ? ids.map((x) => `<span class="chip ancestor" data-ancestor="${esc(x)}">${esc(labelOf(x))}</span>`).join('') : `<span class="none">${esc(words('tree-lineage-none'))}</span>`);
   const oldest = personOf(picked)?.oldest;
   box.innerHTML = `<b>${esc(labelOf(picked))}</b> · ${esc(words('tree-lineage-ancestors'))} ${chips(lin.ancestors)} · ${esc(words('map-oldest'))} `
-    + `<span class="oldest${oldest == null ? ' unknown' : ''}" data-oldest="${esc(oldest ?? '')}" title="${esc(words('map-oldest-title', { property: wordsOf(plan.terms.oldest) }))}">${esc(oldest ?? words('map-oldest-none'))}</span>`
-    + (plan.lineageIn.ancestorOf ? '' : ` <button type="button" class="bring-in" data-bring-in="${esc(plan.terms.ancestorOf)}" title="${esc(words('tree-out', { kind: wordsOf(plan.terms.ancestorOf) }))}">${esc(words('tree-bring-in', { kind: wordsOf(plan.terms.ancestorOf) }))}</button>`);
-  for (const b of box.querySelectorAll('[data-bring-in]')) b.addEventListener('click', () => edit([{ op: 'property', property: b.dataset.bringIn, on: true }]).catch((e) => { console.error(e); say(e.message); }));
+    + `<span class="oldest${oldest == null ? ' unknown' : ''}" data-oldest="${esc(oldest ?? '')}" title="${esc(words('map-oldest-title', { property: wordsOf(plan.terms.oldest) }))}">${esc(oldest ?? words('map-oldest-none'))}</span>`;
 }
 const pick = (id) => Pick.pick(id);
 const toSvg = (e) => { const m = svg.getScreenCTM().inverse(), pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; const r = pt.matrixTransform(m); return { x: r.x, y: r.y }; };
