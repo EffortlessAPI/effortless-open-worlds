@@ -40,11 +40,14 @@ it linked from the README. `notes/` is working notes for whoever changes the cod
 Measured by `testing/scale/scale.test.mjs` (`SCALE_BIG=1` for the largest): a world of 1,025 individuals answers within ten
 seconds of a change on each of the three engines, and they agree cell for cell.
 
-- A world of at most `__meta__` `step-by-step-reasoning-up-to` individuals (12) also keeps every candidate fact and rule
-  application as rows of the stored rulebook (`Statements`, `Firings`, `DisjointChecks`; `app/lib/candidates.mjs` is their one
-  generator), so the reasoning can be read round by round. That is why the committed rulebook is 6 MB for ten individuals.
-- Past it there are no candidate rows: the stored rulebook holds what was stated, and the tables hold the conclusions.
-- Where the two differ, the tables are right. Never raise the threshold; candidate rows grow with the cube of a world's size.
+- **Two forms, on purpose** (owner, 2026-12-22: the small-world form "is part of what we are demonstrating here. A big part").
+  A world of at most `__meta__` `step-by-step-reasoning-up-to` individuals (12) keeps every candidate fact and rule application
+  as rows of the stored rulebook (`Statements`, `Firings`, `DisjointChecks`; `app/lib/candidates.mjs` is their one generator)
+  and reasons over them in rounds: the conceptually friendly form, and the default for a small world on every engine. Never
+  delete it or make it optional. Its price is size (6 MB for ten individuals, growing with the cube).
+- Past the threshold there are no candidate rows: the stored rulebook holds what was stated, and the tables hold the
+  conclusions. The two forms are held to each other by `testing/tables/town-tables.test.mjs`; where they differ, the tables
+  are right.
 
 ## Building, running, testing
 

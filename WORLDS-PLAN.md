@@ -36,26 +36,32 @@ Steps:
 Open: `/v2/` stays in the addresses of the pages for now (every film and 170 tests name them). It can be dropped in one
 mechanical step once nothing else is moving.
 
-## 2. One way of reasoning (the scale story, with nothing to explain away)
+## 2. Two ways of reasoning, said as what they are (the scale story, with nothing to explain away)
+
+Owner, 2026-12-22, asked whether to delete the small-world path: "It's important that the small world tech is still the default
+... The new version is not nearly as conceptually friendly. It's efficient, but not conceptually friendly, which is part of
+what we are demonstrating here. A big part really." So both stay, and the repository says plainly which is which.
 
 How it is on 2026-12-22 (measured, `testing/scale/scale.test.mjs`):
 
-- The stored rulebook holds what was stated. The platform writes the world as tables from it (a table per property, a formula
-  per rule, a `closure` field for a transitive rule) and every engine computes those. 1,025 individuals: within ten seconds of
-  a change on TypeScript, Postgres and the OWL rules, the three agreeing on every one of 1,073,593 computed cells.
-- A world of at most 12 individuals ALSO keeps every candidate fact and rule application as stored rows (`Statements`,
-  `Firings`, `DisjointChecks`), reasoned in three rounds by the stored rulebook's own formulas. That second path existed so the
-  first explainer page could show its conclusions card by card. It is why the committed rulebook is 6 MB (4 MB of it `Firings`)
-  for ten individuals, why `town-files.test.mjs` caps a built-in world at 10, and why `TOWNS-PLAN.md` says "towns stay small".
+- **The friendly form, the default for a small world** (at most `__meta__` `step-by-step-reasoning-up-to` individuals, 12):
+  every fact a rule could conclude is a row of `Statements`, every way a rule could conclude it a row of `Firings`, and the
+  stored rulebook's own formulas reason over them in rounds. A reader opens a conclusion and sees the rule application and its
+  premises as rows, on every engine, Postgres included. Its price is size: 6 MB for ten individuals, growing with the cube.
+- **The efficient form, for any size**: the platform writes the world as tables from the stored facts (a table per property, a
+  formula per rule, a `closure` field for a transitive rule) and every engine computes those. 1,025 individuals: within ten
+  seconds of a change on TypeScript, Postgres and the OWL rules, agreeing on every one of 1,073,593 computed cells.
+- The two are held to each other on every built-in world (`testing/tables/town-tables.test.mjs`).
 
-So the platform scales, and the repository still reads as if it does not. Steps:
+What still reads as "a toy", and its step:
 
-- [ ] (needs the owner's yes) Retire the step-by-step path: no candidate rows at any size; `Firings`, `DisjointChecks`, the
-      round fields of `Statements` and `Graphs`, `candidates.mjs`, `tools/set-rounds.py` and the tests of rounds go. The stored
-      rulebook is then facts, axioms, switches and words: about 0.6 MB. What is lost: the round-by-round ladder behind a
-      conclusion in the stored rulebook (the explainer over the tables still opens the rule and its premises).
-- [ ] The cap of 10 in `town-files.test.mjs` goes; a built-in world of 50 or more ships and is filmed.
-- [ ] The README states the measured sizes and times, written from the scale test's own record, not typed.
+- [ ] `TOWNS-PLAN.md` says "towns stay small" and `town-files.test.mjs` caps a built-in world at 10: the cap is the friendly
+      form's threshold, not the platform's, and both say so. A built-in world of 50 or more ships and is filmed.
+- [ ] The README states the two forms, the threshold, and the measured sizes and times, written from the scale test's own
+      record, not typed.
+- [ ] Open, to ask the owner: what the pages show for a small world is the tables' answer today (`GET /api/town`), on every
+      engine; the friendly form is what the Ontology view and the explainer of the stored rulebook open. Whether "the default
+      on Postgres" should mean more than that.
 
 ## 3. "Town" is "world"
 
