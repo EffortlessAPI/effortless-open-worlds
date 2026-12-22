@@ -32,6 +32,12 @@ const BINDINGS = await (async () => {
 
 // ------------------------------------------------------------------------------------------------ the scene's measures
 const H = 640, X0 = 130, COL = 230, ROW = 150, BASE = 476, SPEED = 74, WAIT = 2.6, CALL = 1.1;
+// Every piece of track is double: two lines LINE either side of the way between the stations, and a train runs on the line on its left, so two trains
+// going opposite ways pass each other (owner, 2026-12-22: "the tracks need to have 2 tracks, otherwise the trains are just crashing into each other").
+const LINE = 9;
+// The line is spread across the picture, its first station at the left and its last at the right (a column is never narrower than COL), so a short line
+// is not huddled at one side (owner, 2026-12-22: "move hollow end to the right side of the screen").
+const WIDE = 1120, MARGIN = 300;
 const CAR = { express: ['coach', 'coach'], freight: ['wagon', 'wagon', 'van'], train: ['coach'] };
 const PAINT = { express: ['#d23b2f', '#f6e7c8'], freight: ['#2f6b45', '#7a4f2c'], train: ['#2f6fd6', '#cfe0ff'] };
 
@@ -71,14 +77,14 @@ function layout() {
   const place = mapOf(plan, kept);
   kept = place;
   const cols = Math.max(0, ...Object.values(place).map((p) => p.col)), rows = Math.max(0, ...Object.values(place).map((p) => p.row));
-  const W = Math.max(1120, X0 + cols * COL + 300);
+  const col = Math.max(COL, (WIDE - X0 - MARGIN) / Math.max(1, cols)), W = Math.max(WIDE, X0 + cols * col + MARGIN);
   // (a station up in the hills stands half a column along from the one below it, so the track down to that one never runs through a station)
-  const at = new Map(plan.stations.map((s) => [s.id, { x: X0 + (place[s.id].col + (place[s.id].row ? 0.5 : 0)) * COL, y: BASE - place[s.id].row * ROW }]));
+  const at = new Map(plan.stations.map((s) => [s.id, { x: X0 + (place[s.id].col + (place[s.id].row ? 0.5 : 0)) * col, y: BASE - place[s.id].row * ROW }]));
   // The river runs down from the hills across the line, between two columns (riverOf: drawn first where no branch crosses it, as near the middle as can be;
   // then kept beside the station it was drawn beside, so the line grows without the river moving under it).
   const river0 = riverOf(plan, place, keptRiver);
   keptRiver = river0.right;
-  const xr = river0.gap != null ? X0 + (river0.gap + 0.5) * COL : W * 0.55;
+  const xr = river0.gap != null ? X0 + (river0.gap + 0.5) * col : W * 0.55;
   const bez = [[xr + 120, 292], [xr + 40, 380], [xr + 40, 520], [xr - 50, H + 20]];
   const river = [];
   for (let i = 0; i <= 48; i++) {
@@ -180,26 +186,29 @@ function drawRiver() {
 function drawBridges() {
   for (const b of L.bridges) {
     const g = mk('g', { class: 'bridge', 'data-track': b.track, transform: `translate(${b.x.toFixed(1)} ${b.y.toFixed(1)}) rotate(${(b.angle * 180 / Math.PI).toFixed(1)})` }, layers.bridges);
-    mk('rect', { x: -52, y: -15, width: 104, height: 38, rx: 6, fill: '#2c6f9a', opacity: 0.35 }, g);
-    mk('rect', { x: -50, y: -19, width: 100, height: 38, rx: 4, fill: '#cbbba0', stroke: '#7d6a4f', 'stroke-width': 2 }, g);
-    for (const y of [-19, 15]) mk('rect', { x: -50, y, width: 100, height: 4.5, rx: 2, fill: '#9a8565' }, g);
-    for (let x = -42; x <= 42; x += 14) for (const y of [-21, 17]) mk('rect', { x: x - 2.5, y: y - 1, width: 5, height: 7, rx: 1, fill: '#8a7556' }, g);
+    mk('rect', { x: -52, y: -23, width: 104, height: 54, rx: 6, fill: '#2c6f9a', opacity: 0.35 }, g);
+    mk('rect', { x: -50, y: -27, width: 100, height: 54, rx: 4, fill: '#cbbba0', stroke: '#7d6a4f', 'stroke-width': 2 }, g);
+    for (const y of [-27, 23]) mk('rect', { x: -50, y, width: 100, height: 4.5, rx: 2, fill: '#9a8565' }, g);
+    for (let x = -42; x <= 42; x += 14) for (const y of [-29, 25]) mk('rect', { x: x - 2.5, y: y - 1, width: 5, height: 7, rx: 1, fill: '#8a7556' }, g);
   }
 }
 
-// A piece of track: ballast, sleepers, two rails; a wide invisible band to click it by; a ONE WAY sign when only one way holds; barriers at both ends and an
+// A piece of track: ballast, and two lines of sleepers and rails (double track: LINE above); a wide invisible band to click it by; a ONE WAY sign when only one way holds; barriers at both ends and an
 // OUT OF SERVICE board when the world says it is out of service (its rails dull: no train runs on it).
 function drawTrack(t) {
   const g = mk('g', { class: 'track', 'data-track': t.key, 'data-a': t.a, 'data-b': t.b, 'data-one-way': t.oneWay ? 'yes' : 'no', 'data-closed': t.closed ? 'yes' : 'no' }, layers.tracks);
   const { A, B } = t, d = `M${A.x} ${A.y}L${B.x} ${B.y}`, len = Math.hypot(B.x - A.x, B.y - A.y) || 1, nx = -(B.y - A.y) / len, ny = (B.x - A.x) / len;
-  mk('path', { d, class: 'ballast', stroke: '#bfae94', 'stroke-width': 20, 'stroke-linecap': 'round' }, g);
-  mk('path', { d, class: 'sleepers', stroke: '#7a5633', 'stroke-width': 15, 'stroke-dasharray': '3.5 7.5' }, g);
-  for (const k of [-4.2, 4.2]) mk('path', { class: 'rail', d: `M${A.x + nx * k} ${A.y + ny * k}L${B.x + nx * k} ${B.y + ny * k}`, stroke: '#5d6874', 'stroke-width': 2.4 }, g);
+  const off = (k) => `M${A.x + nx * k} ${A.y + ny * k}L${B.x + nx * k} ${B.y + ny * k}`;
+  mk('path', { d, class: 'ballast', stroke: '#bfae94', 'stroke-width': 2 * LINE + 20, 'stroke-linecap': 'round' }, g);
+  for (const side of [-LINE, LINE]) {
+    mk('path', { d: off(side), class: 'sleepers', stroke: '#7a5633', 'stroke-width': 15, 'stroke-dasharray': '3.5 7.5' }, g);
+    for (const k of [-4.2, 4.2]) mk('path', { class: 'rail', d: off(side + k), stroke: '#5d6874', 'stroke-width': 2.4 }, g);
+  }
   mk('path', { d, class: 'lit-line', stroke: '#ffcf3a', 'stroke-width': 7, 'stroke-linecap': 'round', opacity: 0 }, g);
   if (t.oneWay) {
     // the way that holds: from its subject to its object
     const [from, to] = t.ab ? [A, B] : [B, A], mx = (A.x + B.x) / 2, my = (A.y + B.y) / 2, ang = Math.atan2(to.y - from.y, to.x - from.x) * 180 / Math.PI;
-    const s = mk('g', { class: 'one-way', transform: `translate(${(mx + nx * 26).toFixed(1)} ${(my + ny * 26).toFixed(1)})` }, g);
+    const s = mk('g', { class: 'one-way', transform: `translate(${(mx + nx * 34).toFixed(1)} ${(my + ny * 34).toFixed(1)})` }, g);
     mk('rect', { x: -2, y: 0, width: 4, height: 18, fill: '#5d6874' }, s);
     mk('rect', { x: -32, y: -14, width: 64, height: 18, rx: 4, fill: '#1c4fa0', stroke: '#fff', 'stroke-width': 1.5 }, s);
     const w = mk('text', { y: -1.5 }, s); w.textContent = words('railway-one-way');
@@ -210,12 +219,12 @@ function drawTrack(t) {
     // a barrier across the rails a little way out from each station, red and white
     for (const f of [0.16, 0.84]) {
       const bx = A.x + (B.x - A.x) * f, by = A.y + (B.y - A.y) * f, bar = mk('g', { class: 'barrier', transform: `translate(${bx.toFixed(1)} ${by.toFixed(1)}) rotate(${(ang + 90).toFixed(1)})` }, g);
-      mk('rect', { x: -15, y: -4, width: 30, height: 8, rx: 2, fill: '#fff', stroke: '#6e1a14', 'stroke-width': 1.2 }, bar);
-      for (const x of [-11, -1, 9]) mk('rect', { x, y: -4, width: 5, height: 8, fill: '#d23b2f' }, bar);
+      mk('rect', { x: -24, y: -4, width: 48, height: 8, rx: 2, fill: '#fff', stroke: '#6e1a14', 'stroke-width': 1.2 }, bar);
+      for (const x of [-20, -10, 0, 10, 18]) mk('rect', { x, y: -4, width: 5, height: 8, fill: '#d23b2f' }, bar);
     }
     // the board, on a post beside the track half way along
     const mx = (A.x + B.x) / 2, my = (A.y + B.y) / 2, text = words('railway-out-of-service'), bw = text.length * 7.4 + 20;
-    const board = mk('g', { class: 'out-of-service', transform: `translate(${(mx - nx * 30).toFixed(1)} ${(my - ny * 30).toFixed(1)})` }, g);
+    const board = mk('g', { class: 'out-of-service', transform: `translate(${(mx - nx * 38).toFixed(1)} ${(my - ny * 38).toFixed(1)})` }, g);
     mk('rect', { x: -2, y: 0, width: 4, height: 22, fill: '#5d6874' }, board);
     mk('rect', { x: -bw / 2, y: -18, width: bw, height: 22, rx: 4, fill: '#d23b2f', stroke: '#fff', 'stroke-width': 2 }, board);
     const w = mk('text', { y: -2.5 }, board); w.textContent = text;
@@ -263,9 +272,9 @@ function drawStation(s) {
     if (away) {
       const bx = away.x * 46, by = away.y * 46, ang = Math.atan2(away.y, away.x) * 180 / Math.PI;
       const buf = mk('g', { class: 'buffers', transform: `translate(${bx.toFixed(1)} ${by.toFixed(1)}) rotate(${ang.toFixed(1)})` }, g);
-      mk('path', { d: `M-40 0H0`, stroke: '#5d6874', 'stroke-width': 9, 'stroke-dasharray': '3.5 7' }, buf);
-      mk('rect', { x: -2, y: -11, width: 8, height: 22, rx: 2, fill: '#d23b2f', stroke: '#6e1a14', 'stroke-width': 1.5 }, buf);
-      for (const y of [-7, 7]) mk('circle', { cx: -3, cy: y, r: 3.2, fill: '#f4f1e8', stroke: '#3b3f46', 'stroke-width': 1 }, buf);
+      for (const y of [-LINE, LINE]) mk('path', { d: `M-40 ${y}H0`, stroke: '#5d6874', 'stroke-width': 9, 'stroke-dasharray': '3.5 7' }, buf);
+      mk('rect', { x: -2, y: -LINE - 11, width: 8, height: 2 * LINE + 22, rx: 2, fill: '#d23b2f', stroke: '#6e1a14', 'stroke-width': 1.5 }, buf);
+      for (const y of [-LINE - 6, -LINE + 6, LINE - 6, LINE + 6]) mk('circle', { cx: -3, cy: y, r: 3.2, fill: '#f4f1e8', stroke: '#3b3f46', 'stroke-width': 1 }, buf);
     }
   }
   if (s.kind === 'junction') {
@@ -445,8 +454,10 @@ function legsOf(route) {
 function journeyOf(t) {
   // (a train in the depot stands on the depot's track, its engine at the open end, facing out towards the line and its wagons behind it, clear of the shed)
   if (!t.at) { const d = L.depot; return [[{ x: d.x + 60, y: d.y }, { x: d.x + 20, y: d.y }]]; }
-  // (a leg that starts at the end of a line, where no track goes on behind the train, says so: the train stands there with its whole length on the track)
-  const ends = (leg, ids) => Object.assign(leg, { deadStart: L.tracks.filter((x) => !x.closed && (x.a === ids[0] || x.b === ids[0])).length <= 1 });
+  // (every leg begins where the train turned round, or where it stands: the walk is split into legs exactly there, so the track behind it is the way it
+  // came, or none. It stands there with its whole length on the track it leaves by, never hanging off past the station: Old Bess at the top of the
+  // triangle, turning round at Pinecrest with track on to Hollow End beside her, hung her wagons up the hill into the sky)
+  const ends = (leg) => Object.assign(leg, { deadStart: true });
   if (t.route) return [...legsOf(t.route), ...legsOf([...t.route].reverse())].map((leg) => ends(leg.map((id) => L.at.get(id)), leg));
   const first = L.tracks.find((x) => !x.closed && (x.a === t.at || x.b === t.at)) ?? L.tracks.find((x) => x.a === t.at || x.b === t.at), from = L.at.get(t.at);
   return [ends([from, first ? L.at.get(first.a === t.at ? first.b : first.a) : { x: from.x + 120, y: from.y }], [t.at])];
@@ -497,6 +508,8 @@ function along(pts, lens, s) {
   const a = pts[i - 1], b = pts[i], seg = lens[i] - lens[i - 1] || 1, u = (s - lens[i - 1]) / seg;
   return { x: a.x + (b.x - a.x) * u, y: a.y + (b.y - a.y) * u, dx: (b.x - a.x) / seg, dy: (b.y - a.y) / seg };
 }
+// A point of a train's way moved onto the line on its left, LINE from the middle of the track (the depot has one line: a train there stays on it).
+const onItsLine = (x, p) => (x.plan?.at ? { ...p, x: p.x + p.dy * LINE, y: p.y - p.dx * LINE } : p);
 // Drawn facing +x; facing left it is mirrored, so it is never upside down.
 const facing = (p, back) => {
   const dx = back ? -p.dx : p.dx, dy = back ? -p.dy : p.dy, ang = Math.atan2(dy, dx) * 180 / Math.PI;
@@ -877,10 +890,10 @@ function frame(now) {
       if (x.s >= x.len && x.wait <= 0) { onLeg(x, (x.leg + 1) % x.legs.length); x.wait = 0; }
     }
     const s = Math.max(x.s, x.minS ?? 0) + (x.offset ?? 0);
-    const head = along(x.path, x.lens, s);
+    const head = onItsLine(x, along(x.path, x.lens, s));
     x.at = head;
     x.loco.setAttribute('transform', facing(head));
-    x.cars.forEach((c, i) => c.setAttribute('transform', facing(along(x.path, x.lens, s - 46 - i * 42))));
+    x.cars.forEach((c, i) => c.setAttribute('transform', facing(onItsLine(x, along(x.path, x.lens, s - 46 - i * 42)))));
     x.turn += moving ? dt * SPEED * 9 : 0;
     for (const w of x.wheels) w.setAttribute('transform', `rotate(${x.turn.toFixed(1)})`);
     const sideways = head.dx < 0 ? -1 : 1;
@@ -913,7 +926,9 @@ function frame(now) {
 window.railway = {
   plan: () => plan,
   stationAt: (id) => L?.at.get(id) ?? null,
-  trainAt: (id) => { const x = trains.get(id); return x?.at ? { x: x.at.x, y: x.at.y, s: x.s, runs: !!x.runs, len: x.len, leg: x.leg, legs: x.legs.length } : null; },
+  trainAt: (id) => { const x = trains.get(id); return x?.at ? { x: x.at.x, y: x.at.y, s: x.s, runs: !!x.runs, len: x.len, leg: x.leg, legs: x.legs.length, wait: x.wait, journey: x.pathKey } : null; },
+  // a train put at a point of its journey (a leg and how far along it, as trainAt gives them): a page opened again carries on from where another left off
+  place: (id, leg, s, wait = 0) => { const x = trains.get(id); if (!x?.legs?.[leg]) return false; onLeg(x, leg); x.s = Math.min(s, x.len); x.wait = wait; return true; },
   picked: () => Pick.picked(),
   lit: () => [...svg.querySelectorAll('.station.reached')].map((el) => el.dataset.station).sort(),
   point, pick: (id) => { if (Pick.picked() !== (id ?? null)) pick(id); },

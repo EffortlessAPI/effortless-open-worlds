@@ -10,8 +10,8 @@
 //                it entirely") is drawn where it lies, barred: no train runs on it, and no reach is lit over it (it is no track to the world's rules either)
 //   Reach        the stations a station can reach (reaches): lit when it is picked
 //   RailTrain    a train (train), drawn as an express, a freight train or a plain train, at the station it is at (at), heading for the station it heads to
-//                (heads), with the time it departs (departs); it runs there only when the world says it can get there (gets), and calls on the way at every
-//                station the world says it can get to. A train the world says has not left yet (left: false, a value the world works out from its
+//                (heads), with the time it departs (departs); it runs there only when the world says it can get there (gets), by the shortest way over
+//                the track, and back. A train the world says has not left yet (left: false, a value the world works out from its
 //                departure and its own clock) waits at its platform, with the minutes it has to go (wait); one the world says nothing of either way runs
 //   Signalling   a signal box (box) beside the station it controls (runs)
 //
@@ -83,50 +83,22 @@ export function railwayPlan(view, bindings) {
       waits: left === false, minutes: wait == null ? null : Number(wait),
       // the world says whether it can get where it heads; a train that is there already has nowhere to go
       canGet: !!(at && headsTo && headsTo !== at && gets.includes(headsTo)), there: !!(at && headsTo === at), route: null };
-    if (t.canGet) t.route = routeOf(at, headsTo, gets);
+    if (t.canGet) t.route = routeOf(at, headsTo);
     return t;
   });
-  // The way along the track the drawing runs a train: only when the world says it can get where it heads, and only over track that holds. It calls at every
-  // station the world says the train can get to (the chain's conclusions, read as they are) and ends where it heads: the shortest walk over the track that
-  // does, so a branch is run up and back on the way. (Whether it can get there, and where else it can get, is the world's conclusion; the walk is the
-  // picture's: the fewest pieces of track, the first station of the world's order first where two walks are as short.)
-  function routeOf(from, to, visit) {
+  // The way along the track the drawing runs a train: only when the world says it can get where it heads, and only over track in service. It is the
+  // shortest walk over the track to where it heads (the fewest pieces of track, the first station of the world's order first where two walks are as short),
+  // calling at the stations on the way and nowhere else (owner, 2026-12-22: Old Bess "not go to Millbrook, and instead just go up and down the mountain").
+  // Whether it can get there is the world's conclusion; the walk is the picture's.
+  function routeOf(from, to) {
     const next = new Map(stations.map((s) => [s.id, []]));
     for (const t of tracks.values()) { if (t.closed) continue; if (t.ab) next.get(t.a).push(t.b); if (t.ba) next.get(t.b).push(t.a); }
-    const ways = new Map();       // station -> the fewest pieces of track from it to each station it reaches over the track: { station: [path] }
-    const waysFrom = (a) => {
-      if (ways.has(a)) return ways.get(a);
-      const back = new Map([[a, null]]), queue = [a];
-      while (queue.length) { const x = queue.shift(); for (const y of next.get(x)) if (!back.has(y)) { back.set(y, x); queue.push(y); } }
-      const out = new Map();
-      for (const y of back.keys()) { const path = []; for (let x = y; x !== null; x = back.get(x)) path.unshift(x); out.set(y, path); }
-      ways.set(a, out);
-      return out;
-    };
-    if (!waysFrom(from).has(to)) return null;
-    // the stations to call at between, in the world's order: those the world says it can get to that the track reaches
-    const calls = stations.map((s) => s.id).filter((id) => id !== from && id !== to && visit.includes(id) && waysFrom(from).has(id));
-    const cost = (a, b) => (waysFrom(a).has(b) ? waysFrom(a).get(b).length - 1 : Infinity);
-    // The shortest order of the calls (every order of them, kept small by remembering the best way to each set: Held and Karp's), then the walk itself.
-    const n = calls.length, full = (1 << n) - 1;
-    const best = Array.from({ length: 1 << n }, () => new Array(n).fill(Infinity)), prev = Array.from({ length: 1 << n }, () => new Array(n).fill(-1));
-    for (let i = 0; i < n; i++) best[1 << i][i] = cost(from, calls[i]);
-    for (let mask = 1; mask <= full; mask++) for (let i = 0; i < n; i++) {
-      if (!(mask & (1 << i)) || best[mask][i] === Infinity) continue;
-      for (let j = 0; j < n; j++) {
-        if (mask & (1 << j)) continue;
-        const m = mask | (1 << j), c = best[mask][i] + cost(calls[i], calls[j]);
-        if (c < best[m][j]) { best[m][j] = c; prev[m][j] = i; }
-      }
-    }
-    const order = [];
-    if (n) {
-      let last = -1, least = Infinity;
-      for (let i = 0; i < n; i++) { const c = best[full][i] + cost(calls[i], to); if (c < least) { least = c; last = i; } }
-      for (let mask = full, i = last; i !== -1; ) { order.unshift(calls[i]); const p = prev[mask][i]; mask &= ~(1 << i); i = p; }
-    }
-    const route = [from];
-    for (const stop of [...order, to]) route.push(...waysFrom(route[route.length - 1]).get(stop).slice(1));
+    for (const list of next.values()) list.sort((x, y) => stations.findIndex((s) => s.id === x) - stations.findIndex((s) => s.id === y));
+    const back = new Map([[from, null]]), queue = [from];
+    while (queue.length) { const x = queue.shift(); for (const y of next.get(x)) if (!back.has(y)) { back.set(y, x); queue.push(y); } }
+    if (!back.has(to)) return null;
+    const route = [];
+    for (let x = to; x !== null; x = back.get(x)) route.unshift(x);
     return route;
   }
   const boxes = view.individuals.filter((i) => !taken.has(i.id) && is(i.id, T.box)).map((i) => ({ ...face(i.id), controls: objects(T.controls, i.id).find((x) => station.has(x)) ?? null }))
@@ -184,6 +156,10 @@ export function mapOf(plan, kept = {}) {
     let k = 0;
     for (const n of next.get(id)) if (!place[n]) { visit(n, place[id].col + 1, place[id].row + (k ? k : 0)); k += 1; }
   };
+  // A station grown out of a placed one goes on along the line, a column further; where the line goes on there already, it rises a row into the hills
+  // over the gap between the two (drawn half a column along), so track from it down to the next station closes a triangle and crosses nothing (owner,
+  // 2026-12-22: "1, 2, up and over, and then down and over further. The right side will make a triangle").
+  const grow = (x, n) => { const p = place[x]; if (!free(p.col + 1, p.row) && free(p.col, p.row + 1)) visit(n, p.col, p.row + 1); else visit(n, p.col + 1, p.row); };
   // A line not yet placed begins at its first terminus (or its first station), after everything placed so far.
   for (const id of order) {
     if (place[id]) continue;
@@ -193,7 +169,7 @@ export function mapOf(plan, kept = {}) {
     const first = (ends.length ? ends : line).sort((x, y) => order.indexOf(x) - order.indexOf(y))[0];
     // a station of this line that was placed before stays where it was, and the rest of the line grows from it
     const anchor = line.find((x) => place[x]);
-    if (anchor) { for (const x of line) if (place[x]) for (const n of next.get(x)) if (!place[n]) visit(n, place[x].col + 1, place[x].row); continue; }
+    if (anchor) { for (const x of line) if (place[x]) for (const n of next.get(x)) if (!place[n]) grow(x, n); continue; }
     visit(first, start, 0);
     start = Math.max(...Object.values(place).map((p) => p.col)) + 1;
   }
@@ -207,7 +183,9 @@ export function mapOf(plan, kept = {}) {
 export function riverOf(plan, place, keptRight = null) {
   const cols = Math.max(0, ...Object.values(place).map((p) => p.col));
   if (keptRight && place[keptRight] && place[keptRight].col >= 1) return { gap: place[keptRight].col - 1, right: keptRight };
-  const branchy = (g) => plan.tracks.filter((t) => { const [p, q] = [place[t.a], place[t.b]]; return Math.min(p.col, q.col) <= g && Math.max(p.col, q.col) > g && (p.row || q.row); }).length;
+  // (a branch crosses a gap where it is drawn: a station up in the hills stands half a column along, so one over the gap itself is in the river's way too)
+  const drawn = (p) => p.col + (p.row ? 0.5 : 0);
+  const branchy = (g) => plan.tracks.filter((t) => { const [p, q] = [place[t.a], place[t.b]]; return Math.min(drawn(p), drawn(q)) <= g + 0.5 && Math.max(drawn(p), drawn(q)) >= g + 0.5 && (p.row || q.row); }).length;
   const gaps = Array.from({ length: cols }, (_, g) => g).sort((a, b) => branchy(a) - branchy(b) || Math.abs(a + 0.5 - cols / 2) - Math.abs(b + 0.5 - cols / 2) || b - a);
   if (!gaps.length) return { gap: null, right: null };
   const right = plan.stations.find((s) => place[s.id]?.col === gaps[0] + 1 && place[s.id]?.row === 0)?.id ?? null;

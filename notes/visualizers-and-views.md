@@ -47,15 +47,20 @@ repair shops and some other workflow based thing". A visualizer is an individual
   the versions panel. The world bar's frame is never taller than the window (its box scrolls). `node --test testing/app/world-bar.test.mjs`. **An open box has a room of its own and never lies over the picture** (2026-12-21, Town Hall film: it covered the results board and the bakery): while the gear's or the + box is open (at most 420 px wide) `worldbar.js` keeps that much of the page's right side free (`html.world-bar-open body { margin-right }`, `worldbar.css`) and the picture, drawn to the width it has, is drawn beside it. `node --test testing/app/world-bar-box-clears-the-picture.test.mjs` (the stop page at 1800 x 979).
 - **What they show is concluded by the rules, not by the page**: the Garage's customer waits by the bay of the chain `waitsBy` (owns, then is parked
   in); the Workflow's "comes before" is transitive with "leads to" under it (14 links from 6 stated). The Workflow's "ready" (every step before it is
-  done) is worked out in the page from those facts; it can become a rule. A Railway train calls at every station the chain says it `canGetTo` on its
-  way to where it heads (2026-12-21, owner: "The trains should visit all of the places that they visit"): the shortest walk over the track that holds,
-  run in legs that turn round where the walk turns back (`routeOf` in `railway/plan.js`, `legsOf` in `railway.js`).
+  done) is worked out in the page from those facts; it can become a rule. A Railway train runs the shortest way over the track in service to where it
+  heads, calling at the stations on the way and nowhere else, and back (`routeOf` in `railway/plan.js`, `legsOf` in `railway.js`). From 2026-12-21 it
+  called at every station the chain says it `canGetTo` ("The trains should visit all of the places that they visit"); on 2026-12-22 the owner asked for
+  Old Bess "not go to Millbrook, and instead just go up and down the mountain", which that rule could not do.
 - **The Railway, 2026-12-22 (owner, of the Valley Flyer film)**: a piece of track can be OUT OF SERVICE (`isOutOfServiceTo` in the day-one world, bound
   as the catalog's RailTrack role `closed`, a term the widget supports, not one it requires): drawn where it lies, barred over its bridge, no train on it and no
   reach lit over it; in a world that has that kind, a click on a piece of track asks in service, out of service or take back (elsewhere it is taken up at
   once, as before). A station clock on the first station's roof tells the world's own time (the clock face is shared with the Kitchen's wall clock:
   `clockFace` in `street/scene/clock.js`). A train in the depot or at the end of a line stands with its whole length on the track. In a stop's frame the
-  picture is never taller than the frame, so maximised it is not cut off. Tests: `testing/app/railway-visualizer.test.mjs`.
+  picture is never taller than the frame, so maximised it is not cut off. Later the same day (the owner, of take 6): every piece of track is double
+  (`LINE`), a train on the line on its left so two trains pass; the line is spread across the picture (its last station at the right); a station grown out
+  of one whose next column is taken rises over the gap between them (`grow` in `mapOf`: Millbrook, Ashford, up to Pinecrest, down to Hollow End, a
+  triangle); a train sets out from every leg's start with its whole length on the track; a train with no known way says "no known way to", never "can't
+  reach" (an open world); `railway.place(id, leg, s)` puts a train where another page left it (a film's next scene). Tests: `testing/app/railway-visualizer.test.mjs`.
 - Their words are `garage-*` and `workflow-*` rows of `TownTexts`. Tests: `testing/app/garage-visualizer.test.mjs` (44011-44013),
   `workflow-visualizer.test.mjs` (44021-44022), `visualizers.test.mjs`.
 
