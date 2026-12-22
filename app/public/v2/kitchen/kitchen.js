@@ -38,8 +38,8 @@ const BINDINGS = await (async () => {
 // ingredient, a dish needs one, a dish is cooked by a cook) cross as little as they can: the tickets hang across the TOP over the dishes on the pass; the
 // stoves and the staff are along the BOTTOM, each under the dishes they cook; the pantry is in the MIDDLE, at the right end of the kitchen; and the delivery
 // door and the vans are down the RIGHT, the first van at the top right, the next below it (never at the bottom).
-const CEIL = 44, PASS_Y = 282, PASS_FRONT = 322, TICKET_TOP = 50, GANTRY = PASS_Y - 68, DY = 242, FEET = 488 + DY, FLOOR = 440 + DY, H = 770;
-const K_X = 24, PANTRY_W = 300, STOVE_MIN = 270, FREE_W = 230, SLOT = 156, DOOR_W = 100, YARD_W = 252, VAN_Y0 = 290, VAN_PITCH = 190, SHELF_PITCH = 128;
+const CEIL = 44, PASS_Y = 268, PASS_FRONT = 308, TICKET_TOP = 50, GANTRY = PASS_Y - 68, DY = 261, FEET = 470 + DY, FLOOR = 440 + DY, H = 752;
+const K_X = 24, PANTRY_W = 300, STOVE_MIN = 270, FREE_W = 230, SLOT = 156, DOOR_W = 100, YARD_W = 252, VAN_Y0 = 280, VAN_PITCH = 190, SHELF_PITCH = 128;
 const PERSON = 1.6, COOK_W = 112, HEAD_ABOVE_FEET = 45 * PERSON + 2;
 const PAINT = { farm: '#4f9a58', bakery: '#e3a15a', supplier: '#3d7cc9' };
 
@@ -109,11 +109,12 @@ function layout() {
   if (spare) { spare.cx = spare.x + spare.w / 2; x += spare.w; }
   const n = plan.ingredients.length, perShelf = Math.min(4, Math.max(3, Math.ceil(n / 2))), itemW = (PANTRY_W - 36) / perShelf;
   const shelves = Math.max(1, Math.ceil(n / perShelf));
-  const pantry = { x: x + 24, w: PANTRY_W, top: PASS_FRONT + 14, bottom: shelfY(shelves - 1) + 166 };
-  const KX1 = Math.max(pantry.x + pantry.w + 26, K0 + 900);
+  // (the picture is never narrower than 2.2 times its height, so it fits under the stop's header at the film's size: the pantry then stands at the right end)
+  const KX1 = Math.max(x + 24 + PANTRY_W + 26, Math.ceil(H * 2.2) - DOOR_W - YARD_W);
+  const pantry = { x: KX1 - 26 - PANTRY_W, w: PANTRY_W, top: PASS_FRONT + 14, bottom: shelfY(shelves - 1) + 166 };
   const door = { x: KX1, w: DOOR_W };
   const yard = { x: KX1 + DOOR_W, w: YARD_W };
-  const W = Math.max(1100, yard.x + yard.w);
+  const W = yard.x + yard.w;
   // Each dish's slot on the pass, each cook's place at their stove, each ingredient's place on a shelf, each van's place in the yard.
   const target = new Map();
   for (const s of [...stoves, ...(spare ? [spare] : [])]) s.dishes.forEach((d, k) => target.set(d, { x: s.first + SLOT / 2 + k * SLOT + (s.x + s.w - 16 - s.first - s.dishes.length * SLOT) / 2, y: PASS_Y }));
@@ -238,7 +239,7 @@ function sign(parent, x, y, text, cls) {
 // An empty stove at the end of the line, dashed: somebody new from the list of what is not drawn dropped on it is taken on as a line cook (one fact: is a line cook).
 function drawFreeStove(s) {
   const g = mk('g', { class: 'free-stove', 'data-free-stove': 'true', transform: `translate(0 ${DY})` }, layers.stoves), sx = s.x + 26, sw = s.w - 52;
-  mk('rect', { x: sx, y: 318, width: sw, height: FLOOR - 318, rx: 4 }, g);
+  mk('rect', { x: sx, y: 318, width: sw, height: 122, rx: 4 }, g);
   mk('rect', { x: sx + 20, y: 352, width: sw - 40, height: 72, rx: 6 }, g);
   sign(g, s.cx, 134, words('kitchen-free-stove'), 'sign station');
   mk('title', {}, g).textContent = words('kitchen-free-stove-title', { cook: classLabel(plan.terms.lineCook) });
@@ -269,7 +270,7 @@ function drawStove(s) {
     mk('title', {}, b).textContent = labelOf(p);
   });
   // the stove itself: cooktop, burners, knobs and the oven door with its window glowing
-  mk('rect', { x: sx, y: 318, width: sw, height: FLOOR - 318, rx: 4, fill: '#3b4652', stroke: '#1c2a3a', 'stroke-width': 2 }, S);
+  mk('rect', { x: sx, y: 318, width: sw, height: 122, rx: 4, fill: '#3b4652', stroke: '#1c2a3a', 'stroke-width': 2 }, S);
   mk('rect', { x: sx - 6, y: 312, width: sw + 12, height: 10, rx: 3, fill: '#22272e' }, S);
   for (let k = 0; k < Math.floor(sw / 40); k++) mk('circle', { cx: sx + 22 + k * 40, cy: 334, r: 5.5, fill: '#d6dbe0', stroke: '#1c2a3a', 'stroke-width': 1.2 }, S);
   mk('rect', { x: sx + 20, y: 352, width: sw - 40, height: 72, rx: 6, fill: '#2a323c', stroke: '#1c2a3a', 'stroke-width': 1.5 }, S);
@@ -491,6 +492,8 @@ function applyLate() {
   const box = $('late');
   box.hidden = !risk;
   if (risk) {
+    // the banner sits in the empty band between the pass and the stoves, at the left, so it covers neither a ticket nor a cook
+    box.style.top = `${((PASS_FRONT + 10) / L.H) * 100}%`; box.style.maxWidth = `${((L.pantry.x - L.K0 - 24) / L.W) * 100}%`; box.style.left = `${(L.K0 / L.W) * 100}%`;
     const name = labelOf(late);
     $('late-words').textContent = risk.dishes.length
       ? `${words('kitchen-late', { supplier: name, dishes: listed(risk.dishes) })}${risk.cooks.length ? ` ${words('kitchen-late-cooks', { cooks: listed(risk.cooks) })}` : ''}`

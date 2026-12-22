@@ -8,7 +8,7 @@ h1 { margin: 0; font-size: 1.35rem; }
 .lede { margin: 4px 0 10px; color: var(--quiet); max-width: 90ch; }
 .note { margin: 0 0 8px; padding: 8px 12px; border-radius: 10px; background: #fff3c4; color: #6b4e00; max-width: 80ch; }
 .note[hidden], .late[hidden] { display: none; }
-.late { position: absolute; z-index: 5; top: 12px; left: 50%; transform: translateX(-50%); width: max-content; max-width: 70%; box-shadow: 0 8px 22px -10px rgb(0 0 0 / 0.45); display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 0; padding: 8px 12px; border-radius: 10px; background: #ffe1e4; color: #7d1020; max-width: 90ch; font-weight: 600; }
+.late { position: absolute; z-index: 5; top: 40%; left: 2%; width: max-content; max-width: 62%; box-shadow: 0 8px 22px -10px rgb(0 0 0 / 0.45); display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 0; padding: 5px 10px; border-radius: 10px; background: #ffe1e4; color: #7d1020; font-weight: 600; }
 .late button { font: inherit; font-weight: 600; padding: 3px 10px; border-radius: 8px; border: 1px solid #b5485a; background: #fff; color: #7d1020; cursor: pointer; }
 #message { min-height: 1.3em; margin: 0; color: #a8201a; }
 .scene { position: relative; }

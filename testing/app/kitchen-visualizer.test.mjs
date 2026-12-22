@@ -232,6 +232,15 @@ test('the layout keeps the lines readable: tickets on top, staff at the bottom, 
     assert.ok(vans.bottom <= door.bottom + 60 && vans.bottom < cooks.top, 'the vans stop at the middle, never at the bottom right');
     const first = await page.run('(() => { const v = [...document.querySelectorAll(".van")].map((e) => e.getBoundingClientRect().top); return Math.min(...v); })()');
     assert.ok(first < jars.top, 'the first van is at the top right, above the pantry\'s shelves');
+    // the picture is wide enough to fit under the stop's header at the film's size (1800 x 979): at most 2.1 times wider than tall is too tall
+    const [vw, vh] = await page.run('document.getElementById("kitchen").getAttribute("viewBox").split(" ").slice(2).map(Number)');
+    assert.ok(vw / vh >= 2.15, `the picture is ${vw} x ${vh}`);
+    // a late van's banner stands in the empty band between the pass and the stoves: over no ticket, no cook, no van
+    const v = await centre(page, '.van[data-supplier=GreenAcre] .van-body');
+    await page.click(v[0], v[1]);
+    await page.until('!document.getElementById("late").hidden', 'the late banner');
+    const hit = await page.run(`(() => { const b = document.getElementById('late').getBoundingClientRect(); const over = (sel) => [...document.querySelectorAll(sel)].some((e) => { const r = e.getBoundingClientRect(); return r.left < b.right && r.right > b.left && r.top < b.bottom && r.bottom > b.top; }); return ['.ticket', '.cook', '.van', '.dish .plate', '.ingredient'].filter(over); })()`);
+    assert.deepEqual(hit, [], 'the banner covers nothing the story names');
     // the supplier's lines come in from the right and the staff's from below: the tickets' lines to a van never pass below the pantry
     assert.deepEqual(await page.errors(), []);
   } finally { await page.close(); app.stop(); }
