@@ -521,6 +521,6 @@ window.familyTree = {
   lightLinks: (chosen, quiet) => Links.light(chosen, view.links, quiet),
   related: () => Links.lines().map((l) => ({ s: l.s, o: l.o, words: l.words, state: l.state })),
   // the three counts' lists (street/scene/factsbar.js): open('stated' | 'follows' | 'defined') opens one, pin(key) keeps a line lit, all() is what they hold
-  facts: { open: (kind) => Facts.open(kind), pin: (key, on) => Facts.pin(key, on), chosen: () => Facts.chosen(), all: () => Facts.facts() },
+  facts: { open: (kind) => Facts.open(kind), place: (side) => Facts.place(side), pin: (key, on) => Facts.pin(key, on), chosen: () => Facts.chosen(), all: () => Facts.facts() },
 };
 guard().then(() => requestAnimationFrame(frame));
