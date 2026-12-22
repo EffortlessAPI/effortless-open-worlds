@@ -32,6 +32,8 @@ export function countdownRing(parent, { cls = 'countdown', data = {} } = {}) {
       arc.setAttribute('stroke-dasharray', `${(circ * f).toFixed(1)} ${circ.toFixed(1)}`);
       t.setAttribute('y', textInside ? '5' : (-r - 6).toFixed(1));
       t.textContent = text;
+      // A word inside the ring is made to fit it ("+30:00" ran past the ring's edge on the Garage, film 10's second cut): its size follows its length.
+      if (textInside) t.style.fontSize = `${Math.min(11.5, (2 * r - 8) / (String(text).length * 0.7)).toFixed(1)}px`; else t.style.fontSize = '';
       g.classList.toggle('late', !!late);
       title.textContent = words;
     },
