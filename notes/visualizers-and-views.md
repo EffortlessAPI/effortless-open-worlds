@@ -50,6 +50,12 @@ repair shops and some other workflow based thing". A visualizer is an individual
   done) is worked out in the page from those facts; it can become a rule. A Railway train calls at every station the chain says it `canGetTo` on its
   way to where it heads (2026-12-21, owner: "The trains should visit all of the places that they visit"): the shortest walk over the track that holds,
   run in legs that turn round where the walk turns back (`routeOf` in `railway/plan.js`, `legsOf` in `railway.js`).
+- **The Railway, 2026-12-22 (owner, of the Valley Flyer film)**: a piece of track can be OUT OF SERVICE (`isOutOfServiceTo` in the day-one world, bound
+  as the catalog's RailTrack role `closed`, a term the widget supports, not one it requires): drawn where it lies, barred over its bridge, no train on it and no
+  reach lit over it; in a world that has that kind, a click on a piece of track asks in service, out of service or take back (elsewhere it is taken up at
+  once, as before). A station clock on the first station's roof tells the world's own time (the clock face is shared with the Kitchen's wall clock:
+  `clockFace` in `street/scene/clock.js`). A train in the depot or at the end of a line stands with its whole length on the track. In a stop's frame the
+  picture is never taller than the frame, so maximised it is not cut off. Tests: `testing/app/railway-visualizer.test.mjs`.
 - Their words are `garage-*` and `workflow-*` rows of `TownTexts`. Tests: `testing/app/garage-visualizer.test.mjs` (44011-44013),
   `workflow-visualizer.test.mjs` (44021-44022), `visualizers.test.mjs`.
 
