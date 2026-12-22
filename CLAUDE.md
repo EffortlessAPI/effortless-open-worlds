@@ -134,6 +134,9 @@ who live nowhere on a cloud "Not on the map", and a contradiction between two pe
 `tree-lineage-*`). It shares the links widget, which bends a line up over things that stand in one row by the scene's `bowOf` (`street/widgets/links.js`),
 and the world's now with the Fair (`worldNowOf` in `street/scene/clock.js`). Tests: `testing/app/family-map-visualizer.test.mjs` (43465-43467).
 
+- **The Family Tree is an editor too** (2026-12-21, video 06's second pass): somebody who could join (Wren) is dragged out of its list of what it does not
+  draw onto somebody on the tree and the tree's menu states the link (`dragOutOfList` in `street/widgets/unknowns.js`, shared with the Family Map's list: one
+  ghost, one drop). `node --test testing/app/family-tree-drag-from-list.test.mjs`.
 - **The Linden Family has 14 individuals** (its four homes: Flat 4B, Flat 7A, Holly Farm, Maple Court) and 16 once Lena and Greta (its portraits) join:
   the one built-in Town past the cap of 10, by name in `town-files.test.mjs`. Measured on 2026-12-21: past 12 a world has no candidate rows (39 stated
   facts, a 0.48 MB rulebook, where at 10 it held 780 candidate statements and 2,542 rule applications, 1.24 MB); each engine's first answer (its tables

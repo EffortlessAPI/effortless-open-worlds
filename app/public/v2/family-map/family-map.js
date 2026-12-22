@@ -23,7 +23,7 @@ import { notesInto } from '../street/widgets/notes.js';
 import { pencil } from '../street/scene/pencil.js';
 import Links from '../street/widgets/links.js';
 import { picking } from '../street/scene/pick.js';
-import { unknownsInto } from '../street/widgets/unknowns.js';
+import { unknownsInto, dragOutOfList } from '../street/widgets/unknowns.js';
 import { familyMapPlan, mapLayout } from './plan.js';
 
 const $ = (id) => document.getElementById(id);
@@ -568,25 +568,13 @@ async function edit(ops) {
 // Somebody in the list is dragged out of it onto the map as a person on the map is: dropped on somebody, the family links; on a place, lives in and
 // is visiting. Whatever is stated, the world decides whether they are then drawn (a parent is a person). A press that does not move opens their card.
 function fromList(b, e) {
-  if (e.button !== 0) return;
-  e.preventDefault();
-  const id = b.dataset.unknown, start = { x: e.clientX, y: e.clientY };
-  const ghost = b.cloneNode(true); ghost.className = 'unknown ghost'; ghost.hidden = true; document.body.append(ghost);
-  let moved = false;
-  const lit = (ev) => { const onto = under(ev, id); for (const [k, t] of things) t.g.classList.toggle('drop', k === onto?.person); for (const [k, p] of places) p.g.classList.toggle('drop', k === onto?.place); return onto; };
-  const move = (ev) => {
-    if (!moved && Math.hypot(ev.clientX - start.x, ev.clientY - start.y) > 5) { moved = true; ghost.hidden = false; hideMenu(); }
-    if (moved) { ghost.style.left = `${ev.clientX - 16}px`; ghost.style.top = `${ev.clientY - 16}px`; lit(ev); }
-  };
-  const up = (ev) => {
-    document.removeEventListener('pointermove', move); document.removeEventListener('pointerup', up); document.removeEventListener('pointercancel', up);
-    ghost.remove();
-    if (!moved || ev.type !== 'pointerup') { if (!moved) Card.show(id, b); return; }
-    const onto = lit(ev);
-    for (const el of svg.querySelectorAll('.drop')) el.classList.remove('drop');
-    if (onto) showMenu(id, onto, ev);
-  };
-  document.addEventListener('pointermove', move); document.addEventListener('pointerup', up); document.addEventListener('pointercancel', up);
+  dragOutOfList(b, e, {
+    onto: (ev, id) => under(ev, id),
+    show: (onto) => { for (const [k, t] of things) t.g.classList.toggle('drop', k === onto?.person); for (const [k, p] of places) p.g.classList.toggle('drop', k === onto?.place); },
+    start: hideMenu,
+    drop: (id, onto, ev) => showMenu(id, onto, ev),
+    press: (id, el) => Card.show(id, el),
+  });
 }
 function carriedList() {
   const aside = $('carried'), kinds = $('carried-kinds');

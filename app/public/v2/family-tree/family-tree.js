@@ -19,7 +19,7 @@ import { notesInto } from '../street/widgets/notes.js';
 import { pencil } from '../street/scene/pencil.js';
 import Links from '../street/widgets/links.js';
 import { picking } from '../street/scene/pick.js';
-import { unknownsInto } from '../street/widgets/unknowns.js';
+import { unknownsInto, dragOutOfList } from '../street/widgets/unknowns.js';
 import { familyTreePlan, treeLayout } from './plan.js';
 
 const $ = (id) => document.getElementById(id);
@@ -422,11 +422,22 @@ async function edit(ops) {
 }
 
 // ------------------------------------------------------------------------------------------------ the list of what is not drawn
+// Somebody in the list is dragged out of it onto the tree as a person on the tree is: dropped on somebody, the tree's menu of links opens, and whatever is
+// stated, the world decides whether they are then drawn (a parent is a person). A press that does not move opens their card.
+function fromList(b, e) {
+  dragOutOfList(b, e, {
+    onto: (ev, id) => personUnder(ev, id),
+    show: (onto) => { for (const [k, t] of things) t.g.classList.toggle('drop', k === onto); },
+    start: hideMenu,
+    drop: (id, onto, ev) => showMenu(id, onto, ev),
+    press: (id, el) => Card.show(id, el),
+  });
+}
 function carriedList() {
   const aside = $('carried'), kinds = $('carried-kinds');
   unknownsInto($('carried-things'), plan.carried, {
     heading: words('tree-carried'), headingTitle: words('tree-carried-title'),
-    itemTitle: (p) => words('tree-carried-item', { name: p.label }), onPress: (b, e) => { if (e.button === 0) Card.show(b.dataset.unknown, b); },
+    itemTitle: (p) => words('tree-carried-item', { name: p.label }), onPress: fromList,
   });
   kinds.innerHTML = plan.carriedKinds.length ? `<h3 class="not-drawn" title="${esc(words('tree-carried-kinds-title'))}">${esc(words('tree-carried-kinds'))}</h3>`
     + plan.carriedKinds.map((k) => `<div class="carried-kind" data-kind="${esc(k.property)}"><span>${esc(k.words)}</span><b>${k.count}</b></div>`).join('') : '';

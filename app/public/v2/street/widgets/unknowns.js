@@ -13,6 +13,30 @@ export function unknownsInto(box, items, { heading, headingTitle = '', itemTitle
     + items.map((p) => `<button type="button" class="unknown" data-unknown="${esc(p.id)}" title="${esc(itemTitle(p))}">${face(p, '?')}<span>${esc(p.label)}</span></button>`).join('') : '');
   for (const b of box.querySelectorAll('[data-unknown]')) b.addEventListener('pointerdown', (e) => onPress(b, e));
 }
+// Somebody in a list of what a picture does not draw, dragged out of it onto the picture (the Family Map's, the Family Tree's): a ghost of their face follows the
+// pointer, `onto(event, id)` says what is under it (null for nothing), `show(target)` marks it as where they would land (null clears), `drop(id, target, event)` is
+// what a drop on a target does (the picture's menu), `start()` runs when the drag begins, and a press that does not move is `press(id, button)` (their card).
+export function dragOutOfList(b, e, { onto, show, drop, press, start = () => {} }) {
+  if (e.button !== 0) return;
+  e.preventDefault();
+  const id = b.dataset.unknown, from = { x: e.clientX, y: e.clientY };
+  const ghost = b.cloneNode(true); ghost.className = 'unknown ghost'; ghost.hidden = true; document.body.append(ghost);
+  let moved = false;
+  const lit = (ev) => { const target = onto(ev, id); show(target); return target; };
+  const move = (ev) => {
+    if (!moved && Math.hypot(ev.clientX - from.x, ev.clientY - from.y) > 5) { moved = true; ghost.hidden = false; start(); }
+    if (moved) { ghost.style.left = `${ev.clientX - 16}px`; ghost.style.top = `${ev.clientY - 16}px`; lit(ev); }
+  };
+  const up = (ev) => {
+    document.removeEventListener('pointermove', move); document.removeEventListener('pointerup', up); document.removeEventListener('pointercancel', up);
+    ghost.remove();
+    if (!moved || ev.type !== 'pointerup') { if (!moved) press(id, b); return; }
+    const target = lit(ev);
+    show(null);
+    if (target) drop(id, target, ev);
+  };
+  document.addEventListener('pointermove', move); document.addEventListener('pointerup', up); document.addEventListener('pointercancel', up);
+}
 // Whoever nothing is known about has no house: they wait in a list at the right side of the street, a face and a name each, and a click opens
 // their card to say something about them (then they move in).
 function unknownsList() {
