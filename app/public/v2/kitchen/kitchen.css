@@ -134,3 +134,6 @@ html.in-frame #message:empty { display: none; }
 .free-stove path, .free-stove rect { fill: rgb(255 255 255 / 0.35); stroke: #4b32c3; stroke-width: 2.5; stroke-dasharray: 9 6; }
 .free-stove .sign rect { fill: #fffdf5; stroke: #4b32c3; stroke-dasharray: none; stroke-width: 2; }
 .free-stove.drop path, .free-stove.drop > rect { fill: rgb(75 50 195 / 0.22); stroke-width: 4; }
+
+/* The heat lamps over the dishes take no pointer: a dish is pointed at, clicked and dragged on its plate. */
+.gantry { pointer-events: none; }

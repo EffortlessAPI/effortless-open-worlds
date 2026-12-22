@@ -86,6 +86,11 @@ test('the Kitchen draws the delivery: the wall clock, a van sign that says when 
     await edit(port, { op: 'clock', at: '2026-12-21T18:05:00Z' });
     await page.until('document.querySelectorAll("#late .late-row").length === 2', 'both vans late');
     assert.deepEqual(await sign('CrumbBakery'), ['due 6:00 pm', '5 min late']);
+    // a real pointer resting on a dish's plate draws its lines (the heat lamp over it takes no pointer: the tart could not be pointed at before)
+    const plate = await page.run('(() => { const r = document.querySelector(".dish[data-dish=PlumTart] .plate image").getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()');
+    await page.hover(plate[0], plate[1]);
+    await page.until('window.kitchen.related().some((l) => l.s === "PlumTart")', 'the tart\'s lines');
+    await page.hover(5, 5);
     // a click on a van is no statement of anything
     const box = await page.run('(() => { const r = document.querySelector(".van[data-supplier=CrumbBakery] .van-body").getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()');
     await page.click(box[0], box[1]);
