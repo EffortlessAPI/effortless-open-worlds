@@ -69,7 +69,7 @@ test('an admin has Administration in the header and at home: it opens The Platfo
     if (SHOTS) await page.shot(`${SHOTS}/administration-entry-header.png`, { width: 1400, height: 900 });
     await page.run(inside(`w.document.getElementById('administration').click(); return true`));
     await page.until(`location.pathname === '/worlds/the-platform/v1/Board'`, 'The Platform, at its own address: its view, the Board');
-    await page.until(inside(`return w.document.body.dataset.visualizer === 'Board' && /\\/v2\\/board\\//.test(w.document.getElementById('stop-editor').src)`), 'on the Board');
+    await page.until(inside(`return w.document.body.dataset.visualizer === 'Board' && /\\/board\\//.test(w.document.getElementById('stop-editor').src)`), 'on the Board');
     await page.until(inside(`return w.document.getElementById('stop-editor').contentWindow.document.querySelector('svg, .board, canvas')`), 'the board drawn');
     if (SHOTS) { await new Promise((r) => setTimeout(r, 2500)); await page.shot(`${SHOTS}/administration-platform-board.png`, { width: 1400, height: 900 }); }
     // the address comes back after a reload

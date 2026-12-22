@@ -1,3 +1,6 @@
+> **Closed on 2026-12-22.** This was the plan of 2026-12-17 (towns as files, one stored rulebook, the tables written by the platform). It is kept as it was written, with the names of its day ("town" is "world" now); what
+> of it is still open is in `PLAN.md`. Where it and `CLAUDE.md` differ, `CLAUDE.md` is how it is now.
+
 # From one town to Effortless Towns
 
 Agreed with the owner on 2026-12-17. This file is the plan a session starts from: update it as steps land, and delete

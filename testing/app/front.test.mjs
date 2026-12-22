@@ -1,4 +1,4 @@
-// The front (SAAS-PLAN.md; owner, 2026-12-14: "a user has an email ... the user has a world linked to their user, and that world stores N versions ... the
+// The front (notes/service-plan.md; owner, 2026-12-14: "a user has an email ... the user has a world linked to their user, and that world stores N versions ... the
 // moment someone logs in it adds them as a user ... they start with one starter world, and a 1st version of it ... they click on that first version of the
 // first world as a house ... running in a new workload ... entirely ephemeral"). With the two commands that start and stop a copy set, the site keeps worlds
 // for the people who sign in and runs none itself: sign-in is the platform's sign-in seed (on this machine "pick who you are"; anybody with an email may
@@ -69,7 +69,7 @@ test('the door: nobody is answered before they sign in; anybody with an email jo
     assert.deepEqual([home.who.email, home.who.admin], ['wendy@example.org', false]);
     assert.deepEqual(home.worlds.map((t) => [t.label, t.houses.map((h) => [h.number, h.name])]), [['My first world', [[1, 'The starter world']]]], 'a starter world with a first house');
     assert.ok(home.worlds[0].houses[0].data.people.some((p) => p.label === 'Donny'), 'the house says who is in the world');
-    assert.deepEqual(home.templates.map((t) => [t.key, t.name]), [['world:family-fair', 'Family Fair'], ['world:rosas-garage', "Rosa's Garage"], ['world:valley-line', 'The Valley Line'], ['world:valley-line-day-one', 'The Valley Line, day one'], ['world:corner-kitchen', 'The Corner Kitchen'], ['world:town-hall', 'Town Hall'], ['world:brake-job', 'A Brake Job'], ['world:anns-brakes', "Ann's Brakes"], ['world:administration', 'The Platform'], ['world:bremen-musician-town', 'Bremen Musician Town'], ['world:ascii-town', 'ASCII Town'], ['world:emoji-town', 'Emoji Town'], ['world:st-petersburg', 'St. Petersburg'], ['world:plainville', 'Plainville'], ['world:transitive-town', 'Transitive Town'], ['world:linden-family', 'The Linden Family']], 'the worlds the platform ships with (the rulebook\'s WorldTemplates rows)');
+    assert.deepEqual(home.templates.map((t) => [t.key, t.name]), [['world:four-generations', 'Four Generations'], ['world:family-fair', 'Family Fair'], ['world:rosas-garage', "Rosa's Garage"], ['world:valley-line', 'The Valley Line'], ['world:valley-line-day-one', 'The Valley Line, day one'], ['world:corner-kitchen', 'The Corner Kitchen'], ['world:town-hall', 'Town Hall'], ['world:brake-job', 'A Brake Job'], ['world:anns-brakes', "Ann's Brakes"], ['world:administration', 'The Platform'], ['world:bremen-musician-town', 'Bremen Musician Town'], ['world:ascii-town', 'ASCII Town'], ['world:emoji-town', 'Emoji Town'], ['world:st-petersburg', 'St. Petersburg'], ['world:plainville', 'Plainville'], ['world:transitive-town', 'Transitive Town'], ['world:linden-family', 'The Linden Family']], 'the worlds the platform ships with (the rulebook\'s WorldTemplates rows)');
     assert.deepEqual(home.templates.map((t) => [!!t.isDefault, !!t.isRandom, !!t.data]), [[false, false, true], [false, false, true], [false, false, true], [false, false, true], [false, false, true], [false, false, true], [false, false, true], [false, false, true], [false, false, true], [true, false, true], [false, false, true], [false, false, true], [false, false, true], [false, true, false], [false, false, true], [false, false, true]], 'one is the default; the one drawn by chance says nothing of who is in it yet');
     // each card shows the world's own picture (owner, 2026-12-20): the one its file states, else its type's, from the catalog
     for (const t of home.templates) assert.match(t.picture ?? '', /^data:image\/svg\+xml/, `${t.name}: a picture`);
@@ -129,7 +129,7 @@ test('a person has one world engine, started when they are home: every house the
     const first = housesOf(home, 'My first world')[0];
     const opened = await wendy.ok('POST', '/api/houses/open', { facts: first.key });
     assert.equal(opened.copy, id, 'the house runs in her engine');
-    assert.match(opened.url, /^http:\/\/localhost:437\d\d\/\?ticket=[0-9a-f]{48}$/, 'the front says where it is, with a ticket for her browsers');
+    assert.match(opened.url, /^http:\/\/localhost:437\d\d\/index\.html\?ticket=[0-9a-f]{48}$/, 'the front says where it is, with a ticket for her browsers');
     const copy = await inCopy(opened.url);
     assert.ok((await people(copy)).includes('Donny'), 'it runs the house');
     assert.deepEqual([(await copy.ok('GET', '/api/world-admin/changes')).version, (await copy.ok('GET', '/api/world-admin/changes')).unsavedTotal], [1, 0], 'as its own version 1, with nothing unsaved');
@@ -193,7 +193,7 @@ test('an admin\'s worlds run in the site itself; each at its newest is a templat
     assert.match((await admin.ask('POST', '/api/copies/mine/restart')).body.error, /open in this site itself/, 'there is nothing of his to restart');
     const first = home.worlds[0].houses[0];
     const made = await admin.ok('POST', '/api/houses/open', { facts: first.key });
-    assert.deepEqual(made, { copy: 'site', url: '/', site: true, at: { world: home.worlds[0].slug, number: first.number } }, 'the house is laid into the site\'s own rows');
+    assert.deepEqual(made, { copy: 'site', url: '/index.html', site: true, at: { world: home.worlds[0].slug, number: first.number } }, 'the house is laid into the site\'s own rows');
     // (owner, 2026-12-15: "The world is not opening": the page / sent a signed-in admin home, because the sign-in reads its session only under /api)
     for (const page of ['/', '/?stop=street', '/graph.html?frame=graph']) assert.equal((await admin.ask('GET', page)).status, 200, `${page} is his`);
     assert.ok((await people(admin)).includes('Donny'));
@@ -394,7 +394,7 @@ test('without the two commands the site is still the front: the door, people and
     const mine = await donny.ok('GET', '/api/home');
     assert.deepEqual([mine.who.admin, mine.engine.site, mine.engine.state], [false, true, 'ready']);
     const made = await donny.ok('POST', '/api/houses/open', { facts: mine.worlds[0].houses[0].key });
-    assert.deepEqual(made, { copy: 'site', url: '/', site: true, at: { world: mine.worlds[0].slug, number: mine.worlds[0].houses[0].number } }, 'and says the house\'s own address');
+    assert.deepEqual(made, { copy: 'site', url: '/index.html', site: true, at: { world: mine.worlds[0].slug, number: mine.worlds[0].houses[0].number } }, 'and says the house\'s own address');
     // a house has an address of its own, /worlds/<world>/v<number>/<stop> (owner, 2026-12-19): it answers with the page around a world, and opens by it
     assert.match(mine.worlds[0].slug, /^[a-z0-9-]+$/, 'a world\'s name as it is in an address');
     for (const at of ['', '/street', '/versions']) assert.equal((await donny.ask('GET', `/worlds/${mine.worlds[0].slug}/v1${at}`)).status, 200, `/worlds/<world>/v1${at}`);
@@ -473,7 +473,7 @@ test('in a browser: pick who you are, see your world\'s houses, open one in its 
     assert.deepEqual(await page.run(`Object.keys(localStorage)`), [], 'nothing is kept in the browser but the session\'s cookie');
     // the last card: a new world from a template
     await page.run(`document.getElementById('add-world').click()`);
-    await page.until(`document.querySelectorAll('#model-list [data-start]').length === 16 && document.getElementById('world-file-card')`, 'the built-in worlds, and the card a world file is dropped on');
+    await page.until(`document.querySelectorAll('#model-list [data-start]').length === 17 && document.getElementById('world-file-card')`, 'the built-in worlds, and the card a world file is dropped on');
     assert.equal(await page.run(`document.querySelectorAll('#model-list [data-start] .world-picture img[src^="data:image/svg"]').length`), 16, 'each with its world\'s own picture at the top');
     assert.equal(await page.run(`document.querySelectorAll('#model-list [data-start] .world-picture svg').length`), 0, 'and no house for all');
     // a click anywhere on a template's card (here its picture) starts the world AND goes right into it, not back to home (owner, 2026-12-19)

@@ -4,7 +4,7 @@
 // each one needs. The street is the first page on it (owner, 2026-12-18: "a settings and a plus button here where we
 // can fully do everything we want to with the world right from here without leaving ... maybe three pop-ups: one for
 // what is stated, one for what is inferred and one for what is defined"); the graph, the panel and the cards follow
-// when they ask /api/world too (WORLDS-PLAN.md), and until then say the same things from the hand-written model
+// when they ask /api/world too (PLAN.md), and until then say the same things from the hand-written model
 // (sdlaf.js: joinable, needsOf, requiredOf, pickEdits), which this file is the world's-answer form of.
 //
 // Nothing here draws, and nothing here decides a fact: which rule a kind of fact needs is read from the rows (a rule's

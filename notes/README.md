@@ -18,3 +18,8 @@ and where a note and `CLAUDE.md` differ, `CLAUDE.md` is right.
 - [Versions, home, and addresses](versions-home-and-addresses.md) (7 KB)
 - [Visualizers, and the one row of views](visualizers-and-views.md) (17 KB)
 - [A world is a file, and holds only its own kinds](worlds-are-files.md) (10 KB)
+
+Closed plans, kept as they were written:
+
+- [The plan of 2026-12-17: towns as files, one stored rulebook](towns-plan.md)
+- [The plan of 2026-12-14: worlds as a service](service-plan.md)

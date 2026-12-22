@@ -9,7 +9,7 @@
 // It is done to the rulebook FILE, because the file is what everything reads: the app at its start, its three
 // engines, its rulebook editors. The candidate rows the rules read are made by the app's one generator (candidates.mjs).
 //
-// Two callers: a copy of the site that is handed the world it is to run (SAAS-PLAN.md), and the tests, which start
+// Two callers: a copy of the site that is handed the world it is to run (notes/service-plan.md), and the tests, which start
 // from a world of their own (testing/fixtures/) and never from whatever version 1 was last made.
 import { Workspace } from './workspace.mjs';
 import { syncCandidates } from './candidates.mjs';

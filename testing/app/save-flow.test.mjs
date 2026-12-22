@@ -71,7 +71,7 @@ test('Save: the pill says which version it makes; its arrow carries the count an
     await page.until(`!document.getElementById('save').disabled`, 'a change');
     await page.run(`document.getElementById('save').click()`);
     await page.until(`location.pathname === '/versions.html' && !!document.getElementById('version-name')`, 'the main part of Save goes to the Versions page, where the version is named');
-    assert.match(await page.run(`location.search`), /save=1&return=%2Fv2%2F%3Fstop%3DOntologyEditor/, 'it knows where you came from');
+    assert.match(await page.run(`location.search`), /save=1&return=%2F%3Fstop%3DOntologyEditor/, 'it knows where you came from');
     assert.ok(await page.run(`!!document.querySelector('#steps.line .step')`), 'and wears the row of views, as every page does (there is one app: one-app.test.mjs)');
     assert.equal(await page.run(`document.querySelector('#list tr.pending').firstElementChild.textContent`), 'v3', 'v3 now');
     // Discard from the row: back to version 2, and the row goes.

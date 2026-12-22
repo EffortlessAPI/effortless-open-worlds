@@ -1,4 +1,4 @@
-// Home, on the front (SAAS-PLAN.md): the worlds of whoever is signed in. Each world is a street of houses, a house for every version saved in it,
+// Home, on the front (notes/service-plan.md): the worlds of whoever is signed in. Each world is a street of houses, a house for every version saved in it,
 // newest first; the last card starts a new world from a template. A house is opened in the person's world engine, a copy of the site that is theirs (the
 // server starts it as soon as they are home, and world.html shows it), or it is dragged onto another house to bring its facts into that house's rules. Sign-in is the platform's sign-in seed's own gate (<ml-gate>): on this machine it
 // is "pick who you are", on a published site an emailed code; somebody new types their email and is given a world.

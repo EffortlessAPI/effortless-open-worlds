@@ -29,9 +29,13 @@ that Donny and Dax are classmates (`isClassmateOf`), and that the four play at t
 until somebody ticks them, and written out again unchanged. So nothing a world says is lost for want of a model,
 and nothing is shown as something it is not. [The street](street.md) describes the three layers.
 
-**Worlds stay small.** A built-in world is at most ten people and places. Every pair of individuals is a candidate
-row for every kind of link the platform has a rule for, so the work grows steeply with the size of the world. A
-carried kind costs only its own facts.
+**Small worlds are read row by row; large ones are computed from tables.** In a world of up to 12 individuals every
+pair is a candidate row for every kind of link the platform has a rule for, and every way a rule could conclude it is
+a row too: the reasoning is there to read, one row at a time, on every engine. That form grows steeply with the size
+of the world, so most built-in worlds are at most ten people and places, each made to teach one idea. A larger world
+keeps only what was stated; the platform writes it as tables (a table for each kind of fact, a formula for each rule)
+and every engine computes those. **Four Generations** is the built-in world of that kind: 54 individuals, 123 stated
+facts, and 477 conclusions once grandparent and ancestor are brought in. A carried kind costs only its own facts.
 
 ## Every Save is a version
 
@@ -72,4 +76,4 @@ versions and sign-in came next.
   itself. No container is started. `./start.sh --front` starts a member's designer as a container on this machine
   instead, which is what the published site does.
 
-[SAAS-PLAN.md](../SAAS-PLAN.md) is the design and says what is built.
+[notes/service-plan.md](../notes/service-plan.md) is the design it was built to.

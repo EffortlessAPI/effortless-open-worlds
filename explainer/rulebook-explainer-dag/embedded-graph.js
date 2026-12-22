@@ -6314,7 +6314,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     ]
   },
   "Worlds": {
-    "Description": "A person's worlds (SAAS-PLAN.md). A world is a list of versions (RulebookVersions rows whose World is this row): each a snapshot of the whole world at a moment, shown at home as a house. The rows are kept in the site's own database, like RulebookVersions; the rulebook file holds none.",
+    "Description": "A person's worlds (notes/service-plan.md). A world is a list of versions (RulebookVersions rows whose World is this row): each a snapshot of the whole world at a moment, shown at home as a house. The rows are kept in the site's own database, like RulebookVersions; the rulebook file holds none.",
     "schema": [
       {"name": "WorldId", "datatype": "string", "type": "raw", "nullable": false, "Description": "Key of the world: made when the world is."},
       {"name": "Name", "datatype": "string", "type": "calculated", "nullable": false, "Description": "Order 1. The world as it is named.", "formula": "={{Label}}"},
@@ -89019,4 +89019,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Worlds": "world"
     }
   }
-}, stamp: "6aa0cb74dd5591ac" };
+}, stamp: "e24ba04f255f6163" };

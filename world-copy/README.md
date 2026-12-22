@@ -1,6 +1,6 @@
 # A copy of the world: one whole South Park site in one container
 
-`SAAS-PLAN.md` says a signed-in person opens one saved version of their world, and the site starts a thrown-away copy
+`notes/service-plan.md` says a signed-in person opens one saved version of their world, and the site starts a thrown-away copy
 of the same build, running as that world. This folder is that copy as a Docker image: the app, its three engines and a
 Postgres of its own, with nothing outside the container. It is the first piece of step 4 of the plan ("Opening a
 house, on this machine"); the front that starts and stops copies is not built yet.

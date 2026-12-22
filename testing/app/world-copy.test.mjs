@@ -1,4 +1,4 @@
-// A copy of the site that runs one world (SAAS-PLAN.md; owner, 2026-12-14: "when someone logs in and picks a specific rulebook version - THAT VERSION should
+// A copy of the site that runs one world (notes/service-plan.md; owner, 2026-12-14: "when someone logs in and picks a specific rulebook version - THAT VERSION should
 // be used to start a new workload, that starts up with the same build of the world - but without the login, or version picker ... it could even be run in an
 // iframe of the main site"). RUN_AS=world: the copy answers only the site that started it (a token) and the one browser that site gave a ticket to; it is
 // handed its world by one request; it has no versions of its own to go to; and the page that shows it is told when a version is saved, and pulls it.
@@ -58,10 +58,11 @@ test('a copy answers the site that started it and the browser that site gave a t
       assert.match((await r.json()).error, /Only the site that started this copy/);
     }
     // a copy has no home and no versions page of its own
-    for (const url of ['/', '/worlds.html', '/versions.html']) {
+    for (const url of ['/worlds.html', '/versions.html']) {
       const r = await fetch(copyAt(PORT) + url, { redirect: 'manual', headers: { 'X-World-Token': TOKEN } });
       assert.deepEqual([r.status, r.headers.get('location')], [302, '/'], `${url} is the world`);
     }
+    assert.equal((await fetch(copyAt(PORT) + '/', { redirect: 'manual', headers: { 'X-World-Token': TOKEN } })).status, 200, 'and / is the page of its views (a copy has no home)');
     assert.deepEqual((await asFront(PORT, 'GET', '/api/frame?form=ontology')).copy, { front: FRONT }, 'and its pages are told they are a copy');
   } finally { app.stop(); }
 });

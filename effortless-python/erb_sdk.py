@@ -2495,7 +2495,7 @@ def compute_erb_customizations_fields(record: dict) -> dict:
 
 # =============================================================================
 # WORLDS
-# A person's worlds (SAAS-PLAN.md). A world is a list of versions (RulebookVersions rows whose World is this row): each a snapshot of the whole world at a moment, shown at home as a house. The rows are kept in the site's own database, like RulebookVersions; the rulebook file holds none.
+# A person's worlds (notes/service-plan.md). A world is a list of versions (RulebookVersions rows whose World is this row): each a snapshot of the whole world at a moment, shown at home as a house. The rows are kept in the site's own database, like RulebookVersions; the rulebook file holds none.
 # =============================================================================
 
 # Level 1
@@ -2513,7 +2513,7 @@ def compute_worlds_fields(record: dict) -> dict:
     """
     Compute all calculated fields for Worlds.
     
-    A person's worlds (SAAS-PLAN.md). A world is a list of versions (RulebookVersions rows whose World is this row): each a snapshot of the whole world at a moment, shown at home as a house. The rows are kept in the site's own database, like RulebookVersions; the rulebook file holds none.
+    A person's worlds (notes/service-plan.md). A world is a list of versions (RulebookVersions rows whose World is this row): each a snapshot of the whole world at a moment, shown at home as a house. The rows are kept in the site's own database, like RulebookVersions; the rulebook file holds none.
     """
     result = dict(record)
 

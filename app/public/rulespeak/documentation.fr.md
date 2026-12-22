@@ -1357,7 +1357,7 @@ _ƒ signale une colonne calculée._
 
 | Terme | Description | Commentaire narratif |
 |------|-------------|-------------------|
-| **World** | A person's worlds (SAAS-PLAN.md). A world is a list of versions (RulebookVersions rows whose World is this row): each a snapshot of the whole world at a moment, shown at home as a house. The rows are kept in the site's own database, like RulebookVersions; the rulebook file holds none. | — |
+| **World** | A person's worlds (notes/service-plan.md). A world is a list of versions (RulebookVersions rows whose World is this row): each a snapshot of the whole world at a moment, shown at home as a house. The rows are kept in the site's own database, like RulebookVersions; the rulebook file holds none. | — |
 | Name | Identique à label. | _Order 1. The world as it is named._ |
 | Label | Un attribut défini. | _The world's name, as its owner sees it at home._ |
 | App User | Un attribut défini. | _The person whose world it is (an AppUsers row). Only that person sees it and opens its versions._ |

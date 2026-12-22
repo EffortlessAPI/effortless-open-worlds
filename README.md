@@ -99,9 +99,13 @@ HermiT numbers in full.
 - **Round trips.** For OWL, LinkML and Excel, a file exported and imported unedited comes back as no change, and
   one edited comes back as exactly that edit. The whole tour is run as one test, with every file sent out and back
   after every step ([`lap.test.mjs`](testing/app/lap.test.mjs)).
-- **Scale.** On 2026-12-19 and 2026-12-20 the scale test ran a world of 1,025 individuals with 65,792 ancestor
-  links. TypeScript, Postgres and the OWL rules each answered within ten seconds after a change, and every one of
-  the 1,073,593 cells the OWL rules computed matched TypeScript
+- **Scale, and two ways to reason.** A world of up to 12 individuals also keeps every fact a rule could conclude
+  as a row, so its reasoning can be read row by row. A larger one keeps only what was stated and is computed from
+  tables the platform writes from it. The built-in **Four Generations** (54 individuals, 123 stated facts, 477
+  conclusions) is answered by each engine within a second of a change
+  ([`four-generations.test.mjs`](testing/app/four-generations.test.mjs)). On 2026-12-19 and 2026-12-20 the scale test
+  ran 1,025 individuals with 65,792 ancestor links: TypeScript, Postgres and the OWL rules each answered within ten
+  seconds of a change, and all 1,073,593 cells the OWL rules computed matched TypeScript
   ([`scale.test.mjs`](testing/scale/scale.test.mjs)).
 
 ### In the larger corpus
@@ -153,8 +157,7 @@ Pick who you are at the door, then start a world. The Excel and LinkML files nee
 | [Building and running](docs/building.md) | The build, the database, the tests. |
 | [Where it came from](docs/origin.md) | The explainer this began as a rebuild of, and what was added. |
 
-What is still being built: [WORLDS-PLAN.md](WORLDS-PLAN.md), and the hosted service (sign in, your own worlds and
-versions, an engine per person) in [SAAS-PLAN.md](SAAS-PLAN.md).
+What is open: [PLAN.md](PLAN.md).
 
 ## Credits and license
 

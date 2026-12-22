@@ -1,4 +1,4 @@
-// The world engines the front starts: ONE copy of the site for each person who is signed in (SAAS-PLAN.md; owner, 2026-12-15: "the user themselves
+// The world engines the front starts: ONE copy of the site for each person who is signed in (notes/service-plan.md; owner, 2026-12-15: "the user themselves
 // is what the workload is connected to, and it should start up as soon as they log in ... from that point forward that one engine should be online,
 // and when a world is opened, it should use that online workload. Then - after 30m of inactivity that should shut down").
 //

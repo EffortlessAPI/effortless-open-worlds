@@ -1,4 +1,4 @@
-// The people who sign in, their worlds, and each world's versions (SAAS-PLAN.md).
+// The people who sign in, their worlds, and each world's versions (notes/service-plan.md).
 //
 // Three tables of the rulebook, kept in the front's own database (hub.mjs DATABASE_TABLES): AppUsers (the sign-in seed's people
 // table), Worlds (a person's worlds) and RulebookVersions (a world's versions: World says which world, Number counts within it). The

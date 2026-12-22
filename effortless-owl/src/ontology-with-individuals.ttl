@@ -309,7 +309,7 @@ effortless-open-worlds:WorldTexts a owl:Class ;
 # === Class: Worlds ===
 effortless-open-worlds:Worlds a owl:Class ;
     rdfs:label "Worlds" ;
-    rdfs:comment "A person's worlds (SAAS-PLAN.md). A world is a list of versions (RulebookVersions rows whose World is this row): each a snapshot of the whole world at a moment, shown at home as a house. The rows are kept in the site's own database, like RulebookVersions; the rulebook file holds none." .
+    rdfs:comment "A person's worlds (notes/service-plan.md). A world is a list of versions (RulebookVersions rows whose World is this row): each a snapshot of the whole world at a moment, shown at home as a house. The rows are kept in the site's own database, like RulebookVersions; the rulebook file holds none." .
 
 effortless-open-worlds:acceptedAt a owl:DatatypeProperty ;
     rdfs:domain effortless-open-worlds:ERBAcceptanceCriteria ;

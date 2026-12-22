@@ -119,8 +119,9 @@ description of itself, and the names outside the repository listed above. A new 
 | the header, Save and Undo, the editors, files taken in | [notes/project-rules.md](notes/project-rules.md) |
 | names, the namespace, standing alone | [notes/names-and-standing-alone.md](notes/names-and-standing-alone.md) |
 | (what is gone: the hand-written model, the four tabs) | [notes/history.md](notes/history.md) |
+| (the two plans this was built to, closed) | [notes/towns-plan.md](notes/towns-plan.md), [notes/service-plan.md](notes/service-plan.md) |
 
-`WORLDS-PLAN.md` is what is being done now (one app, the two ways of reasoning said plainly, "town" is "world"); `TOWNS-PLAN.md` and `SAAS-PLAN.md` are the plans before it. `FINDINGS.md` is the digest of the session this began from.
+`PLAN.md` is what is open, and only that. `FINDINGS.md` is the digest of the session this began from.
 
 ## Effortless Loops
 

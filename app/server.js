@@ -256,7 +256,7 @@ function write(fn, { log = true } = {}) {
 }
 
 const app = express();
-// ------------------------------------------------------------------ running as a world (SAAS-PLAN.md)
+// ------------------------------------------------------------------ running as a world (notes/service-plan.md)
 // One build, run two ways. With RUN_AS unset it is the site as it always was. RUN_AS=world is a thrown-away copy of the site that a signed-in person's
 // house opened: the front (the published site) started it, hands it the world to run, shows it inside its own page, and pulls what is saved in it. A copy
 // has no sign-in of its own, so it answers nobody but:
@@ -1961,7 +1961,7 @@ app.post('/api/versions/:number/switch', route((req) => write(async () => {
 })));
 // (an unsaved world that began as a mix says so on its house, until it is saved or discarded: a Save, a Discard and a Switch each begin a new baseline)
 let mixed = null;
-// ------------------------------------------------------------------ the front: people, their worlds, and a house opened in a copy of its own (SAAS-PLAN.md)
+// ------------------------------------------------------------------ the front: people, their worlds, and a house opened in a copy of its own (notes/service-plan.md)
 // A person's worlds are streets of houses at home (/worlds.html): each house a version of that world, a whole rulebook's rows. A house is opened in a copy
 // of the site started for it (lib/copies.mjs) and shown in a frame (/world.html); what is saved in the copy is pulled and kept as the world's next
 // version; what is not saved goes with the copy. A new world starts from a template: the rulebook file's own version 1, or a version an admin marked.
@@ -2678,7 +2678,7 @@ if (FRONT) {
 // There is one app. Its pages are the files of public/ (the pages a view frames, the versions, a file, starting an editor) and of public/.
 app.use('/', express.static(path.join(HERE, 'public')));
 
-// The app answers on this machine only, unless it is told otherwise: a copy of the site in a container of its own (SAAS-PLAN.md) is reached from
+// The app answers on this machine only, unless it is told otherwise: a copy of the site in a container of its own (notes/service-plan.md) is reached from
 // outside the container, so it is started with HOST=0.0.0.0.
 app.listen(PORT, process.env.HOST || '127.0.0.1', () => {
   console.log(`Effortless Open Worlds on http://localhost:${PORT} (rulebook ${path.relative(PROJECT, HUB) || HUB}, database ${DATABASE_URL})`);

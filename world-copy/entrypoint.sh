@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# What a copy of the South Park site does when its container starts (world-copy/Dockerfile, SAAS-PLAN.md):
+# What a copy of the South Park site does when its container starts (world-copy/Dockerfile, notes/service-plan.md):
 #
 #   1. starts a Postgres of its own inside the container, a fresh cluster every time (a copy keeps nothing);
 #   2. makes and loads the database the app uses, from the image's own generated SQL, the way the project's
@@ -58,7 +58,7 @@ PORT=8080 HOST=0.0.0.0 node "$PROJECT/world-copy/boot-status.mjs" &
 BOOT_STATUS_PID=$!
 
 # ---------------------------------------------------------------------------------------------- 1. Postgres
-# A fresh cluster at every start: Undo's record and the versions saved in a copy must not outlive it (SAAS-PLAN.md,
+# A fresh cluster at every start: Undo's record and the versions saved in a copy must not outlive it (notes/service-plan.md,
 # "Traps already seen"), so a container that is started again begins as a new one does.
 rm -rf "$PGDATA" "$PG_SOCKETS"
 mkdir -p "$PG_SOCKETS"

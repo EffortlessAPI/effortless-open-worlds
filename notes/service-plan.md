@@ -1,3 +1,6 @@
+> **Closed on 2026-12-22.** This was the plan of 2026-12-14 (worlds as a service: sign-in, a person's worlds, an engine each). It is kept as it was written, with the names of its day ("town" is "world" now); what
+> of it is still open is in `PLAN.md`. Where it and `CLAUDE.md` differ, `CLAUDE.md` is how it is now.
+
 # Effortless Town Designer: towns as a service, a town per person
 
 The owner's design (2026-12-14), and what is built of it. **It is a town designer** (owner, 2026-12-15): people design towns; each person's engine is their town designer. It replaces `SLICE-PLAN.md` (the line of ten stops, built

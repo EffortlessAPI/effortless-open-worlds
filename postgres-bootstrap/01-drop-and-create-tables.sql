@@ -1292,7 +1292,7 @@ COMMENT ON COLUMN app_roles.title IS 'How the app shows the role.';
 COMMENT ON COLUMN app_roles.description IS 'What someone holding it does.';
 
 -- ----------------------------------------------------------------------------
--- Worlds: A person's worlds (SAAS-PLAN.md). A world is a list of versions (RulebookVersions rows whose World is this row): each a snapshot of the whole world at a moment, shown at home as a house. The rows are kept in the site's own database, like RulebookVersions; the rulebook file holds none.
+-- Worlds: A person's worlds (notes/service-plan.md). A world is a list of versions (RulebookVersions rows whose World is this row): each a snapshot of the whole world at a moment, shown at home as a house. The rows are kept in the site's own database, like RulebookVersions; the rulebook file holds none.
 -- ----------------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS worlds (
   world_id                            TEXT                 PRIMARY KEY          -- Key of the world: made when the world is.
@@ -1301,7 +1301,7 @@ ALTER TABLE worlds ADD COLUMN IF NOT EXISTS label TEXT;                         
 ALTER TABLE worlds ADD COLUMN IF NOT EXISTS app_user TEXT;                                          -- The person whose world it is (an AppUsers row). Only that person sees it and opens its versions.
 ALTER TABLE worlds ADD COLUMN IF NOT EXISTS created_at TIMESTAMPTZ;                                 -- When the world was made.
 ALTER TABLE worlds ADD COLUMN IF NOT EXISTS started_from TEXT;                                      -- What the world was started from: the name of the template its first version was copied from.
-COMMENT ON TABLE worlds IS 'A person''s worlds (SAAS-PLAN.md). A world is a list of versions (RulebookVersions rows whose World is this row): each a snapshot of the whole world at a moment, shown at home as a house. The rows are kept in the site''s own database, like RulebookVersions; the rulebook file holds none.';
+COMMENT ON TABLE worlds IS 'A person''s worlds (notes/service-plan.md). A world is a list of versions (RulebookVersions rows whose World is this row): each a snapshot of the whole world at a moment, shown at home as a house. The rows are kept in the site''s own database, like RulebookVersions; the rulebook file holds none.';
 COMMENT ON COLUMN worlds.world_id IS 'Key of the world: made when the world is.';
 COMMENT ON COLUMN worlds.label IS 'The world''s name, as its owner sees it at home.';
 COMMENT ON COLUMN worlds.app_user IS 'The person whose world it is (an AppUsers row). Only that person sees it and opens its versions.';

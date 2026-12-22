@@ -1356,7 +1356,7 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 
 | 용어 | 설명 | 부연 설명 |
 |------|-------------|-------------------|
-| **World** | A person's worlds (SAAS-PLAN.md). A world is a list of versions (RulebookVersions rows whose World is this row): each a snapshot of the whole world at a moment, shown at home as a house. The rows are kept in the site's own database, like RulebookVersions; the rulebook file holds none. | — |
+| **World** | A person's worlds (notes/service-plan.md). A world is a list of versions (RulebookVersions rows whose World is this row): each a snapshot of the whole world at a moment, shown at home as a house. The rows are kept in the site's own database, like RulebookVersions; the rulebook file holds none. | — |
 | Name | 같은 레코드의 ‘label’ 값과 같습니다. | _Order 1. The world as it is named._ |
 | Label | 정의된 속성입니다. | _The world's name, as its owner sees it at home._ |
 | App User | 정의된 속성입니다. | _The person whose world it is (an AppUsers row). Only that person sees it and opens its versions._ |

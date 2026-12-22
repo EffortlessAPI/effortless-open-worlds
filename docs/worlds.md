@@ -22,8 +22,8 @@ views it starts with. A type is declared in four places, and `testing/app/namesp
 ## The worlds that come with it
 
 Each is one file under [`worlds/`](../worlds/README.md) and one row of the rulebook's `WorldTemplates` table. A new
-world is a file and a row, never code. Built-in worlds are kept to at most ten individuals each, because each one
-is meant to teach a single idea.
+world is a file and a row, never code. Most are at most ten individuals, because each is meant to teach a single
+idea; Four Generations is the one made to be large ([Worlds and versions](worlds-and-versions.md)).
 
 | World | Type | What it shows |
 |---|---|---|
@@ -33,6 +33,7 @@ is meant to teach a single idea.
 | ASCII Town, Emoji Town | Town | Every face and building drawn as typewriter characters, or as one emoji. Emoji Town's bakery is a kind of thing the platform does not model, so it is carried. |
 | Transitive Town | Town | Five generations with only the parent links stated: every ancestor is concluded. |
 | The Linden Family | Town | Four generations with a few links stated from either end: the family tree is concluded. |
+| Four Generations | Town | 53 people and their school. Bring ancestor and grandparent in and 477 facts are concluded from 123 stated, on every engine. |
 | Rosa's Garage | Town | Two bays, two cars, their owners: who waits by which bay is a chain of two links, concluded. |
 | Family Fair | Town | Rides and stalls. Who is too short to ride, who is still riding, and when a ride ends are all concluded from formulas over the world's clock. |
 | The Valley Line | Town | Six stations and five pieces of track, each stated once: where a train can get is a transitive reach over symmetric track, and which station is a junction or the end of a line is a defined class. |

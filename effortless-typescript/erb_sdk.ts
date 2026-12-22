@@ -4073,7 +4073,7 @@ export function loadERBCustomizationsRows(file: string): ERBCustomizationsRow[] 
 
 // =============================================================================
 // WORLDS TABLE
-// A person's worlds (SAAS-PLAN.md). A world is a list of versions (RulebookVersions rows whose World is this row): each a snapshot of the whole world at a moment, shown at home as a house. The rows are kept in the site's own database, like RulebookVersions; the rulebook file holds none.
+// A person's worlds (notes/service-plan.md). A world is a list of versions (RulebookVersions rows whose World is this row): each a snapshot of the whole world at a moment, shown at home as a house. The rows are kept in the site's own database, like RulebookVersions; the rulebook file holds none.
 // =============================================================================
 
 /** A row in the Worlds table. */

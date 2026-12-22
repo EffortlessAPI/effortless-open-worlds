@@ -3,7 +3,7 @@
 // header every page wears, escaping, what each kind of control does, the list of unsaved changes,
 // Compare the engines, and watching a server job.
 window.RulebookAdmin = (function () {
-  // The topmost window of THIS site. A copy of the site that runs one world is shown inside a page of another site (SAAS-PLAN.md): its pages must
+  // The topmost window of THIS site. A copy of the site that runs one world is shown inside a page of another site (notes/service-plan.md): its pages must
   // never reach for window.top, which is that other site's page.
   const ROOT = (() => { let w = window; for (;;) { try { if (w.parent === w || w.parent.location.origin !== location.origin || w.parent.worldDoor) return w; } catch { return w; } w = w.parent; } })();
   // The page a world is shown in at its address (/worlds/<world>/v<n>/..., world.js) is around ROOT: in a copy (another site) or in the site itself. ROOT
