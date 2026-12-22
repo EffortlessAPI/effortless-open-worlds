@@ -20,7 +20,7 @@ test('the default world: Street and Board can show it, each with its page, hosti
   try {
     const { type, visualizers } = await app.api('GET', '/api/visualizers');
     assert.equal(type, 'Town');
-    assert.deepEqual(visualizers.map((v) => v.id), ['Street', 'Board', 'Garage', 'Workflow', 'Fair', 'Railway', 'Kitchen', 'FamilyTree', 'FamilyMap', ...FORMS, 'Discuss', 'TownHall'], 'the Street first, then the catalog\'s order; the hosted app shows no type of world, so it is suggested for none');
+    assert.deepEqual(visualizers.map((v) => v.id), ['Street', 'Board', 'Garage', 'Workflow', 'Fair', 'Railway', 'Kitchen', 'Deliveries', 'Manager', 'FamilyTree', 'FamilyMap', ...FORMS, 'Discuss', 'TownHall'], 'the Street first, then the catalog\'s order; the hosted app shows no type of world, so it is suggested for none');
     const by = Object.fromEntries(visualizers.map((v) => [v.id, v]));
     assert.deepEqual([by.Street.page, by.Street.hosting, by.Street.canShow], ['/street/', 'in-page', true]);
     assert.deepEqual([by.Board.page, by.Board.hosting, by.Board.canShow], ['/board/', 'in-page', true]);
