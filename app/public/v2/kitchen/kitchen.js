@@ -34,8 +34,12 @@ const BINDINGS = await (async () => {
 })();
 
 // ------------------------------------------------------------------------------------------------ the scene's measures
-const CEIL = 58, FLOOR = 440, FEET = 488, PASS_Y = 502, PASS_FRONT = 548, TICKET_Y = 556, H = 700;
-const PANTRY_X = 18, PANTRY_W = 252, STOVE_MIN = 270, SLOT = 156, DOOR_W = 100, VAN_COL = 250;
+// The picture reads top to bottom, right to left, so the world's lines (a ticket depends on a supplier, a cook relies on one, a supplier supplies an
+// ingredient, a dish needs one, a dish is cooked by a cook) cross as little as they can: the tickets hang across the TOP over the dishes on the pass; the
+// stoves and the staff are along the BOTTOM, each under the dishes they cook; the pantry is in the MIDDLE, at the right end of the kitchen; and the delivery
+// door and the vans are down the RIGHT, the first van at the top right, the next below it (never at the bottom).
+const CEIL = 44, PASS_Y = 282, PASS_FRONT = 322, TICKET_TOP = 50, GANTRY = PASS_Y - 68, DY = 242, FEET = 488 + DY, FLOOR = 440 + DY, H = 770;
+const K_X = 24, PANTRY_W = 300, STOVE_MIN = 270, FREE_W = 230, SLOT = 156, DOOR_W = 100, YARD_W = 252, VAN_Y0 = 290, VAN_PITCH = 190, SHELF_PITCH = 128;
 const PERSON = 1.6, COOK_W = 112, HEAD_ABOVE_FEET = 45 * PERSON + 2;
 const PAINT = { farm: '#4f9a58', bakery: '#e3a15a', supplier: '#3d7cc9' };
 
@@ -83,11 +87,12 @@ const classLabel = (id) => view.classes?.find((c) => c.id === id)?.label ?? id;
 const imageOf = (id) => view.individuals.find((i) => i.id === id)?.image ?? null;
 const listed = (ids) => ids.map(labelOf).join(', ');
 
-const shelfY = (row, shelves) => 176 + row * (206 / Math.max(1, shelves - 1));
-// Where everything belongs: the pantry at the left, a stove for each cook (the dishes they cook up on the pass under it), the dishes no drawn cook is named
-// for at the end of the pass, then the delivery door and the yard with a van for each supplier.
+const shelfY = (row) => PASS_FRONT + 14 + 96 + row * SHELF_PITCH;
+// Where everything belongs: a stove for each cook along the bottom (the dishes they cook up on the pass under it, with their tickets over them), the dishes no
+// drawn cook is named for at the end of the pass, then the pantry in the middle at the right end of the kitchen, then the delivery door and the yard with a van
+// for each supplier, down the right from the top.
 function layout() {
-  const K0 = PANTRY_X + PANTRY_W + 26;
+  const K0 = K_X;
   let x = K0;
   const under = (cook) => plan.dishes.filter((d) => plan.stoveOf[d.id] === cook).map((d) => d.id);
   const stoves = plan.cooks.map((c) => {
@@ -97,125 +102,124 @@ function layout() {
     return s;
   });
   // while somebody new waits in the list (nothing said of them), a free stove at the end of the line: drop them on it and they are a line cook
-  const free = plan.newcomers.length && plan.cooks.length ? { x, w: STOVE_MIN, cx: x + STOVE_MIN / 2 } : null;
+  const free = plan.newcomers.length && plan.cooks.length ? { x, w: FREE_W, cx: x + FREE_W / 2 } : null;
   if (free) x += free.w;
   const loose = under(null);
   const spare = loose.length ? { id: null, x, w: Math.max(200, loose.length * SLOT + 40), dishes: loose, first: x + 20 } : null;
   if (spare) { spare.cx = spare.x + spare.w / 2; x += spare.w; }
-  const KX1 = Math.max(x + 24, K0 + 600);
+  const n = plan.ingredients.length, perShelf = Math.min(4, Math.max(3, Math.ceil(n / 2))), itemW = (PANTRY_W - 36) / perShelf;
+  const shelves = Math.max(1, Math.ceil(n / perShelf));
+  const pantry = { x: x + 24, w: PANTRY_W, top: PASS_FRONT + 14, bottom: shelfY(shelves - 1) + 166 };
+  const KX1 = Math.max(pantry.x + pantry.w + 26, K0 + 900);
   const door = { x: KX1, w: DOOR_W };
-  const yard = { x: KX1 + DOOR_W, w: Math.max(300, plan.suppliers.length * VAN_COL + 60) };
+  const yard = { x: KX1 + DOOR_W, w: YARD_W };
   const W = Math.max(1100, yard.x + yard.w);
   // Each dish's slot on the pass, each cook's place at their stove, each ingredient's place on a shelf, each van's place in the yard.
   const target = new Map();
   for (const s of [...stoves, ...(spare ? [spare] : [])]) s.dishes.forEach((d, k) => target.set(d, { x: s.first + SLOT / 2 + k * SLOT + (s.x + s.w - 16 - s.first - s.dishes.length * SLOT) / 2, y: PASS_Y }));
   for (const s of stoves) target.set(s.id, { x: s.x + 62, y: FEET });
-  const n = plan.ingredients.length, perShelf = Math.max(2, Math.ceil(n / 3)), itemW = (PANTRY_W - 36) / perShelf;
-  const shelves = Math.max(2, Math.ceil(n / perShelf));
-  plan.ingredients.forEach((g, i) => target.set(g.id, { x: PANTRY_X + 18 + itemW * (i % perShelf) + itemW / 2, y: shelfY(Math.floor(i / perShelf), shelves) }));
-  plan.suppliers.forEach((s, i) => target.set(s.id, { x: yard.x + 40 + i * VAN_COL + 100, y: 640 }));
-  L = { W, K0, KX1, stoves, free, spare, door, yard, target, itemW, shelves, perShelf };
+  plan.ingredients.forEach((g, i) => target.set(g.id, { x: pantry.x + 18 + itemW * (i % perShelf) + itemW / 2, y: shelfY(Math.floor(i / perShelf)) }));
+  plan.suppliers.forEach((s, i) => target.set(s.id, { x: yard.x + 112, y: VAN_Y0 + i * VAN_PITCH }));
+  const H2 = Math.max(H, ...plan.suppliers.map((_, i) => VAN_Y0 + i * VAN_PITCH + 60));
+  L = { W, H: H2, K0, KX1, stoves, free, spare, pantry, door, yard, target, itemW, shelves, perShelf };
 }
 
 // ------------------------------------------------------------------------------------------------ the static scene
 function drawStatic() {
   for (const n of ['back', 'room', 'stoves', 'pots', 'pass', 'yard', 'front']) clear(layers[n]);
-  svg.setAttribute('viewBox', `0 0 ${L.W} ${H}`);
-  const B = layers.back;
+  svg.setAttribute('viewBox', `0 0 ${L.W} ${L.H}`);
+  const B = layers.back, HY = 140;      // (the yard's pavement starts at HY; the town's roofs stand on it behind the vans)
   // The yard first (it shows through the door), then the kitchen's walls over it.
-  mk('rect', { x: L.door.x, y: 0, width: L.W - L.door.x, height: H, fill: 'url(#sky)' }, B);
-  mk('circle', { cx: L.W - 70, cy: 86, r: 30, fill: '#fff1b8', opacity: 0.95 }, B);
+  mk('rect', { x: L.door.x, y: 0, width: L.W - L.door.x, height: L.H, fill: 'url(#sky)' }, B);
+  mk('circle', { cx: L.W - 70, cy: 40, r: 22, fill: '#fff1b8', opacity: 0.95 }, B);
   for (let i = 0; i < 3; i++) {
-    const c = mk('g', { class: 'cloud', 'data-speed': String(5 + i * 3), 'data-x': String(i * 140), 'data-y': String(46 + i * 30) }, B);
-    for (const [dx, dy, r] of [[0, 0, 16], [18, -7, 20], [38, 0, 15], [18, 6, 16]]) mk('circle', { cx: dx, cy: dy, r, fill: '#fff', opacity: 0.9 }, c);
+    const c = mk('g', { class: 'cloud', 'data-speed': String(5 + i * 3), 'data-x': String(i * 140), 'data-y': String(30 + i * 22) }, B);
+    for (const [dx, dy, r] of [[0, 0, 12], [14, -5, 15], [30, 0, 11], [14, 4, 12]]) mk('circle', { cx: dx, cy: dy, r, fill: '#fff', opacity: 0.9 }, c);
   }
-  // the town behind the yard: hills, then a row of little houses with their windows lit for the evening, then the yard's fence
-  const hills = mk('path', { d: `M${L.door.x} 330Q${L.door.x + 160} 250 ${L.door.x + 330} 300T${L.door.x + 660} 290T${L.W + 200} 300V470H${L.door.x}Z`, fill: '#c9a37a', opacity: 0.6 }, B);
-  hills.setAttribute('class', 'hills');
+  // the town behind the yard: a row of little houses with their windows lit for the evening, then the yard's fence
   for (let x = L.yard.x - 10, k = 0; x < L.W + 40; x += 92, k++) {
-    const h = 70 + (k % 3) * 22, top = 420 - h, wall = ['#e8c39e', '#d9a98a', '#f0d6b0'][k % 3], roof = ['#9b4a3a', '#7d5a8a', '#4f7a8a'][k % 3];
+    const h = 56 + (k % 3) * 16, top = HY - 14 - h, wall = ['#e8c39e', '#d9a98a', '#f0d6b0'][k % 3], roof = ['#9b4a3a', '#7d5a8a', '#4f7a8a'][k % 3];
     mk('rect', { x, y: top, width: 76, height: h + 20, fill: wall, stroke: '#8a6a50', 'stroke-width': 1.2 }, B);
-    mk('path', { d: `M${x - 8} ${top}L${x + 38} ${top - 34}L${x + 84} ${top}Z`, fill: roof, stroke: '#5a3a2a', 'stroke-width': 1.2 }, B);
-    for (let r = 0; r < Math.floor(h / 34); r++) for (const wx of [x + 14, x + 46]) mk('rect', { class: (r + k) % 3 ? 'window lit' : 'window', x: wx, y: top + 14 + r * 32, width: 16, height: 16, rx: 2 }, B);
+    mk('path', { d: `M${x - 8} ${top}L${x + 38} ${top - 26}L${x + 84} ${top}Z`, fill: roof, stroke: '#5a3a2a', 'stroke-width': 1.2 }, B);
+    for (let r = 0; r < Math.floor(h / 34); r++) for (const wx of [x + 14, x + 46]) mk('rect', { class: (r + k) % 3 ? 'window lit' : 'window', x: wx, y: top + 12 + r * 30, width: 16, height: 16, rx: 2 }, B);
   }
-  for (let x = L.door.x; x < L.W; x += 16) mk('rect', { x, y: 418, width: 10, height: 52, rx: 3, fill: '#f6efe4', stroke: '#b9a98f', 'stroke-width': 1 }, B);
-  mk('rect', { x: L.door.x, y: 428, width: L.W - L.door.x, height: 6, fill: '#e3d8c4' }, B);
-  const post = mk('g', { transform: `translate(${L.W - 40} 470)` }, B);
-  mk('rect', { x: -3, y: -190, width: 6, height: 190, fill: '#3b4652' }, post);
-  mk('path', { d: 'M-16 -190h32l-6 -18h-20z', fill: '#3b4652' }, post);
-  mk('circle', { class: 'street-light', cy: -186, r: 8, fill: '#ffe9a8' }, post);
-  mk('rect', { x: L.door.x, y: 470, width: L.W - L.door.x, height: H - 470, fill: '#6b737c' }, B);
-  mk('rect', { x: L.door.x, y: 466, width: L.W - L.door.x, height: 6, fill: '#959ea7' }, B);
-  for (let x = L.yard.x + 30; x < L.W; x += 90) mk('rect', { x, y: 684, width: 44, height: 5, fill: '#e8e2a0', opacity: 0.7 }, B);
+  for (let x = L.door.x; x < L.W; x += 16) mk('rect', { x, y: HY - 26, width: 10, height: 40, rx: 3, fill: '#f6efe4', stroke: '#b9a98f', 'stroke-width': 1 }, B);
+  const post = mk('g', { transform: `translate(${L.W - 22} ${HY})` }, B);
+  mk('rect', { x: -3, y: -100, width: 6, height: 100, fill: '#3b4652' }, post);
+  mk('circle', { class: 'street-light', cy: -104, r: 8, fill: '#ffe9a8' }, post);
+  mk('rect', { x: L.door.x, y: HY, width: L.W - L.door.x, height: L.H - HY, fill: '#6b737c' }, B);
+  mk('rect', { x: L.door.x, y: HY - 4, width: L.W - L.door.x, height: 6, fill: '#959ea7' }, B);
+  plan.suppliers.forEach((_, i) => { for (let x = L.yard.x + 14; x < L.W - 20; x += 60) mk('rect', { x, y: VAN_Y0 + i * VAN_PITCH + 30, width: 34, height: 4, fill: '#e8e2a0', opacity: 0.7 }, B); });
 
-  // The kitchen: tiles on the back wall, a dark ceiling, the checkered floor, the dining side (warm wood) in front of the pass.
+  // The kitchen: a dark ceiling with its lights, tiles on the wall, and the checkered floor along the bottom, under the stoves and the cooks.
   const R = layers.room;
-  mk('rect', { x: L.K0 - 8, y: 0, width: L.KX1 - L.K0 + 8, height: FLOOR, fill: 'url(#tiles)' }, R);
+  mk('rect', { x: 0, y: 0, width: L.KX1, height: L.H, fill: 'url(#tiles)' }, R);
   mk('rect', { x: 0, y: 0, width: L.KX1, height: CEIL, fill: '#33404d' }, R);
-  for (let x = L.K0 + 40; x < L.KX1 - 20; x += 160) { mk('rect', { x: x - 30, y: CEIL - 6, width: 60, height: 6, rx: 2, fill: '#fff8d6' }, R); mk('rect', { x: x - 30, y: CEIL, width: 60, height: 40, fill: '#fff8d6', opacity: 0.12 }, R); }
-  mk('rect', { x: L.K0 - 8, y: FLOOR, width: L.KX1 - L.K0 + 8, height: PASS_Y - FLOOR, fill: 'url(#checks)' }, R);
-  mk('rect', { x: 0, y: PASS_FRONT, width: L.KX1, height: H - PASS_FRONT, fill: 'url(#wood)' }, R);
-  mk('rect', { x: L.K0 - 8, y: FLOOR - 4, width: L.KX1 - L.K0 + 8, height: 6, fill: '#bdb39c' }, R);
+  for (let x = L.K0 + 60; x < L.KX1 - 20; x += 160) { mk('rect', { x: x - 30, y: CEIL - 6, width: 60, height: 6, rx: 2, fill: '#fff8d6' }, R); mk('rect', { x: x - 30, y: CEIL, width: 60, height: 40, fill: '#fff8d6', opacity: 0.12 }, R); }
+  mk('rect', { x: 0, y: FLOOR, width: L.KX1, height: L.H - FLOOR, fill: 'url(#checks)' }, R);
+  mk('rect', { x: 0, y: FLOOR - 4, width: L.KX1, height: 6, rx: 2, fill: '#bdb39c' }, R);
+  // the ticket rail across the top, over the pass: each dish's ticket hangs from it
+  mk('rect', { x: L.K0 - 8, y: TICKET_TOP - 10, width: L.KX1 - L.K0 - 12, height: 6, rx: 3, fill: '#8f9aa5', stroke: '#59636e', 'stroke-width': 1 }, R);
 
-  // The pantry: a walk-in room of its own, with wooden shelves and a sign over it.
-  mk('rect', { x: 0, y: CEIL, width: PANTRY_X + PANTRY_W + 8, height: PASS_FRONT - CEIL, fill: 'url(#planks)' }, R);
-  mk('rect', { x: 0, y: CEIL, width: PANTRY_X + PANTRY_W + 8, height: PASS_FRONT - CEIL, fill: '#2b1a0e', opacity: 0.25 }, R);
-  mk('rect', { x: PANTRY_X + PANTRY_W + 8, y: CEIL, width: 18, height: PASS_FRONT - CEIL, fill: '#5c3d24' }, R);
-  sign(R, PANTRY_X + PANTRY_W / 2, CEIL + 30, words('kitchen-pantry'), 'sign wood');
+  // The pantry: a walk-in room of its own in the middle, at the right end of the kitchen, with wooden shelves and a sign over it.
+  const P = L.pantry, PH = P.bottom - P.top;
+  mk('rect', { x: P.x - 8, y: P.top, width: P.w + 16, height: PH, fill: 'url(#planks)', stroke: '#5c3d24', 'stroke-width': 4 }, R);
+  mk('rect', { x: P.x - 8, y: P.top, width: P.w + 16, height: PH, fill: '#2b1a0e', opacity: 0.25 }, R);
+  sign(R, P.x + P.w / 2, P.top + 30, words('kitchen-pantry'), 'sign wood');
   for (let s = 0; s < L.shelves; s++) {
-    const y = shelfY(s, L.shelves) + 34;
-    mk('rect', { x: PANTRY_X, y, width: PANTRY_W, height: 9, rx: 2, fill: '#c48a4f', stroke: '#7d4f2a', 'stroke-width': 1.5 }, R);
-    for (const bx of [PANTRY_X + 12, PANTRY_X + PANTRY_W - 18]) mk('path', { d: `M${bx} ${y + 9}l6 14`, stroke: '#7d4f2a', 'stroke-width': 3 }, R);
+    const y = shelfY(s) + 34;
+    mk('rect', { x: P.x, y, width: P.w, height: 9, rx: 2, fill: '#c48a4f', stroke: '#7d4f2a', 'stroke-width': 1.5 }, R);
+    for (const bx of [P.x + 12, P.x + P.w - 18]) mk('path', { d: `M${bx} ${y + 9}l6 14`, stroke: '#7d4f2a', 'stroke-width': 3 }, R);
   }
   // sacks on the pantry floor, and the bin an ingredient taken off a dish could go in
-  for (const [dx, c] of [[30, '#d9c7a1'], [70, '#cbb58a']]) { mk('path', { d: `M${PANTRY_X + dx - 18} ${FLOOR + 50}q-4 -40 8 -48h20q12 8 8 48z`, fill: c, stroke: '#8a7650', 'stroke-width': 1.5 }, R); }
-  const bin = mk('g', { class: 'bin', transform: `translate(${PANTRY_X + PANTRY_W - 50} ${PASS_FRONT + 10})` }, R);
+  for (const [dx, c] of [[34, '#d9c7a1'], [74, '#cbb58a']]) { mk('path', { d: `M${P.x + dx - 18} ${P.bottom - 8}q-4 -40 8 -48h20q12 8 8 48z`, fill: c, stroke: '#8a7650', 'stroke-width': 1.5 }, R); }
+  const bin = mk('g', { class: 'bin', transform: `translate(${P.x + P.w - 46} ${P.bottom - 66})` }, R);
   mk('path', { d: 'M-22 0h44l-5 58h-34z', fill: '#4c8a5c', stroke: '#2c5a38', 'stroke-width': 2 }, bin);
   mk('rect', { x: -26, y: -8, width: 52, height: 10, rx: 3, fill: '#3b6f4a' }, bin);
   mk('title', {}, bin).textContent = words('kitchen-off-dish');
 
-  // A stove for each cook: a hood with the station's sign, the rail of what they need, the cooktop with a pot for each dish they cook, the oven glowing.
+  // A stove for each cook, along the bottom: the station's sign, the rail of what they need, the cooktop with a pot for each dish they cook, the oven glowing.
   for (const s of L.stoves) drawStove(s);
   if (L.free) drawFreeStove(L.free);
   if (L.spare) {
-    const t = mk('text', { class: 'stove-none', x: L.spare.cx, y: 300 }, layers.stoves); t.textContent = words('kitchen-no-cook');
+    const t = mk('text', { class: 'stove-none', x: L.spare.cx, y: PASS_FRONT + 80 }, layers.stoves); t.textContent = words('kitchen-no-cook');
   }
-  // The pass: a long steel counter with heat lamps over it, the bell at its end, its name on the front.
-  const P = layers.pass;
-  mk('rect', { x: L.K0 - 14, y: PASS_Y, width: L.KX1 - L.K0 + 14, height: 12, rx: 3, fill: 'url(#steel)', stroke: '#7d8894', 'stroke-width': 1.5 }, P);
-  mk('rect', { x: L.K0 - 8, y: PASS_Y + 12, width: L.KX1 - L.K0 + 2, height: PASS_FRONT - PASS_Y - 12, fill: 'url(#steel-front)', stroke: '#7d8894', 'stroke-width': 1.2 }, P);
-  sign(P, L.K0 + 70, PASS_Y + 30, words('kitchen-pass'), 'sign steel');
-  const bell = mk('g', { class: 'bell', transform: `translate(${L.K0 + 14} ${PASS_Y})` }, P);
+  // The pass: a long steel counter across the top with the heat shelf over it, the bell at its end, its name on the front.
+  const PS = layers.pass;
+  mk('rect', { x: L.K0 - 14, y: PASS_Y, width: L.KX1 - L.K0 + 14, height: 12, rx: 3, fill: 'url(#steel)', stroke: '#7d8894', 'stroke-width': 1.5 }, PS);
+  mk('rect', { x: L.K0 - 8, y: PASS_Y + 12, width: L.KX1 - L.K0 - 4, height: PASS_FRONT - PASS_Y - 12, fill: 'url(#steel-front)', stroke: '#7d8894', 'stroke-width': 1.2 }, PS);
+  sign(PS, L.K0 + 70, PASS_Y + 26, words('kitchen-pass'), 'sign steel');
+  const bell = mk('g', { class: 'bell', transform: `translate(${L.K0 + 14} ${PASS_Y})` }, PS);
   mk('path', { d: 'M-12 0a12 12 0 0 1 24 0z', fill: '#d8b23a', stroke: '#8a6d1b', 'stroke-width': 1.5 }, bell); mk('rect', { x: -15, y: -1, width: 30, height: 3, rx: 1, fill: '#8a6d1b' }, bell); mk('circle', { cy: -13, r: 2.5, fill: '#8a6d1b' }, bell);
   // the heat shelf over each stove's dishes, on two posts standing on the pass, with a lamp under it over each dish
   const gantry = mk('g', { class: 'gantry' }, layers.front);
   for (const s of [...L.stoves, ...(L.spare ? [L.spare] : [])]) {
     if (!s.dishes.length) continue;
     const xs = s.dishes.map((d) => L.target.get(d).x), a = Math.min(...xs) - 66, b = Math.max(...xs) + 66;
-    for (const x of [a + 4, b - 10]) mk('rect', { x, y: 440, width: 6, height: PASS_Y - 440, fill: '#8f9aa5', stroke: '#59636e', 'stroke-width': 1 }, gantry);
-    mk('rect', { x: a, y: 434, width: b - a, height: 9, rx: 2, fill: 'url(#steel)', stroke: '#59636e', 'stroke-width': 1.2 }, gantry);
+    for (const x of [a + 4, b - 10]) mk('rect', { x, y: GANTRY + 6, width: 6, height: PASS_Y - GANTRY - 6, fill: '#8f9aa5', stroke: '#59636e', 'stroke-width': 1 }, gantry);
+    mk('rect', { x: a, y: GANTRY, width: b - a, height: 9, rx: 2, fill: 'url(#steel)', stroke: '#59636e', 'stroke-width': 1.2 }, gantry);
   }
   for (const t of L.target.entries()) {
     const d = plan.dishes.find((x) => x.id === t[0]);
     if (!d) continue;
     const lamp = mk('g', { class: 'lamp', 'data-lamp': d.id }, gantry);
-    mk('path', { d: `M${t[1].x - 30} 456L${t[1].x - 50} ${PASS_Y - 2}H${t[1].x + 50}L${t[1].x + 30} 456Z`, class: 'lamp-glow', fill: 'url(#lamp-glow)' }, lamp);
-    mk('rect', { x: t[1].x - 2, y: 443, width: 4, height: 6, fill: '#59636e' }, lamp);
-    mk('path', { d: `M${t[1].x - 22} 458q22 -16 44 0z`, fill: '#c0392b', stroke: '#7d1d16', 'stroke-width': 1.2 }, lamp);
-    mk('rect', { x: t[1].x - 12, y: 456, width: 24, height: 3, rx: 1.5, fill: '#ffd37a', class: 'lamp-bulb' }, lamp);
+    mk('path', { d: `M${t[1].x - 30} ${GANTRY + 22}L${t[1].x - 50} ${PASS_Y - 2}H${t[1].x + 50}L${t[1].x + 30} ${GANTRY + 22}Z`, class: 'lamp-glow', fill: 'url(#lamp-glow)' }, lamp);
+    mk('rect', { x: t[1].x - 2, y: GANTRY + 9, width: 4, height: 6, fill: '#59636e' }, lamp);
+    mk('path', { d: `M${t[1].x - 22} ${GANTRY + 24}q22 -16 44 0z`, fill: '#c0392b', stroke: '#7d1d16', 'stroke-width': 1.2 }, lamp);
+    mk('rect', { x: t[1].x - 12, y: GANTRY + 22, width: 24, height: 3, rx: 1.5, fill: '#ffd37a', class: 'lamp-bulb' }, lamp);
   }
-  // The delivery door: a brick wall with the door rolled up, a sign over it and a mat in front.
+  // The delivery door: a brick wall down the right of the kitchen with the door rolled up, a sign over it and a mat in front.
   const D = layers.yard;
-  const DT = 268, dx0 = L.door.x + 16, dx1 = L.door.x + DOOR_W - 16;
-  mk('path', { d: `M${L.door.x} 0H${L.door.x + DOOR_W}V${PASS_FRONT}H${L.door.x}Z M${dx0} ${DT}V${476}H${dx1}V${DT}Z`, 'fill-rule': 'evenodd', fill: 'url(#kbricks)', stroke: '#7a3426', 'stroke-width': 1.5 }, D);
+  const DT = 190, DB = 420, dx0 = L.door.x + 16, dx1 = L.door.x + DOOR_W - 16;
+  mk('path', { d: `M${L.door.x} 0H${L.door.x + DOOR_W}V${L.H}H${L.door.x}Z M${dx0} ${DT}V${DB}H${dx1}V${DT}Z`, 'fill-rule': 'evenodd', fill: 'url(#kbricks)', stroke: '#7a3426', 'stroke-width': 1.5 }, D);
   mk('rect', { x: dx0 - 5, y: DT - 8, width: dx1 - dx0 + 10, height: 10, rx: 2, fill: '#5c3d24' }, D);
   mk('rect', { x: dx0, y: DT + 2, width: dx1 - dx0, height: 16, fill: '#9aa3ac' }, D);
   for (let k = 0; k < 3; k++) mk('line', { x1: dx0, x2: dx1, y1: DT + 5 + k * 4, y2: DT + 5 + k * 4, stroke: '#7a838c' }, D);
   mk('circle', { class: 'door-light', cx: (dx0 + dx1) / 2, cy: DT - 22, r: 6, fill: '#ffe9a8' }, D);
-  mk('rect', { x: dx0 + 2, y: 470, width: dx1 - dx0 - 4, height: 8, rx: 3, fill: '#7a4f2a' }, D);
+  mk('rect', { x: dx0 + 2, y: DB - 6, width: dx1 - dx0 - 4, height: 8, rx: 3, fill: '#7a4f2a' }, D);
   sign(D, L.door.x + DOOR_W / 2, DT - 54, words('kitchen-delivery'), 'sign yard');
   if (plan.none) {
-    const cx = (L.K0 + L.KX1) / 2, g = mk('g', { class: 'no-kitchen', transform: `translate(${cx} 280)` }, layers.front);
+    const cx = (L.K0 + L.KX1) / 2, g = mk('g', { class: 'no-kitchen', transform: `translate(${cx} 430)` }, layers.front);
     mk('rect', { x: -230, y: -44, width: 460, height: 80, rx: 12, fill: '#fffdf5', stroke: '#1c2a3a', 'stroke-width': 2.5 }, g);
     const t = mk('text', { class: 'no-kitchen-words', y: -12 }, g); t.textContent = view.world?.Label ?? '';
     const u = mk('text', { class: 'no-kitchen-sub', y: 16 }, g); u.textContent = noneWords().split(':')[0];
@@ -233,22 +237,19 @@ function sign(parent, x, y, text, cls) {
 
 // An empty stove at the end of the line, dashed: somebody new from the list of what is not drawn dropped on it is taken on as a line cook (one fact: is a line cook).
 function drawFreeStove(s) {
-  const g = mk('g', { class: 'free-stove', 'data-free-stove': 'true' }, layers.stoves), sx = s.x + 26, sw = s.w - 52;
-  mk('path', { d: `M${sx + 20} ${CEIL}H${sx + sw - 20}V${CEIL + 26}L${sx + sw} ${CEIL + 82}H${sx}L${sx + 20} ${CEIL + 26}Z` }, g);
+  const g = mk('g', { class: 'free-stove', 'data-free-stove': 'true', transform: `translate(0 ${DY})` }, layers.stoves), sx = s.x + 26, sw = s.w - 52;
   mk('rect', { x: sx, y: 318, width: sw, height: FLOOR - 318, rx: 4 }, g);
   mk('rect', { x: sx + 20, y: 352, width: sw - 40, height: 72, rx: 6 }, g);
-  sign(g, s.cx, CEIL + 54, words('kitchen-free-stove'), 'sign station');
+  sign(g, s.cx, 134, words('kitchen-free-stove'), 'sign station');
   mk('title', {}, g).textContent = words('kitchen-free-stove-title', { cook: classLabel(plan.terms.lineCook) });
 }
 
 function drawStove(s) {
-  const S = layers.stoves, c = plan.cooks.find((x) => x.id === s.id);
+  const S = mk('g', { class: 'stove', 'data-stove': s.id, transform: `translate(0 ${DY})` }, layers.stoves), c = plan.cooks.find((x) => x.id === s.id);
   const sx = s.x + 26, sw = s.w - 52;
   // the hood, with the station's sign and the suppliers the cook relies on in little badges under it
-  mk('path', { d: `M${sx + 20} ${CEIL}H${sx + sw - 20}V${CEIL + 26}L${sx + sw} ${CEIL + 82}H${sx}L${sx + 20} ${CEIL + 26}Z`, fill: 'url(#hood)', stroke: '#7d8894', 'stroke-width': 1.5 }, S);
-  for (let k = 0; k < 5; k++) mk('line', { x1: sx + 40 + k * ((sw - 80) / 4), x2: sx + 40 + k * ((sw - 80) / 4), y1: CEIL + 6, y2: CEIL + 22, stroke: '#7d8894', 'stroke-width': 2 }, S);
   const st = mk('g', { class: 'thing station-sign', 'data-thing': s.id, 'data-station': s.id }, S);
-  sign(st, s.cx, CEIL + 54, c.station ?? words('kitchen-station'), 'sign station');
+  sign(st, s.cx, 134, c.station ?? words('kitchen-station'), 'sign station');
   // the rail over the stove: what the cook needs (the world's conclusion), each in a little bowl
   const rail = mk('g', { class: 'rail', 'data-rail': s.id }, S);
   const t = mk('text', { class: 'rail-words', x: s.cx, y: 178 }, rail); t.textContent = words('kitchen-mise', { cook: c.label });
@@ -262,7 +263,7 @@ function drawStove(s) {
   });
   // the suppliers the cook relies on, small on the hood's edge
   c.reliesOn.forEach((p, k) => {
-    const img = imageOf(p), bx = sx + sw - 26 - k * 26, b = mk('g', { class: 'relies', 'data-relies': p, transform: `translate(${bx} ${CEIL + 96})` }, S);
+    const img = imageOf(p), bx = sx + sw - 26 - k * 26, b = mk('g', { class: 'relies', 'data-relies': p, transform: `translate(${bx} 162)` }, S);
     mk('circle', { r: 11, fill: '#fff', stroke: '#7d8894', 'stroke-width': 1.2 }, b);
     if (img) mk('image', { 'clip-path': 'url(#round)', href: img, x: -9, y: -9, width: 18, height: 18 }, b);
     mk('title', {}, b).textContent = labelOf(p);
@@ -278,7 +279,7 @@ function drawStove(s) {
   const dishes = c.cooks;
   dishes.forEach((d, k) => {
     const px = s.cx + (k - (dishes.length - 1) / 2) * Math.min(90, (sw - 30) / dishes.length), kind = plan.dishes.find((x) => x.id === d)?.kind ?? 'dish';
-    const pot = mk('g', { class: `pot ${kind}`, 'data-pot': d, transform: `translate(${px} 312)` }, layers.pots);
+    const pot = mk('g', { class: `pot ${kind}`, 'data-pot': d, transform: `translate(${px} ${312 + DY})` }, layers.pots);
     const flame = mk('g', { class: 'flame' }, pot);
     for (const [dx, h] of [[-12, 10], [-4, 14], [4, 12], [12, 9]]) mk('path', { d: `M${dx - 3} 0q3 -${h} 3 -${h}q0 0 3 ${h}z`, fill: '#ff8c2b' }, flame);
     if (kind === 'main' || kind === 'dish') {
@@ -356,7 +357,7 @@ function makeDish(d) {
   const steam = mk('g', { class: 'steam slow' }, plate);
   for (const dx of [-12, 10]) mk('path', { d: `M${dx} -50q-5 -8 0 -16t0 -16`, stroke: '#fff', 'stroke-width': 2.4, fill: 'none', 'stroke-linecap': 'round', opacity: 0.75 }, steam);
   // the ticket, clipped to the front of the pass: the table, the dish, its cook, what it needs and the suppliers it depends on
-  const tk = mk('g', { class: 'ticket', transform: `translate(0 ${TICKET_Y - PASS_Y})` }, g);
+  const tk = mk('g', { class: 'ticket', transform: `translate(0 ${TICKET_TOP - PASS_Y})` }, g);
   const sway = mk('g', { class: 'sway' }, tk);
   const w = 138, rows = [];
   const line = (text, cls, y) => { const t = mk('text', { class: cls, x: -w / 2 + 10, y }, sway); t.textContent = text; rows.push(t); return t; };

@@ -13,7 +13,7 @@ import { layTown } from '../../app/lib/laytown.mjs';
 import { kitchenPlan } from '../../app/public/v2/kitchen/plan.js';
 import { openPage } from './browser.mjs';
 
-const SHOTS = '/private/tmp/claude-502/s/320288506669/scratchpad/kitchen';
+const SHOTS = process.env.KITCHEN_SHOTS || path.join(tempDir('kitchen-shots-'));
 const shot = (page, name) => { fs.mkdirSync(SHOTS, { recursive: true }); return page.shot(path.join(SHOTS, name), { width: 1500, height: 900 }); };
 
 // The Corner Kitchen, laid over a copy of the build's rulebook file: the rows a copy of the site is handed its town by.
@@ -89,7 +89,8 @@ test('The Corner Kitchen: each cook at a stove with what the chains say they nee
 
     // Dragged with the mouse off the tart's ticket, the pastry is no longer needed by it: the tart depends on the farm alone; Mara still relies on the bakery (the soup).
     const chip = await centre(page, '.dish[data-dish=PlumTart] [data-chip=Pastry]');
-    await page.drag(chip[0], chip[1], chip[0], chip[1] - 260, { steps: 12 });
+    const bin = await centre(page, '.bin');
+    await page.drag(chip[0], chip[1], bin[0], bin[1], { steps: 12 });
     await page.until('!window.kitchen.plan().dishes.find((d) => d.id === "PlumTart").needs.includes("Pastry")', 'the tart without pastry');
     assert.deepEqual((await dishOf(page, 'PlumTart')).dependsOn, ['GreenAcre']);
     let town = await app.api('GET', '/api/town');
@@ -207,4 +208,31 @@ test('the plan reads only the terms the catalog binds: other terms, other drawin
   assert.deepEqual(plan.carried.map((c) => c.id), ['Cat']);
   assert.deepEqual(plan.carriedKinds, [{ property: 'likes', words: 'likes', count: 1 }]);
   assert.throws(() => kitchenPlan(view, { ...bindings, Pantry: roles({}) }), /role ingredient of the widget Pantry/);
+});
+
+// The lines the world draws (a ticket depends on a supplier, a cook relies on one, a supplier supplies an ingredient, a dish needs one, a dish is cooked by a
+// cook) only read when the picture keeps its parts apart (owner, 2026-12-21: the arrows all went over each other): tickets across the top, the staff along
+// the bottom, the pantry in the middle, the vans down the right from the top, never below the pantry.
+test('the layout keeps the lines readable: tickets on top, staff at the bottom, the pantry in the middle, the vans down the right from the top', { timeout: 120000 }, async () => {
+  const app = await startApp({ port: 44055, env: { RULEBOOK_PATH: cornerKitchen() } });
+  const page = await openPage('http://127.0.0.1:44055/v2/kitchen/');
+  try {
+    await page.until('window.kitchen?.plan() && document.querySelectorAll(".dish").length === 3', 'the dishes');
+    await page.until('document.querySelectorAll(".van").length === 2', 'the vans');
+    const box = (selector) => page.run(`(() => { const r = [...document.querySelectorAll(${JSON.stringify(selector)})].map((e) => e.getBoundingClientRect()); return { top: Math.min(...r.map((x) => x.top)), bottom: Math.max(...r.map((x) => x.bottom)), left: Math.min(...r.map((x) => x.left)), right: Math.max(...r.map((x) => x.right)) }; })()`);
+    const [tickets, cooks, stoves, pantry, vans, door] = await Promise.all([box('.ticket'), box('.cook'), box('.stove'), box('.ingredient'), box('.van'), box('.bin')]);
+    const [dishes, jars] = await Promise.all([box('.dish .plate'), box('.ingredient .jar')]);
+    assert.ok(tickets.bottom <= dishes.top + 40, 'the tickets hang over the dishes, at the top');
+    assert.ok(dishes.bottom < jars.top && tickets.bottom < jars.top, 'the pass, with its tickets, is above the pantry');
+    assert.ok(jars.bottom < stoves.bottom && jars.top < cooks.top, 'the pantry is above the staff');
+    assert.ok(cooks.top > dishes.bottom, 'the staff are below the pass');
+    assert.ok(stoves.top >= dishes.bottom - 5, 'the stoves are below the pass');
+    // the vans: right of the pantry, the first at the top right, and none below the pantry's shelves
+    assert.ok(vans.left > pantry.right, 'the vans are to the right of the pantry');
+    assert.ok(vans.bottom <= door.bottom + 60 && vans.bottom < cooks.top, 'the vans stop at the middle, never at the bottom right');
+    const first = await page.run('(() => { const v = [...document.querySelectorAll(".van")].map((e) => e.getBoundingClientRect().top); return Math.min(...v); })()');
+    assert.ok(first < jars.top, 'the first van is at the top right, above the pantry\'s shelves');
+    // the supplier's lines come in from the right and the staff's from below: the tickets' lines to a van never pass below the pantry
+    assert.deepEqual(await page.errors(), []);
+  } finally { await page.close(); app.stop(); }
 });
