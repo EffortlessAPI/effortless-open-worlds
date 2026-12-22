@@ -105,6 +105,21 @@ test('The Valley Line: six stations and the track between them drawn once; a sta
     await page.hover(ahead.x, ahead.y);
     await new Promise((r) => setTimeout(r, 1500));
     assert.equal(await page.run('!!document.getElementById("card-pop") && !document.getElementById("card-pop").hidden'), false, 'no card opened by a train running under the pointer');
+    // Nor by one that comes to a stop under it: the pointer rests where the Flyer's pencil will stand, and the Flyer is put there and held.
+    await page.run('window.railway.hold(true)');
+    const stand = await page.run('(() => { const t = window.railway.trainAt("ValleyFlyer"); return { leg: t.leg, s: t.s }; })()');
+    await page.run(`window.railway.place("ValleyFlyer", ${stand.leg}, ${stand.s + 80})`); await new Promise((r) => setTimeout(r, 300));
+    const there = await page.run(flyerPen);
+    await page.run(`window.railway.place("ValleyFlyer", ${stand.leg}, ${stand.s})`); await new Promise((r) => setTimeout(r, 300));
+    await page.hover(there.x, there.y); await new Promise((r) => setTimeout(r, 600));
+    await page.run(`window.railway.place("ValleyFlyer", ${stand.leg}, ${stand.s + 80})`);
+    await new Promise((r) => setTimeout(r, 1500));
+    assert.equal(await page.run('!!document.getElementById("card-pop") && !document.getElementById("card-pop").hidden'), false, 'no card opened by a train that stopped under the pointer');
+    // Pointed at while it stands, its card opens.
+    await page.hover(there.x - 30, there.y - 30); await page.hover(there.x, there.y);
+    await page.until('!!document.getElementById("card-pop") && !document.getElementById("card-pop").hidden', 'the card opened by pointing at the pencil');
+    await page.run('window.railway.hold(false)');
+    await page.run('document.querySelector("#card-pop .x, #card-pop [data-close], #card-pop button")?.click()');
     await page.hover(5, 895);
 
     // A click on Millbrook picks it: every station the world says it can reach lights up.

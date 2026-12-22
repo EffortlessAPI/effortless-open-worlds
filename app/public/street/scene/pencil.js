@@ -8,6 +8,9 @@
 import { mk } from './svg.js';
 
 const STYLE = 'scene-pencil-style';
+// Where the pointer last really moved to, and when (a move to the same place, which a browser sends when the page moves under a still pointer, is no move).
+let moved = { t: 0, x: NaN, y: NaN };
+document.addEventListener('pointermove', (e) => { if (e.clientX !== moved.x || e.clientY !== moved.y) moved = { t: performance.now(), x: e.clientX, y: e.clientY }; }, { capture: true, passive: true });
 function style() {
   if (document.getElementById(STYLE)) return;
   const s = document.createElement('style');
@@ -31,6 +34,7 @@ export function pencil(parent, { x, y, label, open, r = 10, title = null }) {
   const where = () => { const r = g.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; };
   g.addEventListener('pointerenter', () => {
     clearTimeout(wait);
+    if (performance.now() - moved.t > 300) return;           // (the pointer was resting: the pencil came to it, carried by a train that ran or stopped there)
     const at = where();
     wait = setTimeout(() => { const now = where(); if (Math.hypot(now.x - at.x, now.y - at.y) < 4) go(); }, 220);
   });

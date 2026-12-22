@@ -621,7 +621,8 @@ test('an avatar has the world\'s pencil and opens the same card on the graph bes
     await street.until(inStreet(`w.street.plan().schools[0].big === true`), 'with a minimum of one it is');
     // The pencil on an avatar: pointed at, that person's card opens right there beside them, in the street itself, and not on the graph.
     await street.until(inGraph(`!!d.querySelector('#graph [data-node="Dax"]')`), 'the graph');
-    await street.run(inStreet(`d.querySelector('.person[data-person="Dax"] .pencil').dispatchEvent(new PointerEvent('pointerenter', { bubbles: false }))`));
+    // (the pointer moves onto it, then rests: a pencil that slides under a still pointer opens nothing, app/public/street/scene/pencil.js)
+    await street.run(inStreet(`(() => { const p = d.querySelector('.person[data-person="Dax"] .pencil'), r = p.getBoundingClientRect(); p.dispatchEvent(new PointerEvent('pointermove', { bubbles: true, clientX: r.left + 5, clientY: r.top + 5 })); p.dispatchEvent(new PointerEvent('pointerenter', { bubbles: false })); })()`));
     await street.until(inStreet(`(() => { const pop = d.getElementById('card-pop'); const c = pop && !pop.hidden && pop.querySelector('iframe').contentDocument; return c && c.getElementById('person-pop')?.open && c.querySelector('#person-pop input.name')?.value === 'Dax'; })()`), 'Dax\'s card, in the street');
     assert.equal(await street.run(inGraph(`!!d.getElementById('person-pop')?.open`)), false, 'and not on the graph');
     // It is beside the avatar (not over somebody else's) and goes with Escape.
