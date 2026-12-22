@@ -349,7 +349,10 @@ function makeCook(c) {
   } else mk('path', { d: 'M-14 -11l14 -14l14 14z', fill: '#fff', stroke: '#c9ced3', 'stroke-width': 1 }, h);
   const name = mk('text', { class: 'name', y: 54 }, inner); name.textContent = c.label;
   // worried when a supplier they rely on is late
-  const drop = mk('path', { class: 'sweat', d: 'M18 -14q4 6 0 9q-4 -3 0 -9z', fill: '#6ec3ff', stroke: '#2f7fd6', 'stroke-width': 0.8 }, h);
+  // big enough to be seen on a film's frame (owner, 2026-12-22: "basically invisible"): a drop scaled up from the temple, with a second one under it
+  const drop = mk('g', { class: 'sweat', transform: 'translate(16 -22) scale(2.6)' }, h);
+  mk('path', { d: 'M0 -4q4 7 0 10q-4 -3 0 -10z', fill: '#6ec3ff', stroke: '#1f63b8', 'stroke-width': 0.9 }, drop);
+  mk('path', { d: 'M3 6q2.5 4 0 6q-2.5 -2 0 -6z', fill: '#6ec3ff', stroke: '#1f63b8', 'stroke-width': 0.8 }, drop);
   mk('title', {}, g);
   return { g, parts, role: 'cook', drop };
 }

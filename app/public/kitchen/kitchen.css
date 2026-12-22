@@ -89,7 +89,7 @@ h1 { margin: 0; font-size: 1.35rem; }
 .person .sweat { opacity: 0; }
 .person.at-risk .ring { stroke: var(--risk); stroke-width: 3.5; }
 .person.at-risk .sweat { opacity: 1; animation: drip 1.2s ease-in infinite; }
-@keyframes drip { 0% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(8px); opacity: 0; } }
+@keyframes drip { 0% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(2px); opacity: 0.75; } }
 .thing.related .ring, .thing.related .jar { stroke: var(--accent); stroke-width: 4; }
 
 /* The vans at the delivery door. */
