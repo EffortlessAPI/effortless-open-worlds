@@ -42,11 +42,15 @@ test('the gear shows the big school\'s size only while Big school is on, at the 
     await page.until(`${big}.checked && ${setting}`, 'Big school ticked: its size is asked');
     assert.equal(await page.run(`${setting} === document.getElementById('props-pop').lastElementChild`), true, 'at the foot of the box');
     assert.equal(await page.run(below), true, 'under every tick box');
-    assert.deepEqual(await places(), before, 'and no tick box moved down or up');
+    // (Changed 2026-12-22: since 2026-12-21 a group of the platform's is listed under its own heading only while a kind of fact in it is in the world, so
+    // ticking Big school, which brings in attends, brings the School group out of Other and its picks move up under it. That is the gear speaking the world's own
+    // words, not the size row moving anything: what is held is that the same picks are there, and that the size row is under every one of them.)
+    assert.deepEqual((await places()).map((c) => c[0]).sort(), before.map((c) => c[0]).sort(), 'and the same tick boxes are all still there');
     assert.equal(await page.run(`document.querySelectorAll('#props-pop .town-setting .town-num').length`), 5, 'the numbers 1 to 5');
 
     await page.run(`${big}.click()`);
     await page.until(`!${big}.checked && !${setting}`, 'unticked: the size is gone again');
-    assert.deepEqual(await places(), before);
+    // (what Big school brought in stays on when it is unticked, so the School group stays out under its heading: the same picks, the size row gone)
+    assert.deepEqual((await places()).map((c) => c[0]).sort(), before.map((c) => c[0]).sort());
   } finally { await page.close(); app.stop(); }
 });
