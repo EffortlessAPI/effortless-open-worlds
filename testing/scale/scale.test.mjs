@@ -82,9 +82,9 @@ for (const n of SIZES) {
     const app = await startApp({ port: PORT, env: { RULEBOOK_PATH: hubPath } });
     const ask = async (engine) => {
       const t0 = Date.now();
-      const said = await (await fetch(`http://127.0.0.1:${PORT}/api/world`, { headers: { 'X-ERB-Backend': engine } })).json();
-      assert.ok(!said.error, `${engine}: ${said.error}`);
-      return { said, s: (Date.now() - t0) / 1000 };
+      const answer = await (await fetch(`http://127.0.0.1:${PORT}/api/world`, { headers: { 'X-ERB-Backend': engine } })).json();
+      assert.ok(!answer.error, `${engine}: ${answer.error}`);
+      return { answer, s: (Date.now() - t0) / 1000 };
     };
     try {
       for (const engine of ENGINES) t.diagnostic(`${engine}, first asked (its part made if these fields are new): ${(await ask(engine)).s.toFixed(1)} s`);
@@ -109,13 +109,13 @@ for (const n of SIZES) {
 
       const said = {};
       for (const engine of ENGINES) {
-        const { said, s } = await ask(engine);
-        t.diagnostic(`${engine}: ${s.toFixed(1)} s, ${said.links.length} links, ${said.classes.length} classes, ${said.totals.CountOfConclusions} conclusions`);
+        const { answer, s } = await ask(engine);
+        t.diagnostic(`${engine}: ${s.toFixed(1)} s, ${answer.links.length} links, ${answer.classes.length} classes, ${answer.totals.CountOfConclusions} conclusions`);
         if (HELD.includes(engine)) assert.ok(s <= SECONDS, `${engine} took ${s.toFixed(1)} s over a world of ${n}`);
         // The message: every conclusion is somewhere the explainer can open.
-        const lost = [...said.links, ...said.classes].filter((f) => f.concluded && !(f.at && f.at.table && f.at.key && f.at.concluded));
+        const lost = [...answer.links, ...answer.classes].filter((f) => f.concluded && !(f.at && f.at.table && f.at.key && f.at.concluded));
         assert.deepEqual(lost.map(factKey).slice(0, 5), [], `${engine}: conclusions with nowhere to explain them from`);
-        said[engine] = summary(said);
+        said[engine] = summary(answer);
       }
       // The ancestor line runs the whole world but for the link taken away: the transitive rule reaches every generation, on every engine.
       const ancestors = said.typescript.links.filter((l) => l.startsWith('isAncestorOf|P0|')).map((l) => l.split('|')[2]);

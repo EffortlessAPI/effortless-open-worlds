@@ -38,7 +38,7 @@
           window.hosted.links = world.links.map((l) => `${l.subject} ${l.property} ${l.object}`);
           $('status').textContent = `${world.individuals.length} individuals, ${world.links.length} links (handed ${window.hosted.worlds} times)`;
           $('links').innerHTML = '';
-          for (const l of the world.links) {
+          for (const l of world.links) {
             const li = document.createElement('li');
             li.textContent = `${l.subject} ${l.property} ${l.object}`;
             if (!l.stated) li.className = 'concluded';
