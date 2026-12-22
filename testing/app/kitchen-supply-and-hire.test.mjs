@@ -31,7 +31,7 @@ test('a crate dragged off a van into the bin takes back what it supplies; the pa
   try {
     await page.until('window.kitchen?.plan() && document.querySelectorAll(".dish").length === 2', 'the dishes');
     assert.deepEqual((await dishOf(page, 'PlumTart')).dependsOn.sort(), ['CrumbBakery', 'GreenAcre']);
-    // The bakery's one sentence, "Crumb Bakery supplies Pastry", dragged out of its van into the bin: the pastry comes from nobody known, the tart has no bakery.
+    // The bakery's one sentence, "Crumb Bakery supplies Pastry", dragged out of its van into the bin: the pastry has its supplier not specified, the tart has no bakery.
     const crate = await centre(page, '.van[data-supplier=CrumbBakery] [data-crate=Pastry]');
     const bin = await centre(page, '.bin path');
     await page.drag(crate[0], crate[1], bin[0], bin[1], { steps: 16 });
@@ -39,7 +39,7 @@ test('a crate dragged off a van into the bin takes back what it supplies; the pa
     assert.deepEqual((await dishOf(page, 'PlumTart')).dependsOn, ['GreenAcre']);
     let world = await app.api('GET', '/api/world');
     assert.ok(!world.links.some((l) => l.property === 'supplies' && l.subject === 'CrumbBakery' && l.stated), 'taken back in the world');
-    assert.match(await page.run('[...document.querySelectorAll(".ingredient[data-ingredient=Pastry] .item-from")].map((t) => t.textContent).join(" ")'), /nobody known/);
+    assert.match(await page.run('[...document.querySelectorAll(".ingredient[data-ingredient=Pastry] .item-from")].map((t) => t.textContent).join(" ")'), /supplier not specified/);
     // The pantry's pastry dropped on the bakery's van: it supplies it again, and the tart depends on the bakery again.
     const pastry = await centre(page, '.ingredient[data-ingredient=Pastry] .jar');
     const van = await centre(page, '.van[data-supplier=CrumbBakery] .van-body');

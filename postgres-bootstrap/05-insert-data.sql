@@ -14623,7 +14623,7 @@ INSERT INTO world_texts (world_text_id, text)
 VALUES ('kitchen-from', 'from {supplier}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
-VALUES ('kitchen-from-none', 'from nobody known') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('kitchen-from-none', 'supplier not specified') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('kitchen-cook', 'cook: {cook}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -14647,7 +14647,7 @@ INSERT INTO world_texts (world_text_id, text)
 VALUES ('kitchen-depends', 'depends on') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
-VALUES ('kitchen-depends-none', 'no supplier known') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('kitchen-depends-none', 'none specified') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('kitchen-station', 'Station') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;

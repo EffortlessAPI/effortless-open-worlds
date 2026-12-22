@@ -5434,7 +5434,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"WorldTextId": "kitchen-pass", "Text": "THE PASS", "Name": "kitchen-pass"},
       {"WorldTextId": "kitchen-delivery", "Text": "DELIVERIES", "Name": "kitchen-delivery"},
       {"WorldTextId": "kitchen-from", "Text": "from {supplier}", "Name": "kitchen-from"},
-      {"WorldTextId": "kitchen-from-none", "Text": "from nobody known", "Name": "kitchen-from-none"},
+      {"WorldTextId": "kitchen-from-none", "Text": "supplier not specified", "Name": "kitchen-from-none"},
       {"WorldTextId": "kitchen-cook", "Text": "cook: {cook}", "Name": "kitchen-cook"},
       {"WorldTextId": "kitchen-no-cook", "Text": "no cook yet", "Name": "kitchen-no-cook"},
       {"WorldTextId": "kitchen-free-stove", "Text": "Free stove", "Name": "kitchen-free-stove"},
@@ -5442,7 +5442,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"WorldTextId": "kitchen-no-table", "Text": "no table", "Name": "kitchen-no-table"},
       {"WorldTextId": "kitchen-needs", "Text": "needs", "Name": "kitchen-needs"},
       {"WorldTextId": "kitchen-depends", "Text": "depends on", "Name": "kitchen-depends"},
-      {"WorldTextId": "kitchen-depends-none", "Text": "no supplier known", "Name": "kitchen-depends-none"},
+      {"WorldTextId": "kitchen-depends-none", "Text": "none specified", "Name": "kitchen-depends-none"},
       {"WorldTextId": "kitchen-station", "Text": "Station", "Name": "kitchen-station"},
       {"WorldTextId": "kitchen-mise", "Text": "{cook} needs", "Name": "kitchen-mise"},
       {"WorldTextId": "kitchen-off-dish", "Text": "Drop an ingredient here to take it off its dish", "Name": "kitchen-off-dish"},
@@ -89023,4 +89023,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Worlds": "world"
     }
   }
-}, stamp: "cdefa4178fa1dfef" };
+}, stamp: "527e0a52e588506d" };

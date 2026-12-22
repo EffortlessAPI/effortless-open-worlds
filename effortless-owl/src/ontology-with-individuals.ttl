@@ -48133,7 +48133,7 @@ effortless-open-worlds:kitchen-from a owl:NamedIndividual , effortless-open-worl
 effortless-open-worlds:kitchen-from-none a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "kitchen-from-none" ;
     effortless-open-worlds:worldTextId "kitchen-from-none" ;
-    effortless-open-worlds:text "from nobody known" .
+    effortless-open-worlds:text "supplier not specified" .
 
 effortless-open-worlds:kitchen-cook a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "kitchen-cook" ;
@@ -48173,7 +48173,7 @@ effortless-open-worlds:kitchen-depends a owl:NamedIndividual , effortless-open-w
 effortless-open-worlds:kitchen-depends-none a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "kitchen-depends-none" ;
     effortless-open-worlds:worldTextId "kitchen-depends-none" ;
-    effortless-open-worlds:text "no supplier known" .
+    effortless-open-worlds:text "none specified" .
 
 effortless-open-worlds:kitchen-station a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "kitchen-station" ;

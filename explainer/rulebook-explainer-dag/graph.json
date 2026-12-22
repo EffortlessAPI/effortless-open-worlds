@@ -203103,7 +203103,7 @@
       },
       {
         "WorldTextId": "kitchen-from-none",
-        "Text": "from nobody known",
+        "Text": "supplier not specified",
         "Name": "kitchen-from-none"
       },
       {
@@ -203143,7 +203143,7 @@
       },
       {
         "WorldTextId": "kitchen-depends-none",
-        "Text": "no supplier known",
+        "Text": "none specified",
         "Name": "kitchen-depends-none"
       },
       {
