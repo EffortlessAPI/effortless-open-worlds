@@ -413,6 +413,8 @@ const termOf = (widget, role) => {
   const lookAgainAtCard = () => Card.lookAgain();
   function highlight(id, on) {
     people.get(id)?.g.classList.toggle('lit', on);
+    // the graph beside the stop shows the one pointed at as though picked, until the pointer leaves (erb-hover, as pick.js says it for every other picture)
+    if (parent !== window) parent.postMessage({ type: 'erb-hover', id: on ? id : null }, location.origin);
     for (const li of document.querySelectorAll(`[data-lives~="${CSS.escape(id)}"]`)) li.classList.toggle('lit', on);
   }
 
