@@ -18,6 +18,8 @@
 //   bar, box  the elements to draw into (the street has its own, in its header); none given, they are made, fixed to the window
 //   edit      { unstate(fact), plus(anchor, subject) }: only the street changes the world from these lists (a trash can on a stated line, a + beside its name)
 //   watch     true: look at what is picked every third of a second and draw the lists again when it changed (a visualizer's pick is its own; the street says so itself)
+import { passed, COUNTS_DOWN, meet } from './countdown.js';
+
 const STYLE = 'world-facts-style';
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
@@ -39,7 +41,8 @@ export function factsBar({ tools, words, view, picked = () => null, draw = () =>
   }
   if (!bar) { bar = document.createElement('div'); bar.id = 'world-facts'; bar.className = 'world-facts fixed'; bar.hidden = true; document.body.append(bar); }
   if (!box) { box = document.createElement('div'); box.id = 'facts-pop'; box.className = 'facts-pop fixed'; box.setAttribute('role', 'dialog'); box.hidden = true; document.body.append(box); }
-  let open = null, now = null, hover = null, byHover = false, timer = null, drawn = null;
+  let open = null, now = null, hover = null, byHover = false, timer = null, drawn = null, lookedAt = 0, seenView = null;
+  const shownLeft = new Map();         // 'key' -> the count as it stands (a value that counts down between looks: scene/countdown.js)
   const ruleFilter = new Set();         // rules whose conclusions the follows list is kept to (their icons in its header)
   const pinned = new Set();
   const put = (el, html) => { if (el.__html !== html) { el.__html = html; el.innerHTML = html; } };       // drawn again only when it says something else (a look every few seconds must not undo a hover)
@@ -51,6 +54,7 @@ export function factsBar({ tools, words, view, picked = () => null, draw = () =>
     const v = view();
     if (!v?.texts || !Array.isArray(v.links)) { bar.hidden = true; box.hidden = true; return; }
     now = tools.facts(v);
+    if (v !== seenView) { seenView = v; lookedAt = Date.now(); }
     const who = picked();
     drawn = who;
     for (const key of [...pinned]) if (!factOf(key)) pinned.delete(key);
@@ -71,11 +75,17 @@ export function factsBar({ tools, words, view, picked = () => null, draw = () =>
       const formulaOf = (f) => (v.properties || []).find((p) => p.PropertyId === f.property)?.ValueFormula ?? '';
       const by = (f) => (kind === 'follows' && f.derived ? `<i class="by" title="${esc(words('derived-title', { formula: formulaOf(f) }))}">${esc(words('derived-tag'))}</i>` : kind === 'follows' ? f.rules.map((r) => `<i class="by" title="${esc(`${words('concluded-by', { rule: r.label })} ${r.explanation}`)}">${esc(r.glyph || r.label)}</i>`).join('')
         : kind === 'defined' && f.definition ? `<i class="by" title="${esc(f.definition.Meaning || '')}">≡</i>` : '');
+      // (a value worked out as the seconds from NOW() to an instant counts down every second between two looks, as a card's does)
+      const counts = (f) => {
+        if (!f.derived || !/^\d+$/.test(String(f.value)) || !COUNTS_DOWN.test(formulaOf(f))) return null;
+        const at = `${f.subject}|${f.property}`, n = meet(shownLeft.get(at), Number(f.value)); shownLeft.set(at, n);
+        return `<span class="count-down" data-key="${esc(at)}" data-left="${n}">${n}</span>`;
+      };
       const more = (f) => (kind === 'follows' ? f.rules.map((r) => `${r.label}: ${r.explanation}`).join(' ') : kind === 'defined' ? f.definition?.Meaning ?? '' : '');
       const plus = kind === 'stated' && edit?.plus ? `<button type="button" class="fact-plus" data-stated-plus title="${esc(words('fact-pop-title'))}" aria-label="${esc(words('fact-pop-title'))}">+</button>` : '';
       const trash = (f) => (kind === 'stated' && edit?.unstate ? `<button type="button" class="trash" data-unstate="${esc(f.key)}" title="${esc(words('fact-trash'))}" aria-label="${esc(words('fact-trash'))}">${tools.TRASH}</button>` : '');
       put(box, `<div class="facts-head"><b>${esc(words(title))}</b><span class="ss-count">${rows.length}</span>${plus}${chips}<button type="button" class="x" data-facts-close aria-label="${esc(words('close'))}">×</button></div>` +
-        (rows.length ? `<ul>${rows.map((f) => `<li class="fact ${kind}${pinned.has(f.key) ? ' pinned' : ''}" data-fact="${esc(f.key)}" data-rules="${esc(f.rules.map((r) => r.id).join(' '))}"><span class="f-line"><span class="f-text"><b>${esc(f.subjectLabel)}</b> ${esc(f.words)} <b>${esc(f.objectLabel)}</b></span>${by(f)}` +
+        (rows.length ? `<ul>${rows.map((f) => `<li class="fact ${kind}${pinned.has(f.key) ? ' pinned' : ''}" data-fact="${esc(f.key)}" data-rules="${esc(f.rules.map((r) => r.id).join(' '))}"><span class="f-line"><span class="f-text"><b>${esc(f.subjectLabel)}</b> ${esc(f.words)} <b>${counts(f) ?? esc(f.objectLabel)}</b></span>${by(f)}` +
           `${trash(f)}</span>${more(f) ? `<small class="f-why">${esc(more(f))}</small>` : ''}</li>`).join('')}</ul>`
           : kind === 'follows' ? `<p class="none">${esc(words('none-concluded'))}</p>` : ''));
     }
@@ -120,6 +130,15 @@ export function factsBar({ tools, words, view, picked = () => null, draw = () =>
   box.addEventListener('pointerover', (e) => { const key = e.target.closest?.('[data-fact]')?.dataset.fact ?? null; if (key !== hover) { hover = key; lit(); } });
   box.addEventListener('pointerleave', () => { if (hover) { hover = null; lit(); } });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && open) close(); });
+  setInterval(() => {
+    const v = view(); if (!open || !v?.clock) return;
+    const gone = passed(v.clock, lookedAt);
+    for (const el of box.querySelectorAll('.count-down')) {
+      const left = Math.max(0, Math.ceil(Number(el.dataset.left) - gone));
+      if (el.textContent !== String(left)) el.textContent = String(left);
+      shownLeft.set(el.dataset.key, left);
+    }
+  }, 200);
   if (watch) setInterval(() => { if (picked() !== drawn && view()) render(); }, 300);
 
   return {

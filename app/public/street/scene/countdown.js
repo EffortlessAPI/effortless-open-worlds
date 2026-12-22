@@ -10,6 +10,12 @@ import { mk } from './svg.js';
 // The world's seconds that have passed since the page read the world (`readAt`, the time outside in ms): the clock's speed while it runs, 0 while stopped.
 export const passed = (clock, readAt) => (clock?.running ? ((Date.now() - readAt) / 1000) * (Number(clock.speed) || 0) : 0);
 
+// Which derived values count down between two looks: the seconds from NOW() to an instant, read from the world's own formula (a card's value in graph.js, a line of the
+// facts lists in factsbar.js). The world reads NOW() to the whole second, a moment before the page has its answer, so a look can come back a second lower than the count
+// already shown: `meet` makes the count go down by one and meet the world at the next second, never by two at once; a look that says more is believed at once.
+export const COUNTS_DOWN = /DATETIME_DIFF\s*\([^()]*,\s*NOW\s*\(\s*\)\s*,\s*"seconds"\s*\)/i;
+export const meet = (was, n) => (was !== undefined && n < was - 1 ? was - 1 : n);
+
 // Seconds as a clock reads them: m:ss under an hour, h:mm:ss over it.
 export const clockText = (seconds) => {
   const s = Math.max(0, Math.floor(seconds)), h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), r = String(s % 60).padStart(2, '0');
