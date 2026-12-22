@@ -116,6 +116,7 @@
         "SortOrder": "https://example.org/effortless-towns#sortOrder",
         "Portrait": "https://example.org/effortless-towns#portrait",
         "SubClassOf": "https://example.org/effortless-towns#subClassOf",
+        "DisjointWith": "https://example.org/effortless-towns#disjointWith",
         "IsCarried": "https://example.org/effortless-towns#isCarried",
         "IsOutOfOntology": "https://example.org/effortless-towns#isOutOfOntology",
         "Badge": "https://example.org/effortless-towns#badge",

@@ -519,6 +519,8 @@ export interface ThingsRow {
   portrait: string | null;
   /** For a class: the ThingId of the broader class it is a kind of (rdfs:subClassOf). With the Subclass rule on, a member of this class is concluded to be a member of that one. Blank for an individual, and for a class that is a kind of nothing named here. */
   sub_class_of: string | null;
+  /** For a class: the ThingIds of the classes that share no member with it, separated by ', ' (owl:disjointWith). With the Disjoint rule on, an individual that is a member of this class and of one of those is a contradiction. Blank for an individual, and for a class that is disjoint with nothing named here. */
+  disjoint_with: string | null;
   /** For a class: a town brought it with it and the platform does not model it (a Teacher, a Courthouse). What is stated to be one is kept and shown as that; no rule but Subclass reads it and the street draws nothing for it. It goes out again with the town when the town is exported. Blank or false for the platform's own classes and for individuals. */
   is_carried: boolean | null;
   /** For a class: it has been taken out of this world's ontology (a world that is no school has no School and no Student). Nobody is one, stated or concluded, and nothing follows from being one; the facts that say somebody is one are kept, and none of them holds. Blank (as a class added anywhere is) means it is in. Blank for individuals. */
@@ -561,6 +563,7 @@ const thingsFieldTypes: Record<string, FieldType> = {
   sort_order: "int",
   portrait: "*string",
   sub_class_of: "*string",
+  disjoint_with: "*string",
   is_carried: "*bool",
   is_out_of_ontology: "*bool",
   badge: "*string",
@@ -2890,7 +2893,7 @@ export interface RulebookVersionsRow {
   version_name: string | null;
   /** SHA-256 of what the version says: every table's fields and stored rows, without the __meta__ rows that only name the version (rulebook-version, version-name). Two versions that say the same have the same hash. */
   hash: string | null;
-  /** When the version was saved. */
+  /** When the version was last saved: a Save of rows that a kept version already says saves that version again, so it is the newest. */
   saved_at: string | null;
   /** The version the rows were changed from when this one was saved. */
   base_number: number | null;
@@ -4173,8 +4176,8 @@ export const erbTables: TableSpec[] = [
       { field: "rule_enabled", target: "rules", ret: "is_enabled", key: "rule", match: "rule_id" },],
     aggregations: [] },
   { name: "Things", file: "things", rulebookRows: 16, fields: thingsFieldTypes,
-    columns: { thing_id: "ThingId", label: "Label", kind: "Kind", sort_order: "SortOrder", portrait: "Portrait", sub_class_of: "SubClassOf", is_carried: "IsCarried", is_out_of_ontology: "IsOutOfOntology", badge: "Badge", portrait_name: "PortraitName", portrait_page: "PortraitPage", portrait_image: "PortraitImage", name: "Name", node_key: "NodeKey", count_of_children: "CountOfChildren", count_of_grandchildren: "CountOfGrandchildren", count_of_descendants: "CountOfDescendants", count_as_place: "CountAsPlace", count_as_subject: "CountAsSubject", count_as_object: "CountAsObject", is_in_graph: "IsInGraph", node_kind: "NodeKind" },
-    stored: ["thing_id", "label", "kind", "sort_order", "portrait", "sub_class_of", "is_carried", "is_out_of_ontology", "badge"],
+    columns: { thing_id: "ThingId", label: "Label", kind: "Kind", sort_order: "SortOrder", portrait: "Portrait", sub_class_of: "SubClassOf", disjoint_with: "DisjointWith", is_carried: "IsCarried", is_out_of_ontology: "IsOutOfOntology", badge: "Badge", portrait_name: "PortraitName", portrait_page: "PortraitPage", portrait_image: "PortraitImage", name: "Name", node_key: "NodeKey", count_of_children: "CountOfChildren", count_of_grandchildren: "CountOfGrandchildren", count_of_descendants: "CountOfDescendants", count_as_place: "CountAsPlace", count_as_subject: "CountAsSubject", count_as_object: "CountAsObject", is_in_graph: "IsInGraph", node_kind: "NodeKind" },
+    stored: ["thing_id", "label", "kind", "sort_order", "portrait", "sub_class_of", "disjoint_with", "is_carried", "is_out_of_ontology", "badge"],
     compute: (row: any) => computeThings(row as ThingsRow),
     calcs: [
       { field: "name", deps: ["label"], run: (tc: any) => calcGuard(tc, thingsFieldTypes, "name", () => { tc.name = calcThingsName(tc as ThingsRow); }) },
@@ -4308,7 +4311,7 @@ export const erbTables: TableSpec[] = [
       { field: "count_of_violations_as_first", op: "SUM", table: "disjoint_checks", target: "violation_unit", criteria: [{ range: "first", kind: "field", field: "statement_id" }] },
       { field: "count_of_violations_as_second", op: "SUM", table: "disjoint_checks", target: "violation_unit", criteria: [{ range: "second", kind: "field", field: "statement_id" }] },
       { field: "count_of_pending_firings", op: "SUM", table: "firings", target: "pending_unit", criteria: [{ range: "target", kind: "field", field: "statement_id" }] },] },
-  { name: "Firings", file: "firings", rulebookRows: 2558, fields: firingsFieldTypes,
+  { name: "Firings", file: "firings", rulebookRows: 2738, fields: firingsFieldTypes,
     columns: { firing_id: "FiringId", kind: "Kind", rule: "Rule", target: "Target", first: "First", second: "Second", rule_enabled: "RuleEnabled", kind_wording: "KindWording", kind_sort_order: "KindSortOrder", target_subject_label: "TargetSubjectLabel", target_property_label: "TargetPropertyLabel", target_object_text: "TargetObjectText", target_is_conclusion: "TargetIsConclusion", target_subject_node_key: "TargetSubjectNodeKey", target_object_node_key: "TargetObjectNodeKey", target_first_fired_order_key: "TargetFirstFiredOrderKey", first_words: "FirstWords", second_words: "SecondWords", first_is_in_effect: "FirstIsInEffect", first_property: "FirstProperty", first_property_domain_class: "FirstPropertyDomainClass", first_property_range_class: "FirstPropertyRangeClass", first_sort_order: "FirstSortOrder", second_is_in_effect: "SecondIsInEffect", first_holds_after_round1: "FirstHoldsAfterRound1", second_holds_after_round1: "SecondHoldsAfterRound1", first_holds_after_round2: "FirstHoldsAfterRound2", second_holds_after_round2: "SecondHoldsAfterRound2", first_holds: "FirstHolds", second_holds: "SecondHolds", target_holds: "TargetHolds", target_property: "TargetProperty", target_property_is_out_of_ontology: "TargetPropertyIsOutOfOntology", applies: "Applies", first_snap_position: "FirstSnapPosition", second_snap_position: "SecondSnapPosition", fired_in_round1_unit: "FiredInRound1Unit", fired_in_round2_unit: "FiredInRound2Unit", fired_in_round3_unit: "FiredInRound3Unit", round_one_single_fired_unit: "RoundOneSingleFiredUnit", round_one_order_key: "RoundOneOrderKey", pending_unit: "PendingUnit", fired_unit: "FiredUnit", round: "Round", order_key: "OrderKey", is_chosen: "IsChosen", card_text: "CardText", name: "Name" },
     stored: ["firing_id", "kind", "rule", "target", "first", "second"],
     compute: (row: any) => computeFirings(row as FiringsRow),
@@ -4466,7 +4469,7 @@ export const erbTables: TableSpec[] = [
       { field: "name", deps: ["page_text_id"], run: (tc: any) => calcGuard(tc, pageTextsFieldTypes, "name", () => { tc.name = calcPageTextsName(tc as PageTextsRow); }) },],
     lookups: [],
     aggregations: [] },
-  { name: "TownTexts", file: "town_texts", rulebookRows: 645, fields: townTextsFieldTypes,
+  { name: "TownTexts", file: "town_texts", rulebookRows: 653, fields: townTextsFieldTypes,
     columns: { town_text_id: "TownTextId", text: "Text", name: "Name" },
     stored: ["town_text_id", "text"],
     compute: (row: any) => computeTownTexts(row as TownTextsRow),

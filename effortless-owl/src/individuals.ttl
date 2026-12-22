@@ -24760,6 +24760,1446 @@ effortless-towns:range-TownBandstand-isParentOf-BremenElementary-BremenElementar
     effortless-towns:target effortless-towns:BremenElementary-isA-Person ;
     effortless-towns:first effortless-towns:TownBandstand-isParentOf-BremenElementary .
 
+effortless-towns:domain-Otto-isFriendOf-Martin-Otto-isA-Person a effortless-towns:Firings ;
+    erb:key "domain:Otto|isFriendOf|Martin>Otto|isA|Person" ;
+    effortless-towns:firingId "domain:Otto|isFriendOf|Martin>Otto|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-domain ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Otto-isA-Person ;
+    effortless-towns:first effortless-towns:Otto-isFriendOf-Martin .
+
+effortless-towns:range-Otto-isFriendOf-Martin-Martin-isA-Person a effortless-towns:Firings ;
+    erb:key "range:Otto|isFriendOf|Martin>Martin|isA|Person" ;
+    effortless-towns:firingId "range:Otto|isFriendOf|Martin>Martin|isA|Person" ;
+    effortless-towns:kind effortless-towns:range ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Martin-isA-Person ;
+    effortless-towns:first effortless-towns:Otto-isFriendOf-Martin .
+
+effortless-towns:domain-Otto-isFriendOf-Clara-Otto-isA-Person a effortless-towns:Firings ;
+    erb:key "domain:Otto|isFriendOf|Clara>Otto|isA|Person" ;
+    effortless-towns:firingId "domain:Otto|isFriendOf|Clara>Otto|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-domain ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Otto-isA-Person ;
+    effortless-towns:first effortless-towns:Otto-isFriendOf-Clara .
+
+effortless-towns:range-Otto-isFriendOf-Clara-Clara-isA-Person a effortless-towns:Firings ;
+    erb:key "range:Otto|isFriendOf|Clara>Clara|isA|Person" ;
+    effortless-towns:firingId "range:Otto|isFriendOf|Clara>Clara|isA|Person" ;
+    effortless-towns:kind effortless-towns:range ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Clara-isA-Person ;
+    effortless-towns:first effortless-towns:Otto-isFriendOf-Clara .
+
+effortless-towns:domain-Otto-isFriendOf-Donny-Otto-isA-Person a effortless-towns:Firings ;
+    erb:key "domain:Otto|isFriendOf|Donny>Otto|isA|Person" ;
+    effortless-towns:firingId "domain:Otto|isFriendOf|Donny>Otto|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-domain ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Otto-isA-Person ;
+    effortless-towns:first effortless-towns:Otto-isFriendOf-Donny .
+
+effortless-towns:range-Otto-isFriendOf-Donny-Donny-isA-Person a effortless-towns:Firings ;
+    erb:key "range:Otto|isFriendOf|Donny>Donny|isA|Person" ;
+    effortless-towns:firingId "range:Otto|isFriendOf|Donny>Donny|isA|Person" ;
+    effortless-towns:kind effortless-towns:range ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Donny-isA-Person ;
+    effortless-towns:first effortless-towns:Otto-isFriendOf-Donny .
+
+effortless-towns:domain-Otto-isFriendOf-Dax-Otto-isA-Person a effortless-towns:Firings ;
+    erb:key "domain:Otto|isFriendOf|Dax>Otto|isA|Person" ;
+    effortless-towns:firingId "domain:Otto|isFriendOf|Dax>Otto|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-domain ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Otto-isA-Person ;
+    effortless-towns:first effortless-towns:Otto-isFriendOf-Dax .
+
+effortless-towns:range-Otto-isFriendOf-Dax-Dax-isA-Person a effortless-towns:Firings ;
+    erb:key "range:Otto|isFriendOf|Dax>Dax|isA|Person" ;
+    effortless-towns:firingId "range:Otto|isFriendOf|Dax>Dax|isA|Person" ;
+    effortless-towns:kind effortless-towns:range ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Dax-isA-Person ;
+    effortless-towns:first effortless-towns:Otto-isFriendOf-Dax .
+
+effortless-towns:domain-Otto-isFriendOf-Cleo-Otto-isA-Person a effortless-towns:Firings ;
+    erb:key "domain:Otto|isFriendOf|Cleo>Otto|isA|Person" ;
+    effortless-towns:firingId "domain:Otto|isFriendOf|Cleo>Otto|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-domain ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Otto-isA-Person ;
+    effortless-towns:first effortless-towns:Otto-isFriendOf-Cleo .
+
+effortless-towns:range-Otto-isFriendOf-Cleo-Cleo-isA-Person a effortless-towns:Firings ;
+    erb:key "range:Otto|isFriendOf|Cleo>Cleo|isA|Person" ;
+    effortless-towns:firingId "range:Otto|isFriendOf|Cleo>Cleo|isA|Person" ;
+    effortless-towns:kind effortless-towns:range ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Cleo-isA-Person ;
+    effortless-towns:first effortless-towns:Otto-isFriendOf-Cleo .
+
+effortless-towns:domain-Otto-isFriendOf-Rory-Otto-isA-Person a effortless-towns:Firings ;
+    erb:key "domain:Otto|isFriendOf|Rory>Otto|isA|Person" ;
+    effortless-towns:firingId "domain:Otto|isFriendOf|Rory>Otto|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-domain ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Otto-isA-Person ;
+    effortless-towns:first effortless-towns:Otto-isFriendOf-Rory .
+
+effortless-towns:range-Otto-isFriendOf-Rory-Rory-isA-Person a effortless-towns:Firings ;
+    erb:key "range:Otto|isFriendOf|Rory>Rory|isA|Person" ;
+    effortless-towns:firingId "range:Otto|isFriendOf|Rory>Rory|isA|Person" ;
+    effortless-towns:kind effortless-towns:range ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Rory-isA-Person ;
+    effortless-towns:first effortless-towns:Otto-isFriendOf-Rory .
+
+effortless-towns:domain-Otto-isFriendOf-MsCarter-Otto-isA-Person a effortless-towns:Firings ;
+    erb:key "domain:Otto|isFriendOf|MsCarter>Otto|isA|Person" ;
+    effortless-towns:firingId "domain:Otto|isFriendOf|MsCarter>Otto|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-domain ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Otto-isA-Person ;
+    effortless-towns:first effortless-towns:Otto-isFriendOf-MsCarter .
+
+effortless-towns:range-Otto-isFriendOf-MsCarter-MsCarter-isA-Person a effortless-towns:Firings ;
+    erb:key "range:Otto|isFriendOf|MsCarter>MsCarter|isA|Person" ;
+    effortless-towns:firingId "range:Otto|isFriendOf|MsCarter>MsCarter|isA|Person" ;
+    effortless-towns:kind effortless-towns:range ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:MsCarter-isA-Person ;
+    effortless-towns:first effortless-towns:Otto-isFriendOf-MsCarter .
+
+effortless-towns:domain-Otto-isFriendOf-BremenElementary-Otto-isA-Person a effortless-towns:Firings ;
+    erb:key "domain:Otto|isFriendOf|BremenElementary>Otto|isA|Person" ;
+    effortless-towns:firingId "domain:Otto|isFriendOf|BremenElementary>Otto|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-domain ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Otto-isA-Person ;
+    effortless-towns:first effortless-towns:Otto-isFriendOf-BremenElementary .
+
+effortless-towns:range-Otto-isFriendOf-BremenElementary-BremenElementary-isA-Person a effortless-towns:Firings ;
+    erb:key "range:Otto|isFriendOf|BremenElementary>BremenElementary|isA|Person" ;
+    effortless-towns:firingId "range:Otto|isFriendOf|BremenElementary>BremenElementary|isA|Person" ;
+    effortless-towns:kind effortless-towns:range ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:BremenElementary-isA-Person ;
+    effortless-towns:first effortless-towns:Otto-isFriendOf-BremenElementary .
+
+effortless-towns:domain-Otto-isFriendOf-TownBandstand-Otto-isA-Person a effortless-towns:Firings ;
+    erb:key "domain:Otto|isFriendOf|TownBandstand>Otto|isA|Person" ;
+    effortless-towns:firingId "domain:Otto|isFriendOf|TownBandstand>Otto|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-domain ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Otto-isA-Person ;
+    effortless-towns:first effortless-towns:Otto-isFriendOf-TownBandstand .
+
+effortless-towns:range-Otto-isFriendOf-TownBandstand-TownBandstand-isA-Person a effortless-towns:Firings ;
+    erb:key "range:Otto|isFriendOf|TownBandstand>TownBandstand|isA|Person" ;
+    effortless-towns:firingId "range:Otto|isFriendOf|TownBandstand>TownBandstand|isA|Person" ;
+    effortless-towns:kind effortless-towns:range ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:TownBandstand-isA-Person ;
+    effortless-towns:first effortless-towns:Otto-isFriendOf-TownBandstand .
+
+effortless-towns:domain-Martin-isFriendOf-Otto-Martin-isA-Person a effortless-towns:Firings ;
+    erb:key "domain:Martin|isFriendOf|Otto>Martin|isA|Person" ;
+    effortless-towns:firingId "domain:Martin|isFriendOf|Otto>Martin|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-domain ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Martin-isA-Person ;
+    effortless-towns:first effortless-towns:Martin-isFriendOf-Otto .
+
+effortless-towns:range-Martin-isFriendOf-Otto-Otto-isA-Person a effortless-towns:Firings ;
+    erb:key "range:Martin|isFriendOf|Otto>Otto|isA|Person" ;
+    effortless-towns:firingId "range:Martin|isFriendOf|Otto>Otto|isA|Person" ;
+    effortless-towns:kind effortless-towns:range ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Otto-isA-Person ;
+    effortless-towns:first effortless-towns:Martin-isFriendOf-Otto .
+
+effortless-towns:domain-Martin-isFriendOf-Clara-Martin-isA-Person a effortless-towns:Firings ;
+    erb:key "domain:Martin|isFriendOf|Clara>Martin|isA|Person" ;
+    effortless-towns:firingId "domain:Martin|isFriendOf|Clara>Martin|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-domain ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Martin-isA-Person ;
+    effortless-towns:first effortless-towns:Martin-isFriendOf-Clara .
+
+effortless-towns:range-Martin-isFriendOf-Clara-Clara-isA-Person a effortless-towns:Firings ;
+    erb:key "range:Martin|isFriendOf|Clara>Clara|isA|Person" ;
+    effortless-towns:firingId "range:Martin|isFriendOf|Clara>Clara|isA|Person" ;
+    effortless-towns:kind effortless-towns:range ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Clara-isA-Person ;
+    effortless-towns:first effortless-towns:Martin-isFriendOf-Clara .
+
+effortless-towns:domain-Martin-isFriendOf-Donny-Martin-isA-Person a effortless-towns:Firings ;
+    erb:key "domain:Martin|isFriendOf|Donny>Martin|isA|Person" ;
+    effortless-towns:firingId "domain:Martin|isFriendOf|Donny>Martin|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-domain ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Martin-isA-Person ;
+    effortless-towns:first effortless-towns:Martin-isFriendOf-Donny .
+
+effortless-towns:range-Martin-isFriendOf-Donny-Donny-isA-Person a effortless-towns:Firings ;
+    erb:key "range:Martin|isFriendOf|Donny>Donny|isA|Person" ;
+    effortless-towns:firingId "range:Martin|isFriendOf|Donny>Donny|isA|Person" ;
+    effortless-towns:kind effortless-towns:range ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Donny-isA-Person ;
+    effortless-towns:first effortless-towns:Martin-isFriendOf-Donny .
+
+effortless-towns:domain-Martin-isFriendOf-Dax-Martin-isA-Person a effortless-towns:Firings ;
+    erb:key "domain:Martin|isFriendOf|Dax>Martin|isA|Person" ;
+    effortless-towns:firingId "domain:Martin|isFriendOf|Dax>Martin|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-domain ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Martin-isA-Person ;
+    effortless-towns:first effortless-towns:Martin-isFriendOf-Dax .
+
+effortless-towns:range-Martin-isFriendOf-Dax-Dax-isA-Person a effortless-towns:Firings ;
+    erb:key "range:Martin|isFriendOf|Dax>Dax|isA|Person" ;
+    effortless-towns:firingId "range:Martin|isFriendOf|Dax>Dax|isA|Person" ;
+    effortless-towns:kind effortless-towns:range ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Dax-isA-Person ;
+    effortless-towns:first effortless-towns:Martin-isFriendOf-Dax .
+
+effortless-towns:domain-Martin-isFriendOf-Cleo-Martin-isA-Person a effortless-towns:Firings ;
+    erb:key "domain:Martin|isFriendOf|Cleo>Martin|isA|Person" ;
+    effortless-towns:firingId "domain:Martin|isFriendOf|Cleo>Martin|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-domain ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Martin-isA-Person ;
+    effortless-towns:first effortless-towns:Martin-isFriendOf-Cleo .
+
+effortless-towns:range-Martin-isFriendOf-Cleo-Cleo-isA-Person a effortless-towns:Firings ;
+    erb:key "range:Martin|isFriendOf|Cleo>Cleo|isA|Person" ;
+    effortless-towns:firingId "range:Martin|isFriendOf|Cleo>Cleo|isA|Person" ;
+    effortless-towns:kind effortless-towns:range ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Cleo-isA-Person ;
+    effortless-towns:first effortless-towns:Martin-isFriendOf-Cleo .
+
+effortless-towns:domain-Martin-isFriendOf-Rory-Martin-isA-Person a effortless-towns:Firings ;
+    erb:key "domain:Martin|isFriendOf|Rory>Martin|isA|Person" ;
+    effortless-towns:firingId "domain:Martin|isFriendOf|Rory>Martin|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-domain ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Martin-isA-Person ;
+    effortless-towns:first effortless-towns:Martin-isFriendOf-Rory .
+
+effortless-towns:range-Martin-isFriendOf-Rory-Rory-isA-Person a effortless-towns:Firings ;
+    erb:key "range:Martin|isFriendOf|Rory>Rory|isA|Person" ;
+    effortless-towns:firingId "range:Martin|isFriendOf|Rory>Rory|isA|Person" ;
+    effortless-towns:kind effortless-towns:range ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Rory-isA-Person ;
+    effortless-towns:first effortless-towns:Martin-isFriendOf-Rory .
+
+effortless-towns:domain-Martin-isFriendOf-MsCarter-Martin-isA-Person a effortless-towns:Firings ;
+    erb:key "domain:Martin|isFriendOf|MsCarter>Martin|isA|Person" ;
+    effortless-towns:firingId "domain:Martin|isFriendOf|MsCarter>Martin|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-domain ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Martin-isA-Person ;
+    effortless-towns:first effortless-towns:Martin-isFriendOf-MsCarter .
+
+effortless-towns:range-Martin-isFriendOf-MsCarter-MsCarter-isA-Person a effortless-towns:Firings ;
+    erb:key "range:Martin|isFriendOf|MsCarter>MsCarter|isA|Person" ;
+    effortless-towns:firingId "range:Martin|isFriendOf|MsCarter>MsCarter|isA|Person" ;
+    effortless-towns:kind effortless-towns:range ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:MsCarter-isA-Person ;
+    effortless-towns:first effortless-towns:Martin-isFriendOf-MsCarter .
+
+effortless-towns:domain-Martin-isFriendOf-BremenElementary-Martin-isA-Person a effortless-towns:Firings ;
+    erb:key "domain:Martin|isFriendOf|BremenElementary>Martin|isA|Person" ;
+    effortless-towns:firingId "domain:Martin|isFriendOf|BremenElementary>Martin|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-domain ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Martin-isA-Person ;
+    effortless-towns:first effortless-towns:Martin-isFriendOf-BremenElementary .
+
+effortless-towns:range-Martin-isFriendOf-BremenElementary-BremenElementary-isA-Person a effortless-towns:Firings ;
+    erb:key "range:Martin|isFriendOf|BremenElementary>BremenElementary|isA|Person" ;
+    effortless-towns:firingId "range:Martin|isFriendOf|BremenElementary>BremenElementary|isA|Person" ;
+    effortless-towns:kind effortless-towns:range ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:BremenElementary-isA-Person ;
+    effortless-towns:first effortless-towns:Martin-isFriendOf-BremenElementary .
+
+effortless-towns:domain-Martin-isFriendOf-TownBandstand-Martin-isA-Person a effortless-towns:Firings ;
+    erb:key "domain:Martin|isFriendOf|TownBandstand>Martin|isA|Person" ;
+    effortless-towns:firingId "domain:Martin|isFriendOf|TownBandstand>Martin|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-domain ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Martin-isA-Person ;
+    effortless-towns:first effortless-towns:Martin-isFriendOf-TownBandstand .
+
+effortless-towns:range-Martin-isFriendOf-TownBandstand-TownBandstand-isA-Person a effortless-towns:Firings ;
+    erb:key "range:Martin|isFriendOf|TownBandstand>TownBandstand|isA|Person" ;
+    effortless-towns:firingId "range:Martin|isFriendOf|TownBandstand>TownBandstand|isA|Person" ;
+    effortless-towns:kind effortless-towns:range ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:TownBandstand-isA-Person ;
+    effortless-towns:first effortless-towns:Martin-isFriendOf-TownBandstand .
+
+effortless-towns:domain-Clara-isFriendOf-Otto-Clara-isA-Person a effortless-towns:Firings ;
+    erb:key "domain:Clara|isFriendOf|Otto>Clara|isA|Person" ;
+    effortless-towns:firingId "domain:Clara|isFriendOf|Otto>Clara|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-domain ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Clara-isA-Person ;
+    effortless-towns:first effortless-towns:Clara-isFriendOf-Otto .
+
+effortless-towns:range-Clara-isFriendOf-Otto-Otto-isA-Person a effortless-towns:Firings ;
+    erb:key "range:Clara|isFriendOf|Otto>Otto|isA|Person" ;
+    effortless-towns:firingId "range:Clara|isFriendOf|Otto>Otto|isA|Person" ;
+    effortless-towns:kind effortless-towns:range ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Otto-isA-Person ;
+    effortless-towns:first effortless-towns:Clara-isFriendOf-Otto .
+
+effortless-towns:domain-Clara-isFriendOf-Martin-Clara-isA-Person a effortless-towns:Firings ;
+    erb:key "domain:Clara|isFriendOf|Martin>Clara|isA|Person" ;
+    effortless-towns:firingId "domain:Clara|isFriendOf|Martin>Clara|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-domain ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Clara-isA-Person ;
+    effortless-towns:first effortless-towns:Clara-isFriendOf-Martin .
+
+effortless-towns:range-Clara-isFriendOf-Martin-Martin-isA-Person a effortless-towns:Firings ;
+    erb:key "range:Clara|isFriendOf|Martin>Martin|isA|Person" ;
+    effortless-towns:firingId "range:Clara|isFriendOf|Martin>Martin|isA|Person" ;
+    effortless-towns:kind effortless-towns:range ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Martin-isA-Person ;
+    effortless-towns:first effortless-towns:Clara-isFriendOf-Martin .
+
+effortless-towns:domain-Clara-isFriendOf-Donny-Clara-isA-Person a effortless-towns:Firings ;
+    erb:key "domain:Clara|isFriendOf|Donny>Clara|isA|Person" ;
+    effortless-towns:firingId "domain:Clara|isFriendOf|Donny>Clara|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-domain ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Clara-isA-Person ;
+    effortless-towns:first effortless-towns:Clara-isFriendOf-Donny .
+
+effortless-towns:range-Clara-isFriendOf-Donny-Donny-isA-Person a effortless-towns:Firings ;
+    erb:key "range:Clara|isFriendOf|Donny>Donny|isA|Person" ;
+    effortless-towns:firingId "range:Clara|isFriendOf|Donny>Donny|isA|Person" ;
+    effortless-towns:kind effortless-towns:range ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Donny-isA-Person ;
+    effortless-towns:first effortless-towns:Clara-isFriendOf-Donny .
+
+effortless-towns:domain-Clara-isFriendOf-Dax-Clara-isA-Person a effortless-towns:Firings ;
+    erb:key "domain:Clara|isFriendOf|Dax>Clara|isA|Person" ;
+    effortless-towns:firingId "domain:Clara|isFriendOf|Dax>Clara|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-domain ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Clara-isA-Person ;
+    effortless-towns:first effortless-towns:Clara-isFriendOf-Dax .
+
+effortless-towns:range-Clara-isFriendOf-Dax-Dax-isA-Person a effortless-towns:Firings ;
+    erb:key "range:Clara|isFriendOf|Dax>Dax|isA|Person" ;
+    effortless-towns:firingId "range:Clara|isFriendOf|Dax>Dax|isA|Person" ;
+    effortless-towns:kind effortless-towns:range ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Dax-isA-Person ;
+    effortless-towns:first effortless-towns:Clara-isFriendOf-Dax .
+
+effortless-towns:domain-Clara-isFriendOf-Cleo-Clara-isA-Person a effortless-towns:Firings ;
+    erb:key "domain:Clara|isFriendOf|Cleo>Clara|isA|Person" ;
+    effortless-towns:firingId "domain:Clara|isFriendOf|Cleo>Clara|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-domain ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Clara-isA-Person ;
+    effortless-towns:first effortless-towns:Clara-isFriendOf-Cleo .
+
+effortless-towns:range-Clara-isFriendOf-Cleo-Cleo-isA-Person a effortless-towns:Firings ;
+    erb:key "range:Clara|isFriendOf|Cleo>Cleo|isA|Person" ;
+    effortless-towns:firingId "range:Clara|isFriendOf|Cleo>Cleo|isA|Person" ;
+    effortless-towns:kind effortless-towns:range ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Cleo-isA-Person ;
+    effortless-towns:first effortless-towns:Clara-isFriendOf-Cleo .
+
+effortless-towns:domain-Clara-isFriendOf-Rory-Clara-isA-Person a effortless-towns:Firings ;
+    erb:key "domain:Clara|isFriendOf|Rory>Clara|isA|Person" ;
+    effortless-towns:firingId "domain:Clara|isFriendOf|Rory>Clara|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-domain ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Clara-isA-Person ;
+    effortless-towns:first effortless-towns:Clara-isFriendOf-Rory .
+
+effortless-towns:range-Clara-isFriendOf-Rory-Rory-isA-Person a effortless-towns:Firings ;
+    erb:key "range:Clara|isFriendOf|Rory>Rory|isA|Person" ;
+    effortless-towns:firingId "range:Clara|isFriendOf|Rory>Rory|isA|Person" ;
+    effortless-towns:kind effortless-towns:range ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Rory-isA-Person ;
+    effortless-towns:first effortless-towns:Clara-isFriendOf-Rory .
+
+effortless-towns:domain-Clara-isFriendOf-MsCarter-Clara-isA-Person a effortless-towns:Firings ;
+    erb:key "domain:Clara|isFriendOf|MsCarter>Clara|isA|Person" ;
+    effortless-towns:firingId "domain:Clara|isFriendOf|MsCarter>Clara|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-domain ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Clara-isA-Person ;
+    effortless-towns:first effortless-towns:Clara-isFriendOf-MsCarter .
+
+effortless-towns:range-Clara-isFriendOf-MsCarter-MsCarter-isA-Person a effortless-towns:Firings ;
+    erb:key "range:Clara|isFriendOf|MsCarter>MsCarter|isA|Person" ;
+    effortless-towns:firingId "range:Clara|isFriendOf|MsCarter>MsCarter|isA|Person" ;
+    effortless-towns:kind effortless-towns:range ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:MsCarter-isA-Person ;
+    effortless-towns:first effortless-towns:Clara-isFriendOf-MsCarter .
+
+effortless-towns:domain-Clara-isFriendOf-BremenElementary-Clara-isA-Person a effortless-towns:Firings ;
+    erb:key "domain:Clara|isFriendOf|BremenElementary>Clara|isA|Person" ;
+    effortless-towns:firingId "domain:Clara|isFriendOf|BremenElementary>Clara|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-domain ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Clara-isA-Person ;
+    effortless-towns:first effortless-towns:Clara-isFriendOf-BremenElementary .
+
+effortless-towns:range-Clara-isFriendOf-BremenElementary-BremenElementary-isA-Person a effortless-towns:Firings ;
+    erb:key "range:Clara|isFriendOf|BremenElementary>BremenElementary|isA|Person" ;
+    effortless-towns:firingId "range:Clara|isFriendOf|BremenElementary>BremenElementary|isA|Person" ;
+    effortless-towns:kind effortless-towns:range ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:BremenElementary-isA-Person ;
+    effortless-towns:first effortless-towns:Clara-isFriendOf-BremenElementary .
+
+effortless-towns:domain-Clara-isFriendOf-TownBandstand-Clara-isA-Person a effortless-towns:Firings ;
+    erb:key "domain:Clara|isFriendOf|TownBandstand>Clara|isA|Person" ;
+    effortless-towns:firingId "domain:Clara|isFriendOf|TownBandstand>Clara|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-domain ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Clara-isA-Person ;
+    effortless-towns:first effortless-towns:Clara-isFriendOf-TownBandstand .
+
+effortless-towns:range-Clara-isFriendOf-TownBandstand-TownBandstand-isA-Person a effortless-towns:Firings ;
+    erb:key "range:Clara|isFriendOf|TownBandstand>TownBandstand|isA|Person" ;
+    effortless-towns:firingId "range:Clara|isFriendOf|TownBandstand>TownBandstand|isA|Person" ;
+    effortless-towns:kind effortless-towns:range ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:TownBandstand-isA-Person ;
+    effortless-towns:first effortless-towns:Clara-isFriendOf-TownBandstand .
+
+effortless-towns:domain-Donny-isFriendOf-Otto-Donny-isA-Person a effortless-towns:Firings ;
+    erb:key "domain:Donny|isFriendOf|Otto>Donny|isA|Person" ;
+    effortless-towns:firingId "domain:Donny|isFriendOf|Otto>Donny|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-domain ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Donny-isA-Person ;
+    effortless-towns:first effortless-towns:Donny-isFriendOf-Otto .
+
+effortless-towns:range-Donny-isFriendOf-Otto-Otto-isA-Person a effortless-towns:Firings ;
+    erb:key "range:Donny|isFriendOf|Otto>Otto|isA|Person" ;
+    effortless-towns:firingId "range:Donny|isFriendOf|Otto>Otto|isA|Person" ;
+    effortless-towns:kind effortless-towns:range ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Otto-isA-Person ;
+    effortless-towns:first effortless-towns:Donny-isFriendOf-Otto .
+
+effortless-towns:domain-Donny-isFriendOf-Martin-Donny-isA-Person a effortless-towns:Firings ;
+    erb:key "domain:Donny|isFriendOf|Martin>Donny|isA|Person" ;
+    effortless-towns:firingId "domain:Donny|isFriendOf|Martin>Donny|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-domain ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Donny-isA-Person ;
+    effortless-towns:first effortless-towns:Donny-isFriendOf-Martin .
+
+effortless-towns:range-Donny-isFriendOf-Martin-Martin-isA-Person a effortless-towns:Firings ;
+    erb:key "range:Donny|isFriendOf|Martin>Martin|isA|Person" ;
+    effortless-towns:firingId "range:Donny|isFriendOf|Martin>Martin|isA|Person" ;
+    effortless-towns:kind effortless-towns:range ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Martin-isA-Person ;
+    effortless-towns:first effortless-towns:Donny-isFriendOf-Martin .
+
+effortless-towns:domain-Donny-isFriendOf-Clara-Donny-isA-Person a effortless-towns:Firings ;
+    erb:key "domain:Donny|isFriendOf|Clara>Donny|isA|Person" ;
+    effortless-towns:firingId "domain:Donny|isFriendOf|Clara>Donny|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-domain ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Donny-isA-Person ;
+    effortless-towns:first effortless-towns:Donny-isFriendOf-Clara .
+
+effortless-towns:range-Donny-isFriendOf-Clara-Clara-isA-Person a effortless-towns:Firings ;
+    erb:key "range:Donny|isFriendOf|Clara>Clara|isA|Person" ;
+    effortless-towns:firingId "range:Donny|isFriendOf|Clara>Clara|isA|Person" ;
+    effortless-towns:kind effortless-towns:range ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Clara-isA-Person ;
+    effortless-towns:first effortless-towns:Donny-isFriendOf-Clara .
+
+effortless-towns:domain-Donny-isFriendOf-Dax-Donny-isA-Person a effortless-towns:Firings ;
+    erb:key "domain:Donny|isFriendOf|Dax>Donny|isA|Person" ;
+    effortless-towns:firingId "domain:Donny|isFriendOf|Dax>Donny|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-domain ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Donny-isA-Person ;
+    effortless-towns:first effortless-towns:Donny-isFriendOf-Dax .
+
+effortless-towns:range-Donny-isFriendOf-Dax-Dax-isA-Person a effortless-towns:Firings ;
+    erb:key "range:Donny|isFriendOf|Dax>Dax|isA|Person" ;
+    effortless-towns:firingId "range:Donny|isFriendOf|Dax>Dax|isA|Person" ;
+    effortless-towns:kind effortless-towns:range ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Dax-isA-Person ;
+    effortless-towns:first effortless-towns:Donny-isFriendOf-Dax .
+
+effortless-towns:domain-Donny-isFriendOf-Cleo-Donny-isA-Person a effortless-towns:Firings ;
+    erb:key "domain:Donny|isFriendOf|Cleo>Donny|isA|Person" ;
+    effortless-towns:firingId "domain:Donny|isFriendOf|Cleo>Donny|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-domain ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Donny-isA-Person ;
+    effortless-towns:first effortless-towns:Donny-isFriendOf-Cleo .
+
+effortless-towns:range-Donny-isFriendOf-Cleo-Cleo-isA-Person a effortless-towns:Firings ;
+    erb:key "range:Donny|isFriendOf|Cleo>Cleo|isA|Person" ;
+    effortless-towns:firingId "range:Donny|isFriendOf|Cleo>Cleo|isA|Person" ;
+    effortless-towns:kind effortless-towns:range ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Cleo-isA-Person ;
+    effortless-towns:first effortless-towns:Donny-isFriendOf-Cleo .
+
+effortless-towns:domain-Donny-isFriendOf-Rory-Donny-isA-Person a effortless-towns:Firings ;
+    erb:key "domain:Donny|isFriendOf|Rory>Donny|isA|Person" ;
+    effortless-towns:firingId "domain:Donny|isFriendOf|Rory>Donny|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-domain ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Donny-isA-Person ;
+    effortless-towns:first effortless-towns:Donny-isFriendOf-Rory .
+
+effortless-towns:range-Donny-isFriendOf-Rory-Rory-isA-Person a effortless-towns:Firings ;
+    erb:key "range:Donny|isFriendOf|Rory>Rory|isA|Person" ;
+    effortless-towns:firingId "range:Donny|isFriendOf|Rory>Rory|isA|Person" ;
+    effortless-towns:kind effortless-towns:range ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Rory-isA-Person ;
+    effortless-towns:first effortless-towns:Donny-isFriendOf-Rory .
+
+effortless-towns:domain-Donny-isFriendOf-MsCarter-Donny-isA-Person a effortless-towns:Firings ;
+    erb:key "domain:Donny|isFriendOf|MsCarter>Donny|isA|Person" ;
+    effortless-towns:firingId "domain:Donny|isFriendOf|MsCarter>Donny|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-domain ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Donny-isA-Person ;
+    effortless-towns:first effortless-towns:Donny-isFriendOf-MsCarter .
+
+effortless-towns:range-Donny-isFriendOf-MsCarter-MsCarter-isA-Person a effortless-towns:Firings ;
+    erb:key "range:Donny|isFriendOf|MsCarter>MsCarter|isA|Person" ;
+    effortless-towns:firingId "range:Donny|isFriendOf|MsCarter>MsCarter|isA|Person" ;
+    effortless-towns:kind effortless-towns:range ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:MsCarter-isA-Person ;
+    effortless-towns:first effortless-towns:Donny-isFriendOf-MsCarter .
+
+effortless-towns:domain-Donny-isFriendOf-BremenElementary-Donny-isA-Person a effortless-towns:Firings ;
+    erb:key "domain:Donny|isFriendOf|BremenElementary>Donny|isA|Person" ;
+    effortless-towns:firingId "domain:Donny|isFriendOf|BremenElementary>Donny|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-domain ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Donny-isA-Person ;
+    effortless-towns:first effortless-towns:Donny-isFriendOf-BremenElementary .
+
+effortless-towns:range-Donny-isFriendOf-BremenElementary-BremenElementary-isA-Person a effortless-towns:Firings ;
+    erb:key "range:Donny|isFriendOf|BremenElementary>BremenElementary|isA|Person" ;
+    effortless-towns:firingId "range:Donny|isFriendOf|BremenElementary>BremenElementary|isA|Person" ;
+    effortless-towns:kind effortless-towns:range ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:BremenElementary-isA-Person ;
+    effortless-towns:first effortless-towns:Donny-isFriendOf-BremenElementary .
+
+effortless-towns:domain-Donny-isFriendOf-TownBandstand-Donny-isA-Person a effortless-towns:Firings ;
+    erb:key "domain:Donny|isFriendOf|TownBandstand>Donny|isA|Person" ;
+    effortless-towns:firingId "domain:Donny|isFriendOf|TownBandstand>Donny|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-domain ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Donny-isA-Person ;
+    effortless-towns:first effortless-towns:Donny-isFriendOf-TownBandstand .
+
+effortless-towns:range-Donny-isFriendOf-TownBandstand-TownBandstand-isA-Person a effortless-towns:Firings ;
+    erb:key "range:Donny|isFriendOf|TownBandstand>TownBandstand|isA|Person" ;
+    effortless-towns:firingId "range:Donny|isFriendOf|TownBandstand>TownBandstand|isA|Person" ;
+    effortless-towns:kind effortless-towns:range ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:TownBandstand-isA-Person ;
+    effortless-towns:first effortless-towns:Donny-isFriendOf-TownBandstand .
+
+effortless-towns:domain-Dax-isFriendOf-Otto-Dax-isA-Person a effortless-towns:Firings ;
+    erb:key "domain:Dax|isFriendOf|Otto>Dax|isA|Person" ;
+    effortless-towns:firingId "domain:Dax|isFriendOf|Otto>Dax|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-domain ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Dax-isA-Person ;
+    effortless-towns:first effortless-towns:Dax-isFriendOf-Otto .
+
+effortless-towns:range-Dax-isFriendOf-Otto-Otto-isA-Person a effortless-towns:Firings ;
+    erb:key "range:Dax|isFriendOf|Otto>Otto|isA|Person" ;
+    effortless-towns:firingId "range:Dax|isFriendOf|Otto>Otto|isA|Person" ;
+    effortless-towns:kind effortless-towns:range ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Otto-isA-Person ;
+    effortless-towns:first effortless-towns:Dax-isFriendOf-Otto .
+
+effortless-towns:domain-Dax-isFriendOf-Martin-Dax-isA-Person a effortless-towns:Firings ;
+    erb:key "domain:Dax|isFriendOf|Martin>Dax|isA|Person" ;
+    effortless-towns:firingId "domain:Dax|isFriendOf|Martin>Dax|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-domain ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Dax-isA-Person ;
+    effortless-towns:first effortless-towns:Dax-isFriendOf-Martin .
+
+effortless-towns:range-Dax-isFriendOf-Martin-Martin-isA-Person a effortless-towns:Firings ;
+    erb:key "range:Dax|isFriendOf|Martin>Martin|isA|Person" ;
+    effortless-towns:firingId "range:Dax|isFriendOf|Martin>Martin|isA|Person" ;
+    effortless-towns:kind effortless-towns:range ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Martin-isA-Person ;
+    effortless-towns:first effortless-towns:Dax-isFriendOf-Martin .
+
+effortless-towns:domain-Dax-isFriendOf-Clara-Dax-isA-Person a effortless-towns:Firings ;
+    erb:key "domain:Dax|isFriendOf|Clara>Dax|isA|Person" ;
+    effortless-towns:firingId "domain:Dax|isFriendOf|Clara>Dax|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-domain ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Dax-isA-Person ;
+    effortless-towns:first effortless-towns:Dax-isFriendOf-Clara .
+
+effortless-towns:range-Dax-isFriendOf-Clara-Clara-isA-Person a effortless-towns:Firings ;
+    erb:key "range:Dax|isFriendOf|Clara>Clara|isA|Person" ;
+    effortless-towns:firingId "range:Dax|isFriendOf|Clara>Clara|isA|Person" ;
+    effortless-towns:kind effortless-towns:range ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Clara-isA-Person ;
+    effortless-towns:first effortless-towns:Dax-isFriendOf-Clara .
+
+effortless-towns:domain-Dax-isFriendOf-Donny-Dax-isA-Person a effortless-towns:Firings ;
+    erb:key "domain:Dax|isFriendOf|Donny>Dax|isA|Person" ;
+    effortless-towns:firingId "domain:Dax|isFriendOf|Donny>Dax|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-domain ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Dax-isA-Person ;
+    effortless-towns:first effortless-towns:Dax-isFriendOf-Donny .
+
+effortless-towns:range-Dax-isFriendOf-Donny-Donny-isA-Person a effortless-towns:Firings ;
+    erb:key "range:Dax|isFriendOf|Donny>Donny|isA|Person" ;
+    effortless-towns:firingId "range:Dax|isFriendOf|Donny>Donny|isA|Person" ;
+    effortless-towns:kind effortless-towns:range ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Donny-isA-Person ;
+    effortless-towns:first effortless-towns:Dax-isFriendOf-Donny .
+
+effortless-towns:domain-Dax-isFriendOf-Cleo-Dax-isA-Person a effortless-towns:Firings ;
+    erb:key "domain:Dax|isFriendOf|Cleo>Dax|isA|Person" ;
+    effortless-towns:firingId "domain:Dax|isFriendOf|Cleo>Dax|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-domain ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Dax-isA-Person ;
+    effortless-towns:first effortless-towns:Dax-isFriendOf-Cleo .
+
+effortless-towns:range-Dax-isFriendOf-Cleo-Cleo-isA-Person a effortless-towns:Firings ;
+    erb:key "range:Dax|isFriendOf|Cleo>Cleo|isA|Person" ;
+    effortless-towns:firingId "range:Dax|isFriendOf|Cleo>Cleo|isA|Person" ;
+    effortless-towns:kind effortless-towns:range ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Cleo-isA-Person ;
+    effortless-towns:first effortless-towns:Dax-isFriendOf-Cleo .
+
+effortless-towns:domain-Dax-isFriendOf-Rory-Dax-isA-Person a effortless-towns:Firings ;
+    erb:key "domain:Dax|isFriendOf|Rory>Dax|isA|Person" ;
+    effortless-towns:firingId "domain:Dax|isFriendOf|Rory>Dax|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-domain ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Dax-isA-Person ;
+    effortless-towns:first effortless-towns:Dax-isFriendOf-Rory .
+
+effortless-towns:range-Dax-isFriendOf-Rory-Rory-isA-Person a effortless-towns:Firings ;
+    erb:key "range:Dax|isFriendOf|Rory>Rory|isA|Person" ;
+    effortless-towns:firingId "range:Dax|isFriendOf|Rory>Rory|isA|Person" ;
+    effortless-towns:kind effortless-towns:range ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Rory-isA-Person ;
+    effortless-towns:first effortless-towns:Dax-isFriendOf-Rory .
+
+effortless-towns:domain-Dax-isFriendOf-MsCarter-Dax-isA-Person a effortless-towns:Firings ;
+    erb:key "domain:Dax|isFriendOf|MsCarter>Dax|isA|Person" ;
+    effortless-towns:firingId "domain:Dax|isFriendOf|MsCarter>Dax|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-domain ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Dax-isA-Person ;
+    effortless-towns:first effortless-towns:Dax-isFriendOf-MsCarter .
+
+effortless-towns:range-Dax-isFriendOf-MsCarter-MsCarter-isA-Person a effortless-towns:Firings ;
+    erb:key "range:Dax|isFriendOf|MsCarter>MsCarter|isA|Person" ;
+    effortless-towns:firingId "range:Dax|isFriendOf|MsCarter>MsCarter|isA|Person" ;
+    effortless-towns:kind effortless-towns:range ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:MsCarter-isA-Person ;
+    effortless-towns:first effortless-towns:Dax-isFriendOf-MsCarter .
+
+effortless-towns:domain-Dax-isFriendOf-BremenElementary-Dax-isA-Person a effortless-towns:Firings ;
+    erb:key "domain:Dax|isFriendOf|BremenElementary>Dax|isA|Person" ;
+    effortless-towns:firingId "domain:Dax|isFriendOf|BremenElementary>Dax|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-domain ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Dax-isA-Person ;
+    effortless-towns:first effortless-towns:Dax-isFriendOf-BremenElementary .
+
+effortless-towns:range-Dax-isFriendOf-BremenElementary-BremenElementary-isA-Person a effortless-towns:Firings ;
+    erb:key "range:Dax|isFriendOf|BremenElementary>BremenElementary|isA|Person" ;
+    effortless-towns:firingId "range:Dax|isFriendOf|BremenElementary>BremenElementary|isA|Person" ;
+    effortless-towns:kind effortless-towns:range ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:BremenElementary-isA-Person ;
+    effortless-towns:first effortless-towns:Dax-isFriendOf-BremenElementary .
+
+effortless-towns:domain-Dax-isFriendOf-TownBandstand-Dax-isA-Person a effortless-towns:Firings ;
+    erb:key "domain:Dax|isFriendOf|TownBandstand>Dax|isA|Person" ;
+    effortless-towns:firingId "domain:Dax|isFriendOf|TownBandstand>Dax|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-domain ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Dax-isA-Person ;
+    effortless-towns:first effortless-towns:Dax-isFriendOf-TownBandstand .
+
+effortless-towns:range-Dax-isFriendOf-TownBandstand-TownBandstand-isA-Person a effortless-towns:Firings ;
+    erb:key "range:Dax|isFriendOf|TownBandstand>TownBandstand|isA|Person" ;
+    effortless-towns:firingId "range:Dax|isFriendOf|TownBandstand>TownBandstand|isA|Person" ;
+    effortless-towns:kind effortless-towns:range ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:TownBandstand-isA-Person ;
+    effortless-towns:first effortless-towns:Dax-isFriendOf-TownBandstand .
+
+effortless-towns:domain-Cleo-isFriendOf-Otto-Cleo-isA-Person a effortless-towns:Firings ;
+    erb:key "domain:Cleo|isFriendOf|Otto>Cleo|isA|Person" ;
+    effortless-towns:firingId "domain:Cleo|isFriendOf|Otto>Cleo|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-domain ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Cleo-isA-Person ;
+    effortless-towns:first effortless-towns:Cleo-isFriendOf-Otto .
+
+effortless-towns:range-Cleo-isFriendOf-Otto-Otto-isA-Person a effortless-towns:Firings ;
+    erb:key "range:Cleo|isFriendOf|Otto>Otto|isA|Person" ;
+    effortless-towns:firingId "range:Cleo|isFriendOf|Otto>Otto|isA|Person" ;
+    effortless-towns:kind effortless-towns:range ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Otto-isA-Person ;
+    effortless-towns:first effortless-towns:Cleo-isFriendOf-Otto .
+
+effortless-towns:domain-Cleo-isFriendOf-Martin-Cleo-isA-Person a effortless-towns:Firings ;
+    erb:key "domain:Cleo|isFriendOf|Martin>Cleo|isA|Person" ;
+    effortless-towns:firingId "domain:Cleo|isFriendOf|Martin>Cleo|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-domain ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Cleo-isA-Person ;
+    effortless-towns:first effortless-towns:Cleo-isFriendOf-Martin .
+
+effortless-towns:range-Cleo-isFriendOf-Martin-Martin-isA-Person a effortless-towns:Firings ;
+    erb:key "range:Cleo|isFriendOf|Martin>Martin|isA|Person" ;
+    effortless-towns:firingId "range:Cleo|isFriendOf|Martin>Martin|isA|Person" ;
+    effortless-towns:kind effortless-towns:range ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Martin-isA-Person ;
+    effortless-towns:first effortless-towns:Cleo-isFriendOf-Martin .
+
+effortless-towns:domain-Cleo-isFriendOf-Clara-Cleo-isA-Person a effortless-towns:Firings ;
+    erb:key "domain:Cleo|isFriendOf|Clara>Cleo|isA|Person" ;
+    effortless-towns:firingId "domain:Cleo|isFriendOf|Clara>Cleo|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-domain ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Cleo-isA-Person ;
+    effortless-towns:first effortless-towns:Cleo-isFriendOf-Clara .
+
+effortless-towns:range-Cleo-isFriendOf-Clara-Clara-isA-Person a effortless-towns:Firings ;
+    erb:key "range:Cleo|isFriendOf|Clara>Clara|isA|Person" ;
+    effortless-towns:firingId "range:Cleo|isFriendOf|Clara>Clara|isA|Person" ;
+    effortless-towns:kind effortless-towns:range ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Clara-isA-Person ;
+    effortless-towns:first effortless-towns:Cleo-isFriendOf-Clara .
+
+effortless-towns:domain-Cleo-isFriendOf-Donny-Cleo-isA-Person a effortless-towns:Firings ;
+    erb:key "domain:Cleo|isFriendOf|Donny>Cleo|isA|Person" ;
+    effortless-towns:firingId "domain:Cleo|isFriendOf|Donny>Cleo|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-domain ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Cleo-isA-Person ;
+    effortless-towns:first effortless-towns:Cleo-isFriendOf-Donny .
+
+effortless-towns:range-Cleo-isFriendOf-Donny-Donny-isA-Person a effortless-towns:Firings ;
+    erb:key "range:Cleo|isFriendOf|Donny>Donny|isA|Person" ;
+    effortless-towns:firingId "range:Cleo|isFriendOf|Donny>Donny|isA|Person" ;
+    effortless-towns:kind effortless-towns:range ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Donny-isA-Person ;
+    effortless-towns:first effortless-towns:Cleo-isFriendOf-Donny .
+
+effortless-towns:domain-Cleo-isFriendOf-Dax-Cleo-isA-Person a effortless-towns:Firings ;
+    erb:key "domain:Cleo|isFriendOf|Dax>Cleo|isA|Person" ;
+    effortless-towns:firingId "domain:Cleo|isFriendOf|Dax>Cleo|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-domain ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Cleo-isA-Person ;
+    effortless-towns:first effortless-towns:Cleo-isFriendOf-Dax .
+
+effortless-towns:range-Cleo-isFriendOf-Dax-Dax-isA-Person a effortless-towns:Firings ;
+    erb:key "range:Cleo|isFriendOf|Dax>Dax|isA|Person" ;
+    effortless-towns:firingId "range:Cleo|isFriendOf|Dax>Dax|isA|Person" ;
+    effortless-towns:kind effortless-towns:range ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Dax-isA-Person ;
+    effortless-towns:first effortless-towns:Cleo-isFriendOf-Dax .
+
+effortless-towns:domain-Cleo-isFriendOf-Rory-Cleo-isA-Person a effortless-towns:Firings ;
+    erb:key "domain:Cleo|isFriendOf|Rory>Cleo|isA|Person" ;
+    effortless-towns:firingId "domain:Cleo|isFriendOf|Rory>Cleo|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-domain ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Cleo-isA-Person ;
+    effortless-towns:first effortless-towns:Cleo-isFriendOf-Rory .
+
+effortless-towns:range-Cleo-isFriendOf-Rory-Rory-isA-Person a effortless-towns:Firings ;
+    erb:key "range:Cleo|isFriendOf|Rory>Rory|isA|Person" ;
+    effortless-towns:firingId "range:Cleo|isFriendOf|Rory>Rory|isA|Person" ;
+    effortless-towns:kind effortless-towns:range ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Rory-isA-Person ;
+    effortless-towns:first effortless-towns:Cleo-isFriendOf-Rory .
+
+effortless-towns:domain-Cleo-isFriendOf-MsCarter-Cleo-isA-Person a effortless-towns:Firings ;
+    erb:key "domain:Cleo|isFriendOf|MsCarter>Cleo|isA|Person" ;
+    effortless-towns:firingId "domain:Cleo|isFriendOf|MsCarter>Cleo|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-domain ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Cleo-isA-Person ;
+    effortless-towns:first effortless-towns:Cleo-isFriendOf-MsCarter .
+
+effortless-towns:range-Cleo-isFriendOf-MsCarter-MsCarter-isA-Person a effortless-towns:Firings ;
+    erb:key "range:Cleo|isFriendOf|MsCarter>MsCarter|isA|Person" ;
+    effortless-towns:firingId "range:Cleo|isFriendOf|MsCarter>MsCarter|isA|Person" ;
+    effortless-towns:kind effortless-towns:range ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:MsCarter-isA-Person ;
+    effortless-towns:first effortless-towns:Cleo-isFriendOf-MsCarter .
+
+effortless-towns:domain-Cleo-isFriendOf-BremenElementary-Cleo-isA-Person a effortless-towns:Firings ;
+    erb:key "domain:Cleo|isFriendOf|BremenElementary>Cleo|isA|Person" ;
+    effortless-towns:firingId "domain:Cleo|isFriendOf|BremenElementary>Cleo|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-domain ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Cleo-isA-Person ;
+    effortless-towns:first effortless-towns:Cleo-isFriendOf-BremenElementary .
+
+effortless-towns:range-Cleo-isFriendOf-BremenElementary-BremenElementary-isA-Person a effortless-towns:Firings ;
+    erb:key "range:Cleo|isFriendOf|BremenElementary>BremenElementary|isA|Person" ;
+    effortless-towns:firingId "range:Cleo|isFriendOf|BremenElementary>BremenElementary|isA|Person" ;
+    effortless-towns:kind effortless-towns:range ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:BremenElementary-isA-Person ;
+    effortless-towns:first effortless-towns:Cleo-isFriendOf-BremenElementary .
+
+effortless-towns:domain-Cleo-isFriendOf-TownBandstand-Cleo-isA-Person a effortless-towns:Firings ;
+    erb:key "domain:Cleo|isFriendOf|TownBandstand>Cleo|isA|Person" ;
+    effortless-towns:firingId "domain:Cleo|isFriendOf|TownBandstand>Cleo|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-domain ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Cleo-isA-Person ;
+    effortless-towns:first effortless-towns:Cleo-isFriendOf-TownBandstand .
+
+effortless-towns:range-Cleo-isFriendOf-TownBandstand-TownBandstand-isA-Person a effortless-towns:Firings ;
+    erb:key "range:Cleo|isFriendOf|TownBandstand>TownBandstand|isA|Person" ;
+    effortless-towns:firingId "range:Cleo|isFriendOf|TownBandstand>TownBandstand|isA|Person" ;
+    effortless-towns:kind effortless-towns:range ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:TownBandstand-isA-Person ;
+    effortless-towns:first effortless-towns:Cleo-isFriendOf-TownBandstand .
+
+effortless-towns:domain-Rory-isFriendOf-Otto-Rory-isA-Person a effortless-towns:Firings ;
+    erb:key "domain:Rory|isFriendOf|Otto>Rory|isA|Person" ;
+    effortless-towns:firingId "domain:Rory|isFriendOf|Otto>Rory|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-domain ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Rory-isA-Person ;
+    effortless-towns:first effortless-towns:Rory-isFriendOf-Otto .
+
+effortless-towns:range-Rory-isFriendOf-Otto-Otto-isA-Person a effortless-towns:Firings ;
+    erb:key "range:Rory|isFriendOf|Otto>Otto|isA|Person" ;
+    effortless-towns:firingId "range:Rory|isFriendOf|Otto>Otto|isA|Person" ;
+    effortless-towns:kind effortless-towns:range ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Otto-isA-Person ;
+    effortless-towns:first effortless-towns:Rory-isFriendOf-Otto .
+
+effortless-towns:domain-Rory-isFriendOf-Martin-Rory-isA-Person a effortless-towns:Firings ;
+    erb:key "domain:Rory|isFriendOf|Martin>Rory|isA|Person" ;
+    effortless-towns:firingId "domain:Rory|isFriendOf|Martin>Rory|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-domain ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Rory-isA-Person ;
+    effortless-towns:first effortless-towns:Rory-isFriendOf-Martin .
+
+effortless-towns:range-Rory-isFriendOf-Martin-Martin-isA-Person a effortless-towns:Firings ;
+    erb:key "range:Rory|isFriendOf|Martin>Martin|isA|Person" ;
+    effortless-towns:firingId "range:Rory|isFriendOf|Martin>Martin|isA|Person" ;
+    effortless-towns:kind effortless-towns:range ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Martin-isA-Person ;
+    effortless-towns:first effortless-towns:Rory-isFriendOf-Martin .
+
+effortless-towns:domain-Rory-isFriendOf-Clara-Rory-isA-Person a effortless-towns:Firings ;
+    erb:key "domain:Rory|isFriendOf|Clara>Rory|isA|Person" ;
+    effortless-towns:firingId "domain:Rory|isFriendOf|Clara>Rory|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-domain ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Rory-isA-Person ;
+    effortless-towns:first effortless-towns:Rory-isFriendOf-Clara .
+
+effortless-towns:range-Rory-isFriendOf-Clara-Clara-isA-Person a effortless-towns:Firings ;
+    erb:key "range:Rory|isFriendOf|Clara>Clara|isA|Person" ;
+    effortless-towns:firingId "range:Rory|isFriendOf|Clara>Clara|isA|Person" ;
+    effortless-towns:kind effortless-towns:range ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Clara-isA-Person ;
+    effortless-towns:first effortless-towns:Rory-isFriendOf-Clara .
+
+effortless-towns:domain-Rory-isFriendOf-Donny-Rory-isA-Person a effortless-towns:Firings ;
+    erb:key "domain:Rory|isFriendOf|Donny>Rory|isA|Person" ;
+    effortless-towns:firingId "domain:Rory|isFriendOf|Donny>Rory|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-domain ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Rory-isA-Person ;
+    effortless-towns:first effortless-towns:Rory-isFriendOf-Donny .
+
+effortless-towns:range-Rory-isFriendOf-Donny-Donny-isA-Person a effortless-towns:Firings ;
+    erb:key "range:Rory|isFriendOf|Donny>Donny|isA|Person" ;
+    effortless-towns:firingId "range:Rory|isFriendOf|Donny>Donny|isA|Person" ;
+    effortless-towns:kind effortless-towns:range ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Donny-isA-Person ;
+    effortless-towns:first effortless-towns:Rory-isFriendOf-Donny .
+
+effortless-towns:domain-Rory-isFriendOf-Dax-Rory-isA-Person a effortless-towns:Firings ;
+    erb:key "domain:Rory|isFriendOf|Dax>Rory|isA|Person" ;
+    effortless-towns:firingId "domain:Rory|isFriendOf|Dax>Rory|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-domain ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Rory-isA-Person ;
+    effortless-towns:first effortless-towns:Rory-isFriendOf-Dax .
+
+effortless-towns:range-Rory-isFriendOf-Dax-Dax-isA-Person a effortless-towns:Firings ;
+    erb:key "range:Rory|isFriendOf|Dax>Dax|isA|Person" ;
+    effortless-towns:firingId "range:Rory|isFriendOf|Dax>Dax|isA|Person" ;
+    effortless-towns:kind effortless-towns:range ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Dax-isA-Person ;
+    effortless-towns:first effortless-towns:Rory-isFriendOf-Dax .
+
+effortless-towns:domain-Rory-isFriendOf-Cleo-Rory-isA-Person a effortless-towns:Firings ;
+    erb:key "domain:Rory|isFriendOf|Cleo>Rory|isA|Person" ;
+    effortless-towns:firingId "domain:Rory|isFriendOf|Cleo>Rory|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-domain ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Rory-isA-Person ;
+    effortless-towns:first effortless-towns:Rory-isFriendOf-Cleo .
+
+effortless-towns:range-Rory-isFriendOf-Cleo-Cleo-isA-Person a effortless-towns:Firings ;
+    erb:key "range:Rory|isFriendOf|Cleo>Cleo|isA|Person" ;
+    effortless-towns:firingId "range:Rory|isFriendOf|Cleo>Cleo|isA|Person" ;
+    effortless-towns:kind effortless-towns:range ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Cleo-isA-Person ;
+    effortless-towns:first effortless-towns:Rory-isFriendOf-Cleo .
+
+effortless-towns:domain-Rory-isFriendOf-MsCarter-Rory-isA-Person a effortless-towns:Firings ;
+    erb:key "domain:Rory|isFriendOf|MsCarter>Rory|isA|Person" ;
+    effortless-towns:firingId "domain:Rory|isFriendOf|MsCarter>Rory|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-domain ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Rory-isA-Person ;
+    effortless-towns:first effortless-towns:Rory-isFriendOf-MsCarter .
+
+effortless-towns:range-Rory-isFriendOf-MsCarter-MsCarter-isA-Person a effortless-towns:Firings ;
+    erb:key "range:Rory|isFriendOf|MsCarter>MsCarter|isA|Person" ;
+    effortless-towns:firingId "range:Rory|isFriendOf|MsCarter>MsCarter|isA|Person" ;
+    effortless-towns:kind effortless-towns:range ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:MsCarter-isA-Person ;
+    effortless-towns:first effortless-towns:Rory-isFriendOf-MsCarter .
+
+effortless-towns:domain-Rory-isFriendOf-BremenElementary-Rory-isA-Person a effortless-towns:Firings ;
+    erb:key "domain:Rory|isFriendOf|BremenElementary>Rory|isA|Person" ;
+    effortless-towns:firingId "domain:Rory|isFriendOf|BremenElementary>Rory|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-domain ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Rory-isA-Person ;
+    effortless-towns:first effortless-towns:Rory-isFriendOf-BremenElementary .
+
+effortless-towns:range-Rory-isFriendOf-BremenElementary-BremenElementary-isA-Person a effortless-towns:Firings ;
+    erb:key "range:Rory|isFriendOf|BremenElementary>BremenElementary|isA|Person" ;
+    effortless-towns:firingId "range:Rory|isFriendOf|BremenElementary>BremenElementary|isA|Person" ;
+    effortless-towns:kind effortless-towns:range ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:BremenElementary-isA-Person ;
+    effortless-towns:first effortless-towns:Rory-isFriendOf-BremenElementary .
+
+effortless-towns:domain-Rory-isFriendOf-TownBandstand-Rory-isA-Person a effortless-towns:Firings ;
+    erb:key "domain:Rory|isFriendOf|TownBandstand>Rory|isA|Person" ;
+    effortless-towns:firingId "domain:Rory|isFriendOf|TownBandstand>Rory|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-domain ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Rory-isA-Person ;
+    effortless-towns:first effortless-towns:Rory-isFriendOf-TownBandstand .
+
+effortless-towns:range-Rory-isFriendOf-TownBandstand-TownBandstand-isA-Person a effortless-towns:Firings ;
+    erb:key "range:Rory|isFriendOf|TownBandstand>TownBandstand|isA|Person" ;
+    effortless-towns:firingId "range:Rory|isFriendOf|TownBandstand>TownBandstand|isA|Person" ;
+    effortless-towns:kind effortless-towns:range ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:TownBandstand-isA-Person ;
+    effortless-towns:first effortless-towns:Rory-isFriendOf-TownBandstand .
+
+effortless-towns:domain-MsCarter-isFriendOf-Otto-MsCarter-isA-Person a effortless-towns:Firings ;
+    erb:key "domain:MsCarter|isFriendOf|Otto>MsCarter|isA|Person" ;
+    effortless-towns:firingId "domain:MsCarter|isFriendOf|Otto>MsCarter|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-domain ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:MsCarter-isA-Person ;
+    effortless-towns:first effortless-towns:MsCarter-isFriendOf-Otto .
+
+effortless-towns:range-MsCarter-isFriendOf-Otto-Otto-isA-Person a effortless-towns:Firings ;
+    erb:key "range:MsCarter|isFriendOf|Otto>Otto|isA|Person" ;
+    effortless-towns:firingId "range:MsCarter|isFriendOf|Otto>Otto|isA|Person" ;
+    effortless-towns:kind effortless-towns:range ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Otto-isA-Person ;
+    effortless-towns:first effortless-towns:MsCarter-isFriendOf-Otto .
+
+effortless-towns:domain-MsCarter-isFriendOf-Martin-MsCarter-isA-Person a effortless-towns:Firings ;
+    erb:key "domain:MsCarter|isFriendOf|Martin>MsCarter|isA|Person" ;
+    effortless-towns:firingId "domain:MsCarter|isFriendOf|Martin>MsCarter|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-domain ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:MsCarter-isA-Person ;
+    effortless-towns:first effortless-towns:MsCarter-isFriendOf-Martin .
+
+effortless-towns:range-MsCarter-isFriendOf-Martin-Martin-isA-Person a effortless-towns:Firings ;
+    erb:key "range:MsCarter|isFriendOf|Martin>Martin|isA|Person" ;
+    effortless-towns:firingId "range:MsCarter|isFriendOf|Martin>Martin|isA|Person" ;
+    effortless-towns:kind effortless-towns:range ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Martin-isA-Person ;
+    effortless-towns:first effortless-towns:MsCarter-isFriendOf-Martin .
+
+effortless-towns:domain-MsCarter-isFriendOf-Clara-MsCarter-isA-Person a effortless-towns:Firings ;
+    erb:key "domain:MsCarter|isFriendOf|Clara>MsCarter|isA|Person" ;
+    effortless-towns:firingId "domain:MsCarter|isFriendOf|Clara>MsCarter|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-domain ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:MsCarter-isA-Person ;
+    effortless-towns:first effortless-towns:MsCarter-isFriendOf-Clara .
+
+effortless-towns:range-MsCarter-isFriendOf-Clara-Clara-isA-Person a effortless-towns:Firings ;
+    erb:key "range:MsCarter|isFriendOf|Clara>Clara|isA|Person" ;
+    effortless-towns:firingId "range:MsCarter|isFriendOf|Clara>Clara|isA|Person" ;
+    effortless-towns:kind effortless-towns:range ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Clara-isA-Person ;
+    effortless-towns:first effortless-towns:MsCarter-isFriendOf-Clara .
+
+effortless-towns:domain-MsCarter-isFriendOf-Donny-MsCarter-isA-Person a effortless-towns:Firings ;
+    erb:key "domain:MsCarter|isFriendOf|Donny>MsCarter|isA|Person" ;
+    effortless-towns:firingId "domain:MsCarter|isFriendOf|Donny>MsCarter|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-domain ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:MsCarter-isA-Person ;
+    effortless-towns:first effortless-towns:MsCarter-isFriendOf-Donny .
+
+effortless-towns:range-MsCarter-isFriendOf-Donny-Donny-isA-Person a effortless-towns:Firings ;
+    erb:key "range:MsCarter|isFriendOf|Donny>Donny|isA|Person" ;
+    effortless-towns:firingId "range:MsCarter|isFriendOf|Donny>Donny|isA|Person" ;
+    effortless-towns:kind effortless-towns:range ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Donny-isA-Person ;
+    effortless-towns:first effortless-towns:MsCarter-isFriendOf-Donny .
+
+effortless-towns:domain-MsCarter-isFriendOf-Dax-MsCarter-isA-Person a effortless-towns:Firings ;
+    erb:key "domain:MsCarter|isFriendOf|Dax>MsCarter|isA|Person" ;
+    effortless-towns:firingId "domain:MsCarter|isFriendOf|Dax>MsCarter|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-domain ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:MsCarter-isA-Person ;
+    effortless-towns:first effortless-towns:MsCarter-isFriendOf-Dax .
+
+effortless-towns:range-MsCarter-isFriendOf-Dax-Dax-isA-Person a effortless-towns:Firings ;
+    erb:key "range:MsCarter|isFriendOf|Dax>Dax|isA|Person" ;
+    effortless-towns:firingId "range:MsCarter|isFriendOf|Dax>Dax|isA|Person" ;
+    effortless-towns:kind effortless-towns:range ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Dax-isA-Person ;
+    effortless-towns:first effortless-towns:MsCarter-isFriendOf-Dax .
+
+effortless-towns:domain-MsCarter-isFriendOf-Cleo-MsCarter-isA-Person a effortless-towns:Firings ;
+    erb:key "domain:MsCarter|isFriendOf|Cleo>MsCarter|isA|Person" ;
+    effortless-towns:firingId "domain:MsCarter|isFriendOf|Cleo>MsCarter|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-domain ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:MsCarter-isA-Person ;
+    effortless-towns:first effortless-towns:MsCarter-isFriendOf-Cleo .
+
+effortless-towns:range-MsCarter-isFriendOf-Cleo-Cleo-isA-Person a effortless-towns:Firings ;
+    erb:key "range:MsCarter|isFriendOf|Cleo>Cleo|isA|Person" ;
+    effortless-towns:firingId "range:MsCarter|isFriendOf|Cleo>Cleo|isA|Person" ;
+    effortless-towns:kind effortless-towns:range ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Cleo-isA-Person ;
+    effortless-towns:first effortless-towns:MsCarter-isFriendOf-Cleo .
+
+effortless-towns:domain-MsCarter-isFriendOf-Rory-MsCarter-isA-Person a effortless-towns:Firings ;
+    erb:key "domain:MsCarter|isFriendOf|Rory>MsCarter|isA|Person" ;
+    effortless-towns:firingId "domain:MsCarter|isFriendOf|Rory>MsCarter|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-domain ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:MsCarter-isA-Person ;
+    effortless-towns:first effortless-towns:MsCarter-isFriendOf-Rory .
+
+effortless-towns:range-MsCarter-isFriendOf-Rory-Rory-isA-Person a effortless-towns:Firings ;
+    erb:key "range:MsCarter|isFriendOf|Rory>Rory|isA|Person" ;
+    effortless-towns:firingId "range:MsCarter|isFriendOf|Rory>Rory|isA|Person" ;
+    effortless-towns:kind effortless-towns:range ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Rory-isA-Person ;
+    effortless-towns:first effortless-towns:MsCarter-isFriendOf-Rory .
+
+effortless-towns:domain-MsCarter-isFriendOf-BremenElementary-MsCarter-isA-Person a effortless-towns:Firings ;
+    erb:key "domain:MsCarter|isFriendOf|BremenElementary>MsCarter|isA|Person" ;
+    effortless-towns:firingId "domain:MsCarter|isFriendOf|BremenElementary>MsCarter|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-domain ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:MsCarter-isA-Person ;
+    effortless-towns:first effortless-towns:MsCarter-isFriendOf-BremenElementary .
+
+effortless-towns:range-MsCarter-isFriendOf-BremenElementary-BremenElementary-isA-Person a effortless-towns:Firings ;
+    erb:key "range:MsCarter|isFriendOf|BremenElementary>BremenElementary|isA|Person" ;
+    effortless-towns:firingId "range:MsCarter|isFriendOf|BremenElementary>BremenElementary|isA|Person" ;
+    effortless-towns:kind effortless-towns:range ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:BremenElementary-isA-Person ;
+    effortless-towns:first effortless-towns:MsCarter-isFriendOf-BremenElementary .
+
+effortless-towns:domain-MsCarter-isFriendOf-TownBandstand-MsCarter-isA-Person a effortless-towns:Firings ;
+    erb:key "domain:MsCarter|isFriendOf|TownBandstand>MsCarter|isA|Person" ;
+    effortless-towns:firingId "domain:MsCarter|isFriendOf|TownBandstand>MsCarter|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-domain ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:MsCarter-isA-Person ;
+    effortless-towns:first effortless-towns:MsCarter-isFriendOf-TownBandstand .
+
+effortless-towns:range-MsCarter-isFriendOf-TownBandstand-TownBandstand-isA-Person a effortless-towns:Firings ;
+    erb:key "range:MsCarter|isFriendOf|TownBandstand>TownBandstand|isA|Person" ;
+    effortless-towns:firingId "range:MsCarter|isFriendOf|TownBandstand>TownBandstand|isA|Person" ;
+    effortless-towns:kind effortless-towns:range ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:TownBandstand-isA-Person ;
+    effortless-towns:first effortless-towns:MsCarter-isFriendOf-TownBandstand .
+
+effortless-towns:domain-BremenElementary-isFriendOf-Otto-BremenElementary-isA-Person a effortless-towns:Firings ;
+    erb:key "domain:BremenElementary|isFriendOf|Otto>BremenElementary|isA|Person" ;
+    effortless-towns:firingId "domain:BremenElementary|isFriendOf|Otto>BremenElementary|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-domain ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:BremenElementary-isA-Person ;
+    effortless-towns:first effortless-towns:BremenElementary-isFriendOf-Otto .
+
+effortless-towns:range-BremenElementary-isFriendOf-Otto-Otto-isA-Person a effortless-towns:Firings ;
+    erb:key "range:BremenElementary|isFriendOf|Otto>Otto|isA|Person" ;
+    effortless-towns:firingId "range:BremenElementary|isFriendOf|Otto>Otto|isA|Person" ;
+    effortless-towns:kind effortless-towns:range ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Otto-isA-Person ;
+    effortless-towns:first effortless-towns:BremenElementary-isFriendOf-Otto .
+
+effortless-towns:domain-BremenElementary-isFriendOf-Martin-BremenElementary-isA-Person a effortless-towns:Firings ;
+    erb:key "domain:BremenElementary|isFriendOf|Martin>BremenElementary|isA|Person" ;
+    effortless-towns:firingId "domain:BremenElementary|isFriendOf|Martin>BremenElementary|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-domain ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:BremenElementary-isA-Person ;
+    effortless-towns:first effortless-towns:BremenElementary-isFriendOf-Martin .
+
+effortless-towns:range-BremenElementary-isFriendOf-Martin-Martin-isA-Person a effortless-towns:Firings ;
+    erb:key "range:BremenElementary|isFriendOf|Martin>Martin|isA|Person" ;
+    effortless-towns:firingId "range:BremenElementary|isFriendOf|Martin>Martin|isA|Person" ;
+    effortless-towns:kind effortless-towns:range ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Martin-isA-Person ;
+    effortless-towns:first effortless-towns:BremenElementary-isFriendOf-Martin .
+
+effortless-towns:domain-BremenElementary-isFriendOf-Clara-BremenElementary-isA-Person a effortless-towns:Firings ;
+    erb:key "domain:BremenElementary|isFriendOf|Clara>BremenElementary|isA|Person" ;
+    effortless-towns:firingId "domain:BremenElementary|isFriendOf|Clara>BremenElementary|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-domain ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:BremenElementary-isA-Person ;
+    effortless-towns:first effortless-towns:BremenElementary-isFriendOf-Clara .
+
+effortless-towns:range-BremenElementary-isFriendOf-Clara-Clara-isA-Person a effortless-towns:Firings ;
+    erb:key "range:BremenElementary|isFriendOf|Clara>Clara|isA|Person" ;
+    effortless-towns:firingId "range:BremenElementary|isFriendOf|Clara>Clara|isA|Person" ;
+    effortless-towns:kind effortless-towns:range ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Clara-isA-Person ;
+    effortless-towns:first effortless-towns:BremenElementary-isFriendOf-Clara .
+
+effortless-towns:domain-BremenElementary-isFriendOf-Donny-BremenElementary-isA-Person a effortless-towns:Firings ;
+    erb:key "domain:BremenElementary|isFriendOf|Donny>BremenElementary|isA|Person" ;
+    effortless-towns:firingId "domain:BremenElementary|isFriendOf|Donny>BremenElementary|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-domain ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:BremenElementary-isA-Person ;
+    effortless-towns:first effortless-towns:BremenElementary-isFriendOf-Donny .
+
+effortless-towns:range-BremenElementary-isFriendOf-Donny-Donny-isA-Person a effortless-towns:Firings ;
+    erb:key "range:BremenElementary|isFriendOf|Donny>Donny|isA|Person" ;
+    effortless-towns:firingId "range:BremenElementary|isFriendOf|Donny>Donny|isA|Person" ;
+    effortless-towns:kind effortless-towns:range ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Donny-isA-Person ;
+    effortless-towns:first effortless-towns:BremenElementary-isFriendOf-Donny .
+
+effortless-towns:domain-BremenElementary-isFriendOf-Dax-BremenElementary-isA-Person a effortless-towns:Firings ;
+    erb:key "domain:BremenElementary|isFriendOf|Dax>BremenElementary|isA|Person" ;
+    effortless-towns:firingId "domain:BremenElementary|isFriendOf|Dax>BremenElementary|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-domain ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:BremenElementary-isA-Person ;
+    effortless-towns:first effortless-towns:BremenElementary-isFriendOf-Dax .
+
+effortless-towns:range-BremenElementary-isFriendOf-Dax-Dax-isA-Person a effortless-towns:Firings ;
+    erb:key "range:BremenElementary|isFriendOf|Dax>Dax|isA|Person" ;
+    effortless-towns:firingId "range:BremenElementary|isFriendOf|Dax>Dax|isA|Person" ;
+    effortless-towns:kind effortless-towns:range ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Dax-isA-Person ;
+    effortless-towns:first effortless-towns:BremenElementary-isFriendOf-Dax .
+
+effortless-towns:domain-BremenElementary-isFriendOf-Cleo-BremenElementary-isA-Person a effortless-towns:Firings ;
+    erb:key "domain:BremenElementary|isFriendOf|Cleo>BremenElementary|isA|Person" ;
+    effortless-towns:firingId "domain:BremenElementary|isFriendOf|Cleo>BremenElementary|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-domain ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:BremenElementary-isA-Person ;
+    effortless-towns:first effortless-towns:BremenElementary-isFriendOf-Cleo .
+
+effortless-towns:range-BremenElementary-isFriendOf-Cleo-Cleo-isA-Person a effortless-towns:Firings ;
+    erb:key "range:BremenElementary|isFriendOf|Cleo>Cleo|isA|Person" ;
+    effortless-towns:firingId "range:BremenElementary|isFriendOf|Cleo>Cleo|isA|Person" ;
+    effortless-towns:kind effortless-towns:range ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Cleo-isA-Person ;
+    effortless-towns:first effortless-towns:BremenElementary-isFriendOf-Cleo .
+
+effortless-towns:domain-BremenElementary-isFriendOf-Rory-BremenElementary-isA-Person a effortless-towns:Firings ;
+    erb:key "domain:BremenElementary|isFriendOf|Rory>BremenElementary|isA|Person" ;
+    effortless-towns:firingId "domain:BremenElementary|isFriendOf|Rory>BremenElementary|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-domain ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:BremenElementary-isA-Person ;
+    effortless-towns:first effortless-towns:BremenElementary-isFriendOf-Rory .
+
+effortless-towns:range-BremenElementary-isFriendOf-Rory-Rory-isA-Person a effortless-towns:Firings ;
+    erb:key "range:BremenElementary|isFriendOf|Rory>Rory|isA|Person" ;
+    effortless-towns:firingId "range:BremenElementary|isFriendOf|Rory>Rory|isA|Person" ;
+    effortless-towns:kind effortless-towns:range ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Rory-isA-Person ;
+    effortless-towns:first effortless-towns:BremenElementary-isFriendOf-Rory .
+
+effortless-towns:domain-BremenElementary-isFriendOf-MsCarter-BremenElementary-isA-Person a effortless-towns:Firings ;
+    erb:key "domain:BremenElementary|isFriendOf|MsCarter>BremenElementary|isA|Person" ;
+    effortless-towns:firingId "domain:BremenElementary|isFriendOf|MsCarter>BremenElementary|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-domain ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:BremenElementary-isA-Person ;
+    effortless-towns:first effortless-towns:BremenElementary-isFriendOf-MsCarter .
+
+effortless-towns:range-BremenElementary-isFriendOf-MsCarter-MsCarter-isA-Person a effortless-towns:Firings ;
+    erb:key "range:BremenElementary|isFriendOf|MsCarter>MsCarter|isA|Person" ;
+    effortless-towns:firingId "range:BremenElementary|isFriendOf|MsCarter>MsCarter|isA|Person" ;
+    effortless-towns:kind effortless-towns:range ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:MsCarter-isA-Person ;
+    effortless-towns:first effortless-towns:BremenElementary-isFriendOf-MsCarter .
+
+effortless-towns:domain-BremenElementary-isFriendOf-TownBandstand-BremenElementary-isA-Person a effortless-towns:Firings ;
+    erb:key "domain:BremenElementary|isFriendOf|TownBandstand>BremenElementary|isA|Person" ;
+    effortless-towns:firingId "domain:BremenElementary|isFriendOf|TownBandstand>BremenElementary|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-domain ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:BremenElementary-isA-Person ;
+    effortless-towns:first effortless-towns:BremenElementary-isFriendOf-TownBandstand .
+
+effortless-towns:range-BremenElementary-isFriendOf-TownBandstand-TownBandstand-isA-Person a effortless-towns:Firings ;
+    erb:key "range:BremenElementary|isFriendOf|TownBandstand>TownBandstand|isA|Person" ;
+    effortless-towns:firingId "range:BremenElementary|isFriendOf|TownBandstand>TownBandstand|isA|Person" ;
+    effortless-towns:kind effortless-towns:range ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:TownBandstand-isA-Person ;
+    effortless-towns:first effortless-towns:BremenElementary-isFriendOf-TownBandstand .
+
+effortless-towns:domain-TownBandstand-isFriendOf-Otto-TownBandstand-isA-Person a effortless-towns:Firings ;
+    erb:key "domain:TownBandstand|isFriendOf|Otto>TownBandstand|isA|Person" ;
+    effortless-towns:firingId "domain:TownBandstand|isFriendOf|Otto>TownBandstand|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-domain ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:TownBandstand-isA-Person ;
+    effortless-towns:first effortless-towns:TownBandstand-isFriendOf-Otto .
+
+effortless-towns:range-TownBandstand-isFriendOf-Otto-Otto-isA-Person a effortless-towns:Firings ;
+    erb:key "range:TownBandstand|isFriendOf|Otto>Otto|isA|Person" ;
+    effortless-towns:firingId "range:TownBandstand|isFriendOf|Otto>Otto|isA|Person" ;
+    effortless-towns:kind effortless-towns:range ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Otto-isA-Person ;
+    effortless-towns:first effortless-towns:TownBandstand-isFriendOf-Otto .
+
+effortless-towns:domain-TownBandstand-isFriendOf-Martin-TownBandstand-isA-Person a effortless-towns:Firings ;
+    erb:key "domain:TownBandstand|isFriendOf|Martin>TownBandstand|isA|Person" ;
+    effortless-towns:firingId "domain:TownBandstand|isFriendOf|Martin>TownBandstand|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-domain ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:TownBandstand-isA-Person ;
+    effortless-towns:first effortless-towns:TownBandstand-isFriendOf-Martin .
+
+effortless-towns:range-TownBandstand-isFriendOf-Martin-Martin-isA-Person a effortless-towns:Firings ;
+    erb:key "range:TownBandstand|isFriendOf|Martin>Martin|isA|Person" ;
+    effortless-towns:firingId "range:TownBandstand|isFriendOf|Martin>Martin|isA|Person" ;
+    effortless-towns:kind effortless-towns:range ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Martin-isA-Person ;
+    effortless-towns:first effortless-towns:TownBandstand-isFriendOf-Martin .
+
+effortless-towns:domain-TownBandstand-isFriendOf-Clara-TownBandstand-isA-Person a effortless-towns:Firings ;
+    erb:key "domain:TownBandstand|isFriendOf|Clara>TownBandstand|isA|Person" ;
+    effortless-towns:firingId "domain:TownBandstand|isFriendOf|Clara>TownBandstand|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-domain ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:TownBandstand-isA-Person ;
+    effortless-towns:first effortless-towns:TownBandstand-isFriendOf-Clara .
+
+effortless-towns:range-TownBandstand-isFriendOf-Clara-Clara-isA-Person a effortless-towns:Firings ;
+    erb:key "range:TownBandstand|isFriendOf|Clara>Clara|isA|Person" ;
+    effortless-towns:firingId "range:TownBandstand|isFriendOf|Clara>Clara|isA|Person" ;
+    effortless-towns:kind effortless-towns:range ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Clara-isA-Person ;
+    effortless-towns:first effortless-towns:TownBandstand-isFriendOf-Clara .
+
+effortless-towns:domain-TownBandstand-isFriendOf-Donny-TownBandstand-isA-Person a effortless-towns:Firings ;
+    erb:key "domain:TownBandstand|isFriendOf|Donny>TownBandstand|isA|Person" ;
+    effortless-towns:firingId "domain:TownBandstand|isFriendOf|Donny>TownBandstand|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-domain ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:TownBandstand-isA-Person ;
+    effortless-towns:first effortless-towns:TownBandstand-isFriendOf-Donny .
+
+effortless-towns:range-TownBandstand-isFriendOf-Donny-Donny-isA-Person a effortless-towns:Firings ;
+    erb:key "range:TownBandstand|isFriendOf|Donny>Donny|isA|Person" ;
+    effortless-towns:firingId "range:TownBandstand|isFriendOf|Donny>Donny|isA|Person" ;
+    effortless-towns:kind effortless-towns:range ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Donny-isA-Person ;
+    effortless-towns:first effortless-towns:TownBandstand-isFriendOf-Donny .
+
+effortless-towns:domain-TownBandstand-isFriendOf-Dax-TownBandstand-isA-Person a effortless-towns:Firings ;
+    erb:key "domain:TownBandstand|isFriendOf|Dax>TownBandstand|isA|Person" ;
+    effortless-towns:firingId "domain:TownBandstand|isFriendOf|Dax>TownBandstand|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-domain ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:TownBandstand-isA-Person ;
+    effortless-towns:first effortless-towns:TownBandstand-isFriendOf-Dax .
+
+effortless-towns:range-TownBandstand-isFriendOf-Dax-Dax-isA-Person a effortless-towns:Firings ;
+    erb:key "range:TownBandstand|isFriendOf|Dax>Dax|isA|Person" ;
+    effortless-towns:firingId "range:TownBandstand|isFriendOf|Dax>Dax|isA|Person" ;
+    effortless-towns:kind effortless-towns:range ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Dax-isA-Person ;
+    effortless-towns:first effortless-towns:TownBandstand-isFriendOf-Dax .
+
+effortless-towns:domain-TownBandstand-isFriendOf-Cleo-TownBandstand-isA-Person a effortless-towns:Firings ;
+    erb:key "domain:TownBandstand|isFriendOf|Cleo>TownBandstand|isA|Person" ;
+    effortless-towns:firingId "domain:TownBandstand|isFriendOf|Cleo>TownBandstand|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-domain ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:TownBandstand-isA-Person ;
+    effortless-towns:first effortless-towns:TownBandstand-isFriendOf-Cleo .
+
+effortless-towns:range-TownBandstand-isFriendOf-Cleo-Cleo-isA-Person a effortless-towns:Firings ;
+    erb:key "range:TownBandstand|isFriendOf|Cleo>Cleo|isA|Person" ;
+    effortless-towns:firingId "range:TownBandstand|isFriendOf|Cleo>Cleo|isA|Person" ;
+    effortless-towns:kind effortless-towns:range ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Cleo-isA-Person ;
+    effortless-towns:first effortless-towns:TownBandstand-isFriendOf-Cleo .
+
+effortless-towns:domain-TownBandstand-isFriendOf-Rory-TownBandstand-isA-Person a effortless-towns:Firings ;
+    erb:key "domain:TownBandstand|isFriendOf|Rory>TownBandstand|isA|Person" ;
+    effortless-towns:firingId "domain:TownBandstand|isFriendOf|Rory>TownBandstand|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-domain ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:TownBandstand-isA-Person ;
+    effortless-towns:first effortless-towns:TownBandstand-isFriendOf-Rory .
+
+effortless-towns:range-TownBandstand-isFriendOf-Rory-Rory-isA-Person a effortless-towns:Firings ;
+    erb:key "range:TownBandstand|isFriendOf|Rory>Rory|isA|Person" ;
+    effortless-towns:firingId "range:TownBandstand|isFriendOf|Rory>Rory|isA|Person" ;
+    effortless-towns:kind effortless-towns:range ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:Rory-isA-Person ;
+    effortless-towns:first effortless-towns:TownBandstand-isFriendOf-Rory .
+
+effortless-towns:domain-TownBandstand-isFriendOf-MsCarter-TownBandstand-isA-Person a effortless-towns:Firings ;
+    erb:key "domain:TownBandstand|isFriendOf|MsCarter>TownBandstand|isA|Person" ;
+    effortless-towns:firingId "domain:TownBandstand|isFriendOf|MsCarter>TownBandstand|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-domain ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:TownBandstand-isA-Person ;
+    effortless-towns:first effortless-towns:TownBandstand-isFriendOf-MsCarter .
+
+effortless-towns:range-TownBandstand-isFriendOf-MsCarter-MsCarter-isA-Person a effortless-towns:Firings ;
+    erb:key "range:TownBandstand|isFriendOf|MsCarter>MsCarter|isA|Person" ;
+    effortless-towns:firingId "range:TownBandstand|isFriendOf|MsCarter>MsCarter|isA|Person" ;
+    effortless-towns:kind effortless-towns:range ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:MsCarter-isA-Person ;
+    effortless-towns:first effortless-towns:TownBandstand-isFriendOf-MsCarter .
+
+effortless-towns:domain-TownBandstand-isFriendOf-BremenElementary-TownBandstand-isA-Person a effortless-towns:Firings ;
+    erb:key "domain:TownBandstand|isFriendOf|BremenElementary>TownBandstand|isA|Person" ;
+    effortless-towns:firingId "domain:TownBandstand|isFriendOf|BremenElementary>TownBandstand|isA|Person" ;
+    effortless-towns:kind effortless-towns:FiringKinds-domain ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:TownBandstand-isA-Person ;
+    effortless-towns:first effortless-towns:TownBandstand-isFriendOf-BremenElementary .
+
+effortless-towns:range-TownBandstand-isFriendOf-BremenElementary-BremenElementary-isA-Person a effortless-towns:Firings ;
+    erb:key "range:TownBandstand|isFriendOf|BremenElementary>BremenElementary|isA|Person" ;
+    effortless-towns:firingId "range:TownBandstand|isFriendOf|BremenElementary>BremenElementary|isA|Person" ;
+    effortless-towns:kind effortless-towns:range ;
+    effortless-towns:rule effortless-towns:Rules-domain ;
+    effortless-towns:target effortless-towns:BremenElementary-isA-Person ;
+    effortless-towns:first effortless-towns:TownBandstand-isFriendOf-BremenElementary .
+
 # === Individuals: Graphs ===
 
 effortless-towns:world a effortless-towns:Graphs ;
@@ -29225,6 +30665,8 @@ effortless-towns:isFriendOf a effortless-towns:Properties ;
     effortless-towns:isOutOfOntology false ;
     effortless-towns:isCarried false ;
     effortless-towns:pickGroup "friends" ;
+    effortless-towns:domainClass effortless-towns:Person ;
+    effortless-towns:rangeClass effortless-towns:Person ;
     effortless-towns:sortOrder 4 .
 
 effortless-towns:attends a effortless-towns:Properties ;
@@ -44814,6 +46256,46 @@ effortless-towns:railway-take-back a effortless-towns:TownTexts ;
     erb:key "railway-take-back" ;
     effortless-towns:townTextId "railway-take-back" ;
     effortless-towns:text "Take back: {fact}" .
+
+effortless-towns:board-drop-link a effortless-towns:TownTexts ;
+    erb:key "board-drop-link" ;
+    effortless-towns:townTextId "board-drop-link" ;
+    effortless-towns:text "{s} {link} {o}" .
+
+effortless-towns:board-drop-choose a effortless-towns:TownTexts ;
+    erb:key "board-drop-choose" ;
+    effortless-towns:townTextId "board-drop-choose" ;
+    effortless-towns:text "Let go to choose how {s} and {o} are linked" .
+
+effortless-towns:board-drop-none a effortless-towns:TownTexts ;
+    erb:key "board-drop-none" ;
+    effortless-towns:townTextId "board-drop-none" ;
+    effortless-towns:text "Nothing in this world links {s} to {o}" .
+
+effortless-towns:board-drop-bin a effortless-towns:TownTexts ;
+    erb:key "board-drop-bin" ;
+    effortless-towns:townTextId "board-drop-bin" ;
+    effortless-towns:text "Let go to take {s} out of the world" .
+
+effortless-towns:board-bin a effortless-towns:TownTexts ;
+    erb:key "board-bin" ;
+    effortless-towns:townTextId "board-bin" ;
+    effortless-towns:text "Take out of the world" .
+
+effortless-towns:board-take-back a effortless-towns:TownTexts ;
+    erb:key "board-take-back" ;
+    effortless-towns:townTextId "board-take-back" ;
+    effortless-towns:text "Take back: {fact}" .
+
+effortless-towns:board-cross a effortless-towns:TownTexts ;
+    erb:key "board-cross" ;
+    effortless-towns:townTextId "board-cross" ;
+    effortless-towns:text "Take this fact away: {s} {link} {o}" .
+
+effortless-towns:board-cross-concluded a effortless-towns:TownTexts ;
+    erb:key "board-cross-concluded" ;
+    effortless-towns:townTextId "board-cross-concluded" ;
+    effortless-towns:text "{s} {link} {o} follows from other facts: take those away instead" .
 
 effortless-towns:railway-open-card a effortless-towns:TownTexts ;
     erb:key "railway-open-card" ;

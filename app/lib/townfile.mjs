@@ -129,6 +129,19 @@ export function townRows(given, hubPath, { random = Math.random } = {}) {
   const classIds = new Set([...platformClasses.map((t) => t.ThingId), ...their.classes.map((c) => c.id)]);
   for (const c of their.classes) if (c.subClassOf != null && !classIds.has(c.subClassOf)) fail(`says ${c.id} is a kind of ${c.subClassOf}, which is no class of the platform's or of the town's`);
 
+  // A class says which classes it shares no member with (owl:disjointWith): ids of the platform's or of the town's classes, never itself.
+  const disjointOf = (c) => {
+    const named = c.disjointWith == null ? [] : Array.isArray(c.disjointWith) ? c.disjointWith : fail(`says ${c.id} is disjoint with ${JSON.stringify(c.disjointWith)}: a list of class ids`);
+    for (const other of named) {
+      if (!classIds.has(other)) fail(`says ${c.id} is disjoint with ${other}, which is no class of the platform's or of the town's`);
+      if (other === c.id) fail(`says ${c.id} is disjoint with itself: a class with no member`);
+    }
+    if (new Set(named).size !== named.length) fail(`says ${c.id} is disjoint with a class twice`);
+    return named.length ? named.join(', ') : null;
+  };
+  const disjointCells = new Map(their.classes.map((c) => [c.id, disjointOf(c)]));
+  if ([...disjointCells.values()].some((v) => v !== null) && !ws.table('Things').byName.DisjointWith) fail("says a class is disjoint with another, and this build's Things has no DisjointWith to hold it");
+
   const town = {};
   const people = new Set(their.individuals.map((i) => i.id));
   const pictured = [...their.individuals.filter((i) => i.portrait), ...list(file.portraits)];
@@ -145,7 +158,7 @@ export function townRows(given, hubPath, { random = Math.random } = {}) {
   town.Things = [
     ...their.individuals.map((i, n) => ({ ThingId: i.id, Label: i.label, Kind: 'individual', SortOrder: n + 1, Portrait: i.portrait ? i.id : null, SubClassOf: null, IsCarried: false })),
     ...platformClasses.map((t) => ({ ...t, IsOutOfOntology: null, ...classIn(t.ThingId) })),
-    ...their.classes.map((c, n) => ({ ThingId: c.id, Label: c.label ?? c.id, Kind: 'class', SortOrder: order + their.individuals.length + n + 1, Portrait: null, SubClassOf: c.subClassOf ?? null, IsCarried: true, ...classIn(c.id) })),
+    ...their.classes.map((c, n) => ({ ThingId: c.id, Label: c.label ?? c.id, Kind: 'class', SortOrder: order + their.individuals.length + n + 1, Portrait: null, SubClassOf: c.subClassOf ?? null, ...(ws.table('Things').byName.DisjointWith ? { DisjointWith: disjointCells.get(c.id) } : {}), IsCarried: true, ...classIn(c.id) })),
   ];
   if (town.Things.some((t) => t.IsOutOfOntology === true) && !ws.table('Things').byName.IsOutOfOntology) fail("says a class is out of its ontology, and this build's Things has no IsOutOfOntology to hold it");
 
@@ -285,7 +298,7 @@ export function townFile(ws, as = {}) {
     name,
     description: as.description ?? world.TownDescription ?? undefined,
     source: as.source ?? world.TownSource ?? undefined,
-    classes: things.filter((t) => t.Kind === 'class' && t.IsCarried === true).sort(bySort).map((t) => ({ id: t.ThingId, label: t.Label, ...(t.SubClassOf ? { subClassOf: t.SubClassOf } : {}) })),
+    classes: things.filter((t) => t.Kind === 'class' && t.IsCarried === true).sort(bySort).map((t) => ({ id: t.ThingId, label: t.Label, ...(t.SubClassOf ? { subClassOf: t.SubClassOf } : {}), ...(t.DisjointWith ? { disjointWith: String(t.DisjointWith).split(',').map((x) => x.trim()).filter(Boolean) } : {}) })),
     properties: properties.filter(own).sort(bySort).map((p) => ({ ...(p.PropertyKind === 'object'
       ? { id: p.PropertyId, label: p.Label, kind: 'link', ...(p.IsSymmetric ? { symmetric: true } : {}), ...(p.IsTransitive ? { transitive: true } : {}) }
       : { id: p.PropertyId, label: p.Label, kind: 'value', datatype: fromXsd[p.Datatype] ?? 'string', ...(p.HasOneCurrentValue ? { single: true } : {}), ...(p.ValueFormula ? { formula: p.ValueFormula } : {}) }),

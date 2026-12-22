@@ -400,6 +400,15 @@
         "Cache": true
       },
       {
+        "name": "IsFriendOfAsSubjectCount",
+        "datatype": "integer",
+        "type": "aggregation",
+        "nullable": true,
+        "Description": "How many isFriendOf facts hold with this individual as their subject.",
+        "formula": "=COUNTIFS(IsFriendOfLinks!{{Subject}}, Individuals!{{IndividualId}}, IsFriendOfLinks!{{IsFriendOfHolds}}, TRUE())",
+        "Cache": true
+      },
+      {
         "name": "IsParentOfAsSubjectCount",
         "datatype": "integer",
         "type": "aggregation",
@@ -427,6 +436,15 @@
         "Cache": true
       },
       {
+        "name": "IsFriendOfAsObjectCount",
+        "datatype": "integer",
+        "type": "aggregation",
+        "nullable": true,
+        "Description": "How many isFriendOf facts hold with this individual as their object.",
+        "formula": "=COUNTIFS(IsFriendOfLinks!{{Object}}, Individuals!{{IndividualId}}, IsFriendOfLinks!{{IsFriendOfHolds}}, TRUE())",
+        "Cache": true
+      },
+      {
         "name": "IsParentOfAsObjectCount",
         "datatype": "integer",
         "type": "aggregation",
@@ -441,7 +459,7 @@
         "type": "calculated",
         "nullable": true,
         "Description": "TRUE when a property whose domain or range is Person is said of, or links to, this individual, and the Domain and range rule is on.",
-        "formula": "=AND({{DomainRangeIsOn}}, OR({{IsParentOfAsSubjectCount}} > 0, {{IsSiblingOfAsSubjectCount}} > 0, {{IsSpouseOfAsSubjectCount}} > 0, {{IsParentOfAsObjectCount}} > 0, {{HasAddress}} <> \"\", {{HasFavoriteColor}} <> \"\", CONCAT({{IsJuggler}}, \"\") <> \"\"))"
+        "formula": "=AND({{DomainRangeIsOn}}, OR({{IsFriendOfAsSubjectCount}} > 0, {{IsParentOfAsSubjectCount}} > 0, {{IsSiblingOfAsSubjectCount}} > 0, {{IsSpouseOfAsSubjectCount}} > 0, {{IsFriendOfAsObjectCount}} > 0, {{IsParentOfAsObjectCount}} > 0, {{HasAddress}} <> \"\", {{HasFavoriteColor}} <> \"\", CONCAT({{IsJuggler}}, \"\") <> \"\"))"
       },
       {
         "name": "IsPersonBySubclass",
@@ -1039,6 +1057,200 @@
       }
     ]
   },
+  "IsFriendOfLinks": {
+    "Description": "isFriendOf: one row per pair it links.",
+    "schema": [
+      {
+        "name": "IsFriendOfLinksId",
+        "datatype": "string",
+        "type": "raw",
+        "nullable": true
+      },
+      {
+        "name": "Name",
+        "datatype": "string",
+        "type": "calculated",
+        "nullable": true,
+        "Description": "The row in words.",
+        "formula": "=CONCAT({{SubjectLabel}}, \" is friend of \", {{ObjectLabel}})"
+      },
+      {
+        "name": "Subject",
+        "datatype": "string",
+        "type": "relationship",
+        "nullable": true,
+        "RelatedTo": "Individuals"
+      },
+      {
+        "name": "Object",
+        "datatype": "string",
+        "type": "relationship",
+        "nullable": true,
+        "RelatedTo": "Individuals"
+      },
+      {
+        "name": "IsStated",
+        "datatype": "boolean",
+        "type": "raw",
+        "nullable": true
+      },
+      {
+        "name": "Reasoning",
+        "datatype": "string",
+        "type": "relationship",
+        "nullable": true,
+        "Description": "The row of Reasoning this row reads its switches from.",
+        "RelatedTo": "Reasoning"
+      },
+      {
+        "name": "IsFriendOfIsIn",
+        "datatype": "boolean",
+        "type": "lookup",
+        "nullable": true,
+        "Description": "Whether isFriendOf is part of the ontology.",
+        "formula": "=INDEX(Reasoning!{{IsFriendOfIsIn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))",
+        "Cache": true
+      },
+      {
+        "name": "IsFriendOfStatedHere",
+        "datatype": "boolean",
+        "type": "calculated",
+        "nullable": true,
+        "Description": "TRUE when this row states isFriendOf from Subject to Object.",
+        "formula": "=IF(AND({{IsStated}}, {{IsFriendOfIsIn}}), TRUE())"
+      },
+      {
+        "name": "SymmetricIsOn",
+        "datatype": "boolean",
+        "type": "lookup",
+        "nullable": true,
+        "Description": "Whether the rule is switched on. Symmetric: a fact of a symmetric property holds both ways.",
+        "formula": "=INDEX(Reasoning!{{SymmetricIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))",
+        "Cache": true
+      },
+      {
+        "name": "IsFriendOfHoldsReversed",
+        "datatype": "boolean",
+        "type": "calculated",
+        "nullable": true,
+        "Description": "TRUE when this row makes isFriendOf true from Object to Subject: stated, or concluded by the rules symmetric.",
+        "formula": "=IF(AND({{IsStated}}, {{IsFriendOfIsIn}}, {{SymmetricIsOn}}, {{Subject}} <> {{Object}}), TRUE())"
+      },
+      {
+        "name": "IsFriendOfFromIsFriendOfLinksReversedCount",
+        "datatype": "integer",
+        "type": "aggregation",
+        "nullable": true,
+        "Description": "How many rows of IsFriendOfLinks make isFriendOf true between this row's two ends.",
+        "formula": "=COUNTIFS(IsFriendOfLinks!{{Object}}, {{Subject}}, IsFriendOfLinks!{{Subject}}, {{Object}}, IsFriendOfLinks!{{IsFriendOfHoldsReversed}}, TRUE())",
+        "Cache": true
+      },
+      {
+        "name": "IsFriendOfHolds",
+        "datatype": "boolean",
+        "type": "calculated",
+        "nullable": true,
+        "Description": "TRUE when isFriendOf holds from Subject to Object: stated here, or made true by a row of another table.",
+        "formula": "=IF(OR({{IsFriendOfStatedHere}}, {{IsFriendOfFromIsFriendOfLinksReversedCount}} > 0), TRUE())",
+        "Cache": true
+      },
+      {
+        "name": "IsFriendOfIsConcluded",
+        "datatype": "boolean",
+        "type": "calculated",
+        "nullable": true,
+        "Description": "TRUE when isFriendOf holds on this row and nobody stated it: a conclusion.",
+        "formula": "=IF(AND({{IsFriendOfHolds}}, NOT({{IsStated}})), TRUE())",
+        "Cache": true
+      },
+      {
+        "name": "SubjectLabel",
+        "datatype": "string",
+        "type": "lookup",
+        "nullable": true,
+        "Description": "The name of the individual the row begins at.",
+        "formula": "=INDEX(Individuals!{{Name}}, MATCH({{Subject}}, Individuals!{{IndividualId}}, 0))",
+        "Cache": true
+      },
+      {
+        "name": "ObjectLabel",
+        "datatype": "string",
+        "type": "lookup",
+        "nullable": true,
+        "Description": "The name of the individual the row ends at.",
+        "formula": "=INDEX(Individuals!{{Name}}, MATCH({{Object}}, Individuals!{{IndividualId}}, 0))",
+        "Cache": true
+      },
+      {
+        "name": "IsFriendOfIsStatedAndIn",
+        "datatype": "boolean",
+        "type": "calculated",
+        "nullable": true,
+        "Description": "TRUE when this row states isFriendOf and isFriendOf is part of the ontology.",
+        "formula": "=AND({{IsStated}}, {{IsFriendOfIsIn}})"
+      },
+      {
+        "name": "ConclusionCount",
+        "datatype": "integer",
+        "type": "calculated",
+        "nullable": true,
+        "Description": "How many conclusions are counted on this row.",
+        "formula": "=IF({{IsFriendOfIsConcluded}}, 1, 0)"
+      },
+      {
+        "name": "StatedCount",
+        "datatype": "integer",
+        "type": "calculated",
+        "nullable": true,
+        "Description": "How many facts this row states.",
+        "formula": "=IF({{IsFriendOfIsStatedAndIn}}, 1, 0)"
+      }
+    ],
+    "data": [
+      {
+        "IsFriendOfLinksId": "Cleo|isFriendOf|Rory",
+        "Subject": "Cleo",
+        "Object": "Rory",
+        "IsStated": true,
+        "Reasoning": "world"
+      },
+      {
+        "IsFriendOfLinksId": "Donny|isFriendOf|Cleo",
+        "Subject": "Donny",
+        "Object": "Cleo",
+        "IsStated": true,
+        "Reasoning": "world"
+      },
+      {
+        "IsFriendOfLinksId": "Donny|isFriendOf|Dax",
+        "Subject": "Donny",
+        "Object": "Dax",
+        "IsStated": true,
+        "Reasoning": "world"
+      },
+      {
+        "IsFriendOfLinksId": "Cleo|isFriendOf|Donny",
+        "Subject": "Cleo",
+        "Object": "Donny",
+        "IsStated": false,
+        "Reasoning": "world"
+      },
+      {
+        "IsFriendOfLinksId": "Dax|isFriendOf|Donny",
+        "Subject": "Dax",
+        "Object": "Donny",
+        "IsStated": false,
+        "Reasoning": "world"
+      },
+      {
+        "IsFriendOfLinksId": "Rory|isFriendOf|Cleo",
+        "Subject": "Rory",
+        "Object": "Cleo",
+        "IsStated": false,
+        "Reasoning": "world"
+      }
+    ]
+  },
   "IsSpouseOfLinks": {
     "Description": "isSpouseOf: one row per pair it links.",
     "schema": [
@@ -1365,200 +1577,6 @@
         "Subject": "Rory",
         "Object": "BremenElementary",
         "IsStated": true,
-        "Reasoning": "world"
-      }
-    ]
-  },
-  "IsFriendOfLinks": {
-    "Description": "isFriendOf: one row per pair it links.",
-    "schema": [
-      {
-        "name": "IsFriendOfLinksId",
-        "datatype": "string",
-        "type": "raw",
-        "nullable": true
-      },
-      {
-        "name": "Name",
-        "datatype": "string",
-        "type": "calculated",
-        "nullable": true,
-        "Description": "The row in words.",
-        "formula": "=CONCAT({{SubjectLabel}}, \" is friend of \", {{ObjectLabel}})"
-      },
-      {
-        "name": "Subject",
-        "datatype": "string",
-        "type": "relationship",
-        "nullable": true,
-        "RelatedTo": "Individuals"
-      },
-      {
-        "name": "Object",
-        "datatype": "string",
-        "type": "relationship",
-        "nullable": true,
-        "RelatedTo": "Individuals"
-      },
-      {
-        "name": "IsStated",
-        "datatype": "boolean",
-        "type": "raw",
-        "nullable": true
-      },
-      {
-        "name": "Reasoning",
-        "datatype": "string",
-        "type": "relationship",
-        "nullable": true,
-        "Description": "The row of Reasoning this row reads its switches from.",
-        "RelatedTo": "Reasoning"
-      },
-      {
-        "name": "IsFriendOfIsIn",
-        "datatype": "boolean",
-        "type": "lookup",
-        "nullable": true,
-        "Description": "Whether isFriendOf is part of the ontology.",
-        "formula": "=INDEX(Reasoning!{{IsFriendOfIsIn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))",
-        "Cache": true
-      },
-      {
-        "name": "IsFriendOfStatedHere",
-        "datatype": "boolean",
-        "type": "calculated",
-        "nullable": true,
-        "Description": "TRUE when this row states isFriendOf from Subject to Object.",
-        "formula": "=IF(AND({{IsStated}}, {{IsFriendOfIsIn}}), TRUE())"
-      },
-      {
-        "name": "SymmetricIsOn",
-        "datatype": "boolean",
-        "type": "lookup",
-        "nullable": true,
-        "Description": "Whether the rule is switched on. Symmetric: a fact of a symmetric property holds both ways.",
-        "formula": "=INDEX(Reasoning!{{SymmetricIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))",
-        "Cache": true
-      },
-      {
-        "name": "IsFriendOfHoldsReversed",
-        "datatype": "boolean",
-        "type": "calculated",
-        "nullable": true,
-        "Description": "TRUE when this row makes isFriendOf true from Object to Subject: stated, or concluded by the rules symmetric.",
-        "formula": "=IF(AND({{IsStated}}, {{IsFriendOfIsIn}}, {{SymmetricIsOn}}, {{Subject}} <> {{Object}}), TRUE())"
-      },
-      {
-        "name": "IsFriendOfFromIsFriendOfLinksReversedCount",
-        "datatype": "integer",
-        "type": "aggregation",
-        "nullable": true,
-        "Description": "How many rows of IsFriendOfLinks make isFriendOf true between this row's two ends.",
-        "formula": "=COUNTIFS(IsFriendOfLinks!{{Object}}, {{Subject}}, IsFriendOfLinks!{{Subject}}, {{Object}}, IsFriendOfLinks!{{IsFriendOfHoldsReversed}}, TRUE())",
-        "Cache": true
-      },
-      {
-        "name": "IsFriendOfHolds",
-        "datatype": "boolean",
-        "type": "calculated",
-        "nullable": true,
-        "Description": "TRUE when isFriendOf holds from Subject to Object: stated here, or made true by a row of another table.",
-        "formula": "=IF(OR({{IsFriendOfStatedHere}}, {{IsFriendOfFromIsFriendOfLinksReversedCount}} > 0), TRUE())",
-        "Cache": true
-      },
-      {
-        "name": "IsFriendOfIsConcluded",
-        "datatype": "boolean",
-        "type": "calculated",
-        "nullable": true,
-        "Description": "TRUE when isFriendOf holds on this row and nobody stated it: a conclusion.",
-        "formula": "=IF(AND({{IsFriendOfHolds}}, NOT({{IsStated}})), TRUE())",
-        "Cache": true
-      },
-      {
-        "name": "SubjectLabel",
-        "datatype": "string",
-        "type": "lookup",
-        "nullable": true,
-        "Description": "The name of the individual the row begins at.",
-        "formula": "=INDEX(Individuals!{{Name}}, MATCH({{Subject}}, Individuals!{{IndividualId}}, 0))",
-        "Cache": true
-      },
-      {
-        "name": "ObjectLabel",
-        "datatype": "string",
-        "type": "lookup",
-        "nullable": true,
-        "Description": "The name of the individual the row ends at.",
-        "formula": "=INDEX(Individuals!{{Name}}, MATCH({{Object}}, Individuals!{{IndividualId}}, 0))",
-        "Cache": true
-      },
-      {
-        "name": "IsFriendOfIsStatedAndIn",
-        "datatype": "boolean",
-        "type": "calculated",
-        "nullable": true,
-        "Description": "TRUE when this row states isFriendOf and isFriendOf is part of the ontology.",
-        "formula": "=AND({{IsStated}}, {{IsFriendOfIsIn}})"
-      },
-      {
-        "name": "ConclusionCount",
-        "datatype": "integer",
-        "type": "calculated",
-        "nullable": true,
-        "Description": "How many conclusions are counted on this row.",
-        "formula": "=IF({{IsFriendOfIsConcluded}}, 1, 0)"
-      },
-      {
-        "name": "StatedCount",
-        "datatype": "integer",
-        "type": "calculated",
-        "nullable": true,
-        "Description": "How many facts this row states.",
-        "formula": "=IF({{IsFriendOfIsStatedAndIn}}, 1, 0)"
-      }
-    ],
-    "data": [
-      {
-        "IsFriendOfLinksId": "Cleo|isFriendOf|Rory",
-        "Subject": "Cleo",
-        "Object": "Rory",
-        "IsStated": true,
-        "Reasoning": "world"
-      },
-      {
-        "IsFriendOfLinksId": "Donny|isFriendOf|Cleo",
-        "Subject": "Donny",
-        "Object": "Cleo",
-        "IsStated": true,
-        "Reasoning": "world"
-      },
-      {
-        "IsFriendOfLinksId": "Donny|isFriendOf|Dax",
-        "Subject": "Donny",
-        "Object": "Dax",
-        "IsStated": true,
-        "Reasoning": "world"
-      },
-      {
-        "IsFriendOfLinksId": "Cleo|isFriendOf|Donny",
-        "Subject": "Cleo",
-        "Object": "Donny",
-        "IsStated": false,
-        "Reasoning": "world"
-      },
-      {
-        "IsFriendOfLinksId": "Dax|isFriendOf|Donny",
-        "Subject": "Dax",
-        "Object": "Donny",
-        "IsStated": false,
-        "Reasoning": "world"
-      },
-      {
-        "IsFriendOfLinksId": "Rory|isFriendOf|Cleo",
-        "Subject": "Rory",
-        "Object": "Cleo",
-        "IsStated": false,
         "Reasoning": "world"
       }
     ]
@@ -2630,6 +2648,30 @@
         "RangeClass": "Person"
       },
       {
+        "ERBTableId": "IsFriendOfLinks",
+        "TableName": "IsFriendOfLinks",
+        "OntologyRole": "relationship",
+        "OntologyLabel": "isFriendOf",
+        "RdfsLabel": "is friend of",
+        "SubjectField": "Subject",
+        "ObjectField": "Object",
+        "ValueField": null,
+        "StatedField": "IsStated",
+        "InverseLabel": null,
+        "InverseRdfsLabel": null,
+        "InverseStatedField": null,
+        "IsSymmetric": true,
+        "IsTransitive": null,
+        "IsFunctional": null,
+        "IsIrreflexive": null,
+        "IsAsymmetric": null,
+        "SubPropertyOf": null,
+        "DisjointWith": null,
+        "ChainOf": null,
+        "DomainClass": "Person",
+        "RangeClass": "Person"
+      },
+      {
         "ERBTableId": "IsSpouseOfLinks",
         "TableName": "IsSpouseOfLinks",
         "OntologyRole": "relationship",
@@ -2676,30 +2718,6 @@
         "ChainOf": null,
         "DomainClass": "Student",
         "RangeClass": "School"
-      },
-      {
-        "ERBTableId": "IsFriendOfLinks",
-        "TableName": "IsFriendOfLinks",
-        "OntologyRole": "relationship",
-        "OntologyLabel": "isFriendOf",
-        "RdfsLabel": "is friend of",
-        "SubjectField": "Subject",
-        "ObjectField": "Object",
-        "ValueField": null,
-        "StatedField": "IsStated",
-        "InverseLabel": null,
-        "InverseRdfsLabel": null,
-        "InverseStatedField": null,
-        "IsSymmetric": true,
-        "IsTransitive": null,
-        "IsFunctional": null,
-        "IsIrreflexive": null,
-        "IsAsymmetric": null,
-        "SubPropertyOf": null,
-        "DisjointWith": null,
-        "ChainOf": null,
-        "DomainClass": null,
-        "RangeClass": null
       },
       {
         "ERBTableId": "IsGrandparentOfLinks",
@@ -5801,6 +5819,33 @@
         "OnClass": null
       },
       {
+        "ERBFieldId": "Individuals.IsFriendOfAsSubjectCount",
+        "ERBTable": "Individuals",
+        "FieldName": "IsFriendOfAsSubjectCount",
+        "OntologyRole": "none",
+        "OntologyLabel": null,
+        "TypeOf": null,
+        "RdfsLabel": null,
+        "DisjointClasses": null,
+        "RowsAreDistinct": null,
+        "IsFunctional": null,
+        "IsSymmetric": null,
+        "IsTransitive": null,
+        "IsIrreflexive": null,
+        "IsAsymmetric": null,
+        "SubPropertyOf": null,
+        "DisjointWith": null,
+        "DomainClass": null,
+        "RangeClass": null,
+        "IntersectionOf": null,
+        "OnProperty": null,
+        "OnInverse": null,
+        "HasValue": null,
+        "SomeValuesFrom": null,
+        "MinCount": null,
+        "OnClass": null
+      },
+      {
         "ERBFieldId": "Individuals.IsParentOfAsSubjectCount",
         "ERBTable": "Individuals",
         "FieldName": "IsParentOfAsSubjectCount",
@@ -5858,6 +5903,33 @@
         "ERBFieldId": "Individuals.IsSpouseOfAsSubjectCount",
         "ERBTable": "Individuals",
         "FieldName": "IsSpouseOfAsSubjectCount",
+        "OntologyRole": "none",
+        "OntologyLabel": null,
+        "TypeOf": null,
+        "RdfsLabel": null,
+        "DisjointClasses": null,
+        "RowsAreDistinct": null,
+        "IsFunctional": null,
+        "IsSymmetric": null,
+        "IsTransitive": null,
+        "IsIrreflexive": null,
+        "IsAsymmetric": null,
+        "SubPropertyOf": null,
+        "DisjointWith": null,
+        "DomainClass": null,
+        "RangeClass": null,
+        "IntersectionOf": null,
+        "OnProperty": null,
+        "OnInverse": null,
+        "HasValue": null,
+        "SomeValuesFrom": null,
+        "MinCount": null,
+        "OnClass": null
+      },
+      {
+        "ERBFieldId": "Individuals.IsFriendOfAsObjectCount",
+        "ERBTable": "Individuals",
+        "FieldName": "IsFriendOfAsObjectCount",
         "OntologyRole": "none",
         "OntologyLabel": null,
         "TypeOf": null,
@@ -6719,6 +6791,87 @@
         "OnClass": null
       },
       {
+        "ERBFieldId": "IsFriendOfLinks.SubjectLabel",
+        "ERBTable": "IsFriendOfLinks",
+        "FieldName": "SubjectLabel",
+        "OntologyRole": "none",
+        "OntologyLabel": null,
+        "TypeOf": null,
+        "RdfsLabel": null,
+        "DisjointClasses": null,
+        "RowsAreDistinct": null,
+        "IsFunctional": null,
+        "IsSymmetric": null,
+        "IsTransitive": null,
+        "IsIrreflexive": null,
+        "IsAsymmetric": null,
+        "SubPropertyOf": null,
+        "DisjointWith": null,
+        "DomainClass": null,
+        "RangeClass": null,
+        "IntersectionOf": null,
+        "OnProperty": null,
+        "OnInverse": null,
+        "HasValue": null,
+        "SomeValuesFrom": null,
+        "MinCount": null,
+        "OnClass": null
+      },
+      {
+        "ERBFieldId": "IsFriendOfLinks.ObjectLabel",
+        "ERBTable": "IsFriendOfLinks",
+        "FieldName": "ObjectLabel",
+        "OntologyRole": "none",
+        "OntologyLabel": null,
+        "TypeOf": null,
+        "RdfsLabel": null,
+        "DisjointClasses": null,
+        "RowsAreDistinct": null,
+        "IsFunctional": null,
+        "IsSymmetric": null,
+        "IsTransitive": null,
+        "IsIrreflexive": null,
+        "IsAsymmetric": null,
+        "SubPropertyOf": null,
+        "DisjointWith": null,
+        "DomainClass": null,
+        "RangeClass": null,
+        "IntersectionOf": null,
+        "OnProperty": null,
+        "OnInverse": null,
+        "HasValue": null,
+        "SomeValuesFrom": null,
+        "MinCount": null,
+        "OnClass": null
+      },
+      {
+        "ERBFieldId": "IsFriendOfLinks.Name",
+        "ERBTable": "IsFriendOfLinks",
+        "FieldName": "Name",
+        "OntologyRole": "none",
+        "OntologyLabel": null,
+        "TypeOf": null,
+        "RdfsLabel": null,
+        "DisjointClasses": null,
+        "RowsAreDistinct": null,
+        "IsFunctional": null,
+        "IsSymmetric": null,
+        "IsTransitive": null,
+        "IsIrreflexive": null,
+        "IsAsymmetric": null,
+        "SubPropertyOf": null,
+        "DisjointWith": null,
+        "DomainClass": null,
+        "RangeClass": null,
+        "IntersectionOf": null,
+        "OnProperty": null,
+        "OnInverse": null,
+        "HasValue": null,
+        "SomeValuesFrom": null,
+        "MinCount": null,
+        "OnClass": null
+      },
+      {
         "ERBFieldId": "IsSpouseOfLinks.SubjectLabel",
         "ERBTable": "IsSpouseOfLinks",
         "FieldName": "SubjectLabel",
@@ -6856,87 +7009,6 @@
       {
         "ERBFieldId": "AttendsLinks.Name",
         "ERBTable": "AttendsLinks",
-        "FieldName": "Name",
-        "OntologyRole": "none",
-        "OntologyLabel": null,
-        "TypeOf": null,
-        "RdfsLabel": null,
-        "DisjointClasses": null,
-        "RowsAreDistinct": null,
-        "IsFunctional": null,
-        "IsSymmetric": null,
-        "IsTransitive": null,
-        "IsIrreflexive": null,
-        "IsAsymmetric": null,
-        "SubPropertyOf": null,
-        "DisjointWith": null,
-        "DomainClass": null,
-        "RangeClass": null,
-        "IntersectionOf": null,
-        "OnProperty": null,
-        "OnInverse": null,
-        "HasValue": null,
-        "SomeValuesFrom": null,
-        "MinCount": null,
-        "OnClass": null
-      },
-      {
-        "ERBFieldId": "IsFriendOfLinks.SubjectLabel",
-        "ERBTable": "IsFriendOfLinks",
-        "FieldName": "SubjectLabel",
-        "OntologyRole": "none",
-        "OntologyLabel": null,
-        "TypeOf": null,
-        "RdfsLabel": null,
-        "DisjointClasses": null,
-        "RowsAreDistinct": null,
-        "IsFunctional": null,
-        "IsSymmetric": null,
-        "IsTransitive": null,
-        "IsIrreflexive": null,
-        "IsAsymmetric": null,
-        "SubPropertyOf": null,
-        "DisjointWith": null,
-        "DomainClass": null,
-        "RangeClass": null,
-        "IntersectionOf": null,
-        "OnProperty": null,
-        "OnInverse": null,
-        "HasValue": null,
-        "SomeValuesFrom": null,
-        "MinCount": null,
-        "OnClass": null
-      },
-      {
-        "ERBFieldId": "IsFriendOfLinks.ObjectLabel",
-        "ERBTable": "IsFriendOfLinks",
-        "FieldName": "ObjectLabel",
-        "OntologyRole": "none",
-        "OntologyLabel": null,
-        "TypeOf": null,
-        "RdfsLabel": null,
-        "DisjointClasses": null,
-        "RowsAreDistinct": null,
-        "IsFunctional": null,
-        "IsSymmetric": null,
-        "IsTransitive": null,
-        "IsIrreflexive": null,
-        "IsAsymmetric": null,
-        "SubPropertyOf": null,
-        "DisjointWith": null,
-        "DomainClass": null,
-        "RangeClass": null,
-        "IntersectionOf": null,
-        "OnProperty": null,
-        "OnInverse": null,
-        "HasValue": null,
-        "SomeValuesFrom": null,
-        "MinCount": null,
-        "OnClass": null
-      },
-      {
-        "ERBFieldId": "IsFriendOfLinks.Name",
-        "ERBTable": "IsFriendOfLinks",
         "FieldName": "Name",
         "OntologyRole": "none",
         "OntologyLabel": null,

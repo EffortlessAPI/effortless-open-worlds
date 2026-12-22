@@ -16,6 +16,7 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 | Sort Order | Un attribut défini. | _Position in the cast._ |
 | Portrait | Un attribut défini. | _The portrait drawn for this thing; set when its name matches a portrait alias._ |
 | Sub Class of | Un attribut défini. | _For a class: the ThingId of the broader class it is a kind of (rdfs:subClassOf). With the Subclass rule on, a member of this class is concluded to be a member of that one. Blank for an individual, and for a class that is a kind of nothing named here._ |
+| Disjoint With | Un attribut défini. | _For a class: the ThingIds of the classes that share no member with it, separated by ', ' (owl:disjointWith). With the Disjoint rule on, an individual that is a member of this class and of one of those is a contradiction. Blank for an individual, and for a class that is disjoint with nothing named here._ |
 | Is Carried | Vrai lorsque une chaîne vide. | _For a class: a town brought it with it and the platform does not model it (a Teacher, a Courthouse). What is stated to be one is kept and shown as that; no rule but Subclass reads it and the street draws nothing for it. It goes out again with the town when the town is exported. Blank or false for the platform's own classes and for individuals._ |
 | Is Out of Ontology | Vrai lorsque une chaîne vide. | _For a class: it has been taken out of this world's ontology (a world that is no school has no School and no Student). Nobody is one, stated or concluded, and nothing follows from being one; the facts that say somebody is one are kept, and none of them holds. Blank (as a class added anywhere is) means it is in. Blank for individuals._ |
 | Badge | Un attribut défini. | _For a class: the marker whoever is one wears on the graph and on the street (student: a graduation cap); blank for none, and for individuals._ |
@@ -23,11 +24,11 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 <details open>
 <summary>Données d'exemple</summary>
 
-| Label | Sort Order | Sub Class of | Is Carried | Is Out of Ontology | Badge |
-|---|---|---|---|---|---|
-| Otto | 1 | — | false | — | — |
-| Martin | 2 | — | false | — | — |
-| Clara | 3 | — | false | — | — |
+| Label | Sort Order | Sub Class of | Disjoint With | Is Carried | Is Out of Ontology | Badge |
+|---|---|---|---|---|---|---|
+| Otto | 1 | — | — | false | — | — |
+| Martin | 2 | — | — | false | — | — |
+| Clara | 3 | — | — | false | — | — |
 
 </details>
 
@@ -222,6 +223,7 @@ _ƒ signale une colonne calculée._
 | Label | Un attribut défini. | _For a class: The name the page shows. For a property: The property's wording on the page._ |
 | Portrait | Un attribut défini. | _For a class: The portrait drawn for this thing; set when its name matches a portrait alias._ |
 | Sub Class of | Un attribut défini. | _For a class: For a class: the ThingId of the broader class it is a kind of (rdfs:subClassOf). With the Subclass rule on, a member of this class is concluded to be a member of that one. Blank for an individual, and for a class that is a kind of nothing named here._ |
+| Disjoint With | Un attribut défini. | _For a class: For a class: the ThingIds of the classes that share no member with it, separated by ', ' (owl:disjointWith). With the Disjoint rule on, an individual that is a member of this class and of one of those is a contradiction. Blank for an individual, and for a class that is disjoint with nothing named here._ |
 | Is Carried | Vrai lorsque une chaîne vide. | _For a class: For a class: a town brought it with it and the platform does not model it (a Teacher, a Courthouse). What is stated to be one is kept and shown as that; no rule but Subclass reads it and the street draws nothing for it. It goes out again with the town when the town is exported. Blank or false for the platform's own classes and for individuals. For a property: A kind of fact a town brought with it that the platform does not model: no rule, no table of the town model and no drawing of the street is about it. It arrives out of the town's ontology (IsOutOfOntology) with its facts kept, can be switched in like any other, and goes out again with the town when the town is exported. Blank or false for a kind of fact the platform has._ |
 | Is Out of Ontology | Vrai lorsque une chaîne vide. | _For a class: For a class: it has been taken out of this world's ontology (a world that is no school has no School and no Student). Nobody is one, stated or concluded, and nothing follows from being one; the facts that say somebody is one are kept, and none of them holds. Blank (as a class added anywhere is) means it is in. Blank for individuals. For a property: The property has been taken out of this town's ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in._ |
 | Badge | Un attribut défini. | _For a class: For a class: the marker whoever is one wears on the graph and on the street (student: a graduation cap); blank for none, and for individuals._ |
@@ -241,16 +243,15 @@ _ƒ signale une colonne calculée._
 | Sub Property of | Un attribut défini. | _The broader properties this one implies (RDFS subPropertyOf): when A has this link to B, the subproperty rule concludes that A has each of those to B. Several are separated by ', '._ |
 | Chain First | Un attribut défini. | _With ChainSecond, the property chain that concludes this property (OWL propertyChainAxiom): a ChainFirst link followed by a ChainSecond link._ |
 | Chain Second | Un attribut défini. | _The chain's second link. Set together with ChainFirst._ |
-| Disjoint With | Un attribut défini. | _Properties that never both hold between the same two things (OWL propertyDisjointWith). Several are separated by ', '._ |
 
 <details open>
 <summary>Données d'exemple</summary>
 
-| Table Name | Description | Is Meta Table | Is Tenant Scoped | Tenant Parent Field | Sort Order | Label | Sub Class of | Is Carried | Is Out of Ontology | Badge | Is User Addable | Is Symmetric | Is Transitive | Pick Group | Inverse Wording | Lineage | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Value Formula | Inverse of | Sub Property of | Chain First | Chain Second | Disjoint With |
+| Table Name | Description | Is Meta Table | Is Tenant Scoped | Tenant Parent Field | Sort Order | Label | Sub Class of | Disjoint With | Is Carried | Is Out of Ontology | Badge | Is User Addable | Is Symmetric | Is Transitive | Pick Group | Inverse Wording | Lineage | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Value Formula | Inverse of | Sub Property of | Chain First | Chain Second |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Things | Every individual of the ontology (owl:Thing). A class's table lists the individuals that belong to it. | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| Person | The class Person: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 8 | Person | — | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| Building | The class Building: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 9 | Building | — | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Person | The class Person: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 8 | Person | — | — | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Building | The class Building: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 9 | Building | — | — | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 
 </details>
 
@@ -309,7 +310,7 @@ _ƒ signale une colonne calculée._
 - un **is child of** référence exactement un **thing**
 - un **is spouse of** référence exactement un **person**
 - un **is spouse of** référence exactement un **thing**
-- un **is friend of** référence exactement un **thing**
+- un **is friend of** référence exactement un **person**
 - un **attend** référence exactement un **student**
 - un **attend** référence exactement un **school**
 - un **is grandparent of** référence exactement un **thing**
@@ -351,8 +352,8 @@ s'appuyant sur un booléen déjà calculé (référencé DR-N dans les règles d
 - Un is child of **doit** référencer exactement un thing comme son object.
 - Un is spouse of **doit** référencer exactement un person comme son subject.
 - Un is spouse of **doit** référencer exactement un thing comme son object.
-- Un is friend of **doit** référencer exactement un thing comme son subject.
-- Un is friend of **doit** référencer exactement un thing comme son object.
+- Un is friend of **doit** référencer exactement un person comme son subject.
+- Un is friend of **doit** référencer exactement un person comme son object.
 - Un attend **doit** référencer exactement un student comme son subject.
 - Un attend **doit** référencer exactement un school comme son object.
 - Un is grandparent of **doit** référencer exactement un thing comme son subject.

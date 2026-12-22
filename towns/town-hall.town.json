@@ -6,16 +6,16 @@
   "description": "Harbor Hall on election day: the mayor and a councillor in the council chamber, a resident in each of two wards, a bakery and a café on the square, and a sidewalk rule that takes effect at three. Only who sits for which ward, who lives where and who votes for whom is stated: who is a candidate, each candidate's count, who is elected, who represents each resident, which business the rule applies to and whether it is in force yet are the town's own conclusions.",
   "source": "The town, its hall, its people, its shops and its rule are invented for this project; nothing is taken from any other work. The pictures of the hall, the wards, the shops and the rule are standard Unicode emoji.",
   "classes": [
-    { "id": "Capitol", "label": "Capitol", "subClassOf": "Building" },
-    { "id": "Ward", "label": "Ward" },
+    { "id": "Capitol", "label": "Capitol", "subClassOf": "Building", "disjointWith": ["Person"] },
+    { "id": "Ward", "label": "Ward", "disjointWith": ["Person", "Business", "Capitol", "Regulation"] },
     { "id": "CouncilMember", "label": "Council member", "subClassOf": "Person" },
     { "id": "Mayor", "label": "Mayor", "subClassOf": "CouncilMember" },
     { "id": "Candidate", "label": "Candidate", "subClassOf": "Person" },
     { "id": "Resident", "label": "Resident", "subClassOf": "Person" },
-    { "id": "Business", "label": "Business", "subClassOf": "Building" },
+    { "id": "Business", "label": "Business", "subClassOf": "Building", "disjointWith": ["Person", "Capitol", "Regulation"] },
     { "id": "Shop", "label": "Shop", "subClassOf": "Business" },
     { "id": "Cafe", "label": "Café", "subClassOf": "Business" },
-    { "id": "Regulation", "label": "Regulation" }
+    { "id": "Regulation", "label": "Regulation", "disjointWith": ["Person", "Capitol"] }
   ],
   "properties": [
     { "id": "sitsFor", "label": "sits for", "kind": "link", "range": "Ward" },

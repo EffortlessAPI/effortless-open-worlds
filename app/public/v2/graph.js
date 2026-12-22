@@ -172,7 +172,13 @@
     const links = new Map(kind('link').map((p) => [p.Property, p]));
     const clashes = [], clashing = new Set();
     for (const c of V.checks) {
-      if (c.object == null) continue;
+      if (c.object == null) {
+        // Two classes that share no member, and somebody who is, stated or concluded, a member of both (the Disjoint rule, a class's DisjointWith).
+        if (c.kind !== 'disjoint-classes') continue;
+        const [a, b] = String(c.terms).split(/,\s*/).map((t) => V.classes.find((x) => x.id === t)?.label ?? t), s = String(c.subject);
+        clashes.push({ s, o: null, at: c.at, sentence: T('check-disjoint-classes', { name: nameOf(s), a, b }), rules: ruled([c.kind]) });
+        continue;
+      }
       const terms = String(c.terms).split(/,\s*/), s = String(c.subject), o = String(c.object);
       for (const t of terms) clashing.add(factId(s, t, o));
       clashes.push({ s, o, at: c.at, sentence: `${nameOf(s)} ${worded(`check-${c.kind}-${terms.join('-')}`, terms.map((t) => links.get(t)?.Wording ?? t).join(' and '))} ${nameOf(o)}`, rules: ruled([c.kind]) });

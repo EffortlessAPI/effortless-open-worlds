@@ -853,8 +853,10 @@ def _erb_schemas(native: dict, characteristics=()) -> tuple:
                     continue
                 where[f["name"]] = len(out)
                 out.append(attribute(f, note))
+        # A column a class has and an axiom has too (DisjointWith: a class's disjoint classes, a property's disjoint
+        # properties) is one column: the class rows say classes in it, the property rows properties.
         return out + [{"name": name, "datatype": "string", "type": "raw", "nullable": True,
-                       "Description": description} for name, description in AXIOM_FIELDS] \
+                       "Description": description} for name, description in AXIOM_FIELDS if name not in where] \
             + [{"name": name, "datatype": "boolean", "type": "raw", "nullable": True,
                 "Description": CHARACTERISTIC_DESCRIPTIONS[name]} for name in CHARACTERISTIC_AXIOMS if name in characteristics]
 
@@ -865,8 +867,9 @@ def _erb_schemas(native: dict, characteristics=()) -> tuple:
 def _attribute_names(native: dict) -> tuple:
     """The columns the ontology reads from an ERBTables and from an ERBFields row."""
     props = [f["name"] for f in native["prop_attrs"]]
-    return ([f["name"] for f in native["class_attrs"]] + [n for n in props if n not in
-            {f["name"] for f in native["class_attrs"]}] + list(AXIOM_NAMES), props + list(AXIOM_NAMES))
+    classes = [f["name"] for f in native["class_attrs"]]
+    return (classes + [n for n in props if n not in classes] + [n for n in AXIOM_NAMES if n not in classes + props],
+            props + list(AXIOM_NAMES))
 
 
 def _form_marker(rulebook: dict):

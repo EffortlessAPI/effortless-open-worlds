@@ -31,9 +31,11 @@ BEGIN
   DELETE FROM erb_memo_individuals_empty_building_count;
   DELETE FROM erb_memo_individuals_empty_building_class_is_in;
   DELETE FROM erb_memo_individuals_is_empty_building;
+  DELETE FROM erb_memo_individuals_is_friend_of_as_subject_count;
   DELETE FROM erb_memo_individuals_is_parent_of_as_subject_count;
   DELETE FROM erb_memo_individuals_is_sibling_of_as_subject_count;
   DELETE FROM erb_memo_individuals_is_spouse_of_as_subject_count;
+  DELETE FROM erb_memo_individuals_is_friend_of_as_object_count;
   DELETE FROM erb_memo_individuals_is_parent_of_as_object_count;
   DELETE FROM erb_memo_individuals_person_class_is_in;
   DELETE FROM erb_memo_individuals_is_person;
@@ -58,6 +60,13 @@ BEGIN
   DELETE FROM erb_memo_is_parent_of_links_disjoint_is_on;
   DELETE FROM erb_memo_is_parent_of_links_subject_label;
   DELETE FROM erb_memo_is_parent_of_links_object_label;
+  DELETE FROM erb_memo_is_friend_of_links_is_friend_of_is_in;
+  DELETE FROM erb_memo_is_friend_of_links_symmetric_is_on;
+  DELETE FROM erb_memo_is_friend_of_links_is_friend_of_from_is_friend_of_links_reversed_count;
+  DELETE FROM erb_memo_is_friend_of_links_is_friend_of_holds;
+  DELETE FROM erb_memo_is_friend_of_links_is_friend_of_is_concluded;
+  DELETE FROM erb_memo_is_friend_of_links_subject_label;
+  DELETE FROM erb_memo_is_friend_of_links_object_label;
   DELETE FROM erb_memo_is_spouse_of_links_is_spouse_of_is_in;
   DELETE FROM erb_memo_is_spouse_of_links_symmetric_is_on;
   DELETE FROM erb_memo_is_spouse_of_links_is_spouse_of_from_is_spouse_of_links_reversed_count;
@@ -72,13 +81,6 @@ BEGIN
   DELETE FROM erb_memo_attends_links_attends_is_concluded;
   DELETE FROM erb_memo_attends_links_subject_label;
   DELETE FROM erb_memo_attends_links_object_label;
-  DELETE FROM erb_memo_is_friend_of_links_is_friend_of_is_in;
-  DELETE FROM erb_memo_is_friend_of_links_symmetric_is_on;
-  DELETE FROM erb_memo_is_friend_of_links_is_friend_of_from_is_friend_of_links_reversed_count;
-  DELETE FROM erb_memo_is_friend_of_links_is_friend_of_holds;
-  DELETE FROM erb_memo_is_friend_of_links_is_friend_of_is_concluded;
-  DELETE FROM erb_memo_is_friend_of_links_subject_label;
-  DELETE FROM erb_memo_is_friend_of_links_object_label;
   DELETE FROM erb_memo_is_grandparent_of_links_is_grandparent_of_is_in;
   DELETE FROM erb_memo_is_grandparent_of_links_is_grandparent_of_from_is_grandparent_of_paths_count;
   DELETE FROM erb_memo_is_grandparent_of_links_is_grandparent_of_holds;
@@ -184,6 +186,15 @@ BEGIN
   INSERT INTO erb_memo_is_parent_of_links_disjoint_is_on(id, val) SELECT c.is_parent_of_links_id::text, calc_is_parent_of_links_disjoint_is_on__compute(c.is_parent_of_links_id) FROM is_parent_of_links c;
   INSERT INTO erb_memo_is_parent_of_links_subject_label(id, val) SELECT c.is_parent_of_links_id::text, calc_is_parent_of_links_subject_label__compute(c.is_parent_of_links_id) FROM is_parent_of_links c;
   INSERT INTO erb_memo_is_parent_of_links_object_label(id, val) SELECT c.is_parent_of_links_id::text, calc_is_parent_of_links_object_label__compute(c.is_parent_of_links_id) FROM is_parent_of_links c;
+  INSERT INTO erb_memo_is_friend_of_links_is_friend_of_is_in(id, val) SELECT c.is_friend_of_links_id::text, calc_is_friend_of_links_is_friend_of_is_in__compute(c.is_friend_of_links_id) FROM is_friend_of_links c;
+  INSERT INTO erb_memo_is_friend_of_links_symmetric_is_on(id, val) SELECT c.is_friend_of_links_id::text, calc_is_friend_of_links_symmetric_is_on__compute(c.is_friend_of_links_id) FROM is_friend_of_links c;
+  INSERT INTO erb_memo_is_friend_of_links_is_friend_of_from_is_friend_of_links_reversed_count(id, val) SELECT c.is_friend_of_links_id::text, calc_is_friend_of_links_is_friend_of_from_is__8a37f94e__compute(c.is_friend_of_links_id) FROM is_friend_of_links c;
+  INSERT INTO erb_memo_is_friend_of_links_is_friend_of_holds(id, val) SELECT c.is_friend_of_links_id::text, calc_is_friend_of_links_is_friend_of_holds__compute(c.is_friend_of_links_id) FROM is_friend_of_links c;
+  INSERT INTO erb_memo_individuals_is_friend_of_as_subject_count(id, val) SELECT c.individual_id::text, calc_individuals_is_friend_of_as_subject_count__compute(c.individual_id) FROM individuals c;
+  INSERT INTO erb_memo_individuals_is_friend_of_as_object_count(id, val) SELECT c.individual_id::text, calc_individuals_is_friend_of_as_object_count__compute(c.individual_id) FROM individuals c;
+  INSERT INTO erb_memo_is_friend_of_links_is_friend_of_is_concluded(id, val) SELECT c.is_friend_of_links_id::text, calc_is_friend_of_links_is_friend_of_is_concluded__compute(c.is_friend_of_links_id) FROM is_friend_of_links c;
+  INSERT INTO erb_memo_is_friend_of_links_subject_label(id, val) SELECT c.is_friend_of_links_id::text, calc_is_friend_of_links_subject_label__compute(c.is_friend_of_links_id) FROM is_friend_of_links c;
+  INSERT INTO erb_memo_is_friend_of_links_object_label(id, val) SELECT c.is_friend_of_links_id::text, calc_is_friend_of_links_object_label__compute(c.is_friend_of_links_id) FROM is_friend_of_links c;
   INSERT INTO erb_memo_is_spouse_of_links_is_spouse_of_is_in(id, val) SELECT c.is_spouse_of_links_id::text, calc_is_spouse_of_links_is_spouse_of_is_in__compute(c.is_spouse_of_links_id) FROM is_spouse_of_links c;
   INSERT INTO erb_memo_is_spouse_of_links_symmetric_is_on(id, val) SELECT c.is_spouse_of_links_id::text, calc_is_spouse_of_links_symmetric_is_on__compute(c.is_spouse_of_links_id) FROM is_spouse_of_links c;
   INSERT INTO erb_memo_is_spouse_of_links_is_spouse_of_from_is_spouse_of_links_reversed_count(id, val) SELECT c.is_spouse_of_links_id::text, calc_is_spouse_of_links_is_spouse_of_from_is__dba12cb5__compute(c.is_spouse_of_links_id) FROM is_spouse_of_links c;
@@ -214,13 +225,6 @@ BEGIN
   INSERT INTO erb_memo_attends_links_attends_is_concluded(id, val) SELECT c.attends_links_id::text, calc_attends_links_attends_is_concluded__compute(c.attends_links_id) FROM attends_links c;
   INSERT INTO erb_memo_attends_links_subject_label(id, val) SELECT c.attends_links_id::text, calc_attends_links_subject_label__compute(c.attends_links_id) FROM attends_links c;
   INSERT INTO erb_memo_attends_links_object_label(id, val) SELECT c.attends_links_id::text, calc_attends_links_object_label__compute(c.attends_links_id) FROM attends_links c;
-  INSERT INTO erb_memo_is_friend_of_links_is_friend_of_is_in(id, val) SELECT c.is_friend_of_links_id::text, calc_is_friend_of_links_is_friend_of_is_in__compute(c.is_friend_of_links_id) FROM is_friend_of_links c;
-  INSERT INTO erb_memo_is_friend_of_links_symmetric_is_on(id, val) SELECT c.is_friend_of_links_id::text, calc_is_friend_of_links_symmetric_is_on__compute(c.is_friend_of_links_id) FROM is_friend_of_links c;
-  INSERT INTO erb_memo_is_friend_of_links_is_friend_of_from_is_friend_of_links_reversed_count(id, val) SELECT c.is_friend_of_links_id::text, calc_is_friend_of_links_is_friend_of_from_is__8a37f94e__compute(c.is_friend_of_links_id) FROM is_friend_of_links c;
-  INSERT INTO erb_memo_is_friend_of_links_is_friend_of_holds(id, val) SELECT c.is_friend_of_links_id::text, calc_is_friend_of_links_is_friend_of_holds__compute(c.is_friend_of_links_id) FROM is_friend_of_links c;
-  INSERT INTO erb_memo_is_friend_of_links_is_friend_of_is_concluded(id, val) SELECT c.is_friend_of_links_id::text, calc_is_friend_of_links_is_friend_of_is_concluded__compute(c.is_friend_of_links_id) FROM is_friend_of_links c;
-  INSERT INTO erb_memo_is_friend_of_links_subject_label(id, val) SELECT c.is_friend_of_links_id::text, calc_is_friend_of_links_subject_label__compute(c.is_friend_of_links_id) FROM is_friend_of_links c;
-  INSERT INTO erb_memo_is_friend_of_links_object_label(id, val) SELECT c.is_friend_of_links_id::text, calc_is_friend_of_links_object_label__compute(c.is_friend_of_links_id) FROM is_friend_of_links c;
   INSERT INTO erb_memo_is_grandparent_of_links_is_grandparent_of_is_in(id, val) SELECT c.is_grandparent_of_links_id::text, calc_is_grandparent_of_links_is_grandparent_of_is_in__compute(c.is_grandparent_of_links_id) FROM is_grandparent_of_links c;
   INSERT INTO erb_memo_is_grandparent_of_links_subject_label(id, val) SELECT c.is_grandparent_of_links_id::text, calc_is_grandparent_of_links_subject_label__compute(c.is_grandparent_of_links_id) FROM is_grandparent_of_links c;
   INSERT INTO erb_memo_is_grandparent_of_links_object_label(id, val) SELECT c.is_grandparent_of_links_id::text, calc_is_grandparent_of_links_object_label__compute(c.is_grandparent_of_links_id) FROM is_grandparent_of_links c;
@@ -393,6 +397,33 @@ BEGIN
   IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'is_parent_of_links.object_label') THEN
     INSERT INTO erb_memo_is_parent_of_links_object_label(id, val) SELECT c.is_parent_of_links_id::text, calc_is_parent_of_links_object_label__compute(c.is_parent_of_links_id) FROM is_parent_of_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_is_parent_of_links_object_label m WHERE m.id = c.is_parent_of_links_id::text);
   END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'is_friend_of_links.is_friend_of_is_in') THEN
+    INSERT INTO erb_memo_is_friend_of_links_is_friend_of_is_in(id, val) SELECT c.is_friend_of_links_id::text, calc_is_friend_of_links_is_friend_of_is_in__compute(c.is_friend_of_links_id) FROM is_friend_of_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_is_friend_of_links_is_friend_of_is_in m WHERE m.id = c.is_friend_of_links_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'is_friend_of_links.symmetric_is_on') THEN
+    INSERT INTO erb_memo_is_friend_of_links_symmetric_is_on(id, val) SELECT c.is_friend_of_links_id::text, calc_is_friend_of_links_symmetric_is_on__compute(c.is_friend_of_links_id) FROM is_friend_of_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_is_friend_of_links_symmetric_is_on m WHERE m.id = c.is_friend_of_links_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'is_friend_of_links.is_friend_of_from_is_friend_of_links_reversed_count') THEN
+    INSERT INTO erb_memo_is_friend_of_links_is_friend_of_from_is_friend_of_links_reversed_count(id, val) SELECT c.is_friend_of_links_id::text, calc_is_friend_of_links_is_friend_of_from_is__8a37f94e__compute(c.is_friend_of_links_id) FROM is_friend_of_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_is_friend_of_links_is_friend_of_from_is_friend_of_links_reversed_count m WHERE m.id = c.is_friend_of_links_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'is_friend_of_links.is_friend_of_holds') THEN
+    INSERT INTO erb_memo_is_friend_of_links_is_friend_of_holds(id, val) SELECT c.is_friend_of_links_id::text, calc_is_friend_of_links_is_friend_of_holds__compute(c.is_friend_of_links_id) FROM is_friend_of_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_is_friend_of_links_is_friend_of_holds m WHERE m.id = c.is_friend_of_links_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'individuals.is_friend_of_as_subject_count') THEN
+    INSERT INTO erb_memo_individuals_is_friend_of_as_subject_count(id, val) SELECT c.individual_id::text, calc_individuals_is_friend_of_as_subject_count__compute(c.individual_id) FROM individuals c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_individuals_is_friend_of_as_subject_count m WHERE m.id = c.individual_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'individuals.is_friend_of_as_object_count') THEN
+    INSERT INTO erb_memo_individuals_is_friend_of_as_object_count(id, val) SELECT c.individual_id::text, calc_individuals_is_friend_of_as_object_count__compute(c.individual_id) FROM individuals c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_individuals_is_friend_of_as_object_count m WHERE m.id = c.individual_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'is_friend_of_links.is_friend_of_is_concluded') THEN
+    INSERT INTO erb_memo_is_friend_of_links_is_friend_of_is_concluded(id, val) SELECT c.is_friend_of_links_id::text, calc_is_friend_of_links_is_friend_of_is_concluded__compute(c.is_friend_of_links_id) FROM is_friend_of_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_is_friend_of_links_is_friend_of_is_concluded m WHERE m.id = c.is_friend_of_links_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'is_friend_of_links.subject_label') THEN
+    INSERT INTO erb_memo_is_friend_of_links_subject_label(id, val) SELECT c.is_friend_of_links_id::text, calc_is_friend_of_links_subject_label__compute(c.is_friend_of_links_id) FROM is_friend_of_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_is_friend_of_links_subject_label m WHERE m.id = c.is_friend_of_links_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'is_friend_of_links.object_label') THEN
+    INSERT INTO erb_memo_is_friend_of_links_object_label(id, val) SELECT c.is_friend_of_links_id::text, calc_is_friend_of_links_object_label__compute(c.is_friend_of_links_id) FROM is_friend_of_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_is_friend_of_links_object_label m WHERE m.id = c.is_friend_of_links_id::text);
+  END IF;
   IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'is_spouse_of_links.is_spouse_of_is_in') THEN
     INSERT INTO erb_memo_is_spouse_of_links_is_spouse_of_is_in(id, val) SELECT c.is_spouse_of_links_id::text, calc_is_spouse_of_links_is_spouse_of_is_in__compute(c.is_spouse_of_links_id) FROM is_spouse_of_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_is_spouse_of_links_is_spouse_of_is_in m WHERE m.id = c.is_spouse_of_links_id::text);
   END IF;
@@ -482,27 +513,6 @@ BEGIN
   END IF;
   IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'attends_links.object_label') THEN
     INSERT INTO erb_memo_attends_links_object_label(id, val) SELECT c.attends_links_id::text, calc_attends_links_object_label__compute(c.attends_links_id) FROM attends_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_attends_links_object_label m WHERE m.id = c.attends_links_id::text);
-  END IF;
-  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'is_friend_of_links.is_friend_of_is_in') THEN
-    INSERT INTO erb_memo_is_friend_of_links_is_friend_of_is_in(id, val) SELECT c.is_friend_of_links_id::text, calc_is_friend_of_links_is_friend_of_is_in__compute(c.is_friend_of_links_id) FROM is_friend_of_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_is_friend_of_links_is_friend_of_is_in m WHERE m.id = c.is_friend_of_links_id::text);
-  END IF;
-  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'is_friend_of_links.symmetric_is_on') THEN
-    INSERT INTO erb_memo_is_friend_of_links_symmetric_is_on(id, val) SELECT c.is_friend_of_links_id::text, calc_is_friend_of_links_symmetric_is_on__compute(c.is_friend_of_links_id) FROM is_friend_of_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_is_friend_of_links_symmetric_is_on m WHERE m.id = c.is_friend_of_links_id::text);
-  END IF;
-  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'is_friend_of_links.is_friend_of_from_is_friend_of_links_reversed_count') THEN
-    INSERT INTO erb_memo_is_friend_of_links_is_friend_of_from_is_friend_of_links_reversed_count(id, val) SELECT c.is_friend_of_links_id::text, calc_is_friend_of_links_is_friend_of_from_is__8a37f94e__compute(c.is_friend_of_links_id) FROM is_friend_of_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_is_friend_of_links_is_friend_of_from_is_friend_of_links_reversed_count m WHERE m.id = c.is_friend_of_links_id::text);
-  END IF;
-  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'is_friend_of_links.is_friend_of_holds') THEN
-    INSERT INTO erb_memo_is_friend_of_links_is_friend_of_holds(id, val) SELECT c.is_friend_of_links_id::text, calc_is_friend_of_links_is_friend_of_holds__compute(c.is_friend_of_links_id) FROM is_friend_of_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_is_friend_of_links_is_friend_of_holds m WHERE m.id = c.is_friend_of_links_id::text);
-  END IF;
-  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'is_friend_of_links.is_friend_of_is_concluded') THEN
-    INSERT INTO erb_memo_is_friend_of_links_is_friend_of_is_concluded(id, val) SELECT c.is_friend_of_links_id::text, calc_is_friend_of_links_is_friend_of_is_concluded__compute(c.is_friend_of_links_id) FROM is_friend_of_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_is_friend_of_links_is_friend_of_is_concluded m WHERE m.id = c.is_friend_of_links_id::text);
-  END IF;
-  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'is_friend_of_links.subject_label') THEN
-    INSERT INTO erb_memo_is_friend_of_links_subject_label(id, val) SELECT c.is_friend_of_links_id::text, calc_is_friend_of_links_subject_label__compute(c.is_friend_of_links_id) FROM is_friend_of_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_is_friend_of_links_subject_label m WHERE m.id = c.is_friend_of_links_id::text);
-  END IF;
-  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'is_friend_of_links.object_label') THEN
-    INSERT INTO erb_memo_is_friend_of_links_object_label(id, val) SELECT c.is_friend_of_links_id::text, calc_is_friend_of_links_object_label__compute(c.is_friend_of_links_id) FROM is_friend_of_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_is_friend_of_links_object_label m WHERE m.id = c.is_friend_of_links_id::text);
   END IF;
   IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'is_grandparent_of_links.is_grandparent_of_is_in') THEN
     INSERT INTO erb_memo_is_grandparent_of_links_is_grandparent_of_is_in(id, val) SELECT c.is_grandparent_of_links_id::text, calc_is_grandparent_of_links_is_grandparent_of_is_in__compute(c.is_grandparent_of_links_id) FROM is_grandparent_of_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_is_grandparent_of_links_is_grandparent_of_is_in m WHERE m.id = c.is_grandparent_of_links_id::text);

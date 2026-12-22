@@ -52,11 +52,13 @@ _Read from an ontology by ontology-to-rulebook; rulebook-to-ontology writes the 
 | Empty Building Count | Число записей «attends links» (individual), которые удовлетворяют условию «holds». | _How many attends facts to it hold: what EmptyBuilding is defined by._ |
 | Empty Building Class is in | Истинно, когда связанный «reasoning» является «in». | _Whether the class EmptyBuilding is part of the ontology._ |
 | Is Empty Building | Истинно, когда выполняется всё следующее: признак «empty building class is in» установлен и выполняется всё следующее: признак «building» установлен и empty building count равно 0. | _TRUE when this individual is what EmptyBuilding is defined as (closed world: counted over the facts in hand)._ |
+| Is Friend of As Subject Count | Число записей «is friend of links» (individual), которые являются «friend of holds». | _How many isFriendOf facts hold with this individual as their subject._ |
 | Is Parent of As Subject Count | Число записей «is parent of links» (individual), которые являются «parent of holds». | _How many isParentOf facts hold with this individual as their subject._ |
 | Is Sibling of As Subject Count | Число записей «is sibling of links» (individual), которые являются «sibling of holds». | _How many isSiblingOf facts hold with this individual as their subject._ |
 | Is Spouse of As Subject Count | Число записей «is spouse of links» (individual), которые являются «spouse of holds». | _How many isSpouseOf facts hold with this individual as their subject._ |
+| Is Friend of As Object Count | Число записей «is friend of links» (individual), которые являются «friend of holds». | _How many isFriendOf facts hold with this individual as their object._ |
 | Is Parent of As Object Count | Число записей «is parent of links» (individual), которые являются «parent of holds». | _How many isParentOf facts hold with this individual as their object._ |
-| Is Person by Domain | Истинно, когда выполняется всё следующее: признак «domain range is on» установлен и выполняется хотя бы одно из следующего: is parent of as subject count больше 0; is sibling of as subject count больше 0; is spouse of as subject count больше 0; is parent of as object count больше 0; has address имеет значение; has favorite color имеет значение; или is juggler, затем пустая строка имеет значение. | _TRUE when a property whose domain or range is Person is said of, or links to, this individual, and the Domain and range rule is on._ |
+| Is Person by Domain | Истинно, когда выполняется всё следующее: признак «domain range is on» установлен и выполняется хотя бы одно из следующего: is friend of as subject count больше 0; is parent of as subject count больше 0; is sibling of as subject count больше 0; is spouse of as subject count больше 0; is friend of as object count больше 0; is parent of as object count больше 0; has address имеет значение; has favorite color имеет значение; или is juggler, затем пустая строка имеет значение. | _TRUE when a property whose domain or range is Person is said of, or links to, this individual, and the Domain and range rule is on._ |
 | Is Person by Subclass | Истинно, когда выполняется всё следующее: признак «subclass is on» установлен и признак «student» установлен. | _TRUE when this individual is of a class that is a kind of Person, and the Subclass rule is on._ |
 | Person Class is in | Истинно, когда связанный «reasoning» является «in». | _Whether the class Person is part of the ontology._ |
 | Is Person | Истинно, когда выполняется всё следующее: признак «person class is in» установлен и выполняется хотя бы одно из следующего: признак «stated person» установлен; признак «person by domain» установлен; или признак «person by subclass» установлен. | _TRUE when this individual is a Person: stated, or concluded._ |
@@ -80,11 +82,11 @@ _Read from an ontology by ontology-to-rulebook; rulebook-to-ontology writes the 
 <details open>
 <summary>Примеры данных</summary>
 
-| Name ƒ | Label | Is Stated Bandstand | Is Stated Building | Is Stated Person | Is Stated School | Is Stated Student | Is Stated Teacher | See Also | Has Address | Has Favorite Color | Has Grade Level | Has Role | Is Juggler | Bandstand Class is in ƒ | Is Bandstand ƒ | Attends As Object Count ƒ | Domain Range is on ƒ | Is School by Domain ƒ | School Class is in ƒ | Is School ƒ | Attends As Subject Count ƒ | Is Student by Domain ƒ | Student Class is in ƒ | Is Student ƒ | Big School Min Size ƒ | Big School Count ƒ | Big School Class is in ƒ | Is Big School ƒ | Big School Student Count ƒ | Big School Student Class is in ƒ | Is Big School Student ƒ | Subclass is on ƒ | Is Building by Subclass ƒ | Building Class is in ƒ | Is Building ƒ | Empty Building Count ƒ | Empty Building Class is in ƒ | Is Empty Building ƒ | Is Parent of As Subject Count ƒ | Is Sibling of As Subject Count ƒ | Is Spouse of As Subject Count ƒ | Is Parent of As Object Count ƒ | Is Person by Domain ƒ | Is Person by Subclass ƒ | Person Class is in ƒ | Is Person ƒ | Teacher Class is in ƒ | Is Teacher ƒ | Is Bandstand Concluded ƒ | Is Building Concluded ƒ | Is Person Concluded ƒ | Is School Concluded ƒ | Is Student Concluded ƒ | Is Teacher Concluded ƒ | Is Stated Bandstand and in ƒ | Is Stated Building and in ƒ | Is Stated Person and in ƒ | Is Stated School and in ƒ | Is Stated Student and in ƒ | Is Stated Teacher and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Bremen Elementary | Bremen Elementary | — | — | — | — | — | — | town:bremen-musician-town | — | — | — | — | — | true | — | 4 | true | true | true | true | 0 | false | true | — | 3 | 4 | true | true | 0 | true | — | true | true | true | true | 4 | true | — | 0 | 0 | 0 | 0 | false | false | true | — | true | — | — | true | — | true | — | — | false | false | false | false | false | false | 3 | 0 |
-| Clara | Clara | — | — | — | — | — | — | town:bremen-musician-town | 12 Old Mill Rd | — | — | — | — | true | — | 0 | true | false | true | — | 0 | false | true | — | 3 | 0 | true | — | 0 | true | — | true | false | true | — | 0 | true | — | 0 | 0 | 1 | 0 | true | false | true | true | true | — | — | — | true | — | — | — | false | false | false | false | false | false | 1 | 1 |
-| Cleo | Cleo | — | — | — | — | — | — | town:bremen-musician-town | 3 Market Sq | — | 3 | — | — | true | — | 0 | true | false | true | — | 1 | true | true | true | 3 | 0 | true | — | 1 | true | true | true | false | true | — | 0 | true | — | 0 | 1 | 0 | 1 | true | true | true | true | true | — | — | — | true | — | true | — | false | false | false | false | false | false | 3 | 2 |
+| Name ƒ | Label | Is Stated Bandstand | Is Stated Building | Is Stated Person | Is Stated School | Is Stated Student | Is Stated Teacher | See Also | Has Address | Has Favorite Color | Has Grade Level | Has Role | Is Juggler | Bandstand Class is in ƒ | Is Bandstand ƒ | Attends As Object Count ƒ | Domain Range is on ƒ | Is School by Domain ƒ | School Class is in ƒ | Is School ƒ | Attends As Subject Count ƒ | Is Student by Domain ƒ | Student Class is in ƒ | Is Student ƒ | Big School Min Size ƒ | Big School Count ƒ | Big School Class is in ƒ | Is Big School ƒ | Big School Student Count ƒ | Big School Student Class is in ƒ | Is Big School Student ƒ | Subclass is on ƒ | Is Building by Subclass ƒ | Building Class is in ƒ | Is Building ƒ | Empty Building Count ƒ | Empty Building Class is in ƒ | Is Empty Building ƒ | Is Friend of As Subject Count ƒ | Is Parent of As Subject Count ƒ | Is Sibling of As Subject Count ƒ | Is Spouse of As Subject Count ƒ | Is Friend of As Object Count ƒ | Is Parent of As Object Count ƒ | Is Person by Domain ƒ | Is Person by Subclass ƒ | Person Class is in ƒ | Is Person ƒ | Teacher Class is in ƒ | Is Teacher ƒ | Is Bandstand Concluded ƒ | Is Building Concluded ƒ | Is Person Concluded ƒ | Is School Concluded ƒ | Is Student Concluded ƒ | Is Teacher Concluded ƒ | Is Stated Bandstand and in ƒ | Is Stated Building and in ƒ | Is Stated Person and in ƒ | Is Stated School and in ƒ | Is Stated Student and in ƒ | Is Stated Teacher and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Bremen Elementary | Bremen Elementary | — | — | — | — | — | — | town:bremen-musician-town | — | — | — | — | — | true | — | 4 | true | true | true | true | 0 | false | true | — | 3 | 4 | true | true | 0 | true | — | true | true | true | true | 4 | true | — | 0 | 0 | 0 | 0 | 0 | 0 | false | false | true | — | true | — | — | true | — | true | — | — | false | false | false | false | false | false | 3 | 0 |
+| Clara | Clara | — | — | — | — | — | — | town:bremen-musician-town | 12 Old Mill Rd | — | — | — | — | true | — | 0 | true | false | true | — | 0 | false | true | — | 3 | 0 | true | — | 0 | true | — | true | false | true | — | 0 | true | — | 0 | 0 | 0 | 1 | 0 | 0 | true | false | true | true | true | — | — | — | true | — | — | — | false | false | false | false | false | false | 1 | 1 |
+| Cleo | Cleo | — | — | — | — | — | — | town:bremen-musician-town | 3 Market Sq | — | 3 | — | — | true | — | 0 | true | false | true | — | 1 | true | true | true | 3 | 0 | true | — | 1 | true | true | true | false | true | — | 0 | true | — | 2 | 0 | 1 | 0 | 2 | 1 | true | true | true | true | true | — | — | — | true | — | true | — | false | false | false | false | false | false | 3 | 2 |
 
 _ƒ обозначает вычисляемый столбец._
 
@@ -128,6 +130,40 @@ _ƒ обозначает вычисляемый столбец._
 | Martin is parent of Donny | true | false | true | true | true | true | true | false | true | — | true | — | 0 | true | — | Martin | Donny | false | true | 1 | 0 | 1 |
 | Ms. Carter is parent of Cleo | true | false | true | true | true | true | true | false | true | — | true | — | 0 | true | — | Ms. Carter | Cleo | false | true | 1 | 0 | 1 |
 | Ms. Carter is parent of Rory | true | false | true | true | true | true | true | false | true | — | true | — | 0 | true | — | Ms. Carter | Rory | false | true | 1 | 0 | 1 |
+
+_ƒ обозначает вычисляемый столбец._
+
+</details>
+
+| Термин | Описание | Пояснение |
+|------|-------------|-------------------|
+| **Is Friend of Links** | isFriendOf: one row per pair it links. | — |
+| Name | Вычисляется как subject label, затем « is friend of », затем object label. | _The row in words._ |
+| Subject | Определённый атрибут. | — |
+| Object | Определённый атрибут. | — |
+| Is Stated | Истинно, когда пустая строка. | — |
+| Reasoning | Определённый атрибут. | _The row of Reasoning this row reads its switches from._ |
+| Is Friend of is in | Истинно, когда связанный «reasoning» является «friend of is in». | _Whether isFriendOf is part of the ontology._ |
+| Is Friend of Stated Here | Истинно, когда выполняется всё следующее: признак «stated» установлен и признак «friend of is in» установлен. | _TRUE when this row states isFriendOf from Subject to Object._ |
+| Symmetric is on | Истинно, когда связанный «reasoning» является «on». | _Whether the rule is switched on. Symmetric: a fact of a symmetric property holds both ways._ |
+| Is Friend of Holds Reversed | Истинно, когда выполняется всё следующее: признак «stated» установлен; признак «friend of is in» установлен; признак «symmetric is on» установлен; и subject не равно object. | _TRUE when this row makes isFriendOf true from Object to Subject: stated, or concluded by the rules symmetric._ |
+| Is Friend of From is Friend of Links Reversed Count | Число записей «is friend of links», связанных с is friend of links. | _How many rows of IsFriendOfLinks make isFriendOf true between this row's two ends._ |
+| Is Friend of Holds | Истинно, когда выполняется хотя бы одно из следующего: признак «friend of stated here» установлен или is friend of from is friend of links reversed count больше 0. | _TRUE when isFriendOf holds from Subject to Object: stated here, or made true by a row of another table._ |
+| Is Friend of is Concluded | Истинно, когда выполняется всё следующее: признак «friend of holds» установлен и признак «stated» не установлен. | _TRUE when isFriendOf holds on this row and nobody stated it: a conclusion._ |
+| Subject Label | «name» связанного «subject». | _The name of the individual the row begins at._ |
+| Object Label | «name» связанного «object». | _The name of the individual the row ends at._ |
+| Is Friend of is Stated and in | Истинно, когда выполняется всё следующее: признак «stated» установлен и признак «friend of is in» установлен. | _TRUE when this row states isFriendOf and isFriendOf is part of the ontology._ |
+| Conclusion Count | Определяется по приоритету: 1, если признак «friend of is concluded» установлен; во всех остальных случаях — 0. | _How many conclusions are counted on this row._ |
+| Stated Count | Определяется по приоритету: 1, если признак «friend of is stated and in» установлен; во всех остальных случаях — 0. | _How many facts this row states._ |
+
+<details open>
+<summary>Примеры данных</summary>
+
+| Name ƒ | Is Stated | Is Friend of is in ƒ | Is Friend of Stated Here ƒ | Symmetric is on ƒ | Is Friend of Holds Reversed ƒ | Is Friend of From is Friend of Links Reversed Count ƒ | Is Friend of Holds ƒ | Is Friend of is Concluded ƒ | Subject Label ƒ | Object Label ƒ | Is Friend of is Stated and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Cleo is friend of Rory | true | true | true | true | true | 0 | true | — | Cleo | Rory | true | 0 | 1 |
+| Donny is friend of Cleo | true | true | true | true | true | 0 | true | — | Donny | Cleo | true | 0 | 1 |
+| Donny is friend of Dax | true | true | true | true | true | 0 | true | — | Donny | Dax | true | 0 | 1 |
 
 _ƒ обозначает вычисляемый столбец._
 
@@ -193,40 +229,6 @@ _ƒ обозначает вычисляемый столбец._
 | Cleo attends Bremen Elementary | true | true | true | true | true | — | Cleo | Bremen Elementary | true | 0 | 1 |
 | Dax attends Bremen Elementary | true | true | true | true | true | — | Dax | Bremen Elementary | true | 0 | 1 |
 | Donny attends Bremen Elementary | true | true | true | true | true | — | Donny | Bremen Elementary | true | 0 | 1 |
-
-_ƒ обозначает вычисляемый столбец._
-
-</details>
-
-| Термин | Описание | Пояснение |
-|------|-------------|-------------------|
-| **Is Friend of Links** | isFriendOf: one row per pair it links. | — |
-| Name | Вычисляется как subject label, затем « is friend of », затем object label. | _The row in words._ |
-| Subject | Определённый атрибут. | — |
-| Object | Определённый атрибут. | — |
-| Is Stated | Истинно, когда пустая строка. | — |
-| Reasoning | Определённый атрибут. | _The row of Reasoning this row reads its switches from._ |
-| Is Friend of is in | Истинно, когда связанный «reasoning» является «friend of is in». | _Whether isFriendOf is part of the ontology._ |
-| Is Friend of Stated Here | Истинно, когда выполняется всё следующее: признак «stated» установлен и признак «friend of is in» установлен. | _TRUE when this row states isFriendOf from Subject to Object._ |
-| Symmetric is on | Истинно, когда связанный «reasoning» является «on». | _Whether the rule is switched on. Symmetric: a fact of a symmetric property holds both ways._ |
-| Is Friend of Holds Reversed | Истинно, когда выполняется всё следующее: признак «stated» установлен; признак «friend of is in» установлен; признак «symmetric is on» установлен; и subject не равно object. | _TRUE when this row makes isFriendOf true from Object to Subject: stated, or concluded by the rules symmetric._ |
-| Is Friend of From is Friend of Links Reversed Count | Число записей «is friend of links», связанных с is friend of links. | _How many rows of IsFriendOfLinks make isFriendOf true between this row's two ends._ |
-| Is Friend of Holds | Истинно, когда выполняется хотя бы одно из следующего: признак «friend of stated here» установлен или is friend of from is friend of links reversed count больше 0. | _TRUE when isFriendOf holds from Subject to Object: stated here, or made true by a row of another table._ |
-| Is Friend of is Concluded | Истинно, когда выполняется всё следующее: признак «friend of holds» установлен и признак «stated» не установлен. | _TRUE when isFriendOf holds on this row and nobody stated it: a conclusion._ |
-| Subject Label | «name» связанного «subject». | _The name of the individual the row begins at._ |
-| Object Label | «name» связанного «object». | _The name of the individual the row ends at._ |
-| Is Friend of is Stated and in | Истинно, когда выполняется всё следующее: признак «stated» установлен и признак «friend of is in» установлен. | _TRUE when this row states isFriendOf and isFriendOf is part of the ontology._ |
-| Conclusion Count | Определяется по приоритету: 1, если признак «friend of is concluded» установлен; во всех остальных случаях — 0. | _How many conclusions are counted on this row._ |
-| Stated Count | Определяется по приоритету: 1, если признак «friend of is stated and in» установлен; во всех остальных случаях — 0. | _How many facts this row states._ |
-
-<details open>
-<summary>Примеры данных</summary>
-
-| Name ƒ | Is Stated | Is Friend of is in ƒ | Is Friend of Stated Here ƒ | Symmetric is on ƒ | Is Friend of Holds Reversed ƒ | Is Friend of From is Friend of Links Reversed Count ƒ | Is Friend of Holds ƒ | Is Friend of is Concluded ƒ | Subject Label ƒ | Object Label ƒ | Is Friend of is Stated and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Cleo is friend of Rory | true | true | true | true | true | 0 | true | — | Cleo | Rory | true | 0 | 1 |
-| Donny is friend of Cleo | true | true | true | true | true | 0 | true | — | Donny | Cleo | true | 0 | 1 |
-| Donny is friend of Dax | true | true | true | true | true | 0 | true | — | Donny | Dax | true | 0 | 1 |
 
 _ƒ обозначает вычисляемый столбец._
 
@@ -418,7 +420,7 @@ _ƒ обозначает вычисляемый столбец._
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Individuals | individuals | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | IsParentOfLinks | relationship | isParentOf | is parent of | Subject | Object | — | IsStated | isChildOf | is child of | IsStatedAsInverse | — | — | — | — | — | isAncestorOf | isSpouseOf | — | Person | Person |
-| IsSpouseOfLinks | relationship | isSpouseOf | is spouse of | Subject | Object | — | IsStated | — | — | — | true | — | — | — | — | — | — | — | Person | — |
+| IsFriendOfLinks | relationship | isFriendOf | is friend of | Subject | Object | — | IsStated | — | — | — | true | — | — | — | — | — | — | — | Person | Person |
 
 </details>
 
@@ -712,9 +714,9 @@ _ƒ обозначает вычисляемый столбец._
 ## 2 Типы фактов
 
 - **is parent of links** может ссылаться на один **individual**
+- **is friend of links** может ссылаться на один **individual**
 - **is spouse of links** может ссылаться на один **individual**
 - **attends link** может ссылаться на один **individual**
-- **is friend of links** может ссылаться на один **individual**
 - **is grandparent of links** может ссылаться на один **individual**
 - **is sibling of links** может ссылаться на один **individual**
 - **is ancestor of links** может ссылаться на один **individual**
@@ -781,201 +783,203 @@ _Все утверждения выражают истины предметно�
 | **DR-24 Empty Building Count** | Individual: «empty building count» — это число записей «attends links» (individual), которые удовлетворяют условию «holds». |
 | **DR-25 Empty Building Class is in** | Individual: «empty building class is in» истинно, когда связанный «reasoning» является «in». |
 | **DR-26 Is Empty Building** | Individual считается «empty building», если выполняется всё следующее: признак «empty building class is in» установлен и выполняется всё следующее: признак «building» установлен и empty building count равно 0. |
-| **DR-27 Is Parent of As Subject Count** | Individual: «is parent of as subject count» — это число записей «is parent of links» (individual), которые являются «parent of holds». |
-| **DR-28 Is Sibling of As Subject Count** | Individual: «is sibling of as subject count» — это число записей «is sibling of links» (individual), которые являются «sibling of holds». |
-| **DR-29 Is Spouse of As Subject Count** | Individual: «is spouse of as subject count» — это число записей «is spouse of links» (individual), которые являются «spouse of holds». |
-| **DR-30 Is Parent of As Object Count** | Individual: «is parent of as object count» — это число записей «is parent of links» (individual), которые являются «parent of holds». |
-| **DR-31 Is Person by Domain** | Individual считается «person by domain», если выполняется всё следующее: признак «domain range is on» установлен и выполняется хотя бы одно из следующего: is parent of as subject count больше 0; is sibling of as subject count больше 0; is spouse of as subject count больше 0; is parent of as object count больше 0; has address имеет значение; has favorite color имеет значение; или is juggler, затем пустая строка имеет значение. |
-| **DR-32 Is Person by Subclass** | Individual считается «person by subclass», если выполняется всё следующее: признак «subclass is on» установлен и признак «student» установлен. |
-| **DR-33 Person Class is in** | Individual: «person class is in» истинно, когда связанный «reasoning» является «in». |
-| **DR-34 Is Person** | Individual считается «person», если выполняется всё следующее: признак «person class is in» установлен и выполняется хотя бы одно из следующего: признак «stated person» установлен; признак «person by domain» установлен; или признак «person by subclass» установлен. |
-| **DR-35 Teacher Class is in** | Individual: «teacher class is in» истинно, когда связанный «reasoning» является «in». |
-| **DR-36 Is Teacher** | Individual считается «teacher», если выполняется всё следующее: признак «teacher class is in» установлен и признак «stated teacher» установлен. |
-| **DR-37 Is Bandstand Concluded** | Individual считается «bandstand concluded», если выполняется всё следующее: признак «bandstand» установлен и признак «stated bandstand» не установлен. |
-| **DR-38 Is Building Concluded** | Individual считается «building concluded», если выполняется всё следующее: признак «building» установлен и признак «stated building» не установлен. |
-| **DR-39 Is Person Concluded** | Individual считается «person concluded», если выполняется всё следующее: признак «person» установлен и признак «stated person» не установлен. |
-| **DR-40 Is School Concluded** | Individual считается «school concluded», если выполняется всё следующее: признак «school» установлен и признак «stated school» не установлен. |
-| **DR-41 Is Student Concluded** | Individual считается «student concluded», если выполняется всё следующее: признак «student» установлен и признак «stated student» не установлен. |
-| **DR-42 Is Teacher Concluded** | Individual считается «teacher concluded», если выполняется всё следующее: признак «teacher» установлен и признак «stated teacher» не установлен. |
-| **DR-43 Is Stated Bandstand and in** | Individual считается «stated bandstand and in», если выполняется всё следующее: признак «stated bandstand» установлен и признак «bandstand class is in» установлен. |
-| **DR-44 Is Stated Building and in** | Individual считается «stated building and in», если выполняется всё следующее: признак «stated building» установлен и признак «building class is in» установлен. |
-| **DR-45 Is Stated Person and in** | Individual считается «stated person and in», если выполняется всё следующее: признак «stated person» установлен и признак «person class is in» установлен. |
-| **DR-46 Is Stated School and in** | Individual считается «stated school and in», если выполняется всё следующее: признак «stated school» установлен и признак «school class is in» установлен. |
-| **DR-47 Is Stated Student and in** | Individual считается «stated student and in», если выполняется всё следующее: признак «stated student» установлен и признак «student class is in» установлен. |
-| **DR-48 Is Stated Teacher and in** | Individual считается «stated teacher and in», если выполняется всё следующее: признак «stated teacher» установлен и признак «teacher class is in» установлен. |
-| **DR-49 Conclusion Count** | Individual: «conclusion count» вычисляется как число выполняющихся условий из следующих: признак «bandstand concluded» установлен; признак «big school» установлен; признак «big school student» установлен; признак «building concluded» установлен; признак «empty building» установлен; признак «person concluded» установлен; признак «school concluded» установлен; признак «student concluded» установлен; и признак «teacher concluded» установлен. |
-| **DR-50 Stated Count** | Individual: «stated count» вычисляется как число выполняющихся условий из следующих: признак «stated bandstand and in» установлен; признак «stated building and in» установлен; признак «stated person and in» установлен; признак «stated school and in» установлен; признак «stated student and in» установлен; признак «stated teacher and in» установлен; has address имеет значение; has favorite color имеет значение; has grade level имеет значение; has role имеет значение; и is juggler, затем пустая строка имеет значение. |
-| **DR-51 Name** | Is parent of links: «name» вычисляется как subject label, затем « is parent of », затем object label. |
-| **DR-52 Is Child of is in** | Is parent of links: «is child of is in» истинно, когда связанный «reasoning» является «child of is in». |
-| **DR-53 Is Parent of is in** | Is parent of links: «is parent of is in» истинно, когда связанный «reasoning» является «parent of is in». |
-| **DR-54 Inverse is on** | Is parent of links: «inverse is on» истинно, когда связанный «reasoning» является «on». |
-| **DR-55 Is Child of Holds Reversed** | Is parent of links считается «child of holds reversed», если выполняется хотя бы одно из следующего: выполняется всё следующее: признак «stated» установлен; признак «child of is in» установлен; признак «parent of is in» установлен; признак «inverse is on» установлен; и subject не равно object или выполняется всё следующее: признак «stated as inverse» установлен и признак «child of is in» установлен. |
-| **DR-56 Is Parent of Holds** | Is parent of links считается «parent of holds», если выполняется хотя бы одно из следующего: выполняется всё следующее: признак «stated» установлен и признак «parent of is in» установлен или выполняется всё следующее: признак «stated as inverse» установлен; признак «child of is in» установлен; признак «parent of is in» установлен; признак «inverse is on» установлен; и subject не равно object. |
-| **DR-57 Is Ancestor of is in** | Is parent of links: «is ancestor of is in» истинно, когда связанный «reasoning» является «ancestor of is in». |
-| **DR-58 Subproperty is on** | Is parent of links: «subproperty is on» истинно, когда связанный «reasoning» является «on». |
-| **DR-59 Is Ancestor of Holds** | Is parent of links считается «ancestor of holds», если выполняется хотя бы одно из следующего: выполняется всё следующее: признак «stated» установлен; признак «ancestor of is in» установлен; признак «parent of is in» установлен; признак «subproperty is on» установлен; и subject не равно object или выполняется всё следующее: признак «stated as inverse» установлен; признак «ancestor of is in» установлен; признак «child of is in» установлен; признак «parent of is in» установлен; признак «inverse is on» установлен; признак «subproperty is on» установлен; и subject не равно object. |
-| **DR-60 Is Child of is Concluded Reversed** | Is parent of links считается «child of is concluded reversed», если выполняется всё следующее: признак «child of holds reversed» установлен и признак «stated as inverse» не установлен. |
-| **DR-61 Is Parent of is Concluded** | Is parent of links считается «parent of is concluded», если выполняется всё следующее: признак «parent of holds» установлен и признак «stated» не установлен. |
-| **DR-62 Is Parent of Meets is Spouse of Count** | Is parent of links: «is parent of meets is spouse of count» — это число записей «is spouse of links», связанных с is parent of links. |
-| **DR-63 Disjoint is on** | Is parent of links: «disjoint is on» истинно, когда связанный «reasoning» является «on». |
-| **DR-64 Is Parent of Clashes is Spouse of** | Is parent of links считается «parent of clashes is spouse of», если выполняется всё следующее: признак «disjoint is on» установлен; признак «parent of holds» установлен; и is parent of meets is spouse of count больше 0. |
-| **DR-65 Subject Label** | Is parent of links: «subject label» — это «name» связанного «subject». |
-| **DR-66 Object Label** | Is parent of links: «object label» — это «name» связанного «object». |
-| **DR-67 Is Child of is Stated and in** | Is parent of links считается «child of is stated and in», если выполняется всё следующее: признак «stated as inverse» установлен и признак «child of is in» установлен. |
-| **DR-68 Is Parent of is Stated and in** | Is parent of links считается «parent of is stated and in», если выполняется всё следующее: признак «stated» установлен и признак «parent of is in» установлен. |
-| **DR-69 Conclusion Count** | Is parent of links: «conclusion count» вычисляется как число выполняющихся условий из следующих: признак «child of is concluded reversed» установлен и признак «parent of is concluded» установлен. |
-| **DR-70 Contradiction Count** | Поле «contradiction count» (Is parent of links) определяется по следующему приоритету:<br>1. 1, если признак «parent of clashes is spouse of» установлен;<br>2. во всех остальных случаях — 0. |
-| **DR-71 Stated Count** | Is parent of links: «stated count» вычисляется как число выполняющихся условий из следующих: признак «child of is stated and in» установлен и признак «parent of is stated and in» установлен. |
-| **DR-72 Name** | Is spouse of links: «name» вычисляется как subject label, затем « is spouse of », затем object label. |
-| **DR-73 Is Spouse of is in** | Is spouse of links: «is spouse of is in» истинно, когда связанный «reasoning» является «spouse of is in». |
-| **DR-74 Is Spouse of Stated Here** | Is spouse of links считается «spouse of stated here», если выполняется всё следующее: признак «stated» установлен и признак «spouse of is in» установлен. |
-| **DR-75 Symmetric is on** | Is spouse of links: «symmetric is on» истинно, когда связанный «reasoning» является «on». |
-| **DR-76 Is Spouse of Holds Reversed** | Is spouse of links считается «spouse of holds reversed», если выполняется всё следующее: признак «stated» установлен; признак «spouse of is in» установлен; признак «symmetric is on» установлен; и subject не равно object. |
-| **DR-77 Is Spouse of From is Spouse of Links Reversed Count** | Is spouse of links: «is spouse of from is spouse of links reversed count» — это число записей «is spouse of links», связанных с is spouse of links. |
-| **DR-78 Is Spouse of Holds** | Is spouse of links считается «spouse of holds», если выполняется хотя бы одно из следующего: признак «spouse of stated here» установлен или is spouse of from is spouse of links reversed count больше 0. |
-| **DR-79 Is Spouse of is Concluded** | Is spouse of links считается «spouse of is concluded», если выполняется всё следующее: признак «spouse of holds» установлен и признак «stated» не установлен. |
-| **DR-80 Subject Label** | Is spouse of links: «subject label» — это «name» связанного «subject». |
-| **DR-81 Object Label** | Is spouse of links: «object label» — это «name» связанного «object». |
-| **DR-82 Is Spouse of is Stated and in** | Is spouse of links считается «spouse of is stated and in», если выполняется всё следующее: признак «stated» установлен и признак «spouse of is in» установлен. |
-| **DR-83 Conclusion Count** | Поле «conclusion count» (Is spouse of links) определяется по следующему приоритету:<br>1. 1, если признак «spouse of is concluded» установлен;<br>2. во всех остальных случаях — 0. |
-| **DR-84 Stated Count** | Поле «stated count» (Is spouse of links) определяется по следующему приоритету:<br>1. 1, если признак «spouse of is stated and in» установлен;<br>2. во всех остальных случаях — 0. |
-| **DR-85 Name** | Attends link: «name» вычисляется как subject label, затем « attends », затем object label. |
-| **DR-86 Attends is in** | Attends link: «attends is in» истинно, когда связанный «reasoning» является «in». |
-| **DR-87 Attends Holds** | Attends link считается удовлетворяющим условию «holds», если выполняется всё следующее: признак «stated» установлен и признак «attends is in» установлен. |
-| **DR-88 Subject is Student** | Attends link: «subject is student» истинно, когда связанный «subject» является «student». |
-| **DR-89 Object is Big School** | Attends link: «object is big school» истинно, когда связанный «object» является «big school». |
-| **DR-90 Attends is Concluded** | Attends link считается удовлетворяющим условию «is concluded», если выполняется всё следующее: признак «attends holds» установлен и признак «stated» не установлен. |
-| **DR-91 Subject Label** | Attends link: «subject label» — это «name» связанного «subject». |
-| **DR-92 Object Label** | Attends link: «object label» — это «name» связанного «object». |
-| **DR-93 Attends is Stated and in** | Attends link считается удовлетворяющим условию «is stated and in», если выполняется всё следующее: признак «stated» установлен и признак «attends is in» установлен. |
-| **DR-94 Conclusion Count** | Поле «conclusion count» (Attends link) определяется по следующему приоритету:<br>1. 1, если признак «attends is concluded» установлен;<br>2. во всех остальных случаях — 0. |
-| **DR-95 Stated Count** | Поле «stated count» (Attends link) определяется по следующему приоритету:<br>1. 1, если признак «attends is stated and in» установлен;<br>2. во всех остальных случаях — 0. |
-| **DR-96 Name** | Is friend of links: «name» вычисляется как subject label, затем « is friend of », затем object label. |
-| **DR-97 Is Friend of is in** | Is friend of links: «is friend of is in» истинно, когда связанный «reasoning» является «friend of is in». |
-| **DR-98 Is Friend of Stated Here** | Is friend of links считается «friend of stated here», если выполняется всё следующее: признак «stated» установлен и признак «friend of is in» установлен. |
-| **DR-99 Symmetric is on** | Is friend of links: «symmetric is on» истинно, когда связанный «reasoning» является «on». |
-| **DR-100 Is Friend of Holds Reversed** | Is friend of links считается «friend of holds reversed», если выполняется всё следующее: признак «stated» установлен; признак «friend of is in» установлен; признак «symmetric is on» установлен; и subject не равно object. |
-| **DR-101 Is Friend of From is Friend of Links Reversed Count** | Is friend of links: «is friend of from is friend of links reversed count» — это число записей «is friend of links», связанных с is friend of links. |
-| **DR-102 Is Friend of Holds** | Is friend of links считается «friend of holds», если выполняется хотя бы одно из следующего: признак «friend of stated here» установлен или is friend of from is friend of links reversed count больше 0. |
-| **DR-103 Is Friend of is Concluded** | Is friend of links считается «friend of is concluded», если выполняется всё следующее: признак «friend of holds» установлен и признак «stated» не установлен. |
-| **DR-104 Subject Label** | Is friend of links: «subject label» — это «name» связанного «subject». |
-| **DR-105 Object Label** | Is friend of links: «object label» — это «name» связанного «object». |
-| **DR-106 Is Friend of is Stated and in** | Is friend of links считается «friend of is stated and in», если выполняется всё следующее: признак «stated» установлен и признак «friend of is in» установлен. |
-| **DR-107 Conclusion Count** | Поле «conclusion count» (Is friend of links) определяется по следующему приоритету:<br>1. 1, если признак «friend of is concluded» установлен;<br>2. во всех остальных случаях — 0. |
-| **DR-108 Stated Count** | Поле «stated count» (Is friend of links) определяется по следующему приоритету:<br>1. 1, если признак «friend of is stated and in» установлен;<br>2. во всех остальных случаях — 0. |
-| **DR-109 Name** | Is grandparent of links: «name» вычисляется как subject label, затем « is grandparent of », затем object label. |
-| **DR-110 Is Grandparent of is in** | Is grandparent of links: «is grandparent of is in» истинно, когда связанный «reasoning» является «grandparent of is in». |
-| **DR-111 Is Grandparent of Stated Here** | Is grandparent of links считается «grandparent of stated here», если выполняется всё следующее: признак «stated» установлен и признак «grandparent of is in» установлен. |
-| **DR-112 Is Grandparent of From is Grandparent of Paths Count** | Is grandparent of links: «is grandparent of from is grandparent of paths count» — это число записей «is grandparent of paths», связанных с is grandparent of links. |
-| **DR-113 Is Grandparent of Holds** | Is grandparent of links считается «grandparent of holds», если выполняется хотя бы одно из следующего: признак «grandparent of stated here» установлен или is grandparent of from is grandparent of paths count больше 0. |
-| **DR-114 Is Grandparent of is Concluded** | Is grandparent of links считается «grandparent of is concluded», если выполняется всё следующее: признак «grandparent of holds» установлен и признак «stated» не установлен. |
-| **DR-115 Subject Label** | Is grandparent of links: «subject label» — это «name» связанного «subject». |
-| **DR-116 Object Label** | Is grandparent of links: «object label» — это «name» связанного «object». |
-| **DR-117 Is Grandparent of is Stated and in** | Is grandparent of links считается «grandparent of is stated and in», если выполняется всё следующее: признак «stated» установлен и признак «grandparent of is in» установлен. |
-| **DR-118 Conclusion Count** | Поле «conclusion count» (Is grandparent of links) определяется по следующему приоритету:<br>1. 1, если признак «grandparent of is concluded» установлен;<br>2. во всех остальных случаях — 0. |
-| **DR-119 Stated Count** | Поле «stated count» (Is grandparent of links) определяется по следующему приоритету:<br>1. 1, если признак «grandparent of is stated and in» установлен;<br>2. во всех остальных случаях — 0. |
-| **DR-120 Name** | Is sibling of links: «name» вычисляется как subject label, затем « is sibling of », затем object label. |
-| **DR-121 Is Sibling of is in** | Is sibling of links: «is sibling of is in» истинно, когда связанный «reasoning» является «sibling of is in». |
-| **DR-122 Is Sibling of Stated Here** | Is sibling of links считается «sibling of stated here», если выполняется всё следующее: признак «stated» установлен и признак «sibling of is in» установлен. |
-| **DR-123 Symmetric is on** | Is sibling of links: «symmetric is on» истинно, когда связанный «reasoning» является «on». |
-| **DR-124 Is Sibling of Holds Reversed** | Is sibling of links считается «sibling of holds reversed», если выполняется всё следующее: признак «stated» установлен; признак «sibling of is in» установлен; признак «symmetric is on» установлен; и subject не равно object. |
-| **DR-125 Is Sibling of From is Sibling of Links Reversed Count** | Is sibling of links: «is sibling of from is sibling of links reversed count» — это число записей «is sibling of links», связанных с is sibling of links. |
-| **DR-126 Is Sibling of Holds** | Is sibling of links считается «sibling of holds», если выполняется хотя бы одно из следующего: признак «sibling of stated here» установлен или is sibling of from is sibling of links reversed count больше 0. |
-| **DR-127 Is Sibling of is Concluded** | Is sibling of links считается «sibling of is concluded», если выполняется всё следующее: признак «sibling of holds» установлен и признак «stated» не установлен. |
-| **DR-128 Subject Label** | Is sibling of links: «subject label» — это «name» связанного «subject». |
-| **DR-129 Object Label** | Is sibling of links: «object label» — это «name» связанного «object». |
-| **DR-130 Is Sibling of is Stated and in** | Is sibling of links считается «sibling of is stated and in», если выполняется всё следующее: признак «stated» установлен и признак «sibling of is in» установлен. |
-| **DR-131 Conclusion Count** | Поле «conclusion count» (Is sibling of links) определяется по следующему приоритету:<br>1. 1, если признак «sibling of is concluded» установлен;<br>2. во всех остальных случаях — 0. |
-| **DR-132 Stated Count** | Поле «stated count» (Is sibling of links) определяется по следующему приоритету:<br>1. 1, если признак «sibling of is stated and in» установлен;<br>2. во всех остальных случаях — 0. |
-| **DR-133 Name** | Is ancestor of links: «name» вычисляется как subject label, затем « is ancestor of », затем object label. |
-| **DR-134 Is Ancestor of is in** | Is ancestor of links: «is ancestor of is in» истинно, когда связанный «reasoning» является «ancestor of is in». |
-| **DR-135 Is Ancestor of Stated Here** | Is ancestor of links считается «ancestor of stated here», если выполняется всё следующее: признак «stated» установлен и признак «ancestor of is in» установлен. |
-| **DR-136 Is Ancestor of From is Parent of Links Count** | Is ancestor of links: «is ancestor of from is parent of links count» — это число записей «is parent of links», связанных с is ancestor of links. |
-| **DR-137 Holds Directly** | Is ancestor of links считается удовлетворяющим условию «directly», если выполняется хотя бы одно из следующего: признак «ancestor of stated here» установлен или is ancestor of from is parent of links count больше 0. |
-| **DR-138 Is Ancestor of Reach Count** | Is ancestor of links: «is ancestor of reach count» — это число записей «vw is ancestor of links closure where holds directly», связанных с is ancestor of links. |
-| **DR-139 Transitive is on** | Is ancestor of links: «transitive is on» истинно, когда связанный «reasoning» является «on». |
-| **DR-140 Is Ancestor of Holds** | Is ancestor of links считается «ancestor of holds», если выполняется хотя бы одно из следующего: признак «holds directly» установлен или выполняется всё следующее: признак «transitive is on» установлен и is ancestor of reach count больше 0. |
-| **DR-141 Is Ancestor of is Concluded** | Is ancestor of links считается «ancestor of is concluded», если выполняется всё следующее: признак «ancestor of holds» установлен и признак «stated» не установлен. |
-| **DR-142 Subject Label** | Is ancestor of links: «subject label» — это «name» связанного «subject». |
-| **DR-143 Object Label** | Is ancestor of links: «object label» — это «name» связанного «object». |
-| **DR-144 Is Ancestor of is Stated and in** | Is ancestor of links считается «ancestor of is stated and in», если выполняется всё следующее: признак «stated» установлен и признак «ancestor of is in» установлен. |
-| **DR-145 Conclusion Count** | Поле «conclusion count» (Is ancestor of links) определяется по следующему приоритету:<br>1. 1, если признак «ancestor of is concluded» установлен;<br>2. во всех остальных случаях — 0. |
-| **DR-146 Stated Count** | Поле «stated count» (Is ancestor of links) определяется по следующему приоритету:<br>1. 1, если признак «ancestor of is stated and in» установлен;<br>2. во всех остальных случаях — 0. |
-| **DR-147 Name** | Is classmate of links: «name» вычисляется как subject label, затем « is classmate of », затем object label. |
-| **DR-148 Is Classmate of is in** | Is classmate of links: «is classmate of is in» истинно, когда связанный «reasoning» является «classmate of is in». |
-| **DR-149 Is Classmate of Stated Here** | Is classmate of links считается «classmate of stated here», если выполняется всё следующее: признак «stated» установлен и признак «classmate of is in» установлен. |
-| **DR-150 Symmetric is on** | Is classmate of links: «symmetric is on» истинно, когда связанный «reasoning» является «on». |
-| **DR-151 Is Classmate of Holds Reversed** | Is classmate of links считается «classmate of holds reversed», если выполняется всё следующее: признак «stated» установлен; признак «classmate of is in» установлен; признак «symmetric is on» установлен; и subject не равно object. |
-| **DR-152 Is Classmate of From is Classmate of Links Reversed Count** | Is classmate of links: «is classmate of from is classmate of links reversed count» — это число записей «is classmate of links», связанных с is classmate of links. |
-| **DR-153 Is Classmate of Holds** | Is classmate of links считается «classmate of holds», если выполняется хотя бы одно из следующего: признак «classmate of stated here» установлен или is classmate of from is classmate of links reversed count больше 0. |
-| **DR-154 Is Classmate of is Concluded** | Is classmate of links считается «classmate of is concluded», если выполняется всё следующее: признак «classmate of holds» установлен и признак «stated» не установлен. |
-| **DR-155 Subject Label** | Is classmate of links: «subject label» — это «name» связанного «subject». |
-| **DR-156 Object Label** | Is classmate of links: «object label» — это «name» связанного «object». |
-| **DR-157 Is Classmate of is Stated and in** | Is classmate of links считается «classmate of is stated and in», если выполняется всё следующее: признак «stated» установлен и признак «classmate of is in» установлен. |
-| **DR-158 Conclusion Count** | Поле «conclusion count» (Is classmate of links) определяется по следующему приоритету:<br>1. 1, если признак «classmate of is concluded» установлен;<br>2. во всех остальных случаях — 0. |
-| **DR-159 Stated Count** | Поле «stated count» (Is classmate of links) определяется по следующему приоритету:<br>1. 1, если признак «classmate of is stated and in» установлен;<br>2. во всех остальных случаях — 0. |
-| **DR-160 Name** | Plays at link: «name» вычисляется как subject label, затем « plays at », затем object label. |
-| **DR-161 Plays At is in** | Plays at link: «plays at is in» истинно, когда связанный «reasoning» является «in». |
-| **DR-162 Plays At Holds** | Plays at link считается удовлетворяющим условию «at holds», если выполняется всё следующее: признак «stated» установлен и признак «plays at is in» установлен. |
-| **DR-163 Plays At is Concluded** | Plays at link считается удовлетворяющим условию «at is concluded», если выполняется всё следующее: признак «plays at holds» установлен и признак «stated» не установлен. |
-| **DR-164 Subject Label** | Plays at link: «subject label» — это «name» связанного «subject». |
-| **DR-165 Object Label** | Plays at link: «object label» — это «name» связанного «object». |
-| **DR-166 Plays At is Stated and in** | Plays at link считается удовлетворяющим условию «at is stated and in», если выполняется всё следующее: признак «stated» установлен и признак «plays at is in» установлен. |
-| **DR-167 Conclusion Count** | Поле «conclusion count» (Plays at link) определяется по следующему приоритету:<br>1. 1, если признак «plays at is concluded» установлен;<br>2. во всех остальных случаях — 0. |
-| **DR-168 Stated Count** | Поле «stated count» (Plays at link) определяется по следующему приоритету:<br>1. 1, если признак «plays at is stated and in» установлен;<br>2. во всех остальных случаях — 0. |
-| **DR-169 Name** | Teaches link: «name» вычисляется как subject label, затем « teaches », затем object label. |
-| **DR-170 Teaches is in** | Teaches link: «teaches is in» истинно, когда связанный «reasoning» является «in». |
-| **DR-171 Teaches Holds** | Teaches link считается удовлетворяющим условию «holds», если выполняется всё следующее: признак «stated» установлен и признак «teaches is in» установлен. |
-| **DR-172 Teaches is Concluded** | Teaches link считается удовлетворяющим условию «is concluded», если выполняется всё следующее: признак «teaches holds» установлен и признак «stated» не установлен. |
-| **DR-173 Subject Label** | Teaches link: «subject label» — это «name» связанного «subject». |
-| **DR-174 Object Label** | Teaches link: «object label» — это «name» связанного «object». |
-| **DR-175 Teaches is Stated and in** | Teaches link считается удовлетворяющим условию «is stated and in», если выполняется всё следующее: признак «stated» установлен и признак «teaches is in» установлен. |
-| **DR-176 Conclusion Count** | Поле «conclusion count» (Teaches link) определяется по следующему приоритету:<br>1. 1, если признак «teaches is concluded» установлен;<br>2. во всех остальных случаях — 0. |
-| **DR-177 Stated Count** | Поле «stated count» (Teaches link) определяется по следующему приоритету:<br>1. 1, если признак «teaches is stated and in» установлен;<br>2. во всех остальных случаях — 0. |
-| **DR-178 World Now** | Reasoning: «world now» вычисляется как число секунд от clock set at до текущие дата и время умножить на clock speed, округлённое до 0 знаков после запятой секунд после clock instant, если выполняется всё следующее: признак «clock is running» установлен и clock set at имеет значение, во всех остальных случаях — clock instant, если clock instant имеет значение, во всех остальных случаях — нет значения. ⚠︎ механически <!-- rulespeak:reword --> |
-| **DR-179 Attends Links Conclusion Count** | Reasoning: «attends links conclusion count» — это сумма «conclusion count» по записям «attends links», связанным с reasoning. |
-| **DR-180 Attends Links Stated Count** | Reasoning: «attends links stated count» — это сумма «stated count» по записям «attends links», связанным с reasoning. |
-| **DR-181 Individuals Conclusion Count** | Reasoning: «individuals conclusion count» — это сумма «conclusion count» по записям «individuals», связанным с reasoning. |
-| **DR-182 Individuals Stated Count** | Reasoning: «individuals stated count» — это сумма «stated count» по записям «individuals», связанным с reasoning. |
-| **DR-183 Is Ancestor of Links Conclusion Count** | Reasoning: «is ancestor of links conclusion count» — это сумма «conclusion count» по записям «is ancestor of links», связанным с reasoning. |
-| **DR-184 Is Ancestor of Links Stated Count** | Reasoning: «is ancestor of links stated count» — это сумма «stated count» по записям «is ancestor of links», связанным с reasoning. |
-| **DR-185 Is Classmate of Links Conclusion Count** | Reasoning: «is classmate of links conclusion count» — это сумма «conclusion count» по записям «is classmate of links», связанным с reasoning. |
-| **DR-186 Is Classmate of Links Stated Count** | Reasoning: «is classmate of links stated count» — это сумма «stated count» по записям «is classmate of links», связанным с reasoning. |
-| **DR-187 Is Friend of Links Conclusion Count** | Reasoning: «is friend of links conclusion count» — это сумма «conclusion count» по записям «is friend of links», связанным с reasoning. |
-| **DR-188 Is Friend of Links Stated Count** | Reasoning: «is friend of links stated count» — это сумма «stated count» по записям «is friend of links», связанным с reasoning. |
-| **DR-189 Is Grandparent of Links Conclusion Count** | Reasoning: «is grandparent of links conclusion count» — это сумма «conclusion count» по записям «is grandparent of links», связанным с reasoning. |
-| **DR-190 Is Grandparent of Links Stated Count** | Reasoning: «is grandparent of links stated count» — это сумма «stated count» по записям «is grandparent of links», связанным с reasoning. |
-| **DR-191 Is Parent of Links Conclusion Count** | Reasoning: «is parent of links conclusion count» — это сумма «conclusion count» по записям «is parent of links», связанным с reasoning. |
-| **DR-192 Is Parent of Links Contradiction Count** | Reasoning: «is parent of links contradiction count» — это сумма «contradiction count» по записям «is parent of links», связанным с reasoning. |
-| **DR-193 Is Parent of Links Stated Count** | Reasoning: «is parent of links stated count» — это сумма «stated count» по записям «is parent of links», связанным с reasoning. |
-| **DR-194 Is Sibling of Links Conclusion Count** | Reasoning: «is sibling of links conclusion count» — это сумма «conclusion count» по записям «is sibling of links», связанным с reasoning. |
-| **DR-195 Is Sibling of Links Stated Count** | Reasoning: «is sibling of links stated count» — это сумма «stated count» по записям «is sibling of links», связанным с reasoning. |
-| **DR-196 Is Spouse of Links Conclusion Count** | Reasoning: «is spouse of links conclusion count» — это сумма «conclusion count» по записям «is spouse of links», связанным с reasoning. |
-| **DR-197 Is Spouse of Links Stated Count** | Reasoning: «is spouse of links stated count» — это сумма «stated count» по записям «is spouse of links», связанным с reasoning. |
-| **DR-198 Plays At Links Conclusion Count** | Reasoning: «plays at links conclusion count» — это сумма «conclusion count» по записям «plays at links», связанным с reasoning. |
-| **DR-199 Plays At Links Stated Count** | Reasoning: «plays at links stated count» — это сумма «stated count» по записям «plays at links», связанным с reasoning. |
-| **DR-200 Teaches Links Conclusion Count** | Reasoning: «teaches links conclusion count» — это сумма «conclusion count» по записям «teaches links», связанным с reasoning. |
-| **DR-201 Teaches Links Stated Count** | Reasoning: «teaches links stated count» — это сумма «stated count» по записям «teaches links», связанным с reasoning. |
-| **DR-202 Count of Stated Facts** | Reasoning: «count of stated facts» вычисляется как attends links stated count плюс individuals stated count плюс is ancestor of links stated count плюс is classmate of links stated count плюс is friend of links stated count плюс is grandparent of links stated count плюс is parent of links stated count плюс is sibling of links stated count плюс is spouse of links stated count плюс plays at links stated count плюс teaches links stated count. |
-| **DR-203 Count of Conclusions** | Reasoning: «count of conclusions» вычисляется как attends links conclusion count плюс individuals conclusion count плюс is ancestor of links conclusion count плюс is classmate of links conclusion count плюс is friend of links conclusion count плюс is grandparent of links conclusion count плюс is parent of links conclusion count плюс is sibling of links conclusion count плюс is spouse of links conclusion count плюс plays at links conclusion count плюс teaches links conclusion count. |
-| **DR-204 Count of Contradictions** | Reasoning: «count of contradictions» совпадает с is parent of links contradiction count. |
-| **DR-205 Count of Violations** | Reasoning: «count of violations» вычисляется как 0. |
-| **DR-206 Is Consistent** | Reasoning считается «consistent», если выполняется всё следующее: count of contradictions равно 0 и count of violations равно 0. |
-| **DR-207 Name** | Is grandparent of paths: «name» вычисляется как path start label, затем « is grandparent of », затем path end label, затем « through », затем middle label. |
-| **DR-208 Path Start** | Is grandparent of paths: «path start» — это «subject» связанного «upper». |
-| **DR-209 Middle** | Is grandparent of paths: «middle» — это «object» связанного «upper». |
-| **DR-210 Lower Start** | Is grandparent of paths: «lower start» — это «subject» связанного «lower». |
-| **DR-211 Path End** | Is grandparent of paths: «path end» — это «object» связанного «lower». |
-| **DR-212 Upper Holds** | Is grandparent of paths: «upper holds» истинно, когда связанный «upper» является «parent of holds». |
-| **DR-213 Lower Holds** | Is grandparent of paths: «lower holds» истинно, когда связанный «lower» является «parent of holds». |
-| **DR-214 Meets** | Is grandparent of paths считается удовлетворяющим условию «», если выполняется всё следующее: middle равно lower start и path start не равно path end. |
-| **DR-215 Chain is on** | Is grandparent of paths: «chain is on» истинно, когда связанный «reasoning» является «on». |
-| **DR-216 Holds** | Is grandparent of paths считается удовлетворяющим условию «», если выполняется всё следующее: признак «meets» установлен; признак «chain is on» установлен; признак «upper holds» установлен; и признак «lower holds» установлен. |
-| **DR-217 Is Grandparent of is in** | Is grandparent of paths: «is grandparent of is in» истинно, когда связанный «reasoning» является «grandparent of is in». |
-| **DR-218 Is Grandparent of Holds** | Is grandparent of paths считается «grandparent of holds», если выполняется всё следующее: признак «holds» установлен и признак «grandparent of is in» установлен. |
-| **DR-219 Path Start Label** | Is grandparent of paths: «path start label» — это «subject label» связанного «upper». |
-| **DR-220 Middle Label** | Is grandparent of paths: «middle label» — это «object label» связанного «upper». |
-| **DR-221 Path End Label** | Is grandparent of paths: «path end label» — это «object label» связанного «lower». |
+| **DR-27 Is Friend of As Subject Count** | Individual: «is friend of as subject count» — это число записей «is friend of links» (individual), которые являются «friend of holds». |
+| **DR-28 Is Parent of As Subject Count** | Individual: «is parent of as subject count» — это число записей «is parent of links» (individual), которые являются «parent of holds». |
+| **DR-29 Is Sibling of As Subject Count** | Individual: «is sibling of as subject count» — это число записей «is sibling of links» (individual), которые являются «sibling of holds». |
+| **DR-30 Is Spouse of As Subject Count** | Individual: «is spouse of as subject count» — это число записей «is spouse of links» (individual), которые являются «spouse of holds». |
+| **DR-31 Is Friend of As Object Count** | Individual: «is friend of as object count» — это число записей «is friend of links» (individual), которые являются «friend of holds». |
+| **DR-32 Is Parent of As Object Count** | Individual: «is parent of as object count» — это число записей «is parent of links» (individual), которые являются «parent of holds». |
+| **DR-33 Is Person by Domain** | Individual считается «person by domain», если выполняется всё следующее: признак «domain range is on» установлен и выполняется хотя бы одно из следующего: is friend of as subject count больше 0; is parent of as subject count больше 0; is sibling of as subject count больше 0; is spouse of as subject count больше 0; is friend of as object count больше 0; is parent of as object count больше 0; has address имеет значение; has favorite color имеет значение; или is juggler, затем пустая строка имеет значение. |
+| **DR-34 Is Person by Subclass** | Individual считается «person by subclass», если выполняется всё следующее: признак «subclass is on» установлен и признак «student» установлен. |
+| **DR-35 Person Class is in** | Individual: «person class is in» истинно, когда связанный «reasoning» является «in». |
+| **DR-36 Is Person** | Individual считается «person», если выполняется всё следующее: признак «person class is in» установлен и выполняется хотя бы одно из следующего: признак «stated person» установлен; признак «person by domain» установлен; или признак «person by subclass» установлен. |
+| **DR-37 Teacher Class is in** | Individual: «teacher class is in» истинно, когда связанный «reasoning» является «in». |
+| **DR-38 Is Teacher** | Individual считается «teacher», если выполняется всё следующее: признак «teacher class is in» установлен и признак «stated teacher» установлен. |
+| **DR-39 Is Bandstand Concluded** | Individual считается «bandstand concluded», если выполняется всё следующее: признак «bandstand» установлен и признак «stated bandstand» не установлен. |
+| **DR-40 Is Building Concluded** | Individual считается «building concluded», если выполняется всё следующее: признак «building» установлен и признак «stated building» не установлен. |
+| **DR-41 Is Person Concluded** | Individual считается «person concluded», если выполняется всё следующее: признак «person» установлен и признак «stated person» не установлен. |
+| **DR-42 Is School Concluded** | Individual считается «school concluded», если выполняется всё следующее: признак «school» установлен и признак «stated school» не установлен. |
+| **DR-43 Is Student Concluded** | Individual считается «student concluded», если выполняется всё следующее: признак «student» установлен и признак «stated student» не установлен. |
+| **DR-44 Is Teacher Concluded** | Individual считается «teacher concluded», если выполняется всё следующее: признак «teacher» установлен и признак «stated teacher» не установлен. |
+| **DR-45 Is Stated Bandstand and in** | Individual считается «stated bandstand and in», если выполняется всё следующее: признак «stated bandstand» установлен и признак «bandstand class is in» установлен. |
+| **DR-46 Is Stated Building and in** | Individual считается «stated building and in», если выполняется всё следующее: признак «stated building» установлен и признак «building class is in» установлен. |
+| **DR-47 Is Stated Person and in** | Individual считается «stated person and in», если выполняется всё следующее: признак «stated person» установлен и признак «person class is in» установлен. |
+| **DR-48 Is Stated School and in** | Individual считается «stated school and in», если выполняется всё следующее: признак «stated school» установлен и признак «school class is in» установлен. |
+| **DR-49 Is Stated Student and in** | Individual считается «stated student and in», если выполняется всё следующее: признак «stated student» установлен и признак «student class is in» установлен. |
+| **DR-50 Is Stated Teacher and in** | Individual считается «stated teacher and in», если выполняется всё следующее: признак «stated teacher» установлен и признак «teacher class is in» установлен. |
+| **DR-51 Conclusion Count** | Individual: «conclusion count» вычисляется как число выполняющихся условий из следующих: признак «bandstand concluded» установлен; признак «big school» установлен; признак «big school student» установлен; признак «building concluded» установлен; признак «empty building» установлен; признак «person concluded» установлен; признак «school concluded» установлен; признак «student concluded» установлен; и признак «teacher concluded» установлен. |
+| **DR-52 Stated Count** | Individual: «stated count» вычисляется как число выполняющихся условий из следующих: признак «stated bandstand and in» установлен; признак «stated building and in» установлен; признак «stated person and in» установлен; признак «stated school and in» установлен; признак «stated student and in» установлен; признак «stated teacher and in» установлен; has address имеет значение; has favorite color имеет значение; has grade level имеет значение; has role имеет значение; и is juggler, затем пустая строка имеет значение. |
+| **DR-53 Name** | Is parent of links: «name» вычисляется как subject label, затем « is parent of », затем object label. |
+| **DR-54 Is Child of is in** | Is parent of links: «is child of is in» истинно, когда связанный «reasoning» является «child of is in». |
+| **DR-55 Is Parent of is in** | Is parent of links: «is parent of is in» истинно, когда связанный «reasoning» является «parent of is in». |
+| **DR-56 Inverse is on** | Is parent of links: «inverse is on» истинно, когда связанный «reasoning» является «on». |
+| **DR-57 Is Child of Holds Reversed** | Is parent of links считается «child of holds reversed», если выполняется хотя бы одно из следующего: выполняется всё следующее: признак «stated» установлен; признак «child of is in» установлен; признак «parent of is in» установлен; признак «inverse is on» установлен; и subject не равно object или выполняется всё следующее: признак «stated as inverse» установлен и признак «child of is in» установлен. |
+| **DR-58 Is Parent of Holds** | Is parent of links считается «parent of holds», если выполняется хотя бы одно из следующего: выполняется всё следующее: признак «stated» установлен и признак «parent of is in» установлен или выполняется всё следующее: признак «stated as inverse» установлен; признак «child of is in» установлен; признак «parent of is in» установлен; признак «inverse is on» установлен; и subject не равно object. |
+| **DR-59 Is Ancestor of is in** | Is parent of links: «is ancestor of is in» истинно, когда связанный «reasoning» является «ancestor of is in». |
+| **DR-60 Subproperty is on** | Is parent of links: «subproperty is on» истинно, когда связанный «reasoning» является «on». |
+| **DR-61 Is Ancestor of Holds** | Is parent of links считается «ancestor of holds», если выполняется хотя бы одно из следующего: выполняется всё следующее: признак «stated» установлен; признак «ancestor of is in» установлен; признак «parent of is in» установлен; признак «subproperty is on» установлен; и subject не равно object или выполняется всё следующее: признак «stated as inverse» установлен; признак «ancestor of is in» установлен; признак «child of is in» установлен; признак «parent of is in» установлен; признак «inverse is on» установлен; признак «subproperty is on» установлен; и subject не равно object. |
+| **DR-62 Is Child of is Concluded Reversed** | Is parent of links считается «child of is concluded reversed», если выполняется всё следующее: признак «child of holds reversed» установлен и признак «stated as inverse» не установлен. |
+| **DR-63 Is Parent of is Concluded** | Is parent of links считается «parent of is concluded», если выполняется всё следующее: признак «parent of holds» установлен и признак «stated» не установлен. |
+| **DR-64 Is Parent of Meets is Spouse of Count** | Is parent of links: «is parent of meets is spouse of count» — это число записей «is spouse of links», связанных с is parent of links. |
+| **DR-65 Disjoint is on** | Is parent of links: «disjoint is on» истинно, когда связанный «reasoning» является «on». |
+| **DR-66 Is Parent of Clashes is Spouse of** | Is parent of links считается «parent of clashes is spouse of», если выполняется всё следующее: признак «disjoint is on» установлен; признак «parent of holds» установлен; и is parent of meets is spouse of count больше 0. |
+| **DR-67 Subject Label** | Is parent of links: «subject label» — это «name» связанного «subject». |
+| **DR-68 Object Label** | Is parent of links: «object label» — это «name» связанного «object». |
+| **DR-69 Is Child of is Stated and in** | Is parent of links считается «child of is stated and in», если выполняется всё следующее: признак «stated as inverse» установлен и признак «child of is in» установлен. |
+| **DR-70 Is Parent of is Stated and in** | Is parent of links считается «parent of is stated and in», если выполняется всё следующее: признак «stated» установлен и признак «parent of is in» установлен. |
+| **DR-71 Conclusion Count** | Is parent of links: «conclusion count» вычисляется как число выполняющихся условий из следующих: признак «child of is concluded reversed» установлен и признак «parent of is concluded» установлен. |
+| **DR-72 Contradiction Count** | Поле «contradiction count» (Is parent of links) определяется по следующему приоритету:<br>1. 1, если признак «parent of clashes is spouse of» установлен;<br>2. во всех остальных случаях — 0. |
+| **DR-73 Stated Count** | Is parent of links: «stated count» вычисляется как число выполняющихся условий из следующих: признак «child of is stated and in» установлен и признак «parent of is stated and in» установлен. |
+| **DR-74 Name** | Is friend of links: «name» вычисляется как subject label, затем « is friend of », затем object label. |
+| **DR-75 Is Friend of is in** | Is friend of links: «is friend of is in» истинно, когда связанный «reasoning» является «friend of is in». |
+| **DR-76 Is Friend of Stated Here** | Is friend of links считается «friend of stated here», если выполняется всё следующее: признак «stated» установлен и признак «friend of is in» установлен. |
+| **DR-77 Symmetric is on** | Is friend of links: «symmetric is on» истинно, когда связанный «reasoning» является «on». |
+| **DR-78 Is Friend of Holds Reversed** | Is friend of links считается «friend of holds reversed», если выполняется всё следующее: признак «stated» установлен; признак «friend of is in» установлен; признак «symmetric is on» установлен; и subject не равно object. |
+| **DR-79 Is Friend of From is Friend of Links Reversed Count** | Is friend of links: «is friend of from is friend of links reversed count» — это число записей «is friend of links», связанных с is friend of links. |
+| **DR-80 Is Friend of Holds** | Is friend of links считается «friend of holds», если выполняется хотя бы одно из следующего: признак «friend of stated here» установлен или is friend of from is friend of links reversed count больше 0. |
+| **DR-81 Is Friend of is Concluded** | Is friend of links считается «friend of is concluded», если выполняется всё следующее: признак «friend of holds» установлен и признак «stated» не установлен. |
+| **DR-82 Subject Label** | Is friend of links: «subject label» — это «name» связанного «subject». |
+| **DR-83 Object Label** | Is friend of links: «object label» — это «name» связанного «object». |
+| **DR-84 Is Friend of is Stated and in** | Is friend of links считается «friend of is stated and in», если выполняется всё следующее: признак «stated» установлен и признак «friend of is in» установлен. |
+| **DR-85 Conclusion Count** | Поле «conclusion count» (Is friend of links) определяется по следующему приоритету:<br>1. 1, если признак «friend of is concluded» установлен;<br>2. во всех остальных случаях — 0. |
+| **DR-86 Stated Count** | Поле «stated count» (Is friend of links) определяется по следующему приоритету:<br>1. 1, если признак «friend of is stated and in» установлен;<br>2. во всех остальных случаях — 0. |
+| **DR-87 Name** | Is spouse of links: «name» вычисляется как subject label, затем « is spouse of », затем object label. |
+| **DR-88 Is Spouse of is in** | Is spouse of links: «is spouse of is in» истинно, когда связанный «reasoning» является «spouse of is in». |
+| **DR-89 Is Spouse of Stated Here** | Is spouse of links считается «spouse of stated here», если выполняется всё следующее: признак «stated» установлен и признак «spouse of is in» установлен. |
+| **DR-90 Symmetric is on** | Is spouse of links: «symmetric is on» истинно, когда связанный «reasoning» является «on». |
+| **DR-91 Is Spouse of Holds Reversed** | Is spouse of links считается «spouse of holds reversed», если выполняется всё следующее: признак «stated» установлен; признак «spouse of is in» установлен; признак «symmetric is on» установлен; и subject не равно object. |
+| **DR-92 Is Spouse of From is Spouse of Links Reversed Count** | Is spouse of links: «is spouse of from is spouse of links reversed count» — это число записей «is spouse of links», связанных с is spouse of links. |
+| **DR-93 Is Spouse of Holds** | Is spouse of links считается «spouse of holds», если выполняется хотя бы одно из следующего: признак «spouse of stated here» установлен или is spouse of from is spouse of links reversed count больше 0. |
+| **DR-94 Is Spouse of is Concluded** | Is spouse of links считается «spouse of is concluded», если выполняется всё следующее: признак «spouse of holds» установлен и признак «stated» не установлен. |
+| **DR-95 Subject Label** | Is spouse of links: «subject label» — это «name» связанного «subject». |
+| **DR-96 Object Label** | Is spouse of links: «object label» — это «name» связанного «object». |
+| **DR-97 Is Spouse of is Stated and in** | Is spouse of links считается «spouse of is stated and in», если выполняется всё следующее: признак «stated» установлен и признак «spouse of is in» установлен. |
+| **DR-98 Conclusion Count** | Поле «conclusion count» (Is spouse of links) определяется по следующему приоритету:<br>1. 1, если признак «spouse of is concluded» установлен;<br>2. во всех остальных случаях — 0. |
+| **DR-99 Stated Count** | Поле «stated count» (Is spouse of links) определяется по следующему приоритету:<br>1. 1, если признак «spouse of is stated and in» установлен;<br>2. во всех остальных случаях — 0. |
+| **DR-100 Name** | Attends link: «name» вычисляется как subject label, затем « attends », затем object label. |
+| **DR-101 Attends is in** | Attends link: «attends is in» истинно, когда связанный «reasoning» является «in». |
+| **DR-102 Attends Holds** | Attends link считается удовлетворяющим условию «holds», если выполняется всё следующее: признак «stated» установлен и признак «attends is in» установлен. |
+| **DR-103 Subject is Student** | Attends link: «subject is student» истинно, когда связанный «subject» является «student». |
+| **DR-104 Object is Big School** | Attends link: «object is big school» истинно, когда связанный «object» является «big school». |
+| **DR-105 Attends is Concluded** | Attends link считается удовлетворяющим условию «is concluded», если выполняется всё следующее: признак «attends holds» установлен и признак «stated» не установлен. |
+| **DR-106 Subject Label** | Attends link: «subject label» — это «name» связанного «subject». |
+| **DR-107 Object Label** | Attends link: «object label» — это «name» связанного «object». |
+| **DR-108 Attends is Stated and in** | Attends link считается удовлетворяющим условию «is stated and in», если выполняется всё следующее: признак «stated» установлен и признак «attends is in» установлен. |
+| **DR-109 Conclusion Count** | Поле «conclusion count» (Attends link) определяется по следующему приоритету:<br>1. 1, если признак «attends is concluded» установлен;<br>2. во всех остальных случаях — 0. |
+| **DR-110 Stated Count** | Поле «stated count» (Attends link) определяется по следующему приоритету:<br>1. 1, если признак «attends is stated and in» установлен;<br>2. во всех остальных случаях — 0. |
+| **DR-111 Name** | Is grandparent of links: «name» вычисляется как subject label, затем « is grandparent of », затем object label. |
+| **DR-112 Is Grandparent of is in** | Is grandparent of links: «is grandparent of is in» истинно, когда связанный «reasoning» является «grandparent of is in». |
+| **DR-113 Is Grandparent of Stated Here** | Is grandparent of links считается «grandparent of stated here», если выполняется всё следующее: признак «stated» установлен и признак «grandparent of is in» установлен. |
+| **DR-114 Is Grandparent of From is Grandparent of Paths Count** | Is grandparent of links: «is grandparent of from is grandparent of paths count» — это число записей «is grandparent of paths», связанных с is grandparent of links. |
+| **DR-115 Is Grandparent of Holds** | Is grandparent of links считается «grandparent of holds», если выполняется хотя бы одно из следующего: признак «grandparent of stated here» установлен или is grandparent of from is grandparent of paths count больше 0. |
+| **DR-116 Is Grandparent of is Concluded** | Is grandparent of links считается «grandparent of is concluded», если выполняется всё следующее: признак «grandparent of holds» установлен и признак «stated» не установлен. |
+| **DR-117 Subject Label** | Is grandparent of links: «subject label» — это «name» связанного «subject». |
+| **DR-118 Object Label** | Is grandparent of links: «object label» — это «name» связанного «object». |
+| **DR-119 Is Grandparent of is Stated and in** | Is grandparent of links считается «grandparent of is stated and in», если выполняется всё следующее: признак «stated» установлен и признак «grandparent of is in» установлен. |
+| **DR-120 Conclusion Count** | Поле «conclusion count» (Is grandparent of links) определяется по следующему приоритету:<br>1. 1, если признак «grandparent of is concluded» установлен;<br>2. во всех остальных случаях — 0. |
+| **DR-121 Stated Count** | Поле «stated count» (Is grandparent of links) определяется по следующему приоритету:<br>1. 1, если признак «grandparent of is stated and in» установлен;<br>2. во всех остальных случаях — 0. |
+| **DR-122 Name** | Is sibling of links: «name» вычисляется как subject label, затем « is sibling of », затем object label. |
+| **DR-123 Is Sibling of is in** | Is sibling of links: «is sibling of is in» истинно, когда связанный «reasoning» является «sibling of is in». |
+| **DR-124 Is Sibling of Stated Here** | Is sibling of links считается «sibling of stated here», если выполняется всё следующее: признак «stated» установлен и признак «sibling of is in» установлен. |
+| **DR-125 Symmetric is on** | Is sibling of links: «symmetric is on» истинно, когда связанный «reasoning» является «on». |
+| **DR-126 Is Sibling of Holds Reversed** | Is sibling of links считается «sibling of holds reversed», если выполняется всё следующее: признак «stated» установлен; признак «sibling of is in» установлен; признак «symmetric is on» установлен; и subject не равно object. |
+| **DR-127 Is Sibling of From is Sibling of Links Reversed Count** | Is sibling of links: «is sibling of from is sibling of links reversed count» — это число записей «is sibling of links», связанных с is sibling of links. |
+| **DR-128 Is Sibling of Holds** | Is sibling of links считается «sibling of holds», если выполняется хотя бы одно из следующего: признак «sibling of stated here» установлен или is sibling of from is sibling of links reversed count больше 0. |
+| **DR-129 Is Sibling of is Concluded** | Is sibling of links считается «sibling of is concluded», если выполняется всё следующее: признак «sibling of holds» установлен и признак «stated» не установлен. |
+| **DR-130 Subject Label** | Is sibling of links: «subject label» — это «name» связанного «subject». |
+| **DR-131 Object Label** | Is sibling of links: «object label» — это «name» связанного «object». |
+| **DR-132 Is Sibling of is Stated and in** | Is sibling of links считается «sibling of is stated and in», если выполняется всё следующее: признак «stated» установлен и признак «sibling of is in» установлен. |
+| **DR-133 Conclusion Count** | Поле «conclusion count» (Is sibling of links) определяется по следующему приоритету:<br>1. 1, если признак «sibling of is concluded» установлен;<br>2. во всех остальных случаях — 0. |
+| **DR-134 Stated Count** | Поле «stated count» (Is sibling of links) определяется по следующему приоритету:<br>1. 1, если признак «sibling of is stated and in» установлен;<br>2. во всех остальных случаях — 0. |
+| **DR-135 Name** | Is ancestor of links: «name» вычисляется как subject label, затем « is ancestor of », затем object label. |
+| **DR-136 Is Ancestor of is in** | Is ancestor of links: «is ancestor of is in» истинно, когда связанный «reasoning» является «ancestor of is in». |
+| **DR-137 Is Ancestor of Stated Here** | Is ancestor of links считается «ancestor of stated here», если выполняется всё следующее: признак «stated» установлен и признак «ancestor of is in» установлен. |
+| **DR-138 Is Ancestor of From is Parent of Links Count** | Is ancestor of links: «is ancestor of from is parent of links count» — это число записей «is parent of links», связанных с is ancestor of links. |
+| **DR-139 Holds Directly** | Is ancestor of links считается удовлетворяющим условию «directly», если выполняется хотя бы одно из следующего: признак «ancestor of stated here» установлен или is ancestor of from is parent of links count больше 0. |
+| **DR-140 Is Ancestor of Reach Count** | Is ancestor of links: «is ancestor of reach count» — это число записей «vw is ancestor of links closure where holds directly», связанных с is ancestor of links. |
+| **DR-141 Transitive is on** | Is ancestor of links: «transitive is on» истинно, когда связанный «reasoning» является «on». |
+| **DR-142 Is Ancestor of Holds** | Is ancestor of links считается «ancestor of holds», если выполняется хотя бы одно из следующего: признак «holds directly» установлен или выполняется всё следующее: признак «transitive is on» установлен и is ancestor of reach count больше 0. |
+| **DR-143 Is Ancestor of is Concluded** | Is ancestor of links считается «ancestor of is concluded», если выполняется всё следующее: признак «ancestor of holds» установлен и признак «stated» не установлен. |
+| **DR-144 Subject Label** | Is ancestor of links: «subject label» — это «name» связанного «subject». |
+| **DR-145 Object Label** | Is ancestor of links: «object label» — это «name» связанного «object». |
+| **DR-146 Is Ancestor of is Stated and in** | Is ancestor of links считается «ancestor of is stated and in», если выполняется всё следующее: признак «stated» установлен и признак «ancestor of is in» установлен. |
+| **DR-147 Conclusion Count** | Поле «conclusion count» (Is ancestor of links) определяется по следующему приоритету:<br>1. 1, если признак «ancestor of is concluded» установлен;<br>2. во всех остальных случаях — 0. |
+| **DR-148 Stated Count** | Поле «stated count» (Is ancestor of links) определяется по следующему приоритету:<br>1. 1, если признак «ancestor of is stated and in» установлен;<br>2. во всех остальных случаях — 0. |
+| **DR-149 Name** | Is classmate of links: «name» вычисляется как subject label, затем « is classmate of », затем object label. |
+| **DR-150 Is Classmate of is in** | Is classmate of links: «is classmate of is in» истинно, когда связанный «reasoning» является «classmate of is in». |
+| **DR-151 Is Classmate of Stated Here** | Is classmate of links считается «classmate of stated here», если выполняется всё следующее: признак «stated» установлен и признак «classmate of is in» установлен. |
+| **DR-152 Symmetric is on** | Is classmate of links: «symmetric is on» истинно, когда связанный «reasoning» является «on». |
+| **DR-153 Is Classmate of Holds Reversed** | Is classmate of links считается «classmate of holds reversed», если выполняется всё следующее: признак «stated» установлен; признак «classmate of is in» установлен; признак «symmetric is on» установлен; и subject не равно object. |
+| **DR-154 Is Classmate of From is Classmate of Links Reversed Count** | Is classmate of links: «is classmate of from is classmate of links reversed count» — это число записей «is classmate of links», связанных с is classmate of links. |
+| **DR-155 Is Classmate of Holds** | Is classmate of links считается «classmate of holds», если выполняется хотя бы одно из следующего: признак «classmate of stated here» установлен или is classmate of from is classmate of links reversed count больше 0. |
+| **DR-156 Is Classmate of is Concluded** | Is classmate of links считается «classmate of is concluded», если выполняется всё следующее: признак «classmate of holds» установлен и признак «stated» не установлен. |
+| **DR-157 Subject Label** | Is classmate of links: «subject label» — это «name» связанного «subject». |
+| **DR-158 Object Label** | Is classmate of links: «object label» — это «name» связанного «object». |
+| **DR-159 Is Classmate of is Stated and in** | Is classmate of links считается «classmate of is stated and in», если выполняется всё следующее: признак «stated» установлен и признак «classmate of is in» установлен. |
+| **DR-160 Conclusion Count** | Поле «conclusion count» (Is classmate of links) определяется по следующему приоритету:<br>1. 1, если признак «classmate of is concluded» установлен;<br>2. во всех остальных случаях — 0. |
+| **DR-161 Stated Count** | Поле «stated count» (Is classmate of links) определяется по следующему приоритету:<br>1. 1, если признак «classmate of is stated and in» установлен;<br>2. во всех остальных случаях — 0. |
+| **DR-162 Name** | Plays at link: «name» вычисляется как subject label, затем « plays at », затем object label. |
+| **DR-163 Plays At is in** | Plays at link: «plays at is in» истинно, когда связанный «reasoning» является «in». |
+| **DR-164 Plays At Holds** | Plays at link считается удовлетворяющим условию «at holds», если выполняется всё следующее: признак «stated» установлен и признак «plays at is in» установлен. |
+| **DR-165 Plays At is Concluded** | Plays at link считается удовлетворяющим условию «at is concluded», если выполняется всё следующее: признак «plays at holds» установлен и признак «stated» не установлен. |
+| **DR-166 Subject Label** | Plays at link: «subject label» — это «name» связанного «subject». |
+| **DR-167 Object Label** | Plays at link: «object label» — это «name» связанного «object». |
+| **DR-168 Plays At is Stated and in** | Plays at link считается удовлетворяющим условию «at is stated and in», если выполняется всё следующее: признак «stated» установлен и признак «plays at is in» установлен. |
+| **DR-169 Conclusion Count** | Поле «conclusion count» (Plays at link) определяется по следующему приоритету:<br>1. 1, если признак «plays at is concluded» установлен;<br>2. во всех остальных случаях — 0. |
+| **DR-170 Stated Count** | Поле «stated count» (Plays at link) определяется по следующему приоритету:<br>1. 1, если признак «plays at is stated and in» установлен;<br>2. во всех остальных случаях — 0. |
+| **DR-171 Name** | Teaches link: «name» вычисляется как subject label, затем « teaches », затем object label. |
+| **DR-172 Teaches is in** | Teaches link: «teaches is in» истинно, когда связанный «reasoning» является «in». |
+| **DR-173 Teaches Holds** | Teaches link считается удовлетворяющим условию «holds», если выполняется всё следующее: признак «stated» установлен и признак «teaches is in» установлен. |
+| **DR-174 Teaches is Concluded** | Teaches link считается удовлетворяющим условию «is concluded», если выполняется всё следующее: признак «teaches holds» установлен и признак «stated» не установлен. |
+| **DR-175 Subject Label** | Teaches link: «subject label» — это «name» связанного «subject». |
+| **DR-176 Object Label** | Teaches link: «object label» — это «name» связанного «object». |
+| **DR-177 Teaches is Stated and in** | Teaches link считается удовлетворяющим условию «is stated and in», если выполняется всё следующее: признак «stated» установлен и признак «teaches is in» установлен. |
+| **DR-178 Conclusion Count** | Поле «conclusion count» (Teaches link) определяется по следующему приоритету:<br>1. 1, если признак «teaches is concluded» установлен;<br>2. во всех остальных случаях — 0. |
+| **DR-179 Stated Count** | Поле «stated count» (Teaches link) определяется по следующему приоритету:<br>1. 1, если признак «teaches is stated and in» установлен;<br>2. во всех остальных случаях — 0. |
+| **DR-180 World Now** | Reasoning: «world now» вычисляется как число секунд от clock set at до текущие дата и время умножить на clock speed, округлённое до 0 знаков после запятой секунд после clock instant, если выполняется всё следующее: признак «clock is running» установлен и clock set at имеет значение, во всех остальных случаях — clock instant, если clock instant имеет значение, во всех остальных случаях — нет значения. ⚠︎ механически <!-- rulespeak:reword --> |
+| **DR-181 Attends Links Conclusion Count** | Reasoning: «attends links conclusion count» — это сумма «conclusion count» по записям «attends links», связанным с reasoning. |
+| **DR-182 Attends Links Stated Count** | Reasoning: «attends links stated count» — это сумма «stated count» по записям «attends links», связанным с reasoning. |
+| **DR-183 Individuals Conclusion Count** | Reasoning: «individuals conclusion count» — это сумма «conclusion count» по записям «individuals», связанным с reasoning. |
+| **DR-184 Individuals Stated Count** | Reasoning: «individuals stated count» — это сумма «stated count» по записям «individuals», связанным с reasoning. |
+| **DR-185 Is Ancestor of Links Conclusion Count** | Reasoning: «is ancestor of links conclusion count» — это сумма «conclusion count» по записям «is ancestor of links», связанным с reasoning. |
+| **DR-186 Is Ancestor of Links Stated Count** | Reasoning: «is ancestor of links stated count» — это сумма «stated count» по записям «is ancestor of links», связанным с reasoning. |
+| **DR-187 Is Classmate of Links Conclusion Count** | Reasoning: «is classmate of links conclusion count» — это сумма «conclusion count» по записям «is classmate of links», связанным с reasoning. |
+| **DR-188 Is Classmate of Links Stated Count** | Reasoning: «is classmate of links stated count» — это сумма «stated count» по записям «is classmate of links», связанным с reasoning. |
+| **DR-189 Is Friend of Links Conclusion Count** | Reasoning: «is friend of links conclusion count» — это сумма «conclusion count» по записям «is friend of links», связанным с reasoning. |
+| **DR-190 Is Friend of Links Stated Count** | Reasoning: «is friend of links stated count» — это сумма «stated count» по записям «is friend of links», связанным с reasoning. |
+| **DR-191 Is Grandparent of Links Conclusion Count** | Reasoning: «is grandparent of links conclusion count» — это сумма «conclusion count» по записям «is grandparent of links», связанным с reasoning. |
+| **DR-192 Is Grandparent of Links Stated Count** | Reasoning: «is grandparent of links stated count» — это сумма «stated count» по записям «is grandparent of links», связанным с reasoning. |
+| **DR-193 Is Parent of Links Conclusion Count** | Reasoning: «is parent of links conclusion count» — это сумма «conclusion count» по записям «is parent of links», связанным с reasoning. |
+| **DR-194 Is Parent of Links Contradiction Count** | Reasoning: «is parent of links contradiction count» — это сумма «contradiction count» по записям «is parent of links», связанным с reasoning. |
+| **DR-195 Is Parent of Links Stated Count** | Reasoning: «is parent of links stated count» — это сумма «stated count» по записям «is parent of links», связанным с reasoning. |
+| **DR-196 Is Sibling of Links Conclusion Count** | Reasoning: «is sibling of links conclusion count» — это сумма «conclusion count» по записям «is sibling of links», связанным с reasoning. |
+| **DR-197 Is Sibling of Links Stated Count** | Reasoning: «is sibling of links stated count» — это сумма «stated count» по записям «is sibling of links», связанным с reasoning. |
+| **DR-198 Is Spouse of Links Conclusion Count** | Reasoning: «is spouse of links conclusion count» — это сумма «conclusion count» по записям «is spouse of links», связанным с reasoning. |
+| **DR-199 Is Spouse of Links Stated Count** | Reasoning: «is spouse of links stated count» — это сумма «stated count» по записям «is spouse of links», связанным с reasoning. |
+| **DR-200 Plays At Links Conclusion Count** | Reasoning: «plays at links conclusion count» — это сумма «conclusion count» по записям «plays at links», связанным с reasoning. |
+| **DR-201 Plays At Links Stated Count** | Reasoning: «plays at links stated count» — это сумма «stated count» по записям «plays at links», связанным с reasoning. |
+| **DR-202 Teaches Links Conclusion Count** | Reasoning: «teaches links conclusion count» — это сумма «conclusion count» по записям «teaches links», связанным с reasoning. |
+| **DR-203 Teaches Links Stated Count** | Reasoning: «teaches links stated count» — это сумма «stated count» по записям «teaches links», связанным с reasoning. |
+| **DR-204 Count of Stated Facts** | Reasoning: «count of stated facts» вычисляется как attends links stated count плюс individuals stated count плюс is ancestor of links stated count плюс is classmate of links stated count плюс is friend of links stated count плюс is grandparent of links stated count плюс is parent of links stated count плюс is sibling of links stated count плюс is spouse of links stated count плюс plays at links stated count плюс teaches links stated count. |
+| **DR-205 Count of Conclusions** | Reasoning: «count of conclusions» вычисляется как attends links conclusion count плюс individuals conclusion count плюс is ancestor of links conclusion count плюс is classmate of links conclusion count плюс is friend of links conclusion count плюс is grandparent of links conclusion count плюс is parent of links conclusion count плюс is sibling of links conclusion count плюс is spouse of links conclusion count плюс plays at links conclusion count плюс teaches links conclusion count. |
+| **DR-206 Count of Contradictions** | Reasoning: «count of contradictions» совпадает с is parent of links contradiction count. |
+| **DR-207 Count of Violations** | Reasoning: «count of violations» вычисляется как 0. |
+| **DR-208 Is Consistent** | Reasoning считается «consistent», если выполняется всё следующее: count of contradictions равно 0 и count of violations равно 0. |
+| **DR-209 Name** | Is grandparent of paths: «name» вычисляется как path start label, затем « is grandparent of », затем path end label, затем « through », затем middle label. |
+| **DR-210 Path Start** | Is grandparent of paths: «path start» — это «subject» связанного «upper». |
+| **DR-211 Middle** | Is grandparent of paths: «middle» — это «object» связанного «upper». |
+| **DR-212 Lower Start** | Is grandparent of paths: «lower start» — это «subject» связанного «lower». |
+| **DR-213 Path End** | Is grandparent of paths: «path end» — это «object» связанного «lower». |
+| **DR-214 Upper Holds** | Is grandparent of paths: «upper holds» истинно, когда связанный «upper» является «parent of holds». |
+| **DR-215 Lower Holds** | Is grandparent of paths: «lower holds» истинно, когда связанный «lower» является «parent of holds». |
+| **DR-216 Meets** | Is grandparent of paths считается удовлетворяющим условию «», если выполняется всё следующее: middle равно lower start и path start не равно path end. |
+| **DR-217 Chain is on** | Is grandparent of paths: «chain is on» истинно, когда связанный «reasoning» является «on». |
+| **DR-218 Holds** | Is grandparent of paths считается удовлетворяющим условию «», если выполняется всё следующее: признак «meets» установлен; признак «chain is on» установлен; признак «upper holds» установлен; и признак «lower holds» установлен. |
+| **DR-219 Is Grandparent of is in** | Is grandparent of paths: «is grandparent of is in» истинно, когда связанный «reasoning» является «grandparent of is in». |
+| **DR-220 Is Grandparent of Holds** | Is grandparent of paths считается «grandparent of holds», если выполняется всё следующее: признак «holds» установлен и признак «grandparent of is in» установлен. |
+| **DR-221 Path Start Label** | Is grandparent of paths: «path start label» — это «subject label» связанного «upper». |
+| **DR-222 Middle Label** | Is grandparent of paths: «middle label» — это «object label» связанного «upper». |
+| **DR-223 Path End Label** | Is grandparent of paths: «path end label» — это «object label» связанного «lower». |
 
 ## 5 Прослеживаемость к схеме
 
@@ -1010,11 +1014,13 @@ _Колонка выражения — определение правила в 
 | **Individuals.EmptyBuildingCount** | свёртка | `Count(AttendsLinks via Object)` |
 | **Individuals.EmptyBuildingClassIsIn** | подстановка | `Lookup(Reasoning.EmptyBuildingClassIsIn via Reasoning)` |
 | **Individuals.IsEmptyBuilding** | формула | `If(And(EmptyBuildingClassIsIn, And(IsBuilding, EmptyBuildingCount = 0)), True())` |
+| **Individuals.IsFriendOfAsSubjectCount** | свёртка | `Count(IsFriendOfLinks via Subject)` |
 | **Individuals.IsParentOfAsSubjectCount** | свёртка | `Count(IsParentOfLinks via Subject)` |
 | **Individuals.IsSiblingOfAsSubjectCount** | свёртка | `Count(IsSiblingOfLinks via Subject)` |
 | **Individuals.IsSpouseOfAsSubjectCount** | свёртка | `Count(IsSpouseOfLinks via Subject)` |
+| **Individuals.IsFriendOfAsObjectCount** | свёртка | `Count(IsFriendOfLinks via Object)` |
 | **Individuals.IsParentOfAsObjectCount** | свёртка | `Count(IsParentOfLinks via Object)` |
-| **Individuals.IsPersonByDomain** | формула | `And(DomainRangeIsOn, Or(IsParentOfAsSubjectCount > 0, IsSiblingOfAsSubjectCount > 0, IsSpouseOfAsSubjectCount > 0, IsParentOfAsObjectCount > 0, HasAddress <> "", HasFavoriteColor <> "", Concat(IsJuggler, "") <> ""))` |
+| **Individuals.IsPersonByDomain** | формула | `And(DomainRangeIsOn, Or(IsFriendOfAsSubjectCount > 0, IsParentOfAsSubjectCount > 0, IsSiblingOfAsSubjectCount > 0, IsSpouseOfAsSubjectCount > 0, IsFriendOfAsObjectCount > 0, IsParentOfAsObjectCount > 0, HasAddress <> "", HasFavoriteColor <> "", Concat(IsJuggler, "") <> ""))` |
 | **Individuals.IsPersonBySubclass** | формула | `And(SubclassIsOn, IsStudent)` |
 | **Individuals.PersonClassIsIn** | подстановка | `Lookup(Reasoning.PersonClassIsIn via Reasoning)` |
 | **Individuals.IsPerson** | формула | `If(And(PersonClassIsIn, Or(IsStatedPerson, IsPersonByDomain, IsPersonBySubclass)), True())` |
@@ -1055,6 +1061,19 @@ _Колонка выражения — определение правила в 
 | **IsParentOfLinks.ConclusionCount** | формула | `If(IsChildOfIsConcludedReversed, 1, 0) + If(IsParentOfIsConcluded, 1, 0)` |
 | **IsParentOfLinks.ContradictionCount** | формула | `If(IsParentOfClashesIsSpouseOf, 1, 0)` |
 | **IsParentOfLinks.StatedCount** | формула | `If(IsChildOfIsStatedAndIn, 1, 0) + If(IsParentOfIsStatedAndIn, 1, 0)` |
+| **IsFriendOfLinks.Name** | формула | `Concat(SubjectLabel, " is friend of ", ObjectLabel)` |
+| **IsFriendOfLinks.IsFriendOfIsIn** | подстановка | `Lookup(Reasoning.IsFriendOfIsIn via Reasoning)` |
+| **IsFriendOfLinks.IsFriendOfStatedHere** | формула | `If(And(IsStated, IsFriendOfIsIn), True())` |
+| **IsFriendOfLinks.SymmetricIsOn** | подстановка | `Lookup(Reasoning.SymmetricIsOn via Reasoning)` |
+| **IsFriendOfLinks.IsFriendOfHoldsReversed** | формула | `If(And(IsStated, IsFriendOfIsIn, SymmetricIsOn, Subject <> Object), True())` |
+| **IsFriendOfLinks.IsFriendOfFromIsFriendOfLinksReversedCount** | свёртка | `Count(IsFriendOfLinks via Object)` |
+| **IsFriendOfLinks.IsFriendOfHolds** | формула | `If(Or(IsFriendOfStatedHere, IsFriendOfFromIsFriendOfLinksReversedCount > 0), True())` |
+| **IsFriendOfLinks.IsFriendOfIsConcluded** | формула | `If(And(IsFriendOfHolds, Not(IsStated)), True())` |
+| **IsFriendOfLinks.SubjectLabel** | подстановка | `Lookup(Individuals.Name via Subject)` |
+| **IsFriendOfLinks.ObjectLabel** | подстановка | `Lookup(Individuals.Name via Object)` |
+| **IsFriendOfLinks.IsFriendOfIsStatedAndIn** | формула | `And(IsStated, IsFriendOfIsIn)` |
+| **IsFriendOfLinks.ConclusionCount** | формула | `If(IsFriendOfIsConcluded, 1, 0)` |
+| **IsFriendOfLinks.StatedCount** | формула | `If(IsFriendOfIsStatedAndIn, 1, 0)` |
 | **IsSpouseOfLinks.Name** | формула | `Concat(SubjectLabel, " is spouse of ", ObjectLabel)` |
 | **IsSpouseOfLinks.IsSpouseOfIsIn** | подстановка | `Lookup(Reasoning.IsSpouseOfIsIn via Reasoning)` |
 | **IsSpouseOfLinks.IsSpouseOfStatedHere** | формула | `If(And(IsStated, IsSpouseOfIsIn), True())` |
@@ -1079,19 +1098,6 @@ _Колонка выражения — определение правила в 
 | **AttendsLinks.AttendsIsStatedAndIn** | формула | `And(IsStated, AttendsIsIn)` |
 | **AttendsLinks.ConclusionCount** | формула | `If(AttendsIsConcluded, 1, 0)` |
 | **AttendsLinks.StatedCount** | формула | `If(AttendsIsStatedAndIn, 1, 0)` |
-| **IsFriendOfLinks.Name** | формула | `Concat(SubjectLabel, " is friend of ", ObjectLabel)` |
-| **IsFriendOfLinks.IsFriendOfIsIn** | подстановка | `Lookup(Reasoning.IsFriendOfIsIn via Reasoning)` |
-| **IsFriendOfLinks.IsFriendOfStatedHere** | формула | `If(And(IsStated, IsFriendOfIsIn), True())` |
-| **IsFriendOfLinks.SymmetricIsOn** | подстановка | `Lookup(Reasoning.SymmetricIsOn via Reasoning)` |
-| **IsFriendOfLinks.IsFriendOfHoldsReversed** | формула | `If(And(IsStated, IsFriendOfIsIn, SymmetricIsOn, Subject <> Object), True())` |
-| **IsFriendOfLinks.IsFriendOfFromIsFriendOfLinksReversedCount** | свёртка | `Count(IsFriendOfLinks via Object)` |
-| **IsFriendOfLinks.IsFriendOfHolds** | формула | `If(Or(IsFriendOfStatedHere, IsFriendOfFromIsFriendOfLinksReversedCount > 0), True())` |
-| **IsFriendOfLinks.IsFriendOfIsConcluded** | формула | `If(And(IsFriendOfHolds, Not(IsStated)), True())` |
-| **IsFriendOfLinks.SubjectLabel** | подстановка | `Lookup(Individuals.Name via Subject)` |
-| **IsFriendOfLinks.ObjectLabel** | подстановка | `Lookup(Individuals.Name via Object)` |
-| **IsFriendOfLinks.IsFriendOfIsStatedAndIn** | формула | `And(IsStated, IsFriendOfIsIn)` |
-| **IsFriendOfLinks.ConclusionCount** | формула | `If(IsFriendOfIsConcluded, 1, 0)` |
-| **IsFriendOfLinks.StatedCount** | формула | `If(IsFriendOfIsStatedAndIn, 1, 0)` |
 | **IsGrandparentOfLinks.Name** | формула | `Concat(SubjectLabel, " is grandparent of ", ObjectLabel)` |
 | **IsGrandparentOfLinks.IsGrandparentOfIsIn** | подстановка | `Lookup(Reasoning.IsGrandparentOfIsIn via Reasoning)` |
 | **IsGrandparentOfLinks.IsGrandparentOfStatedHere** | формула | `If(And(IsStated, IsGrandparentOfIsIn), True())` |

@@ -93,6 +93,8 @@ export function townHallPlan(view, bindings) {
   }
   return {
     terms: T, capitols, wards, councillors, residents, candidates, onSteps: [...onSteps], businesses, regulations, votes, persons,
+    // who the world says contradicts itself (a Ward that is, stated or concluded, also a Person): the picture marks each in red; the world's checks, read as they are
+    clashes: [...new Set((view.checks ?? []).map((c) => String(c.subject)))].sort(),
     toBeElected: definition?.MinCount ?? null, carried, carriedKinds: [...kinds.values()],
     none: !capitols.length && !councillors.length && !residents.length && !candidates.length && !regulations.length && !businesses.length,
   };

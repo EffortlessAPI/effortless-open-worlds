@@ -239,6 +239,13 @@
         "Description": "For a class: the ThingId of the broader class it is a kind of (rdfs:subClassOf). With the Subclass rule on, a member of this class is concluded to be a member of that one. Blank for an individual, and for a class that is a kind of nothing named here."
       },
       {
+        "name": "DisjointWith",
+        "datatype": "string",
+        "type": "raw",
+        "nullable": true,
+        "Description": "For a class: the ThingIds of the classes that share no member with it, separated by ', ' (owl:disjointWith). With the Disjoint rule on, an individual that is a member of this class and of one of those is a contradiction. Blank for an individual, and for a class that is disjoint with nothing named here."
+      },
+      {
         "name": "IsCarried",
         "datatype": "boolean",
         "type": "raw",
@@ -267,6 +274,7 @@
         "SortOrder": 1,
         "Portrait": "Otto",
         "SubClassOf": null,
+        "DisjointWith": null,
         "IsCarried": false,
         "IsOutOfOntology": null,
         "Badge": null
@@ -277,6 +285,7 @@
         "SortOrder": 2,
         "Portrait": "Martin",
         "SubClassOf": null,
+        "DisjointWith": null,
         "IsCarried": false,
         "IsOutOfOntology": null,
         "Badge": null
@@ -287,6 +296,7 @@
         "SortOrder": 3,
         "Portrait": "Clara",
         "SubClassOf": null,
+        "DisjointWith": null,
         "IsCarried": false,
         "IsOutOfOntology": null,
         "Badge": null
@@ -297,6 +307,7 @@
         "SortOrder": 4,
         "Portrait": "Donny",
         "SubClassOf": null,
+        "DisjointWith": null,
         "IsCarried": false,
         "IsOutOfOntology": null,
         "Badge": null
@@ -307,6 +318,7 @@
         "SortOrder": 5,
         "Portrait": "Dax",
         "SubClassOf": null,
+        "DisjointWith": null,
         "IsCarried": false,
         "IsOutOfOntology": null,
         "Badge": null
@@ -317,6 +329,7 @@
         "SortOrder": 6,
         "Portrait": "Cleo",
         "SubClassOf": null,
+        "DisjointWith": null,
         "IsCarried": false,
         "IsOutOfOntology": null,
         "Badge": null
@@ -327,6 +340,7 @@
         "SortOrder": 7,
         "Portrait": "Rory",
         "SubClassOf": null,
+        "DisjointWith": null,
         "IsCarried": false,
         "IsOutOfOntology": null,
         "Badge": null
@@ -337,6 +351,7 @@
         "SortOrder": 8,
         "Portrait": "MsCarter",
         "SubClassOf": null,
+        "DisjointWith": null,
         "IsCarried": false,
         "IsOutOfOntology": null,
         "Badge": null
@@ -347,6 +362,7 @@
         "SortOrder": 9,
         "Portrait": "BremenElementary",
         "SubClassOf": null,
+        "DisjointWith": null,
         "IsCarried": false,
         "IsOutOfOntology": null,
         "Badge": null
@@ -357,6 +373,7 @@
         "SortOrder": 10,
         "Portrait": "TownBandstand",
         "SubClassOf": null,
+        "DisjointWith": null,
         "IsCarried": false,
         "IsOutOfOntology": null,
         "Badge": null
@@ -808,7 +825,7 @@
         "type": "relationship",
         "nullable": false,
         "Description": "Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing.",
-        "RelatedTo": "Things"
+        "RelatedTo": "Person"
       },
       {
         "name": "Object",
@@ -816,7 +833,7 @@
         "type": "relationship",
         "nullable": false,
         "Description": "What it links to. The table it links to is the property's range: a class's table, or Things for any thing.",
-        "RelatedTo": "Things"
+        "RelatedTo": "Person"
       }
     ],
     "data": [
@@ -1344,6 +1361,13 @@
         "Description": "For a class: For a class: the ThingId of the broader class it is a kind of (rdfs:subClassOf). With the Subclass rule on, a member of this class is concluded to be a member of that one. Blank for an individual, and for a class that is a kind of nothing named here."
       },
       {
+        "name": "DisjointWith",
+        "datatype": "string",
+        "type": "raw",
+        "nullable": true,
+        "Description": "For a class: For a class: the ThingIds of the classes that share no member with it, separated by ', ' (owl:disjointWith). With the Disjoint rule on, an individual that is a member of this class and of one of those is a contradiction. Blank for an individual, and for a class that is disjoint with nothing named here."
+      },
+      {
         "name": "IsCarried",
         "datatype": "boolean",
         "type": "raw",
@@ -1475,13 +1499,6 @@
         "type": "raw",
         "nullable": true,
         "Description": "The chain's second link. Set together with ChainFirst."
-      },
-      {
-        "name": "DisjointWith",
-        "datatype": "string",
-        "type": "raw",
-        "nullable": true,
-        "Description": "Properties that never both hold between the same two things (OWL propertyDisjointWith). Several are separated by ', '."
       }
     ],
     "data": [
@@ -1497,6 +1514,7 @@
         "Label": null,
         "Portrait": null,
         "SubClassOf": null,
+        "DisjointWith": null,
         "IsCarried": null,
         "IsOutOfOntology": null,
         "Badge": null,
@@ -1515,8 +1533,7 @@
         "InverseOf": null,
         "SubPropertyOf": null,
         "ChainFirst": null,
-        "ChainSecond": null,
-        "DisjointWith": null
+        "ChainSecond": null
       },
       {
         "ERBTableId": "Person",
@@ -1530,6 +1547,7 @@
         "Label": "Person",
         "Portrait": null,
         "SubClassOf": null,
+        "DisjointWith": null,
         "IsCarried": false,
         "IsOutOfOntology": null,
         "Badge": null,
@@ -1548,8 +1566,7 @@
         "InverseOf": null,
         "SubPropertyOf": null,
         "ChainFirst": null,
-        "ChainSecond": null,
-        "DisjointWith": null
+        "ChainSecond": null
       },
       {
         "ERBTableId": "Building",
@@ -1563,6 +1580,7 @@
         "Label": "Building",
         "Portrait": null,
         "SubClassOf": null,
+        "DisjointWith": null,
         "IsCarried": false,
         "IsOutOfOntology": null,
         "Badge": null,
@@ -1581,8 +1599,7 @@
         "InverseOf": null,
         "SubPropertyOf": null,
         "ChainFirst": null,
-        "ChainSecond": null,
-        "DisjointWith": null
+        "ChainSecond": null
       },
       {
         "ERBTableId": "School",
@@ -1596,6 +1613,7 @@
         "Label": "School",
         "Portrait": null,
         "SubClassOf": "Building",
+        "DisjointWith": null,
         "IsCarried": false,
         "IsOutOfOntology": null,
         "Badge": null,
@@ -1614,8 +1632,7 @@
         "InverseOf": null,
         "SubPropertyOf": null,
         "ChainFirst": null,
-        "ChainSecond": null,
-        "DisjointWith": null
+        "ChainSecond": null
       },
       {
         "ERBTableId": "Student",
@@ -1629,6 +1646,7 @@
         "Label": "Student",
         "Portrait": null,
         "SubClassOf": "Person",
+        "DisjointWith": null,
         "IsCarried": false,
         "IsOutOfOntology": null,
         "Badge": "student",
@@ -1647,8 +1665,7 @@
         "InverseOf": null,
         "SubPropertyOf": null,
         "ChainFirst": null,
-        "ChainSecond": null,
-        "DisjointWith": null
+        "ChainSecond": null
       },
       {
         "ERBTableId": "Teacher",
@@ -1662,6 +1679,7 @@
         "Label": "Teacher",
         "Portrait": null,
         "SubClassOf": null,
+        "DisjointWith": null,
         "IsCarried": true,
         "IsOutOfOntology": null,
         "Badge": null,
@@ -1680,8 +1698,7 @@
         "InverseOf": null,
         "SubPropertyOf": null,
         "ChainFirst": null,
-        "ChainSecond": null,
-        "DisjointWith": null
+        "ChainSecond": null
       },
       {
         "ERBTableId": "Bandstand",
@@ -1695,6 +1712,7 @@
         "Label": "Bandstand",
         "Portrait": null,
         "SubClassOf": null,
+        "DisjointWith": null,
         "IsCarried": true,
         "IsOutOfOntology": null,
         "Badge": null,
@@ -1713,8 +1731,7 @@
         "InverseOf": null,
         "SubPropertyOf": null,
         "ChainFirst": null,
-        "ChainSecond": null,
-        "DisjointWith": null
+        "ChainSecond": null
       },
       {
         "ERBTableId": "isParentOf",
@@ -1728,6 +1745,7 @@
         "Label": "is parent of",
         "Portrait": null,
         "SubClassOf": null,
+        "DisjointWith": "isSpouseOf",
         "IsCarried": false,
         "IsOutOfOntology": false,
         "Badge": null,
@@ -1746,8 +1764,7 @@
         "InverseOf": "isChildOf",
         "SubPropertyOf": "isAncestorOf",
         "ChainFirst": null,
-        "ChainSecond": null,
-        "DisjointWith": "isSpouseOf"
+        "ChainSecond": null
       },
       {
         "ERBTableId": "isChildOf",
@@ -1761,6 +1778,7 @@
         "Label": "is child of",
         "Portrait": null,
         "SubClassOf": null,
+        "DisjointWith": null,
         "IsCarried": false,
         "IsOutOfOntology": false,
         "Badge": null,
@@ -1779,8 +1797,7 @@
         "InverseOf": "isParentOf",
         "SubPropertyOf": null,
         "ChainFirst": null,
-        "ChainSecond": null,
-        "DisjointWith": null
+        "ChainSecond": null
       },
       {
         "ERBTableId": "isSpouseOf",
@@ -1794,6 +1811,7 @@
         "Label": "is spouse of",
         "Portrait": null,
         "SubClassOf": null,
+        "DisjointWith": null,
         "IsCarried": false,
         "IsOutOfOntology": false,
         "Badge": null,
@@ -1812,8 +1830,7 @@
         "InverseOf": null,
         "SubPropertyOf": null,
         "ChainFirst": null,
-        "ChainSecond": null,
-        "DisjointWith": null
+        "ChainSecond": null
       },
       {
         "ERBTableId": "isFriendOf",
@@ -1827,6 +1844,7 @@
         "Label": "is friend of",
         "Portrait": null,
         "SubClassOf": null,
+        "DisjointWith": null,
         "IsCarried": false,
         "IsOutOfOntology": false,
         "Badge": null,
@@ -1845,8 +1863,7 @@
         "InverseOf": null,
         "SubPropertyOf": null,
         "ChainFirst": null,
-        "ChainSecond": null,
-        "DisjointWith": null
+        "ChainSecond": null
       },
       {
         "ERBTableId": "attends",
@@ -1860,6 +1877,7 @@
         "Label": "attends",
         "Portrait": null,
         "SubClassOf": null,
+        "DisjointWith": null,
         "IsCarried": false,
         "IsOutOfOntology": false,
         "Badge": null,
@@ -1878,8 +1896,7 @@
         "InverseOf": null,
         "SubPropertyOf": null,
         "ChainFirst": null,
-        "ChainSecond": null,
-        "DisjointWith": null
+        "ChainSecond": null
       },
       {
         "ERBTableId": "isGrandparentOf",
@@ -1893,6 +1910,7 @@
         "Label": "is grandparent of",
         "Portrait": null,
         "SubClassOf": null,
+        "DisjointWith": null,
         "IsCarried": false,
         "IsOutOfOntology": true,
         "Badge": null,
@@ -1911,8 +1929,7 @@
         "InverseOf": null,
         "SubPropertyOf": null,
         "ChainFirst": "isParentOf",
-        "ChainSecond": "isParentOf",
-        "DisjointWith": null
+        "ChainSecond": "isParentOf"
       },
       {
         "ERBTableId": "isAncestorOf",
@@ -1926,6 +1943,7 @@
         "Label": "is ancestor of",
         "Portrait": null,
         "SubClassOf": null,
+        "DisjointWith": null,
         "IsCarried": false,
         "IsOutOfOntology": true,
         "Badge": null,
@@ -1944,8 +1962,7 @@
         "InverseOf": null,
         "SubPropertyOf": null,
         "ChainFirst": null,
-        "ChainSecond": null,
-        "DisjointWith": null
+        "ChainSecond": null
       },
       {
         "ERBTableId": "isSiblingOf",
@@ -1959,6 +1976,7 @@
         "Label": "is sibling of",
         "Portrait": null,
         "SubClassOf": null,
+        "DisjointWith": null,
         "IsCarried": false,
         "IsOutOfOntology": false,
         "Badge": null,
@@ -1977,8 +1995,7 @@
         "InverseOf": null,
         "SubPropertyOf": null,
         "ChainFirst": null,
-        "ChainSecond": null,
-        "DisjointWith": null
+        "ChainSecond": null
       },
       {
         "ERBTableId": "teaches",
@@ -1992,6 +2009,7 @@
         "Label": "teaches",
         "Portrait": null,
         "SubClassOf": null,
+        "DisjointWith": null,
         "IsCarried": true,
         "IsOutOfOntology": true,
         "Badge": null,
@@ -2010,8 +2028,7 @@
         "InverseOf": null,
         "SubPropertyOf": null,
         "ChainFirst": null,
-        "ChainSecond": null,
-        "DisjointWith": null
+        "ChainSecond": null
       },
       {
         "ERBTableId": "isClassmateOf",
@@ -2025,6 +2042,7 @@
         "Label": "is classmate of",
         "Portrait": null,
         "SubClassOf": null,
+        "DisjointWith": null,
         "IsCarried": true,
         "IsOutOfOntology": true,
         "Badge": null,
@@ -2043,8 +2061,7 @@
         "InverseOf": null,
         "SubPropertyOf": null,
         "ChainFirst": null,
-        "ChainSecond": null,
-        "DisjointWith": null
+        "ChainSecond": null
       },
       {
         "ERBTableId": "playsAt",
@@ -2058,6 +2075,7 @@
         "Label": "plays at",
         "Portrait": null,
         "SubClassOf": null,
+        "DisjointWith": null,
         "IsCarried": true,
         "IsOutOfOntology": true,
         "Badge": null,
@@ -2076,8 +2094,7 @@
         "InverseOf": null,
         "SubPropertyOf": null,
         "ChainFirst": null,
-        "ChainSecond": null,
-        "DisjointWith": null
+        "ChainSecond": null
       },
       {
         "ERBTableId": "Portraits",
@@ -2091,6 +2108,7 @@
         "Label": null,
         "Portrait": null,
         "SubClassOf": null,
+        "DisjointWith": null,
         "IsCarried": null,
         "IsOutOfOntology": null,
         "Badge": null,
@@ -2109,8 +2127,7 @@
         "InverseOf": null,
         "SubPropertyOf": null,
         "ChainFirst": null,
-        "ChainSecond": null,
-        "DisjointWith": null
+        "ChainSecond": null
       },
       {
         "ERBTableId": "ERBTables",
@@ -2124,6 +2141,7 @@
         "Label": null,
         "Portrait": null,
         "SubClassOf": null,
+        "DisjointWith": null,
         "IsCarried": null,
         "IsOutOfOntology": null,
         "Badge": null,
@@ -2142,8 +2160,7 @@
         "InverseOf": null,
         "SubPropertyOf": null,
         "ChainFirst": null,
-        "ChainSecond": null,
-        "DisjointWith": null
+        "ChainSecond": null
       },
       {
         "ERBTableId": "ERBFields",
@@ -2157,6 +2174,7 @@
         "Label": null,
         "Portrait": null,
         "SubClassOf": null,
+        "DisjointWith": null,
         "IsCarried": null,
         "IsOutOfOntology": null,
         "Badge": null,
@@ -2175,8 +2193,7 @@
         "InverseOf": null,
         "SubPropertyOf": null,
         "ChainFirst": null,
-        "ChainSecond": null,
-        "DisjointWith": null
+        "ChainSecond": null
       }
     ]
   },
@@ -2510,6 +2527,36 @@
         "Datatype": "string",
         "IsPrimaryKey": false,
         "Description": "For a class: the ThingId of the broader class it is a kind of (rdfs:subClassOf). With the Subclass rule on, a member of this class is concluded to be a member of that one. Blank for an individual, and for a class that is a kind of nothing named here.",
+        "Label": null,
+        "IsUserAddable": null,
+        "IsSymmetric": null,
+        "IsTransitive": null,
+        "IsOutOfOntology": null,
+        "IsCarried": null,
+        "PickGroup": null,
+        "InverseWording": null,
+        "Lineage": null,
+        "SortOrder": null,
+        "ValueNodeLabel": null,
+        "CurrentValueWording": null,
+        "InputName": null,
+        "RecordKind": null,
+        "RecordOrder": null,
+        "ValueFormula": null,
+        "InverseOf": null,
+        "SubPropertyOf": null,
+        "ChainFirst": null,
+        "ChainSecond": null,
+        "DisjointWith": null
+      },
+      {
+        "ERBFieldId": "Things.DisjointWith",
+        "ERBTable": "Things",
+        "FieldName": "DisjointWith",
+        "FieldType": "raw",
+        "Datatype": "string",
+        "IsPrimaryKey": false,
+        "Description": "For a class: the ThingIds of the classes that share no member with it, separated by ', ' (owl:disjointWith). With the Disjoint rule on, an individual that is a member of this class and of one of those is a contradiction. Blank for an individual, and for a class that is disjoint with nothing named here.",
         "Label": null,
         "IsUserAddable": null,
         "IsSymmetric": null,
@@ -4813,6 +4860,36 @@
         "DisjointWith": null
       },
       {
+        "ERBFieldId": "ERBTables.DisjointWith",
+        "ERBTable": "ERBTables",
+        "FieldName": "DisjointWith",
+        "FieldType": "raw",
+        "Datatype": "string",
+        "IsPrimaryKey": false,
+        "Description": "For a class: For a class: the ThingIds of the classes that share no member with it, separated by ', ' (owl:disjointWith). With the Disjoint rule on, an individual that is a member of this class and of one of those is a contradiction. Blank for an individual, and for a class that is disjoint with nothing named here.",
+        "Label": null,
+        "IsUserAddable": null,
+        "IsSymmetric": null,
+        "IsTransitive": null,
+        "IsOutOfOntology": null,
+        "IsCarried": null,
+        "PickGroup": null,
+        "InverseWording": null,
+        "Lineage": null,
+        "SortOrder": null,
+        "ValueNodeLabel": null,
+        "CurrentValueWording": null,
+        "InputName": null,
+        "RecordKind": null,
+        "RecordOrder": null,
+        "ValueFormula": null,
+        "InverseOf": null,
+        "SubPropertyOf": null,
+        "ChainFirst": null,
+        "ChainSecond": null,
+        "DisjointWith": null
+      },
+      {
         "ERBFieldId": "ERBTables.IsCarried",
         "ERBTable": "ERBTables",
         "FieldName": "IsCarried",
@@ -5360,36 +5437,6 @@
         "Datatype": "string",
         "IsPrimaryKey": false,
         "Description": "The chain's second link. Set together with ChainFirst.",
-        "Label": null,
-        "IsUserAddable": null,
-        "IsSymmetric": null,
-        "IsTransitive": null,
-        "IsOutOfOntology": null,
-        "IsCarried": null,
-        "PickGroup": null,
-        "InverseWording": null,
-        "Lineage": null,
-        "SortOrder": null,
-        "ValueNodeLabel": null,
-        "CurrentValueWording": null,
-        "InputName": null,
-        "RecordKind": null,
-        "RecordOrder": null,
-        "ValueFormula": null,
-        "InverseOf": null,
-        "SubPropertyOf": null,
-        "ChainFirst": null,
-        "ChainSecond": null,
-        "DisjointWith": null
-      },
-      {
-        "ERBFieldId": "ERBTables.DisjointWith",
-        "ERBTable": "ERBTables",
-        "FieldName": "DisjointWith",
-        "FieldType": "raw",
-        "Datatype": "string",
-        "IsPrimaryKey": false,
-        "Description": "Properties that never both hold between the same two things (OWL propertyDisjointWith). Several are separated by ', '.",
         "Label": null,
         "IsUserAddable": null,
         "IsSymmetric": null,

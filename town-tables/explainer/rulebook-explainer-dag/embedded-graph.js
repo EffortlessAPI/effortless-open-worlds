@@ -62,11 +62,13 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "EmptyBuildingCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many attends facts to it hold: what EmptyBuilding is defined by.", "formula": "=COUNTIFS(AttendsLinks!{{Object}}, Individuals!{{IndividualId}}, AttendsLinks!{{AttendsHolds}}, TRUE())", "Cache": true},
       {"name": "EmptyBuildingClassIsIn", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether the class EmptyBuilding is part of the ontology.", "formula": "=INDEX(Reasoning!{{EmptyBuildingClassIsIn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))", "Cache": true},
       {"name": "IsEmptyBuilding", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this individual is what EmptyBuilding is defined as (closed world: counted over the facts in hand).", "formula": "=IF(AND({{EmptyBuildingClassIsIn}}, AND({{IsBuilding}}, {{EmptyBuildingCount}} = 0)), TRUE())", "Cache": true},
+      {"name": "IsFriendOfAsSubjectCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many isFriendOf facts hold with this individual as their subject.", "formula": "=COUNTIFS(IsFriendOfLinks!{{Subject}}, Individuals!{{IndividualId}}, IsFriendOfLinks!{{IsFriendOfHolds}}, TRUE())", "Cache": true},
       {"name": "IsParentOfAsSubjectCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many isParentOf facts hold with this individual as their subject.", "formula": "=COUNTIFS(IsParentOfLinks!{{Subject}}, Individuals!{{IndividualId}}, IsParentOfLinks!{{IsParentOfHolds}}, TRUE())", "Cache": true},
       {"name": "IsSiblingOfAsSubjectCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many isSiblingOf facts hold with this individual as their subject.", "formula": "=COUNTIFS(IsSiblingOfLinks!{{Subject}}, Individuals!{{IndividualId}}, IsSiblingOfLinks!{{IsSiblingOfHolds}}, TRUE())", "Cache": true},
       {"name": "IsSpouseOfAsSubjectCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many isSpouseOf facts hold with this individual as their subject.", "formula": "=COUNTIFS(IsSpouseOfLinks!{{Subject}}, Individuals!{{IndividualId}}, IsSpouseOfLinks!{{IsSpouseOfHolds}}, TRUE())", "Cache": true},
+      {"name": "IsFriendOfAsObjectCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many isFriendOf facts hold with this individual as their object.", "formula": "=COUNTIFS(IsFriendOfLinks!{{Object}}, Individuals!{{IndividualId}}, IsFriendOfLinks!{{IsFriendOfHolds}}, TRUE())", "Cache": true},
       {"name": "IsParentOfAsObjectCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many isParentOf facts hold with this individual as their object.", "formula": "=COUNTIFS(IsParentOfLinks!{{Object}}, Individuals!{{IndividualId}}, IsParentOfLinks!{{IsParentOfHolds}}, TRUE())", "Cache": true},
-      {"name": "IsPersonByDomain", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when a property whose domain or range is Person is said of, or links to, this individual, and the Domain and range rule is on.", "formula": "=AND({{DomainRangeIsOn}}, OR({{IsParentOfAsSubjectCount}} > 0, {{IsSiblingOfAsSubjectCount}} > 0, {{IsSpouseOfAsSubjectCount}} > 0, {{IsParentOfAsObjectCount}} > 0, {{HasAddress}} <> \"\", {{HasFavoriteColor}} <> \"\", CONCAT({{IsJuggler}}, \"\") <> \"\"))"},
+      {"name": "IsPersonByDomain", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when a property whose domain or range is Person is said of, or links to, this individual, and the Domain and range rule is on.", "formula": "=AND({{DomainRangeIsOn}}, OR({{IsFriendOfAsSubjectCount}} > 0, {{IsParentOfAsSubjectCount}} > 0, {{IsSiblingOfAsSubjectCount}} > 0, {{IsSpouseOfAsSubjectCount}} > 0, {{IsFriendOfAsObjectCount}} > 0, {{IsParentOfAsObjectCount}} > 0, {{HasAddress}} <> \"\", {{HasFavoriteColor}} <> \"\", CONCAT({{IsJuggler}}, \"\") <> \"\"))"},
       {"name": "IsPersonBySubclass", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this individual is of a class that is a kind of Person, and the Subclass rule is on.", "formula": "=AND({{SubclassIsOn}}, {{IsStudent}})"},
       {"name": "PersonClassIsIn", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether the class Person is part of the ontology.", "formula": "=INDEX(Reasoning!{{PersonClassIsIn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))", "Cache": true},
       {"name": "IsPerson", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this individual is a Person: stated, or concluded.", "formula": "=IF(AND({{PersonClassIsIn}}, OR({{IsStatedPerson}}, {{IsPersonByDomain}}, {{IsPersonBySubclass}})), TRUE())", "Cache": true},
@@ -138,6 +140,37 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"IsParentOfLinksId": "Otto|isParentOf|Martin", "Subject": "Otto", "Object": "Martin", "IsStated": true, "IsStatedAsInverse": false, "Reasoning": "world"}
     ]
   },
+  "IsFriendOfLinks": {
+    "Description": "isFriendOf: one row per pair it links.",
+    "schema": [
+      {"name": "IsFriendOfLinksId", "datatype": "string", "type": "raw", "nullable": true},
+      {"name": "Name", "datatype": "string", "type": "calculated", "nullable": true, "Description": "The row in words.", "formula": "=CONCAT({{SubjectLabel}}, \" is friend of \", {{ObjectLabel}})"},
+      {"name": "Subject", "datatype": "string", "type": "relationship", "nullable": true, "RelatedTo": "Individuals"},
+      {"name": "Object", "datatype": "string", "type": "relationship", "nullable": true, "RelatedTo": "Individuals"},
+      {"name": "IsStated", "datatype": "boolean", "type": "raw", "nullable": true},
+      {"name": "Reasoning", "datatype": "string", "type": "relationship", "nullable": true, "Description": "The row of Reasoning this row reads its switches from.", "RelatedTo": "Reasoning"},
+      {"name": "IsFriendOfIsIn", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether isFriendOf is part of the ontology.", "formula": "=INDEX(Reasoning!{{IsFriendOfIsIn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))", "Cache": true},
+      {"name": "IsFriendOfStatedHere", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this row states isFriendOf from Subject to Object.", "formula": "=IF(AND({{IsStated}}, {{IsFriendOfIsIn}}), TRUE())"},
+      {"name": "SymmetricIsOn", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether the rule is switched on. Symmetric: a fact of a symmetric property holds both ways.", "formula": "=INDEX(Reasoning!{{SymmetricIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))", "Cache": true},
+      {"name": "IsFriendOfHoldsReversed", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this row makes isFriendOf true from Object to Subject: stated, or concluded by the rules symmetric.", "formula": "=IF(AND({{IsStated}}, {{IsFriendOfIsIn}}, {{SymmetricIsOn}}, {{Subject}} <> {{Object}}), TRUE())"},
+      {"name": "IsFriendOfFromIsFriendOfLinksReversedCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many rows of IsFriendOfLinks make isFriendOf true between this row's two ends.", "formula": "=COUNTIFS(IsFriendOfLinks!{{Object}}, {{Subject}}, IsFriendOfLinks!{{Subject}}, {{Object}}, IsFriendOfLinks!{{IsFriendOfHoldsReversed}}, TRUE())", "Cache": true},
+      {"name": "IsFriendOfHolds", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when isFriendOf holds from Subject to Object: stated here, or made true by a row of another table.", "formula": "=IF(OR({{IsFriendOfStatedHere}}, {{IsFriendOfFromIsFriendOfLinksReversedCount}} > 0), TRUE())", "Cache": true},
+      {"name": "IsFriendOfIsConcluded", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when isFriendOf holds on this row and nobody stated it: a conclusion.", "formula": "=IF(AND({{IsFriendOfHolds}}, NOT({{IsStated}})), TRUE())", "Cache": true},
+      {"name": "SubjectLabel", "datatype": "string", "type": "lookup", "nullable": true, "Description": "The name of the individual the row begins at.", "formula": "=INDEX(Individuals!{{Name}}, MATCH({{Subject}}, Individuals!{{IndividualId}}, 0))", "Cache": true},
+      {"name": "ObjectLabel", "datatype": "string", "type": "lookup", "nullable": true, "Description": "The name of the individual the row ends at.", "formula": "=INDEX(Individuals!{{Name}}, MATCH({{Object}}, Individuals!{{IndividualId}}, 0))", "Cache": true},
+      {"name": "IsFriendOfIsStatedAndIn", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this row states isFriendOf and isFriendOf is part of the ontology.", "formula": "=AND({{IsStated}}, {{IsFriendOfIsIn}})"},
+      {"name": "ConclusionCount", "datatype": "integer", "type": "calculated", "nullable": true, "Description": "How many conclusions are counted on this row.", "formula": "=IF({{IsFriendOfIsConcluded}}, 1, 0)"},
+      {"name": "StatedCount", "datatype": "integer", "type": "calculated", "nullable": true, "Description": "How many facts this row states.", "formula": "=IF({{IsFriendOfIsStatedAndIn}}, 1, 0)"}
+    ],
+    "data": [
+      {"IsFriendOfLinksId": "Cleo|isFriendOf|Rory", "Subject": "Cleo", "Object": "Rory", "IsStated": true, "Reasoning": "world"},
+      {"IsFriendOfLinksId": "Donny|isFriendOf|Cleo", "Subject": "Donny", "Object": "Cleo", "IsStated": true, "Reasoning": "world"},
+      {"IsFriendOfLinksId": "Donny|isFriendOf|Dax", "Subject": "Donny", "Object": "Dax", "IsStated": true, "Reasoning": "world"},
+      {"IsFriendOfLinksId": "Cleo|isFriendOf|Donny", "Subject": "Cleo", "Object": "Donny", "IsStated": false, "Reasoning": "world"},
+      {"IsFriendOfLinksId": "Dax|isFriendOf|Donny", "Subject": "Dax", "Object": "Donny", "IsStated": false, "Reasoning": "world"},
+      {"IsFriendOfLinksId": "Rory|isFriendOf|Cleo", "Subject": "Rory", "Object": "Cleo", "IsStated": false, "Reasoning": "world"}
+    ]
+  },
   "IsSpouseOfLinks": {
     "Description": "isSpouseOf: one row per pair it links.",
     "schema": [
@@ -190,37 +223,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"AttendsLinksId": "Dax|attends|BremenElementary", "Subject": "Dax", "Object": "BremenElementary", "IsStated": true, "Reasoning": "world"},
       {"AttendsLinksId": "Donny|attends|BremenElementary", "Subject": "Donny", "Object": "BremenElementary", "IsStated": true, "Reasoning": "world"},
       {"AttendsLinksId": "Rory|attends|BremenElementary", "Subject": "Rory", "Object": "BremenElementary", "IsStated": true, "Reasoning": "world"}
-    ]
-  },
-  "IsFriendOfLinks": {
-    "Description": "isFriendOf: one row per pair it links.",
-    "schema": [
-      {"name": "IsFriendOfLinksId", "datatype": "string", "type": "raw", "nullable": true},
-      {"name": "Name", "datatype": "string", "type": "calculated", "nullable": true, "Description": "The row in words.", "formula": "=CONCAT({{SubjectLabel}}, \" is friend of \", {{ObjectLabel}})"},
-      {"name": "Subject", "datatype": "string", "type": "relationship", "nullable": true, "RelatedTo": "Individuals"},
-      {"name": "Object", "datatype": "string", "type": "relationship", "nullable": true, "RelatedTo": "Individuals"},
-      {"name": "IsStated", "datatype": "boolean", "type": "raw", "nullable": true},
-      {"name": "Reasoning", "datatype": "string", "type": "relationship", "nullable": true, "Description": "The row of Reasoning this row reads its switches from.", "RelatedTo": "Reasoning"},
-      {"name": "IsFriendOfIsIn", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether isFriendOf is part of the ontology.", "formula": "=INDEX(Reasoning!{{IsFriendOfIsIn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))", "Cache": true},
-      {"name": "IsFriendOfStatedHere", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this row states isFriendOf from Subject to Object.", "formula": "=IF(AND({{IsStated}}, {{IsFriendOfIsIn}}), TRUE())"},
-      {"name": "SymmetricIsOn", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether the rule is switched on. Symmetric: a fact of a symmetric property holds both ways.", "formula": "=INDEX(Reasoning!{{SymmetricIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))", "Cache": true},
-      {"name": "IsFriendOfHoldsReversed", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this row makes isFriendOf true from Object to Subject: stated, or concluded by the rules symmetric.", "formula": "=IF(AND({{IsStated}}, {{IsFriendOfIsIn}}, {{SymmetricIsOn}}, {{Subject}} <> {{Object}}), TRUE())"},
-      {"name": "IsFriendOfFromIsFriendOfLinksReversedCount", "datatype": "integer", "type": "aggregation", "nullable": true, "Description": "How many rows of IsFriendOfLinks make isFriendOf true between this row's two ends.", "formula": "=COUNTIFS(IsFriendOfLinks!{{Object}}, {{Subject}}, IsFriendOfLinks!{{Subject}}, {{Object}}, IsFriendOfLinks!{{IsFriendOfHoldsReversed}}, TRUE())", "Cache": true},
-      {"name": "IsFriendOfHolds", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when isFriendOf holds from Subject to Object: stated here, or made true by a row of another table.", "formula": "=IF(OR({{IsFriendOfStatedHere}}, {{IsFriendOfFromIsFriendOfLinksReversedCount}} > 0), TRUE())", "Cache": true},
-      {"name": "IsFriendOfIsConcluded", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when isFriendOf holds on this row and nobody stated it: a conclusion.", "formula": "=IF(AND({{IsFriendOfHolds}}, NOT({{IsStated}})), TRUE())", "Cache": true},
-      {"name": "SubjectLabel", "datatype": "string", "type": "lookup", "nullable": true, "Description": "The name of the individual the row begins at.", "formula": "=INDEX(Individuals!{{Name}}, MATCH({{Subject}}, Individuals!{{IndividualId}}, 0))", "Cache": true},
-      {"name": "ObjectLabel", "datatype": "string", "type": "lookup", "nullable": true, "Description": "The name of the individual the row ends at.", "formula": "=INDEX(Individuals!{{Name}}, MATCH({{Object}}, Individuals!{{IndividualId}}, 0))", "Cache": true},
-      {"name": "IsFriendOfIsStatedAndIn", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when this row states isFriendOf and isFriendOf is part of the ontology.", "formula": "=AND({{IsStated}}, {{IsFriendOfIsIn}})"},
-      {"name": "ConclusionCount", "datatype": "integer", "type": "calculated", "nullable": true, "Description": "How many conclusions are counted on this row.", "formula": "=IF({{IsFriendOfIsConcluded}}, 1, 0)"},
-      {"name": "StatedCount", "datatype": "integer", "type": "calculated", "nullable": true, "Description": "How many facts this row states.", "formula": "=IF({{IsFriendOfIsStatedAndIn}}, 1, 0)"}
-    ],
-    "data": [
-      {"IsFriendOfLinksId": "Cleo|isFriendOf|Rory", "Subject": "Cleo", "Object": "Rory", "IsStated": true, "Reasoning": "world"},
-      {"IsFriendOfLinksId": "Donny|isFriendOf|Cleo", "Subject": "Donny", "Object": "Cleo", "IsStated": true, "Reasoning": "world"},
-      {"IsFriendOfLinksId": "Donny|isFriendOf|Dax", "Subject": "Donny", "Object": "Dax", "IsStated": true, "Reasoning": "world"},
-      {"IsFriendOfLinksId": "Cleo|isFriendOf|Donny", "Subject": "Cleo", "Object": "Donny", "IsStated": false, "Reasoning": "world"},
-      {"IsFriendOfLinksId": "Dax|isFriendOf|Donny", "Subject": "Dax", "Object": "Donny", "IsStated": false, "Reasoning": "world"},
-      {"IsFriendOfLinksId": "Rory|isFriendOf|Cleo", "Subject": "Rory", "Object": "Cleo", "IsStated": false, "Reasoning": "world"}
     ]
   },
   "IsGrandparentOfLinks": {
@@ -398,9 +400,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "data": [
       {"ERBTableId": "Individuals", "TableName": "Individuals", "OntologyRole": "individuals"},
       {"ERBTableId": "IsParentOfLinks", "TableName": "IsParentOfLinks", "OntologyRole": "relationship", "OntologyLabel": "isParentOf", "RdfsLabel": "is parent of", "SubjectField": "Subject", "ObjectField": "Object", "ValueField": null, "StatedField": "IsStated", "InverseLabel": "isChildOf", "InverseRdfsLabel": "is child of", "InverseStatedField": "IsStatedAsInverse", "IsSymmetric": null, "IsTransitive": null, "IsFunctional": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": "isAncestorOf", "DisjointWith": "isSpouseOf", "ChainOf": null, "DomainClass": "Person", "RangeClass": "Person"},
+      {"ERBTableId": "IsFriendOfLinks", "TableName": "IsFriendOfLinks", "OntologyRole": "relationship", "OntologyLabel": "isFriendOf", "RdfsLabel": "is friend of", "SubjectField": "Subject", "ObjectField": "Object", "ValueField": null, "StatedField": "IsStated", "InverseLabel": null, "InverseRdfsLabel": null, "InverseStatedField": null, "IsSymmetric": true, "IsTransitive": null, "IsFunctional": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "ChainOf": null, "DomainClass": "Person", "RangeClass": "Person"},
       {"ERBTableId": "IsSpouseOfLinks", "TableName": "IsSpouseOfLinks", "OntologyRole": "relationship", "OntologyLabel": "isSpouseOf", "RdfsLabel": "is spouse of", "SubjectField": "Subject", "ObjectField": "Object", "ValueField": null, "StatedField": "IsStated", "InverseLabel": null, "InverseRdfsLabel": null, "InverseStatedField": null, "IsSymmetric": true, "IsTransitive": null, "IsFunctional": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "ChainOf": null, "DomainClass": "Person", "RangeClass": null},
       {"ERBTableId": "AttendsLinks", "TableName": "AttendsLinks", "OntologyRole": "relationship", "OntologyLabel": "attends", "RdfsLabel": "attends", "SubjectField": "Subject", "ObjectField": "Object", "ValueField": null, "StatedField": "IsStated", "InverseLabel": null, "InverseRdfsLabel": null, "InverseStatedField": null, "IsSymmetric": null, "IsTransitive": null, "IsFunctional": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "ChainOf": null, "DomainClass": "Student", "RangeClass": "School"},
-      {"ERBTableId": "IsFriendOfLinks", "TableName": "IsFriendOfLinks", "OntologyRole": "relationship", "OntologyLabel": "isFriendOf", "RdfsLabel": "is friend of", "SubjectField": "Subject", "ObjectField": "Object", "ValueField": null, "StatedField": "IsStated", "InverseLabel": null, "InverseRdfsLabel": null, "InverseStatedField": null, "IsSymmetric": true, "IsTransitive": null, "IsFunctional": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "ChainOf": null, "DomainClass": null, "RangeClass": null},
       {"ERBTableId": "IsGrandparentOfLinks", "TableName": "IsGrandparentOfLinks", "OntologyRole": "property", "OntologyLabel": "isGrandparentOf", "RdfsLabel": "is grandparent of", "SubjectField": "Subject", "ObjectField": "Object", "ValueField": null, "StatedField": "IsStated", "InverseLabel": null, "InverseRdfsLabel": null, "InverseStatedField": null, "IsSymmetric": null, "IsTransitive": null, "IsFunctional": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "ChainOf": "isParentOf, isParentOf", "DomainClass": null, "RangeClass": null},
       {"ERBTableId": "IsSiblingOfLinks", "TableName": "IsSiblingOfLinks", "OntologyRole": "relationship", "OntologyLabel": "isSiblingOf", "RdfsLabel": "is sibling of", "SubjectField": "Subject", "ObjectField": "Object", "ValueField": null, "StatedField": "IsStated", "InverseLabel": null, "InverseRdfsLabel": null, "InverseStatedField": null, "IsSymmetric": true, "IsTransitive": null, "IsFunctional": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "ChainOf": null, "DomainClass": "Person", "RangeClass": null},
       {"ERBTableId": "IsAncestorOfLinks", "TableName": "IsAncestorOfLinks", "OntologyRole": "relationship", "OntologyLabel": "isAncestorOf", "RdfsLabel": "is ancestor of", "SubjectField": "Subject", "ObjectField": "Object", "ValueField": null, "StatedField": "IsStated", "InverseLabel": null, "InverseRdfsLabel": null, "InverseStatedField": null, "IsSymmetric": null, "IsTransitive": true, "IsFunctional": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "ChainOf": null, "DomainClass": null, "RangeClass": null},
@@ -542,9 +544,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"ERBFieldId": "Individuals.EmptyBuildingCount", "ERBTable": "Individuals", "FieldName": "EmptyBuildingCount", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "Individuals.EmptyBuildingClassIsIn", "ERBTable": "Individuals", "FieldName": "EmptyBuildingClassIsIn", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "Individuals.IsEmptyBuilding", "ERBTable": "Individuals", "FieldName": "IsEmptyBuilding", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
+      {"ERBFieldId": "Individuals.IsFriendOfAsSubjectCount", "ERBTable": "Individuals", "FieldName": "IsFriendOfAsSubjectCount", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "Individuals.IsParentOfAsSubjectCount", "ERBTable": "Individuals", "FieldName": "IsParentOfAsSubjectCount", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "Individuals.IsSiblingOfAsSubjectCount", "ERBTable": "Individuals", "FieldName": "IsSiblingOfAsSubjectCount", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "Individuals.IsSpouseOfAsSubjectCount", "ERBTable": "Individuals", "FieldName": "IsSpouseOfAsSubjectCount", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
+      {"ERBFieldId": "Individuals.IsFriendOfAsObjectCount", "ERBTable": "Individuals", "FieldName": "IsFriendOfAsObjectCount", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "Individuals.IsParentOfAsObjectCount", "ERBTable": "Individuals", "FieldName": "IsParentOfAsObjectCount", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "Individuals.IsPersonByDomain", "ERBTable": "Individuals", "FieldName": "IsPersonByDomain", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "Individuals.IsPersonBySubclass", "ERBTable": "Individuals", "FieldName": "IsPersonBySubclass", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
@@ -576,15 +580,15 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"ERBFieldId": "IsParentOfLinks.SubjectLabel", "ERBTable": "IsParentOfLinks", "FieldName": "SubjectLabel", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "IsParentOfLinks.ObjectLabel", "ERBTable": "IsParentOfLinks", "FieldName": "ObjectLabel", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "IsParentOfLinks.Name", "ERBTable": "IsParentOfLinks", "FieldName": "Name", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
+      {"ERBFieldId": "IsFriendOfLinks.SubjectLabel", "ERBTable": "IsFriendOfLinks", "FieldName": "SubjectLabel", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
+      {"ERBFieldId": "IsFriendOfLinks.ObjectLabel", "ERBTable": "IsFriendOfLinks", "FieldName": "ObjectLabel", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
+      {"ERBFieldId": "IsFriendOfLinks.Name", "ERBTable": "IsFriendOfLinks", "FieldName": "Name", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "IsSpouseOfLinks.SubjectLabel", "ERBTable": "IsSpouseOfLinks", "FieldName": "SubjectLabel", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "IsSpouseOfLinks.ObjectLabel", "ERBTable": "IsSpouseOfLinks", "FieldName": "ObjectLabel", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "IsSpouseOfLinks.Name", "ERBTable": "IsSpouseOfLinks", "FieldName": "Name", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "AttendsLinks.SubjectLabel", "ERBTable": "AttendsLinks", "FieldName": "SubjectLabel", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "AttendsLinks.ObjectLabel", "ERBTable": "AttendsLinks", "FieldName": "ObjectLabel", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "AttendsLinks.Name", "ERBTable": "AttendsLinks", "FieldName": "Name", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
-      {"ERBFieldId": "IsFriendOfLinks.SubjectLabel", "ERBTable": "IsFriendOfLinks", "FieldName": "SubjectLabel", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
-      {"ERBFieldId": "IsFriendOfLinks.ObjectLabel", "ERBTable": "IsFriendOfLinks", "FieldName": "ObjectLabel", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
-      {"ERBFieldId": "IsFriendOfLinks.Name", "ERBTable": "IsFriendOfLinks", "FieldName": "Name", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "IsGrandparentOfLinks.SubjectLabel", "ERBTable": "IsGrandparentOfLinks", "FieldName": "SubjectLabel", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "IsGrandparentOfLinks.ObjectLabel", "ERBTable": "IsGrandparentOfLinks", "FieldName": "ObjectLabel", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
       {"ERBFieldId": "IsGrandparentOfLinks.Name", "ERBTable": "IsGrandparentOfLinks", "FieldName": "Name", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "RdfsLabel": null, "DisjointClasses": null, "RowsAreDistinct": null, "IsFunctional": null, "IsSymmetric": null, "IsTransitive": null, "IsIrreflexive": null, "IsAsymmetric": null, "SubPropertyOf": null, "DisjointWith": null, "DomainClass": null, "RangeClass": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "OnClass": null},
@@ -1811,6 +1815,31 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           ]
         }
       },
+      "Individuals.IsFriendOfAsSubjectCount": {
+        "table": "Individuals",
+        "field": "IsFriendOfAsSubjectCount",
+        "kind": "rollup",
+        "rule": "An individual's is friend of as subject count is the number of the individual's is friend of links that are friend of holdses.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfHolds",
+            "label": "is friend of holds"
+          }
+        ],
+        "structure": null
+      },
       "Individuals.IsParentOfAsSubjectCount": {
         "table": "Individuals",
         "field": "IsParentOfAsSubjectCount",
@@ -1886,6 +1915,31 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null
       },
+      "Individuals.IsFriendOfAsObjectCount": {
+        "table": "Individuals",
+        "field": "IsFriendOfAsObjectCount",
+        "kind": "rollup",
+        "rule": "An individual's is friend of as object count is the number of the individual's is friend of links that are friend of holdses.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfHolds",
+            "label": "is friend of holds"
+          }
+        ],
+        "structure": null
+      },
       "Individuals.IsParentOfAsObjectCount": {
         "table": "Individuals",
         "field": "IsParentOfAsObjectCount",
@@ -1915,13 +1969,18 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Individuals",
         "field": "IsPersonByDomain",
         "kind": "formula",
-        "rule": "An individual is considered a person by domain if all of the following hold: the domain range is on flag is set and at least one of the following holds: the is parent of as subject count is greater than 0; the is sibling of as subject count is greater than 0; the is spouse of as subject count is greater than 0; the is parent of as object count is greater than 0; the has address has a value; the has favorite color has a value; or the is juggler, followed by an empty string has a value.",
+        "rule": "An individual is considered a person by domain if all of the following hold: the domain range is on flag is set and at least one of the following holds: the is friend of as subject count is greater than 0; the is parent of as subject count is greater than 0; the is sibling of as subject count is greater than 0; the is spouse of as subject count is greater than 0; the is friend of as object count is greater than 0; the is parent of as object count is greater than 0; the has address has a value; the has favorite color has a value; or the is juggler, followed by an empty string has a value.",
         "mechanical": false,
         "refs": [
           {
             "table": "Individuals",
             "field": "DomainRangeIsOn",
             "label": "domain range is on"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsFriendOfAsSubjectCount",
+            "label": "is friend of as subject count"
           },
           {
             "table": "Individuals",
@@ -1937,6 +1996,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Individuals",
             "field": "IsSpouseOfAsSubjectCount",
             "label": "is spouse of as subject count"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsFriendOfAsObjectCount",
+            "label": "is friend of as object count"
           },
           {
             "table": "Individuals",
@@ -1976,6 +2040,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
                   "children": [
                     {
                       "kind": "leaf",
+                      "text": "the is friend of as subject count is greater than 0"
+                    },
+                    {
+                      "kind": "leaf",
                       "text": "the is parent of as subject count is greater than 0"
                     },
                     {
@@ -1985,6 +2053,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
                     {
                       "kind": "leaf",
                       "text": "the is spouse of as subject count is greater than 0"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "the is friend of as object count is greater than 0"
                     },
                     {
                       "kind": "leaf",
@@ -3630,6 +3702,433 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null
       },
+      "IsFriendOfLinks.Name": {
+        "table": "IsFriendOfLinks",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "An is friend of links's name is computed as the subject label, followed by “ is friend of ”, followed by the object label.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "SubjectLabel",
+            "label": "subject label"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "ObjectLabel",
+            "label": "object label"
+          }
+        ],
+        "structure": null
+      },
+      "IsFriendOfLinks.IsFriendOfIsIn": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfIsIn",
+        "kind": "lookup",
+        "rule": "An is friend of links's is friend of is in is true when the is friend of links's reasoning is a friend of is in.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "IsFriendOfIsIn",
+            "label": "is friend of is in"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null
+      },
+      "IsFriendOfLinks.IsFriendOfStatedHere": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfStatedHere",
+        "kind": "formula",
+        "rule": "An is friend of links is considered a friend of stated here if all of the following hold: the stated flag is set and the friend of is in flag is set.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfIsIn",
+            "label": "is friend of is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "An is friend of links is considered a friend of stated here if all of the following:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "the stated flag is set"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "the friend of is in flag is set"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "IsFriendOfLinks.SymmetricIsOn": {
+        "table": "IsFriendOfLinks",
+        "field": "SymmetricIsOn",
+        "kind": "lookup",
+        "rule": "An is friend of links's symmetric is on when the linked reasoning is on.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "SymmetricIsOn",
+            "label": "symmetric is on"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null
+      },
+      "IsFriendOfLinks.IsFriendOfHoldsReversed": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfHoldsReversed",
+        "kind": "formula",
+        "rule": "An is friend of links is considered friend-of-holds-reversed if all of the following hold: the stated flag is set; the friend of is in flag is set; the symmetric is on flag is set; and the subject is not the object.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfIsIn",
+            "label": "is friend of is in"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "SymmetricIsOn",
+            "label": "symmetric is on"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Object",
+            "label": "object"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "An is friend of links is considered friend-of-holds-reversed if all of the following:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "the stated flag is set"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "the friend of is in flag is set"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "the symmetric is on flag is set"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "the subject is not the object"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "IsFriendOfLinks.IsFriendOfFromIsFriendOfLinksReversedCount": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfFromIsFriendOfLinksReversedCount",
+        "kind": "rollup",
+        "rule": "An is friend of links's is friend of from is friend of links reversed count is the number of is friend of links related to the is friend of links.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfHoldsReversed",
+            "label": "is friend of holds reversed"
+          }
+        ],
+        "structure": null
+      },
+      "IsFriendOfLinks.IsFriendOfHolds": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfHolds",
+        "kind": "formula",
+        "rule": "An is friend of links is considered a friend of holds if at least one of the following holds: the friend of stated here flag is set or the is friend of from is friend of links reversed count is greater than 0.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfStatedHere",
+            "label": "is friend of stated here"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfFromIsFriendOfLinksReversedCount",
+            "label": "is friend of from is friend of links reversed count"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "An is friend of links is considered a friend of holds if any of the following:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "the friend of stated here flag is set"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "the is friend of from is friend of links reversed count is greater than 0"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "IsFriendOfLinks.IsFriendOfIsConcluded": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfIsConcluded",
+        "kind": "formula",
+        "rule": "An is friend of links is considered friend-of-is-concluded if all of the following hold: the friend of holds flag is set and the stated flag is not set.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfHolds",
+            "label": "is friend of holds"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "An is friend of links is considered friend-of-is-concluded if all of the following:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "the friend of holds flag is set"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "the stated flag is not set"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "IsFriendOfLinks.SubjectLabel": {
+        "table": "IsFriendOfLinks",
+        "field": "SubjectLabel",
+        "kind": "lookup",
+        "rule": "An is friend of links's subject label is the name of the is friend of links's subject.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Name",
+            "label": "name"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          }
+        ],
+        "structure": null
+      },
+      "IsFriendOfLinks.ObjectLabel": {
+        "table": "IsFriendOfLinks",
+        "field": "ObjectLabel",
+        "kind": "lookup",
+        "rule": "An is friend of links's object label is the name of the is friend of links's object.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Name",
+            "label": "name"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          }
+        ],
+        "structure": null
+      },
+      "IsFriendOfLinks.IsFriendOfIsStatedAndIn": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfIsStatedAndIn",
+        "kind": "formula",
+        "rule": "An is friend of links is considered a friend of is stated and in if all of the following hold: the stated flag is set and the friend of is in flag is set.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfIsIn",
+            "label": "is friend of is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "An is friend of links is considered a friend of is stated and in if all of the following:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "the stated flag is set"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "the friend of is in flag is set"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "IsFriendOfLinks.ConclusionCount": {
+        "table": "IsFriendOfLinks",
+        "field": "ConclusionCount",
+        "kind": "formula",
+        "rule": "The is friend of links's conclusion count is determined by the following priority:\n1. 1, if the friend of is concluded flag is set;\n2. in all other cases, 0.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfIsConcluded",
+            "label": "is friend of is concluded"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "The is friend of links's conclusion count is determined by the following priority:",
+          "cases": [
+            {
+              "value": "1",
+              "when": {
+                "kind": "leaf",
+                "text": "the friend of is concluded flag is set"
+              }
+            },
+            {
+              "value": "0",
+              "when": null
+            }
+          ],
+          "children": null
+        }
+      },
+      "IsFriendOfLinks.StatedCount": {
+        "table": "IsFriendOfLinks",
+        "field": "StatedCount",
+        "kind": "formula",
+        "rule": "The is friend of links's stated count is determined by the following priority:\n1. 1, if the friend of is stated and in flag is set;\n2. in all other cases, 0.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfIsStatedAndIn",
+            "label": "is friend of is stated and in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "The is friend of links's stated count is determined by the following priority:",
+          "cases": [
+            {
+              "value": "1",
+              "when": {
+                "kind": "leaf",
+                "text": "the friend of is stated and in flag is set"
+              }
+            },
+            {
+              "value": "0",
+              "when": null
+            }
+          ],
+          "children": null
+        }
+      },
       "IsSpouseOfLinks.Name": {
         "table": "IsSpouseOfLinks",
         "field": "Name",
@@ -4373,433 +4872,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
               "when": {
                 "kind": "leaf",
                 "text": "the attends is stated and in flag is set"
-              }
-            },
-            {
-              "value": "0",
-              "when": null
-            }
-          ],
-          "children": null
-        }
-      },
-      "IsFriendOfLinks.Name": {
-        "table": "IsFriendOfLinks",
-        "field": "Name",
-        "kind": "formula",
-        "rule": "An is friend of links's name is computed as the subject label, followed by “ is friend of ”, followed by the object label.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "SubjectLabel",
-            "label": "subject label"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "ObjectLabel",
-            "label": "object label"
-          }
-        ],
-        "structure": null
-      },
-      "IsFriendOfLinks.IsFriendOfIsIn": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfIsIn",
-        "kind": "lookup",
-        "rule": "An is friend of links's is friend of is in is true when the is friend of links's reasoning is a friend of is in.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Reasoning",
-            "field": "IsFriendOfIsIn",
-            "label": "is friend of is in"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Reasoning",
-            "label": "reasoning"
-          },
-          {
-            "table": "Reasoning",
-            "field": "ReasoningId",
-            "label": "reasoning ID"
-          }
-        ],
-        "structure": null
-      },
-      "IsFriendOfLinks.IsFriendOfStatedHere": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfStatedHere",
-        "kind": "formula",
-        "rule": "An is friend of links is considered a friend of stated here if all of the following hold: the stated flag is set and the friend of is in flag is set.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfIsIn",
-            "label": "is friend of is in"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "An is friend of links is considered a friend of stated here if all of the following:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "the stated flag is set"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "the friend of is in flag is set"
-                }
-              ]
-            }
-          ]
-        }
-      },
-      "IsFriendOfLinks.SymmetricIsOn": {
-        "table": "IsFriendOfLinks",
-        "field": "SymmetricIsOn",
-        "kind": "lookup",
-        "rule": "An is friend of links's symmetric is on when the linked reasoning is on.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Reasoning",
-            "field": "SymmetricIsOn",
-            "label": "symmetric is on"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Reasoning",
-            "label": "reasoning"
-          },
-          {
-            "table": "Reasoning",
-            "field": "ReasoningId",
-            "label": "reasoning ID"
-          }
-        ],
-        "structure": null
-      },
-      "IsFriendOfLinks.IsFriendOfHoldsReversed": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfHoldsReversed",
-        "kind": "formula",
-        "rule": "An is friend of links is considered friend-of-holds-reversed if all of the following hold: the stated flag is set; the friend of is in flag is set; the symmetric is on flag is set; and the subject is not the object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfIsIn",
-            "label": "is friend of is in"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "SymmetricIsOn",
-            "label": "symmetric is on"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "An is friend of links is considered friend-of-holds-reversed if all of the following:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "the stated flag is set"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "the friend of is in flag is set"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "the symmetric is on flag is set"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "the subject is not the object"
-                }
-              ]
-            }
-          ]
-        }
-      },
-      "IsFriendOfLinks.IsFriendOfFromIsFriendOfLinksReversedCount": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfFromIsFriendOfLinksReversedCount",
-        "kind": "rollup",
-        "rule": "An is friend of links's is friend of from is friend of links reversed count is the number of is friend of links related to the is friend of links.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfHoldsReversed",
-            "label": "is friend of holds reversed"
-          }
-        ],
-        "structure": null
-      },
-      "IsFriendOfLinks.IsFriendOfHolds": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfHolds",
-        "kind": "formula",
-        "rule": "An is friend of links is considered a friend of holds if at least one of the following holds: the friend of stated here flag is set or the is friend of from is friend of links reversed count is greater than 0.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfStatedHere",
-            "label": "is friend of stated here"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfFromIsFriendOfLinksReversedCount",
-            "label": "is friend of from is friend of links reversed count"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "An is friend of links is considered a friend of holds if any of the following:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "any",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "the friend of stated here flag is set"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "the is friend of from is friend of links reversed count is greater than 0"
-                }
-              ]
-            }
-          ]
-        }
-      },
-      "IsFriendOfLinks.IsFriendOfIsConcluded": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfIsConcluded",
-        "kind": "formula",
-        "rule": "An is friend of links is considered friend-of-is-concluded if all of the following hold: the friend of holds flag is set and the stated flag is not set.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfHolds",
-            "label": "is friend of holds"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "An is friend of links is considered friend-of-is-concluded if all of the following:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "the friend of holds flag is set"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "the stated flag is not set"
-                }
-              ]
-            }
-          ]
-        }
-      },
-      "IsFriendOfLinks.SubjectLabel": {
-        "table": "IsFriendOfLinks",
-        "field": "SubjectLabel",
-        "kind": "lookup",
-        "rule": "An is friend of links's subject label is the name of the is friend of links's subject.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Individuals",
-            "field": "Name",
-            "label": "name"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "Individuals",
-            "field": "IndividualId",
-            "label": "individual ID"
-          }
-        ],
-        "structure": null
-      },
-      "IsFriendOfLinks.ObjectLabel": {
-        "table": "IsFriendOfLinks",
-        "field": "ObjectLabel",
-        "kind": "lookup",
-        "rule": "An is friend of links's object label is the name of the is friend of links's object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Individuals",
-            "field": "Name",
-            "label": "name"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "Individuals",
-            "field": "IndividualId",
-            "label": "individual ID"
-          }
-        ],
-        "structure": null
-      },
-      "IsFriendOfLinks.IsFriendOfIsStatedAndIn": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfIsStatedAndIn",
-        "kind": "formula",
-        "rule": "An is friend of links is considered a friend of is stated and in if all of the following hold: the stated flag is set and the friend of is in flag is set.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfIsIn",
-            "label": "is friend of is in"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "An is friend of links is considered a friend of is stated and in if all of the following:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "the stated flag is set"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "the friend of is in flag is set"
-                }
-              ]
-            }
-          ]
-        }
-      },
-      "IsFriendOfLinks.ConclusionCount": {
-        "table": "IsFriendOfLinks",
-        "field": "ConclusionCount",
-        "kind": "formula",
-        "rule": "The is friend of links's conclusion count is determined by the following priority:\n1. 1, if the friend of is concluded flag is set;\n2. in all other cases, 0.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfIsConcluded",
-            "label": "is friend of is concluded"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "The is friend of links's conclusion count is determined by the following priority:",
-          "cases": [
-            {
-              "value": "1",
-              "when": {
-                "kind": "leaf",
-                "text": "the friend of is concluded flag is set"
-              }
-            },
-            {
-              "value": "0",
-              "when": null
-            }
-          ],
-          "children": null
-        }
-      },
-      "IsFriendOfLinks.StatedCount": {
-        "table": "IsFriendOfLinks",
-        "field": "StatedCount",
-        "kind": "formula",
-        "rule": "The is friend of links's stated count is determined by the following priority:\n1. 1, if the friend of is stated and in flag is set;\n2. in all other cases, 0.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfIsStatedAndIn",
-            "label": "is friend of is stated and in"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "The is friend of links's stated count is determined by the following priority:",
-          "cases": [
-            {
-              "value": "1",
-              "when": {
-                "kind": "leaf",
-                "text": "the friend of is stated and in flag is set"
               }
             },
             {
@@ -8280,9 +8352,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "nouns": {
       "Individuals": "individual",
       "IsParentOfLinks": "is parent of links",
+      "IsFriendOfLinks": "is friend of links",
       "IsSpouseOfLinks": "is spouse of links",
       "AttendsLinks": "attends link",
-      "IsFriendOfLinks": "is friend of links",
       "IsGrandparentOfLinks": "is grandparent of links",
       "IsSiblingOfLinks": "is sibling of links",
       "IsAncestorOfLinks": "is ancestor of links",
@@ -9240,6 +9312,32 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "إذا تحقق أنّ empty building class is in وis building وempty building count يساوي 0 فالناتج true()"
       },
+      "Individuals.IsFriendOfAsSubjectCount": {
+        "table": "Individuals",
+        "field": "IsFriendOfAsSubjectCount",
+        "kind": "rollup",
+        "rule": "حقل «is friend of as subject count» في سجل «individual» هو عدد سجلات «is friend of links» المرتبطة بسجل «individual» التي تُصنّف على أنها «friend of holds».",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfHolds",
+            "label": "is friend of holds"
+          }
+        ],
+        "structure": null,
+        "plain": "عدد سجلات «is friend of links» التي يتحقق فيها أنّ حقل «subject» يساوي individual ID وحقل «is friend of holds» يساوي true()"
+      },
       "Individuals.IsParentOfAsSubjectCount": {
         "table": "Individuals",
         "field": "IsParentOfAsSubjectCount",
@@ -9318,6 +9416,32 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "عدد سجلات «is spouse of links» التي يتحقق فيها أنّ حقل «subject» يساوي individual ID وحقل «is spouse of holds» يساوي true()"
       },
+      "Individuals.IsFriendOfAsObjectCount": {
+        "table": "Individuals",
+        "field": "IsFriendOfAsObjectCount",
+        "kind": "rollup",
+        "rule": "حقل «is friend of as object count» في سجل «individual» هو عدد سجلات «is friend of links» المرتبطة بسجل «individual» التي تُصنّف على أنها «friend of holds».",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfHolds",
+            "label": "is friend of holds"
+          }
+        ],
+        "structure": null,
+        "plain": "عدد سجلات «is friend of links» التي يتحقق فيها أنّ حقل «object» يساوي individual ID وحقل «is friend of holds» يساوي true()"
+      },
       "Individuals.IsParentOfAsObjectCount": {
         "table": "Individuals",
         "field": "IsParentOfAsObjectCount",
@@ -9348,13 +9472,18 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Individuals",
         "field": "IsPersonByDomain",
         "kind": "formula",
-        "rule": "يُصنّف سجل «individual» على أنه «person by domain» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «domain range is on» مفعّلة؛ وواحد على الأقل من الشروط الآتية متحقق: حقل «is parent of as subject count» أكبر من 0؛ أو حقل «is sibling of as subject count» أكبر من 0؛ أو حقل «is spouse of as subject count» أكبر من 0؛ أو حقل «is parent of as object count» أكبر من 0؛ أو حقل «has address» له قيمة؛ أو حقل «has favorite color» له قيمة؛ أو حقل «is juggler»، ثم نص فارغ له قيمة.",
+        "rule": "يُصنّف سجل «individual» على أنه «person by domain» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «domain range is on» مفعّلة؛ وواحد على الأقل من الشروط الآتية متحقق: حقل «is friend of as subject count» أكبر من 0؛ أو حقل «is parent of as subject count» أكبر من 0؛ أو حقل «is sibling of as subject count» أكبر من 0؛ أو حقل «is spouse of as subject count» أكبر من 0؛ أو حقل «is friend of as object count» أكبر من 0؛ أو حقل «is parent of as object count» أكبر من 0؛ أو حقل «has address» له قيمة؛ أو حقل «has favorite color» له قيمة؛ أو حقل «is juggler»، ثم نص فارغ له قيمة.",
         "mechanical": false,
         "refs": [
           {
             "table": "Individuals",
             "field": "DomainRangeIsOn",
             "label": "domain range is on"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsFriendOfAsSubjectCount",
+            "label": "is friend of as subject count"
           },
           {
             "table": "Individuals",
@@ -9370,6 +9499,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Individuals",
             "field": "IsSpouseOfAsSubjectCount",
             "label": "is spouse of as subject count"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsFriendOfAsObjectCount",
+            "label": "is friend of as object count"
           },
           {
             "table": "Individuals",
@@ -9409,6 +9543,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
                   "children": [
                     {
                       "kind": "leaf",
+                      "text": "حقل «is friend of as subject count» أكبر من 0"
+                    },
+                    {
+                      "kind": "leaf",
                       "text": "حقل «is parent of as subject count» أكبر من 0"
                     },
                     {
@@ -9418,6 +9556,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
                     {
                       "kind": "leaf",
                       "text": "حقل «is spouse of as subject count» أكبر من 0"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "حقل «is friend of as object count» أكبر من 0"
                     },
                     {
                       "kind": "leaf",
@@ -9441,7 +9583,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             }
           ]
         },
-        "plain": "Domain range is on؛ وis parent of as subject count أكبر من 0، أو is sibling of as subject count أكبر من 0، أو is spouse of as subject count أكبر من 0، أو is parent of as object count أكبر من 0، أو has address لا يساوي \"\"، أو has favorite color لا يساوي \"\"، أو is juggler ثم \"\" لا يساوي \"\""
+        "plain": "Domain range is on؛ وis friend of as subject count أكبر من 0، أو is parent of as subject count أكبر من 0، أو is sibling of as subject count أكبر من 0، أو is spouse of as subject count أكبر من 0، أو is friend of as object count أكبر من 0، أو is parent of as object count أكبر من 0، أو has address لا يساوي \"\"، أو has favorite color لا يساوي \"\"، أو is juggler ثم \"\" لا يساوي \"\""
       },
       "Individuals.IsPersonBySubclass": {
         "table": "Individuals",
@@ -11104,6 +11246,446 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "إذا تحقق أنّ is child of is stated and in فالناتج 1، وإلا فالناتج 0 زائد إذا تحقق أنّ is parent of is stated and in فالناتج 1، وإلا فالناتج 0"
       },
+      "IsFriendOfLinks.Name": {
+        "table": "IsFriendOfLinks",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "حقل «name» في سجل «is friend of links» يُحسب على النحو الآتي: حقل «subject label»، ثم « is friend of »، ثم حقل «object label».",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "SubjectLabel",
+            "label": "subject label"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "ObjectLabel",
+            "label": "object label"
+          }
+        ],
+        "structure": null,
+        "plain": "Subject label، ثم \" is friend of \"، ثم object label"
+      },
+      "IsFriendOfLinks.IsFriendOfIsIn": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfIsIn",
+        "kind": "lookup",
+        "rule": "حقل «is friend of is in» في سجل «is friend of links» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «friend of is in».",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "IsFriendOfIsIn",
+            "label": "is friend of is in"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "حقل «is friend of is in» من السجل المرتبط عبر «reasoning»"
+      },
+      "IsFriendOfLinks.IsFriendOfStatedHere": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfStatedHere",
+        "kind": "formula",
+        "rule": "يُصنّف سجل «is friend of links» على أنه «friend of stated here» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «stated» مفعّلة وعلامة «friend of is in» مفعّلة.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfIsIn",
+            "label": "is friend of is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "يُصنّف سجل «is friend of links» على أنه «friend of stated here» إذا تحقق جميع ما يلي:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "علامة «stated» مفعّلة"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "علامة «friend of is in» مفعّلة"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "إذا تحقق أنّ is stated وis friend of is in فالناتج true()"
+      },
+      "IsFriendOfLinks.SymmetricIsOn": {
+        "table": "IsFriendOfLinks",
+        "field": "SymmetricIsOn",
+        "kind": "lookup",
+        "rule": "حقل «symmetric is on» في سجل «is friend of links» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «on».",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "SymmetricIsOn",
+            "label": "symmetric is on"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "حقل «symmetric is on» من السجل المرتبط عبر «reasoning»"
+      },
+      "IsFriendOfLinks.IsFriendOfHoldsReversed": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfHoldsReversed",
+        "kind": "formula",
+        "rule": "يُصنّف سجل «is friend of links» على أنه «friend of holds reversed» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «stated» مفعّلة، وعلامة «friend of is in» مفعّلة، وعلامة «symmetric is on» مفعّلة، وحقل «subject» لا يساوي حقل «object».",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfIsIn",
+            "label": "is friend of is in"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "SymmetricIsOn",
+            "label": "symmetric is on"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Object",
+            "label": "object"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "يُصنّف سجل «is friend of links» على أنه «friend of holds reversed» إذا تحقق جميع ما يلي:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "علامة «stated» مفعّلة"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "علامة «friend of is in» مفعّلة"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "علامة «symmetric is on» مفعّلة"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "حقل «subject» لا يساوي حقل «object»"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "إذا تحقق أنّ is stated، وis friend of is in، وsymmetric is on، وsubject لا يساوي object فالناتج true()"
+      },
+      "IsFriendOfLinks.IsFriendOfFromIsFriendOfLinksReversedCount": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfFromIsFriendOfLinksReversedCount",
+        "kind": "rollup",
+        "rule": "حقل «is friend of from is friend of links reversed count» في سجل «is friend of links» هو عدد سجلات «is friend of links» المرتبطة بسجل «is friend of links».",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfHoldsReversed",
+            "label": "is friend of holds reversed"
+          }
+        ],
+        "structure": null,
+        "plain": "عدد سجلات «is friend of links» التي يتحقق فيها أنّ حقل «object» يساوي subject، وحقل «subject» يساوي object، وحقل «is friend of holds reversed» يساوي true()"
+      },
+      "IsFriendOfLinks.IsFriendOfHolds": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfHolds",
+        "kind": "formula",
+        "rule": "يُصنّف سجل «is friend of links» على أنه «friend of holds» إذا تحقق أنّ واحد على الأقل من الشروط الآتية متحقق: علامة «friend of stated here» مفعّلة أو حقل «is friend of from is friend of links reversed count» أكبر من 0.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfStatedHere",
+            "label": "is friend of stated here"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfFromIsFriendOfLinksReversedCount",
+            "label": "is friend of from is friend of links reversed count"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "يُصنّف سجل «is friend of links» على أنه «friend of holds» إذا تحقق واحد على الأقل مما يلي:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "علامة «friend of stated here» مفعّلة"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "حقل «is friend of from is friend of links reversed count» أكبر من 0"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "إذا تحقق أنّ is friend of stated here أو is friend of from is friend of links reversed count أكبر من 0 فالناتج true()"
+      },
+      "IsFriendOfLinks.IsFriendOfIsConcluded": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfIsConcluded",
+        "kind": "formula",
+        "rule": "يُصنّف سجل «is friend of links» على أنه «friend of is concluded» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «friend of holds» مفعّلة وعلامة «stated» غير مفعّلة.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfHolds",
+            "label": "is friend of holds"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "يُصنّف سجل «is friend of links» على أنه «friend of is concluded» إذا تحقق جميع ما يلي:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "علامة «friend of holds» مفعّلة"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "علامة «stated» غير مفعّلة"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "إذا تحقق أنّ is friend of holds والشرط (is stated) غير متحقق فالناتج true()"
+      },
+      "IsFriendOfLinks.SubjectLabel": {
+        "table": "IsFriendOfLinks",
+        "field": "SubjectLabel",
+        "kind": "lookup",
+        "rule": "حقل «subject label» في سجل «is friend of links» يأخذ قيمة حقل «name» من السجل المرتبط به عبر حقل «subject».",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Name",
+            "label": "name"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          }
+        ],
+        "structure": null,
+        "plain": "حقل «name» من السجل المرتبط عبر «subject»"
+      },
+      "IsFriendOfLinks.ObjectLabel": {
+        "table": "IsFriendOfLinks",
+        "field": "ObjectLabel",
+        "kind": "lookup",
+        "rule": "حقل «object label» في سجل «is friend of links» يأخذ قيمة حقل «name» من السجل المرتبط به عبر حقل «object».",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Name",
+            "label": "name"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          }
+        ],
+        "structure": null,
+        "plain": "حقل «name» من السجل المرتبط عبر «object»"
+      },
+      "IsFriendOfLinks.IsFriendOfIsStatedAndIn": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfIsStatedAndIn",
+        "kind": "formula",
+        "rule": "يُصنّف سجل «is friend of links» على أنه «friend of is stated and in» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «stated» مفعّلة وعلامة «friend of is in» مفعّلة.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfIsIn",
+            "label": "is friend of is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "يُصنّف سجل «is friend of links» على أنه «friend of is stated and in» إذا تحقق جميع ما يلي:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "علامة «stated» مفعّلة"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "علامة «friend of is in» مفعّلة"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated وis friend of is in"
+      },
+      "IsFriendOfLinks.ConclusionCount": {
+        "table": "IsFriendOfLinks",
+        "field": "ConclusionCount",
+        "kind": "formula",
+        "rule": "حقل «conclusion count» في سجل «is friend of links» يتحدد وفق ترتيب الأولوية الآتي:\n1. 1، إذا تحقق أنّ علامة «friend of is concluded» مفعّلة؛\n2. 0، في سائر الحالات.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfIsConcluded",
+            "label": "is friend of is concluded"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "حقل «conclusion count» في سجل «is friend of links» يتحدد وفق ترتيب الأولوية الآتي:",
+          "cases": [
+            {
+              "value": "1",
+              "when": {
+                "kind": "leaf",
+                "text": "علامة «friend of is concluded» مفعّلة"
+              }
+            },
+            {
+              "value": "0",
+              "when": null
+            }
+          ],
+          "children": null
+        },
+        "plain": "إذا تحقق أنّ is friend of is concluded فالناتج 1، وإلا فالناتج 0"
+      },
+      "IsFriendOfLinks.StatedCount": {
+        "table": "IsFriendOfLinks",
+        "field": "StatedCount",
+        "kind": "formula",
+        "rule": "حقل «stated count» في سجل «is friend of links» يتحدد وفق ترتيب الأولوية الآتي:\n1. 1، إذا تحقق أنّ علامة «friend of is stated and in» مفعّلة؛\n2. 0، في سائر الحالات.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfIsStatedAndIn",
+            "label": "is friend of is stated and in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "حقل «stated count» في سجل «is friend of links» يتحدد وفق ترتيب الأولوية الآتي:",
+          "cases": [
+            {
+              "value": "1",
+              "when": {
+                "kind": "leaf",
+                "text": "علامة «friend of is stated and in» مفعّلة"
+              }
+            },
+            {
+              "value": "0",
+              "when": null
+            }
+          ],
+          "children": null
+        },
+        "plain": "إذا تحقق أنّ is friend of is stated and in فالناتج 1، وإلا فالناتج 0"
+      },
       "IsSpouseOfLinks.Name": {
         "table": "IsSpouseOfLinks",
         "field": "Name",
@@ -11880,446 +12462,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           "children": null
         },
         "plain": "إذا تحقق أنّ attends is stated and in فالناتج 1، وإلا فالناتج 0"
-      },
-      "IsFriendOfLinks.Name": {
-        "table": "IsFriendOfLinks",
-        "field": "Name",
-        "kind": "formula",
-        "rule": "حقل «name» في سجل «is friend of links» يُحسب على النحو الآتي: حقل «subject label»، ثم « is friend of »، ثم حقل «object label».",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "SubjectLabel",
-            "label": "subject label"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "ObjectLabel",
-            "label": "object label"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject label، ثم \" is friend of \"، ثم object label"
-      },
-      "IsFriendOfLinks.IsFriendOfIsIn": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfIsIn",
-        "kind": "lookup",
-        "rule": "حقل «is friend of is in» في سجل «is friend of links» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «friend of is in».",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Reasoning",
-            "field": "IsFriendOfIsIn",
-            "label": "is friend of is in"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Reasoning",
-            "label": "reasoning"
-          },
-          {
-            "table": "Reasoning",
-            "field": "ReasoningId",
-            "label": "reasoning ID"
-          }
-        ],
-        "structure": null,
-        "plain": "حقل «is friend of is in» من السجل المرتبط عبر «reasoning»"
-      },
-      "IsFriendOfLinks.IsFriendOfStatedHere": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfStatedHere",
-        "kind": "formula",
-        "rule": "يُصنّف سجل «is friend of links» على أنه «friend of stated here» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «stated» مفعّلة وعلامة «friend of is in» مفعّلة.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfIsIn",
-            "label": "is friend of is in"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "يُصنّف سجل «is friend of links» على أنه «friend of stated here» إذا تحقق جميع ما يلي:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "علامة «stated» مفعّلة"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "علامة «friend of is in» مفعّلة"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "إذا تحقق أنّ is stated وis friend of is in فالناتج true()"
-      },
-      "IsFriendOfLinks.SymmetricIsOn": {
-        "table": "IsFriendOfLinks",
-        "field": "SymmetricIsOn",
-        "kind": "lookup",
-        "rule": "حقل «symmetric is on» في سجل «is friend of links» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «on».",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Reasoning",
-            "field": "SymmetricIsOn",
-            "label": "symmetric is on"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Reasoning",
-            "label": "reasoning"
-          },
-          {
-            "table": "Reasoning",
-            "field": "ReasoningId",
-            "label": "reasoning ID"
-          }
-        ],
-        "structure": null,
-        "plain": "حقل «symmetric is on» من السجل المرتبط عبر «reasoning»"
-      },
-      "IsFriendOfLinks.IsFriendOfHoldsReversed": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfHoldsReversed",
-        "kind": "formula",
-        "rule": "يُصنّف سجل «is friend of links» على أنه «friend of holds reversed» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «stated» مفعّلة، وعلامة «friend of is in» مفعّلة، وعلامة «symmetric is on» مفعّلة، وحقل «subject» لا يساوي حقل «object».",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfIsIn",
-            "label": "is friend of is in"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "SymmetricIsOn",
-            "label": "symmetric is on"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "يُصنّف سجل «is friend of links» على أنه «friend of holds reversed» إذا تحقق جميع ما يلي:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "علامة «stated» مفعّلة"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "علامة «friend of is in» مفعّلة"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "علامة «symmetric is on» مفعّلة"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "حقل «subject» لا يساوي حقل «object»"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "إذا تحقق أنّ is stated، وis friend of is in، وsymmetric is on، وsubject لا يساوي object فالناتج true()"
-      },
-      "IsFriendOfLinks.IsFriendOfFromIsFriendOfLinksReversedCount": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfFromIsFriendOfLinksReversedCount",
-        "kind": "rollup",
-        "rule": "حقل «is friend of from is friend of links reversed count» في سجل «is friend of links» هو عدد سجلات «is friend of links» المرتبطة بسجل «is friend of links».",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfHoldsReversed",
-            "label": "is friend of holds reversed"
-          }
-        ],
-        "structure": null,
-        "plain": "عدد سجلات «is friend of links» التي يتحقق فيها أنّ حقل «object» يساوي subject، وحقل «subject» يساوي object، وحقل «is friend of holds reversed» يساوي true()"
-      },
-      "IsFriendOfLinks.IsFriendOfHolds": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfHolds",
-        "kind": "formula",
-        "rule": "يُصنّف سجل «is friend of links» على أنه «friend of holds» إذا تحقق أنّ واحد على الأقل من الشروط الآتية متحقق: علامة «friend of stated here» مفعّلة أو حقل «is friend of from is friend of links reversed count» أكبر من 0.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfStatedHere",
-            "label": "is friend of stated here"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfFromIsFriendOfLinksReversedCount",
-            "label": "is friend of from is friend of links reversed count"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "يُصنّف سجل «is friend of links» على أنه «friend of holds» إذا تحقق واحد على الأقل مما يلي:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "any",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "علامة «friend of stated here» مفعّلة"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "حقل «is friend of from is friend of links reversed count» أكبر من 0"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "إذا تحقق أنّ is friend of stated here أو is friend of from is friend of links reversed count أكبر من 0 فالناتج true()"
-      },
-      "IsFriendOfLinks.IsFriendOfIsConcluded": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfIsConcluded",
-        "kind": "formula",
-        "rule": "يُصنّف سجل «is friend of links» على أنه «friend of is concluded» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «friend of holds» مفعّلة وعلامة «stated» غير مفعّلة.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfHolds",
-            "label": "is friend of holds"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "يُصنّف سجل «is friend of links» على أنه «friend of is concluded» إذا تحقق جميع ما يلي:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "علامة «friend of holds» مفعّلة"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "علامة «stated» غير مفعّلة"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "إذا تحقق أنّ is friend of holds والشرط (is stated) غير متحقق فالناتج true()"
-      },
-      "IsFriendOfLinks.SubjectLabel": {
-        "table": "IsFriendOfLinks",
-        "field": "SubjectLabel",
-        "kind": "lookup",
-        "rule": "حقل «subject label» في سجل «is friend of links» يأخذ قيمة حقل «name» من السجل المرتبط به عبر حقل «subject».",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Individuals",
-            "field": "Name",
-            "label": "name"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "Individuals",
-            "field": "IndividualId",
-            "label": "individual ID"
-          }
-        ],
-        "structure": null,
-        "plain": "حقل «name» من السجل المرتبط عبر «subject»"
-      },
-      "IsFriendOfLinks.ObjectLabel": {
-        "table": "IsFriendOfLinks",
-        "field": "ObjectLabel",
-        "kind": "lookup",
-        "rule": "حقل «object label» في سجل «is friend of links» يأخذ قيمة حقل «name» من السجل المرتبط به عبر حقل «object».",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Individuals",
-            "field": "Name",
-            "label": "name"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "Individuals",
-            "field": "IndividualId",
-            "label": "individual ID"
-          }
-        ],
-        "structure": null,
-        "plain": "حقل «name» من السجل المرتبط عبر «object»"
-      },
-      "IsFriendOfLinks.IsFriendOfIsStatedAndIn": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfIsStatedAndIn",
-        "kind": "formula",
-        "rule": "يُصنّف سجل «is friend of links» على أنه «friend of is stated and in» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «stated» مفعّلة وعلامة «friend of is in» مفعّلة.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfIsIn",
-            "label": "is friend of is in"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "يُصنّف سجل «is friend of links» على أنه «friend of is stated and in» إذا تحقق جميع ما يلي:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "علامة «stated» مفعّلة"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "علامة «friend of is in» مفعّلة"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Is stated وis friend of is in"
-      },
-      "IsFriendOfLinks.ConclusionCount": {
-        "table": "IsFriendOfLinks",
-        "field": "ConclusionCount",
-        "kind": "formula",
-        "rule": "حقل «conclusion count» في سجل «is friend of links» يتحدد وفق ترتيب الأولوية الآتي:\n1. 1، إذا تحقق أنّ علامة «friend of is concluded» مفعّلة؛\n2. 0، في سائر الحالات.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfIsConcluded",
-            "label": "is friend of is concluded"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "حقل «conclusion count» في سجل «is friend of links» يتحدد وفق ترتيب الأولوية الآتي:",
-          "cases": [
-            {
-              "value": "1",
-              "when": {
-                "kind": "leaf",
-                "text": "علامة «friend of is concluded» مفعّلة"
-              }
-            },
-            {
-              "value": "0",
-              "when": null
-            }
-          ],
-          "children": null
-        },
-        "plain": "إذا تحقق أنّ is friend of is concluded فالناتج 1، وإلا فالناتج 0"
-      },
-      "IsFriendOfLinks.StatedCount": {
-        "table": "IsFriendOfLinks",
-        "field": "StatedCount",
-        "kind": "formula",
-        "rule": "حقل «stated count» في سجل «is friend of links» يتحدد وفق ترتيب الأولوية الآتي:\n1. 1، إذا تحقق أنّ علامة «friend of is stated and in» مفعّلة؛\n2. 0، في سائر الحالات.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfIsStatedAndIn",
-            "label": "is friend of is stated and in"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "حقل «stated count» في سجل «is friend of links» يتحدد وفق ترتيب الأولوية الآتي:",
-          "cases": [
-            {
-              "value": "1",
-              "when": {
-                "kind": "leaf",
-                "text": "علامة «friend of is stated and in» مفعّلة"
-              }
-            },
-            {
-              "value": "0",
-              "when": null
-            }
-          ],
-          "children": null
-        },
-        "plain": "إذا تحقق أنّ is friend of is stated and in فالناتج 1، وإلا فالناتج 0"
       },
       "IsGrandparentOfLinks.Name": {
         "table": "IsGrandparentOfLinks",
@@ -15904,9 +16046,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "nouns": {
       "Individuals": "individual",
       "IsParentOfLinks": "is parent of links",
+      "IsFriendOfLinks": "is friend of links",
       "IsSpouseOfLinks": "is spouse of links",
       "AttendsLinks": "attends link",
-      "IsFriendOfLinks": "is friend of links",
       "IsGrandparentOfLinks": "is grandparent of links",
       "IsSiblingOfLinks": "is sibling of links",
       "IsAncestorOfLinks": "is ancestor of links",
@@ -16864,6 +17006,32 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Wenn Empty Building Class is in und Is Building und Empty Building Count gleich 0 ist, dann true()"
       },
+      "Individuals.IsFriendOfAsSubjectCount": {
+        "table": "Individuals",
+        "field": "IsFriendOfAsSubjectCount",
+        "kind": "rollup",
+        "rule": "Ein Individual: Is Friend of As Subject Count ist die Anzahl der Is Friend of Links des Individual, die friend of holds sind.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfHolds",
+            "label": "is friend of holds"
+          }
+        ],
+        "structure": null,
+        "plain": "Anzahl der Is Friend of Links, deren Subject ist Individual ID und Is Friend of Holds ist true()"
+      },
       "Individuals.IsParentOfAsSubjectCount": {
         "table": "Individuals",
         "field": "IsParentOfAsSubjectCount",
@@ -16942,6 +17110,32 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Anzahl der Is Spouse of Links, deren Subject ist Individual ID und Is Spouse of Holds ist true()"
       },
+      "Individuals.IsFriendOfAsObjectCount": {
+        "table": "Individuals",
+        "field": "IsFriendOfAsObjectCount",
+        "kind": "rollup",
+        "rule": "Ein Individual: Is Friend of As Object Count ist die Anzahl der Is Friend of Links des Individual, die friend of holds sind.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfHolds",
+            "label": "is friend of holds"
+          }
+        ],
+        "structure": null,
+        "plain": "Anzahl der Is Friend of Links, deren Object ist Individual ID und Is Friend of Holds ist true()"
+      },
       "Individuals.IsParentOfAsObjectCount": {
         "table": "Individuals",
         "field": "IsParentOfAsObjectCount",
@@ -16972,13 +17166,18 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Individuals",
         "field": "IsPersonByDomain",
         "kind": "formula",
-        "rule": "Ein Individual gilt als ein Person by Domain, wenn alles Folgende gilt: das Kennzeichen „Domain Range is on“ gesetzt ist und mindestens eines des Folgenden gilt: der Is Parent of As Subject Count größer ist als 0; der Is Sibling of As Subject Count größer ist als 0; der Is Spouse of As Subject Count größer ist als 0; der Is Parent of As Object Count größer ist als 0; der Has Address einen Wert hat; der Has Favorite Color einen Wert hat; oder der Is Juggler, gefolgt von eine leere Zeichenkette einen Wert hat.",
+        "rule": "Ein Individual gilt als ein Person by Domain, wenn alles Folgende gilt: das Kennzeichen „Domain Range is on“ gesetzt ist und mindestens eines des Folgenden gilt: der Is Friend of As Subject Count größer ist als 0; der Is Parent of As Subject Count größer ist als 0; der Is Sibling of As Subject Count größer ist als 0; der Is Spouse of As Subject Count größer ist als 0; der Is Friend of As Object Count größer ist als 0; der Is Parent of As Object Count größer ist als 0; der Has Address einen Wert hat; der Has Favorite Color einen Wert hat; oder der Is Juggler, gefolgt von eine leere Zeichenkette einen Wert hat.",
         "mechanical": false,
         "refs": [
           {
             "table": "Individuals",
             "field": "DomainRangeIsOn",
             "label": "domain range is on"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsFriendOfAsSubjectCount",
+            "label": "is friend of as subject count"
           },
           {
             "table": "Individuals",
@@ -16994,6 +17193,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Individuals",
             "field": "IsSpouseOfAsSubjectCount",
             "label": "is spouse of as subject count"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsFriendOfAsObjectCount",
+            "label": "is friend of as object count"
           },
           {
             "table": "Individuals",
@@ -17033,6 +17237,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
                   "children": [
                     {
                       "kind": "leaf",
+                      "text": "der Is Friend of As Subject Count größer ist als 0"
+                    },
+                    {
+                      "kind": "leaf",
                       "text": "der Is Parent of As Subject Count größer ist als 0"
                     },
                     {
@@ -17042,6 +17250,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
                     {
                       "kind": "leaf",
                       "text": "der Is Spouse of As Subject Count größer ist als 0"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "der Is Friend of As Object Count größer ist als 0"
                     },
                     {
                       "kind": "leaf",
@@ -17065,7 +17277,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             }
           ]
         },
-        "plain": "Domain Range is on und Is Parent of As Subject Count größer als 0 ist, Is Sibling of As Subject Count größer als 0 ist, Is Spouse of As Subject Count größer als 0 ist, Is Parent of As Object Count größer als 0 ist, Has Address nicht \"\" ist, Has Favorite Color nicht \"\" ist, oder Is Juggler verbunden mit \"\" nicht \"\" ist"
+        "plain": "Domain Range is on und Is Friend of As Subject Count größer als 0 ist, Is Parent of As Subject Count größer als 0 ist, Is Sibling of As Subject Count größer als 0 ist, Is Spouse of As Subject Count größer als 0 ist, Is Friend of As Object Count größer als 0 ist, Is Parent of As Object Count größer als 0 ist, Has Address nicht \"\" ist, Has Favorite Color nicht \"\" ist, oder Is Juggler verbunden mit \"\" nicht \"\" ist"
       },
       "Individuals.IsPersonBySubclass": {
         "table": "Individuals",
@@ -18728,6 +18940,446 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Wenn Is Child of is Stated and in, dann 1, andernfalls 0 plus wenn Is Parent of is Stated and in, dann 1, andernfalls 0"
       },
+      "IsFriendOfLinks.Name": {
+        "table": "IsFriendOfLinks",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Ein Is Friend of Links: Name wird berechnet als der Subject Label, gefolgt von „ is friend of “, gefolgt von der Object Label.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "SubjectLabel",
+            "label": "subject label"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "ObjectLabel",
+            "label": "object label"
+          }
+        ],
+        "structure": null,
+        "plain": "Subject Label, \" is friend of \", verbunden mit Object Label"
+      },
+      "IsFriendOfLinks.IsFriendOfIsIn": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfIsIn",
+        "kind": "lookup",
+        "rule": "Ein Is Friend of Links: Is Friend of is in ist wahr, wenn der zugehörige Reasoning des Is Friend of Links ist ein Friend of is in.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "IsFriendOfIsIn",
+            "label": "is friend of is in"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Der Is Friend of is in des verknüpften Reasoning"
+      },
+      "IsFriendOfLinks.IsFriendOfStatedHere": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfStatedHere",
+        "kind": "formula",
+        "rule": "Ein Is Friend of Links gilt als eine Friend of Stated Here, wenn alles Folgende gilt: das Kennzeichen „Is Stated“ gesetzt ist und das Kennzeichen „Is Friend of is in“ gesetzt ist.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfIsIn",
+            "label": "is friend of is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Ein Is Friend of Links gilt als eine Friend of Stated Here, wenn alles Folgende gilt:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "das Kennzeichen „Is Stated“ gesetzt ist"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "das Kennzeichen „Is Friend of is in“ gesetzt ist"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Wenn Is Stated und Is Friend of is in, dann true()"
+      },
+      "IsFriendOfLinks.SymmetricIsOn": {
+        "table": "IsFriendOfLinks",
+        "field": "SymmetricIsOn",
+        "kind": "lookup",
+        "rule": "Ein Is Friend of Links: Symmetric is on ist wahr, wenn der zugehörige Reasoning des Is Friend of Links ist on.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "SymmetricIsOn",
+            "label": "symmetric is on"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Der Symmetric is on des verknüpften Reasoning"
+      },
+      "IsFriendOfLinks.IsFriendOfHoldsReversed": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfHoldsReversed",
+        "kind": "formula",
+        "rule": "Ein Is Friend of Links gilt als friend of holds reversed, wenn alles Folgende gilt: das Kennzeichen „Is Stated“ gesetzt ist; das Kennzeichen „Is Friend of is in“ gesetzt ist; das Kennzeichen „Symmetric is on“ gesetzt ist; und der Subject nicht der Object ist.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfIsIn",
+            "label": "is friend of is in"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "SymmetricIsOn",
+            "label": "symmetric is on"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Object",
+            "label": "object"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Ein Is Friend of Links gilt als friend of holds reversed, wenn alles Folgende gilt:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "das Kennzeichen „Is Stated“ gesetzt ist"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "das Kennzeichen „Is Friend of is in“ gesetzt ist"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "das Kennzeichen „Symmetric is on“ gesetzt ist"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "der Subject nicht der Object ist"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Wenn Is Stated, Is Friend of is in, Symmetric is on, und Subject nicht Object ist, dann true()"
+      },
+      "IsFriendOfLinks.IsFriendOfFromIsFriendOfLinksReversedCount": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfFromIsFriendOfLinksReversedCount",
+        "kind": "rollup",
+        "rule": "Ein Is Friend of Links: Is Friend of From is Friend of Links Reversed Count ist die Anzahl der mit dem Is Friend of Links verbundenen Is Friend of Links.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfHoldsReversed",
+            "label": "is friend of holds reversed"
+          }
+        ],
+        "structure": null,
+        "plain": "Anzahl der Is Friend of Links, deren Object ist Subject, Subject ist Object, und Is Friend of Holds Reversed ist true()"
+      },
+      "IsFriendOfLinks.IsFriendOfHolds": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfHolds",
+        "kind": "formula",
+        "rule": "Ein Is Friend of Links gilt als ein Friend of Holds, wenn mindestens eines des Folgenden gilt: das Kennzeichen „Is Friend of Stated Here“ gesetzt ist oder der Is Friend of From is Friend of Links Reversed Count größer ist als 0.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfStatedHere",
+            "label": "is friend of stated here"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfFromIsFriendOfLinksReversedCount",
+            "label": "is friend of from is friend of links reversed count"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Ein Is Friend of Links gilt als ein Friend of Holds, wenn mindestens eines des Folgenden gilt:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "das Kennzeichen „Is Friend of Stated Here“ gesetzt ist"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "der Is Friend of From is Friend of Links Reversed Count größer ist als 0"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Wenn Is Friend of Stated Here oder Is Friend of From is Friend of Links Reversed Count größer als 0 ist, dann true()"
+      },
+      "IsFriendOfLinks.IsFriendOfIsConcluded": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfIsConcluded",
+        "kind": "formula",
+        "rule": "Ein Is Friend of Links gilt als friend of is concluded, wenn alles Folgende gilt: das Kennzeichen „Is Friend of Holds“ gesetzt ist und das Kennzeichen „Is Stated“ nicht gesetzt ist.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfHolds",
+            "label": "is friend of holds"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Ein Is Friend of Links gilt als friend of is concluded, wenn alles Folgende gilt:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "das Kennzeichen „Is Friend of Holds“ gesetzt ist"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "das Kennzeichen „Is Stated“ nicht gesetzt ist"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Wenn Is Friend of Holds und nicht Is Stated, dann true()"
+      },
+      "IsFriendOfLinks.SubjectLabel": {
+        "table": "IsFriendOfLinks",
+        "field": "SubjectLabel",
+        "kind": "lookup",
+        "rule": "Ein Is Friend of Links: Subject Label ist der Name des zugehörigen Subject des Is Friend of Links.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Name",
+            "label": "name"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Der Name des verknüpften Subject"
+      },
+      "IsFriendOfLinks.ObjectLabel": {
+        "table": "IsFriendOfLinks",
+        "field": "ObjectLabel",
+        "kind": "lookup",
+        "rule": "Ein Is Friend of Links: Object Label ist der Name des zugehörigen Object des Is Friend of Links.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Name",
+            "label": "name"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Der Name des verknüpften Object"
+      },
+      "IsFriendOfLinks.IsFriendOfIsStatedAndIn": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfIsStatedAndIn",
+        "kind": "formula",
+        "rule": "Ein Is Friend of Links gilt als ein Friend of is Stated and in, wenn alles Folgende gilt: das Kennzeichen „Is Stated“ gesetzt ist und das Kennzeichen „Is Friend of is in“ gesetzt ist.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfIsIn",
+            "label": "is friend of is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Ein Is Friend of Links gilt als ein Friend of is Stated and in, wenn alles Folgende gilt:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "das Kennzeichen „Is Stated“ gesetzt ist"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "das Kennzeichen „Is Friend of is in“ gesetzt ist"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is Stated und Is Friend of is in"
+      },
+      "IsFriendOfLinks.ConclusionCount": {
+        "table": "IsFriendOfLinks",
+        "field": "ConclusionCount",
+        "kind": "formula",
+        "rule": "Das Feld „Conclusion Count“ des Is Friend of Links wird nach folgender Priorität bestimmt:\n1. 1, wenn das Kennzeichen „Is Friend of is Concluded“ gesetzt ist;\n2. andernfalls 0.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfIsConcluded",
+            "label": "is friend of is concluded"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Das Feld „Conclusion Count“ des Is Friend of Links wird nach folgender Priorität bestimmt:",
+          "cases": [
+            {
+              "value": "1",
+              "when": {
+                "kind": "leaf",
+                "text": "das Kennzeichen „Is Friend of is Concluded“ gesetzt ist"
+              }
+            },
+            {
+              "value": "0",
+              "when": null
+            }
+          ],
+          "children": null
+        },
+        "plain": "Wenn Is Friend of is Concluded, dann 1, andernfalls 0"
+      },
+      "IsFriendOfLinks.StatedCount": {
+        "table": "IsFriendOfLinks",
+        "field": "StatedCount",
+        "kind": "formula",
+        "rule": "Das Feld „Stated Count“ des Is Friend of Links wird nach folgender Priorität bestimmt:\n1. 1, wenn das Kennzeichen „Is Friend of is Stated and in“ gesetzt ist;\n2. andernfalls 0.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfIsStatedAndIn",
+            "label": "is friend of is stated and in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Das Feld „Stated Count“ des Is Friend of Links wird nach folgender Priorität bestimmt:",
+          "cases": [
+            {
+              "value": "1",
+              "when": {
+                "kind": "leaf",
+                "text": "das Kennzeichen „Is Friend of is Stated and in“ gesetzt ist"
+              }
+            },
+            {
+              "value": "0",
+              "when": null
+            }
+          ],
+          "children": null
+        },
+        "plain": "Wenn Is Friend of is Stated and in, dann 1, andernfalls 0"
+      },
       "IsSpouseOfLinks.Name": {
         "table": "IsSpouseOfLinks",
         "field": "Name",
@@ -19504,446 +20156,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           "children": null
         },
         "plain": "Wenn Attends is Stated and in, dann 1, andernfalls 0"
-      },
-      "IsFriendOfLinks.Name": {
-        "table": "IsFriendOfLinks",
-        "field": "Name",
-        "kind": "formula",
-        "rule": "Ein Is Friend of Links: Name wird berechnet als der Subject Label, gefolgt von „ is friend of “, gefolgt von der Object Label.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "SubjectLabel",
-            "label": "subject label"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "ObjectLabel",
-            "label": "object label"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject Label, \" is friend of \", verbunden mit Object Label"
-      },
-      "IsFriendOfLinks.IsFriendOfIsIn": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfIsIn",
-        "kind": "lookup",
-        "rule": "Ein Is Friend of Links: Is Friend of is in ist wahr, wenn der zugehörige Reasoning des Is Friend of Links ist ein Friend of is in.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Reasoning",
-            "field": "IsFriendOfIsIn",
-            "label": "is friend of is in"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Reasoning",
-            "label": "reasoning"
-          },
-          {
-            "table": "Reasoning",
-            "field": "ReasoningId",
-            "label": "reasoning ID"
-          }
-        ],
-        "structure": null,
-        "plain": "Der Is Friend of is in des verknüpften Reasoning"
-      },
-      "IsFriendOfLinks.IsFriendOfStatedHere": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfStatedHere",
-        "kind": "formula",
-        "rule": "Ein Is Friend of Links gilt als eine Friend of Stated Here, wenn alles Folgende gilt: das Kennzeichen „Is Stated“ gesetzt ist und das Kennzeichen „Is Friend of is in“ gesetzt ist.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfIsIn",
-            "label": "is friend of is in"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Ein Is Friend of Links gilt als eine Friend of Stated Here, wenn alles Folgende gilt:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "das Kennzeichen „Is Stated“ gesetzt ist"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "das Kennzeichen „Is Friend of is in“ gesetzt ist"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Wenn Is Stated und Is Friend of is in, dann true()"
-      },
-      "IsFriendOfLinks.SymmetricIsOn": {
-        "table": "IsFriendOfLinks",
-        "field": "SymmetricIsOn",
-        "kind": "lookup",
-        "rule": "Ein Is Friend of Links: Symmetric is on ist wahr, wenn der zugehörige Reasoning des Is Friend of Links ist on.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Reasoning",
-            "field": "SymmetricIsOn",
-            "label": "symmetric is on"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Reasoning",
-            "label": "reasoning"
-          },
-          {
-            "table": "Reasoning",
-            "field": "ReasoningId",
-            "label": "reasoning ID"
-          }
-        ],
-        "structure": null,
-        "plain": "Der Symmetric is on des verknüpften Reasoning"
-      },
-      "IsFriendOfLinks.IsFriendOfHoldsReversed": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfHoldsReversed",
-        "kind": "formula",
-        "rule": "Ein Is Friend of Links gilt als friend of holds reversed, wenn alles Folgende gilt: das Kennzeichen „Is Stated“ gesetzt ist; das Kennzeichen „Is Friend of is in“ gesetzt ist; das Kennzeichen „Symmetric is on“ gesetzt ist; und der Subject nicht der Object ist.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfIsIn",
-            "label": "is friend of is in"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "SymmetricIsOn",
-            "label": "symmetric is on"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Ein Is Friend of Links gilt als friend of holds reversed, wenn alles Folgende gilt:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "das Kennzeichen „Is Stated“ gesetzt ist"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "das Kennzeichen „Is Friend of is in“ gesetzt ist"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "das Kennzeichen „Symmetric is on“ gesetzt ist"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "der Subject nicht der Object ist"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Wenn Is Stated, Is Friend of is in, Symmetric is on, und Subject nicht Object ist, dann true()"
-      },
-      "IsFriendOfLinks.IsFriendOfFromIsFriendOfLinksReversedCount": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfFromIsFriendOfLinksReversedCount",
-        "kind": "rollup",
-        "rule": "Ein Is Friend of Links: Is Friend of From is Friend of Links Reversed Count ist die Anzahl der mit dem Is Friend of Links verbundenen Is Friend of Links.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfHoldsReversed",
-            "label": "is friend of holds reversed"
-          }
-        ],
-        "structure": null,
-        "plain": "Anzahl der Is Friend of Links, deren Object ist Subject, Subject ist Object, und Is Friend of Holds Reversed ist true()"
-      },
-      "IsFriendOfLinks.IsFriendOfHolds": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfHolds",
-        "kind": "formula",
-        "rule": "Ein Is Friend of Links gilt als ein Friend of Holds, wenn mindestens eines des Folgenden gilt: das Kennzeichen „Is Friend of Stated Here“ gesetzt ist oder der Is Friend of From is Friend of Links Reversed Count größer ist als 0.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfStatedHere",
-            "label": "is friend of stated here"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfFromIsFriendOfLinksReversedCount",
-            "label": "is friend of from is friend of links reversed count"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Ein Is Friend of Links gilt als ein Friend of Holds, wenn mindestens eines des Folgenden gilt:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "any",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "das Kennzeichen „Is Friend of Stated Here“ gesetzt ist"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "der Is Friend of From is Friend of Links Reversed Count größer ist als 0"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Wenn Is Friend of Stated Here oder Is Friend of From is Friend of Links Reversed Count größer als 0 ist, dann true()"
-      },
-      "IsFriendOfLinks.IsFriendOfIsConcluded": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfIsConcluded",
-        "kind": "formula",
-        "rule": "Ein Is Friend of Links gilt als friend of is concluded, wenn alles Folgende gilt: das Kennzeichen „Is Friend of Holds“ gesetzt ist und das Kennzeichen „Is Stated“ nicht gesetzt ist.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfHolds",
-            "label": "is friend of holds"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Ein Is Friend of Links gilt als friend of is concluded, wenn alles Folgende gilt:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "das Kennzeichen „Is Friend of Holds“ gesetzt ist"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "das Kennzeichen „Is Stated“ nicht gesetzt ist"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Wenn Is Friend of Holds und nicht Is Stated, dann true()"
-      },
-      "IsFriendOfLinks.SubjectLabel": {
-        "table": "IsFriendOfLinks",
-        "field": "SubjectLabel",
-        "kind": "lookup",
-        "rule": "Ein Is Friend of Links: Subject Label ist der Name des zugehörigen Subject des Is Friend of Links.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Individuals",
-            "field": "Name",
-            "label": "name"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "Individuals",
-            "field": "IndividualId",
-            "label": "individual ID"
-          }
-        ],
-        "structure": null,
-        "plain": "Der Name des verknüpften Subject"
-      },
-      "IsFriendOfLinks.ObjectLabel": {
-        "table": "IsFriendOfLinks",
-        "field": "ObjectLabel",
-        "kind": "lookup",
-        "rule": "Ein Is Friend of Links: Object Label ist der Name des zugehörigen Object des Is Friend of Links.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Individuals",
-            "field": "Name",
-            "label": "name"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "Individuals",
-            "field": "IndividualId",
-            "label": "individual ID"
-          }
-        ],
-        "structure": null,
-        "plain": "Der Name des verknüpften Object"
-      },
-      "IsFriendOfLinks.IsFriendOfIsStatedAndIn": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfIsStatedAndIn",
-        "kind": "formula",
-        "rule": "Ein Is Friend of Links gilt als ein Friend of is Stated and in, wenn alles Folgende gilt: das Kennzeichen „Is Stated“ gesetzt ist und das Kennzeichen „Is Friend of is in“ gesetzt ist.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfIsIn",
-            "label": "is friend of is in"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Ein Is Friend of Links gilt als ein Friend of is Stated and in, wenn alles Folgende gilt:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "das Kennzeichen „Is Stated“ gesetzt ist"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "das Kennzeichen „Is Friend of is in“ gesetzt ist"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Is Stated und Is Friend of is in"
-      },
-      "IsFriendOfLinks.ConclusionCount": {
-        "table": "IsFriendOfLinks",
-        "field": "ConclusionCount",
-        "kind": "formula",
-        "rule": "Das Feld „Conclusion Count“ des Is Friend of Links wird nach folgender Priorität bestimmt:\n1. 1, wenn das Kennzeichen „Is Friend of is Concluded“ gesetzt ist;\n2. andernfalls 0.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfIsConcluded",
-            "label": "is friend of is concluded"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Das Feld „Conclusion Count“ des Is Friend of Links wird nach folgender Priorität bestimmt:",
-          "cases": [
-            {
-              "value": "1",
-              "when": {
-                "kind": "leaf",
-                "text": "das Kennzeichen „Is Friend of is Concluded“ gesetzt ist"
-              }
-            },
-            {
-              "value": "0",
-              "when": null
-            }
-          ],
-          "children": null
-        },
-        "plain": "Wenn Is Friend of is Concluded, dann 1, andernfalls 0"
-      },
-      "IsFriendOfLinks.StatedCount": {
-        "table": "IsFriendOfLinks",
-        "field": "StatedCount",
-        "kind": "formula",
-        "rule": "Das Feld „Stated Count“ des Is Friend of Links wird nach folgender Priorität bestimmt:\n1. 1, wenn das Kennzeichen „Is Friend of is Stated and in“ gesetzt ist;\n2. andernfalls 0.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfIsStatedAndIn",
-            "label": "is friend of is stated and in"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Das Feld „Stated Count“ des Is Friend of Links wird nach folgender Priorität bestimmt:",
-          "cases": [
-            {
-              "value": "1",
-              "when": {
-                "kind": "leaf",
-                "text": "das Kennzeichen „Is Friend of is Stated and in“ gesetzt ist"
-              }
-            },
-            {
-              "value": "0",
-              "when": null
-            }
-          ],
-          "children": null
-        },
-        "plain": "Wenn Is Friend of is Stated and in, dann 1, andernfalls 0"
       },
       "IsGrandparentOfLinks.Name": {
         "table": "IsGrandparentOfLinks",
@@ -23528,9 +23740,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "nouns": {
       "Individuals": "Individual",
       "IsParentOfLinks": "Is Parent of Links",
+      "IsFriendOfLinks": "Is Friend of Links",
       "IsSpouseOfLinks": "Is Spouse of Links",
       "AttendsLinks": "Attends Link",
-      "IsFriendOfLinks": "Is Friend of Links",
       "IsGrandparentOfLinks": "Is Grandparent of Links",
       "IsSiblingOfLinks": "Is Sibling of Links",
       "IsAncestorOfLinks": "Is Ancestor of Links",
@@ -24488,6 +24700,32 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Si empty building class is in y is building y empty building count es igual a 0, entonces true()"
       },
+      "Individuals.IsFriendOfAsSubjectCount": {
+        "table": "Individuals",
+        "field": "IsFriendOfAsSubjectCount",
+        "kind": "rollup",
+        "rule": "Un individual: is friend of as subject count es el número de is friend of links del individual que son friend of holds.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfHolds",
+            "label": "is friend of holds"
+          }
+        ],
+        "structure": null,
+        "plain": "Recuento de is friend of links cuyo subject es individual ID y is friend of holds es true()"
+      },
       "Individuals.IsParentOfAsSubjectCount": {
         "table": "Individuals",
         "field": "IsParentOfAsSubjectCount",
@@ -24566,6 +24804,32 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Recuento de is spouse of links cuyo subject es individual ID y is spouse of holds es true()"
       },
+      "Individuals.IsFriendOfAsObjectCount": {
+        "table": "Individuals",
+        "field": "IsFriendOfAsObjectCount",
+        "kind": "rollup",
+        "rule": "Un individual: is friend of as object count es el número de is friend of links del individual que son friend of holds.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfHolds",
+            "label": "is friend of holds"
+          }
+        ],
+        "structure": null,
+        "plain": "Recuento de is friend of links cuyo object es individual ID y is friend of holds es true()"
+      },
       "Individuals.IsParentOfAsObjectCount": {
         "table": "Individuals",
         "field": "IsParentOfAsObjectCount",
@@ -24596,13 +24860,18 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Individuals",
         "field": "IsPersonByDomain",
         "kind": "formula",
-        "rule": "Un individual se considera un person by domain si se cumple todo lo siguiente: el indicador «domain range is on» está activado y se cumple al menos una de las siguientes: el is parent of as subject count es mayor que 0; el is sibling of as subject count es mayor que 0; el is spouse of as subject count es mayor que 0; el is parent of as object count es mayor que 0; el has address tiene valor; el has favorite color tiene valor; o el is juggler, seguido de una cadena vacía tiene valor.",
+        "rule": "Un individual se considera un person by domain si se cumple todo lo siguiente: el indicador «domain range is on» está activado y se cumple al menos una de las siguientes: el is friend of as subject count es mayor que 0; el is parent of as subject count es mayor que 0; el is sibling of as subject count es mayor que 0; el is spouse of as subject count es mayor que 0; el is friend of as object count es mayor que 0; el is parent of as object count es mayor que 0; el has address tiene valor; el has favorite color tiene valor; o el is juggler, seguido de una cadena vacía tiene valor.",
         "mechanical": false,
         "refs": [
           {
             "table": "Individuals",
             "field": "DomainRangeIsOn",
             "label": "domain range is on"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsFriendOfAsSubjectCount",
+            "label": "is friend of as subject count"
           },
           {
             "table": "Individuals",
@@ -24618,6 +24887,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Individuals",
             "field": "IsSpouseOfAsSubjectCount",
             "label": "is spouse of as subject count"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsFriendOfAsObjectCount",
+            "label": "is friend of as object count"
           },
           {
             "table": "Individuals",
@@ -24657,6 +24931,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
                   "children": [
                     {
                       "kind": "leaf",
+                      "text": "el is friend of as subject count es mayor que 0"
+                    },
+                    {
+                      "kind": "leaf",
                       "text": "el is parent of as subject count es mayor que 0"
                     },
                     {
@@ -24666,6 +24944,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
                     {
                       "kind": "leaf",
                       "text": "el is spouse of as subject count es mayor que 0"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "el is friend of as object count es mayor que 0"
                     },
                     {
                       "kind": "leaf",
@@ -24689,7 +24971,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             }
           ]
         },
-        "plain": "Domain range is on y is parent of as subject count es mayor que 0, is sibling of as subject count es mayor que 0, is spouse of as subject count es mayor que 0, is parent of as object count es mayor que 0, has address no es \"\", has favorite color no es \"\", o is juggler unido con \"\" no es \"\""
+        "plain": "Domain range is on y is friend of as subject count es mayor que 0, is parent of as subject count es mayor que 0, is sibling of as subject count es mayor que 0, is spouse of as subject count es mayor que 0, is friend of as object count es mayor que 0, is parent of as object count es mayor que 0, has address no es \"\", has favorite color no es \"\", o is juggler unido con \"\" no es \"\""
       },
       "Individuals.IsPersonBySubclass": {
         "table": "Individuals",
@@ -26352,6 +26634,446 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Si is child of is stated and in, entonces 1, de lo contrario 0 más si is parent of is stated and in, entonces 1, de lo contrario 0"
       },
+      "IsFriendOfLinks.Name": {
+        "table": "IsFriendOfLinks",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Un is friend of links: name se calcula como el subject label, seguido de « is friend of », seguido de el object label.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "SubjectLabel",
+            "label": "subject label"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "ObjectLabel",
+            "label": "object label"
+          }
+        ],
+        "structure": null,
+        "plain": "Subject label, \" is friend of \", unido con object label"
+      },
+      "IsFriendOfLinks.IsFriendOfIsIn": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfIsIn",
+        "kind": "lookup",
+        "rule": "Un is friend of links: is friend of is in es verdadero cuando el reasoning vinculado es un friend of is in.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "IsFriendOfIsIn",
+            "label": "is friend of is in"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "El is friend of is in del reasoning vinculado"
+      },
+      "IsFriendOfLinks.IsFriendOfStatedHere": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfStatedHere",
+        "kind": "formula",
+        "rule": "Un is friend of links se considera un friend of stated here si se cumple todo lo siguiente: el indicador «stated» está activado y el indicador «friend of is in» está activado.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfIsIn",
+            "label": "is friend of is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Un is friend of links se considera un friend of stated here si se cumple todo lo siguiente:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "el indicador «stated» está activado"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "el indicador «friend of is in» está activado"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Si is stated y is friend of is in, entonces true()"
+      },
+      "IsFriendOfLinks.SymmetricIsOn": {
+        "table": "IsFriendOfLinks",
+        "field": "SymmetricIsOn",
+        "kind": "lookup",
+        "rule": "Un is friend of links: symmetric is on es verdadero cuando el reasoning vinculado es on.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "SymmetricIsOn",
+            "label": "symmetric is on"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "El symmetric is on del reasoning vinculado"
+      },
+      "IsFriendOfLinks.IsFriendOfHoldsReversed": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfHoldsReversed",
+        "kind": "formula",
+        "rule": "Un is friend of links se considera friend of holds reversed si se cumple todo lo siguiente: el indicador «stated» está activado; el indicador «friend of is in» está activado; el indicador «symmetric is on» está activado; y el subject no es el object.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfIsIn",
+            "label": "is friend of is in"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "SymmetricIsOn",
+            "label": "symmetric is on"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Object",
+            "label": "object"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Un is friend of links se considera friend of holds reversed si se cumple todo lo siguiente:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "el indicador «stated» está activado"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "el indicador «friend of is in» está activado"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "el indicador «symmetric is on» está activado"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "el subject no es el object"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Si is stated, is friend of is in, symmetric is on, y subject no es object, entonces true()"
+      },
+      "IsFriendOfLinks.IsFriendOfFromIsFriendOfLinksReversedCount": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfFromIsFriendOfLinksReversedCount",
+        "kind": "rollup",
+        "rule": "Un is friend of links: is friend of from is friend of links reversed count es el número de is friend of links relacionados con el is friend of links.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfHoldsReversed",
+            "label": "is friend of holds reversed"
+          }
+        ],
+        "structure": null,
+        "plain": "Recuento de is friend of links cuyo object es subject, subject es object, y is friend of holds reversed es true()"
+      },
+      "IsFriendOfLinks.IsFriendOfHolds": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfHolds",
+        "kind": "formula",
+        "rule": "Un is friend of links se considera un friend of holds si se cumple al menos una de las siguientes: el indicador «friend of stated here» está activado o el is friend of from is friend of links reversed count es mayor que 0.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfStatedHere",
+            "label": "is friend of stated here"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfFromIsFriendOfLinksReversedCount",
+            "label": "is friend of from is friend of links reversed count"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Un is friend of links se considera un friend of holds si se cumple al menos una de las siguientes:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "el indicador «friend of stated here» está activado"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "el is friend of from is friend of links reversed count es mayor que 0"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Si is friend of stated here o is friend of from is friend of links reversed count es mayor que 0, entonces true()"
+      },
+      "IsFriendOfLinks.IsFriendOfIsConcluded": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfIsConcluded",
+        "kind": "formula",
+        "rule": "Un is friend of links se considera friend of is concluded si se cumple todo lo siguiente: el indicador «friend of holds» está activado y el indicador «stated» no está activado.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfHolds",
+            "label": "is friend of holds"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Un is friend of links se considera friend of is concluded si se cumple todo lo siguiente:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "el indicador «friend of holds» está activado"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "el indicador «stated» no está activado"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Si is friend of holds y no is stated, entonces true()"
+      },
+      "IsFriendOfLinks.SubjectLabel": {
+        "table": "IsFriendOfLinks",
+        "field": "SubjectLabel",
+        "kind": "lookup",
+        "rule": "Un is friend of links: subject label es el name del subject vinculado.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Name",
+            "label": "name"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          }
+        ],
+        "structure": null,
+        "plain": "El name del subject vinculado"
+      },
+      "IsFriendOfLinks.ObjectLabel": {
+        "table": "IsFriendOfLinks",
+        "field": "ObjectLabel",
+        "kind": "lookup",
+        "rule": "Un is friend of links: object label es el name del object vinculado.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Name",
+            "label": "name"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          }
+        ],
+        "structure": null,
+        "plain": "El name del object vinculado"
+      },
+      "IsFriendOfLinks.IsFriendOfIsStatedAndIn": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfIsStatedAndIn",
+        "kind": "formula",
+        "rule": "Un is friend of links se considera un friend of is stated and in si se cumple todo lo siguiente: el indicador «stated» está activado y el indicador «friend of is in» está activado.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfIsIn",
+            "label": "is friend of is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Un is friend of links se considera un friend of is stated and in si se cumple todo lo siguiente:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "el indicador «stated» está activado"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "el indicador «friend of is in» está activado"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated y is friend of is in"
+      },
+      "IsFriendOfLinks.ConclusionCount": {
+        "table": "IsFriendOfLinks",
+        "field": "ConclusionCount",
+        "kind": "formula",
+        "rule": "El campo «conclusion count» del is friend of links se determina según la siguiente prioridad:\n1. 1, si el indicador «friend of is concluded» está activado;\n2. en todos los demás casos, 0.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfIsConcluded",
+            "label": "is friend of is concluded"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "El campo «conclusion count» del is friend of links se determina según la siguiente prioridad:",
+          "cases": [
+            {
+              "value": "1",
+              "when": {
+                "kind": "leaf",
+                "text": "el indicador «friend of is concluded» está activado"
+              }
+            },
+            {
+              "value": "0",
+              "when": null
+            }
+          ],
+          "children": null
+        },
+        "plain": "Si is friend of is concluded, entonces 1, de lo contrario 0"
+      },
+      "IsFriendOfLinks.StatedCount": {
+        "table": "IsFriendOfLinks",
+        "field": "StatedCount",
+        "kind": "formula",
+        "rule": "El campo «stated count» del is friend of links se determina según la siguiente prioridad:\n1. 1, si el indicador «friend of is stated and in» está activado;\n2. en todos los demás casos, 0.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfIsStatedAndIn",
+            "label": "is friend of is stated and in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "El campo «stated count» del is friend of links se determina según la siguiente prioridad:",
+          "cases": [
+            {
+              "value": "1",
+              "when": {
+                "kind": "leaf",
+                "text": "el indicador «friend of is stated and in» está activado"
+              }
+            },
+            {
+              "value": "0",
+              "when": null
+            }
+          ],
+          "children": null
+        },
+        "plain": "Si is friend of is stated and in, entonces 1, de lo contrario 0"
+      },
       "IsSpouseOfLinks.Name": {
         "table": "IsSpouseOfLinks",
         "field": "Name",
@@ -27128,446 +27850,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           "children": null
         },
         "plain": "Si attends is stated and in, entonces 1, de lo contrario 0"
-      },
-      "IsFriendOfLinks.Name": {
-        "table": "IsFriendOfLinks",
-        "field": "Name",
-        "kind": "formula",
-        "rule": "Un is friend of links: name se calcula como el subject label, seguido de « is friend of », seguido de el object label.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "SubjectLabel",
-            "label": "subject label"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "ObjectLabel",
-            "label": "object label"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject label, \" is friend of \", unido con object label"
-      },
-      "IsFriendOfLinks.IsFriendOfIsIn": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfIsIn",
-        "kind": "lookup",
-        "rule": "Un is friend of links: is friend of is in es verdadero cuando el reasoning vinculado es un friend of is in.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Reasoning",
-            "field": "IsFriendOfIsIn",
-            "label": "is friend of is in"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Reasoning",
-            "label": "reasoning"
-          },
-          {
-            "table": "Reasoning",
-            "field": "ReasoningId",
-            "label": "reasoning ID"
-          }
-        ],
-        "structure": null,
-        "plain": "El is friend of is in del reasoning vinculado"
-      },
-      "IsFriendOfLinks.IsFriendOfStatedHere": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfStatedHere",
-        "kind": "formula",
-        "rule": "Un is friend of links se considera un friend of stated here si se cumple todo lo siguiente: el indicador «stated» está activado y el indicador «friend of is in» está activado.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfIsIn",
-            "label": "is friend of is in"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Un is friend of links se considera un friend of stated here si se cumple todo lo siguiente:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "el indicador «stated» está activado"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "el indicador «friend of is in» está activado"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Si is stated y is friend of is in, entonces true()"
-      },
-      "IsFriendOfLinks.SymmetricIsOn": {
-        "table": "IsFriendOfLinks",
-        "field": "SymmetricIsOn",
-        "kind": "lookup",
-        "rule": "Un is friend of links: symmetric is on es verdadero cuando el reasoning vinculado es on.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Reasoning",
-            "field": "SymmetricIsOn",
-            "label": "symmetric is on"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Reasoning",
-            "label": "reasoning"
-          },
-          {
-            "table": "Reasoning",
-            "field": "ReasoningId",
-            "label": "reasoning ID"
-          }
-        ],
-        "structure": null,
-        "plain": "El symmetric is on del reasoning vinculado"
-      },
-      "IsFriendOfLinks.IsFriendOfHoldsReversed": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfHoldsReversed",
-        "kind": "formula",
-        "rule": "Un is friend of links se considera friend of holds reversed si se cumple todo lo siguiente: el indicador «stated» está activado; el indicador «friend of is in» está activado; el indicador «symmetric is on» está activado; y el subject no es el object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfIsIn",
-            "label": "is friend of is in"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "SymmetricIsOn",
-            "label": "symmetric is on"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Un is friend of links se considera friend of holds reversed si se cumple todo lo siguiente:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "el indicador «stated» está activado"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "el indicador «friend of is in» está activado"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "el indicador «symmetric is on» está activado"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "el subject no es el object"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Si is stated, is friend of is in, symmetric is on, y subject no es object, entonces true()"
-      },
-      "IsFriendOfLinks.IsFriendOfFromIsFriendOfLinksReversedCount": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfFromIsFriendOfLinksReversedCount",
-        "kind": "rollup",
-        "rule": "Un is friend of links: is friend of from is friend of links reversed count es el número de is friend of links relacionados con el is friend of links.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfHoldsReversed",
-            "label": "is friend of holds reversed"
-          }
-        ],
-        "structure": null,
-        "plain": "Recuento de is friend of links cuyo object es subject, subject es object, y is friend of holds reversed es true()"
-      },
-      "IsFriendOfLinks.IsFriendOfHolds": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfHolds",
-        "kind": "formula",
-        "rule": "Un is friend of links se considera un friend of holds si se cumple al menos una de las siguientes: el indicador «friend of stated here» está activado o el is friend of from is friend of links reversed count es mayor que 0.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfStatedHere",
-            "label": "is friend of stated here"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfFromIsFriendOfLinksReversedCount",
-            "label": "is friend of from is friend of links reversed count"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Un is friend of links se considera un friend of holds si se cumple al menos una de las siguientes:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "any",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "el indicador «friend of stated here» está activado"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "el is friend of from is friend of links reversed count es mayor que 0"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Si is friend of stated here o is friend of from is friend of links reversed count es mayor que 0, entonces true()"
-      },
-      "IsFriendOfLinks.IsFriendOfIsConcluded": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfIsConcluded",
-        "kind": "formula",
-        "rule": "Un is friend of links se considera friend of is concluded si se cumple todo lo siguiente: el indicador «friend of holds» está activado y el indicador «stated» no está activado.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfHolds",
-            "label": "is friend of holds"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Un is friend of links se considera friend of is concluded si se cumple todo lo siguiente:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "el indicador «friend of holds» está activado"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "el indicador «stated» no está activado"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Si is friend of holds y no is stated, entonces true()"
-      },
-      "IsFriendOfLinks.SubjectLabel": {
-        "table": "IsFriendOfLinks",
-        "field": "SubjectLabel",
-        "kind": "lookup",
-        "rule": "Un is friend of links: subject label es el name del subject vinculado.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Individuals",
-            "field": "Name",
-            "label": "name"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "Individuals",
-            "field": "IndividualId",
-            "label": "individual ID"
-          }
-        ],
-        "structure": null,
-        "plain": "El name del subject vinculado"
-      },
-      "IsFriendOfLinks.ObjectLabel": {
-        "table": "IsFriendOfLinks",
-        "field": "ObjectLabel",
-        "kind": "lookup",
-        "rule": "Un is friend of links: object label es el name del object vinculado.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Individuals",
-            "field": "Name",
-            "label": "name"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "Individuals",
-            "field": "IndividualId",
-            "label": "individual ID"
-          }
-        ],
-        "structure": null,
-        "plain": "El name del object vinculado"
-      },
-      "IsFriendOfLinks.IsFriendOfIsStatedAndIn": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfIsStatedAndIn",
-        "kind": "formula",
-        "rule": "Un is friend of links se considera un friend of is stated and in si se cumple todo lo siguiente: el indicador «stated» está activado y el indicador «friend of is in» está activado.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfIsIn",
-            "label": "is friend of is in"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Un is friend of links se considera un friend of is stated and in si se cumple todo lo siguiente:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "el indicador «stated» está activado"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "el indicador «friend of is in» está activado"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Is stated y is friend of is in"
-      },
-      "IsFriendOfLinks.ConclusionCount": {
-        "table": "IsFriendOfLinks",
-        "field": "ConclusionCount",
-        "kind": "formula",
-        "rule": "El campo «conclusion count» del is friend of links se determina según la siguiente prioridad:\n1. 1, si el indicador «friend of is concluded» está activado;\n2. en todos los demás casos, 0.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfIsConcluded",
-            "label": "is friend of is concluded"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "El campo «conclusion count» del is friend of links se determina según la siguiente prioridad:",
-          "cases": [
-            {
-              "value": "1",
-              "when": {
-                "kind": "leaf",
-                "text": "el indicador «friend of is concluded» está activado"
-              }
-            },
-            {
-              "value": "0",
-              "when": null
-            }
-          ],
-          "children": null
-        },
-        "plain": "Si is friend of is concluded, entonces 1, de lo contrario 0"
-      },
-      "IsFriendOfLinks.StatedCount": {
-        "table": "IsFriendOfLinks",
-        "field": "StatedCount",
-        "kind": "formula",
-        "rule": "El campo «stated count» del is friend of links se determina según la siguiente prioridad:\n1. 1, si el indicador «friend of is stated and in» está activado;\n2. en todos los demás casos, 0.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfIsStatedAndIn",
-            "label": "is friend of is stated and in"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "El campo «stated count» del is friend of links se determina según la siguiente prioridad:",
-          "cases": [
-            {
-              "value": "1",
-              "when": {
-                "kind": "leaf",
-                "text": "el indicador «friend of is stated and in» está activado"
-              }
-            },
-            {
-              "value": "0",
-              "when": null
-            }
-          ],
-          "children": null
-        },
-        "plain": "Si is friend of is stated and in, entonces 1, de lo contrario 0"
       },
       "IsGrandparentOfLinks.Name": {
         "table": "IsGrandparentOfLinks",
@@ -31152,9 +31434,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "nouns": {
       "Individuals": "individual",
       "IsParentOfLinks": "is parent of links",
+      "IsFriendOfLinks": "is friend of links",
       "IsSpouseOfLinks": "is spouse of links",
       "AttendsLinks": "attends link",
-      "IsFriendOfLinks": "is friend of links",
       "IsGrandparentOfLinks": "is grandparent of links",
       "IsSiblingOfLinks": "is sibling of links",
       "IsAncestorOfLinks": "is ancestor of links",
@@ -32112,6 +32394,32 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Si empty building class is in et is building et empty building count est égal à 0, alors true()"
       },
+      "Individuals.IsFriendOfAsSubjectCount": {
+        "table": "Individuals",
+        "field": "IsFriendOfAsSubjectCount",
+        "kind": "rollup",
+        "rule": "Un individual : is friend of as subject count est le nombre de is friend of links de l'individual qui sont friend of holds.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfHolds",
+            "label": "is friend of holds"
+          }
+        ],
+        "structure": null,
+        "plain": "Décompte des is friend of links dont subject est individual ID et is friend of holds est true()"
+      },
       "Individuals.IsParentOfAsSubjectCount": {
         "table": "Individuals",
         "field": "IsParentOfAsSubjectCount",
@@ -32190,6 +32498,32 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Décompte des is spouse of links dont subject est individual ID et is spouse of holds est true()"
       },
+      "Individuals.IsFriendOfAsObjectCount": {
+        "table": "Individuals",
+        "field": "IsFriendOfAsObjectCount",
+        "kind": "rollup",
+        "rule": "Un individual : is friend of as object count est le nombre de is friend of links de l'individual qui sont friend of holds.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfHolds",
+            "label": "is friend of holds"
+          }
+        ],
+        "structure": null,
+        "plain": "Décompte des is friend of links dont object est individual ID et is friend of holds est true()"
+      },
       "Individuals.IsParentOfAsObjectCount": {
         "table": "Individuals",
         "field": "IsParentOfAsObjectCount",
@@ -32220,13 +32554,18 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Individuals",
         "field": "IsPersonByDomain",
         "kind": "formula",
-        "rule": "Un individual est considéré comme un person by domain si tout ce qui suit est vrai : l'indicateur « domain range is on » est activé et au moins une des conditions suivantes est vraie : l'is parent of as subject count est supérieur à 0; l'is sibling of as subject count est supérieur à 0; l'is spouse of as subject count est supérieur à 0; l'is parent of as object count est supérieur à 0; l'has address a une valeur; l'has favorite color a une valeur; ou l'is juggler, suivi de une chaîne vide a une valeur.",
+        "rule": "Un individual est considéré comme un person by domain si tout ce qui suit est vrai : l'indicateur « domain range is on » est activé et au moins une des conditions suivantes est vraie : l'is friend of as subject count est supérieur à 0; l'is parent of as subject count est supérieur à 0; l'is sibling of as subject count est supérieur à 0; l'is spouse of as subject count est supérieur à 0; l'is friend of as object count est supérieur à 0; l'is parent of as object count est supérieur à 0; l'has address a une valeur; l'has favorite color a une valeur; ou l'is juggler, suivi de une chaîne vide a une valeur.",
         "mechanical": false,
         "refs": [
           {
             "table": "Individuals",
             "field": "DomainRangeIsOn",
             "label": "domain range is on"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsFriendOfAsSubjectCount",
+            "label": "is friend of as subject count"
           },
           {
             "table": "Individuals",
@@ -32242,6 +32581,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Individuals",
             "field": "IsSpouseOfAsSubjectCount",
             "label": "is spouse of as subject count"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsFriendOfAsObjectCount",
+            "label": "is friend of as object count"
           },
           {
             "table": "Individuals",
@@ -32281,6 +32625,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
                   "children": [
                     {
                       "kind": "leaf",
+                      "text": "l'is friend of as subject count est supérieur à 0"
+                    },
+                    {
+                      "kind": "leaf",
                       "text": "l'is parent of as subject count est supérieur à 0"
                     },
                     {
@@ -32290,6 +32638,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
                     {
                       "kind": "leaf",
                       "text": "l'is spouse of as subject count est supérieur à 0"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "l'is friend of as object count est supérieur à 0"
                     },
                     {
                       "kind": "leaf",
@@ -32313,7 +32665,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             }
           ]
         },
-        "plain": "Domain range is on et is parent of as subject count est supérieur à 0, is sibling of as subject count est supérieur à 0, is spouse of as subject count est supérieur à 0, is parent of as object count est supérieur à 0, has address n'est pas \"\", has favorite color n'est pas \"\", ou is juggler joint à \"\" n'est pas \"\""
+        "plain": "Domain range is on et is friend of as subject count est supérieur à 0, is parent of as subject count est supérieur à 0, is sibling of as subject count est supérieur à 0, is spouse of as subject count est supérieur à 0, is friend of as object count est supérieur à 0, is parent of as object count est supérieur à 0, has address n'est pas \"\", has favorite color n'est pas \"\", ou is juggler joint à \"\" n'est pas \"\""
       },
       "Individuals.IsPersonBySubclass": {
         "table": "Individuals",
@@ -33976,6 +34328,446 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Si is child of is stated and in, alors 1, sinon 0 plus si is parent of is stated and in, alors 1, sinon 0"
       },
+      "IsFriendOfLinks.Name": {
+        "table": "IsFriendOfLinks",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Un is friend of links : name est calculé comme le subject label, suivi de « is friend of », suivi de l'object label.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "SubjectLabel",
+            "label": "subject label"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "ObjectLabel",
+            "label": "object label"
+          }
+        ],
+        "structure": null,
+        "plain": "Subject label, \" is friend of \", joint à object label"
+      },
+      "IsFriendOfLinks.IsFriendOfIsIn": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfIsIn",
+        "kind": "lookup",
+        "rule": "Un is friend of links : is friend of is in est vrai lorsque le reasoning lié est un friend of is in.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "IsFriendOfIsIn",
+            "label": "is friend of is in"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Le is friend of is in du reasoning lié"
+      },
+      "IsFriendOfLinks.IsFriendOfStatedHere": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfStatedHere",
+        "kind": "formula",
+        "rule": "Un is friend of links est considéré comme un friend of stated here si tout ce qui suit est vrai : l'indicateur « stated » est activé et l'indicateur « friend of is in » est activé.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfIsIn",
+            "label": "is friend of is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Un is friend of links est considéré comme un friend of stated here si tout ce qui suit est vrai :",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "l'indicateur « stated » est activé"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "l'indicateur « friend of is in » est activé"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Si is stated et is friend of is in, alors true()"
+      },
+      "IsFriendOfLinks.SymmetricIsOn": {
+        "table": "IsFriendOfLinks",
+        "field": "SymmetricIsOn",
+        "kind": "lookup",
+        "rule": "Un is friend of links : symmetric is on est vrai lorsque le reasoning lié est on.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "SymmetricIsOn",
+            "label": "symmetric is on"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Le symmetric is on du reasoning lié"
+      },
+      "IsFriendOfLinks.IsFriendOfHoldsReversed": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfHoldsReversed",
+        "kind": "formula",
+        "rule": "Un is friend of links est considéré comme friend of holds reversed si tout ce qui suit est vrai : l'indicateur « stated » est activé; l'indicateur « friend of is in » est activé; l'indicateur « symmetric is on » est activé; et le subject n'est pas l'object.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfIsIn",
+            "label": "is friend of is in"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "SymmetricIsOn",
+            "label": "symmetric is on"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Object",
+            "label": "object"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Un is friend of links est considéré comme friend of holds reversed si tout ce qui suit est vrai :",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "l'indicateur « stated » est activé"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "l'indicateur « friend of is in » est activé"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "l'indicateur « symmetric is on » est activé"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "le subject n'est pas l'object"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Si is stated, is friend of is in, symmetric is on, et subject n'est pas object, alors true()"
+      },
+      "IsFriendOfLinks.IsFriendOfFromIsFriendOfLinksReversedCount": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfFromIsFriendOfLinksReversedCount",
+        "kind": "rollup",
+        "rule": "Un is friend of links : is friend of from is friend of links reversed count est le nombre de is friend of links liés à l'is friend of links.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfHoldsReversed",
+            "label": "is friend of holds reversed"
+          }
+        ],
+        "structure": null,
+        "plain": "Décompte des is friend of links dont object est subject, subject est object, et is friend of holds reversed est true()"
+      },
+      "IsFriendOfLinks.IsFriendOfHolds": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfHolds",
+        "kind": "formula",
+        "rule": "Un is friend of links est considéré comme un friend of holds si au moins une des conditions suivantes est vraie : l'indicateur « friend of stated here » est activé ou l'is friend of from is friend of links reversed count est supérieur à 0.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfStatedHere",
+            "label": "is friend of stated here"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfFromIsFriendOfLinksReversedCount",
+            "label": "is friend of from is friend of links reversed count"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Un is friend of links est considéré comme un friend of holds si au moins une des conditions suivantes est vraie :",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "l'indicateur « friend of stated here » est activé"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "l'is friend of from is friend of links reversed count est supérieur à 0"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Si is friend of stated here ou is friend of from is friend of links reversed count est supérieur à 0, alors true()"
+      },
+      "IsFriendOfLinks.IsFriendOfIsConcluded": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfIsConcluded",
+        "kind": "formula",
+        "rule": "Un is friend of links est considéré comme friend of is concluded si tout ce qui suit est vrai : l'indicateur « friend of holds » est activé et l'indicateur « stated » n'est pas activé.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfHolds",
+            "label": "is friend of holds"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Un is friend of links est considéré comme friend of is concluded si tout ce qui suit est vrai :",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "l'indicateur « friend of holds » est activé"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "l'indicateur « stated » n'est pas activé"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Si is friend of holds et non is stated, alors true()"
+      },
+      "IsFriendOfLinks.SubjectLabel": {
+        "table": "IsFriendOfLinks",
+        "field": "SubjectLabel",
+        "kind": "lookup",
+        "rule": "Un is friend of links : subject label est le name du subject lié.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Name",
+            "label": "name"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Le name du subject lié"
+      },
+      "IsFriendOfLinks.ObjectLabel": {
+        "table": "IsFriendOfLinks",
+        "field": "ObjectLabel",
+        "kind": "lookup",
+        "rule": "Un is friend of links : object label est le name du object lié.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Name",
+            "label": "name"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Le name du object lié"
+      },
+      "IsFriendOfLinks.IsFriendOfIsStatedAndIn": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfIsStatedAndIn",
+        "kind": "formula",
+        "rule": "Un is friend of links est considéré comme un friend of is stated and in si tout ce qui suit est vrai : l'indicateur « stated » est activé et l'indicateur « friend of is in » est activé.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfIsIn",
+            "label": "is friend of is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Un is friend of links est considéré comme un friend of is stated and in si tout ce qui suit est vrai :",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "l'indicateur « stated » est activé"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "l'indicateur « friend of is in » est activé"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated et is friend of is in"
+      },
+      "IsFriendOfLinks.ConclusionCount": {
+        "table": "IsFriendOfLinks",
+        "field": "ConclusionCount",
+        "kind": "formula",
+        "rule": "Le champ « conclusion count » de l'is friend of links est déterminé selon la priorité suivante :\n1. 1, si l'indicateur « friend of is concluded » est activé ;\n2. dans tous les autres cas, 0.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfIsConcluded",
+            "label": "is friend of is concluded"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Le champ « conclusion count » de l'is friend of links est déterminé selon la priorité suivante :",
+          "cases": [
+            {
+              "value": "1",
+              "when": {
+                "kind": "leaf",
+                "text": "l'indicateur « friend of is concluded » est activé"
+              }
+            },
+            {
+              "value": "0",
+              "when": null
+            }
+          ],
+          "children": null
+        },
+        "plain": "Si is friend of is concluded, alors 1, sinon 0"
+      },
+      "IsFriendOfLinks.StatedCount": {
+        "table": "IsFriendOfLinks",
+        "field": "StatedCount",
+        "kind": "formula",
+        "rule": "Le champ « stated count » de l'is friend of links est déterminé selon la priorité suivante :\n1. 1, si l'indicateur « friend of is stated and in » est activé ;\n2. dans tous les autres cas, 0.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfIsStatedAndIn",
+            "label": "is friend of is stated and in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Le champ « stated count » de l'is friend of links est déterminé selon la priorité suivante :",
+          "cases": [
+            {
+              "value": "1",
+              "when": {
+                "kind": "leaf",
+                "text": "l'indicateur « friend of is stated and in » est activé"
+              }
+            },
+            {
+              "value": "0",
+              "when": null
+            }
+          ],
+          "children": null
+        },
+        "plain": "Si is friend of is stated and in, alors 1, sinon 0"
+      },
       "IsSpouseOfLinks.Name": {
         "table": "IsSpouseOfLinks",
         "field": "Name",
@@ -34752,446 +35544,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           "children": null
         },
         "plain": "Si attends is stated and in, alors 1, sinon 0"
-      },
-      "IsFriendOfLinks.Name": {
-        "table": "IsFriendOfLinks",
-        "field": "Name",
-        "kind": "formula",
-        "rule": "Un is friend of links : name est calculé comme le subject label, suivi de « is friend of », suivi de l'object label.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "SubjectLabel",
-            "label": "subject label"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "ObjectLabel",
-            "label": "object label"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject label, \" is friend of \", joint à object label"
-      },
-      "IsFriendOfLinks.IsFriendOfIsIn": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfIsIn",
-        "kind": "lookup",
-        "rule": "Un is friend of links : is friend of is in est vrai lorsque le reasoning lié est un friend of is in.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Reasoning",
-            "field": "IsFriendOfIsIn",
-            "label": "is friend of is in"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Reasoning",
-            "label": "reasoning"
-          },
-          {
-            "table": "Reasoning",
-            "field": "ReasoningId",
-            "label": "reasoning ID"
-          }
-        ],
-        "structure": null,
-        "plain": "Le is friend of is in du reasoning lié"
-      },
-      "IsFriendOfLinks.IsFriendOfStatedHere": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfStatedHere",
-        "kind": "formula",
-        "rule": "Un is friend of links est considéré comme un friend of stated here si tout ce qui suit est vrai : l'indicateur « stated » est activé et l'indicateur « friend of is in » est activé.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfIsIn",
-            "label": "is friend of is in"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Un is friend of links est considéré comme un friend of stated here si tout ce qui suit est vrai :",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "l'indicateur « stated » est activé"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "l'indicateur « friend of is in » est activé"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Si is stated et is friend of is in, alors true()"
-      },
-      "IsFriendOfLinks.SymmetricIsOn": {
-        "table": "IsFriendOfLinks",
-        "field": "SymmetricIsOn",
-        "kind": "lookup",
-        "rule": "Un is friend of links : symmetric is on est vrai lorsque le reasoning lié est on.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Reasoning",
-            "field": "SymmetricIsOn",
-            "label": "symmetric is on"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Reasoning",
-            "label": "reasoning"
-          },
-          {
-            "table": "Reasoning",
-            "field": "ReasoningId",
-            "label": "reasoning ID"
-          }
-        ],
-        "structure": null,
-        "plain": "Le symmetric is on du reasoning lié"
-      },
-      "IsFriendOfLinks.IsFriendOfHoldsReversed": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfHoldsReversed",
-        "kind": "formula",
-        "rule": "Un is friend of links est considéré comme friend of holds reversed si tout ce qui suit est vrai : l'indicateur « stated » est activé; l'indicateur « friend of is in » est activé; l'indicateur « symmetric is on » est activé; et le subject n'est pas l'object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfIsIn",
-            "label": "is friend of is in"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "SymmetricIsOn",
-            "label": "symmetric is on"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Un is friend of links est considéré comme friend of holds reversed si tout ce qui suit est vrai :",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "l'indicateur « stated » est activé"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "l'indicateur « friend of is in » est activé"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "l'indicateur « symmetric is on » est activé"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "le subject n'est pas l'object"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Si is stated, is friend of is in, symmetric is on, et subject n'est pas object, alors true()"
-      },
-      "IsFriendOfLinks.IsFriendOfFromIsFriendOfLinksReversedCount": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfFromIsFriendOfLinksReversedCount",
-        "kind": "rollup",
-        "rule": "Un is friend of links : is friend of from is friend of links reversed count est le nombre de is friend of links liés à l'is friend of links.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfHoldsReversed",
-            "label": "is friend of holds reversed"
-          }
-        ],
-        "structure": null,
-        "plain": "Décompte des is friend of links dont object est subject, subject est object, et is friend of holds reversed est true()"
-      },
-      "IsFriendOfLinks.IsFriendOfHolds": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfHolds",
-        "kind": "formula",
-        "rule": "Un is friend of links est considéré comme un friend of holds si au moins une des conditions suivantes est vraie : l'indicateur « friend of stated here » est activé ou l'is friend of from is friend of links reversed count est supérieur à 0.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfStatedHere",
-            "label": "is friend of stated here"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfFromIsFriendOfLinksReversedCount",
-            "label": "is friend of from is friend of links reversed count"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Un is friend of links est considéré comme un friend of holds si au moins une des conditions suivantes est vraie :",
-          "cases": [],
-          "children": [
-            {
-              "kind": "any",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "l'indicateur « friend of stated here » est activé"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "l'is friend of from is friend of links reversed count est supérieur à 0"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Si is friend of stated here ou is friend of from is friend of links reversed count est supérieur à 0, alors true()"
-      },
-      "IsFriendOfLinks.IsFriendOfIsConcluded": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfIsConcluded",
-        "kind": "formula",
-        "rule": "Un is friend of links est considéré comme friend of is concluded si tout ce qui suit est vrai : l'indicateur « friend of holds » est activé et l'indicateur « stated » n'est pas activé.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfHolds",
-            "label": "is friend of holds"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Un is friend of links est considéré comme friend of is concluded si tout ce qui suit est vrai :",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "l'indicateur « friend of holds » est activé"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "l'indicateur « stated » n'est pas activé"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Si is friend of holds et non is stated, alors true()"
-      },
-      "IsFriendOfLinks.SubjectLabel": {
-        "table": "IsFriendOfLinks",
-        "field": "SubjectLabel",
-        "kind": "lookup",
-        "rule": "Un is friend of links : subject label est le name du subject lié.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Individuals",
-            "field": "Name",
-            "label": "name"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "Individuals",
-            "field": "IndividualId",
-            "label": "individual ID"
-          }
-        ],
-        "structure": null,
-        "plain": "Le name du subject lié"
-      },
-      "IsFriendOfLinks.ObjectLabel": {
-        "table": "IsFriendOfLinks",
-        "field": "ObjectLabel",
-        "kind": "lookup",
-        "rule": "Un is friend of links : object label est le name du object lié.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Individuals",
-            "field": "Name",
-            "label": "name"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "Individuals",
-            "field": "IndividualId",
-            "label": "individual ID"
-          }
-        ],
-        "structure": null,
-        "plain": "Le name du object lié"
-      },
-      "IsFriendOfLinks.IsFriendOfIsStatedAndIn": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfIsStatedAndIn",
-        "kind": "formula",
-        "rule": "Un is friend of links est considéré comme un friend of is stated and in si tout ce qui suit est vrai : l'indicateur « stated » est activé et l'indicateur « friend of is in » est activé.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfIsIn",
-            "label": "is friend of is in"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Un is friend of links est considéré comme un friend of is stated and in si tout ce qui suit est vrai :",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "l'indicateur « stated » est activé"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "l'indicateur « friend of is in » est activé"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Is stated et is friend of is in"
-      },
-      "IsFriendOfLinks.ConclusionCount": {
-        "table": "IsFriendOfLinks",
-        "field": "ConclusionCount",
-        "kind": "formula",
-        "rule": "Le champ « conclusion count » de l'is friend of links est déterminé selon la priorité suivante :\n1. 1, si l'indicateur « friend of is concluded » est activé ;\n2. dans tous les autres cas, 0.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfIsConcluded",
-            "label": "is friend of is concluded"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Le champ « conclusion count » de l'is friend of links est déterminé selon la priorité suivante :",
-          "cases": [
-            {
-              "value": "1",
-              "when": {
-                "kind": "leaf",
-                "text": "l'indicateur « friend of is concluded » est activé"
-              }
-            },
-            {
-              "value": "0",
-              "when": null
-            }
-          ],
-          "children": null
-        },
-        "plain": "Si is friend of is concluded, alors 1, sinon 0"
-      },
-      "IsFriendOfLinks.StatedCount": {
-        "table": "IsFriendOfLinks",
-        "field": "StatedCount",
-        "kind": "formula",
-        "rule": "Le champ « stated count » de l'is friend of links est déterminé selon la priorité suivante :\n1. 1, si l'indicateur « friend of is stated and in » est activé ;\n2. dans tous les autres cas, 0.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfIsStatedAndIn",
-            "label": "is friend of is stated and in"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Le champ « stated count » de l'is friend of links est déterminé selon la priorité suivante :",
-          "cases": [
-            {
-              "value": "1",
-              "when": {
-                "kind": "leaf",
-                "text": "l'indicateur « friend of is stated and in » est activé"
-              }
-            },
-            {
-              "value": "0",
-              "when": null
-            }
-          ],
-          "children": null
-        },
-        "plain": "Si is friend of is stated and in, alors 1, sinon 0"
       },
       "IsGrandparentOfLinks.Name": {
         "table": "IsGrandparentOfLinks",
@@ -38776,9 +39128,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "nouns": {
       "Individuals": "individual",
       "IsParentOfLinks": "is parent of links",
+      "IsFriendOfLinks": "is friend of links",
       "IsSpouseOfLinks": "is spouse of links",
       "AttendsLinks": "attends link",
-      "IsFriendOfLinks": "is friend of links",
       "IsGrandparentOfLinks": "is grandparent of links",
       "IsSiblingOfLinks": "is sibling of links",
       "IsAncestorOfLinks": "is ancestor of links",
@@ -39736,6 +40088,32 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "यदि empty building class is in और is building और empty building count 0 के बराबर है, तो true()"
       },
+      "Individuals.IsFriendOfAsSubjectCount": {
+        "table": "Individuals",
+        "field": "IsFriendOfAsSubjectCount",
+        "kind": "rollup",
+        "rule": "individual का “is friend of as subject count” individual के उन “is friend of links” की संख्या, जो “friend of holds” हैं है।",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfHolds",
+            "label": "is friend of holds"
+          }
+        ],
+        "structure": null,
+        "plain": "उन “is friend of links” की संख्या, जिनका subject individual ID है और is friend of holds true() है"
+      },
       "Individuals.IsParentOfAsSubjectCount": {
         "table": "Individuals",
         "field": "IsParentOfAsSubjectCount",
@@ -39814,6 +40192,32 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "उन “is spouse of links” की संख्या, जिनका subject individual ID है और is spouse of holds true() है"
       },
+      "Individuals.IsFriendOfAsObjectCount": {
+        "table": "Individuals",
+        "field": "IsFriendOfAsObjectCount",
+        "kind": "rollup",
+        "rule": "individual का “is friend of as object count” individual के उन “is friend of links” की संख्या, जो “friend of holds” हैं है।",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfHolds",
+            "label": "is friend of holds"
+          }
+        ],
+        "structure": null,
+        "plain": "उन “is friend of links” की संख्या, जिनका object individual ID है और is friend of holds true() है"
+      },
       "Individuals.IsParentOfAsObjectCount": {
         "table": "Individuals",
         "field": "IsParentOfAsObjectCount",
@@ -39844,13 +40248,18 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Individuals",
         "field": "IsPersonByDomain",
         "kind": "formula",
-        "rule": "यदि निम्नलिखित सभी सही हैं: “domain range is on” ध्वज लगा हुआ है और निम्नलिखित में से कम से कम एक सही है: is parent of as subject count 0 से अधिक है, is sibling of as subject count 0 से अधिक है, is spouse of as subject count 0 से अधिक है, is parent of as object count 0 से अधिक है, has address में कोई मान है, has favorite color में कोई मान है या is juggler, उसके बाद एक खाली स्ट्रिंग में कोई मान है, तो individual “person by domain” माना जाता है।",
+        "rule": "यदि निम्नलिखित सभी सही हैं: “domain range is on” ध्वज लगा हुआ है और निम्नलिखित में से कम से कम एक सही है: is friend of as subject count 0 से अधिक है, is parent of as subject count 0 से अधिक है, is sibling of as subject count 0 से अधिक है, is spouse of as subject count 0 से अधिक है, is friend of as object count 0 से अधिक है, is parent of as object count 0 से अधिक है, has address में कोई मान है, has favorite color में कोई मान है या is juggler, उसके बाद एक खाली स्ट्रिंग में कोई मान है, तो individual “person by domain” माना जाता है।",
         "mechanical": false,
         "refs": [
           {
             "table": "Individuals",
             "field": "DomainRangeIsOn",
             "label": "domain range is on"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsFriendOfAsSubjectCount",
+            "label": "is friend of as subject count"
           },
           {
             "table": "Individuals",
@@ -39866,6 +40275,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Individuals",
             "field": "IsSpouseOfAsSubjectCount",
             "label": "is spouse of as subject count"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsFriendOfAsObjectCount",
+            "label": "is friend of as object count"
           },
           {
             "table": "Individuals",
@@ -39905,6 +40319,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
                   "children": [
                     {
                       "kind": "leaf",
+                      "text": "is friend of as subject count 0 से अधिक है"
+                    },
+                    {
+                      "kind": "leaf",
                       "text": "is parent of as subject count 0 से अधिक है"
                     },
                     {
@@ -39914,6 +40332,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
                     {
                       "kind": "leaf",
                       "text": "is spouse of as subject count 0 से अधिक है"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "is friend of as object count 0 से अधिक है"
                     },
                     {
                       "kind": "leaf",
@@ -39937,7 +40359,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             }
           ]
         },
-        "plain": "Domain range is on और is parent of as subject count 0 से अधिक है, is sibling of as subject count 0 से अधिक है, is spouse of as subject count 0 से अधिक है, is parent of as object count 0 से अधिक है, has address \"\" नहीं है, has favorite color \"\" नहीं है या is juggler से जुड़ा हुआ \"\" \"\" नहीं है"
+        "plain": "Domain range is on और is friend of as subject count 0 से अधिक है, is parent of as subject count 0 से अधिक है, is sibling of as subject count 0 से अधिक है, is spouse of as subject count 0 से अधिक है, is friend of as object count 0 से अधिक है, is parent of as object count 0 से अधिक है, has address \"\" नहीं है, has favorite color \"\" नहीं है या is juggler से जुड़ा हुआ \"\" \"\" नहीं है"
       },
       "Individuals.IsPersonBySubclass": {
         "table": "Individuals",
@@ -41600,6 +42022,446 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "यदि is child of is stated and in, तो 1, अन्यथा 0 जोड़ यदि is parent of is stated and in, तो 1, अन्यथा 0"
       },
+      "IsFriendOfLinks.Name": {
+        "table": "IsFriendOfLinks",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "is friend of links का “name” subject label, उसके बाद “ is friend of ”, उसके बाद object label के रूप में गणना किया जाता है।",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "SubjectLabel",
+            "label": "subject label"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "ObjectLabel",
+            "label": "object label"
+          }
+        ],
+        "structure": null,
+        "plain": "Subject label, \" is friend of \" से जुड़ा हुआ object label"
+      },
+      "IsFriendOfLinks.IsFriendOfIsIn": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfIsIn",
+        "kind": "lookup",
+        "rule": "is friend of links का “is friend of is in” तब सत्य होता है, जब लिंक किए गए “reasoning” का “friend of is in” है।",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "IsFriendOfIsIn",
+            "label": "is friend of is in"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "लिंक किए गए “reasoning” का is friend of is in"
+      },
+      "IsFriendOfLinks.IsFriendOfStatedHere": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfStatedHere",
+        "kind": "formula",
+        "rule": "यदि निम्नलिखित सभी सही हैं: “stated” ध्वज लगा हुआ है और “friend of is in” ध्वज लगा हुआ है, तो is friend of links “friend of stated here” माना जाता है।",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfIsIn",
+            "label": "is friend of is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "is friend of links “friend of stated here” माना जाता है, यदि निम्नलिखित सभी सही हों:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "“stated” ध्वज लगा हुआ है"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "“friend of is in” ध्वज लगा हुआ है"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "यदि is stated और is friend of is in, तो true()"
+      },
+      "IsFriendOfLinks.SymmetricIsOn": {
+        "table": "IsFriendOfLinks",
+        "field": "SymmetricIsOn",
+        "kind": "lookup",
+        "rule": "is friend of links का “symmetric is on” तब सत्य होता है, जब लिंक किए गए “reasoning” का “on” है।",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "SymmetricIsOn",
+            "label": "symmetric is on"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "लिंक किए गए “reasoning” का symmetric is on"
+      },
+      "IsFriendOfLinks.IsFriendOfHoldsReversed": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfHoldsReversed",
+        "kind": "formula",
+        "rule": "यदि निम्नलिखित सभी सही हैं: “stated” ध्वज लगा हुआ है, “friend of is in” ध्वज लगा हुआ है, “symmetric is on” ध्वज लगा हुआ है और subject object नहीं है, तो is friend of links “friend of holds reversed” माना जाता है।",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfIsIn",
+            "label": "is friend of is in"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "SymmetricIsOn",
+            "label": "symmetric is on"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Object",
+            "label": "object"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "is friend of links “friend of holds reversed” माना जाता है, यदि निम्नलिखित सभी सही हों:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "“stated” ध्वज लगा हुआ है"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "“friend of is in” ध्वज लगा हुआ है"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "“symmetric is on” ध्वज लगा हुआ है"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "subject object नहीं है"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "यदि is stated, is friend of is in, symmetric is on और subject object नहीं है, तो true()"
+      },
+      "IsFriendOfLinks.IsFriendOfFromIsFriendOfLinksReversedCount": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfFromIsFriendOfLinksReversedCount",
+        "kind": "rollup",
+        "rule": "is friend of links का “is friend of from is friend of links reversed count” is friend of links से संबंधित “is friend of links” की संख्या है।",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfHoldsReversed",
+            "label": "is friend of holds reversed"
+          }
+        ],
+        "structure": null,
+        "plain": "उन “is friend of links” की संख्या, जिनका object subject है, subject object है और is friend of holds reversed true() है"
+      },
+      "IsFriendOfLinks.IsFriendOfHolds": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfHolds",
+        "kind": "formula",
+        "rule": "यदि निम्नलिखित में से कम से कम एक सही है: “friend of stated here” ध्वज लगा हुआ है या is friend of from is friend of links reversed count 0 से अधिक है, तो is friend of links “friend of holds” माना जाता है।",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfStatedHere",
+            "label": "is friend of stated here"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfFromIsFriendOfLinksReversedCount",
+            "label": "is friend of from is friend of links reversed count"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "is friend of links “friend of holds” माना जाता है, यदि निम्नलिखित में से कम से कम एक सही हो:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "“friend of stated here” ध्वज लगा हुआ है"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "is friend of from is friend of links reversed count 0 से अधिक है"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "यदि is friend of stated here या is friend of from is friend of links reversed count 0 से अधिक है, तो true()"
+      },
+      "IsFriendOfLinks.IsFriendOfIsConcluded": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfIsConcluded",
+        "kind": "formula",
+        "rule": "यदि निम्नलिखित सभी सही हैं: “friend of holds” ध्वज लगा हुआ है और “stated” ध्वज लगा हुआ नहीं है, तो is friend of links “friend of is concluded” माना जाता है।",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfHolds",
+            "label": "is friend of holds"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "is friend of links “friend of is concluded” माना जाता है, यदि निम्नलिखित सभी सही हों:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "“friend of holds” ध्वज लगा हुआ है"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "“stated” ध्वज लगा हुआ नहीं है"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "यदि is friend of holds और is stated नहीं, तो true()"
+      },
+      "IsFriendOfLinks.SubjectLabel": {
+        "table": "IsFriendOfLinks",
+        "field": "SubjectLabel",
+        "kind": "lookup",
+        "rule": "is friend of links का “subject label” लिंक किए गए “subject” का “name” है।",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Name",
+            "label": "name"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          }
+        ],
+        "structure": null,
+        "plain": "लिंक किए गए “subject” का name"
+      },
+      "IsFriendOfLinks.ObjectLabel": {
+        "table": "IsFriendOfLinks",
+        "field": "ObjectLabel",
+        "kind": "lookup",
+        "rule": "is friend of links का “object label” लिंक किए गए “object” का “name” है।",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Name",
+            "label": "name"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          }
+        ],
+        "structure": null,
+        "plain": "लिंक किए गए “object” का name"
+      },
+      "IsFriendOfLinks.IsFriendOfIsStatedAndIn": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfIsStatedAndIn",
+        "kind": "formula",
+        "rule": "यदि निम्नलिखित सभी सही हैं: “stated” ध्वज लगा हुआ है और “friend of is in” ध्वज लगा हुआ है, तो is friend of links “friend of is stated and in” माना जाता है।",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfIsIn",
+            "label": "is friend of is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "is friend of links “friend of is stated and in” माना जाता है, यदि निम्नलिखित सभी सही हों:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "“stated” ध्वज लगा हुआ है"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "“friend of is in” ध्वज लगा हुआ है"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated और is friend of is in"
+      },
+      "IsFriendOfLinks.ConclusionCount": {
+        "table": "IsFriendOfLinks",
+        "field": "ConclusionCount",
+        "kind": "formula",
+        "rule": "Is friend of links का “conclusion count” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:\n1. 1, यदि “friend of is concluded” ध्वज लगा हुआ है;\n2. अन्य सभी स्थितियों में, 0।",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfIsConcluded",
+            "label": "is friend of is concluded"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Is friend of links का “conclusion count” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:",
+          "cases": [
+            {
+              "value": "1",
+              "when": {
+                "kind": "leaf",
+                "text": "“friend of is concluded” ध्वज लगा हुआ है"
+              }
+            },
+            {
+              "value": "0",
+              "when": null
+            }
+          ],
+          "children": null
+        },
+        "plain": "यदि is friend of is concluded, तो 1, अन्यथा 0"
+      },
+      "IsFriendOfLinks.StatedCount": {
+        "table": "IsFriendOfLinks",
+        "field": "StatedCount",
+        "kind": "formula",
+        "rule": "Is friend of links का “stated count” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:\n1. 1, यदि “friend of is stated and in” ध्वज लगा हुआ है;\n2. अन्य सभी स्थितियों में, 0।",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfIsStatedAndIn",
+            "label": "is friend of is stated and in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Is friend of links का “stated count” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:",
+          "cases": [
+            {
+              "value": "1",
+              "when": {
+                "kind": "leaf",
+                "text": "“friend of is stated and in” ध्वज लगा हुआ है"
+              }
+            },
+            {
+              "value": "0",
+              "when": null
+            }
+          ],
+          "children": null
+        },
+        "plain": "यदि is friend of is stated and in, तो 1, अन्यथा 0"
+      },
       "IsSpouseOfLinks.Name": {
         "table": "IsSpouseOfLinks",
         "field": "Name",
@@ -42376,446 +43238,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           "children": null
         },
         "plain": "यदि attends is stated and in, तो 1, अन्यथा 0"
-      },
-      "IsFriendOfLinks.Name": {
-        "table": "IsFriendOfLinks",
-        "field": "Name",
-        "kind": "formula",
-        "rule": "is friend of links का “name” subject label, उसके बाद “ is friend of ”, उसके बाद object label के रूप में गणना किया जाता है।",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "SubjectLabel",
-            "label": "subject label"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "ObjectLabel",
-            "label": "object label"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject label, \" is friend of \" से जुड़ा हुआ object label"
-      },
-      "IsFriendOfLinks.IsFriendOfIsIn": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfIsIn",
-        "kind": "lookup",
-        "rule": "is friend of links का “is friend of is in” तब सत्य होता है, जब लिंक किए गए “reasoning” का “friend of is in” है।",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Reasoning",
-            "field": "IsFriendOfIsIn",
-            "label": "is friend of is in"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Reasoning",
-            "label": "reasoning"
-          },
-          {
-            "table": "Reasoning",
-            "field": "ReasoningId",
-            "label": "reasoning ID"
-          }
-        ],
-        "structure": null,
-        "plain": "लिंक किए गए “reasoning” का is friend of is in"
-      },
-      "IsFriendOfLinks.IsFriendOfStatedHere": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfStatedHere",
-        "kind": "formula",
-        "rule": "यदि निम्नलिखित सभी सही हैं: “stated” ध्वज लगा हुआ है और “friend of is in” ध्वज लगा हुआ है, तो is friend of links “friend of stated here” माना जाता है।",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfIsIn",
-            "label": "is friend of is in"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "is friend of links “friend of stated here” माना जाता है, यदि निम्नलिखित सभी सही हों:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "“stated” ध्वज लगा हुआ है"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "“friend of is in” ध्वज लगा हुआ है"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "यदि is stated और is friend of is in, तो true()"
-      },
-      "IsFriendOfLinks.SymmetricIsOn": {
-        "table": "IsFriendOfLinks",
-        "field": "SymmetricIsOn",
-        "kind": "lookup",
-        "rule": "is friend of links का “symmetric is on” तब सत्य होता है, जब लिंक किए गए “reasoning” का “on” है।",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Reasoning",
-            "field": "SymmetricIsOn",
-            "label": "symmetric is on"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Reasoning",
-            "label": "reasoning"
-          },
-          {
-            "table": "Reasoning",
-            "field": "ReasoningId",
-            "label": "reasoning ID"
-          }
-        ],
-        "structure": null,
-        "plain": "लिंक किए गए “reasoning” का symmetric is on"
-      },
-      "IsFriendOfLinks.IsFriendOfHoldsReversed": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfHoldsReversed",
-        "kind": "formula",
-        "rule": "यदि निम्नलिखित सभी सही हैं: “stated” ध्वज लगा हुआ है, “friend of is in” ध्वज लगा हुआ है, “symmetric is on” ध्वज लगा हुआ है और subject object नहीं है, तो is friend of links “friend of holds reversed” माना जाता है।",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfIsIn",
-            "label": "is friend of is in"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "SymmetricIsOn",
-            "label": "symmetric is on"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "is friend of links “friend of holds reversed” माना जाता है, यदि निम्नलिखित सभी सही हों:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "“stated” ध्वज लगा हुआ है"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "“friend of is in” ध्वज लगा हुआ है"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "“symmetric is on” ध्वज लगा हुआ है"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "subject object नहीं है"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "यदि is stated, is friend of is in, symmetric is on और subject object नहीं है, तो true()"
-      },
-      "IsFriendOfLinks.IsFriendOfFromIsFriendOfLinksReversedCount": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfFromIsFriendOfLinksReversedCount",
-        "kind": "rollup",
-        "rule": "is friend of links का “is friend of from is friend of links reversed count” is friend of links से संबंधित “is friend of links” की संख्या है।",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfHoldsReversed",
-            "label": "is friend of holds reversed"
-          }
-        ],
-        "structure": null,
-        "plain": "उन “is friend of links” की संख्या, जिनका object subject है, subject object है और is friend of holds reversed true() है"
-      },
-      "IsFriendOfLinks.IsFriendOfHolds": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfHolds",
-        "kind": "formula",
-        "rule": "यदि निम्नलिखित में से कम से कम एक सही है: “friend of stated here” ध्वज लगा हुआ है या is friend of from is friend of links reversed count 0 से अधिक है, तो is friend of links “friend of holds” माना जाता है।",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfStatedHere",
-            "label": "is friend of stated here"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfFromIsFriendOfLinksReversedCount",
-            "label": "is friend of from is friend of links reversed count"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "is friend of links “friend of holds” माना जाता है, यदि निम्नलिखित में से कम से कम एक सही हो:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "any",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "“friend of stated here” ध्वज लगा हुआ है"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "is friend of from is friend of links reversed count 0 से अधिक है"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "यदि is friend of stated here या is friend of from is friend of links reversed count 0 से अधिक है, तो true()"
-      },
-      "IsFriendOfLinks.IsFriendOfIsConcluded": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfIsConcluded",
-        "kind": "formula",
-        "rule": "यदि निम्नलिखित सभी सही हैं: “friend of holds” ध्वज लगा हुआ है और “stated” ध्वज लगा हुआ नहीं है, तो is friend of links “friend of is concluded” माना जाता है।",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfHolds",
-            "label": "is friend of holds"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "is friend of links “friend of is concluded” माना जाता है, यदि निम्नलिखित सभी सही हों:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "“friend of holds” ध्वज लगा हुआ है"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "“stated” ध्वज लगा हुआ नहीं है"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "यदि is friend of holds और is stated नहीं, तो true()"
-      },
-      "IsFriendOfLinks.SubjectLabel": {
-        "table": "IsFriendOfLinks",
-        "field": "SubjectLabel",
-        "kind": "lookup",
-        "rule": "is friend of links का “subject label” लिंक किए गए “subject” का “name” है।",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Individuals",
-            "field": "Name",
-            "label": "name"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "Individuals",
-            "field": "IndividualId",
-            "label": "individual ID"
-          }
-        ],
-        "structure": null,
-        "plain": "लिंक किए गए “subject” का name"
-      },
-      "IsFriendOfLinks.ObjectLabel": {
-        "table": "IsFriendOfLinks",
-        "field": "ObjectLabel",
-        "kind": "lookup",
-        "rule": "is friend of links का “object label” लिंक किए गए “object” का “name” है।",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Individuals",
-            "field": "Name",
-            "label": "name"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "Individuals",
-            "field": "IndividualId",
-            "label": "individual ID"
-          }
-        ],
-        "structure": null,
-        "plain": "लिंक किए गए “object” का name"
-      },
-      "IsFriendOfLinks.IsFriendOfIsStatedAndIn": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfIsStatedAndIn",
-        "kind": "formula",
-        "rule": "यदि निम्नलिखित सभी सही हैं: “stated” ध्वज लगा हुआ है और “friend of is in” ध्वज लगा हुआ है, तो is friend of links “friend of is stated and in” माना जाता है।",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfIsIn",
-            "label": "is friend of is in"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "is friend of links “friend of is stated and in” माना जाता है, यदि निम्नलिखित सभी सही हों:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "“stated” ध्वज लगा हुआ है"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "“friend of is in” ध्वज लगा हुआ है"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Is stated और is friend of is in"
-      },
-      "IsFriendOfLinks.ConclusionCount": {
-        "table": "IsFriendOfLinks",
-        "field": "ConclusionCount",
-        "kind": "formula",
-        "rule": "Is friend of links का “conclusion count” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:\n1. 1, यदि “friend of is concluded” ध्वज लगा हुआ है;\n2. अन्य सभी स्थितियों में, 0।",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfIsConcluded",
-            "label": "is friend of is concluded"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Is friend of links का “conclusion count” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:",
-          "cases": [
-            {
-              "value": "1",
-              "when": {
-                "kind": "leaf",
-                "text": "“friend of is concluded” ध्वज लगा हुआ है"
-              }
-            },
-            {
-              "value": "0",
-              "when": null
-            }
-          ],
-          "children": null
-        },
-        "plain": "यदि is friend of is concluded, तो 1, अन्यथा 0"
-      },
-      "IsFriendOfLinks.StatedCount": {
-        "table": "IsFriendOfLinks",
-        "field": "StatedCount",
-        "kind": "formula",
-        "rule": "Is friend of links का “stated count” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:\n1. 1, यदि “friend of is stated and in” ध्वज लगा हुआ है;\n2. अन्य सभी स्थितियों में, 0।",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfIsStatedAndIn",
-            "label": "is friend of is stated and in"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Is friend of links का “stated count” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:",
-          "cases": [
-            {
-              "value": "1",
-              "when": {
-                "kind": "leaf",
-                "text": "“friend of is stated and in” ध्वज लगा हुआ है"
-              }
-            },
-            {
-              "value": "0",
-              "when": null
-            }
-          ],
-          "children": null
-        },
-        "plain": "यदि is friend of is stated and in, तो 1, अन्यथा 0"
       },
       "IsGrandparentOfLinks.Name": {
         "table": "IsGrandparentOfLinks",
@@ -46400,9 +46822,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "nouns": {
       "Individuals": "individual",
       "IsParentOfLinks": "is parent of links",
+      "IsFriendOfLinks": "is friend of links",
       "IsSpouseOfLinks": "is spouse of links",
       "AttendsLinks": "attends link",
-      "IsFriendOfLinks": "is friend of links",
       "IsGrandparentOfLinks": "is grandparent of links",
       "IsSiblingOfLinks": "is sibling of links",
       "IsAncestorOfLinks": "is ancestor of links",
@@ -47360,6 +47782,32 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Jika empty building class is in dan is building dan empty building count sama dengan 0 maka true()"
       },
+      "Individuals.IsFriendOfAsSubjectCount": {
+        "table": "Individuals",
+        "field": "IsFriendOfAsSubjectCount",
+        "kind": "rollup",
+        "rule": "Untuk setiap individual, is friend of as subject count adalah jumlah is friend of links dari individual tersebut yang tergolong “friend of holds”.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfHolds",
+            "label": "is friend of holds"
+          }
+        ],
+        "structure": null,
+        "plain": "Jumlah is friend of links dengan syarat subject adalah individual ID dan is friend of holds adalah true()"
+      },
       "Individuals.IsParentOfAsSubjectCount": {
         "table": "Individuals",
         "field": "IsParentOfAsSubjectCount",
@@ -47438,6 +47886,32 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Jumlah is spouse of links dengan syarat subject adalah individual ID dan is spouse of holds adalah true()"
       },
+      "Individuals.IsFriendOfAsObjectCount": {
+        "table": "Individuals",
+        "field": "IsFriendOfAsObjectCount",
+        "kind": "rollup",
+        "rule": "Untuk setiap individual, is friend of as object count adalah jumlah is friend of links dari individual tersebut yang tergolong “friend of holds”.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfHolds",
+            "label": "is friend of holds"
+          }
+        ],
+        "structure": null,
+        "plain": "Jumlah is friend of links dengan syarat object adalah individual ID dan is friend of holds adalah true()"
+      },
       "Individuals.IsParentOfAsObjectCount": {
         "table": "Individuals",
         "field": "IsParentOfAsObjectCount",
@@ -47468,13 +47942,18 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Individuals",
         "field": "IsPersonByDomain",
         "kind": "formula",
-        "rule": "Setiap individual dianggap “person by domain” jika semua kondisi berikut terpenuhi: penanda “domain range is on” aktif dan paling sedikit satu dari kondisi berikut terpenuhi: is parent of as subject count lebih dari 0; is sibling of as subject count lebih dari 0; is spouse of as subject count lebih dari 0; is parent of as object count lebih dari 0; has address memiliki nilai; has favorite color memiliki nilai; atau is juggler, diikuti teks kosong memiliki nilai.",
+        "rule": "Setiap individual dianggap “person by domain” jika semua kondisi berikut terpenuhi: penanda “domain range is on” aktif dan paling sedikit satu dari kondisi berikut terpenuhi: is friend of as subject count lebih dari 0; is parent of as subject count lebih dari 0; is sibling of as subject count lebih dari 0; is spouse of as subject count lebih dari 0; is friend of as object count lebih dari 0; is parent of as object count lebih dari 0; has address memiliki nilai; has favorite color memiliki nilai; atau is juggler, diikuti teks kosong memiliki nilai.",
         "mechanical": false,
         "refs": [
           {
             "table": "Individuals",
             "field": "DomainRangeIsOn",
             "label": "domain range is on"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsFriendOfAsSubjectCount",
+            "label": "is friend of as subject count"
           },
           {
             "table": "Individuals",
@@ -47490,6 +47969,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Individuals",
             "field": "IsSpouseOfAsSubjectCount",
             "label": "is spouse of as subject count"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsFriendOfAsObjectCount",
+            "label": "is friend of as object count"
           },
           {
             "table": "Individuals",
@@ -47529,6 +48013,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
                   "children": [
                     {
                       "kind": "leaf",
+                      "text": "is friend of as subject count lebih dari 0"
+                    },
+                    {
+                      "kind": "leaf",
                       "text": "is parent of as subject count lebih dari 0"
                     },
                     {
@@ -47538,6 +48026,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
                     {
                       "kind": "leaf",
                       "text": "is spouse of as subject count lebih dari 0"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "is friend of as object count lebih dari 0"
                     },
                     {
                       "kind": "leaf",
@@ -47561,7 +48053,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             }
           ]
         },
-        "plain": "Domain range is on dan is parent of as subject count lebih dari 0, is sibling of as subject count lebih dari 0, is spouse of as subject count lebih dari 0, is parent of as object count lebih dari 0, has address tidak sama dengan \"\", has favorite color tidak sama dengan \"\", atau is juggler digabung dengan \"\" tidak sama dengan \"\""
+        "plain": "Domain range is on dan is friend of as subject count lebih dari 0, is parent of as subject count lebih dari 0, is sibling of as subject count lebih dari 0, is spouse of as subject count lebih dari 0, is friend of as object count lebih dari 0, is parent of as object count lebih dari 0, has address tidak sama dengan \"\", has favorite color tidak sama dengan \"\", atau is juggler digabung dengan \"\" tidak sama dengan \"\""
       },
       "Individuals.IsPersonBySubclass": {
         "table": "Individuals",
@@ -49224,6 +49716,446 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Jika is child of is stated and in maka 1, selain itu 0 ditambah jika is parent of is stated and in maka 1, selain itu 0"
       },
+      "IsFriendOfLinks.Name": {
+        "table": "IsFriendOfLinks",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Untuk setiap is friend of links, name dihitung sebagai subject label, diikuti “ is friend of ”, diikuti object label.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "SubjectLabel",
+            "label": "subject label"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "ObjectLabel",
+            "label": "object label"
+          }
+        ],
+        "structure": null,
+        "plain": "Subject label, \" is friend of \", digabung dengan object label"
+      },
+      "IsFriendOfLinks.IsFriendOfIsIn": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfIsIn",
+        "kind": "lookup",
+        "rule": "Untuk setiap is friend of links, is friend of is in bernilai benar jika reasoning yang tertaut pada is friend of links tersebut tergolong “friend of is in”.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "IsFriendOfIsIn",
+            "label": "is friend of is in"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Is friend of is in dari reasoning yang tertaut"
+      },
+      "IsFriendOfLinks.IsFriendOfStatedHere": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfStatedHere",
+        "kind": "formula",
+        "rule": "Setiap is friend of links dianggap “friend of stated here” jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “friend of is in” aktif.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfIsIn",
+            "label": "is friend of is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Setiap is friend of links dianggap “friend of stated here” jika semua kondisi berikut terpenuhi:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "penanda “stated” aktif"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "penanda “friend of is in” aktif"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Jika is stated dan is friend of is in maka true()"
+      },
+      "IsFriendOfLinks.SymmetricIsOn": {
+        "table": "IsFriendOfLinks",
+        "field": "SymmetricIsOn",
+        "kind": "lookup",
+        "rule": "Untuk setiap is friend of links, symmetric is on bernilai benar jika reasoning yang tertaut pada is friend of links tersebut tergolong “on”.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "SymmetricIsOn",
+            "label": "symmetric is on"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Symmetric is on dari reasoning yang tertaut"
+      },
+      "IsFriendOfLinks.IsFriendOfHoldsReversed": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfHoldsReversed",
+        "kind": "formula",
+        "rule": "Setiap is friend of links dianggap “friend of holds reversed” jika semua kondisi berikut terpenuhi: penanda “stated” aktif, penanda “friend of is in” aktif, penanda “symmetric is on” aktif, dan subject bukan object.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfIsIn",
+            "label": "is friend of is in"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "SymmetricIsOn",
+            "label": "symmetric is on"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Object",
+            "label": "object"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Setiap is friend of links dianggap “friend of holds reversed” jika semua kondisi berikut terpenuhi:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "penanda “stated” aktif"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "penanda “friend of is in” aktif"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "penanda “symmetric is on” aktif"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "subject bukan object"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Jika is stated, is friend of is in, symmetric is on, dan subject tidak sama dengan object maka true()"
+      },
+      "IsFriendOfLinks.IsFriendOfFromIsFriendOfLinksReversedCount": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfFromIsFriendOfLinksReversedCount",
+        "kind": "rollup",
+        "rule": "Untuk setiap is friend of links, is friend of from is friend of links reversed count adalah jumlah is friend of links yang terkait dengan is friend of links tersebut.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfHoldsReversed",
+            "label": "is friend of holds reversed"
+          }
+        ],
+        "structure": null,
+        "plain": "Jumlah is friend of links dengan syarat object adalah subject, subject adalah object, dan is friend of holds reversed adalah true()"
+      },
+      "IsFriendOfLinks.IsFriendOfHolds": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfHolds",
+        "kind": "formula",
+        "rule": "Setiap is friend of links dianggap “friend of holds” jika paling sedikit satu dari kondisi berikut terpenuhi: penanda “friend of stated here” aktif atau is friend of from is friend of links reversed count lebih dari 0.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfStatedHere",
+            "label": "is friend of stated here"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfFromIsFriendOfLinksReversedCount",
+            "label": "is friend of from is friend of links reversed count"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Setiap is friend of links dianggap “friend of holds” jika paling sedikit satu kondisi berikut terpenuhi:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "penanda “friend of stated here” aktif"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "is friend of from is friend of links reversed count lebih dari 0"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Jika is friend of stated here atau is friend of from is friend of links reversed count lebih dari 0 maka true()"
+      },
+      "IsFriendOfLinks.IsFriendOfIsConcluded": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfIsConcluded",
+        "kind": "formula",
+        "rule": "Setiap is friend of links dianggap “friend of is concluded” jika semua kondisi berikut terpenuhi: penanda “friend of holds” aktif dan penanda “stated” tidak aktif.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfHolds",
+            "label": "is friend of holds"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Setiap is friend of links dianggap “friend of is concluded” jika semua kondisi berikut terpenuhi:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "penanda “friend of holds” aktif"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "penanda “stated” tidak aktif"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Jika is friend of holds dan tidak benar bahwa is stated maka true()"
+      },
+      "IsFriendOfLinks.SubjectLabel": {
+        "table": "IsFriendOfLinks",
+        "field": "SubjectLabel",
+        "kind": "lookup",
+        "rule": "Untuk setiap is friend of links, subject label adalah name dari subject yang tertaut pada is friend of links tersebut.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Name",
+            "label": "name"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Name dari subject yang tertaut"
+      },
+      "IsFriendOfLinks.ObjectLabel": {
+        "table": "IsFriendOfLinks",
+        "field": "ObjectLabel",
+        "kind": "lookup",
+        "rule": "Untuk setiap is friend of links, object label adalah name dari object yang tertaut pada is friend of links tersebut.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Name",
+            "label": "name"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Name dari object yang tertaut"
+      },
+      "IsFriendOfLinks.IsFriendOfIsStatedAndIn": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfIsStatedAndIn",
+        "kind": "formula",
+        "rule": "Setiap is friend of links dianggap “friend of is stated and in” jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “friend of is in” aktif.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfIsIn",
+            "label": "is friend of is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Setiap is friend of links dianggap “friend of is stated and in” jika semua kondisi berikut terpenuhi:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "penanda “stated” aktif"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "penanda “friend of is in” aktif"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated dan is friend of is in"
+      },
+      "IsFriendOfLinks.ConclusionCount": {
+        "table": "IsFriendOfLinks",
+        "field": "ConclusionCount",
+        "kind": "formula",
+        "rule": "Untuk setiap is friend of links, conclusion count ditentukan menurut urutan prioritas berikut:\n1. 1, jika penanda “friend of is concluded” aktif;\n2. dalam semua kasus lainnya, 0.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfIsConcluded",
+            "label": "is friend of is concluded"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Untuk setiap is friend of links, conclusion count ditentukan menurut urutan prioritas berikut:",
+          "cases": [
+            {
+              "value": "1",
+              "when": {
+                "kind": "leaf",
+                "text": "penanda “friend of is concluded” aktif"
+              }
+            },
+            {
+              "value": "0",
+              "when": null
+            }
+          ],
+          "children": null
+        },
+        "plain": "Jika is friend of is concluded maka 1, selain itu 0"
+      },
+      "IsFriendOfLinks.StatedCount": {
+        "table": "IsFriendOfLinks",
+        "field": "StatedCount",
+        "kind": "formula",
+        "rule": "Untuk setiap is friend of links, stated count ditentukan menurut urutan prioritas berikut:\n1. 1, jika penanda “friend of is stated and in” aktif;\n2. dalam semua kasus lainnya, 0.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfIsStatedAndIn",
+            "label": "is friend of is stated and in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Untuk setiap is friend of links, stated count ditentukan menurut urutan prioritas berikut:",
+          "cases": [
+            {
+              "value": "1",
+              "when": {
+                "kind": "leaf",
+                "text": "penanda “friend of is stated and in” aktif"
+              }
+            },
+            {
+              "value": "0",
+              "when": null
+            }
+          ],
+          "children": null
+        },
+        "plain": "Jika is friend of is stated and in maka 1, selain itu 0"
+      },
       "IsSpouseOfLinks.Name": {
         "table": "IsSpouseOfLinks",
         "field": "Name",
@@ -50000,446 +50932,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           "children": null
         },
         "plain": "Jika attends is stated and in maka 1, selain itu 0"
-      },
-      "IsFriendOfLinks.Name": {
-        "table": "IsFriendOfLinks",
-        "field": "Name",
-        "kind": "formula",
-        "rule": "Untuk setiap is friend of links, name dihitung sebagai subject label, diikuti “ is friend of ”, diikuti object label.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "SubjectLabel",
-            "label": "subject label"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "ObjectLabel",
-            "label": "object label"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject label, \" is friend of \", digabung dengan object label"
-      },
-      "IsFriendOfLinks.IsFriendOfIsIn": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfIsIn",
-        "kind": "lookup",
-        "rule": "Untuk setiap is friend of links, is friend of is in bernilai benar jika reasoning yang tertaut pada is friend of links tersebut tergolong “friend of is in”.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Reasoning",
-            "field": "IsFriendOfIsIn",
-            "label": "is friend of is in"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Reasoning",
-            "label": "reasoning"
-          },
-          {
-            "table": "Reasoning",
-            "field": "ReasoningId",
-            "label": "reasoning ID"
-          }
-        ],
-        "structure": null,
-        "plain": "Is friend of is in dari reasoning yang tertaut"
-      },
-      "IsFriendOfLinks.IsFriendOfStatedHere": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfStatedHere",
-        "kind": "formula",
-        "rule": "Setiap is friend of links dianggap “friend of stated here” jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “friend of is in” aktif.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfIsIn",
-            "label": "is friend of is in"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Setiap is friend of links dianggap “friend of stated here” jika semua kondisi berikut terpenuhi:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "penanda “stated” aktif"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "penanda “friend of is in” aktif"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Jika is stated dan is friend of is in maka true()"
-      },
-      "IsFriendOfLinks.SymmetricIsOn": {
-        "table": "IsFriendOfLinks",
-        "field": "SymmetricIsOn",
-        "kind": "lookup",
-        "rule": "Untuk setiap is friend of links, symmetric is on bernilai benar jika reasoning yang tertaut pada is friend of links tersebut tergolong “on”.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Reasoning",
-            "field": "SymmetricIsOn",
-            "label": "symmetric is on"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Reasoning",
-            "label": "reasoning"
-          },
-          {
-            "table": "Reasoning",
-            "field": "ReasoningId",
-            "label": "reasoning ID"
-          }
-        ],
-        "structure": null,
-        "plain": "Symmetric is on dari reasoning yang tertaut"
-      },
-      "IsFriendOfLinks.IsFriendOfHoldsReversed": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfHoldsReversed",
-        "kind": "formula",
-        "rule": "Setiap is friend of links dianggap “friend of holds reversed” jika semua kondisi berikut terpenuhi: penanda “stated” aktif, penanda “friend of is in” aktif, penanda “symmetric is on” aktif, dan subject bukan object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfIsIn",
-            "label": "is friend of is in"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "SymmetricIsOn",
-            "label": "symmetric is on"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Setiap is friend of links dianggap “friend of holds reversed” jika semua kondisi berikut terpenuhi:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "penanda “stated” aktif"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "penanda “friend of is in” aktif"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "penanda “symmetric is on” aktif"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "subject bukan object"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Jika is stated, is friend of is in, symmetric is on, dan subject tidak sama dengan object maka true()"
-      },
-      "IsFriendOfLinks.IsFriendOfFromIsFriendOfLinksReversedCount": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfFromIsFriendOfLinksReversedCount",
-        "kind": "rollup",
-        "rule": "Untuk setiap is friend of links, is friend of from is friend of links reversed count adalah jumlah is friend of links yang terkait dengan is friend of links tersebut.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfHoldsReversed",
-            "label": "is friend of holds reversed"
-          }
-        ],
-        "structure": null,
-        "plain": "Jumlah is friend of links dengan syarat object adalah subject, subject adalah object, dan is friend of holds reversed adalah true()"
-      },
-      "IsFriendOfLinks.IsFriendOfHolds": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfHolds",
-        "kind": "formula",
-        "rule": "Setiap is friend of links dianggap “friend of holds” jika paling sedikit satu dari kondisi berikut terpenuhi: penanda “friend of stated here” aktif atau is friend of from is friend of links reversed count lebih dari 0.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfStatedHere",
-            "label": "is friend of stated here"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfFromIsFriendOfLinksReversedCount",
-            "label": "is friend of from is friend of links reversed count"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Setiap is friend of links dianggap “friend of holds” jika paling sedikit satu kondisi berikut terpenuhi:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "any",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "penanda “friend of stated here” aktif"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "is friend of from is friend of links reversed count lebih dari 0"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Jika is friend of stated here atau is friend of from is friend of links reversed count lebih dari 0 maka true()"
-      },
-      "IsFriendOfLinks.IsFriendOfIsConcluded": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfIsConcluded",
-        "kind": "formula",
-        "rule": "Setiap is friend of links dianggap “friend of is concluded” jika semua kondisi berikut terpenuhi: penanda “friend of holds” aktif dan penanda “stated” tidak aktif.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfHolds",
-            "label": "is friend of holds"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Setiap is friend of links dianggap “friend of is concluded” jika semua kondisi berikut terpenuhi:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "penanda “friend of holds” aktif"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "penanda “stated” tidak aktif"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Jika is friend of holds dan tidak benar bahwa is stated maka true()"
-      },
-      "IsFriendOfLinks.SubjectLabel": {
-        "table": "IsFriendOfLinks",
-        "field": "SubjectLabel",
-        "kind": "lookup",
-        "rule": "Untuk setiap is friend of links, subject label adalah name dari subject yang tertaut pada is friend of links tersebut.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Individuals",
-            "field": "Name",
-            "label": "name"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "Individuals",
-            "field": "IndividualId",
-            "label": "individual ID"
-          }
-        ],
-        "structure": null,
-        "plain": "Name dari subject yang tertaut"
-      },
-      "IsFriendOfLinks.ObjectLabel": {
-        "table": "IsFriendOfLinks",
-        "field": "ObjectLabel",
-        "kind": "lookup",
-        "rule": "Untuk setiap is friend of links, object label adalah name dari object yang tertaut pada is friend of links tersebut.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Individuals",
-            "field": "Name",
-            "label": "name"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "Individuals",
-            "field": "IndividualId",
-            "label": "individual ID"
-          }
-        ],
-        "structure": null,
-        "plain": "Name dari object yang tertaut"
-      },
-      "IsFriendOfLinks.IsFriendOfIsStatedAndIn": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfIsStatedAndIn",
-        "kind": "formula",
-        "rule": "Setiap is friend of links dianggap “friend of is stated and in” jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “friend of is in” aktif.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfIsIn",
-            "label": "is friend of is in"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Setiap is friend of links dianggap “friend of is stated and in” jika semua kondisi berikut terpenuhi:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "penanda “stated” aktif"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "penanda “friend of is in” aktif"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Is stated dan is friend of is in"
-      },
-      "IsFriendOfLinks.ConclusionCount": {
-        "table": "IsFriendOfLinks",
-        "field": "ConclusionCount",
-        "kind": "formula",
-        "rule": "Untuk setiap is friend of links, conclusion count ditentukan menurut urutan prioritas berikut:\n1. 1, jika penanda “friend of is concluded” aktif;\n2. dalam semua kasus lainnya, 0.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfIsConcluded",
-            "label": "is friend of is concluded"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Untuk setiap is friend of links, conclusion count ditentukan menurut urutan prioritas berikut:",
-          "cases": [
-            {
-              "value": "1",
-              "when": {
-                "kind": "leaf",
-                "text": "penanda “friend of is concluded” aktif"
-              }
-            },
-            {
-              "value": "0",
-              "when": null
-            }
-          ],
-          "children": null
-        },
-        "plain": "Jika is friend of is concluded maka 1, selain itu 0"
-      },
-      "IsFriendOfLinks.StatedCount": {
-        "table": "IsFriendOfLinks",
-        "field": "StatedCount",
-        "kind": "formula",
-        "rule": "Untuk setiap is friend of links, stated count ditentukan menurut urutan prioritas berikut:\n1. 1, jika penanda “friend of is stated and in” aktif;\n2. dalam semua kasus lainnya, 0.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfIsStatedAndIn",
-            "label": "is friend of is stated and in"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Untuk setiap is friend of links, stated count ditentukan menurut urutan prioritas berikut:",
-          "cases": [
-            {
-              "value": "1",
-              "when": {
-                "kind": "leaf",
-                "text": "penanda “friend of is stated and in” aktif"
-              }
-            },
-            {
-              "value": "0",
-              "when": null
-            }
-          ],
-          "children": null
-        },
-        "plain": "Jika is friend of is stated and in maka 1, selain itu 0"
       },
       "IsGrandparentOfLinks.Name": {
         "table": "IsGrandparentOfLinks",
@@ -54024,9 +54516,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "nouns": {
       "Individuals": "individual",
       "IsParentOfLinks": "is parent of links",
+      "IsFriendOfLinks": "is friend of links",
       "IsSpouseOfLinks": "is spouse of links",
       "AttendsLinks": "attends link",
-      "IsFriendOfLinks": "is friend of links",
       "IsGrandparentOfLinks": "is grandparent of links",
       "IsSiblingOfLinks": "is sibling of links",
       "IsAncestorOfLinks": "is ancestor of links",
@@ -54984,6 +55476,32 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Se empty building class is in e is building e empty building count è uguale a 0, allora true()"
       },
+      "Individuals.IsFriendOfAsSubjectCount": {
+        "table": "Individuals",
+        "field": "IsFriendOfAsSubjectCount",
+        "kind": "rollup",
+        "rule": "Un individual: is friend of as subject count è il numero di is friend of links dell'individual che sono friend of holds.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfHolds",
+            "label": "is friend of holds"
+          }
+        ],
+        "structure": null,
+        "plain": "Conteggio dei is friend of links il cui subject è individual ID e is friend of holds è true()"
+      },
       "Individuals.IsParentOfAsSubjectCount": {
         "table": "Individuals",
         "field": "IsParentOfAsSubjectCount",
@@ -55062,6 +55580,32 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Conteggio dei is spouse of links il cui subject è individual ID e is spouse of holds è true()"
       },
+      "Individuals.IsFriendOfAsObjectCount": {
+        "table": "Individuals",
+        "field": "IsFriendOfAsObjectCount",
+        "kind": "rollup",
+        "rule": "Un individual: is friend of as object count è il numero di is friend of links dell'individual che sono friend of holds.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfHolds",
+            "label": "is friend of holds"
+          }
+        ],
+        "structure": null,
+        "plain": "Conteggio dei is friend of links il cui object è individual ID e is friend of holds è true()"
+      },
       "Individuals.IsParentOfAsObjectCount": {
         "table": "Individuals",
         "field": "IsParentOfAsObjectCount",
@@ -55092,13 +55636,18 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Individuals",
         "field": "IsPersonByDomain",
         "kind": "formula",
-        "rule": "Un individual è considerato un person by domain se vale tutto quanto segue: l'indicatore “domain range is on” è attivo e vale almeno una delle seguenti: l'is parent of as subject count è maggiore di 0; l'is sibling of as subject count è maggiore di 0; l'is spouse of as subject count è maggiore di 0; l'is parent of as object count è maggiore di 0; il has address ha un valore; il has favorite color ha un valore; o l'is juggler, seguito da una stringa vuota ha un valore.",
+        "rule": "Un individual è considerato un person by domain se vale tutto quanto segue: l'indicatore “domain range is on” è attivo e vale almeno una delle seguenti: l'is friend of as subject count è maggiore di 0; l'is parent of as subject count è maggiore di 0; l'is sibling of as subject count è maggiore di 0; l'is spouse of as subject count è maggiore di 0; l'is friend of as object count è maggiore di 0; l'is parent of as object count è maggiore di 0; il has address ha un valore; il has favorite color ha un valore; o l'is juggler, seguito da una stringa vuota ha un valore.",
         "mechanical": false,
         "refs": [
           {
             "table": "Individuals",
             "field": "DomainRangeIsOn",
             "label": "domain range is on"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsFriendOfAsSubjectCount",
+            "label": "is friend of as subject count"
           },
           {
             "table": "Individuals",
@@ -55114,6 +55663,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Individuals",
             "field": "IsSpouseOfAsSubjectCount",
             "label": "is spouse of as subject count"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsFriendOfAsObjectCount",
+            "label": "is friend of as object count"
           },
           {
             "table": "Individuals",
@@ -55153,6 +55707,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
                   "children": [
                     {
                       "kind": "leaf",
+                      "text": "l'is friend of as subject count è maggiore di 0"
+                    },
+                    {
+                      "kind": "leaf",
                       "text": "l'is parent of as subject count è maggiore di 0"
                     },
                     {
@@ -55162,6 +55720,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
                     {
                       "kind": "leaf",
                       "text": "l'is spouse of as subject count è maggiore di 0"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "l'is friend of as object count è maggiore di 0"
                     },
                     {
                       "kind": "leaf",
@@ -55185,7 +55747,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             }
           ]
         },
-        "plain": "Domain range is on e is parent of as subject count è maggiore di 0, is sibling of as subject count è maggiore di 0, is spouse of as subject count è maggiore di 0, is parent of as object count è maggiore di 0, has address non è \"\", has favorite color non è \"\", o is juggler unito a \"\" non è \"\""
+        "plain": "Domain range is on e is friend of as subject count è maggiore di 0, is parent of as subject count è maggiore di 0, is sibling of as subject count è maggiore di 0, is spouse of as subject count è maggiore di 0, is friend of as object count è maggiore di 0, is parent of as object count è maggiore di 0, has address non è \"\", has favorite color non è \"\", o is juggler unito a \"\" non è \"\""
       },
       "Individuals.IsPersonBySubclass": {
         "table": "Individuals",
@@ -56848,6 +57410,446 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Se is child of is stated and in, allora 1, altrimenti 0 più se is parent of is stated and in, allora 1, altrimenti 0"
       },
+      "IsFriendOfLinks.Name": {
+        "table": "IsFriendOfLinks",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Un is friend of links: name è calcolato come il subject label, seguito da « is friend of », seguito da l'object label.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "SubjectLabel",
+            "label": "subject label"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "ObjectLabel",
+            "label": "object label"
+          }
+        ],
+        "structure": null,
+        "plain": "Subject label, \" is friend of \", unito a object label"
+      },
+      "IsFriendOfLinks.IsFriendOfIsIn": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfIsIn",
+        "kind": "lookup",
+        "rule": "Un is friend of links: is friend of is in è vero quando il reasoning collegato è un friend of is in.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "IsFriendOfIsIn",
+            "label": "is friend of is in"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Il is friend of is in del reasoning collegato"
+      },
+      "IsFriendOfLinks.IsFriendOfStatedHere": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfStatedHere",
+        "kind": "formula",
+        "rule": "Un is friend of links è considerato un friend of stated here se vale tutto quanto segue: l'indicatore “stated” è attivo e l'indicatore “friend of is in” è attivo.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfIsIn",
+            "label": "is friend of is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Un is friend of links è considerato un friend of stated here se vale tutto quanto segue:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "l'indicatore “stated” è attivo"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "l'indicatore “friend of is in” è attivo"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Se is stated e is friend of is in, allora true()"
+      },
+      "IsFriendOfLinks.SymmetricIsOn": {
+        "table": "IsFriendOfLinks",
+        "field": "SymmetricIsOn",
+        "kind": "lookup",
+        "rule": "Un is friend of links: symmetric is on è vero quando il reasoning collegato è on.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "SymmetricIsOn",
+            "label": "symmetric is on"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Il symmetric is on del reasoning collegato"
+      },
+      "IsFriendOfLinks.IsFriendOfHoldsReversed": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfHoldsReversed",
+        "kind": "formula",
+        "rule": "Un is friend of links è considerato friend of holds reversed se vale tutto quanto segue: l'indicatore “stated” è attivo; l'indicatore “friend of is in” è attivo; l'indicatore “symmetric is on” è attivo; e il subject non è l'object.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfIsIn",
+            "label": "is friend of is in"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "SymmetricIsOn",
+            "label": "symmetric is on"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Object",
+            "label": "object"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Un is friend of links è considerato friend of holds reversed se vale tutto quanto segue:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "l'indicatore “stated” è attivo"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "l'indicatore “friend of is in” è attivo"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "l'indicatore “symmetric is on” è attivo"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "il subject non è l'object"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Se is stated, is friend of is in, symmetric is on, e subject non è object, allora true()"
+      },
+      "IsFriendOfLinks.IsFriendOfFromIsFriendOfLinksReversedCount": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfFromIsFriendOfLinksReversedCount",
+        "kind": "rollup",
+        "rule": "Un is friend of links: is friend of from is friend of links reversed count è il numero di is friend of links collegati a l'is friend of links.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfHoldsReversed",
+            "label": "is friend of holds reversed"
+          }
+        ],
+        "structure": null,
+        "plain": "Conteggio dei is friend of links il cui object è subject, subject è object, e is friend of holds reversed è true()"
+      },
+      "IsFriendOfLinks.IsFriendOfHolds": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfHolds",
+        "kind": "formula",
+        "rule": "Un is friend of links è considerato un friend of holds se vale almeno una delle seguenti: l'indicatore “friend of stated here” è attivo o l'is friend of from is friend of links reversed count è maggiore di 0.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfStatedHere",
+            "label": "is friend of stated here"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfFromIsFriendOfLinksReversedCount",
+            "label": "is friend of from is friend of links reversed count"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Un is friend of links è considerato un friend of holds se vale almeno una delle seguenti:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "l'indicatore “friend of stated here” è attivo"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "l'is friend of from is friend of links reversed count è maggiore di 0"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Se is friend of stated here o is friend of from is friend of links reversed count è maggiore di 0, allora true()"
+      },
+      "IsFriendOfLinks.IsFriendOfIsConcluded": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfIsConcluded",
+        "kind": "formula",
+        "rule": "Un is friend of links è considerato friend of is concluded se vale tutto quanto segue: l'indicatore “friend of holds” è attivo e l'indicatore “stated” non è attivo.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfHolds",
+            "label": "is friend of holds"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Un is friend of links è considerato friend of is concluded se vale tutto quanto segue:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "l'indicatore “friend of holds” è attivo"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "l'indicatore “stated” non è attivo"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Se is friend of holds e non is stated, allora true()"
+      },
+      "IsFriendOfLinks.SubjectLabel": {
+        "table": "IsFriendOfLinks",
+        "field": "SubjectLabel",
+        "kind": "lookup",
+        "rule": "Un is friend of links: subject label è il name del subject collegato.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Name",
+            "label": "name"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Il name del subject collegato"
+      },
+      "IsFriendOfLinks.ObjectLabel": {
+        "table": "IsFriendOfLinks",
+        "field": "ObjectLabel",
+        "kind": "lookup",
+        "rule": "Un is friend of links: object label è il name del object collegato.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Name",
+            "label": "name"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Il name del object collegato"
+      },
+      "IsFriendOfLinks.IsFriendOfIsStatedAndIn": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfIsStatedAndIn",
+        "kind": "formula",
+        "rule": "Un is friend of links è considerato un friend of is stated and in se vale tutto quanto segue: l'indicatore “stated” è attivo e l'indicatore “friend of is in” è attivo.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfIsIn",
+            "label": "is friend of is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Un is friend of links è considerato un friend of is stated and in se vale tutto quanto segue:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "l'indicatore “stated” è attivo"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "l'indicatore “friend of is in” è attivo"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated e is friend of is in"
+      },
+      "IsFriendOfLinks.ConclusionCount": {
+        "table": "IsFriendOfLinks",
+        "field": "ConclusionCount",
+        "kind": "formula",
+        "rule": "Il campo “conclusion count” dell'is friend of links è determinato secondo la seguente priorità:\n1. 1, se l'indicatore “friend of is concluded” è attivo;\n2. in tutti gli altri casi, 0.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfIsConcluded",
+            "label": "is friend of is concluded"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Il campo “conclusion count” dell'is friend of links è determinato secondo la seguente priorità:",
+          "cases": [
+            {
+              "value": "1",
+              "when": {
+                "kind": "leaf",
+                "text": "l'indicatore “friend of is concluded” è attivo"
+              }
+            },
+            {
+              "value": "0",
+              "when": null
+            }
+          ],
+          "children": null
+        },
+        "plain": "Se is friend of is concluded, allora 1, altrimenti 0"
+      },
+      "IsFriendOfLinks.StatedCount": {
+        "table": "IsFriendOfLinks",
+        "field": "StatedCount",
+        "kind": "formula",
+        "rule": "Il campo “stated count” dell'is friend of links è determinato secondo la seguente priorità:\n1. 1, se l'indicatore “friend of is stated and in” è attivo;\n2. in tutti gli altri casi, 0.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfIsStatedAndIn",
+            "label": "is friend of is stated and in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Il campo “stated count” dell'is friend of links è determinato secondo la seguente priorità:",
+          "cases": [
+            {
+              "value": "1",
+              "when": {
+                "kind": "leaf",
+                "text": "l'indicatore “friend of is stated and in” è attivo"
+              }
+            },
+            {
+              "value": "0",
+              "when": null
+            }
+          ],
+          "children": null
+        },
+        "plain": "Se is friend of is stated and in, allora 1, altrimenti 0"
+      },
       "IsSpouseOfLinks.Name": {
         "table": "IsSpouseOfLinks",
         "field": "Name",
@@ -57624,446 +58626,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           "children": null
         },
         "plain": "Se attends is stated and in, allora 1, altrimenti 0"
-      },
-      "IsFriendOfLinks.Name": {
-        "table": "IsFriendOfLinks",
-        "field": "Name",
-        "kind": "formula",
-        "rule": "Un is friend of links: name è calcolato come il subject label, seguito da « is friend of », seguito da l'object label.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "SubjectLabel",
-            "label": "subject label"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "ObjectLabel",
-            "label": "object label"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject label, \" is friend of \", unito a object label"
-      },
-      "IsFriendOfLinks.IsFriendOfIsIn": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfIsIn",
-        "kind": "lookup",
-        "rule": "Un is friend of links: is friend of is in è vero quando il reasoning collegato è un friend of is in.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Reasoning",
-            "field": "IsFriendOfIsIn",
-            "label": "is friend of is in"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Reasoning",
-            "label": "reasoning"
-          },
-          {
-            "table": "Reasoning",
-            "field": "ReasoningId",
-            "label": "reasoning ID"
-          }
-        ],
-        "structure": null,
-        "plain": "Il is friend of is in del reasoning collegato"
-      },
-      "IsFriendOfLinks.IsFriendOfStatedHere": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfStatedHere",
-        "kind": "formula",
-        "rule": "Un is friend of links è considerato un friend of stated here se vale tutto quanto segue: l'indicatore “stated” è attivo e l'indicatore “friend of is in” è attivo.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfIsIn",
-            "label": "is friend of is in"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Un is friend of links è considerato un friend of stated here se vale tutto quanto segue:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "l'indicatore “stated” è attivo"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "l'indicatore “friend of is in” è attivo"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Se is stated e is friend of is in, allora true()"
-      },
-      "IsFriendOfLinks.SymmetricIsOn": {
-        "table": "IsFriendOfLinks",
-        "field": "SymmetricIsOn",
-        "kind": "lookup",
-        "rule": "Un is friend of links: symmetric is on è vero quando il reasoning collegato è on.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Reasoning",
-            "field": "SymmetricIsOn",
-            "label": "symmetric is on"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Reasoning",
-            "label": "reasoning"
-          },
-          {
-            "table": "Reasoning",
-            "field": "ReasoningId",
-            "label": "reasoning ID"
-          }
-        ],
-        "structure": null,
-        "plain": "Il symmetric is on del reasoning collegato"
-      },
-      "IsFriendOfLinks.IsFriendOfHoldsReversed": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfHoldsReversed",
-        "kind": "formula",
-        "rule": "Un is friend of links è considerato friend of holds reversed se vale tutto quanto segue: l'indicatore “stated” è attivo; l'indicatore “friend of is in” è attivo; l'indicatore “symmetric is on” è attivo; e il subject non è l'object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfIsIn",
-            "label": "is friend of is in"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "SymmetricIsOn",
-            "label": "symmetric is on"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Un is friend of links è considerato friend of holds reversed se vale tutto quanto segue:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "l'indicatore “stated” è attivo"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "l'indicatore “friend of is in” è attivo"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "l'indicatore “symmetric is on” è attivo"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "il subject non è l'object"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Se is stated, is friend of is in, symmetric is on, e subject non è object, allora true()"
-      },
-      "IsFriendOfLinks.IsFriendOfFromIsFriendOfLinksReversedCount": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfFromIsFriendOfLinksReversedCount",
-        "kind": "rollup",
-        "rule": "Un is friend of links: is friend of from is friend of links reversed count è il numero di is friend of links collegati a l'is friend of links.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfHoldsReversed",
-            "label": "is friend of holds reversed"
-          }
-        ],
-        "structure": null,
-        "plain": "Conteggio dei is friend of links il cui object è subject, subject è object, e is friend of holds reversed è true()"
-      },
-      "IsFriendOfLinks.IsFriendOfHolds": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfHolds",
-        "kind": "formula",
-        "rule": "Un is friend of links è considerato un friend of holds se vale almeno una delle seguenti: l'indicatore “friend of stated here” è attivo o l'is friend of from is friend of links reversed count è maggiore di 0.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfStatedHere",
-            "label": "is friend of stated here"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfFromIsFriendOfLinksReversedCount",
-            "label": "is friend of from is friend of links reversed count"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Un is friend of links è considerato un friend of holds se vale almeno una delle seguenti:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "any",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "l'indicatore “friend of stated here” è attivo"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "l'is friend of from is friend of links reversed count è maggiore di 0"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Se is friend of stated here o is friend of from is friend of links reversed count è maggiore di 0, allora true()"
-      },
-      "IsFriendOfLinks.IsFriendOfIsConcluded": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfIsConcluded",
-        "kind": "formula",
-        "rule": "Un is friend of links è considerato friend of is concluded se vale tutto quanto segue: l'indicatore “friend of holds” è attivo e l'indicatore “stated” non è attivo.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfHolds",
-            "label": "is friend of holds"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Un is friend of links è considerato friend of is concluded se vale tutto quanto segue:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "l'indicatore “friend of holds” è attivo"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "l'indicatore “stated” non è attivo"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Se is friend of holds e non is stated, allora true()"
-      },
-      "IsFriendOfLinks.SubjectLabel": {
-        "table": "IsFriendOfLinks",
-        "field": "SubjectLabel",
-        "kind": "lookup",
-        "rule": "Un is friend of links: subject label è il name del subject collegato.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Individuals",
-            "field": "Name",
-            "label": "name"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "Individuals",
-            "field": "IndividualId",
-            "label": "individual ID"
-          }
-        ],
-        "structure": null,
-        "plain": "Il name del subject collegato"
-      },
-      "IsFriendOfLinks.ObjectLabel": {
-        "table": "IsFriendOfLinks",
-        "field": "ObjectLabel",
-        "kind": "lookup",
-        "rule": "Un is friend of links: object label è il name del object collegato.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Individuals",
-            "field": "Name",
-            "label": "name"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "Individuals",
-            "field": "IndividualId",
-            "label": "individual ID"
-          }
-        ],
-        "structure": null,
-        "plain": "Il name del object collegato"
-      },
-      "IsFriendOfLinks.IsFriendOfIsStatedAndIn": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfIsStatedAndIn",
-        "kind": "formula",
-        "rule": "Un is friend of links è considerato un friend of is stated and in se vale tutto quanto segue: l'indicatore “stated” è attivo e l'indicatore “friend of is in” è attivo.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfIsIn",
-            "label": "is friend of is in"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Un is friend of links è considerato un friend of is stated and in se vale tutto quanto segue:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "l'indicatore “stated” è attivo"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "l'indicatore “friend of is in” è attivo"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Is stated e is friend of is in"
-      },
-      "IsFriendOfLinks.ConclusionCount": {
-        "table": "IsFriendOfLinks",
-        "field": "ConclusionCount",
-        "kind": "formula",
-        "rule": "Il campo “conclusion count” dell'is friend of links è determinato secondo la seguente priorità:\n1. 1, se l'indicatore “friend of is concluded” è attivo;\n2. in tutti gli altri casi, 0.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfIsConcluded",
-            "label": "is friend of is concluded"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Il campo “conclusion count” dell'is friend of links è determinato secondo la seguente priorità:",
-          "cases": [
-            {
-              "value": "1",
-              "when": {
-                "kind": "leaf",
-                "text": "l'indicatore “friend of is concluded” è attivo"
-              }
-            },
-            {
-              "value": "0",
-              "when": null
-            }
-          ],
-          "children": null
-        },
-        "plain": "Se is friend of is concluded, allora 1, altrimenti 0"
-      },
-      "IsFriendOfLinks.StatedCount": {
-        "table": "IsFriendOfLinks",
-        "field": "StatedCount",
-        "kind": "formula",
-        "rule": "Il campo “stated count” dell'is friend of links è determinato secondo la seguente priorità:\n1. 1, se l'indicatore “friend of is stated and in” è attivo;\n2. in tutti gli altri casi, 0.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfIsStatedAndIn",
-            "label": "is friend of is stated and in"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Il campo “stated count” dell'is friend of links è determinato secondo la seguente priorità:",
-          "cases": [
-            {
-              "value": "1",
-              "when": {
-                "kind": "leaf",
-                "text": "l'indicatore “friend of is stated and in” è attivo"
-              }
-            },
-            {
-              "value": "0",
-              "when": null
-            }
-          ],
-          "children": null
-        },
-        "plain": "Se is friend of is stated and in, allora 1, altrimenti 0"
       },
       "IsGrandparentOfLinks.Name": {
         "table": "IsGrandparentOfLinks",
@@ -61648,9 +62210,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "nouns": {
       "Individuals": "individual",
       "IsParentOfLinks": "is parent of links",
+      "IsFriendOfLinks": "is friend of links",
       "IsSpouseOfLinks": "is spouse of links",
       "AttendsLinks": "attends link",
-      "IsFriendOfLinks": "is friend of links",
       "IsGrandparentOfLinks": "is grandparent of links",
       "IsSiblingOfLinks": "is sibling of links",
       "IsAncestorOfLinks": "is ancestor of links",
@@ -62608,6 +63170,32 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Empty building class is inおよびis buildingおよびempty building count が 0 と等しいなら true()"
       },
+      "Individuals.IsFriendOfAsSubjectCount": {
+        "table": "Individuals",
+        "field": "IsFriendOfAsSubjectCount",
+        "kind": "rollup",
+        "rule": "individualの「is friend of as subject count」は individualの「is friend of links」のうち、「Friend of Holds」であるものの件数 です。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfHolds",
+            "label": "is friend of holds"
+          }
+        ],
+        "structure": null,
+        "plain": "Subject が individual IDおよびis friend of holds が true() である「is friend of links」の件数"
+      },
       "Individuals.IsParentOfAsSubjectCount": {
         "table": "Individuals",
         "field": "IsParentOfAsSubjectCount",
@@ -62686,6 +63274,32 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Subject が individual IDおよびis spouse of holds が true() である「is spouse of links」の件数"
       },
+      "Individuals.IsFriendOfAsObjectCount": {
+        "table": "Individuals",
+        "field": "IsFriendOfAsObjectCount",
+        "kind": "rollup",
+        "rule": "individualの「is friend of as object count」は individualの「is friend of links」のうち、「Friend of Holds」であるものの件数 です。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfHolds",
+            "label": "is friend of holds"
+          }
+        ],
+        "structure": null,
+        "plain": "Object が individual IDおよびis friend of holds が true() である「is friend of links」の件数"
+      },
       "Individuals.IsParentOfAsObjectCount": {
         "table": "Individuals",
         "field": "IsParentOfAsObjectCount",
@@ -62716,13 +63330,18 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Individuals",
         "field": "IsPersonByDomain",
         "kind": "formula",
-        "rule": "次のすべてが成り立つ: フラグ「domain range is on」が設定されているおよび次のいずれかが成り立つ: is parent of as subject count が 0 より大きい、is sibling of as subject count が 0 より大きい、is spouse of as subject count が 0 より大きい、is parent of as object count が 0 より大きい、has address に値がある、has favorite color に値がある、またはis juggler、続いて 空文字列 に値がある場合、individualは「Person by Domain」と見なされます。",
+        "rule": "次のすべてが成り立つ: フラグ「domain range is on」が設定されているおよび次のいずれかが成り立つ: is friend of as subject count が 0 より大きい、is parent of as subject count が 0 より大きい、is sibling of as subject count が 0 より大きい、is spouse of as subject count が 0 より大きい、is friend of as object count が 0 より大きい、is parent of as object count が 0 より大きい、has address に値がある、has favorite color に値がある、またはis juggler、続いて 空文字列 に値がある場合、individualは「Person by Domain」と見なされます。",
         "mechanical": false,
         "refs": [
           {
             "table": "Individuals",
             "field": "DomainRangeIsOn",
             "label": "domain range is on"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsFriendOfAsSubjectCount",
+            "label": "is friend of as subject count"
           },
           {
             "table": "Individuals",
@@ -62738,6 +63357,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Individuals",
             "field": "IsSpouseOfAsSubjectCount",
             "label": "is spouse of as subject count"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsFriendOfAsObjectCount",
+            "label": "is friend of as object count"
           },
           {
             "table": "Individuals",
@@ -62777,6 +63401,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
                   "children": [
                     {
                       "kind": "leaf",
+                      "text": "is friend of as subject count が 0 より大きい"
+                    },
+                    {
+                      "kind": "leaf",
                       "text": "is parent of as subject count が 0 より大きい"
                     },
                     {
@@ -62786,6 +63414,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
                     {
                       "kind": "leaf",
                       "text": "is spouse of as subject count が 0 より大きい"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "is friend of as object count が 0 より大きい"
                     },
                     {
                       "kind": "leaf",
@@ -62809,7 +63441,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             }
           ]
         },
-        "plain": "Domain range is onおよびis parent of as subject count が 0 より大きい、is sibling of as subject count が 0 より大きい、is spouse of as subject count が 0 より大きい、is parent of as object count が 0 より大きい、has address が \"\" でない、has favorite color が \"\" でない、またはis jugglerと連結して\"\" が \"\" でない"
+        "plain": "Domain range is onおよびis friend of as subject count が 0 より大きい、is parent of as subject count が 0 より大きい、is sibling of as subject count が 0 より大きい、is spouse of as subject count が 0 より大きい、is friend of as object count が 0 より大きい、is parent of as object count が 0 より大きい、has address が \"\" でない、has favorite color が \"\" でない、またはis jugglerと連結して\"\" が \"\" でない"
       },
       "Individuals.IsPersonBySubclass": {
         "table": "Individuals",
@@ -64472,6 +65104,446 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Is child of is stated and inなら 1、そうでなければ 0 たす is parent of is stated and inなら 1、そうでなければ 0"
       },
+      "IsFriendOfLinks.Name": {
+        "table": "IsFriendOfLinks",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "is friend of linksの「name」は subject label、続いて 「 is friend of 」、続いて object label として計算されます。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "SubjectLabel",
+            "label": "subject label"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "ObjectLabel",
+            "label": "object label"
+          }
+        ],
+        "structure": null,
+        "plain": "Subject label、\" is friend of \"、と連結してobject label"
+      },
+      "IsFriendOfLinks.IsFriendOfIsIn": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfIsIn",
+        "kind": "lookup",
+        "rule": "is friend of linksの「is friend of is in」は、リンクされた「reasoning」が「Friend of is in」であるとき真になります。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "IsFriendOfIsIn",
+            "label": "is friend of is in"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "リンクされた「reasoning」の is friend of is in"
+      },
+      "IsFriendOfLinks.IsFriendOfStatedHere": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfStatedHere",
+        "kind": "formula",
+        "rule": "次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「friend of is in」が設定されている場合、is friend of linksは「Friend of Stated Here」と見なされます。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfIsIn",
+            "label": "is friend of is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "次のすべてが成り立つ場合、is friend of linksは「Friend of Stated Here」と見なされます:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "フラグ「stated」が設定されている"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "フラグ「friend of is in」が設定されている"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is statedおよびis friend of is inなら true()"
+      },
+      "IsFriendOfLinks.SymmetricIsOn": {
+        "table": "IsFriendOfLinks",
+        "field": "SymmetricIsOn",
+        "kind": "lookup",
+        "rule": "is friend of linksの「symmetric is on」は、リンクされた「reasoning」が「On」であるとき真になります。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "SymmetricIsOn",
+            "label": "symmetric is on"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "リンクされた「reasoning」の symmetric is on"
+      },
+      "IsFriendOfLinks.IsFriendOfHoldsReversed": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfHoldsReversed",
+        "kind": "formula",
+        "rule": "次のすべてが成り立つ: フラグ「stated」が設定されている、フラグ「friend of is in」が設定されている、フラグ「symmetric is on」が設定されている、およびsubject が object でない場合、is friend of linksは「Friend of Holds Reversed」と見なされます。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfIsIn",
+            "label": "is friend of is in"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "SymmetricIsOn",
+            "label": "symmetric is on"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Object",
+            "label": "object"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "次のすべてが成り立つ場合、is friend of linksは「Friend of Holds Reversed」と見なされます:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "フラグ「stated」が設定されている"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "フラグ「friend of is in」が設定されている"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "フラグ「symmetric is on」が設定されている"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "subject が object でない"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated、is friend of is in、symmetric is on、およびsubject が object でないなら true()"
+      },
+      "IsFriendOfLinks.IsFriendOfFromIsFriendOfLinksReversedCount": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfFromIsFriendOfLinksReversedCount",
+        "kind": "rollup",
+        "rule": "is friend of linksの「is friend of from is friend of links reversed count」は is friend of linksに関連する「is friend of links」の件数 です。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfHoldsReversed",
+            "label": "is friend of holds reversed"
+          }
+        ],
+        "structure": null,
+        "plain": "Object が subject、subject が object、およびis friend of holds reversed が true() である「is friend of links」の件数"
+      },
+      "IsFriendOfLinks.IsFriendOfHolds": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfHolds",
+        "kind": "formula",
+        "rule": "次のいずれかが成り立つ: フラグ「friend of stated here」が設定されているまたはis friend of from is friend of links reversed count が 0 より大きい場合、is friend of linksは「Friend of Holds」と見なされます。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfStatedHere",
+            "label": "is friend of stated here"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfFromIsFriendOfLinksReversedCount",
+            "label": "is friend of from is friend of links reversed count"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "次のいずれかが成り立つ場合、is friend of linksは「Friend of Holds」と見なされます:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "フラグ「friend of stated here」が設定されている"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "is friend of from is friend of links reversed count が 0 より大きい"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is friend of stated hereまたはis friend of from is friend of links reversed count が 0 より大きいなら true()"
+      },
+      "IsFriendOfLinks.IsFriendOfIsConcluded": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfIsConcluded",
+        "kind": "formula",
+        "rule": "次のすべてが成り立つ: フラグ「friend of holds」が設定されているおよびフラグ「stated」が設定されていない場合、is friend of linksは「Friend of is Concluded」と見なされます。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfHolds",
+            "label": "is friend of holds"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "次のすべてが成り立つ場合、is friend of linksは「Friend of is Concluded」と見なされます:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "フラグ「friend of holds」が設定されている"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "フラグ「stated」が設定されていない"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is friend of holdsおよびis stated でないなら true()"
+      },
+      "IsFriendOfLinks.SubjectLabel": {
+        "table": "IsFriendOfLinks",
+        "field": "SubjectLabel",
+        "kind": "lookup",
+        "rule": "is friend of linksの「subject label」は、リンクされた「subject」の「name」です。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Name",
+            "label": "name"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          }
+        ],
+        "structure": null,
+        "plain": "リンクされた「subject」の name"
+      },
+      "IsFriendOfLinks.ObjectLabel": {
+        "table": "IsFriendOfLinks",
+        "field": "ObjectLabel",
+        "kind": "lookup",
+        "rule": "is friend of linksの「object label」は、リンクされた「object」の「name」です。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Name",
+            "label": "name"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          }
+        ],
+        "structure": null,
+        "plain": "リンクされた「object」の name"
+      },
+      "IsFriendOfLinks.IsFriendOfIsStatedAndIn": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfIsStatedAndIn",
+        "kind": "formula",
+        "rule": "次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「friend of is in」が設定されている場合、is friend of linksは「Friend of is Stated and in」と見なされます。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfIsIn",
+            "label": "is friend of is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "次のすべてが成り立つ場合、is friend of linksは「Friend of is Stated and in」と見なされます:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "フラグ「stated」が設定されている"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "フラグ「friend of is in」が設定されている"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is statedおよびis friend of is in"
+      },
+      "IsFriendOfLinks.ConclusionCount": {
+        "table": "IsFriendOfLinks",
+        "field": "ConclusionCount",
+        "kind": "formula",
+        "rule": "Is friend of linksの「conclusion count」は、次の優先順位で決まります:\n1. フラグ「friend of is concluded」が設定されている場合は 1;\n2. それ以外の場合は 0。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfIsConcluded",
+            "label": "is friend of is concluded"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Is friend of linksの「conclusion count」は、次の優先順位で決まります:",
+          "cases": [
+            {
+              "value": "1",
+              "when": {
+                "kind": "leaf",
+                "text": "フラグ「friend of is concluded」が設定されている"
+              }
+            },
+            {
+              "value": "0",
+              "when": null
+            }
+          ],
+          "children": null
+        },
+        "plain": "Is friend of is concludedなら 1、そうでなければ 0"
+      },
+      "IsFriendOfLinks.StatedCount": {
+        "table": "IsFriendOfLinks",
+        "field": "StatedCount",
+        "kind": "formula",
+        "rule": "Is friend of linksの「stated count」は、次の優先順位で決まります:\n1. フラグ「friend of is stated and in」が設定されている場合は 1;\n2. それ以外の場合は 0。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfIsStatedAndIn",
+            "label": "is friend of is stated and in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Is friend of linksの「stated count」は、次の優先順位で決まります:",
+          "cases": [
+            {
+              "value": "1",
+              "when": {
+                "kind": "leaf",
+                "text": "フラグ「friend of is stated and in」が設定されている"
+              }
+            },
+            {
+              "value": "0",
+              "when": null
+            }
+          ],
+          "children": null
+        },
+        "plain": "Is friend of is stated and inなら 1、そうでなければ 0"
+      },
       "IsSpouseOfLinks.Name": {
         "table": "IsSpouseOfLinks",
         "field": "Name",
@@ -65248,446 +66320,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           "children": null
         },
         "plain": "Attends is stated and inなら 1、そうでなければ 0"
-      },
-      "IsFriendOfLinks.Name": {
-        "table": "IsFriendOfLinks",
-        "field": "Name",
-        "kind": "formula",
-        "rule": "is friend of linksの「name」は subject label、続いて 「 is friend of 」、続いて object label として計算されます。",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "SubjectLabel",
-            "label": "subject label"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "ObjectLabel",
-            "label": "object label"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject label、\" is friend of \"、と連結してobject label"
-      },
-      "IsFriendOfLinks.IsFriendOfIsIn": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfIsIn",
-        "kind": "lookup",
-        "rule": "is friend of linksの「is friend of is in」は、リンクされた「reasoning」が「Friend of is in」であるとき真になります。",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Reasoning",
-            "field": "IsFriendOfIsIn",
-            "label": "is friend of is in"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Reasoning",
-            "label": "reasoning"
-          },
-          {
-            "table": "Reasoning",
-            "field": "ReasoningId",
-            "label": "reasoning ID"
-          }
-        ],
-        "structure": null,
-        "plain": "リンクされた「reasoning」の is friend of is in"
-      },
-      "IsFriendOfLinks.IsFriendOfStatedHere": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfStatedHere",
-        "kind": "formula",
-        "rule": "次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「friend of is in」が設定されている場合、is friend of linksは「Friend of Stated Here」と見なされます。",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfIsIn",
-            "label": "is friend of is in"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "次のすべてが成り立つ場合、is friend of linksは「Friend of Stated Here」と見なされます:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "フラグ「stated」が設定されている"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "フラグ「friend of is in」が設定されている"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Is statedおよびis friend of is inなら true()"
-      },
-      "IsFriendOfLinks.SymmetricIsOn": {
-        "table": "IsFriendOfLinks",
-        "field": "SymmetricIsOn",
-        "kind": "lookup",
-        "rule": "is friend of linksの「symmetric is on」は、リンクされた「reasoning」が「On」であるとき真になります。",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Reasoning",
-            "field": "SymmetricIsOn",
-            "label": "symmetric is on"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Reasoning",
-            "label": "reasoning"
-          },
-          {
-            "table": "Reasoning",
-            "field": "ReasoningId",
-            "label": "reasoning ID"
-          }
-        ],
-        "structure": null,
-        "plain": "リンクされた「reasoning」の symmetric is on"
-      },
-      "IsFriendOfLinks.IsFriendOfHoldsReversed": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfHoldsReversed",
-        "kind": "formula",
-        "rule": "次のすべてが成り立つ: フラグ「stated」が設定されている、フラグ「friend of is in」が設定されている、フラグ「symmetric is on」が設定されている、およびsubject が object でない場合、is friend of linksは「Friend of Holds Reversed」と見なされます。",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfIsIn",
-            "label": "is friend of is in"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "SymmetricIsOn",
-            "label": "symmetric is on"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "次のすべてが成り立つ場合、is friend of linksは「Friend of Holds Reversed」と見なされます:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "フラグ「stated」が設定されている"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "フラグ「friend of is in」が設定されている"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "フラグ「symmetric is on」が設定されている"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "subject が object でない"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Is stated、is friend of is in、symmetric is on、およびsubject が object でないなら true()"
-      },
-      "IsFriendOfLinks.IsFriendOfFromIsFriendOfLinksReversedCount": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfFromIsFriendOfLinksReversedCount",
-        "kind": "rollup",
-        "rule": "is friend of linksの「is friend of from is friend of links reversed count」は is friend of linksに関連する「is friend of links」の件数 です。",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfHoldsReversed",
-            "label": "is friend of holds reversed"
-          }
-        ],
-        "structure": null,
-        "plain": "Object が subject、subject が object、およびis friend of holds reversed が true() である「is friend of links」の件数"
-      },
-      "IsFriendOfLinks.IsFriendOfHolds": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfHolds",
-        "kind": "formula",
-        "rule": "次のいずれかが成り立つ: フラグ「friend of stated here」が設定されているまたはis friend of from is friend of links reversed count が 0 より大きい場合、is friend of linksは「Friend of Holds」と見なされます。",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfStatedHere",
-            "label": "is friend of stated here"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfFromIsFriendOfLinksReversedCount",
-            "label": "is friend of from is friend of links reversed count"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "次のいずれかが成り立つ場合、is friend of linksは「Friend of Holds」と見なされます:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "any",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "フラグ「friend of stated here」が設定されている"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "is friend of from is friend of links reversed count が 0 より大きい"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Is friend of stated hereまたはis friend of from is friend of links reversed count が 0 より大きいなら true()"
-      },
-      "IsFriendOfLinks.IsFriendOfIsConcluded": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfIsConcluded",
-        "kind": "formula",
-        "rule": "次のすべてが成り立つ: フラグ「friend of holds」が設定されているおよびフラグ「stated」が設定されていない場合、is friend of linksは「Friend of is Concluded」と見なされます。",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfHolds",
-            "label": "is friend of holds"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "次のすべてが成り立つ場合、is friend of linksは「Friend of is Concluded」と見なされます:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "フラグ「friend of holds」が設定されている"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "フラグ「stated」が設定されていない"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Is friend of holdsおよびis stated でないなら true()"
-      },
-      "IsFriendOfLinks.SubjectLabel": {
-        "table": "IsFriendOfLinks",
-        "field": "SubjectLabel",
-        "kind": "lookup",
-        "rule": "is friend of linksの「subject label」は、リンクされた「subject」の「name」です。",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Individuals",
-            "field": "Name",
-            "label": "name"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "Individuals",
-            "field": "IndividualId",
-            "label": "individual ID"
-          }
-        ],
-        "structure": null,
-        "plain": "リンクされた「subject」の name"
-      },
-      "IsFriendOfLinks.ObjectLabel": {
-        "table": "IsFriendOfLinks",
-        "field": "ObjectLabel",
-        "kind": "lookup",
-        "rule": "is friend of linksの「object label」は、リンクされた「object」の「name」です。",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Individuals",
-            "field": "Name",
-            "label": "name"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "Individuals",
-            "field": "IndividualId",
-            "label": "individual ID"
-          }
-        ],
-        "structure": null,
-        "plain": "リンクされた「object」の name"
-      },
-      "IsFriendOfLinks.IsFriendOfIsStatedAndIn": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfIsStatedAndIn",
-        "kind": "formula",
-        "rule": "次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「friend of is in」が設定されている場合、is friend of linksは「Friend of is Stated and in」と見なされます。",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfIsIn",
-            "label": "is friend of is in"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "次のすべてが成り立つ場合、is friend of linksは「Friend of is Stated and in」と見なされます:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "フラグ「stated」が設定されている"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "フラグ「friend of is in」が設定されている"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Is statedおよびis friend of is in"
-      },
-      "IsFriendOfLinks.ConclusionCount": {
-        "table": "IsFriendOfLinks",
-        "field": "ConclusionCount",
-        "kind": "formula",
-        "rule": "Is friend of linksの「conclusion count」は、次の優先順位で決まります:\n1. フラグ「friend of is concluded」が設定されている場合は 1;\n2. それ以外の場合は 0。",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfIsConcluded",
-            "label": "is friend of is concluded"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Is friend of linksの「conclusion count」は、次の優先順位で決まります:",
-          "cases": [
-            {
-              "value": "1",
-              "when": {
-                "kind": "leaf",
-                "text": "フラグ「friend of is concluded」が設定されている"
-              }
-            },
-            {
-              "value": "0",
-              "when": null
-            }
-          ],
-          "children": null
-        },
-        "plain": "Is friend of is concludedなら 1、そうでなければ 0"
-      },
-      "IsFriendOfLinks.StatedCount": {
-        "table": "IsFriendOfLinks",
-        "field": "StatedCount",
-        "kind": "formula",
-        "rule": "Is friend of linksの「stated count」は、次の優先順位で決まります:\n1. フラグ「friend of is stated and in」が設定されている場合は 1;\n2. それ以外の場合は 0。",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfIsStatedAndIn",
-            "label": "is friend of is stated and in"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Is friend of linksの「stated count」は、次の優先順位で決まります:",
-          "cases": [
-            {
-              "value": "1",
-              "when": {
-                "kind": "leaf",
-                "text": "フラグ「friend of is stated and in」が設定されている"
-              }
-            },
-            {
-              "value": "0",
-              "when": null
-            }
-          ],
-          "children": null
-        },
-        "plain": "Is friend of is stated and inなら 1、そうでなければ 0"
       },
       "IsGrandparentOfLinks.Name": {
         "table": "IsGrandparentOfLinks",
@@ -69272,9 +69904,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "nouns": {
       "Individuals": "individual",
       "IsParentOfLinks": "is parent of links",
+      "IsFriendOfLinks": "is friend of links",
       "IsSpouseOfLinks": "is spouse of links",
       "AttendsLinks": "attends link",
-      "IsFriendOfLinks": "is friend of links",
       "IsGrandparentOfLinks": "is grandparent of links",
       "IsSiblingOfLinks": "is sibling of links",
       "IsAncestorOfLinks": "is ancestor of links",
@@ -70232,6 +70864,32 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "조건(empty building class is in 및 is building 및 empty building count 값이 0 값과 같음)이 성립하면 true()"
       },
+      "Individuals.IsFriendOfAsSubjectCount": {
+        "table": "Individuals",
+        "field": "IsFriendOfAsSubjectCount",
+        "kind": "rollup",
+        "rule": "‘individual’ 레코드의 ‘is friend of as subject count’ 값은 해당 ‘individual’ 레코드에 연결된 ‘is friend of links’ 레코드 중 ‘friend of holds’에 해당하는 것의 개수입니다.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfHolds",
+            "label": "is friend of holds"
+          }
+        ],
+        "structure": null,
+        "plain": "조건(subject 값이 individual ID임 및 is friend of holds 값이 true()임)에 맞는 is friend of links 레코드의 개수"
+      },
       "Individuals.IsParentOfAsSubjectCount": {
         "table": "Individuals",
         "field": "IsParentOfAsSubjectCount",
@@ -70310,6 +70968,32 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "조건(subject 값이 individual ID임 및 is spouse of holds 값이 true()임)에 맞는 is spouse of links 레코드의 개수"
       },
+      "Individuals.IsFriendOfAsObjectCount": {
+        "table": "Individuals",
+        "field": "IsFriendOfAsObjectCount",
+        "kind": "rollup",
+        "rule": "‘individual’ 레코드의 ‘is friend of as object count’ 값은 해당 ‘individual’ 레코드에 연결된 ‘is friend of links’ 레코드 중 ‘friend of holds’에 해당하는 것의 개수입니다.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfHolds",
+            "label": "is friend of holds"
+          }
+        ],
+        "structure": null,
+        "plain": "조건(object 값이 individual ID임 및 is friend of holds 값이 true()임)에 맞는 is friend of links 레코드의 개수"
+      },
       "Individuals.IsParentOfAsObjectCount": {
         "table": "Individuals",
         "field": "IsParentOfAsObjectCount",
@@ -70340,13 +71024,18 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Individuals",
         "field": "IsPersonByDomain",
         "kind": "formula",
-        "rule": "다음 모두에 해당하는 경우(‘domain range is on’ 플래그가 설정된 경우 및 다음 중 하나 이상에 해당하는 경우(‘is parent of as subject count’ 값이 0보다 큰 경우, ‘is sibling of as subject count’ 값이 0보다 큰 경우, ‘is spouse of as subject count’ 값이 0보다 큰 경우, ‘is parent of as object count’ 값이 0보다 큰 경우, ‘has address’ 값이 있는 경우, ‘has favorite color’ 값이 있는 경우 또는 ‘is juggler’, 이어서 빈 문자열 값이 있는 경우)), ‘individual’ 레코드는 ‘person by domain’에 해당하는 것으로 간주됩니다.",
+        "rule": "다음 모두에 해당하는 경우(‘domain range is on’ 플래그가 설정된 경우 및 다음 중 하나 이상에 해당하는 경우(‘is friend of as subject count’ 값이 0보다 큰 경우, ‘is parent of as subject count’ 값이 0보다 큰 경우, ‘is sibling of as subject count’ 값이 0보다 큰 경우, ‘is spouse of as subject count’ 값이 0보다 큰 경우, ‘is friend of as object count’ 값이 0보다 큰 경우, ‘is parent of as object count’ 값이 0보다 큰 경우, ‘has address’ 값이 있는 경우, ‘has favorite color’ 값이 있는 경우 또는 ‘is juggler’, 이어서 빈 문자열 값이 있는 경우)), ‘individual’ 레코드는 ‘person by domain’에 해당하는 것으로 간주됩니다.",
         "mechanical": false,
         "refs": [
           {
             "table": "Individuals",
             "field": "DomainRangeIsOn",
             "label": "domain range is on"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsFriendOfAsSubjectCount",
+            "label": "is friend of as subject count"
           },
           {
             "table": "Individuals",
@@ -70362,6 +71051,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Individuals",
             "field": "IsSpouseOfAsSubjectCount",
             "label": "is spouse of as subject count"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsFriendOfAsObjectCount",
+            "label": "is friend of as object count"
           },
           {
             "table": "Individuals",
@@ -70401,6 +71095,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
                   "children": [
                     {
                       "kind": "leaf",
+                      "text": "‘is friend of as subject count’ 값이 0보다 큰 경우"
+                    },
+                    {
+                      "kind": "leaf",
                       "text": "‘is parent of as subject count’ 값이 0보다 큰 경우"
                     },
                     {
@@ -70410,6 +71108,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
                     {
                       "kind": "leaf",
                       "text": "‘is spouse of as subject count’ 값이 0보다 큰 경우"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "‘is friend of as object count’ 값이 0보다 큰 경우"
                     },
                     {
                       "kind": "leaf",
@@ -70433,7 +71135,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             }
           ]
         },
-        "plain": "Domain range is on 및 is parent of as subject count 값이 0보다 큼, is sibling of as subject count 값이 0보다 큼, is spouse of as subject count 값이 0보다 큼, is parent of as object count 값이 0보다 큼, has address 값이 \"\" 값과 다름, has favorite color 값이 \"\" 값과 다름 또는 is juggler 이어서 \"\" 값이 \"\" 값과 다름"
+        "plain": "Domain range is on 및 is friend of as subject count 값이 0보다 큼, is parent of as subject count 값이 0보다 큼, is sibling of as subject count 값이 0보다 큼, is spouse of as subject count 값이 0보다 큼, is friend of as object count 값이 0보다 큼, is parent of as object count 값이 0보다 큼, has address 값이 \"\" 값과 다름, has favorite color 값이 \"\" 값과 다름 또는 is juggler 이어서 \"\" 값이 \"\" 값과 다름"
       },
       "Individuals.IsPersonBySubclass": {
         "table": "Individuals",
@@ -72096,6 +72798,446 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "조건(is child of is stated and in)이 성립하면 1, 그렇지 않으면 0 더하기 조건(is parent of is stated and in)이 성립하면 1, 그렇지 않으면 0"
       },
+      "IsFriendOfLinks.Name": {
+        "table": "IsFriendOfLinks",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "‘is friend of links’ 레코드의 ‘name’ 값은 다음과 같이 계산됩니다: ‘subject label’, 이어서 “ is friend of ”, 이어서 ‘object label’.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "SubjectLabel",
+            "label": "subject label"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "ObjectLabel",
+            "label": "object label"
+          }
+        ],
+        "structure": null,
+        "plain": "Subject label 이어서 \" is friend of \" 이어서 object label"
+      },
+      "IsFriendOfLinks.IsFriendOfIsIn": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfIsIn",
+        "kind": "lookup",
+        "rule": "‘is friend of links’ 레코드의 ‘is friend of is in’ 값은 연결된 ‘reasoning’ 레코드가 ‘friend of is in’에 해당하는 경우에 참입니다.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "IsFriendOfIsIn",
+            "label": "is friend of is in"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "연결된 reasoning 레코드의 is friend of is in"
+      },
+      "IsFriendOfLinks.IsFriendOfStatedHere": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfStatedHere",
+        "kind": "formula",
+        "rule": "다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 ‘friend of is in’ 플래그가 설정된 경우), ‘is friend of links’ 레코드는 ‘friend of stated here’에 해당하는 것으로 간주됩니다.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfIsIn",
+            "label": "is friend of is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "다음 모두에 해당하는 경우, ‘is friend of links’ 레코드는 ‘friend of stated here’에 해당하는 것으로 간주됩니다:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "‘stated’ 플래그가 설정된 경우"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "‘friend of is in’ 플래그가 설정된 경우"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "조건(is stated 및 is friend of is in)이 성립하면 true()"
+      },
+      "IsFriendOfLinks.SymmetricIsOn": {
+        "table": "IsFriendOfLinks",
+        "field": "SymmetricIsOn",
+        "kind": "lookup",
+        "rule": "‘is friend of links’ 레코드의 ‘symmetric is on’ 값은 연결된 ‘reasoning’ 레코드가 ‘on’에 해당하는 경우에 참입니다.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "SymmetricIsOn",
+            "label": "symmetric is on"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "연결된 reasoning 레코드의 symmetric is on"
+      },
+      "IsFriendOfLinks.IsFriendOfHoldsReversed": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfHoldsReversed",
+        "kind": "formula",
+        "rule": "다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우, ‘friend of is in’ 플래그가 설정된 경우, ‘symmetric is on’ 플래그가 설정된 경우 및 ‘subject’ 값이 ‘object’ 이외의 값인 경우), ‘is friend of links’ 레코드는 ‘friend of holds reversed’에 해당하는 것으로 간주됩니다.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfIsIn",
+            "label": "is friend of is in"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "SymmetricIsOn",
+            "label": "symmetric is on"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Object",
+            "label": "object"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "다음 모두에 해당하는 경우, ‘is friend of links’ 레코드는 ‘friend of holds reversed’에 해당하는 것으로 간주됩니다:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "‘stated’ 플래그가 설정된 경우"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "‘friend of is in’ 플래그가 설정된 경우"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "‘symmetric is on’ 플래그가 설정된 경우"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "‘subject’ 값이 ‘object’ 이외의 값인 경우"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "조건(is stated, is friend of is in, symmetric is on 및 subject 값이 object 값과 다름)이 성립하면 true()"
+      },
+      "IsFriendOfLinks.IsFriendOfFromIsFriendOfLinksReversedCount": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfFromIsFriendOfLinksReversedCount",
+        "kind": "rollup",
+        "rule": "‘is friend of links’ 레코드의 ‘is friend of from is friend of links reversed count’ 값은 해당 ‘is friend of links’ 레코드에 연결된 ‘is friend of links’ 레코드의 개수입니다.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfHoldsReversed",
+            "label": "is friend of holds reversed"
+          }
+        ],
+        "structure": null,
+        "plain": "조건(object 값이 subject임, subject 값이 object임 및 is friend of holds reversed 값이 true()임)에 맞는 is friend of links 레코드의 개수"
+      },
+      "IsFriendOfLinks.IsFriendOfHolds": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfHolds",
+        "kind": "formula",
+        "rule": "다음 중 하나 이상에 해당하는 경우(‘friend of stated here’ 플래그가 설정된 경우 또는 ‘is friend of from is friend of links reversed count’ 값이 0보다 큰 경우), ‘is friend of links’ 레코드는 ‘friend of holds’에 해당하는 것으로 간주됩니다.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfStatedHere",
+            "label": "is friend of stated here"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfFromIsFriendOfLinksReversedCount",
+            "label": "is friend of from is friend of links reversed count"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "다음 중 하나 이상에 해당하는 경우, ‘is friend of links’ 레코드는 ‘friend of holds’에 해당하는 것으로 간주됩니다:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "‘friend of stated here’ 플래그가 설정된 경우"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "‘is friend of from is friend of links reversed count’ 값이 0보다 큰 경우"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "조건(is friend of stated here 또는 is friend of from is friend of links reversed count 값이 0보다 큼)이 성립하면 true()"
+      },
+      "IsFriendOfLinks.IsFriendOfIsConcluded": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfIsConcluded",
+        "kind": "formula",
+        "rule": "다음 모두에 해당하는 경우(‘friend of holds’ 플래그가 설정된 경우 및 ‘stated’ 플래그가 설정되지 않은 경우), ‘is friend of links’ 레코드는 ‘friend of is concluded’에 해당하는 것으로 간주됩니다.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfHolds",
+            "label": "is friend of holds"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "다음 모두에 해당하는 경우, ‘is friend of links’ 레코드는 ‘friend of is concluded’에 해당하는 것으로 간주됩니다:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "‘friend of holds’ 플래그가 설정된 경우"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "‘stated’ 플래그가 설정되지 않은 경우"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "조건(is friend of holds 및 조건(is stated)이 성립하지 않음)이 성립하면 true()"
+      },
+      "IsFriendOfLinks.SubjectLabel": {
+        "table": "IsFriendOfLinks",
+        "field": "SubjectLabel",
+        "kind": "lookup",
+        "rule": "‘is friend of links’ 레코드의 ‘subject label’ 값은 연결된 ‘subject’ 레코드의 ‘name’ 값입니다.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Name",
+            "label": "name"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          }
+        ],
+        "structure": null,
+        "plain": "연결된 subject 레코드의 name"
+      },
+      "IsFriendOfLinks.ObjectLabel": {
+        "table": "IsFriendOfLinks",
+        "field": "ObjectLabel",
+        "kind": "lookup",
+        "rule": "‘is friend of links’ 레코드의 ‘object label’ 값은 연결된 ‘object’ 레코드의 ‘name’ 값입니다.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Name",
+            "label": "name"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          }
+        ],
+        "structure": null,
+        "plain": "연결된 object 레코드의 name"
+      },
+      "IsFriendOfLinks.IsFriendOfIsStatedAndIn": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfIsStatedAndIn",
+        "kind": "formula",
+        "rule": "다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 ‘friend of is in’ 플래그가 설정된 경우), ‘is friend of links’ 레코드는 ‘friend of is stated and in’에 해당하는 것으로 간주됩니다.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfIsIn",
+            "label": "is friend of is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "다음 모두에 해당하는 경우, ‘is friend of links’ 레코드는 ‘friend of is stated and in’에 해당하는 것으로 간주됩니다:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "‘stated’ 플래그가 설정된 경우"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "‘friend of is in’ 플래그가 설정된 경우"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated 및 is friend of is in"
+      },
+      "IsFriendOfLinks.ConclusionCount": {
+        "table": "IsFriendOfLinks",
+        "field": "ConclusionCount",
+        "kind": "formula",
+        "rule": "‘is friend of links’ 레코드의 ‘conclusion count’ 값은 다음 우선순위에 따라 결정됩니다:\n1. ‘friend of is concluded’ 플래그가 설정된 경우: 1\n2. 그 밖의 경우: 0.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfIsConcluded",
+            "label": "is friend of is concluded"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "‘is friend of links’ 레코드의 ‘conclusion count’ 값은 다음 우선순위에 따라 결정됩니다:",
+          "cases": [
+            {
+              "value": "1",
+              "when": {
+                "kind": "leaf",
+                "text": "‘friend of is concluded’ 플래그가 설정된 경우"
+              }
+            },
+            {
+              "value": "0",
+              "when": null
+            }
+          ],
+          "children": null
+        },
+        "plain": "조건(is friend of is concluded)이 성립하면 1, 그렇지 않으면 0"
+      },
+      "IsFriendOfLinks.StatedCount": {
+        "table": "IsFriendOfLinks",
+        "field": "StatedCount",
+        "kind": "formula",
+        "rule": "‘is friend of links’ 레코드의 ‘stated count’ 값은 다음 우선순위에 따라 결정됩니다:\n1. ‘friend of is stated and in’ 플래그가 설정된 경우: 1\n2. 그 밖의 경우: 0.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfIsStatedAndIn",
+            "label": "is friend of is stated and in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "‘is friend of links’ 레코드의 ‘stated count’ 값은 다음 우선순위에 따라 결정됩니다:",
+          "cases": [
+            {
+              "value": "1",
+              "when": {
+                "kind": "leaf",
+                "text": "‘friend of is stated and in’ 플래그가 설정된 경우"
+              }
+            },
+            {
+              "value": "0",
+              "when": null
+            }
+          ],
+          "children": null
+        },
+        "plain": "조건(is friend of is stated and in)이 성립하면 1, 그렇지 않으면 0"
+      },
       "IsSpouseOfLinks.Name": {
         "table": "IsSpouseOfLinks",
         "field": "Name",
@@ -72872,446 +74014,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           "children": null
         },
         "plain": "조건(attends is stated and in)이 성립하면 1, 그렇지 않으면 0"
-      },
-      "IsFriendOfLinks.Name": {
-        "table": "IsFriendOfLinks",
-        "field": "Name",
-        "kind": "formula",
-        "rule": "‘is friend of links’ 레코드의 ‘name’ 값은 다음과 같이 계산됩니다: ‘subject label’, 이어서 “ is friend of ”, 이어서 ‘object label’.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "SubjectLabel",
-            "label": "subject label"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "ObjectLabel",
-            "label": "object label"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject label 이어서 \" is friend of \" 이어서 object label"
-      },
-      "IsFriendOfLinks.IsFriendOfIsIn": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfIsIn",
-        "kind": "lookup",
-        "rule": "‘is friend of links’ 레코드의 ‘is friend of is in’ 값은 연결된 ‘reasoning’ 레코드가 ‘friend of is in’에 해당하는 경우에 참입니다.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Reasoning",
-            "field": "IsFriendOfIsIn",
-            "label": "is friend of is in"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Reasoning",
-            "label": "reasoning"
-          },
-          {
-            "table": "Reasoning",
-            "field": "ReasoningId",
-            "label": "reasoning ID"
-          }
-        ],
-        "structure": null,
-        "plain": "연결된 reasoning 레코드의 is friend of is in"
-      },
-      "IsFriendOfLinks.IsFriendOfStatedHere": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfStatedHere",
-        "kind": "formula",
-        "rule": "다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 ‘friend of is in’ 플래그가 설정된 경우), ‘is friend of links’ 레코드는 ‘friend of stated here’에 해당하는 것으로 간주됩니다.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfIsIn",
-            "label": "is friend of is in"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "다음 모두에 해당하는 경우, ‘is friend of links’ 레코드는 ‘friend of stated here’에 해당하는 것으로 간주됩니다:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "‘stated’ 플래그가 설정된 경우"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "‘friend of is in’ 플래그가 설정된 경우"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "조건(is stated 및 is friend of is in)이 성립하면 true()"
-      },
-      "IsFriendOfLinks.SymmetricIsOn": {
-        "table": "IsFriendOfLinks",
-        "field": "SymmetricIsOn",
-        "kind": "lookup",
-        "rule": "‘is friend of links’ 레코드의 ‘symmetric is on’ 값은 연결된 ‘reasoning’ 레코드가 ‘on’에 해당하는 경우에 참입니다.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Reasoning",
-            "field": "SymmetricIsOn",
-            "label": "symmetric is on"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Reasoning",
-            "label": "reasoning"
-          },
-          {
-            "table": "Reasoning",
-            "field": "ReasoningId",
-            "label": "reasoning ID"
-          }
-        ],
-        "structure": null,
-        "plain": "연결된 reasoning 레코드의 symmetric is on"
-      },
-      "IsFriendOfLinks.IsFriendOfHoldsReversed": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfHoldsReversed",
-        "kind": "formula",
-        "rule": "다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우, ‘friend of is in’ 플래그가 설정된 경우, ‘symmetric is on’ 플래그가 설정된 경우 및 ‘subject’ 값이 ‘object’ 이외의 값인 경우), ‘is friend of links’ 레코드는 ‘friend of holds reversed’에 해당하는 것으로 간주됩니다.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfIsIn",
-            "label": "is friend of is in"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "SymmetricIsOn",
-            "label": "symmetric is on"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "다음 모두에 해당하는 경우, ‘is friend of links’ 레코드는 ‘friend of holds reversed’에 해당하는 것으로 간주됩니다:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "‘stated’ 플래그가 설정된 경우"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "‘friend of is in’ 플래그가 설정된 경우"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "‘symmetric is on’ 플래그가 설정된 경우"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "‘subject’ 값이 ‘object’ 이외의 값인 경우"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "조건(is stated, is friend of is in, symmetric is on 및 subject 값이 object 값과 다름)이 성립하면 true()"
-      },
-      "IsFriendOfLinks.IsFriendOfFromIsFriendOfLinksReversedCount": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfFromIsFriendOfLinksReversedCount",
-        "kind": "rollup",
-        "rule": "‘is friend of links’ 레코드의 ‘is friend of from is friend of links reversed count’ 값은 해당 ‘is friend of links’ 레코드에 연결된 ‘is friend of links’ 레코드의 개수입니다.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfHoldsReversed",
-            "label": "is friend of holds reversed"
-          }
-        ],
-        "structure": null,
-        "plain": "조건(object 값이 subject임, subject 값이 object임 및 is friend of holds reversed 값이 true()임)에 맞는 is friend of links 레코드의 개수"
-      },
-      "IsFriendOfLinks.IsFriendOfHolds": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfHolds",
-        "kind": "formula",
-        "rule": "다음 중 하나 이상에 해당하는 경우(‘friend of stated here’ 플래그가 설정된 경우 또는 ‘is friend of from is friend of links reversed count’ 값이 0보다 큰 경우), ‘is friend of links’ 레코드는 ‘friend of holds’에 해당하는 것으로 간주됩니다.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfStatedHere",
-            "label": "is friend of stated here"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfFromIsFriendOfLinksReversedCount",
-            "label": "is friend of from is friend of links reversed count"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "다음 중 하나 이상에 해당하는 경우, ‘is friend of links’ 레코드는 ‘friend of holds’에 해당하는 것으로 간주됩니다:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "any",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "‘friend of stated here’ 플래그가 설정된 경우"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "‘is friend of from is friend of links reversed count’ 값이 0보다 큰 경우"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "조건(is friend of stated here 또는 is friend of from is friend of links reversed count 값이 0보다 큼)이 성립하면 true()"
-      },
-      "IsFriendOfLinks.IsFriendOfIsConcluded": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfIsConcluded",
-        "kind": "formula",
-        "rule": "다음 모두에 해당하는 경우(‘friend of holds’ 플래그가 설정된 경우 및 ‘stated’ 플래그가 설정되지 않은 경우), ‘is friend of links’ 레코드는 ‘friend of is concluded’에 해당하는 것으로 간주됩니다.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfHolds",
-            "label": "is friend of holds"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "다음 모두에 해당하는 경우, ‘is friend of links’ 레코드는 ‘friend of is concluded’에 해당하는 것으로 간주됩니다:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "‘friend of holds’ 플래그가 설정된 경우"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "‘stated’ 플래그가 설정되지 않은 경우"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "조건(is friend of holds 및 조건(is stated)이 성립하지 않음)이 성립하면 true()"
-      },
-      "IsFriendOfLinks.SubjectLabel": {
-        "table": "IsFriendOfLinks",
-        "field": "SubjectLabel",
-        "kind": "lookup",
-        "rule": "‘is friend of links’ 레코드의 ‘subject label’ 값은 연결된 ‘subject’ 레코드의 ‘name’ 값입니다.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Individuals",
-            "field": "Name",
-            "label": "name"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "Individuals",
-            "field": "IndividualId",
-            "label": "individual ID"
-          }
-        ],
-        "structure": null,
-        "plain": "연결된 subject 레코드의 name"
-      },
-      "IsFriendOfLinks.ObjectLabel": {
-        "table": "IsFriendOfLinks",
-        "field": "ObjectLabel",
-        "kind": "lookup",
-        "rule": "‘is friend of links’ 레코드의 ‘object label’ 값은 연결된 ‘object’ 레코드의 ‘name’ 값입니다.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Individuals",
-            "field": "Name",
-            "label": "name"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "Individuals",
-            "field": "IndividualId",
-            "label": "individual ID"
-          }
-        ],
-        "structure": null,
-        "plain": "연결된 object 레코드의 name"
-      },
-      "IsFriendOfLinks.IsFriendOfIsStatedAndIn": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfIsStatedAndIn",
-        "kind": "formula",
-        "rule": "다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 ‘friend of is in’ 플래그가 설정된 경우), ‘is friend of links’ 레코드는 ‘friend of is stated and in’에 해당하는 것으로 간주됩니다.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfIsIn",
-            "label": "is friend of is in"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "다음 모두에 해당하는 경우, ‘is friend of links’ 레코드는 ‘friend of is stated and in’에 해당하는 것으로 간주됩니다:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "‘stated’ 플래그가 설정된 경우"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "‘friend of is in’ 플래그가 설정된 경우"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Is stated 및 is friend of is in"
-      },
-      "IsFriendOfLinks.ConclusionCount": {
-        "table": "IsFriendOfLinks",
-        "field": "ConclusionCount",
-        "kind": "formula",
-        "rule": "‘is friend of links’ 레코드의 ‘conclusion count’ 값은 다음 우선순위에 따라 결정됩니다:\n1. ‘friend of is concluded’ 플래그가 설정된 경우: 1\n2. 그 밖의 경우: 0.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfIsConcluded",
-            "label": "is friend of is concluded"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "‘is friend of links’ 레코드의 ‘conclusion count’ 값은 다음 우선순위에 따라 결정됩니다:",
-          "cases": [
-            {
-              "value": "1",
-              "when": {
-                "kind": "leaf",
-                "text": "‘friend of is concluded’ 플래그가 설정된 경우"
-              }
-            },
-            {
-              "value": "0",
-              "when": null
-            }
-          ],
-          "children": null
-        },
-        "plain": "조건(is friend of is concluded)이 성립하면 1, 그렇지 않으면 0"
-      },
-      "IsFriendOfLinks.StatedCount": {
-        "table": "IsFriendOfLinks",
-        "field": "StatedCount",
-        "kind": "formula",
-        "rule": "‘is friend of links’ 레코드의 ‘stated count’ 값은 다음 우선순위에 따라 결정됩니다:\n1. ‘friend of is stated and in’ 플래그가 설정된 경우: 1\n2. 그 밖의 경우: 0.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfIsStatedAndIn",
-            "label": "is friend of is stated and in"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "‘is friend of links’ 레코드의 ‘stated count’ 값은 다음 우선순위에 따라 결정됩니다:",
-          "cases": [
-            {
-              "value": "1",
-              "when": {
-                "kind": "leaf",
-                "text": "‘friend of is stated and in’ 플래그가 설정된 경우"
-              }
-            },
-            {
-              "value": "0",
-              "when": null
-            }
-          ],
-          "children": null
-        },
-        "plain": "조건(is friend of is stated and in)이 성립하면 1, 그렇지 않으면 0"
       },
       "IsGrandparentOfLinks.Name": {
         "table": "IsGrandparentOfLinks",
@@ -76896,9 +77598,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "nouns": {
       "Individuals": "individual",
       "IsParentOfLinks": "is parent of links",
+      "IsFriendOfLinks": "is friend of links",
       "IsSpouseOfLinks": "is spouse of links",
       "AttendsLinks": "attends link",
-      "IsFriendOfLinks": "is friend of links",
       "IsGrandparentOfLinks": "is grandparent of links",
       "IsSiblingOfLinks": "is sibling of links",
       "IsAncestorOfLinks": "is ancestor of links",
@@ -77856,6 +78558,32 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Als empty building class is in en is building en empty building count is gelijk aan 0, dan true()"
       },
+      "Individuals.IsFriendOfAsSubjectCount": {
+        "table": "Individuals",
+        "field": "IsFriendOfAsSubjectCount",
+        "kind": "rollup",
+        "rule": "Een individual: is friend of as subject count is het aantal is friend of links van de individual dat friend of holds zijn.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfHolds",
+            "label": "is friend of holds"
+          }
+        ],
+        "structure": null,
+        "plain": "Aantal is friend of links waarvan subject is individual ID en is friend of holds is true()"
+      },
       "Individuals.IsParentOfAsSubjectCount": {
         "table": "Individuals",
         "field": "IsParentOfAsSubjectCount",
@@ -77934,6 +78662,32 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Aantal is spouse of links waarvan subject is individual ID en is spouse of holds is true()"
       },
+      "Individuals.IsFriendOfAsObjectCount": {
+        "table": "Individuals",
+        "field": "IsFriendOfAsObjectCount",
+        "kind": "rollup",
+        "rule": "Een individual: is friend of as object count is het aantal is friend of links van de individual dat friend of holds zijn.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfHolds",
+            "label": "is friend of holds"
+          }
+        ],
+        "structure": null,
+        "plain": "Aantal is friend of links waarvan object is individual ID en is friend of holds is true()"
+      },
       "Individuals.IsParentOfAsObjectCount": {
         "table": "Individuals",
         "field": "IsParentOfAsObjectCount",
@@ -77964,13 +78718,18 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Individuals",
         "field": "IsPersonByDomain",
         "kind": "formula",
-        "rule": "Een individual geldt als een person by domain als al het volgende geldt: de vlag ‘domain range is on’ is gezet en ten minste één van het volgende geldt: de is parent of as subject count groter is dan 0; de is sibling of as subject count groter is dan 0; de is spouse of as subject count groter is dan 0; de is parent of as object count groter is dan 0; de has address een waarde heeft; de has favorite color een waarde heeft; of de is juggler, gevolgd door een lege tekenreeks een waarde heeft.",
+        "rule": "Een individual geldt als een person by domain als al het volgende geldt: de vlag ‘domain range is on’ is gezet en ten minste één van het volgende geldt: de is friend of as subject count groter is dan 0; de is parent of as subject count groter is dan 0; de is sibling of as subject count groter is dan 0; de is spouse of as subject count groter is dan 0; de is friend of as object count groter is dan 0; de is parent of as object count groter is dan 0; de has address een waarde heeft; de has favorite color een waarde heeft; of de is juggler, gevolgd door een lege tekenreeks een waarde heeft.",
         "mechanical": false,
         "refs": [
           {
             "table": "Individuals",
             "field": "DomainRangeIsOn",
             "label": "domain range is on"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsFriendOfAsSubjectCount",
+            "label": "is friend of as subject count"
           },
           {
             "table": "Individuals",
@@ -77986,6 +78745,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Individuals",
             "field": "IsSpouseOfAsSubjectCount",
             "label": "is spouse of as subject count"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsFriendOfAsObjectCount",
+            "label": "is friend of as object count"
           },
           {
             "table": "Individuals",
@@ -78025,6 +78789,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
                   "children": [
                     {
                       "kind": "leaf",
+                      "text": "de is friend of as subject count groter is dan 0"
+                    },
+                    {
+                      "kind": "leaf",
                       "text": "de is parent of as subject count groter is dan 0"
                     },
                     {
@@ -78034,6 +78802,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
                     {
                       "kind": "leaf",
                       "text": "de is spouse of as subject count groter is dan 0"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "de is friend of as object count groter is dan 0"
                     },
                     {
                       "kind": "leaf",
@@ -78057,7 +78829,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             }
           ]
         },
-        "plain": "Domain range is on en is parent of as subject count is groter dan 0, is sibling of as subject count is groter dan 0, is spouse of as subject count is groter dan 0, is parent of as object count is groter dan 0, has address is niet \"\", has favorite color is niet \"\", of is juggler samengevoegd met \"\" is niet \"\""
+        "plain": "Domain range is on en is friend of as subject count is groter dan 0, is parent of as subject count is groter dan 0, is sibling of as subject count is groter dan 0, is spouse of as subject count is groter dan 0, is friend of as object count is groter dan 0, is parent of as object count is groter dan 0, has address is niet \"\", has favorite color is niet \"\", of is juggler samengevoegd met \"\" is niet \"\""
       },
       "Individuals.IsPersonBySubclass": {
         "table": "Individuals",
@@ -79720,6 +80492,446 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Als is child of is stated and in, dan 1, anders 0 plus als is parent of is stated and in, dan 1, anders 0"
       },
+      "IsFriendOfLinks.Name": {
+        "table": "IsFriendOfLinks",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Een is friend of links: name wordt berekend als de subject label, gevolgd door ‘ is friend of ’, gevolgd door de object label.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "SubjectLabel",
+            "label": "subject label"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "ObjectLabel",
+            "label": "object label"
+          }
+        ],
+        "structure": null,
+        "plain": "Subject label, \" is friend of \", samengevoegd met object label"
+      },
+      "IsFriendOfLinks.IsFriendOfIsIn": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfIsIn",
+        "kind": "lookup",
+        "rule": "Een is friend of links: is friend of is in is waar wanneer de gekoppelde reasoning is een friend of is in.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "IsFriendOfIsIn",
+            "label": "is friend of is in"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "De is friend of is in van de gekoppelde reasoning"
+      },
+      "IsFriendOfLinks.IsFriendOfStatedHere": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfStatedHere",
+        "kind": "formula",
+        "rule": "Een is friend of links geldt als een friend of stated here als al het volgende geldt: de vlag ‘stated’ is gezet en de vlag ‘friend of is in’ is gezet.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfIsIn",
+            "label": "is friend of is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Een is friend of links geldt als een friend of stated here als al het volgende geldt:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "de vlag ‘stated’ is gezet"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "de vlag ‘friend of is in’ is gezet"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Als is stated en is friend of is in, dan true()"
+      },
+      "IsFriendOfLinks.SymmetricIsOn": {
+        "table": "IsFriendOfLinks",
+        "field": "SymmetricIsOn",
+        "kind": "lookup",
+        "rule": "Een is friend of links: symmetric is on geldt wanneer de gekoppelde reasoning is on.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "SymmetricIsOn",
+            "label": "symmetric is on"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "De symmetric is on van de gekoppelde reasoning"
+      },
+      "IsFriendOfLinks.IsFriendOfHoldsReversed": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfHoldsReversed",
+        "kind": "formula",
+        "rule": "Een is friend of links geldt als friend of holds reversed als al het volgende geldt: de vlag ‘stated’ is gezet; de vlag ‘friend of is in’ is gezet; de vlag ‘symmetric is on’ is gezet; en de subject niet de object is.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfIsIn",
+            "label": "is friend of is in"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "SymmetricIsOn",
+            "label": "symmetric is on"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Object",
+            "label": "object"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Een is friend of links geldt als friend of holds reversed als al het volgende geldt:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "de vlag ‘stated’ is gezet"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "de vlag ‘friend of is in’ is gezet"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "de vlag ‘symmetric is on’ is gezet"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "de subject niet de object is"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Als is stated, is friend of is in, symmetric is on, en subject is niet object, dan true()"
+      },
+      "IsFriendOfLinks.IsFriendOfFromIsFriendOfLinksReversedCount": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfFromIsFriendOfLinksReversedCount",
+        "kind": "rollup",
+        "rule": "Een is friend of links: is friend of from is friend of links reversed count is het aantal is friend of links dat is gekoppeld aan de is friend of links.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfHoldsReversed",
+            "label": "is friend of holds reversed"
+          }
+        ],
+        "structure": null,
+        "plain": "Aantal is friend of links waarvan object is subject, subject is object, en is friend of holds reversed is true()"
+      },
+      "IsFriendOfLinks.IsFriendOfHolds": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfHolds",
+        "kind": "formula",
+        "rule": "Een is friend of links geldt als een friend of holds als ten minste één van het volgende geldt: de vlag ‘friend of stated here’ is gezet of de is friend of from is friend of links reversed count groter is dan 0.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfStatedHere",
+            "label": "is friend of stated here"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfFromIsFriendOfLinksReversedCount",
+            "label": "is friend of from is friend of links reversed count"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Een is friend of links geldt als een friend of holds als ten minste één van het volgende geldt:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "de vlag ‘friend of stated here’ is gezet"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "de is friend of from is friend of links reversed count groter is dan 0"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Als is friend of stated here of is friend of from is friend of links reversed count is groter dan 0, dan true()"
+      },
+      "IsFriendOfLinks.IsFriendOfIsConcluded": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfIsConcluded",
+        "kind": "formula",
+        "rule": "Een is friend of links geldt als friend of is concluded als al het volgende geldt: de vlag ‘friend of holds’ is gezet en de vlag ‘stated’ niet is gezet.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfHolds",
+            "label": "is friend of holds"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Een is friend of links geldt als friend of is concluded als al het volgende geldt:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "de vlag ‘friend of holds’ is gezet"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "de vlag ‘stated’ niet is gezet"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Als is friend of holds en niet is stated, dan true()"
+      },
+      "IsFriendOfLinks.SubjectLabel": {
+        "table": "IsFriendOfLinks",
+        "field": "SubjectLabel",
+        "kind": "lookup",
+        "rule": "Een is friend of links: subject label is de name van de gekoppelde subject.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Name",
+            "label": "name"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          }
+        ],
+        "structure": null,
+        "plain": "De name van de gekoppelde subject"
+      },
+      "IsFriendOfLinks.ObjectLabel": {
+        "table": "IsFriendOfLinks",
+        "field": "ObjectLabel",
+        "kind": "lookup",
+        "rule": "Een is friend of links: object label is de name van de gekoppelde object.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Name",
+            "label": "name"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          }
+        ],
+        "structure": null,
+        "plain": "De name van de gekoppelde object"
+      },
+      "IsFriendOfLinks.IsFriendOfIsStatedAndIn": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfIsStatedAndIn",
+        "kind": "formula",
+        "rule": "Een is friend of links geldt als een friend of is stated and in als al het volgende geldt: de vlag ‘stated’ is gezet en de vlag ‘friend of is in’ is gezet.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfIsIn",
+            "label": "is friend of is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Een is friend of links geldt als een friend of is stated and in als al het volgende geldt:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "de vlag ‘stated’ is gezet"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "de vlag ‘friend of is in’ is gezet"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated en is friend of is in"
+      },
+      "IsFriendOfLinks.ConclusionCount": {
+        "table": "IsFriendOfLinks",
+        "field": "ConclusionCount",
+        "kind": "formula",
+        "rule": "Het veld ‘conclusion count’ van de is friend of links wordt bepaald volgens de volgende prioriteit:\n1. 1, als de vlag ‘friend of is concluded’ is gezet;\n2. in alle andere gevallen 0.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfIsConcluded",
+            "label": "is friend of is concluded"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Het veld ‘conclusion count’ van de is friend of links wordt bepaald volgens de volgende prioriteit:",
+          "cases": [
+            {
+              "value": "1",
+              "when": {
+                "kind": "leaf",
+                "text": "de vlag ‘friend of is concluded’ is gezet"
+              }
+            },
+            {
+              "value": "0",
+              "when": null
+            }
+          ],
+          "children": null
+        },
+        "plain": "Als is friend of is concluded, dan 1, anders 0"
+      },
+      "IsFriendOfLinks.StatedCount": {
+        "table": "IsFriendOfLinks",
+        "field": "StatedCount",
+        "kind": "formula",
+        "rule": "Het veld ‘stated count’ van de is friend of links wordt bepaald volgens de volgende prioriteit:\n1. 1, als de vlag ‘friend of is stated and in’ is gezet;\n2. in alle andere gevallen 0.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfIsStatedAndIn",
+            "label": "is friend of is stated and in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Het veld ‘stated count’ van de is friend of links wordt bepaald volgens de volgende prioriteit:",
+          "cases": [
+            {
+              "value": "1",
+              "when": {
+                "kind": "leaf",
+                "text": "de vlag ‘friend of is stated and in’ is gezet"
+              }
+            },
+            {
+              "value": "0",
+              "when": null
+            }
+          ],
+          "children": null
+        },
+        "plain": "Als is friend of is stated and in, dan 1, anders 0"
+      },
       "IsSpouseOfLinks.Name": {
         "table": "IsSpouseOfLinks",
         "field": "Name",
@@ -80496,446 +81708,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           "children": null
         },
         "plain": "Als attends is stated and in, dan 1, anders 0"
-      },
-      "IsFriendOfLinks.Name": {
-        "table": "IsFriendOfLinks",
-        "field": "Name",
-        "kind": "formula",
-        "rule": "Een is friend of links: name wordt berekend als de subject label, gevolgd door ‘ is friend of ’, gevolgd door de object label.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "SubjectLabel",
-            "label": "subject label"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "ObjectLabel",
-            "label": "object label"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject label, \" is friend of \", samengevoegd met object label"
-      },
-      "IsFriendOfLinks.IsFriendOfIsIn": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfIsIn",
-        "kind": "lookup",
-        "rule": "Een is friend of links: is friend of is in is waar wanneer de gekoppelde reasoning is een friend of is in.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Reasoning",
-            "field": "IsFriendOfIsIn",
-            "label": "is friend of is in"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Reasoning",
-            "label": "reasoning"
-          },
-          {
-            "table": "Reasoning",
-            "field": "ReasoningId",
-            "label": "reasoning ID"
-          }
-        ],
-        "structure": null,
-        "plain": "De is friend of is in van de gekoppelde reasoning"
-      },
-      "IsFriendOfLinks.IsFriendOfStatedHere": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfStatedHere",
-        "kind": "formula",
-        "rule": "Een is friend of links geldt als een friend of stated here als al het volgende geldt: de vlag ‘stated’ is gezet en de vlag ‘friend of is in’ is gezet.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfIsIn",
-            "label": "is friend of is in"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Een is friend of links geldt als een friend of stated here als al het volgende geldt:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "de vlag ‘stated’ is gezet"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "de vlag ‘friend of is in’ is gezet"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Als is stated en is friend of is in, dan true()"
-      },
-      "IsFriendOfLinks.SymmetricIsOn": {
-        "table": "IsFriendOfLinks",
-        "field": "SymmetricIsOn",
-        "kind": "lookup",
-        "rule": "Een is friend of links: symmetric is on geldt wanneer de gekoppelde reasoning is on.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Reasoning",
-            "field": "SymmetricIsOn",
-            "label": "symmetric is on"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Reasoning",
-            "label": "reasoning"
-          },
-          {
-            "table": "Reasoning",
-            "field": "ReasoningId",
-            "label": "reasoning ID"
-          }
-        ],
-        "structure": null,
-        "plain": "De symmetric is on van de gekoppelde reasoning"
-      },
-      "IsFriendOfLinks.IsFriendOfHoldsReversed": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfHoldsReversed",
-        "kind": "formula",
-        "rule": "Een is friend of links geldt als friend of holds reversed als al het volgende geldt: de vlag ‘stated’ is gezet; de vlag ‘friend of is in’ is gezet; de vlag ‘symmetric is on’ is gezet; en de subject niet de object is.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfIsIn",
-            "label": "is friend of is in"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "SymmetricIsOn",
-            "label": "symmetric is on"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Een is friend of links geldt als friend of holds reversed als al het volgende geldt:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "de vlag ‘stated’ is gezet"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "de vlag ‘friend of is in’ is gezet"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "de vlag ‘symmetric is on’ is gezet"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "de subject niet de object is"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Als is stated, is friend of is in, symmetric is on, en subject is niet object, dan true()"
-      },
-      "IsFriendOfLinks.IsFriendOfFromIsFriendOfLinksReversedCount": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfFromIsFriendOfLinksReversedCount",
-        "kind": "rollup",
-        "rule": "Een is friend of links: is friend of from is friend of links reversed count is het aantal is friend of links dat is gekoppeld aan de is friend of links.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfHoldsReversed",
-            "label": "is friend of holds reversed"
-          }
-        ],
-        "structure": null,
-        "plain": "Aantal is friend of links waarvan object is subject, subject is object, en is friend of holds reversed is true()"
-      },
-      "IsFriendOfLinks.IsFriendOfHolds": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfHolds",
-        "kind": "formula",
-        "rule": "Een is friend of links geldt als een friend of holds als ten minste één van het volgende geldt: de vlag ‘friend of stated here’ is gezet of de is friend of from is friend of links reversed count groter is dan 0.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfStatedHere",
-            "label": "is friend of stated here"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfFromIsFriendOfLinksReversedCount",
-            "label": "is friend of from is friend of links reversed count"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Een is friend of links geldt als een friend of holds als ten minste één van het volgende geldt:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "any",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "de vlag ‘friend of stated here’ is gezet"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "de is friend of from is friend of links reversed count groter is dan 0"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Als is friend of stated here of is friend of from is friend of links reversed count is groter dan 0, dan true()"
-      },
-      "IsFriendOfLinks.IsFriendOfIsConcluded": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfIsConcluded",
-        "kind": "formula",
-        "rule": "Een is friend of links geldt als friend of is concluded als al het volgende geldt: de vlag ‘friend of holds’ is gezet en de vlag ‘stated’ niet is gezet.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfHolds",
-            "label": "is friend of holds"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Een is friend of links geldt als friend of is concluded als al het volgende geldt:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "de vlag ‘friend of holds’ is gezet"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "de vlag ‘stated’ niet is gezet"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Als is friend of holds en niet is stated, dan true()"
-      },
-      "IsFriendOfLinks.SubjectLabel": {
-        "table": "IsFriendOfLinks",
-        "field": "SubjectLabel",
-        "kind": "lookup",
-        "rule": "Een is friend of links: subject label is de name van de gekoppelde subject.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Individuals",
-            "field": "Name",
-            "label": "name"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "Individuals",
-            "field": "IndividualId",
-            "label": "individual ID"
-          }
-        ],
-        "structure": null,
-        "plain": "De name van de gekoppelde subject"
-      },
-      "IsFriendOfLinks.ObjectLabel": {
-        "table": "IsFriendOfLinks",
-        "field": "ObjectLabel",
-        "kind": "lookup",
-        "rule": "Een is friend of links: object label is de name van de gekoppelde object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Individuals",
-            "field": "Name",
-            "label": "name"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "Individuals",
-            "field": "IndividualId",
-            "label": "individual ID"
-          }
-        ],
-        "structure": null,
-        "plain": "De name van de gekoppelde object"
-      },
-      "IsFriendOfLinks.IsFriendOfIsStatedAndIn": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfIsStatedAndIn",
-        "kind": "formula",
-        "rule": "Een is friend of links geldt als een friend of is stated and in als al het volgende geldt: de vlag ‘stated’ is gezet en de vlag ‘friend of is in’ is gezet.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfIsIn",
-            "label": "is friend of is in"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Een is friend of links geldt als een friend of is stated and in als al het volgende geldt:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "de vlag ‘stated’ is gezet"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "de vlag ‘friend of is in’ is gezet"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Is stated en is friend of is in"
-      },
-      "IsFriendOfLinks.ConclusionCount": {
-        "table": "IsFriendOfLinks",
-        "field": "ConclusionCount",
-        "kind": "formula",
-        "rule": "Het veld ‘conclusion count’ van de is friend of links wordt bepaald volgens de volgende prioriteit:\n1. 1, als de vlag ‘friend of is concluded’ is gezet;\n2. in alle andere gevallen 0.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfIsConcluded",
-            "label": "is friend of is concluded"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Het veld ‘conclusion count’ van de is friend of links wordt bepaald volgens de volgende prioriteit:",
-          "cases": [
-            {
-              "value": "1",
-              "when": {
-                "kind": "leaf",
-                "text": "de vlag ‘friend of is concluded’ is gezet"
-              }
-            },
-            {
-              "value": "0",
-              "when": null
-            }
-          ],
-          "children": null
-        },
-        "plain": "Als is friend of is concluded, dan 1, anders 0"
-      },
-      "IsFriendOfLinks.StatedCount": {
-        "table": "IsFriendOfLinks",
-        "field": "StatedCount",
-        "kind": "formula",
-        "rule": "Het veld ‘stated count’ van de is friend of links wordt bepaald volgens de volgende prioriteit:\n1. 1, als de vlag ‘friend of is stated and in’ is gezet;\n2. in alle andere gevallen 0.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfIsStatedAndIn",
-            "label": "is friend of is stated and in"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Het veld ‘stated count’ van de is friend of links wordt bepaald volgens de volgende prioriteit:",
-          "cases": [
-            {
-              "value": "1",
-              "when": {
-                "kind": "leaf",
-                "text": "de vlag ‘friend of is stated and in’ is gezet"
-              }
-            },
-            {
-              "value": "0",
-              "when": null
-            }
-          ],
-          "children": null
-        },
-        "plain": "Als is friend of is stated and in, dan 1, anders 0"
       },
       "IsGrandparentOfLinks.Name": {
         "table": "IsGrandparentOfLinks",
@@ -84520,9 +85292,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "nouns": {
       "Individuals": "individual",
       "IsParentOfLinks": "is parent of links",
+      "IsFriendOfLinks": "is friend of links",
       "IsSpouseOfLinks": "is spouse of links",
       "AttendsLinks": "attends link",
-      "IsFriendOfLinks": "is friend of links",
       "IsGrandparentOfLinks": "is grandparent of links",
       "IsSiblingOfLinks": "is sibling of links",
       "IsAncestorOfLinks": "is ancestor of links",
@@ -85480,6 +86252,32 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Se empty building class is in e is building e empty building count é igual a 0, então true()"
       },
+      "Individuals.IsFriendOfAsSubjectCount": {
+        "table": "Individuals",
+        "field": "IsFriendOfAsSubjectCount",
+        "kind": "rollup",
+        "rule": "Um individual: is friend of as subject count é o número de is friend of links do individual que são friend of holds.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfHolds",
+            "label": "is friend of holds"
+          }
+        ],
+        "structure": null,
+        "plain": "Contagem de is friend of links cujo subject é individual ID e is friend of holds é true()"
+      },
       "Individuals.IsParentOfAsSubjectCount": {
         "table": "Individuals",
         "field": "IsParentOfAsSubjectCount",
@@ -85558,6 +86356,32 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Contagem de is spouse of links cujo subject é individual ID e is spouse of holds é true()"
       },
+      "Individuals.IsFriendOfAsObjectCount": {
+        "table": "Individuals",
+        "field": "IsFriendOfAsObjectCount",
+        "kind": "rollup",
+        "rule": "Um individual: is friend of as object count é o número de is friend of links do individual que são friend of holds.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfHolds",
+            "label": "is friend of holds"
+          }
+        ],
+        "structure": null,
+        "plain": "Contagem de is friend of links cujo object é individual ID e is friend of holds é true()"
+      },
       "Individuals.IsParentOfAsObjectCount": {
         "table": "Individuals",
         "field": "IsParentOfAsObjectCount",
@@ -85588,13 +86412,18 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Individuals",
         "field": "IsPersonByDomain",
         "kind": "formula",
-        "rule": "Um individual é considerado um person by domain se tudo o que segue é verdadeiro: o indicador “domain range is on” está ativado e pelo menos uma das seguintes é verdadeira: o is parent of as subject count é maior que 0; o is sibling of as subject count é maior que 0; o is spouse of as subject count é maior que 0; o is parent of as object count é maior que 0; o has address tem valor; o has favorite color tem valor; ou o is juggler, seguido de uma cadeia vazia tem valor.",
+        "rule": "Um individual é considerado um person by domain se tudo o que segue é verdadeiro: o indicador “domain range is on” está ativado e pelo menos uma das seguintes é verdadeira: o is friend of as subject count é maior que 0; o is parent of as subject count é maior que 0; o is sibling of as subject count é maior que 0; o is spouse of as subject count é maior que 0; o is friend of as object count é maior que 0; o is parent of as object count é maior que 0; o has address tem valor; o has favorite color tem valor; ou o is juggler, seguido de uma cadeia vazia tem valor.",
         "mechanical": false,
         "refs": [
           {
             "table": "Individuals",
             "field": "DomainRangeIsOn",
             "label": "domain range is on"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsFriendOfAsSubjectCount",
+            "label": "is friend of as subject count"
           },
           {
             "table": "Individuals",
@@ -85610,6 +86439,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Individuals",
             "field": "IsSpouseOfAsSubjectCount",
             "label": "is spouse of as subject count"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsFriendOfAsObjectCount",
+            "label": "is friend of as object count"
           },
           {
             "table": "Individuals",
@@ -85649,6 +86483,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
                   "children": [
                     {
                       "kind": "leaf",
+                      "text": "o is friend of as subject count é maior que 0"
+                    },
+                    {
+                      "kind": "leaf",
                       "text": "o is parent of as subject count é maior que 0"
                     },
                     {
@@ -85658,6 +86496,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
                     {
                       "kind": "leaf",
                       "text": "o is spouse of as subject count é maior que 0"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "o is friend of as object count é maior que 0"
                     },
                     {
                       "kind": "leaf",
@@ -85681,7 +86523,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             }
           ]
         },
-        "plain": "Domain range is on e is parent of as subject count é maior que 0, is sibling of as subject count é maior que 0, is spouse of as subject count é maior que 0, is parent of as object count é maior que 0, has address não é \"\", has favorite color não é \"\", ou is juggler unido a \"\" não é \"\""
+        "plain": "Domain range is on e is friend of as subject count é maior que 0, is parent of as subject count é maior que 0, is sibling of as subject count é maior que 0, is spouse of as subject count é maior que 0, is friend of as object count é maior que 0, is parent of as object count é maior que 0, has address não é \"\", has favorite color não é \"\", ou is juggler unido a \"\" não é \"\""
       },
       "Individuals.IsPersonBySubclass": {
         "table": "Individuals",
@@ -87344,6 +88186,446 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Se is child of is stated and in, então 1, caso contrário 0 mais se is parent of is stated and in, então 1, caso contrário 0"
       },
+      "IsFriendOfLinks.Name": {
+        "table": "IsFriendOfLinks",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Um is friend of links: name é calculado como o subject label, seguido de “ is friend of ”, seguido de o object label.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "SubjectLabel",
+            "label": "subject label"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "ObjectLabel",
+            "label": "object label"
+          }
+        ],
+        "structure": null,
+        "plain": "Subject label, \" is friend of \", unido a object label"
+      },
+      "IsFriendOfLinks.IsFriendOfIsIn": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfIsIn",
+        "kind": "lookup",
+        "rule": "Um is friend of links: is friend of is in é verdadeiro quando o reasoning vinculado é um friend of is in.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "IsFriendOfIsIn",
+            "label": "is friend of is in"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "O is friend of is in do reasoning vinculado"
+      },
+      "IsFriendOfLinks.IsFriendOfStatedHere": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfStatedHere",
+        "kind": "formula",
+        "rule": "Um is friend of links é considerado um friend of stated here se tudo o que segue é verdadeiro: o indicador “stated” está ativado e o indicador “friend of is in” está ativado.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfIsIn",
+            "label": "is friend of is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Um is friend of links é considerado um friend of stated here se tudo o que segue for verdadeiro:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "o indicador “stated” está ativado"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "o indicador “friend of is in” está ativado"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Se is stated e is friend of is in, então true()"
+      },
+      "IsFriendOfLinks.SymmetricIsOn": {
+        "table": "IsFriendOfLinks",
+        "field": "SymmetricIsOn",
+        "kind": "lookup",
+        "rule": "Um is friend of links: symmetric is on é verdadeiro quando o reasoning vinculado é on.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "SymmetricIsOn",
+            "label": "symmetric is on"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "O symmetric is on do reasoning vinculado"
+      },
+      "IsFriendOfLinks.IsFriendOfHoldsReversed": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfHoldsReversed",
+        "kind": "formula",
+        "rule": "Um is friend of links é considerado friend of holds reversed se tudo o que segue é verdadeiro: o indicador “stated” está ativado; o indicador “friend of is in” está ativado; o indicador “symmetric is on” está ativado; e o subject não é o object.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfIsIn",
+            "label": "is friend of is in"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "SymmetricIsOn",
+            "label": "symmetric is on"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Object",
+            "label": "object"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Um is friend of links é considerado friend of holds reversed se tudo o que segue for verdadeiro:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "o indicador “stated” está ativado"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "o indicador “friend of is in” está ativado"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "o indicador “symmetric is on” está ativado"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "o subject não é o object"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Se is stated, is friend of is in, symmetric is on, e subject não é object, então true()"
+      },
+      "IsFriendOfLinks.IsFriendOfFromIsFriendOfLinksReversedCount": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfFromIsFriendOfLinksReversedCount",
+        "kind": "rollup",
+        "rule": "Um is friend of links: is friend of from is friend of links reversed count é o número de is friend of links relacionados a o is friend of links.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfHoldsReversed",
+            "label": "is friend of holds reversed"
+          }
+        ],
+        "structure": null,
+        "plain": "Contagem de is friend of links cujo object é subject, subject é object, e is friend of holds reversed é true()"
+      },
+      "IsFriendOfLinks.IsFriendOfHolds": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfHolds",
+        "kind": "formula",
+        "rule": "Um is friend of links é considerado um friend of holds se pelo menos uma das seguintes é verdadeira: o indicador “friend of stated here” está ativado ou o is friend of from is friend of links reversed count é maior que 0.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfStatedHere",
+            "label": "is friend of stated here"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfFromIsFriendOfLinksReversedCount",
+            "label": "is friend of from is friend of links reversed count"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Um is friend of links é considerado um friend of holds se pelo menos um dos seguintes for verdadeiro:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "o indicador “friend of stated here” está ativado"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "o is friend of from is friend of links reversed count é maior que 0"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Se is friend of stated here ou is friend of from is friend of links reversed count é maior que 0, então true()"
+      },
+      "IsFriendOfLinks.IsFriendOfIsConcluded": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfIsConcluded",
+        "kind": "formula",
+        "rule": "Um is friend of links é considerado friend of is concluded se tudo o que segue é verdadeiro: o indicador “friend of holds” está ativado e o indicador “stated” não está ativado.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfHolds",
+            "label": "is friend of holds"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Um is friend of links é considerado friend of is concluded se tudo o que segue for verdadeiro:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "o indicador “friend of holds” está ativado"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "o indicador “stated” não está ativado"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Se is friend of holds e não is stated, então true()"
+      },
+      "IsFriendOfLinks.SubjectLabel": {
+        "table": "IsFriendOfLinks",
+        "field": "SubjectLabel",
+        "kind": "lookup",
+        "rule": "Um is friend of links: subject label é o name do subject vinculado.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Name",
+            "label": "name"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          }
+        ],
+        "structure": null,
+        "plain": "O name do subject vinculado"
+      },
+      "IsFriendOfLinks.ObjectLabel": {
+        "table": "IsFriendOfLinks",
+        "field": "ObjectLabel",
+        "kind": "lookup",
+        "rule": "Um is friend of links: object label é o name do object vinculado.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Name",
+            "label": "name"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          }
+        ],
+        "structure": null,
+        "plain": "O name do object vinculado"
+      },
+      "IsFriendOfLinks.IsFriendOfIsStatedAndIn": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfIsStatedAndIn",
+        "kind": "formula",
+        "rule": "Um is friend of links é considerado um friend of is stated and in se tudo o que segue é verdadeiro: o indicador “stated” está ativado e o indicador “friend of is in” está ativado.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfIsIn",
+            "label": "is friend of is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Um is friend of links é considerado um friend of is stated and in se tudo o que segue for verdadeiro:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "o indicador “stated” está ativado"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "o indicador “friend of is in” está ativado"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated e is friend of is in"
+      },
+      "IsFriendOfLinks.ConclusionCount": {
+        "table": "IsFriendOfLinks",
+        "field": "ConclusionCount",
+        "kind": "formula",
+        "rule": "O campo “conclusion count” do is friend of links é determinado pela seguinte prioridade:\n1. 1, se o indicador “friend of is concluded” está ativado;\n2. em todos os outros casos, 0.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfIsConcluded",
+            "label": "is friend of is concluded"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "O campo “conclusion count” do is friend of links é determinado pela seguinte prioridade:",
+          "cases": [
+            {
+              "value": "1",
+              "when": {
+                "kind": "leaf",
+                "text": "o indicador “friend of is concluded” está ativado"
+              }
+            },
+            {
+              "value": "0",
+              "when": null
+            }
+          ],
+          "children": null
+        },
+        "plain": "Se is friend of is concluded, então 1, caso contrário 0"
+      },
+      "IsFriendOfLinks.StatedCount": {
+        "table": "IsFriendOfLinks",
+        "field": "StatedCount",
+        "kind": "formula",
+        "rule": "O campo “stated count” do is friend of links é determinado pela seguinte prioridade:\n1. 1, se o indicador “friend of is stated and in” está ativado;\n2. em todos os outros casos, 0.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfIsStatedAndIn",
+            "label": "is friend of is stated and in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "O campo “stated count” do is friend of links é determinado pela seguinte prioridade:",
+          "cases": [
+            {
+              "value": "1",
+              "when": {
+                "kind": "leaf",
+                "text": "o indicador “friend of is stated and in” está ativado"
+              }
+            },
+            {
+              "value": "0",
+              "when": null
+            }
+          ],
+          "children": null
+        },
+        "plain": "Se is friend of is stated and in, então 1, caso contrário 0"
+      },
       "IsSpouseOfLinks.Name": {
         "table": "IsSpouseOfLinks",
         "field": "Name",
@@ -88120,446 +89402,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           "children": null
         },
         "plain": "Se attends is stated and in, então 1, caso contrário 0"
-      },
-      "IsFriendOfLinks.Name": {
-        "table": "IsFriendOfLinks",
-        "field": "Name",
-        "kind": "formula",
-        "rule": "Um is friend of links: name é calculado como o subject label, seguido de “ is friend of ”, seguido de o object label.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "SubjectLabel",
-            "label": "subject label"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "ObjectLabel",
-            "label": "object label"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject label, \" is friend of \", unido a object label"
-      },
-      "IsFriendOfLinks.IsFriendOfIsIn": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfIsIn",
-        "kind": "lookup",
-        "rule": "Um is friend of links: is friend of is in é verdadeiro quando o reasoning vinculado é um friend of is in.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Reasoning",
-            "field": "IsFriendOfIsIn",
-            "label": "is friend of is in"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Reasoning",
-            "label": "reasoning"
-          },
-          {
-            "table": "Reasoning",
-            "field": "ReasoningId",
-            "label": "reasoning ID"
-          }
-        ],
-        "structure": null,
-        "plain": "O is friend of is in do reasoning vinculado"
-      },
-      "IsFriendOfLinks.IsFriendOfStatedHere": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfStatedHere",
-        "kind": "formula",
-        "rule": "Um is friend of links é considerado um friend of stated here se tudo o que segue é verdadeiro: o indicador “stated” está ativado e o indicador “friend of is in” está ativado.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfIsIn",
-            "label": "is friend of is in"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Um is friend of links é considerado um friend of stated here se tudo o que segue for verdadeiro:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "o indicador “stated” está ativado"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "o indicador “friend of is in” está ativado"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Se is stated e is friend of is in, então true()"
-      },
-      "IsFriendOfLinks.SymmetricIsOn": {
-        "table": "IsFriendOfLinks",
-        "field": "SymmetricIsOn",
-        "kind": "lookup",
-        "rule": "Um is friend of links: symmetric is on é verdadeiro quando o reasoning vinculado é on.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Reasoning",
-            "field": "SymmetricIsOn",
-            "label": "symmetric is on"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Reasoning",
-            "label": "reasoning"
-          },
-          {
-            "table": "Reasoning",
-            "field": "ReasoningId",
-            "label": "reasoning ID"
-          }
-        ],
-        "structure": null,
-        "plain": "O symmetric is on do reasoning vinculado"
-      },
-      "IsFriendOfLinks.IsFriendOfHoldsReversed": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfHoldsReversed",
-        "kind": "formula",
-        "rule": "Um is friend of links é considerado friend of holds reversed se tudo o que segue é verdadeiro: o indicador “stated” está ativado; o indicador “friend of is in” está ativado; o indicador “symmetric is on” está ativado; e o subject não é o object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfIsIn",
-            "label": "is friend of is in"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "SymmetricIsOn",
-            "label": "symmetric is on"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Um is friend of links é considerado friend of holds reversed se tudo o que segue for verdadeiro:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "o indicador “stated” está ativado"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "o indicador “friend of is in” está ativado"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "o indicador “symmetric is on” está ativado"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "o subject não é o object"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Se is stated, is friend of is in, symmetric is on, e subject não é object, então true()"
-      },
-      "IsFriendOfLinks.IsFriendOfFromIsFriendOfLinksReversedCount": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfFromIsFriendOfLinksReversedCount",
-        "kind": "rollup",
-        "rule": "Um is friend of links: is friend of from is friend of links reversed count é o número de is friend of links relacionados a o is friend of links.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfHoldsReversed",
-            "label": "is friend of holds reversed"
-          }
-        ],
-        "structure": null,
-        "plain": "Contagem de is friend of links cujo object é subject, subject é object, e is friend of holds reversed é true()"
-      },
-      "IsFriendOfLinks.IsFriendOfHolds": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfHolds",
-        "kind": "formula",
-        "rule": "Um is friend of links é considerado um friend of holds se pelo menos uma das seguintes é verdadeira: o indicador “friend of stated here” está ativado ou o is friend of from is friend of links reversed count é maior que 0.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfStatedHere",
-            "label": "is friend of stated here"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfFromIsFriendOfLinksReversedCount",
-            "label": "is friend of from is friend of links reversed count"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Um is friend of links é considerado um friend of holds se pelo menos um dos seguintes for verdadeiro:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "any",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "o indicador “friend of stated here” está ativado"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "o is friend of from is friend of links reversed count é maior que 0"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Se is friend of stated here ou is friend of from is friend of links reversed count é maior que 0, então true()"
-      },
-      "IsFriendOfLinks.IsFriendOfIsConcluded": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfIsConcluded",
-        "kind": "formula",
-        "rule": "Um is friend of links é considerado friend of is concluded se tudo o que segue é verdadeiro: o indicador “friend of holds” está ativado e o indicador “stated” não está ativado.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfHolds",
-            "label": "is friend of holds"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Um is friend of links é considerado friend of is concluded se tudo o que segue for verdadeiro:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "o indicador “friend of holds” está ativado"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "o indicador “stated” não está ativado"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Se is friend of holds e não is stated, então true()"
-      },
-      "IsFriendOfLinks.SubjectLabel": {
-        "table": "IsFriendOfLinks",
-        "field": "SubjectLabel",
-        "kind": "lookup",
-        "rule": "Um is friend of links: subject label é o name do subject vinculado.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Individuals",
-            "field": "Name",
-            "label": "name"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "Individuals",
-            "field": "IndividualId",
-            "label": "individual ID"
-          }
-        ],
-        "structure": null,
-        "plain": "O name do subject vinculado"
-      },
-      "IsFriendOfLinks.ObjectLabel": {
-        "table": "IsFriendOfLinks",
-        "field": "ObjectLabel",
-        "kind": "lookup",
-        "rule": "Um is friend of links: object label é o name do object vinculado.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Individuals",
-            "field": "Name",
-            "label": "name"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "Individuals",
-            "field": "IndividualId",
-            "label": "individual ID"
-          }
-        ],
-        "structure": null,
-        "plain": "O name do object vinculado"
-      },
-      "IsFriendOfLinks.IsFriendOfIsStatedAndIn": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfIsStatedAndIn",
-        "kind": "formula",
-        "rule": "Um is friend of links é considerado um friend of is stated and in se tudo o que segue é verdadeiro: o indicador “stated” está ativado e o indicador “friend of is in” está ativado.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfIsIn",
-            "label": "is friend of is in"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Um is friend of links é considerado um friend of is stated and in se tudo o que segue for verdadeiro:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "o indicador “stated” está ativado"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "o indicador “friend of is in” está ativado"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Is stated e is friend of is in"
-      },
-      "IsFriendOfLinks.ConclusionCount": {
-        "table": "IsFriendOfLinks",
-        "field": "ConclusionCount",
-        "kind": "formula",
-        "rule": "O campo “conclusion count” do is friend of links é determinado pela seguinte prioridade:\n1. 1, se o indicador “friend of is concluded” está ativado;\n2. em todos os outros casos, 0.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfIsConcluded",
-            "label": "is friend of is concluded"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "O campo “conclusion count” do is friend of links é determinado pela seguinte prioridade:",
-          "cases": [
-            {
-              "value": "1",
-              "when": {
-                "kind": "leaf",
-                "text": "o indicador “friend of is concluded” está ativado"
-              }
-            },
-            {
-              "value": "0",
-              "when": null
-            }
-          ],
-          "children": null
-        },
-        "plain": "Se is friend of is concluded, então 1, caso contrário 0"
-      },
-      "IsFriendOfLinks.StatedCount": {
-        "table": "IsFriendOfLinks",
-        "field": "StatedCount",
-        "kind": "formula",
-        "rule": "O campo “stated count” do is friend of links é determinado pela seguinte prioridade:\n1. 1, se o indicador “friend of is stated and in” está ativado;\n2. em todos os outros casos, 0.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfIsStatedAndIn",
-            "label": "is friend of is stated and in"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "O campo “stated count” do is friend of links é determinado pela seguinte prioridade:",
-          "cases": [
-            {
-              "value": "1",
-              "when": {
-                "kind": "leaf",
-                "text": "o indicador “friend of is stated and in” está ativado"
-              }
-            },
-            {
-              "value": "0",
-              "when": null
-            }
-          ],
-          "children": null
-        },
-        "plain": "Se is friend of is stated and in, então 1, caso contrário 0"
       },
       "IsGrandparentOfLinks.Name": {
         "table": "IsGrandparentOfLinks",
@@ -92144,9 +92986,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "nouns": {
       "Individuals": "individual",
       "IsParentOfLinks": "is parent of links",
+      "IsFriendOfLinks": "is friend of links",
       "IsSpouseOfLinks": "is spouse of links",
       "AttendsLinks": "attends link",
-      "IsFriendOfLinks": "is friend of links",
       "IsGrandparentOfLinks": "is grandparent of links",
       "IsSiblingOfLinks": "is sibling of links",
       "IsAncestorOfLinks": "is ancestor of links",
@@ -93104,6 +93946,32 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Если empty building class is in и is building и empty building count равно 0, то true()"
       },
+      "Individuals.IsFriendOfAsSubjectCount": {
+        "table": "Individuals",
+        "field": "IsFriendOfAsSubjectCount",
+        "kind": "rollup",
+        "rule": "Individual: «is friend of as subject count» — это число записей «is friend of links» (individual), которые являются «friend of holds».",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfHolds",
+            "label": "is friend of holds"
+          }
+        ],
+        "structure": null,
+        "plain": "Число «is friend of links», у которых subject равно individual ID и is friend of holds равно true()"
+      },
       "Individuals.IsParentOfAsSubjectCount": {
         "table": "Individuals",
         "field": "IsParentOfAsSubjectCount",
@@ -93182,6 +94050,32 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Число «is spouse of links», у которых subject равно individual ID и is spouse of holds равно true()"
       },
+      "Individuals.IsFriendOfAsObjectCount": {
+        "table": "Individuals",
+        "field": "IsFriendOfAsObjectCount",
+        "kind": "rollup",
+        "rule": "Individual: «is friend of as object count» — это число записей «is friend of links» (individual), которые являются «friend of holds».",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfHolds",
+            "label": "is friend of holds"
+          }
+        ],
+        "structure": null,
+        "plain": "Число «is friend of links», у которых object равно individual ID и is friend of holds равно true()"
+      },
       "Individuals.IsParentOfAsObjectCount": {
         "table": "Individuals",
         "field": "IsParentOfAsObjectCount",
@@ -93212,13 +94106,18 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Individuals",
         "field": "IsPersonByDomain",
         "kind": "formula",
-        "rule": "Individual считается «person by domain», если выполняется всё следующее: признак «domain range is on» установлен и выполняется хотя бы одно из следующего: is parent of as subject count больше 0; is sibling of as subject count больше 0; is spouse of as subject count больше 0; is parent of as object count больше 0; has address имеет значение; has favorite color имеет значение; или is juggler, затем пустая строка имеет значение.",
+        "rule": "Individual считается «person by domain», если выполняется всё следующее: признак «domain range is on» установлен и выполняется хотя бы одно из следующего: is friend of as subject count больше 0; is parent of as subject count больше 0; is sibling of as subject count больше 0; is spouse of as subject count больше 0; is friend of as object count больше 0; is parent of as object count больше 0; has address имеет значение; has favorite color имеет значение; или is juggler, затем пустая строка имеет значение.",
         "mechanical": false,
         "refs": [
           {
             "table": "Individuals",
             "field": "DomainRangeIsOn",
             "label": "domain range is on"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsFriendOfAsSubjectCount",
+            "label": "is friend of as subject count"
           },
           {
             "table": "Individuals",
@@ -93234,6 +94133,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Individuals",
             "field": "IsSpouseOfAsSubjectCount",
             "label": "is spouse of as subject count"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsFriendOfAsObjectCount",
+            "label": "is friend of as object count"
           },
           {
             "table": "Individuals",
@@ -93273,6 +94177,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
                   "children": [
                     {
                       "kind": "leaf",
+                      "text": "is friend of as subject count больше 0"
+                    },
+                    {
+                      "kind": "leaf",
                       "text": "is parent of as subject count больше 0"
                     },
                     {
@@ -93282,6 +94190,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
                     {
                       "kind": "leaf",
                       "text": "is spouse of as subject count больше 0"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "is friend of as object count больше 0"
                     },
                     {
                       "kind": "leaf",
@@ -93305,7 +94217,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             }
           ]
         },
-        "plain": "Domain range is on и is parent of as subject count больше 0, is sibling of as subject count больше 0, is spouse of as subject count больше 0, is parent of as object count больше 0, has address не равно \"\", has favorite color не равно \"\", или is juggler соединено с \"\" не равно \"\""
+        "plain": "Domain range is on и is friend of as subject count больше 0, is parent of as subject count больше 0, is sibling of as subject count больше 0, is spouse of as subject count больше 0, is friend of as object count больше 0, is parent of as object count больше 0, has address не равно \"\", has favorite color не равно \"\", или is juggler соединено с \"\" не равно \"\""
       },
       "Individuals.IsPersonBySubclass": {
         "table": "Individuals",
@@ -94968,6 +95880,446 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Если is child of is stated and in, то 1, иначе 0 плюс если is parent of is stated and in, то 1, иначе 0"
       },
+      "IsFriendOfLinks.Name": {
+        "table": "IsFriendOfLinks",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Is friend of links: «name» вычисляется как subject label, затем « is friend of », затем object label.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "SubjectLabel",
+            "label": "subject label"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "ObjectLabel",
+            "label": "object label"
+          }
+        ],
+        "structure": null,
+        "plain": "Subject label, \" is friend of \", соединено с object label"
+      },
+      "IsFriendOfLinks.IsFriendOfIsIn": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfIsIn",
+        "kind": "lookup",
+        "rule": "Is friend of links: «is friend of is in» истинно, когда связанный «reasoning» является «friend of is in».",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "IsFriendOfIsIn",
+            "label": "is friend of is in"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Is friend of is in связанного «reasoning»"
+      },
+      "IsFriendOfLinks.IsFriendOfStatedHere": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfStatedHere",
+        "kind": "formula",
+        "rule": "Is friend of links считается «friend of stated here», если выполняется всё следующее: признак «stated» установлен и признак «friend of is in» установлен.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfIsIn",
+            "label": "is friend of is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Is friend of links считается «friend of stated here», если выполняется всё следующее:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "признак «stated» установлен"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "признак «friend of is in» установлен"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Если is stated и is friend of is in, то true()"
+      },
+      "IsFriendOfLinks.SymmetricIsOn": {
+        "table": "IsFriendOfLinks",
+        "field": "SymmetricIsOn",
+        "kind": "lookup",
+        "rule": "Is friend of links: «symmetric is on» истинно, когда связанный «reasoning» является «on».",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "SymmetricIsOn",
+            "label": "symmetric is on"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Symmetric is on связанного «reasoning»"
+      },
+      "IsFriendOfLinks.IsFriendOfHoldsReversed": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfHoldsReversed",
+        "kind": "formula",
+        "rule": "Is friend of links считается «friend of holds reversed», если выполняется всё следующее: признак «stated» установлен; признак «friend of is in» установлен; признак «symmetric is on» установлен; и subject не равно object.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfIsIn",
+            "label": "is friend of is in"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "SymmetricIsOn",
+            "label": "symmetric is on"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Object",
+            "label": "object"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Is friend of links считается «friend of holds reversed», если выполняется всё следующее:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "признак «stated» установлен"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "признак «friend of is in» установлен"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "признак «symmetric is on» установлен"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "subject не равно object"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Если is stated, is friend of is in, symmetric is on, и subject не равно object, то true()"
+      },
+      "IsFriendOfLinks.IsFriendOfFromIsFriendOfLinksReversedCount": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfFromIsFriendOfLinksReversedCount",
+        "kind": "rollup",
+        "rule": "Is friend of links: «is friend of from is friend of links reversed count» — это число записей «is friend of links», связанных с is friend of links.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfHoldsReversed",
+            "label": "is friend of holds reversed"
+          }
+        ],
+        "structure": null,
+        "plain": "Число «is friend of links», у которых object равно subject, subject равно object, и is friend of holds reversed равно true()"
+      },
+      "IsFriendOfLinks.IsFriendOfHolds": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfHolds",
+        "kind": "formula",
+        "rule": "Is friend of links считается «friend of holds», если выполняется хотя бы одно из следующего: признак «friend of stated here» установлен или is friend of from is friend of links reversed count больше 0.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfStatedHere",
+            "label": "is friend of stated here"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfFromIsFriendOfLinksReversedCount",
+            "label": "is friend of from is friend of links reversed count"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Is friend of links считается «friend of holds», если выполняется хотя бы одно из следующего:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "признак «friend of stated here» установлен"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "is friend of from is friend of links reversed count больше 0"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Если is friend of stated here или is friend of from is friend of links reversed count больше 0, то true()"
+      },
+      "IsFriendOfLinks.IsFriendOfIsConcluded": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfIsConcluded",
+        "kind": "formula",
+        "rule": "Is friend of links считается «friend of is concluded», если выполняется всё следующее: признак «friend of holds» установлен и признак «stated» не установлен.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfHolds",
+            "label": "is friend of holds"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Is friend of links считается «friend of is concluded», если выполняется всё следующее:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "признак «friend of holds» установлен"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "признак «stated» не установлен"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Если is friend of holds и не is stated, то true()"
+      },
+      "IsFriendOfLinks.SubjectLabel": {
+        "table": "IsFriendOfLinks",
+        "field": "SubjectLabel",
+        "kind": "lookup",
+        "rule": "Is friend of links: «subject label» — это «name» связанного «subject».",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Name",
+            "label": "name"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Name связанного «subject»"
+      },
+      "IsFriendOfLinks.ObjectLabel": {
+        "table": "IsFriendOfLinks",
+        "field": "ObjectLabel",
+        "kind": "lookup",
+        "rule": "Is friend of links: «object label» — это «name» связанного «object».",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Name",
+            "label": "name"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Name связанного «object»"
+      },
+      "IsFriendOfLinks.IsFriendOfIsStatedAndIn": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfIsStatedAndIn",
+        "kind": "formula",
+        "rule": "Is friend of links считается «friend of is stated and in», если выполняется всё следующее: признак «stated» установлен и признак «friend of is in» установлен.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfIsIn",
+            "label": "is friend of is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Is friend of links считается «friend of is stated and in», если выполняется всё следующее:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "признак «stated» установлен"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "признак «friend of is in» установлен"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated и is friend of is in"
+      },
+      "IsFriendOfLinks.ConclusionCount": {
+        "table": "IsFriendOfLinks",
+        "field": "ConclusionCount",
+        "kind": "formula",
+        "rule": "Поле «conclusion count» (Is friend of links) определяется по следующему приоритету:\n1. 1, если признак «friend of is concluded» установлен;\n2. во всех остальных случаях — 0.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfIsConcluded",
+            "label": "is friend of is concluded"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Поле «conclusion count» (Is friend of links) определяется по следующему приоритету:",
+          "cases": [
+            {
+              "value": "1",
+              "when": {
+                "kind": "leaf",
+                "text": "признак «friend of is concluded» установлен"
+              }
+            },
+            {
+              "value": "0",
+              "when": null
+            }
+          ],
+          "children": null
+        },
+        "plain": "Если is friend of is concluded, то 1, иначе 0"
+      },
+      "IsFriendOfLinks.StatedCount": {
+        "table": "IsFriendOfLinks",
+        "field": "StatedCount",
+        "kind": "formula",
+        "rule": "Поле «stated count» (Is friend of links) определяется по следующему приоритету:\n1. 1, если признак «friend of is stated and in» установлен;\n2. во всех остальных случаях — 0.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfIsStatedAndIn",
+            "label": "is friend of is stated and in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Поле «stated count» (Is friend of links) определяется по следующему приоритету:",
+          "cases": [
+            {
+              "value": "1",
+              "when": {
+                "kind": "leaf",
+                "text": "признак «friend of is stated and in» установлен"
+              }
+            },
+            {
+              "value": "0",
+              "when": null
+            }
+          ],
+          "children": null
+        },
+        "plain": "Если is friend of is stated and in, то 1, иначе 0"
+      },
       "IsSpouseOfLinks.Name": {
         "table": "IsSpouseOfLinks",
         "field": "Name",
@@ -95744,446 +97096,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           "children": null
         },
         "plain": "Если attends is stated and in, то 1, иначе 0"
-      },
-      "IsFriendOfLinks.Name": {
-        "table": "IsFriendOfLinks",
-        "field": "Name",
-        "kind": "formula",
-        "rule": "Is friend of links: «name» вычисляется как subject label, затем « is friend of », затем object label.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "SubjectLabel",
-            "label": "subject label"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "ObjectLabel",
-            "label": "object label"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject label, \" is friend of \", соединено с object label"
-      },
-      "IsFriendOfLinks.IsFriendOfIsIn": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfIsIn",
-        "kind": "lookup",
-        "rule": "Is friend of links: «is friend of is in» истинно, когда связанный «reasoning» является «friend of is in».",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Reasoning",
-            "field": "IsFriendOfIsIn",
-            "label": "is friend of is in"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Reasoning",
-            "label": "reasoning"
-          },
-          {
-            "table": "Reasoning",
-            "field": "ReasoningId",
-            "label": "reasoning ID"
-          }
-        ],
-        "structure": null,
-        "plain": "Is friend of is in связанного «reasoning»"
-      },
-      "IsFriendOfLinks.IsFriendOfStatedHere": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfStatedHere",
-        "kind": "formula",
-        "rule": "Is friend of links считается «friend of stated here», если выполняется всё следующее: признак «stated» установлен и признак «friend of is in» установлен.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfIsIn",
-            "label": "is friend of is in"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Is friend of links считается «friend of stated here», если выполняется всё следующее:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "признак «stated» установлен"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "признак «friend of is in» установлен"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Если is stated и is friend of is in, то true()"
-      },
-      "IsFriendOfLinks.SymmetricIsOn": {
-        "table": "IsFriendOfLinks",
-        "field": "SymmetricIsOn",
-        "kind": "lookup",
-        "rule": "Is friend of links: «symmetric is on» истинно, когда связанный «reasoning» является «on».",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Reasoning",
-            "field": "SymmetricIsOn",
-            "label": "symmetric is on"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Reasoning",
-            "label": "reasoning"
-          },
-          {
-            "table": "Reasoning",
-            "field": "ReasoningId",
-            "label": "reasoning ID"
-          }
-        ],
-        "structure": null,
-        "plain": "Symmetric is on связанного «reasoning»"
-      },
-      "IsFriendOfLinks.IsFriendOfHoldsReversed": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfHoldsReversed",
-        "kind": "formula",
-        "rule": "Is friend of links считается «friend of holds reversed», если выполняется всё следующее: признак «stated» установлен; признак «friend of is in» установлен; признак «symmetric is on» установлен; и subject не равно object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfIsIn",
-            "label": "is friend of is in"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "SymmetricIsOn",
-            "label": "symmetric is on"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Is friend of links считается «friend of holds reversed», если выполняется всё следующее:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "признак «stated» установлен"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "признак «friend of is in» установлен"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "признак «symmetric is on» установлен"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "subject не равно object"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Если is stated, is friend of is in, symmetric is on, и subject не равно object, то true()"
-      },
-      "IsFriendOfLinks.IsFriendOfFromIsFriendOfLinksReversedCount": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfFromIsFriendOfLinksReversedCount",
-        "kind": "rollup",
-        "rule": "Is friend of links: «is friend of from is friend of links reversed count» — это число записей «is friend of links», связанных с is friend of links.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfHoldsReversed",
-            "label": "is friend of holds reversed"
-          }
-        ],
-        "structure": null,
-        "plain": "Число «is friend of links», у которых object равно subject, subject равно object, и is friend of holds reversed равно true()"
-      },
-      "IsFriendOfLinks.IsFriendOfHolds": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfHolds",
-        "kind": "formula",
-        "rule": "Is friend of links считается «friend of holds», если выполняется хотя бы одно из следующего: признак «friend of stated here» установлен или is friend of from is friend of links reversed count больше 0.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfStatedHere",
-            "label": "is friend of stated here"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfFromIsFriendOfLinksReversedCount",
-            "label": "is friend of from is friend of links reversed count"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Is friend of links считается «friend of holds», если выполняется хотя бы одно из следующего:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "any",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "признак «friend of stated here» установлен"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "is friend of from is friend of links reversed count больше 0"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Если is friend of stated here или is friend of from is friend of links reversed count больше 0, то true()"
-      },
-      "IsFriendOfLinks.IsFriendOfIsConcluded": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfIsConcluded",
-        "kind": "formula",
-        "rule": "Is friend of links считается «friend of is concluded», если выполняется всё следующее: признак «friend of holds» установлен и признак «stated» не установлен.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfHolds",
-            "label": "is friend of holds"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Is friend of links считается «friend of is concluded», если выполняется всё следующее:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "признак «friend of holds» установлен"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "признак «stated» не установлен"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Если is friend of holds и не is stated, то true()"
-      },
-      "IsFriendOfLinks.SubjectLabel": {
-        "table": "IsFriendOfLinks",
-        "field": "SubjectLabel",
-        "kind": "lookup",
-        "rule": "Is friend of links: «subject label» — это «name» связанного «subject».",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Individuals",
-            "field": "Name",
-            "label": "name"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "Individuals",
-            "field": "IndividualId",
-            "label": "individual ID"
-          }
-        ],
-        "structure": null,
-        "plain": "Name связанного «subject»"
-      },
-      "IsFriendOfLinks.ObjectLabel": {
-        "table": "IsFriendOfLinks",
-        "field": "ObjectLabel",
-        "kind": "lookup",
-        "rule": "Is friend of links: «object label» — это «name» связанного «object».",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Individuals",
-            "field": "Name",
-            "label": "name"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "Individuals",
-            "field": "IndividualId",
-            "label": "individual ID"
-          }
-        ],
-        "structure": null,
-        "plain": "Name связанного «object»"
-      },
-      "IsFriendOfLinks.IsFriendOfIsStatedAndIn": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfIsStatedAndIn",
-        "kind": "formula",
-        "rule": "Is friend of links считается «friend of is stated and in», если выполняется всё следующее: признак «stated» установлен и признак «friend of is in» установлен.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfIsIn",
-            "label": "is friend of is in"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Is friend of links считается «friend of is stated and in», если выполняется всё следующее:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "признак «stated» установлен"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "признак «friend of is in» установлен"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Is stated и is friend of is in"
-      },
-      "IsFriendOfLinks.ConclusionCount": {
-        "table": "IsFriendOfLinks",
-        "field": "ConclusionCount",
-        "kind": "formula",
-        "rule": "Поле «conclusion count» (Is friend of links) определяется по следующему приоритету:\n1. 1, если признак «friend of is concluded» установлен;\n2. во всех остальных случаях — 0.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfIsConcluded",
-            "label": "is friend of is concluded"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Поле «conclusion count» (Is friend of links) определяется по следующему приоритету:",
-          "cases": [
-            {
-              "value": "1",
-              "when": {
-                "kind": "leaf",
-                "text": "признак «friend of is concluded» установлен"
-              }
-            },
-            {
-              "value": "0",
-              "when": null
-            }
-          ],
-          "children": null
-        },
-        "plain": "Если is friend of is concluded, то 1, иначе 0"
-      },
-      "IsFriendOfLinks.StatedCount": {
-        "table": "IsFriendOfLinks",
-        "field": "StatedCount",
-        "kind": "formula",
-        "rule": "Поле «stated count» (Is friend of links) определяется по следующему приоритету:\n1. 1, если признак «friend of is stated and in» установлен;\n2. во всех остальных случаях — 0.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfIsStatedAndIn",
-            "label": "is friend of is stated and in"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Поле «stated count» (Is friend of links) определяется по следующему приоритету:",
-          "cases": [
-            {
-              "value": "1",
-              "when": {
-                "kind": "leaf",
-                "text": "признак «friend of is stated and in» установлен"
-              }
-            },
-            {
-              "value": "0",
-              "when": null
-            }
-          ],
-          "children": null
-        },
-        "plain": "Если is friend of is stated and in, то 1, иначе 0"
       },
       "IsGrandparentOfLinks.Name": {
         "table": "IsGrandparentOfLinks",
@@ -99768,9 +100680,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "nouns": {
       "Individuals": "individual",
       "IsParentOfLinks": "is parent of links",
+      "IsFriendOfLinks": "is friend of links",
       "IsSpouseOfLinks": "is spouse of links",
       "AttendsLinks": "attends link",
-      "IsFriendOfLinks": "is friend of links",
       "IsGrandparentOfLinks": "is grandparent of links",
       "IsSiblingOfLinks": "is sibling of links",
       "IsAncestorOfLinks": "is ancestor of links",
@@ -100728,6 +101640,32 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Empty building class is in ve is building ve empty building count, 0 değerine eşit ise true()"
       },
+      "Individuals.IsFriendOfAsSubjectCount": {
+        "table": "Individuals",
+        "field": "IsFriendOfAsSubjectCount",
+        "kind": "rollup",
+        "rule": "“individual” kaydının “is friend of as subject count” alanı, “individual” kaydıyla ilişkili, “friend of holds” olan “is friend of links” kayıtlarının sayısı olarak belirlenir.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfHolds",
+            "label": "is friend of holds"
+          }
+        ],
+        "structure": null,
+        "plain": "Subject değeri individual ID ve is friend of holds değeri true() olan is friend of links kayıtlarının sayısı"
+      },
       "Individuals.IsParentOfAsSubjectCount": {
         "table": "Individuals",
         "field": "IsParentOfAsSubjectCount",
@@ -100806,6 +101744,32 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Subject değeri individual ID ve is spouse of holds değeri true() olan is spouse of links kayıtlarının sayısı"
       },
+      "Individuals.IsFriendOfAsObjectCount": {
+        "table": "Individuals",
+        "field": "IsFriendOfAsObjectCount",
+        "kind": "rollup",
+        "rule": "“individual” kaydının “is friend of as object count” alanı, “individual” kaydıyla ilişkili, “friend of holds” olan “is friend of links” kayıtlarının sayısı olarak belirlenir.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfHolds",
+            "label": "is friend of holds"
+          }
+        ],
+        "structure": null,
+        "plain": "Object değeri individual ID ve is friend of holds değeri true() olan is friend of links kayıtlarının sayısı"
+      },
       "Individuals.IsParentOfAsObjectCount": {
         "table": "Individuals",
         "field": "IsParentOfAsObjectCount",
@@ -100836,13 +101800,18 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Individuals",
         "field": "IsPersonByDomain",
         "kind": "formula",
-        "rule": "“individual” kaydı, “domain range is on” bayrağı etkin ve (“is parent of as subject count” alanı 0 değerinden büyük; “is sibling of as subject count” alanı 0 değerinden büyük; “is spouse of as subject count” alanı 0 değerinden büyük; “is parent of as object count” alanı 0 değerinden büyük; “has address” alanı boş değil; “has favorite color” alanı boş değil veya “is juggler” alanı, ardından boş metin boş değil) ise “person by domain” sayılır.",
+        "rule": "“individual” kaydı, “domain range is on” bayrağı etkin ve (“is friend of as subject count” alanı 0 değerinden büyük; “is parent of as subject count” alanı 0 değerinden büyük; “is sibling of as subject count” alanı 0 değerinden büyük; “is spouse of as subject count” alanı 0 değerinden büyük; “is friend of as object count” alanı 0 değerinden büyük; “is parent of as object count” alanı 0 değerinden büyük; “has address” alanı boş değil; “has favorite color” alanı boş değil veya “is juggler” alanı, ardından boş metin boş değil) ise “person by domain” sayılır.",
         "mechanical": false,
         "refs": [
           {
             "table": "Individuals",
             "field": "DomainRangeIsOn",
             "label": "domain range is on"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsFriendOfAsSubjectCount",
+            "label": "is friend of as subject count"
           },
           {
             "table": "Individuals",
@@ -100858,6 +101827,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Individuals",
             "field": "IsSpouseOfAsSubjectCount",
             "label": "is spouse of as subject count"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsFriendOfAsObjectCount",
+            "label": "is friend of as object count"
           },
           {
             "table": "Individuals",
@@ -100897,6 +101871,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
                   "children": [
                     {
                       "kind": "leaf",
+                      "text": "“is friend of as subject count” alanı 0 değerinden büyük"
+                    },
+                    {
+                      "kind": "leaf",
                       "text": "“is parent of as subject count” alanı 0 değerinden büyük"
                     },
                     {
@@ -100906,6 +101884,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
                     {
                       "kind": "leaf",
                       "text": "“is spouse of as subject count” alanı 0 değerinden büyük"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "“is friend of as object count” alanı 0 değerinden büyük"
                     },
                     {
                       "kind": "leaf",
@@ -100929,7 +101911,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             }
           ]
         },
-        "plain": "Domain range is on ve (is parent of as subject count, 0 değerinden büyük; is sibling of as subject count, 0 değerinden büyük; is spouse of as subject count, 0 değerinden büyük; is parent of as object count, 0 değerinden büyük; has address, \"\" değerine eşit değil; has favorite color, \"\" değerine eşit değil veya (is juggler ve ardından \"\", \"\" değerine eşit değil))"
+        "plain": "Domain range is on ve (is friend of as subject count, 0 değerinden büyük; is parent of as subject count, 0 değerinden büyük; is sibling of as subject count, 0 değerinden büyük; is spouse of as subject count, 0 değerinden büyük; is friend of as object count, 0 değerinden büyük; is parent of as object count, 0 değerinden büyük; has address, \"\" değerine eşit değil; has favorite color, \"\" değerine eşit değil veya (is juggler ve ardından \"\", \"\" değerine eşit değil))"
       },
       "Individuals.IsPersonBySubclass": {
         "table": "Individuals",
@@ -102592,6 +103574,446 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Is child of is stated and in ise 1, aksi takdirde 0 artı is parent of is stated and in ise 1, aksi takdirde 0"
       },
+      "IsFriendOfLinks.Name": {
+        "table": "IsFriendOfLinks",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "“is friend of links” kaydının “name” alanı, “subject label” alanı, ardından “ is friend of ”, ardından “object label” alanı olarak hesaplanır.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "SubjectLabel",
+            "label": "subject label"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "ObjectLabel",
+            "label": "object label"
+          }
+        ],
+        "structure": null,
+        "plain": "Subject label, \" is friend of \" ve ardından object label"
+      },
+      "IsFriendOfLinks.IsFriendOfIsIn": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfIsIn",
+        "kind": "lookup",
+        "rule": "“is friend of links” kaydının “is friend of is in” alanı, “reasoning” alanı üzerinden bağlı kayıt “friend of is in” ise doğrudur.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "IsFriendOfIsIn",
+            "label": "is friend of is in"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Bağlı reasoning kaydının is friend of is in değeri"
+      },
+      "IsFriendOfLinks.IsFriendOfStatedHere": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfStatedHere",
+        "kind": "formula",
+        "rule": "“is friend of links” kaydı, “stated” bayrağı etkin ve “friend of is in” bayrağı etkin ise “friend of stated here” sayılır.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfIsIn",
+            "label": "is friend of is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "“is friend of links” kaydı, aşağıdaki koşulların tümü sağlanıyor ise “friend of stated here” sayılır:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "“stated” bayrağı etkin"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "“friend of is in” bayrağı etkin"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated ve is friend of is in ise true()"
+      },
+      "IsFriendOfLinks.SymmetricIsOn": {
+        "table": "IsFriendOfLinks",
+        "field": "SymmetricIsOn",
+        "kind": "lookup",
+        "rule": "“is friend of links” kaydının “symmetric is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "SymmetricIsOn",
+            "label": "symmetric is on"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Bağlı reasoning kaydının symmetric is on değeri"
+      },
+      "IsFriendOfLinks.IsFriendOfHoldsReversed": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfHoldsReversed",
+        "kind": "formula",
+        "rule": "“is friend of links” kaydı, “stated” bayrağı etkin, “friend of is in” bayrağı etkin, “symmetric is on” bayrağı etkin ve “subject” alanı “object” alanı değerine eşit değil ise “friend of holds reversed” sayılır.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfIsIn",
+            "label": "is friend of is in"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "SymmetricIsOn",
+            "label": "symmetric is on"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Object",
+            "label": "object"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "“is friend of links” kaydı, aşağıdaki koşulların tümü sağlanıyor ise “friend of holds reversed” sayılır:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "“stated” bayrağı etkin"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "“friend of is in” bayrağı etkin"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "“symmetric is on” bayrağı etkin"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "“subject” alanı “object” alanı değerine eşit değil"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated; is friend of is in; symmetric is on ve subject, object değerine eşit değil ise true()"
+      },
+      "IsFriendOfLinks.IsFriendOfFromIsFriendOfLinksReversedCount": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfFromIsFriendOfLinksReversedCount",
+        "kind": "rollup",
+        "rule": "“is friend of links” kaydının “is friend of from is friend of links reversed count” alanı, “is friend of links” kaydıyla ilişkili “is friend of links” kayıtlarının sayısı olarak belirlenir.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfHoldsReversed",
+            "label": "is friend of holds reversed"
+          }
+        ],
+        "structure": null,
+        "plain": "Object değeri subject, subject değeri object ve is friend of holds reversed değeri true() olan is friend of links kayıtlarının sayısı"
+      },
+      "IsFriendOfLinks.IsFriendOfHolds": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfHolds",
+        "kind": "formula",
+        "rule": "“is friend of links” kaydı, “friend of stated here” bayrağı etkin veya “is friend of from is friend of links reversed count” alanı 0 değerinden büyük ise “friend of holds” sayılır.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfStatedHere",
+            "label": "is friend of stated here"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfFromIsFriendOfLinksReversedCount",
+            "label": "is friend of from is friend of links reversed count"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "“is friend of links” kaydı, aşağıdakilerden en az biri sağlanıyor ise “friend of holds” sayılır:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "“friend of stated here” bayrağı etkin"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "“is friend of from is friend of links reversed count” alanı 0 değerinden büyük"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is friend of stated here veya is friend of from is friend of links reversed count, 0 değerinden büyük ise true()"
+      },
+      "IsFriendOfLinks.IsFriendOfIsConcluded": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfIsConcluded",
+        "kind": "formula",
+        "rule": "“is friend of links” kaydı, “friend of holds” bayrağı etkin ve “stated” bayrağı etkin değil ise “friend of is concluded” sayılır.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfHolds",
+            "label": "is friend of holds"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "“is friend of links” kaydı, aşağıdaki koşulların tümü sağlanıyor ise “friend of is concluded” sayılır:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "“friend of holds” bayrağı etkin"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "“stated” bayrağı etkin değil"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is friend of holds ve (is stated) koşulu sağlanmıyor ise true()"
+      },
+      "IsFriendOfLinks.SubjectLabel": {
+        "table": "IsFriendOfLinks",
+        "field": "SubjectLabel",
+        "kind": "lookup",
+        "rule": "“is friend of links” kaydının “subject label” alanı, “subject” alanı üzerinden bağlı kaydın “name” alanından alınır.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Name",
+            "label": "name"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Bağlı subject kaydının name değeri"
+      },
+      "IsFriendOfLinks.ObjectLabel": {
+        "table": "IsFriendOfLinks",
+        "field": "ObjectLabel",
+        "kind": "lookup",
+        "rule": "“is friend of links” kaydının “object label” alanı, “object” alanı üzerinden bağlı kaydın “name” alanından alınır.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Name",
+            "label": "name"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Bağlı object kaydının name değeri"
+      },
+      "IsFriendOfLinks.IsFriendOfIsStatedAndIn": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfIsStatedAndIn",
+        "kind": "formula",
+        "rule": "“is friend of links” kaydı, “stated” bayrağı etkin ve “friend of is in” bayrağı etkin ise “friend of is stated and in” sayılır.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfIsIn",
+            "label": "is friend of is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "“is friend of links” kaydı, aşağıdaki koşulların tümü sağlanıyor ise “friend of is stated and in” sayılır:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "“stated” bayrağı etkin"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "“friend of is in” bayrağı etkin"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated ve is friend of is in"
+      },
+      "IsFriendOfLinks.ConclusionCount": {
+        "table": "IsFriendOfLinks",
+        "field": "ConclusionCount",
+        "kind": "formula",
+        "rule": "“is friend of links” kaydının “conclusion count” alanı, aşağıdaki öncelik sırasına göre belirlenir:\n1. “friend of is concluded” bayrağı etkin ise 1;\n2. diğer tüm durumlarda 0.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfIsConcluded",
+            "label": "is friend of is concluded"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "“is friend of links” kaydının “conclusion count” alanı, aşağıdaki öncelik sırasına göre belirlenir:",
+          "cases": [
+            {
+              "value": "1",
+              "when": {
+                "kind": "leaf",
+                "text": "“friend of is concluded” bayrağı etkin"
+              }
+            },
+            {
+              "value": "0",
+              "when": null
+            }
+          ],
+          "children": null
+        },
+        "plain": "Is friend of is concluded ise 1, aksi takdirde 0"
+      },
+      "IsFriendOfLinks.StatedCount": {
+        "table": "IsFriendOfLinks",
+        "field": "StatedCount",
+        "kind": "formula",
+        "rule": "“is friend of links” kaydının “stated count” alanı, aşağıdaki öncelik sırasına göre belirlenir:\n1. “friend of is stated and in” bayrağı etkin ise 1;\n2. diğer tüm durumlarda 0.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfIsStatedAndIn",
+            "label": "is friend of is stated and in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "“is friend of links” kaydının “stated count” alanı, aşağıdaki öncelik sırasına göre belirlenir:",
+          "cases": [
+            {
+              "value": "1",
+              "when": {
+                "kind": "leaf",
+                "text": "“friend of is stated and in” bayrağı etkin"
+              }
+            },
+            {
+              "value": "0",
+              "when": null
+            }
+          ],
+          "children": null
+        },
+        "plain": "Is friend of is stated and in ise 1, aksi takdirde 0"
+      },
       "IsSpouseOfLinks.Name": {
         "table": "IsSpouseOfLinks",
         "field": "Name",
@@ -103368,446 +104790,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           "children": null
         },
         "plain": "Attends is stated and in ise 1, aksi takdirde 0"
-      },
-      "IsFriendOfLinks.Name": {
-        "table": "IsFriendOfLinks",
-        "field": "Name",
-        "kind": "formula",
-        "rule": "“is friend of links” kaydının “name” alanı, “subject label” alanı, ardından “ is friend of ”, ardından “object label” alanı olarak hesaplanır.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "SubjectLabel",
-            "label": "subject label"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "ObjectLabel",
-            "label": "object label"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject label, \" is friend of \" ve ardından object label"
-      },
-      "IsFriendOfLinks.IsFriendOfIsIn": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfIsIn",
-        "kind": "lookup",
-        "rule": "“is friend of links” kaydının “is friend of is in” alanı, “reasoning” alanı üzerinden bağlı kayıt “friend of is in” ise doğrudur.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Reasoning",
-            "field": "IsFriendOfIsIn",
-            "label": "is friend of is in"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Reasoning",
-            "label": "reasoning"
-          },
-          {
-            "table": "Reasoning",
-            "field": "ReasoningId",
-            "label": "reasoning ID"
-          }
-        ],
-        "structure": null,
-        "plain": "Bağlı reasoning kaydının is friend of is in değeri"
-      },
-      "IsFriendOfLinks.IsFriendOfStatedHere": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfStatedHere",
-        "kind": "formula",
-        "rule": "“is friend of links” kaydı, “stated” bayrağı etkin ve “friend of is in” bayrağı etkin ise “friend of stated here” sayılır.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfIsIn",
-            "label": "is friend of is in"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "“is friend of links” kaydı, aşağıdaki koşulların tümü sağlanıyor ise “friend of stated here” sayılır:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "“stated” bayrağı etkin"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "“friend of is in” bayrağı etkin"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Is stated ve is friend of is in ise true()"
-      },
-      "IsFriendOfLinks.SymmetricIsOn": {
-        "table": "IsFriendOfLinks",
-        "field": "SymmetricIsOn",
-        "kind": "lookup",
-        "rule": "“is friend of links” kaydının “symmetric is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Reasoning",
-            "field": "SymmetricIsOn",
-            "label": "symmetric is on"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Reasoning",
-            "label": "reasoning"
-          },
-          {
-            "table": "Reasoning",
-            "field": "ReasoningId",
-            "label": "reasoning ID"
-          }
-        ],
-        "structure": null,
-        "plain": "Bağlı reasoning kaydının symmetric is on değeri"
-      },
-      "IsFriendOfLinks.IsFriendOfHoldsReversed": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfHoldsReversed",
-        "kind": "formula",
-        "rule": "“is friend of links” kaydı, “stated” bayrağı etkin, “friend of is in” bayrağı etkin, “symmetric is on” bayrağı etkin ve “subject” alanı “object” alanı değerine eşit değil ise “friend of holds reversed” sayılır.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfIsIn",
-            "label": "is friend of is in"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "SymmetricIsOn",
-            "label": "symmetric is on"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "“is friend of links” kaydı, aşağıdaki koşulların tümü sağlanıyor ise “friend of holds reversed” sayılır:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "“stated” bayrağı etkin"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "“friend of is in” bayrağı etkin"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "“symmetric is on” bayrağı etkin"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "“subject” alanı “object” alanı değerine eşit değil"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Is stated; is friend of is in; symmetric is on ve subject, object değerine eşit değil ise true()"
-      },
-      "IsFriendOfLinks.IsFriendOfFromIsFriendOfLinksReversedCount": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfFromIsFriendOfLinksReversedCount",
-        "kind": "rollup",
-        "rule": "“is friend of links” kaydının “is friend of from is friend of links reversed count” alanı, “is friend of links” kaydıyla ilişkili “is friend of links” kayıtlarının sayısı olarak belirlenir.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfHoldsReversed",
-            "label": "is friend of holds reversed"
-          }
-        ],
-        "structure": null,
-        "plain": "Object değeri subject, subject değeri object ve is friend of holds reversed değeri true() olan is friend of links kayıtlarının sayısı"
-      },
-      "IsFriendOfLinks.IsFriendOfHolds": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfHolds",
-        "kind": "formula",
-        "rule": "“is friend of links” kaydı, “friend of stated here” bayrağı etkin veya “is friend of from is friend of links reversed count” alanı 0 değerinden büyük ise “friend of holds” sayılır.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfStatedHere",
-            "label": "is friend of stated here"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfFromIsFriendOfLinksReversedCount",
-            "label": "is friend of from is friend of links reversed count"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "“is friend of links” kaydı, aşağıdakilerden en az biri sağlanıyor ise “friend of holds” sayılır:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "any",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "“friend of stated here” bayrağı etkin"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "“is friend of from is friend of links reversed count” alanı 0 değerinden büyük"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Is friend of stated here veya is friend of from is friend of links reversed count, 0 değerinden büyük ise true()"
-      },
-      "IsFriendOfLinks.IsFriendOfIsConcluded": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfIsConcluded",
-        "kind": "formula",
-        "rule": "“is friend of links” kaydı, “friend of holds” bayrağı etkin ve “stated” bayrağı etkin değil ise “friend of is concluded” sayılır.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfHolds",
-            "label": "is friend of holds"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "“is friend of links” kaydı, aşağıdaki koşulların tümü sağlanıyor ise “friend of is concluded” sayılır:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "“friend of holds” bayrağı etkin"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "“stated” bayrağı etkin değil"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Is friend of holds ve (is stated) koşulu sağlanmıyor ise true()"
-      },
-      "IsFriendOfLinks.SubjectLabel": {
-        "table": "IsFriendOfLinks",
-        "field": "SubjectLabel",
-        "kind": "lookup",
-        "rule": "“is friend of links” kaydının “subject label” alanı, “subject” alanı üzerinden bağlı kaydın “name” alanından alınır.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Individuals",
-            "field": "Name",
-            "label": "name"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "Individuals",
-            "field": "IndividualId",
-            "label": "individual ID"
-          }
-        ],
-        "structure": null,
-        "plain": "Bağlı subject kaydının name değeri"
-      },
-      "IsFriendOfLinks.ObjectLabel": {
-        "table": "IsFriendOfLinks",
-        "field": "ObjectLabel",
-        "kind": "lookup",
-        "rule": "“is friend of links” kaydının “object label” alanı, “object” alanı üzerinden bağlı kaydın “name” alanından alınır.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Individuals",
-            "field": "Name",
-            "label": "name"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "Individuals",
-            "field": "IndividualId",
-            "label": "individual ID"
-          }
-        ],
-        "structure": null,
-        "plain": "Bağlı object kaydının name değeri"
-      },
-      "IsFriendOfLinks.IsFriendOfIsStatedAndIn": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfIsStatedAndIn",
-        "kind": "formula",
-        "rule": "“is friend of links” kaydı, “stated” bayrağı etkin ve “friend of is in” bayrağı etkin ise “friend of is stated and in” sayılır.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfIsIn",
-            "label": "is friend of is in"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "“is friend of links” kaydı, aşağıdaki koşulların tümü sağlanıyor ise “friend of is stated and in” sayılır:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "“stated” bayrağı etkin"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "“friend of is in” bayrağı etkin"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Is stated ve is friend of is in"
-      },
-      "IsFriendOfLinks.ConclusionCount": {
-        "table": "IsFriendOfLinks",
-        "field": "ConclusionCount",
-        "kind": "formula",
-        "rule": "“is friend of links” kaydının “conclusion count” alanı, aşağıdaki öncelik sırasına göre belirlenir:\n1. “friend of is concluded” bayrağı etkin ise 1;\n2. diğer tüm durumlarda 0.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfIsConcluded",
-            "label": "is friend of is concluded"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "“is friend of links” kaydının “conclusion count” alanı, aşağıdaki öncelik sırasına göre belirlenir:",
-          "cases": [
-            {
-              "value": "1",
-              "when": {
-                "kind": "leaf",
-                "text": "“friend of is concluded” bayrağı etkin"
-              }
-            },
-            {
-              "value": "0",
-              "when": null
-            }
-          ],
-          "children": null
-        },
-        "plain": "Is friend of is concluded ise 1, aksi takdirde 0"
-      },
-      "IsFriendOfLinks.StatedCount": {
-        "table": "IsFriendOfLinks",
-        "field": "StatedCount",
-        "kind": "formula",
-        "rule": "“is friend of links” kaydının “stated count” alanı, aşağıdaki öncelik sırasına göre belirlenir:\n1. “friend of is stated and in” bayrağı etkin ise 1;\n2. diğer tüm durumlarda 0.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfIsStatedAndIn",
-            "label": "is friend of is stated and in"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "“is friend of links” kaydının “stated count” alanı, aşağıdaki öncelik sırasına göre belirlenir:",
-          "cases": [
-            {
-              "value": "1",
-              "when": {
-                "kind": "leaf",
-                "text": "“friend of is stated and in” bayrağı etkin"
-              }
-            },
-            {
-              "value": "0",
-              "when": null
-            }
-          ],
-          "children": null
-        },
-        "plain": "Is friend of is stated and in ise 1, aksi takdirde 0"
       },
       "IsGrandparentOfLinks.Name": {
         "table": "IsGrandparentOfLinks",
@@ -107392,9 +108374,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "nouns": {
       "Individuals": "individual",
       "IsParentOfLinks": "is parent of links",
+      "IsFriendOfLinks": "is friend of links",
       "IsSpouseOfLinks": "is spouse of links",
       "AttendsLinks": "attends link",
-      "IsFriendOfLinks": "is friend of links",
       "IsGrandparentOfLinks": "is grandparent of links",
       "IsSiblingOfLinks": "is sibling of links",
       "IsAncestorOfLinks": "is ancestor of links",
@@ -108352,6 +109334,32 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Nếu empty building class is in và is building và empty building count bằng 0 thì true()"
       },
+      "Individuals.IsFriendOfAsSubjectCount": {
+        "table": "Individuals",
+        "field": "IsFriendOfAsSubjectCount",
+        "kind": "rollup",
+        "rule": "Trường “is friend of as subject count” của mỗi individual là số lượng is friend of links liên quan đến individual đó, chỉ tính các bản ghi là “friend of holds”.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfHolds",
+            "label": "is friend of holds"
+          }
+        ],
+        "structure": null,
+        "plain": "Số lượng is friend of links có subject là individual ID và is friend of holds là true()"
+      },
       "Individuals.IsParentOfAsSubjectCount": {
         "table": "Individuals",
         "field": "IsParentOfAsSubjectCount",
@@ -108430,6 +109438,32 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Số lượng is spouse of links có subject là individual ID và is spouse of holds là true()"
       },
+      "Individuals.IsFriendOfAsObjectCount": {
+        "table": "Individuals",
+        "field": "IsFriendOfAsObjectCount",
+        "kind": "rollup",
+        "rule": "Trường “is friend of as object count” của mỗi individual là số lượng is friend of links liên quan đến individual đó, chỉ tính các bản ghi là “friend of holds”.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfHolds",
+            "label": "is friend of holds"
+          }
+        ],
+        "structure": null,
+        "plain": "Số lượng is friend of links có object là individual ID và is friend of holds là true()"
+      },
       "Individuals.IsParentOfAsObjectCount": {
         "table": "Individuals",
         "field": "IsParentOfAsObjectCount",
@@ -108460,13 +109494,18 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Individuals",
         "field": "IsPersonByDomain",
         "kind": "formula",
-        "rule": "Mỗi individual được coi là “person by domain” nếu tất cả các điều kiện sau đều đúng: cờ “domain range is on” được bật và ít nhất một trong các điều kiện sau đúng: is parent of as subject count lớn hơn 0; is sibling of as subject count lớn hơn 0; is spouse of as subject count lớn hơn 0; is parent of as object count lớn hơn 0; has address có giá trị; has favorite color có giá trị; hoặc is juggler, tiếp theo là chuỗi rỗng có giá trị.",
+        "rule": "Mỗi individual được coi là “person by domain” nếu tất cả các điều kiện sau đều đúng: cờ “domain range is on” được bật và ít nhất một trong các điều kiện sau đúng: is friend of as subject count lớn hơn 0; is parent of as subject count lớn hơn 0; is sibling of as subject count lớn hơn 0; is spouse of as subject count lớn hơn 0; is friend of as object count lớn hơn 0; is parent of as object count lớn hơn 0; has address có giá trị; has favorite color có giá trị; hoặc is juggler, tiếp theo là chuỗi rỗng có giá trị.",
         "mechanical": false,
         "refs": [
           {
             "table": "Individuals",
             "field": "DomainRangeIsOn",
             "label": "domain range is on"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsFriendOfAsSubjectCount",
+            "label": "is friend of as subject count"
           },
           {
             "table": "Individuals",
@@ -108482,6 +109521,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Individuals",
             "field": "IsSpouseOfAsSubjectCount",
             "label": "is spouse of as subject count"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsFriendOfAsObjectCount",
+            "label": "is friend of as object count"
           },
           {
             "table": "Individuals",
@@ -108521,6 +109565,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
                   "children": [
                     {
                       "kind": "leaf",
+                      "text": "is friend of as subject count lớn hơn 0"
+                    },
+                    {
+                      "kind": "leaf",
                       "text": "is parent of as subject count lớn hơn 0"
                     },
                     {
@@ -108530,6 +109578,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
                     {
                       "kind": "leaf",
                       "text": "is spouse of as subject count lớn hơn 0"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "is friend of as object count lớn hơn 0"
                     },
                     {
                       "kind": "leaf",
@@ -108553,7 +109605,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             }
           ]
         },
-        "plain": "Domain range is on và is parent of as subject count lớn hơn 0, is sibling of as subject count lớn hơn 0, is spouse of as subject count lớn hơn 0, is parent of as object count lớn hơn 0, has address khác \"\", has favorite color khác \"\" hoặc is juggler nối với \"\" khác \"\""
+        "plain": "Domain range is on và is friend of as subject count lớn hơn 0, is parent of as subject count lớn hơn 0, is sibling of as subject count lớn hơn 0, is spouse of as subject count lớn hơn 0, is friend of as object count lớn hơn 0, is parent of as object count lớn hơn 0, has address khác \"\", has favorite color khác \"\" hoặc is juggler nối với \"\" khác \"\""
       },
       "Individuals.IsPersonBySubclass": {
         "table": "Individuals",
@@ -110216,6 +111268,446 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Nếu is child of is stated and in thì 1, nếu không thì 0 cộng nếu is parent of is stated and in thì 1, nếu không thì 0"
       },
+      "IsFriendOfLinks.Name": {
+        "table": "IsFriendOfLinks",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Trường “name” của mỗi is friend of links được tính bằng subject label, tiếp theo là “ is friend of ”, tiếp theo là object label.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "SubjectLabel",
+            "label": "subject label"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "ObjectLabel",
+            "label": "object label"
+          }
+        ],
+        "structure": null,
+        "plain": "Subject label nối với \" is friend of \" nối với object label"
+      },
+      "IsFriendOfLinks.IsFriendOfIsIn": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfIsIn",
+        "kind": "lookup",
+        "rule": "Trường “is friend of is in” của mỗi is friend of links có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “friend of is in”.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "IsFriendOfIsIn",
+            "label": "is friend of is in"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Is friend of is in của bản ghi liên kết qua reasoning"
+      },
+      "IsFriendOfLinks.IsFriendOfStatedHere": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfStatedHere",
+        "kind": "formula",
+        "rule": "Mỗi is friend of links được coi là “friend of stated here” nếu tất cả các điều kiện sau đều đúng: cờ “stated” được bật và cờ “friend of is in” được bật.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfIsIn",
+            "label": "is friend of is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Mỗi is friend of links được coi là “friend of stated here” nếu tất cả các điều kiện sau đều đúng:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "cờ “stated” được bật"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "cờ “friend of is in” được bật"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Nếu is stated và is friend of is in thì true()"
+      },
+      "IsFriendOfLinks.SymmetricIsOn": {
+        "table": "IsFriendOfLinks",
+        "field": "SymmetricIsOn",
+        "kind": "lookup",
+        "rule": "Trường “symmetric is on” của mỗi is friend of links có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “on”.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "SymmetricIsOn",
+            "label": "symmetric is on"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Symmetric is on của bản ghi liên kết qua reasoning"
+      },
+      "IsFriendOfLinks.IsFriendOfHoldsReversed": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfHoldsReversed",
+        "kind": "formula",
+        "rule": "Mỗi is friend of links được coi là “friend of holds reversed” nếu tất cả các điều kiện sau đều đúng: cờ “stated” được bật, cờ “friend of is in” được bật, cờ “symmetric is on” được bật và subject khác object.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfIsIn",
+            "label": "is friend of is in"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "SymmetricIsOn",
+            "label": "symmetric is on"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Object",
+            "label": "object"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Mỗi is friend of links được coi là “friend of holds reversed” nếu tất cả các điều kiện sau đều đúng:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "cờ “stated” được bật"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "cờ “friend of is in” được bật"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "cờ “symmetric is on” được bật"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "subject khác object"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Nếu is stated, is friend of is in, symmetric is on và subject khác object thì true()"
+      },
+      "IsFriendOfLinks.IsFriendOfFromIsFriendOfLinksReversedCount": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfFromIsFriendOfLinksReversedCount",
+        "kind": "rollup",
+        "rule": "Trường “is friend of from is friend of links reversed count” của mỗi is friend of links là số lượng is friend of links liên quan đến is friend of links đó.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfHoldsReversed",
+            "label": "is friend of holds reversed"
+          }
+        ],
+        "structure": null,
+        "plain": "Số lượng is friend of links có object là subject, subject là object và is friend of holds reversed là true()"
+      },
+      "IsFriendOfLinks.IsFriendOfHolds": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfHolds",
+        "kind": "formula",
+        "rule": "Mỗi is friend of links được coi là “friend of holds” nếu ít nhất một trong các điều kiện sau đúng: cờ “friend of stated here” được bật hoặc is friend of from is friend of links reversed count lớn hơn 0.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfStatedHere",
+            "label": "is friend of stated here"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfFromIsFriendOfLinksReversedCount",
+            "label": "is friend of from is friend of links reversed count"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Mỗi is friend of links được coi là “friend of holds” nếu ít nhất một trong các điều kiện sau đúng:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "cờ “friend of stated here” được bật"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "is friend of from is friend of links reversed count lớn hơn 0"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Nếu is friend of stated here hoặc is friend of from is friend of links reversed count lớn hơn 0 thì true()"
+      },
+      "IsFriendOfLinks.IsFriendOfIsConcluded": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfIsConcluded",
+        "kind": "formula",
+        "rule": "Mỗi is friend of links được coi là “friend of is concluded” nếu tất cả các điều kiện sau đều đúng: cờ “friend of holds” được bật và cờ “stated” không được bật.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfHolds",
+            "label": "is friend of holds"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Mỗi is friend of links được coi là “friend of is concluded” nếu tất cả các điều kiện sau đều đúng:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "cờ “friend of holds” được bật"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "cờ “stated” không được bật"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Nếu is friend of holds và không phải is stated thì true()"
+      },
+      "IsFriendOfLinks.SubjectLabel": {
+        "table": "IsFriendOfLinks",
+        "field": "SubjectLabel",
+        "kind": "lookup",
+        "rule": "Trường “subject label” của mỗi is friend of links là trường “name” của bản ghi liên kết qua trường “subject”.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Name",
+            "label": "name"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Name của bản ghi liên kết qua subject"
+      },
+      "IsFriendOfLinks.ObjectLabel": {
+        "table": "IsFriendOfLinks",
+        "field": "ObjectLabel",
+        "kind": "lookup",
+        "rule": "Trường “object label” của mỗi is friend of links là trường “name” của bản ghi liên kết qua trường “object”.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Name",
+            "label": "name"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Name của bản ghi liên kết qua object"
+      },
+      "IsFriendOfLinks.IsFriendOfIsStatedAndIn": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfIsStatedAndIn",
+        "kind": "formula",
+        "rule": "Mỗi is friend of links được coi là “friend of is stated and in” nếu tất cả các điều kiện sau đều đúng: cờ “stated” được bật và cờ “friend of is in” được bật.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfIsIn",
+            "label": "is friend of is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Mỗi is friend of links được coi là “friend of is stated and in” nếu tất cả các điều kiện sau đều đúng:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "cờ “stated” được bật"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "cờ “friend of is in” được bật"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated và is friend of is in"
+      },
+      "IsFriendOfLinks.ConclusionCount": {
+        "table": "IsFriendOfLinks",
+        "field": "ConclusionCount",
+        "kind": "formula",
+        "rule": "Trường “conclusion count” của mỗi is friend of links được xác định theo thứ tự ưu tiên sau:\n1. 1, nếu cờ “friend of is concluded” được bật;\n2. trong mọi trường hợp còn lại, 0.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfIsConcluded",
+            "label": "is friend of is concluded"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Trường “conclusion count” của mỗi is friend of links được xác định theo thứ tự ưu tiên sau:",
+          "cases": [
+            {
+              "value": "1",
+              "when": {
+                "kind": "leaf",
+                "text": "cờ “friend of is concluded” được bật"
+              }
+            },
+            {
+              "value": "0",
+              "when": null
+            }
+          ],
+          "children": null
+        },
+        "plain": "Nếu is friend of is concluded thì 1, nếu không thì 0"
+      },
+      "IsFriendOfLinks.StatedCount": {
+        "table": "IsFriendOfLinks",
+        "field": "StatedCount",
+        "kind": "formula",
+        "rule": "Trường “stated count” của mỗi is friend of links được xác định theo thứ tự ưu tiên sau:\n1. 1, nếu cờ “friend of is stated and in” được bật;\n2. trong mọi trường hợp còn lại, 0.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfIsStatedAndIn",
+            "label": "is friend of is stated and in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Trường “stated count” của mỗi is friend of links được xác định theo thứ tự ưu tiên sau:",
+          "cases": [
+            {
+              "value": "1",
+              "when": {
+                "kind": "leaf",
+                "text": "cờ “friend of is stated and in” được bật"
+              }
+            },
+            {
+              "value": "0",
+              "when": null
+            }
+          ],
+          "children": null
+        },
+        "plain": "Nếu is friend of is stated and in thì 1, nếu không thì 0"
+      },
       "IsSpouseOfLinks.Name": {
         "table": "IsSpouseOfLinks",
         "field": "Name",
@@ -110992,446 +112484,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           "children": null
         },
         "plain": "Nếu attends is stated and in thì 1, nếu không thì 0"
-      },
-      "IsFriendOfLinks.Name": {
-        "table": "IsFriendOfLinks",
-        "field": "Name",
-        "kind": "formula",
-        "rule": "Trường “name” của mỗi is friend of links được tính bằng subject label, tiếp theo là “ is friend of ”, tiếp theo là object label.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "SubjectLabel",
-            "label": "subject label"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "ObjectLabel",
-            "label": "object label"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject label nối với \" is friend of \" nối với object label"
-      },
-      "IsFriendOfLinks.IsFriendOfIsIn": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfIsIn",
-        "kind": "lookup",
-        "rule": "Trường “is friend of is in” của mỗi is friend of links có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “friend of is in”.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Reasoning",
-            "field": "IsFriendOfIsIn",
-            "label": "is friend of is in"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Reasoning",
-            "label": "reasoning"
-          },
-          {
-            "table": "Reasoning",
-            "field": "ReasoningId",
-            "label": "reasoning ID"
-          }
-        ],
-        "structure": null,
-        "plain": "Is friend of is in của bản ghi liên kết qua reasoning"
-      },
-      "IsFriendOfLinks.IsFriendOfStatedHere": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfStatedHere",
-        "kind": "formula",
-        "rule": "Mỗi is friend of links được coi là “friend of stated here” nếu tất cả các điều kiện sau đều đúng: cờ “stated” được bật và cờ “friend of is in” được bật.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfIsIn",
-            "label": "is friend of is in"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Mỗi is friend of links được coi là “friend of stated here” nếu tất cả các điều kiện sau đều đúng:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "cờ “stated” được bật"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "cờ “friend of is in” được bật"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Nếu is stated và is friend of is in thì true()"
-      },
-      "IsFriendOfLinks.SymmetricIsOn": {
-        "table": "IsFriendOfLinks",
-        "field": "SymmetricIsOn",
-        "kind": "lookup",
-        "rule": "Trường “symmetric is on” của mỗi is friend of links có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “on”.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Reasoning",
-            "field": "SymmetricIsOn",
-            "label": "symmetric is on"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Reasoning",
-            "label": "reasoning"
-          },
-          {
-            "table": "Reasoning",
-            "field": "ReasoningId",
-            "label": "reasoning ID"
-          }
-        ],
-        "structure": null,
-        "plain": "Symmetric is on của bản ghi liên kết qua reasoning"
-      },
-      "IsFriendOfLinks.IsFriendOfHoldsReversed": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfHoldsReversed",
-        "kind": "formula",
-        "rule": "Mỗi is friend of links được coi là “friend of holds reversed” nếu tất cả các điều kiện sau đều đúng: cờ “stated” được bật, cờ “friend of is in” được bật, cờ “symmetric is on” được bật và subject khác object.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfIsIn",
-            "label": "is friend of is in"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "SymmetricIsOn",
-            "label": "symmetric is on"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Mỗi is friend of links được coi là “friend of holds reversed” nếu tất cả các điều kiện sau đều đúng:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "cờ “stated” được bật"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "cờ “friend of is in” được bật"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "cờ “symmetric is on” được bật"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "subject khác object"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Nếu is stated, is friend of is in, symmetric is on và subject khác object thì true()"
-      },
-      "IsFriendOfLinks.IsFriendOfFromIsFriendOfLinksReversedCount": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfFromIsFriendOfLinksReversedCount",
-        "kind": "rollup",
-        "rule": "Trường “is friend of from is friend of links reversed count” của mỗi is friend of links là số lượng is friend of links liên quan đến is friend of links đó.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfHoldsReversed",
-            "label": "is friend of holds reversed"
-          }
-        ],
-        "structure": null,
-        "plain": "Số lượng is friend of links có object là subject, subject là object và is friend of holds reversed là true()"
-      },
-      "IsFriendOfLinks.IsFriendOfHolds": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfHolds",
-        "kind": "formula",
-        "rule": "Mỗi is friend of links được coi là “friend of holds” nếu ít nhất một trong các điều kiện sau đúng: cờ “friend of stated here” được bật hoặc is friend of from is friend of links reversed count lớn hơn 0.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfStatedHere",
-            "label": "is friend of stated here"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfFromIsFriendOfLinksReversedCount",
-            "label": "is friend of from is friend of links reversed count"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Mỗi is friend of links được coi là “friend of holds” nếu ít nhất một trong các điều kiện sau đúng:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "any",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "cờ “friend of stated here” được bật"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "is friend of from is friend of links reversed count lớn hơn 0"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Nếu is friend of stated here hoặc is friend of from is friend of links reversed count lớn hơn 0 thì true()"
-      },
-      "IsFriendOfLinks.IsFriendOfIsConcluded": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfIsConcluded",
-        "kind": "formula",
-        "rule": "Mỗi is friend of links được coi là “friend of is concluded” nếu tất cả các điều kiện sau đều đúng: cờ “friend of holds” được bật và cờ “stated” không được bật.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfHolds",
-            "label": "is friend of holds"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Mỗi is friend of links được coi là “friend of is concluded” nếu tất cả các điều kiện sau đều đúng:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "cờ “friend of holds” được bật"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "cờ “stated” không được bật"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Nếu is friend of holds và không phải is stated thì true()"
-      },
-      "IsFriendOfLinks.SubjectLabel": {
-        "table": "IsFriendOfLinks",
-        "field": "SubjectLabel",
-        "kind": "lookup",
-        "rule": "Trường “subject label” của mỗi is friend of links là trường “name” của bản ghi liên kết qua trường “subject”.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Individuals",
-            "field": "Name",
-            "label": "name"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "Individuals",
-            "field": "IndividualId",
-            "label": "individual ID"
-          }
-        ],
-        "structure": null,
-        "plain": "Name của bản ghi liên kết qua subject"
-      },
-      "IsFriendOfLinks.ObjectLabel": {
-        "table": "IsFriendOfLinks",
-        "field": "ObjectLabel",
-        "kind": "lookup",
-        "rule": "Trường “object label” của mỗi is friend of links là trường “name” của bản ghi liên kết qua trường “object”.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Individuals",
-            "field": "Name",
-            "label": "name"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "Individuals",
-            "field": "IndividualId",
-            "label": "individual ID"
-          }
-        ],
-        "structure": null,
-        "plain": "Name của bản ghi liên kết qua object"
-      },
-      "IsFriendOfLinks.IsFriendOfIsStatedAndIn": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfIsStatedAndIn",
-        "kind": "formula",
-        "rule": "Mỗi is friend of links được coi là “friend of is stated and in” nếu tất cả các điều kiện sau đều đúng: cờ “stated” được bật và cờ “friend of is in” được bật.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfIsIn",
-            "label": "is friend of is in"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Mỗi is friend of links được coi là “friend of is stated and in” nếu tất cả các điều kiện sau đều đúng:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "cờ “stated” được bật"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "cờ “friend of is in” được bật"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Is stated và is friend of is in"
-      },
-      "IsFriendOfLinks.ConclusionCount": {
-        "table": "IsFriendOfLinks",
-        "field": "ConclusionCount",
-        "kind": "formula",
-        "rule": "Trường “conclusion count” của mỗi is friend of links được xác định theo thứ tự ưu tiên sau:\n1. 1, nếu cờ “friend of is concluded” được bật;\n2. trong mọi trường hợp còn lại, 0.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfIsConcluded",
-            "label": "is friend of is concluded"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Trường “conclusion count” của mỗi is friend of links được xác định theo thứ tự ưu tiên sau:",
-          "cases": [
-            {
-              "value": "1",
-              "when": {
-                "kind": "leaf",
-                "text": "cờ “friend of is concluded” được bật"
-              }
-            },
-            {
-              "value": "0",
-              "when": null
-            }
-          ],
-          "children": null
-        },
-        "plain": "Nếu is friend of is concluded thì 1, nếu không thì 0"
-      },
-      "IsFriendOfLinks.StatedCount": {
-        "table": "IsFriendOfLinks",
-        "field": "StatedCount",
-        "kind": "formula",
-        "rule": "Trường “stated count” của mỗi is friend of links được xác định theo thứ tự ưu tiên sau:\n1. 1, nếu cờ “friend of is stated and in” được bật;\n2. trong mọi trường hợp còn lại, 0.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfIsStatedAndIn",
-            "label": "is friend of is stated and in"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Trường “stated count” của mỗi is friend of links được xác định theo thứ tự ưu tiên sau:",
-          "cases": [
-            {
-              "value": "1",
-              "when": {
-                "kind": "leaf",
-                "text": "cờ “friend of is stated and in” được bật"
-              }
-            },
-            {
-              "value": "0",
-              "when": null
-            }
-          ],
-          "children": null
-        },
-        "plain": "Nếu is friend of is stated and in thì 1, nếu không thì 0"
       },
       "IsGrandparentOfLinks.Name": {
         "table": "IsGrandparentOfLinks",
@@ -115016,9 +116068,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "nouns": {
       "Individuals": "individual",
       "IsParentOfLinks": "is parent of links",
+      "IsFriendOfLinks": "is friend of links",
       "IsSpouseOfLinks": "is spouse of links",
       "AttendsLinks": "attends link",
-      "IsFriendOfLinks": "is friend of links",
       "IsGrandparentOfLinks": "is grandparent of links",
       "IsSiblingOfLinks": "is sibling of links",
       "IsAncestorOfLinks": "is ancestor of links",
@@ -115976,6 +117028,32 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "若empty building class is in且is building且empty building count等于0,则true()"
       },
+      "Individuals.IsFriendOfAsSubjectCount": {
+        "table": "Individuals",
+        "field": "IsFriendOfAsSubjectCount",
+        "kind": "rollup",
+        "rule": "individual的“is friend of as subject count”为 individual的“is friend of links”中是“Friend of Holds”的数量。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfHolds",
+            "label": "is friend of holds"
+          }
+        ],
+        "structure": null,
+        "plain": "Subject为individual ID且is friend of holds为true()的“is friend of links”的数量"
+      },
       "Individuals.IsParentOfAsSubjectCount": {
         "table": "Individuals",
         "field": "IsParentOfAsSubjectCount",
@@ -116054,6 +117132,32 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Subject为individual ID且is spouse of holds为true()的“is spouse of links”的数量"
       },
+      "Individuals.IsFriendOfAsObjectCount": {
+        "table": "Individuals",
+        "field": "IsFriendOfAsObjectCount",
+        "kind": "rollup",
+        "rule": "individual的“is friend of as object count”为 individual的“is friend of links”中是“Friend of Holds”的数量。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfHolds",
+            "label": "is friend of holds"
+          }
+        ],
+        "structure": null,
+        "plain": "Object为individual ID且is friend of holds为true()的“is friend of links”的数量"
+      },
       "Individuals.IsParentOfAsObjectCount": {
         "table": "Individuals",
         "field": "IsParentOfAsObjectCount",
@@ -116084,13 +117188,18 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Individuals",
         "field": "IsPersonByDomain",
         "kind": "formula",
-        "rule": "当以下全部成立:标志“domain range is on”已设置且以下至少一项成立:is parent of as subject count大于0、is sibling of as subject count大于0、is spouse of as subject count大于0、is parent of as object count大于0、has address有值、has favorite color有值,或is juggler,接着是空字符串有值时,individual被视为“Person by Domain”。",
+        "rule": "当以下全部成立:标志“domain range is on”已设置且以下至少一项成立:is friend of as subject count大于0、is parent of as subject count大于0、is sibling of as subject count大于0、is spouse of as subject count大于0、is friend of as object count大于0、is parent of as object count大于0、has address有值、has favorite color有值,或is juggler,接着是空字符串有值时,individual被视为“Person by Domain”。",
         "mechanical": false,
         "refs": [
           {
             "table": "Individuals",
             "field": "DomainRangeIsOn",
             "label": "domain range is on"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsFriendOfAsSubjectCount",
+            "label": "is friend of as subject count"
           },
           {
             "table": "Individuals",
@@ -116106,6 +117215,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Individuals",
             "field": "IsSpouseOfAsSubjectCount",
             "label": "is spouse of as subject count"
+          },
+          {
+            "table": "Individuals",
+            "field": "IsFriendOfAsObjectCount",
+            "label": "is friend of as object count"
           },
           {
             "table": "Individuals",
@@ -116145,6 +117259,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
                   "children": [
                     {
                       "kind": "leaf",
+                      "text": "is friend of as subject count大于0"
+                    },
+                    {
+                      "kind": "leaf",
                       "text": "is parent of as subject count大于0"
                     },
                     {
@@ -116154,6 +117272,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
                     {
                       "kind": "leaf",
                       "text": "is spouse of as subject count大于0"
+                    },
+                    {
+                      "kind": "leaf",
+                      "text": "is friend of as object count大于0"
                     },
                     {
                       "kind": "leaf",
@@ -116177,7 +117299,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             }
           ]
         },
-        "plain": "Domain range is on且is parent of as subject count大于0、is sibling of as subject count大于0、is spouse of as subject count大于0、is parent of as object count大于0、has address不为\"\"、has favorite color不为\"\",或is juggler拼接\"\"不为\"\""
+        "plain": "Domain range is on且is friend of as subject count大于0、is parent of as subject count大于0、is sibling of as subject count大于0、is spouse of as subject count大于0、is friend of as object count大于0、is parent of as object count大于0、has address不为\"\"、has favorite color不为\"\",或is juggler拼接\"\"不为\"\""
       },
       "Individuals.IsPersonBySubclass": {
         "table": "Individuals",
@@ -117840,6 +118962,446 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "若is child of is stated and in,则1,否则0加若is parent of is stated and in,则1,否则0"
       },
+      "IsFriendOfLinks.Name": {
+        "table": "IsFriendOfLinks",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "is friend of links的“name”按 subject label,接着是“ is friend of ”,接着是object label 计算。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "SubjectLabel",
+            "label": "subject label"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "ObjectLabel",
+            "label": "object label"
+          }
+        ],
+        "structure": null,
+        "plain": "Subject label、\" is friend of \",拼接object label"
+      },
+      "IsFriendOfLinks.IsFriendOfIsIn": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfIsIn",
+        "kind": "lookup",
+        "rule": "is friend of links的“is friend of is in”在所关联的“reasoning”是“Friend of is in”时为真。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "IsFriendOfIsIn",
+            "label": "is friend of is in"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "所关联的“reasoning”的is friend of is in"
+      },
+      "IsFriendOfLinks.IsFriendOfStatedHere": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfStatedHere",
+        "kind": "formula",
+        "rule": "当以下全部成立:标志“stated”已设置且标志“friend of is in”已设置时,is friend of links被视为“Friend of Stated Here”。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfIsIn",
+            "label": "is friend of is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "当以下全部成立时,is friend of links被视为“Friend of Stated Here”:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "标志“stated”已设置"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "标志“friend of is in”已设置"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "若is stated且is friend of is in,则true()"
+      },
+      "IsFriendOfLinks.SymmetricIsOn": {
+        "table": "IsFriendOfLinks",
+        "field": "SymmetricIsOn",
+        "kind": "lookup",
+        "rule": "is friend of links的“symmetric is on”在所关联的“reasoning”是“On”时为真。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "SymmetricIsOn",
+            "label": "symmetric is on"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null,
+        "plain": "所关联的“reasoning”的symmetric is on"
+      },
+      "IsFriendOfLinks.IsFriendOfHoldsReversed": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfHoldsReversed",
+        "kind": "formula",
+        "rule": "当以下全部成立:标志“stated”已设置、标志“friend of is in”已设置、标志“symmetric is on”已设置,且subject不为object时,is friend of links被视为“Friend of Holds Reversed”。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfIsIn",
+            "label": "is friend of is in"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "SymmetricIsOn",
+            "label": "symmetric is on"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Object",
+            "label": "object"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "当以下全部成立时,is friend of links被视为“Friend of Holds Reversed”:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "标志“stated”已设置"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "标志“friend of is in”已设置"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "标志“symmetric is on”已设置"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "subject不为object"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "若is stated、is friend of is in、symmetric is on,且subject不为object,则true()"
+      },
+      "IsFriendOfLinks.IsFriendOfFromIsFriendOfLinksReversedCount": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfFromIsFriendOfLinksReversedCount",
+        "kind": "rollup",
+        "rule": "is friend of links的“is friend of from is friend of links reversed count”为 与is friend of links相关的“is friend of links”的数量。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfHoldsReversed",
+            "label": "is friend of holds reversed"
+          }
+        ],
+        "structure": null,
+        "plain": "Object为subject、subject为object,且is friend of holds reversed为true()的“is friend of links”的数量"
+      },
+      "IsFriendOfLinks.IsFriendOfHolds": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfHolds",
+        "kind": "formula",
+        "rule": "当以下至少一项成立:标志“friend of stated here”已设置或is friend of from is friend of links reversed count大于0时,is friend of links被视为“Friend of Holds”。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfStatedHere",
+            "label": "is friend of stated here"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfFromIsFriendOfLinksReversedCount",
+            "label": "is friend of from is friend of links reversed count"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "当以下任一成立时,is friend of links被视为“Friend of Holds”:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "标志“friend of stated here”已设置"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "is friend of from is friend of links reversed count大于0"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "若is friend of stated here或is friend of from is friend of links reversed count大于0,则true()"
+      },
+      "IsFriendOfLinks.IsFriendOfIsConcluded": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfIsConcluded",
+        "kind": "formula",
+        "rule": "当以下全部成立:标志“friend of holds”已设置且标志“stated”未设置时,is friend of links被视为“Friend of is Concluded”。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfHolds",
+            "label": "is friend of holds"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "当以下全部成立时,is friend of links被视为“Friend of is Concluded”:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "标志“friend of holds”已设置"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "标志“stated”未设置"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "若is friend of holds且并非is stated,则true()"
+      },
+      "IsFriendOfLinks.SubjectLabel": {
+        "table": "IsFriendOfLinks",
+        "field": "SubjectLabel",
+        "kind": "lookup",
+        "rule": "is friend of links的“subject label”是所关联的“subject”的“name”。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Name",
+            "label": "name"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          }
+        ],
+        "structure": null,
+        "plain": "所关联的“subject”的name"
+      },
+      "IsFriendOfLinks.ObjectLabel": {
+        "table": "IsFriendOfLinks",
+        "field": "ObjectLabel",
+        "kind": "lookup",
+        "rule": "is friend of links的“object label”是所关联的“object”的“name”。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "Name",
+            "label": "name"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "Object",
+            "label": "object"
+          },
+          {
+            "table": "Individuals",
+            "field": "IndividualId",
+            "label": "individual ID"
+          }
+        ],
+        "structure": null,
+        "plain": "所关联的“object”的name"
+      },
+      "IsFriendOfLinks.IsFriendOfIsStatedAndIn": {
+        "table": "IsFriendOfLinks",
+        "field": "IsFriendOfIsStatedAndIn",
+        "kind": "formula",
+        "rule": "当以下全部成立:标志“stated”已设置且标志“friend of is in”已设置时,is friend of links被视为“Friend of is Stated and in”。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsStated",
+            "label": "is stated"
+          },
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfIsIn",
+            "label": "is friend of is in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "当以下全部成立时,is friend of links被视为“Friend of is Stated and in”:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "标志“stated”已设置"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "标志“friend of is in”已设置"
+                }
+              ]
+            }
+          ]
+        },
+        "plain": "Is stated且is friend of is in"
+      },
+      "IsFriendOfLinks.ConclusionCount": {
+        "table": "IsFriendOfLinks",
+        "field": "ConclusionCount",
+        "kind": "formula",
+        "rule": "Is friend of links的“conclusion count”按以下优先级确定:\n1. 当标志“friend of is concluded”已设置时,取 1;\n2. 其余情况取 0。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfIsConcluded",
+            "label": "is friend of is concluded"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Is friend of links的“conclusion count”按以下优先级确定:",
+          "cases": [
+            {
+              "value": "1",
+              "when": {
+                "kind": "leaf",
+                "text": "标志“friend of is concluded”已设置"
+              }
+            },
+            {
+              "value": "0",
+              "when": null
+            }
+          ],
+          "children": null
+        },
+        "plain": "若is friend of is concluded,则1,否则0"
+      },
+      "IsFriendOfLinks.StatedCount": {
+        "table": "IsFriendOfLinks",
+        "field": "StatedCount",
+        "kind": "formula",
+        "rule": "Is friend of links的“stated count”按以下优先级确定:\n1. 当标志“friend of is stated and in”已设置时,取 1;\n2. 其余情况取 0。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "IsFriendOfLinks",
+            "field": "IsFriendOfIsStatedAndIn",
+            "label": "is friend of is stated and in"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "Is friend of links的“stated count”按以下优先级确定:",
+          "cases": [
+            {
+              "value": "1",
+              "when": {
+                "kind": "leaf",
+                "text": "标志“friend of is stated and in”已设置"
+              }
+            },
+            {
+              "value": "0",
+              "when": null
+            }
+          ],
+          "children": null
+        },
+        "plain": "若is friend of is stated and in,则1,否则0"
+      },
       "IsSpouseOfLinks.Name": {
         "table": "IsSpouseOfLinks",
         "field": "Name",
@@ -118616,446 +120178,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           "children": null
         },
         "plain": "若attends is stated and in,则1,否则0"
-      },
-      "IsFriendOfLinks.Name": {
-        "table": "IsFriendOfLinks",
-        "field": "Name",
-        "kind": "formula",
-        "rule": "is friend of links的“name”按 subject label,接着是“ is friend of ”,接着是object label 计算。",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "SubjectLabel",
-            "label": "subject label"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "ObjectLabel",
-            "label": "object label"
-          }
-        ],
-        "structure": null,
-        "plain": "Subject label、\" is friend of \",拼接object label"
-      },
-      "IsFriendOfLinks.IsFriendOfIsIn": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfIsIn",
-        "kind": "lookup",
-        "rule": "is friend of links的“is friend of is in”在所关联的“reasoning”是“Friend of is in”时为真。",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Reasoning",
-            "field": "IsFriendOfIsIn",
-            "label": "is friend of is in"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Reasoning",
-            "label": "reasoning"
-          },
-          {
-            "table": "Reasoning",
-            "field": "ReasoningId",
-            "label": "reasoning ID"
-          }
-        ],
-        "structure": null,
-        "plain": "所关联的“reasoning”的is friend of is in"
-      },
-      "IsFriendOfLinks.IsFriendOfStatedHere": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfStatedHere",
-        "kind": "formula",
-        "rule": "当以下全部成立:标志“stated”已设置且标志“friend of is in”已设置时,is friend of links被视为“Friend of Stated Here”。",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfIsIn",
-            "label": "is friend of is in"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "当以下全部成立时,is friend of links被视为“Friend of Stated Here”:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "标志“stated”已设置"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "标志“friend of is in”已设置"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "若is stated且is friend of is in,则true()"
-      },
-      "IsFriendOfLinks.SymmetricIsOn": {
-        "table": "IsFriendOfLinks",
-        "field": "SymmetricIsOn",
-        "kind": "lookup",
-        "rule": "is friend of links的“symmetric is on”在所关联的“reasoning”是“On”时为真。",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Reasoning",
-            "field": "SymmetricIsOn",
-            "label": "symmetric is on"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Reasoning",
-            "label": "reasoning"
-          },
-          {
-            "table": "Reasoning",
-            "field": "ReasoningId",
-            "label": "reasoning ID"
-          }
-        ],
-        "structure": null,
-        "plain": "所关联的“reasoning”的symmetric is on"
-      },
-      "IsFriendOfLinks.IsFriendOfHoldsReversed": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfHoldsReversed",
-        "kind": "formula",
-        "rule": "当以下全部成立:标志“stated”已设置、标志“friend of is in”已设置、标志“symmetric is on”已设置,且subject不为object时,is friend of links被视为“Friend of Holds Reversed”。",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfIsIn",
-            "label": "is friend of is in"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "SymmetricIsOn",
-            "label": "symmetric is on"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Object",
-            "label": "object"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "当以下全部成立时,is friend of links被视为“Friend of Holds Reversed”:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "标志“stated”已设置"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "标志“friend of is in”已设置"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "标志“symmetric is on”已设置"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "subject不为object"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "若is stated、is friend of is in、symmetric is on,且subject不为object,则true()"
-      },
-      "IsFriendOfLinks.IsFriendOfFromIsFriendOfLinksReversedCount": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfFromIsFriendOfLinksReversedCount",
-        "kind": "rollup",
-        "rule": "is friend of links的“is friend of from is friend of links reversed count”为 与is friend of links相关的“is friend of links”的数量。",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfHoldsReversed",
-            "label": "is friend of holds reversed"
-          }
-        ],
-        "structure": null,
-        "plain": "Object为subject、subject为object,且is friend of holds reversed为true()的“is friend of links”的数量"
-      },
-      "IsFriendOfLinks.IsFriendOfHolds": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfHolds",
-        "kind": "formula",
-        "rule": "当以下至少一项成立:标志“friend of stated here”已设置或is friend of from is friend of links reversed count大于0时,is friend of links被视为“Friend of Holds”。",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfStatedHere",
-            "label": "is friend of stated here"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfFromIsFriendOfLinksReversedCount",
-            "label": "is friend of from is friend of links reversed count"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "当以下任一成立时,is friend of links被视为“Friend of Holds”:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "any",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "标志“friend of stated here”已设置"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "is friend of from is friend of links reversed count大于0"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "若is friend of stated here或is friend of from is friend of links reversed count大于0,则true()"
-      },
-      "IsFriendOfLinks.IsFriendOfIsConcluded": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfIsConcluded",
-        "kind": "formula",
-        "rule": "当以下全部成立:标志“friend of holds”已设置且标志“stated”未设置时,is friend of links被视为“Friend of is Concluded”。",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfHolds",
-            "label": "is friend of holds"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "当以下全部成立时,is friend of links被视为“Friend of is Concluded”:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "标志“friend of holds”已设置"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "标志“stated”未设置"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "若is friend of holds且并非is stated,则true()"
-      },
-      "IsFriendOfLinks.SubjectLabel": {
-        "table": "IsFriendOfLinks",
-        "field": "SubjectLabel",
-        "kind": "lookup",
-        "rule": "is friend of links的“subject label”是所关联的“subject”的“name”。",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Individuals",
-            "field": "Name",
-            "label": "name"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Subject",
-            "label": "subject"
-          },
-          {
-            "table": "Individuals",
-            "field": "IndividualId",
-            "label": "individual ID"
-          }
-        ],
-        "structure": null,
-        "plain": "所关联的“subject”的name"
-      },
-      "IsFriendOfLinks.ObjectLabel": {
-        "table": "IsFriendOfLinks",
-        "field": "ObjectLabel",
-        "kind": "lookup",
-        "rule": "is friend of links的“object label”是所关联的“object”的“name”。",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Individuals",
-            "field": "Name",
-            "label": "name"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "Object",
-            "label": "object"
-          },
-          {
-            "table": "Individuals",
-            "field": "IndividualId",
-            "label": "individual ID"
-          }
-        ],
-        "structure": null,
-        "plain": "所关联的“object”的name"
-      },
-      "IsFriendOfLinks.IsFriendOfIsStatedAndIn": {
-        "table": "IsFriendOfLinks",
-        "field": "IsFriendOfIsStatedAndIn",
-        "kind": "formula",
-        "rule": "当以下全部成立:标志“stated”已设置且标志“friend of is in”已设置时,is friend of links被视为“Friend of is Stated and in”。",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsStated",
-            "label": "is stated"
-          },
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfIsIn",
-            "label": "is friend of is in"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "当以下全部成立时,is friend of links被视为“Friend of is Stated and in”:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "标志“stated”已设置"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "标志“friend of is in”已设置"
-                }
-              ]
-            }
-          ]
-        },
-        "plain": "Is stated且is friend of is in"
-      },
-      "IsFriendOfLinks.ConclusionCount": {
-        "table": "IsFriendOfLinks",
-        "field": "ConclusionCount",
-        "kind": "formula",
-        "rule": "Is friend of links的“conclusion count”按以下优先级确定:\n1. 当标志“friend of is concluded”已设置时,取 1;\n2. 其余情况取 0。",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfIsConcluded",
-            "label": "is friend of is concluded"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Is friend of links的“conclusion count”按以下优先级确定:",
-          "cases": [
-            {
-              "value": "1",
-              "when": {
-                "kind": "leaf",
-                "text": "标志“friend of is concluded”已设置"
-              }
-            },
-            {
-              "value": "0",
-              "when": null
-            }
-          ],
-          "children": null
-        },
-        "plain": "若is friend of is concluded,则1,否则0"
-      },
-      "IsFriendOfLinks.StatedCount": {
-        "table": "IsFriendOfLinks",
-        "field": "StatedCount",
-        "kind": "formula",
-        "rule": "Is friend of links的“stated count”按以下优先级确定:\n1. 当标志“friend of is stated and in”已设置时,取 1;\n2. 其余情况取 0。",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "IsFriendOfLinks",
-            "field": "IsFriendOfIsStatedAndIn",
-            "label": "is friend of is stated and in"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "Is friend of links的“stated count”按以下优先级确定:",
-          "cases": [
-            {
-              "value": "1",
-              "when": {
-                "kind": "leaf",
-                "text": "标志“friend of is stated and in”已设置"
-              }
-            },
-            {
-              "value": "0",
-              "when": null
-            }
-          ],
-          "children": null
-        },
-        "plain": "若is friend of is stated and in,则1,否则0"
       },
       "IsGrandparentOfLinks.Name": {
         "table": "IsGrandparentOfLinks",
@@ -122640,9 +123762,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "nouns": {
       "Individuals": "individual",
       "IsParentOfLinks": "is parent of links",
+      "IsFriendOfLinks": "is friend of links",
       "IsSpouseOfLinks": "is spouse of links",
       "AttendsLinks": "attends link",
-      "IsFriendOfLinks": "is friend of links",
       "IsGrandparentOfLinks": "is grandparent of links",
       "IsSiblingOfLinks": "is sibling of links",
       "IsAncestorOfLinks": "is ancestor of links",
@@ -122662,4 +123784,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ClassDefinitions": "class definition"
     }
   }
-}, stamp: "449ae3dce5c2d204" };
+}, stamp: "f8e825fc26a1b786" };

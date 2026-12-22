@@ -27,9 +27,9 @@ DROP VIEW IF EXISTS vw_is_classmate_of_links CASCADE;
 DROP VIEW IF EXISTS vw_is_ancestor_of_links CASCADE;
 DROP VIEW IF EXISTS vw_is_sibling_of_links CASCADE;
 DROP VIEW IF EXISTS vw_is_grandparent_of_links CASCADE;
-DROP VIEW IF EXISTS vw_is_friend_of_links CASCADE;
 DROP VIEW IF EXISTS vw_attends_links CASCADE;
 DROP VIEW IF EXISTS vw_is_spouse_of_links CASCADE;
+DROP VIEW IF EXISTS vw_is_friend_of_links CASCADE;
 DROP VIEW IF EXISTS vw_is_parent_of_links CASCADE;
 DROP VIEW IF EXISTS vw_individuals CASCADE;
 
@@ -81,9 +81,11 @@ SELECT
   calc_individuals_empty_building_count(t.individual_id) AS empty_building_count,-- How many attends facts to it hold: what EmptyBuilding is defined by.
   calc_individuals_empty_building_class_is_in(t.individual_id) AS empty_building_class_is_in,-- Whether the class EmptyBuilding is part of the ontology.
   calc_individuals_is_empty_building(t.individual_id) AS is_empty_building,     -- TRUE when this individual is what EmptyBuilding is defined as (closed world: counted over the facts in hand).
+  calc_individuals_is_friend_of_as_subject_count(t.individual_id) AS is_friend_of_as_subject_count,-- How many isFriendOf facts hold with this individual as their subject.
   calc_individuals_is_parent_of_as_subject_count(t.individual_id) AS is_parent_of_as_subject_count,-- How many isParentOf facts hold with this individual as their subject.
   calc_individuals_is_sibling_of_as_subject_count(t.individual_id) AS is_sibling_of_as_subject_count,-- How many isSiblingOf facts hold with this individual as their subject.
   calc_individuals_is_spouse_of_as_subject_count(t.individual_id) AS is_spouse_of_as_subject_count,-- How many isSpouseOf facts hold with this individual as their subject.
+  calc_individuals_is_friend_of_as_object_count(t.individual_id) AS is_friend_of_as_object_count,-- How many isFriendOf facts hold with this individual as their object.
   calc_individuals_is_parent_of_as_object_count(t.individual_id) AS is_parent_of_as_object_count,-- How many isParentOf facts hold with this individual as their object.
   calc_individuals_is_person_by_domain(t.individual_id) AS is_person_by_domain, -- TRUE when a property whose domain or range is Person is said of, or links to, this individual, and the Domain and range rule is on.
   calc_individuals_is_person_by_subclass(t.individual_id) AS is_person_by_subclass,-- TRUE when this individual is of a class that is a kind of Person, and the Subclass rule is on.
@@ -144,6 +146,33 @@ SELECT
 FROM is_parent_of_links t;
 
 -- ----------------------------------------------------------------------------
+-- vw_is_friend_of_links: isFriendOf: one row per pair it links.
+-- Combines base table columns with calculated/lookup/aggregation fields.
+-- ----------------------------------------------------------------------------
+DROP VIEW IF EXISTS vw_is_friend_of_links CASCADE;
+CREATE VIEW vw_is_friend_of_links WITH (security_invoker = ON) AS
+SELECT
+  t.is_friend_of_links_id,
+  calc_is_friend_of_links_name(t.is_friend_of_links_id) AS name,                -- The row in words.
+  t.subject,
+  t.object,
+  t.is_stated,
+  t.reasoning,                                                                  -- The row of Reasoning this row reads its switches from.
+  calc_is_friend_of_links_is_friend_of_is_in(t.is_friend_of_links_id) AS is_friend_of_is_in,-- Whether isFriendOf is part of the ontology.
+  calc_is_friend_of_links_is_friend_of_stated_here(t.is_friend_of_links_id) AS is_friend_of_stated_here,-- TRUE when this row states isFriendOf from Subject to Object.
+  calc_is_friend_of_links_symmetric_is_on(t.is_friend_of_links_id) AS symmetric_is_on,-- Whether the rule is switched on. Symmetric: a fact of a symmetric property holds both ways.
+  calc_is_friend_of_links_is_friend_of_holds_reversed(t.is_friend_of_links_id) AS is_friend_of_holds_reversed,-- TRUE when this row makes isFriendOf true from Object to Subject: stated, or concluded by the rules symmetric.
+  calc_is_friend_of_links_is_friend_of_from_is_friend_of_links_re(t.is_friend_of_links_id) AS is_friend_of_from_is_friend_of_links_reversed_count,-- How many rows of IsFriendOfLinks make isFriendOf true between this row's two ends.
+  calc_is_friend_of_links_is_friend_of_holds(t.is_friend_of_links_id) AS is_friend_of_holds,-- TRUE when isFriendOf holds from Subject to Object: stated here, or made true by a row of another table.
+  calc_is_friend_of_links_is_friend_of_is_concluded(t.is_friend_of_links_id) AS is_friend_of_is_concluded,-- TRUE when isFriendOf holds on this row and nobody stated it: a conclusion.
+  calc_is_friend_of_links_subject_label(t.is_friend_of_links_id) AS subject_label,-- The name of the individual the row begins at.
+  calc_is_friend_of_links_object_label(t.is_friend_of_links_id) AS object_label,-- The name of the individual the row ends at.
+  calc_is_friend_of_links_is_friend_of_is_stated_and_in(t.is_friend_of_links_id) AS is_friend_of_is_stated_and_in,-- TRUE when this row states isFriendOf and isFriendOf is part of the ontology.
+  calc_is_friend_of_links_conclusion_count(t.is_friend_of_links_id) AS conclusion_count,-- How many conclusions are counted on this row.
+  calc_is_friend_of_links_stated_count(t.is_friend_of_links_id) AS stated_count -- How many facts this row states.
+FROM is_friend_of_links t;
+
+-- ----------------------------------------------------------------------------
 -- vw_is_spouse_of_links: isSpouseOf: one row per pair it links.
 -- Combines base table columns with calculated/lookup/aggregation fields.
 -- ----------------------------------------------------------------------------
@@ -194,33 +223,6 @@ SELECT
   calc_attends_links_conclusion_count(t.attends_links_id) AS conclusion_count,  -- How many conclusions are counted on this row.
   calc_attends_links_stated_count(t.attends_links_id) AS stated_count           -- How many facts this row states.
 FROM attends_links t;
-
--- ----------------------------------------------------------------------------
--- vw_is_friend_of_links: isFriendOf: one row per pair it links.
--- Combines base table columns with calculated/lookup/aggregation fields.
--- ----------------------------------------------------------------------------
-DROP VIEW IF EXISTS vw_is_friend_of_links CASCADE;
-CREATE VIEW vw_is_friend_of_links WITH (security_invoker = ON) AS
-SELECT
-  t.is_friend_of_links_id,
-  calc_is_friend_of_links_name(t.is_friend_of_links_id) AS name,                -- The row in words.
-  t.subject,
-  t.object,
-  t.is_stated,
-  t.reasoning,                                                                  -- The row of Reasoning this row reads its switches from.
-  calc_is_friend_of_links_is_friend_of_is_in(t.is_friend_of_links_id) AS is_friend_of_is_in,-- Whether isFriendOf is part of the ontology.
-  calc_is_friend_of_links_is_friend_of_stated_here(t.is_friend_of_links_id) AS is_friend_of_stated_here,-- TRUE when this row states isFriendOf from Subject to Object.
-  calc_is_friend_of_links_symmetric_is_on(t.is_friend_of_links_id) AS symmetric_is_on,-- Whether the rule is switched on. Symmetric: a fact of a symmetric property holds both ways.
-  calc_is_friend_of_links_is_friend_of_holds_reversed(t.is_friend_of_links_id) AS is_friend_of_holds_reversed,-- TRUE when this row makes isFriendOf true from Object to Subject: stated, or concluded by the rules symmetric.
-  calc_is_friend_of_links_is_friend_of_from_is_friend_of_links_re(t.is_friend_of_links_id) AS is_friend_of_from_is_friend_of_links_reversed_count,-- How many rows of IsFriendOfLinks make isFriendOf true between this row's two ends.
-  calc_is_friend_of_links_is_friend_of_holds(t.is_friend_of_links_id) AS is_friend_of_holds,-- TRUE when isFriendOf holds from Subject to Object: stated here, or made true by a row of another table.
-  calc_is_friend_of_links_is_friend_of_is_concluded(t.is_friend_of_links_id) AS is_friend_of_is_concluded,-- TRUE when isFriendOf holds on this row and nobody stated it: a conclusion.
-  calc_is_friend_of_links_subject_label(t.is_friend_of_links_id) AS subject_label,-- The name of the individual the row begins at.
-  calc_is_friend_of_links_object_label(t.is_friend_of_links_id) AS object_label,-- The name of the individual the row ends at.
-  calc_is_friend_of_links_is_friend_of_is_stated_and_in(t.is_friend_of_links_id) AS is_friend_of_is_stated_and_in,-- TRUE when this row states isFriendOf and isFriendOf is part of the ontology.
-  calc_is_friend_of_links_conclusion_count(t.is_friend_of_links_id) AS conclusion_count,-- How many conclusions are counted on this row.
-  calc_is_friend_of_links_stated_count(t.is_friend_of_links_id) AS stated_count -- How many facts this row states.
-FROM is_friend_of_links t;
 
 -- ----------------------------------------------------------------------------
 -- vw_is_grandparent_of_links: isGrandparentOf: one row per pair it links.
@@ -740,12 +742,12 @@ SELECT DISTINCT ON (s, o) s AS subject, o AS object, source_table, source_id, in
  WHERE s IS NOT NULL AND s::text <> '' AND o IS NOT NULL AND o::text <> ''
  ORDER BY s, o, erb_rank, source_table, source_id;
 
--- vw_is_spouse_of_links_inferred: isSpouseOf (ERBTables IsSpouseOfLinks: relationship; symmetric)
-DROP VIEW IF EXISTS vw_is_spouse_of_links_inferred CASCADE;
-CREATE VIEW vw_is_spouse_of_links_inferred WITH (security_invoker = ON) AS
+-- vw_is_friend_of_links_inferred: isFriendOf (ERBTables IsFriendOfLinks: relationship; symmetric)
+DROP VIEW IF EXISTS vw_is_friend_of_links_inferred CASCADE;
+CREATE VIEW vw_is_friend_of_links_inferred WITH (security_invoker = ON) AS
 WITH facts AS (
-    SELECT v.subject AS s, v.object AS o, 'IsSpouseOfLinks'::text AS source_table, v.is_spouse_of_links_id::text AS source_id, 'stated'::text AS inferred_by, 1 AS erb_rank
-      FROM vw_is_spouse_of_links v WHERE v.is_stated IS TRUE
+    SELECT v.subject AS s, v.object AS o, 'IsFriendOfLinks'::text AS source_table, v.is_friend_of_links_id::text AS source_id, 'stated'::text AS inferred_by, 1 AS erb_rank
+      FROM vw_is_friend_of_links v WHERE v.is_stated IS TRUE
 ), every_fact AS (
     SELECT s, o, source_table, source_id, inferred_by, erb_rank FROM facts
     UNION ALL
@@ -756,12 +758,12 @@ SELECT DISTINCT ON (s, o) s AS subject, o AS object, source_table, source_id, in
  WHERE s IS NOT NULL AND s::text <> '' AND o IS NOT NULL AND o::text <> ''
  ORDER BY s, o, erb_rank, source_table, source_id;
 
--- vw_is_friend_of_links_inferred: isFriendOf (ERBTables IsFriendOfLinks: relationship; symmetric)
-DROP VIEW IF EXISTS vw_is_friend_of_links_inferred CASCADE;
-CREATE VIEW vw_is_friend_of_links_inferred WITH (security_invoker = ON) AS
+-- vw_is_spouse_of_links_inferred: isSpouseOf (ERBTables IsSpouseOfLinks: relationship; symmetric)
+DROP VIEW IF EXISTS vw_is_spouse_of_links_inferred CASCADE;
+CREATE VIEW vw_is_spouse_of_links_inferred WITH (security_invoker = ON) AS
 WITH facts AS (
-    SELECT v.subject AS s, v.object AS o, 'IsFriendOfLinks'::text AS source_table, v.is_friend_of_links_id::text AS source_id, 'stated'::text AS inferred_by, 1 AS erb_rank
-      FROM vw_is_friend_of_links v WHERE v.is_stated IS TRUE
+    SELECT v.subject AS s, v.object AS o, 'IsSpouseOfLinks'::text AS source_table, v.is_spouse_of_links_id::text AS source_id, 'stated'::text AS inferred_by, 1 AS erb_rank
+      FROM vw_is_spouse_of_links v WHERE v.is_stated IS TRUE
 ), every_fact AS (
     SELECT s, o, source_table, source_id, inferred_by, erb_rank FROM facts
     UNION ALL

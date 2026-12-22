@@ -28,7 +28,7 @@ a courthouse, who teaches whom).
   "description": "One or two sentences a person reads before picking this town.",
   "source": "Where the story is from and why it is free to use (e.g. Brothers Grimm, 1819, public domain).",
 
-  "classes":    [{ "id": "Teacher", "label": "Teacher", "subClassOf": "Person" }, { "id": "Library", "label": "Library", "subClassOf": "Building" }],
+  "classes":    [{ "id": "Teacher", "label": "Teacher", "subClassOf": "Person" }, { "id": "Library", "label": "Library", "subClassOf": "Building", "disjointWith": ["Person"] }],
   "properties": [{ "id": "teaches", "label": "teaches", "kind": "link" }],
 
   "individuals": [
@@ -138,6 +138,13 @@ then `["MsCarter", "isA", "Teacher"]` is enough for her to be a person and `["To
 for the bandstand to be a building, with the Subclass rule on. Most people need nothing stated at all: a property
 that is said of a Person (`hasAddress`, `hasFavoriteColor`, `isJuggler`, `isSiblingOf`) or of a Student concludes it
 with the Domain and range rule on. A building nobody attends is an Empty building (a school is a building).
+
+**Classes that share no member (`disjointWith`).** A class may list the classes (the platform's or the town's) that
+nothing is a member of together with it (`owl:disjointWith`, a column `DisjointWith` of `Things`). With the Disjoint rule
+on, anything that is, stated or concluded, a member of two of them is a contradiction: counted, listed with the
+others, and drawn where the world shows contradictions. Stating that a person is friend of a ward concludes the ward
+is a Person (`isFriendOf` has the domain and range Person), and a Ward is disjoint with Person, so the world says so.
+Say it from either end; a pair said from both is one check.
 
 | Property | Object | What it does |
 | --- | --- | --- |

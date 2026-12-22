@@ -67,9 +67,11 @@ const individualsFieldTypes = {
     empty_building_count: "*int",
     empty_building_class_is_in: "*bool",
     is_empty_building: "*bool",
+    is_friend_of_as_subject_count: "*int",
     is_parent_of_as_subject_count: "*int",
     is_sibling_of_as_subject_count: "*int",
     is_spouse_of_as_subject_count: "*int",
+    is_friend_of_as_object_count: "*int",
     is_parent_of_as_object_count: "*int",
     is_person_by_domain: "*bool",
     is_person_by_subclass: "*bool",
@@ -160,9 +162,9 @@ export function calcIndividualsIsEmptyBuilding(tc) {
 }
 /** Computes the IsPersonByDomain calculated field.
  *  TRUE when a property whose domain or range is Person is said of, or links to, this individual, and the Domain and range rule is on.
- *  Formula: =AND({{DomainRangeIsOn}}, OR({{IsParentOfAsSubjectCount}} > 0, {{IsSiblingOfAsSubjectCount}} > 0, {{IsSpouseOfAsSubjectCount}} > 0, {{IsParentOfAsObjectCount}} > 0, {{HasAddress}} <> "", {{HasFavoriteColor}} <> "", CONCAT({{IsJuggler}}, "") <> "")) */
+ *  Formula: =AND({{DomainRangeIsOn}}, OR({{IsFriendOfAsSubjectCount}} > 0, {{IsParentOfAsSubjectCount}} > 0, {{IsSiblingOfAsSubjectCount}} > 0, {{IsSpouseOfAsSubjectCount}} > 0, {{IsFriendOfAsObjectCount}} > 0, {{IsParentOfAsObjectCount}} > 0, {{HasAddress}} <> "", {{HasFavoriteColor}} <> "", CONCAT({{IsJuggler}}, "") <> "")) */
 export function calcIndividualsIsPersonByDomain(tc) {
-    return toBoolPtr(erbAnd(erbBool3(vBool(tc.domain_range_is_on)), erbBool3(erbOr(erbBool3(erbCmp(vInt(tc.is_parent_of_as_subject_count), ">", vI(0))), erbBool3(erbCmp(vInt(tc.is_sibling_of_as_subject_count), ">", vI(0))), erbBool3(erbCmp(vInt(tc.is_spouse_of_as_subject_count), ">", vI(0))), erbBool3(erbCmp(vInt(tc.is_parent_of_as_object_count), ">", vI(0))), erbBool3(erbIsNotBlank(vStr(tc.has_address))), erbBool3(erbIsNotBlank(vStr(tc.has_favorite_color))), erbBool3(erbIsNotBlank(erbConcat(erbText(vBool(tc.is_juggler)), vS(""))))))));
+    return toBoolPtr(erbAnd(erbBool3(vBool(tc.domain_range_is_on)), erbBool3(erbOr(erbBool3(erbCmp(vInt(tc.is_friend_of_as_subject_count), ">", vI(0))), erbBool3(erbCmp(vInt(tc.is_parent_of_as_subject_count), ">", vI(0))), erbBool3(erbCmp(vInt(tc.is_sibling_of_as_subject_count), ">", vI(0))), erbBool3(erbCmp(vInt(tc.is_spouse_of_as_subject_count), ">", vI(0))), erbBool3(erbCmp(vInt(tc.is_friend_of_as_object_count), ">", vI(0))), erbBool3(erbCmp(vInt(tc.is_parent_of_as_object_count), ">", vI(0))), erbBool3(erbIsNotBlank(vStr(tc.has_address))), erbBool3(erbIsNotBlank(vStr(tc.has_favorite_color))), erbBool3(erbIsNotBlank(erbConcat(erbText(vBool(tc.is_juggler)), vS(""))))))));
 }
 /** Computes the IsPersonBySubclass calculated field.
  *  TRUE when this individual is of a class that is a kind of Person, and the Subclass rule is on.
@@ -433,6 +435,94 @@ export function computeIsParentOfLinks(tc) {
 export function loadIsParentOfLinksRows(file) {
     return loadRows(file, { fields: isParentOfLinksFieldTypes });
 }
+const isFriendOfLinksFieldTypes = {
+    is_friend_of_links_id: "*string",
+    name: "*string",
+    subject: "*string",
+    object: "*string",
+    is_stated: "*bool",
+    reasoning: "*string",
+    is_friend_of_is_in: "*bool",
+    is_friend_of_stated_here: "*bool",
+    symmetric_is_on: "*bool",
+    is_friend_of_holds_reversed: "*bool",
+    is_friend_of_from_is_friend_of_links_reversed_count: "*int",
+    is_friend_of_holds: "*bool",
+    is_friend_of_is_concluded: "*bool",
+    subject_label: "*string",
+    object_label: "*string",
+    is_friend_of_is_stated_and_in: "*bool",
+    conclusion_count: "*int",
+    stated_count: "*int",
+};
+/** Computes the Name calculated field.
+ *  The row in words.
+ *  Formula: =CONCAT({{SubjectLabel}}, " is friend of ", {{ObjectLabel}}) */
+export function calcIsFriendOfLinksName(tc) {
+    return toStringPtr(erbConcat(erbText(vStr(tc.subject_label)), vS(" is friend of "), erbText(vStr(tc.object_label))));
+}
+/** Computes the IsFriendOfStatedHere calculated field.
+ *  TRUE when this row states isFriendOf from Subject to Object.
+ *  Formula: =IF(AND({{IsStated}}, {{IsFriendOfIsIn}}), TRUE()) */
+export function calcIsFriendOfLinksIsFriendOfStatedHere(tc) {
+    return toBoolPtr(erbIf(erbBool3(erbAnd(erbIsTrue(vBool(tc.is_stated)), erbBool3(vBool(tc.is_friend_of_is_in)))), () => vB(true), () => Null));
+}
+/** Computes the IsFriendOfHoldsReversed calculated field.
+ *  TRUE when this row makes isFriendOf true from Object to Subject: stated, or concluded by the rules symmetric.
+ *  Formula: =IF(AND({{IsStated}}, {{IsFriendOfIsIn}}, {{SymmetricIsOn}}, {{Subject}} <> {{Object}}), TRUE()) */
+export function calcIsFriendOfLinksIsFriendOfHoldsReversed(tc) {
+    return toBoolPtr(erbIf(erbBool3(erbAnd(erbIsTrue(vBool(tc.is_stated)), erbBool3(vBool(tc.is_friend_of_is_in)), erbBool3(vBool(tc.symmetric_is_on)), erbBool3(erbNe(erbNullif(vStr(tc.subject)), erbNullif(vStr(tc.object)))))), () => vB(true), () => Null));
+}
+/** Computes the IsFriendOfHolds calculated field.
+ *  TRUE when isFriendOf holds from Subject to Object: stated here, or made true by a row of another table.
+ *  Formula: =IF(OR({{IsFriendOfStatedHere}}, {{IsFriendOfFromIsFriendOfLinksReversedCount}} > 0), TRUE()) */
+export function calcIsFriendOfLinksIsFriendOfHolds(tc) {
+    return toBoolPtr(erbIf(erbBool3(erbOr(erbBool3(vBool(tc.is_friend_of_stated_here)), erbBool3(erbCmp(vInt(tc.is_friend_of_from_is_friend_of_links_reversed_count), ">", vI(0))))), () => vB(true), () => Null));
+}
+/** Computes the IsFriendOfIsConcluded calculated field.
+ *  TRUE when isFriendOf holds on this row and nobody stated it: a conclusion.
+ *  Formula: =IF(AND({{IsFriendOfHolds}}, NOT({{IsStated}})), TRUE()) */
+export function calcIsFriendOfLinksIsFriendOfIsConcluded(tc) {
+    return toBoolPtr(erbIf(erbBool3(erbAnd(erbBool3(vBool(tc.is_friend_of_holds)), erbBool3(erbNot(erbIsTrue(vBool(tc.is_stated)))))), () => vB(true), () => Null));
+}
+/** Computes the IsFriendOfIsStatedAndIn calculated field.
+ *  TRUE when this row states isFriendOf and isFriendOf is part of the ontology.
+ *  Formula: =AND({{IsStated}}, {{IsFriendOfIsIn}}) */
+export function calcIsFriendOfLinksIsFriendOfIsStatedAndIn(tc) {
+    return toBoolPtr(erbAnd(erbIsTrue(vBool(tc.is_stated)), erbBool3(vBool(tc.is_friend_of_is_in))));
+}
+/** Computes the ConclusionCount calculated field.
+ *  How many conclusions are counted on this row.
+ *  Formula: =IF({{IsFriendOfIsConcluded}}, 1, 0) */
+export function calcIsFriendOfLinksConclusionCount(tc) {
+    return toIntPtr(erbInteger(erbIf(erbBool3(vBool(tc.is_friend_of_is_concluded)), () => vI(1), () => vI(0))));
+}
+/** Computes the StatedCount calculated field.
+ *  How many facts this row states.
+ *  Formula: =IF({{IsFriendOfIsStatedAndIn}}, 1, 0) */
+export function calcIsFriendOfLinksStatedCount(tc) {
+    return toIntPtr(erbInteger(erbIf(erbBool3(vBool(tc.is_friend_of_is_stated_and_in)), () => vI(1), () => vI(0))));
+}
+/** Computes every calculated field of the row in dependency order. */
+export function computeIsFriendOfLinks(tc) {
+    // Level 1
+    calcGuard(tc, isFriendOfLinksFieldTypes, "name", () => { tc.name = calcIsFriendOfLinksName(tc); });
+    calcGuard(tc, isFriendOfLinksFieldTypes, "is_friend_of_stated_here", () => { tc.is_friend_of_stated_here = calcIsFriendOfLinksIsFriendOfStatedHere(tc); });
+    calcGuard(tc, isFriendOfLinksFieldTypes, "is_friend_of_holds_reversed", () => { tc.is_friend_of_holds_reversed = calcIsFriendOfLinksIsFriendOfHoldsReversed(tc); });
+    calcGuard(tc, isFriendOfLinksFieldTypes, "is_friend_of_is_stated_and_in", () => { tc.is_friend_of_is_stated_and_in = calcIsFriendOfLinksIsFriendOfIsStatedAndIn(tc); });
+    // Level 2
+    calcGuard(tc, isFriendOfLinksFieldTypes, "is_friend_of_holds", () => { tc.is_friend_of_holds = calcIsFriendOfLinksIsFriendOfHolds(tc); });
+    calcGuard(tc, isFriendOfLinksFieldTypes, "stated_count", () => { tc.stated_count = calcIsFriendOfLinksStatedCount(tc); });
+    // Level 3
+    calcGuard(tc, isFriendOfLinksFieldTypes, "is_friend_of_is_concluded", () => { tc.is_friend_of_is_concluded = calcIsFriendOfLinksIsFriendOfIsConcluded(tc); });
+    // Level 4
+    calcGuard(tc, isFriendOfLinksFieldTypes, "conclusion_count", () => { tc.conclusion_count = calcIsFriendOfLinksConclusionCount(tc); });
+    return tc;
+}
+/** Reads IsFriendOfLinks rows from a JSON array file. */
+export function loadIsFriendOfLinksRows(file) {
+    return loadRows(file, { fields: isFriendOfLinksFieldTypes });
+}
 const isSpouseOfLinksFieldTypes = {
     is_spouse_of_links_id: "*string",
     name: "*string",
@@ -591,94 +681,6 @@ export function computeAttendsLinks(tc) {
 /** Reads AttendsLinks rows from a JSON array file. */
 export function loadAttendsLinksRows(file) {
     return loadRows(file, { fields: attendsLinksFieldTypes });
-}
-const isFriendOfLinksFieldTypes = {
-    is_friend_of_links_id: "*string",
-    name: "*string",
-    subject: "*string",
-    object: "*string",
-    is_stated: "*bool",
-    reasoning: "*string",
-    is_friend_of_is_in: "*bool",
-    is_friend_of_stated_here: "*bool",
-    symmetric_is_on: "*bool",
-    is_friend_of_holds_reversed: "*bool",
-    is_friend_of_from_is_friend_of_links_reversed_count: "*int",
-    is_friend_of_holds: "*bool",
-    is_friend_of_is_concluded: "*bool",
-    subject_label: "*string",
-    object_label: "*string",
-    is_friend_of_is_stated_and_in: "*bool",
-    conclusion_count: "*int",
-    stated_count: "*int",
-};
-/** Computes the Name calculated field.
- *  The row in words.
- *  Formula: =CONCAT({{SubjectLabel}}, " is friend of ", {{ObjectLabel}}) */
-export function calcIsFriendOfLinksName(tc) {
-    return toStringPtr(erbConcat(erbText(vStr(tc.subject_label)), vS(" is friend of "), erbText(vStr(tc.object_label))));
-}
-/** Computes the IsFriendOfStatedHere calculated field.
- *  TRUE when this row states isFriendOf from Subject to Object.
- *  Formula: =IF(AND({{IsStated}}, {{IsFriendOfIsIn}}), TRUE()) */
-export function calcIsFriendOfLinksIsFriendOfStatedHere(tc) {
-    return toBoolPtr(erbIf(erbBool3(erbAnd(erbIsTrue(vBool(tc.is_stated)), erbBool3(vBool(tc.is_friend_of_is_in)))), () => vB(true), () => Null));
-}
-/** Computes the IsFriendOfHoldsReversed calculated field.
- *  TRUE when this row makes isFriendOf true from Object to Subject: stated, or concluded by the rules symmetric.
- *  Formula: =IF(AND({{IsStated}}, {{IsFriendOfIsIn}}, {{SymmetricIsOn}}, {{Subject}} <> {{Object}}), TRUE()) */
-export function calcIsFriendOfLinksIsFriendOfHoldsReversed(tc) {
-    return toBoolPtr(erbIf(erbBool3(erbAnd(erbIsTrue(vBool(tc.is_stated)), erbBool3(vBool(tc.is_friend_of_is_in)), erbBool3(vBool(tc.symmetric_is_on)), erbBool3(erbNe(erbNullif(vStr(tc.subject)), erbNullif(vStr(tc.object)))))), () => vB(true), () => Null));
-}
-/** Computes the IsFriendOfHolds calculated field.
- *  TRUE when isFriendOf holds from Subject to Object: stated here, or made true by a row of another table.
- *  Formula: =IF(OR({{IsFriendOfStatedHere}}, {{IsFriendOfFromIsFriendOfLinksReversedCount}} > 0), TRUE()) */
-export function calcIsFriendOfLinksIsFriendOfHolds(tc) {
-    return toBoolPtr(erbIf(erbBool3(erbOr(erbBool3(vBool(tc.is_friend_of_stated_here)), erbBool3(erbCmp(vInt(tc.is_friend_of_from_is_friend_of_links_reversed_count), ">", vI(0))))), () => vB(true), () => Null));
-}
-/** Computes the IsFriendOfIsConcluded calculated field.
- *  TRUE when isFriendOf holds on this row and nobody stated it: a conclusion.
- *  Formula: =IF(AND({{IsFriendOfHolds}}, NOT({{IsStated}})), TRUE()) */
-export function calcIsFriendOfLinksIsFriendOfIsConcluded(tc) {
-    return toBoolPtr(erbIf(erbBool3(erbAnd(erbBool3(vBool(tc.is_friend_of_holds)), erbBool3(erbNot(erbIsTrue(vBool(tc.is_stated)))))), () => vB(true), () => Null));
-}
-/** Computes the IsFriendOfIsStatedAndIn calculated field.
- *  TRUE when this row states isFriendOf and isFriendOf is part of the ontology.
- *  Formula: =AND({{IsStated}}, {{IsFriendOfIsIn}}) */
-export function calcIsFriendOfLinksIsFriendOfIsStatedAndIn(tc) {
-    return toBoolPtr(erbAnd(erbIsTrue(vBool(tc.is_stated)), erbBool3(vBool(tc.is_friend_of_is_in))));
-}
-/** Computes the ConclusionCount calculated field.
- *  How many conclusions are counted on this row.
- *  Formula: =IF({{IsFriendOfIsConcluded}}, 1, 0) */
-export function calcIsFriendOfLinksConclusionCount(tc) {
-    return toIntPtr(erbInteger(erbIf(erbBool3(vBool(tc.is_friend_of_is_concluded)), () => vI(1), () => vI(0))));
-}
-/** Computes the StatedCount calculated field.
- *  How many facts this row states.
- *  Formula: =IF({{IsFriendOfIsStatedAndIn}}, 1, 0) */
-export function calcIsFriendOfLinksStatedCount(tc) {
-    return toIntPtr(erbInteger(erbIf(erbBool3(vBool(tc.is_friend_of_is_stated_and_in)), () => vI(1), () => vI(0))));
-}
-/** Computes every calculated field of the row in dependency order. */
-export function computeIsFriendOfLinks(tc) {
-    // Level 1
-    calcGuard(tc, isFriendOfLinksFieldTypes, "name", () => { tc.name = calcIsFriendOfLinksName(tc); });
-    calcGuard(tc, isFriendOfLinksFieldTypes, "is_friend_of_stated_here", () => { tc.is_friend_of_stated_here = calcIsFriendOfLinksIsFriendOfStatedHere(tc); });
-    calcGuard(tc, isFriendOfLinksFieldTypes, "is_friend_of_holds_reversed", () => { tc.is_friend_of_holds_reversed = calcIsFriendOfLinksIsFriendOfHoldsReversed(tc); });
-    calcGuard(tc, isFriendOfLinksFieldTypes, "is_friend_of_is_stated_and_in", () => { tc.is_friend_of_is_stated_and_in = calcIsFriendOfLinksIsFriendOfIsStatedAndIn(tc); });
-    // Level 2
-    calcGuard(tc, isFriendOfLinksFieldTypes, "is_friend_of_holds", () => { tc.is_friend_of_holds = calcIsFriendOfLinksIsFriendOfHolds(tc); });
-    calcGuard(tc, isFriendOfLinksFieldTypes, "stated_count", () => { tc.stated_count = calcIsFriendOfLinksStatedCount(tc); });
-    // Level 3
-    calcGuard(tc, isFriendOfLinksFieldTypes, "is_friend_of_is_concluded", () => { tc.is_friend_of_is_concluded = calcIsFriendOfLinksIsFriendOfIsConcluded(tc); });
-    // Level 4
-    calcGuard(tc, isFriendOfLinksFieldTypes, "conclusion_count", () => { tc.conclusion_count = calcIsFriendOfLinksConclusionCount(tc); });
-    return tc;
-}
-/** Reads IsFriendOfLinks rows from a JSON array file. */
-export function loadIsFriendOfLinksRows(file) {
-    return loadRows(file, { fields: isFriendOfLinksFieldTypes });
 }
 const isGrandparentOfLinksFieldTypes = {
     is_grandparent_of_links_id: "*string",
@@ -1544,7 +1546,7 @@ export const erbTables = [
         lookups: [],
         aggregations: [] },
     { name: "Individuals", file: "individuals", rulebookRows: 10, fields: individualsFieldTypes,
-        columns: { individual_id: "IndividualId", name: "Name", label: "Label", is_stated_bandstand: "IsStatedBandstand", is_stated_building: "IsStatedBuilding", is_stated_person: "IsStatedPerson", is_stated_school: "IsStatedSchool", is_stated_student: "IsStatedStudent", is_stated_teacher: "IsStatedTeacher", see_also: "SeeAlso", has_address: "HasAddress", has_favorite_color: "HasFavoriteColor", has_grade_level: "HasGradeLevel", has_role: "HasRole", is_juggler: "IsJuggler", reasoning: "Reasoning", bandstand_class_is_in: "BandstandClassIsIn", is_bandstand: "IsBandstand", attends_as_object_count: "AttendsAsObjectCount", domain_range_is_on: "DomainRangeIsOn", is_school_by_domain: "IsSchoolByDomain", school_class_is_in: "SchoolClassIsIn", is_school: "IsSchool", attends_as_subject_count: "AttendsAsSubjectCount", is_student_by_domain: "IsStudentByDomain", student_class_is_in: "StudentClassIsIn", is_student: "IsStudent", big_school_min_size: "BigSchoolMinSize", big_school_count: "BigSchoolCount", big_school_class_is_in: "BigSchoolClassIsIn", is_big_school: "IsBigSchool", big_school_student_count: "BigSchoolStudentCount", big_school_student_class_is_in: "BigSchoolStudentClassIsIn", is_big_school_student: "IsBigSchoolStudent", subclass_is_on: "SubclassIsOn", is_building_by_subclass: "IsBuildingBySubclass", building_class_is_in: "BuildingClassIsIn", is_building: "IsBuilding", empty_building_count: "EmptyBuildingCount", empty_building_class_is_in: "EmptyBuildingClassIsIn", is_empty_building: "IsEmptyBuilding", is_parent_of_as_subject_count: "IsParentOfAsSubjectCount", is_sibling_of_as_subject_count: "IsSiblingOfAsSubjectCount", is_spouse_of_as_subject_count: "IsSpouseOfAsSubjectCount", is_parent_of_as_object_count: "IsParentOfAsObjectCount", is_person_by_domain: "IsPersonByDomain", is_person_by_subclass: "IsPersonBySubclass", person_class_is_in: "PersonClassIsIn", is_person: "IsPerson", teacher_class_is_in: "TeacherClassIsIn", is_teacher: "IsTeacher", is_bandstand_concluded: "IsBandstandConcluded", is_building_concluded: "IsBuildingConcluded", is_person_concluded: "IsPersonConcluded", is_school_concluded: "IsSchoolConcluded", is_student_concluded: "IsStudentConcluded", is_teacher_concluded: "IsTeacherConcluded", is_stated_bandstand_and_in: "IsStatedBandstandAndIn", is_stated_building_and_in: "IsStatedBuildingAndIn", is_stated_person_and_in: "IsStatedPersonAndIn", is_stated_school_and_in: "IsStatedSchoolAndIn", is_stated_student_and_in: "IsStatedStudentAndIn", is_stated_teacher_and_in: "IsStatedTeacherAndIn", conclusion_count: "ConclusionCount", stated_count: "StatedCount" },
+        columns: { individual_id: "IndividualId", name: "Name", label: "Label", is_stated_bandstand: "IsStatedBandstand", is_stated_building: "IsStatedBuilding", is_stated_person: "IsStatedPerson", is_stated_school: "IsStatedSchool", is_stated_student: "IsStatedStudent", is_stated_teacher: "IsStatedTeacher", see_also: "SeeAlso", has_address: "HasAddress", has_favorite_color: "HasFavoriteColor", has_grade_level: "HasGradeLevel", has_role: "HasRole", is_juggler: "IsJuggler", reasoning: "Reasoning", bandstand_class_is_in: "BandstandClassIsIn", is_bandstand: "IsBandstand", attends_as_object_count: "AttendsAsObjectCount", domain_range_is_on: "DomainRangeIsOn", is_school_by_domain: "IsSchoolByDomain", school_class_is_in: "SchoolClassIsIn", is_school: "IsSchool", attends_as_subject_count: "AttendsAsSubjectCount", is_student_by_domain: "IsStudentByDomain", student_class_is_in: "StudentClassIsIn", is_student: "IsStudent", big_school_min_size: "BigSchoolMinSize", big_school_count: "BigSchoolCount", big_school_class_is_in: "BigSchoolClassIsIn", is_big_school: "IsBigSchool", big_school_student_count: "BigSchoolStudentCount", big_school_student_class_is_in: "BigSchoolStudentClassIsIn", is_big_school_student: "IsBigSchoolStudent", subclass_is_on: "SubclassIsOn", is_building_by_subclass: "IsBuildingBySubclass", building_class_is_in: "BuildingClassIsIn", is_building: "IsBuilding", empty_building_count: "EmptyBuildingCount", empty_building_class_is_in: "EmptyBuildingClassIsIn", is_empty_building: "IsEmptyBuilding", is_friend_of_as_subject_count: "IsFriendOfAsSubjectCount", is_parent_of_as_subject_count: "IsParentOfAsSubjectCount", is_sibling_of_as_subject_count: "IsSiblingOfAsSubjectCount", is_spouse_of_as_subject_count: "IsSpouseOfAsSubjectCount", is_friend_of_as_object_count: "IsFriendOfAsObjectCount", is_parent_of_as_object_count: "IsParentOfAsObjectCount", is_person_by_domain: "IsPersonByDomain", is_person_by_subclass: "IsPersonBySubclass", person_class_is_in: "PersonClassIsIn", is_person: "IsPerson", teacher_class_is_in: "TeacherClassIsIn", is_teacher: "IsTeacher", is_bandstand_concluded: "IsBandstandConcluded", is_building_concluded: "IsBuildingConcluded", is_person_concluded: "IsPersonConcluded", is_school_concluded: "IsSchoolConcluded", is_student_concluded: "IsStudentConcluded", is_teacher_concluded: "IsTeacherConcluded", is_stated_bandstand_and_in: "IsStatedBandstandAndIn", is_stated_building_and_in: "IsStatedBuildingAndIn", is_stated_person_and_in: "IsStatedPersonAndIn", is_stated_school_and_in: "IsStatedSchoolAndIn", is_stated_student_and_in: "IsStatedStudentAndIn", is_stated_teacher_and_in: "IsStatedTeacherAndIn", conclusion_count: "ConclusionCount", stated_count: "StatedCount" },
         stored: ["individual_id", "label", "is_stated_bandstand", "is_stated_building", "is_stated_person", "is_stated_school", "is_stated_student", "is_stated_teacher", "see_also", "has_address", "has_favorite_color", "has_grade_level", "has_role", "is_juggler", "reasoning"],
         compute: (row) => computeIndividuals(row),
         calcs: [
@@ -1553,7 +1555,7 @@ export const erbTables = [
             { field: "is_school_by_domain", deps: ["domain_range_is_on", "attends_as_object_count"], run: (tc) => calcGuard(tc, individualsFieldTypes, "is_school_by_domain", () => { tc.is_school_by_domain = calcIndividualsIsSchoolByDomain(tc); }) },
             { field: "is_student_by_domain", deps: ["domain_range_is_on", "attends_as_subject_count", "has_grade_level", "has_role"], run: (tc) => calcGuard(tc, individualsFieldTypes, "is_student_by_domain", () => { tc.is_student_by_domain = calcIndividualsIsStudentByDomain(tc); }) },
             { field: "is_big_school_student", deps: ["big_school_student_class_is_in", "big_school_student_count"], run: (tc) => calcGuard(tc, individualsFieldTypes, "is_big_school_student", () => { tc.is_big_school_student = calcIndividualsIsBigSchoolStudent(tc); }) },
-            { field: "is_person_by_domain", deps: ["domain_range_is_on", "is_parent_of_as_subject_count", "is_sibling_of_as_subject_count", "is_spouse_of_as_subject_count", "is_parent_of_as_object_count", "has_address", "has_favorite_color", "is_juggler"], run: (tc) => calcGuard(tc, individualsFieldTypes, "is_person_by_domain", () => { tc.is_person_by_domain = calcIndividualsIsPersonByDomain(tc); }) },
+            { field: "is_person_by_domain", deps: ["domain_range_is_on", "is_friend_of_as_subject_count", "is_parent_of_as_subject_count", "is_sibling_of_as_subject_count", "is_spouse_of_as_subject_count", "is_friend_of_as_object_count", "is_parent_of_as_object_count", "has_address", "has_favorite_color", "is_juggler"], run: (tc) => calcGuard(tc, individualsFieldTypes, "is_person_by_domain", () => { tc.is_person_by_domain = calcIndividualsIsPersonByDomain(tc); }) },
             { field: "is_teacher", deps: ["teacher_class_is_in", "is_stated_teacher"], run: (tc) => calcGuard(tc, individualsFieldTypes, "is_teacher", () => { tc.is_teacher = calcIndividualsIsTeacher(tc); }) },
             { field: "is_stated_bandstand_and_in", deps: ["is_stated_bandstand", "bandstand_class_is_in"], run: (tc) => calcGuard(tc, individualsFieldTypes, "is_stated_bandstand_and_in", () => { tc.is_stated_bandstand_and_in = calcIndividualsIsStatedBandstandAndIn(tc); }) },
             { field: "is_stated_building_and_in", deps: ["is_stated_building", "building_class_is_in"], run: (tc) => calcGuard(tc, individualsFieldTypes, "is_stated_building_and_in", () => { tc.is_stated_building_and_in = calcIndividualsIsStatedBuildingAndIn(tc); }) },
@@ -1598,9 +1600,11 @@ export const erbTables = [
             { field: "big_school_count", op: "COUNTIFS", table: "attends_links", criteria: [{ range: "object", kind: "field", field: "individual_id" }, { range: "attends_holds", kind: "literal", literal: vB(true) }, { range: "subject_is_student", kind: "literal", literal: vB(true) }] },
             { field: "big_school_student_count", op: "COUNTIFS", table: "attends_links", criteria: [{ range: "subject", kind: "field", field: "individual_id" }, { range: "attends_holds", kind: "literal", literal: vB(true) }, { range: "object_is_big_school", kind: "literal", literal: vB(true) }] },
             { field: "empty_building_count", op: "COUNTIFS", table: "attends_links", criteria: [{ range: "object", kind: "field", field: "individual_id" }, { range: "attends_holds", kind: "literal", literal: vB(true) }] },
+            { field: "is_friend_of_as_subject_count", op: "COUNTIFS", table: "is_friend_of_links", criteria: [{ range: "subject", kind: "field", field: "individual_id" }, { range: "is_friend_of_holds", kind: "literal", literal: vB(true) }] },
             { field: "is_parent_of_as_subject_count", op: "COUNTIFS", table: "is_parent_of_links", criteria: [{ range: "subject", kind: "field", field: "individual_id" }, { range: "is_parent_of_holds", kind: "literal", literal: vB(true) }] },
             { field: "is_sibling_of_as_subject_count", op: "COUNTIFS", table: "is_sibling_of_links", criteria: [{ range: "subject", kind: "field", field: "individual_id" }, { range: "is_sibling_of_holds", kind: "literal", literal: vB(true) }] },
             { field: "is_spouse_of_as_subject_count", op: "COUNTIFS", table: "is_spouse_of_links", criteria: [{ range: "subject", kind: "field", field: "individual_id" }, { range: "is_spouse_of_holds", kind: "literal", literal: vB(true) }] },
+            { field: "is_friend_of_as_object_count", op: "COUNTIFS", table: "is_friend_of_links", criteria: [{ range: "object", kind: "field", field: "individual_id" }, { range: "is_friend_of_holds", kind: "literal", literal: vB(true) }] },
             { field: "is_parent_of_as_object_count", op: "COUNTIFS", table: "is_parent_of_links", criteria: [{ range: "object", kind: "field", field: "individual_id" }, { range: "is_parent_of_holds", kind: "literal", literal: vB(true) }] },
         ] },
     { name: "IsParentOfLinks", file: "is_parent_of_links", rulebookRows: 4, fields: isParentOfLinksFieldTypes,
@@ -1633,6 +1637,29 @@ export const erbTables = [
         ],
         aggregations: [
             { field: "is_parent_of_meets_is_spouse_of_count", op: "COUNTIFS", table: "is_spouse_of_links", criteria: [{ range: "subject", kind: "field", field: "subject" }, { range: "object", kind: "field", field: "object" }, { range: "is_spouse_of_holds", kind: "literal", literal: vB(true) }] },
+        ] },
+    { name: "IsFriendOfLinks", file: "is_friend_of_links", rulebookRows: 6, fields: isFriendOfLinksFieldTypes,
+        columns: { is_friend_of_links_id: "IsFriendOfLinksId", name: "Name", subject: "Subject", object: "Object", is_stated: "IsStated", reasoning: "Reasoning", is_friend_of_is_in: "IsFriendOfIsIn", is_friend_of_stated_here: "IsFriendOfStatedHere", symmetric_is_on: "SymmetricIsOn", is_friend_of_holds_reversed: "IsFriendOfHoldsReversed", is_friend_of_from_is_friend_of_links_reversed_count: "IsFriendOfFromIsFriendOfLinksReversedCount", is_friend_of_holds: "IsFriendOfHolds", is_friend_of_is_concluded: "IsFriendOfIsConcluded", subject_label: "SubjectLabel", object_label: "ObjectLabel", is_friend_of_is_stated_and_in: "IsFriendOfIsStatedAndIn", conclusion_count: "ConclusionCount", stated_count: "StatedCount" },
+        stored: ["is_friend_of_links_id", "subject", "object", "is_stated", "reasoning"],
+        compute: (row) => computeIsFriendOfLinks(row),
+        calcs: [
+            { field: "name", deps: ["subject_label", "object_label"], run: (tc) => calcGuard(tc, isFriendOfLinksFieldTypes, "name", () => { tc.name = calcIsFriendOfLinksName(tc); }) },
+            { field: "is_friend_of_stated_here", deps: ["is_stated", "is_friend_of_is_in"], run: (tc) => calcGuard(tc, isFriendOfLinksFieldTypes, "is_friend_of_stated_here", () => { tc.is_friend_of_stated_here = calcIsFriendOfLinksIsFriendOfStatedHere(tc); }) },
+            { field: "is_friend_of_holds_reversed", deps: ["is_stated", "is_friend_of_is_in", "symmetric_is_on", "subject", "object"], run: (tc) => calcGuard(tc, isFriendOfLinksFieldTypes, "is_friend_of_holds_reversed", () => { tc.is_friend_of_holds_reversed = calcIsFriendOfLinksIsFriendOfHoldsReversed(tc); }) },
+            { field: "is_friend_of_is_stated_and_in", deps: ["is_stated", "is_friend_of_is_in"], run: (tc) => calcGuard(tc, isFriendOfLinksFieldTypes, "is_friend_of_is_stated_and_in", () => { tc.is_friend_of_is_stated_and_in = calcIsFriendOfLinksIsFriendOfIsStatedAndIn(tc); }) },
+            { field: "is_friend_of_holds", deps: ["is_friend_of_stated_here", "is_friend_of_from_is_friend_of_links_reversed_count"], run: (tc) => calcGuard(tc, isFriendOfLinksFieldTypes, "is_friend_of_holds", () => { tc.is_friend_of_holds = calcIsFriendOfLinksIsFriendOfHolds(tc); }) },
+            { field: "stated_count", deps: ["is_friend_of_is_stated_and_in"], run: (tc) => calcGuard(tc, isFriendOfLinksFieldTypes, "stated_count", () => { tc.stated_count = calcIsFriendOfLinksStatedCount(tc); }) },
+            { field: "is_friend_of_is_concluded", deps: ["is_friend_of_holds", "is_stated"], run: (tc) => calcGuard(tc, isFriendOfLinksFieldTypes, "is_friend_of_is_concluded", () => { tc.is_friend_of_is_concluded = calcIsFriendOfLinksIsFriendOfIsConcluded(tc); }) },
+            { field: "conclusion_count", deps: ["is_friend_of_is_concluded"], run: (tc) => calcGuard(tc, isFriendOfLinksFieldTypes, "conclusion_count", () => { tc.conclusion_count = calcIsFriendOfLinksConclusionCount(tc); }) },
+        ],
+        lookups: [
+            { field: "is_friend_of_is_in", target: "reasoning", ret: "is_friend_of_is_in", key: "reasoning", match: "reasoning_id" },
+            { field: "symmetric_is_on", target: "reasoning", ret: "symmetric_is_on", key: "reasoning", match: "reasoning_id" },
+            { field: "subject_label", target: "individuals", ret: "name", key: "subject", match: "individual_id" },
+            { field: "object_label", target: "individuals", ret: "name", key: "object", match: "individual_id" },
+        ],
+        aggregations: [
+            { field: "is_friend_of_from_is_friend_of_links_reversed_count", op: "COUNTIFS", table: "is_friend_of_links", criteria: [{ range: "object", kind: "field", field: "subject" }, { range: "subject", kind: "field", field: "object" }, { range: "is_friend_of_holds_reversed", kind: "literal", literal: vB(true) }] },
         ] },
     { name: "IsSpouseOfLinks", file: "is_spouse_of_links", rulebookRows: 2, fields: isSpouseOfLinksFieldTypes,
         columns: { is_spouse_of_links_id: "IsSpouseOfLinksId", name: "Name", subject: "Subject", object: "Object", is_stated: "IsStated", reasoning: "Reasoning", is_spouse_of_is_in: "IsSpouseOfIsIn", is_spouse_of_stated_here: "IsSpouseOfStatedHere", symmetric_is_on: "SymmetricIsOn", is_spouse_of_holds_reversed: "IsSpouseOfHoldsReversed", is_spouse_of_from_is_spouse_of_links_reversed_count: "IsSpouseOfFromIsSpouseOfLinksReversedCount", is_spouse_of_holds: "IsSpouseOfHolds", is_spouse_of_is_concluded: "IsSpouseOfIsConcluded", subject_label: "SubjectLabel", object_label: "ObjectLabel", is_spouse_of_is_stated_and_in: "IsSpouseOfIsStatedAndIn", conclusion_count: "ConclusionCount", stated_count: "StatedCount" },
@@ -1677,29 +1704,6 @@ export const erbTables = [
             { field: "object_label", target: "individuals", ret: "name", key: "object", match: "individual_id" },
         ],
         aggregations: [] },
-    { name: "IsFriendOfLinks", file: "is_friend_of_links", rulebookRows: 6, fields: isFriendOfLinksFieldTypes,
-        columns: { is_friend_of_links_id: "IsFriendOfLinksId", name: "Name", subject: "Subject", object: "Object", is_stated: "IsStated", reasoning: "Reasoning", is_friend_of_is_in: "IsFriendOfIsIn", is_friend_of_stated_here: "IsFriendOfStatedHere", symmetric_is_on: "SymmetricIsOn", is_friend_of_holds_reversed: "IsFriendOfHoldsReversed", is_friend_of_from_is_friend_of_links_reversed_count: "IsFriendOfFromIsFriendOfLinksReversedCount", is_friend_of_holds: "IsFriendOfHolds", is_friend_of_is_concluded: "IsFriendOfIsConcluded", subject_label: "SubjectLabel", object_label: "ObjectLabel", is_friend_of_is_stated_and_in: "IsFriendOfIsStatedAndIn", conclusion_count: "ConclusionCount", stated_count: "StatedCount" },
-        stored: ["is_friend_of_links_id", "subject", "object", "is_stated", "reasoning"],
-        compute: (row) => computeIsFriendOfLinks(row),
-        calcs: [
-            { field: "name", deps: ["subject_label", "object_label"], run: (tc) => calcGuard(tc, isFriendOfLinksFieldTypes, "name", () => { tc.name = calcIsFriendOfLinksName(tc); }) },
-            { field: "is_friend_of_stated_here", deps: ["is_stated", "is_friend_of_is_in"], run: (tc) => calcGuard(tc, isFriendOfLinksFieldTypes, "is_friend_of_stated_here", () => { tc.is_friend_of_stated_here = calcIsFriendOfLinksIsFriendOfStatedHere(tc); }) },
-            { field: "is_friend_of_holds_reversed", deps: ["is_stated", "is_friend_of_is_in", "symmetric_is_on", "subject", "object"], run: (tc) => calcGuard(tc, isFriendOfLinksFieldTypes, "is_friend_of_holds_reversed", () => { tc.is_friend_of_holds_reversed = calcIsFriendOfLinksIsFriendOfHoldsReversed(tc); }) },
-            { field: "is_friend_of_is_stated_and_in", deps: ["is_stated", "is_friend_of_is_in"], run: (tc) => calcGuard(tc, isFriendOfLinksFieldTypes, "is_friend_of_is_stated_and_in", () => { tc.is_friend_of_is_stated_and_in = calcIsFriendOfLinksIsFriendOfIsStatedAndIn(tc); }) },
-            { field: "is_friend_of_holds", deps: ["is_friend_of_stated_here", "is_friend_of_from_is_friend_of_links_reversed_count"], run: (tc) => calcGuard(tc, isFriendOfLinksFieldTypes, "is_friend_of_holds", () => { tc.is_friend_of_holds = calcIsFriendOfLinksIsFriendOfHolds(tc); }) },
-            { field: "stated_count", deps: ["is_friend_of_is_stated_and_in"], run: (tc) => calcGuard(tc, isFriendOfLinksFieldTypes, "stated_count", () => { tc.stated_count = calcIsFriendOfLinksStatedCount(tc); }) },
-            { field: "is_friend_of_is_concluded", deps: ["is_friend_of_holds", "is_stated"], run: (tc) => calcGuard(tc, isFriendOfLinksFieldTypes, "is_friend_of_is_concluded", () => { tc.is_friend_of_is_concluded = calcIsFriendOfLinksIsFriendOfIsConcluded(tc); }) },
-            { field: "conclusion_count", deps: ["is_friend_of_is_concluded"], run: (tc) => calcGuard(tc, isFriendOfLinksFieldTypes, "conclusion_count", () => { tc.conclusion_count = calcIsFriendOfLinksConclusionCount(tc); }) },
-        ],
-        lookups: [
-            { field: "is_friend_of_is_in", target: "reasoning", ret: "is_friend_of_is_in", key: "reasoning", match: "reasoning_id" },
-            { field: "symmetric_is_on", target: "reasoning", ret: "symmetric_is_on", key: "reasoning", match: "reasoning_id" },
-            { field: "subject_label", target: "individuals", ret: "name", key: "subject", match: "individual_id" },
-            { field: "object_label", target: "individuals", ret: "name", key: "object", match: "individual_id" },
-        ],
-        aggregations: [
-            { field: "is_friend_of_from_is_friend_of_links_reversed_count", op: "COUNTIFS", table: "is_friend_of_links", criteria: [{ range: "object", kind: "field", field: "subject" }, { range: "subject", kind: "field", field: "object" }, { range: "is_friend_of_holds_reversed", kind: "literal", literal: vB(true) }] },
-        ] },
     { name: "IsGrandparentOfLinks", file: "is_grandparent_of_links", rulebookRows: 1, fields: isGrandparentOfLinksFieldTypes,
         columns: { is_grandparent_of_links_id: "IsGrandparentOfLinksId", name: "Name", subject: "Subject", object: "Object", is_stated: "IsStated", reasoning: "Reasoning", is_grandparent_of_is_in: "IsGrandparentOfIsIn", is_grandparent_of_stated_here: "IsGrandparentOfStatedHere", is_grandparent_of_from_is_grandparent_of_paths_count: "IsGrandparentOfFromIsGrandparentOfPathsCount", is_grandparent_of_holds: "IsGrandparentOfHolds", is_grandparent_of_is_concluded: "IsGrandparentOfIsConcluded", subject_label: "SubjectLabel", object_label: "ObjectLabel", is_grandparent_of_is_stated_and_in: "IsGrandparentOfIsStatedAndIn", conclusion_count: "ConclusionCount", stated_count: "StatedCount" },
         stored: ["is_grandparent_of_links_id", "subject", "object", "is_stated", "reasoning"],
@@ -1834,7 +1838,7 @@ export const erbTables = [
         calcs: [],
         lookups: [],
         aggregations: [] },
-    { name: "ERBFields", file: "erb_fields", rulebookRows: 202, fields: eRBFieldsFieldTypes,
+    { name: "ERBFields", file: "erb_fields", rulebookRows: 204, fields: eRBFieldsFieldTypes,
         columns: { erb_field_id: "ERBFieldId", erb_table: "ERBTable", field_name: "FieldName", ontology_role: "OntologyRole", ontology_label: "OntologyLabel", type_of: "TypeOf", rdfs_label: "RdfsLabel", disjoint_classes: "DisjointClasses", rows_are_distinct: "RowsAreDistinct", is_functional: "IsFunctional", is_symmetric: "IsSymmetric", is_transitive: "IsTransitive", is_irreflexive: "IsIrreflexive", is_asymmetric: "IsAsymmetric", sub_property_of: "SubPropertyOf", disjoint_with: "DisjointWith", domain_class: "DomainClass", range_class: "RangeClass", intersection_of: "IntersectionOf", on_property: "OnProperty", on_inverse: "OnInverse", has_value: "HasValue", some_values_from: "SomeValuesFrom", min_count: "MinCount", on_class: "OnClass" },
         stored: ["erb_field_id", "erb_table", "field_name", "ontology_role", "ontology_label", "type_of", "rdfs_label", "disjoint_classes", "rows_are_distinct", "is_functional", "is_symmetric", "is_transitive", "is_irreflexive", "is_asymmetric", "sub_property_of", "disjoint_with", "domain_class", "range_class", "intersection_of", "on_property", "on_inverse", "has_value", "some_values_from", "min_count", "on_class"],
         compute: (row) => computeERBFields(row),

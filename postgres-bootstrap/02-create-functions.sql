@@ -657,6 +657,15 @@ RETURNS TEXT AS $$
   SELECT (SELECT sub_class_of FROM things WHERE thing_id = p_thing_id);
 $$ LANGUAGE sql STABLE;
 
+-- get_things_disjoint_with
+-- Helper function: Get DisjointWith from Things by ThingId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_things_disjoint_with(p_thing_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT disjoint_with FROM things WHERE thing_id = p_thing_id);
+$$ LANGUAGE sql STABLE;
+
 -- get_things_is_carried
 -- Helper function: Get IsCarried from Things by ThingId
 -- Used for join-free cross-table references in aggregations

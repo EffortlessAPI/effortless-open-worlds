@@ -630,6 +630,9 @@ classes:
       SubClassOf:
         description: 'For a class: the ThingId of the broader class it is a kind of (rdfs:subClassOf). With the Subclass rule on, a member of this class is concluded to be a member of that one. Blank for an individual, and for a class that is a kind of nothing named here.'
         range: string
+      DisjointWith:
+        description: 'For a class: the ThingIds of the classes that share no member with it, separated by '', '' (owl:disjointWith). With the Disjoint rule on, an individual that is a member of this class and of one of those is a contradiction. Blank for an individual, and for a class that is disjoint with nothing named here.'
+        range: string
       IsCarried:
         description: 'For a class: a town brought it with it and the platform does not model it (a Teacher, a Courthouse). What is stated to be one is kept and shown as that; no rule but Subclass reads it and the street draws nothing for it. It goes out again with the town when the town is exported. Blank or false for the platform''s own classes and for individuals.'
         range: boolean
@@ -2446,7 +2449,7 @@ classes:
         description: 'SHA-256 of what the version says: every table''s fields and stored rows, without the __meta__ rows that only name the version (rulebook-version, version-name). Two versions that say the same have the same hash.'
         range: string
       SavedAt:
-        description: When the version was saved.
+        description: 'When the version was last saved: a Save of rows that a kept version already says saves that version again, so it is the newest.'
         range: datetime
       BaseNumber:
         description: The version the rows were changed from when this one was saved.

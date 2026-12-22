@@ -394,6 +394,12 @@ class _Reasoning:
         self.kept()
         self.definitions()
         self.given()
+        seen_pairs, once = set(), []        # two classes are disjoint both ways: one check, one count
+        for pair in self.disjoint_classes:
+            if frozenset(pair) not in seen_pairs:
+                seen_pairs.add(frozenset(pair))
+                once.append(pair)
+        self.disjoint_classes = once
         for c in list(self.domain) + list(self.range) + list(self.value_domains) + [b for k in self.kinds.values() for b in k] \
                 + [c for pair in self.disjoint_classes for c in pair]:
             if c not in self.classes:

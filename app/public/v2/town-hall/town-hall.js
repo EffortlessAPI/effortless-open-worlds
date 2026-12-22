@@ -414,6 +414,12 @@ function syncPeople() {
   }
 }
 // What a thing's hover says: every fact about it that holds, in the world's words.
+// Whoever the world says contradicts itself is marked in red where they stand (a banner, a shop, a person): the world's own checks, never the picture's.
+function markClashes() {
+  const bad = new Set(plan.clashes);
+  for (const el of svg.querySelectorAll('[data-thing]')) el.classList.toggle('clash', bad.has(el.dataset.thing));
+}
+
 function describe(id) {
   const lines = [labelOf(id)];
   for (const m of view.isA.filter((x) => x.individual === id)) lines.push(`is a ${m.words || classLabel(m.class)}${m.stated ? '' : ' (concluded)'}`);
@@ -655,6 +661,7 @@ async function look() {
   note.textContent = plan.none ? noneWords() : '';
   placesNow = places();
   drawStatic(); syncPeople(); carriedList(); noteVotes();
+  markClashes();
   Pick.sync((id) => things.has(id) || !!svg.querySelector(`.static-thing[data-thing="${CSS.escape(id)}"]`));
   pencils(svg, { label: (id) => labelOf(id), open: (id, el) => Card.show(id, el) });
   say('');

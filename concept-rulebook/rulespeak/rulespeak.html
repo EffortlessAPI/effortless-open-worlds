@@ -473,6 +473,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a class: the ThingId of the broader class it is a kind of (rdfs:subClassOf). With the Subclass rule on, a member of this class is concluded to be a member of that one. Blank for an individual, and for a class that is a kind of nothing named here.</p>
     </article>
+  <article class="field tone-raw" id="en-f-things-disjointwith" data-entity="Thing" data-field="Disjoint With">
+    <div class="field-head">
+      <span class="field-glyph" title="Ground truth">●</span>
+      <span class="field-name">Disjoint With</span>
+      <span class="pill pill-type" title="Ground truth. Written directly to the database (datatype string); not computed from anything else. Everything derived ultimately traces back to values like this one.">Ground truth</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">For a class: the ThingIds of the classes that share no member with it, separated by ', ' (owl:disjointWith). With the Disjoint rule on, an individual that is a member of this class and of one of those is a contradiction. Blank for an individual, and for a class that is disjoint with nothing named here.</p>
+    </article>
   <article class="field tone-raw" id="en-f-things-iscarried" data-entity="Thing" data-field="Is Carried">
     <div class="field-head">
       <span class="field-glyph" title="Ground truth">●</span>
@@ -508,6 +517,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Label</th>
         <th>Sort Order</th>
         <th>Sub Class of</th>
+        <th>Disjoint With</th>
         <th>Is Carried</th>
         <th>Is Out of Ontology</th>
         <th>Badge</th>
@@ -517,6 +527,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>Otto</td>
           <td>1</td>
           <td>—</td>
+          <td>—</td>
           <td>false</td>
           <td>—</td>
           <td>—</td>
@@ -525,6 +536,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>Martin</td>
           <td>2</td>
           <td>—</td>
+          <td>—</td>
           <td>false</td>
           <td>—</td>
           <td>—</td>
@@ -532,6 +544,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <tr>
           <td>Clara</td>
           <td>3</td>
+          <td>—</td>
           <td>—</td>
           <td>false</td>
           <td>—</td>
@@ -946,7 +959,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     </article>
 </section>
-<section class="entity" id="en-t-isfriendof" data-entity="is Friend of" data-links="en-t-things" data-rules="0">
+<section class="entity" id="en-t-isfriendof" data-entity="is Friend of" data-links="en-t-person" data-rules="0">
   <header class="entity-head">
     <h2 class="entity-title">is Friend of</h2>
     <p class="entity-synopsis">is friend of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.</p>
@@ -960,7 +973,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing.</p>
     <div class="gt">
-      <p class="gt-body">A pointer to <a href="#en-t-things">Thing</a>. It is not derived from anything else — it is the link the rest of the DAG hangs off.</p>
+      <p class="gt-body">A pointer to <a href="#en-t-person">Person</a>. It is not derived from anything else — it is the link the rest of the DAG hangs off.</p>
     </div>
     </article>
   <article class="field tone-rel" id="en-f-isfriendof-object" data-entity="is Friend of" data-field="Object">
@@ -972,7 +985,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">What it links to. The table it links to is the property's range: a class's table, or Things for any thing.</p>
     <div class="gt">
-      <p class="gt-body">A pointer to <a href="#en-t-things">Thing</a>. It is not derived from anything else — it is the link the rest of the DAG hangs off.</p>
+      <p class="gt-body">A pointer to <a href="#en-t-person">Person</a>. It is not derived from anything else — it is the link the rest of the DAG hangs off.</p>
     </div>
     </article>
 </section>
@@ -1413,6 +1426,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a class: For a class: the ThingId of the broader class it is a kind of (rdfs:subClassOf). With the Subclass rule on, a member of this class is concluded to be a member of that one. Blank for an individual, and for a class that is a kind of nothing named here.</p>
     </article>
+  <article class="field tone-raw" id="en-f-erbtables-disjointwith" data-entity="ERB Table" data-field="Disjoint With">
+    <div class="field-head">
+      <span class="field-glyph" title="Ground truth">●</span>
+      <span class="field-name">Disjoint With</span>
+      <span class="pill pill-type" title="Ground truth. Written directly to the database (datatype string); not computed from anything else. Everything derived ultimately traces back to values like this one.">Ground truth</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">For a class: For a class: the ThingIds of the classes that share no member with it, separated by ', ' (owl:disjointWith). With the Disjoint rule on, an individual that is a member of this class and of one of those is a contradiction. Blank for an individual, and for a class that is disjoint with nothing named here.</p>
+    </article>
   <article class="field tone-raw" id="en-f-erbtables-iscarried" data-entity="ERB Table" data-field="Is Carried">
     <div class="field-head">
       <span class="field-glyph" title="Ground truth">●</span>
@@ -1584,15 +1606,6 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">The chain's second link. Set together with ChainFirst.</p>
     </article>
-  <article class="field tone-raw" id="en-f-erbtables-disjointwith" data-entity="ERB Table" data-field="Disjoint With">
-    <div class="field-head">
-      <span class="field-glyph" title="Ground truth">●</span>
-      <span class="field-name">Disjoint With</span>
-      <span class="pill pill-type" title="Ground truth. Written directly to the database (datatype string); not computed from anything else. Everything derived ultimately traces back to values like this one.">Ground truth</span>
-      <span class="pill pill-muted">string</span>
-    </div>
-    <p class="field-note elem elem-desc">Properties that never both hold between the same two things (OWL propertyDisjointWith). Several are separated by ', '.</p>
-    </article>
   <details class="entity-data elem elem-data" open>
     <summary>Example data</summary>
     <div class="sample-scroll">
@@ -1606,6 +1619,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Sort Order</th>
         <th>Label</th>
         <th>Sub Class of</th>
+        <th>Disjoint With</th>
         <th>Is Carried</th>
         <th>Is Out of Ontology</th>
         <th>Badge</th>
@@ -1625,7 +1639,6 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Sub Property of</th>
         <th>Chain First</th>
         <th>Chain Second</th>
-        <th>Disjoint With</th>
       </tr></thead>
       <tbody>
         <tr>
@@ -1667,8 +1680,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>8</td>
           <td>Person</td>
           <td>—</td>
-          <td>false</td>
           <td>—</td>
+          <td>false</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -1697,8 +1710,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>9</td>
           <td>Building</td>
           <td>—</td>
-          <td>false</td>
           <td>—</td>
+          <td>false</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -2250,6 +2263,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a class: the ThingId of the broader class it is a kind of (rdfs:subClassOf). With the Subclass rule on, a member of this class is concluded to be a member of that one. Blank for an individual, and for a class that is a kind of nothing named here.</p>
     </article>
+  <article class="field tone-raw" id="ar-f-things-disjointwith" data-entity="Thing" data-field="Disjoint With">
+    <div class="field-head">
+      <span class="field-glyph" title="بيانات أصلية">●</span>
+      <span class="field-name">Disjoint With</span>
+      <span class="pill pill-type" title="بيانات أصلية. تُكتب مباشرةً في قاعدة البيانات (نوع البيانات string)، ولا تُحسب من أي شيء آخر. كل ما هو مشتق يعود في النهاية إلى قيم كهذه.">بيانات أصلية</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">For a class: the ThingIds of the classes that share no member with it, separated by ', ' (owl:disjointWith). With the Disjoint rule on, an individual that is a member of this class and of one of those is a contradiction. Blank for an individual, and for a class that is disjoint with nothing named here.</p>
+    </article>
   <article class="field tone-raw" id="ar-f-things-iscarried" data-entity="Thing" data-field="Is Carried">
     <div class="field-head">
       <span class="field-glyph" title="بيانات أصلية">●</span>
@@ -2285,6 +2307,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Label</th>
         <th>Sort Order</th>
         <th>Sub Class of</th>
+        <th>Disjoint With</th>
         <th>Is Carried</th>
         <th>Is Out of Ontology</th>
         <th>Badge</th>
@@ -2294,6 +2317,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>Otto</td>
           <td>1</td>
           <td>—</td>
+          <td>—</td>
           <td>false</td>
           <td>—</td>
           <td>—</td>
@@ -2302,6 +2326,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>Martin</td>
           <td>2</td>
           <td>—</td>
+          <td>—</td>
           <td>false</td>
           <td>—</td>
           <td>—</td>
@@ -2309,6 +2334,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <tr>
           <td>Clara</td>
           <td>3</td>
+          <td>—</td>
           <td>—</td>
           <td>false</td>
           <td>—</td>
@@ -2723,7 +2749,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     </article>
 </section>
-<section class="entity" id="ar-t-isfriendof" data-entity="is Friend of" data-links="ar-t-things" data-rules="0">
+<section class="entity" id="ar-t-isfriendof" data-entity="is Friend of" data-links="ar-t-person" data-rules="0">
   <header class="entity-head">
     <h2 class="entity-title">is Friend of</h2>
     <p class="entity-synopsis">is friend of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.</p>
@@ -2737,7 +2763,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing.</p>
     <div class="gt">
-      <p class="gt-body">مؤشّر إلى سجل «<a href="#ar-t-things">Thing</a>». لا يُشتق من أي شيء آخر — فهو الرابط الذي يتعلّق به سائر DAG.</p>
+      <p class="gt-body">مؤشّر إلى سجل «<a href="#ar-t-person">Person</a>». لا يُشتق من أي شيء آخر — فهو الرابط الذي يتعلّق به سائر DAG.</p>
     </div>
     </article>
   <article class="field tone-rel" id="ar-f-isfriendof-object" data-entity="is Friend of" data-field="Object">
@@ -2749,7 +2775,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">What it links to. The table it links to is the property's range: a class's table, or Things for any thing.</p>
     <div class="gt">
-      <p class="gt-body">مؤشّر إلى سجل «<a href="#ar-t-things">Thing</a>». لا يُشتق من أي شيء آخر — فهو الرابط الذي يتعلّق به سائر DAG.</p>
+      <p class="gt-body">مؤشّر إلى سجل «<a href="#ar-t-person">Person</a>». لا يُشتق من أي شيء آخر — فهو الرابط الذي يتعلّق به سائر DAG.</p>
     </div>
     </article>
 </section>
@@ -3190,6 +3216,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a class: For a class: the ThingId of the broader class it is a kind of (rdfs:subClassOf). With the Subclass rule on, a member of this class is concluded to be a member of that one. Blank for an individual, and for a class that is a kind of nothing named here.</p>
     </article>
+  <article class="field tone-raw" id="ar-f-erbtables-disjointwith" data-entity="ERB Table" data-field="Disjoint With">
+    <div class="field-head">
+      <span class="field-glyph" title="بيانات أصلية">●</span>
+      <span class="field-name">Disjoint With</span>
+      <span class="pill pill-type" title="بيانات أصلية. تُكتب مباشرةً في قاعدة البيانات (نوع البيانات string)، ولا تُحسب من أي شيء آخر. كل ما هو مشتق يعود في النهاية إلى قيم كهذه.">بيانات أصلية</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">For a class: For a class: the ThingIds of the classes that share no member with it, separated by ', ' (owl:disjointWith). With the Disjoint rule on, an individual that is a member of this class and of one of those is a contradiction. Blank for an individual, and for a class that is disjoint with nothing named here.</p>
+    </article>
   <article class="field tone-raw" id="ar-f-erbtables-iscarried" data-entity="ERB Table" data-field="Is Carried">
     <div class="field-head">
       <span class="field-glyph" title="بيانات أصلية">●</span>
@@ -3361,15 +3396,6 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">The chain's second link. Set together with ChainFirst.</p>
     </article>
-  <article class="field tone-raw" id="ar-f-erbtables-disjointwith" data-entity="ERB Table" data-field="Disjoint With">
-    <div class="field-head">
-      <span class="field-glyph" title="بيانات أصلية">●</span>
-      <span class="field-name">Disjoint With</span>
-      <span class="pill pill-type" title="بيانات أصلية. تُكتب مباشرةً في قاعدة البيانات (نوع البيانات string)، ولا تُحسب من أي شيء آخر. كل ما هو مشتق يعود في النهاية إلى قيم كهذه.">بيانات أصلية</span>
-      <span class="pill pill-muted">string</span>
-    </div>
-    <p class="field-note elem elem-desc">Properties that never both hold between the same two things (OWL propertyDisjointWith). Several are separated by ', '.</p>
-    </article>
   <details class="entity-data elem elem-data" open>
     <summary>بيانات توضيحية</summary>
     <div class="sample-scroll">
@@ -3383,6 +3409,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Sort Order</th>
         <th>Label</th>
         <th>Sub Class of</th>
+        <th>Disjoint With</th>
         <th>Is Carried</th>
         <th>Is Out of Ontology</th>
         <th>Badge</th>
@@ -3402,7 +3429,6 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Sub Property of</th>
         <th>Chain First</th>
         <th>Chain Second</th>
-        <th>Disjoint With</th>
       </tr></thead>
       <tbody>
         <tr>
@@ -3444,8 +3470,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>8</td>
           <td>Person</td>
           <td>—</td>
-          <td>false</td>
           <td>—</td>
+          <td>false</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -3474,8 +3500,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>9</td>
           <td>Building</td>
           <td>—</td>
-          <td>false</td>
           <td>—</td>
+          <td>false</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -4027,6 +4053,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a class: the ThingId of the broader class it is a kind of (rdfs:subClassOf). With the Subclass rule on, a member of this class is concluded to be a member of that one. Blank for an individual, and for a class that is a kind of nothing named here.</p>
     </article>
+  <article class="field tone-raw" id="de-f-things-disjointwith" data-entity="Thing" data-field="Disjoint With">
+    <div class="field-head">
+      <span class="field-glyph" title="Grundwahrheit">●</span>
+      <span class="field-name">Disjoint With</span>
+      <span class="pill pill-type" title="Grundwahrheit. Direkt in die Datenbank geschrieben (Datentyp string); nicht aus etwas anderem berechnet. Alles Abgeleitete führt letztlich auf Werte wie diesen zurück.">Grundwahrheit</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">For a class: the ThingIds of the classes that share no member with it, separated by ', ' (owl:disjointWith). With the Disjoint rule on, an individual that is a member of this class and of one of those is a contradiction. Blank for an individual, and for a class that is disjoint with nothing named here.</p>
+    </article>
   <article class="field tone-raw" id="de-f-things-iscarried" data-entity="Thing" data-field="Is Carried">
     <div class="field-head">
       <span class="field-glyph" title="Grundwahrheit">●</span>
@@ -4062,6 +4097,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Label</th>
         <th>Sort Order</th>
         <th>Sub Class of</th>
+        <th>Disjoint With</th>
         <th>Is Carried</th>
         <th>Is Out of Ontology</th>
         <th>Badge</th>
@@ -4071,6 +4107,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>Otto</td>
           <td>1</td>
           <td>—</td>
+          <td>—</td>
           <td>false</td>
           <td>—</td>
           <td>—</td>
@@ -4079,6 +4116,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>Martin</td>
           <td>2</td>
           <td>—</td>
+          <td>—</td>
           <td>false</td>
           <td>—</td>
           <td>—</td>
@@ -4086,6 +4124,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <tr>
           <td>Clara</td>
           <td>3</td>
+          <td>—</td>
           <td>—</td>
           <td>false</td>
           <td>—</td>
@@ -4500,7 +4539,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     </article>
 </section>
-<section class="entity" id="de-t-isfriendof" data-entity="is Friend of" data-links="de-t-things" data-rules="0">
+<section class="entity" id="de-t-isfriendof" data-entity="is Friend of" data-links="de-t-person" data-rules="0">
   <header class="entity-head">
     <h2 class="entity-title">is Friend of</h2>
     <p class="entity-synopsis">is friend of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.</p>
@@ -4514,7 +4553,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing.</p>
     <div class="gt">
-      <p class="gt-body">Ein Zeiger auf <a href="#de-t-things">Thing</a>. Er ist von nichts anderem abgeleitet — er ist die Verknüpfung, an der der Rest des DAG hängt.</p>
+      <p class="gt-body">Ein Zeiger auf <a href="#de-t-person">Person</a>. Er ist von nichts anderem abgeleitet — er ist die Verknüpfung, an der der Rest des DAG hängt.</p>
     </div>
     </article>
   <article class="field tone-rel" id="de-f-isfriendof-object" data-entity="is Friend of" data-field="Object">
@@ -4526,7 +4565,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">What it links to. The table it links to is the property's range: a class's table, or Things for any thing.</p>
     <div class="gt">
-      <p class="gt-body">Ein Zeiger auf <a href="#de-t-things">Thing</a>. Er ist von nichts anderem abgeleitet — er ist die Verknüpfung, an der der Rest des DAG hängt.</p>
+      <p class="gt-body">Ein Zeiger auf <a href="#de-t-person">Person</a>. Er ist von nichts anderem abgeleitet — er ist die Verknüpfung, an der der Rest des DAG hängt.</p>
     </div>
     </article>
 </section>
@@ -4967,6 +5006,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a class: For a class: the ThingId of the broader class it is a kind of (rdfs:subClassOf). With the Subclass rule on, a member of this class is concluded to be a member of that one. Blank for an individual, and for a class that is a kind of nothing named here.</p>
     </article>
+  <article class="field tone-raw" id="de-f-erbtables-disjointwith" data-entity="ERB Table" data-field="Disjoint With">
+    <div class="field-head">
+      <span class="field-glyph" title="Grundwahrheit">●</span>
+      <span class="field-name">Disjoint With</span>
+      <span class="pill pill-type" title="Grundwahrheit. Direkt in die Datenbank geschrieben (Datentyp string); nicht aus etwas anderem berechnet. Alles Abgeleitete führt letztlich auf Werte wie diesen zurück.">Grundwahrheit</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">For a class: For a class: the ThingIds of the classes that share no member with it, separated by ', ' (owl:disjointWith). With the Disjoint rule on, an individual that is a member of this class and of one of those is a contradiction. Blank for an individual, and for a class that is disjoint with nothing named here.</p>
+    </article>
   <article class="field tone-raw" id="de-f-erbtables-iscarried" data-entity="ERB Table" data-field="Is Carried">
     <div class="field-head">
       <span class="field-glyph" title="Grundwahrheit">●</span>
@@ -5138,15 +5186,6 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">The chain's second link. Set together with ChainFirst.</p>
     </article>
-  <article class="field tone-raw" id="de-f-erbtables-disjointwith" data-entity="ERB Table" data-field="Disjoint With">
-    <div class="field-head">
-      <span class="field-glyph" title="Grundwahrheit">●</span>
-      <span class="field-name">Disjoint With</span>
-      <span class="pill pill-type" title="Grundwahrheit. Direkt in die Datenbank geschrieben (Datentyp string); nicht aus etwas anderem berechnet. Alles Abgeleitete führt letztlich auf Werte wie diesen zurück.">Grundwahrheit</span>
-      <span class="pill pill-muted">string</span>
-    </div>
-    <p class="field-note elem elem-desc">Properties that never both hold between the same two things (OWL propertyDisjointWith). Several are separated by ', '.</p>
-    </article>
   <details class="entity-data elem elem-data" open>
     <summary>Beispieldaten</summary>
     <div class="sample-scroll">
@@ -5160,6 +5199,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Sort Order</th>
         <th>Label</th>
         <th>Sub Class of</th>
+        <th>Disjoint With</th>
         <th>Is Carried</th>
         <th>Is Out of Ontology</th>
         <th>Badge</th>
@@ -5179,7 +5219,6 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Sub Property of</th>
         <th>Chain First</th>
         <th>Chain Second</th>
-        <th>Disjoint With</th>
       </tr></thead>
       <tbody>
         <tr>
@@ -5221,8 +5260,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>8</td>
           <td>Person</td>
           <td>—</td>
-          <td>false</td>
           <td>—</td>
+          <td>false</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -5251,8 +5290,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>9</td>
           <td>Building</td>
           <td>—</td>
-          <td>false</td>
           <td>—</td>
+          <td>false</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -5804,6 +5843,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a class: the ThingId of the broader class it is a kind of (rdfs:subClassOf). With the Subclass rule on, a member of this class is concluded to be a member of that one. Blank for an individual, and for a class that is a kind of nothing named here.</p>
     </article>
+  <article class="field tone-raw" id="es-f-things-disjointwith" data-entity="Thing" data-field="Disjoint With">
+    <div class="field-head">
+      <span class="field-glyph" title="Verdad fundamental">●</span>
+      <span class="field-name">Disjoint With</span>
+      <span class="pill pill-type" title="Verdad fundamental. Escrito directamente en la base de datos (tipo string); no se calcula a partir de nada más. Todo lo derivado remite en última instancia a valores como este.">Verdad fundamental</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">For a class: the ThingIds of the classes that share no member with it, separated by ', ' (owl:disjointWith). With the Disjoint rule on, an individual that is a member of this class and of one of those is a contradiction. Blank for an individual, and for a class that is disjoint with nothing named here.</p>
+    </article>
   <article class="field tone-raw" id="es-f-things-iscarried" data-entity="Thing" data-field="Is Carried">
     <div class="field-head">
       <span class="field-glyph" title="Verdad fundamental">●</span>
@@ -5839,6 +5887,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Label</th>
         <th>Sort Order</th>
         <th>Sub Class of</th>
+        <th>Disjoint With</th>
         <th>Is Carried</th>
         <th>Is Out of Ontology</th>
         <th>Badge</th>
@@ -5848,6 +5897,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>Otto</td>
           <td>1</td>
           <td>—</td>
+          <td>—</td>
           <td>false</td>
           <td>—</td>
           <td>—</td>
@@ -5856,6 +5906,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>Martin</td>
           <td>2</td>
           <td>—</td>
+          <td>—</td>
           <td>false</td>
           <td>—</td>
           <td>—</td>
@@ -5863,6 +5914,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <tr>
           <td>Clara</td>
           <td>3</td>
+          <td>—</td>
           <td>—</td>
           <td>false</td>
           <td>—</td>
@@ -6277,7 +6329,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     </article>
 </section>
-<section class="entity" id="es-t-isfriendof" data-entity="is Friend of" data-links="es-t-things" data-rules="0">
+<section class="entity" id="es-t-isfriendof" data-entity="is Friend of" data-links="es-t-person" data-rules="0">
   <header class="entity-head">
     <h2 class="entity-title">is Friend of</h2>
     <p class="entity-synopsis">is friend of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.</p>
@@ -6291,7 +6343,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing.</p>
     <div class="gt">
-      <p class="gt-body">Un puntero a <a href="#es-t-things">Thing</a>. No se deriva de nada más — es el vínculo del que cuelga el resto del DAG.</p>
+      <p class="gt-body">Un puntero a <a href="#es-t-person">Person</a>. No se deriva de nada más — es el vínculo del que cuelga el resto del DAG.</p>
     </div>
     </article>
   <article class="field tone-rel" id="es-f-isfriendof-object" data-entity="is Friend of" data-field="Object">
@@ -6303,7 +6355,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">What it links to. The table it links to is the property's range: a class's table, or Things for any thing.</p>
     <div class="gt">
-      <p class="gt-body">Un puntero a <a href="#es-t-things">Thing</a>. No se deriva de nada más — es el vínculo del que cuelga el resto del DAG.</p>
+      <p class="gt-body">Un puntero a <a href="#es-t-person">Person</a>. No se deriva de nada más — es el vínculo del que cuelga el resto del DAG.</p>
     </div>
     </article>
 </section>
@@ -6744,6 +6796,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a class: For a class: the ThingId of the broader class it is a kind of (rdfs:subClassOf). With the Subclass rule on, a member of this class is concluded to be a member of that one. Blank for an individual, and for a class that is a kind of nothing named here.</p>
     </article>
+  <article class="field tone-raw" id="es-f-erbtables-disjointwith" data-entity="ERB Table" data-field="Disjoint With">
+    <div class="field-head">
+      <span class="field-glyph" title="Verdad fundamental">●</span>
+      <span class="field-name">Disjoint With</span>
+      <span class="pill pill-type" title="Verdad fundamental. Escrito directamente en la base de datos (tipo string); no se calcula a partir de nada más. Todo lo derivado remite en última instancia a valores como este.">Verdad fundamental</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">For a class: For a class: the ThingIds of the classes that share no member with it, separated by ', ' (owl:disjointWith). With the Disjoint rule on, an individual that is a member of this class and of one of those is a contradiction. Blank for an individual, and for a class that is disjoint with nothing named here.</p>
+    </article>
   <article class="field tone-raw" id="es-f-erbtables-iscarried" data-entity="ERB Table" data-field="Is Carried">
     <div class="field-head">
       <span class="field-glyph" title="Verdad fundamental">●</span>
@@ -6915,15 +6976,6 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">The chain's second link. Set together with ChainFirst.</p>
     </article>
-  <article class="field tone-raw" id="es-f-erbtables-disjointwith" data-entity="ERB Table" data-field="Disjoint With">
-    <div class="field-head">
-      <span class="field-glyph" title="Verdad fundamental">●</span>
-      <span class="field-name">Disjoint With</span>
-      <span class="pill pill-type" title="Verdad fundamental. Escrito directamente en la base de datos (tipo string); no se calcula a partir de nada más. Todo lo derivado remite en última instancia a valores como este.">Verdad fundamental</span>
-      <span class="pill pill-muted">string</span>
-    </div>
-    <p class="field-note elem elem-desc">Properties that never both hold between the same two things (OWL propertyDisjointWith). Several are separated by ', '.</p>
-    </article>
   <details class="entity-data elem elem-data" open>
     <summary>Datos de ejemplo</summary>
     <div class="sample-scroll">
@@ -6937,6 +6989,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Sort Order</th>
         <th>Label</th>
         <th>Sub Class of</th>
+        <th>Disjoint With</th>
         <th>Is Carried</th>
         <th>Is Out of Ontology</th>
         <th>Badge</th>
@@ -6956,7 +7009,6 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Sub Property of</th>
         <th>Chain First</th>
         <th>Chain Second</th>
-        <th>Disjoint With</th>
       </tr></thead>
       <tbody>
         <tr>
@@ -6998,8 +7050,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>8</td>
           <td>Person</td>
           <td>—</td>
-          <td>false</td>
           <td>—</td>
+          <td>false</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -7028,8 +7080,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>9</td>
           <td>Building</td>
           <td>—</td>
-          <td>false</td>
           <td>—</td>
+          <td>false</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -7581,6 +7633,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a class: the ThingId of the broader class it is a kind of (rdfs:subClassOf). With the Subclass rule on, a member of this class is concluded to be a member of that one. Blank for an individual, and for a class that is a kind of nothing named here.</p>
     </article>
+  <article class="field tone-raw" id="fr-f-things-disjointwith" data-entity="Thing" data-field="Disjoint With">
+    <div class="field-head">
+      <span class="field-glyph" title="Vérité de base">●</span>
+      <span class="field-name">Disjoint With</span>
+      <span class="pill pill-type" title="Vérité de base. Écrit directement en base de données (type string) ; calculé à partir de rien d'autre. Tout ce qui est dérivé remonte en fin de compte à des valeurs comme celle-ci.">Vérité de base</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">For a class: the ThingIds of the classes that share no member with it, separated by ', ' (owl:disjointWith). With the Disjoint rule on, an individual that is a member of this class and of one of those is a contradiction. Blank for an individual, and for a class that is disjoint with nothing named here.</p>
+    </article>
   <article class="field tone-raw" id="fr-f-things-iscarried" data-entity="Thing" data-field="Is Carried">
     <div class="field-head">
       <span class="field-glyph" title="Vérité de base">●</span>
@@ -7616,6 +7677,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Label</th>
         <th>Sort Order</th>
         <th>Sub Class of</th>
+        <th>Disjoint With</th>
         <th>Is Carried</th>
         <th>Is Out of Ontology</th>
         <th>Badge</th>
@@ -7625,6 +7687,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>Otto</td>
           <td>1</td>
           <td>—</td>
+          <td>—</td>
           <td>false</td>
           <td>—</td>
           <td>—</td>
@@ -7633,6 +7696,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>Martin</td>
           <td>2</td>
           <td>—</td>
+          <td>—</td>
           <td>false</td>
           <td>—</td>
           <td>—</td>
@@ -7640,6 +7704,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <tr>
           <td>Clara</td>
           <td>3</td>
+          <td>—</td>
           <td>—</td>
           <td>false</td>
           <td>—</td>
@@ -8054,7 +8119,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     </article>
 </section>
-<section class="entity" id="fr-t-isfriendof" data-entity="is Friend of" data-links="fr-t-things" data-rules="0">
+<section class="entity" id="fr-t-isfriendof" data-entity="is Friend of" data-links="fr-t-person" data-rules="0">
   <header class="entity-head">
     <h2 class="entity-title">is Friend of</h2>
     <p class="entity-synopsis">is friend of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.</p>
@@ -8068,7 +8133,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing.</p>
     <div class="gt">
-      <p class="gt-body">Un pointeur vers <a href="#fr-t-things">Thing</a>. Il n'est dérivé de rien d'autre — c'est le lien auquel le reste du DAG est suspendu.</p>
+      <p class="gt-body">Un pointeur vers <a href="#fr-t-person">Person</a>. Il n'est dérivé de rien d'autre — c'est le lien auquel le reste du DAG est suspendu.</p>
     </div>
     </article>
   <article class="field tone-rel" id="fr-f-isfriendof-object" data-entity="is Friend of" data-field="Object">
@@ -8080,7 +8145,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">What it links to. The table it links to is the property's range: a class's table, or Things for any thing.</p>
     <div class="gt">
-      <p class="gt-body">Un pointeur vers <a href="#fr-t-things">Thing</a>. Il n'est dérivé de rien d'autre — c'est le lien auquel le reste du DAG est suspendu.</p>
+      <p class="gt-body">Un pointeur vers <a href="#fr-t-person">Person</a>. Il n'est dérivé de rien d'autre — c'est le lien auquel le reste du DAG est suspendu.</p>
     </div>
     </article>
 </section>
@@ -8521,6 +8586,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a class: For a class: the ThingId of the broader class it is a kind of (rdfs:subClassOf). With the Subclass rule on, a member of this class is concluded to be a member of that one. Blank for an individual, and for a class that is a kind of nothing named here.</p>
     </article>
+  <article class="field tone-raw" id="fr-f-erbtables-disjointwith" data-entity="ERB Table" data-field="Disjoint With">
+    <div class="field-head">
+      <span class="field-glyph" title="Vérité de base">●</span>
+      <span class="field-name">Disjoint With</span>
+      <span class="pill pill-type" title="Vérité de base. Écrit directement en base de données (type string) ; calculé à partir de rien d'autre. Tout ce qui est dérivé remonte en fin de compte à des valeurs comme celle-ci.">Vérité de base</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">For a class: For a class: the ThingIds of the classes that share no member with it, separated by ', ' (owl:disjointWith). With the Disjoint rule on, an individual that is a member of this class and of one of those is a contradiction. Blank for an individual, and for a class that is disjoint with nothing named here.</p>
+    </article>
   <article class="field tone-raw" id="fr-f-erbtables-iscarried" data-entity="ERB Table" data-field="Is Carried">
     <div class="field-head">
       <span class="field-glyph" title="Vérité de base">●</span>
@@ -8692,15 +8766,6 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">The chain's second link. Set together with ChainFirst.</p>
     </article>
-  <article class="field tone-raw" id="fr-f-erbtables-disjointwith" data-entity="ERB Table" data-field="Disjoint With">
-    <div class="field-head">
-      <span class="field-glyph" title="Vérité de base">●</span>
-      <span class="field-name">Disjoint With</span>
-      <span class="pill pill-type" title="Vérité de base. Écrit directement en base de données (type string) ; calculé à partir de rien d'autre. Tout ce qui est dérivé remonte en fin de compte à des valeurs comme celle-ci.">Vérité de base</span>
-      <span class="pill pill-muted">string</span>
-    </div>
-    <p class="field-note elem elem-desc">Properties that never both hold between the same two things (OWL propertyDisjointWith). Several are separated by ', '.</p>
-    </article>
   <details class="entity-data elem elem-data" open>
     <summary>Données d'exemple</summary>
     <div class="sample-scroll">
@@ -8714,6 +8779,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Sort Order</th>
         <th>Label</th>
         <th>Sub Class of</th>
+        <th>Disjoint With</th>
         <th>Is Carried</th>
         <th>Is Out of Ontology</th>
         <th>Badge</th>
@@ -8733,7 +8799,6 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Sub Property of</th>
         <th>Chain First</th>
         <th>Chain Second</th>
-        <th>Disjoint With</th>
       </tr></thead>
       <tbody>
         <tr>
@@ -8775,8 +8840,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>8</td>
           <td>Person</td>
           <td>—</td>
-          <td>false</td>
           <td>—</td>
+          <td>false</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -8805,8 +8870,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>9</td>
           <td>Building</td>
           <td>—</td>
-          <td>false</td>
           <td>—</td>
+          <td>false</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -9358,6 +9423,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a class: the ThingId of the broader class it is a kind of (rdfs:subClassOf). With the Subclass rule on, a member of this class is concluded to be a member of that one. Blank for an individual, and for a class that is a kind of nothing named here.</p>
     </article>
+  <article class="field tone-raw" id="hi-f-things-disjointwith" data-entity="Thing" data-field="Disjoint With">
+    <div class="field-head">
+      <span class="field-glyph" title="प्राथमिक सत्य">●</span>
+      <span class="field-name">Disjoint With</span>
+      <span class="pill pill-type" title="प्राथमिक सत्य। सीधे डेटाबेस में लिखा जाता है (डेटा-प्रकार string); किसी और से गणना नहीं किया जाता। हर निष्पादित मान अंततः ऐसे ही मानों तक जाता है।">प्राथमिक सत्य</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">For a class: the ThingIds of the classes that share no member with it, separated by ', ' (owl:disjointWith). With the Disjoint rule on, an individual that is a member of this class and of one of those is a contradiction. Blank for an individual, and for a class that is disjoint with nothing named here.</p>
+    </article>
   <article class="field tone-raw" id="hi-f-things-iscarried" data-entity="Thing" data-field="Is Carried">
     <div class="field-head">
       <span class="field-glyph" title="प्राथमिक सत्य">●</span>
@@ -9393,6 +9467,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Label</th>
         <th>Sort Order</th>
         <th>Sub Class of</th>
+        <th>Disjoint With</th>
         <th>Is Carried</th>
         <th>Is Out of Ontology</th>
         <th>Badge</th>
@@ -9402,6 +9477,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>Otto</td>
           <td>1</td>
           <td>—</td>
+          <td>—</td>
           <td>false</td>
           <td>—</td>
           <td>—</td>
@@ -9410,6 +9486,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>Martin</td>
           <td>2</td>
           <td>—</td>
+          <td>—</td>
           <td>false</td>
           <td>—</td>
           <td>—</td>
@@ -9417,6 +9494,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <tr>
           <td>Clara</td>
           <td>3</td>
+          <td>—</td>
           <td>—</td>
           <td>false</td>
           <td>—</td>
@@ -9831,7 +9909,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     </article>
 </section>
-<section class="entity" id="hi-t-isfriendof" data-entity="is Friend of" data-links="hi-t-things" data-rules="0">
+<section class="entity" id="hi-t-isfriendof" data-entity="is Friend of" data-links="hi-t-person" data-rules="0">
   <header class="entity-head">
     <h2 class="entity-title">is Friend of</h2>
     <p class="entity-synopsis">is friend of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.</p>
@@ -9845,7 +9923,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing.</p>
     <div class="gt">
-      <p class="gt-body">एक संकेतक <a href="#hi-t-things">Thing</a> की ओर। यह किसी और से नहीं निकाला जाता — यही वह कड़ी है जिस पर शेष DAG टिका है।</p>
+      <p class="gt-body">एक संकेतक <a href="#hi-t-person">Person</a> की ओर। यह किसी और से नहीं निकाला जाता — यही वह कड़ी है जिस पर शेष DAG टिका है।</p>
     </div>
     </article>
   <article class="field tone-rel" id="hi-f-isfriendof-object" data-entity="is Friend of" data-field="Object">
@@ -9857,7 +9935,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">What it links to. The table it links to is the property's range: a class's table, or Things for any thing.</p>
     <div class="gt">
-      <p class="gt-body">एक संकेतक <a href="#hi-t-things">Thing</a> की ओर। यह किसी और से नहीं निकाला जाता — यही वह कड़ी है जिस पर शेष DAG टिका है।</p>
+      <p class="gt-body">एक संकेतक <a href="#hi-t-person">Person</a> की ओर। यह किसी और से नहीं निकाला जाता — यही वह कड़ी है जिस पर शेष DAG टिका है।</p>
     </div>
     </article>
 </section>
@@ -10298,6 +10376,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a class: For a class: the ThingId of the broader class it is a kind of (rdfs:subClassOf). With the Subclass rule on, a member of this class is concluded to be a member of that one. Blank for an individual, and for a class that is a kind of nothing named here.</p>
     </article>
+  <article class="field tone-raw" id="hi-f-erbtables-disjointwith" data-entity="ERB Table" data-field="Disjoint With">
+    <div class="field-head">
+      <span class="field-glyph" title="प्राथमिक सत्य">●</span>
+      <span class="field-name">Disjoint With</span>
+      <span class="pill pill-type" title="प्राथमिक सत्य। सीधे डेटाबेस में लिखा जाता है (डेटा-प्रकार string); किसी और से गणना नहीं किया जाता। हर निष्पादित मान अंततः ऐसे ही मानों तक जाता है।">प्राथमिक सत्य</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">For a class: For a class: the ThingIds of the classes that share no member with it, separated by ', ' (owl:disjointWith). With the Disjoint rule on, an individual that is a member of this class and of one of those is a contradiction. Blank for an individual, and for a class that is disjoint with nothing named here.</p>
+    </article>
   <article class="field tone-raw" id="hi-f-erbtables-iscarried" data-entity="ERB Table" data-field="Is Carried">
     <div class="field-head">
       <span class="field-glyph" title="प्राथमिक सत्य">●</span>
@@ -10469,15 +10556,6 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">The chain's second link. Set together with ChainFirst.</p>
     </article>
-  <article class="field tone-raw" id="hi-f-erbtables-disjointwith" data-entity="ERB Table" data-field="Disjoint With">
-    <div class="field-head">
-      <span class="field-glyph" title="प्राथमिक सत्य">●</span>
-      <span class="field-name">Disjoint With</span>
-      <span class="pill pill-type" title="प्राथमिक सत्य। सीधे डेटाबेस में लिखा जाता है (डेटा-प्रकार string); किसी और से गणना नहीं किया जाता। हर निष्पादित मान अंततः ऐसे ही मानों तक जाता है।">प्राथमिक सत्य</span>
-      <span class="pill pill-muted">string</span>
-    </div>
-    <p class="field-note elem elem-desc">Properties that never both hold between the same two things (OWL propertyDisjointWith). Several are separated by ', '.</p>
-    </article>
   <details class="entity-data elem elem-data" open>
     <summary>उदाहरण डेटा</summary>
     <div class="sample-scroll">
@@ -10491,6 +10569,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Sort Order</th>
         <th>Label</th>
         <th>Sub Class of</th>
+        <th>Disjoint With</th>
         <th>Is Carried</th>
         <th>Is Out of Ontology</th>
         <th>Badge</th>
@@ -10510,7 +10589,6 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Sub Property of</th>
         <th>Chain First</th>
         <th>Chain Second</th>
-        <th>Disjoint With</th>
       </tr></thead>
       <tbody>
         <tr>
@@ -10552,8 +10630,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>8</td>
           <td>Person</td>
           <td>—</td>
-          <td>false</td>
           <td>—</td>
+          <td>false</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -10582,8 +10660,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>9</td>
           <td>Building</td>
           <td>—</td>
-          <td>false</td>
           <td>—</td>
+          <td>false</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -11135,6 +11213,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a class: the ThingId of the broader class it is a kind of (rdfs:subClassOf). With the Subclass rule on, a member of this class is concluded to be a member of that one. Blank for an individual, and for a class that is a kind of nothing named here.</p>
     </article>
+  <article class="field tone-raw" id="id-f-things-disjointwith" data-entity="Thing" data-field="Disjoint With">
+    <div class="field-head">
+      <span class="field-glyph" title="Fakta dasar">●</span>
+      <span class="field-name">Disjoint With</span>
+      <span class="pill pill-type" title="Fakta dasar. Ditulis langsung ke basis data (tipe data string); tidak dihitung dari apa pun. Semua nilai turunan pada akhirnya bersumber dari nilai seperti ini.">Fakta dasar</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">For a class: the ThingIds of the classes that share no member with it, separated by ', ' (owl:disjointWith). With the Disjoint rule on, an individual that is a member of this class and of one of those is a contradiction. Blank for an individual, and for a class that is disjoint with nothing named here.</p>
+    </article>
   <article class="field tone-raw" id="id-f-things-iscarried" data-entity="Thing" data-field="Is Carried">
     <div class="field-head">
       <span class="field-glyph" title="Fakta dasar">●</span>
@@ -11170,6 +11257,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Label</th>
         <th>Sort Order</th>
         <th>Sub Class of</th>
+        <th>Disjoint With</th>
         <th>Is Carried</th>
         <th>Is Out of Ontology</th>
         <th>Badge</th>
@@ -11179,6 +11267,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>Otto</td>
           <td>1</td>
           <td>—</td>
+          <td>—</td>
           <td>false</td>
           <td>—</td>
           <td>—</td>
@@ -11187,6 +11276,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>Martin</td>
           <td>2</td>
           <td>—</td>
+          <td>—</td>
           <td>false</td>
           <td>—</td>
           <td>—</td>
@@ -11194,6 +11284,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <tr>
           <td>Clara</td>
           <td>3</td>
+          <td>—</td>
           <td>—</td>
           <td>false</td>
           <td>—</td>
@@ -11608,7 +11699,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     </article>
 </section>
-<section class="entity" id="id-t-isfriendof" data-entity="is Friend of" data-links="id-t-things" data-rules="0">
+<section class="entity" id="id-t-isfriendof" data-entity="is Friend of" data-links="id-t-person" data-rules="0">
   <header class="entity-head">
     <h2 class="entity-title">is Friend of</h2>
     <p class="entity-synopsis">is friend of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.</p>
@@ -11622,7 +11713,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing.</p>
     <div class="gt">
-      <p class="gt-body">Penunjuk ke <a href="#id-t-things">Thing</a>. Nilai ini tidak diturunkan dari apa pun — inilah tautan tempat seluruh bagian lain DAG bergantung.</p>
+      <p class="gt-body">Penunjuk ke <a href="#id-t-person">Person</a>. Nilai ini tidak diturunkan dari apa pun — inilah tautan tempat seluruh bagian lain DAG bergantung.</p>
     </div>
     </article>
   <article class="field tone-rel" id="id-f-isfriendof-object" data-entity="is Friend of" data-field="Object">
@@ -11634,7 +11725,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">What it links to. The table it links to is the property's range: a class's table, or Things for any thing.</p>
     <div class="gt">
-      <p class="gt-body">Penunjuk ke <a href="#id-t-things">Thing</a>. Nilai ini tidak diturunkan dari apa pun — inilah tautan tempat seluruh bagian lain DAG bergantung.</p>
+      <p class="gt-body">Penunjuk ke <a href="#id-t-person">Person</a>. Nilai ini tidak diturunkan dari apa pun — inilah tautan tempat seluruh bagian lain DAG bergantung.</p>
     </div>
     </article>
 </section>
@@ -12075,6 +12166,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a class: For a class: the ThingId of the broader class it is a kind of (rdfs:subClassOf). With the Subclass rule on, a member of this class is concluded to be a member of that one. Blank for an individual, and for a class that is a kind of nothing named here.</p>
     </article>
+  <article class="field tone-raw" id="id-f-erbtables-disjointwith" data-entity="ERB Table" data-field="Disjoint With">
+    <div class="field-head">
+      <span class="field-glyph" title="Fakta dasar">●</span>
+      <span class="field-name">Disjoint With</span>
+      <span class="pill pill-type" title="Fakta dasar. Ditulis langsung ke basis data (tipe data string); tidak dihitung dari apa pun. Semua nilai turunan pada akhirnya bersumber dari nilai seperti ini.">Fakta dasar</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">For a class: For a class: the ThingIds of the classes that share no member with it, separated by ', ' (owl:disjointWith). With the Disjoint rule on, an individual that is a member of this class and of one of those is a contradiction. Blank for an individual, and for a class that is disjoint with nothing named here.</p>
+    </article>
   <article class="field tone-raw" id="id-f-erbtables-iscarried" data-entity="ERB Table" data-field="Is Carried">
     <div class="field-head">
       <span class="field-glyph" title="Fakta dasar">●</span>
@@ -12246,15 +12346,6 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">The chain's second link. Set together with ChainFirst.</p>
     </article>
-  <article class="field tone-raw" id="id-f-erbtables-disjointwith" data-entity="ERB Table" data-field="Disjoint With">
-    <div class="field-head">
-      <span class="field-glyph" title="Fakta dasar">●</span>
-      <span class="field-name">Disjoint With</span>
-      <span class="pill pill-type" title="Fakta dasar. Ditulis langsung ke basis data (tipe data string); tidak dihitung dari apa pun. Semua nilai turunan pada akhirnya bersumber dari nilai seperti ini.">Fakta dasar</span>
-      <span class="pill pill-muted">string</span>
-    </div>
-    <p class="field-note elem elem-desc">Properties that never both hold between the same two things (OWL propertyDisjointWith). Several are separated by ', '.</p>
-    </article>
   <details class="entity-data elem elem-data" open>
     <summary>Contoh data</summary>
     <div class="sample-scroll">
@@ -12268,6 +12359,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Sort Order</th>
         <th>Label</th>
         <th>Sub Class of</th>
+        <th>Disjoint With</th>
         <th>Is Carried</th>
         <th>Is Out of Ontology</th>
         <th>Badge</th>
@@ -12287,7 +12379,6 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Sub Property of</th>
         <th>Chain First</th>
         <th>Chain Second</th>
-        <th>Disjoint With</th>
       </tr></thead>
       <tbody>
         <tr>
@@ -12329,8 +12420,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>8</td>
           <td>Person</td>
           <td>—</td>
-          <td>false</td>
           <td>—</td>
+          <td>false</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -12359,8 +12450,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>9</td>
           <td>Building</td>
           <td>—</td>
-          <td>false</td>
           <td>—</td>
+          <td>false</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -12912,6 +13003,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a class: the ThingId of the broader class it is a kind of (rdfs:subClassOf). With the Subclass rule on, a member of this class is concluded to be a member of that one. Blank for an individual, and for a class that is a kind of nothing named here.</p>
     </article>
+  <article class="field tone-raw" id="it-f-things-disjointwith" data-entity="Thing" data-field="Disjoint With">
+    <div class="field-head">
+      <span class="field-glyph" title="Verità di base">●</span>
+      <span class="field-name">Disjoint With</span>
+      <span class="pill pill-type" title="Verità di base. Scritto direttamente nel database (tipo string); non calcolato da nient'altro. Tutto ciò che è derivato risale in ultima analisi a valori come questo.">Verità di base</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">For a class: the ThingIds of the classes that share no member with it, separated by ', ' (owl:disjointWith). With the Disjoint rule on, an individual that is a member of this class and of one of those is a contradiction. Blank for an individual, and for a class that is disjoint with nothing named here.</p>
+    </article>
   <article class="field tone-raw" id="it-f-things-iscarried" data-entity="Thing" data-field="Is Carried">
     <div class="field-head">
       <span class="field-glyph" title="Verità di base">●</span>
@@ -12947,6 +13047,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Label</th>
         <th>Sort Order</th>
         <th>Sub Class of</th>
+        <th>Disjoint With</th>
         <th>Is Carried</th>
         <th>Is Out of Ontology</th>
         <th>Badge</th>
@@ -12956,6 +13057,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>Otto</td>
           <td>1</td>
           <td>—</td>
+          <td>—</td>
           <td>false</td>
           <td>—</td>
           <td>—</td>
@@ -12964,6 +13066,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>Martin</td>
           <td>2</td>
           <td>—</td>
+          <td>—</td>
           <td>false</td>
           <td>—</td>
           <td>—</td>
@@ -12971,6 +13074,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <tr>
           <td>Clara</td>
           <td>3</td>
+          <td>—</td>
           <td>—</td>
           <td>false</td>
           <td>—</td>
@@ -13385,7 +13489,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     </article>
 </section>
-<section class="entity" id="it-t-isfriendof" data-entity="is Friend of" data-links="it-t-things" data-rules="0">
+<section class="entity" id="it-t-isfriendof" data-entity="is Friend of" data-links="it-t-person" data-rules="0">
   <header class="entity-head">
     <h2 class="entity-title">is Friend of</h2>
     <p class="entity-synopsis">is friend of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.</p>
@@ -13399,7 +13503,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing.</p>
     <div class="gt">
-      <p class="gt-body">Un puntatore a <a href="#it-t-things">Thing</a>. Non deriva da nient'altro — è il collegamento a cui è appeso il resto del DAG.</p>
+      <p class="gt-body">Un puntatore a <a href="#it-t-person">Person</a>. Non deriva da nient'altro — è il collegamento a cui è appeso il resto del DAG.</p>
     </div>
     </article>
   <article class="field tone-rel" id="it-f-isfriendof-object" data-entity="is Friend of" data-field="Object">
@@ -13411,7 +13515,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">What it links to. The table it links to is the property's range: a class's table, or Things for any thing.</p>
     <div class="gt">
-      <p class="gt-body">Un puntatore a <a href="#it-t-things">Thing</a>. Non deriva da nient'altro — è il collegamento a cui è appeso il resto del DAG.</p>
+      <p class="gt-body">Un puntatore a <a href="#it-t-person">Person</a>. Non deriva da nient'altro — è il collegamento a cui è appeso il resto del DAG.</p>
     </div>
     </article>
 </section>
@@ -13852,6 +13956,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a class: For a class: the ThingId of the broader class it is a kind of (rdfs:subClassOf). With the Subclass rule on, a member of this class is concluded to be a member of that one. Blank for an individual, and for a class that is a kind of nothing named here.</p>
     </article>
+  <article class="field tone-raw" id="it-f-erbtables-disjointwith" data-entity="ERB Table" data-field="Disjoint With">
+    <div class="field-head">
+      <span class="field-glyph" title="Verità di base">●</span>
+      <span class="field-name">Disjoint With</span>
+      <span class="pill pill-type" title="Verità di base. Scritto direttamente nel database (tipo string); non calcolato da nient'altro. Tutto ciò che è derivato risale in ultima analisi a valori come questo.">Verità di base</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">For a class: For a class: the ThingIds of the classes that share no member with it, separated by ', ' (owl:disjointWith). With the Disjoint rule on, an individual that is a member of this class and of one of those is a contradiction. Blank for an individual, and for a class that is disjoint with nothing named here.</p>
+    </article>
   <article class="field tone-raw" id="it-f-erbtables-iscarried" data-entity="ERB Table" data-field="Is Carried">
     <div class="field-head">
       <span class="field-glyph" title="Verità di base">●</span>
@@ -14023,15 +14136,6 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">The chain's second link. Set together with ChainFirst.</p>
     </article>
-  <article class="field tone-raw" id="it-f-erbtables-disjointwith" data-entity="ERB Table" data-field="Disjoint With">
-    <div class="field-head">
-      <span class="field-glyph" title="Verità di base">●</span>
-      <span class="field-name">Disjoint With</span>
-      <span class="pill pill-type" title="Verità di base. Scritto direttamente nel database (tipo string); non calcolato da nient'altro. Tutto ciò che è derivato risale in ultima analisi a valori come questo.">Verità di base</span>
-      <span class="pill pill-muted">string</span>
-    </div>
-    <p class="field-note elem elem-desc">Properties that never both hold between the same two things (OWL propertyDisjointWith). Several are separated by ', '.</p>
-    </article>
   <details class="entity-data elem elem-data" open>
     <summary>Dati di esempio</summary>
     <div class="sample-scroll">
@@ -14045,6 +14149,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Sort Order</th>
         <th>Label</th>
         <th>Sub Class of</th>
+        <th>Disjoint With</th>
         <th>Is Carried</th>
         <th>Is Out of Ontology</th>
         <th>Badge</th>
@@ -14064,7 +14169,6 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Sub Property of</th>
         <th>Chain First</th>
         <th>Chain Second</th>
-        <th>Disjoint With</th>
       </tr></thead>
       <tbody>
         <tr>
@@ -14106,8 +14210,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>8</td>
           <td>Person</td>
           <td>—</td>
-          <td>false</td>
           <td>—</td>
+          <td>false</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -14136,8 +14240,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>9</td>
           <td>Building</td>
           <td>—</td>
-          <td>false</td>
           <td>—</td>
+          <td>false</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -14689,6 +14793,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a class: the ThingId of the broader class it is a kind of (rdfs:subClassOf). With the Subclass rule on, a member of this class is concluded to be a member of that one. Blank for an individual, and for a class that is a kind of nothing named here.</p>
     </article>
+  <article class="field tone-raw" id="ja-f-things-disjointwith" data-entity="Thing" data-field="Disjoint With">
+    <div class="field-head">
+      <span class="field-glyph" title="グラウンドトゥルース">●</span>
+      <span class="field-name">Disjoint With</span>
+      <span class="pill pill-type" title="グラウンドトゥルース。データベースに直接書き込まれます(型 string)。他の何からも計算されません。導出されたものはすべて、最終的にこのような値に行き着きます。">グラウンドトゥルース</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">For a class: the ThingIds of the classes that share no member with it, separated by ', ' (owl:disjointWith). With the Disjoint rule on, an individual that is a member of this class and of one of those is a contradiction. Blank for an individual, and for a class that is disjoint with nothing named here.</p>
+    </article>
   <article class="field tone-raw" id="ja-f-things-iscarried" data-entity="Thing" data-field="Is Carried">
     <div class="field-head">
       <span class="field-glyph" title="グラウンドトゥルース">●</span>
@@ -14724,6 +14837,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Label</th>
         <th>Sort Order</th>
         <th>Sub Class of</th>
+        <th>Disjoint With</th>
         <th>Is Carried</th>
         <th>Is Out of Ontology</th>
         <th>Badge</th>
@@ -14733,6 +14847,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>Otto</td>
           <td>1</td>
           <td>—</td>
+          <td>—</td>
           <td>false</td>
           <td>—</td>
           <td>—</td>
@@ -14741,6 +14856,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>Martin</td>
           <td>2</td>
           <td>—</td>
+          <td>—</td>
           <td>false</td>
           <td>—</td>
           <td>—</td>
@@ -14748,6 +14864,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <tr>
           <td>Clara</td>
           <td>3</td>
+          <td>—</td>
           <td>—</td>
           <td>false</td>
           <td>—</td>
@@ -15162,7 +15279,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     </article>
 </section>
-<section class="entity" id="ja-t-isfriendof" data-entity="is Friend of" data-links="ja-t-things" data-rules="0">
+<section class="entity" id="ja-t-isfriendof" data-entity="is Friend of" data-links="ja-t-person" data-rules="0">
   <header class="entity-head">
     <h2 class="entity-title">is Friend of</h2>
     <p class="entity-synopsis">is friend of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.</p>
@@ -15176,7 +15293,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing.</p>
     <div class="gt">
-      <p class="gt-body">ポインター(<a href="#ja-t-things">Thing</a> へ)。他の何からも導出されません — DAG の残り全体がぶら下がるリンクです。</p>
+      <p class="gt-body">ポインター(<a href="#ja-t-person">Person</a> へ)。他の何からも導出されません — DAG の残り全体がぶら下がるリンクです。</p>
     </div>
     </article>
   <article class="field tone-rel" id="ja-f-isfriendof-object" data-entity="is Friend of" data-field="Object">
@@ -15188,7 +15305,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">What it links to. The table it links to is the property's range: a class's table, or Things for any thing.</p>
     <div class="gt">
-      <p class="gt-body">ポインター(<a href="#ja-t-things">Thing</a> へ)。他の何からも導出されません — DAG の残り全体がぶら下がるリンクです。</p>
+      <p class="gt-body">ポインター(<a href="#ja-t-person">Person</a> へ)。他の何からも導出されません — DAG の残り全体がぶら下がるリンクです。</p>
     </div>
     </article>
 </section>
@@ -15629,6 +15746,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a class: For a class: the ThingId of the broader class it is a kind of (rdfs:subClassOf). With the Subclass rule on, a member of this class is concluded to be a member of that one. Blank for an individual, and for a class that is a kind of nothing named here.</p>
     </article>
+  <article class="field tone-raw" id="ja-f-erbtables-disjointwith" data-entity="ERB Table" data-field="Disjoint With">
+    <div class="field-head">
+      <span class="field-glyph" title="グラウンドトゥルース">●</span>
+      <span class="field-name">Disjoint With</span>
+      <span class="pill pill-type" title="グラウンドトゥルース。データベースに直接書き込まれます(型 string)。他の何からも計算されません。導出されたものはすべて、最終的にこのような値に行き着きます。">グラウンドトゥルース</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">For a class: For a class: the ThingIds of the classes that share no member with it, separated by ', ' (owl:disjointWith). With the Disjoint rule on, an individual that is a member of this class and of one of those is a contradiction. Blank for an individual, and for a class that is disjoint with nothing named here.</p>
+    </article>
   <article class="field tone-raw" id="ja-f-erbtables-iscarried" data-entity="ERB Table" data-field="Is Carried">
     <div class="field-head">
       <span class="field-glyph" title="グラウンドトゥルース">●</span>
@@ -15800,15 +15926,6 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">The chain's second link. Set together with ChainFirst.</p>
     </article>
-  <article class="field tone-raw" id="ja-f-erbtables-disjointwith" data-entity="ERB Table" data-field="Disjoint With">
-    <div class="field-head">
-      <span class="field-glyph" title="グラウンドトゥルース">●</span>
-      <span class="field-name">Disjoint With</span>
-      <span class="pill pill-type" title="グラウンドトゥルース。データベースに直接書き込まれます(型 string)。他の何からも計算されません。導出されたものはすべて、最終的にこのような値に行き着きます。">グラウンドトゥルース</span>
-      <span class="pill pill-muted">string</span>
-    </div>
-    <p class="field-note elem elem-desc">Properties that never both hold between the same two things (OWL propertyDisjointWith). Several are separated by ', '.</p>
-    </article>
   <details class="entity-data elem elem-data" open>
     <summary>サンプルデータ</summary>
     <div class="sample-scroll">
@@ -15822,6 +15939,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Sort Order</th>
         <th>Label</th>
         <th>Sub Class of</th>
+        <th>Disjoint With</th>
         <th>Is Carried</th>
         <th>Is Out of Ontology</th>
         <th>Badge</th>
@@ -15841,7 +15959,6 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Sub Property of</th>
         <th>Chain First</th>
         <th>Chain Second</th>
-        <th>Disjoint With</th>
       </tr></thead>
       <tbody>
         <tr>
@@ -15883,8 +16000,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>8</td>
           <td>Person</td>
           <td>—</td>
-          <td>false</td>
           <td>—</td>
+          <td>false</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -15913,8 +16030,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>9</td>
           <td>Building</td>
           <td>—</td>
-          <td>false</td>
           <td>—</td>
+          <td>false</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -16466,6 +16583,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a class: the ThingId of the broader class it is a kind of (rdfs:subClassOf). With the Subclass rule on, a member of this class is concluded to be a member of that one. Blank for an individual, and for a class that is a kind of nothing named here.</p>
     </article>
+  <article class="field tone-raw" id="ko-f-things-disjointwith" data-entity="Thing" data-field="Disjoint With">
+    <div class="field-head">
+      <span class="field-glyph" title="원천 데이터">●</span>
+      <span class="field-name">Disjoint With</span>
+      <span class="pill pill-type" title="원천 데이터입니다. 데이터베이스에 직접 기록되며(데이터 유형 string), 다른 값에서 계산되지 않습니다. 파생된 모든 값은 결국 이와 같은 값으로 거슬러 올라갑니다.">원천 데이터</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">For a class: the ThingIds of the classes that share no member with it, separated by ', ' (owl:disjointWith). With the Disjoint rule on, an individual that is a member of this class and of one of those is a contradiction. Blank for an individual, and for a class that is disjoint with nothing named here.</p>
+    </article>
   <article class="field tone-raw" id="ko-f-things-iscarried" data-entity="Thing" data-field="Is Carried">
     <div class="field-head">
       <span class="field-glyph" title="원천 데이터">●</span>
@@ -16501,6 +16627,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Label</th>
         <th>Sort Order</th>
         <th>Sub Class of</th>
+        <th>Disjoint With</th>
         <th>Is Carried</th>
         <th>Is Out of Ontology</th>
         <th>Badge</th>
@@ -16510,6 +16637,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>Otto</td>
           <td>1</td>
           <td>—</td>
+          <td>—</td>
           <td>false</td>
           <td>—</td>
           <td>—</td>
@@ -16518,6 +16646,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>Martin</td>
           <td>2</td>
           <td>—</td>
+          <td>—</td>
           <td>false</td>
           <td>—</td>
           <td>—</td>
@@ -16525,6 +16654,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <tr>
           <td>Clara</td>
           <td>3</td>
+          <td>—</td>
           <td>—</td>
           <td>false</td>
           <td>—</td>
@@ -16939,7 +17069,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     </article>
 </section>
-<section class="entity" id="ko-t-isfriendof" data-entity="is Friend of" data-links="ko-t-things" data-rules="0">
+<section class="entity" id="ko-t-isfriendof" data-entity="is Friend of" data-links="ko-t-person" data-rules="0">
   <header class="entity-head">
     <h2 class="entity-title">is Friend of</h2>
     <p class="entity-synopsis">is friend of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.</p>
@@ -16953,7 +17083,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing.</p>
     <div class="gt">
-      <p class="gt-body">참조 포인터(<a href="#ko-t-things">Thing</a> 레코드를 가리킴)입니다. 다른 값에서 파생되지 않으며, DAG의 나머지 부분이 이 링크에 연결됩니다.</p>
+      <p class="gt-body">참조 포인터(<a href="#ko-t-person">Person</a> 레코드를 가리킴)입니다. 다른 값에서 파생되지 않으며, DAG의 나머지 부분이 이 링크에 연결됩니다.</p>
     </div>
     </article>
   <article class="field tone-rel" id="ko-f-isfriendof-object" data-entity="is Friend of" data-field="Object">
@@ -16965,7 +17095,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">What it links to. The table it links to is the property's range: a class's table, or Things for any thing.</p>
     <div class="gt">
-      <p class="gt-body">참조 포인터(<a href="#ko-t-things">Thing</a> 레코드를 가리킴)입니다. 다른 값에서 파생되지 않으며, DAG의 나머지 부분이 이 링크에 연결됩니다.</p>
+      <p class="gt-body">참조 포인터(<a href="#ko-t-person">Person</a> 레코드를 가리킴)입니다. 다른 값에서 파생되지 않으며, DAG의 나머지 부분이 이 링크에 연결됩니다.</p>
     </div>
     </article>
 </section>
@@ -17406,6 +17536,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a class: For a class: the ThingId of the broader class it is a kind of (rdfs:subClassOf). With the Subclass rule on, a member of this class is concluded to be a member of that one. Blank for an individual, and for a class that is a kind of nothing named here.</p>
     </article>
+  <article class="field tone-raw" id="ko-f-erbtables-disjointwith" data-entity="ERB Table" data-field="Disjoint With">
+    <div class="field-head">
+      <span class="field-glyph" title="원천 데이터">●</span>
+      <span class="field-name">Disjoint With</span>
+      <span class="pill pill-type" title="원천 데이터입니다. 데이터베이스에 직접 기록되며(데이터 유형 string), 다른 값에서 계산되지 않습니다. 파생된 모든 값은 결국 이와 같은 값으로 거슬러 올라갑니다.">원천 데이터</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">For a class: For a class: the ThingIds of the classes that share no member with it, separated by ', ' (owl:disjointWith). With the Disjoint rule on, an individual that is a member of this class and of one of those is a contradiction. Blank for an individual, and for a class that is disjoint with nothing named here.</p>
+    </article>
   <article class="field tone-raw" id="ko-f-erbtables-iscarried" data-entity="ERB Table" data-field="Is Carried">
     <div class="field-head">
       <span class="field-glyph" title="원천 데이터">●</span>
@@ -17577,15 +17716,6 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">The chain's second link. Set together with ChainFirst.</p>
     </article>
-  <article class="field tone-raw" id="ko-f-erbtables-disjointwith" data-entity="ERB Table" data-field="Disjoint With">
-    <div class="field-head">
-      <span class="field-glyph" title="원천 데이터">●</span>
-      <span class="field-name">Disjoint With</span>
-      <span class="pill pill-type" title="원천 데이터입니다. 데이터베이스에 직접 기록되며(데이터 유형 string), 다른 값에서 계산되지 않습니다. 파생된 모든 값은 결국 이와 같은 값으로 거슬러 올라갑니다.">원천 데이터</span>
-      <span class="pill pill-muted">string</span>
-    </div>
-    <p class="field-note elem elem-desc">Properties that never both hold between the same two things (OWL propertyDisjointWith). Several are separated by ', '.</p>
-    </article>
   <details class="entity-data elem elem-data" open>
     <summary>예시 데이터</summary>
     <div class="sample-scroll">
@@ -17599,6 +17729,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Sort Order</th>
         <th>Label</th>
         <th>Sub Class of</th>
+        <th>Disjoint With</th>
         <th>Is Carried</th>
         <th>Is Out of Ontology</th>
         <th>Badge</th>
@@ -17618,7 +17749,6 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Sub Property of</th>
         <th>Chain First</th>
         <th>Chain Second</th>
-        <th>Disjoint With</th>
       </tr></thead>
       <tbody>
         <tr>
@@ -17660,8 +17790,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>8</td>
           <td>Person</td>
           <td>—</td>
-          <td>false</td>
           <td>—</td>
+          <td>false</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -17690,8 +17820,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>9</td>
           <td>Building</td>
           <td>—</td>
-          <td>false</td>
           <td>—</td>
+          <td>false</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -18243,6 +18373,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a class: the ThingId of the broader class it is a kind of (rdfs:subClassOf). With the Subclass rule on, a member of this class is concluded to be a member of that one. Blank for an individual, and for a class that is a kind of nothing named here.</p>
     </article>
+  <article class="field tone-raw" id="nl-f-things-disjointwith" data-entity="Thing" data-field="Disjoint With">
+    <div class="field-head">
+      <span class="field-glyph" title="Grondwaarheid">●</span>
+      <span class="field-name">Disjoint With</span>
+      <span class="pill pill-type" title="Grondwaarheid. Direct in de database geschreven (datatype string); nergens uit berekend. Alles wat is afgeleid, herleidt uiteindelijk tot waarden zoals deze.">Grondwaarheid</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">For a class: the ThingIds of the classes that share no member with it, separated by ', ' (owl:disjointWith). With the Disjoint rule on, an individual that is a member of this class and of one of those is a contradiction. Blank for an individual, and for a class that is disjoint with nothing named here.</p>
+    </article>
   <article class="field tone-raw" id="nl-f-things-iscarried" data-entity="Thing" data-field="Is Carried">
     <div class="field-head">
       <span class="field-glyph" title="Grondwaarheid">●</span>
@@ -18278,6 +18417,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Label</th>
         <th>Sort Order</th>
         <th>Sub Class of</th>
+        <th>Disjoint With</th>
         <th>Is Carried</th>
         <th>Is Out of Ontology</th>
         <th>Badge</th>
@@ -18287,6 +18427,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>Otto</td>
           <td>1</td>
           <td>—</td>
+          <td>—</td>
           <td>false</td>
           <td>—</td>
           <td>—</td>
@@ -18295,6 +18436,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>Martin</td>
           <td>2</td>
           <td>—</td>
+          <td>—</td>
           <td>false</td>
           <td>—</td>
           <td>—</td>
@@ -18302,6 +18444,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <tr>
           <td>Clara</td>
           <td>3</td>
+          <td>—</td>
           <td>—</td>
           <td>false</td>
           <td>—</td>
@@ -18716,7 +18859,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     </article>
 </section>
-<section class="entity" id="nl-t-isfriendof" data-entity="is Friend of" data-links="nl-t-things" data-rules="0">
+<section class="entity" id="nl-t-isfriendof" data-entity="is Friend of" data-links="nl-t-person" data-rules="0">
   <header class="entity-head">
     <h2 class="entity-title">is Friend of</h2>
     <p class="entity-synopsis">is friend of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.</p>
@@ -18730,7 +18873,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing.</p>
     <div class="gt">
-      <p class="gt-body">Een verwijzing naar <a href="#nl-t-things">Thing</a>. Hij is nergens van afgeleid — het is de koppeling waaraan de rest van de DAG hangt.</p>
+      <p class="gt-body">Een verwijzing naar <a href="#nl-t-person">Person</a>. Hij is nergens van afgeleid — het is de koppeling waaraan de rest van de DAG hangt.</p>
     </div>
     </article>
   <article class="field tone-rel" id="nl-f-isfriendof-object" data-entity="is Friend of" data-field="Object">
@@ -18742,7 +18885,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">What it links to. The table it links to is the property's range: a class's table, or Things for any thing.</p>
     <div class="gt">
-      <p class="gt-body">Een verwijzing naar <a href="#nl-t-things">Thing</a>. Hij is nergens van afgeleid — het is de koppeling waaraan de rest van de DAG hangt.</p>
+      <p class="gt-body">Een verwijzing naar <a href="#nl-t-person">Person</a>. Hij is nergens van afgeleid — het is de koppeling waaraan de rest van de DAG hangt.</p>
     </div>
     </article>
 </section>
@@ -19183,6 +19326,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a class: For a class: the ThingId of the broader class it is a kind of (rdfs:subClassOf). With the Subclass rule on, a member of this class is concluded to be a member of that one. Blank for an individual, and for a class that is a kind of nothing named here.</p>
     </article>
+  <article class="field tone-raw" id="nl-f-erbtables-disjointwith" data-entity="ERB Table" data-field="Disjoint With">
+    <div class="field-head">
+      <span class="field-glyph" title="Grondwaarheid">●</span>
+      <span class="field-name">Disjoint With</span>
+      <span class="pill pill-type" title="Grondwaarheid. Direct in de database geschreven (datatype string); nergens uit berekend. Alles wat is afgeleid, herleidt uiteindelijk tot waarden zoals deze.">Grondwaarheid</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">For a class: For a class: the ThingIds of the classes that share no member with it, separated by ', ' (owl:disjointWith). With the Disjoint rule on, an individual that is a member of this class and of one of those is a contradiction. Blank for an individual, and for a class that is disjoint with nothing named here.</p>
+    </article>
   <article class="field tone-raw" id="nl-f-erbtables-iscarried" data-entity="ERB Table" data-field="Is Carried">
     <div class="field-head">
       <span class="field-glyph" title="Grondwaarheid">●</span>
@@ -19354,15 +19506,6 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">The chain's second link. Set together with ChainFirst.</p>
     </article>
-  <article class="field tone-raw" id="nl-f-erbtables-disjointwith" data-entity="ERB Table" data-field="Disjoint With">
-    <div class="field-head">
-      <span class="field-glyph" title="Grondwaarheid">●</span>
-      <span class="field-name">Disjoint With</span>
-      <span class="pill pill-type" title="Grondwaarheid. Direct in de database geschreven (datatype string); nergens uit berekend. Alles wat is afgeleid, herleidt uiteindelijk tot waarden zoals deze.">Grondwaarheid</span>
-      <span class="pill pill-muted">string</span>
-    </div>
-    <p class="field-note elem elem-desc">Properties that never both hold between the same two things (OWL propertyDisjointWith). Several are separated by ', '.</p>
-    </article>
   <details class="entity-data elem elem-data" open>
     <summary>Voorbeeldgegevens</summary>
     <div class="sample-scroll">
@@ -19376,6 +19519,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Sort Order</th>
         <th>Label</th>
         <th>Sub Class of</th>
+        <th>Disjoint With</th>
         <th>Is Carried</th>
         <th>Is Out of Ontology</th>
         <th>Badge</th>
@@ -19395,7 +19539,6 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Sub Property of</th>
         <th>Chain First</th>
         <th>Chain Second</th>
-        <th>Disjoint With</th>
       </tr></thead>
       <tbody>
         <tr>
@@ -19437,8 +19580,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>8</td>
           <td>Person</td>
           <td>—</td>
-          <td>false</td>
           <td>—</td>
+          <td>false</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -19467,8 +19610,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>9</td>
           <td>Building</td>
           <td>—</td>
-          <td>false</td>
           <td>—</td>
+          <td>false</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -20020,6 +20163,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a class: the ThingId of the broader class it is a kind of (rdfs:subClassOf). With the Subclass rule on, a member of this class is concluded to be a member of that one. Blank for an individual, and for a class that is a kind of nothing named here.</p>
     </article>
+  <article class="field tone-raw" id="pt-f-things-disjointwith" data-entity="Thing" data-field="Disjoint With">
+    <div class="field-head">
+      <span class="field-glyph" title="Verdade fundamental">●</span>
+      <span class="field-name">Disjoint With</span>
+      <span class="pill pill-type" title="Verdade fundamental. Escrito diretamente no banco de dados (tipo string); não é calculado a partir de nada mais. Tudo o que é derivado remonta a valores como este.">Verdade fundamental</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">For a class: the ThingIds of the classes that share no member with it, separated by ', ' (owl:disjointWith). With the Disjoint rule on, an individual that is a member of this class and of one of those is a contradiction. Blank for an individual, and for a class that is disjoint with nothing named here.</p>
+    </article>
   <article class="field tone-raw" id="pt-f-things-iscarried" data-entity="Thing" data-field="Is Carried">
     <div class="field-head">
       <span class="field-glyph" title="Verdade fundamental">●</span>
@@ -20055,6 +20207,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Label</th>
         <th>Sort Order</th>
         <th>Sub Class of</th>
+        <th>Disjoint With</th>
         <th>Is Carried</th>
         <th>Is Out of Ontology</th>
         <th>Badge</th>
@@ -20064,6 +20217,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>Otto</td>
           <td>1</td>
           <td>—</td>
+          <td>—</td>
           <td>false</td>
           <td>—</td>
           <td>—</td>
@@ -20072,6 +20226,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>Martin</td>
           <td>2</td>
           <td>—</td>
+          <td>—</td>
           <td>false</td>
           <td>—</td>
           <td>—</td>
@@ -20079,6 +20234,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <tr>
           <td>Clara</td>
           <td>3</td>
+          <td>—</td>
           <td>—</td>
           <td>false</td>
           <td>—</td>
@@ -20493,7 +20649,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     </article>
 </section>
-<section class="entity" id="pt-t-isfriendof" data-entity="is Friend of" data-links="pt-t-things" data-rules="0">
+<section class="entity" id="pt-t-isfriendof" data-entity="is Friend of" data-links="pt-t-person" data-rules="0">
   <header class="entity-head">
     <h2 class="entity-title">is Friend of</h2>
     <p class="entity-synopsis">is friend of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.</p>
@@ -20507,7 +20663,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing.</p>
     <div class="gt">
-      <p class="gt-body">Um ponteiro para <a href="#pt-t-things">Thing</a>. Não deriva de nada mais — é o vínculo do qual pende o resto do DAG.</p>
+      <p class="gt-body">Um ponteiro para <a href="#pt-t-person">Person</a>. Não deriva de nada mais — é o vínculo do qual pende o resto do DAG.</p>
     </div>
     </article>
   <article class="field tone-rel" id="pt-f-isfriendof-object" data-entity="is Friend of" data-field="Object">
@@ -20519,7 +20675,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">What it links to. The table it links to is the property's range: a class's table, or Things for any thing.</p>
     <div class="gt">
-      <p class="gt-body">Um ponteiro para <a href="#pt-t-things">Thing</a>. Não deriva de nada mais — é o vínculo do qual pende o resto do DAG.</p>
+      <p class="gt-body">Um ponteiro para <a href="#pt-t-person">Person</a>. Não deriva de nada mais — é o vínculo do qual pende o resto do DAG.</p>
     </div>
     </article>
 </section>
@@ -20960,6 +21116,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a class: For a class: the ThingId of the broader class it is a kind of (rdfs:subClassOf). With the Subclass rule on, a member of this class is concluded to be a member of that one. Blank for an individual, and for a class that is a kind of nothing named here.</p>
     </article>
+  <article class="field tone-raw" id="pt-f-erbtables-disjointwith" data-entity="ERB Table" data-field="Disjoint With">
+    <div class="field-head">
+      <span class="field-glyph" title="Verdade fundamental">●</span>
+      <span class="field-name">Disjoint With</span>
+      <span class="pill pill-type" title="Verdade fundamental. Escrito diretamente no banco de dados (tipo string); não é calculado a partir de nada mais. Tudo o que é derivado remonta a valores como este.">Verdade fundamental</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">For a class: For a class: the ThingIds of the classes that share no member with it, separated by ', ' (owl:disjointWith). With the Disjoint rule on, an individual that is a member of this class and of one of those is a contradiction. Blank for an individual, and for a class that is disjoint with nothing named here.</p>
+    </article>
   <article class="field tone-raw" id="pt-f-erbtables-iscarried" data-entity="ERB Table" data-field="Is Carried">
     <div class="field-head">
       <span class="field-glyph" title="Verdade fundamental">●</span>
@@ -21131,15 +21296,6 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">The chain's second link. Set together with ChainFirst.</p>
     </article>
-  <article class="field tone-raw" id="pt-f-erbtables-disjointwith" data-entity="ERB Table" data-field="Disjoint With">
-    <div class="field-head">
-      <span class="field-glyph" title="Verdade fundamental">●</span>
-      <span class="field-name">Disjoint With</span>
-      <span class="pill pill-type" title="Verdade fundamental. Escrito diretamente no banco de dados (tipo string); não é calculado a partir de nada mais. Tudo o que é derivado remonta a valores como este.">Verdade fundamental</span>
-      <span class="pill pill-muted">string</span>
-    </div>
-    <p class="field-note elem elem-desc">Properties that never both hold between the same two things (OWL propertyDisjointWith). Several are separated by ', '.</p>
-    </article>
   <details class="entity-data elem elem-data" open>
     <summary>Dados de exemplo</summary>
     <div class="sample-scroll">
@@ -21153,6 +21309,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Sort Order</th>
         <th>Label</th>
         <th>Sub Class of</th>
+        <th>Disjoint With</th>
         <th>Is Carried</th>
         <th>Is Out of Ontology</th>
         <th>Badge</th>
@@ -21172,7 +21329,6 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Sub Property of</th>
         <th>Chain First</th>
         <th>Chain Second</th>
-        <th>Disjoint With</th>
       </tr></thead>
       <tbody>
         <tr>
@@ -21214,8 +21370,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>8</td>
           <td>Person</td>
           <td>—</td>
-          <td>false</td>
           <td>—</td>
+          <td>false</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -21244,8 +21400,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>9</td>
           <td>Building</td>
           <td>—</td>
-          <td>false</td>
           <td>—</td>
+          <td>false</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -21797,6 +21953,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a class: the ThingId of the broader class it is a kind of (rdfs:subClassOf). With the Subclass rule on, a member of this class is concluded to be a member of that one. Blank for an individual, and for a class that is a kind of nothing named here.</p>
     </article>
+  <article class="field tone-raw" id="ru-f-things-disjointwith" data-entity="Thing" data-field="Disjoint With">
+    <div class="field-head">
+      <span class="field-glyph" title="Первичная истина">●</span>
+      <span class="field-name">Disjoint With</span>
+      <span class="pill pill-type" title="Первичная истина. Записывается прямо в базу данных (тип string); ни из чего не вычисляется. Всё производное в конечном счёте восходит к таким значениям.">Первичная истина</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">For a class: the ThingIds of the classes that share no member with it, separated by ', ' (owl:disjointWith). With the Disjoint rule on, an individual that is a member of this class and of one of those is a contradiction. Blank for an individual, and for a class that is disjoint with nothing named here.</p>
+    </article>
   <article class="field tone-raw" id="ru-f-things-iscarried" data-entity="Thing" data-field="Is Carried">
     <div class="field-head">
       <span class="field-glyph" title="Первичная истина">●</span>
@@ -21832,6 +21997,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Label</th>
         <th>Sort Order</th>
         <th>Sub Class of</th>
+        <th>Disjoint With</th>
         <th>Is Carried</th>
         <th>Is Out of Ontology</th>
         <th>Badge</th>
@@ -21841,6 +22007,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>Otto</td>
           <td>1</td>
           <td>—</td>
+          <td>—</td>
           <td>false</td>
           <td>—</td>
           <td>—</td>
@@ -21849,6 +22016,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>Martin</td>
           <td>2</td>
           <td>—</td>
+          <td>—</td>
           <td>false</td>
           <td>—</td>
           <td>—</td>
@@ -21856,6 +22024,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <tr>
           <td>Clara</td>
           <td>3</td>
+          <td>—</td>
           <td>—</td>
           <td>false</td>
           <td>—</td>
@@ -22270,7 +22439,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     </article>
 </section>
-<section class="entity" id="ru-t-isfriendof" data-entity="is Friend of" data-links="ru-t-things" data-rules="0">
+<section class="entity" id="ru-t-isfriendof" data-entity="is Friend of" data-links="ru-t-person" data-rules="0">
   <header class="entity-head">
     <h2 class="entity-title">is Friend of</h2>
     <p class="entity-synopsis">is friend of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.</p>
@@ -22284,7 +22453,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing.</p>
     <div class="gt">
-      <p class="gt-body">Указатель на <a href="#ru-t-things">Thing</a>. Он ни из чего не выводится — это связь, на которой держится остальной DAG.</p>
+      <p class="gt-body">Указатель на <a href="#ru-t-person">Person</a>. Он ни из чего не выводится — это связь, на которой держится остальной DAG.</p>
     </div>
     </article>
   <article class="field tone-rel" id="ru-f-isfriendof-object" data-entity="is Friend of" data-field="Object">
@@ -22296,7 +22465,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">What it links to. The table it links to is the property's range: a class's table, or Things for any thing.</p>
     <div class="gt">
-      <p class="gt-body">Указатель на <a href="#ru-t-things">Thing</a>. Он ни из чего не выводится — это связь, на которой держится остальной DAG.</p>
+      <p class="gt-body">Указатель на <a href="#ru-t-person">Person</a>. Он ни из чего не выводится — это связь, на которой держится остальной DAG.</p>
     </div>
     </article>
 </section>
@@ -22737,6 +22906,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a class: For a class: the ThingId of the broader class it is a kind of (rdfs:subClassOf). With the Subclass rule on, a member of this class is concluded to be a member of that one. Blank for an individual, and for a class that is a kind of nothing named here.</p>
     </article>
+  <article class="field tone-raw" id="ru-f-erbtables-disjointwith" data-entity="ERB Table" data-field="Disjoint With">
+    <div class="field-head">
+      <span class="field-glyph" title="Первичная истина">●</span>
+      <span class="field-name">Disjoint With</span>
+      <span class="pill pill-type" title="Первичная истина. Записывается прямо в базу данных (тип string); ни из чего не вычисляется. Всё производное в конечном счёте восходит к таким значениям.">Первичная истина</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">For a class: For a class: the ThingIds of the classes that share no member with it, separated by ', ' (owl:disjointWith). With the Disjoint rule on, an individual that is a member of this class and of one of those is a contradiction. Blank for an individual, and for a class that is disjoint with nothing named here.</p>
+    </article>
   <article class="field tone-raw" id="ru-f-erbtables-iscarried" data-entity="ERB Table" data-field="Is Carried">
     <div class="field-head">
       <span class="field-glyph" title="Первичная истина">●</span>
@@ -22908,15 +23086,6 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">The chain's second link. Set together with ChainFirst.</p>
     </article>
-  <article class="field tone-raw" id="ru-f-erbtables-disjointwith" data-entity="ERB Table" data-field="Disjoint With">
-    <div class="field-head">
-      <span class="field-glyph" title="Первичная истина">●</span>
-      <span class="field-name">Disjoint With</span>
-      <span class="pill pill-type" title="Первичная истина. Записывается прямо в базу данных (тип string); ни из чего не вычисляется. Всё производное в конечном счёте восходит к таким значениям.">Первичная истина</span>
-      <span class="pill pill-muted">string</span>
-    </div>
-    <p class="field-note elem elem-desc">Properties that never both hold between the same two things (OWL propertyDisjointWith). Several are separated by ', '.</p>
-    </article>
   <details class="entity-data elem elem-data" open>
     <summary>Примеры данных</summary>
     <div class="sample-scroll">
@@ -22930,6 +23099,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Sort Order</th>
         <th>Label</th>
         <th>Sub Class of</th>
+        <th>Disjoint With</th>
         <th>Is Carried</th>
         <th>Is Out of Ontology</th>
         <th>Badge</th>
@@ -22949,7 +23119,6 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Sub Property of</th>
         <th>Chain First</th>
         <th>Chain Second</th>
-        <th>Disjoint With</th>
       </tr></thead>
       <tbody>
         <tr>
@@ -22991,8 +23160,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>8</td>
           <td>Person</td>
           <td>—</td>
-          <td>false</td>
           <td>—</td>
+          <td>false</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -23021,8 +23190,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>9</td>
           <td>Building</td>
           <td>—</td>
-          <td>false</td>
           <td>—</td>
+          <td>false</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -23574,6 +23743,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a class: the ThingId of the broader class it is a kind of (rdfs:subClassOf). With the Subclass rule on, a member of this class is concluded to be a member of that one. Blank for an individual, and for a class that is a kind of nothing named here.</p>
     </article>
+  <article class="field tone-raw" id="tr-f-things-disjointwith" data-entity="Thing" data-field="Disjoint With">
+    <div class="field-head">
+      <span class="field-glyph" title="Temel veri">●</span>
+      <span class="field-name">Disjoint With</span>
+      <span class="pill pill-type" title="Temel veri. Doğrudan veritabanına yazılır (veri türü string); başka hiçbir şeyden hesaplanmaz. Türetilen her şey eninde sonunda bunun gibi değerlere dayanır.">Temel veri</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">For a class: the ThingIds of the classes that share no member with it, separated by ', ' (owl:disjointWith). With the Disjoint rule on, an individual that is a member of this class and of one of those is a contradiction. Blank for an individual, and for a class that is disjoint with nothing named here.</p>
+    </article>
   <article class="field tone-raw" id="tr-f-things-iscarried" data-entity="Thing" data-field="Is Carried">
     <div class="field-head">
       <span class="field-glyph" title="Temel veri">●</span>
@@ -23609,6 +23787,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Label</th>
         <th>Sort Order</th>
         <th>Sub Class of</th>
+        <th>Disjoint With</th>
         <th>Is Carried</th>
         <th>Is Out of Ontology</th>
         <th>Badge</th>
@@ -23618,6 +23797,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>Otto</td>
           <td>1</td>
           <td>—</td>
+          <td>—</td>
           <td>false</td>
           <td>—</td>
           <td>—</td>
@@ -23626,6 +23806,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>Martin</td>
           <td>2</td>
           <td>—</td>
+          <td>—</td>
           <td>false</td>
           <td>—</td>
           <td>—</td>
@@ -23633,6 +23814,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <tr>
           <td>Clara</td>
           <td>3</td>
+          <td>—</td>
           <td>—</td>
           <td>false</td>
           <td>—</td>
@@ -24047,7 +24229,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     </article>
 </section>
-<section class="entity" id="tr-t-isfriendof" data-entity="is Friend of" data-links="tr-t-things" data-rules="0">
+<section class="entity" id="tr-t-isfriendof" data-entity="is Friend of" data-links="tr-t-person" data-rules="0">
   <header class="entity-head">
     <h2 class="entity-title">is Friend of</h2>
     <p class="entity-synopsis">is friend of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.</p>
@@ -24061,7 +24243,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing.</p>
     <div class="gt">
-      <p class="gt-body">Bir referans (hedef: <a href="#tr-t-things">Thing</a>). Başka hiçbir şeyden türetilmez — DAG yapısının geri kalanının bağlandığı bağlantıdır.</p>
+      <p class="gt-body">Bir referans (hedef: <a href="#tr-t-person">Person</a>). Başka hiçbir şeyden türetilmez — DAG yapısının geri kalanının bağlandığı bağlantıdır.</p>
     </div>
     </article>
   <article class="field tone-rel" id="tr-f-isfriendof-object" data-entity="is Friend of" data-field="Object">
@@ -24073,7 +24255,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">What it links to. The table it links to is the property's range: a class's table, or Things for any thing.</p>
     <div class="gt">
-      <p class="gt-body">Bir referans (hedef: <a href="#tr-t-things">Thing</a>). Başka hiçbir şeyden türetilmez — DAG yapısının geri kalanının bağlandığı bağlantıdır.</p>
+      <p class="gt-body">Bir referans (hedef: <a href="#tr-t-person">Person</a>). Başka hiçbir şeyden türetilmez — DAG yapısının geri kalanının bağlandığı bağlantıdır.</p>
     </div>
     </article>
 </section>
@@ -24514,6 +24696,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a class: For a class: the ThingId of the broader class it is a kind of (rdfs:subClassOf). With the Subclass rule on, a member of this class is concluded to be a member of that one. Blank for an individual, and for a class that is a kind of nothing named here.</p>
     </article>
+  <article class="field tone-raw" id="tr-f-erbtables-disjointwith" data-entity="ERB Table" data-field="Disjoint With">
+    <div class="field-head">
+      <span class="field-glyph" title="Temel veri">●</span>
+      <span class="field-name">Disjoint With</span>
+      <span class="pill pill-type" title="Temel veri. Doğrudan veritabanına yazılır (veri türü string); başka hiçbir şeyden hesaplanmaz. Türetilen her şey eninde sonunda bunun gibi değerlere dayanır.">Temel veri</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">For a class: For a class: the ThingIds of the classes that share no member with it, separated by ', ' (owl:disjointWith). With the Disjoint rule on, an individual that is a member of this class and of one of those is a contradiction. Blank for an individual, and for a class that is disjoint with nothing named here.</p>
+    </article>
   <article class="field tone-raw" id="tr-f-erbtables-iscarried" data-entity="ERB Table" data-field="Is Carried">
     <div class="field-head">
       <span class="field-glyph" title="Temel veri">●</span>
@@ -24685,15 +24876,6 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">The chain's second link. Set together with ChainFirst.</p>
     </article>
-  <article class="field tone-raw" id="tr-f-erbtables-disjointwith" data-entity="ERB Table" data-field="Disjoint With">
-    <div class="field-head">
-      <span class="field-glyph" title="Temel veri">●</span>
-      <span class="field-name">Disjoint With</span>
-      <span class="pill pill-type" title="Temel veri. Doğrudan veritabanına yazılır (veri türü string); başka hiçbir şeyden hesaplanmaz. Türetilen her şey eninde sonunda bunun gibi değerlere dayanır.">Temel veri</span>
-      <span class="pill pill-muted">string</span>
-    </div>
-    <p class="field-note elem elem-desc">Properties that never both hold between the same two things (OWL propertyDisjointWith). Several are separated by ', '.</p>
-    </article>
   <details class="entity-data elem elem-data" open>
     <summary>Örnek veri</summary>
     <div class="sample-scroll">
@@ -24707,6 +24889,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Sort Order</th>
         <th>Label</th>
         <th>Sub Class of</th>
+        <th>Disjoint With</th>
         <th>Is Carried</th>
         <th>Is Out of Ontology</th>
         <th>Badge</th>
@@ -24726,7 +24909,6 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Sub Property of</th>
         <th>Chain First</th>
         <th>Chain Second</th>
-        <th>Disjoint With</th>
       </tr></thead>
       <tbody>
         <tr>
@@ -24768,8 +24950,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>8</td>
           <td>Person</td>
           <td>—</td>
-          <td>false</td>
           <td>—</td>
+          <td>false</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -24798,8 +24980,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>9</td>
           <td>Building</td>
           <td>—</td>
-          <td>false</td>
           <td>—</td>
+          <td>false</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -25351,6 +25533,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a class: the ThingId of the broader class it is a kind of (rdfs:subClassOf). With the Subclass rule on, a member of this class is concluded to be a member of that one. Blank for an individual, and for a class that is a kind of nothing named here.</p>
     </article>
+  <article class="field tone-raw" id="vi-f-things-disjointwith" data-entity="Thing" data-field="Disjoint With">
+    <div class="field-head">
+      <span class="field-glyph" title="Dữ liệu gốc">●</span>
+      <span class="field-name">Disjoint With</span>
+      <span class="pill pill-type" title="Dữ liệu gốc. Được ghi trực tiếp vào cơ sở dữ liệu (kiểu dữ liệu string); không được tính từ bất kỳ giá trị nào khác. Mọi giá trị dẫn xuất rốt cuộc đều truy ngược về những giá trị như thế này.">Dữ liệu gốc</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">For a class: the ThingIds of the classes that share no member with it, separated by ', ' (owl:disjointWith). With the Disjoint rule on, an individual that is a member of this class and of one of those is a contradiction. Blank for an individual, and for a class that is disjoint with nothing named here.</p>
+    </article>
   <article class="field tone-raw" id="vi-f-things-iscarried" data-entity="Thing" data-field="Is Carried">
     <div class="field-head">
       <span class="field-glyph" title="Dữ liệu gốc">●</span>
@@ -25386,6 +25577,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Label</th>
         <th>Sort Order</th>
         <th>Sub Class of</th>
+        <th>Disjoint With</th>
         <th>Is Carried</th>
         <th>Is Out of Ontology</th>
         <th>Badge</th>
@@ -25395,6 +25587,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>Otto</td>
           <td>1</td>
           <td>—</td>
+          <td>—</td>
           <td>false</td>
           <td>—</td>
           <td>—</td>
@@ -25403,6 +25596,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>Martin</td>
           <td>2</td>
           <td>—</td>
+          <td>—</td>
           <td>false</td>
           <td>—</td>
           <td>—</td>
@@ -25410,6 +25604,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <tr>
           <td>Clara</td>
           <td>3</td>
+          <td>—</td>
           <td>—</td>
           <td>false</td>
           <td>—</td>
@@ -25824,7 +26019,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     </article>
 </section>
-<section class="entity" id="vi-t-isfriendof" data-entity="is Friend of" data-links="vi-t-things" data-rules="0">
+<section class="entity" id="vi-t-isfriendof" data-entity="is Friend of" data-links="vi-t-person" data-rules="0">
   <header class="entity-head">
     <h2 class="entity-title">is Friend of</h2>
     <p class="entity-synopsis">is friend of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.</p>
@@ -25838,7 +26033,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing.</p>
     <div class="gt">
-      <p class="gt-body">Một con trỏ tới <a href="#vi-t-things">Thing</a>. Nó không được suy ra từ bất kỳ giá trị nào khác — đây là mối liên kết mà phần còn lại của DAG bám vào.</p>
+      <p class="gt-body">Một con trỏ tới <a href="#vi-t-person">Person</a>. Nó không được suy ra từ bất kỳ giá trị nào khác — đây là mối liên kết mà phần còn lại của DAG bám vào.</p>
     </div>
     </article>
   <article class="field tone-rel" id="vi-f-isfriendof-object" data-entity="is Friend of" data-field="Object">
@@ -25850,7 +26045,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">What it links to. The table it links to is the property's range: a class's table, or Things for any thing.</p>
     <div class="gt">
-      <p class="gt-body">Một con trỏ tới <a href="#vi-t-things">Thing</a>. Nó không được suy ra từ bất kỳ giá trị nào khác — đây là mối liên kết mà phần còn lại của DAG bám vào.</p>
+      <p class="gt-body">Một con trỏ tới <a href="#vi-t-person">Person</a>. Nó không được suy ra từ bất kỳ giá trị nào khác — đây là mối liên kết mà phần còn lại của DAG bám vào.</p>
     </div>
     </article>
 </section>
@@ -26291,6 +26486,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a class: For a class: the ThingId of the broader class it is a kind of (rdfs:subClassOf). With the Subclass rule on, a member of this class is concluded to be a member of that one. Blank for an individual, and for a class that is a kind of nothing named here.</p>
     </article>
+  <article class="field tone-raw" id="vi-f-erbtables-disjointwith" data-entity="ERB Table" data-field="Disjoint With">
+    <div class="field-head">
+      <span class="field-glyph" title="Dữ liệu gốc">●</span>
+      <span class="field-name">Disjoint With</span>
+      <span class="pill pill-type" title="Dữ liệu gốc. Được ghi trực tiếp vào cơ sở dữ liệu (kiểu dữ liệu string); không được tính từ bất kỳ giá trị nào khác. Mọi giá trị dẫn xuất rốt cuộc đều truy ngược về những giá trị như thế này.">Dữ liệu gốc</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">For a class: For a class: the ThingIds of the classes that share no member with it, separated by ', ' (owl:disjointWith). With the Disjoint rule on, an individual that is a member of this class and of one of those is a contradiction. Blank for an individual, and for a class that is disjoint with nothing named here.</p>
+    </article>
   <article class="field tone-raw" id="vi-f-erbtables-iscarried" data-entity="ERB Table" data-field="Is Carried">
     <div class="field-head">
       <span class="field-glyph" title="Dữ liệu gốc">●</span>
@@ -26462,15 +26666,6 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">The chain's second link. Set together with ChainFirst.</p>
     </article>
-  <article class="field tone-raw" id="vi-f-erbtables-disjointwith" data-entity="ERB Table" data-field="Disjoint With">
-    <div class="field-head">
-      <span class="field-glyph" title="Dữ liệu gốc">●</span>
-      <span class="field-name">Disjoint With</span>
-      <span class="pill pill-type" title="Dữ liệu gốc. Được ghi trực tiếp vào cơ sở dữ liệu (kiểu dữ liệu string); không được tính từ bất kỳ giá trị nào khác. Mọi giá trị dẫn xuất rốt cuộc đều truy ngược về những giá trị như thế này.">Dữ liệu gốc</span>
-      <span class="pill pill-muted">string</span>
-    </div>
-    <p class="field-note elem elem-desc">Properties that never both hold between the same two things (OWL propertyDisjointWith). Several are separated by ', '.</p>
-    </article>
   <details class="entity-data elem elem-data" open>
     <summary>Dữ liệu mẫu</summary>
     <div class="sample-scroll">
@@ -26484,6 +26679,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Sort Order</th>
         <th>Label</th>
         <th>Sub Class of</th>
+        <th>Disjoint With</th>
         <th>Is Carried</th>
         <th>Is Out of Ontology</th>
         <th>Badge</th>
@@ -26503,7 +26699,6 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Sub Property of</th>
         <th>Chain First</th>
         <th>Chain Second</th>
-        <th>Disjoint With</th>
       </tr></thead>
       <tbody>
         <tr>
@@ -26545,8 +26740,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>8</td>
           <td>Person</td>
           <td>—</td>
-          <td>false</td>
           <td>—</td>
+          <td>false</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -26575,8 +26770,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>9</td>
           <td>Building</td>
           <td>—</td>
-          <td>false</td>
           <td>—</td>
+          <td>false</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -27128,6 +27323,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a class: the ThingId of the broader class it is a kind of (rdfs:subClassOf). With the Subclass rule on, a member of this class is concluded to be a member of that one. Blank for an individual, and for a class that is a kind of nothing named here.</p>
     </article>
+  <article class="field tone-raw" id="zh-f-things-disjointwith" data-entity="Thing" data-field="Disjoint With">
+    <div class="field-head">
+      <span class="field-glyph" title="基础事实">●</span>
+      <span class="field-name">Disjoint With</span>
+      <span class="pill pill-type" title="基础事实。直接写入数据库(类型 string);不由任何东西计算而来。一切派生值最终都追溯到这样的值。">基础事实</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">For a class: the ThingIds of the classes that share no member with it, separated by ', ' (owl:disjointWith). With the Disjoint rule on, an individual that is a member of this class and of one of those is a contradiction. Blank for an individual, and for a class that is disjoint with nothing named here.</p>
+    </article>
   <article class="field tone-raw" id="zh-f-things-iscarried" data-entity="Thing" data-field="Is Carried">
     <div class="field-head">
       <span class="field-glyph" title="基础事实">●</span>
@@ -27163,6 +27367,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Label</th>
         <th>Sort Order</th>
         <th>Sub Class of</th>
+        <th>Disjoint With</th>
         <th>Is Carried</th>
         <th>Is Out of Ontology</th>
         <th>Badge</th>
@@ -27172,6 +27377,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>Otto</td>
           <td>1</td>
           <td>—</td>
+          <td>—</td>
           <td>false</td>
           <td>—</td>
           <td>—</td>
@@ -27180,6 +27386,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>Martin</td>
           <td>2</td>
           <td>—</td>
+          <td>—</td>
           <td>false</td>
           <td>—</td>
           <td>—</td>
@@ -27187,6 +27394,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <tr>
           <td>Clara</td>
           <td>3</td>
+          <td>—</td>
           <td>—</td>
           <td>false</td>
           <td>—</td>
@@ -27601,7 +27809,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     </article>
 </section>
-<section class="entity" id="zh-t-isfriendof" data-entity="is Friend of" data-links="zh-t-things" data-rules="0">
+<section class="entity" id="zh-t-isfriendof" data-entity="is Friend of" data-links="zh-t-person" data-rules="0">
   <header class="entity-head">
     <h2 class="entity-title">is Friend of</h2>
     <p class="entity-synopsis">is friend of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.</p>
@@ -27615,7 +27823,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing.</p>
     <div class="gt">
-      <p class="gt-body">一个指针(指向 <a href="#zh-t-things">Thing</a>)。它不由任何东西推导——它是整个 DAG 悬挂其上的关联。</p>
+      <p class="gt-body">一个指针(指向 <a href="#zh-t-person">Person</a>)。它不由任何东西推导——它是整个 DAG 悬挂其上的关联。</p>
     </div>
     </article>
   <article class="field tone-rel" id="zh-f-isfriendof-object" data-entity="is Friend of" data-field="Object">
@@ -27627,7 +27835,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">What it links to. The table it links to is the property's range: a class's table, or Things for any thing.</p>
     <div class="gt">
-      <p class="gt-body">一个指针(指向 <a href="#zh-t-things">Thing</a>)。它不由任何东西推导——它是整个 DAG 悬挂其上的关联。</p>
+      <p class="gt-body">一个指针(指向 <a href="#zh-t-person">Person</a>)。它不由任何东西推导——它是整个 DAG 悬挂其上的关联。</p>
     </div>
     </article>
 </section>
@@ -28068,6 +28276,15 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">For a class: For a class: the ThingId of the broader class it is a kind of (rdfs:subClassOf). With the Subclass rule on, a member of this class is concluded to be a member of that one. Blank for an individual, and for a class that is a kind of nothing named here.</p>
     </article>
+  <article class="field tone-raw" id="zh-f-erbtables-disjointwith" data-entity="ERB Table" data-field="Disjoint With">
+    <div class="field-head">
+      <span class="field-glyph" title="基础事实">●</span>
+      <span class="field-name">Disjoint With</span>
+      <span class="pill pill-type" title="基础事实。直接写入数据库(类型 string);不由任何东西计算而来。一切派生值最终都追溯到这样的值。">基础事实</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">For a class: For a class: the ThingIds of the classes that share no member with it, separated by ', ' (owl:disjointWith). With the Disjoint rule on, an individual that is a member of this class and of one of those is a contradiction. Blank for an individual, and for a class that is disjoint with nothing named here.</p>
+    </article>
   <article class="field tone-raw" id="zh-f-erbtables-iscarried" data-entity="ERB Table" data-field="Is Carried">
     <div class="field-head">
       <span class="field-glyph" title="基础事实">●</span>
@@ -28239,15 +28456,6 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
     </div>
     <p class="field-note elem elem-desc">The chain's second link. Set together with ChainFirst.</p>
     </article>
-  <article class="field tone-raw" id="zh-f-erbtables-disjointwith" data-entity="ERB Table" data-field="Disjoint With">
-    <div class="field-head">
-      <span class="field-glyph" title="基础事实">●</span>
-      <span class="field-name">Disjoint With</span>
-      <span class="pill pill-type" title="基础事实。直接写入数据库(类型 string);不由任何东西计算而来。一切派生值最终都追溯到这样的值。">基础事实</span>
-      <span class="pill pill-muted">string</span>
-    </div>
-    <p class="field-note elem elem-desc">Properties that never both hold between the same two things (OWL propertyDisjointWith). Several are separated by ', '.</p>
-    </article>
   <details class="entity-data elem elem-data" open>
     <summary>示例数据</summary>
     <div class="sample-scroll">
@@ -28261,6 +28469,7 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Sort Order</th>
         <th>Label</th>
         <th>Sub Class of</th>
+        <th>Disjoint With</th>
         <th>Is Carried</th>
         <th>Is Out of Ontology</th>
         <th>Badge</th>
@@ -28280,7 +28489,6 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
         <th>Sub Property of</th>
         <th>Chain First</th>
         <th>Chain Second</th>
-        <th>Disjoint With</th>
       </tr></thead>
       <tbody>
         <tr>
@@ -28322,8 +28530,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>8</td>
           <td>Person</td>
           <td>—</td>
-          <td>false</td>
           <td>—</td>
+          <td>false</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -28352,8 +28560,8 @@ html[data-lang="zh"] .lang-doc[data-lang="zh"]{display:block}
           <td>9</td>
           <td>Building</td>
           <td>—</td>
-          <td>false</td>
           <td>—</td>
+          <td>false</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>

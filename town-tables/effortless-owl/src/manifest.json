@@ -67,9 +67,11 @@
         "EmptyBuildingCount": "https://example.org/effortless-towns-with-a-rulebook-underneath#emptyBuildingCount",
         "EmptyBuildingClassIsIn": "https://example.org/effortless-towns-with-a-rulebook-underneath#emptyBuildingClassIsIn",
         "IsEmptyBuilding": "https://example.org/effortless-towns-with-a-rulebook-underneath#isEmptyBuilding",
+        "IsFriendOfAsSubjectCount": "https://example.org/effortless-towns-with-a-rulebook-underneath#isFriendOfAsSubjectCount",
         "IsParentOfAsSubjectCount": "https://example.org/effortless-towns-with-a-rulebook-underneath#isParentOfAsSubjectCount",
         "IsSiblingOfAsSubjectCount": "https://example.org/effortless-towns-with-a-rulebook-underneath#isSiblingOfAsSubjectCount",
         "IsSpouseOfAsSubjectCount": "https://example.org/effortless-towns-with-a-rulebook-underneath#isSpouseOfAsSubjectCount",
+        "IsFriendOfAsObjectCount": "https://example.org/effortless-towns-with-a-rulebook-underneath#isFriendOfAsObjectCount",
         "IsParentOfAsObjectCount": "https://example.org/effortless-towns-with-a-rulebook-underneath#isParentOfAsObjectCount",
         "IsPersonByDomain": "https://example.org/effortless-towns-with-a-rulebook-underneath#isPersonByDomain",
         "IsPersonBySubclass": "https://example.org/effortless-towns-with-a-rulebook-underneath#isPersonBySubclass",
@@ -126,6 +128,30 @@
         "StatedCount": "https://example.org/effortless-towns-with-a-rulebook-underneath#statedCount"
       }
     },
+    "IsFriendOfLinks": {
+      "class": "https://example.org/effortless-towns-with-a-rulebook-underneath#IsFriendOfLinks",
+      "keyField": "IsFriendOfLinksId",
+      "fields": {
+        "IsFriendOfLinksId": "https://example.org/effortless-towns-with-a-rulebook-underneath#isFriendOfLinksId",
+        "Name": "https://example.org/effortless-towns-with-a-rulebook-underneath#name",
+        "Subject": "https://example.org/effortless-towns-with-a-rulebook-underneath#subject",
+        "Object": "https://example.org/effortless-towns-with-a-rulebook-underneath#object",
+        "IsStated": "https://example.org/effortless-towns-with-a-rulebook-underneath#isStated",
+        "Reasoning": "https://example.org/effortless-towns-with-a-rulebook-underneath#reasoning",
+        "IsFriendOfIsIn": "https://example.org/effortless-towns-with-a-rulebook-underneath#isFriendOfIsIn",
+        "IsFriendOfStatedHere": "https://example.org/effortless-towns-with-a-rulebook-underneath#isFriendOfStatedHere",
+        "SymmetricIsOn": "https://example.org/effortless-towns-with-a-rulebook-underneath#symmetricIsOn",
+        "IsFriendOfHoldsReversed": "https://example.org/effortless-towns-with-a-rulebook-underneath#isFriendOfHoldsReversed",
+        "IsFriendOfFromIsFriendOfLinksReversedCount": "https://example.org/effortless-towns-with-a-rulebook-underneath#isFriendOfFromIsFriendOfLinksReversedCount",
+        "IsFriendOfHolds": "https://example.org/effortless-towns-with-a-rulebook-underneath#isFriendOfHolds",
+        "IsFriendOfIsConcluded": "https://example.org/effortless-towns-with-a-rulebook-underneath#isFriendOfIsConcluded",
+        "SubjectLabel": "https://example.org/effortless-towns-with-a-rulebook-underneath#subjectLabel",
+        "ObjectLabel": "https://example.org/effortless-towns-with-a-rulebook-underneath#objectLabel",
+        "IsFriendOfIsStatedAndIn": "https://example.org/effortless-towns-with-a-rulebook-underneath#isFriendOfIsStatedAndIn",
+        "ConclusionCount": "https://example.org/effortless-towns-with-a-rulebook-underneath#conclusionCount",
+        "StatedCount": "https://example.org/effortless-towns-with-a-rulebook-underneath#statedCount"
+      }
+    },
     "IsSpouseOfLinks": {
       "class": "https://example.org/effortless-towns-with-a-rulebook-underneath#IsSpouseOfLinks",
       "keyField": "IsSpouseOfLinksId",
@@ -168,30 +194,6 @@
         "SubjectLabel": "https://example.org/effortless-towns-with-a-rulebook-underneath#subjectLabel",
         "ObjectLabel": "https://example.org/effortless-towns-with-a-rulebook-underneath#objectLabel",
         "AttendsIsStatedAndIn": "https://example.org/effortless-towns-with-a-rulebook-underneath#attendsIsStatedAndIn",
-        "ConclusionCount": "https://example.org/effortless-towns-with-a-rulebook-underneath#conclusionCount",
-        "StatedCount": "https://example.org/effortless-towns-with-a-rulebook-underneath#statedCount"
-      }
-    },
-    "IsFriendOfLinks": {
-      "class": "https://example.org/effortless-towns-with-a-rulebook-underneath#IsFriendOfLinks",
-      "keyField": "IsFriendOfLinksId",
-      "fields": {
-        "IsFriendOfLinksId": "https://example.org/effortless-towns-with-a-rulebook-underneath#isFriendOfLinksId",
-        "Name": "https://example.org/effortless-towns-with-a-rulebook-underneath#name",
-        "Subject": "https://example.org/effortless-towns-with-a-rulebook-underneath#subject",
-        "Object": "https://example.org/effortless-towns-with-a-rulebook-underneath#object",
-        "IsStated": "https://example.org/effortless-towns-with-a-rulebook-underneath#isStated",
-        "Reasoning": "https://example.org/effortless-towns-with-a-rulebook-underneath#reasoning",
-        "IsFriendOfIsIn": "https://example.org/effortless-towns-with-a-rulebook-underneath#isFriendOfIsIn",
-        "IsFriendOfStatedHere": "https://example.org/effortless-towns-with-a-rulebook-underneath#isFriendOfStatedHere",
-        "SymmetricIsOn": "https://example.org/effortless-towns-with-a-rulebook-underneath#symmetricIsOn",
-        "IsFriendOfHoldsReversed": "https://example.org/effortless-towns-with-a-rulebook-underneath#isFriendOfHoldsReversed",
-        "IsFriendOfFromIsFriendOfLinksReversedCount": "https://example.org/effortless-towns-with-a-rulebook-underneath#isFriendOfFromIsFriendOfLinksReversedCount",
-        "IsFriendOfHolds": "https://example.org/effortless-towns-with-a-rulebook-underneath#isFriendOfHolds",
-        "IsFriendOfIsConcluded": "https://example.org/effortless-towns-with-a-rulebook-underneath#isFriendOfIsConcluded",
-        "SubjectLabel": "https://example.org/effortless-towns-with-a-rulebook-underneath#subjectLabel",
-        "ObjectLabel": "https://example.org/effortless-towns-with-a-rulebook-underneath#objectLabel",
-        "IsFriendOfIsStatedAndIn": "https://example.org/effortless-towns-with-a-rulebook-underneath#isFriendOfIsStatedAndIn",
         "ConclusionCount": "https://example.org/effortless-towns-with-a-rulebook-underneath#conclusionCount",
         "StatedCount": "https://example.org/effortless-towns-with-a-rulebook-underneath#statedCount"
       }
@@ -584,8 +586,8 @@
   },
   "junctions": {},
   "conclusionsFromAbsence": {
-    "derivedFields": 221,
-    "fromAbsence": 121,
+    "derivedFields": 223,
+    "fromAbsence": 123,
     "neverFromAbsence": 100,
     "tablesCountedWithoutBeingDeclaredComplete": [
       "AttendsLinks",
@@ -775,6 +777,34 @@
       },
       {
         "table": "Individuals",
+        "field": "IsFriendOfAsObjectCount",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "IsFriendOfLinks",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": [
+          "IsFriendOfLinks.IsFriendOfHolds"
+        ]
+      },
+      {
+        "table": "Individuals",
+        "field": "IsFriendOfAsSubjectCount",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "IsFriendOfLinks",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": [
+          "IsFriendOfLinks.IsFriendOfHolds"
+        ]
+      },
+      {
+        "table": "Individuals",
         "field": "IsParentOfAsObjectCount",
         "restsOn": [
           {
@@ -820,6 +850,8 @@
           }
         ],
         "inherits": [
+          "Individuals.IsFriendOfAsObjectCount",
+          "Individuals.IsFriendOfAsSubjectCount",
           "Individuals.IsParentOfAsObjectCount",
           "Individuals.IsParentOfAsSubjectCount",
           "Individuals.IsSiblingOfAsSubjectCount",

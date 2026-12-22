@@ -739,6 +739,16 @@ RETURNS BOOLEAN AS $$
   SELECT (CASE WHEN (COALESCE(calc_individuals_empty_building_class_is_in(p_individual_id), FALSE) AND COALESCE((COALESCE(calc_individuals_is_building(p_individual_id), FALSE) AND COALESCE(COALESCE((calc_individuals_empty_building_count(p_individual_id))::NUMERIC, 0) = 0, FALSE)), FALSE)) THEN TRUE ELSE NULL END)::boolean;
 $$ LANGUAGE sql STABLE;
 
+-- calc_individuals_is_friend_of_as_subject_count
+-- Field: Individuals.IsFriendOfAsSubjectCount
+-- Type: aggregation | DataType: integer | Returns: INTEGER
+
+
+CREATE OR REPLACE FUNCTION calc_individuals_is_friend_of_as_subject_count__compute(p_individual_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT ((SELECT COUNT(*) FROM is_friend_of_links WHERE subject = (SELECT (SELECT NULLIF(individual_id, '') FROM individuals WHERE individual_id = p_individual_id)) AND calc_is_friend_of_links_is_friend_of_holds(is_friend_of_links_id) = TRUE))::integer;
+$$ LANGUAGE sql STABLE;
+
 -- calc_individuals_is_parent_of_as_subject_count
 -- Field: Individuals.IsParentOfAsSubjectCount
 -- Type: aggregation | DataType: integer | Returns: INTEGER
@@ -769,6 +779,16 @@ RETURNS INTEGER AS $$
   SELECT ((SELECT COUNT(*) FROM is_spouse_of_links WHERE subject = (SELECT (SELECT NULLIF(individual_id, '') FROM individuals WHERE individual_id = p_individual_id)) AND calc_is_spouse_of_links_is_spouse_of_holds(is_spouse_of_links_id) = TRUE))::integer;
 $$ LANGUAGE sql STABLE;
 
+-- calc_individuals_is_friend_of_as_object_count
+-- Field: Individuals.IsFriendOfAsObjectCount
+-- Type: aggregation | DataType: integer | Returns: INTEGER
+
+
+CREATE OR REPLACE FUNCTION calc_individuals_is_friend_of_as_object_count__compute(p_individual_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT ((SELECT COUNT(*) FROM is_friend_of_links WHERE object = (SELECT (SELECT NULLIF(individual_id, '') FROM individuals WHERE individual_id = p_individual_id)) AND calc_is_friend_of_links_is_friend_of_holds(is_friend_of_links_id) = TRUE))::integer;
+$$ LANGUAGE sql STABLE;
+
 -- calc_individuals_is_parent_of_as_object_count
 -- Field: Individuals.IsParentOfAsObjectCount
 -- Type: aggregation | DataType: integer | Returns: INTEGER
@@ -786,7 +806,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_individuals_is_person_by_domain(p_individual_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT ((COALESCE(calc_individuals_domain_range_is_on(p_individual_id), FALSE) AND COALESCE((COALESCE(COALESCE((calc_individuals_is_parent_of_as_subject_count(p_individual_id))::NUMERIC, 0) > 0, FALSE) OR COALESCE(COALESCE((calc_individuals_is_sibling_of_as_subject_count(p_individual_id))::NUMERIC, 0) > 0, FALSE) OR COALESCE(COALESCE((calc_individuals_is_spouse_of_as_subject_count(p_individual_id))::NUMERIC, 0) > 0, FALSE) OR COALESCE(COALESCE((calc_individuals_is_parent_of_as_object_count(p_individual_id))::NUMERIC, 0) > 0, FALSE) OR COALESCE((((SELECT NULLIF(has_address, '') FROM individuals WHERE individual_id = p_individual_id)) IS NOT NULL AND ((SELECT NULLIF(has_address, '') FROM individuals WHERE individual_id = p_individual_id))::text <> ''), FALSE) OR COALESCE((((SELECT NULLIF(has_favorite_color, '') FROM individuals WHERE individual_id = p_individual_id)) IS NOT NULL AND ((SELECT NULLIF(has_favorite_color, '') FROM individuals WHERE individual_id = p_individual_id))::text <> ''), FALSE) OR COALESCE(((CONCAT((SELECT is_juggler FROM individuals WHERE individual_id = p_individual_id), '')) IS NOT NULL AND (CONCAT((SELECT is_juggler FROM individuals WHERE individual_id = p_individual_id), ''))::text <> ''), FALSE)), FALSE)));
+  SELECT ((COALESCE(calc_individuals_domain_range_is_on(p_individual_id), FALSE) AND COALESCE((COALESCE(COALESCE((calc_individuals_is_friend_of_as_subject_count(p_individual_id))::NUMERIC, 0) > 0, FALSE) OR COALESCE(COALESCE((calc_individuals_is_parent_of_as_subject_count(p_individual_id))::NUMERIC, 0) > 0, FALSE) OR COALESCE(COALESCE((calc_individuals_is_sibling_of_as_subject_count(p_individual_id))::NUMERIC, 0) > 0, FALSE) OR COALESCE(COALESCE((calc_individuals_is_spouse_of_as_subject_count(p_individual_id))::NUMERIC, 0) > 0, FALSE) OR COALESCE(COALESCE((calc_individuals_is_friend_of_as_object_count(p_individual_id))::NUMERIC, 0) > 0, FALSE) OR COALESCE(COALESCE((calc_individuals_is_parent_of_as_object_count(p_individual_id))::NUMERIC, 0) > 0, FALSE) OR COALESCE((((SELECT NULLIF(has_address, '') FROM individuals WHERE individual_id = p_individual_id)) IS NOT NULL AND ((SELECT NULLIF(has_address, '') FROM individuals WHERE individual_id = p_individual_id))::text <> ''), FALSE) OR COALESCE((((SELECT NULLIF(has_favorite_color, '') FROM individuals WHERE individual_id = p_individual_id)) IS NOT NULL AND ((SELECT NULLIF(has_favorite_color, '') FROM individuals WHERE individual_id = p_individual_id))::text <> ''), FALSE) OR COALESCE(((CONCAT((SELECT is_juggler FROM individuals WHERE individual_id = p_individual_id), '')) IS NOT NULL AND (CONCAT((SELECT is_juggler FROM individuals WHERE individual_id = p_individual_id), ''))::text <> ''), FALSE)), FALSE)));
 $$ LANGUAGE sql STABLE;
 
 -- calc_individuals_is_person_by_subclass
@@ -1294,6 +1314,140 @@ RETURNS INTEGER AS $$
   SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (CASE WHEN calc_is_parent_of_links_is_child_of_is_stated_and_in(p_is_parent_of_links_id) THEN (1)::text ELSE (0)::text END) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (CASE WHEN calc_is_parent_of_links_is_parent_of_is_stated_and_in(p_is_parent_of_links_id) THEN (1)::text ELSE (0)::text END) AS v OFFSET 0) __safe_numeric), 0)))::integer;
 $$ LANGUAGE sql STABLE;
 
+-- calc_is_friend_of_links_is_friend_of_is_in
+-- Field: IsFriendOfLinks.IsFriendOfIsIn
+-- Type: lookup | DataType: boolean | Returns: BOOLEAN
+-- Lookup: IsFriendOfIsIn from related Reasoning
+
+
+CREATE OR REPLACE FUNCTION calc_is_friend_of_links_is_friend_of_is_in__compute(p_is_friend_of_links_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT is_friend_of_is_in::boolean FROM reasoning WHERE reasoning_id = (SELECT reasoning FROM is_friend_of_links WHERE is_friend_of_links_id = p_is_friend_of_links_id));
+$$ LANGUAGE sql STABLE;
+
+-- calc_is_friend_of_links_symmetric_is_on
+-- Field: IsFriendOfLinks.SymmetricIsOn
+-- Type: lookup | DataType: boolean | Returns: BOOLEAN
+-- Lookup: SymmetricIsOn from related Reasoning
+
+
+CREATE OR REPLACE FUNCTION calc_is_friend_of_links_symmetric_is_on__compute(p_is_friend_of_links_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT symmetric_is_on::boolean FROM reasoning WHERE reasoning_id = (SELECT reasoning FROM is_friend_of_links WHERE is_friend_of_links_id = p_is_friend_of_links_id));
+$$ LANGUAGE sql STABLE;
+
+-- calc_is_friend_of_links_subject_label
+-- Field: IsFriendOfLinks.SubjectLabel
+-- Type: lookup | DataType: string | Returns: TEXT
+-- Lookup: Name from related Individuals
+
+
+CREATE OR REPLACE FUNCTION calc_is_friend_of_links_subject_label__compute(p_is_friend_of_links_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT calc_individuals_name(individual_id) FROM individuals WHERE individual_id = (SELECT subject FROM is_friend_of_links WHERE is_friend_of_links_id = p_is_friend_of_links_id));
+$$ LANGUAGE sql STABLE;
+
+-- calc_is_friend_of_links_object_label
+-- Field: IsFriendOfLinks.ObjectLabel
+-- Type: lookup | DataType: string | Returns: TEXT
+-- Lookup: Name from related Individuals
+
+
+CREATE OR REPLACE FUNCTION calc_is_friend_of_links_object_label__compute(p_is_friend_of_links_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT calc_individuals_name(individual_id) FROM individuals WHERE individual_id = (SELECT object FROM is_friend_of_links WHERE is_friend_of_links_id = p_is_friend_of_links_id));
+$$ LANGUAGE sql STABLE;
+
+-- calc_is_friend_of_links_name
+-- Field: IsFriendOfLinks.Name
+-- Type: calculated | DataType: string | Returns: TEXT
+
+
+CREATE OR REPLACE FUNCTION calc_is_friend_of_links_name(p_is_friend_of_links_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (CONCAT(calc_is_friend_of_links_subject_label(p_is_friend_of_links_id), ' is friend of ', calc_is_friend_of_links_object_label(p_is_friend_of_links_id)))::text;
+$$ LANGUAGE sql STABLE;
+
+-- calc_is_friend_of_links_is_friend_of_stated_here
+-- Field: IsFriendOfLinks.IsFriendOfStatedHere
+-- Type: calculated | DataType: boolean | Returns: BOOLEAN
+
+
+CREATE OR REPLACE FUNCTION calc_is_friend_of_links_is_friend_of_stated_here(p_is_friend_of_links_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (CASE WHEN (COALESCE(COALESCE((SELECT is_stated FROM is_friend_of_links WHERE is_friend_of_links_id = p_is_friend_of_links_id), FALSE), FALSE) AND COALESCE(calc_is_friend_of_links_is_friend_of_is_in(p_is_friend_of_links_id), FALSE)) THEN TRUE ELSE NULL END)::boolean;
+$$ LANGUAGE sql STABLE;
+
+-- calc_is_friend_of_links_is_friend_of_holds_reversed
+-- Field: IsFriendOfLinks.IsFriendOfHoldsReversed
+-- Type: calculated | DataType: boolean | Returns: BOOLEAN
+
+
+CREATE OR REPLACE FUNCTION calc_is_friend_of_links_is_friend_of_holds_reversed(p_is_friend_of_links_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (CASE WHEN (COALESCE(COALESCE((SELECT is_stated FROM is_friend_of_links WHERE is_friend_of_links_id = p_is_friend_of_links_id), FALSE), FALSE) AND COALESCE(calc_is_friend_of_links_is_friend_of_is_in(p_is_friend_of_links_id), FALSE) AND COALESCE(calc_is_friend_of_links_symmetric_is_on(p_is_friend_of_links_id), FALSE) AND COALESCE(COALESCE((SELECT NULLIF(subject, '') FROM is_friend_of_links WHERE is_friend_of_links_id = p_is_friend_of_links_id), '') <> COALESCE((SELECT NULLIF(object, '') FROM is_friend_of_links WHERE is_friend_of_links_id = p_is_friend_of_links_id), ''), FALSE)) THEN TRUE ELSE NULL END)::boolean;
+$$ LANGUAGE sql STABLE;
+
+-- calc_is_friend_of_links_is_friend_of_from_is_friend_of_links_re
+-- Field: IsFriendOfLinks.IsFriendOfFromIsFriendOfLinksReversedCount
+-- Type: aggregation | DataType: integer | Returns: INTEGER
+
+
+CREATE OR REPLACE FUNCTION calc_is_friend_of_links_is_friend_of_from_is__8a37f94e__compute(p_is_friend_of_links_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT ((SELECT COUNT(*) FROM is_friend_of_links erb_r1 WHERE object = (SELECT (SELECT NULLIF(subject, '') FROM is_friend_of_links WHERE is_friend_of_links_id = p_is_friend_of_links_id)) AND subject = (SELECT (SELECT NULLIF(object, '') FROM is_friend_of_links WHERE is_friend_of_links_id = p_is_friend_of_links_id)) AND ((SELECT (CASE WHEN (COALESCE(COALESCE(erb_r1.is_stated, FALSE), FALSE) AND COALESCE(calc_is_friend_of_links_is_friend_of_is_in(erb_r1.is_friend_of_links_id), FALSE) AND COALESCE(calc_is_friend_of_links_symmetric_is_on(erb_r1.is_friend_of_links_id), FALSE) AND COALESCE(COALESCE(NULLIF(erb_r1.subject, ''), '') <> COALESCE(NULLIF(erb_r1.object, ''), ''), FALSE)) THEN TRUE ELSE NULL END)::boolean))::boolean = TRUE))::integer;
+$$ LANGUAGE sql STABLE;
+
+-- calc_is_friend_of_links_is_friend_of_holds
+-- Field: IsFriendOfLinks.IsFriendOfHolds
+-- Type: calculated | DataType: boolean | Returns: BOOLEAN
+
+
+CREATE OR REPLACE FUNCTION calc_is_friend_of_links_is_friend_of_holds__compute(p_is_friend_of_links_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (CASE WHEN (COALESCE(calc_is_friend_of_links_is_friend_of_stated_here(p_is_friend_of_links_id), FALSE) OR COALESCE(COALESCE((calc_is_friend_of_links_is_friend_of_from_is_friend_of_links_re(p_is_friend_of_links_id))::NUMERIC, 0) > 0, FALSE)) THEN TRUE ELSE NULL END)::boolean;
+$$ LANGUAGE sql STABLE;
+
+-- calc_is_friend_of_links_is_friend_of_is_concluded
+-- Field: IsFriendOfLinks.IsFriendOfIsConcluded
+-- Type: calculated | DataType: boolean | Returns: BOOLEAN
+
+
+CREATE OR REPLACE FUNCTION calc_is_friend_of_links_is_friend_of_is_concluded__compute(p_is_friend_of_links_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (CASE WHEN (COALESCE(calc_is_friend_of_links_is_friend_of_holds(p_is_friend_of_links_id), FALSE) AND COALESCE(NOT (COALESCE(COALESCE((SELECT is_stated FROM is_friend_of_links WHERE is_friend_of_links_id = p_is_friend_of_links_id), FALSE), FALSE)), FALSE)) THEN TRUE ELSE NULL END)::boolean;
+$$ LANGUAGE sql STABLE;
+
+-- calc_is_friend_of_links_is_friend_of_is_stated_and_in
+-- Field: IsFriendOfLinks.IsFriendOfIsStatedAndIn
+-- Type: calculated | DataType: boolean | Returns: BOOLEAN
+
+
+CREATE OR REPLACE FUNCTION calc_is_friend_of_links_is_friend_of_is_stated_and_in(p_is_friend_of_links_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT ((COALESCE(COALESCE((SELECT is_stated FROM is_friend_of_links WHERE is_friend_of_links_id = p_is_friend_of_links_id), FALSE), FALSE) AND COALESCE(calc_is_friend_of_links_is_friend_of_is_in(p_is_friend_of_links_id), FALSE)))::boolean;
+$$ LANGUAGE sql STABLE;
+
+-- calc_is_friend_of_links_conclusion_count
+-- Field: IsFriendOfLinks.ConclusionCount
+-- Type: calculated | DataType: integer | Returns: INTEGER
+
+
+CREATE OR REPLACE FUNCTION calc_is_friend_of_links_conclusion_count(p_is_friend_of_links_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT (NULLIF((CASE WHEN calc_is_friend_of_links_is_friend_of_is_concluded(p_is_friend_of_links_id) THEN (1)::text ELSE (0)::text END)::text, '')::numeric)::integer;
+$$ LANGUAGE sql STABLE;
+
+-- calc_is_friend_of_links_stated_count
+-- Field: IsFriendOfLinks.StatedCount
+-- Type: calculated | DataType: integer | Returns: INTEGER
+
+
+CREATE OR REPLACE FUNCTION calc_is_friend_of_links_stated_count(p_is_friend_of_links_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT (NULLIF((CASE WHEN calc_is_friend_of_links_is_friend_of_is_stated_and_in(p_is_friend_of_links_id) THEN (1)::text ELSE (0)::text END)::text, '')::numeric)::integer;
+$$ LANGUAGE sql STABLE;
+
 -- calc_is_spouse_of_links_is_spouse_of_is_in
 -- Field: IsSpouseOfLinks.IsSpouseOfIsIn
 -- Type: lookup | DataType: boolean | Returns: BOOLEAN
@@ -1541,140 +1695,6 @@ $$ LANGUAGE sql STABLE;
 CREATE OR REPLACE FUNCTION calc_attends_links_stated_count(p_attends_links_id TEXT)
 RETURNS INTEGER AS $$
   SELECT (NULLIF((CASE WHEN calc_attends_links_attends_is_stated_and_in(p_attends_links_id) THEN (1)::text ELSE (0)::text END)::text, '')::numeric)::integer;
-$$ LANGUAGE sql STABLE;
-
--- calc_is_friend_of_links_is_friend_of_is_in
--- Field: IsFriendOfLinks.IsFriendOfIsIn
--- Type: lookup | DataType: boolean | Returns: BOOLEAN
--- Lookup: IsFriendOfIsIn from related Reasoning
-
-
-CREATE OR REPLACE FUNCTION calc_is_friend_of_links_is_friend_of_is_in__compute(p_is_friend_of_links_id TEXT)
-RETURNS BOOLEAN AS $$
-  SELECT (SELECT is_friend_of_is_in::boolean FROM reasoning WHERE reasoning_id = (SELECT reasoning FROM is_friend_of_links WHERE is_friend_of_links_id = p_is_friend_of_links_id));
-$$ LANGUAGE sql STABLE;
-
--- calc_is_friend_of_links_symmetric_is_on
--- Field: IsFriendOfLinks.SymmetricIsOn
--- Type: lookup | DataType: boolean | Returns: BOOLEAN
--- Lookup: SymmetricIsOn from related Reasoning
-
-
-CREATE OR REPLACE FUNCTION calc_is_friend_of_links_symmetric_is_on__compute(p_is_friend_of_links_id TEXT)
-RETURNS BOOLEAN AS $$
-  SELECT (SELECT symmetric_is_on::boolean FROM reasoning WHERE reasoning_id = (SELECT reasoning FROM is_friend_of_links WHERE is_friend_of_links_id = p_is_friend_of_links_id));
-$$ LANGUAGE sql STABLE;
-
--- calc_is_friend_of_links_subject_label
--- Field: IsFriendOfLinks.SubjectLabel
--- Type: lookup | DataType: string | Returns: TEXT
--- Lookup: Name from related Individuals
-
-
-CREATE OR REPLACE FUNCTION calc_is_friend_of_links_subject_label__compute(p_is_friend_of_links_id TEXT)
-RETURNS TEXT AS $$
-  SELECT (SELECT calc_individuals_name(individual_id) FROM individuals WHERE individual_id = (SELECT subject FROM is_friend_of_links WHERE is_friend_of_links_id = p_is_friend_of_links_id));
-$$ LANGUAGE sql STABLE;
-
--- calc_is_friend_of_links_object_label
--- Field: IsFriendOfLinks.ObjectLabel
--- Type: lookup | DataType: string | Returns: TEXT
--- Lookup: Name from related Individuals
-
-
-CREATE OR REPLACE FUNCTION calc_is_friend_of_links_object_label__compute(p_is_friend_of_links_id TEXT)
-RETURNS TEXT AS $$
-  SELECT (SELECT calc_individuals_name(individual_id) FROM individuals WHERE individual_id = (SELECT object FROM is_friend_of_links WHERE is_friend_of_links_id = p_is_friend_of_links_id));
-$$ LANGUAGE sql STABLE;
-
--- calc_is_friend_of_links_name
--- Field: IsFriendOfLinks.Name
--- Type: calculated | DataType: string | Returns: TEXT
-
-
-CREATE OR REPLACE FUNCTION calc_is_friend_of_links_name(p_is_friend_of_links_id TEXT)
-RETURNS TEXT AS $$
-  SELECT (CONCAT(calc_is_friend_of_links_subject_label(p_is_friend_of_links_id), ' is friend of ', calc_is_friend_of_links_object_label(p_is_friend_of_links_id)))::text;
-$$ LANGUAGE sql STABLE;
-
--- calc_is_friend_of_links_is_friend_of_stated_here
--- Field: IsFriendOfLinks.IsFriendOfStatedHere
--- Type: calculated | DataType: boolean | Returns: BOOLEAN
-
-
-CREATE OR REPLACE FUNCTION calc_is_friend_of_links_is_friend_of_stated_here(p_is_friend_of_links_id TEXT)
-RETURNS BOOLEAN AS $$
-  SELECT (CASE WHEN (COALESCE(COALESCE((SELECT is_stated FROM is_friend_of_links WHERE is_friend_of_links_id = p_is_friend_of_links_id), FALSE), FALSE) AND COALESCE(calc_is_friend_of_links_is_friend_of_is_in(p_is_friend_of_links_id), FALSE)) THEN TRUE ELSE NULL END)::boolean;
-$$ LANGUAGE sql STABLE;
-
--- calc_is_friend_of_links_is_friend_of_holds_reversed
--- Field: IsFriendOfLinks.IsFriendOfHoldsReversed
--- Type: calculated | DataType: boolean | Returns: BOOLEAN
-
-
-CREATE OR REPLACE FUNCTION calc_is_friend_of_links_is_friend_of_holds_reversed(p_is_friend_of_links_id TEXT)
-RETURNS BOOLEAN AS $$
-  SELECT (CASE WHEN (COALESCE(COALESCE((SELECT is_stated FROM is_friend_of_links WHERE is_friend_of_links_id = p_is_friend_of_links_id), FALSE), FALSE) AND COALESCE(calc_is_friend_of_links_is_friend_of_is_in(p_is_friend_of_links_id), FALSE) AND COALESCE(calc_is_friend_of_links_symmetric_is_on(p_is_friend_of_links_id), FALSE) AND COALESCE(COALESCE((SELECT NULLIF(subject, '') FROM is_friend_of_links WHERE is_friend_of_links_id = p_is_friend_of_links_id), '') <> COALESCE((SELECT NULLIF(object, '') FROM is_friend_of_links WHERE is_friend_of_links_id = p_is_friend_of_links_id), ''), FALSE)) THEN TRUE ELSE NULL END)::boolean;
-$$ LANGUAGE sql STABLE;
-
--- calc_is_friend_of_links_is_friend_of_from_is_friend_of_links_re
--- Field: IsFriendOfLinks.IsFriendOfFromIsFriendOfLinksReversedCount
--- Type: aggregation | DataType: integer | Returns: INTEGER
-
-
-CREATE OR REPLACE FUNCTION calc_is_friend_of_links_is_friend_of_from_is__8a37f94e__compute(p_is_friend_of_links_id TEXT)
-RETURNS INTEGER AS $$
-  SELECT ((SELECT COUNT(*) FROM is_friend_of_links erb_r1 WHERE object = (SELECT (SELECT NULLIF(subject, '') FROM is_friend_of_links WHERE is_friend_of_links_id = p_is_friend_of_links_id)) AND subject = (SELECT (SELECT NULLIF(object, '') FROM is_friend_of_links WHERE is_friend_of_links_id = p_is_friend_of_links_id)) AND ((SELECT (CASE WHEN (COALESCE(COALESCE(erb_r1.is_stated, FALSE), FALSE) AND COALESCE(calc_is_friend_of_links_is_friend_of_is_in(erb_r1.is_friend_of_links_id), FALSE) AND COALESCE(calc_is_friend_of_links_symmetric_is_on(erb_r1.is_friend_of_links_id), FALSE) AND COALESCE(COALESCE(NULLIF(erb_r1.subject, ''), '') <> COALESCE(NULLIF(erb_r1.object, ''), ''), FALSE)) THEN TRUE ELSE NULL END)::boolean))::boolean = TRUE))::integer;
-$$ LANGUAGE sql STABLE;
-
--- calc_is_friend_of_links_is_friend_of_holds
--- Field: IsFriendOfLinks.IsFriendOfHolds
--- Type: calculated | DataType: boolean | Returns: BOOLEAN
-
-
-CREATE OR REPLACE FUNCTION calc_is_friend_of_links_is_friend_of_holds__compute(p_is_friend_of_links_id TEXT)
-RETURNS BOOLEAN AS $$
-  SELECT (CASE WHEN (COALESCE(calc_is_friend_of_links_is_friend_of_stated_here(p_is_friend_of_links_id), FALSE) OR COALESCE(COALESCE((calc_is_friend_of_links_is_friend_of_from_is_friend_of_links_re(p_is_friend_of_links_id))::NUMERIC, 0) > 0, FALSE)) THEN TRUE ELSE NULL END)::boolean;
-$$ LANGUAGE sql STABLE;
-
--- calc_is_friend_of_links_is_friend_of_is_concluded
--- Field: IsFriendOfLinks.IsFriendOfIsConcluded
--- Type: calculated | DataType: boolean | Returns: BOOLEAN
-
-
-CREATE OR REPLACE FUNCTION calc_is_friend_of_links_is_friend_of_is_concluded__compute(p_is_friend_of_links_id TEXT)
-RETURNS BOOLEAN AS $$
-  SELECT (CASE WHEN (COALESCE(calc_is_friend_of_links_is_friend_of_holds(p_is_friend_of_links_id), FALSE) AND COALESCE(NOT (COALESCE(COALESCE((SELECT is_stated FROM is_friend_of_links WHERE is_friend_of_links_id = p_is_friend_of_links_id), FALSE), FALSE)), FALSE)) THEN TRUE ELSE NULL END)::boolean;
-$$ LANGUAGE sql STABLE;
-
--- calc_is_friend_of_links_is_friend_of_is_stated_and_in
--- Field: IsFriendOfLinks.IsFriendOfIsStatedAndIn
--- Type: calculated | DataType: boolean | Returns: BOOLEAN
-
-
-CREATE OR REPLACE FUNCTION calc_is_friend_of_links_is_friend_of_is_stated_and_in(p_is_friend_of_links_id TEXT)
-RETURNS BOOLEAN AS $$
-  SELECT ((COALESCE(COALESCE((SELECT is_stated FROM is_friend_of_links WHERE is_friend_of_links_id = p_is_friend_of_links_id), FALSE), FALSE) AND COALESCE(calc_is_friend_of_links_is_friend_of_is_in(p_is_friend_of_links_id), FALSE)))::boolean;
-$$ LANGUAGE sql STABLE;
-
--- calc_is_friend_of_links_conclusion_count
--- Field: IsFriendOfLinks.ConclusionCount
--- Type: calculated | DataType: integer | Returns: INTEGER
-
-
-CREATE OR REPLACE FUNCTION calc_is_friend_of_links_conclusion_count(p_is_friend_of_links_id TEXT)
-RETURNS INTEGER AS $$
-  SELECT (NULLIF((CASE WHEN calc_is_friend_of_links_is_friend_of_is_concluded(p_is_friend_of_links_id) THEN (1)::text ELSE (0)::text END)::text, '')::numeric)::integer;
-$$ LANGUAGE sql STABLE;
-
--- calc_is_friend_of_links_stated_count
--- Field: IsFriendOfLinks.StatedCount
--- Type: calculated | DataType: integer | Returns: INTEGER
-
-
-CREATE OR REPLACE FUNCTION calc_is_friend_of_links_stated_count(p_is_friend_of_links_id TEXT)
-RETURNS INTEGER AS $$
-  SELECT (NULLIF((CASE WHEN calc_is_friend_of_links_is_friend_of_is_stated_and_in(p_is_friend_of_links_id) THEN (1)::text ELSE (0)::text END)::text, '')::numeric)::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_is_grandparent_of_links_is_grandparent_of_is_in
@@ -3095,6 +3115,16 @@ BEGIN
   RETURN calc_individuals_is_empty_building__compute(p_individual_id);
 END $$ LANGUAGE plpgsql STABLE;
 
+CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_individuals_is_friend_of_as_subject_count (id TEXT PRIMARY KEY, val INTEGER);
+CREATE OR REPLACE FUNCTION calc_individuals_is_friend_of_as_subject_count(p_individual_id TEXT)
+RETURNS INTEGER AS $$
+DECLARE erb_cached INTEGER;
+BEGIN
+  SELECT val INTO erb_cached FROM erb_memo_individuals_is_friend_of_as_subject_count WHERE id = p_individual_id::text;
+  IF FOUND THEN RETURN erb_cached; END IF;
+  RETURN calc_individuals_is_friend_of_as_subject_count__compute(p_individual_id);
+END $$ LANGUAGE plpgsql STABLE;
+
 CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_individuals_is_parent_of_as_subject_count (id TEXT PRIMARY KEY, val INTEGER);
 CREATE OR REPLACE FUNCTION calc_individuals_is_parent_of_as_subject_count(p_individual_id TEXT)
 RETURNS INTEGER AS $$
@@ -3123,6 +3153,16 @@ BEGIN
   SELECT val INTO erb_cached FROM erb_memo_individuals_is_spouse_of_as_subject_count WHERE id = p_individual_id::text;
   IF FOUND THEN RETURN erb_cached; END IF;
   RETURN calc_individuals_is_spouse_of_as_subject_count__compute(p_individual_id);
+END $$ LANGUAGE plpgsql STABLE;
+
+CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_individuals_is_friend_of_as_object_count (id TEXT PRIMARY KEY, val INTEGER);
+CREATE OR REPLACE FUNCTION calc_individuals_is_friend_of_as_object_count(p_individual_id TEXT)
+RETURNS INTEGER AS $$
+DECLARE erb_cached INTEGER;
+BEGIN
+  SELECT val INTO erb_cached FROM erb_memo_individuals_is_friend_of_as_object_count WHERE id = p_individual_id::text;
+  IF FOUND THEN RETURN erb_cached; END IF;
+  RETURN calc_individuals_is_friend_of_as_object_count__compute(p_individual_id);
 END $$ LANGUAGE plpgsql STABLE;
 
 CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_individuals_is_parent_of_as_object_count (id TEXT PRIMARY KEY, val INTEGER);
@@ -3365,6 +3405,76 @@ BEGIN
   RETURN calc_is_parent_of_links_object_label__compute(p_is_parent_of_links_id);
 END $$ LANGUAGE plpgsql STABLE;
 
+CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_is_friend_of_links_is_friend_of_is_in (id TEXT PRIMARY KEY, val BOOLEAN);
+CREATE OR REPLACE FUNCTION calc_is_friend_of_links_is_friend_of_is_in(p_is_friend_of_links_id TEXT)
+RETURNS BOOLEAN AS $$
+DECLARE erb_cached BOOLEAN;
+BEGIN
+  SELECT val INTO erb_cached FROM erb_memo_is_friend_of_links_is_friend_of_is_in WHERE id = p_is_friend_of_links_id::text;
+  IF FOUND THEN RETURN erb_cached; END IF;
+  RETURN calc_is_friend_of_links_is_friend_of_is_in__compute(p_is_friend_of_links_id);
+END $$ LANGUAGE plpgsql STABLE;
+
+CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_is_friend_of_links_symmetric_is_on (id TEXT PRIMARY KEY, val BOOLEAN);
+CREATE OR REPLACE FUNCTION calc_is_friend_of_links_symmetric_is_on(p_is_friend_of_links_id TEXT)
+RETURNS BOOLEAN AS $$
+DECLARE erb_cached BOOLEAN;
+BEGIN
+  SELECT val INTO erb_cached FROM erb_memo_is_friend_of_links_symmetric_is_on WHERE id = p_is_friend_of_links_id::text;
+  IF FOUND THEN RETURN erb_cached; END IF;
+  RETURN calc_is_friend_of_links_symmetric_is_on__compute(p_is_friend_of_links_id);
+END $$ LANGUAGE plpgsql STABLE;
+
+CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_is_friend_of_links_is_friend_of_from_is_friend_of_links_reversed_count (id TEXT PRIMARY KEY, val INTEGER);
+CREATE OR REPLACE FUNCTION calc_is_friend_of_links_is_friend_of_from_is_friend_of_links_re(p_is_friend_of_links_id TEXT)
+RETURNS INTEGER AS $$
+DECLARE erb_cached INTEGER;
+BEGIN
+  SELECT val INTO erb_cached FROM erb_memo_is_friend_of_links_is_friend_of_from_is_friend_of_links_reversed_count WHERE id = p_is_friend_of_links_id::text;
+  IF FOUND THEN RETURN erb_cached; END IF;
+  RETURN calc_is_friend_of_links_is_friend_of_from_is__8a37f94e__compute(p_is_friend_of_links_id);
+END $$ LANGUAGE plpgsql STABLE;
+
+CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_is_friend_of_links_is_friend_of_holds (id TEXT PRIMARY KEY, val BOOLEAN);
+CREATE OR REPLACE FUNCTION calc_is_friend_of_links_is_friend_of_holds(p_is_friend_of_links_id TEXT)
+RETURNS BOOLEAN AS $$
+DECLARE erb_cached BOOLEAN;
+BEGIN
+  SELECT val INTO erb_cached FROM erb_memo_is_friend_of_links_is_friend_of_holds WHERE id = p_is_friend_of_links_id::text;
+  IF FOUND THEN RETURN erb_cached; END IF;
+  RETURN calc_is_friend_of_links_is_friend_of_holds__compute(p_is_friend_of_links_id);
+END $$ LANGUAGE plpgsql STABLE;
+
+CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_is_friend_of_links_is_friend_of_is_concluded (id TEXT PRIMARY KEY, val BOOLEAN);
+CREATE OR REPLACE FUNCTION calc_is_friend_of_links_is_friend_of_is_concluded(p_is_friend_of_links_id TEXT)
+RETURNS BOOLEAN AS $$
+DECLARE erb_cached BOOLEAN;
+BEGIN
+  SELECT val INTO erb_cached FROM erb_memo_is_friend_of_links_is_friend_of_is_concluded WHERE id = p_is_friend_of_links_id::text;
+  IF FOUND THEN RETURN erb_cached; END IF;
+  RETURN calc_is_friend_of_links_is_friend_of_is_concluded__compute(p_is_friend_of_links_id);
+END $$ LANGUAGE plpgsql STABLE;
+
+CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_is_friend_of_links_subject_label (id TEXT PRIMARY KEY, val TEXT);
+CREATE OR REPLACE FUNCTION calc_is_friend_of_links_subject_label(p_is_friend_of_links_id TEXT)
+RETURNS TEXT AS $$
+DECLARE erb_cached TEXT;
+BEGIN
+  SELECT val INTO erb_cached FROM erb_memo_is_friend_of_links_subject_label WHERE id = p_is_friend_of_links_id::text;
+  IF FOUND THEN RETURN erb_cached; END IF;
+  RETURN calc_is_friend_of_links_subject_label__compute(p_is_friend_of_links_id);
+END $$ LANGUAGE plpgsql STABLE;
+
+CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_is_friend_of_links_object_label (id TEXT PRIMARY KEY, val TEXT);
+CREATE OR REPLACE FUNCTION calc_is_friend_of_links_object_label(p_is_friend_of_links_id TEXT)
+RETURNS TEXT AS $$
+DECLARE erb_cached TEXT;
+BEGIN
+  SELECT val INTO erb_cached FROM erb_memo_is_friend_of_links_object_label WHERE id = p_is_friend_of_links_id::text;
+  IF FOUND THEN RETURN erb_cached; END IF;
+  RETURN calc_is_friend_of_links_object_label__compute(p_is_friend_of_links_id);
+END $$ LANGUAGE plpgsql STABLE;
+
 CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_is_spouse_of_links_is_spouse_of_is_in (id TEXT PRIMARY KEY, val BOOLEAN);
 CREATE OR REPLACE FUNCTION calc_is_spouse_of_links_is_spouse_of_is_in(p_is_spouse_of_links_id TEXT)
 RETURNS BOOLEAN AS $$
@@ -3503,76 +3613,6 @@ BEGIN
   SELECT val INTO erb_cached FROM erb_memo_attends_links_object_label WHERE id = p_attends_links_id::text;
   IF FOUND THEN RETURN erb_cached; END IF;
   RETURN calc_attends_links_object_label__compute(p_attends_links_id);
-END $$ LANGUAGE plpgsql STABLE;
-
-CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_is_friend_of_links_is_friend_of_is_in (id TEXT PRIMARY KEY, val BOOLEAN);
-CREATE OR REPLACE FUNCTION calc_is_friend_of_links_is_friend_of_is_in(p_is_friend_of_links_id TEXT)
-RETURNS BOOLEAN AS $$
-DECLARE erb_cached BOOLEAN;
-BEGIN
-  SELECT val INTO erb_cached FROM erb_memo_is_friend_of_links_is_friend_of_is_in WHERE id = p_is_friend_of_links_id::text;
-  IF FOUND THEN RETURN erb_cached; END IF;
-  RETURN calc_is_friend_of_links_is_friend_of_is_in__compute(p_is_friend_of_links_id);
-END $$ LANGUAGE plpgsql STABLE;
-
-CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_is_friend_of_links_symmetric_is_on (id TEXT PRIMARY KEY, val BOOLEAN);
-CREATE OR REPLACE FUNCTION calc_is_friend_of_links_symmetric_is_on(p_is_friend_of_links_id TEXT)
-RETURNS BOOLEAN AS $$
-DECLARE erb_cached BOOLEAN;
-BEGIN
-  SELECT val INTO erb_cached FROM erb_memo_is_friend_of_links_symmetric_is_on WHERE id = p_is_friend_of_links_id::text;
-  IF FOUND THEN RETURN erb_cached; END IF;
-  RETURN calc_is_friend_of_links_symmetric_is_on__compute(p_is_friend_of_links_id);
-END $$ LANGUAGE plpgsql STABLE;
-
-CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_is_friend_of_links_is_friend_of_from_is_friend_of_links_reversed_count (id TEXT PRIMARY KEY, val INTEGER);
-CREATE OR REPLACE FUNCTION calc_is_friend_of_links_is_friend_of_from_is_friend_of_links_re(p_is_friend_of_links_id TEXT)
-RETURNS INTEGER AS $$
-DECLARE erb_cached INTEGER;
-BEGIN
-  SELECT val INTO erb_cached FROM erb_memo_is_friend_of_links_is_friend_of_from_is_friend_of_links_reversed_count WHERE id = p_is_friend_of_links_id::text;
-  IF FOUND THEN RETURN erb_cached; END IF;
-  RETURN calc_is_friend_of_links_is_friend_of_from_is__8a37f94e__compute(p_is_friend_of_links_id);
-END $$ LANGUAGE plpgsql STABLE;
-
-CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_is_friend_of_links_is_friend_of_holds (id TEXT PRIMARY KEY, val BOOLEAN);
-CREATE OR REPLACE FUNCTION calc_is_friend_of_links_is_friend_of_holds(p_is_friend_of_links_id TEXT)
-RETURNS BOOLEAN AS $$
-DECLARE erb_cached BOOLEAN;
-BEGIN
-  SELECT val INTO erb_cached FROM erb_memo_is_friend_of_links_is_friend_of_holds WHERE id = p_is_friend_of_links_id::text;
-  IF FOUND THEN RETURN erb_cached; END IF;
-  RETURN calc_is_friend_of_links_is_friend_of_holds__compute(p_is_friend_of_links_id);
-END $$ LANGUAGE plpgsql STABLE;
-
-CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_is_friend_of_links_is_friend_of_is_concluded (id TEXT PRIMARY KEY, val BOOLEAN);
-CREATE OR REPLACE FUNCTION calc_is_friend_of_links_is_friend_of_is_concluded(p_is_friend_of_links_id TEXT)
-RETURNS BOOLEAN AS $$
-DECLARE erb_cached BOOLEAN;
-BEGIN
-  SELECT val INTO erb_cached FROM erb_memo_is_friend_of_links_is_friend_of_is_concluded WHERE id = p_is_friend_of_links_id::text;
-  IF FOUND THEN RETURN erb_cached; END IF;
-  RETURN calc_is_friend_of_links_is_friend_of_is_concluded__compute(p_is_friend_of_links_id);
-END $$ LANGUAGE plpgsql STABLE;
-
-CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_is_friend_of_links_subject_label (id TEXT PRIMARY KEY, val TEXT);
-CREATE OR REPLACE FUNCTION calc_is_friend_of_links_subject_label(p_is_friend_of_links_id TEXT)
-RETURNS TEXT AS $$
-DECLARE erb_cached TEXT;
-BEGIN
-  SELECT val INTO erb_cached FROM erb_memo_is_friend_of_links_subject_label WHERE id = p_is_friend_of_links_id::text;
-  IF FOUND THEN RETURN erb_cached; END IF;
-  RETURN calc_is_friend_of_links_subject_label__compute(p_is_friend_of_links_id);
-END $$ LANGUAGE plpgsql STABLE;
-
-CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_is_friend_of_links_object_label (id TEXT PRIMARY KEY, val TEXT);
-CREATE OR REPLACE FUNCTION calc_is_friend_of_links_object_label(p_is_friend_of_links_id TEXT)
-RETURNS TEXT AS $$
-DECLARE erb_cached TEXT;
-BEGIN
-  SELECT val INTO erb_cached FROM erb_memo_is_friend_of_links_object_label WHERE id = p_is_friend_of_links_id::text;
-  IF FOUND THEN RETURN erb_cached; END IF;
-  RETURN calc_is_friend_of_links_object_label__compute(p_is_friend_of_links_id);
 END $$ LANGUAGE plpgsql STABLE;
 
 CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_is_grandparent_of_links_is_grandparent_of_is_in (id TEXT PRIMARY KEY, val BOOLEAN);
@@ -4339,9 +4379,11 @@ BEGIN
   IF EXISTS (SELECT 1 FROM erb_memo_individuals_empty_building_count) THEN DELETE FROM erb_memo_individuals_empty_building_count; END IF;
   IF EXISTS (SELECT 1 FROM erb_memo_individuals_empty_building_class_is_in) THEN DELETE FROM erb_memo_individuals_empty_building_class_is_in; END IF;
   IF EXISTS (SELECT 1 FROM erb_memo_individuals_is_empty_building) THEN DELETE FROM erb_memo_individuals_is_empty_building; END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_individuals_is_friend_of_as_subject_count) THEN DELETE FROM erb_memo_individuals_is_friend_of_as_subject_count; END IF;
   IF EXISTS (SELECT 1 FROM erb_memo_individuals_is_parent_of_as_subject_count) THEN DELETE FROM erb_memo_individuals_is_parent_of_as_subject_count; END IF;
   IF EXISTS (SELECT 1 FROM erb_memo_individuals_is_sibling_of_as_subject_count) THEN DELETE FROM erb_memo_individuals_is_sibling_of_as_subject_count; END IF;
   IF EXISTS (SELECT 1 FROM erb_memo_individuals_is_spouse_of_as_subject_count) THEN DELETE FROM erb_memo_individuals_is_spouse_of_as_subject_count; END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_individuals_is_friend_of_as_object_count) THEN DELETE FROM erb_memo_individuals_is_friend_of_as_object_count; END IF;
   IF EXISTS (SELECT 1 FROM erb_memo_individuals_is_parent_of_as_object_count) THEN DELETE FROM erb_memo_individuals_is_parent_of_as_object_count; END IF;
   IF EXISTS (SELECT 1 FROM erb_memo_individuals_person_class_is_in) THEN DELETE FROM erb_memo_individuals_person_class_is_in; END IF;
   IF EXISTS (SELECT 1 FROM erb_memo_individuals_is_person) THEN DELETE FROM erb_memo_individuals_is_person; END IF;
@@ -4366,6 +4408,13 @@ BEGIN
   IF EXISTS (SELECT 1 FROM erb_memo_is_parent_of_links_disjoint_is_on) THEN DELETE FROM erb_memo_is_parent_of_links_disjoint_is_on; END IF;
   IF EXISTS (SELECT 1 FROM erb_memo_is_parent_of_links_subject_label) THEN DELETE FROM erb_memo_is_parent_of_links_subject_label; END IF;
   IF EXISTS (SELECT 1 FROM erb_memo_is_parent_of_links_object_label) THEN DELETE FROM erb_memo_is_parent_of_links_object_label; END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_is_friend_of_links_is_friend_of_is_in) THEN DELETE FROM erb_memo_is_friend_of_links_is_friend_of_is_in; END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_is_friend_of_links_symmetric_is_on) THEN DELETE FROM erb_memo_is_friend_of_links_symmetric_is_on; END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_is_friend_of_links_is_friend_of_from_is_friend_of_links_reversed_count) THEN DELETE FROM erb_memo_is_friend_of_links_is_friend_of_from_is_friend_of_links_reversed_count; END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_is_friend_of_links_is_friend_of_holds) THEN DELETE FROM erb_memo_is_friend_of_links_is_friend_of_holds; END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_is_friend_of_links_is_friend_of_is_concluded) THEN DELETE FROM erb_memo_is_friend_of_links_is_friend_of_is_concluded; END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_is_friend_of_links_subject_label) THEN DELETE FROM erb_memo_is_friend_of_links_subject_label; END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_is_friend_of_links_object_label) THEN DELETE FROM erb_memo_is_friend_of_links_object_label; END IF;
   IF EXISTS (SELECT 1 FROM erb_memo_is_spouse_of_links_is_spouse_of_is_in) THEN DELETE FROM erb_memo_is_spouse_of_links_is_spouse_of_is_in; END IF;
   IF EXISTS (SELECT 1 FROM erb_memo_is_spouse_of_links_symmetric_is_on) THEN DELETE FROM erb_memo_is_spouse_of_links_symmetric_is_on; END IF;
   IF EXISTS (SELECT 1 FROM erb_memo_is_spouse_of_links_is_spouse_of_from_is_spouse_of_links_reversed_count) THEN DELETE FROM erb_memo_is_spouse_of_links_is_spouse_of_from_is_spouse_of_links_reversed_count; END IF;
@@ -4380,13 +4429,6 @@ BEGIN
   IF EXISTS (SELECT 1 FROM erb_memo_attends_links_attends_is_concluded) THEN DELETE FROM erb_memo_attends_links_attends_is_concluded; END IF;
   IF EXISTS (SELECT 1 FROM erb_memo_attends_links_subject_label) THEN DELETE FROM erb_memo_attends_links_subject_label; END IF;
   IF EXISTS (SELECT 1 FROM erb_memo_attends_links_object_label) THEN DELETE FROM erb_memo_attends_links_object_label; END IF;
-  IF EXISTS (SELECT 1 FROM erb_memo_is_friend_of_links_is_friend_of_is_in) THEN DELETE FROM erb_memo_is_friend_of_links_is_friend_of_is_in; END IF;
-  IF EXISTS (SELECT 1 FROM erb_memo_is_friend_of_links_symmetric_is_on) THEN DELETE FROM erb_memo_is_friend_of_links_symmetric_is_on; END IF;
-  IF EXISTS (SELECT 1 FROM erb_memo_is_friend_of_links_is_friend_of_from_is_friend_of_links_reversed_count) THEN DELETE FROM erb_memo_is_friend_of_links_is_friend_of_from_is_friend_of_links_reversed_count; END IF;
-  IF EXISTS (SELECT 1 FROM erb_memo_is_friend_of_links_is_friend_of_holds) THEN DELETE FROM erb_memo_is_friend_of_links_is_friend_of_holds; END IF;
-  IF EXISTS (SELECT 1 FROM erb_memo_is_friend_of_links_is_friend_of_is_concluded) THEN DELETE FROM erb_memo_is_friend_of_links_is_friend_of_is_concluded; END IF;
-  IF EXISTS (SELECT 1 FROM erb_memo_is_friend_of_links_subject_label) THEN DELETE FROM erb_memo_is_friend_of_links_subject_label; END IF;
-  IF EXISTS (SELECT 1 FROM erb_memo_is_friend_of_links_object_label) THEN DELETE FROM erb_memo_is_friend_of_links_object_label; END IF;
   IF EXISTS (SELECT 1 FROM erb_memo_is_grandparent_of_links_is_grandparent_of_is_in) THEN DELETE FROM erb_memo_is_grandparent_of_links_is_grandparent_of_is_in; END IF;
   IF EXISTS (SELECT 1 FROM erb_memo_is_grandparent_of_links_is_grandparent_of_from_is_grandparent_of_paths_count) THEN DELETE FROM erb_memo_is_grandparent_of_links_is_grandparent_of_from_is_grandparent_of_paths_count; END IF;
   IF EXISTS (SELECT 1 FROM erb_memo_is_grandparent_of_links_is_grandparent_of_holds) THEN DELETE FROM erb_memo_is_grandparent_of_links_is_grandparent_of_holds; END IF;
@@ -4464,7 +4506,7 @@ BEGIN
   IF to_regclass('erb_closure_is_ancestor_of_links_closure_where_holds_directly') IS NOT NULL THEN DELETE FROM erb_closure_is_ancestor_of_links_closure_where_holds_directly; END IF;
 END $$;
 CREATE OR REPLACE FUNCTION erb_memo_apply() RETURNS void LANGUAGE plpgsql AS $$
-DECLARE scan_0 boolean := false; scan_1 boolean := false; scan_2 boolean := false; scan_3 boolean := false; scan_4 boolean := false; scan_5 boolean := false; scan_6 boolean := false; scan_7 boolean := false; scan_8 boolean := false; scan_9 boolean := false; scan_10 boolean := false; scan_11 boolean := false; scan_12 boolean := false; scan_13 boolean := false; scan_14 boolean := false; scan_15 boolean := false; scan_16 boolean := false; scan_17 boolean := false; scan_18 boolean := false; scan_19 boolean := false; scan_20 boolean := false; scan_21 boolean := false; scan_22 boolean := false; scan_23 boolean := false; scan_24 boolean := false; scan_25 boolean := false; scan_26 boolean := false; scan_27 boolean := false; scan_28 boolean := false; scan_29 boolean := false; scan_30 boolean := false; scan_31 boolean := false; scan_32 boolean := false; scan_33 boolean := false; scan_34 boolean := false; scan_35 boolean := false; scan_36 boolean := false; scan_37 boolean := false; scan_38 boolean := false; scan_39 boolean := false; scan_40 boolean := false; scan_41 boolean := false; scan_42 boolean := false; scan_43 boolean := false; scan_44 boolean := false; scan_45 boolean := false; scan_46 boolean := false; scan_47 boolean := false; scan_48 boolean := false; scan_49 boolean := false; scan_50 boolean := false; scan_51 boolean := false; scan_52 boolean := false; scan_53 boolean := false; scan_54 boolean := false; scan_55 boolean := false; scan_56 boolean := false; scan_57 boolean := false; scan_58 boolean := false; scan_59 boolean := false; scan_60 boolean := false; scan_61 boolean := false; scan_62 boolean := false; scan_63 boolean := false; scan_64 boolean := false; scan_65 boolean := false; scan_66 boolean := false; scan_67 boolean := false; scan_68 boolean := false; scan_69 boolean := false; scan_70 boolean := false; scan_71 boolean := false; scan_72 boolean := false; scan_73 boolean := false; scan_74 boolean := false; scan_75 boolean := false; scan_76 boolean := false; scan_77 boolean := false; scan_78 boolean := false; scan_79 boolean := false; scan_80 boolean := false; scan_81 boolean := false; scan_82 boolean := false; scan_83 boolean := false; scan_84 boolean := false; scan_85 boolean := false; scan_86 boolean := false; scan_87 boolean := false; scan_88 boolean := false; scan_89 boolean := false; scan_90 boolean := false; scan_91 boolean := false; scan_92 boolean := false; scan_93 boolean := false; scan_94 boolean := false; scan_95 boolean := false; scan_96 boolean := false; scan_97 boolean := false; scan_98 boolean := false; scan_99 boolean := false; scan_100 boolean := false; scan_101 boolean := false; scan_102 boolean := false; scan_103 boolean := false; scan_104 boolean := false; scan_105 boolean := false; scan_106 boolean := false; scan_107 boolean := false; scan_108 boolean := false; scan_109 boolean := false; scan_110 boolean := false; scan_111 boolean := false; scan_112 boolean := false; scan_113 boolean := false; scan_114 boolean := false; scan_115 boolean := false; scan_116 boolean := false; scan_117 boolean := false; scan_118 boolean := false; scan_119 boolean := false; scan_120 boolean := false; scan_121 boolean := false; scan_122 boolean := false; scan_123 boolean := false; scan_124 boolean := false; scan_125 boolean := false; scan_126 boolean := false; scan_127 boolean := false; scan_128 boolean := false; scan_129 boolean := false; scan_130 boolean := false; scan_131 boolean := false; scan_132 boolean := false; scan_133 boolean := false; scan_134 boolean := false; scan_135 boolean := false; scan_136 boolean := false; scan_137 boolean := false; scan_138 boolean := false; scan_139 boolean := false; scan_140 boolean := false; scan_141 boolean := false; scan_142 boolean := false; scan_143 boolean := false; scan_144 boolean := false; scan_145 boolean := false; scan_146 boolean := false; scan_147 boolean := false; scan_148 boolean := false; scan_149 boolean := false; scan_150 boolean := false; scan_151 boolean := false; scan_152 boolean := false; scan_153 boolean := false; scan_154 boolean := false; scan_155 boolean := false; scan_156 boolean := false; scan_157 boolean := false; scan_158 boolean := false; scan_159 boolean := false; scan_160 boolean := false; scan_161 boolean := false; scan_162 boolean := false; scan_163 boolean := false; scan_164 boolean := false; scan_165 boolean := false; scan_166 boolean := false; scan_167 boolean := false; scan_168 boolean := false;
+DECLARE scan_0 boolean := false; scan_1 boolean := false; scan_2 boolean := false; scan_3 boolean := false; scan_4 boolean := false; scan_5 boolean := false; scan_6 boolean := false; scan_7 boolean := false; scan_8 boolean := false; scan_9 boolean := false; scan_10 boolean := false; scan_11 boolean := false; scan_12 boolean := false; scan_13 boolean := false; scan_14 boolean := false; scan_15 boolean := false; scan_16 boolean := false; scan_17 boolean := false; scan_18 boolean := false; scan_19 boolean := false; scan_20 boolean := false; scan_21 boolean := false; scan_22 boolean := false; scan_23 boolean := false; scan_24 boolean := false; scan_25 boolean := false; scan_26 boolean := false; scan_27 boolean := false; scan_28 boolean := false; scan_29 boolean := false; scan_30 boolean := false; scan_31 boolean := false; scan_32 boolean := false; scan_33 boolean := false; scan_34 boolean := false; scan_35 boolean := false; scan_36 boolean := false; scan_37 boolean := false; scan_38 boolean := false; scan_39 boolean := false; scan_40 boolean := false; scan_41 boolean := false; scan_42 boolean := false; scan_43 boolean := false; scan_44 boolean := false; scan_45 boolean := false; scan_46 boolean := false; scan_47 boolean := false; scan_48 boolean := false; scan_49 boolean := false; scan_50 boolean := false; scan_51 boolean := false; scan_52 boolean := false; scan_53 boolean := false; scan_54 boolean := false; scan_55 boolean := false; scan_56 boolean := false; scan_57 boolean := false; scan_58 boolean := false; scan_59 boolean := false; scan_60 boolean := false; scan_61 boolean := false; scan_62 boolean := false; scan_63 boolean := false; scan_64 boolean := false; scan_65 boolean := false; scan_66 boolean := false; scan_67 boolean := false; scan_68 boolean := false; scan_69 boolean := false; scan_70 boolean := false; scan_71 boolean := false; scan_72 boolean := false; scan_73 boolean := false; scan_74 boolean := false; scan_75 boolean := false; scan_76 boolean := false; scan_77 boolean := false; scan_78 boolean := false; scan_79 boolean := false; scan_80 boolean := false; scan_81 boolean := false; scan_82 boolean := false; scan_83 boolean := false; scan_84 boolean := false; scan_85 boolean := false; scan_86 boolean := false; scan_87 boolean := false; scan_88 boolean := false; scan_89 boolean := false; scan_90 boolean := false; scan_91 boolean := false; scan_92 boolean := false; scan_93 boolean := false; scan_94 boolean := false; scan_95 boolean := false; scan_96 boolean := false; scan_97 boolean := false; scan_98 boolean := false; scan_99 boolean := false; scan_100 boolean := false; scan_101 boolean := false; scan_102 boolean := false; scan_103 boolean := false; scan_104 boolean := false; scan_105 boolean := false; scan_106 boolean := false; scan_107 boolean := false; scan_108 boolean := false; scan_109 boolean := false; scan_110 boolean := false; scan_111 boolean := false; scan_112 boolean := false; scan_113 boolean := false; scan_114 boolean := false; scan_115 boolean := false; scan_116 boolean := false; scan_117 boolean := false; scan_118 boolean := false; scan_119 boolean := false; scan_120 boolean := false; scan_121 boolean := false; scan_122 boolean := false; scan_123 boolean := false; scan_124 boolean := false; scan_125 boolean := false; scan_126 boolean := false; scan_127 boolean := false; scan_128 boolean := false; scan_129 boolean := false; scan_130 boolean := false; scan_131 boolean := false; scan_132 boolean := false; scan_133 boolean := false; scan_134 boolean := false; scan_135 boolean := false; scan_136 boolean := false; scan_137 boolean := false; scan_138 boolean := false; scan_139 boolean := false; scan_140 boolean := false; scan_141 boolean := false; scan_142 boolean := false; scan_143 boolean := false; scan_144 boolean := false; scan_145 boolean := false; scan_146 boolean := false; scan_147 boolean := false; scan_148 boolean := false; scan_149 boolean := false; scan_150 boolean := false; scan_151 boolean := false; scan_152 boolean := false; scan_153 boolean := false; scan_154 boolean := false; scan_155 boolean := false; scan_156 boolean := false; scan_157 boolean := false; scan_158 boolean := false; scan_159 boolean := false; scan_160 boolean := false; scan_161 boolean := false; scan_162 boolean := false; scan_163 boolean := false; scan_164 boolean := false; scan_165 boolean := false; scan_166 boolean := false; scan_167 boolean := false; scan_168 boolean := false; scan_169 boolean := false; scan_170 boolean := false; scan_171 boolean := false; scan_172 boolean := false; scan_173 boolean := false; scan_174 boolean := false; scan_175 boolean := false; scan_176 boolean := false; scan_177 boolean := false; scan_178 boolean := false; scan_179 boolean := false; scan_180 boolean := false; scan_181 boolean := false; scan_182 boolean := false; scan_183 boolean := false; scan_184 boolean := false;
 BEGIN
   IF NOT EXISTS (SELECT 1 FROM erb_memo_touch) THEN RETURN; END IF;
   -- individuals.bandstand_class_is_in: narrowed to its own rows and the rows that reach a touched row: individuals.(reasoning) -> reasoning
@@ -4729,14 +4771,14 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('is_parent_of_links', 'reasoning')) THEN
       DELETE FROM erb_memo_is_parent_of_links_is_child_of_is_in;
     ELSE
-      IF NOT scan_29 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_29 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_29;
-        INSERT INTO erb_memo_scan_29 SELECT t.is_parent_of_links_id::text FROM is_parent_of_links t WHERE t.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
-        scan_29 := true;
+      IF NOT scan_37 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_37 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_37;
+        INSERT INTO erb_memo_scan_37 SELECT t.is_parent_of_links_id::text FROM is_parent_of_links t WHERE t.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
+        scan_37 := true;
       END IF;
       DELETE FROM erb_memo_is_parent_of_links_is_child_of_is_in WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'is_parent_of_links_id');
-      DELETE FROM erb_memo_is_parent_of_links_is_child_of_is_in WHERE id IN (SELECT id FROM erb_memo_scan_29);
+      DELETE FROM erb_memo_is_parent_of_links_is_child_of_is_in WHERE id IN (SELECT id FROM erb_memo_scan_37);
     END IF;
   END IF;
   -- is_parent_of_links.is_parent_of_is_in: narrowed to its own rows and the rows that reach a touched row: is_parent_of_links.(reasoning) -> reasoning
@@ -4745,14 +4787,14 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('is_parent_of_links', 'reasoning')) THEN
       DELETE FROM erb_memo_is_parent_of_links_is_parent_of_is_in;
     ELSE
-      IF NOT scan_29 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_29 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_29;
-        INSERT INTO erb_memo_scan_29 SELECT t.is_parent_of_links_id::text FROM is_parent_of_links t WHERE t.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
-        scan_29 := true;
+      IF NOT scan_37 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_37 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_37;
+        INSERT INTO erb_memo_scan_37 SELECT t.is_parent_of_links_id::text FROM is_parent_of_links t WHERE t.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
+        scan_37 := true;
       END IF;
       DELETE FROM erb_memo_is_parent_of_links_is_parent_of_is_in WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'is_parent_of_links_id');
-      DELETE FROM erb_memo_is_parent_of_links_is_parent_of_is_in WHERE id IN (SELECT id FROM erb_memo_scan_29);
+      DELETE FROM erb_memo_is_parent_of_links_is_parent_of_is_in WHERE id IN (SELECT id FROM erb_memo_scan_37);
     END IF;
   END IF;
   -- is_parent_of_links.inverse_is_on: narrowed to its own rows and the rows that reach a touched row: is_parent_of_links.(reasoning) -> reasoning
@@ -4761,14 +4803,14 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('is_parent_of_links', 'reasoning')) THEN
       DELETE FROM erb_memo_is_parent_of_links_inverse_is_on;
     ELSE
-      IF NOT scan_29 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_29 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_29;
-        INSERT INTO erb_memo_scan_29 SELECT t.is_parent_of_links_id::text FROM is_parent_of_links t WHERE t.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
-        scan_29 := true;
+      IF NOT scan_37 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_37 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_37;
+        INSERT INTO erb_memo_scan_37 SELECT t.is_parent_of_links_id::text FROM is_parent_of_links t WHERE t.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
+        scan_37 := true;
       END IF;
       DELETE FROM erb_memo_is_parent_of_links_inverse_is_on WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'is_parent_of_links_id');
-      DELETE FROM erb_memo_is_parent_of_links_inverse_is_on WHERE id IN (SELECT id FROM erb_memo_scan_29);
+      DELETE FROM erb_memo_is_parent_of_links_inverse_is_on WHERE id IN (SELECT id FROM erb_memo_scan_37);
     END IF;
   END IF;
   -- is_parent_of_links.is_child_of_holds_reversed: narrowed to its own rows and the rows that reach a touched row: is_parent_of_links.(reasoning) -> reasoning
@@ -4777,14 +4819,14 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('is_parent_of_links', 'reasoning')) THEN
       DELETE FROM erb_memo_is_parent_of_links_is_child_of_holds_reversed;
     ELSE
-      IF NOT scan_29 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_29 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_29;
-        INSERT INTO erb_memo_scan_29 SELECT t.is_parent_of_links_id::text FROM is_parent_of_links t WHERE t.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
-        scan_29 := true;
+      IF NOT scan_37 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_37 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_37;
+        INSERT INTO erb_memo_scan_37 SELECT t.is_parent_of_links_id::text FROM is_parent_of_links t WHERE t.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
+        scan_37 := true;
       END IF;
       DELETE FROM erb_memo_is_parent_of_links_is_child_of_holds_reversed WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'is_parent_of_links_id');
-      DELETE FROM erb_memo_is_parent_of_links_is_child_of_holds_reversed WHERE id IN (SELECT id FROM erb_memo_scan_29);
+      DELETE FROM erb_memo_is_parent_of_links_is_child_of_holds_reversed WHERE id IN (SELECT id FROM erb_memo_scan_37);
     END IF;
   END IF;
   -- is_parent_of_links.is_parent_of_holds: narrowed to its own rows and the rows that reach a touched row: is_parent_of_links.(reasoning) -> reasoning
@@ -4793,14 +4835,14 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('is_parent_of_links', 'reasoning')) THEN
       DELETE FROM erb_memo_is_parent_of_links_is_parent_of_holds;
     ELSE
-      IF NOT scan_29 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_29 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_29;
-        INSERT INTO erb_memo_scan_29 SELECT t.is_parent_of_links_id::text FROM is_parent_of_links t WHERE t.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
-        scan_29 := true;
+      IF NOT scan_37 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_37 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_37;
+        INSERT INTO erb_memo_scan_37 SELECT t.is_parent_of_links_id::text FROM is_parent_of_links t WHERE t.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
+        scan_37 := true;
       END IF;
       DELETE FROM erb_memo_is_parent_of_links_is_parent_of_holds WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'is_parent_of_links_id');
-      DELETE FROM erb_memo_is_parent_of_links_is_parent_of_holds WHERE id IN (SELECT id FROM erb_memo_scan_29);
+      DELETE FROM erb_memo_is_parent_of_links_is_parent_of_holds WHERE id IN (SELECT id FROM erb_memo_scan_37);
     END IF;
   END IF;
   -- individuals.is_parent_of_as_subject_count: narrowed to its own rows and the rows that reach a touched row: individuals.(individual_id) -> is_parent_of_links; individuals.(individual_id) -> is_parent_of_links.(reasoning) -> reasoning
@@ -4809,21 +4851,21 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('individuals', 'is_parent_of_links', 'reasoning')) THEN
       DELETE FROM erb_memo_individuals_is_parent_of_as_subject_count;
     ELSE
-      IF NOT scan_17 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_17 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_17;
-        INSERT INTO erb_memo_scan_17 SELECT t.individual_id::text FROM individuals t WHERE t.individual_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'subject');
-        scan_17 := true;
+      IF NOT scan_21 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_21 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_21;
+        INSERT INTO erb_memo_scan_21 SELECT t.individual_id::text FROM individuals t WHERE t.individual_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'subject');
+        scan_21 := true;
       END IF;
-      IF NOT scan_18 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_18 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_18;
-        INSERT INTO erb_memo_scan_18 SELECT t.individual_id::text FROM individuals t WHERE t.individual_id::text IN (SELECT g0.subject::text FROM is_parent_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'));
-        scan_18 := true;
+      IF NOT scan_22 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_22 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_22;
+        INSERT INTO erb_memo_scan_22 SELECT t.individual_id::text FROM individuals t WHERE t.individual_id::text IN (SELECT g0.subject::text FROM is_parent_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'));
+        scan_22 := true;
       END IF;
       DELETE FROM erb_memo_individuals_is_parent_of_as_subject_count WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'individuals' AND col = 'individual_id');
-      DELETE FROM erb_memo_individuals_is_parent_of_as_subject_count WHERE id IN (SELECT id FROM erb_memo_scan_17);
-      DELETE FROM erb_memo_individuals_is_parent_of_as_subject_count WHERE id IN (SELECT id FROM erb_memo_scan_18);
+      DELETE FROM erb_memo_individuals_is_parent_of_as_subject_count WHERE id IN (SELECT id FROM erb_memo_scan_21);
+      DELETE FROM erb_memo_individuals_is_parent_of_as_subject_count WHERE id IN (SELECT id FROM erb_memo_scan_22);
     END IF;
   END IF;
   -- individuals.is_parent_of_as_object_count: narrowed to its own rows and the rows that reach a touched row: individuals.(individual_id) -> is_parent_of_links; individuals.(individual_id) -> is_parent_of_links.(reasoning) -> reasoning
@@ -4832,21 +4874,21 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('individuals', 'is_parent_of_links', 'reasoning')) THEN
       DELETE FROM erb_memo_individuals_is_parent_of_as_object_count;
     ELSE
-      IF NOT scan_27 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_27 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_27;
-        INSERT INTO erb_memo_scan_27 SELECT t.individual_id::text FROM individuals t WHERE t.individual_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'object');
-        scan_27 := true;
+      IF NOT scan_35 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_35 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_35;
+        INSERT INTO erb_memo_scan_35 SELECT t.individual_id::text FROM individuals t WHERE t.individual_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'object');
+        scan_35 := true;
       END IF;
-      IF NOT scan_28 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_28 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_28;
-        INSERT INTO erb_memo_scan_28 SELECT t.individual_id::text FROM individuals t WHERE t.individual_id::text IN (SELECT g0.object::text FROM is_parent_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'));
-        scan_28 := true;
+      IF NOT scan_36 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_36 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_36;
+        INSERT INTO erb_memo_scan_36 SELECT t.individual_id::text FROM individuals t WHERE t.individual_id::text IN (SELECT g0.object::text FROM is_parent_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'));
+        scan_36 := true;
       END IF;
       DELETE FROM erb_memo_individuals_is_parent_of_as_object_count WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'individuals' AND col = 'individual_id');
-      DELETE FROM erb_memo_individuals_is_parent_of_as_object_count WHERE id IN (SELECT id FROM erb_memo_scan_27);
-      DELETE FROM erb_memo_individuals_is_parent_of_as_object_count WHERE id IN (SELECT id FROM erb_memo_scan_28);
+      DELETE FROM erb_memo_individuals_is_parent_of_as_object_count WHERE id IN (SELECT id FROM erb_memo_scan_35);
+      DELETE FROM erb_memo_individuals_is_parent_of_as_object_count WHERE id IN (SELECT id FROM erb_memo_scan_36);
     END IF;
   END IF;
   -- is_parent_of_links.is_ancestor_of_is_in: narrowed to its own rows and the rows that reach a touched row: is_parent_of_links.(reasoning) -> reasoning
@@ -4855,14 +4897,14 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('is_parent_of_links', 'reasoning')) THEN
       DELETE FROM erb_memo_is_parent_of_links_is_ancestor_of_is_in;
     ELSE
-      IF NOT scan_29 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_29 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_29;
-        INSERT INTO erb_memo_scan_29 SELECT t.is_parent_of_links_id::text FROM is_parent_of_links t WHERE t.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
-        scan_29 := true;
+      IF NOT scan_37 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_37 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_37;
+        INSERT INTO erb_memo_scan_37 SELECT t.is_parent_of_links_id::text FROM is_parent_of_links t WHERE t.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
+        scan_37 := true;
       END IF;
       DELETE FROM erb_memo_is_parent_of_links_is_ancestor_of_is_in WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'is_parent_of_links_id');
-      DELETE FROM erb_memo_is_parent_of_links_is_ancestor_of_is_in WHERE id IN (SELECT id FROM erb_memo_scan_29);
+      DELETE FROM erb_memo_is_parent_of_links_is_ancestor_of_is_in WHERE id IN (SELECT id FROM erb_memo_scan_37);
     END IF;
   END IF;
   -- is_parent_of_links.subproperty_is_on: narrowed to its own rows and the rows that reach a touched row: is_parent_of_links.(reasoning) -> reasoning
@@ -4871,14 +4913,14 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('is_parent_of_links', 'reasoning')) THEN
       DELETE FROM erb_memo_is_parent_of_links_subproperty_is_on;
     ELSE
-      IF NOT scan_29 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_29 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_29;
-        INSERT INTO erb_memo_scan_29 SELECT t.is_parent_of_links_id::text FROM is_parent_of_links t WHERE t.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
-        scan_29 := true;
+      IF NOT scan_37 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_37 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_37;
+        INSERT INTO erb_memo_scan_37 SELECT t.is_parent_of_links_id::text FROM is_parent_of_links t WHERE t.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
+        scan_37 := true;
       END IF;
       DELETE FROM erb_memo_is_parent_of_links_subproperty_is_on WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'is_parent_of_links_id');
-      DELETE FROM erb_memo_is_parent_of_links_subproperty_is_on WHERE id IN (SELECT id FROM erb_memo_scan_29);
+      DELETE FROM erb_memo_is_parent_of_links_subproperty_is_on WHERE id IN (SELECT id FROM erb_memo_scan_37);
     END IF;
   END IF;
   -- is_parent_of_links.is_child_of_is_concluded_reversed: narrowed to its own rows and the rows that reach a touched row: is_parent_of_links.(reasoning) -> reasoning
@@ -4887,14 +4929,14 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('is_parent_of_links', 'reasoning')) THEN
       DELETE FROM erb_memo_is_parent_of_links_is_child_of_is_concluded_reversed;
     ELSE
-      IF NOT scan_29 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_29 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_29;
-        INSERT INTO erb_memo_scan_29 SELECT t.is_parent_of_links_id::text FROM is_parent_of_links t WHERE t.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
-        scan_29 := true;
+      IF NOT scan_37 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_37 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_37;
+        INSERT INTO erb_memo_scan_37 SELECT t.is_parent_of_links_id::text FROM is_parent_of_links t WHERE t.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
+        scan_37 := true;
       END IF;
       DELETE FROM erb_memo_is_parent_of_links_is_child_of_is_concluded_reversed WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'is_parent_of_links_id');
-      DELETE FROM erb_memo_is_parent_of_links_is_child_of_is_concluded_reversed WHERE id IN (SELECT id FROM erb_memo_scan_29);
+      DELETE FROM erb_memo_is_parent_of_links_is_child_of_is_concluded_reversed WHERE id IN (SELECT id FROM erb_memo_scan_37);
     END IF;
   END IF;
   -- is_parent_of_links.is_parent_of_is_concluded: narrowed to its own rows and the rows that reach a touched row: is_parent_of_links.(reasoning) -> reasoning
@@ -4903,14 +4945,14 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('is_parent_of_links', 'reasoning')) THEN
       DELETE FROM erb_memo_is_parent_of_links_is_parent_of_is_concluded;
     ELSE
-      IF NOT scan_29 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_29 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_29;
-        INSERT INTO erb_memo_scan_29 SELECT t.is_parent_of_links_id::text FROM is_parent_of_links t WHERE t.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
-        scan_29 := true;
+      IF NOT scan_37 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_37 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_37;
+        INSERT INTO erb_memo_scan_37 SELECT t.is_parent_of_links_id::text FROM is_parent_of_links t WHERE t.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
+        scan_37 := true;
       END IF;
       DELETE FROM erb_memo_is_parent_of_links_is_parent_of_is_concluded WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'is_parent_of_links_id');
-      DELETE FROM erb_memo_is_parent_of_links_is_parent_of_is_concluded WHERE id IN (SELECT id FROM erb_memo_scan_29);
+      DELETE FROM erb_memo_is_parent_of_links_is_parent_of_is_concluded WHERE id IN (SELECT id FROM erb_memo_scan_37);
     END IF;
   END IF;
   -- is_parent_of_links.disjoint_is_on: narrowed to its own rows and the rows that reach a touched row: is_parent_of_links.(reasoning) -> reasoning
@@ -4919,14 +4961,14 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('is_parent_of_links', 'reasoning')) THEN
       DELETE FROM erb_memo_is_parent_of_links_disjoint_is_on;
     ELSE
-      IF NOT scan_29 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_29 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_29;
-        INSERT INTO erb_memo_scan_29 SELECT t.is_parent_of_links_id::text FROM is_parent_of_links t WHERE t.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
-        scan_29 := true;
+      IF NOT scan_37 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_37 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_37;
+        INSERT INTO erb_memo_scan_37 SELECT t.is_parent_of_links_id::text FROM is_parent_of_links t WHERE t.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
+        scan_37 := true;
       END IF;
       DELETE FROM erb_memo_is_parent_of_links_disjoint_is_on WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'is_parent_of_links_id');
-      DELETE FROM erb_memo_is_parent_of_links_disjoint_is_on WHERE id IN (SELECT id FROM erb_memo_scan_29);
+      DELETE FROM erb_memo_is_parent_of_links_disjoint_is_on WHERE id IN (SELECT id FROM erb_memo_scan_37);
     END IF;
   END IF;
   -- is_parent_of_links.subject_label: narrowed to its own rows and the rows that reach a touched row: is_parent_of_links.(subject) -> individuals
@@ -4935,14 +4977,14 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('individuals', 'is_parent_of_links')) THEN
       DELETE FROM erb_memo_is_parent_of_links_subject_label;
     ELSE
-      IF NOT scan_34 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_34 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_34;
-        INSERT INTO erb_memo_scan_34 SELECT t.is_parent_of_links_id::text FROM is_parent_of_links t WHERE t.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'individuals' AND col = 'individual_id');
-        scan_34 := true;
+      IF NOT scan_42 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_42 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_42;
+        INSERT INTO erb_memo_scan_42 SELECT t.is_parent_of_links_id::text FROM is_parent_of_links t WHERE t.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'individuals' AND col = 'individual_id');
+        scan_42 := true;
       END IF;
       DELETE FROM erb_memo_is_parent_of_links_subject_label WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'is_parent_of_links_id');
-      DELETE FROM erb_memo_is_parent_of_links_subject_label WHERE id IN (SELECT id FROM erb_memo_scan_34);
+      DELETE FROM erb_memo_is_parent_of_links_subject_label WHERE id IN (SELECT id FROM erb_memo_scan_42);
     END IF;
   END IF;
   -- is_parent_of_links.object_label: narrowed to its own rows and the rows that reach a touched row: is_parent_of_links.(object) -> individuals
@@ -4951,14 +4993,242 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('individuals', 'is_parent_of_links')) THEN
       DELETE FROM erb_memo_is_parent_of_links_object_label;
     ELSE
-      IF NOT scan_35 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_35 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_35;
-        INSERT INTO erb_memo_scan_35 SELECT t.is_parent_of_links_id::text FROM is_parent_of_links t WHERE t.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'individuals' AND col = 'individual_id');
-        scan_35 := true;
+      IF NOT scan_43 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_43 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_43;
+        INSERT INTO erb_memo_scan_43 SELECT t.is_parent_of_links_id::text FROM is_parent_of_links t WHERE t.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'individuals' AND col = 'individual_id');
+        scan_43 := true;
       END IF;
       DELETE FROM erb_memo_is_parent_of_links_object_label WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'is_parent_of_links_id');
-      DELETE FROM erb_memo_is_parent_of_links_object_label WHERE id IN (SELECT id FROM erb_memo_scan_35);
+      DELETE FROM erb_memo_is_parent_of_links_object_label WHERE id IN (SELECT id FROM erb_memo_scan_43);
+    END IF;
+  END IF;
+  -- is_friend_of_links.is_friend_of_is_in: narrowed to its own rows and the rows that reach a touched row: is_friend_of_links.(reasoning) -> reasoning
+  IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE tbl IN ('is_friend_of_links', 'reasoning')) THEN
+    INSERT INTO erb_memo_pending(tag) VALUES ('is_friend_of_links.is_friend_of_is_in') ON CONFLICT DO NOTHING;
+    IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('is_friend_of_links', 'reasoning')) THEN
+      DELETE FROM erb_memo_is_friend_of_links_is_friend_of_is_in;
+    ELSE
+      IF NOT scan_44 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_44 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_44;
+        INSERT INTO erb_memo_scan_44 SELECT t.is_friend_of_links_id::text FROM is_friend_of_links t WHERE t.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
+        scan_44 := true;
+      END IF;
+      DELETE FROM erb_memo_is_friend_of_links_is_friend_of_is_in WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_friend_of_links' AND col = 'is_friend_of_links_id');
+      DELETE FROM erb_memo_is_friend_of_links_is_friend_of_is_in WHERE id IN (SELECT id FROM erb_memo_scan_44);
+    END IF;
+  END IF;
+  -- is_friend_of_links.symmetric_is_on: narrowed to its own rows and the rows that reach a touched row: is_friend_of_links.(reasoning) -> reasoning
+  IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE tbl IN ('is_friend_of_links', 'reasoning')) THEN
+    INSERT INTO erb_memo_pending(tag) VALUES ('is_friend_of_links.symmetric_is_on') ON CONFLICT DO NOTHING;
+    IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('is_friend_of_links', 'reasoning')) THEN
+      DELETE FROM erb_memo_is_friend_of_links_symmetric_is_on;
+    ELSE
+      IF NOT scan_44 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_44 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_44;
+        INSERT INTO erb_memo_scan_44 SELECT t.is_friend_of_links_id::text FROM is_friend_of_links t WHERE t.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
+        scan_44 := true;
+      END IF;
+      DELETE FROM erb_memo_is_friend_of_links_symmetric_is_on WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_friend_of_links' AND col = 'is_friend_of_links_id');
+      DELETE FROM erb_memo_is_friend_of_links_symmetric_is_on WHERE id IN (SELECT id FROM erb_memo_scan_44);
+    END IF;
+  END IF;
+  -- is_friend_of_links.is_friend_of_from_is_friend_of_links_reversed_count: narrowed to its own rows and the rows that reach a touched row: is_friend_of_links.(subject,object) -> is_friend_of_links; is_friend_of_links.(subject,object) -> is_friend_of_links.(reasoning) -> reasoning; is_friend_of_links.(reasoning) -> reasoning
+  IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE tbl IN ('is_friend_of_links', 'reasoning')) THEN
+    INSERT INTO erb_memo_pending(tag) VALUES ('is_friend_of_links.is_friend_of_from_is_friend_of_links_reversed_count') ON CONFLICT DO NOTHING;
+    IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('is_friend_of_links', 'reasoning')) THEN
+      DELETE FROM erb_memo_is_friend_of_links_is_friend_of_from_is_friend_of_links_reversed_count;
+    ELSE
+      IF NOT scan_45 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_45 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_45;
+        INSERT INTO erb_memo_scan_45 SELECT t.is_friend_of_links_id::text FROM is_friend_of_links t WHERE COALESCE(t.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_friend_of_links' AND col = 'object'), false) AND COALESCE(t.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_friend_of_links' AND col = 'subject'), false);
+        scan_45 := true;
+      END IF;
+      IF NOT scan_46 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_46 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_46;
+        INSERT INTO erb_memo_scan_46 SELECT t.is_friend_of_links_id::text FROM is_friend_of_links t WHERE COALESCE(t.subject::text IN (SELECT g0.object::text FROM is_friend_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false) AND COALESCE(t.object::text IN (SELECT g0.subject::text FROM is_friend_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false);
+        scan_46 := true;
+      END IF;
+      IF NOT scan_44 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_44 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_44;
+        INSERT INTO erb_memo_scan_44 SELECT t.is_friend_of_links_id::text FROM is_friend_of_links t WHERE t.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
+        scan_44 := true;
+      END IF;
+      DELETE FROM erb_memo_is_friend_of_links_is_friend_of_from_is_friend_of_links_reversed_count WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_friend_of_links' AND col = 'is_friend_of_links_id');
+      DELETE FROM erb_memo_is_friend_of_links_is_friend_of_from_is_friend_of_links_reversed_count WHERE id IN (SELECT id FROM erb_memo_scan_45);
+      DELETE FROM erb_memo_is_friend_of_links_is_friend_of_from_is_friend_of_links_reversed_count WHERE id IN (SELECT id FROM erb_memo_scan_46);
+      DELETE FROM erb_memo_is_friend_of_links_is_friend_of_from_is_friend_of_links_reversed_count WHERE id IN (SELECT id FROM erb_memo_scan_44);
+    END IF;
+  END IF;
+  -- is_friend_of_links.is_friend_of_holds: narrowed to its own rows and the rows that reach a touched row: is_friend_of_links.(reasoning) -> reasoning; is_friend_of_links.(subject,object) -> is_friend_of_links; is_friend_of_links.(subject,object) -> is_friend_of_links.(reasoning) -> reasoning
+  IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE tbl IN ('is_friend_of_links', 'reasoning')) THEN
+    INSERT INTO erb_memo_pending(tag) VALUES ('is_friend_of_links.is_friend_of_holds') ON CONFLICT DO NOTHING;
+    IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('is_friend_of_links', 'reasoning')) THEN
+      DELETE FROM erb_memo_is_friend_of_links_is_friend_of_holds;
+    ELSE
+      IF NOT scan_44 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_44 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_44;
+        INSERT INTO erb_memo_scan_44 SELECT t.is_friend_of_links_id::text FROM is_friend_of_links t WHERE t.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
+        scan_44 := true;
+      END IF;
+      IF NOT scan_45 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_45 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_45;
+        INSERT INTO erb_memo_scan_45 SELECT t.is_friend_of_links_id::text FROM is_friend_of_links t WHERE COALESCE(t.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_friend_of_links' AND col = 'object'), false) AND COALESCE(t.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_friend_of_links' AND col = 'subject'), false);
+        scan_45 := true;
+      END IF;
+      IF NOT scan_46 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_46 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_46;
+        INSERT INTO erb_memo_scan_46 SELECT t.is_friend_of_links_id::text FROM is_friend_of_links t WHERE COALESCE(t.subject::text IN (SELECT g0.object::text FROM is_friend_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false) AND COALESCE(t.object::text IN (SELECT g0.subject::text FROM is_friend_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false);
+        scan_46 := true;
+      END IF;
+      DELETE FROM erb_memo_is_friend_of_links_is_friend_of_holds WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_friend_of_links' AND col = 'is_friend_of_links_id');
+      DELETE FROM erb_memo_is_friend_of_links_is_friend_of_holds WHERE id IN (SELECT id FROM erb_memo_scan_44);
+      DELETE FROM erb_memo_is_friend_of_links_is_friend_of_holds WHERE id IN (SELECT id FROM erb_memo_scan_45);
+      DELETE FROM erb_memo_is_friend_of_links_is_friend_of_holds WHERE id IN (SELECT id FROM erb_memo_scan_46);
+    END IF;
+  END IF;
+  -- individuals.is_friend_of_as_subject_count: narrowed to its own rows and the rows that reach a touched row: individuals.(individual_id) -> is_friend_of_links; individuals.(individual_id) -> is_friend_of_links.(reasoning) -> reasoning; individuals.(individual_id) -> is_friend_of_links.(subject,object) -> is_friend_of_links; individuals.(individual_id) -> is_friend_of_links.(subject,object) -> is_friend_of_links.(reasoning) -> reasoning
+  IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE tbl IN ('individuals', 'is_friend_of_links', 'reasoning')) THEN
+    INSERT INTO erb_memo_pending(tag) VALUES ('individuals.is_friend_of_as_subject_count') ON CONFLICT DO NOTHING;
+    IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('individuals', 'is_friend_of_links', 'reasoning')) THEN
+      DELETE FROM erb_memo_individuals_is_friend_of_as_subject_count;
+    ELSE
+      IF NOT scan_17 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_17 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_17;
+        INSERT INTO erb_memo_scan_17 SELECT t.individual_id::text FROM individuals t WHERE t.individual_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_friend_of_links' AND col = 'subject');
+        scan_17 := true;
+      END IF;
+      IF NOT scan_18 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_18 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_18;
+        INSERT INTO erb_memo_scan_18 SELECT t.individual_id::text FROM individuals t WHERE t.individual_id::text IN (SELECT g0.subject::text FROM is_friend_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'));
+        scan_18 := true;
+      END IF;
+      IF NOT scan_19 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_19 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_19;
+        INSERT INTO erb_memo_scan_19 SELECT t.individual_id::text FROM individuals t WHERE t.individual_id::text IN (SELECT g0.subject::text FROM is_friend_of_links g0 WHERE COALESCE(g0.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_friend_of_links' AND col = 'object'), false) AND COALESCE(g0.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_friend_of_links' AND col = 'subject'), false));
+        scan_19 := true;
+      END IF;
+      IF NOT scan_20 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_20 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_20;
+        INSERT INTO erb_memo_scan_20 SELECT t.individual_id::text FROM individuals t WHERE t.individual_id::text IN (SELECT g0.subject::text FROM is_friend_of_links g0 WHERE COALESCE(g0.subject::text IN (SELECT g1.object::text FROM is_friend_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false) AND COALESCE(g0.object::text IN (SELECT g1.subject::text FROM is_friend_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false));
+        scan_20 := true;
+      END IF;
+      DELETE FROM erb_memo_individuals_is_friend_of_as_subject_count WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'individuals' AND col = 'individual_id');
+      DELETE FROM erb_memo_individuals_is_friend_of_as_subject_count WHERE id IN (SELECT id FROM erb_memo_scan_17);
+      DELETE FROM erb_memo_individuals_is_friend_of_as_subject_count WHERE id IN (SELECT id FROM erb_memo_scan_18);
+      DELETE FROM erb_memo_individuals_is_friend_of_as_subject_count WHERE id IN (SELECT id FROM erb_memo_scan_19);
+      DELETE FROM erb_memo_individuals_is_friend_of_as_subject_count WHERE id IN (SELECT id FROM erb_memo_scan_20);
+    END IF;
+  END IF;
+  -- individuals.is_friend_of_as_object_count: narrowed to its own rows and the rows that reach a touched row: individuals.(individual_id) -> is_friend_of_links; individuals.(individual_id) -> is_friend_of_links.(reasoning) -> reasoning; individuals.(individual_id) -> is_friend_of_links.(subject,object) -> is_friend_of_links; individuals.(individual_id) -> is_friend_of_links.(subject,object) -> is_friend_of_links.(reasoning) -> reasoning
+  IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE tbl IN ('individuals', 'is_friend_of_links', 'reasoning')) THEN
+    INSERT INTO erb_memo_pending(tag) VALUES ('individuals.is_friend_of_as_object_count') ON CONFLICT DO NOTHING;
+    IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('individuals', 'is_friend_of_links', 'reasoning')) THEN
+      DELETE FROM erb_memo_individuals_is_friend_of_as_object_count;
+    ELSE
+      IF NOT scan_31 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_31 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_31;
+        INSERT INTO erb_memo_scan_31 SELECT t.individual_id::text FROM individuals t WHERE t.individual_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_friend_of_links' AND col = 'object');
+        scan_31 := true;
+      END IF;
+      IF NOT scan_32 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_32 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_32;
+        INSERT INTO erb_memo_scan_32 SELECT t.individual_id::text FROM individuals t WHERE t.individual_id::text IN (SELECT g0.object::text FROM is_friend_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'));
+        scan_32 := true;
+      END IF;
+      IF NOT scan_33 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_33 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_33;
+        INSERT INTO erb_memo_scan_33 SELECT t.individual_id::text FROM individuals t WHERE t.individual_id::text IN (SELECT g0.object::text FROM is_friend_of_links g0 WHERE COALESCE(g0.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_friend_of_links' AND col = 'object'), false) AND COALESCE(g0.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_friend_of_links' AND col = 'subject'), false));
+        scan_33 := true;
+      END IF;
+      IF NOT scan_34 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_34 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_34;
+        INSERT INTO erb_memo_scan_34 SELECT t.individual_id::text FROM individuals t WHERE t.individual_id::text IN (SELECT g0.object::text FROM is_friend_of_links g0 WHERE COALESCE(g0.subject::text IN (SELECT g1.object::text FROM is_friend_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false) AND COALESCE(g0.object::text IN (SELECT g1.subject::text FROM is_friend_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false));
+        scan_34 := true;
+      END IF;
+      DELETE FROM erb_memo_individuals_is_friend_of_as_object_count WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'individuals' AND col = 'individual_id');
+      DELETE FROM erb_memo_individuals_is_friend_of_as_object_count WHERE id IN (SELECT id FROM erb_memo_scan_31);
+      DELETE FROM erb_memo_individuals_is_friend_of_as_object_count WHERE id IN (SELECT id FROM erb_memo_scan_32);
+      DELETE FROM erb_memo_individuals_is_friend_of_as_object_count WHERE id IN (SELECT id FROM erb_memo_scan_33);
+      DELETE FROM erb_memo_individuals_is_friend_of_as_object_count WHERE id IN (SELECT id FROM erb_memo_scan_34);
+    END IF;
+  END IF;
+  -- is_friend_of_links.is_friend_of_is_concluded: narrowed to its own rows and the rows that reach a touched row: is_friend_of_links.(reasoning) -> reasoning; is_friend_of_links.(subject,object) -> is_friend_of_links; is_friend_of_links.(subject,object) -> is_friend_of_links.(reasoning) -> reasoning
+  IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE tbl IN ('is_friend_of_links', 'reasoning')) THEN
+    INSERT INTO erb_memo_pending(tag) VALUES ('is_friend_of_links.is_friend_of_is_concluded') ON CONFLICT DO NOTHING;
+    IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('is_friend_of_links', 'reasoning')) THEN
+      DELETE FROM erb_memo_is_friend_of_links_is_friend_of_is_concluded;
+    ELSE
+      IF NOT scan_44 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_44 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_44;
+        INSERT INTO erb_memo_scan_44 SELECT t.is_friend_of_links_id::text FROM is_friend_of_links t WHERE t.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
+        scan_44 := true;
+      END IF;
+      IF NOT scan_45 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_45 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_45;
+        INSERT INTO erb_memo_scan_45 SELECT t.is_friend_of_links_id::text FROM is_friend_of_links t WHERE COALESCE(t.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_friend_of_links' AND col = 'object'), false) AND COALESCE(t.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_friend_of_links' AND col = 'subject'), false);
+        scan_45 := true;
+      END IF;
+      IF NOT scan_46 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_46 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_46;
+        INSERT INTO erb_memo_scan_46 SELECT t.is_friend_of_links_id::text FROM is_friend_of_links t WHERE COALESCE(t.subject::text IN (SELECT g0.object::text FROM is_friend_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false) AND COALESCE(t.object::text IN (SELECT g0.subject::text FROM is_friend_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false);
+        scan_46 := true;
+      END IF;
+      DELETE FROM erb_memo_is_friend_of_links_is_friend_of_is_concluded WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_friend_of_links' AND col = 'is_friend_of_links_id');
+      DELETE FROM erb_memo_is_friend_of_links_is_friend_of_is_concluded WHERE id IN (SELECT id FROM erb_memo_scan_44);
+      DELETE FROM erb_memo_is_friend_of_links_is_friend_of_is_concluded WHERE id IN (SELECT id FROM erb_memo_scan_45);
+      DELETE FROM erb_memo_is_friend_of_links_is_friend_of_is_concluded WHERE id IN (SELECT id FROM erb_memo_scan_46);
+    END IF;
+  END IF;
+  -- is_friend_of_links.subject_label: narrowed to its own rows and the rows that reach a touched row: is_friend_of_links.(subject) -> individuals
+  IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE tbl IN ('individuals', 'is_friend_of_links')) THEN
+    INSERT INTO erb_memo_pending(tag) VALUES ('is_friend_of_links.subject_label') ON CONFLICT DO NOTHING;
+    IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('individuals', 'is_friend_of_links')) THEN
+      DELETE FROM erb_memo_is_friend_of_links_subject_label;
+    ELSE
+      IF NOT scan_47 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_47 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_47;
+        INSERT INTO erb_memo_scan_47 SELECT t.is_friend_of_links_id::text FROM is_friend_of_links t WHERE t.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'individuals' AND col = 'individual_id');
+        scan_47 := true;
+      END IF;
+      DELETE FROM erb_memo_is_friend_of_links_subject_label WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_friend_of_links' AND col = 'is_friend_of_links_id');
+      DELETE FROM erb_memo_is_friend_of_links_subject_label WHERE id IN (SELECT id FROM erb_memo_scan_47);
+    END IF;
+  END IF;
+  -- is_friend_of_links.object_label: narrowed to its own rows and the rows that reach a touched row: is_friend_of_links.(object) -> individuals
+  IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE tbl IN ('individuals', 'is_friend_of_links')) THEN
+    INSERT INTO erb_memo_pending(tag) VALUES ('is_friend_of_links.object_label') ON CONFLICT DO NOTHING;
+    IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('individuals', 'is_friend_of_links')) THEN
+      DELETE FROM erb_memo_is_friend_of_links_object_label;
+    ELSE
+      IF NOT scan_48 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_48 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_48;
+        INSERT INTO erb_memo_scan_48 SELECT t.is_friend_of_links_id::text FROM is_friend_of_links t WHERE t.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'individuals' AND col = 'individual_id');
+        scan_48 := true;
+      END IF;
+      DELETE FROM erb_memo_is_friend_of_links_object_label WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_friend_of_links' AND col = 'is_friend_of_links_id');
+      DELETE FROM erb_memo_is_friend_of_links_object_label WHERE id IN (SELECT id FROM erb_memo_scan_48);
     END IF;
   END IF;
   -- is_spouse_of_links.is_spouse_of_is_in: narrowed to its own rows and the rows that reach a touched row: is_spouse_of_links.(reasoning) -> reasoning
@@ -4967,14 +5237,14 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('is_spouse_of_links', 'reasoning')) THEN
       DELETE FROM erb_memo_is_spouse_of_links_is_spouse_of_is_in;
     ELSE
-      IF NOT scan_36 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_36 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_36;
-        INSERT INTO erb_memo_scan_36 SELECT t.is_spouse_of_links_id::text FROM is_spouse_of_links t WHERE t.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
-        scan_36 := true;
+      IF NOT scan_49 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_49 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_49;
+        INSERT INTO erb_memo_scan_49 SELECT t.is_spouse_of_links_id::text FROM is_spouse_of_links t WHERE t.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
+        scan_49 := true;
       END IF;
       DELETE FROM erb_memo_is_spouse_of_links_is_spouse_of_is_in WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_spouse_of_links' AND col = 'is_spouse_of_links_id');
-      DELETE FROM erb_memo_is_spouse_of_links_is_spouse_of_is_in WHERE id IN (SELECT id FROM erb_memo_scan_36);
+      DELETE FROM erb_memo_is_spouse_of_links_is_spouse_of_is_in WHERE id IN (SELECT id FROM erb_memo_scan_49);
     END IF;
   END IF;
   -- is_spouse_of_links.symmetric_is_on: narrowed to its own rows and the rows that reach a touched row: is_spouse_of_links.(reasoning) -> reasoning
@@ -4983,14 +5253,14 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('is_spouse_of_links', 'reasoning')) THEN
       DELETE FROM erb_memo_is_spouse_of_links_symmetric_is_on;
     ELSE
-      IF NOT scan_36 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_36 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_36;
-        INSERT INTO erb_memo_scan_36 SELECT t.is_spouse_of_links_id::text FROM is_spouse_of_links t WHERE t.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
-        scan_36 := true;
+      IF NOT scan_49 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_49 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_49;
+        INSERT INTO erb_memo_scan_49 SELECT t.is_spouse_of_links_id::text FROM is_spouse_of_links t WHERE t.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
+        scan_49 := true;
       END IF;
       DELETE FROM erb_memo_is_spouse_of_links_symmetric_is_on WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_spouse_of_links' AND col = 'is_spouse_of_links_id');
-      DELETE FROM erb_memo_is_spouse_of_links_symmetric_is_on WHERE id IN (SELECT id FROM erb_memo_scan_36);
+      DELETE FROM erb_memo_is_spouse_of_links_symmetric_is_on WHERE id IN (SELECT id FROM erb_memo_scan_49);
     END IF;
   END IF;
   -- is_spouse_of_links.is_spouse_of_from_is_spouse_of_links_reversed_count: narrowed to its own rows and the rows that reach a touched row: is_spouse_of_links.(subject,object) -> is_spouse_of_links; is_spouse_of_links.(subject,object) -> is_spouse_of_links.(reasoning) -> reasoning; is_spouse_of_links.(reasoning) -> reasoning
@@ -4999,28 +5269,28 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('is_spouse_of_links', 'reasoning')) THEN
       DELETE FROM erb_memo_is_spouse_of_links_is_spouse_of_from_is_spouse_of_links_reversed_count;
     ELSE
-      IF NOT scan_37 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_37 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_37;
-        INSERT INTO erb_memo_scan_37 SELECT t.is_spouse_of_links_id::text FROM is_spouse_of_links t WHERE COALESCE(t.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_spouse_of_links' AND col = 'object'), false) AND COALESCE(t.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_spouse_of_links' AND col = 'subject'), false);
-        scan_37 := true;
+      IF NOT scan_50 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_50 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_50;
+        INSERT INTO erb_memo_scan_50 SELECT t.is_spouse_of_links_id::text FROM is_spouse_of_links t WHERE COALESCE(t.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_spouse_of_links' AND col = 'object'), false) AND COALESCE(t.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_spouse_of_links' AND col = 'subject'), false);
+        scan_50 := true;
       END IF;
-      IF NOT scan_38 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_38 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_38;
-        INSERT INTO erb_memo_scan_38 SELECT t.is_spouse_of_links_id::text FROM is_spouse_of_links t WHERE COALESCE(t.subject::text IN (SELECT g0.object::text FROM is_spouse_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false) AND COALESCE(t.object::text IN (SELECT g0.subject::text FROM is_spouse_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false);
-        scan_38 := true;
+      IF NOT scan_51 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_51 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_51;
+        INSERT INTO erb_memo_scan_51 SELECT t.is_spouse_of_links_id::text FROM is_spouse_of_links t WHERE COALESCE(t.subject::text IN (SELECT g0.object::text FROM is_spouse_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false) AND COALESCE(t.object::text IN (SELECT g0.subject::text FROM is_spouse_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false);
+        scan_51 := true;
       END IF;
-      IF NOT scan_36 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_36 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_36;
-        INSERT INTO erb_memo_scan_36 SELECT t.is_spouse_of_links_id::text FROM is_spouse_of_links t WHERE t.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
-        scan_36 := true;
+      IF NOT scan_49 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_49 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_49;
+        INSERT INTO erb_memo_scan_49 SELECT t.is_spouse_of_links_id::text FROM is_spouse_of_links t WHERE t.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
+        scan_49 := true;
       END IF;
       DELETE FROM erb_memo_is_spouse_of_links_is_spouse_of_from_is_spouse_of_links_reversed_count WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_spouse_of_links' AND col = 'is_spouse_of_links_id');
-      DELETE FROM erb_memo_is_spouse_of_links_is_spouse_of_from_is_spouse_of_links_reversed_count WHERE id IN (SELECT id FROM erb_memo_scan_37);
-      DELETE FROM erb_memo_is_spouse_of_links_is_spouse_of_from_is_spouse_of_links_reversed_count WHERE id IN (SELECT id FROM erb_memo_scan_38);
-      DELETE FROM erb_memo_is_spouse_of_links_is_spouse_of_from_is_spouse_of_links_reversed_count WHERE id IN (SELECT id FROM erb_memo_scan_36);
+      DELETE FROM erb_memo_is_spouse_of_links_is_spouse_of_from_is_spouse_of_links_reversed_count WHERE id IN (SELECT id FROM erb_memo_scan_50);
+      DELETE FROM erb_memo_is_spouse_of_links_is_spouse_of_from_is_spouse_of_links_reversed_count WHERE id IN (SELECT id FROM erb_memo_scan_51);
+      DELETE FROM erb_memo_is_spouse_of_links_is_spouse_of_from_is_spouse_of_links_reversed_count WHERE id IN (SELECT id FROM erb_memo_scan_49);
     END IF;
   END IF;
   -- is_spouse_of_links.is_spouse_of_holds: narrowed to its own rows and the rows that reach a touched row: is_spouse_of_links.(reasoning) -> reasoning; is_spouse_of_links.(subject,object) -> is_spouse_of_links; is_spouse_of_links.(subject,object) -> is_spouse_of_links.(reasoning) -> reasoning
@@ -5029,28 +5299,28 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('is_spouse_of_links', 'reasoning')) THEN
       DELETE FROM erb_memo_is_spouse_of_links_is_spouse_of_holds;
     ELSE
-      IF NOT scan_36 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_36 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_36;
-        INSERT INTO erb_memo_scan_36 SELECT t.is_spouse_of_links_id::text FROM is_spouse_of_links t WHERE t.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
-        scan_36 := true;
+      IF NOT scan_49 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_49 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_49;
+        INSERT INTO erb_memo_scan_49 SELECT t.is_spouse_of_links_id::text FROM is_spouse_of_links t WHERE t.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
+        scan_49 := true;
       END IF;
-      IF NOT scan_37 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_37 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_37;
-        INSERT INTO erb_memo_scan_37 SELECT t.is_spouse_of_links_id::text FROM is_spouse_of_links t WHERE COALESCE(t.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_spouse_of_links' AND col = 'object'), false) AND COALESCE(t.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_spouse_of_links' AND col = 'subject'), false);
-        scan_37 := true;
+      IF NOT scan_50 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_50 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_50;
+        INSERT INTO erb_memo_scan_50 SELECT t.is_spouse_of_links_id::text FROM is_spouse_of_links t WHERE COALESCE(t.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_spouse_of_links' AND col = 'object'), false) AND COALESCE(t.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_spouse_of_links' AND col = 'subject'), false);
+        scan_50 := true;
       END IF;
-      IF NOT scan_38 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_38 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_38;
-        INSERT INTO erb_memo_scan_38 SELECT t.is_spouse_of_links_id::text FROM is_spouse_of_links t WHERE COALESCE(t.subject::text IN (SELECT g0.object::text FROM is_spouse_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false) AND COALESCE(t.object::text IN (SELECT g0.subject::text FROM is_spouse_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false);
-        scan_38 := true;
+      IF NOT scan_51 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_51 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_51;
+        INSERT INTO erb_memo_scan_51 SELECT t.is_spouse_of_links_id::text FROM is_spouse_of_links t WHERE COALESCE(t.subject::text IN (SELECT g0.object::text FROM is_spouse_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false) AND COALESCE(t.object::text IN (SELECT g0.subject::text FROM is_spouse_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false);
+        scan_51 := true;
       END IF;
       DELETE FROM erb_memo_is_spouse_of_links_is_spouse_of_holds WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_spouse_of_links' AND col = 'is_spouse_of_links_id');
-      DELETE FROM erb_memo_is_spouse_of_links_is_spouse_of_holds WHERE id IN (SELECT id FROM erb_memo_scan_36);
-      DELETE FROM erb_memo_is_spouse_of_links_is_spouse_of_holds WHERE id IN (SELECT id FROM erb_memo_scan_37);
-      DELETE FROM erb_memo_is_spouse_of_links_is_spouse_of_holds WHERE id IN (SELECT id FROM erb_memo_scan_38);
+      DELETE FROM erb_memo_is_spouse_of_links_is_spouse_of_holds WHERE id IN (SELECT id FROM erb_memo_scan_49);
+      DELETE FROM erb_memo_is_spouse_of_links_is_spouse_of_holds WHERE id IN (SELECT id FROM erb_memo_scan_50);
+      DELETE FROM erb_memo_is_spouse_of_links_is_spouse_of_holds WHERE id IN (SELECT id FROM erb_memo_scan_51);
     END IF;
   END IF;
   -- individuals.is_spouse_of_as_subject_count: narrowed to its own rows and the rows that reach a touched row: individuals.(individual_id) -> is_spouse_of_links; individuals.(individual_id) -> is_spouse_of_links.(reasoning) -> reasoning; individuals.(individual_id) -> is_spouse_of_links.(subject,object) -> is_spouse_of_links; individuals.(individual_id) -> is_spouse_of_links.(subject,object) -> is_spouse_of_links.(reasoning) -> reasoning
@@ -5059,35 +5329,35 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('individuals', 'is_spouse_of_links', 'reasoning')) THEN
       DELETE FROM erb_memo_individuals_is_spouse_of_as_subject_count;
     ELSE
-      IF NOT scan_23 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_23 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_23;
-        INSERT INTO erb_memo_scan_23 SELECT t.individual_id::text FROM individuals t WHERE t.individual_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_spouse_of_links' AND col = 'subject');
-        scan_23 := true;
+      IF NOT scan_27 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_27 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_27;
+        INSERT INTO erb_memo_scan_27 SELECT t.individual_id::text FROM individuals t WHERE t.individual_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_spouse_of_links' AND col = 'subject');
+        scan_27 := true;
       END IF;
-      IF NOT scan_24 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_24 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_24;
-        INSERT INTO erb_memo_scan_24 SELECT t.individual_id::text FROM individuals t WHERE t.individual_id::text IN (SELECT g0.subject::text FROM is_spouse_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'));
-        scan_24 := true;
+      IF NOT scan_28 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_28 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_28;
+        INSERT INTO erb_memo_scan_28 SELECT t.individual_id::text FROM individuals t WHERE t.individual_id::text IN (SELECT g0.subject::text FROM is_spouse_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'));
+        scan_28 := true;
       END IF;
-      IF NOT scan_25 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_25 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_25;
-        INSERT INTO erb_memo_scan_25 SELECT t.individual_id::text FROM individuals t WHERE t.individual_id::text IN (SELECT g0.subject::text FROM is_spouse_of_links g0 WHERE COALESCE(g0.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_spouse_of_links' AND col = 'object'), false) AND COALESCE(g0.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_spouse_of_links' AND col = 'subject'), false));
-        scan_25 := true;
+      IF NOT scan_29 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_29 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_29;
+        INSERT INTO erb_memo_scan_29 SELECT t.individual_id::text FROM individuals t WHERE t.individual_id::text IN (SELECT g0.subject::text FROM is_spouse_of_links g0 WHERE COALESCE(g0.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_spouse_of_links' AND col = 'object'), false) AND COALESCE(g0.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_spouse_of_links' AND col = 'subject'), false));
+        scan_29 := true;
       END IF;
-      IF NOT scan_26 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_26 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_26;
-        INSERT INTO erb_memo_scan_26 SELECT t.individual_id::text FROM individuals t WHERE t.individual_id::text IN (SELECT g0.subject::text FROM is_spouse_of_links g0 WHERE COALESCE(g0.subject::text IN (SELECT g1.object::text FROM is_spouse_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false) AND COALESCE(g0.object::text IN (SELECT g1.subject::text FROM is_spouse_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false));
-        scan_26 := true;
+      IF NOT scan_30 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_30 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_30;
+        INSERT INTO erb_memo_scan_30 SELECT t.individual_id::text FROM individuals t WHERE t.individual_id::text IN (SELECT g0.subject::text FROM is_spouse_of_links g0 WHERE COALESCE(g0.subject::text IN (SELECT g1.object::text FROM is_spouse_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false) AND COALESCE(g0.object::text IN (SELECT g1.subject::text FROM is_spouse_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false));
+        scan_30 := true;
       END IF;
       DELETE FROM erb_memo_individuals_is_spouse_of_as_subject_count WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'individuals' AND col = 'individual_id');
-      DELETE FROM erb_memo_individuals_is_spouse_of_as_subject_count WHERE id IN (SELECT id FROM erb_memo_scan_23);
-      DELETE FROM erb_memo_individuals_is_spouse_of_as_subject_count WHERE id IN (SELECT id FROM erb_memo_scan_24);
-      DELETE FROM erb_memo_individuals_is_spouse_of_as_subject_count WHERE id IN (SELECT id FROM erb_memo_scan_25);
-      DELETE FROM erb_memo_individuals_is_spouse_of_as_subject_count WHERE id IN (SELECT id FROM erb_memo_scan_26);
+      DELETE FROM erb_memo_individuals_is_spouse_of_as_subject_count WHERE id IN (SELECT id FROM erb_memo_scan_27);
+      DELETE FROM erb_memo_individuals_is_spouse_of_as_subject_count WHERE id IN (SELECT id FROM erb_memo_scan_28);
+      DELETE FROM erb_memo_individuals_is_spouse_of_as_subject_count WHERE id IN (SELECT id FROM erb_memo_scan_29);
+      DELETE FROM erb_memo_individuals_is_spouse_of_as_subject_count WHERE id IN (SELECT id FROM erb_memo_scan_30);
     END IF;
   END IF;
   -- is_parent_of_links.is_parent_of_meets_is_spouse_of_count: narrowed to its own rows and the rows that reach a touched row: is_parent_of_links.(subject,object) -> is_spouse_of_links; is_parent_of_links.(subject,object) -> is_spouse_of_links.(reasoning) -> reasoning; is_parent_of_links.(subject,object) -> is_spouse_of_links.(subject,object) -> is_spouse_of_links; is_parent_of_links.(subject,object) -> is_spouse_of_links.(subject,object) -> is_spouse_of_links.(reasoning) -> reasoning
@@ -5096,35 +5366,35 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('is_parent_of_links', 'is_spouse_of_links', 'reasoning')) THEN
       DELETE FROM erb_memo_is_parent_of_links_is_parent_of_meets_is_spouse_of_count;
     ELSE
-      IF NOT scan_30 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_30 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_30;
-        INSERT INTO erb_memo_scan_30 SELECT t.is_parent_of_links_id::text FROM is_parent_of_links t WHERE COALESCE(t.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_spouse_of_links' AND col = 'subject'), false) AND COALESCE(t.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_spouse_of_links' AND col = 'object'), false);
-        scan_30 := true;
+      IF NOT scan_38 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_38 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_38;
+        INSERT INTO erb_memo_scan_38 SELECT t.is_parent_of_links_id::text FROM is_parent_of_links t WHERE COALESCE(t.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_spouse_of_links' AND col = 'subject'), false) AND COALESCE(t.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_spouse_of_links' AND col = 'object'), false);
+        scan_38 := true;
       END IF;
-      IF NOT scan_31 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_31 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_31;
-        INSERT INTO erb_memo_scan_31 SELECT t.is_parent_of_links_id::text FROM is_parent_of_links t WHERE COALESCE(t.subject::text IN (SELECT g0.subject::text FROM is_spouse_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false) AND COALESCE(t.object::text IN (SELECT g0.object::text FROM is_spouse_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false);
-        scan_31 := true;
+      IF NOT scan_39 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_39 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_39;
+        INSERT INTO erb_memo_scan_39 SELECT t.is_parent_of_links_id::text FROM is_parent_of_links t WHERE COALESCE(t.subject::text IN (SELECT g0.subject::text FROM is_spouse_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false) AND COALESCE(t.object::text IN (SELECT g0.object::text FROM is_spouse_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false);
+        scan_39 := true;
       END IF;
-      IF NOT scan_32 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_32 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_32;
-        INSERT INTO erb_memo_scan_32 SELECT t.is_parent_of_links_id::text FROM is_parent_of_links t WHERE COALESCE(t.subject::text IN (SELECT g0.subject::text FROM is_spouse_of_links g0 WHERE COALESCE(g0.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_spouse_of_links' AND col = 'object'), false) AND COALESCE(g0.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_spouse_of_links' AND col = 'subject'), false)), false) AND COALESCE(t.object::text IN (SELECT g0.object::text FROM is_spouse_of_links g0 WHERE COALESCE(g0.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_spouse_of_links' AND col = 'object'), false) AND COALESCE(g0.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_spouse_of_links' AND col = 'subject'), false)), false);
-        scan_32 := true;
+      IF NOT scan_40 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_40 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_40;
+        INSERT INTO erb_memo_scan_40 SELECT t.is_parent_of_links_id::text FROM is_parent_of_links t WHERE COALESCE(t.subject::text IN (SELECT g0.subject::text FROM is_spouse_of_links g0 WHERE COALESCE(g0.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_spouse_of_links' AND col = 'object'), false) AND COALESCE(g0.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_spouse_of_links' AND col = 'subject'), false)), false) AND COALESCE(t.object::text IN (SELECT g0.object::text FROM is_spouse_of_links g0 WHERE COALESCE(g0.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_spouse_of_links' AND col = 'object'), false) AND COALESCE(g0.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_spouse_of_links' AND col = 'subject'), false)), false);
+        scan_40 := true;
       END IF;
-      IF NOT scan_33 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_33 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_33;
-        INSERT INTO erb_memo_scan_33 SELECT t.is_parent_of_links_id::text FROM is_parent_of_links t WHERE COALESCE(t.subject::text IN (SELECT g0.subject::text FROM is_spouse_of_links g0 WHERE COALESCE(g0.subject::text IN (SELECT g1.object::text FROM is_spouse_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false) AND COALESCE(g0.object::text IN (SELECT g1.subject::text FROM is_spouse_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false)), false) AND COALESCE(t.object::text IN (SELECT g0.object::text FROM is_spouse_of_links g0 WHERE COALESCE(g0.subject::text IN (SELECT g1.object::text FROM is_spouse_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false) AND COALESCE(g0.object::text IN (SELECT g1.subject::text FROM is_spouse_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false)), false);
-        scan_33 := true;
+      IF NOT scan_41 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_41 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_41;
+        INSERT INTO erb_memo_scan_41 SELECT t.is_parent_of_links_id::text FROM is_parent_of_links t WHERE COALESCE(t.subject::text IN (SELECT g0.subject::text FROM is_spouse_of_links g0 WHERE COALESCE(g0.subject::text IN (SELECT g1.object::text FROM is_spouse_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false) AND COALESCE(g0.object::text IN (SELECT g1.subject::text FROM is_spouse_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false)), false) AND COALESCE(t.object::text IN (SELECT g0.object::text FROM is_spouse_of_links g0 WHERE COALESCE(g0.subject::text IN (SELECT g1.object::text FROM is_spouse_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false) AND COALESCE(g0.object::text IN (SELECT g1.subject::text FROM is_spouse_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false)), false);
+        scan_41 := true;
       END IF;
       DELETE FROM erb_memo_is_parent_of_links_is_parent_of_meets_is_spouse_of_count WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'is_parent_of_links_id');
-      DELETE FROM erb_memo_is_parent_of_links_is_parent_of_meets_is_spouse_of_count WHERE id IN (SELECT id FROM erb_memo_scan_30);
-      DELETE FROM erb_memo_is_parent_of_links_is_parent_of_meets_is_spouse_of_count WHERE id IN (SELECT id FROM erb_memo_scan_31);
-      DELETE FROM erb_memo_is_parent_of_links_is_parent_of_meets_is_spouse_of_count WHERE id IN (SELECT id FROM erb_memo_scan_32);
-      DELETE FROM erb_memo_is_parent_of_links_is_parent_of_meets_is_spouse_of_count WHERE id IN (SELECT id FROM erb_memo_scan_33);
+      DELETE FROM erb_memo_is_parent_of_links_is_parent_of_meets_is_spouse_of_count WHERE id IN (SELECT id FROM erb_memo_scan_38);
+      DELETE FROM erb_memo_is_parent_of_links_is_parent_of_meets_is_spouse_of_count WHERE id IN (SELECT id FROM erb_memo_scan_39);
+      DELETE FROM erb_memo_is_parent_of_links_is_parent_of_meets_is_spouse_of_count WHERE id IN (SELECT id FROM erb_memo_scan_40);
+      DELETE FROM erb_memo_is_parent_of_links_is_parent_of_meets_is_spouse_of_count WHERE id IN (SELECT id FROM erb_memo_scan_41);
     END IF;
   END IF;
   -- is_spouse_of_links.is_spouse_of_is_concluded: narrowed to its own rows and the rows that reach a touched row: is_spouse_of_links.(reasoning) -> reasoning; is_spouse_of_links.(subject,object) -> is_spouse_of_links; is_spouse_of_links.(subject,object) -> is_spouse_of_links.(reasoning) -> reasoning
@@ -5133,28 +5403,28 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('is_spouse_of_links', 'reasoning')) THEN
       DELETE FROM erb_memo_is_spouse_of_links_is_spouse_of_is_concluded;
     ELSE
-      IF NOT scan_36 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_36 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_36;
-        INSERT INTO erb_memo_scan_36 SELECT t.is_spouse_of_links_id::text FROM is_spouse_of_links t WHERE t.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
-        scan_36 := true;
+      IF NOT scan_49 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_49 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_49;
+        INSERT INTO erb_memo_scan_49 SELECT t.is_spouse_of_links_id::text FROM is_spouse_of_links t WHERE t.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
+        scan_49 := true;
       END IF;
-      IF NOT scan_37 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_37 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_37;
-        INSERT INTO erb_memo_scan_37 SELECT t.is_spouse_of_links_id::text FROM is_spouse_of_links t WHERE COALESCE(t.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_spouse_of_links' AND col = 'object'), false) AND COALESCE(t.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_spouse_of_links' AND col = 'subject'), false);
-        scan_37 := true;
+      IF NOT scan_50 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_50 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_50;
+        INSERT INTO erb_memo_scan_50 SELECT t.is_spouse_of_links_id::text FROM is_spouse_of_links t WHERE COALESCE(t.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_spouse_of_links' AND col = 'object'), false) AND COALESCE(t.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_spouse_of_links' AND col = 'subject'), false);
+        scan_50 := true;
       END IF;
-      IF NOT scan_38 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_38 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_38;
-        INSERT INTO erb_memo_scan_38 SELECT t.is_spouse_of_links_id::text FROM is_spouse_of_links t WHERE COALESCE(t.subject::text IN (SELECT g0.object::text FROM is_spouse_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false) AND COALESCE(t.object::text IN (SELECT g0.subject::text FROM is_spouse_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false);
-        scan_38 := true;
+      IF NOT scan_51 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_51 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_51;
+        INSERT INTO erb_memo_scan_51 SELECT t.is_spouse_of_links_id::text FROM is_spouse_of_links t WHERE COALESCE(t.subject::text IN (SELECT g0.object::text FROM is_spouse_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false) AND COALESCE(t.object::text IN (SELECT g0.subject::text FROM is_spouse_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false);
+        scan_51 := true;
       END IF;
       DELETE FROM erb_memo_is_spouse_of_links_is_spouse_of_is_concluded WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_spouse_of_links' AND col = 'is_spouse_of_links_id');
-      DELETE FROM erb_memo_is_spouse_of_links_is_spouse_of_is_concluded WHERE id IN (SELECT id FROM erb_memo_scan_36);
-      DELETE FROM erb_memo_is_spouse_of_links_is_spouse_of_is_concluded WHERE id IN (SELECT id FROM erb_memo_scan_37);
-      DELETE FROM erb_memo_is_spouse_of_links_is_spouse_of_is_concluded WHERE id IN (SELECT id FROM erb_memo_scan_38);
+      DELETE FROM erb_memo_is_spouse_of_links_is_spouse_of_is_concluded WHERE id IN (SELECT id FROM erb_memo_scan_49);
+      DELETE FROM erb_memo_is_spouse_of_links_is_spouse_of_is_concluded WHERE id IN (SELECT id FROM erb_memo_scan_50);
+      DELETE FROM erb_memo_is_spouse_of_links_is_spouse_of_is_concluded WHERE id IN (SELECT id FROM erb_memo_scan_51);
     END IF;
   END IF;
   -- is_spouse_of_links.subject_label: narrowed to its own rows and the rows that reach a touched row: is_spouse_of_links.(subject) -> individuals
@@ -5163,14 +5433,14 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('individuals', 'is_spouse_of_links')) THEN
       DELETE FROM erb_memo_is_spouse_of_links_subject_label;
     ELSE
-      IF NOT scan_39 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_39 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_39;
-        INSERT INTO erb_memo_scan_39 SELECT t.is_spouse_of_links_id::text FROM is_spouse_of_links t WHERE t.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'individuals' AND col = 'individual_id');
-        scan_39 := true;
+      IF NOT scan_52 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_52 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_52;
+        INSERT INTO erb_memo_scan_52 SELECT t.is_spouse_of_links_id::text FROM is_spouse_of_links t WHERE t.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'individuals' AND col = 'individual_id');
+        scan_52 := true;
       END IF;
       DELETE FROM erb_memo_is_spouse_of_links_subject_label WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_spouse_of_links' AND col = 'is_spouse_of_links_id');
-      DELETE FROM erb_memo_is_spouse_of_links_subject_label WHERE id IN (SELECT id FROM erb_memo_scan_39);
+      DELETE FROM erb_memo_is_spouse_of_links_subject_label WHERE id IN (SELECT id FROM erb_memo_scan_52);
     END IF;
   END IF;
   -- is_spouse_of_links.object_label: narrowed to its own rows and the rows that reach a touched row: is_spouse_of_links.(object) -> individuals
@@ -5179,14 +5449,14 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('individuals', 'is_spouse_of_links')) THEN
       DELETE FROM erb_memo_is_spouse_of_links_object_label;
     ELSE
-      IF NOT scan_40 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_40 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_40;
-        INSERT INTO erb_memo_scan_40 SELECT t.is_spouse_of_links_id::text FROM is_spouse_of_links t WHERE t.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'individuals' AND col = 'individual_id');
-        scan_40 := true;
+      IF NOT scan_53 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_53 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_53;
+        INSERT INTO erb_memo_scan_53 SELECT t.is_spouse_of_links_id::text FROM is_spouse_of_links t WHERE t.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'individuals' AND col = 'individual_id');
+        scan_53 := true;
       END IF;
       DELETE FROM erb_memo_is_spouse_of_links_object_label WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_spouse_of_links' AND col = 'is_spouse_of_links_id');
-      DELETE FROM erb_memo_is_spouse_of_links_object_label WHERE id IN (SELECT id FROM erb_memo_scan_40);
+      DELETE FROM erb_memo_is_spouse_of_links_object_label WHERE id IN (SELECT id FROM erb_memo_scan_53);
     END IF;
   END IF;
   -- attends_links.attends_is_in: narrowed to its own rows and the rows that reach a touched row: attends_links.(reasoning) -> reasoning
@@ -5195,14 +5465,14 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('attends_links', 'reasoning')) THEN
       DELETE FROM erb_memo_attends_links_attends_is_in;
     ELSE
-      IF NOT scan_41 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_41 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_41;
-        INSERT INTO erb_memo_scan_41 SELECT t.attends_links_id::text FROM attends_links t WHERE t.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
-        scan_41 := true;
+      IF NOT scan_54 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_54 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_54;
+        INSERT INTO erb_memo_scan_54 SELECT t.attends_links_id::text FROM attends_links t WHERE t.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
+        scan_54 := true;
       END IF;
       DELETE FROM erb_memo_attends_links_attends_is_in WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'attends_links' AND col = 'attends_links_id');
-      DELETE FROM erb_memo_attends_links_attends_is_in WHERE id IN (SELECT id FROM erb_memo_scan_41);
+      DELETE FROM erb_memo_attends_links_attends_is_in WHERE id IN (SELECT id FROM erb_memo_scan_54);
     END IF;
   END IF;
   -- attends_links.attends_holds: narrowed to its own rows and the rows that reach a touched row: attends_links.(reasoning) -> reasoning
@@ -5211,14 +5481,14 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('attends_links', 'reasoning')) THEN
       DELETE FROM erb_memo_attends_links_attends_holds;
     ELSE
-      IF NOT scan_41 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_41 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_41;
-        INSERT INTO erb_memo_scan_41 SELECT t.attends_links_id::text FROM attends_links t WHERE t.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
-        scan_41 := true;
+      IF NOT scan_54 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_54 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_54;
+        INSERT INTO erb_memo_scan_54 SELECT t.attends_links_id::text FROM attends_links t WHERE t.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
+        scan_54 := true;
       END IF;
       DELETE FROM erb_memo_attends_links_attends_holds WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'attends_links' AND col = 'attends_links_id');
-      DELETE FROM erb_memo_attends_links_attends_holds WHERE id IN (SELECT id FROM erb_memo_scan_41);
+      DELETE FROM erb_memo_attends_links_attends_holds WHERE id IN (SELECT id FROM erb_memo_scan_54);
     END IF;
   END IF;
   -- individuals.attends_as_object_count: narrowed to its own rows and the rows that reach a touched row: individuals.(individual_id) -> attends_links; individuals.(individual_id) -> attends_links.(reasoning) -> reasoning
@@ -5506,35 +5776,35 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('attends_links', 'individuals', 'reasoning')) THEN
       DELETE FROM erb_memo_attends_links_subject_is_student;
     ELSE
-      IF NOT scan_42 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_42 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_42;
-        INSERT INTO erb_memo_scan_42 SELECT t.attends_links_id::text FROM attends_links t WHERE t.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'individuals' AND col = 'individual_id');
-        scan_42 := true;
+      IF NOT scan_55 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_55 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_55;
+        INSERT INTO erb_memo_scan_55 SELECT t.attends_links_id::text FROM attends_links t WHERE t.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'individuals' AND col = 'individual_id');
+        scan_55 := true;
       END IF;
-      IF NOT scan_43 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_43 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_43;
-        INSERT INTO erb_memo_scan_43 SELECT t.attends_links_id::text FROM attends_links t WHERE t.subject::text IN (SELECT g0.individual_id::text FROM individuals g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'));
-        scan_43 := true;
+      IF NOT scan_56 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_56 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_56;
+        INSERT INTO erb_memo_scan_56 SELECT t.attends_links_id::text FROM attends_links t WHERE t.subject::text IN (SELECT g0.individual_id::text FROM individuals g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'));
+        scan_56 := true;
       END IF;
-      IF NOT scan_44 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_44 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_44;
-        INSERT INTO erb_memo_scan_44 SELECT t.attends_links_id::text FROM attends_links t WHERE t.subject::text IN (SELECT g0.individual_id::text FROM individuals g0 WHERE g0.individual_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'attends_links' AND col = 'subject'));
-        scan_44 := true;
+      IF NOT scan_57 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_57 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_57;
+        INSERT INTO erb_memo_scan_57 SELECT t.attends_links_id::text FROM attends_links t WHERE t.subject::text IN (SELECT g0.individual_id::text FROM individuals g0 WHERE g0.individual_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'attends_links' AND col = 'subject'));
+        scan_57 := true;
       END IF;
-      IF NOT scan_45 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_45 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_45;
-        INSERT INTO erb_memo_scan_45 SELECT t.attends_links_id::text FROM attends_links t WHERE t.subject::text IN (SELECT g0.individual_id::text FROM individuals g0 WHERE g0.individual_id::text IN (SELECT g1.subject::text FROM attends_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')));
-        scan_45 := true;
+      IF NOT scan_58 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_58 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_58;
+        INSERT INTO erb_memo_scan_58 SELECT t.attends_links_id::text FROM attends_links t WHERE t.subject::text IN (SELECT g0.individual_id::text FROM individuals g0 WHERE g0.individual_id::text IN (SELECT g1.subject::text FROM attends_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')));
+        scan_58 := true;
       END IF;
       DELETE FROM erb_memo_attends_links_subject_is_student WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'attends_links' AND col = 'attends_links_id');
-      DELETE FROM erb_memo_attends_links_subject_is_student WHERE id IN (SELECT id FROM erb_memo_scan_42);
-      DELETE FROM erb_memo_attends_links_subject_is_student WHERE id IN (SELECT id FROM erb_memo_scan_43);
-      DELETE FROM erb_memo_attends_links_subject_is_student WHERE id IN (SELECT id FROM erb_memo_scan_44);
-      DELETE FROM erb_memo_attends_links_subject_is_student WHERE id IN (SELECT id FROM erb_memo_scan_45);
+      DELETE FROM erb_memo_attends_links_subject_is_student WHERE id IN (SELECT id FROM erb_memo_scan_55);
+      DELETE FROM erb_memo_attends_links_subject_is_student WHERE id IN (SELECT id FROM erb_memo_scan_56);
+      DELETE FROM erb_memo_attends_links_subject_is_student WHERE id IN (SELECT id FROM erb_memo_scan_57);
+      DELETE FROM erb_memo_attends_links_subject_is_student WHERE id IN (SELECT id FROM erb_memo_scan_58);
     END IF;
   END IF;
   -- individuals.big_school_count: narrowed to its own rows and the rows that reach a touched row: individuals.(individual_id) -> attends_links; individuals.(individual_id) -> attends_links.(reasoning) -> reasoning; individuals.(individual_id) -> attends_links.(subject) -> individuals; individuals.(individual_id) -> attends_links.(subject) -> individuals.(reasoning) -> reasoning; individuals.(individual_id) -> attends_links.(subject) -> individuals.(individual_id) -> attends_links; individuals.(individual_id) -> attends_links.(subject) -> individuals.(individual_id) -> attends_links.(reasoning) -> reasoning
@@ -5652,63 +5922,63 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('attends_links', 'individuals', 'reasoning')) THEN
       DELETE FROM erb_memo_attends_links_object_is_big_school;
     ELSE
-      IF NOT scan_46 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_46 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_46;
-        INSERT INTO erb_memo_scan_46 SELECT t.attends_links_id::text FROM attends_links t WHERE t.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'individuals' AND col = 'individual_id');
-        scan_46 := true;
+      IF NOT scan_59 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_59 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_59;
+        INSERT INTO erb_memo_scan_59 SELECT t.attends_links_id::text FROM attends_links t WHERE t.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'individuals' AND col = 'individual_id');
+        scan_59 := true;
       END IF;
-      IF NOT scan_47 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_47 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_47;
-        INSERT INTO erb_memo_scan_47 SELECT t.attends_links_id::text FROM attends_links t WHERE t.object::text IN (SELECT g0.individual_id::text FROM individuals g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'));
-        scan_47 := true;
+      IF NOT scan_60 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_60 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_60;
+        INSERT INTO erb_memo_scan_60 SELECT t.attends_links_id::text FROM attends_links t WHERE t.object::text IN (SELECT g0.individual_id::text FROM individuals g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'));
+        scan_60 := true;
       END IF;
-      IF NOT scan_48 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_48 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_48;
-        INSERT INTO erb_memo_scan_48 SELECT t.attends_links_id::text FROM attends_links t WHERE t.object::text IN (SELECT g0.individual_id::text FROM individuals g0 WHERE g0.individual_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'attends_links' AND col = 'object'));
-        scan_48 := true;
+      IF NOT scan_61 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_61 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_61;
+        INSERT INTO erb_memo_scan_61 SELECT t.attends_links_id::text FROM attends_links t WHERE t.object::text IN (SELECT g0.individual_id::text FROM individuals g0 WHERE g0.individual_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'attends_links' AND col = 'object'));
+        scan_61 := true;
       END IF;
-      IF NOT scan_49 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_49 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_49;
-        INSERT INTO erb_memo_scan_49 SELECT t.attends_links_id::text FROM attends_links t WHERE t.object::text IN (SELECT g0.individual_id::text FROM individuals g0 WHERE g0.individual_id::text IN (SELECT g1.object::text FROM attends_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')));
-        scan_49 := true;
+      IF NOT scan_62 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_62 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_62;
+        INSERT INTO erb_memo_scan_62 SELECT t.attends_links_id::text FROM attends_links t WHERE t.object::text IN (SELECT g0.individual_id::text FROM individuals g0 WHERE g0.individual_id::text IN (SELECT g1.object::text FROM attends_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')));
+        scan_62 := true;
       END IF;
-      IF NOT scan_50 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_50 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_50;
-        INSERT INTO erb_memo_scan_50 SELECT t.attends_links_id::text FROM attends_links t WHERE t.object::text IN (SELECT g0.individual_id::text FROM individuals g0 WHERE g0.individual_id::text IN (SELECT g1.object::text FROM attends_links g1 WHERE g1.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'individuals' AND col = 'individual_id')));
-        scan_50 := true;
+      IF NOT scan_63 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_63 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_63;
+        INSERT INTO erb_memo_scan_63 SELECT t.attends_links_id::text FROM attends_links t WHERE t.object::text IN (SELECT g0.individual_id::text FROM individuals g0 WHERE g0.individual_id::text IN (SELECT g1.object::text FROM attends_links g1 WHERE g1.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'individuals' AND col = 'individual_id')));
+        scan_63 := true;
       END IF;
-      IF NOT scan_51 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_51 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_51;
-        INSERT INTO erb_memo_scan_51 SELECT t.attends_links_id::text FROM attends_links t WHERE t.object::text IN (SELECT g0.individual_id::text FROM individuals g0 WHERE g0.individual_id::text IN (SELECT g1.object::text FROM attends_links g1 WHERE g1.subject::text IN (SELECT g2.individual_id::text FROM individuals g2 WHERE g2.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'))));
-        scan_51 := true;
+      IF NOT scan_64 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_64 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_64;
+        INSERT INTO erb_memo_scan_64 SELECT t.attends_links_id::text FROM attends_links t WHERE t.object::text IN (SELECT g0.individual_id::text FROM individuals g0 WHERE g0.individual_id::text IN (SELECT g1.object::text FROM attends_links g1 WHERE g1.subject::text IN (SELECT g2.individual_id::text FROM individuals g2 WHERE g2.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'))));
+        scan_64 := true;
       END IF;
-      IF NOT scan_52 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_52 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_52;
-        INSERT INTO erb_memo_scan_52 SELECT t.attends_links_id::text FROM attends_links t WHERE t.object::text IN (SELECT g0.individual_id::text FROM individuals g0 WHERE g0.individual_id::text IN (SELECT g1.object::text FROM attends_links g1 WHERE g1.subject::text IN (SELECT g2.individual_id::text FROM individuals g2 WHERE g2.individual_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'attends_links' AND col = 'subject'))));
-        scan_52 := true;
+      IF NOT scan_65 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_65 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_65;
+        INSERT INTO erb_memo_scan_65 SELECT t.attends_links_id::text FROM attends_links t WHERE t.object::text IN (SELECT g0.individual_id::text FROM individuals g0 WHERE g0.individual_id::text IN (SELECT g1.object::text FROM attends_links g1 WHERE g1.subject::text IN (SELECT g2.individual_id::text FROM individuals g2 WHERE g2.individual_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'attends_links' AND col = 'subject'))));
+        scan_65 := true;
       END IF;
-      IF NOT scan_53 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_53 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_53;
-        INSERT INTO erb_memo_scan_53 SELECT t.attends_links_id::text FROM attends_links t WHERE t.object::text IN (SELECT g0.individual_id::text FROM individuals g0 WHERE g0.individual_id::text IN (SELECT g1.object::text FROM attends_links g1 WHERE g1.subject::text IN (SELECT g2.individual_id::text FROM individuals g2 WHERE g2.individual_id::text IN (SELECT g3.subject::text FROM attends_links g3 WHERE g3.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')))));
-        scan_53 := true;
+      IF NOT scan_66 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_66 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_66;
+        INSERT INTO erb_memo_scan_66 SELECT t.attends_links_id::text FROM attends_links t WHERE t.object::text IN (SELECT g0.individual_id::text FROM individuals g0 WHERE g0.individual_id::text IN (SELECT g1.object::text FROM attends_links g1 WHERE g1.subject::text IN (SELECT g2.individual_id::text FROM individuals g2 WHERE g2.individual_id::text IN (SELECT g3.subject::text FROM attends_links g3 WHERE g3.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')))));
+        scan_66 := true;
       END IF;
       DELETE FROM erb_memo_attends_links_object_is_big_school WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'attends_links' AND col = 'attends_links_id');
-      DELETE FROM erb_memo_attends_links_object_is_big_school WHERE id IN (SELECT id FROM erb_memo_scan_46);
-      DELETE FROM erb_memo_attends_links_object_is_big_school WHERE id IN (SELECT id FROM erb_memo_scan_47);
-      DELETE FROM erb_memo_attends_links_object_is_big_school WHERE id IN (SELECT id FROM erb_memo_scan_48);
-      DELETE FROM erb_memo_attends_links_object_is_big_school WHERE id IN (SELECT id FROM erb_memo_scan_49);
-      DELETE FROM erb_memo_attends_links_object_is_big_school WHERE id IN (SELECT id FROM erb_memo_scan_50);
-      DELETE FROM erb_memo_attends_links_object_is_big_school WHERE id IN (SELECT id FROM erb_memo_scan_51);
-      DELETE FROM erb_memo_attends_links_object_is_big_school WHERE id IN (SELECT id FROM erb_memo_scan_52);
-      DELETE FROM erb_memo_attends_links_object_is_big_school WHERE id IN (SELECT id FROM erb_memo_scan_53);
+      DELETE FROM erb_memo_attends_links_object_is_big_school WHERE id IN (SELECT id FROM erb_memo_scan_59);
+      DELETE FROM erb_memo_attends_links_object_is_big_school WHERE id IN (SELECT id FROM erb_memo_scan_60);
+      DELETE FROM erb_memo_attends_links_object_is_big_school WHERE id IN (SELECT id FROM erb_memo_scan_61);
+      DELETE FROM erb_memo_attends_links_object_is_big_school WHERE id IN (SELECT id FROM erb_memo_scan_62);
+      DELETE FROM erb_memo_attends_links_object_is_big_school WHERE id IN (SELECT id FROM erb_memo_scan_63);
+      DELETE FROM erb_memo_attends_links_object_is_big_school WHERE id IN (SELECT id FROM erb_memo_scan_64);
+      DELETE FROM erb_memo_attends_links_object_is_big_school WHERE id IN (SELECT id FROM erb_memo_scan_65);
+      DELETE FROM erb_memo_attends_links_object_is_big_school WHERE id IN (SELECT id FROM erb_memo_scan_66);
     END IF;
   END IF;
   -- individuals.big_school_student_count: narrowed to its own rows and the rows that reach a touched row: individuals.(individual_id) -> attends_links; individuals.(individual_id) -> attends_links.(reasoning) -> reasoning; individuals.(individual_id) -> attends_links.(object) -> individuals; individuals.(individual_id) -> attends_links.(object) -> individuals.(reasoning) -> reasoning; individuals.(individual_id) -> attends_links.(object) -> individuals.(individual_id) -> attends_links; individuals.(individual_id) -> attends_links.(object) -> individuals.(individual_id) -> attends_links.(reasoning) -> reasoning; individuals.(individual_id) -> attends_links.(object) -> individuals.(individual_id) -> attends_links.(subject) -> individuals; individuals.(individual_id) -> attends_links.(object) -> individuals.(individual_id) -> attends_links.(subject) -> individuals.(reasoning) -> reasoning; individuals.(individual_id) -> attends_links.(object) -> individuals.(individual_id) -> attends_links.(subject) -> individuals.(individual_id) -> attends_links; individuals.(individual_id) -> attends_links.(object) -> individuals.(individual_id) -> attends_links.(subject) -> individuals.(individual_id) -> attends_links.(reasoning) -> reasoning
@@ -5882,14 +6152,14 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('attends_links', 'reasoning')) THEN
       DELETE FROM erb_memo_attends_links_attends_is_concluded;
     ELSE
-      IF NOT scan_41 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_41 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_41;
-        INSERT INTO erb_memo_scan_41 SELECT t.attends_links_id::text FROM attends_links t WHERE t.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
-        scan_41 := true;
+      IF NOT scan_54 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_54 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_54;
+        INSERT INTO erb_memo_scan_54 SELECT t.attends_links_id::text FROM attends_links t WHERE t.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
+        scan_54 := true;
       END IF;
       DELETE FROM erb_memo_attends_links_attends_is_concluded WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'attends_links' AND col = 'attends_links_id');
-      DELETE FROM erb_memo_attends_links_attends_is_concluded WHERE id IN (SELECT id FROM erb_memo_scan_41);
+      DELETE FROM erb_memo_attends_links_attends_is_concluded WHERE id IN (SELECT id FROM erb_memo_scan_54);
     END IF;
   END IF;
   -- attends_links.subject_label: narrowed to its own rows and the rows that reach a touched row: attends_links.(subject) -> individuals
@@ -5898,14 +6168,14 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('attends_links', 'individuals')) THEN
       DELETE FROM erb_memo_attends_links_subject_label;
     ELSE
-      IF NOT scan_42 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_42 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_42;
-        INSERT INTO erb_memo_scan_42 SELECT t.attends_links_id::text FROM attends_links t WHERE t.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'individuals' AND col = 'individual_id');
-        scan_42 := true;
+      IF NOT scan_55 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_55 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_55;
+        INSERT INTO erb_memo_scan_55 SELECT t.attends_links_id::text FROM attends_links t WHERE t.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'individuals' AND col = 'individual_id');
+        scan_55 := true;
       END IF;
       DELETE FROM erb_memo_attends_links_subject_label WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'attends_links' AND col = 'attends_links_id');
-      DELETE FROM erb_memo_attends_links_subject_label WHERE id IN (SELECT id FROM erb_memo_scan_42);
+      DELETE FROM erb_memo_attends_links_subject_label WHERE id IN (SELECT id FROM erb_memo_scan_55);
     END IF;
   END IF;
   -- attends_links.object_label: narrowed to its own rows and the rows that reach a touched row: attends_links.(object) -> individuals
@@ -5914,168 +6184,14 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('attends_links', 'individuals')) THEN
       DELETE FROM erb_memo_attends_links_object_label;
     ELSE
-      IF NOT scan_46 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_46 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_46;
-        INSERT INTO erb_memo_scan_46 SELECT t.attends_links_id::text FROM attends_links t WHERE t.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'individuals' AND col = 'individual_id');
-        scan_46 := true;
+      IF NOT scan_59 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_59 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_59;
+        INSERT INTO erb_memo_scan_59 SELECT t.attends_links_id::text FROM attends_links t WHERE t.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'individuals' AND col = 'individual_id');
+        scan_59 := true;
       END IF;
       DELETE FROM erb_memo_attends_links_object_label WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'attends_links' AND col = 'attends_links_id');
-      DELETE FROM erb_memo_attends_links_object_label WHERE id IN (SELECT id FROM erb_memo_scan_46);
-    END IF;
-  END IF;
-  -- is_friend_of_links.is_friend_of_is_in: narrowed to its own rows and the rows that reach a touched row: is_friend_of_links.(reasoning) -> reasoning
-  IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE tbl IN ('is_friend_of_links', 'reasoning')) THEN
-    INSERT INTO erb_memo_pending(tag) VALUES ('is_friend_of_links.is_friend_of_is_in') ON CONFLICT DO NOTHING;
-    IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('is_friend_of_links', 'reasoning')) THEN
-      DELETE FROM erb_memo_is_friend_of_links_is_friend_of_is_in;
-    ELSE
-      IF NOT scan_54 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_54 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_54;
-        INSERT INTO erb_memo_scan_54 SELECT t.is_friend_of_links_id::text FROM is_friend_of_links t WHERE t.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
-        scan_54 := true;
-      END IF;
-      DELETE FROM erb_memo_is_friend_of_links_is_friend_of_is_in WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_friend_of_links' AND col = 'is_friend_of_links_id');
-      DELETE FROM erb_memo_is_friend_of_links_is_friend_of_is_in WHERE id IN (SELECT id FROM erb_memo_scan_54);
-    END IF;
-  END IF;
-  -- is_friend_of_links.symmetric_is_on: narrowed to its own rows and the rows that reach a touched row: is_friend_of_links.(reasoning) -> reasoning
-  IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE tbl IN ('is_friend_of_links', 'reasoning')) THEN
-    INSERT INTO erb_memo_pending(tag) VALUES ('is_friend_of_links.symmetric_is_on') ON CONFLICT DO NOTHING;
-    IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('is_friend_of_links', 'reasoning')) THEN
-      DELETE FROM erb_memo_is_friend_of_links_symmetric_is_on;
-    ELSE
-      IF NOT scan_54 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_54 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_54;
-        INSERT INTO erb_memo_scan_54 SELECT t.is_friend_of_links_id::text FROM is_friend_of_links t WHERE t.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
-        scan_54 := true;
-      END IF;
-      DELETE FROM erb_memo_is_friend_of_links_symmetric_is_on WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_friend_of_links' AND col = 'is_friend_of_links_id');
-      DELETE FROM erb_memo_is_friend_of_links_symmetric_is_on WHERE id IN (SELECT id FROM erb_memo_scan_54);
-    END IF;
-  END IF;
-  -- is_friend_of_links.is_friend_of_from_is_friend_of_links_reversed_count: narrowed to its own rows and the rows that reach a touched row: is_friend_of_links.(subject,object) -> is_friend_of_links; is_friend_of_links.(subject,object) -> is_friend_of_links.(reasoning) -> reasoning; is_friend_of_links.(reasoning) -> reasoning
-  IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE tbl IN ('is_friend_of_links', 'reasoning')) THEN
-    INSERT INTO erb_memo_pending(tag) VALUES ('is_friend_of_links.is_friend_of_from_is_friend_of_links_reversed_count') ON CONFLICT DO NOTHING;
-    IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('is_friend_of_links', 'reasoning')) THEN
-      DELETE FROM erb_memo_is_friend_of_links_is_friend_of_from_is_friend_of_links_reversed_count;
-    ELSE
-      IF NOT scan_55 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_55 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_55;
-        INSERT INTO erb_memo_scan_55 SELECT t.is_friend_of_links_id::text FROM is_friend_of_links t WHERE COALESCE(t.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_friend_of_links' AND col = 'object'), false) AND COALESCE(t.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_friend_of_links' AND col = 'subject'), false);
-        scan_55 := true;
-      END IF;
-      IF NOT scan_56 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_56 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_56;
-        INSERT INTO erb_memo_scan_56 SELECT t.is_friend_of_links_id::text FROM is_friend_of_links t WHERE COALESCE(t.subject::text IN (SELECT g0.object::text FROM is_friend_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false) AND COALESCE(t.object::text IN (SELECT g0.subject::text FROM is_friend_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false);
-        scan_56 := true;
-      END IF;
-      IF NOT scan_54 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_54 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_54;
-        INSERT INTO erb_memo_scan_54 SELECT t.is_friend_of_links_id::text FROM is_friend_of_links t WHERE t.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
-        scan_54 := true;
-      END IF;
-      DELETE FROM erb_memo_is_friend_of_links_is_friend_of_from_is_friend_of_links_reversed_count WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_friend_of_links' AND col = 'is_friend_of_links_id');
-      DELETE FROM erb_memo_is_friend_of_links_is_friend_of_from_is_friend_of_links_reversed_count WHERE id IN (SELECT id FROM erb_memo_scan_55);
-      DELETE FROM erb_memo_is_friend_of_links_is_friend_of_from_is_friend_of_links_reversed_count WHERE id IN (SELECT id FROM erb_memo_scan_56);
-      DELETE FROM erb_memo_is_friend_of_links_is_friend_of_from_is_friend_of_links_reversed_count WHERE id IN (SELECT id FROM erb_memo_scan_54);
-    END IF;
-  END IF;
-  -- is_friend_of_links.is_friend_of_holds: narrowed to its own rows and the rows that reach a touched row: is_friend_of_links.(reasoning) -> reasoning; is_friend_of_links.(subject,object) -> is_friend_of_links; is_friend_of_links.(subject,object) -> is_friend_of_links.(reasoning) -> reasoning
-  IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE tbl IN ('is_friend_of_links', 'reasoning')) THEN
-    INSERT INTO erb_memo_pending(tag) VALUES ('is_friend_of_links.is_friend_of_holds') ON CONFLICT DO NOTHING;
-    IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('is_friend_of_links', 'reasoning')) THEN
-      DELETE FROM erb_memo_is_friend_of_links_is_friend_of_holds;
-    ELSE
-      IF NOT scan_54 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_54 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_54;
-        INSERT INTO erb_memo_scan_54 SELECT t.is_friend_of_links_id::text FROM is_friend_of_links t WHERE t.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
-        scan_54 := true;
-      END IF;
-      IF NOT scan_55 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_55 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_55;
-        INSERT INTO erb_memo_scan_55 SELECT t.is_friend_of_links_id::text FROM is_friend_of_links t WHERE COALESCE(t.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_friend_of_links' AND col = 'object'), false) AND COALESCE(t.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_friend_of_links' AND col = 'subject'), false);
-        scan_55 := true;
-      END IF;
-      IF NOT scan_56 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_56 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_56;
-        INSERT INTO erb_memo_scan_56 SELECT t.is_friend_of_links_id::text FROM is_friend_of_links t WHERE COALESCE(t.subject::text IN (SELECT g0.object::text FROM is_friend_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false) AND COALESCE(t.object::text IN (SELECT g0.subject::text FROM is_friend_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false);
-        scan_56 := true;
-      END IF;
-      DELETE FROM erb_memo_is_friend_of_links_is_friend_of_holds WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_friend_of_links' AND col = 'is_friend_of_links_id');
-      DELETE FROM erb_memo_is_friend_of_links_is_friend_of_holds WHERE id IN (SELECT id FROM erb_memo_scan_54);
-      DELETE FROM erb_memo_is_friend_of_links_is_friend_of_holds WHERE id IN (SELECT id FROM erb_memo_scan_55);
-      DELETE FROM erb_memo_is_friend_of_links_is_friend_of_holds WHERE id IN (SELECT id FROM erb_memo_scan_56);
-    END IF;
-  END IF;
-  -- is_friend_of_links.is_friend_of_is_concluded: narrowed to its own rows and the rows that reach a touched row: is_friend_of_links.(reasoning) -> reasoning; is_friend_of_links.(subject,object) -> is_friend_of_links; is_friend_of_links.(subject,object) -> is_friend_of_links.(reasoning) -> reasoning
-  IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE tbl IN ('is_friend_of_links', 'reasoning')) THEN
-    INSERT INTO erb_memo_pending(tag) VALUES ('is_friend_of_links.is_friend_of_is_concluded') ON CONFLICT DO NOTHING;
-    IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('is_friend_of_links', 'reasoning')) THEN
-      DELETE FROM erb_memo_is_friend_of_links_is_friend_of_is_concluded;
-    ELSE
-      IF NOT scan_54 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_54 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_54;
-        INSERT INTO erb_memo_scan_54 SELECT t.is_friend_of_links_id::text FROM is_friend_of_links t WHERE t.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
-        scan_54 := true;
-      END IF;
-      IF NOT scan_55 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_55 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_55;
-        INSERT INTO erb_memo_scan_55 SELECT t.is_friend_of_links_id::text FROM is_friend_of_links t WHERE COALESCE(t.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_friend_of_links' AND col = 'object'), false) AND COALESCE(t.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_friend_of_links' AND col = 'subject'), false);
-        scan_55 := true;
-      END IF;
-      IF NOT scan_56 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_56 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_56;
-        INSERT INTO erb_memo_scan_56 SELECT t.is_friend_of_links_id::text FROM is_friend_of_links t WHERE COALESCE(t.subject::text IN (SELECT g0.object::text FROM is_friend_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false) AND COALESCE(t.object::text IN (SELECT g0.subject::text FROM is_friend_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false);
-        scan_56 := true;
-      END IF;
-      DELETE FROM erb_memo_is_friend_of_links_is_friend_of_is_concluded WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_friend_of_links' AND col = 'is_friend_of_links_id');
-      DELETE FROM erb_memo_is_friend_of_links_is_friend_of_is_concluded WHERE id IN (SELECT id FROM erb_memo_scan_54);
-      DELETE FROM erb_memo_is_friend_of_links_is_friend_of_is_concluded WHERE id IN (SELECT id FROM erb_memo_scan_55);
-      DELETE FROM erb_memo_is_friend_of_links_is_friend_of_is_concluded WHERE id IN (SELECT id FROM erb_memo_scan_56);
-    END IF;
-  END IF;
-  -- is_friend_of_links.subject_label: narrowed to its own rows and the rows that reach a touched row: is_friend_of_links.(subject) -> individuals
-  IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE tbl IN ('individuals', 'is_friend_of_links')) THEN
-    INSERT INTO erb_memo_pending(tag) VALUES ('is_friend_of_links.subject_label') ON CONFLICT DO NOTHING;
-    IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('individuals', 'is_friend_of_links')) THEN
-      DELETE FROM erb_memo_is_friend_of_links_subject_label;
-    ELSE
-      IF NOT scan_57 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_57 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_57;
-        INSERT INTO erb_memo_scan_57 SELECT t.is_friend_of_links_id::text FROM is_friend_of_links t WHERE t.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'individuals' AND col = 'individual_id');
-        scan_57 := true;
-      END IF;
-      DELETE FROM erb_memo_is_friend_of_links_subject_label WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_friend_of_links' AND col = 'is_friend_of_links_id');
-      DELETE FROM erb_memo_is_friend_of_links_subject_label WHERE id IN (SELECT id FROM erb_memo_scan_57);
-    END IF;
-  END IF;
-  -- is_friend_of_links.object_label: narrowed to its own rows and the rows that reach a touched row: is_friend_of_links.(object) -> individuals
-  IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE tbl IN ('individuals', 'is_friend_of_links')) THEN
-    INSERT INTO erb_memo_pending(tag) VALUES ('is_friend_of_links.object_label') ON CONFLICT DO NOTHING;
-    IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('individuals', 'is_friend_of_links')) THEN
-      DELETE FROM erb_memo_is_friend_of_links_object_label;
-    ELSE
-      IF NOT scan_58 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_58 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_58;
-        INSERT INTO erb_memo_scan_58 SELECT t.is_friend_of_links_id::text FROM is_friend_of_links t WHERE t.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'individuals' AND col = 'individual_id');
-        scan_58 := true;
-      END IF;
-      DELETE FROM erb_memo_is_friend_of_links_object_label WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_friend_of_links' AND col = 'is_friend_of_links_id');
-      DELETE FROM erb_memo_is_friend_of_links_object_label WHERE id IN (SELECT id FROM erb_memo_scan_58);
+      DELETE FROM erb_memo_attends_links_object_label WHERE id IN (SELECT id FROM erb_memo_scan_59);
     END IF;
   END IF;
   -- is_grandparent_of_links.is_grandparent_of_is_in: narrowed to its own rows and the rows that reach a touched row: is_grandparent_of_links.(reasoning) -> reasoning
@@ -6084,14 +6200,14 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('is_grandparent_of_links', 'reasoning')) THEN
       DELETE FROM erb_memo_is_grandparent_of_links_is_grandparent_of_is_in;
     ELSE
-      IF NOT scan_59 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_59 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_59;
-        INSERT INTO erb_memo_scan_59 SELECT t.is_grandparent_of_links_id::text FROM is_grandparent_of_links t WHERE t.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
-        scan_59 := true;
+      IF NOT scan_67 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_67 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_67;
+        INSERT INTO erb_memo_scan_67 SELECT t.is_grandparent_of_links_id::text FROM is_grandparent_of_links t WHERE t.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
+        scan_67 := true;
       END IF;
       DELETE FROM erb_memo_is_grandparent_of_links_is_grandparent_of_is_in WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_grandparent_of_links' AND col = 'is_grandparent_of_links_id');
-      DELETE FROM erb_memo_is_grandparent_of_links_is_grandparent_of_is_in WHERE id IN (SELECT id FROM erb_memo_scan_59);
+      DELETE FROM erb_memo_is_grandparent_of_links_is_grandparent_of_is_in WHERE id IN (SELECT id FROM erb_memo_scan_67);
     END IF;
   END IF;
   -- is_grandparent_of_links.subject_label: narrowed to its own rows and the rows that reach a touched row: is_grandparent_of_links.(subject) -> individuals
@@ -6100,14 +6216,14 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('individuals', 'is_grandparent_of_links')) THEN
       DELETE FROM erb_memo_is_grandparent_of_links_subject_label;
     ELSE
-      IF NOT scan_66 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_66 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_66;
-        INSERT INTO erb_memo_scan_66 SELECT t.is_grandparent_of_links_id::text FROM is_grandparent_of_links t WHERE t.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'individuals' AND col = 'individual_id');
-        scan_66 := true;
+      IF NOT scan_74 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_74 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_74;
+        INSERT INTO erb_memo_scan_74 SELECT t.is_grandparent_of_links_id::text FROM is_grandparent_of_links t WHERE t.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'individuals' AND col = 'individual_id');
+        scan_74 := true;
       END IF;
       DELETE FROM erb_memo_is_grandparent_of_links_subject_label WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_grandparent_of_links' AND col = 'is_grandparent_of_links_id');
-      DELETE FROM erb_memo_is_grandparent_of_links_subject_label WHERE id IN (SELECT id FROM erb_memo_scan_66);
+      DELETE FROM erb_memo_is_grandparent_of_links_subject_label WHERE id IN (SELECT id FROM erb_memo_scan_74);
     END IF;
   END IF;
   -- is_grandparent_of_links.object_label: narrowed to its own rows and the rows that reach a touched row: is_grandparent_of_links.(object) -> individuals
@@ -6116,14 +6232,14 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('individuals', 'is_grandparent_of_links')) THEN
       DELETE FROM erb_memo_is_grandparent_of_links_object_label;
     ELSE
-      IF NOT scan_67 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_67 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_67;
-        INSERT INTO erb_memo_scan_67 SELECT t.is_grandparent_of_links_id::text FROM is_grandparent_of_links t WHERE t.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'individuals' AND col = 'individual_id');
-        scan_67 := true;
+      IF NOT scan_75 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_75 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_75;
+        INSERT INTO erb_memo_scan_75 SELECT t.is_grandparent_of_links_id::text FROM is_grandparent_of_links t WHERE t.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'individuals' AND col = 'individual_id');
+        scan_75 := true;
       END IF;
       DELETE FROM erb_memo_is_grandparent_of_links_object_label WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_grandparent_of_links' AND col = 'is_grandparent_of_links_id');
-      DELETE FROM erb_memo_is_grandparent_of_links_object_label WHERE id IN (SELECT id FROM erb_memo_scan_67);
+      DELETE FROM erb_memo_is_grandparent_of_links_object_label WHERE id IN (SELECT id FROM erb_memo_scan_75);
     END IF;
   END IF;
   -- is_sibling_of_links.is_sibling_of_is_in: narrowed to its own rows and the rows that reach a touched row: is_sibling_of_links.(reasoning) -> reasoning
@@ -6132,14 +6248,14 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('is_sibling_of_links', 'reasoning')) THEN
       DELETE FROM erb_memo_is_sibling_of_links_is_sibling_of_is_in;
     ELSE
-      IF NOT scan_68 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_68 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_68;
-        INSERT INTO erb_memo_scan_68 SELECT t.is_sibling_of_links_id::text FROM is_sibling_of_links t WHERE t.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
-        scan_68 := true;
+      IF NOT scan_76 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_76 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_76;
+        INSERT INTO erb_memo_scan_76 SELECT t.is_sibling_of_links_id::text FROM is_sibling_of_links t WHERE t.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
+        scan_76 := true;
       END IF;
       DELETE FROM erb_memo_is_sibling_of_links_is_sibling_of_is_in WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_sibling_of_links' AND col = 'is_sibling_of_links_id');
-      DELETE FROM erb_memo_is_sibling_of_links_is_sibling_of_is_in WHERE id IN (SELECT id FROM erb_memo_scan_68);
+      DELETE FROM erb_memo_is_sibling_of_links_is_sibling_of_is_in WHERE id IN (SELECT id FROM erb_memo_scan_76);
     END IF;
   END IF;
   -- is_sibling_of_links.symmetric_is_on: narrowed to its own rows and the rows that reach a touched row: is_sibling_of_links.(reasoning) -> reasoning
@@ -6148,14 +6264,14 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('is_sibling_of_links', 'reasoning')) THEN
       DELETE FROM erb_memo_is_sibling_of_links_symmetric_is_on;
     ELSE
-      IF NOT scan_68 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_68 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_68;
-        INSERT INTO erb_memo_scan_68 SELECT t.is_sibling_of_links_id::text FROM is_sibling_of_links t WHERE t.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
-        scan_68 := true;
+      IF NOT scan_76 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_76 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_76;
+        INSERT INTO erb_memo_scan_76 SELECT t.is_sibling_of_links_id::text FROM is_sibling_of_links t WHERE t.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
+        scan_76 := true;
       END IF;
       DELETE FROM erb_memo_is_sibling_of_links_symmetric_is_on WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_sibling_of_links' AND col = 'is_sibling_of_links_id');
-      DELETE FROM erb_memo_is_sibling_of_links_symmetric_is_on WHERE id IN (SELECT id FROM erb_memo_scan_68);
+      DELETE FROM erb_memo_is_sibling_of_links_symmetric_is_on WHERE id IN (SELECT id FROM erb_memo_scan_76);
     END IF;
   END IF;
   -- is_sibling_of_links.is_sibling_of_from_is_sibling_of_links_reversed_count: narrowed to its own rows and the rows that reach a touched row: is_sibling_of_links.(subject,object) -> is_sibling_of_links; is_sibling_of_links.(subject,object) -> is_sibling_of_links.(reasoning) -> reasoning; is_sibling_of_links.(reasoning) -> reasoning
@@ -6164,28 +6280,28 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('is_sibling_of_links', 'reasoning')) THEN
       DELETE FROM erb_memo_is_sibling_of_links_is_sibling_of_from_is_sibling_of_links_reversed_count;
     ELSE
-      IF NOT scan_69 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_69 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_69;
-        INSERT INTO erb_memo_scan_69 SELECT t.is_sibling_of_links_id::text FROM is_sibling_of_links t WHERE COALESCE(t.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_sibling_of_links' AND col = 'object'), false) AND COALESCE(t.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_sibling_of_links' AND col = 'subject'), false);
-        scan_69 := true;
+      IF NOT scan_77 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_77 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_77;
+        INSERT INTO erb_memo_scan_77 SELECT t.is_sibling_of_links_id::text FROM is_sibling_of_links t WHERE COALESCE(t.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_sibling_of_links' AND col = 'object'), false) AND COALESCE(t.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_sibling_of_links' AND col = 'subject'), false);
+        scan_77 := true;
       END IF;
-      IF NOT scan_70 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_70 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_70;
-        INSERT INTO erb_memo_scan_70 SELECT t.is_sibling_of_links_id::text FROM is_sibling_of_links t WHERE COALESCE(t.subject::text IN (SELECT g0.object::text FROM is_sibling_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false) AND COALESCE(t.object::text IN (SELECT g0.subject::text FROM is_sibling_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false);
-        scan_70 := true;
+      IF NOT scan_78 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_78 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_78;
+        INSERT INTO erb_memo_scan_78 SELECT t.is_sibling_of_links_id::text FROM is_sibling_of_links t WHERE COALESCE(t.subject::text IN (SELECT g0.object::text FROM is_sibling_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false) AND COALESCE(t.object::text IN (SELECT g0.subject::text FROM is_sibling_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false);
+        scan_78 := true;
       END IF;
-      IF NOT scan_68 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_68 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_68;
-        INSERT INTO erb_memo_scan_68 SELECT t.is_sibling_of_links_id::text FROM is_sibling_of_links t WHERE t.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
-        scan_68 := true;
+      IF NOT scan_76 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_76 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_76;
+        INSERT INTO erb_memo_scan_76 SELECT t.is_sibling_of_links_id::text FROM is_sibling_of_links t WHERE t.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
+        scan_76 := true;
       END IF;
       DELETE FROM erb_memo_is_sibling_of_links_is_sibling_of_from_is_sibling_of_links_reversed_count WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_sibling_of_links' AND col = 'is_sibling_of_links_id');
-      DELETE FROM erb_memo_is_sibling_of_links_is_sibling_of_from_is_sibling_of_links_reversed_count WHERE id IN (SELECT id FROM erb_memo_scan_69);
-      DELETE FROM erb_memo_is_sibling_of_links_is_sibling_of_from_is_sibling_of_links_reversed_count WHERE id IN (SELECT id FROM erb_memo_scan_70);
-      DELETE FROM erb_memo_is_sibling_of_links_is_sibling_of_from_is_sibling_of_links_reversed_count WHERE id IN (SELECT id FROM erb_memo_scan_68);
+      DELETE FROM erb_memo_is_sibling_of_links_is_sibling_of_from_is_sibling_of_links_reversed_count WHERE id IN (SELECT id FROM erb_memo_scan_77);
+      DELETE FROM erb_memo_is_sibling_of_links_is_sibling_of_from_is_sibling_of_links_reversed_count WHERE id IN (SELECT id FROM erb_memo_scan_78);
+      DELETE FROM erb_memo_is_sibling_of_links_is_sibling_of_from_is_sibling_of_links_reversed_count WHERE id IN (SELECT id FROM erb_memo_scan_76);
     END IF;
   END IF;
   -- is_sibling_of_links.is_sibling_of_holds: narrowed to its own rows and the rows that reach a touched row: is_sibling_of_links.(reasoning) -> reasoning; is_sibling_of_links.(subject,object) -> is_sibling_of_links; is_sibling_of_links.(subject,object) -> is_sibling_of_links.(reasoning) -> reasoning
@@ -6194,28 +6310,28 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('is_sibling_of_links', 'reasoning')) THEN
       DELETE FROM erb_memo_is_sibling_of_links_is_sibling_of_holds;
     ELSE
-      IF NOT scan_68 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_68 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_68;
-        INSERT INTO erb_memo_scan_68 SELECT t.is_sibling_of_links_id::text FROM is_sibling_of_links t WHERE t.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
-        scan_68 := true;
+      IF NOT scan_76 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_76 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_76;
+        INSERT INTO erb_memo_scan_76 SELECT t.is_sibling_of_links_id::text FROM is_sibling_of_links t WHERE t.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
+        scan_76 := true;
       END IF;
-      IF NOT scan_69 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_69 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_69;
-        INSERT INTO erb_memo_scan_69 SELECT t.is_sibling_of_links_id::text FROM is_sibling_of_links t WHERE COALESCE(t.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_sibling_of_links' AND col = 'object'), false) AND COALESCE(t.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_sibling_of_links' AND col = 'subject'), false);
-        scan_69 := true;
+      IF NOT scan_77 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_77 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_77;
+        INSERT INTO erb_memo_scan_77 SELECT t.is_sibling_of_links_id::text FROM is_sibling_of_links t WHERE COALESCE(t.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_sibling_of_links' AND col = 'object'), false) AND COALESCE(t.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_sibling_of_links' AND col = 'subject'), false);
+        scan_77 := true;
       END IF;
-      IF NOT scan_70 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_70 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_70;
-        INSERT INTO erb_memo_scan_70 SELECT t.is_sibling_of_links_id::text FROM is_sibling_of_links t WHERE COALESCE(t.subject::text IN (SELECT g0.object::text FROM is_sibling_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false) AND COALESCE(t.object::text IN (SELECT g0.subject::text FROM is_sibling_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false);
-        scan_70 := true;
+      IF NOT scan_78 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_78 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_78;
+        INSERT INTO erb_memo_scan_78 SELECT t.is_sibling_of_links_id::text FROM is_sibling_of_links t WHERE COALESCE(t.subject::text IN (SELECT g0.object::text FROM is_sibling_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false) AND COALESCE(t.object::text IN (SELECT g0.subject::text FROM is_sibling_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false);
+        scan_78 := true;
       END IF;
       DELETE FROM erb_memo_is_sibling_of_links_is_sibling_of_holds WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_sibling_of_links' AND col = 'is_sibling_of_links_id');
-      DELETE FROM erb_memo_is_sibling_of_links_is_sibling_of_holds WHERE id IN (SELECT id FROM erb_memo_scan_68);
-      DELETE FROM erb_memo_is_sibling_of_links_is_sibling_of_holds WHERE id IN (SELECT id FROM erb_memo_scan_69);
-      DELETE FROM erb_memo_is_sibling_of_links_is_sibling_of_holds WHERE id IN (SELECT id FROM erb_memo_scan_70);
+      DELETE FROM erb_memo_is_sibling_of_links_is_sibling_of_holds WHERE id IN (SELECT id FROM erb_memo_scan_76);
+      DELETE FROM erb_memo_is_sibling_of_links_is_sibling_of_holds WHERE id IN (SELECT id FROM erb_memo_scan_77);
+      DELETE FROM erb_memo_is_sibling_of_links_is_sibling_of_holds WHERE id IN (SELECT id FROM erb_memo_scan_78);
     END IF;
   END IF;
   -- individuals.is_sibling_of_as_subject_count: narrowed to its own rows and the rows that reach a touched row: individuals.(individual_id) -> is_sibling_of_links; individuals.(individual_id) -> is_sibling_of_links.(reasoning) -> reasoning; individuals.(individual_id) -> is_sibling_of_links.(subject,object) -> is_sibling_of_links; individuals.(individual_id) -> is_sibling_of_links.(subject,object) -> is_sibling_of_links.(reasoning) -> reasoning
@@ -6224,41 +6340,41 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('individuals', 'is_sibling_of_links', 'reasoning')) THEN
       DELETE FROM erb_memo_individuals_is_sibling_of_as_subject_count;
     ELSE
-      IF NOT scan_19 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_19 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_19;
-        INSERT INTO erb_memo_scan_19 SELECT t.individual_id::text FROM individuals t WHERE t.individual_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_sibling_of_links' AND col = 'subject');
-        scan_19 := true;
+      IF NOT scan_23 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_23 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_23;
+        INSERT INTO erb_memo_scan_23 SELECT t.individual_id::text FROM individuals t WHERE t.individual_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_sibling_of_links' AND col = 'subject');
+        scan_23 := true;
       END IF;
-      IF NOT scan_20 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_20 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_20;
-        INSERT INTO erb_memo_scan_20 SELECT t.individual_id::text FROM individuals t WHERE t.individual_id::text IN (SELECT g0.subject::text FROM is_sibling_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'));
-        scan_20 := true;
+      IF NOT scan_24 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_24 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_24;
+        INSERT INTO erb_memo_scan_24 SELECT t.individual_id::text FROM individuals t WHERE t.individual_id::text IN (SELECT g0.subject::text FROM is_sibling_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'));
+        scan_24 := true;
       END IF;
-      IF NOT scan_21 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_21 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_21;
-        INSERT INTO erb_memo_scan_21 SELECT t.individual_id::text FROM individuals t WHERE t.individual_id::text IN (SELECT g0.subject::text FROM is_sibling_of_links g0 WHERE COALESCE(g0.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_sibling_of_links' AND col = 'object'), false) AND COALESCE(g0.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_sibling_of_links' AND col = 'subject'), false));
-        scan_21 := true;
+      IF NOT scan_25 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_25 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_25;
+        INSERT INTO erb_memo_scan_25 SELECT t.individual_id::text FROM individuals t WHERE t.individual_id::text IN (SELECT g0.subject::text FROM is_sibling_of_links g0 WHERE COALESCE(g0.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_sibling_of_links' AND col = 'object'), false) AND COALESCE(g0.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_sibling_of_links' AND col = 'subject'), false));
+        scan_25 := true;
       END IF;
-      IF NOT scan_22 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_22 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_22;
-        INSERT INTO erb_memo_scan_22 SELECT t.individual_id::text FROM individuals t WHERE t.individual_id::text IN (SELECT g0.subject::text FROM is_sibling_of_links g0 WHERE COALESCE(g0.subject::text IN (SELECT g1.object::text FROM is_sibling_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false) AND COALESCE(g0.object::text IN (SELECT g1.subject::text FROM is_sibling_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false));
-        scan_22 := true;
+      IF NOT scan_26 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_26 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_26;
+        INSERT INTO erb_memo_scan_26 SELECT t.individual_id::text FROM individuals t WHERE t.individual_id::text IN (SELECT g0.subject::text FROM is_sibling_of_links g0 WHERE COALESCE(g0.subject::text IN (SELECT g1.object::text FROM is_sibling_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false) AND COALESCE(g0.object::text IN (SELECT g1.subject::text FROM is_sibling_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false));
+        scan_26 := true;
       END IF;
       DELETE FROM erb_memo_individuals_is_sibling_of_as_subject_count WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'individuals' AND col = 'individual_id');
-      DELETE FROM erb_memo_individuals_is_sibling_of_as_subject_count WHERE id IN (SELECT id FROM erb_memo_scan_19);
-      DELETE FROM erb_memo_individuals_is_sibling_of_as_subject_count WHERE id IN (SELECT id FROM erb_memo_scan_20);
-      DELETE FROM erb_memo_individuals_is_sibling_of_as_subject_count WHERE id IN (SELECT id FROM erb_memo_scan_21);
-      DELETE FROM erb_memo_individuals_is_sibling_of_as_subject_count WHERE id IN (SELECT id FROM erb_memo_scan_22);
+      DELETE FROM erb_memo_individuals_is_sibling_of_as_subject_count WHERE id IN (SELECT id FROM erb_memo_scan_23);
+      DELETE FROM erb_memo_individuals_is_sibling_of_as_subject_count WHERE id IN (SELECT id FROM erb_memo_scan_24);
+      DELETE FROM erb_memo_individuals_is_sibling_of_as_subject_count WHERE id IN (SELECT id FROM erb_memo_scan_25);
+      DELETE FROM erb_memo_individuals_is_sibling_of_as_subject_count WHERE id IN (SELECT id FROM erb_memo_scan_26);
     END IF;
   END IF;
-  -- individuals.is_person: narrowed to its own rows and the rows that reach a touched row: individuals.(reasoning) -> reasoning; individuals.(individual_id) -> is_parent_of_links; individuals.(individual_id) -> is_parent_of_links.(reasoning) -> reasoning; individuals.(individual_id) -> is_sibling_of_links; individuals.(individual_id) -> is_sibling_of_links.(reasoning) -> reasoning; individuals.(individual_id) -> is_sibling_of_links.(subject,object) -> is_sibling_of_links; individuals.(individual_id) -> is_sibling_of_links.(subject,object) -> is_sibling_of_links.(reasoning) -> reasoning; individuals.(individual_id) -> is_spouse_of_links; individuals.(individual_id) -> is_spouse_of_links.(reasoning) -> reasoning; individuals.(individual_id) -> is_spouse_of_links.(subject,object) -> is_spouse_of_links; individuals.(individual_id) -> is_spouse_of_links.(subject,object) -> is_spouse_of_links.(reasoning) -> reasoning; individuals.(individual_id) -> is_parent_of_links; individuals.(individual_id) -> is_parent_of_links.(reasoning) -> reasoning; individuals.(individual_id) -> attends_links; individuals.(individual_id) -> attends_links.(reasoning) -> reasoning
-  IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE tbl IN ('attends_links', 'individuals', 'is_parent_of_links', 'is_sibling_of_links', 'is_spouse_of_links', 'reasoning')) THEN
+  -- individuals.is_person: narrowed to its own rows and the rows that reach a touched row: individuals.(reasoning) -> reasoning; individuals.(individual_id) -> is_friend_of_links; individuals.(individual_id) -> is_friend_of_links.(reasoning) -> reasoning; individuals.(individual_id) -> is_friend_of_links.(subject,object) -> is_friend_of_links; individuals.(individual_id) -> is_friend_of_links.(subject,object) -> is_friend_of_links.(reasoning) -> reasoning; individuals.(individual_id) -> is_parent_of_links; individuals.(individual_id) -> is_parent_of_links.(reasoning) -> reasoning; individuals.(individual_id) -> is_sibling_of_links; individuals.(individual_id) -> is_sibling_of_links.(reasoning) -> reasoning; individuals.(individual_id) -> is_sibling_of_links.(subject,object) -> is_sibling_of_links; individuals.(individual_id) -> is_sibling_of_links.(subject,object) -> is_sibling_of_links.(reasoning) -> reasoning; individuals.(individual_id) -> is_spouse_of_links; individuals.(individual_id) -> is_spouse_of_links.(reasoning) -> reasoning; individuals.(individual_id) -> is_spouse_of_links.(subject,object) -> is_spouse_of_links; individuals.(individual_id) -> is_spouse_of_links.(subject,object) -> is_spouse_of_links.(reasoning) -> reasoning; individuals.(individual_id) -> is_friend_of_links; individuals.(individual_id) -> is_friend_of_links.(reasoning) -> reasoning; individuals.(individual_id) -> is_friend_of_links.(subject,object) -> is_friend_of_links; individuals.(individual_id) -> is_friend_of_links.(subject,object) -> is_friend_of_links.(reasoning) -> reasoning; individuals.(individual_id) -> is_parent_of_links; individuals.(individual_id) -> is_parent_of_links.(reasoning) -> reasoning; individuals.(individual_id) -> attends_links; individuals.(individual_id) -> attends_links.(reasoning) -> reasoning
+  IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE tbl IN ('attends_links', 'individuals', 'is_friend_of_links', 'is_parent_of_links', 'is_sibling_of_links', 'is_spouse_of_links', 'reasoning')) THEN
     INSERT INTO erb_memo_pending(tag) VALUES ('individuals.is_person') ON CONFLICT DO NOTHING;
-    IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('attends_links', 'individuals', 'is_parent_of_links', 'is_sibling_of_links', 'is_spouse_of_links', 'reasoning')) THEN
+    IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('attends_links', 'individuals', 'is_friend_of_links', 'is_parent_of_links', 'is_sibling_of_links', 'is_spouse_of_links', 'reasoning')) THEN
       DELETE FROM erb_memo_individuals_is_person;
     ELSE
       IF NOT scan_0 THEN
@@ -6270,74 +6386,122 @@ BEGIN
       IF NOT scan_17 THEN
         CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_17 (id TEXT) ON COMMIT DROP;
         DELETE FROM erb_memo_scan_17;
-        INSERT INTO erb_memo_scan_17 SELECT t.individual_id::text FROM individuals t WHERE t.individual_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'subject');
+        INSERT INTO erb_memo_scan_17 SELECT t.individual_id::text FROM individuals t WHERE t.individual_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_friend_of_links' AND col = 'subject');
         scan_17 := true;
       END IF;
       IF NOT scan_18 THEN
         CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_18 (id TEXT) ON COMMIT DROP;
         DELETE FROM erb_memo_scan_18;
-        INSERT INTO erb_memo_scan_18 SELECT t.individual_id::text FROM individuals t WHERE t.individual_id::text IN (SELECT g0.subject::text FROM is_parent_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'));
+        INSERT INTO erb_memo_scan_18 SELECT t.individual_id::text FROM individuals t WHERE t.individual_id::text IN (SELECT g0.subject::text FROM is_friend_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'));
         scan_18 := true;
       END IF;
       IF NOT scan_19 THEN
         CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_19 (id TEXT) ON COMMIT DROP;
         DELETE FROM erb_memo_scan_19;
-        INSERT INTO erb_memo_scan_19 SELECT t.individual_id::text FROM individuals t WHERE t.individual_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_sibling_of_links' AND col = 'subject');
+        INSERT INTO erb_memo_scan_19 SELECT t.individual_id::text FROM individuals t WHERE t.individual_id::text IN (SELECT g0.subject::text FROM is_friend_of_links g0 WHERE COALESCE(g0.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_friend_of_links' AND col = 'object'), false) AND COALESCE(g0.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_friend_of_links' AND col = 'subject'), false));
         scan_19 := true;
       END IF;
       IF NOT scan_20 THEN
         CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_20 (id TEXT) ON COMMIT DROP;
         DELETE FROM erb_memo_scan_20;
-        INSERT INTO erb_memo_scan_20 SELECT t.individual_id::text FROM individuals t WHERE t.individual_id::text IN (SELECT g0.subject::text FROM is_sibling_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'));
+        INSERT INTO erb_memo_scan_20 SELECT t.individual_id::text FROM individuals t WHERE t.individual_id::text IN (SELECT g0.subject::text FROM is_friend_of_links g0 WHERE COALESCE(g0.subject::text IN (SELECT g1.object::text FROM is_friend_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false) AND COALESCE(g0.object::text IN (SELECT g1.subject::text FROM is_friend_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false));
         scan_20 := true;
       END IF;
       IF NOT scan_21 THEN
         CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_21 (id TEXT) ON COMMIT DROP;
         DELETE FROM erb_memo_scan_21;
-        INSERT INTO erb_memo_scan_21 SELECT t.individual_id::text FROM individuals t WHERE t.individual_id::text IN (SELECT g0.subject::text FROM is_sibling_of_links g0 WHERE COALESCE(g0.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_sibling_of_links' AND col = 'object'), false) AND COALESCE(g0.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_sibling_of_links' AND col = 'subject'), false));
+        INSERT INTO erb_memo_scan_21 SELECT t.individual_id::text FROM individuals t WHERE t.individual_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'subject');
         scan_21 := true;
       END IF;
       IF NOT scan_22 THEN
         CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_22 (id TEXT) ON COMMIT DROP;
         DELETE FROM erb_memo_scan_22;
-        INSERT INTO erb_memo_scan_22 SELECT t.individual_id::text FROM individuals t WHERE t.individual_id::text IN (SELECT g0.subject::text FROM is_sibling_of_links g0 WHERE COALESCE(g0.subject::text IN (SELECT g1.object::text FROM is_sibling_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false) AND COALESCE(g0.object::text IN (SELECT g1.subject::text FROM is_sibling_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false));
+        INSERT INTO erb_memo_scan_22 SELECT t.individual_id::text FROM individuals t WHERE t.individual_id::text IN (SELECT g0.subject::text FROM is_parent_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'));
         scan_22 := true;
       END IF;
       IF NOT scan_23 THEN
         CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_23 (id TEXT) ON COMMIT DROP;
         DELETE FROM erb_memo_scan_23;
-        INSERT INTO erb_memo_scan_23 SELECT t.individual_id::text FROM individuals t WHERE t.individual_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_spouse_of_links' AND col = 'subject');
+        INSERT INTO erb_memo_scan_23 SELECT t.individual_id::text FROM individuals t WHERE t.individual_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_sibling_of_links' AND col = 'subject');
         scan_23 := true;
       END IF;
       IF NOT scan_24 THEN
         CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_24 (id TEXT) ON COMMIT DROP;
         DELETE FROM erb_memo_scan_24;
-        INSERT INTO erb_memo_scan_24 SELECT t.individual_id::text FROM individuals t WHERE t.individual_id::text IN (SELECT g0.subject::text FROM is_spouse_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'));
+        INSERT INTO erb_memo_scan_24 SELECT t.individual_id::text FROM individuals t WHERE t.individual_id::text IN (SELECT g0.subject::text FROM is_sibling_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'));
         scan_24 := true;
       END IF;
       IF NOT scan_25 THEN
         CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_25 (id TEXT) ON COMMIT DROP;
         DELETE FROM erb_memo_scan_25;
-        INSERT INTO erb_memo_scan_25 SELECT t.individual_id::text FROM individuals t WHERE t.individual_id::text IN (SELECT g0.subject::text FROM is_spouse_of_links g0 WHERE COALESCE(g0.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_spouse_of_links' AND col = 'object'), false) AND COALESCE(g0.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_spouse_of_links' AND col = 'subject'), false));
+        INSERT INTO erb_memo_scan_25 SELECT t.individual_id::text FROM individuals t WHERE t.individual_id::text IN (SELECT g0.subject::text FROM is_sibling_of_links g0 WHERE COALESCE(g0.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_sibling_of_links' AND col = 'object'), false) AND COALESCE(g0.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_sibling_of_links' AND col = 'subject'), false));
         scan_25 := true;
       END IF;
       IF NOT scan_26 THEN
         CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_26 (id TEXT) ON COMMIT DROP;
         DELETE FROM erb_memo_scan_26;
-        INSERT INTO erb_memo_scan_26 SELECT t.individual_id::text FROM individuals t WHERE t.individual_id::text IN (SELECT g0.subject::text FROM is_spouse_of_links g0 WHERE COALESCE(g0.subject::text IN (SELECT g1.object::text FROM is_spouse_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false) AND COALESCE(g0.object::text IN (SELECT g1.subject::text FROM is_spouse_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false));
+        INSERT INTO erb_memo_scan_26 SELECT t.individual_id::text FROM individuals t WHERE t.individual_id::text IN (SELECT g0.subject::text FROM is_sibling_of_links g0 WHERE COALESCE(g0.subject::text IN (SELECT g1.object::text FROM is_sibling_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false) AND COALESCE(g0.object::text IN (SELECT g1.subject::text FROM is_sibling_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false));
         scan_26 := true;
       END IF;
       IF NOT scan_27 THEN
         CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_27 (id TEXT) ON COMMIT DROP;
         DELETE FROM erb_memo_scan_27;
-        INSERT INTO erb_memo_scan_27 SELECT t.individual_id::text FROM individuals t WHERE t.individual_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'object');
+        INSERT INTO erb_memo_scan_27 SELECT t.individual_id::text FROM individuals t WHERE t.individual_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_spouse_of_links' AND col = 'subject');
         scan_27 := true;
       END IF;
       IF NOT scan_28 THEN
         CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_28 (id TEXT) ON COMMIT DROP;
         DELETE FROM erb_memo_scan_28;
-        INSERT INTO erb_memo_scan_28 SELECT t.individual_id::text FROM individuals t WHERE t.individual_id::text IN (SELECT g0.object::text FROM is_parent_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'));
+        INSERT INTO erb_memo_scan_28 SELECT t.individual_id::text FROM individuals t WHERE t.individual_id::text IN (SELECT g0.subject::text FROM is_spouse_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'));
         scan_28 := true;
+      END IF;
+      IF NOT scan_29 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_29 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_29;
+        INSERT INTO erb_memo_scan_29 SELECT t.individual_id::text FROM individuals t WHERE t.individual_id::text IN (SELECT g0.subject::text FROM is_spouse_of_links g0 WHERE COALESCE(g0.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_spouse_of_links' AND col = 'object'), false) AND COALESCE(g0.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_spouse_of_links' AND col = 'subject'), false));
+        scan_29 := true;
+      END IF;
+      IF NOT scan_30 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_30 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_30;
+        INSERT INTO erb_memo_scan_30 SELECT t.individual_id::text FROM individuals t WHERE t.individual_id::text IN (SELECT g0.subject::text FROM is_spouse_of_links g0 WHERE COALESCE(g0.subject::text IN (SELECT g1.object::text FROM is_spouse_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false) AND COALESCE(g0.object::text IN (SELECT g1.subject::text FROM is_spouse_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false));
+        scan_30 := true;
+      END IF;
+      IF NOT scan_31 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_31 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_31;
+        INSERT INTO erb_memo_scan_31 SELECT t.individual_id::text FROM individuals t WHERE t.individual_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_friend_of_links' AND col = 'object');
+        scan_31 := true;
+      END IF;
+      IF NOT scan_32 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_32 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_32;
+        INSERT INTO erb_memo_scan_32 SELECT t.individual_id::text FROM individuals t WHERE t.individual_id::text IN (SELECT g0.object::text FROM is_friend_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'));
+        scan_32 := true;
+      END IF;
+      IF NOT scan_33 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_33 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_33;
+        INSERT INTO erb_memo_scan_33 SELECT t.individual_id::text FROM individuals t WHERE t.individual_id::text IN (SELECT g0.object::text FROM is_friend_of_links g0 WHERE COALESCE(g0.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_friend_of_links' AND col = 'object'), false) AND COALESCE(g0.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_friend_of_links' AND col = 'subject'), false));
+        scan_33 := true;
+      END IF;
+      IF NOT scan_34 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_34 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_34;
+        INSERT INTO erb_memo_scan_34 SELECT t.individual_id::text FROM individuals t WHERE t.individual_id::text IN (SELECT g0.object::text FROM is_friend_of_links g0 WHERE COALESCE(g0.subject::text IN (SELECT g1.object::text FROM is_friend_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false) AND COALESCE(g0.object::text IN (SELECT g1.subject::text FROM is_friend_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false));
+        scan_34 := true;
+      END IF;
+      IF NOT scan_35 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_35 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_35;
+        INSERT INTO erb_memo_scan_35 SELECT t.individual_id::text FROM individuals t WHERE t.individual_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'object');
+        scan_35 := true;
+      END IF;
+      IF NOT scan_36 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_36 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_36;
+        INSERT INTO erb_memo_scan_36 SELECT t.individual_id::text FROM individuals t WHERE t.individual_id::text IN (SELECT g0.object::text FROM is_parent_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'));
+        scan_36 := true;
       END IF;
       IF NOT scan_3 THEN
         CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_3 (id TEXT) ON COMMIT DROP;
@@ -6365,14 +6529,22 @@ BEGIN
       DELETE FROM erb_memo_individuals_is_person WHERE id IN (SELECT id FROM erb_memo_scan_26);
       DELETE FROM erb_memo_individuals_is_person WHERE id IN (SELECT id FROM erb_memo_scan_27);
       DELETE FROM erb_memo_individuals_is_person WHERE id IN (SELECT id FROM erb_memo_scan_28);
+      DELETE FROM erb_memo_individuals_is_person WHERE id IN (SELECT id FROM erb_memo_scan_29);
+      DELETE FROM erb_memo_individuals_is_person WHERE id IN (SELECT id FROM erb_memo_scan_30);
+      DELETE FROM erb_memo_individuals_is_person WHERE id IN (SELECT id FROM erb_memo_scan_31);
+      DELETE FROM erb_memo_individuals_is_person WHERE id IN (SELECT id FROM erb_memo_scan_32);
+      DELETE FROM erb_memo_individuals_is_person WHERE id IN (SELECT id FROM erb_memo_scan_33);
+      DELETE FROM erb_memo_individuals_is_person WHERE id IN (SELECT id FROM erb_memo_scan_34);
+      DELETE FROM erb_memo_individuals_is_person WHERE id IN (SELECT id FROM erb_memo_scan_35);
+      DELETE FROM erb_memo_individuals_is_person WHERE id IN (SELECT id FROM erb_memo_scan_36);
       DELETE FROM erb_memo_individuals_is_person WHERE id IN (SELECT id FROM erb_memo_scan_3);
       DELETE FROM erb_memo_individuals_is_person WHERE id IN (SELECT id FROM erb_memo_scan_4);
     END IF;
   END IF;
-  -- individuals.is_person_concluded: narrowed to its own rows and the rows that reach a touched row: individuals.(reasoning) -> reasoning; individuals.(individual_id) -> is_parent_of_links; individuals.(individual_id) -> is_parent_of_links.(reasoning) -> reasoning; individuals.(individual_id) -> is_sibling_of_links; individuals.(individual_id) -> is_sibling_of_links.(reasoning) -> reasoning; individuals.(individual_id) -> is_sibling_of_links.(subject,object) -> is_sibling_of_links; individuals.(individual_id) -> is_sibling_of_links.(subject,object) -> is_sibling_of_links.(reasoning) -> reasoning; individuals.(individual_id) -> is_spouse_of_links; individuals.(individual_id) -> is_spouse_of_links.(reasoning) -> reasoning; individuals.(individual_id) -> is_spouse_of_links.(subject,object) -> is_spouse_of_links; individuals.(individual_id) -> is_spouse_of_links.(subject,object) -> is_spouse_of_links.(reasoning) -> reasoning; individuals.(individual_id) -> is_parent_of_links; individuals.(individual_id) -> is_parent_of_links.(reasoning) -> reasoning; individuals.(individual_id) -> attends_links; individuals.(individual_id) -> attends_links.(reasoning) -> reasoning
-  IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE tbl IN ('attends_links', 'individuals', 'is_parent_of_links', 'is_sibling_of_links', 'is_spouse_of_links', 'reasoning')) THEN
+  -- individuals.is_person_concluded: narrowed to its own rows and the rows that reach a touched row: individuals.(reasoning) -> reasoning; individuals.(individual_id) -> is_friend_of_links; individuals.(individual_id) -> is_friend_of_links.(reasoning) -> reasoning; individuals.(individual_id) -> is_friend_of_links.(subject,object) -> is_friend_of_links; individuals.(individual_id) -> is_friend_of_links.(subject,object) -> is_friend_of_links.(reasoning) -> reasoning; individuals.(individual_id) -> is_parent_of_links; individuals.(individual_id) -> is_parent_of_links.(reasoning) -> reasoning; individuals.(individual_id) -> is_sibling_of_links; individuals.(individual_id) -> is_sibling_of_links.(reasoning) -> reasoning; individuals.(individual_id) -> is_sibling_of_links.(subject,object) -> is_sibling_of_links; individuals.(individual_id) -> is_sibling_of_links.(subject,object) -> is_sibling_of_links.(reasoning) -> reasoning; individuals.(individual_id) -> is_spouse_of_links; individuals.(individual_id) -> is_spouse_of_links.(reasoning) -> reasoning; individuals.(individual_id) -> is_spouse_of_links.(subject,object) -> is_spouse_of_links; individuals.(individual_id) -> is_spouse_of_links.(subject,object) -> is_spouse_of_links.(reasoning) -> reasoning; individuals.(individual_id) -> is_friend_of_links; individuals.(individual_id) -> is_friend_of_links.(reasoning) -> reasoning; individuals.(individual_id) -> is_friend_of_links.(subject,object) -> is_friend_of_links; individuals.(individual_id) -> is_friend_of_links.(subject,object) -> is_friend_of_links.(reasoning) -> reasoning; individuals.(individual_id) -> is_parent_of_links; individuals.(individual_id) -> is_parent_of_links.(reasoning) -> reasoning; individuals.(individual_id) -> attends_links; individuals.(individual_id) -> attends_links.(reasoning) -> reasoning
+  IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE tbl IN ('attends_links', 'individuals', 'is_friend_of_links', 'is_parent_of_links', 'is_sibling_of_links', 'is_spouse_of_links', 'reasoning')) THEN
     INSERT INTO erb_memo_pending(tag) VALUES ('individuals.is_person_concluded') ON CONFLICT DO NOTHING;
-    IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('attends_links', 'individuals', 'is_parent_of_links', 'is_sibling_of_links', 'is_spouse_of_links', 'reasoning')) THEN
+    IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('attends_links', 'individuals', 'is_friend_of_links', 'is_parent_of_links', 'is_sibling_of_links', 'is_spouse_of_links', 'reasoning')) THEN
       DELETE FROM erb_memo_individuals_is_person_concluded;
     ELSE
       IF NOT scan_0 THEN
@@ -6384,74 +6556,122 @@ BEGIN
       IF NOT scan_17 THEN
         CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_17 (id TEXT) ON COMMIT DROP;
         DELETE FROM erb_memo_scan_17;
-        INSERT INTO erb_memo_scan_17 SELECT t.individual_id::text FROM individuals t WHERE t.individual_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'subject');
+        INSERT INTO erb_memo_scan_17 SELECT t.individual_id::text FROM individuals t WHERE t.individual_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_friend_of_links' AND col = 'subject');
         scan_17 := true;
       END IF;
       IF NOT scan_18 THEN
         CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_18 (id TEXT) ON COMMIT DROP;
         DELETE FROM erb_memo_scan_18;
-        INSERT INTO erb_memo_scan_18 SELECT t.individual_id::text FROM individuals t WHERE t.individual_id::text IN (SELECT g0.subject::text FROM is_parent_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'));
+        INSERT INTO erb_memo_scan_18 SELECT t.individual_id::text FROM individuals t WHERE t.individual_id::text IN (SELECT g0.subject::text FROM is_friend_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'));
         scan_18 := true;
       END IF;
       IF NOT scan_19 THEN
         CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_19 (id TEXT) ON COMMIT DROP;
         DELETE FROM erb_memo_scan_19;
-        INSERT INTO erb_memo_scan_19 SELECT t.individual_id::text FROM individuals t WHERE t.individual_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_sibling_of_links' AND col = 'subject');
+        INSERT INTO erb_memo_scan_19 SELECT t.individual_id::text FROM individuals t WHERE t.individual_id::text IN (SELECT g0.subject::text FROM is_friend_of_links g0 WHERE COALESCE(g0.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_friend_of_links' AND col = 'object'), false) AND COALESCE(g0.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_friend_of_links' AND col = 'subject'), false));
         scan_19 := true;
       END IF;
       IF NOT scan_20 THEN
         CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_20 (id TEXT) ON COMMIT DROP;
         DELETE FROM erb_memo_scan_20;
-        INSERT INTO erb_memo_scan_20 SELECT t.individual_id::text FROM individuals t WHERE t.individual_id::text IN (SELECT g0.subject::text FROM is_sibling_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'));
+        INSERT INTO erb_memo_scan_20 SELECT t.individual_id::text FROM individuals t WHERE t.individual_id::text IN (SELECT g0.subject::text FROM is_friend_of_links g0 WHERE COALESCE(g0.subject::text IN (SELECT g1.object::text FROM is_friend_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false) AND COALESCE(g0.object::text IN (SELECT g1.subject::text FROM is_friend_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false));
         scan_20 := true;
       END IF;
       IF NOT scan_21 THEN
         CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_21 (id TEXT) ON COMMIT DROP;
         DELETE FROM erb_memo_scan_21;
-        INSERT INTO erb_memo_scan_21 SELECT t.individual_id::text FROM individuals t WHERE t.individual_id::text IN (SELECT g0.subject::text FROM is_sibling_of_links g0 WHERE COALESCE(g0.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_sibling_of_links' AND col = 'object'), false) AND COALESCE(g0.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_sibling_of_links' AND col = 'subject'), false));
+        INSERT INTO erb_memo_scan_21 SELECT t.individual_id::text FROM individuals t WHERE t.individual_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'subject');
         scan_21 := true;
       END IF;
       IF NOT scan_22 THEN
         CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_22 (id TEXT) ON COMMIT DROP;
         DELETE FROM erb_memo_scan_22;
-        INSERT INTO erb_memo_scan_22 SELECT t.individual_id::text FROM individuals t WHERE t.individual_id::text IN (SELECT g0.subject::text FROM is_sibling_of_links g0 WHERE COALESCE(g0.subject::text IN (SELECT g1.object::text FROM is_sibling_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false) AND COALESCE(g0.object::text IN (SELECT g1.subject::text FROM is_sibling_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false));
+        INSERT INTO erb_memo_scan_22 SELECT t.individual_id::text FROM individuals t WHERE t.individual_id::text IN (SELECT g0.subject::text FROM is_parent_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'));
         scan_22 := true;
       END IF;
       IF NOT scan_23 THEN
         CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_23 (id TEXT) ON COMMIT DROP;
         DELETE FROM erb_memo_scan_23;
-        INSERT INTO erb_memo_scan_23 SELECT t.individual_id::text FROM individuals t WHERE t.individual_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_spouse_of_links' AND col = 'subject');
+        INSERT INTO erb_memo_scan_23 SELECT t.individual_id::text FROM individuals t WHERE t.individual_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_sibling_of_links' AND col = 'subject');
         scan_23 := true;
       END IF;
       IF NOT scan_24 THEN
         CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_24 (id TEXT) ON COMMIT DROP;
         DELETE FROM erb_memo_scan_24;
-        INSERT INTO erb_memo_scan_24 SELECT t.individual_id::text FROM individuals t WHERE t.individual_id::text IN (SELECT g0.subject::text FROM is_spouse_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'));
+        INSERT INTO erb_memo_scan_24 SELECT t.individual_id::text FROM individuals t WHERE t.individual_id::text IN (SELECT g0.subject::text FROM is_sibling_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'));
         scan_24 := true;
       END IF;
       IF NOT scan_25 THEN
         CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_25 (id TEXT) ON COMMIT DROP;
         DELETE FROM erb_memo_scan_25;
-        INSERT INTO erb_memo_scan_25 SELECT t.individual_id::text FROM individuals t WHERE t.individual_id::text IN (SELECT g0.subject::text FROM is_spouse_of_links g0 WHERE COALESCE(g0.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_spouse_of_links' AND col = 'object'), false) AND COALESCE(g0.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_spouse_of_links' AND col = 'subject'), false));
+        INSERT INTO erb_memo_scan_25 SELECT t.individual_id::text FROM individuals t WHERE t.individual_id::text IN (SELECT g0.subject::text FROM is_sibling_of_links g0 WHERE COALESCE(g0.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_sibling_of_links' AND col = 'object'), false) AND COALESCE(g0.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_sibling_of_links' AND col = 'subject'), false));
         scan_25 := true;
       END IF;
       IF NOT scan_26 THEN
         CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_26 (id TEXT) ON COMMIT DROP;
         DELETE FROM erb_memo_scan_26;
-        INSERT INTO erb_memo_scan_26 SELECT t.individual_id::text FROM individuals t WHERE t.individual_id::text IN (SELECT g0.subject::text FROM is_spouse_of_links g0 WHERE COALESCE(g0.subject::text IN (SELECT g1.object::text FROM is_spouse_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false) AND COALESCE(g0.object::text IN (SELECT g1.subject::text FROM is_spouse_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false));
+        INSERT INTO erb_memo_scan_26 SELECT t.individual_id::text FROM individuals t WHERE t.individual_id::text IN (SELECT g0.subject::text FROM is_sibling_of_links g0 WHERE COALESCE(g0.subject::text IN (SELECT g1.object::text FROM is_sibling_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false) AND COALESCE(g0.object::text IN (SELECT g1.subject::text FROM is_sibling_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false));
         scan_26 := true;
       END IF;
       IF NOT scan_27 THEN
         CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_27 (id TEXT) ON COMMIT DROP;
         DELETE FROM erb_memo_scan_27;
-        INSERT INTO erb_memo_scan_27 SELECT t.individual_id::text FROM individuals t WHERE t.individual_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'object');
+        INSERT INTO erb_memo_scan_27 SELECT t.individual_id::text FROM individuals t WHERE t.individual_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_spouse_of_links' AND col = 'subject');
         scan_27 := true;
       END IF;
       IF NOT scan_28 THEN
         CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_28 (id TEXT) ON COMMIT DROP;
         DELETE FROM erb_memo_scan_28;
-        INSERT INTO erb_memo_scan_28 SELECT t.individual_id::text FROM individuals t WHERE t.individual_id::text IN (SELECT g0.object::text FROM is_parent_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'));
+        INSERT INTO erb_memo_scan_28 SELECT t.individual_id::text FROM individuals t WHERE t.individual_id::text IN (SELECT g0.subject::text FROM is_spouse_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'));
         scan_28 := true;
+      END IF;
+      IF NOT scan_29 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_29 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_29;
+        INSERT INTO erb_memo_scan_29 SELECT t.individual_id::text FROM individuals t WHERE t.individual_id::text IN (SELECT g0.subject::text FROM is_spouse_of_links g0 WHERE COALESCE(g0.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_spouse_of_links' AND col = 'object'), false) AND COALESCE(g0.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_spouse_of_links' AND col = 'subject'), false));
+        scan_29 := true;
+      END IF;
+      IF NOT scan_30 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_30 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_30;
+        INSERT INTO erb_memo_scan_30 SELECT t.individual_id::text FROM individuals t WHERE t.individual_id::text IN (SELECT g0.subject::text FROM is_spouse_of_links g0 WHERE COALESCE(g0.subject::text IN (SELECT g1.object::text FROM is_spouse_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false) AND COALESCE(g0.object::text IN (SELECT g1.subject::text FROM is_spouse_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false));
+        scan_30 := true;
+      END IF;
+      IF NOT scan_31 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_31 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_31;
+        INSERT INTO erb_memo_scan_31 SELECT t.individual_id::text FROM individuals t WHERE t.individual_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_friend_of_links' AND col = 'object');
+        scan_31 := true;
+      END IF;
+      IF NOT scan_32 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_32 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_32;
+        INSERT INTO erb_memo_scan_32 SELECT t.individual_id::text FROM individuals t WHERE t.individual_id::text IN (SELECT g0.object::text FROM is_friend_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'));
+        scan_32 := true;
+      END IF;
+      IF NOT scan_33 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_33 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_33;
+        INSERT INTO erb_memo_scan_33 SELECT t.individual_id::text FROM individuals t WHERE t.individual_id::text IN (SELECT g0.object::text FROM is_friend_of_links g0 WHERE COALESCE(g0.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_friend_of_links' AND col = 'object'), false) AND COALESCE(g0.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_friend_of_links' AND col = 'subject'), false));
+        scan_33 := true;
+      END IF;
+      IF NOT scan_34 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_34 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_34;
+        INSERT INTO erb_memo_scan_34 SELECT t.individual_id::text FROM individuals t WHERE t.individual_id::text IN (SELECT g0.object::text FROM is_friend_of_links g0 WHERE COALESCE(g0.subject::text IN (SELECT g1.object::text FROM is_friend_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false) AND COALESCE(g0.object::text IN (SELECT g1.subject::text FROM is_friend_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false));
+        scan_34 := true;
+      END IF;
+      IF NOT scan_35 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_35 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_35;
+        INSERT INTO erb_memo_scan_35 SELECT t.individual_id::text FROM individuals t WHERE t.individual_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'object');
+        scan_35 := true;
+      END IF;
+      IF NOT scan_36 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_36 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_36;
+        INSERT INTO erb_memo_scan_36 SELECT t.individual_id::text FROM individuals t WHERE t.individual_id::text IN (SELECT g0.object::text FROM is_parent_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'));
+        scan_36 := true;
       END IF;
       IF NOT scan_3 THEN
         CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_3 (id TEXT) ON COMMIT DROP;
@@ -6479,6 +6699,14 @@ BEGIN
       DELETE FROM erb_memo_individuals_is_person_concluded WHERE id IN (SELECT id FROM erb_memo_scan_26);
       DELETE FROM erb_memo_individuals_is_person_concluded WHERE id IN (SELECT id FROM erb_memo_scan_27);
       DELETE FROM erb_memo_individuals_is_person_concluded WHERE id IN (SELECT id FROM erb_memo_scan_28);
+      DELETE FROM erb_memo_individuals_is_person_concluded WHERE id IN (SELECT id FROM erb_memo_scan_29);
+      DELETE FROM erb_memo_individuals_is_person_concluded WHERE id IN (SELECT id FROM erb_memo_scan_30);
+      DELETE FROM erb_memo_individuals_is_person_concluded WHERE id IN (SELECT id FROM erb_memo_scan_31);
+      DELETE FROM erb_memo_individuals_is_person_concluded WHERE id IN (SELECT id FROM erb_memo_scan_32);
+      DELETE FROM erb_memo_individuals_is_person_concluded WHERE id IN (SELECT id FROM erb_memo_scan_33);
+      DELETE FROM erb_memo_individuals_is_person_concluded WHERE id IN (SELECT id FROM erb_memo_scan_34);
+      DELETE FROM erb_memo_individuals_is_person_concluded WHERE id IN (SELECT id FROM erb_memo_scan_35);
+      DELETE FROM erb_memo_individuals_is_person_concluded WHERE id IN (SELECT id FROM erb_memo_scan_36);
       DELETE FROM erb_memo_individuals_is_person_concluded WHERE id IN (SELECT id FROM erb_memo_scan_3);
       DELETE FROM erb_memo_individuals_is_person_concluded WHERE id IN (SELECT id FROM erb_memo_scan_4);
     END IF;
@@ -6489,28 +6717,28 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('is_sibling_of_links', 'reasoning')) THEN
       DELETE FROM erb_memo_is_sibling_of_links_is_sibling_of_is_concluded;
     ELSE
-      IF NOT scan_68 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_68 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_68;
-        INSERT INTO erb_memo_scan_68 SELECT t.is_sibling_of_links_id::text FROM is_sibling_of_links t WHERE t.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
-        scan_68 := true;
+      IF NOT scan_76 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_76 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_76;
+        INSERT INTO erb_memo_scan_76 SELECT t.is_sibling_of_links_id::text FROM is_sibling_of_links t WHERE t.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
+        scan_76 := true;
       END IF;
-      IF NOT scan_69 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_69 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_69;
-        INSERT INTO erb_memo_scan_69 SELECT t.is_sibling_of_links_id::text FROM is_sibling_of_links t WHERE COALESCE(t.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_sibling_of_links' AND col = 'object'), false) AND COALESCE(t.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_sibling_of_links' AND col = 'subject'), false);
-        scan_69 := true;
+      IF NOT scan_77 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_77 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_77;
+        INSERT INTO erb_memo_scan_77 SELECT t.is_sibling_of_links_id::text FROM is_sibling_of_links t WHERE COALESCE(t.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_sibling_of_links' AND col = 'object'), false) AND COALESCE(t.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_sibling_of_links' AND col = 'subject'), false);
+        scan_77 := true;
       END IF;
-      IF NOT scan_70 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_70 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_70;
-        INSERT INTO erb_memo_scan_70 SELECT t.is_sibling_of_links_id::text FROM is_sibling_of_links t WHERE COALESCE(t.subject::text IN (SELECT g0.object::text FROM is_sibling_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false) AND COALESCE(t.object::text IN (SELECT g0.subject::text FROM is_sibling_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false);
-        scan_70 := true;
+      IF NOT scan_78 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_78 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_78;
+        INSERT INTO erb_memo_scan_78 SELECT t.is_sibling_of_links_id::text FROM is_sibling_of_links t WHERE COALESCE(t.subject::text IN (SELECT g0.object::text FROM is_sibling_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false) AND COALESCE(t.object::text IN (SELECT g0.subject::text FROM is_sibling_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false);
+        scan_78 := true;
       END IF;
       DELETE FROM erb_memo_is_sibling_of_links_is_sibling_of_is_concluded WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_sibling_of_links' AND col = 'is_sibling_of_links_id');
-      DELETE FROM erb_memo_is_sibling_of_links_is_sibling_of_is_concluded WHERE id IN (SELECT id FROM erb_memo_scan_68);
-      DELETE FROM erb_memo_is_sibling_of_links_is_sibling_of_is_concluded WHERE id IN (SELECT id FROM erb_memo_scan_69);
-      DELETE FROM erb_memo_is_sibling_of_links_is_sibling_of_is_concluded WHERE id IN (SELECT id FROM erb_memo_scan_70);
+      DELETE FROM erb_memo_is_sibling_of_links_is_sibling_of_is_concluded WHERE id IN (SELECT id FROM erb_memo_scan_76);
+      DELETE FROM erb_memo_is_sibling_of_links_is_sibling_of_is_concluded WHERE id IN (SELECT id FROM erb_memo_scan_77);
+      DELETE FROM erb_memo_is_sibling_of_links_is_sibling_of_is_concluded WHERE id IN (SELECT id FROM erb_memo_scan_78);
     END IF;
   END IF;
   -- is_sibling_of_links.subject_label: narrowed to its own rows and the rows that reach a touched row: is_sibling_of_links.(subject) -> individuals
@@ -6519,14 +6747,14 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('individuals', 'is_sibling_of_links')) THEN
       DELETE FROM erb_memo_is_sibling_of_links_subject_label;
     ELSE
-      IF NOT scan_71 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_71 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_71;
-        INSERT INTO erb_memo_scan_71 SELECT t.is_sibling_of_links_id::text FROM is_sibling_of_links t WHERE t.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'individuals' AND col = 'individual_id');
-        scan_71 := true;
+      IF NOT scan_79 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_79 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_79;
+        INSERT INTO erb_memo_scan_79 SELECT t.is_sibling_of_links_id::text FROM is_sibling_of_links t WHERE t.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'individuals' AND col = 'individual_id');
+        scan_79 := true;
       END IF;
       DELETE FROM erb_memo_is_sibling_of_links_subject_label WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_sibling_of_links' AND col = 'is_sibling_of_links_id');
-      DELETE FROM erb_memo_is_sibling_of_links_subject_label WHERE id IN (SELECT id FROM erb_memo_scan_71);
+      DELETE FROM erb_memo_is_sibling_of_links_subject_label WHERE id IN (SELECT id FROM erb_memo_scan_79);
     END IF;
   END IF;
   -- is_sibling_of_links.object_label: narrowed to its own rows and the rows that reach a touched row: is_sibling_of_links.(object) -> individuals
@@ -6535,14 +6763,14 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('individuals', 'is_sibling_of_links')) THEN
       DELETE FROM erb_memo_is_sibling_of_links_object_label;
     ELSE
-      IF NOT scan_72 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_72 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_72;
-        INSERT INTO erb_memo_scan_72 SELECT t.is_sibling_of_links_id::text FROM is_sibling_of_links t WHERE t.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'individuals' AND col = 'individual_id');
-        scan_72 := true;
+      IF NOT scan_80 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_80 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_80;
+        INSERT INTO erb_memo_scan_80 SELECT t.is_sibling_of_links_id::text FROM is_sibling_of_links t WHERE t.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'individuals' AND col = 'individual_id');
+        scan_80 := true;
       END IF;
       DELETE FROM erb_memo_is_sibling_of_links_object_label WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_sibling_of_links' AND col = 'is_sibling_of_links_id');
-      DELETE FROM erb_memo_is_sibling_of_links_object_label WHERE id IN (SELECT id FROM erb_memo_scan_72);
+      DELETE FROM erb_memo_is_sibling_of_links_object_label WHERE id IN (SELECT id FROM erb_memo_scan_80);
     END IF;
   END IF;
   -- is_ancestor_of_links.is_ancestor_of_is_in: narrowed to its own rows and the rows that reach a touched row: is_ancestor_of_links.(reasoning) -> reasoning
@@ -6551,14 +6779,14 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('is_ancestor_of_links', 'reasoning')) THEN
       DELETE FROM erb_memo_is_ancestor_of_links_is_ancestor_of_is_in;
     ELSE
-      IF NOT scan_73 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_73 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_73;
-        INSERT INTO erb_memo_scan_73 SELECT t.is_ancestor_of_links_id::text FROM is_ancestor_of_links t WHERE t.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
-        scan_73 := true;
+      IF NOT scan_81 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_81 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_81;
+        INSERT INTO erb_memo_scan_81 SELECT t.is_ancestor_of_links_id::text FROM is_ancestor_of_links t WHERE t.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
+        scan_81 := true;
       END IF;
       DELETE FROM erb_memo_is_ancestor_of_links_is_ancestor_of_is_in WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_ancestor_of_links' AND col = 'is_ancestor_of_links_id');
-      DELETE FROM erb_memo_is_ancestor_of_links_is_ancestor_of_is_in WHERE id IN (SELECT id FROM erb_memo_scan_73);
+      DELETE FROM erb_memo_is_ancestor_of_links_is_ancestor_of_is_in WHERE id IN (SELECT id FROM erb_memo_scan_81);
     END IF;
   END IF;
   -- is_ancestor_of_links.is_ancestor_of_from_is_parent_of_links_count: narrowed to its own rows and the rows that reach a touched row: is_ancestor_of_links.(subject,object) -> is_parent_of_links; is_ancestor_of_links.(subject,object) -> is_parent_of_links.(reasoning) -> reasoning
@@ -6567,21 +6795,21 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('is_ancestor_of_links', 'is_parent_of_links', 'reasoning')) THEN
       DELETE FROM erb_memo_is_ancestor_of_links_is_ancestor_of_from_is_parent_of_links_count;
     ELSE
-      IF NOT scan_74 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_74 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_74;
-        INSERT INTO erb_memo_scan_74 SELECT t.is_ancestor_of_links_id::text FROM is_ancestor_of_links t WHERE COALESCE(t.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'subject'), false) AND COALESCE(t.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'object'), false);
-        scan_74 := true;
+      IF NOT scan_82 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_82 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_82;
+        INSERT INTO erb_memo_scan_82 SELECT t.is_ancestor_of_links_id::text FROM is_ancestor_of_links t WHERE COALESCE(t.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'subject'), false) AND COALESCE(t.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'object'), false);
+        scan_82 := true;
       END IF;
-      IF NOT scan_75 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_75 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_75;
-        INSERT INTO erb_memo_scan_75 SELECT t.is_ancestor_of_links_id::text FROM is_ancestor_of_links t WHERE COALESCE(t.subject::text IN (SELECT g0.subject::text FROM is_parent_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false) AND COALESCE(t.object::text IN (SELECT g0.object::text FROM is_parent_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false);
-        scan_75 := true;
+      IF NOT scan_83 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_83 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_83;
+        INSERT INTO erb_memo_scan_83 SELECT t.is_ancestor_of_links_id::text FROM is_ancestor_of_links t WHERE COALESCE(t.subject::text IN (SELECT g0.subject::text FROM is_parent_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false) AND COALESCE(t.object::text IN (SELECT g0.object::text FROM is_parent_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false);
+        scan_83 := true;
       END IF;
       DELETE FROM erb_memo_is_ancestor_of_links_is_ancestor_of_from_is_parent_of_links_count WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_ancestor_of_links' AND col = 'is_ancestor_of_links_id');
-      DELETE FROM erb_memo_is_ancestor_of_links_is_ancestor_of_from_is_parent_of_links_count WHERE id IN (SELECT id FROM erb_memo_scan_74);
-      DELETE FROM erb_memo_is_ancestor_of_links_is_ancestor_of_from_is_parent_of_links_count WHERE id IN (SELECT id FROM erb_memo_scan_75);
+      DELETE FROM erb_memo_is_ancestor_of_links_is_ancestor_of_from_is_parent_of_links_count WHERE id IN (SELECT id FROM erb_memo_scan_82);
+      DELETE FROM erb_memo_is_ancestor_of_links_is_ancestor_of_from_is_parent_of_links_count WHERE id IN (SELECT id FROM erb_memo_scan_83);
     END IF;
   END IF;
   -- is_ancestor_of_links.holds_directly: narrowed to its own rows and the rows that reach a touched row: is_ancestor_of_links.(reasoning) -> reasoning; is_ancestor_of_links.(subject,object) -> is_parent_of_links; is_ancestor_of_links.(subject,object) -> is_parent_of_links.(reasoning) -> reasoning
@@ -6590,28 +6818,28 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('is_ancestor_of_links', 'is_parent_of_links', 'reasoning')) THEN
       DELETE FROM erb_memo_is_ancestor_of_links_holds_directly;
     ELSE
-      IF NOT scan_73 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_73 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_73;
-        INSERT INTO erb_memo_scan_73 SELECT t.is_ancestor_of_links_id::text FROM is_ancestor_of_links t WHERE t.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
-        scan_73 := true;
+      IF NOT scan_81 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_81 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_81;
+        INSERT INTO erb_memo_scan_81 SELECT t.is_ancestor_of_links_id::text FROM is_ancestor_of_links t WHERE t.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
+        scan_81 := true;
       END IF;
-      IF NOT scan_74 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_74 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_74;
-        INSERT INTO erb_memo_scan_74 SELECT t.is_ancestor_of_links_id::text FROM is_ancestor_of_links t WHERE COALESCE(t.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'subject'), false) AND COALESCE(t.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'object'), false);
-        scan_74 := true;
+      IF NOT scan_82 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_82 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_82;
+        INSERT INTO erb_memo_scan_82 SELECT t.is_ancestor_of_links_id::text FROM is_ancestor_of_links t WHERE COALESCE(t.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'subject'), false) AND COALESCE(t.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'object'), false);
+        scan_82 := true;
       END IF;
-      IF NOT scan_75 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_75 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_75;
-        INSERT INTO erb_memo_scan_75 SELECT t.is_ancestor_of_links_id::text FROM is_ancestor_of_links t WHERE COALESCE(t.subject::text IN (SELECT g0.subject::text FROM is_parent_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false) AND COALESCE(t.object::text IN (SELECT g0.object::text FROM is_parent_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false);
-        scan_75 := true;
+      IF NOT scan_83 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_83 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_83;
+        INSERT INTO erb_memo_scan_83 SELECT t.is_ancestor_of_links_id::text FROM is_ancestor_of_links t WHERE COALESCE(t.subject::text IN (SELECT g0.subject::text FROM is_parent_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false) AND COALESCE(t.object::text IN (SELECT g0.object::text FROM is_parent_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false);
+        scan_83 := true;
       END IF;
       DELETE FROM erb_memo_is_ancestor_of_links_holds_directly WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_ancestor_of_links' AND col = 'is_ancestor_of_links_id');
-      DELETE FROM erb_memo_is_ancestor_of_links_holds_directly WHERE id IN (SELECT id FROM erb_memo_scan_73);
-      DELETE FROM erb_memo_is_ancestor_of_links_holds_directly WHERE id IN (SELECT id FROM erb_memo_scan_74);
-      DELETE FROM erb_memo_is_ancestor_of_links_holds_directly WHERE id IN (SELECT id FROM erb_memo_scan_75);
+      DELETE FROM erb_memo_is_ancestor_of_links_holds_directly WHERE id IN (SELECT id FROM erb_memo_scan_81);
+      DELETE FROM erb_memo_is_ancestor_of_links_holds_directly WHERE id IN (SELECT id FROM erb_memo_scan_82);
+      DELETE FROM erb_memo_is_ancestor_of_links_holds_directly WHERE id IN (SELECT id FROM erb_memo_scan_83);
     END IF;
   END IF;
   -- is_ancestor_of_links.transitive_is_on: narrowed to its own rows and the rows that reach a touched row: is_ancestor_of_links.(reasoning) -> reasoning
@@ -6620,14 +6848,14 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('is_ancestor_of_links', 'reasoning')) THEN
       DELETE FROM erb_memo_is_ancestor_of_links_transitive_is_on;
     ELSE
-      IF NOT scan_73 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_73 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_73;
-        INSERT INTO erb_memo_scan_73 SELECT t.is_ancestor_of_links_id::text FROM is_ancestor_of_links t WHERE t.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
-        scan_73 := true;
+      IF NOT scan_81 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_81 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_81;
+        INSERT INTO erb_memo_scan_81 SELECT t.is_ancestor_of_links_id::text FROM is_ancestor_of_links t WHERE t.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
+        scan_81 := true;
       END IF;
       DELETE FROM erb_memo_is_ancestor_of_links_transitive_is_on WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_ancestor_of_links' AND col = 'is_ancestor_of_links_id');
-      DELETE FROM erb_memo_is_ancestor_of_links_transitive_is_on WHERE id IN (SELECT id FROM erb_memo_scan_73);
+      DELETE FROM erb_memo_is_ancestor_of_links_transitive_is_on WHERE id IN (SELECT id FROM erb_memo_scan_81);
     END IF;
   END IF;
   -- is_ancestor_of_links.subject_label: narrowed to its own rows and the rows that reach a touched row: is_ancestor_of_links.(subject) -> individuals
@@ -6636,14 +6864,14 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('individuals', 'is_ancestor_of_links')) THEN
       DELETE FROM erb_memo_is_ancestor_of_links_subject_label;
     ELSE
-      IF NOT scan_77 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_77 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_77;
-        INSERT INTO erb_memo_scan_77 SELECT t.is_ancestor_of_links_id::text FROM is_ancestor_of_links t WHERE t.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'individuals' AND col = 'individual_id');
-        scan_77 := true;
+      IF NOT scan_85 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_85 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_85;
+        INSERT INTO erb_memo_scan_85 SELECT t.is_ancestor_of_links_id::text FROM is_ancestor_of_links t WHERE t.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'individuals' AND col = 'individual_id');
+        scan_85 := true;
       END IF;
       DELETE FROM erb_memo_is_ancestor_of_links_subject_label WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_ancestor_of_links' AND col = 'is_ancestor_of_links_id');
-      DELETE FROM erb_memo_is_ancestor_of_links_subject_label WHERE id IN (SELECT id FROM erb_memo_scan_77);
+      DELETE FROM erb_memo_is_ancestor_of_links_subject_label WHERE id IN (SELECT id FROM erb_memo_scan_85);
     END IF;
   END IF;
   -- is_ancestor_of_links.object_label: narrowed to its own rows and the rows that reach a touched row: is_ancestor_of_links.(object) -> individuals
@@ -6652,14 +6880,14 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('individuals', 'is_ancestor_of_links')) THEN
       DELETE FROM erb_memo_is_ancestor_of_links_object_label;
     ELSE
-      IF NOT scan_78 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_78 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_78;
-        INSERT INTO erb_memo_scan_78 SELECT t.is_ancestor_of_links_id::text FROM is_ancestor_of_links t WHERE t.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'individuals' AND col = 'individual_id');
-        scan_78 := true;
+      IF NOT scan_86 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_86 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_86;
+        INSERT INTO erb_memo_scan_86 SELECT t.is_ancestor_of_links_id::text FROM is_ancestor_of_links t WHERE t.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'individuals' AND col = 'individual_id');
+        scan_86 := true;
       END IF;
       DELETE FROM erb_memo_is_ancestor_of_links_object_label WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_ancestor_of_links' AND col = 'is_ancestor_of_links_id');
-      DELETE FROM erb_memo_is_ancestor_of_links_object_label WHERE id IN (SELECT id FROM erb_memo_scan_78);
+      DELETE FROM erb_memo_is_ancestor_of_links_object_label WHERE id IN (SELECT id FROM erb_memo_scan_86);
     END IF;
   END IF;
   -- is_classmate_of_links.is_classmate_of_is_in: narrowed to its own rows and the rows that reach a touched row: is_classmate_of_links.(reasoning) -> reasoning
@@ -6668,14 +6896,14 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('is_classmate_of_links', 'reasoning')) THEN
       DELETE FROM erb_memo_is_classmate_of_links_is_classmate_of_is_in;
     ELSE
-      IF NOT scan_79 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_79 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_79;
-        INSERT INTO erb_memo_scan_79 SELECT t.is_classmate_of_links_id::text FROM is_classmate_of_links t WHERE t.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
-        scan_79 := true;
+      IF NOT scan_87 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_87 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_87;
+        INSERT INTO erb_memo_scan_87 SELECT t.is_classmate_of_links_id::text FROM is_classmate_of_links t WHERE t.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
+        scan_87 := true;
       END IF;
       DELETE FROM erb_memo_is_classmate_of_links_is_classmate_of_is_in WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_classmate_of_links' AND col = 'is_classmate_of_links_id');
-      DELETE FROM erb_memo_is_classmate_of_links_is_classmate_of_is_in WHERE id IN (SELECT id FROM erb_memo_scan_79);
+      DELETE FROM erb_memo_is_classmate_of_links_is_classmate_of_is_in WHERE id IN (SELECT id FROM erb_memo_scan_87);
     END IF;
   END IF;
   -- is_classmate_of_links.symmetric_is_on: narrowed to its own rows and the rows that reach a touched row: is_classmate_of_links.(reasoning) -> reasoning
@@ -6684,14 +6912,14 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('is_classmate_of_links', 'reasoning')) THEN
       DELETE FROM erb_memo_is_classmate_of_links_symmetric_is_on;
     ELSE
-      IF NOT scan_79 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_79 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_79;
-        INSERT INTO erb_memo_scan_79 SELECT t.is_classmate_of_links_id::text FROM is_classmate_of_links t WHERE t.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
-        scan_79 := true;
+      IF NOT scan_87 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_87 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_87;
+        INSERT INTO erb_memo_scan_87 SELECT t.is_classmate_of_links_id::text FROM is_classmate_of_links t WHERE t.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
+        scan_87 := true;
       END IF;
       DELETE FROM erb_memo_is_classmate_of_links_symmetric_is_on WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_classmate_of_links' AND col = 'is_classmate_of_links_id');
-      DELETE FROM erb_memo_is_classmate_of_links_symmetric_is_on WHERE id IN (SELECT id FROM erb_memo_scan_79);
+      DELETE FROM erb_memo_is_classmate_of_links_symmetric_is_on WHERE id IN (SELECT id FROM erb_memo_scan_87);
     END IF;
   END IF;
   -- is_classmate_of_links.is_classmate_of_from_is_classmate_of_links_reversed_count: narrowed to its own rows and the rows that reach a touched row: is_classmate_of_links.(subject,object) -> is_classmate_of_links; is_classmate_of_links.(subject,object) -> is_classmate_of_links.(reasoning) -> reasoning; is_classmate_of_links.(reasoning) -> reasoning
@@ -6700,28 +6928,28 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('is_classmate_of_links', 'reasoning')) THEN
       DELETE FROM erb_memo_is_classmate_of_links_is_classmate_of_from_is_classmate_of_links_reversed_count;
     ELSE
-      IF NOT scan_80 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_80 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_80;
-        INSERT INTO erb_memo_scan_80 SELECT t.is_classmate_of_links_id::text FROM is_classmate_of_links t WHERE COALESCE(t.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_classmate_of_links' AND col = 'object'), false) AND COALESCE(t.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_classmate_of_links' AND col = 'subject'), false);
-        scan_80 := true;
+      IF NOT scan_88 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_88 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_88;
+        INSERT INTO erb_memo_scan_88 SELECT t.is_classmate_of_links_id::text FROM is_classmate_of_links t WHERE COALESCE(t.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_classmate_of_links' AND col = 'object'), false) AND COALESCE(t.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_classmate_of_links' AND col = 'subject'), false);
+        scan_88 := true;
       END IF;
-      IF NOT scan_81 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_81 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_81;
-        INSERT INTO erb_memo_scan_81 SELECT t.is_classmate_of_links_id::text FROM is_classmate_of_links t WHERE COALESCE(t.subject::text IN (SELECT g0.object::text FROM is_classmate_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false) AND COALESCE(t.object::text IN (SELECT g0.subject::text FROM is_classmate_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false);
-        scan_81 := true;
+      IF NOT scan_89 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_89 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_89;
+        INSERT INTO erb_memo_scan_89 SELECT t.is_classmate_of_links_id::text FROM is_classmate_of_links t WHERE COALESCE(t.subject::text IN (SELECT g0.object::text FROM is_classmate_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false) AND COALESCE(t.object::text IN (SELECT g0.subject::text FROM is_classmate_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false);
+        scan_89 := true;
       END IF;
-      IF NOT scan_79 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_79 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_79;
-        INSERT INTO erb_memo_scan_79 SELECT t.is_classmate_of_links_id::text FROM is_classmate_of_links t WHERE t.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
-        scan_79 := true;
+      IF NOT scan_87 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_87 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_87;
+        INSERT INTO erb_memo_scan_87 SELECT t.is_classmate_of_links_id::text FROM is_classmate_of_links t WHERE t.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
+        scan_87 := true;
       END IF;
       DELETE FROM erb_memo_is_classmate_of_links_is_classmate_of_from_is_classmate_of_links_reversed_count WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_classmate_of_links' AND col = 'is_classmate_of_links_id');
-      DELETE FROM erb_memo_is_classmate_of_links_is_classmate_of_from_is_classmate_of_links_reversed_count WHERE id IN (SELECT id FROM erb_memo_scan_80);
-      DELETE FROM erb_memo_is_classmate_of_links_is_classmate_of_from_is_classmate_of_links_reversed_count WHERE id IN (SELECT id FROM erb_memo_scan_81);
-      DELETE FROM erb_memo_is_classmate_of_links_is_classmate_of_from_is_classmate_of_links_reversed_count WHERE id IN (SELECT id FROM erb_memo_scan_79);
+      DELETE FROM erb_memo_is_classmate_of_links_is_classmate_of_from_is_classmate_of_links_reversed_count WHERE id IN (SELECT id FROM erb_memo_scan_88);
+      DELETE FROM erb_memo_is_classmate_of_links_is_classmate_of_from_is_classmate_of_links_reversed_count WHERE id IN (SELECT id FROM erb_memo_scan_89);
+      DELETE FROM erb_memo_is_classmate_of_links_is_classmate_of_from_is_classmate_of_links_reversed_count WHERE id IN (SELECT id FROM erb_memo_scan_87);
     END IF;
   END IF;
   -- is_classmate_of_links.is_classmate_of_holds: narrowed to its own rows and the rows that reach a touched row: is_classmate_of_links.(reasoning) -> reasoning; is_classmate_of_links.(subject,object) -> is_classmate_of_links; is_classmate_of_links.(subject,object) -> is_classmate_of_links.(reasoning) -> reasoning
@@ -6730,28 +6958,28 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('is_classmate_of_links', 'reasoning')) THEN
       DELETE FROM erb_memo_is_classmate_of_links_is_classmate_of_holds;
     ELSE
-      IF NOT scan_79 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_79 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_79;
-        INSERT INTO erb_memo_scan_79 SELECT t.is_classmate_of_links_id::text FROM is_classmate_of_links t WHERE t.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
-        scan_79 := true;
+      IF NOT scan_87 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_87 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_87;
+        INSERT INTO erb_memo_scan_87 SELECT t.is_classmate_of_links_id::text FROM is_classmate_of_links t WHERE t.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
+        scan_87 := true;
       END IF;
-      IF NOT scan_80 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_80 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_80;
-        INSERT INTO erb_memo_scan_80 SELECT t.is_classmate_of_links_id::text FROM is_classmate_of_links t WHERE COALESCE(t.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_classmate_of_links' AND col = 'object'), false) AND COALESCE(t.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_classmate_of_links' AND col = 'subject'), false);
-        scan_80 := true;
+      IF NOT scan_88 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_88 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_88;
+        INSERT INTO erb_memo_scan_88 SELECT t.is_classmate_of_links_id::text FROM is_classmate_of_links t WHERE COALESCE(t.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_classmate_of_links' AND col = 'object'), false) AND COALESCE(t.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_classmate_of_links' AND col = 'subject'), false);
+        scan_88 := true;
       END IF;
-      IF NOT scan_81 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_81 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_81;
-        INSERT INTO erb_memo_scan_81 SELECT t.is_classmate_of_links_id::text FROM is_classmate_of_links t WHERE COALESCE(t.subject::text IN (SELECT g0.object::text FROM is_classmate_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false) AND COALESCE(t.object::text IN (SELECT g0.subject::text FROM is_classmate_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false);
-        scan_81 := true;
+      IF NOT scan_89 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_89 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_89;
+        INSERT INTO erb_memo_scan_89 SELECT t.is_classmate_of_links_id::text FROM is_classmate_of_links t WHERE COALESCE(t.subject::text IN (SELECT g0.object::text FROM is_classmate_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false) AND COALESCE(t.object::text IN (SELECT g0.subject::text FROM is_classmate_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false);
+        scan_89 := true;
       END IF;
       DELETE FROM erb_memo_is_classmate_of_links_is_classmate_of_holds WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_classmate_of_links' AND col = 'is_classmate_of_links_id');
-      DELETE FROM erb_memo_is_classmate_of_links_is_classmate_of_holds WHERE id IN (SELECT id FROM erb_memo_scan_79);
-      DELETE FROM erb_memo_is_classmate_of_links_is_classmate_of_holds WHERE id IN (SELECT id FROM erb_memo_scan_80);
-      DELETE FROM erb_memo_is_classmate_of_links_is_classmate_of_holds WHERE id IN (SELECT id FROM erb_memo_scan_81);
+      DELETE FROM erb_memo_is_classmate_of_links_is_classmate_of_holds WHERE id IN (SELECT id FROM erb_memo_scan_87);
+      DELETE FROM erb_memo_is_classmate_of_links_is_classmate_of_holds WHERE id IN (SELECT id FROM erb_memo_scan_88);
+      DELETE FROM erb_memo_is_classmate_of_links_is_classmate_of_holds WHERE id IN (SELECT id FROM erb_memo_scan_89);
     END IF;
   END IF;
   -- is_classmate_of_links.is_classmate_of_is_concluded: narrowed to its own rows and the rows that reach a touched row: is_classmate_of_links.(reasoning) -> reasoning; is_classmate_of_links.(subject,object) -> is_classmate_of_links; is_classmate_of_links.(subject,object) -> is_classmate_of_links.(reasoning) -> reasoning
@@ -6760,28 +6988,28 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('is_classmate_of_links', 'reasoning')) THEN
       DELETE FROM erb_memo_is_classmate_of_links_is_classmate_of_is_concluded;
     ELSE
-      IF NOT scan_79 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_79 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_79;
-        INSERT INTO erb_memo_scan_79 SELECT t.is_classmate_of_links_id::text FROM is_classmate_of_links t WHERE t.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
-        scan_79 := true;
+      IF NOT scan_87 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_87 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_87;
+        INSERT INTO erb_memo_scan_87 SELECT t.is_classmate_of_links_id::text FROM is_classmate_of_links t WHERE t.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
+        scan_87 := true;
       END IF;
-      IF NOT scan_80 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_80 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_80;
-        INSERT INTO erb_memo_scan_80 SELECT t.is_classmate_of_links_id::text FROM is_classmate_of_links t WHERE COALESCE(t.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_classmate_of_links' AND col = 'object'), false) AND COALESCE(t.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_classmate_of_links' AND col = 'subject'), false);
-        scan_80 := true;
+      IF NOT scan_88 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_88 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_88;
+        INSERT INTO erb_memo_scan_88 SELECT t.is_classmate_of_links_id::text FROM is_classmate_of_links t WHERE COALESCE(t.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_classmate_of_links' AND col = 'object'), false) AND COALESCE(t.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_classmate_of_links' AND col = 'subject'), false);
+        scan_88 := true;
       END IF;
-      IF NOT scan_81 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_81 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_81;
-        INSERT INTO erb_memo_scan_81 SELECT t.is_classmate_of_links_id::text FROM is_classmate_of_links t WHERE COALESCE(t.subject::text IN (SELECT g0.object::text FROM is_classmate_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false) AND COALESCE(t.object::text IN (SELECT g0.subject::text FROM is_classmate_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false);
-        scan_81 := true;
+      IF NOT scan_89 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_89 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_89;
+        INSERT INTO erb_memo_scan_89 SELECT t.is_classmate_of_links_id::text FROM is_classmate_of_links t WHERE COALESCE(t.subject::text IN (SELECT g0.object::text FROM is_classmate_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false) AND COALESCE(t.object::text IN (SELECT g0.subject::text FROM is_classmate_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false);
+        scan_89 := true;
       END IF;
       DELETE FROM erb_memo_is_classmate_of_links_is_classmate_of_is_concluded WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_classmate_of_links' AND col = 'is_classmate_of_links_id');
-      DELETE FROM erb_memo_is_classmate_of_links_is_classmate_of_is_concluded WHERE id IN (SELECT id FROM erb_memo_scan_79);
-      DELETE FROM erb_memo_is_classmate_of_links_is_classmate_of_is_concluded WHERE id IN (SELECT id FROM erb_memo_scan_80);
-      DELETE FROM erb_memo_is_classmate_of_links_is_classmate_of_is_concluded WHERE id IN (SELECT id FROM erb_memo_scan_81);
+      DELETE FROM erb_memo_is_classmate_of_links_is_classmate_of_is_concluded WHERE id IN (SELECT id FROM erb_memo_scan_87);
+      DELETE FROM erb_memo_is_classmate_of_links_is_classmate_of_is_concluded WHERE id IN (SELECT id FROM erb_memo_scan_88);
+      DELETE FROM erb_memo_is_classmate_of_links_is_classmate_of_is_concluded WHERE id IN (SELECT id FROM erb_memo_scan_89);
     END IF;
   END IF;
   -- is_classmate_of_links.subject_label: narrowed to its own rows and the rows that reach a touched row: is_classmate_of_links.(subject) -> individuals
@@ -6790,14 +7018,14 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('individuals', 'is_classmate_of_links')) THEN
       DELETE FROM erb_memo_is_classmate_of_links_subject_label;
     ELSE
-      IF NOT scan_82 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_82 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_82;
-        INSERT INTO erb_memo_scan_82 SELECT t.is_classmate_of_links_id::text FROM is_classmate_of_links t WHERE t.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'individuals' AND col = 'individual_id');
-        scan_82 := true;
+      IF NOT scan_90 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_90 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_90;
+        INSERT INTO erb_memo_scan_90 SELECT t.is_classmate_of_links_id::text FROM is_classmate_of_links t WHERE t.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'individuals' AND col = 'individual_id');
+        scan_90 := true;
       END IF;
       DELETE FROM erb_memo_is_classmate_of_links_subject_label WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_classmate_of_links' AND col = 'is_classmate_of_links_id');
-      DELETE FROM erb_memo_is_classmate_of_links_subject_label WHERE id IN (SELECT id FROM erb_memo_scan_82);
+      DELETE FROM erb_memo_is_classmate_of_links_subject_label WHERE id IN (SELECT id FROM erb_memo_scan_90);
     END IF;
   END IF;
   -- is_classmate_of_links.object_label: narrowed to its own rows and the rows that reach a touched row: is_classmate_of_links.(object) -> individuals
@@ -6806,14 +7034,14 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('individuals', 'is_classmate_of_links')) THEN
       DELETE FROM erb_memo_is_classmate_of_links_object_label;
     ELSE
-      IF NOT scan_83 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_83 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_83;
-        INSERT INTO erb_memo_scan_83 SELECT t.is_classmate_of_links_id::text FROM is_classmate_of_links t WHERE t.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'individuals' AND col = 'individual_id');
-        scan_83 := true;
+      IF NOT scan_91 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_91 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_91;
+        INSERT INTO erb_memo_scan_91 SELECT t.is_classmate_of_links_id::text FROM is_classmate_of_links t WHERE t.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'individuals' AND col = 'individual_id');
+        scan_91 := true;
       END IF;
       DELETE FROM erb_memo_is_classmate_of_links_object_label WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_classmate_of_links' AND col = 'is_classmate_of_links_id');
-      DELETE FROM erb_memo_is_classmate_of_links_object_label WHERE id IN (SELECT id FROM erb_memo_scan_83);
+      DELETE FROM erb_memo_is_classmate_of_links_object_label WHERE id IN (SELECT id FROM erb_memo_scan_91);
     END IF;
   END IF;
   -- plays_at_links.plays_at_is_in: narrowed to its own rows and the rows that reach a touched row: plays_at_links.(reasoning) -> reasoning
@@ -6822,14 +7050,14 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('plays_at_links', 'reasoning')) THEN
       DELETE FROM erb_memo_plays_at_links_plays_at_is_in;
     ELSE
-      IF NOT scan_84 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_84 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_84;
-        INSERT INTO erb_memo_scan_84 SELECT t.plays_at_links_id::text FROM plays_at_links t WHERE t.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
-        scan_84 := true;
+      IF NOT scan_92 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_92 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_92;
+        INSERT INTO erb_memo_scan_92 SELECT t.plays_at_links_id::text FROM plays_at_links t WHERE t.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
+        scan_92 := true;
       END IF;
       DELETE FROM erb_memo_plays_at_links_plays_at_is_in WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'plays_at_links' AND col = 'plays_at_links_id');
-      DELETE FROM erb_memo_plays_at_links_plays_at_is_in WHERE id IN (SELECT id FROM erb_memo_scan_84);
+      DELETE FROM erb_memo_plays_at_links_plays_at_is_in WHERE id IN (SELECT id FROM erb_memo_scan_92);
     END IF;
   END IF;
   -- plays_at_links.plays_at_holds: narrowed to its own rows and the rows that reach a touched row: plays_at_links.(reasoning) -> reasoning
@@ -6838,14 +7066,14 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('plays_at_links', 'reasoning')) THEN
       DELETE FROM erb_memo_plays_at_links_plays_at_holds;
     ELSE
-      IF NOT scan_84 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_84 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_84;
-        INSERT INTO erb_memo_scan_84 SELECT t.plays_at_links_id::text FROM plays_at_links t WHERE t.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
-        scan_84 := true;
+      IF NOT scan_92 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_92 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_92;
+        INSERT INTO erb_memo_scan_92 SELECT t.plays_at_links_id::text FROM plays_at_links t WHERE t.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
+        scan_92 := true;
       END IF;
       DELETE FROM erb_memo_plays_at_links_plays_at_holds WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'plays_at_links' AND col = 'plays_at_links_id');
-      DELETE FROM erb_memo_plays_at_links_plays_at_holds WHERE id IN (SELECT id FROM erb_memo_scan_84);
+      DELETE FROM erb_memo_plays_at_links_plays_at_holds WHERE id IN (SELECT id FROM erb_memo_scan_92);
     END IF;
   END IF;
   -- plays_at_links.plays_at_is_concluded: narrowed to its own rows and the rows that reach a touched row: plays_at_links.(reasoning) -> reasoning
@@ -6854,14 +7082,14 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('plays_at_links', 'reasoning')) THEN
       DELETE FROM erb_memo_plays_at_links_plays_at_is_concluded;
     ELSE
-      IF NOT scan_84 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_84 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_84;
-        INSERT INTO erb_memo_scan_84 SELECT t.plays_at_links_id::text FROM plays_at_links t WHERE t.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
-        scan_84 := true;
+      IF NOT scan_92 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_92 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_92;
+        INSERT INTO erb_memo_scan_92 SELECT t.plays_at_links_id::text FROM plays_at_links t WHERE t.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
+        scan_92 := true;
       END IF;
       DELETE FROM erb_memo_plays_at_links_plays_at_is_concluded WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'plays_at_links' AND col = 'plays_at_links_id');
-      DELETE FROM erb_memo_plays_at_links_plays_at_is_concluded WHERE id IN (SELECT id FROM erb_memo_scan_84);
+      DELETE FROM erb_memo_plays_at_links_plays_at_is_concluded WHERE id IN (SELECT id FROM erb_memo_scan_92);
     END IF;
   END IF;
   -- plays_at_links.subject_label: narrowed to its own rows and the rows that reach a touched row: plays_at_links.(subject) -> individuals
@@ -6870,14 +7098,14 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('individuals', 'plays_at_links')) THEN
       DELETE FROM erb_memo_plays_at_links_subject_label;
     ELSE
-      IF NOT scan_85 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_85 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_85;
-        INSERT INTO erb_memo_scan_85 SELECT t.plays_at_links_id::text FROM plays_at_links t WHERE t.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'individuals' AND col = 'individual_id');
-        scan_85 := true;
+      IF NOT scan_93 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_93 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_93;
+        INSERT INTO erb_memo_scan_93 SELECT t.plays_at_links_id::text FROM plays_at_links t WHERE t.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'individuals' AND col = 'individual_id');
+        scan_93 := true;
       END IF;
       DELETE FROM erb_memo_plays_at_links_subject_label WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'plays_at_links' AND col = 'plays_at_links_id');
-      DELETE FROM erb_memo_plays_at_links_subject_label WHERE id IN (SELECT id FROM erb_memo_scan_85);
+      DELETE FROM erb_memo_plays_at_links_subject_label WHERE id IN (SELECT id FROM erb_memo_scan_93);
     END IF;
   END IF;
   -- plays_at_links.object_label: narrowed to its own rows and the rows that reach a touched row: plays_at_links.(object) -> individuals
@@ -6886,14 +7114,14 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('individuals', 'plays_at_links')) THEN
       DELETE FROM erb_memo_plays_at_links_object_label;
     ELSE
-      IF NOT scan_86 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_86 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_86;
-        INSERT INTO erb_memo_scan_86 SELECT t.plays_at_links_id::text FROM plays_at_links t WHERE t.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'individuals' AND col = 'individual_id');
-        scan_86 := true;
+      IF NOT scan_94 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_94 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_94;
+        INSERT INTO erb_memo_scan_94 SELECT t.plays_at_links_id::text FROM plays_at_links t WHERE t.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'individuals' AND col = 'individual_id');
+        scan_94 := true;
       END IF;
       DELETE FROM erb_memo_plays_at_links_object_label WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'plays_at_links' AND col = 'plays_at_links_id');
-      DELETE FROM erb_memo_plays_at_links_object_label WHERE id IN (SELECT id FROM erb_memo_scan_86);
+      DELETE FROM erb_memo_plays_at_links_object_label WHERE id IN (SELECT id FROM erb_memo_scan_94);
     END IF;
   END IF;
   -- teaches_links.teaches_is_in: narrowed to its own rows and the rows that reach a touched row: teaches_links.(reasoning) -> reasoning
@@ -6902,14 +7130,14 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('reasoning', 'teaches_links')) THEN
       DELETE FROM erb_memo_teaches_links_teaches_is_in;
     ELSE
-      IF NOT scan_87 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_87 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_87;
-        INSERT INTO erb_memo_scan_87 SELECT t.teaches_links_id::text FROM teaches_links t WHERE t.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
-        scan_87 := true;
+      IF NOT scan_95 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_95 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_95;
+        INSERT INTO erb_memo_scan_95 SELECT t.teaches_links_id::text FROM teaches_links t WHERE t.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
+        scan_95 := true;
       END IF;
       DELETE FROM erb_memo_teaches_links_teaches_is_in WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'teaches_links' AND col = 'teaches_links_id');
-      DELETE FROM erb_memo_teaches_links_teaches_is_in WHERE id IN (SELECT id FROM erb_memo_scan_87);
+      DELETE FROM erb_memo_teaches_links_teaches_is_in WHERE id IN (SELECT id FROM erb_memo_scan_95);
     END IF;
   END IF;
   -- teaches_links.teaches_holds: narrowed to its own rows and the rows that reach a touched row: teaches_links.(reasoning) -> reasoning
@@ -6918,14 +7146,14 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('reasoning', 'teaches_links')) THEN
       DELETE FROM erb_memo_teaches_links_teaches_holds;
     ELSE
-      IF NOT scan_87 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_87 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_87;
-        INSERT INTO erb_memo_scan_87 SELECT t.teaches_links_id::text FROM teaches_links t WHERE t.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
-        scan_87 := true;
+      IF NOT scan_95 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_95 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_95;
+        INSERT INTO erb_memo_scan_95 SELECT t.teaches_links_id::text FROM teaches_links t WHERE t.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
+        scan_95 := true;
       END IF;
       DELETE FROM erb_memo_teaches_links_teaches_holds WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'teaches_links' AND col = 'teaches_links_id');
-      DELETE FROM erb_memo_teaches_links_teaches_holds WHERE id IN (SELECT id FROM erb_memo_scan_87);
+      DELETE FROM erb_memo_teaches_links_teaches_holds WHERE id IN (SELECT id FROM erb_memo_scan_95);
     END IF;
   END IF;
   -- teaches_links.teaches_is_concluded: narrowed to its own rows and the rows that reach a touched row: teaches_links.(reasoning) -> reasoning
@@ -6934,14 +7162,14 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('reasoning', 'teaches_links')) THEN
       DELETE FROM erb_memo_teaches_links_teaches_is_concluded;
     ELSE
-      IF NOT scan_87 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_87 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_87;
-        INSERT INTO erb_memo_scan_87 SELECT t.teaches_links_id::text FROM teaches_links t WHERE t.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
-        scan_87 := true;
+      IF NOT scan_95 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_95 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_95;
+        INSERT INTO erb_memo_scan_95 SELECT t.teaches_links_id::text FROM teaches_links t WHERE t.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
+        scan_95 := true;
       END IF;
       DELETE FROM erb_memo_teaches_links_teaches_is_concluded WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'teaches_links' AND col = 'teaches_links_id');
-      DELETE FROM erb_memo_teaches_links_teaches_is_concluded WHERE id IN (SELECT id FROM erb_memo_scan_87);
+      DELETE FROM erb_memo_teaches_links_teaches_is_concluded WHERE id IN (SELECT id FROM erb_memo_scan_95);
     END IF;
   END IF;
   -- teaches_links.subject_label: narrowed to its own rows and the rows that reach a touched row: teaches_links.(subject) -> individuals
@@ -6950,14 +7178,14 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('individuals', 'teaches_links')) THEN
       DELETE FROM erb_memo_teaches_links_subject_label;
     ELSE
-      IF NOT scan_88 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_88 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_88;
-        INSERT INTO erb_memo_scan_88 SELECT t.teaches_links_id::text FROM teaches_links t WHERE t.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'individuals' AND col = 'individual_id');
-        scan_88 := true;
+      IF NOT scan_96 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_96 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_96;
+        INSERT INTO erb_memo_scan_96 SELECT t.teaches_links_id::text FROM teaches_links t WHERE t.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'individuals' AND col = 'individual_id');
+        scan_96 := true;
       END IF;
       DELETE FROM erb_memo_teaches_links_subject_label WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'teaches_links' AND col = 'teaches_links_id');
-      DELETE FROM erb_memo_teaches_links_subject_label WHERE id IN (SELECT id FROM erb_memo_scan_88);
+      DELETE FROM erb_memo_teaches_links_subject_label WHERE id IN (SELECT id FROM erb_memo_scan_96);
     END IF;
   END IF;
   -- teaches_links.object_label: narrowed to its own rows and the rows that reach a touched row: teaches_links.(object) -> individuals
@@ -6966,14 +7194,14 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('individuals', 'teaches_links')) THEN
       DELETE FROM erb_memo_teaches_links_object_label;
     ELSE
-      IF NOT scan_89 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_89 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_89;
-        INSERT INTO erb_memo_scan_89 SELECT t.teaches_links_id::text FROM teaches_links t WHERE t.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'individuals' AND col = 'individual_id');
-        scan_89 := true;
+      IF NOT scan_97 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_97 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_97;
+        INSERT INTO erb_memo_scan_97 SELECT t.teaches_links_id::text FROM teaches_links t WHERE t.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'individuals' AND col = 'individual_id');
+        scan_97 := true;
       END IF;
       DELETE FROM erb_memo_teaches_links_object_label WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'teaches_links' AND col = 'teaches_links_id');
-      DELETE FROM erb_memo_teaches_links_object_label WHERE id IN (SELECT id FROM erb_memo_scan_89);
+      DELETE FROM erb_memo_teaches_links_object_label WHERE id IN (SELECT id FROM erb_memo_scan_97);
     END IF;
   END IF;
   -- reasoning.attends_links_conclusion_count: narrowed to its own rows and the rows that reach a touched row: reasoning.(reasoning_id) -> attends_links; reasoning.(reasoning_id) -> attends_links.(reasoning) -> reasoning
@@ -6982,21 +7210,21 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('attends_links', 'reasoning')) THEN
       DELETE FROM erb_memo_reasoning_attends_links_conclusion_count;
     ELSE
-      IF NOT scan_90 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_90 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_90;
-        INSERT INTO erb_memo_scan_90 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'attends_links' AND col = 'reasoning');
-        scan_90 := true;
+      IF NOT scan_98 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_98 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_98;
+        INSERT INTO erb_memo_scan_98 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'attends_links' AND col = 'reasoning');
+        scan_98 := true;
       END IF;
-      IF NOT scan_91 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_91 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_91;
-        INSERT INTO erb_memo_scan_91 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM attends_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'));
-        scan_91 := true;
+      IF NOT scan_99 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_99 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_99;
+        INSERT INTO erb_memo_scan_99 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM attends_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'));
+        scan_99 := true;
       END IF;
       DELETE FROM erb_memo_reasoning_attends_links_conclusion_count WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
-      DELETE FROM erb_memo_reasoning_attends_links_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_90);
-      DELETE FROM erb_memo_reasoning_attends_links_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_91);
+      DELETE FROM erb_memo_reasoning_attends_links_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_98);
+      DELETE FROM erb_memo_reasoning_attends_links_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_99);
     END IF;
   END IF;
   -- reasoning.attends_links_stated_count: narrowed to its own rows and the rows that reach a touched row: reasoning.(reasoning_id) -> attends_links; reasoning.(reasoning_id) -> attends_links.(reasoning) -> reasoning
@@ -7005,218 +7233,258 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('attends_links', 'reasoning')) THEN
       DELETE FROM erb_memo_reasoning_attends_links_stated_count;
     ELSE
-      IF NOT scan_90 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_90 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_90;
-        INSERT INTO erb_memo_scan_90 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'attends_links' AND col = 'reasoning');
-        scan_90 := true;
-      END IF;
-      IF NOT scan_91 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_91 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_91;
-        INSERT INTO erb_memo_scan_91 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM attends_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'));
-        scan_91 := true;
-      END IF;
-      DELETE FROM erb_memo_reasoning_attends_links_stated_count WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
-      DELETE FROM erb_memo_reasoning_attends_links_stated_count WHERE id IN (SELECT id FROM erb_memo_scan_90);
-      DELETE FROM erb_memo_reasoning_attends_links_stated_count WHERE id IN (SELECT id FROM erb_memo_scan_91);
-    END IF;
-  END IF;
-  -- reasoning.individuals_conclusion_count: narrowed to its own rows and the rows that reach a touched row: reasoning.(reasoning_id) -> individuals; reasoning.(reasoning_id) -> individuals.(reasoning) -> reasoning; reasoning.(reasoning_id) -> individuals.(individual_id) -> attends_links; reasoning.(reasoning_id) -> individuals.(individual_id) -> attends_links.(reasoning) -> reasoning; reasoning.(reasoning_id) -> individuals.(individual_id) -> attends_links.(subject) -> individuals; reasoning.(reasoning_id) -> individuals.(individual_id) -> attends_links.(subject) -> individuals.(reasoning) -> reasoning; reasoning.(reasoning_id) -> individuals.(individual_id) -> attends_links.(subject) -> individuals.(individual_id) -> attends_links; reasoning.(reasoning_id) -> individuals.(individual_id) -> attends_links.(subject) -> individuals.(individual_id) -> attends_links.(reasoning) -> reasoning; reasoning.(reasoning_id) -> individuals.(individual_id) -> attends_links; reasoning.(reasoning_id) -> individuals.(individual_id) -> attends_links.(reasoning) -> reasoning; reasoning.(reasoning_id) -> individuals.(individual_id) -> attends_links.(object) -> individuals; reasoning.(reasoning_id) -> individuals.(individual_id) -> attends_links.(object) -> individuals.(reasoning) -> reasoning; reasoning.(reasoning_id) -> individuals.(individual_id) -> attends_links.(object) -> individuals.(individual_id) -> attends_links; reasoning.(reasoning_id) -> individuals.(individual_id) -> attends_links.(object) -> individuals.(individual_id) -> attends_links.(reasoning) -> reasoning; reasoning.(reasoning_id) -> individuals.(individual_id) -> attends_links.(object) -> individuals.(individual_id) -> attends_links.(subject) -> individuals; reasoning.(reasoning_id) -> individuals.(individual_id) -> attends_links.(object) -> individuals.(individual_id) -> attends_links.(subject) -> individuals.(reasoning) -> reasoning; reasoning.(reasoning_id) -> individuals.(individual_id) -> attends_links.(object) -> individuals.(individual_id) -> attends_links.(subject) -> individuals.(individual_id) -> attends_links; reasoning.(reasoning_id) -> individuals.(individual_id) -> attends_links.(object) -> individuals.(individual_id) -> attends_links.(subject) -> individuals.(individual_id) -> attends_links.(reasoning) -> reasoning; reasoning.(reasoning_id) -> individuals.(individual_id) -> is_parent_of_links; reasoning.(reasoning_id) -> individuals.(individual_id) -> is_parent_of_links.(reasoning) -> reasoning; reasoning.(reasoning_id) -> individuals.(individual_id) -> is_sibling_of_links; reasoning.(reasoning_id) -> individuals.(individual_id) -> is_sibling_of_links.(reasoning) -> reasoning; reasoning.(reasoning_id) -> individuals.(individual_id) -> is_sibling_of_links.(subject,object) -> is_sibling_of_links; reasoning.(reasoning_id) -> individuals.(individual_id) -> is_sibling_of_links.(subject,object) -> is_sibling_of_links.(reasoning) -> reasoning; reasoning.(reasoning_id) -> individuals.(individual_id) -> is_spouse_of_links; reasoning.(reasoning_id) -> individuals.(individual_id) -> is_spouse_of_links.(reasoning) -> reasoning; reasoning.(reasoning_id) -> individuals.(individual_id) -> is_spouse_of_links.(subject,object) -> is_spouse_of_links; reasoning.(reasoning_id) -> individuals.(individual_id) -> is_spouse_of_links.(subject,object) -> is_spouse_of_links.(reasoning) -> reasoning; reasoning.(reasoning_id) -> individuals.(individual_id) -> is_parent_of_links; reasoning.(reasoning_id) -> individuals.(individual_id) -> is_parent_of_links.(reasoning) -> reasoning
-  IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE tbl IN ('attends_links', 'individuals', 'is_parent_of_links', 'is_sibling_of_links', 'is_spouse_of_links', 'reasoning')) THEN
-    INSERT INTO erb_memo_pending(tag) VALUES ('reasoning.individuals_conclusion_count') ON CONFLICT DO NOTHING;
-    IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('attends_links', 'individuals', 'is_parent_of_links', 'is_sibling_of_links', 'is_spouse_of_links', 'reasoning')) THEN
-      DELETE FROM erb_memo_reasoning_individuals_conclusion_count;
-    ELSE
-      IF NOT scan_92 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_92 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_92;
-        INSERT INTO erb_memo_scan_92 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'individuals' AND col = 'reasoning');
-        scan_92 := true;
-      END IF;
-      IF NOT scan_93 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_93 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_93;
-        INSERT INTO erb_memo_scan_93 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM individuals g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'));
-        scan_93 := true;
-      END IF;
-      IF NOT scan_94 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_94 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_94;
-        INSERT INTO erb_memo_scan_94 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM individuals g0 WHERE g0.individual_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'attends_links' AND col = 'object'));
-        scan_94 := true;
-      END IF;
-      IF NOT scan_95 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_95 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_95;
-        INSERT INTO erb_memo_scan_95 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM individuals g0 WHERE g0.individual_id::text IN (SELECT g1.object::text FROM attends_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')));
-        scan_95 := true;
-      END IF;
-      IF NOT scan_96 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_96 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_96;
-        INSERT INTO erb_memo_scan_96 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM individuals g0 WHERE g0.individual_id::text IN (SELECT g1.object::text FROM attends_links g1 WHERE g1.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'individuals' AND col = 'individual_id')));
-        scan_96 := true;
-      END IF;
-      IF NOT scan_97 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_97 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_97;
-        INSERT INTO erb_memo_scan_97 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM individuals g0 WHERE g0.individual_id::text IN (SELECT g1.object::text FROM attends_links g1 WHERE g1.subject::text IN (SELECT g2.individual_id::text FROM individuals g2 WHERE g2.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'))));
-        scan_97 := true;
-      END IF;
       IF NOT scan_98 THEN
         CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_98 (id TEXT) ON COMMIT DROP;
         DELETE FROM erb_memo_scan_98;
-        INSERT INTO erb_memo_scan_98 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM individuals g0 WHERE g0.individual_id::text IN (SELECT g1.object::text FROM attends_links g1 WHERE g1.subject::text IN (SELECT g2.individual_id::text FROM individuals g2 WHERE g2.individual_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'attends_links' AND col = 'subject'))));
+        INSERT INTO erb_memo_scan_98 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'attends_links' AND col = 'reasoning');
         scan_98 := true;
       END IF;
       IF NOT scan_99 THEN
         CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_99 (id TEXT) ON COMMIT DROP;
         DELETE FROM erb_memo_scan_99;
-        INSERT INTO erb_memo_scan_99 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM individuals g0 WHERE g0.individual_id::text IN (SELECT g1.object::text FROM attends_links g1 WHERE g1.subject::text IN (SELECT g2.individual_id::text FROM individuals g2 WHERE g2.individual_id::text IN (SELECT g3.subject::text FROM attends_links g3 WHERE g3.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')))));
+        INSERT INTO erb_memo_scan_99 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM attends_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'));
         scan_99 := true;
       END IF;
+      DELETE FROM erb_memo_reasoning_attends_links_stated_count WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
+      DELETE FROM erb_memo_reasoning_attends_links_stated_count WHERE id IN (SELECT id FROM erb_memo_scan_98);
+      DELETE FROM erb_memo_reasoning_attends_links_stated_count WHERE id IN (SELECT id FROM erb_memo_scan_99);
+    END IF;
+  END IF;
+  -- reasoning.individuals_conclusion_count: narrowed to its own rows and the rows that reach a touched row: reasoning.(reasoning_id) -> individuals; reasoning.(reasoning_id) -> individuals.(reasoning) -> reasoning; reasoning.(reasoning_id) -> individuals.(individual_id) -> attends_links; reasoning.(reasoning_id) -> individuals.(individual_id) -> attends_links.(reasoning) -> reasoning; reasoning.(reasoning_id) -> individuals.(individual_id) -> attends_links.(subject) -> individuals; reasoning.(reasoning_id) -> individuals.(individual_id) -> attends_links.(subject) -> individuals.(reasoning) -> reasoning; reasoning.(reasoning_id) -> individuals.(individual_id) -> attends_links.(subject) -> individuals.(individual_id) -> attends_links; reasoning.(reasoning_id) -> individuals.(individual_id) -> attends_links.(subject) -> individuals.(individual_id) -> attends_links.(reasoning) -> reasoning; reasoning.(reasoning_id) -> individuals.(individual_id) -> attends_links; reasoning.(reasoning_id) -> individuals.(individual_id) -> attends_links.(reasoning) -> reasoning; reasoning.(reasoning_id) -> individuals.(individual_id) -> attends_links.(object) -> individuals; reasoning.(reasoning_id) -> individuals.(individual_id) -> attends_links.(object) -> individuals.(reasoning) -> reasoning; reasoning.(reasoning_id) -> individuals.(individual_id) -> attends_links.(object) -> individuals.(individual_id) -> attends_links; reasoning.(reasoning_id) -> individuals.(individual_id) -> attends_links.(object) -> individuals.(individual_id) -> attends_links.(reasoning) -> reasoning; reasoning.(reasoning_id) -> individuals.(individual_id) -> attends_links.(object) -> individuals.(individual_id) -> attends_links.(subject) -> individuals; reasoning.(reasoning_id) -> individuals.(individual_id) -> attends_links.(object) -> individuals.(individual_id) -> attends_links.(subject) -> individuals.(reasoning) -> reasoning; reasoning.(reasoning_id) -> individuals.(individual_id) -> attends_links.(object) -> individuals.(individual_id) -> attends_links.(subject) -> individuals.(individual_id) -> attends_links; reasoning.(reasoning_id) -> individuals.(individual_id) -> attends_links.(object) -> individuals.(individual_id) -> attends_links.(subject) -> individuals.(individual_id) -> attends_links.(reasoning) -> reasoning; reasoning.(reasoning_id) -> individuals.(individual_id) -> is_friend_of_links; reasoning.(reasoning_id) -> individuals.(individual_id) -> is_friend_of_links.(reasoning) -> reasoning; reasoning.(reasoning_id) -> individuals.(individual_id) -> is_friend_of_links.(subject,object) -> is_friend_of_links; reasoning.(reasoning_id) -> individuals.(individual_id) -> is_friend_of_links.(subject,object) -> is_friend_of_links.(reasoning) -> reasoning; reasoning.(reasoning_id) -> individuals.(individual_id) -> is_parent_of_links; reasoning.(reasoning_id) -> individuals.(individual_id) -> is_parent_of_links.(reasoning) -> reasoning; reasoning.(reasoning_id) -> individuals.(individual_id) -> is_sibling_of_links; reasoning.(reasoning_id) -> individuals.(individual_id) -> is_sibling_of_links.(reasoning) -> reasoning; reasoning.(reasoning_id) -> individuals.(individual_id) -> is_sibling_of_links.(subject,object) -> is_sibling_of_links; reasoning.(reasoning_id) -> individuals.(individual_id) -> is_sibling_of_links.(subject,object) -> is_sibling_of_links.(reasoning) -> reasoning; reasoning.(reasoning_id) -> individuals.(individual_id) -> is_spouse_of_links; reasoning.(reasoning_id) -> individuals.(individual_id) -> is_spouse_of_links.(reasoning) -> reasoning; reasoning.(reasoning_id) -> individuals.(individual_id) -> is_spouse_of_links.(subject,object) -> is_spouse_of_links; reasoning.(reasoning_id) -> individuals.(individual_id) -> is_spouse_of_links.(subject,object) -> is_spouse_of_links.(reasoning) -> reasoning; reasoning.(reasoning_id) -> individuals.(individual_id) -> is_friend_of_links; reasoning.(reasoning_id) -> individuals.(individual_id) -> is_friend_of_links.(reasoning) -> reasoning; reasoning.(reasoning_id) -> individuals.(individual_id) -> is_friend_of_links.(subject,object) -> is_friend_of_links; reasoning.(reasoning_id) -> individuals.(individual_id) -> is_friend_of_links.(subject,object) -> is_friend_of_links.(reasoning) -> reasoning; reasoning.(reasoning_id) -> individuals.(individual_id) -> is_parent_of_links; reasoning.(reasoning_id) -> individuals.(individual_id) -> is_parent_of_links.(reasoning) -> reasoning
+  IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE tbl IN ('attends_links', 'individuals', 'is_friend_of_links', 'is_parent_of_links', 'is_sibling_of_links', 'is_spouse_of_links', 'reasoning')) THEN
+    INSERT INTO erb_memo_pending(tag) VALUES ('reasoning.individuals_conclusion_count') ON CONFLICT DO NOTHING;
+    IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('attends_links', 'individuals', 'is_friend_of_links', 'is_parent_of_links', 'is_sibling_of_links', 'is_spouse_of_links', 'reasoning')) THEN
+      DELETE FROM erb_memo_reasoning_individuals_conclusion_count;
+    ELSE
       IF NOT scan_100 THEN
         CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_100 (id TEXT) ON COMMIT DROP;
         DELETE FROM erb_memo_scan_100;
-        INSERT INTO erb_memo_scan_100 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM individuals g0 WHERE g0.individual_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'attends_links' AND col = 'subject'));
+        INSERT INTO erb_memo_scan_100 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'individuals' AND col = 'reasoning');
         scan_100 := true;
       END IF;
       IF NOT scan_101 THEN
         CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_101 (id TEXT) ON COMMIT DROP;
         DELETE FROM erb_memo_scan_101;
-        INSERT INTO erb_memo_scan_101 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM individuals g0 WHERE g0.individual_id::text IN (SELECT g1.subject::text FROM attends_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')));
+        INSERT INTO erb_memo_scan_101 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM individuals g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'));
         scan_101 := true;
       END IF;
       IF NOT scan_102 THEN
         CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_102 (id TEXT) ON COMMIT DROP;
         DELETE FROM erb_memo_scan_102;
-        INSERT INTO erb_memo_scan_102 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM individuals g0 WHERE g0.individual_id::text IN (SELECT g1.subject::text FROM attends_links g1 WHERE g1.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'individuals' AND col = 'individual_id')));
+        INSERT INTO erb_memo_scan_102 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM individuals g0 WHERE g0.individual_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'attends_links' AND col = 'object'));
         scan_102 := true;
       END IF;
       IF NOT scan_103 THEN
         CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_103 (id TEXT) ON COMMIT DROP;
         DELETE FROM erb_memo_scan_103;
-        INSERT INTO erb_memo_scan_103 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM individuals g0 WHERE g0.individual_id::text IN (SELECT g1.subject::text FROM attends_links g1 WHERE g1.object::text IN (SELECT g2.individual_id::text FROM individuals g2 WHERE g2.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'))));
+        INSERT INTO erb_memo_scan_103 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM individuals g0 WHERE g0.individual_id::text IN (SELECT g1.object::text FROM attends_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')));
         scan_103 := true;
       END IF;
       IF NOT scan_104 THEN
         CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_104 (id TEXT) ON COMMIT DROP;
         DELETE FROM erb_memo_scan_104;
-        INSERT INTO erb_memo_scan_104 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM individuals g0 WHERE g0.individual_id::text IN (SELECT g1.subject::text FROM attends_links g1 WHERE g1.object::text IN (SELECT g2.individual_id::text FROM individuals g2 WHERE g2.individual_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'attends_links' AND col = 'object'))));
+        INSERT INTO erb_memo_scan_104 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM individuals g0 WHERE g0.individual_id::text IN (SELECT g1.object::text FROM attends_links g1 WHERE g1.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'individuals' AND col = 'individual_id')));
         scan_104 := true;
       END IF;
       IF NOT scan_105 THEN
         CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_105 (id TEXT) ON COMMIT DROP;
         DELETE FROM erb_memo_scan_105;
-        INSERT INTO erb_memo_scan_105 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM individuals g0 WHERE g0.individual_id::text IN (SELECT g1.subject::text FROM attends_links g1 WHERE g1.object::text IN (SELECT g2.individual_id::text FROM individuals g2 WHERE g2.individual_id::text IN (SELECT g3.object::text FROM attends_links g3 WHERE g3.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')))));
+        INSERT INTO erb_memo_scan_105 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM individuals g0 WHERE g0.individual_id::text IN (SELECT g1.object::text FROM attends_links g1 WHERE g1.subject::text IN (SELECT g2.individual_id::text FROM individuals g2 WHERE g2.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'))));
         scan_105 := true;
       END IF;
       IF NOT scan_106 THEN
         CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_106 (id TEXT) ON COMMIT DROP;
         DELETE FROM erb_memo_scan_106;
-        INSERT INTO erb_memo_scan_106 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM individuals g0 WHERE g0.individual_id::text IN (SELECT g1.subject::text FROM attends_links g1 WHERE g1.object::text IN (SELECT g2.individual_id::text FROM individuals g2 WHERE g2.individual_id::text IN (SELECT g3.object::text FROM attends_links g3 WHERE g3.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'individuals' AND col = 'individual_id')))));
+        INSERT INTO erb_memo_scan_106 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM individuals g0 WHERE g0.individual_id::text IN (SELECT g1.object::text FROM attends_links g1 WHERE g1.subject::text IN (SELECT g2.individual_id::text FROM individuals g2 WHERE g2.individual_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'attends_links' AND col = 'subject'))));
         scan_106 := true;
       END IF;
       IF NOT scan_107 THEN
         CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_107 (id TEXT) ON COMMIT DROP;
         DELETE FROM erb_memo_scan_107;
-        INSERT INTO erb_memo_scan_107 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM individuals g0 WHERE g0.individual_id::text IN (SELECT g1.subject::text FROM attends_links g1 WHERE g1.object::text IN (SELECT g2.individual_id::text FROM individuals g2 WHERE g2.individual_id::text IN (SELECT g3.object::text FROM attends_links g3 WHERE g3.subject::text IN (SELECT g4.individual_id::text FROM individuals g4 WHERE g4.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'))))));
+        INSERT INTO erb_memo_scan_107 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM individuals g0 WHERE g0.individual_id::text IN (SELECT g1.object::text FROM attends_links g1 WHERE g1.subject::text IN (SELECT g2.individual_id::text FROM individuals g2 WHERE g2.individual_id::text IN (SELECT g3.subject::text FROM attends_links g3 WHERE g3.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')))));
         scan_107 := true;
       END IF;
       IF NOT scan_108 THEN
         CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_108 (id TEXT) ON COMMIT DROP;
         DELETE FROM erb_memo_scan_108;
-        INSERT INTO erb_memo_scan_108 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM individuals g0 WHERE g0.individual_id::text IN (SELECT g1.subject::text FROM attends_links g1 WHERE g1.object::text IN (SELECT g2.individual_id::text FROM individuals g2 WHERE g2.individual_id::text IN (SELECT g3.object::text FROM attends_links g3 WHERE g3.subject::text IN (SELECT g4.individual_id::text FROM individuals g4 WHERE g4.individual_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'attends_links' AND col = 'subject'))))));
+        INSERT INTO erb_memo_scan_108 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM individuals g0 WHERE g0.individual_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'attends_links' AND col = 'subject'));
         scan_108 := true;
       END IF;
       IF NOT scan_109 THEN
         CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_109 (id TEXT) ON COMMIT DROP;
         DELETE FROM erb_memo_scan_109;
-        INSERT INTO erb_memo_scan_109 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM individuals g0 WHERE g0.individual_id::text IN (SELECT g1.subject::text FROM attends_links g1 WHERE g1.object::text IN (SELECT g2.individual_id::text FROM individuals g2 WHERE g2.individual_id::text IN (SELECT g3.object::text FROM attends_links g3 WHERE g3.subject::text IN (SELECT g4.individual_id::text FROM individuals g4 WHERE g4.individual_id::text IN (SELECT g5.subject::text FROM attends_links g5 WHERE g5.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')))))));
+        INSERT INTO erb_memo_scan_109 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM individuals g0 WHERE g0.individual_id::text IN (SELECT g1.subject::text FROM attends_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')));
         scan_109 := true;
       END IF;
       IF NOT scan_110 THEN
         CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_110 (id TEXT) ON COMMIT DROP;
         DELETE FROM erb_memo_scan_110;
-        INSERT INTO erb_memo_scan_110 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM individuals g0 WHERE g0.individual_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'subject'));
+        INSERT INTO erb_memo_scan_110 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM individuals g0 WHERE g0.individual_id::text IN (SELECT g1.subject::text FROM attends_links g1 WHERE g1.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'individuals' AND col = 'individual_id')));
         scan_110 := true;
       END IF;
       IF NOT scan_111 THEN
         CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_111 (id TEXT) ON COMMIT DROP;
         DELETE FROM erb_memo_scan_111;
-        INSERT INTO erb_memo_scan_111 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM individuals g0 WHERE g0.individual_id::text IN (SELECT g1.subject::text FROM is_parent_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')));
+        INSERT INTO erb_memo_scan_111 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM individuals g0 WHERE g0.individual_id::text IN (SELECT g1.subject::text FROM attends_links g1 WHERE g1.object::text IN (SELECT g2.individual_id::text FROM individuals g2 WHERE g2.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'))));
         scan_111 := true;
       END IF;
       IF NOT scan_112 THEN
         CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_112 (id TEXT) ON COMMIT DROP;
         DELETE FROM erb_memo_scan_112;
-        INSERT INTO erb_memo_scan_112 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM individuals g0 WHERE g0.individual_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_sibling_of_links' AND col = 'subject'));
+        INSERT INTO erb_memo_scan_112 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM individuals g0 WHERE g0.individual_id::text IN (SELECT g1.subject::text FROM attends_links g1 WHERE g1.object::text IN (SELECT g2.individual_id::text FROM individuals g2 WHERE g2.individual_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'attends_links' AND col = 'object'))));
         scan_112 := true;
       END IF;
       IF NOT scan_113 THEN
         CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_113 (id TEXT) ON COMMIT DROP;
         DELETE FROM erb_memo_scan_113;
-        INSERT INTO erb_memo_scan_113 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM individuals g0 WHERE g0.individual_id::text IN (SELECT g1.subject::text FROM is_sibling_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')));
+        INSERT INTO erb_memo_scan_113 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM individuals g0 WHERE g0.individual_id::text IN (SELECT g1.subject::text FROM attends_links g1 WHERE g1.object::text IN (SELECT g2.individual_id::text FROM individuals g2 WHERE g2.individual_id::text IN (SELECT g3.object::text FROM attends_links g3 WHERE g3.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')))));
         scan_113 := true;
       END IF;
       IF NOT scan_114 THEN
         CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_114 (id TEXT) ON COMMIT DROP;
         DELETE FROM erb_memo_scan_114;
-        INSERT INTO erb_memo_scan_114 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM individuals g0 WHERE g0.individual_id::text IN (SELECT g1.subject::text FROM is_sibling_of_links g1 WHERE COALESCE(g1.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_sibling_of_links' AND col = 'object'), false) AND COALESCE(g1.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_sibling_of_links' AND col = 'subject'), false)));
+        INSERT INTO erb_memo_scan_114 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM individuals g0 WHERE g0.individual_id::text IN (SELECT g1.subject::text FROM attends_links g1 WHERE g1.object::text IN (SELECT g2.individual_id::text FROM individuals g2 WHERE g2.individual_id::text IN (SELECT g3.object::text FROM attends_links g3 WHERE g3.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'individuals' AND col = 'individual_id')))));
         scan_114 := true;
       END IF;
       IF NOT scan_115 THEN
         CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_115 (id TEXT) ON COMMIT DROP;
         DELETE FROM erb_memo_scan_115;
-        INSERT INTO erb_memo_scan_115 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM individuals g0 WHERE g0.individual_id::text IN (SELECT g1.subject::text FROM is_sibling_of_links g1 WHERE COALESCE(g1.subject::text IN (SELECT g2.object::text FROM is_sibling_of_links g2 WHERE g2.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false) AND COALESCE(g1.object::text IN (SELECT g2.subject::text FROM is_sibling_of_links g2 WHERE g2.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false)));
+        INSERT INTO erb_memo_scan_115 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM individuals g0 WHERE g0.individual_id::text IN (SELECT g1.subject::text FROM attends_links g1 WHERE g1.object::text IN (SELECT g2.individual_id::text FROM individuals g2 WHERE g2.individual_id::text IN (SELECT g3.object::text FROM attends_links g3 WHERE g3.subject::text IN (SELECT g4.individual_id::text FROM individuals g4 WHERE g4.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'))))));
         scan_115 := true;
       END IF;
       IF NOT scan_116 THEN
         CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_116 (id TEXT) ON COMMIT DROP;
         DELETE FROM erb_memo_scan_116;
-        INSERT INTO erb_memo_scan_116 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM individuals g0 WHERE g0.individual_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_spouse_of_links' AND col = 'subject'));
+        INSERT INTO erb_memo_scan_116 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM individuals g0 WHERE g0.individual_id::text IN (SELECT g1.subject::text FROM attends_links g1 WHERE g1.object::text IN (SELECT g2.individual_id::text FROM individuals g2 WHERE g2.individual_id::text IN (SELECT g3.object::text FROM attends_links g3 WHERE g3.subject::text IN (SELECT g4.individual_id::text FROM individuals g4 WHERE g4.individual_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'attends_links' AND col = 'subject'))))));
         scan_116 := true;
       END IF;
       IF NOT scan_117 THEN
         CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_117 (id TEXT) ON COMMIT DROP;
         DELETE FROM erb_memo_scan_117;
-        INSERT INTO erb_memo_scan_117 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM individuals g0 WHERE g0.individual_id::text IN (SELECT g1.subject::text FROM is_spouse_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')));
+        INSERT INTO erb_memo_scan_117 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM individuals g0 WHERE g0.individual_id::text IN (SELECT g1.subject::text FROM attends_links g1 WHERE g1.object::text IN (SELECT g2.individual_id::text FROM individuals g2 WHERE g2.individual_id::text IN (SELECT g3.object::text FROM attends_links g3 WHERE g3.subject::text IN (SELECT g4.individual_id::text FROM individuals g4 WHERE g4.individual_id::text IN (SELECT g5.subject::text FROM attends_links g5 WHERE g5.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')))))));
         scan_117 := true;
       END IF;
       IF NOT scan_118 THEN
         CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_118 (id TEXT) ON COMMIT DROP;
         DELETE FROM erb_memo_scan_118;
-        INSERT INTO erb_memo_scan_118 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM individuals g0 WHERE g0.individual_id::text IN (SELECT g1.subject::text FROM is_spouse_of_links g1 WHERE COALESCE(g1.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_spouse_of_links' AND col = 'object'), false) AND COALESCE(g1.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_spouse_of_links' AND col = 'subject'), false)));
+        INSERT INTO erb_memo_scan_118 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM individuals g0 WHERE g0.individual_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_friend_of_links' AND col = 'subject'));
         scan_118 := true;
       END IF;
       IF NOT scan_119 THEN
         CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_119 (id TEXT) ON COMMIT DROP;
         DELETE FROM erb_memo_scan_119;
-        INSERT INTO erb_memo_scan_119 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM individuals g0 WHERE g0.individual_id::text IN (SELECT g1.subject::text FROM is_spouse_of_links g1 WHERE COALESCE(g1.subject::text IN (SELECT g2.object::text FROM is_spouse_of_links g2 WHERE g2.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false) AND COALESCE(g1.object::text IN (SELECT g2.subject::text FROM is_spouse_of_links g2 WHERE g2.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false)));
+        INSERT INTO erb_memo_scan_119 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM individuals g0 WHERE g0.individual_id::text IN (SELECT g1.subject::text FROM is_friend_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')));
         scan_119 := true;
       END IF;
       IF NOT scan_120 THEN
         CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_120 (id TEXT) ON COMMIT DROP;
         DELETE FROM erb_memo_scan_120;
-        INSERT INTO erb_memo_scan_120 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM individuals g0 WHERE g0.individual_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'object'));
+        INSERT INTO erb_memo_scan_120 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM individuals g0 WHERE g0.individual_id::text IN (SELECT g1.subject::text FROM is_friend_of_links g1 WHERE COALESCE(g1.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_friend_of_links' AND col = 'object'), false) AND COALESCE(g1.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_friend_of_links' AND col = 'subject'), false)));
         scan_120 := true;
       END IF;
       IF NOT scan_121 THEN
         CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_121 (id TEXT) ON COMMIT DROP;
         DELETE FROM erb_memo_scan_121;
-        INSERT INTO erb_memo_scan_121 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM individuals g0 WHERE g0.individual_id::text IN (SELECT g1.object::text FROM is_parent_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')));
+        INSERT INTO erb_memo_scan_121 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM individuals g0 WHERE g0.individual_id::text IN (SELECT g1.subject::text FROM is_friend_of_links g1 WHERE COALESCE(g1.subject::text IN (SELECT g2.object::text FROM is_friend_of_links g2 WHERE g2.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false) AND COALESCE(g1.object::text IN (SELECT g2.subject::text FROM is_friend_of_links g2 WHERE g2.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false)));
         scan_121 := true;
       END IF;
+      IF NOT scan_122 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_122 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_122;
+        INSERT INTO erb_memo_scan_122 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM individuals g0 WHERE g0.individual_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'subject'));
+        scan_122 := true;
+      END IF;
+      IF NOT scan_123 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_123 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_123;
+        INSERT INTO erb_memo_scan_123 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM individuals g0 WHERE g0.individual_id::text IN (SELECT g1.subject::text FROM is_parent_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')));
+        scan_123 := true;
+      END IF;
+      IF NOT scan_124 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_124 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_124;
+        INSERT INTO erb_memo_scan_124 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM individuals g0 WHERE g0.individual_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_sibling_of_links' AND col = 'subject'));
+        scan_124 := true;
+      END IF;
+      IF NOT scan_125 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_125 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_125;
+        INSERT INTO erb_memo_scan_125 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM individuals g0 WHERE g0.individual_id::text IN (SELECT g1.subject::text FROM is_sibling_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')));
+        scan_125 := true;
+      END IF;
+      IF NOT scan_126 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_126 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_126;
+        INSERT INTO erb_memo_scan_126 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM individuals g0 WHERE g0.individual_id::text IN (SELECT g1.subject::text FROM is_sibling_of_links g1 WHERE COALESCE(g1.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_sibling_of_links' AND col = 'object'), false) AND COALESCE(g1.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_sibling_of_links' AND col = 'subject'), false)));
+        scan_126 := true;
+      END IF;
+      IF NOT scan_127 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_127 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_127;
+        INSERT INTO erb_memo_scan_127 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM individuals g0 WHERE g0.individual_id::text IN (SELECT g1.subject::text FROM is_sibling_of_links g1 WHERE COALESCE(g1.subject::text IN (SELECT g2.object::text FROM is_sibling_of_links g2 WHERE g2.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false) AND COALESCE(g1.object::text IN (SELECT g2.subject::text FROM is_sibling_of_links g2 WHERE g2.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false)));
+        scan_127 := true;
+      END IF;
+      IF NOT scan_128 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_128 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_128;
+        INSERT INTO erb_memo_scan_128 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM individuals g0 WHERE g0.individual_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_spouse_of_links' AND col = 'subject'));
+        scan_128 := true;
+      END IF;
+      IF NOT scan_129 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_129 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_129;
+        INSERT INTO erb_memo_scan_129 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM individuals g0 WHERE g0.individual_id::text IN (SELECT g1.subject::text FROM is_spouse_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')));
+        scan_129 := true;
+      END IF;
+      IF NOT scan_130 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_130 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_130;
+        INSERT INTO erb_memo_scan_130 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM individuals g0 WHERE g0.individual_id::text IN (SELECT g1.subject::text FROM is_spouse_of_links g1 WHERE COALESCE(g1.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_spouse_of_links' AND col = 'object'), false) AND COALESCE(g1.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_spouse_of_links' AND col = 'subject'), false)));
+        scan_130 := true;
+      END IF;
+      IF NOT scan_131 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_131 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_131;
+        INSERT INTO erb_memo_scan_131 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM individuals g0 WHERE g0.individual_id::text IN (SELECT g1.subject::text FROM is_spouse_of_links g1 WHERE COALESCE(g1.subject::text IN (SELECT g2.object::text FROM is_spouse_of_links g2 WHERE g2.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false) AND COALESCE(g1.object::text IN (SELECT g2.subject::text FROM is_spouse_of_links g2 WHERE g2.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false)));
+        scan_131 := true;
+      END IF;
+      IF NOT scan_132 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_132 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_132;
+        INSERT INTO erb_memo_scan_132 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM individuals g0 WHERE g0.individual_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_friend_of_links' AND col = 'object'));
+        scan_132 := true;
+      END IF;
+      IF NOT scan_133 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_133 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_133;
+        INSERT INTO erb_memo_scan_133 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM individuals g0 WHERE g0.individual_id::text IN (SELECT g1.object::text FROM is_friend_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')));
+        scan_133 := true;
+      END IF;
+      IF NOT scan_134 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_134 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_134;
+        INSERT INTO erb_memo_scan_134 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM individuals g0 WHERE g0.individual_id::text IN (SELECT g1.object::text FROM is_friend_of_links g1 WHERE COALESCE(g1.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_friend_of_links' AND col = 'object'), false) AND COALESCE(g1.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_friend_of_links' AND col = 'subject'), false)));
+        scan_134 := true;
+      END IF;
+      IF NOT scan_135 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_135 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_135;
+        INSERT INTO erb_memo_scan_135 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM individuals g0 WHERE g0.individual_id::text IN (SELECT g1.object::text FROM is_friend_of_links g1 WHERE COALESCE(g1.subject::text IN (SELECT g2.object::text FROM is_friend_of_links g2 WHERE g2.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false) AND COALESCE(g1.object::text IN (SELECT g2.subject::text FROM is_friend_of_links g2 WHERE g2.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false)));
+        scan_135 := true;
+      END IF;
+      IF NOT scan_136 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_136 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_136;
+        INSERT INTO erb_memo_scan_136 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM individuals g0 WHERE g0.individual_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'object'));
+        scan_136 := true;
+      END IF;
+      IF NOT scan_137 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_137 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_137;
+        INSERT INTO erb_memo_scan_137 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM individuals g0 WHERE g0.individual_id::text IN (SELECT g1.object::text FROM is_parent_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')));
+        scan_137 := true;
+      END IF;
       DELETE FROM erb_memo_reasoning_individuals_conclusion_count WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
-      DELETE FROM erb_memo_reasoning_individuals_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_92);
-      DELETE FROM erb_memo_reasoning_individuals_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_93);
-      DELETE FROM erb_memo_reasoning_individuals_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_94);
-      DELETE FROM erb_memo_reasoning_individuals_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_95);
-      DELETE FROM erb_memo_reasoning_individuals_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_96);
-      DELETE FROM erb_memo_reasoning_individuals_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_97);
-      DELETE FROM erb_memo_reasoning_individuals_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_98);
-      DELETE FROM erb_memo_reasoning_individuals_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_99);
       DELETE FROM erb_memo_reasoning_individuals_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_100);
       DELETE FROM erb_memo_reasoning_individuals_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_101);
       DELETE FROM erb_memo_reasoning_individuals_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_102);
@@ -7239,6 +7507,22 @@ BEGIN
       DELETE FROM erb_memo_reasoning_individuals_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_119);
       DELETE FROM erb_memo_reasoning_individuals_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_120);
       DELETE FROM erb_memo_reasoning_individuals_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_121);
+      DELETE FROM erb_memo_reasoning_individuals_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_122);
+      DELETE FROM erb_memo_reasoning_individuals_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_123);
+      DELETE FROM erb_memo_reasoning_individuals_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_124);
+      DELETE FROM erb_memo_reasoning_individuals_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_125);
+      DELETE FROM erb_memo_reasoning_individuals_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_126);
+      DELETE FROM erb_memo_reasoning_individuals_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_127);
+      DELETE FROM erb_memo_reasoning_individuals_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_128);
+      DELETE FROM erb_memo_reasoning_individuals_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_129);
+      DELETE FROM erb_memo_reasoning_individuals_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_130);
+      DELETE FROM erb_memo_reasoning_individuals_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_131);
+      DELETE FROM erb_memo_reasoning_individuals_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_132);
+      DELETE FROM erb_memo_reasoning_individuals_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_133);
+      DELETE FROM erb_memo_reasoning_individuals_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_134);
+      DELETE FROM erb_memo_reasoning_individuals_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_135);
+      DELETE FROM erb_memo_reasoning_individuals_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_136);
+      DELETE FROM erb_memo_reasoning_individuals_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_137);
     END IF;
   END IF;
   -- reasoning.individuals_stated_count: narrowed to its own rows and the rows that reach a touched row: reasoning.(reasoning_id) -> individuals; reasoning.(reasoning_id) -> individuals.(reasoning) -> reasoning
@@ -7247,21 +7531,21 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('individuals', 'reasoning')) THEN
       DELETE FROM erb_memo_reasoning_individuals_stated_count;
     ELSE
-      IF NOT scan_92 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_92 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_92;
-        INSERT INTO erb_memo_scan_92 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'individuals' AND col = 'reasoning');
-        scan_92 := true;
+      IF NOT scan_100 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_100 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_100;
+        INSERT INTO erb_memo_scan_100 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'individuals' AND col = 'reasoning');
+        scan_100 := true;
       END IF;
-      IF NOT scan_93 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_93 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_93;
-        INSERT INTO erb_memo_scan_93 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM individuals g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'));
-        scan_93 := true;
+      IF NOT scan_101 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_101 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_101;
+        INSERT INTO erb_memo_scan_101 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM individuals g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'));
+        scan_101 := true;
       END IF;
       DELETE FROM erb_memo_reasoning_individuals_stated_count WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
-      DELETE FROM erb_memo_reasoning_individuals_stated_count WHERE id IN (SELECT id FROM erb_memo_scan_92);
-      DELETE FROM erb_memo_reasoning_individuals_stated_count WHERE id IN (SELECT id FROM erb_memo_scan_93);
+      DELETE FROM erb_memo_reasoning_individuals_stated_count WHERE id IN (SELECT id FROM erb_memo_scan_100);
+      DELETE FROM erb_memo_reasoning_individuals_stated_count WHERE id IN (SELECT id FROM erb_memo_scan_101);
     END IF;
   END IF;
   -- reasoning.is_ancestor_of_links_stated_count: narrowed to its own rows and the rows that reach a touched row: reasoning.(reasoning_id) -> is_ancestor_of_links; reasoning.(reasoning_id) -> is_ancestor_of_links.(reasoning) -> reasoning
@@ -7270,21 +7554,21 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('is_ancestor_of_links', 'reasoning')) THEN
       DELETE FROM erb_memo_reasoning_is_ancestor_of_links_stated_count;
     ELSE
-      IF NOT scan_122 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_122 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_122;
-        INSERT INTO erb_memo_scan_122 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_ancestor_of_links' AND col = 'reasoning');
-        scan_122 := true;
+      IF NOT scan_138 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_138 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_138;
+        INSERT INTO erb_memo_scan_138 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_ancestor_of_links' AND col = 'reasoning');
+        scan_138 := true;
       END IF;
-      IF NOT scan_123 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_123 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_123;
-        INSERT INTO erb_memo_scan_123 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM is_ancestor_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'));
-        scan_123 := true;
+      IF NOT scan_139 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_139 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_139;
+        INSERT INTO erb_memo_scan_139 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM is_ancestor_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'));
+        scan_139 := true;
       END IF;
       DELETE FROM erb_memo_reasoning_is_ancestor_of_links_stated_count WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
-      DELETE FROM erb_memo_reasoning_is_ancestor_of_links_stated_count WHERE id IN (SELECT id FROM erb_memo_scan_122);
-      DELETE FROM erb_memo_reasoning_is_ancestor_of_links_stated_count WHERE id IN (SELECT id FROM erb_memo_scan_123);
+      DELETE FROM erb_memo_reasoning_is_ancestor_of_links_stated_count WHERE id IN (SELECT id FROM erb_memo_scan_138);
+      DELETE FROM erb_memo_reasoning_is_ancestor_of_links_stated_count WHERE id IN (SELECT id FROM erb_memo_scan_139);
     END IF;
   END IF;
   -- reasoning.is_classmate_of_links_conclusion_count: narrowed to its own rows and the rows that reach a touched row: reasoning.(reasoning_id) -> is_classmate_of_links; reasoning.(reasoning_id) -> is_classmate_of_links.(reasoning) -> reasoning; reasoning.(reasoning_id) -> is_classmate_of_links.(subject,object) -> is_classmate_of_links; reasoning.(reasoning_id) -> is_classmate_of_links.(subject,object) -> is_classmate_of_links.(reasoning) -> reasoning
@@ -7293,35 +7577,35 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('is_classmate_of_links', 'reasoning')) THEN
       DELETE FROM erb_memo_reasoning_is_classmate_of_links_conclusion_count;
     ELSE
-      IF NOT scan_127 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_127 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_127;
-        INSERT INTO erb_memo_scan_127 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_classmate_of_links' AND col = 'reasoning');
-        scan_127 := true;
+      IF NOT scan_143 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_143 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_143;
+        INSERT INTO erb_memo_scan_143 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_classmate_of_links' AND col = 'reasoning');
+        scan_143 := true;
       END IF;
-      IF NOT scan_128 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_128 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_128;
-        INSERT INTO erb_memo_scan_128 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM is_classmate_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'));
-        scan_128 := true;
+      IF NOT scan_144 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_144 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_144;
+        INSERT INTO erb_memo_scan_144 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM is_classmate_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'));
+        scan_144 := true;
       END IF;
-      IF NOT scan_129 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_129 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_129;
-        INSERT INTO erb_memo_scan_129 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM is_classmate_of_links g0 WHERE COALESCE(g0.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_classmate_of_links' AND col = 'object'), false) AND COALESCE(g0.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_classmate_of_links' AND col = 'subject'), false));
-        scan_129 := true;
+      IF NOT scan_145 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_145 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_145;
+        INSERT INTO erb_memo_scan_145 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM is_classmate_of_links g0 WHERE COALESCE(g0.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_classmate_of_links' AND col = 'object'), false) AND COALESCE(g0.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_classmate_of_links' AND col = 'subject'), false));
+        scan_145 := true;
       END IF;
-      IF NOT scan_130 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_130 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_130;
-        INSERT INTO erb_memo_scan_130 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM is_classmate_of_links g0 WHERE COALESCE(g0.subject::text IN (SELECT g1.object::text FROM is_classmate_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false) AND COALESCE(g0.object::text IN (SELECT g1.subject::text FROM is_classmate_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false));
-        scan_130 := true;
+      IF NOT scan_146 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_146 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_146;
+        INSERT INTO erb_memo_scan_146 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM is_classmate_of_links g0 WHERE COALESCE(g0.subject::text IN (SELECT g1.object::text FROM is_classmate_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false) AND COALESCE(g0.object::text IN (SELECT g1.subject::text FROM is_classmate_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false));
+        scan_146 := true;
       END IF;
       DELETE FROM erb_memo_reasoning_is_classmate_of_links_conclusion_count WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
-      DELETE FROM erb_memo_reasoning_is_classmate_of_links_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_127);
-      DELETE FROM erb_memo_reasoning_is_classmate_of_links_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_128);
-      DELETE FROM erb_memo_reasoning_is_classmate_of_links_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_129);
-      DELETE FROM erb_memo_reasoning_is_classmate_of_links_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_130);
+      DELETE FROM erb_memo_reasoning_is_classmate_of_links_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_143);
+      DELETE FROM erb_memo_reasoning_is_classmate_of_links_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_144);
+      DELETE FROM erb_memo_reasoning_is_classmate_of_links_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_145);
+      DELETE FROM erb_memo_reasoning_is_classmate_of_links_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_146);
     END IF;
   END IF;
   -- reasoning.is_classmate_of_links_stated_count: narrowed to its own rows and the rows that reach a touched row: reasoning.(reasoning_id) -> is_classmate_of_links; reasoning.(reasoning_id) -> is_classmate_of_links.(reasoning) -> reasoning
@@ -7330,21 +7614,21 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('is_classmate_of_links', 'reasoning')) THEN
       DELETE FROM erb_memo_reasoning_is_classmate_of_links_stated_count;
     ELSE
-      IF NOT scan_127 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_127 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_127;
-        INSERT INTO erb_memo_scan_127 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_classmate_of_links' AND col = 'reasoning');
-        scan_127 := true;
+      IF NOT scan_143 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_143 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_143;
+        INSERT INTO erb_memo_scan_143 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_classmate_of_links' AND col = 'reasoning');
+        scan_143 := true;
       END IF;
-      IF NOT scan_128 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_128 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_128;
-        INSERT INTO erb_memo_scan_128 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM is_classmate_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'));
-        scan_128 := true;
+      IF NOT scan_144 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_144 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_144;
+        INSERT INTO erb_memo_scan_144 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM is_classmate_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'));
+        scan_144 := true;
       END IF;
       DELETE FROM erb_memo_reasoning_is_classmate_of_links_stated_count WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
-      DELETE FROM erb_memo_reasoning_is_classmate_of_links_stated_count WHERE id IN (SELECT id FROM erb_memo_scan_127);
-      DELETE FROM erb_memo_reasoning_is_classmate_of_links_stated_count WHERE id IN (SELECT id FROM erb_memo_scan_128);
+      DELETE FROM erb_memo_reasoning_is_classmate_of_links_stated_count WHERE id IN (SELECT id FROM erb_memo_scan_143);
+      DELETE FROM erb_memo_reasoning_is_classmate_of_links_stated_count WHERE id IN (SELECT id FROM erb_memo_scan_144);
     END IF;
   END IF;
   -- reasoning.is_friend_of_links_conclusion_count: narrowed to its own rows and the rows that reach a touched row: reasoning.(reasoning_id) -> is_friend_of_links; reasoning.(reasoning_id) -> is_friend_of_links.(reasoning) -> reasoning; reasoning.(reasoning_id) -> is_friend_of_links.(subject,object) -> is_friend_of_links; reasoning.(reasoning_id) -> is_friend_of_links.(subject,object) -> is_friend_of_links.(reasoning) -> reasoning
@@ -7353,35 +7637,35 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('is_friend_of_links', 'reasoning')) THEN
       DELETE FROM erb_memo_reasoning_is_friend_of_links_conclusion_count;
     ELSE
-      IF NOT scan_131 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_131 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_131;
-        INSERT INTO erb_memo_scan_131 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_friend_of_links' AND col = 'reasoning');
-        scan_131 := true;
+      IF NOT scan_147 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_147 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_147;
+        INSERT INTO erb_memo_scan_147 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_friend_of_links' AND col = 'reasoning');
+        scan_147 := true;
       END IF;
-      IF NOT scan_132 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_132 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_132;
-        INSERT INTO erb_memo_scan_132 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM is_friend_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'));
-        scan_132 := true;
+      IF NOT scan_148 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_148 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_148;
+        INSERT INTO erb_memo_scan_148 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM is_friend_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'));
+        scan_148 := true;
       END IF;
-      IF NOT scan_133 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_133 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_133;
-        INSERT INTO erb_memo_scan_133 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM is_friend_of_links g0 WHERE COALESCE(g0.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_friend_of_links' AND col = 'object'), false) AND COALESCE(g0.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_friend_of_links' AND col = 'subject'), false));
-        scan_133 := true;
+      IF NOT scan_149 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_149 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_149;
+        INSERT INTO erb_memo_scan_149 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM is_friend_of_links g0 WHERE COALESCE(g0.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_friend_of_links' AND col = 'object'), false) AND COALESCE(g0.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_friend_of_links' AND col = 'subject'), false));
+        scan_149 := true;
       END IF;
-      IF NOT scan_134 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_134 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_134;
-        INSERT INTO erb_memo_scan_134 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM is_friend_of_links g0 WHERE COALESCE(g0.subject::text IN (SELECT g1.object::text FROM is_friend_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false) AND COALESCE(g0.object::text IN (SELECT g1.subject::text FROM is_friend_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false));
-        scan_134 := true;
+      IF NOT scan_150 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_150 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_150;
+        INSERT INTO erb_memo_scan_150 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM is_friend_of_links g0 WHERE COALESCE(g0.subject::text IN (SELECT g1.object::text FROM is_friend_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false) AND COALESCE(g0.object::text IN (SELECT g1.subject::text FROM is_friend_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false));
+        scan_150 := true;
       END IF;
       DELETE FROM erb_memo_reasoning_is_friend_of_links_conclusion_count WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
-      DELETE FROM erb_memo_reasoning_is_friend_of_links_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_131);
-      DELETE FROM erb_memo_reasoning_is_friend_of_links_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_132);
-      DELETE FROM erb_memo_reasoning_is_friend_of_links_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_133);
-      DELETE FROM erb_memo_reasoning_is_friend_of_links_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_134);
+      DELETE FROM erb_memo_reasoning_is_friend_of_links_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_147);
+      DELETE FROM erb_memo_reasoning_is_friend_of_links_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_148);
+      DELETE FROM erb_memo_reasoning_is_friend_of_links_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_149);
+      DELETE FROM erb_memo_reasoning_is_friend_of_links_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_150);
     END IF;
   END IF;
   -- reasoning.is_friend_of_links_stated_count: narrowed to its own rows and the rows that reach a touched row: reasoning.(reasoning_id) -> is_friend_of_links; reasoning.(reasoning_id) -> is_friend_of_links.(reasoning) -> reasoning
@@ -7390,21 +7674,21 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('is_friend_of_links', 'reasoning')) THEN
       DELETE FROM erb_memo_reasoning_is_friend_of_links_stated_count;
     ELSE
-      IF NOT scan_131 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_131 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_131;
-        INSERT INTO erb_memo_scan_131 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_friend_of_links' AND col = 'reasoning');
-        scan_131 := true;
+      IF NOT scan_147 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_147 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_147;
+        INSERT INTO erb_memo_scan_147 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_friend_of_links' AND col = 'reasoning');
+        scan_147 := true;
       END IF;
-      IF NOT scan_132 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_132 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_132;
-        INSERT INTO erb_memo_scan_132 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM is_friend_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'));
-        scan_132 := true;
+      IF NOT scan_148 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_148 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_148;
+        INSERT INTO erb_memo_scan_148 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM is_friend_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'));
+        scan_148 := true;
       END IF;
       DELETE FROM erb_memo_reasoning_is_friend_of_links_stated_count WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
-      DELETE FROM erb_memo_reasoning_is_friend_of_links_stated_count WHERE id IN (SELECT id FROM erb_memo_scan_131);
-      DELETE FROM erb_memo_reasoning_is_friend_of_links_stated_count WHERE id IN (SELECT id FROM erb_memo_scan_132);
+      DELETE FROM erb_memo_reasoning_is_friend_of_links_stated_count WHERE id IN (SELECT id FROM erb_memo_scan_147);
+      DELETE FROM erb_memo_reasoning_is_friend_of_links_stated_count WHERE id IN (SELECT id FROM erb_memo_scan_148);
     END IF;
   END IF;
   -- reasoning.is_grandparent_of_links_stated_count: narrowed to its own rows and the rows that reach a touched row: reasoning.(reasoning_id) -> is_grandparent_of_links; reasoning.(reasoning_id) -> is_grandparent_of_links.(reasoning) -> reasoning
@@ -7413,21 +7697,21 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('is_grandparent_of_links', 'reasoning')) THEN
       DELETE FROM erb_memo_reasoning_is_grandparent_of_links_stated_count;
     ELSE
-      IF NOT scan_135 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_135 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_135;
-        INSERT INTO erb_memo_scan_135 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_grandparent_of_links' AND col = 'reasoning');
-        scan_135 := true;
+      IF NOT scan_151 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_151 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_151;
+        INSERT INTO erb_memo_scan_151 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_grandparent_of_links' AND col = 'reasoning');
+        scan_151 := true;
       END IF;
-      IF NOT scan_136 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_136 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_136;
-        INSERT INTO erb_memo_scan_136 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM is_grandparent_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'));
-        scan_136 := true;
+      IF NOT scan_152 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_152 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_152;
+        INSERT INTO erb_memo_scan_152 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM is_grandparent_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'));
+        scan_152 := true;
       END IF;
       DELETE FROM erb_memo_reasoning_is_grandparent_of_links_stated_count WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
-      DELETE FROM erb_memo_reasoning_is_grandparent_of_links_stated_count WHERE id IN (SELECT id FROM erb_memo_scan_135);
-      DELETE FROM erb_memo_reasoning_is_grandparent_of_links_stated_count WHERE id IN (SELECT id FROM erb_memo_scan_136);
+      DELETE FROM erb_memo_reasoning_is_grandparent_of_links_stated_count WHERE id IN (SELECT id FROM erb_memo_scan_151);
+      DELETE FROM erb_memo_reasoning_is_grandparent_of_links_stated_count WHERE id IN (SELECT id FROM erb_memo_scan_152);
     END IF;
   END IF;
   -- reasoning.is_parent_of_links_conclusion_count: narrowed to its own rows and the rows that reach a touched row: reasoning.(reasoning_id) -> is_parent_of_links; reasoning.(reasoning_id) -> is_parent_of_links.(reasoning) -> reasoning
@@ -7436,21 +7720,21 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('is_parent_of_links', 'reasoning')) THEN
       DELETE FROM erb_memo_reasoning_is_parent_of_links_conclusion_count;
     ELSE
-      IF NOT scan_143 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_143 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_143;
-        INSERT INTO erb_memo_scan_143 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'reasoning');
-        scan_143 := true;
+      IF NOT scan_159 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_159 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_159;
+        INSERT INTO erb_memo_scan_159 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'reasoning');
+        scan_159 := true;
       END IF;
-      IF NOT scan_144 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_144 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_144;
-        INSERT INTO erb_memo_scan_144 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM is_parent_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'));
-        scan_144 := true;
+      IF NOT scan_160 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_160 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_160;
+        INSERT INTO erb_memo_scan_160 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM is_parent_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'));
+        scan_160 := true;
       END IF;
       DELETE FROM erb_memo_reasoning_is_parent_of_links_conclusion_count WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
-      DELETE FROM erb_memo_reasoning_is_parent_of_links_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_143);
-      DELETE FROM erb_memo_reasoning_is_parent_of_links_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_144);
+      DELETE FROM erb_memo_reasoning_is_parent_of_links_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_159);
+      DELETE FROM erb_memo_reasoning_is_parent_of_links_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_160);
     END IF;
   END IF;
   -- reasoning.is_parent_of_links_contradiction_count: narrowed to its own rows and the rows that reach a touched row: reasoning.(reasoning_id) -> is_parent_of_links; reasoning.(reasoning_id) -> is_parent_of_links.(reasoning) -> reasoning; reasoning.(reasoning_id) -> is_parent_of_links.(subject,object) -> is_spouse_of_links; reasoning.(reasoning_id) -> is_parent_of_links.(subject,object) -> is_spouse_of_links.(reasoning) -> reasoning; reasoning.(reasoning_id) -> is_parent_of_links.(subject,object) -> is_spouse_of_links.(subject,object) -> is_spouse_of_links; reasoning.(reasoning_id) -> is_parent_of_links.(subject,object) -> is_spouse_of_links.(subject,object) -> is_spouse_of_links.(reasoning) -> reasoning
@@ -7459,49 +7743,49 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('is_parent_of_links', 'is_spouse_of_links', 'reasoning')) THEN
       DELETE FROM erb_memo_reasoning_is_parent_of_links_contradiction_count;
     ELSE
-      IF NOT scan_143 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_143 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_143;
-        INSERT INTO erb_memo_scan_143 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'reasoning');
-        scan_143 := true;
+      IF NOT scan_159 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_159 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_159;
+        INSERT INTO erb_memo_scan_159 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'reasoning');
+        scan_159 := true;
       END IF;
-      IF NOT scan_144 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_144 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_144;
-        INSERT INTO erb_memo_scan_144 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM is_parent_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'));
-        scan_144 := true;
+      IF NOT scan_160 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_160 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_160;
+        INSERT INTO erb_memo_scan_160 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM is_parent_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'));
+        scan_160 := true;
       END IF;
-      IF NOT scan_145 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_145 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_145;
-        INSERT INTO erb_memo_scan_145 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM is_parent_of_links g0 WHERE COALESCE(g0.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_spouse_of_links' AND col = 'subject'), false) AND COALESCE(g0.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_spouse_of_links' AND col = 'object'), false));
-        scan_145 := true;
+      IF NOT scan_161 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_161 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_161;
+        INSERT INTO erb_memo_scan_161 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM is_parent_of_links g0 WHERE COALESCE(g0.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_spouse_of_links' AND col = 'subject'), false) AND COALESCE(g0.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_spouse_of_links' AND col = 'object'), false));
+        scan_161 := true;
       END IF;
-      IF NOT scan_146 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_146 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_146;
-        INSERT INTO erb_memo_scan_146 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM is_parent_of_links g0 WHERE COALESCE(g0.subject::text IN (SELECT g1.subject::text FROM is_spouse_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false) AND COALESCE(g0.object::text IN (SELECT g1.object::text FROM is_spouse_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false));
-        scan_146 := true;
+      IF NOT scan_162 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_162 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_162;
+        INSERT INTO erb_memo_scan_162 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM is_parent_of_links g0 WHERE COALESCE(g0.subject::text IN (SELECT g1.subject::text FROM is_spouse_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false) AND COALESCE(g0.object::text IN (SELECT g1.object::text FROM is_spouse_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false));
+        scan_162 := true;
       END IF;
-      IF NOT scan_147 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_147 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_147;
-        INSERT INTO erb_memo_scan_147 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM is_parent_of_links g0 WHERE COALESCE(g0.subject::text IN (SELECT g1.subject::text FROM is_spouse_of_links g1 WHERE COALESCE(g1.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_spouse_of_links' AND col = 'object'), false) AND COALESCE(g1.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_spouse_of_links' AND col = 'subject'), false)), false) AND COALESCE(g0.object::text IN (SELECT g1.object::text FROM is_spouse_of_links g1 WHERE COALESCE(g1.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_spouse_of_links' AND col = 'object'), false) AND COALESCE(g1.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_spouse_of_links' AND col = 'subject'), false)), false));
-        scan_147 := true;
+      IF NOT scan_163 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_163 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_163;
+        INSERT INTO erb_memo_scan_163 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM is_parent_of_links g0 WHERE COALESCE(g0.subject::text IN (SELECT g1.subject::text FROM is_spouse_of_links g1 WHERE COALESCE(g1.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_spouse_of_links' AND col = 'object'), false) AND COALESCE(g1.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_spouse_of_links' AND col = 'subject'), false)), false) AND COALESCE(g0.object::text IN (SELECT g1.object::text FROM is_spouse_of_links g1 WHERE COALESCE(g1.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_spouse_of_links' AND col = 'object'), false) AND COALESCE(g1.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_spouse_of_links' AND col = 'subject'), false)), false));
+        scan_163 := true;
       END IF;
-      IF NOT scan_148 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_148 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_148;
-        INSERT INTO erb_memo_scan_148 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM is_parent_of_links g0 WHERE COALESCE(g0.subject::text IN (SELECT g1.subject::text FROM is_spouse_of_links g1 WHERE COALESCE(g1.subject::text IN (SELECT g2.object::text FROM is_spouse_of_links g2 WHERE g2.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false) AND COALESCE(g1.object::text IN (SELECT g2.subject::text FROM is_spouse_of_links g2 WHERE g2.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false)), false) AND COALESCE(g0.object::text IN (SELECT g1.object::text FROM is_spouse_of_links g1 WHERE COALESCE(g1.subject::text IN (SELECT g2.object::text FROM is_spouse_of_links g2 WHERE g2.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false) AND COALESCE(g1.object::text IN (SELECT g2.subject::text FROM is_spouse_of_links g2 WHERE g2.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false)), false));
-        scan_148 := true;
+      IF NOT scan_164 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_164 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_164;
+        INSERT INTO erb_memo_scan_164 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM is_parent_of_links g0 WHERE COALESCE(g0.subject::text IN (SELECT g1.subject::text FROM is_spouse_of_links g1 WHERE COALESCE(g1.subject::text IN (SELECT g2.object::text FROM is_spouse_of_links g2 WHERE g2.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false) AND COALESCE(g1.object::text IN (SELECT g2.subject::text FROM is_spouse_of_links g2 WHERE g2.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false)), false) AND COALESCE(g0.object::text IN (SELECT g1.object::text FROM is_spouse_of_links g1 WHERE COALESCE(g1.subject::text IN (SELECT g2.object::text FROM is_spouse_of_links g2 WHERE g2.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false) AND COALESCE(g1.object::text IN (SELECT g2.subject::text FROM is_spouse_of_links g2 WHERE g2.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false)), false));
+        scan_164 := true;
       END IF;
       DELETE FROM erb_memo_reasoning_is_parent_of_links_contradiction_count WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
-      DELETE FROM erb_memo_reasoning_is_parent_of_links_contradiction_count WHERE id IN (SELECT id FROM erb_memo_scan_143);
-      DELETE FROM erb_memo_reasoning_is_parent_of_links_contradiction_count WHERE id IN (SELECT id FROM erb_memo_scan_144);
-      DELETE FROM erb_memo_reasoning_is_parent_of_links_contradiction_count WHERE id IN (SELECT id FROM erb_memo_scan_145);
-      DELETE FROM erb_memo_reasoning_is_parent_of_links_contradiction_count WHERE id IN (SELECT id FROM erb_memo_scan_146);
-      DELETE FROM erb_memo_reasoning_is_parent_of_links_contradiction_count WHERE id IN (SELECT id FROM erb_memo_scan_147);
-      DELETE FROM erb_memo_reasoning_is_parent_of_links_contradiction_count WHERE id IN (SELECT id FROM erb_memo_scan_148);
+      DELETE FROM erb_memo_reasoning_is_parent_of_links_contradiction_count WHERE id IN (SELECT id FROM erb_memo_scan_159);
+      DELETE FROM erb_memo_reasoning_is_parent_of_links_contradiction_count WHERE id IN (SELECT id FROM erb_memo_scan_160);
+      DELETE FROM erb_memo_reasoning_is_parent_of_links_contradiction_count WHERE id IN (SELECT id FROM erb_memo_scan_161);
+      DELETE FROM erb_memo_reasoning_is_parent_of_links_contradiction_count WHERE id IN (SELECT id FROM erb_memo_scan_162);
+      DELETE FROM erb_memo_reasoning_is_parent_of_links_contradiction_count WHERE id IN (SELECT id FROM erb_memo_scan_163);
+      DELETE FROM erb_memo_reasoning_is_parent_of_links_contradiction_count WHERE id IN (SELECT id FROM erb_memo_scan_164);
     END IF;
   END IF;
   -- reasoning.is_parent_of_links_stated_count: narrowed to its own rows and the rows that reach a touched row: reasoning.(reasoning_id) -> is_parent_of_links; reasoning.(reasoning_id) -> is_parent_of_links.(reasoning) -> reasoning
@@ -7510,21 +7794,21 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('is_parent_of_links', 'reasoning')) THEN
       DELETE FROM erb_memo_reasoning_is_parent_of_links_stated_count;
     ELSE
-      IF NOT scan_143 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_143 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_143;
-        INSERT INTO erb_memo_scan_143 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'reasoning');
-        scan_143 := true;
+      IF NOT scan_159 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_159 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_159;
+        INSERT INTO erb_memo_scan_159 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'reasoning');
+        scan_159 := true;
       END IF;
-      IF NOT scan_144 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_144 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_144;
-        INSERT INTO erb_memo_scan_144 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM is_parent_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'));
-        scan_144 := true;
+      IF NOT scan_160 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_160 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_160;
+        INSERT INTO erb_memo_scan_160 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM is_parent_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'));
+        scan_160 := true;
       END IF;
       DELETE FROM erb_memo_reasoning_is_parent_of_links_stated_count WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
-      DELETE FROM erb_memo_reasoning_is_parent_of_links_stated_count WHERE id IN (SELECT id FROM erb_memo_scan_143);
-      DELETE FROM erb_memo_reasoning_is_parent_of_links_stated_count WHERE id IN (SELECT id FROM erb_memo_scan_144);
+      DELETE FROM erb_memo_reasoning_is_parent_of_links_stated_count WHERE id IN (SELECT id FROM erb_memo_scan_159);
+      DELETE FROM erb_memo_reasoning_is_parent_of_links_stated_count WHERE id IN (SELECT id FROM erb_memo_scan_160);
     END IF;
   END IF;
   -- reasoning.is_sibling_of_links_conclusion_count: narrowed to its own rows and the rows that reach a touched row: reasoning.(reasoning_id) -> is_sibling_of_links; reasoning.(reasoning_id) -> is_sibling_of_links.(reasoning) -> reasoning; reasoning.(reasoning_id) -> is_sibling_of_links.(subject,object) -> is_sibling_of_links; reasoning.(reasoning_id) -> is_sibling_of_links.(subject,object) -> is_sibling_of_links.(reasoning) -> reasoning
@@ -7533,35 +7817,35 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('is_sibling_of_links', 'reasoning')) THEN
       DELETE FROM erb_memo_reasoning_is_sibling_of_links_conclusion_count;
     ELSE
-      IF NOT scan_149 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_149 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_149;
-        INSERT INTO erb_memo_scan_149 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_sibling_of_links' AND col = 'reasoning');
-        scan_149 := true;
+      IF NOT scan_165 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_165 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_165;
+        INSERT INTO erb_memo_scan_165 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_sibling_of_links' AND col = 'reasoning');
+        scan_165 := true;
       END IF;
-      IF NOT scan_150 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_150 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_150;
-        INSERT INTO erb_memo_scan_150 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM is_sibling_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'));
-        scan_150 := true;
+      IF NOT scan_166 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_166 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_166;
+        INSERT INTO erb_memo_scan_166 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM is_sibling_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'));
+        scan_166 := true;
       END IF;
-      IF NOT scan_151 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_151 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_151;
-        INSERT INTO erb_memo_scan_151 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM is_sibling_of_links g0 WHERE COALESCE(g0.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_sibling_of_links' AND col = 'object'), false) AND COALESCE(g0.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_sibling_of_links' AND col = 'subject'), false));
-        scan_151 := true;
+      IF NOT scan_167 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_167 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_167;
+        INSERT INTO erb_memo_scan_167 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM is_sibling_of_links g0 WHERE COALESCE(g0.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_sibling_of_links' AND col = 'object'), false) AND COALESCE(g0.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_sibling_of_links' AND col = 'subject'), false));
+        scan_167 := true;
       END IF;
-      IF NOT scan_152 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_152 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_152;
-        INSERT INTO erb_memo_scan_152 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM is_sibling_of_links g0 WHERE COALESCE(g0.subject::text IN (SELECT g1.object::text FROM is_sibling_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false) AND COALESCE(g0.object::text IN (SELECT g1.subject::text FROM is_sibling_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false));
-        scan_152 := true;
+      IF NOT scan_168 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_168 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_168;
+        INSERT INTO erb_memo_scan_168 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM is_sibling_of_links g0 WHERE COALESCE(g0.subject::text IN (SELECT g1.object::text FROM is_sibling_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false) AND COALESCE(g0.object::text IN (SELECT g1.subject::text FROM is_sibling_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false));
+        scan_168 := true;
       END IF;
       DELETE FROM erb_memo_reasoning_is_sibling_of_links_conclusion_count WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
-      DELETE FROM erb_memo_reasoning_is_sibling_of_links_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_149);
-      DELETE FROM erb_memo_reasoning_is_sibling_of_links_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_150);
-      DELETE FROM erb_memo_reasoning_is_sibling_of_links_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_151);
-      DELETE FROM erb_memo_reasoning_is_sibling_of_links_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_152);
+      DELETE FROM erb_memo_reasoning_is_sibling_of_links_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_165);
+      DELETE FROM erb_memo_reasoning_is_sibling_of_links_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_166);
+      DELETE FROM erb_memo_reasoning_is_sibling_of_links_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_167);
+      DELETE FROM erb_memo_reasoning_is_sibling_of_links_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_168);
     END IF;
   END IF;
   -- reasoning.is_sibling_of_links_stated_count: narrowed to its own rows and the rows that reach a touched row: reasoning.(reasoning_id) -> is_sibling_of_links; reasoning.(reasoning_id) -> is_sibling_of_links.(reasoning) -> reasoning
@@ -7570,21 +7854,21 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('is_sibling_of_links', 'reasoning')) THEN
       DELETE FROM erb_memo_reasoning_is_sibling_of_links_stated_count;
     ELSE
-      IF NOT scan_149 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_149 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_149;
-        INSERT INTO erb_memo_scan_149 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_sibling_of_links' AND col = 'reasoning');
-        scan_149 := true;
+      IF NOT scan_165 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_165 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_165;
+        INSERT INTO erb_memo_scan_165 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_sibling_of_links' AND col = 'reasoning');
+        scan_165 := true;
       END IF;
-      IF NOT scan_150 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_150 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_150;
-        INSERT INTO erb_memo_scan_150 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM is_sibling_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'));
-        scan_150 := true;
+      IF NOT scan_166 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_166 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_166;
+        INSERT INTO erb_memo_scan_166 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM is_sibling_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'));
+        scan_166 := true;
       END IF;
       DELETE FROM erb_memo_reasoning_is_sibling_of_links_stated_count WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
-      DELETE FROM erb_memo_reasoning_is_sibling_of_links_stated_count WHERE id IN (SELECT id FROM erb_memo_scan_149);
-      DELETE FROM erb_memo_reasoning_is_sibling_of_links_stated_count WHERE id IN (SELECT id FROM erb_memo_scan_150);
+      DELETE FROM erb_memo_reasoning_is_sibling_of_links_stated_count WHERE id IN (SELECT id FROM erb_memo_scan_165);
+      DELETE FROM erb_memo_reasoning_is_sibling_of_links_stated_count WHERE id IN (SELECT id FROM erb_memo_scan_166);
     END IF;
   END IF;
   -- reasoning.is_spouse_of_links_conclusion_count: narrowed to its own rows and the rows that reach a touched row: reasoning.(reasoning_id) -> is_spouse_of_links; reasoning.(reasoning_id) -> is_spouse_of_links.(reasoning) -> reasoning; reasoning.(reasoning_id) -> is_spouse_of_links.(subject,object) -> is_spouse_of_links; reasoning.(reasoning_id) -> is_spouse_of_links.(subject,object) -> is_spouse_of_links.(reasoning) -> reasoning
@@ -7593,35 +7877,35 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('is_spouse_of_links', 'reasoning')) THEN
       DELETE FROM erb_memo_reasoning_is_spouse_of_links_conclusion_count;
     ELSE
-      IF NOT scan_153 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_153 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_153;
-        INSERT INTO erb_memo_scan_153 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_spouse_of_links' AND col = 'reasoning');
-        scan_153 := true;
+      IF NOT scan_169 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_169 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_169;
+        INSERT INTO erb_memo_scan_169 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_spouse_of_links' AND col = 'reasoning');
+        scan_169 := true;
       END IF;
-      IF NOT scan_154 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_154 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_154;
-        INSERT INTO erb_memo_scan_154 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM is_spouse_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'));
-        scan_154 := true;
+      IF NOT scan_170 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_170 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_170;
+        INSERT INTO erb_memo_scan_170 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM is_spouse_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'));
+        scan_170 := true;
       END IF;
-      IF NOT scan_155 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_155 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_155;
-        INSERT INTO erb_memo_scan_155 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM is_spouse_of_links g0 WHERE COALESCE(g0.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_spouse_of_links' AND col = 'object'), false) AND COALESCE(g0.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_spouse_of_links' AND col = 'subject'), false));
-        scan_155 := true;
+      IF NOT scan_171 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_171 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_171;
+        INSERT INTO erb_memo_scan_171 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM is_spouse_of_links g0 WHERE COALESCE(g0.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_spouse_of_links' AND col = 'object'), false) AND COALESCE(g0.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_spouse_of_links' AND col = 'subject'), false));
+        scan_171 := true;
       END IF;
-      IF NOT scan_156 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_156 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_156;
-        INSERT INTO erb_memo_scan_156 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM is_spouse_of_links g0 WHERE COALESCE(g0.subject::text IN (SELECT g1.object::text FROM is_spouse_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false) AND COALESCE(g0.object::text IN (SELECT g1.subject::text FROM is_spouse_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false));
-        scan_156 := true;
+      IF NOT scan_172 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_172 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_172;
+        INSERT INTO erb_memo_scan_172 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM is_spouse_of_links g0 WHERE COALESCE(g0.subject::text IN (SELECT g1.object::text FROM is_spouse_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false) AND COALESCE(g0.object::text IN (SELECT g1.subject::text FROM is_spouse_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false));
+        scan_172 := true;
       END IF;
       DELETE FROM erb_memo_reasoning_is_spouse_of_links_conclusion_count WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
-      DELETE FROM erb_memo_reasoning_is_spouse_of_links_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_153);
-      DELETE FROM erb_memo_reasoning_is_spouse_of_links_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_154);
-      DELETE FROM erb_memo_reasoning_is_spouse_of_links_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_155);
-      DELETE FROM erb_memo_reasoning_is_spouse_of_links_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_156);
+      DELETE FROM erb_memo_reasoning_is_spouse_of_links_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_169);
+      DELETE FROM erb_memo_reasoning_is_spouse_of_links_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_170);
+      DELETE FROM erb_memo_reasoning_is_spouse_of_links_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_171);
+      DELETE FROM erb_memo_reasoning_is_spouse_of_links_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_172);
     END IF;
   END IF;
   -- reasoning.is_spouse_of_links_stated_count: narrowed to its own rows and the rows that reach a touched row: reasoning.(reasoning_id) -> is_spouse_of_links; reasoning.(reasoning_id) -> is_spouse_of_links.(reasoning) -> reasoning
@@ -7630,21 +7914,21 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('is_spouse_of_links', 'reasoning')) THEN
       DELETE FROM erb_memo_reasoning_is_spouse_of_links_stated_count;
     ELSE
-      IF NOT scan_153 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_153 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_153;
-        INSERT INTO erb_memo_scan_153 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_spouse_of_links' AND col = 'reasoning');
-        scan_153 := true;
+      IF NOT scan_169 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_169 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_169;
+        INSERT INTO erb_memo_scan_169 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_spouse_of_links' AND col = 'reasoning');
+        scan_169 := true;
       END IF;
-      IF NOT scan_154 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_154 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_154;
-        INSERT INTO erb_memo_scan_154 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM is_spouse_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'));
-        scan_154 := true;
+      IF NOT scan_170 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_170 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_170;
+        INSERT INTO erb_memo_scan_170 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM is_spouse_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'));
+        scan_170 := true;
       END IF;
       DELETE FROM erb_memo_reasoning_is_spouse_of_links_stated_count WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
-      DELETE FROM erb_memo_reasoning_is_spouse_of_links_stated_count WHERE id IN (SELECT id FROM erb_memo_scan_153);
-      DELETE FROM erb_memo_reasoning_is_spouse_of_links_stated_count WHERE id IN (SELECT id FROM erb_memo_scan_154);
+      DELETE FROM erb_memo_reasoning_is_spouse_of_links_stated_count WHERE id IN (SELECT id FROM erb_memo_scan_169);
+      DELETE FROM erb_memo_reasoning_is_spouse_of_links_stated_count WHERE id IN (SELECT id FROM erb_memo_scan_170);
     END IF;
   END IF;
   -- reasoning.plays_at_links_conclusion_count: narrowed to its own rows and the rows that reach a touched row: reasoning.(reasoning_id) -> plays_at_links; reasoning.(reasoning_id) -> plays_at_links.(reasoning) -> reasoning
@@ -7653,21 +7937,21 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('plays_at_links', 'reasoning')) THEN
       DELETE FROM erb_memo_reasoning_plays_at_links_conclusion_count;
     ELSE
-      IF NOT scan_157 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_157 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_157;
-        INSERT INTO erb_memo_scan_157 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'plays_at_links' AND col = 'reasoning');
-        scan_157 := true;
+      IF NOT scan_173 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_173 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_173;
+        INSERT INTO erb_memo_scan_173 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'plays_at_links' AND col = 'reasoning');
+        scan_173 := true;
       END IF;
-      IF NOT scan_158 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_158 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_158;
-        INSERT INTO erb_memo_scan_158 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM plays_at_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'));
-        scan_158 := true;
+      IF NOT scan_174 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_174 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_174;
+        INSERT INTO erb_memo_scan_174 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM plays_at_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'));
+        scan_174 := true;
       END IF;
       DELETE FROM erb_memo_reasoning_plays_at_links_conclusion_count WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
-      DELETE FROM erb_memo_reasoning_plays_at_links_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_157);
-      DELETE FROM erb_memo_reasoning_plays_at_links_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_158);
+      DELETE FROM erb_memo_reasoning_plays_at_links_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_173);
+      DELETE FROM erb_memo_reasoning_plays_at_links_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_174);
     END IF;
   END IF;
   -- reasoning.plays_at_links_stated_count: narrowed to its own rows and the rows that reach a touched row: reasoning.(reasoning_id) -> plays_at_links; reasoning.(reasoning_id) -> plays_at_links.(reasoning) -> reasoning
@@ -7676,21 +7960,21 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('plays_at_links', 'reasoning')) THEN
       DELETE FROM erb_memo_reasoning_plays_at_links_stated_count;
     ELSE
-      IF NOT scan_157 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_157 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_157;
-        INSERT INTO erb_memo_scan_157 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'plays_at_links' AND col = 'reasoning');
-        scan_157 := true;
+      IF NOT scan_173 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_173 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_173;
+        INSERT INTO erb_memo_scan_173 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'plays_at_links' AND col = 'reasoning');
+        scan_173 := true;
       END IF;
-      IF NOT scan_158 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_158 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_158;
-        INSERT INTO erb_memo_scan_158 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM plays_at_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'));
-        scan_158 := true;
+      IF NOT scan_174 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_174 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_174;
+        INSERT INTO erb_memo_scan_174 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM plays_at_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'));
+        scan_174 := true;
       END IF;
       DELETE FROM erb_memo_reasoning_plays_at_links_stated_count WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
-      DELETE FROM erb_memo_reasoning_plays_at_links_stated_count WHERE id IN (SELECT id FROM erb_memo_scan_157);
-      DELETE FROM erb_memo_reasoning_plays_at_links_stated_count WHERE id IN (SELECT id FROM erb_memo_scan_158);
+      DELETE FROM erb_memo_reasoning_plays_at_links_stated_count WHERE id IN (SELECT id FROM erb_memo_scan_173);
+      DELETE FROM erb_memo_reasoning_plays_at_links_stated_count WHERE id IN (SELECT id FROM erb_memo_scan_174);
     END IF;
   END IF;
   -- reasoning.teaches_links_conclusion_count: narrowed to its own rows and the rows that reach a touched row: reasoning.(reasoning_id) -> teaches_links; reasoning.(reasoning_id) -> teaches_links.(reasoning) -> reasoning
@@ -7699,21 +7983,21 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('reasoning', 'teaches_links')) THEN
       DELETE FROM erb_memo_reasoning_teaches_links_conclusion_count;
     ELSE
-      IF NOT scan_159 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_159 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_159;
-        INSERT INTO erb_memo_scan_159 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'teaches_links' AND col = 'reasoning');
-        scan_159 := true;
+      IF NOT scan_175 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_175 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_175;
+        INSERT INTO erb_memo_scan_175 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'teaches_links' AND col = 'reasoning');
+        scan_175 := true;
       END IF;
-      IF NOT scan_160 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_160 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_160;
-        INSERT INTO erb_memo_scan_160 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM teaches_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'));
-        scan_160 := true;
+      IF NOT scan_176 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_176 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_176;
+        INSERT INTO erb_memo_scan_176 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM teaches_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'));
+        scan_176 := true;
       END IF;
       DELETE FROM erb_memo_reasoning_teaches_links_conclusion_count WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
-      DELETE FROM erb_memo_reasoning_teaches_links_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_159);
-      DELETE FROM erb_memo_reasoning_teaches_links_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_160);
+      DELETE FROM erb_memo_reasoning_teaches_links_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_175);
+      DELETE FROM erb_memo_reasoning_teaches_links_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_176);
     END IF;
   END IF;
   -- reasoning.teaches_links_stated_count: narrowed to its own rows and the rows that reach a touched row: reasoning.(reasoning_id) -> teaches_links; reasoning.(reasoning_id) -> teaches_links.(reasoning) -> reasoning
@@ -7722,21 +8006,21 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('reasoning', 'teaches_links')) THEN
       DELETE FROM erb_memo_reasoning_teaches_links_stated_count;
     ELSE
-      IF NOT scan_159 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_159 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_159;
-        INSERT INTO erb_memo_scan_159 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'teaches_links' AND col = 'reasoning');
-        scan_159 := true;
+      IF NOT scan_175 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_175 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_175;
+        INSERT INTO erb_memo_scan_175 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'teaches_links' AND col = 'reasoning');
+        scan_175 := true;
       END IF;
-      IF NOT scan_160 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_160 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_160;
-        INSERT INTO erb_memo_scan_160 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM teaches_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'));
-        scan_160 := true;
+      IF NOT scan_176 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_176 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_176;
+        INSERT INTO erb_memo_scan_176 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM teaches_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'));
+        scan_176 := true;
       END IF;
       DELETE FROM erb_memo_reasoning_teaches_links_stated_count WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
-      DELETE FROM erb_memo_reasoning_teaches_links_stated_count WHERE id IN (SELECT id FROM erb_memo_scan_159);
-      DELETE FROM erb_memo_reasoning_teaches_links_stated_count WHERE id IN (SELECT id FROM erb_memo_scan_160);
+      DELETE FROM erb_memo_reasoning_teaches_links_stated_count WHERE id IN (SELECT id FROM erb_memo_scan_175);
+      DELETE FROM erb_memo_reasoning_teaches_links_stated_count WHERE id IN (SELECT id FROM erb_memo_scan_176);
     END IF;
   END IF;
   -- is_grandparent_of_paths.path_start: narrowed to its own rows and the rows that reach a touched row: is_grandparent_of_paths.(upper) -> is_parent_of_links; other fields match on its value, so the old and new values of the rows emptied are recorded
@@ -7750,15 +8034,15 @@ BEGIN
       DELETE FROM erb_memo_is_grandparent_of_paths_path_start WHERE id IN (SELECT id FROM erb_memo_kaff);
       INSERT INTO erb_memo_touch(tbl, col, val) SELECT 'is_grandparent_of_paths', 'path_start', v.val FROM (SELECT calc_is_grandparent_of_paths_path_start(t.is_grandparent_of_paths_id)::text AS val FROM is_grandparent_of_paths t JOIN erb_memo_kaff a ON a.id = t.is_grandparent_of_paths_id::text) v WHERE v.val IS NOT NULL;
     ELSE
-      IF NOT scan_161 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_161 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_161;
-        INSERT INTO erb_memo_scan_161 SELECT t.is_grandparent_of_paths_id::text FROM is_grandparent_of_paths t WHERE t.upper::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'is_parent_of_links_id');
-        scan_161 := true;
+      IF NOT scan_177 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_177 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_177;
+        INSERT INTO erb_memo_scan_177 SELECT t.is_grandparent_of_paths_id::text FROM is_grandparent_of_paths t WHERE t.upper::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'is_parent_of_links_id');
+        scan_177 := true;
       END IF;
       CREATE TEMP TABLE IF NOT EXISTS erb_memo_kaff (id TEXT) ON COMMIT DROP;
       DELETE FROM erb_memo_kaff;
-      INSERT INTO erb_memo_kaff SELECT val FROM erb_memo_touch WHERE tbl = 'is_grandparent_of_paths' AND col = 'is_grandparent_of_paths_id' UNION SELECT id FROM erb_memo_scan_161;
+      INSERT INTO erb_memo_kaff SELECT val FROM erb_memo_touch WHERE tbl = 'is_grandparent_of_paths' AND col = 'is_grandparent_of_paths_id' UNION SELECT id FROM erb_memo_scan_177;
       INSERT INTO erb_memo_touch(tbl, col, val) SELECT 'is_grandparent_of_paths', 'path_start', m.val::text FROM erb_memo_is_grandparent_of_paths_path_start m JOIN erb_memo_kaff a ON a.id = m.id WHERE m.val IS NOT NULL;
       DELETE FROM erb_memo_is_grandparent_of_paths_path_start WHERE id IN (SELECT id FROM erb_memo_kaff);
       INSERT INTO erb_memo_touch(tbl, col, val) SELECT 'is_grandparent_of_paths', 'path_start', v.val FROM (SELECT calc_is_grandparent_of_paths_path_start(t.is_grandparent_of_paths_id)::text AS val FROM is_grandparent_of_paths t JOIN erb_memo_kaff a ON a.id = t.is_grandparent_of_paths_id::text) v WHERE v.val IS NOT NULL;
@@ -7770,14 +8054,14 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('is_grandparent_of_paths', 'is_parent_of_links')) THEN
       DELETE FROM erb_memo_is_grandparent_of_paths_middle;
     ELSE
-      IF NOT scan_161 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_161 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_161;
-        INSERT INTO erb_memo_scan_161 SELECT t.is_grandparent_of_paths_id::text FROM is_grandparent_of_paths t WHERE t.upper::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'is_parent_of_links_id');
-        scan_161 := true;
+      IF NOT scan_177 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_177 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_177;
+        INSERT INTO erb_memo_scan_177 SELECT t.is_grandparent_of_paths_id::text FROM is_grandparent_of_paths t WHERE t.upper::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'is_parent_of_links_id');
+        scan_177 := true;
       END IF;
       DELETE FROM erb_memo_is_grandparent_of_paths_middle WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_grandparent_of_paths' AND col = 'is_grandparent_of_paths_id');
-      DELETE FROM erb_memo_is_grandparent_of_paths_middle WHERE id IN (SELECT id FROM erb_memo_scan_161);
+      DELETE FROM erb_memo_is_grandparent_of_paths_middle WHERE id IN (SELECT id FROM erb_memo_scan_177);
     END IF;
   END IF;
   -- is_grandparent_of_paths.lower_start: narrowed to its own rows and the rows that reach a touched row: is_grandparent_of_paths.(lower) -> is_parent_of_links
@@ -7786,14 +8070,14 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('is_grandparent_of_paths', 'is_parent_of_links')) THEN
       DELETE FROM erb_memo_is_grandparent_of_paths_lower_start;
     ELSE
-      IF NOT scan_162 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_162 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_162;
-        INSERT INTO erb_memo_scan_162 SELECT t.is_grandparent_of_paths_id::text FROM is_grandparent_of_paths t WHERE t.lower::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'is_parent_of_links_id');
-        scan_162 := true;
+      IF NOT scan_178 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_178 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_178;
+        INSERT INTO erb_memo_scan_178 SELECT t.is_grandparent_of_paths_id::text FROM is_grandparent_of_paths t WHERE t.lower::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'is_parent_of_links_id');
+        scan_178 := true;
       END IF;
       DELETE FROM erb_memo_is_grandparent_of_paths_lower_start WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_grandparent_of_paths' AND col = 'is_grandparent_of_paths_id');
-      DELETE FROM erb_memo_is_grandparent_of_paths_lower_start WHERE id IN (SELECT id FROM erb_memo_scan_162);
+      DELETE FROM erb_memo_is_grandparent_of_paths_lower_start WHERE id IN (SELECT id FROM erb_memo_scan_178);
     END IF;
   END IF;
   -- is_grandparent_of_paths.path_end: narrowed to its own rows and the rows that reach a touched row: is_grandparent_of_paths.(lower) -> is_parent_of_links; other fields match on its value, so the old and new values of the rows emptied are recorded
@@ -7807,15 +8091,15 @@ BEGIN
       DELETE FROM erb_memo_is_grandparent_of_paths_path_end WHERE id IN (SELECT id FROM erb_memo_kaff);
       INSERT INTO erb_memo_touch(tbl, col, val) SELECT 'is_grandparent_of_paths', 'path_end', v.val FROM (SELECT calc_is_grandparent_of_paths_path_end(t.is_grandparent_of_paths_id)::text AS val FROM is_grandparent_of_paths t JOIN erb_memo_kaff a ON a.id = t.is_grandparent_of_paths_id::text) v WHERE v.val IS NOT NULL;
     ELSE
-      IF NOT scan_162 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_162 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_162;
-        INSERT INTO erb_memo_scan_162 SELECT t.is_grandparent_of_paths_id::text FROM is_grandparent_of_paths t WHERE t.lower::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'is_parent_of_links_id');
-        scan_162 := true;
+      IF NOT scan_178 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_178 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_178;
+        INSERT INTO erb_memo_scan_178 SELECT t.is_grandparent_of_paths_id::text FROM is_grandparent_of_paths t WHERE t.lower::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'is_parent_of_links_id');
+        scan_178 := true;
       END IF;
       CREATE TEMP TABLE IF NOT EXISTS erb_memo_kaff (id TEXT) ON COMMIT DROP;
       DELETE FROM erb_memo_kaff;
-      INSERT INTO erb_memo_kaff SELECT val FROM erb_memo_touch WHERE tbl = 'is_grandparent_of_paths' AND col = 'is_grandparent_of_paths_id' UNION SELECT id FROM erb_memo_scan_162;
+      INSERT INTO erb_memo_kaff SELECT val FROM erb_memo_touch WHERE tbl = 'is_grandparent_of_paths' AND col = 'is_grandparent_of_paths_id' UNION SELECT id FROM erb_memo_scan_178;
       INSERT INTO erb_memo_touch(tbl, col, val) SELECT 'is_grandparent_of_paths', 'path_end', m.val::text FROM erb_memo_is_grandparent_of_paths_path_end m JOIN erb_memo_kaff a ON a.id = m.id WHERE m.val IS NOT NULL;
       DELETE FROM erb_memo_is_grandparent_of_paths_path_end WHERE id IN (SELECT id FROM erb_memo_kaff);
       INSERT INTO erb_memo_touch(tbl, col, val) SELECT 'is_grandparent_of_paths', 'path_end', v.val FROM (SELECT calc_is_grandparent_of_paths_path_end(t.is_grandparent_of_paths_id)::text AS val FROM is_grandparent_of_paths t JOIN erb_memo_kaff a ON a.id = t.is_grandparent_of_paths_id::text) v WHERE v.val IS NOT NULL;
@@ -7827,21 +8111,21 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('is_grandparent_of_paths', 'is_parent_of_links', 'reasoning')) THEN
       DELETE FROM erb_memo_is_grandparent_of_paths_upper_holds;
     ELSE
-      IF NOT scan_161 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_161 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_161;
-        INSERT INTO erb_memo_scan_161 SELECT t.is_grandparent_of_paths_id::text FROM is_grandparent_of_paths t WHERE t.upper::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'is_parent_of_links_id');
-        scan_161 := true;
+      IF NOT scan_177 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_177 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_177;
+        INSERT INTO erb_memo_scan_177 SELECT t.is_grandparent_of_paths_id::text FROM is_grandparent_of_paths t WHERE t.upper::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'is_parent_of_links_id');
+        scan_177 := true;
       END IF;
-      IF NOT scan_163 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_163 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_163;
-        INSERT INTO erb_memo_scan_163 SELECT t.is_grandparent_of_paths_id::text FROM is_grandparent_of_paths t WHERE t.upper::text IN (SELECT g0.is_parent_of_links_id::text FROM is_parent_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'));
-        scan_163 := true;
+      IF NOT scan_179 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_179 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_179;
+        INSERT INTO erb_memo_scan_179 SELECT t.is_grandparent_of_paths_id::text FROM is_grandparent_of_paths t WHERE t.upper::text IN (SELECT g0.is_parent_of_links_id::text FROM is_parent_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'));
+        scan_179 := true;
       END IF;
       DELETE FROM erb_memo_is_grandparent_of_paths_upper_holds WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_grandparent_of_paths' AND col = 'is_grandparent_of_paths_id');
-      DELETE FROM erb_memo_is_grandparent_of_paths_upper_holds WHERE id IN (SELECT id FROM erb_memo_scan_161);
-      DELETE FROM erb_memo_is_grandparent_of_paths_upper_holds WHERE id IN (SELECT id FROM erb_memo_scan_163);
+      DELETE FROM erb_memo_is_grandparent_of_paths_upper_holds WHERE id IN (SELECT id FROM erb_memo_scan_177);
+      DELETE FROM erb_memo_is_grandparent_of_paths_upper_holds WHERE id IN (SELECT id FROM erb_memo_scan_179);
     END IF;
   END IF;
   -- is_grandparent_of_paths.lower_holds: narrowed to its own rows and the rows that reach a touched row: is_grandparent_of_paths.(lower) -> is_parent_of_links; is_grandparent_of_paths.(lower) -> is_parent_of_links.(reasoning) -> reasoning
@@ -7850,21 +8134,21 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('is_grandparent_of_paths', 'is_parent_of_links', 'reasoning')) THEN
       DELETE FROM erb_memo_is_grandparent_of_paths_lower_holds;
     ELSE
-      IF NOT scan_162 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_162 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_162;
-        INSERT INTO erb_memo_scan_162 SELECT t.is_grandparent_of_paths_id::text FROM is_grandparent_of_paths t WHERE t.lower::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'is_parent_of_links_id');
-        scan_162 := true;
+      IF NOT scan_178 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_178 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_178;
+        INSERT INTO erb_memo_scan_178 SELECT t.is_grandparent_of_paths_id::text FROM is_grandparent_of_paths t WHERE t.lower::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'is_parent_of_links_id');
+        scan_178 := true;
       END IF;
-      IF NOT scan_164 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_164 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_164;
-        INSERT INTO erb_memo_scan_164 SELECT t.is_grandparent_of_paths_id::text FROM is_grandparent_of_paths t WHERE t.lower::text IN (SELECT g0.is_parent_of_links_id::text FROM is_parent_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'));
-        scan_164 := true;
+      IF NOT scan_180 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_180 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_180;
+        INSERT INTO erb_memo_scan_180 SELECT t.is_grandparent_of_paths_id::text FROM is_grandparent_of_paths t WHERE t.lower::text IN (SELECT g0.is_parent_of_links_id::text FROM is_parent_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'));
+        scan_180 := true;
       END IF;
       DELETE FROM erb_memo_is_grandparent_of_paths_lower_holds WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_grandparent_of_paths' AND col = 'is_grandparent_of_paths_id');
-      DELETE FROM erb_memo_is_grandparent_of_paths_lower_holds WHERE id IN (SELECT id FROM erb_memo_scan_162);
-      DELETE FROM erb_memo_is_grandparent_of_paths_lower_holds WHERE id IN (SELECT id FROM erb_memo_scan_164);
+      DELETE FROM erb_memo_is_grandparent_of_paths_lower_holds WHERE id IN (SELECT id FROM erb_memo_scan_178);
+      DELETE FROM erb_memo_is_grandparent_of_paths_lower_holds WHERE id IN (SELECT id FROM erb_memo_scan_180);
     END IF;
   END IF;
   -- is_grandparent_of_paths.chain_is_on: narrowed to its own rows and the rows that reach a touched row: is_grandparent_of_paths.(reasoning) -> reasoning
@@ -7873,14 +8157,14 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('is_grandparent_of_paths', 'reasoning')) THEN
       DELETE FROM erb_memo_is_grandparent_of_paths_chain_is_on;
     ELSE
-      IF NOT scan_165 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_165 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_165;
-        INSERT INTO erb_memo_scan_165 SELECT t.is_grandparent_of_paths_id::text FROM is_grandparent_of_paths t WHERE t.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
-        scan_165 := true;
+      IF NOT scan_181 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_181 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_181;
+        INSERT INTO erb_memo_scan_181 SELECT t.is_grandparent_of_paths_id::text FROM is_grandparent_of_paths t WHERE t.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
+        scan_181 := true;
       END IF;
       DELETE FROM erb_memo_is_grandparent_of_paths_chain_is_on WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_grandparent_of_paths' AND col = 'is_grandparent_of_paths_id');
-      DELETE FROM erb_memo_is_grandparent_of_paths_chain_is_on WHERE id IN (SELECT id FROM erb_memo_scan_165);
+      DELETE FROM erb_memo_is_grandparent_of_paths_chain_is_on WHERE id IN (SELECT id FROM erb_memo_scan_181);
     END IF;
   END IF;
   -- is_grandparent_of_paths.is_grandparent_of_is_in: narrowed to its own rows and the rows that reach a touched row: is_grandparent_of_paths.(reasoning) -> reasoning
@@ -7889,14 +8173,14 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('is_grandparent_of_paths', 'reasoning')) THEN
       DELETE FROM erb_memo_is_grandparent_of_paths_is_grandparent_of_is_in;
     ELSE
-      IF NOT scan_165 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_165 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_165;
-        INSERT INTO erb_memo_scan_165 SELECT t.is_grandparent_of_paths_id::text FROM is_grandparent_of_paths t WHERE t.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
-        scan_165 := true;
+      IF NOT scan_181 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_181 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_181;
+        INSERT INTO erb_memo_scan_181 SELECT t.is_grandparent_of_paths_id::text FROM is_grandparent_of_paths t WHERE t.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
+        scan_181 := true;
       END IF;
       DELETE FROM erb_memo_is_grandparent_of_paths_is_grandparent_of_is_in WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_grandparent_of_paths' AND col = 'is_grandparent_of_paths_id');
-      DELETE FROM erb_memo_is_grandparent_of_paths_is_grandparent_of_is_in WHERE id IN (SELECT id FROM erb_memo_scan_165);
+      DELETE FROM erb_memo_is_grandparent_of_paths_is_grandparent_of_is_in WHERE id IN (SELECT id FROM erb_memo_scan_181);
     END IF;
   END IF;
   -- is_grandparent_of_links.is_grandparent_of_from_is_grandparent_of_paths_count: narrowed to its own rows and the rows that reach a touched row: is_grandparent_of_links.(subject,object) -> is_grandparent_of_paths; is_grandparent_of_links.(subject,object) -> is_grandparent_of_paths.(upper) -> is_parent_of_links; is_grandparent_of_links.(subject,object) -> is_grandparent_of_paths.(lower) -> is_parent_of_links; is_grandparent_of_links.(subject,object) -> is_grandparent_of_paths.(reasoning) -> reasoning; is_grandparent_of_links.(subject,object) -> is_grandparent_of_paths.(upper) -> is_parent_of_links.(reasoning) -> reasoning; is_grandparent_of_links.(subject,object) -> is_grandparent_of_paths.(lower) -> is_parent_of_links.(reasoning) -> reasoning
@@ -7905,49 +8189,49 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('is_grandparent_of_links', 'is_grandparent_of_paths', 'is_parent_of_links', 'reasoning')) THEN
       DELETE FROM erb_memo_is_grandparent_of_links_is_grandparent_of_from_is_grandparent_of_paths_count;
     ELSE
-      IF NOT scan_60 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_60 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_60;
-        INSERT INTO erb_memo_scan_60 SELECT t.is_grandparent_of_links_id::text FROM is_grandparent_of_links t WHERE COALESCE(t.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_grandparent_of_paths' AND col = 'path_start'), false) AND COALESCE(t.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_grandparent_of_paths' AND col = 'path_end'), false);
-        scan_60 := true;
+      IF NOT scan_68 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_68 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_68;
+        INSERT INTO erb_memo_scan_68 SELECT t.is_grandparent_of_links_id::text FROM is_grandparent_of_links t WHERE COALESCE(t.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_grandparent_of_paths' AND col = 'path_start'), false) AND COALESCE(t.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_grandparent_of_paths' AND col = 'path_end'), false);
+        scan_68 := true;
       END IF;
-      IF NOT scan_61 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_61 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_61;
-        INSERT INTO erb_memo_scan_61 SELECT t.is_grandparent_of_links_id::text FROM is_grandparent_of_links t WHERE COALESCE(t.subject::text IN (SELECT calc_is_grandparent_of_paths_path_start(g0.is_grandparent_of_paths_id)::text FROM is_grandparent_of_paths g0 WHERE g0.upper::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'is_parent_of_links_id')), false) AND COALESCE(t.object::text IN (SELECT calc_is_grandparent_of_paths_path_end(g0.is_grandparent_of_paths_id)::text FROM is_grandparent_of_paths g0 WHERE g0.upper::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'is_parent_of_links_id')), false);
-        scan_61 := true;
+      IF NOT scan_69 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_69 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_69;
+        INSERT INTO erb_memo_scan_69 SELECT t.is_grandparent_of_links_id::text FROM is_grandparent_of_links t WHERE COALESCE(t.subject::text IN (SELECT calc_is_grandparent_of_paths_path_start(g0.is_grandparent_of_paths_id)::text FROM is_grandparent_of_paths g0 WHERE g0.upper::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'is_parent_of_links_id')), false) AND COALESCE(t.object::text IN (SELECT calc_is_grandparent_of_paths_path_end(g0.is_grandparent_of_paths_id)::text FROM is_grandparent_of_paths g0 WHERE g0.upper::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'is_parent_of_links_id')), false);
+        scan_69 := true;
       END IF;
-      IF NOT scan_62 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_62 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_62;
-        INSERT INTO erb_memo_scan_62 SELECT t.is_grandparent_of_links_id::text FROM is_grandparent_of_links t WHERE COALESCE(t.subject::text IN (SELECT calc_is_grandparent_of_paths_path_start(g0.is_grandparent_of_paths_id)::text FROM is_grandparent_of_paths g0 WHERE g0.lower::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'is_parent_of_links_id')), false) AND COALESCE(t.object::text IN (SELECT calc_is_grandparent_of_paths_path_end(g0.is_grandparent_of_paths_id)::text FROM is_grandparent_of_paths g0 WHERE g0.lower::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'is_parent_of_links_id')), false);
-        scan_62 := true;
+      IF NOT scan_70 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_70 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_70;
+        INSERT INTO erb_memo_scan_70 SELECT t.is_grandparent_of_links_id::text FROM is_grandparent_of_links t WHERE COALESCE(t.subject::text IN (SELECT calc_is_grandparent_of_paths_path_start(g0.is_grandparent_of_paths_id)::text FROM is_grandparent_of_paths g0 WHERE g0.lower::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'is_parent_of_links_id')), false) AND COALESCE(t.object::text IN (SELECT calc_is_grandparent_of_paths_path_end(g0.is_grandparent_of_paths_id)::text FROM is_grandparent_of_paths g0 WHERE g0.lower::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'is_parent_of_links_id')), false);
+        scan_70 := true;
       END IF;
-      IF NOT scan_63 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_63 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_63;
-        INSERT INTO erb_memo_scan_63 SELECT t.is_grandparent_of_links_id::text FROM is_grandparent_of_links t WHERE COALESCE(t.subject::text IN (SELECT calc_is_grandparent_of_paths_path_start(g0.is_grandparent_of_paths_id)::text FROM is_grandparent_of_paths g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false) AND COALESCE(t.object::text IN (SELECT calc_is_grandparent_of_paths_path_end(g0.is_grandparent_of_paths_id)::text FROM is_grandparent_of_paths g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false);
-        scan_63 := true;
+      IF NOT scan_71 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_71 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_71;
+        INSERT INTO erb_memo_scan_71 SELECT t.is_grandparent_of_links_id::text FROM is_grandparent_of_links t WHERE COALESCE(t.subject::text IN (SELECT calc_is_grandparent_of_paths_path_start(g0.is_grandparent_of_paths_id)::text FROM is_grandparent_of_paths g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false) AND COALESCE(t.object::text IN (SELECT calc_is_grandparent_of_paths_path_end(g0.is_grandparent_of_paths_id)::text FROM is_grandparent_of_paths g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false);
+        scan_71 := true;
       END IF;
-      IF NOT scan_64 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_64 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_64;
-        INSERT INTO erb_memo_scan_64 SELECT t.is_grandparent_of_links_id::text FROM is_grandparent_of_links t WHERE COALESCE(t.subject::text IN (SELECT calc_is_grandparent_of_paths_path_start(g0.is_grandparent_of_paths_id)::text FROM is_grandparent_of_paths g0 WHERE g0.upper::text IN (SELECT g1.is_parent_of_links_id::text FROM is_parent_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'))), false) AND COALESCE(t.object::text IN (SELECT calc_is_grandparent_of_paths_path_end(g0.is_grandparent_of_paths_id)::text FROM is_grandparent_of_paths g0 WHERE g0.upper::text IN (SELECT g1.is_parent_of_links_id::text FROM is_parent_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'))), false);
-        scan_64 := true;
+      IF NOT scan_72 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_72 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_72;
+        INSERT INTO erb_memo_scan_72 SELECT t.is_grandparent_of_links_id::text FROM is_grandparent_of_links t WHERE COALESCE(t.subject::text IN (SELECT calc_is_grandparent_of_paths_path_start(g0.is_grandparent_of_paths_id)::text FROM is_grandparent_of_paths g0 WHERE g0.upper::text IN (SELECT g1.is_parent_of_links_id::text FROM is_parent_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'))), false) AND COALESCE(t.object::text IN (SELECT calc_is_grandparent_of_paths_path_end(g0.is_grandparent_of_paths_id)::text FROM is_grandparent_of_paths g0 WHERE g0.upper::text IN (SELECT g1.is_parent_of_links_id::text FROM is_parent_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'))), false);
+        scan_72 := true;
       END IF;
-      IF NOT scan_65 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_65 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_65;
-        INSERT INTO erb_memo_scan_65 SELECT t.is_grandparent_of_links_id::text FROM is_grandparent_of_links t WHERE COALESCE(t.subject::text IN (SELECT calc_is_grandparent_of_paths_path_start(g0.is_grandparent_of_paths_id)::text FROM is_grandparent_of_paths g0 WHERE g0.lower::text IN (SELECT g1.is_parent_of_links_id::text FROM is_parent_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'))), false) AND COALESCE(t.object::text IN (SELECT calc_is_grandparent_of_paths_path_end(g0.is_grandparent_of_paths_id)::text FROM is_grandparent_of_paths g0 WHERE g0.lower::text IN (SELECT g1.is_parent_of_links_id::text FROM is_parent_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'))), false);
-        scan_65 := true;
+      IF NOT scan_73 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_73 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_73;
+        INSERT INTO erb_memo_scan_73 SELECT t.is_grandparent_of_links_id::text FROM is_grandparent_of_links t WHERE COALESCE(t.subject::text IN (SELECT calc_is_grandparent_of_paths_path_start(g0.is_grandparent_of_paths_id)::text FROM is_grandparent_of_paths g0 WHERE g0.lower::text IN (SELECT g1.is_parent_of_links_id::text FROM is_parent_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'))), false) AND COALESCE(t.object::text IN (SELECT calc_is_grandparent_of_paths_path_end(g0.is_grandparent_of_paths_id)::text FROM is_grandparent_of_paths g0 WHERE g0.lower::text IN (SELECT g1.is_parent_of_links_id::text FROM is_parent_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'))), false);
+        scan_73 := true;
       END IF;
       DELETE FROM erb_memo_is_grandparent_of_links_is_grandparent_of_from_is_grandparent_of_paths_count WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_grandparent_of_links' AND col = 'is_grandparent_of_links_id');
-      DELETE FROM erb_memo_is_grandparent_of_links_is_grandparent_of_from_is_grandparent_of_paths_count WHERE id IN (SELECT id FROM erb_memo_scan_60);
-      DELETE FROM erb_memo_is_grandparent_of_links_is_grandparent_of_from_is_grandparent_of_paths_count WHERE id IN (SELECT id FROM erb_memo_scan_61);
-      DELETE FROM erb_memo_is_grandparent_of_links_is_grandparent_of_from_is_grandparent_of_paths_count WHERE id IN (SELECT id FROM erb_memo_scan_62);
-      DELETE FROM erb_memo_is_grandparent_of_links_is_grandparent_of_from_is_grandparent_of_paths_count WHERE id IN (SELECT id FROM erb_memo_scan_63);
-      DELETE FROM erb_memo_is_grandparent_of_links_is_grandparent_of_from_is_grandparent_of_paths_count WHERE id IN (SELECT id FROM erb_memo_scan_64);
-      DELETE FROM erb_memo_is_grandparent_of_links_is_grandparent_of_from_is_grandparent_of_paths_count WHERE id IN (SELECT id FROM erb_memo_scan_65);
+      DELETE FROM erb_memo_is_grandparent_of_links_is_grandparent_of_from_is_grandparent_of_paths_count WHERE id IN (SELECT id FROM erb_memo_scan_68);
+      DELETE FROM erb_memo_is_grandparent_of_links_is_grandparent_of_from_is_grandparent_of_paths_count WHERE id IN (SELECT id FROM erb_memo_scan_69);
+      DELETE FROM erb_memo_is_grandparent_of_links_is_grandparent_of_from_is_grandparent_of_paths_count WHERE id IN (SELECT id FROM erb_memo_scan_70);
+      DELETE FROM erb_memo_is_grandparent_of_links_is_grandparent_of_from_is_grandparent_of_paths_count WHERE id IN (SELECT id FROM erb_memo_scan_71);
+      DELETE FROM erb_memo_is_grandparent_of_links_is_grandparent_of_from_is_grandparent_of_paths_count WHERE id IN (SELECT id FROM erb_memo_scan_72);
+      DELETE FROM erb_memo_is_grandparent_of_links_is_grandparent_of_from_is_grandparent_of_paths_count WHERE id IN (SELECT id FROM erb_memo_scan_73);
     END IF;
   END IF;
   -- is_grandparent_of_links.is_grandparent_of_holds: narrowed to its own rows and the rows that reach a touched row: is_grandparent_of_links.(reasoning) -> reasoning; is_grandparent_of_links.(subject,object) -> is_grandparent_of_paths; is_grandparent_of_links.(subject,object) -> is_grandparent_of_paths.(upper) -> is_parent_of_links; is_grandparent_of_links.(subject,object) -> is_grandparent_of_paths.(lower) -> is_parent_of_links; is_grandparent_of_links.(subject,object) -> is_grandparent_of_paths.(reasoning) -> reasoning; is_grandparent_of_links.(subject,object) -> is_grandparent_of_paths.(upper) -> is_parent_of_links.(reasoning) -> reasoning; is_grandparent_of_links.(subject,object) -> is_grandparent_of_paths.(lower) -> is_parent_of_links.(reasoning) -> reasoning
@@ -7956,56 +8240,56 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('is_grandparent_of_links', 'is_grandparent_of_paths', 'is_parent_of_links', 'reasoning')) THEN
       DELETE FROM erb_memo_is_grandparent_of_links_is_grandparent_of_holds;
     ELSE
-      IF NOT scan_59 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_59 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_59;
-        INSERT INTO erb_memo_scan_59 SELECT t.is_grandparent_of_links_id::text FROM is_grandparent_of_links t WHERE t.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
-        scan_59 := true;
+      IF NOT scan_67 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_67 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_67;
+        INSERT INTO erb_memo_scan_67 SELECT t.is_grandparent_of_links_id::text FROM is_grandparent_of_links t WHERE t.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
+        scan_67 := true;
       END IF;
-      IF NOT scan_60 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_60 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_60;
-        INSERT INTO erb_memo_scan_60 SELECT t.is_grandparent_of_links_id::text FROM is_grandparent_of_links t WHERE COALESCE(t.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_grandparent_of_paths' AND col = 'path_start'), false) AND COALESCE(t.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_grandparent_of_paths' AND col = 'path_end'), false);
-        scan_60 := true;
+      IF NOT scan_68 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_68 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_68;
+        INSERT INTO erb_memo_scan_68 SELECT t.is_grandparent_of_links_id::text FROM is_grandparent_of_links t WHERE COALESCE(t.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_grandparent_of_paths' AND col = 'path_start'), false) AND COALESCE(t.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_grandparent_of_paths' AND col = 'path_end'), false);
+        scan_68 := true;
       END IF;
-      IF NOT scan_61 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_61 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_61;
-        INSERT INTO erb_memo_scan_61 SELECT t.is_grandparent_of_links_id::text FROM is_grandparent_of_links t WHERE COALESCE(t.subject::text IN (SELECT calc_is_grandparent_of_paths_path_start(g0.is_grandparent_of_paths_id)::text FROM is_grandparent_of_paths g0 WHERE g0.upper::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'is_parent_of_links_id')), false) AND COALESCE(t.object::text IN (SELECT calc_is_grandparent_of_paths_path_end(g0.is_grandparent_of_paths_id)::text FROM is_grandparent_of_paths g0 WHERE g0.upper::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'is_parent_of_links_id')), false);
-        scan_61 := true;
+      IF NOT scan_69 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_69 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_69;
+        INSERT INTO erb_memo_scan_69 SELECT t.is_grandparent_of_links_id::text FROM is_grandparent_of_links t WHERE COALESCE(t.subject::text IN (SELECT calc_is_grandparent_of_paths_path_start(g0.is_grandparent_of_paths_id)::text FROM is_grandparent_of_paths g0 WHERE g0.upper::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'is_parent_of_links_id')), false) AND COALESCE(t.object::text IN (SELECT calc_is_grandparent_of_paths_path_end(g0.is_grandparent_of_paths_id)::text FROM is_grandparent_of_paths g0 WHERE g0.upper::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'is_parent_of_links_id')), false);
+        scan_69 := true;
       END IF;
-      IF NOT scan_62 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_62 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_62;
-        INSERT INTO erb_memo_scan_62 SELECT t.is_grandparent_of_links_id::text FROM is_grandparent_of_links t WHERE COALESCE(t.subject::text IN (SELECT calc_is_grandparent_of_paths_path_start(g0.is_grandparent_of_paths_id)::text FROM is_grandparent_of_paths g0 WHERE g0.lower::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'is_parent_of_links_id')), false) AND COALESCE(t.object::text IN (SELECT calc_is_grandparent_of_paths_path_end(g0.is_grandparent_of_paths_id)::text FROM is_grandparent_of_paths g0 WHERE g0.lower::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'is_parent_of_links_id')), false);
-        scan_62 := true;
+      IF NOT scan_70 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_70 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_70;
+        INSERT INTO erb_memo_scan_70 SELECT t.is_grandparent_of_links_id::text FROM is_grandparent_of_links t WHERE COALESCE(t.subject::text IN (SELECT calc_is_grandparent_of_paths_path_start(g0.is_grandparent_of_paths_id)::text FROM is_grandparent_of_paths g0 WHERE g0.lower::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'is_parent_of_links_id')), false) AND COALESCE(t.object::text IN (SELECT calc_is_grandparent_of_paths_path_end(g0.is_grandparent_of_paths_id)::text FROM is_grandparent_of_paths g0 WHERE g0.lower::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'is_parent_of_links_id')), false);
+        scan_70 := true;
       END IF;
-      IF NOT scan_63 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_63 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_63;
-        INSERT INTO erb_memo_scan_63 SELECT t.is_grandparent_of_links_id::text FROM is_grandparent_of_links t WHERE COALESCE(t.subject::text IN (SELECT calc_is_grandparent_of_paths_path_start(g0.is_grandparent_of_paths_id)::text FROM is_grandparent_of_paths g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false) AND COALESCE(t.object::text IN (SELECT calc_is_grandparent_of_paths_path_end(g0.is_grandparent_of_paths_id)::text FROM is_grandparent_of_paths g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false);
-        scan_63 := true;
+      IF NOT scan_71 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_71 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_71;
+        INSERT INTO erb_memo_scan_71 SELECT t.is_grandparent_of_links_id::text FROM is_grandparent_of_links t WHERE COALESCE(t.subject::text IN (SELECT calc_is_grandparent_of_paths_path_start(g0.is_grandparent_of_paths_id)::text FROM is_grandparent_of_paths g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false) AND COALESCE(t.object::text IN (SELECT calc_is_grandparent_of_paths_path_end(g0.is_grandparent_of_paths_id)::text FROM is_grandparent_of_paths g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false);
+        scan_71 := true;
       END IF;
-      IF NOT scan_64 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_64 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_64;
-        INSERT INTO erb_memo_scan_64 SELECT t.is_grandparent_of_links_id::text FROM is_grandparent_of_links t WHERE COALESCE(t.subject::text IN (SELECT calc_is_grandparent_of_paths_path_start(g0.is_grandparent_of_paths_id)::text FROM is_grandparent_of_paths g0 WHERE g0.upper::text IN (SELECT g1.is_parent_of_links_id::text FROM is_parent_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'))), false) AND COALESCE(t.object::text IN (SELECT calc_is_grandparent_of_paths_path_end(g0.is_grandparent_of_paths_id)::text FROM is_grandparent_of_paths g0 WHERE g0.upper::text IN (SELECT g1.is_parent_of_links_id::text FROM is_parent_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'))), false);
-        scan_64 := true;
+      IF NOT scan_72 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_72 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_72;
+        INSERT INTO erb_memo_scan_72 SELECT t.is_grandparent_of_links_id::text FROM is_grandparent_of_links t WHERE COALESCE(t.subject::text IN (SELECT calc_is_grandparent_of_paths_path_start(g0.is_grandparent_of_paths_id)::text FROM is_grandparent_of_paths g0 WHERE g0.upper::text IN (SELECT g1.is_parent_of_links_id::text FROM is_parent_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'))), false) AND COALESCE(t.object::text IN (SELECT calc_is_grandparent_of_paths_path_end(g0.is_grandparent_of_paths_id)::text FROM is_grandparent_of_paths g0 WHERE g0.upper::text IN (SELECT g1.is_parent_of_links_id::text FROM is_parent_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'))), false);
+        scan_72 := true;
       END IF;
-      IF NOT scan_65 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_65 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_65;
-        INSERT INTO erb_memo_scan_65 SELECT t.is_grandparent_of_links_id::text FROM is_grandparent_of_links t WHERE COALESCE(t.subject::text IN (SELECT calc_is_grandparent_of_paths_path_start(g0.is_grandparent_of_paths_id)::text FROM is_grandparent_of_paths g0 WHERE g0.lower::text IN (SELECT g1.is_parent_of_links_id::text FROM is_parent_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'))), false) AND COALESCE(t.object::text IN (SELECT calc_is_grandparent_of_paths_path_end(g0.is_grandparent_of_paths_id)::text FROM is_grandparent_of_paths g0 WHERE g0.lower::text IN (SELECT g1.is_parent_of_links_id::text FROM is_parent_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'))), false);
-        scan_65 := true;
+      IF NOT scan_73 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_73 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_73;
+        INSERT INTO erb_memo_scan_73 SELECT t.is_grandparent_of_links_id::text FROM is_grandparent_of_links t WHERE COALESCE(t.subject::text IN (SELECT calc_is_grandparent_of_paths_path_start(g0.is_grandparent_of_paths_id)::text FROM is_grandparent_of_paths g0 WHERE g0.lower::text IN (SELECT g1.is_parent_of_links_id::text FROM is_parent_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'))), false) AND COALESCE(t.object::text IN (SELECT calc_is_grandparent_of_paths_path_end(g0.is_grandparent_of_paths_id)::text FROM is_grandparent_of_paths g0 WHERE g0.lower::text IN (SELECT g1.is_parent_of_links_id::text FROM is_parent_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'))), false);
+        scan_73 := true;
       END IF;
       DELETE FROM erb_memo_is_grandparent_of_links_is_grandparent_of_holds WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_grandparent_of_links' AND col = 'is_grandparent_of_links_id');
-      DELETE FROM erb_memo_is_grandparent_of_links_is_grandparent_of_holds WHERE id IN (SELECT id FROM erb_memo_scan_59);
-      DELETE FROM erb_memo_is_grandparent_of_links_is_grandparent_of_holds WHERE id IN (SELECT id FROM erb_memo_scan_60);
-      DELETE FROM erb_memo_is_grandparent_of_links_is_grandparent_of_holds WHERE id IN (SELECT id FROM erb_memo_scan_61);
-      DELETE FROM erb_memo_is_grandparent_of_links_is_grandparent_of_holds WHERE id IN (SELECT id FROM erb_memo_scan_62);
-      DELETE FROM erb_memo_is_grandparent_of_links_is_grandparent_of_holds WHERE id IN (SELECT id FROM erb_memo_scan_63);
-      DELETE FROM erb_memo_is_grandparent_of_links_is_grandparent_of_holds WHERE id IN (SELECT id FROM erb_memo_scan_64);
-      DELETE FROM erb_memo_is_grandparent_of_links_is_grandparent_of_holds WHERE id IN (SELECT id FROM erb_memo_scan_65);
+      DELETE FROM erb_memo_is_grandparent_of_links_is_grandparent_of_holds WHERE id IN (SELECT id FROM erb_memo_scan_67);
+      DELETE FROM erb_memo_is_grandparent_of_links_is_grandparent_of_holds WHERE id IN (SELECT id FROM erb_memo_scan_68);
+      DELETE FROM erb_memo_is_grandparent_of_links_is_grandparent_of_holds WHERE id IN (SELECT id FROM erb_memo_scan_69);
+      DELETE FROM erb_memo_is_grandparent_of_links_is_grandparent_of_holds WHERE id IN (SELECT id FROM erb_memo_scan_70);
+      DELETE FROM erb_memo_is_grandparent_of_links_is_grandparent_of_holds WHERE id IN (SELECT id FROM erb_memo_scan_71);
+      DELETE FROM erb_memo_is_grandparent_of_links_is_grandparent_of_holds WHERE id IN (SELECT id FROM erb_memo_scan_72);
+      DELETE FROM erb_memo_is_grandparent_of_links_is_grandparent_of_holds WHERE id IN (SELECT id FROM erb_memo_scan_73);
     END IF;
   END IF;
   -- is_grandparent_of_links.is_grandparent_of_is_concluded: narrowed to its own rows and the rows that reach a touched row: is_grandparent_of_links.(reasoning) -> reasoning; is_grandparent_of_links.(subject,object) -> is_grandparent_of_paths; is_grandparent_of_links.(subject,object) -> is_grandparent_of_paths.(upper) -> is_parent_of_links; is_grandparent_of_links.(subject,object) -> is_grandparent_of_paths.(lower) -> is_parent_of_links; is_grandparent_of_links.(subject,object) -> is_grandparent_of_paths.(reasoning) -> reasoning; is_grandparent_of_links.(subject,object) -> is_grandparent_of_paths.(upper) -> is_parent_of_links.(reasoning) -> reasoning; is_grandparent_of_links.(subject,object) -> is_grandparent_of_paths.(lower) -> is_parent_of_links.(reasoning) -> reasoning
@@ -8014,56 +8298,56 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('is_grandparent_of_links', 'is_grandparent_of_paths', 'is_parent_of_links', 'reasoning')) THEN
       DELETE FROM erb_memo_is_grandparent_of_links_is_grandparent_of_is_concluded;
     ELSE
-      IF NOT scan_59 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_59 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_59;
-        INSERT INTO erb_memo_scan_59 SELECT t.is_grandparent_of_links_id::text FROM is_grandparent_of_links t WHERE t.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
-        scan_59 := true;
+      IF NOT scan_67 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_67 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_67;
+        INSERT INTO erb_memo_scan_67 SELECT t.is_grandparent_of_links_id::text FROM is_grandparent_of_links t WHERE t.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
+        scan_67 := true;
       END IF;
-      IF NOT scan_60 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_60 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_60;
-        INSERT INTO erb_memo_scan_60 SELECT t.is_grandparent_of_links_id::text FROM is_grandparent_of_links t WHERE COALESCE(t.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_grandparent_of_paths' AND col = 'path_start'), false) AND COALESCE(t.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_grandparent_of_paths' AND col = 'path_end'), false);
-        scan_60 := true;
+      IF NOT scan_68 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_68 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_68;
+        INSERT INTO erb_memo_scan_68 SELECT t.is_grandparent_of_links_id::text FROM is_grandparent_of_links t WHERE COALESCE(t.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_grandparent_of_paths' AND col = 'path_start'), false) AND COALESCE(t.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_grandparent_of_paths' AND col = 'path_end'), false);
+        scan_68 := true;
       END IF;
-      IF NOT scan_61 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_61 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_61;
-        INSERT INTO erb_memo_scan_61 SELECT t.is_grandparent_of_links_id::text FROM is_grandparent_of_links t WHERE COALESCE(t.subject::text IN (SELECT calc_is_grandparent_of_paths_path_start(g0.is_grandparent_of_paths_id)::text FROM is_grandparent_of_paths g0 WHERE g0.upper::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'is_parent_of_links_id')), false) AND COALESCE(t.object::text IN (SELECT calc_is_grandparent_of_paths_path_end(g0.is_grandparent_of_paths_id)::text FROM is_grandparent_of_paths g0 WHERE g0.upper::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'is_parent_of_links_id')), false);
-        scan_61 := true;
+      IF NOT scan_69 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_69 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_69;
+        INSERT INTO erb_memo_scan_69 SELECT t.is_grandparent_of_links_id::text FROM is_grandparent_of_links t WHERE COALESCE(t.subject::text IN (SELECT calc_is_grandparent_of_paths_path_start(g0.is_grandparent_of_paths_id)::text FROM is_grandparent_of_paths g0 WHERE g0.upper::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'is_parent_of_links_id')), false) AND COALESCE(t.object::text IN (SELECT calc_is_grandparent_of_paths_path_end(g0.is_grandparent_of_paths_id)::text FROM is_grandparent_of_paths g0 WHERE g0.upper::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'is_parent_of_links_id')), false);
+        scan_69 := true;
       END IF;
-      IF NOT scan_62 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_62 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_62;
-        INSERT INTO erb_memo_scan_62 SELECT t.is_grandparent_of_links_id::text FROM is_grandparent_of_links t WHERE COALESCE(t.subject::text IN (SELECT calc_is_grandparent_of_paths_path_start(g0.is_grandparent_of_paths_id)::text FROM is_grandparent_of_paths g0 WHERE g0.lower::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'is_parent_of_links_id')), false) AND COALESCE(t.object::text IN (SELECT calc_is_grandparent_of_paths_path_end(g0.is_grandparent_of_paths_id)::text FROM is_grandparent_of_paths g0 WHERE g0.lower::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'is_parent_of_links_id')), false);
-        scan_62 := true;
+      IF NOT scan_70 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_70 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_70;
+        INSERT INTO erb_memo_scan_70 SELECT t.is_grandparent_of_links_id::text FROM is_grandparent_of_links t WHERE COALESCE(t.subject::text IN (SELECT calc_is_grandparent_of_paths_path_start(g0.is_grandparent_of_paths_id)::text FROM is_grandparent_of_paths g0 WHERE g0.lower::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'is_parent_of_links_id')), false) AND COALESCE(t.object::text IN (SELECT calc_is_grandparent_of_paths_path_end(g0.is_grandparent_of_paths_id)::text FROM is_grandparent_of_paths g0 WHERE g0.lower::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'is_parent_of_links_id')), false);
+        scan_70 := true;
       END IF;
-      IF NOT scan_63 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_63 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_63;
-        INSERT INTO erb_memo_scan_63 SELECT t.is_grandparent_of_links_id::text FROM is_grandparent_of_links t WHERE COALESCE(t.subject::text IN (SELECT calc_is_grandparent_of_paths_path_start(g0.is_grandparent_of_paths_id)::text FROM is_grandparent_of_paths g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false) AND COALESCE(t.object::text IN (SELECT calc_is_grandparent_of_paths_path_end(g0.is_grandparent_of_paths_id)::text FROM is_grandparent_of_paths g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false);
-        scan_63 := true;
+      IF NOT scan_71 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_71 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_71;
+        INSERT INTO erb_memo_scan_71 SELECT t.is_grandparent_of_links_id::text FROM is_grandparent_of_links t WHERE COALESCE(t.subject::text IN (SELECT calc_is_grandparent_of_paths_path_start(g0.is_grandparent_of_paths_id)::text FROM is_grandparent_of_paths g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false) AND COALESCE(t.object::text IN (SELECT calc_is_grandparent_of_paths_path_end(g0.is_grandparent_of_paths_id)::text FROM is_grandparent_of_paths g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false);
+        scan_71 := true;
       END IF;
-      IF NOT scan_64 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_64 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_64;
-        INSERT INTO erb_memo_scan_64 SELECT t.is_grandparent_of_links_id::text FROM is_grandparent_of_links t WHERE COALESCE(t.subject::text IN (SELECT calc_is_grandparent_of_paths_path_start(g0.is_grandparent_of_paths_id)::text FROM is_grandparent_of_paths g0 WHERE g0.upper::text IN (SELECT g1.is_parent_of_links_id::text FROM is_parent_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'))), false) AND COALESCE(t.object::text IN (SELECT calc_is_grandparent_of_paths_path_end(g0.is_grandparent_of_paths_id)::text FROM is_grandparent_of_paths g0 WHERE g0.upper::text IN (SELECT g1.is_parent_of_links_id::text FROM is_parent_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'))), false);
-        scan_64 := true;
+      IF NOT scan_72 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_72 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_72;
+        INSERT INTO erb_memo_scan_72 SELECT t.is_grandparent_of_links_id::text FROM is_grandparent_of_links t WHERE COALESCE(t.subject::text IN (SELECT calc_is_grandparent_of_paths_path_start(g0.is_grandparent_of_paths_id)::text FROM is_grandparent_of_paths g0 WHERE g0.upper::text IN (SELECT g1.is_parent_of_links_id::text FROM is_parent_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'))), false) AND COALESCE(t.object::text IN (SELECT calc_is_grandparent_of_paths_path_end(g0.is_grandparent_of_paths_id)::text FROM is_grandparent_of_paths g0 WHERE g0.upper::text IN (SELECT g1.is_parent_of_links_id::text FROM is_parent_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'))), false);
+        scan_72 := true;
       END IF;
-      IF NOT scan_65 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_65 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_65;
-        INSERT INTO erb_memo_scan_65 SELECT t.is_grandparent_of_links_id::text FROM is_grandparent_of_links t WHERE COALESCE(t.subject::text IN (SELECT calc_is_grandparent_of_paths_path_start(g0.is_grandparent_of_paths_id)::text FROM is_grandparent_of_paths g0 WHERE g0.lower::text IN (SELECT g1.is_parent_of_links_id::text FROM is_parent_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'))), false) AND COALESCE(t.object::text IN (SELECT calc_is_grandparent_of_paths_path_end(g0.is_grandparent_of_paths_id)::text FROM is_grandparent_of_paths g0 WHERE g0.lower::text IN (SELECT g1.is_parent_of_links_id::text FROM is_parent_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'))), false);
-        scan_65 := true;
+      IF NOT scan_73 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_73 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_73;
+        INSERT INTO erb_memo_scan_73 SELECT t.is_grandparent_of_links_id::text FROM is_grandparent_of_links t WHERE COALESCE(t.subject::text IN (SELECT calc_is_grandparent_of_paths_path_start(g0.is_grandparent_of_paths_id)::text FROM is_grandparent_of_paths g0 WHERE g0.lower::text IN (SELECT g1.is_parent_of_links_id::text FROM is_parent_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'))), false) AND COALESCE(t.object::text IN (SELECT calc_is_grandparent_of_paths_path_end(g0.is_grandparent_of_paths_id)::text FROM is_grandparent_of_paths g0 WHERE g0.lower::text IN (SELECT g1.is_parent_of_links_id::text FROM is_parent_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'))), false);
+        scan_73 := true;
       END IF;
       DELETE FROM erb_memo_is_grandparent_of_links_is_grandparent_of_is_concluded WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_grandparent_of_links' AND col = 'is_grandparent_of_links_id');
-      DELETE FROM erb_memo_is_grandparent_of_links_is_grandparent_of_is_concluded WHERE id IN (SELECT id FROM erb_memo_scan_59);
-      DELETE FROM erb_memo_is_grandparent_of_links_is_grandparent_of_is_concluded WHERE id IN (SELECT id FROM erb_memo_scan_60);
-      DELETE FROM erb_memo_is_grandparent_of_links_is_grandparent_of_is_concluded WHERE id IN (SELECT id FROM erb_memo_scan_61);
-      DELETE FROM erb_memo_is_grandparent_of_links_is_grandparent_of_is_concluded WHERE id IN (SELECT id FROM erb_memo_scan_62);
-      DELETE FROM erb_memo_is_grandparent_of_links_is_grandparent_of_is_concluded WHERE id IN (SELECT id FROM erb_memo_scan_63);
-      DELETE FROM erb_memo_is_grandparent_of_links_is_grandparent_of_is_concluded WHERE id IN (SELECT id FROM erb_memo_scan_64);
-      DELETE FROM erb_memo_is_grandparent_of_links_is_grandparent_of_is_concluded WHERE id IN (SELECT id FROM erb_memo_scan_65);
+      DELETE FROM erb_memo_is_grandparent_of_links_is_grandparent_of_is_concluded WHERE id IN (SELECT id FROM erb_memo_scan_67);
+      DELETE FROM erb_memo_is_grandparent_of_links_is_grandparent_of_is_concluded WHERE id IN (SELECT id FROM erb_memo_scan_68);
+      DELETE FROM erb_memo_is_grandparent_of_links_is_grandparent_of_is_concluded WHERE id IN (SELECT id FROM erb_memo_scan_69);
+      DELETE FROM erb_memo_is_grandparent_of_links_is_grandparent_of_is_concluded WHERE id IN (SELECT id FROM erb_memo_scan_70);
+      DELETE FROM erb_memo_is_grandparent_of_links_is_grandparent_of_is_concluded WHERE id IN (SELECT id FROM erb_memo_scan_71);
+      DELETE FROM erb_memo_is_grandparent_of_links_is_grandparent_of_is_concluded WHERE id IN (SELECT id FROM erb_memo_scan_72);
+      DELETE FROM erb_memo_is_grandparent_of_links_is_grandparent_of_is_concluded WHERE id IN (SELECT id FROM erb_memo_scan_73);
     END IF;
   END IF;
   -- reasoning.is_grandparent_of_links_conclusion_count: narrowed to its own rows and the rows that reach a touched row: reasoning.(reasoning_id) -> is_grandparent_of_links; reasoning.(reasoning_id) -> is_grandparent_of_links.(reasoning) -> reasoning; reasoning.(reasoning_id) -> is_grandparent_of_links.(subject,object) -> is_grandparent_of_paths; reasoning.(reasoning_id) -> is_grandparent_of_links.(subject,object) -> is_grandparent_of_paths.(upper) -> is_parent_of_links; reasoning.(reasoning_id) -> is_grandparent_of_links.(subject,object) -> is_grandparent_of_paths.(lower) -> is_parent_of_links; reasoning.(reasoning_id) -> is_grandparent_of_links.(subject,object) -> is_grandparent_of_paths.(reasoning) -> reasoning; reasoning.(reasoning_id) -> is_grandparent_of_links.(subject,object) -> is_grandparent_of_paths.(upper) -> is_parent_of_links.(reasoning) -> reasoning; reasoning.(reasoning_id) -> is_grandparent_of_links.(subject,object) -> is_grandparent_of_paths.(lower) -> is_parent_of_links.(reasoning) -> reasoning
@@ -8072,63 +8356,63 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('is_grandparent_of_links', 'is_grandparent_of_paths', 'is_parent_of_links', 'reasoning')) THEN
       DELETE FROM erb_memo_reasoning_is_grandparent_of_links_conclusion_count;
     ELSE
-      IF NOT scan_135 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_135 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_135;
-        INSERT INTO erb_memo_scan_135 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_grandparent_of_links' AND col = 'reasoning');
-        scan_135 := true;
+      IF NOT scan_151 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_151 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_151;
+        INSERT INTO erb_memo_scan_151 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_grandparent_of_links' AND col = 'reasoning');
+        scan_151 := true;
       END IF;
-      IF NOT scan_136 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_136 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_136;
-        INSERT INTO erb_memo_scan_136 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM is_grandparent_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'));
-        scan_136 := true;
+      IF NOT scan_152 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_152 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_152;
+        INSERT INTO erb_memo_scan_152 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM is_grandparent_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'));
+        scan_152 := true;
       END IF;
-      IF NOT scan_137 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_137 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_137;
-        INSERT INTO erb_memo_scan_137 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM is_grandparent_of_links g0 WHERE COALESCE(g0.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_grandparent_of_paths' AND col = 'path_start'), false) AND COALESCE(g0.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_grandparent_of_paths' AND col = 'path_end'), false));
-        scan_137 := true;
+      IF NOT scan_153 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_153 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_153;
+        INSERT INTO erb_memo_scan_153 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM is_grandparent_of_links g0 WHERE COALESCE(g0.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_grandparent_of_paths' AND col = 'path_start'), false) AND COALESCE(g0.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_grandparent_of_paths' AND col = 'path_end'), false));
+        scan_153 := true;
       END IF;
-      IF NOT scan_138 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_138 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_138;
-        INSERT INTO erb_memo_scan_138 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM is_grandparent_of_links g0 WHERE COALESCE(g0.subject::text IN (SELECT calc_is_grandparent_of_paths_path_start(g1.is_grandparent_of_paths_id)::text FROM is_grandparent_of_paths g1 WHERE g1.upper::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'is_parent_of_links_id')), false) AND COALESCE(g0.object::text IN (SELECT calc_is_grandparent_of_paths_path_end(g1.is_grandparent_of_paths_id)::text FROM is_grandparent_of_paths g1 WHERE g1.upper::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'is_parent_of_links_id')), false));
-        scan_138 := true;
+      IF NOT scan_154 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_154 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_154;
+        INSERT INTO erb_memo_scan_154 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM is_grandparent_of_links g0 WHERE COALESCE(g0.subject::text IN (SELECT calc_is_grandparent_of_paths_path_start(g1.is_grandparent_of_paths_id)::text FROM is_grandparent_of_paths g1 WHERE g1.upper::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'is_parent_of_links_id')), false) AND COALESCE(g0.object::text IN (SELECT calc_is_grandparent_of_paths_path_end(g1.is_grandparent_of_paths_id)::text FROM is_grandparent_of_paths g1 WHERE g1.upper::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'is_parent_of_links_id')), false));
+        scan_154 := true;
       END IF;
-      IF NOT scan_139 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_139 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_139;
-        INSERT INTO erb_memo_scan_139 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM is_grandparent_of_links g0 WHERE COALESCE(g0.subject::text IN (SELECT calc_is_grandparent_of_paths_path_start(g1.is_grandparent_of_paths_id)::text FROM is_grandparent_of_paths g1 WHERE g1.lower::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'is_parent_of_links_id')), false) AND COALESCE(g0.object::text IN (SELECT calc_is_grandparent_of_paths_path_end(g1.is_grandparent_of_paths_id)::text FROM is_grandparent_of_paths g1 WHERE g1.lower::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'is_parent_of_links_id')), false));
-        scan_139 := true;
+      IF NOT scan_155 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_155 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_155;
+        INSERT INTO erb_memo_scan_155 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM is_grandparent_of_links g0 WHERE COALESCE(g0.subject::text IN (SELECT calc_is_grandparent_of_paths_path_start(g1.is_grandparent_of_paths_id)::text FROM is_grandparent_of_paths g1 WHERE g1.lower::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'is_parent_of_links_id')), false) AND COALESCE(g0.object::text IN (SELECT calc_is_grandparent_of_paths_path_end(g1.is_grandparent_of_paths_id)::text FROM is_grandparent_of_paths g1 WHERE g1.lower::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'is_parent_of_links_id')), false));
+        scan_155 := true;
       END IF;
-      IF NOT scan_140 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_140 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_140;
-        INSERT INTO erb_memo_scan_140 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM is_grandparent_of_links g0 WHERE COALESCE(g0.subject::text IN (SELECT calc_is_grandparent_of_paths_path_start(g1.is_grandparent_of_paths_id)::text FROM is_grandparent_of_paths g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false) AND COALESCE(g0.object::text IN (SELECT calc_is_grandparent_of_paths_path_end(g1.is_grandparent_of_paths_id)::text FROM is_grandparent_of_paths g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false));
-        scan_140 := true;
+      IF NOT scan_156 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_156 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_156;
+        INSERT INTO erb_memo_scan_156 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM is_grandparent_of_links g0 WHERE COALESCE(g0.subject::text IN (SELECT calc_is_grandparent_of_paths_path_start(g1.is_grandparent_of_paths_id)::text FROM is_grandparent_of_paths g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false) AND COALESCE(g0.object::text IN (SELECT calc_is_grandparent_of_paths_path_end(g1.is_grandparent_of_paths_id)::text FROM is_grandparent_of_paths g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false));
+        scan_156 := true;
       END IF;
-      IF NOT scan_141 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_141 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_141;
-        INSERT INTO erb_memo_scan_141 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM is_grandparent_of_links g0 WHERE COALESCE(g0.subject::text IN (SELECT calc_is_grandparent_of_paths_path_start(g1.is_grandparent_of_paths_id)::text FROM is_grandparent_of_paths g1 WHERE g1.upper::text IN (SELECT g2.is_parent_of_links_id::text FROM is_parent_of_links g2 WHERE g2.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'))), false) AND COALESCE(g0.object::text IN (SELECT calc_is_grandparent_of_paths_path_end(g1.is_grandparent_of_paths_id)::text FROM is_grandparent_of_paths g1 WHERE g1.upper::text IN (SELECT g2.is_parent_of_links_id::text FROM is_parent_of_links g2 WHERE g2.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'))), false));
-        scan_141 := true;
+      IF NOT scan_157 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_157 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_157;
+        INSERT INTO erb_memo_scan_157 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM is_grandparent_of_links g0 WHERE COALESCE(g0.subject::text IN (SELECT calc_is_grandparent_of_paths_path_start(g1.is_grandparent_of_paths_id)::text FROM is_grandparent_of_paths g1 WHERE g1.upper::text IN (SELECT g2.is_parent_of_links_id::text FROM is_parent_of_links g2 WHERE g2.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'))), false) AND COALESCE(g0.object::text IN (SELECT calc_is_grandparent_of_paths_path_end(g1.is_grandparent_of_paths_id)::text FROM is_grandparent_of_paths g1 WHERE g1.upper::text IN (SELECT g2.is_parent_of_links_id::text FROM is_parent_of_links g2 WHERE g2.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'))), false));
+        scan_157 := true;
       END IF;
-      IF NOT scan_142 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_142 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_142;
-        INSERT INTO erb_memo_scan_142 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM is_grandparent_of_links g0 WHERE COALESCE(g0.subject::text IN (SELECT calc_is_grandparent_of_paths_path_start(g1.is_grandparent_of_paths_id)::text FROM is_grandparent_of_paths g1 WHERE g1.lower::text IN (SELECT g2.is_parent_of_links_id::text FROM is_parent_of_links g2 WHERE g2.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'))), false) AND COALESCE(g0.object::text IN (SELECT calc_is_grandparent_of_paths_path_end(g1.is_grandparent_of_paths_id)::text FROM is_grandparent_of_paths g1 WHERE g1.lower::text IN (SELECT g2.is_parent_of_links_id::text FROM is_parent_of_links g2 WHERE g2.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'))), false));
-        scan_142 := true;
+      IF NOT scan_158 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_158 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_158;
+        INSERT INTO erb_memo_scan_158 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM is_grandparent_of_links g0 WHERE COALESCE(g0.subject::text IN (SELECT calc_is_grandparent_of_paths_path_start(g1.is_grandparent_of_paths_id)::text FROM is_grandparent_of_paths g1 WHERE g1.lower::text IN (SELECT g2.is_parent_of_links_id::text FROM is_parent_of_links g2 WHERE g2.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'))), false) AND COALESCE(g0.object::text IN (SELECT calc_is_grandparent_of_paths_path_end(g1.is_grandparent_of_paths_id)::text FROM is_grandparent_of_paths g1 WHERE g1.lower::text IN (SELECT g2.is_parent_of_links_id::text FROM is_parent_of_links g2 WHERE g2.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'))), false));
+        scan_158 := true;
       END IF;
       DELETE FROM erb_memo_reasoning_is_grandparent_of_links_conclusion_count WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
-      DELETE FROM erb_memo_reasoning_is_grandparent_of_links_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_135);
-      DELETE FROM erb_memo_reasoning_is_grandparent_of_links_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_136);
-      DELETE FROM erb_memo_reasoning_is_grandparent_of_links_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_137);
-      DELETE FROM erb_memo_reasoning_is_grandparent_of_links_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_138);
-      DELETE FROM erb_memo_reasoning_is_grandparent_of_links_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_139);
-      DELETE FROM erb_memo_reasoning_is_grandparent_of_links_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_140);
-      DELETE FROM erb_memo_reasoning_is_grandparent_of_links_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_141);
-      DELETE FROM erb_memo_reasoning_is_grandparent_of_links_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_142);
+      DELETE FROM erb_memo_reasoning_is_grandparent_of_links_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_151);
+      DELETE FROM erb_memo_reasoning_is_grandparent_of_links_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_152);
+      DELETE FROM erb_memo_reasoning_is_grandparent_of_links_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_153);
+      DELETE FROM erb_memo_reasoning_is_grandparent_of_links_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_154);
+      DELETE FROM erb_memo_reasoning_is_grandparent_of_links_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_155);
+      DELETE FROM erb_memo_reasoning_is_grandparent_of_links_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_156);
+      DELETE FROM erb_memo_reasoning_is_grandparent_of_links_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_157);
+      DELETE FROM erb_memo_reasoning_is_grandparent_of_links_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_158);
     END IF;
   END IF;
   -- is_grandparent_of_paths.path_start_label: narrowed to its own rows and the rows that reach a touched row: is_grandparent_of_paths.(upper) -> is_parent_of_links; is_grandparent_of_paths.(upper) -> is_parent_of_links.(subject) -> individuals
@@ -8137,21 +8421,21 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('individuals', 'is_grandparent_of_paths', 'is_parent_of_links')) THEN
       DELETE FROM erb_memo_is_grandparent_of_paths_path_start_label;
     ELSE
-      IF NOT scan_161 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_161 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_161;
-        INSERT INTO erb_memo_scan_161 SELECT t.is_grandparent_of_paths_id::text FROM is_grandparent_of_paths t WHERE t.upper::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'is_parent_of_links_id');
-        scan_161 := true;
+      IF NOT scan_177 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_177 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_177;
+        INSERT INTO erb_memo_scan_177 SELECT t.is_grandparent_of_paths_id::text FROM is_grandparent_of_paths t WHERE t.upper::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'is_parent_of_links_id');
+        scan_177 := true;
       END IF;
-      IF NOT scan_166 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_166 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_166;
-        INSERT INTO erb_memo_scan_166 SELECT t.is_grandparent_of_paths_id::text FROM is_grandparent_of_paths t WHERE t.upper::text IN (SELECT g0.is_parent_of_links_id::text FROM is_parent_of_links g0 WHERE g0.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'individuals' AND col = 'individual_id'));
-        scan_166 := true;
+      IF NOT scan_182 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_182 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_182;
+        INSERT INTO erb_memo_scan_182 SELECT t.is_grandparent_of_paths_id::text FROM is_grandparent_of_paths t WHERE t.upper::text IN (SELECT g0.is_parent_of_links_id::text FROM is_parent_of_links g0 WHERE g0.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'individuals' AND col = 'individual_id'));
+        scan_182 := true;
       END IF;
       DELETE FROM erb_memo_is_grandparent_of_paths_path_start_label WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_grandparent_of_paths' AND col = 'is_grandparent_of_paths_id');
-      DELETE FROM erb_memo_is_grandparent_of_paths_path_start_label WHERE id IN (SELECT id FROM erb_memo_scan_161);
-      DELETE FROM erb_memo_is_grandparent_of_paths_path_start_label WHERE id IN (SELECT id FROM erb_memo_scan_166);
+      DELETE FROM erb_memo_is_grandparent_of_paths_path_start_label WHERE id IN (SELECT id FROM erb_memo_scan_177);
+      DELETE FROM erb_memo_is_grandparent_of_paths_path_start_label WHERE id IN (SELECT id FROM erb_memo_scan_182);
     END IF;
   END IF;
   -- is_grandparent_of_paths.middle_label: narrowed to its own rows and the rows that reach a touched row: is_grandparent_of_paths.(upper) -> is_parent_of_links; is_grandparent_of_paths.(upper) -> is_parent_of_links.(object) -> individuals
@@ -8160,21 +8444,21 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('individuals', 'is_grandparent_of_paths', 'is_parent_of_links')) THEN
       DELETE FROM erb_memo_is_grandparent_of_paths_middle_label;
     ELSE
-      IF NOT scan_161 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_161 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_161;
-        INSERT INTO erb_memo_scan_161 SELECT t.is_grandparent_of_paths_id::text FROM is_grandparent_of_paths t WHERE t.upper::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'is_parent_of_links_id');
-        scan_161 := true;
+      IF NOT scan_177 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_177 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_177;
+        INSERT INTO erb_memo_scan_177 SELECT t.is_grandparent_of_paths_id::text FROM is_grandparent_of_paths t WHERE t.upper::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'is_parent_of_links_id');
+        scan_177 := true;
       END IF;
-      IF NOT scan_167 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_167 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_167;
-        INSERT INTO erb_memo_scan_167 SELECT t.is_grandparent_of_paths_id::text FROM is_grandparent_of_paths t WHERE t.upper::text IN (SELECT g0.is_parent_of_links_id::text FROM is_parent_of_links g0 WHERE g0.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'individuals' AND col = 'individual_id'));
-        scan_167 := true;
+      IF NOT scan_183 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_183 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_183;
+        INSERT INTO erb_memo_scan_183 SELECT t.is_grandparent_of_paths_id::text FROM is_grandparent_of_paths t WHERE t.upper::text IN (SELECT g0.is_parent_of_links_id::text FROM is_parent_of_links g0 WHERE g0.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'individuals' AND col = 'individual_id'));
+        scan_183 := true;
       END IF;
       DELETE FROM erb_memo_is_grandparent_of_paths_middle_label WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_grandparent_of_paths' AND col = 'is_grandparent_of_paths_id');
-      DELETE FROM erb_memo_is_grandparent_of_paths_middle_label WHERE id IN (SELECT id FROM erb_memo_scan_161);
-      DELETE FROM erb_memo_is_grandparent_of_paths_middle_label WHERE id IN (SELECT id FROM erb_memo_scan_167);
+      DELETE FROM erb_memo_is_grandparent_of_paths_middle_label WHERE id IN (SELECT id FROM erb_memo_scan_177);
+      DELETE FROM erb_memo_is_grandparent_of_paths_middle_label WHERE id IN (SELECT id FROM erb_memo_scan_183);
     END IF;
   END IF;
   -- is_grandparent_of_paths.path_end_label: narrowed to its own rows and the rows that reach a touched row: is_grandparent_of_paths.(lower) -> is_parent_of_links; is_grandparent_of_paths.(lower) -> is_parent_of_links.(object) -> individuals
@@ -8183,21 +8467,21 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('individuals', 'is_grandparent_of_paths', 'is_parent_of_links')) THEN
       DELETE FROM erb_memo_is_grandparent_of_paths_path_end_label;
     ELSE
-      IF NOT scan_162 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_162 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_162;
-        INSERT INTO erb_memo_scan_162 SELECT t.is_grandparent_of_paths_id::text FROM is_grandparent_of_paths t WHERE t.lower::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'is_parent_of_links_id');
-        scan_162 := true;
+      IF NOT scan_178 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_178 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_178;
+        INSERT INTO erb_memo_scan_178 SELECT t.is_grandparent_of_paths_id::text FROM is_grandparent_of_paths t WHERE t.lower::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'is_parent_of_links_id');
+        scan_178 := true;
       END IF;
-      IF NOT scan_168 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_168 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_168;
-        INSERT INTO erb_memo_scan_168 SELECT t.is_grandparent_of_paths_id::text FROM is_grandparent_of_paths t WHERE t.lower::text IN (SELECT g0.is_parent_of_links_id::text FROM is_parent_of_links g0 WHERE g0.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'individuals' AND col = 'individual_id'));
-        scan_168 := true;
+      IF NOT scan_184 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_184 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_184;
+        INSERT INTO erb_memo_scan_184 SELECT t.is_grandparent_of_paths_id::text FROM is_grandparent_of_paths t WHERE t.lower::text IN (SELECT g0.is_parent_of_links_id::text FROM is_parent_of_links g0 WHERE g0.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'individuals' AND col = 'individual_id'));
+        scan_184 := true;
       END IF;
       DELETE FROM erb_memo_is_grandparent_of_paths_path_end_label WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_grandparent_of_paths' AND col = 'is_grandparent_of_paths_id');
-      DELETE FROM erb_memo_is_grandparent_of_paths_path_end_label WHERE id IN (SELECT id FROM erb_memo_scan_162);
-      DELETE FROM erb_memo_is_grandparent_of_paths_path_end_label WHERE id IN (SELECT id FROM erb_memo_scan_168);
+      DELETE FROM erb_memo_is_grandparent_of_paths_path_end_label WHERE id IN (SELECT id FROM erb_memo_scan_178);
+      DELETE FROM erb_memo_is_grandparent_of_paths_path_end_label WHERE id IN (SELECT id FROM erb_memo_scan_184);
     END IF;
   END IF;
   -- closure vw_is_ancestor_of_links_closure_where_holds_directly: recomputed whole when a table its edges reach is written; fields counting over it are reached through the pairs that changed.
@@ -8236,14 +8520,14 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('closure:vw_is_ancestor_of_links_closure_where_holds_directly', 'is_ancestor_of_links')) THEN
       DELETE FROM erb_memo_is_ancestor_of_links_is_ancestor_of_reach_count;
     ELSE
-      IF NOT scan_76 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_76 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_76;
-        INSERT INTO erb_memo_scan_76 SELECT t.is_ancestor_of_links_id::text FROM is_ancestor_of_links t WHERE COALESCE(t.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'closure:vw_is_ancestor_of_links_closure_where_holds_directly' AND col = 'from_id'), false) AND COALESCE(t.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'closure:vw_is_ancestor_of_links_closure_where_holds_directly' AND col = 'to_id'), false);
-        scan_76 := true;
+      IF NOT scan_84 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_84 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_84;
+        INSERT INTO erb_memo_scan_84 SELECT t.is_ancestor_of_links_id::text FROM is_ancestor_of_links t WHERE COALESCE(t.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'closure:vw_is_ancestor_of_links_closure_where_holds_directly' AND col = 'from_id'), false) AND COALESCE(t.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'closure:vw_is_ancestor_of_links_closure_where_holds_directly' AND col = 'to_id'), false);
+        scan_84 := true;
       END IF;
       DELETE FROM erb_memo_is_ancestor_of_links_is_ancestor_of_reach_count WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_ancestor_of_links' AND col = 'is_ancestor_of_links_id');
-      DELETE FROM erb_memo_is_ancestor_of_links_is_ancestor_of_reach_count WHERE id IN (SELECT id FROM erb_memo_scan_76);
+      DELETE FROM erb_memo_is_ancestor_of_links_is_ancestor_of_reach_count WHERE id IN (SELECT id FROM erb_memo_scan_84);
     END IF;
   END IF;
   -- is_ancestor_of_links.is_ancestor_of_holds: narrowed to its own rows and the rows that reach a touched row: is_ancestor_of_links.(reasoning) -> reasoning; is_ancestor_of_links.(subject,object) -> is_parent_of_links; is_ancestor_of_links.(subject,object) -> is_parent_of_links.(reasoning) -> reasoning; is_ancestor_of_links.(subject,object) -> vw_is_ancestor_of_links_closure_where_holds_directly
@@ -8252,35 +8536,35 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('closure:vw_is_ancestor_of_links_closure_where_holds_directly', 'is_ancestor_of_links', 'is_parent_of_links', 'reasoning')) THEN
       DELETE FROM erb_memo_is_ancestor_of_links_is_ancestor_of_holds;
     ELSE
-      IF NOT scan_73 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_73 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_73;
-        INSERT INTO erb_memo_scan_73 SELECT t.is_ancestor_of_links_id::text FROM is_ancestor_of_links t WHERE t.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
-        scan_73 := true;
+      IF NOT scan_81 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_81 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_81;
+        INSERT INTO erb_memo_scan_81 SELECT t.is_ancestor_of_links_id::text FROM is_ancestor_of_links t WHERE t.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
+        scan_81 := true;
       END IF;
-      IF NOT scan_74 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_74 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_74;
-        INSERT INTO erb_memo_scan_74 SELECT t.is_ancestor_of_links_id::text FROM is_ancestor_of_links t WHERE COALESCE(t.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'subject'), false) AND COALESCE(t.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'object'), false);
-        scan_74 := true;
+      IF NOT scan_82 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_82 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_82;
+        INSERT INTO erb_memo_scan_82 SELECT t.is_ancestor_of_links_id::text FROM is_ancestor_of_links t WHERE COALESCE(t.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'subject'), false) AND COALESCE(t.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'object'), false);
+        scan_82 := true;
       END IF;
-      IF NOT scan_75 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_75 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_75;
-        INSERT INTO erb_memo_scan_75 SELECT t.is_ancestor_of_links_id::text FROM is_ancestor_of_links t WHERE COALESCE(t.subject::text IN (SELECT g0.subject::text FROM is_parent_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false) AND COALESCE(t.object::text IN (SELECT g0.object::text FROM is_parent_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false);
-        scan_75 := true;
+      IF NOT scan_83 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_83 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_83;
+        INSERT INTO erb_memo_scan_83 SELECT t.is_ancestor_of_links_id::text FROM is_ancestor_of_links t WHERE COALESCE(t.subject::text IN (SELECT g0.subject::text FROM is_parent_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false) AND COALESCE(t.object::text IN (SELECT g0.object::text FROM is_parent_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false);
+        scan_83 := true;
       END IF;
-      IF NOT scan_76 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_76 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_76;
-        INSERT INTO erb_memo_scan_76 SELECT t.is_ancestor_of_links_id::text FROM is_ancestor_of_links t WHERE COALESCE(t.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'closure:vw_is_ancestor_of_links_closure_where_holds_directly' AND col = 'from_id'), false) AND COALESCE(t.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'closure:vw_is_ancestor_of_links_closure_where_holds_directly' AND col = 'to_id'), false);
-        scan_76 := true;
+      IF NOT scan_84 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_84 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_84;
+        INSERT INTO erb_memo_scan_84 SELECT t.is_ancestor_of_links_id::text FROM is_ancestor_of_links t WHERE COALESCE(t.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'closure:vw_is_ancestor_of_links_closure_where_holds_directly' AND col = 'from_id'), false) AND COALESCE(t.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'closure:vw_is_ancestor_of_links_closure_where_holds_directly' AND col = 'to_id'), false);
+        scan_84 := true;
       END IF;
       DELETE FROM erb_memo_is_ancestor_of_links_is_ancestor_of_holds WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_ancestor_of_links' AND col = 'is_ancestor_of_links_id');
-      DELETE FROM erb_memo_is_ancestor_of_links_is_ancestor_of_holds WHERE id IN (SELECT id FROM erb_memo_scan_73);
-      DELETE FROM erb_memo_is_ancestor_of_links_is_ancestor_of_holds WHERE id IN (SELECT id FROM erb_memo_scan_74);
-      DELETE FROM erb_memo_is_ancestor_of_links_is_ancestor_of_holds WHERE id IN (SELECT id FROM erb_memo_scan_75);
-      DELETE FROM erb_memo_is_ancestor_of_links_is_ancestor_of_holds WHERE id IN (SELECT id FROM erb_memo_scan_76);
+      DELETE FROM erb_memo_is_ancestor_of_links_is_ancestor_of_holds WHERE id IN (SELECT id FROM erb_memo_scan_81);
+      DELETE FROM erb_memo_is_ancestor_of_links_is_ancestor_of_holds WHERE id IN (SELECT id FROM erb_memo_scan_82);
+      DELETE FROM erb_memo_is_ancestor_of_links_is_ancestor_of_holds WHERE id IN (SELECT id FROM erb_memo_scan_83);
+      DELETE FROM erb_memo_is_ancestor_of_links_is_ancestor_of_holds WHERE id IN (SELECT id FROM erb_memo_scan_84);
     END IF;
   END IF;
   -- is_ancestor_of_links.is_ancestor_of_is_concluded: narrowed to its own rows and the rows that reach a touched row: is_ancestor_of_links.(reasoning) -> reasoning; is_ancestor_of_links.(subject,object) -> is_parent_of_links; is_ancestor_of_links.(subject,object) -> is_parent_of_links.(reasoning) -> reasoning; is_ancestor_of_links.(subject,object) -> vw_is_ancestor_of_links_closure_where_holds_directly
@@ -8289,35 +8573,35 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('closure:vw_is_ancestor_of_links_closure_where_holds_directly', 'is_ancestor_of_links', 'is_parent_of_links', 'reasoning')) THEN
       DELETE FROM erb_memo_is_ancestor_of_links_is_ancestor_of_is_concluded;
     ELSE
-      IF NOT scan_73 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_73 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_73;
-        INSERT INTO erb_memo_scan_73 SELECT t.is_ancestor_of_links_id::text FROM is_ancestor_of_links t WHERE t.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
-        scan_73 := true;
+      IF NOT scan_81 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_81 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_81;
+        INSERT INTO erb_memo_scan_81 SELECT t.is_ancestor_of_links_id::text FROM is_ancestor_of_links t WHERE t.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
+        scan_81 := true;
       END IF;
-      IF NOT scan_74 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_74 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_74;
-        INSERT INTO erb_memo_scan_74 SELECT t.is_ancestor_of_links_id::text FROM is_ancestor_of_links t WHERE COALESCE(t.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'subject'), false) AND COALESCE(t.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'object'), false);
-        scan_74 := true;
+      IF NOT scan_82 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_82 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_82;
+        INSERT INTO erb_memo_scan_82 SELECT t.is_ancestor_of_links_id::text FROM is_ancestor_of_links t WHERE COALESCE(t.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'subject'), false) AND COALESCE(t.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'object'), false);
+        scan_82 := true;
       END IF;
-      IF NOT scan_75 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_75 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_75;
-        INSERT INTO erb_memo_scan_75 SELECT t.is_ancestor_of_links_id::text FROM is_ancestor_of_links t WHERE COALESCE(t.subject::text IN (SELECT g0.subject::text FROM is_parent_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false) AND COALESCE(t.object::text IN (SELECT g0.object::text FROM is_parent_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false);
-        scan_75 := true;
+      IF NOT scan_83 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_83 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_83;
+        INSERT INTO erb_memo_scan_83 SELECT t.is_ancestor_of_links_id::text FROM is_ancestor_of_links t WHERE COALESCE(t.subject::text IN (SELECT g0.subject::text FROM is_parent_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false) AND COALESCE(t.object::text IN (SELECT g0.object::text FROM is_parent_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false);
+        scan_83 := true;
       END IF;
-      IF NOT scan_76 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_76 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_76;
-        INSERT INTO erb_memo_scan_76 SELECT t.is_ancestor_of_links_id::text FROM is_ancestor_of_links t WHERE COALESCE(t.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'closure:vw_is_ancestor_of_links_closure_where_holds_directly' AND col = 'from_id'), false) AND COALESCE(t.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'closure:vw_is_ancestor_of_links_closure_where_holds_directly' AND col = 'to_id'), false);
-        scan_76 := true;
+      IF NOT scan_84 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_84 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_84;
+        INSERT INTO erb_memo_scan_84 SELECT t.is_ancestor_of_links_id::text FROM is_ancestor_of_links t WHERE COALESCE(t.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'closure:vw_is_ancestor_of_links_closure_where_holds_directly' AND col = 'from_id'), false) AND COALESCE(t.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'closure:vw_is_ancestor_of_links_closure_where_holds_directly' AND col = 'to_id'), false);
+        scan_84 := true;
       END IF;
       DELETE FROM erb_memo_is_ancestor_of_links_is_ancestor_of_is_concluded WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_ancestor_of_links' AND col = 'is_ancestor_of_links_id');
-      DELETE FROM erb_memo_is_ancestor_of_links_is_ancestor_of_is_concluded WHERE id IN (SELECT id FROM erb_memo_scan_73);
-      DELETE FROM erb_memo_is_ancestor_of_links_is_ancestor_of_is_concluded WHERE id IN (SELECT id FROM erb_memo_scan_74);
-      DELETE FROM erb_memo_is_ancestor_of_links_is_ancestor_of_is_concluded WHERE id IN (SELECT id FROM erb_memo_scan_75);
-      DELETE FROM erb_memo_is_ancestor_of_links_is_ancestor_of_is_concluded WHERE id IN (SELECT id FROM erb_memo_scan_76);
+      DELETE FROM erb_memo_is_ancestor_of_links_is_ancestor_of_is_concluded WHERE id IN (SELECT id FROM erb_memo_scan_81);
+      DELETE FROM erb_memo_is_ancestor_of_links_is_ancestor_of_is_concluded WHERE id IN (SELECT id FROM erb_memo_scan_82);
+      DELETE FROM erb_memo_is_ancestor_of_links_is_ancestor_of_is_concluded WHERE id IN (SELECT id FROM erb_memo_scan_83);
+      DELETE FROM erb_memo_is_ancestor_of_links_is_ancestor_of_is_concluded WHERE id IN (SELECT id FROM erb_memo_scan_84);
     END IF;
   END IF;
   -- reasoning.is_ancestor_of_links_conclusion_count: narrowed to its own rows and the rows that reach a touched row: reasoning.(reasoning_id) -> is_ancestor_of_links; reasoning.(reasoning_id) -> is_ancestor_of_links.(reasoning) -> reasoning; reasoning.(reasoning_id) -> is_ancestor_of_links.(subject,object) -> is_parent_of_links; reasoning.(reasoning_id) -> is_ancestor_of_links.(subject,object) -> is_parent_of_links.(reasoning) -> reasoning; reasoning.(reasoning_id) -> is_ancestor_of_links.(subject,object) -> vw_is_ancestor_of_links_closure_where_holds_directly
@@ -8326,42 +8610,42 @@ BEGIN
     IF EXISTS (SELECT 1 FROM erb_memo_touch WHERE col = '*' AND tbl IN ('closure:vw_is_ancestor_of_links_closure_where_holds_directly', 'is_ancestor_of_links', 'is_parent_of_links', 'reasoning')) THEN
       DELETE FROM erb_memo_reasoning_is_ancestor_of_links_conclusion_count;
     ELSE
-      IF NOT scan_122 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_122 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_122;
-        INSERT INTO erb_memo_scan_122 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_ancestor_of_links' AND col = 'reasoning');
-        scan_122 := true;
+      IF NOT scan_138 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_138 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_138;
+        INSERT INTO erb_memo_scan_138 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_ancestor_of_links' AND col = 'reasoning');
+        scan_138 := true;
       END IF;
-      IF NOT scan_123 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_123 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_123;
-        INSERT INTO erb_memo_scan_123 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM is_ancestor_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'));
-        scan_123 := true;
+      IF NOT scan_139 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_139 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_139;
+        INSERT INTO erb_memo_scan_139 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM is_ancestor_of_links g0 WHERE g0.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id'));
+        scan_139 := true;
       END IF;
-      IF NOT scan_124 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_124 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_124;
-        INSERT INTO erb_memo_scan_124 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM is_ancestor_of_links g0 WHERE COALESCE(g0.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'subject'), false) AND COALESCE(g0.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'object'), false));
-        scan_124 := true;
+      IF NOT scan_140 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_140 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_140;
+        INSERT INTO erb_memo_scan_140 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM is_ancestor_of_links g0 WHERE COALESCE(g0.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'subject'), false) AND COALESCE(g0.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'is_parent_of_links' AND col = 'object'), false));
+        scan_140 := true;
       END IF;
-      IF NOT scan_125 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_125 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_125;
-        INSERT INTO erb_memo_scan_125 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM is_ancestor_of_links g0 WHERE COALESCE(g0.subject::text IN (SELECT g1.subject::text FROM is_parent_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false) AND COALESCE(g0.object::text IN (SELECT g1.object::text FROM is_parent_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false));
-        scan_125 := true;
+      IF NOT scan_141 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_141 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_141;
+        INSERT INTO erb_memo_scan_141 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM is_ancestor_of_links g0 WHERE COALESCE(g0.subject::text IN (SELECT g1.subject::text FROM is_parent_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false) AND COALESCE(g0.object::text IN (SELECT g1.object::text FROM is_parent_of_links g1 WHERE g1.reasoning::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id')), false));
+        scan_141 := true;
       END IF;
-      IF NOT scan_126 THEN
-        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_126 (id TEXT) ON COMMIT DROP;
-        DELETE FROM erb_memo_scan_126;
-        INSERT INTO erb_memo_scan_126 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM is_ancestor_of_links g0 WHERE COALESCE(g0.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'closure:vw_is_ancestor_of_links_closure_where_holds_directly' AND col = 'from_id'), false) AND COALESCE(g0.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'closure:vw_is_ancestor_of_links_closure_where_holds_directly' AND col = 'to_id'), false));
-        scan_126 := true;
+      IF NOT scan_142 THEN
+        CREATE TEMP TABLE IF NOT EXISTS erb_memo_scan_142 (id TEXT) ON COMMIT DROP;
+        DELETE FROM erb_memo_scan_142;
+        INSERT INTO erb_memo_scan_142 SELECT t.reasoning_id::text FROM reasoning t WHERE t.reasoning_id::text IN (SELECT g0.reasoning::text FROM is_ancestor_of_links g0 WHERE COALESCE(g0.subject::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'closure:vw_is_ancestor_of_links_closure_where_holds_directly' AND col = 'from_id'), false) AND COALESCE(g0.object::text IN (SELECT val FROM erb_memo_touch WHERE tbl = 'closure:vw_is_ancestor_of_links_closure_where_holds_directly' AND col = 'to_id'), false));
+        scan_142 := true;
       END IF;
       DELETE FROM erb_memo_reasoning_is_ancestor_of_links_conclusion_count WHERE id IN (SELECT val FROM erb_memo_touch WHERE tbl = 'reasoning' AND col = 'reasoning_id');
-      DELETE FROM erb_memo_reasoning_is_ancestor_of_links_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_122);
-      DELETE FROM erb_memo_reasoning_is_ancestor_of_links_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_123);
-      DELETE FROM erb_memo_reasoning_is_ancestor_of_links_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_124);
-      DELETE FROM erb_memo_reasoning_is_ancestor_of_links_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_125);
-      DELETE FROM erb_memo_reasoning_is_ancestor_of_links_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_126);
+      DELETE FROM erb_memo_reasoning_is_ancestor_of_links_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_138);
+      DELETE FROM erb_memo_reasoning_is_ancestor_of_links_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_139);
+      DELETE FROM erb_memo_reasoning_is_ancestor_of_links_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_140);
+      DELETE FROM erb_memo_reasoning_is_ancestor_of_links_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_141);
+      DELETE FROM erb_memo_reasoning_is_ancestor_of_links_conclusion_count WHERE id IN (SELECT id FROM erb_memo_scan_142);
     END IF;
   END IF;
   DELETE FROM erb_memo_touch;
@@ -8661,6 +8945,16 @@ CREATE TRIGGER erb_memo_ins AFTER INSERT ON is_parent_of_links REFERENCING NEW T
 CREATE TRIGGER erb_memo_upd AFTER UPDATE ON is_parent_of_links REFERENCING OLD TABLE AS erb_old NEW TABLE AS erb_new FOR EACH STATEMENT EXECUTE FUNCTION erb_memo_after_is_parent_of_links();
 CREATE TRIGGER erb_memo_del AFTER DELETE ON is_parent_of_links REFERENCING OLD TABLE AS erb_old FOR EACH STATEMENT EXECUTE FUNCTION erb_memo_after_is_parent_of_links();
 CREATE TRIGGER erb_memo_trunc AFTER TRUNCATE ON is_parent_of_links FOR EACH STATEMENT EXECUTE FUNCTION erb_memo_after_is_parent_of_links();
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON is_friend_of_links;
+DROP TRIGGER IF EXISTS erb_memo_ins ON is_friend_of_links;
+DROP TRIGGER IF EXISTS erb_memo_upd ON is_friend_of_links;
+DROP TRIGGER IF EXISTS erb_memo_del ON is_friend_of_links;
+DROP TRIGGER IF EXISTS erb_memo_trunc ON is_friend_of_links;
+DROP TRIGGER IF EXISTS erb_memo_old ON is_friend_of_links;
+CREATE TRIGGER erb_memo_ins AFTER INSERT ON is_friend_of_links REFERENCING NEW TABLE AS erb_new FOR EACH STATEMENT EXECUTE FUNCTION erb_memo_after_is_friend_of_links();
+CREATE TRIGGER erb_memo_upd AFTER UPDATE ON is_friend_of_links REFERENCING OLD TABLE AS erb_old NEW TABLE AS erb_new FOR EACH STATEMENT EXECUTE FUNCTION erb_memo_after_is_friend_of_links();
+CREATE TRIGGER erb_memo_del AFTER DELETE ON is_friend_of_links REFERENCING OLD TABLE AS erb_old FOR EACH STATEMENT EXECUTE FUNCTION erb_memo_after_is_friend_of_links();
+CREATE TRIGGER erb_memo_trunc AFTER TRUNCATE ON is_friend_of_links FOR EACH STATEMENT EXECUTE FUNCTION erb_memo_after_is_friend_of_links();
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON is_spouse_of_links;
 DROP TRIGGER IF EXISTS erb_memo_ins ON is_spouse_of_links;
 DROP TRIGGER IF EXISTS erb_memo_upd ON is_spouse_of_links;
@@ -8681,16 +8975,6 @@ CREATE TRIGGER erb_memo_ins AFTER INSERT ON attends_links REFERENCING NEW TABLE 
 CREATE TRIGGER erb_memo_upd AFTER UPDATE ON attends_links REFERENCING OLD TABLE AS erb_old NEW TABLE AS erb_new FOR EACH STATEMENT EXECUTE FUNCTION erb_memo_after_attends_links();
 CREATE TRIGGER erb_memo_del AFTER DELETE ON attends_links REFERENCING OLD TABLE AS erb_old FOR EACH STATEMENT EXECUTE FUNCTION erb_memo_after_attends_links();
 CREATE TRIGGER erb_memo_trunc AFTER TRUNCATE ON attends_links FOR EACH STATEMENT EXECUTE FUNCTION erb_memo_after_attends_links();
-DROP TRIGGER IF EXISTS erb_memo_invalidate ON is_friend_of_links;
-DROP TRIGGER IF EXISTS erb_memo_ins ON is_friend_of_links;
-DROP TRIGGER IF EXISTS erb_memo_upd ON is_friend_of_links;
-DROP TRIGGER IF EXISTS erb_memo_del ON is_friend_of_links;
-DROP TRIGGER IF EXISTS erb_memo_trunc ON is_friend_of_links;
-DROP TRIGGER IF EXISTS erb_memo_old ON is_friend_of_links;
-CREATE TRIGGER erb_memo_ins AFTER INSERT ON is_friend_of_links REFERENCING NEW TABLE AS erb_new FOR EACH STATEMENT EXECUTE FUNCTION erb_memo_after_is_friend_of_links();
-CREATE TRIGGER erb_memo_upd AFTER UPDATE ON is_friend_of_links REFERENCING OLD TABLE AS erb_old NEW TABLE AS erb_new FOR EACH STATEMENT EXECUTE FUNCTION erb_memo_after_is_friend_of_links();
-CREATE TRIGGER erb_memo_del AFTER DELETE ON is_friend_of_links REFERENCING OLD TABLE AS erb_old FOR EACH STATEMENT EXECUTE FUNCTION erb_memo_after_is_friend_of_links();
-CREATE TRIGGER erb_memo_trunc AFTER TRUNCATE ON is_friend_of_links FOR EACH STATEMENT EXECUTE FUNCTION erb_memo_after_is_friend_of_links();
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON is_grandparent_of_links;
 DROP TRIGGER IF EXISTS erb_memo_ins ON is_grandparent_of_links;
 DROP TRIGGER IF EXISTS erb_memo_upd ON is_grandparent_of_links;

@@ -97,6 +97,19 @@ COMMENT ON TABLE is_parent_of_links IS 'isParentOf: one row per pair it links.';
 COMMENT ON COLUMN is_parent_of_links.reasoning IS 'The row of Reasoning this row reads its switches from.';
 
 -- ----------------------------------------------------------------------------
+-- IsFriendOfLinks: isFriendOf: one row per pair it links.
+-- ----------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS is_friend_of_links (
+  is_friend_of_links_id               TEXT                 PRIMARY KEY
+);
+ALTER TABLE is_friend_of_links ADD COLUMN IF NOT EXISTS subject TEXT;
+ALTER TABLE is_friend_of_links ADD COLUMN IF NOT EXISTS object TEXT;
+ALTER TABLE is_friend_of_links ADD COLUMN IF NOT EXISTS is_stated BOOLEAN;
+ALTER TABLE is_friend_of_links ADD COLUMN IF NOT EXISTS reasoning TEXT;                             -- The row of Reasoning this row reads its switches from.
+COMMENT ON TABLE is_friend_of_links IS 'isFriendOf: one row per pair it links.';
+COMMENT ON COLUMN is_friend_of_links.reasoning IS 'The row of Reasoning this row reads its switches from.';
+
+-- ----------------------------------------------------------------------------
 -- IsSpouseOfLinks: isSpouseOf: one row per pair it links.
 -- ----------------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS is_spouse_of_links (
@@ -121,19 +134,6 @@ ALTER TABLE attends_links ADD COLUMN IF NOT EXISTS is_stated BOOLEAN;
 ALTER TABLE attends_links ADD COLUMN IF NOT EXISTS reasoning TEXT;                                  -- The row of Reasoning this row reads its switches from.
 COMMENT ON TABLE attends_links IS 'attends: one row per pair it links.';
 COMMENT ON COLUMN attends_links.reasoning IS 'The row of Reasoning this row reads its switches from.';
-
--- ----------------------------------------------------------------------------
--- IsFriendOfLinks: isFriendOf: one row per pair it links.
--- ----------------------------------------------------------------------------
-CREATE TABLE IF NOT EXISTS is_friend_of_links (
-  is_friend_of_links_id               TEXT                 PRIMARY KEY
-);
-ALTER TABLE is_friend_of_links ADD COLUMN IF NOT EXISTS subject TEXT;
-ALTER TABLE is_friend_of_links ADD COLUMN IF NOT EXISTS object TEXT;
-ALTER TABLE is_friend_of_links ADD COLUMN IF NOT EXISTS is_stated BOOLEAN;
-ALTER TABLE is_friend_of_links ADD COLUMN IF NOT EXISTS reasoning TEXT;                             -- The row of Reasoning this row reads its switches from.
-COMMENT ON TABLE is_friend_of_links IS 'isFriendOf: one row per pair it links.';
-COMMENT ON COLUMN is_friend_of_links.reasoning IS 'The row of Reasoning this row reads its switches from.';
 
 -- ----------------------------------------------------------------------------
 -- IsGrandparentOfLinks: isGrandparentOf: one row per pair it links.
@@ -512,6 +512,11 @@ CREATE INDEX IF NOT EXISTS idx_is_parent_of_links_subject ON is_parent_of_links 
 CREATE INDEX IF NOT EXISTS idx_is_parent_of_links_object ON is_parent_of_links (object);
 CREATE INDEX IF NOT EXISTS idx_is_parent_of_links_reasoning ON is_parent_of_links (reasoning);
 
+-- IsFriendOfLinks
+CREATE INDEX IF NOT EXISTS idx_is_friend_of_links_subject ON is_friend_of_links (subject);
+CREATE INDEX IF NOT EXISTS idx_is_friend_of_links_object ON is_friend_of_links (object);
+CREATE INDEX IF NOT EXISTS idx_is_friend_of_links_reasoning ON is_friend_of_links (reasoning);
+
 -- IsSpouseOfLinks
 CREATE INDEX IF NOT EXISTS idx_is_spouse_of_links_subject ON is_spouse_of_links (subject);
 CREATE INDEX IF NOT EXISTS idx_is_spouse_of_links_object ON is_spouse_of_links (object);
@@ -521,11 +526,6 @@ CREATE INDEX IF NOT EXISTS idx_is_spouse_of_links_reasoning ON is_spouse_of_link
 CREATE INDEX IF NOT EXISTS idx_attends_links_subject ON attends_links (subject);
 CREATE INDEX IF NOT EXISTS idx_attends_links_object ON attends_links (object);
 CREATE INDEX IF NOT EXISTS idx_attends_links_reasoning ON attends_links (reasoning);
-
--- IsFriendOfLinks
-CREATE INDEX IF NOT EXISTS idx_is_friend_of_links_subject ON is_friend_of_links (subject);
-CREATE INDEX IF NOT EXISTS idx_is_friend_of_links_object ON is_friend_of_links (object);
-CREATE INDEX IF NOT EXISTS idx_is_friend_of_links_reasoning ON is_friend_of_links (reasoning);
 
 -- IsGrandparentOfLinks
 CREATE INDEX IF NOT EXISTS idx_is_grandparent_of_links_subject ON is_grandparent_of_links (subject);
@@ -1360,6 +1360,16 @@ RETURNS BOOLEAN AS $$
   SELECT (CASE WHEN (COALESCE(calc_individuals_empty_building_class_is_in(p_individual_id), FALSE) AND COALESCE((COALESCE(calc_individuals_is_building(p_individual_id), FALSE) AND COALESCE(COALESCE((calc_individuals_empty_building_count(p_individual_id))::NUMERIC, 0) = 0, FALSE)), FALSE)) THEN TRUE ELSE NULL END)::boolean;
 $$ LANGUAGE sql STABLE;
 
+-- calc_individuals_is_friend_of_as_subject_count
+-- Field: Individuals.IsFriendOfAsSubjectCount
+-- Type: aggregation | DataType: integer | Returns: INTEGER
+
+
+CREATE OR REPLACE FUNCTION calc_individuals_is_friend_of_as_subject_count(p_individual_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT ((SELECT COUNT(*) FROM is_friend_of_links WHERE subject = (SELECT (SELECT NULLIF(individual_id, '') FROM individuals WHERE individual_id = p_individual_id)) AND calc_is_friend_of_links_is_friend_of_holds(is_friend_of_links_id) = TRUE))::integer;
+$$ LANGUAGE sql STABLE;
+
 -- calc_individuals_is_parent_of_as_subject_count
 -- Field: Individuals.IsParentOfAsSubjectCount
 -- Type: aggregation | DataType: integer | Returns: INTEGER
@@ -1390,6 +1400,16 @@ RETURNS INTEGER AS $$
   SELECT ((SELECT COUNT(*) FROM is_spouse_of_links WHERE subject = (SELECT (SELECT NULLIF(individual_id, '') FROM individuals WHERE individual_id = p_individual_id)) AND calc_is_spouse_of_links_is_spouse_of_holds(is_spouse_of_links_id) = TRUE))::integer;
 $$ LANGUAGE sql STABLE;
 
+-- calc_individuals_is_friend_of_as_object_count
+-- Field: Individuals.IsFriendOfAsObjectCount
+-- Type: aggregation | DataType: integer | Returns: INTEGER
+
+
+CREATE OR REPLACE FUNCTION calc_individuals_is_friend_of_as_object_count(p_individual_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT ((SELECT COUNT(*) FROM is_friend_of_links WHERE object = (SELECT (SELECT NULLIF(individual_id, '') FROM individuals WHERE individual_id = p_individual_id)) AND calc_is_friend_of_links_is_friend_of_holds(is_friend_of_links_id) = TRUE))::integer;
+$$ LANGUAGE sql STABLE;
+
 -- calc_individuals_is_parent_of_as_object_count
 -- Field: Individuals.IsParentOfAsObjectCount
 -- Type: aggregation | DataType: integer | Returns: INTEGER
@@ -1407,7 +1427,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_individuals_is_person_by_domain(p_individual_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT ((COALESCE(calc_individuals_domain_range_is_on(p_individual_id), FALSE) AND COALESCE((COALESCE(COALESCE((calc_individuals_is_parent_of_as_subject_count(p_individual_id))::NUMERIC, 0) > 0, FALSE) OR COALESCE(COALESCE((calc_individuals_is_sibling_of_as_subject_count(p_individual_id))::NUMERIC, 0) > 0, FALSE) OR COALESCE(COALESCE((calc_individuals_is_spouse_of_as_subject_count(p_individual_id))::NUMERIC, 0) > 0, FALSE) OR COALESCE(COALESCE((calc_individuals_is_parent_of_as_object_count(p_individual_id))::NUMERIC, 0) > 0, FALSE) OR COALESCE((((SELECT NULLIF(has_address, '') FROM individuals WHERE individual_id = p_individual_id)) IS NOT NULL AND ((SELECT NULLIF(has_address, '') FROM individuals WHERE individual_id = p_individual_id))::text <> ''), FALSE) OR COALESCE((((SELECT NULLIF(has_favorite_color, '') FROM individuals WHERE individual_id = p_individual_id)) IS NOT NULL AND ((SELECT NULLIF(has_favorite_color, '') FROM individuals WHERE individual_id = p_individual_id))::text <> ''), FALSE) OR COALESCE(((CONCAT((SELECT is_juggler FROM individuals WHERE individual_id = p_individual_id), '')) IS NOT NULL AND (CONCAT((SELECT is_juggler FROM individuals WHERE individual_id = p_individual_id), ''))::text <> ''), FALSE)), FALSE)));
+  SELECT ((COALESCE(calc_individuals_domain_range_is_on(p_individual_id), FALSE) AND COALESCE((COALESCE(COALESCE((calc_individuals_is_friend_of_as_subject_count(p_individual_id))::NUMERIC, 0) > 0, FALSE) OR COALESCE(COALESCE((calc_individuals_is_parent_of_as_subject_count(p_individual_id))::NUMERIC, 0) > 0, FALSE) OR COALESCE(COALESCE((calc_individuals_is_sibling_of_as_subject_count(p_individual_id))::NUMERIC, 0) > 0, FALSE) OR COALESCE(COALESCE((calc_individuals_is_spouse_of_as_subject_count(p_individual_id))::NUMERIC, 0) > 0, FALSE) OR COALESCE(COALESCE((calc_individuals_is_friend_of_as_object_count(p_individual_id))::NUMERIC, 0) > 0, FALSE) OR COALESCE(COALESCE((calc_individuals_is_parent_of_as_object_count(p_individual_id))::NUMERIC, 0) > 0, FALSE) OR COALESCE((((SELECT NULLIF(has_address, '') FROM individuals WHERE individual_id = p_individual_id)) IS NOT NULL AND ((SELECT NULLIF(has_address, '') FROM individuals WHERE individual_id = p_individual_id))::text <> ''), FALSE) OR COALESCE((((SELECT NULLIF(has_favorite_color, '') FROM individuals WHERE individual_id = p_individual_id)) IS NOT NULL AND ((SELECT NULLIF(has_favorite_color, '') FROM individuals WHERE individual_id = p_individual_id))::text <> ''), FALSE) OR COALESCE(((CONCAT((SELECT is_juggler FROM individuals WHERE individual_id = p_individual_id), '')) IS NOT NULL AND (CONCAT((SELECT is_juggler FROM individuals WHERE individual_id = p_individual_id), ''))::text <> ''), FALSE)), FALSE)));
 $$ LANGUAGE sql STABLE;
 
 -- calc_individuals_is_person_by_subclass
@@ -1915,6 +1935,140 @@ RETURNS INTEGER AS $$
   SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (CASE WHEN calc_is_parent_of_links_is_child_of_is_stated_and_in(p_is_parent_of_links_id) THEN (1)::text ELSE (0)::text END) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (CASE WHEN calc_is_parent_of_links_is_parent_of_is_stated_and_in(p_is_parent_of_links_id) THEN (1)::text ELSE (0)::text END) AS v OFFSET 0) __safe_numeric), 0)))::integer;
 $$ LANGUAGE sql STABLE;
 
+-- calc_is_friend_of_links_is_friend_of_is_in
+-- Field: IsFriendOfLinks.IsFriendOfIsIn
+-- Type: lookup | DataType: boolean | Returns: BOOLEAN
+-- Lookup: IsFriendOfIsIn from related Reasoning
+
+
+CREATE OR REPLACE FUNCTION calc_is_friend_of_links_is_friend_of_is_in(p_is_friend_of_links_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT is_friend_of_is_in::boolean FROM reasoning WHERE reasoning_id = (SELECT reasoning FROM is_friend_of_links WHERE is_friend_of_links_id = p_is_friend_of_links_id));
+$$ LANGUAGE sql STABLE;
+
+-- calc_is_friend_of_links_symmetric_is_on
+-- Field: IsFriendOfLinks.SymmetricIsOn
+-- Type: lookup | DataType: boolean | Returns: BOOLEAN
+-- Lookup: SymmetricIsOn from related Reasoning
+
+
+CREATE OR REPLACE FUNCTION calc_is_friend_of_links_symmetric_is_on(p_is_friend_of_links_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT symmetric_is_on::boolean FROM reasoning WHERE reasoning_id = (SELECT reasoning FROM is_friend_of_links WHERE is_friend_of_links_id = p_is_friend_of_links_id));
+$$ LANGUAGE sql STABLE;
+
+-- calc_is_friend_of_links_subject_label
+-- Field: IsFriendOfLinks.SubjectLabel
+-- Type: lookup | DataType: string | Returns: TEXT
+-- Lookup: Name from related Individuals
+
+
+CREATE OR REPLACE FUNCTION calc_is_friend_of_links_subject_label(p_is_friend_of_links_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT calc_individuals_name(individual_id) FROM individuals WHERE individual_id = (SELECT subject FROM is_friend_of_links WHERE is_friend_of_links_id = p_is_friend_of_links_id));
+$$ LANGUAGE sql STABLE;
+
+-- calc_is_friend_of_links_object_label
+-- Field: IsFriendOfLinks.ObjectLabel
+-- Type: lookup | DataType: string | Returns: TEXT
+-- Lookup: Name from related Individuals
+
+
+CREATE OR REPLACE FUNCTION calc_is_friend_of_links_object_label(p_is_friend_of_links_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT calc_individuals_name(individual_id) FROM individuals WHERE individual_id = (SELECT object FROM is_friend_of_links WHERE is_friend_of_links_id = p_is_friend_of_links_id));
+$$ LANGUAGE sql STABLE;
+
+-- calc_is_friend_of_links_name
+-- Field: IsFriendOfLinks.Name
+-- Type: calculated | DataType: string | Returns: TEXT
+
+
+CREATE OR REPLACE FUNCTION calc_is_friend_of_links_name(p_is_friend_of_links_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (CONCAT(calc_is_friend_of_links_subject_label(p_is_friend_of_links_id), ' is friend of ', calc_is_friend_of_links_object_label(p_is_friend_of_links_id)))::text;
+$$ LANGUAGE sql STABLE;
+
+-- calc_is_friend_of_links_is_friend_of_stated_here
+-- Field: IsFriendOfLinks.IsFriendOfStatedHere
+-- Type: calculated | DataType: boolean | Returns: BOOLEAN
+
+
+CREATE OR REPLACE FUNCTION calc_is_friend_of_links_is_friend_of_stated_here(p_is_friend_of_links_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (CASE WHEN (COALESCE(COALESCE((SELECT is_stated FROM is_friend_of_links WHERE is_friend_of_links_id = p_is_friend_of_links_id), FALSE), FALSE) AND COALESCE(calc_is_friend_of_links_is_friend_of_is_in(p_is_friend_of_links_id), FALSE)) THEN TRUE ELSE NULL END)::boolean;
+$$ LANGUAGE sql STABLE;
+
+-- calc_is_friend_of_links_is_friend_of_holds_reversed
+-- Field: IsFriendOfLinks.IsFriendOfHoldsReversed
+-- Type: calculated | DataType: boolean | Returns: BOOLEAN
+
+
+CREATE OR REPLACE FUNCTION calc_is_friend_of_links_is_friend_of_holds_reversed(p_is_friend_of_links_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (CASE WHEN (COALESCE(COALESCE((SELECT is_stated FROM is_friend_of_links WHERE is_friend_of_links_id = p_is_friend_of_links_id), FALSE), FALSE) AND COALESCE(calc_is_friend_of_links_is_friend_of_is_in(p_is_friend_of_links_id), FALSE) AND COALESCE(calc_is_friend_of_links_symmetric_is_on(p_is_friend_of_links_id), FALSE) AND COALESCE(COALESCE((SELECT NULLIF(subject, '') FROM is_friend_of_links WHERE is_friend_of_links_id = p_is_friend_of_links_id), '') <> COALESCE((SELECT NULLIF(object, '') FROM is_friend_of_links WHERE is_friend_of_links_id = p_is_friend_of_links_id), ''), FALSE)) THEN TRUE ELSE NULL END)::boolean;
+$$ LANGUAGE sql STABLE;
+
+-- calc_is_friend_of_links_is_friend_of_from_is_friend_of_links_re
+-- Field: IsFriendOfLinks.IsFriendOfFromIsFriendOfLinksReversedCount
+-- Type: aggregation | DataType: integer | Returns: INTEGER
+
+
+CREATE OR REPLACE FUNCTION calc_is_friend_of_links_is_friend_of_from_is_friend_of_links_re(p_is_friend_of_links_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT ((SELECT COUNT(*) FROM is_friend_of_links erb_r1 WHERE object = (SELECT (SELECT NULLIF(subject, '') FROM is_friend_of_links WHERE is_friend_of_links_id = p_is_friend_of_links_id)) AND subject = (SELECT (SELECT NULLIF(object, '') FROM is_friend_of_links WHERE is_friend_of_links_id = p_is_friend_of_links_id)) AND ((SELECT (CASE WHEN (COALESCE(COALESCE(erb_r1.is_stated, FALSE), FALSE) AND COALESCE(calc_is_friend_of_links_is_friend_of_is_in(erb_r1.is_friend_of_links_id), FALSE) AND COALESCE(calc_is_friend_of_links_symmetric_is_on(erb_r1.is_friend_of_links_id), FALSE) AND COALESCE(COALESCE(NULLIF(erb_r1.subject, ''), '') <> COALESCE(NULLIF(erb_r1.object, ''), ''), FALSE)) THEN TRUE ELSE NULL END)::boolean))::boolean = TRUE))::integer;
+$$ LANGUAGE sql STABLE;
+
+-- calc_is_friend_of_links_is_friend_of_holds
+-- Field: IsFriendOfLinks.IsFriendOfHolds
+-- Type: calculated | DataType: boolean | Returns: BOOLEAN
+
+
+CREATE OR REPLACE FUNCTION calc_is_friend_of_links_is_friend_of_holds(p_is_friend_of_links_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (CASE WHEN (COALESCE(calc_is_friend_of_links_is_friend_of_stated_here(p_is_friend_of_links_id), FALSE) OR COALESCE(COALESCE((calc_is_friend_of_links_is_friend_of_from_is_friend_of_links_re(p_is_friend_of_links_id))::NUMERIC, 0) > 0, FALSE)) THEN TRUE ELSE NULL END)::boolean;
+$$ LANGUAGE sql STABLE;
+
+-- calc_is_friend_of_links_is_friend_of_is_concluded
+-- Field: IsFriendOfLinks.IsFriendOfIsConcluded
+-- Type: calculated | DataType: boolean | Returns: BOOLEAN
+
+
+CREATE OR REPLACE FUNCTION calc_is_friend_of_links_is_friend_of_is_concluded(p_is_friend_of_links_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (CASE WHEN (COALESCE(calc_is_friend_of_links_is_friend_of_holds(p_is_friend_of_links_id), FALSE) AND COALESCE(NOT (COALESCE(COALESCE((SELECT is_stated FROM is_friend_of_links WHERE is_friend_of_links_id = p_is_friend_of_links_id), FALSE), FALSE)), FALSE)) THEN TRUE ELSE NULL END)::boolean;
+$$ LANGUAGE sql STABLE;
+
+-- calc_is_friend_of_links_is_friend_of_is_stated_and_in
+-- Field: IsFriendOfLinks.IsFriendOfIsStatedAndIn
+-- Type: calculated | DataType: boolean | Returns: BOOLEAN
+
+
+CREATE OR REPLACE FUNCTION calc_is_friend_of_links_is_friend_of_is_stated_and_in(p_is_friend_of_links_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT ((COALESCE(COALESCE((SELECT is_stated FROM is_friend_of_links WHERE is_friend_of_links_id = p_is_friend_of_links_id), FALSE), FALSE) AND COALESCE(calc_is_friend_of_links_is_friend_of_is_in(p_is_friend_of_links_id), FALSE)))::boolean;
+$$ LANGUAGE sql STABLE;
+
+-- calc_is_friend_of_links_conclusion_count
+-- Field: IsFriendOfLinks.ConclusionCount
+-- Type: calculated | DataType: integer | Returns: INTEGER
+
+
+CREATE OR REPLACE FUNCTION calc_is_friend_of_links_conclusion_count(p_is_friend_of_links_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT (NULLIF((CASE WHEN calc_is_friend_of_links_is_friend_of_is_concluded(p_is_friend_of_links_id) THEN (1)::text ELSE (0)::text END)::text, '')::numeric)::integer;
+$$ LANGUAGE sql STABLE;
+
+-- calc_is_friend_of_links_stated_count
+-- Field: IsFriendOfLinks.StatedCount
+-- Type: calculated | DataType: integer | Returns: INTEGER
+
+
+CREATE OR REPLACE FUNCTION calc_is_friend_of_links_stated_count(p_is_friend_of_links_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT (NULLIF((CASE WHEN calc_is_friend_of_links_is_friend_of_is_stated_and_in(p_is_friend_of_links_id) THEN (1)::text ELSE (0)::text END)::text, '')::numeric)::integer;
+$$ LANGUAGE sql STABLE;
+
 -- calc_is_spouse_of_links_is_spouse_of_is_in
 -- Field: IsSpouseOfLinks.IsSpouseOfIsIn
 -- Type: lookup | DataType: boolean | Returns: BOOLEAN
@@ -2162,140 +2316,6 @@ $$ LANGUAGE sql STABLE;
 CREATE OR REPLACE FUNCTION calc_attends_links_stated_count(p_attends_links_id TEXT)
 RETURNS INTEGER AS $$
   SELECT (NULLIF((CASE WHEN calc_attends_links_attends_is_stated_and_in(p_attends_links_id) THEN (1)::text ELSE (0)::text END)::text, '')::numeric)::integer;
-$$ LANGUAGE sql STABLE;
-
--- calc_is_friend_of_links_is_friend_of_is_in
--- Field: IsFriendOfLinks.IsFriendOfIsIn
--- Type: lookup | DataType: boolean | Returns: BOOLEAN
--- Lookup: IsFriendOfIsIn from related Reasoning
-
-
-CREATE OR REPLACE FUNCTION calc_is_friend_of_links_is_friend_of_is_in(p_is_friend_of_links_id TEXT)
-RETURNS BOOLEAN AS $$
-  SELECT (SELECT is_friend_of_is_in::boolean FROM reasoning WHERE reasoning_id = (SELECT reasoning FROM is_friend_of_links WHERE is_friend_of_links_id = p_is_friend_of_links_id));
-$$ LANGUAGE sql STABLE;
-
--- calc_is_friend_of_links_symmetric_is_on
--- Field: IsFriendOfLinks.SymmetricIsOn
--- Type: lookup | DataType: boolean | Returns: BOOLEAN
--- Lookup: SymmetricIsOn from related Reasoning
-
-
-CREATE OR REPLACE FUNCTION calc_is_friend_of_links_symmetric_is_on(p_is_friend_of_links_id TEXT)
-RETURNS BOOLEAN AS $$
-  SELECT (SELECT symmetric_is_on::boolean FROM reasoning WHERE reasoning_id = (SELECT reasoning FROM is_friend_of_links WHERE is_friend_of_links_id = p_is_friend_of_links_id));
-$$ LANGUAGE sql STABLE;
-
--- calc_is_friend_of_links_subject_label
--- Field: IsFriendOfLinks.SubjectLabel
--- Type: lookup | DataType: string | Returns: TEXT
--- Lookup: Name from related Individuals
-
-
-CREATE OR REPLACE FUNCTION calc_is_friend_of_links_subject_label(p_is_friend_of_links_id TEXT)
-RETURNS TEXT AS $$
-  SELECT (SELECT calc_individuals_name(individual_id) FROM individuals WHERE individual_id = (SELECT subject FROM is_friend_of_links WHERE is_friend_of_links_id = p_is_friend_of_links_id));
-$$ LANGUAGE sql STABLE;
-
--- calc_is_friend_of_links_object_label
--- Field: IsFriendOfLinks.ObjectLabel
--- Type: lookup | DataType: string | Returns: TEXT
--- Lookup: Name from related Individuals
-
-
-CREATE OR REPLACE FUNCTION calc_is_friend_of_links_object_label(p_is_friend_of_links_id TEXT)
-RETURNS TEXT AS $$
-  SELECT (SELECT calc_individuals_name(individual_id) FROM individuals WHERE individual_id = (SELECT object FROM is_friend_of_links WHERE is_friend_of_links_id = p_is_friend_of_links_id));
-$$ LANGUAGE sql STABLE;
-
--- calc_is_friend_of_links_name
--- Field: IsFriendOfLinks.Name
--- Type: calculated | DataType: string | Returns: TEXT
-
-
-CREATE OR REPLACE FUNCTION calc_is_friend_of_links_name(p_is_friend_of_links_id TEXT)
-RETURNS TEXT AS $$
-  SELECT (CONCAT(calc_is_friend_of_links_subject_label(p_is_friend_of_links_id), ' is friend of ', calc_is_friend_of_links_object_label(p_is_friend_of_links_id)))::text;
-$$ LANGUAGE sql STABLE;
-
--- calc_is_friend_of_links_is_friend_of_stated_here
--- Field: IsFriendOfLinks.IsFriendOfStatedHere
--- Type: calculated | DataType: boolean | Returns: BOOLEAN
-
-
-CREATE OR REPLACE FUNCTION calc_is_friend_of_links_is_friend_of_stated_here(p_is_friend_of_links_id TEXT)
-RETURNS BOOLEAN AS $$
-  SELECT (CASE WHEN (COALESCE(COALESCE((SELECT is_stated FROM is_friend_of_links WHERE is_friend_of_links_id = p_is_friend_of_links_id), FALSE), FALSE) AND COALESCE(calc_is_friend_of_links_is_friend_of_is_in(p_is_friend_of_links_id), FALSE)) THEN TRUE ELSE NULL END)::boolean;
-$$ LANGUAGE sql STABLE;
-
--- calc_is_friend_of_links_is_friend_of_holds_reversed
--- Field: IsFriendOfLinks.IsFriendOfHoldsReversed
--- Type: calculated | DataType: boolean | Returns: BOOLEAN
-
-
-CREATE OR REPLACE FUNCTION calc_is_friend_of_links_is_friend_of_holds_reversed(p_is_friend_of_links_id TEXT)
-RETURNS BOOLEAN AS $$
-  SELECT (CASE WHEN (COALESCE(COALESCE((SELECT is_stated FROM is_friend_of_links WHERE is_friend_of_links_id = p_is_friend_of_links_id), FALSE), FALSE) AND COALESCE(calc_is_friend_of_links_is_friend_of_is_in(p_is_friend_of_links_id), FALSE) AND COALESCE(calc_is_friend_of_links_symmetric_is_on(p_is_friend_of_links_id), FALSE) AND COALESCE(COALESCE((SELECT NULLIF(subject, '') FROM is_friend_of_links WHERE is_friend_of_links_id = p_is_friend_of_links_id), '') <> COALESCE((SELECT NULLIF(object, '') FROM is_friend_of_links WHERE is_friend_of_links_id = p_is_friend_of_links_id), ''), FALSE)) THEN TRUE ELSE NULL END)::boolean;
-$$ LANGUAGE sql STABLE;
-
--- calc_is_friend_of_links_is_friend_of_from_is_friend_of_links_re
--- Field: IsFriendOfLinks.IsFriendOfFromIsFriendOfLinksReversedCount
--- Type: aggregation | DataType: integer | Returns: INTEGER
-
-
-CREATE OR REPLACE FUNCTION calc_is_friend_of_links_is_friend_of_from_is_friend_of_links_re(p_is_friend_of_links_id TEXT)
-RETURNS INTEGER AS $$
-  SELECT ((SELECT COUNT(*) FROM is_friend_of_links erb_r1 WHERE object = (SELECT (SELECT NULLIF(subject, '') FROM is_friend_of_links WHERE is_friend_of_links_id = p_is_friend_of_links_id)) AND subject = (SELECT (SELECT NULLIF(object, '') FROM is_friend_of_links WHERE is_friend_of_links_id = p_is_friend_of_links_id)) AND ((SELECT (CASE WHEN (COALESCE(COALESCE(erb_r1.is_stated, FALSE), FALSE) AND COALESCE(calc_is_friend_of_links_is_friend_of_is_in(erb_r1.is_friend_of_links_id), FALSE) AND COALESCE(calc_is_friend_of_links_symmetric_is_on(erb_r1.is_friend_of_links_id), FALSE) AND COALESCE(COALESCE(NULLIF(erb_r1.subject, ''), '') <> COALESCE(NULLIF(erb_r1.object, ''), ''), FALSE)) THEN TRUE ELSE NULL END)::boolean))::boolean = TRUE))::integer;
-$$ LANGUAGE sql STABLE;
-
--- calc_is_friend_of_links_is_friend_of_holds
--- Field: IsFriendOfLinks.IsFriendOfHolds
--- Type: calculated | DataType: boolean | Returns: BOOLEAN
-
-
-CREATE OR REPLACE FUNCTION calc_is_friend_of_links_is_friend_of_holds(p_is_friend_of_links_id TEXT)
-RETURNS BOOLEAN AS $$
-  SELECT (CASE WHEN (COALESCE(calc_is_friend_of_links_is_friend_of_stated_here(p_is_friend_of_links_id), FALSE) OR COALESCE(COALESCE((calc_is_friend_of_links_is_friend_of_from_is_friend_of_links_re(p_is_friend_of_links_id))::NUMERIC, 0) > 0, FALSE)) THEN TRUE ELSE NULL END)::boolean;
-$$ LANGUAGE sql STABLE;
-
--- calc_is_friend_of_links_is_friend_of_is_concluded
--- Field: IsFriendOfLinks.IsFriendOfIsConcluded
--- Type: calculated | DataType: boolean | Returns: BOOLEAN
-
-
-CREATE OR REPLACE FUNCTION calc_is_friend_of_links_is_friend_of_is_concluded(p_is_friend_of_links_id TEXT)
-RETURNS BOOLEAN AS $$
-  SELECT (CASE WHEN (COALESCE(calc_is_friend_of_links_is_friend_of_holds(p_is_friend_of_links_id), FALSE) AND COALESCE(NOT (COALESCE(COALESCE((SELECT is_stated FROM is_friend_of_links WHERE is_friend_of_links_id = p_is_friend_of_links_id), FALSE), FALSE)), FALSE)) THEN TRUE ELSE NULL END)::boolean;
-$$ LANGUAGE sql STABLE;
-
--- calc_is_friend_of_links_is_friend_of_is_stated_and_in
--- Field: IsFriendOfLinks.IsFriendOfIsStatedAndIn
--- Type: calculated | DataType: boolean | Returns: BOOLEAN
-
-
-CREATE OR REPLACE FUNCTION calc_is_friend_of_links_is_friend_of_is_stated_and_in(p_is_friend_of_links_id TEXT)
-RETURNS BOOLEAN AS $$
-  SELECT ((COALESCE(COALESCE((SELECT is_stated FROM is_friend_of_links WHERE is_friend_of_links_id = p_is_friend_of_links_id), FALSE), FALSE) AND COALESCE(calc_is_friend_of_links_is_friend_of_is_in(p_is_friend_of_links_id), FALSE)))::boolean;
-$$ LANGUAGE sql STABLE;
-
--- calc_is_friend_of_links_conclusion_count
--- Field: IsFriendOfLinks.ConclusionCount
--- Type: calculated | DataType: integer | Returns: INTEGER
-
-
-CREATE OR REPLACE FUNCTION calc_is_friend_of_links_conclusion_count(p_is_friend_of_links_id TEXT)
-RETURNS INTEGER AS $$
-  SELECT (NULLIF((CASE WHEN calc_is_friend_of_links_is_friend_of_is_concluded(p_is_friend_of_links_id) THEN (1)::text ELSE (0)::text END)::text, '')::numeric)::integer;
-$$ LANGUAGE sql STABLE;
-
--- calc_is_friend_of_links_stated_count
--- Field: IsFriendOfLinks.StatedCount
--- Type: calculated | DataType: integer | Returns: INTEGER
-
-
-CREATE OR REPLACE FUNCTION calc_is_friend_of_links_stated_count(p_is_friend_of_links_id TEXT)
-RETURNS INTEGER AS $$
-  SELECT (NULLIF((CASE WHEN calc_is_friend_of_links_is_friend_of_is_stated_and_in(p_is_friend_of_links_id) THEN (1)::text ELSE (0)::text END)::text, '')::numeric)::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_is_grandparent_of_links_is_grandparent_of_is_in
@@ -3521,9 +3541,9 @@ DROP VIEW IF EXISTS vw_is_classmate_of_links CASCADE;
 DROP VIEW IF EXISTS vw_is_ancestor_of_links CASCADE;
 DROP VIEW IF EXISTS vw_is_sibling_of_links CASCADE;
 DROP VIEW IF EXISTS vw_is_grandparent_of_links CASCADE;
-DROP VIEW IF EXISTS vw_is_friend_of_links CASCADE;
 DROP VIEW IF EXISTS vw_attends_links CASCADE;
 DROP VIEW IF EXISTS vw_is_spouse_of_links CASCADE;
+DROP VIEW IF EXISTS vw_is_friend_of_links CASCADE;
 DROP VIEW IF EXISTS vw_is_parent_of_links CASCADE;
 DROP VIEW IF EXISTS vw_individuals CASCADE;
 
@@ -3575,9 +3595,11 @@ SELECT
   calc_individuals_empty_building_count(t.individual_id) AS empty_building_count,-- How many attends facts to it hold: what EmptyBuilding is defined by.
   calc_individuals_empty_building_class_is_in(t.individual_id) AS empty_building_class_is_in,-- Whether the class EmptyBuilding is part of the ontology.
   calc_individuals_is_empty_building(t.individual_id) AS is_empty_building,     -- TRUE when this individual is what EmptyBuilding is defined as (closed world: counted over the facts in hand).
+  calc_individuals_is_friend_of_as_subject_count(t.individual_id) AS is_friend_of_as_subject_count,-- How many isFriendOf facts hold with this individual as their subject.
   calc_individuals_is_parent_of_as_subject_count(t.individual_id) AS is_parent_of_as_subject_count,-- How many isParentOf facts hold with this individual as their subject.
   calc_individuals_is_sibling_of_as_subject_count(t.individual_id) AS is_sibling_of_as_subject_count,-- How many isSiblingOf facts hold with this individual as their subject.
   calc_individuals_is_spouse_of_as_subject_count(t.individual_id) AS is_spouse_of_as_subject_count,-- How many isSpouseOf facts hold with this individual as their subject.
+  calc_individuals_is_friend_of_as_object_count(t.individual_id) AS is_friend_of_as_object_count,-- How many isFriendOf facts hold with this individual as their object.
   calc_individuals_is_parent_of_as_object_count(t.individual_id) AS is_parent_of_as_object_count,-- How many isParentOf facts hold with this individual as their object.
   calc_individuals_is_person_by_domain(t.individual_id) AS is_person_by_domain, -- TRUE when a property whose domain or range is Person is said of, or links to, this individual, and the Domain and range rule is on.
   calc_individuals_is_person_by_subclass(t.individual_id) AS is_person_by_subclass,-- TRUE when this individual is of a class that is a kind of Person, and the Subclass rule is on.
@@ -3638,6 +3660,33 @@ SELECT
 FROM is_parent_of_links t;
 
 -- ----------------------------------------------------------------------------
+-- vw_is_friend_of_links: isFriendOf: one row per pair it links.
+-- Combines base table columns with calculated/lookup/aggregation fields.
+-- ----------------------------------------------------------------------------
+DROP VIEW IF EXISTS vw_is_friend_of_links CASCADE;
+CREATE VIEW vw_is_friend_of_links WITH (security_invoker = ON) AS
+SELECT
+  t.is_friend_of_links_id,
+  calc_is_friend_of_links_name(t.is_friend_of_links_id) AS name,                -- The row in words.
+  t.subject,
+  t.object,
+  t.is_stated,
+  t.reasoning,                                                                  -- The row of Reasoning this row reads its switches from.
+  calc_is_friend_of_links_is_friend_of_is_in(t.is_friend_of_links_id) AS is_friend_of_is_in,-- Whether isFriendOf is part of the ontology.
+  calc_is_friend_of_links_is_friend_of_stated_here(t.is_friend_of_links_id) AS is_friend_of_stated_here,-- TRUE when this row states isFriendOf from Subject to Object.
+  calc_is_friend_of_links_symmetric_is_on(t.is_friend_of_links_id) AS symmetric_is_on,-- Whether the rule is switched on. Symmetric: a fact of a symmetric property holds both ways.
+  calc_is_friend_of_links_is_friend_of_holds_reversed(t.is_friend_of_links_id) AS is_friend_of_holds_reversed,-- TRUE when this row makes isFriendOf true from Object to Subject: stated, or concluded by the rules symmetric.
+  calc_is_friend_of_links_is_friend_of_from_is_friend_of_links_re(t.is_friend_of_links_id) AS is_friend_of_from_is_friend_of_links_reversed_count,-- How many rows of IsFriendOfLinks make isFriendOf true between this row's two ends.
+  calc_is_friend_of_links_is_friend_of_holds(t.is_friend_of_links_id) AS is_friend_of_holds,-- TRUE when isFriendOf holds from Subject to Object: stated here, or made true by a row of another table.
+  calc_is_friend_of_links_is_friend_of_is_concluded(t.is_friend_of_links_id) AS is_friend_of_is_concluded,-- TRUE when isFriendOf holds on this row and nobody stated it: a conclusion.
+  calc_is_friend_of_links_subject_label(t.is_friend_of_links_id) AS subject_label,-- The name of the individual the row begins at.
+  calc_is_friend_of_links_object_label(t.is_friend_of_links_id) AS object_label,-- The name of the individual the row ends at.
+  calc_is_friend_of_links_is_friend_of_is_stated_and_in(t.is_friend_of_links_id) AS is_friend_of_is_stated_and_in,-- TRUE when this row states isFriendOf and isFriendOf is part of the ontology.
+  calc_is_friend_of_links_conclusion_count(t.is_friend_of_links_id) AS conclusion_count,-- How many conclusions are counted on this row.
+  calc_is_friend_of_links_stated_count(t.is_friend_of_links_id) AS stated_count -- How many facts this row states.
+FROM is_friend_of_links t;
+
+-- ----------------------------------------------------------------------------
 -- vw_is_spouse_of_links: isSpouseOf: one row per pair it links.
 -- Combines base table columns with calculated/lookup/aggregation fields.
 -- ----------------------------------------------------------------------------
@@ -3688,33 +3737,6 @@ SELECT
   calc_attends_links_conclusion_count(t.attends_links_id) AS conclusion_count,  -- How many conclusions are counted on this row.
   calc_attends_links_stated_count(t.attends_links_id) AS stated_count           -- How many facts this row states.
 FROM attends_links t;
-
--- ----------------------------------------------------------------------------
--- vw_is_friend_of_links: isFriendOf: one row per pair it links.
--- Combines base table columns with calculated/lookup/aggregation fields.
--- ----------------------------------------------------------------------------
-DROP VIEW IF EXISTS vw_is_friend_of_links CASCADE;
-CREATE VIEW vw_is_friend_of_links WITH (security_invoker = ON) AS
-SELECT
-  t.is_friend_of_links_id,
-  calc_is_friend_of_links_name(t.is_friend_of_links_id) AS name,                -- The row in words.
-  t.subject,
-  t.object,
-  t.is_stated,
-  t.reasoning,                                                                  -- The row of Reasoning this row reads its switches from.
-  calc_is_friend_of_links_is_friend_of_is_in(t.is_friend_of_links_id) AS is_friend_of_is_in,-- Whether isFriendOf is part of the ontology.
-  calc_is_friend_of_links_is_friend_of_stated_here(t.is_friend_of_links_id) AS is_friend_of_stated_here,-- TRUE when this row states isFriendOf from Subject to Object.
-  calc_is_friend_of_links_symmetric_is_on(t.is_friend_of_links_id) AS symmetric_is_on,-- Whether the rule is switched on. Symmetric: a fact of a symmetric property holds both ways.
-  calc_is_friend_of_links_is_friend_of_holds_reversed(t.is_friend_of_links_id) AS is_friend_of_holds_reversed,-- TRUE when this row makes isFriendOf true from Object to Subject: stated, or concluded by the rules symmetric.
-  calc_is_friend_of_links_is_friend_of_from_is_friend_of_links_re(t.is_friend_of_links_id) AS is_friend_of_from_is_friend_of_links_reversed_count,-- How many rows of IsFriendOfLinks make isFriendOf true between this row's two ends.
-  calc_is_friend_of_links_is_friend_of_holds(t.is_friend_of_links_id) AS is_friend_of_holds,-- TRUE when isFriendOf holds from Subject to Object: stated here, or made true by a row of another table.
-  calc_is_friend_of_links_is_friend_of_is_concluded(t.is_friend_of_links_id) AS is_friend_of_is_concluded,-- TRUE when isFriendOf holds on this row and nobody stated it: a conclusion.
-  calc_is_friend_of_links_subject_label(t.is_friend_of_links_id) AS subject_label,-- The name of the individual the row begins at.
-  calc_is_friend_of_links_object_label(t.is_friend_of_links_id) AS object_label,-- The name of the individual the row ends at.
-  calc_is_friend_of_links_is_friend_of_is_stated_and_in(t.is_friend_of_links_id) AS is_friend_of_is_stated_and_in,-- TRUE when this row states isFriendOf and isFriendOf is part of the ontology.
-  calc_is_friend_of_links_conclusion_count(t.is_friend_of_links_id) AS conclusion_count,-- How many conclusions are counted on this row.
-  calc_is_friend_of_links_stated_count(t.is_friend_of_links_id) AS stated_count -- How many facts this row states.
-FROM is_friend_of_links t;
 
 -- ----------------------------------------------------------------------------
 -- vw_is_grandparent_of_links: isGrandparentOf: one row per pair it links.
@@ -4234,12 +4256,12 @@ SELECT DISTINCT ON (s, o) s AS subject, o AS object, source_table, source_id, in
  WHERE s IS NOT NULL AND s::text <> '' AND o IS NOT NULL AND o::text <> ''
  ORDER BY s, o, erb_rank, source_table, source_id;
 
--- vw_is_spouse_of_links_inferred: isSpouseOf (ERBTables IsSpouseOfLinks: relationship; symmetric)
-DROP VIEW IF EXISTS vw_is_spouse_of_links_inferred CASCADE;
-CREATE VIEW vw_is_spouse_of_links_inferred WITH (security_invoker = ON) AS
+-- vw_is_friend_of_links_inferred: isFriendOf (ERBTables IsFriendOfLinks: relationship; symmetric)
+DROP VIEW IF EXISTS vw_is_friend_of_links_inferred CASCADE;
+CREATE VIEW vw_is_friend_of_links_inferred WITH (security_invoker = ON) AS
 WITH facts AS (
-    SELECT v.subject AS s, v.object AS o, 'IsSpouseOfLinks'::text AS source_table, v.is_spouse_of_links_id::text AS source_id, 'stated'::text AS inferred_by, 1 AS erb_rank
-      FROM vw_is_spouse_of_links v WHERE v.is_stated IS TRUE
+    SELECT v.subject AS s, v.object AS o, 'IsFriendOfLinks'::text AS source_table, v.is_friend_of_links_id::text AS source_id, 'stated'::text AS inferred_by, 1 AS erb_rank
+      FROM vw_is_friend_of_links v WHERE v.is_stated IS TRUE
 ), every_fact AS (
     SELECT s, o, source_table, source_id, inferred_by, erb_rank FROM facts
     UNION ALL
@@ -4250,12 +4272,12 @@ SELECT DISTINCT ON (s, o) s AS subject, o AS object, source_table, source_id, in
  WHERE s IS NOT NULL AND s::text <> '' AND o IS NOT NULL AND o::text <> ''
  ORDER BY s, o, erb_rank, source_table, source_id;
 
--- vw_is_friend_of_links_inferred: isFriendOf (ERBTables IsFriendOfLinks: relationship; symmetric)
-DROP VIEW IF EXISTS vw_is_friend_of_links_inferred CASCADE;
-CREATE VIEW vw_is_friend_of_links_inferred WITH (security_invoker = ON) AS
+-- vw_is_spouse_of_links_inferred: isSpouseOf (ERBTables IsSpouseOfLinks: relationship; symmetric)
+DROP VIEW IF EXISTS vw_is_spouse_of_links_inferred CASCADE;
+CREATE VIEW vw_is_spouse_of_links_inferred WITH (security_invoker = ON) AS
 WITH facts AS (
-    SELECT v.subject AS s, v.object AS o, 'IsFriendOfLinks'::text AS source_table, v.is_friend_of_links_id::text AS source_id, 'stated'::text AS inferred_by, 1 AS erb_rank
-      FROM vw_is_friend_of_links v WHERE v.is_stated IS TRUE
+    SELECT v.subject AS s, v.object AS o, 'IsSpouseOfLinks'::text AS source_table, v.is_spouse_of_links_id::text AS source_id, 'stated'::text AS inferred_by, 1 AS erb_rank
+      FROM vw_is_spouse_of_links v WHERE v.is_stated IS TRUE
 ), every_fact AS (
     SELECT s, o, source_table, source_id, inferred_by, erb_rank FROM facts
     UNION ALL

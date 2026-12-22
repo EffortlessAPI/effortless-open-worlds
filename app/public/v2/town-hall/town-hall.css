@@ -98,3 +98,7 @@ html.in-frame #message:empty { display: none; }
 .ward-banner.drop .cloth path { stroke: #ffd84a; stroke-width: 4; stroke-dasharray: 6 4; }
 .ward-ground.drop { opacity: 0.22; }
 .business.carried-away { pointer-events: none; filter: drop-shadow(0 8px 8px rgb(0 0 0 / 0.35)); }
+
+/* the world says it contradicts itself (a Ward that is also a Person, say): red, dashed, where it stands */
+.thing.clash { filter: drop-shadow(0 0 3px #d62f2f) drop-shadow(0 0 7px #d62f2f); }
+.thing.clash path, .thing.clash rect { stroke: #d62f2f; stroke-dasharray: 5 3; }

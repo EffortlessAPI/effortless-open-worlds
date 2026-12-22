@@ -43,6 +43,7 @@ DomainClass, RangeClass                     ``rdfs:domain``, ``rdfs:range``
 ``PropertyAxioms`` subproperty              ``rdfs:subPropertyOf``
 ``PropertyAxioms`` chain                    ``owl:propertyChainAxiom ( First Second )``
 ``PropertyAxioms`` disjoint                 ``owl:propertyDisjointWith``
+``Things.DisjointWith`` of a class          ``owl:disjointWith`` (ids separated by ', '; the Disjoint rule's switch)
 ``VocabularyLinks``, Relation ``is``        the term is written with that outside IRI
 ``VocabularyLinks``, any other Relation     that predicate to the outside term, which is
                                             declared with its OWL type
@@ -141,6 +142,16 @@ IDENTITY_RELATIONS = (IS, "owl:equivalentClass", "owl:equivalentProperty", "owl:
 # The axiom kinds (FiringKinds) a Properties yes/no field or a domain or range answers to.
 FLAG_KINDS = {"IsSymmetric": "symmetric", "IsTransitive": "transitive"}
 DOMAIN_KIND, RANGE_KIND = "domain", "range"
+def disjoint_ids(cell) -> list:
+    """Things.DisjointWith: class ids separated by ', ' (a blank cell says none)."""
+    if cell is None or (isinstance(cell, str) and not cell.strip()):
+        return []
+    if not isinstance(cell, str):
+        raise OntologyFormError(f"Things.DisjointWith is {cell!r}: class ids separated by ', '")
+    return [part.strip() for part in cell.split(",") if part.strip()]
+
+
+DISJOINT_KIND = "disjoint"     # Things.DisjointWith: owl:disjointWith between two of the ontology's own classes (the Disjoint rule)
 SUBCLASS_KIND = "subclass"     # Things.SubClassOf: rdfs:subClassOf between two of the ontology's own classes
 
 # The lexical form each datatype allows (XML Schema part 2). A literal outside it would make
@@ -772,6 +783,18 @@ def to_owl(rulebook: dict, switched: bool = False, namespace: str | None = None,
         return [(rel, objects + [thing(broader)]) if rel == "rdfs:subClassOf" else (rel, objects) for rel, objects in pairs] \
             if any(rel == "rdfs:subClassOf" for rel, _ in pairs) else pairs + [("rdfs:subClassOf", [thing(broader)])]
 
+    def _disjoint_of(t: dict) -> list:
+        """The classes this class is disjoint with (Things.DisjointWith: ids separated by ', '), as owl:disjointWith."""
+        said_ids = disjoint_ids(t.get("DisjointWith"))
+        if t["Kind"] != "class" or not said_ids or not on(DISJOINT_KIND):
+            return []
+        for other in said_ids:
+            if other not in o.thing or o.thing[other]["Kind"] != "class":
+                raise OntologyFormError(f"Class {t['ThingId']} is disjoint with {other!r}, which is not a class of the ontology")
+            if other == t["ThingId"]:
+                raise OntologyFormError(f"Class {t['ThingId']} is disjoint with itself")
+        return [("owl:disjointWith", [thing(other) for other in said_ids])]
+
     # __meta__ declares_individuals false: the ontology was read from a file that names its individuals without
     # declaring them (OWL 2 does not require it), and is written back the same way.
     declares = o.meta.get("declares_individuals", "true")
@@ -790,6 +813,7 @@ def to_owl(rulebook: dict, switched: bool = False, namespace: str | None = None,
             ("rdfs:label", [_string(t["Label"])] if not of._blank(t.get("Label")) else []),
             ("rdfs:seeAlso", [f"<{_check_iri(page, f'The portrait page of {tid}')}>"] if not of._blank(page) else []),
             *_with_own_subclass(links(o.thing_links.get(tid, []), CLASS_LINKS if is_class else INDIVIDUAL_LINKS), t),
+            *_disjoint_of(t),
             *said.get(tid, {}).items()]
         # An undeclared individual nothing is said of is named only where it is linked to.
         return block(thing(tid), pairs) if any(objects for _, objects in pairs) else ""
@@ -1530,6 +1554,8 @@ def from_owl(turtle_text: str, base: dict, partial: bool = False) -> tuple:
     domains, ranges, datatypes = {}, {}, {}
     broader_class = {}
     has_subclass = "SubClassOf" in {f["name"] for f in of.stored_fields(base["Things"])}
+    has_disjoint = "DisjointWith" in {f["name"] for f in of.stored_fields(base["Things"])}
+    disjoint_classes = {}       # Things.DisjointWith: a class -> the classes the file says it is disjoint with
     axiom_rows = {}
 
     def axiom(kind, pid, first, second=None, suffix=""):
@@ -1568,6 +1594,16 @@ def from_owl(turtle_text: str, base: dict, partial: bool = False) -> tuple:
                             "two of its own" if has_subclass else
                             "the model has no rule between two of the ontology's own classes (no subclass reasoning: the "
                             "base's Things has no SubClassOf)"), t)
+            if has_disjoint:
+                for t in g.triples((node, OWL.disjointWith, None)):
+                    other = own_thing(t[2], "class")
+                    if other is None:
+                        continue            # a class outside this ontology: left for the refusal below, by name
+                    if other == tid:
+                        refuse(f"{tid} owl:disjointWith itself: a class disjoint with itself has no member", t)
+                        continue
+                    disjoint_classes.setdefault(tid, set()).add(other)      # Things.DisjointWith: the Disjoint rule reads it
+                    take(t)
             continue
         for t in g.triples((node, RDFS.domain, None)):
             x = t[2]
@@ -1805,6 +1841,10 @@ def from_owl(turtle_text: str, base: dict, partial: bool = False) -> tuple:
             row["SubClassOf"] = broader_class.get(tid)       # the file is the whole ontology: no link, no broader class
         elif tid in broader_class:
             raise OntologyFormError(f"{tid} is a kind of {broader_class[tid]}, and the base ontology's Things has no SubClassOf field")
+        if "DisjointWith" in {f["name"] for f in of.stored_fields(things_t)}:
+            said_before = [c for c in disjoint_ids(row.get("DisjointWith")) if c in disjoint_classes.get(tid, ())]
+            now = said_before + sorted(disjoint_classes.get(tid, set()) - set(said_before))
+            row["DisjointWith"] = ", ".join(now) or None     # the file is the whole ontology: what it does not say is gone
         thing_rows.append(row)
     next_sort = max([p["SortOrder"] for p in o.properties if type(p.get("SortOrder")) is int] + [0])
     property_rows = [dict(o.property[o.type_pid])]
