@@ -1,0 +1,99 @@
+// The Corner Kitchen's deliveries on the world's own clock (towns/corner-kitchen.town.json; owner, 2026-12-21: "what made it late? When was it meant to get
+// there?"). Nobody says a van is late: each van has a due time, the world has a clock, and the world works out how many seconds and minutes past its due time the
+// clock is, which suppliers are late (past due and not arrived: closed world), which dishes that puts at risk (they depend on a late supplier) and which cooks
+// worry (they rely on one). The Kitchen draws it: the due time and how late on the van, the wall clock, a banner with what is at risk and the button that says the
+// van arrived (one fact, "has arrived"). A click on a van only picks it.
+// Run: node --test testing/app/kitchen-delivery-clock.test.mjs        (ports 44058-44059)
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { PROJECT, startApp, committedHub, tempDir } from '../her-app/lib.mjs';
+import { townRows } from '../../app/lib/townfile.mjs';
+import { layTown } from '../../app/lib/laytown.mjs';
+import { openPage } from './browser.mjs';
+
+function world() {
+  const hubPath = path.join(tempDir('kitchen-clock-'), 'effortless-rulebook.json');
+  fs.copyFileSync(committedHub(), hubPath);
+  const rows = townRows(fs.readFileSync(path.join(PROJECT, 'towns', 'corner-kitchen.town.json'), 'utf8'), hubPath);
+  layTown({ hubPath, town: Object.fromEntries(Object.entries(rows).map(([name, data]) => [name, { data }])) });
+  return hubPath;
+}
+const ask = async (port, engine, method, url, body) => {
+  const r = await fetch(`http://127.0.0.1:${port}${url}`, { method, headers: { 'content-type': 'application/json', ...(engine ? { 'X-ERB-Backend': engine } : {}) }, body: body ? JSON.stringify(body) : undefined });
+  const j = await r.json();
+  if (!r.ok) throw new Error(`${method} ${url} on ${engine || 'the running engine'}: ${j.error}`);
+  return j;
+};
+const are = (t, c) => t.isA.filter((m) => m.class === c).map((m) => m.individual).sort();
+const value = (t, id, p) => t.values.find((v) => v.individual === id && v.property === p)?.value ?? null;
+const edit = (port, ...ops) => ask(port, null, 'POST', '/api/town/edit', { ops });
+const ENGINES = ['typescript', 'postgres', 'owl'];
+
+test('the world works out which van is late, how many minutes, and what it puts at risk, on every engine, and follows the clock and the arrival', { timeout: 15 * 60 * 1000 }, async () => {
+  const port = 44058, app = await startApp({ port, env: { RULEBOOK_PATH: world() } });
+  try {
+    // 5:40: Green Acre (due 5:30) is ten minutes late, Crumb Bakery (due 6:00) has twenty minutes to go.
+    for (const engine of ENGINES) {
+      const t = await ask(port, engine, 'GET', '/api/town');
+      assert.equal(Number(value(t, 'GreenAcre', 'secondsLate')), 600, `${engine}: ten minutes past 5:30`);
+      assert.equal(Number(value(t, 'GreenAcre', 'minutesLate')), 10, engine);
+      assert.equal(Number(value(t, 'CrumbBakery', 'secondsLate')), -1200, `${engine}: twenty minutes before 6:00`);
+      assert.equal(Number(value(t, 'CrumbBakery', 'minutesLate')), 0, engine);
+      assert.deepEqual(are(t, 'LateSupplier'), ['GreenAcre'], engine);
+      assert.deepEqual(are(t, 'AtRiskDish'), ['PlumTart', 'TomatoSoup'], `${engine}: both depend on Green Acre`);
+      assert.deepEqual(are(t, 'WorriedCook'), ['Mara'], `${engine}: Mara relies on it`);
+    }
+    // 6:10: both are late (forty and ten minutes).
+    await edit(port, { op: 'clock', at: '2026-12-21T18:10:00Z' });
+    for (const engine of ENGINES) {
+      const t = await ask(port, engine, 'GET', '/api/town');
+      assert.deepEqual([Number(value(t, 'GreenAcre', 'minutesLate')), Number(value(t, 'CrumbBakery', 'minutesLate'))], [40, 10], engine);
+      assert.deepEqual(are(t, 'LateSupplier'), ['CrumbBakery', 'GreenAcre'], engine);
+    }
+    // Green Acre arrives: one fact. It is late no more; the bakery still is, and the tart depends on it (the pastry), the soup does not.
+    await edit(port, { op: 'state', subject: 'GreenAcre', property: 'hasArrived', value: true });
+    for (const engine of ENGINES) {
+      const t = await ask(port, engine, 'GET', '/api/town');
+      assert.deepEqual(are(t, 'LateSupplier'), ['CrumbBakery'], `${engine}: arrived is not late`);
+      assert.deepEqual(are(t, 'AtRiskDish'), ['PlumTart'], `${engine}: the tart waits on the bakery's pastry`);
+      assert.deepEqual(are(t, 'WorriedCook'), ['Mara'], engine);
+    }
+    // Wound back to 5:00 nothing is late. With the chain off the world cannot say what depends on what: a late van puts nothing at risk (not safe: unknown).
+    await edit(port, { op: 'clock', at: '2026-12-21T17:00:00Z' });
+    assert.deepEqual(are(await ask(port, null, 'GET', '/api/town'), 'LateSupplier'), []);
+    await edit(port, { op: 'clock', at: '2026-12-21T18:10:00Z' }, { op: 'rule', rule: 'chain', on: false });
+    for (const engine of ENGINES) {
+      const t = await ask(port, engine, 'GET', '/api/town');
+      assert.deepEqual(are(t, 'LateSupplier'), ['CrumbBakery'], engine);
+      assert.deepEqual(are(t, 'AtRiskDish'), [], `${engine}: with the chain off no dish depends on anybody`);
+    }
+  } finally { app.stop(); }
+});
+
+test('the Kitchen draws the delivery: the wall clock, a van sign that says when it is due and how late, a banner, and the button that says it arrived', { timeout: 240000 }, async () => {
+  const port = 44059, app = await startApp({ port, env: { RULEBOOK_PATH: world() } });
+  const page = await openPage(`http://127.0.0.1:${port}/v2/kitchen/`);
+  try {
+    await page.until('window.kitchen?.plan() && document.querySelectorAll(".van").length === 2 && !document.getElementById("late").hidden', 'the late banner');
+    assert.equal(await page.run('document.querySelector("#wall-clock .wall-clock-digits").textContent'), '5:40 pm', 'the wall clock says the world\'s time');
+    const sign = (id) => page.run(`[...document.querySelectorAll(".van[data-supplier=${id}] .van-sign text")].map((t) => t.textContent)`);
+    assert.deepEqual(await sign('GreenAcre'), ['due 5:30 pm', '10 min late']);
+    assert.deepEqual(await sign('CrumbBakery'), ['due 6:00 pm', '20 min to go']);
+    assert.match(await page.run('document.querySelector("#late .late-words").textContent'), /due at 5:30 pm and is 10 minutes late\. At risk: Plum tart, Tomato soup/);
+    // the clock moves on: 6:05 and the bakery is five minutes late too (two rows in the banner, each with its own button)
+    await edit(port, { op: 'clock', at: '2026-12-21T18:05:00Z' });
+    await page.until('document.querySelectorAll("#late .late-row").length === 2', 'both vans late');
+    assert.deepEqual(await sign('CrumbBakery'), ['due 6:00 pm', '5 min late']);
+    // a click on a van is no statement of anything
+    const box = await page.run('(() => { const r = document.querySelector(".van[data-supplier=CrumbBakery] .van-body").getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()');
+    await page.click(box[0], box[1]);
+    assert.deepEqual((await ask(port, null, 'GET', '/api/town')).values.filter((v) => v.property === 'hasArrived'), []);
+    // the button: Crumb Bakery arrives
+    await page.run('document.querySelector("#late .late-row[data-supplier=CrumbBakery] .late-arrives").click()');
+    await page.until('document.querySelectorAll("#late .late-row").length === 1', 'the bakery no longer late');
+    assert.deepEqual(await sign('CrumbBakery'), ['due 6:00 pm', 'arrived']);
+    assert.deepEqual(await page.errors(), []);
+  } finally { await page.close(); app.stop(); }
+});

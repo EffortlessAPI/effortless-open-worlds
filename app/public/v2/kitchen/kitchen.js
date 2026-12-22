@@ -4,8 +4,9 @@
 // and nothing about the facts is decided here. A change to the world (any page, the graph beside a stop) is picked up within a couple of seconds.
 //
 // What it writes, each through POST /api/town/edit, the pages' own way: an ingredient dragged off a dish's ticket is no longer needed by it; one dragged from
-// the pantry (or another ticket) onto a dish is; a cook dragged onto a dish cooks it, and nobody else does. A click on a van says "this supplier is late" and
-// lights what is at risk (the plan's, from the world's conclusions); a click on anything else opens its card.
+// the pantry (or another ticket) onto a dish is; a cook dragged onto a dish cooks it, and nobody else does. A van wears the time it is due and how late the
+// world says it is (the world works that out on its own clock: a supplier past its due time that has not arrived is late, and the dishes that depend on it are
+// at risk); the button on a late van's banner says it arrived (one fact, "has arrived"). A click on a van only picks it and draws its lines.
 //
 // Shared with the Street, never copied: the drawing helpers (../street/scene/svg.js), a person's body (../street/scene/person.js), one individual's card
 // (../street/scene/card.js), the links drawn on hover (the LinksOnHover widget, ../street/widgets/links.js) and the list of what is not drawn (the Unknowns
@@ -19,6 +20,7 @@ import Links from '../street/widgets/links.js';
 import { picking, pencils } from '../street/scene/pick.js';
 import { unknownsInto } from '../street/widgets/unknowns.js';
 import { kitchenPlan } from './plan.js';
+import { worldNowOf } from '../street/scene/clock.js';
 
 const $ = (id) => document.getElementById(id);
 const engine = () => new URLSearchParams(location.search).get('backend') || '';
@@ -76,7 +78,7 @@ for (const [kind, size] of [['stated', 7], ['concluded', 6], ['bad', 5]]) {     
 }
 
 // ------------------------------------------------------------------------------------------------ what the world says, and the plan
-let view = null, plan = null, L = null, seen = '', late = null;
+let view = null, plan = null, L = null, seen = '', clockRead = null, clockEls = null;
 const words = (key, values) => {
   const t = view?.texts?.[key];
   if (t == null) throw new Error(`The world has no page text ${key}`);
@@ -148,6 +150,19 @@ function drawStatic() {
   const post = mk('g', { transform: `translate(${L.W - 22} ${HY})` }, B);
   mk('rect', { x: -3, y: -100, width: 6, height: 100, fill: '#3b4652' }, post);
   mk('circle', { class: 'street-light', cy: -104, r: 8, fill: '#ffe9a8' }, post);
+  // the kitchen's clock on the yard's wall: the world's own now (drawn here, worked out by the world's clock)
+  {
+    const c = mk('g', { class: 'wall-clock', id: 'wall-clock', transform: `translate(${L.yard.x + 56} 58)` }, B);
+    mk('circle', { r: 32, fill: '#fffdf5', stroke: '#1c2a3a', 'stroke-width': 4 }, c);
+    for (let h = 0; h < 12; h++) { const a = (h / 12) * Math.PI * 2; mk('path', { d: `M${(Math.sin(a) * 26).toFixed(1)} ${(-Math.cos(a) * 26).toFixed(1)}L${(Math.sin(a) * 30).toFixed(1)} ${(-Math.cos(a) * 30).toFixed(1)}`, stroke: '#1c2a3a', 'stroke-width': 2 }, c); }
+    const hour = mk('path', { class: 'hour', d: 'M0 0V-17', stroke: '#1c2a3a', 'stroke-width': 4, 'stroke-linecap': 'round' }, c);
+    const minute = mk('path', { class: 'minute', d: 'M0 0V-26', stroke: '#1c2a3a', 'stroke-width': 2.6, 'stroke-linecap': 'round' }, c);
+    mk('circle', { r: 3, fill: '#1c2a3a' }, c);
+    mk('rect', { x: -40, y: 38, width: 80, height: 26, rx: 6, fill: '#1c2a3a' }, c);
+    const digits = mk('text', { class: 'wall-clock-digits', y: 57 }, c);
+    mk('title', {}, c).textContent = words('kitchen-clock-title');
+    clockEls = { hour, minute, digits };
+  }
   mk('rect', { x: L.door.x, y: HY, width: L.W - L.door.x, height: L.H - HY, fill: '#6b737c' }, B);
   mk('rect', { x: L.door.x, y: HY - 4, width: L.W - L.door.x, height: 6, fill: '#959ea7' }, B);
   plan.suppliers.forEach((_, i) => { for (let x = L.yard.x + 14; x < L.W - 20; x += 60) mk('rect', { x, y: VAN_Y0 + i * VAN_PITCH + 30, width: 34, height: 4, fill: '#e8e2a0', opacity: 0.7 }, B); });
@@ -437,13 +452,13 @@ function makeVan(s) {
     if (im) mk('image', { 'clip-path': 'url(#round)', href: im, x: -10, y: -14, width: 20, height: 20 }, c);
     mk('title', {}, c).textContent = labelOf(ing);
   });
-  // when it is late: a clock over the cab, ticking
-  const clock = mk('g', { class: 'late-clock', transform: 'translate(-60 -128)' }, g);
-  mk('circle', { r: 15, fill: '#fff', stroke: '#c0392b', 'stroke-width': 3 }, clock);
-  mk('path', { class: 'hand', d: 'M0 0V-10', stroke: '#1c2a3a', 'stroke-width': 2.2, 'stroke-linecap': 'round' }, clock);
-  mk('path', { d: 'M0 0H6', stroke: '#1c2a3a', 'stroke-width': 2.2, 'stroke-linecap': 'round' }, clock);
+  // its sign over the cab: when it is due, and (painted from the world's answer each look) whether it is on its way, late or arrived
+  const sg = mk('g', { class: 'van-sign', 'data-sign': s.id, transform: 'translate(0 -140)' }, g);
+  mk('rect', { class: 'van-sign-board', x: -88, y: -38, width: 176, height: 52, rx: 9 }, sg);
+  mk('text', { class: 'van-sign-due', y: -17 }, sg);
+  mk('text', { class: 'van-sign-state', y: 5 }, sg);
   mk('title', {}, g);
-  return { g, role: 'van', body, wheels };
+  return { g, role: 'van', body, wheels, sign: sg };
 }
 
 function wrap(text, n) {
@@ -459,7 +474,7 @@ function syncThings() {
   for (const c of plan.cooks) want.set(c.id, { sig: `cook:${c.kind}:${c.label}`, make: () => makeCook(c) });
   for (const d of plan.dishes) want.set(d.id, { sig: `dish:${JSON.stringify(d)}`, make: () => makeDish(d) });
   for (const i of plan.ingredients) want.set(i.id, { sig: `ingredient:${JSON.stringify(i)}:${L.itemW}`, make: () => makeIngredient(i) });
-  for (const s of plan.suppliers) want.set(s.id, { sig: `van:${JSON.stringify(s)}`, make: () => makeVan(s) });
+  for (const s of plan.suppliers) want.set(s.id, { sig: `van:${JSON.stringify([s.id, s.label, s.kind, s.supplies])}`, make: () => makeVan(s) });
   for (const [id, t] of things) if (!want.has(id) || want.get(id).sig !== t.sig) { t.g.remove(); things.delete(id); people.delete(id); }
   for (const [id, w] of want) {
     let t = things.get(id);
@@ -480,29 +495,69 @@ function describe(id) {
 }
 
 // ------------------------------------------------------------------------------------------------ a supplier that is late, and what is at risk
-function applyLate() {
-  const risk = late && plan.risks[late];
-  const lit = risk ? new Set([late, ...risk.dishes, ...risk.cooks, ...risk.ingredients]) : null;
-  for (const [id, t] of things) {
-    t.g.classList.toggle('at-risk', !!risk && id !== late && lit.has(id));
-    t.g.classList.toggle('is-late', id === late);
-    if (!Pick.hovered() && !Pick.picked()) t.g.classList.toggle('stepback', !!lit && !lit.has(id));
-  }
-  for (const el of svg.querySelectorAll('[data-lamp]')) el.classList.toggle('at-risk', !!risk && risk.dishes.includes(el.dataset.lamp));
-  const box = $('late');
-  box.hidden = !risk;
-  if (risk) {
-    // the banner sits in the empty band between the pass and the stoves, at the left, so it covers neither a ticket nor a cook
-    box.style.top = `${((PASS_FRONT + 10) / L.H) * 100}%`; box.style.maxWidth = `${((L.pantry.x - L.K0 - 24) / L.W) * 100}%`; box.style.left = `${(L.K0 / L.W) * 100}%`;
-    const name = labelOf(late);
-    $('late-words').textContent = risk.dishes.length
-      ? `${words('kitchen-late', { supplier: name, dishes: listed(risk.dishes) })}${risk.cooks.length ? ` ${words('kitchen-late-cooks', { cooks: listed(risk.cooks) })}` : ''}`
-      : words('kitchen-late-nothing', { supplier: name });
-    $('late-close').textContent = words('kitchen-late-close');
+const timeOf = (iso) => new Date(iso).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'UTC' }).toLowerCase();
+const minutesAhead = (s) => Math.max(1, Math.ceil(-s.secondsLate / 60));
+// What the world says of each van, in words on its sign: when it is due, and on its way (minutes to go), late (minutes late) or arrived.
+function paintSigns() {
+  for (const sp of plan.suppliers) {
+    const t = things.get(sp.id);
+    if (!t) continue;
+    const state = sp.arrived ? 'arrived' : sp.late ? 'late' : sp.secondsLate != null ? 'ahead' : 'unknown';
+    t.g.dataset.state = state;
+    t.sign.dataset.state = state;
+    t.sign.querySelector('.van-sign-due').textContent = sp.due ? words('kitchen-van-due', { time: timeOf(sp.due) }) : words('kitchen-van-nodue');
+    t.sign.querySelector('.van-sign-state').textContent = state === 'arrived' ? words('kitchen-van-arrived') : state === 'late' ? words('kitchen-van-late', { minutes: sp.minutesLate })
+      : state === 'ahead' ? words('kitchen-van-ahead', { minutes: minutesAhead(sp) }) : '';
   }
 }
-function setLate(id) { late = id && plan.suppliers.some((s) => s.id === id) ? id : null; applyLate(); }
-$('late-close').addEventListener('click', () => setLate(null));
+// The wall clock: the world's now, moved on at the clock's speed since it was read.
+function paintClock() {
+  if (!clockEls || !clockRead) return;
+  const now = worldNowOf(clockRead.clock, clockRead.at);
+  if (!now) return;
+  const d = new Date(now), h = d.getUTCHours() % 12, m = d.getUTCMinutes();
+  clockEls.hour.setAttribute('transform', `rotate(${(h * 30 + m / 2).toFixed(1)})`);
+  clockEls.minute.setAttribute('transform', `rotate(${(m * 6).toFixed(1)})`);
+  clockEls.digits.textContent = timeOf(now);
+}
+// A supplier the world says is late, and what it puts at risk (the dishes the world says are at risk, the cooks it says are worried): stamped on the picture, said
+// in the banner, with the button that says the van arrived.
+function applyLate() {
+  const lateIds = Object.keys(plan.risks);
+  const lit = lateIds.length ? new Set(lateIds.flatMap((id) => [id, ...plan.risks[id].dishes, ...plan.risks[id].cooks, ...plan.risks[id].ingredients])) : null;
+  for (const [id, t] of things) {
+    t.g.classList.toggle('at-risk', !!lit && !lateIds.includes(id) && lit.has(id));
+    t.g.classList.toggle('is-late', lateIds.includes(id));
+    if (!Pick.hovered() && !Pick.picked()) t.g.classList.toggle('stepback', !!lit && !lit.has(id));
+  }
+  const atRisk = new Set(lateIds.flatMap((id) => plan.risks[id].dishes));
+  for (const el of svg.querySelectorAll('[data-lamp]')) el.classList.toggle('at-risk', atRisk.has(el.dataset.lamp));
+  const box = $('late');
+  box.hidden = !lateIds.length;
+  if (lateIds.length) {
+    // the banner sits in the empty band between the pass and the stoves, at the left, so it covers neither a ticket nor a cook
+    box.style.top = `${((PASS_FRONT + 10) / L.H) * 100}%`; box.style.maxWidth = `${((L.pantry.x - L.K0 - 24) / L.W) * 100}%`; box.style.left = `${(L.K0 / L.W) * 100}%`;
+  }
+  for (const row of [...box.querySelectorAll('.late-row')]) if (!lateIds.includes(row.dataset.supplier)) row.remove();
+  for (const id of lateIds) {
+    const sp = plan.suppliers.find((x) => x.id === id), risk = plan.risks[id], name = labelOf(id);
+    let row = box.querySelector(`.late-row[data-supplier="${CSS.escape(id)}"]`);
+    if (!row) {
+      row = document.createElement('div'); row.className = 'late-row'; row.dataset.supplier = id;
+      row.innerHTML = '<span class="late-words"></span> <button type="button" class="late-arrives"></button>';
+      row.querySelector('button').addEventListener('click', () => arrives(row.dataset.supplier).catch((err) => { console.error(err); say(err.message); }));
+      box.append(row);
+    }
+    const head = words('kitchen-late-head', { supplier: name, due: sp.due ? timeOf(sp.due) : '', minutes: sp.minutesLate ?? 0 });
+    const tail = risk.dishes.length
+      ? `${words('kitchen-late', { dishes: listed(risk.dishes) })}${risk.cooks.length ? ` ${words('kitchen-late-cooks', { cooks: listed(risk.cooks) })}` : ''}`
+      : words('kitchen-late-nothing');
+    row.querySelector('.late-words').textContent = `${head} ${tail}`;
+    row.querySelector('button').textContent = words('kitchen-late-close', { supplier: name });
+  }
+}
+// The one fact that clears a late van: it has arrived.
+const arrives = (supplier) => edit([{ op: 'state', subject: supplier, property: plan.terms.arrived, value: true }]);
 
 // ------------------------------------------------------------------------------------------------ pointing, clicking, dragging
 const Card = cardPopup({ engine, keepOpenOn: '.pencil, .unknown', onChanged: () => { look(); tellParent(); } });
@@ -583,7 +638,6 @@ async function endDrag(e) {
   drag = null;
   if (!moved) {
     if (e.type !== 'pointerup') return;
-    if (role === 'van') setLate(late === id ? null : id);
     return Pick.pick(id);
   }
   const dish = e.type === 'pointerup' ? (under(e, '[data-dish]')?.dataset.dish ?? null) : null;
@@ -680,9 +734,13 @@ async function look() {
   const next = await res.json();
   if (!res.ok) throw new Error(next.error || `/api/town answered ${res.status}`);
   view = next;
-  const p = kitchenPlan(view, BINDINGS), key = JSON.stringify([p, view.links, view.isA, view.values, view.texts?.['kitchen-title']]);
+  const p = kitchenPlan(view, BINDINGS);
+  clockRead = { clock: view.clock ?? null, at: Date.now() };
+  // (what the world says about time moves with the clock: it is painted on every look and is no reason to draw the kitchen again)
+  const timeless = { ...p, clock: null, suppliers: p.suppliers.map((x) => ({ ...x, secondsLate: null, minutesLate: null })) };
+  const key = JSON.stringify([timeless, view.links, view.isA, view.values.filter((v) => !(p.suppliers.length && [p.terms.secondsLate, p.terms.minutesLate].includes(v.property))), view.texts?.['kitchen-title']]);
   Card.lookAgain();
-  if (key === seen) return pencils(svg, { label: (id) => labelOf(id), open: openCard });
+  if (key === seen) { plan = p; paintSigns(); paintClock(); if (!Pick.hovered() && !Pick.picked()) applyLate(); return pencils(svg, { label: (id) => labelOf(id), open: openCard }); }
   Bar.lookAgain();                                   // (the world changed: the bar's counts and who could join with it)
   notesInto(document.querySelector('main'), view, { words, onPick: (id) => Pick.pick(id) });      // (what the world holds, in words, under the picture: widgets/notes.js)
   seen = key; plan = p;
@@ -693,15 +751,16 @@ async function look() {
   note.hidden = !plan.none;
   note.textContent = plan.none ? noneWords() : '';
   layout(); drawStatic(); syncThings(); carriedList();
-  if (late && !plan.suppliers.some((s) => s.id === late)) late = null;
   Pick.sync((id) => things.has(id) || !!svg.querySelector(`.station-sign[data-thing="${CSS.escape(id)}"]`));
+  paintSigns(); paintClock();
   if (!Pick.hovered() && !Pick.picked()) applyLate();
   pencils(svg, { label: (id) => labelOf(id), open: openCard });
   say('');
 }
 const guard = () => look().catch((e) => { console.error(e); say(e.message); });
 window.addEventListener('message', (e) => { if (e.origin === location.origin && e.data?.type === 'erb-look') guard(); });
-setInterval(guard, 2500);
+// (looked at again every couple of seconds, and every second while the world's clock runs, so what it concludes follows the time)
+(function again() { setTimeout(() => { guard(); again(); }, clockRead?.clock?.running ? 1000 : 2500); })();
 
 // ------------------------------------------------------------------------------------------------ the scene's motion
 // Things ease to where they belong (a dish slides along the pass), the cooks stir, the vans idle, the clouds drift; steam and lamps are the stylesheet's.
@@ -745,10 +804,9 @@ function frame(now) {
       const idle = Math.sin(now / 70 + id.length) * 0.7;
       t.g.setAttribute('transform', `translate(${t.x.toFixed(1)} ${t.y.toFixed(1)})`);
       t.body.setAttribute('transform', `translate(0 ${idle.toFixed(2)})`);
-      const hand = t.g.querySelector('.late-clock .hand');
-      if (hand) hand.setAttribute('transform', `rotate(${((now / 8) % 360).toFixed(1)})`);
     } else t.g.setAttribute('transform', `translate(${t.x.toFixed(1)} ${t.y.toFixed(1)})`);
   }
+  paintClock();
   Links.paint();
   requestAnimationFrame(frame);
 }
@@ -760,7 +818,9 @@ window.kitchen = {
   stoveAt: (id) => { const s = L?.stoves.find((x) => x.id === id); return s ? { x: s.x, w: s.w, cx: s.cx } : null; },
   point, pick: (id) => Pick.pick(id), picked: () => Pick.picked(),
   related: () => Links.lines().map((l) => ({ s: l.s, o: l.o, words: l.words, state: l.state })),
-  late: (id) => setLate(id),
+  lateNow: () => Object.keys(plan.risks),
+  arrives: (id) => arrives(id),
+  clock: () => (clockRead ? worldNowOf(clockRead.clock, clockRead.at) : null),
   atRisk: () => [...svg.querySelectorAll('.thing.at-risk')].map((g) => g.dataset.thing).sort(),
 };
 guard().then(() => requestAnimationFrame(frame));

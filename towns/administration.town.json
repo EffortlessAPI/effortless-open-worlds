@@ -966,6 +966,14 @@
       "portrait": {
         "emoji": "⏱️"
       }
+    },
+    {
+      "id": "DeliveryClock",
+      "label": "Delivery clock",
+      "name": "Delivery clock",
+      "portrait": {
+        "emoji": "🚚"
+      }
     }
   ],
   "facts": [
@@ -4723,6 +4731,101 @@
       "CarRepairs",
       "uses",
       "JobClock"
+    ],
+    [
+      "DeliveryClock",
+      "isA",
+      "Widget"
+    ],
+    [
+      "DeliveryClock",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#LateSupplier"
+    ],
+    [
+      "DeliveryClock",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#dueAt"
+    ],
+    [
+      "DeliveryClock",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#hasArrived"
+    ],
+    [
+      "DeliveryClock",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#secondsLate"
+    ],
+    [
+      "DeliveryClock",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#minutesLate"
+    ],
+    [
+      "DeliveryClock",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#hasPassedDue"
+    ],
+    [
+      "DeliveryClock",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#AtRiskDish"
+    ],
+    [
+      "DeliveryClock",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#WorriedCook"
+    ],
+    [
+      "DeliveryClock",
+      "binds",
+      "due=dueAt"
+    ],
+    [
+      "DeliveryClock",
+      "binds",
+      "arrived=hasArrived"
+    ],
+    [
+      "DeliveryClock",
+      "binds",
+      "secondsLate=secondsLate"
+    ],
+    [
+      "DeliveryClock",
+      "binds",
+      "minutesLate=minutesLate"
+    ],
+    [
+      "DeliveryClock",
+      "binds",
+      "pastDue=hasPassedDue"
+    ],
+    [
+      "DeliveryClock",
+      "binds",
+      "late=LateSupplier"
+    ],
+    [
+      "DeliveryClock",
+      "binds",
+      "atRisk=AtRiskDish"
+    ],
+    [
+      "DeliveryClock",
+      "binds",
+      "worried=WorriedCook"
+    ],
+    [
+      "Kitchen",
+      "implements",
+      "DeliveryClock"
+    ],
+    [
+      "DinnerService",
+      "uses",
+      "DeliveryClock"
     ]
   ],
   "rules": {
@@ -4736,41 +4839,9 @@
     "subclass": true
   },
   "uses": {
-    "hasFavoriteColor": false,
-    "isGrandparentOf": false,
-    "isAncestorOf": false,
-    "hasRole": false,
-    "isJuggler": false,
-    "implements": true,
-    "implementedBy": true,
-    "shows": true,
-    "uses": true,
-    "usedBy": true,
-    "isStoryOf": true,
-    "computes": true,
-    "canPartlyShow": true,
-    "hasPage": true,
-    "hosting": true,
-    "requiresTerm": true,
-    "supportsTerm": true,
-    "binds": true,
-    "opensIn": true,
-    "reads": true,
-    "writes": true,
-    "hasDescription": true,
-    "wearsStop": true,
-    "startsWith": true,
-    "offersNext": true,
-    "isParentOf": false,
-    "isChildOf": false,
-    "isSpouseOf": false,
-    "isFriendOf": false,
-    "attends": false,
-    "hasGradeLevel": false,
-    "hasAddress": false,
-    "isSiblingOf": false,
-    "showsGraphBeside": true,
-    "Person": false, "Building": false, "School": false, "Student": false
+    "implements": true, "implementedBy": true, "shows": true, "uses": true, "usedBy": true, "isStoryOf": true, "computes": true, "canPartlyShow": true,
+    "hasPage": true, "hosting": true, "requiresTerm": true, "supportsTerm": true, "binds": true, "opensIn": true, "reads": true, "writes": true,
+    "hasDescription": true, "wearsStop": true, "startsWith": true, "offersNext": true, "showsGraphBeside": true
   },
   "settings": {
     "BigSchoolMinSize": 3,

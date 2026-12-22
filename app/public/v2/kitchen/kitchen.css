@@ -8,7 +8,8 @@ h1 { margin: 0; font-size: 1.35rem; }
 .lede { margin: 4px 0 10px; color: var(--quiet); max-width: 90ch; }
 .note { margin: 0 0 8px; padding: 8px 12px; border-radius: 10px; background: #fff3c4; color: #6b4e00; max-width: 80ch; }
 .note[hidden], .late[hidden] { display: none; }
-.late { position: absolute; z-index: 5; top: 40%; left: 2%; width: max-content; max-width: 62%; box-shadow: 0 8px 22px -10px rgb(0 0 0 / 0.45); display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 0; padding: 5px 10px; border-radius: 10px; background: #ffe1e4; color: #7d1020; font-weight: 600; }
+.late { position: absolute; z-index: 5; top: 40%; left: 2%; width: max-content; max-width: 62%; box-shadow: 0 8px 22px -10px rgb(0 0 0 / 0.45); display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 6px 10px; border-radius: 10px; background: #ffe1e4; color: #7d1020; font-weight: 600; }
+.late-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .late button { font: inherit; font-weight: 600; padding: 3px 10px; border-radius: 8px; border: 1px solid #b5485a; background: #fff; color: #7d1020; cursor: pointer; }
 #message { min-height: 1.3em; margin: 0; color: #a8201a; }
 .scene { position: relative; }
@@ -92,8 +93,15 @@ h1 { margin: 0; font-size: 1.35rem; }
 /* The vans at the delivery door. */
 .van { cursor: pointer; }
 .van-words { font: 900 13px Figtree, system-ui, sans-serif; text-anchor: middle; }
-.van .late-clock { opacity: 0; transition: opacity 0.3s; }
-.van.is-late .late-clock { opacity: 1; }
+.van-sign-board { fill: #fffdf5; stroke: #1c2a3a; stroke-width: 2.5; }
+.van-sign-due { font: 800 15px Figtree, system-ui, sans-serif; fill: #1c2a3a; text-anchor: middle; }
+.van-sign-state { font: 900 17px Figtree, system-ui, sans-serif; fill: #5b6b7d; text-anchor: middle; }
+.van[data-state="late"] .van-sign-board { fill: #ffe1e4; stroke: #c0392b; }
+.van[data-state="late"] .van-sign-state { fill: #b3202f; }
+.van[data-state="arrived"] .van-sign-board { fill: #e2f5e6; stroke: #2f8a46; }
+.van[data-state="arrived"] .van-sign-state { fill: #1f6b35; }
+.van[data-state="ahead"] .van-sign-state { fill: #8a5a00; }
+.wall-clock-digits { font: 800 17px Figtree, system-ui, sans-serif; fill: #ffe9a8; text-anchor: middle; }
 .van.is-late .van-body { filter: drop-shadow(0 0 6px rgb(215 38 61 / 0.8)); }
 .van .wheel { transition: none; }
 

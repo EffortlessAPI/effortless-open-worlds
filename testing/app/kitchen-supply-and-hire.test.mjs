@@ -29,7 +29,7 @@ test('a crate dragged off a van into the bin takes back what it supplies; the pa
   const page = await openPage('http://127.0.0.1:44055/v2/kitchen/');
   await page.size(1500, 1200);
   try {
-    await page.until('window.kitchen?.plan() && document.querySelectorAll(".dish").length === 3', 'the dishes');
+    await page.until('window.kitchen?.plan() && document.querySelectorAll(".dish").length === 2', 'the dishes');
     assert.deepEqual((await dishOf(page, 'PlumTart')).dependsOn.sort(), ['CrumbBakery', 'GreenAcre']);
     // The bakery's one sentence, "Crumb Bakery supplies Pastry", dragged out of its van into the bin: the pastry comes from nobody known, the tart has no bakery.
     const crate = await centre(page, '.van[data-supplier=CrumbBakery] [data-crate=Pastry]');
@@ -71,7 +71,7 @@ test('somebody new waits in the list, a free stove stands at the end of the line
   const page = await openPage('http://127.0.0.1:44056/v2/kitchen/');
   await page.size(1500, 1200);
   try {
-    await page.until('window.kitchen?.plan() && document.querySelectorAll(".dish").length === 3', 'the dishes');
+    await page.until('window.kitchen?.plan() && document.querySelectorAll(".dish").length === 2', 'the dishes');
     assert.equal(await page.run('document.querySelectorAll(".free-stove").length'), 0, 'no free stove while nobody is waiting');
     await app.api('POST', '/api/town/edit', { ops: [{ op: 'join', label: 'Ines', portrait: 'Ines' }] });
     await page.until('document.querySelector(".free-stove") && window.kitchen.plan().newcomers.join() === "Ines"', 'the free stove and Ines in the list');
@@ -83,9 +83,9 @@ test('somebody new waits in the list, a free stove stands at the end of the line
     const town = await app.api('GET', '/api/town');
     assert.ok(town.isA.some((m) => m.individual === 'Ines' && m.class === 'LineCook' && m.stated), 'one stated fact: Ines is a line cook');
     // A cook dragged onto a dish cooks it.
-    const ines = await centre(page, '.cook[data-cook=Ines] .ring'), omelette = await centre(page, '.dish[data-dish=Omelette] .plate image');
-    await page.drag(ines[0], ines[1], omelette[0], omelette[1], { steps: 16 });
-    await page.until('window.kitchen.plan().dishes.find((d) => d.id === "Omelette").cookedBy.join() === "Ines"', 'the omelette is Ines\'s');
+    const ines = await centre(page, '.cook[data-cook=Ines] .ring'), soup = await centre(page, '.dish[data-dish=TomatoSoup] .plate image');
+    await page.drag(ines[0], ines[1], soup[0], soup[1], { steps: 16 });
+    await page.until('window.kitchen.plan().dishes.find((d) => d.id === "TomatoSoup").cookedBy.join() === "Ines"', 'the soup is Ines\'s');
     assert.deepEqual(await page.errors(), []);
   } finally { await page.close(); app.stop(); }
 });

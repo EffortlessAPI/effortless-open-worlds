@@ -11,7 +11,7 @@
 </head>
 <!-- The Kitchen, a visualizer of a world of type Town: a restaurant kitchen seen from the pass, drawn from the world's own answer (GET /api/town). Which
      classes and kinds of fact it draws are the catalog's (GET /api/visualizers/Kitchen: its widgets and the terms each binds); plan.js works out where each
-     thing belongs from the facts that hold, and kitchen.js draws it and keeps it moving. It states nothing, except when an ingredient is dragged off a dish or
+     thing belongs from the facts that hold, and kitchen.js draws it and keeps it moving. It states nothing, except when a late van is said to have arrived, an ingredient is dragged off a dish or
      onto one, or a cook is dragged onto a dish. -->
 <body>
 <header>
@@ -22,8 +22,8 @@
 </header>
 <main>
   <div class="scene">
-    <!-- A supplier said to be late (a click on its van): what is at risk, over the top of the scene. -->
-    <p id="late" class="late" role="status" hidden><span id="late-words"></span> <button type="button" id="late-close"></button></p>
+    <!-- The suppliers the world says are late: a row for each (what was promised, how late it is, what it puts at risk) and the button that says the van arrived. -->
+    <div id="late" class="late" role="status" hidden></div>
     <!-- What the world holds that the Kitchen has no drawing for: its individuals (a face and a name each, opening their card) and its kinds of fact. -->
     <aside id="carried" class="unknowns kitchen-carried" aria-label="Not drawn here" hidden><div id="carried-things"></div><div id="carried-kinds"></div></aside>
     <svg id="kitchen" role="img" aria-label="The kitchen: the cooks at their stoves, the dishes on the pass, the pantry and the suppliers at the delivery door" preserveAspectRatio="xMidYMid meet"></svg>

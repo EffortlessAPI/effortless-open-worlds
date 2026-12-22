@@ -14,6 +14,9 @@
 //   FreeStove     (not a widget: what the Stove binds as lineCook) an empty stove at the end of the line while somebody newly arrived waits in the list of what is not drawn
 //   DeliveryDoor  a supplier (supplier), drawn as a farm's or a bakery's van when the world says so (farm, bakery), outside the delivery door with the
 //                 crates of what it supplies (supplies)
+//   DeliveryClock the delivery on the world's clock: when a supplier is due (due), whether it has arrived (arrived), how many seconds and minutes past its due
+//                 time the world's clock is (secondsLate: below zero, still to come; minutesLate), and the classes the world works out from them: a supplier
+//                 that is late (late), a dish that is at risk because it depends on one (atRisk), a cook who is worried because they rely on one (worried)
 //
 // Each individual is drawn as ONE thing, the first of: dish, cook, ingredient, supplier. Whatever is none of them is carried: kept in the world as it is,
 // listed at the side, never drawn as something it is not. A kind of fact no widget reads is carried too.
@@ -31,6 +34,8 @@ export function kitchenPlan(view, bindings) {
     cookedBy: term('Pass', 'cookedBy'), needs: term('Pass', 'needs'), dependsOn: term('Pass', 'dependsOn'),
     ingredient: term('Pantry', 'ingredient'), comesFrom: term('Pantry', 'comesFrom'),
     supplier: term('DeliveryDoor', 'supplier'), farm: term('DeliveryDoor', 'farm'), bakery: term('DeliveryDoor', 'bakery'), supplies: term('DeliveryDoor', 'supplies'),
+    due: term('DeliveryClock', 'due'), arrived: term('DeliveryClock', 'arrived'), secondsLate: term('DeliveryClock', 'secondsLate'), minutesLate: term('DeliveryClock', 'minutesLate'),
+    pastDue: term('DeliveryClock', 'pastDue'), late: term('DeliveryClock', 'late'), atRisk: term('DeliveryClock', 'atRisk'), worried: term('DeliveryClock', 'worried'),
   };
   for (const key of ['individuals', 'isA', 'links', 'values']) if (!Array.isArray(view?.[key])) throw new Error(`The world's answer has no list of ${key}`);
   const who = new Map(view.individuals.map((i) => [i.id, i]));
@@ -43,27 +48,32 @@ export function kitchenPlan(view, bindings) {
   const valueOf = (property, id) => { const v = view.values.filter((x) => x.property === property && x.individual === id); return v.length ? String(v[v.length - 1].value) : null; };
   const face = (id) => ({ id, label: who.get(id).label ?? id, image: who.get(id).image ?? null });
 
+  const number = (property, id) => { const v = valueOf(property, id); return v == null || v === '' || Number.isNaN(Number(v)) ? null : Number(v); };
   const dishIds = claim(T.dish), cookIds = claim(T.cook), ingredientIds = claim(T.ingredient), supplierIds = claim(T.supplier);
   const among = (ids) => (x) => ids.includes(x);
   const dishes = dishIds.map((id) => ({ ...face(id), kind: is(id, T.soup) ? 'soup' : is(id, T.main) ? 'main' : is(id, T.dessert) ? 'dessert' : 'dish',
     table: valueOf(T.table, id), cookedBy: objects(T.cookedBy, id).filter(among(cookIds)), needs: objects(T.needs, id).filter(among(ingredientIds)),
-    dependsOn: objects(T.dependsOn, id).filter(among(supplierIds)) }));
+    dependsOn: objects(T.dependsOn, id).filter(among(supplierIds)), atRisk: !!T.atRisk && is(id, T.atRisk) }));
   const cooks = cookIds.map((id) => ({ ...face(id), kind: is(id, T.chef) ? 'chef' : is(id, T.lineCook) ? 'lineCook' : 'cook', station: valueOf(T.station, id),
     cooks: objects(T.cooks, id).filter(among(dishIds)), needs: objects(T.needsIngredient, id).filter(among(ingredientIds)),
-    reliesOn: objects(T.reliesOn, id).filter(among(supplierIds)) }));
+    reliesOn: objects(T.reliesOn, id).filter(among(supplierIds)), worried: !!T.worried && is(id, T.worried) }));
   const ingredients = ingredientIds.map((id) => ({ ...face(id), from: objects(T.comesFrom, id).filter(among(supplierIds)) }));
   const suppliers = supplierIds.map((id) => ({ ...face(id), kind: is(id, T.farm) ? 'farm' : is(id, T.bakery) ? 'bakery' : 'supplier',
-    supplies: objects(T.supplies, id).filter(among(ingredientIds)) }));
+    supplies: objects(T.supplies, id).filter(among(ingredientIds)),
+    // (the delivery on the world's clock: the world's own values and classes, read as they are; null where the world says nothing)
+    due: T.due ? valueOf(T.due, id) : null, arrived: !!T.arrived && valueOf(T.arrived, id) === 'true', secondsLate: T.secondsLate ? number(T.secondsLate, id) : null,
+    minutesLate: T.minutesLate ? number(T.minutesLate, id) : null, late: !!T.late && is(id, T.late) }));
 
   // Where a dish is up on the pass: under the stove of the first cook its ticket names, or at the end of the pass when no drawn cook is named.
   const stoveOf = new Map(dishes.map((d) => [d.id, d.cookedBy[0] ?? null]));
-  // A supplier that is late puts at risk what depends on it: the dishes that depend on it, the cooks who rely on it, the ingredients that come from it.
+  // What a supplier the world says is late puts at risk: the dishes the world says are at risk that depend on it, the cooks it says are worried who rely on it,
+  // the ingredients that come from it. A supplier the world does not say is late puts nothing at risk.
   const atRisk = (supplier) => ({
-    dishes: dishes.filter((d) => d.dependsOn.includes(supplier)).map((d) => d.id),
-    cooks: cooks.filter((c) => c.reliesOn.includes(supplier)).map((c) => c.id),
+    dishes: dishes.filter((d) => d.atRisk && d.dependsOn.includes(supplier)).map((d) => d.id),
+    cooks: cooks.filter((c) => c.worried && c.reliesOn.includes(supplier)).map((c) => c.id),
     ingredients: ingredients.filter((i) => i.from.includes(supplier)).map((i) => i.id),
   });
-  const risks = Object.fromEntries(suppliers.map((s) => [s.id, atRisk(s.id)]));
+  const risks = Object.fromEntries(suppliers.filter((s) => s.late).map((s) => [s.id, atRisk(s.id)]));
 
   const carried = view.individuals.filter((i) => !taken.has(i.id)).map((i) => face(i.id));
   // A newcomer is carried and nothing at all is said of them: no class, no link, no value. The kitchen offers them a free stove (drop them on it: they are a line cook).
@@ -76,6 +86,6 @@ export function kitchenPlan(view, bindings) {
     const k = kinds.get(f.property) ?? { property: f.property, words: f.words || f.property, count: 0 };
     k.count += 1; kinds.set(f.property, k);
   }
-  return { terms: T, cooks, dishes, ingredients, suppliers, stoveOf: Object.fromEntries(stoveOf), risks, carried, newcomers, carriedKinds: [...kinds.values()],
+  return { clock: view.clock ?? null, terms: T, cooks, dishes, ingredients, suppliers, stoveOf: Object.fromEntries(stoveOf), risks, carried, newcomers, carriedKinds: [...kinds.values()],
     none: !dishes.length && !cooks.length && !ingredients.length && !suppliers.length, drawn: [...taken] };
 }
