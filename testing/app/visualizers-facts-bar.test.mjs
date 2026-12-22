@@ -20,7 +20,7 @@ const hubOf = (file) => {
   return hubPath;
 };
 // [page, the world it shows, its window.<name>, port]
-const VISUALIZERS = [['garage', 'rosas-garage.world.json', 'garage', 44091], ['kitchen', 'corner-kitchen.world.json', 'kitchen', 44092], ['railway', 'valley-line.world.json', 'railway', 44093]];
+const VISUALIZERS = [['garage', 'rosas-garage.world.json', 'garage', 44091], ['kitchen', 'corner-kitchen.world.json', 'kitchen', 44092], ['railway', 'valley-line.world.json', 'railway', 44093], ['town-hall', 'town-hall.world.json', 'townHall', 44094]];
 
 for (const [dir, file, name, port] of VISUALIZERS) {
   test(`${dir}: the stated, follows and defined counts open their lists, follow what is picked, and a line pointed at is lit on the picture`, { timeout: 240000 }, async () => {

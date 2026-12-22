@@ -17,6 +17,7 @@ import { mk, esc, clear } from '../street/scene/svg.js';
 import { bodyOf } from '../street/scene/person.js';
 import { cardPopup } from '../street/scene/card.js';
 import { worldBar } from '../street/scene/worldbar.js';
+import { factsBar, lightFacts, loadTools } from '../street/scene/factsbar.js';
 import { notesInto } from '../street/widgets/notes.js';
 import { pencil } from '../street/scene/pencil.js';
 import Links from '../street/widgets/links.js';
@@ -509,6 +510,9 @@ function paintFlights(now) {
 const Card = cardPopup({ engine, keepOpenOn: '.pencil, .unknown', onChanged: () => { look(); tellParent(); } });
 // The world's own + ⚙ ? in the corner (the graph's bar, framed: ../street/scene/worldbar.js, the same on every visualizer).
 const Bar = worldBar({ engine, onChanged: () => { look(); tellParent(); } });
+// What is stated, what follows and what is defined (scene/factsbar.js): while something is picked (the Kettle, the notice, a voter, a candidate), the facts that name it; a line pointed at is lit on the picture.
+// (Pick and Links are made below this line and read through functions, as the other visualizers do.)
+const Facts = factsBar({ tools: await loadTools(), words, view: () => view, picked: () => Pick.picked(), draw: lightFacts({ Links, pick: () => Pick, view: () => view }), watch: true });
 const tellParent = () => { if (window.parent !== window) window.parent.postMessage({ type: 'erb-changed', reload: true }, location.origin); };
 const linksOf = (id) => view.links.filter((l) => l.subject === id || l.object === id).map((l) => ({ s: l.subject, o: l.object, words: l.words || l.property, state: l.stated ? 'stated' : 'concluded' }));
 // What the pointer is on has its links drawn, else the one picked; a click picks (a person, a building, a banner, a notice), the graph beside the stop
@@ -694,6 +698,7 @@ async function look() {
   // in the notes under the picture and in each hover, and must not redraw the whole square every look while the world's clock runs)
   const p = townHallPlan(view, BINDINGS), key = JSON.stringify([p, view.links, view.isA, view.world?.Label, view.texts?.['hall-title']]);
   Card.lookAgain();
+  Facts.render();
   notesInto(document.querySelector('main'), view, { words, onPick: (id) => Pick.pick(id) });      // (what the world holds, in words, under the picture: widgets/notes.js)
   if (key === seen) return pencils(svg, { label: (id) => labelOf(id), open: (id, el) => Card.show(id, el) });
   Bar.lookAgain();                                   // (the world changed: the bar's counts and who could join with it)
@@ -775,6 +780,10 @@ window.townHall = {
   plan: () => plan,
   at: (id) => { const t = things.get(id); return t ? { x: t.x, y: t.y, tx: t.tx, ty: t.ty, where: t.where } : null; },
   point, pick: (id) => { if (Pick.picked() !== (id ?? null)) pick(id); }, picked: () => Pick.picked(),
+  // light exactly the chosen facts, [[subject, property, object], ...], and nothing else, until lightLinks([]) lets them go (street/widgets/links.js)
+  lightLinks: (chosen, quiet) => Links.light(chosen, view.links, quiet),
+  // the three counts' lists (street/scene/factsbar.js): open('stated' | 'follows' | 'defined') opens one, pin(key) keeps a line lit, all() is what they hold
+  facts: { open: (kind) => Facts.open(kind), pin: (key, on) => Facts.pin(key, on), chosen: () => Facts.chosen(), all: () => Facts.facts() },
   related: () => Links.lines().map((l) => ({ s: l.s, o: l.o, words: l.words, state: l.state })),
   voteFor: (voter, candidate) => voteFor(voter, candidate),
   moveTo: (subject, ward) => moveTo(subject, plan.businesses.some((b) => b.id === subject) ? plan.terms.inWard : plan.terms.livesIn, ward),
