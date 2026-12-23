@@ -28,6 +28,7 @@ test('Finn is Hugo\'s aunt or uncle through Ella; Gus is once the family states 
     for (const engine of ENGINES) {
       const t = await app.api('GET', `/api/world?backend=${engine}`);
       assert.ok(t.properties.some((p) => p.PropertyId === 'isAuntOrUncleOf'), `${engine}: the world has the property`);
+      assert.ok(t.values.some((v) => v.individual === 'Hugo' && v.property === 'bornIn' && Number(v.value) === 2014), `${engine}: Hugo is twelve in the world's own year, 2026 (the film says so)`);
       assert.ok(holds(t, 'Finn', 'isAuntOrUncleOf', 'Hugo'), `${engine}: Finn, Ella's brother, is Hugo's aunt or uncle`);
       assert.ok(!holds(t, 'Gus', 'isAuntOrUncleOf', 'Hugo'), `${engine}: Gus is not, while the tree says only that he is Finn's brother`);
     }

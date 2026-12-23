@@ -70,7 +70,7 @@
     ["Finn", "bornIn", 1993],
     ["Gus", "bornIn", 1996],
     ["Iris", "bornIn", 1989],
-    ["Hugo", "bornIn", 2019],
+    ["Hugo", "bornIn", 2014],
     ["Pip", "isA", "Pet"],
     ["Pip", "isPetOf", "Hugo"],
     ["Flat4B", "isA", "Flat"],
