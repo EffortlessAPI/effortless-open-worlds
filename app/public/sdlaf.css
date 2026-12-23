@@ -313,6 +313,7 @@ body.owl pre.turtle { max-height: 60vh; overflow: auto; font-size: 0.8rem; backg
 .person-pop .card-said.bad { color: #b3261e; font-weight: 600; }
 /* A value worked out by a formula, on a card: computed, never typed in. */
 .chip.derived { border-style: dotted; font-variant-numeric: tabular-nums; }
+.as-time { margin-left: 6px; color: #5b6b7d; font-weight: 700; font-size: 12px; white-space: nowrap; }      /* a stated moment, as a person reads it, beside its box (graph.js) */
 .seg span { display: block; padding: 3px 9px; font-size: 0.76rem; font-weight: 600; color: var(--quiet); }
 .seg input:checked + span { background: var(--ink); color: var(--panel); }
 .seg input:focus-visible + span { outline: 2px solid var(--fx, var(--ink)); outline-offset: -2px; }

@@ -17,6 +17,7 @@ import { picking, pencils } from '../street/scene/pick.js';
 import { unknownsInto } from '../street/widgets/unknowns.js';
 import { railwayPlan, mapOf, riverOf } from './plan.js';
 import { worldNowOf, steadyReadAt, clockFace, paintClockFace } from '../street/scene/clock.js';
+import { clockTime as clockTimeOf } from '../time-words.js';
 import { passed, clockText } from '../street/scene/countdown.js';
 
 const $ = (id) => document.getElementById(id);
@@ -802,7 +803,8 @@ function tagWords(x) {
   const paint = x.tag.querySelector('.tag-paint'); paint.setAttribute('x', -w / 2 + 7); paint.setAttribute('y', -8.5); paint.setAttribute('width', 3); paint.setAttribute('height', 19);
 }
 // A time the world states as an instant is said as the world's clock says it (hours and minutes, UTC, as the clock on the band); any other text as it is.
-const clockTime = (v) => (/^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}/.test(String(v)) && !Number.isNaN(Date.parse(String(v).replace(' ', 'T'))) ? new Date(Date.parse(String(v).replace(' ', 'T'))).toISOString().slice(11, 16) : String(v));
+// (a time as a person reads it: the app's one way of writing one, a 12-hour clock, ../time-words.js)
+const clockTime = (v) => clockTimeOf(v, { seconds: false });
 const cumulative = (pts) => { const out = [0]; for (let i = 1; i < pts.length; i++) out.push(out[i - 1] + Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y)); return out; };
 // A point at arc length s along a path, and which way it faces there (before the start it goes on backwards, past the end forwards).
 function along(pts, lens, s) {

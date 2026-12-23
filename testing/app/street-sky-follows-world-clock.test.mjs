@@ -35,7 +35,7 @@ test("the Street's sky and wall clock are the world's clock's hour: 15:08 stays 
       assert.equal(r.night, false, 'it is not night');
       assert.equal(r.sky, 'rgb(142,203,255)', `the sky is the day's blue: ${r.sky}`);
       await app.api('POST', '/api/world/edit', { ops: [{ op: 'clock', at: '2026-12-20T21:30:00Z', running: false }] });
-      await page.until(`document.getElementById('wall-clock').dataset.time.includes('21:30')`, "the wall clock at the world's 21:30");
+      await page.until(`document.getElementById('wall-clock').dataset.time.includes('9:30 PM')`, "the wall clock at the world's 9:30 PM");
       r = await read();
       assert.equal(r.night, true, 'at 21:30 it is night');
     } finally { await page.close(); }

@@ -77,15 +77,15 @@ test('the Kitchen draws the delivery: the wall clock, a van sign that says when 
   const page = await openPage(`http://127.0.0.1:${port}/kitchen/`);
   try {
     await page.until('window.kitchen?.plan() && document.querySelectorAll(".van").length === 3 && !document.getElementById("late").hidden', 'the late banner');
-    assert.equal(await page.run('document.querySelector("#wall-clock .wall-clock-digits").textContent'), '5:40 pm', 'the wall clock says the world\'s time');
+    assert.equal(await page.run('document.querySelector("#wall-clock .wall-clock-digits").textContent'), '5:40 PM', 'the wall clock says the world\'s time');
     const sign = (id) => page.run(`[...document.querySelectorAll(".van[data-supplier=${id}] .van-sign text")].map((t) => t.textContent)`);
-    assert.deepEqual(await sign('GreenAcre'), ['due 5:30 pm', '10 min late']);
-    assert.deepEqual(await sign('CrumbBakery'), ['due 6:00 pm', '20 min to go']);
-    assert.match(await page.run('document.querySelector("#late .late-words").textContent'), /due at 5:30 pm, is 10 minutes late\. At risk: Tomato soup, Plum tart/);
+    assert.deepEqual(await sign('GreenAcre'), ['due 5:30 PM', '10 min late']);
+    assert.deepEqual(await sign('CrumbBakery'), ['due 6:00 PM', '20 min to go']);
+    assert.match(await page.run('document.querySelector("#late .late-words").textContent'), /due at 5:30 PM, is 10 minutes late\. At risk: Tomato soup, Plum tart/);
     // the clock moves on: 6:05 and the bakery is five minutes late too (two rows in the banner, each with its own button)
     await edit(port, { op: 'clock', at: '2026-12-21T18:05:00Z' });
     await page.until('document.querySelectorAll("#late .late-row").length === 2', 'both vans late');
-    assert.deepEqual(await sign('CrumbBakery'), ['due 6:00 pm', '5 min late']);
+    assert.deepEqual(await sign('CrumbBakery'), ['due 6:00 PM', '5 min late']);
     // The banner closes (the x at its corner) so it covers nothing being looked at, and comes back when the late vans change.
     await page.run('document.querySelector("#late .late-close").click()');
     assert.equal(await page.run('document.getElementById("late").hidden'), true, 'the banner is closed');
@@ -108,7 +108,7 @@ test('the Kitchen draws the delivery: the wall clock, a van sign that says when 
     // the button: Crumb Bakery arrives
     await page.run('document.querySelector("#late .late-row[data-supplier=CrumbBakery] .late-arrives").click()');
     await page.until('document.querySelectorAll("#late .late-row").length === 1', 'the bakery no longer late');
-    assert.deepEqual(await sign('CrumbBakery'), ['due 6:00 pm', 'arrived']);
+    assert.deepEqual(await sign('CrumbBakery'), ['due 6:00 PM', 'arrived']);
     // What the world holds and the kitchen does not draw (a kind switched out: Crumb Bakery and Theo) is listed over the kitchen's own wall, never over the yard where
     // the clock and the vans' signs are read (owner, 2026-12-21: the list covered the sign's due time)
     await edit(port, { op: 'uses', class: 'Bakery', on: false }, { op: 'uses', class: 'LineCook', on: false });

@@ -17,6 +17,7 @@
 import { mk, esc, clear } from '../street/scene/svg.js';
 import { bodyOf } from '../street/scene/person.js';
 import { skyOf, daylight, worldNowOf } from '../street/scene/clock.js';
+import { clockTime } from '../time-words.js';
 import { cardPopup } from '../street/scene/card.js';
 import { worldBar } from '../street/scene/worldbar.js';
 import { notesInto } from '../street/widgets/notes.js';
@@ -68,7 +69,8 @@ const wordsOf = (property) => view.properties?.find((p) => p.PropertyId === prop
 const placeOf = (id) => plan.places.find((p) => p.id === id);
 const personOf = (id) => plan.people.find((p) => p.id === id);
 // A time of the world as a page shows it: the hour and minute of an instant (the world's clock is said in UTC, as the clock on the band says it).
-const hm = (iso) => { const d = new Date(iso); return Number.isNaN(d.getTime()) ? String(iso) : d.toISOString().slice(11, 16); };
+// (a time as a person reads it: the app's one way of writing one, a 12-hour clock, ../time-words.js)
+const hm = (iso) => clockTime(iso, { seconds: false });
 const nowHour = () => { const n = worldNowOf(view?.clock, readAt); if (!n) return 12; const d = new Date(n); return d.getUTCHours() + d.getUTCMinutes() / 60 + d.getUTCSeconds() / 3600; };
 
 // Where everything stands: each part of the map and its places across, each person in front of the place they live, visitors beside them.

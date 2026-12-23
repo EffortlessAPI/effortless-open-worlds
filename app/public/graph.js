@@ -177,6 +177,8 @@
   // countdown's own (street/scene/countdown.js), the one definition the Fair's ring and the facts lists use too; the page has it before its first look.
   let CD = null;                      // the shared countdown module, loaded before the first look (the start, below)
   const countdownLoaded = import('/street/scene/countdown.js').then((m) => { CD = m; });
+  let TW = null;                      // the app's one way of writing a time for a person (time-words.js: a 12-hour clock), loaded with it
+  const timeWordsLoaded = import('/time-words.js').then((m) => { TW = m; });
   const shownLeft = new Map();        // 'who|property' -> the count as it stands
   // (what to count down from, for this look, and the count shown now: never up for a late look, CD.countAt)
   const counted = (key, value) => {
@@ -249,12 +251,8 @@
   const className = (c) => worded(`class-name-${c.ObjectClass}`, c.row?.Label ?? c.ObjectClass);
   const clashesOf = (id) => F.clashes.filter((c) => c.s === id || c.o === id);
   // What an individual says in a property whose values are not individuals: the current value of each.
-  // A moment on the day the world's clock is on is shown as a time of day, as the Fair's Dashboard shows its moments (14:59:55); one on another day keeps its date.
-  const timeOfDay = (p, value) => {
-    if (!p.instant || !V.clock?.now) return String(value);
-    const at = new Date(String(value).replace(' ', 'T')), now = new Date(V.clock.now);
-    return Number.isFinite(at.getTime()) && Number.isFinite(now.getTime()) && at.toISOString().slice(0, 10) === now.toISOString().slice(0, 10) ? at.toISOString().slice(11, 19) : String(value);
-  };
+  // A moment is shown as a person reads it, as the Fair's Dashboard shows its moments: a 12-hour time of day on the world's day (2:59:55 PM), the day too on another.
+  const timeOfDay = (p, value) => (p.instant && Number.isFinite(TW.instantMs(value)) ? TW.momentWords(value, V.clock?.now ?? null) : String(value));
   const valuesOf = (id) => { const mine = V.values.filter((v) => String(v.individual) === String(id)); return kind('value').filter((p) => isDefined(p.Property)).map((p) => { const v = mine.find((x) => x.property === p.Property); return { p, value: v?.value ?? null, at: v?.at ?? null }; }); };
 
   // ---- which kinds of fact are part of the world's ontology now (a row per property; its switch is the stored rulebook's
@@ -1437,7 +1435,9 @@
       // A yes/no value is a tick box: ticked it is stated true, cleared it is taken back.
       if (isBlank(value) && !fits(p.Property)) far.set(p.Wording, (far.get(p.Wording) ?? 0) + 1);
       if (p.boolean) { const on = String(value) === 'true'; lineIn(p.Property, p.Wording).push(`<input type="checkbox" data-value="${esc(p.Property)}" data-was="${on ? 'true' : ''}"${on ? ' checked' : ''} aria-label="${label}">`); }
-      else lineIn(p.Property, p.Wording).push(`<input type="${p.number ? 'number' : 'text'}" data-value="${esc(p.Property)}" data-was="${esc(value ?? '')}" value="${esc(value ?? '')}" aria-label="${label}">`);
+      else lineIn(p.Property, p.Wording).push(`<input type="${p.number ? 'number' : 'text'}" data-value="${esc(p.Property)}" data-was="${esc(value ?? '')}" value="${esc(value ?? '')}" aria-label="${label}">` +
+        // (a stated moment is typed as the world reads it, and said beside the box as a person reads it: a 12-hour time)
+        (p.instant && Number.isFinite(TW.instantMs(value)) ? `<small class="as-time" data-as-time="${esc(p.Property)}">${esc(timeOfDay(p, value))}</small>` : ''));
     }
     // A kind of link nobody has stated of them yet is a line too, with just its +, when a reader may state it and its domain fits what they are (no
     // domain, or one of their classes, stated or concluded): "is parked in" on a car that is parked nowhere (owner, 2026-12-20: "You can see that
@@ -2092,7 +2092,7 @@
 
   (async () => {
     await H.ready;
-    await countdownLoaded;
+    await countdownLoaded; await timeWordsLoaded;
     await load();
     wasWide = isWide();
     if (CARD) parent.postMessage({ type: 'erb-card-ready' }, location.origin);

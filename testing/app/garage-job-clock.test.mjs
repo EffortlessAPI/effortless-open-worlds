@@ -114,7 +114,7 @@ test('the Garage draws the job: a red ring counting how late, still while the cl
     // a job is counted in minutes, never m:ss (owner, 2026-12-22), and the shop has a wall clock on the picture that tells the world's own time
     assert.match(await page.run(`document.querySelector('[data-job="AnnsCar"] .left').textContent`), /^\+15 min$/);
     assert.match(await page.run(`document.querySelector('[data-job="AnnsCar"] title').textContent`), /15 min late/);
-    assert.equal(await page.run(`document.querySelector('#wall-clock .wall-clock-digits').textContent`), '12:00 pm', 'the wall clock tells noon');
+    assert.equal(await page.run(`document.querySelector('#wall-clock .wall-clock-digits').textContent`), '12:00 PM', 'the wall clock tells noon');
     assert.equal(await page.run(`window.garage.clock().slice(0, 16)`), '2026-12-21T12:00', 'and it is the world\'s clock');
     await new Promise((r) => setTimeout(r, 2000));
     assert.equal(Math.round((await job()).pastNow), 900, 'the clock is stopped: the ring stands still');

@@ -4,6 +4,7 @@
 // couple of seconds and the people walk to their new places.
 import { mk, esc, clear, trim, ordinal, why } from './scene/svg.js';
 import { CLOCK, GO, ARRIVE, IN_CLASS, BELL, HOME_BY, hourOf, clamp01, NIGHT_PACE, isNight, advance, phaseOf, SKY, mix, skyOf, STAND, TRANSIT, schoolTimes, DAY, daylight, uOfHour, worldNowOf, steadyReadAt } from './scene/clock.js';
+import { clockTime } from '../time-words.js';
 import { DY, H, WALK_Y, CURB_Y, LANE_Y, LAWN_Y, DOOR_Y, PARK_Y, HOUSE_TOP, DOWN_Y, INSIDE, WINDOW_ROW_Y, PALETTE } from './scene/constants.js';
 import { polyLength, along, route, rounded, uTurn } from './scene/geometry.js';
 import * as World from './scene/world.js';
@@ -472,7 +473,8 @@ const termOf = (widget, role) => {
       sun.setAttribute('fill', daytime ? '#ffe27a' : '#f4f1d0');
       sun.setAttribute('cx', 40 + f * (L.W - 80)); sun.setAttribute('cy', 150 - Math.sin(Math.PI * clamp01(f)) * 100);
     }
-    const clock = `Day ${day} · ${String(Math.floor(hour % 24)).padStart(2, '0')}:${String(Math.floor((hour % 1) * 60 + 1e-4)).padStart(2, '0')} · ${phaseOf(u)}`;
+    // (the hour as a person reads it: a 12-hour clock, the app's one way of writing a time, ../time-words.js)
+    const clock = `Day ${day} · ${clockTime(Math.floor((hour % 24) * 60 + 1e-4) * 60000, { seconds: false })} · ${phaseOf(u)}`;
     $('wall-clock').title = `${clock}. ${speed === 1 ? 'The day runs at its own pace' : `The day runs at ${speed}x`}: press for ${SPEEDS[(level + 1) % SPEEDS.length] === 1 ? 'the day at its own pace again' : `${SPEEDS[(level + 1) % SPEEDS.length]}x`}.`;
     $('wall-clock').dataset.time = clock;
     musicSays(Music.follow(u));

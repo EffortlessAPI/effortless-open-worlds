@@ -341,7 +341,7 @@ test('the day on the street, on the real model: on foot to a small school, by bu
     const worldSpeed = async (n) => { for (let i = 0; i < 80; i++) { if ((await worldNow(app)).world.StreetSpeed === n) return; await new Promise((r) => setTimeout(r, 100)); } assert.fail(`the world never said the day goes by at ${n}x`); };
     await worldSpeed(2);
     await page.run(`street.setTime(0.3)`);                                      // 8:30
-    await page.until(`document.getElementById('wall-clock').dataset.time?.includes('08:30')`, 'the clock says half past eight');
+    await page.until(`document.getElementById('wall-clock').dataset.time?.includes('8:30 AM')`, 'the clock says half past eight');
     assert.deepEqual(await page.run(`['hour-hand', 'minute-hand'].map((id) => document.getElementById(id).getAttribute('transform'))`), ['rotate(255)', 'rotate(180)'], 'the hour hand between eight and nine, the minute hand at the half hour');
     await pick(5);
     await page.run(`window.__before = true; location.reload()`);

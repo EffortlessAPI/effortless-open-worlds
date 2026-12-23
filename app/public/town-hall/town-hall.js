@@ -24,6 +24,7 @@ import Links from '../street/widgets/links.js';
 import { picking, pencils } from '../street/scene/pick.js';
 import { unknownsInto } from '../street/widgets/unknowns.js';
 import { townHallPlan } from './plan.js';
+import { clockTime } from '../time-words.js';
 
 const $ = (id) => document.getElementById(id);
 const engine = () => new URLSearchParams(location.search).get('backend') || '';
@@ -80,7 +81,8 @@ const words = (key, values) => {
 const labelOf = (id) => view.individuals.find((i) => i.id === id)?.label ?? id;
 const classLabel = (id) => view.classes?.find((c) => c.id === id)?.label ?? id;
 const colorOf = (candidate) => PAINT[Math.max(0, plan.candidates.findIndex((c) => c.id === candidate)) % PAINT.length];
-const hhmm = (instant) => { const t = Date.parse(instant); return Number.isNaN(t) ? String(instant) : new Date(t).toISOString().slice(11, 16); };
+// (a time as a person reads it: the app's one way of writing one, a 12-hour clock, ../time-words.js)
+const hhmm = (instant) => clockTime(instant, { seconds: false });
 // The world's now: the engine's reading of its clock, moved on at the clock's speed since the page looked (drawing only: nothing is worked out from it).
 const worldNow = () => { const c = view?.clock; if (!c?.now) return null; return Date.parse(c.now) + (c.running ? (Date.now() - lookedAt) * (Number(c.speed) || 0) : 0); };
 
@@ -347,7 +349,7 @@ function closeLeft(capitol) {
   return Number(v.value) - (c?.running ? ((Date.now() - lookedAt) / 1000) * (Number(c.speed) || 0) : 0);
 }
 // The time as a clock face says it, 12 hours (the world's UTC clock: a world has no zone of its own).
-const clockWords = (ms) => { if (Number.isNaN(ms)) return '?'; const d = new Date(ms), h = d.getUTCHours(); return `${h % 12 || 12}:${String(d.getUTCMinutes()).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`; };
+const clockWords = (ms) => (Number.isNaN(ms) ? '?' : clockTime(ms, { seconds: false }));
 
 // The world square's clock, on a post by the ballot box: the world's own clock (its time and no other), big enough to read from across the square.
 function drawSquareClock() {
@@ -838,7 +840,7 @@ function frame(now) {
     const d = new Date(t), m = d.getUTCMinutes() + d.getUTCSeconds() / 60, h = (d.getUTCHours() % 12) + m / 60;
     clock.querySelector('.minute').setAttribute('transform', `rotate(${(m * 6).toFixed(1)})`);
     clock.querySelector('.hour').setAttribute('transform', `rotate(${(h * 30).toFixed(1)})`);
-    clock.querySelector('title').textContent = words(clock.classList.contains('big') ? 'hall-square-clock' : 'hall-clock', { time: d.toISOString().slice(11, 16) });
+    clock.querySelector('title').textContent = words(clock.classList.contains('big') ? 'hall-square-clock' : 'hall-clock', { time: clockTime(d, { seconds: false }) });
     const digital = clock.parentElement.querySelector('.digital');
     if (digital) digital.textContent = clockWords(t);
   }

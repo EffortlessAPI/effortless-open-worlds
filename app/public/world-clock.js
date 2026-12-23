@@ -42,7 +42,10 @@
       const t = Date.parse(clock.now);
       return new Date(clock.running ? t + (Date.now() - readAt) * (Number(clock.speed) || 0) : t);
     };
-    const hms = (d) => d.toISOString().slice(11, 19);
+    // (a time as a person reads it: the app's one way of writing one, a 12-hour clock, time-words.js; drawn once it is loaded)
+    let clockTime = null;
+    import('/time-words.js').then((m) => { clockTime = m.clockTime; draw(); });
+    const hms = (d) => (clockTime ? clockTime(d) : '--:--:--');
     function draw() {
       const now = shown();
       wrap.classList.toggle('none', !clock);

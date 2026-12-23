@@ -18,6 +18,7 @@ import { picking, pencils } from '../street/scene/pick.js';
 import { unknownsInto } from '../street/widgets/unknowns.js';
 import { countdownRing, passed } from '../street/scene/countdown.js';
 import { worldNowOf, clockFace, paintClockFace } from '../street/scene/clock.js';
+import { clockTime as clockTimeOf, instantMs } from '../time-words.js';
 import { garagePlan } from './plan.js';
 
 const $ = (id) => document.getElementById(id);
@@ -756,7 +757,8 @@ const minutesOf = (seconds) => Math.max(0, Math.ceil(Math.abs(seconds) / 60));
 const minutesLate = (seconds) => Math.max(1, Math.floor(seconds / 60));
 const pastNow = (v) => (v.job.pastPromise == null ? null : v.job.pastPromise + passed(view?.clock, lookedAt));
 // The wall clock: the world's now, moved on at the clock's speed since it was read (a world with no clock has none to tell).
-const clockTime = (iso) => new Date(iso).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'UTC' }).toLowerCase();
+// (a time as a person reads it: the app's one way of writing one, a 12-hour clock, ../time-words.js)
+const clockTime = (iso) => clockTimeOf(iso, { seconds: false });
 function paintWallClock() {
   if (!clockEls || !view?.clock) return;
   const now = worldNowOf(view.clock, lookedAt);
@@ -782,7 +784,7 @@ function paintJobs() {
   for (const [id, ring] of rings) if (!want.has(id)) { ring.remove(); rings.delete(id); }
 }
 // A time of the world's as its clock reads it (the clock on the band shows the world's time in UTC, so this does too).
-const hhmm = (iso) => { const d = iso ? new Date(iso) : null; return d && !Number.isNaN(d.getTime()) ? d.toISOString().slice(11, 16) : '?'; };
+const hhmm = (iso) => (iso && Number.isFinite(instantMs(iso)) ? clockTimeOf(iso, { seconds: false }) : '?');
 
 // For the tests: the plan, where each thing is drawn now, how high a vehicle is lifted, and what is drawn on hover.
 window.garage = {

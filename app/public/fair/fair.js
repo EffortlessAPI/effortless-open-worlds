@@ -28,6 +28,7 @@ import { worldNowOf } from '../street/scene/clock.js';
 import { countdownRing, passed } from '../street/scene/countdown.js';
 import { fairPlan, SEATS } from './plan.js';
 import { makeBoard } from './board.js';
+import { clockTime } from '../time-words.js';
 
 const $ = (id) => document.getElementById(id);
 const engine = () => new URLSearchParams(location.search).get('backend') || '';
@@ -354,7 +355,7 @@ function boardSteps(r, { g, top }) {
 async function newBoard(r, least) {
   const T = plan.terms, now = worldNow();
   if (!now) throw new Error(words('fair-board-post-title', { ride: r.label }));
-  const base = words('fair-board-label', { ride: r.label, time: now.slice(11, 19) });
+  const base = words('fair-board-label', { ride: r.label, time: clockTime(now) });
   let label = base;
   for (let n = 2; view.individuals.some((i) => i.label === label); n += 1) label = `${base} (${n})`;
   const open = r.boards.filter((b) => b.until == null || b.until === '');                 // (the boards that say no end)
@@ -854,7 +855,7 @@ async function moveTo(id, { ride, vendor, green }) {
 }
 function takeTurn(id, ride) {
   const T = plan.terms, now = worldNow();
-  const label = words('fair-turn-label', { person: labelOf(id), ride: labelOf(ride), time: now ? now.slice(11, 19) : '' });
+  const label = words('fair-turn-label', { person: labelOf(id), ride: labelOf(ride), time: now ? clockTime(now) : '' });
   // (the last of the ride's line: of its turns the world says are in the line or at the check, the one with the most turns ahead of it)
   const line = plan.turns.filter((t) => t.on === ride && (t.stage === 'queuing' || t.stage === 'qualifying')).sort((a, b) => (b.ahead ?? 0) - (a.ahead ?? 0));
   return [

@@ -2,6 +2,7 @@
 // (GET /api/visualizers/<id>), the world's answer (GET /api/world, looked at again every couple of seconds, every second while the clock runs), the Kitchen's
 // plan.js read of it, the page's words (WorldTexts rows) and the one way a page changes the world (POST /api/world/edit: facts said, nothing decided here).
 import { kitchenPlan } from './plan.js';
+import { clockTime } from '../time-words.js';
 
 export async function desk(visualizer, draw) {
   const res = await fetch(`/api/visualizers/${visualizer}`), body = await res.json();
@@ -24,7 +25,7 @@ export async function desk(visualizer, draw) {
     if (!r.ok) { say(j.error || `the world answered ${r.status}`); throw new Error(j.error); }
     say(''); await look(true);
   };
-  const timeOf = (iso) => new Date(iso).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'UTC' }).toLowerCase();
+  const timeOf = (iso) => clockTime(iso, { seconds: false });          // (the app's one way of writing a time: a 12-hour clock, ../time-words.js)
   async function look(force = false) {
     const r = await fetch('/api/world', { headers }), next = await r.json();
     if (!r.ok) throw new Error(next.error || `/api/world answered ${r.status}`);

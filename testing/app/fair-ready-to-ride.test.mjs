@@ -99,7 +99,7 @@ test('the Fair moves by the world\'s clock: stopped, the wheel stands still; run
         const seen = await band.run(`(() => { const t = document.querySelector('.world-clock .clock-time'), d = document.querySelector('.world-clock .clock-dot'), s = document.querySelector('.world-clock .clock-state');
           const shown = (el) => !!el && getComputedStyle(el).display !== 'none' && el.getBoundingClientRect().width > 0;
           return { time: shown(t) ? t.textContent : null, dot: shown(d), pulses: getComputedStyle(d).animationName, badge: shown(s) ? s.textContent : null }; })()`);
-        assert.match(seen.time ?? '', /^\d\d:\d\d:\d\d$/, `${label}, ${running ? 'running' : 'stopped'}: the time is shown (${JSON.stringify(seen)})`);
+        assert.match(seen.time ?? '', /^\d{1,2}:\d\d:\d\d [AP]M$/, `${label}, ${running ? 'running' : 'stopped'}: the time is shown (${JSON.stringify(seen)})`);
         assert.ok(seen.dot, `${label}: the state's dot is shown`);
         if (running) assert.equal(seen.pulses, 'clock-pulse', `${label}: it pulses while it runs`);
         else { assert.equal(seen.pulses, 'none', `${label}: it does not pulse while stopped`); if (width > 1100) assert.equal(seen.badge, 'stopped', `${label}: a badge says it is stopped`); }
