@@ -43637,6 +43637,11 @@ effortless-open-worlds:add-fact-title a effortless-open-worlds:WorldTexts ;
     effortless-open-worlds:worldTextId "add-fact-title" ;
     effortless-open-worlds:text "State a fact" .
 
+effortless-open-worlds:another-kind-of-fact a effortless-open-worlds:WorldTexts ;
+    erb:key "another-kind-of-fact" ;
+    effortless-open-worlds:worldTextId "another-kind-of-fact" ;
+    effortless-open-worlds:text "another kind of fact" .
+
 effortless-open-worlds:add-property-title a effortless-open-worlds:WorldTexts ;
     erb:key "add-property-title" ;
     effortless-open-worlds:worldTextId "add-property-title" ;

@@ -1398,6 +1398,10 @@
         : `<span class="chip concluded${bad}" title="${esc(T('concluded-by', { rule: ruleNames(f.rules) }))}" data-light="fact:${esc(f.id)}"${ruleAttr(f.rules)}>${avatar(person(f.s), 'mini')}${dag(f.at, f.at.concluded, toCard(f.s))}<small>${esc(T('concluded-tag'))}</small></span>`);
     }
     // What they say of themselves: a box for each kind of value the world has, holding the current one. Typed in, it is stated; emptied, taken back.
+    const theirs = new Set(V.isA.filter((m) => String(m.individual) === id).map((m) => m.class));
+    const fits = (property) => { const d = V.properties.find((x) => x.PropertyId === property)?.DomainClass; return isBlank(d) || theirs.has(d); };
+    // A kind of fact with no value here whose domain is none of their classes is not a line of its own: it waits behind ONE row (a card in a big world lists dozens of them).
+    const far = new Map();
     for (const { p, value, at } of valuesOf(id)) {
       const label = esc(`${row.label} ${p.Wording}`);
       // A value worked out by a formula is the world's to compute: shown as computed (its formula on hover, the explainer's mark), never a box to type in.
@@ -1406,18 +1410,24 @@
         continue;
       }
       // A yes/no value is a tick box: ticked it is stated true, cleared it is taken back.
+      if (isBlank(value) && !fits(p.Property)) far.set(p.Wording, (far.get(p.Wording) ?? 0) + 1);
       if (p.boolean) { const on = String(value) === 'true'; lineIn(p.Property, p.Wording).push(`<input type="checkbox" data-value="${esc(p.Property)}" data-was="${on ? 'true' : ''}"${on ? ' checked' : ''} aria-label="${label}">`); }
       else lineIn(p.Property, p.Wording).push(`<input type="${p.number ? 'number' : 'text'}" data-value="${esc(p.Property)}" data-was="${esc(value ?? '')}" value="${esc(value ?? '')}" aria-label="${label}">`);
     }
     // A kind of link nobody has stated of them yet is a line too, with just its +, when a reader may state it and its domain fits what they are (no
     // domain, or one of their classes, stated or concluded): "is parked in" on a car that is parked nowhere (owner, 2026-12-20: "You can see that
     // linda's car is not parked anywhere. And yet..."). What fits is read from the world's own rows (Properties.DomainClass, its isA).
-    const theirs = new Set(V.isA.filter((m) => String(m.individual) === id).map((m) => m.class));
     const open = new Set(linkKinds().filter((k) => { const p = V.properties.find((x) => x.PropertyId === k.Property);
       return p?.IsUserAddable === true && (isBlank(p.DomainClass) || theirs.has(p.DomainClass)); }).map((k) => k.Wording));
-    const facts = [...groups].map(([name, lines]) => [name, [...lines].filter(([said, chips]) => chips.length || open.has(said))]).filter(([, lines]) => lines.length)
-      .map(([name, lines]) => `<section class="group"><h4>${esc(name)}</h4><ul class="facts">` +
-        lines.map(([said, chips]) => `<li><span class="wording">${esc(said)}</span>${chips.join('')}${linkPlus(id, said, linkPattern.get(said))}</li>`).join('') + '</ul></section>').join('');
+    const addable = new Set(linkKinds().filter((k) => { const p = V.properties.find((x) => x.PropertyId === k.Property); return p?.IsUserAddable === true && !open.has(k.Wording); }).map((k) => k.Wording));
+    const isFar = (said, chips) => chips.length === (far.get(said) ?? 0) && (chips.length > 0 || addable.has(said));
+    const lineHtml = ([said, chips]) => `<li><span class="wording">${esc(said)}</span>${chips.join('')}${linkPlus(id, said, linkPattern.get(said))}</li>`;
+    const section = (name, lines) => `<section class="group"><h4>${esc(name)}</h4><ul class="facts">${lines.map(lineHtml).join('')}</ul></section>`;
+    const listed = [...groups].map(([name, lines]) => [name, [...lines].filter(([said, chips]) => chips.length || open.has(said) || addable.has(said))]).filter(([, lines]) => lines.length);
+    const facts = listed.map(([name, lines]) => [name, lines.filter(([said, chips]) => !isFar(said, chips))]).filter(([, lines]) => lines.length).map(([name, lines]) => section(name, lines)).join('');
+    const farGroups = listed.map(([name, lines]) => [name, lines.filter(([said, chips]) => isFar(said, chips))]).filter(([, lines]) => lines.length);
+    const farKey = `${id}|kinds`;
+    const farFacts = farGroups.length ? `<details class="kinds-more" data-more="${esc(farKey)}"${openMore.has(farKey) ? ' open' : ''}><summary>${esc(T('another-kind-of-fact'))}</summary>${farGroups.map(([name, lines]) => section(name, lines)).join('')}</details>` : '';
 
     const clashes = clashesOf(id).map((c) => `<p class="alarm">${esc(T('contradiction', { sentence: c.sentence }))}</p>`).join('');
     const choices = [...linkKinds(), ...kind('value').filter((p) => isDefined(p.Property) && !p.formula)].map((p) => `<option value="${esc(p.FactPatternId)}">${esc(p.Wording)}</option>`).join('');
@@ -1430,7 +1440,7 @@
         </div>
       </div>
       ${clashes}
-      ${facts}
+      ${facts}${farFacts}
       <details class="person-more" data-more="${esc(id)}"${openMore.has(id) ? ' open' : ''}>
         <summary>${esc(T('add-fact-title'))}</summary>
         <form class="composer" data-add>

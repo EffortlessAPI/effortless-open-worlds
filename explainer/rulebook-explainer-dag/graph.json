@@ -201729,6 +201729,11 @@
         "Name": "add-fact-title"
       },
       {
+        "WorldTextId": "another-kind-of-fact",
+        "Text": "another kind of fact",
+        "Name": "another-kind-of-fact"
+      },
+      {
         "WorldTextId": "add-property-title",
         "Text": "Add a property",
         "Name": "add-property-title"

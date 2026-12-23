@@ -329,3 +329,7 @@ body.owl pre.turtle { max-height: 60vh; overflow: auto; font-size: 0.8rem; backg
 
 /* A line of links on a card ends with a small + (graph.js linkPlus; its looks and its popup are fact-pop.js). */
 .person .facts .fact-plus { margin-left: 4px; }
+.kinds-more > summary { cursor: pointer; list-style: none; font-size: 0.8rem; color: var(--quiet); }
+.kinds-more > summary::-webkit-details-marker { display: none; }
+.kinds-more > summary::before { content: "+ "; }
+.kinds-more[open] > summary::before { content: "\2212  "; }

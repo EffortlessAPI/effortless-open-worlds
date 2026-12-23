@@ -5158,6 +5158,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"WorldTextId": "show-in-graph", "Text": "Show {name} in the graph", "Name": "show-in-graph"},
       {"WorldTextId": "numbers-title", "Text": "The world in numbers", "Name": "numbers-title"},
       {"WorldTextId": "add-fact-title", "Text": "State a fact", "Name": "add-fact-title"},
+      {"WorldTextId": "another-kind-of-fact", "Text": "another kind of fact", "Name": "another-kind-of-fact"},
       {"WorldTextId": "add-property-title", "Text": "Add a property", "Name": "add-property-title"},
       {"WorldTextId": "add-property-name", "Text": "name it, like favorite color", "Name": "add-property-name"},
       {"WorldTextId": "add-property-text", "Text": "text", "Name": "add-property-text"},
@@ -89111,4 +89112,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Worlds": "world"
     }
   }
-}, stamp: "1e4580bf70aad08e" };
+}, stamp: "93eaa7eaf8ee3459" };
