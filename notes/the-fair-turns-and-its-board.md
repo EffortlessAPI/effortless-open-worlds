@@ -503,7 +503,7 @@ another ride, even checked at the same moments, does not count. Rows of the worl
 |---|---|
 | `isTurnOfAChildOf` (Turn to Person) | chain `isTurnOf` then `isChildOf` (the platform's inverse of `isParentOf`) |
 | `parentHasTurn` (Turn to Turn) | chain `isTurnOfAChildOf` then `hasTurn`: every turn of a parent of the rider, on any ride |
-| `rideNumber` (Ride, stated, a working) | the ride's number on the fair's map: 1, 2, 3 |
+| `rideNumber` (stated of each ride, a working) | the ride's number on the fair's map: 1, 2, 3. No domain: like a height board's links it says nothing of what the ride is (Subclass off still leaves the Big Wheel unknown) |
 | `turnRideNumber` (working) | `={{isTurnOn.rideNumber}}` |
 | `ridesWithAParent` | `=COUNT({{parentHasTurn}}, {{parentHasTurn.turnRideNumber}} = {{turnRideNumber}}, {{parentHasTurn.checkDoneAt}} >= {{reachesFrontAt}}, {{parentHasTurn.reachesFrontAt}} <= {{checkDoneAt}}) > 0` |
 | `tooShortAlone` | `=AND({{isTooShort}}, NOT({{ridesWithAParent}}))` |
@@ -519,7 +519,8 @@ never reads who fits), so the rule reads no value that reads it. The parent's ow
 (Nora rides it with Ivy, who rides with a parent too); Gran is in the world with her name and face only (in the list of what is not drawn until she buys).
 The picture: the lamp shows the world's answer over the second half of the check; somebody dropped up on a ride whose place is on the ground is there at
 once; a newly drawn person comes in from the right of the green; a ride that ends brings its car home (the coaster's run by the exit, the wheel's bottom,
-the carousel's front by the exit, within 2 world seconds) before its riders step off. Tests: `fair-with-a-parent` (three engines),
+the carousel's front by the exit, within 2 world seconds) before its riders step off, and rests there up to 5 world seconds for a rider
+beside them whose own ride ends next (Max, a check after his mother, steps off the same car). A stopped clock stops that too. Tests: `fair-with-a-parent` (three engines),
 `fair-ride-brings-riders-home` (browser), `fair-purchase-is-seen` (Gran).
 
 ## The Dashboard, done properly; every clock on 12 hours (2026-12-23)

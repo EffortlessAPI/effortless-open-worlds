@@ -44,9 +44,14 @@ test('the Family Fair: each ride drawn as what it is, carrying the riders whose 
   try {
     await page.until('window.fair?.plan() && document.querySelectorAll(".ride").length === 3 && document.querySelectorAll(".person").length === 5', 'the three rides and the five people');
     // At 15:00:00 by the world's clock (stopped): Leo and Ivy joined the Comet's line at 14:59:40 and are on it; Max joined behind Ivy and is being measured;
-    // Theo joined the merry-go-round's line and was turned away (181 cm, at most 140).
+    // Theo joined the merry-go-round's line and was turned away (181 cm, at most 140: the test's own board, the merry-go-round for children from 14:00;
+    // the Family Fair's states no maximum).
+    const kids = 'The merry-go-round for children, from 14:00';
     await app.api('POST', '/api/world/edit', { ops: [{ op: 'clock', at: '2026-12-20T15:00:00Z', running: false }, ...turn('Leo', 'Comet', '14:59:40'), ...turn('Ivy', 'Comet', '14:59:40', ['Leo', '14:59:40']),
-      ...turn('Max', 'Comet', '14:59:45', ['Ivy', '14:59:40']), ...turn('Theo', 'MerryGoRound', '14:59:40')] });
+      ...turn('Max', 'Comet', '14:59:58', ['Ivy', '14:59:40']), ...turn('Theo', 'MerryGoRound', '14:59:40'),
+      { op: 'join', label: kids }, { op: 'state', subjectNamed: kids, property: 'isA', object: 'HeightBoard' }, { op: 'state', subject: 'MerryGoRound', property: 'hasBoard', objectNamed: kids },
+      { op: 'state', subjectNamed: kids, property: 'inForceFrom', value: '2026-12-20T14:00:00Z' }, { op: 'state', subjectNamed: kids, property: 'maxHeight', value: 140 },
+      { op: 'state', subjectNamed: kids, property: 'minHeight', value: 90 }, { op: 'state', subject: 'MerryGoRoundBoard', property: 'inForceUntil', value: '2026-12-20T14:00:00Z' }] });
     await page.run('window.postMessage({ type: "erb-look" }, location.origin)');
     await page.until('window.fair.plan().rides.find((r) => r.id === "Comet").busy', 'the Comet busy while two are on it');
     const p = await plan(page);
@@ -72,11 +77,11 @@ test('the Family Fair: each ride drawn as what it is, carrying the riders whose 
     assert.deepEqual(p.people.filter((q) => q.thrill).map((q) => q.id).sort(), ['Ivy', 'Leo'], 'riding a roller coaster: Max, being measured, is not riding it');
     assert.deepEqual(p.people.map((q) => [q.id, q.holds]).filter(([, h]) => h.length), [['Nora', ['hotdog']], ['Theo', ['hotdog']], ['Max', ['candy']]], 'what each holds is what the stand they bought from sells');
     assert.equal(await page.run('document.querySelectorAll(".height-board").length'), 3, 'a height board at each ride the world gives a minimum height');
-    assert.deepEqual(p.carried, [], 'every individual is drawn (a turn as where its rider stands, the fairground as the fair)');
+    assert.deepEqual(p.carried.map((c) => c.id), ['Gran'], 'every individual is drawn (a turn as where its rider stands, the fairground as the fair) but Gran, of whom the world knows her name and face and nothing else: carried, in the list of what is not drawn');
     assert.ok(p.carriedKinds.some((k) => k.property === 'isSiblingOf'), 'the family\'s own links are carried');
     // A turn's stage and the seconds left in it are the world's (the Turns widget binds them): read, so never listed as carried.
     const leo = p.turns.find((t) => t.of === 'Leo');
-    assert.deepEqual([leo.stage, leo.left, leo.length], ['riding', 20, 30], "Leo's turn: on the ride, 20 of its 30 seconds left, worked out by the world");
+    assert.deepEqual([leo.stage, leo.left, leo.length], ['riding', 13, 30], "Leo's turn: on the ride (checked 14:59:40 to :43), 13 of its 30 seconds left, worked out by the world");
     assert.ok(!p.carriedKinds.some((k) => ['stage', 'secondsLeftInStage', 'isTurnOf', 'hasTurn'].includes(k.property)), `a turn's facts are no carried facts: ${JSON.stringify(p.carriedKinds)}`);
     // Pointing at the Comet with the mouse draws its links: who is riding it and who is watching it, both concluded.
     const comet = await page.run(`(() => { const r = document.querySelector('.ride[data-ride="Comet"] .drop-zone').getBoundingClientRect(); return [r.x + r.width * 0.12, r.y + r.height * 0.1]; })()`);   // (high over the track, where no car passes)

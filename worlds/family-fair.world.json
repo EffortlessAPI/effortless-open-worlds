@@ -64,7 +64,7 @@
     { "id": "rideMaxCm", "label": "the ride's maximum height at its check (cm)", "kind": "value", "datatype": "integer", "single": true, "formula": "=IF({{rideMaxLimit}} > 0, {{rideMaxLimit}}, BLANK())", "domain": "Turn" },
     { "id": "isTooShort", "label": "is too short for the ride", "kind": "value", "datatype": "boolean", "single": true, "formula": "=AND({{riderHeightCm}} > 0, {{rideMinCm}} > 0, {{riderHeightCm}} < {{rideMinCm}})", "domain": "Turn" },
     { "id": "isTooTall", "label": "is too tall for the ride", "kind": "value", "datatype": "boolean", "single": true, "formula": "=AND({{riderHeightCm}} > 0, {{rideMaxLimit}} > 0, {{riderHeightCm}} > {{rideMaxLimit}})", "domain": "Turn" },
-    { "id": "rideNumber", "label": "number on the fair's map", "kind": "value", "datatype": "integer", "single": true, "domain": "Ride", "working": true },
+    { "id": "rideNumber", "label": "number on the fair's map", "kind": "value", "datatype": "integer", "single": true, "working": true },
     { "id": "isTurnOfAChildOf", "label": "its rider is a child of", "kind": "link", "domain": "Turn", "range": "Person" },
     { "id": "parentHasTurn", "label": "a parent of its rider has the turn", "kind": "link", "domain": "Turn", "range": "Turn" },
     { "id": "turnRideNumber", "label": "its ride's number on the fair's map", "kind": "value", "datatype": "integer", "single": true, "formula": "={{isTurnOn.rideNumber}}", "domain": "Turn", "working": true },
