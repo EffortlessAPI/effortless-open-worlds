@@ -5524,7 +5524,7 @@
       {"WorldTextId": "railway-out-of-service", "Text": "OUT OF SERVICE", "Name": "railway-out-of-service"},
       {"WorldTextId": "railway-track-closed-title", "Text": "{a} to {b}: out of service. The track is there, and no train runs on it. Click to put it back in service, or to take it up.", "Name": "railway-track-closed-title"},
       {"WorldTextId": "railway-departs", "Text": "dep. {time}", "Name": "railway-departs"},
-      {"WorldTextId": "railway-leaves-in", "Text": "to {station}, leaves in {minutes} min", "Name": "railway-leaves-in"},
+      {"WorldTextId": "railway-leaves-in", "Text": "to {station}, leaves in {left}", "Name": "railway-leaves-in"},
       {"WorldTextId": "railway-lay", "Text": "Let go on another station to join it, or on open ground for a new stop", "Name": "railway-lay"},
       {"WorldTextId": "railway-new-station", "Text": "New track from {station} to:", "Name": "railway-new-station"},
       {"WorldTextId": "railway-put-train", "Text": "Let go on a station to put {train} there", "Name": "railway-put-train"},
