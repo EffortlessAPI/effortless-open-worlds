@@ -83,6 +83,8 @@ test('the world works out the job on its own clock, on every engine: promised by
       assert.deepEqual(are(t, 'TickedTooEarly'), [], engine);
       assert.deepEqual(are(t, 'ReadyToPay'), ['Pay'], engine);
       assert.deepEqual(are(t, 'ReadyToGo'), ['AnnsCar'], engine);
+      assert.deepEqual(are(t, 'LeftWaiting'), [], `${engine}: a finished car is not left waiting`);
+      assert.deepEqual(are(t, 'Furious'), [], `${engine}: Ann is no longer furious, though the car is late and Rosa has left it`);
     }
   } finally { app.stop(); }
 });
