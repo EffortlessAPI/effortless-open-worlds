@@ -45252,6 +45252,26 @@ effortless-open-worlds:manager-risk a effortless-open-worlds:WorldTexts ;
     effortless-open-worlds:worldTextId "manager-risk" ;
     effortless-open-worlds:text "At risk" .
 
+effortless-open-worlds:manager-late-dish a effortless-open-worlds:WorldTexts ;
+    erb:key "manager-late-dish" ;
+    effortless-open-worlds:worldTextId "manager-late-dish" ;
+    effortless-open-worlds:text "Late" .
+
+effortless-open-worlds:manager-col-left a effortless-open-worlds:WorldTexts ;
+    erb:key "manager-col-left" ;
+    effortless-open-worlds:worldTextId "manager-col-left" ;
+    effortless-open-worlds:text "Time left" .
+
+effortless-open-worlds:manager-left-minutes a effortless-open-worlds:WorldTexts ;
+    erb:key "manager-left-minutes" ;
+    effortless-open-worlds:worldTextId "manager-left-minutes" ;
+    effortless-open-worlds:text "{minutes} min left" .
+
+effortless-open-worlds:manager-over-minutes a effortless-open-worlds:WorldTexts ;
+    erb:key "manager-over-minutes" ;
+    effortless-open-worlds:worldTextId "manager-over-minutes" ;
+    effortless-open-worlds:text "{minutes} min over" .
+
 effortless-open-worlds:manager-call a effortless-open-worlds:WorldTexts ;
     erb:key "manager-call" ;
     effortless-open-worlds:worldTextId "manager-call" ;
