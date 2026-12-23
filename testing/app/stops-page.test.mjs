@@ -606,9 +606,9 @@ test('a text typed on a stop goes where the caret is, the colours stay under it,
     for (const [top, left] of [[0, 0], [1500, 120]]) {
       await page.run(`(() => { const a = document.getElementById('owl-text'); a.value = a.value.replace(/ZZ/g, ''); a.scrollTop = ${top}; a.scrollLeft = ${left}; a.dispatchEvent(new Event('scroll')); a.dispatchEvent(new Event('input')); })()`);
       await new Promise((r) => setTimeout(r, 300));
-      const [line, at, length] = await page.run(under(400, 300));
+      const [line, at, length] = await page.run(under(400, 420));
       const col = at < 0 ? length : at;   // a click past the end of a line puts the caret at its end
-      await page.click(400, 300);
+      await page.click(400, 420);
       // The engine is picked in the header of the stop's page, and this one reads its text again before the first key is pressed.
       await page.run(`window.dispatchEvent(new MessageEvent('message', { data: { type: 'erb-engine', engine: '${top ? 'typescript' : 'postgres'}' }, origin: location.origin }))`);
       await new Promise((r) => setTimeout(r, 1500));
