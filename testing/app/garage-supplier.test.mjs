@@ -32,6 +32,9 @@ test('the supplier stands right of the lot; Rosa is put there, walks to its coun
     const lot = await box('.lot'), vendor = await box('.vendor-front');
     assert.ok(vendor.l >= lot.r - 1, `the supplier is to the right of the lot (${vendor.l} >= ${lot.r})`);
     assert.equal(await page.run('window.garage.plan().vendors.map((v) => v.id).join()'), 'BrakeSupply');
+    // the list of what is not drawn lies over the right of the picture: it never covers the supplier
+    const aside = await page.run('(() => { const r = document.querySelector(".garage-carried"); if (!r || r.hidden) return null; const b = r.getBoundingClientRect(); return { l: b.left, r: b.right }; })()');
+    if (aside) assert.ok(aside.l >= vendor.r - 1 || aside.r <= vendor.l + 1, `the list of what is not drawn (${aside.l}..${aside.r}) does not cover the supplier (${vendor.l}..${vendor.r})`);
 
     // Put on the car, Rosa is at the car and fetching nothing.
     assert.equal(await page.run('window.garage.plan().mechanics.find((m) => m.id === "Rosa").fetching'), null);
