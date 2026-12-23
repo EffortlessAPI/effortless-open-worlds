@@ -250,12 +250,14 @@ function drawLines() {
       return { el, parent: p };
     });
     const bar = mk('path', { class: 'kin-line bar', 'data-family': f.key }, layers.lines);
+    // The bar's lit stretch (never the whole bar: a picked one's gold goes only between their drop and their parents' lines, not out to their siblings)
+    const barLit = mk('path', { class: 'kin-line bar-lit', 'data-family': f.key }, layers.lines);
     // A child's drop: stated when every one of its parent links here is, concluded when one is a rule's; dotted for a sibling who hangs here by their own link.
     const drops = f.children.map((c) => {
       const state = f.lines.filter((l) => l.child === c).every((l) => l.state === 'stated') ? 'stated' : 'concluded';
       return { el: mk('path', { class: `kin-line drop ${half.has(c) ? 'half' : state}`, 'data-child': c, 'data-family': f.key }, layers.lines), child: c };
     });
-    lineEls.push({ f, stubs, bar, drops });
+    lineEls.push({ f, stubs, bar, barLit, drops });
   }
   for (const c of plan.couples) {
     const both = c.ab && c.ba, state = [c.ab, c.ba].includes('concluded') ? 'concluded' : 'stated';
@@ -292,6 +294,7 @@ function paintLines() {
     const xs = [...ps.map((x) => x.p.x), ...cs.map((c) => c.p.x)];
     e.bar.setAttribute('d', `M${Math.min(...xs).toFixed(1)} ${barY.toFixed(1)}H${Math.max(...xs).toFixed(1)}`);
     e.bar.style.display = xs.length > 1 ? '' : 'none';
+    e.barY = barY; paintBarLit(e);
     for (const { d, p } of cs) d.el.setAttribute('d', `M${p.x.toFixed(1)} ${barY.toFixed(1)}V${(p.y - HEAD - 17 * PERSON - 4).toFixed(1)}`);
   }
 }
@@ -317,12 +320,23 @@ const Facts = factsBar({ tools: await loadTools(), words, view: () => view, pick
 // The picked one's lineage, as the world says it (the Lineage widget): their ancestors gold, grandparents marked, descendants green, and the tree's own
 // lines between the picked one and their ancestors lit.
 function lineageOf(id) { return (id && plan?.lineage[id]) || { ancestors: [], grandparents: [], descendants: [], grandchildren: [] }; }
+// The gold stretch of a family's bar: from the lit child's drop to the lit parents' lines, and no further.
+let litSet = new Set();
+function paintBarLit(e) {
+  if (!e.barLit) return;
+  const on = !!picked && e.f.parents.some((p) => litSet.has(p)) && e.f.children.some((c) => litSet.has(c));
+  e.barLit.classList.toggle('lit', on);
+  if (!on || e.barY === undefined) return;
+  const xs = [...e.f.parents.filter((p) => litSet.has(p)), ...e.f.children.filter((c) => litSet.has(c))].map((id) => at(id)?.x).filter((x) => x !== undefined);
+  if (xs.length) e.barLit.setAttribute('d', `M${Math.min(...xs).toFixed(1)} ${e.barY.toFixed(1)}H${Math.max(...xs).toFixed(1)}`);
+}
 function litLines() {
   const lin = lineageOf(picked), up = new Set([picked, ...lin.ancestors]);
+  litSet = up;
   for (const e of lineEls) {
     if (e.couple) continue;
     for (const s of e.stubs) s.el.classList.toggle('lit', !!picked && up.has(s.parent) && e.f.children.some((c) => up.has(c)));
-    e.bar.classList.toggle('lit', !!picked && e.f.parents.some((p) => up.has(p)) && e.f.children.some((c) => up.has(c)));
+    paintBarLit(e);
     for (const d of e.drops) d.el.classList.toggle('lit', !!picked && up.has(d.child) && e.f.parents.some((p) => up.has(p)));
   }
 }

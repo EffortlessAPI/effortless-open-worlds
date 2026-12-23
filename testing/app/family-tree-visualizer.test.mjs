@@ -75,6 +75,14 @@ test('The Linden Family: four generations, couples side by side, each child unde
     await page.until('window.familyTree.lit().ancestors.length === 5 && window.familyTree.lit().grandparents.length === 2', 'five ancestors lit');
     assert.deepEqual(await page.run('window.familyTree.lit()'), { ancestors: ['Ada', 'Bruno', 'Carla', 'Desmond', 'Ella'], grandparents: ['Carla', 'Desmond'], descendants: [], lines: await page.run('window.familyTree.lit().lines') });
     assert.ok((await page.run('window.familyTree.lit().lines')) >= 6, 'the tree\'s lines from Hugo up to Ada and Bruno are lit');
+    // The yellow stays on Hugo's own line (owner, 2026-12-23, watching the film): the bar over Ella, Finn and Gus is lit only between Ella's drop and her parents' lines, never
+    // out to Finn or Gus, who are not in Hugo's direct ancestry.
+    const litBars = await page.run('[...document.querySelectorAll(".kin-line.bar-lit.lit")].map((e) => e.getAttribute("d"))');
+    assert.ok(litBars.length >= 2, `a lit stretch of bar for each family on Hugo's line (${litBars})`);
+    const xOf = async (id) => (await page.run(`window.familyTree.at(${JSON.stringify(id)})`)).x;
+    const [finnX, gusX] = [await xOf('Finn'), await xOf('Gus')];
+    for (const d of litBars) { const m = /M([\d.]+) [\d.]+H([\d.]+)/.exec(d); assert.ok(m, d); assert.ok(Math.max(+m[1], +m[2]) < Math.min(finnX, gusX) - 10, `a lit bar (${d}) stops short of Finn (${finnX}) and Gus (${gusX})`); }
+    assert.equal(await page.run('document.querySelectorAll(".kin-line.drop.lit").length'), 3, 'a lit drop for each of Hugo, Ella and Carla, and none for Finn or Gus');
     assert.match(await page.run('document.getElementById("lineage").textContent'), /Hugo.*Ada.*Bruno.*Carla.*Desmond.*Ella/);
     // Hover draws the links among those drawn (the shared LinksOnHover widget): Hugo's mother, stated; an ancestor, concluded.
     await page.run('window.familyTree.point("Hugo")');

@@ -36,6 +36,7 @@ h1 { margin: 0; font-size: 1.35rem; }
 .kin-line.half { stroke-dasharray: 2 5; }
 .kin-line.lit { stroke: var(--gold); stroke-width: 5; filter: drop-shadow(0 0 4px rgb(242 176 30 / 0.8)); }
 .kin-line.lit.concluded { stroke-dasharray: 7 5; }
+.kin-line.bar-lit:not(.lit) { display: none; }
 .bond { fill: none; stroke: #d6336c; stroke-width: 3; stroke-linecap: round; }
 .bond.concluded { stroke: #0d7d6c; }
 .bond.one-way { stroke-dasharray: 6 5; }
