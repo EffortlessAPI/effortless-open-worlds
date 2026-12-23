@@ -314,13 +314,13 @@ function drawBallotBox() {
   mk('rect', { x: -14, y: -50, width: 28, height: 4, rx: 2, fill: '#0f2447' }, g);
   const t = mk('text', { class: 'ballot-words', y: -22 }, g); t.textContent = words('hall-ballot');
   mk('path', { d: 'M-8 -10l4 4l8 -9', stroke: '#fff', 'stroke-width': 2.4, fill: 'none', 'stroke-linecap': 'round' }, g);
-  // the polls' hours, on a plaque beside the box: the time left to the close, counting down (the world's own value), or that they have closed
+  // the polls' hours, on a plaque beside the box: the time they close, as a clock reads it (the world's own value; the board's footer is the one counting down)
   const hall = plan.capitols.find((c) => c.closesAt || c.closed);
   if (hall) {
     const closed = hall.closed, p = mk('g', { class: `polls${closed ? ' closed' : ''}`, 'data-polls': hall.id, transform: 'translate(40 -52)' }, g);
     mk('rect', { x: 0, y: 0, width: 150, height: 56, rx: 7 }, p);
-    const t = mk('text', { x: 75, y: 17 }, p); t.textContent = closed ? words('hall-polls-closed') : words('hall-polls-in');
-    const u = mk('text', { class: 'polls-digits', x: 75, y: 45, ...(closed ? {} : { 'data-countdown': hall.id }) }, p); u.textContent = closed ? hhmm(hall.closesAt) : fmtLeft(closeLeft(hall.id));
+    const t = mk('text', { x: 75, y: 17 }, p); t.textContent = closed ? words('hall-polls-closed') : words('hall-polls-open').replace('{time}', '').trim();
+    const u = mk('text', { class: 'polls-digits', x: 75, y: 45 }, p); u.textContent = clockWords(Date.parse(hall.closesAt));
     if (closed) mk('rect', { class: 'slot-shut', x: -14, y: -50, width: 28, height: 4, rx: 2 }, g);
     mk('title', {}, p).textContent = describe(hall.id);
   }

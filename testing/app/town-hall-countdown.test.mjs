@@ -1,4 +1,4 @@
-// The Town Hall counts down to the close of the polls, on the board's footer and on the plaque by the ballot box, from the world's own value (seconds until the polls close)
+// The Town Hall counts down to the close of the polls, on the board's footer (the street sign by the ballot box says the time they close, 3:00 PM), from the world's own value (seconds until the polls close)
 // and at the world clock's own speed, continuously between looks (owner, 2026-12-22: "the polls close in: 21 minutes ... counting down continuously throughout the video").
 // It also shows the state machine of a rule: while the race is open a rule is a draft; once the polls close with its champion behind, it has FAILED (a class the world concludes),
 // its notice is struck through and stamped, and it is never posted in the café's window. Whoever is elected is celebrated (fireworks and stars); whoever lost says LOST.
@@ -28,15 +28,15 @@ test('the countdown to the close runs down by itself, and a rule whose champion 
   try {
     await page.until('window.townHall?.plan() && document.querySelectorAll(".board-row").length === 2', 'the board');
     const digits = () => page.run('[...document.querySelectorAll("[data-countdown]")].map((e) => e.textContent)');
-    // stopped at two: an hour to go, on the board and on the plaque
-    assert.deepEqual(await digits(), ['1:00:00', '1:00:00']);
+    // stopped at two: an hour to go, on the board (the street sign has no digits that move)
+    assert.deepEqual(await digits(), ['1:00:00']);
     // running at 60 times: the digits fall by themselves, between looks, and both agree
     await edit(app, [{ op: 'clock', at: '2026-12-20T14:00:00Z', speed: 60, running: true }]);
     await page.until('document.querySelector("[data-countdown]")?.textContent !== "1:00:00"', 'the countdown moving');
     const first = await digits();
     await new Promise((r) => setTimeout(r, 1500));
     const second = await digits();
-    assert.equal(first[0], first[1], 'the board and the plaque say the same time');
+    assert.match(await page.run('document.querySelector(".polls").textContent'), /3:00 PM/, 'the street sign keeps saying when they close');
     assert.ok(seconds(second[0]) < seconds(first[0]), `counting down: ${first[0]} then ${second[0]}`);
     assert.match(await page.run('document.querySelector(".board-polls").textContent'), /^POLLS CLOSE IN /);
     // a race with a leader who champions nothing: Odile champions the rule; June gets the vote, and the polls close

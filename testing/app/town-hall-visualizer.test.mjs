@@ -73,7 +73,8 @@ test('Town Hall: the mayor and a councillor in the chamber, the board with the w
     // The polls close at three (the world's value), and the world square's clock is the world's: it says two.
     assert.equal(p.capitols[0].closed, false);
     assert.ok(String(p.capitols[0].closesAt).startsWith('2026-12-20T15:00:00'));
-    assert.match(await page.run('document.querySelector(".polls").textContent'), /POLLS CLOSE IN\s*1:00:00/);
+    assert.match(await page.run('document.querySelector(".polls").textContent'), /POLLS CLOSE\s*3:00 PM/, 'the street sign says when the polls close; the board is the one counting down');
+    assert.equal(await page.run('document.querySelectorAll(".polls [data-countdown]").length'), 0, 'the street sign does not count down');
     assert.equal(await page.run('document.querySelector(".square-clock .digital").textContent'), '2:00 PM');
     assert.deepEqual(p.carried, [], 'everything in this world is drawn');
     assert.ok(p.carriedKinds.some((k) => k.property === 'isFriendOf'), 'who is friends with whom is carried');
@@ -104,7 +105,7 @@ test('Town Hall: the mayor and a councillor in the chamber, the board with the w
     await clockAt(app, '2026-12-20T15:30:00Z');
     await page.until('window.townHall.plan().regulations[0].inForce === true && window.townHall.plan().capitols[0].closed === true', 'the rule in force, the polls closed');
     assert.match(await page.run('document.querySelector("[data-posted=\'CopperKettle|SidewalkRule\'] .stamp").textContent'), /IN FORCE/);
-    assert.match(await page.run('document.querySelector(".polls").textContent'), /POLLS CLOSED/);
+    assert.match(await page.run('document.querySelector(".polls").textContent'), /POLLS CLOSED\s*3:00 PM/);
     assert.match(await page.run('document.querySelector(".square-clock .digital").textContent'), /^3:3\d PM$/);
     await clockAt(app, '2026-12-20T14:30:00Z');
     await page.until('window.townHall.plan().regulations[0].inForce === false && window.townHall.plan().regulations[0].passed === false && !window.townHall.plan().candidates.some((c) => c.elected)', 'the polls open again: nobody elected, the rule a draft');
