@@ -81,7 +81,9 @@ test('a rider the ride keeps off, dropped on the car, stands beside it right ove
     await dragOnto(page, 'Max', 'Comet');
     await page.until(`['Ivy', 'Leo'].every((id) => window.fair.plan().people.find((p) => p.id === id).where === 'riding')`, 'Ivy and Leo riding');
     await page.until(`window.fair.plan().people.find((p) => p.id === 'Max').where === 'too-short' && !!document.querySelector('.turned-sign[data-turned="short"]')`, 'the world turns Max away, under a red sign');
-    await wait(200);                                                                 // (a frame or two: he is placed at once, not walked through the car)
+    // (dropped on the car, he is put on the ground at once, never walked through the car; since the Comet's check is 3 s (2026-12-23) the page may see
+    // him first in the line and then turned away, and he walks the few steps along the ground to his sign)
+    await page.until(`(() => { const a = window.fair.at('Max'); return a && Math.hypot(a.x - a.tx, a.y - a.ty) < 2; })()`, 'Max at his place beside the ride');
     const max = await rect(page, '.person[data-person="Max"] .hit'), sign = await rect(page, '.turned-sign[data-turned="short"] rect');
     assert.ok(Math.abs(max.x + max.w / 2 - (sign.x + sign.w / 2)) < sign.w / 2, `Max stands over his sign sideways (him ${Math.round(max.x + max.w / 2)}, sign ${Math.round(sign.x + sign.w / 2)})`);
     const gap = sign.y - (max.y + max.h);
