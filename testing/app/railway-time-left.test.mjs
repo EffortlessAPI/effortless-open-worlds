@@ -171,3 +171,18 @@ test('beside the Railway, the graph\'s list of what follows and the notes under 
     assert.match(note, /time left \d+(?::\d{2}){1,2}/, `the notes under the picture say it as a clock reads it: "${note}"`);
   } finally { await page.close(); await app.stop(); }
 });
+
+test('the station clock is never drawn without its time: drawn again (a change of the world, a new size), it tells the time at once', { timeout: 300000 }, async () => {
+  // (take 8: a frame of the film caught the clock's plate empty just after the picture was drawn again: its digits were written at the next frame)
+  const app = await startApp({ port: 44157, env: { RULEBOOK_PATH: dayOne('railway-clock-drawn-') } });
+  const page = await openPage('http://127.0.0.1:44157/railway/', { timeoutMs: 30000 });
+  try {
+    await page.size(1500, 900);
+    await page.until('!!document.querySelector("#station-clock .station-clock-digits")?.textContent', 'the station clock');
+    await page.run(`window.__emptyClock = []; new MutationObserver((ms) => { for (const m of ms) for (const n of m.addedNodes) for (const d of [n, ...(n.querySelectorAll?.('.station-clock-digits') ?? [])]) if (d.classList?.contains('station-clock-digits') && !d.textContent) window.__emptyClock.push(Date.now()); }).observe(document.getElementById('railway'), { childList: true, subtree: true }); true`);
+    for (let i = 0; i < 3; i++) { await page.run(`window.dispatchEvent(new Event('resize')); true`); await new Promise((r) => setTimeout(r, 900)); }
+    await app.api('POST', '/api/world/edit', { ops: [{ op: 'rule', rule: 'symmetric', on: true }] });
+    await page.until('document.querySelectorAll(".track[data-one-way=yes]").length === 0', 'drawn again for the change');
+    assert.deepEqual(await page.run('window.__emptyClock'), [], 'every time the clock was drawn, it told the time');
+  } finally { await page.close(); await app.stop(); }
+});

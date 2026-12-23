@@ -542,6 +542,8 @@ function drawStationClock() {
   mk('path', { d: 'M-7 -36L0 -45L7 -36Z', fill: '#2b3744' }, g);
   mk('circle', { r: 35.2, fill: 'none', stroke: '#c9a44e', 'stroke-width': 1.6 }, g);
   clockEls = clockFace(mk, g, { r: 32, digitsClass: 'station-clock-digits', faceClass: 'station-clock-face' });
+  // (set to the time as it is made, never left for the next frame: a frame of the film caught the plate empty)
+  const now = worldNowOf(view.clock, readAt); if (now) paintClockFace(clockEls, now, clockTime(now));
   mk('title', {}, g).textContent = words('railway-clock-title');
 }
 
