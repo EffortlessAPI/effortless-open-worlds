@@ -408,3 +408,64 @@ turn". What differs from the design above:
    hold a premise that reads the clock. The Fair opens step by step (no turns) and becomes a tables world at its first drop. Every
    other world is untouched. Acceptable?
 4. **Leaving a line takes the turn back** (it never happened), rather than a seventh stage, "left the line". Good?
+
+## A ride's height limits have a history (design, 2026-12-22; waits on a publish of rulebook-to-ontology)
+
+Found filming the Max film: a turn's "too short" was worked out from the ride's `minHeight` as it is NOW. Max's 15:00 turn on the Comet
+was turned away (104 against 120); when the Comet's minimum was changed to 100 later, the same turn became "done", "Max has ridden the
+Comet" followed and "Rode The Comet" went up over him. The past was rewritten. The owner's decision (option A): the board's changes are
+facts with a time, and every turn is checked against the board in force at its own check (`checkDoneAt`).
+
+**What is stated.** A ride's limits are its **height boards**, each an individual of the class `HeightBoard` ("Height board"):
+`Comet hasBoard CometBoard` (stated from the ride, so the Inverse rule is not needed for it; `isBoardOf` is its inverse, for the board's
+card), `minHeight` and `maxHeight` (now of `HeightBoard`; a ride states neither any more), `inForceFrom` and, once a later board replaces
+it, `inForceUntil` (datetimes). The Family Fair states each ride's opening board in force from 09:00 (before the afternoon), with no end.
+
+**What is worked out.** A turn reaches its ride's boards in one hop by a plain chain, `hasRideBoard` = `isTurnOn` then `hasBoard`. The
+board in force at its check is the boards begun by then less the boards over by then, so the limits are:
+
+| Value | Formula |
+|---|---|
+| `rideMinCm` (Turn) | `=SUM({{hasRideBoard.minHeight}}, {{hasRideBoard.inForceFrom}} <= {{checkDoneAt}}) - SUM({{hasRideBoard.minHeight}}, {{hasRideBoard.inForceUntil}} <= {{checkDoneAt}})` |
+| `rideMaxCm` (Turn) | the same over `maxHeight` |
+| `minHeightNow`, `maxHeightNow` (Ride) | the same over `hasBoard`, against `NOW()`: what the height post draws |
+| `heightBoards` (Ride) | `=COUNT({{hasBoard}})` |
+
+0 when no board is in force (an unknown limit: "an unknown height is not too short", unchanged), never blank (a SUM reads the facts in
+hand), and a board with no maximum adds nothing to the maximum. `isTooShort`, `fitsTheRide`, `stage` and everything after them are
+unchanged and read these. A board's interval is half-open: at the instant one ends and the next begins, the next is in force.
+
+**The platform change this needs.** A derived value could not say "the boards in force at the check": a SUM along a link read every
+link that holds, and a value read along a link had to be a number (the tool refused `inForceFrom` along `hasRideBoard` by name). So
+rulebook-to-ontology now takes **conditions on an aggregation along a link**: `SUM({{link.p}}, {{link.q}} <= {{r}})`, `COUNT({{link}},
+{{link.q}} > NOW())`, each a comparison of a value at the far end with the individual's own value, the world's now or a number; times
+by `DATETIME_DIFF`, numbers by value, a blank on either side meets none. Each condition is a yes/no field of the link's rows
+(`InForceFromAtMostCheckDoneAt`), each aggregation a field named for the value that reads it (`RideMinCmSum1`, kept under Postgres's 63
+characters). Written in Versioned-Stable-SSoTme-Tools (`tests/test_counted_where.py`), not yet published: publishing needs the owner's
+yes. Every existing formula's tables are byte for byte as before.
+
+**The gesture.** Changing the minimum (or maximum) on a ride's card or its height post in the Fair is one change, said as the facts it
+is: a new board (`fair-board-label`, "{ride}'s height board, from {time}"), `isA HeightBoard`, `<ride> hasBoard` it, `inForceFrom` the
+world's now to the second, its `minHeight` (and the limit it does not change, copied from the board in force), and the board in force
+`inForceUntil` the same instant. No new op: `join`, `state` with `subjectNamed` and `objectNamed`. The Fair's terms come from its
+catalog widget (the ride's `minHeightNow` for the post, the board's kinds for the gesture), never from its code.
+
+**The picture and the Dashboard.** The post draws `minHeightNow` / `maxHeightNow`. The Dashboard's ride row lists its boards (each from,
+until, its limits, oldest first), and a turn's row says the limits it was checked against (`rideMinCm`, `rideMaxCm`, each marked).
+
+**What else changes.** The Fair holds 14 individuals with its three boards (11 before), past `step-by-step-reasoning-up-to` (12): it is
+reasoned from its tables from the opening, not from its first turn (a question for the owner below). `world-files.test.mjs`'s cap
+for the Fair goes to 14. A saved version of the Fair keeps its own rows, formulas included: its ride-level limits and the old
+`rideMinCm` are its own words, valid as before, so `upgrades.mjs` gets no entry (the platform renamed nothing). The Property chain off
+takes a turn's boards away with every other chain, so every turn fits: a demonstration, like Transitive off.
+
+**Tests.** `testing/app/fair-board-history.test.mjs` (the exact scenario: Max turned away at 15:00:10; at 15:05 the Comet's board
+becomes 100 from now; his first turn is still turned away and too short, he has not ridden the Comet; he joins at 15:06, fits, rides,
+has ridden it; the three engines agree cell for cell). On today's code it fails at the change (no `HeightBoard`), and with today's
+gesture (the ride's own minimum restated) Max's first turn becomes `done`; with the tool's change laid into `app/platform/` and the
+board world it passes on all three engines (verified 2026-12-22, not yet committed: it waits on the publish). Then
+`fair-board-gesture.test.mjs` (browser: the card's minimum states a new board, the post draws 100), and every Fair test again.
+
+Question for the owner: **the Fair's opening is no longer step by step** (14 individuals past 12). The other way keeps 11: the ride
+states its opening limits as today, and a board is only a later change (`rideMinCm` = the board in force if one has begun by the check,
+else the ride's own); it is one more formula, and editing the ride's own minimum on its card would still rewrite the past.
