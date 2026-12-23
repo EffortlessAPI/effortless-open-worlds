@@ -20,11 +20,13 @@
     { "id": "visitingUntil", "label": "visiting hours end", "kind": "value", "datatype": "datetime", "single": true },
     { "id": "isOpenNow", "label": "is open for visits now", "kind": "value", "datatype": "boolean", "single": true, "formula": "=AND(DATETIME_DIFF(NOW(), {{visitingFrom}}, \"seconds\") >= 0, DATETIME_DIFF({{visitingUntil}}, NOW(), \"seconds\") > 0)" },
     { "id": "isDescendantOf", "label": "is a descendant of", "kind": "link" },
-    { "id": "oldestAncestorBornIn", "label": "oldest ancestor born in", "kind": "value", "datatype": "integer", "single": true, "formula": "=MIN({{isDescendantOf.bornIn}})" }
+    { "id": "oldestAncestorBornIn", "label": "oldest ancestor born in", "kind": "value", "datatype": "integer", "single": true, "formula": "=MIN({{isDescendantOf.bornIn}})" },
+    { "id": "isAuntOrUncleOf", "label": "is an aunt or uncle of", "kind": "link" }
   ],
   "axioms": [
     { "id": "inverse:isDescendantOf", "kind": "inverse", "property": "isDescendantOf", "first": "isAncestorOf" },
-    { "id": "inverse:isAncestorOf", "kind": "inverse", "property": "isAncestorOf", "first": "isDescendantOf" }
+    { "id": "inverse:isAncestorOf", "kind": "inverse", "property": "isAncestorOf", "first": "isDescendantOf" },
+    { "id": "chain:isAuntOrUncleOf", "kind": "chain", "property": "isAuntOrUncleOf", "first": "isSiblingOf", "second": "isParentOf" }
   ],
   "individuals": [
     { "id": "Ada", "label": "Ada", "name": "Ada Linden", "portrait": { "face": { "age": "elder", "hair": "bun", "hairColor": "#d9d9d9", "skin": "#f2c7a5", "shirt": "#8a4f9e", "glasses": true } } },
@@ -91,7 +93,7 @@
   "rules": { "inverse": true, "symmetric": true, "chain": true, "domain": true, "disjoint": true, "subproperty": true, "transitive": true, "subclass": true },
   "uses": {
     "isAncestorOf": false, "bornIn": true, "isPetOf": true, "livesIn": true, "isVisiting": true, "visitingFrom": true, "visitingUntil": true,
-    "isOpenNow": true, "isDescendantOf": true, "oldestAncestorBornIn": true
+    "isOpenNow": true, "isDescendantOf": true, "oldestAncestorBornIn": true, "isAuntOrUncleOf": true
   },
   "settings": { "BigSchoolMinSize": 3, "BigSchoolIsOn": false, "BigSchoolStudentIsOn": false, "EmptyBuildingIsOn": false, "ClockInstant": "2026-12-21T08:00:00Z", "ClockSetAt": "2026-12-21T08:00:00Z", "ClockIsRunning": false, "ClockSpeed": 1 },
   "views": ["FamilyTree", "FamilyMap", "Graph", "OntologyEditor", "Docs"],
