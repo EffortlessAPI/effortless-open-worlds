@@ -76,8 +76,8 @@ test('The Corner Kitchen: each cook at a stove with what the chains say they nee
     await page.until('!document.getElementById("late").hidden', 'the late banner');
     assert.deepEqual(await page.run('window.kitchen.lateNow()'), ['GreenAcre']);
     assert.deepEqual(await page.run('window.kitchen.atRisk()'), ['Eggs', 'Mara', 'PlumTart', 'TomatoSoup', 'Tomatoes']);
-    assert.match(await page.run('document.querySelector("#late .late-row[data-supplier=GreenAcre] .late-words").textContent'), /Green Acre Farm.*5:30 pm.*10 minutes late.*Tomato soup.*Plum tart.*Mara/);
-    assert.equal(await page.run('document.querySelector(".van[data-supplier=GreenAcre] .van-sign-due").textContent'), 'due 5:30 pm');
+    assert.match(await page.run('document.querySelector("#late .late-row[data-supplier=GreenAcre] .late-words").textContent'), /Green Acre Farm.*5:30 PM.*10 minutes late.*Tomato soup.*Plum tart.*Mara/);
+    assert.equal(await page.run('document.querySelector(".van[data-supplier=GreenAcre] .van-sign-due").textContent'), 'due 5:30 PM');
     assert.equal(await page.run('document.querySelector(".van[data-supplier=GreenAcre] .van-sign-state").textContent'), '10 min late');
     assert.equal(await page.run('document.querySelector(".van[data-supplier=CrumbBakery] .van-sign-state").textContent'), '20 min to go');
     await new Promise((r) => setTimeout(r, 600));
@@ -221,7 +221,7 @@ test('the plan reads only the terms the catalog binds: other terms, other drawin
   };
   const roles = (r) => ({ roles: r });
   const bindings = { Stove: roles({ cook: 'Baker', chef: 'Boss', lineCook: 'Hand', cooks: 'makes', station: 'at', needsIngredient: 'wants', reliesOn: 'trusts' }),
-    Pass: roles({ dish: 'Plate', soup: 'Broth', main: 'Big', dessert: 'Sweet', table: 'for', cookedBy: 'madeBy', needs: 'uses', dependsOn: 'relies', served: 'by', takes: 'takes', secondsPast: 'spast', pastServe: 'past' }),
+    Pass: roles({ dish: 'Plate', soup: 'Broth', main: 'Big', dessert: 'Sweet', table: 'for', cookedBy: 'madeBy', needs: 'uses', dependsOn: 'relies', served: 'by', done: 'ate', takes: 'takes', secondsPast: 'spast', pastServe: 'past' }),
     Pantry: roles({ ingredient: 'Spice', comesFrom: 'from' }), DeliveryDoor: roles({ supplier: 'Source', farm: 'Field', bakery: 'Oven', supplies: 'gives' }),
     DeliveryClock: roles({ due: 'due', arrived: 'here', secondsLate: 'secs', minutesLate: 'mins', pastDue: 'past', window: 'span', soon: 'Near', departed: 'Gone', nearDue: 'closing', hasLeft: 'gone', called: 'phoned', late: 'Tardy', atRisk: 'Shaky', worried: 'Anxious', warned: 'Heads', nervous: 'Edgy' }) };
   view.isA.push({ individual: 'Mine', class: 'Tardy' }, { individual: 'Stew', class: 'Shaky' });

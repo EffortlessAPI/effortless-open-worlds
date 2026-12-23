@@ -44,6 +44,11 @@ test('at risk is yellow inside the warning window and late is red after it; tick
     assert.ok((await app.api('GET', '/api/world')).values.some((v) => v.individual === 'GreenAcre' && v.property === 'wasCalled' && String(v.value) === 'true'), 'stated in the world');
     await at('17:40');   // ten minutes late: red
     assert.equal((await ticket('PlumTart')).cls, 'at-risk'); assert.equal((await ticket('PlumTart')).stamp, 'LATE');
+    // a dish that has been served is out: its ticket says so, and stops counting
+    await app.api('POST', '/api/world/edit', { ops: [{ op: 'state', subject: 'RoastChicken', property: 'wasServed', value: true }] });
+    await new Promise((r) => setTimeout(r, 3500));
+    assert.equal((await ticket('RoastChicken')).left, 'served');
+    assert.equal(await page.run(`document.querySelector('.dish[data-dish=RoastChicken]').classList.contains('served')`), true);
     await at('19:05');   // five minutes past the table's time
     const over = await ticket('PlumTart');
     assert.equal(over.left, '5 min over'); assert.equal(over.over, true);

@@ -28,3 +28,6 @@ tr.late { background: #fdeef0; } tr.warned { background: #fff8e1; } tr.over td.l
 .delivery.soon { border-color: #f2b01e; background: #fff8e1; }
 h2 .gear { margin-left: 10px; font-size: 13px; font-weight: 700; color: #1f4f8a; background: #fff; border: 1.5px solid #9fb2c6; border-radius: 8px; padding: 3px 10px; text-decoration: none; cursor: pointer; }
 h2 .gear:hover { background: #1f4f8a; color: #fff; }
+
+tr.served td.status { color: #3b4652; font-weight: 700; } tr.served { color: #8a96a3; }
+html.in-frame body { zoom: 1.35; }

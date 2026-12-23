@@ -22,6 +22,7 @@ import { picking, pencils } from '../street/scene/pick.js';
 import { unknownsInto } from '../street/widgets/unknowns.js';
 import { kitchenPlan } from './plan.js';
 import { worldNowOf, clockFace, paintClockFace } from '../street/scene/clock.js';
+import { clockTime } from '../time-words.js';
 
 const $ = (id) => document.getElementById(id);
 const engine = () => new URLSearchParams(location.search).get('backend') || '';
@@ -517,7 +518,8 @@ function describe(id) {
 }
 
 // ------------------------------------------------------------------------------------------------ a supplier that is late, and what is at risk
-const timeOf = (iso) => new Date(iso).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'UTC' }).toLowerCase();
+// (a time as a person reads it: the app's one way of writing one, a 12-hour clock, ../time-words.js)
+const timeOf = (iso) => clockTime(iso, { seconds: false });
 const minutesAhead = (s) => Math.max(1, Math.ceil(-s.secondsLate / 60));
 // What the world says of each van, in words on its sign: when it is due, and on its way (minutes to go), late (minutes late) or arrived.
 const callSeen = new Map();
@@ -585,8 +587,9 @@ function applyLate() {
     const left = t.g.querySelector('.ticket-left');
     if (left) {
       const mins = d.secondsPast == null ? null : Math.ceil(-d.secondsPast / 60);
-      left.textContent = mins == null ? '' : mins >= 0 ? words('kitchen-left', { minutes: mins }) : words('kitchen-over', { minutes: -mins });
-      left.classList.toggle('over', !!d.pastServe);
+      left.textContent = d.served ? words('kitchen-served') : mins == null ? '' : mins >= 0 ? words('kitchen-left', { minutes: mins }) : words('kitchen-over', { minutes: -mins });
+      left.classList.toggle('over', !!d.pastServe && !d.served);
+      t.g.classList.toggle('served', !!d.served);
     }
   }
   // the badges and ingredients on a ticket that bring the risk, red too

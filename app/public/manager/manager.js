@@ -13,11 +13,11 @@ desk('Manager', ({ plan, words, labelOf, edit, $ }) => {
     ? `<thead><tr><th>${esc(words('manager-col-table'))}</th><th>${esc(words('manager-col-dish'))}</th><th>${esc(words('manager-col-cook'))}</th><th>${esc(words('manager-col-left'))}</th><th>${esc(words('manager-col-status'))}</th></tr></thead><tbody>`
       + rows.map((d) => {
         const mins = d.secondsPast == null ? null : Math.ceil(-d.secondsPast / 60);
-        const level = d.atRisk ? 'late' : d.warned ? 'warned' : 'ok';
-        return `<tr data-dish="${esc(d.id)}" class="${level}${d.pastServe ? ' over' : ''}"><td>${esc(d.table ?? '')}</td><td>${esc(d.label)}</td>`
+        const level = d.served ? 'served' : d.atRisk ? 'late' : d.warned ? 'warned' : 'ok';
+        return `<tr data-dish="${esc(d.id)}" class="${level}${d.pastServe && !d.served ? ' over' : ''}"><td>${esc(d.table ?? '')}</td><td>${esc(d.label)}</td>`
           + `<td>${esc(d.cookedBy.length ? d.cookedBy.map(labelOf).join(', ') : words('manager-no-cook'))}</td>`
-          + `<td class="left">${esc(mins == null ? '' : mins >= 0 ? words('manager-left-minutes', { minutes: mins }) : words('manager-over-minutes', { minutes: -mins }))}</td>`
-          + `<td class="status">${esc(words(d.atRisk ? 'manager-late-dish' : d.warned ? 'manager-risk' : 'manager-ok'))}</td></tr>`; }).join('') + '</tbody>'
+          + `<td class="left">${esc(d.served ? '' : mins == null ? '' : mins >= 0 ? words('manager-left-minutes', { minutes: mins }) : words('manager-over-minutes', { minutes: -mins }))}</td>`
+          + `<td class="status">${esc(words(d.served ? 'manager-served' : d.atRisk ? 'manager-late-dish' : d.warned ? 'manager-risk' : 'manager-ok'))}</td></tr>`; }).join('') + '</tbody>'
     : `<tbody><tr><td>${esc(words('manager-none'))}</td></tr></tbody>`;
   // each delivery in progress (or done) on the delivery workflow: its five states with the one it is in lit; the workflow itself is designed on its own page (the gear)
   const STAGES = ['ahead', 'soon', 'late', 'arrived', 'left'];

@@ -2710,6 +2710,16 @@
       "pastServe=isPastServe"
     ],
     [
+      "Pass",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#wasServed"
+    ],
+    [
+      "Pass",
+      "binds",
+      "done=wasServed"
+    ],
+    [
       "Pantry",
       "isA",
       "Widget"

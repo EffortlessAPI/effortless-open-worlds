@@ -193,3 +193,8 @@ html.in-frame #message:empty { display: none; }
 .van-sign.calling .van-sign-due, .van-sign.answered .van-sign-due { font-size: 13px; fill: #1f4f8a; }
 .van-sign.answered .van-sign-state { fill: #1f4f8a; font-size: 13px; }
 @keyframes ring { from { transform: rotate(-1.2deg); } to { transform: rotate(1.2deg); } }
+
+/* a dish that has been served has gone out: its ticket stays on the pass, quiet */
+.dish.served { opacity: 0.55; }
+.dish.served .stamp { opacity: 0; }
+.ticket text.ticket-left.over { }
