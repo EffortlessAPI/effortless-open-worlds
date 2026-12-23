@@ -773,7 +773,10 @@
       // in the lists): its formula on hover, the explainer's mark on the value, a yes or no in words.
       ...V.values.filter((v) => isDefined(v.property) && v.derived).map((v) => {
         const s = String(v.individual), p = kind('value').find((x) => x.Property === v.property), shown = p?.boolean ? T(String(v.value) === 'true' ? 'derived-yes' : 'derived-no') : String(v.value);
-        return { sort: `${nameOf(s)} ${v.words} ${shown}`, html: `<li data-derived="${esc(v.property)}" data-light="who:${esc(s)}" title="${esc(T('derived-title', { formula: p?.formula ?? '' }))}">${dag(v.at, v.at?.field, triple(nameOf(s), v.words, shown, s, null))}${whyIcon(v.at, v.at?.field)}<span class="by">${esc(T('derived-tag'))}</span></li>` };
+        // (a count of seconds from NOW() counts down here too, as a clock reads it: the same count as a card's, CD.countsDown)
+        const count = p?.number && CD.countsDown(p.formula) && /^\d+$/.test(shown) ? counted(`${s}|${v.property}`, shown) : null;
+        const said = count ? triple(nameOf(s), v.words, CD.clockText(count.n), s, null).replace(esc(CD.clockText(count.n)), `<span class="count-down" data-key="${esc(`${s}|${v.property}`)}" data-left="${count.from}" data-seconds="${count.n}">${CD.clockText(count.n)}</span>`) : triple(nameOf(s), v.words, shown, s, null);
+        return { sort: `${nameOf(s)} ${v.words}`, html: `<li data-derived="${esc(v.property)}" data-light="who:${esc(s)}" title="${esc(T('derived-title', { formula: p?.formula ?? '' }))}">${dag(v.at, v.at?.field, said)}${whyIcon(v.at, v.at?.field)}<span class="by">${esc(T('derived-tag'))}</span></li>` };
       }),
     ].sort(alpha).map((x) => x.html);
     // The facts that are on, above what follows from them: every stated fact that holds, as a sentence (hover: it is stated): a link,
@@ -1410,7 +1413,7 @@
       const label = esc(`${row.label} ${p.Wording}`);
       // A value worked out by a formula is the world's to compute: shown as computed (its formula on hover, the explainer's mark), never a box to type in.
       if (p.formula) {
-        if (!isBlank(value)) lineIn(p.Property, p.Wording).push(`<span class="chip concluded derived" data-derived="${esc(p.Property)}" title="${esc(T('derived-title', { formula: p.formula }))}">${dag(at, at?.field, p.number && CD.countsDown(p.formula) && /^\d+$/.test(String(value)) ? (() => { const { from, n } = counted(`${id}|${p.Property}`, value); return `<span class="count-down" data-key="${esc(`${id}|${p.Property}`)}" data-left="${from}" data-seconds="${n}">${CD.clockText(n)}</span>`; })() : esc(p.boolean ? T(String(value) === 'true' ? 'derived-yes' : 'derived-no') : String(value)))}<small>${esc(T('derived-tag'))}</small>${whyIcon(at, at?.field)}</span>`);
+        if (!isBlank(value)) lineIn(p.Property, p.Wording).push(`<span class="chip concluded derived" data-derived="${esc(p.Property)}" title="${esc(T('derived-title', { formula: p.formula }))}">${dag(at, at?.field, p.number && CD.countsDown(p.formula) && /^\d+$/.test(String(value)) ? (() => { const { from, n } = counted(`${id}|${p.Property}`, value); return `<span class="count-down" data-key="${esc(`${id}|${p.Property}`)}" data-left="${from}" data-seconds="${n}">${CD.clockText(n)}</span>`; })() : esc(p.boolean ? T(String(value) === 'true' ? 'derived-yes' : 'derived-no') : timeOfDay(p, value)))}<small>${esc(T('derived-tag'))}</small>${whyIcon(at, at?.field)}</span>`);
         continue;
       }
       // A yes/no value is a tick box: ticked it is stated true, cleared it is taken back.

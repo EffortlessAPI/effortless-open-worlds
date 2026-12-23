@@ -153,3 +153,21 @@ test('the depot stands in the meadow clear of every station and the river, and t
     assert.ok(at.tag && at.tag.b <= at.height, `Old Bess's tag in the depot is inside the picture (${JSON.stringify(at.tag)}, the picture's foot at ${at.height})`);
   } finally { await page.close(); await app.stop(); }
 });
+
+test('beside the Railway, the graph\'s list of what follows and the notes under the picture say the time left as a clock reads it, the list counting it down', { timeout: 300000 }, async () => {
+  // (take 8's first scene: with the graph beside the picture, its list said "Valley Flyer time left 5523" and the notes "time left 5533": seconds, standing still)
+  const app = await startApp({ port: 44156, env: { RULEBOOK_PATH: dayOne('railway-time-left-graph-') } });
+  const page = await openPage('http://127.0.0.1:44156/?stop=Railway', { timeoutMs: 30000 });
+  try {
+    await page.size(1800, 979);
+    await app.api('POST', '/api/world/edit', { ops: [...RULES.map((rule) => ({ op: 'rule', rule, on: true })), { op: 'clock', at: '2026-12-21T08:15:00Z', running: true, speed: 10 }] });
+    if (await page.run(`document.body.dataset.max === 'left'`)) await page.run(`document.querySelector('#stop-left .max').click(); true`);
+    const LIST = `[...document.querySelectorAll('iframe')].map((f) => f.contentDocument?.querySelector('li[data-derived="timeLeft"] .count-down')).find(Boolean)`;
+    await page.until(`!!(${LIST})`, 'the time left counting in the graph\'s list beside the picture', 40000);
+    const seen = [];
+    for (let i = 0; i < 15; i++) { const t = await page.run(`(${LIST})?.textContent ?? ''`); assert.match(t, /^\d+(?::\d{2}){1,2}$/, `the list says it as a clock reads it: "${t}"`); seen.push(seconds(t)); await new Promise((r) => setTimeout(r, 200)); }
+    assert.ok(seen.at(-1) < seen[0] && seen.every((v, i) => !i || v <= seen[i - 1]), `it counts down, never up: ${seen.join(', ')}`);
+    const note = await page.run(`[...document.getElementById('stop-editor').contentDocument.querySelectorAll('main *')].map((el) => el.textContent).find((t) => /^\\s*time left /.test(t ?? '')) ?? [...document.getElementById('stop-editor').contentDocument.querySelectorAll('main li, main span, main div')].map((el) => el.textContent).find((t) => /time left/.test(t) && t.length < 60) ?? ''`);
+    assert.match(note, /time left \d+(?::\d{2}){1,2}/, `the notes under the picture say it as a clock reads it: "${note}"`);
+  } finally { await page.close(); await app.stop(); }
+});
