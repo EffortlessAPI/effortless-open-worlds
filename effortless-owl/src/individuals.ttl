@@ -45120,12 +45120,12 @@ effortless-open-worlds:kitchen-van-late a effortless-open-worlds:WorldTexts ;
 effortless-open-worlds:deliveries-title a effortless-open-worlds:WorldTexts ;
     erb:key "deliveries-title" ;
     effortless-open-worlds:worldTextId "deliveries-title" ;
-    effortless-open-worlds:text "Deliveries" .
+    effortless-open-worlds:text "Delivery workflow" .
 
 effortless-open-worlds:deliveries-lede a effortless-open-worlds:WorldTexts ;
     erb:key "deliveries-lede" ;
     effortless-open-worlds:worldTextId "deliveries-lede" ;
-    effortless-open-worlds:text "Every delivery is a small state machine on the world's clock: on its way, due soon, past due, arrived, left. The clock moves it along, and somebody says it arrived and that it left. How soon due soon starts is the world's own value, and it is changed here." .
+    effortless-open-worlds:text "The process every delivery follows in this kitchen: its states, and what moves a delivery from one to the next. The clock moves it on, and somebody says it arrived. A move changed here changes it for every delivery; where each delivery is right now is on the manager's board." .
 
 effortless-open-worlds:deliveries-state-ahead a effortless-open-worlds:WorldTexts ;
     erb:key "deliveries-state-ahead" ;
@@ -45201,6 +45201,26 @@ effortless-open-worlds:deliveries-none a effortless-open-worlds:WorldTexts ;
     erb:key "deliveries-none" ;
     effortless-open-worlds:worldTextId "deliveries-none" ;
     effortless-open-worlds:text "This world has no deliveries." .
+
+effortless-open-worlds:deliveries-move-early a effortless-open-worlds:WorldTexts ;
+    erb:key "deliveries-move-early" ;
+    effortless-open-worlds:worldTextId "deliveries-move-early" ;
+    effortless-open-worlds:text "somebody says it arrived before its due time" .
+
+effortless-open-worlds:deliveries-every a effortless-open-worlds:WorldTexts ;
+    erb:key "deliveries-every" ;
+    effortless-open-worlds:worldTextId "deliveries-every" ;
+    effortless-open-worlds:text "Changed here, a move changes for every delivery." .
+
+effortless-open-worlds:manager-workflow a effortless-open-worlds:WorldTexts ;
+    erb:key "manager-workflow" ;
+    effortless-open-worlds:worldTextId "manager-workflow" ;
+    effortless-open-worlds:text "Delivery workflow" .
+
+effortless-open-worlds:manager-workflow-title a effortless-open-worlds:WorldTexts ;
+    erb:key "manager-workflow-title" ;
+    effortless-open-worlds:worldTextId "manager-workflow-title" ;
+    effortless-open-worlds:text "The process every delivery follows: open it to see and change it" .
 
 effortless-open-worlds:manager-title a effortless-open-worlds:WorldTexts ;
     erb:key "manager-title" ;

@@ -14680,10 +14680,10 @@ INSERT INTO world_texts (world_text_id, text)
 VALUES ('kitchen-van-late', '{minutes} min late') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
-VALUES ('deliveries-title', 'Deliveries') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('deliveries-title', 'Delivery workflow') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
-VALUES ('deliveries-lede', 'Every delivery is a small state machine on the world''s clock: on its way, due soon, past due, arrived, left. The clock moves it along, and somebody says it arrived and that it left. How soon due soon starts is the world''s own value, and it is changed here.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('deliveries-lede', 'The process every delivery follows in this kitchen: its states, and what moves a delivery from one to the next. The clock moves it on, and somebody says it arrived. A move changed here changes it for every delivery; where each delivery is right now is on the manager''s board.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('deliveries-state-ahead', 'On its way') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -14729,6 +14729,18 @@ VALUES ('deliveries-due', 'due {time}') ON CONFLICT (world_text_id) DO UPDATE SE
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('deliveries-none', 'This world has no deliveries.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('deliveries-move-early', 'somebody says it arrived before its due time') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('deliveries-every', 'Changed here, a move changes for every delivery.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('manager-workflow', 'Delivery workflow') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('manager-workflow-title', 'The process every delivery follows: open it to see and change it') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('manager-title', 'Service desk') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
