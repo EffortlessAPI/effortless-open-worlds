@@ -5159,6 +5159,7 @@
       {"WorldTextId": "numbers-title", "Text": "The world in numbers", "Name": "numbers-title"},
       {"WorldTextId": "add-fact-title", "Text": "State a fact", "Name": "add-fact-title"},
       {"WorldTextId": "another-kind-of-fact", "Text": "another kind of fact", "Name": "another-kind-of-fact"},
+      {"WorldTextId": "classes-more", "Text": "+{n} more", "Name": "classes-more"},
       {"WorldTextId": "add-property-title", "Text": "Add a property", "Name": "add-property-title"},
       {"WorldTextId": "add-property-name", "Text": "name it, like favorite color", "Name": "add-property-name"},
       {"WorldTextId": "add-property-text", "Text": "text", "Name": "add-property-text"},
