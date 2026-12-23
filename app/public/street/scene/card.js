@@ -59,7 +59,7 @@ export function cardPopup({ engine, onChanged = () => {}, keepOpenOn = null }) {
   }
   // The card is whole (owner, 2026-12-22: "a card is always whole on screen"): it is as tall as what it shows (title to last row), up to the room the visible
   // frame has; where even that is not enough, its page is scaled down to the room, so the title and every row stay in view and nothing is scrolled out of sight.
-  let fitting = null;
+  let fitting = null, seen = { whole: 0, tall: Infinity };      // (the scales this card was seen whole at and too tall at, while it is shown: fit)
   function fit() {
     if (!pop || pop.hidden || !frame) return;
     let d = null, dlg = null;
@@ -73,9 +73,18 @@ export function cardPopup({ engine, onChanged = () => {}, keepOpenOn = null }) {
     const content = Math.ceil(Math.max(0, ...[...dlg.children].filter((e) => e.getBoundingClientRect().height > 0).map((e) => e.getBoundingClientRect().bottom - top)));
     const wantRaw = content + 2 + GRIP + 2;                          // (the card at full size: whole, from its title to its last row)
     let s2 = wantRaw > room ? Math.max(0.5, (room - GRIP - 2) / (content + 2)) : 1;
-    // (a scaled card is laid out 1/scale as wide, so its rows wrap a little less than at full size: a card that only just did not fit would measure as fitting at once,
-    // go back to full size and not fit again, every tick. It goes back to full size only when it fits with room to spare, and its scale moves only by a visible step.)
-    if (scale < 1 && (s2 === 1 ? wantRaw > room * 0.94 : Math.abs(s2 - scale) < 0.015)) s2 = scale;
+    // (a scaled card is laid out 1/scale as wide, so its rows wrap less than at full size: measured at one scale it asks for a bigger one, at which it wraps more
+    // and asks for the smaller one again, every few ticks: the Max film at 3:00, a turn's card flipping between 0.79 and 0.86 with every row wrapping anew, owner
+    // 2026-12-23: "glitching". So the card remembers, while it is shown, the largest scale it was seen whole at and the smallest it was seen too tall at, never
+    // tries a scale it was too tall at, never settles under one it was whole at, and once the two are within a step it stays at the one it was whole at.)
+    // (what it shows changed, a row more or fewer, when it is too tall at a scale it was whole at, or whole at one it was too tall at: it is measured afresh)
+    const whole = content * scale + GRIP + 2 <= room;
+    if (whole ? scale >= seen.tall : scale <= seen.whole) seen = { whole: 0, tall: Infinity };
+    if (whole) seen.whole = Math.max(seen.whole, scale); else seen.tall = Math.min(seen.tall, scale);
+    if (s2 >= seen.tall) s2 = seen.whole > 0 ? (seen.whole + seen.tall) / 2 : Math.max(0.5, seen.tall - 0.05);
+    if (s2 < seen.whole) s2 = seen.whole;
+    if (seen.tall - seen.whole < 0.015) s2 = seen.whole;
+    if (Math.abs(s2 - scale) < 0.004) s2 = scale;
     const h = Math.min(room, s2 < 1 ? room : wantRaw);
     if (s2 !== scale) {
       frame.dataset.scale = String(s2);
@@ -124,9 +133,11 @@ export function cardPopup({ engine, onChanged = () => {}, keepOpenOn = null }) {
   function show(id, el, { at: where = null } = {}) {
     if (!pop) make();
     const stays = moved && !pop.hidden && forId === id && !where;      // (the same card asked for again while it stands where it was put)
+    if (frame && forId !== id) { frame.dataset.scale = '1'; frame.style.cssText = ''; seen = { whole: 0, tall: Infinity }; }      // (another card is measured afresh: a scale is one card's)
     forId = id;
     const box = visibleBox();
-    const auto = placeCard(el, 360, 520 + GRIP, { box });
+    // (400 wide: a row of a card is one line where it can be, a kind of fact in one column and its values beside it, owner 2026-12-23: a turn's card was "way too big")
+    const auto = placeCard(el, 400, 520 + GRIP, { box });
     pop.style.width = `${auto.w}px`; pop.style.height = `${auto.h}px`;
     if (!stays) {
       moved = !!where;

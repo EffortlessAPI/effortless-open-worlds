@@ -151,6 +151,22 @@ dialog.person-pop .pop-close { position: absolute; top: 6px; right: 6px; margin:
 html.framed-card body > *:not(dialog.person-pop):not(.dag-hovercard-shell):not(.dag-modal) { display: none !important; }
 html.framed-card, html.framed-card body { height: 100%; margin: 0; overflow: hidden; }
 html.framed-card dialog.person-pop { position: fixed; inset: 0; width: 100%; height: 100%; max-height: none; border: 0; border-radius: 0; box-shadow: none; left: 0 !important; top: 0 !important; }
+/* A card in a frame is compact (owner, 2026-12-23, of a turn's card in the Max film at 3:00: "way too big" and "glitching". It stood a hair taller than the
+   frame had room for, so a look that changed one number by a digit tipped it from full size to scaled down, every row wrapping anew). A row is one line where
+   it can be: the kind of fact in a column of its own as wide as a 400 px card allows (card.js), a value the world works out or a link it concludes without
+   its "worked out" or "concluded" word (its dotted or dashed border, its hover and its explainer mark say so), and the classes it is not of folded behind
+   one chip (graph.js). */
+html.framed-card .person .facts li { gap: 1px 6px; padding: 0; align-items: baseline; }
+html.framed-card .person .facts .chip { line-height: 1.25; }
+html.framed-card .person .facts .wording { flex: 0 0 12.5em; min-width: 0; font-size: 0.76rem; line-height: 1.2; }
+html.framed-card .person .facts .chip.derived small, html.framed-card .person .facts .chip.concluded small { display: none; }
+html.framed-card .person .facts .chip.derived { padding: 0 6px; }
+html.framed-card .person .classes .chip.off { font-size: 0.68rem; padding: 0 5px; line-height: 1.25; }
+html.framed-card .person .group h4 { margin: 6px 0 2px; }
+html.framed-card .classes-more { display: inline-flex; flex-wrap: wrap; gap: 3px 5px; align-items: center; }
+html.framed-card .classes-more > summary { list-style: none; cursor: pointer; }
+html.framed-card .classes-more > summary::-webkit-details-marker { display: none; }
+html.framed-card .classes-more[open] > summary { background: var(--snow); }
 
 /* ---- ?frame=tables: the whole model, as a database tool shows a database ---- */
 html.framed-tables #tabs, html.framed-tables .world-main, html.framed-tables .world-foot, html.framed-tables [data-text="model-hint"] { display: none; }

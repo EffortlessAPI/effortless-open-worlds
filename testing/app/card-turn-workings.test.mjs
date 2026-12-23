@@ -47,10 +47,10 @@ test('a turn\'s card folds the world\'s helper values behind one row and shows i
     const words = got.shown.map((r) => r.w);
     for (const helper of ['seconds since joining, if first in its line', 'seconds since its line began', '1 if turned away', '1 if ridden and through', 'the height check takes (seconds)', 'the ride takes (seconds)', 'the way out takes (seconds)'])
       assert.ok(!words.includes(helper) && got.folded.includes(helper), `${helper}: a helper value waits behind the one row ${JSON.stringify(got)}`);
-    for (const wanted of ['joined the line at', 'reaches the front at', 'height check done at', 'ride ends at', 'through the exit at', "the rider's height (cm)", "the ride's minimum height (cm)", 'stage', 'seconds left in its stage', 'the whole turn (seconds)'])
+    for (const wanted of ['joined the line at', 'reaches the front at', 'height check done at', 'ride ends at', 'through the exit at', "the rider's height (cm)", "the ride's minimum height at its check (cm)", 'stage', 'seconds left in its stage', 'the whole turn (seconds)'])
       assert.ok(words.includes(wanted), `${wanted} stays on the card ${JSON.stringify(words)}`);
     const moments = got.shown.filter((r) => ['reaches the front at', 'height check done at', 'ride ends at', 'through the exit at', 'its stage ends at'].includes(r.w));
-    assert.ok(moments.length >= 4 && moments.every((r) => /\d\d:\d\d:\d\d/.test(r.text) && !/\d{4}-\d\d-\d\d/.test(r.text)), `a moment of the world's day is a time of day ${JSON.stringify(moments)}`);
+    assert.ok(moments.length >= 4 && moments.every((r) => /\d{1,2}:\d\d:\d\d [AP]M/.test(r.text) && !/\d{4}-\d\d-\d\d/.test(r.text)), `a moment of the world's day is a time of day on a 12-hour clock ${JSON.stringify(moments)}`);
     // the world still holds every one of them, for the Dashboard and the tables
     const world = await app.api('GET', '/api/world');
     assert.ok(world.values.some((v) => v.individual === turn && v.property === 'waitedIfFirst') && world.values.some((v) => v.individual === turn && v.property === 'doneUnit'), 'the world still has the helper values');

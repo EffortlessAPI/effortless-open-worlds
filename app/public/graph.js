@@ -1387,10 +1387,15 @@
   // One individual's card: the name, what they are, each fact about them with its x, the values they say, and a form to state one more.
   function card(row) {
     const id = row.id, isA = typeProperty();
-    const classes = classesOf(id).map(({ c, state, at, rules }) => (state === 'defined'
+    const classChip = ({ c, state, at, rules }) => (state === 'defined'
       ? `<span class="chip defined" title="${esc(defineClass(c))}" data-defined="${esc(c.ObjectClass)}">${dag(at, at.holds, esc(className(c)))}<small>${esc(T('defined-tag'))}</small>${whyIcon(at, at.holds)}</span>`
       : `<button type="button" class="chip ${state}" data-class="${esc(c.ObjectClass)}" data-on="${state === 'stated' ? '0' : '1'}" title="${esc(state === 'concluded' && rules.length ? T('concluded-by', { rule: ruleNames(rules) }) : T(`class-${state}`))}"${state === 'concluded' ? ruleAttr(rules) : ''}>${state === 'concluded' ? dag(at, at.concluded, esc(c.Label)) : esc(c.Label)}` +
-      (state === 'off' ? '' : `<small>${esc(T(state === 'stated' ? 'stated-tag' : 'concluded-tag'))}</small>`) + (state === 'concluded' ? whyIcon(at, at.concluded) : state === 'stated' ? whyIcon(at, at.holds) : '') + '</button>')).join('');
+      (state === 'off' ? '' : `<small>${esc(T(state === 'stated' ? 'stated-tag' : 'concluded-tag'))}</small>`) + (state === 'concluded' ? whyIcon(at, at.concluded) : state === 'stated' ? whyIcon(at, at.holds) : '') + '</button>');
+    // (in a card beside a picture the classes it is not of are folded behind one small chip, the way to state one: owner, 2026-12-23, of a turn's card in the Max
+    // film, "way too big": every class of the world was listed on every card)
+    const all = classesOf(id), notOf = all.filter((x) => x.state === 'off'), moreKey = `${id}|classes`;
+    const classes = CARD && notOf.length ? `${all.filter((x) => x.state !== 'off').map(classChip).join('')}<details class="classes-more" data-more="${esc(moreKey)}"${openMore.has(moreKey) ? ' open' : ''}><summary class="chip off">${esc(T('classes-more', { n: notOf.length }))}</summary>${notOf.map(classChip).join('')}</details>`
+      : all.map(classChip).join('');
 
     // The facts about this individual, grouped by the story each kind of fact belongs to (the rulebook's pick groups: Family, Friends and
     // siblings, School...). Every card keeps the same order: the groups, and in each the kinds of fact, as the rulebook lists them.
@@ -1425,10 +1430,14 @@
     // A kind of fact with no value here whose domain is none of their classes is not a line of its own: it waits behind ONE row (a card in a big world lists dozens of them).
     const far = new Map();
     const workings = new Set(kind('value').filter((p) => p.working).map((p) => p.Wording));   // (helper values the world's arithmetic reads: Properties.IsAWorking, folded behind the same row)
+    // (a yes/no the world works out as no is folded there too: in an open world a fact is true or not known, and a card that listed every "no" was "way too big",
+    // owner 2026-12-23 of a turn's card in the Max film; the yes ones stay)
+    const noes = new Set();
     for (const { p, value, at } of valuesOf(id)) {
       const label = esc(`${row.label} ${p.Wording}`);
       // A value worked out by a formula is the world's to compute: shown as computed (its formula on hover, the explainer's mark), never a box to type in.
       if (p.formula) {
+        if (p.boolean && String(value) === 'false') noes.add(p.Wording);
         if (!isBlank(value)) lineIn(p.Property, p.Wording).push(`<span class="chip concluded derived" data-derived="${esc(p.Property)}" title="${esc(T('derived-title', { formula: p.formula }))}">${dag(at, at?.field, p.number && CD.countsDown(p.formula) && /^\d+$/.test(String(value)) ? (() => { const { from, n } = counted(`${id}|${p.Property}`, value); return `<span class="count-down" data-key="${esc(`${id}|${p.Property}`)}" data-left="${from}" data-seconds="${n}">${CD.clockText(n)}</span>`; })() : esc(p.boolean ? T(String(value) === 'true' ? 'derived-yes' : 'derived-no') : timeOfDay(p, value)))}<small>${esc(T('derived-tag'))}</small>${whyIcon(at, at?.field)}</span>`);
         continue;
       }
@@ -1445,7 +1454,7 @@
     const open = new Set(linkKinds().filter((k) => { const p = V.properties.find((x) => x.PropertyId === k.Property);
       return p?.IsUserAddable === true && (isBlank(p.DomainClass) || theirs.has(p.DomainClass)); }).map((k) => k.Wording));
     const addable = new Set(linkKinds().filter((k) => { const p = V.properties.find((x) => x.PropertyId === k.Property); return p?.IsUserAddable === true && !(!isBlank(p.DomainClass) && theirs.has(p.DomainClass)); }).map((k) => k.Wording));
-    const isFar = (said, chips) => workings.has(said) || (chips.length === (far.get(said) ?? 0) && (chips.length > 0 || addable.has(said)));
+    const isFar = (said, chips) => workings.has(said) || noes.has(said) || (chips.length === (far.get(said) ?? 0) && (chips.length > 0 || addable.has(said)));
     const lineHtml = ([said, chips]) => `<li><span class="wording">${esc(said)}</span>${chips.join('')}${linkPlus(id, said, linkPattern.get(said))}</li>`;
     const section = (name, lines) => `<section class="group"><h4>${esc(name)}</h4><ul class="facts">${lines.map(lineHtml).join('')}</ul></section>`;
     const listed = [...groups].map(([name, lines]) => [name, [...lines].filter(([said, chips]) => chips.length || open.has(said) || addable.has(said))]).filter(([, lines]) => lines.length);
