@@ -929,6 +929,8 @@ function paintCountdowns() {
     ring.pencil.querySelector('title').textContent = `Edit ${things.get(id).p.turn.label}`;
     ring.pencil.setAttribute('aria-label', `Edit ${things.get(id).p.turn.label}`);
     ring.g.dataset.stage = c.stage;
+    // (its pencil shows only while the rider is pointed at, is picked, or has this turn's card open: owner, 2026-12-23, "the pencils should only show up on hover")
+    ring.g.classList.toggle('pencil-on', Pick.hovered() === id || Pick.picked() === id || (Card.isOpen() && Card.shownFor() === things.get(id).p.turn.id));
     const left = Math.max(0, Math.ceil(c.left));
     // (a rider hung upside down under a car on its way back is drawn there, but its ring never covers the ride's name plate under the fence)
     const r = 17 * th.s + RING_PAD, y = p.where === 'riding' ? Math.min(th.hy, PLATE_TOP - 3 - r) : th.hy;

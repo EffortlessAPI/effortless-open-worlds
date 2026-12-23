@@ -66,7 +66,8 @@ h1 { margin: 0; font-size: 1.35rem; }
 .ride-timer .step:hover circle { fill: #fff3c4; }
 .ride-timer .step text { font: 900 13px Figtree, system-ui, sans-serif; fill: #1c2a3a; text-anchor: middle; pointer-events: none; }
 .countdown { pointer-events: none; }
-.countdown .scene-pencil { pointer-events: all; opacity: 1; }          /* (the ring is drawn over a rider and takes no pointer, but its pencil does: it opens the rider's current turn) */
+.countdown .scene-pencil { pointer-events: all; }          /* (the ring is drawn over a rider and takes no pointer, but its pencil does: it opens the rider's current turn) */
+.countdown.pencil-on .scene-pencil { opacity: 1; }                 /* (shown while its rider is pointed at, picked, or has the turn's card open: fair.js) */
 .countdown .track { fill: none; stroke: rgb(255 255 255 / 0.7); stroke-width: 5; }
 .countdown .arc { fill: none; stroke: #ff3d6e; stroke-width: 5; stroke-linecap: round; transform: rotate(-90deg); }
 .countdown .left { font: 900 15px Figtree, system-ui, sans-serif; fill: #fff; text-anchor: middle; paint-order: stroke; stroke: #ff3d6e; stroke-width: 3.5px; stroke-linejoin: round; }
