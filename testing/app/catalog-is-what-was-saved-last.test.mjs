@@ -22,8 +22,9 @@ function visitor(origin) {
 const swap = (from, to) => [
   { op: 'unstate', subject: 'Turns', property: 'binds', value: `tooShort=${from[0]}` }, { op: 'unstate', subject: 'Turns', property: 'binds', value: `tooTall=${from[1]}` },
   { op: 'state', subject: 'Turns', property: 'binds', value: `tooShort=${to[0]}` }, { op: 'state', subject: 'Turns', property: 'binds', value: `tooTall=${to[1]}` }];
-// (the words of the Fair's height signs are the Turns widget's since a go on a ride became a turn: notes/the-fair-turns-and-its-board.md)
-const RIGHT = ['TooShortForTheRide', 'TooTallForTheRide'], SWAPPED = ['TooTallForTheRide', 'TooShortForTheRide'];
+// (the words of the Fair's height signs are the Turns widget's since a go on a ride became a turn: notes/the-fair-turns-and-its-board.md; its too short is
+// Too short to ride alone since a child rides with a parent, 2026-12-23)
+const RIGHT = ['TooShortToRideAlone', 'TooTallForTheRide'], SWAPPED = ['TooTallForTheRide', 'TooShortToRideAlone'];
 
 test('the catalog is the version an admin\'s Save made current last, even when that Save is a version kept before', { timeout: 10 * 60 * 1000 }, async () => {
   const app = await startApp({ engine: 'typescript', port: PORT, env: { RUN_AS: '' } });
