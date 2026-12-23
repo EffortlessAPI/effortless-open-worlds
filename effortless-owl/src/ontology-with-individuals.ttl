@@ -49097,6 +49097,11 @@ effortless-open-worlds:hall-votes-one a owl:NamedIndividual , effortless-open-wo
     effortless-open-worlds:worldTextId "hall-votes-one" ;
     effortless-open-worlds:text "{count} vote" .
 
+effortless-open-worlds:hall-votes-from a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
+    erb:key "hall-votes-from" ;
+    effortless-open-worlds:worldTextId "hall-votes-from" ;
+    effortless-open-worlds:text "from {names}" .
+
 effortless-open-worlds:hall-square-clock a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "hall-square-clock" ;
     effortless-open-worlds:worldTextId "hall-square-clock" ;

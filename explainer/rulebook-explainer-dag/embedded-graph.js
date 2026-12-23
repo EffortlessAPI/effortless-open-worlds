@@ -5627,6 +5627,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"WorldTextId": "hall-lost", "Text": "LOST", "Name": "hall-lost"},
       {"WorldTextId": "hall-votes", "Text": "{count} votes", "Name": "hall-votes"},
       {"WorldTextId": "hall-votes-one", "Text": "{count} vote", "Name": "hall-votes-one"},
+      {"WorldTextId": "hall-votes-from", "Text": "from {names}", "Name": "hall-votes-from"},
       {"WorldTextId": "hall-square-clock", "Text": "The town square's clock: {time}", "Name": "hall-square-clock"},
       {"WorldTextId": "hall-applies", "Text": "applies in {wards}", "Name": "hall-applies"},
       {"WorldTextId": "hall-ward-councillor", "Text": "Councillor: {name}", "Name": "hall-ward-councillor"},
@@ -89115,4 +89116,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Worlds": "world"
     }
   }
-}, stamp: "cc9fb8b36cc43f35" };
+}, stamp: "1a63e99d85b5a5d2" };

@@ -204076,6 +204076,11 @@
         "Name": "hall-votes-one"
       },
       {
+        "WorldTextId": "hall-votes-from",
+        "Text": "from {names}",
+        "Name": "hall-votes-from"
+      },
+      {
         "WorldTextId": "hall-square-clock",
         "Text": "The town square's clock: {time}",
         "Name": "hall-square-clock"

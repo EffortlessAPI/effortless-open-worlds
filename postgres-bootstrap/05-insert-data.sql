@@ -15196,6 +15196,9 @@ INSERT INTO world_texts (world_text_id, text)
 VALUES ('hall-votes-one', '{count} vote') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
+VALUES ('hall-votes-from', 'from {names}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
 VALUES ('hall-square-clock', 'The town square''s clock: {time}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
