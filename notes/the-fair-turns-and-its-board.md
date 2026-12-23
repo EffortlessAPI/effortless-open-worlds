@@ -490,3 +490,34 @@ binds the Midway's `minHeight` and `maxHeight` to `minHeightNow` and `maxHeightN
 `rideMaxCm`. The plan claims a ride's boards (drawn as its post, never listed as not drawn). The Dashboard has a section "Height boards,
 in the order they went up" (ride, board, in force from, until, at least · at most), and a turn's row in "Their turns" says what it was
 checked against. Tests: `fair-board-history` (three engines), `fair-board-gesture` (browser, two presses of −).
+
+## Riding with a parent (built 2026-12-23)
+
+Owner, for the Max film's cut 9: "You have to be 120cm OR with a parent ... he has to wait until he is riding the ride (or trying) AND has a parent
+that is also riding the same ride." A turn fits its ride when its rider is tall enough for the board in force at its check, **or a parent of its rider
+rides with them**: the parent's turn is on the same ride and goes through its height check right before or right after this one (the two checks touch:
+one ends as the other begins), so they board one check apart and ride together. Either order works; a turn between them breaks it; a parent's turn on
+another ride, even checked at the same moments, does not count. Rows of the world (`worlds/family-fair.world.json`), on every engine:
+
+| What | Rule |
+|---|---|
+| `isTurnOfAChildOf` (Turn to Person) | chain `isTurnOf` then `isChildOf` (the platform's inverse of `isParentOf`) |
+| `parentHasTurn` (Turn to Turn) | chain `isTurnOfAChildOf` then `hasTurn`: every turn of a parent of the rider, on any ride |
+| `rideNumber` (Ride, stated, a working) | the ride's number on the fair's map: 1, 2, 3 |
+| `turnRideNumber` (working) | `={{isTurnOn.rideNumber}}` |
+| `ridesWithAParent` | `=COUNT({{parentHasTurn}}, {{parentHasTurn.turnRideNumber}} = {{turnRideNumber}}, {{parentHasTurn.checkDoneAt}} >= {{reachesFrontAt}}, {{parentHasTurn.reachesFrontAt}} <= {{checkDoneAt}}) > 0` |
+| `tooShortAlone` | `=AND({{isTooShort}}, NOT({{ridesWithAParent}}))` |
+| `fitsTheRide` | `=NOT(OR({{tooShortAlone}}, {{isTooTall}}))` (was `{{isTooShort}}`) |
+| classes | `RidesWithAParent` "Rides with a parent", `TooShortToRideAlone` "Too short to ride alone" (the Turns widget's `tooShort` role: the red sign and the lamp) |
+
+**Why a ride number.** "The same ride" is two links meeting (the parent's turn's ride is this turn's ride), and a formula's condition compares values,
+not links; the only other way, a chain back to the turn itself, is a self link, which no rule concludes here. So each ride states a number and the
+condition compares numbers. When rulebook-to-ontology can compare a far end's link with one's own, the number goes. The times are fit-free (the line
+never reads who fits), so the rule reads no value that reads it. The parent's own fit is not read (that would be a value reading itself along a link).
+
+**What else changed with it (the film's story).** The Comet's check is 3 seconds (was 10); the merry-go-round rides 90 seconds and states no maximum
+(Nora rides it with Ivy, who rides with a parent too); Gran is in the world with her name and face only (in the list of what is not drawn until she buys).
+The picture: the lamp shows the world's answer over the second half of the check; somebody dropped up on a ride whose place is on the ground is there at
+once; a newly drawn person comes in from the right of the green; a ride that ends brings its car home (the coaster's run by the exit, the wheel's bottom,
+the carousel's front by the exit, within 2 world seconds) before its riders step off. Tests: `fair-with-a-parent` (three engines),
+`fair-ride-brings-riders-home` (browser), `fair-purchase-is-seen` (Gran).

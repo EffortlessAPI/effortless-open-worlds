@@ -3267,7 +3267,7 @@
     [
       "Turns",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#TooShortForTheRide"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#TooShortToRideAlone"
     ],
     [
       "Turns",
@@ -3397,7 +3397,7 @@
     [
       "Turns",
       "binds",
-      "tooShort=TooShortForTheRide"
+      "tooShort=TooShortToRideAlone"
     ],
     [
       "Turns",

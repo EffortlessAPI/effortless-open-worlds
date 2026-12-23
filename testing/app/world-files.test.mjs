@@ -79,9 +79,10 @@ test('every built-in world lays over this build: small enough to reason about, e
     // And the Family Fair (2026-12-22): 11, for the fairground whose values add up the park for the Fair's board; it opens with no turns, so it is
     // reasoned step by step until its first turn, and from its tables after (owner: "yes", candidates.mjs stepByStepOf; testing/app/fair-turns.test.mjs).
     // Then 14 (2026-12-23), for the three rides' height boards (a ride's limits have a history: testing/app/fair-board-history.test.mjs): past the 12 the
-    // stored rulebook reasons step by step, so the Fair is reasoned from its tables from the opening (owner: yes).
+    // stored rulebook reasons step by step, so the Fair is reasoned from its tables from the opening (owner: yes). Then 15 (2026-12-23), for Gran,
+    // already in the world with her name and her face and nothing else (the Max film's cut 9: she is in the list of what is not drawn until she buys).
     // And Ann's Brakes (2026-12-22): 11, for the parts supplier Rosa walks to for the brake pads (the film "Rosa's Garage"); its form is the small one.
-    const cap = { 'linden-family': 14, 'town-hall': 11, 'corner-kitchen': 12, 'four-generations': 54, 'family-fair': 14, 'anns-brakes': 11 }[t.id] ?? 10;
+    const cap = { 'linden-family': 14, 'town-hall': 11, 'corner-kitchen': 12, 'four-generations': 54, 'family-fair': 15, 'anns-brakes': 11 }[t.id] ?? 10;
     if ((file.type ?? 'Town') === 'Town') assert.ok(individuals.length <= cap, `${t.id}: ${individuals.length} individuals; a built-in world is at most ${cap}, people and places together, unless it is one of the worlds named here for their size (small is the form that reasons step by step, row by row; a larger world is computed from its tables)`);
     const carriedKinds = new Set(rows.Properties.filter((p) => p.IsCarried === true).map((p) => p.PropertyId));
     assert.deepEqual(rows.Statements.filter((r) => carriedKinds.has(r.Property) && !r.IsStated), [], `${t.id}: a carried kind of link has no candidate rows, only what is stated of it`);

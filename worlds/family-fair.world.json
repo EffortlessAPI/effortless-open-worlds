@@ -3,7 +3,7 @@
   "type": "Town",
   "id": "family-fair",
   "name": "Family Fair",
-  "description": "A fair on the green for one afternoon: the Big Wheel, the Comet roller coaster and a merry-go-round, Dot's Dogs and the Cloud Nine candy cart, and the Quill family going from ride to ride. A go on a ride is a turn: who, which ride, when they joined its line and whose turn they stood behind are stated, and everything else is the world's own conclusion against its clock (which can be stopped, sped up or wound back): when the turn reaches the front, the height check against the ride's limits, when it boards, rides and is through the exit, how long each took, and the stage it is in now. Who is riding, who is watching, which ride is busy and who has ridden what follow from the turns.",
+  "description": "A fair on the green for one afternoon: the Big Wheel, the Comet roller coaster and a merry-go-round, Dot's Dogs and the Cloud Nine candy cart, and the Quill family going from ride to ride. A go on a ride is a turn: who, which ride, when they joined its line and whose turn they stood behind are stated, and everything else is the world's own conclusion against its clock (which can be stopped, sped up or wound back): when the turn reaches the front, the height check against the ride's limits (or with a parent: a child too short for a ride rides it when a parent goes through the check right before or after them), when it boards, rides and is through the exit, how long each took, and the stage it is in now. Who is riding, who is watching, which ride is busy and who has ridden what follow from the turns.",
   "source": "The fair, its rides, its stands, the family and their pictures are invented for this project; nothing is taken from any other work. The pictures of the rides and the stands are standard Unicode emoji.",
   "classes": [
     { "id": "Ride", "label": "Ride" },
@@ -64,7 +64,13 @@
     { "id": "rideMaxCm", "label": "the ride's maximum height at its check (cm)", "kind": "value", "datatype": "integer", "single": true, "formula": "=IF({{rideMaxLimit}} > 0, {{rideMaxLimit}}, BLANK())", "domain": "Turn" },
     { "id": "isTooShort", "label": "is too short for the ride", "kind": "value", "datatype": "boolean", "single": true, "formula": "=AND({{riderHeightCm}} > 0, {{rideMinCm}} > 0, {{riderHeightCm}} < {{rideMinCm}})", "domain": "Turn" },
     { "id": "isTooTall", "label": "is too tall for the ride", "kind": "value", "datatype": "boolean", "single": true, "formula": "=AND({{riderHeightCm}} > 0, {{rideMaxLimit}} > 0, {{riderHeightCm}} > {{rideMaxLimit}})", "domain": "Turn" },
-    { "id": "fitsTheRide", "label": "fits the ride", "kind": "value", "datatype": "boolean", "single": true, "formula": "=NOT(OR({{isTooShort}}, {{isTooTall}}))", "domain": "Turn" },
+    { "id": "rideNumber", "label": "number on the fair's map", "kind": "value", "datatype": "integer", "single": true, "domain": "Ride", "working": true },
+    { "id": "isTurnOfAChildOf", "label": "its rider is a child of", "kind": "link", "domain": "Turn", "range": "Person" },
+    { "id": "parentHasTurn", "label": "a parent of its rider has the turn", "kind": "link", "domain": "Turn", "range": "Turn" },
+    { "id": "turnRideNumber", "label": "its ride's number on the fair's map", "kind": "value", "datatype": "integer", "single": true, "formula": "={{isTurnOn.rideNumber}}", "domain": "Turn", "working": true },
+    { "id": "ridesWithAParent", "label": "rides with a parent", "kind": "value", "datatype": "boolean", "single": true, "formula": "=COUNT({{parentHasTurn}}, {{parentHasTurn.turnRideNumber}} = {{turnRideNumber}}, {{parentHasTurn.checkDoneAt}} >= {{reachesFrontAt}}, {{parentHasTurn.reachesFrontAt}} <= {{checkDoneAt}}) > 0", "domain": "Turn" },
+    { "id": "tooShortAlone", "label": "is too short to ride alone", "kind": "value", "datatype": "boolean", "single": true, "formula": "=AND({{isTooShort}}, NOT({{ridesWithAParent}}))", "domain": "Turn" },
+    { "id": "fitsTheRide", "label": "fits the ride", "kind": "value", "datatype": "boolean", "single": true, "formula": "=NOT(OR({{tooShortAlone}}, {{isTooTall}}))", "domain": "Turn" },
     { "id": "stage", "label": "stage", "kind": "value", "datatype": "string", "single": true, "formula": "=IF(DATETIME_DIFF({{reachesFrontAt}}, NOW(), \"seconds\") > 0, \"queuing\", IF(DATETIME_DIFF({{checkDoneAt}}, NOW(), \"seconds\") > 0, \"qualifying\", IF(NOT({{fitsTheRide}}), \"turned-away\", IF(DATETIME_DIFF({{rideEndsAt}}, NOW(), \"seconds\") > 0, \"riding\", IF(DATETIME_DIFF({{exitDoneAt}}, NOW(), \"seconds\") > 0, \"exiting\", \"done\")))))", "domain": "Turn" },
     { "id": "stageEndsAt", "label": "its stage ends at", "kind": "value", "datatype": "datetime", "single": true, "formula": "=IF({{stage}} = \"queuing\", {{reachesFrontAt}}, IF({{stage}} = \"qualifying\", {{checkDoneAt}}, IF({{stage}} = \"riding\", {{rideEndsAt}}, IF({{stage}} = \"exiting\", {{exitDoneAt}}, IF({{stage}} = \"turned-away\", {{checkDoneAt}}, {{exitDoneAt}})))))", "domain": "Turn" },
     { "id": "stageSeconds", "label": "its stage lasts (seconds)", "kind": "value", "datatype": "integer", "single": true, "formula": "=IF({{stage}} = \"queuing\", {{queueSeconds}}, IF({{stage}} = \"qualifying\", {{checkSeconds}}, IF({{stage}} = \"riding\", {{turnRideSeconds}}, IF({{stage}} = \"exiting\", {{turnExitSeconds}}, 0))))", "domain": "Turn" },
@@ -118,7 +124,9 @@
     { "id": "chain:isQueuingFor", "kind": "chain", "property": "isQueuingFor", "first": "hasTurn", "second": "isTurnOn", "through": "QueuingTurn" },
     { "id": "chain:hasRidden", "kind": "chain", "property": "hasRidden", "first": "hasTurn", "second": "isTurnOn", "through": "DoneTurn" },
     { "id": "chain:isWatching", "kind": "chain", "property": "isWatching", "first": "isWith", "second": "isRiding" },
-    { "id": "chain:hasRideBoard", "kind": "chain", "property": "hasRideBoard", "first": "isTurnOn", "second": "hasBoard" }
+    { "id": "chain:hasRideBoard", "kind": "chain", "property": "hasRideBoard", "first": "isTurnOn", "second": "hasBoard" },
+    { "id": "chain:isTurnOfAChildOf", "kind": "chain", "property": "isTurnOfAChildOf", "first": "isTurnOf", "second": "isChildOf" },
+    { "id": "chain:parentHasTurn", "kind": "chain", "property": "parentHasTurn", "first": "isTurnOfAChildOf", "second": "hasTurn" }
   ],
   "definitions": [
     { "ClassDefinitionId": "QueuingTurn", "Label": "In the line", "Meaning": "A turn whose rider has not reached the front of the line: the time it reaches the front (its join, and the height check of each turn ahead) is still ahead of the world's clock.", "IntersectionOf": "Turn", "OnProperty": "stage", "HasValue": "queuing", "SortOrder": 40},
@@ -126,9 +134,11 @@
     { "ClassDefinitionId": "RidingTurn", "Label": "On the ride", "Meaning": "A turn past the height check that fits the ride, and whose ride has not ended by the world's clock. Its rider is riding the ride (Property chain through this class).", "IntersectionOf": "Turn", "OnProperty": "stage", "HasValue": "riding", "SortOrder": 42},
     { "ClassDefinitionId": "ExitingTurn", "Label": "On the way out", "Meaning": "A turn whose ride has ended, its rider on the way out until the ride's way out is walked.", "IntersectionOf": "Turn", "OnProperty": "stage", "HasValue": "exiting", "SortOrder": 43},
     { "ClassDefinitionId": "DoneTurn", "Label": "Rode it", "Meaning": "A turn that fitted the ride and is through its exit. Its rider has ridden the ride (Property chain through this class).", "IntersectionOf": "Turn", "OnProperty": "stage", "HasValue": "done", "SortOrder": 44},
-    { "ClassDefinitionId": "TurnedAway", "Label": "Turned away", "Meaning": "A turn whose height check is over, and whose rider does not fit the ride: too short or too tall.", "IntersectionOf": "Turn", "OnProperty": "stage", "HasValue": "turned-away", "SortOrder": 45},
+    { "ClassDefinitionId": "TurnedAway", "Label": "Turned away", "Meaning": "A turn whose height check is over, and whose rider does not fit the ride: too short to ride alone, or too tall.", "IntersectionOf": "Turn", "OnProperty": "stage", "HasValue": "turned-away", "SortOrder": 45},
     { "ClassDefinitionId": "TooShortForTheRide", "Label": "Too short for the ride", "Meaning": "A turn whose rider's height is less than the ride's minimum height. An unknown height is not too short.", "IntersectionOf": "Turn", "OnProperty": "isTooShort", "HasValue": "true", "SortOrder": 46},
     { "ClassDefinitionId": "TooTallForTheRide", "Label": "Too tall for the ride", "Meaning": "A turn whose rider's height is more than the ride's maximum height. An unknown height is not too tall.", "IntersectionOf": "Turn", "OnProperty": "isTooTall", "HasValue": "true", "SortOrder": 47},
+    { "ClassDefinitionId": "RidesWithAParent", "Label": "Rides with a parent", "Meaning": "A turn a parent of its rider rides with: the parent's turn is on the same ride and goes through its height check right before or right after this one, so they board together.", "IntersectionOf": "Turn", "OnProperty": "ridesWithAParent", "HasValue": "true", "SortOrder": 51},
+    { "ClassDefinitionId": "TooShortToRideAlone", "Label": "Too short to ride alone", "Meaning": "A turn whose rider is too short for the ride and has no parent riding with them: the ride turns them away at its check.", "IntersectionOf": "Turn", "OnProperty": "tooShortAlone", "HasValue": "true", "SortOrder": 52},
     { "ClassDefinitionId": "TurnWithNoTime", "Label": "No time", "Meaning": "A turn nobody said a joining time of: no line takes it until one is said. Counted over the facts in hand (closed world).", "IntersectionOf": "Turn", "OnProperty": "joinedLineAt", "MaxCount": 0, "IsClosedWorld": true, "SortOrder": 48},
     { "ClassDefinitionId": "ThrillSeeker", "Label": "Thrill seeker", "Meaning": "Somebody riding a roller coaster.", "OnProperty": "isRiding", "SomeValuesFrom": "RollerCoaster", "SortOrder": 49},
     { "ClassDefinitionId": "BusyRide", "Label": "Busy ride", "Meaning": "A ride at least two people are riding now (its number on it now): a rider is riding while their turn is on the ride.", "IntersectionOf": "Ride", "OnProperty": "isBusy", "HasValue": "true", "SortOrder": 50 }
@@ -147,11 +157,11 @@
     { "id": "Theo", "label": "Theo", "name": "Theo Quill", "portrait": { "face": { "age": "adult", "hair": "short", "hairColor": "#2b1d14", "skin": "#c98e63", "shirt": "#2f7fd6", "glasses": true }}},
     { "id": "Leo", "label": "Leo", "name": "Leo Quill", "portrait": { "face": { "age": "child", "hair": "spiky", "hairColor": "#5a3a22", "skin": "#d9a27a", "shirt": "#3aa776" }}},
     { "id": "Ivy", "label": "Ivy", "name": "Ivy Quill", "portrait": { "face": { "age": "child", "hair": "braids", "hairColor": "#d8552b", "skin": "#f2c7a5", "shirt": "#f0b429" }}},
-    { "id": "Max", "label": "Max", "name": "Max Quill", "portrait": { "face": { "age": "child", "hair": "curly", "hairColor": "#1b1b1f", "skin": "#8d5a3b", "shirt": "#7a5bd6" }}}
+    { "id": "Max", "label": "Max", "name": "Max Quill", "portrait": { "face": { "age": "child", "hair": "curly", "hairColor": "#1b1b1f", "skin": "#8d5a3b", "shirt": "#7a5bd6" }}},
+    { "id": "Gran", "label": "Gran", "name": "Gran Quill", "portrait": { "face": { "age": "elder", "hair": "bun", "skin": "#f2c7a5", "shirt": "#2fb5b0", "glasses": true }}}
   ],
   "portraits": [
-    { "id": "Pip", "name": "Pip Arbor", "portrait": { "face": { "age": "child", "hair": "cap", "skin": "#f6d3b3", "shirt": "#e07b39" }}},
-    { "id": "Gran", "name": "Gran Quill", "portrait": { "face": { "age": "elder", "hair": "bun", "skin": "#f2c7a5", "shirt": "#2fb5b0", "glasses": true }}}
+    { "id": "Pip", "name": "Pip Arbor", "portrait": { "face": { "age": "child", "hair": "cap", "skin": "#f6d3b3", "shirt": "#e07b39" }}}
   ],
   "facts": [
     ["BigWheel", "isA", "FerrisWheel"],
@@ -171,7 +181,6 @@
     ["MerryGoRound", "hasBoard", "MerryGoRoundBoard"],
     ["MerryGoRoundBoard", "inForceFrom", "2026-12-20T09:00:00Z"],
     ["MerryGoRoundBoard", "minHeight", 90],
-    ["MerryGoRoundBoard", "maxHeight", 140],
     ["Nora", "isSpouseOf", "Theo"],
     ["Nora", "isParentOf", "Leo"],
     ["Nora", "isParentOf", "Ivy"],
@@ -189,15 +198,18 @@
     ["Nora", "boughtFrom", "DotsDogs"],
     ["Theo", "boughtFrom", "DotsDogs"],
     ["Max", "boughtFrom", "CloudNine"],
-    ["Comet", "qualifySeconds", 10],
+    ["Comet", "qualifySeconds", 3],
     ["Comet", "rideSeconds", 30],
     ["Comet", "exitSeconds", 10],
     ["BigWheel", "qualifySeconds", 5],
     ["BigWheel", "rideSeconds", 90],
     ["BigWheel", "exitSeconds", 10],
     ["MerryGoRound", "qualifySeconds", 5],
-    ["MerryGoRound", "rideSeconds", 20],
+    ["MerryGoRound", "rideSeconds", 90],
     ["MerryGoRound", "exitSeconds", 8],
+    ["BigWheel", "rideNumber", 1],
+    ["Comet", "rideNumber", 2],
+    ["MerryGoRound", "rideNumber", 3],
     ["TheFairground", "isA", "Fairground"],
     ["TheFairground", "hasAttraction", "BigWheel"],
     ["TheFairground", "hasAttraction", "Comet"],
@@ -206,7 +218,7 @@
     ["TheFairground", "hasAttraction", "CloudNine"]
   ],
   "rules": {"inverse": true, "symmetric": true, "chain": true, "domain": true, "disjoint": true, "subproperty": true, "transitive": true, "subclass": true},
-  "uses": {"hasTurn": true, "isTurnOf": true, "isTurnOn": true, "givesTurn": true, "isBehind": true, "joinedLineAt": true, "isRiding": true, "isRiddenBy": true, "isQueuingFor": true, "hasInLine": true, "hasRidden": true, "hasBeenRiddenBy": true, "boughtFrom": true, "soldTo": true, "isWith": true, "isWatching": true, "hasAttraction": true, "minHeight": true, "maxHeight": true, "qualifySeconds": true, "rideSeconds": true, "exitSeconds": true, "heightCm": true, "waitedSeconds": true, "turnsAhead": true, "waitedIfFirst": true, "lineBegunSecondsAgo": true, "checkSeconds": true, "turnRideSeconds": true, "turnExitSeconds": true, "queueSeconds": true, "reachesFrontAt": true, "checkDoneAt": true, "rideEndsAt": true, "exitDoneAt": true, "riderHeightCm": true, "rideMinCm": true, "rideMaxCm": true, "isTooShort": true, "isTooTall": true, "fitsTheRide": true, "stage": true, "stageEndsAt": true, "stageSeconds": true, "secondsLeftInStage": true, "wholeTurnSeconds": true, "turnedAwayUnit": true, "rideMaxLimit": true, "doneUnit": true, "turnsGiven": true, "inLineNow": true, "onItNow": true, "isBusy": true, "turnedAwayCount": true, "doneCount": true, "waitSecondsTotal": true, "turnSecondsTotal": true, "averageWaitSeconds": true, "averageTurnSeconds": true, "turnsTaken": true, "ridesRidden": true, "secondsInLines": true, "purchases": true, "sales": true, "turnsToday": true, "inLinesNow": true, "onRidesNow": true, "turnedAwayToday": true, "ridesFinishedToday": true, "parkAverageWaitSeconds": true, "parkAverageTurnSeconds": true, "salesToday": true, "hasBoard": true, "isBoardOf": true, "hasRideBoard": true, "inForceFrom": true, "inForceUntil": true, "minHeightNow": true, "maxHeightNow": true, "heightBoards": true},
+  "uses": {"hasTurn": true, "isTurnOf": true, "isTurnOn": true, "givesTurn": true, "isBehind": true, "joinedLineAt": true, "isRiding": true, "isRiddenBy": true, "isQueuingFor": true, "hasInLine": true, "hasRidden": true, "hasBeenRiddenBy": true, "boughtFrom": true, "soldTo": true, "isWith": true, "isWatching": true, "hasAttraction": true, "minHeight": true, "maxHeight": true, "qualifySeconds": true, "rideSeconds": true, "exitSeconds": true, "heightCm": true, "waitedSeconds": true, "turnsAhead": true, "waitedIfFirst": true, "lineBegunSecondsAgo": true, "checkSeconds": true, "turnRideSeconds": true, "turnExitSeconds": true, "queueSeconds": true, "reachesFrontAt": true, "checkDoneAt": true, "rideEndsAt": true, "exitDoneAt": true, "riderHeightCm": true, "rideMinCm": true, "rideMaxCm": true, "isTooShort": true, "isTooTall": true, "fitsTheRide": true, "stage": true, "stageEndsAt": true, "stageSeconds": true, "secondsLeftInStage": true, "wholeTurnSeconds": true, "turnedAwayUnit": true, "rideMaxLimit": true, "doneUnit": true, "turnsGiven": true, "inLineNow": true, "onItNow": true, "isBusy": true, "turnedAwayCount": true, "doneCount": true, "waitSecondsTotal": true, "turnSecondsTotal": true, "averageWaitSeconds": true, "averageTurnSeconds": true, "turnsTaken": true, "ridesRidden": true, "secondsInLines": true, "purchases": true, "sales": true, "turnsToday": true, "inLinesNow": true, "onRidesNow": true, "turnedAwayToday": true, "ridesFinishedToday": true, "parkAverageWaitSeconds": true, "parkAverageTurnSeconds": true, "salesToday": true, "hasBoard": true, "isBoardOf": true, "hasRideBoard": true, "inForceFrom": true, "inForceUntil": true, "minHeightNow": true, "maxHeightNow": true, "heightBoards": true, "rideNumber": true, "isTurnOfAChildOf": true, "parentHasTurn": true, "turnRideNumber": true, "ridesWithAParent": true, "tooShortAlone": true},
   "settings": {"BigSchoolMinSize": 3, "ClockInstant": "2026-12-20T14:00:00Z", "ClockSetAt": "2026-12-20T14:00:00Z", "ClockIsRunning": true, "ClockSpeed": 1, "BigSchoolIsOn": false, "BigSchoolStudentIsOn": false, "EmptyBuildingIsOn": false},
   "views": ["Fair", "Graph", "OntologyEditor", "PostgresTables", "Board"],
   "picture": {"emoji": "🎡"}

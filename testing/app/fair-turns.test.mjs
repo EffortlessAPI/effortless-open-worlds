@@ -3,7 +3,8 @@
 // its clock (owner, 2026-12-22: "let's turn 'isRiding' to a full ride concept, with the full state machine ... each of these should be timed, so that we
 // know how long each thing took - including the whole ride"; notes/the-fair-turns-and-its-board.md, slice 1).
 //
-// The afternoon here, on the Comet (height check 10 s a rider, ride 30 s, way out 10 s, at least 120 cm), with the clock stopped and set by hand:
+// The afternoon here, on the Comet (height check 10 s a rider, ride 30 s, way out 10 s, at least 120 cm), with the clock stopped and set by hand. (The
+// Family Fair's check is 3 s since 2026-12-23; this test states the Comet's 10 first, the times below are written for it.)
 //   Leo joins at 15:00:00 (nobody in line), Ivy at 15:00:00 behind Leo, Max (104 cm) at 15:00:05 behind Ivy.
 //   Leo: front 15:00:00, checked 15:00:10, ride ends 15:00:40, through the exit 15:00:50.
 //   Ivy: front 15:00:10 (after Leo's check), checked 15:00:20, ride ends 15:00:50, out 15:01:00.
@@ -57,7 +58,7 @@ const idOf = (w, who, at) => w.individuals.find((i) => i.label === turnOf(who, a
 test('a turn is a timed state machine the world works out from its clock: the line, the height check, the ride, the way out, or turned away', { timeout: 20 * 60 * 1000 }, async () => {
   const port = 44181, app = await startApp({ port, env: { RULEBOOK_PATH: familyFair() } });
   try {
-    await edit(port, { op: 'clock', at: AT('15:00:00'), running: false });
+    await edit(port, { op: 'clock', at: AT('15:00:00'), running: false }, { op: 'state', subject: 'Comet', property: 'qualifySeconds', value: 10 });
     let w = await look(port);
     assert.equal(w.individuals.some((i) => /turn on/.test(i.label)), false, 'the Fair opens with nobody in a line');
     await edit(port, ...join('Leo', '15:00:00'), ...join('Ivy', '15:00:00', ['Leo', '15:00:00']), ...join('Max', '15:00:05', ['Ivy', '15:00:00']));
