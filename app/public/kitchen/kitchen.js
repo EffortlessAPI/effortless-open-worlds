@@ -54,7 +54,7 @@ for (const name of ['back', 'room', 'stoves', 'pots', 'people', 'pass', 'dishes'
 const defs = mk('defs', {}, svg);
 mk('circle', { r: 16 }, mk('clipPath', { id: 'face' }, defs));
 mk('circle', { cx: 0.5, cy: 0.5, r: 0.46 }, mk('clipPath', { id: 'round', clipPathUnits: 'objectBoundingBox' }, defs));   // an emoji picture as a round sticker
-for (const [kind, size] of [['stated', 7], ['concluded', 6], ['bad', 5]]) {       // the arrowheads of the links widget (the graph's own)
+for (const [kind, size] of [['stated', 7], ['concluded', 6], ['bad', 5], ['warn', 5]]) {       // the arrowheads of the links widget (the graph's own)
   const m = mk('marker', { id: `rel-arrow-${kind}`, class: `rel-arrow ${kind}`, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: size, markerHeight: size, orient: 'auto-start-reverse' }, defs);
   mk('path', { d: 'M0 0L10 5L0 10z' }, m);
 }
@@ -379,6 +379,8 @@ function makeDish(d) {
   mk('path', { d: `M${-w / 2} 0H${w / 2}V124l-6 4l-6 -4l-6 4l-6 -4l-6 4l-6 -4l-6 4l-6 -4l-6 4l-6 -4l-6 4l-6 -4l-6 4l-6 -4l-6 4l-6 -4l-6 4l-6 -4l-6 4l-6 -4l-6 4l-6 -4l-6 4l-6 -4H${-w / 2}Z`, class: 'paper' }, sway);
   mk('rect', { x: -14, y: -6, width: 28, height: 10, rx: 2, fill: '#8f9aa5' }, sway);
   line(d.table ?? words('kitchen-no-table'), 'ticket-table', 18);
+  // how long is left to serve it (a minute count that goes on past nought: minutes over), painted from the world's own values each look
+  mk('text', { class: 'ticket-left', x: w / 2 - 10, y: 18, 'text-anchor': 'end' }, sway);
   line(d.label, 'ticket-dish', 33);
   line(d.cookedBy.length ? words('kitchen-cook', { cook: listed(d.cookedBy) }) : words('kitchen-no-cook'), `ticket-cook${d.cookedBy.length ? '' : ' none'}`, 47);
   line(words('kitchen-needs'), 'ticket-label', 63);
@@ -400,7 +402,7 @@ function makeDish(d) {
   });
   const stamp = mk('g', { class: 'stamp', transform: 'translate(24 60) rotate(-14)' }, sway);
   mk('rect', { x: -34, y: -11, width: 68, height: 22, rx: 3 }, stamp);
-  const st = mk('text', { y: 5 }, stamp); st.textContent = 'AT RISK';
+  const st = mk('text', { y: 5 }, stamp); st.textContent = words('kitchen-stamp-warn');
   mk('title', {}, g);
   return { g, role: 'dish' };
 }
@@ -469,8 +471,13 @@ function makeVan(s) {
   mk('rect', { class: 'strip-fill', x: -88, y: 0, width: 0, height: 11, rx: 5.5 }, strip);
   // where the bar turns yellow: the warning window is the last third of the way to the due time (the bar fills over three windows), so the tick stands two thirds along
   mk('rect', { class: 'strip-tick', x: -88 + 176 * (2 / 3) - 1, y: -2, width: 2, height: 15 }, strip);
+  // the phone: when the delivery is close or late and nobody has called yet, Mara can ask the manager to call the driver (one fact, has been called)
+  const ask = mk('g', { class: 'van-call', 'data-call': s.id, transform: 'translate(0 49)' }, g);
+  mk('rect', { x: -70, y: -11, width: 140, height: 22, rx: 11 }, ask);
+  const at = mk('text', { y: 4 }, ask); at.textContent = `\u{1F4DE} ${words('kitchen-ask-manager')}`;
+  ask.addEventListener('click', (e) => { e.stopPropagation(); edit([{ op: 'state', subject: s.id, property: plan.terms.called, value: true }]).catch((err) => { console.error(err); say(err.message); }); });
   mk('title', {}, g);
-  return { g, role: 'van', body, wheels, sign: sg, strip };
+  return { g, role: 'van', body, wheels, sign: sg, strip, ask };
 }
 
 function wrap(text, n) {
@@ -510,6 +517,7 @@ function describe(id) {
 const timeOf = (iso) => new Date(iso).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'UTC' }).toLowerCase();
 const minutesAhead = (s) => Math.max(1, Math.ceil(-s.secondsLate / 60));
 // What the world says of each van, in words on its sign: when it is due, and on its way (minutes to go), late (minutes late) or arrived.
+const callSeen = new Map();
 function paintSigns() {
   for (const sp of plan.suppliers) {
     const t = things.get(sp.id);
@@ -524,9 +532,20 @@ function paintSigns() {
     const horizon = Math.max(1, (sp.window ?? 15) * 60 * 3), toGo = sp.secondsLate == null ? horizon : Math.max(0, -sp.secondsLate);
     const frac = stage === 'late' || stage === 'arrived' ? 1 : stage === 'none' ? 0 : Math.min(1, Math.max(0.05, 1 - toGo / horizon));
     t.strip.querySelector('.strip-fill').setAttribute('width', (176 * frac).toFixed(1));
-    t.sign.querySelector('.van-sign-due').textContent = sp.due ? words('kitchen-van-due', { time: timeOf(sp.due) }) : words('kitchen-van-nodue');
-    t.sign.querySelector('.van-sign-state').textContent = state === 'arrived' ? words('kitchen-van-arrived') : state === 'late' ? words('kitchen-van-late', { minutes: sp.minutesLate })
+    const dueText = sp.due ? words('kitchen-van-due', { time: timeOf(sp.due) }) : words('kitchen-van-nodue');
+    const stateText = state === 'arrived' ? words('kitchen-van-arrived') : state === 'late' ? words('kitchen-van-late', { minutes: sp.minutesLate })
       : state === 'ahead' ? words('kitchen-van-ahead', { minutes: minutesAhead(sp) }) : '';
+    // the manager's call, when Mara has asked for one: the phone rings on the sign for three seconds, then the driver's answer (the world says it has been called; the answer is words)
+    const calling = sp.called && !sp.arrived && !sp.left;
+    if (calling && !callSeen.has(sp.id)) callSeen.set(sp.id, Date.now());
+    if (!calling) callSeen.delete(sp.id);
+    const ringing = calling && Date.now() - callSeen.get(sp.id) < 3000;
+    if (ringing) setTimeout(paintSigns, 3100);
+    t.sign.classList.toggle('calling', ringing);
+    t.sign.classList.toggle('answered', calling && !ringing);
+    t.sign.querySelector('.van-sign-due').textContent = !calling ? dueText : ringing ? `\u{1F4DE} ${words('kitchen-call-ring')}` : words('kitchen-call-reply');
+    t.sign.querySelector('.van-sign-state').textContent = !calling ? stateText : ringing ? '' : words('kitchen-call-late');
+    t.ask.style.display = !sp.called && !sp.arrived && !sp.left && (sp.soon || sp.late) ? '' : 'none';
   }
 }
 // The wall clock: the world's now, moved on at the clock's speed since it was read.
@@ -547,9 +566,31 @@ function applyLate() {
     t.g.classList.toggle('at-risk', !!lit && !lateIds.includes(id) && lit.has(id));
     t.g.classList.toggle('is-late', lateIds.includes(id));
   }
+  // inside a supplier's warning window (not late yet) the same things are yellow: a dish at risk, a cook nervous, the badge and ingredient that bring it
+  const warnIds = Object.keys(plan.warns ?? {}).filter((id) => !lateIds.includes(id));
+  const litWarn = new Set(warnIds.flatMap((id) => [id, ...plan.warns[id].dishes, ...plan.warns[id].cooks, ...plan.warns[id].ingredients]));
+  for (const [id, t] of things) t.g.classList.toggle('warned', litWarn.has(id) && !warnIds.includes(id) && !t.g.classList.contains('at-risk'));
+  for (const id of warnIds) things.get(id)?.g.classList.add('is-warned');
+  for (const id of lateIds) things.get(id)?.g.classList.remove('is-warned');
+  for (const id of [...things.keys()].filter((k) => !warnIds.includes(k))) things.get(id)?.g.classList.remove('is-warned');
+  for (const chip of svg.querySelectorAll('.dish [data-depends]')) chip.classList.toggle('warned', !chip.classList.contains('at-risk') && warnIds.includes(chip.dataset.depends) && plan.warns[chip.dataset.depends].dishes.includes(chip.closest('.dish').dataset.dish));
+  for (const chip of svg.querySelectorAll('.dish [data-chip]')) chip.classList.toggle('warned', !chip.classList.contains('at-risk') && warnIds.some((id) => plan.warns[id].dishes.includes(chip.closest('.dish').dataset.dish) && plan.warns[id].ingredients.includes(chip.dataset.chip)));
+  // the stamp says what it is: late (red) or at risk (yellow); the ticket counts down the minutes left to serve it
+  for (const d of plan.dishes) {
+    const t = things.get(d.id); if (!t) continue;
+    const st = t.g.querySelector('.stamp text'); if (st) st.textContent = words(t.g.classList.contains('at-risk') ? 'kitchen-stamp-late' : 'kitchen-stamp-warn');
+    const left = t.g.querySelector('.ticket-left');
+    if (left) {
+      const mins = d.secondsPast == null ? null : Math.ceil(-d.secondsPast / 60);
+      left.textContent = mins == null ? '' : mins >= 0 ? words('kitchen-left', { minutes: mins }) : words('kitchen-over', { minutes: -mins });
+      left.classList.toggle('over', !!d.pastServe);
+    }
+  }
   // the badges and ingredients on a ticket that bring the risk, red too
   for (const chip of svg.querySelectorAll('.dish [data-depends]')) chip.classList.toggle('at-risk', lateIds.includes(chip.dataset.depends) && plan.risks[chip.dataset.depends].dishes.includes(chip.closest('.dish').dataset.dish));
   for (const chip of svg.querySelectorAll('.dish [data-chip]')) chip.classList.toggle('at-risk', lateIds.some((id) => plan.risks[id].dishes.includes(chip.closest('.dish').dataset.dish) && plan.risks[id].ingredients.includes(chip.dataset.chip)));
+  // the supplier badges on a cook's hood: red for a late supplier, yellow inside its warning window
+  for (const b of svg.querySelectorAll('.relies')) { b.classList.toggle('at-risk', lateIds.includes(b.dataset.relies)); b.classList.toggle('warned', !lateIds.includes(b.dataset.relies) && warnIds.includes(b.dataset.relies)); }
   const atRisk = new Set(lateIds.flatMap((id) => plan.risks[id].dishes));
   for (const el of svg.querySelectorAll('[data-lamp]')) el.classList.toggle('at-risk', atRisk.has(el.dataset.lamp));
   const box = $('late');
@@ -595,13 +636,21 @@ const Bar = worldBar({ engine, onChanged: () => { look(); tellParent(); } });
 const Facts = factsBar({ tools: await loadTools(), words, view: () => view, picked: () => Pick.picked(), draw: lightFacts({ Links, pick: () => Pick, view: () => view }), watch: true });
 const tellParent = () => { if (window.parent !== window) window.parent.postMessage({ type: 'erb-changed', reload: true }, location.origin); };
 const linksOf = (id) => view.links.filter((l) => (l.subject === id || l.object === id) && things.has(l.subject) && things.has(l.object))
-  .map((l) => ({ s: l.subject, o: l.object, words: l.words || l.property, state: l.stated ? 'stated' : 'concluded', bad: isRisky(l) }));
+  .map((l) => ({ s: l.subject, o: l.object, words: l.words || l.property, state: l.stated ? 'stated' : 'concluded', bad: isRisky(l), warn: !isRisky(l) && isWarned(l) }));
 // Red means at risk wherever it is true: a link is red when it runs to a late supplier from a dish or cook the world says is at risk, or from an ingredient that comes from one.
 const isRisky = (l) => {
   const late = Object.keys(plan.risks), risk = (s) => late.some((id) => plan.risks[id].dishes.includes(s) || plan.risks[id].cooks.includes(s));
   if (['dependsOn', 'reliesOn'].includes(l.property)) return late.includes(l.object) && risk(l.subject);
   if (l.property === 'comesFrom') return late.includes(l.object);
   if (l.property === 'needs') return late.some((id) => plan.risks[id].dishes.includes(l.subject) && plan.risks[id].ingredients.includes(l.object));
+  return false;
+};
+// Yellow means at risk, not late yet: the same links, to a supplier inside its warning window.
+const isWarned = (l) => {
+  const w = Object.keys(plan.warns ?? {}), risk = (s) => w.some((id) => plan.warns[id].dishes.includes(s) || plan.warns[id].cooks.includes(s));
+  if (['dependsOn', 'reliesOn'].includes(l.property)) return w.includes(l.object) && risk(l.subject);
+  if (l.property === 'comesFrom') return w.includes(l.object);
+  if (l.property === 'needs') return w.some((id) => plan.warns[id].dishes.includes(l.subject) && plan.warns[id].ingredients.includes(l.object));
   return false;
 };
 // What the pointer is on has its links drawn, else the one picked; a click picks, the graph beside the stop picks the same one, and the card is the
@@ -618,7 +667,7 @@ const under = (e, selector) => document.elementsFromPoint(e.clientX, e.clientY).
 function wire(id, t) {
   t.g.addEventListener('pointerenter', () => { if (!drag) point(id); });
   t.g.addEventListener('pointerleave', () => { if (!drag && Pick.hovered() === id) point(null); });
-  t.g.addEventListener('pointerdown', (e) => { if (!e.target.closest('.ingredient-chip, .crate')) startDrag(id, t, e); });
+  t.g.addEventListener('pointerdown', (e) => { if (!e.target.closest('.ingredient-chip, .crate, .van-call')) startDrag(id, t, e); });
 }
 // An ingredient on a ticket is dragged on its own (off the dish, or to another one).
 svg.addEventListener('pointerdown', (e) => {

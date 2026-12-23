@@ -6,7 +6,9 @@
 .relation .line { fill: none; stroke: #1c2a3a; stroke-width: 1.4; }
 .relation.concluded .line { stroke: #0d7d6c; stroke-width: 1.9; stroke-dasharray: 6 4; }
 .relation.bad .line { stroke: #a8201a; stroke-width: 2.6; }
-.rel-arrow.stated path { fill: #1c2a3a; } .rel-arrow.concluded path { fill: #0d7d6c; } .rel-arrow.bad path { fill: #a8201a; }
+.relation.warn .line { stroke: #b57a0a; stroke-width: 2.6; }
+.rel-arrow.stated path { fill: #1c2a3a; } .rel-arrow.concluded path { fill: #0d7d6c; } .rel-arrow.bad path { fill: #a8201a; } .rel-arrow.warn path { fill: #b57a0a; }
 .relation.tag { font: 9.5px Figtree, system-ui, sans-serif; text-anchor: middle; fill: #5b6b7d; paint-order: stroke; stroke: #fff; stroke-width: 5px; stroke-linejoin: round; }
 .relation.tag.concluded { fill: #0d7d6c; font-weight: 600; }
 .relation.tag.bad { fill: #a8201a; font-weight: 600; }
+.relation.tag.warn { fill: #8a5d00; font-weight: 600; }

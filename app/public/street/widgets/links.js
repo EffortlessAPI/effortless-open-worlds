@@ -23,7 +23,7 @@ function showRelated(links, focus) {
   if (!links?.length) return;
   const pairs = new Map();
   const lines = links.filter((l) => l.s !== l.o).map((l) => {
-    const kind = l.bad ? 'bad' : l.state === 'stated' ? 'stated' : 'concluded', [first, second] = [l.s, l.o].sort();
+    const kind = l.bad ? 'bad' : l.warn ? 'warn' : l.state === 'stated' ? 'stated' : 'concluded', [first, second] = [l.s, l.o].sort();
     const g = mk('g', { class: `relation ${kind}`, 'data-s': l.s, 'data-o': l.o }, layers.links);
     const line = { ...l, kind, first, second, g, halo: mk('path', { class: 'halo' }, g), path: mk('path', { class: 'line', 'marker-end': `url(#rel-arrow-${kind})` }, g) };
     line.text = mk('text', { class: `relation tag ${kind}` }, layers['link-words']);        // (its words over the people)

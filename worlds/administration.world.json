@@ -2670,6 +2670,46 @@
       "dependsOn=dependsOn"
     ],
     [
+      "Pass",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#servedBy"
+    ],
+    [
+      "Pass",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#takesMinutes"
+    ],
+    [
+      "Pass",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#secondsPastServe"
+    ],
+    [
+      "Pass",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isPastServe"
+    ],
+    [
+      "Pass",
+      "binds",
+      "served=servedBy"
+    ],
+    [
+      "Pass",
+      "binds",
+      "takes=takesMinutes"
+    ],
+    [
+      "Pass",
+      "binds",
+      "secondsPast=secondsPastServe"
+    ],
+    [
+      "Pass",
+      "binds",
+      "pastServe=isPastServe"
+    ],
+    [
       "Pantry",
       "isA",
       "Widget"
@@ -5528,6 +5568,26 @@
       "DeliveryClock",
       "binds",
       "worried=WorriedCook"
+    ],
+    [
+      "DeliveryClock",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#WarnedDish"
+    ],
+    [
+      "DeliveryClock",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#WarnedCook"
+    ],
+    [
+      "DeliveryClock",
+      "binds",
+      "warned=WarnedDish"
+    ],
+    [
+      "DeliveryClock",
+      "binds",
+      "nervous=WarnedCook"
     ],
     [
       "Kitchen",

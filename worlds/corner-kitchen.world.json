@@ -37,14 +37,20 @@
     { "id": "dueSoonMinutes", "label": "is due soon this many minutes before its due time", "kind": "value", "datatype": "integer", "single": true },
     { "id": "isNearDue", "label": "is near its due time", "kind": "value", "datatype": "boolean", "single": true, "formula": "=IF({{dueSoonMinutes}} > 0, AND({{secondsLate}} <= 0, {{secondsLate}} + {{dueSoonMinutes}} * 60 >= 0), FALSE)" },
     { "id": "hasLeft", "label": "has left", "kind": "value", "datatype": "boolean", "single": true },
-    { "id": "wasCalled", "label": "has been called", "kind": "value", "datatype": "boolean", "single": true }
+    { "id": "wasCalled", "label": "has been called", "kind": "value", "datatype": "boolean", "single": true },
+    { "id": "servedBy", "label": "is to be served by", "kind": "value", "datatype": "datetime", "single": true },
+    { "id": "takesMinutes", "label": "takes this many minutes to make", "kind": "value", "datatype": "integer", "single": true },
+    { "id": "secondsPastServe", "label": "seconds past its serving time", "kind": "value", "datatype": "integer", "single": true, "formula": "=DATETIME_DIFF(NOW(), {{servedBy}}, \"seconds\")" },
+    { "id": "isPastServe", "label": "is past its serving time", "kind": "value", "datatype": "boolean", "single": true, "formula": "={{secondsPastServe}} > 0" }
   ],
   "definitions": [
     { "ClassDefinitionId": "PastDue", "Label": "Past its due time", "Meaning": "A delivery whose due time is behind the world's clock.", "OnProperty": "hasPassedDue", "HasValue": "true", "SortOrder": 40 },
     { "ClassDefinitionId": "Arrived", "Label": "Arrived", "Meaning": "A delivery that has arrived.", "OnProperty": "hasArrived", "HasValue": "true", "SortOrder": 41 },
     { "ClassDefinitionId": "LateSupplier", "Label": "Late", "Meaning": "A supplier past its due time that has not arrived: counted over the facts in hand (closed world).", "IntersectionOf": "PastDue", "NotIn": "Arrived", "IsClosedWorld": true, "SortOrder": 42 },
-    { "ClassDefinitionId": "AtRiskDish", "Label": "At risk", "Meaning": "A dish that depends on a late supplier.", "OnProperty": "dependsOn", "SomeValuesFrom": "LateSupplier", "SortOrder": 43 },
+    { "ClassDefinitionId": "AtRiskDish", "Label": "Late", "Meaning": "A dish that depends on a late supplier (red: its delivery is late).", "OnProperty": "dependsOn", "SomeValuesFrom": "LateSupplier", "SortOrder": 43 },
     { "ClassDefinitionId": "WorriedCook", "Label": "Worried", "Meaning": "A cook who relies on a late supplier.", "OnProperty": "reliesOn", "SomeValuesFrom": "LateSupplier", "SortOrder": 44 },
+    { "ClassDefinitionId": "WarnedDish", "Label": "At risk", "Meaning": "A dish that depends on a supplier inside its warning window (yellow: the delivery is not late yet).", "OnProperty": "dependsOn", "SomeValuesFrom": "DueSoon", "SortOrder": 47 },
+    { "ClassDefinitionId": "WarnedCook", "Label": "Nervous", "Meaning": "A cook who relies on a supplier inside its warning window.", "OnProperty": "reliesOn", "SomeValuesFrom": "DueSoon", "SortOrder": 48 },
     { "ClassDefinitionId": "DueSoon", "Label": "Due soon", "Meaning": "A delivery whose due time is close, within its warning window, and which has not passed it.", "OnProperty": "isNearDue", "HasValue": "true", "SortOrder": 45 },
     { "ClassDefinitionId": "Departed", "Label": "Left", "Meaning": "A delivery that has arrived and whose van has since left.", "OnProperty": "hasLeft", "HasValue": "true", "SortOrder": 46 }
   ],
@@ -109,13 +115,19 @@
     ["GreenAcre", "dueSoonMinutes", 15],
     ["HillFarm", "dueSoonMinutes", 15],
     ["CrumbBakery", "dueSoonMinutes", 15],
-    ["CrumbBakery", "dueAt", "2026-12-21T18:00:00Z"]
+    ["CrumbBakery", "dueAt", "2026-12-21T18:00:00Z"],
+    ["RoastChicken", "servedBy", "2026-12-21T19:00:00Z"],
+    ["TomatoSoup", "servedBy", "2026-12-21T19:00:00Z"],
+    ["PlumTart", "servedBy", "2026-12-21T19:00:00Z"],
+    ["RoastChicken", "takesMinutes", 20],
+    ["TomatoSoup", "takesMinutes", 25],
+    ["PlumTart", "takesMinutes", 20]
   ],
   "rules": { "inverse": true, "symmetric": true, "chain": true, "domain": true, "disjoint": true, "subproperty": true, "transitive": true, "subclass": true },
   "uses": {
     "cooks": true, "isCookedBy": true, "needs": true, "comesFrom": true, "supplies": true, "needsIngredient": true, "dependsOn": true,
     "reliesOn": true, "worksStation": true, "isForTable": true,
-    "dueAt": true, "hasArrived": true, "secondsLate": true, "minutesLate": true, "hasPassedDue": true, "dueSoonMinutes": true, "isNearDue": true, "hasLeft": true, "wasCalled": true
+    "dueAt": true, "hasArrived": true, "secondsLate": true, "minutesLate": true, "hasPassedDue": true, "dueSoonMinutes": true, "isNearDue": true, "hasLeft": true, "wasCalled": true, "servedBy": true, "takesMinutes": true, "secondsPastServe": true, "isPastServe": true
   },
   "settings": { "BigSchoolMinSize": 3, "BigSchoolIsOn": false, "BigSchoolStudentIsOn": false, "EmptyBuildingIsOn": false, "ClockInstant": "2026-12-21T17:40:00Z", "ClockSetAt": "2026-12-21T17:40:00Z", "ClockIsRunning": false, "ClockSpeed": 1 },
   "views": ["Kitchen", "Deliveries", "Manager", "Graph", "OntologyEditor", "OwlAndShacl", "Docs"],

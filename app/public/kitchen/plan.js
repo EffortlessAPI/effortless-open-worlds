@@ -36,6 +36,8 @@ export function kitchenPlan(view, bindings) {
     supplier: term('DeliveryDoor', 'supplier'), farm: term('DeliveryDoor', 'farm'), bakery: term('DeliveryDoor', 'bakery'), supplies: term('DeliveryDoor', 'supplies'),
     due: term('DeliveryClock', 'due'), arrived: term('DeliveryClock', 'arrived'), secondsLate: term('DeliveryClock', 'secondsLate'), minutesLate: term('DeliveryClock', 'minutesLate'),
     pastDue: term('DeliveryClock', 'pastDue'), window: term('DeliveryClock', 'window'), soon: term('DeliveryClock', 'soon'), departed: term('DeliveryClock', 'departed'), nearDue: term('DeliveryClock', 'nearDue'), hasLeft: term('DeliveryClock', 'hasLeft'), called: term('DeliveryClock', 'called'), late: term('DeliveryClock', 'late'), atRisk: term('DeliveryClock', 'atRisk'), worried: term('DeliveryClock', 'worried'),
+    warned: term('DeliveryClock', 'warned'), nervous: term('DeliveryClock', 'nervous'),
+    served: term('Pass', 'served'), takes: term('Pass', 'takes'), secondsPast: term('Pass', 'secondsPast'), pastServe: term('Pass', 'pastServe'),
   };
   for (const key of ['individuals', 'isA', 'links', 'values']) if (!Array.isArray(view?.[key])) throw new Error(`The world's answer has no list of ${key}`);
   const who = new Map(view.individuals.map((i) => [i.id, i]));
@@ -53,10 +55,12 @@ export function kitchenPlan(view, bindings) {
   const among = (ids) => (x) => ids.includes(x);
   const dishes = dishIds.map((id) => ({ ...face(id), kind: is(id, T.soup) ? 'soup' : is(id, T.main) ? 'main' : is(id, T.dessert) ? 'dessert' : 'dish',
     table: valueOf(T.table, id), cookedBy: objects(T.cookedBy, id).filter(among(cookIds)), needs: objects(T.needs, id).filter(among(ingredientIds)),
-    dependsOn: objects(T.dependsOn, id).filter(among(supplierIds)), atRisk: !!T.atRisk && is(id, T.atRisk) }));
+    dependsOn: objects(T.dependsOn, id).filter(among(supplierIds)), atRisk: !!T.atRisk && is(id, T.atRisk), warned: !!T.warned && is(id, T.warned),
+    // (the table's time, on the world's clock: when it is to be served, how many minutes it takes to make, how far past that it is (negative: time left))
+    servedBy: T.served ? valueOf(T.served, id) : null, takes: T.takes ? number(T.takes, id) : null, secondsPast: T.secondsPast ? number(T.secondsPast, id) : null, pastServe: !!T.pastServe && valueOf(T.pastServe, id) === 'true' }));
   const cooks = cookIds.map((id) => ({ ...face(id), kind: is(id, T.chef) ? 'chef' : is(id, T.lineCook) ? 'lineCook' : 'cook', station: valueOf(T.station, id),
     cooks: objects(T.cooks, id).filter(among(dishIds)), needs: objects(T.needsIngredient, id).filter(among(ingredientIds)),
-    reliesOn: objects(T.reliesOn, id).filter(among(supplierIds)), worried: !!T.worried && is(id, T.worried) }));
+    reliesOn: objects(T.reliesOn, id).filter(among(supplierIds)), worried: !!T.worried && is(id, T.worried), nervous: !!T.nervous && is(id, T.nervous) }));
   const ingredients = ingredientIds.map((id) => ({ ...face(id), from: objects(T.comesFrom, id).filter(among(supplierIds)) }));
   const suppliers = supplierIds.map((id) => ({ ...face(id), kind: is(id, T.farm) ? 'farm' : is(id, T.bakery) ? 'bakery' : 'supplier',
     supplies: objects(T.supplies, id).filter(among(ingredientIds)),
@@ -76,6 +80,13 @@ export function kitchenPlan(view, bindings) {
     ingredients: ingredients.filter((i) => i.from.includes(supplier)).map((i) => i.id),
   });
   const risks = Object.fromEntries(suppliers.filter((s) => s.late).map((s) => [s.id, atRisk(s.id)]));
+  // The same for a supplier inside its warning window (yellow): the dishes the world says are at risk (not late yet) that depend on it, the cooks it says are nervous.
+  const warnOf = (supplier) => ({
+    dishes: dishes.filter((d) => d.warned && d.dependsOn.includes(supplier)).map((d) => d.id),
+    cooks: cooks.filter((c) => c.nervous && c.reliesOn.includes(supplier)).map((c) => c.id),
+    ingredients: ingredients.filter((i) => i.from.includes(supplier)).map((i) => i.id),
+  });
+  const warns = Object.fromEntries(suppliers.filter((s) => s.soon && !s.late).map((s) => [s.id, warnOf(s.id)]));
 
   const carried = view.individuals.filter((i) => !taken.has(i.id)).map((i) => face(i.id));
   // A newcomer is carried and nothing at all is said of them: no class, no link, no value. The kitchen offers them a free stove (drop them on it: they are a line cook).
@@ -90,6 +101,6 @@ export function kitchenPlan(view, bindings) {
     const k = kinds.get(f.property) ?? { property: f.property, words: f.words || f.property, count: 0 };
     k.count += 1; kinds.set(f.property, k);
   }
-  return { clock: view.clock ?? null, terms: T, cooks, dishes, ingredients, suppliers, stoveOf: Object.fromEntries(stoveOf), risks, carried, newcomers, waiting, carriedKinds: [...kinds.values()],
+  return { clock: view.clock ?? null, terms: T, cooks, dishes, ingredients, suppliers, stoveOf: Object.fromEntries(stoveOf), risks, warns, carried, newcomers, waiting, carriedKinds: [...kinds.values()],
     none: !dishes.length && !cooks.length && !ingredients.length && !suppliers.length, drawn: [...taken] };
 }
