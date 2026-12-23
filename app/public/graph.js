@@ -1399,7 +1399,7 @@
     }
     // What they say of themselves: a box for each kind of value the world has, holding the current one. Typed in, it is stated; emptied, taken back.
     const theirs = new Set(V.isA.filter((m) => String(m.individual) === id).map((m) => m.class));
-    const fits = (property) => { const d = V.properties.find((x) => x.PropertyId === property)?.DomainClass; return isBlank(d) || theirs.has(d); };
+    const fits = (property) => { const d = V.properties.find((x) => x.PropertyId === property)?.DomainClass; return !isBlank(d) && theirs.has(d); };
     // A kind of fact with no value here whose domain is none of their classes is not a line of its own: it waits behind ONE row (a card in a big world lists dozens of them).
     const far = new Map();
     for (const { p, value, at } of valuesOf(id)) {
@@ -1419,7 +1419,7 @@
     // linda's car is not parked anywhere. And yet..."). What fits is read from the world's own rows (Properties.DomainClass, its isA).
     const open = new Set(linkKinds().filter((k) => { const p = V.properties.find((x) => x.PropertyId === k.Property);
       return p?.IsUserAddable === true && (isBlank(p.DomainClass) || theirs.has(p.DomainClass)); }).map((k) => k.Wording));
-    const addable = new Set(linkKinds().filter((k) => { const p = V.properties.find((x) => x.PropertyId === k.Property); return p?.IsUserAddable === true && !open.has(k.Wording); }).map((k) => k.Wording));
+    const addable = new Set(linkKinds().filter((k) => { const p = V.properties.find((x) => x.PropertyId === k.Property); return p?.IsUserAddable === true && !(!isBlank(p.DomainClass) && theirs.has(p.DomainClass)); }).map((k) => k.Wording));
     const isFar = (said, chips) => chips.length === (far.get(said) ?? 0) && (chips.length > 0 || addable.has(said));
     const lineHtml = ([said, chips]) => `<li><span class="wording">${esc(said)}</span>${chips.join('')}${linkPlus(id, said, linkPattern.get(said))}</li>`;
     const section = (name, lines) => `<section class="group"><h4>${esc(name)}</h4><ul class="facts">${lines.map(lineHtml).join('')}</ul></section>`;

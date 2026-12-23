@@ -72,8 +72,10 @@ test('a card shows the kinds of link that fit, empty ones with just their +: a c
     await page.until(`!!${line}`, 'the line "is parked in", though the car is parked nowhere');
     assert.equal(await page.run(`${line}.querySelectorAll('.chip').length`), 0, 'nothing in it yet');
     assert.ok(await page.run(`!!${line}.querySelector('[data-link-plus]')`), 'only its +');
-    assert.equal(await page.run(`[...document.querySelectorAll('#person-pop .person[data-id="AnnsCar"] .facts li .wording')].some((w) => w.textContent === 'works at')`), false,
-      'a kind whose domain is somebody else\'s (works at: a Mechanic) is no line of a car');
+    // (a kind whose domain is somebody else's, works at: a Mechanic, is no line of a car; it waits behind the one row "another kind of fact", closed)
+    assert.equal(await page.run(`[...document.querySelectorAll('#person-pop .person[data-id="AnnsCar"] .facts li .wording')].some((w) => w.textContent === 'works at' && w.checkVisibility({ contentVisibilityAuto: true }))`), false,
+      'a kind whose domain is somebody else\'s (works at: a Mechanic) is no line of a car, until the row that holds it is opened');
+    assert.ok(await page.run(`!!document.querySelector('#person-pop .person[data-id="AnnsCar"] details.kinds-more:not([open]) .wording')`), 'the kinds that do not fit wait behind one row');
     await page.run(`${line}.querySelector('[data-link-plus]').click()`);
     await page.until(`!!document.querySelector('.fact-pop')`, 'the popup, for the car and "is parked in"');
     await enter(page, 'Bay 2');
