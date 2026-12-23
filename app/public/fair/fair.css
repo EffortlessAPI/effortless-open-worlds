@@ -285,7 +285,7 @@ html.in-frame #message:empty { display: none; }
 .board .machinery .counts { display: flex; gap: 8px; }
 .board .machinery .count { padding: 3px 12px; border-radius: 999px; font-size: 14px; border: 1.5px solid #1c2a3a; }
 .board .machinery .count.concluded { border-color: #0d7d6c; border-style: dashed; color: #0a5c50; }
-.board .machinery .cols { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.8fr) minmax(0, 1.1fr); gap: 14px; }
+.board .machinery .cols { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 0.75fr) minmax(0, 1.05fr); gap: 14px; }
 .board .panel { min-width: 0; border-radius: 14px; background: var(--soft); padding: 4px 14px 14px; }
 .board .machine { width: 100%; height: auto; display: block; }
 .board .machine .state .body { fill: #fff; stroke: #d7dee8; stroke-width: 1.5; filter: drop-shadow(0 2px 3px rgb(16 24 40 / 0.08)); }
@@ -299,6 +299,7 @@ html.in-frame #message:empty { display: none; }
 .board .machine .move.no line { stroke: var(--a); stroke-dasharray: 5 4; }
 .board .machine .move text { font: 700 14px Figtree, system-ui, sans-serif; text-anchor: middle; fill: #52627a; }
 .board .machine .move text.side { text-anchor: start; }
+.board .machine .move text.side.left { text-anchor: end; }
 .board .machine .move.no text { fill: var(--a); }
 .board .machine marker path { fill: #8795a6; }
 .board .machine #board-arrow-no path { fill: var(--a); }

@@ -226,16 +226,17 @@ export function makeBoard({ root, words, onPick, heldBy = () => [] }) {
   // A turn's stages as boxes, each with how many turns are in it now; an arrow from one to the next carries the moment that ends the stage, its formula
   // on hover; under them the stage's own formula.
   function machine() {
-    const t = T(), W = 220, H = 58;
+    const t = T(), W = 236, H = 58;
     const box = (role, x, y) => `<g class="state" data-stage="${esc(role)}" transform="translate(${x} ${y})"><rect class="body" x="${-W / 2}" y="${-H / 2}" width="${W}" height="${H}" rx="14"/><rect class="stripe" x="${-W / 2}" y="${-H / 2}" width="8" height="${H}" rx="4"/>
       <text class="name" x="${-W / 2 + 20}" y="6">${esc(classLabel(t[role]))}</text><circle class="badge" cx="${W / 2 - 24}" cy="0" r="15"/><text class="n" x="${W / 2 - 24}" y="6">${esc(members(t[role]) ?? 0)}</text></g>`;
     const arrow = (x1, y1, x2, y2, text, property, cls = '') => {
-      const across = y1 === y2, tx = across ? (x1 + x2) / 2 : x1 + 12, ty = across ? y1 - 12 : (y1 + y2) / 2 + 5;
-      return `<g class="move${cls ? ` ${cls}` : ''}"><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" marker-end="url(#board-arrow${cls ? `-${cls}` : ''})"/><text x="${tx}" y="${ty}" class="${across ? '' : 'side'}"><title>${esc(prop(property)?.ValueFormula ?? '')}</title>${esc(text)}</text></g>`;
+      // (words across go over the boxes' tops: they are wider than the gap; words down go beside the arrow, on its left in the last column, clear of the edge)
+      const across = y1 === y2, left = !across && x1 > 600, tx = across ? (x1 + x2) / 2 : left ? x1 - 12 : x1 + 12, ty = across ? y1 - H / 2 - 10 : (y1 + y2) / 2 + 5;
+      return `<g class="move${cls ? ` ${cls}` : ''}"><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" marker-end="url(#board-arrow${cls ? `-${cls}` : ''})"/><text x="${tx}" y="${ty}" class="${across ? '' : left ? 'side left' : 'side'}"><title>${esc(prop(property)?.ValueFormula ?? '')}</title>${esc(text)}</text></g>`;
     };
     const stage = prop(t.stage)?.ValueFormula ?? '';
-    const X = [125, 480, 835], Y = [56, 166, 276];
-    return `<svg class="machine" viewBox="0 0 960 316" role="img" aria-label="${esc(words('fair-board-machine'))}"><defs>
+    const X = [128, 450, 772], Y = [70, 180, 290];
+    return `<svg class="machine" viewBox="0 0 900 330" role="img" aria-label="${esc(words('fair-board-machine'))}"><defs>
       <marker id="board-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z"/></marker>
       <marker id="board-arrow-no" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z"/></marker></defs>
       ${arrow(X[0] + W / 2, Y[0], X[1] - W / 2 - 4, Y[0], label(t.front), t.front)}${arrow(X[1] + W / 2, Y[0], X[2] - W / 2 - 4, Y[0], words('fair-board-fits'), t.checked)}
