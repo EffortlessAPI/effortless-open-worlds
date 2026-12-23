@@ -56,6 +56,7 @@
   ],
   "definitions": [
     { "ClassDefinitionId": "ClosedGarage", "Label": "Closed", "Meaning": "A garage nobody works at: counted over the facts in hand (closed world). Its sign says CLOSED.", "IntersectionOf": "Garage", "OnProperty": "worksAt", "OnInverse": true, "MaxCount": 0, "IsClosedWorld": true, "SortOrder": 40 },
+    { "ClassDefinitionId": "MissingPlate", "Label": "Missing plate", "Meaning": "A vehicle that has no plate stated: counted over the facts in hand (closed world).", "IntersectionOf": "Vehicle", "OnProperty": "hasPlate", "MaxCount": 0, "IsClosedWorld": true, "SortOrder": 39 },
     { "ClassDefinitionId": "Overdue", "Label": "Overdue", "Meaning": "A vehicle whose promise is behind the world's clock: dropped off, plus the minutes it was quoted, is earlier than now.", "OnProperty": "isLate", "HasValue": "true", "SortOrder": 41 },
     { "ClassDefinitionId": "Unattended", "Label": "Unattended", "Meaning": "A vehicle that no mechanic is repairing: counted over the facts in hand (closed world).", "IntersectionOf": "Vehicle", "OnProperty": "isRepairing", "OnInverse": true, "MaxCount": 0, "IsClosedWorld": true, "SortOrder": 41 },
     { "ClassDefinitionId": "LeftWaiting", "Label": "Left waiting", "Meaning": "An overdue vehicle that no mechanic is repairing and that is not yet ready to go: counted over the facts in hand (closed world). A finished car is not left waiting.", "IntersectionOf": "Overdue, Unattended", "NotIn": "ReadyToGo", "IsClosedWorld": true, "SortOrder": 42 },
@@ -95,7 +96,6 @@
     ["Ann", "isA", "Customer"],
     ["AnnsCar", "isA", "Car"],
     ["Ann", "owns", "AnnsCar"],
-    ["AnnsCar", "hasPlate", "7KQ 214"],
     ["AnnsCar", "hasProblem", "Squealing brakes"],
     ["AnnsCar", "quotedMinutes", 45],
     ["AnnsCar", "droppedOffAt", "2026-12-21T11:00:00Z"],

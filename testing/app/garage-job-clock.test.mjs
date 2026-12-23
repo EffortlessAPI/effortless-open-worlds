@@ -49,7 +49,15 @@ test('the world works out the job on its own clock, on every engine: promised by
       assert.deepEqual(are(t, 'WaitingStep'), ['Pay', 'PerformRepairs'], `${engine}: source parts (not done) comes before both, the payment by Transitive`);
       assert.deepEqual(are(t, 'ReadyToPay'), [], engine);
       assert.deepEqual(are(t, 'ReadyToGo'), [], engine);
+      assert.deepEqual(are(t, 'MissingPlate'), ['AnnsCar'], `${engine}: the new car has no plate yet, and the world says so`);
     }
+    // Given a plate, the car is no longer missing one, on every engine.
+    await edit(port, { op: 'state', subject: 'AnnsCar', property: 'hasPlate', value: '7KQ 214' });
+    for (const engine of ['typescript', 'postgres', 'owl']) {
+      const p = await ask(port, engine, 'GET', '/api/world');
+      assert.deepEqual(are(p, 'MissingPlate'), [], `${engine}: with a plate, the car is not missing one`);
+    }
+    await edit(port, { op: 'unstate', subject: 'AnnsCar', property: 'hasPlate', value: '7KQ 214' });
     // Wound back to 11:35, the promise is ten minutes ahead and nobody is fuming.
     await edit(port, { op: 'clock', at: '2026-12-21T11:35:00Z' });
     let t = await ask(port, null, 'GET', '/api/world');
