@@ -105,8 +105,8 @@ function places() {
   // A candidate who has lost gets up and walks away, out of the picture on the side of the hall they were on (a person walks to where the world puts them; when the
   // clock goes back and they have not lost, they walk back to their seat)
   // whoever is elected stands up and comes to the front of the steps, glass raised
-  for (const c of plan.candidates) { const here = c.elected && at.get(c.id); if (here && here.where === 'chamber') at.set(c.id, { x: here.x, y: STEP_FEET, s: PERSON, where: 'steps' }); }
-  for (const c of plan.candidates) { const here = c.lost && at.get(c.id); if (here) at.set(c.id, { x: here.x < W / 2 ? -80 : W + 80, y: FEET, s: PERSON, where: 'square' }); }
+  for (const c of plan.candidates) { const here = c.elected && at.get(c.id); if (here && here.where === 'chamber') at.set(c.id, { x: here.x, y: STEP_FEET, s: PERSON * 1.2, where: 'steps' }); }
+  for (const c of plan.candidates) { const here = c.lost && at.get(c.id); if (here) at.set(c.id, { x: here.x < W / 2 ? -300 : W + 300, y: FEET, s: PERSON, where: 'square' }); }
   return at;
 }
 
@@ -255,7 +255,7 @@ function drawBoard() {
       v.textContent = words(Number(c.count) === 1 ? 'hall-votes-one' : 'hall-votes', { count: c.count });
       // and whose they are (the world's own votes: who votes for this candidate)
       const from = plan.votes.filter((x) => x.candidate === c.id).map((x) => labelOf(x.voter));
-      if (from.length) { const f = mk('text', { class: 'board-votes-from', x: b.x + 238, y: y + 50, 'data-votes-from': c.id }, row); f.textContent = words('hall-votes-from', { names: from.join(', ') }); }
+      if (from.length) { const f = mk('text', { class: 'board-votes-from', x: b.x + 228, y: y + 50, 'data-votes-from': c.id }, row); f.textContent = words('hall-votes-from', { names: from.join(', ') }); }
     }
     if (!kind) return;
     const at = mk('g', { transform: `translate(${b.x + 98} ${y + 45})` }, row);
@@ -483,7 +483,7 @@ function makePerson(id, where) {
   mk('path', { d: 'M0 -4.5l1.3 3h3.2l-2.6 2l1 3.2l-2.9 -1.9l-2.9 1.9l1 -3.2l-2.6 -2h3.2z', fill: '#fff' }, medal);
   // the rosette of the candidate they vote for, on the coat
   // the glass an elected candidate raises (a flute, held in the right hand: it follows the arm, and shows only for the elected)
-  const glass = mk('g', { class: 'glass', transform: 'translate(0.5 14)' }, parts.armR);
+  const glass = mk('g', { class: 'glass', transform: 'translate(0.5 13) scale(1.5)' }, parts.armR);
   mk('rect', { x: -0.8, y: 0, width: 1.6, height: 6, fill: '#e8f3ff' }, glass);
   mk('path', { d: 'M-4 6h8l-1 12q-3 3 -6 0z', fill: '#fff6c8', stroke: '#e8f3ff', 'stroke-width': 1 }, glass);
   for (const [bx, d] of [[-1, 0], [1, 0.5], [0, 1]]) mk('circle', { class: 'bubble', cx: bx, cy: 12, r: 0.9, fill: '#fff', style: `animation-delay:${d}s` }, glass);
@@ -558,7 +558,7 @@ function celebrate() {
       [[-64, -34, 26], [66, -40, 28], [0, -78, 32]].forEach(([dx, dy, r], k) => burst(hx + dx, hy + dy, r, -k * 0.55, k));
       [[-40, -12], [42, -18], [-24, -46], [28, -50], [0, -62], [-52, -50], [54, -44]].forEach(([dx, dy], k) => star(hx + dx, hy + dy, 0.9 + (k % 3) * 0.25, -k * 0.37));
     }
-    [[BOARD.x + 100, row - 2], [BOARD.x + 250, row - 2], [BOARD.x + 330, row + 52]].forEach(([x, y], k) => star(x, y, 1.0 + k * 0.15, -k * 0.5));
+    [[BOARD.x + 100, row - 2], [BOARD.x + 250, row - 2]].forEach(([x, y], k) => star(x, y, 1.0 + k * 0.15, -k * 0.5));
   });
 }
 

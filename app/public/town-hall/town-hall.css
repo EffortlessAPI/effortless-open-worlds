@@ -35,7 +35,7 @@ h1 { margin: 0; font-size: 1.35rem; }
 .board-count.unknown { fill: #8a96a3; font-size: 14px; }
 .board-bar { transition: width 0.8s cubic-bezier(.3,1.4,.5,1); }
 .board-row.drop .row-bg { fill: rgb(255 216 74 / 0.35); stroke: #ffd84a; stroke-width: 3; stroke-dasharray: 8 5; }
-.board-votes-from { font: 700 14px Figtree, system-ui, sans-serif; fill: #b9c8d8; text-anchor: start; }
+.board-votes-from { font: 700 13px Figtree, system-ui, sans-serif; fill: #b9c8d8; text-anchor: start; }
 .board-votes { font: 800 17px Figtree, system-ui, sans-serif; fill: #e8eef5; text-anchor: start; }
 .board-tag text { font: 900 15px Figtree, system-ui, sans-serif; letter-spacing: 2px; text-anchor: middle; }
 .board-tag.leading rect { fill: #2fb57a; stroke: #14684a; stroke-width: 2; } .board-tag.leading text { fill: #04301f; }
