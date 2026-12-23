@@ -14857,7 +14857,10 @@ INSERT INTO world_texts (world_text_id, text)
 VALUES ('kitchen-call-ring', 'Calling the driver') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
-VALUES ('kitchen-call-reply', 'Driver: right around the corner, a few minutes late') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('kitchen-call-reply', 'Right around the corner') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('kitchen-call-late', 'just a few minutes late') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('railway-title', 'Railway') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -15037,13 +15040,13 @@ INSERT INTO world_texts (world_text_id, text)
 VALUES ('fair-drop-green', 'Let go to take {person} off every ride and out of every line') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
-VALUES ('fair-too-short', 'Too short to ride') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('fair-too-short', 'Too short to ride alone') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('fair-too-tall', 'Too tall to ride') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
-VALUES ('fair-too-short-title', '{person} is too short for {ride}: the world concludes it from their height and the ride''s minimum height. They wait here, off the ride.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('fair-too-short-title', '{person} is too short to ride {ride} alone: the world concludes it from their height, the ride''s minimum height, and no parent of theirs going through the height check with them. They wait here, off the ride.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('fair-too-tall-title', '{person} is too tall for {ride}: the world concludes it from their height and the ride''s maximum height. They wait here, off the ride.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -15457,21 +15460,6 @@ INSERT INTO world_texts (world_text_id, text)
 VALUES ('fair-board-rides', 'The rides') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
-VALUES ('fair-board-ride', 'ride') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('fair-board-kind', 'what it is') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('fair-board-limits', 'height') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('fair-board-timings', 'check · ride · way out') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('fair-board-on-it', 'on it now') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
 VALUES ('fair-board-person', 'What the world knows about {person}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
@@ -15490,19 +15478,7 @@ INSERT INTO world_texts (world_text_id, text)
 VALUES ('fair-board-their-turns', 'Their turns') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
-VALUES ('fair-board-turn-stage', 'stage now') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('fair-board-turn-times', 'joined · front · checked · ride ends · out') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('fair-board-turn-seconds', 'line · check · ride · way out · whole') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
 VALUES ('fair-board-stands', 'The stands') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('fair-board-bought', 'bought') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('fair-board-machinery', 'The machinery') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -15518,9 +15494,6 @@ VALUES ('fair-board-definitions', 'Defined classes') ON CONFLICT (world_text_id)
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('fair-board-rules', 'Rules') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('fair-board-counts', '{stated} facts stated, {concluded} concluded') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('fair-board-machine', 'A turn''s state machine') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -15556,16 +15529,118 @@ INSERT INTO world_texts (world_text_id, text)
 VALUES ('fair-board-boards', 'Height boards, in the order they went up') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
-VALUES ('fair-board-board-from', 'in force from') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('time-seconds', '{n} s') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
-VALUES ('fair-board-board-until', 'until') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('time-minutes', '{n} min') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
-VALUES ('fair-board-board-limits', 'at least · at most (cm)') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('time-hours', '{n} h') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
-VALUES ('fair-board-checked-against', 'checked against (cm)') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('time-ago', '{d} ago') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('time-in', 'in {d}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('time-now', 'now') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('fair-board-rides-count', 'rides') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('fair-board-world-clock', 'World clock') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('fair-board-clock-running', 'running at {n}×') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('fair-board-clock-stopped', 'stopped') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('fair-board-cm', '{n} cm') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('fair-board-at-least', 'at least {cm}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('fair-board-at-most', 'at most {cm}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('fair-board-no-limit', 'no height limit') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('fair-board-limits-now', 'Height limit now') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('fair-board-step-queuing', 'line') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('fair-board-step-qualifying', 'height check') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('fair-board-step-riding', 'ride') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('fair-board-step-exiting', 'way out') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('fair-board-nobody-on', 'nobody on it') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('fair-board-in-its-line', 'in its line') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('fair-board-board-span', 'from {from} until {until}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('fair-board-board-since', 'from {from}, no end yet') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('fair-board-left', '{d} left') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('fair-board-joined', 'joined at {time}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('fair-board-whole', 'whole turn') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('fair-board-no-turns', 'No turns yet.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('fair-board-facts', 'Every fact about them') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('fair-board-concluded-count', 'concluded') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('fair-story-queuing', '{ahead} ahead in the line; at the front at {front}.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('fair-story-qualifying', 'At the height check until {checked}.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('fair-story-riding', 'Boarded at {checked}; the ride ends at {ends}.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('fair-story-exiting', 'Off the ride at {ends}; through the exit at {out}.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('fair-story-done', 'Boarded at {checked}, off at {ends}, through the exit at {out}.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('fair-story-too-short', 'Measured {rider} against at least {min}: too short. Turned away at {checked}.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('fair-story-too-tall', 'Measured {rider} against at most {max}: too tall. Turned away at {checked}.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('fair-story-measured', ' Measured {rider}, the board said at least {min}.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('fair-story-measured-both', ' Measured {rider}, the board said at least {min} and at most {max}.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 -- ----------------------------------------------------------------------------
 -- Engines: The execution engines the page can be computed by. Each is a build output of this rulebook.

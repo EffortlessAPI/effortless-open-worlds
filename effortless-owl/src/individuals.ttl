@@ -45415,7 +45415,12 @@ effortless-open-worlds:kitchen-call-ring a effortless-open-worlds:WorldTexts ;
 effortless-open-worlds:kitchen-call-reply a effortless-open-worlds:WorldTexts ;
     erb:key "kitchen-call-reply" ;
     effortless-open-worlds:worldTextId "kitchen-call-reply" ;
-    effortless-open-worlds:text "Driver: right around the corner, a few minutes late" .
+    effortless-open-worlds:text "Right around the corner" .
+
+effortless-open-worlds:kitchen-call-late a effortless-open-worlds:WorldTexts ;
+    erb:key "kitchen-call-late" ;
+    effortless-open-worlds:worldTextId "kitchen-call-late" ;
+    effortless-open-worlds:text "just a few minutes late" .
 
 effortless-open-worlds:railway-title a effortless-open-worlds:WorldTexts ;
     erb:key "railway-title" ;
@@ -45715,7 +45720,7 @@ effortless-open-worlds:fair-drop-green a effortless-open-worlds:WorldTexts ;
 effortless-open-worlds:fair-too-short a effortless-open-worlds:WorldTexts ;
     erb:key "fair-too-short" ;
     effortless-open-worlds:worldTextId "fair-too-short" ;
-    effortless-open-worlds:text "Too short to ride" .
+    effortless-open-worlds:text "Too short to ride alone" .
 
 effortless-open-worlds:fair-too-tall a effortless-open-worlds:WorldTexts ;
     erb:key "fair-too-tall" ;
@@ -45725,7 +45730,7 @@ effortless-open-worlds:fair-too-tall a effortless-open-worlds:WorldTexts ;
 effortless-open-worlds:fair-too-short-title a effortless-open-worlds:WorldTexts ;
     erb:key "fair-too-short-title" ;
     effortless-open-worlds:worldTextId "fair-too-short-title" ;
-    effortless-open-worlds:text "{person} is too short for {ride}: the world concludes it from their height and the ride's minimum height. They wait here, off the ride." .
+    effortless-open-worlds:text "{person} is too short to ride {ride} alone: the world concludes it from their height, the ride's minimum height, and no parent of theirs going through the height check with them. They wait here, off the ride." .
 
 effortless-open-worlds:fair-too-tall-title a effortless-open-worlds:WorldTexts ;
     erb:key "fair-too-tall-title" ;
@@ -46412,31 +46417,6 @@ effortless-open-worlds:fair-board-rides a effortless-open-worlds:WorldTexts ;
     effortless-open-worlds:worldTextId "fair-board-rides" ;
     effortless-open-worlds:text "The rides" .
 
-effortless-open-worlds:fair-board-ride a effortless-open-worlds:WorldTexts ;
-    erb:key "fair-board-ride" ;
-    effortless-open-worlds:worldTextId "fair-board-ride" ;
-    effortless-open-worlds:text "ride" .
-
-effortless-open-worlds:fair-board-kind a effortless-open-worlds:WorldTexts ;
-    erb:key "fair-board-kind" ;
-    effortless-open-worlds:worldTextId "fair-board-kind" ;
-    effortless-open-worlds:text "what it is" .
-
-effortless-open-worlds:fair-board-limits a effortless-open-worlds:WorldTexts ;
-    erb:key "fair-board-limits" ;
-    effortless-open-worlds:worldTextId "fair-board-limits" ;
-    effortless-open-worlds:text "height" .
-
-effortless-open-worlds:fair-board-timings a effortless-open-worlds:WorldTexts ;
-    erb:key "fair-board-timings" ;
-    effortless-open-worlds:worldTextId "fair-board-timings" ;
-    effortless-open-worlds:text "check · ride · way out" .
-
-effortless-open-worlds:fair-board-on-it a effortless-open-worlds:WorldTexts ;
-    erb:key "fair-board-on-it" ;
-    effortless-open-worlds:worldTextId "fair-board-on-it" ;
-    effortless-open-worlds:text "on it now" .
-
 effortless-open-worlds:fair-board-person a effortless-open-worlds:WorldTexts ;
     erb:key "fair-board-person" ;
     effortless-open-worlds:worldTextId "fair-board-person" ;
@@ -46467,30 +46447,10 @@ effortless-open-worlds:fair-board-their-turns a effortless-open-worlds:WorldText
     effortless-open-worlds:worldTextId "fair-board-their-turns" ;
     effortless-open-worlds:text "Their turns" .
 
-effortless-open-worlds:fair-board-turn-stage a effortless-open-worlds:WorldTexts ;
-    erb:key "fair-board-turn-stage" ;
-    effortless-open-worlds:worldTextId "fair-board-turn-stage" ;
-    effortless-open-worlds:text "stage now" .
-
-effortless-open-worlds:fair-board-turn-times a effortless-open-worlds:WorldTexts ;
-    erb:key "fair-board-turn-times" ;
-    effortless-open-worlds:worldTextId "fair-board-turn-times" ;
-    effortless-open-worlds:text "joined · front · checked · ride ends · out" .
-
-effortless-open-worlds:fair-board-turn-seconds a effortless-open-worlds:WorldTexts ;
-    erb:key "fair-board-turn-seconds" ;
-    effortless-open-worlds:worldTextId "fair-board-turn-seconds" ;
-    effortless-open-worlds:text "line · check · ride · way out · whole" .
-
 effortless-open-worlds:fair-board-stands a effortless-open-worlds:WorldTexts ;
     erb:key "fair-board-stands" ;
     effortless-open-worlds:worldTextId "fair-board-stands" ;
     effortless-open-worlds:text "The stands" .
-
-effortless-open-worlds:fair-board-bought a effortless-open-worlds:WorldTexts ;
-    erb:key "fair-board-bought" ;
-    effortless-open-worlds:worldTextId "fair-board-bought" ;
-    effortless-open-worlds:text "bought" .
 
 effortless-open-worlds:fair-board-machinery a effortless-open-worlds:WorldTexts ;
     erb:key "fair-board-machinery" ;
@@ -46516,11 +46476,6 @@ effortless-open-worlds:fair-board-rules a effortless-open-worlds:WorldTexts ;
     erb:key "fair-board-rules" ;
     effortless-open-worlds:worldTextId "fair-board-rules" ;
     effortless-open-worlds:text "Rules" .
-
-effortless-open-worlds:fair-board-counts a effortless-open-worlds:WorldTexts ;
-    erb:key "fair-board-counts" ;
-    effortless-open-worlds:worldTextId "fair-board-counts" ;
-    effortless-open-worlds:text "{stated} facts stated, {concluded} concluded" .
 
 effortless-open-worlds:fair-board-machine a effortless-open-worlds:WorldTexts ;
     erb:key "fair-board-machine" ;
@@ -46577,22 +46532,192 @@ effortless-open-worlds:fair-board-boards a effortless-open-worlds:WorldTexts ;
     effortless-open-worlds:worldTextId "fair-board-boards" ;
     effortless-open-worlds:text "Height boards, in the order they went up" .
 
-effortless-open-worlds:fair-board-board-from a effortless-open-worlds:WorldTexts ;
-    erb:key "fair-board-board-from" ;
-    effortless-open-worlds:worldTextId "fair-board-board-from" ;
-    effortless-open-worlds:text "in force from" .
+effortless-open-worlds:time-seconds a effortless-open-worlds:WorldTexts ;
+    erb:key "time-seconds" ;
+    effortless-open-worlds:worldTextId "time-seconds" ;
+    effortless-open-worlds:text "{n} s" .
 
-effortless-open-worlds:fair-board-board-until a effortless-open-worlds:WorldTexts ;
-    erb:key "fair-board-board-until" ;
-    effortless-open-worlds:worldTextId "fair-board-board-until" ;
-    effortless-open-worlds:text "until" .
+effortless-open-worlds:time-minutes a effortless-open-worlds:WorldTexts ;
+    erb:key "time-minutes" ;
+    effortless-open-worlds:worldTextId "time-minutes" ;
+    effortless-open-worlds:text "{n} min" .
 
-effortless-open-worlds:fair-board-board-limits a effortless-open-worlds:WorldTexts ;
-    erb:key "fair-board-board-limits" ;
-    effortless-open-worlds:worldTextId "fair-board-board-limits" ;
-    effortless-open-worlds:text "at least · at most (cm)" .
+effortless-open-worlds:time-hours a effortless-open-worlds:WorldTexts ;
+    erb:key "time-hours" ;
+    effortless-open-worlds:worldTextId "time-hours" ;
+    effortless-open-worlds:text "{n} h" .
 
-effortless-open-worlds:fair-board-checked-against a effortless-open-worlds:WorldTexts ;
-    erb:key "fair-board-checked-against" ;
-    effortless-open-worlds:worldTextId "fair-board-checked-against" ;
-    effortless-open-worlds:text "checked against (cm)" .
+effortless-open-worlds:time-ago a effortless-open-worlds:WorldTexts ;
+    erb:key "time-ago" ;
+    effortless-open-worlds:worldTextId "time-ago" ;
+    effortless-open-worlds:text "{d} ago" .
+
+effortless-open-worlds:time-in a effortless-open-worlds:WorldTexts ;
+    erb:key "time-in" ;
+    effortless-open-worlds:worldTextId "time-in" ;
+    effortless-open-worlds:text "in {d}" .
+
+effortless-open-worlds:time-now a effortless-open-worlds:WorldTexts ;
+    erb:key "time-now" ;
+    effortless-open-worlds:worldTextId "time-now" ;
+    effortless-open-worlds:text "now" .
+
+effortless-open-worlds:fair-board-rides-count a effortless-open-worlds:WorldTexts ;
+    erb:key "fair-board-rides-count" ;
+    effortless-open-worlds:worldTextId "fair-board-rides-count" ;
+    effortless-open-worlds:text "rides" .
+
+effortless-open-worlds:fair-board-world-clock a effortless-open-worlds:WorldTexts ;
+    erb:key "fair-board-world-clock" ;
+    effortless-open-worlds:worldTextId "fair-board-world-clock" ;
+    effortless-open-worlds:text "World clock" .
+
+effortless-open-worlds:fair-board-clock-running a effortless-open-worlds:WorldTexts ;
+    erb:key "fair-board-clock-running" ;
+    effortless-open-worlds:worldTextId "fair-board-clock-running" ;
+    effortless-open-worlds:text "running at {n}×" .
+
+effortless-open-worlds:fair-board-clock-stopped a effortless-open-worlds:WorldTexts ;
+    erb:key "fair-board-clock-stopped" ;
+    effortless-open-worlds:worldTextId "fair-board-clock-stopped" ;
+    effortless-open-worlds:text "stopped" .
+
+effortless-open-worlds:fair-board-cm a effortless-open-worlds:WorldTexts ;
+    erb:key "fair-board-cm" ;
+    effortless-open-worlds:worldTextId "fair-board-cm" ;
+    effortless-open-worlds:text "{n} cm" .
+
+effortless-open-worlds:fair-board-at-least a effortless-open-worlds:WorldTexts ;
+    erb:key "fair-board-at-least" ;
+    effortless-open-worlds:worldTextId "fair-board-at-least" ;
+    effortless-open-worlds:text "at least {cm}" .
+
+effortless-open-worlds:fair-board-at-most a effortless-open-worlds:WorldTexts ;
+    erb:key "fair-board-at-most" ;
+    effortless-open-worlds:worldTextId "fair-board-at-most" ;
+    effortless-open-worlds:text "at most {cm}" .
+
+effortless-open-worlds:fair-board-no-limit a effortless-open-worlds:WorldTexts ;
+    erb:key "fair-board-no-limit" ;
+    effortless-open-worlds:worldTextId "fair-board-no-limit" ;
+    effortless-open-worlds:text "no height limit" .
+
+effortless-open-worlds:fair-board-limits-now a effortless-open-worlds:WorldTexts ;
+    erb:key "fair-board-limits-now" ;
+    effortless-open-worlds:worldTextId "fair-board-limits-now" ;
+    effortless-open-worlds:text "Height limit now" .
+
+effortless-open-worlds:fair-board-step-queuing a effortless-open-worlds:WorldTexts ;
+    erb:key "fair-board-step-queuing" ;
+    effortless-open-worlds:worldTextId "fair-board-step-queuing" ;
+    effortless-open-worlds:text "line" .
+
+effortless-open-worlds:fair-board-step-qualifying a effortless-open-worlds:WorldTexts ;
+    erb:key "fair-board-step-qualifying" ;
+    effortless-open-worlds:worldTextId "fair-board-step-qualifying" ;
+    effortless-open-worlds:text "height check" .
+
+effortless-open-worlds:fair-board-step-riding a effortless-open-worlds:WorldTexts ;
+    erb:key "fair-board-step-riding" ;
+    effortless-open-worlds:worldTextId "fair-board-step-riding" ;
+    effortless-open-worlds:text "ride" .
+
+effortless-open-worlds:fair-board-step-exiting a effortless-open-worlds:WorldTexts ;
+    erb:key "fair-board-step-exiting" ;
+    effortless-open-worlds:worldTextId "fair-board-step-exiting" ;
+    effortless-open-worlds:text "way out" .
+
+effortless-open-worlds:fair-board-nobody-on a effortless-open-worlds:WorldTexts ;
+    erb:key "fair-board-nobody-on" ;
+    effortless-open-worlds:worldTextId "fair-board-nobody-on" ;
+    effortless-open-worlds:text "nobody on it" .
+
+effortless-open-worlds:fair-board-in-its-line a effortless-open-worlds:WorldTexts ;
+    erb:key "fair-board-in-its-line" ;
+    effortless-open-worlds:worldTextId "fair-board-in-its-line" ;
+    effortless-open-worlds:text "in its line" .
+
+effortless-open-worlds:fair-board-board-span a effortless-open-worlds:WorldTexts ;
+    erb:key "fair-board-board-span" ;
+    effortless-open-worlds:worldTextId "fair-board-board-span" ;
+    effortless-open-worlds:text "from {from} until {until}" .
+
+effortless-open-worlds:fair-board-board-since a effortless-open-worlds:WorldTexts ;
+    erb:key "fair-board-board-since" ;
+    effortless-open-worlds:worldTextId "fair-board-board-since" ;
+    effortless-open-worlds:text "from {from}, no end yet" .
+
+effortless-open-worlds:fair-board-left a effortless-open-worlds:WorldTexts ;
+    erb:key "fair-board-left" ;
+    effortless-open-worlds:worldTextId "fair-board-left" ;
+    effortless-open-worlds:text "{d} left" .
+
+effortless-open-worlds:fair-board-joined a effortless-open-worlds:WorldTexts ;
+    erb:key "fair-board-joined" ;
+    effortless-open-worlds:worldTextId "fair-board-joined" ;
+    effortless-open-worlds:text "joined at {time}" .
+
+effortless-open-worlds:fair-board-whole a effortless-open-worlds:WorldTexts ;
+    erb:key "fair-board-whole" ;
+    effortless-open-worlds:worldTextId "fair-board-whole" ;
+    effortless-open-worlds:text "whole turn" .
+
+effortless-open-worlds:fair-board-no-turns a effortless-open-worlds:WorldTexts ;
+    erb:key "fair-board-no-turns" ;
+    effortless-open-worlds:worldTextId "fair-board-no-turns" ;
+    effortless-open-worlds:text "No turns yet." .
+
+effortless-open-worlds:fair-board-facts a effortless-open-worlds:WorldTexts ;
+    erb:key "fair-board-facts" ;
+    effortless-open-worlds:worldTextId "fair-board-facts" ;
+    effortless-open-worlds:text "Every fact about them" .
+
+effortless-open-worlds:fair-board-concluded-count a effortless-open-worlds:WorldTexts ;
+    erb:key "fair-board-concluded-count" ;
+    effortless-open-worlds:worldTextId "fair-board-concluded-count" ;
+    effortless-open-worlds:text "concluded" .
+
+effortless-open-worlds:fair-story-queuing a effortless-open-worlds:WorldTexts ;
+    erb:key "fair-story-queuing" ;
+    effortless-open-worlds:worldTextId "fair-story-queuing" ;
+    effortless-open-worlds:text "{ahead} ahead in the line; at the front at {front}." .
+
+effortless-open-worlds:fair-story-qualifying a effortless-open-worlds:WorldTexts ;
+    erb:key "fair-story-qualifying" ;
+    effortless-open-worlds:worldTextId "fair-story-qualifying" ;
+    effortless-open-worlds:text "At the height check until {checked}." .
+
+effortless-open-worlds:fair-story-riding a effortless-open-worlds:WorldTexts ;
+    erb:key "fair-story-riding" ;
+    effortless-open-worlds:worldTextId "fair-story-riding" ;
+    effortless-open-worlds:text "Boarded at {checked}; the ride ends at {ends}." .
+
+effortless-open-worlds:fair-story-exiting a effortless-open-worlds:WorldTexts ;
+    erb:key "fair-story-exiting" ;
+    effortless-open-worlds:worldTextId "fair-story-exiting" ;
+    effortless-open-worlds:text "Off the ride at {ends}; through the exit at {out}." .
+
+effortless-open-worlds:fair-story-done a effortless-open-worlds:WorldTexts ;
+    erb:key "fair-story-done" ;
+    effortless-open-worlds:worldTextId "fair-story-done" ;
+    effortless-open-worlds:text "Boarded at {checked}, off at {ends}, through the exit at {out}." .
+
+effortless-open-worlds:fair-story-too-short a effortless-open-worlds:WorldTexts ;
+    erb:key "fair-story-too-short" ;
+    effortless-open-worlds:worldTextId "fair-story-too-short" ;
+    effortless-open-worlds:text "Measured {rider} against at least {min}: too short. Turned away at {checked}." .
+
+effortless-open-worlds:fair-story-too-tall a effortless-open-worlds:WorldTexts ;
+    erb:key "fair-story-too-tall" ;
+    effortless-open-worlds:worldTextId "fair-story-too-tall" ;
+    effortless-open-worlds:text "Measured {rider} against at most {max}: too tall. Turned away at {checked}." .
+
+effortless-open-worlds:fair-story-measured a effortless-open-worlds:WorldTexts ;
+    erb:key "fair-story-measured" ;
+    effortless-open-worlds:worldTextId "fair-story-measured" ;
+    effortless-open-worlds:text " Measured {rider}, the board said at least {min}." .
+
+effortless-open-worlds:fair-story-measured-both a effortless-open-worlds:WorldTexts ;
+    erb:key "fair-story-measured-both" ;
+    effortless-open-worlds:worldTextId "fair-story-measured-both" ;
+    effortless-open-worlds:text " Measured {rider}, the board said at least {min} and at most {max}." .
