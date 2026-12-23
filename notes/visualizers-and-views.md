@@ -63,6 +63,14 @@ repair shops and some other workflow based thing". A visualizer is an individual
   it never runs through a house; a train calls only at stations, never at those bends; a train sets out from every leg's start with its whole length on the track; a train with no known way says "no known way to", never "can't
   reach" (an open world); `railway.place(id, leg, s)` puts a train where another page left it (a film's next scene). A pencil (`street/scene/pencil.js`, every
   visualizer's) opens its card only when the pointer moved onto it and rested: one carried under a still pointer by a moving train opens nothing. Tests: `testing/app/railway-visualizer.test.mjs`.
+  Of take 7 (owner): "We need one countdown of 'time left' that actually moves in the right direction" (the Follows list counted the day-one world's
+  minutes to go down as seconds, and each look put them back up), and "make all of the tracks longer ... the trains just slightly smaller ... almost 3
+  inches off the tracks to the right" (the drawing kept 1120 x 640 inside a wider frame). The world's value is now `timeLeft`, seconds, bound as the
+  RailTrain role `wait`; the tag, the Follows list and a card show a count as a clock reads it (`clockText`) and count it down between looks; a formula that
+  does arithmetic on the seconds is no count (`countsDown` in `countdown.js`); a look that comes back a moment late never moves a count up (`meet`), and the
+  Railway reads each look as of the instant that keeps its clock going on (`steadyReadAt` in `clock.js`), so the station clock and the tag always make the
+  departure. In a stop's frame the drawing takes the frame's shape (`aspectOfPlace`), the line is spread across it (`EDGE`), and the trains are drawn at
+  `TRAIN` of their size. Test: `testing/app/railway-time-left.test.mjs`.
 - Their words are `garage-*` and `workflow-*` rows of `TownTexts`. Tests: `testing/app/garage-visualizer.test.mjs` (44011-44013),
   `workflow-visualizer.test.mjs` (44021-44022), `visualizers.test.mjs`.
 
@@ -157,7 +165,7 @@ IMPORTANT THING ... how long they still have... counting down". Each Fair stand 
 stand (a boughtFrom the previous look did not have) walks to the counter, waits while the vendor hands it over (about a second), and walks on; somebody newly drawn
 comes in through the gate first; the first look of a page has nobody walk (`errands`, `noteBought` in `fair/fair.js`); an individual dragged out of "not drawn here"
 onto a stand is stated to have bought from it. A card's "seconds left" (a derived value whose formula is the seconds from NOW() to an instant) counts down each second
-between looks with the shared `street/scene/countdown.js` `passed`, and looks again when it reaches zero (`graph.js`, `.count-down`). Tests: `fair-purchase-is-seen`,
+between looks with the shared `street/scene/countdown.js` `passed` (read as a clock reads it, `clockText`), and looks again when it reaches zero (`graph.js`, `.count-down`). Tests: `fair-purchase-is-seen`,
 `card-counts-down`. The Family Fair file starts nobody riding (Leo, Ivy, Max queue for the Comet, Theo has no ride), so nobody starts under "No start time"; a test of
 riders with no start lays the old start with `testing/app/fair-as-once-stated.mjs`.
 

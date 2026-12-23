@@ -12,7 +12,7 @@
 //   RailTrain    a train (train), drawn as an express, a freight train or a plain train, at the station it is at (at), heading for the station it heads to
 //                (heads), with the time it departs (departs); it runs there only when the world says it can get there (gets), by the shortest way over
 //                the track, and back. A train the world says has not left yet (left: false, a value the world works out from its
-//                departure and its own clock) waits at its platform, with the minutes it has to go (wait); one the world says nothing of either way runs
+//                departure and its own clock) waits at its platform, with the seconds it has left (wait); one the world says nothing of either way runs
 //   Signalling   a signal box (box) beside the station it controls (runs)
 //
 // Each individual is drawn as ONE thing, the first of: station, train, signal box. Whatever is none of them is carried: kept in the world as it is, listed
@@ -77,10 +77,10 @@ export function railwayPlan(view, bindings) {
   const trains = claim(T.train).map((id) => {
     const at = objects(T.at, id).find((x) => station.has(x)) ?? null, headsTo = objects(T.headsTo, id).find((x) => station.has(x)) ?? null;
     const gets = objects(T.canGetTo, id).filter((x) => station.has(x));
-    // whether it has left is the world's yes or no (a blank says nothing), and the minutes to go the world's number
+    // whether it has left is the world's yes or no (a blank says nothing), and the seconds left the world's number
     const said = rawOf(T.left, id), left = said == null ? null : said === true || String(said).toLowerCase() === 'true', wait = rawOf(T.wait, id);
     const t = { ...face(id), kind: is(id, T.express) ? 'express' : is(id, T.freight) ? 'freight' : 'train', at, headsTo, departs: valueOf(T.departs, id), gets, left,
-      waits: left === false, minutes: wait == null ? null : Number(wait),
+      waits: left === false, secondsLeft: wait == null ? null : Number(wait),
       // the world says whether it can get where it heads; a train that is there already has nowhere to go
       canGet: !!(at && headsTo && headsTo !== at && gets.includes(headsTo)), there: !!(at && headsTo === at), route: null };
     if (t.canGet) t.route = routeOf(at, headsTo);

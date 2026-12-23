@@ -25,6 +25,19 @@ export const worldNowOf = (clock, readAt) => {
   const t = Date.parse(clock.now) + (clock.running ? (Date.now() - readAt) * (Number(clock.speed) || 0) : 0);
   return new Date(Math.floor(t / 1000) * 1000).toISOString().replace('.000Z', 'Z');
 };
+// When a page reads the world again, the time it tells must not go back: the engine read its clock a moment before the page heard the answer, so a fresh
+// reading can be a little behind the one the page has been moving on since the last look (at ten times, a quarter second on the way is two and a half
+// seconds of the world's). The page then takes the new look as read that much earlier (the instant `readAt` it returns, in ms), and its clock, and every
+// count it moves on from the same look, carry on from where they were (owner, 2026-12-22, the Valley Flyer: "one countdown of 'time left' that actually
+// moves in the right direction"). Behind by more than two seconds of outside time, the clock was set back or slowed: the new reading is believed.
+//   readAt = steadyReadAt(oldView.clock, oldReadAt, newView.clock, Date.now())
+export const steadyReadAt = (was, wasReadAt, clock, readAt) => {
+  if (!was?.running || !clock?.running || !was.now || !clock.now) return readAt;
+  const sp = Number(clock.speed) || 0;
+  if (!sp || sp !== Number(was.speed)) return readAt;
+  const behind = Date.parse(was.now) + (readAt - wasReadAt) * sp - Date.parse(clock.now);
+  return behind > 0 && behind <= 2000 * sp ? readAt - behind / sp : readAt;
+};
 // A clock face in a picture, telling the world's own time (the kitchen's wall clock, the railway's station clock; owner, 2026-12-22: "the town needs a train
 // station clock somewhere on the screen so that the time is measured against that"): a round face with its hours marked, two hands, and the time in digits
 // on a dark plate under it. Drawn with the page's own `mk` into `parent` (its centre at the parent's origin); `r` is the face's radius, `digitsClass` the

@@ -162,19 +162,23 @@
   // shared countdown (street/scene/countdown.js `passed`, the Fair's ring's too) moves it on at the clock's speed while the clock runs, and when it reaches zero
   // the page looks again (a reading, never a write): the world then says the ride is over. Which values count down is read from the world's own formula:
   // the seconds from NOW() to an instant (the same reading `ticking` makes of NOW()).
-  // Which values count down (COUNTS_DOWN) and how a look that comes back a second lower is met (meet: down by one, never by two) are the shared
+  // Which values count down (countsDown) and how a look that comes back a second lower is met (meet: down by one, never by two) are the shared
   // countdown's own (street/scene/countdown.js), the one definition the Fair's ring and the facts lists use too; the page has it before its first look.
   let CD = null;                      // the shared countdown module, loaded before the first look (the start, below)
   const countdownLoaded = import('/street/scene/countdown.js').then((m) => { CD = m; });
   const shownLeft = new Map();        // 'who|property' -> the count as it stands
-  const counted = (key, value) => { const n = CD.meet(shownLeft.get(key), Number(value)); shownLeft.set(key, n); return n; };
+  // (what to count down from, for this look, and the count shown now: never up for a late look, CD.countAt)
+  const counted = (key, value) => {
+    const gone = CD.passed(V.clock, lookedAt), from = CD.countAt(shownLeft.get(key), Number(value), gone, V.clock?.running ? V.clock.speed : 1);
+    const n = Math.max(0, Math.ceil(from - gone)); shownLeft.set(key, n); return { from, n };
+  };
   let lookedAt = 0, looksAtTheEnd = false;
   setInterval(() => {
     if (!CD || !V?.clock) return;
     const gone = CD.passed(V.clock, lookedAt);
     for (const el of document.querySelectorAll('.count-down')) {
       const was = Number(el.dataset.left), left = Math.max(0, Math.ceil(was - gone));
-      if (el.textContent !== String(left)) el.textContent = String(left);
+      if (el.dataset.seconds !== String(left)) { el.dataset.seconds = String(left); el.textContent = CD.clockText(left); }
       shownLeft.set(el.dataset.key, left);
       if (was > 0 && left <= 0 && !looksAtTheEnd) { looksAtTheEnd = true; load().catch((e) => console.error(e)); }
     }
@@ -1406,7 +1410,7 @@
       const label = esc(`${row.label} ${p.Wording}`);
       // A value worked out by a formula is the world's to compute: shown as computed (its formula on hover, the explainer's mark), never a box to type in.
       if (p.formula) {
-        if (!isBlank(value)) lineIn(p.Property, p.Wording).push(`<span class="chip concluded derived" data-derived="${esc(p.Property)}" title="${esc(T('derived-title', { formula: p.formula }))}">${dag(at, at?.field, p.number && CD.COUNTS_DOWN.test(String(p.formula)) && /^\d+$/.test(String(value)) ? (() => { const n = counted(`${id}|${p.Property}`, value); return `<span class="count-down" data-key="${esc(`${id}|${p.Property}`)}" data-left="${n}">${n}</span>`; })() : esc(p.boolean ? T(String(value) === 'true' ? 'derived-yes' : 'derived-no') : String(value)))}<small>${esc(T('derived-tag'))}</small>${whyIcon(at, at?.field)}</span>`);
+        if (!isBlank(value)) lineIn(p.Property, p.Wording).push(`<span class="chip concluded derived" data-derived="${esc(p.Property)}" title="${esc(T('derived-title', { formula: p.formula }))}">${dag(at, at?.field, p.number && CD.countsDown(p.formula) && /^\d+$/.test(String(value)) ? (() => { const { from, n } = counted(`${id}|${p.Property}`, value); return `<span class="count-down" data-key="${esc(`${id}|${p.Property}`)}" data-left="${from}" data-seconds="${n}">${CD.clockText(n)}</span>`; })() : esc(p.boolean ? T(String(value) === 'true' ? 'derived-yes' : 'derived-no') : String(value)))}<small>${esc(T('derived-tag'))}</small>${whyIcon(at, at?.field)}</span>`);
         continue;
       }
       // A yes/no value is a tick box: ticked it is stated true, cleared it is taken back.

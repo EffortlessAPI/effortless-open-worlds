@@ -44,14 +44,16 @@ test('a rider\'s open card shows the seconds left going down one at a time with 
     // 3 times in 5 seconds (it moves between looks, a second at a time).
     const seen = [];
     for (let i = 0; i < 50; i++) {
-      const v = Number(await page.run(`document.querySelector(${JSON.stringify(SECONDS)})?.textContent ?? null`));
+      const [secs, text] = await page.run(`(() => { const el = document.querySelector(${JSON.stringify(SECONDS)}); return [el?.dataset.seconds ?? null, el?.textContent ?? null]; })()`);
+      const v = Number(secs);
+      assert.match(String(text), /^\d+:\d{2}$/, `the seconds left read as a clock reads them (${text})`);
       if (!seen.length || seen.at(-1) !== v) seen.push(v);
       await new Promise((r) => setTimeout(r, 100));
     }
     assert.ok(seen.length >= 4, `the number changed at least three times in five seconds: ${seen}`);
     for (let i = 1; i < seen.length; i++) assert.equal(seen[i - 1] - seen[i], 1, `it goes down one at a time: ${seen}`);
     // Out of seconds: the ride has ended, said by the world at the next look.
-    await page.until(`document.querySelector(${JSON.stringify(SECONDS)})?.textContent === '0'`, 'zero seconds left');
+    await page.until(`document.querySelector(${JSON.stringify(SECONDS)})?.dataset.seconds === '0'`, 'zero seconds left');
     await page.until(`document.querySelector(${JSON.stringify(ON)})?.textContent !== ${JSON.stringify(yes)}`, 'the card says the ride is over');
   } finally { await page.close(); await app.stop(); }
 });

@@ -93,7 +93,7 @@ On a **Turn**:
 | `stage` | text | `=IF(DATETIME_DIFF({{reachesFrontAt}}, NOW(), "seconds") > 0, "queuing", IF(DATETIME_DIFF({{checkDoneAt}}, NOW(), "seconds") > 0, "qualifying", IF(NOT({{fitsTheRide}}), "turned-away", IF(DATETIME_DIFF({{rideEndsAt}}, NOW(), "seconds") > 0, "riding", IF(DATETIME_DIFF({{exitDoneAt}}, NOW(), "seconds") > 0, "exiting", "done")))))` |
 | `stageEndsAt` | datetime | `=IF({{stage}} = "queuing", {{reachesFrontAt}}, IF({{stage}} = "qualifying", {{checkDoneAt}}, IF({{stage}} = "riding", {{rideEndsAt}}, IF({{stage}} = "exiting", {{exitDoneAt}}, IF({{stage}} = "turned-away", {{checkDoneAt}}, {{exitDoneAt}})))))` |
 | `stageSeconds` | integer | `=IF({{stage}} = "queuing", {{queueSeconds}}, IF({{stage}} = "qualifying", {{checkSeconds}}, IF({{stage}} = "riding", {{turnRideSeconds}}, IF({{stage}} = "exiting", {{turnExitSeconds}}, 0))))` (how long the stage it is in lasts: the ring's whole) |
-| `secondsLeftInStage` | integer | `=IF(DATETIME_DIFF({{stageEndsAt}}, NOW(), "seconds") > 0, DATETIME_DIFF({{stageEndsAt}}, NOW(), "seconds"), 0)` (the shape `countdown.js` `COUNTS_DOWN` knows, so a turn's card counts it down) |
+| `secondsLeftInStage` | integer | `=IF(DATETIME_DIFF({{stageEndsAt}}, NOW(), "seconds") > 0, DATETIME_DIFF({{stageEndsAt}}, NOW(), "seconds"), 0)` (the shape `countdown.js` `countsDown` knows, so a turn's card counts it down) |
 | `wholeTurnSeconds` | integer | `=IF({{fitsTheRide}}, DATETIME_DIFF({{exitDoneAt}}, {{joinedLineAt}}, "seconds"), DATETIME_DIFF({{checkDoneAt}}, {{joinedLineAt}}, "seconds"))` |
 | `turnedAwayUnit`, `doneUnit` | integer | `=IF({{stage}} = "turned-away", 1, 0)`, `=IF({{stage}} = "done", 1, 0)` (what a ride adds up) |
 

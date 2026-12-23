@@ -16,7 +16,8 @@ import { factsBar, lightFacts, loadTools } from '../street/scene/factsbar.js';
 import { picking, pencils } from '../street/scene/pick.js';
 import { unknownsInto } from '../street/widgets/unknowns.js';
 import { railwayPlan, mapOf, riverOf } from './plan.js';
-import { worldNowOf, clockFace, paintClockFace } from '../street/scene/clock.js';
+import { worldNowOf, steadyReadAt, clockFace, paintClockFace } from '../street/scene/clock.js';
+import { passed, clockText } from '../street/scene/countdown.js';
 
 const $ = (id) => document.getElementById(id);
 const engine = () => new URLSearchParams(location.search).get('backend') || '';
@@ -31,13 +32,25 @@ const BINDINGS = await (async () => {
 })();
 
 // ------------------------------------------------------------------------------------------------ the scene's measures
-const H = 640, X0 = 130, COL = 230, ROW = 150, BASE = 476, SPEED = 74, WAIT = 2.6, CALL = 1.1;
+const H = 640, COL = 230, ROW = 150, BASE = 476, SPEED = 74, WAIT = 2.6, CALL = 1.1;
 // Every piece of track is double: two lines LINE either side of the way between the stations, and a train runs on the line on its left, so two trains
 // going opposite ways pass each other (owner, 2026-12-22: "the tracks need to have 2 tracks, otherwise the trains are just crashing into each other").
 const LINE = 9;
-// The line is spread across the picture, its first station at the left and its last at the right (a column is never narrower than COL), so a short line
-// is not huddled at one side (owner, 2026-12-22: "move hollow end to the right side of the screen").
-const WIDE = 1120, MARGIN = 300;
+// The picture is as wide as the place it is shown in (the drawing takes the shape of the frame: owner, 2026-12-22, take 7: "There is almost 3 inches off the
+// tracks to the right, and 2" off the left side"), never narrower than WIDE, and the line is spread across all of it, its first station EDGE of the width
+// from the left and its last as far from the right (a column is never narrower than COL), so the track between stations is long and a train has room to
+// turn round at the end of a line ("make all of the tracks longer ... have the trains actually travel somewhere").
+const WIDE = 1120, EDGE = 0.085;
+// The trains are drawn at TRAIN of their size, so more of them fit on the line ("make the trains just slightly smaller so that more of them fit").
+const TRAIN = 0.8;
+// The shape of the place the picture is shown in: in a stop's frame, the frame less its header band (12 px: railway.css caps the picture there), so the
+// drawing fills it; a page of its own scrolls, and is drawn WIDE. Read from the window, never from what stands above the picture, so a line of words
+// appearing over it never moves the stations.
+function aspectOfPlace() {
+  if (!document.documentElement.classList.contains('in-frame')) return WIDE / H;
+  const wide = svg.parentElement.getBoundingClientRect().width, tall = window.innerHeight - 12;
+  return wide > 0 && tall > 0 ? wide / tall : WIDE / H;
+}
 const CAR = { express: ['coach', 'coach'], freight: ['wagon', 'wagon', 'van'], train: ['coach'] };
 const PAINT = { express: ['#d23b2f', '#f6e7c8'], freight: ['#2f6b45', '#7a4f2c'], train: ['#2f6fd6', '#cfe0ff'] };
 
@@ -77,7 +90,8 @@ function layout() {
   const place = mapOf(plan, kept);
   kept = place;
   const cols = Math.max(0, ...Object.values(place).map((p) => p.col)), rows = Math.max(0, ...Object.values(place).map((p) => p.row));
-  const col = Math.max(COL, (WIDE - X0 - MARGIN) / Math.max(1, cols)), W = Math.max(WIDE, X0 + cols * col + MARGIN);
+  const fit = Math.max(WIDE, H * aspectOfPlace()), X0 = Math.round(fit * EDGE);
+  const col = Math.max(COL, (fit - 2 * X0) / Math.max(1, cols)), W = Math.max(fit, 2 * X0 + cols * col);
   // (a station up in the hills stands half a column along from the one below it, so the track down to that one never runs through a station)
   const at = new Map(plan.stations.map((s) => [s.id, { x: X0 + (place[s.id].col + (place[s.id].row ? 0.5 : 0)) * col, y: BASE - place[s.id].row * ROW }]));
   // The river runs down from the hills across the line, between two columns (riverOf: drawn first where no branch crosses it, as near the middle as can be;
@@ -499,7 +513,7 @@ function over(ids) {
   return Object.assign(pts, { stops });
 }
 // How long a train is along the track, from the front of its engine to the end of its last car (the cars are drawn 46 and then 42 apart, frame below).
-const lengthOf = (x) => 46 + (x.cars.length - 1) * 42 + 22;
+const lengthOf = (x) => (46 + (x.cars.length - 1) * 42 + 22) * TRAIN;
 // A train begins a leg of its journey: the stations on the way are where it calls.
 function onLeg(x, k) {
   x.leg = k; x.path = x.legs[k]; x.lens = cumulative(x.path); x.len = x.lens[x.lens.length - 1]; x.s = 0;
@@ -520,20 +534,38 @@ function syncTrains() {
     if (key !== x.pathKey) { x.pathKey = key; x.legs = legs; onLeg(x, 0); x.wait = WAIT; }
     x.runs = t.canGet && !!t.route && !t.waits;          // (a train the world says has not left yet waits at its platform, steam up)
     const k = standing.get(t.at ?? '') ?? 0; standing.set(t.at ?? '', k + 1);
-    x.offset = x.runs ? 0 : -k * 120 + (t.at ? 0 : 0);
+    x.offset = x.runs ? 0 : -k * 120 * TRAIN;
     x.plan = t;
     x.g.classList.toggle('stuck', !t.canGet && !t.there);
     x.g.classList.toggle('waiting', t.canGet && t.waits);
     x.g.querySelector(':scope > title').textContent = describe(t.id);
-    const name = x.tag.querySelector('.tag-name'), where = x.tag.querySelector('.tag-where');
+    const name = x.tag.querySelector('.tag-name');
     name.textContent = `${t.label}${t.departs ? ` · ${words('railway-departs', { time: clockTime(t.departs) })}` : ''}`;
-    where.textContent = !t.at ? words('railway-depot') : !t.headsTo ? words('railway-no-destination') : t.there ? words('railway-there', { station: labelOf(t.headsTo) })
-      : t.canGet && t.waits && t.minutes != null ? words('railway-leaves-in', { station: labelOf(t.headsTo), minutes: t.minutes })
-        : t.canGet ? words('railway-heads', { station: labelOf(t.headsTo) }) : words('railway-cannot', { station: labelOf(t.headsTo) });
+    // (the seconds left, the world's own number at this look: the frame counts them down at the clock's speed until the next, as the station clock runs on)
+    x.left = t.canGet && t.waits && t.secondsLeft != null ? t.secondsLeft : null;
+    tagWords(x);
     x.tag.classList.toggle('cannot', !!t.at && !!t.headsTo && !t.canGet && !t.there);
-    const w = Math.max(name.getComputedTextLength(), where.getComputedTextLength()) + 16;
-    const box = x.tag.querySelector('.tag-box'); box.setAttribute('x', -w / 2); box.setAttribute('y', -14); box.setAttribute('width', w); box.setAttribute('height', 31);
   }
+}
+// What a train's tag says under its name, and the tag's box round it. A train waiting for its departure says how long it has left, as a clock reads it,
+// counted down between two looks by the world's clock (the shared countdown, ../street/scene/countdown.js: the Follows list counts the same value the same
+// way, so the tag, the list and the station clock agree; owner, 2026-12-22: "We need one countdown of 'time left' that actually moves in the right direction").
+function tagWords(x) {
+  const t = x.plan, where = x.tag.querySelector('.tag-where'), name = x.tag.querySelector('.tag-name');
+  let text;
+  if (x.left != null) {
+    const left = Math.max(0, Math.ceil(x.left - passed(view.clock, readAt)));
+    if (left === x.shownLeft && x.tag.querySelector('.tag-where').textContent) return;
+    x.shownLeft = left;
+    text = words('railway-leaves-in', { station: labelOf(t.headsTo), left: clockText(left) });
+  } else {
+    text = !t.at ? words('railway-depot') : !t.headsTo ? words('railway-no-destination') : t.there ? words('railway-there', { station: labelOf(t.headsTo) })
+      : t.canGet ? words('railway-heads', { station: labelOf(t.headsTo) }) : words('railway-cannot', { station: labelOf(t.headsTo) });
+  }
+  if (where.textContent === text) return;
+  where.textContent = text;
+  const w = Math.max(name.getComputedTextLength(), where.getComputedTextLength()) + 16;
+  const box = x.tag.querySelector('.tag-box'); box.setAttribute('x', -w / 2); box.setAttribute('y', -14); box.setAttribute('width', w); box.setAttribute('height', 31);
 }
 // A time the world states as an instant is said as the world's clock says it (hours and minutes, UTC, as the clock on the band); any other text as it is.
 const clockTime = (v) => (/^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}/.test(String(v)) && !Number.isNaN(Date.parse(String(v).replace(' ', 'T'))) ? new Date(Date.parse(String(v).replace(' ', 'T'))).toISOString().slice(11, 16) : String(v));
@@ -550,7 +582,7 @@ const onItsLine = (x, p) => (x.plan?.at ? { ...p, x: p.x + p.dy * LINE, y: p.y -
 // Drawn facing +x; facing left it is mirrored, so it is never upside down.
 const facing = (p, back) => {
   const dx = back ? -p.dx : p.dx, dy = back ? -p.dy : p.dy, ang = Math.atan2(dy, dx) * 180 / Math.PI;
-  return dx < 0 ? `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${(ang + 180).toFixed(1)}) scale(-1 1)` : `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${ang.toFixed(1)})`;
+  return dx < 0 ? `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${(ang + 180).toFixed(1)}) scale(${-TRAIN} ${TRAIN})` : `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${ang.toFixed(1)}) scale(${TRAIN})`;
 };
 
 // A point of a train's own drawing (drawn facing +x), where it is in the scene now.
@@ -602,7 +634,7 @@ const Card = cardPopup({ engine, keepOpenOn: '.pencil, .unknown', onChanged: () 
 // The world's own + ⚙ ? in the corner (the graph's bar, framed: ../street/scene/worldbar.js, the same on every visualizer).
 const Bar = worldBar({ engine, onChanged: () => { look(); tellParent(); } });
 // What is stated, what follows and what is defined (scene/factsbar.js): while something is picked, the facts that name it; a line pointed at is lit on the picture.
-const Facts = factsBar({ tools: await loadTools(), words, view: () => view, picked: () => Pick.picked(), draw: lightFacts({ Links, pick: () => Pick, view: () => view }), watch: true });
+const Facts = factsBar({ tools: await loadTools(), words, view: () => view, readAt: () => readAt, picked: () => Pick.picked(), draw: lightFacts({ Links, pick: () => Pick, view: () => view }), watch: true });
 const tellParent = () => { if (window.parent !== window) window.parent.postMessage({ type: 'erb-changed', reload: true }, location.origin); };
 // The links drawn on hover are the thing's own, less where it can reach and what a train can get to: those light up the stations instead.
 function linksOf(id) {
@@ -865,7 +897,8 @@ async function look() {
   const res = await fetch('/api/world', { headers: headers() });
   const next = await res.json();
   if (!res.ok) throw new Error(next.error || `/api/world answered ${res.status}`);
-  view = next; readAt = Date.now();
+  // (read as of the moment that keeps the world's time going on, never back: the station clock and the tags' time left move on from it together)
+  readAt = steadyReadAt(view?.clock, readAt, next.clock, Date.now()); view = next;
   const p = railwayPlan(view, BINDINGS), key = JSON.stringify([p, view.links, view.isA, view.values, view.texts?.['railway-title'], view.rules?.map((r) => r.IsEnabled)]);
   Card.lookAgain();
   Facts.render();
@@ -890,6 +923,9 @@ async function look() {
 const guard = () => look().catch((e) => { console.error(e); say(e.message); });
 window.addEventListener('message', (e) => { if (e.origin === location.origin && e.data?.type === 'erb-look') guard(); });
 setInterval(guard, 2500);
+// (the place the picture is shown in changed shape: drawn again to fit it, every station where it was on the map)
+let resized = 0;
+window.addEventListener('resize', () => { clearTimeout(resized); resized = setTimeout(() => { seen = ''; guard(); }, 150); });
 
 // ------------------------------------------------------------------------------------------------ the scene's motion
 // The trains run there and back along their routes, calling at every station on the way, puffing (a train that cannot go stands, its fire banked); the river flows; the clouds drift; the signal
@@ -930,16 +966,17 @@ function frame(now) {
     const head = onItsLine(x, along(x.path, x.lens, s));
     x.at = head;
     x.loco.setAttribute('transform', facing(head));
-    x.cars.forEach((c, i) => c.setAttribute('transform', facing(onItsLine(x, along(x.path, x.lens, s - 46 - i * 42)))));
+    x.cars.forEach((c, i) => c.setAttribute('transform', facing(onItsLine(x, along(x.path, x.lens, s - (46 + i * 42) * TRAIN)))));
     x.turn += moving ? dt * SPEED * 9 : 0;
     for (const w of x.wheels) w.setAttribute('transform', `rotate(${x.turn.toFixed(1)})`);
     const sideways = head.dx < 0 ? -1 : 1;
-    x.tag.setAttribute('transform', `translate(${head.x.toFixed(1)} ${(head.y + 46).toFixed(1)})`);
+    x.tag.setAttribute('transform', `translate(${head.x.toFixed(1)} ${(head.y + 40).toFixed(1)})`);
+    if (x.left != null) tagWords(x);
     // smoke from the chimney: often while it runs, now and then while it waits to go, none while it cannot
     x.puff -= dt;
     if (x.puff <= 0 && (x.runs || x.plan?.there || (x.plan?.canGet && x.plan?.waits))) {
       x.puff = moving ? 0.28 : 1.1;
-      const { x: px, y: py } = toWorld(head, x.chimney.x, x.chimney.y);
+      const { x: px, y: py } = toWorld(head, x.chimney.x * TRAIN, x.chimney.y * TRAIN);
       const el = mk('circle', { class: 'puff', cx: px.toFixed(1), cy: py.toFixed(1), r: 4 }, layers.smoke);
       puffs.push({ el, x: px, y: py, age: 0, drift: (moving ? -sideways * 14 : 4) });
     }
@@ -963,7 +1000,8 @@ function frame(now) {
 window.railway = {
   plan: () => plan,
   stationAt: (id) => L?.at.get(id) ?? null,
-  trainAt: (id) => { const x = trains.get(id); return x?.at ? { x: x.at.x, y: x.at.y, s: x.s, runs: !!x.runs, len: x.len, leg: x.leg, legs: x.legs.length, wait: x.wait, journey: x.pathKey } : null; },
+  now: () => (view ? worldNowOf(view.clock, readAt) : null),        // the world's time as the station clock tells it, to the second
+  trainAt: (id) => { const x = trains.get(id); return x?.at ? { x: x.at.x, y: x.at.y, s: x.s, runs: !!x.runs, len: x.len, leg: x.leg, legs: x.legs.length, wait: x.wait, journey: x.pathKey, length: lengthOf(x) } : null; },
   // a train put at a point of its journey (a leg and how far along it, as trainAt gives them): a page opened again carries on from where another left off
   place: (id, leg, s, wait = 0) => { const x = trains.get(id); if (!x?.legs?.[leg]) return false; onLeg(x, leg); x.s = Math.min(s, x.len); x.wait = wait; return true; },
   picked: () => Pick.picked(),

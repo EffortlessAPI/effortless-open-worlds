@@ -18,7 +18,9 @@
 //   bar, box  the elements to draw into (the street has its own, in its header); none given, they are made, fixed to the window
 //   edit      { unstate(fact), plus(anchor, subject) }: only the street changes the world from these lists (a trash can on a stated line, a + beside its name)
 //   watch     true: look at what is picked every third of a second and draw the lists again when it changed (a visualizer's pick is its own; the street says so itself)
-import { passed, COUNTS_DOWN, meet } from './countdown.js';
+//   readAt    () => the instant (ms) the page's look at the world is read as of (the page's own, when it keeps its clock steady: clock.js steadyReadAt), so a count in
+//             the lists moves on with the page's clock and its own counts; none given, the moment the lists were drawn from a new look
+import { passed, countsDown, countAt, clockText } from './countdown.js';
 
 const STYLE = 'world-facts-style';
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -33,7 +35,7 @@ export const loadTools = () => new Promise((resolve, reject) => {
 
 const FACTS = [['stated', 'stated-title', 'stated-tag'], ['follows', 'inferences-title', 'concluded-tag'], ['defined', 'defined-title', 'defined-tag']];
 
-export function factsBar({ tools, words, view, picked = () => null, draw = () => {}, bar = null, box = null, edit = null, watch = false }) {
+export function factsBar({ tools, words, view, readAt = null, picked = () => null, draw = () => {}, bar = null, box = null, edit = null, watch = false }) {
   if (!document.getElementById(STYLE)) {
     const link = document.createElement('link');
     link.id = STYLE; link.rel = 'stylesheet'; link.href = new URL('./factsbar.css', import.meta.url).href;
@@ -55,6 +57,7 @@ export function factsBar({ tools, words, view, picked = () => null, draw = () =>
     if (!v?.texts || !Array.isArray(v.links)) { bar.hidden = true; box.hidden = true; return; }
     now = tools.facts(v);
     if (v !== seenView) { seenView = v; lookedAt = Date.now(); }
+    const at0 = () => (readAt ? readAt() : lookedAt);
     const who = picked();
     drawn = who;
     for (const key of [...pinned]) if (!factOf(key)) pinned.delete(key);
@@ -75,11 +78,12 @@ export function factsBar({ tools, words, view, picked = () => null, draw = () =>
       const formulaOf = (f) => (v.properties || []).find((p) => p.PropertyId === f.property)?.ValueFormula ?? '';
       const by = (f) => (kind === 'follows' && f.derived ? `<i class="by" title="${esc(words('derived-title', { formula: formulaOf(f) }))}">${esc(words('derived-tag'))}</i>` : kind === 'follows' ? f.rules.map((r) => `<i class="by" title="${esc(`${words('concluded-by', { rule: r.label })} ${r.explanation}`)}">${esc(r.glyph || r.label)}</i>`).join('')
         : kind === 'defined' && f.definition ? `<i class="by" title="${esc(f.definition.Meaning || '')}">≡</i>` : '');
-      // (a value worked out as the seconds from NOW() to an instant counts down every second between two looks, as a card's does)
+      // (a value worked out as the seconds from NOW() to an instant counts down every second between two looks, as a card's does, read as a clock reads it)
       const counts = (f) => {
-        if (!f.derived || !/^\d+$/.test(String(f.value)) || !COUNTS_DOWN.test(formulaOf(f))) return null;
-        const at = `${f.subject}|${f.property}`, n = meet(shownLeft.get(at), Number(f.value)); shownLeft.set(at, n);
-        return `<span class="count-down" data-key="${esc(at)}" data-left="${n}">${n}</span>`;
+        if (!f.derived || !/^\d+$/.test(String(f.value)) || !countsDown(formulaOf(f))) return null;
+        const at = `${f.subject}|${f.property}`, gone = passed(v.clock, at0()), from = countAt(shownLeft.get(at), Number(f.value), gone, v.clock?.running ? v.clock.speed : 1);
+        const n = Math.max(0, Math.ceil(from - gone)); shownLeft.set(at, n);
+        return `<span class="count-down" data-key="${esc(at)}" data-left="${from}" data-seconds="${n}">${clockText(n)}</span>`;
       };
       const more = (f) => (kind === 'follows' ? f.rules.map((r) => `${r.label}: ${r.explanation}`).join(' ') : kind === 'defined' ? f.definition?.Meaning ?? '' : '');
       const plus = kind === 'stated' && edit?.plus ? `<button type="button" class="fact-plus" data-stated-plus title="${esc(words('fact-pop-title'))}" aria-label="${esc(words('fact-pop-title'))}">+</button>` : '';
@@ -132,10 +136,10 @@ export function factsBar({ tools, words, view, picked = () => null, draw = () =>
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && open) close(); });
   setInterval(() => {
     const v = view(); if (!open || !v?.clock) return;
-    const gone = passed(v.clock, lookedAt);
+    const gone = passed(v.clock, readAt ? readAt() : lookedAt);
     for (const el of box.querySelectorAll('.count-down')) {
       const left = Math.max(0, Math.ceil(Number(el.dataset.left) - gone));
-      if (el.textContent !== String(left)) el.textContent = String(left);
+      if (el.dataset.seconds !== String(left)) { el.dataset.seconds = String(left); el.textContent = clockText(left); }
       shownLeft.set(el.dataset.key, left);
     }
   }, 200);

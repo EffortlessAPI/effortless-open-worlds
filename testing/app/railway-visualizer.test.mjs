@@ -37,7 +37,7 @@ after(() => app?.stop());
 test('the page names no term of any world: the catalog binds every one it draws', () => {
   const bindings = widgetBindings(JSON.parse(fs.readFileSync(path.join(PROJECT, 'worlds/administration.world.json'), 'utf8')));
   const terms = new Set(WIDGETS.flatMap((w) => Object.values(bindings[w].roles)));
-  assert.deepEqual([...terms].sort(), ['Express', 'Freight', 'Junction', 'SignalBox', 'Station', 'Terminus', 'Train', 'canGetTo', 'canReach', 'controls', 'departsAt', 'hasLeft', 'headsTo', 'isAt', 'isOutOfServiceTo', 'isTrackTo', 'minutesToGo']);
+  assert.deepEqual([...terms].sort(), ['Express', 'Freight', 'Junction', 'SignalBox', 'Station', 'Terminus', 'Train', 'canGetTo', 'canReach', 'controls', 'departsAt', 'hasLeft', 'headsTo', 'isAt', 'isOutOfServiceTo', 'isTrackTo', 'timeLeft']);
   const found = [];
   for (const file of fs.readdirSync(RAILWAY).filter((f) => f.endsWith('.js'))) fs.readFileSync(path.join(RAILWAY, file), 'utf8').split('\n').forEach((line, i) => {
     const code = line.replace(/^\s*\/\/.*$/, '').replace(/\s\/\/\s.*$/, '');
@@ -383,7 +383,7 @@ test('The Valley Line, day one: grown one rule and one station at a time, a trai
     await edit({ op: 'rule', rule: 'subproperty', on: true }, { op: 'rule', rule: 'chain', on: true });
     await page.until('window.railway.plan().trains.find((t) => t.id === "ValleyFlyer").canGet', 'the Valley Flyer can get to Hollow End');
     const flyer = await plan('p.trains.find((t) => t.id === "ValleyFlyer")');
-    assert.deepEqual([flyer.left, flyer.waits, flyer.minutes], [false, true, 28], 'it waits: 28 minutes to go by the world\'s clock');
+    assert.deepEqual([flyer.left, flyer.waits, flyer.secondsLeft], [false, true, 28 * 60], 'it waits: 28 minutes left by the world\'s clock');
     await new Promise((r) => setTimeout(r, 2500));
     assert.equal((await page.run('window.railway.trainAt("ValleyFlyer")')).runs, false, 'it stands at its platform');
     // Standing at the end of the line, the whole train is on the track: its coaches between the buffers and the way out, none past the buffers on the grass
@@ -398,7 +398,7 @@ test('The Valley Line, day one: grown one rule and one station at a time, a trai
     }
     const tag = await page.run('[...document.querySelectorAll(".train-tag")].find((t) => /Valley Flyer/.test(t.textContent)).textContent');
     assert.match(tag, /dep\. 09:40/, 'the departure said as the clock says it');
-    assert.match(tag, /leaves in 28 min/);
+    assert.match(tag, /leaves in 28:00/, 'the time left said as a clock reads it');
     await edit({ op: 'clock', at: '2026-12-21T09:40:05Z' });
     await page.until('window.railway.trainAt("ValleyFlyer")?.runs', 'at 9:40 the world says it has left, and it runs');
     await page.until('document.querySelector("#station-clock .station-clock-digits")?.textContent === "09:40"', 'the station clock at 9:40');

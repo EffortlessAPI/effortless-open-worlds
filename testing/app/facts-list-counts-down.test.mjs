@@ -41,7 +41,9 @@ test('the seconds left in a rider\'s Follows list go down one at a time with the
     assert.ok(lines.length > 0 && lines.length < 12 && lines.every((k) => k.split('|').includes('Leo')), `a short list of Leo's own conclusions: ${lines}`);
     const seen = [];
     for (let i = 0; i < 50; i++) {
-      const v = Number(await page.run(`document.querySelector(${JSON.stringify(SECONDS)})?.textContent ?? null`));
+      const [secs, text] = await page.run(`(() => { const el = document.querySelector(${JSON.stringify(SECONDS)}); return [el?.dataset.seconds ?? null, el?.textContent ?? null]; })()`);
+      const v = Number(secs);
+      assert.match(String(text), /^\d+:\d{2}$/, `the seconds left read as a clock reads them (${text})`);
       if (!seen.length || seen.at(-1) !== v) seen.push(v);
       await new Promise((r) => setTimeout(r, 100));
     }

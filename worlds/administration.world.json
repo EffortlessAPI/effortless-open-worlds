@@ -2394,7 +2394,7 @@
     [
       "RailTrain",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#minutesToGo"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#timeLeft"
     ],
     [
       "RailTrain",
@@ -2404,7 +2404,7 @@
     [
       "RailTrain",
       "binds",
-      "wait=minutesToGo"
+      "wait=timeLeft"
     ],
     [
       "Signalling",
