@@ -7,6 +7,7 @@
   "source": "The garage, its people, its job and their pictures are invented for this project; nothing is taken from any other work. The pictures of the steps and the lift are standard Unicode emoji.",
   "classes": [
     { "id": "Garage", "label": "Garage", "subClassOf": "Building" },
+    { "id": "Vendor", "label": "Parts supplier", "subClassOf": "Building" },
     { "id": "Bay", "label": "Bay" },
     { "id": "Mechanic", "label": "Mechanic", "subClassOf": "Person" },
     { "id": "Customer", "label": "Customer", "subClassOf": "Person" },
@@ -19,6 +20,7 @@
   ],
   "properties": [
     { "id": "worksAt", "label": "works at", "kind": "link", "domain": "Mechanic", "range": "Garage" },
+    { "id": "isFetchingFrom", "label": "is fetching parts from", "kind": "link", "domain": "Mechanic", "range": "Vendor" },
     { "id": "hasBay", "label": "has bay", "kind": "link", "domain": "Garage", "range": "Bay" },
     { "id": "owns", "label": "owns", "kind": "link", "domain": "Customer", "range": "Vehicle" },
     { "id": "isOwnedBy", "label": "is owned by", "kind": "link", "domain": "Vehicle", "range": "Customer" },
@@ -68,6 +70,7 @@
   ],
   "individuals": [
     { "id": "RosasGarage", "label": "Rosa's Garage", "name": "Rosa's Garage", "portrait": { "building": "hall", "color": "#c8553d" } },
+    { "id": "BrakeSupply", "label": "Brake Supply", "name": "Brake Supply", "portrait": { "building": "hall", "color": "#2f6fb0" } },
     { "id": "Bay1", "label": "Bay 1", "name": "Bay 1", "portrait": { "emoji": "1️⃣" } },
     { "id": "Rosa", "label": "Rosa", "name": "Rosa Ferreira", "portrait": { "face": { "age": "adult", "hair": "bun", "hairColor": "#2b1b12", "skin": "#d9a27a", "shirt": "#2f6fb0" } } },
     { "id": "Ann", "label": "Ann", "name": "Ann Whitlow", "portrait": { "face": { "age": "adult", "hair": "long", "hairColor": "#c9902f", "skin": "#f6d3b3", "shirt": "#7a4fb0" } } },
@@ -84,6 +87,7 @@
   "facts": [
     ["RosasGarage", "isA", "Garage"],
     ["Bay1", "isA", "Bay"],
+    ["BrakeSupply", "isA", "Vendor"],
     ["RosasGarage", "hasBay", "Bay1"],
     ["Rosa", "isA", "Mechanic"],
     ["Rosa", "worksAt", "RosasGarage"],
@@ -118,7 +122,7 @@
   ],
   "rules": { "inverse": true, "symmetric": true, "chain": true, "domain": true, "disjoint": true, "subproperty": true, "transitive": true, "subclass": true },
   "uses": {
-    "worksAt": true, "hasBay": true, "owns": true, "isOwnedBy": true, "isParkedIn": true, "isOnLift": true, "isRepairing": true, "isRepairedBy": true,
+    "worksAt": true, "isFetchingFrom": true, "hasBay": true, "owns": true, "isOwnedBy": true, "isParkedIn": true, "isOnLift": true, "isRepairing": true, "isRepairedBy": true,
     "usesTool": true, "isServedBy": true, "waitsBy": true, "hasStep": true, "leadsTo": true, "comesBefore": true, "hasProblem": true, "hasPlate": true,
     "quotedMinutes": true, "droppedOffAt": true, "isDone": true, "takesMinutes": true, "promisedBy": true, "minutesPastPromise": true, "isLate": true,
     "minutesOfWork": true

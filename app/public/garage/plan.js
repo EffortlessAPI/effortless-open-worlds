@@ -12,6 +12,7 @@
 //   JobClock       a job on the world's clock: how many minutes it was quoted (quoted), when it was dropped off and promised by (droppedOff, promisedBy), how
 //                  many seconds past the promise the world's clock is (pastPromise, the world's minutes made seconds: below zero, still to come), whether it is late (late), the minutes of
 //                  work in its steps (work); a vehicle the world concludes is not safe to drive (notSafe) or ready to go (readyToGo)
+//   Supplier       a parts supplier (vendor), drawn to the right of the lot; a mechanic the world says is fetching parts from one (fetchesFrom) is at its counter
 //   WaitingRoom    a customer (customer) waits by the bay the world says they wait by (waitsBy), or in the lot; one the world concludes is fuming or
 //                  furious (fuming, furious) is drawn so
 //
@@ -29,6 +30,7 @@ export function garagePlan(view, bindings) {
     vehicle: term('ParkedVehicle', 'vehicle'), car: term('ParkedVehicle', 'car'), truck: term('ParkedVehicle', 'truck'), parkedIn: term('ParkedVehicle', 'parkedIn'),
     plate: term('ParkedVehicle', 'plate'), problem: term('ParkedVehicle', 'problem'), brandNew: term('ParkedVehicle', 'brandNew'),
     mechanic: term('Repair', 'mechanic'), repairs: term('Repair', 'repairs'), uses: term('Repair', 'uses'), tool: term('Repair', 'tool'),
+    vendor: term('Supplier', 'vendor'), fetchesFrom: term('Supplier', 'fetchesFrom'),
     lift: term('Hoist', 'lift'), raisedOn: term('Hoist', 'raisedOn'), customer: term('WaitingRoom', 'customer'), waitsBy: term('WaitingRoom', 'waitsBy'),
     fuming: term('WaitingRoom', 'fuming'), furious: term('WaitingRoom', 'furious'),
     quoted: term('JobClock', 'quoted'), droppedOff: term('JobClock', 'droppedOff'), promisedBy: term('JobClock', 'promisedBy'), pastPromise: term('JobClock', 'pastPromise'),
@@ -48,6 +50,7 @@ export function garagePlan(view, bindings) {
 
   // (closed: the world concludes nobody works there, a class the catalog binds; the page counts nobody)
   const garages = claim(T.garage).map((id) => ({ ...face(id), bays: [], closed: is(id, T.closed) }));
+  const vendors = T.vendor ? claim(T.vendor).map((id) => face(id)) : [];
   const bayIds = claim(T.bay);
   const bayOf = new Map();
   for (const g of garages) for (const b of objects(T.hasBay, g.id)) if (bayIds.includes(b) && !bayOf.has(b)) { bayOf.set(b, g.id); g.bays.push(b); }
@@ -71,7 +74,8 @@ export function garagePlan(view, bindings) {
   });
   const vehicle = new Map(vehicles.map((v) => [v.id, v]));
   const mechanics = claim(T.mechanic).map((id) => {
-    const m = { ...face(id), repairs: objects(T.repairs, id).find((x) => vehicle.has(x)) ?? null, garage: objects(T.worksAt, id).find((x) => garages.some((g) => g.id === x)) ?? null, tool: null, toolKind: null };
+    const m = { ...face(id), repairs: objects(T.repairs, id).find((x) => vehicle.has(x)) ?? null, garage: objects(T.worksAt, id).find((x) => garages.some((g) => g.id === x)) ?? null,
+      fetching: T.fetchesFrom ? objects(T.fetchesFrom, id).find((x) => vendors.some((q) => q.id === x)) ?? null : null, tool: null, toolKind: null };
     if (m.repairs) vehicle.get(m.repairs).mechanics.push(id);
     return m;
   });
@@ -106,6 +110,6 @@ export function garagePlan(view, bindings) {
     const k = kinds.get(f.property) ?? { property: f.property, words: f.words || f.property, count: 0 };
     k.count += 1; kinds.set(f.property, k);
   }
-  return { terms: T, garages, bays, vehicles, mechanics, customers, tools, carried, carriedKinds: [...kinds.values()], none: garages.length === 0,
+  return { terms: T, garages, vendors, bays, vehicles, mechanics, customers, tools, carried, carriedKinds: [...kinds.values()], none: garages.length === 0,
     lot: vehicles.filter((v) => !v.bay).map((v) => v.id), drawn: [...taken] };
 }

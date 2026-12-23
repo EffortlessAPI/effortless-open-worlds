@@ -584,6 +584,14 @@
       }
     },
     {
+      "id": "Supplier",
+      "label": "Supplier",
+      "name": "Supplier",
+      "portrait": {
+        "emoji": "📦"
+      }
+    },
+    {
       "id": "CarRepairs",
       "label": "Car repairs",
       "name": "Car repairs",
@@ -5255,6 +5263,41 @@
       "Garage",
       "implements",
       "JobClock"
+    ],
+    [
+      "Supplier",
+      "isA",
+      "Widget"
+    ],
+    [
+      "Supplier",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Vendor"
+    ],
+    [
+      "Supplier",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isFetchingFrom"
+    ],
+    [
+      "Supplier",
+      "binds",
+      "vendor=Vendor"
+    ],
+    [
+      "Supplier",
+      "binds",
+      "fetchesFrom=isFetchingFrom"
+    ],
+    [
+      "Garage",
+      "implements",
+      "Supplier"
+    ],
+    [
+      "CarRepairs",
+      "uses",
+      "Supplier"
     ],
     [
       "CarRepairs",

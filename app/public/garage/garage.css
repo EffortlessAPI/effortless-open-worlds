@@ -35,6 +35,9 @@ h1 { margin: 0; font-size: 1.35rem; }
 .lot-word { font: 800 13px Figtree, system-ui, sans-serif; fill: #c9d1d9; text-anchor: middle; letter-spacing: 6px; }
 .no-garage-words { font: 800 20px Figtree, system-ui, sans-serif; fill: #1c2a3a; text-anchor: middle; }
 .no-garage-sub { font: 600 13px Figtree, system-ui, sans-serif; fill: #5b6b7d; text-anchor: middle; }
+.vendor-words { font: 900 20px Figtree, system-ui, sans-serif; fill: #fff; text-anchor: middle; letter-spacing: 1.5px; }
+.vendor-front { cursor: pointer; }
+.vendor-zone.drop { fill: rgb(75 50 195 / 0.28); stroke: #4b32c3; stroke-width: 4; stroke-dasharray: 10 6; }
 .bay.drop .drop-zone, .lot.drop .drop-zone { fill: rgb(75 50 195 / 0.28); stroke: #4b32c3; stroke-width: 4; stroke-dasharray: 10 6; }
 
 /* The vehicles: a plate on the back, the problem on a paper tag that sways from the mirror. */

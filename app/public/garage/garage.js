@@ -34,8 +34,8 @@ const BINDINGS = await (async () => {
 })();
 
 // ------------------------------------------------------------------------------------------------ the scene's measures
-const FLOOR = 392, H = 548, WALL_TOP = 150, OPEN_TOP = 196, P = 24, BAY_W = 230, BENCH_W = 150, OFFICE_W = 200, LOT_W = 200, LOT_Y = 486, FRONT_Y = 530;
-const PERSON = 1.15, HEAD_ABOVE_FEET = 45 * PERSON + 2, LIFT_UP = 72;
+const FLOOR = 392, H = 548, WALL_TOP = 150, OPEN_TOP = 196, P = 24, BAY_W = 230, BENCH_W = 150, OFFICE_W = 200, LOT_W = 200, VENDOR_W = 250, LOT_Y = 486, FRONT_Y = 530;
+const WALK = 150, PERSON = 1.15, HEAD_ABOVE_FEET = 45 * PERSON + 2, LIFT_UP = 72;
 const PAINT = ['#e84a3b', '#2f7fd6', '#f0b429', '#3aa776', '#7a5bd6', '#e07b39', '#2fb5b0'];
 const paintOf = (id) => PAINT[[...String(id)].reduce((n, c) => n + c.charCodeAt(0), 0) % PAINT.length];
 
@@ -83,13 +83,15 @@ function layout() {
     return out;
   });
   const outside = plan.bays.filter((b) => !b.garage).map((b) => { const r = { id: b.id, x: x + P, w: BAY_W, cx: x + P + BAY_W / 2, outside: true }; x += BAY_W + 2 * P + 20; return r; });
-  const lotPeople = [...plan.mechanics.filter((m) => !m.repairs && !m.garage), ...plan.customers.filter((c) => !c.bay)];
+  const lotPeople = [...plan.mechanics.filter((m) => !m.repairs && !m.garage && !m.fetching), ...plan.customers.filter((c) => !c.bay)];
   const spaces = Math.max(2, plan.lot.length, Math.ceil(lotPeople.length / 4));
   const lot = { x: x + 20, w: spaces * LOT_W, spaces };
   x = lot.x + lot.w + 40;
+  // (a parts supplier stands to the right of the lot: where a mechanic the world says is fetching parts is)
+  const vendors = plan.vendors.map((v) => { const r = { id: v.id, label: v.label, x, w: VENDOR_W, cx: x + VENDOR_W / 2 }; x += VENDOR_W + 40; return r; });
   const W = Math.max(960, x);
   const bays = new Map([...garages.flatMap((g) => g.bays), ...outside].map((b) => [b.id, b]));
-  L = { W, garages, outside, lot, bays, lotPeople: lotPeople.map((p) => p.id) };
+  L = { W, garages, outside, lot, vendors, bays, lotPeople: lotPeople.map((p) => p.id) };
   // Where each thing is meant to be: a vehicle's ground point, a person's feet.
   const target = new Map();
   plan.vehicles.forEach((v) => {
@@ -106,6 +108,10 @@ function layout() {
       const g = garages.find((x) => x.id === m.garage), k = plan.mechanics.filter((o) => !o.repairs && o.garage === m.garage).indexOf(m);
       target.set(m.id, { x: g.bench.x + 34 + k * 40, y: FLOOR - 4 });
     }
+  }
+  for (const m of plan.mechanics) if (m.fetching && !m.repairs) {
+    const v = vendors.find((q) => q.id === m.fetching), k = plan.mechanics.filter((o) => o.fetching === m.fetching && !o.repairs).indexOf(m);
+    target.set(m.id, { x: v.cx - 30 + k * 44, y: FLOOR + 58 });
   }
   for (const c of plan.customers) if (c.bay) {
     const b = bays.get(c.bay), k = plan.bays.find((x) => x.id === c.bay).waiting.indexOf(c.id);
@@ -149,6 +155,7 @@ function drawStatic() {
   for (const g of L.garages) drawGarage(g);
   for (const b of L.outside) drawBay(b, layers.bays);
   drawLot();
+  for (const v of L.vendors) drawVendor(v);
   if (plan.none) {
     const cx = L.W / 2, sign = mk('g', { class: 'no-garage', transform: `translate(${cx} 250)` }, layers.building);
     mk('rect', { x: -4, y: 30, width: 8, height: FLOOR - 280, fill: '#6b4a2b' }, sign);
@@ -294,6 +301,30 @@ function drawLot() {
   mk('rect', { x: -26, y: -150, width: 52, height: 46, rx: 6, fill: '#2f6fd6', stroke: '#fff', 'stroke-width': 3 }, pole);
   const p = mk('text', { class: 'lot-p', y: -116 }, pole); p.textContent = 'P';
   const w = mk('text', { class: 'lot-word', x: lot.x + lot.w / 2, y: LOT_Y + 44 }, g); w.textContent = words('garage-lot');
+}
+
+// A parts supplier: a small shop with a striped awning over its counter, its name on the sign and brake pads in the window. A mechanic dropped on it is
+// fetching parts from it (the world's fact); the world says nothing more of what they fetch, and neither does this.
+function drawVendor(v) {
+  const B = layers.building, top = FLOOR - 190;
+  const g = mk('g', { class: 'thing vendor-front', 'data-thing': v.id, 'data-vendor': v.id }, B);
+  mk('rect', { x: v.x, y: top, width: v.w, height: FLOOR - top, fill: '#e9eef3', stroke: '#2b4f7a', 'stroke-width': 3 }, g);
+  mk('rect', { x: v.x - 8, y: top - 12, width: v.w + 16, height: 14, rx: 3, fill: '#3b3f46' }, g);
+  const name = String(v.label).toUpperCase();
+  mk('rect', { x: v.x + 14, y: top + 12, width: v.w - 28, height: 40, rx: 8, fill: '#2f6fb0', stroke: '#fff', 'stroke-width': 3 }, g);
+  const t = mk('text', { class: 'vendor-words', x: v.cx, y: top + 39 }, g); t.textContent = name;
+  // the counter window, with a row of brake-pad boxes and a disc on the shelf
+  mk('rect', { x: v.x + 18, y: top + 92, width: v.w - 96, height: 66, rx: 4, fill: '#ffe7b0', stroke: '#5a3a22', 'stroke-width': 4 }, g);
+  for (let k = 0; k < 3; k++) { mk('rect', { x: v.x + 28 + k * 38, y: top + 112, width: 30, height: 26, rx: 2, fill: '#d23b2f', stroke: '#7d1d16', 'stroke-width': 1.5 }, g); mk('rect', { x: v.x + 34 + k * 38, y: top + 120, width: 18, height: 5, fill: '#f0c0b8' }, g); }
+  mk('rect', { x: v.x + 18, y: top + 138, width: v.w - 96, height: 4, fill: '#a0703f' }, g);
+  mk('rect', { x: v.x + v.w - 66, y: top + 92, width: 48, height: FLOOR - top - 92, rx: 3, fill: '#6b4a2b', stroke: '#3e2a17', 'stroke-width': 2 }, g);
+  mk('circle', { cx: v.x + v.w - 28, cy: top + 150, r: 3, fill: '#f4c430' }, g);
+  // the awning
+  for (let k = 0; k < 8; k++) mk('rect', { x: v.x + 12 + k * ((v.w - 24) / 8), y: top + 62, width: (v.w - 24) / 8, height: 22, fill: k % 2 ? '#fff' : '#d23b2f', stroke: '#7d1d16', 'stroke-width': 1 }, g);
+  mk('rect', { x: v.x, y: FLOOR - 4, width: v.w, height: 4, fill: 'url(#hazard)' }, g);
+  mk('title', {}, g).textContent = v.label;
+  // (a mechanic dropped at its counter is fetching parts from it)
+  mk('rect', { class: 'drop-zone vendor-zone', 'data-vendor': v.id, x: v.x - 10, y: top, width: v.w + 20, height: H - top - 20, fill: 'transparent' }, layers.bays);
 }
 
 // ------------------------------------------------------------------------------------------------ the things that move: vehicles and people
@@ -495,7 +526,7 @@ const Pick = picking({ root: svg, label: (id) => labelOf(id), changed: (id) => {
   Links.show(lines, [id, ...lines.flatMap((l) => [l.s, l.o])]);
 } });
 const point = (id) => Pick.point(id);
-const drawn = (id) => things.has(id) || L.bays.has(id) || plan.garages.some((g) => g.id === id);
+const drawn = (id) => things.has(id) || L.bays.has(id) || plan.garages.some((g) => g.id === id) || L.vendors.some((v) => v.id === id);
 const toSvg = (e) => { const m = svg.getScreenCTM().inverse(), pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; const r = pt.matrixTransform(m); return { x: r.x, y: r.y }; };
 const under = (e, selector) => document.elementsFromPoint(e.clientX, e.clientY).map((el) => el.closest?.(selector)).find(Boolean) || null;
 function wire(id, t) {
@@ -504,12 +535,12 @@ function wire(id, t) {
   t.g.addEventListener('pointerdown', (e) => startDrag(id, t, e));
 }
 // The static things (a garage, a bay) are pointed at and opened too.
-svg.addEventListener('pointerover', (e) => { if (drag) return; const el = e.target.closest?.('.garage-front, .bay'); if (el && Pick.hovered() !== el.dataset.thing) point(el.dataset.thing); });
-svg.addEventListener('pointerout', (e) => { if (drag) return; const el = e.target.closest?.('.garage-front, .bay'); if (el && !el.contains(e.relatedTarget)) point(null); });
+svg.addEventListener('pointerover', (e) => { if (drag) return; const el = e.target.closest?.('.garage-front, .bay, .vendor-front'); if (el && Pick.hovered() !== el.dataset.thing) point(el.dataset.thing); });
+svg.addEventListener('pointerout', (e) => { if (drag) return; const el = e.target.closest?.('.garage-front, .bay, .vendor-front'); if (el && !el.contains(e.relatedTarget)) point(null); });
 // (a press on a person or a vehicle is the scene's until it ends, so the click after it is the scene's own: that press picked, or was a drag)
 svg.addEventListener('click', (e) => {
   if (e.target === svg || e.target.closest?.('.pencil, .vehicle, .person')) return;
-  const el = e.target.closest?.('.garage-front, .bay');
+  const el = e.target.closest?.('.garage-front, .bay, .vendor-front');
   if (el) Pick.pick(el.dataset.thing); else if (Pick.picked()) Pick.pick(null);
 });
 
@@ -530,15 +561,18 @@ svg.addEventListener('pointermove', (e) => {
   for (const el of svg.querySelectorAll('[data-bay]')) el.classList.toggle('drop', spot.bay !== null && el.dataset.bay === spot.bay);
   for (const el of svg.querySelectorAll('[data-bench]')) el.classList.toggle('drop', spot.bench !== null && el.dataset.bench === spot.bench);
   for (const el of svg.querySelectorAll('[data-vehicle]')) el.classList.toggle('drop', spot.vehicle !== null && el.dataset.vehicle === spot.vehicle);
+  for (const el of svg.querySelectorAll('.vendor-zone')) el.classList.toggle('drop', spot.vendor !== null && el.dataset.vendor === spot.vendor);
   svg.querySelector('[data-lot]')?.classList.toggle('drop', spot.lot);
 });
 // Where a drag would drop: a vehicle is dropped in a bay or the lot; a mechanic on a vehicle (its job), a garage's bench (no job) or the lot (gone).
 function target(e) {
-  const none = { bay: null, bench: null, vehicle: null, lot: false };
+  const none = { bay: null, bench: null, vehicle: null, vendor: null, lot: false };
   if (!drag) return none;
   if (drag.vehicle) { const bay = under(e, '[data-bay]')?.dataset.bay ?? null; return { ...none, bay, lot: !bay && !!under(e, '[data-lot]') }; }
   const vehicle = under(e, '[data-vehicle]')?.dataset.vehicle ?? null;
   if (vehicle) return { ...none, vehicle };
+  const vendor = under(e, '.vendor-zone')?.dataset.vendor ?? null;
+  if (vendor) return { ...none, vendor };
   const bench = under(e, '[data-bench]')?.dataset.bench ?? null;
   return { ...none, bench, lot: !bench && !!under(e, '[data-lot]') };
 }
@@ -551,7 +585,7 @@ async function endDrag(e) {
   drag = null;
   if (!moved) { if (e.type === 'pointerup') Pick.pick(id); return; }
   try {
-    if (mechanic && at && (at.vehicle || at.bench || at.lot)) await putMechanic(id, at.vehicle ? { vehicle: at.vehicle } : at.bench ? { bench: at.bench } : { lot: true });
+    if (mechanic && at && (at.vehicle || at.bench || at.vendor || at.lot)) await putMechanic(id, at.vehicle ? { vehicle: at.vehicle } : at.bench ? { bench: at.bench } : at.vendor ? { vendor: at.vendor } : { lot: true });
     else if (!mechanic && at && (at.bay || at.lot)) await park(id, at.bay);
   } catch (err) { console.error(err); say(err.message); }
 }
@@ -577,15 +611,17 @@ async function park(id, bay) {
 // taken back here: it is said, and nothing changes). The page decides no fact: what follows (who is served, who is furious, a garage closed) is the world's.
 async function putMechanic(id, where) {
   const T = plan.terms, mine = (property) => view.links.filter((l) => l.property === property && l.subject === id && l.stated);
+  const holds = (property, object) => view.links.some((l) => l.property === property && l.subject === id && l.object === object);
   const ops = [];
-  if (where.vehicle) {
-    for (const l of mine(T.repairs)) if (l.object !== where.vehicle) ops.push({ op: 'unstate', subject: id, property: T.repairs, object: l.object });
-    if (!view.links.some((l) => l.property === T.repairs && l.subject === id && l.object === where.vehicle)) ops.push({ op: 'state', subject: id, property: T.repairs, object: where.vehicle });
-  } else {
-    for (const l of mine(T.repairs)) ops.push({ op: 'unstate', subject: id, property: T.repairs, object: l.object });
-    if (where.bench && !view.links.some((l) => l.property === T.worksAt && l.subject === id && l.object === where.bench)) ops.push({ op: 'state', subject: id, property: T.worksAt, object: where.bench });
-    if (where.lot) for (const l of mine(T.worksAt)) ops.push({ op: 'unstate', subject: id, property: T.worksAt, object: l.object });
-  }
+  const leave = (property, except) => { if (property) for (const l of mine(property)) if (l.object !== except) ops.push({ op: 'unstate', subject: id, property, object: l.object }); };
+  const stateIt = (property, object) => { if (property && !holds(property, object)) ops.push({ op: 'state', subject: id, property, object }); };
+  // (wherever a mechanic is put, they are off the job they were on, and no longer fetching parts, unless that is where they are put)
+  leave(T.repairs, where.vehicle);
+  leave(T.fetchesFrom, where.vendor);
+  if (where.vehicle) stateIt(T.repairs, where.vehicle);
+  if (where.bench) stateIt(T.worksAt, where.bench);
+  if (where.vendor) { leave(T.worksAt); stateIt(T.fetchesFrom, where.vendor); }
+  if (where.lot) leave(T.worksAt);
   if (!ops.length) return;
   const res = await fetch('/api/world/edit', { method: 'POST', headers: { 'content-type': 'application/json', ...headers() }, body: JSON.stringify({ ops }) });
   const body = await res.json();
@@ -645,6 +681,8 @@ function anchorOf(id) {
   if (b) return { x: b.cx, y: OPEN_TOP - 24, r: 16 };
   const g = L?.garages.find((x) => x.id === id);
   if (g) return { x: g.cx, y: 110, r: 30 };
+  const vend = L?.vendors.find((x) => x.id === id);
+  if (vend) return { x: vend.cx, y: FLOOR - 190 + 32, r: 30 };
   const tool = plan?.tools.find((x) => x.id === id);
   if (tool) {
     const user = tool.user && things.get(tool.user);
@@ -665,7 +703,12 @@ function frame(now) {
   for (const [id, t] of things) {
     if (drag?.t !== t) {
       const k = Math.min(1, dt * 3.2), ox = t.x;
-      t.x += (t.tx - t.x) * k; t.y += (t.ty - t.y) * k;
+      if (t.wheels) { t.x += (t.tx - t.x) * k; t.y += (t.ty - t.y) * k; }
+      else {
+        // a person walks at a walking pace (about 150 px a second, slowing in the last few steps), so a walk across the lot is seen as one
+        const dx = t.tx - t.x, dy = t.ty - t.y, d = Math.hypot(dx, dy);
+        if (d > 0) { const step = Math.min(d, Math.max(WALK * dt * Math.min(1, d / 40), 28 * dt)); t.x += (dx / d) * step; t.y += (dy / d) * step; }
+      }
       if (Math.abs(t.tx - t.x) < 0.3) t.x = t.tx;
       if (Math.abs(t.ty - t.y) < 0.3) t.y = t.ty;
       if (t.wheels) for (const w of t.wheels) { w.turn = (w.turn ?? 0) + ((t.x - ox) / w.r) * (180 / Math.PI); w.spokes.setAttribute('transform', `rotate(${w.turn.toFixed(1)})`); }
@@ -678,7 +721,7 @@ function frame(now) {
       const arms = svg.querySelector(`.lift[data-lift-of="${CSS.escape(id)}"] .lift-arms`);
       if (arms) arms.setAttribute('transform', `translate(0 ${(-t.lift).toFixed(1)})`);
     } else {
-      const walking = Math.abs(t.tx - t.x) > 1;
+      const walking = Math.hypot(t.tx - t.x, t.ty - t.y) > 1;
       const bob = walking ? Math.abs(Math.sin(now / 120)) * -2 : Math.sin(now / 700 + id.length) * 0.6;
       t.g.setAttribute('transform', `translate(${t.x.toFixed(1)} ${(t.y - HEAD_ABOVE_FEET + bob).toFixed(1)})`);
       const swing = walking ? Math.sin(now / 120) * 24 : 0;
