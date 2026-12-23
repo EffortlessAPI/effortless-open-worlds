@@ -70,7 +70,11 @@ repair shops and some other workflow based thing". A visualizer is an individual
   does arithmetic on the seconds is no count (`countsDown` in `countdown.js`); a look that comes back a moment late never moves a count up (`meet`), and the
   Railway reads each look as of the instant that keeps its clock going on (`steadyReadAt` in `clock.js`), so the station clock and the tag always make the
   departure. In a stop's frame the drawing takes the frame's shape (`aspectOfPlace`), the line is spread across it (`EDGE`), and the trains are drawn at
-  `TRAIN` of their size. Test: `testing/app/railway-time-left.test.mjs`.
+  `TRAIN` of their size; the stop's page scrolls its header off, so the picture is drawn for the part of the frame on the screen (it stood 42 px past the
+  window's foot). The depot stands in the widest stretch of meadow clear of every station and the river (`depotPlace`). A design pass the same day: one
+  light (the sun high on the right, every surface lit on its right), two mountain ranges in haze, no black outlines, one shared bed of ballast and
+  sleepers under all the rails (a hill track joins the main line as track, not a pile), bridges built along their own track, dark train tags with the
+  train's paint. Test: `testing/app/railway-time-left.test.mjs`.
 - Their words are `garage-*` and `workflow-*` rows of `TownTexts`. Tests: `testing/app/garage-visualizer.test.mjs` (44011-44013),
   `workflow-visualizer.test.mjs` (44021-44022), `visualizers.test.mjs`.
 

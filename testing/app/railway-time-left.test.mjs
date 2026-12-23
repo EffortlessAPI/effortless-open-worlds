@@ -85,7 +85,7 @@ test('the whole frame is the picture, the line laid across all of it, and every 
     await page.size(1800, 979);
     await edit(...RULES.map((rule) => ({ op: 'rule', rule, on: true })), { op: 'unstate', subject: 'Millbrook', property: 'isTrackTo', object: 'HollowEnd' });
     await stations(2);
-    await page.run(`document.querySelector('#stop-left .max').click(); true`);
+    await page.run(`if (document.body.dataset.max !== 'left') document.querySelector('#stop-left .max').click(); true`);
     await page.until(`document.body.dataset.max === 'left'`, 'the picture given the whole page');
     // grown as the film grows it, a station at a time, the map looking in between
     for (const ops of [
@@ -116,5 +116,40 @@ test('the whole frame is the picture, the line laid across all of it, and every 
     assert.ok(longest > 0, `every train has a length (${JSON.stringify(at.trains)})`);
     for (const t of at.tracks) assert.ok(t.len >= 2.4 * longest, `the track ${t.key} is long enough to turn a train round on (${Math.round(t.len)}, the longest train ${Math.round(longest)})`);
     await page.shot(path.join(shotsDir('railway'), 'railway-room.png'), { width: 1800, height: 979 });
+  } finally { await page.close(); await app.stop(); }
+});
+
+test('the depot stands in the meadow clear of every station and the river, and the tag of the train in it is inside the picture (the frame of the film)', { timeout: 300000 }, async () => {
+  // (the line spread across the picture put Hollow End at the right edge, where the depot stood: its shed on Hollow End's platform, its track across
+  // the river, and Old Bess's tag under the picture's foot)
+  const app = await startApp({ port: 44155, env: { RULEBOOK_PATH: dayOne('railway-depot-') } });
+  const page = await openPage('http://127.0.0.1:44155/?stop=Railway', { timeoutMs: 30000 });
+  try {
+    await page.size(1800, 979);
+    await app.api('POST', '/api/world/edit', { ops: [...RULES.map((rule) => ({ op: 'rule', rule, on: true })), { op: 'unstate', subject: 'Millbrook', property: 'isTrackTo', object: 'HollowEnd' }] });
+    await page.until(`document.getElementById('stop-editor')?.contentDocument?.querySelector('.depot .depot-shed')`, 'the depot drawn', 30000);
+    await page.run(`if (document.body.dataset.max !== 'left') document.querySelector('#stop-left .max').click(); true`);
+    await page.until(`document.body.dataset.max === 'left'`, 'the picture given the whole page');
+    await new Promise((r) => setTimeout(r, 2500));
+    // (measured in the drawing's own units: a station's house, lamp and platform stand within 70 of it either way, from 140 above it to 30 below)
+    const at = await page.run(`(() => {
+      const d = document.getElementById('stop-editor').contentDocument, w = d.defaultView, svg = d.getElementById('railway'), toSvg = svg.getScreenCTM().inverse();
+      const box = (el) => { const b = el.getBBox(), m = toSvg.multiply(el.getScreenCTM()), ps = [[b.x, b.y], [b.x + b.width, b.y + b.height]].map(([x, y]) => new DOMPoint(x, y).matrixTransform(m));
+        return { l: Math.min(ps[0].x, ps[1].x), r: Math.max(ps[0].x, ps[1].x), t: Math.min(ps[0].y, ps[1].y), b: Math.max(ps[0].y, ps[1].y) }; };
+      const track = d.querySelector('.depot .depot-track'), depot = [box(track), box(d.querySelector('.depot .depot-shed'))];
+      const stations = [...d.querySelectorAll('.station')].map((s) => { const p = w.railway.stationAt(s.dataset.station); return { id: s.dataset.station, box: { l: p.x - 70, r: p.x + 70, t: p.y - 140, b: p.y + 30 } }; });
+      const rivers = [...d.querySelectorAll('.river path, .river polygon, .river ellipse')], m = toSvg.multiply(track.getScreenCTM()), len = track.getTotalLength(), wet = [];
+      for (let k = 0; k <= len; k += 4) { const q = track.getPointAtLength(k), at = new DOMPoint(q.x, q.y).matrixTransform(m);
+        if (rivers.some((r) => r.isPointInFill(at) || r.isPointInStroke(at))) wet.push(Math.round(at.x)); }
+      const tag = [...d.querySelectorAll('.train-tag')].find((t) => /Old Bess/.test(t.textContent));
+      const foot = document.getElementById('stop-editor').getBoundingClientRect().top + svg.getBoundingClientRect().bottom;
+      return { height: svg.viewBox.baseVal.height, depot, stations, wet, tag: tag && box(tag), foot, window: innerHeight };
+    })()`);
+    const meets = (a, b) => a.l < b.r && b.l < a.r && a.t < b.b && b.t < a.b;
+    for (const part of at.depot) for (const s of at.stations) assert.ok(!meets(part, s.box), `the depot is clear of ${s.id} (${JSON.stringify(part)} against ${JSON.stringify(s.box)})`);
+    assert.deepEqual(at.wet, [], 'the depot\'s track crosses no river');
+    // (the stop's page scrolls its header off: unscrolled, as the film shows it, its frame runs past the window's foot, and the picture must not)
+    assert.ok(at.foot <= at.window + 1, `the picture's foot is on the screen (${Math.round(at.foot)} of ${at.window})`);
+    assert.ok(at.tag && at.tag.b <= at.height, `Old Bess's tag in the depot is inside the picture (${JSON.stringify(at.tag)}, the picture's foot at ${at.height})`);
   } finally { await page.close(); await app.stop(); }
 });

@@ -10,7 +10,7 @@ h1 { margin: 0; font-size: 1.35rem; }
 .note { margin: 0 0 8px; padding: 8px 12px; border-radius: 10px; background: #fff3c4; color: #6b4e00; max-width: 80ch; }
 #message { min-height: 1.3em; margin: 0; color: #a8201a; }
 .scene { position: relative; }
-#railway { width: 100%; height: auto; display: block; border-radius: 14px; border: 1px solid var(--line); background: #e3f3ff; user-select: none; touch-action: none; }
+#railway { width: 100%; height: auto; display: block; border-radius: 14px; border: 1px solid var(--line); background: #cfe5f3; user-select: none; touch-action: none; }
 
 /* Which station is picked and how far it reaches: a ticket stuck to the top left of the map. */
 .reach-banner { position: absolute; left: 12px; top: 10px; z-index: 2; max-width: 360px; padding: 7px 12px 8px; border-radius: 10px; background: #fffdf5ee;
@@ -32,12 +32,15 @@ h1 { margin: 0; font-size: 1.35rem; }
 @keyframes sun { to { rotate: 360deg; } }
 .graze { transform-box: fill-box; transform-origin: 0% 100%; animation: graze 4s ease-in-out infinite; }
 @keyframes graze { 0%, 55%, 100% { rotate: 0deg; } 65%, 90% { rotate: 28deg; } }
-.puff { fill: #f4f6f8; stroke: #c9d1d9; stroke-width: 1; pointer-events: none; }
+.puff { fill: #f8f7f3; stroke: #dfe3e6; stroke-width: 0.8; pointer-events: none; }
 
-/* The track: a piece pointed at says it can be taken up; a piece lit is between stations the one picked can reach. */
-.track path { fill: none; }
+/* The track: a piece pointed at says it can be taken up; a piece lit is between stations the one picked can reach. Its ballast and sleepers are painted
+   once for all the track (railway.js drawBed), so the piece's own ballast shows only while it is pointed at. */
+.track path, .track-bed path { fill: none; }
+.track-bed, .parapets { pointer-events: none; }
+.track .ballast { opacity: 0; }
 .track .track-hit { cursor: pointer; pointer-events: stroke; }
-.track.hover .ballast { stroke: #e8a3a3; }
+.track.hover .ballast { stroke: #e8a3a3; opacity: 0.55; }
 .track.hover .rail { stroke: #b42318; }
 .track.lit .lit-line { opacity: 0.55; filter: url(#rw-glow); }
 .track.lit .rail { stroke: #b07a00; }
@@ -45,13 +48,13 @@ h1 { margin: 0; font-size: 1.35rem; }
 
 /* The stations. */
 .station { cursor: pointer; transition: opacity 0.3s; }
-.station .board rect { fill: #fffdf5; stroke: #1c2a3a; stroke-width: 1.8; }
+.station .board rect { fill: #fffdf5; stroke: #2c3a48; stroke-width: 1.4; }
 .station.concluded .board rect { stroke-dasharray: 4 2.5; }
-.station .board text { font: 800 12px Figtree, system-ui, sans-serif; fill: #1c2a3a; text-anchor: middle; }
+.station .board text { font: 800 12px Figtree, system-ui, sans-serif; fill: #1f2d3b; text-anchor: middle; letter-spacing: 0.2px; }
 .station .pick-ring { fill: none; stroke: none; }
 .station.picked .pick-ring, .station.origin .pick-ring { fill: rgb(255 207 58 / 0.22); stroke: var(--lit); stroke-width: 3; stroke-dasharray: 8 5; animation: march 1.4s linear infinite; }
 @keyframes march { to { stroke-dashoffset: -26; } }
-.station .lamp .bulb { fill: #6b7380; stroke: #2c3138; stroke-width: 1.4; transition: fill 0.3s; }
+.station .lamp .bulb { fill: #7d8590; stroke: #3a434d; stroke-width: 1.2; transition: fill 0.3s; }
 .station.reached .lamp .bulb, .station.origin .lamp .bulb { fill: #ffd84a; filter: url(#rw-glow); }
 .station.reached .board rect { fill: #fff2b8; stroke: #b07a00; stroke-width: 2.4; }
 .station.unreached { opacity: 0.42; }
@@ -59,7 +62,7 @@ h1 { margin: 0; font-size: 1.35rem; }
 .points text { font: 900 10px Figtree, system-ui, sans-serif; fill: #1c2a3a; text-anchor: middle; }
 .signal-box { cursor: pointer; }
 .semaphore .arm { transition: transform 0.6s ease-in-out; }
-.depot-word { font: 800 11px Figtree, system-ui, sans-serif; fill: #fff; text-anchor: middle; letter-spacing: 1px; }
+.depot-word { font: 800 11px Figtree, system-ui, sans-serif; fill: #f6ecd8; text-anchor: middle; letter-spacing: 1px; }
 .no-railway-words { font: 800 20px Figtree, system-ui, sans-serif; fill: #1c2a3a; text-anchor: middle; }
 .no-railway-sub { font: 600 13px Figtree, system-ui, sans-serif; fill: #5b6b7d; text-anchor: middle; }
 
@@ -70,11 +73,15 @@ h1 { margin: 0; font-size: 1.35rem; }
 /* The trains and their tags. */
 .train { cursor: pointer; }
 .train-tag { pointer-events: none; }
-.train-tag .tag-box { fill: #fffdf5; stroke: #1c2a3a; stroke-width: 1.4; }
-.train-tag .tag-name { font: 800 11px Figtree, system-ui, sans-serif; fill: #1c2a3a; text-anchor: middle; }
-.train-tag .tag-where { font: 600 10.5px Figtree, system-ui, sans-serif; fill: #2f6b45; text-anchor: middle; }
-.train-tag.cannot .tag-box { fill: #ffe9e6; stroke: #b42318; stroke-width: 2; }
-.train-tag.cannot .tag-where { fill: #b42318; font-weight: 800; }
+/* A train's tag: a dark label pointing up at its train, a stripe of the train's paint at its side; red when the world knows no way to where it heads. */
+.train-tag .tag-shadow { fill: #0d1a12; opacity: 0.22; }
+.train-tag .tag-box { fill: #1f2c3a; stroke: #3b4b5c; stroke-width: 1; }
+.train-tag .tag-tip { fill: #1f2c3a; }
+.train-tag .tag-name { font: 800 11px Figtree, system-ui, sans-serif; fill: #fff; text-anchor: middle; letter-spacing: 0.2px; }
+.train-tag .tag-where { font: 600 10.5px Figtree, system-ui, sans-serif; fill: #a8e6bf; text-anchor: middle; }
+.train-tag.cannot .tag-box { fill: #9b231a; stroke: #f08a7c; stroke-width: 1.2; }
+.train-tag.cannot .tag-tip { fill: #9b231a; }
+.train-tag.cannot .tag-where { fill: #ffd9d2; font-weight: 800; }
 .train.stuck { animation: shiver 2.6s ease-in-out infinite; }
 @keyframes shiver { 0%, 90%, 100% { translate: 0 0; } 93% { translate: 1px 0; } 96% { translate: -1px 0; } }
 
@@ -108,6 +115,7 @@ html.in-frame #message:empty { display: none; }
 .station-clock { pointer-events: none; }
 .station-clock-digits { font: 800 17px Figtree, system-ui, sans-serif; fill: #ffe9a8; text-anchor: middle; }
 /* A piece of track out of service: dull rails, barriers, and its board (railway.js drawTrack). */
-.track[data-closed="yes"] .ballast, .track[data-closed="yes"] .sleepers { opacity: 0.55; }
+.track-bed [data-closed="yes"] { opacity: 0.55; }
 .track[data-closed="yes"] .rail { stroke: #9aa3ad; }
+.track[data-closed="yes"] .rail-shine { display: none; }
 .out-of-service text { font: 800 11px Figtree, system-ui, sans-serif; fill: #fff; text-anchor: middle; letter-spacing: 1px; }

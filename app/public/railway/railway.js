@@ -43,16 +43,27 @@ const LINE = 9;
 const WIDE = 1120, EDGE = 0.085;
 // The trains are drawn at TRAIN of their size, so more of them fit on the line ("make the trains just slightly smaller so that more of them fit").
 const TRAIN = 0.8;
-// The shape of the place the picture is shown in: in a stop's frame, the frame less its header band (12 px: railway.css caps the picture there), so the
-// drawing fills it; a page of its own scrolls, and is drawn WIDE. Read from the window, never from what stands above the picture, so a line of words
-// appearing over it never moves the stations.
+// The shape of the place the picture is shown in: in a stop's frame, the part of the frame on the screen less its header band (12 px: railway.css
+// caps the picture there), so the drawing fills it. The stop's page scrolls its header off, so unscrolled its frame runs past the window's foot by the
+// header's height: the picture is drawn for what shows (it stood 42 px past the foot, Old Bess's tag in the depot under it). A page of its own scrolls,
+// and is drawn WIDE. Read from the windows, never from what stands above the picture, so a line of words appearing over it never moves the stations.
 function aspectOfPlace() {
   if (!document.documentElement.classList.contains('in-frame')) return WIDE / H;
-  const wide = svg.parentElement.getBoundingClientRect().width, tall = window.innerHeight - 12;
+  const frame = window.frameElement, shows = frame ? window.parent.innerHeight - Math.max(0, frame.getBoundingClientRect().top) : window.innerHeight;
+  const wide = svg.parentElement.getBoundingClientRect().width, tall = Math.min(window.innerHeight, shows) - 12;
   return wide > 0 && tall > 0 ? wide / tall : WIDE / H;
 }
 const CAR = { express: ['coach', 'coach'], freight: ['wagon', 'wagon', 'van'], train: ['coach'] };
-const PAINT = { express: ['#d23b2f', '#f6e7c8'], freight: ['#2f6b45', '#7a4f2c'], train: ['#2f6fd6', '#cfe0ff'] };
+const PAINT = { express: ['#c8432f', '#f3e6c9'], freight: ['#2f6a4c', '#7b553a'], train: ['#3567b8', '#d7e3f4'] };
+// The picture's light: one sun, high on the right. Every lit face is a lighter tone of its colour toward the right and the top, every shade a darker tone of
+// the same colour (never black ink), and every shadow falls down and to the left, as one illustrated scene rather than shapes laid side by side.
+const rgbOf = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16));
+const mix = (a, b, t) => `#${rgbOf(a).map((v, i) => Math.round(v + (rgbOf(b)[i] - v) * t).toString(16).padStart(2, '0')).join('')}`;
+const shade = (c, t) => mix(c, '#14202b', t), tint = (c, t) => mix(c, '#ffffff', t);
+const ROOF = { terminus: '#b4553d', junction: '#4d7a52', station: '#3d6890' };
+const RAIL = '#56606b', SLEEPER = '#6f5641', BALLAST = '#c6b99f', BALLAST_EDGE = '#9d907a', IRON = '#2a3038';
+const hash = (n) => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
+const ptsOf = (list) => list.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(' ');
 
 const svg = $('railway');
 const layers = {};
@@ -63,10 +74,19 @@ for (const [kind, size] of [['stated', 7], ['concluded', 6], ['bad', 5]]) {     
   mk('path', { d: 'M0 0L10 5L0 10z' }, m);
 }
 {
-  const sky = mk('linearGradient', { id: 'rw-sky', x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
-  mk('stop', { offset: '0', 'stop-color': '#86c8ff' }, sky); mk('stop', { offset: '0.55', 'stop-color': '#e3f3ff' }, sky); mk('stop', { offset: '1', 'stop-color': '#fff6dc' }, sky);
-  const meadow = mk('linearGradient', { id: 'rw-meadow', x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
-  mk('stop', { offset: '0', 'stop-color': '#9ccf7f' }, meadow); mk('stop', { offset: '1', 'stop-color': '#7fb866' }, meadow);
+  // (the landscape's gradients, in the drawing's own units where bands of it must meet without a seam)
+  const gradient = (id, stops, at = { x1: 0, y1: 0, x2: 0, y2: 1 }) => {
+    const gr = mk('linearGradient', { id, ...at }, defs);
+    for (const [offset, colour, opacity = 1] of stops) mk('stop', { offset, 'stop-color': colour, 'stop-opacity': opacity }, gr);
+  };
+  gradient('rw-sky', [['0', '#86bde8'], ['0.32', '#b9dbf2'], ['0.48', '#e6f0ef'], ['1', '#f8eed8']]);
+  gradient('rw-haze', [['0', '#eef4f3', 0], ['1', '#eef4f3', 0.75]]);
+  gradient('rw-hills-far', [['0', '#b9d89c'], ['1', '#a2c886']], { gradientUnits: 'userSpaceOnUse', x1: 0, y1: 262, x2: 0, y2: 400 });
+  gradient('rw-hills-near', [['0', '#a8d08b'], ['1', '#8fbf75']], { gradientUnits: 'userSpaceOnUse', x1: 0, y1: 318, x2: 0, y2: 430 });
+  gradient('rw-meadow', [['0', '#9ccb7e'], ['0.45', '#8ec072'], ['1', '#74a85b']], { gradientUnits: 'userSpaceOnUse', x1: 0, y1: 372, x2: 0, y2: 640 });
+  gradient('rw-wall', [['0', '#e6d6b6'], ['0.35', '#f1e4c8'], ['1', '#f8eedb']], { x1: 0, y1: 0, x2: 1, y2: 0 });
+  const sunlight = mk('radialGradient', { id: 'rw-sunlight', gradientUnits: 'userSpaceOnUse', cx: 900, cy: 74, r: 560 }, defs);
+  for (const [offset, opacity] of [['0', 0.9], ['0.12', 0.55], ['0.45', 0.16], ['1', 0]]) mk('stop', { offset, 'stop-color': '#fff4d2', 'stop-opacity': opacity }, sunlight);
   const glow = mk('filter', { id: 'rw-glow', x: '-50%', y: '-50%', width: '200%', height: '200%' }, defs);
   mk('feGaussianBlur', { stdDeviation: 3.2, result: 'b' }, glow);
   const merge = mk('feMerge', {}, glow); mk('feMergeNode', { in: 'b' }, merge); mk('feMergeNode', { in: 'SourceGraphic' }, merge);
@@ -111,9 +131,20 @@ function layout() {
     const c = cross(a, b, river[i - 1], river[i]);
     if (c) bridges.push({ ...c, angle: Math.atan2(b.y - a.y, b.x - a.x), track: t.key });
   }
-  // the depot: in the meadow at the right end of the map, clear of the river and the line, high enough that a train's tag under it is inside the picture
-  const depot = plan.trains.some((t) => !t.at) ? { x: W - 360, y: H - 80, w: 300 } : null;
+  // the depot: in the meadow below the line, in the widest stretch clear of every station and of the river (the line now runs to both edges of the
+  // picture: at its old place, the right end, it stood on Hollow End's platform with its track across the river), high enough that a train's tag
+  // under it is inside the picture
+  const depot = plan.trains.some((t) => !t.at) ? depotPlace(W, at, river) : null;
   L = { W, rows, cols, at, place, river, tracks, bridges, depot };
+}
+const DEPOT_Y = H - 70;
+function depotPlace(W, at, river) {
+  const y = DEPOT_Y, near = river.reduce((a, p) => (Math.abs(p.y - y) < Math.abs(a.y - y) ? p : a), river[0]);
+  const blocked = [...[...at.values()].map((p) => [p.x - 95, p.x + 95]), [near.x - 75, near.x + 75]].sort((a, b) => a[0] - b[0]);
+  let best = [0, 0], from = 30;
+  for (const [l, r] of [...blocked, [W - 30, W]]) { if (l - from > best[1] - best[0]) best = [from, l]; from = Math.max(from, r); }
+  const w = Math.max(160, Math.min(300, best[1] - best[0] - 20));
+  return { x: (best[0] + best[1]) / 2 - w / 2, y, w };
 }
 // The way a piece of track runs between two stations: straight when they stand level; from a station up in the hills, down the hillside and then along
 // the lower station's platform for its last KNEE, so it comes in level and never runs through the station's house (owner, 2026-12-22, the triangle: the
@@ -155,50 +186,92 @@ const distToSeg = (p, a, b) => {
 };
 
 // ------------------------------------------------------------------------------------------------ the landscape
+// Drawn back to front, as one scene under one light: the sky and its sun, two ranges of mountains (the far one paler, in the haze), the hills, the
+// meadow; then the river, its bridges, the trees, the track, the stations. Nothing here moves but the clouds, the sun, the ripples and the grazing sheep.
 function drawStatic() {
   for (const n of ['back', 'river', 'bridges', 'trees', 'tracks', 'stations', 'ui']) clear(layers[n]);
   svg.setAttribute('viewBox', `0 0 ${L.W} ${H}`);
-  const back = layers.back, W = L.W;
+  const back = layers.back, W = L.W, sunX = W - 230;
   mk('rect', { x: 0, y: 0, width: W, height: H, fill: 'url(#rw-sky)' }, back);
-  const sun = mk('g', { class: 'sun', transform: `translate(${W - 230} 74)` }, back);
-  for (let k = 0; k < 12; k++) mk('rect', { x: -2, y: -46, width: 4, height: 12, rx: 2, fill: '#ffd34d', transform: `rotate(${k * 30})` }, sun);
-  mk('circle', { r: 26, fill: '#ffe27a', stroke: '#ffc93c', 'stroke-width': 3 }, sun);
+  const light = defs.querySelector('#rw-sunlight');
+  light.setAttribute('cx', sunX);
+  mk('rect', { x: 0, y: 0, width: W, height: 360, fill: 'url(#rw-sunlight)' }, back);
+  // (the sun turns about its own middle: the class is on a group of its own inside the one that puts it in the sky, since a turn composed with the group's
+  // own translate swung it round the corner of the picture, out of the sky for most of a minute)
+  const sun = mk('g', { class: 'sun' }, mk('g', { transform: `translate(${sunX} 74)` }, back));
+  mk('circle', { r: 31, fill: '#fff6d8', opacity: 0.6 }, sun);
+  mk('circle', { r: 23, fill: '#ffe7a0' }, sun);
+  mk('circle', { r: 19, fill: '#fff1c4' }, sun);
   for (let i = 0; i < 4; i++) {
     const c = mk('g', { class: 'cloud', 'data-speed': String(5 + i * 2.5), 'data-x': String(((i * 0.29 + 0.07) % 1) * W), 'data-y': String(40 + (i % 2) * 34 + i * 6) }, back);
-    for (const [dx, dy, r] of [[0, 0, 17], [20, -9, 22], [44, 0, 16], [22, 6, 17]]) mk('circle', { cx: dx, cy: dy, r, fill: '#fff', opacity: 0.93 }, c);
+    const k = mk('g', { transform: `scale(${[1, 0.78, 1.18, 0.9][i]})` }, c);
+    mk('ellipse', { cx: 22, cy: 9, rx: 42, ry: 7.5, fill: '#d9e5f1' }, k);                                       // its underside, in its own shade
+    for (const [dx, dy, r] of [[0, 1, 14], [20, -8, 19], [42, 0, 14], [26, 3, 15]]) mk('circle', { cx: dx, cy: dy, r, fill: '#e9f0f7' }, k);
+    for (const [dx, dy, r] of [[3, -2, 11], [24, -11, 15], [45, -3, 9.5]]) mk('circle', { cx: dx, cy: dy, r, fill: '#fff' }, k);  // lit from the sun's side
   }
-  // Mountains far off with snow on top, then rolling hills, then the valley's meadow.
-  const peaks = [];
-  for (let x = -60, k = 0; x < W + 120; x += 150 + (k % 3) * 40, k++) peaks.push({ x, h: 150 + ((k * 53) % 70) });
-  for (const p of peaks) {
-    const base = 300, top = base - p.h;
-    mk('polygon', { points: `${p.x - 140},${base} ${p.x},${top} ${p.x + 140},${base}`, fill: '#8aa4c4' }, back);
-    mk('polygon', { points: `${p.x},${top} ${p.x + 140},${base} ${p.x + 40},${base}`, fill: '#7690b2' }, back);
-    mk('path', { d: `M${p.x - 34} ${top + 40}L${p.x} ${top}L${p.x + 34} ${top + 40}L${p.x + 18} ${top + 32}L${p.x + 4} ${top + 44}L${p.x - 12} ${top + 30}Z`, fill: '#fbfdff' }, back);
-  }
-  const hills = (colour, base, height, step, phase) => {
-    const pts = [`0,${H}`];
-    for (let x = -step; x <= W + step; x += step / 4) pts.push(`${x.toFixed(1)},${(base - height * (0.5 + 0.5 * Math.sin((x / step) * 2.2 + phase))).toFixed(1)}`);
-    pts.push(`${W},${H}`);
-    mk('polygon', { points: pts.join(' '), fill: colour }, back);
+  // Mountains: a far range pale in the haze, then a nearer one, each peak lit on the sun's side and in shade on the other, snow on the tops.
+  const peak = (x, base, h, w, c) => {
+    const top = base - h, ridge = (k) => [x + w * 0.06 * (k / 0.55), top + h * k];
+    mk('polygon', { points: ptsOf([[x - w, base], [x, top], [x + w * 0.95, base]]), fill: c.lit }, back);
+    mk('polygon', { points: ptsOf([[x - w, base], [x, top], ridge(0.55), [x + w * 0.2, base]]), fill: c.shade }, back);
+    // a few gullies down its faces, so it reads as rock rather than a flat shape
+    const gully = (x0, y0, x1, y1) => `M${x0.toFixed(1)} ${y0.toFixed(1)}Q${((x0 + x1) / 2 + 6).toFixed(1)} ${((y0 + y1) / 2).toFixed(1)} ${x1.toFixed(1)} ${y1.toFixed(1)}`;
+    mk('path', { d: gully(x + w * 0.2, top + h * 0.3, x + w * 0.36, base - h * 0.08) + gully(x + w * 0.42, top + h * 0.55, x + w * 0.6, base - h * 0.04), fill: 'none', stroke: c.shade, 'stroke-width': 2, 'stroke-linecap': 'round', opacity: 0.5 }, back);
+    mk('path', { d: gully(x - w * 0.28, top + h * 0.38, x - w * 0.42, base - h * 0.06), fill: 'none', stroke: shade(c.shade, 0.12), 'stroke-width': 2, 'stroke-linecap': 'round', opacity: 0.45 }, back);
+    const s = 0.3, sy = top + h * s, jag = [[x + w * 0.95 * s, sy], [x + w * 0.17, sy - h * 0.07], [x + w * 0.06, sy + h * 0.03]];
+    mk('polygon', { points: ptsOf([[x, top], ...jag, [x - w * 0.1, sy - h * 0.06], [x - w * 0.19, sy + h * 0.02], [x - w * s, sy]]), fill: c.snowShade }, back);
+    mk('polygon', { points: ptsOf([[x, top], ...jag, ridge(s + 0.03)]), fill: c.snow }, back);
   };
-  hills('#b5d99a', 318, 58, 300, 0.6);
-  hills('#a3d08a', 352, 34, 210, 2.1);
-  mk('rect', { x: 0, y: 372, width: W, height: H - 372, fill: 'url(#rw-meadow)' }, back);
-  // A hill under every station up in the hills, so it stands on one.
+  for (let x = -90, k = 0; x < W + 160; x += 175 + hash(k + 7) * 70, k++) peak(x, 304, 150 + hash(k + 3) * 60, 150 + hash(k + 5) * 40, { lit: '#c5d2e3', shade: '#b4c3d8', snow: '#f4f7fb', snowShade: '#e2e9f2' });
+  mk('rect', { x: 0, y: 176, width: W, height: 132, fill: 'url(#rw-haze)' }, back);
+  for (let x = -30, k = 0; x < W + 160; x += 210 + hash(k + 11) * 80, k++) peak(x, 318, 100 + hash(k + 13) * 55, 140 + hash(k + 17) * 40, { lit: '#a3b6ce', shade: '#8a9fbc', snow: '#fbfdff', snowShade: '#d9e2ee' });
+  // The hills, then the valley's meadow, each band's crest catching the light.
+  const hills = (fill, base, height, step, phase, rim) => {
+    const crest = [];
+    for (let x = -step; x <= W + step; x += step / 8) crest.push([x, base - height * (0.5 + 0.5 * Math.sin((x / step) * 2.2 + phase))]);
+    mk('polygon', { points: ptsOf([[-step, H], ...crest, [W + step, H]]), fill }, back);
+    mk('polyline', { points: ptsOf(crest), fill: 'none', stroke: rim, 'stroke-width': 2, opacity: 0.6 }, back);
+  };
+  hills('url(#rw-hills-far)', 318, 58, 300, 0.6, '#d4e9be');
+  hills('url(#rw-hills-near)', 352, 34, 210, 2.1, '#c9e3ae');
+  hills('url(#rw-meadow)', 384, 12, 260, 4.0, '#bcdc9e');
+  // the meadow's grain: soft patches of lighter and darker grass, and tufts (one path for all of them)
+  for (let i = 0; i < Math.ceil(W / 70); i++) {
+    const light = i % 3 !== 0;
+    mk('ellipse', { cx: i * 70 + hash(i + 21) * 60, cy: 396 + hash(i + 23) * 240, rx: 50 + hash(i + 25) * 70, ry: 7 + hash(i + 27) * 12, fill: light ? '#b4d992' : '#5f9449', opacity: light ? 0.26 : 0.12 }, back);
+  }
+  let tufts = '';
+  for (let i = 0; i < Math.ceil(W / 16); i++) {
+    const x = i * 16 + hash(i + 31) * 14, y = 392 + hash(i + 33) * 244;
+    tufts += `M${(x - 3).toFixed(1)} ${y.toFixed(1)}l1.6 -4.6M${x.toFixed(1)} ${y.toFixed(1)}v-5.6M${(x + 3).toFixed(1)} ${y.toFixed(1)}l-1.4 -4.4`;
+  }
+  mk('path', { d: tufts, fill: 'none', stroke: '#5f9248', 'stroke-width': 1, 'stroke-linecap': 'round', opacity: 0.3 }, back);
+  // A hill under every station up in the hills, so it stands on one: in shade on the left, lit on the right.
   for (const s of plan.stations) {
     const p = L.at.get(s.id);
-    if (p.y < BASE - 10) { mk('ellipse', { cx: p.x, cy: p.y + 60, rx: 150, ry: 76, fill: '#93c77a' }, back); mk('ellipse', { cx: p.x - 20, cy: p.y + 52, rx: 110, ry: 52, fill: '#a3d08a' }, back); }
+    if (p.y < BASE - 10) {
+      mk('ellipse', { cx: p.x, cy: p.y + 60, rx: 150, ry: 76, fill: '#88b96e' }, back);
+      mk('ellipse', { cx: p.x + 14, cy: p.y + 50, rx: 120, ry: 54, fill: '#9fcb83' }, back);
+      mk('path', { d: `M${p.x - 100} ${p.y + 12}Q${p.x + 14} ${p.y - 16} ${p.x + 128} ${p.y + 22}`, fill: 'none', stroke: '#c3e0a6', 'stroke-width': 2, opacity: 0.6 }, back);
+    }
   }
-  // Fields in the meadow: a few patches of crops with their furrows.
+  // Fields in the meadow: patches of crops with their furrows, hedged.
   for (let i = 0; i < Math.ceil(W / 380); i++) {
-    const x = 40 + i * 380 + (i % 2) * 90, y = 560 + (i % 3) * 14, fx = mk('g', { transform: `translate(${x} ${y}) skewX(-18)` }, back);
-    mk('rect', { width: 150, height: 52, rx: 6, fill: i % 2 ? '#e7cf7a' : '#c3dd86', stroke: '#8fae5c', 'stroke-width': 1.5 }, fx);
-    for (let k = 1; k < 6; k++) mk('line', { x1: 6, x2: 144, y1: k * 8.7, y2: k * 8.7, stroke: i % 2 ? '#cfae4e' : '#9fbe63', 'stroke-width': 1.4 }, fx);
+    const x = 40 + i * 380 + (i % 2) * 90, y = 560 + (i % 3) * 14, fx = mk('g', { transform: `translate(${x} ${y}) skewX(-18)` }, back), ripe = i % 2;
+    mk('rect', { x: -3, y: 3, width: 156, height: 54, rx: 9, fill: '#55803f', opacity: 0.18 }, fx);
+    mk('rect', { width: 150, height: 52, rx: 8, fill: ripe ? '#e2cd8b' : '#b8d58b' }, fx);
+    let furrows = '';
+    for (let k = 1; k < 6; k++) furrows += `M8 ${(k * 8.7).toFixed(1)}H142`;
+    mk('path', { d: furrows, stroke: ripe ? '#c9ad66' : '#9cbd6c', 'stroke-width': 1.2, opacity: 0.85 }, fx);
+    mk('rect', { width: 150, height: 52, rx: 8, fill: 'none', stroke: '#6f9a55', 'stroke-width': 2.6, opacity: 0.75 }, fx);
   }
   drawRiver();
   drawBridges();
-  for (const t of L.tracks) drawTrack(t);
+  // (the track out of service first, so where a piece in service runs along the same platform its rails lie on top)
+  const tracks = [...L.tracks].sort((a, b) => !!b.closed - !!a.closed);
+  drawBed(tracks);
+  drawParapets();
+  for (const t of tracks) drawTrack(t);
   for (const s of plan.stations) drawStation(s);
   for (const b of plan.boxes) drawBox(b);
   drawStationClock();
@@ -207,66 +280,130 @@ function drawStatic() {
   if (plan.none) {
     const sign = mk('g', { class: 'no-railway', transform: `translate(${W / 2} 300)` }, layers.stations);
     mk('rect', { x: -5, y: 30, width: 10, height: 150, fill: '#6b4a2b' }, sign);
-    mk('rect', { x: -220, y: -42, width: 440, height: 80, rx: 12, fill: '#fffdf5', stroke: '#1c2a3a', 'stroke-width': 2.5 }, sign);
+    mk('rect', { x: -217, y: -38, width: 440, height: 80, rx: 12, fill: '#1c2a3a', opacity: 0.16 }, sign);
+    mk('rect', { x: -220, y: -42, width: 440, height: 80, rx: 12, fill: '#fffdf5', stroke: '#2c3a48', 'stroke-width': 1.6 }, sign);
     const t = mk('text', { class: 'no-railway-words', y: -10 }, sign); t.textContent = view.world?.Label ?? '';
     const u = mk('text', { class: 'no-railway-sub', y: 18 }, sign); u.textContent = words('railway-none', { world: view.world?.Label ?? '', station: classLabel(plan.terms.station) }).split(':')[0];
   }
 }
 
+// The river: narrow far up the valley and wide in front of us, sandy banks, deep water with a lighter run down its middle, and the light on it.
+const riverWidth = (i) => 16 + 28 * (i / (L.river.length - 1));
 function drawRiver() {
-  const g = mk('g', { class: 'river' }, layers.river), pts = L.river;
+  const g = mk('g', { class: 'river' }, layers.river), pts = L.river, n = pts.length;
+  const band = (extra) => {
+    const side = (k) => pts.map((p, i) => {
+      const a = pts[Math.max(0, i - 1)], b = pts[Math.min(n - 1, i + 1)], l = Math.hypot(b.x - a.x, b.y - a.y) || 1, h = (riverWidth(i) / 2 + extra) * k;
+      return [p.x - ((b.y - a.y) / l) * h, p.y + ((b.x - a.x) / l) * h];
+    });
+    return `M${ptsOf([...side(1), ...side(-1).reverse()]).replace(/ /g, 'L')}Z`;
+  };
+  const lake = { cx: pts[0].x + 8, cy: pts[0].y + 2 };
+  mk('ellipse', { ...lake, rx: 52, ry: 19, fill: '#d6c9a1' }, g);                                // the banks
+  mk('path', { d: band(8), fill: '#d6c9a1' }, g);
+  mk('path', { d: band(10.5), fill: 'none', stroke: '#6f9f57', 'stroke-width': 1.6, opacity: 0.45 }, g);
+  mk('ellipse', { ...lake, rx: 46, ry: 15, fill: '#4a92c4' }, g);                                // the water
+  mk('path', { d: band(0), fill: '#4a92c4' }, g);
+  mk('path', { d: band(-5), fill: '#5fa6d4' }, g);
+  mk('ellipse', { cx: lake.cx + 6, cy: lake.cy - 2, rx: 30, ry: 8, fill: '#7dbde3' }, g);
   const d = `M${pts.map((p) => `${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join('L')}`;
-  mk('ellipse', { cx: pts[0].x + 8, cy: pts[0].y + 2, rx: 46, ry: 16, fill: '#5aa6d6', stroke: '#3f86b8', 'stroke-width': 2 }, g);
-  mk('path', { d, fill: 'none', stroke: '#c8b98f', 'stroke-width': 54, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, g);           // its banks
-  mk('path', { d, fill: 'none', stroke: '#4f9fd1', 'stroke-width': 42, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, g);
-  mk('path', { d, fill: 'none', stroke: '#76bde6', 'stroke-width': 24, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, g);
-  for (const [w, o] of [[2, 0], [1.6, 9]]) mk('path', { class: 'ripple', d, fill: 'none', stroke: '#e8f6ff', 'stroke-width': w, 'stroke-dasharray': '14 26', 'stroke-dashoffset': o, opacity: 0.8, transform: `translate(${o ? -7 : 6} 0)` }, g);
+  mk('path', { d, fill: 'none', stroke: '#8fcbec', 'stroke-width': 4, 'stroke-linecap': 'round', opacity: 0.55, transform: 'translate(4 -1)' }, g);
+  for (const [w, o] of [[1.8, 0], [1.4, 9]]) mk('path', { class: 'ripple', d, fill: 'none', stroke: '#eef8ff', 'stroke-width': w, 'stroke-dasharray': '14 26', 'stroke-dashoffset': o, opacity: 0.75, transform: `translate(${o ? -6 : 5} 0)` }, g);
 }
 
-// A stone bridge wherever the track crosses the river: a deck wider than the track, its parapets, and the arches' shadow on the water.
+// A stone bridge wherever the track crosses the river, at whatever angle it crosses: its deck reaches from bank to bank along the track, with a parapet
+// on each side, its face toward us drops to the water with its arches in it (straight down, as a face we look at does on any slope), and its shadow lies
+// on the water away from the sun.
+// (a bridge's shape where it stands: along the track u, across it n, half its span from bank to bank, and half the width of its deck)
+function bridgeShape(b) {
+  let k = 1, best = Infinity;
+  for (let i = 1; i < L.river.length; i++) { const d = distToSeg(b, L.river[i - 1], L.river[i]); if (d < best) { best = d; k = i; } }
+  const r0 = L.river[k - 1], r1 = L.river[k], rl = Math.hypot(r1.x - r0.x, r1.y - r0.y) || 1, v = { x: (r1.x - r0.x) / rl, y: (r1.y - r0.y) / rl };
+  const u = { x: Math.cos(b.angle), y: Math.sin(b.angle) }, n = { x: -u.y, y: u.x };
+  const half = Math.min(120, (riverWidth(k) / 2 + 18) / Math.max(0.4, Math.abs(u.x * v.y - u.y * v.x))), hw = LINE + 18;
+  return { u, n, half, hw, P: (s, t) => [b.x + s * u.x + t * n.x, b.y + s * u.y + t * n.y] };
+}
 function drawBridges() {
   for (const b of L.bridges) {
-    const g = mk('g', { class: 'bridge', 'data-track': b.track, transform: `translate(${b.x.toFixed(1)} ${b.y.toFixed(1)}) rotate(${(b.angle * 180 / Math.PI).toFixed(1)})` }, layers.bridges);
-    mk('rect', { x: -52, y: -23, width: 104, height: 54, rx: 6, fill: '#2c6f9a', opacity: 0.35 }, g);
-    mk('rect', { x: -50, y: -27, width: 100, height: 54, rx: 4, fill: '#cbbba0', stroke: '#7d6a4f', 'stroke-width': 2 }, g);
-    for (const y of [-27, 23]) mk('rect', { x: -50, y, width: 100, height: 4.5, rx: 2, fill: '#9a8565' }, g);
-    for (let x = -42; x <= 42; x += 14) for (const y of [-29, 25]) mk('rect', { x: x - 2.5, y: y - 1, width: 5, height: 7, rx: 1, fill: '#8a7556' }, g);
+    const g = mk('g', { class: 'bridge', 'data-track': b.track }, layers.bridges), { u, n, half, hw, P } = bridgeShape(b);
+    const deck = [P(-half, -hw), P(half, -hw), P(half, hw), P(-half, hw)];
+    mk('polygon', { points: ptsOf(deck.map(([x, y]) => [x - 9, y + 14])), fill: '#1d4b6b', opacity: 0.3 }, g);
+    const front = n.y >= 0 ? hw : -hw, E1 = P(-half, front), E2 = P(half, front), drop = 14;
+    mk('polygon', { points: ptsOf([E1, E2, [E2[0], E2[1] + drop], [E1[0], E1[1] + drop]]), fill: '#a8977a' }, g);
+    const arches = Math.max(1, Math.round((2 * half) / 36)), aw = (half / arches) * 0.72;
+    let holes = '';
+    for (let j = 0; j < arches; j++) {
+      const f = (j + 0.5) / arches, C = [E1[0] + (E2[0] - E1[0]) * f, E1[1] + (E2[1] - E1[1]) * f];
+      holes += `M${(C[0] - aw * u.x).toFixed(1)} ${(C[1] - aw * u.y + drop).toFixed(1)}Q${C[0].toFixed(1)} ${(C[1] - 6).toFixed(1)} ${(C[0] + aw * u.x).toFixed(1)} ${(C[1] + aw * u.y + drop).toFixed(1)}Z`;
+    }
+    mk('path', { d: holes, fill: '#2b5876', opacity: 0.85 }, g);
+    mk('polygon', { points: ptsOf(deck), fill: '#d8ccb2', stroke: '#9c8b6e', 'stroke-width': 1, 'stroke-linejoin': 'round' }, g);
+  }
+}
+// The bridges' parapets, laid over the edge of the track's bed (and under its rails), so a bridge reads as a bridge where the track is on it.
+function drawParapets() {
+  const g = mk('g', { class: 'parapets' }, layers.tracks);
+  for (const b of L.bridges) {
+    const { half, hw, P } = bridgeShape(b), line = (a, c) => `M${a[0].toFixed(1)} ${a[1].toFixed(1)}L${c[0].toFixed(1)} ${c[1].toFixed(1)}`;
+    for (const t of [-hw + 3, hw - 3]) {
+      mk('path', { d: line(P(-half, t), P(half, t)), stroke: '#b3a284', 'stroke-width': 6 }, g);
+      mk('path', { d: line(P(-half, t - 1.6), P(half, t - 1.6)), stroke: '#efe6d3', 'stroke-width': 1.4 }, g);
+    }
+    for (const [s, t] of [[-half, -hw + 3], [half, -hw + 3], [-half, hw - 3], [half, hw - 3]]) { const [x, y] = P(s, t); mk('rect', { x: x - 4, y: y - 4, width: 8, height: 8, rx: 1.5, fill: '#a6957a' }, g); }
   }
 }
 
-// A piece of track: ballast, and two lines of sleepers and rails (double track: LINE above); a wide invisible band to click it by; a ONE WAY sign when only one way holds; barriers at both ends and an
-// OUT OF SERVICE board when the world says it is out of service (its rails dull: no train runs on it).
+// The bed under all the track: the ballast of every piece (its edge, then its top) and then every sleeper, before any rail, so where a hill line comes
+// down onto the main line along a platform the two share one bed and read as track joining track. The sleepers are laid on one grid along each straight,
+// so two pieces running along the same rails lay them in the same places, never twice as thick.
+function drawBed(tracks) {
+  const bed = mk('g', { class: 'track-bed' }, layers.tracks), closed = (t) => (t.closed ? 'yes' : 'no');
+  for (const t of tracks) mk('path', { d: pathOf(t.pts), class: 'bed-edge', 'data-closed': closed(t), stroke: BALLAST_EDGE, 'stroke-width': 2 * LINE + 24, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', fill: 'none' }, bed);
+  for (const t of tracks) mk('path', { d: pathOf(t.pts), class: 'bed-top', 'data-closed': closed(t), stroke: BALLAST, 'stroke-width': 2 * LINE + 18, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', fill: 'none' }, bed);
+  for (const t of tracks) for (const side of [-LINE, LINE]) for (const [a, b] of segments(sideways(t.pts, side))) {
+    const len = Math.hypot(b.x - a.x, b.y - a.y) || 1, u = { x: (b.x - a.x) / len, y: (b.y - a.y) / len };
+    const flip = u.x < -1e-6 || (Math.abs(u.x) <= 1e-6 && u.y < 0) ? -1 : 1, along = flip * (a.x * u.x + a.y * u.y);
+    const centre = flip > 0 ? -along : along, offset = ((((1.75 - centre) % 11) + 11) % 11).toFixed(2);
+    mk('path', { d: pathOf([a, b]), class: 'sleepers', 'data-closed': closed(t), stroke: SLEEPER, 'stroke-width': 14, 'stroke-dasharray': '3.5 7.5', 'stroke-dashoffset': offset, fill: 'none' }, bed);
+  }
+}
+
+// A piece of track: its rails (double track: LINE above) on the bed; its ballast again, seen only when it is pointed at; a wide invisible band to click it
+// by; a ONE WAY sign when only one way holds; barriers at both ends and an OUT OF SERVICE board when the world says it is out of service (its rails dull:
+// no train runs on it).
 function drawTrack(t) {
   const g = mk('g', { class: 'track', 'data-track': t.key, 'data-a': t.a, 'data-b': t.b, 'data-one-way': t.oneWay ? 'yes' : 'no', 'data-closed': t.closed ? 'yes' : 'no' }, layers.tracks);
   const d = pathOf(t.pts), lens = cumulative(t.pts), len = lens[lens.length - 1] || 1, mid = partWay(t.pts, 0.5), nx = mid.nx, ny = mid.ny;
   const off = (k) => pathOf(sideways(t.pts, k));
   mk('path', { d, class: 'ballast', stroke: '#bfae94', 'stroke-width': 2 * LINE + 20, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', fill: 'none' }, g);
-  for (const side of [-LINE, LINE]) {
-    mk('path', { d: off(side), class: 'sleepers', stroke: '#7a5633', 'stroke-width': 15, 'stroke-dasharray': '3.5 7.5' }, g);
-    for (const k of [-4.2, 4.2]) mk('path', { class: 'rail', d: off(side + k), stroke: '#5d6874', 'stroke-width': 2.4 }, g);
-  }
+  for (const side of [-LINE, LINE]) for (const k of [-4.2, 4.2]) mk('path', { class: 'rail', d: off(side + k), stroke: RAIL, 'stroke-width': 2.3 }, g);
+  mk('path', { class: 'rail-shine', d: [-LINE, LINE].flatMap((side) => [-4.2, 4.2].map((k) => off(side + k - 0.7))).join(''), stroke: '#dfe4e9', 'stroke-width': 0.8, opacity: 0.85 }, g);
   mk('path', { d, class: 'lit-line', stroke: '#ffcf3a', 'stroke-width': 7, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', fill: 'none', opacity: 0 }, g);
   if (t.oneWay) {
     // the way that holds: from its subject to its object
     const mx = mid.x, my = mid.y, ang = (mid.ang + (t.ab ? 0 : Math.PI)) * 180 / Math.PI;
     const s = mk('g', { class: 'one-way', transform: `translate(${(mx + nx * 34).toFixed(1)} ${(my + ny * 34).toFixed(1)})` }, g);
-    mk('rect', { x: -2, y: 0, width: 4, height: 18, fill: '#5d6874' }, s);
-    mk('rect', { x: -32, y: -14, width: 64, height: 18, rx: 4, fill: '#1c4fa0', stroke: '#fff', 'stroke-width': 1.5 }, s);
+    mk('ellipse', { cx: -3, cy: 18, rx: 8, ry: 2, fill: '#1b2a22', opacity: 0.2 }, s);
+    mk('rect', { x: -1.5, y: 0, width: 3, height: 18, fill: '#4a535e' }, s);
+    mk('rect', { x: -32, y: -14, width: 64, height: 18, rx: 4, fill: '#24589e', stroke: '#fff', 'stroke-width': 1.5 }, s);
     const w = mk('text', { y: -1.5 }, s); w.textContent = words('railway-one-way');
-    mk('path', { d: 'M-14 -26h22v-5l10 8l-10 8v-5h-22z', fill: '#1c4fa0', stroke: '#fff', 'stroke-width': 1, transform: `rotate(${ang.toFixed(1)} 0 -23)` }, s);
+    mk('path', { d: 'M-14 -26h22v-5l10 8l-10 8v-5h-22z', fill: '#24589e', stroke: '#fff', 'stroke-width': 1, transform: `rotate(${ang.toFixed(1)} 0 -23)` }, s);
   }
   if (t.closed) {
     // a barrier across the rails a little way out from each station, red and white
     for (const f of [0.16, 0.84]) {
       const q = partWay(t.pts, f), bar = mk('g', { class: 'barrier', transform: `translate(${q.x.toFixed(1)} ${q.y.toFixed(1)}) rotate(${(q.ang * 180 / Math.PI + 90).toFixed(1)})` }, g);
-      mk('rect', { x: -24, y: -4, width: 48, height: 8, rx: 2, fill: '#fff', stroke: '#6e1a14', 'stroke-width': 1.2 }, bar);
-      for (const x of [-20, -10, 0, 10, 18]) mk('rect', { x, y: -4, width: 5, height: 8, fill: '#d23b2f' }, bar);
+      mk('rect', { x: -24, y: -1, width: 48, height: 8, rx: 2, fill: '#1b2a22', opacity: 0.18 }, bar);
+      mk('rect', { x: -24, y: -4, width: 48, height: 8, rx: 2, fill: '#fff', stroke: '#7a2018', 'stroke-width': 1 }, bar);
+      for (const x of [-20, -10, 0, 10, 18]) mk('rect', { x, y: -4, width: 5, height: 8, fill: '#c8352a' }, bar);
     }
     // the board, on a post beside the track half way along
     const mx = mid.x, my = mid.y, text = words('railway-out-of-service'), bw = text.length * 7.4 + 20;
     const board = mk('g', { class: 'out-of-service', transform: `translate(${(mx - nx * 38).toFixed(1)} ${(my - ny * 38).toFixed(1)})` }, g);
-    mk('rect', { x: -2, y: 0, width: 4, height: 22, fill: '#5d6874' }, board);
-    mk('rect', { x: -bw / 2, y: -18, width: bw, height: 22, rx: 4, fill: '#d23b2f', stroke: '#fff', 'stroke-width': 2 }, board);
+    mk('ellipse', { cx: -4, cy: 22, rx: 9, ry: 2.2, fill: '#1b2a22', opacity: 0.2 }, board);
+    mk('rect', { x: -2, y: 0, width: 4, height: 22, fill: '#4a535e' }, board);
+    mk('rect', { x: -bw / 2 - 2, y: -15.5, width: bw, height: 22, rx: 4, fill: '#1b2a22', opacity: 0.2 }, board);
+    mk('rect', { x: -bw / 2, y: -18, width: bw, height: 22, rx: 4, fill: '#c8352a', stroke: '#fff', 'stroke-width': 2 }, board);
     const w = mk('text', { y: -2.5 }, board); w.textContent = text;
   }
   const how = t.closed ? null : t.oneWay ? words('railway-track-one-way')
@@ -280,46 +417,76 @@ function drawTrack(t) {
 }
 
 // A station: its house behind the track with the name board on its front, a platform in front of it, a lamp that lights when it can be reached, buffers at
-// a terminus, a points lever and a diamond at a junction, and a pencil that opens its card.
+// a terminus, a points lever and a diamond at a junction, and a pencil that opens its card. The roof's colour says which kind of station it is.
 function drawStation(s) {
   const p = L.at.get(s.id);
   const g = mk('g', { class: `thing station ${s.kind}${s.stated ? '' : ' concluded'}`, 'data-thing': s.id, 'data-station': s.id, 'data-kind': s.kind, transform: `translate(${p.x} ${p.y})` }, layers.stations);
   mk('ellipse', { class: 'pick-ring', cx: 0, cy: -24, rx: 78, ry: 66 }, g);
-  // the house, behind the track and clear of the trains that stop at it
-  const roof = s.kind === 'junction' ? '#2f6b45' : s.kind === 'terminus' ? '#9b2f1f' : '#2f5f8f';
+  // the house, behind the track and clear of the trains that stop at it (its steps first and its walls third: a test finds the walls as its third rect)
+  const roof = ROOF[s.kind] ?? ROOF.station;
   const house = mk('g', { class: 'house', transform: 'translate(0 -24)' }, g);
-  mk('rect', { x: -22, y: -18, width: 6, height: 22, fill: '#9b927f' }, house); mk('rect', { x: 16, y: -18, width: 6, height: 22, fill: '#9b927f' }, house);   // its steps down to the track
-  mk('rect', { x: -38, y: -66, width: 76, height: 50, rx: 3, fill: '#f3e3c3', stroke: '#7a5a36', 'stroke-width': 2 }, house);
-  mk('path', { d: 'M-46 -64L0 -92L46 -64Z', fill: roof, stroke: '#3b2a1a', 'stroke-width': 2, 'stroke-linejoin': 'round' }, house);
-  mk('rect', { x: 10, y: -98, width: 9, height: 16, fill: '#8a5a3c', stroke: '#3b2a1a', 'stroke-width': 1.5 }, house);
-  mk('rect', { x: -8, y: -40, width: 16, height: 24, rx: 2, fill: '#6b4a2b' }, house);
-  for (const x of [-30, 16]) { mk('rect', { x, y: -42, width: 14, height: 13, rx: 1.5, fill: '#ffe7a8', stroke: '#7a5a36', 'stroke-width': 1.5 }, house); mk('line', { x1: x + 7, x2: x + 7, y1: -42, y2: -29, stroke: '#7a5a36', 'stroke-width': 1 }, house); }
+  // (its forecourt down to the track: a paved back platform, its face to the rails, its edge lit)
+  mk('rect', { x: -46, y: -18, width: 92, height: 21, rx: 1.5, fill: '#cdc1a8' }, house); mk('rect', { x: -46, y: -18, width: 92, height: 13, fill: '#e2dac8' }, house);
+  mk('rect', { x: -38, y: -66, width: 76, height: 50, fill: 'url(#rw-wall)', stroke: '#9c8566', 'stroke-width': 1 }, house);
+  mk('path', { d: 'M-46 -5.5H46', stroke: '#e6b43c', 'stroke-width': 1.8 }, house);
+  mk('rect', { x: -44, y: -18, width: 6, height: 13, fill: '#1b2a22', opacity: 0.1 }, house);                     // the house's shadow on it, away from the sun
+  mk('rect', { x: -38, y: -22, width: 76, height: 6, fill: '#cdbb98' }, house);                                  // the stone plinth
+  mk('rect', { x: -38, y: -65, width: 76, height: 7, fill: '#5a4630', opacity: 0.16 }, house);                   // the shade under the eaves
+  mk('rect', { x: -10, y: -42, width: 20, height: 26, rx: 1.5, fill: '#e9dcc0' }, house);                         // the door, in the roof's colour, in its frame
+  mk('rect', { x: -7.5, y: -39.5, width: 15, height: 23.5, rx: 1, fill: shade(roof, 0.2) }, house);
+  mk('path', { d: 'M-7.5 -28H7.5M0 -39.5V-16', stroke: shade(roof, 0.4), 'stroke-width': 0.9 }, house);
+  mk('circle', { cx: 4.6, cy: -26, r: 1.1, fill: '#e6c46a' }, house);
+  for (const x of [-30, 16]) {                                                                                    // the windows, lit warm inside
+    mk('rect', { x: x - 1, y: -43, width: 16, height: 15, rx: 1.5, fill: '#fbf5e8', stroke: '#9c8566', 'stroke-width': 0.8 }, house);
+    mk('rect', { x: x + 1, y: -41, width: 12, height: 11, fill: '#f6d68e' }, house);
+    mk('path', { d: `M${x + 1} -41l6 0l-6 7z`, fill: '#fde9b8' }, house);
+    mk('path', { d: `M${x + 7} -41V-30M${x + 1} -35.5H${x + 13}`, stroke: '#fbf5e8', 'stroke-width': 1.3 }, house);
+    mk('rect', { x: x - 2, y: -28.5, width: 18, height: 2.5, rx: 0.8, fill: '#c9b58f' }, house);
+  }
+  // the roof, its slope away from the sun in shade, its slope toward it lit, a line of light along its edges; and its chimney
+  mk('path', { d: 'M-48 -63L0 -93L0 -63Z', fill: shade(roof, 0.2) }, house);
+  mk('path', { d: 'M0 -93L48 -63L0 -63Z', fill: roof }, house);
+  mk('path', { d: 'M-32 -73H-16M-16 -83H-8M16 -73H32M8 -83H16', stroke: shade(roof, 0.35), 'stroke-width': 1, opacity: 0.55 }, house);
+  mk('rect', { x: -49, y: -64.5, width: 98, height: 3.6, rx: 1, fill: shade(roof, 0.42) }, house);
+  mk('path', { d: 'M-48 -63L0 -93L48 -63', fill: 'none', stroke: tint(roof, 0.35), 'stroke-width': 1.3, 'stroke-linejoin': 'round' }, house);
+  mk('rect', { x: 14, y: -98, width: 9, height: 18, fill: '#9c5640' }, house);
+  mk('rect', { x: 19, y: -98, width: 4, height: 18, fill: '#b86a51' }, house);
+  mk('rect', { x: 12.5, y: -101, width: 12, height: 3.4, rx: 1, fill: '#4b3b2e' }, house);
   const lamp = mk('g', { class: 'lamp', transform: 'translate(-54 -14)' }, g);
-  mk('rect', { x: -1.5, y: -40, width: 3, height: 40, fill: '#3b3f46' }, lamp);
+  mk('ellipse', { cx: -5, cy: 0.5, rx: 7, ry: 1.8, fill: '#1b2a22', opacity: 0.2 }, lamp);
+  mk('rect', { x: -1.5, y: -40, width: 3, height: 40, fill: '#3a434d' }, lamp);
+  mk('rect', { x: -3.5, y: -2.5, width: 7, height: 3, rx: 1, fill: '#3a434d' }, lamp);
   mk('circle', { class: 'bulb', cy: -42, r: 6.5 }, lamp);
+  mk('path', { d: 'M-7.5 -47H7.5L3.5 -51.5H-3.5Z', fill: '#3a434d' }, lamp);
   // the name board on the house: a white board, dashed when the world only concludes that this is a station
   const name = String(s.label), bw = Math.max(64, name.length * 7.6 + 18);
+  mk('rect', { x: -bw / 2 - 1.5, y: -88.5, width: bw, height: 20, rx: 4, fill: '#1c2a3a', opacity: 0.16 }, g);
   const board = mk('g', { class: 'board', transform: 'translate(0 -80)' }, g);
   mk('rect', { x: -bw / 2, y: -11, width: bw, height: 20, rx: 4 }, board);
   const t = mk('text', { y: 4 }, board); t.textContent = name;
-  // the platform in front of the track
-  mk('rect', { x: -56, y: 10, width: 112, height: 15, rx: 3, fill: '#ddd6c6', stroke: '#9b927f', 'stroke-width': 1.5 }, g);
-  mk('rect', { x: -56, y: 10, width: 112, height: 3, fill: '#f4c430' }, g);
-  for (const x of [-38, 26]) { mk('rect', { x, y: 15, width: 14, height: 4, rx: 1.5, fill: '#8a5a3c' }, g); }
+  // the platform in front of the track: its paving, the yellow line along its edge, its face, two benches
+  mk('rect', { x: -60, y: 15, width: 120, height: 12, rx: 2, fill: '#e4ddcc' }, g);
+  mk('rect', { x: -60, y: 23, width: 120, height: 4, fill: '#b8ac94' }, g);
+  mk('rect', { x: -60, y: 15, width: 120, height: 2.2, fill: '#e6b43c' }, g);
+  for (const x of [-40, 24]) { mk('rect', { x, y: 18.5, width: 16, height: 3, rx: 1, fill: '#7b5b3e' }, g); mk('rect', { x: x + 1, y: 17, width: 14, height: 1.4, fill: '#9a7652' }, g); }
   if (s.kind === 'terminus') {
     // buffers at the end the track does not go on from
     const away = awayFrom(s.id);
     if (away) {
       const bx = away.x * 46, by = away.y * 46, ang = Math.atan2(away.y, away.x) * 180 / Math.PI;
       const buf = mk('g', { class: 'buffers', transform: `translate(${bx.toFixed(1)} ${by.toFixed(1)}) rotate(${ang.toFixed(1)})` }, g);
-      for (const y of [-LINE, LINE]) mk('path', { d: `M-40 ${y}H0`, stroke: '#5d6874', 'stroke-width': 9, 'stroke-dasharray': '3.5 7' }, buf);
-      mk('rect', { x: -2, y: -LINE - 11, width: 8, height: 2 * LINE + 22, rx: 2, fill: '#d23b2f', stroke: '#6e1a14', 'stroke-width': 1.5 }, buf);
-      for (const y of [-LINE - 6, -LINE + 6, LINE - 6, LINE + 6]) mk('circle', { cx: -3, cy: y, r: 3.2, fill: '#f4f1e8', stroke: '#3b3f46', 'stroke-width': 1 }, buf);
+      for (const y of [-LINE, LINE]) {
+        mk('path', { d: `M-40 ${y}H0`, stroke: SLEEPER, 'stroke-width': 14, 'stroke-dasharray': '3.5 7.5' }, buf);
+        for (const k of [-4.2, 4.2]) mk('path', { d: `M-40 ${y + k}H0`, stroke: RAIL, 'stroke-width': 2.3 }, buf);
+      }
+      mk('rect', { x: -2, y: -LINE - 11, width: 8, height: 2 * LINE + 22, rx: 2, fill: '#c8432f', stroke: '#7a2418', 'stroke-width': 1 }, buf);
+      mk('rect', { x: 2, y: -LINE - 10, width: 3, height: 2 * LINE + 20, rx: 1, fill: '#de6a52' }, buf);
+      for (const y of [-LINE - 6, -LINE + 6, LINE - 6, LINE + 6]) mk('circle', { cx: -3, cy: y, r: 3.2, fill: '#ece7dc', stroke: '#3a434d', 'stroke-width': 1 }, buf);
     }
   }
   if (s.kind === 'junction') {
     const j = mk('g', { class: 'points', transform: 'translate(-18 -104)' }, g);          // a diamond on the gable
-    mk('rect', { x: -9, y: -9, width: 18, height: 18, transform: 'rotate(45)', fill: '#f4c430', stroke: '#1c2a3a', 'stroke-width': 1.8 }, j);
+    mk('rect', { x: -9, y: -9, width: 18, height: 18, transform: 'rotate(45)', fill: '#e8b93a', stroke: '#2c3a48', 'stroke-width': 1.4 }, j);
     const jt = mk('text', { y: 4.5 }, j); jt.textContent = classLabel(plan.terms.junction).slice(0, 1).toUpperCase();
   }
   pencil(g, { x: +(bw / 2 + 4).toFixed(1), y: -92, r: 9, label: s.label, title: words('railway-open-card', { name: s.label }), open: (el) => Card.show(s.id, el) });
@@ -333,51 +500,76 @@ function awayFrom(id) {
   return { x: dx / len, y: dy / len };
 }
 
-// A signal box beside the station it controls: brick below, windows above, and a semaphore signal whose arm drops and rises.
+// A signal box beside the station it controls: brick below, a glazed cabin above under a hipped roof, and a semaphore signal whose arm drops and rises.
 function drawBox(b) {
   const p = L.at.get(b.controls);
   const g = mk('g', { class: 'thing signal-box', 'data-thing': b.id, 'data-box': b.id, transform: `translate(${p.x - 112} ${p.y - 34})` }, layers.stations);
-  mk('rect', { x: -20, y: -26, width: 40, height: 30, fill: '#b6533a', stroke: '#6e2a1a', 'stroke-width': 1.6 }, g);
-  mk('rect', { x: -22, y: -50, width: 44, height: 26, rx: 2, fill: '#cfe8ff', stroke: '#3b3f46', 'stroke-width': 1.8 }, g);
-  for (const x of [-8, 6]) mk('line', { x1: x, x2: x, y1: -50, y2: -24, stroke: '#3b3f46', 'stroke-width': 1.4 }, g);
-  mk('path', { d: 'M-28 -50L0 -66L28 -50Z', fill: '#3b5f3f', stroke: '#1c2a1a', 'stroke-width': 1.6 }, g);
+  mk('ellipse', { cx: -10, cy: 4, rx: 30, ry: 3.6, fill: '#1b2a22', opacity: 0.16 }, g);
+  mk('rect', { x: -20, y: -26, width: 40, height: 30, fill: '#a9553d' }, g);
+  mk('rect', { x: 12, y: -26, width: 8, height: 30, fill: '#bd6a50' }, g);
+  mk('path', { d: 'M-20 -19H20M-20 -12H20M-20 -5H20M-12 -26V-19M4 -26V-19M-4 -19V-12M12 -19V-12M-12 -12V-5M4 -12V-5', stroke: '#8a4330', 'stroke-width': 0.8, opacity: 0.7 }, g);
+  mk('rect', { x: -6, y: -15, width: 10, height: 19, rx: 1, fill: '#5a3c2a' }, g);
+  mk('rect', { x: -22, y: -50, width: 44, height: 26, rx: 1.5, fill: '#efe5cf', stroke: '#9c8566', 'stroke-width': 0.9 }, g);
+  mk('rect', { x: -19, y: -47, width: 38, height: 14, fill: '#a7cbe0' }, g);
+  mk('path', { d: 'M-17 -33L-9 -47M-3 -33L5 -47', stroke: '#fff', 'stroke-width': 2, opacity: 0.4 }, g);
+  for (const x of [-8, 6]) mk('line', { x1: x, x2: x, y1: -47, y2: -33, stroke: '#efe5cf', 'stroke-width': 2 }, g);
+  mk('path', { d: 'M-28 -50L-17 -64L17 -64L28 -50Z', fill: shade('#4d7a52', 0.2) }, g);
+  mk('path', { d: 'M0 -64L17 -64L28 -50L0 -50Z', fill: '#4d7a52' }, g);
+  mk('rect', { x: -29, y: -51.5, width: 58, height: 3, rx: 1, fill: shade('#4d7a52', 0.42) }, g);
   const sig = mk('g', { class: 'semaphore', transform: 'translate(-34 4)' }, g);
-  mk('rect', { x: -2, y: -78, width: 4, height: 78, fill: '#e9edf1', stroke: '#5d6874', 'stroke-width': 1 }, sig);
+  mk('ellipse', { cx: -5, cy: 0, rx: 7, ry: 1.8, fill: '#1b2a22', opacity: 0.2 }, sig);
+  mk('rect', { x: -1.7, y: -78, width: 3.4, height: 78, fill: '#ece6da', stroke: '#7d8794', 'stroke-width': 0.8 }, sig);
+  mk('path', { d: 'M-3 -78H3L0 -85Z', fill: '#3a434d' }, sig);
+  mk('rect', { x: -4, y: -3, width: 8, height: 3, rx: 1, fill: '#3a434d' }, sig);
   const arm = mk('g', { class: 'arm', transform: 'translate(0 -70)' }, sig);
-  mk('rect', { x: -30, y: -4, width: 30, height: 8, rx: 1.5, fill: '#d23b2f', stroke: '#6e1a14', 'stroke-width': 1 }, arm);
+  mk('rect', { x: -30, y: -4, width: 30, height: 8, rx: 1.5, fill: '#c8432f', stroke: '#7a2418', 'stroke-width': 0.8 }, arm);
   mk('rect', { x: -25, y: -3.2, width: 3, height: 6.4, fill: '#fff' }, arm);
   mk('title', {}, g).textContent = describe(b.id);
 }
 
 // The station clock (owner, 2026-12-22: "the town needs a train station clock somewhere on the screen so that the time is measured against that"): the
 // world's own clock in a turret on the roof of the first station of the line, telling the time as the trains' tags say it (the shared clock face of
-// ../street/scene/clock.js; painted every frame from the world's reading, frame below). On the roof, it is clear of the track, the trains and a signal box
-// beside the next station. None in a world with no clock or no station.
+// ../street/scene/clock.js, in an iron case with a brass ring; painted every frame from the world's reading, frame below). On the roof, it is clear of
+// the track, the trains and a signal box beside the next station. None in a world with no clock or no station.
 function drawStationClock() {
   clockEls = null;
   const first = plan.stations[0];
   if (!first || !view.clock?.now) return;
   const p = L.at.get(first.id), g = mk('g', { class: 'station-clock', id: 'station-clock', transform: `translate(${p.x} ${p.y - 196})` }, layers.stations);
-  mk('rect', { x: -5, y: 58, width: 10, height: 24, fill: '#7a5a36', stroke: '#3b2a1a', 'stroke-width': 1.5 }, g);       // the turret, down to the roof's ridge
+  mk('rect', { x: -4, y: 58, width: 8, height: 24, fill: '#4a3a2c' }, g);       // the turret, down to the roof's ridge
+  mk('rect', { x: 0, y: 58, width: 4, height: 24, fill: '#5f4b39' }, g);
+  mk('circle', { r: 37.5, fill: '#2b3744' }, g);
+  mk('path', { d: 'M-7 -36L0 -45L7 -36Z', fill: '#2b3744' }, g);
+  mk('circle', { r: 35.2, fill: 'none', stroke: '#c9a44e', 'stroke-width': 1.6 }, g);
   clockEls = clockFace(mk, g, { r: 32, digitsClass: 'station-clock-digits', faceClass: 'station-clock-face' });
   mk('title', {}, g).textContent = words('railway-clock-title');
 }
 
 function drawDepot() {
   const { x, y, w } = L.depot, g = mk('g', { class: 'depot', transform: `translate(${x} ${y})` }, layers.tracks);
-  mk('path', { class: 'depot-track', d: `M0 0H${w}`, stroke: '#bfae94', 'stroke-width': 20, 'stroke-linecap': 'round' }, g);
-  mk('path', { d: `M0 0H${w}`, stroke: '#7a5633', 'stroke-width': 15, 'stroke-dasharray': '3.5 7.5' }, g);
-  for (const k of [-4.2, 4.2]) mk('path', { d: `M0 ${k}H${w}`, stroke: '#5d6874', 'stroke-width': 2.4 }, g);
-  mk('rect', { class: 'depot-shed', x: w - 70, y: -54, width: 80, height: 50, fill: '#8a6d4a', stroke: '#4a3522', 'stroke-width': 2 }, g);
-  mk('path', { d: `M${w - 76} -52L${w - 30} -76L${w + 16} -52Z`, fill: '#5d6874', stroke: '#2c3138', 'stroke-width': 2 }, g);
+  mk('path', { d: `M0 0H${w}`, stroke: BALLAST_EDGE, 'stroke-width': 24, 'stroke-linecap': 'round' }, g);
+  mk('path', { class: 'depot-track', d: `M0 0H${w}`, stroke: BALLAST, 'stroke-width': 20, 'stroke-linecap': 'round' }, g);
+  mk('path', { d: `M0 0H${w}`, stroke: SLEEPER, 'stroke-width': 14, 'stroke-dasharray': '3.5 7.5' }, g);
+  for (const k of [-4.2, 4.2]) mk('path', { d: `M0 ${k}H${w}`, stroke: RAIL, 'stroke-width': 2.3 }, g);
+  mk('path', { d: `M0 -4.9H${w}M0 3.5H${w}`, stroke: '#dfe4e9', 'stroke-width': 0.8, opacity: 0.85 }, g);
+  mk('path', { d: `M${w - 78} -4L${w - 70} -54H${w - 82}L${w - 92} -4Z`, fill: '#1b2a22', opacity: 0.14 }, g);       // the shed's shadow, away from the sun
+  mk('rect', { class: 'depot-shed', x: w - 70, y: -54, width: 80, height: 50, fill: '#8b6b4b', stroke: '#5a4430', 'stroke-width': 1 }, g);
+  let planks = '';
+  for (let px = w - 62; px < w + 10; px += 8) planks += `M${px} -53V-5`;
+  mk('path', { d: planks, stroke: '#755a3e', 'stroke-width': 1, opacity: 0.8 }, g);
+  mk('rect', { x: w - 6, y: -54, width: 16, height: 50, fill: '#a07e5a', opacity: 0.6 }, g);
+  mk('path', { d: `M${w - 76} -52L${w - 30} -76L${w + 16} -52Z`, fill: '#5b6470' }, g);
+  mk('path', { d: `M${w - 30} -76L${w + 16} -52H${w - 30}Z`, fill: '#717c88' }, g);
+  mk('path', { d: `M${w - 76} -52L${w - 30} -76L${w + 16} -52`, fill: 'none', stroke: '#a3adb8', 'stroke-width': 1.2, 'stroke-linejoin': 'round' }, g);
+  mk('rect', { x: w - 54, y: -38, width: 48, height: 17, rx: 2.5, fill: '#3a2c20' }, g);
   const t = mk('text', { class: 'depot-word', x: w - 30, y: -26 }, g); t.textContent = words('railway-depot');
   mk('title', {}, g).textContent = words('railway-depot-title');
 }
 
-// Trees on the hills and in the meadow, placed from the map's width (never by chance), never on the track, a station, the river or the depot.
+// Trees on the hills and in the meadow, placed from the map's width (never by chance), never on the track, a station, the river or the depot: lit on the
+// sun's side, their shadows to the left, the far ones paler in the haze.
 function drawTrees() {
   const g = layers.trees, spots = [];
-  const hash = (n) => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
   for (let i = 0; i < Math.floor(L.W / 26); i++) for (const band of [0, 1, 2]) {
     const n = i * 3 + band, x = i * 26 + hash(n) * 22, y = [330, 400, 520][band] + hash(n + 0.5) * [40, 80, 90][band];
     if (hash(n + 0.25) < [0.45, 0.62, 0.7][band]) continue;
@@ -388,15 +580,25 @@ function drawTrees() {
     if (L.river.some((r) => Math.hypot(r.x - x, r.y - y) < 44)) continue;
     if (L.depot && y > L.depot.y - 90 && x > L.depot.x - 40 && x < L.depot.x + L.depot.w + 40) continue;
     if (y > 548 && y < 620) continue;           // (the fields)
-    spots.push({ x, y, pine: band === 0 || hash(n + 0.75) < 0.3, s: 0.7 + hash(n + 0.9) * 0.6 });
+    spots.push({ x, y, far: band === 0, pine: band === 0 || hash(n + 0.75) < 0.3, s: 0.7 + hash(n + 0.9) * 0.6 });
   }
   spots.sort((a, b) => a.y - b.y);
   for (const t of spots) {
     const tree = mk('g', { class: 'tree', transform: `translate(${t.x.toFixed(1)} ${t.y.toFixed(1)}) scale(${t.s.toFixed(2)})` }, g);
-    mk('ellipse', { cx: 4, cy: 1, rx: 13, ry: 4, fill: '#000', opacity: 0.12 }, tree);
-    mk('rect', { x: -2.5, y: -14, width: 5, height: 14, fill: '#6b4a2b' }, tree);
-    if (t.pine) { mk('path', { d: 'M0 -46L-14 -14H14Z', fill: '#3f7f4a' }, tree); mk('path', { d: 'M0 -54L-10 -30H10Z', fill: '#4c9157' }, tree); }
-    else { mk('circle', { cy: -26, r: 15, fill: '#5aa25e' }, tree); mk('circle', { cx: 7, cy: -32, r: 9, fill: '#6db86d' }, tree); }
+    mk('ellipse', { cx: -7, cy: 1, rx: 14, ry: 3.6, fill: '#1e3a22', opacity: t.far ? 0.09 : 0.16 }, tree);
+    mk('rect', { x: -2, y: -14, width: 4, height: 14, fill: t.far ? '#7d6a55' : '#6b4f37' }, tree);
+    if (t.pine) {
+      const [dark, lit] = t.far ? ['#6e9878', '#88ae88'] : ['#3d6f48', '#558c59'];
+      for (const [top, base, half] of [[-36, -12, 15], [-47, -24, 12], [-57, -35, 9]]) {
+        mk('path', { d: `M0 ${top}L${-half} ${base}H${half}Z`, fill: dark }, tree);
+        mk('path', { d: `M0 ${top}L${half} ${base}H${(half * 0.15).toFixed(1)}Z`, fill: lit }, tree);
+      }
+    } else {
+      const [dark, lit, hi] = t.far ? ['#77a077', '#8fb88a', '#a7c99c'] : ['#4c8a4f', '#68a862', '#8cc276'];
+      for (const [cx, cy, r] of [[0, -25, 14], [-8, -20, 10], [8, -19, 10]]) mk('circle', { cx, cy, r, fill: dark }, tree);
+      for (const [cx, cy, r] of [[3, -29, 10], [9, -22, 7]]) mk('circle', { cx, cy, r, fill: lit }, tree);
+      mk('circle', { cx: 6, cy: -32, r: 4, fill: hi }, tree);
+    }
   }
   // A few sheep grazing in the meadow, clear of the track and the river.
   for (let k = 0; k < Math.floor(L.W / 230); k++) {
@@ -405,10 +607,11 @@ function drawTrees() {
     if (L.depot && p.y > L.depot.y - 90 && p.x > L.depot.x - 40 && p.x < L.depot.x + L.depot.w + 40) continue;
     const sheep = mk('g', { class: 'sheep', transform: `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})${k % 2 ? ' scale(-1 1)' : ''}` }, g);
     const bob = mk('g', { class: 'graze', style: `animation-delay: ${(-hash(k + 60) * 4).toFixed(2)}s` }, sheep);
-    mk('ellipse', { cx: 0, cy: 2, rx: 13, ry: 3, fill: '#000', opacity: 0.12 }, sheep);
-    for (const x of [-7, -2, 4, 8]) mk('rect', { x, y: -6, width: 2.4, height: 8, fill: '#3b3f46' }, sheep);
-    for (const [x, y, r] of [[-6, -10, 6], [0, -12, 7], [6, -10, 6], [-2, -6, 6], [4, -6, 6]]) mk('circle', { cx: x, cy: y, r, fill: '#fbfbf7', stroke: '#d9d6cc', 'stroke-width': 0.8 }, sheep);
-    mk('ellipse', { cx: 12, cy: -9, rx: 4.2, ry: 5, fill: '#3b3f46' }, bob);
+    mk('ellipse', { cx: k % 2 ? 4 : -4, cy: 2, rx: 14, ry: 2.8, fill: '#1e3a22', opacity: 0.15 }, sheep);
+    for (const x of [-7, -2, 4, 8]) mk('rect', { x, y: -6, width: 2.2, height: 8, rx: 1, fill: '#3a3f46' }, sheep);
+    for (const [x, y, r] of [[-6, -10, 6], [0, -12, 7], [6, -10, 6], [-2, -6, 6], [4, -6, 6]]) mk('circle', { cx: x, cy: y, r, fill: '#ece9e0' }, sheep);
+    for (const [x, y, r] of [[1, -13.5, 5], [6.5, -11, 4], [-4.5, -11.5, 4]]) mk('circle', { cx: x, cy: y, r, fill: '#fbfaf5' }, sheep);
+    mk('ellipse', { cx: 12, cy: -9, rx: 4.2, ry: 5, fill: '#3a3f46' }, bob);
     mk('circle', { cx: 13.5, cy: -10.5, r: 0.9, fill: '#fff' }, bob);
   }
 }
@@ -417,54 +620,80 @@ function drawTrees() {
 const trains = new Map();         // id -> { g, loco, cars: [g], tag, path, len, s, dir, wait, plan }
 const people = new Map();         // what the links widget lights and steps back: every drawn thing (id -> { g })
 
+// An engine and its cars, drawn facing +x with the rails at y = 0: each a body in its paint, a darker tone of it below and a line of light along its top,
+// dark glass, an iron underframe, and wheels whose spokes turn as it runs (frame below). The engine is about 64 long and a car about 40.
+function wheelOf(g, x, r) {
+  const w = mk('g', { class: 'wheel', transform: `translate(${x} -3)` }, g);
+  mk('circle', { r, fill: IRON }, w);
+  mk('circle', { r: r - 1.4, fill: 'none', stroke: '#6b747e', 'stroke-width': 0.9 }, w);
+  const spoke = mk('path', { d: `M${-(r - 1.6)} 0H${r - 1.6}M0 ${-(r - 1.6)}V${r - 1.6}`, stroke: '#9aa3ac', 'stroke-width': 1.1 }, w);
+  mk('circle', { r: 1.4, fill: '#c3cad1' }, w);
+  return spoke;
+}
 function locoShape(g, kind) {
-  const [main, trim] = PAINT[kind], ink = { stroke: '#1c2a3a', 'stroke-width': 1.6, 'stroke-linejoin': 'round' };
-  mk('ellipse', { cx: 0, cy: 1, rx: 32, ry: 4, fill: '#000', opacity: 0.2 }, g);
+  const [main, trim] = PAINT[kind], dark = shade(main, 0.3), edge = { stroke: shade(main, 0.5), 'stroke-width': 1, 'stroke-linejoin': 'round' };
+  mk('ellipse', { cx: 0, cy: 1, rx: 33, ry: 3.6, fill: '#1b2a22', opacity: 0.2 }, g);
   if (kind === 'express') {
-    mk('path', { d: 'M-30 -4L-30 -26Q-30 -30 -26 -30L8 -30Q30 -30 34 -8L34 -4Z', fill: main, ...ink }, g);
-    mk('path', { d: 'M-30 -14H31', stroke: trim, 'stroke-width': 4 }, g);
-    mk('path', { d: 'M12 -28Q26 -27 30 -15L14 -15Z', fill: '#cfe8ff', ...ink, 'stroke-width': 1.2 }, g);
-    for (const x of [-24, -12]) mk('rect', { x, y: -26, width: 8, height: 8, rx: 1.5, fill: '#cfe8ff', ...ink, 'stroke-width': 1 }, g);
-    mk('rect', { x: -6, y: -36, width: 8, height: 7, rx: 1.5, fill: '#3b3f46' }, g);
+    mk('path', { d: 'M-31 -4H34L32 -1H-29Z', fill: IRON }, g);                                                              // the skirt
+    mk('path', { d: 'M-30 -4L-30 -26Q-30 -30 -26 -30L8 -30Q30 -30 34 -8L34 -4Z', fill: main, ...edge }, g);
+    mk('path', { d: 'M-29.5 -10.5H32.6Q33.6 -7.5 33.5 -4.5H-29.5Z', fill: dark }, g);
+    mk('path', { d: 'M-30 -15.5H31.2', stroke: trim, 'stroke-width': 2.6 }, g);
+    mk('path', { d: 'M-27 -28.4H8Q26.5 -28.4 31 -15', fill: 'none', stroke: tint(main, 0.45), 'stroke-width': 1.4, 'stroke-linecap': 'round' }, g);
+    mk('path', { d: 'M12 -27.5Q25 -26.5 29.6 -18H13.5Z', fill: '#22364a' }, g);                                          // the windscreen
+    mk('path', { d: 'M17 -26L22.5 -19', stroke: '#fff', 'stroke-width': 1.6, opacity: 0.35 }, g);
+    for (const x of [-24, -12]) { mk('rect', { x, y: -26, width: 8, height: 7, rx: 1.5, fill: '#22364a' }, g); mk('path', { d: `M${x + 1.5} -20L${x + 5} -25`, stroke: '#fff', 'stroke-width': 1.2, opacity: 0.3 }, g); }
+    mk('rect', { x: -6, y: -35, width: 9, height: 5.5, rx: 1.5, fill: '#3a434d' }, g);
+    mk('circle', { cx: 31.6, cy: -8.5, r: 1.6, fill: '#fff3b0' }, g);
   } else {
-    mk('rect', { x: -30, y: -32, width: 20, height: 28, rx: 2, fill: main, ...ink }, g);                       // the cab
-    mk('rect', { x: -26, y: -28, width: 12, height: 9, rx: 1.5, fill: '#cfe8ff', ...ink, 'stroke-width': 1 }, g);
-    mk('path', { d: 'M-33 -32H-7', stroke: '#1c2a3a', 'stroke-width': 3, 'stroke-linecap': 'round' }, g);
-    mk('rect', { x: -10, y: -24, width: 40, height: 20, rx: 9, fill: main, ...ink }, g);                       // the boiler
-    for (const x of [2, 16]) mk('line', { x1: x, x2: x, y1: -24, y2: -4, stroke: trim, 'stroke-width': 2 }, g);
-    mk('path', { d: 'M16 -24V-36H24V-24', fill: '#2c3138', stroke: '#1c2a3a', 'stroke-width': 1.4 }, g);            // the chimney
-    mk('rect', { x: 14, y: -39, width: 12, height: 4, rx: 1.5, fill: '#2c3138' }, g);
-    mk('circle', { cx: 30, cy: -14, r: 3.4, fill: '#fff6b0', stroke: '#1c2a3a', 'stroke-width': 1 }, g);
-    mk('path', { d: 'M30 -4L38 2H26Z', fill: '#5d6874' }, g);                                                         // the cow-catcher
+    mk('rect', { x: -32, y: -7, width: 64, height: 3, fill: IRON }, g);                                                     // the running board
+    mk('rect', { x: -30, y: -31, width: 20, height: 25, rx: 1.5, fill: main, ...edge }, g);                                // the cab
+    mk('rect', { x: -29.5, y: -12, width: 19, height: 5.5, fill: dark }, g);
+    mk('rect', { x: -26, y: -27, width: 12, height: 9, rx: 1.5, fill: '#f6d68e' }, g);                                     // the fire's glow in its window
+    mk('path', { d: 'M-34 -32.5H-7', stroke: IRON, 'stroke-width': 3.2, 'stroke-linecap': 'round' }, g);
+    mk('rect', { x: -10, y: -24, width: 36, height: 18, rx: 8, fill: main, ...edge }, g);                                  // the boiler, rounded
+    mk('path', { d: 'M-5 -10H21', stroke: dark, 'stroke-width': 5, 'stroke-linecap': 'round' }, g);
+    mk('path', { d: 'M-5 -21H21', stroke: tint(main, 0.4), 'stroke-width': 1.6, 'stroke-linecap': 'round' }, g);
+    for (const x of [0, 11]) mk('path', { d: `M${x} -24V-6`, stroke: '#d9b25a', 'stroke-width': 1.5 }, g);
+    mk('path', { d: 'M1 -24Q5 -31.5 9 -24Z', fill: main, ...edge }, g);                                                     // the steam dome
+    mk('rect', { x: 22, y: -23, width: 8, height: 16, rx: 3, fill: IRON }, g);                                             // the smokebox
+    mk('path', { d: 'M16.5 -23V-35H23.5V-23Z', fill: IRON }, g);                                                           // the chimney
+    mk('rect', { x: 14.5, y: -39, width: 11, height: 4, rx: 1.5, fill: IRON }, g);
+    mk('path', { d: 'M21 -34V-24', stroke: '#4a535e', 'stroke-width': 1.4 }, g);
+    mk('circle', { cx: 30, cy: -14, r: 3, fill: '#fff3b0', stroke: IRON, 'stroke-width': 1 }, g);
+    mk('rect', { x: 30, y: -9, width: 3, height: 5, fill: '#c8432f' }, g);                                                  // the buffer beam
+    mk('path', { d: 'M30 -4L37 1.5H27Z', fill: '#4a535e' }, g);                                                             // the cow-catcher
   }
-  const wheels = [];
-  for (const x of kind === 'express' ? [-20, -4, 14, 26] : [-20, -2, 14]) {
-    const w = mk('g', { class: 'wheel', transform: `translate(${x} -3)` }, g);
-    mk('circle', { r: 6, fill: '#2c3138', stroke: '#111', 'stroke-width': 1 }, w);
-    const spoke = mk('rect', { x: -0.8, y: -5, width: 1.6, height: 10, fill: '#9aa3ac' }, w);
-    wheels.push(spoke);
-  }
-  mk('path', { d: 'M-20 -3H14', class: 'rod', stroke: '#c3cad1', 'stroke-width': 1.8 }, g);
+  const wheels = (kind === 'express' ? [-21, -10, 14, 25] : [-20, -2, 14]).map((x) => wheelOf(g, x, kind === 'express' ? 4.8 : 6));
+  if (kind !== 'express') mk('path', { d: 'M-20 -3H14', class: 'rod', stroke: '#c3cad1', 'stroke-width': 1.8, 'stroke-linecap': 'round' }, g);
   return { wheels, chimney: kind === 'express' ? { x: -2, y: -38 } : { x: 20, y: -40 } };
 }
 function carShape(g, kind, which) {
-  const [main, trim] = PAINT[kind], ink = { stroke: '#1c2a3a', 'stroke-width': 1.5, 'stroke-linejoin': 'round' };
-  mk('ellipse', { cx: 0, cy: 1, rx: 20, ry: 3.5, fill: '#000', opacity: 0.18 }, g);
+  const [main, trim] = PAINT[kind];
+  mk('ellipse', { cx: 0, cy: 1, rx: 20, ry: 3.2, fill: '#1b2a22', opacity: 0.18 }, g);
+  mk('rect', { x: -17, y: -7, width: 34, height: 3, fill: IRON }, g);                                                       // the underframe
   if (which === 'coach') {
-    mk('rect', { x: -19, y: -26, width: 38, height: 22, rx: 4, fill: trim, ...ink }, g);
-    mk('rect', { x: -19, y: -12, width: 38, height: 4, fill: main }, g);
-    for (const x of [-14, -3, 8]) mk('rect', { x, y: -23, width: 7, height: 7, rx: 1, fill: '#cfe8ff', stroke: '#1c2a3a', 'stroke-width': 0.8 }, g);
-    mk('path', { d: 'M-20 -26Q0 -31 20 -26', fill: 'none', stroke: main, 'stroke-width': 3 }, g);
+    mk('rect', { x: -19, y: -25, width: 38, height: 19, rx: 3, fill: trim, stroke: shade(trim, 0.4), 'stroke-width': 1 }, g);
+    mk('rect', { x: -18.5, y: -12.5, width: 37, height: 6, fill: main }, g);
+    mk('path', { d: 'M-18.5 -7H18.5', stroke: shade(main, 0.3), 'stroke-width': 1.6 }, g);
+    for (const x of [-14.5, -3.5, 7.5]) { mk('rect', { x, y: -21.5, width: 7, height: 6.5, rx: 1.2, fill: '#22364a' }, g); mk('path', { d: `M${x + 1.2} -16L${x + 4} -21`, stroke: '#fff', 'stroke-width': 1.1, opacity: 0.3 }, g); }
+    mk('path', { d: 'M-20 -24Q0 -31 20 -24L20 -23H-20Z', fill: shade(main, 0.12) }, g);                                     // the roof
+    mk('path', { d: 'M-15 -26.4Q0 -30.4 15 -26.4', fill: 'none', stroke: tint(main, 0.4), 'stroke-width': 1.1, 'stroke-linecap': 'round' }, g);
   } else if (which === 'wagon') {
-    mk('path', { d: 'M-18 -4L-20 -20H20L18 -4Z', fill: trim, ...ink }, g);
-    mk('path', { d: 'M-17 -20Q-8 -28 0 -22Q8 -29 17 -20Z', fill: '#2c3138' }, g);
-    for (const x of [-6, 6]) mk('line', { x1: x, x2: x, y1: -19, y2: -5, stroke: '#4a3020', 'stroke-width': 1.2 }, g);
+    mk('path', { d: 'M-18 -5L-20 -21H20L18 -5Z', fill: trim, stroke: shade(trim, 0.4), 'stroke-width': 1, 'stroke-linejoin': 'round' }, g);
+    mk('path', { d: 'M-19.2 -16H19.2M-18.6 -11H18.6', stroke: shade(trim, 0.25), 'stroke-width': 0.8 }, g);
+    mk('path', { d: 'M-17 -21Q-8 -28 0 -23Q8 -29 17 -21Z', fill: '#2b2f35' }, g);                                          // its load of coal
+    mk('path', { d: 'M-6 -24.5l2.4 -1M6 -25.6l2.4 -0.8', stroke: '#6b737c', 'stroke-width': 1, 'stroke-linecap': 'round' }, g);
+    mk('path', { d: 'M-20 -21H20', stroke: tint(trim, 0.3), 'stroke-width': 1.4 }, g);
+    for (const x of [-6, 6]) mk('path', { d: `M${x} -20V-6`, stroke: shade(trim, 0.4), 'stroke-width': 1.2 }, g);
   } else {
-    mk('rect', { x: -17, y: -24, width: 34, height: 20, rx: 2, fill: '#a33a2a', ...ink }, g);
-    mk('path', { d: 'M-19 -24Q0 -30 19 -24', fill: '#5d6874', stroke: '#1c2a3a', 'stroke-width': 1.2 }, g);
-    mk('rect', { x: -5, y: -19, width: 10, height: 13, fill: '#7a2a1e' }, g);
+    mk('rect', { x: -17, y: -24, width: 34, height: 18, rx: 2, fill: '#9c3b2c', stroke: '#6a281d', 'stroke-width': 1 }, g);
+    mk('rect', { x: -16.5, y: -11, width: 33, height: 4.5, fill: '#842f22' }, g);
+    mk('rect', { x: -5, y: -20, width: 10, height: 13, fill: '#80301f' }, g);                                               // its sliding door
+    mk('path', { d: 'M-5 -20L5 -7M5 -20L-5 -7', stroke: '#b04a36', 'stroke-width': 1 }, g);
+    mk('path', { d: 'M-19 -24Q0 -30 19 -24Z', fill: '#6d7682' }, g);
+    mk('path', { d: 'M-14 -25.6Q0 -28.8 14 -25.6', fill: 'none', stroke: '#a3adb8', 'stroke-width': 1, 'stroke-linecap': 'round' }, g);
   }
-  for (const x of [-11, 11]) { mk('circle', { cx: x, cy: -3, r: 4.6, fill: '#2c3138', stroke: '#111', 'stroke-width': 1 }, g); mk('circle', { cx: x, cy: -3, r: 1.6, fill: '#9aa3ac' }, g); }
+  for (const x of [-11, 11]) wheelOf(g, x, 4.6);
 }
 
 function makeTrain(t) {
@@ -472,10 +701,14 @@ function makeTrain(t) {
   const cars = CAR[t.kind].map((which) => { const c = mk('g', { class: 'car' }, g); carShape(c, t.kind, which); return c; });
   const loco = mk('g', { class: 'loco' }, g);
   const shape = locoShape(loco, t.kind);
+  // its tag: a dark label under it, pointing up at it, a stripe of the train's own paint at its side, and its shadow on the ground
   const tag = mk('g', { class: 'train-tag' }, layers.tags);
-  mk('rect', { class: 'tag-box', rx: 8 }, tag);
-  mk('text', { class: 'tag-name', y: -2 }, tag);
-  mk('text', { class: 'tag-where', y: 11 }, tag);
+  mk('rect', { class: 'tag-shadow', rx: 9 }, tag);
+  mk('rect', { class: 'tag-box', rx: 9 }, tag);
+  mk('path', { class: 'tag-tip', d: 'M-6 -13.5L0 -19.5L6 -13.5Z' }, tag);
+  mk('rect', { class: 'tag-paint', rx: 1.5, fill: PAINT[t.kind][0] }, tag);
+  mk('text', { class: 'tag-name', x: 2.5, y: -2 }, tag);
+  mk('text', { class: 'tag-where', x: 2.5, y: 11 }, tag);
   mk('title', {}, g);
   return { g, loco, cars, tag, wheels: shape.wheels, chimney: shape.chimney, s: 0, dir: 1, wait: WAIT, turn: 0, puff: 0 };
 }
@@ -564,8 +797,9 @@ function tagWords(x) {
   }
   if (where.textContent === text) return;
   where.textContent = text;
-  const w = Math.max(name.getComputedTextLength(), where.getComputedTextLength()) + 16;
-  const box = x.tag.querySelector('.tag-box'); box.setAttribute('x', -w / 2); box.setAttribute('y', -14); box.setAttribute('width', w); box.setAttribute('height', 31);
+  const w = Math.max(name.getComputedTextLength(), where.getComputedTextLength()) + 26;
+  for (const [sel, dy] of [['.tag-box', 0], ['.tag-shadow', 2.5]]) { const box = x.tag.querySelector(sel); box.setAttribute('x', -w / 2); box.setAttribute('y', -14 + dy); box.setAttribute('width', w); box.setAttribute('height', 31); }
+  const paint = x.tag.querySelector('.tag-paint'); paint.setAttribute('x', -w / 2 + 7); paint.setAttribute('y', -8.5); paint.setAttribute('width', 3); paint.setAttribute('height', 19);
 }
 // A time the world states as an instant is said as the world's clock says it (hours and minutes, UTC, as the clock on the band); any other text as it is.
 const clockTime = (v) => (/^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}/.test(String(v)) && !Number.isNaN(Date.parse(String(v).replace(' ', 'T'))) ? new Date(Date.parse(String(v).replace(' ', 'T'))).toISOString().slice(11, 16) : String(v));

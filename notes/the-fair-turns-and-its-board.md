@@ -330,7 +330,7 @@ Each slice ships with a test that fails without it (shown failing, then passing)
 - `worlds-hold-only-their-own.test.mjs`: the Fair's kinds.
 - `derived-values-listed.test.mjs`, `witness-clock.test.mjs`, `world-clock.test.mjs` where they name the Fair's old values.
 - The Max film (`effortless-videos/series/28-small-worlds/03-family-fair/`, directions in
-  `server/southpark/towns/03-family-fair.mjs`): every op that states `isRiding` or `startedRidingAt` becomes a drop that states a
+  the Family Fair film's directions in the videos repository): every op that states `isRiding` or `startedRidingAt` becomes a drop that states a
   turn; scene 1 shows the line moving through the post (Ivy measured and boarding, Max measured and the red light); scene 2's card
   is Ivy's turn (every stage's time under one stated time, the stage counting down); scene 3's "Too short to ride, defined" is on
   Max's turn on the Comet; scene 4 is unchanged in its beats (chain off, Theo leaves, Max still riding); scene 6 is a second turn on
