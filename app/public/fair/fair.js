@@ -937,7 +937,8 @@ function carriedList() {
 // A switch on the page (owner, 2026-12-22: "a dashboard ... within the fair visualizer"): the picture, or the board (board.js), kept in the address
 // (?face=board) so a film and F5 land on it. A pick is one pick on both, and on the graph beside the stop; a rule switched on the board is the gear's op.
 let face = new URLSearchParams(location.search).get('face') === 'board' ? 'board' : 'picture';
-const Board = makeBoard({ root: $('board'), words: (k, v) => words(k, v), onPick: (id, rule) => {
+const WorldTools = await loadTools();
+const Board = makeBoard({ root: $('board'), words: (k, v) => words(k, v), heldBy: (v, ruleId) => WorldTools.picks(v).byId.get(`rule:${ruleId}`)?.heldBy ?? [], onPick: (id, rule) => {
   if (rule) edit([{ op: 'rule', rule: rule.rule, on: rule.on }]).catch((err) => { console.error(err); say(err.message); });
   else { Pick.pick(id); if (face === 'board' && plan) Board.render(view, plan, Pick.picked()); }
 } });

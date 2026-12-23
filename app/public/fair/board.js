@@ -10,7 +10,7 @@
 import { esc } from '../street/scene/svg.js';
 import { clockText, passed } from '../street/scene/countdown.js';
 
-export function makeBoard({ root, words, onPick }) {
+export function makeBoard({ root, words, onPick, heldBy = () => [] }) {
   let view = null, plan = null, lookedAt = 0;
   root.addEventListener('click', (e) => {
     const el = e.target.closest?.('[data-pick]');
@@ -126,7 +126,8 @@ export function makeBoard({ root, words, onPick }) {
     const props = view.properties.filter((p) => p.PropertyKind !== 'type' && !p.ValueFormula && p.IsOutOfOntology !== true).map((p) => `<tr><td>${esc(p.Label)}</td><td>${esc(p.DomainClass ? classLabel(p.DomainClass) : '')}</td><td>${esc(p.RangeClass ? classLabel(p.RangeClass) : p.Datatype ?? '')}</td>
       <td>${[p.IsSymmetric ? words('fair-board-symmetric') : '', p.IsTransitive ? words('fair-board-transitive') : '', ...axioms.filter((a) => a.property === p.PropertyId).map(axiomWords)].filter(Boolean).map(esc).join('; ')}</td></tr>`).join('');
     const defs = view.definitions.map((d) => `<li><span class="cls">${esc(d.Label)}</span> <b class="n" data-members="${esc(d.ClassDefinitionId)}">${esc(members(d.ClassDefinitionId) ?? 0)}</b> <span class="meaning">${esc(d.Meaning ?? '')}</span></li>`).join('');
-    const rules = view.rules.map((r) => `<label class="rule"><input type="checkbox" data-rule="${esc(r.RuleId)}"${r.IsEnabled ? ' checked' : ''}> ${esc(r.Label ?? r.RuleId)}</label>`).join('');
+    // (a rule that a link the world keeps needs is locked here as it is in the gear: one rule, one switch; heldBy is the gear's own reading, world-tools.js picks)
+    const rules = view.rules.map((r) => { const by = r.IsEnabled ? heldBy(view, r.RuleId) : []; return `<label class="rule${by.length ? ' held' : ''}"${by.length ? ` title="${esc(words('pick-locked', { links: by.join(', ') }))}"` : ''}><input type="checkbox" data-rule="${esc(r.RuleId)}"${r.IsEnabled ? ' checked' : ''}${by.length ? ' disabled' : ''}> ${esc(r.Label ?? r.RuleId)}</label>`; }).join('');
     const counts = words('fair-board-counts', { stated: view.totals?.CountOfStatedFacts ?? '–', concluded: view.totals?.CountOfConclusions ?? '–' });
     return `<section class="machinery"><h2>${esc(words('fair-board-machinery'))} <span class="counts">${esc(counts)}</span></h2><div class="cols">
       <div><h3>${esc(words('fair-board-classes'))}</h3><ul class="tree">${roots.map(tree).join('')}</ul><h3>${esc(words('fair-board-definitions'))}</h3><ul class="defs">${defs}</ul></div>

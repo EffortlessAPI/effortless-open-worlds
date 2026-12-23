@@ -3,7 +3,7 @@
 // about the facts is decided here. A change to the world (any tab, the graph beside this page) is picked up within a
 // couple of seconds and the people walk to their new places.
 import { mk, esc, clear, trim, ordinal, why } from './scene/svg.js';
-import { CLOCK, GO, ARRIVE, IN_CLASS, BELL, HOME_BY, hourOf, clamp01, NIGHT_PACE, isNight, advance, phaseOf, SKY, mix, skyOf, STAND, TRANSIT, schoolTimes, DAY, daylight } from './scene/clock.js';
+import { CLOCK, GO, ARRIVE, IN_CLASS, BELL, HOME_BY, hourOf, clamp01, NIGHT_PACE, isNight, advance, phaseOf, SKY, mix, skyOf, STAND, TRANSIT, schoolTimes, DAY, daylight, uOfHour, worldNowOf, steadyReadAt } from './scene/clock.js';
 import { DY, H, WALK_Y, CURB_Y, LANE_Y, LAWN_Y, DOOR_Y, PARK_Y, HOUSE_TOP, DOWN_Y, INSIDE, WINDOW_ROW_Y, PALETTE } from './scene/constants.js';
 import { polyLength, along, route, rounded, uTurn } from './scene/geometry.js';
 import * as World from './scene/world.js';
@@ -53,7 +53,7 @@ const termOf = (widget, role) => {
   let wordsClosed = true;             // the note starts closed (its ? in the corner opens it), and a world that says nothing about it has it closed (owner, 2026-12-16)
   let stopWords = null;                // a stop's own words (its number and name, and what it shows), when this page is a stop's: they take the place of one more house in the row
   let worldPace = null;               // the speed the world last said (Reasoning.StreetSpeed): the day follows it when it changes
-  let plan = null, L = null, playing = true, paused = false, level = 2, speed = 2, u = 0.05, day = 1, last = 0;
+  let readAt = 0, byHand = false, plan = null, L = null, playing = true, paused = false, level = 2, speed = 2, u = 0.05, day = 1, last = 0;
   const DEFAULT_PACE = 2;          // the day starts at 2x, and a world that says no speed runs at it (owner, 2026-12-16: "the speed should be 2x by default")
   const SPEEDS = [0.5, 1, 2, 5, 10];    // the day starts at DEFAULT_PACE; each press of the clock goes faster, and after the fastest it is back to 1x, with nothing shown (owner, 2026-12-13)
   const people = new Map();          // id -> { g, cur: {x, y}, lit }
@@ -446,7 +446,13 @@ const termOf = (widget, role) => {
   function frame(now) {
     const dt = Math.min(0.1, (now - last) / 1000 || 0);
     last = now;
-    if (playing && !paused && plan) {
+    // A world with a clock (the answer's `clock`) tells the street the hour, running or stopped: the day is the world's, not one of the street's own. A world with none
+    // keeps the street's own day, and so does a day taken in hand (the clock's picker, a film or a test setting the pace or the time): `byHand`.
+    const worldNow = !byHand && lastView?.clock?.now ? worldNowOf(lastView.clock, readAt) : null;
+    if (playing && !paused && plan && worldNow) {
+      const d = new Date(worldNow);
+      u = uOfHour(d.getUTCHours() + d.getUTCMinutes() / 60 + d.getUTCSeconds() / 3600);
+    } else if (playing && !paused && plan) {
       u = advance(u, dt, speed);
       // A new day: the children whose parents live apart are at one house or the other again, by chance.
       if (u >= 1) { u -= 1; day++; if (L && Object.keys(plan.shared).length) { layout(); drawStatic(); } }
@@ -466,7 +472,7 @@ const termOf = (widget, role) => {
       sun.setAttribute('fill', daytime ? '#ffe27a' : '#f4f1d0');
       sun.setAttribute('cx', 40 + f * (L.W - 80)); sun.setAttribute('cy', 150 - Math.sin(Math.PI * clamp01(f)) * 100);
     }
-    const clock = `Day ${day} · ${String(Math.floor(hour % 24)).padStart(2, '0')}:${String(Math.floor((hour % 1) * 60)).padStart(2, '0')} · ${phaseOf(u)}`;
+    const clock = `Day ${day} · ${String(Math.floor(hour % 24)).padStart(2, '0')}:${String(Math.floor((hour % 1) * 60 + 1e-4)).padStart(2, '0')} · ${phaseOf(u)}`;
     $('wall-clock').title = `${clock}. ${speed === 1 ? 'The day runs at its own pace' : `The day runs at ${speed}x`}: press for ${SPEEDS[(level + 1) % SPEEDS.length] === 1 ? 'the day at its own pace again' : `${SPEEDS[(level + 1) % SPEEDS.length]}x`}.`;
     $('wall-clock').dataset.time = clock;
     musicSays(Music.follow(u));
@@ -547,6 +553,7 @@ const termOf = (widget, role) => {
   // The street for a view of the world.
   let signature = '';
   function apply(view, mine = false) {
+    readAt = steadyReadAt(lastView?.clock, readAt, view?.clock, Date.now());
     lastView = view;
     const nameBox = $('world-name'), named = String(view?.world?.Label ?? '').trim();   // the world's name, top left: the world row's Label
     if (nameBox) { nameBox.hidden = !named; if (nameBox.textContent !== named) nameBox.textContent = named; }
@@ -868,12 +875,12 @@ const termOf = (widget, role) => {
   // The picker under the clock (owner, 2026-12-19): Pause, 0.5x, 1x, 2x, 5x, 10x, and Morning, Day, Evening, Night. A film pauses the day to talk about this
   // moment, lets the night go by at half speed, and goes to a time of day; it never loops the world to cover a cut. Only a speed is the world's; a pause is not.
   const WHEN = { morning: 0.05, day: 0.4, evening: 0.64, night: 0.86 };
-  const goTo = (at) => { u = at; paused = true; for (const p of people.values()) p.cur = null; setSpeed(); };
+  const goTo = (at) => { byHand = true; u = at; paused = true; for (const p of people.values()) p.cur = null; setSpeed(); };
   $('wall-clock').addEventListener('click', () => { $('clock-pop').hidden = !$('clock-pop').hidden; });
   document.addEventListener('pointerdown', (e) => { if (!$('clock-pop').hidden && !e.target.closest('#clock-pop, #wall-clock')) $('clock-pop').hidden = true; });
   for (const b of document.querySelectorAll('#clock-pop [data-speed]')) b.addEventListener('click', () => {
     if (b.dataset.speed === 'pause') { paused = !paused; setSpeed(); return; }
-    paused = false; handPace = null; level = SPEEDS.indexOf(Number(b.dataset.speed)); setSpeed();
+    byHand = true; paused = false; handPace = null; level = SPEEDS.indexOf(Number(b.dataset.speed)); setSpeed();
     // (the world's StreetSpeed is a whole number: half speed is a way of watching, like a pause, and is not saved)
     if (Number.isInteger(speed)) { worldPace = speed; patchWorld({ StreetSpeed: speed }); }
   });
@@ -897,16 +904,16 @@ const termOf = (widget, role) => {
   setInterval(guard, 2500);
   // For the tests: the day set by hand, and where somebody is right now (not where they are being drawn on the way).
   window.street = {
-    setTime(at) { u = at; playing = false; for (const p of people.values()) p.cur = null; },
+    setTime(at) { byHand = true; u = at; playing = false; for (const p of people.values()) p.cur = null; },
     asides: () => [...aside].map(([id, a]) => ({ id, ...a })),
     speed: () => speed,
     paused: () => paused,
     pause(on = true) { paused = on; setSpeed(); },
     time: () => u,
     // a pace the clock offers, or (for a film timing the day to its words, or a test) any other: then the day goes at exactly that, and nothing is saved
-    setPace(x) { handPace = SPEEDS.includes(x) || !(x > 0) ? null : x; level = SPEEDS.includes(x) ? SPEEDS.indexOf(x) : SPEEDS.indexOf(1); setSpeed(); },
-    jump(at) { u = at; },                    // the day moved to a time, the way the clock's hand would be (nobody is put back at home)
-    resume() { playing = true; paused = false; setSpeed(); },
+    setPace(x) { byHand = true; handPace = SPEEDS.includes(x) || !(x > 0) ? null : x; level = SPEEDS.includes(x) ? SPEEDS.indexOf(x) : SPEEDS.indexOf(1); setSpeed(); },
+    jump(at) { byHand = true; u = at; },                    // the day moved to a time, the way the clock's hand would be (nobody is put back at home)
+    resume() { byHand = true; playing = true; paused = false; setSpeed(); },
     advance: (at, dt, sp = speed) => advance(at, dt, sp),
     where: (id, at = u) => where(id, at),
     fights: () => Quarrel.keys(),

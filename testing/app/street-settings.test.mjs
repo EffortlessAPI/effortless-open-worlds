@@ -244,6 +244,7 @@ test('a click on the street picks somebody, as on the graph, and a second click 
     const [x2, y2] = await centre('.person[data-person="Dax"] .ring');
     await page.click(x2, y2);
     await page.until(`${street}.worldStreet.picked() === null`, 'let go on the street');
+    await page.hover(5, 5);          // (the graph shows whoever the pointer is on as though picked: the street no longer moves under the pointer, so it is taken off them)
     await page.until(`${graph}.querySelectorAll('#graph g.node.sel').length === 0`, 'let go on the graph');
     // A building is picked the same way.
     const school = await page.run(`${street}.document.querySelector('.school[data-school]').dataset.school`);

@@ -2,6 +2,8 @@
 export const CLOCK = [[0, 6.5], [0.10, 7], [0.30, 8.5], [0.55, 15], [0.75, 16.5], [1, 30.5]];
 export const GO = 0.10, ARRIVE = 0.285, IN_CLASS = 0.30, BELL = 0.55, HOME_BY = 0.75;
 export const hourOf = (u) => { for (let i = 1; i < CLOCK.length; i++) if (u <= CLOCK[i][0]) { const [u0, h0] = CLOCK[i - 1], [u1, h1] = CLOCK[i]; return h0 + ((u - u0) / (u1 - u0)) * (h1 - h0); } return CLOCK.at(-1)[1]; };
+// The day's u at an hour of the world's day (the inverse of hourOf): a world with a clock tells the street its hour, and the street's sky, light and people follow it.
+export const uOfHour = (hour) => { let h = ((hour % 24) + 24) % 24; if (h < CLOCK[0][1]) h += 24; for (let i = 1; i < CLOCK.length; i++) if (h <= CLOCK[i][1]) { const [u0, h0] = CLOCK[i - 1], [u1, h1] = CLOCK[i]; return u0 + ((h - h0) / (h1 - h0)) * (u1 - u0); } return 1; };
 export const clamp01 = (x) => Math.max(0, Math.min(1, x));
 // The night (the hours the picture is dark for) goes by one and a half times as fast as the day (owner, 2026-12-13): nothing happens on
 // the street then, and whoever watches is waiting for the morning. `advance` is the clock's one step: where the day is after dt seconds.

@@ -14,6 +14,7 @@ test('a click on somebody draws their links on the street, and a click again tak
   try {
     await page.until(`window.street && street.plan() && document.querySelector('[data-person="Donny"]')`, 'the street');
     await page.run(`street.setTime(0.05)`);
+    await new Promise((r) => setTimeout(r, 2000));          // (the street is at the world's clock's hour until the day is set by hand: let everybody settle before a click)
     const t = await worldOf(app);
     const his = new Set(t.links.filter((l) => l.subject === 'Donny' || l.object === 'Donny').map((l) => `${l.subject}|${l.object}`));
     assert.ok(his.size > 1, 'Donny has links in the tests\' world');
