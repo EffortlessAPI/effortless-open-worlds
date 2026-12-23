@@ -1413,7 +1413,7 @@
       const label = esc(`${row.label} ${p.Wording}`);
       // A value worked out by a formula is the world's to compute: shown as computed (its formula on hover, the explainer's mark), never a box to type in.
       if (p.formula) {
-        if (!isBlank(value)) lineIn(p.Property, p.Wording).push(`<span class="chip concluded derived" data-derived="${esc(p.Property)}" title="${esc(T('derived-title', { formula: p.formula }))}">${dag(at, at?.field, p.number && CD.countsDown(p.formula) && /^\d+$/.test(String(value)) ? (() => { const { from, n } = counted(`${id}|${p.Property}`, value); return `<span class="count-down" data-key="${esc(`${id}|${p.Property}`)}" data-left="${from}" data-seconds="${n}">${CD.clockText(n)}</span>`; })() : esc(p.boolean ? T(String(value) === 'true' ? 'derived-yes' : 'derived-no') : timeOfDay(p, value)))}<small>${esc(T('derived-tag'))}</small>${whyIcon(at, at?.field)}</span>`);
+        if (!isBlank(value)) lineIn(p.Property, p.Wording).push(`<span class="chip concluded derived" data-derived="${esc(p.Property)}" title="${esc(T('derived-title', { formula: p.formula }))}">${dag(at, at?.field, p.number && CD.countsDown(p.formula) && /^\d+$/.test(String(value)) ? (() => { const { from, n } = counted(`${id}|${p.Property}`, value); return `<span class="count-down" data-key="${esc(`${id}|${p.Property}`)}" data-left="${from}" data-seconds="${n}">${CD.clockText(n)}</span>`; })() : esc(p.boolean ? T(String(value) === 'true' ? 'derived-yes' : 'derived-no') : String(value)))}<small>${esc(T('derived-tag'))}</small>${whyIcon(at, at?.field)}</span>`);
         continue;
       }
       // A yes/no value is a tick box: ticked it is stated true, cleared it is taken back.
