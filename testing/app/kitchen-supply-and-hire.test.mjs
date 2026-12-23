@@ -89,3 +89,23 @@ test('somebody new waits in the list, a free stove stands at the end of the line
     assert.deepEqual(await page.errors(), []);
   } finally { await page.close(); app.stop(); }
 });
+
+test('a delivery waiting in the list (a due time, nothing else) dropped on what a dish needs becomes a bakery that supplies it', { timeout: 240000 }, async () => {
+  const app = await startApp({ port: 44065, env: { RULEBOOK_PATH: cornerKitchen() } });
+  const page = await openPage('http://127.0.0.1:44065/kitchen/');
+  await page.size(1500, 1200);
+  try {
+    await page.until('window.kitchen?.plan() && document.querySelectorAll(".dish").length === 3', 'the dishes');
+    await app.api('POST', '/api/world/edit', { ops: [{ op: 'unstate', subject: 'CrumbBakery', property: 'supplies', object: 'Pastry' }, { op: 'unstate', subject: 'CrumbBakery', property: 'isA', object: 'Bakery' }] });
+    await page.until('window.kitchen.plan().waiting.join() === "CrumbBakery" && !window.kitchen.plan().suppliers.some((s) => s.id === "CrumbBakery")', 'the bakery waiting in the list');
+    assert.deepEqual((await dishOf(page, 'PlumTart')).dependsOn, ['GreenAcre']);
+    const face = await centre(page, '#carried [data-unknown=CrumbBakery]');
+    const chip = await centre(page, '.dish[data-dish=PlumTart] [data-chip=Pastry]');
+    await page.drag(face[0], face[1], chip[0], chip[1], { steps: 16 });
+    await page.until('window.kitchen.plan().suppliers.some((s) => s.id === "CrumbBakery" && s.kind === "bakery" && s.supplies.includes("Pastry"))', 'the bakery on the board');
+    assert.deepEqual((await dishOf(page, 'PlumTart')).dependsOn.sort(), ['CrumbBakery', 'GreenAcre']);
+    const world = await app.api('GET', '/api/world');
+    assert.ok(world.links.some((l) => l.subject === 'CrumbBakery' && l.property === 'supplies' && l.object === 'Pastry' && l.stated), 'one stated fact: it supplies the pastry');
+    assert.deepEqual(await page.errors(), []);
+  } finally { await page.close(); app.stop(); }
+});

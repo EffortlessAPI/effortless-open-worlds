@@ -737,7 +737,10 @@ async function edit(ops) {
 function fromList(b, e) {
   if (e.button !== 0) return;
   const id = b.dataset.unknown;
-  if (!plan.newcomers.includes(id)) return Card.show(id, b);
+  if (!plan.newcomers.includes(id) && !plan.waiting.includes(id)) return Card.show(id, b);
+  const waits = plan.waiting.includes(id);
+  // (a delivery waiting is dropped on what a dish needs: the chip on a ticket or the jar in the pantry)
+  const onNeed = (ev) => { for (const el of document.elementsFromPoint(ev.clientX, ev.clientY)) { const n = el.closest?.('[data-chip],[data-ingredient]'); if (n) return n; } return null; };
   e.preventDefault();
   const start = { x: e.clientX, y: e.clientY }, ghost = b.cloneNode(true);
   ghost.className = 'unknown ghost'; ghost.hidden = true; document.body.append(ghost);
@@ -747,12 +750,19 @@ function fromList(b, e) {
     if (!moved && Math.hypot(ev.clientX - start.x, ev.clientY - start.y) > 5) { moved = true; ghost.hidden = false; }
     if (!moved) return;
     ghost.style.left = `${ev.clientX - 16}px`; ghost.style.top = `${ev.clientY - 16}px`;
-    svg.querySelector('.free-stove')?.classList.toggle('drop', onFree(ev));
+    if (waits) { const n = onNeed(ev); for (const el of svg.querySelectorAll('.need-drop')) if (el !== n) el.classList.remove('need-drop'); n?.classList.add('need-drop'); }
+    else svg.querySelector('.free-stove')?.classList.toggle('drop', onFree(ev));
   };
   const up = async (ev) => {
     for (const t of ['pointermove', 'pointerup', 'pointercancel']) document.removeEventListener(t, t === 'pointermove' ? move : up);
     ghost.remove(); svg.querySelector('.free-stove')?.classList.remove('drop');
+    for (const el of svg.querySelectorAll('.need-drop')) el.classList.remove('need-drop');
     if (!moved) return Card.show(id, b);
+    if (waits) {
+      const n = ev.type === 'pointerup' ? onNeed(ev) : null, need = n?.dataset.chip ?? n?.dataset.ingredient;
+      if (need) try { await edit([{ op: 'state', subject: id, property: 'isA', object: plan.terms.bakery }, { op: 'state', subject: id, property: plan.terms.supplies, object: need }]); } catch (err) { console.error(err); say(err.message); }
+      return;
+    }
     if (ev.type === 'pointerup' && onFree(ev)) try { await edit([{ op: 'state', subject: id, property: 'isA', object: plan.terms.lineCook }]); } catch (err) { console.error(err); say(err.message); }
   };
   document.addEventListener('pointermove', move); document.addEventListener('pointerup', up); document.addEventListener('pointercancel', up);

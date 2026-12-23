@@ -81,6 +81,8 @@ export function kitchenPlan(view, bindings) {
   // A newcomer is carried and nothing at all is said of them: no class, no link, no value. The kitchen offers them a free stove (drop them on it: they are a line cook).
   const touched = new Set([...view.links.flatMap((l) => [l.subject, l.object]), ...view.values.map((v) => v.individual)]);
   const newcomers = carried.filter((c) => !classes.has(c.id) && !touched.has(c.id)).map((c) => c.id);
+  // A delivery waiting is carried too, with a due time and nothing else that makes it a supplier: dropped on what a dish needs, it brings that (it is a bakery that supplies it).
+  const waiting = carried.filter((c) => T.due && !classes.has(c.id) && valueOf(T.due, c.id)).map((c) => c.id);
   const read = new Set(Object.values(T));
   const kinds = new Map();
   for (const f of [...view.links, ...view.values]) {
@@ -88,6 +90,6 @@ export function kitchenPlan(view, bindings) {
     const k = kinds.get(f.property) ?? { property: f.property, words: f.words || f.property, count: 0 };
     k.count += 1; kinds.set(f.property, k);
   }
-  return { clock: view.clock ?? null, terms: T, cooks, dishes, ingredients, suppliers, stoveOf: Object.fromEntries(stoveOf), risks, carried, newcomers, carriedKinds: [...kinds.values()],
+  return { clock: view.clock ?? null, terms: T, cooks, dishes, ingredients, suppliers, stoveOf: Object.fromEntries(stoveOf), risks, carried, newcomers, waiting, carriedKinds: [...kinds.values()],
     none: !dishes.length && !cooks.length && !ingredients.length && !suppliers.length, drawn: [...taken] };
 }
