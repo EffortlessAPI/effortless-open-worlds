@@ -5510,6 +5510,8 @@
       {"WorldTextId": "kitchen-stamp-late", "Text": "LATE", "Name": "kitchen-stamp-late"},
       {"WorldTextId": "kitchen-left", "Text": "{minutes} min left", "Name": "kitchen-left"},
       {"WorldTextId": "kitchen-over", "Text": "{minutes} min over", "Name": "kitchen-over"},
+      {"WorldTextId": "kitchen-served", "Text": "served", "Name": "kitchen-served"},
+      {"WorldTextId": "manager-served", "Text": "Served", "Name": "manager-served"},
       {"WorldTextId": "kitchen-served-by", "Text": "serve by {time}", "Name": "kitchen-served-by"},
       {"WorldTextId": "kitchen-ask-manager", "Text": "Ask the manager", "Name": "kitchen-ask-manager"},
       {"WorldTextId": "kitchen-call-ring", "Text": "Calling the driver", "Name": "kitchen-call-ring"},

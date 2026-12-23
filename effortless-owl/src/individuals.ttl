@@ -45397,6 +45397,16 @@ effortless-open-worlds:kitchen-over a effortless-open-worlds:WorldTexts ;
     effortless-open-worlds:worldTextId "kitchen-over" ;
     effortless-open-worlds:text "{minutes} min over" .
 
+effortless-open-worlds:kitchen-served a effortless-open-worlds:WorldTexts ;
+    erb:key "kitchen-served" ;
+    effortless-open-worlds:worldTextId "kitchen-served" ;
+    effortless-open-worlds:text "served" .
+
+effortless-open-worlds:manager-served a effortless-open-worlds:WorldTexts ;
+    erb:key "manager-served" ;
+    effortless-open-worlds:worldTextId "manager-served" ;
+    effortless-open-worlds:text "Served" .
+
 effortless-open-worlds:kitchen-served-by a effortless-open-worlds:WorldTexts ;
     erb:key "kitchen-served-by" ;
     effortless-open-worlds:worldTextId "kitchen-served-by" ;
