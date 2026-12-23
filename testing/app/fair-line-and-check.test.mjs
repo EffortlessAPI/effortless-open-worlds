@@ -56,20 +56,20 @@ test('a turn is drawn where the world says it is, the line, the height check, th
     await page.until('document.querySelector(".countdown[data-countdown=Leo]")?.dataset.stage === "qualifying"', "Leo's ring says he is at the check");
     await page.shot(path.join(SHOTS, '1-the-line.png'), { width: 1500, height: 820 });
 
-    await at('15:00:08', 'document.querySelector(".check-lamp[data-check=Comet]").dataset.state === "pass"');
+    await at('15:00:05', 'document.querySelector(".check-lamp[data-check=Comet]").dataset.state === "pass"');
     await page.shot(path.join(SHOTS, '2-the-check.png'), { width: 1500, height: 820 });
-    await at('15:00:28', 'window.fair.plan().people.find((q) => q.id === "Max").where === "check"');
+    await at('15:00:08', 'window.fair.plan().people.find((q) => q.id === "Max").where === "check"');
     assert.equal(await page.run('document.querySelector(".check-lamp[data-check=Comet]").dataset.state'), 'fail', "Max, measured: the world's answer is too short, and the lamp is red");
     assert.deepEqual((await person(page, 'Leo')).where, 'riding');
     await page.shot(path.join(SHOTS, '3-max-measured.png'), { width: 1500, height: 820 });
-    await at('15:00:35', 'window.fair.plan().people.find((q) => q.id === "Max").where === "too-short"');
+    await at('15:00:10', 'window.fair.plan().people.find((q) => q.id === "Max").where === "too-short"');
     assert.deepEqual([(await person(page, 'Leo')).seat, (await person(page, 'Ivy')).seat], [0, 1], 'Leo and Ivy in their seats, in the order they boarded');
     assert.ok(await page.run('!!document.querySelector(".turned-sign.short[data-ride=Comet]")'), 'Max beside the ride under the red sign');
     await page.shot(path.join(SHOTS, '4-a-ride.png'), { width: 1500, height: 820 });
-    await at('15:00:45', 'window.fair.plan().people.find((q) => q.id === "Leo").where === "exiting"');
+    await at('15:00:35', 'window.fair.plan().people.find((q) => q.id === "Leo").where === "exiting"');
     await page.until('document.querySelector(".countdown[data-countdown=Leo]")?.dataset.stage === "exiting"', "Leo's ring: on the way out");
     await page.shot(path.join(SHOTS, '5-the-exit.png'), { width: 1500, height: 820 });
-    await at('15:00:55', 'window.fair.plan().people.find((q) => q.id === "Leo").where !== "exiting"');
+    await at('15:00:45', 'window.fair.plan().people.find((q) => q.id === "Leo").where !== "exiting"');
     assert.ok((await page.run('window.fair.plan().people.find((q) => q.id === "Leo").ridden')).includes('Comet'), 'Leo has ridden the Comet: the world concludes it');
     assert.equal((await page.run('window.__writes')).length, 3, 'as the clock moved the page wrote nothing');
     assert.deepEqual(await page.errors(), [], 'the page threw nothing');

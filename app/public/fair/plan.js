@@ -109,10 +109,11 @@ export function fairPlan(view, bindings) {
   for (const r of rides) {
     const turnOf = (id) => person.get(id).turn;
     r.queue.sort((a, b) => (turnOf(a).ahead ?? 0) - (turnOf(b).ahead ?? 0));                  // the first in line nearest the board
-    r.riders.sort((a, b) => String(turnOf(a).checked).localeCompare(String(turnOf(b).checked)) || a.localeCompare(b));     // a seat each, in the order they boarded
-    r.riders = r.riders.slice(0, SEATS[r.kind]);
-    r.riders.forEach((id, k) => { person.get(id).seat = k; });
-    for (const id of person.size ? [...r.riders] : []) person.get(id).where = 'riding';
+    // a seat each, in the order they boarded; one on the way out keeps theirs until they are through the exit (the ride brings it home before they
+    // step off, and nobody who boards after takes it from under them)
+    const boarded = (a, b) => String(turnOf(a).checked).localeCompare(String(turnOf(b).checked)) || a.localeCompare(b);
+    [...r.riders, ...r.exiting].sort(boarded).slice(0, SEATS[r.kind]).forEach((id, k) => { person.get(id).seat = k; });
+    r.riders = r.riders.filter((id) => person.get(id).seat !== null).sort(boarded);
   }
   // In a vendor's line; then at the fence of a ride one watches.
   for (const q of people) {

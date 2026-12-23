@@ -1,6 +1,7 @@
 // A purchase you can see happen (owner, 2026-12-22: "the vending needs better animation. There need to be vendors, and the time it takes to go get the hotdog (for
 // gran for example) should happen visually"): each stand has its vendor behind the counter; somebody who newly holds something from a stand walks to its counter,
-// waits there while the vendor hands it over, and walks on to their place; somebody newly drawn at all comes in through the gate first; a page that opens on
+// waits there while the vendor hands it over, and walks on to their place; somebody newly drawn at all comes in from the right of the green first (the side
+// the list of what is not drawn is on; owner, 2026-12-23: Gran "walks in from the left side, and it takes about 10 seconds"); a page that opens on
 // people already holding things has nobody walk; and an individual dragged out of the "not drawn here" list onto a stand is stated to have bought from it.
 // Run: node --test testing/app/fair-purchase-is-seen.test.mjs        (ports 44101-44102)
 import test from 'node:test';
@@ -52,21 +53,22 @@ test('each stand has its vendor; a page that opens on people already holding thi
   } finally { await page.close(); await app.stop(); }
 });
 
-test('somebody dragged out of the "not drawn here" list onto a stand bought from it; once the world says they are a person they come in through the gate, walk to the counter and are handed it', { timeout: 300000 }, async () => {
+test('Gran, in the world with her name and face and nothing else, is in the "not drawn here" list; dragged onto a stand she bought from it, and once the world says she is a person she comes in from the right, walks the short way to the counter and is handed it', { timeout: 300000 }, async () => {
   const app = await startApp({ port: 44102, env: { RULEBOOK_PATH: familyFair() } });
   const page = await openPage('http://127.0.0.1:44102/fair/');
   try {
     await page.size(1500, 820);
     await page.until('window.fair?.plan() && document.querySelectorAll(".person").length === 5', 'the fair');
-    await app.api('POST', '/api/world/edit', { ops: [{ op: 'join', label: 'Gran' }] });
-    const gran = (await worldOf(app)).individuals.find((i) => i.label === 'Gran').id;
+    const gran = (await worldOf(app)).individuals.find((i) => i.label === 'Gran')?.id;
+    assert.equal(gran, 'Gran', 'Gran is in the Family Fair from the start');
     await page.until(`!!document.querySelector('.unknown[data-unknown=${JSON.stringify(gran)}]')`, 'Gran in the list of what is not drawn');
     const from = await centre(page, `.unknown[data-unknown=${JSON.stringify(gran)}]`), to = await centre(page, '.vendor[data-vendor="DotsDogs"] .drop-zone');
     await page.drag(from[0], from[1], to[0], to[1], { steps: 14 });
     await page.until(`window.fair.at(${JSON.stringify(gran)}) !== null`, 'Gran drawn');
     const first = await page.run(`window.fair.at(${JSON.stringify(gran)})`);
     assert.ok(holds(await worldOf(app), gran, 'boughtFrom', 'DotsDogs'), 'bought from, stated');
-    assert.ok(first.x < 222, `she comes in through the gate, at the left of the rides (x ${first.x})`);
+    const candy = await page.run(`window.fair.rideAt('CloudNine')`);
+    assert.ok(first.x > candy.x + candy.w, `she comes in from the right, past the last stand (x ${first.x}; Cloud Nine ends at ${candy.x + candy.w})`);
     await page.until(`window.fair.errand(${JSON.stringify(gran)})?.phase === 'hand'`, 'Gran at the counter, being handed it');
     const stand = await page.run(`window.fair.rideAt('DotsDogs')`), at = await page.run(`window.fair.at(${JSON.stringify(gran)})`);
     assert.ok(Math.abs(at.x - stand.cx) < 70, 'at Dot\'s Dogs');

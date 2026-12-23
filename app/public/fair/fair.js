@@ -275,10 +275,11 @@ function paintChecks(now) {
     if (!s || !g) continue;
     const id = r.check[0], th = id && things.get(id), turn = th?.p?.turn, c = th ? countdownOf(th.p) : null;
     const u = c ? Math.max(0, Math.min(1, 1 - c.left / c.total)) : 0;
-    const verdict = !turn ? 'idle' : u < 0.7 ? 'measuring' : turn.tooShort || turn.tooTall ? 'fail' : 'pass';
+    // (measured over the first half of the check, the world's answer on the lamp for the second: a check of a few seconds shows it long enough to see)
+    const verdict = !turn ? 'idle' : u < MEASURED ? 'measuring' : turn.tooShort || turn.tooTall ? 'fail' : 'pass';
     g.dataset.state = verdict;
     const bar = g.querySelector('.check-bar');
-    if (th && th.hy !== null) { const top = th.hy - 17 * th.s, start = QUEUE_Y - 200; bar.setAttribute('y', String(start + (top - start) * Math.min(1, u / 0.7))); bar.style.display = ''; }
+    if (th && th.hy !== null) { const top = th.hy - 17 * th.s, start = QUEUE_Y - 200; bar.setAttribute('y', String(start + (top - start) * Math.min(1, u / MEASURED))); bar.style.display = ''; }
     else bar.style.display = 'none';
   }
 }
@@ -368,6 +369,23 @@ async function newBoard(r, least) {
   ]);
 }
 
+// A ride that ends brings its riders home first (owner, 2026-12-23: "when a ride is over the cart or carriage goes to the exit sign before they get off
+// ... it's just coming back home to the exit. Right now they basically get thrown off the ride, often right at the top"). Drawing only: the world's times
+// do not change. While a rider whose turn is on the way out still sits in the ride, the ride keeps moving (quicker if it must, home within HOME_SECONDS of
+// the world's) until that rider's seat is home (the wheel's bottom, the coaster's run by the exit, the carousel's front by the exit), rests there while
+// they step off (STEP_OFF_MS), and goes on. `left(seat)` is how far a seat is from home, in the ride's own measure, the way it moves.
+const HOME_SECONDS = 2, STEP_OFF_MS = 450, HOLD_SECONDS = 5;
+// (the height check: the bar comes down over its first half, the lamp shows the world's answer over the second)
+const MEASURED = 0.5;
+const homeLeft = (x, period) => { const m = ((x % period) + period) % period; return m > period - 1e-6 || m < 1e-6 ? 0 : m; };
+function travel(st, normal, dt, home) {
+  if (home == null) { st.homing = null; return normal; }
+  const left = st.left(home);
+  if (left === 0) return 0;
+  if (st.homing?.seat !== home) st.homing = { seat: home, speed: left / HOME_SECONDS };
+  return Math.min(left, Math.max(normal, dt * st.homing.speed));
+}
+
 function drawWheel(st, r) {
   const { slot: s } = st, cx = s.cx, hy = FLOOR - HUB_UP, R = WHEEL_R;
   const legs = mk('g', {}, st.g);
@@ -396,16 +414,21 @@ function drawWheel(st, r) {
     mk('rect', { x: -22, y: 25, width: 44, height: 4, rx: 2, fill: '#fff', opacity: 0.5 }, frontG);
     st.gondolas.push({ backG, frontG });
   }
-  st.seat = (i, t) => {
-    const a = st.angle(t) + (i / SEATS.wheel) * Math.PI * 2;
+  // (the wheel's turn is its own, moved on by the world's seconds; a gondola is home at the bottom, where its riders step off)
+  st.a = 0;
+  const seatAngle = (i) => st.a + (i / SEATS.wheel) * Math.PI * 2;
+  st.seat = (i) => {
+    const a = seatAngle(i);
     const x = cx + R * Math.cos(a), y = hy + R * Math.sin(a);
     return { x, y: y + 18 * 1.3, r: 0, s: 0.68, pose: 'hold' };
   };
-  st.angle = (t) => t * 0.16;
-  st.frame = (t) => {
-    rot.setAttribute('transform', `rotate(${((st.angle(t) * 180) / Math.PI).toFixed(2)} ${cx} ${hy})`);
+  st.angle = () => st.a;
+  st.left = (i) => homeLeft(Math.PI / 2 - seatAngle(i), Math.PI * 2);
+  st.frame = (t, dt, home) => {
+    st.a += travel(st, dt * 0.16, dt, home);
+    rot.setAttribute('transform', `rotate(${((st.a * 180) / Math.PI).toFixed(2)} ${cx} ${hy})`);
     st.gondolas.forEach((gd, i) => {
-      const a = st.angle(t) + (i / SEATS.wheel) * Math.PI * 2, x = cx + R * Math.cos(a), y = hy + R * Math.sin(a), sway = Math.sin(t * 1.3 + i) * 3;
+      const a = seatAngle(i), x = cx + R * Math.cos(a), y = hy + R * Math.sin(a), sway = Math.sin(t * 1.3 + i) * 3;
       const tr = `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${sway.toFixed(1)})`;
       gd.backG.setAttribute('transform', `${tr} scale(1.3)`); gd.frontG.setAttribute('transform', `${tr} scale(1.3)`);
     });
@@ -440,20 +463,24 @@ function drawCoaster(st, r) {
     for (const x of [-12, 12]) mk('circle', { cx: x, cy: 0, r: 4, fill: '#22272e' }, car);
     return car;
   });
-  st.dist = 0; st.last = null;
+  st.dist = 0;
   const pose = (d) => {
     const L2 = ((d % total) + total) % total, p = path.getPointAtLength(L2), q = path.getPointAtLength((L2 + 2) % total);
     return { x: ox + p.x, y: oy + p.y, a: Math.atan2(q.y - p.y, q.x - p.x) };
   };
   st.carPose = (k) => pose(st.dist - k * 58);
+  // (home: the place on the track nearest the ride's way out, where the train comes to rest at the end of a ride and its riders step off)
+  const exitX = s.x + s.w - 14 - ox;
+  let home = 0, best = Infinity;
+  for (let d = 0; d < total; d += 2) { const p = path.getPointAtLength(d); const far = Math.hypot(p.x - (exitX - 26), p.y + 50); if (far < best) { best = far; home = d; } }
+  st.left = (i) => homeLeft(home - (st.dist - Math.floor(i / 2) * 58), total);
   st.seat = (i) => {
     const k = Math.floor(i / 2), c = st.carPose(k), along = i % 2 ? -SEAT_GAP / 2 : SEAT_GAP / 2, up = -27;      // (two to a car, a ring's width and a bit apart)
     return { x: c.x + Math.cos(c.a) * along - Math.sin(c.a) * up, y: c.y + Math.sin(c.a) * along + Math.cos(c.a) * up, r: (c.a * 180) / Math.PI, s: 0.66, pose: 'wheee' };
   };
-  st.frame = (t) => {
-    const dt = st.last === null ? 0 : Math.max(0, Math.min(1, t - st.last)); st.last = t;
+  st.frame = (t, dt, home) => {
     const c = st.carPose(0), slope = Math.sin(c.a);      // faster going down, slower climbing
-    st.dist += dt * Math.max(60, Math.min(330, 150 + slope * 200));
+    st.dist += travel(st, dt * Math.max(60, Math.min(330, 150 + slope * 200)), dt, home);
     st.cars.forEach((car, k) => { const p = st.carPose(k); car.setAttribute('transform', `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${((p.a * 180) / Math.PI).toFixed(1)}) scale(1.35)`); });
   };
 }
@@ -495,13 +522,18 @@ function drawCarousel(st, r) {
     st.horses.push({ h, pole, body });
   }
   st.horsesG = horsesG;
+  // (its turn is its own, moved on by the world's seconds; a horse is home at the front on the right, by the way out, where its rider steps off)
+  st.a = 0;
+  const horseAngle = (i) => st.a + (i / SEATS.carousel) * Math.PI * 2;
+  st.left = (i) => homeLeft(0.3 - horseAngle(i), Math.PI * 2);
   const at = (i, t) => {
-    const a = t * 0.9 + (i / SEATS.carousel) * Math.PI * 2, depth = Math.sin(a);
+    const a = horseAngle(i), depth = Math.sin(a);
     const x = cx + Rr * 0.86 * Math.cos(a), base = FLOOR - 24 + depth * 10, bob = Math.sin(t * 2.4 + i * 1.7) * 9;
     return { x, y: base - 60 + bob, depth, facing: -Math.sin(a) >= 0 ? 1 : -1, scale: 1.05 + 0.25 * (depth + 1) / 2, base };
   };
   st.seat = (i, t) => { const p = at(i, t); return { x: p.x + p.facing * -2, y: p.y - 28 * p.scale, r: 0, s: 0.55 * p.scale, pose: 'hold' }; };
-  st.frame = (t) => {
+  st.frame = (t, dt, home) => {
+    st.a += travel(st, dt * 0.9, dt, home);
     const order = [];
     st.horses.forEach((hz, i) => {
       const p = at(i, t);
@@ -524,6 +556,7 @@ function drawTent(st) {
   mk('line', { x1: cx, y1: FLOOR - 196, x2: cx, y2: FLOOR - 222, stroke: '#5a3a22', 'stroke-width': 2 }, g);
   mk('path', { class: 'flag', d: `M${cx} ${FLOOR - 222}l20 6l-20 6z`, fill: '#e23b4b' }, g);
   st.seat = (i, t) => ({ x: cx - 1.5 * SEAT_GAP + (i % 4) * SEAT_GAP, y: FLOOR - 40 + Math.sin(t * 3 + i) * 2, r: 0, s: 0.55, pose: 'hold' });
+  st.left = () => 0;
   st.frame = () => {};
 }
 
@@ -695,10 +728,13 @@ function turnedLines(r, s) {
 function targetOf(t, now) {
   const p = t.p, s = sizeOf(p);
   if (p.where === 'riding' && p.seat !== null) { const st = rides.get(p.at); if (st) return { ...st.seat(p.seat, now / 1000), seated: true }; }
-  // On the way out: along the ride's exit path, as far as the world's seconds left in the stage say (drawing; the stage is the world's)
+  // On the way out: still in their seat while the ride brings it home (frame: travel), then along the ride's exit path, as far as the world's seconds
+  // left in the stage say (drawing; the stage is the world's). Somebody who stepped off at home walks to the path; one the page never saw seated is put on it.
   if (p.where === 'exiting') {
+    const a = t.aboard, st = a && !t.off && rides.get(a.ride);
+    if (st) return { ...st.seat(a.seat, now / 1000), seated: true };
     const e = exitPath(L.rides.get(p.at)), c = countdownOf(p), u = c ? Math.max(0, Math.min(1, 1 - c.left / c.total)) : 0;
-    return { x: e.x0 + (e.x1 - e.x0) * u, y: e.y0 + (e.y1 - e.y0) * u - headAbove(s), r: 0, s, pose: 'walk', seated: false, jump: true };
+    return { x: e.x0 + (e.x1 - e.x0) * u, y: e.y0 + (e.y1 - e.y0) * u - headAbove(s), r: 0, s, pose: 'walk', seated: false, jump: !t.aboard };
   }
   const counter = p.where === 'riding' ? null : counterOf(p);
   if (counter) return { x: counter.x, y: counter.y - headAbove(s), r: 0, s, pose: 'walk', seated: false };
@@ -978,11 +1014,11 @@ async function look() {
   const note = $('note');
   note.hidden = !plan.none;
   note.textContent = plan.none ? words('fair-none', { world: view.world?.Label ?? '', ride: classLabel(plan.terms.ride), vendor: classLabel(plan.terms.vendor) }) : '';
-  const keep = new Map([...rides].map(([id, st]) => [id, st.dist]));
+  const keep = new Map([...rides].map(([id, st]) => [id, { dist: st.dist, a: st.a }]));      // (where each ride has got to: a ride drawn again goes on from there)
   layout();
   if (relayout || !rides.size) drawStatic();
   else for (const r of plan.rides) { const st = rides.get(r.id); st.g.querySelector(':scope > title').textContent = describe(r.id); }
-  for (const [id, d] of keep) if (rides.get(id) && d !== undefined) rides.get(id).dist = d;
+  for (const [id, d] of keep) { const st = rides.get(id); if (!st) continue; if (d.dist !== undefined) st.dist = d.dist; if (d.a !== undefined) st.a = d.a; }
   for (const v of plan.vendors) { const el = svg.querySelector(`[data-vendor="${CSS.escape(v.id)}"] > title`); if (el) el.textContent = describe(v.id); }
   syncPeople(); carriedList(); noteRidden();
   Pick.sync((id) => things.has(id) || L.rides.has(id) || L.vendors.has(id));     // (one gone from the world is let go)
@@ -1021,7 +1057,23 @@ function frame(now) {
     const x = ((Number(c.dataset.x) + t * Number(c.dataset.speed)) % (L ? L.W + 160 : 1200)) - 80;
     c.setAttribute('transform', `translate(${x.toFixed(1)} ${c.dataset.y})`);
   }
-  for (const st of rides.values()) st.frame(mt);
+  // Who is still in a ride whose turn is on the way out: the ride brings the nearest of them home (travel), and they step off once it rests there.
+  const homeSeat = new Map();
+  for (const [, th] of things) {
+    const p = th.p;
+    if (!p) continue;
+    if (p.where === 'riding' && p.seat !== null) { th.aboard = { ride: p.at, seat: p.seat }; th.off = false; th.offAt = null; }
+    else if (!(p.where === 'exiting' && th.aboard?.ride === p.at)) th.aboard = null;
+    const a = th.aboard, st = a && rides.get(a.ride);
+    // (a ride resting at home waits there for a rider beside the one who stepped off whose own ride ends within HOLD_SECONDS: Max, boarded a check after
+    // his mother, steps off with her car still at the exit, not after it has gone round again)
+    if (st && p.where === 'riding' && st.resting && st.left(a.seat) === 0 && (countdownOf(p)?.left ?? Infinity) <= HOLD_SECONDS) { if (!homeSeat.has(a.ride)) homeSeat.set(a.ride, a.seat); continue; }
+    if (!st || p.where !== 'exiting' || th.off) continue;
+    if (st.left(a.seat) === 0) { if (th.offAt == null) th.offAt = mnow + STEP_OFF_MS; else if (mnow >= th.offAt) { th.off = true; continue; } }
+    const cur = homeSeat.get(a.ride);
+    if (cur === undefined || st.left(a.seat) < st.left(cur)) homeSeat.set(a.ride, a.seat);
+  }
+  for (const [id, st] of rides) { const home = homeSeat.get(id) ?? null; st.frame(mt, dt * pace(), home); st.resting = home !== null && st.left(home) === 0; }
   for (const [, th] of things) {
     if (!th.p || !L) continue;
     const want = targetOf(th, mnow);
@@ -1029,10 +1081,13 @@ function frame(now) {
     th.g.classList.toggle('seated', want.seated);
     let speed = 0;
     if (drag?.t !== th) {
-      if (th.hx === null) { th.hx = th.fresh ? 20 + ARCH_W / 2 : want.x; th.hy = th.fresh ? GREEN_TOP + 14 - headAbove(want.s) : want.y; th.s = want.s; th.fresh = false; }      // (a person newly drawn comes in through the gate)
-      // Turned away from a ride they were put on (dropped on its car, or in a seat): they stand beside it under their sign at once, never walking
-      // through the car and its riders to get there.
-      if (want.turned && th.hy + headAbove(th.s) < FENCE_Y - 10) { th.hx = want.x; th.hy = want.y; th.s = want.s; }
+      // (a person newly drawn comes in from the right of the green, the side the list of what is not drawn is on: owner, 2026-12-23, Gran "walks in from
+      // the left side, and it takes about 10 seconds. If we have her walk in from the right we can probably cut 3-4 seconds")
+      if (th.hx === null) { th.hx = th.fresh ? L.W - 30 : want.x; th.hy = th.fresh ? GREEN_TOP + 14 - headAbove(want.s) : want.y; th.s = want.s; th.fresh = false; }
+      // Dropped up on a ride (on its car, its track, a seat) and meant to stand on the ground (in its line, at its height board, beside it under a sign):
+      // they are there at once, never floating down through the sky and the ride to get there (owner, 2026-12-23: "When he steps up to the board, there
+      // is a glitch"). Somebody stepping off a ride that has come home walks down from it.
+      if (!want.seated && !th.aboard && th.hy + headAbove(th.s) < FLOOR + 20) { th.hx = want.x; th.hy = want.y; th.s = want.s; }
       // Off the ride and onto its way out: they step off at the exit at once, never walking back through the ride and over its name plate.
       if (want.jump && Math.hypot(want.x - th.hx, want.y - th.hy) > 40) { th.hx = want.x; th.hy = want.y; th.s = want.s; }
       const d = Math.hypot(want.x - th.hx, want.y - th.hy);
