@@ -5167,6 +5167,7 @@
       {"WorldTextId": "add-property-person", "Text": "another person or place", "Name": "add-property-person"},
       {"WorldTextId": "add-property-button", "Text": "Add property", "Name": "add-property-button"},
       {"WorldTextId": "add-property-done", "Text": "{name} is a property of the world now: every card can state it", "Name": "add-property-done"},
+      {"WorldTextId": "add-property-home-chosen", "Text": "{name} is a property of {home} now: this one is stated to be several kinds of thing ({classes}), and the first of them is its home. Every card can state it", "Name": "add-property-home-chosen"},
       {"WorldTextId": "add-property-formula", "Text": "worked out by a formula", "Name": "add-property-formula"},
       {"WorldTextId": "add-property-formula-box", "Text": "=, like {{heightCm}} + 10", "Name": "add-property-formula-box"},
       {"WorldTextId": "add-property-gives", "Text": "it gives", "Name": "add-property-gives"},

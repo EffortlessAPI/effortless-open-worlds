@@ -125,6 +125,17 @@
   const camel = (text) => text.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean).map((w, i) => (i ? w[0].toUpperCase() + w.slice(1) : w)).join('');
   // A value worked out by a formula is the world's own change for one (POST /api/world/edit { op: 'derive' }, as Discuss adds one): the formula is in
   // the ontology's own names, the platform writes it as the tables' formulas, and one it cannot compute is refused in its words.
+  // Where a property added on somebody's card lives: the class the world STATES them to be, taken up its subclass line to the top (a Plum tart is a
+  // Dessert, a kind of Dish: Dish). Stated to be several classes with different tops, the first by the classes' own order wins (`tops` lists them all,
+  // so the card can say which). Stated to be of none: the property is a column of Things, with no domain, and nothing is concluded from stating it.
+  function propertyHome(id) {
+    const byId = new Map(V.classes.map((c) => [c.id, c])), stated = new Set(V.isA.filter((m) => String(m.individual) === String(id) && m.stated).map((m) => m.class));
+    const topOf = (cid) => { const seen = new Set(); let c = byId.get(cid); while (c && !isBlank(c.subClassOf) && byId.has(c.subClassOf) && !seen.has(c.id)) { seen.add(c.id); c = byId.get(c.subClassOf); } return c?.id ?? cid; };
+    const tops = [...new Set(V.classes.filter((c) => stated.has(c.id)).map((c) => topOf(c.id)))];
+    const order = (cid) => V.classes.findIndex((c) => c.id === cid);
+    tops.sort((a, b) => order(a) - order(b));
+    return { home: tops[0] ?? 'Things', tops };
+  }
   async function addProperty(form) {
     const label = form.querySelector('input[type="text"]').value.trim(), type = form.querySelector('input[type="radio"]:checked').value;
     const id = form.closest('.person').dataset.id, name = camel(label);
@@ -138,11 +149,11 @@
         if (await edit([{ op: 'derive', label, formula, datatype: form.querySelector('[data-gives]').value }])) say(T('add-property-derived-done', { name: label }));
         return;
       }
-      const home = classesOf(id).some(({ c, state }) => c.ObjectClass === 'School' && state !== 'off') ? 'School' : 'Person';
+      const { home, tops } = propertyHome(id);
       await api('POST', '/api/concepts/edit', [{ op: 'addColumn', table: home, name, label, ...(type === 'link' ? { object: 'Things' } : { datatype: type }) }]);
       await load();
       await H.refresh();
-      say(T('add-property-done', { name: label }));
+      say(tops.length > 1 ? T('add-property-home-chosen', { name: label, home, classes: tops.join(', ') }) : T('add-property-done', { name: label }));
     } catch (e) { console.error(e); say(e.message, true); await load(); }
   }
   async function load() {
