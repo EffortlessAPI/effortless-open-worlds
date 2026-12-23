@@ -54,6 +54,8 @@ test('Town Hall: the mayor and a councillor in the chamber, the board with the w
     assert.equal(p.toBeElected, undefined, 'nobody knows how many votes it takes to win: no number is drawn or read');
     assert.deepEqual(await page.run('[...document.querySelectorAll(".board-count")].map((t) => t.dataset.count + ":" + t.textContent)'), ['Odile:2', 'June:1']);
     assert.equal(await page.run('document.querySelector(".board-tag[data-tag=Odile]").textContent'), 'LEADING');
+    assert.deepEqual(await page.run('[...document.querySelectorAll(".board-votes")].map((t) => t.dataset.votes + ":" + t.textContent)'), ['Odile:2 votes', 'June:1 vote'], 'under each name, the votes in words beside the tag: the board says it without a list opened');
+    assert.deepEqual(await page.run('[...document.querySelectorAll(".board-votes-from")].map((t) => t.dataset.votesFrom + ":" + t.textContent)'), ['Odile:from Ivo, Tomas', 'June:from Pia'], 'and whose votes they are');
     assert.ok(await page.run('!document.querySelector(".board-tag[data-tag=June]")'), 'June leads nothing');
     assert.ok(await page.run('!document.querySelector(".elected-ribbon") && !document.querySelector(".threshold")'), 'nobody is ELECTED yet, and no line marks a number to win');
     assert.match(await page.run('document.querySelector(".board-polls").textContent'), /POLLS CLOSE IN\s*1:00:00/, 'the board says how long until the polls close (the clock stands at two, the polls close at three)');
@@ -95,6 +97,10 @@ test('Town Hall: the mayor and a councillor in the chamber, the board with the w
     await page.until('window.townHall.plan().candidates.find((c) => c.id === "Odile").elected', 'Odile elected once the polls have closed');
     assert.deepEqual(await race(page), { Odile: [2, true, false, true], June: [1, false, false, false] });
     assert.ok(await page.run('!!document.querySelector(".board-row[data-candidate=Odile] .elected-ribbon")'), 'Odile\'s row says ELECTED');
+    // whoever is elected stands up, comes to the front of the steps and raises a glass; the others stay seated
+    await page.until('window.townHall.at("Odile").where === "steps"', 'the winner stands up and comes to the front');
+    assert.ok(await page.run('getComputedStyle(document.querySelector(".person[data-person=Odile] .glass")).display !== "none"'), 'the winner holds a glass');
+    assert.ok(await page.run('getComputedStyle(document.querySelector(".person[data-person=June] .glass")).display === "none"'), 'and nobody else does');
     assert.ok(await page.run('!document.querySelector(".board-tag.leading, .board-tag.tied")'), 'ELECTED replaces LEADING');
     assert.equal(await page.run('document.querySelector(".board-tag.lost[data-tag=June]")?.textContent'), 'LOST', 'and the other candidate has lost');
     assert.match(await page.run('document.querySelector(".board-polls").textContent'), /POLLS CLOSED/);
@@ -143,7 +149,7 @@ test('Town Hall: the mayor and a councillor in the chamber, the board with the w
     assert.equal(await page.run('document.querySelectorAll(".sidewalk.cleared").length'), 0, 'and no sidewalk is cleared');
     assert.equal(await page.run('document.querySelector(".board-tag.lost[data-tag=Odile]").textContent'), 'LOST');
     assert.equal(await page.run('document.querySelector(".elected-ribbon[data-tag=June]").textContent'), 'ELECTED');
-    assert.ok(await page.run('document.querySelectorAll("#layer-party .firework").length') >= 5, 'fireworks over the elected candidate');
+    assert.ok(await page.run('document.querySelectorAll("#layer-party .firework").length') >= 3, 'fireworks round the elected candidate (a few, close in)');
     assert.ok(await page.run('document.querySelectorAll("#layer-party .star-twinkle").length') >= 5, 'and stars about her');
     await clockAt(app, '2026-12-20T14:30:00Z');
     await new Promise((r) => setTimeout(r, 1600));

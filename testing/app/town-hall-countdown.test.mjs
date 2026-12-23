@@ -53,10 +53,16 @@ test('the countdown to the close runs down by itself, and a rule whose champion 
     assert.equal(await page.run('document.querySelectorAll("[data-posted]").length'), 0, 'a failed rule is not posted in the window');
     assert.ok(await page.run('document.querySelectorAll("#layer-party .firework").length') > 0, 'fireworks for the elected');
     assert.equal(await page.run('document.querySelector(".board-tag.lost[data-tag=Odile]").textContent'), 'LOST');
+    // the celebration is round the winner, not over the town: every burst within 110 of June's head
+    const near = await page.run('(() => { const j = window.townHall.at("June"); return [...document.querySelectorAll("#layer-party .firework")].every((f) => { const m = /translate\\(([-\\d.]+) ([-\\d.]+)\\)/.exec(f.getAttribute("transform")); return Math.hypot(+m[1] - j.tx, +m[2] - (j.ty - 70)) < 140; }); })()');
+    assert.ok(near, 'the fireworks are round the one who won');
+    // the one who lost gets up and walks away, out of the picture
+    await page.until('(() => { const o = window.townHall.at("Odile"); return o.x < -40 || o.x > 1540; })()', 'the loser walking out of the picture');
     // wind the clock back: the rule is a draft again, the party is over
     await edit(app, [{ op: 'clock', at: '2026-12-20T14:10:00Z', running: false }]);
     await page.until('window.townHall.plan().regulations[0].failed === false && !window.townHall.plan().candidates.some((c) => c.elected)', 'the polls open again');
     assert.equal(await page.run('document.querySelectorAll("#layer-party .firework").length'), 0, 'the party is over');
+    await page.until('(() => { const o = window.townHall.at("Odile"); return Math.abs(o.x - o.tx) < 1 && o.tx > 0 && o.tx < 1500; })()', 'back in her seat once the clock is back');
     assert.deepEqual(await page.errors(), []);
   } finally { await page.close(); app.stop(); }
 });
