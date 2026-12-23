@@ -93,7 +93,9 @@ export function kitchenPlan(view, bindings) {
   const touched = new Set([...view.links.flatMap((l) => [l.subject, l.object]), ...view.values.map((v) => v.individual)]);
   const newcomers = carried.filter((c) => !classes.has(c.id) && !touched.has(c.id)).map((c) => c.id);
   // A delivery waiting is carried too, with a due time and nothing else that makes it a supplier: dropped on what a dish needs, it brings that (it is a bakery that supplies it).
-  const waiting = carried.filter((c) => T.due && !classes.has(c.id) && valueOf(T.due, c.id)).map((c) => c.id);
+  // (the delivery clock's own classes (due soon, late, left) do not make it something else: a delivery near its time still waits to be dropped on what it brings)
+  const clockClass = new Set([T.soon, T.late, T.departed].filter(Boolean));
+  const waiting = carried.filter((c) => T.due && [...(classes.get(c.id) ?? [])].every((k) => clockClass.has(k)) && valueOf(T.due, c.id)).map((c) => c.id);
   const read = new Set(Object.values(T));
   const kinds = new Map();
   for (const f of [...view.links, ...view.values]) {

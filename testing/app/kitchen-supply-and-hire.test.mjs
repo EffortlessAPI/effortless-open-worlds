@@ -90,6 +90,25 @@ test('somebody new waits in the list, a free stove stands at the end of the line
   } finally { await page.close(); app.stop(); }
 });
 
+test('the same delivery dropped on the pantry jar whose supplier is not specified becomes a bakery that supplies it, and the line from its van to the jar is drawn', { timeout: 240000 }, async () => {
+  const app = await startApp({ port: 44066, env: { RULEBOOK_PATH: cornerKitchen() } });
+  const page = await openPage('http://127.0.0.1:44066/kitchen/');
+  await page.size(1920, 1080);
+  try {
+    await page.until('window.kitchen?.plan() && document.querySelectorAll(".dish").length === 3', 'the dishes');
+    await app.api('POST', '/api/world/edit', { ops: [{ op: 'unstate', subject: 'CrumbBakery', property: 'supplies', object: 'Pastry' }, { op: 'unstate', subject: 'CrumbBakery', property: 'isA', object: 'Bakery' }] });
+    // (ten minutes before its due time: inside its warning window, which is a class of its own and does not stop it waiting in the list)
+    await app.api('POST', '/api/world/edit', { ops: [{ op: 'clock', at: '2026-12-21T17:50:00Z', running: false }] });
+    for (let i = 0; i < 30 && !(await app.api('GET', '/api/world')).isA.some((m) => m.individual === 'CrumbBakery' && m.class === 'DueSoon'); i++) await new Promise((r) => setTimeout(r, 300));
+    assert.ok((await app.api('GET', '/api/world')).isA.some((m) => m.individual === 'CrumbBakery' && m.class === 'DueSoon'), 'the waiting delivery is in its warning window');
+    await page.until('window.kitchen.plan().waiting.join() === "CrumbBakery"', 'the bakery waiting in the list');
+    const face = await centre(page, '#carried [data-unknown=CrumbBakery]');
+    const jar = await centre(page, '.ingredient[data-ingredient=Pastry] .jar');
+    await page.drag(face[0], face[1], jar[0], jar[1], { steps: 16 });
+    await page.until('window.kitchen.plan().suppliers.some((s) => s.id === "CrumbBakery" && s.supplies.includes("Pastry"))', 'the bakery on the board, from the jar');
+  } finally { await page.close(); app.stop(); }
+});
+
 test('a delivery waiting in the list (a due time, nothing else) dropped on what a dish needs becomes a bakery that supplies it', { timeout: 240000 }, async () => {
   const app = await startApp({ port: 44065, env: { RULEBOOK_PATH: cornerKitchen() } });
   const page = await openPage('http://127.0.0.1:44065/kitchen/');
