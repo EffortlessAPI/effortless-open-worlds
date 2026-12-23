@@ -15019,6 +15019,18 @@ INSERT INTO world_texts (world_text_id, text)
 VALUES ('fair-ride-seconds-more', 'A longer ride') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
+VALUES ('fair-board-label', '{ride}''s height board, from {time}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('fair-board-lower', 'Lower the minimum by {n} cm, from now: a new height board; every turn already checked keeps the board it was checked against') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('fair-board-raise', 'Raise the minimum by {n} cm, from now: a new height board; every turn already checked keeps the board it was checked against') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('fair-board-post-title', '{ride}: the height board in force now. − and + put up a new one from now; the turns already checked keep theirs.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
 VALUES ('fair-countdown-title', '{person} is riding {ride}: {n} s to go') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
@@ -15488,6 +15500,21 @@ VALUES ('fair-board-transitive', 'transitive') ON CONFLICT (world_text_id) DO UP
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('fair-board-none', 'none yet') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('fair-board-boards', 'Height boards, in the order they went up') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('fair-board-board-from', 'in force from') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('fair-board-board-until', 'until') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('fair-board-board-limits', 'at least · at most (cm)') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('fair-board-checked-against', 'checked against (cm)') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 -- ----------------------------------------------------------------------------
 -- Engines: The execution engines the page can be computed by. Each is a build output of this rulebook.

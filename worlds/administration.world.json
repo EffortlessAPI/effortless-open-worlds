@@ -2832,7 +2832,7 @@
     [
       "Midway",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#minHeight"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#minHeightNow"
     ],
     [
       "Midway",
@@ -2867,7 +2867,7 @@
     [
       "Midway",
       "binds",
-      "minHeight=minHeight"
+      "minHeight=minHeightNow"
     ],
     [
       "Midway",
@@ -2877,7 +2877,7 @@
     [
       "Midway",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#maxHeight"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#maxHeightNow"
     ],
     [
       "Midway",
@@ -2887,7 +2887,67 @@
     [
       "Midway",
       "binds",
-      "maxHeight=maxHeight"
+      "maxHeight=maxHeightNow"
+    ],
+    [
+      "Midway",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#HeightBoard"
+    ],
+    [
+      "Midway",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#hasBoard"
+    ],
+    [
+      "Midway",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#minHeight"
+    ],
+    [
+      "Midway",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#maxHeight"
+    ],
+    [
+      "Midway",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#inForceFrom"
+    ],
+    [
+      "Midway",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#inForceUntil"
+    ],
+    [
+      "Midway",
+      "binds",
+      "board=HeightBoard"
+    ],
+    [
+      "Midway",
+      "binds",
+      "hasBoard=hasBoard"
+    ],
+    [
+      "Midway",
+      "binds",
+      "boardMin=minHeight"
+    ],
+    [
+      "Midway",
+      "binds",
+      "boardMax=maxHeight"
+    ],
+    [
+      "Midway",
+      "binds",
+      "boardFrom=inForceFrom"
+    ],
+    [
+      "Midway",
+      "binds",
+      "boardUntil=inForceUntil"
     ],
     [
       "Midway",
@@ -3233,6 +3293,26 @@
       "Turns",
       "binds",
       "checked=checkDoneAt"
+    ],
+    [
+      "Turns",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#rideMinCm"
+    ],
+    [
+      "Turns",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#rideMaxCm"
+    ],
+    [
+      "Turns",
+      "binds",
+      "checkedMin=rideMinCm"
+    ],
+    [
+      "Turns",
+      "binds",
+      "checkedMax=rideMaxCm"
     ],
     [
       "Turns",

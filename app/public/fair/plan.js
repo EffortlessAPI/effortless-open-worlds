@@ -4,8 +4,10 @@
 // and which links hold, and every value of a turn, are the world's answer, read as they are.
 //
 //   Midway      a ride (ride), drawn as what it most specifically is (a wheel, a coaster, a carousel, or a plain ride tent), with its height board at the
-//               front of its line (minHeight, maxHeight), its timings (qualifySeconds, rideSeconds, exitSeconds), and a BUSY sign while it is of the busy
-//               class (busy); the fairground (park) is the fair itself, drawn as its gate
+//               front of its line at the limits in force now (minHeight, maxHeight: the ride's own values, worked out from its boards), its timings
+//               (qualifySeconds, rideSeconds, exitSeconds), and a BUSY sign while it is of the busy class (busy); the fairground (park) is the fair itself,
+//               drawn as its gate. A ride's height boards (board, hasBoard) are its history of limits, each with its own (boardMin, boardMax) and when it
+//               is in force (boardFrom, boardUntil): drawn as the ride's post (the one in force now is what the post shows), listed on the dashboard
 //   Turns       a go on a ride (turn): whose it is (of), on which ride (on), and the stage the world says it is in, a class each (queuing, qualifying,
 //               riding, exiting, done, turnedAway), with the seconds left in that stage (left) and how long the stage lasts (length). A person stands
 //               where their turn is: in the ride's line in the order of the turns ahead (ahead), at its height board being measured, in a seat, on the
@@ -33,12 +35,13 @@ export function fairPlan(view, bindings) {
   const T = {
     ride: term('Midway', 'ride'), wheel: term('Midway', 'wheel'), coaster: term('Midway', 'coaster'), carousel: term('Midway', 'carousel'),
     riders: term('Midway', 'riders'), minHeight: term('Midway', 'minHeight'), busy: term('Midway', 'busy'), park: term('Midway', 'park'),
-    maxHeight: term('Midway', 'maxHeight'), rideSeconds: term('Midway', 'rideSeconds'), qualifySeconds: term('Midway', 'qualifySeconds'), exitSeconds: term('Midway', 'exitSeconds'),
+    maxHeight: term('Midway', 'maxHeight'), board: term('Midway', 'board'), hasBoard: term('Midway', 'hasBoard'), boardMin: term('Midway', 'boardMin'),
+    boardMax: term('Midway', 'boardMax'), boardFrom: term('Midway', 'boardFrom'), boardUntil: term('Midway', 'boardUntil'), rideSeconds: term('Midway', 'rideSeconds'), qualifySeconds: term('Midway', 'qualifySeconds'), exitSeconds: term('Midway', 'exitSeconds'),
     turn: term('Turns', 'turn'), of: term('Turns', 'of'), on: term('Turns', 'on'), behind: term('Turns', 'behind'), joined: term('Turns', 'joined'), ahead: term('Turns', 'ahead'),
     stage: term('Turns', 'stage'), left: term('Turns', 'left'), length: term('Turns', 'length'), front: term('Turns', 'front'), checked: term('Turns', 'checked'),
     ends: term('Turns', 'ends'), out: term('Turns', 'out'), queuing: term('Turns', 'queuing'), qualifying: term('Turns', 'qualifying'), riding: term('Turns', 'riding'),
     exiting: term('Turns', 'exiting'), done: term('Turns', 'done'), turnedAway: term('Turns', 'turnedAway'), tooShort: term('Turns', 'tooShort'), tooTall: term('Turns', 'tooTall'),
-    noTime: term('Turns', 'noTime'),
+    noTime: term('Turns', 'noTime'), checkedMin: term('Turns', 'checkedMin'), checkedMax: term('Turns', 'checkedMax'),
     vendor: term('Concession', 'vendor'), hotdog: term('Concession', 'hotdog'), candy: term('Concession', 'candy'), boughtFrom: term('Concession', 'boughtFrom'),
     queuesFor: term('RideQueue', 'queuesFor'), watches: term('Onlookers', 'watches'),
     person: term('Fairgoer', 'person'), isWith: term('Fairgoer', 'isWith'), height: term('Fairgoer', 'height'), rides: term('Fairgoer', 'rides'), thrill: term('Fairgoer', 'thrill'),
@@ -54,13 +57,19 @@ export function fairPlan(view, bindings) {
   const objects = (property, subject) => view.links.filter((l) => l.property === property && l.subject === subject).map((l) => l.object);
   const valueOf = (property, id) => { const v = view.values.filter((x) => x.property === property && x.individual === id); return v.length ? v[v.length - 1].value : null; };
   const number = (v) => (v === null || v === undefined || v === '' || !Number.isFinite(Number(v)) ? null : Number(v));
+  const instantOf = (v) => { const ms = Date.parse(String(v ?? '').replace(' ', 'T')); return Number.isFinite(ms) ? ms : -Infinity; };     // (for the order of a list)
   const face = (id) => ({ id, label: who.get(id).label ?? id, image: who.get(id).image ?? null });
 
   const park = claim(T.park)[0] ?? null;
+  // A ride's height boards are drawn as its post (they are the ride's, as its turns are): each with its limits and the moments the world was told.
+  const boardIds = claim(T.board);
+  const boardOf = (id) => ({ id, label: who.get(id).label ?? id, min: number(valueOf(T.boardMin, id)), max: number(valueOf(T.boardMax, id)),
+    from: valueOf(T.boardFrom, id), until: valueOf(T.boardUntil, id) });
   const rides = claim(T.ride).map((id) => ({ ...face(id), kind: is(id, T.wheel) ? 'wheel' : is(id, T.coaster) ? 'coaster' : is(id, T.carousel) ? 'carousel' : 'ride',
     minHeight: number(valueOf(T.minHeight, id)), maxHeight: number(valueOf(T.maxHeight, id)), rideSeconds: number(valueOf(T.rideSeconds, id)),
     qualifySeconds: number(valueOf(T.qualifySeconds, id)), exitSeconds: number(valueOf(T.exitSeconds, id)),
-    busy: is(id, T.busy), riders: [], queue: [], check: [], exiting: [], watchers: [], tooShort: [], tooTall: [], noTime: [] }));
+    busy: is(id, T.busy), boards: objects(T.hasBoard, id).filter((b) => boardIds.includes(b)).map(boardOf).sort((a, b) => instantOf(a.from) - instantOf(b.from) || a.id.localeCompare(b.id)),
+    riders: [], queue: [], check: [], exiting: [], watchers: [], tooShort: [], tooTall: [], noTime: [] }));
   const vendors = claim(T.vendor).map((id) => ({ ...face(id), kind: is(id, T.hotdog) ? 'hotdog' : is(id, T.candy) ? 'candy' : 'vendor', queue: [], customers: [] }));
   const ride = new Map(rides.map((r) => [r.id, r])), vendor = new Map(vendors.map((v) => [v.id, v]));
   // The turns: each with its stage (the class the world says it is of), its values as the world gives them, and whose and on which ride.

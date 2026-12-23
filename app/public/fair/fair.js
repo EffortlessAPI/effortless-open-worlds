@@ -237,7 +237,7 @@ function drawRide(r, s) {
   for (let x = s.x + 46; x <= s.x + s.w - 6; x += 24) mk('rect', { x: x - 2, y: FLOOR + 8, width: 4, height: 28, rx: 1.5, fill: '#fff', stroke: '#b7c0c8', 'stroke-width': 0.8 }, fence);
   plate(g, s.x + s.w / 2, FLOOR + 22, r.label);
   pencil(g, { x: s.x + s.w - 16, y: FLOOR - 4, label: r.label, open: (el) => Card.show(r.id, el) });
-  if (r.minHeight || r.maxHeight) heightBoard(g, s.x + 24, r.minHeight, r.maxHeight);
+  if (r.minHeight || r.maxHeight || r.boards.length) boardSteps(r, heightBoard(g, s.x + 24, r.minHeight, r.maxHeight));
   // the lamp and the measuring bar of the height check, beside the board (paintChecks lights them)
   const lamp = mk('g', { class: 'check-lamp', 'data-check': r.id, 'data-state': 'idle' }, layers.front);
   mk('rect', { class: 'check-bar', x: s.x + 34, y: QUEUE_Y - 120, width: 34, height: 4, rx: 2 }, lamp);
@@ -308,6 +308,7 @@ async function setSeconds(ride, n) { await edit([{ op: 'state', subject: ride, p
 // up, where the world gives a most height too.
 function heightBoard(parent, x, cm, most) {
   const g = mk('g', { class: 'height-board', transform: `translate(${x} ${QUEUE_Y})` }, parent);
+  g.dataset.cm = String(cm ?? '');
   const hand = cm ? -cm * CM : null, cap = most ? -most * CM : null, top = Math.min(hand ?? 0, cap ?? 0);     // the board's sign is over the highest mark
   mk('rect', { x: -3.5, y: top - 70, width: 7, height: -top + 70, fill: '#a0703f', stroke: '#6b4a2b', 'stroke-width': 1 }, g);
   for (let c = 20; c < (cm || most); c += 20) mk('line', { x1: -3.5, x2: 1, y1: -c * CM, y2: -c * CM, stroke: '#3e2a17', 'stroke-width': 1 }, g);
@@ -327,6 +328,44 @@ function heightBoard(parent, x, cm, most) {
     mk('line', { x1: -10, x2: 14, y1: cap, y2: cap, stroke: '#b3261e', 'stroke-width': 3, 'stroke-linecap': 'round' }, g);
     const m = mk('text', { class: 'max', x: 17, y: cap + 3.5 }, g); m.textContent = words('fair-max', { n: most });
   }
+  return { g, top };
+}
+
+// The height board's − and +: the ride's minimum changed from the world's now, said as what it is (owner, 2026-12-22, option A: "the board's changes are
+// facts with a time"). A new board goes up, in force from now, with the new minimum and the maximum in force now; and every board of the ride that says no
+// end is in force until now. One change. A turn already checked keeps the board it was checked against (the world works out which, at its check), so
+// lowering the Comet's minimum never puts Max, turned away at 15:00, on the ride he never rode. notes/the-fair-turns-and-its-board.md.
+const BOARD_STEP = 10;
+function boardSteps(r, { g, top }) {
+  g.dataset.board = r.id;
+  mk('title', {}, g).textContent = words('fair-board-post-title', { ride: r.label });
+  for (const [dx, sign, key] of [[-44, '−', 'lower'], [44, '+', 'raise']]) {
+    const b = mk('g', { class: `step ${key}`, 'data-board-step': key, transform: `translate(${dx} ${top - 40})` }, g);
+    mk('circle', { r: 10 }, b); const x = mk('text', { y: 4.5 }, b); x.textContent = sign;
+    mk('title', {}, b).textContent = words(`fair-board-${key}`, { n: BOARD_STEP });
+    b.addEventListener('pointerdown', (e) => e.stopPropagation());
+    b.addEventListener('click', (e) => {
+      e.stopPropagation();
+      newBoard(r, (r.minHeight ?? 0) + (key === 'raise' ? BOARD_STEP : -BOARD_STEP)).catch((err) => { console.error(err); say(err.message); });
+    });
+  }
+}
+async function newBoard(r, least) {
+  const T = plan.terms, now = worldNow();
+  if (!now) throw new Error(words('fair-board-post-title', { ride: r.label }));
+  const base = words('fair-board-label', { ride: r.label, time: now.slice(11, 19) });
+  let label = base;
+  for (let n = 2; view.individuals.some((i) => i.label === label); n += 1) label = `${base} (${n})`;
+  const open = r.boards.filter((b) => b.until == null || b.until === '');                 // (the boards that say no end)
+  await edit([
+    { op: 'join', label },
+    { op: 'state', subjectNamed: label, property: 'isA', object: T.board },
+    { op: 'state', subject: r.id, property: T.hasBoard, objectNamed: label },
+    { op: 'state', subjectNamed: label, property: T.boardFrom, value: now },
+    ...(least > 0 ? [{ op: 'state', subjectNamed: label, property: T.boardMin, value: least }] : []),
+    ...(r.maxHeight ? [{ op: 'state', subjectNamed: label, property: T.boardMax, value: r.maxHeight }] : []),
+    ...open.map((b) => ({ op: 'state', subject: b.id, property: T.boardUntil, value: now })),
+  ]);
 }
 
 function drawWheel(st, r) {
@@ -929,7 +968,7 @@ async function look() {
   if (key === seen) return;
   Bar.lookAgain();                                   // (the world changed: the bar's counts and who could join with it)
   notesInto(document.querySelector('main'), view, { words, onPick: (id) => Pick.pick(id) });      // (what the world holds, in words, under the picture: widgets/notes.js)
-  const drawn = (q) => [q.rides.map((r) => [r.id, r.kind, r.label, r.minHeight, r.maxHeight, r.rideSeconds, r.busy, r.tooShort, r.tooTall, r.noTime]), q.vendors.map((v) => [v.id, v.kind, v.label])];
+  const drawn = (q) => [q.rides.map((r) => [r.id, r.kind, r.label, r.minHeight, r.maxHeight, r.boards.length, r.rideSeconds, r.busy, r.tooShort, r.tooTall, r.noTime]), q.vendors.map((v) => [v.id, v.kind, v.label])];
   const relayout = !plan || JSON.stringify([...drawn(p), view.world?.Label]) !== JSON.stringify([...drawn(plan), plan.world]);
   seen = key; plan = p; plan.world = view.world?.Label;
   $('title').textContent = words('fair-title');

@@ -49,6 +49,10 @@ h1 { margin: 0; font-size: 1.35rem; }
 
 /* Heights: the most height on the board, and the line of whoever the world says is too short or too tall, under its sign. */
 .height-board .max { font: 900 10px Figtree, system-ui, sans-serif; fill: #b3261e; paint-order: stroke; stroke: #fffdf5; stroke-width: 3px; }
+.height-board .step { cursor: pointer; }
+.height-board .step circle { fill: #ffd23f; stroke: #1c2a3a; stroke-width: 1.4; }
+.height-board .step:hover circle { fill: #fff3c4; }
+.height-board .step text { font: 900 14px Figtree, system-ui, sans-serif; fill: #1c2a3a; text-anchor: middle; pointer-events: none; }
 .turned-sign rect { fill: #b3261e; stroke: #5a0f0b; stroke-width: 2; }
 .turned-sign.tall rect { fill: #7a3fb0; stroke: #3b1460; }
 .turned-sign.no-start rect { fill: #c76a00; stroke: #6b3900; }

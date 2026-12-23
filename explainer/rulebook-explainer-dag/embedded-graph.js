@@ -5568,6 +5568,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"WorldTextId": "fair-ride-seconds-title", "Text": "A ride on {ride} lasts {n} seconds: the ride's own setting. − and + change it.", "Name": "fair-ride-seconds-title"},
       {"WorldTextId": "fair-ride-seconds-less", "Text": "A shorter ride", "Name": "fair-ride-seconds-less"},
       {"WorldTextId": "fair-ride-seconds-more", "Text": "A longer ride", "Name": "fair-ride-seconds-more"},
+      {"WorldTextId": "fair-board-label", "Text": "{ride}'s height board, from {time}", "Name": "fair-board-label"},
+      {"WorldTextId": "fair-board-lower", "Text": "Lower the minimum by {n} cm, from now: a new height board; every turn already checked keeps the board it was checked against", "Name": "fair-board-lower"},
+      {"WorldTextId": "fair-board-raise", "Text": "Raise the minimum by {n} cm, from now: a new height board; every turn already checked keeps the board it was checked against", "Name": "fair-board-raise"},
+      {"WorldTextId": "fair-board-post-title", "Text": "{ride}: the height board in force now. − and + put up a new one from now; the turns already checked keep theirs.", "Name": "fair-board-post-title"},
       {"WorldTextId": "fair-countdown-title", "Text": "{person} is riding {ride}: {n} s to go", "Name": "fair-countdown-title"},
       {"WorldTextId": "fair-rode", "Text": "Rode {ride} ✓", "Name": "fair-rode"},
       {"WorldTextId": "fair-ridden", "Text": "Has ridden", "Name": "fair-ridden"},
@@ -5724,7 +5728,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"WorldTextId": "fair-board-chain", "Text": "{first}, then {second}", "Name": "fair-board-chain"},
       {"WorldTextId": "fair-board-symmetric", "Text": "symmetric", "Name": "fair-board-symmetric"},
       {"WorldTextId": "fair-board-transitive", "Text": "transitive", "Name": "fair-board-transitive"},
-      {"WorldTextId": "fair-board-none", "Text": "none yet", "Name": "fair-board-none"}
+      {"WorldTextId": "fair-board-none", "Text": "none yet", "Name": "fair-board-none"},
+      {"WorldTextId": "fair-board-boards", "Text": "Height boards, in the order they went up", "Name": "fair-board-boards"},
+      {"WorldTextId": "fair-board-board-from", "Text": "in force from", "Name": "fair-board-board-from"},
+      {"WorldTextId": "fair-board-board-until", "Text": "until", "Name": "fair-board-board-until"},
+      {"WorldTextId": "fair-board-board-limits", "Text": "at least · at most (cm)", "Name": "fair-board-board-limits"},
+      {"WorldTextId": "fair-board-checked-against", "Text": "checked against (cm)", "Name": "fair-board-checked-against"}
     ]
   },
   "Engines": {
@@ -89116,4 +89125,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Worlds": "world"
     }
   }
-}, stamp: "1a63e99d85b5a5d2" };
+}, stamp: "c1ced21fd847ac8e" };

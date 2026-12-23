@@ -74,6 +74,17 @@ export function makeBoard({ root, words, onPick }) {
     return `<section class="rides"><h2>${esc(words('fair-board-rides'))}</h2><table>${head}${rows}</table></section>`;
   }
 
+  // Each ride's height boards, in the order they went up: when each was in force from and until (what the world was told), and its limits. The limits
+  // a turn was checked against are the turn's own values (the dossier's), worked out by the world from the board in force at its check.
+  function boards() {
+    const rows = plan.rides.filter((r) => r.boards.length).flatMap((r) => r.boards.map((b, k) => `<tr data-board="${esc(b.id)}" data-board-of="${esc(r.id)}" class="${plan.picked === b.id ? 'picked' : ''}">
+      <td>${k === 0 ? pickable(r.id) : ''}</td><td>${pickable(b.id)}</td><td>${cell(b.id, T().boardFrom)}</td><td>${cell(b.id, T().boardUntil)}</td>
+      <td>${cell(b.id, T().boardMin)} · ${cell(b.id, T().boardMax)}</td></tr>`)).join('');
+    if (!rows) return '';
+    return `<section class="boards"><h2>${esc(words('fair-board-boards'))}</h2><table><tr><th>${esc(words('fair-board-ride'))}</th><th></th><th>${esc(words('fair-board-board-from'))}</th>
+      <th>${esc(words('fair-board-board-until'))}</th><th>${esc(words('fair-board-board-limits'))}</th></tr>${rows}</table></section>`;
+  }
+
   function stands() {
     const rows = plan.vendors.map((v) => `<tr data-vendor="${esc(v.id)}"><td>${pickable(v.id)}</td><td class="chain">${chainOf(v.id)}</td><td>${prop('sales') ? cell(v.id, 'sales') : ''}</td><td>${v.customers.map((id) => pickable(id)).join(', ') || esc(words('fair-board-none'))}</td></tr>`).join('');
     return `<section class="stands"><h2>${esc(words('fair-board-stands'))}</h2><table><tr><th></th><th>${esc(words('fair-board-kind'))}</th><th>${esc(label('sales'))}</th><th>${esc(words('fair-board-bought'))}</th></tr>${rows}</table></section>`;
@@ -97,10 +108,11 @@ export function makeBoard({ root, words, onPick }) {
     const turns = (p?.turns ?? []).slice().reverse().map((t) => `<tr data-turn="${esc(t.id)}" class="${plan.picked === t.id ? 'picked' : ''}"><td>${pickable(t.id, name(t.on))}</td>
       <td><span class="stage" data-stage="${esc(t.stage ?? '')}">${esc(t.stage ? words(`fair-stage-${t.stage}`) : words('fair-no-time'))}</span>${t.left ? ` <span class="left" data-countdown="${esc(t.id)}" data-left="${esc(t.left)}">${esc(clockText(t.left))}</span>` : ''}</td>
       <td>${[T().joined, T().front, T().checked, T().ends, T().out].map((x, k) => (away(t) && k > 2 ? '–' : cell(t.id, x))).join(' · ')}</td>
+      <td>${cell(t.id, T().checkedMin)} · ${cell(t.id, T().checkedMax)}</td>
       <td>${['queueSeconds', 'checkSeconds', 'turnRideSeconds', 'turnExitSeconds', 'wholeTurnSeconds'].filter((x) => prop(x)).map((x) => (away(t) && /Ride|Exit/.test(x) ? '–' : cell(t.id, x))).join(' · ')}</td></tr>`).join('');
     return `<section class="dossier" data-person="${esc(id)}"><h2>${esc(words('fair-board-person', { person: name(id) }))}</h2>
       <ul class="facts">${facts.join('')}</ul>${derived.length ? `<ul class="derived">${derived.join('')}</ul>` : ''}
-      <h3>${esc(words('fair-board-their-turns'))}</h3><table class="turns"><tr><th>${esc(words('fair-board-ride'))}</th><th>${esc(words('fair-board-turn-stage'))}</th><th>${esc(words('fair-board-turn-times'))}</th><th>${esc(words('fair-board-turn-seconds'))}</th></tr>${turns || `<tr><td colspan="4">${esc(words('fair-board-none'))}</td></tr>`}</table></section>`;
+      <h3>${esc(words('fair-board-their-turns'))}</h3><table class="turns"><tr><th>${esc(words('fair-board-ride'))}</th><th>${esc(words('fair-board-turn-stage'))}</th><th>${esc(words('fair-board-turn-times'))}</th><th>${esc(words('fair-board-checked-against'))}</th><th>${esc(words('fair-board-turn-seconds'))}</th></tr>${turns || `<tr><td colspan="5">${esc(words('fair-board-none'))}</td></tr>`}</table></section>`;
   }
 
   // The machinery: the classes as a tree with their member counts, the kinds of fact with how they follow from each other, the defined classes, the
@@ -140,7 +152,7 @@ export function makeBoard({ root, words, onPick }) {
   return {
     render(v, p, picked) {
       view = v; plan = { ...p, picked }; lookedAt = Date.now();
-      root.innerHTML = `${park()}<div class="middle"><div>${ridesTable()}${stands()}</div>${dossier()}</div>${machinery()}`;
+      root.innerHTML = `${park()}<div class="middle"><div>${ridesTable()}${boards()}${stands()}</div>${dossier()}</div>${machinery()}`;
     },
     // Between two looks a turn's seconds left go down at the clock's speed (drawing only, as the picture's rings do).
     tick() {

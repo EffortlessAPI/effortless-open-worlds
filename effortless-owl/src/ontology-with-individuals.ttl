@@ -48802,6 +48802,26 @@ effortless-open-worlds:fair-ride-seconds-more a owl:NamedIndividual , effortless
     effortless-open-worlds:worldTextId "fair-ride-seconds-more" ;
     effortless-open-worlds:text "A longer ride" .
 
+effortless-open-worlds:fair-board-label a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
+    erb:key "fair-board-label" ;
+    effortless-open-worlds:worldTextId "fair-board-label" ;
+    effortless-open-worlds:text "{ride}'s height board, from {time}" .
+
+effortless-open-worlds:fair-board-lower a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
+    erb:key "fair-board-lower" ;
+    effortless-open-worlds:worldTextId "fair-board-lower" ;
+    effortless-open-worlds:text "Lower the minimum by {n} cm, from now: a new height board; every turn already checked keeps the board it was checked against" .
+
+effortless-open-worlds:fair-board-raise a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
+    erb:key "fair-board-raise" ;
+    effortless-open-worlds:worldTextId "fair-board-raise" ;
+    effortless-open-worlds:text "Raise the minimum by {n} cm, from now: a new height board; every turn already checked keeps the board it was checked against" .
+
+effortless-open-worlds:fair-board-post-title a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
+    erb:key "fair-board-post-title" ;
+    effortless-open-worlds:worldTextId "fair-board-post-title" ;
+    effortless-open-worlds:text "{ride}: the height board in force now. − and + put up a new one from now; the turns already checked keep theirs." .
+
 effortless-open-worlds:fair-countdown-title a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "fair-countdown-title" ;
     effortless-open-worlds:worldTextId "fair-countdown-title" ;
@@ -49586,3 +49606,28 @@ effortless-open-worlds:fair-board-none a owl:NamedIndividual , effortless-open-w
     erb:key "fair-board-none" ;
     effortless-open-worlds:worldTextId "fair-board-none" ;
     effortless-open-worlds:text "none yet" .
+
+effortless-open-worlds:fair-board-boards a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
+    erb:key "fair-board-boards" ;
+    effortless-open-worlds:worldTextId "fair-board-boards" ;
+    effortless-open-worlds:text "Height boards, in the order they went up" .
+
+effortless-open-worlds:fair-board-board-from a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
+    erb:key "fair-board-board-from" ;
+    effortless-open-worlds:worldTextId "fair-board-board-from" ;
+    effortless-open-worlds:text "in force from" .
+
+effortless-open-worlds:fair-board-board-until a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
+    erb:key "fair-board-board-until" ;
+    effortless-open-worlds:worldTextId "fair-board-board-until" ;
+    effortless-open-worlds:text "until" .
+
+effortless-open-worlds:fair-board-board-limits a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
+    erb:key "fair-board-board-limits" ;
+    effortless-open-worlds:worldTextId "fair-board-board-limits" ;
+    effortless-open-worlds:text "at least · at most (cm)" .
+
+effortless-open-worlds:fair-board-checked-against a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
+    erb:key "fair-board-checked-against" ;
+    effortless-open-worlds:worldTextId "fair-board-checked-against" ;
+    effortless-open-worlds:text "checked against (cm)" .

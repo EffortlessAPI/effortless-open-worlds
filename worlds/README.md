@@ -111,6 +111,7 @@ of it is refused). The formula is the rulebook's formula language (`IF`, `AND`, 
 | `{{isRiding.rideSeconds}}` | the number at the other end of one of its links (a link read its own way; an inverse by its own id): blank when no link of the kind, or several, reach one |
 | `SUM({{link.value}})`, `MIN(...)`, `MAX(...)` | over every link of the kind that holds (SUM of none is 0; MIN and MAX of none are blank) |
 | `COUNT({{link}})` | how many links of the kind hold |
+| `SUM({{link.value}}, {{link.when}} <= {{mine}})`, `COUNT({{link}}, {{link.when}} > NOW())` | only the links whose far end meets each condition: a value there (of the same link) compared (`<`, `<=`, `>`, `>=`, `=`) with the individual's own value, the world's now or a number; times with times, numbers with numbers, and a blank meets none |
 | `NOW()` | the world's now, from its own clock: never the time outside it (`TODAY()` is refused: write `NOW()`) |
 
 A value is blank while any value it reads is blank (an unknown start has no end), except a SUM or a COUNT, which read
@@ -118,7 +119,10 @@ the facts in hand (so a ride's own number read along one link is `SUM({{isTurnOn
 none). A value with a `"domain"` is worked out for the members of that class only, and never makes anything one. A
 defined class can read it (`"OnProperty": "stage", "HasValue": "riding"`), so whoever has it is concluded, and follows
 the clock: the Family Fair's turn works out when it reaches the front of its line, when its height check, its ride and
-its way out end, the stage it is in now and the seconds left in it, and concludes a class for each stage. Stop the clock
+its way out end, the stage it is in now and the seconds left in it, and concludes a class for each stage. A ride's limits are its
+height boards, each in force from a moment (and until the next went up), and a turn's limits are the board in force at
+its own check: `SUM({{hasRideBoard.minHeight}}, {{hasRideBoard.inForceFrom}} <= {{checkDoneAt}}) - SUM({{hasRideBoard.minHeight}},
+{{hasRideBoard.inForceUntil}} <= {{checkDoneAt}})`, so a board put up later never changes a turn already checked. Stop the clock
 and every turn stands in its stage, speed it up and they move faster, wind it back and a rider is on the ride again.
 
 ### A chain through a class

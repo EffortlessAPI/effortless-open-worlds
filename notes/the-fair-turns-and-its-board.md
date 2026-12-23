@@ -421,7 +421,7 @@ rule for what typing "15:00:10" states (open question). The drop's name for a tu
 right; the tests' helper `turnLabel` was the one writing ids and instants, and now names a turn as the drop does. Tests: `card-turn-workings`,
 `fair-turn-name`.
 
-## A ride's height limits have a history (design, 2026-12-22; waits on a publish of rulebook-to-ontology)
+## A ride's height limits have a history (design 2026-12-22, built 2026-12-23)
 
 Found filming the Max film: a turn's "too short" was worked out from the ride's `minHeight` as it is NOW. Max's 15:00 turn on the Comet
 was turned away (104 against 120); when the Comet's minimum was changed to 100 later, the same turn became "done", "Max has ridden the
@@ -478,6 +478,15 @@ gesture (the ride's own minimum restated) Max's first turn becomes `done`; with 
 board world it passes on all three engines (verified 2026-12-22, not yet committed: it waits on the publish). Then
 `fair-board-gesture.test.mjs` (browser: the card's minimum states a new board, the post draws 100), and every Fair test again.
 
-Question for the owner: **the Fair's opening is no longer step by step** (14 individuals past 12). The other way keeps 11: the ride
-states its opening limits as today, and a board is only a later change (`rideMinCm` = the board in force if one has begun by the check,
-else the ride's own); it is one more formula, and editing the ride's own minimum on its card would still rewrite the past.
+The owner said yes to the publish and to 14 individuals (the Fair is reasoned from its tables from the opening).
+
+**As built (2026-12-23).** rulebook-to-ontology v2026.12.23.0009 (ontology-to-rulebook v2026.12.23.0012 pinned to it); `app/platform/` from
+it. What differs from the design above: the gesture is the height post's **−** and **+** (10 cm a press), not the ride's card: the card
+shows the ride's `minHeightNow` as a worked-out value, which nobody states. Each press is one change; the boards of the ride that say no
+end are the ones closed (`inForceUntil` now), so two presses in one second leave a board in force for no time, which the history shows as
+it was. A board is named "{ride}'s height board, from {time}" (`fair-board-label`), with " (2)" after a name already taken. The catalog
+binds the Midway's `minHeight` and `maxHeight` to `minHeightNow` and `maxHeightNow` (what the post draws), and its new roles `board`,
+`hasBoard`, `boardMin`, `boardMax`, `boardFrom`, `boardUntil`; the Turns widget's `checkedMin` and `checkedMax` are `rideMinCm` and
+`rideMaxCm`. The plan claims a ride's boards (drawn as its post, never listed as not drawn). The Dashboard has a section "Height boards,
+in the order they went up" (ride, board, in force from, until, at least · at most), and a turn's row in "Their turns" says what it was
+checked against. Tests: `fair-board-history` (three engines), `fair-board-gesture` (browser, two presses of −).
