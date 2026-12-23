@@ -182,6 +182,7 @@
         "RecordKind": "https://example.org/effortless-open-worlds#recordKind",
         "RecordOrder": "https://example.org/effortless-open-worlds#recordOrder",
         "ValueFormula": "https://example.org/effortless-open-worlds#valueFormula",
+        "IsAWorking": "https://example.org/effortless-open-worlds#isAWorking",
         "Name": "https://example.org/effortless-open-worlds#name"
       }
     },

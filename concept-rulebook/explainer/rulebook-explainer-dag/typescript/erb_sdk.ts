@@ -870,6 +870,8 @@ export interface ERBTablesRow {
   record_order: number | null;
   /** For a property: A derived value: the formula that works out an individual's value of this property, in the ontology's own names: {{a value}} of the individual itself, {{a link.a value}} at the other end of one of its links, SUM, MIN, MAX({{a link.a value}}), COUNT({{a link}}), and NOW(), the world's own clock. Blank for a property whose values are stated. The platform writes it as the formulas of the world's tables (rulebook-to-ontology, reasoning.py) and carries it in OWL as erb:valueFormula; nobody states a value of it. */
   value_formula: string | null;
+  /** For a property: True for a helper value that only the world's own arithmetic reads (a unit a ride adds up, a seconds count another formula builds on): a person reading an individual's card does not need it, so the card folds it behind its "another kind of fact" row. The Dashboard and the tables still hold and show every value. */
+  is_a_working: boolean | null;
   /** The property that reads this one backwards (OWL inverseOf): when A has this link to B, the inverse rule concludes that B has that one to A. Names a property: a property's table, or a column that is a property. */
   inverse_of: string | null;
   /** The broader properties this one implies (RDFS subPropertyOf): when A has this link to B, the subproperty rule concludes that A has each of those to B. Several are separated by ', '. */
@@ -909,6 +911,7 @@ const eRBTablesFieldTypes: Record<string, FieldType> = {
   record_kind: "*string",
   record_order: "*int",
   value_formula: "*string",
+  is_a_working: "*bool",
   inverse_of: "*string",
   sub_property_of: "*string",
   chain_first: "*string",
@@ -978,6 +981,8 @@ export interface ERBFieldsRow {
   record_order: number | null;
   /** For a property: A derived value: the formula that works out an individual's value of this property, in the ontology's own names: {{a value}} of the individual itself, {{a link.a value}} at the other end of one of its links, SUM, MIN, MAX({{a link.a value}}), COUNT({{a link}}), and NOW(), the world's own clock. Blank for a property whose values are stated. The platform writes it as the formulas of the world's tables (rulebook-to-ontology, reasoning.py) and carries it in OWL as erb:valueFormula; nobody states a value of it. */
   value_formula: string | null;
+  /** For a property: True for a helper value that only the world's own arithmetic reads (a unit a ride adds up, a seconds count another formula builds on): a person reading an individual's card does not need it, so the card folds it behind its "another kind of fact" row. The Dashboard and the tables still hold and show every value. */
+  is_a_working: boolean | null;
   /** The property that reads this one backwards (OWL inverseOf): when A has this link to B, the inverse rule concludes that B has that one to A. Names a property: a property's table, or a column that is a property. */
   inverse_of: string | null;
   /** The broader properties this one implies (RDFS subPropertyOf): when A has this link to B, the subproperty rule concludes that A has each of those to B. Several are separated by ', '. */
@@ -1015,6 +1020,7 @@ const eRBFieldsFieldTypes: Record<string, FieldType> = {
   record_kind: "*string",
   record_order: "*int",
   value_formula: "*string",
+  is_a_working: "*bool",
   inverse_of: "*string",
   sub_property_of: "*string",
   chain_first: "*string",
@@ -1180,15 +1186,15 @@ export const erbTables: TableSpec[] = [
     lookups: [],
     aggregations: [] },
   { name: "ERBTables", file: "erb_tables", rulebookRows: 21, fields: eRBTablesFieldTypes,
-    columns: { erb_table_id: "ERBTableId", table_name: "TableName", description: "Description", is_meta_table: "IsMetaTable", is_tenant_scoped: "IsTenantScoped", tenant_parent_table: "TenantParentTable", tenant_parent_field: "TenantParentField", sort_order: "SortOrder", label: "Label", portrait: "Portrait", sub_class_of: "SubClassOf", disjoint_with: "DisjointWith", is_carried: "IsCarried", is_out_of_ontology: "IsOutOfOntology", badge: "Badge", is_user_addable: "IsUserAddable", is_symmetric: "IsSymmetric", is_transitive: "IsTransitive", pick_group: "PickGroup", inverse_wording: "InverseWording", lineage: "Lineage", value_node_label: "ValueNodeLabel", current_value_wording: "CurrentValueWording", input_name: "InputName", record_kind: "RecordKind", record_order: "RecordOrder", value_formula: "ValueFormula", inverse_of: "InverseOf", sub_property_of: "SubPropertyOf", chain_first: "ChainFirst", chain_second: "ChainSecond" },
-    stored: ["erb_table_id", "table_name", "description", "is_meta_table", "is_tenant_scoped", "tenant_parent_table", "tenant_parent_field", "sort_order", "label", "portrait", "sub_class_of", "disjoint_with", "is_carried", "is_out_of_ontology", "badge", "is_user_addable", "is_symmetric", "is_transitive", "pick_group", "inverse_wording", "lineage", "value_node_label", "current_value_wording", "input_name", "record_kind", "record_order", "value_formula", "inverse_of", "sub_property_of", "chain_first", "chain_second"],
+    columns: { erb_table_id: "ERBTableId", table_name: "TableName", description: "Description", is_meta_table: "IsMetaTable", is_tenant_scoped: "IsTenantScoped", tenant_parent_table: "TenantParentTable", tenant_parent_field: "TenantParentField", sort_order: "SortOrder", label: "Label", portrait: "Portrait", sub_class_of: "SubClassOf", disjoint_with: "DisjointWith", is_carried: "IsCarried", is_out_of_ontology: "IsOutOfOntology", badge: "Badge", is_user_addable: "IsUserAddable", is_symmetric: "IsSymmetric", is_transitive: "IsTransitive", pick_group: "PickGroup", inverse_wording: "InverseWording", lineage: "Lineage", value_node_label: "ValueNodeLabel", current_value_wording: "CurrentValueWording", input_name: "InputName", record_kind: "RecordKind", record_order: "RecordOrder", value_formula: "ValueFormula", is_a_working: "IsAWorking", inverse_of: "InverseOf", sub_property_of: "SubPropertyOf", chain_first: "ChainFirst", chain_second: "ChainSecond" },
+    stored: ["erb_table_id", "table_name", "description", "is_meta_table", "is_tenant_scoped", "tenant_parent_table", "tenant_parent_field", "sort_order", "label", "portrait", "sub_class_of", "disjoint_with", "is_carried", "is_out_of_ontology", "badge", "is_user_addable", "is_symmetric", "is_transitive", "pick_group", "inverse_wording", "lineage", "value_node_label", "current_value_wording", "input_name", "record_kind", "record_order", "value_formula", "is_a_working", "inverse_of", "sub_property_of", "chain_first", "chain_second"],
     compute: (row: any) => computeERBTables(row as ERBTablesRow),
     calcs: [],
     lookups: [],
     aggregations: [] },
-  { name: "ERBFields", file: "erb_fields", rulebookRows: 130, fields: eRBFieldsFieldTypes,
-    columns: { erb_field_id: "ERBFieldId", erb_table: "ERBTable", field_name: "FieldName", field_type: "FieldType", datatype: "Datatype", is_primary_key: "IsPrimaryKey", description: "Description", label: "Label", is_user_addable: "IsUserAddable", is_symmetric: "IsSymmetric", is_transitive: "IsTransitive", is_out_of_ontology: "IsOutOfOntology", is_carried: "IsCarried", pick_group: "PickGroup", inverse_wording: "InverseWording", lineage: "Lineage", sort_order: "SortOrder", value_node_label: "ValueNodeLabel", current_value_wording: "CurrentValueWording", input_name: "InputName", record_kind: "RecordKind", record_order: "RecordOrder", value_formula: "ValueFormula", inverse_of: "InverseOf", sub_property_of: "SubPropertyOf", chain_first: "ChainFirst", chain_second: "ChainSecond", disjoint_with: "DisjointWith" },
-    stored: ["erb_field_id", "erb_table", "field_name", "field_type", "datatype", "is_primary_key", "description", "label", "is_user_addable", "is_symmetric", "is_transitive", "is_out_of_ontology", "is_carried", "pick_group", "inverse_wording", "lineage", "sort_order", "value_node_label", "current_value_wording", "input_name", "record_kind", "record_order", "value_formula", "inverse_of", "sub_property_of", "chain_first", "chain_second", "disjoint_with"],
+  { name: "ERBFields", file: "erb_fields", rulebookRows: 132, fields: eRBFieldsFieldTypes,
+    columns: { erb_field_id: "ERBFieldId", erb_table: "ERBTable", field_name: "FieldName", field_type: "FieldType", datatype: "Datatype", is_primary_key: "IsPrimaryKey", description: "Description", label: "Label", is_user_addable: "IsUserAddable", is_symmetric: "IsSymmetric", is_transitive: "IsTransitive", is_out_of_ontology: "IsOutOfOntology", is_carried: "IsCarried", pick_group: "PickGroup", inverse_wording: "InverseWording", lineage: "Lineage", sort_order: "SortOrder", value_node_label: "ValueNodeLabel", current_value_wording: "CurrentValueWording", input_name: "InputName", record_kind: "RecordKind", record_order: "RecordOrder", value_formula: "ValueFormula", is_a_working: "IsAWorking", inverse_of: "InverseOf", sub_property_of: "SubPropertyOf", chain_first: "ChainFirst", chain_second: "ChainSecond", disjoint_with: "DisjointWith" },
+    stored: ["erb_field_id", "erb_table", "field_name", "field_type", "datatype", "is_primary_key", "description", "label", "is_user_addable", "is_symmetric", "is_transitive", "is_out_of_ontology", "is_carried", "pick_group", "inverse_wording", "lineage", "sort_order", "value_node_label", "current_value_wording", "input_name", "record_kind", "record_order", "value_formula", "is_a_working", "inverse_of", "sub_property_of", "chain_first", "chain_second", "disjoint_with"],
     compute: (row: any) => computeERBFields(row as ERBFieldsRow),
     calcs: [],
     lookups: [],

@@ -1312,6 +1312,12 @@ effortless-open-worlds:inverseWording a owl:DatatypeProperty ;
     rdfs:label "InverseWording" ;
     rdfs:comment "How a fact of this property reads from its object's side (attends: is attended by), for a card that lists who points at it; blank when the page does not list it from that side." .
 
+effortless-open-worlds:isAWorking a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds:Properties ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "IsAWorking" ;
+    rdfs:comment "True for a helper value that only the world's own arithmetic reads (a unit a ride adds up, a seconds count another formula builds on): a person reading an individual's card does not need it, so the card folds it behind its \"another kind of fact\" row. The Dashboard and the tables still hold and show every value." .
+
 effortless-open-worlds:isAccepted a owl:DatatypeProperty ;
     rdfs:domain effortless-open-worlds:ERBAcceptanceCriteria ;
     rdfs:range xsd:boolean ;

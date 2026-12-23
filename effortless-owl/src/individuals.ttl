@@ -45475,7 +45475,7 @@ effortless-open-worlds:railway-departs a effortless-open-worlds:WorldTexts ;
 effortless-open-worlds:railway-leaves-in a effortless-open-worlds:WorldTexts ;
     erb:key "railway-leaves-in" ;
     effortless-open-worlds:worldTextId "railway-leaves-in" ;
-    effortless-open-worlds:text "to {station}, leaves in {minutes} min" .
+    effortless-open-worlds:text "to {station}, leaves in {left}" .
 
 effortless-open-worlds:railway-lay a effortless-open-worlds:WorldTexts ;
     erb:key "railway-lay" ;
@@ -45966,6 +45966,16 @@ effortless-open-worlds:hall-lost a effortless-open-worlds:WorldTexts ;
     erb:key "hall-lost" ;
     effortless-open-worlds:worldTextId "hall-lost" ;
     effortless-open-worlds:text "LOST" .
+
+effortless-open-worlds:hall-votes a effortless-open-worlds:WorldTexts ;
+    erb:key "hall-votes" ;
+    effortless-open-worlds:worldTextId "hall-votes" ;
+    effortless-open-worlds:text "{count} votes" .
+
+effortless-open-worlds:hall-votes-one a effortless-open-worlds:WorldTexts ;
+    erb:key "hall-votes-one" ;
+    effortless-open-worlds:worldTextId "hall-votes-one" ;
+    effortless-open-worlds:text "{count} vote" .
 
 effortless-open-worlds:hall-square-clock a effortless-open-worlds:WorldTexts ;
     erb:key "hall-square-clock" ;

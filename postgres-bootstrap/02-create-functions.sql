@@ -892,6 +892,15 @@ RETURNS TEXT AS $$
   SELECT (SELECT value_formula FROM properties WHERE property_id = p_property_id);
 $$ LANGUAGE sql STABLE;
 
+-- get_properties_is_a_working
+-- Helper function: Get IsAWorking from Properties by PropertyId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_properties_is_a_working(p_property_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT is_a_working FROM properties WHERE property_id = p_property_id);
+$$ LANGUAGE sql STABLE;
+
 -- calc_property_axioms_name
 -- Field: PropertyAxioms.Name
 -- Type: calculated | DataType: string | Returns: TEXT

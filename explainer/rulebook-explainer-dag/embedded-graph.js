@@ -290,6 +290,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "RecordKind", "datatype": "string", "type": "raw", "nullable": true, "Description": "The word the current-record summary uses for this property's values: role, grade or school."},
       {"name": "RecordOrder", "datatype": "integer", "type": "raw", "nullable": true, "Description": "Position of this property in the current-record summary."},
       {"name": "ValueFormula", "datatype": "string", "type": "raw", "nullable": true, "Description": "A derived value: the formula that works out an individual's value of this property, in the ontology's own names: {{a value}} of the individual itself, {{a link.a value}} at the other end of one of its links, SUM, MIN, MAX({{a link.a value}}), COUNT({{a link}}), and NOW(), the world's own clock. Blank for a property whose values are stated. The platform writes it as the formulas of the world's tables (rulebook-to-ontology, reasoning.py) and carries it in OWL as erb:valueFormula; nobody states a value of it."},
+      {"name": "IsAWorking", "datatype": "boolean", "type": "raw", "nullable": true, "Description": "True for a helper value that only the world's own arithmetic reads (a unit a ride adds up, a seconds count another formula builds on): a person reading an individual's card does not need it, so the card folds it behind its \"another kind of fact\" row. The Dashboard and the tables still hold and show every value."},
       {"name": "Name", "datatype": "string", "type": "calculated", "nullable": false, "Description": "Order 1. The property's wording.", "formula": "={{Label}}"}
     ],
     "data": [
@@ -5525,7 +5526,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"WorldTextId": "railway-out-of-service", "Text": "OUT OF SERVICE", "Name": "railway-out-of-service"},
       {"WorldTextId": "railway-track-closed-title", "Text": "{a} to {b}: out of service. The track is there, and no train runs on it. Click to put it back in service, or to take it up.", "Name": "railway-track-closed-title"},
       {"WorldTextId": "railway-departs", "Text": "dep. {time}", "Name": "railway-departs"},
-      {"WorldTextId": "railway-leaves-in", "Text": "to {station}, leaves in {minutes} min", "Name": "railway-leaves-in"},
+      {"WorldTextId": "railway-leaves-in", "Text": "to {station}, leaves in {left}", "Name": "railway-leaves-in"},
       {"WorldTextId": "railway-lay", "Text": "Let go on another station to join it, or on open ground for a new stop", "Name": "railway-lay"},
       {"WorldTextId": "railway-new-station", "Text": "New track from {station} to:", "Name": "railway-new-station"},
       {"WorldTextId": "railway-put-train", "Text": "Let go on a station to put {train} there", "Name": "railway-put-train"},
@@ -5624,6 +5625,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"WorldTextId": "hall-polls-in", "Text": "POLLS CLOSE IN", "Name": "hall-polls-in"},
       {"WorldTextId": "hall-failed", "Text": "FAILED", "Name": "hall-failed"},
       {"WorldTextId": "hall-lost", "Text": "LOST", "Name": "hall-lost"},
+      {"WorldTextId": "hall-votes", "Text": "{count} votes", "Name": "hall-votes"},
+      {"WorldTextId": "hall-votes-one", "Text": "{count} vote", "Name": "hall-votes-one"},
       {"WorldTextId": "hall-square-clock", "Text": "The town square's clock: {time}", "Name": "hall-square-clock"},
       {"WorldTextId": "hall-applies", "Text": "applies in {wards}", "Name": "hall-applies"},
       {"WorldTextId": "hall-ward-councillor", "Text": "Councillor: {name}", "Name": "hall-ward-councillor"},
@@ -89112,4 +89115,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Worlds": "world"
     }
   }
-}, stamp: "93eaa7eaf8ee3459" };
+}, stamp: "cc9fb8b36cc43f35" };
