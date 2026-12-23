@@ -10,10 +10,14 @@ desk('Manager', ({ plan, words, labelOf, edit, $ }) => {
   $('tickets-title').textContent = words('manager-tickets'); $('deliveries-title').textContent = words('manager-deliveries');
   const rows = plan.dishes.slice().sort((a, b) => String(a.table).localeCompare(String(b.table)));
   $('tickets').innerHTML = rows.length
-    ? `<thead><tr><th>${esc(words('manager-col-table'))}</th><th>${esc(words('manager-col-dish'))}</th><th>${esc(words('manager-col-cook'))}</th><th>${esc(words('manager-col-status'))}</th></tr></thead><tbody>`
-      + rows.map((d) => `<tr data-dish="${esc(d.id)}" class="${d.atRisk ? 'at-risk' : 'ok'}"><td>${esc(d.table ?? '')}</td><td>${esc(d.label)}</td>`
-        + `<td>${esc(d.cookedBy.length ? d.cookedBy.map(labelOf).join(', ') : words('manager-no-cook'))}</td>`
-        + `<td class="status">${esc(words(d.atRisk ? 'manager-risk' : 'manager-ok'))}</td></tr>`).join('') + '</tbody>'
+    ? `<thead><tr><th>${esc(words('manager-col-table'))}</th><th>${esc(words('manager-col-dish'))}</th><th>${esc(words('manager-col-cook'))}</th><th>${esc(words('manager-col-left'))}</th><th>${esc(words('manager-col-status'))}</th></tr></thead><tbody>`
+      + rows.map((d) => {
+        const mins = d.secondsPast == null ? null : Math.ceil(-d.secondsPast / 60);
+        const level = d.atRisk ? 'late' : d.warned ? 'warned' : 'ok';
+        return `<tr data-dish="${esc(d.id)}" class="${level}${d.pastServe ? ' over' : ''}"><td>${esc(d.table ?? '')}</td><td>${esc(d.label)}</td>`
+          + `<td>${esc(d.cookedBy.length ? d.cookedBy.map(labelOf).join(', ') : words('manager-no-cook'))}</td>`
+          + `<td class="left">${esc(mins == null ? '' : mins >= 0 ? words('manager-left-minutes', { minutes: mins }) : words('manager-over-minutes', { minutes: -mins }))}</td>`
+          + `<td class="status">${esc(words(d.atRisk ? 'manager-late-dish' : d.warned ? 'manager-risk' : 'manager-ok'))}</td></tr>`; }).join('') + '</tbody>'
     : `<tbody><tr><td>${esc(words('manager-none'))}</td></tr></tbody>`;
   $('deliveries').innerHTML = plan.suppliers.map((s) => {
     const st = stageOf(s);

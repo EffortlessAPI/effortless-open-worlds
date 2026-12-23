@@ -7,8 +7,8 @@ h1 { margin: 0; font-size: 1.35rem; } h2 { margin: 14px 0 6px; font-size: 1.05re
 table { border-collapse: collapse; background: #fff; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; min-width: 520px; }
 th, td { text-align: left; padding: 7px 14px; border-bottom: 1px solid var(--line); }
 th { background: #e3eaf1; font-size: 13px; color: var(--quiet); }
-tr.at-risk td.status { color: #fff; background: var(--risk); font-weight: 700; } tr.ok td.status { color: #1f7a3a; font-weight: 600; }
-tr.at-risk { background: #fdeef0; }
+tr.late td.status { color: #fff; background: var(--risk); font-weight: 700; } tr.warned td.status { color: #4a3300; background: #f2b01e; font-weight: 700; } tr.ok td.status { color: #1f7a3a; font-weight: 600; }
+tr.late { background: #fdeef0; } tr.warned { background: #fff8e1; } tr.over td.left { color: var(--risk); font-weight: 800; }
 .delivery { display: flex; align-items: center; gap: 12px; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 8px 14px; margin: 0 0 6px; max-width: 900px; }
 .delivery .dot { width: 14px; height: 14px; border-radius: 50%; background: #3fae5a; flex: none; }
 .delivery.soon .dot { background: #f2b01e; } .delivery.late .dot { background: var(--risk); } .delivery.left .dot { background: #8a96a3; } .delivery.none .dot { background: #cdd8e3; }

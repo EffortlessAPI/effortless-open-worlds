@@ -58,12 +58,12 @@ test('the Manager lists the tickets with what is at risk and the deliveries with
   try {
     await page.until('document.querySelectorAll("#tickets tbody tr").length === 3', 'a row for each ticket');
     assert.deepEqual(await page.run('[...document.querySelectorAll("#tickets tbody tr")].map((r) => [r.dataset.dish, r.className])'),
-      [['RoastChicken', 'ok'], ['TomatoSoup', 'at-risk'], ['PlumTart', 'at-risk']], 'tables one, two and four: the chicken is on track, the soup and the tart are at risk');
+      [['RoastChicken', 'ok'], ['TomatoSoup', 'late'], ['PlumTart', 'late']], 'tables one, two and four: the chicken is on track, the soup and the tart are at risk');
     assert.equal(await page.run('document.querySelector(".delivery[data-delivery=GreenAcre]").dataset.stage'), 'late');
     await page.run('document.querySelector("[data-call=GreenAcre]").click()');
     await page.until('document.querySelector("[data-call=GreenAcre]").disabled', 'called');
     assert.equal(String(await valueOf(port, 'GreenAcre', 'wasCalled')), 'true', 'the call is a fact of the world');
     await page.run('document.querySelector("[data-arrived=GreenAcre]").click()');
-    await page.until('document.querySelectorAll("#tickets tr.at-risk").length === 0', 'nothing at risk once the supplier arrived');
+    await page.until('document.querySelectorAll("#tickets tr.late").length === 0', 'nothing at risk once the supplier arrived');
   } finally { await page.close?.(); app.stop(); }
 });
