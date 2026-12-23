@@ -25,6 +25,9 @@ test("the Garage's Follows lines explain themselves with the garage's own axioms
   try {
     await page.size(1500, 900);
     await page.until(`document.querySelectorAll('#world-facts .fact-count').length === 3`, 'the three counts');
+    await page.run(`window.garage.put('Rosa', { bench: 'RosasGarage' })`);   // (the world opens with Rosa at the supplier: the chain needs her on the car)
+    await page.run(`window.garage.put('Rosa', { vehicle: 'AnnsCar' })`);
+    await page.until(`window.garage.facts.all().follows.some((f) => f.key === 'Ann|isServedBy|Rosa')`, 'Ann is served by Rosa');
     const why = async (key) => page.run(`(window.garage.facts.all().follows.find((f) => f.key === ${JSON.stringify(key)})?.rules ?? []).map((r) => r.explanation).join(' / ')`);
     assert.match(await why('Ann|isServedBy|Rosa'), /owns, then is repaired by, gives is served by/, 'the chain, in the garage\'s words');
     assert.match(await why('AnnsCar|isOwnedBy|Ann'), /is owned by is the inverse of owns/, 'the inverse, in the garage\'s words');

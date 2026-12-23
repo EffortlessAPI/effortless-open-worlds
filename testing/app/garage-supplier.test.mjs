@@ -36,8 +36,13 @@ test('the supplier stands right of the lot; Rosa is put there, walks to its coun
     const aside = await page.run('(() => { const r = document.querySelector(".garage-carried"); if (!r || r.hidden) return null; const b = r.getBoundingClientRect(); return { l: b.left, r: b.right }; })()');
     if (aside) assert.ok(aside.l >= vendor.r - 1 || aside.r <= vendor.l + 1, `the list of what is not drawn (${aside.l}..${aside.r}) does not cover the supplier (${vendor.l}..${vendor.r})`);
 
-    // Put on the car, Rosa is at the car and fetching nothing.
+    // The world opens at noon with Rosa out at the supplier: the garage reads closed, Ann is furious. Put on the bench and then on the car, she fetches nothing.
+    assert.equal(await page.run('window.garage.plan().mechanics.find((m) => m.id === "Rosa").fetching'), 'BrakeSupply', 'the story opens with Rosa at the supplier');
+    await page.run('window.garage.put("Rosa", { bench: "RosasGarage" })');
+    await page.run('window.garage.put("Rosa", { vehicle: "AnnsCar" })');
+    await page.until('window.garage.plan().mechanics.find((m) => m.id === "Rosa").repairs === "AnnsCar"', 'Rosa is on the car');
     assert.equal(await page.run('window.garage.plan().mechanics.find((m) => m.id === "Rosa").fetching'), null);
+    await page.until('(() => { const a = window.garage.at("Rosa"); return Math.hypot(a.tx - a.x, a.ty - a.y) < 1; })()', 'Rosa has walked back to the car', 30000);
     const home = await page.run('window.garage.at("Rosa")');
 
     // Dropped on the supplier: off the car, at no garage, fetching parts from it; the garage is CLOSED, Ann furious.

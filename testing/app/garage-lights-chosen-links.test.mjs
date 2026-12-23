@@ -29,6 +29,10 @@ test('the garage lights exactly the facts a conclusion rests on, and a hover doe
   try {
     await page.size(1500, 900);
     await page.until(`window.garage?.plan() && window.garage.job('AnnsCar')?.ring`, 'the garage, with the car\'s ring');
+    // (the world opens with Rosa at the supplier: put her on the car, as the facts below rest on it)
+    await page.run(`window.garage.put('Rosa', { bench: 'RosasGarage' })`);
+    await page.run(`window.garage.put('Rosa', { vehicle: 'AnnsCar' })`);
+    await page.until(`window.garage.plan().mechanics.find((m) => m.id === 'Rosa').repairs === 'AnnsCar'`, 'Rosa on the car');
     const one = await page.run(`window.garage.lightLinks([['Rosa', 'isRepairing', 'AnnsCar']])`);
     assert.deepEqual(one, [{ s: 'Rosa', o: 'AnnsCar', words: 'is repairing', state: 'stated' }]);
     assert.deepEqual(await drawn(page), ['Rosa|AnnsCar|stated']);
