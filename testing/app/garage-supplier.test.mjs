@@ -53,7 +53,7 @@ test('the supplier stands right of the lot; Rosa is put there, walks to its coun
     const sample = async () => { await new Promise((r) => setTimeout(r, 500)); return page.run('window.garage.at("Rosa")'); };
     const s1 = await sample(), s2 = await sample();
     assert.ok(s1.tx - s1.x > 150, `half a second on, she is still far from the counter (${s1.tx - s1.x} to go)`);
-    assert.ok(s2.x > s1.x + 40 && s2.x < s1.x + 140, `she walks on at a walking pace, about 150 px a second (${s2.x - s1.x} in half a second)`);
+    assert.ok(s2.x > s1.x + 40 && s2.x < s1.x + 170, `she walks on at a brisk walking pace, about 220 px a second (${s2.x - s1.x} in half a second)`);
     await page.until('(() => { const a = window.garage.at("Rosa"); return Math.hypot(a.tx - a.x, a.ty - a.y) < 1; })()', 'Rosa has walked to the supplier', 30000);
     const there = await page.run('window.garage.at("Rosa")');
     const svgX = await page.run(`(() => { const r = document.querySelector('.vendor-front').getBBox(); return { x: r.x, w: r.width }; })()`);

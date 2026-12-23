@@ -35,7 +35,7 @@ const BINDINGS = await (async () => {
 
 // ------------------------------------------------------------------------------------------------ the scene's measures
 const FLOOR = 392, H = 548, WALL_TOP = 150, OPEN_TOP = 196, P = 24, BAY_W = 230, BENCH_W = 150, OFFICE_W = 200, LOT_W = 200, VENDOR_W = 230, LOT_Y = 486, FRONT_Y = 530;
-const WALK = 150, PERSON = 1.15, HEAD_ABOVE_FEET = 45 * PERSON + 2, LIFT_UP = 72;
+const WALK = 220, PERSON = 1.15, HEAD_ABOVE_FEET = 45 * PERSON + 2, LIFT_UP = 72;
 const PAINT = ['#e84a3b', '#2f7fd6', '#f0b429', '#3aa776', '#7a5bd6', '#e07b39', '#2fb5b0'];
 const paintOf = (id) => PAINT[[...String(id)].reduce((n, c) => n + c.charCodeAt(0), 0) % PAINT.length];
 
@@ -90,7 +90,7 @@ function layout() {
   // (a parts supplier stands to the right of the lot: where a mechanic the world says is fetching parts is)
   const vendors = plan.vendors.map((v) => { const r = { id: v.id, label: v.label, x, w: VENDOR_W, cx: x + VENDOR_W / 2 }; x += VENDOR_W + 20; return r; });
   // (the list of what is not drawn lies over the right of the picture, about 170 px of the page wide: the picture leaves that much room, so it covers sky and never the supplier)
-  const aside = plan.carried.length || plan.carriedKinds.length ? Math.round(170 * x / Math.max(300, (svg.clientWidth || 1900) - 170)) : 0;
+  const aside = plan.carried.length || plan.carriedKinds.length ? Math.round(185 * x / Math.max(300, (svg.clientWidth || 1900) - 185)) : 0;
   const W = Math.max(960, x + aside);
   const bays = new Map([...garages.flatMap((g) => g.bays), ...outside].map((b) => [b.id, b]));
   L = { W, garages, outside, lot, vendors, bays, lotPeople: lotPeople.map((p) => p.id) };
@@ -707,7 +707,7 @@ function frame(now) {
       const k = Math.min(1, dt * 3.2), ox = t.x;
       if (t.wheels) { t.x += (t.tx - t.x) * k; t.y += (t.ty - t.y) * k; }
       else {
-        // a person walks at a walking pace (about 150 px a second, slowing in the last few steps), so a walk across the lot is seen as one
+        // a person walks at a walking pace (about 220 px a second, brisk, slowing in the last few steps), so a walk across the lot is seen as one
         const dx = t.tx - t.x, dy = t.ty - t.y, d = Math.hypot(dx, dy);
         if (d > 0) { const step = Math.min(d, Math.max(WALK * dt * Math.min(1, d / 40), 28 * dt)); t.x += (dx / d) * step; t.y += (dy / d) * step; }
       }
