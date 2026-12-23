@@ -10334,7 +10334,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Firings",
         "field": "IsChosen",
         "kind": "formula",
-        "rule": "A firing is considered a chosen if all of the following hold: the fired unit is 1; the target is conclusion flag is set; and the order key is the target first fired order key.",
+        "rule": "A firing is considered chosen if all of the following hold: the fired unit is 1; the target is conclusion flag is set; and the order key is the target first fired order key.",
         "mechanical": false,
         "refs": [
           {
@@ -10360,7 +10360,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": {
           "kind": "priority",
-          "headline": "A firing is considered a chosen if all of the following:",
+          "headline": "A firing is considered chosen if all of the following:",
           "cases": [],
           "children": [
             {
@@ -89125,4 +89125,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Worlds": "world"
     }
   }
-}, stamp: "c1ced21fd847ac8e" };
+}, stamp: "f9523812fa776970" };

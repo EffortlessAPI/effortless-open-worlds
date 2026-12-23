@@ -1526,6 +1526,8 @@
   // The explainer opens every value marked data-er-dag: the rule behind it and the values it came from, computed from the rows of the
   // world's tables as they are now (GET /api/tables/rows) with the tables' own generated TypeScript.
   let explainerReady = false;
+  // The highest window of this site above this page (a window of another site above it cannot be read: that is where this site's page ends).
+  const pageWindow = () => { let w = window; for (;;) { let up = null; try { up = w.parent !== w && w.parent.document ? w.parent : null; } catch { up = null; } if (!up) return w; w = up; } };
   async function explain() {
     const X = window.EffortlessExplainer;
     if (!X) return;                                 // the page was opened without the explainer's script: the marks stay, unopened
@@ -1537,7 +1539,10 @@
     const served = (await api('GET', '/world-tables/explainer/rulebook-explainer-dag/stamp.json')).stamp;
     if (served !== window.__EFFORTLESS_EXPLAINER__?.stamp) await X.refresh();
     if (served !== window.__EFFORTLESS_EXPLAINER__?.stamp) return;        // (not this world's yet: asked again at the next look)
-    if (!explainerReady) { X.init({ mode: 'modal', corner: 'bottom-right', routing: { navigateTable: (table) => X.openModal(table || null) } }); explainerReady = true; } else X.enhanceCells(document);
+    // (its cards are drawn over the whole page this one is shown in: a profile is a frame inside a visualizer, itself a frame of the stop's page,
+    // and drawn inside the profile a card was 360 wide, its rule and its witnessed values never on screen together; owner, 2026-12-23: "the popup
+    // for the explainer needs to be a floating window that can be moved and resized")
+    if (!explainerReady) { X.init({ mode: 'modal', corner: 'bottom-right', cardWindow: pageWindow, routing: { navigateTable: (table) => X.openModal(table || null) } }); explainerReady = true; } else X.enhanceCells(document);
     // (with the instant the engine computed them at: the witness's NOW() is the world's look, never this browser's clock)
     const { rows, at } = await api('GET', '/api/tables/rows');
     X.setRows(rows, { now: at });

@@ -56,6 +56,8 @@
       downloadXlsx: "Download workbook", downloadXlsxTitle: "Download the rulebook as an Excel workbook (.xlsx)",
       gearShowAs: "Show as", gearLanguage: "Language",
       modalResize: "Drag to resize (double-click to reset)",
+      hoverClose: "Close",
+      hoverMove: "Drag to move",
       navSearch: "Filter tables and fields…",
       navDerivedOnly: "Derived only",
       navNoMatch: "Nothing matches.",
@@ -169,6 +171,8 @@
       downloadXlsx: "ワークブックをダウンロード", downloadXlsxTitle: "ルールブックをExcelワークブック（.xlsx）としてダウンロードします",
       gearShowAs: "表示形式", gearLanguage: "言語",
       modalResize: "ドラッグでサイズ変更（ダブルクリックで元に戻す）",
+      hoverClose: "閉じる",
+      hoverMove: "ドラッグで移動",
       navSearch: "テーブルとフィールドを絞り込む…",
       navDerivedOnly: "導出のみ",
       navNoMatch: "一致するものがありません。",
@@ -280,6 +284,8 @@
       downloadXlsx: "Arbeitsmappe laden", downloadXlsxTitle: "Das Regelbuch als Excel-Arbeitsmappe (.xlsx) herunterladen",
       gearShowAs: "Darstellung", gearLanguage: "Sprache",
       modalResize: "Ziehen zum Ändern der Größe (Doppelklick setzt zurück)",
+      hoverClose: "Schließen",
+      hoverMove: "Ziehen zum Verschieben",
       navSearch: "Tabellen und Felder filtern…",
       navDerivedOnly: "Nur abgeleitete",
       navNoMatch: "Keine Treffer.",
@@ -395,6 +401,8 @@
       downloadXlsx: "Descargar libro", downloadXlsxTitle: "Descargar el libro de reglas como libro de Excel (.xlsx)",
       gearShowAs: "Mostrar como", gearLanguage: "Idioma",
       modalResize: "Arrastra para cambiar el tamaño (doble clic para restablecer)",
+      hoverClose: "Cerrar",
+      hoverMove: "Arrastra para mover",
       navSearch: "Filtrar tablas y campos…",
       navDerivedOnly: "Solo derivados",
       navNoMatch: "Nada coincide.",
@@ -510,6 +518,8 @@
       downloadXlsx: "Télécharger le classeur", downloadXlsxTitle: "Télécharger le livre de règles au format classeur Excel (.xlsx)",
       gearShowAs: "Afficher en", gearLanguage: "Langue",
       modalResize: "Faites glisser pour redimensionner (double-clic pour réinitialiser)",
+      hoverClose: "Fermer",
+      hoverMove: "Faites glisser pour déplacer",
       navSearch: "Filtrer les tables et les champs…",
       navDerivedOnly: "Dérivés seulement",
       navNoMatch: "Aucun résultat.",
@@ -625,6 +635,8 @@
       downloadXlsx: "Baixar planilha", downloadXlsxTitle: "Baixar o livro de regras como planilha do Excel (.xlsx)",
       gearShowAs: "Mostrar como", gearLanguage: "Idioma",
       modalResize: "Arraste para redimensionar (clique duas vezes para redefinir)",
+      hoverClose: "Fechar",
+      hoverMove: "Arraste para mover",
       navSearch: "Filtrar tabelas e campos…",
       navDerivedOnly: "Somente derivados",
       navNoMatch: "Nada corresponde.",
@@ -740,6 +752,8 @@
       downloadXlsx: "Scarica la cartella", downloadXlsxTitle: "Scarica il libro delle regole come cartella di lavoro Excel (.xlsx)",
       gearShowAs: "Mostra come", gearLanguage: "Lingua",
       modalResize: "Trascina per ridimensionare (doppio clic per ripristinare)",
+      hoverClose: "Chiudi",
+      hoverMove: "Trascina per spostare",
       navSearch: "Filtra tabelle e campi…",
       navDerivedOnly: "Solo derivati",
       navNoMatch: "Nessun risultato.",
@@ -855,6 +869,8 @@
       downloadXlsx: "Werkmap downloaden", downloadXlsxTitle: "Het regelboek downloaden als Excel-werkmap (.xlsx)",
       gearShowAs: "Weergeven als", gearLanguage: "Taal",
       modalResize: "Sleep om het formaat te wijzigen (dubbelklik om te herstellen)",
+      hoverClose: "Sluiten",
+      hoverMove: "Sleep om te verplaatsen",
       navSearch: "Tabellen en velden filteren…",
       navDerivedOnly: "Alleen afgeleide",
       navNoMatch: "Niets gevonden.",
@@ -970,6 +986,8 @@
       downloadXlsx: "Скачать книгу", downloadXlsxTitle: "Скачать свод правил как книгу Excel (.xlsx)",
       gearShowAs: "Показывать как", gearLanguage: "Язык",
       modalResize: "Перетащите, чтобы изменить размер (двойной щелчок — сбросить)",
+      hoverClose: "Закрыть",
+      hoverMove: "Перетащите, чтобы переместить",
       navSearch: "Фильтр таблиц и полей…",
       navDerivedOnly: "Только производные",
       navNoMatch: "Ничего не найдено.",
@@ -1083,6 +1101,8 @@
       downloadXlsx: "下载工作簿", downloadXlsxTitle: "将规则手册下载为 Excel 工作簿（.xlsx）",
       gearShowAs: "显示方式", gearLanguage: "语言",
       modalResize: "拖动调整大小（双击恢复默认）",
+      hoverClose: "关闭",
+      hoverMove: "拖动以移动",
       navSearch: "筛选表和字段…",
       navDerivedOnly: "仅派生",
       navNoMatch: "没有匹配项。",
@@ -1194,6 +1214,8 @@
       downloadXlsx: "वर्कबुक डाउनलोड करें", downloadXlsxTitle: "नियम-पुस्तिका को Excel वर्कबुक (.xlsx) के रूप में डाउनलोड करें",
       gearShowAs: "ऐसे दिखाएँ", gearLanguage: "भाषा",
       modalResize: "आकार बदलने के लिए खींचें (रीसेट के लिए डबल-क्लिक करें)",
+      hoverClose: "बंद करें",
+      hoverMove: "खिसकाने के लिए खींचें",
       navSearch: "तालिकाएँ और फ़ील्ड फ़िल्टर करें…",
       navDerivedOnly: "केवल व्युत्पन्न",
       navNoMatch: "कुछ भी मेल नहीं खाता।",
@@ -1309,6 +1331,8 @@
       downloadXlsx: "تنزيل المصنّف", downloadXlsxTitle: "تنزيل دفتر القواعد في صورة مصنّف Excel (.xlsx)",
       gearShowAs: "العرض", gearLanguage: "اللغة",
       modalResize: "اسحب لتغيير الحجم (انقر مرتين لإعادة الضبط)",
+      hoverClose: "إغلاق",
+      hoverMove: "اسحب للتحريك",
       navSearch: "تصفية الجداول والحقول…",
       navDerivedOnly: "المشتقة فقط",
       navNoMatch: "لا توجد نتائج.",
@@ -1422,6 +1446,8 @@
       downloadXlsx: "Unduh buku kerja", downloadXlsxTitle: "Unduh buku aturan sebagai buku kerja Excel (.xlsx)",
       gearShowAs: "Tampilkan sebagai", gearLanguage: "Bahasa",
       modalResize: "Seret untuk mengubah ukuran (klik dua kali untuk mengatur ulang)",
+      hoverClose: "Tutup",
+      hoverMove: "Seret untuk memindahkan",
       navSearch: "Saring tabel dan kolom…",
       navDerivedOnly: "Hanya turunan",
       navNoMatch: "Tidak ada yang cocok.",
@@ -1537,6 +1563,8 @@
       downloadXlsx: "통합 문서 내려받기", downloadXlsxTitle: "룰북을 Excel 통합 문서(.xlsx)로 내려받기",
       gearShowAs: "표시 방식", gearLanguage: "언어",
       modalResize: "드래그하여 크기 조절 (두 번 클릭하면 초기화)",
+      hoverClose: "닫기",
+      hoverMove: "드래그하여 이동",
       navSearch: "테이블과 필드 필터…",
       navDerivedOnly: "파생만",
       navNoMatch: "일치하는 항목이 없습니다.",
@@ -1650,6 +1678,8 @@
       downloadXlsx: "Çalışma kitabını indir", downloadXlsxTitle: "Kural kitabını Excel çalışma kitabı (.xlsx) olarak indir",
       gearShowAs: "Şöyle göster", gearLanguage: "Dil",
       modalResize: "Yeniden boyutlandırmak için sürükleyin (sıfırlamak için çift tıklayın)",
+      hoverClose: "Kapat",
+      hoverMove: "Taşımak için sürükleyin",
       navSearch: "Tabloları ve alanları süz…",
       navDerivedOnly: "Yalnızca türetilmiş",
       navNoMatch: "Eşleşen yok.",
@@ -1763,6 +1793,8 @@
       downloadXlsx: "Tải sổ làm việc", downloadXlsxTitle: "Tải bộ quy tắc về dưới dạng sổ làm việc Excel (.xlsx)",
       gearShowAs: "Hiển thị dạng", gearLanguage: "Ngôn ngữ",
       modalResize: "Kéo để đổi kích thước (nhấp đúp để đặt lại)",
+      hoverClose: "Đóng",
+      hoverMove: "Kéo để di chuyển",
       navSearch: "Lọc bảng và trường…",
       navDerivedOnly: "Chỉ trường suy ra",
       navNoMatch: "Không có kết quả.",
@@ -1939,6 +1971,9 @@
   const EST_CARD_H = 300;
   let hoverCloseTimer = null;
   let activeHoverCard = null;
+  let cardPinned = false;      // a card that was moved, resized or opened with a click stays until it is shut
+  let cardMoving = false;
+  let cardCleanup = [];        // what a card set up outside itself (a key listener in the window it is drawn in)
 
   // The page currently on screen, so a prefs change (narration / gear / glyphs)
   // can re-render IT — host-agnostic. Outlet/hash hosts and framework hosts that
@@ -3192,10 +3227,18 @@
   }
   function removeHoverCard() {
     if (activeHoverCard) { activeHoverCard.remove(); activeHoverCard = null; activeHover = null; }
+    cardPinned = false;
+    cardCleanup.splice(0).forEach((undo) => undo());
+  }
+  // A card that is a window now: it stays until its × or Escape shuts it (or a click opens another).
+  function pinHoverCard() {
+    cardPinned = true;
+    cancelHoverClose();
+    if (activeHoverCard && activeHoverCard.classList) activeHoverCard.classList.add("dag-hovercard-pinned");
   }
   function scheduleHoverClose() {
     cancelHoverClose();
-    if (cardResizing) return;   // the pointer is on the grip, dragging
+    if (cardResizing || cardMoving || cardPinned) return;   // the pointer is on the grip or the head, dragging; or the card is a window
     hoverCloseTimer = setTimeout(() => { removeHoverCard(); hoverCloseTimer = null; }, CLOSE_DELAY_MS);
   }
   // The card's size: bigger by default on a tablet and up (text zoomed with it), the person's to
@@ -3212,33 +3255,34 @@
   // The hover card is resizable from 520px of window, not from a tablet's 768: a frame of a page (a pane beside another) is no phone, and its card is
   // the one that was too small there to read and had no grip (2026-12-10).
   const CARD_RESIZABLE_FROM = 520;
-  function cardSizeApplies() { return window.innerWidth >= CARD_RESIZABLE_FROM; }
-  function clampCardSize(size, room) {
-    const max = room || { w: window.innerWidth - 2 * MARGIN, h: window.innerHeight - 2 * MARGIN };
+  function cardSizeApplies(view = window) { return view.innerWidth >= CARD_RESIZABLE_FROM; }
+  function clampCardSize(size, room, view = window) {
+    const max = room || { w: view.innerWidth - 2 * MARGIN, h: view.innerHeight - 2 * MARGIN };
     return {
       w: Math.round(Math.min(Math.max(CARD_MIN.w, max.w), Math.max(CARD_MIN.w, size.w))),
       h: Math.round(Math.min(Math.max(CARD_MIN.h, max.h), Math.max(CARD_MIN.h, size.h))),
     };
   }
-  function cardSize() { const v = readSize(CARD_SIZE_KEY); return v && clampCardSize(v); }
-  function setCardSize(size) {
-    const kept = clampCardSize(size);
+  function cardSize(view = window) { const v = readSize(CARD_SIZE_KEY); return v && clampCardSize(v, null, view); }
+  function setCardSize(size, view = window) {
+    const kept = clampCardSize(size, null, view);
     writeSize(CARD_SIZE_KEY, kept);
     return kept;
   }
   function resetCardSize() { clearSize(CARD_SIZE_KEY); }
   // The grip moves the card's right and bottom edges: its top-left corner is where it was placed.
   function resizedCardSize(start, dx, dy, room) { return clampCardSize({ w: start.w + dx, h: start.h + dy }, room); }
-  function currentCardSize() {
-    const d = cardDefaultSize(window.innerWidth);
-    const mine = cardSizeApplies() ? cardSize() : null;
+  function currentCardSize(view = window) {
+    const d = cardDefaultSize(view.innerWidth);
+    const mine = cardSizeApplies(view) ? cardSize(view) : null;
     return { w: mine ? mine.w : d.w, h: mine ? mine.h : null, zoom: d.zoom };
   }
   // drawnH: the height the card has once it is drawn (openHoverCard measures it). Before that its height is a guess,
   // and a card taller than the guess, placed over its cell, ran off the bottom of the window (2026-12-18).
-  function positionHoverCard(shell, anchor, drawnH) {
-    const vw = window.innerWidth, vh = window.innerHeight;
-    const size = currentCardSize();
+  // view: the window the card is drawn in (cardView()), whose size it is placed and sized by; anchor is in that window's coordinates.
+  function positionHoverCard(shell, anchor, drawnH, view = window) {
+    const vw = view.innerWidth, vh = view.innerHeight;
+    const size = currentCardSize(view);
     const cardW = Math.min(size.w, vw - 2 * MARGIN);
     const cardH = size.h || drawnH || EST_CARD_H;
     const cardLeft = Math.min(Math.max(anchor.right - cardW, MARGIN), vw - cardW - MARGIN);
@@ -3257,6 +3301,75 @@
     shell.style.setProperty("--dag-card-w", `${Math.round(cardW)}px`);
     if (size.h) shell.style.setProperty("--dag-card-h", `${Math.round(size.h)}px`);
   }
+  // The window a card is drawn in (owner, 2026-12-23, of a card opened inside a frame of a frame, too small to read: "the popup for the explainer
+  // needs to be a floating window that can be moved and resized so that the whole help window can be visualized"). init({ cardWindow }) names a
+  // window of the same site above this page (window.top, or a function answering one), and the card is drawn over the whole of that window.
+  // Without it, this page's own window.
+  function cardView() {
+    const want = typeof config.cardWindow === "function" ? config.cardWindow() : config.cardWindow;
+    if (!want || want === window) return window;
+    try { if (!want.document || !want.document.body) throw new Error("it has no page yet"); }
+    catch (e) { throw new Error(`EffortlessExplainer.init: cardWindow is a window this page cannot draw in (${e.message})`); }
+    return want;
+  }
+  // A rect of this page's window in the coordinates of `view`, a window above it: each frame's place on the way up, and its scale where a
+  // frame is drawn bigger or smaller than its own size.
+  function rectIn(view, r) {
+    let { left, top, right, bottom } = r;
+    for (let w = window; w !== view; w = w.parent) {
+      const fe = w.frameElement;
+      if (!fe || w.parent === w) throw new Error("EffortlessExplainer: cardWindow is not a window above this page");
+      const b = fe.getBoundingClientRect(), sx = fe.offsetWidth ? b.width / fe.offsetWidth : 1, sy = fe.offsetHeight ? b.height / fe.offsetHeight : 1;
+      const ox = b.left + (fe.clientLeft || 0) * sx, oy = b.top + (fe.clientTop || 0) * sy;
+      left = ox + left * sx; right = ox + right * sx; top = oy + top * sy; bottom = oy + bottom * sy;
+    }
+    return { left, top, right, bottom, width: right - left, height: bottom - top };
+  }
+  // A page drawing its card in another window lends that window its own stylesheet for the explainer (dag.css), once.
+  function lendStyles(doc) {
+    document.querySelectorAll('link[rel="stylesheet"]').forEach((l) => {
+      if (!/(^|\/)dag\.css(\?|$)/.test(l.getAttribute("href") || "")) return;
+      if ([...doc.querySelectorAll('link[rel="stylesheet"]')].some((m) => m.href === l.href)) return;
+      const c = doc.createElement("link"); c.rel = "stylesheet"; c.href = l.href; doc.head.appendChild(c);
+    });
+  }
+  // A card is a window: dragged by its head it moves (and stays open, as it does once resized, or opened with a click); its × shuts it, and
+  // so does Escape in the window it is drawn in.
+  function wireCardWindow(shell, view) {
+    const head = shell.querySelector(".dag-hovercard-head"), x = shell.querySelector(".dag-hovercard-x");
+    if (x) x.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); removeHoverCard(); });
+    const doc = view.document, esc = (e) => { if (e.key === "Escape" && activeHoverCard === shell) removeHoverCard(); };
+    doc.addEventListener("keydown", esc);
+    cardCleanup.push(() => doc.removeEventListener("keydown", esc));
+    if (doc !== document) { document.addEventListener("keydown", esc); cardCleanup.push(() => document.removeEventListener("keydown", esc)); }
+    if (!head) return;
+    head.addEventListener("pointerdown", (e) => {
+      if (e.button !== 0 || e.target.closest("a, button")) return;
+      e.preventDefault();
+      cancelHoverClose();
+      cardMoving = true;
+      const start = { x: e.clientX, y: e.clientY, left: parseFloat(shell.style.left) || 0, top: parseFloat(shell.style.top) || 0 };
+      try { head.setPointerCapture(e.pointerId); } catch { /* a synthetic event has no pointer to capture */ }
+      const move = (m) => {
+        const left = Math.min(Math.max(start.left + m.clientX - start.x, -SAFETY), view.innerWidth - 80);
+        const top = Math.min(Math.max(start.top + m.clientY - start.y, -SAFETY), view.innerHeight - 60);
+        shell.style.left = `${left}px`;
+        shell.style.top = `${top}px`;
+        shell.style.setProperty("--dag-card-maxh", `${Math.max(160, view.innerHeight - top - MARGIN)}px`);
+        if (activeHover) activeHover.placed = { left, top };
+        pinHoverCard();
+      };
+      const done = () => {
+        head.removeEventListener("pointermove", move);
+        head.removeEventListener("pointerup", done);
+        head.removeEventListener("pointercancel", done);
+        cardMoving = false;
+      };
+      head.addEventListener("pointermove", move);
+      head.addEventListener("pointerup", done);
+      head.addEventListener("pointercancel", done);
+    });
+  }
   let cardResizing = false;
   function wireCardGrip(shell) {
     const grip = shell.querySelector(".dag-hovercard-grip");
@@ -3264,7 +3377,7 @@
     if (!grip || !card) return;
     grip.addEventListener("dblclick", () => {
       resetCardSize();
-      shell.style.setProperty("--dag-card-w", `${cardDefaultSize(window.innerWidth).w}px`);
+      shell.style.setProperty("--dag-card-w", `${cardDefaultSize(((shell.ownerDocument && shell.ownerDocument.defaultView) || window).innerWidth).w}px`);
       shell.style.removeProperty("--dag-card-h");
     });
     grip.addEventListener("pointerdown", (e) => {
@@ -3274,7 +3387,8 @@
       cardResizing = true;
       const box = card.getBoundingClientRect();
       const start = { w: box.width, h: box.height, x: e.clientX, y: e.clientY };
-      const room = { w: window.innerWidth - box.left - MARGIN, h: window.innerHeight - box.top - MARGIN };
+      const view = (shell.ownerDocument && shell.ownerDocument.defaultView) || window;
+      const room = { w: view.innerWidth - box.left - MARGIN, h: view.innerHeight - box.top - MARGIN };
       try { grip.setPointerCapture(e.pointerId); } catch { /* a synthetic event has no pointer to capture */ }
       let size = null;
       const move = (m) => {
@@ -3288,7 +3402,7 @@
         grip.removeEventListener("pointerup", done);
         grip.removeEventListener("pointercancel", done);
         cardResizing = false;
-        if (size) setCardSize(size);
+        if (size) { setCardSize(size, view); pinHoverCard(); }
         if (!shell.matches(":hover")) scheduleHoverClose();
       };
       grip.addEventListener("pointermove", move);
@@ -3358,9 +3472,10 @@
     }
 
     return `<span class="dag-hovercard dag-hovercard-${tone}" role="dialog">` +
-      `<span class="dag-hovercard-head">${typeBadgeHtml(dag.type, "sm")}` +
+      `<span class="dag-hovercard-head" title="${esc(tt("hoverMove"))}">${typeBadgeHtml(dag.type, "sm")}` +
       `<span class="dag-hovercard-where"><a class="dag-hovercard-table" href="${esc(tableHrefSafe(table))}" data-table-link="${esc(table)}">${esc(table)}</a>` +
-      `<span class="dag-hovercard-dot">·</span>${selfLink("dag-hovercard-field", esc(humanizeField(field)))}</span></span>` +
+      `<span class="dag-hovercard-dot">·</span>${selfLink("dag-hovercard-field", esc(humanizeField(field)))}</span>` +
+      `<button type="button" class="dag-hovercard-x" aria-label="${esc(tt("hoverClose"))}" title="${esc(tt("hoverClose"))}">×</button></span>` +
       (elems.desc && dag.description ? `<span class="dag-hovercard-desc">${esc(dag.description)}</span>` : "") +
       hoverDialectHtml(dag, mode, elems, rowId) +
       (rowId != null && rowId !== "" && witnessOn()
@@ -3428,15 +3543,22 @@
     return stillCurrentPending;
   }
 
-  function openHoverCard(table, field, anchor, rowId) {
+  // opts.pinned: open it as a window at once (a click); the same card drawn again (its witness answered, a newer build loaded) stays where it was
+  // put and as it was.
+  function openHoverCard(table, field, anchor, rowId, opts) {
+    const same = activeHover && activeHover.table === table && activeHover.field === field && activeHover.rowId === rowId;
+    const placed = same ? activeHover.placed : null, pinned = (opts && opts.pinned) || (same && cardPinned);
     cancelHoverClose();
     removeHoverCard();
     if (!anchor) return;
     stillCurrent();
     const html = hoverCardHtml(table, field, rowId);
     if (!html) return;
+    const view = cardView(), doc = view.document;
+    const at = view === window ? anchor : rectIn(view, anchor);
+    if (doc !== document) lendStyles(doc);
 
-    const shell = document.createElement("span");
+    const shell = doc.createElement("span");
     speaks(shell).className = "dag-hovercard-shell dag-hovercard-shell-fixed";
     shell.addEventListener("mouseenter", cancelHoverClose);
     shell.addEventListener("mouseleave", scheduleHoverClose);
@@ -3449,6 +3571,8 @@
     wireCardGrip(shell);
 
     wireRefLinks(shell);
+    // (drawn in another window, a plain link would take that whole window away from its page: it opens beside it instead)
+    if (doc !== document) shell.querySelectorAll("a[href]:not([data-ref-table]):not([data-table-link])").forEach((a) => { a.target = "_blank"; a.rel = "noopener"; });
     shell.querySelectorAll("[data-table-link]").forEach((a) => {
       a.addEventListener("click", (e) => {
         if (e.metaKey || e.ctrlKey || e.shiftKey) return;
@@ -3460,13 +3584,20 @@
     shell.querySelectorAll("a[href]").forEach((a) => a.addEventListener("click", (e) => {
       if (!(e.metaKey || e.ctrlKey || e.shiftKey)) removeHoverCard();
     }));
-    positionHoverCard(shell, anchor);
-    document.body.appendChild(shell);
+    positionHoverCard(shell, at, undefined, view);
+    doc.body.appendChild(shell);
     // Placed by a guess of its height; now that it is drawn, by the height its content has (as drawn: the card's own zoom).
     const drawn = shell.querySelector(".dag-hovercard");
-    if (drawn && drawn.scrollHeight) positionHoverCard(shell, anchor, Math.ceil(drawn.scrollHeight * currentCardSize().zoom) + 2);
+    if (drawn && drawn.scrollHeight) positionHoverCard(shell, at, Math.ceil(drawn.scrollHeight * currentCardSize(view).zoom) + 2, view);
+    if (placed) {
+      shell.style.left = `${placed.left}px`;
+      shell.style.top = `${placed.top}px`;
+      shell.style.setProperty("--dag-card-maxh", `${Math.max(160, view.innerHeight - placed.top - MARGIN)}px`);
+    }
     activeHoverCard = shell;
-    activeHover = { table, field, anchor, rowId };
+    activeHover = { table, field, anchor, rowId, placed };
+    wireCardWindow(shell, view);
+    if (pinned) pinHoverCard();
   }
 
   // The card opens a second after the pointer comes to rest on the badge, or at once on a click (2026-12-19: a page whose every value
@@ -3486,6 +3617,7 @@
     };
     glyphEl.addEventListener("mouseenter", () => {
       cancelHoverOpen();
+      if (cardPinned) return;                    // a card that is a window stays as it is until a click opens another
       if (activeHoverCard) open(); else hoverOpenTimer = setTimeout(open, HOVER_OPEN_DELAY_MS);
     });
     glyphEl.addEventListener("mouseleave", () => { cancelHoverOpen(); scheduleHoverClose(); });
@@ -3493,7 +3625,9 @@
       if (e.metaKey || e.ctrlKey || e.shiftKey) return;
       e.preventDefault();
       e.stopPropagation();
-      open();
+      const rowId = rowOf ? rowOf() : null;
+      const same = activeHoverCard && activeHover && activeHover.table === table && activeHover.field === field && activeHover.rowId === rowId;
+      if (!same) { cancelHoverOpen(); openHoverCard(table, field, glyphEl.getBoundingClientRect(), rowId, { pinned: true }); } else pinHoverCard();
     });
   }
 
@@ -3984,6 +4118,8 @@
   let _prefsWired = false;
   function init(opts) {
     config = Object.assign({}, config, opts || {});
+    // (a card drawn in another window goes with the page that drew it: nothing of this page would answer its links any more)
+    if (!init.wired && typeof window.addEventListener === "function") { window.addEventListener("pagehide", removeHoverCard); init.wired = true; }
     if (config.corner != null && !CORNERS.includes(config.corner)) {
       throw new Error(`EffortlessExplainer.init: corner ${JSON.stringify(config.corner)} is not a corner. Use one of: ${CORNERS.join(", ")}.`);
     }
@@ -4052,7 +4188,7 @@
     closeModal,
     modalBack,
     modalSize, setModalSize, resetModalSize, resizedModalSize, modalSizeApplies,
-    cardDefaultSize, cardSize, setCardSize, resetCardSize, resizedCardSize, cardSizeApplies, positionHoverCard, hoverCardHtml,
+    cardDefaultSize, cardSize, setCardSize, resetCardSize, resizedCardSize, cardSizeApplies, positionHoverCard, hoverCardHtml, rectIn,
     setGlyphsOn,
     mountToggle,
     cornerHtml,
