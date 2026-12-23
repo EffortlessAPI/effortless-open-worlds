@@ -19,18 +19,25 @@ desk('Manager', ({ plan, words, labelOf, edit, $ }) => {
           + `<td class="left">${esc(mins == null ? '' : mins >= 0 ? words('manager-left-minutes', { minutes: mins }) : words('manager-over-minutes', { minutes: -mins }))}</td>`
           + `<td class="status">${esc(words(d.atRisk ? 'manager-late-dish' : d.warned ? 'manager-risk' : 'manager-ok'))}</td></tr>`; }).join('') + '</tbody>'
     : `<tbody><tr><td>${esc(words('manager-none'))}</td></tr></tbody>`;
+  // each delivery in progress (or done) on the delivery workflow: its five states with the one it is in lit; the workflow itself is designed on its own page (the gear)
+  const STAGES = ['ahead', 'soon', 'late', 'arrived', 'left'];
   $('deliveries').innerHTML = plan.suppliers.map((s) => {
     const st = stageOf(s);
     const said = st === 'left' ? words('manager-left') : st === 'arrived' ? words('manager-arrived') : st === 'late' ? words('manager-late', { minutes: s.minutesLate })
       : s.secondsLate != null ? words('manager-ahead', { minutes: Math.max(1, Math.ceil(-s.secondsLate / 60)) }) : '';
     const risk = plan.risks[s.id]?.dishes ?? [];
     return `<div class="delivery ${st}" data-delivery="${esc(s.id)}" data-stage="${st}"><span class="dot"></span><b>${esc(labelOf(s.id))}</b>
-      <span class="said">${esc(said)}</span>${risk.length ? `<span class="puts">${esc(risk.map(labelOf).join(', '))}</span>` : ''}
+      <ol class="flow">${STAGES.map((k) => `<li class="${k}${k === st ? ' now' : ''}" data-state="${k}">${esc(words(`deliveries-state-${k}`))}</li>`).join('')}</ol>
+      <span class="said">${esc(said)}</span>${s.called ? `<span class="called">${esc(words('manager-called'))}</span>` : ''}${risk.length ? `<span class="puts">${esc(risk.map(labelOf).join(', '))}</span>` : ''}
       <span class="acts">
         <button type="button" data-call="${esc(s.id)}"${s.called || s.arrived ? ' disabled' : ''}>${esc(words(s.called ? 'manager-called' : 'manager-call'))}</button>
         <button type="button" data-arrived="${esc(s.id)}"${s.arrived ? ' disabled' : ''}>${esc(words('manager-arrived-button'))}</button>
         <button type="button" data-left="${esc(s.id)}"${!s.arrived || s.left ? ' disabled' : ''}>${esc(words('manager-left-button'))}</button></span></div>`;
   }).join('');
+  // the gear: the delivery workflow these deliveries follow, opened in its own visualizer (the same world, another tab)
+  const gear = $('workflow');
+  gear.textContent = `\u2699 ${words('manager-workflow')}`; gear.title = words('manager-workflow-title');
+  gear.href = self !== top ? '/?stop=Deliveries' : '/deliveries/'; gear.target = '_top';
   const t = plan.terms;
   for (const b of document.querySelectorAll('[data-call]')) b.addEventListener('click', () => edit([{ op: 'state', subject: b.dataset.call, property: t.called, value: true }]));
   for (const b of document.querySelectorAll('[data-arrived]')) b.addEventListener('click', () => edit([{ op: 'state', subject: b.dataset.arrived, property: t.arrived, value: true }]));
