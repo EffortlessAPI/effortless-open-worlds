@@ -37,7 +37,7 @@ desk('Manager', ({ plan, words, labelOf, edit, $ }) => {
   // the gear: the delivery workflow these deliveries follow, opened in its own visualizer (the same world, another tab)
   const gear = $('workflow');
   gear.textContent = `\u2699 ${words('manager-workflow')}`; gear.title = words('manager-workflow-title');
-  gear.href = self !== top ? '/?stop=Deliveries' : '/deliveries/'; gear.target = '_top';
+  gear.href = self !== top ? '/?stop=Deliveries' : '/deliveries/'; gear.target = '_parent';   // (the stop's page is a frame of the editor: the gear opens the workflow in the editor's own tab, not outside it)
   const t = plan.terms;
   for (const b of document.querySelectorAll('[data-call]')) b.addEventListener('click', () => edit([{ op: 'state', subject: b.dataset.call, property: t.called, value: true }]));
   for (const b of document.querySelectorAll('[data-arrived]')) b.addEventListener('click', () => edit([{ op: 'state', subject: b.dataset.arrived, property: t.arrived, value: true }]));
