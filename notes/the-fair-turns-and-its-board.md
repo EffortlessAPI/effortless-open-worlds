@@ -409,6 +409,18 @@ turn". What differs from the design above:
    other world is untouched. Acceptable?
 4. **Leaving a line takes the turn back** (it never happened), rather than a seventh stage, "left the line". Good?
 
+## A turn's card reads as a person reads it (2026-12-22)
+
+Owner, for the Max film: the card of a turn listed the world's helper arithmetic and showed instants in full. Now: a kind of fact is marked a
+**working** in the world (`Properties.IsAWorking`, a world file's `working: true`); the card folds a working behind the same "another kind of
+fact" row as the kinds that do not fit, and the Dashboard, the tables and `GET /api/world` still hold every value. The Fair marks the seven
+helpers (`waitedIfFirst`, `lineBegunSecondsAgo`, `checkSeconds`, `turnRideSeconds`, `turnExitSeconds`, `turnedAwayUnit`, `doneUnit`). A derived
+moment on the day the world's clock is on is shown on the card as a time of day (14:59:55), as the Dashboard shows its moments; another day keeps
+its date. A stated moment (`joined the line at`) is a box a person can type in, so it still shows its whole value: a time-only box would need a
+rule for what typing "15:00:10" states (open question). The drop's name for a turn (`fair-turn-label`, "{person}'s turn on {ride}, {time}") was
+right; the tests' helper `turnLabel` was the one writing ids and instants, and now names a turn as the drop does. Tests: `card-turn-workings`,
+`fair-turn-name`.
+
 ## A ride's height limits have a history (design, 2026-12-22; waits on a publish of rulebook-to-ontology)
 
 Found filming the Max film: a turn's "too short" was worked out from the ride's `minHeight` as it is NOW. Max's 15:00 turn on the Comet

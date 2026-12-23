@@ -94,7 +94,7 @@
   const KINDS = {
     link: () => V.properties.filter((p) => p.PropertyKind === 'object').map((p) => ({ FactPatternId: p.PropertyId, Kind: 'link', Property: p.PropertyId, Wording: p.Label, InverseWording: p.InverseWording ?? null, lineage: p.Lineage ?? null })),
     value: () => V.properties.filter((p) => p.PropertyKind === 'datatype').map((p) => ({ FactPatternId: p.PropertyId, Kind: 'value', Property: p.PropertyId, Wording: p.Label, number: p.Datatype === 'xsd:integer', boolean: p.Datatype === 'xsd:boolean',
-      formula: isBlank(p.ValueFormula) ? null : String(p.ValueFormula) })),     // (a value worked out by a formula, Properties.ValueFormula: computed by the world, never stated)
+      formula: isBlank(p.ValueFormula) ? null : String(p.ValueFormula), working: p.IsAWorking === true, instant: p.Datatype === 'xsd:dateTime' })),     // (a value worked out by a formula, Properties.ValueFormula: computed by the world, never stated)
     // (a class the world leaves out of its ontology is offered nowhere: nobody is one, stated or concluded)
     class: () => { const defined = new Set(V.definitions.map((d) => d.ClassDefinitionId)); return V.classes.filter((c) => !defined.has(c.id) && c.in !== false).map((c) => ({ FactPatternId: `isA:${c.id}`, Kind: 'class', Property: typeProperty().PropertyId, ObjectClass: c.id, Label: c.label ?? c.id, Wording: typeProperty().Label, Badge: c.badge ?? null })); },
     defined: () => V.definitions.map((d) => ({ FactPatternId: `class:${d.ClassDefinitionId}`, Kind: 'defined', Property: typeProperty().PropertyId, ObjectClass: d.ClassDefinitionId, Wording: typeProperty().Label, SwitchField: d.SwitchField ?? null, Badge: d.Badge ?? null, PickGroup: d.PickGroup ?? null, row: d })),
@@ -238,6 +238,12 @@
   const className = (c) => worded(`class-name-${c.ObjectClass}`, c.row?.Label ?? c.ObjectClass);
   const clashesOf = (id) => F.clashes.filter((c) => c.s === id || c.o === id);
   // What an individual says in a property whose values are not individuals: the current value of each.
+  // A moment on the day the world's clock is on is shown as a time of day, as the Fair's Dashboard shows its moments (14:59:55); one on another day keeps its date.
+  const timeOfDay = (p, value) => {
+    if (!p.instant || !V.clock?.now) return String(value);
+    const at = new Date(String(value).replace(' ', 'T')), now = new Date(V.clock.now);
+    return Number.isFinite(at.getTime()) && Number.isFinite(now.getTime()) && at.toISOString().slice(0, 10) === now.toISOString().slice(0, 10) ? at.toISOString().slice(11, 19) : String(value);
+  };
   const valuesOf = (id) => { const mine = V.values.filter((v) => String(v.individual) === String(id)); return kind('value').filter((p) => isDefined(p.Property)).map((p) => { const v = mine.find((x) => x.property === p.Property); return { p, value: v?.value ?? null, at: v?.at ?? null }; }); };
 
   // ---- which kinds of fact are part of the world's ontology now (a row per property; its switch is the stored rulebook's
@@ -1409,11 +1415,12 @@
     const fits = (property) => { const d = V.properties.find((x) => x.PropertyId === property)?.DomainClass; return !isBlank(d) && theirs.has(d); };
     // A kind of fact with no value here whose domain is none of their classes is not a line of its own: it waits behind ONE row (a card in a big world lists dozens of them).
     const far = new Map();
+    const workings = new Set(kind('value').filter((p) => p.working).map((p) => p.Wording));   // (helper values the world's arithmetic reads: Properties.IsAWorking, folded behind the same row)
     for (const { p, value, at } of valuesOf(id)) {
       const label = esc(`${row.label} ${p.Wording}`);
       // A value worked out by a formula is the world's to compute: shown as computed (its formula on hover, the explainer's mark), never a box to type in.
       if (p.formula) {
-        if (!isBlank(value)) lineIn(p.Property, p.Wording).push(`<span class="chip concluded derived" data-derived="${esc(p.Property)}" title="${esc(T('derived-title', { formula: p.formula }))}">${dag(at, at?.field, p.number && CD.countsDown(p.formula) && /^\d+$/.test(String(value)) ? (() => { const { from, n } = counted(`${id}|${p.Property}`, value); return `<span class="count-down" data-key="${esc(`${id}|${p.Property}`)}" data-left="${from}" data-seconds="${n}">${CD.clockText(n)}</span>`; })() : esc(p.boolean ? T(String(value) === 'true' ? 'derived-yes' : 'derived-no') : String(value)))}<small>${esc(T('derived-tag'))}</small>${whyIcon(at, at?.field)}</span>`);
+        if (!isBlank(value)) lineIn(p.Property, p.Wording).push(`<span class="chip concluded derived" data-derived="${esc(p.Property)}" title="${esc(T('derived-title', { formula: p.formula }))}">${dag(at, at?.field, p.number && CD.countsDown(p.formula) && /^\d+$/.test(String(value)) ? (() => { const { from, n } = counted(`${id}|${p.Property}`, value); return `<span class="count-down" data-key="${esc(`${id}|${p.Property}`)}" data-left="${from}" data-seconds="${n}">${CD.clockText(n)}</span>`; })() : esc(p.boolean ? T(String(value) === 'true' ? 'derived-yes' : 'derived-no') : timeOfDay(p, value)))}<small>${esc(T('derived-tag'))}</small>${whyIcon(at, at?.field)}</span>`);
         continue;
       }
       // A yes/no value is a tick box: ticked it is stated true, cleared it is taken back.
@@ -1427,7 +1434,7 @@
     const open = new Set(linkKinds().filter((k) => { const p = V.properties.find((x) => x.PropertyId === k.Property);
       return p?.IsUserAddable === true && (isBlank(p.DomainClass) || theirs.has(p.DomainClass)); }).map((k) => k.Wording));
     const addable = new Set(linkKinds().filter((k) => { const p = V.properties.find((x) => x.PropertyId === k.Property); return p?.IsUserAddable === true && !(!isBlank(p.DomainClass) && theirs.has(p.DomainClass)); }).map((k) => k.Wording));
-    const isFar = (said, chips) => chips.length === (far.get(said) ?? 0) && (chips.length > 0 || addable.has(said));
+    const isFar = (said, chips) => workings.has(said) || (chips.length === (far.get(said) ?? 0) && (chips.length > 0 || addable.has(said)));
     const lineHtml = ([said, chips]) => `<li><span class="wording">${esc(said)}</span>${chips.join('')}${linkPlus(id, said, linkPattern.get(said))}</li>`;
     const section = (name, lines) => `<section class="group"><h4>${esc(name)}</h4><ul class="facts">${lines.map(lineHtml).join('')}</ul></section>`;
     const listed = [...groups].map(([name, lines]) => [name, [...lines].filter(([said, chips]) => chips.length || open.has(said) || addable.has(said))]).filter(([, lines]) => lines.length);
