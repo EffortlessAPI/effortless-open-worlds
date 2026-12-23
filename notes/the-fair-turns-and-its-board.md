@@ -521,3 +521,32 @@ The picture: the lamp shows the world's answer over the second half of the check
 once; a newly drawn person comes in from the right of the green; a ride that ends brings its car home (the coaster's run by the exit, the wheel's bottom,
 the carousel's front by the exit, within 2 world seconds) before its riders step off. Tests: `fair-with-a-parent` (three engines),
 `fair-ride-brings-riders-home` (browser), `fair-purchase-is-seen` (Gran).
+
+## The Dashboard, done properly; every clock on 12 hours (2026-12-23)
+
+Owner, of cut 8 of the Max film: the board "is good conceptually - but we don't have to show raw values. Bring in a UI/UX expert and have them really do
+that dashboard up. Right now it looks like a back of the napkin sketch. We're going for something where the client has paid $5k just for that one dashboard.
+Most of the times can be represented as 'time ago' and or other friendly methods"; "the audit log is totally garbage" (the "Their turns" table: five 24-hour
+times in one cell, five durations in another); and "ALL of the clocks should be 12hr, no military time".
+
+- **`app/public/time-words.js` is the one place a time becomes words**, for every page: `clockTime` ("3:01:05 PM"), `momentWords` (the day too when it is not
+  the world's day), `durationWords` ("15 s", "1 min 30 s"), `fromNowWords` ("2 min ago", "in 30 s"); the units are WorldTexts rows `time-*`. The header's
+  clock, a card's moments (and, beside a stated moment's box, its 12-hour reading), a turn's and a height board's name, the Street's wall clock, the
+  railway's, the garage's, the kitchen's, Town Hall's and the family map's clocks all call it. `testing/app/time-words.test.mjs` fails when a page writes a
+  time by hand again (on the code before, 15 places did).
+- **The Dashboard** (`board.js`, the `.board` block of `fair.css`): the park as a band of tiles and the world's clock; a card per ride (in its line and on it
+  now with faces, the height check, ride and way out as three steps, the limit now, the ride's day); the one picked with their face, classes and numbers,
+  their afternoon as a timeline of turns (the stage now, "joined at 3:00:05 PM · 1 min 15 s ago", a bar of the turn's stages each as long as the world
+  says, behind / now / ahead by the stage the world gives, the whole turn, and one sentence of what happened, `fair-story-*`), and every fact about them;
+  the height boards as a line of boards per ride; the stands; and the machinery (the state machine in the stages' colours with each stage's count, the
+  stage formula laid out an IF to a line, the class tree with counts, the defined classes, the rules as switches, the kinds of fact). Every value is still
+  the world's, marked for the explainer; `valueText` in `board.js` is how one is written (a height of 0 cm, the world's "not said", is a dash).
+  At 1920 x 848 (the Fair's frame in a film) the park, the three rides and the picked person's turns are on the first screen (`fair-board.test.mjs`).
+- **Selectors a film points at**: `.board .park` (`.tile`, `.clock`), `.board .ride-card[data-ride=<id>]` (`.now`, `.steps`, `.limits`, `.day`),
+  `.board .dossier[data-person=<id>]` (`.people [data-pick]`, `.who`, `.stats`, `.turns`, `.turn[data-turn=<id>]` with `.segments`, `.story`,
+  `[data-value="<turn>|queueSeconds"]` and the other four durations), `.board .boards [data-board-of=<ride>] .board-step[data-board=<id>]`,
+  `.board .machinery`, `.board .machine .state[data-stage=<stage>]`, `.board input[data-rule=<id>]`.
+- **The ring's pencil** shows only while its rider is pointed at, is picked, or has the turn's card open (owner: "the pencils should only show up on hover");
+  pointed at and then pressed, it opens the turn's card as before. `fair-ring-pencil-on-hover.test.mjs`.
+- **A card in a frame is compact** (`framed.css`, owner of the film at 3:00: the card "way too big" and "glitching"): it stood a hair taller than its room,
+  and a look that changed a number by a digit tipped it from full size to scaled down, every row wrapping anew. `fair-turn-card-compact.test.mjs`.

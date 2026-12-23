@@ -52,7 +52,7 @@ test('− on the Comet\'s height board states a new board from now; the post dra
     assert.deepEqual(said('CometBoard'), { min: 120, from: AT('09:00:00'), until: AT('15:05:00') }, 'the opening board is in force until the change');
     const later = boards.filter((b) => b !== 'CometBoard').map(said).sort((a, b) => a.min - b.min);
     assert.deepEqual(later, [{ min: 100, from: AT('15:05:00'), until: null }, { min: 110, from: AT('15:05:00'), until: AT('15:05:00') }], 'each press a board from now, the one before it closed');
-    assert.ok(w.individuals.some((i) => i.label === "The Comet's height board, from 15:05:00"), 'a board is named for its ride and its moment');
+    assert.ok(w.individuals.some((i) => i.label === "The Comet's height board, from 3:05:00 PM"), 'a board is named for its ride and its moment');
     assert.equal(Number(value(w, 'Comet', 'minHeightNow')), 100);
     const max = w.individuals.find((i) => i.label.startsWith("Max's turn on The Comet")).id;
     assert.equal(value(w, max, 'stage'), 'turned-away', "Max's turn, checked at 15:00:10 against 120, is still turned away");
@@ -63,12 +63,12 @@ test('− on the Comet\'s height board states a new board from now; the post dra
 
     // The Dashboard: the Comet's boards in the order they went up, and Max's turn with the limits it was checked against.
     await page.run('window.fair.face("board"); window.fair.pick("Max")');
-    await page.until('document.querySelectorAll(\'.boards tr[data-board-of="Comet"]\').length === 3', 'the Comet\'s three boards on the dashboard');
-    const rows = await page.run('[...document.querySelectorAll(\'.boards tr[data-board-of="Comet"]\')].map((tr) => [...tr.querySelectorAll("td")].slice(1).map((td) => td.textContent.trim()))');
-    assert.deepEqual(rows[0], ["The Comet's height board", '09:00:00', '15:05:00', '120 · –']);
-    assert.deepEqual(rows.slice(1).map((r) => r[1]), ['15:05:00', '15:05:00']);
-    await page.until(`!!document.querySelector('.dossier[data-person="Max"] tr[data-turn=${JSON.stringify(max)}] [data-value=${JSON.stringify(`${max}|rideMinCm`)}]')`, "Max's turn, checked against");
-    assert.equal(await page.run(`document.querySelector('[data-value=${JSON.stringify(`${max}|rideMinCm`)}]').textContent`), '120');
+    await page.until('document.querySelectorAll(\'.boards [data-board-of="Comet"] .board-step\').length === 3', 'the Comet\'s three boards on the dashboard');
+    const rows = await page.run('[...document.querySelectorAll(\'.boards [data-board-of="Comet"] .board-step\')].map((b) => [b.querySelector(".limit").title, b.querySelector(".limit").textContent.trim(), b.querySelector(".when").textContent.trim()])');
+    assert.deepEqual(rows[0], ["The Comet's height board", 'at least 120 cm', 'from 9:00:00 AM until 3:05:00 PM']);
+    assert.deepEqual(rows.slice(1).map((r) => r[2].slice(0, 'from 3:05:00 PM'.length)), ['from 3:05:00 PM', 'from 3:05:00 PM']);
+    await page.until(`!!document.querySelector('.dossier[data-person="Max"] .turn[data-turn=${JSON.stringify(max)}] [data-value=${JSON.stringify(`${max}|rideMinCm`)}]')`, "Max's turn, checked against");
+    assert.equal(await page.run(`document.querySelector('[data-value=${JSON.stringify(`${max}|rideMinCm`)}]').textContent`), '120 cm');
     if (SHOTS) await page.shot(path.join(SHOTS, 'dashboard-board-history.png'), { width: 1920, height: 1080 });
     assert.deepEqual(await page.errors(), []);
   } finally { await page.close(); app.stop(); }
