@@ -39,6 +39,8 @@ test('at risk is yellow inside the warning window and late is red after it; tick
     assert.match(await page.run(`document.querySelector('.van[data-supplier=GreenAcre] .van-sign-due').textContent`), /Calling the driver/);
     await page.until(`document.querySelector('.van[data-supplier=GreenAcre] .van-sign').classList.contains('answered')`, 'the answer');
     assert.match(await page.run(`document.querySelector('.van[data-supplier=GreenAcre] .van-sign-due').textContent`), /around the corner/);
+    assert.equal(await page.run(`document.querySelector('.van[data-supplier=GreenAcre] .van-sign-state').textContent`), 'just a few minutes late', 'and says how late');
+    assert.deepEqual(await page.errors(), [], 'nothing threw');
     assert.ok((await app.api('GET', '/api/world')).values.some((v) => v.individual === 'GreenAcre' && v.property === 'wasCalled' && String(v.value) === 'true'), 'stated in the world');
     await at('17:40');   // ten minutes late: red
     assert.equal((await ticket('PlumTart')).cls, 'at-risk'); assert.equal((await ticket('PlumTart')).stamp, 'LATE');
