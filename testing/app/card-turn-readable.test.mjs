@@ -42,7 +42,6 @@ test('a turn\'s card at 1920 x 1080 is at full size, with its stage and seconds 
       return { scale: Number(f.dataset.scale || 1), rows: rows.length, empty: rows.filter((r) => !r.chips).length, vh, wordings: rows.map((r) => r.w), shown: Object.fromEntries(rows.filter((r) => r.chips).map((r) => [r.w, true])), more: !!dlg.querySelector('.kinds-more'), inView: rows.filter((r) => r.chips).every((r) => r.bottom <= vh) };
     })()`);
     console.log(JSON.stringify(got));
-    await page.shot('/private/tmp/claude-502/s/661955676885/scratchpad/turn-card.png', { width: 1920, height: 1080 });
     assert.ok(got.scale >= 0.78, `the turn's card is readable (not shrunk to half) ${JSON.stringify(got)}`);
     assert.ok(got.shown['stage'] && got.shown['seconds left in its stage'] && got.shown['joined the line at'] && got.shown['reaches the front at'], `the turn's own values are listed ${JSON.stringify(got)}`);
     assert.ok(got.more, `the kinds that do not fit a turn wait behind one row ${JSON.stringify(got)}`);

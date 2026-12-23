@@ -54,7 +54,6 @@ test('a turn\'s card folds the world\'s helper values behind one row and shows i
     // the world still holds every one of them, for the Dashboard and the tables
     const world = await app.api('GET', '/api/world');
     assert.ok(world.values.some((v) => v.individual === turn && v.property === 'waitedIfFirst') && world.values.some((v) => v.individual === turn && v.property === 'doneUnit'), 'the world still has the helper values');
-    await page.shot('/private/tmp/claude-502/s/661955676885/scratchpad/turn-card-after.png', { width: 1920, height: 1080 });
     assert.deepEqual(await page.errors(), []);
   } finally { await page.close(); app.stop(); }
 });
