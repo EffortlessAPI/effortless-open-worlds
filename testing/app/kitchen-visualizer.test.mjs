@@ -223,7 +223,7 @@ test('the plan reads only the terms the catalog binds: other terms, other drawin
   const bindings = { Stove: roles({ cook: 'Baker', chef: 'Boss', lineCook: 'Hand', cooks: 'makes', station: 'at', needsIngredient: 'wants', reliesOn: 'trusts' }),
     Pass: roles({ dish: 'Plate', soup: 'Broth', main: 'Big', dessert: 'Sweet', table: 'for', cookedBy: 'madeBy', needs: 'uses', dependsOn: 'relies' }),
     Pantry: roles({ ingredient: 'Spice', comesFrom: 'from' }), DeliveryDoor: roles({ supplier: 'Source', farm: 'Field', bakery: 'Oven', supplies: 'gives' }),
-    DeliveryClock: roles({ due: 'due', arrived: 'here', secondsLate: 'secs', minutesLate: 'mins', pastDue: 'past', window: 'span', soon: 'Near', departed: 'Gone', nearDue: 'closing', hasLeft: 'gone', late: 'Tardy', atRisk: 'Shaky', worried: 'Anxious' }) };
+    DeliveryClock: roles({ due: 'due', arrived: 'here', secondsLate: 'secs', minutesLate: 'mins', pastDue: 'past', window: 'span', soon: 'Near', departed: 'Gone', nearDue: 'closing', hasLeft: 'gone', called: 'phoned', late: 'Tardy', atRisk: 'Shaky', worried: 'Anxious' }) };
   view.isA.push({ individual: 'Mine', class: 'Tardy' }, { individual: 'Stew', class: 'Shaky' });
   const plan = kitchenPlan(view, bindings);
   assert.deepEqual(plan.cooks.map((c) => [c.id, c.kind, c.cooks]), [['Ann', 'cook', ['Stew']]]);

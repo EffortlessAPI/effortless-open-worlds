@@ -148,6 +148,7 @@ html.in-frame #message:empty { display: none; }
 .delivery-strip .strip-fill { fill: #3fae5a; transition: width 0.9s linear, fill 0.4s; }
 .delivery-strip[data-stage="soon"] .strip-fill { fill: #f2b01e; }
 .delivery-strip[data-stage="late"] .strip-fill { fill: var(--risk); }
+.delivery-strip .strip-tick { fill: #1c2a3a; opacity: 0.55; }
 .delivery-strip[data-stage="none"] { display: none; }
 .van.has-left { display: none; }
 

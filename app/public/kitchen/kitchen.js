@@ -467,6 +467,8 @@ function makeVan(s) {
   const strip = mk('g', { class: 'delivery-strip', 'data-strip': s.id, transform: 'translate(0 24)' }, g);
   mk('rect', { class: 'strip-track', x: -88, y: 0, width: 176, height: 11, rx: 5.5 }, strip);
   mk('rect', { class: 'strip-fill', x: -88, y: 0, width: 0, height: 11, rx: 5.5 }, strip);
+  // where the bar turns yellow: the warning window is the last third of the way to the due time (the bar fills over three windows), so the tick stands two thirds along
+  mk('rect', { class: 'strip-tick', x: -88 + 176 * (2 / 3) - 1, y: -2, width: 2, height: 15 }, strip);
   mk('title', {}, g);
   return { g, role: 'van', body, wheels, sign: sg, strip };
 }
