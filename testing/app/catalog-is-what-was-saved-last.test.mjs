@@ -20,9 +20,10 @@ function visitor(origin) {
   return { ask, ok };
 }
 const swap = (from, to) => [
-  { op: 'unstate', subject: 'Midway', property: 'binds', value: `tooShort=${from[0]}` }, { op: 'unstate', subject: 'Midway', property: 'binds', value: `tooTall=${from[1]}` },
-  { op: 'state', subject: 'Midway', property: 'binds', value: `tooShort=${to[0]}` }, { op: 'state', subject: 'Midway', property: 'binds', value: `tooTall=${to[1]}` }];
-const RIGHT = ['TooShortToRide', 'TooTallToRide'], SWAPPED = ['TooTallToRide', 'TooShortToRide'];
+  { op: 'unstate', subject: 'Turns', property: 'binds', value: `tooShort=${from[0]}` }, { op: 'unstate', subject: 'Turns', property: 'binds', value: `tooTall=${from[1]}` },
+  { op: 'state', subject: 'Turns', property: 'binds', value: `tooShort=${to[0]}` }, { op: 'state', subject: 'Turns', property: 'binds', value: `tooTall=${to[1]}` }];
+// (the words of the Fair's height signs are the Turns widget's since a go on a ride became a turn: notes/the-fair-turns-and-its-board.md)
+const RIGHT = ['TooShortForTheRide', 'TooTallForTheRide'], SWAPPED = ['TooTallForTheRide', 'TooShortForTheRide'];
 
 test('the catalog is the version an admin\'s Save made current last, even when that Save is a version kept before', { timeout: 10 * 60 * 1000 }, async () => {
   const app = await startApp({ engine: 'typescript', port: PORT, env: { RUN_AS: '' } });
@@ -30,7 +31,7 @@ test('the catalog is the version an admin\'s Save made current last, even when t
   try {
     const admin = await site('admin@towns.test'), donny = await site('donny@towns.test');
     const page = async () => (await donny.ok('GET', '/api/visualizers/HostedApp')).page;
-    const fair = async () => { const m = (await donny.ok('GET', '/api/visualizers/Fair')).widgets.Midway.roles; return [m.tooShort, m.tooTall]; };
+    const fair = async () => { const m = (await donny.ok('GET', '/api/visualizers/Fair')).widgets.Turns.roles; return [m.tooShort, m.tooTall]; };
     const { slug } = await admin.ok('POST', '/api/administration');
     const houses = async () => (await admin.ok('GET', '/api/home')).worlds.find((t) => t.slug === slug).houses.map((h) => h.number);
     // From version 1, a page for the hosted app (saved: v2); from version 1 again, another page (saved: v3)
