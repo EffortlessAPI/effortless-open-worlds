@@ -790,8 +790,6 @@ function tagWords(x) {
   let text;
   if (x.left != null) {
     const left = Math.max(0, Math.ceil(x.left - passed(view.clock, readAt)));
-    if (left === x.shownLeft && x.tag.querySelector('.tag-where').textContent) return;
-    x.shownLeft = left;
     text = words('railway-leaves-in', { station: labelOf(t.headsTo), left: clockText(left) });
   } else {
     text = !t.at ? words('railway-depot') : !t.headsTo ? words('railway-no-destination') : t.there ? words('railway-there', { station: labelOf(t.headsTo) })

@@ -186,3 +186,23 @@ test('the station clock is never drawn without its time: drawn again (a change o
     assert.deepEqual(await page.run('window.__emptyClock'), [], 'every time the clock was drawn, it told the time');
   } finally { await page.close(); await app.stop(); }
 });
+
+test('a train\'s tag says what holds now: a way lost and found again with the clock stopped, it says the time left again, not "no known way"', { timeout: 300000 }, async () => {
+  // (take 8's scene 9 opened with the Flyer's tag saying "no known way to Hollow End" on a tag no longer red: the count it showed before the way was lost was
+  // the same number, so the tag kept the words of the moment between)
+  const app = await startApp({ port: 44158, env: { RULEBOOK_PATH: dayOne('railway-tag-now-') } });
+  const edit = (...ops) => app.api('POST', '/api/world/edit', { ops });
+  const page = await openPage('http://127.0.0.1:44158/railway/', { timeoutMs: 30000 });
+  const tag = () => page.run(`[...document.querySelectorAll('.train-tag')].find((t) => /Valley Flyer/.test(t.textContent))?.querySelector('.tag-where')?.textContent ?? ''`);
+  try {
+    await page.size(1500, 900);
+    await edit(...RULES.map((rule) => ({ op: 'rule', rule, on: true })), { op: 'clock', at: '2026-12-21T09:12:00Z', running: false });
+    await page.until(`/leaves in 28:00/.test([...document.querySelectorAll('.train-tag')].find((t) => /Valley Flyer/.test(t.textContent))?.textContent ?? '')`, 'the Flyer leaving in 28 minutes');
+    await edit({ op: 'unstate', subject: 'Millbrook', property: 'isTrackTo', object: 'HollowEnd' });
+    await page.until(`/no known way/.test([...document.querySelectorAll('.train-tag')].find((t) => /Valley Flyer/.test(t.textContent))?.textContent ?? '')`, 'no known way, the track taken up');
+    await edit({ op: 'state', subject: 'Millbrook', property: 'isTrackTo', object: 'HollowEnd' });
+    await page.until('window.railway.plan().trains.find((t) => t.id === "ValleyFlyer").canGet', 'a way again');
+    await new Promise((r) => setTimeout(r, 600));
+    assert.match(await tag(), /leaves in 28:00/, 'the tag says the time left again');
+  } finally { await page.close(); await app.stop(); }
+});
