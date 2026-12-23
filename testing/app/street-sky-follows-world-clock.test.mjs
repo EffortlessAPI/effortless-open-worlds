@@ -31,7 +31,7 @@ test("the Street's sky and wall clock are the world's clock's hour: 15:08 stays 
       // (the street's own day runs at 2x, a whole day in 30 s: give it plenty of time to leave the afternoon)
       await new Promise((r) => setTimeout(r, 6000));
       let r = await read();
-      assert.match(r.time, /15:08/, `the wall clock tells the world's 15:08: ${r.time}`);
+      assert.match(r.time, /3:08 PM/, `the wall clock tells the world's 3:08 PM: ${r.time}`);
       assert.equal(r.night, false, 'it is not night');
       assert.equal(r.sky, 'rgb(142,203,255)', `the sky is the day's blue: ${r.sky}`);
       await app.api('POST', '/api/world/edit', { ops: [{ op: 'clock', at: '2026-12-20T21:30:00Z', running: false }] });
