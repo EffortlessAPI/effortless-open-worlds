@@ -13819,6 +13819,9 @@ INSERT INTO world_texts (world_text_id, text)
 VALUES ('add-property-done', '{name} is a property of the world now: every card can state it') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
+VALUES ('add-property-home-chosen', '{name} is a property of {home} now: this one is stated to be several kinds of thing ({classes}), and the first of them is its home. Every card can state it') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
 VALUES ('add-property-formula', 'worked out by a formula') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
@@ -14807,6 +14810,30 @@ VALUES ('kitchen-late-nothing', 'Nothing on the pass depends on it.') ON CONFLIC
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('kitchen-late-close', 'The van arrives') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('kitchen-stamp-warn', 'AT RISK') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('kitchen-stamp-late', 'LATE') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('kitchen-left', '{minutes} min left') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('kitchen-over', '{minutes} min over') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('kitchen-served-by', 'serve by {time}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('kitchen-ask-manager', 'Ask the manager') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('kitchen-call-ring', 'Calling the driver') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('kitchen-call-reply', 'Driver: right around the corner, a few minutes late') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('railway-title', 'Railway') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;

@@ -46802,6 +46802,11 @@ effortless-open-worlds:add-property-done a owl:NamedIndividual , effortless-open
     effortless-open-worlds:worldTextId "add-property-done" ;
     effortless-open-worlds:text "{name} is a property of the world now: every card can state it" .
 
+effortless-open-worlds:add-property-home-chosen a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
+    erb:key "add-property-home-chosen" ;
+    effortless-open-worlds:worldTextId "add-property-home-chosen" ;
+    effortless-open-worlds:text "{name} is a property of {home} now: this one is stated to be several kinds of thing ({classes}), and the first of them is its home. Every card can state it" .
+
 effortless-open-worlds:add-property-formula a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "add-property-formula" ;
     effortless-open-worlds:worldTextId "add-property-formula" ;
@@ -48451,6 +48456,46 @@ effortless-open-worlds:kitchen-late-close a owl:NamedIndividual , effortless-ope
     erb:key "kitchen-late-close" ;
     effortless-open-worlds:worldTextId "kitchen-late-close" ;
     effortless-open-worlds:text "The van arrives" .
+
+effortless-open-worlds:kitchen-stamp-warn a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
+    erb:key "kitchen-stamp-warn" ;
+    effortless-open-worlds:worldTextId "kitchen-stamp-warn" ;
+    effortless-open-worlds:text "AT RISK" .
+
+effortless-open-worlds:kitchen-stamp-late a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
+    erb:key "kitchen-stamp-late" ;
+    effortless-open-worlds:worldTextId "kitchen-stamp-late" ;
+    effortless-open-worlds:text "LATE" .
+
+effortless-open-worlds:kitchen-left a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
+    erb:key "kitchen-left" ;
+    effortless-open-worlds:worldTextId "kitchen-left" ;
+    effortless-open-worlds:text "{minutes} min left" .
+
+effortless-open-worlds:kitchen-over a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
+    erb:key "kitchen-over" ;
+    effortless-open-worlds:worldTextId "kitchen-over" ;
+    effortless-open-worlds:text "{minutes} min over" .
+
+effortless-open-worlds:kitchen-served-by a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
+    erb:key "kitchen-served-by" ;
+    effortless-open-worlds:worldTextId "kitchen-served-by" ;
+    effortless-open-worlds:text "serve by {time}" .
+
+effortless-open-worlds:kitchen-ask-manager a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
+    erb:key "kitchen-ask-manager" ;
+    effortless-open-worlds:worldTextId "kitchen-ask-manager" ;
+    effortless-open-worlds:text "Ask the manager" .
+
+effortless-open-worlds:kitchen-call-ring a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
+    erb:key "kitchen-call-ring" ;
+    effortless-open-worlds:worldTextId "kitchen-call-ring" ;
+    effortless-open-worlds:text "Calling the driver" .
+
+effortless-open-worlds:kitchen-call-reply a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
+    erb:key "kitchen-call-reply" ;
+    effortless-open-worlds:worldTextId "kitchen-call-reply" ;
+    effortless-open-worlds:text "Driver: right around the corner, a few minutes late" .
 
 effortless-open-worlds:railway-title a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "railway-title" ;

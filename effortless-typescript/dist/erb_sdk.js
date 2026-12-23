@@ -2303,7 +2303,7 @@ export const erbTables = [
         ],
         lookups: [],
         aggregations: [] },
-    { name: "WorldTexts", file: "world_texts", rulebookRows: 638, fields: worldTextsFieldTypes,
+    { name: "WorldTexts", file: "world_texts", rulebookRows: 647, fields: worldTextsFieldTypes,
         columns: { world_text_id: "WorldTextId", text: "Text", name: "Name" },
         stored: ["world_text_id", "text"],
         compute: (row) => computeWorldTexts(row),
