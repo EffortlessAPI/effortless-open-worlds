@@ -195,10 +195,12 @@ test('the plan reads only the terms the catalog binds: other terms, other drawin
   };
   const roles = (r) => ({ roles: r });
   const bindings = { Midway: roles({ ride: 'Attraction', wheel: 'Whirl', coaster: 'Loop', carousel: 'Roundabout', riders: 'carries', minHeight: 'tallEnough', busy: 'Packed',
-    maxHeight: 'shortEnough', rideSeconds: 'lasts', qualifySeconds: 'measured', exitSeconds: 'outIn', park: 'Grounds' }),
+    maxHeight: 'shortEnough', rideSeconds: 'lasts', qualifySeconds: 'measured', exitSeconds: 'outIn', park: 'Grounds',
+    board: 'Sign', hasBoard: 'posts', boardMin: 'atLeast', boardMax: 'atMost', boardFrom: 'upFrom', boardUntil: 'downAt' }),
     Turns: roles({ turn: 'Go', of: 'goOf', on: 'goOn', behind: 'after', joined: 'since', ahead: 'nAhead', stage: 'phase', left: 'remaining', length: 'phaseLength',
       front: 'atFront', checked: 'measuredAt', ends: 'until', out: 'outAt', queuing: 'Waiting', qualifying: 'Measuring', riding: 'Aboard', exiting: 'Leaving', done: 'Over',
-      turnedAway: 'Refused', tooShort: 'Tiny', tooTall: 'Giant', noTime: 'Untimed' }),
+      turnedAway: 'Refused', tooShort: 'Tiny', tooTall: 'Giant', noTime: 'Untimed',
+      checkedMin: 'leastThen', checkedMax: 'mostThen' }),
     Concession: roles({ vendor: 'Kiosk', hotdog: 'Grill', candy: 'Sugar', boughtFrom: 'buysAt' }), RideQueue: roles({ queuesFor: 'linesUpFor' }), Onlookers: roles({ watches: 'looksAt' }),
     Fairgoer: roles({ person: 'Guest', isWith: 'accompanies', height: 'tall', rides: 'sitsOn', thrill: 'Daredevil', hasRidden: 'rode' }) };
   const plan = fairPlan(view, bindings);
