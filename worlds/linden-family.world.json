@@ -57,7 +57,7 @@
     ["Carla", "isParentOf", "Ella"],
     ["Carla", "isParentOf", "Finn"],
     ["Desmond", "isParentOf", "Ella"],
-    ["Finn", "isChildOf", "Desmond"],
+    ["Desmond", "isParentOf", "Finn"],
     ["Ella", "isSiblingOf", "Finn"],
     ["Finn", "isSiblingOf", "Gus"],
     ["Ella", "isSpouseOf", "Iris"],

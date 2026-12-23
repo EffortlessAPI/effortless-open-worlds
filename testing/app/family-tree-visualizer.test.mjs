@@ -46,7 +46,9 @@ test('The Linden Family: four generations, couples side by side, each child unde
     assert.deepEqual(p.couples.map((c) => [c.a, c.b, c.ab, c.ba]), [['Ada', 'Bruno', 'stated', 'concluded'], ['Carla', 'Desmond', 'stated', 'concluded'], ['Ella', 'Iris', 'stated', 'concluded']]);
     assert.equal(p.people.find((x) => x.id === 'Iris').placedBy, 'spouse');
     assert.equal(p.people.find((x) => x.id === 'Gus').placedBy, 'sibling');
-    // Inverse: Carla is stated a child of Bruno and Finn of Desmond, from the child's end: the tree hangs them from those parents by the concluded parent link.
+    // Inverse: Carla is stated a child of Bruno, from the child's end: the tree hangs her from those parents by the concluded parent link. Finn's parents are both stated
+    // from the parents' end, so his line is solid like Ella's (owner, 2026-12-23, watching the film: "why is Finn not a solid line like every other real child of Carla and Desmond").
+    assert.equal(await page.run('(() => { const c = document.querySelector(".kin-line.drop[data-child=Finn]").classList; return c.contains("stated") && !c.contains("concluded"); })()'), true, 'Finn\'s line is stated, like Ella\'s');
     assert.deepEqual((await familyOf(page, 'Carla')).parents, ['Ada', 'Bruno']);
     assert.deepEqual((await familyOf(page, 'Finn')).parents, ['Carla', 'Desmond']);
     assert.deepEqual((await familyOf(page, 'Finn')).children, ['Ella', 'Finn', 'Gus'], 'Gus hangs under his half-brother\'s bar by his own sibling link');
@@ -95,10 +97,11 @@ test('The Linden Family: four generations, couples side by side, each child unde
     await page.until('window.familyTree.lit().ancestors.length === 5', 'the five again');
     await page.run('window.familyTree.unpick()');
 
-    // Inverse off: Bruno is no parent of Carla and Desmond none of Finn (both were stated from the child's end); Finn hangs from his mother alone.
+    // Inverse off: Bruno is no parent of Carla (stated from her end); Carla hangs from her mother alone, and Finn, stated from both his parents' ends, keeps both.
     await app.api('POST', '/api/world/edit', { ops: [{ op: 'rule', rule: 'inverse', on: false }] });
-    await page.until('window.familyTree.plan().families.find((f) => f.children.includes("Finn")).parents.join() === "Carla"', 'Finn under Carla alone');
+    await page.until('window.familyTree.plan().families.find((f) => f.children.includes("Carla")).parents.join() === "Ada"', 'Carla under Ada alone');
     assert.deepEqual((await familyOf(page, 'Carla')).parents, ['Ada']);
+    assert.deepEqual((await familyOf(page, 'Finn')).parents, ['Carla', 'Desmond'], 'Finn keeps both parents: each is stated from the parent\'s end');
     assert.deepEqual((await familyOf(page, 'Ella')).parents, ['Carla', 'Desmond']);
     assert.equal((await plan(page)).people.find((x) => x.id === 'Bruno').placedBy, 'spouse', 'Bruno stands beside Ada by their marriage alone');
     await new Promise((r) => setTimeout(r, 1500));
