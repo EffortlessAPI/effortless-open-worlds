@@ -5,9 +5,11 @@ A line leaves this file when it is committed, pushed and green in `testing/test-
 
 ## Needs the owner's yes (production)
 
-- **Publish the copy's image with the site.** Since 2026-12-22 the site and a copy speak `X-World-Token`, `WORLD_*` settings and
-  `RUN_AS=world`, and pages have no `/v2/`. An image built before does not work with the new site: `world-copy/publish-image.sh <tag>`,
-  then the tag in `effortless-app.json`, in the same release.
+- **Publish the site.** The copy's image of 2026-12-24 is in the registry and named in `effortless-app.json`
+  (`//image/southpark-town-copy:2026-12-24a`, built from the code of that morning: the server in `app/routes/`, shutdown that closes
+  the copies). The site itself is on the release before 2026-12-22 until it is published, and an image and a site of different
+  builds do not work together: publish from the Publish tab. After more work on the app or a build, the image is made again
+  (`world-copy/publish-image.sh <tag>`, then the tag in `effortless-app.json`) before the publish.
 - **The first publish that carries `migrations/0005-towns-are-worlds`.** It carries a stage's `towns` and each version's `town` into
   the renamed table and column. The site's release code was read on 2026-12-23 (`stages/publish.js`, never run against a stage): a
   table or column the rules no longer have is left in place, the new table is made first, the migration runs next in the same
