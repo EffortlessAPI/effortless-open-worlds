@@ -52,7 +52,7 @@
     { "ClassDefinitionId": "WorriedCook", "Label": "Worried", "Meaning": "A cook who relies on a late supplier.", "OnProperty": "reliesOn", "SomeValuesFrom": "LateSupplier", "SortOrder": 44 },
     { "ClassDefinitionId": "WarnedDish", "Label": "At risk", "Meaning": "A dish that depends on a supplier inside its warning window (yellow: the delivery is not late yet).", "OnProperty": "dependsOn", "SomeValuesFrom": "DueSoon", "SortOrder": 47 },
     { "ClassDefinitionId": "WarnedCook", "Label": "Nervous", "Meaning": "A cook who relies on a supplier inside its warning window.", "OnProperty": "reliesOn", "SomeValuesFrom": "DueSoon", "SortOrder": 48 },
-    { "ClassDefinitionId": "DueSoon", "Label": "Due soon", "Meaning": "A delivery whose due time is close, within its warning window, and which has not passed it.", "OnProperty": "isNearDue", "HasValue": "true", "SortOrder": 45 },
+    { "ClassDefinitionId": "DueSoon", "Label": "Due soon", "Meaning": "A delivery whose due time is close, within its warning window, and which has not passed it and has not arrived: counted over the facts in hand (closed world).", "OnProperty": "isNearDue", "HasValue": "true", "NotIn": "Arrived", "IsClosedWorld": true, "SortOrder": 45 },
     { "ClassDefinitionId": "Departed", "Label": "Left", "Meaning": "A delivery that has arrived and whose van has since left.", "OnProperty": "hasLeft", "HasValue": "true", "SortOrder": 46 }
   ],
   "axioms": [
