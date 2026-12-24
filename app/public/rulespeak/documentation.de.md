@@ -24,24 +24,24 @@ _Jessica Talisman's ontology explainer, as a rulebook: the page's ten facts, fiv
 | No Conclusions Text | Ein definiertes Attribut. | _Message shown when the selected facts and rules add no conclusion._ |
 | Rounds | Ein definiertes Attribut. | _How many times over every rule is applied (tools/set-rounds.py writes the fields of each round and this number)._ |
 | Big School Min Size | Ein definiertes Attribut. | _How many students a school needs to be a big school (the world reads it: a big school has at least this many). A setting of the world, never a line of code; the world model holds the same number in its Reasoning table._ |
-| Big School is on | Wahr, wenn eine leere Zeichenkette. | _The world's switch of the defined class Big school; carried to the world's Reasoning.BigSchoolIsOn as BigSchoolMinSize is, so it is part of a version._ |
-| Big School Student is on | Wahr, wenn eine leere Zeichenkette. | _The world's switch of the defined class At a big school; carried to the world's Reasoning.BigSchoolStudentIsOn as BigSchoolMinSize is, so it is part of a version._ |
-| Empty Building is on | Wahr, wenn eine leere Zeichenkette. | _The world's switch of the defined class Empty building; carried to the world's Reasoning.EmptyBuildingIsOn as BigSchoolMinSize is, so it is part of a version._ |
-| Street Friends Play is on | Wahr, wenn eine leere Zeichenkette. | _Whether the street draws "Friends play at the park" (the StreetFeatures row friendsPlay names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says._ |
-| Street Juggler is on | Wahr, wenn eine leere Zeichenkette. | _Whether the street draws "A juggler juggles" (the StreetFeatures row juggler names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says._ |
-| Street Sibling Fights is on | Wahr, wenn eine leere Zeichenkette. | _Whether the street draws "Siblings fight at night" (the StreetFeatures row siblingFights names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says._ |
-| Street Favorite Color is on | Wahr, wenn eine leere Zeichenkette. | _Whether the street draws "A favorite color rings a picture" (the StreetFeatures row favoriteColor names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says._ |
-| Street Address is on | Wahr, wenn eine leere Zeichenkette. | _Whether the street draws "A physical address is a house plate" (the StreetFeatures row address names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says._ |
-| Street Student Cap is on | Wahr, wenn eine leere Zeichenkette. | _Whether the street draws "A student wears a graduation cap" (the StreetFeatures row studentCap names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says._ |
-| Street Go to School is on | Wahr, wenn eine leere Zeichenkette. | _Whether the street draws "Children go to school" (the StreetFeatures row goToSchool names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says._ |
-| Street Big School is on | Wahr, wenn eine leere Zeichenkette. | _Whether the street draws "A big school is drawn big, with the BIG sign" (the StreetFeatures row bigSchool names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says._ |
-| Street School Bus is on | Wahr, wenn eine leere Zeichenkette. | _Whether the street draws "The big school's bus" (the StreetFeatures row schoolBus names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says._ |
-| Street Empty School is on | Wahr, wenn eine leere Zeichenkette. | _Whether the street draws "The EMPTY sign" (the StreetFeatures row emptySchool names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says._ |
+| Big School is on | Ein definiertes Attribut. | _The world's switch of the defined class Big school; carried to the world's Reasoning.BigSchoolIsOn as BigSchoolMinSize is, so it is part of a version._ |
+| Big School Student is on | Ein definiertes Attribut. | _The world's switch of the defined class At a big school; carried to the world's Reasoning.BigSchoolStudentIsOn as BigSchoolMinSize is, so it is part of a version._ |
+| Empty Building is on | Ein definiertes Attribut. | _The world's switch of the defined class Empty building; carried to the world's Reasoning.EmptyBuildingIsOn as BigSchoolMinSize is, so it is part of a version._ |
+| Street Friends Play is on | Ein definiertes Attribut. | _Whether the street draws "Friends play at the park" (the StreetFeatures row friendsPlay names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says._ |
+| Street Juggler is on | Ein definiertes Attribut. | _Whether the street draws "A juggler juggles" (the StreetFeatures row juggler names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says._ |
+| Street Sibling Fights is on | Ein definiertes Attribut. | _Whether the street draws "Siblings fight at night" (the StreetFeatures row siblingFights names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says._ |
+| Street Favorite Color is on | Ein definiertes Attribut. | _Whether the street draws "A favorite color rings a picture" (the StreetFeatures row favoriteColor names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says._ |
+| Street Address is on | Ein definiertes Attribut. | _Whether the street draws "A physical address is a house plate" (the StreetFeatures row address names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says._ |
+| Street Student Cap is on | Ein definiertes Attribut. | _Whether the street draws "A student wears a graduation cap" (the StreetFeatures row studentCap names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says._ |
+| Street Go to School is on | Ein definiertes Attribut. | _Whether the street draws "Children go to school" (the StreetFeatures row goToSchool names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says._ |
+| Street Big School is on | Ein definiertes Attribut. | _Whether the street draws "A big school is drawn big, with the BIG sign" (the StreetFeatures row bigSchool names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says._ |
+| Street School Bus is on | Ein definiertes Attribut. | _Whether the street draws "The big school's bus" (the StreetFeatures row schoolBus names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says._ |
+| Street Empty School is on | Ein definiertes Attribut. | _Whether the street draws "The EMPTY sign" (the StreetFeatures row emptySchool names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says._ |
 | Street Speed | Ein definiertes Attribut. | _How fast the street's day goes by: 1, 2, 4 or 10 times its own pace (a press of the street's clock). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version._ |
-| Street Note is Closed | Wahr, wenn eine leere Zeichenkette. | _Whether the street's yellow note (the stop's own words) is closed to its question mark. A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version._ |
+| Street Note is Closed | Ein definiertes Attribut. | _Whether the street's yellow note (the stop's own words) is closed to its question mark. A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version._ |
 | Clock Instant | Ein definiertes Attribut. | _The world's own clock: the time it showed when it was last set (stopped, run, sped up, wound back or on). NOW() in a derived value is the world's now, never the time outside it._ |
 | Clock Set At | Ein definiertes Attribut. | _The time outside the world when the clock was last set: while it runs, the world's now is ClockInstant and as many seconds more as have passed outside since then, times ClockSpeed (the tables' Reasoning.WorldNow)._ |
-| Clock is Running | Wahr, wenn eine leere Zeichenkette. | _Whether the world's clock runs. Stopped, the world's time stands still at ClockInstant, and every value worked out from NOW() with it._ |
+| Clock is Running | Ein definiertes Attribut. | _Whether the world's clock runs. Stopped, the world's time stands still at ClockInstant, and every value worked out from NOW() with it._ |
 | Clock Speed | Ein definiertes Attribut. | _How many of the world's seconds pass in each second outside it while the clock runs (1: as fast as outside; 10: ten times as fast)._ |
 | Name | Entspricht Label. | _Order 1. Display name of the graph._ |
 | Count of Stated Facts | Die Gesamtsumme von In Effect Unit über die mit dem Graph verbundenen Statements. | _Order 5. Facts that are switched on and in effect._ |
@@ -77,13 +77,13 @@ _ƒ kennzeichnet eine berechnete Spalte._
 | **Rule** | The rule switches: the five of her page, and the two this rebuild added (IsAddition). | — |
 | Label | Ein definiertes Attribut. | _The rule's name on the page._ |
 | Explanation | Ein definiertes Attribut. | _The rule's one-line explanation on the page._ |
-| Is Enabled | Wahr, wenn eine leere Zeichenkette. | _The rule's checkbox._ |
+| Is Enabled | Ein definiertes Attribut. | _The rule's checkbox._ |
 | Sort Order | Ein definiertes Attribut. | _Position in the rule list._ |
-| Is Addition | Wahr, wenn eine leere Zeichenkette. | _TRUE for a rule this rebuild added. Her page has the five where it is FALSE, and shows no other._ |
+| Is Addition | Ein definiertes Attribut. | _TRUE for a rule this rebuild added. Her page has the five where it is FALSE, and shows no other._ |
 | Glyph | Ein definiertes Attribut. | _The rule's mark in the world's panel and on the links it acts on (⇄ for Inverse)._ |
 | Pick Group | Ein definiertes Attribut. | _The group of the world's panel the rule is ticked in (PickGroups)._ |
 | Axiom Column | Ein definiertes Attribut. | _Which axiom of a property or class the rule acts on, as the platform's Schema rows name it (ERBTables and ERBFields of the world's tables: InverseLabel, IsSymmetric, ChainOf...; several are comma-separated). The panel reads from it which links a rule touches._ |
-| Is Required | Wahr, wenn eine leere Zeichenkette. | _TRUE when a link this rule gives its other end to cannot exist without it (is child of needs Inverse, a friend link needs Symmetric): ticking the link switches the rule on. FALSE for a rule that only adds conclusions._ |
+| Is Required | Ein definiertes Attribut. | _TRUE when a link this rule gives its other end to cannot exist without it (is child of needs Inverse, a friend link needs Symmetric): ticking the link switches the rule on. FALSE for a rule that only adds conclusions._ |
 | Name | Entspricht Label. | _Order 1. The rule's name._ |
 
 <details open>
@@ -130,8 +130,8 @@ _ƒ kennzeichnet eine berechnete Spalte._
 | Portrait | Ein definiertes Attribut. | _The portrait drawn for this thing; set when its name matches a portrait alias._ |
 | Sub Class of | Ein definiertes Attribut. | _For a class: the ThingId of the broader class it is a kind of (rdfs:subClassOf). With the Subclass rule on, a member of this class is concluded to be a member of that one. Blank for an individual, and for a class that is a kind of nothing named here._ |
 | Disjoint With | Ein definiertes Attribut. | _For a class: the ThingIds of the classes that share no member with it, separated by ', ' (owl:disjointWith). With the Disjoint rule on, an individual that is a member of this class and of one of those is a contradiction. Blank for an individual, and for a class that is disjoint with nothing named here._ |
-| Is Carried | Wahr, wenn eine leere Zeichenkette. | _For a class: a town brought it with it and the platform does not model it (a Teacher, a Courthouse). What is stated to be one is kept and shown as that; no rule but Subclass reads it and the street draws nothing for it. It goes out again with the town when the town is exported. Blank or false for the platform's own classes and for individuals._ |
-| Is Out of Ontology | Wahr, wenn eine leere Zeichenkette. | _For a class: it has been taken out of this world's ontology (a world that is no school has no School and no Student). Nobody is one, stated or concluded, and nothing follows from being one; the facts that say somebody is one are kept, and none of them holds. Blank (as a class added anywhere is) means it is in. Blank for individuals._ |
+| Is Carried | Ein definiertes Attribut. | _For a class: a town brought it with it and the platform does not model it (a Teacher, a Courthouse). What is stated to be one is kept and shown as that; no rule but Subclass reads it and the street draws nothing for it. It goes out again with the town when the town is exported. Blank or false for the platform's own classes and for individuals._ |
+| Is Out of Ontology | Ein definiertes Attribut. | _For a class: it has been taken out of this world's ontology (a world that is no school has no School and no Student). Nobody is one, stated or concluded, and nothing follows from being one; the facts that say somebody is one are kept, and none of them holds. Blank (as a class added anywhere is) means it is in. Blank for individuals._ |
 | Badge | Ein definiertes Attribut. | _For a class: the marker whoever is one wears on the graph and on the street (student: a graduation cap); blank for none, and for individuals._ |
 | Portrait Name | Der Display Name des zugehörigen Portrait des Thing. | _Order 1. The name the portrait goes by._ |
 | Portrait Page | Aus dem zugehörigen Portrait übernommen. | _Order 1. Where the portrait comes from._ |
@@ -207,12 +207,12 @@ _ƒ kennzeichnet eine berechnete Spalte._
 | Label | Ein definiertes Attribut. | _The property's wording on the page._ |
 | Property Kind | Ein definiertes Attribut. | _'object' links two things, 'datatype' links a thing to a value, 'type' states class membership._ |
 | Datatype | Ein definiertes Attribut. | _The value's XML Schema datatype for a datatype property; blank otherwise._ |
-| Is User Addable | Wahr, wenn eine leere Zeichenkette. | _Offered in the page's Add fact form._ |
-| Has One Current Value | Wahr, wenn eine leere Zeichenkette. | _The page keeps one current value per person: switching a value on replaces the earlier one._ |
-| Is Symmetric | Wahr, wenn eine leere Zeichenkette. | _The symmetric rule makes this link true in both directions._ |
-| Is Transitive | Wahr, wenn eine leere Zeichenkette. | _The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty)._ |
-| Is Out of Ontology | Wahr, wenn eine leere Zeichenkette. | _The property has been taken out of this world's ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in._ |
-| Is Carried | Wahr, wenn eine leere Zeichenkette. | _A kind of fact a world brought with it that the platform does not model: no rule, no table of the world model and no drawing of the street is about it. It arrives out of the world's ontology (IsOutOfOntology) with its facts kept, can be switched in like any other, and goes out again with the world when the world is exported. Blank or false for a kind of fact the platform has._ |
+| Is User Addable | Ein definiertes Attribut. | _Offered in the page's Add fact form._ |
+| Has One Current Value | Ein definiertes Attribut. | _The page keeps one current value per person: switching a value on replaces the earlier one._ |
+| Is Symmetric | Ein definiertes Attribut. | _The symmetric rule makes this link true in both directions._ |
+| Is Transitive | Ein definiertes Attribut. | _The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty)._ |
+| Is Out of Ontology | Ein definiertes Attribut. | _The property has been taken out of this world's ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in._ |
+| Is Carried | Ein definiertes Attribut. | _A kind of fact a world brought with it that the platform does not model: no rule, no table of the world model and no drawing of the street is about it. It arrives out of the world's ontology (IsOutOfOntology) with its facts kept, can be switched in like any other, and goes out again with the world when the world is exported. Blank or false for a kind of fact the platform has._ |
 | Pick Group | Ein definiertes Attribut. | _The group of the world's pop-up this property is listed under (the world's PickGroups table; a property an AI adds leaves it blank and is listed under Other)._ |
 | Inverse Wording | Ein definiertes Attribut. | _How a fact of this property reads from its object's side (attends: is attended by), for a card that lists who points at it; blank when the page does not list it from that side._ |
 | Lineage | Ein definiertes Attribut. | _For the world's graph: above when the subject of a stated fact of this property stands a generation above its object (is parent of), below when it stands a generation under it (is child of); blank for a property that says nothing about generations._ |
@@ -225,7 +225,7 @@ _ƒ kennzeichnet eine berechnete Spalte._
 | Record Kind | Ein definiertes Attribut. | _The word the current-record summary uses for this property's values: role, grade or school._ |
 | Record Order | Ein definiertes Attribut. | _Position of this property in the current-record summary._ |
 | Value Formula | Ein definiertes Attribut. | _A derived value: the formula that works out an individual's value of this property, in the ontology's own names: {{a value}} of the individual itself, {{a link.a value}} at the other end of one of its links, SUM, MIN, MAX({{a link.a value}}), COUNT({{a link}}), and NOW(), the world's own clock. Blank for a property whose values are stated. The platform writes it as the formulas of the world's tables (rulebook-to-ontology, reasoning.py) and carries it in OWL as erb:valueFormula; nobody states a value of it._ |
-| Is a Working | Wahr, wenn eine leere Zeichenkette. | _True for a helper value that only the world's own arithmetic reads (a unit a ride adds up, a seconds count another formula builds on): a person reading an individual's card does not need it, so the card folds it behind its "another kind of fact" row. The Dashboard and the tables still hold and show every value._ |
+| Is a Working | Ein definiertes Attribut. | _True for a helper value that only the world's own arithmetic reads (a unit a ride adds up, a seconds count another formula builds on): a person reading an individual's card does not need it, so the card folds it behind its "another kind of fact" row. The Dashboard and the tables still hold and show every value._ |
 | Name | Entspricht Label. | _Order 1. The property's wording._ |
 
 <details open>
@@ -249,7 +249,7 @@ _ƒ kennzeichnet eine berechnete Spalte._
 | First | Ein definiertes Attribut. | _The inverse property, the broader property a subproperty implies, the chain's first link, or the other property of a disjoint pair._ |
 | Second | Ein definiertes Attribut. | _The chain's second link._ |
 | Through | Ein definiertes Attribut. | _Of a chain: the class it goes through, blank for none. The chain holds only where the individual between its two links is a member of this class (OWL: the middle link is the class's own property of being itself, owl:hasSelf). The Family Fair's is riding is has turn, then is a turn on, through the class of turns that are on the ride. The class may be one the world only defines (a ClassDefinitions row), so it is not a link to Things._ |
-| Is Carried | Wahr, wenn eine leere Zeichenkette. | _TRUE for an axiom the world wrote itself (through the conversation, a page or its world file): it is written into the world's file. Blank for the platform's own axioms._ |
+| Is Carried | Ein definiertes Attribut. | _TRUE for an axiom the world wrote itself (through the conversation, a page or its world file): it is written into the world's file. Blank for the platform's own axioms._ |
 | Name | Entspricht Property Axiom ID. | _Order 1. The axiom's key._ |
 
 <details open>
@@ -272,14 +272,14 @@ _ƒ kennzeichnet eine berechnete Spalte._
 | Meaning | Ein definiertes Attribut. | _What makes somebody or something one, in a sentence._ |
 | Intersection of | Ein definiertes Attribut. | _The classes a member must be of, comma-separated; with the restriction below, if the row has one._ |
 | On Property | Ein definiertes Attribut. | _The property the restriction is about._ |
-| On Inverse | Wahr, wenn eine leere Zeichenkette. | _TRUE when the property is read backwards: the facts that link TO the member (who attends it), not the member's own._ |
+| On Inverse | Ein definiertes Attribut. | _TRUE when the property is read backwards: the facts that link TO the member (who attends it), not the member's own._ |
 | Has Value | Ein definiertes Attribut. | _The restriction is a value: the member has this individual, or this literal, as the property's value._ |
 | Some Values From | Ein definiertes Attribut. | _The restriction is some value of a class: the member has the property to at least one member of this class (which may be a defined class)._ |
 | Min Count | Ein definiertes Attribut. | _The restriction is a least number: the member has the property to at least this many._ |
 | Min Count From | Ein definiertes Attribut. | _The least number as a setting: Table.Field, the field of a one-row table that holds it (Graphs.BigSchoolMinSize). The world's tables get a setting of the same name, so the number is a row and changing it changes no formula._ |
 | On Class | Ein definiertes Attribut. | _With a least or a most number: only the property's values that are of this class are counted._ |
 | Max Count | Ein definiertes Attribut. | _A most number, counted over the facts in hand (0: nobody). In an open world a low count concludes nothing, so a row that says this says IsClosedWorld too, and is never written as OWL._ |
-| Is Closed World | Wahr, wenn eine leere Zeichenkette. | _TRUE when the definition counts over the facts in hand, as a database does: absence is taken to mean there is none._ |
+| Is Closed World | Ein definiertes Attribut. | _TRUE when the definition counts over the facts in hand, as a database does: absence is taken to mean there is none._ |
 | Compare Value | Ein definiertes Attribut. | _A comparison of two values, with CompareOp and CompareToValue: the value property of the MEMBER that is compared (heightCm). A member has the property (OnProperty, read backwards with OnInverse) to something whose CompareToValue its CompareValue stands in CompareOp to. A blank value on either end never makes a member: an unknown height is not too short. OWL cannot compare two individuals' values, so a row that compares is never written as OWL._ |
 | Compare Op | Ein definiertes Attribut. | _How the member's CompareValue must compare with the other end's CompareToValue: <, <=, > or >= (too short to ride: heightCm < minHeight)._ |
 | Compare to Value | Ein definiertes Attribut. | _The value property of what the property links the member to that the member's CompareValue is compared with (minHeight)._ |
@@ -287,7 +287,7 @@ _ƒ kennzeichnet eine berechnete Spalte._
 | Switch Field | Ein definiertes Attribut. | _The field of the one Graphs row that says whether the pages show this class (BigSchoolIsOn). The class is computed from the facts whatever the switch says; only the pages read the switch. Blank: always shown._ |
 | Badge | Ein definiertes Attribut. | _The marker somebody or something of this class wears on the graph and on the street (big, bus, empty); blank for none._ |
 | Pick Group | Ein definiertes Attribut. | _The group of the world's panel this class is listed under (PickGroups); blank is listed under Other._ |
-| Is Carried | Wahr, wenn eine leere Zeichenkette. | _TRUE for a definition the world wrote or changed itself (through the conversation, a page or its world file): it is the world's own, kept in its versions and written into its world file, and it wins over the platform's definition of the same name. Blank for the platform's own definitions, which every world is laid with as the build has them._ |
+| Is Carried | Ein definiertes Attribut. | _TRUE for a definition the world wrote or changed itself (through the conversation, a page or its world file): it is the world's own, kept in its versions and written into its world file, and it wins over the platform's definition of the same name. Blank for the platform's own definitions, which every world is laid with as the build has them._ |
 | Sort Order | Ein definiertes Attribut. | _The order the definitions are listed in._ |
 | Name | Entspricht Class Definition ID. | _Order 1. The definition's key._ |
 
@@ -331,7 +331,7 @@ _ƒ kennzeichnet eine berechnete Spalte._
 | From Pick | Ein definiertes Attribut. | _A rule (rule:<RuleId>), a defined class (class:<ClassDefinitionId>), a property (its PropertyId) or a class name._ |
 | Relation | Ein definiertes Attribut. | _produces (a rule makes a class), reads (a class reads another class or a setting), counts (a class counts the facts of a relationship), needs (it cannot work without the other)._ |
 | To Pick | Ein definiertes Attribut. | _The other end, named the same way; a setting is setting:<the field of the Graphs row>._ |
-| Is Required | Wahr, wenn eine leere Zeichenkette. | _TRUE when the first cannot work without the second: ticking the first switches the second on, and the second is locked while the first is ticked._ |
+| Is Required | Ein definiertes Attribut. | _TRUE when the first cannot work without the second: ticking the first switches the second on, and the second is locked while the first is ticked._ |
 | Name | Entspricht Pick Link ID. | _Order 1. The connection's key._ |
 
 <details open>
@@ -355,10 +355,10 @@ _ƒ kennzeichnet eine berechnete Spalte._
 | Property | Ein definiertes Attribut. | _How the subject connects to the object._ |
 | Object Thing | Ein definiertes Attribut. | _The related thing, for an object or type property._ |
 | Object Value | Ein definiertes Attribut. | _The literal value, for a datatype property._ |
-| Is Listed | Wahr, wenn eine leere Zeichenkette. | _Shown in the page's fact list._ |
-| Is Built in | Wahr, wenn eine leere Zeichenkette. | _One of the page's teaching facts; the reader cannot remove it._ |
-| Is Detail | Wahr, wenn eine leere Zeichenkette. | _One of Donny's detail facts that Show Donny's details switches on._ |
-| Is Stated | Wahr, wenn eine leere Zeichenkette. | _The fact's checkbox._ |
+| Is Listed | Ein definiertes Attribut. | _Shown in the page's fact list._ |
+| Is Built in | Ein definiertes Attribut. | _One of the page's teaching facts; the reader cannot remove it._ |
+| Is Detail | Ein definiertes Attribut. | _One of Donny's detail facts that Show Donny's details switches on._ |
+| Is Stated | Ein definiertes Attribut. | _The fact's checkbox._ |
 | Activation Seq | Ein definiertes Attribut. | _When the fact was last switched on, as a running number; decides which value is current._ |
 | Sort Order | Ein definiertes Attribut. | _Position in the fact list; candidates follow the listed facts._ |
 | Subject Label | Aus dem zugehörigen Subject übernommen. | _Order 1. The subject's name._ |
@@ -603,13 +603,13 @@ _ƒ kennzeichnet eine berechnete Spalte._
 | Note | Ein definiertes Attribut. | _The note shown under the buttons after this one is pressed; blank clears it._ |
 | Sort Order | Ein definiertes Attribut. | _Position among the buttons._ |
 | Button Group | Ein definiertes Attribut. | _'subject' for the two imagined changes, 'facts' for the buttons under the fact list._ |
-| Is Primary | Wahr, wenn eine leere Zeichenkette. | _Drawn as the filled button._ |
+| Is Primary | Ein definiertes Attribut. | _Drawn as the filled button._ |
 | Fact Baseline | Ein definiertes Attribut. | _What happens to every listed fact first: keep, built-in (teaching facts on, others off), built-in-detail, all-off, activate-all (each switched on in list order), or next (the next fact on)._ |
 | Layout | Ein definiertes Attribut. | _The node layout the graph returns to; blank keeps the current positions._ |
-| Clears Selection | Wahr, wenn eine leere Zeichenkette. | _Clears the selected node or line._ |
-| Clears Form Message | Wahr, wenn eine leere Zeichenkette. | _Clears the Add fact form's message._ |
-| Everyone Leaves | Wahr, wenn eine leere Zeichenkette. | _Every individual leaves the world when this scenario runs (the whole cast, as Leave world did); their facts go with them. Undo brings them back._ |
-| Picks Default | Wahr, wenn eine leere Zeichenkette. | _For a template (ButtonGroup reset): whether a pick (a relationship, a rule or a defined class) with no ScenarioPicks row is on or off in it. Blank: the template does not touch the picks. A template lists only what differs from its default, so a relationship added later is in the full world and out of the others without anybody editing the others._ |
+| Clears Selection | Ein definiertes Attribut. | _Clears the selected node or line._ |
+| Clears Form Message | Ein definiertes Attribut. | _Clears the Add fact form's message._ |
+| Everyone Leaves | Ein definiertes Attribut. | _Every individual leaves the world when this scenario runs (the whole cast, as Leave world did); their facts go with them. Undo brings them back._ |
+| Picks Default | Ein definiertes Attribut. | _For a template (ButtonGroup reset): whether a pick (a relationship, a rule or a defined class) with no ScenarioPicks row is on or off in it. Blank: the template does not touch the picks. A template lists only what differs from its default, so a relationship added later is in the full world and out of the others without anybody editing the others._ |
 | Name | Entspricht Label. | _Order 1. The button's text._ |
 | Graph Has Facts to Add | Wahr, wenn der zugehörige Graph des Scenario hat einen Facts to Add. | _Order 7. Whether a listed fact can still be added._ |
 | Is Available | Wahr, wenn mindestens eines des Folgenden gilt: die Fact Baseline nicht „next“ ist oder das Kennzeichen „Graph Has Facts to Add“ gesetzt ist. | _Order 8. False only for Add next fact once every listed fact is in effect._ |
@@ -635,7 +635,7 @@ _ƒ kennzeichnet eine berechnete Spalte._
 | Property | Ein definiertes Attribut. | _The property whose facts change._ |
 | Object Key | Ein definiertes Attribut. | _The object thing's key or the literal value; blank for every listed value._ |
 | Action | Ein definiertes Attribut. | _'on' switches the fact on as the newest value; 'off' switches it off._ |
-| Adds to List | Wahr, wenn eine leere Zeichenkette. | _Adds the fact to the fact list first when it is not listed._ |
+| Adds to List | Ein definiertes Attribut. | _Adds the fact to the fact list first when it is not listed._ |
 | Sort Order | Ein definiertes Attribut. | _Order of the change within the button._ |
 | Name | Entspricht Scenario Fact Change ID. | _Order 1. The change's key._ |
 
@@ -657,7 +657,7 @@ _ƒ kennzeichnet eine berechnete Spalte._
 | **Scenario Rule Setting** | Rule switches a button sets. | — |
 | Scenario | Ein definiertes Attribut. | _The button._ |
 | Rule | Ein definiertes Attribut. | _The rule switch._ |
-| Is Enabled | Wahr, wenn eine leere Zeichenkette. | _The state the button puts the switch in._ |
+| Is Enabled | Ein definiertes Attribut. | _The state the button puts the switch in._ |
 | Name | Entspricht Scenario Rule Setting ID. | _Order 1. The setting's key._ |
 
 <details open>
@@ -679,7 +679,7 @@ _ƒ kennzeichnet eine berechnete Spalte._
 | Scenario | Ein definiertes Attribut. | _The template (a Scenarios row of ButtonGroup reset)._ |
 | Pick Kind | Ein definiertes Attribut. | _relationship (Pick is a Properties key), rule (a Rules key) or defined (a switch field of the Graphs row: BigSchoolIsOn...)._ |
 | Pick | Ein definiertes Attribut. | _The key of the pick, by its kind._ |
-| Is on | Wahr, wenn eine leere Zeichenkette. | _Whether the template has the pick on. A pick with no row here follows the template's PicksDefault._ |
+| Is on | Ein definiertes Attribut. | _Whether the template has the pick on. A pick with no row here follows the template's PicksDefault._ |
 | Name | Entspricht Scenario Pick ID. | _Order 1. The row's key._ |
 
 <details open>
@@ -799,7 +799,7 @@ _ƒ kennzeichnet eine berechnete Spalte._
 | **Engine** | The execution engines the page can be computed by. Each is a build output of this rulebook. | — |
 | Label | Ein definiertes Attribut. | _The engine's name in the switcher._ |
 | Substrate | Ein definiertes Attribut. | _The conformance harness's name for this substrate._ |
-| Is Default | Wahr, wenn eine leere Zeichenkette. | _The engine a first visit starts on, on every tab; the header then computes every page with the engine picked there._ |
+| Is Default | Ein definiertes Attribut. | _The engine a first visit starts on, on every tab; the header then computes every page with the engine picked there._ |
 | Description | Ein definiertes Attribut. | _What computes the page on this engine._ |
 | Sort Order | Ein definiertes Attribut. | _Position in the switcher._ |
 | Name | Entspricht Label. | _Order 1. The engine's name._ |
@@ -919,8 +919,8 @@ _ƒ kennzeichnet eine berechnete Spalte._
 | Label | Ein definiertes Attribut. | _The world's name, as home offers it._ |
 | Description | Ein definiertes Attribut. | _What the world is, in a sentence a person reads before picking it._ |
 | File | Ein definiertes Attribut. | _The world file, relative to the project's worlds folder._ |
-| Is Default | Wahr, wenn eine leere Zeichenkette. | _The world a new person starts with, and the one the rulebook files hold as their version 1. Exactly one row says so._ |
-| Is Random | Wahr, wenn eine leere Zeichenkette. | _The world begins differently each time it is started: its file names a pool of people, and who is in the world and how they are related is drawn by chance._ |
+| Is Default | Ein definiertes Attribut. | _The world a new person starts with, and the one the rulebook files hold as their version 1. Exactly one row says so._ |
+| Is Random | Ein definiertes Attribut. | _The world begins differently each time it is started: its file names a pool of people, and who is in the world and how they are related is drawn by chance._ |
 | Sort Order | Ein definiertes Attribut. | _Position among the worlds offered._ |
 | World Type | Ein definiertes Attribut. | _The type of the open world the file holds: World (a world, reasoned over step by step while it is small), Administration (the platform's own catalog: visualizers, widgets, stories, engines) or Process (no street and no people as such: steps, the skills they need, which leads to which). A file that says no type is a Town._ |
 | Name | Entspricht Label. | _Order 1. The world's name._ |
@@ -948,7 +948,7 @@ _ƒ kennzeichnet eine berechnete Spalte._
 | Base Number | Ein definiertes Attribut. | _The version the rows were changed from when this one was saved._ |
 | Engine | Ein definiertes Attribut. | _The engine the world was computed by when this version was saved (an Engines row): the engine it runs on when it is opened again, unless another is picked. Blank on a version saved before this was kept: it then runs on the default engine._ |
 | World | Ein definiertes Attribut. | _The world this is a version of (a Worlds row), when the site keeps worlds for the people who sign in: Number then counts within that world. Blank: a version of the site's own one world._ |
-| Is Template | Wahr, wenn eine leere Zeichenkette. | _Whether this version is offered to everybody as a template to start a new world from. Only an admin marks one._ |
+| Is Template | Ein definiertes Attribut. | _Whether this version is offered to everybody as a template to start a new world from. Only an admin marks one._ |
 | Set Aside At | Ein definiertes Attribut. | _Blank while the row is a version. Set when Make v1 made a version the new version 1: the versions kept until then are set aside, not deleted, and the Versions page no longer lists them._ |
 | Rows JSON | Ein definiertes Attribut. | _The version's stored rows as JSON text: each table's name and its rows, stored fields only._ |
 | Name | Berechnet als „v“, gefolgt von der Number. | _Order 1. The version as the Versions page names it._ |
@@ -964,7 +964,7 @@ _ƒ kennzeichnet eine berechnete Spalte._
 | Before JSON | Ein definiertes Attribut. | _The row as it was, as JSON text; blank when the change added it._ |
 | After JSON | Ein definiertes Attribut. | _The row as it became, as JSON text; blank when the change removed it._ |
 | Row Index | Ein definiertes Attribut. | _Where the row stands among its table's rows, so that a row taken away comes back in its place._ |
-| Is Undone | Wahr, wenn eine leere Zeichenkette. | _True while the change is taken back (it is what Redo does again). A new change drops the ones that are taken back._ |
+| Is Undone | Ein definiertes Attribut. | _True while the change is taken back (it is what Redo does again). A new change drops the ones that are taken back._ |
 | Edited At | Ein definiertes Attribut. | _When the change was made._ |
 | Name | Berechnet als die Table Name, gefolgt von ein Leerzeichen, gefolgt von der Row Key. | _Order 1. The row as the list of edits names it._ |
 
@@ -973,8 +973,8 @@ _ƒ kennzeichnet eine berechnete Spalte._
 | **ERB Table** | One row per table in this rulebook, mirrored from its structure by the Sync step. Security permissions and delivery features point at these rows rather than at bare table names. | — |
 | Table Name | Ein definiertes Attribut. | _The rulebook table name again, kept as a plain column so it can be displayed and filtered like any other field._ |
 | Description | Ein definiertes Attribut. | _What this table holds. Copied from the rulebook on first sync and never overwritten afterwards, so edits made here stick._ |
-| Is Meta Table | Wahr, wenn eine leere Zeichenkette. | _True when this table exists to serve the editor or a module (an ERB table, a settings bag) rather than the domain. Set by sync._ |
-| Is Tenant Scoped | Wahr, wenn eine leere Zeichenkette. | _True when rows of this table belong to one tenant and must be filtered by tenant for every non-exempt role._ |
+| Is Meta Table | Ein definiertes Attribut. | _True when this table exists to serve the editor or a module (an ERB table, a settings bag) rather than the domain. Set by sync._ |
+| Is Tenant Scoped | Ein definiertes Attribut. | _True when rows of this table belong to one tenant and must be filtered by tenant for every non-exempt role._ |
 | Tenant Parent Table | Ein definiertes Attribut. | _For a tenant-scoped table with no tenant column of its own: the parent table the tenant is reached through._ |
 | Tenant Parent Field | Ein definiertes Attribut. | _The field on this table that points at TenantParentTable, when tenancy is inherited from a parent._ |
 | Sort Order | Ein definiertes Attribut. | _Display order in lists and reports._ |
@@ -986,7 +986,7 @@ _ƒ kennzeichnet eine berechnete Spalte._
 | Field Name | Ein definiertes Attribut. | _The field name as it appears in the rulebook schema._ |
 | Field Type | Ein definiertes Attribut. | _How the value is produced: raw, calculated, lookup, relationship or aggregation. Only raw and relationship fields are real columns on the base table._ |
 | Datatype | Ein definiertes Attribut. | _The rulebook datatype: string, integer, number, boolean, datetime._ |
-| Is Primary Key | Wahr, wenn eine leere Zeichenkette. | _True for the field that identifies a row of its table._ |
+| Is Primary Key | Ein definiertes Attribut. | _True for the field that identifies a row of its table._ |
 | Description | Ein definiertes Attribut. | _What this field means. Copied from the rulebook on first sync and never overwritten afterwards._ |
 
 | Begriff | Beschreibung | Erläuternder Kommentar |
@@ -996,8 +996,8 @@ _ƒ kennzeichnet eine berechnete Spalte._
 | Description | Ein definiertes Attribut. | _What this role is for and who typically holds it._ |
 | Default CRUD | Ein definiertes Attribut. | _Default permissions as any subset of the letters C, R, U and D, for example R or CRUD. Applies to every table with no override._ |
 | Default Row Filter | Ein definiertes Attribut. | _Default row restriction as a predicate, for example customer_email = {{email}}. Empty means every row. Overridden per table by ERBRoleTablePermissions.RowFilter._ |
-| Is Admin Equivalent | Wahr, wenn eine leere Zeichenkette. | _True for a role that bypasses every restriction and sees every table and row._ |
-| Is Tenant Exempt | Wahr, wenn eine leere Zeichenkette. | _True for a role allowed to see across tenants; tenant-scoped tables then need no row filter for it._ |
+| Is Admin Equivalent | Ein definiertes Attribut. | _True for a role that bypasses every restriction and sees every table and row._ |
+| Is Tenant Exempt | Ein definiertes Attribut. | _True for a role allowed to see across tenants; tenant-scoped tables then need no row filter for it._ |
 | Sort Order | Ein definiertes Attribut. | _Display order._ |
 
 <details open>
@@ -1018,7 +1018,7 @@ _ƒ kennzeichnet eine berechnete Spalte._
 | Display Name | Ein definiertes Attribut. | _Name shown in the application._ |
 | ERB Role | Ein definiertes Attribut. | _The role this user holds._ |
 | External User ID | Ein definiertes Attribut. | _The subject (sub) claim of the identity provider token, when the application resolves users by id rather than email._ |
-| Is Active | Wahr, wenn eine leere Zeichenkette. | _False disables the account without deleting its history._ |
+| Is Active | Ein definiertes Attribut. | _False disables the account without deleting its history._ |
 
 <details open>
 <summary>Beispieldaten</summary>
@@ -1078,7 +1078,7 @@ _ƒ kennzeichnet eine berechnete Spalte._
 | Title | Ein definiertes Attribut. | _Epic name shown in the report._ |
 | Description | Ein definiertes Attribut. | _One line on what the epic covers, shown under its title on the proposal._ |
 | Price Adjustment | Ein definiertes Attribut. | _The amount the epic itself carries, plus or minus, on top of the prices of its stories: counted once whenever any of its stories is picked. An epic priced as a whole carries its price here and its stories 0. Blank is none._ |
-| Single Package | Wahr, wenn eine leere Zeichenkette. | _True sells the epic as one package: one on/off switch on the proposal, all of its stories in or none, and only its total shown. The stories keep their prices as internal bookkeeping; the epic price is their sum plus its PriceAdjustment._ |
+| Single Package | Ein definiertes Attribut. | _True sells the epic as one package: one on/off switch on the proposal, all of its stories in or none, and only its total shown. The stories keep their prices as internal bookkeeping; the epic price is their sum plus its PriceAdjustment._ |
 | Image URL | Ein definiertes Attribut. | _A picture shown with the epic on the proposal: a web address, or image:<id> for one uploaded on the proposal page._ |
 | ERB Package | Ein definiertes Attribut. | _The package this epic is sold as part of._ |
 | Sort Order | Ein definiertes Attribut. | _Display order within the package._ |
@@ -1126,7 +1126,7 @@ _ƒ kennzeichnet eine berechnete Spalte._
 | Title | Ein definiertes Attribut. | _Discipline name._ |
 | Share Percent | Ein definiertes Attribut. | _Percentage of every price attributed to this discipline._ |
 | Description | Ein definiertes Attribut. | _What this discipline covers._ |
-| Client Visible | Wahr, wenn eine leere Zeichenkette. | _False hides the discipline from the client-facing report and from the sum-to-100 check._ |
+| Client Visible | Ein definiertes Attribut. | _False hides the discipline from the client-facing report and from the sum-to-100 check._ |
 | Sort Order | Ein definiertes Attribut. | _Display order._ |
 
 <details open>
@@ -1146,12 +1146,12 @@ _ƒ kennzeichnet eine berechnete Spalte._
 | Title | Ein definiertes Attribut. | _Phase name shown in the report._ |
 | Description | Ein definiertes Attribut. | _One or two sentences on what the phase delivers, shown under its title on the proposal._ |
 | Price Adjustment | Ein definiertes Attribut. | _The amount the phase itself carries, plus or minus, on top of the prices of its stories: counted once whenever any of its stories is picked. A phase priced as a whole carries its price here and its stories 0. Blank is none. Not QuotedPrice, which only suggests story prices._ |
-| Single Package | Wahr, wenn eine leere Zeichenkette. | _True sells the phase as one package: one on/off switch on the proposal, all of its stories in or none, and only its total shown. Its stories and epics keep their prices as internal bookkeeping._ |
+| Single Package | Ein definiertes Attribut. | _True sells the phase as one package: one on/off switch on the proposal, all of its stories in or none, and only its total shown. Its stories and epics keep their prices as internal bookkeeping._ |
 | Image URL | Ein definiertes Attribut. | _A picture shown with the phase on the proposal: a web address, or image:<id> for one uploaded on the proposal page._ |
 | Quoted Price | Ein definiertes Attribut. | _The price quoted for this phase, in the currency of the proposal._ |
 | Duration Months | Ein definiertes Attribut. | _Planned duration in months._ |
 | Phase Kind | Ein definiertes Attribut. | _fixed-price, time-and-materials or priced-option. Drives the commercial grouping._ |
-| Is Current Bid | Wahr, wenn eine leere Zeichenkette. | _True for the single phase this document is asking for._ |
+| Is Current Bid | Ein definiertes Attribut. | _True for the single phase this document is asking for._ |
 
 <details open>
 <summary>Beispieldaten</summary>
@@ -1175,17 +1175,17 @@ _ƒ kennzeichnet eine berechnete Spalte._
 | ERB Feature | Ein definiertes Attribut. | _The feature this story implements._ |
 | ERB Effort Class | Ein definiertes Attribut. | _The complexity band, chosen by what the work is._ |
 | Depends on Story | Ein definiertes Attribut. | _A story that must exist before this one. Drives the scope cascade; must be acyclic._ |
-| Needs New Rulebook Modelling | Wahr, wenn eine leere Zeichenkette. | _True when delivering this story requires new core modelling in the rulebook._ |
+| Needs New Rulebook Modelling | Ein definiertes Attribut. | _True when delivering this story requires new core modelling in the rulebook._ |
 | Spike Coverage Percent | Ein definiertes Attribut. | _How much of this story was prototyped before the bid, as a percentage._ |
 | Rulebook Gap Note | Ein definiertes Attribut. | _The note shown when the story needs new modelling._ |
 | Roadblock | Ein definiertes Attribut. | _When set, the story is waiting on someone outside the build._ |
-| Is in Scope | Wahr, wenn eine leere Zeichenkette. | _False when the customer left this story out of the scope they picked (the feature menu, the report scope selector). Blank counts as in scope. Deselecting a story must deselect everything that depends on it._ |
+| Is in Scope | Ein definiertes Attribut. | _False when the customer left this story out of the scope they picked (the feature menu, the report scope selector). Blank counts as in scope. Deselecting a story must deselect everything that depends on it._ |
 | ERB Role | Ein definiertes Attribut. | _The ERBRoles id of the persona this story serves. The proposal menu groups stories Role, then Epic. A plain id rather than a relationship, so Delivery works with Security off._ |
 | Price | Ein definiertes Attribut. | _The final price of this story, in the currency of the proposal. A stored number, never derived: an estimate may suggest it, and once it is written here it is the price._ |
 | Priority | Ein definiertes Attribut. | _Order of importance, 1 first. The proposal menu lists stories in this order within an epic._ |
-| Is Offered | Wahr, wenn eine leere Zeichenkette. | _False keeps the story off the proposal menu. Blank counts as offered._ |
-| Is Included by Default | Wahr, wenn eine leere Zeichenkette. | _True ticks the story when a prospect first opens the proposal (its prerequisites come with it)._ |
-| Is Required | Wahr, wenn eine leere Zeichenkette. | _True makes the story part of the base every pick must include: the prospect cannot untick it, and its prerequisites are required with it. Blank counts as optional._ |
+| Is Offered | Ein definiertes Attribut. | _False keeps the story off the proposal menu. Blank counts as offered._ |
+| Is Included by Default | Ein definiertes Attribut. | _True ticks the story when a prospect first opens the proposal (its prerequisites come with it)._ |
+| Is Required | Ein definiertes Attribut. | _True makes the story part of the base every pick must include: the prospect cannot untick it, and its prerequisites are required with it. Blank counts as optional._ |
 
 <details open>
 <summary>Beispieldaten</summary>
@@ -1205,7 +1205,7 @@ _ƒ kennzeichnet eine berechnete Spalte._
 | Criterion | Ein definiertes Attribut. | _The testable statement._ |
 | Sort Order | Ein definiertes Attribut. | _The order criteria are read in._ |
 | Depends on Criterion | Ein definiertes Attribut. | _A criterion that must pass before this one is meaningful._ |
-| Is Accepted | Wahr, wenn eine leere Zeichenkette. | _True once the client has accepted this criterion as met._ |
+| Is Accepted | Ein definiertes Attribut. | _True once the client has accepted this criterion as met._ |
 | Accepted At | Ein definiertes Attribut. | _When IsAccepted was last set true. Cleared when the acceptance is withdrawn._ |
 | Accepted by | Ein definiertes Attribut. | _Who accepted it: an email address or a name. Blank when the editor does not know._ |
 
@@ -1228,7 +1228,7 @@ _ƒ kennzeichnet eine berechnete Spalte._
 | Body | Ein definiertes Attribut. | _The prose. Supports **bold**, *italic* and {placeholder} facts._ |
 | Mode | Ein definiertes Attribut. | _replace, append or prepend; default append._ |
 | Sort Order | Ein definiertes Attribut. | _Order within a section key._ |
-| Client Visible | Wahr, wenn eine leere Zeichenkette. | _False hides this row from the client-facing document._ |
+| Client Visible | Ein definiertes Attribut. | _False hides this row from the client-facing document._ |
 
 <details open>
 <summary>Beispieldaten</summary>
@@ -1284,9 +1284,9 @@ _ƒ kennzeichnet eine berechnete Spalte._
 | Hourly Rate | Ein definiertes Attribut. | _The rate of an hourly line._ |
 | Recurrence | Ein definiertes Attribut. | _one-time, monthly or yearly._ |
 | Yearly Amount | Ein definiertes Attribut. | _For a monthly line: what it costs paid a year at a time (500 for a 50 a month line). Set, the customer chooses to pay monthly or yearly; blank, monthly only._ |
-| Is Optional | Wahr, wenn eine leere Zeichenkette. | _True lets the customer leave the line out._ |
-| Is Included by Default | Wahr, wenn eine leere Zeichenkette. | _For an optional line: true ticks it when the proposal first opens._ |
-| Is Estimate | Wahr, wenn eine leere Zeichenkette. | _True when Amount is our estimate of a price someone else sets (a licence, lab fees): shown as an estimate until their quote replaces it._ |
+| Is Optional | Ein definiertes Attribut. | _True lets the customer leave the line out._ |
+| Is Included by Default | Ein definiertes Attribut. | _For an optional line: true ticks it when the proposal first opens._ |
+| Is Estimate | Ein definiertes Attribut. | _True when Amount is our estimate of a price someone else sets (a licence, lab fees): shown as an estimate until their quote replaces it._ |
 | Line Group | Ein definiertes Attribut. | _The heading the line is listed under on the menu, such as Getting to the field or Third-party costs. Blank lists it under its kind._ |
 | Sort Order | Ein definiertes Attribut. | _Display order._ |
 
@@ -1304,7 +1304,7 @@ _ƒ kennzeichnet eine berechnete Spalte._
 | Email Address | Ein definiertes Attribut. | _The address the person signs in with. Matched case-blind against the email they prove._ |
 | Display Name | Ein definiertes Attribut. | _How the app shows this person._ |
 | App Role | Ein definiertes Attribut. | _What the person may do: a row of AppRoles (admin, member, ...)._ |
-| Is Active | Wahr, wenn eine leere Zeichenkette. | _False keeps the row but lets the person in no more, open sessions included._ |
+| Is Active | Ein definiertes Attribut. | _False keeps the row but lets the person in no more, open sessions included._ |
 | Name | Entspricht Display Name. | _Order 1. Display label for this person._ |
 
 <details open>

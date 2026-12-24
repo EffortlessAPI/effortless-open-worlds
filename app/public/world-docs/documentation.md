@@ -14,18 +14,18 @@ _Read from an ontology by ontology-to-rulebook; rulebook-to-ontology writes the 
 | **Individual** | Every individual of the ontology. | — |
 | Name | Determined by priority: the individual ID if the label is blank; in all other cases, the label. | _The individual's label, or its id when it has none._ |
 | Label | A defined attribute. | _Its rdfs:label._ |
-| Is Stated Bandstand | True when an empty string. | _Stated to be a Bandstand (rdf:type)._ |
-| Is Stated Building | True when an empty string. | _Stated to be a Building (rdf:type)._ |
-| Is Stated Person | True when an empty string. | _Stated to be a Person (rdf:type)._ |
-| Is Stated School | True when an empty string. | _Stated to be a School (rdf:type)._ |
-| Is Stated Student | True when an empty string. | _Stated to be a Student (rdf:type)._ |
-| Is Stated Teacher | True when an empty string. | _Stated to be a Teacher (rdf:type)._ |
+| Is Stated Bandstand | A defined attribute. | _Stated to be a Bandstand (rdf:type)._ |
+| Is Stated Building | A defined attribute. | _Stated to be a Building (rdf:type)._ |
+| Is Stated Person | A defined attribute. | _Stated to be a Person (rdf:type)._ |
+| Is Stated School | A defined attribute. | _Stated to be a School (rdf:type)._ |
+| Is Stated Student | A defined attribute. | _Stated to be a Student (rdf:type)._ |
+| Is Stated Teacher | A defined attribute. | _Stated to be a Teacher (rdf:type)._ |
 | See Also | A defined attribute. | _A page about it (rdfs:seeAlso)._ |
 | Has Address | A defined attribute. | _hasAddress._ |
 | Has Favorite Color | A defined attribute. | _hasFavoriteColor._ |
 | Has Grade Level | A defined attribute. | _hasGradeLevel._ |
 | Has Role | A defined attribute. | _hasRole._ |
-| Is Juggler | True when an empty string. | _isJuggler._ |
+| Is Juggler | A defined attribute. | _isJuggler._ |
 | Reasoning | A defined attribute. | _The row of Reasoning this row reads its switches from._ |
 | Bandstand Class is in | True when the linked reasoning is in. | _Whether the class Bandstand is part of the ontology._ |
 | Is Bandstand | True when all of the following hold: the bandstand class is in flag is set and the stated bandstand flag is set. | _TRUE when this individual is a Bandstand: stated, or concluded._ |
@@ -98,8 +98,8 @@ _ƒ marks a computed column._
 | Name | Computed as the subject label, followed by “ is parent of ”, followed by the object label. | _The row in words._ |
 | Subject | A defined attribute. | — |
 | Object | A defined attribute. | — |
-| Is Stated | True when an empty string. | — |
-| Is Stated As Inverse | True when an empty string. | — |
+| Is Stated | A defined attribute. | — |
+| Is Stated As Inverse | A defined attribute. | — |
 | Reasoning | A defined attribute. | _The row of Reasoning this row reads its switches from._ |
 | Is Child of is in | True when the is parent of links's reasoning is a child of is in. | _Whether isChildOf is part of the ontology._ |
 | Is Parent of is in | True when the linked reasoning is a parent of is in. | _Whether isParentOf is part of the ontology._ |
@@ -141,7 +141,7 @@ _ƒ marks a computed column._
 | Name | Computed as the subject label, followed by “ is friend of ”, followed by the object label. | _The row in words._ |
 | Subject | A defined attribute. | — |
 | Object | A defined attribute. | — |
-| Is Stated | True when an empty string. | — |
+| Is Stated | A defined attribute. | — |
 | Reasoning | A defined attribute. | _The row of Reasoning this row reads its switches from._ |
 | Is Friend of is in | True when the is friend of links's reasoning is a friend of is in. | _Whether isFriendOf is part of the ontology._ |
 | Is Friend of Stated Here | True when all of the following hold: the stated flag is set and the friend of is in flag is set. | _TRUE when this row states isFriendOf from Subject to Object._ |
@@ -175,7 +175,7 @@ _ƒ marks a computed column._
 | Name | Computed as the subject label, followed by “ is spouse of ”, followed by the object label. | _The row in words._ |
 | Subject | A defined attribute. | — |
 | Object | A defined attribute. | — |
-| Is Stated | True when an empty string. | — |
+| Is Stated | A defined attribute. | — |
 | Reasoning | A defined attribute. | _The row of Reasoning this row reads its switches from._ |
 | Is Spouse of is in | True when the is spouse of links's reasoning is a spouse of is in. | _Whether isSpouseOf is part of the ontology._ |
 | Is Spouse of Stated Here | True when all of the following hold: the stated flag is set and the spouse of is in flag is set. | _TRUE when this row states isSpouseOf from Subject to Object._ |
@@ -208,7 +208,7 @@ _ƒ marks a computed column._
 | Name | Computed as the subject label, followed by “ attends ”, followed by the object label. | _The row in words._ |
 | Subject | A defined attribute. | — |
 | Object | A defined attribute. | — |
-| Is Stated | True when an empty string. | — |
+| Is Stated | A defined attribute. | — |
 | Reasoning | A defined attribute. | _The row of Reasoning this row reads its switches from._ |
 | Attends is in | True when the linked reasoning is in. | _Whether attends is part of the ontology._ |
 | Attends Holds | True when all of the following hold: the stated flag is set and the attends is in flag is set. | _TRUE when this row states attends from Subject to Object._ |
@@ -240,7 +240,7 @@ _ƒ marks a computed column._
 | Name | Computed as the subject label, followed by “ is grandparent of ”, followed by the object label. | _The row in words._ |
 | Subject | A defined attribute. | — |
 | Object | A defined attribute. | — |
-| Is Stated | True when an empty string. | — |
+| Is Stated | A defined attribute. | — |
 | Reasoning | A defined attribute. | _The row of Reasoning this row reads its switches from._ |
 | Is Grandparent of is in | True when the linked reasoning is a grandparent of is in. | _Whether isGrandparentOf is part of the ontology._ |
 | Is Grandparent of Stated Here | True when all of the following hold: the stated flag is set and the grandparent of is in flag is set. | _TRUE when this row states isGrandparentOf from Subject to Object._ |
@@ -270,7 +270,7 @@ _ƒ marks a computed column._
 | Name | Computed as the subject label, followed by “ is sibling of ”, followed by the object label. | _The row in words._ |
 | Subject | A defined attribute. | — |
 | Object | A defined attribute. | — |
-| Is Stated | True when an empty string. | — |
+| Is Stated | A defined attribute. | — |
 | Reasoning | A defined attribute. | _The row of Reasoning this row reads its switches from._ |
 | Is Sibling of is in | True when the is sibling of links's reasoning is a sibling of is in. | _Whether isSiblingOf is part of the ontology._ |
 | Is Sibling of Stated Here | True when all of the following hold: the stated flag is set and the sibling of is in flag is set. | _TRUE when this row states isSiblingOf from Subject to Object._ |
@@ -303,7 +303,7 @@ _ƒ marks a computed column._
 | Name | Computed as the subject label, followed by “ is ancestor of ”, followed by the object label. | _The row in words._ |
 | Subject | A defined attribute. | — |
 | Object | A defined attribute. | — |
-| Is Stated | True when an empty string. | — |
+| Is Stated | A defined attribute. | — |
 | Reasoning | A defined attribute. | _The row of Reasoning this row reads its switches from._ |
 | Is Ancestor of is in | True when the linked reasoning is an ancestor of is in. | _Whether isAncestorOf is part of the ontology._ |
 | Is Ancestor of Stated Here | True when all of the following hold: the stated flag is set and the ancestor of is in flag is set. | _TRUE when this row states isAncestorOf from Subject to Object._ |
@@ -339,7 +339,7 @@ _ƒ marks a computed column._
 | Name | Computed as the subject label, followed by “ is classmate of ”, followed by the object label. | _The row in words._ |
 | Subject | A defined attribute. | — |
 | Object | A defined attribute. | — |
-| Is Stated | True when an empty string. | — |
+| Is Stated | A defined attribute. | — |
 | Reasoning | A defined attribute. | _The row of Reasoning this row reads its switches from._ |
 | Is Classmate of is in | True when the linked reasoning is a classmate of is in. | _Whether isClassmateOf is part of the ontology._ |
 | Is Classmate of Stated Here | True when all of the following hold: the stated flag is set and the classmate of is in flag is set. | _TRUE when this row states isClassmateOf from Subject to Object._ |
@@ -360,7 +360,7 @@ _ƒ marks a computed column._
 | Name | Computed as the subject label, followed by “ plays at ”, followed by the object label. | _The row in words._ |
 | Subject | A defined attribute. | — |
 | Object | A defined attribute. | — |
-| Is Stated | True when an empty string. | — |
+| Is Stated | A defined attribute. | — |
 | Reasoning | A defined attribute. | _The row of Reasoning this row reads its switches from._ |
 | Plays At is in | True when the linked reasoning is in. | _Whether playsAt is part of the ontology._ |
 | Plays At Holds | True when all of the following hold: the stated flag is set and the plays at is in flag is set. | _TRUE when this row states playsAt from Subject to Object._ |
@@ -377,7 +377,7 @@ _ƒ marks a computed column._
 | Name | Computed as the subject label, followed by “ teaches ”, followed by the object label. | _The row in words._ |
 | Subject | A defined attribute. | — |
 | Object | A defined attribute. | — |
-| Is Stated | True when an empty string. | — |
+| Is Stated | A defined attribute. | — |
 | Reasoning | A defined attribute. | _The row of Reasoning this row reads its switches from._ |
 | Teaches is in | True when the linked reasoning is in. | _Whether teaches is part of the ontology._ |
 | Teaches Holds | True when all of the following hold: the stated flag is set and the teaches is in flag is set. | _TRUE when this row states teaches from Subject to Object._ |
@@ -402,11 +402,11 @@ _ƒ marks a computed column._
 | Inverse Label | A defined attribute. | — |
 | Inverse Rdfs Label | A defined attribute. | — |
 | Inverse Stated Field | A defined attribute. | — |
-| Is Symmetric | True when an empty string. | — |
-| Is Transitive | True when an empty string. | — |
-| Is Functional | True when an empty string. | — |
-| Is Irreflexive | True when an empty string. | — |
-| Is Asymmetric | True when an empty string. | — |
+| Is Symmetric | A defined attribute. | — |
+| Is Transitive | A defined attribute. | — |
+| Is Functional | A defined attribute. | — |
+| Is Irreflexive | A defined attribute. | — |
+| Is Asymmetric | A defined attribute. | — |
 | Sub Property of | A defined attribute. | — |
 | Disjoint With | A defined attribute. | — |
 | Chain of | A defined attribute. | — |
@@ -434,19 +434,19 @@ _ƒ marks a computed column._
 | Type of | A defined attribute. | — |
 | Rdfs Label | A defined attribute. | — |
 | Disjoint Classes | A defined attribute. | — |
-| Rows are Distinct | True when an empty string. | — |
-| Is Functional | True when an empty string. | — |
-| Is Symmetric | True when an empty string. | — |
-| Is Transitive | True when an empty string. | — |
-| Is Irreflexive | True when an empty string. | — |
-| Is Asymmetric | True when an empty string. | — |
+| Rows are Distinct | A defined attribute. | — |
+| Is Functional | A defined attribute. | — |
+| Is Symmetric | A defined attribute. | — |
+| Is Transitive | A defined attribute. | — |
+| Is Irreflexive | A defined attribute. | — |
+| Is Asymmetric | A defined attribute. | — |
 | Sub Property of | A defined attribute. | — |
 | Disjoint With | A defined attribute. | — |
 | Domain Class | A defined attribute. | — |
 | Range Class | A defined attribute. | — |
 | Intersection of | A defined attribute. | — |
 | On Property | A defined attribute. | — |
-| On Inverse | True when an empty string. | — |
+| On Inverse | A defined attribute. | — |
 | Has Value | A defined attribute. | — |
 | Some Values From | A defined attribute. | — |
 | Min Count | A defined attribute. | — |
@@ -469,7 +469,7 @@ _ƒ marks a computed column._
 | Subject | A defined attribute. | — |
 | Predicate | A defined attribute. | — |
 | Object | A defined attribute. | — |
-| Object is Literal | True when an empty string. | — |
+| Object is Literal | A defined attribute. | — |
 | Datatype | A defined attribute. | — |
 | Turtle | A defined attribute. | — |
 
@@ -524,37 +524,37 @@ _ƒ marks a computed column._
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Reasoning** | Which rules are switched on. One row; every table reads its switches from it. | — |
-| Inverse is on | True when an empty string. | _Inverse: a fact of a property is the fact of its inverse read the other way._ |
-| Symmetric is on | True when an empty string. | _Symmetric: a fact of a symmetric property holds both ways._ |
-| Subproperty is on | True when an empty string. | _Subproperty: a fact of a property is a fact of each property it is a subproperty of._ |
-| Chain is on | True when an empty string. | _Property chain: a property follows from one link then another._ |
-| Transitive is on | True when an empty string. | _Transitive: a transitive property holds over any number of its links._ |
-| Domain Range is on | True when an empty string. | _Domain and range: what a property is said of, and what it links to, is of the property's classes._ |
-| Subclass is on | True when an empty string. | _Subclass: a member of a class is a member of each class it is a kind of._ |
-| Disjoint is on | True when an empty string. | _Disjoint: two properties, or two classes, that are disjoint and both hold are a contradiction._ |
-| Attends is in | True when an empty string. | _Whether attends is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Is Ancestor of is in | True when an empty string. | _Whether isAncestorOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Is Child of is in | True when an empty string. | _Whether isChildOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Is Classmate of is in | True when an empty string. | _Whether isClassmateOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Is Friend of is in | True when an empty string. | _Whether isFriendOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Is Grandparent of is in | True when an empty string. | _Whether isGrandparentOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Is Parent of is in | True when an empty string. | _Whether isParentOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Is Sibling of is in | True when an empty string. | _Whether isSiblingOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Is Spouse of is in | True when an empty string. | _Whether isSpouseOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Plays At is in | True when an empty string. | _Whether playsAt is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Teaches is in | True when an empty string. | _Whether teaches is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Bandstand Class is in | True when an empty string. | _Whether the class Bandstand is part of the ontology. Switched off, nobody is a Bandstand, stated or concluded._ |
-| Big School Class is in | True when an empty string. | _Whether the class BigSchool is part of the ontology. Switched off, nobody is a BigSchool, stated or concluded._ |
-| Big School Student Class is in | True when an empty string. | _Whether the class BigSchoolStudent is part of the ontology. Switched off, nobody is a BigSchoolStudent, stated or concluded._ |
-| Building Class is in | True when an empty string. | _Whether the class Building is part of the ontology. Switched off, nobody is a Building, stated or concluded._ |
-| Empty Building Class is in | True when an empty string. | _Whether the class EmptyBuilding is part of the ontology. Switched off, nobody is a EmptyBuilding, stated or concluded._ |
-| Person Class is in | True when an empty string. | _Whether the class Person is part of the ontology. Switched off, nobody is a Person, stated or concluded._ |
-| School Class is in | True when an empty string. | _Whether the class School is part of the ontology. Switched off, nobody is a School, stated or concluded._ |
-| Student Class is in | True when an empty string. | _Whether the class Student is part of the ontology. Switched off, nobody is a Student, stated or concluded._ |
-| Teacher Class is in | True when an empty string. | _Whether the class Teacher is part of the ontology. Switched off, nobody is a Teacher, stated or concluded._ |
+| Inverse is on | A defined attribute. | _Inverse: a fact of a property is the fact of its inverse read the other way._ |
+| Symmetric is on | A defined attribute. | _Symmetric: a fact of a symmetric property holds both ways._ |
+| Subproperty is on | A defined attribute. | _Subproperty: a fact of a property is a fact of each property it is a subproperty of._ |
+| Chain is on | A defined attribute. | _Property chain: a property follows from one link then another._ |
+| Transitive is on | A defined attribute. | _Transitive: a transitive property holds over any number of its links._ |
+| Domain Range is on | A defined attribute. | _Domain and range: what a property is said of, and what it links to, is of the property's classes._ |
+| Subclass is on | A defined attribute. | _Subclass: a member of a class is a member of each class it is a kind of._ |
+| Disjoint is on | A defined attribute. | _Disjoint: two properties, or two classes, that are disjoint and both hold are a contradiction._ |
+| Attends is in | A defined attribute. | _Whether attends is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Is Ancestor of is in | A defined attribute. | _Whether isAncestorOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Is Child of is in | A defined attribute. | _Whether isChildOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Is Classmate of is in | A defined attribute. | _Whether isClassmateOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Is Friend of is in | A defined attribute. | _Whether isFriendOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Is Grandparent of is in | A defined attribute. | _Whether isGrandparentOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Is Parent of is in | A defined attribute. | _Whether isParentOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Is Sibling of is in | A defined attribute. | _Whether isSiblingOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Is Spouse of is in | A defined attribute. | _Whether isSpouseOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Plays At is in | A defined attribute. | _Whether playsAt is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Teaches is in | A defined attribute. | _Whether teaches is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Bandstand Class is in | A defined attribute. | _Whether the class Bandstand is part of the ontology. Switched off, nobody is a Bandstand, stated or concluded._ |
+| Big School Class is in | A defined attribute. | _Whether the class BigSchool is part of the ontology. Switched off, nobody is a BigSchool, stated or concluded._ |
+| Big School Student Class is in | A defined attribute. | _Whether the class BigSchoolStudent is part of the ontology. Switched off, nobody is a BigSchoolStudent, stated or concluded._ |
+| Building Class is in | A defined attribute. | _Whether the class Building is part of the ontology. Switched off, nobody is a Building, stated or concluded._ |
+| Empty Building Class is in | A defined attribute. | _Whether the class EmptyBuilding is part of the ontology. Switched off, nobody is a EmptyBuilding, stated or concluded._ |
+| Person Class is in | A defined attribute. | _Whether the class Person is part of the ontology. Switched off, nobody is a Person, stated or concluded._ |
+| School Class is in | A defined attribute. | _Whether the class School is part of the ontology. Switched off, nobody is a School, stated or concluded._ |
+| Student Class is in | A defined attribute. | _Whether the class Student is part of the ontology. Switched off, nobody is a Student, stated or concluded._ |
+| Teacher Class is in | A defined attribute. | _Whether the class Teacher is part of the ontology. Switched off, nobody is a Teacher, stated or concluded._ |
 | Clock Instant | A defined attribute. | _The world's clock: the time it showed when it was last set (paused, run, sped up or wound back)._ |
 | Clock Set At | A defined attribute. | _The time outside the world (the engine's NOW()) when the clock was last set._ |
-| Clock is Running | True when an empty string. | _Whether the world's clock runs. Stopped, the world's now stays at ClockInstant._ |
+| Clock is Running | A defined attribute. | _Whether the world's clock runs. Stopped, the world's now stays at ClockInstant._ |
 | Clock Speed | A defined attribute. | _How many of the world's seconds pass in each second outside it while the clock runs (1: as fast; 10: ten times)._ |
 | World Now | Computed as the number of seconds from the clock set at to the current date and time times the clock speed rounded to 0 decimal place(s) seconds after the clock instant if all of the following hold: the clock is running flag is set and the clock set at has a value, in all other cases the clock instant if the clock instant has a value, in all other cases no value. ⚠︎ mechanical <!-- rulespeak:reword --> | _The world's now: the clock's time, and while it runs, as many of the world's seconds more as have passed outside it since it was set, times its speed. Every NOW() of a derived value reads it._ |
 | Big School Min Size | A defined attribute. | _A setting: the least number that makes a BigSchool._ |
@@ -601,7 +601,7 @@ _ƒ marks a computed column._
 
 | Inverse is on | Symmetric is on | Subproperty is on | Chain is on | Transitive is on | Domain Range is on | Subclass is on | Disjoint is on | Attends is in | Is Ancestor of is in | Is Child of is in | Is Classmate of is in | Is Friend of is in | Is Grandparent of is in | Is Parent of is in | Is Sibling of is in | Is Spouse of is in | Plays At is in | Teaches is in | Bandstand Class is in | Big School Class is in | Big School Student Class is in | Building Class is in | Empty Building Class is in | Person Class is in | School Class is in | Student Class is in | Teacher Class is in | Clock Instant | Clock Set At | Clock is Running | Clock Speed | World Now ƒ | Big School Min Size | Attends Links Conclusion Count ƒ | Attends Links Stated Count ƒ | Individuals Conclusion Count ƒ | Individuals Stated Count ƒ | Is Ancestor of Links Conclusion Count ƒ | Is Ancestor of Links Stated Count ƒ | Is Classmate of Links Conclusion Count ƒ | Is Classmate of Links Stated Count ƒ | Is Friend of Links Conclusion Count ƒ | Is Friend of Links Stated Count ƒ | Is Grandparent of Links Conclusion Count ƒ | Is Grandparent of Links Stated Count ƒ | Is Parent of Links Conclusion Count ƒ | Is Parent of Links Contradiction Count ƒ | Is Parent of Links Stated Count ƒ | Is Sibling of Links Conclusion Count ƒ | Is Sibling of Links Stated Count ƒ | Is Spouse of Links Conclusion Count ƒ | Is Spouse of Links Stated Count ƒ | Plays At Links Conclusion Count ƒ | Plays At Links Stated Count ƒ | Teaches Links Conclusion Count ƒ | Teaches Links Stated Count ƒ | Bandstand Member Count ƒ | Big School Member Count ƒ | Big School Student Member Count ƒ | Building Member Count ƒ | Empty Building Member Count ƒ | Person Member Count ƒ | School Member Count ƒ | Student Member Count ƒ | Teacher Member Count ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Violations ƒ | Is Consistent ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| true | true | true | true | true | true | true | true | true | false | true | false | true | false | true | true | true | false | false | true | true | true | true | true | true | true | true | true | 2026-12-20T12:00:00Z | 2026-12-20T12:00:00Z | true | 1 | — | 3 | 0 | 4 | 18 | 15 | 0 | 0 | 0 | 0 | 3 | 3 | 0 | 0 | 4 | 0 | 4 | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 1 | 1 | 4 | 1 | 0 | 8 | 1 | 4 | 1 | 28 | 27 | 0 | 0 | true |
+| true | true | true | true | true | true | true | true | true | false | true | false | true | false | true | true | true | false | false | true | true | true | true | true | true | true | true | true | 2026-12-20T12:00:00Z | 2026-12-20T12:00:00Z | true | 1 | 2026-12-24T03:10:27+00:00 | 3 | 0 | 4 | 18 | 15 | 0 | 0 | 0 | 0 | 3 | 3 | 0 | 0 | 4 | 0 | 4 | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 1 | 1 | 4 | 1 | 0 | 8 | 1 | 4 | 1 | 28 | 27 | 0 | 0 | true |
 
 _ƒ marks a computed column._
 
@@ -696,14 +696,14 @@ _ƒ marks a computed column._
 | Label | A defined attribute. | _The class in words._ |
 | Intersection of | A defined attribute. | _The classes a member is of, all of them (comma-separated)._ |
 | On Property | A defined attribute. | _The property the definition asks about._ |
-| On Inverse | True when an empty string. | _TRUE when the property is read backwards._ |
+| On Inverse | A defined attribute. | _TRUE when the property is read backwards._ |
 | Has Value | A defined attribute. | _The value, or the individual, the property must have._ |
 | Some Values From | A defined attribute. | _The class at least one of the property's values must be of._ |
 | Min Count | A defined attribute. | _The least number of the property's values._ |
 | Min Count From | A defined attribute. | _Table.Field: the field of a one-row table that holds the least number (a setting of Reasoning)._ |
 | On Class | A defined attribute. | _The class the counted values must be of._ |
 | Max Count | A defined attribute. | _The greatest number of the property's values (closed world only)._ |
-| Is Closed World | True when an empty string. | _TRUE when the count is over the facts in hand: absence concludes nothing in OWL, which never says it._ |
+| Is Closed World | A defined attribute. | _TRUE when the count is over the facts in hand: absence concludes nothing in OWL, which never says it._ |
 | Compare Value | A defined attribute. | _A value property of the member (heightCm), compared with CompareToValue of the individual at the property's other end._ |
 | Compare Op | A defined attribute. | _How the member's value must compare with the other end's: <, <=, > or >=. Never OWL, which cannot compare two values._ |
 | Compare to Value | A defined attribute. | _A value property of the individual at the property's other end (minHeight)._ |

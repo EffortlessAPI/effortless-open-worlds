@@ -24,24 +24,24 @@ _Jessica Talisman's ontology explainer, as a rulebook: the page's ten facts, fiv
 | No Conclusions Text | Un atributo definido. | _Message shown when the selected facts and rules add no conclusion._ |
 | Rounds | Un atributo definido. | _How many times over every rule is applied (tools/set-rounds.py writes the fields of each round and this number)._ |
 | Big School Min Size | Un atributo definido. | _How many students a school needs to be a big school (the world reads it: a big school has at least this many). A setting of the world, never a line of code; the world model holds the same number in its Reasoning table._ |
-| Big School is on | Verdadero cuando una cadena vacía. | _The world's switch of the defined class Big school; carried to the world's Reasoning.BigSchoolIsOn as BigSchoolMinSize is, so it is part of a version._ |
-| Big School Student is on | Verdadero cuando una cadena vacía. | _The world's switch of the defined class At a big school; carried to the world's Reasoning.BigSchoolStudentIsOn as BigSchoolMinSize is, so it is part of a version._ |
-| Empty Building is on | Verdadero cuando una cadena vacía. | _The world's switch of the defined class Empty building; carried to the world's Reasoning.EmptyBuildingIsOn as BigSchoolMinSize is, so it is part of a version._ |
-| Street Friends Play is on | Verdadero cuando una cadena vacía. | _Whether the street draws "Friends play at the park" (the StreetFeatures row friendsPlay names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says._ |
-| Street Juggler is on | Verdadero cuando una cadena vacía. | _Whether the street draws "A juggler juggles" (the StreetFeatures row juggler names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says._ |
-| Street Sibling Fights is on | Verdadero cuando una cadena vacía. | _Whether the street draws "Siblings fight at night" (the StreetFeatures row siblingFights names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says._ |
-| Street Favorite Color is on | Verdadero cuando una cadena vacía. | _Whether the street draws "A favorite color rings a picture" (the StreetFeatures row favoriteColor names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says._ |
-| Street Address is on | Verdadero cuando una cadena vacía. | _Whether the street draws "A physical address is a house plate" (the StreetFeatures row address names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says._ |
-| Street Student Cap is on | Verdadero cuando una cadena vacía. | _Whether the street draws "A student wears a graduation cap" (the StreetFeatures row studentCap names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says._ |
-| Street Go to School is on | Verdadero cuando una cadena vacía. | _Whether the street draws "Children go to school" (the StreetFeatures row goToSchool names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says._ |
-| Street Big School is on | Verdadero cuando una cadena vacía. | _Whether the street draws "A big school is drawn big, with the BIG sign" (the StreetFeatures row bigSchool names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says._ |
-| Street School Bus is on | Verdadero cuando una cadena vacía. | _Whether the street draws "The big school's bus" (the StreetFeatures row schoolBus names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says._ |
-| Street Empty School is on | Verdadero cuando una cadena vacía. | _Whether the street draws "The EMPTY sign" (the StreetFeatures row emptySchool names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says._ |
+| Big School is on | Un atributo definido. | _The world's switch of the defined class Big school; carried to the world's Reasoning.BigSchoolIsOn as BigSchoolMinSize is, so it is part of a version._ |
+| Big School Student is on | Un atributo definido. | _The world's switch of the defined class At a big school; carried to the world's Reasoning.BigSchoolStudentIsOn as BigSchoolMinSize is, so it is part of a version._ |
+| Empty Building is on | Un atributo definido. | _The world's switch of the defined class Empty building; carried to the world's Reasoning.EmptyBuildingIsOn as BigSchoolMinSize is, so it is part of a version._ |
+| Street Friends Play is on | Un atributo definido. | _Whether the street draws "Friends play at the park" (the StreetFeatures row friendsPlay names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says._ |
+| Street Juggler is on | Un atributo definido. | _Whether the street draws "A juggler juggles" (the StreetFeatures row juggler names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says._ |
+| Street Sibling Fights is on | Un atributo definido. | _Whether the street draws "Siblings fight at night" (the StreetFeatures row siblingFights names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says._ |
+| Street Favorite Color is on | Un atributo definido. | _Whether the street draws "A favorite color rings a picture" (the StreetFeatures row favoriteColor names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says._ |
+| Street Address is on | Un atributo definido. | _Whether the street draws "A physical address is a house plate" (the StreetFeatures row address names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says._ |
+| Street Student Cap is on | Un atributo definido. | _Whether the street draws "A student wears a graduation cap" (the StreetFeatures row studentCap names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says._ |
+| Street Go to School is on | Un atributo definido. | _Whether the street draws "Children go to school" (the StreetFeatures row goToSchool names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says._ |
+| Street Big School is on | Un atributo definido. | _Whether the street draws "A big school is drawn big, with the BIG sign" (the StreetFeatures row bigSchool names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says._ |
+| Street School Bus is on | Un atributo definido. | _Whether the street draws "The big school's bus" (the StreetFeatures row schoolBus names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says._ |
+| Street Empty School is on | Un atributo definido. | _Whether the street draws "The EMPTY sign" (the StreetFeatures row emptySchool names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says._ |
 | Street Speed | Un atributo definido. | _How fast the street's day goes by: 1, 2, 4 or 10 times its own pace (a press of the street's clock). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version._ |
-| Street Note is Closed | Verdadero cuando una cadena vacía. | _Whether the street's yellow note (the stop's own words) is closed to its question mark. A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version._ |
+| Street Note is Closed | Un atributo definido. | _Whether the street's yellow note (the stop's own words) is closed to its question mark. A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version._ |
 | Clock Instant | Un atributo definido. | _The world's own clock: the time it showed when it was last set (stopped, run, sped up, wound back or on). NOW() in a derived value is the world's now, never the time outside it._ |
 | Clock Set At | Un atributo definido. | _The time outside the world when the clock was last set: while it runs, the world's now is ClockInstant and as many seconds more as have passed outside since then, times ClockSpeed (the tables' Reasoning.WorldNow)._ |
-| Clock is Running | Verdadero cuando una cadena vacía. | _Whether the world's clock runs. Stopped, the world's time stands still at ClockInstant, and every value worked out from NOW() with it._ |
+| Clock is Running | Un atributo definido. | _Whether the world's clock runs. Stopped, the world's time stands still at ClockInstant, and every value worked out from NOW() with it._ |
 | Clock Speed | Un atributo definido. | _How many of the world's seconds pass in each second outside it while the clock runs (1: as fast as outside; 10: ten times as fast)._ |
 | Name | Igual a label. | _Order 1. Display name of the graph._ |
 | Count of Stated Facts | El total de in effect unit entre los statements relacionados con el graph. | _Order 5. Facts that are switched on and in effect._ |
@@ -77,13 +77,13 @@ _ƒ indica una columna calculada._
 | **Rule** | The rule switches: the five of her page, and the two this rebuild added (IsAddition). | — |
 | Label | Un atributo definido. | _The rule's name on the page._ |
 | Explanation | Un atributo definido. | _The rule's one-line explanation on the page._ |
-| Is Enabled | Verdadero cuando una cadena vacía. | _The rule's checkbox._ |
+| Is Enabled | Un atributo definido. | _The rule's checkbox._ |
 | Sort Order | Un atributo definido. | _Position in the rule list._ |
-| Is Addition | Verdadero cuando una cadena vacía. | _TRUE for a rule this rebuild added. Her page has the five where it is FALSE, and shows no other._ |
+| Is Addition | Un atributo definido. | _TRUE for a rule this rebuild added. Her page has the five where it is FALSE, and shows no other._ |
 | Glyph | Un atributo definido. | _The rule's mark in the world's panel and on the links it acts on (⇄ for Inverse)._ |
 | Pick Group | Un atributo definido. | _The group of the world's panel the rule is ticked in (PickGroups)._ |
 | Axiom Column | Un atributo definido. | _Which axiom of a property or class the rule acts on, as the platform's Schema rows name it (ERBTables and ERBFields of the world's tables: InverseLabel, IsSymmetric, ChainOf...; several are comma-separated). The panel reads from it which links a rule touches._ |
-| Is Required | Verdadero cuando una cadena vacía. | _TRUE when a link this rule gives its other end to cannot exist without it (is child of needs Inverse, a friend link needs Symmetric): ticking the link switches the rule on. FALSE for a rule that only adds conclusions._ |
+| Is Required | Un atributo definido. | _TRUE when a link this rule gives its other end to cannot exist without it (is child of needs Inverse, a friend link needs Symmetric): ticking the link switches the rule on. FALSE for a rule that only adds conclusions._ |
 | Name | Igual a label. | _Order 1. The rule's name._ |
 
 <details open>
@@ -130,8 +130,8 @@ _ƒ indica una columna calculada._
 | Portrait | Un atributo definido. | _The portrait drawn for this thing; set when its name matches a portrait alias._ |
 | Sub Class of | Un atributo definido. | _For a class: the ThingId of the broader class it is a kind of (rdfs:subClassOf). With the Subclass rule on, a member of this class is concluded to be a member of that one. Blank for an individual, and for a class that is a kind of nothing named here._ |
 | Disjoint With | Un atributo definido. | _For a class: the ThingIds of the classes that share no member with it, separated by ', ' (owl:disjointWith). With the Disjoint rule on, an individual that is a member of this class and of one of those is a contradiction. Blank for an individual, and for a class that is disjoint with nothing named here._ |
-| Is Carried | Verdadero cuando una cadena vacía. | _For a class: a town brought it with it and the platform does not model it (a Teacher, a Courthouse). What is stated to be one is kept and shown as that; no rule but Subclass reads it and the street draws nothing for it. It goes out again with the town when the town is exported. Blank or false for the platform's own classes and for individuals._ |
-| Is Out of Ontology | Verdadero cuando una cadena vacía. | _For a class: it has been taken out of this world's ontology (a world that is no school has no School and no Student). Nobody is one, stated or concluded, and nothing follows from being one; the facts that say somebody is one are kept, and none of them holds. Blank (as a class added anywhere is) means it is in. Blank for individuals._ |
+| Is Carried | Un atributo definido. | _For a class: a town brought it with it and the platform does not model it (a Teacher, a Courthouse). What is stated to be one is kept and shown as that; no rule but Subclass reads it and the street draws nothing for it. It goes out again with the town when the town is exported. Blank or false for the platform's own classes and for individuals._ |
+| Is Out of Ontology | Un atributo definido. | _For a class: it has been taken out of this world's ontology (a world that is no school has no School and no Student). Nobody is one, stated or concluded, and nothing follows from being one; the facts that say somebody is one are kept, and none of them holds. Blank (as a class added anywhere is) means it is in. Blank for individuals._ |
 | Badge | Un atributo definido. | _For a class: the marker whoever is one wears on the graph and on the street (student: a graduation cap); blank for none, and for individuals._ |
 | Portrait Name | El display name del portrait vinculado del thing. | _Order 1. The name the portrait goes by._ |
 | Portrait Page | Tomado del portrait vinculado. | _Order 1. Where the portrait comes from._ |
@@ -207,12 +207,12 @@ _ƒ indica una columna calculada._
 | Label | Un atributo definido. | _The property's wording on the page._ |
 | Property Kind | Un atributo definido. | _'object' links two things, 'datatype' links a thing to a value, 'type' states class membership._ |
 | Datatype | Un atributo definido. | _The value's XML Schema datatype for a datatype property; blank otherwise._ |
-| Is User Addable | Verdadero cuando una cadena vacía. | _Offered in the page's Add fact form._ |
-| Has One Current Value | Verdadero cuando una cadena vacía. | _The page keeps one current value per person: switching a value on replaces the earlier one._ |
-| Is Symmetric | Verdadero cuando una cadena vacía. | _The symmetric rule makes this link true in both directions._ |
-| Is Transitive | Verdadero cuando una cadena vacía. | _The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty)._ |
-| Is Out of Ontology | Verdadero cuando una cadena vacía. | _The property has been taken out of this world's ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in._ |
-| Is Carried | Verdadero cuando una cadena vacía. | _A kind of fact a world brought with it that the platform does not model: no rule, no table of the world model and no drawing of the street is about it. It arrives out of the world's ontology (IsOutOfOntology) with its facts kept, can be switched in like any other, and goes out again with the world when the world is exported. Blank or false for a kind of fact the platform has._ |
+| Is User Addable | Un atributo definido. | _Offered in the page's Add fact form._ |
+| Has One Current Value | Un atributo definido. | _The page keeps one current value per person: switching a value on replaces the earlier one._ |
+| Is Symmetric | Un atributo definido. | _The symmetric rule makes this link true in both directions._ |
+| Is Transitive | Un atributo definido. | _The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty)._ |
+| Is Out of Ontology | Un atributo definido. | _The property has been taken out of this world's ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in._ |
+| Is Carried | Un atributo definido. | _A kind of fact a world brought with it that the platform does not model: no rule, no table of the world model and no drawing of the street is about it. It arrives out of the world's ontology (IsOutOfOntology) with its facts kept, can be switched in like any other, and goes out again with the world when the world is exported. Blank or false for a kind of fact the platform has._ |
 | Pick Group | Un atributo definido. | _The group of the world's pop-up this property is listed under (the world's PickGroups table; a property an AI adds leaves it blank and is listed under Other)._ |
 | Inverse Wording | Un atributo definido. | _How a fact of this property reads from its object's side (attends: is attended by), for a card that lists who points at it; blank when the page does not list it from that side._ |
 | Lineage | Un atributo definido. | _For the world's graph: above when the subject of a stated fact of this property stands a generation above its object (is parent of), below when it stands a generation under it (is child of); blank for a property that says nothing about generations._ |
@@ -225,7 +225,7 @@ _ƒ indica una columna calculada._
 | Record Kind | Un atributo definido. | _The word the current-record summary uses for this property's values: role, grade or school._ |
 | Record Order | Un atributo definido. | _Position of this property in the current-record summary._ |
 | Value Formula | Un atributo definido. | _A derived value: the formula that works out an individual's value of this property, in the ontology's own names: {{a value}} of the individual itself, {{a link.a value}} at the other end of one of its links, SUM, MIN, MAX({{a link.a value}}), COUNT({{a link}}), and NOW(), the world's own clock. Blank for a property whose values are stated. The platform writes it as the formulas of the world's tables (rulebook-to-ontology, reasoning.py) and carries it in OWL as erb:valueFormula; nobody states a value of it._ |
-| Is a Working | Verdadero cuando una cadena vacía. | _True for a helper value that only the world's own arithmetic reads (a unit a ride adds up, a seconds count another formula builds on): a person reading an individual's card does not need it, so the card folds it behind its "another kind of fact" row. The Dashboard and the tables still hold and show every value._ |
+| Is a Working | Un atributo definido. | _True for a helper value that only the world's own arithmetic reads (a unit a ride adds up, a seconds count another formula builds on): a person reading an individual's card does not need it, so the card folds it behind its "another kind of fact" row. The Dashboard and the tables still hold and show every value._ |
 | Name | Igual a label. | _Order 1. The property's wording._ |
 
 <details open>
@@ -249,7 +249,7 @@ _ƒ indica una columna calculada._
 | First | Un atributo definido. | _The inverse property, the broader property a subproperty implies, the chain's first link, or the other property of a disjoint pair._ |
 | Second | Un atributo definido. | _The chain's second link._ |
 | Through | Un atributo definido. | _Of a chain: the class it goes through, blank for none. The chain holds only where the individual between its two links is a member of this class (OWL: the middle link is the class's own property of being itself, owl:hasSelf). The Family Fair's is riding is has turn, then is a turn on, through the class of turns that are on the ride. The class may be one the world only defines (a ClassDefinitions row), so it is not a link to Things._ |
-| Is Carried | Verdadero cuando una cadena vacía. | _TRUE for an axiom the world wrote itself (through the conversation, a page or its world file): it is written into the world's file. Blank for the platform's own axioms._ |
+| Is Carried | Un atributo definido. | _TRUE for an axiom the world wrote itself (through the conversation, a page or its world file): it is written into the world's file. Blank for the platform's own axioms._ |
 | Name | Igual a property axiom ID. | _Order 1. The axiom's key._ |
 
 <details open>
@@ -272,14 +272,14 @@ _ƒ indica una columna calculada._
 | Meaning | Un atributo definido. | _What makes somebody or something one, in a sentence._ |
 | Intersection of | Un atributo definido. | _The classes a member must be of, comma-separated; with the restriction below, if the row has one._ |
 | On Property | Un atributo definido. | _The property the restriction is about._ |
-| On Inverse | Verdadero cuando una cadena vacía. | _TRUE when the property is read backwards: the facts that link TO the member (who attends it), not the member's own._ |
+| On Inverse | Un atributo definido. | _TRUE when the property is read backwards: the facts that link TO the member (who attends it), not the member's own._ |
 | Has Value | Un atributo definido. | _The restriction is a value: the member has this individual, or this literal, as the property's value._ |
 | Some Values From | Un atributo definido. | _The restriction is some value of a class: the member has the property to at least one member of this class (which may be a defined class)._ |
 | Min Count | Un atributo definido. | _The restriction is a least number: the member has the property to at least this many._ |
 | Min Count From | Un atributo definido. | _The least number as a setting: Table.Field, the field of a one-row table that holds it (Graphs.BigSchoolMinSize). The world's tables get a setting of the same name, so the number is a row and changing it changes no formula._ |
 | On Class | Un atributo definido. | _With a least or a most number: only the property's values that are of this class are counted._ |
 | Max Count | Un atributo definido. | _A most number, counted over the facts in hand (0: nobody). In an open world a low count concludes nothing, so a row that says this says IsClosedWorld too, and is never written as OWL._ |
-| Is Closed World | Verdadero cuando una cadena vacía. | _TRUE when the definition counts over the facts in hand, as a database does: absence is taken to mean there is none._ |
+| Is Closed World | Un atributo definido. | _TRUE when the definition counts over the facts in hand, as a database does: absence is taken to mean there is none._ |
 | Compare Value | Un atributo definido. | _A comparison of two values, with CompareOp and CompareToValue: the value property of the MEMBER that is compared (heightCm). A member has the property (OnProperty, read backwards with OnInverse) to something whose CompareToValue its CompareValue stands in CompareOp to. A blank value on either end never makes a member: an unknown height is not too short. OWL cannot compare two individuals' values, so a row that compares is never written as OWL._ |
 | Compare Op | Un atributo definido. | _How the member's CompareValue must compare with the other end's CompareToValue: <, <=, > or >= (too short to ride: heightCm < minHeight)._ |
 | Compare to Value | Un atributo definido. | _The value property of what the property links the member to that the member's CompareValue is compared with (minHeight)._ |
@@ -287,7 +287,7 @@ _ƒ indica una columna calculada._
 | Switch Field | Un atributo definido. | _The field of the one Graphs row that says whether the pages show this class (BigSchoolIsOn). The class is computed from the facts whatever the switch says; only the pages read the switch. Blank: always shown._ |
 | Badge | Un atributo definido. | _The marker somebody or something of this class wears on the graph and on the street (big, bus, empty); blank for none._ |
 | Pick Group | Un atributo definido. | _The group of the world's panel this class is listed under (PickGroups); blank is listed under Other._ |
-| Is Carried | Verdadero cuando una cadena vacía. | _TRUE for a definition the world wrote or changed itself (through the conversation, a page or its world file): it is the world's own, kept in its versions and written into its world file, and it wins over the platform's definition of the same name. Blank for the platform's own definitions, which every world is laid with as the build has them._ |
+| Is Carried | Un atributo definido. | _TRUE for a definition the world wrote or changed itself (through the conversation, a page or its world file): it is the world's own, kept in its versions and written into its world file, and it wins over the platform's definition of the same name. Blank for the platform's own definitions, which every world is laid with as the build has them._ |
 | Sort Order | Un atributo definido. | _The order the definitions are listed in._ |
 | Name | Igual a class definition ID. | _Order 1. The definition's key._ |
 
@@ -331,7 +331,7 @@ _ƒ indica una columna calculada._
 | From Pick | Un atributo definido. | _A rule (rule:<RuleId>), a defined class (class:<ClassDefinitionId>), a property (its PropertyId) or a class name._ |
 | Relation | Un atributo definido. | _produces (a rule makes a class), reads (a class reads another class or a setting), counts (a class counts the facts of a relationship), needs (it cannot work without the other)._ |
 | To Pick | Un atributo definido. | _The other end, named the same way; a setting is setting:<the field of the Graphs row>._ |
-| Is Required | Verdadero cuando una cadena vacía. | _TRUE when the first cannot work without the second: ticking the first switches the second on, and the second is locked while the first is ticked._ |
+| Is Required | Un atributo definido. | _TRUE when the first cannot work without the second: ticking the first switches the second on, and the second is locked while the first is ticked._ |
 | Name | Igual a pick link ID. | _Order 1. The connection's key._ |
 
 <details open>
@@ -355,10 +355,10 @@ _ƒ indica una columna calculada._
 | Property | Un atributo definido. | _How the subject connects to the object._ |
 | Object Thing | Un atributo definido. | _The related thing, for an object or type property._ |
 | Object Value | Un atributo definido. | _The literal value, for a datatype property._ |
-| Is Listed | Verdadero cuando una cadena vacía. | _Shown in the page's fact list._ |
-| Is Built in | Verdadero cuando una cadena vacía. | _One of the page's teaching facts; the reader cannot remove it._ |
-| Is Detail | Verdadero cuando una cadena vacía. | _One of Donny's detail facts that Show Donny's details switches on._ |
-| Is Stated | Verdadero cuando una cadena vacía. | _The fact's checkbox._ |
+| Is Listed | Un atributo definido. | _Shown in the page's fact list._ |
+| Is Built in | Un atributo definido. | _One of the page's teaching facts; the reader cannot remove it._ |
+| Is Detail | Un atributo definido. | _One of Donny's detail facts that Show Donny's details switches on._ |
+| Is Stated | Un atributo definido. | _The fact's checkbox._ |
 | Activation Seq | Un atributo definido. | _When the fact was last switched on, as a running number; decides which value is current._ |
 | Sort Order | Un atributo definido. | _Position in the fact list; candidates follow the listed facts._ |
 | Subject Label | Tomado del subject vinculado. | _Order 1. The subject's name._ |
@@ -603,13 +603,13 @@ _ƒ indica una columna calculada._
 | Note | Un atributo definido. | _The note shown under the buttons after this one is pressed; blank clears it._ |
 | Sort Order | Un atributo definido. | _Position among the buttons._ |
 | Button Group | Un atributo definido. | _'subject' for the two imagined changes, 'facts' for the buttons under the fact list._ |
-| Is Primary | Verdadero cuando una cadena vacía. | _Drawn as the filled button._ |
+| Is Primary | Un atributo definido. | _Drawn as the filled button._ |
 | Fact Baseline | Un atributo definido. | _What happens to every listed fact first: keep, built-in (teaching facts on, others off), built-in-detail, all-off, activate-all (each switched on in list order), or next (the next fact on)._ |
 | Layout | Un atributo definido. | _The node layout the graph returns to; blank keeps the current positions._ |
-| Clears Selection | Verdadero cuando una cadena vacía. | _Clears the selected node or line._ |
-| Clears Form Message | Verdadero cuando una cadena vacía. | _Clears the Add fact form's message._ |
-| Everyone Leaves | Verdadero cuando una cadena vacía. | _Every individual leaves the world when this scenario runs (the whole cast, as Leave world did); their facts go with them. Undo brings them back._ |
-| Picks Default | Verdadero cuando una cadena vacía. | _For a template (ButtonGroup reset): whether a pick (a relationship, a rule or a defined class) with no ScenarioPicks row is on or off in it. Blank: the template does not touch the picks. A template lists only what differs from its default, so a relationship added later is in the full world and out of the others without anybody editing the others._ |
+| Clears Selection | Un atributo definido. | _Clears the selected node or line._ |
+| Clears Form Message | Un atributo definido. | _Clears the Add fact form's message._ |
+| Everyone Leaves | Un atributo definido. | _Every individual leaves the world when this scenario runs (the whole cast, as Leave world did); their facts go with them. Undo brings them back._ |
+| Picks Default | Un atributo definido. | _For a template (ButtonGroup reset): whether a pick (a relationship, a rule or a defined class) with no ScenarioPicks row is on or off in it. Blank: the template does not touch the picks. A template lists only what differs from its default, so a relationship added later is in the full world and out of the others without anybody editing the others._ |
 | Name | Igual a label. | _Order 1. The button's text._ |
 | Graph Has Facts to Add | Verdadero cuando el graph vinculado tiene un facts to add. | _Order 7. Whether a listed fact can still be added._ |
 | Is Available | Verdadero cuando se cumple al menos una de las siguientes: el fact baseline no es «next» o el indicador «graph has facts to add» está activado. | _Order 8. False only for Add next fact once every listed fact is in effect._ |
@@ -635,7 +635,7 @@ _ƒ indica una columna calculada._
 | Property | Un atributo definido. | _The property whose facts change._ |
 | Object Key | Un atributo definido. | _The object thing's key or the literal value; blank for every listed value._ |
 | Action | Un atributo definido. | _'on' switches the fact on as the newest value; 'off' switches it off._ |
-| Adds to List | Verdadero cuando una cadena vacía. | _Adds the fact to the fact list first when it is not listed._ |
+| Adds to List | Un atributo definido. | _Adds the fact to the fact list first when it is not listed._ |
 | Sort Order | Un atributo definido. | _Order of the change within the button._ |
 | Name | Igual a scenario fact change ID. | _Order 1. The change's key._ |
 
@@ -657,7 +657,7 @@ _ƒ indica una columna calculada._
 | **Scenario Rule Setting** | Rule switches a button sets. | — |
 | Scenario | Un atributo definido. | _The button._ |
 | Rule | Un atributo definido. | _The rule switch._ |
-| Is Enabled | Verdadero cuando una cadena vacía. | _The state the button puts the switch in._ |
+| Is Enabled | Un atributo definido. | _The state the button puts the switch in._ |
 | Name | Igual a scenario rule setting ID. | _Order 1. The setting's key._ |
 
 <details open>
@@ -679,7 +679,7 @@ _ƒ indica una columna calculada._
 | Scenario | Un atributo definido. | _The template (a Scenarios row of ButtonGroup reset)._ |
 | Pick Kind | Un atributo definido. | _relationship (Pick is a Properties key), rule (a Rules key) or defined (a switch field of the Graphs row: BigSchoolIsOn...)._ |
 | Pick | Un atributo definido. | _The key of the pick, by its kind._ |
-| Is on | Verdadero cuando una cadena vacía. | _Whether the template has the pick on. A pick with no row here follows the template's PicksDefault._ |
+| Is on | Un atributo definido. | _Whether the template has the pick on. A pick with no row here follows the template's PicksDefault._ |
 | Name | Igual a scenario pick ID. | _Order 1. The row's key._ |
 
 <details open>
@@ -799,7 +799,7 @@ _ƒ indica una columna calculada._
 | **Engine** | The execution engines the page can be computed by. Each is a build output of this rulebook. | — |
 | Label | Un atributo definido. | _The engine's name in the switcher._ |
 | Substrate | Un atributo definido. | _The conformance harness's name for this substrate._ |
-| Is Default | Verdadero cuando una cadena vacía. | _The engine a first visit starts on, on every tab; the header then computes every page with the engine picked there._ |
+| Is Default | Un atributo definido. | _The engine a first visit starts on, on every tab; the header then computes every page with the engine picked there._ |
 | Description | Un atributo definido. | _What computes the page on this engine._ |
 | Sort Order | Un atributo definido. | _Position in the switcher._ |
 | Name | Igual a label. | _Order 1. The engine's name._ |
@@ -919,8 +919,8 @@ _ƒ indica una columna calculada._
 | Label | Un atributo definido. | _The world's name, as home offers it._ |
 | Description | Un atributo definido. | _What the world is, in a sentence a person reads before picking it._ |
 | File | Un atributo definido. | _The world file, relative to the project's worlds folder._ |
-| Is Default | Verdadero cuando una cadena vacía. | _The world a new person starts with, and the one the rulebook files hold as their version 1. Exactly one row says so._ |
-| Is Random | Verdadero cuando una cadena vacía. | _The world begins differently each time it is started: its file names a pool of people, and who is in the world and how they are related is drawn by chance._ |
+| Is Default | Un atributo definido. | _The world a new person starts with, and the one the rulebook files hold as their version 1. Exactly one row says so._ |
+| Is Random | Un atributo definido. | _The world begins differently each time it is started: its file names a pool of people, and who is in the world and how they are related is drawn by chance._ |
 | Sort Order | Un atributo definido. | _Position among the worlds offered._ |
 | World Type | Un atributo definido. | _The type of the open world the file holds: World (a world, reasoned over step by step while it is small), Administration (the platform's own catalog: visualizers, widgets, stories, engines) or Process (no street and no people as such: steps, the skills they need, which leads to which). A file that says no type is a Town._ |
 | Name | Igual a label. | _Order 1. The world's name._ |
@@ -948,7 +948,7 @@ _ƒ indica una columna calculada._
 | Base Number | Un atributo definido. | _The version the rows were changed from when this one was saved._ |
 | Engine | Un atributo definido. | _The engine the world was computed by when this version was saved (an Engines row): the engine it runs on when it is opened again, unless another is picked. Blank on a version saved before this was kept: it then runs on the default engine._ |
 | World | Un atributo definido. | _The world this is a version of (a Worlds row), when the site keeps worlds for the people who sign in: Number then counts within that world. Blank: a version of the site's own one world._ |
-| Is Template | Verdadero cuando una cadena vacía. | _Whether this version is offered to everybody as a template to start a new world from. Only an admin marks one._ |
+| Is Template | Un atributo definido. | _Whether this version is offered to everybody as a template to start a new world from. Only an admin marks one._ |
 | Set Aside At | Un atributo definido. | _Blank while the row is a version. Set when Make v1 made a version the new version 1: the versions kept until then are set aside, not deleted, and the Versions page no longer lists them._ |
 | Rows JSON | Un atributo definido. | _The version's stored rows as JSON text: each table's name and its rows, stored fields only._ |
 | Name | Calculado como «v», seguido de el number. | _Order 1. The version as the Versions page names it._ |
@@ -964,7 +964,7 @@ _ƒ indica una columna calculada._
 | Before JSON | Un atributo definido. | _The row as it was, as JSON text; blank when the change added it._ |
 | After JSON | Un atributo definido. | _The row as it became, as JSON text; blank when the change removed it._ |
 | Row Index | Un atributo definido. | _Where the row stands among its table's rows, so that a row taken away comes back in its place._ |
-| Is Undone | Verdadero cuando una cadena vacía. | _True while the change is taken back (it is what Redo does again). A new change drops the ones that are taken back._ |
+| Is Undone | Un atributo definido. | _True while the change is taken back (it is what Redo does again). A new change drops the ones that are taken back._ |
 | Edited At | Un atributo definido. | _When the change was made._ |
 | Name | Calculado como el table name, seguido de un espacio, seguido de el row key. | _Order 1. The row as the list of edits names it._ |
 
@@ -973,8 +973,8 @@ _ƒ indica una columna calculada._
 | **ERB Table** | One row per table in this rulebook, mirrored from its structure by the Sync step. Security permissions and delivery features point at these rows rather than at bare table names. | — |
 | Table Name | Un atributo definido. | _The rulebook table name again, kept as a plain column so it can be displayed and filtered like any other field._ |
 | Description | Un atributo definido. | _What this table holds. Copied from the rulebook on first sync and never overwritten afterwards, so edits made here stick._ |
-| Is Meta Table | Verdadero cuando una cadena vacía. | _True when this table exists to serve the editor or a module (an ERB table, a settings bag) rather than the domain. Set by sync._ |
-| Is Tenant Scoped | Verdadero cuando una cadena vacía. | _True when rows of this table belong to one tenant and must be filtered by tenant for every non-exempt role._ |
+| Is Meta Table | Un atributo definido. | _True when this table exists to serve the editor or a module (an ERB table, a settings bag) rather than the domain. Set by sync._ |
+| Is Tenant Scoped | Un atributo definido. | _True when rows of this table belong to one tenant and must be filtered by tenant for every non-exempt role._ |
 | Tenant Parent Table | Un atributo definido. | _For a tenant-scoped table with no tenant column of its own: the parent table the tenant is reached through._ |
 | Tenant Parent Field | Un atributo definido. | _The field on this table that points at TenantParentTable, when tenancy is inherited from a parent._ |
 | Sort Order | Un atributo definido. | _Display order in lists and reports._ |
@@ -986,7 +986,7 @@ _ƒ indica una columna calculada._
 | Field Name | Un atributo definido. | _The field name as it appears in the rulebook schema._ |
 | Field Type | Un atributo definido. | _How the value is produced: raw, calculated, lookup, relationship or aggregation. Only raw and relationship fields are real columns on the base table._ |
 | Datatype | Un atributo definido. | _The rulebook datatype: string, integer, number, boolean, datetime._ |
-| Is Primary Key | Verdadero cuando una cadena vacía. | _True for the field that identifies a row of its table._ |
+| Is Primary Key | Un atributo definido. | _True for the field that identifies a row of its table._ |
 | Description | Un atributo definido. | _What this field means. Copied from the rulebook on first sync and never overwritten afterwards._ |
 
 | Término | Descripción | Comentario narrativo |
@@ -996,8 +996,8 @@ _ƒ indica una columna calculada._
 | Description | Un atributo definido. | _What this role is for and who typically holds it._ |
 | Default CRUD | Un atributo definido. | _Default permissions as any subset of the letters C, R, U and D, for example R or CRUD. Applies to every table with no override._ |
 | Default Row Filter | Un atributo definido. | _Default row restriction as a predicate, for example customer_email = {{email}}. Empty means every row. Overridden per table by ERBRoleTablePermissions.RowFilter._ |
-| Is Admin Equivalent | Verdadero cuando una cadena vacía. | _True for a role that bypasses every restriction and sees every table and row._ |
-| Is Tenant Exempt | Verdadero cuando una cadena vacía. | _True for a role allowed to see across tenants; tenant-scoped tables then need no row filter for it._ |
+| Is Admin Equivalent | Un atributo definido. | _True for a role that bypasses every restriction and sees every table and row._ |
+| Is Tenant Exempt | Un atributo definido. | _True for a role allowed to see across tenants; tenant-scoped tables then need no row filter for it._ |
 | Sort Order | Un atributo definido. | _Display order._ |
 
 <details open>
@@ -1018,7 +1018,7 @@ _ƒ indica una columna calculada._
 | Display Name | Un atributo definido. | _Name shown in the application._ |
 | ERB Role | Un atributo definido. | _The role this user holds._ |
 | External User ID | Un atributo definido. | _The subject (sub) claim of the identity provider token, when the application resolves users by id rather than email._ |
-| Is Active | Verdadero cuando una cadena vacía. | _False disables the account without deleting its history._ |
+| Is Active | Un atributo definido. | _False disables the account without deleting its history._ |
 
 <details open>
 <summary>Datos de ejemplo</summary>
@@ -1078,7 +1078,7 @@ _ƒ indica una columna calculada._
 | Title | Un atributo definido. | _Epic name shown in the report._ |
 | Description | Un atributo definido. | _One line on what the epic covers, shown under its title on the proposal._ |
 | Price Adjustment | Un atributo definido. | _The amount the epic itself carries, plus or minus, on top of the prices of its stories: counted once whenever any of its stories is picked. An epic priced as a whole carries its price here and its stories 0. Blank is none._ |
-| Single Package | Verdadero cuando una cadena vacía. | _True sells the epic as one package: one on/off switch on the proposal, all of its stories in or none, and only its total shown. The stories keep their prices as internal bookkeeping; the epic price is their sum plus its PriceAdjustment._ |
+| Single Package | Un atributo definido. | _True sells the epic as one package: one on/off switch on the proposal, all of its stories in or none, and only its total shown. The stories keep their prices as internal bookkeeping; the epic price is their sum plus its PriceAdjustment._ |
 | Image URL | Un atributo definido. | _A picture shown with the epic on the proposal: a web address, or image:<id> for one uploaded on the proposal page._ |
 | ERB Package | Un atributo definido. | _The package this epic is sold as part of._ |
 | Sort Order | Un atributo definido. | _Display order within the package._ |
@@ -1126,7 +1126,7 @@ _ƒ indica una columna calculada._
 | Title | Un atributo definido. | _Discipline name._ |
 | Share Percent | Un atributo definido. | _Percentage of every price attributed to this discipline._ |
 | Description | Un atributo definido. | _What this discipline covers._ |
-| Client Visible | Verdadero cuando una cadena vacía. | _False hides the discipline from the client-facing report and from the sum-to-100 check._ |
+| Client Visible | Un atributo definido. | _False hides the discipline from the client-facing report and from the sum-to-100 check._ |
 | Sort Order | Un atributo definido. | _Display order._ |
 
 <details open>
@@ -1146,12 +1146,12 @@ _ƒ indica una columna calculada._
 | Title | Un atributo definido. | _Phase name shown in the report._ |
 | Description | Un atributo definido. | _One or two sentences on what the phase delivers, shown under its title on the proposal._ |
 | Price Adjustment | Un atributo definido. | _The amount the phase itself carries, plus or minus, on top of the prices of its stories: counted once whenever any of its stories is picked. A phase priced as a whole carries its price here and its stories 0. Blank is none. Not QuotedPrice, which only suggests story prices._ |
-| Single Package | Verdadero cuando una cadena vacía. | _True sells the phase as one package: one on/off switch on the proposal, all of its stories in or none, and only its total shown. Its stories and epics keep their prices as internal bookkeeping._ |
+| Single Package | Un atributo definido. | _True sells the phase as one package: one on/off switch on the proposal, all of its stories in or none, and only its total shown. Its stories and epics keep their prices as internal bookkeeping._ |
 | Image URL | Un atributo definido. | _A picture shown with the phase on the proposal: a web address, or image:<id> for one uploaded on the proposal page._ |
 | Quoted Price | Un atributo definido. | _The price quoted for this phase, in the currency of the proposal._ |
 | Duration Months | Un atributo definido. | _Planned duration in months._ |
 | Phase Kind | Un atributo definido. | _fixed-price, time-and-materials or priced-option. Drives the commercial grouping._ |
-| Is Current Bid | Verdadero cuando una cadena vacía. | _True for the single phase this document is asking for._ |
+| Is Current Bid | Un atributo definido. | _True for the single phase this document is asking for._ |
 
 <details open>
 <summary>Datos de ejemplo</summary>
@@ -1175,17 +1175,17 @@ _ƒ indica una columna calculada._
 | ERB Feature | Un atributo definido. | _The feature this story implements._ |
 | ERB Effort Class | Un atributo definido. | _The complexity band, chosen by what the work is._ |
 | Depends on Story | Un atributo definido. | _A story that must exist before this one. Drives the scope cascade; must be acyclic._ |
-| Needs New Rulebook Modelling | Verdadero cuando una cadena vacía. | _True when delivering this story requires new core modelling in the rulebook._ |
+| Needs New Rulebook Modelling | Un atributo definido. | _True when delivering this story requires new core modelling in the rulebook._ |
 | Spike Coverage Percent | Un atributo definido. | _How much of this story was prototyped before the bid, as a percentage._ |
 | Rulebook Gap Note | Un atributo definido. | _The note shown when the story needs new modelling._ |
 | Roadblock | Un atributo definido. | _When set, the story is waiting on someone outside the build._ |
-| Is in Scope | Verdadero cuando una cadena vacía. | _False when the customer left this story out of the scope they picked (the feature menu, the report scope selector). Blank counts as in scope. Deselecting a story must deselect everything that depends on it._ |
+| Is in Scope | Un atributo definido. | _False when the customer left this story out of the scope they picked (the feature menu, the report scope selector). Blank counts as in scope. Deselecting a story must deselect everything that depends on it._ |
 | ERB Role | Un atributo definido. | _The ERBRoles id of the persona this story serves. The proposal menu groups stories Role, then Epic. A plain id rather than a relationship, so Delivery works with Security off._ |
 | Price | Un atributo definido. | _The final price of this story, in the currency of the proposal. A stored number, never derived: an estimate may suggest it, and once it is written here it is the price._ |
 | Priority | Un atributo definido. | _Order of importance, 1 first. The proposal menu lists stories in this order within an epic._ |
-| Is Offered | Verdadero cuando una cadena vacía. | _False keeps the story off the proposal menu. Blank counts as offered._ |
-| Is Included by Default | Verdadero cuando una cadena vacía. | _True ticks the story when a prospect first opens the proposal (its prerequisites come with it)._ |
-| Is Required | Verdadero cuando una cadena vacía. | _True makes the story part of the base every pick must include: the prospect cannot untick it, and its prerequisites are required with it. Blank counts as optional._ |
+| Is Offered | Un atributo definido. | _False keeps the story off the proposal menu. Blank counts as offered._ |
+| Is Included by Default | Un atributo definido. | _True ticks the story when a prospect first opens the proposal (its prerequisites come with it)._ |
+| Is Required | Un atributo definido. | _True makes the story part of the base every pick must include: the prospect cannot untick it, and its prerequisites are required with it. Blank counts as optional._ |
 
 <details open>
 <summary>Datos de ejemplo</summary>
@@ -1205,7 +1205,7 @@ _ƒ indica una columna calculada._
 | Criterion | Un atributo definido. | _The testable statement._ |
 | Sort Order | Un atributo definido. | _The order criteria are read in._ |
 | Depends on Criterion | Un atributo definido. | _A criterion that must pass before this one is meaningful._ |
-| Is Accepted | Verdadero cuando una cadena vacía. | _True once the client has accepted this criterion as met._ |
+| Is Accepted | Un atributo definido. | _True once the client has accepted this criterion as met._ |
 | Accepted At | Un atributo definido. | _When IsAccepted was last set true. Cleared when the acceptance is withdrawn._ |
 | Accepted by | Un atributo definido. | _Who accepted it: an email address or a name. Blank when the editor does not know._ |
 
@@ -1228,7 +1228,7 @@ _ƒ indica una columna calculada._
 | Body | Un atributo definido. | _The prose. Supports **bold**, *italic* and {placeholder} facts._ |
 | Mode | Un atributo definido. | _replace, append or prepend; default append._ |
 | Sort Order | Un atributo definido. | _Order within a section key._ |
-| Client Visible | Verdadero cuando una cadena vacía. | _False hides this row from the client-facing document._ |
+| Client Visible | Un atributo definido. | _False hides this row from the client-facing document._ |
 
 <details open>
 <summary>Datos de ejemplo</summary>
@@ -1284,9 +1284,9 @@ _ƒ indica una columna calculada._
 | Hourly Rate | Un atributo definido. | _The rate of an hourly line._ |
 | Recurrence | Un atributo definido. | _one-time, monthly or yearly._ |
 | Yearly Amount | Un atributo definido. | _For a monthly line: what it costs paid a year at a time (500 for a 50 a month line). Set, the customer chooses to pay monthly or yearly; blank, monthly only._ |
-| Is Optional | Verdadero cuando una cadena vacía. | _True lets the customer leave the line out._ |
-| Is Included by Default | Verdadero cuando una cadena vacía. | _For an optional line: true ticks it when the proposal first opens._ |
-| Is Estimate | Verdadero cuando una cadena vacía. | _True when Amount is our estimate of a price someone else sets (a licence, lab fees): shown as an estimate until their quote replaces it._ |
+| Is Optional | Un atributo definido. | _True lets the customer leave the line out._ |
+| Is Included by Default | Un atributo definido. | _For an optional line: true ticks it when the proposal first opens._ |
+| Is Estimate | Un atributo definido. | _True when Amount is our estimate of a price someone else sets (a licence, lab fees): shown as an estimate until their quote replaces it._ |
 | Line Group | Un atributo definido. | _The heading the line is listed under on the menu, such as Getting to the field or Third-party costs. Blank lists it under its kind._ |
 | Sort Order | Un atributo definido. | _Display order._ |
 
@@ -1304,7 +1304,7 @@ _ƒ indica una columna calculada._
 | Email Address | Un atributo definido. | _The address the person signs in with. Matched case-blind against the email they prove._ |
 | Display Name | Un atributo definido. | _How the app shows this person._ |
 | App Role | Un atributo definido. | _What the person may do: a row of AppRoles (admin, member, ...)._ |
-| Is Active | Verdadero cuando una cadena vacía. | _False keeps the row but lets the person in no more, open sessions included._ |
+| Is Active | Un atributo definido. | _False keeps the row but lets the person in no more, open sessions included._ |
 | Name | Igual a display name. | _Order 1. Display label for this person._ |
 
 <details open>

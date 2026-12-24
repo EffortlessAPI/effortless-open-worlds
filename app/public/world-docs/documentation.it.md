@@ -14,18 +14,18 @@ _Read from an ontology by ontology-to-rulebook; rulebook-to-ontology writes the 
 | **Individual** | Every individual of the ontology. | — |
 | Name | Determinato per priorità: l'individual ID se il label è vuoto; in tutti gli altri casi, il label. | _The individual's label, or its id when it has none._ |
 | Label | Un attributo definito. | _Its rdfs:label._ |
-| Is Stated Bandstand | Vero quando una stringa vuota. | _Stated to be a Bandstand (rdf:type)._ |
-| Is Stated Building | Vero quando una stringa vuota. | _Stated to be a Building (rdf:type)._ |
-| Is Stated Person | Vero quando una stringa vuota. | _Stated to be a Person (rdf:type)._ |
-| Is Stated School | Vero quando una stringa vuota. | _Stated to be a School (rdf:type)._ |
-| Is Stated Student | Vero quando una stringa vuota. | _Stated to be a Student (rdf:type)._ |
-| Is Stated Teacher | Vero quando una stringa vuota. | _Stated to be a Teacher (rdf:type)._ |
+| Is Stated Bandstand | Un attributo definito. | _Stated to be a Bandstand (rdf:type)._ |
+| Is Stated Building | Un attributo definito. | _Stated to be a Building (rdf:type)._ |
+| Is Stated Person | Un attributo definito. | _Stated to be a Person (rdf:type)._ |
+| Is Stated School | Un attributo definito. | _Stated to be a School (rdf:type)._ |
+| Is Stated Student | Un attributo definito. | _Stated to be a Student (rdf:type)._ |
+| Is Stated Teacher | Un attributo definito. | _Stated to be a Teacher (rdf:type)._ |
 | See Also | Un attributo definito. | _A page about it (rdfs:seeAlso)._ |
 | Has Address | Un attributo definito. | _hasAddress._ |
 | Has Favorite Color | Un attributo definito. | _hasFavoriteColor._ |
 | Has Grade Level | Un attributo definito. | _hasGradeLevel._ |
 | Has Role | Un attributo definito. | _hasRole._ |
-| Is Juggler | Vero quando una stringa vuota. | _isJuggler._ |
+| Is Juggler | Un attributo definito. | _isJuggler._ |
 | Reasoning | Un attributo definito. | _The row of Reasoning this row reads its switches from._ |
 | Bandstand Class is in | Vero quando il reasoning collegato è in. | _Whether the class Bandstand is part of the ontology._ |
 | Is Bandstand | Vero quando vale tutto quanto segue: l'indicatore “bandstand class is in” è attivo e l'indicatore “stated bandstand” è attivo. | _TRUE when this individual is a Bandstand: stated, or concluded._ |
@@ -98,8 +98,8 @@ _ƒ indica una colonna calcolata._
 | Name | Calcolato come il subject label, seguito da « is parent of », seguito da l'object label. | _The row in words._ |
 | Subject | Un attributo definito. | — |
 | Object | Un attributo definito. | — |
-| Is Stated | Vero quando una stringa vuota. | — |
-| Is Stated As Inverse | Vero quando una stringa vuota. | — |
+| Is Stated | Un attributo definito. | — |
+| Is Stated As Inverse | Un attributo definito. | — |
 | Reasoning | Un attributo definito. | _The row of Reasoning this row reads its switches from._ |
 | Is Child of is in | Vero quando il reasoning collegato è un child of is in. | _Whether isChildOf is part of the ontology._ |
 | Is Parent of is in | Vero quando il reasoning collegato è un parent of is in. | _Whether isParentOf is part of the ontology._ |
@@ -141,7 +141,7 @@ _ƒ indica una colonna calcolata._
 | Name | Calcolato come il subject label, seguito da « is friend of », seguito da l'object label. | _The row in words._ |
 | Subject | Un attributo definito. | — |
 | Object | Un attributo definito. | — |
-| Is Stated | Vero quando una stringa vuota. | — |
+| Is Stated | Un attributo definito. | — |
 | Reasoning | Un attributo definito. | _The row of Reasoning this row reads its switches from._ |
 | Is Friend of is in | Vero quando il reasoning collegato è un friend of is in. | _Whether isFriendOf is part of the ontology._ |
 | Is Friend of Stated Here | Vero quando vale tutto quanto segue: l'indicatore “stated” è attivo e l'indicatore “friend of is in” è attivo. | _TRUE when this row states isFriendOf from Subject to Object._ |
@@ -175,7 +175,7 @@ _ƒ indica una colonna calcolata._
 | Name | Calcolato come il subject label, seguito da « is spouse of », seguito da l'object label. | _The row in words._ |
 | Subject | Un attributo definito. | — |
 | Object | Un attributo definito. | — |
-| Is Stated | Vero quando una stringa vuota. | — |
+| Is Stated | Un attributo definito. | — |
 | Reasoning | Un attributo definito. | _The row of Reasoning this row reads its switches from._ |
 | Is Spouse of is in | Vero quando il reasoning collegato è un spouse of is in. | _Whether isSpouseOf is part of the ontology._ |
 | Is Spouse of Stated Here | Vero quando vale tutto quanto segue: l'indicatore “stated” è attivo e l'indicatore “spouse of is in” è attivo. | _TRUE when this row states isSpouseOf from Subject to Object._ |
@@ -208,7 +208,7 @@ _ƒ indica una colonna calcolata._
 | Name | Calcolato come il subject label, seguito da « attends », seguito da l'object label. | _The row in words._ |
 | Subject | Un attributo definito. | — |
 | Object | Un attributo definito. | — |
-| Is Stated | Vero quando una stringa vuota. | — |
+| Is Stated | Un attributo definito. | — |
 | Reasoning | Un attributo definito. | _The row of Reasoning this row reads its switches from._ |
 | Attends is in | Vero quando il reasoning collegato è in. | _Whether attends is part of the ontology._ |
 | Attends Holds | Vero quando vale tutto quanto segue: l'indicatore “stated” è attivo e l'indicatore “attends is in” è attivo. | _TRUE when this row states attends from Subject to Object._ |
@@ -240,7 +240,7 @@ _ƒ indica una colonna calcolata._
 | Name | Calcolato come il subject label, seguito da « is grandparent of », seguito da l'object label. | _The row in words._ |
 | Subject | Un attributo definito. | — |
 | Object | Un attributo definito. | — |
-| Is Stated | Vero quando una stringa vuota. | — |
+| Is Stated | Un attributo definito. | — |
 | Reasoning | Un attributo definito. | _The row of Reasoning this row reads its switches from._ |
 | Is Grandparent of is in | Vero quando il reasoning collegato è un grandparent of is in. | _Whether isGrandparentOf is part of the ontology._ |
 | Is Grandparent of Stated Here | Vero quando vale tutto quanto segue: l'indicatore “stated” è attivo e l'indicatore “grandparent of is in” è attivo. | _TRUE when this row states isGrandparentOf from Subject to Object._ |
@@ -270,7 +270,7 @@ _ƒ indica una colonna calcolata._
 | Name | Calcolato come il subject label, seguito da « is sibling of », seguito da l'object label. | _The row in words._ |
 | Subject | Un attributo definito. | — |
 | Object | Un attributo definito. | — |
-| Is Stated | Vero quando una stringa vuota. | — |
+| Is Stated | Un attributo definito. | — |
 | Reasoning | Un attributo definito. | _The row of Reasoning this row reads its switches from._ |
 | Is Sibling of is in | Vero quando il reasoning collegato è un sibling of is in. | _Whether isSiblingOf is part of the ontology._ |
 | Is Sibling of Stated Here | Vero quando vale tutto quanto segue: l'indicatore “stated” è attivo e l'indicatore “sibling of is in” è attivo. | _TRUE when this row states isSiblingOf from Subject to Object._ |
@@ -303,7 +303,7 @@ _ƒ indica una colonna calcolata._
 | Name | Calcolato come il subject label, seguito da « is ancestor of », seguito da l'object label. | _The row in words._ |
 | Subject | Un attributo definito. | — |
 | Object | Un attributo definito. | — |
-| Is Stated | Vero quando una stringa vuota. | — |
+| Is Stated | Un attributo definito. | — |
 | Reasoning | Un attributo definito. | _The row of Reasoning this row reads its switches from._ |
 | Is Ancestor of is in | Vero quando il reasoning collegato è un ancestor of is in. | _Whether isAncestorOf is part of the ontology._ |
 | Is Ancestor of Stated Here | Vero quando vale tutto quanto segue: l'indicatore “stated” è attivo e l'indicatore “ancestor of is in” è attivo. | _TRUE when this row states isAncestorOf from Subject to Object._ |
@@ -339,7 +339,7 @@ _ƒ indica una colonna calcolata._
 | Name | Calcolato come il subject label, seguito da « is classmate of », seguito da l'object label. | _The row in words._ |
 | Subject | Un attributo definito. | — |
 | Object | Un attributo definito. | — |
-| Is Stated | Vero quando una stringa vuota. | — |
+| Is Stated | Un attributo definito. | — |
 | Reasoning | Un attributo definito. | _The row of Reasoning this row reads its switches from._ |
 | Is Classmate of is in | Vero quando il reasoning collegato è un classmate of is in. | _Whether isClassmateOf is part of the ontology._ |
 | Is Classmate of Stated Here | Vero quando vale tutto quanto segue: l'indicatore “stated” è attivo e l'indicatore “classmate of is in” è attivo. | _TRUE when this row states isClassmateOf from Subject to Object._ |
@@ -360,7 +360,7 @@ _ƒ indica una colonna calcolata._
 | Name | Calcolato come il subject label, seguito da « plays at », seguito da l'object label. | _The row in words._ |
 | Subject | Un attributo definito. | — |
 | Object | Un attributo definito. | — |
-| Is Stated | Vero quando una stringa vuota. | — |
+| Is Stated | Un attributo definito. | — |
 | Reasoning | Un attributo definito. | _The row of Reasoning this row reads its switches from._ |
 | Plays At is in | Vero quando il reasoning collegato è in. | _Whether playsAt is part of the ontology._ |
 | Plays At Holds | Vero quando vale tutto quanto segue: l'indicatore “stated” è attivo e l'indicatore “plays at is in” è attivo. | _TRUE when this row states playsAt from Subject to Object._ |
@@ -377,7 +377,7 @@ _ƒ indica una colonna calcolata._
 | Name | Calcolato come il subject label, seguito da « teaches », seguito da l'object label. | _The row in words._ |
 | Subject | Un attributo definito. | — |
 | Object | Un attributo definito. | — |
-| Is Stated | Vero quando una stringa vuota. | — |
+| Is Stated | Un attributo definito. | — |
 | Reasoning | Un attributo definito. | _The row of Reasoning this row reads its switches from._ |
 | Teaches is in | Vero quando il reasoning collegato è in. | _Whether teaches is part of the ontology._ |
 | Teaches Holds | Vero quando vale tutto quanto segue: l'indicatore “stated” è attivo e l'indicatore “teaches is in” è attivo. | _TRUE when this row states teaches from Subject to Object._ |
@@ -402,11 +402,11 @@ _ƒ indica una colonna calcolata._
 | Inverse Label | Un attributo definito. | — |
 | Inverse Rdfs Label | Un attributo definito. | — |
 | Inverse Stated Field | Un attributo definito. | — |
-| Is Symmetric | Vero quando una stringa vuota. | — |
-| Is Transitive | Vero quando una stringa vuota. | — |
-| Is Functional | Vero quando una stringa vuota. | — |
-| Is Irreflexive | Vero quando una stringa vuota. | — |
-| Is Asymmetric | Vero quando una stringa vuota. | — |
+| Is Symmetric | Un attributo definito. | — |
+| Is Transitive | Un attributo definito. | — |
+| Is Functional | Un attributo definito. | — |
+| Is Irreflexive | Un attributo definito. | — |
+| Is Asymmetric | Un attributo definito. | — |
 | Sub Property of | Un attributo definito. | — |
 | Disjoint With | Un attributo definito. | — |
 | Chain of | Un attributo definito. | — |
@@ -434,19 +434,19 @@ _ƒ indica una colonna calcolata._
 | Type of | Un attributo definito. | — |
 | Rdfs Label | Un attributo definito. | — |
 | Disjoint Classes | Un attributo definito. | — |
-| Rows are Distinct | Vero quando una stringa vuota. | — |
-| Is Functional | Vero quando una stringa vuota. | — |
-| Is Symmetric | Vero quando una stringa vuota. | — |
-| Is Transitive | Vero quando una stringa vuota. | — |
-| Is Irreflexive | Vero quando una stringa vuota. | — |
-| Is Asymmetric | Vero quando una stringa vuota. | — |
+| Rows are Distinct | Un attributo definito. | — |
+| Is Functional | Un attributo definito. | — |
+| Is Symmetric | Un attributo definito. | — |
+| Is Transitive | Un attributo definito. | — |
+| Is Irreflexive | Un attributo definito. | — |
+| Is Asymmetric | Un attributo definito. | — |
 | Sub Property of | Un attributo definito. | — |
 | Disjoint With | Un attributo definito. | — |
 | Domain Class | Un attributo definito. | — |
 | Range Class | Un attributo definito. | — |
 | Intersection of | Un attributo definito. | — |
 | On Property | Un attributo definito. | — |
-| On Inverse | Vero quando una stringa vuota. | — |
+| On Inverse | Un attributo definito. | — |
 | Has Value | Un attributo definito. | — |
 | Some Values From | Un attributo definito. | — |
 | Min Count | Un attributo definito. | — |
@@ -469,7 +469,7 @@ _ƒ indica una colonna calcolata._
 | Subject | Un attributo definito. | — |
 | Predicate | Un attributo definito. | — |
 | Object | Un attributo definito. | — |
-| Object is Literal | Vero quando una stringa vuota. | — |
+| Object is Literal | Un attributo definito. | — |
 | Datatype | Un attributo definito. | — |
 | Turtle | Un attributo definito. | — |
 
@@ -524,37 +524,37 @@ _ƒ indica una colonna calcolata._
 | Termine | Descrizione | Commento narrativo |
 |------|-------------|-------------------|
 | **Reasoning** | Which rules are switched on. One row; every table reads its switches from it. | — |
-| Inverse is on | Vero quando una stringa vuota. | _Inverse: a fact of a property is the fact of its inverse read the other way._ |
-| Symmetric is on | Vero quando una stringa vuota. | _Symmetric: a fact of a symmetric property holds both ways._ |
-| Subproperty is on | Vero quando una stringa vuota. | _Subproperty: a fact of a property is a fact of each property it is a subproperty of._ |
-| Chain is on | Vero quando una stringa vuota. | _Property chain: a property follows from one link then another._ |
-| Transitive is on | Vero quando una stringa vuota. | _Transitive: a transitive property holds over any number of its links._ |
-| Domain Range is on | Vero quando una stringa vuota. | _Domain and range: what a property is said of, and what it links to, is of the property's classes._ |
-| Subclass is on | Vero quando una stringa vuota. | _Subclass: a member of a class is a member of each class it is a kind of._ |
-| Disjoint is on | Vero quando una stringa vuota. | _Disjoint: two properties, or two classes, that are disjoint and both hold are a contradiction._ |
-| Attends is in | Vero quando una stringa vuota. | _Whether attends is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Is Ancestor of is in | Vero quando una stringa vuota. | _Whether isAncestorOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Is Child of is in | Vero quando una stringa vuota. | _Whether isChildOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Is Classmate of is in | Vero quando una stringa vuota. | _Whether isClassmateOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Is Friend of is in | Vero quando una stringa vuota. | _Whether isFriendOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Is Grandparent of is in | Vero quando una stringa vuota. | _Whether isGrandparentOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Is Parent of is in | Vero quando una stringa vuota. | _Whether isParentOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Is Sibling of is in | Vero quando una stringa vuota. | _Whether isSiblingOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Is Spouse of is in | Vero quando una stringa vuota. | _Whether isSpouseOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Plays At is in | Vero quando una stringa vuota. | _Whether playsAt is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Teaches is in | Vero quando una stringa vuota. | _Whether teaches is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Bandstand Class is in | Vero quando una stringa vuota. | _Whether the class Bandstand is part of the ontology. Switched off, nobody is a Bandstand, stated or concluded._ |
-| Big School Class is in | Vero quando una stringa vuota. | _Whether the class BigSchool is part of the ontology. Switched off, nobody is a BigSchool, stated or concluded._ |
-| Big School Student Class is in | Vero quando una stringa vuota. | _Whether the class BigSchoolStudent is part of the ontology. Switched off, nobody is a BigSchoolStudent, stated or concluded._ |
-| Building Class is in | Vero quando una stringa vuota. | _Whether the class Building is part of the ontology. Switched off, nobody is a Building, stated or concluded._ |
-| Empty Building Class is in | Vero quando una stringa vuota. | _Whether the class EmptyBuilding is part of the ontology. Switched off, nobody is a EmptyBuilding, stated or concluded._ |
-| Person Class is in | Vero quando una stringa vuota. | _Whether the class Person is part of the ontology. Switched off, nobody is a Person, stated or concluded._ |
-| School Class is in | Vero quando una stringa vuota. | _Whether the class School is part of the ontology. Switched off, nobody is a School, stated or concluded._ |
-| Student Class is in | Vero quando una stringa vuota. | _Whether the class Student is part of the ontology. Switched off, nobody is a Student, stated or concluded._ |
-| Teacher Class is in | Vero quando una stringa vuota. | _Whether the class Teacher is part of the ontology. Switched off, nobody is a Teacher, stated or concluded._ |
+| Inverse is on | Un attributo definito. | _Inverse: a fact of a property is the fact of its inverse read the other way._ |
+| Symmetric is on | Un attributo definito. | _Symmetric: a fact of a symmetric property holds both ways._ |
+| Subproperty is on | Un attributo definito. | _Subproperty: a fact of a property is a fact of each property it is a subproperty of._ |
+| Chain is on | Un attributo definito. | _Property chain: a property follows from one link then another._ |
+| Transitive is on | Un attributo definito. | _Transitive: a transitive property holds over any number of its links._ |
+| Domain Range is on | Un attributo definito. | _Domain and range: what a property is said of, and what it links to, is of the property's classes._ |
+| Subclass is on | Un attributo definito. | _Subclass: a member of a class is a member of each class it is a kind of._ |
+| Disjoint is on | Un attributo definito. | _Disjoint: two properties, or two classes, that are disjoint and both hold are a contradiction._ |
+| Attends is in | Un attributo definito. | _Whether attends is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Is Ancestor of is in | Un attributo definito. | _Whether isAncestorOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Is Child of is in | Un attributo definito. | _Whether isChildOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Is Classmate of is in | Un attributo definito. | _Whether isClassmateOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Is Friend of is in | Un attributo definito. | _Whether isFriendOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Is Grandparent of is in | Un attributo definito. | _Whether isGrandparentOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Is Parent of is in | Un attributo definito. | _Whether isParentOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Is Sibling of is in | Un attributo definito. | _Whether isSiblingOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Is Spouse of is in | Un attributo definito. | _Whether isSpouseOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Plays At is in | Un attributo definito. | _Whether playsAt is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Teaches is in | Un attributo definito. | _Whether teaches is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Bandstand Class is in | Un attributo definito. | _Whether the class Bandstand is part of the ontology. Switched off, nobody is a Bandstand, stated or concluded._ |
+| Big School Class is in | Un attributo definito. | _Whether the class BigSchool is part of the ontology. Switched off, nobody is a BigSchool, stated or concluded._ |
+| Big School Student Class is in | Un attributo definito. | _Whether the class BigSchoolStudent is part of the ontology. Switched off, nobody is a BigSchoolStudent, stated or concluded._ |
+| Building Class is in | Un attributo definito. | _Whether the class Building is part of the ontology. Switched off, nobody is a Building, stated or concluded._ |
+| Empty Building Class is in | Un attributo definito. | _Whether the class EmptyBuilding is part of the ontology. Switched off, nobody is a EmptyBuilding, stated or concluded._ |
+| Person Class is in | Un attributo definito. | _Whether the class Person is part of the ontology. Switched off, nobody is a Person, stated or concluded._ |
+| School Class is in | Un attributo definito. | _Whether the class School is part of the ontology. Switched off, nobody is a School, stated or concluded._ |
+| Student Class is in | Un attributo definito. | _Whether the class Student is part of the ontology. Switched off, nobody is a Student, stated or concluded._ |
+| Teacher Class is in | Un attributo definito. | _Whether the class Teacher is part of the ontology. Switched off, nobody is a Teacher, stated or concluded._ |
 | Clock Instant | Un attributo definito. | _The world's clock: the time it showed when it was last set (paused, run, sped up or wound back)._ |
 | Clock Set At | Un attributo definito. | _The time outside the world (the engine's NOW()) when the clock was last set._ |
-| Clock is Running | Vero quando una stringa vuota. | _Whether the world's clock runs. Stopped, the world's now stays at ClockInstant._ |
+| Clock is Running | Un attributo definito. | _Whether the world's clock runs. Stopped, the world's now stays at ClockInstant._ |
 | Clock Speed | Un attributo definito. | _How many of the world's seconds pass in each second outside it while the clock runs (1: as fast; 10: ten times)._ |
 | World Now | Calcolato come il numero di secondi da il clock set at a la data e l'ora correnti per il clock speed arrotondato a 0 decimale/i secondi dopo il clock instant se vale tutto quanto segue: l'indicatore “clock is running” è attivo e il clock set at ha un valore, in tutti gli altri casi il clock instant se il clock instant ha un valore, in tutti gli altri casi nessun valore. ⚠︎ meccanica <!-- rulespeak:reword --> | _The world's now: the clock's time, and while it runs, as many of the world's seconds more as have passed outside it since it was set, times its speed. Every NOW() of a derived value reads it._ |
 | Big School Min Size | Un attributo definito. | _A setting: the least number that makes a BigSchool._ |
@@ -601,7 +601,7 @@ _ƒ indica una colonna calcolata._
 
 | Inverse is on | Symmetric is on | Subproperty is on | Chain is on | Transitive is on | Domain Range is on | Subclass is on | Disjoint is on | Attends is in | Is Ancestor of is in | Is Child of is in | Is Classmate of is in | Is Friend of is in | Is Grandparent of is in | Is Parent of is in | Is Sibling of is in | Is Spouse of is in | Plays At is in | Teaches is in | Bandstand Class is in | Big School Class is in | Big School Student Class is in | Building Class is in | Empty Building Class is in | Person Class is in | School Class is in | Student Class is in | Teacher Class is in | Clock Instant | Clock Set At | Clock is Running | Clock Speed | World Now ƒ | Big School Min Size | Attends Links Conclusion Count ƒ | Attends Links Stated Count ƒ | Individuals Conclusion Count ƒ | Individuals Stated Count ƒ | Is Ancestor of Links Conclusion Count ƒ | Is Ancestor of Links Stated Count ƒ | Is Classmate of Links Conclusion Count ƒ | Is Classmate of Links Stated Count ƒ | Is Friend of Links Conclusion Count ƒ | Is Friend of Links Stated Count ƒ | Is Grandparent of Links Conclusion Count ƒ | Is Grandparent of Links Stated Count ƒ | Is Parent of Links Conclusion Count ƒ | Is Parent of Links Contradiction Count ƒ | Is Parent of Links Stated Count ƒ | Is Sibling of Links Conclusion Count ƒ | Is Sibling of Links Stated Count ƒ | Is Spouse of Links Conclusion Count ƒ | Is Spouse of Links Stated Count ƒ | Plays At Links Conclusion Count ƒ | Plays At Links Stated Count ƒ | Teaches Links Conclusion Count ƒ | Teaches Links Stated Count ƒ | Bandstand Member Count ƒ | Big School Member Count ƒ | Big School Student Member Count ƒ | Building Member Count ƒ | Empty Building Member Count ƒ | Person Member Count ƒ | School Member Count ƒ | Student Member Count ƒ | Teacher Member Count ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Violations ƒ | Is Consistent ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| true | true | true | true | true | true | true | true | true | false | true | false | true | false | true | true | true | false | false | true | true | true | true | true | true | true | true | true | 2026-12-20T12:00:00Z | 2026-12-20T12:00:00Z | true | 1 | — | 3 | 0 | 4 | 18 | 15 | 0 | 0 | 0 | 0 | 3 | 3 | 0 | 0 | 4 | 0 | 4 | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 1 | 1 | 4 | 1 | 0 | 8 | 1 | 4 | 1 | 28 | 27 | 0 | 0 | true |
+| true | true | true | true | true | true | true | true | true | false | true | false | true | false | true | true | true | false | false | true | true | true | true | true | true | true | true | true | 2026-12-20T12:00:00Z | 2026-12-20T12:00:00Z | true | 1 | 2026-12-24T03:10:27+00:00 | 3 | 0 | 4 | 18 | 15 | 0 | 0 | 0 | 0 | 3 | 3 | 0 | 0 | 4 | 0 | 4 | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 1 | 1 | 4 | 1 | 0 | 8 | 1 | 4 | 1 | 28 | 27 | 0 | 0 | true |
 
 _ƒ indica una colonna calcolata._
 
@@ -696,14 +696,14 @@ _ƒ indica una colonna calcolata._
 | Label | Un attributo definito. | _The class in words._ |
 | Intersection of | Un attributo definito. | _The classes a member is of, all of them (comma-separated)._ |
 | On Property | Un attributo definito. | _The property the definition asks about._ |
-| On Inverse | Vero quando una stringa vuota. | _TRUE when the property is read backwards._ |
+| On Inverse | Un attributo definito. | _TRUE when the property is read backwards._ |
 | Has Value | Un attributo definito. | _The value, or the individual, the property must have._ |
 | Some Values From | Un attributo definito. | _The class at least one of the property's values must be of._ |
 | Min Count | Un attributo definito. | _The least number of the property's values._ |
 | Min Count From | Un attributo definito. | _Table.Field: the field of a one-row table that holds the least number (a setting of Reasoning)._ |
 | On Class | Un attributo definito. | _The class the counted values must be of._ |
 | Max Count | Un attributo definito. | _The greatest number of the property's values (closed world only)._ |
-| Is Closed World | Vero quando una stringa vuota. | _TRUE when the count is over the facts in hand: absence concludes nothing in OWL, which never says it._ |
+| Is Closed World | Un attributo definito. | _TRUE when the count is over the facts in hand: absence concludes nothing in OWL, which never says it._ |
 | Compare Value | Un attributo definito. | _A value property of the member (heightCm), compared with CompareToValue of the individual at the property's other end._ |
 | Compare Op | Un attributo definito. | _How the member's value must compare with the other end's: <, <=, > or >=. Never OWL, which cannot compare two values._ |
 | Compare to Value | Un attributo definito. | _A value property of the individual at the property's other end (minHeight)._ |

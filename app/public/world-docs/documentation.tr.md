@@ -14,18 +14,18 @@ _Read from an ontology by ontology-to-rulebook; rulebook-to-ontology writes the 
 | **Individual** | Every individual of the ontology. | — |
 | Name | Öncelik sırasına göre belirlenir: “label” alanı boş ise “individual ID”; diğer tüm durumlarda “label” alanı. | _The individual's label, or its id when it has none._ |
 | Label | Tanımlı bir öznitelik. | _Its rdfs:label._ |
-| Is Stated Bandstand | Doğru olma koşulu: boş metin. | _Stated to be a Bandstand (rdf:type)._ |
-| Is Stated Building | Doğru olma koşulu: boş metin. | _Stated to be a Building (rdf:type)._ |
-| Is Stated Person | Doğru olma koşulu: boş metin. | _Stated to be a Person (rdf:type)._ |
-| Is Stated School | Doğru olma koşulu: boş metin. | _Stated to be a School (rdf:type)._ |
-| Is Stated Student | Doğru olma koşulu: boş metin. | _Stated to be a Student (rdf:type)._ |
-| Is Stated Teacher | Doğru olma koşulu: boş metin. | _Stated to be a Teacher (rdf:type)._ |
+| Is Stated Bandstand | Tanımlı bir öznitelik. | _Stated to be a Bandstand (rdf:type)._ |
+| Is Stated Building | Tanımlı bir öznitelik. | _Stated to be a Building (rdf:type)._ |
+| Is Stated Person | Tanımlı bir öznitelik. | _Stated to be a Person (rdf:type)._ |
+| Is Stated School | Tanımlı bir öznitelik. | _Stated to be a School (rdf:type)._ |
+| Is Stated Student | Tanımlı bir öznitelik. | _Stated to be a Student (rdf:type)._ |
+| Is Stated Teacher | Tanımlı bir öznitelik. | _Stated to be a Teacher (rdf:type)._ |
 | See Also | Tanımlı bir öznitelik. | _A page about it (rdfs:seeAlso)._ |
 | Has Address | Tanımlı bir öznitelik. | _hasAddress._ |
 | Has Favorite Color | Tanımlı bir öznitelik. | _hasFavoriteColor._ |
 | Has Grade Level | Tanımlı bir öznitelik. | _hasGradeLevel._ |
 | Has Role | Tanımlı bir öznitelik. | _hasRole._ |
-| Is Juggler | Doğru olma koşulu: boş metin. | _isJuggler._ |
+| Is Juggler | Tanımlı bir öznitelik. | _isJuggler._ |
 | Reasoning | Tanımlı bir öznitelik. | _The row of Reasoning this row reads its switches from._ |
 | Bandstand Class is in | “reasoning” alanı üzerinden bağlı kayıt “in” ise doğru. | _Whether the class Bandstand is part of the ontology._ |
 | Is Bandstand | Doğru olma koşulu: “bandstand class is in” bayrağı etkin ve “stated bandstand” bayrağı etkin. | _TRUE when this individual is a Bandstand: stated, or concluded._ |
@@ -98,8 +98,8 @@ _ƒ, hesaplanan bir sütunu gösterir._
 | Name | Hesaplanan değer: “subject label” alanı, ardından “ is parent of ”, ardından “object label” alanı. | _The row in words._ |
 | Subject | Tanımlı bir öznitelik. | — |
 | Object | Tanımlı bir öznitelik. | — |
-| Is Stated | Doğru olma koşulu: boş metin. | — |
-| Is Stated As Inverse | Doğru olma koşulu: boş metin. | — |
+| Is Stated | Tanımlı bir öznitelik. | — |
+| Is Stated As Inverse | Tanımlı bir öznitelik. | — |
 | Reasoning | Tanımlı bir öznitelik. | _The row of Reasoning this row reads its switches from._ |
 | Is Child of is in | “reasoning” alanı üzerinden bağlı kayıt “child of is in” ise doğru. | _Whether isChildOf is part of the ontology._ |
 | Is Parent of is in | “reasoning” alanı üzerinden bağlı kayıt “parent of is in” ise doğru. | _Whether isParentOf is part of the ontology._ |
@@ -141,7 +141,7 @@ _ƒ, hesaplanan bir sütunu gösterir._
 | Name | Hesaplanan değer: “subject label” alanı, ardından “ is friend of ”, ardından “object label” alanı. | _The row in words._ |
 | Subject | Tanımlı bir öznitelik. | — |
 | Object | Tanımlı bir öznitelik. | — |
-| Is Stated | Doğru olma koşulu: boş metin. | — |
+| Is Stated | Tanımlı bir öznitelik. | — |
 | Reasoning | Tanımlı bir öznitelik. | _The row of Reasoning this row reads its switches from._ |
 | Is Friend of is in | “reasoning” alanı üzerinden bağlı kayıt “friend of is in” ise doğru. | _Whether isFriendOf is part of the ontology._ |
 | Is Friend of Stated Here | Doğru olma koşulu: “stated” bayrağı etkin ve “friend of is in” bayrağı etkin. | _TRUE when this row states isFriendOf from Subject to Object._ |
@@ -175,7 +175,7 @@ _ƒ, hesaplanan bir sütunu gösterir._
 | Name | Hesaplanan değer: “subject label” alanı, ardından “ is spouse of ”, ardından “object label” alanı. | _The row in words._ |
 | Subject | Tanımlı bir öznitelik. | — |
 | Object | Tanımlı bir öznitelik. | — |
-| Is Stated | Doğru olma koşulu: boş metin. | — |
+| Is Stated | Tanımlı bir öznitelik. | — |
 | Reasoning | Tanımlı bir öznitelik. | _The row of Reasoning this row reads its switches from._ |
 | Is Spouse of is in | “reasoning” alanı üzerinden bağlı kayıt “spouse of is in” ise doğru. | _Whether isSpouseOf is part of the ontology._ |
 | Is Spouse of Stated Here | Doğru olma koşulu: “stated” bayrağı etkin ve “spouse of is in” bayrağı etkin. | _TRUE when this row states isSpouseOf from Subject to Object._ |
@@ -208,7 +208,7 @@ _ƒ, hesaplanan bir sütunu gösterir._
 | Name | Hesaplanan değer: “subject label” alanı, ardından “ attends ”, ardından “object label” alanı. | _The row in words._ |
 | Subject | Tanımlı bir öznitelik. | — |
 | Object | Tanımlı bir öznitelik. | — |
-| Is Stated | Doğru olma koşulu: boş metin. | — |
+| Is Stated | Tanımlı bir öznitelik. | — |
 | Reasoning | Tanımlı bir öznitelik. | _The row of Reasoning this row reads its switches from._ |
 | Attends is in | “reasoning” alanı üzerinden bağlı kayıt “in” ise doğru. | _Whether attends is part of the ontology._ |
 | Attends Holds | Doğru olma koşulu: “stated” bayrağı etkin ve “attends is in” bayrağı etkin. | _TRUE when this row states attends from Subject to Object._ |
@@ -240,7 +240,7 @@ _ƒ, hesaplanan bir sütunu gösterir._
 | Name | Hesaplanan değer: “subject label” alanı, ardından “ is grandparent of ”, ardından “object label” alanı. | _The row in words._ |
 | Subject | Tanımlı bir öznitelik. | — |
 | Object | Tanımlı bir öznitelik. | — |
-| Is Stated | Doğru olma koşulu: boş metin. | — |
+| Is Stated | Tanımlı bir öznitelik. | — |
 | Reasoning | Tanımlı bir öznitelik. | _The row of Reasoning this row reads its switches from._ |
 | Is Grandparent of is in | “reasoning” alanı üzerinden bağlı kayıt “grandparent of is in” ise doğru. | _Whether isGrandparentOf is part of the ontology._ |
 | Is Grandparent of Stated Here | Doğru olma koşulu: “stated” bayrağı etkin ve “grandparent of is in” bayrağı etkin. | _TRUE when this row states isGrandparentOf from Subject to Object._ |
@@ -270,7 +270,7 @@ _ƒ, hesaplanan bir sütunu gösterir._
 | Name | Hesaplanan değer: “subject label” alanı, ardından “ is sibling of ”, ardından “object label” alanı. | _The row in words._ |
 | Subject | Tanımlı bir öznitelik. | — |
 | Object | Tanımlı bir öznitelik. | — |
-| Is Stated | Doğru olma koşulu: boş metin. | — |
+| Is Stated | Tanımlı bir öznitelik. | — |
 | Reasoning | Tanımlı bir öznitelik. | _The row of Reasoning this row reads its switches from._ |
 | Is Sibling of is in | “reasoning” alanı üzerinden bağlı kayıt “sibling of is in” ise doğru. | _Whether isSiblingOf is part of the ontology._ |
 | Is Sibling of Stated Here | Doğru olma koşulu: “stated” bayrağı etkin ve “sibling of is in” bayrağı etkin. | _TRUE when this row states isSiblingOf from Subject to Object._ |
@@ -303,7 +303,7 @@ _ƒ, hesaplanan bir sütunu gösterir._
 | Name | Hesaplanan değer: “subject label” alanı, ardından “ is ancestor of ”, ardından “object label” alanı. | _The row in words._ |
 | Subject | Tanımlı bir öznitelik. | — |
 | Object | Tanımlı bir öznitelik. | — |
-| Is Stated | Doğru olma koşulu: boş metin. | — |
+| Is Stated | Tanımlı bir öznitelik. | — |
 | Reasoning | Tanımlı bir öznitelik. | _The row of Reasoning this row reads its switches from._ |
 | Is Ancestor of is in | “reasoning” alanı üzerinden bağlı kayıt “ancestor of is in” ise doğru. | _Whether isAncestorOf is part of the ontology._ |
 | Is Ancestor of Stated Here | Doğru olma koşulu: “stated” bayrağı etkin ve “ancestor of is in” bayrağı etkin. | _TRUE when this row states isAncestorOf from Subject to Object._ |
@@ -339,7 +339,7 @@ _ƒ, hesaplanan bir sütunu gösterir._
 | Name | Hesaplanan değer: “subject label” alanı, ardından “ is classmate of ”, ardından “object label” alanı. | _The row in words._ |
 | Subject | Tanımlı bir öznitelik. | — |
 | Object | Tanımlı bir öznitelik. | — |
-| Is Stated | Doğru olma koşulu: boş metin. | — |
+| Is Stated | Tanımlı bir öznitelik. | — |
 | Reasoning | Tanımlı bir öznitelik. | _The row of Reasoning this row reads its switches from._ |
 | Is Classmate of is in | “reasoning” alanı üzerinden bağlı kayıt “classmate of is in” ise doğru. | _Whether isClassmateOf is part of the ontology._ |
 | Is Classmate of Stated Here | Doğru olma koşulu: “stated” bayrağı etkin ve “classmate of is in” bayrağı etkin. | _TRUE when this row states isClassmateOf from Subject to Object._ |
@@ -360,7 +360,7 @@ _ƒ, hesaplanan bir sütunu gösterir._
 | Name | Hesaplanan değer: “subject label” alanı, ardından “ plays at ”, ardından “object label” alanı. | _The row in words._ |
 | Subject | Tanımlı bir öznitelik. | — |
 | Object | Tanımlı bir öznitelik. | — |
-| Is Stated | Doğru olma koşulu: boş metin. | — |
+| Is Stated | Tanımlı bir öznitelik. | — |
 | Reasoning | Tanımlı bir öznitelik. | _The row of Reasoning this row reads its switches from._ |
 | Plays At is in | “reasoning” alanı üzerinden bağlı kayıt “in” ise doğru. | _Whether playsAt is part of the ontology._ |
 | Plays At Holds | Doğru olma koşulu: “stated” bayrağı etkin ve “plays at is in” bayrağı etkin. | _TRUE when this row states playsAt from Subject to Object._ |
@@ -377,7 +377,7 @@ _ƒ, hesaplanan bir sütunu gösterir._
 | Name | Hesaplanan değer: “subject label” alanı, ardından “ teaches ”, ardından “object label” alanı. | _The row in words._ |
 | Subject | Tanımlı bir öznitelik. | — |
 | Object | Tanımlı bir öznitelik. | — |
-| Is Stated | Doğru olma koşulu: boş metin. | — |
+| Is Stated | Tanımlı bir öznitelik. | — |
 | Reasoning | Tanımlı bir öznitelik. | _The row of Reasoning this row reads its switches from._ |
 | Teaches is in | “reasoning” alanı üzerinden bağlı kayıt “in” ise doğru. | _Whether teaches is part of the ontology._ |
 | Teaches Holds | Doğru olma koşulu: “stated” bayrağı etkin ve “teaches is in” bayrağı etkin. | _TRUE when this row states teaches from Subject to Object._ |
@@ -402,11 +402,11 @@ _ƒ, hesaplanan bir sütunu gösterir._
 | Inverse Label | Tanımlı bir öznitelik. | — |
 | Inverse Rdfs Label | Tanımlı bir öznitelik. | — |
 | Inverse Stated Field | Tanımlı bir öznitelik. | — |
-| Is Symmetric | Doğru olma koşulu: boş metin. | — |
-| Is Transitive | Doğru olma koşulu: boş metin. | — |
-| Is Functional | Doğru olma koşulu: boş metin. | — |
-| Is Irreflexive | Doğru olma koşulu: boş metin. | — |
-| Is Asymmetric | Doğru olma koşulu: boş metin. | — |
+| Is Symmetric | Tanımlı bir öznitelik. | — |
+| Is Transitive | Tanımlı bir öznitelik. | — |
+| Is Functional | Tanımlı bir öznitelik. | — |
+| Is Irreflexive | Tanımlı bir öznitelik. | — |
+| Is Asymmetric | Tanımlı bir öznitelik. | — |
 | Sub Property of | Tanımlı bir öznitelik. | — |
 | Disjoint With | Tanımlı bir öznitelik. | — |
 | Chain of | Tanımlı bir öznitelik. | — |
@@ -434,19 +434,19 @@ _ƒ, hesaplanan bir sütunu gösterir._
 | Type of | Tanımlı bir öznitelik. | — |
 | Rdfs Label | Tanımlı bir öznitelik. | — |
 | Disjoint Classes | Tanımlı bir öznitelik. | — |
-| Rows are Distinct | Doğru olma koşulu: boş metin. | — |
-| Is Functional | Doğru olma koşulu: boş metin. | — |
-| Is Symmetric | Doğru olma koşulu: boş metin. | — |
-| Is Transitive | Doğru olma koşulu: boş metin. | — |
-| Is Irreflexive | Doğru olma koşulu: boş metin. | — |
-| Is Asymmetric | Doğru olma koşulu: boş metin. | — |
+| Rows are Distinct | Tanımlı bir öznitelik. | — |
+| Is Functional | Tanımlı bir öznitelik. | — |
+| Is Symmetric | Tanımlı bir öznitelik. | — |
+| Is Transitive | Tanımlı bir öznitelik. | — |
+| Is Irreflexive | Tanımlı bir öznitelik. | — |
+| Is Asymmetric | Tanımlı bir öznitelik. | — |
 | Sub Property of | Tanımlı bir öznitelik. | — |
 | Disjoint With | Tanımlı bir öznitelik. | — |
 | Domain Class | Tanımlı bir öznitelik. | — |
 | Range Class | Tanımlı bir öznitelik. | — |
 | Intersection of | Tanımlı bir öznitelik. | — |
 | On Property | Tanımlı bir öznitelik. | — |
-| On Inverse | Doğru olma koşulu: boş metin. | — |
+| On Inverse | Tanımlı bir öznitelik. | — |
 | Has Value | Tanımlı bir öznitelik. | — |
 | Some Values From | Tanımlı bir öznitelik. | — |
 | Min Count | Tanımlı bir öznitelik. | — |
@@ -469,7 +469,7 @@ _ƒ, hesaplanan bir sütunu gösterir._
 | Subject | Tanımlı bir öznitelik. | — |
 | Predicate | Tanımlı bir öznitelik. | — |
 | Object | Tanımlı bir öznitelik. | — |
-| Object is Literal | Doğru olma koşulu: boş metin. | — |
+| Object is Literal | Tanımlı bir öznitelik. | — |
 | Datatype | Tanımlı bir öznitelik. | — |
 | Turtle | Tanımlı bir öznitelik. | — |
 
@@ -524,37 +524,37 @@ _ƒ, hesaplanan bir sütunu gösterir._
 | Terim | Açıklama | Açıklayıcı Not |
 |------|-------------|-------------------|
 | **Reasoning** | Which rules are switched on. One row; every table reads its switches from it. | — |
-| Inverse is on | Doğru olma koşulu: boş metin. | _Inverse: a fact of a property is the fact of its inverse read the other way._ |
-| Symmetric is on | Doğru olma koşulu: boş metin. | _Symmetric: a fact of a symmetric property holds both ways._ |
-| Subproperty is on | Doğru olma koşulu: boş metin. | _Subproperty: a fact of a property is a fact of each property it is a subproperty of._ |
-| Chain is on | Doğru olma koşulu: boş metin. | _Property chain: a property follows from one link then another._ |
-| Transitive is on | Doğru olma koşulu: boş metin. | _Transitive: a transitive property holds over any number of its links._ |
-| Domain Range is on | Doğru olma koşulu: boş metin. | _Domain and range: what a property is said of, and what it links to, is of the property's classes._ |
-| Subclass is on | Doğru olma koşulu: boş metin. | _Subclass: a member of a class is a member of each class it is a kind of._ |
-| Disjoint is on | Doğru olma koşulu: boş metin. | _Disjoint: two properties, or two classes, that are disjoint and both hold are a contradiction._ |
-| Attends is in | Doğru olma koşulu: boş metin. | _Whether attends is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Is Ancestor of is in | Doğru olma koşulu: boş metin. | _Whether isAncestorOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Is Child of is in | Doğru olma koşulu: boş metin. | _Whether isChildOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Is Classmate of is in | Doğru olma koşulu: boş metin. | _Whether isClassmateOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Is Friend of is in | Doğru olma koşulu: boş metin. | _Whether isFriendOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Is Grandparent of is in | Doğru olma koşulu: boş metin. | _Whether isGrandparentOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Is Parent of is in | Doğru olma koşulu: boş metin. | _Whether isParentOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Is Sibling of is in | Doğru olma koşulu: boş metin. | _Whether isSiblingOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Is Spouse of is in | Doğru olma koşulu: boş metin. | _Whether isSpouseOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Plays At is in | Doğru olma koşulu: boş metin. | _Whether playsAt is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Teaches is in | Doğru olma koşulu: boş metin. | _Whether teaches is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Bandstand Class is in | Doğru olma koşulu: boş metin. | _Whether the class Bandstand is part of the ontology. Switched off, nobody is a Bandstand, stated or concluded._ |
-| Big School Class is in | Doğru olma koşulu: boş metin. | _Whether the class BigSchool is part of the ontology. Switched off, nobody is a BigSchool, stated or concluded._ |
-| Big School Student Class is in | Doğru olma koşulu: boş metin. | _Whether the class BigSchoolStudent is part of the ontology. Switched off, nobody is a BigSchoolStudent, stated or concluded._ |
-| Building Class is in | Doğru olma koşulu: boş metin. | _Whether the class Building is part of the ontology. Switched off, nobody is a Building, stated or concluded._ |
-| Empty Building Class is in | Doğru olma koşulu: boş metin. | _Whether the class EmptyBuilding is part of the ontology. Switched off, nobody is a EmptyBuilding, stated or concluded._ |
-| Person Class is in | Doğru olma koşulu: boş metin. | _Whether the class Person is part of the ontology. Switched off, nobody is a Person, stated or concluded._ |
-| School Class is in | Doğru olma koşulu: boş metin. | _Whether the class School is part of the ontology. Switched off, nobody is a School, stated or concluded._ |
-| Student Class is in | Doğru olma koşulu: boş metin. | _Whether the class Student is part of the ontology. Switched off, nobody is a Student, stated or concluded._ |
-| Teacher Class is in | Doğru olma koşulu: boş metin. | _Whether the class Teacher is part of the ontology. Switched off, nobody is a Teacher, stated or concluded._ |
+| Inverse is on | Tanımlı bir öznitelik. | _Inverse: a fact of a property is the fact of its inverse read the other way._ |
+| Symmetric is on | Tanımlı bir öznitelik. | _Symmetric: a fact of a symmetric property holds both ways._ |
+| Subproperty is on | Tanımlı bir öznitelik. | _Subproperty: a fact of a property is a fact of each property it is a subproperty of._ |
+| Chain is on | Tanımlı bir öznitelik. | _Property chain: a property follows from one link then another._ |
+| Transitive is on | Tanımlı bir öznitelik. | _Transitive: a transitive property holds over any number of its links._ |
+| Domain Range is on | Tanımlı bir öznitelik. | _Domain and range: what a property is said of, and what it links to, is of the property's classes._ |
+| Subclass is on | Tanımlı bir öznitelik. | _Subclass: a member of a class is a member of each class it is a kind of._ |
+| Disjoint is on | Tanımlı bir öznitelik. | _Disjoint: two properties, or two classes, that are disjoint and both hold are a contradiction._ |
+| Attends is in | Tanımlı bir öznitelik. | _Whether attends is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Is Ancestor of is in | Tanımlı bir öznitelik. | _Whether isAncestorOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Is Child of is in | Tanımlı bir öznitelik. | _Whether isChildOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Is Classmate of is in | Tanımlı bir öznitelik. | _Whether isClassmateOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Is Friend of is in | Tanımlı bir öznitelik. | _Whether isFriendOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Is Grandparent of is in | Tanımlı bir öznitelik. | _Whether isGrandparentOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Is Parent of is in | Tanımlı bir öznitelik. | _Whether isParentOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Is Sibling of is in | Tanımlı bir öznitelik. | _Whether isSiblingOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Is Spouse of is in | Tanımlı bir öznitelik. | _Whether isSpouseOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Plays At is in | Tanımlı bir öznitelik. | _Whether playsAt is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Teaches is in | Tanımlı bir öznitelik. | _Whether teaches is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Bandstand Class is in | Tanımlı bir öznitelik. | _Whether the class Bandstand is part of the ontology. Switched off, nobody is a Bandstand, stated or concluded._ |
+| Big School Class is in | Tanımlı bir öznitelik. | _Whether the class BigSchool is part of the ontology. Switched off, nobody is a BigSchool, stated or concluded._ |
+| Big School Student Class is in | Tanımlı bir öznitelik. | _Whether the class BigSchoolStudent is part of the ontology. Switched off, nobody is a BigSchoolStudent, stated or concluded._ |
+| Building Class is in | Tanımlı bir öznitelik. | _Whether the class Building is part of the ontology. Switched off, nobody is a Building, stated or concluded._ |
+| Empty Building Class is in | Tanımlı bir öznitelik. | _Whether the class EmptyBuilding is part of the ontology. Switched off, nobody is a EmptyBuilding, stated or concluded._ |
+| Person Class is in | Tanımlı bir öznitelik. | _Whether the class Person is part of the ontology. Switched off, nobody is a Person, stated or concluded._ |
+| School Class is in | Tanımlı bir öznitelik. | _Whether the class School is part of the ontology. Switched off, nobody is a School, stated or concluded._ |
+| Student Class is in | Tanımlı bir öznitelik. | _Whether the class Student is part of the ontology. Switched off, nobody is a Student, stated or concluded._ |
+| Teacher Class is in | Tanımlı bir öznitelik. | _Whether the class Teacher is part of the ontology. Switched off, nobody is a Teacher, stated or concluded._ |
 | Clock Instant | Tanımlı bir öznitelik. | _The world's clock: the time it showed when it was last set (paused, run, sped up or wound back)._ |
 | Clock Set At | Tanımlı bir öznitelik. | _The time outside the world (the engine's NOW()) when the clock was last set._ |
-| Clock is Running | Doğru olma koşulu: boş metin. | _Whether the world's clock runs. Stopped, the world's now stays at ClockInstant._ |
+| Clock is Running | Tanımlı bir öznitelik. | _Whether the world's clock runs. Stopped, the world's now stays at ClockInstant._ |
 | Clock Speed | Tanımlı bir öznitelik. | _How many of the world's seconds pass in each second outside it while the clock runs (1: as fast; 10: ten times)._ |
 | World Now | Hesaplanan değer: “clock instant” alanı boş değil ise “clock is running” bayrağı etkin ve “clock set at” alanı boş değil ise “clock instant” alanı değerinden 0 ondalık basamağa yuvarlanmış “clock set at” alanı ile geçerli tarih ve saat arasındaki saniye sayısı çarpı “clock speed” alanı saniye sonrası, diğer tüm durumlarda “clock instant” alanı, diğer tüm durumlarda boş değer. ⚠︎ mekanik <!-- rulespeak:reword --> | _The world's now: the clock's time, and while it runs, as many of the world's seconds more as have passed outside it since it was set, times its speed. Every NOW() of a derived value reads it._ |
 | Big School Min Size | Tanımlı bir öznitelik. | _A setting: the least number that makes a BigSchool._ |
@@ -601,7 +601,7 @@ _ƒ, hesaplanan bir sütunu gösterir._
 
 | Inverse is on | Symmetric is on | Subproperty is on | Chain is on | Transitive is on | Domain Range is on | Subclass is on | Disjoint is on | Attends is in | Is Ancestor of is in | Is Child of is in | Is Classmate of is in | Is Friend of is in | Is Grandparent of is in | Is Parent of is in | Is Sibling of is in | Is Spouse of is in | Plays At is in | Teaches is in | Bandstand Class is in | Big School Class is in | Big School Student Class is in | Building Class is in | Empty Building Class is in | Person Class is in | School Class is in | Student Class is in | Teacher Class is in | Clock Instant | Clock Set At | Clock is Running | Clock Speed | World Now ƒ | Big School Min Size | Attends Links Conclusion Count ƒ | Attends Links Stated Count ƒ | Individuals Conclusion Count ƒ | Individuals Stated Count ƒ | Is Ancestor of Links Conclusion Count ƒ | Is Ancestor of Links Stated Count ƒ | Is Classmate of Links Conclusion Count ƒ | Is Classmate of Links Stated Count ƒ | Is Friend of Links Conclusion Count ƒ | Is Friend of Links Stated Count ƒ | Is Grandparent of Links Conclusion Count ƒ | Is Grandparent of Links Stated Count ƒ | Is Parent of Links Conclusion Count ƒ | Is Parent of Links Contradiction Count ƒ | Is Parent of Links Stated Count ƒ | Is Sibling of Links Conclusion Count ƒ | Is Sibling of Links Stated Count ƒ | Is Spouse of Links Conclusion Count ƒ | Is Spouse of Links Stated Count ƒ | Plays At Links Conclusion Count ƒ | Plays At Links Stated Count ƒ | Teaches Links Conclusion Count ƒ | Teaches Links Stated Count ƒ | Bandstand Member Count ƒ | Big School Member Count ƒ | Big School Student Member Count ƒ | Building Member Count ƒ | Empty Building Member Count ƒ | Person Member Count ƒ | School Member Count ƒ | Student Member Count ƒ | Teacher Member Count ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Violations ƒ | Is Consistent ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| true | true | true | true | true | true | true | true | true | false | true | false | true | false | true | true | true | false | false | true | true | true | true | true | true | true | true | true | 2026-12-20T12:00:00Z | 2026-12-20T12:00:00Z | true | 1 | — | 3 | 0 | 4 | 18 | 15 | 0 | 0 | 0 | 0 | 3 | 3 | 0 | 0 | 4 | 0 | 4 | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 1 | 1 | 4 | 1 | 0 | 8 | 1 | 4 | 1 | 28 | 27 | 0 | 0 | true |
+| true | true | true | true | true | true | true | true | true | false | true | false | true | false | true | true | true | false | false | true | true | true | true | true | true | true | true | true | 2026-12-20T12:00:00Z | 2026-12-20T12:00:00Z | true | 1 | 2026-12-24T03:10:27+00:00 | 3 | 0 | 4 | 18 | 15 | 0 | 0 | 0 | 0 | 3 | 3 | 0 | 0 | 4 | 0 | 4 | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 1 | 1 | 4 | 1 | 0 | 8 | 1 | 4 | 1 | 28 | 27 | 0 | 0 | true |
 
 _ƒ, hesaplanan bir sütunu gösterir._
 
@@ -696,14 +696,14 @@ _ƒ, hesaplanan bir sütunu gösterir._
 | Label | Tanımlı bir öznitelik. | _The class in words._ |
 | Intersection of | Tanımlı bir öznitelik. | _The classes a member is of, all of them (comma-separated)._ |
 | On Property | Tanımlı bir öznitelik. | _The property the definition asks about._ |
-| On Inverse | Doğru olma koşulu: boş metin. | _TRUE when the property is read backwards._ |
+| On Inverse | Tanımlı bir öznitelik. | _TRUE when the property is read backwards._ |
 | Has Value | Tanımlı bir öznitelik. | _The value, or the individual, the property must have._ |
 | Some Values From | Tanımlı bir öznitelik. | _The class at least one of the property's values must be of._ |
 | Min Count | Tanımlı bir öznitelik. | _The least number of the property's values._ |
 | Min Count From | Tanımlı bir öznitelik. | _Table.Field: the field of a one-row table that holds the least number (a setting of Reasoning)._ |
 | On Class | Tanımlı bir öznitelik. | _The class the counted values must be of._ |
 | Max Count | Tanımlı bir öznitelik. | _The greatest number of the property's values (closed world only)._ |
-| Is Closed World | Doğru olma koşulu: boş metin. | _TRUE when the count is over the facts in hand: absence concludes nothing in OWL, which never says it._ |
+| Is Closed World | Tanımlı bir öznitelik. | _TRUE when the count is over the facts in hand: absence concludes nothing in OWL, which never says it._ |
 | Compare Value | Tanımlı bir öznitelik. | _A value property of the member (heightCm), compared with CompareToValue of the individual at the property's other end._ |
 | Compare Op | Tanımlı bir öznitelik. | _How the member's value must compare with the other end's: <, <=, > or >=. Never OWL, which cannot compare two values._ |
 | Compare to Value | Tanımlı bir öznitelik. | _A value property of the individual at the property's other end (minHeight)._ |

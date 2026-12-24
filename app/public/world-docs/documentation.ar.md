@@ -13,18 +13,18 @@ _Read from an ontology by ontology-to-rulebook; rulebook-to-ontology writes the 
 | **Individual** | Every individual of the ontology. | — |
 | Name | يتحدد وفق الأولوية: «individual ID» إذا تحقق أنّ حقل «label» فارغ؛ وفي سائر الحالات حقل «label». | _The individual's label, or its id when it has none._ |
 | Label | سمة معرّفة. | _Its rdfs:label._ |
-| Is Stated Bandstand | صحيح إذا تحقق أنّ نص فارغ. | _Stated to be a Bandstand (rdf:type)._ |
-| Is Stated Building | صحيح إذا تحقق أنّ نص فارغ. | _Stated to be a Building (rdf:type)._ |
-| Is Stated Person | صحيح إذا تحقق أنّ نص فارغ. | _Stated to be a Person (rdf:type)._ |
-| Is Stated School | صحيح إذا تحقق أنّ نص فارغ. | _Stated to be a School (rdf:type)._ |
-| Is Stated Student | صحيح إذا تحقق أنّ نص فارغ. | _Stated to be a Student (rdf:type)._ |
-| Is Stated Teacher | صحيح إذا تحقق أنّ نص فارغ. | _Stated to be a Teacher (rdf:type)._ |
+| Is Stated Bandstand | سمة معرّفة. | _Stated to be a Bandstand (rdf:type)._ |
+| Is Stated Building | سمة معرّفة. | _Stated to be a Building (rdf:type)._ |
+| Is Stated Person | سمة معرّفة. | _Stated to be a Person (rdf:type)._ |
+| Is Stated School | سمة معرّفة. | _Stated to be a School (rdf:type)._ |
+| Is Stated Student | سمة معرّفة. | _Stated to be a Student (rdf:type)._ |
+| Is Stated Teacher | سمة معرّفة. | _Stated to be a Teacher (rdf:type)._ |
 | See Also | سمة معرّفة. | _A page about it (rdfs:seeAlso)._ |
 | Has Address | سمة معرّفة. | _hasAddress._ |
 | Has Favorite Color | سمة معرّفة. | _hasFavoriteColor._ |
 | Has Grade Level | سمة معرّفة. | _hasGradeLevel._ |
 | Has Role | سمة معرّفة. | _hasRole._ |
-| Is Juggler | صحيح إذا تحقق أنّ نص فارغ. | _isJuggler._ |
+| Is Juggler | سمة معرّفة. | _isJuggler._ |
 | Reasoning | سمة معرّفة. | _The row of Reasoning this row reads its switches from._ |
 | Bandstand Class is in | صحيح عندما يكون السجل المرتبط عبر حقل «reasoning» مصنّفًا على أنه «in». | _Whether the class Bandstand is part of the ontology._ |
 | Is Bandstand | صحيح إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «bandstand class is in» مفعّلة وعلامة «stated bandstand» مفعّلة. | _TRUE when this individual is a Bandstand: stated, or concluded._ |
@@ -97,8 +97,8 @@ _ƒ تدل على عمود محسوب._
 | Name | يُحسب على النحو الآتي: حقل «subject label»، ثم « is parent of »، ثم حقل «object label». | _The row in words._ |
 | Subject | سمة معرّفة. | — |
 | Object | سمة معرّفة. | — |
-| Is Stated | صحيح إذا تحقق أنّ نص فارغ. | — |
-| Is Stated As Inverse | صحيح إذا تحقق أنّ نص فارغ. | — |
+| Is Stated | سمة معرّفة. | — |
+| Is Stated As Inverse | سمة معرّفة. | — |
 | Reasoning | سمة معرّفة. | _The row of Reasoning this row reads its switches from._ |
 | Is Child of is in | صحيح عندما يكون السجل المرتبط عبر حقل «reasoning» مصنّفًا على أنه «child of is in». | _Whether isChildOf is part of the ontology._ |
 | Is Parent of is in | صحيح عندما يكون السجل المرتبط عبر حقل «reasoning» مصنّفًا على أنه «parent of is in». | _Whether isParentOf is part of the ontology._ |
@@ -140,7 +140,7 @@ _ƒ تدل على عمود محسوب._
 | Name | يُحسب على النحو الآتي: حقل «subject label»، ثم « is friend of »، ثم حقل «object label». | _The row in words._ |
 | Subject | سمة معرّفة. | — |
 | Object | سمة معرّفة. | — |
-| Is Stated | صحيح إذا تحقق أنّ نص فارغ. | — |
+| Is Stated | سمة معرّفة. | — |
 | Reasoning | سمة معرّفة. | _The row of Reasoning this row reads its switches from._ |
 | Is Friend of is in | صحيح عندما يكون السجل المرتبط عبر حقل «reasoning» مصنّفًا على أنه «friend of is in». | _Whether isFriendOf is part of the ontology._ |
 | Is Friend of Stated Here | صحيح إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «stated» مفعّلة وعلامة «friend of is in» مفعّلة. | _TRUE when this row states isFriendOf from Subject to Object._ |
@@ -174,7 +174,7 @@ _ƒ تدل على عمود محسوب._
 | Name | يُحسب على النحو الآتي: حقل «subject label»، ثم « is spouse of »، ثم حقل «object label». | _The row in words._ |
 | Subject | سمة معرّفة. | — |
 | Object | سمة معرّفة. | — |
-| Is Stated | صحيح إذا تحقق أنّ نص فارغ. | — |
+| Is Stated | سمة معرّفة. | — |
 | Reasoning | سمة معرّفة. | _The row of Reasoning this row reads its switches from._ |
 | Is Spouse of is in | صحيح عندما يكون السجل المرتبط عبر حقل «reasoning» مصنّفًا على أنه «spouse of is in». | _Whether isSpouseOf is part of the ontology._ |
 | Is Spouse of Stated Here | صحيح إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «stated» مفعّلة وعلامة «spouse of is in» مفعّلة. | _TRUE when this row states isSpouseOf from Subject to Object._ |
@@ -207,7 +207,7 @@ _ƒ تدل على عمود محسوب._
 | Name | يُحسب على النحو الآتي: حقل «subject label»، ثم « attends »، ثم حقل «object label». | _The row in words._ |
 | Subject | سمة معرّفة. | — |
 | Object | سمة معرّفة. | — |
-| Is Stated | صحيح إذا تحقق أنّ نص فارغ. | — |
+| Is Stated | سمة معرّفة. | — |
 | Reasoning | سمة معرّفة. | _The row of Reasoning this row reads its switches from._ |
 | Attends is in | صحيح عندما يكون السجل المرتبط عبر حقل «reasoning» مصنّفًا على أنه «in». | _Whether attends is part of the ontology._ |
 | Attends Holds | صحيح إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «stated» مفعّلة وعلامة «attends is in» مفعّلة. | _TRUE when this row states attends from Subject to Object._ |
@@ -239,7 +239,7 @@ _ƒ تدل على عمود محسوب._
 | Name | يُحسب على النحو الآتي: حقل «subject label»، ثم « is grandparent of »، ثم حقل «object label». | _The row in words._ |
 | Subject | سمة معرّفة. | — |
 | Object | سمة معرّفة. | — |
-| Is Stated | صحيح إذا تحقق أنّ نص فارغ. | — |
+| Is Stated | سمة معرّفة. | — |
 | Reasoning | سمة معرّفة. | _The row of Reasoning this row reads its switches from._ |
 | Is Grandparent of is in | صحيح عندما يكون السجل المرتبط عبر حقل «reasoning» مصنّفًا على أنه «grandparent of is in». | _Whether isGrandparentOf is part of the ontology._ |
 | Is Grandparent of Stated Here | صحيح إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «stated» مفعّلة وعلامة «grandparent of is in» مفعّلة. | _TRUE when this row states isGrandparentOf from Subject to Object._ |
@@ -269,7 +269,7 @@ _ƒ تدل على عمود محسوب._
 | Name | يُحسب على النحو الآتي: حقل «subject label»، ثم « is sibling of »، ثم حقل «object label». | _The row in words._ |
 | Subject | سمة معرّفة. | — |
 | Object | سمة معرّفة. | — |
-| Is Stated | صحيح إذا تحقق أنّ نص فارغ. | — |
+| Is Stated | سمة معرّفة. | — |
 | Reasoning | سمة معرّفة. | _The row of Reasoning this row reads its switches from._ |
 | Is Sibling of is in | صحيح عندما يكون السجل المرتبط عبر حقل «reasoning» مصنّفًا على أنه «sibling of is in». | _Whether isSiblingOf is part of the ontology._ |
 | Is Sibling of Stated Here | صحيح إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «stated» مفعّلة وعلامة «sibling of is in» مفعّلة. | _TRUE when this row states isSiblingOf from Subject to Object._ |
@@ -302,7 +302,7 @@ _ƒ تدل على عمود محسوب._
 | Name | يُحسب على النحو الآتي: حقل «subject label»، ثم « is ancestor of »، ثم حقل «object label». | _The row in words._ |
 | Subject | سمة معرّفة. | — |
 | Object | سمة معرّفة. | — |
-| Is Stated | صحيح إذا تحقق أنّ نص فارغ. | — |
+| Is Stated | سمة معرّفة. | — |
 | Reasoning | سمة معرّفة. | _The row of Reasoning this row reads its switches from._ |
 | Is Ancestor of is in | صحيح عندما يكون السجل المرتبط عبر حقل «reasoning» مصنّفًا على أنه «ancestor of is in». | _Whether isAncestorOf is part of the ontology._ |
 | Is Ancestor of Stated Here | صحيح إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «stated» مفعّلة وعلامة «ancestor of is in» مفعّلة. | _TRUE when this row states isAncestorOf from Subject to Object._ |
@@ -338,7 +338,7 @@ _ƒ تدل على عمود محسوب._
 | Name | يُحسب على النحو الآتي: حقل «subject label»، ثم « is classmate of »، ثم حقل «object label». | _The row in words._ |
 | Subject | سمة معرّفة. | — |
 | Object | سمة معرّفة. | — |
-| Is Stated | صحيح إذا تحقق أنّ نص فارغ. | — |
+| Is Stated | سمة معرّفة. | — |
 | Reasoning | سمة معرّفة. | _The row of Reasoning this row reads its switches from._ |
 | Is Classmate of is in | صحيح عندما يكون السجل المرتبط عبر حقل «reasoning» مصنّفًا على أنه «classmate of is in». | _Whether isClassmateOf is part of the ontology._ |
 | Is Classmate of Stated Here | صحيح إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «stated» مفعّلة وعلامة «classmate of is in» مفعّلة. | _TRUE when this row states isClassmateOf from Subject to Object._ |
@@ -359,7 +359,7 @@ _ƒ تدل على عمود محسوب._
 | Name | يُحسب على النحو الآتي: حقل «subject label»، ثم « plays at »، ثم حقل «object label». | _The row in words._ |
 | Subject | سمة معرّفة. | — |
 | Object | سمة معرّفة. | — |
-| Is Stated | صحيح إذا تحقق أنّ نص فارغ. | — |
+| Is Stated | سمة معرّفة. | — |
 | Reasoning | سمة معرّفة. | _The row of Reasoning this row reads its switches from._ |
 | Plays At is in | صحيح عندما يكون السجل المرتبط عبر حقل «reasoning» مصنّفًا على أنه «in». | _Whether playsAt is part of the ontology._ |
 | Plays At Holds | صحيح إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «stated» مفعّلة وعلامة «plays at is in» مفعّلة. | _TRUE when this row states playsAt from Subject to Object._ |
@@ -376,7 +376,7 @@ _ƒ تدل على عمود محسوب._
 | Name | يُحسب على النحو الآتي: حقل «subject label»، ثم « teaches »، ثم حقل «object label». | _The row in words._ |
 | Subject | سمة معرّفة. | — |
 | Object | سمة معرّفة. | — |
-| Is Stated | صحيح إذا تحقق أنّ نص فارغ. | — |
+| Is Stated | سمة معرّفة. | — |
 | Reasoning | سمة معرّفة. | _The row of Reasoning this row reads its switches from._ |
 | Teaches is in | صحيح عندما يكون السجل المرتبط عبر حقل «reasoning» مصنّفًا على أنه «in». | _Whether teaches is part of the ontology._ |
 | Teaches Holds | صحيح إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «stated» مفعّلة وعلامة «teaches is in» مفعّلة. | _TRUE when this row states teaches from Subject to Object._ |
@@ -401,11 +401,11 @@ _ƒ تدل على عمود محسوب._
 | Inverse Label | سمة معرّفة. | — |
 | Inverse Rdfs Label | سمة معرّفة. | — |
 | Inverse Stated Field | سمة معرّفة. | — |
-| Is Symmetric | صحيح إذا تحقق أنّ نص فارغ. | — |
-| Is Transitive | صحيح إذا تحقق أنّ نص فارغ. | — |
-| Is Functional | صحيح إذا تحقق أنّ نص فارغ. | — |
-| Is Irreflexive | صحيح إذا تحقق أنّ نص فارغ. | — |
-| Is Asymmetric | صحيح إذا تحقق أنّ نص فارغ. | — |
+| Is Symmetric | سمة معرّفة. | — |
+| Is Transitive | سمة معرّفة. | — |
+| Is Functional | سمة معرّفة. | — |
+| Is Irreflexive | سمة معرّفة. | — |
+| Is Asymmetric | سمة معرّفة. | — |
 | Sub Property of | سمة معرّفة. | — |
 | Disjoint With | سمة معرّفة. | — |
 | Chain of | سمة معرّفة. | — |
@@ -433,19 +433,19 @@ _ƒ تدل على عمود محسوب._
 | Type of | سمة معرّفة. | — |
 | Rdfs Label | سمة معرّفة. | — |
 | Disjoint Classes | سمة معرّفة. | — |
-| Rows are Distinct | صحيح إذا تحقق أنّ نص فارغ. | — |
-| Is Functional | صحيح إذا تحقق أنّ نص فارغ. | — |
-| Is Symmetric | صحيح إذا تحقق أنّ نص فارغ. | — |
-| Is Transitive | صحيح إذا تحقق أنّ نص فارغ. | — |
-| Is Irreflexive | صحيح إذا تحقق أنّ نص فارغ. | — |
-| Is Asymmetric | صحيح إذا تحقق أنّ نص فارغ. | — |
+| Rows are Distinct | سمة معرّفة. | — |
+| Is Functional | سمة معرّفة. | — |
+| Is Symmetric | سمة معرّفة. | — |
+| Is Transitive | سمة معرّفة. | — |
+| Is Irreflexive | سمة معرّفة. | — |
+| Is Asymmetric | سمة معرّفة. | — |
 | Sub Property of | سمة معرّفة. | — |
 | Disjoint With | سمة معرّفة. | — |
 | Domain Class | سمة معرّفة. | — |
 | Range Class | سمة معرّفة. | — |
 | Intersection of | سمة معرّفة. | — |
 | On Property | سمة معرّفة. | — |
-| On Inverse | صحيح إذا تحقق أنّ نص فارغ. | — |
+| On Inverse | سمة معرّفة. | — |
 | Has Value | سمة معرّفة. | — |
 | Some Values From | سمة معرّفة. | — |
 | Min Count | سمة معرّفة. | — |
@@ -468,7 +468,7 @@ _ƒ تدل على عمود محسوب._
 | Subject | سمة معرّفة. | — |
 | Predicate | سمة معرّفة. | — |
 | Object | سمة معرّفة. | — |
-| Object is Literal | صحيح إذا تحقق أنّ نص فارغ. | — |
+| Object is Literal | سمة معرّفة. | — |
 | Datatype | سمة معرّفة. | — |
 | Turtle | سمة معرّفة. | — |
 
@@ -523,37 +523,37 @@ _ƒ تدل على عمود محسوب._
 | المصطلح | الوصف | تعليق توضيحي |
 |------|-------------|-------------------|
 | **Reasoning** | Which rules are switched on. One row; every table reads its switches from it. | — |
-| Inverse is on | صحيح إذا تحقق أنّ نص فارغ. | _Inverse: a fact of a property is the fact of its inverse read the other way._ |
-| Symmetric is on | صحيح إذا تحقق أنّ نص فارغ. | _Symmetric: a fact of a symmetric property holds both ways._ |
-| Subproperty is on | صحيح إذا تحقق أنّ نص فارغ. | _Subproperty: a fact of a property is a fact of each property it is a subproperty of._ |
-| Chain is on | صحيح إذا تحقق أنّ نص فارغ. | _Property chain: a property follows from one link then another._ |
-| Transitive is on | صحيح إذا تحقق أنّ نص فارغ. | _Transitive: a transitive property holds over any number of its links._ |
-| Domain Range is on | صحيح إذا تحقق أنّ نص فارغ. | _Domain and range: what a property is said of, and what it links to, is of the property's classes._ |
-| Subclass is on | صحيح إذا تحقق أنّ نص فارغ. | _Subclass: a member of a class is a member of each class it is a kind of._ |
-| Disjoint is on | صحيح إذا تحقق أنّ نص فارغ. | _Disjoint: two properties, or two classes, that are disjoint and both hold are a contradiction._ |
-| Attends is in | صحيح إذا تحقق أنّ نص فارغ. | _Whether attends is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Is Ancestor of is in | صحيح إذا تحقق أنّ نص فارغ. | _Whether isAncestorOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Is Child of is in | صحيح إذا تحقق أنّ نص فارغ. | _Whether isChildOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Is Classmate of is in | صحيح إذا تحقق أنّ نص فارغ. | _Whether isClassmateOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Is Friend of is in | صحيح إذا تحقق أنّ نص فارغ. | _Whether isFriendOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Is Grandparent of is in | صحيح إذا تحقق أنّ نص فارغ. | _Whether isGrandparentOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Is Parent of is in | صحيح إذا تحقق أنّ نص فارغ. | _Whether isParentOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Is Sibling of is in | صحيح إذا تحقق أنّ نص فارغ. | _Whether isSiblingOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Is Spouse of is in | صحيح إذا تحقق أنّ نص فارغ. | _Whether isSpouseOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Plays At is in | صحيح إذا تحقق أنّ نص فارغ. | _Whether playsAt is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Teaches is in | صحيح إذا تحقق أنّ نص فارغ. | _Whether teaches is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Bandstand Class is in | صحيح إذا تحقق أنّ نص فارغ. | _Whether the class Bandstand is part of the ontology. Switched off, nobody is a Bandstand, stated or concluded._ |
-| Big School Class is in | صحيح إذا تحقق أنّ نص فارغ. | _Whether the class BigSchool is part of the ontology. Switched off, nobody is a BigSchool, stated or concluded._ |
-| Big School Student Class is in | صحيح إذا تحقق أنّ نص فارغ. | _Whether the class BigSchoolStudent is part of the ontology. Switched off, nobody is a BigSchoolStudent, stated or concluded._ |
-| Building Class is in | صحيح إذا تحقق أنّ نص فارغ. | _Whether the class Building is part of the ontology. Switched off, nobody is a Building, stated or concluded._ |
-| Empty Building Class is in | صحيح إذا تحقق أنّ نص فارغ. | _Whether the class EmptyBuilding is part of the ontology. Switched off, nobody is a EmptyBuilding, stated or concluded._ |
-| Person Class is in | صحيح إذا تحقق أنّ نص فارغ. | _Whether the class Person is part of the ontology. Switched off, nobody is a Person, stated or concluded._ |
-| School Class is in | صحيح إذا تحقق أنّ نص فارغ. | _Whether the class School is part of the ontology. Switched off, nobody is a School, stated or concluded._ |
-| Student Class is in | صحيح إذا تحقق أنّ نص فارغ. | _Whether the class Student is part of the ontology. Switched off, nobody is a Student, stated or concluded._ |
-| Teacher Class is in | صحيح إذا تحقق أنّ نص فارغ. | _Whether the class Teacher is part of the ontology. Switched off, nobody is a Teacher, stated or concluded._ |
+| Inverse is on | سمة معرّفة. | _Inverse: a fact of a property is the fact of its inverse read the other way._ |
+| Symmetric is on | سمة معرّفة. | _Symmetric: a fact of a symmetric property holds both ways._ |
+| Subproperty is on | سمة معرّفة. | _Subproperty: a fact of a property is a fact of each property it is a subproperty of._ |
+| Chain is on | سمة معرّفة. | _Property chain: a property follows from one link then another._ |
+| Transitive is on | سمة معرّفة. | _Transitive: a transitive property holds over any number of its links._ |
+| Domain Range is on | سمة معرّفة. | _Domain and range: what a property is said of, and what it links to, is of the property's classes._ |
+| Subclass is on | سمة معرّفة. | _Subclass: a member of a class is a member of each class it is a kind of._ |
+| Disjoint is on | سمة معرّفة. | _Disjoint: two properties, or two classes, that are disjoint and both hold are a contradiction._ |
+| Attends is in | سمة معرّفة. | _Whether attends is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Is Ancestor of is in | سمة معرّفة. | _Whether isAncestorOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Is Child of is in | سمة معرّفة. | _Whether isChildOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Is Classmate of is in | سمة معرّفة. | _Whether isClassmateOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Is Friend of is in | سمة معرّفة. | _Whether isFriendOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Is Grandparent of is in | سمة معرّفة. | _Whether isGrandparentOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Is Parent of is in | سمة معرّفة. | _Whether isParentOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Is Sibling of is in | سمة معرّفة. | _Whether isSiblingOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Is Spouse of is in | سمة معرّفة. | _Whether isSpouseOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Plays At is in | سمة معرّفة. | _Whether playsAt is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Teaches is in | سمة معرّفة. | _Whether teaches is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Bandstand Class is in | سمة معرّفة. | _Whether the class Bandstand is part of the ontology. Switched off, nobody is a Bandstand, stated or concluded._ |
+| Big School Class is in | سمة معرّفة. | _Whether the class BigSchool is part of the ontology. Switched off, nobody is a BigSchool, stated or concluded._ |
+| Big School Student Class is in | سمة معرّفة. | _Whether the class BigSchoolStudent is part of the ontology. Switched off, nobody is a BigSchoolStudent, stated or concluded._ |
+| Building Class is in | سمة معرّفة. | _Whether the class Building is part of the ontology. Switched off, nobody is a Building, stated or concluded._ |
+| Empty Building Class is in | سمة معرّفة. | _Whether the class EmptyBuilding is part of the ontology. Switched off, nobody is a EmptyBuilding, stated or concluded._ |
+| Person Class is in | سمة معرّفة. | _Whether the class Person is part of the ontology. Switched off, nobody is a Person, stated or concluded._ |
+| School Class is in | سمة معرّفة. | _Whether the class School is part of the ontology. Switched off, nobody is a School, stated or concluded._ |
+| Student Class is in | سمة معرّفة. | _Whether the class Student is part of the ontology. Switched off, nobody is a Student, stated or concluded._ |
+| Teacher Class is in | سمة معرّفة. | _Whether the class Teacher is part of the ontology. Switched off, nobody is a Teacher, stated or concluded._ |
 | Clock Instant | سمة معرّفة. | _The world's clock: the time it showed when it was last set (paused, run, sped up or wound back)._ |
 | Clock Set At | سمة معرّفة. | _The time outside the world (the engine's NOW()) when the clock was last set._ |
-| Clock is Running | صحيح إذا تحقق أنّ نص فارغ. | _Whether the world's clock runs. Stopped, the world's now stays at ClockInstant._ |
+| Clock is Running | سمة معرّفة. | _Whether the world's clock runs. Stopped, the world's now stays at ClockInstant._ |
 | Clock Speed | سمة معرّفة. | _How many of the world's seconds pass in each second outside it while the clock runs (1: as fast; 10: ten times)._ |
 | World Now | يُحسب على النحو الآتي: حقل «clock instant» مضافًا إليه عدد الثواني من حقل «clock set at» إلى التاريخ والوقت الحاليان مضروبًا في حقل «clock speed» مقرّبًا إلى 0 من المنازل العشرية من الثواني إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «clock is running» مفعّلة وحقل «clock set at» له قيمة، وفي سائر الحالات حقل «clock instant» إذا تحقق أنّ حقل «clock instant» له قيمة، وفي سائر الحالات قيمة فارغة. ⚠︎ آلي <!-- rulespeak:reword --> | _The world's now: the clock's time, and while it runs, as many of the world's seconds more as have passed outside it since it was set, times its speed. Every NOW() of a derived value reads it._ |
 | Big School Min Size | سمة معرّفة. | _A setting: the least number that makes a BigSchool._ |
@@ -600,7 +600,7 @@ _ƒ تدل على عمود محسوب._
 
 | Inverse is on | Symmetric is on | Subproperty is on | Chain is on | Transitive is on | Domain Range is on | Subclass is on | Disjoint is on | Attends is in | Is Ancestor of is in | Is Child of is in | Is Classmate of is in | Is Friend of is in | Is Grandparent of is in | Is Parent of is in | Is Sibling of is in | Is Spouse of is in | Plays At is in | Teaches is in | Bandstand Class is in | Big School Class is in | Big School Student Class is in | Building Class is in | Empty Building Class is in | Person Class is in | School Class is in | Student Class is in | Teacher Class is in | Clock Instant | Clock Set At | Clock is Running | Clock Speed | World Now ƒ | Big School Min Size | Attends Links Conclusion Count ƒ | Attends Links Stated Count ƒ | Individuals Conclusion Count ƒ | Individuals Stated Count ƒ | Is Ancestor of Links Conclusion Count ƒ | Is Ancestor of Links Stated Count ƒ | Is Classmate of Links Conclusion Count ƒ | Is Classmate of Links Stated Count ƒ | Is Friend of Links Conclusion Count ƒ | Is Friend of Links Stated Count ƒ | Is Grandparent of Links Conclusion Count ƒ | Is Grandparent of Links Stated Count ƒ | Is Parent of Links Conclusion Count ƒ | Is Parent of Links Contradiction Count ƒ | Is Parent of Links Stated Count ƒ | Is Sibling of Links Conclusion Count ƒ | Is Sibling of Links Stated Count ƒ | Is Spouse of Links Conclusion Count ƒ | Is Spouse of Links Stated Count ƒ | Plays At Links Conclusion Count ƒ | Plays At Links Stated Count ƒ | Teaches Links Conclusion Count ƒ | Teaches Links Stated Count ƒ | Bandstand Member Count ƒ | Big School Member Count ƒ | Big School Student Member Count ƒ | Building Member Count ƒ | Empty Building Member Count ƒ | Person Member Count ƒ | School Member Count ƒ | Student Member Count ƒ | Teacher Member Count ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Violations ƒ | Is Consistent ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| true | true | true | true | true | true | true | true | true | false | true | false | true | false | true | true | true | false | false | true | true | true | true | true | true | true | true | true | 2026-12-20T12:00:00Z | 2026-12-20T12:00:00Z | true | 1 | — | 3 | 0 | 4 | 18 | 15 | 0 | 0 | 0 | 0 | 3 | 3 | 0 | 0 | 4 | 0 | 4 | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 1 | 1 | 4 | 1 | 0 | 8 | 1 | 4 | 1 | 28 | 27 | 0 | 0 | true |
+| true | true | true | true | true | true | true | true | true | false | true | false | true | false | true | true | true | false | false | true | true | true | true | true | true | true | true | true | 2026-12-20T12:00:00Z | 2026-12-20T12:00:00Z | true | 1 | 2026-12-24T03:10:27+00:00 | 3 | 0 | 4 | 18 | 15 | 0 | 0 | 0 | 0 | 3 | 3 | 0 | 0 | 4 | 0 | 4 | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 1 | 1 | 4 | 1 | 0 | 8 | 1 | 4 | 1 | 28 | 27 | 0 | 0 | true |
 
 _ƒ تدل على عمود محسوب._
 
@@ -695,14 +695,14 @@ _ƒ تدل على عمود محسوب._
 | Label | سمة معرّفة. | _The class in words._ |
 | Intersection of | سمة معرّفة. | _The classes a member is of, all of them (comma-separated)._ |
 | On Property | سمة معرّفة. | _The property the definition asks about._ |
-| On Inverse | صحيح إذا تحقق أنّ نص فارغ. | _TRUE when the property is read backwards._ |
+| On Inverse | سمة معرّفة. | _TRUE when the property is read backwards._ |
 | Has Value | سمة معرّفة. | _The value, or the individual, the property must have._ |
 | Some Values From | سمة معرّفة. | _The class at least one of the property's values must be of._ |
 | Min Count | سمة معرّفة. | _The least number of the property's values._ |
 | Min Count From | سمة معرّفة. | _Table.Field: the field of a one-row table that holds the least number (a setting of Reasoning)._ |
 | On Class | سمة معرّفة. | _The class the counted values must be of._ |
 | Max Count | سمة معرّفة. | _The greatest number of the property's values (closed world only)._ |
-| Is Closed World | صحيح إذا تحقق أنّ نص فارغ. | _TRUE when the count is over the facts in hand: absence concludes nothing in OWL, which never says it._ |
+| Is Closed World | سمة معرّفة. | _TRUE when the count is over the facts in hand: absence concludes nothing in OWL, which never says it._ |
 | Compare Value | سمة معرّفة. | _A value property of the member (heightCm), compared with CompareToValue of the individual at the property's other end._ |
 | Compare Op | سمة معرّفة. | _How the member's value must compare with the other end's: <, <=, > or >=. Never OWL, which cannot compare two values._ |
 | Compare to Value | سمة معرّفة. | _A value property of the individual at the property's other end (minHeight)._ |

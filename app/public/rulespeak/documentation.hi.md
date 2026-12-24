@@ -24,24 +24,24 @@ _Jessica Talisman's ontology explainer, as a rulebook: the page's ten facts, fiv
 | No Conclusions Text | एक परिभाषित विशेषता। | _Message shown when the selected facts and rules add no conclusion._ |
 | Rounds | एक परिभाषित विशेषता। | _How many times over every rule is applied (tools/set-rounds.py writes the fields of each round and this number)._ |
 | Big School Min Size | एक परिभाषित विशेषता। | _How many students a school needs to be a big school (the world reads it: a big school has at least this many). A setting of the world, never a line of code; the world model holds the same number in its Reasoning table._ |
-| Big School is on | तब सत्य, जब एक खाली स्ट्रिंग। | _The world's switch of the defined class Big school; carried to the world's Reasoning.BigSchoolIsOn as BigSchoolMinSize is, so it is part of a version._ |
-| Big School Student is on | तब सत्य, जब एक खाली स्ट्रिंग। | _The world's switch of the defined class At a big school; carried to the world's Reasoning.BigSchoolStudentIsOn as BigSchoolMinSize is, so it is part of a version._ |
-| Empty Building is on | तब सत्य, जब एक खाली स्ट्रिंग। | _The world's switch of the defined class Empty building; carried to the world's Reasoning.EmptyBuildingIsOn as BigSchoolMinSize is, so it is part of a version._ |
-| Street Friends Play is on | तब सत्य, जब एक खाली स्ट्रिंग। | _Whether the street draws "Friends play at the park" (the StreetFeatures row friendsPlay names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says._ |
-| Street Juggler is on | तब सत्य, जब एक खाली स्ट्रिंग। | _Whether the street draws "A juggler juggles" (the StreetFeatures row juggler names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says._ |
-| Street Sibling Fights is on | तब सत्य, जब एक खाली स्ट्रिंग। | _Whether the street draws "Siblings fight at night" (the StreetFeatures row siblingFights names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says._ |
-| Street Favorite Color is on | तब सत्य, जब एक खाली स्ट्रिंग। | _Whether the street draws "A favorite color rings a picture" (the StreetFeatures row favoriteColor names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says._ |
-| Street Address is on | तब सत्य, जब एक खाली स्ट्रिंग। | _Whether the street draws "A physical address is a house plate" (the StreetFeatures row address names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says._ |
-| Street Student Cap is on | तब सत्य, जब एक खाली स्ट्रिंग। | _Whether the street draws "A student wears a graduation cap" (the StreetFeatures row studentCap names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says._ |
-| Street Go to School is on | तब सत्य, जब एक खाली स्ट्रिंग। | _Whether the street draws "Children go to school" (the StreetFeatures row goToSchool names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says._ |
-| Street Big School is on | तब सत्य, जब एक खाली स्ट्रिंग। | _Whether the street draws "A big school is drawn big, with the BIG sign" (the StreetFeatures row bigSchool names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says._ |
-| Street School Bus is on | तब सत्य, जब एक खाली स्ट्रिंग। | _Whether the street draws "The big school's bus" (the StreetFeatures row schoolBus names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says._ |
-| Street Empty School is on | तब सत्य, जब एक खाली स्ट्रिंग। | _Whether the street draws "The EMPTY sign" (the StreetFeatures row emptySchool names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says._ |
+| Big School is on | एक परिभाषित विशेषता। | _The world's switch of the defined class Big school; carried to the world's Reasoning.BigSchoolIsOn as BigSchoolMinSize is, so it is part of a version._ |
+| Big School Student is on | एक परिभाषित विशेषता। | _The world's switch of the defined class At a big school; carried to the world's Reasoning.BigSchoolStudentIsOn as BigSchoolMinSize is, so it is part of a version._ |
+| Empty Building is on | एक परिभाषित विशेषता। | _The world's switch of the defined class Empty building; carried to the world's Reasoning.EmptyBuildingIsOn as BigSchoolMinSize is, so it is part of a version._ |
+| Street Friends Play is on | एक परिभाषित विशेषता। | _Whether the street draws "Friends play at the park" (the StreetFeatures row friendsPlay names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says._ |
+| Street Juggler is on | एक परिभाषित विशेषता। | _Whether the street draws "A juggler juggles" (the StreetFeatures row juggler names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says._ |
+| Street Sibling Fights is on | एक परिभाषित विशेषता। | _Whether the street draws "Siblings fight at night" (the StreetFeatures row siblingFights names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says._ |
+| Street Favorite Color is on | एक परिभाषित विशेषता। | _Whether the street draws "A favorite color rings a picture" (the StreetFeatures row favoriteColor names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says._ |
+| Street Address is on | एक परिभाषित विशेषता। | _Whether the street draws "A physical address is a house plate" (the StreetFeatures row address names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says._ |
+| Street Student Cap is on | एक परिभाषित विशेषता। | _Whether the street draws "A student wears a graduation cap" (the StreetFeatures row studentCap names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says._ |
+| Street Go to School is on | एक परिभाषित विशेषता। | _Whether the street draws "Children go to school" (the StreetFeatures row goToSchool names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says._ |
+| Street Big School is on | एक परिभाषित विशेषता। | _Whether the street draws "A big school is drawn big, with the BIG sign" (the StreetFeatures row bigSchool names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says._ |
+| Street School Bus is on | एक परिभाषित विशेषता। | _Whether the street draws "The big school's bus" (the StreetFeatures row schoolBus names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says._ |
+| Street Empty School is on | एक परिभाषित विशेषता। | _Whether the street draws "The EMPTY sign" (the StreetFeatures row emptySchool names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says._ |
 | Street Speed | एक परिभाषित विशेषता। | _How fast the street's day goes by: 1, 2, 4 or 10 times its own pace (a press of the street's clock). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version._ |
-| Street Note is Closed | तब सत्य, जब एक खाली स्ट्रिंग। | _Whether the street's yellow note (the stop's own words) is closed to its question mark. A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version._ |
+| Street Note is Closed | एक परिभाषित विशेषता। | _Whether the street's yellow note (the stop's own words) is closed to its question mark. A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version._ |
 | Clock Instant | एक परिभाषित विशेषता। | _The world's own clock: the time it showed when it was last set (stopped, run, sped up, wound back or on). NOW() in a derived value is the world's now, never the time outside it._ |
 | Clock Set At | एक परिभाषित विशेषता। | _The time outside the world when the clock was last set: while it runs, the world's now is ClockInstant and as many seconds more as have passed outside since then, times ClockSpeed (the tables' Reasoning.WorldNow)._ |
-| Clock is Running | तब सत्य, जब एक खाली स्ट्रिंग। | _Whether the world's clock runs. Stopped, the world's time stands still at ClockInstant, and every value worked out from NOW() with it._ |
+| Clock is Running | एक परिभाषित विशेषता। | _Whether the world's clock runs. Stopped, the world's time stands still at ClockInstant, and every value worked out from NOW() with it._ |
 | Clock Speed | एक परिभाषित विशेषता। | _How many of the world's seconds pass in each second outside it while the clock runs (1: as fast as outside; 10: ten times as fast)._ |
 | Name | उसके “label” के समान। | _Order 1. Display name of the graph._ |
 | Count of Stated Facts | Graph से संबंधित “statements” पर कुल “in effect unit”। | _Order 5. Facts that are switched on and in effect._ |
@@ -77,13 +77,13 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 | **Rule** | The rule switches: the five of her page, and the two this rebuild added (IsAddition). | — |
 | Label | एक परिभाषित विशेषता। | _The rule's name on the page._ |
 | Explanation | एक परिभाषित विशेषता। | _The rule's one-line explanation on the page._ |
-| Is Enabled | तब सत्य, जब एक खाली स्ट्रिंग। | _The rule's checkbox._ |
+| Is Enabled | एक परिभाषित विशेषता। | _The rule's checkbox._ |
 | Sort Order | एक परिभाषित विशेषता। | _Position in the rule list._ |
-| Is Addition | तब सत्य, जब एक खाली स्ट्रिंग। | _TRUE for a rule this rebuild added. Her page has the five where it is FALSE, and shows no other._ |
+| Is Addition | एक परिभाषित विशेषता। | _TRUE for a rule this rebuild added. Her page has the five where it is FALSE, and shows no other._ |
 | Glyph | एक परिभाषित विशेषता। | _The rule's mark in the world's panel and on the links it acts on (⇄ for Inverse)._ |
 | Pick Group | एक परिभाषित विशेषता। | _The group of the world's panel the rule is ticked in (PickGroups)._ |
 | Axiom Column | एक परिभाषित विशेषता। | _Which axiom of a property or class the rule acts on, as the platform's Schema rows name it (ERBTables and ERBFields of the world's tables: InverseLabel, IsSymmetric, ChainOf...; several are comma-separated). The panel reads from it which links a rule touches._ |
-| Is Required | तब सत्य, जब एक खाली स्ट्रिंग। | _TRUE when a link this rule gives its other end to cannot exist without it (is child of needs Inverse, a friend link needs Symmetric): ticking the link switches the rule on. FALSE for a rule that only adds conclusions._ |
+| Is Required | एक परिभाषित विशेषता। | _TRUE when a link this rule gives its other end to cannot exist without it (is child of needs Inverse, a friend link needs Symmetric): ticking the link switches the rule on. FALSE for a rule that only adds conclusions._ |
 | Name | उसके “label” के समान। | _Order 1. The rule's name._ |
 
 <details open>
@@ -130,8 +130,8 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 | Portrait | एक परिभाषित विशेषता। | _The portrait drawn for this thing; set when its name matches a portrait alias._ |
 | Sub Class of | एक परिभाषित विशेषता। | _For a class: the ThingId of the broader class it is a kind of (rdfs:subClassOf). With the Subclass rule on, a member of this class is concluded to be a member of that one. Blank for an individual, and for a class that is a kind of nothing named here._ |
 | Disjoint With | एक परिभाषित विशेषता। | _For a class: the ThingIds of the classes that share no member with it, separated by ', ' (owl:disjointWith). With the Disjoint rule on, an individual that is a member of this class and of one of those is a contradiction. Blank for an individual, and for a class that is disjoint with nothing named here._ |
-| Is Carried | तब सत्य, जब एक खाली स्ट्रिंग। | _For a class: a town brought it with it and the platform does not model it (a Teacher, a Courthouse). What is stated to be one is kept and shown as that; no rule but Subclass reads it and the street draws nothing for it. It goes out again with the town when the town is exported. Blank or false for the platform's own classes and for individuals._ |
-| Is Out of Ontology | तब सत्य, जब एक खाली स्ट्रिंग। | _For a class: it has been taken out of this world's ontology (a world that is no school has no School and no Student). Nobody is one, stated or concluded, and nothing follows from being one; the facts that say somebody is one are kept, and none of them holds. Blank (as a class added anywhere is) means it is in. Blank for individuals._ |
+| Is Carried | एक परिभाषित विशेषता। | _For a class: a town brought it with it and the platform does not model it (a Teacher, a Courthouse). What is stated to be one is kept and shown as that; no rule but Subclass reads it and the street draws nothing for it. It goes out again with the town when the town is exported. Blank or false for the platform's own classes and for individuals._ |
+| Is Out of Ontology | एक परिभाषित विशेषता। | _For a class: it has been taken out of this world's ontology (a world that is no school has no School and no Student). Nobody is one, stated or concluded, and nothing follows from being one; the facts that say somebody is one are kept, and none of them holds. Blank (as a class added anywhere is) means it is in. Blank for individuals._ |
 | Badge | एक परिभाषित विशेषता। | _For a class: the marker whoever is one wears on the graph and on the street (student: a graduation cap); blank for none, and for individuals._ |
 | Portrait Name | thing के “portrait” का “display name”। | _Order 1. The name the portrait goes by._ |
 | Portrait Page | लिंक किए गए “portrait” से लिया जाता है। | _Order 1. Where the portrait comes from._ |
@@ -207,12 +207,12 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 | Label | एक परिभाषित विशेषता। | _The property's wording on the page._ |
 | Property Kind | एक परिभाषित विशेषता। | _'object' links two things, 'datatype' links a thing to a value, 'type' states class membership._ |
 | Datatype | एक परिभाषित विशेषता। | _The value's XML Schema datatype for a datatype property; blank otherwise._ |
-| Is User Addable | तब सत्य, जब एक खाली स्ट्रिंग। | _Offered in the page's Add fact form._ |
-| Has One Current Value | तब सत्य, जब एक खाली स्ट्रिंग। | _The page keeps one current value per person: switching a value on replaces the earlier one._ |
-| Is Symmetric | तब सत्य, जब एक खाली स्ट्रिंग। | _The symmetric rule makes this link true in both directions._ |
-| Is Transitive | तब सत्य, जब एक खाली स्ट्रिंग। | _The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty)._ |
-| Is Out of Ontology | तब सत्य, जब एक खाली स्ट्रिंग। | _The property has been taken out of this world's ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in._ |
-| Is Carried | तब सत्य, जब एक खाली स्ट्रिंग। | _A kind of fact a world brought with it that the platform does not model: no rule, no table of the world model and no drawing of the street is about it. It arrives out of the world's ontology (IsOutOfOntology) with its facts kept, can be switched in like any other, and goes out again with the world when the world is exported. Blank or false for a kind of fact the platform has._ |
+| Is User Addable | एक परिभाषित विशेषता। | _Offered in the page's Add fact form._ |
+| Has One Current Value | एक परिभाषित विशेषता। | _The page keeps one current value per person: switching a value on replaces the earlier one._ |
+| Is Symmetric | एक परिभाषित विशेषता। | _The symmetric rule makes this link true in both directions._ |
+| Is Transitive | एक परिभाषित विशेषता। | _The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty)._ |
+| Is Out of Ontology | एक परिभाषित विशेषता। | _The property has been taken out of this world's ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in._ |
+| Is Carried | एक परिभाषित विशेषता। | _A kind of fact a world brought with it that the platform does not model: no rule, no table of the world model and no drawing of the street is about it. It arrives out of the world's ontology (IsOutOfOntology) with its facts kept, can be switched in like any other, and goes out again with the world when the world is exported. Blank or false for a kind of fact the platform has._ |
 | Pick Group | एक परिभाषित विशेषता। | _The group of the world's pop-up this property is listed under (the world's PickGroups table; a property an AI adds leaves it blank and is listed under Other)._ |
 | Inverse Wording | एक परिभाषित विशेषता। | _How a fact of this property reads from its object's side (attends: is attended by), for a card that lists who points at it; blank when the page does not list it from that side._ |
 | Lineage | एक परिभाषित विशेषता। | _For the world's graph: above when the subject of a stated fact of this property stands a generation above its object (is parent of), below when it stands a generation under it (is child of); blank for a property that says nothing about generations._ |
@@ -225,7 +225,7 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 | Record Kind | एक परिभाषित विशेषता। | _The word the current-record summary uses for this property's values: role, grade or school._ |
 | Record Order | एक परिभाषित विशेषता। | _Position of this property in the current-record summary._ |
 | Value Formula | एक परिभाषित विशेषता। | _A derived value: the formula that works out an individual's value of this property, in the ontology's own names: {{a value}} of the individual itself, {{a link.a value}} at the other end of one of its links, SUM, MIN, MAX({{a link.a value}}), COUNT({{a link}}), and NOW(), the world's own clock. Blank for a property whose values are stated. The platform writes it as the formulas of the world's tables (rulebook-to-ontology, reasoning.py) and carries it in OWL as erb:valueFormula; nobody states a value of it._ |
-| Is a Working | तब सत्य, जब एक खाली स्ट्रिंग। | _True for a helper value that only the world's own arithmetic reads (a unit a ride adds up, a seconds count another formula builds on): a person reading an individual's card does not need it, so the card folds it behind its "another kind of fact" row. The Dashboard and the tables still hold and show every value._ |
+| Is a Working | एक परिभाषित विशेषता। | _True for a helper value that only the world's own arithmetic reads (a unit a ride adds up, a seconds count another formula builds on): a person reading an individual's card does not need it, so the card folds it behind its "another kind of fact" row. The Dashboard and the tables still hold and show every value._ |
 | Name | उसके “label” के समान। | _Order 1. The property's wording._ |
 
 <details open>
@@ -249,7 +249,7 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 | First | एक परिभाषित विशेषता। | _The inverse property, the broader property a subproperty implies, the chain's first link, or the other property of a disjoint pair._ |
 | Second | एक परिभाषित विशेषता। | _The chain's second link._ |
 | Through | एक परिभाषित विशेषता। | _Of a chain: the class it goes through, blank for none. The chain holds only where the individual between its two links is a member of this class (OWL: the middle link is the class's own property of being itself, owl:hasSelf). The Family Fair's is riding is has turn, then is a turn on, through the class of turns that are on the ride. The class may be one the world only defines (a ClassDefinitions row), so it is not a link to Things._ |
-| Is Carried | तब सत्य, जब एक खाली स्ट्रिंग। | _TRUE for an axiom the world wrote itself (through the conversation, a page or its world file): it is written into the world's file. Blank for the platform's own axioms._ |
+| Is Carried | एक परिभाषित विशेषता। | _TRUE for an axiom the world wrote itself (through the conversation, a page or its world file): it is written into the world's file. Blank for the platform's own axioms._ |
 | Name | उसके “property axiom ID” के समान। | _Order 1. The axiom's key._ |
 
 <details open>
@@ -272,14 +272,14 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 | Meaning | एक परिभाषित विशेषता। | _What makes somebody or something one, in a sentence._ |
 | Intersection of | एक परिभाषित विशेषता। | _The classes a member must be of, comma-separated; with the restriction below, if the row has one._ |
 | On Property | एक परिभाषित विशेषता। | _The property the restriction is about._ |
-| On Inverse | तब सत्य, जब एक खाली स्ट्रिंग। | _TRUE when the property is read backwards: the facts that link TO the member (who attends it), not the member's own._ |
+| On Inverse | एक परिभाषित विशेषता। | _TRUE when the property is read backwards: the facts that link TO the member (who attends it), not the member's own._ |
 | Has Value | एक परिभाषित विशेषता। | _The restriction is a value: the member has this individual, or this literal, as the property's value._ |
 | Some Values From | एक परिभाषित विशेषता। | _The restriction is some value of a class: the member has the property to at least one member of this class (which may be a defined class)._ |
 | Min Count | एक परिभाषित विशेषता। | _The restriction is a least number: the member has the property to at least this many._ |
 | Min Count From | एक परिभाषित विशेषता। | _The least number as a setting: Table.Field, the field of a one-row table that holds it (Graphs.BigSchoolMinSize). The world's tables get a setting of the same name, so the number is a row and changing it changes no formula._ |
 | On Class | एक परिभाषित विशेषता। | _With a least or a most number: only the property's values that are of this class are counted._ |
 | Max Count | एक परिभाषित विशेषता। | _A most number, counted over the facts in hand (0: nobody). In an open world a low count concludes nothing, so a row that says this says IsClosedWorld too, and is never written as OWL._ |
-| Is Closed World | तब सत्य, जब एक खाली स्ट्रिंग। | _TRUE when the definition counts over the facts in hand, as a database does: absence is taken to mean there is none._ |
+| Is Closed World | एक परिभाषित विशेषता। | _TRUE when the definition counts over the facts in hand, as a database does: absence is taken to mean there is none._ |
 | Compare Value | एक परिभाषित विशेषता। | _A comparison of two values, with CompareOp and CompareToValue: the value property of the MEMBER that is compared (heightCm). A member has the property (OnProperty, read backwards with OnInverse) to something whose CompareToValue its CompareValue stands in CompareOp to. A blank value on either end never makes a member: an unknown height is not too short. OWL cannot compare two individuals' values, so a row that compares is never written as OWL._ |
 | Compare Op | एक परिभाषित विशेषता। | _How the member's CompareValue must compare with the other end's CompareToValue: <, <=, > or >= (too short to ride: heightCm < minHeight)._ |
 | Compare to Value | एक परिभाषित विशेषता। | _The value property of what the property links the member to that the member's CompareValue is compared with (minHeight)._ |
@@ -287,7 +287,7 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 | Switch Field | एक परिभाषित विशेषता। | _The field of the one Graphs row that says whether the pages show this class (BigSchoolIsOn). The class is computed from the facts whatever the switch says; only the pages read the switch. Blank: always shown._ |
 | Badge | एक परिभाषित विशेषता। | _The marker somebody or something of this class wears on the graph and on the street (big, bus, empty); blank for none._ |
 | Pick Group | एक परिभाषित विशेषता। | _The group of the world's panel this class is listed under (PickGroups); blank is listed under Other._ |
-| Is Carried | तब सत्य, जब एक खाली स्ट्रिंग। | _TRUE for a definition the world wrote or changed itself (through the conversation, a page or its world file): it is the world's own, kept in its versions and written into its world file, and it wins over the platform's definition of the same name. Blank for the platform's own definitions, which every world is laid with as the build has them._ |
+| Is Carried | एक परिभाषित विशेषता। | _TRUE for a definition the world wrote or changed itself (through the conversation, a page or its world file): it is the world's own, kept in its versions and written into its world file, and it wins over the platform's definition of the same name. Blank for the platform's own definitions, which every world is laid with as the build has them._ |
 | Sort Order | एक परिभाषित विशेषता। | _The order the definitions are listed in._ |
 | Name | उसके “class definition ID” के समान। | _Order 1. The definition's key._ |
 
@@ -331,7 +331,7 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 | From Pick | एक परिभाषित विशेषता। | _A rule (rule:<RuleId>), a defined class (class:<ClassDefinitionId>), a property (its PropertyId) or a class name._ |
 | Relation | एक परिभाषित विशेषता। | _produces (a rule makes a class), reads (a class reads another class or a setting), counts (a class counts the facts of a relationship), needs (it cannot work without the other)._ |
 | To Pick | एक परिभाषित विशेषता। | _The other end, named the same way; a setting is setting:<the field of the Graphs row>._ |
-| Is Required | तब सत्य, जब एक खाली स्ट्रिंग। | _TRUE when the first cannot work without the second: ticking the first switches the second on, and the second is locked while the first is ticked._ |
+| Is Required | एक परिभाषित विशेषता। | _TRUE when the first cannot work without the second: ticking the first switches the second on, and the second is locked while the first is ticked._ |
 | Name | उसके “pick link ID” के समान। | _Order 1. The connection's key._ |
 
 <details open>
@@ -355,10 +355,10 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 | Property | एक परिभाषित विशेषता। | _How the subject connects to the object._ |
 | Object Thing | एक परिभाषित विशेषता। | _The related thing, for an object or type property._ |
 | Object Value | एक परिभाषित विशेषता। | _The literal value, for a datatype property._ |
-| Is Listed | तब सत्य, जब एक खाली स्ट्रिंग। | _Shown in the page's fact list._ |
-| Is Built in | तब सत्य, जब एक खाली स्ट्रिंग। | _One of the page's teaching facts; the reader cannot remove it._ |
-| Is Detail | तब सत्य, जब एक खाली स्ट्रिंग। | _One of Donny's detail facts that Show Donny's details switches on._ |
-| Is Stated | तब सत्य, जब एक खाली स्ट्रिंग। | _The fact's checkbox._ |
+| Is Listed | एक परिभाषित विशेषता। | _Shown in the page's fact list._ |
+| Is Built in | एक परिभाषित विशेषता। | _One of the page's teaching facts; the reader cannot remove it._ |
+| Is Detail | एक परिभाषित विशेषता। | _One of Donny's detail facts that Show Donny's details switches on._ |
+| Is Stated | एक परिभाषित विशेषता। | _The fact's checkbox._ |
 | Activation Seq | एक परिभाषित विशेषता। | _When the fact was last switched on, as a running number; decides which value is current._ |
 | Sort Order | एक परिभाषित विशेषता। | _Position in the fact list; candidates follow the listed facts._ |
 | Subject Label | लिंक किए गए “subject” से लिया जाता है। | _Order 1. The subject's name._ |
@@ -603,13 +603,13 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 | Note | एक परिभाषित विशेषता। | _The note shown under the buttons after this one is pressed; blank clears it._ |
 | Sort Order | एक परिभाषित विशेषता। | _Position among the buttons._ |
 | Button Group | एक परिभाषित विशेषता। | _'subject' for the two imagined changes, 'facts' for the buttons under the fact list._ |
-| Is Primary | तब सत्य, जब एक खाली स्ट्रिंग। | _Drawn as the filled button._ |
+| Is Primary | एक परिभाषित विशेषता। | _Drawn as the filled button._ |
 | Fact Baseline | एक परिभाषित विशेषता। | _What happens to every listed fact first: keep, built-in (teaching facts on, others off), built-in-detail, all-off, activate-all (each switched on in list order), or next (the next fact on)._ |
 | Layout | एक परिभाषित विशेषता। | _The node layout the graph returns to; blank keeps the current positions._ |
-| Clears Selection | तब सत्य, जब एक खाली स्ट्रिंग। | _Clears the selected node or line._ |
-| Clears Form Message | तब सत्य, जब एक खाली स्ट्रिंग। | _Clears the Add fact form's message._ |
-| Everyone Leaves | तब सत्य, जब एक खाली स्ट्रिंग। | _Every individual leaves the world when this scenario runs (the whole cast, as Leave world did); their facts go with them. Undo brings them back._ |
-| Picks Default | तब सत्य, जब एक खाली स्ट्रिंग। | _For a template (ButtonGroup reset): whether a pick (a relationship, a rule or a defined class) with no ScenarioPicks row is on or off in it. Blank: the template does not touch the picks. A template lists only what differs from its default, so a relationship added later is in the full world and out of the others without anybody editing the others._ |
+| Clears Selection | एक परिभाषित विशेषता। | _Clears the selected node or line._ |
+| Clears Form Message | एक परिभाषित विशेषता। | _Clears the Add fact form's message._ |
+| Everyone Leaves | एक परिभाषित विशेषता। | _Every individual leaves the world when this scenario runs (the whole cast, as Leave world did); their facts go with them. Undo brings them back._ |
+| Picks Default | एक परिभाषित विशेषता। | _For a template (ButtonGroup reset): whether a pick (a relationship, a rule or a defined class) with no ScenarioPicks row is on or off in it. Blank: the template does not touch the picks. A template lists only what differs from its default, so a relationship added later is in the full world and out of the others without anybody editing the others._ |
 | Name | उसके “label” के समान। | _Order 1. The button's text._ |
 | Graph Has Facts to Add | तब सत्य, जब scenario के “graph” का “facts to add” रखता है। | _Order 7. Whether a listed fact can still be added._ |
 | Is Available | तब सत्य, जब निम्नलिखित में से कम से कम एक सही है: fact baseline “next” नहीं है या “graph has facts to add” ध्वज लगा हुआ है। | _Order 8. False only for Add next fact once every listed fact is in effect._ |
@@ -635,7 +635,7 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 | Property | एक परिभाषित विशेषता। | _The property whose facts change._ |
 | Object Key | एक परिभाषित विशेषता। | _The object thing's key or the literal value; blank for every listed value._ |
 | Action | एक परिभाषित विशेषता। | _'on' switches the fact on as the newest value; 'off' switches it off._ |
-| Adds to List | तब सत्य, जब एक खाली स्ट्रिंग। | _Adds the fact to the fact list first when it is not listed._ |
+| Adds to List | एक परिभाषित विशेषता। | _Adds the fact to the fact list first when it is not listed._ |
 | Sort Order | एक परिभाषित विशेषता। | _Order of the change within the button._ |
 | Name | उसके “scenario fact change ID” के समान। | _Order 1. The change's key._ |
 
@@ -657,7 +657,7 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 | **Scenario Rule Setting** | Rule switches a button sets. | — |
 | Scenario | एक परिभाषित विशेषता। | _The button._ |
 | Rule | एक परिभाषित विशेषता। | _The rule switch._ |
-| Is Enabled | तब सत्य, जब एक खाली स्ट्रिंग। | _The state the button puts the switch in._ |
+| Is Enabled | एक परिभाषित विशेषता। | _The state the button puts the switch in._ |
 | Name | उसके “scenario rule setting ID” के समान। | _Order 1. The setting's key._ |
 
 <details open>
@@ -679,7 +679,7 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 | Scenario | एक परिभाषित विशेषता। | _The template (a Scenarios row of ButtonGroup reset)._ |
 | Pick Kind | एक परिभाषित विशेषता। | _relationship (Pick is a Properties key), rule (a Rules key) or defined (a switch field of the Graphs row: BigSchoolIsOn...)._ |
 | Pick | एक परिभाषित विशेषता। | _The key of the pick, by its kind._ |
-| Is on | तब सत्य, जब एक खाली स्ट्रिंग। | _Whether the template has the pick on. A pick with no row here follows the template's PicksDefault._ |
+| Is on | एक परिभाषित विशेषता। | _Whether the template has the pick on. A pick with no row here follows the template's PicksDefault._ |
 | Name | उसके “scenario pick ID” के समान। | _Order 1. The row's key._ |
 
 <details open>
@@ -799,7 +799,7 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 | **Engine** | The execution engines the page can be computed by. Each is a build output of this rulebook. | — |
 | Label | एक परिभाषित विशेषता। | _The engine's name in the switcher._ |
 | Substrate | एक परिभाषित विशेषता। | _The conformance harness's name for this substrate._ |
-| Is Default | तब सत्य, जब एक खाली स्ट्रिंग। | _The engine a first visit starts on, on every tab; the header then computes every page with the engine picked there._ |
+| Is Default | एक परिभाषित विशेषता। | _The engine a first visit starts on, on every tab; the header then computes every page with the engine picked there._ |
 | Description | एक परिभाषित विशेषता। | _What computes the page on this engine._ |
 | Sort Order | एक परिभाषित विशेषता। | _Position in the switcher._ |
 | Name | उसके “label” के समान। | _Order 1. The engine's name._ |
@@ -919,8 +919,8 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 | Label | एक परिभाषित विशेषता। | _The world's name, as home offers it._ |
 | Description | एक परिभाषित विशेषता। | _What the world is, in a sentence a person reads before picking it._ |
 | File | एक परिभाषित विशेषता। | _The world file, relative to the project's worlds folder._ |
-| Is Default | तब सत्य, जब एक खाली स्ट्रिंग। | _The world a new person starts with, and the one the rulebook files hold as their version 1. Exactly one row says so._ |
-| Is Random | तब सत्य, जब एक खाली स्ट्रिंग। | _The world begins differently each time it is started: its file names a pool of people, and who is in the world and how they are related is drawn by chance._ |
+| Is Default | एक परिभाषित विशेषता। | _The world a new person starts with, and the one the rulebook files hold as their version 1. Exactly one row says so._ |
+| Is Random | एक परिभाषित विशेषता। | _The world begins differently each time it is started: its file names a pool of people, and who is in the world and how they are related is drawn by chance._ |
 | Sort Order | एक परिभाषित विशेषता। | _Position among the worlds offered._ |
 | World Type | एक परिभाषित विशेषता। | _The type of the open world the file holds: World (a world, reasoned over step by step while it is small), Administration (the platform's own catalog: visualizers, widgets, stories, engines) or Process (no street and no people as such: steps, the skills they need, which leads to which). A file that says no type is a Town._ |
 | Name | उसके “label” के समान। | _Order 1. The world's name._ |
@@ -948,7 +948,7 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 | Base Number | एक परिभाषित विशेषता। | _The version the rows were changed from when this one was saved._ |
 | Engine | एक परिभाषित विशेषता। | _The engine the world was computed by when this version was saved (an Engines row): the engine it runs on when it is opened again, unless another is picked. Blank on a version saved before this was kept: it then runs on the default engine._ |
 | World | एक परिभाषित विशेषता। | _The world this is a version of (a Worlds row), when the site keeps worlds for the people who sign in: Number then counts within that world. Blank: a version of the site's own one world._ |
-| Is Template | तब सत्य, जब एक खाली स्ट्रिंग। | _Whether this version is offered to everybody as a template to start a new world from. Only an admin marks one._ |
+| Is Template | एक परिभाषित विशेषता। | _Whether this version is offered to everybody as a template to start a new world from. Only an admin marks one._ |
 | Set Aside At | एक परिभाषित विशेषता। | _Blank while the row is a version. Set when Make v1 made a version the new version 1: the versions kept until then are set aside, not deleted, and the Versions page no longer lists them._ |
 | Rows JSON | एक परिभाषित विशेषता। | _The version's stored rows as JSON text: each table's name and its rows, stored fields only._ |
 | Name | “v”, उसके बाद number के रूप में गणना किया जाता है। | _Order 1. The version as the Versions page names it._ |
@@ -964,7 +964,7 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 | Before JSON | एक परिभाषित विशेषता। | _The row as it was, as JSON text; blank when the change added it._ |
 | After JSON | एक परिभाषित विशेषता। | _The row as it became, as JSON text; blank when the change removed it._ |
 | Row Index | एक परिभाषित विशेषता। | _Where the row stands among its table's rows, so that a row taken away comes back in its place._ |
-| Is Undone | तब सत्य, जब एक खाली स्ट्रिंग। | _True while the change is taken back (it is what Redo does again). A new change drops the ones that are taken back._ |
+| Is Undone | एक परिभाषित विशेषता। | _True while the change is taken back (it is what Redo does again). A new change drops the ones that are taken back._ |
 | Edited At | एक परिभाषित विशेषता। | _When the change was made._ |
 | Name | table name, उसके बाद एक रिक्त स्थान, उसके बाद row key के रूप में गणना किया जाता है। | _Order 1. The row as the list of edits names it._ |
 
@@ -973,8 +973,8 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 | **ERB Table** | One row per table in this rulebook, mirrored from its structure by the Sync step. Security permissions and delivery features point at these rows rather than at bare table names. | — |
 | Table Name | एक परिभाषित विशेषता। | _The rulebook table name again, kept as a plain column so it can be displayed and filtered like any other field._ |
 | Description | एक परिभाषित विशेषता। | _What this table holds. Copied from the rulebook on first sync and never overwritten afterwards, so edits made here stick._ |
-| Is Meta Table | तब सत्य, जब एक खाली स्ट्रिंग। | _True when this table exists to serve the editor or a module (an ERB table, a settings bag) rather than the domain. Set by sync._ |
-| Is Tenant Scoped | तब सत्य, जब एक खाली स्ट्रिंग। | _True when rows of this table belong to one tenant and must be filtered by tenant for every non-exempt role._ |
+| Is Meta Table | एक परिभाषित विशेषता। | _True when this table exists to serve the editor or a module (an ERB table, a settings bag) rather than the domain. Set by sync._ |
+| Is Tenant Scoped | एक परिभाषित विशेषता। | _True when rows of this table belong to one tenant and must be filtered by tenant for every non-exempt role._ |
 | Tenant Parent Table | एक परिभाषित विशेषता। | _For a tenant-scoped table with no tenant column of its own: the parent table the tenant is reached through._ |
 | Tenant Parent Field | एक परिभाषित विशेषता। | _The field on this table that points at TenantParentTable, when tenancy is inherited from a parent._ |
 | Sort Order | एक परिभाषित विशेषता। | _Display order in lists and reports._ |
@@ -986,7 +986,7 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 | Field Name | एक परिभाषित विशेषता। | _The field name as it appears in the rulebook schema._ |
 | Field Type | एक परिभाषित विशेषता। | _How the value is produced: raw, calculated, lookup, relationship or aggregation. Only raw and relationship fields are real columns on the base table._ |
 | Datatype | एक परिभाषित विशेषता। | _The rulebook datatype: string, integer, number, boolean, datetime._ |
-| Is Primary Key | तब सत्य, जब एक खाली स्ट्रिंग। | _True for the field that identifies a row of its table._ |
+| Is Primary Key | एक परिभाषित विशेषता। | _True for the field that identifies a row of its table._ |
 | Description | एक परिभाषित विशेषता। | _What this field means. Copied from the rulebook on first sync and never overwritten afterwards._ |
 
 | पद | विवरण | व्याख्यात्मक टिप्पणी |
@@ -996,8 +996,8 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 | Description | एक परिभाषित विशेषता। | _What this role is for and who typically holds it._ |
 | Default CRUD | एक परिभाषित विशेषता। | _Default permissions as any subset of the letters C, R, U and D, for example R or CRUD. Applies to every table with no override._ |
 | Default Row Filter | एक परिभाषित विशेषता। | _Default row restriction as a predicate, for example customer_email = {{email}}. Empty means every row. Overridden per table by ERBRoleTablePermissions.RowFilter._ |
-| Is Admin Equivalent | तब सत्य, जब एक खाली स्ट्रिंग। | _True for a role that bypasses every restriction and sees every table and row._ |
-| Is Tenant Exempt | तब सत्य, जब एक खाली स्ट्रिंग। | _True for a role allowed to see across tenants; tenant-scoped tables then need no row filter for it._ |
+| Is Admin Equivalent | एक परिभाषित विशेषता। | _True for a role that bypasses every restriction and sees every table and row._ |
+| Is Tenant Exempt | एक परिभाषित विशेषता। | _True for a role allowed to see across tenants; tenant-scoped tables then need no row filter for it._ |
 | Sort Order | एक परिभाषित विशेषता। | _Display order._ |
 
 <details open>
@@ -1018,7 +1018,7 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 | Display Name | एक परिभाषित विशेषता। | _Name shown in the application._ |
 | ERB Role | एक परिभाषित विशेषता। | _The role this user holds._ |
 | External User ID | एक परिभाषित विशेषता। | _The subject (sub) claim of the identity provider token, when the application resolves users by id rather than email._ |
-| Is Active | तब सत्य, जब एक खाली स्ट्रिंग। | _False disables the account without deleting its history._ |
+| Is Active | एक परिभाषित विशेषता। | _False disables the account without deleting its history._ |
 
 <details open>
 <summary>उदाहरण डेटा</summary>
@@ -1078,7 +1078,7 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 | Title | एक परिभाषित विशेषता। | _Epic name shown in the report._ |
 | Description | एक परिभाषित विशेषता। | _One line on what the epic covers, shown under its title on the proposal._ |
 | Price Adjustment | एक परिभाषित विशेषता। | _The amount the epic itself carries, plus or minus, on top of the prices of its stories: counted once whenever any of its stories is picked. An epic priced as a whole carries its price here and its stories 0. Blank is none._ |
-| Single Package | तब सत्य, जब एक खाली स्ट्रिंग। | _True sells the epic as one package: one on/off switch on the proposal, all of its stories in or none, and only its total shown. The stories keep their prices as internal bookkeeping; the epic price is their sum plus its PriceAdjustment._ |
+| Single Package | एक परिभाषित विशेषता। | _True sells the epic as one package: one on/off switch on the proposal, all of its stories in or none, and only its total shown. The stories keep their prices as internal bookkeeping; the epic price is their sum plus its PriceAdjustment._ |
 | Image URL | एक परिभाषित विशेषता। | _A picture shown with the epic on the proposal: a web address, or image:<id> for one uploaded on the proposal page._ |
 | ERB Package | एक परिभाषित विशेषता। | _The package this epic is sold as part of._ |
 | Sort Order | एक परिभाषित विशेषता। | _Display order within the package._ |
@@ -1126,7 +1126,7 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 | Title | एक परिभाषित विशेषता। | _Discipline name._ |
 | Share Percent | एक परिभाषित विशेषता। | _Percentage of every price attributed to this discipline._ |
 | Description | एक परिभाषित विशेषता। | _What this discipline covers._ |
-| Client Visible | तब सत्य, जब एक खाली स्ट्रिंग। | _False hides the discipline from the client-facing report and from the sum-to-100 check._ |
+| Client Visible | एक परिभाषित विशेषता। | _False hides the discipline from the client-facing report and from the sum-to-100 check._ |
 | Sort Order | एक परिभाषित विशेषता। | _Display order._ |
 
 <details open>
@@ -1146,12 +1146,12 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 | Title | एक परिभाषित विशेषता। | _Phase name shown in the report._ |
 | Description | एक परिभाषित विशेषता। | _One or two sentences on what the phase delivers, shown under its title on the proposal._ |
 | Price Adjustment | एक परिभाषित विशेषता। | _The amount the phase itself carries, plus or minus, on top of the prices of its stories: counted once whenever any of its stories is picked. A phase priced as a whole carries its price here and its stories 0. Blank is none. Not QuotedPrice, which only suggests story prices._ |
-| Single Package | तब सत्य, जब एक खाली स्ट्रिंग। | _True sells the phase as one package: one on/off switch on the proposal, all of its stories in or none, and only its total shown. Its stories and epics keep their prices as internal bookkeeping._ |
+| Single Package | एक परिभाषित विशेषता। | _True sells the phase as one package: one on/off switch on the proposal, all of its stories in or none, and only its total shown. Its stories and epics keep their prices as internal bookkeeping._ |
 | Image URL | एक परिभाषित विशेषता। | _A picture shown with the phase on the proposal: a web address, or image:<id> for one uploaded on the proposal page._ |
 | Quoted Price | एक परिभाषित विशेषता। | _The price quoted for this phase, in the currency of the proposal._ |
 | Duration Months | एक परिभाषित विशेषता। | _Planned duration in months._ |
 | Phase Kind | एक परिभाषित विशेषता। | _fixed-price, time-and-materials or priced-option. Drives the commercial grouping._ |
-| Is Current Bid | तब सत्य, जब एक खाली स्ट्रिंग। | _True for the single phase this document is asking for._ |
+| Is Current Bid | एक परिभाषित विशेषता। | _True for the single phase this document is asking for._ |
 
 <details open>
 <summary>उदाहरण डेटा</summary>
@@ -1175,17 +1175,17 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 | ERB Feature | एक परिभाषित विशेषता। | _The feature this story implements._ |
 | ERB Effort Class | एक परिभाषित विशेषता। | _The complexity band, chosen by what the work is._ |
 | Depends on Story | एक परिभाषित विशेषता। | _A story that must exist before this one. Drives the scope cascade; must be acyclic._ |
-| Needs New Rulebook Modelling | तब सत्य, जब एक खाली स्ट्रिंग। | _True when delivering this story requires new core modelling in the rulebook._ |
+| Needs New Rulebook Modelling | एक परिभाषित विशेषता। | _True when delivering this story requires new core modelling in the rulebook._ |
 | Spike Coverage Percent | एक परिभाषित विशेषता। | _How much of this story was prototyped before the bid, as a percentage._ |
 | Rulebook Gap Note | एक परिभाषित विशेषता। | _The note shown when the story needs new modelling._ |
 | Roadblock | एक परिभाषित विशेषता। | _When set, the story is waiting on someone outside the build._ |
-| Is in Scope | तब सत्य, जब एक खाली स्ट्रिंग। | _False when the customer left this story out of the scope they picked (the feature menu, the report scope selector). Blank counts as in scope. Deselecting a story must deselect everything that depends on it._ |
+| Is in Scope | एक परिभाषित विशेषता। | _False when the customer left this story out of the scope they picked (the feature menu, the report scope selector). Blank counts as in scope. Deselecting a story must deselect everything that depends on it._ |
 | ERB Role | एक परिभाषित विशेषता। | _The ERBRoles id of the persona this story serves. The proposal menu groups stories Role, then Epic. A plain id rather than a relationship, so Delivery works with Security off._ |
 | Price | एक परिभाषित विशेषता। | _The final price of this story, in the currency of the proposal. A stored number, never derived: an estimate may suggest it, and once it is written here it is the price._ |
 | Priority | एक परिभाषित विशेषता। | _Order of importance, 1 first. The proposal menu lists stories in this order within an epic._ |
-| Is Offered | तब सत्य, जब एक खाली स्ट्रिंग। | _False keeps the story off the proposal menu. Blank counts as offered._ |
-| Is Included by Default | तब सत्य, जब एक खाली स्ट्रिंग। | _True ticks the story when a prospect first opens the proposal (its prerequisites come with it)._ |
-| Is Required | तब सत्य, जब एक खाली स्ट्रिंग। | _True makes the story part of the base every pick must include: the prospect cannot untick it, and its prerequisites are required with it. Blank counts as optional._ |
+| Is Offered | एक परिभाषित विशेषता। | _False keeps the story off the proposal menu. Blank counts as offered._ |
+| Is Included by Default | एक परिभाषित विशेषता। | _True ticks the story when a prospect first opens the proposal (its prerequisites come with it)._ |
+| Is Required | एक परिभाषित विशेषता। | _True makes the story part of the base every pick must include: the prospect cannot untick it, and its prerequisites are required with it. Blank counts as optional._ |
 
 <details open>
 <summary>उदाहरण डेटा</summary>
@@ -1205,7 +1205,7 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 | Criterion | एक परिभाषित विशेषता। | _The testable statement._ |
 | Sort Order | एक परिभाषित विशेषता। | _The order criteria are read in._ |
 | Depends on Criterion | एक परिभाषित विशेषता। | _A criterion that must pass before this one is meaningful._ |
-| Is Accepted | तब सत्य, जब एक खाली स्ट्रिंग। | _True once the client has accepted this criterion as met._ |
+| Is Accepted | एक परिभाषित विशेषता। | _True once the client has accepted this criterion as met._ |
 | Accepted At | एक परिभाषित विशेषता। | _When IsAccepted was last set true. Cleared when the acceptance is withdrawn._ |
 | Accepted by | एक परिभाषित विशेषता। | _Who accepted it: an email address or a name. Blank when the editor does not know._ |
 
@@ -1228,7 +1228,7 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 | Body | एक परिभाषित विशेषता। | _The prose. Supports **bold**, *italic* and {placeholder} facts._ |
 | Mode | एक परिभाषित विशेषता। | _replace, append or prepend; default append._ |
 | Sort Order | एक परिभाषित विशेषता। | _Order within a section key._ |
-| Client Visible | तब सत्य, जब एक खाली स्ट्रिंग। | _False hides this row from the client-facing document._ |
+| Client Visible | एक परिभाषित विशेषता। | _False hides this row from the client-facing document._ |
 
 <details open>
 <summary>उदाहरण डेटा</summary>
@@ -1284,9 +1284,9 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 | Hourly Rate | एक परिभाषित विशेषता। | _The rate of an hourly line._ |
 | Recurrence | एक परिभाषित विशेषता। | _one-time, monthly or yearly._ |
 | Yearly Amount | एक परिभाषित विशेषता। | _For a monthly line: what it costs paid a year at a time (500 for a 50 a month line). Set, the customer chooses to pay monthly or yearly; blank, monthly only._ |
-| Is Optional | तब सत्य, जब एक खाली स्ट्रिंग। | _True lets the customer leave the line out._ |
-| Is Included by Default | तब सत्य, जब एक खाली स्ट्रिंग। | _For an optional line: true ticks it when the proposal first opens._ |
-| Is Estimate | तब सत्य, जब एक खाली स्ट्रिंग। | _True when Amount is our estimate of a price someone else sets (a licence, lab fees): shown as an estimate until their quote replaces it._ |
+| Is Optional | एक परिभाषित विशेषता। | _True lets the customer leave the line out._ |
+| Is Included by Default | एक परिभाषित विशेषता। | _For an optional line: true ticks it when the proposal first opens._ |
+| Is Estimate | एक परिभाषित विशेषता। | _True when Amount is our estimate of a price someone else sets (a licence, lab fees): shown as an estimate until their quote replaces it._ |
 | Line Group | एक परिभाषित विशेषता। | _The heading the line is listed under on the menu, such as Getting to the field or Third-party costs. Blank lists it under its kind._ |
 | Sort Order | एक परिभाषित विशेषता। | _Display order._ |
 
@@ -1304,7 +1304,7 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 | Email Address | एक परिभाषित विशेषता। | _The address the person signs in with. Matched case-blind against the email they prove._ |
 | Display Name | एक परिभाषित विशेषता। | _How the app shows this person._ |
 | App Role | एक परिभाषित विशेषता। | _What the person may do: a row of AppRoles (admin, member, ...)._ |
-| Is Active | तब सत्य, जब एक खाली स्ट्रिंग। | _False keeps the row but lets the person in no more, open sessions included._ |
+| Is Active | एक परिभाषित विशेषता। | _False keeps the row but lets the person in no more, open sessions included._ |
 | Name | उसके “display name” के समान। | _Order 1. Display label for this person._ |
 
 <details open>

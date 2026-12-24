@@ -43642,6 +43642,11 @@ effortless-open-worlds:another-kind-of-fact a effortless-open-worlds:WorldTexts 
     effortless-open-worlds:worldTextId "another-kind-of-fact" ;
     effortless-open-worlds:text "another kind of fact" .
 
+effortless-open-worlds:classes-more a effortless-open-worlds:WorldTexts ;
+    erb:key "classes-more" ;
+    effortless-open-worlds:worldTextId "classes-more" ;
+    effortless-open-worlds:text "+{n} more" .
+
 effortless-open-worlds:add-property-title a effortless-open-worlds:WorldTexts ;
     erb:key "add-property-title" ;
     effortless-open-worlds:worldTextId "add-property-title" ;

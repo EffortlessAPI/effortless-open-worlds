@@ -14,18 +14,18 @@ _Read from an ontology by ontology-to-rulebook; rulebook-to-ontology writes the 
 | **Individual** | Every individual of the ontology. | — |
 | Name | प्राथमिकता से निर्धारित: individual ID, यदि label खाली है; अन्य सभी स्थितियों में, label। | _The individual's label, or its id when it has none._ |
 | Label | एक परिभाषित विशेषता। | _Its rdfs:label._ |
-| Is Stated Bandstand | तब सत्य, जब एक खाली स्ट्रिंग। | _Stated to be a Bandstand (rdf:type)._ |
-| Is Stated Building | तब सत्य, जब एक खाली स्ट्रिंग। | _Stated to be a Building (rdf:type)._ |
-| Is Stated Person | तब सत्य, जब एक खाली स्ट्रिंग। | _Stated to be a Person (rdf:type)._ |
-| Is Stated School | तब सत्य, जब एक खाली स्ट्रिंग। | _Stated to be a School (rdf:type)._ |
-| Is Stated Student | तब सत्य, जब एक खाली स्ट्रिंग। | _Stated to be a Student (rdf:type)._ |
-| Is Stated Teacher | तब सत्य, जब एक खाली स्ट्रिंग। | _Stated to be a Teacher (rdf:type)._ |
+| Is Stated Bandstand | एक परिभाषित विशेषता। | _Stated to be a Bandstand (rdf:type)._ |
+| Is Stated Building | एक परिभाषित विशेषता। | _Stated to be a Building (rdf:type)._ |
+| Is Stated Person | एक परिभाषित विशेषता। | _Stated to be a Person (rdf:type)._ |
+| Is Stated School | एक परिभाषित विशेषता। | _Stated to be a School (rdf:type)._ |
+| Is Stated Student | एक परिभाषित विशेषता। | _Stated to be a Student (rdf:type)._ |
+| Is Stated Teacher | एक परिभाषित विशेषता। | _Stated to be a Teacher (rdf:type)._ |
 | See Also | एक परिभाषित विशेषता। | _A page about it (rdfs:seeAlso)._ |
 | Has Address | एक परिभाषित विशेषता। | _hasAddress._ |
 | Has Favorite Color | एक परिभाषित विशेषता। | _hasFavoriteColor._ |
 | Has Grade Level | एक परिभाषित विशेषता। | _hasGradeLevel._ |
 | Has Role | एक परिभाषित विशेषता। | _hasRole._ |
-| Is Juggler | तब सत्य, जब एक खाली स्ट्रिंग। | _isJuggler._ |
+| Is Juggler | एक परिभाषित विशेषता। | _isJuggler._ |
 | Reasoning | एक परिभाषित विशेषता। | _The row of Reasoning this row reads its switches from._ |
 | Bandstand Class is in | तब सत्य, जब individual के “reasoning” का “in” है। | _Whether the class Bandstand is part of the ontology._ |
 | Is Bandstand | तब सत्य, जब निम्नलिखित सभी सही हैं: “bandstand class is in” ध्वज लगा हुआ है और “stated bandstand” ध्वज लगा हुआ है। | _TRUE when this individual is a Bandstand: stated, or concluded._ |
@@ -98,8 +98,8 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 | Name | subject label, उसके बाद “ is parent of ”, उसके बाद object label के रूप में गणना किया जाता है। | _The row in words._ |
 | Subject | एक परिभाषित विशेषता। | — |
 | Object | एक परिभाषित विशेषता। | — |
-| Is Stated | तब सत्य, जब एक खाली स्ट्रिंग। | — |
-| Is Stated As Inverse | तब सत्य, जब एक खाली स्ट्रिंग। | — |
+| Is Stated | एक परिभाषित विशेषता। | — |
+| Is Stated As Inverse | एक परिभाषित विशेषता। | — |
 | Reasoning | एक परिभाषित विशेषता। | _The row of Reasoning this row reads its switches from._ |
 | Is Child of is in | तब सत्य, जब is parent of links के “reasoning” का “child of is in” है। | _Whether isChildOf is part of the ontology._ |
 | Is Parent of is in | तब सत्य, जब is parent of links के “reasoning” का “parent of is in” है। | _Whether isParentOf is part of the ontology._ |
@@ -141,7 +141,7 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 | Name | subject label, उसके बाद “ is friend of ”, उसके बाद object label के रूप में गणना किया जाता है। | _The row in words._ |
 | Subject | एक परिभाषित विशेषता। | — |
 | Object | एक परिभाषित विशेषता। | — |
-| Is Stated | तब सत्य, जब एक खाली स्ट्रिंग। | — |
+| Is Stated | एक परिभाषित विशेषता। | — |
 | Reasoning | एक परिभाषित विशेषता। | _The row of Reasoning this row reads its switches from._ |
 | Is Friend of is in | तब सत्य, जब is friend of links के “reasoning” का “friend of is in” है। | _Whether isFriendOf is part of the ontology._ |
 | Is Friend of Stated Here | तब सत्य, जब निम्नलिखित सभी सही हैं: “stated” ध्वज लगा हुआ है और “friend of is in” ध्वज लगा हुआ है। | _TRUE when this row states isFriendOf from Subject to Object._ |
@@ -175,7 +175,7 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 | Name | subject label, उसके बाद “ is spouse of ”, उसके बाद object label के रूप में गणना किया जाता है। | _The row in words._ |
 | Subject | एक परिभाषित विशेषता। | — |
 | Object | एक परिभाषित विशेषता। | — |
-| Is Stated | तब सत्य, जब एक खाली स्ट्रिंग। | — |
+| Is Stated | एक परिभाषित विशेषता। | — |
 | Reasoning | एक परिभाषित विशेषता। | _The row of Reasoning this row reads its switches from._ |
 | Is Spouse of is in | तब सत्य, जब is spouse of links के “reasoning” का “spouse of is in” है। | _Whether isSpouseOf is part of the ontology._ |
 | Is Spouse of Stated Here | तब सत्य, जब निम्नलिखित सभी सही हैं: “stated” ध्वज लगा हुआ है और “spouse of is in” ध्वज लगा हुआ है। | _TRUE when this row states isSpouseOf from Subject to Object._ |
@@ -208,7 +208,7 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 | Name | subject label, उसके बाद “ attends ”, उसके बाद object label के रूप में गणना किया जाता है। | _The row in words._ |
 | Subject | एक परिभाषित विशेषता। | — |
 | Object | एक परिभाषित विशेषता। | — |
-| Is Stated | तब सत्य, जब एक खाली स्ट्रिंग। | — |
+| Is Stated | एक परिभाषित विशेषता। | — |
 | Reasoning | एक परिभाषित विशेषता। | _The row of Reasoning this row reads its switches from._ |
 | Attends is in | तब सत्य, जब attends link के “reasoning” का “in” है। | _Whether attends is part of the ontology._ |
 | Attends Holds | तब सत्य, जब निम्नलिखित सभी सही हैं: “stated” ध्वज लगा हुआ है और “attends is in” ध्वज लगा हुआ है। | _TRUE when this row states attends from Subject to Object._ |
@@ -240,7 +240,7 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 | Name | subject label, उसके बाद “ is grandparent of ”, उसके बाद object label के रूप में गणना किया जाता है। | _The row in words._ |
 | Subject | एक परिभाषित विशेषता। | — |
 | Object | एक परिभाषित विशेषता। | — |
-| Is Stated | तब सत्य, जब एक खाली स्ट्रिंग। | — |
+| Is Stated | एक परिभाषित विशेषता। | — |
 | Reasoning | एक परिभाषित विशेषता। | _The row of Reasoning this row reads its switches from._ |
 | Is Grandparent of is in | तब सत्य, जब is grandparent of links के “reasoning” का “grandparent of is in” है। | _Whether isGrandparentOf is part of the ontology._ |
 | Is Grandparent of Stated Here | तब सत्य, जब निम्नलिखित सभी सही हैं: “stated” ध्वज लगा हुआ है और “grandparent of is in” ध्वज लगा हुआ है। | _TRUE when this row states isGrandparentOf from Subject to Object._ |
@@ -270,7 +270,7 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 | Name | subject label, उसके बाद “ is sibling of ”, उसके बाद object label के रूप में गणना किया जाता है। | _The row in words._ |
 | Subject | एक परिभाषित विशेषता। | — |
 | Object | एक परिभाषित विशेषता। | — |
-| Is Stated | तब सत्य, जब एक खाली स्ट्रिंग। | — |
+| Is Stated | एक परिभाषित विशेषता। | — |
 | Reasoning | एक परिभाषित विशेषता। | _The row of Reasoning this row reads its switches from._ |
 | Is Sibling of is in | तब सत्य, जब is sibling of links के “reasoning” का “sibling of is in” है। | _Whether isSiblingOf is part of the ontology._ |
 | Is Sibling of Stated Here | तब सत्य, जब निम्नलिखित सभी सही हैं: “stated” ध्वज लगा हुआ है और “sibling of is in” ध्वज लगा हुआ है। | _TRUE when this row states isSiblingOf from Subject to Object._ |
@@ -303,7 +303,7 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 | Name | subject label, उसके बाद “ is ancestor of ”, उसके बाद object label के रूप में गणना किया जाता है। | _The row in words._ |
 | Subject | एक परिभाषित विशेषता। | — |
 | Object | एक परिभाषित विशेषता। | — |
-| Is Stated | तब सत्य, जब एक खाली स्ट्रिंग। | — |
+| Is Stated | एक परिभाषित विशेषता। | — |
 | Reasoning | एक परिभाषित विशेषता। | _The row of Reasoning this row reads its switches from._ |
 | Is Ancestor of is in | तब सत्य, जब is ancestor of links के “reasoning” का “ancestor of is in” है। | _Whether isAncestorOf is part of the ontology._ |
 | Is Ancestor of Stated Here | तब सत्य, जब निम्नलिखित सभी सही हैं: “stated” ध्वज लगा हुआ है और “ancestor of is in” ध्वज लगा हुआ है। | _TRUE when this row states isAncestorOf from Subject to Object._ |
@@ -339,7 +339,7 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 | Name | subject label, उसके बाद “ is classmate of ”, उसके बाद object label के रूप में गणना किया जाता है। | _The row in words._ |
 | Subject | एक परिभाषित विशेषता। | — |
 | Object | एक परिभाषित विशेषता। | — |
-| Is Stated | तब सत्य, जब एक खाली स्ट्रिंग। | — |
+| Is Stated | एक परिभाषित विशेषता। | — |
 | Reasoning | एक परिभाषित विशेषता। | _The row of Reasoning this row reads its switches from._ |
 | Is Classmate of is in | तब सत्य, जब is classmate of links के “reasoning” का “classmate of is in” है। | _Whether isClassmateOf is part of the ontology._ |
 | Is Classmate of Stated Here | तब सत्य, जब निम्नलिखित सभी सही हैं: “stated” ध्वज लगा हुआ है और “classmate of is in” ध्वज लगा हुआ है। | _TRUE when this row states isClassmateOf from Subject to Object._ |
@@ -360,7 +360,7 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 | Name | subject label, उसके बाद “ plays at ”, उसके बाद object label के रूप में गणना किया जाता है। | _The row in words._ |
 | Subject | एक परिभाषित विशेषता। | — |
 | Object | एक परिभाषित विशेषता। | — |
-| Is Stated | तब सत्य, जब एक खाली स्ट्रिंग। | — |
+| Is Stated | एक परिभाषित विशेषता। | — |
 | Reasoning | एक परिभाषित विशेषता। | _The row of Reasoning this row reads its switches from._ |
 | Plays At is in | तब सत्य, जब plays at link के “reasoning” का “in” है। | _Whether playsAt is part of the ontology._ |
 | Plays At Holds | तब सत्य, जब निम्नलिखित सभी सही हैं: “stated” ध्वज लगा हुआ है और “plays at is in” ध्वज लगा हुआ है। | _TRUE when this row states playsAt from Subject to Object._ |
@@ -377,7 +377,7 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 | Name | subject label, उसके बाद “ teaches ”, उसके बाद object label के रूप में गणना किया जाता है। | _The row in words._ |
 | Subject | एक परिभाषित विशेषता। | — |
 | Object | एक परिभाषित विशेषता। | — |
-| Is Stated | तब सत्य, जब एक खाली स्ट्रिंग। | — |
+| Is Stated | एक परिभाषित विशेषता। | — |
 | Reasoning | एक परिभाषित विशेषता। | _The row of Reasoning this row reads its switches from._ |
 | Teaches is in | तब सत्य, जब teaches link के “reasoning” का “in” है। | _Whether teaches is part of the ontology._ |
 | Teaches Holds | तब सत्य, जब निम्नलिखित सभी सही हैं: “stated” ध्वज लगा हुआ है और “teaches is in” ध्वज लगा हुआ है। | _TRUE when this row states teaches from Subject to Object._ |
@@ -402,11 +402,11 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 | Inverse Label | एक परिभाषित विशेषता। | — |
 | Inverse Rdfs Label | एक परिभाषित विशेषता। | — |
 | Inverse Stated Field | एक परिभाषित विशेषता। | — |
-| Is Symmetric | तब सत्य, जब एक खाली स्ट्रिंग। | — |
-| Is Transitive | तब सत्य, जब एक खाली स्ट्रिंग। | — |
-| Is Functional | तब सत्य, जब एक खाली स्ट्रिंग। | — |
-| Is Irreflexive | तब सत्य, जब एक खाली स्ट्रिंग। | — |
-| Is Asymmetric | तब सत्य, जब एक खाली स्ट्रिंग। | — |
+| Is Symmetric | एक परिभाषित विशेषता। | — |
+| Is Transitive | एक परिभाषित विशेषता। | — |
+| Is Functional | एक परिभाषित विशेषता। | — |
+| Is Irreflexive | एक परिभाषित विशेषता। | — |
+| Is Asymmetric | एक परिभाषित विशेषता। | — |
 | Sub Property of | एक परिभाषित विशेषता। | — |
 | Disjoint With | एक परिभाषित विशेषता। | — |
 | Chain of | एक परिभाषित विशेषता। | — |
@@ -434,19 +434,19 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 | Type of | एक परिभाषित विशेषता। | — |
 | Rdfs Label | एक परिभाषित विशेषता। | — |
 | Disjoint Classes | एक परिभाषित विशेषता। | — |
-| Rows are Distinct | तब सत्य, जब एक खाली स्ट्रिंग। | — |
-| Is Functional | तब सत्य, जब एक खाली स्ट्रिंग। | — |
-| Is Symmetric | तब सत्य, जब एक खाली स्ट्रिंग। | — |
-| Is Transitive | तब सत्य, जब एक खाली स्ट्रिंग। | — |
-| Is Irreflexive | तब सत्य, जब एक खाली स्ट्रिंग। | — |
-| Is Asymmetric | तब सत्य, जब एक खाली स्ट्रिंग। | — |
+| Rows are Distinct | एक परिभाषित विशेषता। | — |
+| Is Functional | एक परिभाषित विशेषता। | — |
+| Is Symmetric | एक परिभाषित विशेषता। | — |
+| Is Transitive | एक परिभाषित विशेषता। | — |
+| Is Irreflexive | एक परिभाषित विशेषता। | — |
+| Is Asymmetric | एक परिभाषित विशेषता। | — |
 | Sub Property of | एक परिभाषित विशेषता। | — |
 | Disjoint With | एक परिभाषित विशेषता। | — |
 | Domain Class | एक परिभाषित विशेषता। | — |
 | Range Class | एक परिभाषित विशेषता। | — |
 | Intersection of | एक परिभाषित विशेषता। | — |
 | On Property | एक परिभाषित विशेषता। | — |
-| On Inverse | तब सत्य, जब एक खाली स्ट्रिंग। | — |
+| On Inverse | एक परिभाषित विशेषता। | — |
 | Has Value | एक परिभाषित विशेषता। | — |
 | Some Values From | एक परिभाषित विशेषता। | — |
 | Min Count | एक परिभाषित विशेषता। | — |
@@ -469,7 +469,7 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 | Subject | एक परिभाषित विशेषता। | — |
 | Predicate | एक परिभाषित विशेषता। | — |
 | Object | एक परिभाषित विशेषता। | — |
-| Object is Literal | तब सत्य, जब एक खाली स्ट्रिंग। | — |
+| Object is Literal | एक परिभाषित विशेषता। | — |
 | Datatype | एक परिभाषित विशेषता। | — |
 | Turtle | एक परिभाषित विशेषता। | — |
 
@@ -524,37 +524,37 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 | पद | विवरण | व्याख्यात्मक टिप्पणी |
 |------|-------------|-------------------|
 | **Reasoning** | Which rules are switched on. One row; every table reads its switches from it. | — |
-| Inverse is on | तब सत्य, जब एक खाली स्ट्रिंग। | _Inverse: a fact of a property is the fact of its inverse read the other way._ |
-| Symmetric is on | तब सत्य, जब एक खाली स्ट्रिंग। | _Symmetric: a fact of a symmetric property holds both ways._ |
-| Subproperty is on | तब सत्य, जब एक खाली स्ट्रिंग। | _Subproperty: a fact of a property is a fact of each property it is a subproperty of._ |
-| Chain is on | तब सत्य, जब एक खाली स्ट्रिंग। | _Property chain: a property follows from one link then another._ |
-| Transitive is on | तब सत्य, जब एक खाली स्ट्रिंग। | _Transitive: a transitive property holds over any number of its links._ |
-| Domain Range is on | तब सत्य, जब एक खाली स्ट्रिंग। | _Domain and range: what a property is said of, and what it links to, is of the property's classes._ |
-| Subclass is on | तब सत्य, जब एक खाली स्ट्रिंग। | _Subclass: a member of a class is a member of each class it is a kind of._ |
-| Disjoint is on | तब सत्य, जब एक खाली स्ट्रिंग। | _Disjoint: two properties, or two classes, that are disjoint and both hold are a contradiction._ |
-| Attends is in | तब सत्य, जब एक खाली स्ट्रिंग। | _Whether attends is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Is Ancestor of is in | तब सत्य, जब एक खाली स्ट्रिंग। | _Whether isAncestorOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Is Child of is in | तब सत्य, जब एक खाली स्ट्रिंग। | _Whether isChildOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Is Classmate of is in | तब सत्य, जब एक खाली स्ट्रिंग। | _Whether isClassmateOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Is Friend of is in | तब सत्य, जब एक खाली स्ट्रिंग। | _Whether isFriendOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Is Grandparent of is in | तब सत्य, जब एक खाली स्ट्रिंग। | _Whether isGrandparentOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Is Parent of is in | तब सत्य, जब एक खाली स्ट्रिंग। | _Whether isParentOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Is Sibling of is in | तब सत्य, जब एक खाली स्ट्रिंग। | _Whether isSiblingOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Is Spouse of is in | तब सत्य, जब एक खाली स्ट्रिंग। | _Whether isSpouseOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Plays At is in | तब सत्य, जब एक खाली स्ट्रिंग। | _Whether playsAt is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Teaches is in | तब सत्य, जब एक खाली स्ट्रिंग। | _Whether teaches is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Bandstand Class is in | तब सत्य, जब एक खाली स्ट्रिंग। | _Whether the class Bandstand is part of the ontology. Switched off, nobody is a Bandstand, stated or concluded._ |
-| Big School Class is in | तब सत्य, जब एक खाली स्ट्रिंग। | _Whether the class BigSchool is part of the ontology. Switched off, nobody is a BigSchool, stated or concluded._ |
-| Big School Student Class is in | तब सत्य, जब एक खाली स्ट्रिंग। | _Whether the class BigSchoolStudent is part of the ontology. Switched off, nobody is a BigSchoolStudent, stated or concluded._ |
-| Building Class is in | तब सत्य, जब एक खाली स्ट्रिंग। | _Whether the class Building is part of the ontology. Switched off, nobody is a Building, stated or concluded._ |
-| Empty Building Class is in | तब सत्य, जब एक खाली स्ट्रिंग। | _Whether the class EmptyBuilding is part of the ontology. Switched off, nobody is a EmptyBuilding, stated or concluded._ |
-| Person Class is in | तब सत्य, जब एक खाली स्ट्रिंग। | _Whether the class Person is part of the ontology. Switched off, nobody is a Person, stated or concluded._ |
-| School Class is in | तब सत्य, जब एक खाली स्ट्रिंग। | _Whether the class School is part of the ontology. Switched off, nobody is a School, stated or concluded._ |
-| Student Class is in | तब सत्य, जब एक खाली स्ट्रिंग। | _Whether the class Student is part of the ontology. Switched off, nobody is a Student, stated or concluded._ |
-| Teacher Class is in | तब सत्य, जब एक खाली स्ट्रिंग। | _Whether the class Teacher is part of the ontology. Switched off, nobody is a Teacher, stated or concluded._ |
+| Inverse is on | एक परिभाषित विशेषता। | _Inverse: a fact of a property is the fact of its inverse read the other way._ |
+| Symmetric is on | एक परिभाषित विशेषता। | _Symmetric: a fact of a symmetric property holds both ways._ |
+| Subproperty is on | एक परिभाषित विशेषता। | _Subproperty: a fact of a property is a fact of each property it is a subproperty of._ |
+| Chain is on | एक परिभाषित विशेषता। | _Property chain: a property follows from one link then another._ |
+| Transitive is on | एक परिभाषित विशेषता। | _Transitive: a transitive property holds over any number of its links._ |
+| Domain Range is on | एक परिभाषित विशेषता। | _Domain and range: what a property is said of, and what it links to, is of the property's classes._ |
+| Subclass is on | एक परिभाषित विशेषता। | _Subclass: a member of a class is a member of each class it is a kind of._ |
+| Disjoint is on | एक परिभाषित विशेषता। | _Disjoint: two properties, or two classes, that are disjoint and both hold are a contradiction._ |
+| Attends is in | एक परिभाषित विशेषता। | _Whether attends is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Is Ancestor of is in | एक परिभाषित विशेषता। | _Whether isAncestorOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Is Child of is in | एक परिभाषित विशेषता। | _Whether isChildOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Is Classmate of is in | एक परिभाषित विशेषता। | _Whether isClassmateOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Is Friend of is in | एक परिभाषित विशेषता। | _Whether isFriendOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Is Grandparent of is in | एक परिभाषित विशेषता। | _Whether isGrandparentOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Is Parent of is in | एक परिभाषित विशेषता। | _Whether isParentOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Is Sibling of is in | एक परिभाषित विशेषता। | _Whether isSiblingOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Is Spouse of is in | एक परिभाषित विशेषता। | _Whether isSpouseOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Plays At is in | एक परिभाषित विशेषता। | _Whether playsAt is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Teaches is in | एक परिभाषित विशेषता। | _Whether teaches is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Bandstand Class is in | एक परिभाषित विशेषता। | _Whether the class Bandstand is part of the ontology. Switched off, nobody is a Bandstand, stated or concluded._ |
+| Big School Class is in | एक परिभाषित विशेषता। | _Whether the class BigSchool is part of the ontology. Switched off, nobody is a BigSchool, stated or concluded._ |
+| Big School Student Class is in | एक परिभाषित विशेषता। | _Whether the class BigSchoolStudent is part of the ontology. Switched off, nobody is a BigSchoolStudent, stated or concluded._ |
+| Building Class is in | एक परिभाषित विशेषता। | _Whether the class Building is part of the ontology. Switched off, nobody is a Building, stated or concluded._ |
+| Empty Building Class is in | एक परिभाषित विशेषता। | _Whether the class EmptyBuilding is part of the ontology. Switched off, nobody is a EmptyBuilding, stated or concluded._ |
+| Person Class is in | एक परिभाषित विशेषता। | _Whether the class Person is part of the ontology. Switched off, nobody is a Person, stated or concluded._ |
+| School Class is in | एक परिभाषित विशेषता। | _Whether the class School is part of the ontology. Switched off, nobody is a School, stated or concluded._ |
+| Student Class is in | एक परिभाषित विशेषता। | _Whether the class Student is part of the ontology. Switched off, nobody is a Student, stated or concluded._ |
+| Teacher Class is in | एक परिभाषित विशेषता। | _Whether the class Teacher is part of the ontology. Switched off, nobody is a Teacher, stated or concluded._ |
 | Clock Instant | एक परिभाषित विशेषता। | _The world's clock: the time it showed when it was last set (paused, run, sped up or wound back)._ |
 | Clock Set At | एक परिभाषित विशेषता। | _The time outside the world (the engine's NOW()) when the clock was last set._ |
-| Clock is Running | तब सत्य, जब एक खाली स्ट्रिंग। | _Whether the world's clock runs. Stopped, the world's now stays at ClockInstant._ |
+| Clock is Running | एक परिभाषित विशेषता। | _Whether the world's clock runs. Stopped, the world's now stays at ClockInstant._ |
 | Clock Speed | एक परिभाषित विशेषता। | _How many of the world's seconds pass in each second outside it while the clock runs (1: as fast; 10: ten times)._ |
 | World Now | clock instant के clock set at से वर्तमान तारीख और समय तक सेकंडों की संख्या गुणा clock speed, 0 दशमलव स्थानों तक पूर्णांकित सेकंडों बाद, यदि निम्नलिखित सभी सही हैं: “clock is running” ध्वज लगा हुआ है और clock set at में कोई मान है; अन्य सभी स्थितियों में clock instant, यदि clock instant में कोई मान है; अन्य सभी स्थितियों में कोई मान नहीं के रूप में गणना किया जाता है। ⚠︎ यांत्रिक <!-- rulespeak:reword --> | _The world's now: the clock's time, and while it runs, as many of the world's seconds more as have passed outside it since it was set, times its speed. Every NOW() of a derived value reads it._ |
 | Big School Min Size | एक परिभाषित विशेषता। | _A setting: the least number that makes a BigSchool._ |
@@ -601,7 +601,7 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 
 | Inverse is on | Symmetric is on | Subproperty is on | Chain is on | Transitive is on | Domain Range is on | Subclass is on | Disjoint is on | Attends is in | Is Ancestor of is in | Is Child of is in | Is Classmate of is in | Is Friend of is in | Is Grandparent of is in | Is Parent of is in | Is Sibling of is in | Is Spouse of is in | Plays At is in | Teaches is in | Bandstand Class is in | Big School Class is in | Big School Student Class is in | Building Class is in | Empty Building Class is in | Person Class is in | School Class is in | Student Class is in | Teacher Class is in | Clock Instant | Clock Set At | Clock is Running | Clock Speed | World Now ƒ | Big School Min Size | Attends Links Conclusion Count ƒ | Attends Links Stated Count ƒ | Individuals Conclusion Count ƒ | Individuals Stated Count ƒ | Is Ancestor of Links Conclusion Count ƒ | Is Ancestor of Links Stated Count ƒ | Is Classmate of Links Conclusion Count ƒ | Is Classmate of Links Stated Count ƒ | Is Friend of Links Conclusion Count ƒ | Is Friend of Links Stated Count ƒ | Is Grandparent of Links Conclusion Count ƒ | Is Grandparent of Links Stated Count ƒ | Is Parent of Links Conclusion Count ƒ | Is Parent of Links Contradiction Count ƒ | Is Parent of Links Stated Count ƒ | Is Sibling of Links Conclusion Count ƒ | Is Sibling of Links Stated Count ƒ | Is Spouse of Links Conclusion Count ƒ | Is Spouse of Links Stated Count ƒ | Plays At Links Conclusion Count ƒ | Plays At Links Stated Count ƒ | Teaches Links Conclusion Count ƒ | Teaches Links Stated Count ƒ | Bandstand Member Count ƒ | Big School Member Count ƒ | Big School Student Member Count ƒ | Building Member Count ƒ | Empty Building Member Count ƒ | Person Member Count ƒ | School Member Count ƒ | Student Member Count ƒ | Teacher Member Count ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Violations ƒ | Is Consistent ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| true | true | true | true | true | true | true | true | true | false | true | false | true | false | true | true | true | false | false | true | true | true | true | true | true | true | true | true | 2026-12-20T12:00:00Z | 2026-12-20T12:00:00Z | true | 1 | — | 3 | 0 | 4 | 18 | 15 | 0 | 0 | 0 | 0 | 3 | 3 | 0 | 0 | 4 | 0 | 4 | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 1 | 1 | 4 | 1 | 0 | 8 | 1 | 4 | 1 | 28 | 27 | 0 | 0 | true |
+| true | true | true | true | true | true | true | true | true | false | true | false | true | false | true | true | true | false | false | true | true | true | true | true | true | true | true | true | 2026-12-20T12:00:00Z | 2026-12-20T12:00:00Z | true | 1 | 2026-12-24T03:10:27+00:00 | 3 | 0 | 4 | 18 | 15 | 0 | 0 | 0 | 0 | 3 | 3 | 0 | 0 | 4 | 0 | 4 | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 1 | 1 | 4 | 1 | 0 | 8 | 1 | 4 | 1 | 28 | 27 | 0 | 0 | true |
 
 _ƒ परिकलित स्तंभ को चिह्नित करता है।_
 
@@ -696,14 +696,14 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 | Label | एक परिभाषित विशेषता। | _The class in words._ |
 | Intersection of | एक परिभाषित विशेषता। | _The classes a member is of, all of them (comma-separated)._ |
 | On Property | एक परिभाषित विशेषता। | _The property the definition asks about._ |
-| On Inverse | तब सत्य, जब एक खाली स्ट्रिंग। | _TRUE when the property is read backwards._ |
+| On Inverse | एक परिभाषित विशेषता। | _TRUE when the property is read backwards._ |
 | Has Value | एक परिभाषित विशेषता। | _The value, or the individual, the property must have._ |
 | Some Values From | एक परिभाषित विशेषता। | _The class at least one of the property's values must be of._ |
 | Min Count | एक परिभाषित विशेषता। | _The least number of the property's values._ |
 | Min Count From | एक परिभाषित विशेषता। | _Table.Field: the field of a one-row table that holds the least number (a setting of Reasoning)._ |
 | On Class | एक परिभाषित विशेषता। | _The class the counted values must be of._ |
 | Max Count | एक परिभाषित विशेषता। | _The greatest number of the property's values (closed world only)._ |
-| Is Closed World | तब सत्य, जब एक खाली स्ट्रिंग। | _TRUE when the count is over the facts in hand: absence concludes nothing in OWL, which never says it._ |
+| Is Closed World | एक परिभाषित विशेषता। | _TRUE when the count is over the facts in hand: absence concludes nothing in OWL, which never says it._ |
 | Compare Value | एक परिभाषित विशेषता। | _A value property of the member (heightCm), compared with CompareToValue of the individual at the property's other end._ |
 | Compare Op | एक परिभाषित विशेषता। | _How the member's value must compare with the other end's: <, <=, > or >=. Never OWL, which cannot compare two values._ |
 | Compare to Value | एक परिभाषित विशेषता। | _A value property of the individual at the property's other end (minHeight)._ |

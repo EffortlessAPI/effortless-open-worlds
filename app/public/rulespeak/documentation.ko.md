@@ -23,24 +23,24 @@ _Jessica Talisman's ontology explainer, as a rulebook: the page's ten facts, fiv
 | No Conclusions Text | 정의된 속성입니다. | _Message shown when the selected facts and rules add no conclusion._ |
 | Rounds | 정의된 속성입니다. | _How many times over every rule is applied (tools/set-rounds.py writes the fields of each round and this number)._ |
 | Big School Min Size | 정의된 속성입니다. | _How many students a school needs to be a big school (the world reads it: a big school has at least this many). A setting of the world, never a line of code; the world model holds the same number in its Reasoning table._ |
-| Big School is on | 빈 문자열에 참입니다. | _The world's switch of the defined class Big school; carried to the world's Reasoning.BigSchoolIsOn as BigSchoolMinSize is, so it is part of a version._ |
-| Big School Student is on | 빈 문자열에 참입니다. | _The world's switch of the defined class At a big school; carried to the world's Reasoning.BigSchoolStudentIsOn as BigSchoolMinSize is, so it is part of a version._ |
-| Empty Building is on | 빈 문자열에 참입니다. | _The world's switch of the defined class Empty building; carried to the world's Reasoning.EmptyBuildingIsOn as BigSchoolMinSize is, so it is part of a version._ |
-| Street Friends Play is on | 빈 문자열에 참입니다. | _Whether the street draws "Friends play at the park" (the StreetFeatures row friendsPlay names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says._ |
-| Street Juggler is on | 빈 문자열에 참입니다. | _Whether the street draws "A juggler juggles" (the StreetFeatures row juggler names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says._ |
-| Street Sibling Fights is on | 빈 문자열에 참입니다. | _Whether the street draws "Siblings fight at night" (the StreetFeatures row siblingFights names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says._ |
-| Street Favorite Color is on | 빈 문자열에 참입니다. | _Whether the street draws "A favorite color rings a picture" (the StreetFeatures row favoriteColor names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says._ |
-| Street Address is on | 빈 문자열에 참입니다. | _Whether the street draws "A physical address is a house plate" (the StreetFeatures row address names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says._ |
-| Street Student Cap is on | 빈 문자열에 참입니다. | _Whether the street draws "A student wears a graduation cap" (the StreetFeatures row studentCap names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says._ |
-| Street Go to School is on | 빈 문자열에 참입니다. | _Whether the street draws "Children go to school" (the StreetFeatures row goToSchool names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says._ |
-| Street Big School is on | 빈 문자열에 참입니다. | _Whether the street draws "A big school is drawn big, with the BIG sign" (the StreetFeatures row bigSchool names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says._ |
-| Street School Bus is on | 빈 문자열에 참입니다. | _Whether the street draws "The big school's bus" (the StreetFeatures row schoolBus names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says._ |
-| Street Empty School is on | 빈 문자열에 참입니다. | _Whether the street draws "The EMPTY sign" (the StreetFeatures row emptySchool names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says._ |
+| Big School is on | 정의된 속성입니다. | _The world's switch of the defined class Big school; carried to the world's Reasoning.BigSchoolIsOn as BigSchoolMinSize is, so it is part of a version._ |
+| Big School Student is on | 정의된 속성입니다. | _The world's switch of the defined class At a big school; carried to the world's Reasoning.BigSchoolStudentIsOn as BigSchoolMinSize is, so it is part of a version._ |
+| Empty Building is on | 정의된 속성입니다. | _The world's switch of the defined class Empty building; carried to the world's Reasoning.EmptyBuildingIsOn as BigSchoolMinSize is, so it is part of a version._ |
+| Street Friends Play is on | 정의된 속성입니다. | _Whether the street draws "Friends play at the park" (the StreetFeatures row friendsPlay names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says._ |
+| Street Juggler is on | 정의된 속성입니다. | _Whether the street draws "A juggler juggles" (the StreetFeatures row juggler names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says._ |
+| Street Sibling Fights is on | 정의된 속성입니다. | _Whether the street draws "Siblings fight at night" (the StreetFeatures row siblingFights names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says._ |
+| Street Favorite Color is on | 정의된 속성입니다. | _Whether the street draws "A favorite color rings a picture" (the StreetFeatures row favoriteColor names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says._ |
+| Street Address is on | 정의된 속성입니다. | _Whether the street draws "A physical address is a house plate" (the StreetFeatures row address names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says._ |
+| Street Student Cap is on | 정의된 속성입니다. | _Whether the street draws "A student wears a graduation cap" (the StreetFeatures row studentCap names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says._ |
+| Street Go to School is on | 정의된 속성입니다. | _Whether the street draws "Children go to school" (the StreetFeatures row goToSchool names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says._ |
+| Street Big School is on | 정의된 속성입니다. | _Whether the street draws "A big school is drawn big, with the BIG sign" (the StreetFeatures row bigSchool names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says._ |
+| Street School Bus is on | 정의된 속성입니다. | _Whether the street draws "The big school's bus" (the StreetFeatures row schoolBus names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says._ |
+| Street Empty School is on | 정의된 속성입니다. | _Whether the street draws "The EMPTY sign" (the StreetFeatures row emptySchool names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says._ |
 | Street Speed | 정의된 속성입니다. | _How fast the street's day goes by: 1, 2, 4 or 10 times its own pace (a press of the street's clock). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version._ |
-| Street Note is Closed | 빈 문자열에 참입니다. | _Whether the street's yellow note (the stop's own words) is closed to its question mark. A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version._ |
+| Street Note is Closed | 정의된 속성입니다. | _Whether the street's yellow note (the stop's own words) is closed to its question mark. A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version._ |
 | Clock Instant | 정의된 속성입니다. | _The world's own clock: the time it showed when it was last set (stopped, run, sped up, wound back or on). NOW() in a derived value is the world's now, never the time outside it._ |
 | Clock Set At | 정의된 속성입니다. | _The time outside the world when the clock was last set: while it runs, the world's now is ClockInstant and as many seconds more as have passed outside since then, times ClockSpeed (the tables' Reasoning.WorldNow)._ |
-| Clock is Running | 빈 문자열에 참입니다. | _Whether the world's clock runs. Stopped, the world's time stands still at ClockInstant, and every value worked out from NOW() with it._ |
+| Clock is Running | 정의된 속성입니다. | _Whether the world's clock runs. Stopped, the world's time stands still at ClockInstant, and every value worked out from NOW() with it._ |
 | Clock Speed | 정의된 속성입니다. | _How many of the world's seconds pass in each second outside it while the clock runs (1: as fast as outside; 10: ten times as fast)._ |
 | Name | 같은 레코드의 ‘label’ 값과 같습니다. | _Order 1. Display name of the graph._ |
 | Count of Stated Facts | 해당 ‘graph’ 레코드에 연결된 모든 ‘statements’ 레코드의 총 ‘in effect unit’. | _Order 5. Facts that are switched on and in effect._ |
@@ -76,13 +76,13 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 | **Rule** | The rule switches: the five of her page, and the two this rebuild added (IsAddition). | — |
 | Label | 정의된 속성입니다. | _The rule's name on the page._ |
 | Explanation | 정의된 속성입니다. | _The rule's one-line explanation on the page._ |
-| Is Enabled | 빈 문자열에 참입니다. | _The rule's checkbox._ |
+| Is Enabled | 정의된 속성입니다. | _The rule's checkbox._ |
 | Sort Order | 정의된 속성입니다. | _Position in the rule list._ |
-| Is Addition | 빈 문자열에 참입니다. | _TRUE for a rule this rebuild added. Her page has the five where it is FALSE, and shows no other._ |
+| Is Addition | 정의된 속성입니다. | _TRUE for a rule this rebuild added. Her page has the five where it is FALSE, and shows no other._ |
 | Glyph | 정의된 속성입니다. | _The rule's mark in the world's panel and on the links it acts on (⇄ for Inverse)._ |
 | Pick Group | 정의된 속성입니다. | _The group of the world's panel the rule is ticked in (PickGroups)._ |
 | Axiom Column | 정의된 속성입니다. | _Which axiom of a property or class the rule acts on, as the platform's Schema rows name it (ERBTables and ERBFields of the world's tables: InverseLabel, IsSymmetric, ChainOf...; several are comma-separated). The panel reads from it which links a rule touches._ |
-| Is Required | 빈 문자열에 참입니다. | _TRUE when a link this rule gives its other end to cannot exist without it (is child of needs Inverse, a friend link needs Symmetric): ticking the link switches the rule on. FALSE for a rule that only adds conclusions._ |
+| Is Required | 정의된 속성입니다. | _TRUE when a link this rule gives its other end to cannot exist without it (is child of needs Inverse, a friend link needs Symmetric): ticking the link switches the rule on. FALSE for a rule that only adds conclusions._ |
 | Name | 같은 레코드의 ‘label’ 값과 같습니다. | _Order 1. The rule's name._ |
 
 <details open>
@@ -129,8 +129,8 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 | Portrait | 정의된 속성입니다. | _The portrait drawn for this thing; set when its name matches a portrait alias._ |
 | Sub Class of | 정의된 속성입니다. | _For a class: the ThingId of the broader class it is a kind of (rdfs:subClassOf). With the Subclass rule on, a member of this class is concluded to be a member of that one. Blank for an individual, and for a class that is a kind of nothing named here._ |
 | Disjoint With | 정의된 속성입니다. | _For a class: the ThingIds of the classes that share no member with it, separated by ', ' (owl:disjointWith). With the Disjoint rule on, an individual that is a member of this class and of one of those is a contradiction. Blank for an individual, and for a class that is disjoint with nothing named here._ |
-| Is Carried | 빈 문자열에 참입니다. | _For a class: a town brought it with it and the platform does not model it (a Teacher, a Courthouse). What is stated to be one is kept and shown as that; no rule but Subclass reads it and the street draws nothing for it. It goes out again with the town when the town is exported. Blank or false for the platform's own classes and for individuals._ |
-| Is Out of Ontology | 빈 문자열에 참입니다. | _For a class: it has been taken out of this world's ontology (a world that is no school has no School and no Student). Nobody is one, stated or concluded, and nothing follows from being one; the facts that say somebody is one are kept, and none of them holds. Blank (as a class added anywhere is) means it is in. Blank for individuals._ |
+| Is Carried | 정의된 속성입니다. | _For a class: a town brought it with it and the platform does not model it (a Teacher, a Courthouse). What is stated to be one is kept and shown as that; no rule but Subclass reads it and the street draws nothing for it. It goes out again with the town when the town is exported. Blank or false for the platform's own classes and for individuals._ |
+| Is Out of Ontology | 정의된 속성입니다. | _For a class: it has been taken out of this world's ontology (a world that is no school has no School and no Student). Nobody is one, stated or concluded, and nothing follows from being one; the facts that say somebody is one are kept, and none of them holds. Blank (as a class added anywhere is) means it is in. Blank for individuals._ |
 | Badge | 정의된 속성입니다. | _For a class: the marker whoever is one wears on the graph and on the street (student: a graduation cap); blank for none, and for individuals._ |
 | Portrait Name | 연결된 ‘portrait’ 레코드의 ‘display name’ 값입니다. | _Order 1. The name the portrait goes by._ |
 | Portrait Page | 연결된 ‘portrait’ 레코드에서 가져온 값입니다. | _Order 1. Where the portrait comes from._ |
@@ -206,12 +206,12 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 | Label | 정의된 속성입니다. | _The property's wording on the page._ |
 | Property Kind | 정의된 속성입니다. | _'object' links two things, 'datatype' links a thing to a value, 'type' states class membership._ |
 | Datatype | 정의된 속성입니다. | _The value's XML Schema datatype for a datatype property; blank otherwise._ |
-| Is User Addable | 빈 문자열에 참입니다. | _Offered in the page's Add fact form._ |
-| Has One Current Value | 빈 문자열에 참입니다. | _The page keeps one current value per person: switching a value on replaces the earlier one._ |
-| Is Symmetric | 빈 문자열에 참입니다. | _The symmetric rule makes this link true in both directions._ |
-| Is Transitive | 빈 문자열에 참입니다. | _The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty)._ |
-| Is Out of Ontology | 빈 문자열에 참입니다. | _The property has been taken out of this world's ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in._ |
-| Is Carried | 빈 문자열에 참입니다. | _A kind of fact a world brought with it that the platform does not model: no rule, no table of the world model and no drawing of the street is about it. It arrives out of the world's ontology (IsOutOfOntology) with its facts kept, can be switched in like any other, and goes out again with the world when the world is exported. Blank or false for a kind of fact the platform has._ |
+| Is User Addable | 정의된 속성입니다. | _Offered in the page's Add fact form._ |
+| Has One Current Value | 정의된 속성입니다. | _The page keeps one current value per person: switching a value on replaces the earlier one._ |
+| Is Symmetric | 정의된 속성입니다. | _The symmetric rule makes this link true in both directions._ |
+| Is Transitive | 정의된 속성입니다. | _The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty)._ |
+| Is Out of Ontology | 정의된 속성입니다. | _The property has been taken out of this world's ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in._ |
+| Is Carried | 정의된 속성입니다. | _A kind of fact a world brought with it that the platform does not model: no rule, no table of the world model and no drawing of the street is about it. It arrives out of the world's ontology (IsOutOfOntology) with its facts kept, can be switched in like any other, and goes out again with the world when the world is exported. Blank or false for a kind of fact the platform has._ |
 | Pick Group | 정의된 속성입니다. | _The group of the world's pop-up this property is listed under (the world's PickGroups table; a property an AI adds leaves it blank and is listed under Other)._ |
 | Inverse Wording | 정의된 속성입니다. | _How a fact of this property reads from its object's side (attends: is attended by), for a card that lists who points at it; blank when the page does not list it from that side._ |
 | Lineage | 정의된 속성입니다. | _For the world's graph: above when the subject of a stated fact of this property stands a generation above its object (is parent of), below when it stands a generation under it (is child of); blank for a property that says nothing about generations._ |
@@ -224,7 +224,7 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 | Record Kind | 정의된 속성입니다. | _The word the current-record summary uses for this property's values: role, grade or school._ |
 | Record Order | 정의된 속성입니다. | _Position of this property in the current-record summary._ |
 | Value Formula | 정의된 속성입니다. | _A derived value: the formula that works out an individual's value of this property, in the ontology's own names: {{a value}} of the individual itself, {{a link.a value}} at the other end of one of its links, SUM, MIN, MAX({{a link.a value}}), COUNT({{a link}}), and NOW(), the world's own clock. Blank for a property whose values are stated. The platform writes it as the formulas of the world's tables (rulebook-to-ontology, reasoning.py) and carries it in OWL as erb:valueFormula; nobody states a value of it._ |
-| Is a Working | 빈 문자열에 참입니다. | _True for a helper value that only the world's own arithmetic reads (a unit a ride adds up, a seconds count another formula builds on): a person reading an individual's card does not need it, so the card folds it behind its "another kind of fact" row. The Dashboard and the tables still hold and show every value._ |
+| Is a Working | 정의된 속성입니다. | _True for a helper value that only the world's own arithmetic reads (a unit a ride adds up, a seconds count another formula builds on): a person reading an individual's card does not need it, so the card folds it behind its "another kind of fact" row. The Dashboard and the tables still hold and show every value._ |
 | Name | 같은 레코드의 ‘label’ 값과 같습니다. | _Order 1. The property's wording._ |
 
 <details open>
@@ -248,7 +248,7 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 | First | 정의된 속성입니다. | _The inverse property, the broader property a subproperty implies, the chain's first link, or the other property of a disjoint pair._ |
 | Second | 정의된 속성입니다. | _The chain's second link._ |
 | Through | 정의된 속성입니다. | _Of a chain: the class it goes through, blank for none. The chain holds only where the individual between its two links is a member of this class (OWL: the middle link is the class's own property of being itself, owl:hasSelf). The Family Fair's is riding is has turn, then is a turn on, through the class of turns that are on the ride. The class may be one the world only defines (a ClassDefinitions row), so it is not a link to Things._ |
-| Is Carried | 빈 문자열에 참입니다. | _TRUE for an axiom the world wrote itself (through the conversation, a page or its world file): it is written into the world's file. Blank for the platform's own axioms._ |
+| Is Carried | 정의된 속성입니다. | _TRUE for an axiom the world wrote itself (through the conversation, a page or its world file): it is written into the world's file. Blank for the platform's own axioms._ |
 | Name | 같은 레코드의 ‘property axiom ID’ 값과 같습니다. | _Order 1. The axiom's key._ |
 
 <details open>
@@ -271,14 +271,14 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 | Meaning | 정의된 속성입니다. | _What makes somebody or something one, in a sentence._ |
 | Intersection of | 정의된 속성입니다. | _The classes a member must be of, comma-separated; with the restriction below, if the row has one._ |
 | On Property | 정의된 속성입니다. | _The property the restriction is about._ |
-| On Inverse | 빈 문자열에 참입니다. | _TRUE when the property is read backwards: the facts that link TO the member (who attends it), not the member's own._ |
+| On Inverse | 정의된 속성입니다. | _TRUE when the property is read backwards: the facts that link TO the member (who attends it), not the member's own._ |
 | Has Value | 정의된 속성입니다. | _The restriction is a value: the member has this individual, or this literal, as the property's value._ |
 | Some Values From | 정의된 속성입니다. | _The restriction is some value of a class: the member has the property to at least one member of this class (which may be a defined class)._ |
 | Min Count | 정의된 속성입니다. | _The restriction is a least number: the member has the property to at least this many._ |
 | Min Count From | 정의된 속성입니다. | _The least number as a setting: Table.Field, the field of a one-row table that holds it (Graphs.BigSchoolMinSize). The world's tables get a setting of the same name, so the number is a row and changing it changes no formula._ |
 | On Class | 정의된 속성입니다. | _With a least or a most number: only the property's values that are of this class are counted._ |
 | Max Count | 정의된 속성입니다. | _A most number, counted over the facts in hand (0: nobody). In an open world a low count concludes nothing, so a row that says this says IsClosedWorld too, and is never written as OWL._ |
-| Is Closed World | 빈 문자열에 참입니다. | _TRUE when the definition counts over the facts in hand, as a database does: absence is taken to mean there is none._ |
+| Is Closed World | 정의된 속성입니다. | _TRUE when the definition counts over the facts in hand, as a database does: absence is taken to mean there is none._ |
 | Compare Value | 정의된 속성입니다. | _A comparison of two values, with CompareOp and CompareToValue: the value property of the MEMBER that is compared (heightCm). A member has the property (OnProperty, read backwards with OnInverse) to something whose CompareToValue its CompareValue stands in CompareOp to. A blank value on either end never makes a member: an unknown height is not too short. OWL cannot compare two individuals' values, so a row that compares is never written as OWL._ |
 | Compare Op | 정의된 속성입니다. | _How the member's CompareValue must compare with the other end's CompareToValue: <, <=, > or >= (too short to ride: heightCm < minHeight)._ |
 | Compare to Value | 정의된 속성입니다. | _The value property of what the property links the member to that the member's CompareValue is compared with (minHeight)._ |
@@ -286,7 +286,7 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 | Switch Field | 정의된 속성입니다. | _The field of the one Graphs row that says whether the pages show this class (BigSchoolIsOn). The class is computed from the facts whatever the switch says; only the pages read the switch. Blank: always shown._ |
 | Badge | 정의된 속성입니다. | _The marker somebody or something of this class wears on the graph and on the street (big, bus, empty); blank for none._ |
 | Pick Group | 정의된 속성입니다. | _The group of the world's panel this class is listed under (PickGroups); blank is listed under Other._ |
-| Is Carried | 빈 문자열에 참입니다. | _TRUE for a definition the world wrote or changed itself (through the conversation, a page or its world file): it is the world's own, kept in its versions and written into its world file, and it wins over the platform's definition of the same name. Blank for the platform's own definitions, which every world is laid with as the build has them._ |
+| Is Carried | 정의된 속성입니다. | _TRUE for a definition the world wrote or changed itself (through the conversation, a page or its world file): it is the world's own, kept in its versions and written into its world file, and it wins over the platform's definition of the same name. Blank for the platform's own definitions, which every world is laid with as the build has them._ |
 | Sort Order | 정의된 속성입니다. | _The order the definitions are listed in._ |
 | Name | 같은 레코드의 ‘class definition ID’ 값과 같습니다. | _Order 1. The definition's key._ |
 
@@ -330,7 +330,7 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 | From Pick | 정의된 속성입니다. | _A rule (rule:<RuleId>), a defined class (class:<ClassDefinitionId>), a property (its PropertyId) or a class name._ |
 | Relation | 정의된 속성입니다. | _produces (a rule makes a class), reads (a class reads another class or a setting), counts (a class counts the facts of a relationship), needs (it cannot work without the other)._ |
 | To Pick | 정의된 속성입니다. | _The other end, named the same way; a setting is setting:<the field of the Graphs row>._ |
-| Is Required | 빈 문자열에 참입니다. | _TRUE when the first cannot work without the second: ticking the first switches the second on, and the second is locked while the first is ticked._ |
+| Is Required | 정의된 속성입니다. | _TRUE when the first cannot work without the second: ticking the first switches the second on, and the second is locked while the first is ticked._ |
 | Name | 같은 레코드의 ‘pick link ID’ 값과 같습니다. | _Order 1. The connection's key._ |
 
 <details open>
@@ -354,10 +354,10 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 | Property | 정의된 속성입니다. | _How the subject connects to the object._ |
 | Object Thing | 정의된 속성입니다. | _The related thing, for an object or type property._ |
 | Object Value | 정의된 속성입니다. | _The literal value, for a datatype property._ |
-| Is Listed | 빈 문자열에 참입니다. | _Shown in the page's fact list._ |
-| Is Built in | 빈 문자열에 참입니다. | _One of the page's teaching facts; the reader cannot remove it._ |
-| Is Detail | 빈 문자열에 참입니다. | _One of Donny's detail facts that Show Donny's details switches on._ |
-| Is Stated | 빈 문자열에 참입니다. | _The fact's checkbox._ |
+| Is Listed | 정의된 속성입니다. | _Shown in the page's fact list._ |
+| Is Built in | 정의된 속성입니다. | _One of the page's teaching facts; the reader cannot remove it._ |
+| Is Detail | 정의된 속성입니다. | _One of Donny's detail facts that Show Donny's details switches on._ |
+| Is Stated | 정의된 속성입니다. | _The fact's checkbox._ |
 | Activation Seq | 정의된 속성입니다. | _When the fact was last switched on, as a running number; decides which value is current._ |
 | Sort Order | 정의된 속성입니다. | _Position in the fact list; candidates follow the listed facts._ |
 | Subject Label | 연결된 ‘subject’ 레코드에서 가져온 값입니다. | _Order 1. The subject's name._ |
@@ -602,13 +602,13 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 | Note | 정의된 속성입니다. | _The note shown under the buttons after this one is pressed; blank clears it._ |
 | Sort Order | 정의된 속성입니다. | _Position among the buttons._ |
 | Button Group | 정의된 속성입니다. | _'subject' for the two imagined changes, 'facts' for the buttons under the fact list._ |
-| Is Primary | 빈 문자열에 참입니다. | _Drawn as the filled button._ |
+| Is Primary | 정의된 속성입니다. | _Drawn as the filled button._ |
 | Fact Baseline | 정의된 속성입니다. | _What happens to every listed fact first: keep, built-in (teaching facts on, others off), built-in-detail, all-off, activate-all (each switched on in list order), or next (the next fact on)._ |
 | Layout | 정의된 속성입니다. | _The node layout the graph returns to; blank keeps the current positions._ |
-| Clears Selection | 빈 문자열에 참입니다. | _Clears the selected node or line._ |
-| Clears Form Message | 빈 문자열에 참입니다. | _Clears the Add fact form's message._ |
-| Everyone Leaves | 빈 문자열에 참입니다. | _Every individual leaves the world when this scenario runs (the whole cast, as Leave world did); their facts go with them. Undo brings them back._ |
-| Picks Default | 빈 문자열에 참입니다. | _For a template (ButtonGroup reset): whether a pick (a relationship, a rule or a defined class) with no ScenarioPicks row is on or off in it. Blank: the template does not touch the picks. A template lists only what differs from its default, so a relationship added later is in the full world and out of the others without anybody editing the others._ |
+| Clears Selection | 정의된 속성입니다. | _Clears the selected node or line._ |
+| Clears Form Message | 정의된 속성입니다. | _Clears the Add fact form's message._ |
+| Everyone Leaves | 정의된 속성입니다. | _Every individual leaves the world when this scenario runs (the whole cast, as Leave world did); their facts go with them. Undo brings them back._ |
+| Picks Default | 정의된 속성입니다. | _For a template (ButtonGroup reset): whether a pick (a relationship, a rule or a defined class) with no ScenarioPicks row is on or off in it. Blank: the template does not touch the picks. A template lists only what differs from its default, so a relationship added later is in the full world and out of the others without anybody editing the others._ |
 | Name | 같은 레코드의 ‘label’ 값과 같습니다. | _Order 1. The button's text._ |
 | Graph Has Facts to Add | 연결된 ‘graph’ 레코드가 ‘facts to add’ 항목이 있는 경우에 참입니다. | _Order 7. Whether a listed fact can still be added._ |
 | Is Available | 다음 중 하나 이상에 해당하는 경우(‘fact baseline’ 값이 “next” 이외의 값인 경우 또는 ‘graph has facts to add’ 플래그가 설정된 경우)에 참입니다. | _Order 8. False only for Add next fact once every listed fact is in effect._ |
@@ -634,7 +634,7 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 | Property | 정의된 속성입니다. | _The property whose facts change._ |
 | Object Key | 정의된 속성입니다. | _The object thing's key or the literal value; blank for every listed value._ |
 | Action | 정의된 속성입니다. | _'on' switches the fact on as the newest value; 'off' switches it off._ |
-| Adds to List | 빈 문자열에 참입니다. | _Adds the fact to the fact list first when it is not listed._ |
+| Adds to List | 정의된 속성입니다. | _Adds the fact to the fact list first when it is not listed._ |
 | Sort Order | 정의된 속성입니다. | _Order of the change within the button._ |
 | Name | 같은 레코드의 ‘scenario fact change ID’ 값과 같습니다. | _Order 1. The change's key._ |
 
@@ -656,7 +656,7 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 | **Scenario Rule Setting** | Rule switches a button sets. | — |
 | Scenario | 정의된 속성입니다. | _The button._ |
 | Rule | 정의된 속성입니다. | _The rule switch._ |
-| Is Enabled | 빈 문자열에 참입니다. | _The state the button puts the switch in._ |
+| Is Enabled | 정의된 속성입니다. | _The state the button puts the switch in._ |
 | Name | 같은 레코드의 ‘scenario rule setting ID’ 값과 같습니다. | _Order 1. The setting's key._ |
 
 <details open>
@@ -678,7 +678,7 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 | Scenario | 정의된 속성입니다. | _The template (a Scenarios row of ButtonGroup reset)._ |
 | Pick Kind | 정의된 속성입니다. | _relationship (Pick is a Properties key), rule (a Rules key) or defined (a switch field of the Graphs row: BigSchoolIsOn...)._ |
 | Pick | 정의된 속성입니다. | _The key of the pick, by its kind._ |
-| Is on | 빈 문자열에 참입니다. | _Whether the template has the pick on. A pick with no row here follows the template's PicksDefault._ |
+| Is on | 정의된 속성입니다. | _Whether the template has the pick on. A pick with no row here follows the template's PicksDefault._ |
 | Name | 같은 레코드의 ‘scenario pick ID’ 값과 같습니다. | _Order 1. The row's key._ |
 
 <details open>
@@ -798,7 +798,7 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 | **Engine** | The execution engines the page can be computed by. Each is a build output of this rulebook. | — |
 | Label | 정의된 속성입니다. | _The engine's name in the switcher._ |
 | Substrate | 정의된 속성입니다. | _The conformance harness's name for this substrate._ |
-| Is Default | 빈 문자열에 참입니다. | _The engine a first visit starts on, on every tab; the header then computes every page with the engine picked there._ |
+| Is Default | 정의된 속성입니다. | _The engine a first visit starts on, on every tab; the header then computes every page with the engine picked there._ |
 | Description | 정의된 속성입니다. | _What computes the page on this engine._ |
 | Sort Order | 정의된 속성입니다. | _Position in the switcher._ |
 | Name | 같은 레코드의 ‘label’ 값과 같습니다. | _Order 1. The engine's name._ |
@@ -918,8 +918,8 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 | Label | 정의된 속성입니다. | _The world's name, as home offers it._ |
 | Description | 정의된 속성입니다. | _What the world is, in a sentence a person reads before picking it._ |
 | File | 정의된 속성입니다. | _The world file, relative to the project's worlds folder._ |
-| Is Default | 빈 문자열에 참입니다. | _The world a new person starts with, and the one the rulebook files hold as their version 1. Exactly one row says so._ |
-| Is Random | 빈 문자열에 참입니다. | _The world begins differently each time it is started: its file names a pool of people, and who is in the world and how they are related is drawn by chance._ |
+| Is Default | 정의된 속성입니다. | _The world a new person starts with, and the one the rulebook files hold as their version 1. Exactly one row says so._ |
+| Is Random | 정의된 속성입니다. | _The world begins differently each time it is started: its file names a pool of people, and who is in the world and how they are related is drawn by chance._ |
 | Sort Order | 정의된 속성입니다. | _Position among the worlds offered._ |
 | World Type | 정의된 속성입니다. | _The type of the open world the file holds: World (a world, reasoned over step by step while it is small), Administration (the platform's own catalog: visualizers, widgets, stories, engines) or Process (no street and no people as such: steps, the skills they need, which leads to which). A file that says no type is a Town._ |
 | Name | 같은 레코드의 ‘label’ 값과 같습니다. | _Order 1. The world's name._ |
@@ -947,7 +947,7 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 | Base Number | 정의된 속성입니다. | _The version the rows were changed from when this one was saved._ |
 | Engine | 정의된 속성입니다. | _The engine the world was computed by when this version was saved (an Engines row): the engine it runs on when it is opened again, unless another is picked. Blank on a version saved before this was kept: it then runs on the default engine._ |
 | World | 정의된 속성입니다. | _The world this is a version of (a Worlds row), when the site keeps worlds for the people who sign in: Number then counts within that world. Blank: a version of the site's own one world._ |
-| Is Template | 빈 문자열에 참입니다. | _Whether this version is offered to everybody as a template to start a new world from. Only an admin marks one._ |
+| Is Template | 정의된 속성입니다. | _Whether this version is offered to everybody as a template to start a new world from. Only an admin marks one._ |
 | Set Aside At | 정의된 속성입니다. | _Blank while the row is a version. Set when Make v1 made a version the new version 1: the versions kept until then are set aside, not deleted, and the Versions page no longer lists them._ |
 | Rows JSON | 정의된 속성입니다. | _The version's stored rows as JSON text: each table's name and its rows, stored fields only._ |
 | Name | 다음과 같이 계산됩니다: “v”, 이어서 ‘number’. | _Order 1. The version as the Versions page names it._ |
@@ -963,7 +963,7 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 | Before JSON | 정의된 속성입니다. | _The row as it was, as JSON text; blank when the change added it._ |
 | After JSON | 정의된 속성입니다. | _The row as it became, as JSON text; blank when the change removed it._ |
 | Row Index | 정의된 속성입니다. | _Where the row stands among its table's rows, so that a row taken away comes back in its place._ |
-| Is Undone | 빈 문자열에 참입니다. | _True while the change is taken back (it is what Redo does again). A new change drops the ones that are taken back._ |
+| Is Undone | 정의된 속성입니다. | _True while the change is taken back (it is what Redo does again). A new change drops the ones that are taken back._ |
 | Edited At | 정의된 속성입니다. | _When the change was made._ |
 | Name | 다음과 같이 계산됩니다: ‘table name’, 이어서 공백 한 칸, 이어서 ‘row key’. | _Order 1. The row as the list of edits names it._ |
 
@@ -972,8 +972,8 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 | **ERB Table** | One row per table in this rulebook, mirrored from its structure by the Sync step. Security permissions and delivery features point at these rows rather than at bare table names. | — |
 | Table Name | 정의된 속성입니다. | _The rulebook table name again, kept as a plain column so it can be displayed and filtered like any other field._ |
 | Description | 정의된 속성입니다. | _What this table holds. Copied from the rulebook on first sync and never overwritten afterwards, so edits made here stick._ |
-| Is Meta Table | 빈 문자열에 참입니다. | _True when this table exists to serve the editor or a module (an ERB table, a settings bag) rather than the domain. Set by sync._ |
-| Is Tenant Scoped | 빈 문자열에 참입니다. | _True when rows of this table belong to one tenant and must be filtered by tenant for every non-exempt role._ |
+| Is Meta Table | 정의된 속성입니다. | _True when this table exists to serve the editor or a module (an ERB table, a settings bag) rather than the domain. Set by sync._ |
+| Is Tenant Scoped | 정의된 속성입니다. | _True when rows of this table belong to one tenant and must be filtered by tenant for every non-exempt role._ |
 | Tenant Parent Table | 정의된 속성입니다. | _For a tenant-scoped table with no tenant column of its own: the parent table the tenant is reached through._ |
 | Tenant Parent Field | 정의된 속성입니다. | _The field on this table that points at TenantParentTable, when tenancy is inherited from a parent._ |
 | Sort Order | 정의된 속성입니다. | _Display order in lists and reports._ |
@@ -985,7 +985,7 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 | Field Name | 정의된 속성입니다. | _The field name as it appears in the rulebook schema._ |
 | Field Type | 정의된 속성입니다. | _How the value is produced: raw, calculated, lookup, relationship or aggregation. Only raw and relationship fields are real columns on the base table._ |
 | Datatype | 정의된 속성입니다. | _The rulebook datatype: string, integer, number, boolean, datetime._ |
-| Is Primary Key | 빈 문자열에 참입니다. | _True for the field that identifies a row of its table._ |
+| Is Primary Key | 정의된 속성입니다. | _True for the field that identifies a row of its table._ |
 | Description | 정의된 속성입니다. | _What this field means. Copied from the rulebook on first sync and never overwritten afterwards._ |
 
 | 용어 | 설명 | 부연 설명 |
@@ -995,8 +995,8 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 | Description | 정의된 속성입니다. | _What this role is for and who typically holds it._ |
 | Default CRUD | 정의된 속성입니다. | _Default permissions as any subset of the letters C, R, U and D, for example R or CRUD. Applies to every table with no override._ |
 | Default Row Filter | 정의된 속성입니다. | _Default row restriction as a predicate, for example customer_email = {{email}}. Empty means every row. Overridden per table by ERBRoleTablePermissions.RowFilter._ |
-| Is Admin Equivalent | 빈 문자열에 참입니다. | _True for a role that bypasses every restriction and sees every table and row._ |
-| Is Tenant Exempt | 빈 문자열에 참입니다. | _True for a role allowed to see across tenants; tenant-scoped tables then need no row filter for it._ |
+| Is Admin Equivalent | 정의된 속성입니다. | _True for a role that bypasses every restriction and sees every table and row._ |
+| Is Tenant Exempt | 정의된 속성입니다. | _True for a role allowed to see across tenants; tenant-scoped tables then need no row filter for it._ |
 | Sort Order | 정의된 속성입니다. | _Display order._ |
 
 <details open>
@@ -1017,7 +1017,7 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 | Display Name | 정의된 속성입니다. | _Name shown in the application._ |
 | ERB Role | 정의된 속성입니다. | _The role this user holds._ |
 | External User ID | 정의된 속성입니다. | _The subject (sub) claim of the identity provider token, when the application resolves users by id rather than email._ |
-| Is Active | 빈 문자열에 참입니다. | _False disables the account without deleting its history._ |
+| Is Active | 정의된 속성입니다. | _False disables the account without deleting its history._ |
 
 <details open>
 <summary>예시 데이터</summary>
@@ -1077,7 +1077,7 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 | Title | 정의된 속성입니다. | _Epic name shown in the report._ |
 | Description | 정의된 속성입니다. | _One line on what the epic covers, shown under its title on the proposal._ |
 | Price Adjustment | 정의된 속성입니다. | _The amount the epic itself carries, plus or minus, on top of the prices of its stories: counted once whenever any of its stories is picked. An epic priced as a whole carries its price here and its stories 0. Blank is none._ |
-| Single Package | 빈 문자열에 참입니다. | _True sells the epic as one package: one on/off switch on the proposal, all of its stories in or none, and only its total shown. The stories keep their prices as internal bookkeeping; the epic price is their sum plus its PriceAdjustment._ |
+| Single Package | 정의된 속성입니다. | _True sells the epic as one package: one on/off switch on the proposal, all of its stories in or none, and only its total shown. The stories keep their prices as internal bookkeeping; the epic price is their sum plus its PriceAdjustment._ |
 | Image URL | 정의된 속성입니다. | _A picture shown with the epic on the proposal: a web address, or image:<id> for one uploaded on the proposal page._ |
 | ERB Package | 정의된 속성입니다. | _The package this epic is sold as part of._ |
 | Sort Order | 정의된 속성입니다. | _Display order within the package._ |
@@ -1125,7 +1125,7 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 | Title | 정의된 속성입니다. | _Discipline name._ |
 | Share Percent | 정의된 속성입니다. | _Percentage of every price attributed to this discipline._ |
 | Description | 정의된 속성입니다. | _What this discipline covers._ |
-| Client Visible | 빈 문자열에 참입니다. | _False hides the discipline from the client-facing report and from the sum-to-100 check._ |
+| Client Visible | 정의된 속성입니다. | _False hides the discipline from the client-facing report and from the sum-to-100 check._ |
 | Sort Order | 정의된 속성입니다. | _Display order._ |
 
 <details open>
@@ -1145,12 +1145,12 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 | Title | 정의된 속성입니다. | _Phase name shown in the report._ |
 | Description | 정의된 속성입니다. | _One or two sentences on what the phase delivers, shown under its title on the proposal._ |
 | Price Adjustment | 정의된 속성입니다. | _The amount the phase itself carries, plus or minus, on top of the prices of its stories: counted once whenever any of its stories is picked. A phase priced as a whole carries its price here and its stories 0. Blank is none. Not QuotedPrice, which only suggests story prices._ |
-| Single Package | 빈 문자열에 참입니다. | _True sells the phase as one package: one on/off switch on the proposal, all of its stories in or none, and only its total shown. Its stories and epics keep their prices as internal bookkeeping._ |
+| Single Package | 정의된 속성입니다. | _True sells the phase as one package: one on/off switch on the proposal, all of its stories in or none, and only its total shown. Its stories and epics keep their prices as internal bookkeeping._ |
 | Image URL | 정의된 속성입니다. | _A picture shown with the phase on the proposal: a web address, or image:<id> for one uploaded on the proposal page._ |
 | Quoted Price | 정의된 속성입니다. | _The price quoted for this phase, in the currency of the proposal._ |
 | Duration Months | 정의된 속성입니다. | _Planned duration in months._ |
 | Phase Kind | 정의된 속성입니다. | _fixed-price, time-and-materials or priced-option. Drives the commercial grouping._ |
-| Is Current Bid | 빈 문자열에 참입니다. | _True for the single phase this document is asking for._ |
+| Is Current Bid | 정의된 속성입니다. | _True for the single phase this document is asking for._ |
 
 <details open>
 <summary>예시 데이터</summary>
@@ -1174,17 +1174,17 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 | ERB Feature | 정의된 속성입니다. | _The feature this story implements._ |
 | ERB Effort Class | 정의된 속성입니다. | _The complexity band, chosen by what the work is._ |
 | Depends on Story | 정의된 속성입니다. | _A story that must exist before this one. Drives the scope cascade; must be acyclic._ |
-| Needs New Rulebook Modelling | 빈 문자열에 참입니다. | _True when delivering this story requires new core modelling in the rulebook._ |
+| Needs New Rulebook Modelling | 정의된 속성입니다. | _True when delivering this story requires new core modelling in the rulebook._ |
 | Spike Coverage Percent | 정의된 속성입니다. | _How much of this story was prototyped before the bid, as a percentage._ |
 | Rulebook Gap Note | 정의된 속성입니다. | _The note shown when the story needs new modelling._ |
 | Roadblock | 정의된 속성입니다. | _When set, the story is waiting on someone outside the build._ |
-| Is in Scope | 빈 문자열에 참입니다. | _False when the customer left this story out of the scope they picked (the feature menu, the report scope selector). Blank counts as in scope. Deselecting a story must deselect everything that depends on it._ |
+| Is in Scope | 정의된 속성입니다. | _False when the customer left this story out of the scope they picked (the feature menu, the report scope selector). Blank counts as in scope. Deselecting a story must deselect everything that depends on it._ |
 | ERB Role | 정의된 속성입니다. | _The ERBRoles id of the persona this story serves. The proposal menu groups stories Role, then Epic. A plain id rather than a relationship, so Delivery works with Security off._ |
 | Price | 정의된 속성입니다. | _The final price of this story, in the currency of the proposal. A stored number, never derived: an estimate may suggest it, and once it is written here it is the price._ |
 | Priority | 정의된 속성입니다. | _Order of importance, 1 first. The proposal menu lists stories in this order within an epic._ |
-| Is Offered | 빈 문자열에 참입니다. | _False keeps the story off the proposal menu. Blank counts as offered._ |
-| Is Included by Default | 빈 문자열에 참입니다. | _True ticks the story when a prospect first opens the proposal (its prerequisites come with it)._ |
-| Is Required | 빈 문자열에 참입니다. | _True makes the story part of the base every pick must include: the prospect cannot untick it, and its prerequisites are required with it. Blank counts as optional._ |
+| Is Offered | 정의된 속성입니다. | _False keeps the story off the proposal menu. Blank counts as offered._ |
+| Is Included by Default | 정의된 속성입니다. | _True ticks the story when a prospect first opens the proposal (its prerequisites come with it)._ |
+| Is Required | 정의된 속성입니다. | _True makes the story part of the base every pick must include: the prospect cannot untick it, and its prerequisites are required with it. Blank counts as optional._ |
 
 <details open>
 <summary>예시 데이터</summary>
@@ -1204,7 +1204,7 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 | Criterion | 정의된 속성입니다. | _The testable statement._ |
 | Sort Order | 정의된 속성입니다. | _The order criteria are read in._ |
 | Depends on Criterion | 정의된 속성입니다. | _A criterion that must pass before this one is meaningful._ |
-| Is Accepted | 빈 문자열에 참입니다. | _True once the client has accepted this criterion as met._ |
+| Is Accepted | 정의된 속성입니다. | _True once the client has accepted this criterion as met._ |
 | Accepted At | 정의된 속성입니다. | _When IsAccepted was last set true. Cleared when the acceptance is withdrawn._ |
 | Accepted by | 정의된 속성입니다. | _Who accepted it: an email address or a name. Blank when the editor does not know._ |
 
@@ -1227,7 +1227,7 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 | Body | 정의된 속성입니다. | _The prose. Supports **bold**, *italic* and {placeholder} facts._ |
 | Mode | 정의된 속성입니다. | _replace, append or prepend; default append._ |
 | Sort Order | 정의된 속성입니다. | _Order within a section key._ |
-| Client Visible | 빈 문자열에 참입니다. | _False hides this row from the client-facing document._ |
+| Client Visible | 정의된 속성입니다. | _False hides this row from the client-facing document._ |
 
 <details open>
 <summary>예시 데이터</summary>
@@ -1283,9 +1283,9 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 | Hourly Rate | 정의된 속성입니다. | _The rate of an hourly line._ |
 | Recurrence | 정의된 속성입니다. | _one-time, monthly or yearly._ |
 | Yearly Amount | 정의된 속성입니다. | _For a monthly line: what it costs paid a year at a time (500 for a 50 a month line). Set, the customer chooses to pay monthly or yearly; blank, monthly only._ |
-| Is Optional | 빈 문자열에 참입니다. | _True lets the customer leave the line out._ |
-| Is Included by Default | 빈 문자열에 참입니다. | _For an optional line: true ticks it when the proposal first opens._ |
-| Is Estimate | 빈 문자열에 참입니다. | _True when Amount is our estimate of a price someone else sets (a licence, lab fees): shown as an estimate until their quote replaces it._ |
+| Is Optional | 정의된 속성입니다. | _True lets the customer leave the line out._ |
+| Is Included by Default | 정의된 속성입니다. | _For an optional line: true ticks it when the proposal first opens._ |
+| Is Estimate | 정의된 속성입니다. | _True when Amount is our estimate of a price someone else sets (a licence, lab fees): shown as an estimate until their quote replaces it._ |
 | Line Group | 정의된 속성입니다. | _The heading the line is listed under on the menu, such as Getting to the field or Third-party costs. Blank lists it under its kind._ |
 | Sort Order | 정의된 속성입니다. | _Display order._ |
 
@@ -1303,7 +1303,7 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 | Email Address | 정의된 속성입니다. | _The address the person signs in with. Matched case-blind against the email they prove._ |
 | Display Name | 정의된 속성입니다. | _How the app shows this person._ |
 | App Role | 정의된 속성입니다. | _What the person may do: a row of AppRoles (admin, member, ...)._ |
-| Is Active | 빈 문자열에 참입니다. | _False keeps the row but lets the person in no more, open sessions included._ |
+| Is Active | 정의된 속성입니다. | _False keeps the row but lets the person in no more, open sessions included._ |
 | Name | 같은 레코드의 ‘display name’ 값과 같습니다. | _Order 1. Display label for this person._ |
 
 <details open>

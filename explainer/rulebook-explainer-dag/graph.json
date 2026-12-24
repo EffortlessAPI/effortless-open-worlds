@@ -201741,6 +201741,11 @@
         "Name": "another-kind-of-fact"
       },
       {
+        "WorldTextId": "classes-more",
+        "Text": "+{n} more",
+        "Name": "classes-more"
+      },
+      {
         "WorldTextId": "add-property-title",
         "Text": "Add a property",
         "Name": "add-property-title"
@@ -201779,6 +201784,11 @@
         "WorldTextId": "add-property-done",
         "Text": "{name} is a property of the world now: every card can state it",
         "Name": "add-property-done"
+      },
+      {
+        "WorldTextId": "add-property-home-chosen",
+        "Text": "{name} is a property of {home} now: this one is stated to be several kinds of thing ({classes}), and the first of them is its home. Every card can state it",
+        "Name": "add-property-home-chosen"
       },
       {
         "WorldTextId": "add-property-formula",
@@ -203212,12 +203222,12 @@
       },
       {
         "WorldTextId": "deliveries-title",
-        "Text": "Deliveries",
+        "Text": "Delivery workflow",
         "Name": "deliveries-title"
       },
       {
         "WorldTextId": "deliveries-lede",
-        "Text": "Every delivery is a small state machine on the world's clock: on its way, due soon, past due, arrived, left. The clock moves it along, and somebody says it arrived and that it left. How soon due soon starts is the world's own value, and it is changed here.",
+        "Text": "The process every delivery follows in this kitchen: its states, and what moves a delivery from one to the next. The clock moves it on, and somebody says it arrived. A move changed here changes it for every delivery; where each delivery is right now is on the manager's board.",
         "Name": "deliveries-lede"
       },
       {
@@ -203296,6 +203306,26 @@
         "Name": "deliveries-none"
       },
       {
+        "WorldTextId": "deliveries-move-early",
+        "Text": "somebody says it arrived before its due time",
+        "Name": "deliveries-move-early"
+      },
+      {
+        "WorldTextId": "deliveries-every",
+        "Text": "Changed here, a move changes for every delivery.",
+        "Name": "deliveries-every"
+      },
+      {
+        "WorldTextId": "manager-workflow",
+        "Text": "Delivery workflow",
+        "Name": "manager-workflow"
+      },
+      {
+        "WorldTextId": "manager-workflow-title",
+        "Text": "The process every delivery follows: open it to see and change it",
+        "Name": "manager-workflow-title"
+      },
+      {
         "WorldTextId": "manager-title",
         "Text": "Service desk",
         "Name": "manager-title"
@@ -203344,6 +203374,26 @@
         "WorldTextId": "manager-risk",
         "Text": "At risk",
         "Name": "manager-risk"
+      },
+      {
+        "WorldTextId": "manager-late-dish",
+        "Text": "Late",
+        "Name": "manager-late-dish"
+      },
+      {
+        "WorldTextId": "manager-col-left",
+        "Text": "Time left",
+        "Name": "manager-col-left"
+      },
+      {
+        "WorldTextId": "manager-left-minutes",
+        "Text": "{minutes} min left",
+        "Name": "manager-left-minutes"
+      },
+      {
+        "WorldTextId": "manager-over-minutes",
+        "Text": "{minutes} min over",
+        "Name": "manager-over-minutes"
       },
       {
         "WorldTextId": "manager-call",
@@ -203429,6 +203479,61 @@
         "WorldTextId": "kitchen-late-close",
         "Text": "The van arrives",
         "Name": "kitchen-late-close"
+      },
+      {
+        "WorldTextId": "kitchen-stamp-warn",
+        "Text": "AT RISK",
+        "Name": "kitchen-stamp-warn"
+      },
+      {
+        "WorldTextId": "kitchen-stamp-late",
+        "Text": "LATE",
+        "Name": "kitchen-stamp-late"
+      },
+      {
+        "WorldTextId": "kitchen-left",
+        "Text": "{minutes} min left",
+        "Name": "kitchen-left"
+      },
+      {
+        "WorldTextId": "kitchen-over",
+        "Text": "{minutes} min over",
+        "Name": "kitchen-over"
+      },
+      {
+        "WorldTextId": "kitchen-served",
+        "Text": "served",
+        "Name": "kitchen-served"
+      },
+      {
+        "WorldTextId": "manager-served",
+        "Text": "Served",
+        "Name": "manager-served"
+      },
+      {
+        "WorldTextId": "kitchen-served-by",
+        "Text": "serve by {time}",
+        "Name": "kitchen-served-by"
+      },
+      {
+        "WorldTextId": "kitchen-ask-manager",
+        "Text": "Ask the manager",
+        "Name": "kitchen-ask-manager"
+      },
+      {
+        "WorldTextId": "kitchen-call-ring",
+        "Text": "Calling the driver",
+        "Name": "kitchen-call-ring"
+      },
+      {
+        "WorldTextId": "kitchen-call-reply",
+        "Text": "Right around the corner",
+        "Name": "kitchen-call-reply"
+      },
+      {
+        "WorldTextId": "kitchen-call-late",
+        "Text": "just a few minutes late",
+        "Name": "kitchen-call-late"
       },
       {
         "WorldTextId": "railway-title",
@@ -203727,7 +203832,7 @@
       },
       {
         "WorldTextId": "fair-too-short",
-        "Text": "Too short to ride",
+        "Text": "Too short to ride alone",
         "Name": "fair-too-short"
       },
       {
@@ -203737,7 +203842,7 @@
       },
       {
         "WorldTextId": "fair-too-short-title",
-        "Text": "{person} is too short for {ride}: the world concludes it from their height and the ride's minimum height. They wait here, off the ride.",
+        "Text": "{person} is too short to ride {ride} alone: the world concludes it from their height, the ride's minimum height, and no parent of theirs going through the height check with them. They wait here, off the ride.",
         "Name": "fair-too-short-title"
       },
       {
@@ -204426,31 +204531,6 @@
         "Name": "fair-board-rides"
       },
       {
-        "WorldTextId": "fair-board-ride",
-        "Text": "ride",
-        "Name": "fair-board-ride"
-      },
-      {
-        "WorldTextId": "fair-board-kind",
-        "Text": "what it is",
-        "Name": "fair-board-kind"
-      },
-      {
-        "WorldTextId": "fair-board-limits",
-        "Text": "height",
-        "Name": "fair-board-limits"
-      },
-      {
-        "WorldTextId": "fair-board-timings",
-        "Text": "check · ride · way out",
-        "Name": "fair-board-timings"
-      },
-      {
-        "WorldTextId": "fair-board-on-it",
-        "Text": "on it now",
-        "Name": "fair-board-on-it"
-      },
-      {
         "WorldTextId": "fair-board-person",
         "Text": "What the world knows about {person}",
         "Name": "fair-board-person"
@@ -204481,29 +204561,9 @@
         "Name": "fair-board-their-turns"
       },
       {
-        "WorldTextId": "fair-board-turn-stage",
-        "Text": "stage now",
-        "Name": "fair-board-turn-stage"
-      },
-      {
-        "WorldTextId": "fair-board-turn-times",
-        "Text": "joined · front · checked · ride ends · out",
-        "Name": "fair-board-turn-times"
-      },
-      {
-        "WorldTextId": "fair-board-turn-seconds",
-        "Text": "line · check · ride · way out · whole",
-        "Name": "fair-board-turn-seconds"
-      },
-      {
         "WorldTextId": "fair-board-stands",
         "Text": "The stands",
         "Name": "fair-board-stands"
-      },
-      {
-        "WorldTextId": "fair-board-bought",
-        "Text": "bought",
-        "Name": "fair-board-bought"
       },
       {
         "WorldTextId": "fair-board-machinery",
@@ -204529,11 +204589,6 @@
         "WorldTextId": "fair-board-rules",
         "Text": "Rules",
         "Name": "fair-board-rules"
-      },
-      {
-        "WorldTextId": "fair-board-counts",
-        "Text": "{stated} facts stated, {concluded} concluded",
-        "Name": "fair-board-counts"
       },
       {
         "WorldTextId": "fair-board-machine",
@@ -204591,24 +204646,194 @@
         "Name": "fair-board-boards"
       },
       {
-        "WorldTextId": "fair-board-board-from",
-        "Text": "in force from",
-        "Name": "fair-board-board-from"
+        "WorldTextId": "time-seconds",
+        "Text": "{n} s",
+        "Name": "time-seconds"
       },
       {
-        "WorldTextId": "fair-board-board-until",
-        "Text": "until",
-        "Name": "fair-board-board-until"
+        "WorldTextId": "time-minutes",
+        "Text": "{n} min",
+        "Name": "time-minutes"
       },
       {
-        "WorldTextId": "fair-board-board-limits",
-        "Text": "at least · at most (cm)",
-        "Name": "fair-board-board-limits"
+        "WorldTextId": "time-hours",
+        "Text": "{n} h",
+        "Name": "time-hours"
       },
       {
-        "WorldTextId": "fair-board-checked-against",
-        "Text": "checked against (cm)",
-        "Name": "fair-board-checked-against"
+        "WorldTextId": "time-ago",
+        "Text": "{d} ago",
+        "Name": "time-ago"
+      },
+      {
+        "WorldTextId": "time-in",
+        "Text": "in {d}",
+        "Name": "time-in"
+      },
+      {
+        "WorldTextId": "time-now",
+        "Text": "now",
+        "Name": "time-now"
+      },
+      {
+        "WorldTextId": "fair-board-rides-count",
+        "Text": "rides",
+        "Name": "fair-board-rides-count"
+      },
+      {
+        "WorldTextId": "fair-board-world-clock",
+        "Text": "World clock",
+        "Name": "fair-board-world-clock"
+      },
+      {
+        "WorldTextId": "fair-board-clock-running",
+        "Text": "running at {n}×",
+        "Name": "fair-board-clock-running"
+      },
+      {
+        "WorldTextId": "fair-board-clock-stopped",
+        "Text": "stopped",
+        "Name": "fair-board-clock-stopped"
+      },
+      {
+        "WorldTextId": "fair-board-cm",
+        "Text": "{n} cm",
+        "Name": "fair-board-cm"
+      },
+      {
+        "WorldTextId": "fair-board-at-least",
+        "Text": "at least {cm}",
+        "Name": "fair-board-at-least"
+      },
+      {
+        "WorldTextId": "fair-board-at-most",
+        "Text": "at most {cm}",
+        "Name": "fair-board-at-most"
+      },
+      {
+        "WorldTextId": "fair-board-no-limit",
+        "Text": "no height limit",
+        "Name": "fair-board-no-limit"
+      },
+      {
+        "WorldTextId": "fair-board-limits-now",
+        "Text": "Height limit now",
+        "Name": "fair-board-limits-now"
+      },
+      {
+        "WorldTextId": "fair-board-step-queuing",
+        "Text": "line",
+        "Name": "fair-board-step-queuing"
+      },
+      {
+        "WorldTextId": "fair-board-step-qualifying",
+        "Text": "height check",
+        "Name": "fair-board-step-qualifying"
+      },
+      {
+        "WorldTextId": "fair-board-step-riding",
+        "Text": "ride",
+        "Name": "fair-board-step-riding"
+      },
+      {
+        "WorldTextId": "fair-board-step-exiting",
+        "Text": "way out",
+        "Name": "fair-board-step-exiting"
+      },
+      {
+        "WorldTextId": "fair-board-nobody-on",
+        "Text": "nobody on it",
+        "Name": "fair-board-nobody-on"
+      },
+      {
+        "WorldTextId": "fair-board-in-its-line",
+        "Text": "in its line",
+        "Name": "fair-board-in-its-line"
+      },
+      {
+        "WorldTextId": "fair-board-board-span",
+        "Text": "from {from} until {until}",
+        "Name": "fair-board-board-span"
+      },
+      {
+        "WorldTextId": "fair-board-board-since",
+        "Text": "from {from}, no end yet",
+        "Name": "fair-board-board-since"
+      },
+      {
+        "WorldTextId": "fair-board-left",
+        "Text": "{d} left",
+        "Name": "fair-board-left"
+      },
+      {
+        "WorldTextId": "fair-board-joined",
+        "Text": "joined at {time}",
+        "Name": "fair-board-joined"
+      },
+      {
+        "WorldTextId": "fair-board-whole",
+        "Text": "whole turn",
+        "Name": "fair-board-whole"
+      },
+      {
+        "WorldTextId": "fair-board-no-turns",
+        "Text": "No turns yet.",
+        "Name": "fair-board-no-turns"
+      },
+      {
+        "WorldTextId": "fair-board-facts",
+        "Text": "Every fact about them",
+        "Name": "fair-board-facts"
+      },
+      {
+        "WorldTextId": "fair-board-concluded-count",
+        "Text": "concluded",
+        "Name": "fair-board-concluded-count"
+      },
+      {
+        "WorldTextId": "fair-story-queuing",
+        "Text": "{ahead} ahead in the line; at the front at {front}.",
+        "Name": "fair-story-queuing"
+      },
+      {
+        "WorldTextId": "fair-story-qualifying",
+        "Text": "At the height check until {checked}.",
+        "Name": "fair-story-qualifying"
+      },
+      {
+        "WorldTextId": "fair-story-riding",
+        "Text": "Boarded at {checked}; the ride ends at {ends}.",
+        "Name": "fair-story-riding"
+      },
+      {
+        "WorldTextId": "fair-story-exiting",
+        "Text": "Off the ride at {ends}; through the exit at {out}.",
+        "Name": "fair-story-exiting"
+      },
+      {
+        "WorldTextId": "fair-story-done",
+        "Text": "Boarded at {checked}, off at {ends}, through the exit at {out}.",
+        "Name": "fair-story-done"
+      },
+      {
+        "WorldTextId": "fair-story-too-short",
+        "Text": "Measured {rider} against at least {min}: too short. Turned away at {checked}.",
+        "Name": "fair-story-too-short"
+      },
+      {
+        "WorldTextId": "fair-story-too-tall",
+        "Text": "Measured {rider} against at most {max}: too tall. Turned away at {checked}.",
+        "Name": "fair-story-too-tall"
+      },
+      {
+        "WorldTextId": "fair-story-measured",
+        "Text": " Measured {rider}, the board said at least {min}.",
+        "Name": "fair-story-measured"
+      },
+      {
+        "WorldTextId": "fair-story-measured-both",
+        "Text": " Measured {rider}, the board said at least {min} and at most {max}.",
+        "Name": "fair-story-measured-both"
       }
     ]
   },

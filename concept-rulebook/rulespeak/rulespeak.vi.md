@@ -17,8 +17,8 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 | Portrait | Thuộc tính đã được định nghĩa. | _The portrait drawn for this thing; set when its name matches a portrait alias._ |
 | Sub Class of | Thuộc tính đã được định nghĩa. | _For a class: the ThingId of the broader class it is a kind of (rdfs:subClassOf). With the Subclass rule on, a member of this class is concluded to be a member of that one. Blank for an individual, and for a class that is a kind of nothing named here._ |
 | Disjoint With | Thuộc tính đã được định nghĩa. | _For a class: the ThingIds of the classes that share no member with it, separated by ', ' (owl:disjointWith). With the Disjoint rule on, an individual that is a member of this class and of one of those is a contradiction. Blank for an individual, and for a class that is disjoint with nothing named here._ |
-| Is Carried | Đúng khi chuỗi rỗng. | _For a class: a town brought it with it and the platform does not model it (a Teacher, a Courthouse). What is stated to be one is kept and shown as that; no rule but Subclass reads it and the street draws nothing for it. It goes out again with the town when the town is exported. Blank or false for the platform's own classes and for individuals._ |
-| Is Out of Ontology | Đúng khi chuỗi rỗng. | _For a class: it has been taken out of this world's ontology (a world that is no school has no School and no Student). Nobody is one, stated or concluded, and nothing follows from being one; the facts that say somebody is one are kept, and none of them holds. Blank (as a class added anywhere is) means it is in. Blank for individuals._ |
+| Is Carried | Thuộc tính đã được định nghĩa. | _For a class: a town brought it with it and the platform does not model it (a Teacher, a Courthouse). What is stated to be one is kept and shown as that; no rule but Subclass reads it and the street draws nothing for it. It goes out again with the town when the town is exported. Blank or false for the platform's own classes and for individuals._ |
+| Is Out of Ontology | Thuộc tính đã được định nghĩa. | _For a class: it has been taken out of this world's ontology (a world that is no school has no School and no Student). Nobody is one, stated or concluded, and nothing follows from being one; the facts that say somebody is one are kept, and none of them holds. Blank (as a class added anywhere is) means it is in. Blank for individuals._ |
 | Badge | Thuộc tính đã được định nghĩa. | _For a class: the marker whoever is one wears on the graph and on the street (student: a graduation cap); blank for none, and for individuals._ |
 
 <details open>
@@ -36,10 +36,10 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 |------|-------------|-------------------|
 | **Person** | The class Person: one row per individual that belongs to it. Its label and place are its ERBTables row. | — |
 | Thing | Thuộc tính đã được định nghĩa. | _The individual's row in Things._ |
-| Is Asserted | Đúng khi chuỗi rỗng. | _True when a fact states it is a Person. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand._ |
+| Is Asserted | Thuộc tính đã được định nghĩa. | _True when a fact states it is a Person. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand._ |
 | has Favorite Color | Thuộc tính đã được định nghĩa. | _has favorite color: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
 | has Address | Thuộc tính đã được định nghĩa. | _has address: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
-| is Juggler | Đúng khi chuỗi rỗng. | _is juggler: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
+| is Juggler | Thuộc tính đã được định nghĩa. | _is juggler: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
 
 <details open>
 <summary>Dữ liệu mẫu</summary>
@@ -56,13 +56,13 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 |------|-------------|-------------------|
 | **Building** | The class Building: one row per individual that belongs to it. Its label and place are its ERBTables row. | — |
 | Thing | Thuộc tính đã được định nghĩa. | _The individual's row in Things._ |
-| Is Asserted | Đúng khi chuỗi rỗng. | _True when a fact states it is a Building. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand._ |
+| Is Asserted | Thuộc tính đã được định nghĩa. | _True when a fact states it is a Building. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand._ |
 
 | Thuật ngữ | Mô tả | Ghi chú diễn giải |
 |------|-------------|-------------------|
 | **School** | The class School: one row per individual that belongs to it. Its label and place are its ERBTables row. | — |
 | Thing | Thuộc tính đã được định nghĩa. | _The individual's row in Things._ |
-| Is Asserted | Đúng khi chuỗi rỗng. | _True when a fact states it is a School. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand._ |
+| Is Asserted | Thuộc tính đã được định nghĩa. | _True when a fact states it is a School. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand._ |
 
 <details open>
 <summary>Dữ liệu mẫu</summary>
@@ -77,7 +77,7 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 |------|-------------|-------------------|
 | **Student** | The class Student: one row per individual that belongs to it. Its label and place are its ERBTables row. | — |
 | Thing | Thuộc tính đã được định nghĩa. | _The individual's row in Things._ |
-| Is Asserted | Đúng khi chuỗi rỗng. | _True when a fact states it is a Student. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand._ |
+| Is Asserted | Thuộc tính đã được định nghĩa. | _True when a fact states it is a Student. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand._ |
 | has Grade Level | Thuộc tính đã được định nghĩa. | _has grade level: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
 | has Role | Thuộc tính đã được định nghĩa. | _has role: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
 
@@ -96,7 +96,7 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 |------|-------------|-------------------|
 | **Teacher** | The class Teacher: one row per individual that belongs to it. Its label and place are its ERBTables row. | — |
 | Thing | Thuộc tính đã được định nghĩa. | _The individual's row in Things._ |
-| Is Asserted | Đúng khi chuỗi rỗng. | _True when a fact states it is a Teacher. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand._ |
+| Is Asserted | Thuộc tính đã được định nghĩa. | _True when a fact states it is a Teacher. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand._ |
 
 <details open>
 <summary>Dữ liệu mẫu</summary>
@@ -111,7 +111,7 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 |------|-------------|-------------------|
 | **Bandstand** | The class Bandstand: one row per individual that belongs to it. Its label and place are its ERBTables row. | — |
 | Thing | Thuộc tính đã được định nghĩa. | _The individual's row in Things._ |
-| Is Asserted | Đúng khi chuỗi rỗng. | _True when a fact states it is a Bandstand. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand._ |
+| Is Asserted | Thuộc tính đã được định nghĩa. | _True when a fact states it is a Bandstand. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand._ |
 
 <details open>
 <summary>Dữ liệu mẫu</summary>
@@ -215,8 +215,8 @@ _ƒ đánh dấu cột được tính._
 | **ERB Table** | One row per table of this rulebook (the platform's Schema module), and on it what the table's structure does not say. A class: its label and its place in the cast. A property that is a table: its label, its wording on the page, whether it is symmetric or transitive, and its inverse, subproperty, chain and disjoint axioms. What a table IS is read from its fields: Thing and IsAsserted make a class; Subject with Object or Value make a property, whose domain and range are the tables they link to. | — |
 | Table Name | Thuộc tính đã được định nghĩa. | _The table's name again, as a plain column._ |
 | Description | Thuộc tính đã được định nghĩa. | _What the table holds. Follows the table._ |
-| Is Meta Table | Đúng khi chuỗi rỗng. | _True for a table that serves the rulebook itself (ERBTables, ERBFields) and not the ontology._ |
-| Is Tenant Scoped | Đúng khi chuỗi rỗng. | _The Schema module's: rows belong to one tenant. Not used by the ontology._ |
+| Is Meta Table | Thuộc tính đã được định nghĩa. | _True for a table that serves the rulebook itself (ERBTables, ERBFields) and not the ontology._ |
+| Is Tenant Scoped | Thuộc tính đã được định nghĩa. | _The Schema module's: rows belong to one tenant. Not used by the ontology._ |
 | Tenant Parent Table | Thuộc tính đã được định nghĩa. | _The Schema module's: the table tenancy is reached through. Not used by the ontology._ |
 | Tenant Parent Field | Thuộc tính đã được định nghĩa. | _The Schema module's: the field that points at TenantParentTable. Not used by the ontology._ |
 | Sort Order | Thuộc tính đã được định nghĩa. | _Display order. For a class: Position in the cast. For a property: Position in the Add fact form's property list._ |
@@ -224,12 +224,12 @@ _ƒ đánh dấu cột được tính._
 | Portrait | Thuộc tính đã được định nghĩa. | _For a class: The portrait drawn for this thing; set when its name matches a portrait alias._ |
 | Sub Class of | Thuộc tính đã được định nghĩa. | _For a class: For a class: the ThingId of the broader class it is a kind of (rdfs:subClassOf). With the Subclass rule on, a member of this class is concluded to be a member of that one. Blank for an individual, and for a class that is a kind of nothing named here._ |
 | Disjoint With | Thuộc tính đã được định nghĩa. | _For a class: For a class: the ThingIds of the classes that share no member with it, separated by ', ' (owl:disjointWith). With the Disjoint rule on, an individual that is a member of this class and of one of those is a contradiction. Blank for an individual, and for a class that is disjoint with nothing named here._ |
-| Is Carried | Đúng khi chuỗi rỗng. | _For a class: For a class: a town brought it with it and the platform does not model it (a Teacher, a Courthouse). What is stated to be one is kept and shown as that; no rule but Subclass reads it and the street draws nothing for it. It goes out again with the town when the town is exported. Blank or false for the platform's own classes and for individuals. For a property: A kind of fact a world brought with it that the platform does not model: no rule, no table of the world model and no drawing of the street is about it. It arrives out of the world's ontology (IsOutOfOntology) with its facts kept, can be switched in like any other, and goes out again with the world when the world is exported. Blank or false for a kind of fact the platform has._ |
-| Is Out of Ontology | Đúng khi chuỗi rỗng. | _For a class: For a class: it has been taken out of this world's ontology (a world that is no school has no School and no Student). Nobody is one, stated or concluded, and nothing follows from being one; the facts that say somebody is one are kept, and none of them holds. Blank (as a class added anywhere is) means it is in. Blank for individuals. For a property: The property has been taken out of this world's ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in._ |
+| Is Carried | Thuộc tính đã được định nghĩa. | _For a class: For a class: a town brought it with it and the platform does not model it (a Teacher, a Courthouse). What is stated to be one is kept and shown as that; no rule but Subclass reads it and the street draws nothing for it. It goes out again with the town when the town is exported. Blank or false for the platform's own classes and for individuals. For a property: A kind of fact a world brought with it that the platform does not model: no rule, no table of the world model and no drawing of the street is about it. It arrives out of the world's ontology (IsOutOfOntology) with its facts kept, can be switched in like any other, and goes out again with the world when the world is exported. Blank or false for a kind of fact the platform has._ |
+| Is Out of Ontology | Thuộc tính đã được định nghĩa. | _For a class: For a class: it has been taken out of this world's ontology (a world that is no school has no School and no Student). Nobody is one, stated or concluded, and nothing follows from being one; the facts that say somebody is one are kept, and none of them holds. Blank (as a class added anywhere is) means it is in. Blank for individuals. For a property: The property has been taken out of this world's ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in._ |
 | Badge | Thuộc tính đã được định nghĩa. | _For a class: For a class: the marker whoever is one wears on the graph and on the street (student: a graduation cap); blank for none, and for individuals._ |
-| Is User Addable | Đúng khi chuỗi rỗng. | _For a property: Offered in the page's Add fact form._ |
-| Is Symmetric | Đúng khi chuỗi rỗng. | _For a property: The symmetric rule makes this link true in both directions._ |
-| Is Transitive | Đúng khi chuỗi rỗng. | _For a property: The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty)._ |
+| Is User Addable | Thuộc tính đã được định nghĩa. | _For a property: Offered in the page's Add fact form._ |
+| Is Symmetric | Thuộc tính đã được định nghĩa. | _For a property: The symmetric rule makes this link true in both directions._ |
+| Is Transitive | Thuộc tính đã được định nghĩa. | _For a property: The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty)._ |
 | Pick Group | Thuộc tính đã được định nghĩa. | _For a property: The group of the world's pop-up this property is listed under (the world's PickGroups table; a property an AI adds leaves it blank and is listed under Other)._ |
 | Inverse Wording | Thuộc tính đã được định nghĩa. | _For a property: How a fact of this property reads from its object's side (attends: is attended by), for a card that lists who points at it; blank when the page does not list it from that side._ |
 | Lineage | Thuộc tính đã được định nghĩa. | _For a property: For the world's graph: above when the subject of a stated fact of this property stands a generation above its object (is parent of), below when it stands a generation under it (is child of); blank for a property that says nothing about generations._ |
@@ -239,7 +239,7 @@ _ƒ đánh dấu cột được tính._
 | Record Kind | Thuộc tính đã được định nghĩa. | _For a property: The word the current-record summary uses for this property's values: role, grade or school._ |
 | Record Order | Thuộc tính đã được định nghĩa. | _For a property: Position of this property in the current-record summary._ |
 | Value Formula | Thuộc tính đã được định nghĩa. | _For a property: A derived value: the formula that works out an individual's value of this property, in the ontology's own names: {{a value}} of the individual itself, {{a link.a value}} at the other end of one of its links, SUM, MIN, MAX({{a link.a value}}), COUNT({{a link}}), and NOW(), the world's own clock. Blank for a property whose values are stated. The platform writes it as the formulas of the world's tables (rulebook-to-ontology, reasoning.py) and carries it in OWL as erb:valueFormula; nobody states a value of it._ |
-| Is a Working | Đúng khi chuỗi rỗng. | _For a property: True for a helper value that only the world's own arithmetic reads (a unit a ride adds up, a seconds count another formula builds on): a person reading an individual's card does not need it, so the card folds it behind its "another kind of fact" row. The Dashboard and the tables still hold and show every value._ |
+| Is a Working | Thuộc tính đã được định nghĩa. | _For a property: True for a helper value that only the world's own arithmetic reads (a unit a ride adds up, a seconds count another formula builds on): a person reading an individual's card does not need it, so the card folds it behind its "another kind of fact" row. The Dashboard and the tables still hold and show every value._ |
 | Inverse of | Thuộc tính đã được định nghĩa. | _The property that reads this one backwards (OWL inverseOf): when A has this link to B, the inverse rule concludes that B has that one to A. Names a property: a property's table, or a column that is a property._ |
 | Sub Property of | Thuộc tính đã được định nghĩa. | _The broader properties this one implies (RDFS subPropertyOf): when A has this link to B, the subproperty rule concludes that A has each of those to B. Several are separated by ', '._ |
 | Chain First | Thuộc tính đã được định nghĩa. | _With ChainSecond, the property chain that concludes this property (OWL propertyChainAxiom): a ChainFirst link followed by a ChainSecond link._ |
@@ -263,14 +263,14 @@ _ƒ đánh dấu cột được tính._
 | Field Name | Thuộc tính đã được định nghĩa. | _The field's name. For a column that is a property: the property's id._ |
 | Field Type | Thuộc tính đã được định nghĩa. | _raw or relationship. Follows the field._ |
 | Datatype | Thuộc tính đã được định nghĩa. | _The rulebook datatype. Follows the field._ |
-| Is Primary Key | Đúng khi chuỗi rỗng. | _True for the field that identifies a row of its table._ |
+| Is Primary Key | Thuộc tính đã được định nghĩa. | _True for the field that identifies a row of its table._ |
 | Description | Thuộc tính đã được định nghĩa. | _What the field means. Follows the field._ |
 | Label | Thuộc tính đã được định nghĩa. | _For a property: The property's wording on the page._ |
-| Is User Addable | Đúng khi chuỗi rỗng. | _For a property: Offered in the page's Add fact form._ |
-| Is Symmetric | Đúng khi chuỗi rỗng. | _For a property: The symmetric rule makes this link true in both directions._ |
-| Is Transitive | Đúng khi chuỗi rỗng. | _For a property: The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty)._ |
-| Is Out of Ontology | Đúng khi chuỗi rỗng. | _For a property: The property has been taken out of this world's ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in._ |
-| Is Carried | Đúng khi chuỗi rỗng. | _For a property: A kind of fact a world brought with it that the platform does not model: no rule, no table of the world model and no drawing of the street is about it. It arrives out of the world's ontology (IsOutOfOntology) with its facts kept, can be switched in like any other, and goes out again with the world when the world is exported. Blank or false for a kind of fact the platform has._ |
+| Is User Addable | Thuộc tính đã được định nghĩa. | _For a property: Offered in the page's Add fact form._ |
+| Is Symmetric | Thuộc tính đã được định nghĩa. | _For a property: The symmetric rule makes this link true in both directions._ |
+| Is Transitive | Thuộc tính đã được định nghĩa. | _For a property: The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty)._ |
+| Is Out of Ontology | Thuộc tính đã được định nghĩa. | _For a property: The property has been taken out of this world's ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in._ |
+| Is Carried | Thuộc tính đã được định nghĩa. | _For a property: A kind of fact a world brought with it that the platform does not model: no rule, no table of the world model and no drawing of the street is about it. It arrives out of the world's ontology (IsOutOfOntology) with its facts kept, can be switched in like any other, and goes out again with the world when the world is exported. Blank or false for a kind of fact the platform has._ |
 | Pick Group | Thuộc tính đã được định nghĩa. | _For a property: The group of the world's pop-up this property is listed under (the world's PickGroups table; a property an AI adds leaves it blank and is listed under Other)._ |
 | Inverse Wording | Thuộc tính đã được định nghĩa. | _For a property: How a fact of this property reads from its object's side (attends: is attended by), for a card that lists who points at it; blank when the page does not list it from that side._ |
 | Lineage | Thuộc tính đã được định nghĩa. | _For a property: For the world's graph: above when the subject of a stated fact of this property stands a generation above its object (is parent of), below when it stands a generation under it (is child of); blank for a property that says nothing about generations._ |
@@ -281,7 +281,7 @@ _ƒ đánh dấu cột được tính._
 | Record Kind | Thuộc tính đã được định nghĩa. | _For a property: The word the current-record summary uses for this property's values: role, grade or school._ |
 | Record Order | Thuộc tính đã được định nghĩa. | _For a property: Position of this property in the current-record summary._ |
 | Value Formula | Thuộc tính đã được định nghĩa. | _For a property: A derived value: the formula that works out an individual's value of this property, in the ontology's own names: {{a value}} of the individual itself, {{a link.a value}} at the other end of one of its links, SUM, MIN, MAX({{a link.a value}}), COUNT({{a link}}), and NOW(), the world's own clock. Blank for a property whose values are stated. The platform writes it as the formulas of the world's tables (rulebook-to-ontology, reasoning.py) and carries it in OWL as erb:valueFormula; nobody states a value of it._ |
-| Is a Working | Đúng khi chuỗi rỗng. | _For a property: True for a helper value that only the world's own arithmetic reads (a unit a ride adds up, a seconds count another formula builds on): a person reading an individual's card does not need it, so the card folds it behind its "another kind of fact" row. The Dashboard and the tables still hold and show every value._ |
+| Is a Working | Thuộc tính đã được định nghĩa. | _For a property: True for a helper value that only the world's own arithmetic reads (a unit a ride adds up, a seconds count another formula builds on): a person reading an individual's card does not need it, so the card folds it behind its "another kind of fact" row. The Dashboard and the tables still hold and show every value._ |
 | Inverse of | Thuộc tính đã được định nghĩa. | _The property that reads this one backwards (OWL inverseOf): when A has this link to B, the inverse rule concludes that B has that one to A. Names a property: a property's table, or a column that is a property._ |
 | Sub Property of | Thuộc tính đã được định nghĩa. | _The broader properties this one implies (RDFS subPropertyOf): when A has this link to B, the subproperty rule concludes that A has each of those to B. Several are separated by ', '._ |
 | Chain First | Thuộc tính đã được định nghĩa. | _With ChainSecond, the property chain that concludes this property (OWL propertyChainAxiom): a ChainFirst link followed by a ChainSecond link._ |

@@ -13795,6 +13795,9 @@ INSERT INTO world_texts (world_text_id, text)
 VALUES ('another-kind-of-fact', 'another kind of fact') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
+VALUES ('classes-more', '+{n} more') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
 VALUES ('add-property-title', 'Add a property') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)

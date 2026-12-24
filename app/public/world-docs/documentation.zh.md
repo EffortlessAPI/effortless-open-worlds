@@ -13,18 +13,18 @@ _Read from an ontology by ontology-to-rulebook; rulebook-to-ontology writes the 
 | **Individual** | Every individual of the ontology. | — |
 | Name | 按优先级确定:当label为空时取 individual ID;其余情况取 label。 | _The individual's label, or its id when it has none._ |
 | Label | 一个已定义的属性。 | _Its rdfs:label._ |
-| Is Stated Bandstand | 当空字符串时为真。 | _Stated to be a Bandstand (rdf:type)._ |
-| Is Stated Building | 当空字符串时为真。 | _Stated to be a Building (rdf:type)._ |
-| Is Stated Person | 当空字符串时为真。 | _Stated to be a Person (rdf:type)._ |
-| Is Stated School | 当空字符串时为真。 | _Stated to be a School (rdf:type)._ |
-| Is Stated Student | 当空字符串时为真。 | _Stated to be a Student (rdf:type)._ |
-| Is Stated Teacher | 当空字符串时为真。 | _Stated to be a Teacher (rdf:type)._ |
+| Is Stated Bandstand | 一个已定义的属性。 | _Stated to be a Bandstand (rdf:type)._ |
+| Is Stated Building | 一个已定义的属性。 | _Stated to be a Building (rdf:type)._ |
+| Is Stated Person | 一个已定义的属性。 | _Stated to be a Person (rdf:type)._ |
+| Is Stated School | 一个已定义的属性。 | _Stated to be a School (rdf:type)._ |
+| Is Stated Student | 一个已定义的属性。 | _Stated to be a Student (rdf:type)._ |
+| Is Stated Teacher | 一个已定义的属性。 | _Stated to be a Teacher (rdf:type)._ |
 | See Also | 一个已定义的属性。 | _A page about it (rdfs:seeAlso)._ |
 | Has Address | 一个已定义的属性。 | _hasAddress._ |
 | Has Favorite Color | 一个已定义的属性。 | _hasFavoriteColor._ |
 | Has Grade Level | 一个已定义的属性。 | _hasGradeLevel._ |
 | Has Role | 一个已定义的属性。 | _hasRole._ |
-| Is Juggler | 当空字符串时为真。 | _isJuggler._ |
+| Is Juggler | 一个已定义的属性。 | _isJuggler._ |
 | Reasoning | 一个已定义的属性。 | _The row of Reasoning this row reads its switches from._ |
 | Bandstand Class is in | 当所关联的“reasoning”是“In”时为真。 | _Whether the class Bandstand is part of the ontology._ |
 | Is Bandstand | 当以下全部成立:标志“bandstand class is in”已设置且标志“stated bandstand”已设置时为真。 | _TRUE when this individual is a Bandstand: stated, or concluded._ |
@@ -97,8 +97,8 @@ _ƒ 表示计算列。_
 | Name | 按 subject label,接着是“ is parent of ”,接着是object label 计算。 | _The row in words._ |
 | Subject | 一个已定义的属性。 | — |
 | Object | 一个已定义的属性。 | — |
-| Is Stated | 当空字符串时为真。 | — |
-| Is Stated As Inverse | 当空字符串时为真。 | — |
+| Is Stated | 一个已定义的属性。 | — |
+| Is Stated As Inverse | 一个已定义的属性。 | — |
 | Reasoning | 一个已定义的属性。 | _The row of Reasoning this row reads its switches from._ |
 | Is Child of is in | 当所关联的“reasoning”是“Child of is in”时为真。 | _Whether isChildOf is part of the ontology._ |
 | Is Parent of is in | 当所关联的“reasoning”是“Parent of is in”时为真。 | _Whether isParentOf is part of the ontology._ |
@@ -140,7 +140,7 @@ _ƒ 表示计算列。_
 | Name | 按 subject label,接着是“ is friend of ”,接着是object label 计算。 | _The row in words._ |
 | Subject | 一个已定义的属性。 | — |
 | Object | 一个已定义的属性。 | — |
-| Is Stated | 当空字符串时为真。 | — |
+| Is Stated | 一个已定义的属性。 | — |
 | Reasoning | 一个已定义的属性。 | _The row of Reasoning this row reads its switches from._ |
 | Is Friend of is in | 当所关联的“reasoning”是“Friend of is in”时为真。 | _Whether isFriendOf is part of the ontology._ |
 | Is Friend of Stated Here | 当以下全部成立:标志“stated”已设置且标志“friend of is in”已设置时为真。 | _TRUE when this row states isFriendOf from Subject to Object._ |
@@ -174,7 +174,7 @@ _ƒ 表示计算列。_
 | Name | 按 subject label,接着是“ is spouse of ”,接着是object label 计算。 | _The row in words._ |
 | Subject | 一个已定义的属性。 | — |
 | Object | 一个已定义的属性。 | — |
-| Is Stated | 当空字符串时为真。 | — |
+| Is Stated | 一个已定义的属性。 | — |
 | Reasoning | 一个已定义的属性。 | _The row of Reasoning this row reads its switches from._ |
 | Is Spouse of is in | 当所关联的“reasoning”是“Spouse of is in”时为真。 | _Whether isSpouseOf is part of the ontology._ |
 | Is Spouse of Stated Here | 当以下全部成立:标志“stated”已设置且标志“spouse of is in”已设置时为真。 | _TRUE when this row states isSpouseOf from Subject to Object._ |
@@ -207,7 +207,7 @@ _ƒ 表示计算列。_
 | Name | 按 subject label,接着是“ attends ”,接着是object label 计算。 | _The row in words._ |
 | Subject | 一个已定义的属性。 | — |
 | Object | 一个已定义的属性。 | — |
-| Is Stated | 当空字符串时为真。 | — |
+| Is Stated | 一个已定义的属性。 | — |
 | Reasoning | 一个已定义的属性。 | _The row of Reasoning this row reads its switches from._ |
 | Attends is in | 当所关联的“reasoning”是“In”时为真。 | _Whether attends is part of the ontology._ |
 | Attends Holds | 当以下全部成立:标志“stated”已设置且标志“attends is in”已设置时为真。 | _TRUE when this row states attends from Subject to Object._ |
@@ -239,7 +239,7 @@ _ƒ 表示计算列。_
 | Name | 按 subject label,接着是“ is grandparent of ”,接着是object label 计算。 | _The row in words._ |
 | Subject | 一个已定义的属性。 | — |
 | Object | 一个已定义的属性。 | — |
-| Is Stated | 当空字符串时为真。 | — |
+| Is Stated | 一个已定义的属性。 | — |
 | Reasoning | 一个已定义的属性。 | _The row of Reasoning this row reads its switches from._ |
 | Is Grandparent of is in | 当所关联的“reasoning”是“Grandparent of is in”时为真。 | _Whether isGrandparentOf is part of the ontology._ |
 | Is Grandparent of Stated Here | 当以下全部成立:标志“stated”已设置且标志“grandparent of is in”已设置时为真。 | _TRUE when this row states isGrandparentOf from Subject to Object._ |
@@ -269,7 +269,7 @@ _ƒ 表示计算列。_
 | Name | 按 subject label,接着是“ is sibling of ”,接着是object label 计算。 | _The row in words._ |
 | Subject | 一个已定义的属性。 | — |
 | Object | 一个已定义的属性。 | — |
-| Is Stated | 当空字符串时为真。 | — |
+| Is Stated | 一个已定义的属性。 | — |
 | Reasoning | 一个已定义的属性。 | _The row of Reasoning this row reads its switches from._ |
 | Is Sibling of is in | 当所关联的“reasoning”是“Sibling of is in”时为真。 | _Whether isSiblingOf is part of the ontology._ |
 | Is Sibling of Stated Here | 当以下全部成立:标志“stated”已设置且标志“sibling of is in”已设置时为真。 | _TRUE when this row states isSiblingOf from Subject to Object._ |
@@ -302,7 +302,7 @@ _ƒ 表示计算列。_
 | Name | 按 subject label,接着是“ is ancestor of ”,接着是object label 计算。 | _The row in words._ |
 | Subject | 一个已定义的属性。 | — |
 | Object | 一个已定义的属性。 | — |
-| Is Stated | 当空字符串时为真。 | — |
+| Is Stated | 一个已定义的属性。 | — |
 | Reasoning | 一个已定义的属性。 | _The row of Reasoning this row reads its switches from._ |
 | Is Ancestor of is in | 当所关联的“reasoning”是“Ancestor of is in”时为真。 | _Whether isAncestorOf is part of the ontology._ |
 | Is Ancestor of Stated Here | 当以下全部成立:标志“stated”已设置且标志“ancestor of is in”已设置时为真。 | _TRUE when this row states isAncestorOf from Subject to Object._ |
@@ -338,7 +338,7 @@ _ƒ 表示计算列。_
 | Name | 按 subject label,接着是“ is classmate of ”,接着是object label 计算。 | _The row in words._ |
 | Subject | 一个已定义的属性。 | — |
 | Object | 一个已定义的属性。 | — |
-| Is Stated | 当空字符串时为真。 | — |
+| Is Stated | 一个已定义的属性。 | — |
 | Reasoning | 一个已定义的属性。 | _The row of Reasoning this row reads its switches from._ |
 | Is Classmate of is in | 当所关联的“reasoning”是“Classmate of is in”时为真。 | _Whether isClassmateOf is part of the ontology._ |
 | Is Classmate of Stated Here | 当以下全部成立:标志“stated”已设置且标志“classmate of is in”已设置时为真。 | _TRUE when this row states isClassmateOf from Subject to Object._ |
@@ -359,7 +359,7 @@ _ƒ 表示计算列。_
 | Name | 按 subject label,接着是“ plays at ”,接着是object label 计算。 | _The row in words._ |
 | Subject | 一个已定义的属性。 | — |
 | Object | 一个已定义的属性。 | — |
-| Is Stated | 当空字符串时为真。 | — |
+| Is Stated | 一个已定义的属性。 | — |
 | Reasoning | 一个已定义的属性。 | _The row of Reasoning this row reads its switches from._ |
 | Plays At is in | 当所关联的“reasoning”是“In”时为真。 | _Whether playsAt is part of the ontology._ |
 | Plays At Holds | 当以下全部成立:标志“stated”已设置且标志“plays at is in”已设置时为真。 | _TRUE when this row states playsAt from Subject to Object._ |
@@ -376,7 +376,7 @@ _ƒ 表示计算列。_
 | Name | 按 subject label,接着是“ teaches ”,接着是object label 计算。 | _The row in words._ |
 | Subject | 一个已定义的属性。 | — |
 | Object | 一个已定义的属性。 | — |
-| Is Stated | 当空字符串时为真。 | — |
+| Is Stated | 一个已定义的属性。 | — |
 | Reasoning | 一个已定义的属性。 | _The row of Reasoning this row reads its switches from._ |
 | Teaches is in | 当所关联的“reasoning”是“In”时为真。 | _Whether teaches is part of the ontology._ |
 | Teaches Holds | 当以下全部成立:标志“stated”已设置且标志“teaches is in”已设置时为真。 | _TRUE when this row states teaches from Subject to Object._ |
@@ -401,11 +401,11 @@ _ƒ 表示计算列。_
 | Inverse Label | 一个已定义的属性。 | — |
 | Inverse Rdfs Label | 一个已定义的属性。 | — |
 | Inverse Stated Field | 一个已定义的属性。 | — |
-| Is Symmetric | 当空字符串时为真。 | — |
-| Is Transitive | 当空字符串时为真。 | — |
-| Is Functional | 当空字符串时为真。 | — |
-| Is Irreflexive | 当空字符串时为真。 | — |
-| Is Asymmetric | 当空字符串时为真。 | — |
+| Is Symmetric | 一个已定义的属性。 | — |
+| Is Transitive | 一个已定义的属性。 | — |
+| Is Functional | 一个已定义的属性。 | — |
+| Is Irreflexive | 一个已定义的属性。 | — |
+| Is Asymmetric | 一个已定义的属性。 | — |
 | Sub Property of | 一个已定义的属性。 | — |
 | Disjoint With | 一个已定义的属性。 | — |
 | Chain of | 一个已定义的属性。 | — |
@@ -433,19 +433,19 @@ _ƒ 表示计算列。_
 | Type of | 一个已定义的属性。 | — |
 | Rdfs Label | 一个已定义的属性。 | — |
 | Disjoint Classes | 一个已定义的属性。 | — |
-| Rows are Distinct | 当空字符串时为真。 | — |
-| Is Functional | 当空字符串时为真。 | — |
-| Is Symmetric | 当空字符串时为真。 | — |
-| Is Transitive | 当空字符串时为真。 | — |
-| Is Irreflexive | 当空字符串时为真。 | — |
-| Is Asymmetric | 当空字符串时为真。 | — |
+| Rows are Distinct | 一个已定义的属性。 | — |
+| Is Functional | 一个已定义的属性。 | — |
+| Is Symmetric | 一个已定义的属性。 | — |
+| Is Transitive | 一个已定义的属性。 | — |
+| Is Irreflexive | 一个已定义的属性。 | — |
+| Is Asymmetric | 一个已定义的属性。 | — |
 | Sub Property of | 一个已定义的属性。 | — |
 | Disjoint With | 一个已定义的属性。 | — |
 | Domain Class | 一个已定义的属性。 | — |
 | Range Class | 一个已定义的属性。 | — |
 | Intersection of | 一个已定义的属性。 | — |
 | On Property | 一个已定义的属性。 | — |
-| On Inverse | 当空字符串时为真。 | — |
+| On Inverse | 一个已定义的属性。 | — |
 | Has Value | 一个已定义的属性。 | — |
 | Some Values From | 一个已定义的属性。 | — |
 | Min Count | 一个已定义的属性。 | — |
@@ -468,7 +468,7 @@ _ƒ 表示计算列。_
 | Subject | 一个已定义的属性。 | — |
 | Predicate | 一个已定义的属性。 | — |
 | Object | 一个已定义的属性。 | — |
-| Object is Literal | 当空字符串时为真。 | — |
+| Object is Literal | 一个已定义的属性。 | — |
 | Datatype | 一个已定义的属性。 | — |
 | Turtle | 一个已定义的属性。 | — |
 
@@ -523,37 +523,37 @@ _ƒ 表示计算列。_
 | 术语 | 描述 | 补充说明 |
 |------|-------------|-------------------|
 | **Reasoning** | Which rules are switched on. One row; every table reads its switches from it. | — |
-| Inverse is on | 当空字符串时为真。 | _Inverse: a fact of a property is the fact of its inverse read the other way._ |
-| Symmetric is on | 当空字符串时为真。 | _Symmetric: a fact of a symmetric property holds both ways._ |
-| Subproperty is on | 当空字符串时为真。 | _Subproperty: a fact of a property is a fact of each property it is a subproperty of._ |
-| Chain is on | 当空字符串时为真。 | _Property chain: a property follows from one link then another._ |
-| Transitive is on | 当空字符串时为真。 | _Transitive: a transitive property holds over any number of its links._ |
-| Domain Range is on | 当空字符串时为真。 | _Domain and range: what a property is said of, and what it links to, is of the property's classes._ |
-| Subclass is on | 当空字符串时为真。 | _Subclass: a member of a class is a member of each class it is a kind of._ |
-| Disjoint is on | 当空字符串时为真。 | _Disjoint: two properties, or two classes, that are disjoint and both hold are a contradiction._ |
-| Attends is in | 当空字符串时为真。 | _Whether attends is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Is Ancestor of is in | 当空字符串时为真。 | _Whether isAncestorOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Is Child of is in | 当空字符串时为真。 | _Whether isChildOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Is Classmate of is in | 当空字符串时为真。 | _Whether isClassmateOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Is Friend of is in | 当空字符串时为真。 | _Whether isFriendOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Is Grandparent of is in | 当空字符串时为真。 | _Whether isGrandparentOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Is Parent of is in | 当空字符串时为真。 | _Whether isParentOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Is Sibling of is in | 当空字符串时为真。 | _Whether isSiblingOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Is Spouse of is in | 当空字符串时为真。 | _Whether isSpouseOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Plays At is in | 当空字符串时为真。 | _Whether playsAt is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Teaches is in | 当空字符串时为真。 | _Whether teaches is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Bandstand Class is in | 当空字符串时为真。 | _Whether the class Bandstand is part of the ontology. Switched off, nobody is a Bandstand, stated or concluded._ |
-| Big School Class is in | 当空字符串时为真。 | _Whether the class BigSchool is part of the ontology. Switched off, nobody is a BigSchool, stated or concluded._ |
-| Big School Student Class is in | 当空字符串时为真。 | _Whether the class BigSchoolStudent is part of the ontology. Switched off, nobody is a BigSchoolStudent, stated or concluded._ |
-| Building Class is in | 当空字符串时为真。 | _Whether the class Building is part of the ontology. Switched off, nobody is a Building, stated or concluded._ |
-| Empty Building Class is in | 当空字符串时为真。 | _Whether the class EmptyBuilding is part of the ontology. Switched off, nobody is a EmptyBuilding, stated or concluded._ |
-| Person Class is in | 当空字符串时为真。 | _Whether the class Person is part of the ontology. Switched off, nobody is a Person, stated or concluded._ |
-| School Class is in | 当空字符串时为真。 | _Whether the class School is part of the ontology. Switched off, nobody is a School, stated or concluded._ |
-| Student Class is in | 当空字符串时为真。 | _Whether the class Student is part of the ontology. Switched off, nobody is a Student, stated or concluded._ |
-| Teacher Class is in | 当空字符串时为真。 | _Whether the class Teacher is part of the ontology. Switched off, nobody is a Teacher, stated or concluded._ |
+| Inverse is on | 一个已定义的属性。 | _Inverse: a fact of a property is the fact of its inverse read the other way._ |
+| Symmetric is on | 一个已定义的属性。 | _Symmetric: a fact of a symmetric property holds both ways._ |
+| Subproperty is on | 一个已定义的属性。 | _Subproperty: a fact of a property is a fact of each property it is a subproperty of._ |
+| Chain is on | 一个已定义的属性。 | _Property chain: a property follows from one link then another._ |
+| Transitive is on | 一个已定义的属性。 | _Transitive: a transitive property holds over any number of its links._ |
+| Domain Range is on | 一个已定义的属性。 | _Domain and range: what a property is said of, and what it links to, is of the property's classes._ |
+| Subclass is on | 一个已定义的属性。 | _Subclass: a member of a class is a member of each class it is a kind of._ |
+| Disjoint is on | 一个已定义的属性。 | _Disjoint: two properties, or two classes, that are disjoint and both hold are a contradiction._ |
+| Attends is in | 一个已定义的属性。 | _Whether attends is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Is Ancestor of is in | 一个已定义的属性。 | _Whether isAncestorOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Is Child of is in | 一个已定义的属性。 | _Whether isChildOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Is Classmate of is in | 一个已定义的属性。 | _Whether isClassmateOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Is Friend of is in | 一个已定义的属性。 | _Whether isFriendOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Is Grandparent of is in | 一个已定义的属性。 | _Whether isGrandparentOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Is Parent of is in | 一个已定义的属性。 | _Whether isParentOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Is Sibling of is in | 一个已定义的属性。 | _Whether isSiblingOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Is Spouse of is in | 一个已定义的属性。 | _Whether isSpouseOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Plays At is in | 一个已定义的属性。 | _Whether playsAt is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Teaches is in | 一个已定义的属性。 | _Whether teaches is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Bandstand Class is in | 一个已定义的属性。 | _Whether the class Bandstand is part of the ontology. Switched off, nobody is a Bandstand, stated or concluded._ |
+| Big School Class is in | 一个已定义的属性。 | _Whether the class BigSchool is part of the ontology. Switched off, nobody is a BigSchool, stated or concluded._ |
+| Big School Student Class is in | 一个已定义的属性。 | _Whether the class BigSchoolStudent is part of the ontology. Switched off, nobody is a BigSchoolStudent, stated or concluded._ |
+| Building Class is in | 一个已定义的属性。 | _Whether the class Building is part of the ontology. Switched off, nobody is a Building, stated or concluded._ |
+| Empty Building Class is in | 一个已定义的属性。 | _Whether the class EmptyBuilding is part of the ontology. Switched off, nobody is a EmptyBuilding, stated or concluded._ |
+| Person Class is in | 一个已定义的属性。 | _Whether the class Person is part of the ontology. Switched off, nobody is a Person, stated or concluded._ |
+| School Class is in | 一个已定义的属性。 | _Whether the class School is part of the ontology. Switched off, nobody is a School, stated or concluded._ |
+| Student Class is in | 一个已定义的属性。 | _Whether the class Student is part of the ontology. Switched off, nobody is a Student, stated or concluded._ |
+| Teacher Class is in | 一个已定义的属性。 | _Whether the class Teacher is part of the ontology. Switched off, nobody is a Teacher, stated or concluded._ |
 | Clock Instant | 一个已定义的属性。 | _The world's clock: the time it showed when it was last set (paused, run, sped up or wound back)._ |
 | Clock Set At | 一个已定义的属性。 | _The time outside the world (the engine's NOW()) when the clock was last set._ |
-| Clock is Running | 当空字符串时为真。 | _Whether the world's clock runs. Stopped, the world's now stays at ClockInstant._ |
+| Clock is Running | 一个已定义的属性。 | _Whether the world's clock runs. Stopped, the world's now stays at ClockInstant._ |
 | Clock Speed | 一个已定义的属性。 | _How many of the world's seconds pass in each second outside it while the clock runs (1: as fast; 10: ten times)._ |
 | World Now | 按 当clock instant有值时为 当以下全部成立:标志“clock is running”已设置且clock set at有值时为 clock instant之后从clock set at到当前日期和时间的秒数乘clock speed四舍五入到0位小数秒,其余情况为 clock instant,其余情况为 无值 计算。 ⚠︎ 机械 <!-- rulespeak:reword --> | _The world's now: the clock's time, and while it runs, as many of the world's seconds more as have passed outside it since it was set, times its speed. Every NOW() of a derived value reads it._ |
 | Big School Min Size | 一个已定义的属性。 | _A setting: the least number that makes a BigSchool._ |
@@ -600,7 +600,7 @@ _ƒ 表示计算列。_
 
 | Inverse is on | Symmetric is on | Subproperty is on | Chain is on | Transitive is on | Domain Range is on | Subclass is on | Disjoint is on | Attends is in | Is Ancestor of is in | Is Child of is in | Is Classmate of is in | Is Friend of is in | Is Grandparent of is in | Is Parent of is in | Is Sibling of is in | Is Spouse of is in | Plays At is in | Teaches is in | Bandstand Class is in | Big School Class is in | Big School Student Class is in | Building Class is in | Empty Building Class is in | Person Class is in | School Class is in | Student Class is in | Teacher Class is in | Clock Instant | Clock Set At | Clock is Running | Clock Speed | World Now ƒ | Big School Min Size | Attends Links Conclusion Count ƒ | Attends Links Stated Count ƒ | Individuals Conclusion Count ƒ | Individuals Stated Count ƒ | Is Ancestor of Links Conclusion Count ƒ | Is Ancestor of Links Stated Count ƒ | Is Classmate of Links Conclusion Count ƒ | Is Classmate of Links Stated Count ƒ | Is Friend of Links Conclusion Count ƒ | Is Friend of Links Stated Count ƒ | Is Grandparent of Links Conclusion Count ƒ | Is Grandparent of Links Stated Count ƒ | Is Parent of Links Conclusion Count ƒ | Is Parent of Links Contradiction Count ƒ | Is Parent of Links Stated Count ƒ | Is Sibling of Links Conclusion Count ƒ | Is Sibling of Links Stated Count ƒ | Is Spouse of Links Conclusion Count ƒ | Is Spouse of Links Stated Count ƒ | Plays At Links Conclusion Count ƒ | Plays At Links Stated Count ƒ | Teaches Links Conclusion Count ƒ | Teaches Links Stated Count ƒ | Bandstand Member Count ƒ | Big School Member Count ƒ | Big School Student Member Count ƒ | Building Member Count ƒ | Empty Building Member Count ƒ | Person Member Count ƒ | School Member Count ƒ | Student Member Count ƒ | Teacher Member Count ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Violations ƒ | Is Consistent ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| true | true | true | true | true | true | true | true | true | false | true | false | true | false | true | true | true | false | false | true | true | true | true | true | true | true | true | true | 2026-12-20T12:00:00Z | 2026-12-20T12:00:00Z | true | 1 | — | 3 | 0 | 4 | 18 | 15 | 0 | 0 | 0 | 0 | 3 | 3 | 0 | 0 | 4 | 0 | 4 | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 1 | 1 | 4 | 1 | 0 | 8 | 1 | 4 | 1 | 28 | 27 | 0 | 0 | true |
+| true | true | true | true | true | true | true | true | true | false | true | false | true | false | true | true | true | false | false | true | true | true | true | true | true | true | true | true | 2026-12-20T12:00:00Z | 2026-12-20T12:00:00Z | true | 1 | 2026-12-24T03:10:27+00:00 | 3 | 0 | 4 | 18 | 15 | 0 | 0 | 0 | 0 | 3 | 3 | 0 | 0 | 4 | 0 | 4 | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 1 | 1 | 4 | 1 | 0 | 8 | 1 | 4 | 1 | 28 | 27 | 0 | 0 | true |
 
 _ƒ 表示计算列。_
 
@@ -695,14 +695,14 @@ _ƒ 表示计算列。_
 | Label | 一个已定义的属性。 | _The class in words._ |
 | Intersection of | 一个已定义的属性。 | _The classes a member is of, all of them (comma-separated)._ |
 | On Property | 一个已定义的属性。 | _The property the definition asks about._ |
-| On Inverse | 当空字符串时为真。 | _TRUE when the property is read backwards._ |
+| On Inverse | 一个已定义的属性。 | _TRUE when the property is read backwards._ |
 | Has Value | 一个已定义的属性。 | _The value, or the individual, the property must have._ |
 | Some Values From | 一个已定义的属性。 | _The class at least one of the property's values must be of._ |
 | Min Count | 一个已定义的属性。 | _The least number of the property's values._ |
 | Min Count From | 一个已定义的属性。 | _Table.Field: the field of a one-row table that holds the least number (a setting of Reasoning)._ |
 | On Class | 一个已定义的属性。 | _The class the counted values must be of._ |
 | Max Count | 一个已定义的属性。 | _The greatest number of the property's values (closed world only)._ |
-| Is Closed World | 当空字符串时为真。 | _TRUE when the count is over the facts in hand: absence concludes nothing in OWL, which never says it._ |
+| Is Closed World | 一个已定义的属性。 | _TRUE when the count is over the facts in hand: absence concludes nothing in OWL, which never says it._ |
 | Compare Value | 一个已定义的属性。 | _A value property of the member (heightCm), compared with CompareToValue of the individual at the property's other end._ |
 | Compare Op | 一个已定义的属性。 | _How the member's value must compare with the other end's: <, <=, > or >=. Never OWL, which cannot compare two values._ |
 | Compare to Value | 一个已定义的属性。 | _A value property of the individual at the property's other end (minHeight)._ |

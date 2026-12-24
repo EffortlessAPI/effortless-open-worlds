@@ -46762,6 +46762,11 @@ effortless-open-worlds:another-kind-of-fact a owl:NamedIndividual , effortless-o
     effortless-open-worlds:worldTextId "another-kind-of-fact" ;
     effortless-open-worlds:text "another kind of fact" .
 
+effortless-open-worlds:classes-more a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
+    erb:key "classes-more" ;
+    effortless-open-worlds:worldTextId "classes-more" ;
+    effortless-open-worlds:text "+{n} more" .
+
 effortless-open-worlds:add-property-title a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "add-property-title" ;
     effortless-open-worlds:worldTextId "add-property-title" ;

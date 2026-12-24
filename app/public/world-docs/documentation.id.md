@@ -14,18 +14,18 @@ _Read from an ontology by ontology-to-rulebook; rulebook-to-ontology writes the 
 | **Individual** | Every individual of the ontology. | — |
 | Name | Ditentukan menurut prioritas: individual ID jika label kosong; dalam semua kasus lainnya, label. | _The individual's label, or its id when it has none._ |
 | Label | Atribut terdefinisi. | _Its rdfs:label._ |
-| Is Stated Bandstand | Bernilai benar jika teks kosong. | _Stated to be a Bandstand (rdf:type)._ |
-| Is Stated Building | Bernilai benar jika teks kosong. | _Stated to be a Building (rdf:type)._ |
-| Is Stated Person | Bernilai benar jika teks kosong. | _Stated to be a Person (rdf:type)._ |
-| Is Stated School | Bernilai benar jika teks kosong. | _Stated to be a School (rdf:type)._ |
-| Is Stated Student | Bernilai benar jika teks kosong. | _Stated to be a Student (rdf:type)._ |
-| Is Stated Teacher | Bernilai benar jika teks kosong. | _Stated to be a Teacher (rdf:type)._ |
+| Is Stated Bandstand | Atribut terdefinisi. | _Stated to be a Bandstand (rdf:type)._ |
+| Is Stated Building | Atribut terdefinisi. | _Stated to be a Building (rdf:type)._ |
+| Is Stated Person | Atribut terdefinisi. | _Stated to be a Person (rdf:type)._ |
+| Is Stated School | Atribut terdefinisi. | _Stated to be a School (rdf:type)._ |
+| Is Stated Student | Atribut terdefinisi. | _Stated to be a Student (rdf:type)._ |
+| Is Stated Teacher | Atribut terdefinisi. | _Stated to be a Teacher (rdf:type)._ |
 | See Also | Atribut terdefinisi. | _A page about it (rdfs:seeAlso)._ |
 | Has Address | Atribut terdefinisi. | _hasAddress._ |
 | Has Favorite Color | Atribut terdefinisi. | _hasFavoriteColor._ |
 | Has Grade Level | Atribut terdefinisi. | _hasGradeLevel._ |
 | Has Role | Atribut terdefinisi. | _hasRole._ |
-| Is Juggler | Bernilai benar jika teks kosong. | _isJuggler._ |
+| Is Juggler | Atribut terdefinisi. | _isJuggler._ |
 | Reasoning | Atribut terdefinisi. | _The row of Reasoning this row reads its switches from._ |
 | Bandstand Class is in | Bernilai benar jika reasoning yang tertaut pada individual tersebut tergolong “in”. | _Whether the class Bandstand is part of the ontology._ |
 | Is Bandstand | Bernilai benar jika semua kondisi berikut terpenuhi: penanda “bandstand class is in” aktif dan penanda “stated bandstand” aktif. | _TRUE when this individual is a Bandstand: stated, or concluded._ |
@@ -98,8 +98,8 @@ _ƒ menandai kolom terhitung._
 | Name | Dihitung sebagai subject label, diikuti “ is parent of ”, diikuti object label. | _The row in words._ |
 | Subject | Atribut terdefinisi. | — |
 | Object | Atribut terdefinisi. | — |
-| Is Stated | Bernilai benar jika teks kosong. | — |
-| Is Stated As Inverse | Bernilai benar jika teks kosong. | — |
+| Is Stated | Atribut terdefinisi. | — |
+| Is Stated As Inverse | Atribut terdefinisi. | — |
 | Reasoning | Atribut terdefinisi. | _The row of Reasoning this row reads its switches from._ |
 | Is Child of is in | Bernilai benar jika reasoning yang tertaut pada is parent of links tersebut tergolong “child of is in”. | _Whether isChildOf is part of the ontology._ |
 | Is Parent of is in | Bernilai benar jika reasoning yang tertaut pada is parent of links tersebut tergolong “parent of is in”. | _Whether isParentOf is part of the ontology._ |
@@ -141,7 +141,7 @@ _ƒ menandai kolom terhitung._
 | Name | Dihitung sebagai subject label, diikuti “ is friend of ”, diikuti object label. | _The row in words._ |
 | Subject | Atribut terdefinisi. | — |
 | Object | Atribut terdefinisi. | — |
-| Is Stated | Bernilai benar jika teks kosong. | — |
+| Is Stated | Atribut terdefinisi. | — |
 | Reasoning | Atribut terdefinisi. | _The row of Reasoning this row reads its switches from._ |
 | Is Friend of is in | Bernilai benar jika reasoning yang tertaut pada is friend of links tersebut tergolong “friend of is in”. | _Whether isFriendOf is part of the ontology._ |
 | Is Friend of Stated Here | Bernilai benar jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “friend of is in” aktif. | _TRUE when this row states isFriendOf from Subject to Object._ |
@@ -175,7 +175,7 @@ _ƒ menandai kolom terhitung._
 | Name | Dihitung sebagai subject label, diikuti “ is spouse of ”, diikuti object label. | _The row in words._ |
 | Subject | Atribut terdefinisi. | — |
 | Object | Atribut terdefinisi. | — |
-| Is Stated | Bernilai benar jika teks kosong. | — |
+| Is Stated | Atribut terdefinisi. | — |
 | Reasoning | Atribut terdefinisi. | _The row of Reasoning this row reads its switches from._ |
 | Is Spouse of is in | Bernilai benar jika reasoning yang tertaut pada is spouse of links tersebut tergolong “spouse of is in”. | _Whether isSpouseOf is part of the ontology._ |
 | Is Spouse of Stated Here | Bernilai benar jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “spouse of is in” aktif. | _TRUE when this row states isSpouseOf from Subject to Object._ |
@@ -208,7 +208,7 @@ _ƒ menandai kolom terhitung._
 | Name | Dihitung sebagai subject label, diikuti “ attends ”, diikuti object label. | _The row in words._ |
 | Subject | Atribut terdefinisi. | — |
 | Object | Atribut terdefinisi. | — |
-| Is Stated | Bernilai benar jika teks kosong. | — |
+| Is Stated | Atribut terdefinisi. | — |
 | Reasoning | Atribut terdefinisi. | _The row of Reasoning this row reads its switches from._ |
 | Attends is in | Bernilai benar jika reasoning yang tertaut pada attends link tersebut tergolong “in”. | _Whether attends is part of the ontology._ |
 | Attends Holds | Bernilai benar jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “attends is in” aktif. | _TRUE when this row states attends from Subject to Object._ |
@@ -240,7 +240,7 @@ _ƒ menandai kolom terhitung._
 | Name | Dihitung sebagai subject label, diikuti “ is grandparent of ”, diikuti object label. | _The row in words._ |
 | Subject | Atribut terdefinisi. | — |
 | Object | Atribut terdefinisi. | — |
-| Is Stated | Bernilai benar jika teks kosong. | — |
+| Is Stated | Atribut terdefinisi. | — |
 | Reasoning | Atribut terdefinisi. | _The row of Reasoning this row reads its switches from._ |
 | Is Grandparent of is in | Bernilai benar jika reasoning yang tertaut pada is grandparent of links tersebut tergolong “grandparent of is in”. | _Whether isGrandparentOf is part of the ontology._ |
 | Is Grandparent of Stated Here | Bernilai benar jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “grandparent of is in” aktif. | _TRUE when this row states isGrandparentOf from Subject to Object._ |
@@ -270,7 +270,7 @@ _ƒ menandai kolom terhitung._
 | Name | Dihitung sebagai subject label, diikuti “ is sibling of ”, diikuti object label. | _The row in words._ |
 | Subject | Atribut terdefinisi. | — |
 | Object | Atribut terdefinisi. | — |
-| Is Stated | Bernilai benar jika teks kosong. | — |
+| Is Stated | Atribut terdefinisi. | — |
 | Reasoning | Atribut terdefinisi. | _The row of Reasoning this row reads its switches from._ |
 | Is Sibling of is in | Bernilai benar jika reasoning yang tertaut pada is sibling of links tersebut tergolong “sibling of is in”. | _Whether isSiblingOf is part of the ontology._ |
 | Is Sibling of Stated Here | Bernilai benar jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “sibling of is in” aktif. | _TRUE when this row states isSiblingOf from Subject to Object._ |
@@ -303,7 +303,7 @@ _ƒ menandai kolom terhitung._
 | Name | Dihitung sebagai subject label, diikuti “ is ancestor of ”, diikuti object label. | _The row in words._ |
 | Subject | Atribut terdefinisi. | — |
 | Object | Atribut terdefinisi. | — |
-| Is Stated | Bernilai benar jika teks kosong. | — |
+| Is Stated | Atribut terdefinisi. | — |
 | Reasoning | Atribut terdefinisi. | _The row of Reasoning this row reads its switches from._ |
 | Is Ancestor of is in | Bernilai benar jika reasoning yang tertaut pada is ancestor of links tersebut tergolong “ancestor of is in”. | _Whether isAncestorOf is part of the ontology._ |
 | Is Ancestor of Stated Here | Bernilai benar jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “ancestor of is in” aktif. | _TRUE when this row states isAncestorOf from Subject to Object._ |
@@ -339,7 +339,7 @@ _ƒ menandai kolom terhitung._
 | Name | Dihitung sebagai subject label, diikuti “ is classmate of ”, diikuti object label. | _The row in words._ |
 | Subject | Atribut terdefinisi. | — |
 | Object | Atribut terdefinisi. | — |
-| Is Stated | Bernilai benar jika teks kosong. | — |
+| Is Stated | Atribut terdefinisi. | — |
 | Reasoning | Atribut terdefinisi. | _The row of Reasoning this row reads its switches from._ |
 | Is Classmate of is in | Bernilai benar jika reasoning yang tertaut pada is classmate of links tersebut tergolong “classmate of is in”. | _Whether isClassmateOf is part of the ontology._ |
 | Is Classmate of Stated Here | Bernilai benar jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “classmate of is in” aktif. | _TRUE when this row states isClassmateOf from Subject to Object._ |
@@ -360,7 +360,7 @@ _ƒ menandai kolom terhitung._
 | Name | Dihitung sebagai subject label, diikuti “ plays at ”, diikuti object label. | _The row in words._ |
 | Subject | Atribut terdefinisi. | — |
 | Object | Atribut terdefinisi. | — |
-| Is Stated | Bernilai benar jika teks kosong. | — |
+| Is Stated | Atribut terdefinisi. | — |
 | Reasoning | Atribut terdefinisi. | _The row of Reasoning this row reads its switches from._ |
 | Plays At is in | Bernilai benar jika reasoning yang tertaut pada plays at link tersebut tergolong “in”. | _Whether playsAt is part of the ontology._ |
 | Plays At Holds | Bernilai benar jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “plays at is in” aktif. | _TRUE when this row states playsAt from Subject to Object._ |
@@ -377,7 +377,7 @@ _ƒ menandai kolom terhitung._
 | Name | Dihitung sebagai subject label, diikuti “ teaches ”, diikuti object label. | _The row in words._ |
 | Subject | Atribut terdefinisi. | — |
 | Object | Atribut terdefinisi. | — |
-| Is Stated | Bernilai benar jika teks kosong. | — |
+| Is Stated | Atribut terdefinisi. | — |
 | Reasoning | Atribut terdefinisi. | _The row of Reasoning this row reads its switches from._ |
 | Teaches is in | Bernilai benar jika reasoning yang tertaut pada teaches link tersebut tergolong “in”. | _Whether teaches is part of the ontology._ |
 | Teaches Holds | Bernilai benar jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “teaches is in” aktif. | _TRUE when this row states teaches from Subject to Object._ |
@@ -402,11 +402,11 @@ _ƒ menandai kolom terhitung._
 | Inverse Label | Atribut terdefinisi. | — |
 | Inverse Rdfs Label | Atribut terdefinisi. | — |
 | Inverse Stated Field | Atribut terdefinisi. | — |
-| Is Symmetric | Bernilai benar jika teks kosong. | — |
-| Is Transitive | Bernilai benar jika teks kosong. | — |
-| Is Functional | Bernilai benar jika teks kosong. | — |
-| Is Irreflexive | Bernilai benar jika teks kosong. | — |
-| Is Asymmetric | Bernilai benar jika teks kosong. | — |
+| Is Symmetric | Atribut terdefinisi. | — |
+| Is Transitive | Atribut terdefinisi. | — |
+| Is Functional | Atribut terdefinisi. | — |
+| Is Irreflexive | Atribut terdefinisi. | — |
+| Is Asymmetric | Atribut terdefinisi. | — |
 | Sub Property of | Atribut terdefinisi. | — |
 | Disjoint With | Atribut terdefinisi. | — |
 | Chain of | Atribut terdefinisi. | — |
@@ -434,19 +434,19 @@ _ƒ menandai kolom terhitung._
 | Type of | Atribut terdefinisi. | — |
 | Rdfs Label | Atribut terdefinisi. | — |
 | Disjoint Classes | Atribut terdefinisi. | — |
-| Rows are Distinct | Bernilai benar jika teks kosong. | — |
-| Is Functional | Bernilai benar jika teks kosong. | — |
-| Is Symmetric | Bernilai benar jika teks kosong. | — |
-| Is Transitive | Bernilai benar jika teks kosong. | — |
-| Is Irreflexive | Bernilai benar jika teks kosong. | — |
-| Is Asymmetric | Bernilai benar jika teks kosong. | — |
+| Rows are Distinct | Atribut terdefinisi. | — |
+| Is Functional | Atribut terdefinisi. | — |
+| Is Symmetric | Atribut terdefinisi. | — |
+| Is Transitive | Atribut terdefinisi. | — |
+| Is Irreflexive | Atribut terdefinisi. | — |
+| Is Asymmetric | Atribut terdefinisi. | — |
 | Sub Property of | Atribut terdefinisi. | — |
 | Disjoint With | Atribut terdefinisi. | — |
 | Domain Class | Atribut terdefinisi. | — |
 | Range Class | Atribut terdefinisi. | — |
 | Intersection of | Atribut terdefinisi. | — |
 | On Property | Atribut terdefinisi. | — |
-| On Inverse | Bernilai benar jika teks kosong. | — |
+| On Inverse | Atribut terdefinisi. | — |
 | Has Value | Atribut terdefinisi. | — |
 | Some Values From | Atribut terdefinisi. | — |
 | Min Count | Atribut terdefinisi. | — |
@@ -469,7 +469,7 @@ _ƒ menandai kolom terhitung._
 | Subject | Atribut terdefinisi. | — |
 | Predicate | Atribut terdefinisi. | — |
 | Object | Atribut terdefinisi. | — |
-| Object is Literal | Bernilai benar jika teks kosong. | — |
+| Object is Literal | Atribut terdefinisi. | — |
 | Datatype | Atribut terdefinisi. | — |
 | Turtle | Atribut terdefinisi. | — |
 
@@ -524,37 +524,37 @@ _ƒ menandai kolom terhitung._
 | Istilah | Deskripsi | Catatan Naratif |
 |------|-------------|-------------------|
 | **Reasoning** | Which rules are switched on. One row; every table reads its switches from it. | — |
-| Inverse is on | Bernilai benar jika teks kosong. | _Inverse: a fact of a property is the fact of its inverse read the other way._ |
-| Symmetric is on | Bernilai benar jika teks kosong. | _Symmetric: a fact of a symmetric property holds both ways._ |
-| Subproperty is on | Bernilai benar jika teks kosong. | _Subproperty: a fact of a property is a fact of each property it is a subproperty of._ |
-| Chain is on | Bernilai benar jika teks kosong. | _Property chain: a property follows from one link then another._ |
-| Transitive is on | Bernilai benar jika teks kosong. | _Transitive: a transitive property holds over any number of its links._ |
-| Domain Range is on | Bernilai benar jika teks kosong. | _Domain and range: what a property is said of, and what it links to, is of the property's classes._ |
-| Subclass is on | Bernilai benar jika teks kosong. | _Subclass: a member of a class is a member of each class it is a kind of._ |
-| Disjoint is on | Bernilai benar jika teks kosong. | _Disjoint: two properties, or two classes, that are disjoint and both hold are a contradiction._ |
-| Attends is in | Bernilai benar jika teks kosong. | _Whether attends is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Is Ancestor of is in | Bernilai benar jika teks kosong. | _Whether isAncestorOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Is Child of is in | Bernilai benar jika teks kosong. | _Whether isChildOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Is Classmate of is in | Bernilai benar jika teks kosong. | _Whether isClassmateOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Is Friend of is in | Bernilai benar jika teks kosong. | _Whether isFriendOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Is Grandparent of is in | Bernilai benar jika teks kosong. | _Whether isGrandparentOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Is Parent of is in | Bernilai benar jika teks kosong. | _Whether isParentOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Is Sibling of is in | Bernilai benar jika teks kosong. | _Whether isSiblingOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Is Spouse of is in | Bernilai benar jika teks kosong. | _Whether isSpouseOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Plays At is in | Bernilai benar jika teks kosong. | _Whether playsAt is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Teaches is in | Bernilai benar jika teks kosong. | _Whether teaches is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Bandstand Class is in | Bernilai benar jika teks kosong. | _Whether the class Bandstand is part of the ontology. Switched off, nobody is a Bandstand, stated or concluded._ |
-| Big School Class is in | Bernilai benar jika teks kosong. | _Whether the class BigSchool is part of the ontology. Switched off, nobody is a BigSchool, stated or concluded._ |
-| Big School Student Class is in | Bernilai benar jika teks kosong. | _Whether the class BigSchoolStudent is part of the ontology. Switched off, nobody is a BigSchoolStudent, stated or concluded._ |
-| Building Class is in | Bernilai benar jika teks kosong. | _Whether the class Building is part of the ontology. Switched off, nobody is a Building, stated or concluded._ |
-| Empty Building Class is in | Bernilai benar jika teks kosong. | _Whether the class EmptyBuilding is part of the ontology. Switched off, nobody is a EmptyBuilding, stated or concluded._ |
-| Person Class is in | Bernilai benar jika teks kosong. | _Whether the class Person is part of the ontology. Switched off, nobody is a Person, stated or concluded._ |
-| School Class is in | Bernilai benar jika teks kosong. | _Whether the class School is part of the ontology. Switched off, nobody is a School, stated or concluded._ |
-| Student Class is in | Bernilai benar jika teks kosong. | _Whether the class Student is part of the ontology. Switched off, nobody is a Student, stated or concluded._ |
-| Teacher Class is in | Bernilai benar jika teks kosong. | _Whether the class Teacher is part of the ontology. Switched off, nobody is a Teacher, stated or concluded._ |
+| Inverse is on | Atribut terdefinisi. | _Inverse: a fact of a property is the fact of its inverse read the other way._ |
+| Symmetric is on | Atribut terdefinisi. | _Symmetric: a fact of a symmetric property holds both ways._ |
+| Subproperty is on | Atribut terdefinisi. | _Subproperty: a fact of a property is a fact of each property it is a subproperty of._ |
+| Chain is on | Atribut terdefinisi. | _Property chain: a property follows from one link then another._ |
+| Transitive is on | Atribut terdefinisi. | _Transitive: a transitive property holds over any number of its links._ |
+| Domain Range is on | Atribut terdefinisi. | _Domain and range: what a property is said of, and what it links to, is of the property's classes._ |
+| Subclass is on | Atribut terdefinisi. | _Subclass: a member of a class is a member of each class it is a kind of._ |
+| Disjoint is on | Atribut terdefinisi. | _Disjoint: two properties, or two classes, that are disjoint and both hold are a contradiction._ |
+| Attends is in | Atribut terdefinisi. | _Whether attends is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Is Ancestor of is in | Atribut terdefinisi. | _Whether isAncestorOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Is Child of is in | Atribut terdefinisi. | _Whether isChildOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Is Classmate of is in | Atribut terdefinisi. | _Whether isClassmateOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Is Friend of is in | Atribut terdefinisi. | _Whether isFriendOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Is Grandparent of is in | Atribut terdefinisi. | _Whether isGrandparentOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Is Parent of is in | Atribut terdefinisi. | _Whether isParentOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Is Sibling of is in | Atribut terdefinisi. | _Whether isSiblingOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Is Spouse of is in | Atribut terdefinisi. | _Whether isSpouseOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Plays At is in | Atribut terdefinisi. | _Whether playsAt is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Teaches is in | Atribut terdefinisi. | _Whether teaches is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Bandstand Class is in | Atribut terdefinisi. | _Whether the class Bandstand is part of the ontology. Switched off, nobody is a Bandstand, stated or concluded._ |
+| Big School Class is in | Atribut terdefinisi. | _Whether the class BigSchool is part of the ontology. Switched off, nobody is a BigSchool, stated or concluded._ |
+| Big School Student Class is in | Atribut terdefinisi. | _Whether the class BigSchoolStudent is part of the ontology. Switched off, nobody is a BigSchoolStudent, stated or concluded._ |
+| Building Class is in | Atribut terdefinisi. | _Whether the class Building is part of the ontology. Switched off, nobody is a Building, stated or concluded._ |
+| Empty Building Class is in | Atribut terdefinisi. | _Whether the class EmptyBuilding is part of the ontology. Switched off, nobody is a EmptyBuilding, stated or concluded._ |
+| Person Class is in | Atribut terdefinisi. | _Whether the class Person is part of the ontology. Switched off, nobody is a Person, stated or concluded._ |
+| School Class is in | Atribut terdefinisi. | _Whether the class School is part of the ontology. Switched off, nobody is a School, stated or concluded._ |
+| Student Class is in | Atribut terdefinisi. | _Whether the class Student is part of the ontology. Switched off, nobody is a Student, stated or concluded._ |
+| Teacher Class is in | Atribut terdefinisi. | _Whether the class Teacher is part of the ontology. Switched off, nobody is a Teacher, stated or concluded._ |
 | Clock Instant | Atribut terdefinisi. | _The world's clock: the time it showed when it was last set (paused, run, sped up or wound back)._ |
 | Clock Set At | Atribut terdefinisi. | _The time outside the world (the engine's NOW()) when the clock was last set._ |
-| Clock is Running | Bernilai benar jika teks kosong. | _Whether the world's clock runs. Stopped, the world's now stays at ClockInstant._ |
+| Clock is Running | Atribut terdefinisi. | _Whether the world's clock runs. Stopped, the world's now stays at ClockInstant._ |
 | Clock Speed | Atribut terdefinisi. | _How many of the world's seconds pass in each second outside it while the clock runs (1: as fast; 10: ten times)._ |
 | World Now | Dihitung sebagai jumlah detik dari clock set at hingga tanggal dan waktu saat ini dikali clock speed dibulatkan hingga 0 angka di belakang koma detik setelah clock instant jika semua kondisi berikut terpenuhi: penanda “clock is running” aktif dan clock set at memiliki nilai, dan dalam semua kasus lainnya clock instant jika clock instant memiliki nilai, dan dalam semua kasus lainnya nilai kosong. ⚠︎ mekanis <!-- rulespeak:reword --> | _The world's now: the clock's time, and while it runs, as many of the world's seconds more as have passed outside it since it was set, times its speed. Every NOW() of a derived value reads it._ |
 | Big School Min Size | Atribut terdefinisi. | _A setting: the least number that makes a BigSchool._ |
@@ -601,7 +601,7 @@ _ƒ menandai kolom terhitung._
 
 | Inverse is on | Symmetric is on | Subproperty is on | Chain is on | Transitive is on | Domain Range is on | Subclass is on | Disjoint is on | Attends is in | Is Ancestor of is in | Is Child of is in | Is Classmate of is in | Is Friend of is in | Is Grandparent of is in | Is Parent of is in | Is Sibling of is in | Is Spouse of is in | Plays At is in | Teaches is in | Bandstand Class is in | Big School Class is in | Big School Student Class is in | Building Class is in | Empty Building Class is in | Person Class is in | School Class is in | Student Class is in | Teacher Class is in | Clock Instant | Clock Set At | Clock is Running | Clock Speed | World Now ƒ | Big School Min Size | Attends Links Conclusion Count ƒ | Attends Links Stated Count ƒ | Individuals Conclusion Count ƒ | Individuals Stated Count ƒ | Is Ancestor of Links Conclusion Count ƒ | Is Ancestor of Links Stated Count ƒ | Is Classmate of Links Conclusion Count ƒ | Is Classmate of Links Stated Count ƒ | Is Friend of Links Conclusion Count ƒ | Is Friend of Links Stated Count ƒ | Is Grandparent of Links Conclusion Count ƒ | Is Grandparent of Links Stated Count ƒ | Is Parent of Links Conclusion Count ƒ | Is Parent of Links Contradiction Count ƒ | Is Parent of Links Stated Count ƒ | Is Sibling of Links Conclusion Count ƒ | Is Sibling of Links Stated Count ƒ | Is Spouse of Links Conclusion Count ƒ | Is Spouse of Links Stated Count ƒ | Plays At Links Conclusion Count ƒ | Plays At Links Stated Count ƒ | Teaches Links Conclusion Count ƒ | Teaches Links Stated Count ƒ | Bandstand Member Count ƒ | Big School Member Count ƒ | Big School Student Member Count ƒ | Building Member Count ƒ | Empty Building Member Count ƒ | Person Member Count ƒ | School Member Count ƒ | Student Member Count ƒ | Teacher Member Count ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Violations ƒ | Is Consistent ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| true | true | true | true | true | true | true | true | true | false | true | false | true | false | true | true | true | false | false | true | true | true | true | true | true | true | true | true | 2026-12-20T12:00:00Z | 2026-12-20T12:00:00Z | true | 1 | — | 3 | 0 | 4 | 18 | 15 | 0 | 0 | 0 | 0 | 3 | 3 | 0 | 0 | 4 | 0 | 4 | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 1 | 1 | 4 | 1 | 0 | 8 | 1 | 4 | 1 | 28 | 27 | 0 | 0 | true |
+| true | true | true | true | true | true | true | true | true | false | true | false | true | false | true | true | true | false | false | true | true | true | true | true | true | true | true | true | 2026-12-20T12:00:00Z | 2026-12-20T12:00:00Z | true | 1 | 2026-12-24T03:10:27+00:00 | 3 | 0 | 4 | 18 | 15 | 0 | 0 | 0 | 0 | 3 | 3 | 0 | 0 | 4 | 0 | 4 | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 1 | 1 | 4 | 1 | 0 | 8 | 1 | 4 | 1 | 28 | 27 | 0 | 0 | true |
 
 _ƒ menandai kolom terhitung._
 
@@ -696,14 +696,14 @@ _ƒ menandai kolom terhitung._
 | Label | Atribut terdefinisi. | _The class in words._ |
 | Intersection of | Atribut terdefinisi. | _The classes a member is of, all of them (comma-separated)._ |
 | On Property | Atribut terdefinisi. | _The property the definition asks about._ |
-| On Inverse | Bernilai benar jika teks kosong. | _TRUE when the property is read backwards._ |
+| On Inverse | Atribut terdefinisi. | _TRUE when the property is read backwards._ |
 | Has Value | Atribut terdefinisi. | _The value, or the individual, the property must have._ |
 | Some Values From | Atribut terdefinisi. | _The class at least one of the property's values must be of._ |
 | Min Count | Atribut terdefinisi. | _The least number of the property's values._ |
 | Min Count From | Atribut terdefinisi. | _Table.Field: the field of a one-row table that holds the least number (a setting of Reasoning)._ |
 | On Class | Atribut terdefinisi. | _The class the counted values must be of._ |
 | Max Count | Atribut terdefinisi. | _The greatest number of the property's values (closed world only)._ |
-| Is Closed World | Bernilai benar jika teks kosong. | _TRUE when the count is over the facts in hand: absence concludes nothing in OWL, which never says it._ |
+| Is Closed World | Atribut terdefinisi. | _TRUE when the count is over the facts in hand: absence concludes nothing in OWL, which never says it._ |
 | Compare Value | Atribut terdefinisi. | _A value property of the member (heightCm), compared with CompareToValue of the individual at the property's other end._ |
 | Compare Op | Atribut terdefinisi. | _How the member's value must compare with the other end's: <, <=, > or >=. Never OWL, which cannot compare two values._ |
 | Compare to Value | Atribut terdefinisi. | _A value property of the individual at the property's other end (minHeight)._ |

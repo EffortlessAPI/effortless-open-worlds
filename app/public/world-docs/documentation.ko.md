@@ -13,18 +13,18 @@ _Read from an ontology by ontology-to-rulebook; rulebook-to-ontology writes the 
 | **Individual** | Every individual of the ontology. | — |
 | Name | 우선순위에 따라 결정됩니다: ‘label’ 값이 비어 있는 경우에는 ‘individual ID’; 그 밖의 경우에는 ‘label’. | _The individual's label, or its id when it has none._ |
 | Label | 정의된 속성입니다. | _Its rdfs:label._ |
-| Is Stated Bandstand | 빈 문자열에 참입니다. | _Stated to be a Bandstand (rdf:type)._ |
-| Is Stated Building | 빈 문자열에 참입니다. | _Stated to be a Building (rdf:type)._ |
-| Is Stated Person | 빈 문자열에 참입니다. | _Stated to be a Person (rdf:type)._ |
-| Is Stated School | 빈 문자열에 참입니다. | _Stated to be a School (rdf:type)._ |
-| Is Stated Student | 빈 문자열에 참입니다. | _Stated to be a Student (rdf:type)._ |
-| Is Stated Teacher | 빈 문자열에 참입니다. | _Stated to be a Teacher (rdf:type)._ |
+| Is Stated Bandstand | 정의된 속성입니다. | _Stated to be a Bandstand (rdf:type)._ |
+| Is Stated Building | 정의된 속성입니다. | _Stated to be a Building (rdf:type)._ |
+| Is Stated Person | 정의된 속성입니다. | _Stated to be a Person (rdf:type)._ |
+| Is Stated School | 정의된 속성입니다. | _Stated to be a School (rdf:type)._ |
+| Is Stated Student | 정의된 속성입니다. | _Stated to be a Student (rdf:type)._ |
+| Is Stated Teacher | 정의된 속성입니다. | _Stated to be a Teacher (rdf:type)._ |
 | See Also | 정의된 속성입니다. | _A page about it (rdfs:seeAlso)._ |
 | Has Address | 정의된 속성입니다. | _hasAddress._ |
 | Has Favorite Color | 정의된 속성입니다. | _hasFavoriteColor._ |
 | Has Grade Level | 정의된 속성입니다. | _hasGradeLevel._ |
 | Has Role | 정의된 속성입니다. | _hasRole._ |
-| Is Juggler | 빈 문자열에 참입니다. | _isJuggler._ |
+| Is Juggler | 정의된 속성입니다. | _isJuggler._ |
 | Reasoning | 정의된 속성입니다. | _The row of Reasoning this row reads its switches from._ |
 | Bandstand Class is in | 연결된 ‘reasoning’ 레코드가 ‘in’에 해당하는 경우에 참입니다. | _Whether the class Bandstand is part of the ontology._ |
 | Is Bandstand | 다음 모두에 해당하는 경우(‘bandstand class is in’ 플래그가 설정된 경우 및 ‘stated bandstand’ 플래그가 설정된 경우)에 참입니다. | _TRUE when this individual is a Bandstand: stated, or concluded._ |
@@ -97,8 +97,8 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 | Name | 다음과 같이 계산됩니다: ‘subject label’, 이어서 “ is parent of ”, 이어서 ‘object label’. | _The row in words._ |
 | Subject | 정의된 속성입니다. | — |
 | Object | 정의된 속성입니다. | — |
-| Is Stated | 빈 문자열에 참입니다. | — |
-| Is Stated As Inverse | 빈 문자열에 참입니다. | — |
+| Is Stated | 정의된 속성입니다. | — |
+| Is Stated As Inverse | 정의된 속성입니다. | — |
 | Reasoning | 정의된 속성입니다. | _The row of Reasoning this row reads its switches from._ |
 | Is Child of is in | 연결된 ‘reasoning’ 레코드가 ‘child of is in’에 해당하는 경우에 참입니다. | _Whether isChildOf is part of the ontology._ |
 | Is Parent of is in | 연결된 ‘reasoning’ 레코드가 ‘parent of is in’에 해당하는 경우에 참입니다. | _Whether isParentOf is part of the ontology._ |
@@ -140,7 +140,7 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 | Name | 다음과 같이 계산됩니다: ‘subject label’, 이어서 “ is friend of ”, 이어서 ‘object label’. | _The row in words._ |
 | Subject | 정의된 속성입니다. | — |
 | Object | 정의된 속성입니다. | — |
-| Is Stated | 빈 문자열에 참입니다. | — |
+| Is Stated | 정의된 속성입니다. | — |
 | Reasoning | 정의된 속성입니다. | _The row of Reasoning this row reads its switches from._ |
 | Is Friend of is in | 연결된 ‘reasoning’ 레코드가 ‘friend of is in’에 해당하는 경우에 참입니다. | _Whether isFriendOf is part of the ontology._ |
 | Is Friend of Stated Here | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 ‘friend of is in’ 플래그가 설정된 경우)에 참입니다. | _TRUE when this row states isFriendOf from Subject to Object._ |
@@ -174,7 +174,7 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 | Name | 다음과 같이 계산됩니다: ‘subject label’, 이어서 “ is spouse of ”, 이어서 ‘object label’. | _The row in words._ |
 | Subject | 정의된 속성입니다. | — |
 | Object | 정의된 속성입니다. | — |
-| Is Stated | 빈 문자열에 참입니다. | — |
+| Is Stated | 정의된 속성입니다. | — |
 | Reasoning | 정의된 속성입니다. | _The row of Reasoning this row reads its switches from._ |
 | Is Spouse of is in | 연결된 ‘reasoning’ 레코드가 ‘spouse of is in’에 해당하는 경우에 참입니다. | _Whether isSpouseOf is part of the ontology._ |
 | Is Spouse of Stated Here | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 ‘spouse of is in’ 플래그가 설정된 경우)에 참입니다. | _TRUE when this row states isSpouseOf from Subject to Object._ |
@@ -207,7 +207,7 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 | Name | 다음과 같이 계산됩니다: ‘subject label’, 이어서 “ attends ”, 이어서 ‘object label’. | _The row in words._ |
 | Subject | 정의된 속성입니다. | — |
 | Object | 정의된 속성입니다. | — |
-| Is Stated | 빈 문자열에 참입니다. | — |
+| Is Stated | 정의된 속성입니다. | — |
 | Reasoning | 정의된 속성입니다. | _The row of Reasoning this row reads its switches from._ |
 | Attends is in | 연결된 ‘reasoning’ 레코드가 ‘in’에 해당하는 경우에 참입니다. | _Whether attends is part of the ontology._ |
 | Attends Holds | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 ‘attends is in’ 플래그가 설정된 경우)에 참입니다. | _TRUE when this row states attends from Subject to Object._ |
@@ -239,7 +239,7 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 | Name | 다음과 같이 계산됩니다: ‘subject label’, 이어서 “ is grandparent of ”, 이어서 ‘object label’. | _The row in words._ |
 | Subject | 정의된 속성입니다. | — |
 | Object | 정의된 속성입니다. | — |
-| Is Stated | 빈 문자열에 참입니다. | — |
+| Is Stated | 정의된 속성입니다. | — |
 | Reasoning | 정의된 속성입니다. | _The row of Reasoning this row reads its switches from._ |
 | Is Grandparent of is in | 연결된 ‘reasoning’ 레코드가 ‘grandparent of is in’에 해당하는 경우에 참입니다. | _Whether isGrandparentOf is part of the ontology._ |
 | Is Grandparent of Stated Here | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 ‘grandparent of is in’ 플래그가 설정된 경우)에 참입니다. | _TRUE when this row states isGrandparentOf from Subject to Object._ |
@@ -269,7 +269,7 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 | Name | 다음과 같이 계산됩니다: ‘subject label’, 이어서 “ is sibling of ”, 이어서 ‘object label’. | _The row in words._ |
 | Subject | 정의된 속성입니다. | — |
 | Object | 정의된 속성입니다. | — |
-| Is Stated | 빈 문자열에 참입니다. | — |
+| Is Stated | 정의된 속성입니다. | — |
 | Reasoning | 정의된 속성입니다. | _The row of Reasoning this row reads its switches from._ |
 | Is Sibling of is in | 연결된 ‘reasoning’ 레코드가 ‘sibling of is in’에 해당하는 경우에 참입니다. | _Whether isSiblingOf is part of the ontology._ |
 | Is Sibling of Stated Here | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 ‘sibling of is in’ 플래그가 설정된 경우)에 참입니다. | _TRUE when this row states isSiblingOf from Subject to Object._ |
@@ -302,7 +302,7 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 | Name | 다음과 같이 계산됩니다: ‘subject label’, 이어서 “ is ancestor of ”, 이어서 ‘object label’. | _The row in words._ |
 | Subject | 정의된 속성입니다. | — |
 | Object | 정의된 속성입니다. | — |
-| Is Stated | 빈 문자열에 참입니다. | — |
+| Is Stated | 정의된 속성입니다. | — |
 | Reasoning | 정의된 속성입니다. | _The row of Reasoning this row reads its switches from._ |
 | Is Ancestor of is in | 연결된 ‘reasoning’ 레코드가 ‘ancestor of is in’에 해당하는 경우에 참입니다. | _Whether isAncestorOf is part of the ontology._ |
 | Is Ancestor of Stated Here | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 ‘ancestor of is in’ 플래그가 설정된 경우)에 참입니다. | _TRUE when this row states isAncestorOf from Subject to Object._ |
@@ -338,7 +338,7 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 | Name | 다음과 같이 계산됩니다: ‘subject label’, 이어서 “ is classmate of ”, 이어서 ‘object label’. | _The row in words._ |
 | Subject | 정의된 속성입니다. | — |
 | Object | 정의된 속성입니다. | — |
-| Is Stated | 빈 문자열에 참입니다. | — |
+| Is Stated | 정의된 속성입니다. | — |
 | Reasoning | 정의된 속성입니다. | _The row of Reasoning this row reads its switches from._ |
 | Is Classmate of is in | 연결된 ‘reasoning’ 레코드가 ‘classmate of is in’에 해당하는 경우에 참입니다. | _Whether isClassmateOf is part of the ontology._ |
 | Is Classmate of Stated Here | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 ‘classmate of is in’ 플래그가 설정된 경우)에 참입니다. | _TRUE when this row states isClassmateOf from Subject to Object._ |
@@ -359,7 +359,7 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 | Name | 다음과 같이 계산됩니다: ‘subject label’, 이어서 “ plays at ”, 이어서 ‘object label’. | _The row in words._ |
 | Subject | 정의된 속성입니다. | — |
 | Object | 정의된 속성입니다. | — |
-| Is Stated | 빈 문자열에 참입니다. | — |
+| Is Stated | 정의된 속성입니다. | — |
 | Reasoning | 정의된 속성입니다. | _The row of Reasoning this row reads its switches from._ |
 | Plays At is in | 연결된 ‘reasoning’ 레코드가 ‘in’에 해당하는 경우에 참입니다. | _Whether playsAt is part of the ontology._ |
 | Plays At Holds | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 ‘plays at is in’ 플래그가 설정된 경우)에 참입니다. | _TRUE when this row states playsAt from Subject to Object._ |
@@ -376,7 +376,7 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 | Name | 다음과 같이 계산됩니다: ‘subject label’, 이어서 “ teaches ”, 이어서 ‘object label’. | _The row in words._ |
 | Subject | 정의된 속성입니다. | — |
 | Object | 정의된 속성입니다. | — |
-| Is Stated | 빈 문자열에 참입니다. | — |
+| Is Stated | 정의된 속성입니다. | — |
 | Reasoning | 정의된 속성입니다. | _The row of Reasoning this row reads its switches from._ |
 | Teaches is in | 연결된 ‘reasoning’ 레코드가 ‘in’에 해당하는 경우에 참입니다. | _Whether teaches is part of the ontology._ |
 | Teaches Holds | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 ‘teaches is in’ 플래그가 설정된 경우)에 참입니다. | _TRUE when this row states teaches from Subject to Object._ |
@@ -401,11 +401,11 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 | Inverse Label | 정의된 속성입니다. | — |
 | Inverse Rdfs Label | 정의된 속성입니다. | — |
 | Inverse Stated Field | 정의된 속성입니다. | — |
-| Is Symmetric | 빈 문자열에 참입니다. | — |
-| Is Transitive | 빈 문자열에 참입니다. | — |
-| Is Functional | 빈 문자열에 참입니다. | — |
-| Is Irreflexive | 빈 문자열에 참입니다. | — |
-| Is Asymmetric | 빈 문자열에 참입니다. | — |
+| Is Symmetric | 정의된 속성입니다. | — |
+| Is Transitive | 정의된 속성입니다. | — |
+| Is Functional | 정의된 속성입니다. | — |
+| Is Irreflexive | 정의된 속성입니다. | — |
+| Is Asymmetric | 정의된 속성입니다. | — |
 | Sub Property of | 정의된 속성입니다. | — |
 | Disjoint With | 정의된 속성입니다. | — |
 | Chain of | 정의된 속성입니다. | — |
@@ -433,19 +433,19 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 | Type of | 정의된 속성입니다. | — |
 | Rdfs Label | 정의된 속성입니다. | — |
 | Disjoint Classes | 정의된 속성입니다. | — |
-| Rows are Distinct | 빈 문자열에 참입니다. | — |
-| Is Functional | 빈 문자열에 참입니다. | — |
-| Is Symmetric | 빈 문자열에 참입니다. | — |
-| Is Transitive | 빈 문자열에 참입니다. | — |
-| Is Irreflexive | 빈 문자열에 참입니다. | — |
-| Is Asymmetric | 빈 문자열에 참입니다. | — |
+| Rows are Distinct | 정의된 속성입니다. | — |
+| Is Functional | 정의된 속성입니다. | — |
+| Is Symmetric | 정의된 속성입니다. | — |
+| Is Transitive | 정의된 속성입니다. | — |
+| Is Irreflexive | 정의된 속성입니다. | — |
+| Is Asymmetric | 정의된 속성입니다. | — |
 | Sub Property of | 정의된 속성입니다. | — |
 | Disjoint With | 정의된 속성입니다. | — |
 | Domain Class | 정의된 속성입니다. | — |
 | Range Class | 정의된 속성입니다. | — |
 | Intersection of | 정의된 속성입니다. | — |
 | On Property | 정의된 속성입니다. | — |
-| On Inverse | 빈 문자열에 참입니다. | — |
+| On Inverse | 정의된 속성입니다. | — |
 | Has Value | 정의된 속성입니다. | — |
 | Some Values From | 정의된 속성입니다. | — |
 | Min Count | 정의된 속성입니다. | — |
@@ -468,7 +468,7 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 | Subject | 정의된 속성입니다. | — |
 | Predicate | 정의된 속성입니다. | — |
 | Object | 정의된 속성입니다. | — |
-| Object is Literal | 빈 문자열에 참입니다. | — |
+| Object is Literal | 정의된 속성입니다. | — |
 | Datatype | 정의된 속성입니다. | — |
 | Turtle | 정의된 속성입니다. | — |
 
@@ -523,37 +523,37 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 | 용어 | 설명 | 부연 설명 |
 |------|-------------|-------------------|
 | **Reasoning** | Which rules are switched on. One row; every table reads its switches from it. | — |
-| Inverse is on | 빈 문자열에 참입니다. | _Inverse: a fact of a property is the fact of its inverse read the other way._ |
-| Symmetric is on | 빈 문자열에 참입니다. | _Symmetric: a fact of a symmetric property holds both ways._ |
-| Subproperty is on | 빈 문자열에 참입니다. | _Subproperty: a fact of a property is a fact of each property it is a subproperty of._ |
-| Chain is on | 빈 문자열에 참입니다. | _Property chain: a property follows from one link then another._ |
-| Transitive is on | 빈 문자열에 참입니다. | _Transitive: a transitive property holds over any number of its links._ |
-| Domain Range is on | 빈 문자열에 참입니다. | _Domain and range: what a property is said of, and what it links to, is of the property's classes._ |
-| Subclass is on | 빈 문자열에 참입니다. | _Subclass: a member of a class is a member of each class it is a kind of._ |
-| Disjoint is on | 빈 문자열에 참입니다. | _Disjoint: two properties, or two classes, that are disjoint and both hold are a contradiction._ |
-| Attends is in | 빈 문자열에 참입니다. | _Whether attends is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Is Ancestor of is in | 빈 문자열에 참입니다. | _Whether isAncestorOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Is Child of is in | 빈 문자열에 참입니다. | _Whether isChildOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Is Classmate of is in | 빈 문자열에 참입니다. | _Whether isClassmateOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Is Friend of is in | 빈 문자열에 참입니다. | _Whether isFriendOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Is Grandparent of is in | 빈 문자열에 참입니다. | _Whether isGrandparentOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Is Parent of is in | 빈 문자열에 참입니다. | _Whether isParentOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Is Sibling of is in | 빈 문자열에 참입니다. | _Whether isSiblingOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Is Spouse of is in | 빈 문자열에 참입니다. | _Whether isSpouseOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Plays At is in | 빈 문자열에 참입니다. | _Whether playsAt is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Teaches is in | 빈 문자열에 참입니다. | _Whether teaches is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Bandstand Class is in | 빈 문자열에 참입니다. | _Whether the class Bandstand is part of the ontology. Switched off, nobody is a Bandstand, stated or concluded._ |
-| Big School Class is in | 빈 문자열에 참입니다. | _Whether the class BigSchool is part of the ontology. Switched off, nobody is a BigSchool, stated or concluded._ |
-| Big School Student Class is in | 빈 문자열에 참입니다. | _Whether the class BigSchoolStudent is part of the ontology. Switched off, nobody is a BigSchoolStudent, stated or concluded._ |
-| Building Class is in | 빈 문자열에 참입니다. | _Whether the class Building is part of the ontology. Switched off, nobody is a Building, stated or concluded._ |
-| Empty Building Class is in | 빈 문자열에 참입니다. | _Whether the class EmptyBuilding is part of the ontology. Switched off, nobody is a EmptyBuilding, stated or concluded._ |
-| Person Class is in | 빈 문자열에 참입니다. | _Whether the class Person is part of the ontology. Switched off, nobody is a Person, stated or concluded._ |
-| School Class is in | 빈 문자열에 참입니다. | _Whether the class School is part of the ontology. Switched off, nobody is a School, stated or concluded._ |
-| Student Class is in | 빈 문자열에 참입니다. | _Whether the class Student is part of the ontology. Switched off, nobody is a Student, stated or concluded._ |
-| Teacher Class is in | 빈 문자열에 참입니다. | _Whether the class Teacher is part of the ontology. Switched off, nobody is a Teacher, stated or concluded._ |
+| Inverse is on | 정의된 속성입니다. | _Inverse: a fact of a property is the fact of its inverse read the other way._ |
+| Symmetric is on | 정의된 속성입니다. | _Symmetric: a fact of a symmetric property holds both ways._ |
+| Subproperty is on | 정의된 속성입니다. | _Subproperty: a fact of a property is a fact of each property it is a subproperty of._ |
+| Chain is on | 정의된 속성입니다. | _Property chain: a property follows from one link then another._ |
+| Transitive is on | 정의된 속성입니다. | _Transitive: a transitive property holds over any number of its links._ |
+| Domain Range is on | 정의된 속성입니다. | _Domain and range: what a property is said of, and what it links to, is of the property's classes._ |
+| Subclass is on | 정의된 속성입니다. | _Subclass: a member of a class is a member of each class it is a kind of._ |
+| Disjoint is on | 정의된 속성입니다. | _Disjoint: two properties, or two classes, that are disjoint and both hold are a contradiction._ |
+| Attends is in | 정의된 속성입니다. | _Whether attends is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Is Ancestor of is in | 정의된 속성입니다. | _Whether isAncestorOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Is Child of is in | 정의된 속성입니다. | _Whether isChildOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Is Classmate of is in | 정의된 속성입니다. | _Whether isClassmateOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Is Friend of is in | 정의된 속성입니다. | _Whether isFriendOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Is Grandparent of is in | 정의된 속성입니다. | _Whether isGrandparentOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Is Parent of is in | 정의된 속성입니다. | _Whether isParentOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Is Sibling of is in | 정의된 속성입니다. | _Whether isSiblingOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Is Spouse of is in | 정의된 속성입니다. | _Whether isSpouseOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Plays At is in | 정의된 속성입니다. | _Whether playsAt is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Teaches is in | 정의된 속성입니다. | _Whether teaches is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Bandstand Class is in | 정의된 속성입니다. | _Whether the class Bandstand is part of the ontology. Switched off, nobody is a Bandstand, stated or concluded._ |
+| Big School Class is in | 정의된 속성입니다. | _Whether the class BigSchool is part of the ontology. Switched off, nobody is a BigSchool, stated or concluded._ |
+| Big School Student Class is in | 정의된 속성입니다. | _Whether the class BigSchoolStudent is part of the ontology. Switched off, nobody is a BigSchoolStudent, stated or concluded._ |
+| Building Class is in | 정의된 속성입니다. | _Whether the class Building is part of the ontology. Switched off, nobody is a Building, stated or concluded._ |
+| Empty Building Class is in | 정의된 속성입니다. | _Whether the class EmptyBuilding is part of the ontology. Switched off, nobody is a EmptyBuilding, stated or concluded._ |
+| Person Class is in | 정의된 속성입니다. | _Whether the class Person is part of the ontology. Switched off, nobody is a Person, stated or concluded._ |
+| School Class is in | 정의된 속성입니다. | _Whether the class School is part of the ontology. Switched off, nobody is a School, stated or concluded._ |
+| Student Class is in | 정의된 속성입니다. | _Whether the class Student is part of the ontology. Switched off, nobody is a Student, stated or concluded._ |
+| Teacher Class is in | 정의된 속성입니다. | _Whether the class Teacher is part of the ontology. Switched off, nobody is a Teacher, stated or concluded._ |
 | Clock Instant | 정의된 속성입니다. | _The world's clock: the time it showed when it was last set (paused, run, sped up or wound back)._ |
 | Clock Set At | 정의된 속성입니다. | _The time outside the world (the engine's NOW()) when the clock was last set._ |
-| Clock is Running | 빈 문자열에 참입니다. | _Whether the world's clock runs. Stopped, the world's now stays at ClockInstant._ |
+| Clock is Running | 정의된 속성입니다. | _Whether the world's clock runs. Stopped, the world's now stays at ClockInstant._ |
 | Clock Speed | 정의된 속성입니다. | _How many of the world's seconds pass in each second outside it while the clock runs (1: as fast; 10: ten times)._ |
 | World Now | 다음과 같이 계산됩니다: ‘clock instant’ 값이 있는 경우에는 다음 모두에 해당하는 경우(‘clock is running’ 플래그가 설정된 경우 및 ‘clock set at’ 값이 있는 경우)에는 ‘clock instant’에서 ‘clock set at’부터 현재 날짜 및 시각까지의 기간(초 단위) 곱하기 ‘clock speed’의 소수점 이하 0자리 반올림 결과초 후, 그 밖의 경우에는 ‘clock instant’, 그 밖의 경우에는 값 없음. ⚠︎ 기계적 표현 <!-- rulespeak:reword --> | _The world's now: the clock's time, and while it runs, as many of the world's seconds more as have passed outside it since it was set, times its speed. Every NOW() of a derived value reads it._ |
 | Big School Min Size | 정의된 속성입니다. | _A setting: the least number that makes a BigSchool._ |
@@ -600,7 +600,7 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 
 | Inverse is on | Symmetric is on | Subproperty is on | Chain is on | Transitive is on | Domain Range is on | Subclass is on | Disjoint is on | Attends is in | Is Ancestor of is in | Is Child of is in | Is Classmate of is in | Is Friend of is in | Is Grandparent of is in | Is Parent of is in | Is Sibling of is in | Is Spouse of is in | Plays At is in | Teaches is in | Bandstand Class is in | Big School Class is in | Big School Student Class is in | Building Class is in | Empty Building Class is in | Person Class is in | School Class is in | Student Class is in | Teacher Class is in | Clock Instant | Clock Set At | Clock is Running | Clock Speed | World Now ƒ | Big School Min Size | Attends Links Conclusion Count ƒ | Attends Links Stated Count ƒ | Individuals Conclusion Count ƒ | Individuals Stated Count ƒ | Is Ancestor of Links Conclusion Count ƒ | Is Ancestor of Links Stated Count ƒ | Is Classmate of Links Conclusion Count ƒ | Is Classmate of Links Stated Count ƒ | Is Friend of Links Conclusion Count ƒ | Is Friend of Links Stated Count ƒ | Is Grandparent of Links Conclusion Count ƒ | Is Grandparent of Links Stated Count ƒ | Is Parent of Links Conclusion Count ƒ | Is Parent of Links Contradiction Count ƒ | Is Parent of Links Stated Count ƒ | Is Sibling of Links Conclusion Count ƒ | Is Sibling of Links Stated Count ƒ | Is Spouse of Links Conclusion Count ƒ | Is Spouse of Links Stated Count ƒ | Plays At Links Conclusion Count ƒ | Plays At Links Stated Count ƒ | Teaches Links Conclusion Count ƒ | Teaches Links Stated Count ƒ | Bandstand Member Count ƒ | Big School Member Count ƒ | Big School Student Member Count ƒ | Building Member Count ƒ | Empty Building Member Count ƒ | Person Member Count ƒ | School Member Count ƒ | Student Member Count ƒ | Teacher Member Count ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Violations ƒ | Is Consistent ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| true | true | true | true | true | true | true | true | true | false | true | false | true | false | true | true | true | false | false | true | true | true | true | true | true | true | true | true | 2026-12-20T12:00:00Z | 2026-12-20T12:00:00Z | true | 1 | — | 3 | 0 | 4 | 18 | 15 | 0 | 0 | 0 | 0 | 3 | 3 | 0 | 0 | 4 | 0 | 4 | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 1 | 1 | 4 | 1 | 0 | 8 | 1 | 4 | 1 | 28 | 27 | 0 | 0 | true |
+| true | true | true | true | true | true | true | true | true | false | true | false | true | false | true | true | true | false | false | true | true | true | true | true | true | true | true | true | 2026-12-20T12:00:00Z | 2026-12-20T12:00:00Z | true | 1 | 2026-12-24T03:10:27+00:00 | 3 | 0 | 4 | 18 | 15 | 0 | 0 | 0 | 0 | 3 | 3 | 0 | 0 | 4 | 0 | 4 | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 1 | 1 | 4 | 1 | 0 | 8 | 1 | 4 | 1 | 28 | 27 | 0 | 0 | true |
 
 _ƒ 표시는 계산된 열을 나타냅니다._
 
@@ -695,14 +695,14 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 | Label | 정의된 속성입니다. | _The class in words._ |
 | Intersection of | 정의된 속성입니다. | _The classes a member is of, all of them (comma-separated)._ |
 | On Property | 정의된 속성입니다. | _The property the definition asks about._ |
-| On Inverse | 빈 문자열에 참입니다. | _TRUE when the property is read backwards._ |
+| On Inverse | 정의된 속성입니다. | _TRUE when the property is read backwards._ |
 | Has Value | 정의된 속성입니다. | _The value, or the individual, the property must have._ |
 | Some Values From | 정의된 속성입니다. | _The class at least one of the property's values must be of._ |
 | Min Count | 정의된 속성입니다. | _The least number of the property's values._ |
 | Min Count From | 정의된 속성입니다. | _Table.Field: the field of a one-row table that holds the least number (a setting of Reasoning)._ |
 | On Class | 정의된 속성입니다. | _The class the counted values must be of._ |
 | Max Count | 정의된 속성입니다. | _The greatest number of the property's values (closed world only)._ |
-| Is Closed World | 빈 문자열에 참입니다. | _TRUE when the count is over the facts in hand: absence concludes nothing in OWL, which never says it._ |
+| Is Closed World | 정의된 속성입니다. | _TRUE when the count is over the facts in hand: absence concludes nothing in OWL, which never says it._ |
 | Compare Value | 정의된 속성입니다. | _A value property of the member (heightCm), compared with CompareToValue of the individual at the property's other end._ |
 | Compare Op | 정의된 속성입니다. | _How the member's value must compare with the other end's: <, <=, > or >=. Never OWL, which cannot compare two values._ |
 | Compare to Value | 정의된 속성입니다. | _A value property of the individual at the property's other end (minHeight)._ |

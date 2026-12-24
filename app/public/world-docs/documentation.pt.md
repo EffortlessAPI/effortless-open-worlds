@@ -14,18 +14,18 @@ _Read from an ontology by ontology-to-rulebook; rulebook-to-ontology writes the 
 | **Individual** | Every individual of the ontology. | — |
 | Name | Determinado por prioridade: o individual ID se o label está vazio; em todos os outros casos, o label. | _The individual's label, or its id when it has none._ |
 | Label | Um atributo definido. | _Its rdfs:label._ |
-| Is Stated Bandstand | Verdadeiro quando uma cadeia vazia. | _Stated to be a Bandstand (rdf:type)._ |
-| Is Stated Building | Verdadeiro quando uma cadeia vazia. | _Stated to be a Building (rdf:type)._ |
-| Is Stated Person | Verdadeiro quando uma cadeia vazia. | _Stated to be a Person (rdf:type)._ |
-| Is Stated School | Verdadeiro quando uma cadeia vazia. | _Stated to be a School (rdf:type)._ |
-| Is Stated Student | Verdadeiro quando uma cadeia vazia. | _Stated to be a Student (rdf:type)._ |
-| Is Stated Teacher | Verdadeiro quando uma cadeia vazia. | _Stated to be a Teacher (rdf:type)._ |
+| Is Stated Bandstand | Um atributo definido. | _Stated to be a Bandstand (rdf:type)._ |
+| Is Stated Building | Um atributo definido. | _Stated to be a Building (rdf:type)._ |
+| Is Stated Person | Um atributo definido. | _Stated to be a Person (rdf:type)._ |
+| Is Stated School | Um atributo definido. | _Stated to be a School (rdf:type)._ |
+| Is Stated Student | Um atributo definido. | _Stated to be a Student (rdf:type)._ |
+| Is Stated Teacher | Um atributo definido. | _Stated to be a Teacher (rdf:type)._ |
 | See Also | Um atributo definido. | _A page about it (rdfs:seeAlso)._ |
 | Has Address | Um atributo definido. | _hasAddress._ |
 | Has Favorite Color | Um atributo definido. | _hasFavoriteColor._ |
 | Has Grade Level | Um atributo definido. | _hasGradeLevel._ |
 | Has Role | Um atributo definido. | _hasRole._ |
-| Is Juggler | Verdadeiro quando uma cadeia vazia. | _isJuggler._ |
+| Is Juggler | Um atributo definido. | _isJuggler._ |
 | Reasoning | Um atributo definido. | _The row of Reasoning this row reads its switches from._ |
 | Bandstand Class is in | Verdadeiro quando o reasoning vinculado é in. | _Whether the class Bandstand is part of the ontology._ |
 | Is Bandstand | Verdadeiro quando tudo o que segue é verdadeiro: o indicador “bandstand class is in” está ativado e o indicador “stated bandstand” está ativado. | _TRUE when this individual is a Bandstand: stated, or concluded._ |
@@ -98,8 +98,8 @@ _ƒ marca uma coluna calculada._
 | Name | Calculado como o subject label, seguido de “ is parent of ”, seguido de o object label. | _The row in words._ |
 | Subject | Um atributo definido. | — |
 | Object | Um atributo definido. | — |
-| Is Stated | Verdadeiro quando uma cadeia vazia. | — |
-| Is Stated As Inverse | Verdadeiro quando uma cadeia vazia. | — |
+| Is Stated | Um atributo definido. | — |
+| Is Stated As Inverse | Um atributo definido. | — |
 | Reasoning | Um atributo definido. | _The row of Reasoning this row reads its switches from._ |
 | Is Child of is in | Verdadeiro quando o reasoning vinculado é um child of is in. | _Whether isChildOf is part of the ontology._ |
 | Is Parent of is in | Verdadeiro quando o reasoning vinculado é um parent of is in. | _Whether isParentOf is part of the ontology._ |
@@ -141,7 +141,7 @@ _ƒ marca uma coluna calculada._
 | Name | Calculado como o subject label, seguido de “ is friend of ”, seguido de o object label. | _The row in words._ |
 | Subject | Um atributo definido. | — |
 | Object | Um atributo definido. | — |
-| Is Stated | Verdadeiro quando uma cadeia vazia. | — |
+| Is Stated | Um atributo definido. | — |
 | Reasoning | Um atributo definido. | _The row of Reasoning this row reads its switches from._ |
 | Is Friend of is in | Verdadeiro quando o reasoning vinculado é um friend of is in. | _Whether isFriendOf is part of the ontology._ |
 | Is Friend of Stated Here | Verdadeiro quando tudo o que segue é verdadeiro: o indicador “stated” está ativado e o indicador “friend of is in” está ativado. | _TRUE when this row states isFriendOf from Subject to Object._ |
@@ -175,7 +175,7 @@ _ƒ marca uma coluna calculada._
 | Name | Calculado como o subject label, seguido de “ is spouse of ”, seguido de o object label. | _The row in words._ |
 | Subject | Um atributo definido. | — |
 | Object | Um atributo definido. | — |
-| Is Stated | Verdadeiro quando uma cadeia vazia. | — |
+| Is Stated | Um atributo definido. | — |
 | Reasoning | Um atributo definido. | _The row of Reasoning this row reads its switches from._ |
 | Is Spouse of is in | Verdadeiro quando o reasoning vinculado é um spouse of is in. | _Whether isSpouseOf is part of the ontology._ |
 | Is Spouse of Stated Here | Verdadeiro quando tudo o que segue é verdadeiro: o indicador “stated” está ativado e o indicador “spouse of is in” está ativado. | _TRUE when this row states isSpouseOf from Subject to Object._ |
@@ -208,7 +208,7 @@ _ƒ marca uma coluna calculada._
 | Name | Calculado como o subject label, seguido de “ attends ”, seguido de o object label. | _The row in words._ |
 | Subject | Um atributo definido. | — |
 | Object | Um atributo definido. | — |
-| Is Stated | Verdadeiro quando uma cadeia vazia. | — |
+| Is Stated | Um atributo definido. | — |
 | Reasoning | Um atributo definido. | _The row of Reasoning this row reads its switches from._ |
 | Attends is in | Verdadeiro quando o reasoning vinculado é in. | _Whether attends is part of the ontology._ |
 | Attends Holds | Verdadeiro quando tudo o que segue é verdadeiro: o indicador “stated” está ativado e o indicador “attends is in” está ativado. | _TRUE when this row states attends from Subject to Object._ |
@@ -240,7 +240,7 @@ _ƒ marca uma coluna calculada._
 | Name | Calculado como o subject label, seguido de “ is grandparent of ”, seguido de o object label. | _The row in words._ |
 | Subject | Um atributo definido. | — |
 | Object | Um atributo definido. | — |
-| Is Stated | Verdadeiro quando uma cadeia vazia. | — |
+| Is Stated | Um atributo definido. | — |
 | Reasoning | Um atributo definido. | _The row of Reasoning this row reads its switches from._ |
 | Is Grandparent of is in | Verdadeiro quando o reasoning vinculado é um grandparent of is in. | _Whether isGrandparentOf is part of the ontology._ |
 | Is Grandparent of Stated Here | Verdadeiro quando tudo o que segue é verdadeiro: o indicador “stated” está ativado e o indicador “grandparent of is in” está ativado. | _TRUE when this row states isGrandparentOf from Subject to Object._ |
@@ -270,7 +270,7 @@ _ƒ marca uma coluna calculada._
 | Name | Calculado como o subject label, seguido de “ is sibling of ”, seguido de o object label. | _The row in words._ |
 | Subject | Um atributo definido. | — |
 | Object | Um atributo definido. | — |
-| Is Stated | Verdadeiro quando uma cadeia vazia. | — |
+| Is Stated | Um atributo definido. | — |
 | Reasoning | Um atributo definido. | _The row of Reasoning this row reads its switches from._ |
 | Is Sibling of is in | Verdadeiro quando o reasoning vinculado é um sibling of is in. | _Whether isSiblingOf is part of the ontology._ |
 | Is Sibling of Stated Here | Verdadeiro quando tudo o que segue é verdadeiro: o indicador “stated” está ativado e o indicador “sibling of is in” está ativado. | _TRUE when this row states isSiblingOf from Subject to Object._ |
@@ -303,7 +303,7 @@ _ƒ marca uma coluna calculada._
 | Name | Calculado como o subject label, seguido de “ is ancestor of ”, seguido de o object label. | _The row in words._ |
 | Subject | Um atributo definido. | — |
 | Object | Um atributo definido. | — |
-| Is Stated | Verdadeiro quando uma cadeia vazia. | — |
+| Is Stated | Um atributo definido. | — |
 | Reasoning | Um atributo definido. | _The row of Reasoning this row reads its switches from._ |
 | Is Ancestor of is in | Verdadeiro quando o reasoning vinculado é um ancestor of is in. | _Whether isAncestorOf is part of the ontology._ |
 | Is Ancestor of Stated Here | Verdadeiro quando tudo o que segue é verdadeiro: o indicador “stated” está ativado e o indicador “ancestor of is in” está ativado. | _TRUE when this row states isAncestorOf from Subject to Object._ |
@@ -339,7 +339,7 @@ _ƒ marca uma coluna calculada._
 | Name | Calculado como o subject label, seguido de “ is classmate of ”, seguido de o object label. | _The row in words._ |
 | Subject | Um atributo definido. | — |
 | Object | Um atributo definido. | — |
-| Is Stated | Verdadeiro quando uma cadeia vazia. | — |
+| Is Stated | Um atributo definido. | — |
 | Reasoning | Um atributo definido. | _The row of Reasoning this row reads its switches from._ |
 | Is Classmate of is in | Verdadeiro quando o reasoning vinculado é um classmate of is in. | _Whether isClassmateOf is part of the ontology._ |
 | Is Classmate of Stated Here | Verdadeiro quando tudo o que segue é verdadeiro: o indicador “stated” está ativado e o indicador “classmate of is in” está ativado. | _TRUE when this row states isClassmateOf from Subject to Object._ |
@@ -360,7 +360,7 @@ _ƒ marca uma coluna calculada._
 | Name | Calculado como o subject label, seguido de “ plays at ”, seguido de o object label. | _The row in words._ |
 | Subject | Um atributo definido. | — |
 | Object | Um atributo definido. | — |
-| Is Stated | Verdadeiro quando uma cadeia vazia. | — |
+| Is Stated | Um atributo definido. | — |
 | Reasoning | Um atributo definido. | _The row of Reasoning this row reads its switches from._ |
 | Plays At is in | Verdadeiro quando o reasoning vinculado é in. | _Whether playsAt is part of the ontology._ |
 | Plays At Holds | Verdadeiro quando tudo o que segue é verdadeiro: o indicador “stated” está ativado e o indicador “plays at is in” está ativado. | _TRUE when this row states playsAt from Subject to Object._ |
@@ -377,7 +377,7 @@ _ƒ marca uma coluna calculada._
 | Name | Calculado como o subject label, seguido de “ teaches ”, seguido de o object label. | _The row in words._ |
 | Subject | Um atributo definido. | — |
 | Object | Um atributo definido. | — |
-| Is Stated | Verdadeiro quando uma cadeia vazia. | — |
+| Is Stated | Um atributo definido. | — |
 | Reasoning | Um atributo definido. | _The row of Reasoning this row reads its switches from._ |
 | Teaches is in | Verdadeiro quando o reasoning vinculado é in. | _Whether teaches is part of the ontology._ |
 | Teaches Holds | Verdadeiro quando tudo o que segue é verdadeiro: o indicador “stated” está ativado e o indicador “teaches is in” está ativado. | _TRUE when this row states teaches from Subject to Object._ |
@@ -402,11 +402,11 @@ _ƒ marca uma coluna calculada._
 | Inverse Label | Um atributo definido. | — |
 | Inverse Rdfs Label | Um atributo definido. | — |
 | Inverse Stated Field | Um atributo definido. | — |
-| Is Symmetric | Verdadeiro quando uma cadeia vazia. | — |
-| Is Transitive | Verdadeiro quando uma cadeia vazia. | — |
-| Is Functional | Verdadeiro quando uma cadeia vazia. | — |
-| Is Irreflexive | Verdadeiro quando uma cadeia vazia. | — |
-| Is Asymmetric | Verdadeiro quando uma cadeia vazia. | — |
+| Is Symmetric | Um atributo definido. | — |
+| Is Transitive | Um atributo definido. | — |
+| Is Functional | Um atributo definido. | — |
+| Is Irreflexive | Um atributo definido. | — |
+| Is Asymmetric | Um atributo definido. | — |
 | Sub Property of | Um atributo definido. | — |
 | Disjoint With | Um atributo definido. | — |
 | Chain of | Um atributo definido. | — |
@@ -434,19 +434,19 @@ _ƒ marca uma coluna calculada._
 | Type of | Um atributo definido. | — |
 | Rdfs Label | Um atributo definido. | — |
 | Disjoint Classes | Um atributo definido. | — |
-| Rows are Distinct | Verdadeiro quando uma cadeia vazia. | — |
-| Is Functional | Verdadeiro quando uma cadeia vazia. | — |
-| Is Symmetric | Verdadeiro quando uma cadeia vazia. | — |
-| Is Transitive | Verdadeiro quando uma cadeia vazia. | — |
-| Is Irreflexive | Verdadeiro quando uma cadeia vazia. | — |
-| Is Asymmetric | Verdadeiro quando uma cadeia vazia. | — |
+| Rows are Distinct | Um atributo definido. | — |
+| Is Functional | Um atributo definido. | — |
+| Is Symmetric | Um atributo definido. | — |
+| Is Transitive | Um atributo definido. | — |
+| Is Irreflexive | Um atributo definido. | — |
+| Is Asymmetric | Um atributo definido. | — |
 | Sub Property of | Um atributo definido. | — |
 | Disjoint With | Um atributo definido. | — |
 | Domain Class | Um atributo definido. | — |
 | Range Class | Um atributo definido. | — |
 | Intersection of | Um atributo definido. | — |
 | On Property | Um atributo definido. | — |
-| On Inverse | Verdadeiro quando uma cadeia vazia. | — |
+| On Inverse | Um atributo definido. | — |
 | Has Value | Um atributo definido. | — |
 | Some Values From | Um atributo definido. | — |
 | Min Count | Um atributo definido. | — |
@@ -469,7 +469,7 @@ _ƒ marca uma coluna calculada._
 | Subject | Um atributo definido. | — |
 | Predicate | Um atributo definido. | — |
 | Object | Um atributo definido. | — |
-| Object is Literal | Verdadeiro quando uma cadeia vazia. | — |
+| Object is Literal | Um atributo definido. | — |
 | Datatype | Um atributo definido. | — |
 | Turtle | Um atributo definido. | — |
 
@@ -524,37 +524,37 @@ _ƒ marca uma coluna calculada._
 | Termo | Descrição | Comentário narrativo |
 |------|-------------|-------------------|
 | **Reasoning** | Which rules are switched on. One row; every table reads its switches from it. | — |
-| Inverse is on | Verdadeiro quando uma cadeia vazia. | _Inverse: a fact of a property is the fact of its inverse read the other way._ |
-| Symmetric is on | Verdadeiro quando uma cadeia vazia. | _Symmetric: a fact of a symmetric property holds both ways._ |
-| Subproperty is on | Verdadeiro quando uma cadeia vazia. | _Subproperty: a fact of a property is a fact of each property it is a subproperty of._ |
-| Chain is on | Verdadeiro quando uma cadeia vazia. | _Property chain: a property follows from one link then another._ |
-| Transitive is on | Verdadeiro quando uma cadeia vazia. | _Transitive: a transitive property holds over any number of its links._ |
-| Domain Range is on | Verdadeiro quando uma cadeia vazia. | _Domain and range: what a property is said of, and what it links to, is of the property's classes._ |
-| Subclass is on | Verdadeiro quando uma cadeia vazia. | _Subclass: a member of a class is a member of each class it is a kind of._ |
-| Disjoint is on | Verdadeiro quando uma cadeia vazia. | _Disjoint: two properties, or two classes, that are disjoint and both hold are a contradiction._ |
-| Attends is in | Verdadeiro quando uma cadeia vazia. | _Whether attends is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Is Ancestor of is in | Verdadeiro quando uma cadeia vazia. | _Whether isAncestorOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Is Child of is in | Verdadeiro quando uma cadeia vazia. | _Whether isChildOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Is Classmate of is in | Verdadeiro quando uma cadeia vazia. | _Whether isClassmateOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Is Friend of is in | Verdadeiro quando uma cadeia vazia. | _Whether isFriendOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Is Grandparent of is in | Verdadeiro quando uma cadeia vazia. | _Whether isGrandparentOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Is Parent of is in | Verdadeiro quando uma cadeia vazia. | _Whether isParentOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Is Sibling of is in | Verdadeiro quando uma cadeia vazia. | _Whether isSiblingOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Is Spouse of is in | Verdadeiro quando uma cadeia vazia. | _Whether isSpouseOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Plays At is in | Verdadeiro quando uma cadeia vazia. | _Whether playsAt is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Teaches is in | Verdadeiro quando uma cadeia vazia. | _Whether teaches is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Bandstand Class is in | Verdadeiro quando uma cadeia vazia. | _Whether the class Bandstand is part of the ontology. Switched off, nobody is a Bandstand, stated or concluded._ |
-| Big School Class is in | Verdadeiro quando uma cadeia vazia. | _Whether the class BigSchool is part of the ontology. Switched off, nobody is a BigSchool, stated or concluded._ |
-| Big School Student Class is in | Verdadeiro quando uma cadeia vazia. | _Whether the class BigSchoolStudent is part of the ontology. Switched off, nobody is a BigSchoolStudent, stated or concluded._ |
-| Building Class is in | Verdadeiro quando uma cadeia vazia. | _Whether the class Building is part of the ontology. Switched off, nobody is a Building, stated or concluded._ |
-| Empty Building Class is in | Verdadeiro quando uma cadeia vazia. | _Whether the class EmptyBuilding is part of the ontology. Switched off, nobody is a EmptyBuilding, stated or concluded._ |
-| Person Class is in | Verdadeiro quando uma cadeia vazia. | _Whether the class Person is part of the ontology. Switched off, nobody is a Person, stated or concluded._ |
-| School Class is in | Verdadeiro quando uma cadeia vazia. | _Whether the class School is part of the ontology. Switched off, nobody is a School, stated or concluded._ |
-| Student Class is in | Verdadeiro quando uma cadeia vazia. | _Whether the class Student is part of the ontology. Switched off, nobody is a Student, stated or concluded._ |
-| Teacher Class is in | Verdadeiro quando uma cadeia vazia. | _Whether the class Teacher is part of the ontology. Switched off, nobody is a Teacher, stated or concluded._ |
+| Inverse is on | Um atributo definido. | _Inverse: a fact of a property is the fact of its inverse read the other way._ |
+| Symmetric is on | Um atributo definido. | _Symmetric: a fact of a symmetric property holds both ways._ |
+| Subproperty is on | Um atributo definido. | _Subproperty: a fact of a property is a fact of each property it is a subproperty of._ |
+| Chain is on | Um atributo definido. | _Property chain: a property follows from one link then another._ |
+| Transitive is on | Um atributo definido. | _Transitive: a transitive property holds over any number of its links._ |
+| Domain Range is on | Um atributo definido. | _Domain and range: what a property is said of, and what it links to, is of the property's classes._ |
+| Subclass is on | Um atributo definido. | _Subclass: a member of a class is a member of each class it is a kind of._ |
+| Disjoint is on | Um atributo definido. | _Disjoint: two properties, or two classes, that are disjoint and both hold are a contradiction._ |
+| Attends is in | Um atributo definido. | _Whether attends is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Is Ancestor of is in | Um atributo definido. | _Whether isAncestorOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Is Child of is in | Um atributo definido. | _Whether isChildOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Is Classmate of is in | Um atributo definido. | _Whether isClassmateOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Is Friend of is in | Um atributo definido. | _Whether isFriendOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Is Grandparent of is in | Um atributo definido. | _Whether isGrandparentOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Is Parent of is in | Um atributo definido. | _Whether isParentOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Is Sibling of is in | Um atributo definido. | _Whether isSiblingOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Is Spouse of is in | Um atributo definido. | _Whether isSpouseOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Plays At is in | Um atributo definido. | _Whether playsAt is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Teaches is in | Um atributo definido. | _Whether teaches is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Bandstand Class is in | Um atributo definido. | _Whether the class Bandstand is part of the ontology. Switched off, nobody is a Bandstand, stated or concluded._ |
+| Big School Class is in | Um atributo definido. | _Whether the class BigSchool is part of the ontology. Switched off, nobody is a BigSchool, stated or concluded._ |
+| Big School Student Class is in | Um atributo definido. | _Whether the class BigSchoolStudent is part of the ontology. Switched off, nobody is a BigSchoolStudent, stated or concluded._ |
+| Building Class is in | Um atributo definido. | _Whether the class Building is part of the ontology. Switched off, nobody is a Building, stated or concluded._ |
+| Empty Building Class is in | Um atributo definido. | _Whether the class EmptyBuilding is part of the ontology. Switched off, nobody is a EmptyBuilding, stated or concluded._ |
+| Person Class is in | Um atributo definido. | _Whether the class Person is part of the ontology. Switched off, nobody is a Person, stated or concluded._ |
+| School Class is in | Um atributo definido. | _Whether the class School is part of the ontology. Switched off, nobody is a School, stated or concluded._ |
+| Student Class is in | Um atributo definido. | _Whether the class Student is part of the ontology. Switched off, nobody is a Student, stated or concluded._ |
+| Teacher Class is in | Um atributo definido. | _Whether the class Teacher is part of the ontology. Switched off, nobody is a Teacher, stated or concluded._ |
 | Clock Instant | Um atributo definido. | _The world's clock: the time it showed when it was last set (paused, run, sped up or wound back)._ |
 | Clock Set At | Um atributo definido. | _The time outside the world (the engine's NOW()) when the clock was last set._ |
-| Clock is Running | Verdadeiro quando uma cadeia vazia. | _Whether the world's clock runs. Stopped, the world's now stays at ClockInstant._ |
+| Clock is Running | Um atributo definido. | _Whether the world's clock runs. Stopped, the world's now stays at ClockInstant._ |
 | Clock Speed | Um atributo definido. | _How many of the world's seconds pass in each second outside it while the clock runs (1: as fast; 10: ten times)._ |
 | World Now | Calculado como o número de segundos de o clock set at até a data e hora atuais vezes o clock speed arredondado para 0 casa(s) decimal(is) segundos depois de o clock instant se tudo o que segue é verdadeiro: o indicador “clock is running” está ativado e o clock set at tem valor, em todos os outros casos o clock instant se o clock instant tem valor, em todos os outros casos nenhum valor. ⚠︎ mecânica <!-- rulespeak:reword --> | _The world's now: the clock's time, and while it runs, as many of the world's seconds more as have passed outside it since it was set, times its speed. Every NOW() of a derived value reads it._ |
 | Big School Min Size | Um atributo definido. | _A setting: the least number that makes a BigSchool._ |
@@ -601,7 +601,7 @@ _ƒ marca uma coluna calculada._
 
 | Inverse is on | Symmetric is on | Subproperty is on | Chain is on | Transitive is on | Domain Range is on | Subclass is on | Disjoint is on | Attends is in | Is Ancestor of is in | Is Child of is in | Is Classmate of is in | Is Friend of is in | Is Grandparent of is in | Is Parent of is in | Is Sibling of is in | Is Spouse of is in | Plays At is in | Teaches is in | Bandstand Class is in | Big School Class is in | Big School Student Class is in | Building Class is in | Empty Building Class is in | Person Class is in | School Class is in | Student Class is in | Teacher Class is in | Clock Instant | Clock Set At | Clock is Running | Clock Speed | World Now ƒ | Big School Min Size | Attends Links Conclusion Count ƒ | Attends Links Stated Count ƒ | Individuals Conclusion Count ƒ | Individuals Stated Count ƒ | Is Ancestor of Links Conclusion Count ƒ | Is Ancestor of Links Stated Count ƒ | Is Classmate of Links Conclusion Count ƒ | Is Classmate of Links Stated Count ƒ | Is Friend of Links Conclusion Count ƒ | Is Friend of Links Stated Count ƒ | Is Grandparent of Links Conclusion Count ƒ | Is Grandparent of Links Stated Count ƒ | Is Parent of Links Conclusion Count ƒ | Is Parent of Links Contradiction Count ƒ | Is Parent of Links Stated Count ƒ | Is Sibling of Links Conclusion Count ƒ | Is Sibling of Links Stated Count ƒ | Is Spouse of Links Conclusion Count ƒ | Is Spouse of Links Stated Count ƒ | Plays At Links Conclusion Count ƒ | Plays At Links Stated Count ƒ | Teaches Links Conclusion Count ƒ | Teaches Links Stated Count ƒ | Bandstand Member Count ƒ | Big School Member Count ƒ | Big School Student Member Count ƒ | Building Member Count ƒ | Empty Building Member Count ƒ | Person Member Count ƒ | School Member Count ƒ | Student Member Count ƒ | Teacher Member Count ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Violations ƒ | Is Consistent ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| true | true | true | true | true | true | true | true | true | false | true | false | true | false | true | true | true | false | false | true | true | true | true | true | true | true | true | true | 2026-12-20T12:00:00Z | 2026-12-20T12:00:00Z | true | 1 | — | 3 | 0 | 4 | 18 | 15 | 0 | 0 | 0 | 0 | 3 | 3 | 0 | 0 | 4 | 0 | 4 | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 1 | 1 | 4 | 1 | 0 | 8 | 1 | 4 | 1 | 28 | 27 | 0 | 0 | true |
+| true | true | true | true | true | true | true | true | true | false | true | false | true | false | true | true | true | false | false | true | true | true | true | true | true | true | true | true | 2026-12-20T12:00:00Z | 2026-12-20T12:00:00Z | true | 1 | 2026-12-24T03:10:27+00:00 | 3 | 0 | 4 | 18 | 15 | 0 | 0 | 0 | 0 | 3 | 3 | 0 | 0 | 4 | 0 | 4 | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 1 | 1 | 4 | 1 | 0 | 8 | 1 | 4 | 1 | 28 | 27 | 0 | 0 | true |
 
 _ƒ marca uma coluna calculada._
 
@@ -696,14 +696,14 @@ _ƒ marca uma coluna calculada._
 | Label | Um atributo definido. | _The class in words._ |
 | Intersection of | Um atributo definido. | _The classes a member is of, all of them (comma-separated)._ |
 | On Property | Um atributo definido. | _The property the definition asks about._ |
-| On Inverse | Verdadeiro quando uma cadeia vazia. | _TRUE when the property is read backwards._ |
+| On Inverse | Um atributo definido. | _TRUE when the property is read backwards._ |
 | Has Value | Um atributo definido. | _The value, or the individual, the property must have._ |
 | Some Values From | Um atributo definido. | _The class at least one of the property's values must be of._ |
 | Min Count | Um atributo definido. | _The least number of the property's values._ |
 | Min Count From | Um atributo definido. | _Table.Field: the field of a one-row table that holds the least number (a setting of Reasoning)._ |
 | On Class | Um atributo definido. | _The class the counted values must be of._ |
 | Max Count | Um atributo definido. | _The greatest number of the property's values (closed world only)._ |
-| Is Closed World | Verdadeiro quando uma cadeia vazia. | _TRUE when the count is over the facts in hand: absence concludes nothing in OWL, which never says it._ |
+| Is Closed World | Um atributo definido. | _TRUE when the count is over the facts in hand: absence concludes nothing in OWL, which never says it._ |
 | Compare Value | Um atributo definido. | _A value property of the member (heightCm), compared with CompareToValue of the individual at the property's other end._ |
 | Compare Op | Um atributo definido. | _How the member's value must compare with the other end's: <, <=, > or >=. Never OWL, which cannot compare two values._ |
 | Compare to Value | Um atributo definido. | _A value property of the individual at the property's other end (minHeight)._ |

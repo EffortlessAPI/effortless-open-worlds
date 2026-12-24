@@ -14,18 +14,18 @@ _Read from an ontology by ontology-to-rulebook; rulebook-to-ontology writes the 
 | **Individual** | Every individual of the ontology. | — |
 | Name | Được xác định theo thứ tự ưu tiên: individual ID nếu label để trống; trong mọi trường hợp còn lại, label. | _The individual's label, or its id when it has none._ |
 | Label | Thuộc tính đã được định nghĩa. | _Its rdfs:label._ |
-| Is Stated Bandstand | Đúng khi chuỗi rỗng. | _Stated to be a Bandstand (rdf:type)._ |
-| Is Stated Building | Đúng khi chuỗi rỗng. | _Stated to be a Building (rdf:type)._ |
-| Is Stated Person | Đúng khi chuỗi rỗng. | _Stated to be a Person (rdf:type)._ |
-| Is Stated School | Đúng khi chuỗi rỗng. | _Stated to be a School (rdf:type)._ |
-| Is Stated Student | Đúng khi chuỗi rỗng. | _Stated to be a Student (rdf:type)._ |
-| Is Stated Teacher | Đúng khi chuỗi rỗng. | _Stated to be a Teacher (rdf:type)._ |
+| Is Stated Bandstand | Thuộc tính đã được định nghĩa. | _Stated to be a Bandstand (rdf:type)._ |
+| Is Stated Building | Thuộc tính đã được định nghĩa. | _Stated to be a Building (rdf:type)._ |
+| Is Stated Person | Thuộc tính đã được định nghĩa. | _Stated to be a Person (rdf:type)._ |
+| Is Stated School | Thuộc tính đã được định nghĩa. | _Stated to be a School (rdf:type)._ |
+| Is Stated Student | Thuộc tính đã được định nghĩa. | _Stated to be a Student (rdf:type)._ |
+| Is Stated Teacher | Thuộc tính đã được định nghĩa. | _Stated to be a Teacher (rdf:type)._ |
 | See Also | Thuộc tính đã được định nghĩa. | _A page about it (rdfs:seeAlso)._ |
 | Has Address | Thuộc tính đã được định nghĩa. | _hasAddress._ |
 | Has Favorite Color | Thuộc tính đã được định nghĩa. | _hasFavoriteColor._ |
 | Has Grade Level | Thuộc tính đã được định nghĩa. | _hasGradeLevel._ |
 | Has Role | Thuộc tính đã được định nghĩa. | _hasRole._ |
-| Is Juggler | Đúng khi chuỗi rỗng. | _isJuggler._ |
+| Is Juggler | Thuộc tính đã được định nghĩa. | _isJuggler._ |
 | Reasoning | Thuộc tính đã được định nghĩa. | _The row of Reasoning this row reads its switches from._ |
 | Bandstand Class is in | Đúng khi bản ghi liên kết qua trường “reasoning” là “in”. | _Whether the class Bandstand is part of the ontology._ |
 | Is Bandstand | Đúng khi tất cả các điều kiện sau đều đúng: cờ “bandstand class is in” được bật và cờ “stated bandstand” được bật. | _TRUE when this individual is a Bandstand: stated, or concluded._ |
@@ -98,8 +98,8 @@ _ƒ đánh dấu cột được tính._
 | Name | Được tính bằng subject label, tiếp theo là “ is parent of ”, tiếp theo là object label. | _The row in words._ |
 | Subject | Thuộc tính đã được định nghĩa. | — |
 | Object | Thuộc tính đã được định nghĩa. | — |
-| Is Stated | Đúng khi chuỗi rỗng. | — |
-| Is Stated As Inverse | Đúng khi chuỗi rỗng. | — |
+| Is Stated | Thuộc tính đã được định nghĩa. | — |
+| Is Stated As Inverse | Thuộc tính đã được định nghĩa. | — |
 | Reasoning | Thuộc tính đã được định nghĩa. | _The row of Reasoning this row reads its switches from._ |
 | Is Child of is in | Đúng khi bản ghi liên kết qua trường “reasoning” là “child of is in”. | _Whether isChildOf is part of the ontology._ |
 | Is Parent of is in | Đúng khi bản ghi liên kết qua trường “reasoning” là “parent of is in”. | _Whether isParentOf is part of the ontology._ |
@@ -141,7 +141,7 @@ _ƒ đánh dấu cột được tính._
 | Name | Được tính bằng subject label, tiếp theo là “ is friend of ”, tiếp theo là object label. | _The row in words._ |
 | Subject | Thuộc tính đã được định nghĩa. | — |
 | Object | Thuộc tính đã được định nghĩa. | — |
-| Is Stated | Đúng khi chuỗi rỗng. | — |
+| Is Stated | Thuộc tính đã được định nghĩa. | — |
 | Reasoning | Thuộc tính đã được định nghĩa. | _The row of Reasoning this row reads its switches from._ |
 | Is Friend of is in | Đúng khi bản ghi liên kết qua trường “reasoning” là “friend of is in”. | _Whether isFriendOf is part of the ontology._ |
 | Is Friend of Stated Here | Đúng khi tất cả các điều kiện sau đều đúng: cờ “stated” được bật và cờ “friend of is in” được bật. | _TRUE when this row states isFriendOf from Subject to Object._ |
@@ -175,7 +175,7 @@ _ƒ đánh dấu cột được tính._
 | Name | Được tính bằng subject label, tiếp theo là “ is spouse of ”, tiếp theo là object label. | _The row in words._ |
 | Subject | Thuộc tính đã được định nghĩa. | — |
 | Object | Thuộc tính đã được định nghĩa. | — |
-| Is Stated | Đúng khi chuỗi rỗng. | — |
+| Is Stated | Thuộc tính đã được định nghĩa. | — |
 | Reasoning | Thuộc tính đã được định nghĩa. | _The row of Reasoning this row reads its switches from._ |
 | Is Spouse of is in | Đúng khi bản ghi liên kết qua trường “reasoning” là “spouse of is in”. | _Whether isSpouseOf is part of the ontology._ |
 | Is Spouse of Stated Here | Đúng khi tất cả các điều kiện sau đều đúng: cờ “stated” được bật và cờ “spouse of is in” được bật. | _TRUE when this row states isSpouseOf from Subject to Object._ |
@@ -208,7 +208,7 @@ _ƒ đánh dấu cột được tính._
 | Name | Được tính bằng subject label, tiếp theo là “ attends ”, tiếp theo là object label. | _The row in words._ |
 | Subject | Thuộc tính đã được định nghĩa. | — |
 | Object | Thuộc tính đã được định nghĩa. | — |
-| Is Stated | Đúng khi chuỗi rỗng. | — |
+| Is Stated | Thuộc tính đã được định nghĩa. | — |
 | Reasoning | Thuộc tính đã được định nghĩa. | _The row of Reasoning this row reads its switches from._ |
 | Attends is in | Đúng khi bản ghi liên kết qua trường “reasoning” là “in”. | _Whether attends is part of the ontology._ |
 | Attends Holds | Đúng khi tất cả các điều kiện sau đều đúng: cờ “stated” được bật và cờ “attends is in” được bật. | _TRUE when this row states attends from Subject to Object._ |
@@ -240,7 +240,7 @@ _ƒ đánh dấu cột được tính._
 | Name | Được tính bằng subject label, tiếp theo là “ is grandparent of ”, tiếp theo là object label. | _The row in words._ |
 | Subject | Thuộc tính đã được định nghĩa. | — |
 | Object | Thuộc tính đã được định nghĩa. | — |
-| Is Stated | Đúng khi chuỗi rỗng. | — |
+| Is Stated | Thuộc tính đã được định nghĩa. | — |
 | Reasoning | Thuộc tính đã được định nghĩa. | _The row of Reasoning this row reads its switches from._ |
 | Is Grandparent of is in | Đúng khi bản ghi liên kết qua trường “reasoning” là “grandparent of is in”. | _Whether isGrandparentOf is part of the ontology._ |
 | Is Grandparent of Stated Here | Đúng khi tất cả các điều kiện sau đều đúng: cờ “stated” được bật và cờ “grandparent of is in” được bật. | _TRUE when this row states isGrandparentOf from Subject to Object._ |
@@ -270,7 +270,7 @@ _ƒ đánh dấu cột được tính._
 | Name | Được tính bằng subject label, tiếp theo là “ is sibling of ”, tiếp theo là object label. | _The row in words._ |
 | Subject | Thuộc tính đã được định nghĩa. | — |
 | Object | Thuộc tính đã được định nghĩa. | — |
-| Is Stated | Đúng khi chuỗi rỗng. | — |
+| Is Stated | Thuộc tính đã được định nghĩa. | — |
 | Reasoning | Thuộc tính đã được định nghĩa. | _The row of Reasoning this row reads its switches from._ |
 | Is Sibling of is in | Đúng khi bản ghi liên kết qua trường “reasoning” là “sibling of is in”. | _Whether isSiblingOf is part of the ontology._ |
 | Is Sibling of Stated Here | Đúng khi tất cả các điều kiện sau đều đúng: cờ “stated” được bật và cờ “sibling of is in” được bật. | _TRUE when this row states isSiblingOf from Subject to Object._ |
@@ -303,7 +303,7 @@ _ƒ đánh dấu cột được tính._
 | Name | Được tính bằng subject label, tiếp theo là “ is ancestor of ”, tiếp theo là object label. | _The row in words._ |
 | Subject | Thuộc tính đã được định nghĩa. | — |
 | Object | Thuộc tính đã được định nghĩa. | — |
-| Is Stated | Đúng khi chuỗi rỗng. | — |
+| Is Stated | Thuộc tính đã được định nghĩa. | — |
 | Reasoning | Thuộc tính đã được định nghĩa. | _The row of Reasoning this row reads its switches from._ |
 | Is Ancestor of is in | Đúng khi bản ghi liên kết qua trường “reasoning” là “ancestor of is in”. | _Whether isAncestorOf is part of the ontology._ |
 | Is Ancestor of Stated Here | Đúng khi tất cả các điều kiện sau đều đúng: cờ “stated” được bật và cờ “ancestor of is in” được bật. | _TRUE when this row states isAncestorOf from Subject to Object._ |
@@ -339,7 +339,7 @@ _ƒ đánh dấu cột được tính._
 | Name | Được tính bằng subject label, tiếp theo là “ is classmate of ”, tiếp theo là object label. | _The row in words._ |
 | Subject | Thuộc tính đã được định nghĩa. | — |
 | Object | Thuộc tính đã được định nghĩa. | — |
-| Is Stated | Đúng khi chuỗi rỗng. | — |
+| Is Stated | Thuộc tính đã được định nghĩa. | — |
 | Reasoning | Thuộc tính đã được định nghĩa. | _The row of Reasoning this row reads its switches from._ |
 | Is Classmate of is in | Đúng khi bản ghi liên kết qua trường “reasoning” là “classmate of is in”. | _Whether isClassmateOf is part of the ontology._ |
 | Is Classmate of Stated Here | Đúng khi tất cả các điều kiện sau đều đúng: cờ “stated” được bật và cờ “classmate of is in” được bật. | _TRUE when this row states isClassmateOf from Subject to Object._ |
@@ -360,7 +360,7 @@ _ƒ đánh dấu cột được tính._
 | Name | Được tính bằng subject label, tiếp theo là “ plays at ”, tiếp theo là object label. | _The row in words._ |
 | Subject | Thuộc tính đã được định nghĩa. | — |
 | Object | Thuộc tính đã được định nghĩa. | — |
-| Is Stated | Đúng khi chuỗi rỗng. | — |
+| Is Stated | Thuộc tính đã được định nghĩa. | — |
 | Reasoning | Thuộc tính đã được định nghĩa. | _The row of Reasoning this row reads its switches from._ |
 | Plays At is in | Đúng khi bản ghi liên kết qua trường “reasoning” là “in”. | _Whether playsAt is part of the ontology._ |
 | Plays At Holds | Đúng khi tất cả các điều kiện sau đều đúng: cờ “stated” được bật và cờ “plays at is in” được bật. | _TRUE when this row states playsAt from Subject to Object._ |
@@ -377,7 +377,7 @@ _ƒ đánh dấu cột được tính._
 | Name | Được tính bằng subject label, tiếp theo là “ teaches ”, tiếp theo là object label. | _The row in words._ |
 | Subject | Thuộc tính đã được định nghĩa. | — |
 | Object | Thuộc tính đã được định nghĩa. | — |
-| Is Stated | Đúng khi chuỗi rỗng. | — |
+| Is Stated | Thuộc tính đã được định nghĩa. | — |
 | Reasoning | Thuộc tính đã được định nghĩa. | _The row of Reasoning this row reads its switches from._ |
 | Teaches is in | Đúng khi bản ghi liên kết qua trường “reasoning” là “in”. | _Whether teaches is part of the ontology._ |
 | Teaches Holds | Đúng khi tất cả các điều kiện sau đều đúng: cờ “stated” được bật và cờ “teaches is in” được bật. | _TRUE when this row states teaches from Subject to Object._ |
@@ -402,11 +402,11 @@ _ƒ đánh dấu cột được tính._
 | Inverse Label | Thuộc tính đã được định nghĩa. | — |
 | Inverse Rdfs Label | Thuộc tính đã được định nghĩa. | — |
 | Inverse Stated Field | Thuộc tính đã được định nghĩa. | — |
-| Is Symmetric | Đúng khi chuỗi rỗng. | — |
-| Is Transitive | Đúng khi chuỗi rỗng. | — |
-| Is Functional | Đúng khi chuỗi rỗng. | — |
-| Is Irreflexive | Đúng khi chuỗi rỗng. | — |
-| Is Asymmetric | Đúng khi chuỗi rỗng. | — |
+| Is Symmetric | Thuộc tính đã được định nghĩa. | — |
+| Is Transitive | Thuộc tính đã được định nghĩa. | — |
+| Is Functional | Thuộc tính đã được định nghĩa. | — |
+| Is Irreflexive | Thuộc tính đã được định nghĩa. | — |
+| Is Asymmetric | Thuộc tính đã được định nghĩa. | — |
 | Sub Property of | Thuộc tính đã được định nghĩa. | — |
 | Disjoint With | Thuộc tính đã được định nghĩa. | — |
 | Chain of | Thuộc tính đã được định nghĩa. | — |
@@ -434,19 +434,19 @@ _ƒ đánh dấu cột được tính._
 | Type of | Thuộc tính đã được định nghĩa. | — |
 | Rdfs Label | Thuộc tính đã được định nghĩa. | — |
 | Disjoint Classes | Thuộc tính đã được định nghĩa. | — |
-| Rows are Distinct | Đúng khi chuỗi rỗng. | — |
-| Is Functional | Đúng khi chuỗi rỗng. | — |
-| Is Symmetric | Đúng khi chuỗi rỗng. | — |
-| Is Transitive | Đúng khi chuỗi rỗng. | — |
-| Is Irreflexive | Đúng khi chuỗi rỗng. | — |
-| Is Asymmetric | Đúng khi chuỗi rỗng. | — |
+| Rows are Distinct | Thuộc tính đã được định nghĩa. | — |
+| Is Functional | Thuộc tính đã được định nghĩa. | — |
+| Is Symmetric | Thuộc tính đã được định nghĩa. | — |
+| Is Transitive | Thuộc tính đã được định nghĩa. | — |
+| Is Irreflexive | Thuộc tính đã được định nghĩa. | — |
+| Is Asymmetric | Thuộc tính đã được định nghĩa. | — |
 | Sub Property of | Thuộc tính đã được định nghĩa. | — |
 | Disjoint With | Thuộc tính đã được định nghĩa. | — |
 | Domain Class | Thuộc tính đã được định nghĩa. | — |
 | Range Class | Thuộc tính đã được định nghĩa. | — |
 | Intersection of | Thuộc tính đã được định nghĩa. | — |
 | On Property | Thuộc tính đã được định nghĩa. | — |
-| On Inverse | Đúng khi chuỗi rỗng. | — |
+| On Inverse | Thuộc tính đã được định nghĩa. | — |
 | Has Value | Thuộc tính đã được định nghĩa. | — |
 | Some Values From | Thuộc tính đã được định nghĩa. | — |
 | Min Count | Thuộc tính đã được định nghĩa. | — |
@@ -469,7 +469,7 @@ _ƒ đánh dấu cột được tính._
 | Subject | Thuộc tính đã được định nghĩa. | — |
 | Predicate | Thuộc tính đã được định nghĩa. | — |
 | Object | Thuộc tính đã được định nghĩa. | — |
-| Object is Literal | Đúng khi chuỗi rỗng. | — |
+| Object is Literal | Thuộc tính đã được định nghĩa. | — |
 | Datatype | Thuộc tính đã được định nghĩa. | — |
 | Turtle | Thuộc tính đã được định nghĩa. | — |
 
@@ -524,37 +524,37 @@ _ƒ đánh dấu cột được tính._
 | Thuật ngữ | Mô tả | Ghi chú diễn giải |
 |------|-------------|-------------------|
 | **Reasoning** | Which rules are switched on. One row; every table reads its switches from it. | — |
-| Inverse is on | Đúng khi chuỗi rỗng. | _Inverse: a fact of a property is the fact of its inverse read the other way._ |
-| Symmetric is on | Đúng khi chuỗi rỗng. | _Symmetric: a fact of a symmetric property holds both ways._ |
-| Subproperty is on | Đúng khi chuỗi rỗng. | _Subproperty: a fact of a property is a fact of each property it is a subproperty of._ |
-| Chain is on | Đúng khi chuỗi rỗng. | _Property chain: a property follows from one link then another._ |
-| Transitive is on | Đúng khi chuỗi rỗng. | _Transitive: a transitive property holds over any number of its links._ |
-| Domain Range is on | Đúng khi chuỗi rỗng. | _Domain and range: what a property is said of, and what it links to, is of the property's classes._ |
-| Subclass is on | Đúng khi chuỗi rỗng. | _Subclass: a member of a class is a member of each class it is a kind of._ |
-| Disjoint is on | Đúng khi chuỗi rỗng. | _Disjoint: two properties, or two classes, that are disjoint and both hold are a contradiction._ |
-| Attends is in | Đúng khi chuỗi rỗng. | _Whether attends is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Is Ancestor of is in | Đúng khi chuỗi rỗng. | _Whether isAncestorOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Is Child of is in | Đúng khi chuỗi rỗng. | _Whether isChildOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Is Classmate of is in | Đúng khi chuỗi rỗng. | _Whether isClassmateOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Is Friend of is in | Đúng khi chuỗi rỗng. | _Whether isFriendOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Is Grandparent of is in | Đúng khi chuỗi rỗng. | _Whether isGrandparentOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Is Parent of is in | Đúng khi chuỗi rỗng. | _Whether isParentOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Is Sibling of is in | Đúng khi chuỗi rỗng. | _Whether isSiblingOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Is Spouse of is in | Đúng khi chuỗi rỗng. | _Whether isSpouseOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Plays At is in | Đúng khi chuỗi rỗng. | _Whether playsAt is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Teaches is in | Đúng khi chuỗi rỗng. | _Whether teaches is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Bandstand Class is in | Đúng khi chuỗi rỗng. | _Whether the class Bandstand is part of the ontology. Switched off, nobody is a Bandstand, stated or concluded._ |
-| Big School Class is in | Đúng khi chuỗi rỗng. | _Whether the class BigSchool is part of the ontology. Switched off, nobody is a BigSchool, stated or concluded._ |
-| Big School Student Class is in | Đúng khi chuỗi rỗng. | _Whether the class BigSchoolStudent is part of the ontology. Switched off, nobody is a BigSchoolStudent, stated or concluded._ |
-| Building Class is in | Đúng khi chuỗi rỗng. | _Whether the class Building is part of the ontology. Switched off, nobody is a Building, stated or concluded._ |
-| Empty Building Class is in | Đúng khi chuỗi rỗng. | _Whether the class EmptyBuilding is part of the ontology. Switched off, nobody is a EmptyBuilding, stated or concluded._ |
-| Person Class is in | Đúng khi chuỗi rỗng. | _Whether the class Person is part of the ontology. Switched off, nobody is a Person, stated or concluded._ |
-| School Class is in | Đúng khi chuỗi rỗng. | _Whether the class School is part of the ontology. Switched off, nobody is a School, stated or concluded._ |
-| Student Class is in | Đúng khi chuỗi rỗng. | _Whether the class Student is part of the ontology. Switched off, nobody is a Student, stated or concluded._ |
-| Teacher Class is in | Đúng khi chuỗi rỗng. | _Whether the class Teacher is part of the ontology. Switched off, nobody is a Teacher, stated or concluded._ |
+| Inverse is on | Thuộc tính đã được định nghĩa. | _Inverse: a fact of a property is the fact of its inverse read the other way._ |
+| Symmetric is on | Thuộc tính đã được định nghĩa. | _Symmetric: a fact of a symmetric property holds both ways._ |
+| Subproperty is on | Thuộc tính đã được định nghĩa. | _Subproperty: a fact of a property is a fact of each property it is a subproperty of._ |
+| Chain is on | Thuộc tính đã được định nghĩa. | _Property chain: a property follows from one link then another._ |
+| Transitive is on | Thuộc tính đã được định nghĩa. | _Transitive: a transitive property holds over any number of its links._ |
+| Domain Range is on | Thuộc tính đã được định nghĩa. | _Domain and range: what a property is said of, and what it links to, is of the property's classes._ |
+| Subclass is on | Thuộc tính đã được định nghĩa. | _Subclass: a member of a class is a member of each class it is a kind of._ |
+| Disjoint is on | Thuộc tính đã được định nghĩa. | _Disjoint: two properties, or two classes, that are disjoint and both hold are a contradiction._ |
+| Attends is in | Thuộc tính đã được định nghĩa. | _Whether attends is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Is Ancestor of is in | Thuộc tính đã được định nghĩa. | _Whether isAncestorOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Is Child of is in | Thuộc tính đã được định nghĩa. | _Whether isChildOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Is Classmate of is in | Thuộc tính đã được định nghĩa. | _Whether isClassmateOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Is Friend of is in | Thuộc tính đã được định nghĩa. | _Whether isFriendOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Is Grandparent of is in | Thuộc tính đã được định nghĩa. | _Whether isGrandparentOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Is Parent of is in | Thuộc tính đã được định nghĩa. | _Whether isParentOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Is Sibling of is in | Thuộc tính đã được định nghĩa. | _Whether isSiblingOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Is Spouse of is in | Thuộc tính đã được định nghĩa. | _Whether isSpouseOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Plays At is in | Thuộc tính đã được định nghĩa. | _Whether playsAt is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Teaches is in | Thuộc tính đã được định nghĩa. | _Whether teaches is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Bandstand Class is in | Thuộc tính đã được định nghĩa. | _Whether the class Bandstand is part of the ontology. Switched off, nobody is a Bandstand, stated or concluded._ |
+| Big School Class is in | Thuộc tính đã được định nghĩa. | _Whether the class BigSchool is part of the ontology. Switched off, nobody is a BigSchool, stated or concluded._ |
+| Big School Student Class is in | Thuộc tính đã được định nghĩa. | _Whether the class BigSchoolStudent is part of the ontology. Switched off, nobody is a BigSchoolStudent, stated or concluded._ |
+| Building Class is in | Thuộc tính đã được định nghĩa. | _Whether the class Building is part of the ontology. Switched off, nobody is a Building, stated or concluded._ |
+| Empty Building Class is in | Thuộc tính đã được định nghĩa. | _Whether the class EmptyBuilding is part of the ontology. Switched off, nobody is a EmptyBuilding, stated or concluded._ |
+| Person Class is in | Thuộc tính đã được định nghĩa. | _Whether the class Person is part of the ontology. Switched off, nobody is a Person, stated or concluded._ |
+| School Class is in | Thuộc tính đã được định nghĩa. | _Whether the class School is part of the ontology. Switched off, nobody is a School, stated or concluded._ |
+| Student Class is in | Thuộc tính đã được định nghĩa. | _Whether the class Student is part of the ontology. Switched off, nobody is a Student, stated or concluded._ |
+| Teacher Class is in | Thuộc tính đã được định nghĩa. | _Whether the class Teacher is part of the ontology. Switched off, nobody is a Teacher, stated or concluded._ |
 | Clock Instant | Thuộc tính đã được định nghĩa. | _The world's clock: the time it showed when it was last set (paused, run, sped up or wound back)._ |
 | Clock Set At | Thuộc tính đã được định nghĩa. | _The time outside the world (the engine's NOW()) when the clock was last set._ |
-| Clock is Running | Đúng khi chuỗi rỗng. | _Whether the world's clock runs. Stopped, the world's now stays at ClockInstant._ |
+| Clock is Running | Thuộc tính đã được định nghĩa. | _Whether the world's clock runs. Stopped, the world's now stays at ClockInstant._ |
 | Clock Speed | Thuộc tính đã được định nghĩa. | _How many of the world's seconds pass in each second outside it while the clock runs (1: as fast; 10: ten times)._ |
 | World Now | Được tính bằng thời điểm số giây tính từ clock set at đến ngày giờ hiện tại nhân clock speed làm tròn đến 0 chữ số thập phân giây sau clock instant nếu tất cả các điều kiện sau đều đúng: cờ “clock is running” được bật và clock set at có giá trị, trong mọi trường hợp còn lại là clock instant nếu clock instant có giá trị, trong mọi trường hợp còn lại là giá trị trống. ⚠︎ máy móc <!-- rulespeak:reword --> | _The world's now: the clock's time, and while it runs, as many of the world's seconds more as have passed outside it since it was set, times its speed. Every NOW() of a derived value reads it._ |
 | Big School Min Size | Thuộc tính đã được định nghĩa. | _A setting: the least number that makes a BigSchool._ |
@@ -601,7 +601,7 @@ _ƒ đánh dấu cột được tính._
 
 | Inverse is on | Symmetric is on | Subproperty is on | Chain is on | Transitive is on | Domain Range is on | Subclass is on | Disjoint is on | Attends is in | Is Ancestor of is in | Is Child of is in | Is Classmate of is in | Is Friend of is in | Is Grandparent of is in | Is Parent of is in | Is Sibling of is in | Is Spouse of is in | Plays At is in | Teaches is in | Bandstand Class is in | Big School Class is in | Big School Student Class is in | Building Class is in | Empty Building Class is in | Person Class is in | School Class is in | Student Class is in | Teacher Class is in | Clock Instant | Clock Set At | Clock is Running | Clock Speed | World Now ƒ | Big School Min Size | Attends Links Conclusion Count ƒ | Attends Links Stated Count ƒ | Individuals Conclusion Count ƒ | Individuals Stated Count ƒ | Is Ancestor of Links Conclusion Count ƒ | Is Ancestor of Links Stated Count ƒ | Is Classmate of Links Conclusion Count ƒ | Is Classmate of Links Stated Count ƒ | Is Friend of Links Conclusion Count ƒ | Is Friend of Links Stated Count ƒ | Is Grandparent of Links Conclusion Count ƒ | Is Grandparent of Links Stated Count ƒ | Is Parent of Links Conclusion Count ƒ | Is Parent of Links Contradiction Count ƒ | Is Parent of Links Stated Count ƒ | Is Sibling of Links Conclusion Count ƒ | Is Sibling of Links Stated Count ƒ | Is Spouse of Links Conclusion Count ƒ | Is Spouse of Links Stated Count ƒ | Plays At Links Conclusion Count ƒ | Plays At Links Stated Count ƒ | Teaches Links Conclusion Count ƒ | Teaches Links Stated Count ƒ | Bandstand Member Count ƒ | Big School Member Count ƒ | Big School Student Member Count ƒ | Building Member Count ƒ | Empty Building Member Count ƒ | Person Member Count ƒ | School Member Count ƒ | Student Member Count ƒ | Teacher Member Count ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Violations ƒ | Is Consistent ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| true | true | true | true | true | true | true | true | true | false | true | false | true | false | true | true | true | false | false | true | true | true | true | true | true | true | true | true | 2026-12-20T12:00:00Z | 2026-12-20T12:00:00Z | true | 1 | — | 3 | 0 | 4 | 18 | 15 | 0 | 0 | 0 | 0 | 3 | 3 | 0 | 0 | 4 | 0 | 4 | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 1 | 1 | 4 | 1 | 0 | 8 | 1 | 4 | 1 | 28 | 27 | 0 | 0 | true |
+| true | true | true | true | true | true | true | true | true | false | true | false | true | false | true | true | true | false | false | true | true | true | true | true | true | true | true | true | 2026-12-20T12:00:00Z | 2026-12-20T12:00:00Z | true | 1 | 2026-12-24T03:10:27+00:00 | 3 | 0 | 4 | 18 | 15 | 0 | 0 | 0 | 0 | 3 | 3 | 0 | 0 | 4 | 0 | 4 | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 1 | 1 | 4 | 1 | 0 | 8 | 1 | 4 | 1 | 28 | 27 | 0 | 0 | true |
 
 _ƒ đánh dấu cột được tính._
 
@@ -696,14 +696,14 @@ _ƒ đánh dấu cột được tính._
 | Label | Thuộc tính đã được định nghĩa. | _The class in words._ |
 | Intersection of | Thuộc tính đã được định nghĩa. | _The classes a member is of, all of them (comma-separated)._ |
 | On Property | Thuộc tính đã được định nghĩa. | _The property the definition asks about._ |
-| On Inverse | Đúng khi chuỗi rỗng. | _TRUE when the property is read backwards._ |
+| On Inverse | Thuộc tính đã được định nghĩa. | _TRUE when the property is read backwards._ |
 | Has Value | Thuộc tính đã được định nghĩa. | _The value, or the individual, the property must have._ |
 | Some Values From | Thuộc tính đã được định nghĩa. | _The class at least one of the property's values must be of._ |
 | Min Count | Thuộc tính đã được định nghĩa. | _The least number of the property's values._ |
 | Min Count From | Thuộc tính đã được định nghĩa. | _Table.Field: the field of a one-row table that holds the least number (a setting of Reasoning)._ |
 | On Class | Thuộc tính đã được định nghĩa. | _The class the counted values must be of._ |
 | Max Count | Thuộc tính đã được định nghĩa. | _The greatest number of the property's values (closed world only)._ |
-| Is Closed World | Đúng khi chuỗi rỗng. | _TRUE when the count is over the facts in hand: absence concludes nothing in OWL, which never says it._ |
+| Is Closed World | Thuộc tính đã được định nghĩa. | _TRUE when the count is over the facts in hand: absence concludes nothing in OWL, which never says it._ |
 | Compare Value | Thuộc tính đã được định nghĩa. | _A value property of the member (heightCm), compared with CompareToValue of the individual at the property's other end._ |
 | Compare Op | Thuộc tính đã được định nghĩa. | _How the member's value must compare with the other end's: <, <=, > or >=. Never OWL, which cannot compare two values._ |
 | Compare to Value | Thuộc tính đã được định nghĩa. | _A value property of the individual at the property's other end (minHeight)._ |
