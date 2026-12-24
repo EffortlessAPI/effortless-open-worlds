@@ -75,11 +75,14 @@ found that the ontology stack answers and a rulebook cannot.
 - **The full-connective method is exponential.** One row per combination of classes: 32 in the
   test, doubling with each class. (177)
 - **Not tested at schema level:** inverse properties, number restrictions, property chains and
-  datatypes. (181)
+  datatypes. (181) Tested on 2026-12-23, each on one small new schema and a named fragment:
+  242 of 242 questions as HermiT answers them ([session-tests/schema-constructs.md](session-tests/schema-constructs.md)).
 - **Circular dependencies:** one case tested ("a needs b, b needs a"). (172)
 - **The hard-logic tests were small**, and the large tests were simple. (237, 265)
 - **Pizza was modelled by hand.** Each defined class became a formula written to match its
-  meaning. It is not a generic OWL interpreter. (312)
+  meaning. It is not a generic OWL interpreter. (312) Measured on 2026-12-23: the same file through the generic
+  import keeps what HermiT concludes and concludes none of the 163 classifications itself (13 with a
+  prototype individual per class): [session-tests/pizza-imported/](session-tests/pizza-imported/README.md).
 - **Pizza, not compared:** equivalences between defined classes, inverse and transitive
   properties, the country individuals. Counting distinct toppings was simplified. Postgres was
   not run. (313–315)

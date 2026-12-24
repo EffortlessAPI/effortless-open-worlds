@@ -10,7 +10,7 @@ count matches the transcript (169, 25, 253), the size was chosen to match; the q
 themselves are not the same ones, except for Pizza, which uses the same published file.
 
 ```bash
-python3 run_all.py            # all four, about three minutes
+python3 run_all.py            # every test, about twelve minutes
 python3 schema-el/run.py      # or one at a time
 python3 tool-checks/run.py    # recheck the tool defects the session reported
 ```
@@ -19,6 +19,14 @@ Needs: `python3` with `owlready2` (it carries the HermiT jar, and reads `pizza.o
 `node` and `npm`, and the effortless CLI (`npm install -g @effortlessapi/cli`). The catalog
 tools are hosted, so the machine must reach them; the Pizza test also downloads one file from
 GitHub.
+
+A machine with neither `owlready2` nor `java` on its PATH stops at the HermiT step, and says so.
+The runs of 2026-12-23 used a Java already installed and a virtual environment of their own:
+
+```bash
+python3 -m venv --system-site-packages ~/session-tests-venv && ~/session-tests-venv/bin/pip install owlready2
+PATH="$HOME/session-tests-venv/bin:/opt/homebrew/opt/openjdk@21/bin:$PATH" python3 run_all.py
+```
 
 ## Results (2026-12-01)
 
@@ -35,6 +43,38 @@ Unsatisfiable classes match in all three schema tests: `AIApprover` and `BrokenG
 Tools: `compile-rulebook` v2026.11.27.1356, `rulebook-to-typescript` v2026.11.26.1239,
 HermiT 1.3.8.1099. Each folder's `results.json` holds the full result of the last run,
 including every disagreement if there is one.
+
+## Added on 2026-12-23
+
+**Four more schema-level tests**, one for each construct the first session never tested. Details, methods and what each
+leaves out: [schema-constructs.md](schema-constructs.md).
+
+| Test | Questions | Agree with HermiT | Rulebook | TypeScript, cell by cell |
+|---|---|---|---|---|
+| [`schema-inverse/`](schema-inverse/) | 25 (5 classes, every ordered pair) | 25 of 25 | 22,618 rows, 140,296 formula cells | 140,296 of 140,296 |
+| [`schema-number/`](schema-number/) | 36 (6 classes, every ordered pair) | 36 of 36 | 36,472 rows, 197,949 formula cells | 197,949 of 197,949 |
+| [`schema-chain/`](schema-chain/) | 100 (10 classes, every ordered pair) | 100 of 100 | 25,276 rows, 107,661 formula cells | 107,661 of 107,661 |
+| [`schema-datatype/`](schema-datatype/) | 81 (9 classes, every ordered pair) | 81 of 81 | 66,176 rows, 335,156 formula cells | 335,156 of 335,156 |
+
+In none of the four does the rulebook say a subsumption HermiT does not, or miss one HermiT finds. Unsatisfiable classes
+match: `TeenParent`; `Broken`; `LooseWheel`; `TeenVoter` and `CappedTopper`. These are small schemas (5 to 10 classes), one
+per construct, and each covers a named fragment: one property and counts up to 2 for number restrictions, integers only for
+datatypes, no negation with chains.
+
+**Pizza with nothing modelled by hand** ([`pizza-imported/`](pizza-imported/README.md)). The same published file, taken in by
+the catalog's generic tools (`ontology-to-rulebook`, then the reasoning the project's own worlds use).
+
+| | Result |
+|---|---|
+| The round trip, as HermiT reads it | The same: 99 named classes, 795 subsumptions, the same two unsatisfiable classes, all 445 questions answered alike |
+| The round trip, as a graph | Not the same: 119 labels and comments lose their language tag, the header is replaced, and for 63 classes the tool's provenance link names another class's row |
+| What the generic reasoning concludes, of the 163 classifications HermiT answers yes | 0 as published: it reasons over individuals, and Pizza has only the five countries |
+| The same with one prototype individual stated per named class | 13 of 163, all from the asserted subclass tree; nothing HermiT does not conclude |
+
+So [`pizza/`](pizza/), where each defined class is a formula written for its meaning, is still the only test here that
+classifies Pizza. The generic importer keeps a class expression (a restriction on a class, a union, a complement, a universal)
+as Turtle that no formula reads; [its README](pizza-imported/README.md) has the table construct by construct, and what the tool
+would need.
 
 ## How each test works
 
@@ -110,13 +150,15 @@ through being a real Italian pizza.
 - **Rounds are fixed in advance.** The scripts check that the last round concluded nothing
   new, and stop if it did.
 - **`schema-alc` is exponential** in the number of classes, as above.
-- **Not covered at schema level:** inverse properties, number restrictions, property chains,
-  datatypes, nominals.
+- **Not covered at schema level:** nominals; and of inverse properties, number restrictions, property
+  chains and datatypes, whatever is outside the fragments [schema-constructs.md](schema-constructs.md) names
+  (they were not covered at all until 2026-12-23).
 - **Pizza is a model of that domain, not an OWL interpreter.** Each defined class is a formula
   written for what its definition means. It does not model a named pizza that is itself
   unsatisfiable, a topping with two spiciness levels, the country individuals, or
   equivalences between the defined classes. The script follows asserted subclass links to
-  decide which classes are toppings.
+  decide which classes are toppings. The generic import of the same file concludes none of
+  these classifications ([`pizza-imported/`](pizza-imported/README.md)).
 - **The generated OWL is not tested here.** The catalog's `rulebook-to-owl` was not run on
   these rulebooks, so none of this shows an ontologist's reasoner classifying generated output.
 - **Two engines, not five.** Postgres, Python and Excel were not run.

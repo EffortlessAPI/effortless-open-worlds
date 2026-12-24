@@ -17,7 +17,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 TESTS = ["open-world", "schema-el", "schema-alc", "pizza",
-         "schema-inverse", "schema-number", "schema-chain", "schema-datatype"]
+         "schema-inverse", "schema-number", "schema-chain", "schema-datatype", "pizza-imported"]
 
 
 def main():

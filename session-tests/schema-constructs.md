@@ -1,8 +1,10 @@
-# Text for the session-tests README: four more schema-level tests (2026-12-23)
+# Four more schema-level tests: inverse properties, number restrictions, chains, datatypes (2026-12-23)
 
-For merging into `session-tests/README.md` (a row each in "Results", a paragraph each in "How each test works", and the lines under "Limits" that say what is still not covered) and the "Limits" row of `FINDINGS.md` ("Not tested at schema level: inverse properties, number restrictions, property chains and datatypes"). Nothing outside `session-tests/` was edited.
+The first session's limits said these four were never tested at schema level. Each is tested here on a small new schema, in
+the same five steps as [`schema-el/`](schema-el/) and [`schema-alc/`](schema-alc/) (see [the README](README.md)). What each
+leaves out is under "Limits" below.
 
-## Rows for "Results (2026-12-23)"
+## Results (2026-12-23)
 
 | Test | Questions | Agree with HermiT | Rulebook | TypeScript, cell by cell |
 |---|---|---|---|---|
@@ -24,9 +26,9 @@ Unsatisfiable classes match in all four: `TeenParent`; `Broken`; `LooseWheel`; `
 Each run takes about one and a half to two and a half minutes (the compile step is most of it). Tools as in the table above, run 2026-12-23:
 `compile-rulebook` v2026.12.15.1409, `rulebook-to-typescript` v2026.12.20.0412, HermiT 1.3.8.1099.
 
-## Paragraphs for "How each test works"
+## How each test works
 
-All four follow the five steps above, with the schema in `axioms.json` and the OWL given to HermiT (`ontology.ofn`) written from it by the same script, never by hand. Each also asks HermiT, on its own and not in the rulebook, what the new construct was worth: the same axioms with it left out (`ontology-without-*.ofn`). The `results.json` of each says which answers disappear.
+All four follow the README's five steps, with the schema in `axioms.json` and the OWL given to HermiT (`ontology.ofn`) written from it by the same script, never by hand. Each also asks HermiT, on its own and not in the rulebook, what the new construct was worth: the same axioms with it left out (`ontology-without-*.ofn`). The `results.json` of each says which answers disappear.
 
 ### schema-inverse
 
@@ -52,7 +54,7 @@ Integer ranges on data properties: "`age` some integer in [18, unbounded)", "`gr
 
 `Voter SubClassOf Adult` is not stated (age at least 21 against "age at least 18 is an `Adult`"). `TeenVoter` (age 13 to 17 and at least 21) is unsatisfiable only because `age` is functional; `CappedTopper` (some grade 90 to 100, only grades up to 60) is unsatisfiable with or without that. HermiT without the functional declaration finds only `CappedTopper`.
 
-## Lines for "Limits"
+## Limits
 
 - **Number of classes.** The first three of these reason by cases over combinations of classes, so they stay at 5, 6 and 9 classes (32, 64 and 512 rows of combinations). `schema-chain` has no such enumeration (10 classes). The first runs of `schema-inverse` with 6 classes (64 combinations, 87,766 rows) took 22 minutes to compile; 5 classes took about 1.5 minutes.
 - **`schema-inverse`** covers inverse pairs between two properties, with "some" and "only" on either; a property that is its own inverse (symmetric) is written for in the script and not run. It has no number restrictions, no sub-properties and no "inverse of a property in a chain".
