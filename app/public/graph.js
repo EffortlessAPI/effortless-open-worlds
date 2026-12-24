@@ -1553,6 +1553,7 @@
   // The explainer opens every value marked data-er-dag: the rule behind it and the values it came from, computed from the rows of the
   // world's tables as they are now (GET /api/tables/rows) with the tables' own generated TypeScript.
   let explainerReady = false;
+  let handed = null;                  // the rows (and their instant) last handed to the explainer, as text; null when this explainer has none
   // The highest window of this site above this page (a window of another site above it cannot be read: that is where this site's page ends).
   const pageWindow = () => { let w = window; for (;;) { let up = null; try { up = w.parent !== w && w.parent.document ? w.parent : null; } catch { up = null; } if (!up) return w; w = up; } };
   async function explain() {
@@ -1564,14 +1565,20 @@
     // world's rows, so what a card says was computed by this world's own rules (owner, 2026-12-19: a card said every value behind "Person,
     // concluded" was blank). A making that failed is said.
     const served = (await api('GET', '/world-tables/explainer/rulebook-explainer-dag/stamp.json')).stamp;
-    if (served !== window.__EFFORTLESS_EXPLAINER__?.stamp) await X.refresh();
+    if (served !== window.__EFFORTLESS_EXPLAINER__?.stamp) { handed = null; await X.refresh(); }
     if (served !== window.__EFFORTLESS_EXPLAINER__?.stamp) return;        // (not this world's yet: asked again at the next look)
     // (its cards are drawn over the whole page this one is shown in: a profile is a frame inside a visualizer, itself a frame of the stop's page,
     // and drawn inside the profile a card was 360 wide, its rule and its witnessed values never on screen together; owner, 2026-12-23: "the popup
     // for the explainer needs to be a floating window that can be moved and resized")
     if (!explainerReady) { X.init({ mode: 'modal', corner: 'bottom-right', cardWindow: pageWindow, routing: { navigateTable: (table) => X.openModal(table || null) } }); explainerReady = true; } else X.enhanceCells(document);
     // (with the instant the engine computed them at: the witness's NOW() is the world's look, never this browser's clock)
+    // Handed only when they are not the rows handed last: setRows throws away what the witness worked out and draws an open card again with its
+    // opened lines shut, and a line opened after that showed nothing under it (2026-12-24: "is voted for by as subject count" on June's card,
+    // empty where it lists the ballot; this page looks every few seconds with nothing changed). testing/app/witness-survives-a-look.test.mjs
     const { rows, at } = await api('GET', '/api/tables/rows');
+    const these = JSON.stringify([rows, at]);
+    if (these === handed) return;
+    handed = these;
     X.setRows(rows, { now: at });
   }
 
