@@ -126,6 +126,7 @@ description of itself, and the names outside the repository listed above. A new 
 | sign-in, a person's engine, the copy's image, the database reset | [notes/the-front-and-engines-of-ones-own.md](notes/the-front-and-engines-of-ones-own.md) |
 | the street, the graph beside a view, the pages of a view | [notes/the-street-and-the-stops.md](notes/the-street-and-the-stops.md) |
 | the Fair's turns (queue, check, ride, exit) and its board (a design, 2026-12-22) | [notes/the-fair-turns-and-its-board.md](notes/the-fair-turns-and-its-board.md) |
+| the HermiT validator, who vouches for a line, Ask HermiT (a design, 2026-12-24) | [notes/the-validator.md](notes/the-validator.md) |
 | the header, Save and Undo, the editors, files taken in | [notes/project-rules.md](notes/project-rules.md) |
 | names, the namespace, standing alone | [notes/names-and-standing-alone.md](notes/names-and-standing-alone.md) |
 | (what is gone: the hand-written model, the four tabs) | [notes/history.md](notes/history.md) |

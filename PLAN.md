@@ -44,44 +44,14 @@ A line leaves this file when it is committed, pushed and green in `testing/test-
 - **Scale past 1,025 individuals in one ancestor line**: at 2,049 Postgres and the OWL rules take half a minute
   (`docs/checks.md`, Scale).
 
-## The HermiT validator: a visualizer that walks the world in the first person (owner, 2026-12-24)
+## The HermiT validator (owner, 2026-12-24; the design is `notes/the-validator.md`)
 
-Asked for while the Open World Shorts were being reviewed. His words: "hermit is currently REALLY underrepresented ... it could just be a
-permanent button in the top right corner, no? As an outside reasoner checking the results? ... We should always be able to check in with that
-conformance engine - and that could actually serve as a really consistent way to present this ... from any page we can click that - and it will
-validate the conformance details of the full model - with hermit audit trail, and integrated explainability down to ground truth. In fact - let's
-just make it its own visualizer - specifically - a hermit validator. The difference between this conformance tester would be that it would not be
-ONTOLOGY shaped and instead it would be conceptually shaped - like the popup cards. And hermit would reason about a specific instance - with all of
-its conclusions, rather than a more triple store validation model ... at the actual implementation it should be in any form that it needs to be. But
-in the visualizer it should be editable like most of the visualizer popups handle - but in a generic way. Not the graph - but more like a graph
-walker. So - it would be a visualizer from any specific node's perspective. Like a shifting 1st person experience ... very visual and interactive -
-with a UI entirely designed (generically) to explore ... hermit would be integrated into that perspective of the ontology. And in each case, it would
-be verifying N cells from a specific entity's perspective - and nothing else. And this is another place where switching the engine would be an
-appropriate top level control."
+A visualizer that walks the world in the first person, every line with who vouches for it; the header's Ask HermiT opens it on every page.
+Being built to the note. Open until it is committed, pushed and green:
 
-What that is, in this project's terms (a design is to be written as `notes/the-validator.md` before code, and this section then shrinks to what is open):
-
-- **A visualizer of the catalog like any other**, for every type of world, generic (it names no class and no property): the world seen from ONE
-  thing. That thing in the middle (its portrait, its name, what it is), and around it, laid out as a card is and not as triples: what it is (each
-  class: stated, concluded, defined), what is on record about it (ground truth), what follows (each with its rule), what is worked out (values of
-  formulas), what is NOT known (kinds of fact the world keeps for things like it that say nothing of this one: the open world's blanks), and any
-  contradiction it is part of. Everything it is linked to is a door: a click on a neighbour makes that neighbour the middle (the first person
-  shifts), with the way back kept in view. Visual and interactive, not a table.
-- **Every line says who vouches for it**, and the count of them is the header of the view ("N of N from Ella's point of view"): stated (ground
-  truth); HermiT agrees (the outside reasoner entails it from the world's OWL); the engines agree (a value or a closed-world class OWL cannot say
-  is held by Postgres, TypeScript and the OWL rules giving the same cell); HermiT also concludes (what the reasoner holds and this world does not:
-  a link from a thing to itself); a difference, in red. Only this thing's cells are verified, and nothing else. A line's "why" is the explainer,
-  down to ground truth, opened from the line.
-- **It is an editor**, generically, the way a card is: a fact stated, taken back, a value changed, a kind of fact added, each said as the fact it
-  is (`POST /api/world/edit`) and each followed by the same check of this point of view.
-- **Which engine works the point of view out is a control at the top of the view**, beside the check itself.
-- **The header's Ask HermiT, on every page, opens it** on whatever is picked there (or on the world, when nothing is), in place of today's one
-  line of text. The world's competency questions and their answers (HermiT's, the rules', the closed world's: `POST /api/owl/ask`, on no page today)
-  belong in it too.
-- The page decides nothing: who vouches for a line is the server's answer (the facts check and the engines' comparison, asked about one thing), its
-  words are rows, and what it draws is what the catalog says it implements. Tests come with it. Two things found on the way: the check's message
-  says "Her page's reasoner never concludes one, so this page does not" (the first explainer's wording; it is a row to reword), and a link from a
-  thing to itself cannot be stated from a page.
+- the server's answer about one thing (`GET /api/validator`), HermiT's reading held against the tables, the second asking without the axioms that only forbid;
+- the page (`/validator/`), its catalog rows and its words; the header's Ask HermiT as a window over the page;
+- its tests, the docs (`docs/tour.md`, `docs/worlds.md`, the README), and screenshots looked at.
 
 ## Asked of the owner, not answered
 
