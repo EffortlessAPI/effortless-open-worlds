@@ -54,3 +54,32 @@ test('at risk is yellow inside the warning window and late is red after it; tick
     assert.equal(over.left, '5 min over'); assert.equal(over.over, true);
   } finally { await page.close(); app.stop(); }
 });
+
+// A delivery that has arrived is not due soon (owner, 2026-12-24, on the second cut of "Mara Is About to Take the Blame": the van is two minutes away at 5:40, due at 5:45,
+// and pulls in at 5:42; it stayed Due soon, its dishes At risk and Mara Nervous). Due soon is said as Late is: near its due time and NOT arrived, counted over the facts in hand.
+test('a delivery that arrives before its due time is no longer due soon: the dishes are not at risk and the cook is not nervous, on every engine', { timeout: 15 * 60 * 1000 }, async () => {
+  const port = 44075;
+  const app = await startApp({ port, env: { RULEBOOK_PATH: cornerKitchen() } });
+  const ask = async (engine, method, url, body) => {
+    const r = await fetch(`http://127.0.0.1:${port}${url}`, { method, headers: { 'content-type': 'application/json', ...(engine ? { 'X-ERB-Backend': engine } : {}) }, body: body ? JSON.stringify(body) : undefined });
+    const j = await r.json(); if (!r.ok) throw new Error(`${method} ${url}: ${j.error}`); return j;
+  };
+  const are = (t, c) => t.isA.filter((m) => m.class === c).map((m) => m.individual).sort();
+  try {
+    await ask(null, 'POST', '/api/world/edit', { ops: [{ op: 'state', subject: 'GreenAcre', property: 'dueAt', value: '2026-12-21T17:45:00Z' }, { op: 'clock', at: '2026-12-21T17:40:00Z', running: false }] });
+    for (const engine of ['typescript', 'postgres', 'owl']) {
+      const t = await ask(engine, 'GET', '/api/world');
+      assert.deepEqual(are(t, 'DueSoon'), ['GreenAcre'], `${engine}: due at 5:45 with the clock at 5:40`);
+      assert.deepEqual(are(t, 'WarnedDish'), ['PlumTart', 'TomatoSoup'], `${engine}: the dishes that depend on it are at risk`);
+      assert.deepEqual(are(t, 'WarnedCook'), ['Mara'], `${engine}: Mara is nervous`);
+    }
+    await ask(null, 'POST', '/api/world/edit', { ops: [{ op: 'clock', at: '2026-12-21T17:42:00Z', running: false }, { op: 'state', subject: 'GreenAcre', property: 'hasArrived', value: true }] });
+    for (const engine of ['typescript', 'postgres', 'owl']) {
+      const t = await ask(engine, 'GET', '/api/world');
+      assert.deepEqual(are(t, 'Arrived').includes('GreenAcre'), true, `${engine}: the van is at the door`);
+      assert.deepEqual(are(t, 'DueSoon'), [], `${engine}: arrived, so not due soon`);
+      assert.deepEqual(are(t, 'WarnedDish'), [], `${engine}: its dishes are not at risk`);
+      assert.deepEqual(are(t, 'WarnedCook'), [], `${engine}: Mara is not nervous`);
+    }
+  } finally { app.stop(); }
+});

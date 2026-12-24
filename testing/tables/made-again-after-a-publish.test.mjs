@@ -29,7 +29,11 @@ test('the explainer made for other fields is made again when the build has run a
   const text = JSON.stringify(other);
   const made = [];
   const effortless = async (args, cwd) => {
-    if (args[0] === 'rulebook-to-explainer-dag') made.push(args[0]);
+    if (args[0] === 'rulebook-to-explainer-dag') {
+      made.push(args[0]);
+      fs.mkdirSync(path.join(cwd, 'rulebook-explainer-dag'), { recursive: true });
+      for (const f of ['stamp.json', 'graph.json', 'witness.js', 'explainer-dag.js']) fs.writeFileSync(path.join(cwd, 'rulebook-explainer-dag', f), '{}');   // (a whole answer: see explainer-part-is-whole.test.mjs)
+    }
     if (args[0] === 'rulebook-to-typescript') fs.writeFileSync(path.join(cwd, 'erb_sdk.ts'), '// stand-in\n');
   };
   const ws = { version: 1, rows: () => [] };

@@ -66,7 +66,13 @@ git push -q origin "HEAD:$B" && echo "PUSHED $(git log --oneline -1 | cut -c1-70
 
 # The one pull request into main. Its title and description are the squashed commit's message: the description lists this line's own commits.
 if git diff --quiet origin/main HEAD; then echo "nothing here that main lacks: no pull request needed"; exit 0; fi
-BODY="$(printf 'Squash and merge this: main takes no merge commits.\n\nThe changes, oldest first:\n\n'; git log --reverse --no-merges --format='- %s' origin/main..HEAD | grep -v -e "(git)$" -e '^- The ontology rulebook as laid out here' -e "^- Take the Loops engine's rulebook" -e '^- Take main into')"
+# The changes main lacks are the commits made since this line last held exactly main's files. After a pull request is squashed and the branch
+# is NOT started again from main (GitHub's button or `gh pr merge --squash`, 2026-12-24: only the platform's publish starts it again), none of
+# the branch's old commits is an ancestor of main, so "origin/main..HEAD" listed all 303 of them again: a description of 80,000 characters,
+# which GitHub refuses (65,536), after the push had gone. SINCE is the newest commit of this line whose files are main's.
+MAIN_TREE=$(git rev-parse 'origin/main^{tree}')
+SINCE=$(git log --first-parent --format='%H %T' HEAD | awk -v t="$MAIN_TREE" '$2 == t { print $1; exit }')
+BODY="$(printf 'Squash and merge this: main takes no merge commits.\n\nThe changes, oldest first:\n\n'; git log --reverse --no-merges --format='- %s' "${SINCE:-origin/main}..HEAD" | grep -v -e "(git)$" -e '^- The ontology rulebook as laid out here' -e "^- Take the Loops engine's rulebook" -e '^- Take main into')"
 PR=$(gh pr list --head "$B" --base main --state open --json url -q '.[0].url')
 if [ -z "$PR" ]; then
   PR=$(gh pr create --base main --head "$B" --title "Worlds: the Loops line of work, $(date +%Y-%m-%d)" --body "$BODY")

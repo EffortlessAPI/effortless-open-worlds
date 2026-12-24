@@ -12,27 +12,29 @@
 <link rel="stylesheet" href="/style.css">
 <link rel="stylesheet" href="/stops.css">
 </head>
-<!-- The left side of the stop LinkML: the form's schema and its rows as LinkML, written by the catalog tool on the
+<!-- The left side of the stop LinkML, two tabs (Data, which is edited, and the Schema, which is read), each the full width: the form's schema and its rows as LinkML, written by the catalog tool on the
      server (rulebook-to-linkml) from the live rows. The data is edited on the page: Apply the text hands it back
      the way an uploaded data file is handed back (linkml-to-rulebook). The schema is read here.
      Every word is a PageTexts row. -->
 <body class="stops stop-editor">
 <div id="app-header"></div>
 <div class="stop-text">
-  <div class="stop-two">
-    <section>
-      <p class="stop-tabs"><b data-text="stop-linkml-schema"></b><span id="schema-lines" class="hint"></span></p>
-      <pre id="schema-text" class="turtle"></pre>
-    </section>
-    <section>
-      <p class="stop-tabs"><b data-text="stop-linkml-data"></b><span id="data-lines" class="hint"></span></p>
-      <textarea id="data-text" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
-    </section>
-  </div>
-  <p class="stop-actions"><button type="button" class="primary" id="apply" disabled><span id="apply-text"></span></button>
-    <button type="button" id="undo" data-text="stop-owl-undo" disabled></button>
+  <p class="stop-tabs switch" id="tabs">
+    <button type="button" data-tab="data" aria-pressed="true" data-text="stop-linkml-tab-data"></button>
+    <button type="button" data-tab="schema" aria-pressed="false" data-text="stop-linkml-tab-schema"></button>
+    <span id="lines" class="hint"></span>
     <button type="button" id="refresh"><span id="refresh-text"></span></button>
-    <span class="hint" data-text="stop-linkml-hint"></span></p>
+  </p>
+  <!-- one text at a time, each the full width of the board; the buttons are above the data, as the OWL page's are -->
+  <section id="tab-data">
+    <p class="stop-actions"><button type="button" class="primary" id="apply" disabled><span id="apply-text"></span></button>
+      <button type="button" id="undo" data-text="stop-owl-undo" disabled></button>
+      <span class="hint" data-text="stop-linkml-hint"></span></p>
+    <textarea id="data-text" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+  </section>
+  <section id="tab-schema" hidden>
+    <pre id="schema-text" class="turtle"></pre>
+  </section>
 </div>
 <script src="/admin-shared.js"></script>
 <script src="/code.js"></script>
