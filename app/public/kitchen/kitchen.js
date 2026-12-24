@@ -920,6 +920,9 @@ function frame(now) {
     }
     placeThing(id, t, now);
   }
+  // A van's phone hangs under it, where the next van's sign stands: the upper van is drawn over the lower one, so its phone is the thing a press reaches (a press at the phone had picked the next supplier).
+  const vans = [...layers.vans.children].filter((e) => e.classList.contains('van')), want = vans.slice().sort((a, b) => (things.get(b.dataset.supplier)?.y ?? 0) - (things.get(a.dataset.supplier)?.y ?? 0));
+  if (want.some((e, i) => e !== vans[i])) for (const e of want) layers.vans.appendChild(e);
   paintClock();
   Links.paint();
   requestAnimationFrame(frame);

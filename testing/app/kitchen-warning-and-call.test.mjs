@@ -99,3 +99,19 @@ test('a delivery that arrives before its due time is no longer due soon: the dis
     }
   } finally { app.stop(); }
 });
+
+// The phone hangs under its van, where the next van's sign stands: a person's press at it picked the next supplier (the second cut of "Mara Is About to Take the Blame":
+// the lists narrowed to Crumb Bakery). The upper van is drawn over the lower, so the point at the middle of its phone is the phone's.
+test('the point at the middle of a van\'s phone is the phone, not the next van\'s sign', { timeout: 240000 }, async () => {
+  const app = await startApp({ port: 44076, env: { RULEBOOK_PATH: cornerKitchen() } });
+  const page = await openPage('http://127.0.0.1:44076/kitchen/');
+  await page.size(1500, 1000);
+  try {
+    await app.api('POST', '/api/world/edit', { ops: [{ op: 'clock', at: '2026-12-21T17:40:00Z', running: false }] });
+    await page.until('window.kitchen?.plan() && document.querySelectorAll(".dish").length === 3', 'the dishes');
+    await page.until(`getComputedStyle(document.querySelector('.van[data-supplier=GreenAcre] .van-call')).display === 'inline'`, 'the phone there');
+    await new Promise((r) => setTimeout(r, 2500));
+    const hit = await page.run(`(() => { const r = document.querySelector('.van[data-supplier=GreenAcre] .van-call').getBoundingClientRect(); const e = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return e && (e.closest('.van-call') ? 'phone' : e.closest('.van-sign') ? 'sign of ' + e.closest('.van').dataset.supplier : e.tagName); })()`);
+    assert.equal(hit, 'phone', `a press at Green Acre's phone reached: ${hit}`);
+  } finally { await page.close(); app.stop(); }
+});
