@@ -76,6 +76,12 @@ function run(file) {
   });
 }
 
+// A Mac that goes to sleep in the middle of a run stops every clock a test waits on: on 2026-12-24 a run left alone overnight slept
+// for five to sixteen minutes at a time, came back with five files red on timeouts and 169 minutes on a suite that takes 65, and
+// recorded those times (which --under reads). So the run keeps the machine awake for as long as it lasts (macOS's own caffeinate;
+// it ends when this process does). A lid closed with no display attached still sleeps: nothing here can stop that.
+if (process.platform === 'darwin') spawn('caffeinate', ['-is', '-w', String(process.pid)], { stdio: 'ignore' }).on('error', () => { console.error('caffeinate was not found: a sleeping machine will spoil this run'); }).unref();
+
 fs.mkdirSync(LOGS, { recursive: true });
 const results = {};
 let red = 0;
