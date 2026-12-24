@@ -1022,6 +1022,13 @@
    "fail": 0,
    "skipped": 0
   },
+  "testing/app/push-lists-what-main-lacks.test.mjs": {
+   "green": true,
+   "seconds": 1,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
   "testing/app/railway-time-left.test.mjs": {
    "green": true,
    "seconds": 36,
