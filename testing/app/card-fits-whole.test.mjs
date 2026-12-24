@@ -26,7 +26,7 @@ for (const [port, W, H, label] of [[43477, 1800, 979, 'the film\'s size'], [4347
     await page.size(W, H);
     await page.until(`location.href.startsWith('http') && document.readyState === 'complete'`, 'the page');
     await page.run(`localStorage.setItem('worlds.stops.split.Fair', JSON.stringify({ left: null, max: 'left' }))`);
-    await page.run(`location.reload()`);
+    await page.reload();
     await page.until(`(() => { const d = document.getElementById('stop-editor')?.contentDocument; return d && d.defaultView.fair?.plan() && d.querySelector('.ride .pencil'); })()`, 'the fair');
     await new Promise((r) => setTimeout(r, 2500));
     const r = await page.run(`(async () => {

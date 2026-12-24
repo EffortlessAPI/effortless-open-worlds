@@ -29,7 +29,7 @@ test('a rule the gear locks is locked on the Dashboard, and one the gear lets go
       await page.size(1920, 1080);
       await page.until(`location.href.startsWith('http') && document.readyState === 'complete'`, 'the page');
       await page.run(`localStorage.setItem('worlds.stops.split.Fair', JSON.stringify({ left: null, max: 'left' }))`);
-      await page.run(`location.reload()`);
+      await page.reload();
       const fair = `document.getElementById('stop-editor').contentWindow`;
       await page.until(`(() => { const w = ${fair}; return w.fair?.plan() && w.document.querySelector('#world-bar iframe')?.contentDocument?.getElementById('props-open'); })()`, 'the fair and its gear');
       const inGear = (js) => page.run(`(() => { const d = ${fair}.document.querySelector('#world-bar iframe').contentDocument; ${js} })()`);

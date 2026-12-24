@@ -35,7 +35,7 @@ test('a house, a stop in it and the versions page each have an address, and a re
     await page.run(inside(`w.document.querySelector('a.step[data-stop="owl"]').click(); return true`));
     await page.until(`location.pathname === ${JSON.stringify(`${house}/OwlAndShacl`)}`, 'the view picked is in the address (the visualizer that wears the stop owl)');
     // F5: the same house, the same stop
-    await page.run(`location.reload()`);
+    await page.reload();
     await page.until(inside(`return w.location.pathname === '/' && new URLSearchParams(w.location.search).get('stop') === 'OwlAndShacl'`), 'after a reload, the same view');
     assert.equal(await page.run(`location.pathname`), `${house}/OwlAndShacl`, 'and the same address');
     // a pasted address of a view opens it, and one of a stop of before (street) the view that wears it, at the view's own address
@@ -46,7 +46,7 @@ test('a house, a stop in it and the versions page each have an address, and a re
     // the versions page has an address too
     await page.run(inside(`w.location.href = '/versions.html'; return true`));
     await page.until(`location.pathname === ${JSON.stringify(`${house}/versions`)}`, 'the versions page is in the address');
-    await page.run(`location.reload()`);
+    await page.reload();
     await page.until(inside(`return w.location.pathname === '/versions.html'`), 'after a reload, the versions page');
     // an address that names no house of theirs goes home
     await page.run(`location.href = '/worlds/no-such-world/v1/street'`);

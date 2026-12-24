@@ -20,7 +20,7 @@ for (const [engine, port] of [['typescript', 43301], ['postgres', 43303]]) {
       await page.size(1300, 900);
       await page.until(`document.querySelector('#graph [data-node="Donny"]')`, 'the graph');
       await app.api('POST', '/api/engine', { id: engine });        // the engine is the app's own (nothing is kept in the browser): every page follows it
-      await page.run(`location.reload()`);
+      await page.reload();
       await new Promise((r) => setTimeout(r, 500));
       await page.until(`document.querySelector('#graph [data-node="Donny"]') && document.querySelector('#graph [data-node="BremenElementary"]')`, 'the graph, on its engine');
       // The seed: Donny attends Bremen Elementary, so he is a student (Domain and range); one student is no big school.

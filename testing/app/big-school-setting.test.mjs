@@ -30,7 +30,8 @@ test('the gear shows the big school\'s size only while Big school is on, at the 
     await page.size(1300, 1000);
     await app.api('POST', '/api/world/reset/empty-world');
     // (the classes the world works out are in the gear's Advanced view, the shared picks box's: the street's gear and the world bar's are one box)
-    await page.run(`localStorage.setItem('worlds.street.picks', 'advanced'); location.reload()`);
+    await page.run(`localStorage.setItem('worlds.street.picks', 'advanced')`);
+    await page.reload();
     await page.until(`document.getElementById('props-open') && document.querySelectorAll('#props-pop input[data-pick]').length > 5`, 'the gear');
     await page.run(`document.getElementById('props-open').click()`);
     await page.until(`!document.getElementById('props-pop').hidden && ${big}`, 'the gear open');

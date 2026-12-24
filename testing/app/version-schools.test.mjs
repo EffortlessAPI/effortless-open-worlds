@@ -61,7 +61,7 @@ test('the versions page shows each version\'s rules and data under an icon each,
     await app.api('POST', '/api/facts', { subject: 'Dax', property: 'attends', object: 'Bremen Elementary' });
     await app.api('POST', '/api/world-admin/save', { name: 'Dax goes to school' });
     await setBigAt(app, 3);
-    await page.run('location.reload()');
+    await page.reload();
     await page.until(`document.querySelectorAll('#list tr').length === 3`, 'two versions and the unsaved row');
     const words = Object.fromEntries((await app.api('GET', '/api/rows')).PageTexts.map((x) => [x.PageTextId, x.Text]));
     const fill = (key, values) => words[key].replace(/\{(\w+)\}/g, (_, k) => values[k]);

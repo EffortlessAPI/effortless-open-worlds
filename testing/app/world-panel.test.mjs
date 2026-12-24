@@ -313,7 +313,8 @@ test('the gear on the graph bar is a thumbnail of the usable relationships; pare
     assert.equal(await page.run(`document.getElementById('props-pop').hidden`), true, 'closed until asked for');
     await app.api('POST', '/api/world/reset/empty-world');
     // (the classes the world works out are in the gear's Advanced view: the shared picks box, the same as the street's gear)
-    await page.run(`localStorage.setItem('worlds.street.picks', 'advanced'); location.reload()`);
+    await page.run(`localStorage.setItem('worlds.street.picks', 'advanced')`);
+    await page.reload();
     await new Promise((r) => setTimeout(r, 1200));
     await page.until(`document.getElementById('props-open') && document.querySelectorAll('#props-pop input[data-pick]:not([data-pick*=":"])').length > 5 && !document.querySelector('#props-pop input[data-pick="isParentOf"]').checked`, 'reloaded on the empty world');
     await page.run(`document.getElementById('props-open').click()`);

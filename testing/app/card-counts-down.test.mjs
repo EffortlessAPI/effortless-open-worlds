@@ -35,7 +35,7 @@ test('a rider\'s open card shows the seconds left going down one at a time with 
       { op: 'unstate', subject: 'Comet', property: 'rideSeconds', value: 30 }, { op: 'state', subject: 'Comet', property: 'rideSeconds', value: 12 },
       { op: 'unstate', subject: 'Leo', property: 'isQueuingFor', object: 'Comet' }, { op: 'state', subject: 'Leo', property: 'isRiding', object: 'Comet' },
       { op: 'state', subject: 'Leo', property: 'startedRidingAt', value: now }] });
-    await page.run('location.reload()');
+    await page.reload();
     await new Promise((r) => setTimeout(r, 1000));
     await showCard(page, 'Leo');
     await page.until(`!!document.querySelector(${JSON.stringify(SECONDS)})`, 'Leo\'s seconds left on his card, as a count');

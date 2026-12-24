@@ -32,7 +32,7 @@ test('the seconds left in a rider\'s Follows list go down one at a time with the
       { op: 'unstate', subject: 'Comet', property: 'rideSeconds', value: 30 }, { op: 'state', subject: 'Comet', property: 'rideSeconds', value: 12 },
       { op: 'unstate', subject: 'Leo', property: 'isQueuingFor', object: 'Comet' }, { op: 'state', subject: 'Leo', property: 'isRiding', object: 'Comet' },
       { op: 'state', subject: 'Leo', property: 'startedRidingAt', value: now }] });
-    await page.run('location.reload()');
+    await page.reload();
     await page.until(`window.fair?.facts && document.querySelectorAll('#world-facts .fact-count').length === 3`, 'the fair with its counts');
     await page.run(`window.fair.pick('Leo'); window.fair.facts.open('follows'); true`);
     await page.until(`!!document.querySelector(${JSON.stringify(SECONDS)})`, 'Leo\'s seconds left in the list, as a count');

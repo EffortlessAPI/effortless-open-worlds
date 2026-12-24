@@ -80,7 +80,7 @@ test('home: the card of a Process says how many are in the process, and no big s
     await page.run(gate(`[...r.querySelectorAll('button')].find((b) => /Donny/.test(b.textContent)).click()`));
     await page.until(`document.querySelector('.world .house-card [data-open]')`, 'home');
     await page.run(`fetch('/api/worlds', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ from: 'world:brake-job', label: 'A Brake Job' }) }).then((r) => r.json())`);
-    await page.run('location.reload()');
+    await page.reload();
     const says = (label) => `[...document.querySelectorAll('.world')].find((t) => t.textContent.includes(${JSON.stringify(label)}))?.querySelector('.house-card')?.innerText`;
     await page.until(says('A Brake Job'), 'the Process at home');
     const process = await page.run(says('A Brake Job')), starter = await page.run(says('My first world'));

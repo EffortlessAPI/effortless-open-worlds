@@ -17,7 +17,7 @@ test('a card offers "has age" only while it is ticked; a ring at the top of the 
   try {
     await graph.size(1300, 1000);
     await app.api('POST', '/api/world/reset/empty-world');
-    await graph.run(`location.reload()`);
+    await graph.reload();
     await new Promise((r) => setTimeout(r, 1200));
     await graph.until(`document.getElementById('join-open') && !document.getElementById('join-open').hidden`, 'the plus');
     for (const who of ['Martin', 'Donny']) {
@@ -31,7 +31,7 @@ test('a card offers "has age" only while it is ticked; a ring at the top of the 
       const el = document.elementFromPoint(r.left + r.width / 2, r.top + 2); return !!(el && el.closest('.ring')); })()`);
     assert.equal(hit, true, 'the top of Martin\'s ring takes the pointer');
     // 1. the card: nothing about age while has age is off
-    await cards.run(`location.reload()`);
+    await cards.reload();
     await new Promise((r) => setTimeout(r, 1200));
     await showCard(cards, 'Martin');
     assert.equal(await cards.run(`document.querySelectorAll('#person-pop .person [data-value]').length`), 0, 'no value box on a card while its property is off');
@@ -45,7 +45,7 @@ test('the World panel\'s header does not cover what is scrolled to the top of it
   try {
     await page.size(640, 764);
     await app.api('POST', '/api/world/reset/empty-world');
-    await page.run(`location.reload()`);
+    await page.reload();
     await new Promise((r) => setTimeout(r, 1200));
     await page.until(`document.getElementById('world-save-name')`, 'the unsaved row');
     // a saved version puts a message in the header; it is that message that covered the row scrolled under it

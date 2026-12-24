@@ -73,7 +73,7 @@ test('a card adds a value worked out by a formula, and shows it as computed: its
     await app.api('POST', '/api/world/edit', { ops: [{ op: 'clock', running: false }] });
     const now = (await worldOf(app)).clock.now;
     await app.api('POST', '/api/world/edit', { ops: [{ op: 'state', subject: 'Leo', property: 'startedRidingAt', value: now }] });
-    await page.run('location.reload()');       // (an open card is quiet: the page does not look at the world again while one is open)
+    await page.reload();       // (an open card is quiet: the page does not look at the world again while one is open)
     await new Promise((r) => setTimeout(r, 1000));
     await showCard(page, 'Leo');
     await page.until(`document.querySelector('#person-pop .person[data-id="Leo"] [data-derived="secondsLeft"]')`, 'Leo\'s seconds left on his card');

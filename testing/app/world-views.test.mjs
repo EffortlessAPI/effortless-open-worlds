@@ -194,7 +194,7 @@ test('the line is one row of views with a + after the last: the + installs, the 
     assert.equal((await page.run(tabs)).at(-1), extra, 'its tab is the last');
     assert.equal(await page.run(`document.querySelectorAll('#steps .line-add').length`), 1);
     // F5 at its address: the same view.
-    await page.run('location.reload()');
+    await page.reload();
     await page.until(`document.querySelector('#steps .step.here')?.dataset.view === ${JSON.stringify(extra)}`, 'after F5, the same view');
     // The tab's menu: move it left, then remove it.
     await page.run(`document.querySelector('#steps .step.here .step-menu').click()`);

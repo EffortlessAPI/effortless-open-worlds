@@ -34,7 +34,7 @@ test('every row of the versions page is as tall, and the current row holds the s
     await app.api('POST', '/api/world-admin/save', { name: 'Tessa is a friend of Dax' });
     await app.api('POST', '/api/facts', { subject: 'Tessa', property: 'isFriendOf', object: 'Otto' });
     await app.api('POST', '/api/world-admin/save', { name: 'Tessa is a friend of Otto as well' });
-    await page.run('location.reload()');
+    await page.reload();
     await page.until(`document.querySelectorAll('#list tr').length === 3 && document.querySelector('#list tr.here td').textContent === 'v3'`, 'three versions, at v3');
     await new Promise((r) => setTimeout(r, 1500));   // (the header finishes drawing its line under the page: measured before that, the rows were 36 px higher than after the switch)
     const before = await page.run(geometry);
@@ -55,7 +55,7 @@ test('switching to a version in the line of stops goes back to the street, on th
     await page.size(1300, 900);
     await app.api('POST', '/api/facts', { subject: 'Dax', property: 'isFriendOf', object: 'Tessa' });
     await app.api('POST', '/api/world-admin/save', { name: 'Tessa is a friend of Dax' });
-    await page.run('location.reload()');
+    await page.reload();
     await page.until(`document.querySelectorAll('#list tr').length === 2 && document.querySelector('#list tr.here td').textContent === 'v2'`, 'two versions, at v2');
     await page.run(`document.querySelector('[data-switch="1"]').click()`);
     await page.until(`location.pathname === '/' && new URLSearchParams(location.search).get('stop') === 'Street'`, 'the street');

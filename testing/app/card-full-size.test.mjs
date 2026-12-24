@@ -29,7 +29,7 @@ for (const [port, W, H, label, rides] of [[43479, 1920, 1080, 'at 1920 x 1080 (r
       await page.size(W, H);
       await page.until(`location.href.startsWith('http') && document.readyState === 'complete'`, 'the page');
       await page.run(`localStorage.setItem('worlds.stops.split.Fair', JSON.stringify({ left: null, max: 'left' }))`);
-      await page.run(`location.reload()`);
+      await page.reload();
       await page.until(`(() => { const d = document.getElementById('stop-editor')?.contentDocument; return d && d.defaultView.fair?.plan() && d.querySelector('.ride .pencil'); })()`, 'the fair');
       await new Promise((r) => setTimeout(r, 2000));
       return page.run(`(async () => {

@@ -670,7 +670,7 @@ test('every grid keeps its first column in view when scrolled sideways, and reme
     // F5: the same table, scrolled to the same place.
     const where = await page.run(left(`[Math.round(d.querySelector('.gridwrap').scrollLeft), Math.round(d.querySelector('.gridwrap').scrollTop)]`));   // (a table of seven rows has no room to scroll down)
     await new Promise((r) => setTimeout(r, 300));
-    await page.run(`location.reload(); true`);
+    await page.reload();
     await page.until(left(`d.querySelector('.gridwrap[data-scroll-key="tables:Individuals"] tbody tr')`), 'the same table again');
     await page.until(left(`d.querySelector('.gridwrap').scrollLeft > 500`), 'the scroll put back');
     assert.deepEqual(await page.run(left(`[Math.round(d.querySelector('.gridwrap').scrollLeft), Math.round(d.querySelector('.gridwrap').scrollTop)]`)), where);

@@ -73,7 +73,7 @@ test('an admin has Administration in the header and at home: it opens The Platfo
     await page.until(inside(`return w.document.getElementById('stop-editor').contentWindow.document.querySelector('svg, .board, canvas')`), 'the board drawn');
     if (SHOTS) { await new Promise((r) => setTimeout(r, 2500)); await page.shot(`${SHOTS}/administration-platform-board.png`, { width: 1400, height: 900 }); }
     // the address comes back after a reload
-    await page.run(`location.reload()`);
+    await page.reload();
     await page.until(inside(`return w.document.body.dataset.visualizer === 'Board'`), 'after a reload, the Board again');
     await page.close(); page = null;
 

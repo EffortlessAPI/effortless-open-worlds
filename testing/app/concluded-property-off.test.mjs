@@ -93,7 +93,7 @@ test('a rule follows its relationships on the gear: ticked, a relationship bring
   try {
     await page.size(1300, 1000);
     await app.api('POST', '/api/world/reset/empty-world');
-    await page.run(`location.reload()`);
+    await page.reload();
     await page.until(`document.getElementById('props-open') && document.querySelectorAll('#props-pop input[data-pick]').length > 5`, 'the gear on the empty world');
     await page.run(`document.getElementById('props-open').click()`);
     await page.until(`!document.getElementById('props-pop').hidden`, 'the gear open');
@@ -134,7 +134,7 @@ test('the gear\'s box is dragged by its title anywhere in the frame, and opens t
     assert.ok(moved[0] < 400 && moved[1] > 250, `dragged to the left, lower (${moved})`);
     await page.run(`document.getElementById('props-open').click()`);
     await page.until(`document.getElementById('props-pop').hidden`, 'closed');
-    await page.run(`location.reload()`);
+    await page.reload();
     await page.until(`document.getElementById('props-open')`, 'the gear again');
     await page.run(`document.getElementById('props-open').click()`);
     await page.until(`!document.getElementById('props-pop').hidden`, 'the box open again');

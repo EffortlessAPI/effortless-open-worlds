@@ -29,7 +29,7 @@ test('Property chain off and on from the Fair\'s gear: no failed fetch, and Theo
     await page.size(1920, 1080);
     await page.until(`location.href.startsWith('http') && document.readyState === 'complete'`, 'the page');
     await page.run(`localStorage.setItem('worlds.stops.split.Fair', JSON.stringify({ left: null, max: 'left' }))`);
-    await page.run(`location.reload()`);
+    await page.reload();
     const fair = `document.getElementById('stop-editor').contentWindow`;
     await page.until(`(() => { const w = ${fair}; return w.fair?.plan() && w.document.querySelector('#world-bar iframe')?.contentDocument?.getElementById('props-open'); })()`, 'the fair and its gear');
     // (the fetches of every frame of the page are counted: a request that fails is a fetch that rejects)

@@ -52,7 +52,7 @@ test('in the browser, the witness computes the world\'s now the engine computed,
     const served = await (await fetch(`http://127.0.0.1:${port}/world-tables/explainer/rulebook-explainer-dag/witness.js`)).text();
     assert.ok(/FORMULA_NOW = String\(now\)/.test(served), 'the explainer served cannot be handed an instant (setRows(tables, { now })): publish rulebook-to-explainer-dag and build the project (tools/build.sh)');
     await app.api('POST', '/api/world/edit', { ops: [{ op: 'clock', running: true, speed: 1000 }] });
-    await page.run('location.reload()');
+    await page.reload();
     // The page has set the explainer up once its marks are enhanced; the explainer fetches its witness (witness.js) on first use, so it is asked for here.
     await page.until(`window.EffortlessExplainer && document.querySelector('[data-er-enhanced]')`, 'the explainer, set up by the page');
     await page.run('window.EffortlessExplainer.witnessReady().then(() => 1)');
