@@ -34,7 +34,8 @@ test('nothing of the previous app is in the source', () => {
   // (the server is app/server.js and the files of its areas and what they share, app/routes/ and app/core/)
   const server = ['app/server.js', ...['app/routes', 'app/core'].flatMap((d) => fs.readdirSync(path.join(PROJECT, d)).filter((f) => f.endsWith('.mjs')).map((f) => `${d}/${f}`))].map(read).join('\n');
   const header = read('app/public/admin-shared.js'), looks = read('app/public/style.css');
-  assert.ok(!/LEGACY_STOP|['"`]\/v1\b/.test(server), 'the server has no /v1 alias and no redirects from the old tabs');
+  // (a quoted address, and one written as a pattern: door.mjs stripped `^\/(v1\/)?` from a path until 2026-12-23, an alias that nothing served any more)
+  assert.ok(!/LEGACY_STOP|['"`]\/v1\b|\bv1\\?\//.test(server), 'the server has no /v1 alias, not even stripped from a path, and no redirects from the old tabs');
   for (const word of ['V1', 'TABS', 'peekOpen', 'to-v2', 'data-app', 'withFrom']) assert.ok(!new RegExp(`\\b${word}\\b`).test(header), `the header says nothing of ${word}`);
   assert.ok(!/data-app|peek|\.to-v2|\.flip\b|\.coin\b/.test(looks), 'and its styles nothing of the tabs, the second colour or the peek panel');
   const catalog = read('worlds/administration.world.json');

@@ -17,7 +17,7 @@ const CLOSED_TO_STRANGERS = /^\/(api|editor|world-tables|concept-rulebook|rulebo
 // A path that is a file (or a folder's index) of the app's own public folder, and nothing else (no way out of it).
 const inPublic = (urlPath) => {
   const root = path.join(HERE, 'public');
-  const file = path.join(root, decodeURIComponent(urlPath).replace(/^\/(v1\/)?/, ''));
+  const file = path.join(root, decodeURIComponent(urlPath).replace(/^\//, ''));
   if (file !== root && !file.startsWith(root + path.sep)) return false;
   try { const st = fs.statSync(file); return st.isFile() || (st.isDirectory() && fs.existsSync(path.join(file, 'index.html'))); } catch { return false; }
 };
