@@ -1,9 +1,9 @@
 {
-  "run_on": "2026-12-01",
+  "run_on": "2026-12-23",
   "catalog_tools": {
-    "compile-rulebook": "v2026.11.27.1356",
-    "rulebook-to-owl": "v2026.11.28.1525",
-    "rulebook-to-xlsx": "v2026.11.29.1336"
+    "compile-rulebook": "v2026.12.15.1409",
+    "rulebook-to-owl": "v2026.12.20.0506",
+    "rulebook-to-xlsx": "v2026.12.03.2331"
   },
   "checks": [
     {
@@ -33,8 +33,8 @@
     {
       "defect": "Excel: a lookup into the same table is written against a single cell and returns nothing",
       "transcript_line": 398,
-      "verdict": "still there",
-      "seen": "6 of 6 lookup formulas index one cell, for example '_xlfn.IFNA(IF(((INDEX(D2, MATCH(E2,A2, 0))=\"\")=TRUE),  \"\",  INDEX(D2, MATCH(E2,A2, 0))), \"\")'; compile-rulebook gives Holds = True for row b, which this formula cannot reach"
+      "verdict": "not reproduced",
+      "seen": "6 lookup formulas, none against a single cell"
     }
   ]
 }
