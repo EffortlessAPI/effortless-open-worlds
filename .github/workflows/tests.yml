@@ -1,0 +1,89 @@
+# The quick tests, on every push and on pull requests into main: `node testing/run-all.mjs --under 30` runs every test file that took at most
+# 30 s the last time it was timed (testing/test-record.json), one file at a time, as README.md "Run it" and docs/building.md set the machine up.
+# Nothing here is a secret or a hosted tool: the tests start the app, a Postgres of their own databases and a headless Chrome on the runner itself.
+name: tests
+
+on:
+  push:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      only:
+        description: 'Only the test files whose path contains one of these words (run-all.mjs takes them as arguments); empty runs them all'
+        required: false
+        default: ''
+
+# A newer push to a branch cancels the run still going for it (a pull request's run shares the branch's group).
+concurrency:
+  group: tests-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  quick-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    services:
+      # "a local Postgres that lets the user postgres in on localhost without a password" (README, Run it)
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      # psql and createdb (the tests call them with no address) reach the service as the user postgres
+      PGHOST: localhost
+      PGUSER: postgres
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      # Every package-lock.json of the repository (app/, server/, server/magic-links/)
+      - name: npm ci
+        run: |
+          for lock in $(git ls-files '*package-lock.json'); do
+            echo "== npm ci in $(dirname "$lock")"
+            (cd "$(dirname "$lock")" && npm ci)
+          done
+
+      # What the tests' python3 imports (app/platform: the ontology form, its OWL writer, the SHACL checks). run-all.mjs puts /usr/local/bin first on
+      # the PATH, so the same order is used here to install into the python3 the tests will find.
+      - name: Python packages
+        run: |
+          export PATH="/usr/local/bin:$PATH"
+          python3 -m pip install psycopg2-binary rdflib owlrl pyshacl pyoxigraph pyyaml tzdata
+          python3 -c "import psycopg2, rdflib, owlrl, pyshacl, pyoxigraph; print('python3', __import__('sys').executable)"
+
+      # The database as README.md says: made, and loaded from the build's reset script (the tests make copies of it for themselves)
+      - name: The database
+        run: |
+          unset DATABASE_URL
+          createdb erb_effortless_open_worlds
+          bash postgres-bootstrap/reset-rulebook-db.sh postgresql://postgres@localhost:5432/erb_effortless_open_worlds
+
+      - name: The quick tests
+        env:
+          ONLY: ${{ inputs.only }}
+        run: node testing/run-all.mjs --under 30 $ONLY
+
+      # Each file's own output (run-all.mjs keeps it in testing/.run-all/), for the files that were red
+      - name: Logs of the test files
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-logs
+          path: testing/.run-all/
+          if-no-files-found: ignore

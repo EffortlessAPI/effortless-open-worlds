@@ -26,7 +26,10 @@ export function findChrome() {
 }
 // On Linux the browser runs as an ordinary user inside a container or a runner, where its own sandbox cannot start (the kernel refuses it
 // unprivileged user namespaces) and /dev/shm is small; the page tests run only the project's own pages, so the sandbox is off there and only there.
-const LINUX_FLAGS = process.platform === 'linux' ? ['--no-sandbox', '--disable-dev-shm-usage'] : [];
+// Headless Chromium on Linux has no pointing device, so the page's `(hover: none)` and `(pointer: coarse)` media queries match, as on a phone (the pencils
+// of the street and the Fair are always shown there, by design); a test of what a person with a mouse sees says it has one, as headless Chrome on macOS does.
+const LINUX_FLAGS = process.platform === 'linux'
+  ? ['--no-sandbox', '--disable-dev-shm-usage', '--blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4'] : [];
 
 export async function openPage(url, { timeoutMs = 20000 } = {}) {
   const CHROME = findChrome();
@@ -69,7 +72,14 @@ export async function openPage(url, { timeoutMs = 20000 } = {}) {
   // Chrome writes its profile until it has exited, so the profile goes after that.
   const close = async () => {
     if (chrome.exitCode === null && chrome.signalCode === null) { const exited = once(chrome, 'exit'); chrome.kill(); await exited; }
-    fs.rmSync(profile, { recursive: true, force: true, maxRetries: 5 });
+    // Its helper processes (on Linux, Chromium's zygote and renderers) can still be writing into the profile a moment after the browser itself is gone:
+    // the folder is removed when they have stopped, which is when it can be.
+    for (let attempt = 0; ; attempt++) {
+      try { fs.rmSync(profile, { recursive: true, force: true }); return; } catch (e) {
+        if (!['ENOTEMPTY', 'EBUSY'].includes(e.code) || attempt >= 100) throw e;
+        await new Promise((r) => setTimeout(r, 100));
+      }
+    }
   };
   try {
     const { targetId } = await send('Target.createTarget', { url });
