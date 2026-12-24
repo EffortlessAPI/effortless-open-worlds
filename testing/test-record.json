@@ -1421,6 +1421,13 @@
    "fail": 0,
    "skipped": 0
   },
+  "testing/app/workflow-ready-is-a-rule.test.mjs": {
+   "green": true,
+   "seconds": 9,
+   "pass": 3,
+   "fail": 0,
+   "skipped": 0
+  },
   "testing/app/workflow-visualizer.test.mjs": {
    "green": true,
    "seconds": 8,
