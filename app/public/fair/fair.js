@@ -917,6 +917,14 @@ function noteRidden() {
 const rings = new Map();          // person id -> the countdown drawn over them (the shared ring, ../street/scene/countdown.js: the Garage's jobs wear it too)
 function paintCountdowns() {
   for (const [id, ring] of rings) if (!things.has(id)) { ring.remove(); rings.delete(id); }
+  // (a rider hung upside down under a car on its way back has its ring held up clear of the ride's name plate; the riders of one ride are held up by the same
+  // amount, the most any of them needs, so their rings stay the seats' distance apart and never overlap)
+  const lift = new Map();
+  for (const th of things.values()) {
+    const p = th.p;
+    if (p?.where !== 'riding' || th.hx === null || !countdownOf(p)) continue;
+    lift.set(p.at, Math.min(lift.get(p.at) ?? 0, PLATE_TOP - 3 - (17 * th.s + RING_PAD) - th.hy));
+  }
   for (const [id, th] of things) {
     const p = th.p, c = p && th.hx !== null ? countdownOf(p) : null;
     let ring = rings.get(id);
@@ -932,8 +940,7 @@ function paintCountdowns() {
     // (its pencil shows only while the rider is pointed at, is picked, or has this turn's card open: owner, 2026-12-23, "the pencils should only show up on hover")
     ring.g.classList.toggle('pencil-on', Pick.hovered() === id || Pick.picked() === id || (Card.isOpen() && Card.shownFor() === things.get(id).p.turn.id));
     const left = Math.max(0, Math.ceil(c.left));
-    // (a rider hung upside down under a car on its way back is drawn there, but its ring never covers the ride's name plate under the fence)
-    const r = 17 * th.s + RING_PAD, y = p.where === 'riding' ? Math.min(th.hy, PLATE_TOP - 3 - r) : th.hy;
+    const r = 17 * th.s + RING_PAD, y = p.where === 'riding' ? th.hy + lift.get(p.at) : th.hy;
     ring.paint({ x: th.hx, y, r, frac: c.left / c.total, text: String(left), title: words('fair-stage-title', { person: p.label, ride: c.ride.label, stage: words(`fair-stage-${c.stage}`), n: left }) });
     ring.g.dataset.left = String(left);
     // (beside the ring, clear of the rider's body: every point of it is the rider's to click)
