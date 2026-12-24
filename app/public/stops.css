@@ -82,10 +82,6 @@ body[data-alone] #stop-right, body[data-alone] .splitter, body[data-alone] #stop
 .stop-text .code-edit > textarea::selection { background: color-mix(in srgb, var(--fx-base) 30%, transparent); color: transparent; }
 .stop-actions { margin: 0; display: flex; gap: 8px 12px; align-items: center; flex-wrap: wrap; }
 .stop-actions .hint { margin: 0; flex: 1; min-width: 200px; }
-.stop-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
-.stop-two section { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
-.stop-two .stop-tabs b { font-family: var(--display); }
-@media (max-width: 700px) { .stop-two { grid-template-columns: 1fr; } }
 .stop-text pre.code { position: relative; }
 
 /* The Excel stop's own download and drop box. */

@@ -13,9 +13,10 @@
   const [, , EXPORT, IMPORT] = window.RulebookAdmin.formJobs[stop.Form];
 
   let fromServer = '';                 // the data as last written
+  let tab = 'data';                    // the tab shown: the data (edited) or the schema (read)
   const schema = window.CodeView.read($('schema-text'), 'yaml'), data = window.CodeView.edit($('data-text'), 'json');
   // Whoever the world's graph picked: the line of the data, and of the schema, that names them.
-  window.erbReveal = ({ id, label }) => { schema.reveal(id ? [id, label] : null, true); data.reveal(id ? [`"${id}"`, id, label] : null); };
+  window.erbReveal = ({ id, label }) => { if (tab === 'schema') schema.reveal(id ? [id, label] : null, true); else data.reveal(id ? [`"${id}"`, id, label] : null); };
   let writing = false;                 // the tool is writing the LinkML of the rows
   let taking = false;                  // the tool is taking the reader's data in
   const edited = () => $('data-text').value !== fromServer;
@@ -34,8 +35,8 @@
   function mark() {
     $('data-text').classList.toggle('edited', edited());
     $('apply').disabled = $('undo').disabled = !edited() || taking;
-    $('schema-lines').textContent = schema.text() ? H.T('stop-owl-lines', { count: lines(schema.text()) }) : '';
-    $('data-lines').textContent = $('data-text').value ? H.T('stop-owl-lines', { count: lines($('data-text').value) }) : '';
+    const shown = tab === 'schema' ? schema.text() : $('data-text').value;
+    $('lines').textContent = shown ? H.T('stop-owl-lines', { count: lines(shown) }) : '';
   }
   async function file(which) {
     const r = await fetch(`/api/world-admin/jobs/${EXPORT}/download?file=${which}`);
@@ -73,6 +74,15 @@
   }
   // Save takes in the data that is typed here and not applied yet; the next Save goes on to the Versions page.
   window.erbSave = () => { if (!edited()) return false; $('apply').click(); return true; };
+  $('tabs').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-tab]');
+    if (!b) return;
+    tab = b.dataset.tab;
+    for (const x of $('tabs').querySelectorAll('[data-tab]')) x.setAttribute('aria-pressed', String(x === b));
+    $('tab-data').hidden = tab !== 'data';
+    $('tab-schema').hidden = tab !== 'schema';
+    mark();
+  });
   $('data-text').addEventListener('input', mark);
   $('undo').addEventListener('click', () => { data.set(fromServer); mark(); });
   $('refresh').addEventListener('click', () => { writing = false; write(); });
