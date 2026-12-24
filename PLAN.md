@@ -53,6 +53,16 @@ Being built to the note. Open until it is committed, pushed and green:
 - the page (`/validator/`), its catalog rows and its words; the header's Ask HermiT as a window over the page;
 - its tests, the docs (`docs/tour.md`, `docs/worlds.md`, the README), and screenshots looked at.
 
+## Comparing two versions (owner, 2026-12-24; the design is `notes/comparing-versions.md`)
+
+Two saved versions of a world, and why their answers differ: what is on record in one only, which rules and settings differ, each
+conclusion that differs under its cause (the facts, the rules, both, either), and the four worlds, each openable. Being built to the
+note. Open until it is committed, pushed and green:
+
+- the answer (`app/lib/compare.mjs`, `GET /api/houses/compare`, `GET /api/versions/compare`) on each engine, and its tests;
+- the page (`/compare/...` at home, Compare on the versions page), its words, a house dropped on a house offering Compare;
+- what a version says of itself, in its own world's words (`computeSays`, `changedSince`), a test first.
+
 ## Asked of the owner, not answered
 
 - For a small world, what should "the default on Postgres" mean beyond what is there: today every picture reads the tables' answer on

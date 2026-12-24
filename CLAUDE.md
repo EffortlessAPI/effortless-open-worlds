@@ -121,6 +121,7 @@ description of itself, and the names outside the repository listed above. A new 
 | the engines, candidate rows, rounds, what the app may compute | [notes/engines-and-reasoning.md](notes/engines-and-reasoning.md) |
 | OWL, HermiT, Excel, LinkML, the concept form | [notes/owl-and-formats.md](notes/owl-and-formats.md) |
 | Save, versions, home, addresses | [notes/versions-home-and-addresses.md](notes/versions-home-and-addresses.md) |
+| comparing two versions, what a version says of itself | [notes/comparing-versions.md](notes/comparing-versions.md) |
 | a derived value, the world's clock, the Fair's timing | [notes/derived-values-and-the-clock.md](notes/derived-values-and-the-clock.md) |
 | Administration, the catalog | [notes/administration-and-the-catalog.md](notes/administration-and-the-catalog.md) |
 | sign-in, a person's engine, the copy's image, the database reset | [notes/the-front-and-engines-of-ones-own.md](notes/the-front-and-engines-of-ones-own.md) |
