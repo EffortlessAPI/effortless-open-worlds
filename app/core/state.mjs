@@ -514,12 +514,14 @@ async function takeFiles(engine) {
 // which a rule concluded, which checks fail. A page asks by property and by class and names no table. Beside it, what is
 // stored and is no conclusion: who is in the world with their picture, the one world row (the settings, and what the pages
 // show), the classes, properties and rules there are, the catalogs of the pages, and the pages' words.
+// (which run of the app counted `rowsAt`: the count starts again at 0 when the app does)
+const BOOT = crypto.randomUUID();
 async function worldNow(req) {
   const engine = engineOf(req);
   // The answer is laid over the rows it was computed from: a change that lands while it is computed is asked for again.
-  let facts, things;
+  let facts, things, rowsAt;
   for (let asked = 1; ; asked++) {
-    const at = ws.version;
+    const at = ws.version; rowsAt = at;
     facts = await tablesEngine.facts(engine, engineIdOf(req));
     things = await engine.read('Things', ['ThingId', 'Label', 'Kind', 'SortOrder', 'Portrait', 'PortraitImage', 'PortraitName', 'PortraitPage', 'Badge', 'IsCarried', 'SubClassOf', 'IsOutOfOntology']);
     if (ws.version === at && facts.rowsAt === at) break;
@@ -549,6 +551,8 @@ async function worldNow(req) {
     // (each engine's name as the pages show it: what a page says while one of them computes the world, computing.js)
     engineLabels: Object.fromEntries(ws.rows('Engines').map((e) => [e.EngineId, explainer.text(`engine-short-${e.EngineId}`)])),
     unsaved: ws.changes().total, conflict: conflict(), version: ws.rulebookVersion(), hash: contentHash(ws.hub, ws.saved),
+    // (which rows this answer was computed from, and in which run of the app they were counted: a page that asks twice draws the later of the two answers, never one older than it drew)
+    rowsAt, boot: BOOT,
   };
 }
 // What a Save would make of the unsaved rows: the next version (its number), or, when they say what a version says, that version.

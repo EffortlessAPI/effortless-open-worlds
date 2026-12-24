@@ -109,12 +109,18 @@
   const saidOps = new Map();          // the change that takes back each line of What is stated (its trash can), by the line's key
   const setWorld = (values) => ({ op: 'set', values });
 
+  // An answer of the world that is older than the one drawn (it was asked before a change, and came back after the answer that followed it) is not drawn:
+  // rowsAt counts the rows an answer was computed from, within one run of the app (boot).
+  const takes = (view) => {
+    const older = V && view.boot === V.boot && view.rowsAt < V.rowsAt;
+    if (!older) V = view;
+    return !older;
+  };
   async function edit(ops) {
     say('');
     try {
       const r = await api('POST', '/api/world/edit', { ops });
-      V = r.view;
-      render();
+      if (takes(r.view)) render();
       await H.refresh();   // the bar's count of what is unsaved
       if (WORLD) await loadVersions();      // and the panel's unsaved row
       return true;
@@ -157,7 +163,8 @@
     } catch (e) { console.error(e); say(e.message, true); await load(); }
   }
   async function load() {
-    V = await api('GET', '/api/world');
+    const view = await api('GET', '/api/world');
+    if (!takes(view)) return;
     lookedAt = Date.now(); looksAtTheEnd = false;
     render();
     if (WORLD && !load.versions) { load.versions = true; loadVersions(); }
