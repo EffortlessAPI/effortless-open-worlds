@@ -14,7 +14,7 @@
 // - the classes the stored rulebook defines (ClassDefinitions) are in the tables' answer, and move with the setting.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { startApp } from '../her-app/lib.mjs';
+import { SPEED_FACTOR, startApp } from '../her-app/lib.mjs';
 
 test('after every kind of change, the tables\' engine and the stored rulebook\'s engine say the same', { timeout: 15 * 60 * 1000 }, async () => {
   const port = 43873;
@@ -46,7 +46,7 @@ test('after every kind of change, the tables\' engine and the stored rulebook\'s
 
     // ---- as the world stands, and its engine is the build's when the fields are the build's
     const first = await same('as the world stands');
-    assert.ok(first.said.links.length > 10 && first.said.ms < 1000, `the tables hold ${first.said.links.length} links, computed in ${first.said.ms} ms`);
+    assert.ok(first.said.links.length > 10 && first.said.ms < 1000 * SPEED_FACTOR, `the tables hold ${first.said.links.length} links, computed in ${first.said.ms} ms`);
     assert.ok(first.said.links.some((l) => l.concluded && l.rules.length) && first.said.links.some((l) => l.stated), 'a link says whether it was stated or concluded, and by which kinds of rule');
 
     // ---- a rule switched off, and on again

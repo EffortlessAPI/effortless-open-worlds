@@ -40,6 +40,10 @@ jobs:
       # psql and createdb (the tests call them with no address) reach the service as the user postgres
       PGHOST: localhost
       PGUSER: postgres
+      # The tests' wall-clock limits (testing/her-app/lib.mjs SPEED_FACTOR) were measured on the owner's machine. A runner's cores are slower: the
+      # TypeScript engine's pass, limit 100 ms, took 123 ms at best on the runner (run 51505669387) against well under 100 ms here. Every limit is
+      # times 2 on the runner; the failure messages still print the time taken.
+      SPEED_FACTOR: 2
     steps:
       - uses: actions/checkout@v4
 

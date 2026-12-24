@@ -6,17 +6,17 @@
 // as home opens it: every engine says the same links and classes, the conclusions are the ones the family has, a change is answered by every
 // engine within the limit, and its picture (the Family Tree) draws all 53 with no error.
 //
-// Run: node --test testing/app/four-generations.test.mjs        (port 43477; FOUR_GENERATIONS_SECONDS=10 is the limit after a change)
+// Run: node --test testing/app/four-generations.test.mjs        (port 43477; 10 s times SPEED_FACTOR is the limit after a change)
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { PROJECT, startApp, committedHub, tempDir } from '../her-app/lib.mjs';
+import { PROJECT, SPEED_FACTOR, startApp, committedHub, tempDir } from '../her-app/lib.mjs';
 import { readWorldFile, worldRows } from '../../app/lib/worldfile.mjs';
 import { layWorld } from '../../app/lib/layworld.mjs';
 import { openPage } from './browser.mjs';
 
-const PORT = 43477, SECONDS = Number(process.env.FOUR_GENERATIONS_SECONDS || 10), ENGINES = ['typescript', 'postgres', 'owl'];
+const PORT = 43477, SECONDS = 10 * SPEED_FACTOR, ENGINES = ['typescript', 'postgres', 'owl'];
 const key = (f) => (f.property ? `${f.property}|${f.subject}|${f.object}` : `isA|${f.individual}|${f.class}`);
 const said = (w) => ({ links: w.links.map(key).sort(), isA: w.isA.map(key).sort() });
 

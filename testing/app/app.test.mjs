@@ -13,7 +13,7 @@ import path from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { Workspace } from '../../app/lib/workspace.mjs';
 import { expectedCandidates, syncCandidates } from '../../app/lib/candidates.mjs';
-import { PROJECT, everyRuleOff, loadDatabase, startApp, tempDir, worldHub } from '../her-app/lib.mjs';
+import { PROJECT, SPEED_FACTOR, everyRuleOff, loadDatabase, startApp, tempDir, worldHub } from '../her-app/lib.mjs';
 
 const HUB = worldHub();   // the tests' own world over the committed build (lib.mjs worldHub), never the project's own file
 function copyOfHub() {
@@ -214,8 +214,8 @@ test('the TypeScript engine computes in the app process, with no python3 on the 
       assert.deepEqual(cards, on ? ['Donny is child of Martin', 'Martin is child of Otto', 'Tessa is child of Martin'] : []);
     }
     const ts = (await api('GET', '/api/health')).engines.find((e) => e.id === 'typescript');
-    assert.ok(ts.lastMs < 300, `one evaluation took ${ts.lastMs} ms`);
-    assert.ok(Math.max(...timings) < 1000, `the page answered in ${timings.join(', ')} ms`);
+    assert.ok(ts.lastMs < 300 * SPEED_FACTOR, `one evaluation took ${ts.lastMs} ms`);
+    assert.ok(Math.max(...timings) < 1000 * SPEED_FACTOR, `the page answered in ${timings.join(', ')} ms`);
   } finally {
     app.stop();
   }

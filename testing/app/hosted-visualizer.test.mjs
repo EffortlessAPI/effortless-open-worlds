@@ -12,7 +12,7 @@ import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { startApp } from '../her-app/lib.mjs';
+import { SPEED_FACTOR, startApp } from '../her-app/lib.mjs';
 import { openPage } from './browser.mjs';
 
 const PORT = 44093, OUTSIDE = 44094;
@@ -92,7 +92,7 @@ test('a visualizer hosted on another site is a tab of a world: handed the world 
     await admin.ok('POST', '/api/world/edit', { ops: [{ op: 'state', subject: a, property: 'isFriendOf', object: individuals[0] }] });
     await frame.until(`window.hosted.links.includes(${JSON.stringify(friend)})`, 'the change made elsewhere');
     const took = Date.now() - sent;
-    assert.ok(took < 8000, `it took ${took} ms`);
+    assert.ok(took < 8000 * SPEED_FACTOR, `it took ${took} ms`);
     // Its own edit: the same op as POST /api/world/edit, performed by the stop page and confirmed
     const own = `${b} isSiblingOf ${individuals[0]}`;
     await frame.run(`document.getElementById('subject').value = ${JSON.stringify(b)}; document.getElementById('property').value = 'isSiblingOf'; document.getElementById('object').value = ${JSON.stringify(individuals[0])}; document.querySelector('#state button').click(); true`);

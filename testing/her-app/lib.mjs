@@ -11,6 +11,10 @@ import { execFileSync, spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { layWorld } from '../../app/lib/layworld.mjs';
 
+// Every wall-clock limit of the tests (typescript-speed, tables-engine, app, hosted-visualizer, four-generations, scale) is its figure times this.
+// The figures were measured on the owner's machine; a slower machine (a GitHub runner's cores) says so with SPEED_FACTOR=<number> (default 1), the
+// one place a limit is scaled. It never hides a result: the failure message still prints the time taken.
+export const SPEED_FACTOR = (() => { const f = Number(process.env.SPEED_FACTOR ?? 1); if (!(f >= 1)) throw new Error(`SPEED_FACTOR must be a number of at least 1, got ${process.env.SPEED_FACTOR}`); return f; })();
 export const PROJECT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const SLUG = path.basename(PROJECT);
 // The tests never touch the database the running app uses: they keep their own.

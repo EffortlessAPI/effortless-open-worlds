@@ -2,7 +2,7 @@
 //
 // A world of N individuals goes the platform's whole way: a world file, laid over the build as a version's rows, the app started on it, and the world
 // asked for on every engine (GET /api/world with X-ERB-Backend, what every page asks). Every engine must
-//   - take a change and answer for the world after it within the time this test allows (SCALE_SECONDS, ten seconds unless said),
+//   - take a change and answer for the world after it within the time this test allows (ten seconds times SPEED_FACTOR),
 //   - say the same: the same links and classes hold, stated and concluded alike, the same totals,
 //   - keep the message: every conclusion says where it is held (at: its table, its row and the field that says it is concluded), so the explainer
 //     opens the rule and the facts behind it. A world that scales but cannot say why a fact holds has lost the point.
@@ -40,20 +40,20 @@
 // table of touched keys has no statistics (2.4 s of a write, now 1.1 s); and a cached field's function looked at its cache twice per call,
 // a million calls in a full read (4.9 s, now 3.0 s). After both: 8.1 s after a change. SCALE_BIG holds Postgres to the limit as well.
 //
-// Run: node --test testing/scale/scale.test.mjs          (SCALE_SIZES=9,65,129,257 and SCALE_SECONDS=10 are the defaults)
+// Run: node --test testing/scale/scale.test.mjs          (SCALE_SIZES=9,65,129,257 is the default; the limit is 10 s times SPEED_FACTOR)
 //      SCALE_BIG=1 node --test testing/scale/scale.test.mjs   (the world of 1,025; a few minutes)
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { startApp, committedHub, tempDir } from '../her-app/lib.mjs';
+import { SPEED_FACTOR, startApp, committedHub, tempDir } from '../her-app/lib.mjs';
 import { worldRows } from '../../app/lib/worldfile.mjs';
 import { layWorld } from '../../app/lib/layworld.mjs';
 import { world } from './world.mjs';
 
 const BIG = process.env.SCALE_BIG === '1';
 const SIZES = (process.env.SCALE_SIZES || (BIG ? '1025' : '9,65,129,257')).split(',').map(Number);
-const SECONDS = Number(process.env.SCALE_SECONDS || 10);
+const SECONDS = 10 * SPEED_FACTOR;
 const ENGINES = ['typescript', 'postgres', 'owl'];
 const HELD = ENGINES;     // the engines held to SECONDS
 const PORT = Number(process.env.SCALE_PORT || 43905);
