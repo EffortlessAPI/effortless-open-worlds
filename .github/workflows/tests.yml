@@ -86,4 +86,5 @@ jobs:
         with:
           name: test-logs
           path: testing/.run-all/
+          include-hidden-files: true
           if-no-files-found: ignore
