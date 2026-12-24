@@ -11,7 +11,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { startApp, PROJECT } from '../her-app/lib.mjs';
+import { startApp, PROJECT, tempDir } from '../her-app/lib.mjs';
 
 const PORT = 44111;
 const START = path.join(PROJECT, 'testing/app/copy-as-process/start-copy.mjs');
@@ -62,7 +62,7 @@ test('SIGTERM closes the copies and keeps what was saved in them before the site
 });
 
 test('a copy that will not close does not hold the site for ever: the limit is said, and so is what was skipped', async () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'worlds-hang-stop-'));
+  const dir = tempDir('worlds-hang-stop-');
   const hang = path.join(dir, 'hang-stop.mjs');
   fs.writeFileSync(hang, 'setTimeout(() => {}, 120000);\n');
   const { app, copyId, appPid } = await withASavedCopy(PORT + 1, { WORLD_COPY_STOP: hang, SHUTDOWN_LIMIT_MS: '3000' }, 'Saved, stop hangs');

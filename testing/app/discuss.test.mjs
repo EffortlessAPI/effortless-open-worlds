@@ -307,8 +307,8 @@ test('the chat button ends the line of stops: its window floats over the page, c
     const stops = (await app.api('GET', '/api/stops')).stops;
     assert.equal(stops.length, 10, 'the line is ten stops: Discuss is a button, not a stop');
     assert.ok(!stops.some((s) => s.StopId === 'discuss') && stops.some((s) => s.Label === 'Street' && s.Number === 1), 'stop 1 is the street');
-    await page.until(`document.querySelectorAll('#steps.line .step').length === 10 && document.querySelector('#steps .chat-open')`, 'the line, with the chat button');
-    // (the world's own clock stands before it: world-clock.js)
+    await page.until(`document.querySelectorAll('#steps.line .step').length === 10 && document.querySelector('#steps .chat-open') && document.querySelector('#steps .world-clock')`, 'the line, with the world clock and the chat button');
+    // (the world's own clock stands before it: world-clock.js, a script the line loads once it is drawn: waited for like the button)
     assert.equal(await page.run(`[...document.querySelectorAll('#steps > *')].map((e) => e.className.split(' ')[0]).join()`), 'line-stops,world-clock,chat-wrap', 'the button is the last thing on the row');
     assert.ok(await page.run(`document.querySelector('.chat-open').getBoundingClientRect().right > document.querySelector('.line-stops').getBoundingClientRect().right`), 'at its right end');
     assert.equal(await open(), false, 'it starts closed');

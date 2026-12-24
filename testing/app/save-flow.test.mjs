@@ -124,7 +124,8 @@ test('Undo and Redo: the two buttons and Ctrl or Command Z take the last change 
     assert.equal(await app.api('GET', '/api/world-admin/changes').then((s) => s.unsavedTotal), 0);
     // The key does the same, and the world's graph beside the stop follows.
     await key(page, 'z', { metaKey: true, shiftKey: true });
-    await page.until(`!document.getElementById('save').disabled`, 'Command Shift Z: done again');
+    // (the Undo button is what the next key press asks: it is enabled once the page has read the edits again, a moment after Save is)
+    await page.until(`!document.getElementById('save').disabled && !document.getElementById('undo').disabled`, 'Command Shift Z: done again, and it can be taken back');
     await page.until(inFrame('stop-world', `!!d.querySelector('#graph .edge[data-edge="Dax|isFriendOf|Tessa"]')`), 'and in the graph');
     await key(page, 'z', { ctrlKey: true });
     await page.until(`document.getElementById('save').disabled`, 'Control Z: taken back');

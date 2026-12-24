@@ -30,16 +30,16 @@ test('each world opens in the view it was last shown in', { timeout: 5 * 60 * 10
 
     // The first world, at its bare address: its first view, the Street. Then the Graph, by the line: the address says it. (A world that names no
     // views has those its type starts with: the Street, the Graph and the Ontology; the Board is not one of them since 2026-12-20.)
-    await page.run(`location.href = ${JSON.stringify(one)}`);
+    await page.goto(one);
     await page.until(`${shown} === 'Street'`, 'the first world, in the Street at first');
     await go('Graph');
     await page.until(`${shown} === 'Graph' && location.pathname === ${JSON.stringify(`${one}/Graph`)}`, 'the Graph, and the address says it');
     // Home, and the house opened again at its bare address: the Graph again.
-    await page.run(`location.href = ${JSON.stringify(one)}`);
+    await page.goto(one);
     await page.until(`${shown} !== null`, 'the house opened again');
     assert.equal(await page.run(shown), 'Graph', 'the world opened again: the Graph');
     // The other world is not changed by it.
-    await page.run(`location.href = ${JSON.stringify(two)}`);
+    await page.goto(two);
     await page.until(`${shown} !== null && location.pathname.startsWith(${JSON.stringify(two)})`, 'the other world');
     assert.equal(await page.run(shown), 'Street', 'the other world: the Street, as it was');
   } finally { await page.close(); app.stop(); }

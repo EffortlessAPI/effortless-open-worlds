@@ -110,6 +110,12 @@ export async function openPage(url, { timeoutMs = 20000 } = {}) {
       await run(`location.reload()`).catch(() => undefined);
       await until(`window.__beforeReload === undefined && document.readyState === 'complete'`, 'the page, loaded again');
     };
+    // The same for an address: the page navigated to it, and the NEW document waited for (an address of the same site leaves the old page answering for a moment).
+    const goto = async (url) => {
+      await run(`window.__beforeReload = true`);
+      await run(`location.href = ${JSON.stringify(url)}`).catch(() => undefined);
+      await until(`window.__beforeReload === undefined && document.readyState === 'complete'`, `the page at ${url}`);
+    };
     // A click at a point, again and again as a person would when nothing happened, until the expression is truthy: for a page that takes
     // its clicks only once it has finished starting, with nothing on it to say so (the world inside a frame).
     const clickUntil = async (x, y, expression, what = expression) => {
@@ -175,6 +181,6 @@ export async function openPage(url, { timeoutMs = 20000 } = {}) {
       };
       return { run: runIn, until: untilIn };
     };
-    return { run, until, reload, clickUntil, close, shot, size, click, drag, type, hover, frame, errors: () => [...thrown] };
+    return { run, until, reload, goto, clickUntil, close, shot, size, click, drag, type, hover, frame, errors: () => [...thrown] };
   } catch (e) { await close(); throw e; }
 }

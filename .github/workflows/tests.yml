@@ -47,6 +47,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # The tests listen on fixed ports between 43200 and 44500. A Linux runner hands out ITS OWN outgoing connections' local ports from 32768-60999,
+      # so a test's port is sometimes already taken by a connection of another process ("listen EADDRINUSE 127.0.0.1:44046", 44086: a different test
+      # file each run). macOS (the machine the ports were chosen on) hands them out from 49152: the runner is told the same.
+      - name: Outgoing ports above the tests' ports
+        run: sudo sysctl -w net.ipv4.ip_local_port_range="49152 65535"
+
       - uses: actions/setup-node@v4
         with:
           node-version: 20
