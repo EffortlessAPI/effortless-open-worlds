@@ -12772,10 +12772,10 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('stop-owl-shacl-hint', 'The checks the build writes from the world''s model. A shape checks the data in hand; it cannot say what follows, so it is only read.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('stop-linkml-schema', 'The schema (read here)') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('stop-linkml-tab-data', 'Data') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('stop-linkml-data', 'The data') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('stop-linkml-tab-schema', 'Schema (read only)') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('stop-linkml-refresh', 'Write the LinkML again') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -14759,6 +14759,9 @@ VALUES ('manager-col-status', 'Status') ON CONFLICT (world_text_id) DO UPDATE SE
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('manager-ok', 'On track') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('manager-asked', 'Mara asked') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('manager-risk', 'At risk') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;

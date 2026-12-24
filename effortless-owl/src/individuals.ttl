@@ -28278,15 +28278,15 @@ effortless-open-worlds:stop-owl-shacl-hint a effortless-open-worlds:PageTexts ;
     effortless-open-worlds:pageTextId "stop-owl-shacl-hint" ;
     effortless-open-worlds:text "The checks the build writes from the world's model. A shape checks the data in hand; it cannot say what follows, so it is only read." .
 
-effortless-open-worlds:stop-linkml-schema a effortless-open-worlds:PageTexts ;
-    erb:key "stop-linkml-schema" ;
-    effortless-open-worlds:pageTextId "stop-linkml-schema" ;
-    effortless-open-worlds:text "The schema (read here)" .
+effortless-open-worlds:stop-linkml-tab-data a effortless-open-worlds:PageTexts ;
+    erb:key "stop-linkml-tab-data" ;
+    effortless-open-worlds:pageTextId "stop-linkml-tab-data" ;
+    effortless-open-worlds:text "Data" .
 
-effortless-open-worlds:stop-linkml-data a effortless-open-worlds:PageTexts ;
-    erb:key "stop-linkml-data" ;
-    effortless-open-worlds:pageTextId "stop-linkml-data" ;
-    effortless-open-worlds:text "The data" .
+effortless-open-worlds:stop-linkml-tab-schema a effortless-open-worlds:PageTexts ;
+    erb:key "stop-linkml-tab-schema" ;
+    effortless-open-worlds:pageTextId "stop-linkml-tab-schema" ;
+    effortless-open-worlds:text "Schema (read only)" .
 
 effortless-open-worlds:stop-linkml-refresh a effortless-open-worlds:PageTexts ;
     erb:key "stop-linkml-refresh" ;
@@ -45251,6 +45251,11 @@ effortless-open-worlds:manager-ok a effortless-open-worlds:WorldTexts ;
     erb:key "manager-ok" ;
     effortless-open-worlds:worldTextId "manager-ok" ;
     effortless-open-worlds:text "On track" .
+
+effortless-open-worlds:manager-asked a effortless-open-worlds:WorldTexts ;
+    erb:key "manager-asked" ;
+    effortless-open-worlds:worldTextId "manager-asked" ;
+    effortless-open-worlds:text "Mara asked" .
 
 effortless-open-worlds:manager-risk a effortless-open-worlds:WorldTexts ;
     erb:key "manager-risk" ;

@@ -5481,6 +5481,7 @@
       {"WorldTextId": "manager-col-cook", "Text": "Cook", "Name": "manager-col-cook"},
       {"WorldTextId": "manager-col-status", "Text": "Status", "Name": "manager-col-status"},
       {"WorldTextId": "manager-ok", "Text": "On track", "Name": "manager-ok"},
+      {"WorldTextId": "manager-asked", "Text": "Mara asked", "Name": "manager-asked"},
       {"WorldTextId": "manager-risk", "Text": "At risk", "Name": "manager-risk"},
       {"WorldTextId": "manager-late-dish", "Text": "Late", "Name": "manager-late-dish"},
       {"WorldTextId": "manager-col-left", "Text": "Time left", "Name": "manager-col-left"},
