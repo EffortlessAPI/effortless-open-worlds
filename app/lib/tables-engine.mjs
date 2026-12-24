@@ -112,21 +112,28 @@ export function createTablesEngine({ tables, ws, projectDir, workDir, effortless
     const steps = JSON.parse(fs.readFileSync(path.join(projectDir, 'effortless.json'), 'utf8')).ProjectTranspilers ?? [];
     return steps.find((t) => String(t.RelativePath ?? '').startsWith('/world-tables') && String(t.CommandLine ?? '').split(/\s+/)[0] === tool)?.LastUrl ?? null;
   };
-  async function generate(h, folder, proof, command, after = () => {}) {
+  // `proofs`: every file that its engine or its page needs from the part, each written by one of the part's own tools. A part is made when ALL are
+  // there (2026-12-24: the proof of the explainer was the TypeScript its second tool writes, so one incomplete answer of the first, with no
+  // stamp.json, counted as made, was kept beside .made-by, and every later asker got Express's 404 page: 16 test files red on one CI run).
+  // A making that leaves any out is refused by name, nothing of it is kept, and the next asker tries again; a part left that way by an
+  // earlier run (.made-by and the rest, one file missing) is made again, not served.
+  async function generate(h, folder, proofs, command, after = () => {}) {
     const place = path.join(h.dir, folder), madeBy = path.join(place, '.made-by'), said = JSON.stringify([...command, toolOfBuild(command[0])]);
-    const made = fs.existsSync(path.join(place, proof));
+    const missingIn = (dir) => proofs.filter((f) => !fs.existsSync(path.join(dir, f)));
+    const made = missingIn(place).length === 0;
     if (made && (h.isBuild || (fs.existsSync(madeBy) && fs.readFileSync(madeBy, 'utf8') === said))) return place;
-    if (h.isBuild) throw new Error(`world-tables/${folder}/${proof} is not there: the build writes it (tools/build.sh)`);
-    if (made) fs.rmSync(place, { recursive: true, force: true });
+    if (h.isBuild) throw new Error(`world-tables/${folder}/${missingIn(place)[0] ?? proofs[0]} is not there: the build writes it (tools/build.sh)`);
+    if (fs.existsSync(place)) fs.rmSync(place, { recursive: true, force: true });
     const making = `${place}.making-${process.pid}`;
     fs.rmSync(making, { recursive: true, force: true });
     fs.mkdirSync(making, { recursive: true });
     try {
       await effortless([...command, '-i', `../${RULEBOOK}`], making);
       await after(making);
-      if (!fs.existsSync(path.join(making, proof))) throw new Error(`effortless ${command[0]} wrote no ${proof} for the world's tables`);
+      const left = missingIn(making);
+      if (left.length) throw new Error(`effortless ${command[0]} wrote no ${left.join(', ')} for the world's tables (${folder}/)`);
       fs.writeFileSync(path.join(making, '.made-by'), said);
-      if (!fs.existsSync(path.join(place, proof))) { fs.rmSync(place, { recursive: true, force: true }); fs.renameSync(making, place); }
+      if (missingIn(place).length) { fs.rmSync(place, { recursive: true, force: true }); fs.renameSync(making, place); }
     } finally { fs.rmSync(making, { recursive: true, force: true }); }
     return place;
   }
@@ -172,11 +179,11 @@ export function createTablesEngine({ tables, ws, projectDir, workDir, effortless
   function prepare(h, id) {
     if (!h.parts.has(id)) {
       const part = (async () => {
-        if (id === 'typescript') return generate(h, 'effortless-typescript', path.join('dist', 'erb_sdk.js'), ['rulebook-to-typescript'], async (folder) => { compileEngine(folder, compilerHome); });
-        if (id === 'owl') return generate(h, 'effortless-owl', path.join('src', 'manifest.json'), ['rulebook-to-owl']);
+        if (id === 'typescript') return generate(h, 'effortless-typescript', ['erb_sdk.ts', 'erb_runtime.ts', path.join('dist', 'erb_sdk.js'), path.join('dist', 'erb_runtime.js')], ['rulebook-to-typescript'], async (folder) => { compileEngine(folder, compilerHome); });
+        if (id === 'owl') return generate(h, 'effortless-owl', ['ontology.owl', 'rules.shacl.ttl', 'manifest.json'].map((f) => path.join('src', f)), ['rulebook-to-owl']);
         // (memo_closures: a transitive property's closure is walked once per write, not once for every row that asks about it: 257 individuals
         // took minutes to read one table without it, and a tenth of a second with it; testing/scale/scale.test.mjs)
-        return generate(h, 'postgres-bootstrap', 'reset-rulebook-db.sh', ['rulebook-to-postgres', '-p', 'stage=dev', '-p', `database=${nameOf(databaseUrl)}`, '-p', 'memo_closures=true']);
+        return generate(h, 'postgres-bootstrap', ['reset-rulebook-db.sh', '01-drop-and-create-tables.sql', '02-create-functions.sql', '03-create-views.sql'], ['rulebook-to-postgres', '-p', 'stage=dev', '-p', `database=${nameOf(databaseUrl)}`, '-p', 'memo_closures=true']);
       })();
       h.parts.set(id, part);
       part.catch(() => h.parts.delete(id));            // a making that failed is tried again by the next asker
@@ -202,7 +209,7 @@ export function createTablesEngine({ tables, ws, projectDir, workDir, effortless
     const now = written && written.version === version ? await written.promise : await tablesNow(engine);
     const h = await homeFor(now.model, now.text);
     if (!h.parts.has('explainer')) {
-      const part = generate(h, 'explainer', path.join(EXPLAINER, 'typescript', 'erb_sdk.ts'), ['rulebook-to-explainer-dag', '-p', 'languages=all'], async (folder) => {
+      const part = generate(h, 'explainer', [...['stamp.json', 'graph.json', 'witness.js', 'explainer-dag.js'].map((f) => path.join(EXPLAINER, f)), path.join(EXPLAINER, 'typescript', 'erb_sdk.ts')], ['rulebook-to-explainer-dag', '-p', 'languages=all'], async (folder) => {
         const witness = path.join(folder, EXPLAINER, 'typescript');
         fs.mkdirSync(witness, { recursive: true });
         await effortless(['rulebook-to-typescript', '-i', `../../../${RULEBOOK}`], witness);
