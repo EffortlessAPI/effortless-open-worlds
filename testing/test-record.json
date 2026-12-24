@@ -217,6 +217,13 @@
    "fail": 0,
    "skipped": 0
   },
+  "testing/app/concluded-by-rules-on.test.mjs": {
+   "green": true,
+   "seconds": 3,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
   "testing/app/concluded-icons.test.mjs": {
    "green": true,
    "seconds": 48,

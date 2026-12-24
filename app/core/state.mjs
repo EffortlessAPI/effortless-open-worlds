@@ -532,6 +532,11 @@ async function worldNow(req) {
   const hidden = hiddenInRows(ws);
   things = things.filter((t) => !(t.Kind === 'class' && hidden.classes.has(t.ThingId)));
   facts = { ...facts, kinds: facts.kinds.filter((k) => !hidden.properties.has(k.term) && !hidden.classes.has(k.term)) };
+  // A fact names the rules it can come from that are switched on (the tables say which kinds of rule a fact of its kind can come from, whatever the
+  // switches say): a rule switched off concluded nothing, so it is not named; a source that is no switch of the Rules table (a definition) stays.
+  const off = new Set(ws.rows('Rules').filter((r) => r.IsEnabled !== true).map((r) => r.RuleId));
+  const onRules = (f) => (f.rules?.some((r) => off.has(r)) ? { ...f, rules: f.rules.filter((r) => !off.has(r)) } : f);
+  facts = { ...facts, links: facts.links.map(onRules), classes: facts.classes.map(onRules) };
   return {
     individuals: inOrder(things.filter((t) => t.Kind === 'individual')).map((t) => ({ id: t.ThingId, label: t.Label, sortOrder: t.SortOrder, portrait: t.Portrait ?? null, image: t.PortraitImage || null, portraitName: t.PortraitName ?? null, portraitPage: t.PortraitPage ?? null })),
     classes: inOrder(things.filter((t) => t.Kind === 'class')).map((t) => ({ id: t.ThingId, label: t.Label, badge: t.Badge ?? null, carried: t.IsCarried === true, subClassOf: t.SubClassOf ?? null, in: t.IsOutOfOntology !== true })),
