@@ -14704,9 +14704,6 @@ INSERT INTO world_texts (world_text_id, text)
 VALUES ('deliveries-state-left', 'Left') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
-VALUES ('deliveries-move-soon', 'the clock reaches {minutes} minutes before the due time') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
 VALUES ('deliveries-move-late', 'the clock passes the due time') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
@@ -14720,15 +14717,6 @@ VALUES ('deliveries-window', 'Due soon starts') ON CONFLICT (world_text_id) DO U
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('deliveries-window-unit', 'minutes before the due time') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('deliveries-arrived-button', 'Arrived') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('deliveries-left-button', 'Leaves') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('deliveries-due', 'due {time}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('deliveries-none', 'This world has no deliveries.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -14855,9 +14843,6 @@ VALUES ('kitchen-served', 'served') ON CONFLICT (world_text_id) DO UPDATE SET te
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('manager-served', 'Served') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('kitchen-served-by', 'serve by {time}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('kitchen-ask-manager', 'Ask the manager') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;

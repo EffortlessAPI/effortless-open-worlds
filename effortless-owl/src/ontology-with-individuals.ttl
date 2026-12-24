@@ -48277,11 +48277,6 @@ effortless-open-worlds:deliveries-state-left a owl:NamedIndividual , effortless-
     effortless-open-worlds:worldTextId "deliveries-state-left" ;
     effortless-open-worlds:text "Left" .
 
-effortless-open-worlds:deliveries-move-soon a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "deliveries-move-soon" ;
-    effortless-open-worlds:worldTextId "deliveries-move-soon" ;
-    effortless-open-worlds:text "the clock reaches {minutes} minutes before the due time" .
-
 effortless-open-worlds:deliveries-move-late a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "deliveries-move-late" ;
     effortless-open-worlds:worldTextId "deliveries-move-late" ;
@@ -48306,21 +48301,6 @@ effortless-open-worlds:deliveries-window-unit a owl:NamedIndividual , effortless
     erb:key "deliveries-window-unit" ;
     effortless-open-worlds:worldTextId "deliveries-window-unit" ;
     effortless-open-worlds:text "minutes before the due time" .
-
-effortless-open-worlds:deliveries-arrived-button a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "deliveries-arrived-button" ;
-    effortless-open-worlds:worldTextId "deliveries-arrived-button" ;
-    effortless-open-worlds:text "Arrived" .
-
-effortless-open-worlds:deliveries-left-button a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "deliveries-left-button" ;
-    effortless-open-worlds:worldTextId "deliveries-left-button" ;
-    effortless-open-worlds:text "Leaves" .
-
-effortless-open-worlds:deliveries-due a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "deliveries-due" ;
-    effortless-open-worlds:worldTextId "deliveries-due" ;
-    effortless-open-worlds:text "due {time}" .
 
 effortless-open-worlds:deliveries-none a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "deliveries-none" ;
@@ -48531,11 +48511,6 @@ effortless-open-worlds:manager-served a owl:NamedIndividual , effortless-open-wo
     erb:key "manager-served" ;
     effortless-open-worlds:worldTextId "manager-served" ;
     effortless-open-worlds:text "Served" .
-
-effortless-open-worlds:kitchen-served-by a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "kitchen-served-by" ;
-    effortless-open-worlds:worldTextId "kitchen-served-by" ;
-    effortless-open-worlds:text "serve by {time}" .
 
 effortless-open-worlds:kitchen-ask-manager a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "kitchen-ask-manager" ;

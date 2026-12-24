@@ -203256,11 +203256,6 @@
         "Name": "deliveries-state-left"
       },
       {
-        "WorldTextId": "deliveries-move-soon",
-        "Text": "the clock reaches {minutes} minutes before the due time",
-        "Name": "deliveries-move-soon"
-      },
-      {
         "WorldTextId": "deliveries-move-late",
         "Text": "the clock passes the due time",
         "Name": "deliveries-move-late"
@@ -203284,21 +203279,6 @@
         "WorldTextId": "deliveries-window-unit",
         "Text": "minutes before the due time",
         "Name": "deliveries-window-unit"
-      },
-      {
-        "WorldTextId": "deliveries-arrived-button",
-        "Text": "Arrived",
-        "Name": "deliveries-arrived-button"
-      },
-      {
-        "WorldTextId": "deliveries-left-button",
-        "Text": "Leaves",
-        "Name": "deliveries-left-button"
-      },
-      {
-        "WorldTextId": "deliveries-due",
-        "Text": "due {time}",
-        "Name": "deliveries-due"
       },
       {
         "WorldTextId": "deliveries-none",
@@ -203509,11 +203489,6 @@
         "WorldTextId": "manager-served",
         "Text": "Served",
         "Name": "manager-served"
-      },
-      {
-        "WorldTextId": "kitchen-served-by",
-        "Text": "serve by {time}",
-        "Name": "kitchen-served-by"
       },
       {
         "WorldTextId": "kitchen-ask-manager",

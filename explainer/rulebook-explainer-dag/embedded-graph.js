@@ -5463,15 +5463,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"WorldTextId": "deliveries-state-late", "Text": "Past due", "Name": "deliveries-state-late"},
       {"WorldTextId": "deliveries-state-arrived", "Text": "Arrived", "Name": "deliveries-state-arrived"},
       {"WorldTextId": "deliveries-state-left", "Text": "Left", "Name": "deliveries-state-left"},
-      {"WorldTextId": "deliveries-move-soon", "Text": "the clock reaches {minutes} minutes before the due time", "Name": "deliveries-move-soon"},
       {"WorldTextId": "deliveries-move-late", "Text": "the clock passes the due time", "Name": "deliveries-move-late"},
       {"WorldTextId": "deliveries-move-arrived", "Text": "somebody says it arrived", "Name": "deliveries-move-arrived"},
       {"WorldTextId": "deliveries-move-left", "Text": "the van leaves", "Name": "deliveries-move-left"},
       {"WorldTextId": "deliveries-window", "Text": "Due soon starts", "Name": "deliveries-window"},
       {"WorldTextId": "deliveries-window-unit", "Text": "minutes before the due time", "Name": "deliveries-window-unit"},
-      {"WorldTextId": "deliveries-arrived-button", "Text": "Arrived", "Name": "deliveries-arrived-button"},
-      {"WorldTextId": "deliveries-left-button", "Text": "Leaves", "Name": "deliveries-left-button"},
-      {"WorldTextId": "deliveries-due", "Text": "due {time}", "Name": "deliveries-due"},
       {"WorldTextId": "deliveries-none", "Text": "This world has no deliveries.", "Name": "deliveries-none"},
       {"WorldTextId": "deliveries-move-early", "Text": "somebody says it arrived before its due time", "Name": "deliveries-move-early"},
       {"WorldTextId": "deliveries-every", "Text": "Changed here, a move changes for every delivery.", "Name": "deliveries-every"},
@@ -5514,7 +5510,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"WorldTextId": "kitchen-over", "Text": "{minutes} min over", "Name": "kitchen-over"},
       {"WorldTextId": "kitchen-served", "Text": "served", "Name": "kitchen-served"},
       {"WorldTextId": "manager-served", "Text": "Served", "Name": "manager-served"},
-      {"WorldTextId": "kitchen-served-by", "Text": "serve by {time}", "Name": "kitchen-served-by"},
       {"WorldTextId": "kitchen-ask-manager", "Text": "Ask the manager", "Name": "kitchen-ask-manager"},
       {"WorldTextId": "kitchen-call-ring", "Text": "Calling the driver", "Name": "kitchen-call-ring"},
       {"WorldTextId": "kitchen-call-reply", "Text": "Right around the corner", "Name": "kitchen-call-reply"},
@@ -89170,4 +89165,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Worlds": "world"
     }
   }
-}, stamp: "205d2bdb588cc665" };
+}, stamp: "fc822f8b16336a22" };
