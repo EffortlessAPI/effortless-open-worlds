@@ -2,7 +2,7 @@
 // 'save as' pretty much always just shows version 2").
 //
 // A person's world is a street of houses numbered 1, 2, 3 ...; opening one lays its rows into the engine (the site itself, or a copy) as the engine's own
-// "version 1", and what is saved there is the engine's 2, 3 ... until it is kept as the world's next houses (`of.numbers` in server.js maps the one to the
+// "version 1", and what is saved there is the engine's 2, 3 ... until it is kept as the world's next houses (`of.numbers` in app/routes/front.mjs maps the one to the
 // other). The header said the engine's numbers, so it read "Rulebook v1" over house 4 and offered "Save v2" over a world that already had houses up to 4.
 // The header (GET /api/world-admin/changes: `version`, `pending.number`) and the Save (`version`) must say the world's numbers.
 //

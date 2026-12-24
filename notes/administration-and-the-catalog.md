@@ -15,7 +15,7 @@ platform"; "where is the admin functionality? I am logged in as an admin but I a
   its address on the stop whose left side is a visualizer's page, with the visualizer the catalog says that type opens in (`?visualizer=Board`). Inside a
   town the header asks the page around it to go there (`town-go`, `v2/town.js`, which keeps what was saved first).
 - **The platform's catalog is the newest version an admin SAVED of a world of type Administration** (`people.newestOfType`, `savedCatalog` and
-  `fromCatalog` in `server.js`), read as the town file it is; while no admin has saved one, the built-in world (`catalog.mjs`). `/api/visualizers` and
+  `fromCatalog` in `app/routes/views.mjs`), read as the town file it is; while no admin has saved one, the built-in world (`catalog.mjs`). `/api/visualizers` and
   `/api/visualizers/:id` read it. A copy of the site (a member's engine) is handed it with every house it is laid (`POST /api/town` `catalog`; one that
   cannot be read is handed as its error). A saved catalog that cannot be read is an error naming that world and version, never the built-in one in its
   place; taking its house away (the bin at home) makes the newest one left the catalog. Not yet: a copy that is already running a house is not handed a

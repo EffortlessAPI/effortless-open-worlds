@@ -29,6 +29,8 @@ it linked from the README. `notes/` is working notes for whoever changes the cod
   names properties and classes, never a table. A test does the same through `testing/app/world.mjs`.
 - **The app holds no rules.** If a page needs code that decides something about facts, the rulebook is missing a field. Words a
   person reads are rows (`WorldTexts`, `PageTexts`). What a picture draws is what the catalog says its visualizer implements.
+- **`app/server.js` is wiring only**: it mounts each area's routes (a file of `app/routes/`) in the order they were always registered,
+  which is behaviour; what the areas share (the rows, the engines, the write queue, the files) is `app/core/` (`server-is-wiring.test.mjs`).
 - **Every view is a visualizer of the catalog** (`worlds/administration.world.json`, read by `app/lib/catalog.mjs`); a world names
   its views (`__meta__` `world-views`). A visualizer is an editor: a gesture on the picture is one change of the world.
 - **A saved world is read in today's words**: when the platform renames something a saved version's rows say (a page's address,

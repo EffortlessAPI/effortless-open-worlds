@@ -52,13 +52,13 @@ a good town); `TOWNS-PLAN.md` is what is still to do.
   which setting is a `PickLinks` row of the town model (`defined:isA:BigSchool|reads|setting:BigSchoolMinSize`), never
   a name in the page (`settingsHtml` in `sdlaf.js`). `testing/app/big-school-setting.test.mjs`.
 - **The project's names follow its folder** (`talismans-towns` since 2026-12-17): the app's database is
-  `erb_<folder>` (`erb_talismans_towns`; `app/server.js`, `start.sh`, `tools/build.sh`, `effortless.json`) and the
+  `erb_<folder>` (`erb_talismans_towns`; `app/core/env.mjs`, `start.sh`, `tools/build.sh`, `effortless.json`) and the
   concept file is `<folder>-concepts.json`. Until this date the folder had been renamed while `start.sh`, the build
   script and the build steps still said the old names, so the build reset one database and the app read another. The town model's
   folder is `town-model/` and its database `erb_town_model` since 2026-12-18 (owner: "keep going"; it was the last name inside the
   repository). Still under the old name, each a production name that needs the owner's yes: the Control Plane GVC, the copy's
   image and the sign-in tenant (the Loops branch is `effortless-loops-talismans-towns` since 2026-12-19).
-- **What a job makes is in a folder of the running app's own** (`.run/<port>/<kind>`, `freshDir` in `server.js`). Every app
+- **What a job makes is in a folder of the running app's own** (`.run/<port>/<kind>`, `freshDir` in `app/routes/formats.mjs`). Every app
   started from this folder (the owner's, the Loops preview, each app a test starts) shared `.run/<kind>` until
   2026-12-17, and each job began by emptying it: a test's export emptied the folder under the owner's app between
   "exported" and the download ("It SAYS that it has downloaded the excel doc - but there's never actually a file").
@@ -73,7 +73,7 @@ Owner, 2026-12-21: "in all of these videos/examples, can we get rid of all the u
 Those are all from the first town's ontology ... they just clutter up the board. Remove them from the templates themselves."
 `app/lib/world-kinds.mjs` is the ONE place that says which of the platform's kinds (is parent of ... has role; Person, Building, School, Student;
 the school's defined classes) a world holds, and it is called by the three places that need it: `townRows` (lay time: which platform kinds a file's
-world has in), `townNow` in `server.js` (the view every page reads: hidden kinds are left out of `properties`, `classes`, `definitions` and `kinds`,
+world has in), `townNow` in `app/core/state.mjs` (the view every page reads: hidden kinds are left out of `properties`, `classes`, `definitions` and `kinds`,
 so the gear, the graph, the Board and the + menus never list them) and `townFile` (the file out: no line for a kind the world does not hold).
 - **A platform kind is the world's own** when its file says `uses: true`, a fact of it is stated (a class: somebody is of it), or a kind that is in
   needs it (domain and range, an inverse's other end, a chain's parts, what an axiom ties it to, a formula or the world's own definition reads it,

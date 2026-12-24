@@ -74,7 +74,7 @@ expected and the container exits 1; the app never starts on half a copy.
 | `ANTHROPIC_API_KEY` | Read by the app when a Discuss message is sent, as everywhere else. Not in the image. Without it the chat answers that the key is missing; everything else works. |
 
 `HOST`, `PORT`, `NODE_ENV` and `DATABASE_URL` are set by the entrypoint whatever the container
-was handed: a copy always runs on its own database. Everything else `app/server.js` reads keeps its default.
+was handed: a copy always runs on its own database. Everything else the app reads (`app/core/env.mjs`) keeps its default.
 
 ## What is inside
 

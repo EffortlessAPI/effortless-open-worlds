@@ -37,7 +37,7 @@
   taken in from a file names itself), Save v<n> goes back to `return`, and Switch, Make v1 and Reset wait (the
   server refuses them too) until the changes are saved or discarded. **Undo and Redo** are `RulebookEdits`, a
   table of the rulebook kept in the app's database like `RulebookVersions` (`DATABASE_TABLES` in `hub.mjs`; one
-  shared reader of such tables, `lib/dbtable.mjs`; the record is `lib/edits.mjs`): `write()` in `server.js` diffs
+  shared reader of such tables, `lib/dbtable.mjs`; the record is `lib/edits.mjs`): `write()` in `app/core/state.mjs` diffs
   the rows before and after each write (`Workspace.diffSince`) and records it as one change; `POST
   /api/edits/undo|redo` applies it the other way (`applyEntries`). A change that makes the rows a new baseline
   (a Save, a Discard, a Switch, a file taken in) starts the record over (`Workspace.baseline`); a new change
@@ -66,7 +66,7 @@
   `.rulebook-versions/` on disk was the store until 2026-11-29 and is no longer read. The committed
   rulebook files carry version 1: keep it so.
 - **Take data and Take rules (versions page, 2026-12-10; the buttons read Just Data and Just Rules, after a database and a rulebook icon, since
-  2026-12-11)**: `POST /api/versions/<n>/take/data|rules` (`takeFromVersion` in `server.js`) lays
+  2026-12-11)**: `POST /api/versions/<n>/take/data|rules` (`takeFromVersion` in `app/routes/versions.mjs`) lays
   just a version's facts over today's rules, or just its rules over today's facts, as unsaved changes (no `settle`), so Save names the
   combination as the next version, or goes to the version that already says the same (the pending row's `twin`). Which tables are the
   facts and which the rules are the `__meta__` rows `version-fact-tables` and `version-rule-tables` (which holds `Graphs` since 2026-12-12, so the big-school setting is a rule: Just Rules moves it, Just Data leaves it, owner: "a small school should get big by moving the rules, and a big school small by just changing the data"), read from **version 1** (a saved
@@ -77,7 +77,7 @@
   setting part of the rules, and the count as part of the data side of things ... the data are the facts"): under Rules, how many
   students make a school big (`Graphs.BigSchoolMinSize`); under Data, each place somebody attends and how many attend it
   (`Things.CountAsPlace` where `NodeKind` is `place`), and the unsaved row says the combination a take made. A version is not the live
-  rows, so the default engine computes it over the version's own rows (`saysOfSchools` in `server.js`, the TypeScript engine's
+  rows, so the default engine computes it over the version's own rows (`saysOfSchools` in `app/routes/versions.mjs`, the TypeScript engine's
   `evaluateRows`); the page counts nothing. `testing/app/version-schools.test.mjs`. **No row of the versions page moves when another version becomes current** (owner, 2026-12-11): every
   row holds the same buttons in the same places (on the current row they are `.held`: unseen, inert, with "current" over Switch's), and a
   switch that worked says nothing in the header's tray, whose message would push the list down; the line above the list says it.
@@ -148,20 +148,20 @@
   as this user: its own Postgres cluster, build and state in a folder of its own, on the pinned
   ports plus a `*_VITE_PORT` for its page), and the app starts it with `EDITOR_BASE_PATH=/editor/<form>/`
   and passes every request under that path on to it (the pass-through before `express.json` in
-  `server.js`). With Docker it is the container on its own port, as before. The tools that make
+  `app/routes/door.mjs`). With Docker it is the container on its own port, as before. The tools that make
   this work are the platform's: `effortless-rulebook-editor` (`--host`, `EDITOR_BASE_PATH`),
   `rulebook-to-vite-admin-portal` (its `lib/base.js`), and the stage's `rulebook-editor` tool
   (`needs` in `effortless-app.json`: Postgres, the CLI, curl, inotify-tools, psmisc).
   `testing/app/editors.test.mjs` holds the app's side.
 - **A file saved from outside the app is taken in by the server, in one place**: `takeFiles` in
-  `app/server.js`, which runs when a page asks how things stand (`GET /api/town-admin/changes`, every
+  `app/core/state.mjs`, which runs when a page asks how things stand (`GET /api/town-admin/changes`, every
   few seconds, from the header in `admin-shared.js`). The rules for what is taken and what
   waits are the table in the README's "The rulebook editors"; `testing/app/editors.test.mjs`
   holds each row. Do not add a file watcher or a second poller, and never take a file over
   unsaved changes or over a later version: what would be lost is not ours to choose.
 - **A conflict is the reader's to settle** (2026-11-28). When the rulebook file changed on disk
   and was not taken in by itself, the state every page loads carries `conflict` (`conflict()` in
-  `server.js`), and `showConflict` (`admin-shared.js`) puts the two choices in the header's
+  `app/core/state.mjs`), and `showConflict` (`admin-shared.js`) puts the two choices in the header's
   `#conflict`: `POST /api/town-admin/conflict` with `keep: 'mine'` (the file is version 1 now, and the
   rows here are kept as the next version in the database) or `keep: 'file'` (the unsaved changes
   are dropped and the file is taken by `takeHub`, the same code as when nothing is unsaved).

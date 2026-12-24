@@ -14,7 +14,7 @@ ONLY for the tests (`startApp` sets it unless a test asks for the front). `towns
 
 `SAAS-PLAN.md` is the design. What is built:
 
-- **`RUN_AS=town` is a copy of the site that runs one town** (the switch is at the top of `app/server.js`). It needs `TOWN_TOKEN`, `TOWN_TICKET` and
+- **`RUN_AS=town` is a copy of the site that runs one town** (the switch is in `app/core/env.mjs`). It needs `TOWN_TOKEN`, `TOWN_TICKET` and
   `TOWN_FRONT_ORIGIN`, made by the front for that one copy, and answers nobody else: the front's own calls say the token (a header), the one browser shows
   the ticket once in the frame's address and keeps it as a cookie (`SameSite=Lax` on http; `None; Secure; Partitioned` on https, where the copy is another
   site inside the front's page). `POST /api/town {town, changes?, engine?}` lays the town over the copy's own files with `layTown` and begins again from
@@ -45,12 +45,12 @@ ONLY for the tests (`startApp` sets it unless a test asks for the front). `towns
   (`people.templates()`), with the rulebook file's version 1; nothing is marked (`RulebookVersions.IsTemplate` is no longer read). The editors do not
   run for an admin's town yet: the front answers `/editor` before it knows who asks.
 - **The front keeps towns for the people who sign in, and runs none itself** (2026-12-14). Sign-in is the platform's sign-in seed, mounted in
-  `app/server.js` only when the site is the front (`FRONT`: the two copy commands are set): `server/magic-links/` (never edit it: `UPGRADE.md` there), its
+  `app/routes/door.mjs` only when the site is the front (`FRONT`: the two copy commands are set): `server/magic-links/` (never edit it: `UPGRADE.md` there), its
   `magic-links.config.json`, and in the rulebook `AppUsers`, `AppRoles` and two `ERBCustomizations` rows (the database's sign-in rules; `install.mjs`
   writes them, never by hand). Those tables, `Towns` and `ERBCustomizations` are `DATABASE_TABLES` (`hub.mjs`): no part of a town. On this machine the
   seed is "pick who you are" (`POST /api/auth/simulated/sign-in`); `POST /api/join {email}` makes somebody new a person, and on a published stage an
   address that asks for a code is made one first. `app/lib/people.mjs` is the one store of people, towns and a town's versions; every statement of it runs
-  through the seed's `asSystem`, and WHO MAY SEE WHAT is its WHERE clauses and `houseFor` / `myCopy` in `server.js` (a person's own towns; a template is
+  through the seed's `asSystem`, and WHO MAY SEE WHAT is its WHERE clauses and `houseFor` / `myCopy` in `app/routes/front.mjs` (a person's own towns; a template is
   everybody's to read, its owner's to open). `GET /api/home` is a person's towns, houses, the templates and their engine; `POST /api/towns {from, label}`
   starts a town from a template (`file` is the rulebook file's version 1). What the front answers anybody but an admin is `FRONT_API`:
   add a route there or it answers 403. Home is `app/public/v2/home.js`; a house is drawn by `v2/houses.js`.

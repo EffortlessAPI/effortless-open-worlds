@@ -7,7 +7,7 @@
 //
 // Every statement is run by `run`, which is the sign-in seed's asSystem: on a published stage the app's connection is held to
 // row-level security, and only a statement run that way is let through. Who may see what is decided HERE, in the WHERE of each
-// statement and by the callers in server.js (a person's own worlds; a template, an admin's world at its newest, is everybody's to read), never by the page.
+// statement and by the callers in routes/front.mjs (a person's own worlds; a template, an admin's world at its newest, is everybody's to read), never by the page.
 import crypto from 'node:crypto';
 import { upgraded } from './upgrades.mjs';
 import { openTable } from './dbtable.mjs';

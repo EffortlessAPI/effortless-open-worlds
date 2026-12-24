@@ -15,7 +15,7 @@ import { Workspace } from './workspace.mjs';
 import { syncCandidates } from './candidates.mjs';
 
 const LISTS = ['version-fact-tables', 'version-rule-tables'];
-// The world's clock: fields of the one world row (Graphs), set together (server.js setClock).
+// The world's clock: fields of the one world row (Graphs), set together (routes/discuss.mjs setClock).
 export const CLOCK = ['ClockInstant', 'ClockSetAt', 'ClockIsRunning', 'ClockSpeed'];
 
 // The tables that are the world, as this build's rulebook names them.
@@ -92,7 +92,7 @@ export function oneWorld(ws, rows) {
 }
 
 // A world laid over the rows of a workspace (ws), in memory: the same as layWorld below without the files. The front lays an admin's house into its own
-// running rows this way (server.js: an admin's worlds run in the site itself, and its files stay the build's). Returns what was laid.
+// running rows this way (routes/front.mjs: an admin's worlds run in the site itself, and its files stay the build's). Returns what was laid.
 export function layWorldInto(ws, world) {
   const tables = worldTables(ws);
   const missing = tables.filter((name) => !Array.isArray(world[name]?.data));

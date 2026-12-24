@@ -5,7 +5,7 @@
 # ./start.sh --editor   the generated rulebook editor, in its own container
 # ./start.sh --concept-editor   the same editor on the concept rulebook, in a second container
 # ./start.sh --tables-editor    the same editor on the world's tables (the Rulebook stop), in a third: on a folder the app prepares
-# (The app runs these itself when a form's "Rulebook editor" link is opened: app/server.js.)
+# (The app runs these itself when a form's "Rulebook editor" link is opened: app/routes/editors.mjs.)
 # An editor runs in Docker where there is docker, and without it where there is not (a published
 # site): edit-rulebook.sh --host, the same editor as this user, on the ports below, under the path
 # the app serves it at (EDITOR_BASE_PATH, which the app sets).
@@ -28,7 +28,7 @@ CONCEPT_EDITOR_PG_PORT=43623
 # Without Docker each editor also runs its page's dev server, behind its UI port, on one of these.
 EDITOR_VITE_PORT=43614
 CONCEPT_EDITOR_VITE_PORT=43624
-# The editor of the world's tables: the app links to its UI port and hands its database the world's rows (app/server.js reads the same names).
+# The editor of the world's tables: the app links to its UI port and hands its database the world's rows (app/core/env.mjs reads the same names).
 TABLES_EDITOR_API_PORT="${TABLES_EDITOR_API_PORT:-43661}"
 TABLES_EDITOR_UI_PORT="${TABLES_EDITOR_UI_PORT:-43662}"
 TABLES_EDITOR_PG_PORT="${TABLES_EDITOR_PG_PORT:-43663}"

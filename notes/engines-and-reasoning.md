@@ -13,7 +13,7 @@
   that the ontology simply runs wherever it is needed); OWL runs the generated rules through
   the platform's `orchestration/live_substrates.py`. An engine is a row of the rulebook's
   `Engines` table plus an entry in `engines.mjs`.
-- `app/lib/explainer.mjs` and `app/server.js` read computed values from the engine and
+- `app/lib/explainer.mjs` and the server (`app/routes/`, `app/core/`) read computed values from the engine and
   stored values from the workspace. A conclusion, card, alert, count, button state, label,
   layout or "next number" the page uses is always a field or a row. If a behaviour needs
   code that decides something about facts or rules, the rulebook is missing a field: add it
@@ -27,7 +27,7 @@
   (`Date.now() - started`) shows about 1 ms for a computation that took 100 or 1500. Found
   twice: Compare (2026-11-26) and both pages (2026-11-28, when "1 ms" on the model's page made
   it look as if those engines did not run). A test in `testing/app/app.test.mjs` holds each.
-- **An answer is laid over the rows it was computed from** (2026-12-13). `townView` (`server.js`) reads the stored rows and asks the
+- **An answer is laid over the rows it was computed from** (2026-12-13). `townView` (`app/core/state.mjs`) reads the stored rows and asks the
   request's engine for everything else; Postgres takes a second and the rules engine longer, and the pages ask every few seconds, so
   a change can land while the engine works. The rows read afterwards then held a row the answer had never seen, and the street said
   in red "The engine computed no row Tessa|attends|BremenElementary of Enrollments". When the workspace's `version` moved while

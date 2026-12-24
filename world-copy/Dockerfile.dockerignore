@@ -5,7 +5,7 @@
 # things that must never go in are named again at the end, after everything that lets a folder in.
 *
 
-# The app, and the folders it reads or serves (app/server.js: its engines, its static routes, its editors' launcher).
+# The app, and the folders it reads or serves (app/server.js and its app/routes/ and app/core/: its engines, its static routes, its editors' launcher).
 !app
 !effortless-rulebook
 !concept-rulebook

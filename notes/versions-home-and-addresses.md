@@ -32,9 +32,9 @@ runtime - so that we can reclaim that whole top computed by section".
 - **At home a house is dropped on another to mix them** (owner, 2026-12-15: no Open button, no mix buttons, no mix box at the foot). A click on the house
   opens it; a card dragged onto another opens a list of what the dropped house brings: its people and places and each kind of its facts (ticked) and its
   settings (NOT ticked: the rules are the house dropped on's unless asked). `POST /api/houses/open {into, from, take: {people, kinds, settings}}`
-  (`factsTaken` in `server.js`): the town is the house dropped on, the dropped house's facts laid over it unsaved, so a Save is the next house of the town
+  (`factsTaken` in `app/routes/front.mjs`): the town is the house dropped on, the dropped house's facts laid over it unsaved, so a Save is the next house of the town
   dropped on. Words `home-drop-*`. `testing/app/front.test.mjs` holds both sides.
-- **The engine is the running app's, and a version remembers its own.** `runningEngine()` in `server.js` answers every request that names no engine;
+- **The engine is the running app's, and a version remembers its own.** `runningEngine()` in `app/core/rows.mjs` answers every request that names no engine;
   `POST /api/engine {id}` changes it (a house's switch, or More); a Save records it (`RulebookVersions.Engine`), and a version is opened on the engine it was
   saved with unless the request names another. Nothing about the engine is kept in the browser (`erb.backend` is gone). The header's band has no Computed by
   row: the switch, Compare and Ask HermiT are in More, with the same ids. A request may still name an engine (`X-ERB-Backend`, `?backend=`): tests, Compare.
@@ -46,7 +46,7 @@ Owner, 2026-12-19: "the entire app needs to use /urls/like/this/{with_town_names
 place we were. (including the active tab that we are on)".
 
 - **Home is `/towns`; a house is `/towns/<town>/v<number>`; the place in it is the last part**: `/towns/tiny-town/v3/street` (a stop), `/…/versions`,
-  `/…/file`, `/…/editor`. `/` and `/v2/towns.html` go to `/towns`. A town's part of the address is its name as a slug (`townSlugs` in `server.js`: two
+  `/…/file`, `/…/editor`. `/` and `/v2/towns.html` go to `/towns`. A town's part of the address is its name as a slug (`townSlugs` in `app/routes/front.mjs`: two
   towns of one person with the same name are `my-town` and `my-town-2`, in the order they were made; `GET /api/home` gives each town its `slug`).
   Renaming a town changes its address; an address that names no house of the person's goes home.
 - **The page at a house's address is `v2/town.html` (`town.js`), for every town**, in a copy or in the site itself (an admin's): it opens the house

@@ -62,7 +62,7 @@ The line of stops is built (its plan, `SLICE-PLAN.md`, was retired on 2026-12-14
   of the previous app; their looks are in `v2/framed.css`, their words in the town's `PageTexts`.
 - **A stop's file goes out and comes back through the header's own controls** for the stop's form (the ones in
   More): the buttons under a stop press them (`FILES` in `stops.js`). There is one export and one import of each
-  format, the `FORMS` loop in `server.js`.
+  format, the `FORMS` loop in `app/routes/formats.mjs`.
 - **Her page is `/v1/` (and `/index.html`)**, never the bare `/`: the previous app's first tab and every test of
   her page say `/index.html`.
 - **More has no cards of the two apps any more (2026-12-19)** (owner: "The 'More' Button from like 3 days ago seems to be
@@ -195,7 +195,7 @@ The line of stops is built (its plan, `SLICE-PLAN.md`, was retired on 2026-12-14
 - **Discuss is a conversation that changes the town, and a button, not a stop** (owner, 2026-12-10: "back to 10 tabs + a chat icon on the right"; it was stop 11 for a day). `chatButton` in `admin-shared.js` ends the second row of the band on every page of `/v2/` and opens a small panel under it holding `v2/stop-discuss.html?frame=editor`; the panel goes on a click anywhere else (another frame tells the page with `erb-pointer`, as every framed page does; the window losing focus and Escape do too) and comes back with the conversation, which the page keeps loaded and the tab keeps (`sessionStorage`). Its words are `chat-*` in `PageTexts`. A stop's hover is `Label: Shows`, so a stop that is only its number when the band narrows still says its whole name. `testing/app/discuss.test.mjs` drives it with real clicks. (owner, 2026-12-10: "we talk to the chatbot about the
   conceptual changes, and it updates the model"). `v2/stop-discuss.*` is the panel's page; `POST /api/discuss` (`lib/discuss.mjs`) runs a
   language model with eight tools (describe the town; state or unstate a fact; switch a rule; add a person; add a class; add a property
-  for people or for schools; set a setting). Each tool is an operation the pages already use, handed in by `server.js` (`explainer.addFact`,
+  for people or for schools; set a setting). Each tool is an operation the pages already use, handed in by `app/routes/discuss.mjs` (`explainer.addFact`,
   `switchFact`, `switchRule`, `addThing`, `concepts.edit` addColumn, `town.edit`) and each is one `write()`, so what the chat did is
   undone and saved like any other change; the model decides nothing the pages cannot. **The model is reached with
   `ANTHROPIC_API_KEY` from the app's environment, read when a message is sent (owner's explicit yes, 2026-12-10)**; a missing key is
@@ -204,7 +204,7 @@ The line of stops is built (its plan, `SLICE-PLAN.md`, was retired on 2026-12-14
   the conversation or from a card is the concept form's `addColumn` (`Person` or `School`), never a table made by code.
 - **(Until 2026-12-18; the editor on the Rulebook stop is the town's tables' now, see "The Rulebook stop is the generated editor on the town's tables".)** The model's rulebook editor was made level with the town when it was opened, and again whenever it built again after that (2026-12-13)**: an editor's own Rebuild loads the file's rows (version 1), which the owner saw as "the rulebook does not match the current town"; `keepEditorLevel` (the look at `GET /api/town-admin/changes`) puts the town's rows back once the editor's boot page says it built again, and never while the file changed since (that is the editor's own Save, waiting to be taken in). `testing/app/editors.test.mjs` holds it. Before that it was leveled at the opening only (2026-12-10; owner: "leave the
   editor out of all updates except when the rulebook tab is selected directly", after keeping it level on every write had it in the way
-  and the editor stopped starting): `followTownEditor` in `server.js` (over `mirrorOf` in `lib/engines.mjs`, the Postgres engine's own
+  and the editor stopped starting): `followTownEditor` in `app/core/state.mjs` (over `mirrorOf` in `lib/engines.mjs`, the Postgres engine's own
   mirror) runs when `GET` or `POST /api/editor` is asked for that form (`openedEditor`), which `editor.html` does when the stop or a
   link opens it, before the page goes to the editor. The state of an editor that follows says `follows: true`, so the header's
   link to it goes through `editor.html` even while it runs (`editorHref`). No write and no look of the header touches the editor's

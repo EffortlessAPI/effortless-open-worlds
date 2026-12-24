@@ -39,7 +39,7 @@ is asked the same questions.
 
 ## Each form out to a file format and back: Excel and LinkML (2026-12-06)
 
-`FORMS` in `app/server.js` is the one description of each form a catalog tool is handed (the ontology form, the
+`FORMS` in `app/routes/formats.mjs` is the one description of each form a catalog tool is handed (the ontology form, the
 concept form, the town's model): `rulebook(engine)` is its live rows as a rulebook, `take(...)` loads a rulebook a
 tool wrote back, the form's own way, as unsaved changes. Every format's routes are made from it in one loop. Until
 this date the Excel export and import were written out three times, once per form.
@@ -93,7 +93,7 @@ them there. See "Two forms of one rulebook" in the README.
 - **The concept rulebook is also a file**, `concept-rulebook/effortless-open-worlds-concepts.json`:
   a build output (the `concept-rulebook` step runs `scripts/extract-concept-rulebook.py`): the
   concept form of version 1, which Make v1 also writes (Save never does). An editor's Save of it
-  that the app takes in is the next version, in the database; `conceptFileVersion` in `server.js`
+  that the app takes in is the next version, in the database; `conceptFileVersion` in `app/core/state.mjs`
   is the version the file is the form of. Never edit it by hand as if it were the hub: an edit there counts only
   when the app takes the file in (by itself after its rulebook editor's Save, see Rules; or
   `POST /api/concepts/load-file`). A test fails when the

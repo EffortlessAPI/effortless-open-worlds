@@ -27,7 +27,7 @@ test('a time of day reads on a 12-hour clock, a length in seconds and minutes, a
 });
 
 test('no page of the app writes a time of day by hand: each asks time-words.js', () => {
-  const files = execFileSync('git', ['ls-files', '-co', '--exclude-standard', 'app/public', 'app/lib', 'app/server.js'], { cwd: PROJECT, encoding: 'utf8' }).split('\n')
+  const files = execFileSync('git', ['ls-files', '-co', '--exclude-standard', 'app/public', 'app/lib', 'app/server.js', 'app/routes', 'app/core'], { cwd: PROJECT, encoding: 'utf8' }).split('\n')
     .filter((f) => /\.(m?js|html)$/.test(f) && !/^app\/public\/(rulespeak|world-docs|vendor)\/|explainer|node_modules|time-words\.js$/.test(f));
   // (an instant cut to its hours and minutes, a locale's own time, or hours padded by hand into a clock: each a 24-hour clock or a formatter of its own)
   const HAND = [/\.slice\(11,\s*1[69]\)/, /toLocaleTimeString/, /getUTCHours\(\)\)\.padStart/, /padStart\(2, '0'\)\}:\$\{String\(Math\.floor\(\(hour/];

@@ -66,7 +66,7 @@ const portIsFree = (port) => new Promise((resolve) => {
 
 // start, stop: the two commands. ports: [first, last] this machine may give a copy. idleMs: how long a copy nobody looks at is kept.
 // onClose(copy): called before a copy is stopped for being idle (the front keeps what was saved in it).
-// steps: the ids of the steps a copy of this build reports as it gets ready (server.js BOOT_STEPS), shown as waiting from the start; ground comes first.
+// steps: the ids of the steps a copy of this build reports as it gets ready (routes/explainer.mjs BOOT_STEPS), shown as waiting from the start; ground comes first.
 // One thing at a time to a copy (or to the site's own engine, which has a queue too): a world is never laid while another is laid or pulled.
 export const inTurn = (copy, fn) => { const next = copy.queue.catch(() => {}).then(fn); copy.queue = next; return next; };
 export function createCopies({ start, stop, ports = [43700, 43799], idleMs = 30 * 60 * 1000, onClose = async () => {}, steps: theirs = [] }) {

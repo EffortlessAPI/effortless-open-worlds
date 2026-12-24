@@ -40,7 +40,7 @@ the town: each makes its `Edits` on a copy and asks both readings. Its words are
 
 **The town's file is where the facts come from.** The project's build starts with the step `townfacts`
 (`town-model/tools/sdlaf-to-ontology.mjs`): her ontology rulebook's facts, cast and rule switches are
-written from the town file before anything is built from it. The app's first look (`firstLook` in `server.js`) lays
+written from the town file before anything is built from it. The app's first look (`firstLook` in `app/core/state.mjs`) lays
 the town file's facts over the rows before the first answer: when the two files are level nothing changes; when the
 town says more, her ontology follows, as version 1. While the app runs, an edit on any tab is the same facts in both
 (`town.edit` states the town's rows as her facts; an edit on tabs 1-3 is re-made into the town by `town.level()`),

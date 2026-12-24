@@ -31,7 +31,9 @@ test('nothing of the previous app is in the source', () => {
   const read = (f) => fs.readFileSync(path.join(PROJECT, f), 'utf8');
   assert.ok(!fs.existsSync(path.join(PROJECT, 'app/public/app.js')), 'the first explainer page\'s script is deleted');
   assert.match(read('app/public/index.html'), /stops\.js/, 'index.html is the page of a world\'s views (the first explainer page, which had that name, is gone)');
-  const server = read('app/server.js'), header = read('app/public/admin-shared.js'), looks = read('app/public/style.css');
+  // (the server is app/server.js and the files of its areas and what they share, app/routes/ and app/core/)
+  const server = ['app/server.js', ...['app/routes', 'app/core'].flatMap((d) => fs.readdirSync(path.join(PROJECT, d)).filter((f) => f.endsWith('.mjs')).map((f) => `${d}/${f}`))].map(read).join('\n');
+  const header = read('app/public/admin-shared.js'), looks = read('app/public/style.css');
   assert.ok(!/LEGACY_STOP|['"`]\/v1\b/.test(server), 'the server has no /v1 alias and no redirects from the old tabs');
   for (const word of ['V1', 'TABS', 'peekOpen', 'to-v2', 'data-app', 'withFrom']) assert.ok(!new RegExp(`\\b${word}\\b`).test(header), `the header says nothing of ${word}`);
   assert.ok(!/data-app|peek|\.to-v2|\.flip\b|\.coin\b/.test(looks), 'and its styles nothing of the tabs, the second colour or the peek panel');

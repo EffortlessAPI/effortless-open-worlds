@@ -1,6 +1,6 @@
 // The Discuss stop's conversation: a language model that changes the world through the world's own operations. The model
 // is given a handful of tools (describe the world, state or unstate a fact, switch a rule, add a person or a place, add a
-// class or change one, add a property, add a value worked out by a formula, set the world's clock, set a setting; and read a table of the ontology, add a row to one, change one, remove one: the rails); each tool is one of the operations the pages already use (app/server.js hands them in), so what
+// class or change one, add a property, add a value worked out by a formula, set the world's clock, set a setting; and read a table of the ontology, add a row to one, change one, remove one: the rails); each tool is one of the operations the pages already use (app/routes/discuss.mjs hands them in), so what
 // the conversation does is exactly what a person could do with the mouse, recorded as changes that can be undone and saved
 // like any other. Nothing here decides anything about the world.
 //

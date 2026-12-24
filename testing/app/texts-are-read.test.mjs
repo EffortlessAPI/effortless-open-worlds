@@ -20,7 +20,7 @@ const TEXT_TABLES = { PageTexts: 'PageTextId', WorldTexts: 'WorldTextId' };
 
 export function unreadTexts() {
   const doc = JSON.parse(fs.readFileSync(path.join(PROJECT, 'effortless-rulebook', 'effortless-rulebook.json'), 'utf8'));
-  const files = execFileSync('git', ['ls-files', 'app/server.js', 'app/lib', 'app/public', 'worlds', 'server', 'world-copy', 'tools'], { cwd: PROJECT, encoding: 'utf8' })
+  const files = execFileSync('git', ['ls-files', 'app/server.js', 'app/routes', 'app/core', 'app/lib', 'app/public', 'worlds', 'server', 'world-copy', 'tools'], { cwd: PROJECT, encoding: 'utf8' })
     .split('\n').filter((f) => f && SOURCE.test(f) && !NOT_SOURCE.test(f));
   const code = files.map((f) => fs.readFileSync(path.join(PROJECT, f), 'utf8')).join('\n');
   // (another row may name a text: a stop's words, a tool's, a feature's)

@@ -3,7 +3,7 @@
 //
 // Every world is laid over the platform's own rows (is parent of, attends, has role ...; Person, Building, School, Student; the classes Big school ...).
 // A world uses some of them and not others. One that it does not use is NOT PART OF THE WORLD: not in the gear, not on the graph or the Board, not in
-// the world's file when it goes out. This module is the ONE place that says which (lay time: worldfile.mjs `worldRows`; view time: server.js `worldNow`,
+// the world's file when it goes out. This module is the ONE place that says which (lay time: worldfile.mjs `worldRows`; view time: core/state.mjs `worldNow`,
 // and the file out: `worldFile`), over plain rows, so the three cannot drift apart.
 //
 // A platform kind is the world's own when ANY of these holds:

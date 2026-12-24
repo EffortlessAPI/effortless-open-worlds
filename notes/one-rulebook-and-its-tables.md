@@ -35,7 +35,7 @@ formulas. `TOWNS-PLAN.md` ("One stored rulebook; the town as tables is generated
   Fair's Too short to ride is `isRiding` with `heightCm` `<` `minHeight`); a blank on either end never makes a member, and
   OWL cannot say it, so it is never written as OWL and a file read back keeps the row (`reasoning.py` `comparable`).
   A new defined class is a row there, never a formula typed anywhere.
-- **The tables are a form of the running app too** (`FORMS.tables` in `app/server.js`, `app/lib/tables.mjs`): written
+- **The tables are a form of the running app too** (`FORMS.tables` in `app/routes/formats.mjs`, `app/lib/tables.mjs`): written
   from the live rows by the platform on request (the same call as the build step; `GET /api/tables/rulebook.json`),
   kept nowhere. Excel and LinkML go out and come back for it through the same loop as the other three forms (the jobs
   `tables-export`, `tables-import`, `tables-linkml-export`, `tables-linkml-import`). The way back is the platform's
@@ -101,7 +101,7 @@ formulas. `TOWNS-PLAN.md` ("One stored rulebook; the town as tables is generated
   a read and a SHA-256; three frames of one stop page polling queued the server's one thread to over a second a poll.
   `testing/app/poll-reads-file-once.test.mjs`.
 - **A page that shows the town asks `GET /api/town`, and changes it with `POST /api/town/edit`** (`townNow` in
-  `app/server.js`). The answer is what holds in the town's tables, read through their own contract by the server
+  `app/core/state.mjs`). The answer is what holds in the town's tables, read through their own contract by the server
   (`facts` in `app/lib/tables-engine.mjs`: `links`, `isA`, `values`, each with whether it was stated or concluded and
   by which kinds of rule, `checks`, `totals`), beside what is stored and is no conclusion: who is in town with their
   picture, the one world row, the classes, properties, rules and defined classes there are, the pages' catalogs and
@@ -236,13 +236,13 @@ formulas. `TOWNS-PLAN.md` ("One stored rulebook; the town as tables is generated
   A new test never asks `/api/sdlaf`. `openPage(...).errors()` (`browser.mjs`) is what a page threw.
 - **A name typed where an individual is wanted** (`objectNamed` on a `state`, a `join`) is somebody in town by that
   name; else, whatever its case, the portrait nobody wears that answers to it, as that individual wearing it (owner,
-  2026-12-13); else a newcomer by that name. The server decides it (`unwornPortrait` in `server.js`), never a page.
+  2026-12-13); else a newcomer by that name. The server decides it (`unwornPortrait` in `app/routes/world.mjs`), never a page.
 - **The Rulebook stop is the generated editor on the town's tables** (2026-12-18; `Stops` row `rulebook`, `Form`
   `tables`; it was the hand-written model's editor). The tables are written from the stored rulebook, so their editor
   runs on a COPY of them in a folder of the running app's own (`TABLES_EDITOR_DIR`, `.run/<port>/tables-editor`): the
   generated editor's files (`town-tables/docker`, `town-tables/edit-rulebook.sh`, the build step `towntableseditor`) and
   the tables as they were when it was last handed them. `./start.sh --tables-editor` starts it (the app does, when the
-  stop or More opens it: `prepareTablesEditor` in `server.js`), on ports 43661 (API), 43662 (UI), 43663 (Postgres), 43664.
+  stop or More opens it: `prepareTablesEditor` in `app/core/state.mjs`), on ports 43661 (API), 43662 (UI), 43663 (Postgres), 43664.
   - **Opened, it is handed the town as it is** (`followTablesEditor`; owner, 2026-12-10: only when somebody goes to
     it, never after every change). While the tables' fields are the ones it was built from (`.fields-handed` in its
     folder), its database gets the rows: the Postgres engine's own mirror (`tablesEngine.follower`), in a few
