@@ -1,0 +1,86 @@
+# The slow tests, once a night: every test file the quick run (tests.yml: `run-all.mjs --under 30`) leaves out, and the session tests.
+# These carry the project's central evidence (HermiT against the rulebook, the world's tables against owlrl and HermiT, the OWL / LinkML /
+# Excel round trips), and need what the quick run does not: Docker and the obolibrary/robot image, Java, owlready2 and the hosted CLI
+# installed globally. A red here is red for what the log says: nothing is skipped or filtered (docs/checks.md).
+# A scheduled workflow only runs from the default branch; the push trigger tries a change to this file at once.
+name: nightly
+
+on:
+  schedule:
+    - cron: '17 2 * * *'
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/nightly.yml', '.github/actions/setup/action.yml']
+
+concurrency:
+  group: nightly-${{ github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  slow-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    services:
+      # same as tests.yml (a service cannot be shared by a composite action)
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      PGHOST: localhost
+      PGUSER: postgres
+      SPEED_FACTOR: 2   # as in tests.yml
+    steps:
+      - uses: actions/checkout@v4
+
+      # The machine as tests.yml has it (one composite action for both)
+      - uses: ./.github/actions/setup
+
+      # The HermiT comparison (testing/app/owl-reasoner.test.mjs, world-tables.test.mjs) runs ROBOT in Docker when its image is there
+      # (app/platform/execution-substrates/owl/take-test.py): pulled here in a step of its own, so a missing image is a red step, not a quiet change.
+      - name: Docker image of ROBOT (HermiT)
+        run: docker pull obolibrary/robot
+
+      # The session tests' HermiT is the jar owlready2 carries, run with java
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      # Into the python3 on the PATH (what `python3 session-tests/run_all.py` starts), and into /usr/local/bin's, which run-all.mjs puts first
+      - name: owlready2
+        run: |
+          python3 -m pip install owlready2
+          if [ -x /usr/local/bin/python3 ]; then /usr/local/bin/python3 -m pip install owlready2; fi
+          python3 -c "import owlready2; print('owlready2', owlready2.__version__ if hasattr(owlready2, '__version__') else '')"
+
+      # The session tests start the effortless command (session-tests/lib/erb.py)
+      - name: The effortless CLI, installed globally
+        run: |
+          npm install -g @effortlessapi/cli
+          command -v effortless
+
+      - name: The slow tests (every file the quick run leaves out)
+        run: node testing/run-all.mjs --over 30
+
+      - name: The session tests
+        if: always()
+        run: python3 session-tests/run_all.py
+
+      - name: Logs of the test files
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nightly-logs
+          path: |
+            testing/.run-all/
+            session-tests/*/results.json
+          include-hidden-files: true
+          if-no-files-found: ignore
