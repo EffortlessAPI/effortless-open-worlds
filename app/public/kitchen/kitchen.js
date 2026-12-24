@@ -502,7 +502,7 @@ function syncThings() {
   for (const [id, w] of want) {
     let t = things.get(id);
     const to = L.target.get(id) ?? { x: L.K0, y: FEET };
-    if (!t) { t = { ...w.make(), sig: w.sig, x: to.x, y: to.y }; things.set(id, t); people.set(id, t); wire(id, t); }
+    if (!t) { t = { ...w.make(), sig: w.sig, x: to.x, y: to.y }; things.set(id, t); people.set(id, t); wire(id, t); placeThing(id, t, performance.now()); }
     t.tx = to.x; t.ty = to.y;
     t.g.querySelector(':scope > title').textContent = describe(id);
   }
@@ -885,6 +885,25 @@ function anchorOf(id) {
   return null;
 }
 Links.install(scene);
+// Where a thing is drawn, said on its group: a thing made by a look is placed at once, never left at the picture's corner until the next frame (a press in that frame found nothing under it).
+function placeThing(id, t, now) {
+  if (t.role === 'cook') {
+    const walking = Math.abs(t.tx - t.x) > 1 && drag?.t !== t;
+    const bob = walking ? Math.abs(Math.sin(now / 120)) * -2 : Math.sin(now / 700 + id.length) * 0.6;
+    t.g.setAttribute('transform', `translate(${t.x.toFixed(1)} ${(t.y - HEAD_ABOVE_FEET + bob).toFixed(1)})`);
+    const swing = walking ? Math.sin(now / 120) * 24 : 0;
+    t.parts.legL.setAttribute('transform', `translate(-4 33) rotate(${swing.toFixed(1)})`);
+    t.parts.legR.setAttribute('transform', `translate(4 33) rotate(${(-swing).toFixed(1)})`);
+    // stirring: the spoon goes round over the pot
+    const stir = walking ? -swing : -140 + Math.sin(now / 230 + id.length) * 22;
+    t.parts.armR.setAttribute('transform', `translate(9 17) rotate(${stir.toFixed(1)})`);
+    t.parts.armL.setAttribute('transform', `translate(-9 17) rotate(${(walking ? swing : 18 + Math.sin(now / 800) * 5).toFixed(1)})`);
+  } else if (t.role === 'van') {
+    const idle = Math.sin(now / 70 + id.length) * 0.7;
+    t.g.setAttribute('transform', `translate(${t.x.toFixed(1)} ${t.y.toFixed(1)}) scale(${plan.suppliers.length > 2 ? 0.66 : 1})`);
+    t.body.setAttribute('transform', `translate(0 ${idle.toFixed(2)})`);
+  } else t.g.setAttribute('transform', `translate(${t.x.toFixed(1)} ${t.y.toFixed(1)})`);
+}
 let last = performance.now();
 function frame(now) {
   const dt = Math.min(0.1, (now - last) / 1000); last = now;
@@ -899,22 +918,7 @@ function frame(now) {
       if (Math.abs(t.tx - t.x) < 0.3) t.x = t.tx;
       if (Math.abs(t.ty - t.y) < 0.3) t.y = t.ty;
     }
-    if (t.role === 'cook') {
-      const walking = Math.abs(t.tx - t.x) > 1 && drag?.t !== t;
-      const bob = walking ? Math.abs(Math.sin(now / 120)) * -2 : Math.sin(now / 700 + id.length) * 0.6;
-      t.g.setAttribute('transform', `translate(${t.x.toFixed(1)} ${(t.y - HEAD_ABOVE_FEET + bob).toFixed(1)})`);
-      const swing = walking ? Math.sin(now / 120) * 24 : 0;
-      t.parts.legL.setAttribute('transform', `translate(-4 33) rotate(${swing.toFixed(1)})`);
-      t.parts.legR.setAttribute('transform', `translate(4 33) rotate(${(-swing).toFixed(1)})`);
-      // stirring: the spoon goes round over the pot
-      const stir = walking ? -swing : -140 + Math.sin(now / 230 + id.length) * 22;
-      t.parts.armR.setAttribute('transform', `translate(9 17) rotate(${stir.toFixed(1)})`);
-      t.parts.armL.setAttribute('transform', `translate(-9 17) rotate(${(walking ? swing : 18 + Math.sin(now / 800) * 5).toFixed(1)})`);
-    } else if (t.role === 'van') {
-      const idle = Math.sin(now / 70 + id.length) * 0.7;
-      t.g.setAttribute('transform', `translate(${t.x.toFixed(1)} ${t.y.toFixed(1)}) scale(${plan.suppliers.length > 2 ? 0.66 : 1})`);
-      t.body.setAttribute('transform', `translate(0 ${idle.toFixed(2)})`);
-    } else t.g.setAttribute('transform', `translate(${t.x.toFixed(1)} ${t.y.toFixed(1)})`);
+    placeThing(id, t, now);
   }
   paintClock();
   Links.paint();
