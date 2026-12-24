@@ -66,6 +66,9 @@ seconds of a change on each of the three engines, and they agree cell for cell.
   what is green and how long each takes). A new test file is recorded when it is written (`--unrecorded --record`; `test-record.test.mjs`
   fails while one is in no record). A test of behaviour starts from the tests' own world (`worldHub()`, `startApp` in
   `testing/her-app/lib.mjs`), never from version 1; a temporary folder is `tempDir(prefix)`.
+- **The quick tests run on every push** and on a pull request into main (`.github/workflows/tests.yml`: `--under 30` on a clean Linux
+  runner, the run on the pull request's Checks tab, each file's log in its `test-logs` artifact). A wall-clock limit in a test is times
+  `SPEED_FACTOR` (1 here, 2 there); never raise a limit for this machine.
 - **On this machine you may always stop, build, test and start the app** (`./start.sh`, in the foreground, port 43210). An app a
   session starts has no chat (no `ANTHROPIC_API_KEY`: never read or set it): say so, and let the owner restart his own.
 - A published stage is production: nothing there without the owner's yes.

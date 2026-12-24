@@ -134,6 +134,9 @@ bash postgres-bootstrap/reset-rulebook-db.sh postgresql://postgres@localhost:543
 ./start.sh            # http://localhost:43210/  (stays in the foreground; Ctrl-C stops it)
 ```
 
+The quick tests run on every push:
+[![tests](https://github.com/EffortlessAPI/effortless-open-worlds/actions/workflows/tests.yml/badge.svg)](https://github.com/EffortlessAPI/effortless-open-worlds/actions/workflows/tests.yml)
+
 After a change to the rules, build: `npm install -g @effortlessapi/cli`, then `tools/build.sh`. It regenerates every
 engine, the explainer, the OWL and the docs, and loads the database again ([Building and running](docs/building.md)).
 

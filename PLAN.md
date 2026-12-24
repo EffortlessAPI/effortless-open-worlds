@@ -9,12 +9,13 @@ A line leaves this file when it is committed, pushed and green in `testing/test-
   `RUN_AS=world`, and pages have no `/v2/`. An image built before does not work with the new site: `world-copy/publish-image.sh <tag>`,
   then the tag in `effortless-app.json`, in the same release.
 - **The first publish that carries `migrations/0005-towns-are-worlds`.** It carries a stage's `towns` and each version's `town` into
-  the renamed table and column. Written without seeing how a stage treats a renamed table: read the stage's schema first.
+  the renamed table and column. The site's release code was read on 2026-12-23 (`stages/publish.js`, never run against a stage): a
+  table or column the rules no longer have is left in place, the new table is made first, the migration runs next in the same
+  transaction, and the publish is held for a person to read it. So the rows are there to copy. In the held migration, leave the
+  line `DROP TABLE towns` commented: uncommented, it runs before the copy. The site has no test of a renamed table.
 - **Names that still say something older**, each outside the repository: the Loops branch `effortless-loops-talismans-towns`, the
   Control Plane GVC, the copy's image name and its service account, the sign-in tenant, the stage's Secret `TOWN_COPY_CPLN_TOKEN`
   (Production does not have that Secret yet).
-- **The parent repository** (`effortless-rulebooks`) records a commit of this one from before 2026-12-22 and has tests that read this
-  folder: move its pointer and run them.
 
 ## Open, no yes needed
 
@@ -22,7 +23,22 @@ A line leaves this file when it is committed, pushed and green in `testing/test-
 - **The rulebook editors for an admin's world in the site itself** do not run: the front answers `/editor/...` before it knows who asks.
 - **Sign-in on a stage**: the Sign in button's link (`login_url`) once the site has its address, and a check against open sign-up.
 - **The chat's key inside a copy**, as a Secret.
-- **`front.test.mjs` is flaky under load** (about one run in five, at different steps): give its browser test settled waits.
+- **Server code that decides something about facts** (found when the server was split into files, 2026-12-23), each a field the
+  rulebook is missing: `computeSays` and `changedSince` in `app/routes/versions.mjs` (a school's size setting by name, a place taken
+  for a school, stated facts counted in code); `sameValue`, `unwornPortrait`, the no-self-link check and the clock's top speed in
+  `app/routes/world.mjs`; the `applies_to` words in `app/routes/discuss.mjs`; `saidByTables` in `app/core/rows.mjs`.
+- **Two `fill` functions that differ**: the one in `app/core/rows.mjs` writes the word "undefined" for a value nobody gave, where
+  `app/lib/explainer.mjs`'s throws. Making the first strict needs its callers read first.
+- **`layHere` writes twice** (`app/core/state.mjs`: the lay, then the changes over it): when the second fails the first stays.
+- **A late answer can be drawn over a newer world on every page but the graph**: each visualizer asks `/api/world` itself and draws
+  whatever comes back. The graph drops an answer older than the one drawn (`rowsAt` and `boot` in the answer, 2026-12-23,
+  `world-answers-in-order.test.mjs`); the others need the same, from one shared loader.
+- **`explainer-badge-waits` is red now and then on GitHub's runner** (the hover card stays open after the pointer leaves); not
+  explained. `card-values-readable` failed there once (a date box 6 px too narrow: fonts).
+- **The generic import does not reason over class expressions**: the Pizza ontology through `ontology-to-rulebook` concludes none
+  of its 163 classifications (`session-tests/pizza-imported/`, with what the tool would need, construct by construct).
+- **Scale past 1,025 individuals in one ancestor line**: at 2,049 Postgres and the OWL rules take half a minute
+  (`docs/checks.md`, Scale).
 
 ## Asked of the owner, not answered
 
