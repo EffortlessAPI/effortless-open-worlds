@@ -22,7 +22,16 @@ function familyFair() {
   layWorld({ hubPath, world: Object.fromEntries(Object.entries(rows).map(([name, data]) => [name, { data }])) });
   return hubPath;
 }
-const head = (page, id) => page.run(`(() => { const r = document.querySelector('.person[data-person="${id}"] .ring').getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`);
+// Where a person's ring is, once it is where it will be: the page puts the others on the green again a frame after the world answers a drop (somebody
+// who left the green is gone from it, and the rest stand where they now stand), so a ring measured before that frame is at a place it is about to leave
+// and a press there lands on nothing (the third drag of this test missed Max about 4 runs in 10). A ring is taken when it has not moved for three frames
+// drawn after the world answered; the callers wait for the answer first (the turn the drop stated is in the plan).
+const head = (page, id) => page.run(`new Promise((resolve) => {
+  const at = () => { const r = document.querySelector('.person[data-person="${id}"] .ring').getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; };
+  let last = null, still = 0;
+  const frame = () => { const now = at(); still = last && now[0] === last[0] && now[1] === last[1] ? still + 1 : 0; last = now; still >= 3 ? resolve(now) : requestAnimationFrame(frame); };
+  requestAnimationFrame(frame);
+})`);
 const zone = (page, ride) => page.run(`(() => { const r = document.querySelector('.ride[data-ride="${ride}"] .drop-zone').getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height * 0.5]; })()`);
 const person = (page, id) => page.run(`(() => { const p = window.fair.plan().people.find((q) => q.id === '${id}'); return { where: p.where, at: p.at, seat: p.seat, stage: p.turn?.stage ?? null }; })()`);
 
