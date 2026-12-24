@@ -820,10 +820,10 @@
    "skipped": 0
   },
   "testing/app/kitchen-visualizer.test.mjs": {
-   "green": false,
-   "seconds": 43,
-   "pass": 5,
-   "fail": 1,
+   "green": true,
+   "seconds": 31,
+   "pass": 6,
+   "fail": 0,
    "skipped": 0
   },
   "testing/app/kitchen-warning-and-call.test.mjs": {
