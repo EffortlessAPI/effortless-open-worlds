@@ -78,7 +78,7 @@ function changedSince(v, was) {
 const versionsView = async () => {
   const list = await versionList(), pending = await pendingVersion();
   for (const v of list) Object.assign(v, await saysOfSchools(() => (v.number === 1 ? first.rows : versions.read(v.number)), v.hash));
-  if (pending) Object.assign(pending, await saysOfSchools(ws.data, contentHash(ws.hub, ws.data)), { baseNumber: ws.rulebookVersion(), mix: mixed && mixed.baseline === ws.baseline ? { rules: mixed.rules, facts: mixed.facts } : null });
+  if (pending) Object.assign(pending, await saysOfSchools(ws.data, contentHash(ws.hub, ws.data)), { baseNumber: ws.rulebookVersion() });
   // What each version changed since the one it was saved from (its BaseNumber): who came and went, which rules were switched, how many more facts.
   // The houses page says it under each house. Both sides are what the engine said of each version; nothing is worked out about the world here.
   for (const v of [...list, ...(pending ? [pending] : [])]) {
@@ -176,8 +176,6 @@ async function pullFromVersion(n, { kinds = [], people = false }, engine) {
   return { kinds: kinds.length, joined };
 }
 const needVersion = async (n, given) => { if (!(await versionList()).some((v) => v.number === n)) throw new Error(`There is no version ${given}`); };
-// (an unsaved world that began as a mix says so on its house, until it is saved or discarded: a Save, a Discard and a Switch each begin a new baseline)
-let mixed = null;
 
 export function mount(app) {
 app.get('/api/versions', route(async (req) => { await takeFiles(engineOf(req)); return versionsView(); }));
