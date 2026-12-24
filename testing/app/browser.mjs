@@ -12,12 +12,27 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 
-const CHROME = process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+// The browser: CHROME_PATH when it is set, else Chrome where macOS puts it, else the first of the names a Linux machine (a CI runner) gives it
+// that is on the PATH. Never a guess: when none is there, the page tests say where they looked.
+const CHROME_NAMES = ['google-chrome', 'google-chrome-stable', 'chromium', 'chromium-browser'];
+export function findChrome() {
+  if (process.env.CHROME_PATH) return process.env.CHROME_PATH;
+  const mac = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+  if (fs.existsSync(mac)) return mac;
+  for (const dir of (process.env.PATH || '').split(path.delimiter)) {
+    for (const name of CHROME_NAMES) if (dir && fs.existsSync(path.join(dir, name))) return path.join(dir, name);
+  }
+  throw new Error(`No Chrome: not at ${mac}, and none of ${CHROME_NAMES.join(', ')} on the PATH. Set CHROME_PATH to run the page tests`);
+}
+// On Linux the browser runs as an ordinary user inside a container or a runner, where its own sandbox cannot start (the kernel refuses it
+// unprivileged user namespaces) and /dev/shm is small; the page tests run only the project's own pages, so the sandbox is off there and only there.
+const LINUX_FLAGS = process.platform === 'linux' ? ['--no-sandbox', '--disable-dev-shm-usage'] : [];
 
 export async function openPage(url, { timeoutMs = 20000 } = {}) {
+  const CHROME = findChrome();
   if (!fs.existsSync(CHROME)) throw new Error(`No Chrome at ${CHROME}: set CHROME_PATH to run the page tests`);
   const profile = tempDir('worlds-chrome-');
-  const chrome = spawn(CHROME, ['--headless=new', '--remote-debugging-pipe', '--no-first-run', '--no-default-browser-check',
+  const chrome = spawn(CHROME, ['--headless=new', '--remote-debugging-pipe', '--no-first-run', '--no-default-browser-check', ...LINUX_FLAGS,
     `--user-data-dir=${profile}`, 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe', 'pipe', 'pipe'] });
   let log = '';
   chrome.stderr.on('data', (d) => { log += d; });
@@ -76,6 +91,27 @@ export async function openPage(url, { timeoutMs = 20000 } = {}) {
         await new Promise((r) => setTimeout(r, 100));
       }
     };
+    // The page loaded again, and the NEW page waited for. `location.reload()` returns at once and the old document is still the page for a moment:
+    // an `until` that follows it can be satisfied by the old document (what it shows is what the test was waiting for), and the next step then runs in a
+    // document that is about to go (an answer of "Inspected target navigated or closed", or a drop made there that the new page never had).
+    // A mark left on the old window says which is which.
+    const reload = async () => {
+      await run(`window.__beforeReload = true`);
+      await run(`location.reload()`).catch(() => undefined);
+      await until(`window.__beforeReload === undefined && document.readyState === 'complete'`, 'the page, loaded again');
+    };
+    // A click at a point, again and again as a person would when nothing happened, until the expression is truthy: for a page that takes
+    // its clicks only once it has finished starting, with nothing on it to say so (the world inside a frame).
+    const clickUntil = async (x, y, expression, what = expression) => {
+      const start = Date.now();
+      for (;;) {
+        await click(x, y);
+        const value = await run(expression).catch(() => undefined);
+        if (value) return value;
+        if (Date.now() - start > timeoutMs) throw new Error(`Clicking at (${x}, ${y}) never made the page show: ${what}`);
+        await new Promise((r) => setTimeout(r, 250));
+      }
+    };
     // A picture of the page at a given size, as PNG bytes, for a reader to look at.
     const shot = async (file, { width = 1500, height = 900 } = {}) => {
       await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: false }, sessionId);
@@ -129,6 +165,6 @@ export async function openPage(url, { timeoutMs = 20000 } = {}) {
       };
       return { run: runIn, until: untilIn };
     };
-    return { run, until, close, shot, size, click, drag, type, hover, frame, errors: () => [...thrown] };
+    return { run, until, reload, clickUntil, close, shot, size, click, drag, type, hover, frame, errors: () => [...thrown] };
   } catch (e) { await close(); throw e; }
 }

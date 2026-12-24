@@ -497,7 +497,7 @@ test('in a browser: pick who you are, see your world\'s houses, open one in its 
     assert.ok(other, 'another engine to pick');
     await page.run(`${card}.querySelector('[data-run="${other}"]').click()`);
     await page.until(`fetch('/api/home').then((r) => r.json()).then((h) => h.worlds.flatMap((t) => t.houses).some((x) => x.engine === '${other}'))`, 'kept with the house');
-    await page.run(`location.reload()`);
+    await page.reload();
     await page.until(`document.querySelector('.world .house-card [data-run="${other}"]')?.getAttribute('aria-checked') === 'true'`, 'picked again after a refresh');
     assert.deepEqual(await page.run(`[...${card}.querySelectorAll('[data-open]')].map((b) => b.className)`), ['house-open'], 'the house is the one way to open it');
     assert.equal(await page.run(`document.querySelectorAll('[data-take], #mix-go').length + (document.getElementById('mix').hidden ? 0 : 1)`), 0, 'no mix buttons and no mix box');
@@ -526,7 +526,7 @@ test('in a browser: pick who you are, see your world\'s houses, open one in its 
     assert.deepEqual([sent.into, sent.from, sent.take.settings], [keyOf('My first world').key, keyOf('Second world').key, false]);
     assert.deepEqual(sent.take.kinds, keyOf('Second world').data.kinds.map((k) => k.id).filter((k) => k !== left), 'all its kinds of facts but the one unticked');
     assert.deepEqual(sent.take.people, keyOf('Second world').data.people.map((p) => p.id));
-    await page.run(`location.reload()`);
+    await page.reload();
     await page.until(`document.querySelectorAll('.world').length === 2 && document.querySelector('.world .house-card [data-open]')`, 'home again, its houses drawn');
     // open the first house: the world, in a frame, in a copy of its own
     // (home draws its houses again whenever it looks, so the house is found and clicked in one step)
@@ -535,11 +535,10 @@ test('in a browser: pick who you are, see your world\'s houses, open one in its 
     assert.ok(!(await page.run(`location.href`)).includes('ticket'), 'the ticket is not left in the address');
     const shown = { copy: (await page.run(`fetch('/api/copies/mine').then((r) => r.json())`)).engine.id };
     assert.ok(shown.copy && shown.copy !== 'site', 'it runs in a copy of its own');
-    await new Promise((r) => setTimeout(r, 4000));
-    // a click inside the world (another site, in the frame) tells the page around it, which is what holds the engine
+    // a click inside the world (another site, in the frame) tells the page around it, which is what holds the engine; the world takes its clicks once it
+    // has started (the frame's load is not that), so the click is made again, as a person would, until the page around it has been told
     await page.run(`window.worldActive = 0; addEventListener('message', (e) => { if (e.data?.type === 'world-active') window.worldActive++; })`);
-    await page.click(700, 600);
-    await page.until(`window.worldActive > 0`, 'something done in the world is said to the page around it');
+    await page.clickUntil(700, 600, `window.worldActive > 0`, 'something done in the world is said to the page around it');
     await page.click(60, 26);                                   // the logo of the world inside the frame
     await page.until(`location.pathname === '/worlds' && document.querySelectorAll('.world').length === 2`, 'home again, still signed in');
     assert.equal(await page.run(`fetch('/api/copies/${shown.copy}').then((r) => r.json()).then((j) => j.open)`), true, 'and the engine is still running');

@@ -60,7 +60,7 @@ node --test testing/app/street.test.mjs          # needs Google Chrome
 | Ask HermiT | Docker with the `obolibrary/robot` image, or the network once (a private Java runtime and ROBOT are fetched) |
 | The Rulebook stop | Docker, or without it a local run of the same editor; a first start takes a few minutes |
 | Discuss | `ANTHROPIC_API_KEY` in the environment |
-| The street's tests and the other page tests | Google Chrome |
+| The street's tests and the other page tests | Google Chrome (on Linux `google-chrome` or `chromium` on the PATH; `CHROME_PATH` names any other) |
 
 ## The history
 
