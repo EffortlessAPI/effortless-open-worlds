@@ -7,6 +7,7 @@ import { PROJECT, RUN_DIR, START_SCRIPT, TABLES_EDITOR_DIR, EDITOR_START_LIMIT_M
 import { cliEnv, engineOf } from '../core/rows.mjs';
 import { route, openedEditor, prepareTablesEditor } from '../core/state.mjs';
 import { EDITORS, editorOf, editorAnswers } from '../core/editors.mjs';
+import '../core/shutdown.mjs';       // the signals that stop the site end it there (after the copies are closed); the launchers go with it, below
 
 // One launcher at a time: each runs the effortless CLI in this project before it starts its container.
 // A launcher has done its work when its editor answers. It is left following the container's log
@@ -56,9 +57,8 @@ function startEditor(editor) {
 }
 
 export function mount(app) {
-// The launchers go with the app, however it is stopped.
+// The launchers go with the app, however it is stopped (a signal ends it in core/shutdown.mjs).
 process.on('exit', () => { for (const editor of Object.values(EDITORS)) editor.child?.kill(); });
-for (const signal of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(signal, () => process.exit(0));
 app.get('/api/editor', route((req) => openedEditor(editorOf(req), engineOf(req))));
 app.post('/api/editor/start', route(async (req) => {
   const editor = editorOf(req);

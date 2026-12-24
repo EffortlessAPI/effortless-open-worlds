@@ -72,6 +72,7 @@ export const inTurn = (copy, fn) => { const next = copy.queue.catch(() => {}).th
 export function createCopies({ start, stop, ports = [43700, 43799], idleMs = 30 * 60 * 1000, onClose = async () => {}, steps: theirs = [] }) {
   if (!start || !stop) throw new Error('Copies need the two commands that start and stop one: WORLD_COPY_START and WORLD_COPY_STOP');
   const copies = new Map();          // id -> { id, person, state, steps, error, url, port, token, ticket, front, opened, seen, pulled, of, parked, ready, queue }
+  const closing = new Set();         // copies closeAll is closing
   const reserved = new Set();        // ports given to a copy that is starting (two starts at once never pick the same one)
 
   async function call(copy, method, path, body, limitMs = CALL_LIMIT_MS) {
@@ -222,6 +223,17 @@ export function createCopies({ start, stop, ports = [43700, 43799], idleMs = 30 
     touch(id) { const copy = copies.get(id); if (copy) copy.seen = Date.now(); return !!copy; },
     pull,
     close,
-    async closeAll() { clearInterval(reaper); await Promise.all([...copies.keys()].map((id) => close(id).catch((e) => console.error(e.message)))); },
+    // The site is ending: what was saved in each ready copy is kept first (onClose, as for an idle one), then the copy is stopped.
+    async closeAll() {
+      clearInterval(reaper);
+      await Promise.all([...copies.values()].map(async (copy) => {
+        closing.add(copy.id);
+        if (copy.state === 'ready') try { await inTurn(copy, () => onClose(copy)); } catch (e) { console.error(`copy ${copy.id}: ${e.message}`); }
+        await close(copy.id).catch((e) => console.error(`copy ${copy.id}: ${e.message}`));
+        closing.delete(copy.id);
+      }));
+    },
+    // The copies closeAll has begun on and not finished (what a shutdown that ran out of time says it left).
+    unfinished: () => [...closing],
   };
 }

@@ -7,6 +7,7 @@ import { worldRows as rowsOfWorldFile, readWorldFile } from '../lib/worldfile.mj
 import { typePicture, CATALOG_TYPE } from '../lib/catalog.mjs';
 import { portraitImage } from '../lib/portraits.mjs';
 import { HUB, LAUNCH, FRONT } from '../core/env.mjs';
+import { onShutdown } from '../core/shutdown.mjs';
 import { ws, engines, explainer, runningEngine, fill } from '../core/rows.mjs';
 import { first, route, layHere, savedAfter, rowsNow } from '../core/state.mjs';
 import { signIn, people } from './door.mjs';
@@ -365,7 +366,8 @@ app.post('/api/copies/:id/close', route(async (req) => {
   await copies.close(copy.id);
   return { kept, closed: true };
 }));
-for (const signal of ['SIGINT', 'SIGTERM']) if (copies) process.on(signal, () => { copies.closeAll().finally(() => process.exit(0)); });
+// The site ends with its copies closed and what was saved in them kept (core/shutdown.mjs waits, at most SHUTDOWN_LIMIT_MS).
+if (copies) onShutdown('the copies', () => copies.closeAll(), { left: () => `copies not closed: ${copies.unfinished().join(', ')}` });
 }
 
 export { frontOf };
