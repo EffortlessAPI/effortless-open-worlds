@@ -1,0 +1,18 @@
+{
+  "about": "Schema-level reasoning with qualified number restrictions (ALCQ, one property, no inverses): min, max and exact cardinality over a class or over everything (filler null), with negation and disjunction as clauses and one 'only' axiom. No individuals. A literal is [class, true] for the class and [class, false] for its complement.",
+  "classes": ["Dev", "Tester", "Overworked", "Strained", "Squad", "Broken"],
+  "property": "hasMember",
+  "clauses": [
+    {"says": "Dev and Tester SubClassOf Overworked", "anyOf": [["Dev", false], ["Tester", false], ["Overworked", true]]}
+  ],
+  "only": [
+    {"says": "(not Strained) SubClassOf hasMember only (not Overworked)  (so: hasMember some Overworked SubClassOf Strained)", "subject": ["Strained", false], "filler": ["Overworked", false]}
+  ],
+  "counts": [
+    {"says": "Squad SubClassOf hasMember min 2 Dev", "subject": "Squad", "kind": "min", "n": 2, "filler": ["Dev", true]},
+    {"says": "Squad SubClassOf hasMember min 1 Tester", "subject": "Squad", "kind": "min", "n": 1, "filler": ["Tester", true]},
+    {"says": "Squad SubClassOf hasMember exactly 2 Thing", "subject": "Squad", "kind": "exact", "n": 2, "filler": null},
+    {"says": "Broken SubClassOf hasMember min 2 Dev", "subject": "Broken", "kind": "min", "n": 2, "filler": ["Dev", true]},
+    {"says": "Broken SubClassOf hasMember max 1 Dev", "subject": "Broken", "kind": "max", "n": 1, "filler": ["Dev", true]}
+  ]
+}
