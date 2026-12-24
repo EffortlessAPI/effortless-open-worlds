@@ -3,12 +3,13 @@
 // What it reads, and where the words of it come from:
 //  - GET /api/world, the world's own answer: who is of which class (isA), which links hold (stated or concluded, and by which rules), which values are said.
 //  - GET /api/visualizers/Workflow, the platform's catalog: the widgets this visualizer implements and the TERM each of their roles reads (StepCard: the class
-//    of a step, its done flag, its minutes; FlowArrows: the link that leads to the next step, and the one that says a step comes before another; SkillChips:
+//    of a step, its done flag, its minutes, and the classes the world's own definitions put a step in: Ready, Waiting and Not done; FlowArrows: the link that leads to the next step, and the one that says a step comes before another; SkillChips:
 //    the link to a skill a step needs, and the class of a skill). This file names no term of any world: a world whose terms are other ones is drawn when the
 //    catalog binds those.
 //  - Every word it shows: the world's WorldTexts rows (workflow-*), and the words of each link and value as the world gives them.
-// What it decides is presentation of stated and concluded facts only: which column a step stands in (how many steps lead to it, at the longest), and whether a
-// step is done (its done flag holds), ready (every step that leads to it or comes before it is done) or waiting. It concludes nothing: "comes before" is the
+// What it decides is presentation of stated and concluded facts only: which column a step stands in (how many steps lead to it, at the longest). Whether a
+// step is ready or waiting is the world's own conclusion (the classes Ready and Waiting of its definitions, on whichever engine the request names): the page
+// draws the class a step is of, and a world that defines neither draws no such state. It concludes nothing: "comes before" is the
 // world's own conclusion (in A Brake Job: "leads to" is a subproperty of it, and it is transitive), drawn when a step is pointed at.
 // What it writes: the board is an editor (owner, 2026-12-21: "The whole thing should be a really nice workflow editor ... the bespoke editor is the conceptual
 // front end for the entire ontology"), and every gesture on it is one change of the world, said as the facts it is through POST /api/world/edit, the pages'
@@ -107,11 +108,13 @@ function stepHtml(s) {
     const k = view.individuals.find((i) => i.id === l.object);
     return `<button type="button" class="chip" data-skill="${esc(l.object)}" title="${esc(`${name} ${l.words} ${W.label.get(l.object)}`)}">${portrait(k)}<span>${esc(W.label.get(l.object))}</span></button>`;
   }).join('');
-  const status = st === 'done' ? words('workflow-state-done') : st === 'ready' ? words('workflow-state-ready')
-    : words('workflow-waiting-for', { steps: list(W.waitingFor.get(s.id).map((id) => W.label.get(id))) });
+  // (a step the world puts in neither Ready nor Waiting says no state: the world concludes none, and the page works none out)
+  const waitingFor = W.waitingFor.get(s.id);
+  const status = st === 'done' ? words('workflow-state-done') : st === 'ready' ? words('workflow-state-ready') : st === 'open' ? ''
+    : waitingFor.length ? words('workflow-waiting-for', { steps: list(waitingFor.map((id) => W.label.get(id))) }) : words('workflow-state-waiting');
   const tick = words(st === 'done' ? 'workflow-mark-undone' : 'workflow-mark-done', { step: name });
   const min = W.minutes.get(s.id);
-  return `<article class="step ${st}" data-step="${esc(s.id)}" data-state="${st}" tabindex="0" aria-label="${esc(`${name}: ${status}`)}" title="${esc(words('workflow-open-card', { step: name }))}">
+  return `<article class="step ${st}" data-step="${esc(s.id)}" data-state="${st}" tabindex="0" aria-label="${esc(status ? `${name}: ${status}` : name)}" title="${esc(words('workflow-open-card', { step: name }))}">
     ${linking() ? `<button type="button" class="handle" data-handle="${esc(s.id)}" title="${esc(words('workflow-handle', { step: name, link: linkWords() }))}" aria-label="${esc(words('workflow-handle', { step: name, link: linkWords() }))}"></button>` : ''}
     <span class="tag before">${esc(words('workflow-before'))}</span><span class="tag after">${esc(words('workflow-after'))}</span>
     <div class="head">

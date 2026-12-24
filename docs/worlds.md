@@ -63,6 +63,10 @@ added to any world. A view that cannot draw something lists it beside the pictur
 **Pictures made for a kind of world:** Street, Board (any world, as lanes by class), Garage, Workflow, Fair,
 Railway, Kitchen, Family tree, Family map, Town hall, and one example hosted on another site.
 
+The Workflow draws a step as done, ready or waiting because the world says so: Ready and Waiting are classes the world's own
+rules conclude (a step is ready when it is not done and no step before it is not done), on every engine, and the picture only
+shows the class a step is in. A world that defines neither shows no such state.
+
 **Standard views, on every world:** Graph, OWL and SHACL, LinkML, the Ontology editor, the Concept editor, the
 Postgres tables, the rulebook editor, Excel, Docs and Discuss.
 

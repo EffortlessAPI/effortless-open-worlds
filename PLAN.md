@@ -23,7 +23,6 @@ A line leaves this file when it is committed, pushed and green in `testing/test-
 - **Sign-in on a stage**: the Sign in button's link (`login_url`) once the site has its address, and a check against open sign-up.
 - **The chat's key inside a copy**, as a Secret.
 - **`front.test.mjs` is flaky under load** (about one run in five, at different steps): give its browser test settled waits.
-- **The Workflow's "ready"** is worked out in the page; it can be a rule.
 
 ## Asked of the owner, not answered
 

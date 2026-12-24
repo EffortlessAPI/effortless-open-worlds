@@ -133,7 +133,17 @@ test('a Process world (A Brake Job) is exported with every term under the proces
     // The terms the catalog's Workflow widgets read are this namespace's.
     const catalog = JSON.parse(fs.readFileSync(path.join(PROJECT, 'worlds', 'administration.world.json'), 'utf8'));
     const terms = catalog.facts.filter(([s, p]) => ['StepCard', 'FlowArrows', 'SkillChips'].includes(s) && ['requiresTerm', 'supportsTerm'].includes(p)).map((f) => f[2]);
-    assert.equal(terms.length, 7);
-    for (const iri of terms) assert.ok(iri.startsWith(PROCESS) && text.includes(`process:${iri.slice(PROCESS.length)} a `), `${iri}: a term of the Process namespace, declared in the export`);
+    assert.equal(terms.length, 10);
+    // (A class the world works out is a row of its definitions, and a definition that counts over the facts in hand (closed world: Not done, Waiting, Ready) is
+    // no OWL, so the export does not declare it: it is named by the world's own definitions, which brake-job.world.json holds. 2026-12-23: the Workflow's states.)
+    const brakeJob = JSON.parse(fs.readFileSync(path.join(PROJECT, 'worlds', 'brake-job.world.json'), 'utf8'));
+    const defined = new Set(brakeJob.definitions.map((d) => d.ClassDefinitionId));
+    for (const iri of terms) {
+      assert.ok(iri.startsWith(PROCESS), `${iri}: a term of the Process namespace`);
+      const name = iri.slice(PROCESS.length);
+      if (defined.has(name)) continue;
+      assert.ok(text.includes(`process:${name} a `), `${iri}: a term of the Process namespace, declared in the export`);
+    }
+    assert.deepEqual([...defined].sort(), ['DoneStep', 'OpenStep', 'ReadyStep', 'WaitingStep']);
   } finally { app.stop(); }
 });

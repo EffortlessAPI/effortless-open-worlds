@@ -62,6 +62,12 @@
       "first": "comesBefore"
     }
   ],
+  "definitions": [
+    { "ClassDefinitionId": "DoneStep", "Label": "Done", "Meaning": "A step that is ticked done.", "OnProperty": "isDone", "HasValue": "true", "SortOrder": 1 },
+    { "ClassDefinitionId": "OpenStep", "Label": "Not done", "Meaning": "A step that is not ticked done: counted over the facts in hand (closed world).", "IntersectionOf": "Step", "NotIn": "DoneStep", "IsClosedWorld": true, "SortOrder": 2 },
+    { "ClassDefinitionId": "WaitingStep", "Label": "Waiting", "Meaning": "A step that a step not done yet comes before.", "OnProperty": "comesBefore", "OnInverse": true, "SomeValuesFrom": "OpenStep", "SortOrder": 3 },
+    { "ClassDefinitionId": "ReadyStep", "Label": "Ready", "Meaning": "A step that is not done and that no step not done comes before: everything before it is done (closed world).", "IntersectionOf": "Step", "NotIn": "DoneStep, WaitingStep", "IsClosedWorld": true, "SortOrder": 4 }
+  ],
   "individuals": [
     {
       "id": "CarComesIn",

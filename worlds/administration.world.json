@@ -1851,6 +1851,21 @@
     ],
     [
       "StepCard",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/process#ReadyStep"
+    ],
+    [
+      "StepCard",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/process#WaitingStep"
+    ],
+    [
+      "StepCard",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/process#OpenStep"
+    ],
+    [
+      "StepCard",
       "binds",
       "step=Step"
     ],
@@ -1863,6 +1878,21 @@
       "StepCard",
       "binds",
       "minutes=takesMinutes"
+    ],
+    [
+      "StepCard",
+      "binds",
+      "ready=ReadyStep"
+    ],
+    [
+      "StepCard",
+      "binds",
+      "waiting=WaitingStep"
+    ],
+    [
+      "StepCard",
+      "binds",
+      "open=OpenStep"
     ],
     [
       "FlowArrows",

@@ -11,14 +11,15 @@ export const termsOf = (CATALOG) => {
   };
   return {
     step: termOf('StepCard', 'step'), done: termOf('StepCard', 'done'), minutes: termOf('StepCard', 'minutes'),
+    ready: termOf('StepCard', 'ready'), waiting: termOf('StepCard', 'waiting'), open: termOf('StepCard', 'open'),
     next: termOf('FlowArrows', 'next'), before: termOf('FlowArrows', 'before'),
     needs: termOf('SkillChips', 'needs'), skill: termOf('SkillChips', 'skill'),
   };
 };
-// Whether the world has a term at all: a class of it, or a kind of fact of it that is in its ontology. A widget whose required term the world lacks draws nothing.
+// Whether the world has a term at all: a class of it, a class it defines (ClassDefinitions: a class the world works out), or a kind of fact of it that is in its ontology. A widget whose required term the world lacks draws nothing.
 export const lens = (CATALOG) => {
   const T = termsOf(CATALOG);
-  const hasTerm = (v, term) => !!term && (v.classes.some((c) => c.id === term) || v.properties.some((p) => p.PropertyId === term && p.IsOutOfOntology !== true));
+  const hasTerm = (v, term) => !!term && (v.classes.some((c) => c.id === term) || (v.definitions ?? []).some((d) => d.ClassDefinitionId === term) || v.properties.some((p) => p.PropertyId === term && p.IsOutOfOntology !== true));
   const active = (v, widget) => !!CATALOG?.[widget] && (CATALOG[widget].requires ?? []).every((t) => hasTerm(v, t));
   return { T, BOUND: new Set(Object.values(T).filter(Boolean)), hasTerm, active };
 };
@@ -67,12 +68,18 @@ export function readWorld(v, CATALOG) {
     col.forEach((id, n) => place.set(id, n - (col.length - 1) / 2));
   });
 
-  // What comes before a step: what leads to it, and what the world concludes comes before it. Ready: all of it done; waiting: not.
+  // What comes before a step: what leads to it, and what the world concludes comes before it.
   const earlier = new Map(steps.map((s) => [s.id, new Set([...preds.get(s.id), ...before.filter((l) => l.object === s.id).map((l) => l.subject)])]));
-  const state = new Map(steps.map((s) => [s.id, done.has(s.id) ? 'done' : [...earlier.get(s.id)].every((x) => done.has(x)) ? 'ready' : 'waiting']));
+  // Each step's state is the class the world puts it in (the classes the catalog binds to the step card: Ready and Waiting, which the world's own
+  // definitions conclude on every engine); a world that defines neither says nothing of it ('open'), and the page works out nothing. Done is the
+  // stated fact the tick states.
+  const isOf = (term, id) => hasTerm(v, term) && v.isA.some((m) => m.class === term && m.individual === id);
+  const state = new Map(steps.map((s) => [s.id, done.has(s.id) ? 'done' : isOf(T.ready, s.id) ? 'ready' : isOf(T.waiting, s.id) ? 'waiting' : 'open']));
+  // What a step is waiting for: the steps that lead to it, else the ones the world concludes come before it, that the world says are not done.
+  const notDone = (ids) => ids.filter((x) => isOf(T.open, x));
   const waitingFor = new Map(steps.map((s) => {
-    const direct = preds.get(s.id).filter((x) => !done.has(x));
-    return [s.id, direct.length ? direct : [...earlier.get(s.id)].filter((x) => !done.has(x))];
+    const direct = notDone(preds.get(s.id));
+    return [s.id, direct.length ? direct : notDone([...earlier.get(s.id)])];
   }));
 
   // What the world says that the Workflow does not draw: whatever is neither a step nor a skill, and every kind of fact no widget of it reads.

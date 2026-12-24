@@ -47,7 +47,11 @@ repair shops and some other workflow based thing". A visualizer is an individual
   the versions panel. The world bar's frame is never taller than the window (its box scrolls). `node --test testing/app/world-bar.test.mjs`. **An open box has a room of its own and never lies over the picture** (2026-12-21, Town Hall film: it covered the results board and the bakery): while the gear's or the + box is open (at most 420 px wide) `worldbar.js` keeps that much of the page's right side free (`html.world-bar-open body { margin-right }`, `worldbar.css`) and the picture, drawn to the width it has, is drawn beside it. `node --test testing/app/world-bar-box-clears-the-picture.test.mjs` (the stop page at 1800 x 979).
 - **What they show is concluded by the rules, not by the page**: the Garage's customer waits by the bay of the chain `waitsBy` (owns, then is parked
   in); the Workflow's "comes before" is transitive with "leads to" under it (14 links from 6 stated). The Workflow's "ready" (every step before it is
-  done) is worked out in the page from those facts; it can become a rule. A Railway train runs the shortest way over the track in service to where it
+  done) is a rule of the world too (2026-12-23): the definitions `DoneStep`, `OpenStep`, `WaitingStep` and `ReadyStep` (not done, not waiting; closed
+  world) are rows of `ClassDefinitions` in `anns-brakes` and `brake-job`, `StepCard` binds the roles `ready`, `waiting` and `open` to them, and
+  `workflow/read.js` takes a step's state from the class `GET /api/world` puts it in, on the engine the request names (`?backend=`); what a step
+  "waits for" is the steps before it that are in Not done. A world that defines neither draws no ready or waiting state (`open`), never a computed one.
+  `node --test testing/app/workflow-ready-is-a-rule.test.mjs`. A Railway train runs the shortest way over the track in service to where it
   heads, calling at the stations on the way and nowhere else, and back (`routeOf` in `railway/plan.js`, `legsOf` in `railway.js`). From 2026-12-21 it
   called at every station the chain says it `canGetTo` ("The trains should visit all of the places that they visit"); on 2026-12-22 the owner asked for
   Old Bess "not go to Millbrook, and instead just go up and down the mountain", which that rule could not do.

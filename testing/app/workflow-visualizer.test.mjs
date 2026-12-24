@@ -34,7 +34,7 @@ after(() => app?.stop());
 test('the page names no term of any world: the catalog binds every one it draws', () => {
   const bindings = widgetBindings(JSON.parse(fs.readFileSync(path.join(PROJECT, 'worlds/administration.world.json'), 'utf8')));
   const terms = new Set(['StepCard', 'FlowArrows', 'SkillChips'].flatMap((w) => Object.values(bindings[w].roles)));
-  assert.deepEqual([...terms].sort(), ['Skill', 'Step', 'comesBefore', 'isDone', 'leadsTo', 'needsSkill', 'takesMinutes']);
+  assert.deepEqual([...terms].sort(), ['OpenStep', 'ReadyStep', 'Skill', 'Step', 'WaitingStep', 'comesBefore', 'isDone', 'leadsTo', 'needsSkill', 'takesMinutes']);
   const found = [];
   for (const file of fs.readdirSync(WORKFLOW).filter((f) => f.endsWith('.js'))) fs.readFileSync(path.join(WORKFLOW, file), 'utf8').split('\n').forEach((line, i) => {
     const code = line.replace(/^\s*\/\/.*$/, '').replace(/\s\/\/\s.*$/, '');
