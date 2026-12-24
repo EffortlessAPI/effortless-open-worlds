@@ -28,6 +28,7 @@ export function findChrome() {
 // unprivileged user namespaces) and /dev/shm is small; the page tests run only the project's own pages, so the sandbox is off there and only there.
 // Headless Chromium on Linux has no pointing device, so the page's `(hover: none)` and `(pointer: coarse)` media queries match, as on a phone (the pencils
 // of the street and the Fair are always shown there, by design); a test of what a person with a mouse sees says it has one, as headless Chrome on macOS does.
+// No sound card: Chrome's audio clock follows the machine's output device and stands still when it is busy or gone (street-music saw 0.005 s after 3 s), so a page's music never played a step; with the output off the clock runs on its own.
 const LINUX_FLAGS = process.platform === 'linux'
   ? ['--no-sandbox', '--disable-dev-shm-usage', '--blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4'] : [];
 
@@ -35,7 +36,7 @@ export async function openPage(url, { timeoutMs = 20000 } = {}) {
   const CHROME = findChrome();
   if (!fs.existsSync(CHROME)) throw new Error(`No Chrome at ${CHROME}: set CHROME_PATH to run the page tests`);
   const profile = tempDir('worlds-chrome-');
-  const chrome = spawn(CHROME, ['--headless=new', '--remote-debugging-pipe', '--no-first-run', '--no-default-browser-check', ...LINUX_FLAGS,
+  const chrome = spawn(CHROME, ['--headless=new', '--disable-audio-output', '--remote-debugging-pipe', '--no-first-run', '--no-default-browser-check', ...LINUX_FLAGS,
     `--user-data-dir=${profile}`, 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe', 'pipe', 'pipe'] });
   let log = '';
   chrome.stderr.on('data', (d) => { log += d; });
