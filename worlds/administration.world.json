@@ -4902,6 +4902,11 @@
     [
       "Ballot",
       "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isInRunoff"
+    ],
+    [
+      "Ballot",
+      "supportsTerm",
       "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#LostCandidate"
     ],
     [
@@ -4988,6 +4993,11 @@
       "Ballot",
       "binds",
       "hasLost=hasLost"
+    ],
+    [
+      "Ballot",
+      "binds",
+      "isInRunoff=isInRunoff"
     ],
     [
       "Ballot",

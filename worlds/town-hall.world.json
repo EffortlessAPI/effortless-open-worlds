@@ -47,7 +47,8 @@
     { "id": "isLeading", "label": "is leading", "kind": "value", "datatype": "boolean", "single": true, "formula": "=AND({{hasTheMost}} = TRUE(), {{runsAt.leaderCount}} = 1)" },
     { "id": "isTied", "label": "is tied for the lead", "kind": "value", "datatype": "boolean", "single": true, "formula": "=AND({{hasTheMost}} = TRUE(), {{runsAt.leaderCount}} > 1)" },
     { "id": "isWinner", "label": "has won", "kind": "value", "datatype": "boolean", "single": true, "formula": "=AND({{isLeading}} = TRUE(), {{runsAt.secondsToClose}} <= 0)" },
-    { "id": "hasLost", "label": "has lost the election", "kind": "value", "datatype": "boolean", "single": true, "formula": "=AND({{runsAt.secondsToClose}} <= 0, NOT({{isWinner}} = TRUE()))" }
+    { "id": "hasLost", "label": "has lost the election", "kind": "value", "datatype": "boolean", "single": true, "formula": "=AND({{runsAt.secondsToClose}} <= 0, NOT({{hasTheMost}} = TRUE()))" },
+    { "id": "isInRunoff", "label": "is in a runoff", "kind": "value", "datatype": "boolean", "single": true, "formula": "=AND({{isTied}} = TRUE(), {{runsAt.secondsToClose}} <= 0)" }
   ],
   "axioms": [
     { "id": "inverse:sitsFor", "kind": "inverse", "property": "sitsFor", "first": "hasCouncillor" },
@@ -65,12 +66,13 @@
   ],
   "definitions": [
     { "ClassDefinitionId": "LeadingCandidate", "Label": "Leading", "Meaning": "The candidate with more votes than any other, while the polls are open or after: a tie leads nobody. Nobody knows how many votes it takes to win until the polls close, so leading is only who has the most so far.", "IntersectionOf": "Candidate", "OnProperty": "isLeading", "HasValue": "true", "SortOrder": 48 },
-    { "ClassDefinitionId": "TiedCandidate", "Label": "Tied", "Meaning": "A candidate who has as many votes as another and no fewer than any: a tie is not a win.", "IntersectionOf": "Candidate", "OnProperty": "isTied", "HasValue": "true", "SortOrder": 49 },
-    { "ClassDefinitionId": "ElectedCandidate", "Label": "Elected", "Meaning": "The candidate who had the most votes when the polls closed, on the world's own clock. Until then nobody is elected, however far ahead; a tie at the close elects nobody.", "IntersectionOf": "Candidate", "OnProperty": "isWinner", "HasValue": "true", "SortOrder": 50 },
+    { "ClassDefinitionId": "TiedCandidate", "Label": "Tied", "Meaning": "A candidate who has as many votes as another and no fewer than any: a tie is not a win, and it is not a loss either.", "IntersectionOf": "Candidate", "OnProperty": "isTied", "HasValue": "true", "SortOrder": 49 },
+    { "ClassDefinitionId": "ElectedCandidate", "Label": "Elected", "Meaning": "The candidate who had the most votes when the polls closed, on the world's own clock. Until then nobody is elected, however far ahead; a tie at the close elects nobody: the tied go to a runoff.", "IntersectionOf": "Candidate", "OnProperty": "isWinner", "HasValue": "true", "SortOrder": 50 },
     { "ClassDefinitionId": "PassedRegulation", "Label": "Passed", "Meaning": "A regulation whose champion is elected: the vote decides which regulation stands. Whoever champions it must win the election: the Elected class is the candidate with the most votes once the polls have closed.", "IntersectionOf": "Regulation", "OnProperty": "isChampionedBy", "SomeValuesFrom": "ElectedCandidate", "SortOrder": 51 },
     { "ClassDefinitionId": "RegulationInForce", "Label": "In force", "Meaning": "A regulation that has passed and whose time to take effect is not ahead of the town's own clock. Wind the clock back and it is not in force yet; take the votes away and it never is.", "IntersectionOf": "PassedRegulation", "OnProperty": "isDue", "HasValue": "true", "SortOrder": 52 },
-    { "ClassDefinitionId": "LostCandidate", "Label": "Lost", "Meaning": "A candidate who did not have the most votes when the polls closed, on the world's own clock: the polls are shut and they are not elected. Until the polls close nobody has lost, however far behind; a tie at the close elects nobody, so both of the tied have lost.", "IntersectionOf": "Candidate", "OnProperty": "hasLost", "HasValue": "true", "SortOrder": 53 },
-    { "ClassDefinitionId": "FailedRegulation", "Label": "Failed", "Meaning": "A regulation whose champion lost: the vote decides which regulation stands, and this one does not. It never passes, so it is never in force and it never applies to anybody, whatever time it names.", "IntersectionOf": "Regulation", "OnProperty": "isChampionedBy", "SomeValuesFrom": "LostCandidate", "SortOrder": 54 }
+    { "ClassDefinitionId": "LostCandidate", "Label": "Lost", "Meaning": "A candidate who did not have the most votes when the polls closed, on the world's own clock: the polls are shut and they do not have the most votes. Until the polls close nobody has lost, however far behind. A candidate who shares the most votes with another at the close has not lost: they are in a runoff.", "IntersectionOf": "Candidate", "OnProperty": "hasLost", "HasValue": "true", "SortOrder": 53 },
+    { "ClassDefinitionId": "FailedRegulation", "Label": "Failed", "Meaning": "A regulation whose champion lost: the vote decides which regulation stands, and this one does not. (A champion in a runoff has not lost, so the regulation neither passes nor fails until the runoff is settled.) It never passes, so it is never in force and it never applies to anybody, whatever time it names.", "IntersectionOf": "Regulation", "OnProperty": "isChampionedBy", "SomeValuesFrom": "LostCandidate", "SortOrder": 54 },
+    { "ClassDefinitionId": "RunoffCandidate", "Label": "In a runoff", "Meaning": "A candidate who shares the most votes with another when the polls have closed, on the world's own clock: a tie at the close elects nobody and loses nobody, so the tied go to a runoff and keep their seats.", "IntersectionOf": "Candidate", "OnProperty": "isInRunoff", "HasValue": "true", "SortOrder": 55 }
   ],
   "individuals": [
     { "id": "HarborHall", "label": "Harbor Hall", "name": "Harbor Hall", "portrait": { "emoji": "🏛️" } },
@@ -120,7 +122,7 @@
   "uses": {
     "sitsFor": true, "hasCouncillor": true, "livesInWard": true, "isRepresentedBy": true, "votesFor": true, "isVotedForBy": true, "isInWard": true,
     "appliesIn": true, "hasRegulation": true, "isSubjectTo": true, "hasRuleText": true, "takesEffectAt": true, "voteCount": true,
-    "secondsToForce": true, "isDue": true, "isChampionedBy": true, "champions": true, "pollsCloseAt": true, "secondsToClose": true, "pollsAreClosed": true, "runsAt": true, "hasRunner": true, "mostVotes": true, "hasTheMost": true, "leaderMark": true, "leaderCount": true, "isLeading": true, "isTied": true, "isWinner": true, "hasLost": true
+    "secondsToForce": true, "isDue": true, "isChampionedBy": true, "champions": true, "pollsCloseAt": true, "secondsToClose": true, "pollsAreClosed": true, "runsAt": true, "hasRunner": true, "mostVotes": true, "hasTheMost": true, "leaderMark": true, "leaderCount": true, "isLeading": true, "isTied": true, "isWinner": true, "hasLost": true, "isInRunoff": true
   },
   "settings": { "BigSchoolMinSize": 3, "ClockInstant": "2026-12-20T14:00:00Z", "ClockSetAt": "2026-12-20T14:00:00Z", "ClockIsRunning": false, "ClockSpeed": 1,
     "BigSchoolIsOn": false, "BigSchoolStudentIsOn": false, "EmptyBuildingIsOn": false },

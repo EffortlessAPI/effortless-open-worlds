@@ -240,7 +240,7 @@ test('the plan reads only the terms the catalog binds: other terms, other drawin
   };
   const roles = (r) => ({ roles: r });
   const bindings = { Capitol: roles({ capitol: 'Seat', closesAt: 'shuts', closed: 'isShut', countdown: 'shutsIn' }), Council: roles({ councillor: 'Elder', mayor: 'Chief', sitsFor: 'servesFor', hasCouncillor: 'servedBy', ward: 'District' }),
-    Ballot: roles({ candidate: 'Runner', votesFor: 'backs', votedBy: 'backedBy', count: 'tally', leading: 'Ahead', tied: 'Level', elected: 'Winner', lost: 'Beaten', hasLost: 'phasLost', standsAt: 'pstandsAt', hasCandidate: 'phasCandidate', mostVotes: 'pmostVotes', hasTheMost: 'phasTheMost', leaderMark: 'pleaderMark', leaderCount: 'pleaderCount', isLeading: 'pisLeading', isTied: 'pisTied', isWinner: 'pisWinner' }),
+    Ballot: roles({ candidate: 'Runner', votesFor: 'backs', votedBy: 'backedBy', count: 'tally', leading: 'Ahead', tied: 'Level', elected: 'Winner', lost: 'Beaten', hasLost: 'phasLost', standsAt: 'pstandsAt', hasCandidate: 'phasCandidate', mostVotes: 'pmostVotes', hasTheMost: 'phasTheMost', leaderMark: 'pleaderMark', leaderCount: 'pleaderCount', isLeading: 'pisLeading', isTied: 'pisTied', isWinner: 'pisWinner', isInRunoff: 'pisInRunoff' }),
     Constituency: roles({ resident: 'Local', livesIn: 'dwells', representedBy: 'speaksFor' }),
     Ordinance: roles({ regulation: 'Rule', business: 'Trade', inWard: 'sitsIn', appliesIn: 'covers', subjectTo: 'bound', effective: 'from', inForce: 'Live', says: 'text', passed: 'Passed', failed: 'Failed', championedBy: 'backedBy', champions: 'backs', posted: 'posts', countdown: 'left', due: 'isDue' }) };
   const plan = townHallPlan(view, bindings);
