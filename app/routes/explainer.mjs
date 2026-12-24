@@ -93,8 +93,10 @@ app.get('/api/engines', route(async () => ({ engines: await engines.list(), defa
 app.post('/api/world', route(async (req) => {
   if (!fromFront(req)) throw new Error('Only the site that started this copy hands it a world');
   // the platform's catalog as the front read it when the house was opened (savedCatalog): null while no admin has saved one
+  // The catalog comes with the world and goes with it: it is taken before the world is laid (laying reads it), and given back when the laying fails, as write() gives back the rows.
+  const catalogWas = catalogHanded;
   if (req.body && 'catalog' in req.body) catalogHanded = req.body.catalog ?? null;
-  return layHere(req.body ?? {}, { files: true, engine: engineOf(req) });
+  try { return await layHere(req.body ?? {}, { files: true, engine: engineOf(req) }); } catch (e) { catalogHanded = catalogWas; throw e; }
 }));
 // What was saved in this copy since it was handed its world: each version after 1, with its rows, for the front to keep in the person's own list.
 app.get('/api/world/saved', route(async (req) => {
