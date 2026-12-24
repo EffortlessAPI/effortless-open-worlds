@@ -61,7 +61,8 @@ seconds of a change on each of the three engines, and they agree cell for cell.
   `concept-rulebook/`, `app/public/rulespeak/`, `app/public/world-docs/`. Fix the rulebook, or the tool that wrote it.
 - **Tests run on demand**, the one that covers the change, before a commit. `node testing/run-all.mjs` runs every file one at a
   time (`--under 30` the quick ones, `--red` the ones red in the record, `--record` writes `testing/test-record.json`, which says
-  what is green and how long each takes). A test of behaviour starts from the tests' own world (`worldHub()`, `startApp` in
+  what is green and how long each takes). A new test file is recorded when it is written (`--unrecorded --record`; `test-record.test.mjs`
+  fails while one is in no record). A test of behaviour starts from the tests' own world (`worldHub()`, `startApp` in
   `testing/her-app/lib.mjs`), never from version 1; a temporary folder is `tempDir(prefix)`.
 - **On this machine you may always stop, build, test and start the app** (`./start.sh`, in the foreground, port 43210). An app a
   session starts has no chat (no `ANTHROPIC_API_KEY`: never read or set it): say so, and let the owner restart his own.

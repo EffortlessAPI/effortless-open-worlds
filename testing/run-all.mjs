@@ -10,6 +10,7 @@
 //   node testing/run-all.mjs street garage        only files whose path contains one of these words
 //   node testing/run-all.mjs --under 30           only files that took at most 30 s the last time they were timed (the quick ones)
 //   node testing/run-all.mjs --red                only files that were red in the last record
+//   node testing/run-all.mjs --unrecorded         only files that are in no record yet (a test written since the last recording)
 //   node testing/run-all.mjs --record             also write testing/test-record.json (committed: what is green, and each file's time)
 //
 // A file is red when `node --test` exits non-zero or runs past its limit (TEST_LIMIT_SECONDS, 20 minutes unless said).
@@ -46,6 +47,7 @@ if (flag('--under')) {
   files = files.filter((f) => record.files[f] && record.files[f].seconds <= most);
 }
 if (flag('--red')) files = files.filter((f) => record.files[f] && !record.files[f].green);
+if (flag('--unrecorded')) files = files.filter((f) => !record.files[f]);
 if (!files.length) { console.error('No test file matches.'); process.exit(1); }
 
 // The tests' own needs (CLAUDE.md): the python3 of /usr/local/bin has psycopg2, rdflib and owlrl; the effortless command is a .NET program.
@@ -56,7 +58,9 @@ function run(file) {
     const started = Date.now();
     const log = path.join(LOGS, file.replace(/[\\/]/g, '__') + '.log');
     const out = fs.createWriteStream(log);
-    const child = spawn(process.execPath, ['--test', file], { cwd: ROOT, env, stdio: ['ignore', 'pipe', 'pipe'], detached: true });
+    // The counts below are read from TAP's "# pass 3". Which reporter Node writes into a pipe differs by version (20 writes TAP, 21.7 the
+    // "spec" one, whose line is "ℹ pass 3"), and under the other one every file was recorded with 0 passed: so the reporter is named.
+    const child = spawn(process.execPath, ['--test', '--test-reporter=tap', file], { cwd: ROOT, env, stdio: ['ignore', 'pipe', 'pipe'], detached: true });
     child.stdout.pipe(out, { end: false });
     child.stderr.pipe(out, { end: false });
     let late = false;
