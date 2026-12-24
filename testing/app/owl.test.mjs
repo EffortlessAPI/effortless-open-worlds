@@ -14,7 +14,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { PROJECT, startApp, committedHub, committedTown, tempDir } from '../her-app/lib.mjs';
+import { PROJECT, startApp, committedHub, committedWorld, tempDir } from '../her-app/lib.mjs';
 
 const PORT = 43292;
 const OWL = path.join(PROJECT, 'app/platform/orchestration/ontology_owl.py');
@@ -30,23 +30,23 @@ const importTurtle = async (text) => {
 };
 
 // This one test is about the committed files: the app's download, from the rows of version 1, is the file the build writes from the committed
-// rulebook. So its app runs on the committed files (lib.mjs committedTown), not on the tests' own town as every other test here does: the build
-// has no ontology/ file of that town to hold a download against, and the tool refuses a rulebook file with no computed values.
+// rulebook. So its app runs on the committed files (lib.mjs committedWorld), not on the tests' own world as every other test here does: the build
+// has no ontology/ file of that world to hold a download against, and the tool refuses a rulebook file with no computed values.
 test('the download is the platform tool\'s own writing of the rows, every term in this ontology\'s namespace', async () => {
-  const app = await startApp({ engine: 'typescript', port: PORT, env: { RULEBOOK_PATH: committedTown() } });
+  const app = await startApp({ engine: 'typescript', port: PORT, env: { RULEBOOK_PATH: committedWorld() } });
   try {
     const { text, type, disposition } = await turtleOf(app);
     assert.match(type, /^text\/turtle/);
     assert.match(disposition, /^attachment; filename="towns\.ttl"$/);
     // The same file the build writes from the committed rulebook (ontology/): one writer, the platform's.
-    const dir = tempDir('towns-owl-');
+    const dir = tempDir('worlds-owl-');
     const out = path.join(dir, 'file.ttl');
     exportOwl(committedHub(), out);
     assert.equal(text, fs.readFileSync(out, 'utf8'));
     // Every term is in this ontology's own namespace.
     assert.doesNotMatch(text, /chatgpt\.site|@prefix explainer:/);
     assert.match(text, /@prefix towns: <https:\/\/effortlessapi\.github\.io\/effortless-open-worlds\/ns\/towns#> \./);
-    // (the committed town is the default built-in one: its teacher is a Person and a Teacher, a class the town carried)
+    // (the committed world is the default built-in one: its teacher is a Person and a Teacher, a class the world carried)
     assert.match(text, /towns:MsCarter a owl:NamedIndividual, towns:Person, towns:Teacher ;/);
     assert.match(text, /towns:Teacher a owl:Class ;/);
     assert.match(text, /towns:isGrandparentOf a owl:ObjectProperty ;\n    rdfs:label "is grandparent of" ;\n    owl:propertyChainAxiom \( towns:isParentOf towns:isParentOf \) \./);
@@ -65,7 +65,7 @@ test('what is written follows the live rows: a fact stated on the page, and only
     // As a reasoner is asked: with every rule off (version 1 has some on, so Start blank first), no axiom that a rule answers for.
     await app.api('POST', '/api/scenarios/blank/run', {});
     const off = (await turtleOf(app, '?switched=1')).text;
-    for (const axiom of ['owl:inverseOf', 'owl:SymmetricProperty', 'owl:TransitiveProperty', 'owl:propertyChainAxiom', 'owl:propertyDisjointWith', 'rdfs:domain', 'rdfs:subPropertyOf towns:']) {
+    for (const axiom of ['owl:inverseOf', 'owl:SymmetricProperty', 'owl:TransitiveProperty', 'owl:propertyChainAxiom', 'owl:propertyDisjointWith', 'rdfs:domain', 'rdfs:subPropertyOf worlds:']) {
       assert.ok(!off.includes(axiom), `${axiom} is written with its rule off`);
     }
     assert.match(off, /rdfs:range xsd:integer/, 'what a value is stays: it is no rule\'s to switch');
@@ -95,11 +95,11 @@ test('a downloaded file imported again changes nothing; an edited one is the mat
     assert.match(taken.message, /Review/);
     assert.deepEqual(taken.imported.Things.added, ['Milo']);
     const page = await app.api('GET', '/api/page');
-    assert.ok(page.things.some((t) => t.label === 'Milo'), 'Milo is in the town');
+    assert.ok(page.things.some((t) => t.label === 'Milo'), 'Milo is in the world');
     assert.ok(page.facts.some((f) => f.subject_label === 'Milo' && f.property_label === 'is friend of' && f.object_text === 'Dax' && f.is_in_effect), 'and his fact is stated');
-    const friend = (await app.api('GET', '/api/town-admin/tables/Properties')).rows.find((r) => r.PropertyId === 'isFriendOf');
+    const friend = (await app.api('GET', '/api/world-admin/tables/Properties')).rows.find((r) => r.PropertyId === 'isFriendOf');
     assert.equal(friend.IsTransitive, true);
-    assert.ok((await app.api('GET', '/api/town-admin/changes')).unsavedTotal > 0, 'unsaved, like an Excel import');
+    assert.ok((await app.api('GET', '/api/world-admin/changes')).unsavedTotal > 0, 'unsaved, like an Excel import');
     // The rules read the new axiom at once: Milo, Dax and Donny are friends all round (symmetric, then transitive).
     await app.api('POST', '/api/rules/symmetric/switch', { on: true });
     const after = (await app.api('POST', '/api/rules/transitive/switch', { on: true })).page;
@@ -107,23 +107,23 @@ test('a downloaded file imported again changes nothing; an edited one is the mat
     assert.equal(after.graph.is_complete, true);
     // And the file written now, imported, is again no change.
     assert.equal((await importTurtle((await turtleOf(app)).text)).rows, 0, 'a reader\'s unsaved changes are not the file\'s');
-    await app.api('POST', '/api/town-admin/discard');
-    assert.ok(!(await app.api('GET', '/api/page')).things.some((t) => t.label === 'Milo'), 'Discard puts the town back');
+    await app.api('POST', '/api/world-admin/discard');
+    assert.ok(!(await app.api('GET', '/api/page')).things.some((t) => t.label === 'Milo'), 'Discard puts the world back');
   } finally { app.stop(); }
 });
 
 // The classes the rulebook defines (its ClassDefinitions rows: a big school, somebody at one) are in the file an ontologist opens, as the
 // equivalences they are, since 2026-12-18 (until then only the model written by hand said them, in a file nobody was shown). The number a
-// definition takes from the town's setting is pinned at its value; the individuals are declared distinct, because a least number counts
+// definition takes from the world's setting is pinned at its value; the individuals are declared distinct, because a least number counts
 // them; a definition that counts over the facts in hand (an empty building) is no OWL and is left out. Read back, the file is the same
-// rows; a number edited in it is the town's setting; and the file a reasoner is asked to hold the RULES against says no definition.
-test('the file says the classes the rulebook defines, and a number edited in it is the town\'s setting', async () => {
+// rows; a number edited in it is the world's setting; and the file a reasoner is asked to hold the RULES against says no definition.
+test('the file says the classes the rulebook defines, and a number edited in it is the world\'s setting', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT });
   try {
-    const world = async () => (await app.api('GET', '/api/town')).world;
-    const definitions = async () => (await app.api('GET', '/api/town-admin/tables/ClassDefinitions')).rows;
-    await app.api('POST', '/api/town/edit', { ops: [{ op: 'set', values: { BigSchoolMinSize: 2 } }] });
-    await app.api('POST', '/api/town-admin/save', { name: 'Two make a big school' });
+    const world = async () => (await app.api('GET', '/api/world')).world;
+    const definitions = async () => (await app.api('GET', '/api/world-admin/tables/ClassDefinitions')).rows;
+    await app.api('POST', '/api/world/edit', { ops: [{ op: 'set', values: { BigSchoolMinSize: 2 } }] });
+    await app.api('POST', '/api/world-admin/save', { name: 'Two make a big school' });
     const before = await definitions();
     const { text } = await turtleOf(app);
     assert.match(text, /towns:BigSchool owl:equivalentClass \[ a owl:Class ; owl:intersectionOf \( towns:School \[ a owl:Restriction ; owl:onProperty \[ owl:inverseOf towns:attends \] ; owl:minQualifiedCardinality "2"\^\^xsd:nonNegativeInteger ; owl:onClass towns:Student \] \) \] \./, 'Big school, as OWL says it');
@@ -141,7 +141,7 @@ test('the file says the classes the rulebook defines, and a number edited in it 
     assert.notEqual(edited, text);
     const taken = await importTurtle(edited);
     assert.ok(taken.ok, taken.error);
-    assert.equal((await world()).BigSchoolMinSize, 4, 'the number edited in the file is the town\'s setting');
+    assert.equal((await world()).BigSchoolMinSize, 4, 'the number edited in the file is the world\'s setting');
     assert.deepEqual(await definitions(), before, 'and the definition still takes its number from the setting');
     assert.ok(taken.changes.total > 0, 'an unsaved change, to review');
     assert.match((await turtleOf(app)).text, /owl:minQualifiedCardinality "4"\^\^xsd:nonNegativeInteger/, 'and the file written now says 4');
@@ -161,14 +161,14 @@ test('a file that says what this ontology cannot hold is refused whole, in words
     assert.match(refused.error, /sameAs/);
     assert.match(refused.error, /nothing was imported/);
     assert.deepEqual(await app.api('GET', '/api/rows'), before);
-    assert.equal((await app.api('GET', '/api/town-admin/changes')).unsavedTotal, 0);
+    assert.equal((await app.api('GET', '/api/world-admin/changes')).unsavedTotal, 0);
     const notTurtle = await importTurtle('this is not turtle');
     assert.equal(notTurtle.ok, false);
   } finally { app.stop(); }
 });
 
 test('the build\'s ontology/ file and the published namespace are the export of the committed rulebook', () => {
-  const dir = tempDir('towns-owl-');
+  const dir = tempDir('worlds-owl-');
   const out = path.join(dir, 'file.ttl');
   exportOwl(committedHub(), out);
   const expected = fs.readFileSync(out, 'utf8');
@@ -183,11 +183,11 @@ test('the build\'s ontology/ file and the published namespace are the export of 
 test('the OWL download works on a Python that has no rdflib of its own, before anything else has asked for it', async () => {
   const real = execFileSync('python3', ['-c', 'import sys; print(sys.executable)'], { encoding: 'utf8' }).trim();
   const tag = execFileSync(real, ['-c', 'import sys; print(sys.implementation.cache_tag)'], { encoding: 'utf8' }).trim();
-  const pydeps = path.join(os.tmpdir(), `towns-pydeps-${tag}`);   // the folder engines.mjs installs into for this python3
+  const pydeps = path.join(os.tmpdir(), `worlds-pydeps-${tag}`);   // the folder engines.mjs installs into for this python3
   const has = () => { try { execFileSync(real, ['-S', '-c', 'import rdflib, pyoxigraph, pyshacl, owlrl'], { env: { ...process.env, PYTHONPATH: pydeps }, stdio: 'ignore' }); return true; } catch { return false; } };
   // What the app installs for itself on a site (engines.mjs); made here once, since the bare Python below has no pip.
   if (!has()) execFileSync(real, ['-m', 'pip', 'install', '--quiet', '--target', pydeps, 'rdflib', 'pyoxigraph', 'pyshacl'], { stdio: 'inherit' });
-  const bin = tempDir('towns-bare-python-');
+  const bin = tempDir('worlds-bare-python-');
   fs.writeFileSync(path.join(bin, 'python3'), `#!/bin/sh\nexec "${real}" -S "$@"\n`, { mode: 0o755 });   // -S: no site-packages
   assert.throws(() => execFileSync(path.join(bin, 'python3'), ['-c', 'import rdflib'], { stdio: 'ignore', env: { ...process.env, PYTHONPATH: '' } }),
     'this Python still finds rdflib without site-packages: the test proves nothing here');
@@ -207,9 +207,9 @@ test('the OWL download works on a Python that has no rdflib of its own, before a
 test('a Python that has the packages of its own uses them, whatever another Python left in the installed folder', async (t) => {
   try { execFileSync('python3', ['-c', 'import rdflib, pyoxigraph, pyshacl, owlrl'], { stdio: 'ignore' }); }
   catch { return t.skip('this python3 has not the packages of its own: the case does not arise here'); }
-  const tmp = tempDir('towns-pydeps-left-');
+  const tmp = tempDir('worlds-pydeps-left-');
   const tag = execFileSync('python3', ['-c', 'import sys; print(sys.implementation.cache_tag)'], { encoding: 'utf8' }).trim();
-  for (const dir of ['towns-pydeps', `towns-pydeps-${tag}`]) {
+  for (const dir of ['worlds-pydeps', `worlds-pydeps-${tag}`]) {
     for (const pkg of ['rdflib', 'pyshacl']) {
       fs.mkdirSync(path.join(tmp, dir, pkg), { recursive: true });
       fs.writeFileSync(path.join(tmp, dir, pkg, '__init__.py'), 'raise ImportError("a package another python3 left here")\n');

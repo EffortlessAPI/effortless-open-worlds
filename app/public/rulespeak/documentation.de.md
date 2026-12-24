@@ -1,4 +1,4 @@
-# 📘 Effortless Towns — Dokumentation
+# 📘 Effortless Open Worlds — Dokumentation
 
 _Jessica Talisman's ontology explainer, as a rulebook: the page's ten facts, five rule switches, property wiring, provenance wording and current-value policy are rows, and every conclusion is a formula. Every rule is applied to everything known, six times over, the way her page's own reasoner loops; the rulebook then counts what a seventh round would add (Graphs.IsComplete), so a conclusion it did not reach is reported and never passed over. This rebuild added two rules (Subproperty, Transitive), the ancestor property and the links to outside vocabularies. Every fact that could hold over the cast is a candidate row; app/lib/candidates.mjs writes the candidates when a thing, value or property is added._
 
@@ -13,35 +13,35 @@ _Jessica Talisman's ontology explainer, as a rulebook: the page's ten facts, fiv
 |------|-------------|-------------------|
 | **Graph** | The explainer page as one graph: its wording variables and its totals. | — |
 | Label | Ein definiertes Attribut. | _Display name of the graph._ |
-| Town ID | Ein definiertes Attribut. | _The id of the town file this town began as (bremen-musician-town), kept so the town can be exported as a file again. Blank for a town made here from nothing._ |
-| Town Description | Ein definiertes Attribut. | _What the town is, in a sentence or two, as its town file says it._ |
-| Town Source | Ein definiertes Attribut. | _Where the town's story is from and why it is free to use, as its town file says it._ |
-| World Type | Ein definiertes Attribut. | _The type of this open world, as its world file says it: Town (people and places), Administration (the platform's own catalog) or Process (steps, skills and what leads to what). Kept so the world goes out as a file of the same type; blank is a Town._ |
+| World ID | Ein definiertes Attribut. | _The id of the world file this world began as (bremen-musician-town), kept so the world can be exported as a file again. Blank for a world made here from nothing._ |
+| World Description | Ein definiertes Attribut. | _What the world is, in a sentence or two, as its world file says it._ |
+| World Source | Ein definiertes Attribut. | _Where the world's story is from and why it is free to use, as its world file says it._ |
+| World Type | Ein definiertes Attribut. | _The type of this open world, as its world file says it: World (people and places), Administration (the platform's own catalog) or Process (steps, skills and what leads to what). Kept so the world goes out as a file of the same type; blank is a Town._ |
 | Literal Quote | Ein definiertes Attribut. | _The quote mark written around a literal value in a fact's wording._ |
 | Literal Type Marker | Ein definiertes Attribut. | _The marker written between a literal value and its datatype, as in Turtle._ |
 | Built in Source Text | Ein definiertes Attribut. | _Source line shown for a fact the page states as a teaching example._ |
 | User Source Text | Ein definiertes Attribut. | _Source line shown for a fact the reader stated._ |
 | No Conclusions Text | Ein definiertes Attribut. | _Message shown when the selected facts and rules add no conclusion._ |
 | Rounds | Ein definiertes Attribut. | _How many times over every rule is applied (tools/set-rounds.py writes the fields of each round and this number)._ |
-| Big School Min Size | Ein definiertes Attribut. | _How many students a school needs to be a big school (the town reads it: a big school has at least this many). A setting of the world, never a line of code; the town model holds the same number in its Reasoning table._ |
-| Big School is on | Wahr, wenn eine leere Zeichenkette. | _The town's switch of the defined class Big school; carried to the town's Reasoning.BigSchoolIsOn as BigSchoolMinSize is, so it is part of a version._ |
-| Big School Student is on | Wahr, wenn eine leere Zeichenkette. | _The town's switch of the defined class At a big school; carried to the town's Reasoning.BigSchoolStudentIsOn as BigSchoolMinSize is, so it is part of a version._ |
-| Empty Building is on | Wahr, wenn eine leere Zeichenkette. | _The town's switch of the defined class Empty building; carried to the town's Reasoning.EmptyBuildingIsOn as BigSchoolMinSize is, so it is part of a version._ |
-| Street Friends Play is on | Wahr, wenn eine leere Zeichenkette. | _Whether the street draws "Friends play at the park" (the StreetFeatures row friendsPlay names this field as its SwitchField). A stored value of the one world row, carried to and from the town's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says._ |
-| Street Juggler is on | Wahr, wenn eine leere Zeichenkette. | _Whether the street draws "A juggler juggles" (the StreetFeatures row juggler names this field as its SwitchField). A stored value of the one world row, carried to and from the town's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says._ |
-| Street Sibling Fights is on | Wahr, wenn eine leere Zeichenkette. | _Whether the street draws "Siblings fight at night" (the StreetFeatures row siblingFights names this field as its SwitchField). A stored value of the one world row, carried to and from the town's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says._ |
-| Street Favorite Color is on | Wahr, wenn eine leere Zeichenkette. | _Whether the street draws "A favorite color rings a picture" (the StreetFeatures row favoriteColor names this field as its SwitchField). A stored value of the one world row, carried to and from the town's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says._ |
-| Street Address is on | Wahr, wenn eine leere Zeichenkette. | _Whether the street draws "A physical address is a house plate" (the StreetFeatures row address names this field as its SwitchField). A stored value of the one world row, carried to and from the town's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says._ |
-| Street Student Cap is on | Wahr, wenn eine leere Zeichenkette. | _Whether the street draws "A student wears a graduation cap" (the StreetFeatures row studentCap names this field as its SwitchField). A stored value of the one world row, carried to and from the town's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says._ |
-| Street Go to School is on | Wahr, wenn eine leere Zeichenkette. | _Whether the street draws "Children go to school" (the StreetFeatures row goToSchool names this field as its SwitchField). A stored value of the one world row, carried to and from the town's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says._ |
-| Street Big School is on | Wahr, wenn eine leere Zeichenkette. | _Whether the street draws "A big school is drawn big, with the BIG sign" (the StreetFeatures row bigSchool names this field as its SwitchField). A stored value of the one world row, carried to and from the town's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says._ |
-| Street School Bus is on | Wahr, wenn eine leere Zeichenkette. | _Whether the street draws "The big school's bus" (the StreetFeatures row schoolBus names this field as its SwitchField). A stored value of the one world row, carried to and from the town's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says._ |
-| Street Empty School is on | Wahr, wenn eine leere Zeichenkette. | _Whether the street draws "The EMPTY sign" (the StreetFeatures row emptySchool names this field as its SwitchField). A stored value of the one world row, carried to and from the town's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says._ |
-| Street Speed | Ein definiertes Attribut. | _How fast the street's day goes by: 1, 2, 4 or 10 times its own pace (a press of the street's clock). A stored value of the one world row, carried to and from the town's Reasoning row field of the same name, so it is part of a version._ |
-| Street Note is Closed | Wahr, wenn eine leere Zeichenkette. | _Whether the street's yellow note (the stop's own words) is closed to its question mark. A stored value of the one world row, carried to and from the town's Reasoning row field of the same name, so it is part of a version._ |
+| Big School Min Size | Ein definiertes Attribut. | _How many students a school needs to be a big school (the world reads it: a big school has at least this many). A setting of the world, never a line of code; the world model holds the same number in its Reasoning table._ |
+| Big School is on | Ein definiertes Attribut. | _The world's switch of the defined class Big school; carried to the world's Reasoning.BigSchoolIsOn as BigSchoolMinSize is, so it is part of a version._ |
+| Big School Student is on | Ein definiertes Attribut. | _The world's switch of the defined class At a big school; carried to the world's Reasoning.BigSchoolStudentIsOn as BigSchoolMinSize is, so it is part of a version._ |
+| Empty Building is on | Ein definiertes Attribut. | _The world's switch of the defined class Empty building; carried to the world's Reasoning.EmptyBuildingIsOn as BigSchoolMinSize is, so it is part of a version._ |
+| Street Friends Play is on | Ein definiertes Attribut. | _Whether the street draws "Friends play at the park" (the StreetFeatures row friendsPlay names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says._ |
+| Street Juggler is on | Ein definiertes Attribut. | _Whether the street draws "A juggler juggles" (the StreetFeatures row juggler names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says._ |
+| Street Sibling Fights is on | Ein definiertes Attribut. | _Whether the street draws "Siblings fight at night" (the StreetFeatures row siblingFights names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says._ |
+| Street Favorite Color is on | Ein definiertes Attribut. | _Whether the street draws "A favorite color rings a picture" (the StreetFeatures row favoriteColor names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says._ |
+| Street Address is on | Ein definiertes Attribut. | _Whether the street draws "A physical address is a house plate" (the StreetFeatures row address names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says._ |
+| Street Student Cap is on | Ein definiertes Attribut. | _Whether the street draws "A student wears a graduation cap" (the StreetFeatures row studentCap names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says._ |
+| Street Go to School is on | Ein definiertes Attribut. | _Whether the street draws "Children go to school" (the StreetFeatures row goToSchool names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says._ |
+| Street Big School is on | Ein definiertes Attribut. | _Whether the street draws "A big school is drawn big, with the BIG sign" (the StreetFeatures row bigSchool names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says._ |
+| Street School Bus is on | Ein definiertes Attribut. | _Whether the street draws "The big school's bus" (the StreetFeatures row schoolBus names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says._ |
+| Street Empty School is on | Ein definiertes Attribut. | _Whether the street draws "The EMPTY sign" (the StreetFeatures row emptySchool names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says._ |
+| Street Speed | Ein definiertes Attribut. | _How fast the street's day goes by: 1, 2, 4 or 10 times its own pace (a press of the street's clock). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version._ |
+| Street Note is Closed | Ein definiertes Attribut. | _Whether the street's yellow note (the stop's own words) is closed to its question mark. A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version._ |
 | Clock Instant | Ein definiertes Attribut. | _The world's own clock: the time it showed when it was last set (stopped, run, sped up, wound back or on). NOW() in a derived value is the world's now, never the time outside it._ |
 | Clock Set At | Ein definiertes Attribut. | _The time outside the world when the clock was last set: while it runs, the world's now is ClockInstant and as many seconds more as have passed outside since then, times ClockSpeed (the tables' Reasoning.WorldNow)._ |
-| Clock is Running | Wahr, wenn eine leere Zeichenkette. | _Whether the world's clock runs. Stopped, the world's time stands still at ClockInstant, and every value worked out from NOW() with it._ |
+| Clock is Running | Ein definiertes Attribut. | _Whether the world's clock runs. Stopped, the world's time stands still at ClockInstant, and every value worked out from NOW() with it._ |
 | Clock Speed | Ein definiertes Attribut. | _How many of the world's seconds pass in each second outside it while the clock runs (1: as fast as outside; 10: ten times as fast)._ |
 | Name | Entspricht Label. | _Order 1. Display name of the graph._ |
 | Count of Stated Facts | Die Gesamtsumme von In Effect Unit über die mit dem Graph verbundenen Statements. | _Order 5. Facts that are switched on and in effect._ |
@@ -64,7 +64,7 @@ _Jessica Talisman's ontology explainer, as a rulebook: the page's ten facts, fiv
 <details open>
 <summary>Beispieldaten</summary>
 
-| Label | Town ID | Town Description | Town Source | World Type | Literal Quote | Literal Type Marker | Built in Source Text | User Source Text | No Conclusions Text | Rounds | Big School Min Size | Big School is on | Big School Student is on | Empty Building is on | Street Friends Play is on | Street Juggler is on | Street Sibling Fights is on | Street Favorite Color is on | Street Address is on | Street Student Cap is on | Street Go to School is on | Street Big School is on | Street School Bus is on | Street Empty School is on | Street Speed | Street Note is Closed | Clock Instant | Clock Set At | Clock is Running | Clock Speed | Name ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Violations ƒ | Is Consistent ƒ | Count of Pending Conclusions ƒ | Is Complete ƒ | Conclusions Message ƒ | Count of Facts to Add ƒ | Has Facts to Add ƒ | Next Fact Sort Order ƒ | Max Activation Seq ƒ | Next Activation Seq ƒ | Max Listed Sort Order ƒ | Next Listed Sort Order ƒ | Max Sort Order ƒ | Next Candidate Sort Order ƒ |
+| Label | World ID | World Description | World Source | World Type | Literal Quote | Literal Type Marker | Built in Source Text | User Source Text | No Conclusions Text | Rounds | Big School Min Size | Big School is on | Big School Student is on | Empty Building is on | Street Friends Play is on | Street Juggler is on | Street Sibling Fights is on | Street Favorite Color is on | Street Address is on | Street Student Cap is on | Street Go to School is on | Street Big School is on | Street School Bus is on | Street Empty School is on | Street Speed | Street Note is Closed | Clock Instant | Clock Set At | Clock is Running | Clock Speed | Name ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Violations ƒ | Is Consistent ƒ | Count of Pending Conclusions ƒ | Is Complete ƒ | Conclusions Message ƒ | Count of Facts to Add ƒ | Has Facts to Add ƒ | Next Fact Sort Order ƒ | Max Activation Seq ƒ | Next Activation Seq ƒ | Max Listed Sort Order ƒ | Next Listed Sort Order ƒ | Max Sort Order ƒ | Next Candidate Sort Order ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Bremen Musician Town | bremen-musician-town | Four friends in third grade at Bremen Elementary, nicknamed for the donkey, the dog, the cat and the rooster of the old tale, with a family of three generations, their teacher and the bandstand on the square. | After "The Town Musicians of Bremen" (Brothers Grimm, 1819), which is in the public domain. Only the four nicknames come from the tale; every person and place is invented for this project. | Town | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | These facts and selected rules add no further conclusions. Try another fact or rule. | 3 | 3 | true | true | true | true | true | true | true | true | true | true | true | true | true | 2 | true | 2026-12-20T12:00:00Z | 2026-12-20T12:00:00Z | true | 1 | Bremen Musician Town | 28 | 22 | 0 | true | 0 | true | — | 16 | true | 9 | 44 | 45 | 44 | 45 | 808 | 809 |
 
@@ -77,13 +77,13 @@ _ƒ kennzeichnet eine berechnete Spalte._
 | **Rule** | The rule switches: the five of her page, and the two this rebuild added (IsAddition). | — |
 | Label | Ein definiertes Attribut. | _The rule's name on the page._ |
 | Explanation | Ein definiertes Attribut. | _The rule's one-line explanation on the page._ |
-| Is Enabled | Wahr, wenn eine leere Zeichenkette. | _The rule's checkbox._ |
+| Is Enabled | Ein definiertes Attribut. | _The rule's checkbox._ |
 | Sort Order | Ein definiertes Attribut. | _Position in the rule list._ |
-| Is Addition | Wahr, wenn eine leere Zeichenkette. | _TRUE for a rule this rebuild added. Her page has the five where it is FALSE, and shows no other._ |
-| Glyph | Ein definiertes Attribut. | _The rule's mark in the town's panel and on the links it acts on (⇄ for Inverse)._ |
-| Pick Group | Ein definiertes Attribut. | _The group of the town's panel the rule is ticked in (PickGroups)._ |
-| Axiom Column | Ein definiertes Attribut. | _Which axiom of a property or class the rule acts on, as the platform's Schema rows name it (ERBTables and ERBFields of the town's tables: InverseLabel, IsSymmetric, ChainOf...; several are comma-separated). The panel reads from it which links a rule touches._ |
-| Is Required | Wahr, wenn eine leere Zeichenkette. | _TRUE when a link this rule gives its other end to cannot exist without it (is child of needs Inverse, a friend link needs Symmetric): ticking the link switches the rule on. FALSE for a rule that only adds conclusions._ |
+| Is Addition | Ein definiertes Attribut. | _TRUE for a rule this rebuild added. Her page has the five where it is FALSE, and shows no other._ |
+| Glyph | Ein definiertes Attribut. | _The rule's mark in the world's panel and on the links it acts on (⇄ for Inverse)._ |
+| Pick Group | Ein definiertes Attribut. | _The group of the world's panel the rule is ticked in (PickGroups)._ |
+| Axiom Column | Ein definiertes Attribut. | _Which axiom of a property or class the rule acts on, as the platform's Schema rows name it (ERBTables and ERBFields of the world's tables: InverseLabel, IsSymmetric, ChainOf...; several are comma-separated). The panel reads from it which links a rule touches._ |
+| Is Required | Ein definiertes Attribut. | _TRUE when a link this rule gives its other end to cannot exist without it (is child of needs Inverse, a friend link needs Symmetric): ticking the link switches the rule on. FALSE for a rule that only adds conclusions._ |
 | Name | Entspricht Label. | _Order 1. The rule's name._ |
 
 <details open>
@@ -129,8 +129,9 @@ _ƒ kennzeichnet eine berechnete Spalte._
 | Sort Order | Ein definiertes Attribut. | _Position in the cast._ |
 | Portrait | Ein definiertes Attribut. | _The portrait drawn for this thing; set when its name matches a portrait alias._ |
 | Sub Class of | Ein definiertes Attribut. | _For a class: the ThingId of the broader class it is a kind of (rdfs:subClassOf). With the Subclass rule on, a member of this class is concluded to be a member of that one. Blank for an individual, and for a class that is a kind of nothing named here._ |
-| Is Carried | Wahr, wenn eine leere Zeichenkette. | _For a class: a town brought it with it and the platform does not model it (a Teacher, a Courthouse). What is stated to be one is kept and shown as that; no rule but Subclass reads it and the street draws nothing for it. It goes out again with the town when the town is exported. Blank or false for the platform's own classes and for individuals._ |
-| Is Out of Ontology | Wahr, wenn eine leere Zeichenkette. | _For a class: it has been taken out of this world's ontology (a world that is no school has no School and no Student). Nobody is one, stated or concluded, and nothing follows from being one; the facts that say somebody is one are kept, and none of them holds. Blank (as a class added anywhere is) means it is in. Blank for individuals._ |
+| Disjoint With | Ein definiertes Attribut. | _For a class: the ThingIds of the classes that share no member with it, separated by ', ' (owl:disjointWith). With the Disjoint rule on, an individual that is a member of this class and of one of those is a contradiction. Blank for an individual, and for a class that is disjoint with nothing named here._ |
+| Is Carried | Ein definiertes Attribut. | _For a class: a town brought it with it and the platform does not model it (a Teacher, a Courthouse). What is stated to be one is kept and shown as that; no rule but Subclass reads it and the street draws nothing for it. It goes out again with the town when the town is exported. Blank or false for the platform's own classes and for individuals._ |
+| Is Out of Ontology | Ein definiertes Attribut. | _For a class: it has been taken out of this world's ontology (a world that is no school has no School and no Student). Nobody is one, stated or concluded, and nothing follows from being one; the facts that say somebody is one are kept, and none of them holds. Blank (as a class added anywhere is) means it is in. Blank for individuals._ |
 | Badge | Ein definiertes Attribut. | _For a class: the marker whoever is one wears on the graph and on the street (student: a graduation cap); blank for none, and for individuals._ |
 | Portrait Name | Der Display Name des zugehörigen Portrait des Thing. | _Order 1. The name the portrait goes by._ |
 | Portrait Page | Aus dem zugehörigen Portrait übernommen. | _Order 1. Where the portrait comes from._ |
@@ -149,11 +150,11 @@ _ƒ kennzeichnet eine berechnete Spalte._
 <details open>
 <summary>Beispieldaten</summary>
 
-| Label | Kind | Sort Order | Sub Class of | Is Carried | Is Out of Ontology | Badge | Portrait Name ƒ | Portrait Page ƒ | Portrait Image ƒ | Name ƒ | Node Key ƒ | Count of Children ƒ | Count of Grandchildren ƒ | Count of Descendants ƒ | Count As Place ƒ | Count As Subject ƒ | Count As Object ƒ | Is in Graph ƒ | Node Kind ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Otto | individual | 1 | — | false | — | — | Otto Miller | town:bremen-musician-town | data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bface%26quot%3B%3A%7B%26quot%3Bage%26quot%3B%3A%26quot%3Belder%26quot%3B%2C%26quot%3Bhair%26quot%3B%3A%26quot%3Bbald%26quot%3B%2C%26quot%3Bskin%26quot%3B%3A%26quot%3B%23f2c7a5%26quot%3B%2C%26quot%3Bshirt%26quot%3B%3A%26quot%3B%236b7a5a%26quot%3B%2C%26quot%3Bglasses%26quot%3B%3Atrue%7D%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23f6e7db%22%2F%3E%3Cpath%20d%3D%22M6%2064%20Q8%2050.5%2026%2047.5%20L38%2047.5%20Q56%2050.5%2058%2064%20Z%22%20fill%3D%22%236b7a5a%22%2F%3E%3Crect%20x%3D%2227.5%22%20y%3D%2240.5%22%20width%3D%229%22%20height%3D%229%22%20rx%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2215.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2248.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2229%22%20r%3D%2216.5%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Cpath%20d%3D%22M15.5%2029%20Q12.5%2021%2018.5%2019%20L18.5%2031%20Z%20M48.5%2029%20Q51.5%2021%2045.5%2019%20L45.5%2031%20Z%22%20fill%3D%22%23c9c9cf%22%2F%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Cpath%20d%3D%22M21%2024.5%20h8%20M35%2024.5%20h8%22%20stroke%3D%22%23c9c9cf%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M22%2034.5%20q2%201.4%204%200%20M38%2034.5%20q2%201.4%204%200%22%20stroke%3D%22%2300000033%22%20stroke-width%3D%221%22%20fill%3D%22none%22%2F%3E%3Cpath%20d%3D%22M27%2038%20Q32%2042.5%2037%2038%22%20stroke%3D%22%237a2e2e%22%20stroke-width%3D%221.7%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%232b2b33%22%20stroke-width%3D%221.3%22%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2230%22%20r%3D%224.6%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2230%22%20r%3D%224.6%22%2F%3E%3Cpath%20d%3D%22M30.1%2030%20h3.8%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E | Otto | Otto | 1 | 0 | 0 | 0 | 3 | 1 | true | person |
-| Martin | individual | 2 | — | false | — | — | Martin Miller | town:bremen-musician-town | data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bface%26quot%3B%3A%7B%26quot%3Bage%26quot%3B%3A%26quot%3Badult%26quot%3B%2C%26quot%3Bhair%26quot%3B%3A%26quot%3Bshort%26quot%3B%2C%26quot%3BhairColor%26quot%3B%3A%26quot%3B%235a3a22%26quot%3B%2C%26quot%3Bskin%26quot%3B%3A%26quot%3B%23f2c7a5%26quot%3B%2C%26quot%3Bshirt%26quot%3B%3A%26quot%3B%233b6fb6%26quot%3B%2C%26quot%3Bbeard%26quot%3B%3Atrue%7D%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23e2f1df%22%2F%3E%3Cpath%20d%3D%22M6%2064%20Q8%2050.5%2026%2047.5%20L38%2047.5%20Q56%2050.5%2058%2064%20Z%22%20fill%3D%22%233b6fb6%22%2F%3E%3Crect%20x%3D%2227.5%22%20y%3D%2240.5%22%20width%3D%229%22%20height%3D%229%22%20rx%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2215.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2248.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2229%22%20r%3D%2216.5%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Cpath%20d%3D%22M15.5%2026%20Q15.5%209.5%2032%2010.5%20Q48.5%209.5%2048.5%2026%20Q44.5%2018.5%2032%2018.5%20Q19.5%2018.5%2015.5%2026%20Z%22%20fill%3D%22%235a3a22%22%2F%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Cpath%20d%3D%22M18.5%2033%20Q32%2054.5%2045.5%2033%20Q32%2043%2018.5%2033%20Z%22%20fill%3D%22%235a3a22%22%2F%3E%3Cpath%20d%3D%22M27%2038%20Q32%2042.5%2037%2038%22%20stroke%3D%22%237a2e2e%22%20stroke-width%3D%221.7%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E | Martin | Martin | 1 | 0 | 0 | 0 | 5 | 3 | true | person |
-| Clara | individual | 3 | — | false | — | — | Clara Miller | town:bremen-musician-town | data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bface%26quot%3B%3A%7B%26quot%3Bage%26quot%3B%3A%26quot%3Badult%26quot%3B%2C%26quot%3Bhair%26quot%3B%3A%26quot%3Bbun%26quot%3B%2C%26quot%3BhairColor%26quot%3B%3A%26quot%3B%238a5a2b%26quot%3B%2C%26quot%3Bskin%26quot%3B%3A%26quot%3B%23f6d3b3%26quot%3B%2C%26quot%3Bshirt%26quot%3B%3A%26quot%3B%23b65b8a%26quot%3B%7D%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23e2f1df%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2210.5%22%20r%3D%226%22%20fill%3D%22%238a5a2b%22%2F%3E%3Cpath%20d%3D%22M6%2064%20Q8%2050.5%2026%2047.5%20L38%2047.5%20Q56%2050.5%2058%2064%20Z%22%20fill%3D%22%23b65b8a%22%2F%3E%3Crect%20x%3D%2227.5%22%20y%3D%2240.5%22%20width%3D%229%22%20height%3D%229%22%20rx%3D%223%22%20fill%3D%22%23f6d3b3%22%2F%3E%3Ccircle%20cx%3D%2215.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23f6d3b3%22%2F%3E%3Ccircle%20cx%3D%2248.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23f6d3b3%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2229%22%20r%3D%2216.5%22%20fill%3D%22%23f6d3b3%22%2F%3E%3Cpath%20d%3D%22M15.5%2026%20Q15.5%209.5%2032%2010.5%20Q48.5%209.5%2048.5%2026%20Q44.5%2018.5%2032%2018.5%20Q19.5%2018.5%2015.5%2026%20Z%22%20fill%3D%22%238a5a2b%22%2F%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Cpath%20d%3D%22M27%2038%20Q32%2042.5%2037%2038%22%20stroke%3D%22%237a2e2e%22%20stroke-width%3D%221.7%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E | Clara | Clara | 0 | 0 | 0 | 0 | 3 | 1 | true | person |
+| Label | Kind | Sort Order | Sub Class of | Disjoint With | Is Carried | Is Out of Ontology | Badge | Portrait Name ƒ | Portrait Page ƒ | Portrait Image ƒ | Name ƒ | Node Key ƒ | Count of Children ƒ | Count of Grandchildren ƒ | Count of Descendants ƒ | Count As Place ƒ | Count As Subject ƒ | Count As Object ƒ | Is in Graph ƒ | Node Kind ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Otto | individual | 1 | — | — | false | — | — | Otto Miller | world:bremen-musician-town | data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bface%26quot%3B%3A%7B%26quot%3Bage%26quot%3B%3A%26quot%3Belder%26quot%3B%2C%26quot%3Bhair%26quot%3B%3A%26quot%3Bbald%26quot%3B%2C%26quot%3Bskin%26quot%3B%3A%26quot%3B%23f2c7a5%26quot%3B%2C%26quot%3Bshirt%26quot%3B%3A%26quot%3B%236b7a5a%26quot%3B%2C%26quot%3Bglasses%26quot%3B%3Atrue%7D%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23f6e7db%22%2F%3E%3Cpath%20d%3D%22M6%2064%20Q8%2050.5%2026%2047.5%20L38%2047.5%20Q56%2050.5%2058%2064%20Z%22%20fill%3D%22%236b7a5a%22%2F%3E%3Crect%20x%3D%2227.5%22%20y%3D%2240.5%22%20width%3D%229%22%20height%3D%229%22%20rx%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2215.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2248.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2229%22%20r%3D%2216.5%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Cpath%20d%3D%22M15.5%2029%20Q12.5%2021%2018.5%2019%20L18.5%2031%20Z%20M48.5%2029%20Q51.5%2021%2045.5%2019%20L45.5%2031%20Z%22%20fill%3D%22%23c9c9cf%22%2F%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Cpath%20d%3D%22M21%2024.5%20h8%20M35%2024.5%20h8%22%20stroke%3D%22%23c9c9cf%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M22%2034.5%20q2%201.4%204%200%20M38%2034.5%20q2%201.4%204%200%22%20stroke%3D%22%2300000033%22%20stroke-width%3D%221%22%20fill%3D%22none%22%2F%3E%3Cpath%20d%3D%22M27%2038%20Q32%2042.5%2037%2038%22%20stroke%3D%22%237a2e2e%22%20stroke-width%3D%221.7%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%232b2b33%22%20stroke-width%3D%221.3%22%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2230%22%20r%3D%224.6%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2230%22%20r%3D%224.6%22%2F%3E%3Cpath%20d%3D%22M30.1%2030%20h3.8%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E | Otto | Otto | 1 | 0 | 0 | 0 | 3 | 1 | true | person |
+| Martin | individual | 2 | — | — | false | — | — | Martin Miller | world:bremen-musician-town | data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bface%26quot%3B%3A%7B%26quot%3Bage%26quot%3B%3A%26quot%3Badult%26quot%3B%2C%26quot%3Bhair%26quot%3B%3A%26quot%3Bshort%26quot%3B%2C%26quot%3BhairColor%26quot%3B%3A%26quot%3B%235a3a22%26quot%3B%2C%26quot%3Bskin%26quot%3B%3A%26quot%3B%23f2c7a5%26quot%3B%2C%26quot%3Bshirt%26quot%3B%3A%26quot%3B%233b6fb6%26quot%3B%2C%26quot%3Bbeard%26quot%3B%3Atrue%7D%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23e2f1df%22%2F%3E%3Cpath%20d%3D%22M6%2064%20Q8%2050.5%2026%2047.5%20L38%2047.5%20Q56%2050.5%2058%2064%20Z%22%20fill%3D%22%233b6fb6%22%2F%3E%3Crect%20x%3D%2227.5%22%20y%3D%2240.5%22%20width%3D%229%22%20height%3D%229%22%20rx%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2215.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2248.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2229%22%20r%3D%2216.5%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Cpath%20d%3D%22M15.5%2026%20Q15.5%209.5%2032%2010.5%20Q48.5%209.5%2048.5%2026%20Q44.5%2018.5%2032%2018.5%20Q19.5%2018.5%2015.5%2026%20Z%22%20fill%3D%22%235a3a22%22%2F%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Cpath%20d%3D%22M18.5%2033%20Q32%2054.5%2045.5%2033%20Q32%2043%2018.5%2033%20Z%22%20fill%3D%22%235a3a22%22%2F%3E%3Cpath%20d%3D%22M27%2038%20Q32%2042.5%2037%2038%22%20stroke%3D%22%237a2e2e%22%20stroke-width%3D%221.7%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E | Martin | Martin | 1 | 0 | 0 | 0 | 5 | 3 | true | person |
+| Clara | individual | 3 | — | — | false | — | — | Clara Miller | world:bremen-musician-town | data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bface%26quot%3B%3A%7B%26quot%3Bage%26quot%3B%3A%26quot%3Badult%26quot%3B%2C%26quot%3Bhair%26quot%3B%3A%26quot%3Bbun%26quot%3B%2C%26quot%3BhairColor%26quot%3B%3A%26quot%3B%238a5a2b%26quot%3B%2C%26quot%3Bskin%26quot%3B%3A%26quot%3B%23f6d3b3%26quot%3B%2C%26quot%3Bshirt%26quot%3B%3A%26quot%3B%23b65b8a%26quot%3B%7D%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23e2f1df%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2210.5%22%20r%3D%226%22%20fill%3D%22%238a5a2b%22%2F%3E%3Cpath%20d%3D%22M6%2064%20Q8%2050.5%2026%2047.5%20L38%2047.5%20Q56%2050.5%2058%2064%20Z%22%20fill%3D%22%23b65b8a%22%2F%3E%3Crect%20x%3D%2227.5%22%20y%3D%2240.5%22%20width%3D%229%22%20height%3D%229%22%20rx%3D%223%22%20fill%3D%22%23f6d3b3%22%2F%3E%3Ccircle%20cx%3D%2215.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23f6d3b3%22%2F%3E%3Ccircle%20cx%3D%2248.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23f6d3b3%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2229%22%20r%3D%2216.5%22%20fill%3D%22%23f6d3b3%22%2F%3E%3Cpath%20d%3D%22M15.5%2026%20Q15.5%209.5%2032%2010.5%20Q48.5%209.5%2048.5%2026%20Q44.5%2018.5%2032%2018.5%20Q19.5%2018.5%2015.5%2026%20Z%22%20fill%3D%22%238a5a2b%22%2F%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Cpath%20d%3D%22M27%2038%20Q32%2042.5%2037%2038%22%20stroke%3D%22%237a2e2e%22%20stroke-width%3D%221.7%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E | Clara | Clara | 0 | 0 | 0 | 0 | 3 | 1 | true | person |
 
 _ƒ kennzeichnet eine berechnete Spalte._
 
@@ -173,9 +174,9 @@ _ƒ kennzeichnet eine berechnete Spalte._
 
 | Display Name | Page | Image | Sort Order | Name ƒ |
 |---|---|---|---|---|
-| Otto Miller | town:bremen-musician-town | data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bface%26quot%3B%3A%7B%26quot%3Bage%26quot%3B%3A%26quot%3Belder%26quot%3B%2C%26quot%3Bhair%26quot%3B%3A%26quot%3Bbald%26quot%3B%2C%26quot%3Bskin%26quot%3B%3A%26quot%3B%23f2c7a5%26quot%3B%2C%26quot%3Bshirt%26quot%3B%3A%26quot%3B%236b7a5a%26quot%3B%2C%26quot%3Bglasses%26quot%3B%3Atrue%7D%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23f6e7db%22%2F%3E%3Cpath%20d%3D%22M6%2064%20Q8%2050.5%2026%2047.5%20L38%2047.5%20Q56%2050.5%2058%2064%20Z%22%20fill%3D%22%236b7a5a%22%2F%3E%3Crect%20x%3D%2227.5%22%20y%3D%2240.5%22%20width%3D%229%22%20height%3D%229%22%20rx%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2215.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2248.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2229%22%20r%3D%2216.5%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Cpath%20d%3D%22M15.5%2029%20Q12.5%2021%2018.5%2019%20L18.5%2031%20Z%20M48.5%2029%20Q51.5%2021%2045.5%2019%20L45.5%2031%20Z%22%20fill%3D%22%23c9c9cf%22%2F%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Cpath%20d%3D%22M21%2024.5%20h8%20M35%2024.5%20h8%22%20stroke%3D%22%23c9c9cf%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M22%2034.5%20q2%201.4%204%200%20M38%2034.5%20q2%201.4%204%200%22%20stroke%3D%22%2300000033%22%20stroke-width%3D%221%22%20fill%3D%22none%22%2F%3E%3Cpath%20d%3D%22M27%2038%20Q32%2042.5%2037%2038%22%20stroke%3D%22%237a2e2e%22%20stroke-width%3D%221.7%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%232b2b33%22%20stroke-width%3D%221.3%22%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2230%22%20r%3D%224.6%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2230%22%20r%3D%224.6%22%2F%3E%3Cpath%20d%3D%22M30.1%2030%20h3.8%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E | 1 | Otto Miller |
-| Martin Miller | town:bremen-musician-town | data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bface%26quot%3B%3A%7B%26quot%3Bage%26quot%3B%3A%26quot%3Badult%26quot%3B%2C%26quot%3Bhair%26quot%3B%3A%26quot%3Bshort%26quot%3B%2C%26quot%3BhairColor%26quot%3B%3A%26quot%3B%235a3a22%26quot%3B%2C%26quot%3Bskin%26quot%3B%3A%26quot%3B%23f2c7a5%26quot%3B%2C%26quot%3Bshirt%26quot%3B%3A%26quot%3B%233b6fb6%26quot%3B%2C%26quot%3Bbeard%26quot%3B%3Atrue%7D%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23e2f1df%22%2F%3E%3Cpath%20d%3D%22M6%2064%20Q8%2050.5%2026%2047.5%20L38%2047.5%20Q56%2050.5%2058%2064%20Z%22%20fill%3D%22%233b6fb6%22%2F%3E%3Crect%20x%3D%2227.5%22%20y%3D%2240.5%22%20width%3D%229%22%20height%3D%229%22%20rx%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2215.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2248.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2229%22%20r%3D%2216.5%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Cpath%20d%3D%22M15.5%2026%20Q15.5%209.5%2032%2010.5%20Q48.5%209.5%2048.5%2026%20Q44.5%2018.5%2032%2018.5%20Q19.5%2018.5%2015.5%2026%20Z%22%20fill%3D%22%235a3a22%22%2F%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Cpath%20d%3D%22M18.5%2033%20Q32%2054.5%2045.5%2033%20Q32%2043%2018.5%2033%20Z%22%20fill%3D%22%235a3a22%22%2F%3E%3Cpath%20d%3D%22M27%2038%20Q32%2042.5%2037%2038%22%20stroke%3D%22%237a2e2e%22%20stroke-width%3D%221.7%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E | 2 | Martin Miller |
-| Clara Miller | town:bremen-musician-town | data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bface%26quot%3B%3A%7B%26quot%3Bage%26quot%3B%3A%26quot%3Badult%26quot%3B%2C%26quot%3Bhair%26quot%3B%3A%26quot%3Bbun%26quot%3B%2C%26quot%3BhairColor%26quot%3B%3A%26quot%3B%238a5a2b%26quot%3B%2C%26quot%3Bskin%26quot%3B%3A%26quot%3B%23f6d3b3%26quot%3B%2C%26quot%3Bshirt%26quot%3B%3A%26quot%3B%23b65b8a%26quot%3B%7D%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23e2f1df%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2210.5%22%20r%3D%226%22%20fill%3D%22%238a5a2b%22%2F%3E%3Cpath%20d%3D%22M6%2064%20Q8%2050.5%2026%2047.5%20L38%2047.5%20Q56%2050.5%2058%2064%20Z%22%20fill%3D%22%23b65b8a%22%2F%3E%3Crect%20x%3D%2227.5%22%20y%3D%2240.5%22%20width%3D%229%22%20height%3D%229%22%20rx%3D%223%22%20fill%3D%22%23f6d3b3%22%2F%3E%3Ccircle%20cx%3D%2215.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23f6d3b3%22%2F%3E%3Ccircle%20cx%3D%2248.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23f6d3b3%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2229%22%20r%3D%2216.5%22%20fill%3D%22%23f6d3b3%22%2F%3E%3Cpath%20d%3D%22M15.5%2026%20Q15.5%209.5%2032%2010.5%20Q48.5%209.5%2048.5%2026%20Q44.5%2018.5%2032%2018.5%20Q19.5%2018.5%2015.5%2026%20Z%22%20fill%3D%22%238a5a2b%22%2F%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Cpath%20d%3D%22M27%2038%20Q32%2042.5%2037%2038%22%20stroke%3D%22%237a2e2e%22%20stroke-width%3D%221.7%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E | 3 | Clara Miller |
+| Otto Miller | world:bremen-musician-town | data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bface%26quot%3B%3A%7B%26quot%3Bage%26quot%3B%3A%26quot%3Belder%26quot%3B%2C%26quot%3Bhair%26quot%3B%3A%26quot%3Bbald%26quot%3B%2C%26quot%3Bskin%26quot%3B%3A%26quot%3B%23f2c7a5%26quot%3B%2C%26quot%3Bshirt%26quot%3B%3A%26quot%3B%236b7a5a%26quot%3B%2C%26quot%3Bglasses%26quot%3B%3Atrue%7D%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23f6e7db%22%2F%3E%3Cpath%20d%3D%22M6%2064%20Q8%2050.5%2026%2047.5%20L38%2047.5%20Q56%2050.5%2058%2064%20Z%22%20fill%3D%22%236b7a5a%22%2F%3E%3Crect%20x%3D%2227.5%22%20y%3D%2240.5%22%20width%3D%229%22%20height%3D%229%22%20rx%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2215.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2248.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2229%22%20r%3D%2216.5%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Cpath%20d%3D%22M15.5%2029%20Q12.5%2021%2018.5%2019%20L18.5%2031%20Z%20M48.5%2029%20Q51.5%2021%2045.5%2019%20L45.5%2031%20Z%22%20fill%3D%22%23c9c9cf%22%2F%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Cpath%20d%3D%22M21%2024.5%20h8%20M35%2024.5%20h8%22%20stroke%3D%22%23c9c9cf%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M22%2034.5%20q2%201.4%204%200%20M38%2034.5%20q2%201.4%204%200%22%20stroke%3D%22%2300000033%22%20stroke-width%3D%221%22%20fill%3D%22none%22%2F%3E%3Cpath%20d%3D%22M27%2038%20Q32%2042.5%2037%2038%22%20stroke%3D%22%237a2e2e%22%20stroke-width%3D%221.7%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%232b2b33%22%20stroke-width%3D%221.3%22%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2230%22%20r%3D%224.6%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2230%22%20r%3D%224.6%22%2F%3E%3Cpath%20d%3D%22M30.1%2030%20h3.8%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E | 1 | Otto Miller |
+| Martin Miller | world:bremen-musician-town | data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bface%26quot%3B%3A%7B%26quot%3Bage%26quot%3B%3A%26quot%3Badult%26quot%3B%2C%26quot%3Bhair%26quot%3B%3A%26quot%3Bshort%26quot%3B%2C%26quot%3BhairColor%26quot%3B%3A%26quot%3B%235a3a22%26quot%3B%2C%26quot%3Bskin%26quot%3B%3A%26quot%3B%23f2c7a5%26quot%3B%2C%26quot%3Bshirt%26quot%3B%3A%26quot%3B%233b6fb6%26quot%3B%2C%26quot%3Bbeard%26quot%3B%3Atrue%7D%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23e2f1df%22%2F%3E%3Cpath%20d%3D%22M6%2064%20Q8%2050.5%2026%2047.5%20L38%2047.5%20Q56%2050.5%2058%2064%20Z%22%20fill%3D%22%233b6fb6%22%2F%3E%3Crect%20x%3D%2227.5%22%20y%3D%2240.5%22%20width%3D%229%22%20height%3D%229%22%20rx%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2215.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2248.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2229%22%20r%3D%2216.5%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Cpath%20d%3D%22M15.5%2026%20Q15.5%209.5%2032%2010.5%20Q48.5%209.5%2048.5%2026%20Q44.5%2018.5%2032%2018.5%20Q19.5%2018.5%2015.5%2026%20Z%22%20fill%3D%22%235a3a22%22%2F%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Cpath%20d%3D%22M18.5%2033%20Q32%2054.5%2045.5%2033%20Q32%2043%2018.5%2033%20Z%22%20fill%3D%22%235a3a22%22%2F%3E%3Cpath%20d%3D%22M27%2038%20Q32%2042.5%2037%2038%22%20stroke%3D%22%237a2e2e%22%20stroke-width%3D%221.7%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E | 2 | Martin Miller |
+| Clara Miller | world:bremen-musician-town | data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bface%26quot%3B%3A%7B%26quot%3Bage%26quot%3B%3A%26quot%3Badult%26quot%3B%2C%26quot%3Bhair%26quot%3B%3A%26quot%3Bbun%26quot%3B%2C%26quot%3BhairColor%26quot%3B%3A%26quot%3B%238a5a2b%26quot%3B%2C%26quot%3Bskin%26quot%3B%3A%26quot%3B%23f6d3b3%26quot%3B%2C%26quot%3Bshirt%26quot%3B%3A%26quot%3B%23b65b8a%26quot%3B%7D%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23e2f1df%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2210.5%22%20r%3D%226%22%20fill%3D%22%238a5a2b%22%2F%3E%3Cpath%20d%3D%22M6%2064%20Q8%2050.5%2026%2047.5%20L38%2047.5%20Q56%2050.5%2058%2064%20Z%22%20fill%3D%22%23b65b8a%22%2F%3E%3Crect%20x%3D%2227.5%22%20y%3D%2240.5%22%20width%3D%229%22%20height%3D%229%22%20rx%3D%223%22%20fill%3D%22%23f6d3b3%22%2F%3E%3Ccircle%20cx%3D%2215.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23f6d3b3%22%2F%3E%3Ccircle%20cx%3D%2248.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23f6d3b3%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2229%22%20r%3D%2216.5%22%20fill%3D%22%23f6d3b3%22%2F%3E%3Cpath%20d%3D%22M15.5%2026%20Q15.5%209.5%2032%2010.5%20Q48.5%209.5%2048.5%2026%20Q44.5%2018.5%2032%2018.5%20Q19.5%2018.5%2015.5%2026%20Z%22%20fill%3D%22%238a5a2b%22%2F%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Cpath%20d%3D%22M27%2038%20Q32%2042.5%2037%2038%22%20stroke%3D%22%237a2e2e%22%20stroke-width%3D%221.7%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E | 3 | Clara Miller |
 
 _ƒ kennzeichnet eine berechnete Spalte._
 
@@ -206,15 +207,15 @@ _ƒ kennzeichnet eine berechnete Spalte._
 | Label | Ein definiertes Attribut. | _The property's wording on the page._ |
 | Property Kind | Ein definiertes Attribut. | _'object' links two things, 'datatype' links a thing to a value, 'type' states class membership._ |
 | Datatype | Ein definiertes Attribut. | _The value's XML Schema datatype for a datatype property; blank otherwise._ |
-| Is User Addable | Wahr, wenn eine leere Zeichenkette. | _Offered in the page's Add fact form._ |
-| Has One Current Value | Wahr, wenn eine leere Zeichenkette. | _The page keeps one current value per person: switching a value on replaces the earlier one._ |
-| Is Symmetric | Wahr, wenn eine leere Zeichenkette. | _The symmetric rule makes this link true in both directions._ |
-| Is Transitive | Wahr, wenn eine leere Zeichenkette. | _The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty)._ |
-| Is Out of Ontology | Wahr, wenn eine leere Zeichenkette. | _The property has been taken out of this town's ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in._ |
-| Is Carried | Wahr, wenn eine leere Zeichenkette. | _A kind of fact a town brought with it that the platform does not model: no rule, no table of the town model and no drawing of the street is about it. It arrives out of the town's ontology (IsOutOfOntology) with its facts kept, can be switched in like any other, and goes out again with the town when the town is exported. Blank or false for a kind of fact the platform has._ |
-| Pick Group | Ein definiertes Attribut. | _The group of the town's pop-up this property is listed under (the town's PickGroups table; a property an AI adds leaves it blank and is listed under Other)._ |
+| Is User Addable | Ein definiertes Attribut. | _Offered in the page's Add fact form._ |
+| Has One Current Value | Ein definiertes Attribut. | _The page keeps one current value per person: switching a value on replaces the earlier one._ |
+| Is Symmetric | Ein definiertes Attribut. | _The symmetric rule makes this link true in both directions._ |
+| Is Transitive | Ein definiertes Attribut. | _The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty)._ |
+| Is Out of Ontology | Ein definiertes Attribut. | _The property has been taken out of this world's ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in._ |
+| Is Carried | Ein definiertes Attribut. | _A kind of fact a world brought with it that the platform does not model: no rule, no table of the world model and no drawing of the street is about it. It arrives out of the world's ontology (IsOutOfOntology) with its facts kept, can be switched in like any other, and goes out again with the world when the world is exported. Blank or false for a kind of fact the platform has._ |
+| Pick Group | Ein definiertes Attribut. | _The group of the world's pop-up this property is listed under (the world's PickGroups table; a property an AI adds leaves it blank and is listed under Other)._ |
 | Inverse Wording | Ein definiertes Attribut. | _How a fact of this property reads from its object's side (attends: is attended by), for a card that lists who points at it; blank when the page does not list it from that side._ |
-| Lineage | Ein definiertes Attribut. | _For the town's graph: above when the subject of a stated fact of this property stands a generation above its object (is parent of), below when it stands a generation under it (is child of); blank for a property that says nothing about generations._ |
+| Lineage | Ein definiertes Attribut. | _For the world's graph: above when the subject of a stated fact of this property stands a generation above its object (is parent of), below when it stands a generation under it (is child of); blank for a property that says nothing about generations._ |
 | Domain Class | Ein definiertes Attribut. | _The class the domain rule gives this property's subject._ |
 | Range Class | Ein definiertes Attribut. | _The class the range rule gives this property's object._ |
 | Sort Order | Ein definiertes Attribut. | _Position in the Add fact form's property list._ |
@@ -223,17 +224,18 @@ _ƒ kennzeichnet eine berechnete Spalte._
 | Input Name | Ein definiertes Attribut. | _How the integer check names this property's value, as in 'for grade level'._ |
 | Record Kind | Ein definiertes Attribut. | _The word the current-record summary uses for this property's values: role, grade or school._ |
 | Record Order | Ein definiertes Attribut. | _Position of this property in the current-record summary._ |
-| Value Formula | Ein definiertes Attribut. | _A derived value: the formula that works out an individual's value of this property, in the ontology's own names: {{a value}} of the individual itself, {{a link.a value}} at the other end of one of its links, SUM, MIN, MAX({{a link.a value}}), COUNT({{a link}}), and NOW(), the world's own clock. Blank for a property whose values are stated. The platform writes it as the formulas of the town's tables (rulebook-to-ontology, reasoning.py) and carries it in OWL as erb:valueFormula; nobody states a value of it._ |
+| Value Formula | Ein definiertes Attribut. | _A derived value: the formula that works out an individual's value of this property, in the ontology's own names: {{a value}} of the individual itself, {{a link.a value}} at the other end of one of its links, SUM, MIN, MAX({{a link.a value}}), COUNT({{a link}}), and NOW(), the world's own clock. Blank for a property whose values are stated. The platform writes it as the formulas of the world's tables (rulebook-to-ontology, reasoning.py) and carries it in OWL as erb:valueFormula; nobody states a value of it._ |
+| Is a Working | Ein definiertes Attribut. | _True for a helper value that only the world's own arithmetic reads (a unit a ride adds up, a seconds count another formula builds on): a person reading an individual's card does not need it, so the card folds it behind its "another kind of fact" row. The Dashboard and the tables still hold and show every value._ |
 | Name | Entspricht Label. | _Order 1. The property's wording._ |
 
 <details open>
 <summary>Beispieldaten</summary>
 
-| Label | Property Kind | Datatype | Is User Addable | Has One Current Value | Is Symmetric | Is Transitive | Is Out of Ontology | Is Carried | Pick Group | Inverse Wording | Lineage | Sort Order | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Value Formula | Name ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| is parent of | object | — | true | false | false | false | false | false | family | — | above | 1 | — | — | — | — | — | — | is parent of |
-| is child of | object | — | true | false | false | false | false | false | family | — | below | 2 | — | — | — | — | — | — | is child of |
-| is spouse of | object | — | true | false | true | false | false | false | family | — | — | 3 | — | — | — | — | — | — | is spouse of |
+| Label | Property Kind | Datatype | Is User Addable | Has One Current Value | Is Symmetric | Is Transitive | Is Out of Ontology | Is Carried | Pick Group | Inverse Wording | Lineage | Sort Order | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Value Formula | Is a Working | Name ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| is parent of | object | — | true | false | false | false | false | false | family | — | above | 1 | — | — | — | — | — | — | — | is parent of |
+| is child of | object | — | true | false | false | false | false | false | family | — | below | 2 | — | — | — | — | — | — | — | is child of |
+| is spouse of | object | — | true | false | true | false | false | false | family | — | — | 3 | — | — | — | — | — | — | — | is spouse of |
 
 _ƒ kennzeichnet eine berechnete Spalte._
 
@@ -241,22 +243,23 @@ _ƒ kennzeichnet eine berechnete Spalte._
 
 | Begriff | Beschreibung | Erläuternder Kommentar |
 |------|-------------|-------------------|
-| **Property Axiom** | Axioms that relate one property to others, as OWL states them: an inverse (owl:inverseOf), a subproperty (rdfs:subPropertyOf), a two-link chain (owl:propertyChainAxiom) or a disjoint pair (owl:propertyDisjointWith). Property is the axiom's subject, as OWL writes it. The candidate generator reads these rows. | — |
+| **Property Axiom** | Axioms that relate one property to others, as OWL states them: an inverse (owl:inverseOf), a subproperty (rdfs:subPropertyOf), a two-link chain (owl:propertyChainAxiom), which may go through a class (Through), or a disjoint pair (owl:propertyDisjointWith). Property is the axiom's subject, as OWL writes it. The candidate generator reads these rows. | — |
 | Kind | Ein definiertes Attribut. | _inverse, subproperty, chain or disjoint._ |
 | Property | Ein definiertes Attribut. | _The property the axiom is about: the one inverted, the narrower one of a subproperty, the one a chain derives, or the first of a disjoint pair._ |
 | First | Ein definiertes Attribut. | _The inverse property, the broader property a subproperty implies, the chain's first link, or the other property of a disjoint pair._ |
 | Second | Ein definiertes Attribut. | _The chain's second link._ |
-| Is Carried | Wahr, wenn eine leere Zeichenkette. | _TRUE for an axiom the town wrote itself (through the conversation, a page or its town file): it is written into the town's file. Blank for the platform's own axioms._ |
+| Through | Ein definiertes Attribut. | _Of a chain: the class it goes through, blank for none. The chain holds only where the individual between its two links is a member of this class (OWL: the middle link is the class's own property of being itself, owl:hasSelf). The Family Fair's is riding is has turn, then is a turn on, through the class of turns that are on the ride. The class may be one the world only defines (a ClassDefinitions row), so it is not a link to Things._ |
+| Is Carried | Ein definiertes Attribut. | _TRUE for an axiom the world wrote itself (through the conversation, a page or its world file): it is written into the world's file. Blank for the platform's own axioms._ |
 | Name | Entspricht Property Axiom ID. | _Order 1. The axiom's key._ |
 
 <details open>
 <summary>Beispieldaten</summary>
 
-| Is Carried | Name ƒ |
-|---|---|
-| — | inverse:isParentOf |
-| — | disjoint:isParentOf~isSpouseOf |
-| — | inverse:isChildOf |
+| Through | Is Carried | Name ƒ |
+|---|---|---|
+| — | — | inverse:isParentOf |
+| — | — | disjoint:isParentOf~isSpouseOf |
+| — | — | inverse:isChildOf |
 
 _ƒ kennzeichnet eine berechnete Spalte._
 
@@ -264,27 +267,27 @@ _ƒ kennzeichnet eine berechnete Spalte._
 
 | Begriff | Beschreibung | Erläuternder Kommentar |
 |------|-------------|-------------------|
-| **Class Definition** | Classes that are defined, never stated: who is one follows from other facts (a big school is a school with at least so many students who attend it). A row has what OWL's owl:equivalentClass has, the classes it is the intersection of and at most one restriction of one property (a value, some value of a class, a least number), and three things OWL cannot say: MinCountFrom names the setting that holds the number, MaxCount with IsClosedWorld counts over the facts in hand (a school nobody attends), and CompareValue, CompareOp and CompareToValue compare a value of the member with a value of what the property links it to (too short to ride: riding a ride whose minimum height is more than one's height). The platform writes each row as a formula of the town's tables (the build step towntables: ontology-to-rulebook with reasoning). A town may write a definition of its own or change one of these (IsCarried): the conversation and a page do it as a row, and the platform computes the town with it before it is kept. No page and no engine holds a definition anywhere else. | — |
+| **Class Definition** | Classes that are defined, never stated: who is one follows from other facts (a big school is a school with at least so many students who attend it). A row has what OWL's owl:equivalentClass has, the classes it is the intersection of and at most one restriction of one property (a value, some value of a class, a least number), and three things OWL cannot say: MinCountFrom names the setting that holds the number, MaxCount with IsClosedWorld counts over the facts in hand (a school nobody attends), and CompareValue, CompareOp and CompareToValue compare a value of the member with a value of what the property links it to (too short to ride: riding a ride whose minimum height is more than one's height). The platform writes each row as a formula of the world's tables (the build step worldtables: ontology-to-rulebook with reasoning). A world may write a definition of its own or change one of these (IsCarried): the conversation and a page do it as a row, and the platform computes the world with it before it is kept. No page and no engine holds a definition anywhere else. | — |
 | Label | Ein definiertes Attribut. | _The class in words._ |
 | Meaning | Ein definiertes Attribut. | _What makes somebody or something one, in a sentence._ |
 | Intersection of | Ein definiertes Attribut. | _The classes a member must be of, comma-separated; with the restriction below, if the row has one._ |
 | On Property | Ein definiertes Attribut. | _The property the restriction is about._ |
-| On Inverse | Wahr, wenn eine leere Zeichenkette. | _TRUE when the property is read backwards: the facts that link TO the member (who attends it), not the member's own._ |
+| On Inverse | Ein definiertes Attribut. | _TRUE when the property is read backwards: the facts that link TO the member (who attends it), not the member's own._ |
 | Has Value | Ein definiertes Attribut. | _The restriction is a value: the member has this individual, or this literal, as the property's value._ |
 | Some Values From | Ein definiertes Attribut. | _The restriction is some value of a class: the member has the property to at least one member of this class (which may be a defined class)._ |
 | Min Count | Ein definiertes Attribut. | _The restriction is a least number: the member has the property to at least this many._ |
-| Min Count From | Ein definiertes Attribut. | _The least number as a setting: Table.Field, the field of a one-row table that holds it (Graphs.BigSchoolMinSize). The town's tables get a setting of the same name, so the number is a row and changing it changes no formula._ |
+| Min Count From | Ein definiertes Attribut. | _The least number as a setting: Table.Field, the field of a one-row table that holds it (Graphs.BigSchoolMinSize). The world's tables get a setting of the same name, so the number is a row and changing it changes no formula._ |
 | On Class | Ein definiertes Attribut. | _With a least or a most number: only the property's values that are of this class are counted._ |
 | Max Count | Ein definiertes Attribut. | _A most number, counted over the facts in hand (0: nobody). In an open world a low count concludes nothing, so a row that says this says IsClosedWorld too, and is never written as OWL._ |
-| Is Closed World | Wahr, wenn eine leere Zeichenkette. | _TRUE when the definition counts over the facts in hand, as a database does: absence is taken to mean there is none._ |
+| Is Closed World | Ein definiertes Attribut. | _TRUE when the definition counts over the facts in hand, as a database does: absence is taken to mean there is none._ |
 | Compare Value | Ein definiertes Attribut. | _A comparison of two values, with CompareOp and CompareToValue: the value property of the MEMBER that is compared (heightCm). A member has the property (OnProperty, read backwards with OnInverse) to something whose CompareToValue its CompareValue stands in CompareOp to. A blank value on either end never makes a member: an unknown height is not too short. OWL cannot compare two individuals' values, so a row that compares is never written as OWL._ |
 | Compare Op | Ein definiertes Attribut. | _How the member's CompareValue must compare with the other end's CompareToValue: <, <=, > or >= (too short to ride: heightCm < minHeight)._ |
 | Compare to Value | Ein definiertes Attribut. | _The value property of what the property links the member to that the member's CompareValue is compared with (minHeight)._ |
-| Not in | Ein definiertes Attribut. | _The classes a member must NOT be of, comma-separated, as the town concludes them over the facts in hand (on the ride: still riding and none of TooShortToRide, TooTallToRide, NoStartTime). A closed-world reading (an open world concludes no absence), so a row that says this says IsClosedWorld too, and something a member IS (IntersectionOf or OnProperty); it is never written as OWL._ |
+| Not in | Ein definiertes Attribut. | _The classes a member must NOT be of, comma-separated, as the world concludes them over the facts in hand (on the ride: still riding and none of TooShortToRide, TooTallToRide, NoStartTime). A closed-world reading (an open world concludes no absence), so a row that says this says IsClosedWorld too, and something a member IS (IntersectionOf or OnProperty); it is never written as OWL._ |
 | Switch Field | Ein definiertes Attribut. | _The field of the one Graphs row that says whether the pages show this class (BigSchoolIsOn). The class is computed from the facts whatever the switch says; only the pages read the switch. Blank: always shown._ |
 | Badge | Ein definiertes Attribut. | _The marker somebody or something of this class wears on the graph and on the street (big, bus, empty); blank for none._ |
-| Pick Group | Ein definiertes Attribut. | _The group of the town's panel this class is listed under (PickGroups); blank is listed under Other._ |
-| Is Carried | Wahr, wenn eine leere Zeichenkette. | _TRUE for a definition the town wrote or changed itself (through the conversation, a page or its town file): it is the town's own, kept in its versions and written into its town file, and it wins over the platform's definition of the same name. Blank for the platform's own definitions, which every town is laid with as the build has them._ |
+| Pick Group | Ein definiertes Attribut. | _The group of the world's panel this class is listed under (PickGroups); blank is listed under Other._ |
+| Is Carried | Ein definiertes Attribut. | _TRUE for a definition the world wrote or changed itself (through the conversation, a page or its world file): it is the world's own, kept in its versions and written into its world file, and it wins over the platform's definition of the same name. Blank for the platform's own definitions, which every world is laid with as the build has them._ |
 | Sort Order | Ein definiertes Attribut. | _The order the definitions are listed in._ |
 | Name | Entspricht Class Definition ID. | _Order 1. The definition's key._ |
 
@@ -293,9 +296,9 @@ _ƒ kennzeichnet eine berechnete Spalte._
 
 | Label | Meaning | Intersection of | On Inverse | Has Value | Some Values From | Min Count | Min Count From | On Class | Max Count | Is Closed World | Compare Value | Compare Op | Compare to Value | Not in | Switch Field | Badge | Pick Group | Is Carried | Sort Order | Name ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Big school | A school that at least so many students attend; how many is the town's setting. | School | true | — | — | — | Graphs.BigSchoolMinSize | Student | — | — | — | — | — | — | BigSchoolIsOn | big | school | — | 1 | BigSchool |
+| Big school | A school that at least so many students attend; how many is the world's setting. | School | true | — | — | — | Graphs.BigSchoolMinSize | Student | — | — | — | — | — | — | BigSchoolIsOn | big | school | — | 1 | BigSchool |
 | At a big school | Somebody who attends a big school. | — | — | — | BigSchool | — | — | — | — | — | — | — | — | — | BigSchoolStudentIsOn | bus | school | — | 2 | BigSchoolStudent |
-| Empty building | A building nobody attends, as far as the town's facts say. A school is a building. | Building | true | — | — | — | — | — | 0 | true | — | — | — | — | EmptyBuildingIsOn | empty | school | — | 3 | EmptyBuilding |
+| Empty building | A building nobody attends, as far as the world's facts say. A school is a building. | Building | true | — | — | — | — | — | 0 | true | — | — | — | — | EmptyBuildingIsOn | empty | school | — | 3 | EmptyBuilding |
 
 _ƒ kennzeichnet eine berechnete Spalte._
 
@@ -303,7 +306,7 @@ _ƒ kennzeichnet eine berechnete Spalte._
 
 | Begriff | Beschreibung | Erläuternder Kommentar |
 |------|-------------|-------------------|
-| **Pick Group** | The groups of the town's panel: the stories its picks (links, rules, classes the town works out) are listed under. A property, a rule and a defined class each name their group (PickGroup). | — |
+| **Pick Group** | The groups of the world's panel: the stories its picks (links, rules, classes the world works out) are listed under. A property, a rule and a defined class each name their group (PickGroup). | — |
 | Label | Ein definiertes Attribut. | _How the panel words the group._ |
 | Description | Ein definiertes Attribut. | _What the group is about, in plain words: the hover over its heading._ |
 | Sort Order | Ein definiertes Attribut. | _Position of the group in the panel._ |
@@ -316,7 +319,7 @@ _ƒ kennzeichnet eine berechnete Spalte._
 |---|---|---|---|
 | Family | Who is whose: parents, children, spouses, and what follows down the generations. | 1 | Family |
 | Friends and siblings | Links that hold both ways: who plays with whom, who fights whom. | 2 | Friends and siblings |
-| School | Who attends where, what that makes somebody (a Student) and somewhere (a School), and what a school is that the town works out. | 3 | School |
+| School | Who attends where, what that makes somebody (a Student) and somewhere (a School), and what a school is that the world works out. | 3 | School |
 
 _ƒ kennzeichnet eine berechnete Spalte._
 
@@ -324,11 +327,11 @@ _ƒ kennzeichnet eine berechnete Spalte._
 
 | Begriff | Beschreibung | Erläuternder Kommentar |
 |------|-------------|-------------------|
-| **Pick Link** | How the picks of the town's panel are connected where no axiom says it: a rule produces a class, a defined class counts a relationship, reads another class or a setting, or needs a rule. Ticking a pick switches on what it needs. | — |
+| **Pick Link** | How the picks of the world's panel are connected where no axiom says it: a rule produces a class, a defined class counts a relationship, reads another class or a setting, or needs a rule. Ticking a pick switches on what it needs. | — |
 | From Pick | Ein definiertes Attribut. | _A rule (rule:<RuleId>), a defined class (class:<ClassDefinitionId>), a property (its PropertyId) or a class name._ |
 | Relation | Ein definiertes Attribut. | _produces (a rule makes a class), reads (a class reads another class or a setting), counts (a class counts the facts of a relationship), needs (it cannot work without the other)._ |
 | To Pick | Ein definiertes Attribut. | _The other end, named the same way; a setting is setting:<the field of the Graphs row>._ |
-| Is Required | Wahr, wenn eine leere Zeichenkette. | _TRUE when the first cannot work without the second: ticking the first switches the second on, and the second is locked while the first is ticked._ |
+| Is Required | Ein definiertes Attribut. | _TRUE when the first cannot work without the second: ticking the first switches the second on, and the second is locked while the first is ticked._ |
 | Name | Entspricht Pick Link ID. | _Order 1. The connection's key._ |
 
 <details open>
@@ -352,10 +355,10 @@ _ƒ kennzeichnet eine berechnete Spalte._
 | Property | Ein definiertes Attribut. | _How the subject connects to the object._ |
 | Object Thing | Ein definiertes Attribut. | _The related thing, for an object or type property._ |
 | Object Value | Ein definiertes Attribut. | _The literal value, for a datatype property._ |
-| Is Listed | Wahr, wenn eine leere Zeichenkette. | _Shown in the page's fact list._ |
-| Is Built in | Wahr, wenn eine leere Zeichenkette. | _One of the page's teaching facts; the reader cannot remove it._ |
-| Is Detail | Wahr, wenn eine leere Zeichenkette. | _One of Donny's detail facts that Show Donny's details switches on._ |
-| Is Stated | Wahr, wenn eine leere Zeichenkette. | _The fact's checkbox._ |
+| Is Listed | Ein definiertes Attribut. | _Shown in the page's fact list._ |
+| Is Built in | Ein definiertes Attribut. | _One of the page's teaching facts; the reader cannot remove it._ |
+| Is Detail | Ein definiertes Attribut. | _One of Donny's detail facts that Show Donny's details switches on._ |
+| Is Stated | Ein definiertes Attribut. | _The fact's checkbox._ |
 | Activation Seq | Ein definiertes Attribut. | _When the fact was last switched on, as a running number; decides which value is current._ |
 | Sort Order | Ein definiertes Attribut. | _Position in the fact list; candidates follow the listed facts._ |
 | Subject Label | Aus dem zugehörigen Subject übernommen. | _Order 1. The subject's name._ |
@@ -600,13 +603,13 @@ _ƒ kennzeichnet eine berechnete Spalte._
 | Note | Ein definiertes Attribut. | _The note shown under the buttons after this one is pressed; blank clears it._ |
 | Sort Order | Ein definiertes Attribut. | _Position among the buttons._ |
 | Button Group | Ein definiertes Attribut. | _'subject' for the two imagined changes, 'facts' for the buttons under the fact list._ |
-| Is Primary | Wahr, wenn eine leere Zeichenkette. | _Drawn as the filled button._ |
+| Is Primary | Ein definiertes Attribut. | _Drawn as the filled button._ |
 | Fact Baseline | Ein definiertes Attribut. | _What happens to every listed fact first: keep, built-in (teaching facts on, others off), built-in-detail, all-off, activate-all (each switched on in list order), or next (the next fact on)._ |
 | Layout | Ein definiertes Attribut. | _The node layout the graph returns to; blank keeps the current positions._ |
-| Clears Selection | Wahr, wenn eine leere Zeichenkette. | _Clears the selected node or line._ |
-| Clears Form Message | Wahr, wenn eine leere Zeichenkette. | _Clears the Add fact form's message._ |
-| Everyone Leaves | Wahr, wenn eine leere Zeichenkette. | _Every individual leaves the town when this scenario runs (the whole cast, as Leave town did); their facts go with them. Undo brings them back._ |
-| Picks Default | Wahr, wenn eine leere Zeichenkette. | _For a template (ButtonGroup reset): whether a pick (a relationship, a rule or a defined class) with no ScenarioPicks row is on or off in it. Blank: the template does not touch the picks. A template lists only what differs from its default, so a relationship added later is in the full town and out of the others without anybody editing the others._ |
+| Clears Selection | Ein definiertes Attribut. | _Clears the selected node or line._ |
+| Clears Form Message | Ein definiertes Attribut. | _Clears the Add fact form's message._ |
+| Everyone Leaves | Ein definiertes Attribut. | _Every individual leaves the world when this scenario runs (the whole cast, as Leave world did); their facts go with them. Undo brings them back._ |
+| Picks Default | Ein definiertes Attribut. | _For a template (ButtonGroup reset): whether a pick (a relationship, a rule or a defined class) with no ScenarioPicks row is on or off in it. Blank: the template does not touch the picks. A template lists only what differs from its default, so a relationship added later is in the full world and out of the others without anybody editing the others._ |
 | Name | Entspricht Label. | _Order 1. The button's text._ |
 | Graph Has Facts to Add | Wahr, wenn der zugehörige Graph des Scenario hat einen Facts to Add. | _Order 7. Whether a listed fact can still be added._ |
 | Is Available | Wahr, wenn mindestens eines des Folgenden gilt: die Fact Baseline nicht „next“ ist oder das Kennzeichen „Graph Has Facts to Add“ gesetzt ist. | _Order 8. False only for Add next fact once every listed fact is in effect._ |
@@ -632,7 +635,7 @@ _ƒ kennzeichnet eine berechnete Spalte._
 | Property | Ein definiertes Attribut. | _The property whose facts change._ |
 | Object Key | Ein definiertes Attribut. | _The object thing's key or the literal value; blank for every listed value._ |
 | Action | Ein definiertes Attribut. | _'on' switches the fact on as the newest value; 'off' switches it off._ |
-| Adds to List | Wahr, wenn eine leere Zeichenkette. | _Adds the fact to the fact list first when it is not listed._ |
+| Adds to List | Ein definiertes Attribut. | _Adds the fact to the fact list first when it is not listed._ |
 | Sort Order | Ein definiertes Attribut. | _Order of the change within the button._ |
 | Name | Entspricht Scenario Fact Change ID. | _Order 1. The change's key._ |
 
@@ -654,7 +657,7 @@ _ƒ kennzeichnet eine berechnete Spalte._
 | **Scenario Rule Setting** | Rule switches a button sets. | — |
 | Scenario | Ein definiertes Attribut. | _The button._ |
 | Rule | Ein definiertes Attribut. | _The rule switch._ |
-| Is Enabled | Wahr, wenn eine leere Zeichenkette. | _The state the button puts the switch in._ |
+| Is Enabled | Ein definiertes Attribut. | _The state the button puts the switch in._ |
 | Name | Entspricht Scenario Rule Setting ID. | _Order 1. The setting's key._ |
 
 <details open>
@@ -672,11 +675,11 @@ _ƒ kennzeichnet eine berechnete Spalte._
 
 | Begriff | Beschreibung | Erläuternder Kommentar |
 |------|-------------|-------------------|
-| **Scenario Pick** | What each template of the town's pop-up has on: a relationship, a rule or a defined class per row, beside the template's PicksDefault. Updating a template as a set is editing its rows here. | — |
+| **Scenario Pick** | What each template of the world's pop-up has on: a relationship, a rule or a defined class per row, beside the template's PicksDefault. Updating a template as a set is editing its rows here. | — |
 | Scenario | Ein definiertes Attribut. | _The template (a Scenarios row of ButtonGroup reset)._ |
 | Pick Kind | Ein definiertes Attribut. | _relationship (Pick is a Properties key), rule (a Rules key) or defined (a switch field of the Graphs row: BigSchoolIsOn...)._ |
 | Pick | Ein definiertes Attribut. | _The key of the pick, by its kind._ |
-| Is on | Wahr, wenn eine leere Zeichenkette. | _Whether the template has the pick on. A pick with no row here follows the template's PicksDefault._ |
+| Is on | Ein definiertes Attribut. | _Whether the template has the pick on. A pick with no row here follows the template's PicksDefault._ |
 | Name | Entspricht Scenario Pick ID. | _Order 1. The row's key._ |
 
 <details open>
@@ -684,9 +687,9 @@ _ƒ kennzeichnet eine berechnete Spalte._
 
 | Pick Kind | Pick | Is on | Name ƒ |
 |---|---|---|---|
-| relationship | isParentOf | true | basic-town:isParentOf |
-| relationship | isChildOf | true | basic-town:isChildOf |
-| relationship | isSpouseOf | true | basic-town:isSpouseOf |
+| relationship | isParentOf | true | basic-world:isParentOf |
+| relationship | isChildOf | true | basic-world:isChildOf |
+| relationship | isSpouseOf | true | basic-world:isSpouseOf |
 
 _ƒ kennzeichnet eine berechnete Spalte._
 
@@ -694,9 +697,9 @@ _ƒ kennzeichnet eine berechnete Spalte._
 
 | Begriff | Beschreibung | Erläuternder Kommentar |
 |------|-------------|-------------------|
-| **Scenario Departure** | An individual who leaves the town when a scenario runs. | — |
+| **Scenario Departure** | An individual who leaves the world when a scenario runs. | — |
 | Scenario | Ein definiertes Attribut. | _The scenario._ |
-| Thing | Ein definiertes Attribut. | _The individual who leaves the town when the scenario runs (a name, not a link: the row stays when they have gone)._ |
+| Thing | Ein definiertes Attribut. | _The individual who leaves the world when the scenario runs (a name, not a link: the row stays when they have gone)._ |
 | Name | Entspricht Scenario Departure ID. | _Order 1. The row's key._ |
 
 <details open>
@@ -704,7 +707,7 @@ _ƒ kennzeichnet eine berechnete Spalte._
 
 | Thing | Name ƒ |
 |---|---|
-| BremenHigh | basic-town:BremenHigh |
+| BremenHigh | basic-world:BremenHigh |
 
 _ƒ kennzeichnet eine berechnete Spalte._
 
@@ -765,8 +768,8 @@ _ƒ kennzeichnet eine berechnete Spalte._
 | Text | Name ƒ |
 |---|---|
 | Open World Editor: an ontology explainer, on one rulebook | page-title |
-| A rulebook rebuild of the explainer by | byline-prefix |
-| Jessica Talisman | byline-author |
+| https://substack.com/@jessicatalisman | byline-author-url |
+| A world’s facts form a knowledge graph | title |
 
 _ƒ kennzeichnet eine berechnete Spalte._
 
@@ -774,17 +777,17 @@ _ƒ kennzeichnet eine berechnete Spalte._
 
 | Begriff | Beschreibung | Erläuternder Kommentar |
 |------|-------------|-------------------|
-| **Town Text** | The words of the pages that show the town (the street, the graph beside a stop, the town's panel, the cards): a key and its string. They are apart from PageTexts, the words of her page and of the header, because the two name different things with the same keys. | — |
+| **World Text** | The words of the pages that show the world (the street, the graph beside a stop, the world's panel, the cards): a key and its string. They are apart from PageTexts, the words of her page and of the header, because the two name different things with the same keys. | — |
 | Text | Ein definiertes Attribut. | _The string._ |
-| Name | Entspricht Town Text ID. | _Order 1. The string's key._ |
+| Name | Entspricht World Text ID. | _Order 1. The string's key._ |
 
 <details open>
 <summary>Beispieldaten</summary>
 
 | Text | Name ƒ |
 |---|---|
-| The town, from the other side of the coin | title |
-| The same town as Talisman's explainer, said only as what it is: people, parenthoods, marriages, friendships and enrollments, as a rulebook. Each of her rules is a field, and everything that follows about each person is computed. Change anything here and her explainer, on the other side of the coin, changes with it. | lede |
+| The world, from the other side of the coin | title |
+| The same world as Talisman's explainer, said only as what it is: people, parenthoods, marriages, friendships and enrollments, as a rulebook. Each of her rules is a field, and everything that follows about each person is computed. Change anything here and her explainer, on the other side of the coin, changes with it. | lede |
 | Computed by | engine-label |
 
 _ƒ kennzeichnet eine berechnete Spalte._
@@ -796,7 +799,7 @@ _ƒ kennzeichnet eine berechnete Spalte._
 | **Engine** | The execution engines the page can be computed by. Each is a build output of this rulebook. | — |
 | Label | Ein definiertes Attribut. | _The engine's name in the switcher._ |
 | Substrate | Ein definiertes Attribut. | _The conformance harness's name for this substrate._ |
-| Is Default | Wahr, wenn eine leere Zeichenkette. | _The engine a first visit starts on, on every tab; the header then computes every page with the engine picked there._ |
+| Is Default | Ein definiertes Attribut. | _The engine a first visit starts on, on every tab; the header then computes every page with the engine picked there._ |
 | Description | Ein definiertes Attribut. | _What computes the page on this engine._ |
 | Sort Order | Ein definiertes Attribut. | _Position in the switcher._ |
 | Name | Entspricht Label. | _Order 1. The engine's name._ |
@@ -840,16 +843,16 @@ _ƒ kennzeichnet eine berechnete Spalte._
 
 | Begriff | Beschreibung | Erläuternder Kommentar |
 |------|-------------|-------------------|
-| **Stop** | The line of stops, where the app opens: the forms one rulebook is shown in, in walking order. Every stop is the same page: its own editor on the left, the town's graph on the right. | — |
+| **Stop** | The line of stops, where the app opens: the forms one rulebook is shown in, in walking order. Every stop is the same page: its own editor on the left, the world's graph on the right. | — |
 | Number | Ein definiertes Attribut. | _The stop's place in the line, from 1. The line returns to its first stop after its last._ |
 | Label | Ein definiertes Attribut. | _The stop's name._ |
 | Chip Label | Ein definiertes Attribut. | _The stop's name in the line of stops in the header, where there is little room._ |
 | Shows | Ein definiertes Attribut. | _What a reader sees at this stop: the form the rulebook is shown in._ |
 | Adds | Ein definiertes Attribut. | _What a reader can add at this stop._ |
-| Editor Path | Ein definiertes Attribut. | _The page of this app the stop shows on its left side: the stop's own editor. The town's graph is on the right of every stop._ |
+| Editor Path | Ein definiertes Attribut. | _The page of this app the stop shows on its left side: the stop's own editor. The world's graph is on the right of every stop._ |
 | Form | Ein definiertes Attribut. | _Which form of the rulebook the stop acts on (ontology, concept or sdlaf): the header's engines, tools and files are that form's._ |
 | File Kind | Ein definiertes Attribut. | _The kind of file the stop sends out and takes back (owl, linkml or excel); blank for a stop that is edited in place or only read._ |
-| Opens Alone | Ein definiertes Attribut. | _Which side of the stop opens with the whole page, until a reader shares it out in this browser (left or right; blank for both sides). The Graph stop opens on its own left side, her page, because the town's graph on the right is a graph of the same town._ |
+| Opens Alone | Ein definiertes Attribut. | _Which side of the stop opens with the whole page, until a reader shares it out in this browser (left or right; blank for both sides). The Graph stop opens on its own left side, her page, because the world's graph on the right is a graph of the same world._ |
 | Name | Entspricht Label. | _Order 1. The stop's name._ |
 
 <details open>
@@ -857,9 +860,9 @@ _ƒ kennzeichnet eine berechnete Spalte._
 
 | Number | Label | Chip Label | Shows | Adds | Editor Path | Form | File Kind | Opens Alone | Name ƒ |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | Street | Street | The world as a picture, one tab for each visualizer of its type: the Street draws a town (who lives where, who goes to school), the Workflow a process (its steps in order). | A person, a marriage, a parent or a school place, on the graph beside it: the street rearranges itself. | /v2/street/ | tables | — | — | Street |
-| 2 | Graph | Graph | Talisman's explainer: the cast, the links between them and what follows. | A fact, by the form or by dragging one person onto another; a rule, by its switch. | /v1/index.html?frame=editor | ontology | — | left | Graph |
-| 3 | OWL and SHACL | OWL and SHACL | The Turtle an ontologist opens, edited on the page, and the SHACL checks beside it, which are only read. | An axiom or a fact, typed into the text, or into the file in a tool such as Protégé. | /v2/stop-owl.html?frame=editor | ontology | owl | — | OWL and SHACL |
+| 1 | Street | Street | The world as a picture, one tab for each visualizer of its type: the Street draws a world (who lives where, who goes to school), the Workflow a process (its steps in order). | A person, a marriage, a parent or a school place, on the graph beside it: the street rearranges itself. | /street/ | tables | — | — | Street |
+| 2 | Graph | Graph | Talisman's explainer: the cast, the links between them and what follows. | A fact, by the form or by dragging one person onto another; a rule, by its switch. | /graph.html?frame=graph | ontology | — | left | Graph |
+| 3 | OWL and SHACL | OWL and SHACL | The Turtle an ontologist opens, edited on the page, and the SHACL checks beside it, which are only read. | An axiom or a fact, typed into the text, or into the file in a tool such as Protégé. | /stop-owl.html?frame=editor | ontology | owl | — | OWL and SHACL |
 
 _ƒ kennzeichnet eine berechnete Spalte._
 
@@ -888,12 +891,12 @@ _ƒ kennzeichnet eine berechnete Spalte._
 
 | Begriff | Beschreibung | Erläuternder Kommentar |
 |------|-------------|-------------------|
-| **Street Feature** | What the street can draw, a row each: its switch is a field of the one Graphs row (SwitchField), so which drawings are on is the town's, in every version. A feature is off only when its field says false. The street decides nothing about the facts it draws. | — |
+| **Street Feature** | What the street can draw, a row each: its switch is a field of the one Graphs row (SwitchField), so which drawings are on is the world's, in every version. A feature is off only when its field says false. The street decides nothing about the facts it draws. | — |
 | Label | Ein definiertes Attribut. | _How the page words the drawing._ |
-| Description | Ein definiertes Attribut. | _What the street draws, in plain words, and which fact of the town it reads: the hover over the drawing's switch._ |
+| Description | Ein definiertes Attribut. | _What the street draws, in plain words, and which fact of the world it reads: the hover over the drawing's switch._ |
 | Street Feature Group | Ein definiertes Attribut. | _The group of the street's settings it is listed under._ |
 | Switch Field | Ein definiertes Attribut. | _The field of the Graphs row that switches the drawing on and off._ |
-| Requires Property | Ein definiertes Attribut. | _The property the drawing reads (a PropertyId of Properties). The street offers the switch only while that property is in the town's ontology in the version that is open: a drawing nothing can feed is not an option. Blank: always offered._ |
+| Requires Property | Ein definiertes Attribut. | _The property the drawing reads (a PropertyId of Properties). The street offers the switch only while that property is in the world's ontology in the version that is open: a drawing nothing can feed is not an option. Blank: always offered._ |
 | Sort Order | Ein definiertes Attribut. | _Position in the street's settings._ |
 | Name | Entspricht Label. | _Order 1. The drawing, as the page words it._ |
 
@@ -912,24 +915,24 @@ _ƒ kennzeichnet eine berechnete Spalte._
 
 | Begriff | Beschreibung | Erläuternder Kommentar |
 |------|-------------|-------------------|
-| **Town Template** | The towns this platform ships with: each is a town file of the towns folder (towns/README.md says what a town file is), offered at home when a town is added. A town is data, never part of the rules: these rows say only that the files exist, which one a new person starts with, and in what order they are offered. Any other town file can be dropped onto the home page. | — |
-| Label | Ein definiertes Attribut. | _The town's name, as home offers it._ |
-| Description | Ein definiertes Attribut. | _What the town is, in a sentence a person reads before picking it._ |
-| File | Ein definiertes Attribut. | _The town file, relative to the project's towns folder._ |
-| Is Default | Wahr, wenn eine leere Zeichenkette. | _The town a new person starts with, and the one the rulebook files hold as their version 1. Exactly one row says so._ |
-| Is Random | Wahr, wenn eine leere Zeichenkette. | _The town begins differently each time it is started: its file names a pool of people, and who is in town and how they are related is drawn by chance._ |
-| Sort Order | Ein definiertes Attribut. | _Position among the towns offered._ |
-| World Type | Ein definiertes Attribut. | _The type of the open world the file holds: Town (a town, reasoned over step by step while it is small), Administration (the platform's own catalog: visualizers, widgets, stories, engines) or Process (no street and no people as such: steps, the skills they need, which leads to which). A file that says no type is a Town._ |
-| Name | Entspricht Label. | _Order 1. The town's name._ |
+| **World Template** | The worlds this platform ships with: each is a world file of the worlds folder (worlds/README.md says what a world file is), offered at home when a world is added. A world is data, never part of the rules: these rows say only that the files exist, which one a new person starts with, and in what order they are offered. Any other world file can be dropped onto the home page. | — |
+| Label | Ein definiertes Attribut. | _The world's name, as home offers it._ |
+| Description | Ein definiertes Attribut. | _What the world is, in a sentence a person reads before picking it._ |
+| File | Ein definiertes Attribut. | _The world file, relative to the project's worlds folder._ |
+| Is Default | Ein definiertes Attribut. | _The world a new person starts with, and the one the rulebook files hold as their version 1. Exactly one row says so._ |
+| Is Random | Ein definiertes Attribut. | _The world begins differently each time it is started: its file names a pool of people, and who is in the world and how they are related is drawn by chance._ |
+| Sort Order | Ein definiertes Attribut. | _Position among the worlds offered._ |
+| World Type | Ein definiertes Attribut. | _The type of the open world the file holds: World (a world, reasoned over step by step while it is small), Administration (the platform's own catalog: visualizers, widgets, stories, engines) or Process (no street and no people as such: steps, the skills they need, which leads to which). A file that says no type is a Town._ |
+| Name | Entspricht Label. | _Order 1. The world's name._ |
 
 <details open>
 <summary>Beispieldaten</summary>
 
 | Label | Description | File | Is Default | Is Random | Sort Order | World Type | Name ƒ |
 |---|---|---|---|---|---|---|---|
-| Bremen Musician Town | Four friends in third grade, nicknamed for the donkey, the dog, the cat and the rooster of the old tale, with their families, two schools, a teacher and the bandstand on the square. | bremen-musician-town.town.json | true | false | 1 | Town | Bremen Musician Town |
-| St. Petersburg | Tom Sawyer's village on the Mississippi: an aunt who is a guardian and not a parent, a judge and his daughter, a schoolmaster and a boy with no school at all. | st-petersburg.town.json | false | false | 2 | Town | St. Petersburg |
-| Plainville | A plain town of ordinary people that begins differently every time: who lives here and how they are related is drawn by chance. | plainville.town.json | false | true | 3 | Town | Plainville |
+| Bremen Musician Town | Four friends in third grade, nicknamed for the donkey, the dog, the cat and the rooster of the old tale, with their families, two schools, a teacher and the bandstand on the square. | bremen-musician-town.world.json | true | false | 10 | Town | Bremen Musician Town |
+| St. Petersburg | Tom Sawyer's village on the Mississippi: an aunt who is a guardian and not a parent, a judge and his daughter, a schoolmaster and a boy with no school at all. | st-petersburg.world.json | false | false | 13 | Town | St. Petersburg |
+| Plainville | A plain world of ordinary people that begins differently every time: who lives here and how they are related is drawn by chance. | plainville.world.json | false | true | 14 | Town | Plainville |
 
 _ƒ kennzeichnet eine berechnete Spalte._
 
@@ -937,22 +940,22 @@ _ƒ kennzeichnet eine berechnete Spalte._
 
 | Begriff | Beschreibung | Erläuternder Kommentar |
 |------|-------------|-------------------|
-| **Rulebook Version** | The versions of the rulebook after version 1, one row per version. Version 1 is this rulebook file, what the platform builds; every later version is a Save in the app, kept here, in the app's own database, and never in this file. A database the build loads again from this file has none (Dev's versions go with it); a published stage's database keeps its own. The app reads them from the view and writes the base table, and keeps the table out of the town: its rows are no change to save, no engine mirrors them, and Excel and the concept form leave it out. Make v1 writes a version into the rulebook file as the new version 1. | — |
+| **Rulebook Version** | The versions of the rulebook after version 1, one row per version. Version 1 is this rulebook file, what the platform builds; every later version is a Save in the app, kept here, in the app's own database, and never in this file. A database the build loads again from this file has none (Dev's versions go with it); a published stage's database keeps its own. The app reads them from the view and writes the base table, and keeps the table out of the world: its rows are no change to save, no engine mirrors them, and Excel and the concept form leave it out. Make v1 writes a version into the rulebook file as the new version 1. | — |
 | Number | Ein definiertes Attribut. | _The version's number, 2 or more (version 1 is the rulebook file). A Save whose rows say what a kept version says is that version again and adds no row._ |
 | Version Name | Ein definiertes Attribut. | _The name the version was saved under; blank when it was given none._ |
 | Hash | Ein definiertes Attribut. | _SHA-256 of what the version says: every table's fields and stored rows, without the __meta__ rows that only name the version (rulebook-version, version-name). Two versions that say the same have the same hash._ |
-| Saved At | Ein definiertes Attribut. | _When the version was saved._ |
+| Saved At | Ein definiertes Attribut. | _When the version was last saved: a Save of rows that a kept version already says saves that version again, so it is the newest._ |
 | Base Number | Ein definiertes Attribut. | _The version the rows were changed from when this one was saved._ |
-| Engine | Ein definiertes Attribut. | _The engine the town was computed by when this version was saved (an Engines row): the engine it runs on when it is opened again, unless another is picked. Blank on a version saved before this was kept: it then runs on the default engine._ |
-| Town | Ein definiertes Attribut. | _The town this is a version of (a Towns row), when the site keeps towns for the people who sign in: Number then counts within that town. Blank: a version of the site's own one town._ |
-| Is Template | Wahr, wenn eine leere Zeichenkette. | _Whether this version is offered to everybody as a template to start a new town from. Only an admin marks one._ |
+| Engine | Ein definiertes Attribut. | _The engine the world was computed by when this version was saved (an Engines row): the engine it runs on when it is opened again, unless another is picked. Blank on a version saved before this was kept: it then runs on the default engine._ |
+| World | Ein definiertes Attribut. | _The world this is a version of (a Worlds row), when the site keeps worlds for the people who sign in: Number then counts within that world. Blank: a version of the site's own one world._ |
+| Is Template | Ein definiertes Attribut. | _Whether this version is offered to everybody as a template to start a new world from. Only an admin marks one._ |
 | Set Aside At | Ein definiertes Attribut. | _Blank while the row is a version. Set when Make v1 made a version the new version 1: the versions kept until then are set aside, not deleted, and the Versions page no longer lists them._ |
 | Rows JSON | Ein definiertes Attribut. | _The version's stored rows as JSON text: each table's name and its rows, stored fields only._ |
 | Name | Berechnet als „v“, gefolgt von der Number. | _Order 1. The version as the Versions page names it._ |
 
 | Begriff | Beschreibung | Erläuternder Kommentar |
 |------|-------------|-------------------|
-| **Rulebook Edit** | The edits made to the rows since they were last a saved version, one row per changed row, so that Undo and Redo can take them back and forward change by change. The rows themselves are in the running app (they are the unsaved changes); this is their record, kept in the app's own database beside the versions, and never in this file. A Save, a Discard, a Switch, a file taken in and a database loaded again start the record over. The app reads and writes it with plain SQL and keeps the table out of the town: its rows are no change to save, no engine mirrors them, and Excel and the concept form leave it out. | — |
+| **Rulebook Edit** | The edits made to the rows since they were last a saved version, one row per changed row, so that Undo and Redo can take them back and forward change by change. The rows themselves are in the running app (they are the unsaved changes); this is their record, kept in the app's own database beside the versions, and never in this file. A Save, a Discard, a Switch, a file taken in and a database loaded again start the record over. The app reads and writes it with plain SQL and keeps the table out of the world: its rows are no change to save, no engine mirrors them, and Excel and the concept form leave it out. | — |
 | Baseline | Ein definiertes Attribut. | _The state of the rows this edit was made on (an id the app makes each time the rows become a saved version, are discarded or are loaded again). An edit of another baseline is of no use: its rows are gone._ |
 | Change Number | Ein definiertes Attribut. | _The number of the change this row is part of. One change by the reader (a row removed, a triple stated, a file taken in) may touch many rows, and Undo and Redo take it back or forward as one._ |
 | Step in Change | Ein definiertes Attribut. | _The order of this row inside its change._ |
@@ -961,7 +964,7 @@ _ƒ kennzeichnet eine berechnete Spalte._
 | Before JSON | Ein definiertes Attribut. | _The row as it was, as JSON text; blank when the change added it._ |
 | After JSON | Ein definiertes Attribut. | _The row as it became, as JSON text; blank when the change removed it._ |
 | Row Index | Ein definiertes Attribut. | _Where the row stands among its table's rows, so that a row taken away comes back in its place._ |
-| Is Undone | Wahr, wenn eine leere Zeichenkette. | _True while the change is taken back (it is what Redo does again). A new change drops the ones that are taken back._ |
+| Is Undone | Ein definiertes Attribut. | _True while the change is taken back (it is what Redo does again). A new change drops the ones that are taken back._ |
 | Edited At | Ein definiertes Attribut. | _When the change was made._ |
 | Name | Berechnet als die Table Name, gefolgt von ein Leerzeichen, gefolgt von der Row Key. | _Order 1. The row as the list of edits names it._ |
 
@@ -970,8 +973,8 @@ _ƒ kennzeichnet eine berechnete Spalte._
 | **ERB Table** | One row per table in this rulebook, mirrored from its structure by the Sync step. Security permissions and delivery features point at these rows rather than at bare table names. | — |
 | Table Name | Ein definiertes Attribut. | _The rulebook table name again, kept as a plain column so it can be displayed and filtered like any other field._ |
 | Description | Ein definiertes Attribut. | _What this table holds. Copied from the rulebook on first sync and never overwritten afterwards, so edits made here stick._ |
-| Is Meta Table | Wahr, wenn eine leere Zeichenkette. | _True when this table exists to serve the editor or a module (an ERB table, a settings bag) rather than the domain. Set by sync._ |
-| Is Tenant Scoped | Wahr, wenn eine leere Zeichenkette. | _True when rows of this table belong to one tenant and must be filtered by tenant for every non-exempt role._ |
+| Is Meta Table | Ein definiertes Attribut. | _True when this table exists to serve the editor or a module (an ERB table, a settings bag) rather than the domain. Set by sync._ |
+| Is Tenant Scoped | Ein definiertes Attribut. | _True when rows of this table belong to one tenant and must be filtered by tenant for every non-exempt role._ |
 | Tenant Parent Table | Ein definiertes Attribut. | _For a tenant-scoped table with no tenant column of its own: the parent table the tenant is reached through._ |
 | Tenant Parent Field | Ein definiertes Attribut. | _The field on this table that points at TenantParentTable, when tenancy is inherited from a parent._ |
 | Sort Order | Ein definiertes Attribut. | _Display order in lists and reports._ |
@@ -983,7 +986,7 @@ _ƒ kennzeichnet eine berechnete Spalte._
 | Field Name | Ein definiertes Attribut. | _The field name as it appears in the rulebook schema._ |
 | Field Type | Ein definiertes Attribut. | _How the value is produced: raw, calculated, lookup, relationship or aggregation. Only raw and relationship fields are real columns on the base table._ |
 | Datatype | Ein definiertes Attribut. | _The rulebook datatype: string, integer, number, boolean, datetime._ |
-| Is Primary Key | Wahr, wenn eine leere Zeichenkette. | _True for the field that identifies a row of its table._ |
+| Is Primary Key | Ein definiertes Attribut. | _True for the field that identifies a row of its table._ |
 | Description | Ein definiertes Attribut. | _What this field means. Copied from the rulebook on first sync and never overwritten afterwards._ |
 
 | Begriff | Beschreibung | Erläuternder Kommentar |
@@ -993,8 +996,8 @@ _ƒ kennzeichnet eine berechnete Spalte._
 | Description | Ein definiertes Attribut. | _What this role is for and who typically holds it._ |
 | Default CRUD | Ein definiertes Attribut. | _Default permissions as any subset of the letters C, R, U and D, for example R or CRUD. Applies to every table with no override._ |
 | Default Row Filter | Ein definiertes Attribut. | _Default row restriction as a predicate, for example customer_email = {{email}}. Empty means every row. Overridden per table by ERBRoleTablePermissions.RowFilter._ |
-| Is Admin Equivalent | Wahr, wenn eine leere Zeichenkette. | _True for a role that bypasses every restriction and sees every table and row._ |
-| Is Tenant Exempt | Wahr, wenn eine leere Zeichenkette. | _True for a role allowed to see across tenants; tenant-scoped tables then need no row filter for it._ |
+| Is Admin Equivalent | Ein definiertes Attribut. | _True for a role that bypasses every restriction and sees every table and row._ |
+| Is Tenant Exempt | Ein definiertes Attribut. | _True for a role allowed to see across tenants; tenant-scoped tables then need no row filter for it._ |
 | Sort Order | Ein definiertes Attribut. | _Display order._ |
 
 <details open>
@@ -1015,7 +1018,7 @@ _ƒ kennzeichnet eine berechnete Spalte._
 | Display Name | Ein definiertes Attribut. | _Name shown in the application._ |
 | ERB Role | Ein definiertes Attribut. | _The role this user holds._ |
 | External User ID | Ein definiertes Attribut. | _The subject (sub) claim of the identity provider token, when the application resolves users by id rather than email._ |
-| Is Active | Wahr, wenn eine leere Zeichenkette. | _False disables the account without deleting its history._ |
+| Is Active | Ein definiertes Attribut. | _False disables the account without deleting its history._ |
 
 <details open>
 <summary>Beispieldaten</summary>
@@ -1075,7 +1078,7 @@ _ƒ kennzeichnet eine berechnete Spalte._
 | Title | Ein definiertes Attribut. | _Epic name shown in the report._ |
 | Description | Ein definiertes Attribut. | _One line on what the epic covers, shown under its title on the proposal._ |
 | Price Adjustment | Ein definiertes Attribut. | _The amount the epic itself carries, plus or minus, on top of the prices of its stories: counted once whenever any of its stories is picked. An epic priced as a whole carries its price here and its stories 0. Blank is none._ |
-| Single Package | Wahr, wenn eine leere Zeichenkette. | _True sells the epic as one package: one on/off switch on the proposal, all of its stories in or none, and only its total shown. The stories keep their prices as internal bookkeeping; the epic price is their sum plus its PriceAdjustment._ |
+| Single Package | Ein definiertes Attribut. | _True sells the epic as one package: one on/off switch on the proposal, all of its stories in or none, and only its total shown. The stories keep their prices as internal bookkeeping; the epic price is their sum plus its PriceAdjustment._ |
 | Image URL | Ein definiertes Attribut. | _A picture shown with the epic on the proposal: a web address, or image:<id> for one uploaded on the proposal page._ |
 | ERB Package | Ein definiertes Attribut. | _The package this epic is sold as part of._ |
 | Sort Order | Ein definiertes Attribut. | _Display order within the package._ |
@@ -1085,7 +1088,7 @@ _ƒ kennzeichnet eine berechnete Spalte._
 
 | Title | Description | Price Adjustment | Single Package | Image URL | Sort Order |
 |---|---|---|---|---|---|
-| Her explainer page | Tab one: the page as it was introduced. Readers see the town as a graph, state a fact, switch rules and are told why a conclusion holds. | — | — | — | 1 |
+| Her explainer page | Tab one: the page as it was introduced. Readers see the world as a graph, state a fact, switch rules and are told why a conclusion holds. | — | — | — | 1 |
 | The ontology as structured data | Tab two: the same facts, rules and properties as statements and grids an editor can change, instead of text. | — | — | — | 2 |
 | The concept view | Tab three: the same ontology shaped conceptually, as tables of people, places and classes with a column for each property. | — | — | — | 3 |
 
@@ -1123,7 +1126,7 @@ _ƒ kennzeichnet eine berechnete Spalte._
 | Title | Ein definiertes Attribut. | _Discipline name._ |
 | Share Percent | Ein definiertes Attribut. | _Percentage of every price attributed to this discipline._ |
 | Description | Ein definiertes Attribut. | _What this discipline covers._ |
-| Client Visible | Wahr, wenn eine leere Zeichenkette. | _False hides the discipline from the client-facing report and from the sum-to-100 check._ |
+| Client Visible | Ein definiertes Attribut. | _False hides the discipline from the client-facing report and from the sum-to-100 check._ |
 | Sort Order | Ein definiertes Attribut. | _Display order._ |
 
 <details open>
@@ -1143,19 +1146,19 @@ _ƒ kennzeichnet eine berechnete Spalte._
 | Title | Ein definiertes Attribut. | _Phase name shown in the report._ |
 | Description | Ein definiertes Attribut. | _One or two sentences on what the phase delivers, shown under its title on the proposal._ |
 | Price Adjustment | Ein definiertes Attribut. | _The amount the phase itself carries, plus or minus, on top of the prices of its stories: counted once whenever any of its stories is picked. A phase priced as a whole carries its price here and its stories 0. Blank is none. Not QuotedPrice, which only suggests story prices._ |
-| Single Package | Wahr, wenn eine leere Zeichenkette. | _True sells the phase as one package: one on/off switch on the proposal, all of its stories in or none, and only its total shown. Its stories and epics keep their prices as internal bookkeeping._ |
+| Single Package | Ein definiertes Attribut. | _True sells the phase as one package: one on/off switch on the proposal, all of its stories in or none, and only its total shown. Its stories and epics keep their prices as internal bookkeeping._ |
 | Image URL | Ein definiertes Attribut. | _A picture shown with the phase on the proposal: a web address, or image:<id> for one uploaded on the proposal page._ |
 | Quoted Price | Ein definiertes Attribut. | _The price quoted for this phase, in the currency of the proposal._ |
 | Duration Months | Ein definiertes Attribut. | _Planned duration in months._ |
 | Phase Kind | Ein definiertes Attribut. | _fixed-price, time-and-materials or priced-option. Drives the commercial grouping._ |
-| Is Current Bid | Wahr, wenn eine leere Zeichenkette. | _True for the single phase this document is asking for._ |
+| Is Current Bid | Ein definiertes Attribut. | _True for the single phase this document is asking for._ |
 
 <details open>
 <summary>Beispieldaten</summary>
 
 | Phase Number | Title | Description | Price Adjustment | Single Package | Image URL | Quoted Price | Duration Months | Phase Kind | Is Current Bid |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | The first release | One town’s ontology you can look at and change from four sides. It starts on the original explainer page, then the same facts become editable statements, concept tables and one cohesive model, and the same town goes out to Excel and back and is edited in the rulebook editor. A change made anywhere shows up on every other tab, and the home tab always keeps the original layout. | — | — | — | — | — | fixed-price | true |
+| 1 | The first release | One world’s ontology you can look at and change from four sides. It starts on the original explainer page, then the same facts become editable statements, concept tables and one cohesive model, and the same world goes out to Excel and back and is edited in the rulebook editor. A change made anywhere shows up on every other tab, and the home tab always keeps the original layout. | — | — | — | — | — | fixed-price | true |
 
 </details>
 
@@ -1172,24 +1175,24 @@ _ƒ kennzeichnet eine berechnete Spalte._
 | ERB Feature | Ein definiertes Attribut. | _The feature this story implements._ |
 | ERB Effort Class | Ein definiertes Attribut. | _The complexity band, chosen by what the work is._ |
 | Depends on Story | Ein definiertes Attribut. | _A story that must exist before this one. Drives the scope cascade; must be acyclic._ |
-| Needs New Rulebook Modelling | Wahr, wenn eine leere Zeichenkette. | _True when delivering this story requires new core modelling in the rulebook._ |
+| Needs New Rulebook Modelling | Ein definiertes Attribut. | _True when delivering this story requires new core modelling in the rulebook._ |
 | Spike Coverage Percent | Ein definiertes Attribut. | _How much of this story was prototyped before the bid, as a percentage._ |
 | Rulebook Gap Note | Ein definiertes Attribut. | _The note shown when the story needs new modelling._ |
 | Roadblock | Ein definiertes Attribut. | _When set, the story is waiting on someone outside the build._ |
-| Is in Scope | Wahr, wenn eine leere Zeichenkette. | _False when the customer left this story out of the scope they picked (the feature menu, the report scope selector). Blank counts as in scope. Deselecting a story must deselect everything that depends on it._ |
+| Is in Scope | Ein definiertes Attribut. | _False when the customer left this story out of the scope they picked (the feature menu, the report scope selector). Blank counts as in scope. Deselecting a story must deselect everything that depends on it._ |
 | ERB Role | Ein definiertes Attribut. | _The ERBRoles id of the persona this story serves. The proposal menu groups stories Role, then Epic. A plain id rather than a relationship, so Delivery works with Security off._ |
 | Price | Ein definiertes Attribut. | _The final price of this story, in the currency of the proposal. A stored number, never derived: an estimate may suggest it, and once it is written here it is the price._ |
 | Priority | Ein definiertes Attribut. | _Order of importance, 1 first. The proposal menu lists stories in this order within an epic._ |
-| Is Offered | Wahr, wenn eine leere Zeichenkette. | _False keeps the story off the proposal menu. Blank counts as offered._ |
-| Is Included by Default | Wahr, wenn eine leere Zeichenkette. | _True ticks the story when a prospect first opens the proposal (its prerequisites come with it)._ |
-| Is Required | Wahr, wenn eine leere Zeichenkette. | _True makes the story part of the base every pick must include: the prospect cannot untick it, and its prerequisites are required with it. Blank counts as optional._ |
+| Is Offered | Ein definiertes Attribut. | _False keeps the story off the proposal menu. Blank counts as offered._ |
+| Is Included by Default | Ein definiertes Attribut. | _True ticks the story when a prospect first opens the proposal (its prerequisites come with it)._ |
+| Is Required | Ein definiertes Attribut. | _True makes the story part of the base every pick must include: the prospect cannot untick it, and its prerequisites are required with it. Blank counts as optional._ |
 
 <details open>
 <summary>Beispieldaten</summary>
 
 | Req ID | Story Text | Short Title | Description | Image URL | Needs New Rulebook Modelling | Spike Coverage Percent | Rulebook Gap Note | Roadblock | Is in Scope | ERB Role | Price | Priority | Is Offered | Is Included by Default | Is Required |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| US-001 | As a Reader, I can see the people, places and classes as a graph with their links, so that I understand who is related to whom. | See the town as a graph | The first thing a reader sees: every person and place with a portrait, and the stated facts drawn as links between them. | — | — | — | — | — | false | customer | 200 | 1 | true | true | true |
+| US-001 | As a Reader, I can see the people, places and classes as a graph with their links, so that I understand who is related to whom. | See the world as a graph | The first thing a reader sees: every person and place with a portrait, and the stated facts drawn as links between them. | — | — | — | — | — | false | customer | 200 | 1 | true | true | true |
 | US-002 | As a Reader, I can state a new fact, so that I see what follows from it. | Add a fact and watch it ripple | A small form to say something new about the cast; the graph updates and anything newly concluded is marked as concluded. | — | — | — | — | — | false | customer | 200 | 2 | true | true | false |
 | US-003 | As a Reader, I can switch each rule on or off, so that I see what each rule contributes. | Switch the rules on and off | One switch per rule. Turning one off removes what only it concluded; turning it on brings it back. | — | — | — | — | — | false | customer | 200 | 3 | true | true | true |
 
@@ -1202,7 +1205,7 @@ _ƒ kennzeichnet eine berechnete Spalte._
 | Criterion | Ein definiertes Attribut. | _The testable statement._ |
 | Sort Order | Ein definiertes Attribut. | _The order criteria are read in._ |
 | Depends on Criterion | Ein definiertes Attribut. | _A criterion that must pass before this one is meaningful._ |
-| Is Accepted | Wahr, wenn eine leere Zeichenkette. | _True once the client has accepted this criterion as met._ |
+| Is Accepted | Ein definiertes Attribut. | _True once the client has accepted this criterion as met._ |
 | Accepted At | Ein definiertes Attribut. | _When IsAccepted was last set true. Cleared when the acceptance is withdrawn._ |
 | Accepted by | Ein definiertes Attribut. | _Who accepted it: an email address or a name. Blank when the editor does not know._ |
 
@@ -1225,15 +1228,15 @@ _ƒ kennzeichnet eine berechnete Spalte._
 | Body | Ein definiertes Attribut. | _The prose. Supports **bold**, *italic* and {placeholder} facts._ |
 | Mode | Ein definiertes Attribut. | _replace, append or prepend; default append._ |
 | Sort Order | Ein definiertes Attribut. | _Order within a section key._ |
-| Client Visible | Wahr, wenn eine leere Zeichenkette. | _False hides this row from the client-facing document._ |
+| Client Visible | Ein definiertes Attribut. | _False hides this row from the client-facing document._ |
 
 <details open>
 <summary>Beispieldaten</summary>
 
 | Section Key | Title | Body | Mode | Sort Order | Client Visible |
 |---|---|---|---|---|---|
-| masthead | Effortless Towns | — | — | 1 | true |
-| thesis | One town, four tabs, one set of facts | Start on the original explainer page, then edit the same ontology as statements, as concepts and as one cohesive model, through Excel or in the rulebook editor, and watch every change show up everywhere else. You pick from {{stories}} stories; your pick comes to {{total}}. | — | 2 | true |
+| masthead | Effortless Open Worlds | — | — | 1 | true |
+| thesis | One world, four tabs, one set of facts | Start on the original explainer page, then edit the same ontology as statements, as concepts and as one cohesive model, through Excel or in the rulebook editor, and watch every change show up everywhere else. You pick from {{stories}} stories; your pick comes to {{total}}. | — | 2 | true |
 
 </details>
 
@@ -1281,9 +1284,9 @@ _ƒ kennzeichnet eine berechnete Spalte._
 | Hourly Rate | Ein definiertes Attribut. | _The rate of an hourly line._ |
 | Recurrence | Ein definiertes Attribut. | _one-time, monthly or yearly._ |
 | Yearly Amount | Ein definiertes Attribut. | _For a monthly line: what it costs paid a year at a time (500 for a 50 a month line). Set, the customer chooses to pay monthly or yearly; blank, monthly only._ |
-| Is Optional | Wahr, wenn eine leere Zeichenkette. | _True lets the customer leave the line out._ |
-| Is Included by Default | Wahr, wenn eine leere Zeichenkette. | _For an optional line: true ticks it when the proposal first opens._ |
-| Is Estimate | Wahr, wenn eine leere Zeichenkette. | _True when Amount is our estimate of a price someone else sets (a licence, lab fees): shown as an estimate until their quote replaces it._ |
+| Is Optional | Ein definiertes Attribut. | _True lets the customer leave the line out._ |
+| Is Included by Default | Ein definiertes Attribut. | _For an optional line: true ticks it when the proposal first opens._ |
+| Is Estimate | Ein definiertes Attribut. | _True when Amount is our estimate of a price someone else sets (a licence, lab fees): shown as an estimate until their quote replaces it._ |
 | Line Group | Ein definiertes Attribut. | _The heading the line is listed under on the menu, such as Getting to the field or Third-party costs. Blank lists it under its kind._ |
 | Sort Order | Ein definiertes Attribut. | _Display order._ |
 
@@ -1301,7 +1304,7 @@ _ƒ kennzeichnet eine berechnete Spalte._
 | Email Address | Ein definiertes Attribut. | _The address the person signs in with. Matched case-blind against the email they prove._ |
 | Display Name | Ein definiertes Attribut. | _How the app shows this person._ |
 | App Role | Ein definiertes Attribut. | _What the person may do: a row of AppRoles (admin, member, ...)._ |
-| Is Active | Wahr, wenn eine leere Zeichenkette. | _False keeps the row but lets the person in no more, open sessions included._ |
+| Is Active | Ein definiertes Attribut. | _False keeps the row but lets the person in no more, open sessions included._ |
 | Name | Entspricht Display Name. | _Order 1. Display label for this person._ |
 
 <details open>
@@ -1356,12 +1359,12 @@ _ƒ kennzeichnet eine berechnete Spalte._
 
 | Begriff | Beschreibung | Erläuternder Kommentar |
 |------|-------------|-------------------|
-| **Town** | A person's towns (SAAS-PLAN.md). A town is a list of versions (RulebookVersions rows whose Town is this row): each a snapshot of the whole town at a moment, shown at home as a house. The rows are kept in the site's own database, like RulebookVersions; the rulebook file holds none. | — |
-| Name | Entspricht Label. | _Order 1. The town as it is named._ |
-| Label | Ein definiertes Attribut. | _The town's name, as its owner sees it at home._ |
-| App User | Ein definiertes Attribut. | _The person whose town it is (an AppUsers row). Only that person sees it and opens its versions._ |
-| Created At | Ein definiertes Attribut. | _When the town was made._ |
-| Started From | Ein definiertes Attribut. | _What the town was started from: the name of the template its first version was copied from._ |
+| **World** | A person's worlds (notes/service-plan.md). A world is a list of versions (RulebookVersions rows whose World is this row): each a snapshot of the whole world at a moment, shown at home as a house. The rows are kept in the site's own database, like RulebookVersions; the rulebook file holds none. | — |
+| Name | Entspricht Label. | _Order 1. The world as it is named._ |
+| Label | Ein definiertes Attribut. | _The world's name, as its owner sees it at home._ |
+| App User | Ein definiertes Attribut. | _The person whose world it is (an AppUsers row). Only that person sees it and opens its versions._ |
+| Created At | Ein definiertes Attribut. | _When the world was made._ |
+| Started From | Ein definiertes Attribut. | _What the world was started from: the name of the template its first version was copied from._ |
 
 ## 2 Faktentypen
 
@@ -1396,7 +1399,7 @@ _ƒ kennzeichnet eine berechnete Spalte._
 - eine **Scenario Departure** verweist auf genau ein **Scenario**
 - eine **Street Feature** kann auf ein **Street Feature Group** verweisen
 - eine **Rulebook Version** kann auf ein **Engine** verweisen
-- eine **Rulebook Version** kann auf ein **Town** verweisen
+- eine **Rulebook Version** kann auf ein **World** verweisen
 - eine **ERB Table** kann auf ein **ERB Table** verweisen
 - ein **ERB Field** kann auf ein **ERB Table** verweisen
 - ein **ERB User** kann auf ein **ERB Role** verweisen
@@ -1418,7 +1421,7 @@ _ƒ kennzeichnet eine berechnete Spalte._
 - ein **ERB Status Snapshot** kann auf ein **ERB Build Phase** verweisen
 - ein **ERB Story Dependency** kann auf ein **ERB User Story** verweisen
 - ein **App User** kann auf ein **App Role** verweisen
-- ein **Town** verweist auf genau ein **App User**
+- ein **World** verweist auf genau ein **App User**
 
 ## 3 Operative Regeln
 
@@ -1478,17 +1481,17 @@ den das Regelbuch bereits berechnet (querverwiesen als DR-N in den definitorisch
 - Ein Node Layout **muss** ein Layout; ein Node Key; ein X; und ein Y haben.
 - Ein Layout Slot **muss** ein Sort Order; ein X; und ein Y haben.
 - Ein Page Text **muss** ein Text haben.
-- Ein Town Text **muss** ein Text haben.
+- Ein World Text **muss** ein Text haben.
 - Eine Engine **muss** ein Label; eine Substrate; eine Description; und ein Sort Order haben und erfassen, ob es ist ein Default.
 - Ein Rulebook Tool **muss** ein Label; ein Adds; ein Sort Order; und ein Form haben.
 - Ein Stop **muss** ein Number; ein Label; ein Chip Label; ein Shows; ein Adds; ein Editor Path; und ein Form haben.
 - Ein Street Feature Group **muss** ein Label; eine Description; und ein Sort Order haben.
 - Eine Street Feature **muss** ein Label; eine Description; ein Switch Field; und ein Sort Order haben.
-- Eine Town Template **muss** ein Label; eine Description; eine File; ein Sort Order; und eine World Type haben und erfassen, ob es ist ein Default und ob es ist ein Random.
+- Eine World Template **muss** ein Label; eine Description; eine File; ein Sort Order; und eine World Type haben und erfassen, ob es ist ein Default und ob es ist ein Random.
 - Ein App User **muss** ein Email Address haben und erfassen, ob es ist active.
 - Eine ERB Customization **muss** eine Name haben.
-- Ein Town **muss** auf genau einen App User verweisen.
-- Ein Town **muss** ein Label und ein Created At haben.
+- Ein World **muss** auf genau einen App User verweisen.
+- Ein World **muss** ein Label und ein Created At haben.
 
 ## 4 Definitorische Regeln
 
@@ -1660,18 +1663,18 @@ aber hölzern ist — ein Signal für eine optionale Umformulierung, kein Fehler
 | **DR-158 Name** | Ein Node Layout: Name entspricht Node Layout ID. |
 | **DR-159 Name** | Ein Layout Slot: Name entspricht Layout Slot ID. |
 | **DR-160 Name** | Ein Page Text: Name entspricht Page Text ID. |
-| **DR-161 Name** | Ein Town Text: Name entspricht Town Text ID. |
+| **DR-161 Name** | Ein World Text: Name entspricht World Text ID. |
 | **DR-162 Name** | Eine Engine: Name entspricht Label. |
 | **DR-163 Name** | Ein Rulebook Tool: Name entspricht Label. |
 | **DR-164 Name** | Ein Stop: Name entspricht Label. |
 | **DR-165 Name** | Ein Street Feature Group: Name entspricht Label. |
 | **DR-166 Name** | Eine Street Feature: Name entspricht Label. |
-| **DR-167 Name** | Eine Town Template: Name entspricht Label. |
+| **DR-167 Name** | Eine World Template: Name entspricht Label. |
 | **DR-168 Name** | Eine Rulebook Version: Name wird berechnet als „v“, gefolgt von der Number. |
 | **DR-169 Name** | Ein Rulebook Edit: Name wird berechnet als die Table Name, gefolgt von ein Leerzeichen, gefolgt von der Row Key. |
 | **DR-170 Name** | Ein App User: Name entspricht Display Name. |
 | **DR-171 Name** | Eine App Role: Name entspricht Title. |
-| **DR-172 Name** | Ein Town: Name entspricht Label. |
+| **DR-172 Name** | Ein World: Name entspricht Label. |
 
 ## 5 Rückverfolgbarkeit zum Schema
 
@@ -1840,18 +1843,18 @@ dieselbe Logik, die das Regelbuch speichert, geschrieben für Fachleser._
 | **NodeLayouts.Name** | Formel | `NodeLayoutId` |
 | **LayoutSlots.Name** | Formel | `LayoutSlotId` |
 | **PageTexts.Name** | Formel | `PageTextId` |
-| **TownTexts.Name** | Formel | `TownTextId` |
+| **WorldTexts.Name** | Formel | `WorldTextId` |
 | **Engines.Name** | Formel | `Label` |
 | **RulebookTools.Name** | Formel | `Label` |
 | **Stops.Name** | Formel | `Label` |
 | **StreetFeatureGroups.Name** | Formel | `Label` |
 | **StreetFeatures.Name** | Formel | `Label` |
-| **TownTemplates.Name** | Formel | `Label` |
+| **WorldTemplates.Name** | Formel | `Label` |
 | **RulebookVersions.Name** | Formel | `Concat("v", Number)` |
 | **RulebookEdits.Name** | Formel | `Concat(TableName, " ", RowKey)` |
 | **AppUsers.Name** | Formel | `DisplayName` |
 | **AppRoles.Name** | Formel | `Title` |
-| **Towns.Name** | Formel | `Label` |
+| **Worlds.Name** | Formel | `Label` |
 
 ---
 

@@ -1,17 +1,17 @@
 #!/usr/bin/env bash
-# ./start.sh            the site (foreground; Ctrl-C stops it): sign in, your towns, each a street of its versions; every town runs in the site itself
+# ./start.sh            the site (foreground; Ctrl-C stops it): sign in, your worlds, each a street of its versions; every world runs in the site itself
 # ./start.sh --front    the same site, with a member's house run in a designer of its own, a container
-#                       on this machine (town-copy/). Build the copy's image first: docker build -f town-copy/Dockerfile -t southpark-town-copy:dev .
+#                       on this machine (world-copy/). Build the copy's image first: docker build -f world-copy/Dockerfile -t southpark-town-copy:dev .
 # ./start.sh --editor   the generated rulebook editor, in its own container
 # ./start.sh --concept-editor   the same editor on the concept rulebook, in a second container
-# ./start.sh --tables-editor    the same editor on the town's tables (the Rulebook stop), in a third: on a folder the app prepares
-# (The app runs these itself when a form's "Rulebook editor" link is opened: app/server.js.)
+# ./start.sh --tables-editor    the same editor on the world's tables (the Rulebook stop), in a third: on a folder the app prepares
+# (The app runs these itself when a form's "Rulebook editor" link is opened: app/routes/editors.mjs.)
 # An editor runs in Docker where there is docker, and without it where there is not (a published
 # site): edit-rulebook.sh --host, the same editor as this user, on the ports below, under the path
 # the app serves it at (EDITOR_BASE_PATH, which the app sets).
 set -euo pipefail
 
-PROJECT_NAME="Effortless Towns"
+PROJECT_NAME="Effortless Open Worlds"
 EXPERIENCE_DESCRIPTION="Jessica Talisman's ontology explainer on one rulebook, with interchangeable Postgres, TypeScript and OWL engines and an admin"
 START_COMMAND='./start.sh'
 PORT=43210
@@ -28,7 +28,7 @@ CONCEPT_EDITOR_PG_PORT=43623
 # Without Docker each editor also runs its page's dev server, behind its UI port, on one of these.
 EDITOR_VITE_PORT=43614
 CONCEPT_EDITOR_VITE_PORT=43624
-# The editor of the town's tables: the app links to its UI port and hands its database the town's rows (app/server.js reads the same names).
+# The editor of the world's tables: the app links to its UI port and hands its database the world's rows (app/core/env.mjs reads the same names).
 TABLES_EDITOR_API_PORT="${TABLES_EDITOR_API_PORT:-43661}"
 TABLES_EDITOR_UI_PORT="${TABLES_EDITOR_UI_PORT:-43662}"
 TABLES_EDITOR_PG_PORT="${TABLES_EDITOR_PG_PORT:-43663}"
@@ -70,11 +70,11 @@ fi
 
 if [[ "${1:-}" == "--tables-editor" ]]; then
   # The tables are written from the stored rulebook, so their editor runs on a copy of them in a folder of the running app's own, which the
-  # app prepares when the Rulebook stop is opened (the generated editor's files from town-tables/, and the tables as they are now).
+  # app prepares when the Rulebook stop is opened (the generated editor's files from world-tables/, and the tables as they are now).
   TABLES_EDITOR_DIR="${TABLES_EDITOR_DIR:-$PROJECT_ROOT/.run/$PORT/tables-editor}"
   [[ -f "$TABLES_EDITOR_DIR/edit-rulebook.sh" && -f "$TABLES_EDITOR_DIR/effortless-rulebook.rulebook.json" ]] \
     || fail "The tables' rulebook editor has no folder yet ($TABLES_EDITOR_DIR): start the app (./start.sh) and open its Rulebook stop, which prepares it and starts this editor"
-  printf '%s\n' "Rulebook editor of the town's tables: http://localhost:${TABLES_EDITOR_UI_PORT}  (API http://localhost:${TABLES_EDITOR_API_PORT})" \
+  printf '%s\n' "Rulebook editor of the world's tables: http://localhost:${TABLES_EDITOR_UI_PORT}  (API http://localhost:${TABLES_EDITOR_API_PORT})" \
     "Its Save rewrites $TABLES_EDITOR_DIR/effortless-rulebook.rulebook.json; the app takes what that says into the stored rulebook."
   run_editor "$TABLES_EDITOR_DIR" "$TABLES_EDITOR_API_PORT" "$TABLES_EDITOR_UI_PORT" "$TABLES_EDITOR_PG_PORT" "$TABLES_EDITOR_VITE_PORT"
 fi
@@ -99,9 +99,9 @@ done
 # --front: the two commands that start and stop a copy of the site (app/lib/copies.mjs), as containers on this machine.
 if [[ "${1:-}" == "--front" ]]; then
   command -v docker >/dev/null 2>&1 || fail "--front starts each opened house as a container, and docker was not found on PATH"
-  docker image inspect "${TOWN_COPY_IMAGE:-southpark-town-copy:dev}" >/dev/null 2>&1 \
-    || fail "--front needs the copy's image: run 'docker build -f town-copy/Dockerfile -t southpark-town-copy:dev .' in $PROJECT_ROOT"
-  export TOWN_COPY_START="$PROJECT_ROOT/town-copy/start-copy.sh" TOWN_COPY_STOP="$PROJECT_ROOT/town-copy/stop-copy.sh"
+  docker image inspect "${WORLD_COPY_IMAGE:-southpark-town-copy:dev}" >/dev/null 2>&1 \
+    || fail "--front needs the copy's image: run 'docker build -f world-copy/Dockerfile -t southpark-town-copy:dev .' in $PROJECT_ROOT"
+  export WORLD_COPY_START="$PROJECT_ROOT/world-copy/start-copy.sh" WORLD_COPY_STOP="$PROJECT_ROOT/world-copy/stop-copy.sh"
 elif [[ -n "${1:-}" ]]; then
   fail "Unknown argument $1. Usage: ./start.sh [--front | --editor | --concept-editor | --tables-editor]"
 fi

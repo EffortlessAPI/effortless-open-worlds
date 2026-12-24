@@ -12,12 +12,31 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 
-const CHROME = process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+// The browser: CHROME_PATH when it is set, else Chrome where macOS puts it, else the first of the names a Linux machine (a CI runner) gives it
+// that is on the PATH. Never a guess: when none is there, the page tests say where they looked.
+const CHROME_NAMES = ['google-chrome', 'google-chrome-stable', 'chromium', 'chromium-browser'];
+export function findChrome() {
+  if (process.env.CHROME_PATH) return process.env.CHROME_PATH;
+  const mac = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+  if (fs.existsSync(mac)) return mac;
+  for (const dir of (process.env.PATH || '').split(path.delimiter)) {
+    for (const name of CHROME_NAMES) if (dir && fs.existsSync(path.join(dir, name))) return path.join(dir, name);
+  }
+  throw new Error(`No Chrome: not at ${mac}, and none of ${CHROME_NAMES.join(', ')} on the PATH. Set CHROME_PATH to run the page tests`);
+}
+// On Linux the browser runs as an ordinary user inside a container or a runner, where its own sandbox cannot start (the kernel refuses it
+// unprivileged user namespaces) and /dev/shm is small; the page tests run only the project's own pages, so the sandbox is off there and only there.
+// Headless Chromium on Linux has no pointing device, so the page's `(hover: none)` and `(pointer: coarse)` media queries match, as on a phone (the pencils
+// of the street and the Fair are always shown there, by design); a test of what a person with a mouse sees says it has one, as headless Chrome on macOS does.
+// No sound card: Chrome's audio clock follows the machine's output device and stands still when it is busy or gone (street-music saw 0.005 s after 3 s), so a page's music never played a step; with the output off the clock runs on its own.
+const LINUX_FLAGS = process.platform === 'linux'
+  ? ['--no-sandbox', '--disable-dev-shm-usage', '--blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4'] : [];
 
 export async function openPage(url, { timeoutMs = 20000 } = {}) {
+  const CHROME = findChrome();
   if (!fs.existsSync(CHROME)) throw new Error(`No Chrome at ${CHROME}: set CHROME_PATH to run the page tests`);
-  const profile = tempDir('towns-chrome-');
-  const chrome = spawn(CHROME, ['--headless=new', '--remote-debugging-pipe', '--no-first-run', '--no-default-browser-check',
+  const profile = tempDir('worlds-chrome-');
+  const chrome = spawn(CHROME, ['--headless=new', '--disable-audio-output', '--remote-debugging-pipe', '--no-first-run', '--no-default-browser-check', ...LINUX_FLAGS,
     `--user-data-dir=${profile}`, 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe', 'pipe', 'pipe'] });
   let log = '';
   chrome.stderr.on('data', (d) => { log += d; });
@@ -54,7 +73,14 @@ export async function openPage(url, { timeoutMs = 20000 } = {}) {
   // Chrome writes its profile until it has exited, so the profile goes after that.
   const close = async () => {
     if (chrome.exitCode === null && chrome.signalCode === null) { const exited = once(chrome, 'exit'); chrome.kill(); await exited; }
-    fs.rmSync(profile, { recursive: true, force: true, maxRetries: 5 });
+    // Its helper processes (on Linux, Chromium's zygote and renderers) can still be writing into the profile a moment after the browser itself is gone:
+    // the folder is removed when they have stopped, which is when it can be.
+    for (let attempt = 0; ; attempt++) {
+      try { fs.rmSync(profile, { recursive: true, force: true }); return; } catch (e) {
+        if (!['ENOTEMPTY', 'EBUSY'].includes(e.code) || attempt >= 100) throw e;
+        await new Promise((r) => setTimeout(r, 100));
+      }
+    }
   };
   try {
     const { targetId } = await send('Target.createTarget', { url });
@@ -74,6 +100,33 @@ export async function openPage(url, { timeoutMs = 20000 } = {}) {
         if (value) return value;
         if (Date.now() - start > timeoutMs) throw new Error(`The page never showed: ${what}\nIts message: ${await run("document.getElementById('message')?.textContent").catch(() => '?')}`);
         await new Promise((r) => setTimeout(r, 100));
+      }
+    };
+    // The page loaded again, and the NEW page waited for. `location.reload()` returns at once and the old document is still the page for a moment:
+    // an `until` that follows it can be satisfied by the old document (what it shows is what the test was waiting for), and the next step then runs in a
+    // document that is about to go (an answer of "Inspected target navigated or closed", or a drop made there that the new page never had).
+    // A mark left on the old window says which is which.
+    const reload = async () => {
+      await run(`window.__beforeReload = true`);
+      await run(`location.reload()`).catch(() => undefined);
+      await until(`window.__beforeReload === undefined && document.readyState === 'complete'`, 'the page, loaded again');
+    };
+    // The same for an address: the page navigated to it, and the NEW document waited for (an address of the same site leaves the old page answering for a moment).
+    const goto = async (url) => {
+      await run(`window.__beforeReload = true`);
+      await run(`location.href = ${JSON.stringify(url)}`).catch(() => undefined);
+      await until(`window.__beforeReload === undefined && document.readyState === 'complete'`, `the page at ${url}`);
+    };
+    // A click at a point, again and again as a person would when nothing happened, until the expression is truthy: for a page that takes
+    // its clicks only once it has finished starting, with nothing on it to say so (the world inside a frame).
+    const clickUntil = async (x, y, expression, what = expression) => {
+      const start = Date.now();
+      for (;;) {
+        await click(x, y);
+        const value = await run(expression).catch(() => undefined);
+        if (value) return value;
+        if (Date.now() - start > timeoutMs) throw new Error(`Clicking at (${x}, ${y}) never made the page show: ${what}`);
+        await new Promise((r) => setTimeout(r, 250));
       }
     };
     // A picture of the page at a given size, as PNG bytes, for a reader to look at.
@@ -129,6 +182,6 @@ export async function openPage(url, { timeoutMs = 20000 } = {}) {
       };
       return { run: runIn, until: untilIn };
     };
-    return { run, until, close, shot, size, click, drag, type, hover, frame, errors: () => [...thrown] };
+    return { run, until, reload, goto, clickUntil, close, shot, size, click, drag, type, hover, frame, errors: () => [...thrown] };
   } catch (e) { await close(); throw e; }
 }

@@ -9,7 +9,7 @@ import fs from 'node:fs';
 import { startApp, PROJECT, committedHub } from '../her-app/lib.mjs';
 
 const PORT = 43991;
-const launcher = () => ({ TOWN_COPY_START: path.join(PROJECT, 'testing/app/copy-as-process/start-copy.mjs'), TOWN_COPY_STOP: path.join(PROJECT, 'testing/app/copy-as-process/stop-copy.mjs') });
+const launcher = () => ({ WORLD_COPY_START: path.join(PROJECT, 'testing/app/copy-as-process/start-copy.mjs'), WORLD_COPY_STOP: path.join(PROJECT, 'testing/app/copy-as-process/stop-copy.mjs') });
 function visitor(origin) {
   let cookie = null;
   const ask = async (method, url, body) => {
@@ -36,18 +36,18 @@ test('a house dropped on another: the view is taken only when asked, and the set
   try {
     const admin = visitor(`http://localhost:${PORT}`);
     await admin.ok('POST', '/api/auth/simulated/sign-in', { email: 'admin@towns.test' });
-    const one = (await admin.ok('GET', '/api/home')).towns[0].houses[0];
+    const one = (await admin.ok('GET', '/api/home')).worlds[0].houses[0];
     await admin.ok('POST', '/api/houses/open', { facts: one.key });
     // house 2: no chain rule, no juggler drawn, a faster day
     await admin.ok('POST', '/api/rules/chain/switch', { on: false });
-    await admin.ok('POST', '/api/town/edit', { ops: [{ op: 'set', values: { StreetJugglerIsOn: false, StreetSpeed: 5 } }] });
-    await admin.ok('POST', '/api/town-admin/save', { name: 'No juggler, no chain' });
+    await admin.ok('POST', '/api/world/edit', { ops: [{ op: 'set', values: { StreetJugglerIsOn: false, StreetSpeed: 5 } }] });
+    await admin.ok('POST', '/api/world-admin/save', { name: 'No juggler, no chain' });
     await admin.ok('POST', '/api/copies/site/pull');
-    const two = (await admin.ok('GET', '/api/home')).towns[0].houses.find((h) => h.number === 2);
+    const two = (await admin.ok('GET', '/api/home')).worlds[0].houses.find((h) => h.number === 2);
     assert.ok(two.view.features.some((f) => f.id === 'juggler' && !f.on), 'a house says which street features it draws');
     assert.equal(two.view.speed, 5);
-    const world = async () => (await admin.ok('GET', '/api/town-admin/tables/Graphs')).rows[0];
-    const drop = async (take) => { await admin.ok('POST', '/api/town-admin/discard').catch(() => {}); await admin.ok('POST', '/api/houses/open', { into: one.key, from: two.key, take: { facts: false, ...take } }); return { pending: (await admin.ok('GET', '/api/versions')).pending, world: await world() }; };
+    const world = async () => (await admin.ok('GET', '/api/world-admin/tables/Graphs')).rows[0];
+    const drop = async (take) => { await admin.ok('POST', '/api/world-admin/discard').catch(() => {}); await admin.ok('POST', '/api/houses/open', { into: one.key, from: two.key, take: { facts: false, ...take } }); return { pending: (await admin.ok('GET', '/api/versions')).pending, world: await world() }; };
 
     let r = await drop({ view: true });
     assert.equal(r.world.StreetJugglerIsOn, false, 'the dropped house\'s street settings');
@@ -60,6 +60,6 @@ test('a house dropped on another: the view is taken only when asked, and the set
     assert.equal(r.world.StreetJugglerIsOn, true, 'its view is not taken with them');
     assert.notEqual(r.world.StreetSpeed, 5);
 
-    await admin.ok('POST', '/api/town-admin/discard');
+    await admin.ok('POST', '/api/world-admin/discard');
   } finally { app.stop(); }
 });

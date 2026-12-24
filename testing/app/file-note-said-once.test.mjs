@@ -7,21 +7,21 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { startApp, tempDir, townHub } from '../her-app/lib.mjs';
+import { startApp, tempDir, worldHub } from '../her-app/lib.mjs';
 import { openPage } from './browser.mjs';
 
 const PORT = 43878;
 
 test('the concept file changed on disk is said once on the LinkML stop, by the stop', { timeout: 5 * 60 * 1000 }, async () => {
-  const dir = tempDir('towns-file-note-');
+  const dir = tempDir('worlds-file-note-');
   const hub = path.join(dir, 'effortless-rulebook.json');
-  fs.copyFileSync(townHub(), hub);
+  fs.copyFileSync(worldHub(), hub);
   fs.writeFileSync(path.join(dir, 'effortless-open-worlds-concepts.json'), '{"not": "this"}');
   const app = await startApp({ engine: 'typescript', port: PORT, env: { RULEBOOK_PATH: hub } });
-  const page = await openPage(`http://127.0.0.1:${PORT}/v2/?stop=linkml`);
+  const page = await openPage(`http://127.0.0.1:${PORT}/?stop=linkml`);
   try {
     await page.size(1400, 900);
-    assert.equal((await app.api('GET', '/api/town-admin/changes?form=concept')).file.changedOnDisk, true, 'the file is changed on disk');
+    assert.equal((await app.api('GET', '/api/world-admin/changes?form=concept')).file.changedOnDisk, true, 'the file is changed on disk');
     const shown = `(() => { const on = (d) => { const n = d && d.getElementById('file-note'); return !!n && !n.hidden && n.getClientRects().length > 0; };
       const inner = document.querySelector('iframe[src*="stop-linkml"]');
       const d = inner && inner.contentDocument;
@@ -40,27 +40,27 @@ test('the concept file changed on disk is said once on the LinkML stop, by the s
 // The note came after a build: the build wrote the rulebook file and the concept file, the app took the rulebook file in, and the concept
 // file, written from it, was held as "saved from the rulebook file as it was before". A concept file that says what the rows say waits for nobody.
 test('a concept file that says what the rows say, written after the rulebook file was taken in, waits for nobody', { timeout: 5 * 60 * 1000 }, async () => {
-  const dir = tempDir('towns-file-level-');
+  const dir = tempDir('worlds-file-level-');
   const hub = path.join(dir, 'effortless-rulebook.json'), conceptFile = path.join(dir, 'effortless-open-worlds-concepts.json');
-  fs.copyFileSync(townHub(), hub);
+  fs.copyFileSync(worldHub(), hub);
   const app = await startApp({ engine: 'typescript', port: PORT, env: { RULEBOOK_PATH: hub } });
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   try {
-    await app.api('GET', '/api/town-admin/changes');
+    await app.api('GET', '/api/world-admin/changes');
     // The rulebook file saved from outside (a build): one word changed. Taken in as version 1.
     const document = JSON.parse(fs.readFileSync(hub, 'utf8'));
     const row = document.PageTexts.data.find((r) => r.PageTextId === 'concepts-write-file');
     row.Text = 'Overwrite the file from these rows.';
     fs.writeFileSync(hub, JSON.stringify(document, null, 2));
     await sleep(1500);
-    let state = await app.api('GET', '/api/town-admin/changes');
-    for (let i = 0; i < 20 && (state.conflict || state.changes.total); i++) { await sleep(500); state = await app.api('GET', '/api/town-admin/changes'); }
+    let state = await app.api('GET', '/api/world-admin/changes');
+    for (let i = 0; i < 20 && (state.conflict || state.changes.total); i++) { await sleep(500); state = await app.api('GET', '/api/world-admin/changes'); }
     assert.equal(state.changes.total, 0, 'the rulebook file was taken in');
     // Then the build writes the concept file from it: the concept form of these very rows.
     const { concepts } = await app.api('GET', '/api/concepts');
     fs.writeFileSync(conceptFile, JSON.stringify(concepts, null, 2));
     await sleep(1500);
-    for (let i = 0; i < 6; i++) { state = await app.api('GET', '/api/town-admin/changes?form=concept'); await sleep(500); }
+    for (let i = 0; i < 6; i++) { state = await app.api('GET', '/api/world-admin/changes?form=concept'); await sleep(500); }
     assert.equal(state.file.changedOnDisk, false, `nothing waits: ${state.file.why}`);
     assert.equal(state.changes.total, 0);
   } finally { app.stop(); }

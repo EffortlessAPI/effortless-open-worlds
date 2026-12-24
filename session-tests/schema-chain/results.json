@@ -1,0 +1,79 @@
+{
+  "test": "Schema-level reasoning, property chains, a transitive property and a sub-property (EL with role inclusions), no instance data",
+  "run_on": "2026-12-23",
+  "compiler": "effortless compile-rulebook (catalog tool)",
+  "second_engine": {
+    "engine": "effortless rulebook-to-typescript (catalog tool), run with node",
+    "computed_cells": 107661,
+    "equal": 107661,
+    "blank_written_differently": 0,
+    "other_differences": 0,
+    "examples": []
+  },
+  "reasoner": "HermiT 1.3.8.1099",
+  "catalog_tools": {
+    "compile-rulebook": "v2026.12.15.1409",
+    "rulebook-to-typescript": "v2026.12.20.0412"
+  },
+  "classes": 10,
+  "questions": 100,
+  "agree": 100,
+  "disagreements": [],
+  "entailed_by_hermit": 28,
+  "sound": "28 of 28 rulebook yes are HermiT yes",
+  "rulebook_yes_hermit_no": [],
+  "complete": "28 of 28 HermiT yes are rulebook yes",
+  "hermit_yes_rulebook_no": [],
+  "yes_between_different_classes": {
+    "hermit": 18,
+    "rulebook": 18,
+    "both": 18
+  },
+  "hermit_only_without_the_role_axioms_these_are_no_longer_entailed": [
+    "Axle SubClassOf CarPart",
+    "Axle SubClassOf Garaged",
+    "Hubcap SubClassOf CarPart",
+    "Hubcap SubClassOf Garaged",
+    "LooseWheel SubClassOf Axle",
+    "LooseWheel SubClassOf Car",
+    "LooseWheel SubClassOf Garage",
+    "LooseWheel SubClassOf Garaged",
+    "LooseWheel SubClassOf Hubcap",
+    "LooseWheel SubClassOf Spoke",
+    "Spoke SubClassOf CarPart",
+    "Spoke SubClassOf Garaged",
+    "Wheel SubClassOf Garaged"
+  ],
+  "unsatisfiable": {
+    "rulebook": [
+      "LooseWheel"
+    ],
+    "hermit": [
+      "LooseWheel"
+    ]
+  },
+  "rounds_run": 8,
+  "first_round_with_nothing_new": 6,
+  "rulebook_rows": 25276,
+  "rulebook_formula_cells": 107661,
+  "entailed_subsumptions_between_different_classes": [
+    "Axle SubClassOf CarPart",
+    "Axle SubClassOf Garaged",
+    "Car SubClassOf Garaged",
+    "Hubcap SubClassOf CarPart",
+    "Hubcap SubClassOf Garaged",
+    "LooseWheel SubClassOf Axle",
+    "LooseWheel SubClassOf Car",
+    "LooseWheel SubClassOf CarPart",
+    "LooseWheel SubClassOf Garage",
+    "LooseWheel SubClassOf Garaged",
+    "LooseWheel SubClassOf Hubcap",
+    "LooseWheel SubClassOf Outdoor",
+    "LooseWheel SubClassOf Spoke",
+    "LooseWheel SubClassOf Wheel",
+    "Spoke SubClassOf CarPart",
+    "Spoke SubClassOf Garaged",
+    "Wheel SubClassOf CarPart",
+    "Wheel SubClassOf Garaged"
+  ]
+}

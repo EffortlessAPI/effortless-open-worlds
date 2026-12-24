@@ -1,8 +1,8 @@
 // Scale (owner, 2026-12-19: "Scaling is probably the most important thing in our path right now. If it doesn't scale, we fail!!!").
 //
-// A world of N individuals goes the platform's whole way: a town file, laid over the build as a version's rows, the app started on it, and the town
-// asked for on every engine (GET /api/town with X-ERB-Backend, what every page asks). Every engine must
-//   - take a change and answer for the town after it within the time this test allows (SCALE_SECONDS, ten seconds unless said),
+// A world of N individuals goes the platform's whole way: a world file, laid over the build as a version's rows, the app started on it, and the world
+// asked for on every engine (GET /api/world with X-ERB-Backend, what every page asks). Every engine must
+//   - take a change and answer for the world after it within the time this test allows (ten seconds times SPEED_FACTOR),
 //   - say the same: the same links and classes hold, stated and concluded alike, the same totals,
 //   - keep the message: every conclusion says where it is held (at: its table, its row and the field that says it is concluded), so the explainer
 //     opens the rule and the facts behind it. A world that scales but cannot say why a fact holds has lost the point.
@@ -32,7 +32,7 @@
 // Postgres is compared there too).
 //
 // Postgres at a thousand (2026-12-20). Through the app it answered the world of 1,025 in 51 s after a change: the engine's mirror emptied
-// every base table and filled it again on every change (the town's tables are laid whole after each one), so every change was a whole load
+// every base table and filled it again on every change (the world's tables are laid whole after each one), so every change was a whole load
 // of the database and every cache the generated SQL keeps was emptied and refilled. The mirror now writes only the rows that differ
 // (lib/engines.mjs sync; testing/app/postgres-writes-what-changed.test.mjs), and rulebook-to-postgres refills only what they reach: 12 s.
 // Then two causes in the generated SQL (rulebook-to-postgres, MemoTwoKeyScanTests and MemoCacheAttributeTests): a cache matched on two
@@ -40,20 +40,20 @@
 // table of touched keys has no statistics (2.4 s of a write, now 1.1 s); and a cached field's function looked at its cache twice per call,
 // a million calls in a full read (4.9 s, now 3.0 s). After both: 8.1 s after a change. SCALE_BIG holds Postgres to the limit as well.
 //
-// Run: node --test testing/scale/scale.test.mjs          (SCALE_SIZES=9,65,129,257 and SCALE_SECONDS=10 are the defaults)
+// Run: node --test testing/scale/scale.test.mjs          (SCALE_SIZES=9,65,129,257 is the default; the limit is 10 s times SPEED_FACTOR)
 //      SCALE_BIG=1 node --test testing/scale/scale.test.mjs   (the world of 1,025; a few minutes)
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { startApp, committedHub, tempDir } from '../her-app/lib.mjs';
-import { townRows } from '../../app/lib/townfile.mjs';
-import { layTown } from '../../app/lib/laytown.mjs';
+import { SPEED_FACTOR, startApp, committedHub, tempDir } from '../her-app/lib.mjs';
+import { worldRows } from '../../app/lib/worldfile.mjs';
+import { layWorld } from '../../app/lib/layworld.mjs';
 import { world } from './world.mjs';
 
 const BIG = process.env.SCALE_BIG === '1';
 const SIZES = (process.env.SCALE_SIZES || (BIG ? '1025' : '9,65,129,257')).split(',').map(Number);
-const SECONDS = Number(process.env.SCALE_SECONDS || 10);
+const SECONDS = 10 * SPEED_FACTOR;
 const ENGINES = ['typescript', 'postgres', 'owl'];
 const HELD = ENGINES;     // the engines held to SECONDS
 const PORT = Number(process.env.SCALE_PORT || 43905);
@@ -67,12 +67,12 @@ const summary = (t) => ({
 
 for (const n of SIZES) {
   test(`a world of ${n}: laid, and computed by every engine within ${SECONDS} s, each saying the same and why`, { timeout: 60 * 60 * 1000 }, async (t) => {
-    // 1. The platform lays the town file over the build: what home does when a person starts a town from a file.
+    // 1. The platform lays the world file over the build: what home does when a person starts a world from a file.
     const started = Date.now();
     const hubPath = path.join(tempDir('scale-'), 'effortless-rulebook.json');
     fs.copyFileSync(committedHub(), hubPath);
-    const rows = townRows(world(n), hubPath);
-    layTown({ hubPath, town: Object.fromEntries(Object.entries(rows).map(([name, data]) => [name, { data }])) });
+    const rows = worldRows(world(n), hubPath);
+    layWorld({ hubPath, world: Object.fromEntries(Object.entries(rows).map(([name, data]) => [name, { data }])) });
     const laidS = (Date.now() - started) / 1000;
     t.diagnostic(`laid in ${laidS.toFixed(1)} s, the rulebook file ${(fs.statSync(hubPath).size / 1e6).toFixed(1)} MB`);
     assert.ok(laidS <= SECONDS, `laying a world of ${n} took ${laidS.toFixed(1)} s`);
@@ -82,25 +82,23 @@ for (const n of SIZES) {
     const app = await startApp({ port: PORT, env: { RULEBOOK_PATH: hubPath } });
     const ask = async (engine) => {
       const t0 = Date.now();
-      const town = await (await fetch(`http://127.0.0.1:${PORT}/api/town`, { headers: { 'X-ERB-Backend': engine } })).json();
-      assert.ok(!town.error, `${engine}: ${town.error}`);
-      return { town, s: (Date.now() - t0) / 1000 };
+      const answer = await (await fetch(`http://127.0.0.1:${PORT}/api/world`, { headers: { 'X-ERB-Backend': engine } })).json();
+      assert.ok(!answer.error, `${engine}: ${answer.error}`);
+      return { answer, s: (Date.now() - t0) / 1000 };
     };
     try {
       for (const engine of ENGINES) t.diagnostic(`${engine}, first asked (its part made if these fields are new): ${(await ask(engine)).s.toFixed(1)} s`);
 
-      // The page that reasons step by step (the Graph stop's left side) says so when the world is too big for it, and where its conclusions are:
-      // it never shows "0 conclusions" beside a graph that draws hundreds.
+      // The stored rulebook's own reading (GET /api/page: the form that reasons step by step) says whether this world is small enough for it.
       const page = await (await fetch(`http://127.0.0.1:${PORT}/api/page`, { headers: { 'X-ERB-Backend': 'typescript' } })).json();
       assert.deepEqual([page.size.individuals, page.size.stepByStep], [n, n <= page.size.upTo], 'the page knows whether it reasons this world step by step');
-      assert.match(page.texts['big-world-note'], /\{individuals\}/, 'and has the words to say where a large world\'s conclusions are');
 
       // 3. A change, as a page makes it: the last parent link of the line is taken away, so everybody above loses a descendant. Then every
-      //    engine is asked again, and THAT is what is held to the limit: a write, and the town after it.
+      //    engine is asked again, and THAT is what is held to the limit: a write, and the world after it.
       const line = Array.from({ length: Math.ceil((n - 1) / 4) }, (_, k) => `P${k * 4}`);
       const [parent, child] = line.slice(-2);
       const t0 = Date.now();
-      const edit = await fetch(`http://127.0.0.1:${PORT}/api/town/edit`, { method: 'POST', headers: { 'content-type': 'application/json', 'X-ERB-Backend': 'typescript' },
+      const edit = await fetch(`http://127.0.0.1:${PORT}/api/world/edit`, { method: 'POST', headers: { 'content-type': 'application/json', 'X-ERB-Backend': 'typescript' },
         body: JSON.stringify({ ops: [{ op: 'unstate', subject: parent, property: 'isParentOf', object: child }] }) });
       assert.ok(edit.ok, `the change was refused: ${(await edit.json()).error}`);
       const changeS = (Date.now() - t0) / 1000;
@@ -109,13 +107,13 @@ for (const n of SIZES) {
 
       const said = {};
       for (const engine of ENGINES) {
-        const { town, s } = await ask(engine);
-        t.diagnostic(`${engine}: ${s.toFixed(1)} s, ${town.links.length} links, ${town.classes.length} classes, ${town.totals.CountOfConclusions} conclusions`);
+        const { answer, s } = await ask(engine);
+        t.diagnostic(`${engine}: ${s.toFixed(1)} s, ${answer.links.length} links, ${answer.classes.length} classes, ${answer.totals.CountOfConclusions} conclusions`);
         if (HELD.includes(engine)) assert.ok(s <= SECONDS, `${engine} took ${s.toFixed(1)} s over a world of ${n}`);
         // The message: every conclusion is somewhere the explainer can open.
-        const lost = [...town.links, ...town.classes].filter((f) => f.concluded && !(f.at && f.at.table && f.at.key && f.at.concluded));
+        const lost = [...answer.links, ...answer.classes].filter((f) => f.concluded && !(f.at && f.at.table && f.at.key && f.at.concluded));
         assert.deepEqual(lost.map(factKey).slice(0, 5), [], `${engine}: conclusions with nowhere to explain them from`);
-        said[engine] = summary(town);
+        said[engine] = summary(answer);
       }
       // The ancestor line runs the whole world but for the link taken away: the transitive rule reaches every generation, on every engine.
       const ancestors = said.typescript.links.filter((l) => l.startsWith('isAncestorOf|P0|')).map((l) => l.split('|')[2]);

@@ -89,7 +89,7 @@ Dated figures: [How it is checked](docs/checks.md) has every test, [For ontologi
 HermiT numbers in full.
 
 - **Against HermiT.** HermiT is a reasoner that knows nothing of this project. On 2026-12-01 it read the exported
-  OWL of 128 random towns, with axioms added at random and rules switched on and off. In 124 of the towns HermiT
+  OWL of 128 random worlds, with axioms added at random and rules switched on and off. In 124 of the worlds HermiT
   and the rulebook held exactly the same facts. In the other 4, HermiT also concluded links from a thing to
   itself, which this rulebook never concludes. Once those links were stated, the two
   agreed fact for fact. The defined classes are also held to HermiT, at every setting, on every built-in world.
@@ -99,10 +99,15 @@ HermiT numbers in full.
 - **Round trips.** For OWL, LinkML and Excel, a file exported and imported unedited comes back as no change, and
   one edited comes back as exactly that edit. The whole tour is run as one test, with every file sent out and back
   after every step ([`lap.test.mjs`](testing/app/lap.test.mjs)).
-- **Scale.** On 2026-12-19 and 2026-12-20 the scale test ran a world of 1,025 individuals with 65,792 ancestor
-  links. TypeScript, Postgres and the OWL rules each answered within ten seconds after a change, and every one of
-  the 1,073,593 cells the OWL rules computed matched TypeScript
-  ([`scale.test.mjs`](testing/scale/scale.test.mjs)).
+- **Scale, and two ways to reason.** A world of up to 12 individuals also keeps every fact a rule could conclude
+  as a row, so its reasoning can be read row by row. A larger one keeps only what was stated and is computed from
+  tables the platform writes from it. The built-in **Four Generations** (54 individuals, 123 stated facts, 477
+  conclusions) is answered by each engine within a second of a change
+  ([`four-generations.test.mjs`](testing/app/four-generations.test.mjs)). On 2026-12-19 and 2026-12-20 the scale test
+  ran 1,025 individuals with 65,792 ancestor links: TypeScript, Postgres and the OWL rules each answered within ten
+  seconds of a change, and all 1,073,593 cells the OWL rules computed matched TypeScript
+  ([`scale.test.mjs`](testing/scale/scale.test.mjs)). Measured from 9 to 2,049 individuals on 2026-12-23, the
+  ten-second limit falls between 1,025 and 2,049 ([the curve](docs/checks.md#scale)).
 
 ### In the larger corpus
 
@@ -129,6 +134,9 @@ bash postgres-bootstrap/reset-rulebook-db.sh postgresql://postgres@localhost:543
 ./start.sh            # http://localhost:43210/  (stays in the foreground; Ctrl-C stops it)
 ```
 
+The quick tests run on every push:
+[![tests](https://github.com/EffortlessAPI/effortless-open-worlds/actions/workflows/tests.yml/badge.svg)](https://github.com/EffortlessAPI/effortless-open-worlds/actions/workflows/tests.yml)
+
 After a change to the rules, build: `npm install -g @effortlessapi/cli`, then `tools/build.sh`. It regenerates every
 engine, the explainer, the OWL and the docs, and loads the database again ([Building and running](docs/building.md)).
 
@@ -144,7 +152,7 @@ Pick who you are at the door, then start a world. The Excel and LinkML files nee
 | [Worlds and visualizers](docs/worlds.md) | The types, the built-in worlds, the visualizers. |
 | [Formats and round trips](docs/formats.md) | Each format both ways: what comes back, is carried, is refused. |
 | [The street](docs/street.md) | The first visualizer: what it draws. |
-| [Towns and versions](docs/towns-and-versions.md) | A world is a file; every Save is a version. |
+| [Worlds and versions](docs/worlds-and-versions.md) | A world is a file; every Save is a version. |
 | [The tools and the engines](docs/tools-and-engines.md) | The engines, Compare, the explainer and its witness. |
 | [How it is checked](docs/checks.md) | HermiT, the engines, the harness. |
 | [For ontologists](docs/ontologists.md) | The OWL mapping, how it reasons, where it differs from OWL. |
@@ -153,8 +161,7 @@ Pick who you are at the door, then start a world. The Excel and LinkML files nee
 | [Building and running](docs/building.md) | The build, the database, the tests. |
 | [Where it came from](docs/origin.md) | The explainer this began as a rebuild of, and what was added. |
 
-What is still being built: [TOWNS-PLAN.md](TOWNS-PLAN.md), and the hosted service (sign in, your own worlds and
-versions, an engine per person) in [SAAS-PLAN.md](SAAS-PLAN.md).
+What is open: [PLAN.md](PLAN.md).
 
 ## Credits and license
 

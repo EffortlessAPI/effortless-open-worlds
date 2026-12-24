@@ -9,8 +9,12 @@ import path from 'node:path';
 import net from 'node:net';
 import { execFileSync, spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { layTown } from '../../app/lib/laytown.mjs';
+import { layWorld } from '../../app/lib/layworld.mjs';
 
+// Every wall-clock limit of the tests (typescript-speed, tables-engine, app, hosted-visualizer, four-generations, scale) is its figure times this.
+// The figures were measured on the owner's machine; a slower machine (a GitHub runner's cores) says so with SPEED_FACTOR=<number> (default 1), the
+// one place a limit is scaled. It never hides a result: the failure message still prints the time taken.
+export const SPEED_FACTOR = (() => { const f = Number(process.env.SPEED_FACTOR ?? 1); if (!(f >= 1)) throw new Error(`SPEED_FACTOR must be a number of at least 1, got ${process.env.SPEED_FACTOR}`); return f; })();
 export const PROJECT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const SLUG = path.basename(PROJECT);
 // The tests never touch the database the running app uses: they keep their own.
@@ -91,9 +95,10 @@ export async function startApp({ port = 43298, engine, env = {} }) {
   // The app's own database, as the build loads it (one per port, made again each time), unless the test names one.
   const databaseUrl = env.DATABASE_URL || freshDatabase(`${TEST_DB}_${port}`);
   const base = `http://127.0.0.1:${port}`;
-  // The app runs on a copy of the tests' own town (townHub) unless the test names a rulebook: never on the project's own file.
-  const rulebook = env.RULEBOOK_PATH ? {} : { RULEBOOK_PATH: copyOf(townHub()) };
-  const server = spawn('node', ['server.js'], { cwd: path.join(PROJECT, 'app'), env: { ...process.env, PORT: String(port), TABLES_EDITOR_PG_PORT: '1', TABLES_EDITOR_UI_PORT: '1', ...rulebook, ...(env.RUN_AS === undefined && !env.TOWN_COPY_START ? { RUN_AS: 'engine' } : {}), ...env, DATABASE_URL: databaseUrl }, stdio: ['ignore', 'pipe', 'pipe'] });
+  // The app runs on a copy of the tests' own world (worldHub) unless the test names a rulebook: never on the project's own file.
+  const rulebook = env.RULEBOOK_PATH ? {} : { RULEBOOK_PATH: copyOf(worldHub()) };
+  const server = spawn('node', ['server.js'], { cwd: path.join(PROJECT, 'app'), env: { ...process.env, PORT: String(port), TABLES_EDITOR_PG_PORT: '1', TABLES_EDITOR_UI_PORT: '1', ...rulebook, ...(env.RUN_AS === undefined && !env.WORLD_COPY_START ? { RUN_AS: 'engine' } : {}), ...env, DATABASE_URL: databaseUrl,
+    STOP_WHEN_PID_GONE: String(process.pid) }, stdio: ['ignore', 'pipe', 'pipe'] });   // (the app, and any copy of the site it starts, stops when this test's process is gone, however it went: server.js)
   let log = '';
   server.stdout.on('data', (d) => { log += d; });
   server.stderr.on('data', (d) => { log += d; });
@@ -118,7 +123,7 @@ export async function startApp({ port = 43298, engine, env = {} }) {
   return { api, stop: () => server.kill(), log: () => log, engines: health.engines, databaseUrl };
 }
 
-// The tests' own town has every rule on. A test of what one rule concludes by itself switches them all off first, the way a reader does on the
+// The tests' own world has every rule on. A test of what one rule concludes by itself switches them all off first, the way a reader does on the
 // page (her five in rules, this rebuild's in addedRules): it never assumes version 1 starts with them off.
 export async function everyRuleOff(api) {
   const page = await api('GET', '/api/page');
@@ -128,8 +133,8 @@ export async function everyRuleOff(api) {
   if (left.length) throw new Error(`Every rule was switched off and ${left.join(', ')} still on`);
 }
 
-// Her page as it opens, in the tests' own town: her own Reset button (the reset-original scenario), which switches her ten facts on, keeps the
-// town's own facts listed and switched off, and switches every rule off. For a test written of her opening state (three child links from the
+// Her page as it opens, in the tests' own world: her own Reset button (the reset-original scenario), which switches her ten facts on, keeps the
+// world's own facts listed and switched off, and switches every rule off. For a test written of her opening state (three child links from the
 // Inverse rule, two mirrored links from the Symmetric one): until 2026-12-13 that state was version 1 itself. It is left unsaved, as her button leaves it.
 export const herOpening = (api) => api('POST', '/api/scenarios/reset-original/run');
 
@@ -143,7 +148,7 @@ export function seeded(seed) {
 // ------------------------------------------------------------------ the rulebooks as the repo commits them
 // What a test starts from: the file at git's HEAD, written once to a temporary file. Never the
 // project's own file, which holds whatever was last saved in the running app (2026-11-28: a Save
-// of the owner's test town, Milo and Liam among them, failed nine tests that read it).
+// of the owner's test world, Milo and Liam among them, failed nine tests that read it).
 const committedFiles = {};
 // A temporary folder for a test, removed when the test's process ends. Every test folder is made here: until
 // 2026-12-02 each file made its own with fs.mkdtempSync and none was ever removed, and 2,486 of them (1.8 GB)
@@ -156,10 +161,20 @@ export function tempDir(prefix) {
   return dir;
 }
 
+// Where a test keeps the pictures it takes of a page: a folder of TEST_SHOTS when somebody wants to look at them afterwards
+// (TEST_SHOTS=/some/folder node --test ...), else a temporary folder that goes with the test. Until 2026-12-22 twelve tests
+// named a folder of one session's own scratch space on one machine, and failed for everybody once that folder was gone.
+export function shotsDir(name) {
+  if (!process.env.TEST_SHOTS) return tempDir(`shots-${name}-`);
+  const dir = path.join(process.env.TEST_SHOTS, name);
+  fs.mkdirSync(dir, { recursive: true });
+  return dir;
+}
+
 export function committed(relative) {
   if (!committedFiles[relative]) {
     const text = execFileSync('git', ['show', `HEAD:./${relative}`], { cwd: PROJECT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
-    const file = path.join(tempDir('towns-committed-'), path.basename(relative));
+    const file = path.join(tempDir('worlds-committed-'), path.basename(relative));
     fs.writeFileSync(file, text);
     committedFiles[relative] = file;
   }
@@ -167,59 +182,59 @@ export function committed(relative) {
 }
 const HUB_RULEBOOK = 'effortless-rulebook/effortless-rulebook.json';
 // The committed rulebook file itself: version 1 as it is today. Only for a test that is ABOUT the committed files (the README's counts, the files being
-// level, what is published). A test of how the app behaves starts from townHub().
+// level, what is published). A test of how the app behaves starts from worldHub().
 export const committedHub = () => committed(HUB_RULEBOOK);
-// The town the tests start from (owner, 2026-12-14, after making a six-person town the new version 1: thirty tests that expected Otto failed). Version 1
-// is whatever town was last made the starting point, and it will change again; what a test checks is how the app behaves on a town it knows. So the tests
-// have a town of their own, testing/fixtures/full-town.json (her eight individuals and two schools' worth of facts, every rule on: version 1 as it was
-// until that day), laid over the COMMITTED build's rulebook files by the app's own layTown (the fields, the words and the pages are today's; a field added
+// The world the tests start from (owner, 2026-12-14, after making a six-person world the new version 1: thirty tests that expected Otto failed). Version 1
+// is whatever world was last made the starting point, and it will change again; what a test checks is how the app behaves on a world it knows. So the tests
+// have a world of their own, testing/fixtures/full-world.json (her eight individuals and two schools' worth of facts, every rule on: version 1 as it was
+// until that day), laid over the COMMITTED build's rulebook files by the app's own layWorld (the fields, the words and the pages are today's; a field added
 // since keeps the build's value). Made once for a test's process.
-let town = null;
-export function fullTown() {
-  if (!town) {
-    const dir = tempDir('towns-town-');
+let world = null;
+export function fullWorld() {
+  if (!world) {
+    const dir = tempDir('worlds-world-');
     const hub = path.join(dir, path.basename(HUB_RULEBOOK));
     fs.copyFileSync(committed(HUB_RULEBOOK), hub);
-    layTown({ hubPath: hub, town: JSON.parse(fs.readFileSync(path.join(PROJECT, 'testing', 'fixtures', 'full-town.json'), 'utf8')) });
-    town = { hub };
+    layWorld({ hubPath: hub, world: JSON.parse(fs.readFileSync(path.join(PROJECT, 'testing', 'fixtures', 'full-world.json'), 'utf8')) });
+    world = { hub };
   }
-  return town;
+  return world;
 }
-export const townHub = () => fullTown().hub;
-// The concept form of the tests' town, as the file the app writes for it (Make v1, and "write the concept file"). There is no committed one: the
-// committed concept file is the concept form of the committed version 1, and beside the tests' town it is a file that "already said something other
-// than the rulebook when this app started". The concept form is made from computed values, so the app itself makes it: an app on the tests' town is
+export const worldHub = () => fullWorld().hub;
+// The concept form of the tests' world, as the file the app writes for it (Make v1, and "write the concept file"). There is no committed one: the
+// committed concept file is the concept form of the committed version 1, and beside the tests' world it is a file that "already said something other
+// than the rulebook when this app started". The concept form is made from computed values, so the app itself makes it: an app on the tests' world is
 // asked for its concept rulebook (GET /api/concepts/rulebook.json, the text writeConceptFile writes). Made once for a test's process.
-let townConceptFile = null;
-export async function townConcepts() {
-  if (!townConceptFile) {
+let worldConceptFile = null;
+export async function worldConcepts() {
+  if (!worldConceptFile) {
     const port = 43261, engine = 'typescript';
     const app = await startApp({ engine, port });
     try {
       const res = await fetch(`http://127.0.0.1:${port}/api/concepts/rulebook.json`, { headers: { 'X-ERB-Backend': engine } });
       const text = await res.text();
-      if (!res.ok) throw new Error(`The concept form of the tests' town could not be made: ${text}`);
-      if (!JSON.parse(text).Things?.data?.length) throw new Error('The concept form of the tests\' town has no individuals');
-      const file = path.join(tempDir('towns-town-concepts-'), 'effortless-open-worlds-concepts.json');
+      if (!res.ok) throw new Error(`The concept form of the tests' world could not be made: ${text}`);
+      if (!JSON.parse(text).Things?.data?.length) throw new Error('The concept form of the tests\' world has no individuals');
+      const file = path.join(tempDir('worlds-world-concepts-'), 'effortless-open-worlds-concepts.json');
       fs.writeFileSync(file, text);
-      townConceptFile = file;
+      worldConceptFile = file;
     } finally { app.stop(); }
   }
-  return townConceptFile;
+  return worldConceptFile;
 }
 // The committed file itself, for an app to run on: a copy of the committed rulebook (version 1 as the build left it, every computed value
 // baked in). Only for a test
 // that is ABOUT the files as the build writes them (the download that must be the build's ontology/ file, the file page's view of a built file):
-// the tests' town is written by the app's own writer, which stores no computed value. Returns the rulebook's path, for RULEBOOK_PATH.
-export function committedTown() {
-  const dir = tempDir('towns-committed-town-');
+// the tests' world is written by the app's own writer, which stores no computed value. Returns the rulebook's path, for RULEBOOK_PATH.
+export function committedWorld() {
+  const dir = tempDir('worlds-committed-world-');
   const hub = path.join(dir, path.basename(HUB_RULEBOOK));
   fs.copyFileSync(committed(HUB_RULEBOOK), hub);
   return hub;
 }
 // A copy of a file in a folder of its own, for an app to save into (and keep its versions beside).
 function copyOf(file) {
-  const copy = path.join(tempDir('towns-app-'), path.basename(file));
+  const copy = path.join(tempDir('worlds-app-'), path.basename(file));
   fs.copyFileSync(file, copy);
   return copy;
 }

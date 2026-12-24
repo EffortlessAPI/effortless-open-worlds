@@ -1,0 +1,56 @@
+* { box-sizing: border-box; }
+body { margin: 0; font: 14px system-ui, sans-serif; color: #223; background: #f6f7fb; }
+header { padding: 10px 16px; background: #fff; border-bottom: 1px solid #dde; }
+h1 { margin: 0 0 4px; font-size: 18px; }
+.totals, .note, #message { margin: 2px 0; }
+.note { color: #8a5a00; }
+main { display: flex; height: calc(100vh - 90px); }
+#stage { flex: 1; overflow: auto; }
+#panel { width: 280px; overflow: auto; padding: 12px; background: #fff; border-left: 1px solid #dde; }
+#panel h2 { margin: 0 0 6px; font-size: 16px; }
+#panel ul { padding-left: 18px; margin: 4px 0 10px; }
+#panel li.concluded { font-style: italic; color: #556; }
+.hint { color: #889; }
+.lane-bg { fill: #eef0f8; }
+.lane-bg.unknown { fill: #f3efe6; }
+.lane-title { font-weight: 600; font-size: 13px; fill: #334; }
+.box rect { fill: #fff; stroke: #667; stroke-width: 1; rx: 5; }
+.box text { font-size: 12px; pointer-events: none; }
+.box { cursor: pointer; }
+.box.lit rect { stroke: #d03; stroke-width: 2.5; }
+.box.picked rect { fill: #fff3c4; }
+.box.dim { opacity: .35; }
+path.arrow { fill: none; stroke: #447; stroke-width: 1.3; opacity: .55; }
+path.arrow.concluded { stroke-dasharray: 5 4; stroke: #07a; }
+path.arrow.lit { opacity: 1; stroke-width: 2.2; }
+text.arrow-label { font-size: 10px; fill: #335; paint-order: stroke; stroke: #f6f7fb; stroke-width: 3px; pointer-events: none; }
+.world-type { margin: 2px 0; font-weight: 600; color: #334; }
+/* Inside a stop's left frame: no heading, the board fills the frame. */
+html.in-frame body { background: #fff; }
+html.in-frame header { padding: 4px 12px; }
+html.in-frame header h1 { display: none; }
+html.in-frame main { height: calc(100vh - 60px); }
+
+/* The Board as an editor: the link being drawn, its hint, the bin and the menu that asks which kind of fact. */
+.box.drop-target rect { stroke: #0a7; stroke-width: 3; fill: #e3fbef; }
+.box { touch-action: none; }
+path.arrow-hit { fill: none; stroke: transparent; stroke-width: 12; cursor: pointer; pointer-events: stroke; }
+path.arrow.picked { opacity: 1; stroke-width: 2.6; stroke: #d03; }
+.arrow-x { cursor: pointer; }
+.arrow-x circle { fill: #fff; stroke: #d03; stroke-width: 1.5; }
+.arrow-x path { stroke: #d03; stroke-width: 2; fill: none; }
+.arrow-x.concluded circle { stroke: #889; }
+.arrow-x.concluded path { stroke: #889; }
+#rubber { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 30; }
+#rubber[hidden] { display: none; }
+#rubber line { stroke: #0a7; stroke-width: 2.5; stroke-dasharray: 6 4; }
+.drop-hint { position: fixed; z-index: 40; margin: 0; padding: 4px 9px; background: #123; color: #fff; border-radius: 6px; font-size: 12px; pointer-events: none; }
+.drop-hint[hidden], .bin[hidden], .board-menu[hidden] { display: none; }
+.bin { position: fixed; right: 296px; bottom: 16px; z-index: 35; padding: 10px 16px; background: #fff; border: 2px dashed #b44; border-radius: 10px; color: #922; }
+.bin.drop-target { background: #fde4e4; border-style: solid; }
+.board-menu { position: fixed; z-index: 50; display: flex; flex-direction: column; gap: 4px; min-width: 210px; max-width: 340px; max-height: 70vh; overflow: auto; padding: 8px; background: #fff; border: 1px solid #99a; border-radius: 10px; box-shadow: 0 6px 20px #0003; }
+.board-menu b { font-size: 13px; margin-bottom: 2px; }
+.board-menu button { text-align: left; padding: 6px 9px; border: 1px solid #c8c8dc; border-radius: 8px; background: #fff; cursor: pointer; font: inherit; }
+.board-menu button:hover, .board-menu button:focus-visible { background: #fff1c2; border-color: #d03; }
+.board-menu button i { color: #d03; font-style: normal; font-weight: 700; }
+.board-menu button.linkish { border: 0; background: none; color: #5b6676; text-decoration: underline; }

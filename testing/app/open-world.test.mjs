@@ -12,11 +12,11 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { PROJECT, startApp, tempDir, townHub } from '../her-app/lib.mjs';
+import { PROJECT, startApp, tempDir, worldHub } from '../her-app/lib.mjs';
 
-const HUB = townHub();   // the tests' own town over the committed build (lib.mjs townHub), never the project's own file
+const HUB = worldHub();   // the tests' own world over the committed build (lib.mjs worldHub), never the project's own file
 function copyOfHub() {
-  const dir = tempDir('towns-open-world-');
+  const dir = tempDir('worlds-open-world-');
   const file = path.join(dir, 'effortless-rulebook.json');
   fs.copyFileSync(HUB, file);
   return file;
@@ -38,7 +38,7 @@ test('the rulebook never states that a fact about the cast is false', () => {
 for (const engine of ['typescript', 'owl', 'postgres']) {
   test(`${engine}: a fact is TRUE when stated or concluded, and otherwise not known`, async () => {
     const app = await startApp({ engine, port: 43297, env: { RULEBOOK_PATH: copyOfHub() } });
-    const statements = async () => Object.fromEntries((await app.api('GET', '/api/town-admin/tables/Statements?computed=1')).rows
+    const statements = async () => Object.fromEntries((await app.api('GET', '/api/world-admin/tables/Statements?computed=1')).rows
       .map((r) => [r.StatementId, r]));
     try {
       await app.api('POST', '/api/rules/inverse/switch', { on: false });      // (every rule is on in version 1)

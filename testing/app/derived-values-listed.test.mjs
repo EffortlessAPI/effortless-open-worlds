@@ -2,8 +2,8 @@
 // riding the rides, timeouts, and all of that to be in the facts, conclusions or definitions. Why is all of that calculation math not in the lists").
 // Ivy's card said when her ride ends, the seconds left, whether she is still on and whether her ride has a length; no list said any of it: What is
 // stated leaves out what nobody states, and What follows took only links and "is a". Now:
-//   - the town's tables count each derived value an individual has among the conclusions (rulebook-to-ontology reasoning.py totals: CountOfConclusions),
-//   - What follows lists it, beside the links and classes the rules conclude: on the graph (graph.js) and in every page's lists (TownTools.facts),
+//   - the world's tables count each derived value an individual has among the conclusions (rulebook-to-ontology reasoning.py totals: CountOfConclusions),
+//   - What follows lists it, beside the links and classes the rules conclude: on the graph (graph.js) and in every page's lists (WorldTools.facts),
 //     with its formula on hover and the explainer's mark,
 //   - and the lists still add up to the world's own count.
 //
@@ -13,21 +13,22 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { PROJECT, startApp, committedHub, tempDir } from '../her-app/lib.mjs';
-import { townRows } from '../../app/lib/townfile.mjs';
-import { layTown } from '../../app/lib/laytown.mjs';
+import { worldRows } from '../../app/lib/worldfile.mjs';
+import { layWorld } from '../../app/lib/layworld.mjs';
 import { openPage } from './browser.mjs';
+import { asOnceStated } from './fair-as-once-stated.mjs';
 
-// town-tools.js is a page's script that also answers Node (module.exports): read as the page reads it, since the app's folder is a package of ES modules.
-const Tools = (() => { const module = { exports: {} }; new Function('module', fs.readFileSync(path.join(PROJECT, 'app/public/v2/town-tools.js'), 'utf8'))(module); return module.exports; })();
+// world-tools.js is a page's script that also answers Node (module.exports): read as the page reads it, since the app's folder is a package of ES modules.
+const Tools = (() => { const module = { exports: {} }; new Function('module', fs.readFileSync(path.join(PROJECT, 'app/public/world-tools.js'), 'utf8'))(module); return module.exports; })();
 function familyFair() {
   const hubPath = path.join(tempDir('derived-listed-'), 'effortless-rulebook.json');
   fs.copyFileSync(committedHub(), hubPath);
-  const rows = townRows(fs.readFileSync(path.join(PROJECT, 'towns', 'family-fair.town.json'), 'utf8'), hubPath);
-  layTown({ hubPath, town: Object.fromEntries(Object.entries(rows).map(([name, data]) => [name, { data }])) });
+  const rows = worldRows(asOnceStated(fs.readFileSync(path.join(PROJECT, 'testing', 'fixtures', 'timed-rides.world.json'), 'utf8')), hubPath);
+  layWorld({ hubPath, world: Object.fromEntries(Object.entries(rows).map(([name, data]) => [name, { data }])) });
   return hubPath;
 }
 const DERIVED = ['rideEndsAt', 'secondsLeft', 'rideIsOn', 'onATimedRide'];
-const setUp = (app) => app.api('POST', '/api/town/edit', { ops: [{ op: 'clock', running: false, at: '2026-12-20T15:00:00Z' },
+const setUp = (app) => app.api('POST', '/api/world/edit', { ops: [{ op: 'clock', running: false, at: '2026-12-20T15:00:00Z' },
   { op: 'state', subject: 'Ivy', property: 'startedRidingAt', value: '2026-12-20T14:59:50Z' }] });
 
 test('every engine counts a derived value among the conclusions, and What follows lists it: the lists add up to the world\'s count', { timeout: 600000 }, async () => {
@@ -35,21 +36,21 @@ test('every engine counts a derived value among the conclusions, and What follow
   try {
     await setUp(app);
     for (const engine of ['typescript', 'postgres', 'owl']) {
-      const town = await app.api('GET', `/api/town?backend=${engine}`);
-      const derived = town.values.filter((v) => v.derived);
+      const world = await app.api('GET', `/api/world?backend=${engine}`);
+      const derived = world.values.filter((v) => v.derived);
       assert.ok(DERIVED.every((p) => derived.some((v) => v.individual === 'Ivy' && v.property === p)), `${engine}: Ivy has her derived values (${derived.filter((v) => v.individual === 'Ivy').map((v) => v.property)})`);
-      const f = Tools.facts(town);
+      const f = Tools.facts(world);
       const ivy = f.follows.filter((x) => x.subject === 'Ivy' && x.kind === 'value').map((x) => x.property).sort();
       assert.deepEqual(ivy.filter((p) => DERIVED.includes(p)), [...DERIVED].sort(), `${engine}: What follows lists Ivy's derived values`);
       assert.ok(!f.stated.some((x) => DERIVED.includes(x.property)), `${engine}: and What is stated does not`);
-      assert.equal(f.follows.length + f.defined.length, town.totals.CountOfConclusions, `${engine}: what follows and what is defined are what the world counts as concluded`);
+      assert.equal(f.follows.length + f.defined.length, world.totals.CountOfConclusions, `${engine}: what follows and what is defined are what the world counts as concluded`);
     }
   } finally { app.stop(); }
 });
 
 test('the graph\'s What follows lists Ivy\'s ride end, the seconds left and whether she is still on, each with its formula and the explainer\'s mark', { timeout: 300000 }, async () => {
   const port = 44164, app = await startApp({ port, engine: 'typescript', env: { RULEBOOK_PATH: familyFair() } });
-  const page = await openPage(`http://127.0.0.1:${port}/v2/graph.html?frame=graph&backend=typescript`);
+  const page = await openPage(`http://127.0.0.1:${port}/graph.html?frame=graph&backend=typescript`);
   try {
     await setUp(app);
     await page.size(1300, 1000);

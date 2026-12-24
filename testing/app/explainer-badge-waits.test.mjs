@@ -18,7 +18,7 @@ const card = `!!document.querySelector('.dag-hovercard-shell .dag-hovercard')`;
 
 test('the badge\'s card waits a second under the pointer, opens at once on a click, and no value says how to use it', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT });
-  const page = await openPage(`http://127.0.0.1:${PORT}/v2/graph.html?frame=graph&backend=typescript`);
+  const page = await openPage(`http://127.0.0.1:${PORT}/graph.html?frame=graph&backend=typescript`);
   try {
     await page.size(1300, 900);
     await page.until(`document.querySelectorAll(${JSON.stringify(ICON)}).length > 3 && window.EffortlessExplainer && document.querySelector(${JSON.stringify(ICON)} + '.dag-cell, ' + ${JSON.stringify(ICON)}.replace('.why-icon', '.why-icon.dag-cell'))`, 'what follows, with the explainer\'s marks');
@@ -38,7 +38,10 @@ test('the badge\'s card waits a second under the pointer, opens at once on a cli
     await page.hover(x, y);
     await page.until(card, 'the card, a second after the pointer rests on the badge');
     await page.hover(2, 2);
-    await page.until(`!${card}`, 'the card goes when the pointer leaves');
+    await page.until(`!${card}`, 'the card goes when the pointer leaves').catch(async (e) => {
+      // (what the page was in when it did not: the shell, what is at the point the pointer went to, and where the page is scrolled)
+      throw new Error(`${e.message}\n${await page.run(`JSON.stringify({ shell: document.querySelector('.dag-hovercard-shell')?.outerHTML.slice(0, 300), at: document.elementFromPoint(2, 2)?.outerHTML.slice(0, 160), scroll: [scrollX, scrollY], size: [innerWidth, innerHeight], icon: ${JSON.stringify([x, y])}, hover: [...document.querySelectorAll(':hover')].map((n) => n.tagName + '.' + n.className).slice(-4) })`)}`);
+    });
 
     // A click: the card at once, and the page stays where it is.
     const [cx, cy] = await page.run(centre(2));

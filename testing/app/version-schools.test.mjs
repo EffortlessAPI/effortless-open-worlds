@@ -9,21 +9,21 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { startApp, tempDir, townHub } from '../her-app/lib.mjs';
+import { startApp, tempDir, worldHub } from '../her-app/lib.mjs';
 import { openPage } from './browser.mjs';
 
 const PORT = 43313;
 const SCHOOL = 'BremenElementary';
 const env = () => {
-  const dir = tempDir('towns-version-schools-'), file = path.join(dir, path.basename(townHub()));
-  fs.copyFileSync(townHub(), file);
+  const dir = tempDir('worlds-version-schools-'), file = path.join(dir, path.basename(worldHub()));
+  fs.copyFileSync(worldHub(), file);
   return { RULEBOOK_PATH: file };
 };
 // What a row of the versions answer says: [the setting, [school, students]...].
 const says = (v) => [v.rules.bigSchoolMinSize, ...v.data.schools.map((s) => [s.id, s.students])];
 const byNumber = (v) => Object.fromEntries(v.versions.map((x) => [x.number, says(x)]));
 const setBigAt = async (app, n) => {
-  await app.api('POST', '/api/town/edit', { ops: [{ op: 'set', values: { BigSchoolMinSize: n } }] });
+  await app.api('POST', '/api/world/edit', { ops: [{ op: 'set', values: { BigSchoolMinSize: n } }] });
 };
 
 test('every version says how many students make a school big (its rules) and how many attend each school (its data); the unsaved row says the combination', async () => {
@@ -37,12 +37,12 @@ test('every version says how many students make a school big (its rules) and how
     await app.api('POST', '/api/facts', { subject: 'Dax', property: 'attends', object: 'Bremen Elementary' });
     v = await app.api('GET', '/api/versions');
     assert.deepEqual(says(v.pending), [2, [SCHOOL, 2]], 'the unsaved row: the same rule, two students');
-    await app.api('POST', '/api/town-admin/save', { name: 'Dax goes to school' });
+    await app.api('POST', '/api/world-admin/save', { name: 'Dax goes to school' });
     // A bigger big school is a rule: v3 keeps it.
     await setBigAt(app, 3);
     v = await app.api('GET', '/api/versions');
     assert.deepEqual(says(v.pending), [3, [SCHOOL, 2]], 'the unsaved row: the new rule, the same students');
-    await app.api('POST', '/api/town-admin/save', { name: 'three make a big school' });
+    await app.api('POST', '/api/world-admin/save', { name: 'three make a big school' });
     v = await app.api('GET', '/api/versions');
     assert.deepEqual(byNumber(v), { 1: [2, [SCHOOL, 1]], 2: [2, [SCHOOL, 2]], 3: [3, [SCHOOL, 2]] }, 'each version says its own, whichever is current');
 
@@ -59,9 +59,9 @@ test('the versions page shows each version\'s rules and data under an icon each,
   const page = await openPage(`http://127.0.0.1:${PORT}/versions.html`);
   try {
     await app.api('POST', '/api/facts', { subject: 'Dax', property: 'attends', object: 'Bremen Elementary' });
-    await app.api('POST', '/api/town-admin/save', { name: 'Dax goes to school' });
+    await app.api('POST', '/api/world-admin/save', { name: 'Dax goes to school' });
     await setBigAt(app, 3);
-    await page.run('location.reload()');
+    await page.reload();
     await page.until(`document.querySelectorAll('#list tr').length === 3`, 'two versions and the unsaved row');
     const words = Object.fromEntries((await app.api('GET', '/api/rows')).PageTexts.map((x) => [x.PageTextId, x.Text]));
     const fill = (key, values) => words[key].replace(/\{(\w+)\}/g, (_, k) => values[k]);

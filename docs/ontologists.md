@@ -82,7 +82,7 @@ library, and generated OWL with SHACL rules. **That third engine is not the file
 own tables as classes (`Things`, `Statements`, `Firings`...) and its formulas as SHACL-AF SPARQL rules: an execution
 substrate for the rulebook, where `isParentOf` is a row. The file above is the ontology itself, where `isParentOf` is
 an `owl:ObjectProperty`. Compare checks every computed value on all three engines for the current facts,
-for the stored rulebook; the town's tables are compared the same way (`POST /api/tables/conformance`).
+for the stored rulebook; the world's tables are compared the same way (`POST /api/tables/conformance`).
 
 Every conclusion explains itself: hover a dotted value and the explainer shows the rule, then the values it came
 from, down to the facts somebody stated.
@@ -93,10 +93,10 @@ Three engines agreeing shows that three compilers are faithful to one set of for
 are right. For that, the exported OWL (with the axioms of the rules that are switched on) goes to HermiT, which knows
 nothing of this project, and what it entails is held against what the rulebook concluded, fact for fact.
 
-- **In the app**: **Ask HermiT**, beside Compare, does it for the town as it stands and says how many facts both hold.
-- **In the tests**: [`testing/app/owl-reasoner.test.mjs`](../testing/app/owl-reasoner.test.mjs) walks random towns: facts
+- **In the app**: **Ask HermiT**, beside Compare, does it for the world as it stands and says how many facts both hold.
+- **In the tests**: [`testing/app/owl-reasoner.test.mjs`](../testing/app/owl-reasoner.test.mjs) walks random worlds: facts
   stated and switched, every rule on and off, and axioms the seed does not have (a property made symmetric or
-  transitive, an inverse, a subproperty, a chain), added the way the ontology form adds a row. On 2026-12-01 it compared 128 towns (86 on TypeScript, 30 on
+  transitive, an inverse, a subproperty, a chain), added the way the ontology form adds a row. On 2026-12-01 it compared 128 worlds (86 on TypeScript, 30 on
   Postgres, 12 on the OWL engine). In 124 of them HermiT and the rulebook held exactly the same facts. In the other 4
   HermiT had concluded links from a thing to itself; with those links stated in the rulebook the two agreed fact for
   fact in all 4 (in one of them the rulebook had also said its six rounds were not enough, and what HermiT held beyond
@@ -108,7 +108,7 @@ HermiT runs through ROBOT in Docker ([`owl_reasoner.py`](../app/platform/orchest
 the answer key and never an engine: nothing it says goes into the rulebook.
 
 **Competency questions.** HermiT agreeing with the rulebook shows the rules are compiled faithfully, not that they
-mean what the town means. So the rulebook also carries the questions an ontologist would ask (its `CompetencyQuestions`
+mean what the world means. So the rulebook also carries the questions an ontologist would ask (its `CompetencyQuestions`
 table), written from what Talisman's explainer teaches, not from the axioms: is Donny a child of Martin, is Dax Donny's
 friend, is Bremen Elementary a school, is Martin Donny's spouse (no: he is his parent, and her disjoint rule
 says no one is both), is Clara Donny's parent (not known: nothing says so either way). Each says the answer it expects
@@ -122,7 +122,7 @@ orchestration/owl_reasoner.py ask <ontology.json>`) answers each three ways:
   not graded: the closed world has no "not known", and Bremen Elementary is absent as a school until the range
   rule has run, which is the point of asking it.
 
-[`testing/app/owl-reasoner.test.mjs`](../testing/app/owl-reasoner.test.mjs) asks them of the tests' own town, which has eight. With her five rules on, all eight agree on each engine.
+[`testing/app/owl-reasoner.test.mjs`](../testing/app/owl-reasoner.test.mjs) asks them of the tests' own world, which has eight. With her five rules on, all eight agree on each engine.
 
 ## Where it differs from OWL, exactly
 
@@ -136,6 +136,12 @@ orchestration/owl_reasoner.py ask <ontology.json>`) answers each three ways:
   transitive or chained, or chains that feed each other in a circle, are outside OWL 2 DL and HermiT will not reason
   over them. The rulebook has no such restriction and concludes anyway; there is then no answer to hold it against,
   and Ask HermiT says so in HermiT's words.
+  One built-in world is that case on purpose: in **The Valley Line, day one**, "is cut off from" is disjoint with "can
+  reach", and "can reach" is transitive, so the world's ontology is outside OWL 2 DL ("Use of non-simple property in
+  an axiom", in HermiT's words). Its links and classes are still held to an OWL 2 RL reasoner, which has no such
+  limit; only the question HermiT is asked (who is of each defined class) has no answer for that world.
+  [`world-tables.test.mjs`](../testing/tables/world-tables.test.mjs) names it, so a second such world is added on
+  purpose, never met by chance. The Valley Line itself, without that disjoint pair, is inside OWL 2 DL.
 - **One current value is the page's policy, not an axiom.** `Properties.HasOneCurrentValue` (grade level, role) keeps
   the value switched on most recently in effect and the earlier ones as a record. It is not `owl:FunctionalProperty`:
   the file states the one value in effect and no constraint, as her own Turtle file says of itself.
@@ -145,7 +151,7 @@ orchestration/owl_reasoner.py ask <ontology.json>`) answers each three ways:
 
 ## Open world
 
-As her page says, removing a statement does not make its opposite true. A fact about the town is TRUE (stated, or
+As her page says, removing a statement does not make its opposite true. A fact about the world is TRUE (stated, or
 concluded by a rule that is switched on) or not known (blank), never FALSE. Rules fire only on facts known to hold, and
 no rule concludes anything from a fact being absent. Domain and range infer, RDFS style; they do not validate. Stating
 that Dax attends something never checks that it is a school: with the Domain and range rule on, it concludes that it
@@ -178,13 +184,13 @@ things were added, each marked as an addition wherever it shows, and each switch
   axioms) is rows of `ERBTables` and `ERBFields`. The mapping is
   [`ontology_form.py`](../app/platform/orchestration/ontology_form.py), the catalog tool `rulebook-to-ontology`'s own
   Python. It works for any rulebook, both ways.
-- **The town as tables (the Postgres, Rulebook and Excel stops, [`town-tables/`](../town-tables/effortless-rulebook.rulebook.json))**
+- **The world as tables (the Postgres, Rulebook and Excel stops, [`world-tables/`](../world-tables/effortless-rulebook.rulebook.json))**
   is written by the platform from the stored rulebook, never by hand: a table for each property, where a fact is one
   row read from either end ("is parent of" and "is child of" are one row of the parent links, not two statements and
   an inverse rule), a formula for each axiom, the transitive rule as a closure at any depth, and a table of the
   individuals with a field for each class. Which table and field hold each kind of fact is rows of the tables
   themselves (`ERBFactSources`).
-  [`testing/tables/town-tables.test.mjs`](../testing/tables/town-tables.test.mjs) holds the tables to the stored
+  [`testing/tables/world-tables.test.mjs`](../testing/tables/world-tables.test.mjs) holds the tables to the stored
   rulebook's own engine, to an OWL 2 RL reasoner, and, for the classes the rulebook defines, to HermiT.
 
 ## What it does not do
@@ -200,12 +206,12 @@ things were added, each marked as an addition wherever it shows, and each switch
   individuals, and a rule application for each way an axiom could conclude one: the grounding is a hundred lines of
   code, the inference is formulas. It reads only the things, properties and axioms and decides nothing about which
   facts hold, and a test holds the committed rows to it.
-- **It does not scale, and is not meant to.** Ten individuals are 808 candidate facts and 2558 rule applications; an
-  eleventh adds 166 and 782. The count grows with the cube of the cast for each chain and each transitive property.
+- **It does not scale, and is not meant to.** Ten individuals are 808 candidate facts and 2738 rule applications; an
+  eleventh adds 166 and 822. The count grows with the cube of the cast for each chain and each transitive property.
   The rulebook file is 2 MB because the build bakes every computed value of every candidate into it (the answer key
   the conformance harness grades against); its stored rows are a quarter of that. This is a teaching ontology.
-- **One town in memory per running designer.** On the published site each person who signs in has a designer of
-  their own; on one machine every town opened runs in the site itself ([Towns and versions](towns-and-versions.md)).
+- **One world in memory per running designer.** On the published site each person who signs in has a designer of
+  their own; on one machine every world opened runs in the site itself ([Worlds and versions](worlds-and-versions.md)).
 
 ## What we would like your view on
 

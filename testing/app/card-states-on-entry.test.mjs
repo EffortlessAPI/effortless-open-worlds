@@ -6,7 +6,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { startApp } from '../her-app/lib.mjs';
 import { openPage } from './browser.mjs';
-import { CARD, showCard, townSays } from './town.mjs';
+import { CARD, showCard, worldSays } from './world.mjs';
 
 const FORM = (id) => `#person-pop .person[data-id="${id}"] form[data-add]`;
 const closed = `!document.getElementById('person-pop')?.open`;
@@ -23,7 +23,7 @@ test('a fact is stated as soon as its object is entered, with no button, and the
     await pick(page, 'Donny', 'isFriendOf');
     await page.run(`(() => { const i = document.querySelector(${JSON.stringify(`${FORM('Donny')} input[type=text]`)}); i.focus(); i.value = 'Tessa'; i.dispatchEvent(new InputEvent('input', { bubbles: true, inputType: 'insertReplacementText' })); return 1; })()`);
     await page.until(closed, 'the card closes once the fact is stated');
-    await townSays(app, (t) => t.links.some((l) => l.subject === 'Donny' && l.property === 'isFriendOf' && l.object === 'Tessa' && l.stated), 'Donny is friend of Tessa, stated');
+    await worldSays(app, (t) => t.links.some((l) => l.subject === 'Donny' && l.property === 'isFriendOf' && l.object === 'Tessa' && l.stated), 'Donny is friend of Tessa, stated');
     // A name typed, letter by letter, is not stated while it is typed; leaving the box (or Enter) states it.
     await showCard(page, 'Clara');
     await pick(page, 'Clara', 'isFriendOf');
@@ -33,7 +33,7 @@ test('a fact is stated as soon as its object is entered, with no button, and the
     assert.equal(await page.run(`!!document.getElementById('person-pop')?.open`), true, 'typing alone states nothing');
     await page.run(`document.querySelector(${JSON.stringify(FORM('Clara'))}).requestSubmit()`);     // Enter
     await page.until(closed, 'Enter states it and the card closes');
-    await townSays(app, (t) => t.links.some((l) => l.subject === 'Clara' && l.property === 'isFriendOf' && l.object === 'Dax' && l.stated), 'Clara is friend of Dax, stated');
+    await worldSays(app, (t) => t.links.some((l) => l.subject === 'Clara' && l.property === 'isFriendOf' && l.object === 'Dax' && l.stated), 'Clara is friend of Dax, stated');
     assert.deepEqual(await page.errors(), []);
   } finally { await page.close(); app.stop(); }
 });

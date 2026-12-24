@@ -1,4 +1,4 @@
-// The town's graph beside a stop, and the street beside it (owner, 2026-12-12):
+// The world's graph beside a stop, and the street beside it (owner, 2026-12-12):
 //
 //  * "When we highlight one or more (w/ ctrl+click) facts/inferences on the right - they should highlight in groups if they are
 //    right next to each other ... Right now if there are 2 selected items next to each other, the bottom of the 1st box bleeds into
@@ -9,7 +9,7 @@
 //  * "if we hover over a name in the right side, it could turn on all the immediate relationships from that one individual to the
 //    other related items - but like IN the app. move out and the lines go away." "the left name and right name highlight those (and
 //    all related connections) if we hover over the predicate it should focus on that ONE specific line (or multi-selected values)."
-//    "they should mirror the town graph": straight, thin, fanned only when two people share several links.
+//    "they should mirror the world graph": straight, thin, fanned only when two people share several links.
 //
 // Run: node --test testing/app/follows-and-street-links.test.mjs
 import test from 'node:test';
@@ -47,11 +47,11 @@ const pickedLines = (lines) => lines.filter((l) => l.picked).map((l) => l.light)
 test('lit lines next to each other are one box; a click picks one line, a click on another picks it instead, Ctrl-click picks several', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT });
   await app.api('POST', '/api/rules/chain/switch', { on: true });
-  const page = await openPage(`http://127.0.0.1:${PORT}/v2/graph.html?frame=graph&backend=typescript`);
+  const page = await openPage(`http://127.0.0.1:${PORT}/graph.html?frame=graph&backend=typescript`);
   try {
     await page.size(1200, 800);
     await page.until(`document.querySelectorAll('#stated li[data-light]').length >= 4`, 'the lists');
-    // The rules are in the Town panel, over the street's side (since 2026-12-13): pointing at one there lights its conclusions here, by a message (erb-lit).
+    // The rules are in the World panel, over the street's side (since 2026-12-13): pointing at one there lights its conclusions here, by a message (erb-lit).
     await page.run(`window.postMessage({ type: 'erb-lit', key: 'rule:chain' }, location.origin); true`);
     await page.until(`document.querySelectorAll('#inferences li.rule-lit').length >= 2`, 'the chain\'s conclusions lit');
     let lines = await page.run(LINES);
@@ -111,23 +111,23 @@ test('lit lines next to each other are one box; a click picks one line, a click 
 
 test('beside the street: a name pointed at draws all its links, a predicate its one link, as the graph draws them; what is picked stays drawn', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT });
-  // A sibling: a property of hers the town model has no table for (the owner's own example).
+  // A sibling: a property of hers the world model has no table for (the owner's own example).
   // (version 1 says Donny is sibling of Tessa, since 2026-12-13; is sibling of is symmetric there, so the Symmetric rule is switched off: one link a line)
   await app.api('POST', '/api/rules/symmetric/switch', { on: false });
-  const page = await openPage(`http://127.0.0.1:${PORT}/v2/?stop=street`, { timeoutMs: 40000 });
-  const town = `document.getElementById('stop-town').contentDocument`, street = `document.getElementById('stop-editor').contentWindow`;
-  // Where something of the town's frame is, in the page's own coordinates (where the mouse is moved), scrolled into view first (the list of what is stated is long).
-  const at = (selector, n = 0) => page.run(`(() => { const el = ${town}.querySelectorAll(${JSON.stringify(selector)})[${n}]; if (!el) return null; el.scrollIntoView({ block: 'nearest' }); const f = document.getElementById('stop-town').getBoundingClientRect(), r = el.getBoundingClientRect(); return [f.x + r.x + r.width / 2, f.y + r.y + r.height / 2]; })()`);
+  const page = await openPage(`http://127.0.0.1:${PORT}/?stop=street`, { timeoutMs: 40000 });
+  const world = `document.getElementById('stop-world').contentDocument`, street = `document.getElementById('stop-editor').contentWindow`;
+  // Where something of the world's frame is, in the page's own coordinates (where the mouse is moved), scrolled into view first (the list of what is stated is long).
+  const at = (selector, n = 0) => page.run(`(() => { const el = ${world}.querySelectorAll(${JSON.stringify(selector)})[${n}]; if (!el) return null; el.scrollIntoView({ block: 'nearest' }); const f = document.getElementById('stop-world').getBoundingClientRect(), r = el.getBoundingClientRect(); return [f.x + r.x + r.width / 2, f.y + r.y + r.height / 2]; })()`);
   const drawn = () => page.run(`${street}.street.related()`);
   const says = async () => (await drawn()).map((l) => `${l.s} ${l.words} ${l.o}`).sort();
   const onStreet = () => page.run(`${street}.document.querySelectorAll('#layer-links .relation path.line').length`);
   const predicate = (fact) => at(`#stated li[data-light="fact:${fact}"] .triple i`);
   try {
     await page.size(1600, 900);
-    await page.until(`${town}?.querySelector('#stated [data-who="Donny"]') && ${town}.querySelector('#graph [data-node="Donny"]') && ${street}.street?.plan()?.people.length`, 'the street and the town\'s graph');
+    await page.until(`${world}?.querySelector('#stated [data-who="Donny"]') && ${world}.querySelector('#graph [data-node="Donny"]') && ${street}.street?.plan()?.people.length`, 'the street and the world\'s graph');
     assert.deepEqual(await drawn(), [], 'nothing is drawn between the people until something is pointed at');
     // (a place with nothing to point at: the key's line under the graph, which sits against the bottom of the frame since 2026-12-13; the graph's own empty room is not empty to the pointer)
-    const empty = await page.run(`(() => { const f = document.getElementById('stop-town').getBoundingClientRect(), k = ${town}.querySelector('.key').getBoundingClientRect(); return [f.x + k.left + 60, f.y + k.top + k.height / 2]; })()`);
+    const empty = await page.run(`(() => { const f = document.getElementById('stop-world').getBoundingClientRect(), k = ${world}.querySelector('.key').getBoundingClientRect(); return [f.x + k.left + 60, f.y + k.top + k.height / 2]; })()`);
 
     // Donny's name in What is stated: every link of Donny's.
     const donny = await at('#stated [data-who="Donny"]');
@@ -148,7 +148,7 @@ test('beside the street: a name pointed at draws all its links, a predicate its 
     // and as thin as the graph's: a stated link the width of a stated edge, a concluded one of a concluded edge.
     const width = (doc, selector) => page.run(`(() => { const el = ${doc}.querySelector(${JSON.stringify(selector)}); return el ? getComputedStyle(el).strokeWidth : null; })()`);
     for (const [kind, edge] of [['stated', '#graph .edge:not(.con):not(.bad):not(.lit):not(.incident) path:not(.hit)'], ['concluded', '#graph .edge.con:not(.lit):not(.incident) path:not(.hit)']]) {
-      const onGraph = await width(town, edge);
+      const onGraph = await width(world, edge);
       assert.ok(onGraph, `the graph has a ${kind} edge to compare with`);
       assert.equal(await width(`${street}.document`, `.relation.${kind} path.line`), onGraph, `a ${kind} link is as thin as on the graph`);
     }
@@ -199,19 +199,19 @@ test('beside the street: a name pointed at draws all its links, a predicate its 
     await page.hover(empty[0], empty[1]);
     await page.until(`${street}.street.related().length > 1 && ${street}.street.related().every((l) => l.s === 'Martin' || l.o === 'Martin')`, 'Martin\'s links, picked');
     // Escape lets everything go.
-    await page.run(`${town}.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })) || true`);
+    await page.run(`${world}.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })) || true`);
     await page.until(`!${street}.street.related().length`, 'nothing drawn');
   } finally { await page.close(); app.stop(); }
 });
 
 // Owner, 2026-12-12: "Why aren't all of the Bremen Elementary rows highlighted?" Picking an individual lit only the lines of its LINKS
 // (the stated ones it is an end of), not the lines that say what it is: "Bremen Elementary is a School" (concluded) and "Bremen
-// Elementary is a Big School" (defined by the town) stayed dark. Every line that names the individual is lit.
+// Elementary is a Big School" (defined by the world) stayed dark. Every line that names the individual is lit.
 test('picking an individual lights every line that names it, the lines that say what it is among them', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT });
   await app.api('POST', '/api/rules/domain/switch', { on: true });
-  await app.api('POST', '/api/town/edit', { ops: [{ op: 'set', values: { BigSchoolMinSize: 1 } }] });
-  const page = await openPage(`http://127.0.0.1:${PORT}/v2/graph.html?frame=graph&backend=typescript`);
+  await app.api('POST', '/api/world/edit', { ops: [{ op: 'set', values: { BigSchoolMinSize: 1 } }] });
+  const page = await openPage(`http://127.0.0.1:${PORT}/graph.html?frame=graph&backend=typescript`);
   try {
     await page.size(1200, 800);
     await page.until(`document.querySelector('#stated [data-who="BremenElementary"]') && document.querySelectorAll('#inferences li[data-light]').length && document.querySelectorAll('#defined li').length`, 'the three lists, the school in each');
@@ -232,7 +232,7 @@ test('picking an individual lights every line that names it, the lines that say 
 // right." A person picked on the graph lit their lines already, but only a name picked in the lists was underlined (`picked`).
 test('a person picked on the graph is underlined by name in the lists, as a name picked there is; letting go takes it away', async () => {
   const app = await startApp({ engine: 'typescript', port: 43312 });
-  const page = await openPage(`http://127.0.0.1:43312/v2/graph.html?frame=graph&backend=typescript`);
+  const page = await openPage(`http://127.0.0.1:43312/graph.html?frame=graph&backend=typescript`);
   try {
     await page.size(1200, 800);
     await page.until(`document.querySelector('#stated [data-who="Donny"]') && document.querySelector('.graph [data-node="Donny"], [data-node="Donny"]')`, 'the lists and Donny on the graph');
@@ -257,14 +257,14 @@ test('a person picked on the graph is underlined by name in the lists, as a name
 test('a person picked on the graph is picked on the street too (the rest step back), and a relationship that is off has no links, concluded or stated', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT + 1 });
   await app.api('POST', '/api/rules/inverse/switch', { on: true });
-  await app.api('POST', '/api/town/edit', { ops: [{ op: 'property', property: 'isChildOf', on: false }] });
-  const page = await openPage(`http://127.0.0.1:${PORT + 1}/v2/?stop=street`, { timeoutMs: 40000 });
-  const town = `document.getElementById('stop-town').contentDocument`, street = `document.getElementById('stop-editor').contentWindow`;
-  const at = (selector) => page.run(`(() => { const el = ${town}.querySelector(${JSON.stringify(selector)}); const f = document.getElementById('stop-town').getBoundingClientRect(), r = el.getBoundingClientRect(); return [f.x + r.x + r.width / 2, f.y + r.y + r.height / 2]; })()`);
+  await app.api('POST', '/api/world/edit', { ops: [{ op: 'property', property: 'isChildOf', on: false }] });
+  const page = await openPage(`http://127.0.0.1:${PORT + 1}/?stop=street`, { timeoutMs: 40000 });
+  const world = `document.getElementById('stop-world').contentDocument`, street = `document.getElementById('stop-editor').contentWindow`;
+  const at = (selector) => page.run(`(() => { const el = ${world}.querySelector(${JSON.stringify(selector)}); const f = document.getElementById('stop-world').getBoundingClientRect(), r = el.getBoundingClientRect(); return [f.x + r.x + r.width / 2, f.y + r.y + r.height / 2]; })()`);
   try {
     await page.size(1600, 900);
-    await page.until(`${town}?.querySelector('#graph [data-node="Tessa"]') && ${street}.street?.plan()?.people.length`, 'the graph and the street');
-    assert.equal(await page.run(`[...${town}.querySelectorAll('#graph .edge-label, #graph text')].some((t) => /is child of/.test(t.textContent))`), false, 'no "is child of" on the graph while that relationship is off');
+    await page.until(`${world}?.querySelector('#graph [data-node="Tessa"]') && ${street}.street?.plan()?.people.length`, 'the graph and the street');
+    assert.equal(await page.run(`[...${world}.querySelectorAll('#graph .edge-label, #graph text')].some((t) => /is child of/.test(t.textContent))`), false, 'no "is child of" on the graph while that relationship is off');
     const tessa = await at('#graph [data-node="Tessa"] circle.shape');
     await page.click(tessa[0], tessa[1]);
     await page.until(`${street}.document.querySelectorAll('.person.stepback').length > 0`, 'the others step back on the street');

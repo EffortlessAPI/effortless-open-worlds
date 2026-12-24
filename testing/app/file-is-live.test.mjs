@@ -1,4 +1,4 @@
-// The rulebook page shows the rulebook of the rows here (owner, 2026-12-13: "the rulebook does NOT match the current town. It is like just the original
+// The rulebook page shows the rulebook of the rows here (owner, 2026-12-13: "the rulebook does NOT match the current world. It is like just the original
 // default v1 version"): an individual added and not yet saved is in it, on the ontology's page and on the model's; the file as it is saved is one link away.
 //
 // Run: node --test testing/app/file-is-live.test.mjs
@@ -13,7 +13,7 @@ const shows = (needle) => `[...document.querySelectorAll('#code .j-line code')].
 test('the rulebook page shows the rows here, unsaved changes included; the saved file is one link away', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT });
   try {
-    await app.api('POST', '/api/town/edit', { ops: [{ op: 'join', label: 'ZzNewcomer' }] });
+    await app.api('POST', '/api/world/edit', { ops: [{ op: 'join', label: 'ZzNewcomer' }] });
     for (const [form, needle] of [['ontology', '"ThingId": "ZzNewcomer"']]) {
       const page = await openPage(`http://127.0.0.1:${PORT}/file.html?form=${form}`);
       try {

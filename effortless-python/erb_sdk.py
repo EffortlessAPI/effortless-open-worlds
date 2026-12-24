@@ -1,7 +1,7 @@
 """
 ERB SDK (GENERATED - DO NOT EDIT)
 =================================
-Generated from: effortless-rulebook/effortless-towns-rulebook.json
+Generated from: effortless-rulebook/effortless-open-worlds-rulebook.json
 
 A calc_<table>_<field>() function per calculated field, a
 compute_<table>_fields(record) per table, and the table registry main.py
@@ -454,7 +454,7 @@ def compute_properties_fields(record: dict) -> dict:
 
 # =============================================================================
 # PROPERTYAXIOMS
-# Axioms that relate one property to others, as OWL states them: an inverse (owl:inverseOf), a subproperty (rdfs:subPropertyOf), a two-link chain (owl:propertyChainAxiom) or a disjoint pair (owl:propertyDisjointWith). Property is the axiom's subject, as OWL writes it. The candidate generator reads these rows.
+# Axioms that relate one property to others, as OWL states them: an inverse (owl:inverseOf), a subproperty (rdfs:subPropertyOf), a two-link chain (owl:propertyChainAxiom), which may go through a class (Through), or a disjoint pair (owl:propertyDisjointWith). Property is the axiom's subject, as OWL writes it. The candidate generator reads these rows.
 # =============================================================================
 
 # Level 1
@@ -472,7 +472,7 @@ def compute_property_axioms_fields(record: dict) -> dict:
     """
     Compute all calculated fields for PropertyAxioms.
     
-    Axioms that relate one property to others, as OWL states them: an inverse (owl:inverseOf), a subproperty (rdfs:subPropertyOf), a two-link chain (owl:propertyChainAxiom) or a disjoint pair (owl:propertyDisjointWith). Property is the axiom's subject, as OWL writes it. The candidate generator reads these rows.
+    Axioms that relate one property to others, as OWL states them: an inverse (owl:inverseOf), a subproperty (rdfs:subPropertyOf), a two-link chain (owl:propertyChainAxiom), which may go through a class (Through), or a disjoint pair (owl:propertyDisjointWith). Property is the axiom's subject, as OWL writes it. The candidate generator reads these rows.
     """
     result = dict(record)
 
@@ -492,7 +492,7 @@ def compute_property_axioms_fields(record: dict) -> dict:
 
 # =============================================================================
 # CLASSDEFINITIONS
-# Classes that are defined, never stated: who is one follows from other facts (a big school is a school with at least so many students who attend it). A row has what OWL's owl:equivalentClass has, the classes it is the intersection of and at most one restriction of one property (a value, some value of a class, a least number), and three things OWL cannot say: MinCountFrom names the setting that holds the number, MaxCount with IsClosedWorld counts over the facts in hand (a school nobody attends), and CompareValue, CompareOp and CompareToValue compare a value of the member with a value of what the property links it to (too short to ride: riding a ride whose minimum height is more than one's height). The platform writes each row as a formula of the town's tables (the build step towntables: ontology-to-rulebook with reasoning). A town may write a definition of its own or change one of these (IsCarried): the conversation and a page do it as a row, and the platform computes the town with it before it is kept. No page and no engine holds a definition anywhere else.
+# Classes that are defined, never stated: who is one follows from other facts (a big school is a school with at least so many students who attend it). A row has what OWL's owl:equivalentClass has, the classes it is the intersection of and at most one restriction of one property (a value, some value of a class, a least number), and three things OWL cannot say: MinCountFrom names the setting that holds the number, MaxCount with IsClosedWorld counts over the facts in hand (a school nobody attends), and CompareValue, CompareOp and CompareToValue compare a value of the member with a value of what the property links it to (too short to ride: riding a ride whose minimum height is more than one's height). The platform writes each row as a formula of the world's tables (the build step worldtables: ontology-to-rulebook with reasoning). A world may write a definition of its own or change one of these (IsCarried): the conversation and a page do it as a row, and the platform computes the world with it before it is kept. No page and no engine holds a definition anywhere else.
 # =============================================================================
 
 # Level 1
@@ -510,7 +510,7 @@ def compute_class_definitions_fields(record: dict) -> dict:
     """
     Compute all calculated fields for ClassDefinitions.
     
-    Classes that are defined, never stated: who is one follows from other facts (a big school is a school with at least so many students who attend it). A row has what OWL's owl:equivalentClass has, the classes it is the intersection of and at most one restriction of one property (a value, some value of a class, a least number), and three things OWL cannot say: MinCountFrom names the setting that holds the number, MaxCount with IsClosedWorld counts over the facts in hand (a school nobody attends), and CompareValue, CompareOp and CompareToValue compare a value of the member with a value of what the property links it to (too short to ride: riding a ride whose minimum height is more than one's height). The platform writes each row as a formula of the town's tables (the build step towntables: ontology-to-rulebook with reasoning). A town may write a definition of its own or change one of these (IsCarried): the conversation and a page do it as a row, and the platform computes the town with it before it is kept. No page and no engine holds a definition anywhere else.
+    Classes that are defined, never stated: who is one follows from other facts (a big school is a school with at least so many students who attend it). A row has what OWL's owl:equivalentClass has, the classes it is the intersection of and at most one restriction of one property (a value, some value of a class, a least number), and three things OWL cannot say: MinCountFrom names the setting that holds the number, MaxCount with IsClosedWorld counts over the facts in hand (a school nobody attends), and CompareValue, CompareOp and CompareToValue compare a value of the member with a value of what the property links it to (too short to ride: riding a ride whose minimum height is more than one's height). The platform writes each row as a formula of the world's tables (the build step worldtables: ontology-to-rulebook with reasoning). A world may write a definition of its own or change one of these (IsCarried): the conversation and a page do it as a row, and the platform computes the world with it before it is kept. No page and no engine holds a definition anywhere else.
     """
     result = dict(record)
 
@@ -530,7 +530,7 @@ def compute_class_definitions_fields(record: dict) -> dict:
 
 # =============================================================================
 # PICKGROUPS
-# The groups of the town's panel: the stories its picks (links, rules, classes the town works out) are listed under. A property, a rule and a defined class each name their group (PickGroup).
+# The groups of the world's panel: the stories its picks (links, rules, classes the world works out) are listed under. A property, a rule and a defined class each name their group (PickGroup).
 # =============================================================================
 
 # Level 1
@@ -548,7 +548,7 @@ def compute_pick_groups_fields(record: dict) -> dict:
     """
     Compute all calculated fields for PickGroups.
     
-    The groups of the town's panel: the stories its picks (links, rules, classes the town works out) are listed under. A property, a rule and a defined class each name their group (PickGroup).
+    The groups of the world's panel: the stories its picks (links, rules, classes the world works out) are listed under. A property, a rule and a defined class each name their group (PickGroup).
     """
     result = dict(record)
 
@@ -568,7 +568,7 @@ def compute_pick_groups_fields(record: dict) -> dict:
 
 # =============================================================================
 # PICKLINKS
-# How the picks of the town's panel are connected where no axiom says it: a rule produces a class, a defined class counts a relationship, reads another class or a setting, or needs a rule. Ticking a pick switches on what it needs.
+# How the picks of the world's panel are connected where no axiom says it: a rule produces a class, a defined class counts a relationship, reads another class or a setting, or needs a rule. Ticking a pick switches on what it needs.
 # =============================================================================
 
 # Level 1
@@ -586,7 +586,7 @@ def compute_pick_links_fields(record: dict) -> dict:
     """
     Compute all calculated fields for PickLinks.
     
-    How the picks of the town's panel are connected where no axiom says it: a rule produces a class, a defined class counts a relationship, reads another class or a setting, or needs a rule. Ticking a pick switches on what it needs.
+    How the picks of the world's panel are connected where no axiom says it: a rule produces a class, a defined class counts a relationship, reads another class or a setting, or needs a rule. Ticking a pick switches on what it needs.
     """
     result = dict(record)
 
@@ -1551,7 +1551,7 @@ def compute_scenario_rule_settings_fields(record: dict) -> dict:
 
 # =============================================================================
 # SCENARIOPICKS
-# What each template of the town's pop-up has on: a relationship, a rule or a defined class per row, beside the template's PicksDefault. Updating a template as a set is editing its rows here.
+# What each template of the world's pop-up has on: a relationship, a rule or a defined class per row, beside the template's PicksDefault. Updating a template as a set is editing its rows here.
 # =============================================================================
 
 # Level 1
@@ -1569,7 +1569,7 @@ def compute_scenario_picks_fields(record: dict) -> dict:
     """
     Compute all calculated fields for ScenarioPicks.
     
-    What each template of the town's pop-up has on: a relationship, a rule or a defined class per row, beside the template's PicksDefault. Updating a template as a set is editing its rows here.
+    What each template of the world's pop-up has on: a relationship, a rule or a defined class per row, beside the template's PicksDefault. Updating a template as a set is editing its rows here.
     """
     result = dict(record)
 
@@ -1589,7 +1589,7 @@ def compute_scenario_picks_fields(record: dict) -> dict:
 
 # =============================================================================
 # SCENARIODEPARTURES
-# An individual who leaves the town when a scenario runs.
+# An individual who leaves the world when a scenario runs.
 # =============================================================================
 
 # Level 1
@@ -1607,7 +1607,7 @@ def compute_scenario_departures_fields(record: dict) -> dict:
     """
     Compute all calculated fields for ScenarioDepartures.
     
-    An individual who leaves the town when a scenario runs.
+    An individual who leaves the world when a scenario runs.
     """
     result = dict(record)
 
@@ -1740,32 +1740,32 @@ def compute_page_texts_fields(record: dict) -> dict:
     return result
 
 # =============================================================================
-# TOWNTEXTS
-# The words of the pages that show the town (the street, the graph beside a stop, the town's panel, the cards): a key and its string. They are apart from PageTexts, the words of her page and of the header, because the two name different things with the same keys.
+# WORLDTEXTS
+# The words of the pages that show the world (the street, the graph beside a stop, the world's panel, the cards): a key and its string. They are apart from PageTexts, the words of her page and of the header, because the two name different things with the same keys.
 # =============================================================================
 
 # Level 1
 
-def calc_town_texts_name(town_text_id):
+def calc_world_texts_name(world_text_id):
     """
     Order 1. The string's key.
     
-    Formula: ={{TownTextId}}
+    Formula: ={{WorldTextId}}
     """
-    return town_text_id
+    return world_text_id
 
 
-def compute_town_texts_fields(record: dict) -> dict:
+def compute_world_texts_fields(record: dict) -> dict:
     """
-    Compute all calculated fields for TownTexts.
+    Compute all calculated fields for WorldTexts.
     
-    The words of the pages that show the town (the street, the graph beside a stop, the town's panel, the cards): a key and its string. They are apart from PageTexts, the words of her page and of the header, because the two name different things with the same keys.
+    The words of the pages that show the world (the street, the graph beside a stop, the world's panel, the cards): a key and its string. They are apart from PageTexts, the words of her page and of the header, because the two name different things with the same keys.
     """
     result = dict(record)
 
     # Level 1 calculations
     try:
-        result['name'] = calc_town_texts_name(result.get('town_text_id'))
+        result['name'] = calc_world_texts_name(result.get('world_text_id'))
     except Exception as _field_exc:
         result['name'] = None
         result.setdefault('_erb_errors', {})['name'] = str(_field_exc)
@@ -1855,7 +1855,7 @@ def compute_rulebook_tools_fields(record: dict) -> dict:
 
 # =============================================================================
 # STOPS
-# The line of stops, where the app opens: the forms one rulebook is shown in, in walking order. Every stop is the same page: its own editor on the left, the town's graph on the right.
+# The line of stops, where the app opens: the forms one rulebook is shown in, in walking order. Every stop is the same page: its own editor on the left, the world's graph on the right.
 # =============================================================================
 
 # Level 1
@@ -1873,7 +1873,7 @@ def compute_stops_fields(record: dict) -> dict:
     """
     Compute all calculated fields for Stops.
     
-    The line of stops, where the app opens: the forms one rulebook is shown in, in walking order. Every stop is the same page: its own editor on the left, the town's graph on the right.
+    The line of stops, where the app opens: the forms one rulebook is shown in, in walking order. Every stop is the same page: its own editor on the left, the world's graph on the right.
     """
     result = dict(record)
 
@@ -1931,7 +1931,7 @@ def compute_street_feature_groups_fields(record: dict) -> dict:
 
 # =============================================================================
 # STREETFEATURES
-# What the street can draw, a row each: its switch is a field of the one Graphs row (SwitchField), so which drawings are on is the town's, in every version. A feature is off only when its field says false. The street decides nothing about the facts it draws.
+# What the street can draw, a row each: its switch is a field of the one Graphs row (SwitchField), so which drawings are on is the world's, in every version. A feature is off only when its field says false. The street decides nothing about the facts it draws.
 # =============================================================================
 
 # Level 1
@@ -1949,7 +1949,7 @@ def compute_street_features_fields(record: dict) -> dict:
     """
     Compute all calculated fields for StreetFeatures.
     
-    What the street can draw, a row each: its switch is a field of the one Graphs row (SwitchField), so which drawings are on is the town's, in every version. A feature is off only when its field says false. The street decides nothing about the facts it draws.
+    What the street can draw, a row each: its switch is a field of the one Graphs row (SwitchField), so which drawings are on is the world's, in every version. A feature is off only when its field says false. The street decides nothing about the facts it draws.
     """
     result = dict(record)
 
@@ -1968,32 +1968,32 @@ def compute_street_features_fields(record: dict) -> dict:
     return result
 
 # =============================================================================
-# TOWNTEMPLATES
-# The towns this platform ships with: each is a town file of the towns folder (towns/README.md says what a town file is), offered at home when a town is added. A town is data, never part of the rules: these rows say only that the files exist, which one a new person starts with, and in what order they are offered. Any other town file can be dropped onto the home page.
+# WORLDTEMPLATES
+# The worlds this platform ships with: each is a world file of the worlds folder (worlds/README.md says what a world file is), offered at home when a world is added. A world is data, never part of the rules: these rows say only that the files exist, which one a new person starts with, and in what order they are offered. Any other world file can be dropped onto the home page.
 # =============================================================================
 
 # Level 1
 
-def calc_town_templates_name(label):
+def calc_world_templates_name(label):
     """
-    Order 1. The town's name.
+    Order 1. The world's name.
     
     Formula: ={{Label}}
     """
     return label
 
 
-def compute_town_templates_fields(record: dict) -> dict:
+def compute_world_templates_fields(record: dict) -> dict:
     """
-    Compute all calculated fields for TownTemplates.
+    Compute all calculated fields for WorldTemplates.
     
-    The towns this platform ships with: each is a town file of the towns folder (towns/README.md says what a town file is), offered at home when a town is added. A town is data, never part of the rules: these rows say only that the files exist, which one a new person starts with, and in what order they are offered. Any other town file can be dropped onto the home page.
+    The worlds this platform ships with: each is a world file of the worlds folder (worlds/README.md says what a world file is), offered at home when a world is added. A world is data, never part of the rules: these rows say only that the files exist, which one a new person starts with, and in what order they are offered. Any other world file can be dropped onto the home page.
     """
     result = dict(record)
 
     # Level 1 calculations
     try:
-        result['name'] = calc_town_templates_name(result.get('label'))
+        result['name'] = calc_world_templates_name(result.get('label'))
     except Exception as _field_exc:
         result['name'] = None
         result.setdefault('_erb_errors', {})['name'] = str(_field_exc)
@@ -2007,7 +2007,7 @@ def compute_town_templates_fields(record: dict) -> dict:
 
 # =============================================================================
 # RULEBOOKVERSIONS
-# The versions of the rulebook after version 1, one row per version. Version 1 is this rulebook file, what the platform builds; every later version is a Save in the app, kept here, in the app's own database, and never in this file. A database the build loads again from this file has none (Dev's versions go with it); a published stage's database keeps its own. The app reads them from the view and writes the base table, and keeps the table out of the town: its rows are no change to save, no engine mirrors them, and Excel and the concept form leave it out. Make v1 writes a version into the rulebook file as the new version 1.
+# The versions of the rulebook after version 1, one row per version. Version 1 is this rulebook file, what the platform builds; every later version is a Save in the app, kept here, in the app's own database, and never in this file. A database the build loads again from this file has none (Dev's versions go with it); a published stage's database keeps its own. The app reads them from the view and writes the base table, and keeps the table out of the world: its rows are no change to save, no engine mirrors them, and Excel and the concept form leave it out. Make v1 writes a version into the rulebook file as the new version 1.
 # =============================================================================
 
 # Level 1
@@ -2025,7 +2025,7 @@ def compute_rulebook_versions_fields(record: dict) -> dict:
     """
     Compute all calculated fields for RulebookVersions.
     
-    The versions of the rulebook after version 1, one row per version. Version 1 is this rulebook file, what the platform builds; every later version is a Save in the app, kept here, in the app's own database, and never in this file. A database the build loads again from this file has none (Dev's versions go with it); a published stage's database keeps its own. The app reads them from the view and writes the base table, and keeps the table out of the town: its rows are no change to save, no engine mirrors them, and Excel and the concept form leave it out. Make v1 writes a version into the rulebook file as the new version 1.
+    The versions of the rulebook after version 1, one row per version. Version 1 is this rulebook file, what the platform builds; every later version is a Save in the app, kept here, in the app's own database, and never in this file. A database the build loads again from this file has none (Dev's versions go with it); a published stage's database keeps its own. The app reads them from the view and writes the base table, and keeps the table out of the world: its rows are no change to save, no engine mirrors them, and Excel and the concept form leave it out. Make v1 writes a version into the rulebook file as the new version 1.
     """
     result = dict(record)
 
@@ -2045,7 +2045,7 @@ def compute_rulebook_versions_fields(record: dict) -> dict:
 
 # =============================================================================
 # RULEBOOKEDITS
-# The edits made to the rows since they were last a saved version, one row per changed row, so that Undo and Redo can take them back and forward change by change. The rows themselves are in the running app (they are the unsaved changes); this is their record, kept in the app's own database beside the versions, and never in this file. A Save, a Discard, a Switch, a file taken in and a database loaded again start the record over. The app reads and writes it with plain SQL and keeps the table out of the town: its rows are no change to save, no engine mirrors them, and Excel and the concept form leave it out.
+# The edits made to the rows since they were last a saved version, one row per changed row, so that Undo and Redo can take them back and forward change by change. The rows themselves are in the running app (they are the unsaved changes); this is their record, kept in the app's own database beside the versions, and never in this file. A Save, a Discard, a Switch, a file taken in and a database loaded again start the record over. The app reads and writes it with plain SQL and keeps the table out of the world: its rows are no change to save, no engine mirrors them, and Excel and the concept form leave it out.
 # =============================================================================
 
 # Level 1
@@ -2063,7 +2063,7 @@ def compute_rulebook_edits_fields(record: dict) -> dict:
     """
     Compute all calculated fields for RulebookEdits.
     
-    The edits made to the rows since they were last a saved version, one row per changed row, so that Undo and Redo can take them back and forward change by change. The rows themselves are in the running app (they are the unsaved changes); this is their record, kept in the app's own database beside the versions, and never in this file. A Save, a Discard, a Switch, a file taken in and a database loaded again start the record over. The app reads and writes it with plain SQL and keeps the table out of the town: its rows are no change to save, no engine mirrors them, and Excel and the concept form leave it out.
+    The edits made to the rows since they were last a saved version, one row per changed row, so that Undo and Redo can take them back and forward change by change. The rows themselves are in the running app (they are the unsaved changes); this is their record, kept in the app's own database beside the versions, and never in this file. A Save, a Discard, a Switch, a file taken in and a database loaded again start the record over. The app reads and writes it with plain SQL and keeps the table out of the world: its rows are no change to save, no engine mirrors them, and Excel and the concept form leave it out.
     """
     result = dict(record)
 
@@ -2494,32 +2494,32 @@ def compute_erb_customizations_fields(record: dict) -> dict:
     return result
 
 # =============================================================================
-# TOWNS
-# A person's towns (SAAS-PLAN.md). A town is a list of versions (RulebookVersions rows whose Town is this row): each a snapshot of the whole town at a moment, shown at home as a house. The rows are kept in the site's own database, like RulebookVersions; the rulebook file holds none.
+# WORLDS
+# A person's worlds (notes/service-plan.md). A world is a list of versions (RulebookVersions rows whose World is this row): each a snapshot of the whole world at a moment, shown at home as a house. The rows are kept in the site's own database, like RulebookVersions; the rulebook file holds none.
 # =============================================================================
 
 # Level 1
 
-def calc_towns_name(label):
+def calc_worlds_name(label):
     """
-    Order 1. The town as it is named.
+    Order 1. The world as it is named.
     
     Formula: ={{Label}}
     """
     return label
 
 
-def compute_towns_fields(record: dict) -> dict:
+def compute_worlds_fields(record: dict) -> dict:
     """
-    Compute all calculated fields for Towns.
+    Compute all calculated fields for Worlds.
     
-    A person's towns (SAAS-PLAN.md). A town is a list of versions (RulebookVersions rows whose Town is this row): each a snapshot of the whole town at a moment, shown at home as a house. The rows are kept in the site's own database, like RulebookVersions; the rulebook file holds none.
+    A person's worlds (notes/service-plan.md). A world is a list of versions (RulebookVersions rows whose World is this row): each a snapshot of the whole world at a moment, shown at home as a house. The rows are kept in the site's own database, like RulebookVersions; the rulebook file holds none.
     """
     result = dict(record)
 
     # Level 1 calculations
     try:
-        result['name'] = calc_towns_name(result.get('label'))
+        result['name'] = calc_worlds_name(result.get('label'))
     except Exception as _field_exc:
         result['name'] = None
         result.setdefault('_erb_errors', {})['name'] = str(_field_exc)
@@ -2600,8 +2600,8 @@ _ERB_COMPUTE_BY_NAME = {
     'layout_slots': compute_layout_slots_fields,
     'PageTexts': compute_page_texts_fields,
     'page_texts': compute_page_texts_fields,
-    'TownTexts': compute_town_texts_fields,
-    'town_texts': compute_town_texts_fields,
+    'WorldTexts': compute_world_texts_fields,
+    'world_texts': compute_world_texts_fields,
     'Engines': compute_engines_fields,
     'engines': compute_engines_fields,
     'RulebookTools': compute_rulebook_tools_fields,
@@ -2612,8 +2612,8 @@ _ERB_COMPUTE_BY_NAME = {
     'street_feature_groups': compute_street_feature_groups_fields,
     'StreetFeatures': compute_street_features_fields,
     'street_features': compute_street_features_fields,
-    'TownTemplates': compute_town_templates_fields,
-    'town_templates': compute_town_templates_fields,
+    'WorldTemplates': compute_world_templates_fields,
+    'world_templates': compute_world_templates_fields,
     'RulebookVersions': compute_rulebook_versions_fields,
     'rulebook_versions': compute_rulebook_versions_fields,
     'RulebookEdits': compute_rulebook_edits_fields,
@@ -2664,8 +2664,8 @@ _ERB_COMPUTE_BY_NAME = {
     'app_roles': compute_app_roles_fields,
     'ERBCustomizations': compute_erb_customizations_fields,
     'erb_customizations': compute_erb_customizations_fields,
-    'Towns': compute_towns_fields,
-    'towns': compute_towns_fields,
+    'Worlds': compute_worlds_fields,
+    'worlds': compute_worlds_fields,
 }
 
 
@@ -2688,7 +2688,7 @@ ERB_TABLES = [
      'aggregations': []},
     {'name': 'Graphs', 'file': 'graphs', 'rulebook_rows': 1, 'key': 'graph_id',
      'compute': compute_graphs_fields,
-     'fields': ['graph_id', 'label', 'town_id', 'town_description', 'town_source', 'world_type', 'literal_quote', 'literal_type_marker', 'built_in_source_text', 'user_source_text', 'no_conclusions_text', 'rounds', 'big_school_min_size', 'big_school_is_on', 'big_school_student_is_on', 'empty_building_is_on', 'street_friends_play_is_on', 'street_juggler_is_on', 'street_sibling_fights_is_on', 'street_favorite_color_is_on', 'street_address_is_on', 'street_student_cap_is_on', 'street_go_to_school_is_on', 'street_big_school_is_on', 'street_school_bus_is_on', 'street_empty_school_is_on', 'street_speed', 'street_note_is_closed', 'clock_instant', 'clock_set_at', 'clock_is_running', 'clock_speed', 'name', 'count_of_stated_facts', 'count_of_conclusions', 'count_of_violations', 'is_consistent', 'count_of_pending_conclusions', 'is_complete', 'conclusions_message', 'count_of_facts_to_add', 'has_facts_to_add', 'next_fact_sort_order', 'max_activation_seq', 'next_activation_seq', 'max_listed_sort_order', 'next_listed_sort_order', 'max_sort_order', 'next_candidate_sort_order'],
+     'fields': ['graph_id', 'label', 'world_id', 'world_description', 'world_source', 'world_type', 'literal_quote', 'literal_type_marker', 'built_in_source_text', 'user_source_text', 'no_conclusions_text', 'rounds', 'big_school_min_size', 'big_school_is_on', 'big_school_student_is_on', 'empty_building_is_on', 'street_friends_play_is_on', 'street_juggler_is_on', 'street_sibling_fights_is_on', 'street_favorite_color_is_on', 'street_address_is_on', 'street_student_cap_is_on', 'street_go_to_school_is_on', 'street_big_school_is_on', 'street_school_bus_is_on', 'street_empty_school_is_on', 'street_speed', 'street_note_is_closed', 'clock_instant', 'clock_set_at', 'clock_is_running', 'clock_speed', 'name', 'count_of_stated_facts', 'count_of_conclusions', 'count_of_violations', 'is_consistent', 'count_of_pending_conclusions', 'is_complete', 'conclusions_message', 'count_of_facts_to_add', 'has_facts_to_add', 'next_fact_sort_order', 'max_activation_seq', 'next_activation_seq', 'max_listed_sort_order', 'next_listed_sort_order', 'max_sort_order', 'next_candidate_sort_order'],
      'datatypes': {'name': 'string', 'count_of_stated_facts': 'integer', 'count_of_conclusions': 'integer', 'count_of_violations': 'integer', 'is_consistent': 'boolean', 'count_of_pending_conclusions': 'integer', 'is_complete': 'boolean', 'conclusions_message': 'string', 'count_of_facts_to_add': 'integer', 'has_facts_to_add': 'boolean', 'next_fact_sort_order': 'integer', 'max_activation_seq': 'integer', 'next_activation_seq': 'integer', 'max_listed_sort_order': 'integer', 'next_listed_sort_order': 'integer', 'max_sort_order': 'integer', 'next_candidate_sort_order': 'integer'},
      'calculated': {'conclusions_message', 'has_facts_to_add', 'is_complete', 'is_consistent', 'name', 'next_activation_seq', 'next_candidate_sort_order', 'next_listed_sort_order'},
      'lookups': [],
@@ -2719,7 +2719,7 @@ ERB_TABLES = [
      'aggregations': []},
     {'name': 'Things', 'file': 'things', 'rulebook_rows': 16, 'key': 'thing_id',
      'compute': compute_things_fields,
-     'fields': ['thing_id', 'label', 'kind', 'sort_order', 'portrait', 'sub_class_of', 'is_carried', 'is_out_of_ontology', 'badge', 'portrait_name', 'portrait_page', 'portrait_image', 'name', 'node_key', 'count_of_children', 'count_of_grandchildren', 'count_of_descendants', 'count_as_place', 'count_as_subject', 'count_as_object', 'is_in_graph', 'node_kind'],
+     'fields': ['thing_id', 'label', 'kind', 'sort_order', 'portrait', 'sub_class_of', 'disjoint_with', 'is_carried', 'is_out_of_ontology', 'badge', 'portrait_name', 'portrait_page', 'portrait_image', 'name', 'node_key', 'count_of_children', 'count_of_grandchildren', 'count_of_descendants', 'count_as_place', 'count_as_subject', 'count_as_object', 'is_in_graph', 'node_kind'],
      'datatypes': {'portrait_name': 'string', 'portrait_page': 'string', 'portrait_image': 'string', 'name': 'string', 'node_key': 'string', 'count_of_children': 'integer', 'count_of_grandchildren': 'integer', 'count_of_descendants': 'integer', 'count_as_place': 'integer', 'count_as_subject': 'integer', 'count_as_object': 'integer', 'is_in_graph': 'boolean', 'node_kind': 'string'},
      'calculated': {'is_in_graph', 'name', 'node_key', 'node_kind'},
      'lookups': [
@@ -2749,14 +2749,14 @@ ERB_TABLES = [
      'aggregations': []},
     {'name': 'Properties', 'file': 'properties', 'rulebook_rows': 17, 'key': 'property_id',
      'compute': compute_properties_fields,
-     'fields': ['property_id', 'label', 'property_kind', 'datatype', 'is_user_addable', 'has_one_current_value', 'is_symmetric', 'is_transitive', 'is_out_of_ontology', 'is_carried', 'pick_group', 'inverse_wording', 'lineage', 'domain_class', 'range_class', 'sort_order', 'value_node_label', 'current_value_wording', 'input_name', 'record_kind', 'record_order', 'value_formula', 'name'],
+     'fields': ['property_id', 'label', 'property_kind', 'datatype', 'is_user_addable', 'has_one_current_value', 'is_symmetric', 'is_transitive', 'is_out_of_ontology', 'is_carried', 'pick_group', 'inverse_wording', 'lineage', 'domain_class', 'range_class', 'sort_order', 'value_node_label', 'current_value_wording', 'input_name', 'record_kind', 'record_order', 'value_formula', 'is_a_working', 'name'],
      'datatypes': {'name': 'string'},
      'calculated': {'name'},
      'lookups': [],
      'aggregations': []},
     {'name': 'PropertyAxioms', 'file': 'property_axioms', 'rulebook_rows': 5, 'key': 'property_axiom_id',
      'compute': compute_property_axioms_fields,
-     'fields': ['property_axiom_id', 'kind', 'property', 'first', 'second', 'is_carried', 'name'],
+     'fields': ['property_axiom_id', 'kind', 'property', 'first', 'second', 'through', 'is_carried', 'name'],
      'datatypes': {'name': 'string'},
      'calculated': {'name'},
      'lookups': [],
@@ -2813,7 +2813,7 @@ ERB_TABLES = [
         {'field': 'count_of_violations_as_first', 'op': 'SUM', 'table': 'disjoint_checks', 'target': 'violation_unit', 'criteria': [('first', 'raw_field', 'statement_id')], 'suffix': None},
         {'field': 'count_of_violations_as_second', 'op': 'SUM', 'table': 'disjoint_checks', 'target': 'violation_unit', 'criteria': [('second', 'raw_field', 'statement_id')], 'suffix': None},
         {'field': 'count_of_pending_firings', 'op': 'SUM', 'table': 'firings', 'target': 'pending_unit', 'criteria': [('target', 'raw_field', 'statement_id')], 'suffix': None},]},
-    {'name': 'Firings', 'file': 'firings', 'rulebook_rows': 2558, 'key': 'firing_id',
+    {'name': 'Firings', 'file': 'firings', 'rulebook_rows': 2738, 'key': 'firing_id',
      'compute': compute_firings_fields,
      'fields': ['firing_id', 'kind', 'rule', 'target', 'first', 'second', 'rule_enabled', 'kind_wording', 'kind_sort_order', 'target_subject_label', 'target_property_label', 'target_object_text', 'target_is_conclusion', 'target_subject_node_key', 'target_object_node_key', 'target_first_fired_order_key', 'first_words', 'second_words', 'first_is_in_effect', 'first_property', 'first_property_domain_class', 'first_property_range_class', 'first_sort_order', 'second_is_in_effect', 'first_holds_after_round1', 'second_holds_after_round1', 'first_holds_after_round2', 'second_holds_after_round2', 'first_holds', 'second_holds', 'target_holds', 'target_property', 'target_property_is_out_of_ontology', 'applies', 'first_snap_position', 'second_snap_position', 'fired_in_round1_unit', 'fired_in_round2_unit', 'fired_in_round3_unit', 'round_one_single_fired_unit', 'round_one_order_key', 'pending_unit', 'fired_unit', 'round', 'order_key', 'is_chosen', 'card_text', 'name'],
      'datatypes': {'rule_enabled': 'boolean', 'kind_wording': 'string', 'kind_sort_order': 'integer', 'target_subject_label': 'string', 'target_property_label': 'string', 'target_object_text': 'string', 'target_is_conclusion': 'boolean', 'target_subject_node_key': 'string', 'target_object_node_key': 'string', 'target_first_fired_order_key': 'number', 'first_words': 'string', 'second_words': 'string', 'first_is_in_effect': 'boolean', 'first_property': 'string', 'first_property_domain_class': 'string', 'first_property_range_class': 'string', 'first_sort_order': 'integer', 'second_is_in_effect': 'boolean', 'first_holds_after_round1': 'boolean', 'second_holds_after_round1': 'boolean', 'first_holds_after_round2': 'boolean', 'second_holds_after_round2': 'boolean', 'first_holds': 'boolean', 'second_holds': 'boolean', 'target_holds': 'boolean', 'target_property': 'string', 'target_property_is_out_of_ontology': 'boolean', 'applies': 'boolean', 'first_snap_position': 'number', 'second_snap_position': 'number', 'fired_in_round1_unit': 'integer', 'fired_in_round2_unit': 'integer', 'fired_in_round3_unit': 'integer', 'round_one_single_fired_unit': 'integer', 'round_one_order_key': 'number', 'pending_unit': 'integer', 'fired_unit': 'integer', 'round': 'integer', 'order_key': 'number', 'is_chosen': 'boolean', 'card_text': 'string', 'name': 'string'},
@@ -2935,16 +2935,16 @@ ERB_TABLES = [
      'calculated': {'name'},
      'lookups': [],
      'aggregations': []},
-    {'name': 'PageTexts', 'file': 'page_texts', 'rulebook_rows': 720, 'key': 'page_text_id',
+    {'name': 'PageTexts', 'file': 'page_texts', 'rulebook_rows': 627, 'key': 'page_text_id',
      'compute': compute_page_texts_fields,
      'fields': ['page_text_id', 'text', 'name'],
      'datatypes': {'name': 'string'},
      'calculated': {'name'},
      'lookups': [],
      'aggregations': []},
-    {'name': 'TownTexts', 'file': 'town_texts', 'rulebook_rows': 591, 'key': 'town_text_id',
-     'compute': compute_town_texts_fields,
-     'fields': ['town_text_id', 'text', 'name'],
+    {'name': 'WorldTexts', 'file': 'world_texts', 'rulebook_rows': 678, 'key': 'world_text_id',
+     'compute': compute_world_texts_fields,
+     'fields': ['world_text_id', 'text', 'name'],
      'datatypes': {'name': 'string'},
      'calculated': {'name'},
      'lookups': [],
@@ -2984,16 +2984,16 @@ ERB_TABLES = [
      'calculated': {'name'},
      'lookups': [],
      'aggregations': []},
-    {'name': 'TownTemplates', 'file': 'town_templates', 'rulebook_rows': 14, 'key': 'town_template_id',
-     'compute': compute_town_templates_fields,
-     'fields': ['town_template_id', 'label', 'description', 'file', 'is_default', 'is_random', 'sort_order', 'world_type', 'name'],
+    {'name': 'WorldTemplates', 'file': 'world_templates', 'rulebook_rows': 17, 'key': 'world_template_id',
+     'compute': compute_world_templates_fields,
+     'fields': ['world_template_id', 'label', 'description', 'file', 'is_default', 'is_random', 'sort_order', 'world_type', 'name'],
      'datatypes': {'name': 'string'},
      'calculated': {'name'},
      'lookups': [],
      'aggregations': []},
     {'name': 'RulebookVersions', 'file': 'rulebook_versions', 'rulebook_rows': 0, 'key': 'rulebook_version_id',
      'compute': compute_rulebook_versions_fields,
-     'fields': ['rulebook_version_id', 'number', 'version_name', 'hash', 'saved_at', 'base_number', 'engine', 'town', 'is_template', 'set_aside_at', 'rows_json', 'name'],
+     'fields': ['rulebook_version_id', 'number', 'version_name', 'hash', 'saved_at', 'base_number', 'engine', 'world', 'is_template', 'set_aside_at', 'rows_json', 'name'],
      'datatypes': {'name': 'string'},
      'calculated': {'name'},
      'lookups': [],
@@ -3166,9 +3166,9 @@ ERB_TABLES = [
      'calculated': set(),
      'lookups': [],
      'aggregations': []},
-    {'name': 'Towns', 'file': 'towns', 'rulebook_rows': 0, 'key': 'town_id',
-     'compute': compute_towns_fields,
-     'fields': ['town_id', 'name', 'label', 'app_user', 'created_at', 'started_from'],
+    {'name': 'Worlds', 'file': 'worlds', 'rulebook_rows': 0, 'key': 'world_id',
+     'compute': compute_worlds_fields,
+     'fields': ['world_id', 'name', 'label', 'app_user', 'created_at', 'started_from'],
      'datatypes': {'name': 'string'},
      'calculated': {'name'},
      'lookups': [],

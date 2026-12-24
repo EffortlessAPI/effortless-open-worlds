@@ -53,7 +53,7 @@ seconds how things stand, and that is when a file saved from outside the app is 
 |---|---|
 | The rulebook file, with nothing unsaved here | It is version 1 now: the rows are loaded from it and the candidate facts are brought in line with its things and properties. No file is written; the versions in the database stay |
 | The concept rulebook file, saved from the version the rows are at, with nothing unsaved here | Lays it over the ontology and saves: the next version, in the database. No file is written |
-| The town's tables, saved from their rulebook editor (the Rulebook stop), which was handed the town as it is here | What they say is taken in, as a workbook of them is: the next version, in the database, when nothing is unsaved here; joining the unsaved changes when the editor held those very rows. When the town changed here since the editor was handed it, nothing is taken and the page says so |
+| The world's tables, saved from their rulebook editor (the Rulebook stop), which was handed the world as it is here | What they say is taken in, as a workbook of them is: the next version, in the database, when nothing is unsaved here; joining the unsaved changes when the editor held those very rows. When the world changed here since the editor was handed it, nothing is taken and the page says so |
 | Either file, rewritten and saying the same | Nothing |
 | The rulebook file, while there are unsaved changes here | A conflict: every page with a Save asks which version to keep. **Keep this app's version** keeps the rows here as the next version in the database, and the file is version 1 (so `/versions.html` can switch to either). **Keep the file's version** drops the changes made here and takes the file in as in the first row. Neither writes a file |
 | The concept rulebook file, while there are unsaved changes here | Waits. The concept form loads or overwrites it |
@@ -145,7 +145,7 @@ it is a row of `Firings`, and every pair the disjoint rule watches is a row of
 rows come from: the rulebook's own candidates are exactly what it produces for the seed
 cast (a test checks this), and the app calls it when a thing, a literal value, a property
 or an axiom is added or removed (after an edit to the file itself, `node tools/sync-candidates.mjs`
-does). An eleventh name adds 166 candidate facts and 782 ways to conclude them; the count grows with
+does). An eleventh name adds 166 candidate facts and 822 ways to conclude them; the count grows with
 the cube of the cast, once for the property chain and once for each transitive property.
 
 ## Known gaps

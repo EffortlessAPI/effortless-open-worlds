@@ -8,22 +8,22 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { PROJECT, startApp, committedHub, tempDir } from '../her-app/lib.mjs';
-import { townRows } from '../../app/lib/townfile.mjs';
-import { layTown } from '../../app/lib/laytown.mjs';
+import { worldRows } from '../../app/lib/worldfile.mjs';
+import { layWorld } from '../../app/lib/layworld.mjs';
 import { openPage } from './browser.mjs';
 
 const FORMS = ['Graph', 'OwlAndShacl', 'LinkML', 'OntologyEditor', 'ConceptEditor', 'PostgresTables', 'RulebookEditor', 'Excel', 'Docs'];
 const left = (expr) => `(() => { const d = document.getElementById('stop-editor').contentDocument; return ${expr}; })()`;
 
-test('the default town: Street and Board can show it, each with its page, hosting and whether the platform can show it', { timeout: 120000 }, async () => {
+test('the default world: Street and Board can show it, each with its page, hosting and whether the platform can show it', { timeout: 120000 }, async () => {
   const app = await startApp({ port: 43961 });
   try {
     const { type, visualizers } = await app.api('GET', '/api/visualizers');
     assert.equal(type, 'Town');
-    assert.deepEqual(visualizers.map((v) => v.id), ['Street', 'Board', 'Garage', 'Workflow', 'Fair', 'Railway', 'Kitchen', 'FamilyTree', ...FORMS, 'Discuss', 'TownHall'], 'the Street first, then the catalog\'s order; the hosted app shows no type of world, so it is suggested for none');
+    assert.deepEqual(visualizers.map((v) => v.id), ['Street', 'Board', 'Garage', 'Workflow', 'Fair', 'Railway', 'Kitchen', 'Deliveries', 'Manager', 'FamilyTree', 'FamilyMap', ...FORMS, 'Discuss', 'TownHall'], 'the Street first, then the catalog\'s order; the hosted app shows no type of world, so it is suggested for none');
     const by = Object.fromEntries(visualizers.map((v) => [v.id, v]));
-    assert.deepEqual([by.Street.page, by.Street.hosting, by.Street.canShow], ['/v2/street/', 'in-page', true]);
-    assert.deepEqual([by.Board.page, by.Board.hosting, by.Board.canShow], ['/v2/board/', 'in-page', true]);
+    assert.deepEqual([by.Street.page, by.Street.hosting, by.Street.canShow], ['/street/', 'in-page', true]);
+    assert.deepEqual([by.Board.page, by.Board.hosting, by.Board.canShow], ['/board/', 'in-page', true]);
     assert.deepEqual(by.Board.shows, ['Town', 'Administration', 'Process']);
     assert.ok(by.Street.implements.includes('Dwelling') && by.Board.implements.includes('BoxesAndArrows'));
   } finally { app.stop(); }
@@ -31,19 +31,19 @@ test('the default town: Street and Board can show it, each with its page, hostin
 
 test('the line has a tab for each view: the Board is one + away, its tab shows the board in the left frame, the address says so, and a reload keeps it', { timeout: 180000 }, async () => {
   const app = await startApp({ port: 43962 });
-  const page = await openPage('http://127.0.0.1:43962/v2/?stop=Street');
+  const page = await openPage('http://127.0.0.1:43962/?stop=Street');
   const tabs = `[...document.querySelectorAll('#steps .line-stops .step')].map((s) => s.dataset.view).join()`;
   try {
-    // (the tests' town names the tour's ten views: testing/fixtures/full-town.json)
+    // (the tests' world names the tour's ten views: testing/fixtures/full-world.json)
     await page.until(`document.querySelectorAll('#steps .line-stops .step').length === ${1 + FORMS.length}`, 'the tabs');
-    assert.equal(await page.run(tabs), ['Street', ...FORMS].join(), 'the tests\' town names the Street, then the Graph and the forms');
+    assert.equal(await page.run(tabs), ['Street', ...FORMS].join(), 'the tests\' world names the Street, then the Graph and the forms');
     assert.equal(await page.run(`document.querySelector('#steps .step.here').dataset.view`), 'Street', 'the first is shown');
-    assert.match(await page.run(`document.getElementById('stop-editor').src`), /\/v2\/street\//);
+    assert.match(await page.run(`document.getElementById('stop-editor').src`), /\/street\//);
     await page.run(`document.querySelector('#steps .line-add').click()`);
     await page.until(`document.querySelector('.line-pop [data-add=Board]')`, 'the + offers the Board');
     await page.run(`document.querySelector('.line-pop [data-add=Board]').click()`);
     await page.until(left('d.querySelectorAll(".box").length > 0'), 'the board in the left frame');
-    assert.match(await page.run(`document.getElementById('stop-editor').src`), /\/v2\/board\//);
+    assert.match(await page.run(`document.getElementById('stop-editor').src`), /\/board\//);
     assert.match(await page.run(left('d.getElementById("world-type").textContent')), /a world of type Town$/);
     assert.match(await page.run(`location.search`), /stop=Board/);
     await page.run(`window.__before = true; location.reload(); true`);
@@ -51,7 +51,7 @@ test('the line has a tab for each view: the Board is one + away, its tab shows t
     assert.equal(await page.run(`document.querySelector('#steps .step.here').dataset.view`), 'Board');
     assert.equal(await page.run(tabs), ['Street', ...FORMS, 'Board'].join(), 'installed last');
     // There is one row of tabs: no view has tabs of its own.
-    await page.run(`window.__before = true; location.href = '/v2/?stop=OwlAndShacl'; true`);
+    await page.run(`window.__before = true; location.href = '/?stop=OwlAndShacl'; true`);
     await page.until(`!window.__before && document.body.dataset.stop === 'owl'`, 'the OWL view');
     assert.equal(await page.run(`document.getElementById('visualizer-tabs')`), null);
     assert.deepEqual(await page.errors(), []);
@@ -61,14 +61,14 @@ test('the line has a tab for each view: the Board is one + away, its tab shows t
 test('a world of type Administration is shown only by the visualizers that show Administration', { timeout: 20 * 60 * 1000 }, async () => {
   const hubPath = path.join(tempDir('visualizers-'), 'effortless-rulebook.json');
   fs.copyFileSync(committedHub(), hubPath);
-  const rows = townRows(fs.readFileSync(path.join(PROJECT, 'towns', 'administration.town.json'), 'utf8'), hubPath);
-  layTown({ hubPath, town: Object.fromEntries(Object.entries(rows).map(([name, data]) => [name, { data }])) });
+  const rows = worldRows(fs.readFileSync(path.join(PROJECT, 'worlds', 'administration.world.json'), 'utf8'), hubPath);
+  layWorld({ hubPath, world: Object.fromEntries(Object.entries(rows).map(([name, data]) => [name, { data }])) });
   const app = await startApp({ port: 43963, env: { RULEBOOK_PATH: hubPath } });
   try {
     const { type, visualizers } = await app.api('GET', '/api/visualizers');
     assert.equal(type, 'Administration');
     assert.deepEqual(visualizers.map((v) => v.id), ['Board', ...FORMS, 'Discuss'], 'of the pictures, only the board shows an Administration world; the street does not');
     const views = await app.api('GET', '/api/views');
-    assert.deepEqual([views.named, views.views.map((v) => v.id)], [true, ['Board', 'Graph', 'OntologyEditor']], 'The Platform names its views: the Board, the Graph and the Ontology');
+    assert.deepEqual([views.named, views.views.map((v) => v.id)], [true, ['Board', 'Graph', 'OntologyEditor', 'RulebookEditor', 'Docs']], 'The Platform names its views: the Board, the Graph, the Ontology, the Rulebook editor and Docs');
   } finally { app.stop(); }
 });

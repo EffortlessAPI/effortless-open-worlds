@@ -1,0 +1,112 @@
+@import url('../street/scene/card.css');        /* one individual's card, shared with the Street */
+@import url('../street/widgets/unknowns.css');  /* the list of what is not drawn (the Unknowns widget) */
+@import url('../street/widgets/links.css');     /* the links drawn on hover (the LinksOnHover widget) */
+:root { color-scheme: light; --ink: #1c2a3a; --quiet: #5b6b7d; --line: #cdd8e3; --accent: #4b32c3; --gold: #f2b01e; font: 15px/1.45 Figtree, system-ui, sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 12px 16px 24px; background: #f3efe6; color: var(--ink); }
+h1 { margin: 0; font-size: 1.35rem; }
+.lede { margin: 4px 0 10px; color: var(--quiet); max-width: 80ch; }
+.note { margin: 0 0 8px; padding: 8px 12px; border-radius: 10px; background: #fff3c4; color: #6b4e00; max-width: 80ch; }
+.note[hidden], .lineage[hidden] { display: none; }
+#message { min-height: 1.3em; margin: 0; color: #a8201a; }
+.scene { position: relative; }
+#map { width: 100%; height: auto; display: block; border-radius: 14px; border: 1px solid var(--line); background: #8ecbff; user-select: none; touch-action: none; --night: 0; }
+
+/* What is not drawn: the Unknowns widget's list, a little wider here for the kinds of fact. */
+.map-carried { top: 10px; width: 150px; }
+.map-carried .carried-kind { display: flex; justify-content: space-between; gap: 6px; padding: 2px 4px; font-size: 11.5px; color: #3c4a58; }
+.map-carried .carried-kind b { color: #8a96a3; font-weight: 600; }
+.map-carried #carried-things[hidden] + #carried-kinds h3 { margin-top: 0; padding-top: 0; border-top: 0; }
+.map-carried .unknown.ancestor img, .map-carried .unknown.ancestor .face { border-color: var(--gold); box-shadow: 0 0 8px var(--gold); filter: none; }
+
+/* The land: the parts of the map, the road, the lake's ripples, the cloud of those not on the map. The night darkens the land with the sky. */
+.region-sign text { font: 800 12px Figtree, system-ui, sans-serif; fill: #3b2d22; text-anchor: middle; letter-spacing: 0.06em; text-transform: uppercase; }
+.region { filter: brightness(calc(1 - var(--night) * 0.55)); }
+#layer-road, #layer-places .place > *:not(.windows):not(.wall-clock):not(.hours-sign):not(.plaque) { filter: brightness(calc(1 - var(--night) * 0.5)); }
+.ripple { animation: ripple 3.2s ease-in-out infinite alternate; }
+@keyframes ripple { from { transform: translateX(-6px); opacity: 0.4; } to { transform: translateX(6px); opacity: 1; } }
+.cloud-words { font: italic 800 13px Figtree, system-ui, sans-serif; fill: #4b5a6b; text-anchor: middle; }
+.far-window { opacity: calc(0.35 + var(--night) * 0.65); }
+#map.dark .far-window { fill: #ffd76a; }
+
+/* A place: its windows light up at night; its plaque; its clock and the sign of its visiting hours. */
+.place .win { fill: #cfe9f7; stroke: #3b2d22; stroke-width: 1.4; }
+#map.dark .place .win { fill: #ffd76a; filter: drop-shadow(0 0 4px rgb(255 215 106 / 0.9)); }
+.plaque text { font: 900 13px Figtree, system-ui, sans-serif; fill: #3b2d22; text-anchor: middle; }
+.place.drop > :first-child { stroke: var(--accent); stroke-width: 5; stroke-dasharray: 6 4; }
+.hours-sign .sign-back { fill: #1c2a3a; stroke: #fffaf0; stroke-width: 2; }
+.hours-sign .sign-hours { font: 700 11px Figtree, system-ui, sans-serif; fill: #fffaf0; }
+.hours-sign .sign-state { font: 900 12.5px Figtree, system-ui, sans-serif; text-anchor: end; letter-spacing: 0.08em; }
+.hours-sign.open .sign-state { fill: #6ef08a; filter: drop-shadow(0 0 4px #39d65c); }
+.hours-sign.closed .sign-state { fill: #ff6b5b; filter: drop-shadow(0 0 4px #ff3b2a); animation: neon 1.4s steps(2) 1; }
+@keyframes neon { 0% { opacity: 0.2; } 50% { opacity: 1; } 100% { opacity: 1; } }
+
+/* The picked one's ancestors, pointed at nothing: the links widget's lines from each of them, lit gold, without their words (the strip under the map says them). */
+body.lineage-on #layer-links .relation .line { stroke: var(--gold); stroke-width: 3.5; filter: drop-shadow(0 0 4px rgb(242 176 30 / 0.85)); }
+body.lineage-on #layer-link-words text { display: none; }
+
+/* A contradiction the world finds between two people: a red line, its words, a red ring on both. */
+.clash-line { cursor: pointer; }
+.clash-line path { fill: none; stroke: #d62828; stroke-width: 3.5; stroke-dasharray: 4 5; }
+.clash-line rect { fill: #d62828; stroke: #fff; stroke-width: 2; }
+.clash-line text { font: 800 11px Figtree, system-ui, sans-serif; fill: #fff; text-anchor: middle; }
+.person.clash .ring { stroke: #d62828; stroke-width: 5; animation: clash 0.8s ease-in-out infinite alternate; }
+@keyframes clash { to { stroke-width: 8; } }
+
+/* The cars: a rider's face at a window; a visitor left in the car sleeps. */
+.car .zz { font: italic 800 13px Figtree, system-ui, sans-serif; fill: #4b5a6b; animation: snooze 2.4s ease-in-out infinite; }
+@keyframes snooze { 0% { opacity: 0; transform: translate(0, 4px); } 40% { opacity: 1; } 100% { opacity: 0; transform: translate(10px, -10px); } }
+.initial.small { font-size: 10px; }
+
+/* The people: the Street's look, a big head on a small body; a pet is its face alone. */
+.person { cursor: grab; }
+.person.dragging { cursor: grabbing; pointer-events: none; filter: drop-shadow(0 8px 8px rgb(0 0 0 / 0.35)); }
+.person .ring { fill: #fff; stroke: #1c2a3a; stroke-width: 2; }
+.person .initial, .initial { font: 700 14px Figtree, system-ui, sans-serif; fill: #1c2a3a; text-anchor: middle; }
+.person .name { font: 800 11px Figtree, system-ui, sans-serif; fill: #1c2a3a; text-anchor: middle; paint-order: stroke; stroke: #ffffffdd; stroke-width: 3.5px; stroke-linejoin: round; }
+.person.related .ring { stroke: var(--accent); stroke-width: 4; }
+.person.picked .ring { stroke: var(--accent); stroke-width: 5; }
+.person .halo { fill: none; stroke-width: 6; opacity: 0; }
+.person.ancestor .halo { opacity: 1; stroke: var(--gold); filter: drop-shadow(0 0 7px rgb(242 176 30 / 0.95)); animation: glow 1.6s ease-in-out infinite alternate; }
+@keyframes glow { from { stroke-width: 5; } to { stroke-width: 9; } }
+.person .tag { opacity: 0; }
+.person.ancestor .tag.ancestor { opacity: 1; }
+.person.visiting:not(.ancestor) .tag.visitor { opacity: 1; }
+.tag rect { stroke: #fff; stroke-width: 1.5; }
+.tag.ancestor rect { fill: #c98a06; } .tag.visitor rect { fill: #2f7fb0; }
+.tag text { font: 800 9px Figtree, system-ui, sans-serif; fill: #fff; text-anchor: middle; letter-spacing: 0.03em; }
+.person.drop .ring { stroke: var(--accent); stroke-width: 6; stroke-dasharray: 5 3; }
+.thing.stepback { opacity: 0.35; }
+
+/* The year each was born, under the name: a click types it in place (the box over it). */
+.person .born { font: 600 9.5px Figtree, system-ui, sans-serif; fill: #3c4a58; text-anchor: middle; paint-order: stroke; stroke: #ffffffcc; stroke-width: 3px; cursor: text; }
+.person .born.unknown { fill: #8a96a3; font-style: italic; }
+.person .born:hover { fill: var(--accent); text-decoration: underline; }
+.year-box { position: absolute; z-index: 21; width: 76px; padding: 2px 6px; border: 2px solid var(--accent); border-radius: 8px; font: 700 13px Figtree, system-ui, sans-serif; text-align: center; }
+.year-box[hidden] { display: none; }
+
+/* Somebody dropped on a place or a person: what can be stated between them. */
+.link-menu { position: absolute; z-index: 20; min-width: 220px; padding: 6px; border-radius: 12px; background: #fff; border: 1px solid var(--line); box-shadow: 0 12px 30px -10px rgb(0 0 0 / 0.45); font-size: 13px; }
+.link-menu[hidden] { display: none; }
+.link-menu h3 { margin: 2px 6px 6px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--quiet); }
+.link-menu button { display: block; width: 100%; padding: 6px 8px; border: 0; border-radius: 8px; background: none; font: inherit; color: var(--ink); text-align: left; cursor: pointer; }
+.link-menu button:hover, .link-menu button:focus-visible { background: #eef2f6; }
+.link-menu button.cancel { color: var(--quiet); font-size: 12px; }
+
+/* Who is picked, their ancestors and the year the oldest of them was born: a line under the map. */
+.lineage { margin: 8px 0 0; padding: 8px 12px; border-radius: 10px; background: #fff; border: 1px solid var(--line); max-width: 120ch; }
+.lineage b { color: #6b3d14; }
+.lineage .chip { display: inline-block; margin: 0 2px; padding: 0 7px; border-radius: 999px; font-size: 12.5px; font-weight: 700; color: #fff; background: #c98a06; }
+.lineage .oldest { display: inline-block; padding: 0 9px; border-radius: 999px; background: #0d7d6c; color: #fff; font-weight: 900; }
+.lineage .oldest.unknown { background: #eef2f6; color: var(--quiet); font-style: italic; font-weight: 600; }
+.lineage .none { color: var(--quiet); font-style: italic; }
+
+/* Inside a stop's left frame: no heading, the map fills the frame. */
+html.in-frame body { padding: 0; background: #fff; }
+html.in-frame header { padding: 4px 12px; }
+html.in-frame header h1, html.in-frame .lede { display: none; }
+html.in-frame #map { border: 0; border-radius: 0; }
+html.in-frame .map-carried { top: 54px; right: 10px; }
+html.in-frame .lineage { margin: 6px 10px; }
+html.in-frame #message:empty { display: none; }
+@media (prefers-reduced-motion: reduce) { .ripple, .person.ancestor .halo, .car .zz { animation: none; } }

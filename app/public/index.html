@@ -5,104 +5,45 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<title>ontology explainer, on one rulebook</title>
+<title>Open World Editor: one model, any view</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
-<link rel="stylesheet" href="/rulebook-explainer-dag/dag.css">
+<link rel="stylesheet" href="/stops.css">
 </head>
-<body>
-<!-- One header on every page (RulebookAdmin.header): the four tabs, Save and More, the engine. -->
+<!-- One stop of the line of ten (the rulebook's Stops rows): where the app opens. Every stop is this page. On the
+     left, the stop's own editor (the page its row names, in a frame); on the right, on every stop, the world's
+     graph, so each editor shows itself to be one more view of exactly that graph. The header is the one Effortless band every
+     page wears, with the line of stops as its second row. Every word is a Stops or a PageTexts row. -->
+<body class="stops">
 <div id="app-header"></div>
-<div class="wrap">
-  <!-- The first of four tabs: her page, laid out and worded as she built it. What Effortless added inside it (the counts, a hover on a derived value) wears one colour (--fx) that her page never uses. -->
-  <header>
-    <p class="author-line"><span data-text="byline-prefix"></span> <a id="byline-author" target="_blank" rel="noopener noreferrer" data-kind="newtab" data-text="byline-author"></a> <span data-text="byline-suffix"></span></p>
-    <h1 data-text="title"></h1>
-    <p data-text="intro"></p>
-    <nav class="publication-links">
-      <a class="primary" id="link-article" target="_blank" rel="noopener noreferrer" data-kind="newtab" data-text="link-article"></a>
-    </nav>
-  </header>
-
-  <div class="grid">
-    <section class="card stage" aria-label="Graph">
-      <svg id="graph" viewBox="0 0 380 480" role="img" aria-label="Graph of the town’s facts"></svg>
-      <div class="key">
-        <span><span class="swatch"></span><span data-text="key-stated"></span></span>
-        <span><span class="swatch inf"></span><span data-text="key-conclusion"></span></span>
-        <span><span class="picture-key" aria-hidden="true"></span><span data-text="key-class"></span></span>
-        <span><span class="picture-key solid" aria-hidden="true"></span><span data-text="key-individual"></span></span>
-        <span data-text="key-help"></span>
-      </div>
-      <p class="image-note" data-text="image-note"></p>
-      <div id="alarm"></div>
-      <div class="focus" id="focus"></div>
-    </section>
-
-    <div class="side">
-      <section class="card">
-        <h2 data-text="statements-heading"></h2>
-        <p class="hint" data-text="statements-hint"></p>
-        <div class="scenario">
-          <h3 data-text="scenario-heading"></h3>
-          <p class="hint" data-text="scenario-hint"></p>
-          <div class="btns" id="buttons-subject"></div>
-          <p id="scenario-message" class="scenario-message" role="status" aria-live="polite"></p>
-          <p id="scenario-note" class="hint"></p>
-        </div>
-        <ul class="rows" id="facts"></ul>
-        <div class="btns" id="buttons-facts"></div>
-      </section>
-
-      <section class="card">
-        <h2 data-text="rules-heading"></h2>
-        <p class="hint" data-text="rules-hint"></p>
-        <ul class="rows" id="rules"></ul>
-        <div class="added-rules effortless-note" id="added-rules" hidden>
-          <p class="hint"><span class="effortless-tag" data-text="effortless-tag"></span> <span data-text="rules-added-note"></span></p>
-          <ul class="rows" id="added-rules-list"></ul>
-        </div>
-      </section>
-
-      <section class="card">
-        <h2 data-text="conclusions-heading"></h2>
-        <p class="hood-line effortless-note" id="hood-line"></p>
-        <p class="incomplete-note effortless-note" id="incomplete-note" role="status" hidden></p>
-        <div id="inferred"></div>
-      </section>
-
-      <section class="card">
-        <h2 data-text="add-heading"></h2>
-        <p class="hint" data-text="add-hint"></p>
-        <form class="add" id="add">
-          <label for="subj"><span data-text="label-subject"></span><input type="text" id="subj" list="names" maxlength="24" autocomplete="off" required></label>
-          <label for="pred"><span data-text="label-predicate"></span><select id="pred"></select></label>
-          <label for="obj"><span data-text="label-object"></span><input type="text" id="obj" list="names" maxlength="24" autocomplete="off" required></label>
-          <button type="submit" class="primary" data-text="add-button"></button>
-        </form>
-        <p class="image-note" data-text="grade-input-note"></p>
-        <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
-        <datalist id="names"></datalist>
-      </section>
-    </div>
-  </div>
-
-  <footer>
-    <p class="source-credit" data-text="footer-credit"></p>
-    <p class="source-credit effortless-note" data-text="footer-swap"></p>
-    <details class="image-credits">
-      <summary data-text="credits-summary"></summary>
-      <ul id="image-credits"></ul>
-    </details>
-  </footer>
-</div>
-<script src="/rulebook-explainer-dag/embedded-graph.js"></script>
-<script src="/rulebook-explainer-dag/dag-resolver.js"></script>
-<script src="/rulebook-explainer-dag/routing.js"></script>
-<script src="/rulebook-explainer-dag/explainer-dag.js"></script>
+<!-- Each side has the line that says what it is above it, as the first of its own box, except a page that carries the stop's words itself (the street: over
+     its sky, at the right), which has the whole side. The buttons that give one side the whole page float over its top right corner. -->
+<main class="stop-page">
+  <section class="stop-pane" id="stop-left">
+    <button type="button" class="max" data-max="left"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2H2v4M10 2h4v4M6 14H2v-4M10 14h4v-4"/></svg></button>
+    <p class="stop-label" id="intro-left"><b id="stop-name"></b><span id="stop-shows"></span></p>
+    <p class="visualizer-external" id="visualizer-external" hidden></p>
+    <iframe id="stop-editor"></iframe>
+</section>
+  <div class="splitter" id="splitter" role="separator" aria-orientation="vertical" tabindex="0"></div>
+  <section class="stop-pane" id="stop-right">
+    <button type="button" class="max" data-max="right"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2H2v4M10 2h4v4M6 14H2v-4M10 14h4v-4"/></svg></button>
+    <p class="stop-label" id="intro-right"><b data-text="stop-graph-label"></b><span class="graph-engine" id="graph-engine"></span> <span class="computing-pill" id="graph-computing" role="status" hidden></span></p>
+    <iframe id="stop-world"></iframe>
+  </section>
+</main>
+<!-- The version panel (the one place that says what the world runs, who is in it and which version it is, and the versions it can be): a frame of the graph's own page, kept
+     loaded and dropped from the header's version at the top right, over the page, so the graph and the facts stay in sight while a box is ticked. -->
+<iframe id="stop-panel" class="stop-panel" tabindex="-1" aria-hidden="true"></iframe>
+<footer class="stop-foot">
+  <span id="stop-files" class="stop-files"></span>
+  <span id="stop-adds" class="hint"></span>
+  <a id="next" class="next" data-kind="page"></a>
+</footer>
 <script src="/admin-shared.js"></script>
-<script src="/app.js"></script>
+<script src="/computing.js"></script>
+<script src="/stops.js"></script>
 </body>
 </html>

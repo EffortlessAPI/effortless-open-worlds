@@ -1,19 +1,19 @@
 // A + after the portraits adds somebody (or something) new by a name typed there (owner, 2026-12-20: "When adding a new 'thing' into an ontology - there
 // should be a + after the list of pre-defined profile pictures"). Until then only a portrait nobody wore could join, and with every portrait worn nobody
-// could. It is the same change as a portrait's ({ op: 'join', label }: TownTools.newOp), on the graph beside a stop and on the street; with nothing said of
+// could. It is the same change as a portrait's ({ op: 'join', label }: WorldTools.newOp), on the graph beside a stop and on the street; with nothing said of
 // it yet the newcomer waits among the unknowns.
 // Run: node --test testing/app/join-new-by-name.test.mjs        (ports 44111, 44112, 44116)
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { startApp } from '../her-app/lib.mjs';
 import { openPage } from './browser.mjs';
-import { townOf } from './town.mjs';
+import { worldOf } from './world.mjs';
 
-const named = async (app, label) => (await townOf(app)).individuals.find((i) => i.label === label);
+const named = async (app, label) => (await worldOf(app)).individuals.find((i) => i.label === label);
 
 test('the graph\'s plus ends with a + that adds somebody new by the name typed', { timeout: 120000 }, async () => {
   const app = await startApp({ engine: 'typescript', port: 44111 });
-  const page = await openPage('http://127.0.0.1:44111/v2/graph.html?frame=graph&backend=typescript');
+  const page = await openPage('http://127.0.0.1:44111/graph.html?frame=graph&backend=typescript');
   try {
     await page.size(1300, 1000);
     await page.until(`document.querySelector('#graph [data-node="Martin"]') && document.getElementById('join-open')`, 'the graph and its plus');
@@ -35,7 +35,7 @@ test('the graph\'s plus ends with a + that adds somebody new by the name typed',
 
 test('the street\'s plus ends with the same +', { timeout: 120000 }, async () => {
   const app = await startApp({ engine: 'typescript', port: 44112 });
-  const page = await openPage('http://127.0.0.1:44112/v2/street/?backend=typescript');
+  const page = await openPage('http://127.0.0.1:44112/street/?backend=typescript');
   try {
     await page.size(1400, 900);
     await page.until(`document.getElementById('street-join') && !document.getElementById('street-join').hidden`, 'the street and its plus');
@@ -58,11 +58,11 @@ test('the street\'s plus ends with the same +', { timeout: 120000 }, async () =>
 // portrait into this world and somebody in wearing it.
 test('the plus offers the portraits of the other worlds, and one click brings that one in', { timeout: 120000 }, async () => {
   const app = await startApp({ engine: 'typescript', port: 44116 });
-  const page = await openPage('http://127.0.0.1:44116/v2/graph.html?frame=graph&backend=typescript');
+  const page = await openPage('http://127.0.0.1:44116/graph.html?frame=graph&backend=typescript');
   try {
     await page.size(1300, 1000);
     await page.until(`document.querySelector('#graph [data-node="Martin"]') && document.getElementById('join-open')`, 'the graph and its plus');
-    const before = await townOf(app);
+    const before = await worldOf(app);
     const { worlds } = await app.api('GET', '/api/portraits/other-worlds');
     assert.ok(worlds.length >= 3, `the other worlds offer their portraits (${worlds.map((w) => w.id)})`);
     assert.ok(!worlds.some((w) => w.portraits.some((p) => before.portraits.some((q) => q.Image === p.image))), 'none this world has already');
@@ -73,7 +73,7 @@ test('the plus offers the portraits of the other worlds, and one click brings th
     const key = await page.run(`document.querySelector('#join-pop [data-join-from]').dataset.joinFrom`);
     await page.run(`document.querySelector('#join-pop [data-join-from]').click()`);
     let after = null;
-    for (let i = 0; i < 40; i++) { after = await townOf(app); if (after.individuals.length > before.individuals.length) break; await new Promise((r) => setTimeout(r, 250)); }
+    for (let i = 0; i < 40; i++) { after = await worldOf(app); if (after.individuals.length > before.individuals.length) break; await new Promise((r) => setTimeout(r, 250)); }
     const added = after.individuals.find((x) => !before.individuals.some((y) => y.id === x.id));
     assert.ok(added, `somebody joined from ${key}`);
     const worn = after.portraits.find((p) => p.PortraitId === added.portrait);

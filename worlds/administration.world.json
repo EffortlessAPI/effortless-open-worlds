@@ -1,0 +1,5725 @@
+{
+  "format": "effortless-world/1",
+  "type": "Administration",
+  "id": "administration",
+  "name": "The Platform",
+  "description": "The platform described as a world of its own type: which visualizers show which kinds of world, which widgets each implements, which stories plug words into which widgets, and which engines compute them.",
+  "source": "Invented for this project: it states what the platform is today, as facts of an open world.",
+  "classes": [
+    {
+      "id": "WorldType",
+      "label": "WorldType"
+    },
+    {
+      "id": "Visualizer",
+      "label": "Visualizer"
+    },
+    {
+      "id": "Widget",
+      "label": "Widget"
+    },
+    {
+      "id": "Story",
+      "label": "Story"
+    },
+    {
+      "id": "Engine",
+      "label": "Engine"
+    }
+  ],
+  "properties": [
+    {
+      "id": "implements",
+      "label": "implements",
+      "kind": "link",
+      "domain": "Visualizer",
+      "range": "Widget"
+    },
+    {
+      "id": "implementedBy",
+      "label": "is implemented by",
+      "kind": "link",
+      "domain": "Widget",
+      "range": "Visualizer"
+    },
+    {
+      "id": "shows",
+      "label": "shows",
+      "kind": "link",
+      "domain": "Visualizer",
+      "range": "WorldType"
+    },
+    {
+      "id": "uses",
+      "label": "uses",
+      "kind": "link",
+      "domain": "Story",
+      "range": "Widget"
+    },
+    {
+      "id": "usedBy",
+      "label": "is used by",
+      "kind": "link",
+      "domain": "Widget",
+      "range": "Story"
+    },
+    {
+      "id": "isStoryOf",
+      "label": "is a story of",
+      "kind": "link",
+      "domain": "Story",
+      "range": "WorldType"
+    },
+    {
+      "id": "computes",
+      "label": "computes",
+      "kind": "link",
+      "domain": "Engine",
+      "range": "WorldType"
+    },
+    {
+      "id": "canPartlyShow",
+      "label": "can partly show",
+      "kind": "link",
+      "domain": "Visualizer",
+      "range": "Story"
+    },
+    {
+      "id": "hasPage",
+      "label": "has page",
+      "kind": "value",
+      "datatype": "string",
+      "single": true,
+      "domain": "Visualizer"
+    },
+    {
+      "id": "hosting",
+      "label": "is hosted",
+      "kind": "value",
+      "datatype": "string",
+      "single": true,
+      "domain": "Visualizer"
+    },
+    {
+      "id": "requiresTerm",
+      "label": "requires term",
+      "kind": "value",
+      "datatype": "string",
+      "domain": "Widget"
+    },
+    {
+      "id": "supportsTerm",
+      "label": "supports term",
+      "kind": "value",
+      "datatype": "string",
+      "domain": "Widget"
+    },
+    {
+      "id": "binds",
+      "label": "binds",
+      "kind": "value",
+      "datatype": "string",
+      "domain": "Widget"
+    },
+    {
+      "id": "opensIn",
+      "label": "opens in",
+      "kind": "link",
+      "domain": "WorldType",
+      "range": "Visualizer"
+    },
+    {
+      "id": "startsWith",
+      "label": "starts with",
+      "kind": "link",
+      "domain": "WorldType",
+      "range": "Visualizer"
+    },
+    {
+      "id": "offersNext",
+      "label": "offers next",
+      "kind": "link",
+      "domain": "WorldType",
+      "range": "Visualizer"
+    },
+    {
+      "id": "reads",
+      "label": "reads",
+      "kind": "value",
+      "datatype": "string",
+      "domain": "Visualizer"
+    },
+    {
+      "id": "writes",
+      "label": "writes",
+      "kind": "value",
+      "datatype": "string",
+      "domain": "Visualizer"
+    },
+    {
+      "id": "hasDescription",
+      "label": "has description",
+      "kind": "value",
+      "datatype": "string",
+      "single": true,
+      "domain": "Visualizer"
+    },
+    {
+      "id": "wearsStop",
+      "label": "wears the stop",
+      "kind": "value",
+      "datatype": "string",
+      "single": true,
+      "domain": "Visualizer"
+    },
+    {
+      "id": "showsGraphBeside",
+      "label": "shows the graph beside it",
+      "kind": "value",
+      "datatype": "boolean",
+      "single": true,
+      "domain": "Visualizer"
+    }
+  ],
+  "axioms": [
+    {
+      "id": "inverse:implements",
+      "kind": "inverse",
+      "property": "implements",
+      "first": "implementedBy"
+    },
+    {
+      "id": "inverse:implementedBy",
+      "kind": "inverse",
+      "property": "implementedBy",
+      "first": "implements"
+    },
+    {
+      "id": "inverse:uses",
+      "kind": "inverse",
+      "property": "uses",
+      "first": "usedBy"
+    },
+    {
+      "id": "inverse:usedBy",
+      "kind": "inverse",
+      "property": "usedBy",
+      "first": "uses"
+    },
+    {
+      "id": "chain:canPartlyShow",
+      "kind": "chain",
+      "property": "canPartlyShow",
+      "first": "implements",
+      "second": "usedBy"
+    }
+  ],
+  "definitions": [
+    {
+      "ClassDefinitionId": "UnusedWidget",
+      "Label": "Unused widget",
+      "Meaning": "A widget no story uses, as far as the catalog says.",
+      "IntersectionOf": "Widget",
+      "OnProperty": "uses",
+      "OnInverse": true,
+      "MaxCount": 0,
+      "IsClosedWorld": true,
+      "SortOrder": 30
+    },
+    {
+      "ClassDefinitionId": "UndrawnWidget",
+      "Label": "Undrawn widget",
+      "Meaning": "A widget no visualizer implements, as far as the catalog says: a story may use it, and no picture draws it yet.",
+      "IntersectionOf": "Widget",
+      "OnProperty": "implements",
+      "OnInverse": true,
+      "MaxCount": 0,
+      "IsClosedWorld": true,
+      "SortOrder": 31
+    }
+  ],
+  "individuals": [
+    {
+      "id": "Town",
+      "label": "Town",
+      "name": "Town",
+      "portrait": {
+        "emoji": "🏘️"
+      }
+    },
+    {
+      "id": "Administration",
+      "label": "Administration",
+      "name": "Administration",
+      "portrait": {
+        "emoji": "🗂️"
+      }
+    },
+    {
+      "id": "Process",
+      "label": "Process",
+      "name": "Process",
+      "portrait": {
+        "emoji": "⚙️"
+      }
+    },
+    {
+      "id": "Street",
+      "label": "Street",
+      "name": "Street",
+      "portrait": {
+        "emoji": "🛤️"
+      }
+    },
+    {
+      "id": "Board",
+      "label": "Board",
+      "name": "Board",
+      "portrait": {
+        "emoji": "📋"
+      }
+    },
+    {
+      "id": "Garage",
+      "label": "Garage",
+      "name": "Garage",
+      "portrait": {
+        "emoji": "🔧"
+      }
+    },
+    {
+      "id": "Workflow",
+      "label": "Workflow",
+      "name": "Workflow",
+      "portrait": {
+        "emoji": "🧭"
+      }
+    },
+    {
+      "id": "Fair",
+      "label": "Fair",
+      "name": "Fair",
+      "portrait": {
+        "emoji": "🎡"
+      }
+    },
+    {
+      "id": "Railway",
+      "label": "Railway",
+      "name": "Railway",
+      "portrait": {
+        "emoji": "🚂"
+      }
+    },
+    {
+      "id": "Kitchen",
+      "label": "Kitchen",
+      "name": "Kitchen",
+      "portrait": {
+        "emoji": "🍳"
+      }
+    },
+    {
+      "id": "Deliveries",
+      "label": "Deliveries",
+      "name": "Deliveries",
+      "portrait": {
+        "emoji": "🚚"
+      }
+    },
+    {
+      "id": "Manager",
+      "label": "Manager",
+      "name": "Manager",
+      "portrait": {
+        "emoji": "📋"
+      }
+    },
+    {
+      "id": "HostedApp",
+      "label": "Hosted app",
+      "name": "Hosted app",
+      "portrait": {
+        "emoji": "🌐"
+      }
+    },
+    {
+      "id": "Dwelling",
+      "label": "Dwelling",
+      "name": "Dwelling",
+      "portrait": {
+        "emoji": "🏠"
+      }
+    },
+    {
+      "id": "Place",
+      "label": "Place",
+      "name": "Place",
+      "portrait": {
+        "emoji": "🏫"
+      }
+    },
+    {
+      "id": "Lane",
+      "label": "Lane",
+      "name": "Lane",
+      "portrait": {
+        "emoji": "🛣️"
+      }
+    },
+    {
+      "id": "LinksOnHover",
+      "label": "LinksOnHover",
+      "name": "LinksOnHover",
+      "portrait": {
+        "emoji": "🔗"
+      }
+    },
+    {
+      "id": "Unknowns",
+      "label": "Unknowns",
+      "name": "Unknowns",
+      "portrait": {
+        "emoji": "❓"
+      }
+    },
+    {
+      "id": "DailyTrip",
+      "label": "DailyTrip",
+      "name": "DailyTrip",
+      "portrait": {
+        "emoji": "🚶"
+      }
+    },
+    {
+      "id": "Ride",
+      "label": "Ride",
+      "name": "Ride",
+      "portrait": {
+        "emoji": "🚌"
+      }
+    },
+    {
+      "id": "Gathering",
+      "label": "Gathering",
+      "name": "Gathering",
+      "portrait": {
+        "emoji": "🛝"
+      }
+    },
+    {
+      "id": "Quarrel",
+      "label": "Quarrel",
+      "name": "Quarrel",
+      "portrait": {
+        "emoji": "💢"
+      }
+    },
+    {
+      "id": "Sign",
+      "label": "Sign",
+      "name": "Sign",
+      "portrait": {
+        "emoji": "🪧"
+      }
+    },
+    {
+      "id": "Badge",
+      "label": "Badge",
+      "name": "Badge",
+      "portrait": {
+        "emoji": "🎓"
+      }
+    },
+    {
+      "id": "Ring",
+      "label": "Ring",
+      "name": "Ring",
+      "portrait": {
+        "emoji": "⭕"
+      }
+    },
+    {
+      "id": "Act",
+      "label": "Act",
+      "name": "Act",
+      "portrait": {
+        "emoji": "🤹"
+      }
+    },
+    {
+      "id": "BoxesAndArrows",
+      "label": "BoxesAndArrows",
+      "name": "BoxesAndArrows",
+      "portrait": {
+        "emoji": "🔀"
+      }
+    },
+    {
+      "id": "StepCard",
+      "label": "StepCard",
+      "name": "StepCard",
+      "portrait": {
+        "emoji": "🗂️"
+      }
+    },
+    {
+      "id": "FlowArrows",
+      "label": "FlowArrows",
+      "name": "FlowArrows",
+      "portrait": {
+        "emoji": "➡️"
+      }
+    },
+    {
+      "id": "SkillChips",
+      "label": "SkillChips",
+      "name": "SkillChips",
+      "portrait": {
+        "emoji": "🏷️"
+      }
+    },
+    {
+      "id": "Families",
+      "label": "Families",
+      "name": "Families",
+      "portrait": {
+        "emoji": "👪"
+      }
+    },
+    {
+      "id": "Schooling",
+      "label": "Schooling",
+      "name": "Schooling",
+      "portrait": {
+        "emoji": "📚"
+      }
+    },
+    {
+      "id": "BuildingsAndWork",
+      "label": "BuildingsAndWork",
+      "name": "BuildingsAndWork",
+      "portrait": {
+        "emoji": "🏗️"
+      }
+    },
+    {
+      "id": "ParksAndPlay",
+      "label": "ParksAndPlay",
+      "name": "ParksAndPlay",
+      "portrait": {
+        "emoji": "🌳"
+      }
+    },
+    {
+      "id": "Catalog",
+      "label": "Catalog",
+      "name": "Catalog",
+      "portrait": {
+        "emoji": "📒"
+      }
+    },
+    {
+      "id": "TypeScript",
+      "label": "TypeScript",
+      "name": "TypeScript",
+      "portrait": {
+        "emoji": "🟦"
+      }
+    },
+    {
+      "id": "Postgres",
+      "label": "Postgres",
+      "name": "Postgres",
+      "portrait": {
+        "emoji": "🐘"
+      }
+    },
+    {
+      "id": "OWL",
+      "label": "OWL",
+      "name": "OWL",
+      "portrait": {
+        "emoji": "🦉"
+      }
+    },
+    {
+      "id": "Workshop",
+      "label": "Workshop",
+      "name": "Workshop",
+      "portrait": {
+        "emoji": "🏭"
+      }
+    },
+    {
+      "id": "ParkedVehicle",
+      "label": "Parked vehicle",
+      "name": "Parked vehicle",
+      "portrait": {
+        "emoji": "🚗"
+      }
+    },
+    {
+      "id": "Repair",
+      "label": "Repair",
+      "name": "Repair",
+      "portrait": {
+        "emoji": "🔧"
+      }
+    },
+    {
+      "id": "Hoist",
+      "label": "Hoist",
+      "name": "Hoist",
+      "portrait": {
+        "emoji": "🏗️"
+      }
+    },
+    {
+      "id": "WaitingRoom",
+      "label": "Waiting room",
+      "name": "Waiting room",
+      "portrait": {
+        "emoji": "🪑"
+      }
+    },
+    {
+      "id": "Supplier",
+      "label": "Supplier",
+      "name": "Supplier",
+      "portrait": {
+        "emoji": "📦"
+      }
+    },
+    {
+      "id": "CarRepairs",
+      "label": "Car repairs",
+      "name": "Car repairs",
+      "portrait": {
+        "emoji": "🧰"
+      }
+    },
+    {
+      "id": "WorkProcesses",
+      "label": "Work processes",
+      "name": "Work processes",
+      "portrait": {
+        "emoji": "🗂️"
+      }
+    },
+    {
+      "id": "RailStation",
+      "label": "RailStation",
+      "name": "Rail station",
+      "portrait": {
+        "emoji": "🚉"
+      }
+    },
+    {
+      "id": "RailTrack",
+      "label": "RailTrack",
+      "name": "Rail track",
+      "portrait": {
+        "emoji": "🛤️"
+      }
+    },
+    {
+      "id": "Reach",
+      "label": "Reach",
+      "name": "Reach",
+      "portrait": {
+        "emoji": "🎯"
+      }
+    },
+    {
+      "id": "RailTrain",
+      "label": "RailTrain",
+      "name": "Rail train",
+      "portrait": {
+        "emoji": "🚆"
+      }
+    },
+    {
+      "id": "Signalling",
+      "label": "Signalling",
+      "name": "Signalling",
+      "portrait": {
+        "emoji": "🚦"
+      }
+    },
+    {
+      "id": "RailJourneys",
+      "label": "Rail journeys",
+      "name": "Rail journeys",
+      "portrait": {
+        "emoji": "🗺️"
+      }
+    },
+    {
+      "id": "Stove",
+      "label": "Stove",
+      "name": "Stove",
+      "portrait": {
+        "emoji": "🔥"
+      }
+    },
+    {
+      "id": "Pass",
+      "label": "Pass",
+      "name": "Pass",
+      "portrait": {
+        "emoji": "🛎️"
+      }
+    },
+    {
+      "id": "Pantry",
+      "label": "Pantry",
+      "name": "Pantry",
+      "portrait": {
+        "emoji": "🫙"
+      }
+    },
+    {
+      "id": "DeliveryDoor",
+      "label": "Delivery door",
+      "name": "Delivery door",
+      "portrait": {
+        "emoji": "🚚"
+      }
+    },
+    {
+      "id": "DinnerService",
+      "label": "Dinner service",
+      "name": "Dinner service",
+      "portrait": {
+        "emoji": "🍽️"
+      }
+    },
+    {
+      "id": "Midway",
+      "label": "Midway",
+      "name": "Midway",
+      "portrait": {
+        "emoji": "🎡"
+      }
+    },
+    {
+      "id": "Concession",
+      "label": "Concession",
+      "name": "Concession",
+      "portrait": {
+        "emoji": "🌭"
+      }
+    },
+    {
+      "id": "RideQueue",
+      "label": "Ride queue",
+      "name": "Ride queue",
+      "portrait": {
+        "emoji": "🚶"
+      }
+    },
+    {
+      "id": "Onlookers",
+      "label": "Onlookers",
+      "name": "Onlookers",
+      "portrait": {
+        "emoji": "👀"
+      }
+    },
+    {
+      "id": "Fairgoer",
+      "label": "Fairgoer",
+      "name": "Fairgoer",
+      "portrait": {
+        "emoji": "🎟️"
+      }
+    },
+    {
+      "id": "Turns",
+      "label": "Turns",
+      "name": "Turns",
+      "portrait": {
+        "emoji": "🎟️"
+      }
+    },
+    {
+      "id": "DayAtTheFair",
+      "label": "A day at the fair",
+      "name": "A day at the fair",
+      "portrait": {
+        "emoji": "🎠"
+      }
+    },
+    {
+      "id": "FamilyTree",
+      "label": "Family Tree",
+      "name": "Family Tree",
+      "portrait": {
+        "emoji": "🌳"
+      }
+    },
+    {
+      "id": "Generations",
+      "label": "Generations",
+      "name": "Generations",
+      "portrait": {
+        "emoji": "👪"
+      }
+    },
+    {
+      "id": "Couples",
+      "label": "Couples",
+      "name": "Couples",
+      "portrait": {
+        "emoji": "💍"
+      }
+    },
+    {
+      "id": "SiblingBar",
+      "label": "Sibling bar",
+      "name": "Sibling bar",
+      "portrait": {
+        "emoji": "🧒"
+      }
+    },
+    {
+      "id": "Lineage",
+      "label": "Lineage",
+      "name": "Lineage",
+      "portrait": {
+        "emoji": "🧬"
+      }
+    },
+    {
+      "id": "FamilyHistory",
+      "label": "Family history",
+      "name": "Family history",
+      "portrait": {
+        "emoji": "📖"
+      }
+    },
+    {
+      "id": "FamilyMap",
+      "label": "Family Map",
+      "name": "Family Map",
+      "portrait": {
+        "emoji": "🗺️"
+      }
+    },
+    {
+      "id": "Homes",
+      "label": "Homes",
+      "name": "Homes",
+      "portrait": {
+        "emoji": "🏠"
+      }
+    },
+    {
+      "id": "Visit",
+      "label": "Visit",
+      "name": "Visit",
+      "portrait": {
+        "emoji": "🚗"
+      }
+    },
+    {
+      "id": "VisitingHours",
+      "label": "Visiting hours",
+      "name": "Visiting hours",
+      "portrait": {
+        "emoji": "🕕"
+      }
+    },
+    {
+      "id": "OldestAncestor",
+      "label": "Oldest ancestor",
+      "name": "Oldest ancestor",
+      "portrait": {
+        "emoji": "📜"
+      }
+    },
+    {
+      "id": "FamilyVisits",
+      "label": "Family visits",
+      "name": "Family visits",
+      "portrait": {
+        "emoji": "🧳"
+      }
+    },
+    {
+      "id": "Graph",
+      "label": "Graph",
+      "name": "Graph",
+      "portrait": {
+        "emoji": "🕸️"
+      }
+    },
+    {
+      "id": "OwlAndShacl",
+      "label": "OWL and SHACL",
+      "name": "OWL and SHACL",
+      "portrait": {
+        "emoji": "🦉"
+      }
+    },
+    {
+      "id": "LinkML",
+      "label": "LinkML",
+      "name": "LinkML",
+      "portrait": {
+        "emoji": "🧬"
+      }
+    },
+    {
+      "id": "OntologyEditor",
+      "label": "Ontology editor",
+      "name": "Ontology editor",
+      "portrait": {
+        "emoji": "🗂️"
+      }
+    },
+    {
+      "id": "ConceptEditor",
+      "label": "Concept editor",
+      "name": "Concept editor",
+      "portrait": {
+        "emoji": "🧩"
+      }
+    },
+    {
+      "id": "PostgresTables",
+      "label": "Postgres database",
+      "name": "Postgres database",
+      "portrait": {
+        "emoji": "🐘"
+      }
+    },
+    {
+      "id": "RulebookEditor",
+      "label": "Rulebook editor",
+      "name": "Rulebook editor",
+      "portrait": {
+        "emoji": "📒"
+      }
+    },
+    {
+      "id": "Excel",
+      "label": "Excel",
+      "name": "Excel",
+      "portrait": {
+        "emoji": "📊"
+      }
+    },
+    {
+      "id": "Docs",
+      "label": "Docs",
+      "name": "Docs",
+      "portrait": {
+        "emoji": "📖"
+      }
+    },
+    {
+      "id": "Discuss",
+      "label": "Discuss",
+      "name": "Discuss",
+      "portrait": {
+        "emoji": "💬"
+      }
+    },
+    {
+      "id": "TownHall",
+      "label": "Town Hall",
+      "name": "Town Hall",
+      "portrait": {
+        "emoji": "🏛️"
+      }
+    },
+    {
+      "id": "Capitol",
+      "label": "Capitol",
+      "name": "Capitol",
+      "portrait": {
+        "emoji": "🏛️"
+      }
+    },
+    {
+      "id": "Council",
+      "label": "Council",
+      "name": "Council",
+      "portrait": {
+        "emoji": "⚖️"
+      }
+    },
+    {
+      "id": "Ballot",
+      "label": "Ballot",
+      "name": "Ballot",
+      "portrait": {
+        "emoji": "🗳️"
+      }
+    },
+    {
+      "id": "Constituency",
+      "label": "Constituency",
+      "name": "Constituency",
+      "portrait": {
+        "emoji": "🏘️"
+      }
+    },
+    {
+      "id": "Ordinance",
+      "label": "Ordinance",
+      "name": "Ordinance",
+      "portrait": {
+        "emoji": "📜"
+      }
+    },
+    {
+      "id": "CivicLife",
+      "label": "Civic life",
+      "name": "Civic life",
+      "portrait": {
+        "emoji": "🗳️"
+      }
+    },
+    {
+      "id": "Pets",
+      "label": "Pets",
+      "name": "Pets",
+      "portrait": {
+        "emoji": "🐾"
+      }
+    },
+    {
+      "id": "JobClock",
+      "label": "Job clock",
+      "name": "Job clock",
+      "portrait": {
+        "emoji": "⏱️"
+      }
+    },
+    {
+      "id": "DeliveryClock",
+      "label": "Delivery clock",
+      "name": "Delivery clock",
+      "portrait": {
+        "emoji": "🚚"
+      }
+    }
+  ],
+  "facts": [
+    [
+      "Town",
+      "isA",
+      "WorldType"
+    ],
+    [
+      "Administration",
+      "isA",
+      "WorldType"
+    ],
+    [
+      "Process",
+      "isA",
+      "WorldType"
+    ],
+    [
+      "Town",
+      "opensIn",
+      "Street"
+    ],
+    [
+      "Administration",
+      "opensIn",
+      "Board"
+    ],
+    [
+      "Process",
+      "opensIn",
+      "Workflow"
+    ],
+    [
+      "Town",
+      "startsWith",
+      "Graph"
+    ],
+    [
+      "Town",
+      "startsWith",
+      "OntologyEditor"
+    ],
+    [
+      "Town",
+      "offersNext",
+      "Docs"
+    ],
+    [
+      "Town",
+      "offersNext",
+      "Discuss"
+    ],
+    [
+      "Administration",
+      "startsWith",
+      "Graph"
+    ],
+    [
+      "Administration",
+      "startsWith",
+      "OntologyEditor"
+    ],
+    [
+      "Administration",
+      "offersNext",
+      "Docs"
+    ],
+    [
+      "Administration",
+      "offersNext",
+      "Discuss"
+    ],
+    [
+      "Process",
+      "startsWith",
+      "Graph"
+    ],
+    [
+      "Process",
+      "startsWith",
+      "OntologyEditor"
+    ],
+    [
+      "Process",
+      "offersNext",
+      "Docs"
+    ],
+    [
+      "Process",
+      "offersNext",
+      "Discuss"
+    ],
+    [
+      "Street",
+      "isA",
+      "Visualizer"
+    ],
+    [
+      "Board",
+      "isA",
+      "Visualizer"
+    ],
+    [
+      "HostedApp",
+      "isA",
+      "Visualizer"
+    ],
+    [
+      "Garage",
+      "isA",
+      "Visualizer"
+    ],
+    [
+      "Workflow",
+      "isA",
+      "Visualizer"
+    ],
+    [
+      "Fair",
+      "isA",
+      "Visualizer"
+    ],
+    [
+      "Railway",
+      "isA",
+      "Visualizer"
+    ],
+    [
+      "Kitchen",
+      "isA",
+      "Visualizer"
+    ],
+    [
+      "Street",
+      "hasPage",
+      "/street/"
+    ],
+    [
+      "Board",
+      "hasPage",
+      "/board/"
+    ],
+    [
+      "Garage",
+      "hasPage",
+      "/garage/"
+    ],
+    [
+      "Workflow",
+      "hasPage",
+      "/workflow/"
+    ],
+    [
+      "Fair",
+      "hasPage",
+      "/fair/"
+    ],
+    [
+      "Railway",
+      "hasPage",
+      "/railway/"
+    ],
+    [
+      "Kitchen",
+      "hasPage",
+      "/kitchen/"
+    ],
+    [
+      "Street",
+      "hosting",
+      "in-page"
+    ],
+    [
+      "Board",
+      "hosting",
+      "in-page"
+    ],
+    [
+      "HostedApp",
+      "hosting",
+      "external"
+    ],
+    [
+      "Garage",
+      "hosting",
+      "in-page"
+    ],
+    [
+      "Workflow",
+      "hosting",
+      "in-page"
+    ],
+    [
+      "Fair",
+      "hosting",
+      "in-page"
+    ],
+    [
+      "Railway",
+      "hosting",
+      "in-page"
+    ],
+    [
+      "Kitchen",
+      "hosting",
+      "in-page"
+    ],
+    [
+      "Street",
+      "shows",
+      "Town"
+    ],
+    [
+      "Street",
+      "shows",
+      "Process"
+    ],
+    [
+      "Board",
+      "shows",
+      "Town"
+    ],
+    [
+      "Board",
+      "shows",
+      "Administration"
+    ],
+    [
+      "Board",
+      "shows",
+      "Process"
+    ],
+    [
+      "Garage",
+      "shows",
+      "Town"
+    ],
+    [
+      "Workflow",
+      "shows",
+      "Town"
+    ],
+    [
+      "Workflow",
+      "shows",
+      "Process"
+    ],
+    [
+      "Fair",
+      "shows",
+      "Town"
+    ],
+    [
+      "Railway",
+      "shows",
+      "Town"
+    ],
+    [
+      "Kitchen",
+      "shows",
+      "Town"
+    ],
+    [
+      "Street",
+      "implements",
+      "Dwelling"
+    ],
+    [
+      "Street",
+      "implements",
+      "Place"
+    ],
+    [
+      "Street",
+      "implements",
+      "Lane"
+    ],
+    [
+      "Street",
+      "implements",
+      "LinksOnHover"
+    ],
+    [
+      "Street",
+      "implements",
+      "Unknowns"
+    ],
+    [
+      "Street",
+      "implements",
+      "DailyTrip"
+    ],
+    [
+      "Street",
+      "implements",
+      "Ride"
+    ],
+    [
+      "Street",
+      "implements",
+      "Gathering"
+    ],
+    [
+      "Street",
+      "implements",
+      "Quarrel"
+    ],
+    [
+      "Street",
+      "implements",
+      "Sign"
+    ],
+    [
+      "Street",
+      "implements",
+      "Badge"
+    ],
+    [
+      "Street",
+      "implements",
+      "Ring"
+    ],
+    [
+      "Street",
+      "implements",
+      "Act"
+    ],
+    [
+      "Board",
+      "implements",
+      "Unknowns"
+    ],
+    [
+      "Board",
+      "implements",
+      "BoxesAndArrows"
+    ],
+    [
+      "Dwelling",
+      "isA",
+      "Widget"
+    ],
+    [
+      "Dwelling",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Person"
+    ],
+    [
+      "Dwelling",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isSpouseOf"
+    ],
+    [
+      "Dwelling",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isParentOf"
+    ],
+    [
+      "Dwelling",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#hasAddress"
+    ],
+    [
+      "Dwelling",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Student"
+    ],
+    [
+      "Dwelling",
+      "binds",
+      "person=Person"
+    ],
+    [
+      "Dwelling",
+      "binds",
+      "student=Student"
+    ],
+    [
+      "Dwelling",
+      "binds",
+      "partner=isSpouseOf"
+    ],
+    [
+      "Dwelling",
+      "binds",
+      "parent=isParentOf"
+    ],
+    [
+      "Dwelling",
+      "binds",
+      "address=hasAddress"
+    ],
+    [
+      "Place",
+      "isA",
+      "Widget"
+    ],
+    [
+      "Place",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Building"
+    ],
+    [
+      "Place",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#School"
+    ],
+    [
+      "Place",
+      "binds",
+      "building=Building"
+    ],
+    [
+      "Place",
+      "binds",
+      "school=School"
+    ],
+    [
+      "Lane",
+      "isA",
+      "Widget"
+    ],
+    [
+      "Lane",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#hasAddress"
+    ],
+    [
+      "Lane",
+      "binds",
+      "address=hasAddress"
+    ],
+    [
+      "LinksOnHover",
+      "isA",
+      "Widget"
+    ],
+    [
+      "Unknowns",
+      "isA",
+      "Widget"
+    ],
+    [
+      "DailyTrip",
+      "isA",
+      "Widget"
+    ],
+    [
+      "DailyTrip",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#attends"
+    ],
+    [
+      "DailyTrip",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#teaches"
+    ],
+    [
+      "DailyTrip",
+      "binds",
+      "goesTo=attends"
+    ],
+    [
+      "DailyTrip",
+      "binds",
+      "teachesAt=teaches"
+    ],
+    [
+      "Ride",
+      "isA",
+      "Widget"
+    ],
+    [
+      "Ride",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#BigSchoolStudent"
+    ],
+    [
+      "Ride",
+      "binds",
+      "bigStudent=BigSchoolStudent"
+    ],
+    [
+      "Gathering",
+      "isA",
+      "Widget"
+    ],
+    [
+      "Gathering",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isFriendOf"
+    ],
+    [
+      "Gathering",
+      "binds",
+      "friend=isFriendOf"
+    ],
+    [
+      "Quarrel",
+      "isA",
+      "Widget"
+    ],
+    [
+      "Quarrel",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isSiblingOf"
+    ],
+    [
+      "Quarrel",
+      "binds",
+      "sibling=isSiblingOf"
+    ],
+    [
+      "Sign",
+      "isA",
+      "Widget"
+    ],
+    [
+      "Sign",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#BigSchool"
+    ],
+    [
+      "Sign",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#EmptyBuilding"
+    ],
+    [
+      "Sign",
+      "binds",
+      "big=BigSchool"
+    ],
+    [
+      "Sign",
+      "binds",
+      "empty=EmptyBuilding"
+    ],
+    [
+      "Badge",
+      "isA",
+      "Widget"
+    ],
+    [
+      "Badge",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Student"
+    ],
+    [
+      "Badge",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#BigSchoolStudent"
+    ],
+    [
+      "Badge",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#hasGradeLevel"
+    ],
+    [
+      "Badge",
+      "binds",
+      "student=Student"
+    ],
+    [
+      "Badge",
+      "binds",
+      "bigStudent=BigSchoolStudent"
+    ],
+    [
+      "Badge",
+      "binds",
+      "grade=hasGradeLevel"
+    ],
+    [
+      "Ring",
+      "isA",
+      "Widget"
+    ],
+    [
+      "Ring",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#hasFavoriteColor"
+    ],
+    [
+      "Ring",
+      "binds",
+      "color=hasFavoriteColor"
+    ],
+    [
+      "Act",
+      "isA",
+      "Widget"
+    ],
+    [
+      "Act",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isJuggler"
+    ],
+    [
+      "Act",
+      "binds",
+      "juggler=isJuggler"
+    ],
+    [
+      "BoxesAndArrows",
+      "isA",
+      "Widget"
+    ],
+    [
+      "Families",
+      "isA",
+      "Story"
+    ],
+    [
+      "Families",
+      "isStoryOf",
+      "Town"
+    ],
+    [
+      "Families",
+      "uses",
+      "Dwelling"
+    ],
+    [
+      "Families",
+      "uses",
+      "Lane"
+    ],
+    [
+      "Families",
+      "uses",
+      "Quarrel"
+    ],
+    [
+      "Schooling",
+      "isA",
+      "Story"
+    ],
+    [
+      "Schooling",
+      "isStoryOf",
+      "Town"
+    ],
+    [
+      "Schooling",
+      "uses",
+      "Place"
+    ],
+    [
+      "Schooling",
+      "uses",
+      "DailyTrip"
+    ],
+    [
+      "Schooling",
+      "uses",
+      "Badge"
+    ],
+    [
+      "Schooling",
+      "uses",
+      "Sign"
+    ],
+    [
+      "Schooling",
+      "uses",
+      "Ride"
+    ],
+    [
+      "BuildingsAndWork",
+      "isA",
+      "Story"
+    ],
+    [
+      "BuildingsAndWork",
+      "isStoryOf",
+      "Town"
+    ],
+    [
+      "BuildingsAndWork",
+      "uses",
+      "Place"
+    ],
+    [
+      "BuildingsAndWork",
+      "uses",
+      "DailyTrip"
+    ],
+    [
+      "BuildingsAndWork",
+      "uses",
+      "Sign"
+    ],
+    [
+      "ParksAndPlay",
+      "isA",
+      "Story"
+    ],
+    [
+      "ParksAndPlay",
+      "isStoryOf",
+      "Town"
+    ],
+    [
+      "ParksAndPlay",
+      "uses",
+      "Gathering"
+    ],
+    [
+      "ParksAndPlay",
+      "uses",
+      "Act"
+    ],
+    [
+      "ParksAndPlay",
+      "uses",
+      "Ring"
+    ],
+    [
+      "Catalog",
+      "isA",
+      "Story"
+    ],
+    [
+      "Catalog",
+      "isStoryOf",
+      "Administration"
+    ],
+    [
+      "Catalog",
+      "uses",
+      "BoxesAndArrows"
+    ],
+    [
+      "Catalog",
+      "uses",
+      "Unknowns"
+    ],
+    [
+      "TypeScript",
+      "isA",
+      "Engine"
+    ],
+    [
+      "TypeScript",
+      "computes",
+      "Town"
+    ],
+    [
+      "TypeScript",
+      "computes",
+      "Administration"
+    ],
+    [
+      "Postgres",
+      "isA",
+      "Engine"
+    ],
+    [
+      "Postgres",
+      "computes",
+      "Town"
+    ],
+    [
+      "Postgres",
+      "computes",
+      "Administration"
+    ],
+    [
+      "OWL",
+      "isA",
+      "Engine"
+    ],
+    [
+      "OWL",
+      "computes",
+      "Town"
+    ],
+    [
+      "OWL",
+      "computes",
+      "Administration"
+    ],
+    [
+      "TypeScript",
+      "computes",
+      "Process"
+    ],
+    [
+      "Postgres",
+      "computes",
+      "Process"
+    ],
+    [
+      "OWL",
+      "computes",
+      "Process"
+    ],
+    [
+      "Workflow",
+      "implements",
+      "StepCard"
+    ],
+    [
+      "Workflow",
+      "implements",
+      "FlowArrows"
+    ],
+    [
+      "Workflow",
+      "implements",
+      "SkillChips"
+    ],
+    [
+      "Workflow",
+      "implements",
+      "Unknowns"
+    ],
+    [
+      "Workflow",
+      "implements",
+      "LinksOnHover"
+    ],
+    [
+      "StepCard",
+      "isA",
+      "Widget"
+    ],
+    [
+      "StepCard",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/process#Step"
+    ],
+    [
+      "StepCard",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/process#isDone"
+    ],
+    [
+      "StepCard",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/process#takesMinutes"
+    ],
+    [
+      "StepCard",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/process#ReadyStep"
+    ],
+    [
+      "StepCard",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/process#WaitingStep"
+    ],
+    [
+      "StepCard",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/process#OpenStep"
+    ],
+    [
+      "StepCard",
+      "binds",
+      "step=Step"
+    ],
+    [
+      "StepCard",
+      "binds",
+      "done=isDone"
+    ],
+    [
+      "StepCard",
+      "binds",
+      "minutes=takesMinutes"
+    ],
+    [
+      "StepCard",
+      "binds",
+      "ready=ReadyStep"
+    ],
+    [
+      "StepCard",
+      "binds",
+      "waiting=WaitingStep"
+    ],
+    [
+      "StepCard",
+      "binds",
+      "open=OpenStep"
+    ],
+    [
+      "FlowArrows",
+      "isA",
+      "Widget"
+    ],
+    [
+      "FlowArrows",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/process#leadsTo"
+    ],
+    [
+      "FlowArrows",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/process#comesBefore"
+    ],
+    [
+      "FlowArrows",
+      "binds",
+      "next=leadsTo"
+    ],
+    [
+      "FlowArrows",
+      "binds",
+      "before=comesBefore"
+    ],
+    [
+      "SkillChips",
+      "isA",
+      "Widget"
+    ],
+    [
+      "SkillChips",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/process#needsSkill"
+    ],
+    [
+      "SkillChips",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/process#Skill"
+    ],
+    [
+      "SkillChips",
+      "binds",
+      "needs=needsSkill"
+    ],
+    [
+      "SkillChips",
+      "binds",
+      "skill=Skill"
+    ],
+    [
+      "Workshop",
+      "isA",
+      "Widget"
+    ],
+    [
+      "Workshop",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Garage"
+    ],
+    [
+      "Workshop",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Bay"
+    ],
+    [
+      "Workshop",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#hasBay"
+    ],
+    [
+      "Workshop",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#worksAt"
+    ],
+    [
+      "Workshop",
+      "binds",
+      "garage=Garage"
+    ],
+    [
+      "Workshop",
+      "binds",
+      "bay=Bay"
+    ],
+    [
+      "Workshop",
+      "binds",
+      "hasBay=hasBay"
+    ],
+    [
+      "Workshop",
+      "binds",
+      "worksAt=worksAt"
+    ],
+    [
+      "Workshop",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#ClosedGarage"
+    ],
+    [
+      "Workshop",
+      "binds",
+      "closed=ClosedGarage"
+    ],
+    [
+      "ParkedVehicle",
+      "isA",
+      "Widget"
+    ],
+    [
+      "ParkedVehicle",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Vehicle"
+    ],
+    [
+      "ParkedVehicle",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isParkedIn"
+    ],
+    [
+      "ParkedVehicle",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Car"
+    ],
+    [
+      "ParkedVehicle",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Truck"
+    ],
+    [
+      "ParkedVehicle",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#hasPlate"
+    ],
+    [
+      "ParkedVehicle",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#hasProblem"
+    ],
+    [
+      "ParkedVehicle",
+      "binds",
+      "vehicle=Vehicle"
+    ],
+    [
+      "ParkedVehicle",
+      "binds",
+      "car=Car"
+    ],
+    [
+      "ParkedVehicle",
+      "binds",
+      "truck=Truck"
+    ],
+    [
+      "ParkedVehicle",
+      "binds",
+      "parkedIn=isParkedIn"
+    ],
+    [
+      "ParkedVehicle",
+      "binds",
+      "plate=hasPlate"
+    ],
+    [
+      "ParkedVehicle",
+      "binds",
+      "problem=hasProblem"
+    ],
+    [
+      "ParkedVehicle",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isBrandNew"
+    ],
+    [
+      "ParkedVehicle",
+      "binds",
+      "brandNew=isBrandNew"
+    ],
+    [
+      "Repair",
+      "isA",
+      "Widget"
+    ],
+    [
+      "Repair",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Mechanic"
+    ],
+    [
+      "Repair",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isRepairing"
+    ],
+    [
+      "Repair",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#usesTool"
+    ],
+    [
+      "Repair",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Tool"
+    ],
+    [
+      "Repair",
+      "binds",
+      "mechanic=Mechanic"
+    ],
+    [
+      "Repair",
+      "binds",
+      "repairs=isRepairing"
+    ],
+    [
+      "Repair",
+      "binds",
+      "uses=usesTool"
+    ],
+    [
+      "Repair",
+      "binds",
+      "tool=Tool"
+    ],
+    [
+      "Hoist",
+      "isA",
+      "Widget"
+    ],
+    [
+      "Hoist",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#CarLift"
+    ],
+    [
+      "Hoist",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#usesTool"
+    ],
+    [
+      "Hoist",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isRepairing"
+    ],
+    [
+      "Hoist",
+      "binds",
+      "lift=CarLift"
+    ],
+    [
+      "Hoist",
+      "binds",
+      "uses=usesTool"
+    ],
+    [
+      "Hoist",
+      "binds",
+      "repairs=isRepairing"
+    ],
+    [
+      "WaitingRoom",
+      "isA",
+      "Widget"
+    ],
+    [
+      "WaitingRoom",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Customer"
+    ],
+    [
+      "WaitingRoom",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#waitsBy"
+    ],
+    [
+      "WaitingRoom",
+      "binds",
+      "customer=Customer"
+    ],
+    [
+      "WaitingRoom",
+      "binds",
+      "waitsBy=waitsBy"
+    ],
+    [
+      "Garage",
+      "implements",
+      "Workshop"
+    ],
+    [
+      "Garage",
+      "implements",
+      "ParkedVehicle"
+    ],
+    [
+      "Garage",
+      "implements",
+      "Repair"
+    ],
+    [
+      "Garage",
+      "implements",
+      "Hoist"
+    ],
+    [
+      "Garage",
+      "implements",
+      "WaitingRoom"
+    ],
+    [
+      "Garage",
+      "implements",
+      "Unknowns"
+    ],
+    [
+      "Garage",
+      "implements",
+      "LinksOnHover"
+    ],
+    [
+      "CarRepairs",
+      "isA",
+      "Story"
+    ],
+    [
+      "CarRepairs",
+      "isStoryOf",
+      "Town"
+    ],
+    [
+      "CarRepairs",
+      "uses",
+      "Workshop"
+    ],
+    [
+      "CarRepairs",
+      "uses",
+      "ParkedVehicle"
+    ],
+    [
+      "CarRepairs",
+      "uses",
+      "Repair"
+    ],
+    [
+      "CarRepairs",
+      "uses",
+      "Hoist"
+    ],
+    [
+      "CarRepairs",
+      "uses",
+      "WaitingRoom"
+    ],
+    [
+      "WorkProcesses",
+      "isA",
+      "Story"
+    ],
+    [
+      "WorkProcesses",
+      "isStoryOf",
+      "Process"
+    ],
+    [
+      "WorkProcesses",
+      "uses",
+      "StepCard"
+    ],
+    [
+      "WorkProcesses",
+      "uses",
+      "FlowArrows"
+    ],
+    [
+      "WorkProcesses",
+      "uses",
+      "SkillChips"
+    ],
+    [
+      "RailStation",
+      "isA",
+      "Widget"
+    ],
+    [
+      "RailStation",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Station"
+    ],
+    [
+      "RailStation",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Junction"
+    ],
+    [
+      "RailStation",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Terminus"
+    ],
+    [
+      "RailStation",
+      "binds",
+      "station=Station"
+    ],
+    [
+      "RailStation",
+      "binds",
+      "junction=Junction"
+    ],
+    [
+      "RailStation",
+      "binds",
+      "terminus=Terminus"
+    ],
+    [
+      "RailTrack",
+      "isA",
+      "Widget"
+    ],
+    [
+      "RailTrack",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isTrackTo"
+    ],
+    [
+      "RailTrack",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isOutOfServiceTo"
+    ],
+    [
+      "RailTrack",
+      "binds",
+      "track=isTrackTo"
+    ],
+    [
+      "RailTrack",
+      "binds",
+      "closed=isOutOfServiceTo"
+    ],
+    [
+      "Reach",
+      "isA",
+      "Widget"
+    ],
+    [
+      "Reach",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#canReach"
+    ],
+    [
+      "Reach",
+      "binds",
+      "reaches=canReach"
+    ],
+    [
+      "RailTrain",
+      "isA",
+      "Widget"
+    ],
+    [
+      "RailTrain",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Train"
+    ],
+    [
+      "RailTrain",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isAt"
+    ],
+    [
+      "RailTrain",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Express"
+    ],
+    [
+      "RailTrain",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Freight"
+    ],
+    [
+      "RailTrain",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#headsTo"
+    ],
+    [
+      "RailTrain",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#canGetTo"
+    ],
+    [
+      "RailTrain",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#departsAt"
+    ],
+    [
+      "RailTrain",
+      "binds",
+      "train=Train"
+    ],
+    [
+      "RailTrain",
+      "binds",
+      "express=Express"
+    ],
+    [
+      "RailTrain",
+      "binds",
+      "freight=Freight"
+    ],
+    [
+      "RailTrain",
+      "binds",
+      "at=isAt"
+    ],
+    [
+      "RailTrain",
+      "binds",
+      "heads=headsTo"
+    ],
+    [
+      "RailTrain",
+      "binds",
+      "gets=canGetTo"
+    ],
+    [
+      "RailTrain",
+      "binds",
+      "departs=departsAt"
+    ],
+    [
+      "RailTrain",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#hasLeft"
+    ],
+    [
+      "RailTrain",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#timeLeft"
+    ],
+    [
+      "RailTrain",
+      "binds",
+      "left=hasLeft"
+    ],
+    [
+      "RailTrain",
+      "binds",
+      "wait=timeLeft"
+    ],
+    [
+      "Signalling",
+      "isA",
+      "Widget"
+    ],
+    [
+      "Signalling",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#SignalBox"
+    ],
+    [
+      "Signalling",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#controls"
+    ],
+    [
+      "Signalling",
+      "binds",
+      "box=SignalBox"
+    ],
+    [
+      "Signalling",
+      "binds",
+      "runs=controls"
+    ],
+    [
+      "Railway",
+      "implements",
+      "RailStation"
+    ],
+    [
+      "Railway",
+      "implements",
+      "RailTrack"
+    ],
+    [
+      "Railway",
+      "implements",
+      "Reach"
+    ],
+    [
+      "Railway",
+      "implements",
+      "RailTrain"
+    ],
+    [
+      "Railway",
+      "implements",
+      "Signalling"
+    ],
+    [
+      "Railway",
+      "implements",
+      "Unknowns"
+    ],
+    [
+      "Railway",
+      "implements",
+      "LinksOnHover"
+    ],
+    [
+      "RailJourneys",
+      "isA",
+      "Story"
+    ],
+    [
+      "RailJourneys",
+      "isStoryOf",
+      "Town"
+    ],
+    [
+      "RailJourneys",
+      "uses",
+      "RailStation"
+    ],
+    [
+      "RailJourneys",
+      "uses",
+      "RailTrack"
+    ],
+    [
+      "RailJourneys",
+      "uses",
+      "Reach"
+    ],
+    [
+      "RailJourneys",
+      "uses",
+      "RailTrain"
+    ],
+    [
+      "RailJourneys",
+      "uses",
+      "Signalling"
+    ],
+    [
+      "Stove",
+      "isA",
+      "Widget"
+    ],
+    [
+      "Stove",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Cook"
+    ],
+    [
+      "Stove",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#cooks"
+    ],
+    [
+      "Stove",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Chef"
+    ],
+    [
+      "Stove",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#LineCook"
+    ],
+    [
+      "Stove",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#worksStation"
+    ],
+    [
+      "Stove",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#needsIngredient"
+    ],
+    [
+      "Stove",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#reliesOn"
+    ],
+    [
+      "Stove",
+      "binds",
+      "cook=Cook"
+    ],
+    [
+      "Stove",
+      "binds",
+      "chef=Chef"
+    ],
+    [
+      "Stove",
+      "binds",
+      "lineCook=LineCook"
+    ],
+    [
+      "Stove",
+      "binds",
+      "cooks=cooks"
+    ],
+    [
+      "Stove",
+      "binds",
+      "station=worksStation"
+    ],
+    [
+      "Stove",
+      "binds",
+      "needsIngredient=needsIngredient"
+    ],
+    [
+      "Stove",
+      "binds",
+      "reliesOn=reliesOn"
+    ],
+    [
+      "Pass",
+      "isA",
+      "Widget"
+    ],
+    [
+      "Pass",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Dish"
+    ],
+    [
+      "Pass",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Soup"
+    ],
+    [
+      "Pass",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Main"
+    ],
+    [
+      "Pass",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Dessert"
+    ],
+    [
+      "Pass",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isForTable"
+    ],
+    [
+      "Pass",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isCookedBy"
+    ],
+    [
+      "Pass",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#needs"
+    ],
+    [
+      "Pass",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#dependsOn"
+    ],
+    [
+      "Pass",
+      "binds",
+      "dish=Dish"
+    ],
+    [
+      "Pass",
+      "binds",
+      "soup=Soup"
+    ],
+    [
+      "Pass",
+      "binds",
+      "main=Main"
+    ],
+    [
+      "Pass",
+      "binds",
+      "dessert=Dessert"
+    ],
+    [
+      "Pass",
+      "binds",
+      "table=isForTable"
+    ],
+    [
+      "Pass",
+      "binds",
+      "cookedBy=isCookedBy"
+    ],
+    [
+      "Pass",
+      "binds",
+      "needs=needs"
+    ],
+    [
+      "Pass",
+      "binds",
+      "dependsOn=dependsOn"
+    ],
+    [
+      "Pass",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#servedBy"
+    ],
+    [
+      "Pass",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#takesMinutes"
+    ],
+    [
+      "Pass",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#secondsPastServe"
+    ],
+    [
+      "Pass",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isPastServe"
+    ],
+    [
+      "Pass",
+      "binds",
+      "served=servedBy"
+    ],
+    [
+      "Pass",
+      "binds",
+      "takes=takesMinutes"
+    ],
+    [
+      "Pass",
+      "binds",
+      "secondsPast=secondsPastServe"
+    ],
+    [
+      "Pass",
+      "binds",
+      "pastServe=isPastServe"
+    ],
+    [
+      "Pass",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#wasServed"
+    ],
+    [
+      "Pass",
+      "binds",
+      "done=wasServed"
+    ],
+    [
+      "Pantry",
+      "isA",
+      "Widget"
+    ],
+    [
+      "Pantry",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Ingredient"
+    ],
+    [
+      "Pantry",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#comesFrom"
+    ],
+    [
+      "Pantry",
+      "binds",
+      "ingredient=Ingredient"
+    ],
+    [
+      "Pantry",
+      "binds",
+      "comesFrom=comesFrom"
+    ],
+    [
+      "DeliveryDoor",
+      "isA",
+      "Widget"
+    ],
+    [
+      "DeliveryDoor",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Supplier"
+    ],
+    [
+      "DeliveryDoor",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Farm"
+    ],
+    [
+      "DeliveryDoor",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Bakery"
+    ],
+    [
+      "DeliveryDoor",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#supplies"
+    ],
+    [
+      "DeliveryDoor",
+      "binds",
+      "supplier=Supplier"
+    ],
+    [
+      "DeliveryDoor",
+      "binds",
+      "farm=Farm"
+    ],
+    [
+      "DeliveryDoor",
+      "binds",
+      "bakery=Bakery"
+    ],
+    [
+      "DeliveryDoor",
+      "binds",
+      "supplies=supplies"
+    ],
+    [
+      "Kitchen",
+      "implements",
+      "Stove"
+    ],
+    [
+      "Kitchen",
+      "implements",
+      "Pass"
+    ],
+    [
+      "Kitchen",
+      "implements",
+      "Pantry"
+    ],
+    [
+      "Kitchen",
+      "implements",
+      "DeliveryDoor"
+    ],
+    [
+      "Kitchen",
+      "implements",
+      "Unknowns"
+    ],
+    [
+      "Kitchen",
+      "implements",
+      "LinksOnHover"
+    ],
+    [
+      "DinnerService",
+      "isA",
+      "Story"
+    ],
+    [
+      "DinnerService",
+      "isStoryOf",
+      "Town"
+    ],
+    [
+      "DinnerService",
+      "uses",
+      "Stove"
+    ],
+    [
+      "DinnerService",
+      "uses",
+      "Pass"
+    ],
+    [
+      "DinnerService",
+      "uses",
+      "Pantry"
+    ],
+    [
+      "DinnerService",
+      "uses",
+      "DeliveryDoor"
+    ],
+    [
+      "Midway",
+      "isA",
+      "Widget"
+    ],
+    [
+      "Midway",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Ride"
+    ],
+    [
+      "Midway",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#FerrisWheel"
+    ],
+    [
+      "Midway",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#RollerCoaster"
+    ],
+    [
+      "Midway",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Carousel"
+    ],
+    [
+      "Midway",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isRiddenBy"
+    ],
+    [
+      "Midway",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#minHeightNow"
+    ],
+    [
+      "Midway",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#BusyRide"
+    ],
+    [
+      "Midway",
+      "binds",
+      "ride=Ride"
+    ],
+    [
+      "Midway",
+      "binds",
+      "wheel=FerrisWheel"
+    ],
+    [
+      "Midway",
+      "binds",
+      "coaster=RollerCoaster"
+    ],
+    [
+      "Midway",
+      "binds",
+      "carousel=Carousel"
+    ],
+    [
+      "Midway",
+      "binds",
+      "riders=isRiddenBy"
+    ],
+    [
+      "Midway",
+      "binds",
+      "minHeight=minHeightNow"
+    ],
+    [
+      "Midway",
+      "binds",
+      "busy=BusyRide"
+    ],
+    [
+      "Midway",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#maxHeightNow"
+    ],
+    [
+      "Midway",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#rideSeconds"
+    ],
+    [
+      "Midway",
+      "binds",
+      "maxHeight=maxHeightNow"
+    ],
+    [
+      "Midway",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#HeightBoard"
+    ],
+    [
+      "Midway",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#hasBoard"
+    ],
+    [
+      "Midway",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#minHeight"
+    ],
+    [
+      "Midway",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#maxHeight"
+    ],
+    [
+      "Midway",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#inForceFrom"
+    ],
+    [
+      "Midway",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#inForceUntil"
+    ],
+    [
+      "Midway",
+      "binds",
+      "board=HeightBoard"
+    ],
+    [
+      "Midway",
+      "binds",
+      "hasBoard=hasBoard"
+    ],
+    [
+      "Midway",
+      "binds",
+      "boardMin=minHeight"
+    ],
+    [
+      "Midway",
+      "binds",
+      "boardMax=maxHeight"
+    ],
+    [
+      "Midway",
+      "binds",
+      "boardFrom=inForceFrom"
+    ],
+    [
+      "Midway",
+      "binds",
+      "boardUntil=inForceUntil"
+    ],
+    [
+      "Midway",
+      "binds",
+      "rideSeconds=rideSeconds"
+    ],
+    [
+      "Concession",
+      "isA",
+      "Widget"
+    ],
+    [
+      "Concession",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Vendor"
+    ],
+    [
+      "Concession",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#HotDogStand"
+    ],
+    [
+      "Concession",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#CottonCandyCart"
+    ],
+    [
+      "Concession",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#boughtFrom"
+    ],
+    [
+      "Concession",
+      "binds",
+      "vendor=Vendor"
+    ],
+    [
+      "Concession",
+      "binds",
+      "hotdog=HotDogStand"
+    ],
+    [
+      "Concession",
+      "binds",
+      "candy=CottonCandyCart"
+    ],
+    [
+      "Concession",
+      "binds",
+      "boughtFrom=boughtFrom"
+    ],
+    [
+      "RideQueue",
+      "isA",
+      "Widget"
+    ],
+    [
+      "RideQueue",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isQueuingFor"
+    ],
+    [
+      "RideQueue",
+      "binds",
+      "queuesFor=isQueuingFor"
+    ],
+    [
+      "Onlookers",
+      "isA",
+      "Widget"
+    ],
+    [
+      "Onlookers",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isWatching"
+    ],
+    [
+      "Onlookers",
+      "binds",
+      "watches=isWatching"
+    ],
+    [
+      "Fairgoer",
+      "isA",
+      "Widget"
+    ],
+    [
+      "Fairgoer",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Person"
+    ],
+    [
+      "Fairgoer",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isWith"
+    ],
+    [
+      "Fairgoer",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#heightCm"
+    ],
+    [
+      "Fairgoer",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isRiding"
+    ],
+    [
+      "Fairgoer",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#ThrillSeeker"
+    ],
+    [
+      "Fairgoer",
+      "binds",
+      "person=Person"
+    ],
+    [
+      "Fairgoer",
+      "binds",
+      "isWith=isWith"
+    ],
+    [
+      "Fairgoer",
+      "binds",
+      "height=heightCm"
+    ],
+    [
+      "Fairgoer",
+      "binds",
+      "rides=isRiding"
+    ],
+    [
+      "Fairgoer",
+      "binds",
+      "thrill=ThrillSeeker"
+    ],
+    [
+      "Fairgoer",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#hasRidden"
+    ],
+    [
+      "Fairgoer",
+      "binds",
+      "hasRidden=hasRidden"
+    ],
+    [
+      "Midway",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#qualifySeconds"
+    ],
+    [
+      "Midway",
+      "binds",
+      "qualifySeconds=qualifySeconds"
+    ],
+    [
+      "Midway",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#exitSeconds"
+    ],
+    [
+      "Midway",
+      "binds",
+      "exitSeconds=exitSeconds"
+    ],
+    [
+      "Midway",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Fairground"
+    ],
+    [
+      "Midway",
+      "binds",
+      "park=Fairground"
+    ],
+    [
+      "Turns",
+      "isA",
+      "Widget"
+    ],
+    [
+      "Turns",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Turn"
+    ],
+    [
+      "Turns",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isTurnOf"
+    ],
+    [
+      "Turns",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isTurnOn"
+    ],
+    [
+      "Turns",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isBehind"
+    ],
+    [
+      "Turns",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#joinedLineAt"
+    ],
+    [
+      "Turns",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#turnsAhead"
+    ],
+    [
+      "Turns",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#stage"
+    ],
+    [
+      "Turns",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#secondsLeftInStage"
+    ],
+    [
+      "Turns",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#stageSeconds"
+    ],
+    [
+      "Turns",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#reachesFrontAt"
+    ],
+    [
+      "Turns",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#checkDoneAt"
+    ],
+    [
+      "Turns",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#rideEndsAt"
+    ],
+    [
+      "Turns",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#exitDoneAt"
+    ],
+    [
+      "Turns",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#QueuingTurn"
+    ],
+    [
+      "Turns",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#QualifyingTurn"
+    ],
+    [
+      "Turns",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#RidingTurn"
+    ],
+    [
+      "Turns",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#ExitingTurn"
+    ],
+    [
+      "Turns",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#DoneTurn"
+    ],
+    [
+      "Turns",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#TurnedAway"
+    ],
+    [
+      "Turns",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#TooShortToRideAlone"
+    ],
+    [
+      "Turns",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#TooTallForTheRide"
+    ],
+    [
+      "Turns",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#TurnWithNoTime"
+    ],
+    [
+      "Turns",
+      "binds",
+      "turn=Turn"
+    ],
+    [
+      "Turns",
+      "binds",
+      "of=isTurnOf"
+    ],
+    [
+      "Turns",
+      "binds",
+      "on=isTurnOn"
+    ],
+    [
+      "Turns",
+      "binds",
+      "behind=isBehind"
+    ],
+    [
+      "Turns",
+      "binds",
+      "joined=joinedLineAt"
+    ],
+    [
+      "Turns",
+      "binds",
+      "ahead=turnsAhead"
+    ],
+    [
+      "Turns",
+      "binds",
+      "stage=stage"
+    ],
+    [
+      "Turns",
+      "binds",
+      "left=secondsLeftInStage"
+    ],
+    [
+      "Turns",
+      "binds",
+      "length=stageSeconds"
+    ],
+    [
+      "Turns",
+      "binds",
+      "front=reachesFrontAt"
+    ],
+    [
+      "Turns",
+      "binds",
+      "checked=checkDoneAt"
+    ],
+    [
+      "Turns",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#rideMinCm"
+    ],
+    [
+      "Turns",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#rideMaxCm"
+    ],
+    [
+      "Turns",
+      "binds",
+      "checkedMin=rideMinCm"
+    ],
+    [
+      "Turns",
+      "binds",
+      "checkedMax=rideMaxCm"
+    ],
+    [
+      "Turns",
+      "binds",
+      "ends=rideEndsAt"
+    ],
+    [
+      "Turns",
+      "binds",
+      "out=exitDoneAt"
+    ],
+    [
+      "Turns",
+      "binds",
+      "queuing=QueuingTurn"
+    ],
+    [
+      "Turns",
+      "binds",
+      "qualifying=QualifyingTurn"
+    ],
+    [
+      "Turns",
+      "binds",
+      "riding=RidingTurn"
+    ],
+    [
+      "Turns",
+      "binds",
+      "exiting=ExitingTurn"
+    ],
+    [
+      "Turns",
+      "binds",
+      "done=DoneTurn"
+    ],
+    [
+      "Turns",
+      "binds",
+      "turnedAway=TurnedAway"
+    ],
+    [
+      "Turns",
+      "binds",
+      "tooShort=TooShortToRideAlone"
+    ],
+    [
+      "Turns",
+      "binds",
+      "tooTall=TooTallForTheRide"
+    ],
+    [
+      "Turns",
+      "binds",
+      "noTime=TurnWithNoTime"
+    ],
+    [
+      "Fair",
+      "implements",
+      "Midway"
+    ],
+    [
+      "Fair",
+      "implements",
+      "Concession"
+    ],
+    [
+      "Fair",
+      "implements",
+      "RideQueue"
+    ],
+    [
+      "Fair",
+      "implements",
+      "Onlookers"
+    ],
+    [
+      "Fair",
+      "implements",
+      "Fairgoer"
+    ],
+    [
+      "Fair",
+      "implements",
+      "Unknowns"
+    ],
+    [
+      "Fair",
+      "implements",
+      "LinksOnHover"
+    ],
+    [
+      "Fair",
+      "implements",
+      "Turns"
+    ],
+    [
+      "DayAtTheFair",
+      "isA",
+      "Story"
+    ],
+    [
+      "DayAtTheFair",
+      "isStoryOf",
+      "Town"
+    ],
+    [
+      "DayAtTheFair",
+      "uses",
+      "Midway"
+    ],
+    [
+      "DayAtTheFair",
+      "uses",
+      "Concession"
+    ],
+    [
+      "DayAtTheFair",
+      "uses",
+      "RideQueue"
+    ],
+    [
+      "DayAtTheFair",
+      "uses",
+      "Onlookers"
+    ],
+    [
+      "DayAtTheFair",
+      "uses",
+      "Fairgoer"
+    ],
+    [
+      "DayAtTheFair",
+      "uses",
+      "Turns"
+    ],
+    [
+      "FamilyTree",
+      "isA",
+      "Visualizer"
+    ],
+    [
+      "FamilyTree",
+      "hasPage",
+      "/family-tree/"
+    ],
+    [
+      "FamilyTree",
+      "hosting",
+      "in-page"
+    ],
+    [
+      "FamilyTree",
+      "shows",
+      "Town"
+    ],
+    [
+      "Generations",
+      "isA",
+      "Widget"
+    ],
+    [
+      "Generations",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Person"
+    ],
+    [
+      "Generations",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isParentOf"
+    ],
+    [
+      "Generations",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#bornIn"
+    ],
+    [
+      "Generations",
+      "binds",
+      "person=Person"
+    ],
+    [
+      "Generations",
+      "binds",
+      "parentOf=isParentOf"
+    ],
+    [
+      "Generations",
+      "binds",
+      "born=bornIn"
+    ],
+    [
+      "Couples",
+      "isA",
+      "Widget"
+    ],
+    [
+      "Couples",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isSpouseOf"
+    ],
+    [
+      "Couples",
+      "binds",
+      "spouseOf=isSpouseOf"
+    ],
+    [
+      "SiblingBar",
+      "isA",
+      "Widget"
+    ],
+    [
+      "SiblingBar",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isSiblingOf"
+    ],
+    [
+      "SiblingBar",
+      "binds",
+      "siblingOf=isSiblingOf"
+    ],
+    [
+      "Lineage",
+      "isA",
+      "Widget"
+    ],
+    [
+      "Lineage",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isAncestorOf"
+    ],
+    [
+      "Lineage",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isGrandparentOf"
+    ],
+    [
+      "Lineage",
+      "binds",
+      "ancestorOf=isAncestorOf"
+    ],
+    [
+      "Lineage",
+      "binds",
+      "grandparentOf=isGrandparentOf"
+    ],
+    [
+      "FamilyTree",
+      "implements",
+      "Generations"
+    ],
+    [
+      "FamilyTree",
+      "implements",
+      "Couples"
+    ],
+    [
+      "FamilyTree",
+      "implements",
+      "SiblingBar"
+    ],
+    [
+      "FamilyTree",
+      "implements",
+      "Lineage"
+    ],
+    [
+      "FamilyTree",
+      "implements",
+      "Unknowns"
+    ],
+    [
+      "FamilyTree",
+      "implements",
+      "LinksOnHover"
+    ],
+    [
+      "FamilyHistory",
+      "isA",
+      "Story"
+    ],
+    [
+      "FamilyHistory",
+      "isStoryOf",
+      "Town"
+    ],
+    [
+      "FamilyHistory",
+      "uses",
+      "Generations"
+    ],
+    [
+      "FamilyHistory",
+      "uses",
+      "Couples"
+    ],
+    [
+      "FamilyHistory",
+      "uses",
+      "SiblingBar"
+    ],
+    [
+      "FamilyHistory",
+      "uses",
+      "Lineage"
+    ],
+    [
+      "FamilyMap",
+      "isA",
+      "Visualizer"
+    ],
+    [
+      "FamilyMap",
+      "hasPage",
+      "/family-map/"
+    ],
+    [
+      "FamilyMap",
+      "hosting",
+      "in-page"
+    ],
+    [
+      "FamilyMap",
+      "shows",
+      "Town"
+    ],
+    [
+      "Homes",
+      "isA",
+      "Widget"
+    ],
+    [
+      "Homes",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Building"
+    ],
+    [
+      "Homes",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#livesIn"
+    ],
+    [
+      "Homes",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Person"
+    ],
+    [
+      "Homes",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Flat"
+    ],
+    [
+      "Homes",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Farm"
+    ],
+    [
+      "Homes",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#RetirementHome"
+    ],
+    [
+      "Homes",
+      "binds",
+      "person=Person"
+    ],
+    [
+      "Homes",
+      "binds",
+      "place=Building"
+    ],
+    [
+      "Homes",
+      "binds",
+      "livesIn=livesIn"
+    ],
+    [
+      "Homes",
+      "binds",
+      "city=Flat"
+    ],
+    [
+      "Homes",
+      "binds",
+      "country=Farm"
+    ],
+    [
+      "Homes",
+      "binds",
+      "lake=RetirementHome"
+    ],
+    [
+      "Visit",
+      "isA",
+      "Widget"
+    ],
+    [
+      "Visit",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isVisiting"
+    ],
+    [
+      "Visit",
+      "binds",
+      "visiting=isVisiting"
+    ],
+    [
+      "VisitingHours",
+      "isA",
+      "Widget"
+    ],
+    [
+      "VisitingHours",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#visitingFrom"
+    ],
+    [
+      "VisitingHours",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#visitingUntil"
+    ],
+    [
+      "VisitingHours",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isOpenNow"
+    ],
+    [
+      "VisitingHours",
+      "binds",
+      "from=visitingFrom"
+    ],
+    [
+      "VisitingHours",
+      "binds",
+      "until=visitingUntil"
+    ],
+    [
+      "VisitingHours",
+      "binds",
+      "open=isOpenNow"
+    ],
+    [
+      "OldestAncestor",
+      "isA",
+      "Widget"
+    ],
+    [
+      "OldestAncestor",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#oldestAncestorBornIn"
+    ],
+    [
+      "OldestAncestor",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#bornIn"
+    ],
+    [
+      "OldestAncestor",
+      "binds",
+      "oldest=oldestAncestorBornIn"
+    ],
+    [
+      "OldestAncestor",
+      "binds",
+      "born=bornIn"
+    ],
+    [
+      "FamilyMap",
+      "implements",
+      "Homes"
+    ],
+    [
+      "FamilyMap",
+      "implements",
+      "Visit"
+    ],
+    [
+      "FamilyMap",
+      "implements",
+      "VisitingHours"
+    ],
+    [
+      "FamilyMap",
+      "implements",
+      "OldestAncestor"
+    ],
+    [
+      "FamilyMap",
+      "implements",
+      "Generations"
+    ],
+    [
+      "FamilyMap",
+      "implements",
+      "Couples"
+    ],
+    [
+      "FamilyMap",
+      "implements",
+      "Lineage"
+    ],
+    [
+      "FamilyMap",
+      "implements",
+      "Unknowns"
+    ],
+    [
+      "FamilyMap",
+      "implements",
+      "LinksOnHover"
+    ],
+    [
+      "FamilyVisits",
+      "isA",
+      "Story"
+    ],
+    [
+      "FamilyVisits",
+      "isStoryOf",
+      "Town"
+    ],
+    [
+      "FamilyVisits",
+      "uses",
+      "Homes"
+    ],
+    [
+      "FamilyVisits",
+      "uses",
+      "Visit"
+    ],
+    [
+      "FamilyVisits",
+      "uses",
+      "VisitingHours"
+    ],
+    [
+      "FamilyVisits",
+      "uses",
+      "OldestAncestor"
+    ],
+    [
+      "FamilyVisits",
+      "uses",
+      "Lineage"
+    ],
+    [
+      "Graph",
+      "isA",
+      "Visualizer"
+    ],
+    [
+      "Graph",
+      "hasPage",
+      "/graph.html?frame=graph"
+    ],
+    [
+      "Graph",
+      "hosting",
+      "in-page"
+    ],
+    [
+      "Graph",
+      "wearsStop",
+      "graph"
+    ],
+    [
+      "Graph",
+      "showsGraphBeside",
+      false
+    ],
+    [
+      "Graph",
+      "reads",
+      "facts"
+    ],
+    [
+      "Graph",
+      "writes",
+      "facts"
+    ],
+    [
+      "Graph",
+      "hasDescription",
+      "The world's graph, the one beside every view, on its own: everybody, the links between them and what follows from them."
+    ],
+    [
+      "Graph",
+      "shows",
+      "Town"
+    ],
+    [
+      "Graph",
+      "shows",
+      "Administration"
+    ],
+    [
+      "Graph",
+      "shows",
+      "Process"
+    ],
+    [
+      "OwlAndShacl",
+      "isA",
+      "Visualizer"
+    ],
+    [
+      "OwlAndShacl",
+      "hasPage",
+      "/stop-owl.html?frame=editor"
+    ],
+    [
+      "OwlAndShacl",
+      "hosting",
+      "in-page"
+    ],
+    [
+      "OwlAndShacl",
+      "wearsStop",
+      "owl"
+    ],
+    [
+      "OwlAndShacl",
+      "reads",
+      "OWL file"
+    ],
+    [
+      "OwlAndShacl",
+      "writes",
+      "an import of the ontology form"
+    ],
+    [
+      "OwlAndShacl",
+      "hasDescription",
+      "The world as the Turtle an ontologist opens, with the SHACL checks beside it."
+    ],
+    [
+      "OwlAndShacl",
+      "shows",
+      "Town"
+    ],
+    [
+      "OwlAndShacl",
+      "shows",
+      "Administration"
+    ],
+    [
+      "OwlAndShacl",
+      "shows",
+      "Process"
+    ],
+    [
+      "LinkML",
+      "isA",
+      "Visualizer"
+    ],
+    [
+      "LinkML",
+      "hasPage",
+      "/stop-linkml.html?stop=linkml&frame=editor"
+    ],
+    [
+      "LinkML",
+      "hosting",
+      "in-page"
+    ],
+    [
+      "LinkML",
+      "wearsStop",
+      "linkml"
+    ],
+    [
+      "LinkML",
+      "reads",
+      "LinkML file"
+    ],
+    [
+      "LinkML",
+      "writes",
+      "an import of the concept form"
+    ],
+    [
+      "LinkML",
+      "hasDescription",
+      "The same model as a LinkML schema and its data; the data is edited on the page."
+    ],
+    [
+      "LinkML",
+      "shows",
+      "Town"
+    ],
+    [
+      "LinkML",
+      "shows",
+      "Administration"
+    ],
+    [
+      "LinkML",
+      "shows",
+      "Process"
+    ],
+    [
+      "OntologyEditor",
+      "isA",
+      "Visualizer"
+    ],
+    [
+      "OntologyEditor",
+      "hasPage",
+      "/admin.html?frame=editor"
+    ],
+    [
+      "OntologyEditor",
+      "hosting",
+      "in-page"
+    ],
+    [
+      "OntologyEditor",
+      "wearsStop",
+      "ontology"
+    ],
+    [
+      "OntologyEditor",
+      "reads",
+      "ontology form"
+    ],
+    [
+      "OntologyEditor",
+      "writes",
+      "the ontology form"
+    ],
+    [
+      "OntologyEditor",
+      "hasDescription",
+      "The ontology as tables: things, properties, statements, axioms and rules."
+    ],
+    [
+      "OntologyEditor",
+      "shows",
+      "Town"
+    ],
+    [
+      "OntologyEditor",
+      "shows",
+      "Administration"
+    ],
+    [
+      "OntologyEditor",
+      "shows",
+      "Process"
+    ],
+    [
+      "ConceptEditor",
+      "isA",
+      "Visualizer"
+    ],
+    [
+      "ConceptEditor",
+      "hasPage",
+      "/concepts.html?frame=editor"
+    ],
+    [
+      "ConceptEditor",
+      "hosting",
+      "in-page"
+    ],
+    [
+      "ConceptEditor",
+      "wearsStop",
+      "concepts"
+    ],
+    [
+      "ConceptEditor",
+      "reads",
+      "concept form"
+    ],
+    [
+      "ConceptEditor",
+      "writes",
+      "the concept form"
+    ],
+    [
+      "ConceptEditor",
+      "hasDescription",
+      "A table per class and per property, as a domain expert would lay it out."
+    ],
+    [
+      "ConceptEditor",
+      "shows",
+      "Town"
+    ],
+    [
+      "ConceptEditor",
+      "shows",
+      "Administration"
+    ],
+    [
+      "ConceptEditor",
+      "shows",
+      "Process"
+    ],
+    [
+      "PostgresTables",
+      "isA",
+      "Visualizer"
+    ],
+    [
+      "PostgresTables",
+      "hasPage",
+      "/stop-tables.html?frame=tables"
+    ],
+    [
+      "PostgresTables",
+      "hosting",
+      "in-page"
+    ],
+    [
+      "PostgresTables",
+      "wearsStop",
+      "postgres"
+    ],
+    [
+      "PostgresTables",
+      "reads",
+      "tables"
+    ],
+    [
+      "PostgresTables",
+      "writes",
+      "facts"
+    ],
+    [
+      "PostgresTables",
+      "hasDescription",
+      "The world as the tables the platform writes from its rulebook: a fact is a row, a rule a column."
+    ],
+    [
+      "PostgresTables",
+      "shows",
+      "Town"
+    ],
+    [
+      "PostgresTables",
+      "shows",
+      "Administration"
+    ],
+    [
+      "PostgresTables",
+      "shows",
+      "Process"
+    ],
+    [
+      "RulebookEditor",
+      "isA",
+      "Visualizer"
+    ],
+    [
+      "RulebookEditor",
+      "hasPage",
+      "/editor.html?form=tables&frame=editor"
+    ],
+    [
+      "RulebookEditor",
+      "hosting",
+      "in-page"
+    ],
+    [
+      "RulebookEditor",
+      "wearsStop",
+      "rulebook"
+    ],
+    [
+      "RulebookEditor",
+      "reads",
+      "tables"
+    ],
+    [
+      "RulebookEditor",
+      "writes",
+      "an import of the tables"
+    ],
+    [
+      "RulebookEditor",
+      "hasDescription",
+      "The general-purpose editor every rulebook gets, on the world's tables."
+    ],
+    [
+      "RulebookEditor",
+      "shows",
+      "Town"
+    ],
+    [
+      "RulebookEditor",
+      "shows",
+      "Administration"
+    ],
+    [
+      "RulebookEditor",
+      "shows",
+      "Process"
+    ],
+    [
+      "Excel",
+      "isA",
+      "Visualizer"
+    ],
+    [
+      "Excel",
+      "hasPage",
+      "/stop-file.html?stop=excel&frame=editor"
+    ],
+    [
+      "Excel",
+      "hosting",
+      "in-page"
+    ],
+    [
+      "Excel",
+      "wearsStop",
+      "excel"
+    ],
+    [
+      "Excel",
+      "reads",
+      "Excel file"
+    ],
+    [
+      "Excel",
+      "writes",
+      "an import of the tables"
+    ],
+    [
+      "Excel",
+      "hasDescription",
+      "The world's tables as a workbook: every rule a live formula."
+    ],
+    [
+      "Excel",
+      "shows",
+      "Town"
+    ],
+    [
+      "Excel",
+      "shows",
+      "Administration"
+    ],
+    [
+      "Excel",
+      "shows",
+      "Process"
+    ],
+    [
+      "Docs",
+      "isA",
+      "Visualizer"
+    ],
+    [
+      "Docs",
+      "hasPage",
+      "/world-docs/documentation.html"
+    ],
+    [
+      "Docs",
+      "hosting",
+      "in-page"
+    ],
+    [
+      "Docs",
+      "wearsStop",
+      "docs"
+    ],
+    [
+      "Docs",
+      "reads",
+      "tables"
+    ],
+    [
+      "Docs",
+      "writes",
+      "nothing"
+    ],
+    [
+      "Docs",
+      "hasDescription",
+      "The rules of the world's tables in plain language, in 16 languages."
+    ],
+    [
+      "Docs",
+      "shows",
+      "Town"
+    ],
+    [
+      "Docs",
+      "shows",
+      "Administration"
+    ],
+    [
+      "Docs",
+      "shows",
+      "Process"
+    ],
+    [
+      "Discuss",
+      "isA",
+      "Visualizer"
+    ],
+    [
+      "Discuss",
+      "hasPage",
+      "/stop-discuss.html?frame=editor"
+    ],
+    [
+      "Discuss",
+      "hosting",
+      "in-page"
+    ],
+    [
+      "Discuss",
+      "reads",
+      "facts"
+    ],
+    [
+      "Discuss",
+      "writes",
+      "facts"
+    ],
+    [
+      "Discuss",
+      "hasDescription",
+      "A conversation that changes the world: say in your own words what should change, and a language model makes the change."
+    ],
+    [
+      "Discuss",
+      "shows",
+      "Town"
+    ],
+    [
+      "Discuss",
+      "shows",
+      "Administration"
+    ],
+    [
+      "Discuss",
+      "shows",
+      "Process"
+    ],
+    [
+      "Street",
+      "reads",
+      "facts"
+    ],
+    [
+      "Street",
+      "writes",
+      "facts"
+    ],
+    [
+      "Street",
+      "hasDescription",
+      "The world as a street: who lives where, who goes to school, who plays with whom."
+    ],
+    [
+      "Board",
+      "reads",
+      "facts"
+    ],
+    [
+      "Board",
+      "writes",
+      "nothing"
+    ],
+    [
+      "Board",
+      "hasDescription",
+      "Any world as lanes, one for each class, with the links between them."
+    ],
+    [
+      "HostedApp",
+      "reads",
+      "facts"
+    ],
+    [
+      "HostedApp",
+      "writes",
+      "facts"
+    ],
+    [
+      "HostedApp",
+      "hasDescription",
+      "A visualizer hosted on another site, connected to the world through the stop's bridge."
+    ],
+    [
+      "Garage",
+      "reads",
+      "facts"
+    ],
+    [
+      "Garage",
+      "writes",
+      "facts"
+    ],
+    [
+      "Garage",
+      "hasDescription",
+      "A repair shop: the bays, the cars parked in them and who waits by which."
+    ],
+    [
+      "Workflow",
+      "reads",
+      "facts"
+    ],
+    [
+      "Workflow",
+      "writes",
+      "facts"
+    ],
+    [
+      "Workflow",
+      "hasDescription",
+      "A process: its steps in order, the skills they need and what is ready."
+    ],
+    [
+      "Fair",
+      "reads",
+      "facts"
+    ],
+    [
+      "Fair",
+      "writes",
+      "facts"
+    ],
+    [
+      "Fair",
+      "hasDescription",
+      "A fair: the rides, the stalls, who queues and who watches."
+    ],
+    [
+      "Railway",
+      "reads",
+      "facts"
+    ],
+    [
+      "Railway",
+      "writes",
+      "facts"
+    ],
+    [
+      "Railway",
+      "hasDescription",
+      "A railway: stations, the track between them and where a train can get."
+    ],
+    [
+      "Kitchen",
+      "reads",
+      "facts"
+    ],
+    [
+      "Kitchen",
+      "writes",
+      "facts"
+    ],
+    [
+      "Kitchen",
+      "hasDescription",
+      "A kitchen: the stove, the pass, the pantry and the delivery door."
+    ],
+    [
+      "Deliveries",
+      "isA",
+      "Visualizer"
+    ],
+    [
+      "Deliveries",
+      "hasPage",
+      "/deliveries/"
+    ],
+    [
+      "Deliveries",
+      "hosting",
+      "in-page"
+    ],
+    [
+      "Deliveries",
+      "shows",
+      "Town"
+    ],
+    [
+      "Deliveries",
+      "implements",
+      "DeliveryDoor"
+    ],
+    [
+      "Deliveries",
+      "implements",
+      "DeliveryClock"
+    ],
+    [
+      "Deliveries",
+      "reads",
+      "facts"
+    ],
+    [
+      "Deliveries",
+      "writes",
+      "facts"
+    ],
+    [
+      "Deliveries",
+      "hasDescription",
+      "The deliveries of a world as a small state machine on its clock (on its way, due soon, past due, arrived, left), with its moves edited on the picture."
+    ],
+    [
+      "Manager",
+      "isA",
+      "Visualizer"
+    ],
+    [
+      "Manager",
+      "hasPage",
+      "/manager/"
+    ],
+    [
+      "Manager",
+      "hosting",
+      "in-page"
+    ],
+    [
+      "Manager",
+      "shows",
+      "Town"
+    ],
+    [
+      "Manager",
+      "implements",
+      "DeliveryDoor"
+    ],
+    [
+      "Manager",
+      "implements",
+      "DeliveryClock"
+    ],
+    [
+      "Manager",
+      "implements",
+      "Pass"
+    ],
+    [
+      "Manager",
+      "implements",
+      "Stove"
+    ],
+    [
+      "Manager",
+      "reads",
+      "facts"
+    ],
+    [
+      "Manager",
+      "writes",
+      "facts"
+    ],
+    [
+      "Manager",
+      "hasDescription",
+      "A restaurant manager's desk: the same tickets and deliveries as a list, with a button to call a late supplier."
+    ],
+    [
+      "FamilyTree",
+      "reads",
+      "facts"
+    ],
+    [
+      "FamilyTree",
+      "writes",
+      "facts"
+    ],
+    [
+      "FamilyTree",
+      "hasDescription",
+      "A family tree: generations, couples and their children."
+    ],
+    [
+      "FamilyMap",
+      "reads",
+      "facts"
+    ],
+    [
+      "FamilyMap",
+      "writes",
+      "facts"
+    ],
+    [
+      "FamilyMap",
+      "hasDescription",
+      "A family map: who lives where, in the city, the country and by the lake, and who is driving to visit whom."
+    ],
+    [
+      "TownHall",
+      "isA",
+      "Visualizer"
+    ],
+    [
+      "TownHall",
+      "hasPage",
+      "/town-hall/"
+    ],
+    [
+      "TownHall",
+      "hosting",
+      "in-page"
+    ],
+    [
+      "TownHall",
+      "shows",
+      "Town"
+    ],
+    [
+      "Capitol",
+      "isA",
+      "Widget"
+    ],
+    [
+      "Capitol",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Capitol"
+    ],
+    [
+      "Capitol",
+      "binds",
+      "capitol=Capitol"
+    ],
+    [
+      "Capitol",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#pollsCloseAt"
+    ],
+    [
+      "Capitol",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#pollsAreClosed"
+    ],
+    [
+      "Capitol",
+      "binds",
+      "closesAt=pollsCloseAt"
+    ],
+    [
+      "Capitol",
+      "binds",
+      "closed=pollsAreClosed"
+    ],
+    [
+      "Capitol",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#secondsToClose"
+    ],
+    [
+      "Capitol",
+      "binds",
+      "countdown=secondsToClose"
+    ],
+    [
+      "Council",
+      "isA",
+      "Widget"
+    ],
+    [
+      "Council",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#CouncilMember"
+    ],
+    [
+      "Council",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Mayor"
+    ],
+    [
+      "Council",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#sitsFor"
+    ],
+    [
+      "Council",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#hasCouncillor"
+    ],
+    [
+      "Council",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Ward"
+    ],
+    [
+      "Council",
+      "binds",
+      "councillor=CouncilMember"
+    ],
+    [
+      "Council",
+      "binds",
+      "mayor=Mayor"
+    ],
+    [
+      "Council",
+      "binds",
+      "sitsFor=sitsFor"
+    ],
+    [
+      "Council",
+      "binds",
+      "hasCouncillor=hasCouncillor"
+    ],
+    [
+      "Council",
+      "binds",
+      "ward=Ward"
+    ],
+    [
+      "Ballot",
+      "isA",
+      "Widget"
+    ],
+    [
+      "Ballot",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Candidate"
+    ],
+    [
+      "Ballot",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#votesFor"
+    ],
+    [
+      "Ballot",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isVotedForBy"
+    ],
+    [
+      "Ballot",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#voteCount"
+    ],
+    [
+      "Ballot",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#runsAt"
+    ],
+    [
+      "Ballot",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#hasRunner"
+    ],
+    [
+      "Ballot",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#mostVotes"
+    ],
+    [
+      "Ballot",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#hasTheMost"
+    ],
+    [
+      "Ballot",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#leaderMark"
+    ],
+    [
+      "Ballot",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#leaderCount"
+    ],
+    [
+      "Ballot",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isLeading"
+    ],
+    [
+      "Ballot",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isTied"
+    ],
+    [
+      "Ballot",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isWinner"
+    ],
+    [
+      "Ballot",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#LeadingCandidate"
+    ],
+    [
+      "Ballot",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#TiedCandidate"
+    ],
+    [
+      "Ballot",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#ElectedCandidate"
+    ],
+    [
+      "Ballot",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#hasLost"
+    ],
+    [
+      "Ballot",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#LostCandidate"
+    ],
+    [
+      "Ballot",
+      "binds",
+      "candidate=Candidate"
+    ],
+    [
+      "Ballot",
+      "binds",
+      "votesFor=votesFor"
+    ],
+    [
+      "Ballot",
+      "binds",
+      "votedBy=isVotedForBy"
+    ],
+    [
+      "Ballot",
+      "binds",
+      "count=voteCount"
+    ],
+    [
+      "Ballot",
+      "binds",
+      "standsAt=runsAt"
+    ],
+    [
+      "Ballot",
+      "binds",
+      "hasCandidate=hasRunner"
+    ],
+    [
+      "Ballot",
+      "binds",
+      "mostVotes=mostVotes"
+    ],
+    [
+      "Ballot",
+      "binds",
+      "hasTheMost=hasTheMost"
+    ],
+    [
+      "Ballot",
+      "binds",
+      "leaderMark=leaderMark"
+    ],
+    [
+      "Ballot",
+      "binds",
+      "leaderCount=leaderCount"
+    ],
+    [
+      "Ballot",
+      "binds",
+      "isLeading=isLeading"
+    ],
+    [
+      "Ballot",
+      "binds",
+      "isTied=isTied"
+    ],
+    [
+      "Ballot",
+      "binds",
+      "isWinner=isWinner"
+    ],
+    [
+      "Ballot",
+      "binds",
+      "leading=LeadingCandidate"
+    ],
+    [
+      "Ballot",
+      "binds",
+      "tied=TiedCandidate"
+    ],
+    [
+      "Ballot",
+      "binds",
+      "elected=ElectedCandidate"
+    ],
+    [
+      "Ballot",
+      "binds",
+      "hasLost=hasLost"
+    ],
+    [
+      "Ballot",
+      "binds",
+      "lost=LostCandidate"
+    ],
+    [
+      "Constituency",
+      "isA",
+      "Widget"
+    ],
+    [
+      "Constituency",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Resident"
+    ],
+    [
+      "Constituency",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#livesInWard"
+    ],
+    [
+      "Constituency",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isRepresentedBy"
+    ],
+    [
+      "Constituency",
+      "binds",
+      "resident=Resident"
+    ],
+    [
+      "Constituency",
+      "binds",
+      "livesIn=livesInWard"
+    ],
+    [
+      "Constituency",
+      "binds",
+      "representedBy=isRepresentedBy"
+    ],
+    [
+      "Ordinance",
+      "isA",
+      "Widget"
+    ],
+    [
+      "Ordinance",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Regulation"
+    ],
+    [
+      "Ordinance",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Business"
+    ],
+    [
+      "Ordinance",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isInWard"
+    ],
+    [
+      "Ordinance",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#appliesIn"
+    ],
+    [
+      "Ordinance",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isSubjectTo"
+    ],
+    [
+      "Ordinance",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#takesEffectAt"
+    ],
+    [
+      "Ordinance",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#RegulationInForce"
+    ],
+    [
+      "Ordinance",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#hasRuleText"
+    ],
+    [
+      "Ordinance",
+      "binds",
+      "regulation=Regulation"
+    ],
+    [
+      "Ordinance",
+      "binds",
+      "business=Business"
+    ],
+    [
+      "Ordinance",
+      "binds",
+      "inWard=isInWard"
+    ],
+    [
+      "Ordinance",
+      "binds",
+      "appliesIn=appliesIn"
+    ],
+    [
+      "Ordinance",
+      "binds",
+      "subjectTo=isSubjectTo"
+    ],
+    [
+      "Ordinance",
+      "binds",
+      "effective=takesEffectAt"
+    ],
+    [
+      "Ordinance",
+      "binds",
+      "inForce=RegulationInForce"
+    ],
+    [
+      "Ordinance",
+      "binds",
+      "says=hasRuleText"
+    ],
+    [
+      "Ordinance",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isChampionedBy"
+    ],
+    [
+      "Ordinance",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#PassedRegulation"
+    ],
+    [
+      "Ordinance",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#FailedRegulation"
+    ],
+    [
+      "Ordinance",
+      "binds",
+      "championedBy=isChampionedBy"
+    ],
+    [
+      "Ordinance",
+      "binds",
+      "passed=PassedRegulation"
+    ],
+    [
+      "Ordinance",
+      "binds",
+      "failed=FailedRegulation"
+    ],
+    [
+      "Ordinance",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#champions"
+    ],
+    [
+      "Ordinance",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#hasRegulation"
+    ],
+    [
+      "Ordinance",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#secondsToForce"
+    ],
+    [
+      "Ordinance",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isDue"
+    ],
+    [
+      "Ordinance",
+      "binds",
+      "champions=champions"
+    ],
+    [
+      "Ordinance",
+      "binds",
+      "posted=hasRegulation"
+    ],
+    [
+      "Ordinance",
+      "binds",
+      "countdown=secondsToForce"
+    ],
+    [
+      "Ordinance",
+      "binds",
+      "due=isDue"
+    ],
+    [
+      "TownHall",
+      "implements",
+      "Capitol"
+    ],
+    [
+      "TownHall",
+      "implements",
+      "Council"
+    ],
+    [
+      "TownHall",
+      "implements",
+      "Ballot"
+    ],
+    [
+      "TownHall",
+      "implements",
+      "Constituency"
+    ],
+    [
+      "TownHall",
+      "implements",
+      "Ordinance"
+    ],
+    [
+      "TownHall",
+      "implements",
+      "Unknowns"
+    ],
+    [
+      "TownHall",
+      "implements",
+      "LinksOnHover"
+    ],
+    [
+      "CivicLife",
+      "isA",
+      "Story"
+    ],
+    [
+      "CivicLife",
+      "isStoryOf",
+      "Town"
+    ],
+    [
+      "CivicLife",
+      "uses",
+      "Capitol"
+    ],
+    [
+      "CivicLife",
+      "uses",
+      "Council"
+    ],
+    [
+      "CivicLife",
+      "uses",
+      "Ballot"
+    ],
+    [
+      "CivicLife",
+      "uses",
+      "Constituency"
+    ],
+    [
+      "CivicLife",
+      "uses",
+      "Ordinance"
+    ],
+    [
+      "Street",
+      "wearsStop",
+      "street"
+    ],
+    [
+      "TownHall",
+      "reads",
+      "facts"
+    ],
+    [
+      "TownHall",
+      "writes",
+      "facts"
+    ],
+    [
+      "TownHall",
+      "hasDescription",
+      "A town hall: the council chamber, an election's results board, the town's notices, and the square with its wards and businesses."
+    ],
+    [
+      "Pets",
+      "isA",
+      "Widget"
+    ],
+    [
+      "Pets",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Pet"
+    ],
+    [
+      "Pets",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isPetOf"
+    ],
+    [
+      "Pets",
+      "binds",
+      "pet=Pet"
+    ],
+    [
+      "Pets",
+      "binds",
+      "petOf=isPetOf"
+    ],
+    [
+      "FamilyHistory",
+      "uses",
+      "Pets"
+    ],
+    [
+      "JobClock",
+      "isA",
+      "Widget"
+    ],
+    [
+      "JobClock",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#minutesPastPromise"
+    ],
+    [
+      "JobClock",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#quotedMinutes"
+    ],
+    [
+      "JobClock",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#droppedOffAt"
+    ],
+    [
+      "JobClock",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#promisedBy"
+    ],
+    [
+      "JobClock",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isLate"
+    ],
+    [
+      "JobClock",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#minutesOfWork"
+    ],
+    [
+      "JobClock",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#NotSafeToDrive"
+    ],
+    [
+      "JobClock",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#ReadyToGo"
+    ],
+    [
+      "JobClock",
+      "binds",
+      "quoted=quotedMinutes"
+    ],
+    [
+      "JobClock",
+      "binds",
+      "droppedOff=droppedOffAt"
+    ],
+    [
+      "JobClock",
+      "binds",
+      "promisedBy=promisedBy"
+    ],
+    [
+      "JobClock",
+      "binds",
+      "pastPromise=minutesPastPromise"
+    ],
+    [
+      "JobClock",
+      "binds",
+      "late=isLate"
+    ],
+    [
+      "JobClock",
+      "binds",
+      "work=minutesOfWork"
+    ],
+    [
+      "JobClock",
+      "binds",
+      "notSafe=NotSafeToDrive"
+    ],
+    [
+      "JobClock",
+      "binds",
+      "readyToGo=ReadyToGo"
+    ],
+    [
+      "Hoist",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isOnLift"
+    ],
+    [
+      "Hoist",
+      "binds",
+      "raisedOn=isOnLift"
+    ],
+    [
+      "WaitingRoom",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Fuming"
+    ],
+    [
+      "WaitingRoom",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Furious"
+    ],
+    [
+      "WaitingRoom",
+      "binds",
+      "fuming=Fuming"
+    ],
+    [
+      "WaitingRoom",
+      "binds",
+      "furious=Furious"
+    ],
+    [
+      "Garage",
+      "implements",
+      "JobClock"
+    ],
+    [
+      "Supplier",
+      "isA",
+      "Widget"
+    ],
+    [
+      "Supplier",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Vendor"
+    ],
+    [
+      "Supplier",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isFetchingFrom"
+    ],
+    [
+      "Supplier",
+      "binds",
+      "vendor=Vendor"
+    ],
+    [
+      "Supplier",
+      "binds",
+      "fetchesFrom=isFetchingFrom"
+    ],
+    [
+      "Garage",
+      "implements",
+      "Supplier"
+    ],
+    [
+      "CarRepairs",
+      "uses",
+      "Supplier"
+    ],
+    [
+      "CarRepairs",
+      "uses",
+      "JobClock"
+    ],
+    [
+      "DeliveryClock",
+      "isA",
+      "Widget"
+    ],
+    [
+      "DeliveryClock",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#LateSupplier"
+    ],
+    [
+      "DeliveryClock",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#dueAt"
+    ],
+    [
+      "DeliveryClock",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#hasArrived"
+    ],
+    [
+      "DeliveryClock",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#secondsLate"
+    ],
+    [
+      "DeliveryClock",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#minutesLate"
+    ],
+    [
+      "DeliveryClock",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#hasPassedDue"
+    ],
+    [
+      "DeliveryClock",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#dueSoonMinutes"
+    ],
+    [
+      "DeliveryClock",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isNearDue"
+    ],
+    [
+      "DeliveryClock",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#hasLeft"
+    ],
+    [
+      "DeliveryClock",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#wasCalled"
+    ],
+    [
+      "DeliveryClock",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#DueSoon"
+    ],
+    [
+      "DeliveryClock",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Departed"
+    ],
+    [
+      "DeliveryClock",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#AtRiskDish"
+    ],
+    [
+      "DeliveryClock",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#WorriedCook"
+    ],
+    [
+      "DeliveryClock",
+      "binds",
+      "due=dueAt"
+    ],
+    [
+      "DeliveryClock",
+      "binds",
+      "arrived=hasArrived"
+    ],
+    [
+      "DeliveryClock",
+      "binds",
+      "secondsLate=secondsLate"
+    ],
+    [
+      "DeliveryClock",
+      "binds",
+      "minutesLate=minutesLate"
+    ],
+    [
+      "DeliveryClock",
+      "binds",
+      "pastDue=hasPassedDue"
+    ],
+    [
+      "DeliveryClock",
+      "binds",
+      "window=dueSoonMinutes"
+    ],
+    [
+      "DeliveryClock",
+      "binds",
+      "soon=DueSoon"
+    ],
+    [
+      "DeliveryClock",
+      "binds",
+      "departed=Departed"
+    ],
+    [
+      "DeliveryClock",
+      "binds",
+      "nearDue=isNearDue"
+    ],
+    [
+      "DeliveryClock",
+      "binds",
+      "hasLeft=hasLeft"
+    ],
+    [
+      "DeliveryClock",
+      "binds",
+      "called=wasCalled"
+    ],
+    [
+      "DeliveryClock",
+      "binds",
+      "late=LateSupplier"
+    ],
+    [
+      "DeliveryClock",
+      "binds",
+      "atRisk=AtRiskDish"
+    ],
+    [
+      "DeliveryClock",
+      "binds",
+      "worried=WorriedCook"
+    ],
+    [
+      "DeliveryClock",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#WarnedDish"
+    ],
+    [
+      "DeliveryClock",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#WarnedCook"
+    ],
+    [
+      "DeliveryClock",
+      "binds",
+      "warned=WarnedDish"
+    ],
+    [
+      "DeliveryClock",
+      "binds",
+      "nervous=WarnedCook"
+    ],
+    [
+      "Kitchen",
+      "implements",
+      "DeliveryClock"
+    ],
+    [
+      "DinnerService",
+      "uses",
+      "DeliveryClock"
+    ]
+  ],
+  "rules": {
+    "inverse": true,
+    "symmetric": true,
+    "chain": true,
+    "domain": true,
+    "disjoint": true,
+    "subproperty": true,
+    "transitive": true,
+    "subclass": true
+  },
+  "uses": {
+    "implements": true, "implementedBy": true, "shows": true, "uses": true, "usedBy": true, "isStoryOf": true, "computes": true, "canPartlyShow": true,
+    "hasPage": true, "hosting": true, "requiresTerm": true, "supportsTerm": true, "binds": true, "opensIn": true, "reads": true, "writes": true,
+    "hasDescription": true, "wearsStop": true, "startsWith": true, "offersNext": true, "showsGraphBeside": true
+  },
+  "settings": {
+    "BigSchoolMinSize": 3,
+    "BigSchoolIsOn": false,
+    "BigSchoolStudentIsOn": false,
+    "EmptyBuildingIsOn": false
+  },
+  "views": [
+    "Board",
+    "Graph",
+    "OntologyEditor",
+    "RulebookEditor",
+    "Docs"
+  ],
+  "picture": {
+    "emoji": "🗂️"
+  },
+  "groups": [
+    {
+      "label": "Pictures",
+      "picks": [
+        "implements",
+        "implementedBy",
+        "shows",
+        "hasPage",
+        "hosting",
+        "reads",
+        "writes",
+        "hasDescription",
+        "wearsStop",
+        "showsGraphBeside",
+        "rule:inverse",
+        "rule:domain"
+      ]
+    },
+    {
+      "label": "Stories",
+      "picks": [
+        "uses",
+        "usedBy",
+        "isStoryOf",
+        "canPartlyShow",
+        "rule:chain"
+      ]
+    },
+    {
+      "label": "Engines",
+      "picks": [
+        "computes"
+      ]
+    },
+    {
+      "label": "Parts of a picture",
+      "picks": [
+        "requiresTerm",
+        "supportsTerm",
+        "binds"
+      ]
+    },
+    {
+      "label": "Kinds of world",
+      "picks": [
+        "opensIn",
+        "startsWith",
+        "offersNext"
+      ]
+    }
+  ]
+}

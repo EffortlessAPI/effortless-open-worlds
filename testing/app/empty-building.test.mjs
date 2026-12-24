@@ -1,4 +1,4 @@
-// "Empty building" (owner, 2026-12-10): a school nobody attends is an empty building, a class the town works out from what is stated
+// "Empty building" (owner, 2026-12-10): a school nobody attends is an empty building, a class the world works out from what is stated
 // (a row of ClassDefinitions: a School, at most 0 that attend it, counted over the facts in hand; never stated), shown beside School
 // on its card. It follows the students, on every engine.
 //
@@ -6,10 +6,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { startApp } from '../her-app/lib.mjs';
-import { townOf, change, are, CARD, showCard } from './town.mjs';
+import { worldOf, change, are, CARD, showCard } from './world.mjs';
 
 const NORTH = 'NorthsideElementary', SPE = 'BremenElementary';
-const empty = async (app) => are(await townOf(app), 'EmptyBuilding');
+const empty = async (app) => are(await worldOf(app), 'EmptyBuilding');
 const aSchoolJoins = (app) => change(app, { op: 'join', label: 'Northside Elementary' }, { op: 'state', subject: NORTH, property: 'isA', object: 'School' });
 
 for (const engine of ['typescript', 'postgres', 'owl']) {

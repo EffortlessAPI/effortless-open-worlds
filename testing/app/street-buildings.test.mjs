@@ -1,18 +1,20 @@
 // A building on the real model (owner, 2026-12-19): said to be a Building it is drawn as a hall with columns and its name on a plaque, a different shape from a school; only a school
-// has a student count, a playground and a bus; its EMPTY sign is the town's (isA EmptyBuilding).
+// has a student count, a playground and a bus; its EMPTY sign is the world's (isA EmptyBuilding).
 //
 //   node --test testing/app/street-buildings.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { startApp } from '../her-app/lib.mjs';
 import { openPage } from './browser.mjs';
-import { change } from './town.mjs';
+import { change } from './world.mjs';
+import { shotsDir } from '../her-app/lib.mjs';
+import path from 'node:path';
 
 const PORT = 43931;
 
-test('a Building is drawn as a hall with a plaque and no school things; EMPTY follows the town\'s EmptyBuilding', async () => {
+test('a Building is drawn as a hall with a plaque and no school things; EMPTY follows the world\'s EmptyBuilding', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT });
-  const page = await openPage(`http://127.0.0.1:${PORT}/v2/street/`);
+  const page = await openPage(`http://127.0.0.1:${PORT}/street/`);
   try {
     await page.size(1500, 1100);
     await change(app, { op: 'join', label: 'Annex' }, { op: 'state', subject: 'Annex', property: 'isA', object: 'Building' });
@@ -21,15 +23,15 @@ test('a Building is drawn as a hall with a plaque and no school things; EMPTY fo
     assert.equal(await page.run(`document.querySelectorAll('${b} .column').length`), 4, 'a hall with four columns');
     assert.equal(await page.run(`!!document.querySelector('${b} .student-count, ${b} .playground, ${b} .grade-label')`), false, 'no student count, playground or grades: only a school has them');
     assert.equal(await page.run(`document.querySelectorAll('.school .student-count').length > 0`), true, 'a school has its count');
-    assert.equal(await page.run(`street.plan().structures.find((s) => s.id === 'Annex').empty`), true, 'nobody attends it: the town says it is an EmptyBuilding');
+    assert.equal(await page.run(`street.plan().structures.find((s) => s.id === 'Annex').empty`), true, 'nobody attends it: the world says it is an EmptyBuilding');
     assert.equal(await page.run(`!!document.querySelector('${b} .empty-neon')`), true, 'and the EMPTY sign is drawn, the same neon as a school\'s');
   } finally { await page.close(); app.stop(); }
 });
 
-// Owner, 2026-12-19: "Let's make empty board up the windows too." A school or a building the town says is an EmptyBuilding has planks across every window; one in use has none.
+// Owner, 2026-12-19: "Let's make empty board up the windows too." A school or a building the world says is an EmptyBuilding has planks across every window; one in use has none.
 test('an empty school or building has its windows boarded up; one in use has none', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT + 1 });
-  const page = await openPage(`http://127.0.0.1:${PORT + 1}/v2/street/`);
+  const page = await openPage(`http://127.0.0.1:${PORT + 1}/street/`);
   try {
     await page.size(1500, 1100);
     await change(app, { op: 'join', label: 'Annex' }, { op: 'state', subject: 'Annex', property: 'isA', object: 'Building' });
@@ -61,7 +63,7 @@ test('an empty school or building has its windows boarded up; one in use has non
 // name, and then add the up streets only when a house has a street name that is different than the first").
 test('the main road has the first house\'s street name, and a lane only for a house on another street', { timeout: 5 * 60 * 1000 }, async () => {
   const app = await startApp({ engine: 'typescript', port: PORT + 1 });
-  const page = await openPage(`http://127.0.0.1:${PORT + 1}/v2/street/?backend=typescript`);
+  const page = await openPage(`http://127.0.0.1:${PORT + 1}/street/?backend=typescript`);
   const signs = `[...document.querySelectorAll('.lane-sign')].map((g) => [g.dataset.lane, g.querySelector('text').textContent])`;
   try {
     await page.size(1300, 900);
@@ -81,14 +83,14 @@ test('the main road has the first house\'s street name, and a lane only for a ho
     found = await page.run(signs);
     assert.equal(found.filter(([, name]) => name === 'Oak Lane').length, 1, 'one lane, named Oak Lane');
     assert.equal(found.filter(([who]) => who === 'main')[0][1], main, 'the main street keeps its name');
-    await page.shot('/private/tmp/claude-502/s/320288506669/scratchpad/g4/lanes.png', { width: 1300, height: 900 });
+    await page.shot(path.join(shotsDir('g4'), 'lanes.png'), { width: 1300, height: 900 });
   } finally { await page.close(); app.stop(); }
 });
 
 // Owner, 2026-12-19: "People linked to any building should walk there during the day" ("Why are you working on the streets before asterisk is walking to work?").
 test('somebody linked to a building walks there by day, on foot, and is home at night', { timeout: 5 * 60 * 1000 }, async () => {
   const app = await startApp({ engine: 'typescript', port: PORT + 2 });
-  const page = await openPage(`http://127.0.0.1:${PORT + 2}/v2/street/`);
+  const page = await openPage(`http://127.0.0.1:${PORT + 2}/street/`);
   try {
     await page.size(1500, 1100);
     await change(app, { op: 'join', label: 'Annex' }, { op: 'state', subject: 'Annex', property: 'isA', object: 'Building' }, { op: 'state', subject: 'Otto', property: 'isFriendOf', object: 'Annex' });
@@ -106,17 +108,17 @@ test('somebody linked to a building walks there by day, on foot, and is home at 
   } finally { await page.close(); app.stop(); }
 });
 
-// The mountain ranges run past both ends of the street; a small town is fitted to the page with room beside it, where they stood in the air beside the
-// street (owner, 2026-12-19: "the mountains overflow the town when the town is empty"). They are clipped to the street's own width.
-test('the mountains end where the street ends, in an empty town too', { timeout: 5 * 60 * 1000 }, async () => {
+// The mountain ranges run past both ends of the street; a small world is fitted to the page with room beside it, where they stood in the air beside the
+// street (owner, 2026-12-19: "the mountains overflow the world when the world is empty"). They are clipped to the street's own width.
+test('the mountains end where the street ends, in an empty world too', { timeout: 5 * 60 * 1000 }, async () => {
   const app = await startApp({ engine: 'typescript', port: PORT + 3 });
-  const page = await openPage(`http://127.0.0.1:${PORT + 3}/v2/street/?backend=typescript`);
+  const page = await openPage(`http://127.0.0.1:${PORT + 3}/street/?backend=typescript`);
   try {
     await page.size(1300, 900);
     await page.until(`window.street && document.querySelector('#mountains polygon')`, 'the street');
-    const people = (await page.run(`fetch('/api/town?backend=typescript').then((r) => r.json())`)).individuals.map((i) => i.id);
+    const people = (await page.run(`fetch('/api/world?backend=typescript').then((r) => r.json())`)).individuals.map((i) => i.id);
     await change(app, ...people.map((id) => ({ op: 'leave', id })));
-    await page.until(`window.street.plan().households.length === 0 && window.street.plan().structures.length === 0`, 'an empty town');
+    await page.until(`window.street.plan().households.length === 0 && window.street.plan().structures.length === 0`, 'an empty world');
     const seen = await page.run(`(() => { const s = document.getElementById('street'), w = s.viewBox.baseVal.width, g = document.getElementById('mountains'), r = document.querySelector(g.getAttribute('clip-path').slice(4, -1) + ' rect');
       return { w, clip: Number(r.getAttribute('width')), x: Number(r.getAttribute('x')), clips: document.querySelectorAll('[id="mountains-clip"]').length }; })()`);
     assert.deepEqual([seen.clip, seen.x, seen.clips], [seen.w, 0, 1], `one clip, the street's width: ${JSON.stringify(seen)}`);

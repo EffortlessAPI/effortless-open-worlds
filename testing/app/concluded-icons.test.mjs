@@ -1,5 +1,5 @@
 // Every concluded fact has the explainer's icon (owner, 2026-12-18: "All of the concluded facts need an explainer icon"): in What follows beside a stop, each line
-// the rules concluded (and each contradiction, and each class the town defines) ends in a small i that carries the fact's own explainer marker, so pointing at it
+// the rules concluded (and each contradiction, and each class the world defines) ends in a small i that carries the fact's own explainer marker, so pointing at it
 // opens the rule and the facts behind it.
 //
 //   node --test testing/app/concluded-icons.test.mjs
@@ -7,13 +7,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { startApp } from '../her-app/lib.mjs';
 import { openPage } from './browser.mjs';
-import { change, CARD, showCard } from './town.mjs';
+import { change, CARD, showCard } from './world.mjs';
 
 const PORT = 43896;
 
 test('every line of What follows has the explainer icon, and the icon names the same row as its fact', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT });
-  const page = await openPage(`http://127.0.0.1:${PORT}/v2/graph.html?frame=graph&backend=typescript`);
+  const page = await openPage(`http://127.0.0.1:${PORT}/graph.html?frame=graph&backend=typescript`);
   try {
     await page.size(1300, 900);
     await page.until(`document.querySelectorAll('#inferences li:not(.none)').length > 3`, 'what follows from the facts');
@@ -43,7 +43,7 @@ async function pointsAt(page, sel, what) {
   await page.hover(at[0], at[1]);
   await page.until(cardShown, `the explainer's card for ${what}`);
   const first = await page.run(cardShown);
-  await new Promise((r) => setTimeout(r, 6500));                 // long enough for the page to look at the town again
+  await new Promise((r) => setTimeout(r, 6500));                 // long enough for the page to look at the world again
   const still = await page.run(cardShown);
   assert.ok(still, `the card for ${what} stays while the pointer is on the icon`);
   assert.ok(still.inside && still.onTop, `and it is inside the frame and over everything else, where it can be read (${JSON.stringify([still.box, still.onTop])})`);
@@ -52,9 +52,9 @@ async function pointsAt(page, sel, what) {
   return first.text;
 }
 
-test('pointing at the icon of a class the town works out opens its explainer, in the lists beside a stop', async () => {
+test('pointing at the icon of a class the world works out opens its explainer, in the lists beside a stop', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT + 1 });
-  const page = await openPage(`http://127.0.0.1:${PORT + 1}/v2/graph.html?frame=graph&backend=typescript`);
+  const page = await openPage(`http://127.0.0.1:${PORT + 1}/graph.html?frame=graph&backend=typescript`);
   try {
     await page.size(900, 900);
     await change(app, { op: 'set', values: { BigSchoolMinSize: 1 } });

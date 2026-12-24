@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="/ticket.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Board</title>
+<link rel="stylesheet" href="board.css">
+<script>if (self !== top) { document.documentElement.classList.add('in-frame'); }</script>
+</head>
+<!-- The Board, a second visualizer of the same world: boxes, arrows and lanes. It knows no particular world; it reads GET /api/world
+     and draws what it is given (see board.js). Each gesture on it is one fact (see board.js). -->
+<body>
+<header>
+  <h1>Board</h1>
+  <p id="world-type" class="world-type" role="status"></p>
+  <p id="totals" class="totals" role="status"></p>
+  <p id="note" class="note" role="status"></p>
+  <p id="message" role="status"></p>
+</header>
+<main>
+  <div id="stage"><svg id="board" xmlns="http://www.w3.org/2000/svg"></svg></div>
+  <aside id="panel"><p class="hint">Click a box to see its facts.</p></aside>
+</main>
+<!-- What a drag shows and asks: the link being drawn, the fact it would state, the bin, and which kind of fact joins two boxes. -->
+<svg id="rubber" hidden aria-hidden="true"><line/></svg>
+<p id="drop-hint" class="drop-hint" role="status" hidden></p>
+<div id="bin" class="bin" hidden><span>&#128465;</span> <span id="bin-words"></span></div>
+<div id="board-menu" class="board-menu" role="menu" hidden></div>
+<script src="/world-tools.js"></script>
+<script type="module" src="board.js"></script>
+</body>
+</html>

@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 import path from 'node:path';
 import { startApp, PROJECT } from '../her-app/lib.mjs';
 
-const launcher = { TOWN_COPY_START: path.join(PROJECT, 'testing/app/copy-as-process/start-copy.mjs'), TOWN_COPY_STOP: path.join(PROJECT, 'testing/app/copy-as-process/stop-copy.mjs') };
+const launcher = { WORLD_COPY_START: path.join(PROJECT, 'testing/app/copy-as-process/start-copy.mjs'), WORLD_COPY_STOP: path.join(PROJECT, 'testing/app/copy-as-process/stop-copy.mjs') };
 
 test('a world started from Rosa\'s Garage wears its picture, and the templates last started from come first', { timeout: 300000 }, async () => {
   const port = 44126, app = await startApp({ engine: 'typescript', port, env: launcher });
@@ -27,11 +27,11 @@ test('a world started from Rosa\'s Garage wears its picture, and the templates l
     const picture = (home, name) => home.templates.find((t) => t.name === name).picture;
     const garage = picture(first, "Rosa's Garage"), fair = picture(first, 'Family Fair');
     assert.ok(garage && fair && garage !== fair, 'each template has a picture of its own');
-    await ask('POST', '/api/towns', { from: 'town:rosas-garage', label: 'My garage' });
+    await ask('POST', '/api/worlds', { from: 'world:rosas-garage', label: 'My garage' });
     await new Promise((r) => setTimeout(r, 1100));                                     // (made a moment apart)
-    await ask('POST', '/api/towns', { from: 'town:family-fair', label: 'My fair' });
+    await ask('POST', '/api/worlds', { from: 'world:family-fair', label: 'My fair' });
     const home = await ask('GET', '/api/home');
-    const houseOf = (label) => home.towns.find((t) => t.label === label).houses[0];
+    const houseOf = (label) => home.worlds.find((t) => t.label === label).houses[0];
     assert.equal(houseOf('My garage').picture, garage, 'the garage started from Rosa\'s Garage wears its picture');
     assert.equal(houseOf('My fair').picture, fair, 'and the fair the fair\'s');
     assert.deepEqual(home.templates.slice(0, 2).map((t) => t.name), ['Family Fair', "Rosa's Garage"], 'the templates last started from come first, most recent first');

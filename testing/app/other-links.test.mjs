@@ -1,5 +1,5 @@
-// A property somebody adds whose values are individuals (a cousin, a mentor) is a link like any other on the town's editor (the
-// town's tables get a table for it, written by the platform): it is offered when one person is dropped on another, drawn on the graph, listed on the cards,
+// A property somebody adds whose values are individuals (a cousin, a mentor) is a link like any other on the world's editor (the
+// world's tables get a table for it, written by the platform): it is offered when one person is dropped on another, drawn on the graph, listed on the cards,
 // and taken away the same way. (Owner, 2026-12-10: "I added a symmetric isSiblingOf and made Donny a sibling of Tessa, but that did
 // not show up in the UI at all in any of the places I expected. If I drag from one person to another I don't see is Sibling Of.")
 //
@@ -8,22 +8,22 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { startApp } from '../her-app/lib.mjs';
 import { openPage } from './browser.mjs';
-import { townOf, change } from './town.mjs';
+import { worldOf, change } from './world.mjs';
 
 const PORT = 43272;
 
 test('a property whose values are individuals is offered on a drop, drawn, listed on both cards and taken away like any other link', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT });
   await app.api('POST', '/api/concepts/edit', [{ op: 'addProperty', name: 'isCousinOf', label: 'is cousin of' }]);
-  const page = await openPage(`http://127.0.0.1:${PORT}/v2/graph.html?frame=graph&backend=typescript`);
+  const page = await openPage(`http://127.0.0.1:${PORT}/graph.html?frame=graph&backend=typescript`);
   const centre = (id) => `(() => { const b = document.querySelector('#graph [data-node="${id}"] circle.shape').getBoundingClientRect(); return [b.x + b.width / 2, b.y + b.height / 2]; })()`;
   const fire = (type, at, target) => `(() => { const [x, y] = ${JSON.stringify(at)}; document.querySelector('${target}').dispatchEvent(new PointerEvent('${type}', { bubbles: true, clientX: x, clientY: y, pointerId: 1, button: 0 })); return true; })()`;
   const stated = async () => (await app.api('GET', '/api/page')).facts.filter((f) => f.is_in_effect).map((f) => `${f.subject} ${f.property} ${f.object_text}`);
   const menu = (expression) => `(() => { const m = document.getElementById('link-menu'); return m && !m.hidden ? (${expression}) : null; })()`;
   try {
     await page.size(1200, 900);
-    await page.until(`document.querySelector('#graph [data-node="Donny"]') && document.querySelector('#graph [data-node="Tessa"]')`, 'the town\'s graph');
-    // Donny dropped on Tessa: the menu offers the new property among the town's own links.
+    await page.until(`document.querySelector('#graph [data-node="Donny"]') && document.querySelector('#graph [data-node="Tessa"]')`, 'the world\'s graph');
+    // Donny dropped on Tessa: the menu offers the new property among the world's own links.
     const donny = await page.run(centre('Donny')), tessa = await page.run(centre('Tessa'));
     await page.run(fire('pointerdown', donny, '#graph [data-node="Donny"] .ring'));
     await page.run(fire('pointermove', tessa, '#graph'));
@@ -47,13 +47,13 @@ test('a property whose values are individuals is offered on a drop, drawn, liste
 });
 
 // The Symmetric rule reads a symmetric property somebody added as it reads friends and spouses: with the rule on, a cousin stated
-// one way is concluded the other (owner, 2026-12-10: "Why isn't the sibling symmetry working?"), in the town's tables and on her page.
-test('the Symmetric rule concludes the mirror of a symmetric property somebody added, in the town and on her page', async () => {
+// one way is concluded the other (owner, 2026-12-10: "Why isn't the sibling symmetry working?"), in the world's tables and on her page.
+test('the Symmetric rule concludes the mirror of a symmetric property somebody added, in the world and on her page', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT });
   try {
     await app.api('POST', '/api/concepts/edit', [{ op: 'addProperty', name: 'isCousinOf', label: 'is cousin of' }, { op: 'patch', table: 'ERBTables', key: 'isCousinOf', values: { IsSymmetric: true } }]);
     await change(app, { op: 'state', subject: 'Donny', property: 'isCousinOf', object: 'Tessa' });
-    const mirror = async () => { const t = await townOf(app); return { link: t.links.find((l) => l.subject === 'Tessa' && l.property === 'isCousinOf' && l.object === 'Donny') ?? null, conclusions: t.totals.CountOfConclusions }; };
+    const mirror = async () => { const t = await worldOf(app); return { link: t.links.find((l) => l.subject === 'Tessa' && l.property === 'isCousinOf' && l.object === 'Donny') ?? null, conclusions: t.totals.CountOfConclusions }; };
     const hers = async () => (await app.api('GET', '/api/page')).edges.filter((e) => e.is_conclusion).map((e) => `${e.subject_label} ${e.property_label} ${e.object_text}`);
     await change(app, { op: 'rule', rule: 'symmetric', on: false });         // (every rule is on in version 1)
     const off = await mirror();
@@ -61,7 +61,7 @@ test('the Symmetric rule concludes the mirror of a symmetric property somebody a
     await change(app, { op: 'rule', rule: 'symmetric', on: true });
     assert.ok((await hers()).includes('Tessa is cousin of Donny'), 'her page concludes it');
     const on = await mirror();
-    assert.deepEqual([on.link.stated, on.link.concluded, on.link.rules], [false, true, ['symmetric']], 'and so do the town\'s tables, by the Symmetric rule');
+    assert.deepEqual([on.link.stated, on.link.concluded, on.link.rules], [false, true, ['symmetric']], 'and so do the world\'s tables, by the Symmetric rule');
     assert.ok(on.conclusions > off.conclusions, 'counted with the other conclusions');
     // Stated both ways: nothing to conclude.
     await change(app, { op: 'state', subject: 'Tessa', property: 'isCousinOf', object: 'Donny' });

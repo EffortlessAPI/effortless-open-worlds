@@ -13,7 +13,7 @@ import { openPage } from './browser.mjs';
 const PORT = 43695;
 test('pressing Export to Excel on the Excel stop saves the workbook through a named link, leaves the page where it is, and leaves a link to the file that a click can use', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT });
-  const page = await openPage(`http://127.0.0.1:${PORT}/v2/stop-file.html?stop=excel&frame=editor`);
+  const page = await openPage(`http://127.0.0.1:${PORT}/stop-file.html?stop=excel&frame=editor`);
   try {
     await page.size(1300, 900);
     await page.until(`document.getElementById('export') && document.getElementById('file-download') && document.getElementById('file-download').textContent.trim() === document.getElementById('export').textContent.trim() && !document.getElementById('file-download').disabled`, 'the Export button, worded by the header');
@@ -27,7 +27,7 @@ test('pressing Export to Excel on the Excel stop saves the workbook through a na
     assert.equal(await page.run(`location.pathname === window.__path`), true, 'and the page did not go to the file\'s address');
     // the link a click can use: the file's name, pointing at the finished export
     const link = await page.run(`(() => { const a = document.querySelector('#message a.save-link'); return [a.textContent, a.getAttribute('href'), a.download]; })()`);
-    assert.deepEqual([link[0] === link[2], link[1]], [true, '/api/town-admin/jobs/tables-export/download']);
+    assert.deepEqual([link[0] === link[2], link[1]], [true, '/api/world-admin/jobs/tables-export/download']);
     const got = await fetch(`http://127.0.0.1:${PORT}${link[1]}`);
     assert.equal(got.status, 200, 'and the file is there when the link is clicked');
   } finally { await page.close(); app.stop(); }

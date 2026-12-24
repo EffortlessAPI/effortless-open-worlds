@@ -1,4 +1,4 @@
-// A look at how things stand (GET /api/town-admin/changes, which every page's header asks every few seconds, three frames to a
+// A look at how things stand (GET /api/world-admin/changes, which every page's header asks every few seconds, three frames to a
 // stop) asks several times whether the rulebook file was saved from outside, by the hash of its text. The file is 5 MB: read and
 // hashed anew each time, a poll cost the server's one thread 100 to 250 ms, and on 2026-12-18 the polls of one stop page queued
 // to 1.2-1.75 s each, so a dropped link's menu came seconds late. The file is read again only when the file system says it was
@@ -13,7 +13,7 @@ import { tempDir } from '../her-app/lib.mjs';
 import { hashOnDisk } from '../../app/lib/hub.mjs';
 
 test('the hash of a file on disk is computed again only when the file was written again', () => {
-  const file = path.join(tempDir('towns-hash-'), 'rulebook.json');
+  const file = path.join(tempDir('worlds-hash-'), 'rulebook.json');
   fs.writeFileSync(file, '{"a": 1}');
   const read = fs.readFileSync;
   let reads = 0;

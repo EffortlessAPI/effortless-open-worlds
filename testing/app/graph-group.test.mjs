@@ -1,4 +1,4 @@
-// The town's graph beside a stop (owner, 2026-12-13: "organize the graph at (or near) the top of the page ... we can expand the graph down ... multi-select
+// The world's graph beside a stop (owner, 2026-12-13: "organize the graph at (or near) the top of the page ... we can expand the graph down ... multi-select
 // items and drag them around as a group ... a lot of wasted space"): the picture is at the top of its room and as tall as it is, the rules come up under
 // it, it grows down when somebody is dragged below it, and a group (Shift or Ctrl-click, or a box drawn on the canvas) is dragged together.
 //
@@ -15,7 +15,7 @@ const escape = `document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Esca
 
 test('the graph is at the top of its room; it grows down; a group is dragged together', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT });
-  const page = await openPage(`http://127.0.0.1:${PORT}/v2/graph.html?frame=graph&backend=typescript`);
+  const page = await openPage(`http://127.0.0.1:${PORT}/graph.html?frame=graph&backend=typescript`);
   try {
     await page.size(1300, 1100);
     await page.until(`document.querySelector('#graph [data-node="Martin"]') && document.querySelector('#graph [data-node="Clara"]')`, 'the graph');

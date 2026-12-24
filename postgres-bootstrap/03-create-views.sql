@@ -10,7 +10,7 @@
 -- Drop pass: every rulebook-owned view, reverse iteration order, CASCADE.
 -- The rulebook is HEAD — the surviving view set must mirror it exactly.
 -- ----------------------------------------------------------------------------
-DROP VIEW IF EXISTS vw_towns CASCADE;
+DROP VIEW IF EXISTS vw_worlds CASCADE;
 DROP VIEW IF EXISTS vw_app_roles CASCADE;
 DROP VIEW IF EXISTS vw_app_users CASCADE;
 DROP VIEW IF EXISTS vw_erb_discount_tiers CASCADE;
@@ -35,13 +35,13 @@ DROP VIEW IF EXISTS vw_erb_fields CASCADE;
 DROP VIEW IF EXISTS vw_erb_tables CASCADE;
 DROP VIEW IF EXISTS vw_rulebook_edits CASCADE;
 DROP VIEW IF EXISTS vw_rulebook_versions CASCADE;
-DROP VIEW IF EXISTS vw_town_templates CASCADE;
+DROP VIEW IF EXISTS vw_world_templates CASCADE;
 DROP VIEW IF EXISTS vw_street_features CASCADE;
 DROP VIEW IF EXISTS vw_street_feature_groups CASCADE;
 DROP VIEW IF EXISTS vw_stops CASCADE;
 DROP VIEW IF EXISTS vw_rulebook_tools CASCADE;
 DROP VIEW IF EXISTS vw_engines CASCADE;
-DROP VIEW IF EXISTS vw_town_texts CASCADE;
+DROP VIEW IF EXISTS vw_world_texts CASCADE;
 DROP VIEW IF EXISTS vw_page_texts CASCADE;
 DROP VIEW IF EXISTS vw_layout_slots CASCADE;
 DROP VIEW IF EXISTS vw_node_layouts CASCADE;
@@ -77,32 +77,32 @@ CREATE VIEW vw_graphs WITH (security_invoker = ON) AS
 SELECT
   t.graph_id,                                                                   -- Key of the graph.
   t.label,                                                                      -- Display name of the graph.
-  t.town_id,                                                                    -- The id of the town file this town began as (bremen-musician-town), kept so the town can be exported as a file again. Blank for a town made here from nothing.
-  t.town_description,                                                           -- What the town is, in a sentence or two, as its town file says it.
-  t.town_source,                                                                -- Where the town's story is from and why it is free to use, as its town file says it.
-  t.world_type,                                                                 -- The type of this open world, as its world file says it: Town (people and places), Administration (the platform's own catalog) or Process (steps, skills and what leads to what). Kept so the world goes out as a file of the same type; blank is a Town.
+  t.world_id,                                                                   -- The id of the world file this world began as (bremen-musician-town), kept so the world can be exported as a file again. Blank for a world made here from nothing.
+  t.world_description,                                                          -- What the world is, in a sentence or two, as its world file says it.
+  t.world_source,                                                               -- Where the world's story is from and why it is free to use, as its world file says it.
+  t.world_type,                                                                 -- The type of this open world, as its world file says it: World (people and places), Administration (the platform's own catalog) or Process (steps, skills and what leads to what). Kept so the world goes out as a file of the same type; blank is a Town.
   t.literal_quote,                                                              -- The quote mark written around a literal value in a fact's wording.
   t.literal_type_marker,                                                        -- The marker written between a literal value and its datatype, as in Turtle.
   t.built_in_source_text,                                                       -- Source line shown for a fact the page states as a teaching example.
   t.user_source_text,                                                           -- Source line shown for a fact the reader stated.
   t.no_conclusions_text,                                                        -- Message shown when the selected facts and rules add no conclusion.
   t.rounds,                                                                     -- How many times over every rule is applied (tools/set-rounds.py writes the fields of each round and this number).
-  t.big_school_min_size,                                                        -- How many students a school needs to be a big school (the town reads it: a big school has at least this many). A setting of the world, never a line of code; the town model holds the same number in its Reasoning table.
-  t.big_school_is_on,                                                           -- The town's switch of the defined class Big school; carried to the town's Reasoning.BigSchoolIsOn as BigSchoolMinSize is, so it is part of a version.
-  t.big_school_student_is_on,                                                   -- The town's switch of the defined class At a big school; carried to the town's Reasoning.BigSchoolStudentIsOn as BigSchoolMinSize is, so it is part of a version.
-  t.empty_building_is_on,                                                       -- The town's switch of the defined class Empty building; carried to the town's Reasoning.EmptyBuildingIsOn as BigSchoolMinSize is, so it is part of a version.
-  t.street_friends_play_is_on,                                                  -- Whether the street draws "Friends play at the park" (the StreetFeatures row friendsPlay names this field as its SwitchField). A stored value of the one world row, carried to and from the town's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says.
-  t.street_juggler_is_on,                                                       -- Whether the street draws "A juggler juggles" (the StreetFeatures row juggler names this field as its SwitchField). A stored value of the one world row, carried to and from the town's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says.
-  t.street_sibling_fights_is_on,                                                -- Whether the street draws "Siblings fight at night" (the StreetFeatures row siblingFights names this field as its SwitchField). A stored value of the one world row, carried to and from the town's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says.
-  t.street_favorite_color_is_on,                                                -- Whether the street draws "A favorite color rings a picture" (the StreetFeatures row favoriteColor names this field as its SwitchField). A stored value of the one world row, carried to and from the town's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says.
-  t.street_address_is_on,                                                       -- Whether the street draws "A physical address is a house plate" (the StreetFeatures row address names this field as its SwitchField). A stored value of the one world row, carried to and from the town's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says.
-  t.street_student_cap_is_on,                                                   -- Whether the street draws "A student wears a graduation cap" (the StreetFeatures row studentCap names this field as its SwitchField). A stored value of the one world row, carried to and from the town's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says.
-  t.street_go_to_school_is_on,                                                  -- Whether the street draws "Children go to school" (the StreetFeatures row goToSchool names this field as its SwitchField). A stored value of the one world row, carried to and from the town's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says.
-  t.street_big_school_is_on,                                                    -- Whether the street draws "A big school is drawn big, with the BIG sign" (the StreetFeatures row bigSchool names this field as its SwitchField). A stored value of the one world row, carried to and from the town's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says.
-  t.street_school_bus_is_on,                                                    -- Whether the street draws "The big school's bus" (the StreetFeatures row schoolBus names this field as its SwitchField). A stored value of the one world row, carried to and from the town's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says.
-  t.street_empty_school_is_on,                                                  -- Whether the street draws "The EMPTY sign" (the StreetFeatures row emptySchool names this field as its SwitchField). A stored value of the one world row, carried to and from the town's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says.
-  t.street_speed,                                                               -- How fast the street's day goes by: 1, 2, 4 or 10 times its own pace (a press of the street's clock). A stored value of the one world row, carried to and from the town's Reasoning row field of the same name, so it is part of a version.
-  t.street_note_is_closed,                                                      -- Whether the street's yellow note (the stop's own words) is closed to its question mark. A stored value of the one world row, carried to and from the town's Reasoning row field of the same name, so it is part of a version.
+  t.big_school_min_size,                                                        -- How many students a school needs to be a big school (the world reads it: a big school has at least this many). A setting of the world, never a line of code; the world model holds the same number in its Reasoning table.
+  t.big_school_is_on,                                                           -- The world's switch of the defined class Big school; carried to the world's Reasoning.BigSchoolIsOn as BigSchoolMinSize is, so it is part of a version.
+  t.big_school_student_is_on,                                                   -- The world's switch of the defined class At a big school; carried to the world's Reasoning.BigSchoolStudentIsOn as BigSchoolMinSize is, so it is part of a version.
+  t.empty_building_is_on,                                                       -- The world's switch of the defined class Empty building; carried to the world's Reasoning.EmptyBuildingIsOn as BigSchoolMinSize is, so it is part of a version.
+  t.street_friends_play_is_on,                                                  -- Whether the street draws "Friends play at the park" (the StreetFeatures row friendsPlay names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says.
+  t.street_juggler_is_on,                                                       -- Whether the street draws "A juggler juggles" (the StreetFeatures row juggler names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says.
+  t.street_sibling_fights_is_on,                                                -- Whether the street draws "Siblings fight at night" (the StreetFeatures row siblingFights names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says.
+  t.street_favorite_color_is_on,                                                -- Whether the street draws "A favorite color rings a picture" (the StreetFeatures row favoriteColor names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says.
+  t.street_address_is_on,                                                       -- Whether the street draws "A physical address is a house plate" (the StreetFeatures row address names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says.
+  t.street_student_cap_is_on,                                                   -- Whether the street draws "A student wears a graduation cap" (the StreetFeatures row studentCap names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says.
+  t.street_go_to_school_is_on,                                                  -- Whether the street draws "Children go to school" (the StreetFeatures row goToSchool names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says.
+  t.street_big_school_is_on,                                                    -- Whether the street draws "A big school is drawn big, with the BIG sign" (the StreetFeatures row bigSchool names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says.
+  t.street_school_bus_is_on,                                                    -- Whether the street draws "The big school's bus" (the StreetFeatures row schoolBus names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says.
+  t.street_empty_school_is_on,                                                  -- Whether the street draws "The EMPTY sign" (the StreetFeatures row emptySchool names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says.
+  t.street_speed,                                                               -- How fast the street's day goes by: 1, 2, 4 or 10 times its own pace (a press of the street's clock). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version.
+  t.street_note_is_closed,                                                      -- Whether the street's yellow note (the stop's own words) is closed to its question mark. A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version.
   t.clock_instant,                                                              -- The world's own clock: the time it showed when it was last set (stopped, run, sped up, wound back or on). NOW() in a derived value is the world's now, never the time outside it.
   t.clock_set_at,                                                               -- The time outside the world when the clock was last set: while it runs, the world's now is ClockInstant and as many seconds more as have passed outside since then, times ClockSpeed (the tables' Reasoning.WorldNow).
   t.clock_is_running,                                                           -- Whether the world's clock runs. Stopped, the world's time stands still at ClockInstant, and every value worked out from NOW() with it.
@@ -139,9 +139,9 @@ SELECT
   t.is_enabled,                                                                 -- The rule's checkbox.
   t.sort_order,                                                                 -- Position in the rule list.
   t.is_addition,                                                                -- TRUE for a rule this rebuild added. Her page has the five where it is FALSE, and shows no other.
-  t.glyph,                                                                      -- The rule's mark in the town's panel and on the links it acts on (⇄ for Inverse).
-  t.pick_group,                                                                 -- The group of the town's panel the rule is ticked in (PickGroups).
-  t.axiom_column,                                                               -- Which axiom of a property or class the rule acts on, as the platform's Schema rows name it (ERBTables and ERBFields of the town's tables: InverseLabel, IsSymmetric, ChainOf...; several are comma-separated). The panel reads from it which links a rule touches.
+  t.glyph,                                                                      -- The rule's mark in the world's panel and on the links it acts on (⇄ for Inverse).
+  t.pick_group,                                                                 -- The group of the world's panel the rule is ticked in (PickGroups).
+  t.axiom_column,                                                               -- Which axiom of a property or class the rule acts on, as the platform's Schema rows name it (ERBTables and ERBFields of the world's tables: InverseLabel, IsSymmetric, ChainOf...; several are comma-separated). The panel reads from it which links a rule touches.
   t.is_required,                                                                -- TRUE when a link this rule gives its other end to cannot exist without it (is child of needs Inverse, a friend link needs Symmetric): ticking the link switches the rule on. FALSE for a rule that only adds conclusions.
   calc_rules_name(t.rule_id) AS name                                            -- Order 1. The rule's name.
 FROM rules t;
@@ -174,6 +174,7 @@ SELECT
   t.sort_order,                                                                 -- Position in the cast.
   t.portrait,                                                                   -- The portrait drawn for this thing; set when its name matches a portrait alias.
   t.sub_class_of,                                                               -- For a class: the ThingId of the broader class it is a kind of (rdfs:subClassOf). With the Subclass rule on, a member of this class is concluded to be a member of that one. Blank for an individual, and for a class that is a kind of nothing named here.
+  t.disjoint_with,                                                              -- For a class: the ThingIds of the classes that share no member with it, separated by ', ' (owl:disjointWith). With the Disjoint rule on, an individual that is a member of this class and of one of those is a contradiction. Blank for an individual, and for a class that is disjoint with nothing named here.
   t.is_carried,                                                                 -- For a class: a town brought it with it and the platform does not model it (a Teacher, a Courthouse). What is stated to be one is kept and shown as that; no rule but Subclass reads it and the street draws nothing for it. It goes out again with the town when the town is exported. Blank or false for the platform's own classes and for individuals.
   t.is_out_of_ontology,                                                         -- For a class: it has been taken out of this world's ontology (a world that is no school has no School and no Student). Nobody is one, stated or concluded, and nothing follows from being one; the facts that say somebody is one are kept, and none of them holds. Blank (as a class added anywhere is) means it is in. Blank for individuals.
   t.badge,                                                                      -- For a class: the marker whoever is one wears on the graph and on the street (student: a graduation cap); blank for none, and for individuals.
@@ -234,11 +235,11 @@ SELECT
   t.has_one_current_value,                                                      -- The page keeps one current value per person: switching a value on replaces the earlier one.
   t.is_symmetric,                                                               -- The symmetric rule makes this link true in both directions.
   t.is_transitive,                                                              -- The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty).
-  t.is_out_of_ontology,                                                         -- The property has been taken out of this town's ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in.
-  t.is_carried,                                                                 -- A kind of fact a town brought with it that the platform does not model: no rule, no table of the town model and no drawing of the street is about it. It arrives out of the town's ontology (IsOutOfOntology) with its facts kept, can be switched in like any other, and goes out again with the town when the town is exported. Blank or false for a kind of fact the platform has.
-  t.pick_group,                                                                 -- The group of the town's pop-up this property is listed under (the town's PickGroups table; a property an AI adds leaves it blank and is listed under Other).
+  t.is_out_of_ontology,                                                         -- The property has been taken out of this world's ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in.
+  t.is_carried,                                                                 -- A kind of fact a world brought with it that the platform does not model: no rule, no table of the world model and no drawing of the street is about it. It arrives out of the world's ontology (IsOutOfOntology) with its facts kept, can be switched in like any other, and goes out again with the world when the world is exported. Blank or false for a kind of fact the platform has.
+  t.pick_group,                                                                 -- The group of the world's pop-up this property is listed under (the world's PickGroups table; a property an AI adds leaves it blank and is listed under Other).
   t.inverse_wording,                                                            -- How a fact of this property reads from its object's side (attends: is attended by), for a card that lists who points at it; blank when the page does not list it from that side.
-  t.lineage,                                                                    -- For the town's graph: above when the subject of a stated fact of this property stands a generation above its object (is parent of), below when it stands a generation under it (is child of); blank for a property that says nothing about generations.
+  t.lineage,                                                                    -- For the world's graph: above when the subject of a stated fact of this property stands a generation above its object (is parent of), below when it stands a generation under it (is child of); blank for a property that says nothing about generations.
   t.domain_class,                                                               -- The class the domain rule gives this property's subject.
   t.range_class,                                                                -- The class the range rule gives this property's object.
   t.sort_order,                                                                 -- Position in the Add fact form's property list.
@@ -247,12 +248,13 @@ SELECT
   t.input_name,                                                                 -- How the integer check names this property's value, as in 'for grade level'.
   t.record_kind,                                                                -- The word the current-record summary uses for this property's values: role, grade or school.
   t.record_order,                                                               -- Position of this property in the current-record summary.
-  t.value_formula,                                                              -- A derived value: the formula that works out an individual's value of this property, in the ontology's own names: {{a value}} of the individual itself, {{a link.a value}} at the other end of one of its links, SUM, MIN, MAX({{a link.a value}}), COUNT({{a link}}), and NOW(), the world's own clock. Blank for a property whose values are stated. The platform writes it as the formulas of the town's tables (rulebook-to-ontology, reasoning.py) and carries it in OWL as erb:valueFormula; nobody states a value of it.
+  t.value_formula,                                                              -- A derived value: the formula that works out an individual's value of this property, in the ontology's own names: {{a value}} of the individual itself, {{a link.a value}} at the other end of one of its links, SUM, MIN, MAX({{a link.a value}}), COUNT({{a link}}), and NOW(), the world's own clock. Blank for a property whose values are stated. The platform writes it as the formulas of the world's tables (rulebook-to-ontology, reasoning.py) and carries it in OWL as erb:valueFormula; nobody states a value of it.
+  t.is_a_working,                                                               -- True for a helper value that only the world's own arithmetic reads (a unit a ride adds up, a seconds count another formula builds on): a person reading an individual's card does not need it, so the card folds it behind its "another kind of fact" row. The Dashboard and the tables still hold and show every value.
   calc_properties_name(t.property_id) AS name                                   -- Order 1. The property's wording.
 FROM properties t;
 
 -- ----------------------------------------------------------------------------
--- vw_property_axioms: Axioms that relate one property to others, as OWL states them: an inverse (owl:inverseOf), a subproperty (rdfs:subPropertyOf), a two-link chain (owl:propertyChainAxiom) or a disjoint pair (owl:propertyDisjointWith). Property is the axiom's subject, as OWL writes it. The candidate generator reads these rows.
+-- vw_property_axioms: Axioms that relate one property to others, as OWL states them: an inverse (owl:inverseOf), a subproperty (rdfs:subPropertyOf), a two-link chain (owl:propertyChainAxiom), which may go through a class (Through), or a disjoint pair (owl:propertyDisjointWith). Property is the axiom's subject, as OWL writes it. The candidate generator reads these rows.
 -- Combines base table columns with calculated/lookup/aggregation fields.
 -- ----------------------------------------------------------------------------
 DROP VIEW IF EXISTS vw_property_axioms CASCADE;
@@ -263,18 +265,19 @@ SELECT
   t.property,                                                                   -- The property the axiom is about: the one inverted, the narrower one of a subproperty, the one a chain derives, or the first of a disjoint pair.
   t.first,                                                                      -- The inverse property, the broader property a subproperty implies, the chain's first link, or the other property of a disjoint pair.
   t.second,                                                                     -- The chain's second link.
-  t.is_carried,                                                                 -- TRUE for an axiom the town wrote itself (through the conversation, a page or its town file): it is written into the town's file. Blank for the platform's own axioms.
+  t.through,                                                                    -- Of a chain: the class it goes through, blank for none. The chain holds only where the individual between its two links is a member of this class (OWL: the middle link is the class's own property of being itself, owl:hasSelf). The Family Fair's is riding is has turn, then is a turn on, through the class of turns that are on the ride. The class may be one the world only defines (a ClassDefinitions row), so it is not a link to Things.
+  t.is_carried,                                                                 -- TRUE for an axiom the world wrote itself (through the conversation, a page or its world file): it is written into the world's file. Blank for the platform's own axioms.
   calc_property_axioms_name(t.property_axiom_id) AS name                        -- Order 1. The axiom's key.
 FROM property_axioms t;
 
 -- ----------------------------------------------------------------------------
--- vw_class_definitions: Classes that are defined, never stated: who is one follows from other facts (a big school is a school with at least so many students who attend it). A row has what OWL's owl:equivalentClass has, the classes it is the intersection of and at most one restriction of one property (a value, some value of a class, a least number), and three things OWL cannot say: MinCountFrom names the setting that holds the number, MaxCount with IsClosedWorld counts over the facts in hand (a school nobody attends), and CompareValue, CompareOp and CompareToValue compare a value of the member with a value of what the property links it to (too short to ride: riding a ride whose minimum height is more than one's height). The platform writes each row as a formula of the town's tables (the build step towntables: ontology-to-rulebook with reasoning). A town may write a definition of its own or change one of these (IsCarried): the conversation and a page do it as a row, and the platform computes the town with it before it is kept. No page and no engine holds a definition anywhere else.
+-- vw_class_definitions: Classes that are defined, never stated: who is one follows from other facts (a big school is a school with at least so many students who attend it). A row has what OWL's owl:equivalentClass has, the classes it is the intersection of and at most one restriction of one property (a value, some value of a class, a least number), and three things OWL cannot say: MinCountFrom names the setting that holds the number, MaxCount with IsClosedWorld counts over the facts in hand (a school nobody attends), and CompareValue, CompareOp and CompareToValue compare a value of the member with a value of what the property links it to (too short to ride: riding a ride whose minimum height is more than one's height). The platform writes each row as a formula of the world's tables (the build step worldtables: ontology-to-rulebook with reasoning). A world may write a definition of its own or change one of these (IsCarried): the conversation and a page do it as a row, and the platform computes the world with it before it is kept. No page and no engine holds a definition anywhere else.
 -- Combines base table columns with calculated/lookup/aggregation fields.
 -- ----------------------------------------------------------------------------
 DROP VIEW IF EXISTS vw_class_definitions CASCADE;
 CREATE VIEW vw_class_definitions WITH (security_invoker = ON) AS
 SELECT
-  t.class_definition_id,                                                        -- Key: the defined class's name, as the town's tables and pages name it (BigSchool).
+  t.class_definition_id,                                                        -- Key: the defined class's name, as the world's tables and pages name it (BigSchool).
   t.label,                                                                      -- The class in words.
   t.meaning,                                                                    -- What makes somebody or something one, in a sentence.
   t.intersection_of,                                                            -- The classes a member must be of, comma-separated; with the restriction below, if the row has one.
@@ -283,24 +286,24 @@ SELECT
   t.has_value,                                                                  -- The restriction is a value: the member has this individual, or this literal, as the property's value.
   t.some_values_from,                                                           -- The restriction is some value of a class: the member has the property to at least one member of this class (which may be a defined class).
   t.min_count,                                                                  -- The restriction is a least number: the member has the property to at least this many.
-  t.min_count_from,                                                             -- The least number as a setting: Table.Field, the field of a one-row table that holds it (Graphs.BigSchoolMinSize). The town's tables get a setting of the same name, so the number is a row and changing it changes no formula.
+  t.min_count_from,                                                             -- The least number as a setting: Table.Field, the field of a one-row table that holds it (Graphs.BigSchoolMinSize). The world's tables get a setting of the same name, so the number is a row and changing it changes no formula.
   t.on_class,                                                                   -- With a least or a most number: only the property's values that are of this class are counted.
   t.max_count,                                                                  -- A most number, counted over the facts in hand (0: nobody). In an open world a low count concludes nothing, so a row that says this says IsClosedWorld too, and is never written as OWL.
   t.is_closed_world,                                                            -- TRUE when the definition counts over the facts in hand, as a database does: absence is taken to mean there is none.
   t.compare_value,                                                              -- A comparison of two values, with CompareOp and CompareToValue: the value property of the MEMBER that is compared (heightCm). A member has the property (OnProperty, read backwards with OnInverse) to something whose CompareToValue its CompareValue stands in CompareOp to. A blank value on either end never makes a member: an unknown height is not too short. OWL cannot compare two individuals' values, so a row that compares is never written as OWL.
   t.compare_op,                                                                 -- How the member's CompareValue must compare with the other end's CompareToValue: <, <=, > or >= (too short to ride: heightCm < minHeight).
   t.compare_to_value,                                                           -- The value property of what the property links the member to that the member's CompareValue is compared with (minHeight).
-  t.not_in,                                                                     -- The classes a member must NOT be of, comma-separated, as the town concludes them over the facts in hand (on the ride: still riding and none of TooShortToRide, TooTallToRide, NoStartTime). A closed-world reading (an open world concludes no absence), so a row that says this says IsClosedWorld too, and something a member IS (IntersectionOf or OnProperty); it is never written as OWL.
+  t.not_in,                                                                     -- The classes a member must NOT be of, comma-separated, as the world concludes them over the facts in hand (on the ride: still riding and none of TooShortToRide, TooTallToRide, NoStartTime). A closed-world reading (an open world concludes no absence), so a row that says this says IsClosedWorld too, and something a member IS (IntersectionOf or OnProperty); it is never written as OWL.
   t.switch_field,                                                               -- The field of the one Graphs row that says whether the pages show this class (BigSchoolIsOn). The class is computed from the facts whatever the switch says; only the pages read the switch. Blank: always shown.
   t.badge,                                                                      -- The marker somebody or something of this class wears on the graph and on the street (big, bus, empty); blank for none.
-  t.pick_group,                                                                 -- The group of the town's panel this class is listed under (PickGroups); blank is listed under Other.
-  t.is_carried,                                                                 -- TRUE for a definition the town wrote or changed itself (through the conversation, a page or its town file): it is the town's own, kept in its versions and written into its town file, and it wins over the platform's definition of the same name. Blank for the platform's own definitions, which every town is laid with as the build has them.
+  t.pick_group,                                                                 -- The group of the world's panel this class is listed under (PickGroups); blank is listed under Other.
+  t.is_carried,                                                                 -- TRUE for a definition the world wrote or changed itself (through the conversation, a page or its world file): it is the world's own, kept in its versions and written into its world file, and it wins over the platform's definition of the same name. Blank for the platform's own definitions, which every world is laid with as the build has them.
   t.sort_order,                                                                 -- The order the definitions are listed in.
   calc_class_definitions_name(t.class_definition_id) AS name                    -- Order 1. The definition's key.
 FROM class_definitions t;
 
 -- ----------------------------------------------------------------------------
--- vw_pick_groups: The groups of the town's panel: the stories its picks (links, rules, classes the town works out) are listed under. A property, a rule and a defined class each name their group (PickGroup).
+-- vw_pick_groups: The groups of the world's panel: the stories its picks (links, rules, classes the world works out) are listed under. A property, a rule and a defined class each name their group (PickGroup).
 -- Combines base table columns with calculated/lookup/aggregation fields.
 -- ----------------------------------------------------------------------------
 DROP VIEW IF EXISTS vw_pick_groups CASCADE;
@@ -314,7 +317,7 @@ SELECT
 FROM pick_groups t;
 
 -- ----------------------------------------------------------------------------
--- vw_pick_links: How the picks of the town's panel are connected where no axiom says it: a rule produces a class, a defined class counts a relationship, reads another class or a setting, or needs a rule. Ticking a pick switches on what it needs.
+-- vw_pick_links: How the picks of the world's panel are connected where no axiom says it: a rule produces a class, a defined class counts a relationship, reads another class or a setting, or needs a rule. Ticking a pick switches on what it needs.
 -- Combines base table columns with calculated/lookup/aggregation fields.
 -- ----------------------------------------------------------------------------
 DROP VIEW IF EXISTS vw_pick_links CASCADE;
@@ -554,8 +557,8 @@ SELECT
   t.layout,                                                                     -- The node layout the graph returns to; blank keeps the current positions.
   t.clears_selection,                                                           -- Clears the selected node or line.
   t.clears_form_message,                                                        -- Clears the Add fact form's message.
-  t.everyone_leaves,                                                            -- Every individual leaves the town when this scenario runs (the whole cast, as Leave town did); their facts go with them. Undo brings them back.
-  t.picks_default,                                                              -- For a template (ButtonGroup reset): whether a pick (a relationship, a rule or a defined class) with no ScenarioPicks row is on or off in it. Blank: the template does not touch the picks. A template lists only what differs from its default, so a relationship added later is in the full town and out of the others without anybody editing the others.
+  t.everyone_leaves,                                                            -- Every individual leaves the world when this scenario runs (the whole cast, as Leave world did); their facts go with them. Undo brings them back.
+  t.picks_default,                                                              -- For a template (ButtonGroup reset): whether a pick (a relationship, a rule or a defined class) with no ScenarioPicks row is on or off in it. Blank: the template does not touch the picks. A template lists only what differs from its default, so a relationship added later is in the full world and out of the others without anybody editing the others.
   calc_scenarios_name(t.scenario_id) AS name,                                   -- Order 1. The button's text.
   calc_scenarios_graph_has_facts_to_add(t.scenario_id) AS graph_has_facts_to_add,-- Order 7. Whether a listed fact can still be added.
   calc_scenarios_is_available(t.scenario_id) AS is_available                    -- Order 8. False only for Add next fact once every listed fact is in effect.
@@ -594,7 +597,7 @@ SELECT
 FROM scenario_rule_settings t;
 
 -- ----------------------------------------------------------------------------
--- vw_scenario_picks: What each template of the town's pop-up has on: a relationship, a rule or a defined class per row, beside the template's PicksDefault. Updating a template as a set is editing its rows here.
+-- vw_scenario_picks: What each template of the world's pop-up has on: a relationship, a rule or a defined class per row, beside the template's PicksDefault. Updating a template as a set is editing its rows here.
 -- Combines base table columns with calculated/lookup/aggregation fields.
 -- ----------------------------------------------------------------------------
 DROP VIEW IF EXISTS vw_scenario_picks CASCADE;
@@ -609,7 +612,7 @@ SELECT
 FROM scenario_picks t;
 
 -- ----------------------------------------------------------------------------
--- vw_scenario_departures: An individual who leaves the town when a scenario runs.
+-- vw_scenario_departures: An individual who leaves the world when a scenario runs.
 -- Combines base table columns with calculated/lookup/aggregation fields.
 -- ----------------------------------------------------------------------------
 DROP VIEW IF EXISTS vw_scenario_departures CASCADE;
@@ -617,7 +620,7 @@ CREATE VIEW vw_scenario_departures WITH (security_invoker = ON) AS
 SELECT
   t.scenario_departure_id,                                                      -- The scenario and the individual, as scenario:individual.
   t.scenario,                                                                   -- The scenario.
-  t.thing,                                                                      -- The individual who leaves the town when the scenario runs (a name, not a link: the row stays when they have gone).
+  t.thing,                                                                      -- The individual who leaves the world when the scenario runs (a name, not a link: the row stays when they have gone).
   calc_scenario_departures_name(t.scenario_departure_id) AS name                -- Order 1. The row's key.
 FROM scenario_departures t;
 
@@ -663,16 +666,16 @@ SELECT
 FROM page_texts t;
 
 -- ----------------------------------------------------------------------------
--- vw_town_texts: The words of the pages that show the town (the street, the graph beside a stop, the town's panel, the cards): a key and its string. They are apart from PageTexts, the words of her page and of the header, because the two name different things with the same keys.
+-- vw_world_texts: The words of the pages that show the world (the street, the graph beside a stop, the world's panel, the cards): a key and its string. They are apart from PageTexts, the words of her page and of the header, because the two name different things with the same keys.
 -- Combines base table columns with calculated/lookup/aggregation fields.
 -- ----------------------------------------------------------------------------
-DROP VIEW IF EXISTS vw_town_texts CASCADE;
-CREATE VIEW vw_town_texts WITH (security_invoker = ON) AS
+DROP VIEW IF EXISTS vw_world_texts CASCADE;
+CREATE VIEW vw_world_texts WITH (security_invoker = ON) AS
 SELECT
-  t.town_text_id,                                                               -- Key of the string.
+  t.world_text_id,                                                              -- Key of the string.
   t.text,                                                                       -- The string.
-  calc_town_texts_name(t.town_text_id) AS name                                  -- Order 1. The string's key.
-FROM town_texts t;
+  calc_world_texts_name(t.world_text_id) AS name                                -- Order 1. The string's key.
+FROM world_texts t;
 
 -- ----------------------------------------------------------------------------
 -- vw_engines: The execution engines the page can be computed by. Each is a build output of this rulebook.
@@ -708,22 +711,22 @@ SELECT
 FROM rulebook_tools t;
 
 -- ----------------------------------------------------------------------------
--- vw_stops: The line of stops, where the app opens: the forms one rulebook is shown in, in walking order. Every stop is the same page: its own editor on the left, the town's graph on the right.
+-- vw_stops: The line of stops, where the app opens: the forms one rulebook is shown in, in walking order. Every stop is the same page: its own editor on the left, the world's graph on the right.
 -- Combines base table columns with calculated/lookup/aggregation fields.
 -- ----------------------------------------------------------------------------
 DROP VIEW IF EXISTS vw_stops CASCADE;
 CREATE VIEW vw_stops WITH (security_invoker = ON) AS
 SELECT
-  t.stop_id,                                                                    -- Key of the stop; the address of its page names it (/v2/?stop=<StopId>).
+  t.stop_id,                                                                    -- Key of the stop; the address of its page names it (/?stop=<StopId>).
   t.number,                                                                     -- The stop's place in the line, from 1. The line returns to its first stop after its last.
   t.label,                                                                      -- The stop's name.
   t.chip_label,                                                                 -- The stop's name in the line of stops in the header, where there is little room.
   t.shows,                                                                      -- What a reader sees at this stop: the form the rulebook is shown in.
   t.adds,                                                                       -- What a reader can add at this stop.
-  t.editor_path,                                                                -- The page of this app the stop shows on its left side: the stop's own editor. The town's graph is on the right of every stop.
+  t.editor_path,                                                                -- The page of this app the stop shows on its left side: the stop's own editor. The world's graph is on the right of every stop.
   t.form,                                                                       -- Which form of the rulebook the stop acts on (ontology, concept or sdlaf): the header's engines, tools and files are that form's.
   t.file_kind,                                                                  -- The kind of file the stop sends out and takes back (owl, linkml or excel); blank for a stop that is edited in place or only read.
-  t.opens_alone,                                                                -- Which side of the stop opens with the whole page, until a reader shares it out in this browser (left or right; blank for both sides). The Graph stop opens on its own left side, her page, because the town's graph on the right is a graph of the same town.
+  t.opens_alone,                                                                -- Which side of the stop opens with the whole page, until a reader shares it out in this browser (left or right; blank for both sides). The Graph stop opens on its own left side, her page, because the world's graph on the right is a graph of the same world.
   calc_stops_name(t.stop_id) AS name                                            -- Order 1. The stop's name.
 FROM stops t;
 
@@ -742,7 +745,7 @@ SELECT
 FROM street_feature_groups t;
 
 -- ----------------------------------------------------------------------------
--- vw_street_features: What the street can draw, a row each: its switch is a field of the one Graphs row (SwitchField), so which drawings are on is the town's, in every version. A feature is off only when its field says false. The street decides nothing about the facts it draws.
+-- vw_street_features: What the street can draw, a row each: its switch is a field of the one Graphs row (SwitchField), so which drawings are on is the world's, in every version. A feature is off only when its field says false. The street decides nothing about the facts it draws.
 -- Combines base table columns with calculated/lookup/aggregation fields.
 -- ----------------------------------------------------------------------------
 DROP VIEW IF EXISTS vw_street_features CASCADE;
@@ -750,34 +753,34 @@ CREATE VIEW vw_street_features WITH (security_invoker = ON) AS
 SELECT
   t.street_feature_id,                                                          -- The key of one thing the street can draw.
   t.label,                                                                      -- How the page words the drawing.
-  t.description,                                                                -- What the street draws, in plain words, and which fact of the town it reads: the hover over the drawing's switch.
+  t.description,                                                                -- What the street draws, in plain words, and which fact of the world it reads: the hover over the drawing's switch.
   t.street_feature_group,                                                       -- The group of the street's settings it is listed under.
   t.switch_field,                                                               -- The field of the Graphs row that switches the drawing on and off.
-  t.requires_property,                                                          -- The property the drawing reads (a PropertyId of Properties). The street offers the switch only while that property is in the town's ontology in the version that is open: a drawing nothing can feed is not an option. Blank: always offered.
+  t.requires_property,                                                          -- The property the drawing reads (a PropertyId of Properties). The street offers the switch only while that property is in the world's ontology in the version that is open: a drawing nothing can feed is not an option. Blank: always offered.
   t.sort_order,                                                                 -- Position in the street's settings.
   calc_street_features_name(t.street_feature_id) AS name                        -- Order 1. The drawing, as the page words it.
 FROM street_features t;
 
 -- ----------------------------------------------------------------------------
--- vw_town_templates: The towns this platform ships with: each is a town file of the towns folder (towns/README.md says what a town file is), offered at home when a town is added. A town is data, never part of the rules: these rows say only that the files exist, which one a new person starts with, and in what order they are offered. Any other town file can be dropped onto the home page.
+-- vw_world_templates: The worlds this platform ships with: each is a world file of the worlds folder (worlds/README.md says what a world file is), offered at home when a world is added. A world is data, never part of the rules: these rows say only that the files exist, which one a new person starts with, and in what order they are offered. Any other world file can be dropped onto the home page.
 -- Combines base table columns with calculated/lookup/aggregation fields.
 -- ----------------------------------------------------------------------------
-DROP VIEW IF EXISTS vw_town_templates CASCADE;
-CREATE VIEW vw_town_templates WITH (security_invoker = ON) AS
+DROP VIEW IF EXISTS vw_world_templates CASCADE;
+CREATE VIEW vw_world_templates WITH (security_invoker = ON) AS
 SELECT
-  t.town_template_id,                                                           -- Key of the town: the id its town file states, and the file's name without .town.json.
-  t.label,                                                                      -- The town's name, as home offers it.
-  t.description,                                                                -- What the town is, in a sentence a person reads before picking it.
-  t.file,                                                                       -- The town file, relative to the project's towns folder.
-  t.is_default,                                                                 -- The town a new person starts with, and the one the rulebook files hold as their version 1. Exactly one row says so.
-  t.is_random,                                                                  -- The town begins differently each time it is started: its file names a pool of people, and who is in town and how they are related is drawn by chance.
-  t.sort_order,                                                                 -- Position among the towns offered.
-  t.world_type,                                                                 -- The type of the open world the file holds: Town (a town, reasoned over step by step while it is small), Administration (the platform's own catalog: visualizers, widgets, stories, engines) or Process (no street and no people as such: steps, the skills they need, which leads to which). A file that says no type is a Town.
-  calc_town_templates_name(t.town_template_id) AS name                          -- Order 1. The town's name.
-FROM town_templates t;
+  t.world_template_id,                                                          -- Key of the world: the id its world file states, and the file's name without .world.json.
+  t.label,                                                                      -- The world's name, as home offers it.
+  t.description,                                                                -- What the world is, in a sentence a person reads before picking it.
+  t.file,                                                                       -- The world file, relative to the project's worlds folder.
+  t.is_default,                                                                 -- The world a new person starts with, and the one the rulebook files hold as their version 1. Exactly one row says so.
+  t.is_random,                                                                  -- The world begins differently each time it is started: its file names a pool of people, and who is in the world and how they are related is drawn by chance.
+  t.sort_order,                                                                 -- Position among the worlds offered.
+  t.world_type,                                                                 -- The type of the open world the file holds: World (a world, reasoned over step by step while it is small), Administration (the platform's own catalog: visualizers, widgets, stories, engines) or Process (no street and no people as such: steps, the skills they need, which leads to which). A file that says no type is a Town.
+  calc_world_templates_name(t.world_template_id) AS name                        -- Order 1. The world's name.
+FROM world_templates t;
 
 -- ----------------------------------------------------------------------------
--- vw_rulebook_versions: The versions of the rulebook after version 1, one row per version. Version 1 is this rulebook file, what the platform builds; every later version is a Save in the app, kept here, in the app's own database, and never in this file. A database the build loads again from this file has none (Dev's versions go with it); a published stage's database keeps its own. The app reads them from the view and writes the base table, and keeps the table out of the town: its rows are no change to save, no engine mirrors them, and Excel and the concept form leave it out. Make v1 writes a version into the rulebook file as the new version 1.
+-- vw_rulebook_versions: The versions of the rulebook after version 1, one row per version. Version 1 is this rulebook file, what the platform builds; every later version is a Save in the app, kept here, in the app's own database, and never in this file. A database the build loads again from this file has none (Dev's versions go with it); a published stage's database keeps its own. The app reads them from the view and writes the base table, and keeps the table out of the world: its rows are no change to save, no engine mirrors them, and Excel and the concept form leave it out. Make v1 writes a version into the rulebook file as the new version 1.
 -- Combines base table columns with calculated/lookup/aggregation fields.
 -- ----------------------------------------------------------------------------
 DROP VIEW IF EXISTS vw_rulebook_versions CASCADE;
@@ -787,18 +790,18 @@ SELECT
   t.number,                                                                     -- The version's number, 2 or more (version 1 is the rulebook file). A Save whose rows say what a kept version says is that version again and adds no row.
   t.version_name,                                                               -- The name the version was saved under; blank when it was given none.
   t.hash,                                                                       -- SHA-256 of what the version says: every table's fields and stored rows, without the __meta__ rows that only name the version (rulebook-version, version-name). Two versions that say the same have the same hash.
-  t.saved_at,                                                                   -- When the version was saved.
+  t.saved_at,                                                                   -- When the version was last saved: a Save of rows that a kept version already says saves that version again, so it is the newest.
   t.base_number,                                                                -- The version the rows were changed from when this one was saved.
-  t.engine,                                                                     -- The engine the town was computed by when this version was saved (an Engines row): the engine it runs on when it is opened again, unless another is picked. Blank on a version saved before this was kept: it then runs on the default engine.
-  t.town,                                                                       -- The town this is a version of (a Towns row), when the site keeps towns for the people who sign in: Number then counts within that town. Blank: a version of the site's own one town.
-  t.is_template,                                                                -- Whether this version is offered to everybody as a template to start a new town from. Only an admin marks one.
+  t.engine,                                                                     -- The engine the world was computed by when this version was saved (an Engines row): the engine it runs on when it is opened again, unless another is picked. Blank on a version saved before this was kept: it then runs on the default engine.
+  t.world,                                                                      -- The world this is a version of (a Worlds row), when the site keeps worlds for the people who sign in: Number then counts within that world. Blank: a version of the site's own one world.
+  t.is_template,                                                                -- Whether this version is offered to everybody as a template to start a new world from. Only an admin marks one.
   t.set_aside_at,                                                               -- Blank while the row is a version. Set when Make v1 made a version the new version 1: the versions kept until then are set aside, not deleted, and the Versions page no longer lists them.
   t.rows_json,                                                                  -- The version's stored rows as JSON text: each table's name and its rows, stored fields only.
   calc_rulebook_versions_name(t.rulebook_version_id) AS name                    -- Order 1. The version as the Versions page names it.
 FROM rulebook_versions t;
 
 -- ----------------------------------------------------------------------------
--- vw_rulebook_edits: The edits made to the rows since they were last a saved version, one row per changed row, so that Undo and Redo can take them back and forward change by change. The rows themselves are in the running app (they are the unsaved changes); this is their record, kept in the app's own database beside the versions, and never in this file. A Save, a Discard, a Switch, a file taken in and a database loaded again start the record over. The app reads and writes it with plain SQL and keeps the table out of the town: its rows are no change to save, no engine mirrors them, and Excel and the concept form leave it out.
+-- vw_rulebook_edits: The edits made to the rows since they were last a saved version, one row per changed row, so that Undo and Redo can take them back and forward change by change. The rows themselves are in the running app (they are the unsaved changes); this is their record, kept in the app's own database beside the versions, and never in this file. A Save, a Discard, a Switch, a file taken in and a database loaded again start the record over. The app reads and writes it with plain SQL and keeps the table out of the world: its rows are no change to save, no engine mirrors them, and Excel and the concept form leave it out.
 -- Combines base table columns with calculated/lookup/aggregation fields.
 -- ----------------------------------------------------------------------------
 DROP VIEW IF EXISTS vw_rulebook_edits CASCADE;
@@ -1182,17 +1185,17 @@ SELECT
 FROM app_roles t;
 
 -- ----------------------------------------------------------------------------
--- vw_towns: A person's towns (SAAS-PLAN.md). A town is a list of versions (RulebookVersions rows whose Town is this row): each a snapshot of the whole town at a moment, shown at home as a house. The rows are kept in the site's own database, like RulebookVersions; the rulebook file holds none.
+-- vw_worlds: A person's worlds (notes/service-plan.md). A world is a list of versions (RulebookVersions rows whose World is this row): each a snapshot of the whole world at a moment, shown at home as a house. The rows are kept in the site's own database, like RulebookVersions; the rulebook file holds none.
 -- Combines base table columns with calculated/lookup/aggregation fields.
 -- ----------------------------------------------------------------------------
-DROP VIEW IF EXISTS vw_towns CASCADE;
-CREATE VIEW vw_towns WITH (security_invoker = ON) AS
+DROP VIEW IF EXISTS vw_worlds CASCADE;
+CREATE VIEW vw_worlds WITH (security_invoker = ON) AS
 SELECT
-  t.town_id,                                                                    -- Key of the town: made when the town is.
-  calc_towns_name(t.town_id) AS name,                                           -- Order 1. The town as it is named.
-  t.label,                                                                      -- The town's name, as its owner sees it at home.
-  t.app_user,                                                                   -- The person whose town it is (an AppUsers row). Only that person sees it and opens its versions.
-  t.created_at,                                                                 -- When the town was made.
-  t.started_from                                                                -- What the town was started from: the name of the template its first version was copied from.
-FROM towns t;
+  t.world_id,                                                                   -- Key of the world: made when the world is.
+  calc_worlds_name(t.world_id) AS name,                                         -- Order 1. The world as it is named.
+  t.label,                                                                      -- The world's name, as its owner sees it at home.
+  t.app_user,                                                                   -- The person whose world it is (an AppUsers row). Only that person sees it and opens its versions.
+  t.created_at,                                                                 -- When the world was made.
+  t.started_from                                                                -- What the world was started from: the name of the template its first version was copied from.
+FROM worlds t;
 

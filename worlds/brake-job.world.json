@@ -1,0 +1,287 @@
+{
+  "format": "effortless-world/1",
+  "type": "Process",
+  "id": "brake-job",
+  "name": "A Brake Job",
+  "description": "No street and no houses: the six steps of one brake job, from the car coming in to the invoice, which step leads to which, and the skills each step needs. Two steps are done; tick the next one off and the work moves along.",
+  "source": "The job, its steps and its skills are invented for this project; nothing is taken from any existing work. The pictures are standard Unicode emoji.",
+  "classes": [
+    {
+      "id": "Step",
+      "label": "Step"
+    },
+    {
+      "id": "Skill",
+      "label": "Skill"
+    }
+  ],
+  "properties": [
+    {
+      "id": "leadsTo",
+      "label": "leads to",
+      "kind": "link",
+      "domain": "Step",
+      "range": "Step"
+    },
+    {
+      "id": "comesBefore",
+      "label": "comes before",
+      "kind": "link",
+      "transitive": true,
+      "domain": "Step",
+      "range": "Step"
+    },
+    {
+      "id": "needsSkill",
+      "label": "needs skill",
+      "kind": "link",
+      "domain": "Step",
+      "range": "Skill"
+    },
+    {
+      "id": "isDone",
+      "label": "is done",
+      "kind": "value",
+      "datatype": "boolean",
+      "single": true,
+      "domain": "Step"
+    },
+    {
+      "id": "takesMinutes",
+      "label": "takes minutes",
+      "kind": "value",
+      "datatype": "integer",
+      "single": true,
+      "domain": "Step"
+    }
+  ],
+  "axioms": [
+    {
+      "kind": "subproperty",
+      "property": "leadsTo",
+      "first": "comesBefore"
+    }
+  ],
+  "definitions": [
+    { "ClassDefinitionId": "DoneStep", "Label": "Done", "Meaning": "A step that is ticked done.", "OnProperty": "isDone", "HasValue": "true", "SortOrder": 1 },
+    { "ClassDefinitionId": "OpenStep", "Label": "Not done", "Meaning": "A step that is not ticked done: counted over the facts in hand (closed world).", "IntersectionOf": "Step", "NotIn": "DoneStep", "IsClosedWorld": true, "SortOrder": 2 },
+    { "ClassDefinitionId": "WaitingStep", "Label": "Waiting", "Meaning": "A step that a step not done yet comes before.", "OnProperty": "comesBefore", "OnInverse": true, "SomeValuesFrom": "OpenStep", "SortOrder": 3 },
+    { "ClassDefinitionId": "ReadyStep", "Label": "Ready", "Meaning": "A step that is not done and that no step not done comes before: everything before it is done (closed world).", "IntersectionOf": "Step", "NotIn": "DoneStep, WaitingStep", "IsClosedWorld": true, "SortOrder": 4 }
+  ],
+  "individuals": [
+    {
+      "id": "CarComesIn",
+      "label": "Car comes in",
+      "name": "The car comes in",
+      "portrait": {
+        "emoji": "🚗"
+      }
+    },
+    {
+      "id": "Inspect",
+      "label": "Inspect",
+      "name": "Inspect the brakes",
+      "portrait": {
+        "emoji": "🔍"
+      }
+    },
+    {
+      "id": "OrderPads",
+      "label": "Order pads",
+      "name": "Order new brake pads",
+      "portrait": {
+        "emoji": "📦"
+      }
+    },
+    {
+      "id": "ReplacePads",
+      "label": "Replace pads",
+      "name": "Replace the brake pads",
+      "portrait": {
+        "emoji": "🔧"
+      }
+    },
+    {
+      "id": "TestDrive",
+      "label": "Test drive",
+      "name": "Test drive the car",
+      "portrait": {
+        "emoji": "🛣️"
+      }
+    },
+    {
+      "id": "Invoice",
+      "label": "Invoice",
+      "name": "Write the invoice",
+      "portrait": {
+        "emoji": "🧾"
+      }
+    },
+    {
+      "id": "Diagnosis",
+      "label": "Diagnosis",
+      "name": "Diagnosis",
+      "portrait": {
+        "emoji": "🩺"
+      }
+    },
+    {
+      "id": "Mechanics",
+      "label": "Mechanics",
+      "name": "Mechanics",
+      "portrait": {
+        "emoji": "🛠️"
+      }
+    },
+    {
+      "id": "Driving",
+      "label": "Driving",
+      "name": "Driving",
+      "portrait": {
+        "emoji": "🚦"
+      }
+    },
+    {
+      "id": "Paperwork",
+      "label": "Paperwork",
+      "name": "Paperwork",
+      "portrait": {
+        "emoji": "📝"
+      }
+    }
+  ],
+  "facts": [
+    [
+      "CarComesIn",
+      "leadsTo",
+      "Inspect"
+    ],
+    [
+      "CarComesIn",
+      "leadsTo",
+      "OrderPads"
+    ],
+    [
+      "Inspect",
+      "leadsTo",
+      "ReplacePads"
+    ],
+    [
+      "OrderPads",
+      "leadsTo",
+      "ReplacePads"
+    ],
+    [
+      "ReplacePads",
+      "leadsTo",
+      "TestDrive"
+    ],
+    [
+      "TestDrive",
+      "leadsTo",
+      "Invoice"
+    ],
+    [
+      "CarComesIn",
+      "needsSkill",
+      "Paperwork"
+    ],
+    [
+      "Inspect",
+      "needsSkill",
+      "Diagnosis"
+    ],
+    [
+      "Inspect",
+      "needsSkill",
+      "Mechanics"
+    ],
+    [
+      "OrderPads",
+      "needsSkill",
+      "Paperwork"
+    ],
+    [
+      "ReplacePads",
+      "needsSkill",
+      "Mechanics"
+    ],
+    [
+      "TestDrive",
+      "needsSkill",
+      "Driving"
+    ],
+    [
+      "TestDrive",
+      "needsSkill",
+      "Diagnosis"
+    ],
+    [
+      "Invoice",
+      "needsSkill",
+      "Paperwork"
+    ],
+    [
+      "CarComesIn",
+      "takesMinutes",
+      10
+    ],
+    [
+      "Inspect",
+      "takesMinutes",
+      20
+    ],
+    [
+      "OrderPads",
+      "takesMinutes",
+      15
+    ],
+    [
+      "ReplacePads",
+      "takesMinutes",
+      60
+    ],
+    [
+      "TestDrive",
+      "takesMinutes",
+      15
+    ],
+    [
+      "Invoice",
+      "takesMinutes",
+      10
+    ],
+    [
+      "CarComesIn",
+      "isDone",
+      true
+    ],
+    [
+      "Inspect",
+      "isDone",
+      true
+    ]
+  ],
+  "rules": {
+    "inverse": true,
+    "symmetric": true,
+    "chain": true,
+    "domain": true,
+    "disjoint": true,
+    "subproperty": true,
+    "transitive": true,
+    "subclass": true
+  },
+  "uses": {
+    "leadsTo": true, "comesBefore": true, "needsSkill": true, "isDone": true, "takesMinutes": true
+  },
+  "settings": {
+    "BigSchoolIsOn": false,
+    "BigSchoolStudentIsOn": false,
+    "EmptyBuildingIsOn": false
+  },
+  "views": ["Workflow", "Graph", "OntologyEditor", "Board", "PostgresTables"],
+  "picture": {
+    "emoji": "🧭"
+  }
+}

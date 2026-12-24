@@ -1,0 +1,30 @@
+{
+  "about": "Schema-level reasoning with property chains, a transitive property and a sub-property, over the EL fragment (subclass, conjunction, disjointness, 'some' on either side). No individuals.",
+  "classes": ["Spoke", "Hubcap", "Axle", "Wheel", "Car", "Garage", "CarPart", "Garaged", "Outdoor", "LooseWheel"],
+  "properties": ["partOf", "locatedIn", "mountedOn"],
+  "transitive": ["partOf"],
+  "subProperties": [
+    ["mountedOn", "partOf"]
+  ],
+  "chains": [
+    ["partOf", "locatedIn", "locatedIn"]
+  ],
+  "subClassOf": [
+    ["LooseWheel", "Wheel"],
+    ["LooseWheel", "Outdoor"]
+  ],
+  "conjunctions": [
+    ["Outdoor", "Garaged", "Nothing"]
+  ],
+  "someOnRight": [
+    ["Spoke", "partOf", "Wheel"],
+    ["Hubcap", "partOf", "Wheel"],
+    ["Axle", "mountedOn", "Wheel"],
+    ["Wheel", "partOf", "Car"],
+    ["Car", "locatedIn", "Garage"]
+  ],
+  "someOnLeft": [
+    ["partOf", "Car", "CarPart"],
+    ["locatedIn", "Garage", "Garaged"]
+  ]
+}

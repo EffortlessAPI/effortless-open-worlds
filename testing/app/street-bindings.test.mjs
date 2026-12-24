@@ -1,6 +1,6 @@
-// The street's widgets take WHICH words they draw from the platform's catalog (towns/administration.town.json), never from code (2026-12-19). Held here:
-// the street's code names no term of the town; the catalog gives each widget its bindings; the planner follows the bindings it is handed (Gathering bound to
-// another property makes classmates play at the park); a widget whose required term the town lacks draws nothing.
+// The street's widgets take WHICH words they draw from the platform's catalog (worlds/administration.world.json), never from code (2026-12-19). Held here:
+// the street's code names no term of the world; the catalog gives each widget its bindings; the planner follows the bindings it is handed (Gathering bound to
+// another property makes classmates play at the park); a widget whose required term the world lacks draws nothing.
 // Run: node --test testing/app/street-bindings.test.mjs   (the first test and the second need no app; the third starts one on 43981)
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -9,12 +9,12 @@ import path from 'node:path';
 import { PROJECT, startApp } from '../her-app/lib.mjs';
 import { widgetBindings, visualizers } from '../../app/lib/catalog.mjs';
 
-const STREET = path.join(PROJECT, 'app/public/v2/street');
-const catalogFile = () => JSON.parse(fs.readFileSync(path.join(PROJECT, 'towns/administration.town.json'), 'utf8'));
+const STREET = path.join(PROJECT, 'app/public/street');
+const catalogFile = () => JSON.parse(fs.readFileSync(path.join(PROJECT, 'worlds/administration.world.json'), 'utf8'));
 const planWith = (() => { const module = { exports: {} }; new Function('module', fs.readFileSync(path.join(STREET, 'plan.js'), 'utf8'))(module); return module.exports.plan; })();
 const NS = 'https://effortlessapi.github.io/effortless-open-worlds/ns/towns#';
 
-test('plan.js and the widgets name no term of the town as a string', () => {
+test('plan.js and the widgets name no term of the world as a string', () => {
   const bindings = widgetBindings(catalogFile());
   const terms = new Set(Object.values(bindings).flatMap((b) => Object.values(b.roles)));
   assert.ok(terms.size >= 17, `the catalog binds ${terms.size} terms`);
@@ -26,7 +26,7 @@ test('plan.js and the widgets name no term of the town as a string', () => {
     const code = line.replace(/^\s*\/\/.*$/, '').replace(/\s\/\/\s.*$/, '').replace(/\bterm\((['"])\w+\1/g, 'term(');
     for (const term of terms) if (new RegExp(`(['"\`])${term}\\1`).test(code)) found.push(`${path.basename(file)}:${i + 1} ${term}`);
   });
-  assert.deepEqual(found, [], 'a term of the town is the catalog\'s to name');
+  assert.deepEqual(found, [], 'a term of the world is the catalog\'s to name');
 });
 
 test('the catalog gives each widget its terms and its roles, and refuses a binding it cannot read', () => {
@@ -53,7 +53,7 @@ test('the catalog gives each widget its terms and its roles, and refuses a bindi
   assert.throws(() => widgetBindings(garbled), /role=Term/);
 });
 
-// a town as it answers: Otto, Martin and Clara are people; Otto and Martin are classmates (one way each), Otto and Clara friends
+// a world as it answers: Otto, Martin and Clara are people; Otto and Martin are classmates (one way each), Otto and Clara friends
 function view({ withClassmate = true } = {}) {
   const person = (id) => ({ id, label: id, image: null });
   const ids = ['Otto', 'Martin', 'Clara'];
@@ -72,12 +72,12 @@ test('the planner follows the bindings it is handed: friends play at the park, o
   const other = structuredClone(file);
   other.facts = other.facts.filter((f) => !(f[0] === 'Gathering' && ['requiresTerm', 'binds'].includes(f[1]))).concat([['Gathering', 'requiresTerm', `${NS}isClassmateOf`], ['Gathering', 'binds', 'friend=isClassmateOf']]);
   assert.deepEqual(friends(widgetBindings(other)), { Otto: ['Martin'], Martin: ['Otto'] }, 'classmates play at the park; the friends no longer do');
-  // a town without the property the widget requires: it draws nothing, and says so
+  // a world without the property the widget requires: it draws nothing, and says so
   const none = planWith(view({ withClassmate: false }), { bindings: widgetBindings(other) });
   assert.deepEqual(Object.values(none.friends).flat(), []);
   assert.ok(none.inactive.includes('Gathering'));
   assert.equal(none.people.length, 3, 'the rest of the street is drawn');
-  // a town without Person: nobody is a person, everybody is listed as unknown
+  // a world without Person: nobody is a person, everybody is listed as unknown
   const noPerson = view(); noPerson.classes = noPerson.classes.filter((c) => c.id !== 'Person');
   const p = planWith(noPerson, { bindings: widgetBindings(file) });
   assert.ok(p.inactive.includes('Dwelling'));

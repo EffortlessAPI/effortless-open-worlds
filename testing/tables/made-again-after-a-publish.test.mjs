@@ -1,6 +1,6 @@
-// A part of the town's tables that the catalog made for fields the build did not have (a kind of fact somebody added) is made again once the
-// build has run a newer version of its tool (2026-12-19: a fix to rulebook-to-explainer-dag, published and built, reached the build's town and
-// never a town with a kind of fact added, whose explainer had been made once by the old version and was kept for ever). Which version the build
+// A part of the world's tables that the catalog made for fields the build did not have (a kind of fact somebody added) is made again once the
+// build has run a newer version of its tool (2026-12-19: a fix to rulebook-to-explainer-dag, published and built, reached the build's world and
+// never a world with a kind of fact added, whose explainer had been made once by the old version and was kept for ever). Which version the build
 // last ran is the LastUrl the CLI records on the step (effortless.json); a part says it beside the command that made it (.made-by).
 //
 // Run: node --test testing/tables/made-again-after-a-publish.test.mjs
@@ -14,12 +14,12 @@ import { createTablesEngine } from '../../app/lib/tables-engine.mjs';
 const RULEBOOK = 'effortless-rulebook.rulebook.json';
 
 test('the explainer made for other fields is made again when the build has run a newer rulebook-to-explainer-dag', async () => {
-  const project = tempDir('towns-made-again-');
-  const builtText = fs.readFileSync(path.join(PROJECT, 'town-tables', RULEBOOK), 'utf8');
-  fs.mkdirSync(path.join(project, 'town-tables'), { recursive: true });
-  fs.writeFileSync(path.join(project, 'town-tables', RULEBOOK), builtText);
+  const project = tempDir('worlds-made-again-');
+  const builtText = fs.readFileSync(path.join(PROJECT, 'world-tables', RULEBOOK), 'utf8');
+  fs.mkdirSync(path.join(project, 'world-tables'), { recursive: true });
+  fs.writeFileSync(path.join(project, 'world-tables', RULEBOOK), builtText);
   const step = (url) => fs.writeFileSync(path.join(project, 'effortless.json'), JSON.stringify({ ProjectTranspilers: [
-    { Name: 'towntablesexplainerdag', RelativePath: '/town-tables/explainer', CommandLine: 'rulebook-to-explainer-dag -i ../effortless-rulebook.rulebook.json -p languages=all', LastUrl: url },
+    { Name: 'worldtablesexplainerdag', RelativePath: '/world-tables/explainer', CommandLine: 'rulebook-to-explainer-dag -i ../effortless-rulebook.rulebook.json -p languages=all', LastUrl: url },
   ] }));
   step('https://effortless-rulebook-to-explainer-v2026-12-18-1726.example');
   // Other fields than the build's: one field more on the first table.

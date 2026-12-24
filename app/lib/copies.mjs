@@ -1,34 +1,34 @@
-// The town engines the front starts: ONE copy of the site for each person who is signed in (SAAS-PLAN.md; owner, 2026-12-15: "the user themselves
+// The world engines the front starts: ONE copy of the site for each person who is signed in (notes/service-plan.md; owner, 2026-12-15: "the user themselves
 // is what the workload is connected to, and it should start up as soon as they log in ... from that point forward that one engine should be online,
-// and when a town is opened, it should use that online workload. Then - after 30m of inactivity that should shut down").
+// and when a world is opened, it should use that online workload. Then - after 30m of inactivity that should shut down").
 //
-// A copy is the same build of the site, run as a town (RUN_AS=town). It is the PERSON's: started when they sign in (warm), found again from any browser
-// they sign in from (ofPerson), handed one town at a time (lay: the next town replaces the one in it), and closed when nobody has looked at any page of
+// A copy is the same build of the site, run as a world (RUN_AS=world). It is the PERSON's: started when they sign in (warm), found again from any browser
+// they sign in from (ofPerson), handed one world at a time (lay: the next world replaces the one in it), and closed when nobody has looked at any page of
 // the site as that person for a while. This module is the front's side of that and nothing more: it makes the three things only this copy and the front
 // know (a token for the front's own calls, a ticket for the person's browsers, the front's address), has the copy STARTED and STOPPED by two commands it
-// is given, says how far its start has come (status: the steps the copy itself reports), hands it a town, and pulls what is saved and unsaved in it.
+// is given, says how far its start has come (status: the steps the copy itself reports), hands it a world, and pulls what is saved and unsaved in it.
 //
-// Where a copy runs is not decided here. TOWN_COPY_START and TOWN_COPY_STOP name two programs:
-//   start: run with COPY_ID, COPY_PORT, RUN_AS, TOWN_TOKEN, TOWN_TICKET and TOWN_FRONT_ORIGIN in its environment (never on its
+// Where a copy runs is not decided here. WORLD_COPY_START and WORLD_COPY_STOP name two programs:
+//   start: run with COPY_ID, COPY_PORT, RUN_AS, WORLD_TOKEN, WORLD_TICKET and WORLD_FRONT_ORIGIN in its environment (never on its
 //          command line: a token there is read by anybody on the machine). It starts the copy and prints the address the copy
 //          answers at as its last line (http://localhost:<COPY_PORT> for a container on this machine), as soon as the address answers at all: while the
-//          copy is still getting ready it says so ({ booting: true } from /api/health) and reports its steps (GET /api/town/boot).
+//          copy is still getting ready it says so ({ booting: true } from /api/health) and reports its steps (GET /api/world/boot).
 //   stop:  run with COPY_ID in its environment. It stops the copy and whatever it kept.
-// town-copy/start-copy.sh and stop-copy.sh are the two for Docker on this machine; a published site names two that start and
+// world-copy/start-copy.sh and stop-copy.sh are the two for Docker on this machine; a published site names two that start and
 // delete a Control Plane workload. The tests name two that run the app as a process.
 import crypto from 'node:crypto';
 import net from 'node:net';
 import { spawn } from 'node:child_process';
 
-// A copy that has not answered by then did not start: two minutes on this machine; a workload elsewhere pulls its image first (TOWN_COPY_START_LIMIT_MS).
-const START_LIMIT_MS = Number(process.env.TOWN_COPY_START_LIMIT_MS || 120000);
+// A copy that has not answered by then did not start: two minutes on this machine; a workload elsewhere pulls its image first (WORLD_COPY_START_LIMIT_MS).
+const START_LIMIT_MS = Number(process.env.WORLD_COPY_START_LIMIT_MS || 120000);
 const CALL_LIMIT_MS = 60000;           // one call to a copy
-// A start command may say how far the copy has come, before its last line, as `PHASE <name>` (town-copy/cpln/start-copy.mjs does, from what Control Plane
+// A start command may say how far the copy has come, before its last line, as `PHASE <name>` (world-copy/cpln/start-copy.mjs does, from what Control Plane
 // says): `running` (the container is running: the workload is made and its image pulled), `answering` (the container answers inside). After `answering`
 // a fresh workload's web address still waits for its certificate, about this long (measured on Dev, 2026-12-15: answering at 34 s, the address at 83 s),
 // while everything inside the designer gets ready unseen. The steps in between are paced over that wait (owner, 2026-12-15: "Do it by control plane, but
 // showing our friendly names - and time out the last few steps in the address assignment"); the last one is done only when the copy says it is ready.
-const ADDRESS_WAIT_MS = Number(process.env.TOWN_COPY_ADDRESS_WAIT_MS || 40000);      // (twice on Dev: 49 s and 38 s from answering to the address)
+const ADDRESS_WAIT_MS = Number(process.env.WORLD_COPY_ADDRESS_WAIT_MS || 40000);      // (twice on Dev: 49 s and 38 s from answering to the address)
 
 // onLine(line): each line the command prints, as it prints it (a start command says how far it has come: PHASE lines, below).
 function run(command, env, limitMs, onLine = null) {
@@ -66,18 +66,19 @@ const portIsFree = (port) => new Promise((resolve) => {
 
 // start, stop: the two commands. ports: [first, last] this machine may give a copy. idleMs: how long a copy nobody looks at is kept.
 // onClose(copy): called before a copy is stopped for being idle (the front keeps what was saved in it).
-// steps: the ids of the steps a copy of this build reports as it gets ready (server.js BOOT_STEPS), shown as waiting from the start; ground comes first.
-// One thing at a time to a copy (or to the site's own engine, which has a queue too): a town is never laid while another is laid or pulled.
+// steps: the ids of the steps a copy of this build reports as it gets ready (routes/explainer.mjs BOOT_STEPS), shown as waiting from the start; ground comes first.
+// One thing at a time to a copy (or to the site's own engine, which has a queue too): a world is never laid while another is laid or pulled.
 export const inTurn = (copy, fn) => { const next = copy.queue.catch(() => {}).then(fn); copy.queue = next; return next; };
 export function createCopies({ start, stop, ports = [43700, 43799], idleMs = 30 * 60 * 1000, onClose = async () => {}, steps: theirs = [] }) {
-  if (!start || !stop) throw new Error('Copies need the two commands that start and stop one: TOWN_COPY_START and TOWN_COPY_STOP');
+  if (!start || !stop) throw new Error('Copies need the two commands that start and stop one: WORLD_COPY_START and WORLD_COPY_STOP');
   const copies = new Map();          // id -> { id, person, state, steps, error, url, port, token, ticket, front, opened, seen, pulled, of, parked, ready, queue }
+  const closing = new Set();         // copies closeAll is closing
   const reserved = new Set();        // ports given to a copy that is starting (two starts at once never pick the same one)
 
   async function call(copy, method, path, body, limitMs = CALL_LIMIT_MS) {
     const controller = new AbortController(), timer = setTimeout(() => controller.abort(), limitMs);
     try {
-      const res = await fetch(copy.url + path, { method, signal: controller.signal, headers: { 'content-type': 'application/json', 'X-Town-Token': copy.token }, body: body ? JSON.stringify(body) : undefined });
+      const res = await fetch(copy.url + path, { method, signal: controller.signal, headers: { 'content-type': 'application/json', 'X-World-Token': copy.token }, body: body ? JSON.stringify(body) : undefined });
       const json = await res.json();
       if (!res.ok) throw new Error(json.error || `${method} ${path} answered ${res.status}`);
       return json;
@@ -104,7 +105,7 @@ export function createCopies({ start, stop, ports = [43700, 43799], idleMs = 30 
   async function pull(id) {
     const copy = copies.get(id);
     if (!copy || copy.state !== 'ready') throw new Error('That world is not open any more');
-    const answer = await call(copy, 'GET', `/api/town/saved?after=${copy.pulled}`);
+    const answer = await call(copy, 'GET', `/api/world/saved?after=${copy.pulled}`);
     if (answer.saved.length) copy.pulled = Math.max(...answer.saved.map((v) => v.number));
     return answer;
   }
@@ -140,15 +141,15 @@ export function createCopies({ start, stop, ports = [43700, 43799], idleMs = 30 
   async function boot(copy) {
     setStep(copy, 'ground', 'working');
     copy.timers = [];
-    const out = await run(start, { COPY_ID: copy.id, COPY_PORT: String(copy.port), RUN_AS: 'town', TOWN_TOKEN: copy.token, TOWN_TICKET: copy.ticket, TOWN_FRONT_ORIGIN: copy.front }, START_LIMIT_MS, (line) => phase(copy, line));
+    const out = await run(start, { COPY_ID: copy.id, COPY_PORT: String(copy.port), RUN_AS: 'world', WORLD_TOKEN: copy.token, WORLD_TICKET: copy.ticket, WORLD_FRONT_ORIGIN: copy.front }, START_LIMIT_MS, (line) => phase(copy, line));
     copy.url = out.trim().split('\n').filter((l) => !l.startsWith('PHASE ')).pop()?.trim().replace(/\/$/, '') ?? '';
     copy.url = out.trim().split('\n').pop().trim().replace(/\/$/, '');
     if (!/^https?:\/\//.test(copy.url)) throw new Error(`${start} did not say where the copy answers (its last line was ${JSON.stringify(copy.url)})`);
     const began = Date.now();
     // The copy reports its own steps as it goes (the container's Postgres and databases, then each engine and tool, checked by the copy itself).
-    // It is ready when it has checked them all; a tool that is not there is said on its step and does not stop the town.
+    // It is ready when it has checked them all; a tool that is not there is said on its step and does not stop the world.
     for (;;) {
-      const report = await call(copy, 'GET', '/api/town/boot', null, 5000).catch(() => null);
+      const report = await call(copy, 'GET', '/api/world/boot', null, 5000).catch(() => null);
       if (report) {
         // what the copy says is how it went: the paced steps take its states and notes from now on
         copy.reported = true;
@@ -190,7 +191,7 @@ export function createCopies({ start, stop, ports = [43700, 43799], idleMs = 30 
           copy.port = await freePort();
           await boot(copy);
           copy.state = 'ready';
-          copy.seen = Date.now();          // its idle time starts when it is ready: nobody could look at it before (a start can outlast TOWN_COPY_IDLE_MS)
+          copy.seen = Date.now();          // its idle time starts when it is ready: nobody could look at it before (a start can outlast WORLD_COPY_IDLE_MS)
           return copy;
         } catch (e) {
           for (const t of copy.timers ?? []) clearTimeout(t);
@@ -207,21 +208,32 @@ export function createCopies({ start, stop, ports = [43700, 43799], idleMs = 30 
     },
     // How far a copy has come, for the pages: never its token or ticket.
     // offInMs: how long it has left before it is closed for being idle (counted from the last thing its person did: touch), while it is ready.
-    status: (copy) => (copy ? { id: copy.id, state: copy.state, steps: copy.steps.map((x) => ({ ...x })), error: copy.error, of: copy.of ? { town: copy.of.town, number: copy.of.at ?? null } : null, parked: [...copy.parked.keys()], offInMs: copy.state === 'ready' ? Math.max(0, copy.seen + idleMs - Date.now()) : null } : null),
-    // Hands the copy a town, in place of the one it has. town: a rulebook; changes: tables laid over it as unsaved changes (a mix, or the town as it was
-    // left); engine: the engine it runs on; of: what the front remembers about it ({ town, numbers }).
-    // Called inside inTurn(copy, ...), with whatever else must happen in the same turn (keeping and parking the town it replaces).
-    async lay(copy, { town, changes = null, engine = null, of, number = 1, after = 0, catalog = null }) {
-      await call(copy, 'POST', '/api/town', { town, changes, engine, number, after, catalog }, START_LIMIT_MS);
+    status: (copy) => (copy ? { id: copy.id, state: copy.state, steps: copy.steps.map((x) => ({ ...x })), error: copy.error, of: copy.of ? { world: copy.of.world, number: copy.of.at ?? null } : null, parked: [...copy.parked.keys()], offInMs: copy.state === 'ready' ? Math.max(0, copy.seen + idleMs - Date.now()) : null } : null),
+    // Hands the copy a world, in place of the one it has. world: a rulebook; changes: tables laid over it as unsaved changes (a mix, or the world as it was
+    // left); engine: the engine it runs on; of: what the front remembers about it ({ world, numbers }).
+    // Called inside inTurn(copy, ...), with whatever else must happen in the same turn (keeping and parking the world it replaces).
+    async lay(copy, { world, changes = null, engine = null, of, number = 1, after = 0, catalog = null }) {
+      await call(copy, 'POST', '/api/world', { world, changes, engine, number, after, catalog }, START_LIMIT_MS);
       copy.of = of; copy.pulled = 1; copy.seen = Date.now();
       return copy;
     },
     // The copy's rows as they are, when they are not all saved: { current, unsaved, rulebook } (rulebook only when unsaved > 0).
-    now: (copy) => call(copy, 'GET', '/api/town/now'),
+    now: (copy) => call(copy, 'GET', '/api/world/now'),
     inTurn,
     touch(id) { const copy = copies.get(id); if (copy) copy.seen = Date.now(); return !!copy; },
     pull,
     close,
-    async closeAll() { clearInterval(reaper); await Promise.all([...copies.keys()].map((id) => close(id).catch((e) => console.error(e.message)))); },
+    // The site is ending: what was saved in each ready copy is kept first (onClose, as for an idle one), then the copy is stopped.
+    async closeAll() {
+      clearInterval(reaper);
+      await Promise.all([...copies.values()].map(async (copy) => {
+        closing.add(copy.id);
+        if (copy.state === 'ready') try { await inTurn(copy, () => onClose(copy)); } catch (e) { console.error(`copy ${copy.id}: ${e.message}`); }
+        await close(copy.id).catch((e) => console.error(`copy ${copy.id}: ${e.message}`));
+        closing.delete(copy.id);
+      }));
+    },
+    // The copies closeAll has begun on and not finished (what a shutdown that ran out of time says it left).
+    unfinished: () => [...closing],
   };
 }

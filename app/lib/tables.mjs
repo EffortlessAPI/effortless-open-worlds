@@ -1,9 +1,9 @@
-// The town as ordinary tables: written from the live rows by the platform, and taken back as what they say.
+// The world as ordinary tables: written from the live rows by the platform, and taken back as what they say.
 //
 // What is saved is one rulebook, the ontology form (things, properties, axioms, statements). The catalog tool
 // rulebook-to-ontology (its runtime is in the platform, and in app/platform/ on a published site) writes that rulebook
 // as Individuals, a table for each property and the formulas that conclude what the axioms state: the same call as
-// the build step `towntables`, here on the rows as they are now. The way back is the platform's too: the tables are
+// the build step `worldtables`, here on the rows as they are now. The way back is the platform's too: the tables are
 // written as the ontology they state (OWL), which is laid over the live rows the way an OWL file is (lib/owl.mjs),
 // and what their one Reasoning row says (which rules are on, which properties are part of the ontology, each
 // setting) is read by the tool's `reasoning.py said`.
@@ -15,7 +15,7 @@ import path from 'node:path';
 import { ensurePythonPackages } from './engines.mjs';
 
 const RUNTIME = 'rulebook-to-ontology/runtime';
-// As the build step towntables asks for them: no rule concludes a self link, and a switch for each property.
+// As the build step worldtables asks for them: no rule concludes a self link, and a switch for each property.
 const AS_BUILT = ['--reasoning', '--no-self-links', '--property-switches'];
 
 export function createTables({ concepts, owl }) {
@@ -35,9 +35,9 @@ export function createTables({ concepts, owl }) {
     // relationship, which cell holds one value, which class a link's two ends are of. Handed the tables as rulebook text.
     shapes: (text) => concepts.inTemp(async (dir) => {
       await ensurePythonPackages();
-      await concepts.platform(`${RUNTIME}/rulebook_to_ontology.py`, [concepts.put(dir, 'town.json', JSON.parse(text)), dir], { packages: true });
-      const shapes = path.join(dir, 'town.shapes.ttl');
-      if (!fs.existsSync(shapes)) throw new Error('rulebook-to-ontology wrote no SHACL shapes for the town\'s tables');
+      await concepts.platform(`${RUNTIME}/rulebook_to_ontology.py`, [concepts.put(dir, 'world.json', JSON.parse(text)), dir], { packages: true });
+      const shapes = path.join(dir, 'world.shapes.ttl');
+      if (!fs.existsSync(shapes)) throw new Error('rulebook-to-ontology wrote no SHACL shapes for the world\'s tables');
       return fs.readFileSync(shapes, 'utf8');
     }),
 

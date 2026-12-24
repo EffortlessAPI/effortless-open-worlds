@@ -17,17 +17,17 @@
   const FORMS = {
     ontology: { file: '/rulebook/effortless-rulebook.json', live: '/api/rulebook.json' },
     concept: { file: '/concept-rulebook/effortless-open-worlds-concepts.json', live: '/api/concepts/rulebook.json' },
-    // (the town's tables are written from the rows by the platform: `file` is what the build wrote from version 1)
-    tables: { file: '/town-tables/effortless-rulebook.rulebook.json', live: '/api/tables/rulebook.json' },
+    // (the world's tables are written from the rows by the platform: `file` is what the build wrote from version 1)
+    tables: { file: '/world-tables/effortless-rulebook.rulebook.json', live: '/api/tables/rulebook.json' },
   };
   // The header every page wears: the four tabs, Save, the engine, and More for this file's form.
-  const H = window.RulebookAdmin.header({ el: $('app-header'), step: 0, form: FORMS[form] ? form : 'ontology' });
+  const H = window.RulebookAdmin.header({ el: $('app-header'), form: FORMS[form] ? form : 'ontology' });
   let texts = {};
   const T = (key, values) => {
     if (texts[key] == null) throw new Error(`The rulebook has no page text "${key}": the app was started before this page was made, so stop it and start it again (./start.sh)`);
     return values ? texts[key].replace(/\{(\w+)\}/g, (_, k) => values[k]) : texts[key];
   };
-  // The live concept rulebook is computed by the engine the town runs on (the app's own), unless this page's address names one.
+  // The live concept rulebook is computed by the engine the world runs on (the app's own), unless this page's address names one.
   async function api(url) {
     const engineId = new URLSearchParams(location.search).get('backend') || '';
     const res = await fetch(url, { headers: engineId ? { 'X-ERB-Backend': engineId } : {} });
@@ -172,6 +172,6 @@
     $('about').textContent = T(live ? 'jsonfile-about-live' : 'jsonfile-about');
     $('raw').href = src;
     nameKinds(T, texts);
-    show(await (await api(src)).text(), live ? src : src.replace(/^\/(rulebook|concept-rulebook|town-tables)\//, (_, d) => ({ rulebook: 'effortless-rulebook/', 'concept-rulebook': 'concept-rulebook/', 'town-tables': 'town-tables/' })[d]));
+    show(await (await api(src)).text(), live ? src : src.replace(/^\/(rulebook|concept-rulebook|world-tables)\//, (_, d) => ({ rulebook: 'effortless-rulebook/', 'concept-rulebook': 'concept-rulebook/', 'world-tables': 'world-tables/' })[d]));
   })().catch((e) => { console.error(e); $('status').textContent = e.message; $('status').classList.add('bad'); });
 })();

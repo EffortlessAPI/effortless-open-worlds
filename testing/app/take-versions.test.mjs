@@ -1,5 +1,5 @@
 // The versions page after "Just Rules" and "Just Data" went (owner, 2026-12-13: "There is ONLY switch to ... And then we can import facts"):
-// Switch is exactly that version with all its settings, and Pull facts takes only some kinds of facts (test: town-panel). What is left here:
+// Switch is exactly that version with all its settings, and Pull facts takes only some kinds of facts (test: world-panel). What is left here:
 // a row never moves when another version becomes current, and a switch in the line of stops goes back to the street.
 //
 // Run: node --test testing/app/take-versions.test.mjs
@@ -7,13 +7,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { startApp, tempDir, townHub } from '../her-app/lib.mjs';
+import { startApp, tempDir, worldHub } from '../her-app/lib.mjs';
 import { openPage } from './browser.mjs';
 
 const PORT = 43253;
 const env = () => {
-  const dir = tempDir('towns-take-'), file = path.join(dir, path.basename(townHub()));
-  fs.copyFileSync(townHub(), file);
+  const dir = tempDir('worlds-take-'), file = path.join(dir, path.basename(worldHub()));
+  fs.copyFileSync(worldHub(), file);
   return { RULEBOOK_PATH: file };
 };
 const facts = async (app) => (await app.api('GET', '/api/rows')).Statements.filter((r) => r.IsStated).map((r) => r.StatementId).sort();
@@ -24,44 +24,41 @@ const take = (app, n, part) => app.api('POST', `/api/versions/${n}/take/${part}`
 // Every row is as tall and as wide whichever version is current, so switching moves no row (owner, 2026-12-11: "the version
 // height should be constant so that when 'current' at the top becomes a Switch To button, the version 1 doesn't immediately
 // scroll up"). The current row holds the same buttons, unseen, and "current" sits where its Switch would be.
-test('switching versions moves no row of the versions page: every row holds the same buttons in the same places', async () => {
+test('every row of the versions page is as tall, and the current row holds the same buttons in the same places, unseen', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
-  const page = await openPage(`http://127.0.0.1:${PORT}/v1/versions.html`);
+  const page = await openPage(`http://127.0.0.1:${PORT}/versions.html`);
   const geometry = `[...document.querySelectorAll('#list tr')].map((tr) => { const r = tr.getBoundingClientRect(); return [tr.querySelector('td').textContent, Math.round(r.top), Math.round(r.height)]; })`;
   try {
     await page.size(1300, 900);
     await app.api('POST', '/api/facts', { subject: 'Dax', property: 'isFriendOf', object: 'Tessa' });
-    await app.api('POST', '/api/town-admin/save', { name: 'Tessa is a friend of Dax' });
+    await app.api('POST', '/api/world-admin/save', { name: 'Tessa is a friend of Dax' });
     await app.api('POST', '/api/facts', { subject: 'Tessa', property: 'isFriendOf', object: 'Otto' });
-    await app.api('POST', '/api/town-admin/save', { name: 'Tessa is a friend of Otto as well' });
-    await page.run('location.reload()');
+    await app.api('POST', '/api/world-admin/save', { name: 'Tessa is a friend of Otto as well' });
+    await page.reload();
     await page.until(`document.querySelectorAll('#list tr').length === 3 && document.querySelector('#list tr.here td').textContent === 'v3'`, 'three versions, at v3');
     await new Promise((r) => setTimeout(r, 1500));   // (the header finishes drawing its line under the page: measured before that, the rows were 36 px higher than after the switch)
     const before = await page.run(geometry);
     assert.equal(new Set(before.map((r) => r[2])).size, 1, `every row is as tall: ${JSON.stringify(before)}`);
     assert.ok(await page.run(`(() => { const m = document.querySelector('tr.here .here-mark').getBoundingClientRect(), b = document.querySelector('tr.here .here-slot .held').getBoundingClientRect(); return Math.abs(m.x - b.x) < 1 && Math.abs(m.width - b.width) < 1; })()`), '"current" sits where Switch is on the other rows');
     assert.ok(await page.run(`[...document.querySelectorAll('tr.here .held')].every((b) => getComputedStyle(b).visibility === 'hidden' && b.disabled)`), 'the held buttons are unseen and do nothing');
-    await page.run(`document.querySelector('[data-switch="1"]').click()`);
-    await page.until(`document.querySelector('#list tr.here td')?.textContent === 'v1'`, 'at version 1');
-    await new Promise((r) => setTimeout(r, 400));
-    assert.deepEqual(await page.run(geometry), before, 'no row moved and none changed size');
-    assert.match(await page.run(`document.getElementById('current').textContent`), /version 1\b/, 'the line above the list says where the rows are');
+    // (Since 2026-12-22 there is one app: a Switch always goes to the version's first view, the next test, so the page is never
+    // seen after a switch. What is held here is that the rows are one height and the current row keeps its buttons' places.)
   } finally { await page.close(); app.stop(); }
 });
 
-// Changing to a version goes back to the street (owner, 2026-12-13): in the line of stops a Switch ends on the first stop, where the town is as that version says it.
-// Since 2026-12-20 that is the world's first view, at its id (the tests' town's is Street).
+// Changing to a version goes back to the street (owner, 2026-12-13): in the line of stops a Switch ends on the first stop, where the world is as that version says it.
+// Since 2026-12-20 that is the world's first view, at its id (the tests' world's is Street).
 test('switching to a version in the line of stops goes back to the street, on that version', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT + 7, env: env() });
   const page = await openPage(`http://127.0.0.1:${PORT + 7}/versions.html`);
   try {
     await page.size(1300, 900);
     await app.api('POST', '/api/facts', { subject: 'Dax', property: 'isFriendOf', object: 'Tessa' });
-    await app.api('POST', '/api/town-admin/save', { name: 'Tessa is a friend of Dax' });
-    await page.run('location.reload()');
+    await app.api('POST', '/api/world-admin/save', { name: 'Tessa is a friend of Dax' });
+    await page.reload();
     await page.until(`document.querySelectorAll('#list tr').length === 2 && document.querySelector('#list tr.here td').textContent === 'v2'`, 'two versions, at v2');
     await page.run(`document.querySelector('[data-switch="1"]').click()`);
-    await page.until(`location.pathname === '/v2/' && new URLSearchParams(location.search).get('stop') === 'Street'`, 'the street');
+    await page.until(`location.pathname === '/' && new URLSearchParams(location.search).get('stop') === 'Street'`, 'the street');
     assert.equal(Number((await app.api('GET', '/api/versions')).current), 1, 'and the rows are at version 1');
   } finally { await page.close(); app.stop(); }
 });

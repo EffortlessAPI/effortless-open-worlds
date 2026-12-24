@@ -1,0 +1,114 @@
+# OWL, HermiT, Excel, LinkML, and the two forms
+
+> Working notes moved out of `CLAUDE.md` on 2026-12-22, word for word. Each paragraph is dated and says how a thing came to
+> be on that date; later paragraphs correct earlier ones. Where a note and `CLAUDE.md` differ, `CLAUDE.md` is how it is now.
+
+## The ontology as real OWL, and HermiT's reading of it (2026-12-01)
+
+Three engines agreeing proves three compilers faithful to one set of formulas, not that the formulas are right.
+So the ontology is also written as the OWL an ontologist opens, and a reasoner that knows nothing of this project
+is asked the same questions.
+
+- **One writer and reader, the platform's**: `orchestration/ontology_owl.py` (`to_owl`, `from_owl`; the tools
+  `oss-ontology-rulebook-to-owl` and `oss-owl-to-ontology-rulebook`). `app/lib/owl.mjs` hands it the live rows with
+  the request's engine's `IsInEffect`, the way `concepts.mjs` hands the mapping its rows, and an import ends in
+  `concepts.load` (`ws.replaceAll` and `syncCandidates`): one store. Never write Turtle in the app, and never parse it there.
+- **Three places hold the same file**: `ontology/effortless-rulebook.ttl` (the build step `ontologytoowl`),
+  `docs/ns/towns/towns.ttl` beside `index.html` (what answers at the ontology's namespace IRI, served by
+  GitHub Pages: `python3 tools/publish-namespace.py` after a build that changed a thing, property, axiom, link or
+  stated fact), and the app's download from the live rows. `testing/app/owl.test.mjs` fails when the first two are
+  not the export of the committed rulebook.
+- **Every term is in this ontology's own namespace** (`__meta__` `model_namespace`), a reader's own included. `VocabularyLinks`
+  Relation `is` still says a term IS an outside term, for a town that brings one; version 1 has no such row.
+- **The import is the whole ontology**: what the file does not name goes, and what the model cannot hold refuses
+  the whole file. It arrives as unsaved changes, like an Excel import, so it can be reviewed and discarded.
+- **Ask HermiT** (`POST /api/owl/check`, `orchestration/owl_reasoner.py`): the export with only the axioms of the
+  rules that are on (`to_owl(switched=True)`), reasoned by HermiT through ROBOT in Docker (the harness's own
+  runner), held against the engine's `Statements.Holds`. HermiT is the answer key, never an engine: nothing it
+  says goes into the rows. Its words are `owl-check-*` in `PageTexts`. The comparison applies no rule: a fact that
+  may follow from a self link is listed as that, and `testing/app/owl-reasoner.test.mjs` proves it by stating
+  those links here and asking again.
+- **Where there is no Docker (a published site) HermiT runs as a Java process** (2026-12-07): the runner
+  (`take-test.py`, `_robot`) fetches a private JRE (Temurin 17, from Adoptium) and the pinned `robot.jar` (v1.9.11,
+  sha256 checked) once into `towns-robot/` of the temporary folder and runs ROBOT on it; the first Ask HermiT
+  there takes the download. Docker stays the way wherever it is installed with the image (`ROBOT_FORCE_LOCAL=1` takes
+  the Java one, for a test). It needs the stage to reach github.com and api.adoptium.net.
+- `node --test testing/app/owl.test.mjs` (the file out and back in) and `node --test testing/app/owl-reasoner.test.mjs`
+  (random towns, every rule, axioms the seed lacks; a few minutes; skipped with the reason when HermiT is not
+  there). `python3 ../../scripts/tests/test_ontology_owl.py` and `test_owl_reasoner.py` hold the platform's side.
+
+## Each form out to a file format and back: Excel and LinkML (2026-12-06)
+
+`FORMS` in `app/routes/formats.mjs` is the one description of each form a catalog tool is handed (the ontology form, the
+concept form, the town's model): `rulebook(engine)` is its live rows as a rulebook, `take(...)` loads a rulebook a
+tool wrote back, the form's own way, as unsaved changes. Every format's routes are made from it in one loop. Until
+this date the Excel export and import were written out three times, once per form.
+
+- **Excel**: `rulebook-to-xlsx` and `xlsx-to-rulebook`. **LinkML**: `rulebook-to-linkml` (the form as a LinkML
+  schema and its rows as LinkML data, two downloads of one job: `?file=schema|data`) and `linkml-to-rulebook`
+  (handed LinkML data and the live rulebook: the data is the whole data, laid in place of the rows). The mapping is
+  the catalog tool's (Versioned-Stable-SSoTme-Tools, `tools/effortless/rulebook-to-linkml`, held there to LinkML's
+  own validator): never read or write LinkML in the app.
+- **A new format is two tools named in that loop**, with its words in `PageTexts` (`linkml-*`; the model's own two
+  are `imported-linkml` and `import-stale-linkml` in the town's `PageTexts`) and a `RulebookTools` row for each
+  form. Never add a format's routes to one form by hand.
+- **A formula is carried, never translated**: LinkML has no lookup across classes and no aggregation, so each
+  derived field is an attribute with `erb:formula` and `erb:fieldType`. Do not ask the tool for `equals_expression`:
+  a formula translated in part would be a fourth engine that nothing grades.
+- `linkml/` (and `town-model/linkml/`) is the build step `rulebooktolinkml`: the schema alone
+  (`-p data=none`), a build output.
+- `node --test testing/app/linkml.test.mjs` holds the three forms and the header's controls.
+
+## This rulebook is also the definition of the ontology form
+
+`orchestration/ontology_form.py` (the tools `oss-rulebook-to-ontology-rulebook` and `oss-ontology-rulebook-to-rulebook`)
+reads the model tables here (`Graphs`, `Rules`, `FiringKinds`, `Things`, `Portraits`, `PortraitAliases`, `Properties`,
+`PropertyAxioms`, `Statements`, `Firings`, `DisjointChecks`) as the shape any rulebook is written into. After changing
+any of their fields, run `python3 ../../scripts/tests/test_ontology_form.py` from here. `Vocabularies` and `VocabularyLinks` are
+not concepts: the mapping keeps them as the base has them, less the links of a thing or property that is gone.
+
+## The concept form is a view of the same rows, never a second store
+
+`/concepts.html` shows the live rows as their concept rulebook (a table of individuals, a
+table per class, a table or a column per property, `ERBTables` and `ERBFields`) and edits
+them there. See "Two forms of one rulebook" in the README.
+
+- **The mapping is the platform's.** `orchestration/ontology_form.py` decides what a
+  concept table is, makes a class's and a property's table (`edit_concepts`), and turns a
+  concept rulebook back into ontology rows (`inject` over a base). `app/lib/concepts.mjs`
+  hands it the live rows and loads the answer; `app/public/concepts.js` sends the mapping's
+  own edits (`{ op: 'addClass' | 'addProperty' | 'addColumn' | 'retarget' | 'patch' | ... }`).
+  Never decide in the app what a table is, and never shape a concept table there.
+- **Nothing is computed for it.** The mapping needs which facts are in effect and the next
+  numbers a new fact takes. `concepts.mjs` reads `Statements.IsInEffect` and the `Graphs`
+  next numbers from the request's engine and hands them over.
+- **One store.** A concept edit ends in `ws.replaceAll` and `syncCandidates`, like an Excel
+  import. Do not keep a concept document in the server between requests.
+- **Vocabulary is tables and rows.** What structure cannot say goes in `ERBTables` and
+  `ERBFields`; `__meta__` says only which form the document is in.
+- **`ERBTables` and `ERBFields` are the platform's Schema module** (one row per table, one
+  per field, the module's own columns first), with the ontology's attributes as further
+  columns. Rows about other tables and fields are the mirror; the mapping reads only the rows
+  of classes, properties and property columns.
+- **The concept rulebook is also a file**, `concept-rulebook/effortless-open-worlds-concepts.json`:
+  a build output (the `concept-rulebook` step runs `scripts/extract-concept-rulebook.py`): the
+  concept form of version 1, which Make v1 also writes (Save never does). An editor's Save of it
+  that the app takes in is the next version, in the database; `conceptFileVersion` in `app/core/state.mjs`
+  is the version the file is the form of. Never edit it by hand as if it were the hub: an edit there counts only
+  when the app takes the file in (by itself after its rulebook editor's Save, see Rules; or
+  `POST /api/concepts/load-file`). A test fails when the
+  committed file no longer matches the hub; run the step again.
+- **Its rulebook editor** is a second container on ports 43621 (API), 43622 (UI), 43623
+  (Postgres), generated into `concept-rulebook/` like the first one in `effortless-rulebook/`.
+  The concept form's link starts it (`./start.sh --concept-editor` by hand).
+- **Both forms have the same tools, each made from its own rulebook.** A `RulebookTools` row
+  says which form it is about (`Form`: `ontology` or `concept`); `GET /api/tools?form=` gives
+  one form's list and `toolList` (in `admin-shared.js`) draws it in the header's More menu. The
+  concept rulebook's documentation and explainer are build steps on the concept file
+  (`conceptrulebooktorulespeak`, `conceptrulebooktoexplainerdag`, `conceptexplainertypescript`,
+  after `concept-rulebook`), served under `/concept-rulebook/`. A tool added for one form is
+  added for the other: a test fails when the two lists differ by name, or when a listed link
+  does not answer.
+- Its wording is `concepts-*` in `PageTexts`. `node --test testing/app/concepts.test.mjs`
+  covers it on each engine, through Excel and through the file;
+  `python3 ../../scripts/tests/test_ontology_form.py` covers the mapping.

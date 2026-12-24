@@ -1,0 +1,151 @@
+@import url('../street/scene/card.css');        /* one individual's card, shared with the Street */
+@import url('../street/widgets/unknowns.css');  /* the list of what is not drawn (the Unknowns widget) */
+@import url('../street/widgets/links.css');     /* the links drawn on hover (the LinksOnHover widget) */
+:root { color-scheme: light; --ink: #1c2a3a; --quiet: #5b6b7d; --line: #cdd8e3; --panel: #fff; --accent: #4b32c3; --gold: #f2b01e; font: 15px/1.45 Figtree, system-ui, sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 12px 16px 24px; background: #eef1f6; color: var(--ink); }
+h1 { margin: 0; font-size: 1.35rem; }
+.lede { margin: 4px 0 10px; color: var(--quiet); max-width: 80ch; }
+.note { margin: 0 0 8px; padding: 8px 12px; border-radius: 10px; background: #fff3c4; color: #6b4e00; max-width: 80ch; }
+.note[hidden] { display: none; }
+#message { min-height: 1.3em; margin: 0; color: #a8201a; }
+.scene { position: relative; }
+#hall { width: 100%; height: auto; display: block; border-radius: 14px; border: 1px solid var(--line); background: #cfe6fa; user-select: none; touch-action: none; }
+
+/* What is not drawn: the Unknowns widget's list, at the left over the sky (the board stands at the right). */
+.hall-carried { top: 6px; bottom: auto; right: auto; left: 6px; width: 136px; }   /* on the pavement between the café and the fountain: the sky over the notices board is too small for it */
+.hall-carried .carried-kind { display: flex; justify-content: space-between; gap: 6px; padding: 2px 4px; font-size: 11.5px; color: #3c4a58; }
+.hall-carried .carried-kind b { color: #8a96a3; font-weight: 600; }
+.hall-carried #carried-things[hidden] + #carried-kinds h3 { margin-top: 0; padding-top: 0; border-top: 0; }
+
+/* The capitol. */
+.frieze { font: 900 17px Figtree, system-ui, sans-serif; letter-spacing: 5px; fill: #5d5548; text-anchor: middle; }
+.flag { transform-box: fill-box; transform-origin: 0 50%; animation: flag 1.6s ease-in-out infinite alternate; }
+@keyframes flag { from { transform: skewY(-4deg) scaleX(0.94); } to { transform: skewY(4deg) scaleX(1.02); } }
+.clock-face { fill: #fffdf5; stroke: #5d5548; stroke-width: 2.4; }
+.clock-hand { stroke: #1c2a3a; stroke-linecap: round; }
+.plate text, .seat-plate text { font: 700 8.5px Figtree, system-ui, sans-serif; fill: #fff7e6; text-anchor: middle; }
+.chamber-words { font: 800 10px Figtree, system-ui, sans-serif; letter-spacing: 3px; fill: #8a6d3b; text-anchor: middle; }
+.gavel { transform-box: view-box; }
+
+/* The results board. */
+.board-title { font: 900 16px Figtree, system-ui, sans-serif; letter-spacing: 3px; fill: #fff; text-anchor: middle; }
+.board-name { font: 800 13px Figtree, system-ui, sans-serif; fill: #f4f6f8; }
+.board-count { font: 900 24px ui-monospace, Menlo, monospace; fill: #ffd84a; text-anchor: end; }
+.board-count.unknown { fill: #8a96a3; font-size: 14px; }
+.board-bar { transition: width 0.8s cubic-bezier(.3,1.4,.5,1); }
+.board-row.drop .row-bg { fill: rgb(255 216 74 / 0.35); stroke: #ffd84a; stroke-width: 3; stroke-dasharray: 8 5; }
+.board-votes-from { font: 700 13px Figtree, system-ui, sans-serif; fill: #b9c8d8; text-anchor: start; }
+.board-votes { font: 800 17px Figtree, system-ui, sans-serif; fill: #e8eef5; text-anchor: start; }
+.board-tag text { font: 900 15px Figtree, system-ui, sans-serif; letter-spacing: 2px; text-anchor: middle; }
+.board-tag.leading rect { fill: #2fb57a; stroke: #14684a; stroke-width: 2; } .board-tag.leading text { fill: #04301f; }
+.board-tag.tied rect { fill: #b9c4d0; stroke: #5b6b7d; stroke-width: 2; } .board-tag.tied text { fill: #1c2a3a; }
+.board-tag.lost rect { fill: #7a2b2b; stroke: #ff8f8f; stroke-width: 2; } .board-tag.lost text { fill: #ffd2d2; }
+.board-row.lost .board-bar { opacity: 0.5; } .board-row.lost .board-name { fill: #aab4bf; }
+.board-row.leading .board-bar { filter: drop-shadow(0 0 4px #2fb57a); }
+.board-polls { font: 800 14px Figtree, system-ui, sans-serif; letter-spacing: 1px; fill: #ffd84a; text-anchor: middle; }
+.board-polls .board-polls-digits { font: 900 28px ui-monospace, Menlo, monospace; letter-spacing: 0; }
+.board-polls.closed { fill: #ff8f8f; font-size: 22px; }
+.elected-ribbon rect { fill: #f2b01e; stroke: #8a5a06; stroke-width: 2; }
+.elected-ribbon text { font: 900 16px Figtree, system-ui, sans-serif; letter-spacing: 2px; fill: #5a3a06; text-anchor: middle; }
+.elected-ribbon { animation: pulse 1.4s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 50%; }
+@keyframes pulse { from { transform: scale(1); } to { transform: scale(1.08); } }
+.confetti { animation: confetti 2.6s linear infinite; }
+@keyframes confetti { 0% { transform: translate(0, -10px) rotate(0); opacity: 0; } 10% { opacity: 1; } 100% { transform: translate(14px, 70px) rotate(420deg); opacity: 0; } }
+.plus-one { font: 900 18px Figtree, system-ui, sans-serif; fill: #ffd84a; paint-order: stroke; stroke: #1c2a3a; stroke-width: 3px; }
+
+/* The notices: a cork board with each regulation pinned to it, and each business's window. */
+.notice-title { font: 900 14px Figtree, system-ui, sans-serif; letter-spacing: 3px; fill: #fff7e6; text-anchor: middle; }
+.notice-head { font: 800 11px Figtree, system-ui, sans-serif; fill: #1c2a3a; }
+.notice-body { font: 600 9.5px Figtree, system-ui, sans-serif; fill: #3c4a58; }
+.notice-where { font: italic 600 9px Figtree, system-ui, sans-serif; fill: #5b6b7d; }
+/* a notice that has the board to itself is set in letters that read from across the square */
+.notice.big .notice-head { font-size: 26px; }
+.notice.big .notice-body { font-size: 20px; font-weight: 700; fill: #1c2a3a; }
+.notice.big .notice-where { font-size: 15px; }
+.notice.failed .notice-body, .notice.failed .notice-head { text-decoration: line-through; text-decoration-thickness: 2px; fill: #8a96a3; }
+.notice.failed rect:first-of-type { fill: #f1ece0; }
+.stamp rect { fill: none; stroke-width: 2.4; }
+.stamp text { font: 900 10.5px Figtree, system-ui, sans-serif; letter-spacing: 1px; text-anchor: middle; }
+.stamp.in-force rect { stroke: #1f8a4c; } .stamp.in-force text { fill: #1f8a4c; }
+.stamp.pending rect { stroke: #c27a06; stroke-dasharray: 4 2; } .stamp.pending text { fill: #c27a06; }
+.stamp.passed rect { stroke: #c27a06; } .stamp.passed text { fill: #c27a06; }
+.stamp.draft rect { stroke: #8a96a3; stroke-dasharray: 4 3; } .stamp.draft text { fill: #8a96a3; }
+.stamp.failed rect { stroke: #c0392b; stroke-width: 3; } .stamp.failed text { fill: #c0392b; }
+.stamp.failed { animation: stamp 0.5s cubic-bezier(.2,1.6,.4,1) 1; transform-box: fill-box; transform-origin: 50% 50%; }
+.stamp.passed, .stamp.in-force { animation: stamp 0.5s cubic-bezier(.2,1.6,.4,1) 1; transform-box: fill-box; transform-origin: 50% 50%; }
+@keyframes stamp { from { transform: scale(2.2) rotate(-14deg); opacity: 0; } to { transform: scale(1) rotate(-8deg); opacity: 1; } }
+.shop-sign text { font: 900 13px Figtree, system-ui, sans-serif; fill: #fff; text-anchor: middle; letter-spacing: 0.5px; }
+.shop-kind { font: 700 9px Figtree, system-ui, sans-serif; fill: #fff7e6; text-anchor: middle; letter-spacing: 2px; }
+.ward-banner text { font: 900 13px Figtree, system-ui, sans-serif; fill: #fff; text-anchor: middle; letter-spacing: 0.5px; }
+.ward-banner .sub { font: 700 9.5px Figtree, system-ui, sans-serif; fill: #fdf2d0; }
+.ward-banner .sub.none { fill: #ffd2d2; font-style: italic; }
+.ward-banner .cloth { transform-box: fill-box; transform-origin: 50% 0; animation: sway 3s ease-in-out infinite alternate; }
+@keyframes sway { from { transform: rotate(-1.5deg); } to { transform: rotate(1.5deg); } }
+.water { fill: none; stroke: #7cc4f2; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 6 8; animation: water 0.9s linear infinite; }
+@keyframes water { to { stroke-dashoffset: -28; } }
+.ballot-words { font: 900 9px Figtree, system-ui, sans-serif; letter-spacing: 1.5px; fill: #fff; text-anchor: middle; }
+.ballot-paper { fill: #fffdf5; stroke: #1c2a3a; stroke-width: 1; }
+
+/* The polls' plaque by the ballot box, the world square's clock on its post. */
+.polls rect { fill: #16202c; stroke: #ffd84a; stroke-width: 2.5; }
+.polls text { font: 900 13px Figtree, system-ui, sans-serif; letter-spacing: 1px; fill: #ffd84a; text-anchor: middle; }
+.polls text.polls-digits { font: 900 26px ui-monospace, Menlo, monospace; letter-spacing: 0; fill: #fff; }
+.polls .polls-sub { font-size: 9px; fill: #cdd8e3; }
+.polls.closed rect { stroke: #ff6b6b; } .polls.closed text { fill: #ff8f8f; }
+.slot-shut { fill: #ff6b6b; }
+.square-clock .clock-hand { stroke: #1c2a3a; }
+.square-clock .digital { font: 900 15px ui-monospace, Menlo, monospace; fill: #ffd84a; text-anchor: middle; }
+
+/* The people: the Street's look, a big head on a small body. */
+.person { cursor: grab; }
+.person.dragging { cursor: grabbing; pointer-events: none; filter: drop-shadow(0 8px 8px rgb(0 0 0 / 0.35)); }
+.person .ring { fill: #fff; stroke: #1c2a3a; stroke-width: 2; }
+.person .initial { font: 700 14px Figtree, system-ui, sans-serif; fill: #1c2a3a; text-anchor: middle; }
+.person .name { font: 800 10.5px Figtree, system-ui, sans-serif; fill: #1c2a3a; text-anchor: middle; paint-order: stroke; stroke: #ffffffdd; stroke-width: 3.5px; stroke-linejoin: round; }
+.person .rep { font: 700 8.5px Figtree, system-ui, sans-serif; fill: #4b32c3; text-anchor: middle; paint-order: stroke; stroke: #ffffffdd; stroke-width: 3px; }
+.person.related .ring, .person.picked .ring { stroke: var(--accent); stroke-width: 4; }
+.person.drop .ring { stroke: #f2b01e; stroke-width: 6; stroke-dasharray: 5 3; }
+.person .medal { opacity: 0; }
+.person.elected .medal { opacity: 1; }
+.person.chamber .name { font-size: 10px; stroke: #ffe9b8; }
+.drop-hint { font: 800 12px Figtree, system-ui, sans-serif; fill: #1c2a3a; paint-order: stroke; stroke: #fff; stroke-width: 4px; }
+
+/* Pointing at a thing: everything it is not linked to steps back (the links widget marks them). */
+.thing.stepback { opacity: 0.35; }
+.static-thing { cursor: pointer; }
+
+/* Inside a stop's left frame: no heading, the hall fills the frame. */
+html.in-frame body { padding: 0; background: #fff; }
+html.in-frame header { padding: 4px 12px; }
+html.in-frame header h1, html.in-frame .lede { display: none; }
+html.in-frame #hall { border: 0; border-radius: 0; max-height: calc(100vh - 14px); }   /* (the whole picture fits the frame, however wide the frame is: a maximized hall is not cut off at the foot) */
+html.in-frame #message:empty { display: none; }
+@media (prefers-reduced-motion: reduce) { .flag, .elected-ribbon, .confetti, .water, .ward-banner .cloth, .stamp.passed, .stamp.in-force { animation: none; } }
+
+/* a ward a thing is carried over: its banner and its ground light up */
+.ward-banner.drop .cloth path { stroke: #ffd84a; stroke-width: 4; stroke-dasharray: 6 4; }
+.ward-ground.drop { opacity: 0.22; }
+.business.carried-away { pointer-events: none; filter: drop-shadow(0 8px 8px rgb(0 0 0 / 0.35)); }
+
+/* the world says it contradicts itself (a Ward that is also a Person, say): red, dashed, where it stands */
+.thing.clash { filter: drop-shadow(0 0 3px #d62f2f) drop-shadow(0 0 7px #d62f2f); }
+.thing.clash path, .thing.clash rect { stroke: #d62f2f; stroke-dasharray: 5 3; }
+
+/* the celebration of whoever is elected: fireworks over them and over their row, stars about their head */
+.firework .fw-burst { transform-box: fill-box; transform-origin: 50% 50%; animation: firework 1.9s ease-out infinite; animation-delay: var(--fw-delay, 0s); }
+@keyframes firework { 0% { transform: scale(0.08); opacity: 1; } 55% { opacity: 1; } 100% { transform: scale(1.25); opacity: 0; } }
+.star-twinkle { transform-box: fill-box; transform-origin: 50% 50%; animation: twinkle 1.1s ease-in-out infinite alternate; }
+@keyframes twinkle { from { opacity: 0.55; filter: none; } to { opacity: 1; filter: drop-shadow(0 0 4px #ffd84a); } }
+#layer-party { pointer-events: none; }
+
+/* the sidewalk at a business: little people at round tables */
+.sitter { animation: sit 1.6s ease-in-out infinite alternate; }
+@keyframes sit { from { transform: translateY(0); } to { transform: translateY(-1.6px); } }
+.sidewalk .steam { animation: steam 2.4s ease-in-out infinite; }
+@keyframes steam { 0% { opacity: 0; transform: translateY(2px); } 50% { opacity: 0.9; } 100% { opacity: 0; transform: translateY(-5px); } }
+@media (prefers-reduced-motion: reduce) { .firework .fw-burst, .star-twinkle, .sitter, .sidewalk .steam { animation: none; } }
+
+/* the glass of the elected: shown only for them, its bubbles rising */
+.person .glass { display: none; } .person.elected .glass { display: inline; }
+.person .glass .bubble { animation: bubble 1s linear infinite; } @keyframes bubble { from { transform: translateY(5px); opacity: 1; } to { transform: translateY(-3px); opacity: 0; } }

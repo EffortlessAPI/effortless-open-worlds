@@ -51,7 +51,7 @@ def project_dir_of_build(start: Path) -> Path:
     """The project folder holding the effortless.json of the build running in
     `start`: the nearest folder at or above `start` that has an effortless.json,
     inside a project directly under an area. A project can hold a project of its
-    own (as the towns project's town model was until 2026-12-18); its build is the inner one. A
+    own (as the worlds project's world model was until 2026-12-18); its build is the inner one. A
     build's `-exec` step takes no arguments, so this is how it knows its project."""
     start = start.resolve()
     if not any(d.parent.name in AREAS and d.parent.parent == REPO_ROOT for d in (start, *start.parents)):
@@ -301,7 +301,7 @@ def postgres_output_dir(domain_dir: Path) -> Path | None:
 
 def project_dir_named(slug: str) -> Path:
     """The project folder for a slug: ERB_DOMAIN_DIR when the caller set it and it is that project's folder (a
-    project inside a project, as the towns project's town model was until 2026-12-18, is not directly under an area),
+    project inside a project, as the worlds project's world model was until 2026-12-18, is not directly under an area),
     otherwise find_domain_dir. The same rule as test-orchestrator's _find_domain_dir."""
     explicit = os.environ.get("ERB_DOMAIN_DIR", "").strip()
     if explicit:
@@ -356,7 +356,7 @@ def _psql_value(url: str, sql: str) -> str:
 
 def _pg_dump_for(url: str) -> str:
     """A pg_dump of the server's own major version: an older one refuses to read it
-    (2026-12-15: two towns and eight saved versions were lost that way)."""
+    (2026-12-15: two worlds and eight saved versions were lost that way)."""
     server = int(_psql_value(url, "SHOW server_version_num")) // 10000
     candidates = [shutil_which("pg_dump"), f"/Applications/Postgres.app/Contents/Versions/{server}/bin/pg_dump",
                   "/Applications/Postgres.app/Contents/Versions/latest/bin/pg_dump"]

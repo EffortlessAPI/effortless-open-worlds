@@ -1,7 +1,7 @@
 <!doctype html>
 <!-- A visualizer hosted OUTSIDE the platform, as small as one can be (testing/app/hosted-visualizer.test.mjs serves it from a site of its own): it lists the
-     links that hold in the world it is shown, and states one. Its only connection to the town is the stop page that frames it, through the bridge
-     (the platform's /v2/bridge.js, loaded from the address the stop hands it as ?platform=). It never calls the platform's API.
+     links that hold in the world it is shown, and states one. Its only connection to the world is the stop page that frames it, through the bridge
+     (the platform's /bridge.js, loaded from the address the stop hands it as ?platform=). It never calls the platform's API.
      A real one would load the bridge from the one platform it is made for, not from whatever ?platform= says. -->
 <html lang="en">
 <head>
@@ -26,19 +26,19 @@
   (function () {
     const $ = (id) => document.getElementById(id);
     // What the page has been handed, for whoever looks (the test reads it).
-    window.hosted = { towns: 0, links: [], said: null };
+    window.hosted = { worlds: 0, links: [], said: null };
     const platform = new URLSearchParams(location.search).get('platform');
-    if (!platform) { $('status').textContent = 'No platform: this page is shown by a stop of a town on the platform.'; return; }
+    if (!platform) { $('status').textContent = 'No platform: this page is shown by a stop of a world on the platform.'; return; }
     const script = document.createElement('script');
-    script.src = new URL('/v2/bridge.js', platform).href;
+    script.src = new URL('/bridge.js', platform).href;
     script.onload = () => {
-      const bridge = window.TownBridge.connect({
-        onTown(town) {
-          window.hosted.towns += 1;
-          window.hosted.links = town.links.map((l) => `${l.subject} ${l.property} ${l.object}`);
-          $('status').textContent = `${town.individuals.length} individuals, ${town.links.length} links (handed ${window.hosted.towns} times)`;
+      const bridge = window.WorldBridge.connect({
+        onWorld(world) {
+          window.hosted.worlds += 1;
+          window.hosted.links = world.links.map((l) => `${l.subject} ${l.property} ${l.object}`);
+          $('status').textContent = `${world.individuals.length} individuals, ${world.links.length} links (handed ${window.hosted.worlds} times)`;
           $('links').innerHTML = '';
-          for (const l of town.links) {
+          for (const l of world.links) {
             const li = document.createElement('li');
             li.textContent = `${l.subject} ${l.property} ${l.object}`;
             if (!l.stated) li.className = 'concluded';

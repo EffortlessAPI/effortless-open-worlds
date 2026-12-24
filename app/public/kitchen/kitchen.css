@@ -1,0 +1,200 @@
+@import url('../street/scene/card.css');        /* one individual's card, shared with the Street */
+@import url('../street/widgets/unknowns.css');  /* the list of what is not drawn (the Unknowns widget) */
+@import url('../street/widgets/links.css');     /* the links drawn on hover (the LinksOnHover widget) */
+:root { color-scheme: light; --ink: #1c2a3a; --quiet: #5b6b7d; --line: #cdd8e3; --panel: #fff; --accent: #4b32c3; --risk: #d7263d; --warn: #e0a010; font: 15px/1.45 Figtree, system-ui, sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 12px 16px 24px; background: #f6efe4; color: var(--ink); }
+h1 { margin: 0; font-size: 1.35rem; }
+.lede { margin: 4px 0 10px; color: var(--quiet); max-width: 90ch; }
+.note { margin: 0 0 8px; padding: 8px 12px; border-radius: 10px; background: #fff3c4; color: #6b4e00; max-width: 80ch; }
+.note[hidden], .late[hidden] { display: none; }
+.late { position: absolute; z-index: 5; top: 40%; left: 2%; width: max-content; max-width: 62%; box-shadow: 0 8px 22px -10px rgb(0 0 0 / 0.45); display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 4px 10px; border-radius: 10px; background: #ffe1e4; color: #7d1020; font-weight: 600; }
+.late .late-close { position: absolute; top: -9px; right: -9px; width: 22px; height: 22px; padding: 0; line-height: 1; border-radius: 50%; font-size: 15px; display: grid; place-items: center; }
+.late-row { display: flex; align-items: center; gap: 10px; font-size: 13.5px; line-height: 1.25; }
+.late-row .late-words { flex: 1 1 auto; }
+.late button { font: inherit; font-weight: 600; white-space: nowrap; padding: 3px 10px; border-radius: 8px; border: 1px solid #b5485a; background: #fff; color: #7d1020; cursor: pointer; }
+#message { min-height: 1.3em; margin: 0; color: #a8201a; }
+.scene { position: relative; }
+#kitchen { width: 100%; height: auto; display: block; border-radius: 14px; border: 1px solid var(--line); background: #f7f4ec; user-select: none; touch-action: none; }
+
+/* What is not drawn: the Unknowns widget's list, a little wider here for the kinds of fact. */
+.kitchen-carried { top: 10px; width: 156px; }
+.kitchen-carried .carried-kind { display: flex; justify-content: space-between; gap: 6px; padding: 2px 4px; font-size: 11.5px; color: #3c4a58; }
+.kitchen-carried .carried-kind b { color: #8a96a3; font-weight: 600; }
+
+/* Signs: the pantry's on wood, the pass's on steel, the delivery door's, a station's on the hood. */
+.sign text { font: 900 15px Figtree, system-ui, sans-serif; text-anchor: middle; letter-spacing: 2px; }
+.sign.wood rect { fill: #f3dcb2; stroke: #6b4426; stroke-width: 3; } .sign.wood text { fill: #6b4426; }
+.sign.steel rect { fill: #1c2a3a; stroke: #e6ebef; stroke-width: 2; } .sign.steel text { fill: #ffd37a; font-size: 13px; }
+.sign.yard rect { fill: #fffdf5; stroke: #1c2a3a; stroke-width: 2; } .sign.yard text { fill: #b5563f; font-size: 14px; }
+.sign.station rect { fill: #fffdf5; stroke: #5d6874; stroke-width: 1.5; } .sign.station text { fill: #1c2a3a; font-size: 12.5px; letter-spacing: 0.5px; font-weight: 800; }
+.station-sign { cursor: pointer; }
+.rail-words { font: italic 700 11px Figtree, system-ui, sans-serif; fill: #5b6b7d; text-anchor: middle; }
+.stove-none { font: italic 700 13px Figtree, system-ui, sans-serif; fill: #8a96a3; text-anchor: middle; }
+.no-kitchen-words { font: 800 20px Figtree, system-ui, sans-serif; fill: #1c2a3a; text-anchor: middle; }
+.no-kitchen-sub { font: 600 13px Figtree, system-ui, sans-serif; fill: #5b6b7d; text-anchor: middle; }
+
+/* Fire, steam and warmth. */
+.flame path { transform-box: fill-box; transform-origin: 50% 100%; animation: flame 0.45s ease-in-out infinite alternate; }
+.flame path:nth-child(2) { animation-delay: -0.2s; } .flame path:nth-child(3) { animation-delay: -0.1s; }
+@keyframes flame { from { transform: scaleY(0.75); fill: #ff8c2b; } to { transform: scaleY(1.15); fill: #ffc34a; } }
+.steam path { animation: steam 2.2s ease-in-out infinite; }
+.steam.slow path { animation-duration: 3.4s; }
+.steam path:nth-child(2) { animation-delay: -0.7s; } .steam path:nth-child(3) { animation-delay: -1.4s; }
+@keyframes steam { 0% { opacity: 0; transform: translateY(4px); } 40% { opacity: 0.85; } 100% { opacity: 0; transform: translateY(-10px); } }
+.lamp-glow { animation: glow 2.6s ease-in-out infinite alternate; }
+@keyframes glow { from { opacity: 0.6; } to { opacity: 1; } }
+.lamp.at-risk .lamp-glow { animation: none; opacity: 0.15; }
+.oven-window { animation: glow 3.2s ease-in-out infinite alternate; }
+
+/* The dishes on the pass and their tickets. */
+.dish { cursor: pointer; }
+.dish .risk-glow { fill: transparent; }
+.dish.drop .risk-glow { fill: rgb(75 50 195 / 0.25); stroke: #4b32c3; stroke-width: 3; stroke-dasharray: 8 5; }
+.dish.drop .paper { stroke: #4b32c3; stroke-width: 3; }
+.ticket .paper { fill: #fffef8; stroke: #c9c2ad; stroke-width: 1.2; filter: drop-shadow(0 3px 3px rgb(0 0 0 / 0.18)); }
+.ticket .sway { transform-box: view-box; transform-origin: 0 0; animation: sway 3.6s ease-in-out infinite alternate; }
+@keyframes sway { from { transform: rotate(-1.5deg); } to { transform: rotate(1.5deg); } }
+.ticket text { font: 600 10.5px ui-monospace, Menlo, monospace; fill: #2b2b33; }
+.ticket .ticket-table { font: 800 12.5px ui-monospace, Menlo, monospace; }
+.ticket .ticket-dish { font: 700 11.5px Figtree, system-ui, sans-serif; }
+.ticket .ticket-cook.none { fill: #a8201a; font-style: italic; }
+.ticket .ticket-label { font: 700 9px Figtree, system-ui, sans-serif; text-transform: uppercase; letter-spacing: 1px; fill: #8a96a3; }
+.ticket .ticket-none { font: italic 600 9.5px Figtree, system-ui, sans-serif; fill: #8a96a3; }
+.chip-ring { fill: #fff; stroke: #c9c2ad; stroke-width: 1.2; }
+.chip-box { fill: #eef6ee; stroke: #8fb59a; stroke-width: 1.2; }
+.ingredient-chip { cursor: grab; }
+.ingredient-chip:hover .chip-ring { stroke: #4b32c3; stroke-width: 2; }
+.stamp rect { fill: none; stroke: var(--risk); stroke-width: 2.5; }
+.stamp text { font: 900 12px Figtree, system-ui, sans-serif; fill: var(--risk); text-anchor: middle; letter-spacing: 1.5px; }
+.stamp { opacity: 0; transition: opacity 0.3s; }
+.dish.at-risk .stamp { opacity: 0.9; }
+.dish.at-risk .risk-glow { fill: rgb(215 38 61 / 0.3); animation: risk 0.9s ease-in-out infinite alternate; }
+@keyframes risk { from { opacity: 0.4; } to { opacity: 1; } }
+
+/* The pantry. */
+.ingredient { cursor: grab; }
+.ingredient .jar { fill: rgb(255 255 255 / 0.55); stroke: #7d4f2a; stroke-width: 1.5; }
+.ingredient .item-name { font: 800 11px Figtree, system-ui, sans-serif; fill: #fff6e5; text-anchor: middle; paint-order: stroke; stroke: #3b2414; stroke-width: 3px; }
+.ingredient .item-from { font: italic 600 9.5px Figtree, system-ui, sans-serif; fill: #ffe7b0; text-anchor: middle; paint-order: stroke; stroke: #3b2414; stroke-width: 3px; }
+.ingredient.at-risk .jar { stroke: var(--risk); stroke-width: 3.5; animation: risk 0.9s ease-in-out infinite alternate; }
+.bin.drop path { fill: #6fbf82; stroke: #4b32c3; stroke-width: 3; }
+
+/* The cooks: the Street's look, a big head on a small body, in whites. */
+.person { cursor: grab; }
+.person.dragging { cursor: grabbing; pointer-events: none; filter: drop-shadow(0 8px 8px rgb(0 0 0 / 0.35)); }
+.person .ring { fill: #fff; stroke: #1c2a3a; stroke-width: 2; }
+.person .initial { font: 700 14px Figtree, system-ui, sans-serif; fill: #1c2a3a; text-anchor: middle; }
+.person .name { font: 700 10px Figtree, system-ui, sans-serif; fill: #1c2a3a; text-anchor: middle; paint-order: stroke; stroke: #ffffffdd; stroke-width: 3.5px; stroke-linejoin: round; }
+.person .sweat { opacity: 0; }
+.person.at-risk .ring { stroke: var(--risk); stroke-width: 3.5; }
+.person.at-risk .sweat { opacity: 1; animation: drip 1.2s ease-in infinite; }
+@keyframes drip { 0% { opacity: 1; } 100% { opacity: 1; } }
+.person .sweat .bead { transform-box: fill-box; transform-origin: center; animation: bead 1.6s ease-in-out infinite alternate; }
+.person .sweat .bead:nth-child(2) { animation-delay: -0.5s; } .person .sweat .bead:nth-child(3) { animation-delay: -1s; }
+@keyframes bead { from { scale: 1; translate: 0 0; } to { scale: 1.18; translate: 0 1.5px; } }
+.thing.related .ring, .thing.related .jar { stroke: var(--accent); stroke-width: 4; }
+
+/* The vans at the delivery door. */
+.van { cursor: pointer; }
+.van-words { font: 900 13px Figtree, system-ui, sans-serif; text-anchor: middle; }
+.van-sign-board { fill: #fffdf5; stroke: #1c2a3a; stroke-width: 2.5; }
+.van-sign-due { font: 800 15px Figtree, system-ui, sans-serif; fill: #1c2a3a; text-anchor: middle; }
+.van-sign-state { font: 900 17px Figtree, system-ui, sans-serif; fill: #5b6b7d; text-anchor: middle; }
+.van[data-state="late"] .van-sign-board { fill: #ffe1e4; stroke: #c0392b; }
+.van[data-state="late"] .van-sign-state { fill: #b3202f; }
+.van[data-state="arrived"] .van-sign-board { fill: #e2f5e6; stroke: #2f8a46; }
+.van[data-state="arrived"] .van-sign-state { fill: #1f6b35; }
+.van[data-state="ahead"] .van-sign-state { fill: #8a5a00; }
+.wall-clock-digits { font: 800 17px Figtree, system-ui, sans-serif; fill: #ffe9a8; text-anchor: middle; }
+.van.is-late .van-body { filter: drop-shadow(0 0 6px rgb(215 38 61 / 0.8)); }
+.van .wheel { transition: none; }
+
+/* Pointing at a thing: everything it is not linked to steps back (the links widget marks them); so does a late supplier's. */
+.thing.stepback { opacity: 0.32; }
+.drag-ghost { pointer-events: none; filter: drop-shadow(0 6px 6px rgb(0 0 0 / 0.35)); }
+#layer-drag { pointer-events: none; }
+
+/* Inside a stop's left frame: no heading, the kitchen fills the frame. */
+html.in-frame body { padding: 0; background: #fff; }
+html.in-frame header { padding: 4px 12px; }
+html.in-frame header h1, html.in-frame .lede { display: none; }
+html.in-frame #kitchen { border: 0; border-radius: 0; }
+html.in-frame .kitchen-carried { right: 54px; }
+html.in-frame #message:empty { display: none; }
+@media (prefers-reduced-motion: reduce) { .flame path, .steam path, .lamp-glow, .oven-window, .ticket .sway, .dish.at-risk .risk-glow, .person.at-risk .sweat { animation: none; } }
+
+/* The yard behind the delivery door, in the evening. */
+.window { fill: #6b7a8a; stroke: #5a3a2a; stroke-width: 1; }
+.window.lit { fill: #ffe08a; animation: glow 4s ease-in-out infinite alternate; }
+.street-light, .door-light { filter: drop-shadow(0 0 8px #ffd37a); animation: glow 3s ease-in-out infinite alternate; }
+
+/* A crate on a van is dragged to the bin (the supplier no longer supplies it) or to another van; the pantry's ingredient dropped on a van is its to supply. */
+.van .crate { cursor: grab; }
+.van.drop .van-body { filter: drop-shadow(0 0 8px rgb(75 50 195 / 0.9)); }
+.van.drop .crate rect { stroke: #4b32c3; }
+
+/* The free stove at the end of the line, while somebody new waits in the list: dashed, and lit when they are over it. */
+.free-stove path, .free-stove rect { fill: rgb(255 255 255 / 0.35); stroke: #4b32c3; stroke-width: 2.5; stroke-dasharray: 9 6; }
+.free-stove .sign rect { fill: #fffdf5; stroke: #4b32c3; stroke-dasharray: none; stroke-width: 2; }
+.need-drop .chip-ring, .need-drop .jar { stroke: #4b32c3; stroke-width: 4; filter: drop-shadow(0 0 6px rgb(75 50 195 / 0.9)); }
+.free-stove.drop path, .free-stove.drop > rect { fill: rgb(75 50 195 / 0.22); stroke-width: 4; }
+
+/* The heat lamps over the dishes take no pointer: a dish is pointed at, clicked and dragged on its plate. */
+.gantry { pointer-events: none; }
+
+/* calm: the links of a pointed-at thing are not drawn (window.kitchen.calm). */
+#kitchen.calm #layer-links, #kitchen.calm #layer-link-words { display: none; }
+
+/* The delivery strip under a van: green on its way, yellow inside its warning window, red once past due, green and full once arrived; a van that has left is gone. */
+.delivery-strip .strip-track { fill: #e3e7ea; stroke: #1c2a3a; stroke-width: 1.5; }
+.delivery-strip .strip-fill { fill: #3fae5a; transition: width 0.9s linear, fill 0.4s; }
+.delivery-strip[data-stage="soon"] .strip-fill { fill: #f2b01e; }
+.delivery-strip[data-stage="late"] .strip-fill { fill: var(--risk); }
+.delivery-strip .strip-tick { fill: #1c2a3a; opacity: 0.55; }
+.delivery-strip[data-stage="none"] { display: none; }
+.van.has-left { display: none; }
+
+/* Red means at risk, wherever it is true: the badge and the ingredient chip on a ticket that bring the risk. */
+.chip.at-risk .chip-box { stroke: var(--risk); stroke-width: 2.5; fill: #fde8ea; }
+.chip.at-risk .chip-ring { stroke: var(--risk); stroke-width: 2.5; fill: #fde8ea; }
+.stamp { cursor: pointer; }
+.van-words { paint-order: stroke; stroke: #ffffffe6; stroke-width: 3px; stroke-linejoin: round; }
+
+/* Yellow means at risk, not late yet (the delivery is inside its warning window); red means late. Red is declared after yellow where both could hold. */
+.dish.warned .stamp { opacity: 0.95; }
+.dish.warned .stamp rect { stroke: var(--warn); } .dish.warned .stamp text { fill: #a87000; }
+.dish.warned .risk-glow { fill: rgb(240 180 30 / 0.3); animation: risk 0.9s ease-in-out infinite alternate; }
+.dish.at-risk .stamp rect { stroke: var(--risk); } .dish.at-risk .stamp text { fill: var(--risk); }
+.dish.at-risk .risk-glow { fill: rgb(215 38 61 / 0.3); }
+.ingredient.warned .jar { stroke: var(--warn); stroke-width: 3.5; animation: risk 0.9s ease-in-out infinite alternate; }
+.ingredient.at-risk .jar { stroke: var(--risk); }
+.person.warned .ring { stroke: var(--warn); stroke-width: 3.5; }
+.person.warned .sweat { opacity: 1; animation: drip 1.2s ease-in infinite; }
+.person.at-risk .ring { stroke: var(--risk); }
+.chip.warned .chip-box, .chip.warned .chip-ring { stroke: var(--warn); stroke-width: 2.5; fill: #fff4d0; }
+.chip.at-risk .chip-box, .chip.at-risk .chip-ring { stroke: var(--risk); fill: #fde8ea; }
+.relies circle { transition: fill 0.3s; }
+.relies.warned circle { stroke: var(--warn); stroke-width: 3; fill: #fff4d0; }
+.relies.at-risk circle { stroke: var(--risk); stroke-width: 3; fill: #fde8ea; }
+.van.is-warned .van-body { filter: drop-shadow(0 0 6px rgb(224 160 16 / 0.85)); }
+.van.is-late .van-body { filter: drop-shadow(0 0 6px rgb(215 38 61 / 0.8)); }
+/* the minutes left on a ticket */
+.ticket text.ticket-left { font: 800 11px Figtree, system-ui, sans-serif; fill: #3b4652; }
+.ticket text.ticket-left.over { fill: var(--risk); }
+.dish.warned .ticket-left { fill: #a87000; } .dish.at-risk .ticket-left { fill: var(--risk); }
+/* the phone: ask the manager, and the call on the van's sign */
+.van-call { cursor: pointer; }
+.van-call rect { fill: #fff; stroke: #1c2a3a; stroke-width: 2; }
+.van-call:hover rect { fill: #1c2a3a; } .van-call:hover text { fill: #fff; }
+.van-call text { font: 800 12px Figtree, system-ui, sans-serif; fill: #1c2a3a; text-anchor: middle; }
+.van-sign.calling .van-sign-board { fill: #e8f1ff; stroke: #2d6cc0; animation: ring 0.5s ease-in-out infinite alternate; }
+.van-sign.answered .van-sign-board { fill: #eef7ff; stroke: #2d6cc0; }
+.van-sign.calling .van-sign-due, .van-sign.answered .van-sign-due { font-size: 13px; fill: #1f4f8a; }
+.van-sign.answered .van-sign-state { fill: #1f4f8a; font-size: 13px; }
+@keyframes ring { from { transform: rotate(-1.2deg); } to { transform: rotate(1.2deg); } }
+
+/* a dish that has been served has gone out: its ticket stays on the pass, quiet */
+.dish.served { opacity: 0.55; }
+.dish.served .stamp { opacity: 0; }
+.ticket text.ticket-left.over { }

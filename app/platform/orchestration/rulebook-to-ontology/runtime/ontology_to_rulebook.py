@@ -64,33 +64,54 @@ def from_turtle(turtle: str) -> dict:
     # The version and the provenance rulebook-to-ontology writes are its notes about the ontology: a new rulebook
     # gets its own when it is written again.
     consumed = set(oo.notes_of_the_tool(g))
+    # A chain that holds only through a member of a class (owl:hasSelf), read as its two links and the class
+    # (ChainThrough), and taken out of the graph: the class's own property of being itself is no table.
+    throughs = oo.rolled_chains(g)
 
     def take(*triples):
         consumed.update(triples)
+
+    def plain_label(term):
+        """The term's rdfs:label with no language tag, or None. A label with a tag is not the RdfsLabel column's
+        (it holds a string): it is kept with its tag as an ERBOntologyAxioms row (Language), so it comes back as it was."""
+        return next((l for l in g.objects(term, RDFS.label) if isinstance(l, Literal) and l.language is None), None)
 
     ontologies = list(g.subjects(RDF.type, OWL.Ontology))
     meta, onto_iri = [], None
     if ontologies:
         onto_iri = ontologies[0]
-        for t in g.triples((onto_iri, None, None)):
-            take(t)
-        title = g.value(onto_iri, RDFS.label)
+        DCT = "http://purl.org/dc/terms/"
+        take((onto_iri, RDF.type, OWL.Ontology))
+        # Only what rulebook-to-ontology writes from __meta__ is taken: the rest of the header (the ontology's own
+        # owl:versionInfo, a second label or comment, a tagged one, owl:imports...) stays in the graph and is kept as an
+        # ERBOntologyAxioms row, so it is written back. A header with no label or no comment says so (an empty value).
+        title = plain_label(onto_iri)
         meta.append(("model_iri", str(onto_iri)))
+        meta.append(("model_title", str(title) if title is not None else ""))
         if title is not None:
-            meta.append(("model_title", str(title)))
+            take((onto_iri, RDFS.label, title))
         comment = next((c for c in sorted(g.objects(onto_iri, RDFS.comment), key=str)
-                        if not str(c).startswith(oo.OUTSIDE_RL)), None)      # the RL note is the tool's, written again
+                        if isinstance(c, Literal) and c.language is None and not str(c).startswith(oo.OUTSIDE_RL)), None)   # the RL note is the tool's, written again
+        meta.append(("model_comment", str(comment) if comment is not None else ""))
         if comment is not None:
-            meta.append(("model_comment", str(comment)))
-        for n, source in enumerate(sorted(g.objects(onto_iri, URIRef("http://purl.org/dc/terms/source")), key=str), 1):
+            take((onto_iri, RDFS.comment, comment))
+        for n, source in enumerate(sorted((o for o in g.objects(onto_iri, URIRef(DCT + "source")) if isinstance(o, URIRef)), key=str), 1):
             meta.append((f"model_source_{n}", str(source)))
-        meta.append(("model_dcterms", ", ".join(name for name in ("title", "description")
-                                                 if (onto_iri, URIRef("http://purl.org/dc/terms/" + name), None) in g)))
-        license_ = g.value(onto_iri, URIRef("http://purl.org/dc/terms/license"))
-        if license_ is not None:
+            take((onto_iri, URIRef(DCT + "source"), source))
+        # dcterms:title and :description are written from the label and the comment: they are taken only when they say the same
+        said_dcterms = []
+        for name, value in (("title", title), ("description", comment)):
+            theirs = [o for o in g.objects(onto_iri, URIRef(DCT + name))]
+            if value is not None and theirs == [value]:
+                said_dcterms.append(name)
+                take((onto_iri, URIRef(DCT + name), value))
+        meta.append(("model_dcterms", ", ".join(said_dcterms)))
+        license_ = g.value(onto_iri, URIRef(DCT + "license"))
+        if isinstance(license_, URIRef):
             meta.append(("model_license", str(license_)))
+            take((onto_iri, URIRef(DCT + "license"), license_))
         for name in ("source", "title", "description", "license"):
-            take((URIRef("http://purl.org/dc/terms/" + name), RDF.type, OWL.AnnotationProperty))
+            take((URIRef(DCT + name), RDF.type, OWL.AnnotationProperty))
 
     # The ontology's own namespace: the one most of its declared terms are in.
     declared = set(g.subjects(RDF.type, OWL.Class)) | set(g.subjects(RDF.type, OWL.ObjectProperty)) \
@@ -203,13 +224,13 @@ def from_turtle(turtle: str) -> dict:
     erb_fields = [("Individuals", "Label", "label", None, None)]
     rows = {i: {"IndividualId": ids[i], "Label": None} for i in individuals}
     for i in individuals:
-        label = g.value(i, RDFS.label)
+        label = plain_label(i)
         if label is not None:
             rows[i]["Label"] = str(label)
             take((i, RDFS.label, label))
     def label_of(term) -> str:
         """The term's rdfs:label as the file says it; empty when it says none (so none is written back)."""
-        label = g.value(term, RDFS.label)
+        label = plain_label(term)
         if label is None:
             return ""
         take((term, RDFS.label, label))
@@ -299,6 +320,10 @@ def from_turtle(turtle: str) -> dict:
             steps = list(Collection(g, chain))
             if len(steps) == 2 and all(s in ids for s in steps) and "ChainOf" not in row:
                 row["ChainOf"] = ", ".join(ids[s] for s in steps)
+                if p in throughs:
+                    if throughs[p] not in classes:
+                        raise OntologyFormError(f"<{p}>'s property chain goes through <{throughs[p]}>, which is no class of the ontology")
+                    row["ChainThrough"] = ids[throughs[p]]
                 take((p, OWL.propertyChainAxiom, chain))
                 node = chain
                 while node != RDF.nil:
@@ -371,9 +396,14 @@ def from_turtle(turtle: str) -> dict:
     for p in sorted(obj_props, key=lambda p: (-said_of(p), str(p))):
         if p in done:
             continue
+        inverse = next((q for q in g.objects(p, OWL.inverseOf) if q in obj_props), None)
+        # The table is the transitive one's of the pair: the closure runs over the table's direct links, and for the other property
+        # of the pair those exist only while the Inverse rule is on (a transitive ancestor whose inverse is named first by
+        # name lost every ancestor but the parent when Inverse was switched off; found 2026-12-21).
+        if inverse is not None and (inverse, RDF.type, OWL.TransitiveProperty) in g and (p, RDF.type, OWL.TransitiveProperty) not in g:
+            p, inverse = inverse, p
         pid = ids[p]
         take((p, RDF.type, OWL.ObjectProperty))
-        inverse = next((q for q in g.objects(p, OWL.inverseOf) if q in obj_props), None)
         name = f"{pid[:1].upper()}{pid[1:]}Links"
         spec = {"TableName": name, "OntologyRole": "relationship", "OntologyLabel": pid, "SubjectField": "Subject",
                 "ObjectField": "Object", "StatedField": "IsStated", **axioms_row(p)}
@@ -413,12 +443,12 @@ def from_turtle(turtle: str) -> dict:
         if pred in link_predicates and outside(o):
             ns, local = split(str(o))
             vid = vocabularies.setdefault(ns, prefixes.get(ns) or f"ns{len(vocabularies) + 1}")
-            outside_label = g.value(o, RDFS.label)
+            outside_label = plain_label(o)
             links.append({"Thing" if s not in obj_props + data_props else "Property": ids[s],
                           "Relation": g.namespace_manager.normalizeUri(pred), "Vocabulary": vid, "LocalName": local,
                           "OutsideLabel": str(outside_label) if outside_label is not None else None})
             take((s, pred, o))
-            for t in [*g.triples((o, RDF.type, None)), *g.triples((o, RDFS.label, None))]:
+            for t in [*g.triples((o, RDF.type, None)), *([(o, RDFS.label, outside_label)] if outside_label is not None else [])]:
                 take(t)
 
     # ---- Everything else, kept as it is.
@@ -438,6 +468,8 @@ def from_turtle(turtle: str) -> dict:
         row = {"ERBOntologyAxiomId": f"kept-{n}", "Subject": show(s), "Predicate": f"<{pred}>"}
         if isinstance(o, Literal):
             row.update({"Object": str(o), "ObjectIsLiteral": True, "Datatype": g.namespace_manager.normalizeUri(o.datatype) if o.datatype else None})
+            if o.language:
+                row["Language"] = o.language
         else:
             row["Object"] = show(o)
         axioms.append(row)
@@ -463,6 +495,8 @@ def from_turtle(turtle: str) -> dict:
              "StatedField", "InverseLabel", "InverseRdfsLabel", "InverseStatedField", "IsSymmetric", "IsTransitive",
              "IsFunctional", "IsIrreflexive", "IsAsymmetric", "SubPropertyOf", "DisjointWith", "ChainOf", "DomainClass",
              "RangeClass"]
+    if any(spec.get("ChainThrough") for spec in erb_tables):
+        tcols.insert(tcols.index("ChainOf") + 1, "ChainThrough")     # (only when a chain goes through a class: every other rulebook stays as it was)
     rulebook["ERBTables"] = {"schema": [_field(c, _column_datatype(c)) for c in tcols],
                              "data": [{"ERBTableId": "Individuals", "TableName": "Individuals", "OntologyRole": "individuals"}]
                              + [{**{c: spec.get(c) for c in tcols}, "ERBTableId": spec.get("TableName")} for spec in erb_tables]}
@@ -482,6 +516,8 @@ def from_turtle(turtle: str) -> dict:
                              "data": [{c: r.get(c) for c in fcols} for r in frows]}
     if axioms:
         acols = ["ERBOntologyAxiomId", "Subject", "Predicate", "Object", "ObjectIsLiteral", "Datatype", "Turtle"]
+        if any(a.get("Language") for a in axioms):
+            acols.insert(acols.index("Datatype") + 1, "Language")      # (only when a literal has a tag: every other rulebook stays as it was)
         rulebook["ERBOntologyAxioms"] = {"Description": "What the ontology says that the tables above do not hold, kept as it is.",
                                          "schema": [_field(c, "boolean" if c.startswith("Object") and c.endswith("Literal") else "string") for c in acols],
                                          "data": [{c: a.get(c) for c in acols} for a in axioms]}

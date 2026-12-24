@@ -1,8 +1,8 @@
-// The platform's catalog of visualizers, read from the built-in world of type Administration (towns/administration.town.json: "The Platform"),
+// The platform's catalog of visualizers, read from the built-in world of type Administration (worlds/administration.world.json: "The Platform"),
 // where a visualizer is an individual stated to be of the class Visualizer, with a value hasPage (its address) and hosting (in-page or external),
 // links shows (the types of world it can show) and implements (widgets). Only STATED facts are read: no reasoning is needed. The world is found by
-// its type through the one reader of town files (townfile.mjs), never by a file name.
-import { builtInTowns } from './townfile.mjs';
+// its type through the one reader of world files (worldfile.mjs), never by a file name.
+import { builtInWorlds } from './worldfile.mjs';
 
 export const CATALOG_TYPE = 'Administration';
 const HOSTING = ['in-page', 'external'];
@@ -39,17 +39,17 @@ export function widgetBindings(file) {
 }
 
 // The catalog's own file: the one built-in world of type Administration.
-function catalogFile(ws, townsDir) {
-  const worlds = builtInTowns(ws, townsDir).filter((t) => t.worldType === CATALOG_TYPE);
-  if (worlds.length !== 1) throw new Error(`The catalog of visualizers is the built-in world of type ${CATALOG_TYPE}, and the rulebook's TownTemplates rows hold ${worlds.length} of them (it needs exactly one)`);
+function catalogFile(ws, worldsDir) {
+  const worlds = builtInWorlds(ws, worldsDir).filter((t) => t.worldType === CATALOG_TYPE);
+  if (worlds.length !== 1) throw new Error(`The catalog of visualizers is the built-in world of type ${CATALOG_TYPE}, and the rulebook's WorldTemplates rows hold ${worlds.length} of them (it needs exactly one)`);
   return worlds[0].read();
 }
 
 // The visualizers a world of one type is shown in (each states `shows <type>`), the one the type opens in first: the catalog states
 // `<type> opensIn <visualizer>` of every type of world (a Process opens in the Workflow, a Town in the Street). Stop 1 has a tab for each, in this order.
-export function visualizersFor(ws, townsDir, type, { file: given } = {}) {
-  const file = given ?? catalogFile(ws, townsDir);
-  const shown = visualizers(ws, townsDir, { file }).filter((v) => v.shows.includes(type));
+export function visualizersFor(ws, worldsDir, type, { file: given } = {}) {
+  const file = given ?? catalogFile(ws, worldsDir);
+  const shown = visualizers(ws, worldsDir, { file }).filter((v) => v.shows.includes(type));
   const opens = (file.facts ?? []).filter(([s, p]) => s === type && p === 'opensIn').map((f) => f[2]);
   if (opens.length !== 1) throw new Error(`The catalog (${file.name}) states ${opens.length} visualizers a world of type ${type} opens in (opensIn); it needs exactly one`);
   const first = shown.find((v) => v.id === opens[0]);
@@ -57,8 +57,8 @@ export function visualizersFor(ws, townsDir, type, { file: given } = {}) {
   return [first, ...shown.filter((v) => v !== first)];
 }
 
-export function visualizers(ws, townsDir, { file: given } = {}) {
-  const file = given ?? catalogFile(ws, townsDir);
+export function visualizers(ws, worldsDir, { file: given } = {}) {
+  const file = given ?? catalogFile(ws, worldsDir);
   const facts = file.facts ?? [];
   const bindings = widgetBindings(file);
   const of = (subject, property) => facts.filter(([s, p]) => s === subject && p === property).map((f) => f[2]);
@@ -70,7 +70,7 @@ export function visualizers(ws, townsDir, { file: given } = {}) {
   const found = (file.individuals ?? []).filter((i) => facts.some(([s, p, o]) => s === i.id && p === 'isA' && o === 'Visualizer'));
   if (!found.length) throw new Error(`The catalog (${file.name}) states no individual to be a Visualizer`);
   // A visualizer hosted outside the platform states the address of its page (hasPage) once it has one: a whole http(s) address, of another site. Until it
-  // states one it is listed and cannot be shown (canShow false). Shown, it is framed by the stop's page, whose bridge (v2/bridge.js) is its only connection.
+  // states one it is listed and cannot be shown (canShow false). Shown, it is framed by the stop's page, whose bridge (bridge.js) is its only connection.
   return found.map((i) => {
     const hosting = one(i.id, 'hosting');
     if (!HOSTING.includes(hosting)) throw new Error(`The catalog says the visualizer ${i.id} is hosted "${hosting}": it is ${HOSTING.join(' or ')}`);
@@ -99,11 +99,11 @@ export function visualizers(ws, townsDir, { file: given } = {}) {
 // brought from a platform with another catalog) is kept, as missing, and its tab says so. available: the catalog's visualizers not installed, the ones
 // the type `offersNext` first (Docs, Discuss), then the rest in the catalog's order. `shows` says only which visualizers may be suggested for a type: any
 // visualizer can be installed in any world.
-export function viewsOf(ws, townsDir, type, named, { file: given } = {}) {
-  const file = given ?? catalogFile(ws, townsDir);
-  const all = visualizers(ws, townsDir, { file });
+export function viewsOf(ws, worldsDir, type, named, { file: given } = {}) {
+  const file = given ?? catalogFile(ws, worldsDir);
+  const all = visualizers(ws, worldsDir, { file });
   const byId = new Map(all.map((v) => [v.id, v]));
-  const [opens, ...rest] = visualizersFor(ws, townsDir, type, { file });
+  const [opens, ...rest] = visualizersFor(ws, worldsDir, type, { file });
   const said = (property) => (file.facts ?? []).filter(([s, p]) => s === type && p === property).map(([, , o]) => {
     if (!rest.some((v) => v.id === o)) throw new Error(`The catalog (${file.name}) says a world of type ${type} ${property} ${o}, which is no other visualizer that shows ${type} (those are ${rest.map((v) => v.id).join(', ') || 'none'})`);
     return o;
@@ -116,8 +116,8 @@ export function viewsOf(ws, townsDir, type, named, { file: given } = {}) {
 
 // The picture of a type of world: the portrait the catalog's individual of that WorldType wears (a world that states no picture of its own is shown
 // with it, on home's cards). A type the catalog draws no picture for is an error that says so.
-export function typePicture(ws, townsDir, type, { file: given } = {}) {
-  const file = given ?? catalogFile(ws, townsDir);
+export function typePicture(ws, worldsDir, type, { file: given } = {}) {
+  const file = given ?? catalogFile(ws, worldsDir);
   const isType = (file.facts ?? []).some(([s, p, o]) => s === type && p === 'isA' && o === 'WorldType');
   const spec = (file.individuals ?? []).find((i) => i.id === type)?.portrait;
   if (!isType || !spec) throw new Error(`The catalog (${file.name}) has no picture for the type of world ${type}: its individual ${type}, a WorldType, wears no portrait`);

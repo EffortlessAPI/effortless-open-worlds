@@ -33,6 +33,7 @@ as further triples.
                      rows that are stated, only each subject's greatest is in effect, so a value that was replaced
                      is not stated. Read from stored values, so it needs no build.
   IsSymmetric, IsTransitive, IsFunctional, SubPropertyOf, DisjointWith, ChainOf ("first, second"),
+  ChainThrough       the class a chain goes through: it holds only through a member of it (owl:hasSelf)
   DomainClass, RangeClass                 the property's axioms
   IsIrreflexive, IsAsymmetric             yes/no: nothing has the link to itself; A to B is never also B to A.
                      owl:IrreflexiveProperty / owl:AsymmetricProperty when the property is SIMPLE under OWL 2 DL
@@ -79,7 +80,7 @@ as further triples.
   OntologyLabel      the property holding the field's computed value (default <Table>_<Field>)
 
 ``ERBOntologyAxioms`` (optional): Subject, Predicate, Object (CURIEs with the ontology's prefixes or full IRIs),
-ObjectIsLiteral, Datatype: axioms that belong to the ontology alone, written as they are; or Turtle: an axiom with
+ObjectIsLiteral, Datatype, Language (the tag of a literal, @pt; present only when some literal has one): axioms that belong to the ontology alone, written as they are; or Turtle: an axiom with
 blank nodes (a restriction, a class expression, a SHACL shape), written as that Turtle.
 
 Inferred from the structure:
@@ -305,6 +306,7 @@ def build(rulebook: dict, template: dict | None = None) -> tuple:
         roles[name] = role
 
     things, properties, axioms, statements, extra = [], {}, [], [], []
+    through_of = {}             # a chain's head -> the class it goes through (ChainThrough)
     definitions, derived_fields = [], []     # (table, field, class, source); (table, field, property, source, class)
     # How this ontology holds each table and field, for the formulas' rules (formulas.read), and its derived fields.
     holds = {"classes": {}, "rows": {}, "fields": {}, "keys": {}, "junctions": {}, "unreadable": {}}
@@ -315,12 +317,21 @@ def build(rulebook: dict, template: dict | None = None) -> tuple:
         sort[0] += 1
         return sort[0]
 
-    def add_class(cid: str, source: str):
+    listed_only = {}        # a class only named so far (as a superclass, a disjoint class, a domain...): its provenance's place in extra
+
+    def add_class(cid: str, source: str, listed: bool = False):
+        """``listed``: the row only NAMES the class (SubClassOf, DisjointClasses, a domain, a range); the row that
+        declares it (its type field, its table) is where it came from, whichever is read first. A class that no row
+        declares is derived from the first row that named it."""
         if cid not in thing_ids:
             thing_ids[cid] = "class"
             things.append({"ThingId": cid, "Label": cid, "Kind": "class", "SortOrder": None, "Portrait": None,
                            "Description": None, "Carry": None})
+            if listed:
+                listed_only[cid] = len(extra)
             extra.append((f"{{{cid}}}", "prov:wasDerivedFrom", source))
+        elif not listed and cid in listed_only:
+            extra[listed_only.pop(cid)] = (f"{{{cid}}}", "prov:wasDerivedFrom", source)
         elif thing_ids[cid] != "class":
             raise OntologyFormError(f"{cid} is both an individual and a class")
 
@@ -383,7 +394,7 @@ def build(rulebook: dict, template: dict | None = None) -> tuple:
             properties[pid]["HasOneCurrentValue"] = False
         for k in ("DomainClass", "RangeClass"):
             if getter(k):
-                add_class(getter(k), source)
+                add_class(getter(k), source, listed=True)
                 properties[pid][k] = getter(k)
         for broader in _list(getter("SubPropertyOf")):
             axioms.append(("subproperty", pid, broader, None))
@@ -394,6 +405,9 @@ def build(rulebook: dict, template: dict | None = None) -> tuple:
             if len(chain) != 2:
                 raise OntologyFormError(f"{_said_where(source)}: ChainOf names {len(chain)} properties; a chain has two links")
             axioms.append(("chain", pid, chain[0], chain[1]))
+            if getter("ChainThrough"):
+                add_class(getter("ChainThrough"), source, listed=True)
+                through_of[pid] = getter("ChainThrough")
         inverse = getter("InverseOf") or getter("InverseLabel")
         if inverse:
             axioms.append(("inverse", pid, inverse, None))
@@ -406,10 +420,10 @@ def build(rulebook: dict, template: dict | None = None) -> tuple:
         if roles[name] == "class":
             add_class(said.table(name, "OntologyLabel") or name, table_source)
             for sup in _list(said.table(name, "SubClassOf")):
-                add_class(sup, table_source)
+                add_class(sup, table_source, listed=True)
                 broader(said.table(name, "OntologyLabel") or name, sup)
             for other in _list(said.table(name, "DisjointClasses")):
-                add_class(other, table_source)
+                add_class(other, table_source, listed=True)
                 extra.append((f"{{{said.table(name, 'OntologyLabel') or name}}}", "owl:disjointWith", f"{{{other}}}"))
         key = key_of(name, table)
         if said.table(name, "RowsAreDistinct") is True and len(table["data"]) > 1 and not unique_names:
@@ -515,7 +529,7 @@ def build(rulebook: dict, template: dict | None = None) -> tuple:
                         raise OntologyFormError(f"{_said_where(source)} is a type field and names no class (TypeOf)")
                     add_class(cls, source)
                     for sup in _list(said.field(name, fname, "SubClassOf")):
-                        add_class(sup, source)
+                        add_class(sup, source, listed=True)
                         broader(cls, sup)
                     definitions.append((name, fname, cls, source))
                     pid = said.field(name, fname, "OntologyLabel") or f"{name}_{fname}"
@@ -534,10 +548,10 @@ def build(rulebook: dict, template: dict | None = None) -> tuple:
                         raise OntologyFormError(f"ERBFields {name}.{fname} is a type field and names no class (TypeOf)")
                     add_class(cls, source)
                     for sup in _list(said.field(name, fname, "SubClassOf")):
-                        add_class(sup, source)
+                        add_class(sup, source, listed=True)
                         broader(cls, sup)
                     for other in _list(said.field(name, fname, "DisjointClasses")):
-                        add_class(other, source)
+                        add_class(other, source, listed=True)
                         extra.append((f"{{{cls}}}", "owl:disjointWith", f"{{{other}}}"))
                     if said.field(name, fname, "RowsAreDistinct") is True and not unique_names:
                         members = [row[key] for row in table["data"] if row.get(fname) is True]
@@ -676,7 +690,7 @@ def build(rulebook: dict, template: dict | None = None) -> tuple:
         domain = said.field(table, field["name"], "DomainClass") or \
             ((said.table(table, "OntologyLabel") or table) if roles[table] == "class" else None)
         if domain is not None:
-            add_class(domain, source)
+            add_class(domain, source, listed=True)
         add_property(pid, kind, source, Datatype=None if kind == "object" else datatype, DomainClass=domain,
                      HasOneCurrentValue=False)
         formula_fields.append({"table": table, "field": field["name"], "property": pid, "formula": field.get("formula"),
@@ -696,7 +710,7 @@ def build(rulebook: dict, template: dict | None = None) -> tuple:
             if not subject or not predicate or obj in (None, ""):
                 raise OntologyFormError(f"ERBOntologyAxioms {row.get('ERBOntologyAxiomId')}: Subject, Predicate and Object are needed")
             if row.get("ObjectIsLiteral") is True:
-                obj = ("literal", str(obj), row.get("Datatype"))
+                obj = ("literal", str(obj), row.get("Datatype"), row.get("Language"))
             extra.append((subject, predicate, obj))
 
     # rdfs:label as said: an RdfsLabel column (InverseRdfsLabel for a relationship's inverse) holds the label, and
@@ -721,6 +735,11 @@ def build(rulebook: dict, template: dict | None = None) -> tuple:
             p["Label"] = said_labels[pid] or None
 
     # The axioms, as PropertyAxioms rows; each names properties that exist.
+    if through_of and "Through" not in {f["name"] for f in model["PropertyAxioms"]["schema"]}:
+        # (a chain through a class: the column is there only when some chain goes through one, so every other model is as it was)
+        model["PropertyAxioms"]["schema"].append({"name": "Through", "datatype": "string", "type": "raw", "nullable": True,
+                                                  "Description": "Of a chain: the class it goes through. The chain holds only where "
+                                                                 "the individual between its two links is a member of this class."})
     seen = set()
     for kind, pid, first, second in axioms:
         for named in (pid, first, second):
@@ -732,7 +751,8 @@ def build(rulebook: dict, template: dict | None = None) -> tuple:
             continue
         seen.add(aid)
         model["PropertyAxioms"]["data"].append({"PropertyAxiomId": aid, "Kind": kind, "Property": pid,
-                                                "First": first, "Second": second})
+                                                "First": first, "Second": second,
+                                                **({"Through": through_of[pid]} if kind == "chain" and pid in through_of else {})})
 
     order = 0
     for t in things:

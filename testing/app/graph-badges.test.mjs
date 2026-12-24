@@ -1,4 +1,4 @@
-// The town's graph beside a stop wears the street's markers, so every stop shows the same state as the street: a student a
+// The world's graph beside a stop wears the street's markers, so every stop shows the same state as the street: a student a
 // graduation cap, whoever goes to a big school a bus, a big school its BIG sign (owner, 2026-12-11: "These will be consistent
 // markers so that we are always showing a consistent state, and will see those changes in real time"). Which class wears which
 // badge is a column of the stored rulebook (Things.Badge, ClassDefinitions.Badge), never a class or a table named in the page.
@@ -8,19 +8,19 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { startApp } from '../her-app/lib.mjs';
 import { openPage } from './browser.mjs';
-import { change } from './town.mjs';
+import { change } from './world.mjs';
 
 const badgesOf = (id) => `[...document.querySelectorAll('#graph [data-node="${id}"] .node-badge')].map((b) => b.getAttribute('data-badge')).sort()`;
 
 for (const [engine, port] of [['typescript', 43301], ['postgres', 43303]]) {
-  test(`the graph beside a stop wears the street's badges and follows the town at once (${engine})`, async () => {
+  test(`the graph beside a stop wears the street's badges and follows the world at once (${engine})`, async () => {
     const app = await startApp({ engine, port });
-    const page = await openPage(`http://127.0.0.1:${port}/v2/graph.html?frame=graph`);
+    const page = await openPage(`http://127.0.0.1:${port}/graph.html?frame=graph`);
     try {
       await page.size(1300, 900);
       await page.until(`document.querySelector('#graph [data-node="Donny"]')`, 'the graph');
       await app.api('POST', '/api/engine', { id: engine });        // the engine is the app's own (nothing is kept in the browser): every page follows it
-      await page.run(`location.reload()`);
+      await page.reload();
       await new Promise((r) => setTimeout(r, 500));
       await page.until(`document.querySelector('#graph [data-node="Donny"]') && document.querySelector('#graph [data-node="BremenElementary"]')`, 'the graph, on its engine');
       // The seed: Donny attends Bremen Elementary, so he is a student (Domain and range); one student is no big school.
@@ -43,7 +43,7 @@ for (const [engine, port] of [['typescript', 43301], ['postgres', 43303]]) {
 // we get the BIG sign, we need an EMPTY sign and badge"); the sign goes as soon as somebody attends it.
 test('a school nobody attends wears an EMPTY badge beside a stop, until somebody attends it', async () => {
   const app = await startApp({ engine: 'typescript', port: 43307 });
-  const page = await openPage('http://127.0.0.1:43307/v2/graph.html?frame=graph');
+  const page = await openPage('http://127.0.0.1:43307/graph.html?frame=graph');
   const NORTH = 'NorthsideElementary';
   try {
     await page.size(1300, 900);

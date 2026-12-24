@@ -7,14 +7,14 @@
 Three engines made from the same formulas agree with each other by construction of the tools, so the check that
 matters is against something that was not made from this rulebook: the HermiT reasoner, which reads the ontology as
 OWL and knows nothing of this project. Until 2026-12-17 a second outside check ran her live page's own script beside
-this app; it went when the town became this project's own ([Where it came from](origin.md)).
+this app; it went when the world became this project's own ([Where it came from](origin.md)).
 
 | Test | What it holds | Result when last counted (2026-12-01) |
 |---|---|---|
-| [`testing/app/owl-reasoner.test.mjs`](../testing/app/owl-reasoner.test.mjs) | **HermiT against the rulebook.** The live ontology written as OWL and read by HermiT, held against what each engine concluded, over random towns with every rule and axioms the seed does not have; and three cases made on purpose: a contradiction, a symmetric and transitive property (self links), and a file outside OWL 2 DL. | 6 of 6; the numbers are under [Checked against HermiT](ontologists.md#checked-against-hermit) |
+| [`testing/app/owl-reasoner.test.mjs`](../testing/app/owl-reasoner.test.mjs) | **HermiT against the rulebook.** The live ontology written as OWL and read by HermiT, held against what each engine concluded, over random worlds with every rule and axioms the seed does not have; and three cases made on purpose: a contradiction, a symmetric and transitive property (self links), and a file outside OWL 2 DL. | 6 of 6; the numbers are under [Checked against HermiT](ontologists.md#checked-against-hermit) |
 | [`testing/app/rounds.test.mjs`](../testing/app/rounds.test.mjs) | The reasoning beyond what her page wires, on each engine: a rule reading another rule's conclusion (an inverse of what the symmetric rule concluded), an ancestor five parents away, and a wiring that needs seven rounds, which is counted and said. | 9 of 9 |
 | [`testing/app/owl.test.mjs`](../testing/app/owl.test.mjs) | The ontology as OWL, out of the app and back in: the download is the writer's output for the live rows, a downloaded file imports as no change, an edited one as the matching change to review, and a file the model cannot hold is refused whole. | 5 of 5 |
-| [`testing/tables/town-tables.test.mjs`](../testing/tables/town-tables.test.mjs) | The town as tables, which the platform writes from the stored rulebook: on the committed town and on every built-in town, with every rule on, the rules as stored and each rule off, the tables conclude what the stored rulebook's own engine concludes and count the same; an OWL 2 RL reasoner concludes the same and the tables written back as OWL are the same ontology; and who is of each class the rulebook defines is what HermiT concludes from the definitions, at every setting. | 5 of 5 |
+| [`testing/tables/world-tables.test.mjs`](../testing/tables/world-tables.test.mjs) | The world as tables, which the platform writes from the stored rulebook: on the committed world and on every built-in world, with every rule on, the rules as stored and each rule off, the tables conclude what the stored rulebook's own engine concludes and count the same; an OWL 2 RL reasoner concludes the same and the tables written back as OWL are the same ontology; and who is of each class the rulebook defines is what HermiT concludes from the definitions, at every setting. | 5 of 5 |
 | [`testing/app/app.test.mjs`](../testing/app/app.test.mjs) | Editing, on each engine: a new property wired to the Symmetric rule by adding a row, a new name that finds its portrait, new wording, Save, Discard, and the engines still agreeing afterwards. Also the candidate generator against the rulebook's stored rows, the Excel round trip, and Make v1's refusal to overwrite a file someone else changed. | 15 of 15 |
 | [`testing/app/open-world.test.mjs`](../testing/app/open-world.test.mjs) | Open world on each engine: a stated fact is TRUE, a fact nothing states or concludes is blank (not known, never FALSE), a rule's conclusion is TRUE, and switching a fact off leaves it not known. | 4 of 4 |
 | [`testing/app/concepts.test.mjs`](../testing/app/concepts.test.mjs) | The concept form on each engine: a view of the same rows, and every kind of edit made there (a person, a class, a relationship, a column, symmetric, transitive, a subproperty) showing on the Graph stop; through Excel and through its file. | 8 of 8 |
@@ -52,8 +52,8 @@ Two levels, one rule for when two values are equal (`test-orchestrator.compare_v
   which grades many rulebooks on every target) graded each built substrate against the answer keys baked into
   the rulebook. For the OWL substrate it also asked
   HermiT (through ROBOT, in Docker) whether the generated file is OWL 2 DL and consistent. That file is the
-  substrate's encoding of the rulebook's tables, with no axiom of the town in it, so the verdict says the encoding is
-  sound OWL and nothing about the town; the town's own OWL is [`ontology/`](../ontology/effortless-rulebook.ttl).
+  substrate's encoding of the rulebook's tables, with no axiom of the world in it, so the verdict says the encoding is
+  sound OWL and nothing about the world; the world's own OWL is [`ontology/`](../ontology/effortless-rulebook.ttl).
 
 | The run of 2026-12-01 | Graded values | Score |
 |---|---|---|
@@ -71,3 +71,40 @@ The run of 2026-11-26 before the first green one scored every value but HermiT f
 file inconsistent: the OWL generator had declared the property-to-property links on
 `Properties` to be inverses of one another. Those links now live in `PropertyAxioms`, which
 the generator reads correctly; the generator's defect is finding `cr-28-01`.
+
+## Scale
+
+[`testing/scale/scale.test.mjs`](../testing/scale/scale.test.mjs) lays a world of N individuals the platform's whole way, makes
+one change as a page makes it, and asks every engine for the world after it. It holds each engine to ten seconds, to saying the
+same links and classes as the others, and to saying where every conclusion is held. The world is families of four, each
+family's first parent a child of the family before, so one line of ancestors runs the whole world: the worst case for a
+transitive property, whose conclusions then grow with the square of the size.
+
+![Seconds to answer after a change, by the size of the world, on each engine](../assets/scale-curve.svg)
+
+| Individuals | Conclusions | The change | TypeScript | Postgres | OWL rules |
+|---:|---:|---:|---:|---:|---:|
+| 9 | 29 | 0.3 s | under 0.05 s | 0.8 s | 1.2 s |
+| 65 | 476 | 0.2 s | under 0.05 s | 0.6 s | 0.6 s |
+| 129 | 1,468 | 0.3 s | under 0.05 s | 0.8 s | 0.8 s |
+| 257 | 4,988 | 0.4 s | under 0.05 s | 1.1 s | 1.1 s |
+| 513 | 18,172 | 0.8 s | 0.1 s | 2.3 s | 2.5 s |
+| 1,025 | 69,116 | 2.0 s | 0.9 s | 7.2 s | 7.7 s |
+| 2,049 | 269,308 | 7.0 s | 3.6 s | 26.7 s | 29.5 s |
+
+What the figures say:
+
+- **The limit is between 1,025 and 2,049 individuals of this shape.** At 1,025 every engine answers inside ten seconds; at
+  2,049 Postgres and the OWL rules take about half a minute and only TypeScript is inside it. The three engines said the same
+  at every size, 2,049 included.
+- **The time follows the conclusions, not the individuals.** From 1,025 to 2,049 the conclusions grow 3.9 times and each
+  engine's time 3.7 to 4 times. A world of the same size whose families are not one unbroken line concludes far less and answers
+  sooner; that was not measured here.
+- **The first asking of a new set of fields is slower**, because the engine's part is made then (generated code, a database
+  schema): at 2,049, TypeScript 7 s, the OWL rules 30 s, Postgres two minutes. It happens once for every world of those fields.
+- **At 4,097 nothing past TypeScript was measured.** TypeScript first answered in 28.7 s; Postgres's first asking was still
+  running when the test's request gave up after five minutes.
+
+One run, on 2026-12-23, on an Apple M4 Pro (14 cores, 48 GB), with another test running now and then on the same machine.
+To measure again: `SCALE_SIZES=9,65,129,257,513,1025,2049 SPEED_FACTOR=360 node --test testing/scale/scale.test.mjs` (the
+factor lifts the ten-second limit, so a slow size is measured instead of failed). `SCALE_BIG=1` is the run that holds 1,025.

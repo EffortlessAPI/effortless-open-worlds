@@ -276,6 +276,14 @@
   gap: 8px;
   margin-bottom: 8px;
 }
+/* A card is a window (2026-12-23): moved by dragging its head, shut by its ×; once moved, resized or opened with a click it stays until shut. */
+.dag-hovercard-shell-fixed .dag-hovercard-head { cursor: move; user-select: none; touch-action: none; }
+.dag-hovercard-x {
+  margin-inline-start: auto; flex: 0 0 auto; border: 0; background: transparent; color: #777; cursor: pointer;
+  font: 18px/1 system-ui, -apple-system, sans-serif; padding: 2px 7px; border-radius: 6px;
+}
+.dag-hovercard-x:hover { background: #f0f0f0; color: #222; }
+.dag-hovercard-pinned .dag-hovercard { box-shadow: 0 14px 44px rgba(0,0,0,0.28); }
 .dag-hovercard-where {
   display: inline-flex !important;
   align-items: baseline;

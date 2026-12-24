@@ -12,7 +12,7 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { startApp, freshDatabase } from '../her-app/lib.mjs';
 
-const PORT = 43885, DB = `erb_effortless_open_worlds_test_${PORT}`, ROLE = 'towns_test_held_to_rls';
+const PORT = 43885, DB = `erb_effortless_open_worlds_test_${PORT}`, ROLE = 'worlds_test_held_to_rls';
 const psql = (db, q) => execFileSync('psql', ['-d', db, '-v', 'ON_ERROR_STOP=1', '-qAt', '-c', q], { encoding: 'utf8' }).trim();
 
 test('held to row-level security, the app still computes on Postgres, records a change and saves a version', async () => {
@@ -40,7 +40,7 @@ test('held to row-level security, the app still computes on Postgres, records a 
     assert.notEqual(after.conclusions.length, before, 'the views answer for the changed rows');
     assert.equal((await app.api('GET', '/api/edits')).undoCount, 1, 'the change is in the record');
     // a Save: version 2 is a row of the app's database, and is read back
-    assert.equal((await app.api('POST', '/api/town-admin/save', { name: 'Saved while held' })).version, 2);
+    assert.equal((await app.api('POST', '/api/world-admin/save', { name: 'Saved while held' })).version, 2);
     assert.deepEqual((await app.api('GET', '/api/versions')).versions.map((v) => [v.number, v.name]).slice(1), [[2, 'Saved while held']]);
     assert.equal(psql(DB, `SET ROLE ${ROLE}; SELECT count(*) FROM rulebook_versions`), '0', 'and a connection that says nothing still sees none of it');
     await app.api('POST', '/api/edits/undo').catch(() => {});

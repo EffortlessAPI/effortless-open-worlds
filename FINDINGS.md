@@ -75,11 +75,14 @@ found that the ontology stack answers and a rulebook cannot.
 - **The full-connective method is exponential.** One row per combination of classes: 32 in the
   test, doubling with each class. (177)
 - **Not tested at schema level:** inverse properties, number restrictions, property chains and
-  datatypes. (181)
+  datatypes. (181) Tested on 2026-12-23, each on one small new schema and a named fragment:
+  242 of 242 questions as HermiT answers them ([session-tests/schema-constructs.md](session-tests/schema-constructs.md)).
 - **Circular dependencies:** one case tested ("a needs b, b needs a"). (172)
 - **The hard-logic tests were small**, and the large tests were simple. (237, 265)
 - **Pizza was modelled by hand.** Each defined class became a formula written to match its
-  meaning. It is not a generic OWL interpreter. (312)
+  meaning. It is not a generic OWL interpreter. (312) Measured on 2026-12-23: the same file through the generic
+  import keeps what HermiT concludes and concludes none of the 163 classifications itself (13 with a
+  prototype individual per class): [session-tests/pizza-imported/](session-tests/pizza-imported/README.md).
 - **Pizza, not compared:** equivalences between defined classes, inverse and transitive
   properties, the country individuals. Counting distinct toppings was simplified. Postgres was
   not run. (313–315)
@@ -92,9 +95,9 @@ found that the ontology stack answers and a rulebook cannot.
 | Defect | Lines | Status |
 |---|---|---|
 | `xlsx-to-rulebook` never returns for a large workbook | 472–478 | Fixed, `cr-29-01` |
-| A lookup through an empty link gives null, false or a blank-built string depending on the engine | 399 | Still there between `compile-rulebook` (null) and the generated TypeScript (empty string): 5 cells in the open-world rerun, no answer affected. The root rulebook's `cr-27-04` (open) records the OWL side. |
-| Excel: a lookup into the same table is written against a single cell and returns nothing | 398 | Still there in `rulebook-to-xlsx` v2026.11.29.1336 |
-| The docs describe a stored yes/no field as "True when an empty string" | 505 | Still there: this project's `rulespeak/rulespeak.md` says it of `Is Enabled`, `Is User Addable` and `Has One Current Value`. The other two misstatements were about the session's first rulebook and were not rechecked. |
+| A lookup through an empty link gives null, false or a blank-built string depending on the engine | 399 | Not reproduced on 2026-12-23 between `compile-rulebook` (v2026.12.15.1409) and the generated TypeScript (v2026.12.20.0412): both give null, and the open-world test's cells are equal, 360 of 360 (on 2026-12-01 it was 355 of 360, the TypeScript writing an empty string). Postgres was not rechecked. The root rulebook's `cr-27-04` (open) records the OWL side. |
+| Excel: a lookup into the same table is written against a single cell and returns nothing | 398 | Not reproduced on 2026-12-23 in `rulebook-to-xlsx` v2026.12.03.2331: the lookup is written against the whole column, and the probe's workbook, recalculated by LibreOffice, gives what `compile-rulebook` gives. It was still there in v2026.11.29.1336. |
+| The docs describe a stored yes/no field as "True when an empty string" | 505 | Fixed on 2026-12-23 in `rulebook-to-documentation` v2026.12.23.1958 (test `StoredBooleanGlossTests`): a stored yes/no field has no formula, and the tool described the empty formula. This project's three generated docs said it 70, 62 and 24 times, and say it nowhere now: such a field reads "A defined attribute." The other two misstatements were about the session's first rulebook and were not rechecked. |
 | The emitter writes the logic as rules, not as native axioms (union, covering, restrictions) | 22, 30–36, 391 | Still so for this project: its generated `ontology.owl` has no inverse, symmetric, chain or disjointness axiom; the five rules are in `rules.shacl.ttl` |
 | Generated OWL rules give wrong values when a field depends on itself through other rows (1,044 of 40,694 cells in the Pizza run) | 21, 311 | Changed in `rulebook-to-owl` v2026.11.28.1525: the rules mark fixed-point groups and wait for the row they read. Values not checked. The root rulebook's `cr-27-03` (open) is the related finding. |
 | Generated OWL uses one fixed namespace; external IRIs are not emitted | 19, 28, 311 | Not settled: the namespace is now made from the rulebook's name and marked a placeholder in `manifest.json` |

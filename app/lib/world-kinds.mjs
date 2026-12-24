@@ -1,0 +1,101 @@
+// What a world HOLDS of the platform's own kinds of fact and kinds of thing (owner, 2026-12-21: "get rid of all the unused predicates like families,
+// parent of, grandparent of ... from the first world's ontology ... they just clutter up the board. Remove them from the templates themselves").
+//
+// Every world is laid over the platform's own rows (is parent of, attends, has role ...; Person, Building, School, Student; the classes Big school ...).
+// A world uses some of them and not others. One that it does not use is NOT PART OF THE WORLD: not in the gear, not on the graph or the Board, not in
+// the world's file when it goes out. This module is the ONE place that says which (lay time: worldfile.mjs `worldRows`; view time: core/state.mjs `worldNow`,
+// and the file out: `worldFile`), over plain rows, so the three cannot drift apart.
+//
+// A platform kind is the world's own when ANY of these holds:
+//   - its file says `uses: true` (a person bringing it in on purpose);
+//   - a fact of it is stated (a class: somebody is stated to be of it);
+//   - it is needed by a kind that is in (the closure below: a kind's domain and range, the other end of its inverse, the parts of its chain and the class it goes through, the kinds a derived value's formula and a defined class of the world read, a class's broader classes);
+// A world that brings no kinds of fact of its own (a blank one, a family's) has only the platform's to work with: it hides nothing, and a kind is in unless its
+// file says no (as it was before this module). What is none of the above, in a world with kinds of its own, and is switched out, is hidden. The rows stay in the rulebook (the engines' tables are written from them, and
+// `{ op: 'property' | 'uses', on: true }` brings one back); only the view and the file leave them out.
+const blank = (v) => v === null || v === undefined || v === '';
+
+// model: { properties: [{ id, kind, group, domain, range, formula, platform }], classes: [{ id, subClassOf, platform }], axioms: [{ kind, property, first, second, through }],
+//          definitions: [{ onProperty, intersectionOf, onClass, someValuesFrom, own }], groups: Set (the platform's PickGroups) }
+// `in`: { properties: Set, classes: Set } seeds, grown to everything they need (an id in `except` is never brought in by need: the file said no).
+export function close(model, within, except = new Set()) {
+  const props = new Map(model.properties.map((p) => [p.id, p])), classes = new Map(model.classes.map((c) => [c.id, c]));
+  const ids = new Set([...props.keys()]);
+  const addProperty = (id) => { if (props.has(id) && !within.properties.has(id) && !except.has(id)) { within.properties.add(id); return true; } return false; };
+  const addClass = (id) => { if (!blank(id) && classes.has(id) && !within.classes.has(id) && !except.has(id)) { within.classes.add(id); return true; } return false; };
+  for (let changed = true; changed;) {
+    changed = false;
+    for (const id of [...within.properties]) {
+      const p = props.get(id);
+      changed = addClass(p.domain) || changed;
+      changed = addClass(p.range) || changed;
+      for (const word of String(p.formula ?? '').match(/[A-Za-z][A-Za-z0-9]*/g) ?? []) if (ids.has(word)) changed = addProperty(word) || changed;
+    }
+    // An axiom needs only what a kind that is IN cannot do without: an inverse's other end, and a chain's parts for the kind the chain concludes. What a kind
+    // is a part of (grandparent over parent), a subproperty's broader kind, a disjoint or transitive partner are not needed by it: switched off and unstated
+    // they stay out of the world (bringing one in is a deliberate act).
+    for (const a of model.axioms) {
+      if (a.kind === 'inverse') { const mates = [a.property, a.first]; if (mates.some((m) => within.properties.has(m))) for (const m of mates) changed = addProperty(m) || changed; }
+      else if (a.kind === 'chain' && within.properties.has(a.property)) {
+        for (const m of [a.first, a.second]) changed = addProperty(m) || changed;
+        changed = addClass(a.through) || changed;         // (a chain through a class cannot do without the class: the Fair's turns that are on the ride)
+      }
+    }
+    for (const id of [...within.classes]) changed = addClass(classes.get(id).subClassOf) || changed;
+    for (const d of model.definitions) if (d.own) {
+      for (const p of [d.onProperty]) if (!blank(p)) changed = addProperty(p) || changed;
+      for (const c of [d.intersectionOf, d.onClass, d.someValuesFrom]) changed = addClass(c) || changed;
+    }
+  }
+  return within;
+}
+
+// At lay time: which of the platform's kinds a file's world holds. `uses` is the file's own say (id: true | false), `stated` what its facts state.
+// Returns { properties, classes }: the ids that are in (a carried kind is in only when `uses` says true; a carried class is in unless it says false).
+export function inWorld(model, uses, stated) {
+  const within = { properties: new Set(), classes: new Set() };
+  const ownKinds = model.properties.some((p) => !p.platform);
+  const no = new Set(Object.entries(uses).filter(([, said]) => said === false).map(([id]) => id));
+  for (const p of model.properties) if (p.kind === 'type' || uses[p.id] === true || (p.platform && (!ownKinds || stated.properties.has(p.id)) && !no.has(p.id))) within.properties.add(p.id);
+  for (const c of model.classes) if (uses[c.id] === true || (!c.platform && !no.has(c.id)) || (c.platform && (!ownKinds || stated.classes.has(c.id)) && !no.has(c.id))) within.classes.add(c.id);
+  close(model, within, no);
+  return within;
+}
+
+// At view time (and for the file): which platform kinds the world does NOT hold. `in`: what the rows say is in (IsOutOfOntology is not true).
+export function hiddenOf(model, held, stated) {
+  if (!model.properties.some((p) => !p.platform)) return { properties: new Set(), classes: new Set(), definitions: new Set() };
+  const within = { properties: new Set(held.properties), classes: new Set(held.classes) };
+  for (const id of stated.properties) within.properties.add(id);
+  for (const id of stated.classes) within.classes.add(id);
+  close(model, within);
+  const properties = new Set(model.properties.filter((p) => p.platform && p.kind !== 'type' && !within.properties.has(p.id)).map((p) => p.id));
+  const classes = new Set(model.classes.filter((c) => c.platform && !within.classes.has(c.id)).map((c) => c.id));
+  // a defined class of the platform's is hidden with the kinds it reads (Big school reads attends, School and Student)
+  const definitions = new Set(model.definitions.filter((d) => !d.own && ((!blank(d.onProperty) && properties.has(d.onProperty)) || [d.intersectionOf, d.onClass].some((c) => !blank(c) && classes.has(c)))).map((d) => d.id));
+  return { properties, classes, definitions };
+}
+
+// The model of a workspace's rows (the world as it is now).
+export function modelOfRows(ws) {
+  const platformProperties = new Set((ws.hub.doc.Properties?.data || []).filter((p) => p.IsCarried === false).map((p) => p.PropertyId));
+  const platformClasses = new Set((ws.hub.doc.Things?.data || []).filter((t) => t.Kind === 'class' && t.IsCarried !== true).map((t) => t.ThingId));
+  const properties = ws.rows('Properties'), type = properties.find((p) => p.PropertyKind === 'type')?.PropertyId;
+  const model = {
+    properties: properties.map((p) => ({ id: p.PropertyId, kind: p.PropertyKind, group: p.PickGroup ?? null, domain: p.DomainClass ?? null, range: p.RangeClass ?? null, formula: p.ValueFormula ?? null, platform: platformProperties.has(p.PropertyId) })),
+    classes: ws.rows('Things').filter((t) => t.Kind === 'class').map((t) => ({ id: t.ThingId, subClassOf: t.SubClassOf ?? null, platform: platformClasses.has(t.ThingId) })),
+    axioms: ws.rows('PropertyAxioms').map((a) => ({ kind: a.Kind, property: a.Property, first: a.First, second: a.Second, through: a.Through ?? null })),
+    definitions: (ws.tables.ClassDefinitions ? ws.rows('ClassDefinitions') : []).map((d) => ({ id: d.ClassDefinitionId, onProperty: d.OnProperty, intersectionOf: d.IntersectionOf, onClass: d.OnClass, someValuesFrom: d.SomeValuesFrom, own: d.IsCarried === true })),
+    groups: new Set(ws.rows('PickGroups').map((g) => g.PickGroupId)),
+  };
+  const stated = { properties: new Set(), classes: new Set() };
+  for (const s of ws.rows('Statements')) if (s.IsStated === true) { if (s.Property === type) { if (s.ObjectThing) stated.classes.add(s.ObjectThing); } else stated.properties.add(s.Property); }
+  const held = { properties: new Set(properties.filter((p) => p.IsOutOfOntology !== true).map((p) => p.PropertyId)), classes: new Set(ws.rows('Things').filter((t) => t.Kind === 'class' && t.IsOutOfOntology !== true).map((t) => t.ThingId)) };
+  return { model, stated, held };
+}
+
+// What of the platform's the world holds NOT, read from a workspace's rows.
+export function hiddenInRows(ws) {
+  const { model, stated, held } = modelOfRows(ws);
+  return hiddenOf(model, held, stated);
+}

@@ -1,0 +1,1642 @@
+{
+ "files": {
+  "testing/app/administration-entry.test.mjs": {
+   "green": true,
+   "seconds": 22,
+   "pass": 3,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/administration-world.test.mjs": {
+   "green": true,
+   "seconds": 1,
+   "pass": 2,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/answers-are-for-the-rows.test.mjs": {
+   "green": true,
+   "seconds": 24,
+   "pass": 2,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/app.test.mjs": {
+   "green": true,
+   "seconds": 118,
+   "pass": 15,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/article-before-a-vowel.test.mjs": {
+   "green": true,
+   "seconds": 2,
+   "pass": 2,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/big-school-setting.test.mjs": {
+   "green": true,
+   "seconds": 2,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/board-editor.test.mjs": {
+   "green": true,
+   "seconds": 8,
+   "pass": 5,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/board-follows-changes.test.mjs": {
+   "green": true,
+   "seconds": 4,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/board.test.mjs": {
+   "green": true,
+   "seconds": 5,
+   "pass": 3,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/build-says-when-it-did-not-run.test.mjs": {
+   "green": true,
+   "seconds": 0,
+   "pass": 2,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/building-is-empty.test.mjs": {
+   "green": true,
+   "seconds": 8,
+   "pass": 2,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/card-and-panel-fixes.test.mjs": {
+   "green": true,
+   "seconds": 11,
+   "pass": 4,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/card-counts-down.test.mjs": {
+   "green": true,
+   "seconds": 14,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/card-covers-least.test.mjs": {
+   "green": true,
+   "seconds": 3,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/card-derived-value.test.mjs": {
+   "green": true,
+   "seconds": 7,
+   "pass": 2,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/card-draggable.test.mjs": {
+   "green": true,
+   "seconds": 10,
+   "pass": 2,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/card-fits-whole.test.mjs": {
+   "green": true,
+   "seconds": 12,
+   "pass": 2,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/card-full-size.test.mjs": {
+   "green": true,
+   "seconds": 23,
+   "pass": 3,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/card-inside-frame.test.mjs": {
+   "green": true,
+   "seconds": 5,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/card-keeps-the-pick.test.mjs": {
+   "green": true,
+   "seconds": 15,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/card-property-home.test.mjs": {
+   "green": true,
+   "seconds": 5,
+   "pass": 2,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/card-states-on-entry.test.mjs": {
+   "green": true,
+   "seconds": 3,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/card-turn-readable.test.mjs": {
+   "green": true,
+   "seconds": 5,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/card-turn-workings.test.mjs": {
+   "green": true,
+   "seconds": 5,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/card-values-readable.test.mjs": {
+   "green": true,
+   "seconds": 10,
+   "pass": 3,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/catalog-is-what-was-saved-last.test.mjs": {
+   "green": true,
+   "seconds": 5,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/catalog-undrawn-widget.test.mjs": {
+   "green": true,
+   "seconds": 2,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/chain-through-a-class.test.mjs": {
+   "green": true,
+   "seconds": 2,
+   "pass": 5,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/compile-engine.test.mjs": {
+   "green": true,
+   "seconds": 0,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/computing-cue.test.mjs": {
+   "green": true,
+   "seconds": 12,
+   "pass": 2,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/concepts.test.mjs": {
+   "green": true,
+   "seconds": 76,
+   "pass": 8,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/concluded-icons.test.mjs": {
+   "green": true,
+   "seconds": 48,
+   "pass": 4,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/concluded-property-off.test.mjs": {
+   "green": true,
+   "seconds": 31,
+   "pass": 6,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/countdown-is-one.test.mjs": {
+   "green": true,
+   "seconds": 0,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/deliveries-and-manager.test.mjs": {
+   "green": true,
+   "seconds": 6,
+   "pass": 3,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/derived-values-listed.test.mjs": {
+   "green": true,
+   "seconds": 13,
+   "pass": 2,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/discuss-empty-world.test.mjs": {
+   "green": true,
+   "seconds": 2,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/discuss-per-world.test.mjs": {
+   "green": true,
+   "seconds": 4,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/discuss.test.mjs": {
+   "green": true,
+   "seconds": 24,
+   "pass": 8,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/editors.test.mjs": {
+   "green": true,
+   "seconds": 36,
+   "pass": 10,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/empty-building.test.mjs": {
+   "green": true,
+   "seconds": 18,
+   "pass": 4,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/explainer-badge-waits.test.mjs": {
+   "green": true,
+   "seconds": 5,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/explainer-follows-the-world.test.mjs": {
+   "green": true,
+   "seconds": 6,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/explainer-window.test.mjs": {
+   "green": true,
+   "seconds": 5,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/export-is-saved-by-link.test.mjs": {
+   "green": true,
+   "seconds": 7,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/exports-are-each-apps-own.test.mjs": {
+   "green": true,
+   "seconds": 16,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/fact-pop.test.mjs": {
+   "green": true,
+   "seconds": 6,
+   "pass": 3,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/facts-bar-quiet.test.mjs": {
+   "green": true,
+   "seconds": 2,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/facts-explain-by-world.test.mjs": {
+   "green": true,
+   "seconds": 3,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/facts-list-counts-down.test.mjs": {
+   "green": true,
+   "seconds": 8,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/fair-board-gesture.test.mjs": {
+   "green": true,
+   "seconds": 4,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/fair-board-history.test.mjs": {
+   "green": true,
+   "seconds": 21,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/fair-board.test.mjs": {
+   "green": true,
+   "seconds": 3,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/fair-clock-starts-at-the-world-s-time.test.mjs": {
+   "green": true,
+   "seconds": 1,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/fair-facts-bar.test.mjs": {
+   "green": true,
+   "seconds": 2,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/fair-lights-chosen-links.test.mjs": {
+   "green": true,
+   "seconds": 4,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/fair-line-and-check.test.mjs": {
+   "green": true,
+   "seconds": 11,
+   "pass": 2,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/fair-no-maximum-is-blank.test.mjs": {
+   "green": true,
+   "seconds": 25,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/fair-pick-and-pencil.test.mjs": {
+   "green": true,
+   "seconds": 3,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/fair-purchase-is-seen.test.mjs": {
+   "green": true,
+   "seconds": 37,
+   "pass": 2,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/fair-ready-to-ride.test.mjs": {
+   "green": true,
+   "seconds": 9,
+   "pass": 2,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/fair-ride-brings-riders-home.test.mjs": {
+   "green": true,
+   "seconds": 42,
+   "pass": 2,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/fair-ride-restarts.test.mjs": {
+   "green": true,
+   "seconds": 16,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/fair-riders-are-clickable.test.mjs": {
+   "green": true,
+   "seconds": 4,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/fair-riders-seat-apart.test.mjs": {
+   "green": true,
+   "seconds": 24,
+   "pass": 2,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/fair-rides-as-buildings.test.mjs": {
+   "green": true,
+   "seconds": 5,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/fair-ring-pencil-on-hover.test.mjs": {
+   "green": true,
+   "seconds": 4,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/fair-rode-notes-not-repeated.test.mjs": {
+   "green": true,
+   "seconds": 36,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/fair-rule-switch-one-switch.test.mjs": {
+   "green": true,
+   "seconds": 4,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/fair-turn-card-compact.test.mjs": {
+   "green": true,
+   "seconds": 10,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/fair-turn-card-way-in.test.mjs": {
+   "green": true,
+   "seconds": 2,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/fair-turn-name.test.mjs": {
+   "green": true,
+   "seconds": 3,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/fair-turns.test.mjs": {
+   "green": true,
+   "seconds": 24,
+   "pass": 2,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/fair-visualizer.test.mjs": {
+   "green": true,
+   "seconds": 24,
+   "pass": 4,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/fair-with-a-parent.test.mjs": {
+   "green": true,
+   "seconds": 31,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/family-map-lights-chosen-links.test.mjs": {
+   "green": true,
+   "seconds": 2,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/family-map-visualizer.test.mjs": {
+   "green": true,
+   "seconds": 51,
+   "pass": 4,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/family-tree-drag-from-list.test.mjs": {
+   "green": true,
+   "seconds": 6,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/family-tree-lights-chosen-links.test.mjs": {
+   "green": true,
+   "seconds": 2,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/family-tree-pet-drawing.test.mjs": {
+   "green": true,
+   "seconds": 2,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/family-tree-pets.test.mjs": {
+   "green": true,
+   "seconds": 3,
+   "pass": 2,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/family-tree-plus-box-keeps-the-tree.test.mjs": {
+   "green": true,
+   "seconds": 5,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/family-tree-visualizer.test.mjs": {
+   "green": true,
+   "seconds": 29,
+   "pass": 6,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/file-is-live.test.mjs": {
+   "green": true,
+   "seconds": 3,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/file-note-said-once.test.mjs": {
+   "green": true,
+   "seconds": 12,
+   "pass": 2,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/follows-and-street-links.test.mjs": {
+   "green": true,
+   "seconds": 10,
+   "pass": 5,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/four-generations.test.mjs": {
+   "green": true,
+   "seconds": 7,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/front.test.mjs": {
+   "green": true,
+   "seconds": 99,
+   "pass": 10,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/garage-closed.test.mjs": {
+   "green": true,
+   "seconds": 7,
+   "pass": 2,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/garage-job-clock.test.mjs": {
+   "green": true,
+   "seconds": 63,
+   "pass": 2,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/garage-lights-chosen-links.test.mjs": {
+   "green": true,
+   "seconds": 3,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/garage-sparkle.test.mjs": {
+   "green": true,
+   "seconds": 11,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/garage-supplier.test.mjs": {
+   "green": true,
+   "seconds": 13,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/garage-visualizer.test.mjs": {
+   "green": true,
+   "seconds": 12,
+   "pass": 4,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/gear-is-the-worlds-own.test.mjs": {
+   "green": true,
+   "seconds": 4,
+   "pass": 2,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/graph-any-world.test.mjs": {
+   "green": true,
+   "seconds": 3,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/graph-badges.test.mjs": {
+   "green": true,
+   "seconds": 28,
+   "pass": 3,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/graph-bottom.test.mjs": {
+   "green": true,
+   "seconds": 3,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/graph-follows-the-clock.test.mjs": {
+   "green": true,
+   "seconds": 6,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/graph-group.test.mjs": {
+   "green": true,
+   "seconds": 3,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/graph-join.test.mjs": {
+   "green": true,
+   "seconds": 15,
+   "pass": 6,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/graph-layout.test.mjs": {
+   "green": true,
+   "seconds": 2,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/graph-portrait.test.mjs": {
+   "green": true,
+   "seconds": 2,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/graph-stated-trash.test.mjs": {
+   "green": true,
+   "seconds": 2,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/hand-over-rolls-back-catalog.test.mjs": {
+   "green": true,
+   "seconds": 2,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/held-to-rls.test.mjs": {
+   "green": true,
+   "seconds": 3,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/hermit-anywhere.test.mjs": {
+   "green": true,
+   "seconds": 4,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/home-templates-order.test.mjs": {
+   "green": true,
+   "seconds": 3,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/home-world-pictures.test.mjs": {
+   "green": true,
+   "seconds": 4,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/hosted-visualizer.test.mjs": {
+   "green": true,
+   "seconds": 10,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/house-numbers.test.mjs": {
+   "green": true,
+   "seconds": 3,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/join-new-by-name.test.mjs": {
+   "green": true,
+   "seconds": 6,
+   "pass": 3,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/kitchen-delivery-clock.test.mjs": {
+   "green": true,
+   "seconds": 27,
+   "pass": 2,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/kitchen-delivery-strip.test.mjs": {
+   "green": true,
+   "seconds": 9,
+   "pass": 2,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/kitchen-strip-and-lists.test.mjs": {
+   "green": true,
+   "seconds": 14,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/kitchen-supply-and-hire.test.mjs": {
+   "green": true,
+   "seconds": 24,
+   "pass": 4,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/kitchen-sweat-visible.test.mjs": {
+   "green": true,
+   "seconds": 0,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/kitchen-visualizer.test.mjs": {
+   "green": true,
+   "seconds": 31,
+   "pass": 6,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/kitchen-warning-and-call.test.mjs": {
+   "green": true,
+   "seconds": 38,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/lap.test.mjs": {
+   "green": true,
+   "seconds": 96,
+   "pass": 35,
+   "fail": 0,
+   "skipped": 3
+  },
+  "testing/app/leave-world.test.mjs": {
+   "green": true,
+   "seconds": 1,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/light-stated.test.mjs": {
+   "green": true,
+   "seconds": 5,
+   "pass": 3,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/linden-aunt-or-uncle.test.mjs": {
+   "green": true,
+   "seconds": 9,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/link-menu.test.mjs": {
+   "green": true,
+   "seconds": 4,
+   "pass": 2,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/linkml.test.mjs": {
+   "green": true,
+   "seconds": 65,
+   "pass": 4,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/lists-follow-the-pick.test.mjs": {
+   "green": true,
+   "seconds": 2,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/more-has-no-two-apps.test.mjs": {
+   "green": true,
+   "seconds": 2,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/namespaces.test.mjs": {
+   "green": true,
+   "seconds": 4,
+   "pass": 7,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/no-borrowed-names.test.mjs": {
+   "green": true,
+   "seconds": 1,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/no-unassigned-state.test.mjs": {
+   "green": true,
+   "seconds": 0,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/one-app.test.mjs": {
+   "green": true,
+   "seconds": 3,
+   "pass": 3,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/one-world.test.mjs": {
+   "green": true,
+   "seconds": 0,
+   "pass": 2,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/open-a-built-in-world.test.mjs": {
+   "green": true,
+   "seconds": 6,
+   "pass": 2,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/open-world.test.mjs": {
+   "green": true,
+   "seconds": 7,
+   "pass": 4,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/other-links.test.mjs": {
+   "green": true,
+   "seconds": 4,
+   "pass": 2,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/owl-edit-moves-the-tart.test.mjs": {
+   "green": true,
+   "seconds": 16,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/owl-reasoner.test.mjs": {
+   "green": true,
+   "seconds": 142,
+   "pass": 11,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/owl.test.mjs": {
+   "green": true,
+   "seconds": 10,
+   "pass": 8,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/parents-and-spouses-are-people.test.mjs": {
+   "green": true,
+   "seconds": 23,
+   "pass": 8,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/poll-reads-file-once.test.mjs": {
+   "green": true,
+   "seconds": 0,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/portraits.test.mjs": {
+   "green": true,
+   "seconds": 5,
+   "pass": 4,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/postgres-reads-are-shared.test.mjs": {
+   "green": true,
+   "seconds": 7,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/postgres-writes-what-changed.test.mjs": {
+   "green": true,
+   "seconds": 6,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/process-world.test.mjs": {
+   "green": true,
+   "seconds": 19,
+   "pass": 2,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/published-site.test.mjs": {
+   "green": true,
+   "seconds": 0,
+   "pass": 3,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/railway-time-left.test.mjs": {
+   "green": true,
+   "seconds": 36,
+   "pass": 7,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/railway-visualizer.test.mjs": {
+   "green": true,
+   "seconds": 63,
+   "pass": 9,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/readme.test.mjs": {
+   "green": true,
+   "seconds": 0,
+   "pass": 9,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/rounds.test.mjs": {
+   "green": true,
+   "seconds": 51,
+   "pass": 13,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/route-status.test.mjs": {
+   "green": true,
+   "seconds": 1,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/rule-switch-in-the-fair.test.mjs": {
+   "green": true,
+   "seconds": 8,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/rule-switch-keeps-serving.test.mjs": {
+   "green": true,
+   "seconds": 5,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/rulebook-files.test.mjs": {
+   "green": true,
+   "seconds": 2,
+   "pass": 5,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/save-flow.test.mjs": {
+   "green": true,
+   "seconds": 20,
+   "pass": 3,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/server-is-wiring.test.mjs": {
+   "green": true,
+   "seconds": 0,
+   "pass": 3,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/setting-is-unsaved.test.mjs": {
+   "green": true,
+   "seconds": 2,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/shutdown-closes-copies.test.mjs": {
+   "green": true,
+   "seconds": 18,
+   "pass": 2,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/sign-in-lasts.test.mjs": {
+   "green": true,
+   "seconds": 1,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/standalone.test.mjs": {
+   "green": true,
+   "seconds": 1,
+   "pass": 4,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/start-app.test.mjs": {
+   "green": true,
+   "seconds": 5,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/statement-edit.test.mjs": {
+   "green": true,
+   "seconds": 1,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/stops-page.test.mjs": {
+   "green": true,
+   "seconds": 63,
+   "pass": 16,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/street-bindings.test.mjs": {
+   "green": true,
+   "seconds": 1,
+   "pass": 4,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/street-buildings.test.mjs": {
+   "green": true,
+   "seconds": 15,
+   "pass": 5,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/street-builds-a-world.test.mjs": {
+   "green": true,
+   "seconds": 17,
+   "pass": 4,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/street-clock-picker.test.mjs": {
+   "green": true,
+   "seconds": 8,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/street-fair-one-world.test.mjs": {
+   "green": true,
+   "seconds": 4,
+   "pass": 4,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/street-hover-shows-on-graph.test.mjs": {
+   "green": true,
+   "seconds": 3,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/street-music.test.mjs": {
+   "green": true,
+   "seconds": 7,
+   "pass": 2,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/street-night.test.mjs": {
+   "green": true,
+   "seconds": 6,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/street-note-far-right.test.mjs": {
+   "green": true,
+   "seconds": 2,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/street-pick-shows-links.test.mjs": {
+   "green": true,
+   "seconds": 4,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/street-settings.test.mjs": {
+   "green": true,
+   "seconds": 43,
+   "pass": 13,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/street-sky-follows-world-clock.test.mjs": {
+   "green": true,
+   "seconds": 9,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/street-why.test.mjs": {
+   "green": true,
+   "seconds": 7,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/street.test.mjs": {
+   "green": true,
+   "seconds": 134,
+   "pass": 28,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/survives-a-build.test.mjs": {
+   "green": true,
+   "seconds": 4,
+   "pass": 2,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/take-versions.test.mjs": {
+   "green": true,
+   "seconds": 5,
+   "pass": 2,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/temp-folders.test.mjs": {
+   "green": true,
+   "seconds": 0,
+   "pass": 3,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/test-apps-stop-with-their-test.test.mjs": {
+   "green": true,
+   "seconds": 2,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/test-databases.test.mjs": {
+   "green": true,
+   "seconds": 1,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/test-record.test.mjs": {
+   "green": true,
+   "seconds": 0,
+   "pass": 2,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/texts-are-read.test.mjs": {
+   "green": true,
+   "seconds": 1,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/time-words.test.mjs": {
+   "green": true,
+   "seconds": 0,
+   "pass": 2,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/town-hall-countdown.test.mjs": {
+   "green": true,
+   "seconds": 36,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/town-hall-disjoint.test.mjs": {
+   "green": true,
+   "seconds": 23,
+   "pass": 5,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/town-hall-fits-its-frame.test.mjs": {
+   "green": true,
+   "seconds": 3,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/town-hall-moves.test.mjs": {
+   "green": true,
+   "seconds": 7,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/town-hall-residents-dont-overlap.test.mjs": {
+   "green": true,
+   "seconds": 10,
+   "pass": 2,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/town-hall-selection.test.mjs": {
+   "green": true,
+   "seconds": 6,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/town-hall-visualizer.test.mjs": {
+   "green": true,
+   "seconds": 35,
+   "pass": 6,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/transitive-town.test.mjs": {
+   "green": true,
+   "seconds": 0,
+   "pass": 3,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/typescript-rewritten.test.mjs": {
+   "green": true,
+   "seconds": 1,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/typescript-speed.test.mjs": {
+   "green": true,
+   "seconds": 0,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/undo.test.mjs": {
+   "green": true,
+   "seconds": 4,
+   "pass": 4,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/version-schools.test.mjs": {
+   "green": true,
+   "seconds": 4,
+   "pass": 2,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/versions.test.mjs": {
+   "green": true,
+   "seconds": 26,
+   "pass": 8,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/views.test.mjs": {
+   "green": true,
+   "seconds": 4,
+   "pass": 2,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/visualizer-notes.test.mjs": {
+   "green": true,
+   "seconds": 3,
+   "pass": 2,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/visualizer-per-world.test.mjs": {
+   "green": true,
+   "seconds": 4,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/visualizers-draw-what-the-catalog-implements.test.mjs": {
+   "green": true,
+   "seconds": 5,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/visualizers-facts-bar.test.mjs": {
+   "green": true,
+   "seconds": 11,
+   "pass": 5,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/visualizers-pick.test.mjs": {
+   "green": true,
+   "seconds": 43,
+   "pass": 11,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/visualizers.test.mjs": {
+   "green": true,
+   "seconds": 4,
+   "pass": 3,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/witness-clock.test.mjs": {
+   "green": true,
+   "seconds": 4,
+   "pass": 2,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/words-from-file.test.mjs": {
+   "green": true,
+   "seconds": 1,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/workflow-editor.test.mjs": {
+   "green": true,
+   "seconds": 9,
+   "pass": 4,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/workflow-facts-bar.test.mjs": {
+   "green": true,
+   "seconds": 2,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/workflow-ready-is-a-rule.test.mjs": {
+   "green": true,
+   "seconds": 7,
+   "pass": 3,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/workflow-visualizer.test.mjs": {
+   "green": true,
+   "seconds": 8,
+   "pass": 4,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/working-notes.test.mjs": {
+   "green": true,
+   "seconds": 0,
+   "pass": 3,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/world-address.test.mjs": {
+   "green": true,
+   "seconds": 8,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/world-answers-in-order.test.mjs": {
+   "green": true,
+   "seconds": 5,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/world-bar-box-clears-the-picture.test.mjs": {
+   "green": true,
+   "seconds": 5,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/world-bar-clears-the-lists.test.mjs": {
+   "green": true,
+   "seconds": 20,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/world-bar.test.mjs": {
+   "green": true,
+   "seconds": 5,
+   "pass": 2,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/world-clock-speeds.test.mjs": {
+   "green": true,
+   "seconds": 2,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/world-clock.test.mjs": {
+   "green": true,
+   "seconds": 23,
+   "pass": 4,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/world-copy.test.mjs": {
+   "green": true,
+   "seconds": 17,
+   "pass": 6,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/world-files.test.mjs": {
+   "green": true,
+   "seconds": 5,
+   "pass": 11,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/world-id-houses.test.mjs": {
+   "green": true,
+   "seconds": 4,
+   "pass": 2,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/world-includes-classes.test.mjs": {
+   "green": true,
+   "seconds": 3,
+   "pass": 6,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/world-panel.test.mjs": {
+   "green": true,
+   "seconds": 29,
+   "pass": 10,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/world-pop.test.mjs": {
+   "green": true,
+   "seconds": 5,
+   "pass": 3,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/world-views.test.mjs": {
+   "green": true,
+   "seconds": 246,
+   "pass": 8,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/worlds-hold-only-their-own.test.mjs": {
+   "green": true,
+   "seconds": 13,
+   "pass": 9,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/scale/scale.test.mjs": {
+   "green": true,
+   "seconds": 29,
+   "pass": 4,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/tables/made-again-after-a-publish.test.mjs": {
+   "green": true,
+   "seconds": 0,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/tables/tables-engine.test.mjs": {
+   "green": true,
+   "seconds": 3,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/tables/tables-engines.test.mjs": {
+   "green": true,
+   "seconds": 18,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/tables/tables-form.test.mjs": {
+   "green": true,
+   "seconds": 22,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/tables/tables-need-a-database.test.mjs": {
+   "green": true,
+   "seconds": 12,
+   "pass": 2,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/tables/workbook-instants.test.mjs": {
+   "green": true,
+   "seconds": 11,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/tables/world-tables.test.mjs": {
+   "green": true,
+   "seconds": 88,
+   "pass": 5,
+   "fail": 0,
+   "skipped": 0
+  }
+ }
+}

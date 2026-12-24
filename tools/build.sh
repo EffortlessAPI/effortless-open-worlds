@@ -1,7 +1,7 @@
 #!/bin/bash
 # Builds this project, and fails when the build could not be run or a step failed.
 #
-# What exists only in this project's database (the people who joined, their towns, every saved version, the sign-in's signing key) is kept by the
+# What exists only in this project's database (the people who joined, their worlds, every saved version, the sign-in's signing key) is kept by the
 # build's own database step: effortless.json declares the tables (ProjectSettings keepAcrossDatabaseReset) and the platform's reset
 # (effortless-rulebooks scripts/erb_project.py reset_db) copies them out right before it drops the database and puts them back right after it is
 # loaded. Until 2026-12-20 this script copied them out before the whole build and put them back after it, so a version saved during the build's
@@ -13,7 +13,7 @@ fail() { echo "tools/build.sh: $*" >&2; exit 1; }
 command -v psql >/dev/null 2>&1 || fail "psql was not found on PATH"
 command -v effortless >/dev/null 2>&1 || fail "effortless was not found on PATH"
 
-LOG="${TMPDIR:-/tmp}/towns-build-$(date +%Y%m%d-%H%M%S).log"
+LOG="${TMPDIR:-/tmp}/worlds-build-$(date +%Y%m%d-%H%M%S).log"
 # The command's own exit is kept: with -continueOnError the CLI exits 0 when a step failed (so a failed step is read from its summary, below), but a
 # command that could not run at all exits with an error and prints no summary. Until 2026-12-19 that was "built": the CLI died on "spawn dotnet ENOENT"
 # before its first step and this script said everything was built (testing/app/build-says-when-it-did-not-run.test.mjs).

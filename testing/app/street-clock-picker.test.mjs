@@ -1,6 +1,6 @@
-// Town Street: the clock opens a picker (owner, 2026-12-19): Pause, 0.5x, 1x, 2x, 5x, 10x, and Morning, Day, Evening, Night.
+// World Street: the clock opens a picker (owner, 2026-12-19): Pause, 0.5x, 1x, 2x, 5x, 10x, and Morning, Day, Evening, Night.
 // A film pauses the day to talk about this moment (while still clicking and explaining), lets the night play at half speed, and jumps
-// to a time of day instead of looping the town to cover a cut. Pause is a way of watching, never the town's: only a speed is saved.
+// to a time of day instead of looping the world to cover a cut. Pause is a way of watching, never the world's: only a speed is saved.
 //
 // Run: node --test testing/app/street-clock-picker.test.mjs
 import test from 'node:test';
@@ -10,7 +10,7 @@ import { openPage } from './browser.mjs';
 
 test('the clock picks a speed, pauses the day, and goes to a time of day', async () => {
   const app = await startApp({ engine: 'typescript', port: 43288 });
-  const page = await openPage('http://127.0.0.1:43288/v2/street/');
+  const page = await openPage('http://127.0.0.1:43288/street/');
   try {
     await page.until(`window.street && street.plan()`, 'the street');
     const click = (sel) => page.run(`document.querySelector(${JSON.stringify(sel)}).click()`);
@@ -20,12 +20,12 @@ test('the clock picks a speed, pauses the day, and goes to a time of day', async
     assert.deepEqual(await page.run(`[...document.querySelectorAll('#clock-pop [data-speed]')].map((b) => b.dataset.speed)`), ['pause', '0.5', '1', '2', '5', '10']);
     assert.deepEqual(await page.run(`[...document.querySelectorAll('#clock-pop [data-when]')].map((b) => b.dataset.when)`), ['morning', 'day', 'evening', 'night']);
     for (const s of [0.5, 5, 1]) { await click(`#clock-pop [data-speed="${s}"]`); assert.equal(await page.run(`street.speed()`), s, `${s}x`); }
-    // half speed is a way of watching, like a pause: the town's StreetSpeed is a whole number, and asking it to say 0.5 was refused (a 400 and an error on the street)
+    // half speed is a way of watching, like a pause: the world's StreetSpeed is a whole number, and asking it to say 0.5 was refused (a 400 and an error on the street)
     await click('#clock-pop [data-speed="0.5"]'); await new Promise((r) => setTimeout(r, 1500));
     assert.deepEqual(page.errors(), [], 'nothing the page threw');
     assert.equal(await page.run(`street.speed()`), 0.5);
     await click('#clock-pop [data-speed="1"]');
-    // pause: the time stands still, and nothing else of the town is saved for it
+    // pause: the time stands still, and nothing else of the world is saved for it
     await click('#clock-pop [data-speed="pause"]');
     assert.equal(await page.run(`street.paused()`), true);
     const t = await page.run(`street.time()`);

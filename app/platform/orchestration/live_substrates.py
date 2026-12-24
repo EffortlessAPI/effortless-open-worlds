@@ -213,7 +213,7 @@ def _datetime_text(text: str, zone_name: str) -> str:
 def _nt_literal(value, datatype: str, zone: str | None = None) -> str | None:
     if datatype in ("date", "datetime", "timestamp") and not isinstance(value, bool) and str(value).strip():
         # Typed, as rulebook-to-owl types its own individuals: an untyped date is text to the rules, and every date function
-        # and date arithmetic over it is unbound (until 2026-12-20 a live row's datetime went over as text, so the town's
+        # and date arithmetic over it is unbound (until 2026-12-20 a live row's datetime went over as text, so the world's
         # world clock, a DATEADD of one, was blank on the rules alone).
         text = str(value).strip()
         if re.match(r"^\d{4}-\d{2}-\d{2}$", text):

@@ -2,7 +2,7 @@
 // Reads go to the engine (computed values) or the workspace (stored values);
 // writes go to the workspace. No rule lives here: a conclusion, card, alert,
 // count, button state or next number is always a field some engine computed.
-import { syncCandidates, stepByStepUpTo } from './candidates.mjs';
+import { syncCandidates, stepByStepOf } from './candidates.mjs';
 
 const snake = (name) => name.replace(/([a-z0-9])([A-Z])/g, '$1_$2').toLowerCase();
 const snakeRow = (row) => Object.fromEntries(Object.entries(row).map(([k, v]) => [snake(k), v]));
@@ -40,10 +40,10 @@ export function createExplainer({ ws, definedSwitches = () => [] }) {
 
   // The current-record summary under the Donny buttons, from the listed facts in effect.
   function recordSummary(facts) {
-    // The record's subject can leave town like anybody (Leave town on a card, Everyone leaves town): nothing is stated about him then,
+    // The record's subject can leave the world like anybody (Leave world on a card, Everyone leaves the world): nothing is stated about him then,
     // and the summary says exactly that, in the same words as when he is here with nothing stated. Until 2026-12-13 this threw
     // ("Page text record-subject names "Donny", which is no thing's label"), so with Donny gone her page had nothing to show and the
-    // conversation could not look at the town (describe_town reads this page): an assistant asked to build a town from nothing was
+    // conversation could not look at the world (describe_world reads this page): an assistant asked to build a world from nothing was
     // told of an error about Donny, and said so in its answer.
     const subject = ws.rows('Things').find((thing) => thing.Label === text('record-subject'));
     const kindOf = Object.fromEntries(ws.rows('Properties').map((p) => [p.PropertyId, p.PropertyKind]));
@@ -73,11 +73,10 @@ export function createExplainer({ ws, definedSwitches = () => [] }) {
     const rules = [...ws.rows('Rules')].sort(bySort);
     for (const r of ws.rows('NodeLayouts')) (layouts[r.Layout] ||= {})[r.NodeKey] = [r.X, r.Y];
     // (whether this world is small enough to be reasoned step by step here: past that size it has no candidate rows, and this page says where
-    // its conclusions are instead of showing none; candidates.mjs, stepByStepUpTo)
-    const individuals = things.filter((thing) => thing.Kind === 'individual').length, upTo = stepByStepUpTo(ws);
+    // its conclusions are instead of showing none; candidates.mjs, stepByStepOf: past the size, or with a chain through a class that reads the clock)
     return {
       texts: texts(),
-      size: { individuals, upTo, stepByStep: individuals <= upTo },
+      size: stepByStepOf(ws),
       graph: snakeRow(graph),
       rules: rules.filter((r) => !r.IsAddition).map(snakeRow),
       addedRules: rules.filter((r) => r.IsAddition).map(snakeRow),
@@ -175,14 +174,14 @@ export function createExplainer({ ws, definedSwitches = () => [] }) {
       for (const row of ws.rows('Rules')) ws.patch('Rules', row.RuleId, { IsEnabled: said('rule', row.RuleId) });
       for (const field of definedSwitches()) ws.patch('Graphs', world.GraphId, { [field]: said('defined', field) });
     }
-    // Who leaves the town: everybody, or the ones the template names.
+    // Who leaves the world: everybody, or the ones the template names.
     const leaving = sc.EveryoneLeaves ? ws.rows('Things').filter((t) => t.Kind === 'individual').map((t) => t.ThingId)
       : ws.rows('ScenarioDepartures').filter((x) => x.Scenario === id && ws.get('Things', x.Thing)).map((x) => x.Thing);
     if (leaving.length) { removeThings(leaving); syncCandidates(ws, (await nextNumbers(engine)).candidate); }
     return { note: sc.Note || '', layout: sc.Layout, clearsSelection: !!sc.ClearsSelection, clearsFormMessage: !!sc.ClearsFormMessage };
   }
 
-  // Individuals leave the town: with them go the rows that name them elsewhere (a competency question about them, a link of
+  // Individuals leave the world: with them go the rows that name them elsewhere (a competency question about them, a link of
   // theirs to another vocabulary), as the ontology editor's delete of the row does. The caller then runs syncCandidates, which
   // takes their facts and candidate rows. Returns how many rows it removed.
   function removeThings(ids) {
@@ -234,12 +233,12 @@ export function createExplainer({ ws, definedSwitches = () => [] }) {
   }
   const notAClass = (text) => new Error(`"${text}" is not a class of this world. The classes are: ${classes().map((c) => c.Label).join(', ')}`);
 
-  // A class a reader adds: a row like the ones a town file brings (townfile.mjs: Kind class, carried with the town, and so written into its
+  // A class a reader adds: a row like the ones a world file brings (worldfile.mjs: Kind class, carried with the world, and so written into its
   // file again), a kind of another class (SubClassOf, which the Subclass rule reads). Somebody is stated to be one like any other class.
   // A class that is not said to be a kind of anything is a kind of the class the rulebook names for that (__meta__ new-class-kind-of:
   // Person. Owner, 2026-12-19: "If the isA thing is not a building, then it is a person"): the street draws a person, a school and a
   // building, each once it is concluded, so a Mechanic is somebody in a house because a Mechanic is a kind of Person, and a Library is a
-  // building because it was said to be a kind of Building. A name that is taken, by a class or by somebody in town, is refused.
+  // building because it was said to be a kind of Building. A name that is taken, by a class or by somebody in the world, is refused.
   function classNamed(label, { subClassOf = null } = {}) {
     const name = String(label ?? '').trim();
     if (!name) throw new Error('A class needs a name');
@@ -261,8 +260,8 @@ export function createExplainer({ ws, definedSwitches = () => [] }) {
 
   // A class there is, changed: what it is a kind of (SubClassOf: another class, or none), and its name in words. Owner, 2026-12-19, three
   // times in one evening: "I want to make Library a subclass of Building ... Why can't we do this?" (the conversation could only add a class).
-  // A kind of itself, by any number of steps, is refused; so is a parent that is no class. The platform's own classes (the rows no town
-  // brought) keep the place the build gives them: a town is laid with the build's rows for them, so a change here would be gone at the next
+  // A kind of itself, by any number of steps, is refused; so is a parent that is no class. The platform's own classes (the rows no world
+  // brought) keep the place the build gives them: a world is laid with the build's rows for them, so a change here would be gone at the next
   // opening, and it is refused in words in place of that.
   function changeClass(said, { subClassOf, label } = {}) {
     const cls = classSaid(said);
@@ -272,7 +271,7 @@ export function createExplainer({ ws, definedSwitches = () => [] }) {
       const none = subClassOf === null || String(subClassOf).trim() === '';
       const broader = none ? null : classSaid(subClassOf);
       if (!none && !broader) throw notAClass(subClassOf);
-      if (cls.IsCarried !== true) throw new Error(`${cls.Label} is one of the platform's own classes: what it is a kind of is the build's to say, and is the same in every town`);
+      if (cls.IsCarried !== true) throw new Error(`${cls.Label} is one of the platform's own classes: what it is a kind of is the build's to say, and is the same in every world`);
       for (let up = broader, steps = 0; up; up = up.SubClassOf ? ws.get('Things', up.SubClassOf) : null) {
         if (up.ThingId === cls.ThingId) throw new Error(`${broader.Label} is already a kind of ${cls.Label}: ${cls.Label} cannot be a kind of it too`);
         if (++steps > 100) throw new Error(`The classes above ${broader.Label} go round in a circle`);
@@ -287,14 +286,19 @@ export function createExplainer({ ws, definedSwitches = () => [] }) {
       changes.Label = name;
     }
     if (!Object.keys(changes).length) throw new Error(`Say what to change of ${cls.Label}: what it is a kind of, or its name`);
-    return ws.patch('Things', cls.ThingId, changes);
+    const row = ws.patch('Things', cls.ThingId, changes);
+    // (a class made a kind of one the world does not hold, the platform's Building in the Family Fair, brings it in, and what it is a kind of: as a
+    // class added as a kind of one does (classNamed). Owner, 2026-12-22: "make all of the rides subclass of building. Then the rides will just show up
+    // as generic buildings on the street")
+    if (changes.SubClassOf) bringIn(ws.get('Things', changes.SubClassOf));
+    return row;
   }
 
   // A fact stated by its keys (a subject, a property, and a thing or a value): what the rulebook
   // has no row for yet gets its rows, the fact joins the list and is switched on. next is
   // nextNumbers(), read before anything changed; it is moved on, so several facts can follow.
   // What somebody is, is a class, and a link is to somebody or something in the world: a fact that names anything else is refused here, whoever
-  // asks for it, because the town's tables cannot be written from one (owner, 2026-12-19: "Mr. Carter is a Mechanic", Mechanic no class).
+  // asks for it, because the world's tables cannot be written from one (owner, 2026-12-19: "Mr. Carter is a Mechanic", Mechanic no class).
   function stateFact(next, subjectId, prop, objectId, value) {
     const about = ws.need('Things', subjectId);
     if (about.Kind !== 'individual') throw new Error(`${about.Label} is a ${about.Kind}, not somebody or something in the world: a fact is stated of an individual`);

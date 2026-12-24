@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="/ticket.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Town Hall</title>
+<link rel="stylesheet" href="town-hall.css">
+<script>if (self !== top) { document.documentElement.classList.add('in-frame'); }</script>
+</head>
+<!-- The Town Hall, a visualizer of a world of type Town: the capitol on its hill with the council chamber behind its columns, the results board of an
+     election, the world's notices, and the square below with its wards, its residents and its businesses, drawn from the world's own answer (GET /api/world).
+     Which classes and kinds of fact it draws are the catalog's (GET /api/visualizers/TownHall: its widgets and the terms each binds); plan.js works out where
+     each thing stands from the facts that hold, and town-hall.js draws it and keeps it moving. It states nothing, except when somebody is dragged onto a
+     candidate (on the board, or in person): they vote for that candidate, and for nobody else. Every word it shows is a WorldTexts row (hall-*). -->
+<body>
+<header>
+  <h1 id="title"></h1>
+  <p id="lede" class="lede"></p>
+  <p id="note" class="note" role="status" hidden></p>
+  <p id="message" role="status"></p>
+</header>
+<main>
+  <div class="scene">
+    <!-- What the world holds that the Town Hall has no drawing for: its individuals (a face and a name each, opening their card) and its kinds of fact. -->
+    <aside id="carried" class="unknowns hall-carried" data-placed aria-label="Not drawn here" hidden><div id="carried-things"></div><div id="carried-kinds"></div></aside>
+    <svg id="hall" role="img" aria-label="The town hall: the capitol and its council chamber, the results board, the world's notices, and the square with its wards, residents and businesses" preserveAspectRatio="xMidYMid meet"></svg>
+  </div>
+</main>
+<script type="module" src="town-hall.js"></script>
+</body>
+</html>

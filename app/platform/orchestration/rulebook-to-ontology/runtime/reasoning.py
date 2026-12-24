@@ -28,7 +28,11 @@ formulas decide which hold), and its ``Holds`` is "stated here, or made true by 
 
   chain        ``P`` from ``Q`` then ``R``: a table ``<P>Paths`` of every pair of rows that meet (a ``Q`` fact ending where
                an ``R`` fact begins); a path holds when both rows do, and ``P``'s table gathers the paths.
-               Switch ``ChainIsOn``.
+               Switch ``ChainIsOn``. A chain THROUGH a class (``ChainThrough``; OWL's rolification, the middle link the
+               class's own property of being itself, owl:hasSelf) holds only where the individual between its two links is
+               a member of the class: the path also reads that (``MiddleIs<Class>``). Max is riding the Comet while his turn
+               on it is a turn on the ride: has turn, then is a turn on, through RidingTurn. A class whose membership
+               reads the chain's own head is refused by name.
   transitive   ``P`` over any number of links: the property's table holds a row for every pair a path can join (the
                closure of every link that could hold directly: stated here, or named by a row of another table), its
                direct links are ``HoldsDirectly``, and the rulebook's own ``closure`` field closes over them, to any
@@ -121,12 +125,25 @@ WORLD_NOW_FORMULA = ('=IF({{ClockInstant}} <> "", IF(AND({{ClockIsRunning}}, {{C
 #                      by its own name): the one such value, blank when no link or several links of the kind reach one
 #   SUM/MIN/MAX({{link.p}})  over every link of the kind that holds and reaches a value (SUM of none is 0, MIN and MAX blank)
 #   COUNT({{link}})    how many links of the kind hold
+#   SUM/MIN/MAX({{link.p}}, <condition>, ...) and COUNT({{link}}, <condition>, ...): only the links whose far end meets
+#                      every condition, each a comparison ``{{link.q}} <op> <here>`` of a value q at the far end (of the same
+#                      link) with the individual's own value ({{r}}), the world's now (NOW()) or a number; <op> is <, <=, >, >=
+#                      or =. Times are compared with times, numbers with numbers; a blank on either side meets no condition
+#                      (the board in force at a turn's check: SUM({{b.minHeight}}, {{b.inForceFrom}} <= {{checkDoneAt}}) -
+#                      SUM({{b.minHeight}}, {{b.inForceUntil}} <= {{checkDoneAt}}))
 #   NOW()              the world's now (WorldNow), never the time outside it
 # The value is blank while any value it reads is blank (an unknown start is no end time), except a SUM or a COUNT, which
 # reads the facts in hand.
 AGGREGATED = {"SUM": "SUMIFS", "MIN": "MINIFS", "MAX": "MAXIFS"}
-REFERENCE = re.compile(r"\b(SUM|MIN|MAX)\(\s*\{\{(\w+)\.(\w+)\}\}\s*\)|\bCOUNT\(\s*\{\{(\w+)\}\}\s*\)"
+_CONDITION = r"\{\{\w+\.\w+\}\}\s*(?:<=|>=|<|>|=)\s*(?:\{\{\w+\}\}|NOW\(\s*\)|-?\d+(?:\.\d+)?)"
+REFERENCE = re.compile(r"\b(SUM|MIN|MAX)\(\s*\{\{(\w+)\.(\w+)\}\}((?:\s*,\s*" + _CONDITION + r")*)\s*\)"
+                       r"|\bCOUNT\(\s*\{\{(\w+)\}\}((?:\s*,\s*" + _CONDITION + r")*)\s*\)"
                        r"|\{\{(\w+)(?:\.(\w+))?\}\}|\b(NOW|TODAY)\(\s*\)")
+# One condition of an aggregation along a link: (link, its far end's value, the comparison, a value here | NOW | a number).
+CONDITION = re.compile(r"\{\{(\w+)\.(\w+)\}\}\s*(<=|>=|<|>|=)\s*(?:\{\{(\w+)\}\}|(NOW)\(\s*\)|(-?\d+(?:\.\d+)?))")
+# A condition's comparison in a field's name, and between two times: a <op> b is DATETIME_DIFF(b, a) <mirrored op> 0.
+CONDITION_WORDS = {"<": "Below", "<=": "AtMost", ">": "Above", ">=": "AtLeast", "=": "Is"}
+MIRRORED = {"<": ">", "<=": ">=", ">": "<", ">=": "<=", "=": "="}
 # A definition that compares two values: the member's value of CompareValue, CompareOp, the other end's of CompareToValue.
 COMPARISON = ("CompareValue", "CompareOp", "CompareToValue")
 # A definition that says the classes a member is NOT of (a closed-world complement, with IsClosedWorld): a list of classes.
@@ -224,6 +241,11 @@ def _absent(said: dict) -> bool:
         and not _yes(said.get("OnInverse"))
 
 
+def fits(name: str) -> bool:
+    """Whether a field's name keeps its meaning as a Postgres column: Postgres keeps 63 characters of a name (of its snake-case column)."""
+    return len(_snake(name)) <= 63
+
+
 def _field(name, datatype, typ, description, **more):
     return {"name": name, "datatype": datatype, "type": typ, "nullable": True, "Description": description, **more}
 
@@ -291,6 +313,7 @@ class _Reasoning:
         self.props, self.owner = {}, {}  # property -> its axioms; property -> the table that states it
         self.rules = defaultdict(list)   # property -> [(property it makes true, read backwards?, switch)]
         self.chains, self.transitive = {}, set()
+        self.through, self.middles = {}, []    # a chain's head -> the class it goes through; (paths table, class, field) to fill
         self.linear = {}                 # a chain's head that is one of its own links -> (which link it is, the other link)
         self.domain, self.range = defaultdict(list), defaultdict(list)   # class -> properties
         self.classes, self.kinds = {}, defaultdict(set)                  # class -> its type field; class -> classes it is a kind of
@@ -367,6 +390,10 @@ class _Reasoning:
                 for s in steps:
                     self.known(s, f"the chain of {p}")
                 self.chains[p] = tuple(steps)
+                if row.get("ChainThrough"):
+                    self.through[p] = row["ChainThrough"]
+            elif row.get("ChainThrough"):
+                raise ReasoningError(f"{p} goes through the class {row['ChainThrough']} (ChainThrough) and is no chain (ChainOf)")
             if row.get("DomainClass"):
                 self.domain[row["DomainClass"]].append(p)
             if row.get("RangeClass"):
@@ -388,12 +415,27 @@ class _Reasoning:
                 self.values.append(row["FieldName"])
                 self.value_props[row.get("OntologyLabel") or row["FieldName"]] = (INDIVIDUALS, INDIVIDUAL_KEY, row["FieldName"])
                 if row.get("ValueFormula") not in (None, ""):
-                    self.derived[row.get("OntologyLabel") or row["FieldName"]] = {"field": row["FieldName"], "formula": str(row["ValueFormula"])}
-                if row.get("DomainClass"):
+                    # A derived value with a domain is computed for the members of that class only, and never concludes it:
+                    # it is worked out, never said (a count is 0, and never blank, of every individual of the world).
+                    self.derived[row.get("OntologyLabel") or row["FieldName"]] = {"field": row["FieldName"], "formula": str(row["ValueFormula"]),
+                                                                                   "domain": row.get("DomainClass") or None}
+                elif row.get("DomainClass"):
                     self.value_domains[row["DomainClass"]].append((INDIVIDUALS, row["FieldName"]))
         self.kept()
         self.definitions()
         self.given()
+        for head, c in sorted(self.through.items()):
+            if c not in self.classes:
+                raise ReasoningError(f"The chain of {head} goes through the class {c}, which the ontology does not have")
+        for prop, info in sorted(self.derived.items()):
+            if info["domain"] and info["domain"] not in self.classes:
+                raise ReasoningError(f"The derived value {prop} is of the class {info['domain']} (its domain), which the ontology does not have")
+        seen_pairs, once = set(), []        # two classes are disjoint both ways: one check, one count
+        for pair in self.disjoint_classes:
+            if frozenset(pair) not in seen_pairs:
+                seen_pairs.add(frozenset(pair))
+                once.append(pair)
+        self.disjoint_classes = once
         for c in list(self.domain) + list(self.range) + list(self.value_domains) + [b for k in self.kinds.values() for b in k] \
                 + [c for pair in self.disjoint_classes for c in pair]:
             if c not in self.classes:
@@ -916,9 +958,19 @@ class _Reasoning:
                                + ("." if self.self_links else ", and the path does not come back to where it began."),
                                formula=f"={meets}"))
         on = self.switch(table, "chain")
+        through = self.through.get(head)
+        middle = []
+        if through:
+            # (its formula is written once the classes are: a class may be defined by a derived value, which reads the links)
+            field = self.new(table, _field(f"MiddleIs{_cap(through)}", "boolean", "lookup",
+                                           f"Whether the individual between the two facts (Middle) is a {through}: the chain goes through it.",
+                                           formula=None))
+            self.middles.append((table, head, through, field))
+            middle = [f"{{{{{field}}}}}"]
         self.new(table, _field("Holds", "boolean", "calculated", f"TRUE when this path makes {head} true from PathStart to PathEnd: "
-                               "both facts hold and the Property chain rule is on.",
-                               formula=f"=IF(AND({{{{Meets}}}}, {{{{{on}}}}}, {{{{UpperHolds}}}}, {{{{LowerHolds}}}}), TRUE())"))
+                               "both facts hold" + (f", the individual between them is a {through}," if through else "")
+                               + " and the Property chain rule is on.",
+                               formula=f"=IF({_and(['{{Meets}}', f'{{{{{on}}}}}', '{{UpperHolds}}', '{{LowerHolds}}', *middle])}, TRUE())"))
         starts = defaultdict(list)
         for low_id, (a, b) in self.ends_of(lower).items():
             starts[a].append((low_id, b))
@@ -1126,9 +1178,11 @@ class _Reasoning:
             body = self.derived[prop]["formula"]
             out = set()
             for m in REFERENCE.finditer(body):
-                named = m.group(3) or m.group(6) or (m.group(5) if not m.group(6) else None)
+                named = m.group(3) or m.group(8) or (m.group(7) if not m.group(8) else None)
                 if named in self.derived:
                     out.add(named)
+                for c in CONDITION.finditer((m.group(4) or "") + (m.group(6) or "")):
+                    out |= {n for n in (c.group(2), c.group(4)) if n in self.derived}
             return out
 
         order, state = [], {}
@@ -1156,6 +1210,7 @@ class _Reasoning:
                 raise ReasoningError(f"The derived value {prop} writes a table's field ({body}): a derived value names the "
                                      "ontology's values and links ({{value}}, {{link.value}}), never a table")
             guards = []
+            conditioned, aggregations = [0], [0]        # this value's condition fields named by number, and its aggregations with conditions
 
             def guard(term):
                 if term not in guards:
@@ -1187,19 +1242,91 @@ class _Reasoning:
                     self.new(people, _field(name, datatype, typ, words, formula=formula))
                 return name
 
+            def lookup_on(table: _Table, end: str, column: str, what: str) -> str:
+                """The value ``column`` of the individual at ``end`` of a link's row, looked up on the row."""
+                looked = f"{end}{_cap(column)}"
+                if not table.has(looked):
+                    self.new(table, _field(looked, datatype_of(column), "lookup", f"The {what} of the individual at {end}.",
+                                           formula=f"=INDEX({INDIVIDUALS}!{{{{{column}}}}}, MATCH({{{{{end}}}}}, {INDIVIDUALS}!{{{{{INDIVIDUAL_KEY}}}}}, 0))"))
+                return looked
+
+            def conditions(link: str, text: str) -> tuple:
+                """(the criteria that keep only the link's rows meeting each condition, the name of a field that aggregates with them,
+                and the words they add to its description). Each condition is a yes/no field of the link's own rows: TRUE when both sides
+                are said and compare, named for what it compares (InForceFromAtMostCheckDoneAt). An aggregation with conditions is named for
+                the derived value that reads it and its place there (RideMinCmSum1): a name made of the link, the value and every condition
+                outgrows the 63 characters Postgres keeps of a column's name, and two such names would then be one column."""
+                criteria, words = [], []
+                for c in CONDITION.finditer(text or ""):
+                    c_link, c_value, op, c_own, c_now, c_number = c.groups()
+                    said_as = c.group(0)
+                    if c_link != link:
+                        raise ReasoningError(f"The derived value {prop} adds up along {link} where {said_as}: a condition reads a value at the "
+                                             f"far end of the same link, {{{{{link}.<a value>}}}}")
+                    if link not in self.props:
+                        raise ReasoningError(f"The derived value {prop} reads {{{{{link}}}}}, which is no link property of the ontology")
+                    src = self.final[link]
+                    table = src.table
+                    column = column_of(c_value, prop)
+                    left, left_type = lookup_on(table, src.to, column, c_value), datatype_of(column)
+                    if c_own is not None:
+                        own_column = column_of(c_own, prop)
+                        right, right_type, right_name = lookup_on(table, src.frm, own_column, c_own), datatype_of(own_column), _cap(c_own)
+                        right_term = f"{{{{{right}}}}}"
+                    elif c_now:
+                        if self.clock is None:
+                            raise ReasoningError(f"The derived value {prop} reads NOW(), the world's clock, and the ontology has no clock "
+                                                 f"(the fields {', '.join(n for n, _, _ in CLOCK)} of its one world row)")
+                        self.prepare(table)
+                        right, right_type, right_name = WORLD_NOW, "datetime", "Now"
+                        if not table.has(right):
+                            self.new(table, _field(right, "datetime", "lookup", f"The world's now, from the one row of {WORLD}.",
+                                                   formula=f"=INDEX({WORLD}!{{{{{WORLD_NOW}}}}}, MATCH({{{{{WORLD}}}}}, {WORLD}!{{{{{WORLD_KEY}}}}}, 0))"))
+                        right_term = f"{{{{{right}}}}}"
+                    else:
+                        right, right_type, right_term = None, "number", c_number
+                        right_name = c_number.replace("-", "Minus").replace(".", "Point")
+                    timed = (left_type == "datetime", right_type == "datetime")
+                    if timed[0] != timed[1] or (not timed[0] and (left_type not in NUMBERS or right_type not in NUMBERS)):
+                        raise ReasoningError(f"The derived value {prop} compares {said_as}: {left_type} with {right_type}, a time with a number "
+                                             "(a condition compares a time with a time, or a number with a number)")
+                    said = [_said(table, left)] + ([_said(table, right)] if right is not None else [])
+                    test = (f'DATETIME_DIFF({right_term}, {{{{{left}}}}}, "seconds") {MIRRORED[op]} 0' if timed[0]
+                            else f"{{{{{left}}}}} {op} {right_term}")
+                    name = f"{_cap(c_value)}{CONDITION_WORDS[op]}{right_name}"
+                    if not fits(name):
+                        conditioned[0] += 1
+                        name = f"{_cap(prop)}Condition{conditioned[0]}"
+                    if not fits(name):
+                        raise ReasoningError(f"The derived value {prop} has a condition ({said_as}) whose field would be named {name}, "
+                                             f"{len(_snake(name))} characters as a column: Postgres keeps 63 of a name. Give {prop} a shorter name")
+                    if not table.has(name):
+                        self.new(table, _field(name, "boolean", "calculated",
+                                               f"TRUE when the {c_value} at {src.to} is {COMPARE_WORDS.get(op, 'the same as')} "
+                                               f"{'the world' + chr(39) + 's now' if c_now else (c_own + ' at ' + src.frm if c_own else c_number)}, both said.",
+                                               formula=f"=IF(AND({', '.join(said + [test])}), TRUE())"))
+                    criteria.append(f"{table.name}!{{{{{name}}}}}, TRUE()")
+                    words.append(said_as)
+                if not criteria:
+                    return "", None, ""
+                aggregations[0] += 1
+                return ("".join(f", {c}" for c in criteria), f"{_cap(prop)}{{}}{aggregations[0]}",
+                        f" whose far end meets {' and '.join(words)}")
+
             def replace(m) -> str:
-                aggregate, a_link, a_value, counted, own, own_value, clock = m.groups()
+                aggregate, a_link, a_value, a_conditions, counted, c_conditions, own, own_value, clock = m.groups()
                 if aggregate:
                     src, column, looked, counts = along(a_link, a_value)
+                    more, where, whose = conditions(a_link, a_conditions)
                     mine = src.frm
-                    criteria = f"{src.table.name}!{{{{{mine}}}}}, {INDIVIDUALS}!{{{{{INDIVIDUAL_KEY}}}}}, {src.table.name}!{{{{{counts}}}}}, TRUE()"
-                    name = on_people(f"{_cap(a_link)}{_cap(column)}{aggregate.title()}", "aggregation",
+                    criteria = f"{src.table.name}!{{{{{mine}}}}}, {INDIVIDUALS}!{{{{{INDIVIDUAL_KEY}}}}}, {src.table.name}!{{{{{counts}}}}}, TRUE(){more}"
+                    name = on_people(where.format(aggregate.title()) if where else f"{_cap(a_link)}{_cap(column)}{aggregate.title()}", "aggregation",
                                      "number" if aggregate == "SUM" else datatype_of(column),
-                                     f"The {aggregate.lower()} of {a_value} over the {a_link} links of this individual that hold.",
+                                     f"The {aggregate.lower()} of {a_value} over the {a_link} links of this individual that hold{whose}.",
                                      f"={AGGREGATED[aggregate]}({src.table.name}!{{{{{looked}}}}}, {criteria})")
                     if aggregate != "SUM":
-                        many = on_people(f"{_cap(a_link)}{_cap(column)}Count", "aggregation", "integer",
-                                         f"How many {a_link} links of this individual hold and reach a {a_value}.",
+                        many = on_people(where.format(aggregate.title()) + "Count" if where else f"{_cap(a_link)}{_cap(column)}Count", "aggregation", "integer",
+                                         f"How many {a_link} links of this individual hold and reach a {a_value}{whose}.",
                                          f"=COUNTIFS({criteria})")
                         guard(f"{{{{{many}}}}} > 0")
                     return f"{{{{{name}}}}}"
@@ -1207,10 +1334,11 @@ class _Reasoning:
                     if counted not in self.props:
                         raise ReasoningError(f"The derived value {prop} counts {{{{{counted}}}}}, which is no link property of the ontology")
                     src = self.final[counted]
-                    name = on_people(f"{_cap(counted)}AsSubjectCount", "aggregation", "integer",
-                                     f"How many {counted} facts hold with this individual as their subject.",
+                    more, where, whose = conditions(counted, c_conditions)
+                    name = on_people(where.format("Count") if where else f"{_cap(counted)}AsSubjectCount", "aggregation", "integer",
+                                     f"How many {counted} facts hold with this individual as their subject{whose}.",
                                      f"=COUNTIFS({src.table.name}!{{{{{src.frm}}}}}, {INDIVIDUALS}!{{{{{INDIVIDUAL_KEY}}}}}, "
-                                     f"{src.table.name}!{{{{{src.holds}}}}}, TRUE())")
+                                     f"{src.table.name}!{{{{{src.holds}}}}}, TRUE(){more})")
                     return f"{{{{{name}}}}}"
                 if clock:
                     if clock == "TODAY":
@@ -1241,6 +1369,7 @@ class _Reasoning:
             field = next(f for f in people.body["schema"] if f["name"] == info["field"])
             field["type"] = "calculated"
             field["formula"] = f"=IF({_and(guards)}, {translated})" if guards else f"={translated}"
+            info["guards"], info["translated"] = guards, translated        # (a domain's membership joins the guards: after_classes)
             field["Description"] = (f"{prop}, derived: {text if text.startswith('=') else '=' + text}"
                                     + (" (blank while a value it reads is blank)." if guards else "."))
 
@@ -1412,6 +1541,50 @@ class _Reasoning:
             if info.get("virtual"):
                 self.concluded_class[c] = final[c]      # nobody is stated to be one: every member is a conclusion
         self.stated_class = renamed
+
+    def after_classes(self):
+        """What needs the classes' own fields, written once they are: a derived value of a class (its domain) is
+        computed for that class's members only, blank for everyone else; and a chain through a class reads, on each
+        path, whether the individual between its two links is a member. Each is refused by name when the class's
+        membership reads the thing that reads it (the fields of a rulebook form a DAG)."""
+        people = self.people
+        for prop, info in sorted(self.derived.items()):
+            c = info.get("domain")
+            if not c:
+                continue
+            member = self.final_class[c]
+            if self.reads((INDIVIDUALS, member), (INDIVIDUALS, info["field"])):
+                raise ReasoningError(f"The derived value {prop} is computed for members of {c}, and whether something is a {c} "
+                                     f"reads {prop}: a value computed from itself, which the fields of a rulebook cannot compute")
+            field = next(f for f in people.body["schema"] if f["name"] == info["field"])
+            field["formula"] = f"=IF({_and([f'{{{{{member}}}}}', *info['guards']])}, {info['translated']})"
+            field["Description"] = field["Description"].rstrip(".") + f"; worked out for a {c} only."
+        for table, head, c, name in self.middles:
+            member = self.final_class[c]
+            field = next(f for f in table.body["schema"] if f["name"] == name)
+            field["formula"] = (f"=INDEX({INDIVIDUALS}!{{{{{member}}}}}, MATCH({{{{Middle}}}}, "
+                                f"{INDIVIDUALS}!{{{{{INDIVIDUAL_KEY}}}}}, 0))")
+            src = self.final[head]
+            if self.reads((INDIVIDUALS, member), (src.table.name, src.holds)):
+                raise ReasoningError(f"The chain of {head} goes through {c}, and whether something is a {c} reads {head} itself: "
+                                     "a recursion the fields of a rulebook cannot compute")
+
+    def reads(self, start: tuple, target: tuple) -> bool:
+        """Whether the field ``start`` (table, field) reads ``target``, by any number of formulas."""
+        formulas = {(t, f["name"]): f.get("formula") or "" for t, body in self.rb.items()
+                    if isinstance(body, dict) and isinstance(body.get("schema"), list) for f in body["schema"]}
+        seen, todo = set(), [start]
+        while todo:
+            at = todo.pop()
+            if at == target:
+                return True
+            if at in seen:
+                continue
+            seen.add(at)
+            text = formulas.get(at, "")
+            todo += [(other, x) for other, x in re.findall(r"(\w+)!\{\{(\w+)\}\}", text)]
+            todo += [(at[0], x) for x in re.findall(r"(?<![!\w])\{\{(\w+)\}\}", text)]
+        return False
 
     def class_order(self, narrower: dict) -> list:
         """The classes in groups: a group is the classes that are kinds of each other."""
@@ -1595,7 +1768,7 @@ class _Reasoning:
                 if not parts:
                     continue
                 self.prepare(table)
-                self.new(table, _field(kind, "integer", "calculated", words[kind], formula="=" + " + ".join(parts)))
+                self.new(table, _field(kind, "integer", "calculated", words[kind], formula="=" + " + ".join(self.summed(table, kind, parts))))
                 total = f"{name}{kind}"
                 world.append(_field(total, "integer", "aggregation", f"{words[kind][:-1]}, over every row of {name}.",
                                     formula=f"=SUMIFS({name}!{{{{{kind}}}}}, {name}!{{{{{WORLD}}}}}, {WORLD}!{{{{{WORLD_KEY}}}}})"))
@@ -1609,6 +1782,10 @@ class _Reasoning:
             world.append(_field(f"{name}StatedCount", "integer", "aggregation", f"How many values {name} states.",
                                 formula=f"=COUNTIFS({name}!{{{{{WORLD}}}}}, {WORLD}!{{{{{WORLD_KEY}}}}})"))
             sums["StatedCount"].append(f"{{{{{name}StatedCount}}}}")
+        # How many members each class has (stated, concluded or defined): the size of each class, on the one row.
+        for c in sorted(self.classes):
+            world.append(_field(f"{_cap(c)}MemberCount", "integer", "aggregation", f"How many individuals are a {c}: stated, concluded or by its definition.",
+                                formula=f"=COUNTIFS({INDIVIDUALS}!{{{{{WORLD}}}}}, {WORLD}!{{{{{WORLD_KEY}}}}}, {INDIVIDUALS}!{{{{{self.final_class[c]}}}}}, TRUE())"))
         total = lambda parts: "=" + (" + ".join(parts) if parts else "0")   # noqa: E731
         world.append(_field("CountOfStatedFacts", "integer", "calculated", "How many facts are stated.", formula=total(sums["StatedCount"])))
         world.append(_field("CountOfConclusions", "integer", "calculated", "How many facts hold that nobody stated, each counted once.",
@@ -1619,6 +1796,20 @@ class _Reasoning:
                             formula=total(sums["ViolationCount"])))
         world.append(_field("IsConsistent", "boolean", "calculated", "TRUE when nothing that must not hold does.",
                             formula="=AND({{CountOfContradictions}} = 0, {{CountOfViolations}} = 0)"))
+
+    SUM_PARTS = 20      # the most terms one formula adds up (a translator nests a sum one level a term; rulebook-to-postgres stops at 50)
+
+    def summed(self, table: _Table, name: str, parts: list) -> list:
+        """The terms of a long sum, as at most SUM_PARTS fields of the same row that each add up at most SUM_PARTS of them. A world with many
+        derived values counts each as a conclusion of every row (the Family Fair's turns: about seventy), and a sum of seventy terms in one
+        formula was more than rulebook-to-postgres would nest (2026-12-22: "Maximum recursion depth (50) exceeded")."""
+        if len(parts) <= self.SUM_PARTS:
+            return parts
+        out = []
+        for n, at in enumerate(range(0, len(parts), self.SUM_PARTS), 1):
+            out.append("{{" + self.new(table, _field(f"{name}Part{n}", "integer", "calculated", f"Part {n} of {name}: the terms it adds up, {self.SUM_PARTS} to a field.",
+                                                       formula="=" + " + ".join(parts[at:at + self.SUM_PARTS]))) + "}}")
+        return self.summed(table, name, out) if len(out) > self.SUM_PARTS else out
 
     # ------------------------------------------------------------------ the whole
     def build(self):
@@ -1640,6 +1831,7 @@ class _Reasoning:
                 self.gather(prop)
         self.derive()           # (before the classes: a definition may read a derived value)
         self.class_fields()
+        self.after_classes()
         self.tally = defaultdict(lambda: defaultdict(list))
         rows = []
         for prop in sorted(self.props):

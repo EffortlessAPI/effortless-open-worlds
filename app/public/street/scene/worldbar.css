@@ -1,0 +1,17 @@
+/* The world's bar (scene/worldbar.js): the graph's own + ⚙ ? in a frame, in the top right corner of a visualizer. The frame is as big as the graph page says
+   it needs: the three buttons, or the buttons and the box one of them has open. */
+#world-bar { position: fixed; top: 8px; right: 8px; z-index: 40; width: 150px; height: 48px; pointer-events: auto; }
+#world-bar iframe { width: 100%; height: 100%; border: 0; display: block; background: transparent; color-scheme: normal; }
+#world-bar.open { z-index: 45; }
+.world-bar-help { position: fixed; right: 8px; z-index: 46; max-width: min(420px, calc(100vw - 16px)); padding: 10px 12px; border: 1px solid #cdd8e3; border-radius: 12px;
+  background: #fff; box-shadow: 0 10px 30px rgba(0,0,0,.2); font: 13px/1.45 Figtree, system-ui, sans-serif; color: #1c2a3a; }
+.world-bar-help[hidden] { display: none; }
+.world-bar-help p { margin: 6px 0 0; }
+/* The bar's corner is its own (2026-12-21: it covered the heading of the list beside it, "Carried facts", "Not drawn here", and the Workflow's legend, on every
+   visualizer). Said once here, never per visualizer: a header leaves the bar's width free, and a list at a scene's top right (the Unknowns widget) starts
+   under the bar where the scene reaches the top of the window (framed in a stop: the page's own header is hidden there); a list that says
+   it is `data-placed` has a place of its own, away from the corner (Town Hall's, on the pavement). */
+html.has-world-bar body > header { padding-right: 150px; box-sizing: border-box; }
+html.in-frame.has-world-bar .unknowns[class]:not([data-placed]) { top: 58px; max-height: calc(100% - 68px); }
+/* The open box has its own room (worldbar.js sets the width): the page's right side is kept free, so the picture is drawn beside the box, never under it. */
+html.world-bar-open body { margin-right: var(--world-bar-reserve, 0); }

@@ -16,16 +16,16 @@ import { isStepByStep } from './candidates.mjs';
 
 const CHECK_LIMIT_MS = 6 * 60 * 1000;   // the reasoner's own limit is 5 minutes (owl_reasoner.TIMEOUT)
 
-export function createOwl({ ws, concepts, townFacts }) {
+export function createOwl({ ws, concepts, worldFacts }) {
   // The live ontology, and with `conclusions` what the engine concluded from it (for the reasoner's comparison).
   async function live(engine, { conclusions = false, id } = {}) {
     const { doc, nextCandidate } = await concepts.ontology(engine);
     if (conclusions && !isStepByStep(ws)) {
       // A world past the step-by-step size has no candidate rows: the stored rulebook holds what was stated, and what this app concludes is
-      // what holds in the town's tables (candidates.mjs, stepByStepUpTo). So the facts handed to the reasoner's comparison are those: a row for
+      // what holds in the world's tables (candidates.mjs, stepByStepUpTo). So the facts handed to the reasoner's comparison are those: a row for
       // each link and each class membership the tables hold, stated or concluded. A class the rulebook DEFINES is left out, as it is for a
       // small world (its own engine concludes nothing of one, and the file the reasoner reads carries no definition).
-      const facts = await townFacts(engine, id);
+      const facts = await worldFacts(engine, id);
       const label = new Map(ws.rows('Things').map((t) => [t.ThingId, t.Label ?? t.ThingId]));
       const classes = new Set(ws.rows('Things').filter((t) => t.Kind === 'class').map((t) => t.ThingId));
       const type = ws.rows('Properties').find((p) => p.PropertyKind === 'type').PropertyId;

@@ -1,0 +1,100 @@
+@import url('../street/scene/card.css');        /* one individual's card, shared with the Street */
+@import url('../street/widgets/unknowns.css');  /* the list of what is not drawn (the Unknowns widget) */
+@import url('../street/widgets/links.css');     /* the links drawn on hover (the LinksOnHover widget) */
+:root { color-scheme: light; --ink: #1c2a3a; --quiet: #5b6b7d; --line: #cdd8e3; --panel: #fff; --accent: #4b32c3; --gold: #f2b01e; --kin: #2e9d6b; font: 15px/1.45 Figtree, system-ui, sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 12px 16px 24px; background: #f3efe6; color: var(--ink); }
+h1 { margin: 0; font-size: 1.35rem; }
+.lede { margin: 4px 0 10px; color: var(--quiet); max-width: 80ch; }
+.note { margin: 0 0 8px; padding: 8px 12px; border-radius: 10px; background: #fff3c4; color: #6b4e00; max-width: 80ch; }
+.note[hidden], .lineage[hidden] { display: none; }
+#message { min-height: 1.3em; margin: 0; color: #a8201a; }
+.scene { position: relative; }
+#tree { width: 100%; height: auto; display: block; border-radius: 14px; border: 1px solid var(--line); background: #cfe9f7; user-select: none; touch-action: none; }
+
+/* What is not drawn: the Unknowns widget's list, a little wider here for the kinds of fact. */
+.tree-carried { top: 10px; width: 150px; }
+.tree-carried .carried-kind { display: flex; justify-content: space-between; gap: 6px; padding: 2px 4px; font-size: 11.5px; color: #3c4a58; }
+.tree-carried .carried-kind b { color: #8a96a3; font-weight: 600; }
+.tree-carried #carried-things[hidden] + #carried-kinds h3 { margin-top: 0; padding-top: 0; border-top: 0; }
+
+/* The tree itself: its canopy sways a little, a leaf falls now and then. */
+.canopy { transform-box: fill-box; transform-origin: 50% 100%; animation: sway 7s ease-in-out infinite alternate; }
+.canopy.b { animation-duration: 9s; animation-delay: -3s; }
+@keyframes sway { from { transform: rotate(-0.8deg); } to { transform: rotate(0.8deg); } }
+.leaf { animation: fall 11s linear infinite; }
+@keyframes fall { 0% { transform: translate(0, 0) rotate(0); opacity: 0; } 8% { opacity: 1; } 100% { transform: translate(60px, 520px) rotate(540deg); opacity: 0; } }
+.gen-sign text { font: 800 12px Figtree, system-ui, sans-serif; fill: #fff7e6; text-anchor: middle; letter-spacing: 0.04em; }
+.title-banner text { font: 900 22px Figtree, system-ui, sans-serif; fill: #6b3d14; text-anchor: middle; letter-spacing: 1px; }
+.none-words { font: 800 18px Figtree, system-ui, sans-serif; fill: #1c2a3a; text-anchor: middle; }
+.bench-words { font: italic 700 12px Figtree, system-ui, sans-serif; fill: #3c4a58; text-anchor: middle; }
+
+/* The lines of the tree: a parent's line down to the bar over their children, the bar, and each child's drop. Stated solid, concluded dashed (the links
+   widget's colours). A sibling who hangs under a bar by their own sibling link drops on a dotted line. Lit gold along the picked one's ancestors. */
+.kin-line { fill: none; stroke: #6b4a2b; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.kin-line.concluded { stroke: #0d7d6c; stroke-width: 3; stroke-dasharray: 7 5; }
+.kin-line.half { stroke-dasharray: 2 5; }
+.kin-line.lit { stroke: var(--gold); stroke-width: 5; filter: drop-shadow(0 0 4px rgb(242 176 30 / 0.8)); }
+.kin-line.lit.concluded { stroke-dasharray: 7 5; }
+.kin-line.bar-lit:not(.lit) { display: none; }
+.bond { fill: none; stroke: #d6336c; stroke-width: 3; stroke-linecap: round; }
+.bond.concluded { stroke: #0d7d6c; }
+.bond.one-way { stroke-dasharray: 6 5; }
+.bond-rings circle { fill: none; stroke: #d6336c; stroke-width: 2.4; }
+.bond-rings.concluded circle { stroke: #0d7d6c; }
+.bond-arrow { fill: #d6336c; }
+
+/* The people: the Street's look, a big head on a small body. */
+.person { cursor: grab; }
+.person.dragging { cursor: grabbing; pointer-events: none; filter: drop-shadow(0 8px 8px rgb(0 0 0 / 0.35)); }
+.person .ring { fill: #fff; stroke: #1c2a3a; stroke-width: 2; }
+.person .initial { font: 700 14px Figtree, system-ui, sans-serif; fill: #1c2a3a; text-anchor: middle; }
+.person .name { font: 800 11px Figtree, system-ui, sans-serif; fill: #1c2a3a; text-anchor: middle; paint-order: stroke; stroke: #ffffffdd; stroke-width: 3.5px; stroke-linejoin: round; }
+.person .born { font: 600 9.5px Figtree, system-ui, sans-serif; fill: #5b6b7d; text-anchor: middle; paint-order: stroke; stroke: #ffffffcc; stroke-width: 3px; }
+.person.related .ring { stroke: var(--accent); stroke-width: 4; }
+.person.picked .ring { stroke: var(--accent); stroke-width: 5; }
+.person .halo { fill: none; stroke-width: 6; opacity: 0; }
+/* A pet at its person's feet (the widget Pets): a small ring with its face, its name under it. */
+.pet { cursor: default; }
+.pet .ring { fill: #fff; stroke: #6b4a2b; stroke-width: 2; }
+.pet .halo { fill: none; stroke-width: 5; opacity: 0; }
+.pet.related .ring, .pet.picked .ring { stroke: var(--accent); stroke-width: 3.5; }
+.pet .initial { font: 700 11px Figtree, system-ui, sans-serif; fill: #1c2a3a; text-anchor: middle; }
+.pet .name { font: 800 10px Figtree, system-ui, sans-serif; fill: #1c2a3a; text-anchor: middle; paint-order: stroke; stroke: #ffffffdd; stroke-width: 3.5px; stroke-linejoin: round; }
+.person.ancestor .halo { opacity: 1; stroke: var(--gold); filter: drop-shadow(0 0 6px rgb(242 176 30 / 0.9)); animation: glow 1.6s ease-in-out infinite alternate; }
+.person.descendant .halo { opacity: 1; stroke: var(--kin); filter: drop-shadow(0 0 5px rgb(46 157 107 / 0.8)); }
+@keyframes glow { from { stroke-width: 5; } to { stroke-width: 8; } }
+.person .tag { opacity: 0; }
+.person.ancestor .tag.ancestor, .person.grandparent .tag.grandparent, .person.descendant .tag.descendant { opacity: 1; }
+.tag rect { stroke: #fff; stroke-width: 1.5; }
+.tag.ancestor rect { fill: #c98a06; } .tag.grandparent rect { fill: #8a4f9e; } .tag.descendant rect { fill: var(--kin); }
+.tag text { font: 800 9px Figtree, system-ui, sans-serif; fill: #fff; text-anchor: middle; letter-spacing: 0.03em; }
+.person.drop .ring { stroke: var(--accent); stroke-width: 6; stroke-dasharray: 5 3; }
+
+/* Pointing at a thing: everything it is not linked to steps back (the links widget marks them). */
+.thing.stepback { opacity: 0.35; }
+
+/* One person dropped on another: the links that can be stated between them. */
+.link-menu { position: absolute; z-index: 20; min-width: 210px; padding: 6px; border-radius: 12px; background: #fff; border: 1px solid var(--line); box-shadow: 0 12px 30px -10px rgb(0 0 0 / 0.45); font-size: 13px; }
+.link-menu[hidden] { display: none; }
+.link-menu h3 { margin: 2px 6px 6px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--quiet); }
+.link-menu button { display: block; width: 100%; padding: 6px 8px; border: 0; border-radius: 8px; background: none; font: inherit; color: var(--ink); text-align: left; cursor: pointer; }
+.link-menu button:hover, .link-menu button:focus-visible { background: #eef2f6; }
+.link-menu button.cancel { color: var(--quiet); font-size: 12px; }
+
+/* Who is picked, and their ancestors: a line under the tree. */
+.lineage { margin: 8px 0 0; padding: 8px 12px; border-radius: 10px; background: #fff; border: 1px solid var(--line); max-width: 110ch; }
+.lineage b { color: #6b3d14; }
+.lineage .chip { display: inline-block; margin: 0 2px; padding: 0 7px; border-radius: 999px; font-size: 12.5px; font-weight: 700; color: #fff; }
+.lineage .chip.ancestor { background: #c98a06; } .lineage .chip.grandparent { background: #8a4f9e; } .lineage .chip.descendant { background: var(--kin); }
+.lineage .none { color: var(--quiet); font-style: italic; }
+
+/* Inside a stop's left frame: no heading, the tree fills the frame. */
+html.in-frame body { padding: 0; background: #fff; }
+html.in-frame header { padding: 4px 12px; }
+html.in-frame header h1, html.in-frame .lede { display: none; }
+html.in-frame #tree { border: 0; border-radius: 0; }
+html.in-frame .tree-carried { right: 54px; }
+html.in-frame .lineage { margin: 6px 10px; }
+html.in-frame #message:empty { display: none; }
+@media (prefers-reduced-motion: reduce) { .canopy, .leaf, .person.ancestor .halo { animation: none; } }

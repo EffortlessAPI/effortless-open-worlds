@@ -1,0 +1,329 @@
+@import url('../street/scene/card.css');        /* one individual's card, shared with the Street */
+@import url('../street/widgets/unknowns.css');  /* the list of what is not drawn (the Unknowns widget) */
+@import url('../street/widgets/links.css');     /* the links drawn on hover (the LinksOnHover widget) */
+:root { color-scheme: light; --ink: #1c2a3a; --quiet: #5b6b7d; --line: #cdd8e3; --panel: #fff; --accent: #4b32c3; font: 15px/1.45 Figtree, system-ui, sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 12px 16px 24px; background: #f4f0e6; color: var(--ink); }
+h1 { margin: 0; font-size: 1.35rem; }
+.lede { margin: 4px 0 10px; color: var(--quiet); max-width: 84ch; }
+.note { margin: 0 0 8px; padding: 8px 12px; border-radius: 10px; background: #fff3c4; color: #6b4e00; max-width: 84ch; }
+.note[hidden] { display: none; }
+#message { min-height: 1.3em; margin: 0; color: #a8201a; }
+.scene { position: relative; }
+#fair { width: 100%; height: auto; display: block; border-radius: 14px; border: 1px solid var(--line); background: #bfe6ff; user-select: none; touch-action: none; }
+
+/* What is not drawn: the Unknowns widget's list, a little wider here for the kinds of fact. */
+.fair-carried { top: 10px; width: 150px; }
+.fair-carried .carried-kind { display: flex; justify-content: space-between; gap: 6px; padding: 2px 4px; font-size: 11.5px; color: #3c4a58; }
+.fair-carried .carried-kind b { color: #8a96a3; font-weight: 600; }
+.fair-carried #carried-things[hidden] + #carried-kinds h3 { margin-top: 0; padding-top: 0; border-top: 0; }
+
+/* The string lights over the green, and the bulbs on the rides: they twinkle, each in its own time. */
+.bulb { animation: twinkle 1.6s ease-in-out infinite alternate; }
+.bulb.b1 { animation-delay: -0.4s; } .bulb.b2 { animation-delay: -0.8s; } .bulb.b3 { animation-delay: -1.2s; }
+@keyframes twinkle { from { opacity: 1; } to { opacity: 0.45; } }
+.chase { animation: chase 0.9s steps(1, end) infinite; }
+.chase.odd { animation-delay: -0.45s; }
+@keyframes chase { 0% { fill: #fff6b0; } 50% { fill: #c98f1b; } }
+
+/* Signs and words. */
+.arch-words { font: 900 24px Figtree, system-ui, sans-serif; letter-spacing: 1.5px; fill: #fff; text-anchor: middle; paint-order: stroke; stroke: #9b1f3a; stroke-width: 5px; stroke-linejoin: round; }
+.plate-sign rect { fill: #fffdf5; stroke: #1c2a3a; stroke-width: 2; }
+.plate-sign text { font: 800 13px Figtree, system-ui, sans-serif; fill: #1c2a3a; text-anchor: middle; }
+.height-board text { font: 800 9.5px Figtree, system-ui, sans-serif; fill: #1c2a3a; text-anchor: middle; }
+.height-board .cm { font-size: 13px; font-weight: 900; fill: #b3261e; }
+.busy-sign text { font: 900 24px Figtree, system-ui, sans-serif; letter-spacing: 3px; fill: #ff3d6e; text-anchor: middle; filter: drop-shadow(0 0 4px #ff3d6e); }
+.busy-sign.flicker text { animation: neon-on 1.5s steps(1, end) 1, neon-buzz 7s steps(1, end) 1.5s infinite; }
+@keyframes neon-on { 0% { opacity: 0.1; } 12% { opacity: 1; } 20% { opacity: 0.2; } 34% { opacity: 1; } 42% { opacity: 0.3; } 60%, 100% { opacity: 1; } }
+@keyframes neon-buzz { 0%, 90%, 93%, 96%, 100% { opacity: 1; } 91%, 95% { opacity: 0.35; } }
+.no-fair text { font: 800 18px Figtree, system-ui, sans-serif; fill: #6b3a1a; text-anchor: middle; }
+.drop-hint { font: 700 12px Figtree, system-ui, sans-serif; fill: #4b32c3; paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; pointer-events: none; }
+.steam path { animation: steam 2.4s ease-in-out infinite; }
+@keyframes steam { 0% { opacity: 0; transform: translateY(3px); } 40% { opacity: 0.85; } 100% { opacity: 0; transform: translateY(-8px); } }
+.flag { transform-box: fill-box; transform-origin: 0 50%; animation: flap 1.8s ease-in-out infinite alternate; }
+@keyframes flap { from { transform: skewY(-6deg) scaleX(0.92); } to { transform: skewY(6deg) scaleX(1); } }
+
+.balloon { transform-box: fill-box; transform-origin: 50% 100%; animation: bob 3.2s ease-in-out infinite alternate; }
+.balloon.b1 { animation-delay: -0.8s; } .balloon.b2 { animation-delay: -1.6s; } .balloon.b3 { animation-delay: -2.4s; }
+@keyframes bob { from { transform: rotate(-4deg) translateY(0); } to { transform: rotate(4deg) translateY(-5px); } }
+
+/* Heights: the most height on the board, and the line of whoever the world says is too short or too tall, under its sign. */
+.height-board .max { font: 900 10px Figtree, system-ui, sans-serif; fill: #b3261e; paint-order: stroke; stroke: #fffdf5; stroke-width: 3px; }
+.height-board .step { cursor: pointer; }
+.height-board .step circle { fill: #ffd23f; stroke: #1c2a3a; stroke-width: 1.4; }
+.height-board .step:hover circle { fill: #fff3c4; }
+.height-board .step text { font: 900 14px Figtree, system-ui, sans-serif; fill: #1c2a3a; text-anchor: middle; pointer-events: none; }
+.turned-sign rect { fill: #b3261e; stroke: #5a0f0b; stroke-width: 2; }
+.turned-sign.tall rect { fill: #7a3fb0; stroke: #3b1460; }
+.turned-sign.no-start rect { fill: #c76a00; stroke: #6b3900; }
+.turned-sign text { font: 900 12px Figtree, system-ui, sans-serif; fill: #fff; text-anchor: middle; letter-spacing: 0.3px; }
+
+/* The timed ride: how long a ride lasts, on the ride (− and + change it), the countdown over a rider, and the moment they step off. */
+.ride-timer rect { fill: #1c2a3a; }
+.ride-timer .secs { font: 800 11.5px Figtree, system-ui, sans-serif; fill: #fff; text-anchor: middle; }
+.ride-timer .step { cursor: pointer; }
+.ride-timer .step circle { fill: #ffd23f; stroke: #1c2a3a; stroke-width: 1.4; }
+.ride-timer .step:hover circle { fill: #fff3c4; }
+.ride-timer .step text { font: 900 13px Figtree, system-ui, sans-serif; fill: #1c2a3a; text-anchor: middle; pointer-events: none; }
+.countdown { pointer-events: none; }
+.countdown .scene-pencil { pointer-events: all; }          /* (the ring is drawn over a rider and takes no pointer, but its pencil does: it opens the rider's current turn) */
+.countdown.pencil-on .scene-pencil { opacity: 1; }                 /* (shown while its rider is pointed at, picked, or has the turn's card open: fair.js) */
+.countdown .track { fill: none; stroke: rgb(255 255 255 / 0.7); stroke-width: 5; }
+.countdown .arc { fill: none; stroke: #ff3d6e; stroke-width: 5; stroke-linecap: round; transform: rotate(-90deg); }
+.countdown .left { font: 900 15px Figtree, system-ui, sans-serif; fill: #fff; text-anchor: middle; paint-order: stroke; stroke: #ff3d6e; stroke-width: 3.5px; stroke-linejoin: round; }
+.moment { pointer-events: none; }
+.moment text { font: 900 15px Figtree, system-ui, sans-serif; fill: #2a7a3a; text-anchor: middle; paint-order: stroke; stroke: #fff; stroke-width: 5px; stroke-linejoin: round; }
+.ridden { margin: 8px 0 0; font-size: 13px; color: var(--quiet); }
+.ridden[hidden] { display: none; }
+.ridden b { color: var(--ink); margin-right: 4px; }
+
+/* Drop targets while somebody is dragged. */
+.drop-zone { fill: transparent; }
+.ride.drop .drop-zone, .vendor.drop .drop-zone, .green.drop .drop-zone { fill: rgb(75 50 195 / 0.18); stroke: #4b32c3; stroke-width: 4; stroke-dasharray: 10 6; }
+.ride, .vendor { cursor: pointer; }
+
+/* The people: the Street's look, a big head on a small body. */
+.person { cursor: grab; }
+.person.dragging { cursor: grabbing; pointer-events: none; filter: drop-shadow(0 8px 8px rgb(0 0 0 / 0.35)); }
+.person .ring { fill: #fff; stroke: #1c2a3a; stroke-width: 2; }
+.person .initial { font: 700 14px Figtree, system-ui, sans-serif; fill: #1c2a3a; text-anchor: middle; }
+.person .name { font: 700 10px Figtree, system-ui, sans-serif; fill: #1c2a3a; text-anchor: middle; paint-order: stroke; stroke: #ffffffdd; stroke-width: 3.5px; stroke-linejoin: round; }
+.person.seated .name { display: none; }
+.person .thrill circle { fill: #ffd23f; stroke: #1c2a3a; stroke-width: 1.4; }
+.person .thrill text { font: 900 12px Figtree, system-ui, sans-serif; text-anchor: middle; fill: #1c2a3a; }
+.person.related .ring, .thing.related .ring { stroke: var(--accent); stroke-width: 4; }
+/* The one picked (a click): its ring, or the ride or stand outlined in the page's colour, and its pencil showing. */
+.thing.picked .ring { stroke: var(--accent); stroke-width: 4; }
+.thing.picked { filter: drop-shadow(0 0 6px var(--accent)); }
+
+/* Pointing at a thing: everything it is not linked to steps back (the links widget marks them). */
+.thing.stepback { opacity: 0.35; }
+
+/* Inside a stop's left frame: no heading, the fair fills the frame. */
+html.in-frame body { padding: 0; background: #fff; }
+html.in-frame header { padding: 4px 12px; }
+html.in-frame header h1, html.in-frame .lede { display: none; }
+html.in-frame #fair { border: 0; border-radius: 0; }
+html.in-frame .fair-carried { right: 54px; }
+html.in-frame #message:empty { display: none; }
+@media (prefers-reduced-motion: reduce) { .bulb, .chase, .busy-sign text, .steam path, .flag, .balloon { animation: none; } }
+/* The parts of a ride that move are drawn over it, and a press on them is a press on the ride. */
+.gondola, .gondola-front, .horses, .coaster-car { pointer-events: none; }
+
+/* Who is on the way to a counter holds nothing yet: what they bought is handed over there. */
+.person.errand-go .item { display: none; }
+.vendor-figure, .vendor-arm { pointer-events: none; }
+
+/* A turn's stage on its rider's ring (the world's class of the turn): the line, the height check, the ride, the way out. */
+.countdown[data-stage="queuing"] .arc { stroke: #3b7fd9; }
+.countdown[data-stage="queuing"] .left { stroke: #3b7fd9; }
+.countdown[data-stage="qualifying"] .arc { stroke: #f0b429; }
+.countdown[data-stage="qualifying"] .left { stroke: #c78a00; }
+.countdown[data-stage="riding"] .arc { stroke: #ff3d6e; }
+.countdown[data-stage="exiting"] .arc { stroke: #3aa776; }
+.countdown[data-stage="exiting"] .left { stroke: #2b7d57; }
+.turned-sign.no-time rect { fill: #c76a00; stroke: #6b3900; }
+/* The height check: a lamp over the board (amber while measuring, green or red with the world's answer) and the bar that comes down to the head. */
+.check-lamp .lamp { fill: #4a4f57; stroke: #1c2a3a; stroke-width: 2; }
+.check-lamp .check-bar { fill: #1c2a3a; display: none; }
+.check-lamp[data-state="measuring"] .lamp { fill: #f0b429; filter: drop-shadow(0 0 6px #f0b429); }
+.check-lamp[data-state="pass"] .lamp { fill: #3aa776; filter: drop-shadow(0 0 7px #3aa776); }
+.check-lamp[data-state="fail"] .lamp { fill: #e23b4b; filter: drop-shadow(0 0 7px #e23b4b); }
+.check-lamp:not([data-state="idle"]) .check-bar { display: inline; }
+/* The way out of a ride, down to the green. */
+.exit-track { stroke: #e9d29f; stroke-width: 18; stroke-linecap: round; fill: none; opacity: 0.85; }
+.exit-sign rect { fill: #2b7d57; stroke: #11402b; stroke-width: 2; }
+.exit-sign text { font: 900 12px Figtree, system-ui, sans-serif; fill: #fff; text-anchor: middle; letter-spacing: 0.6px; }
+
+/* The two faces, and the Dashboard (board.js): laid out for a film at 1920 x 1080, the park, the rides and the one picked in its first screen. */
+.faces { display: inline-flex; gap: 0; margin: 2px 0 8px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #fff; }
+.faces button { font: 700 14px Figtree, system-ui, sans-serif; padding: 6px 16px; border: 0; background: transparent; color: var(--quiet); cursor: pointer; }
+.faces button[aria-selected="true"] { background: var(--accent); color: #fff; }
+
+.board { --q: #2f74d0; --c: #d99a0b; --r: #e8335f; --x: #23996a; --d: #52627a; --a: #d92d3f; --soft: #f5f7fb; --hair: #e6ebf2; --ink2: #33445a;
+  font-size: 16px; display: grid; gap: 14px; padding: 2px 0 20px; color: var(--ink); font-variant-numeric: tabular-nums; }
+.board[hidden] { display: none; }
+.board section { background: #fff; border: 1px solid var(--hair); border-radius: 16px; padding: 14px 18px; box-shadow: 0 1px 2px rgb(16 24 40 / 0.04), 0 6px 18px -10px rgb(16 24 40 / 0.18); }
+.board h2 { margin: 0 0 10px; font-size: 19px; font-weight: 800; letter-spacing: -0.01em; }
+.board h3 { margin: 14px 0 8px; font-size: 13px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--quiet); }
+.board .eyebrow { display: block; font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--quiet); }
+.board .caption { font-size: 13.5px; color: var(--quiet); line-height: 1.25; }
+.board .quiet { color: #8a97a6; font-size: 14px; }
+.board .v { font-weight: 800; font-variant-numeric: tabular-nums; font-size: 16px; white-space: nowrap; }
+.board .v.none { color: #a8b3bf; font-weight: 500; }
+.board .v.big, .board b.big { font-size: 30px; font-weight: 900; line-height: 1.05; letter-spacing: -0.02em; }
+.board .pick { color: var(--accent); font-weight: 700; text-decoration: none; border-radius: 6px; }
+.board .pick:hover { text-decoration: underline; }
+.board .pick.picked { background: var(--accent); color: #fff; padding: 0 6px; }
+.board .cls { display: inline-block; padding: 1px 8px; border-radius: 999px; background: #eef1f6; color: var(--ink2); font-weight: 700; font-size: 13.5px; border: 1px solid transparent; }
+.board .cls.concluded { border: 1px dashed #8d9aab; background: #fafbfd; }
+.board .cls.defined { background: #efeaff; color: #4b32c3; }
+.board .chain { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.board .chain .sub { color: #9aa6b4; font-size: 13px; }
+.board .hint { color: var(--quiet); font-size: 14px; margin: 8px 0 0; }
+
+/* The park: a band of tiles, and the world's clock. */
+.board .park { padding: 12px 16px 14px; }
+.board .park-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.board .park-head h2 { margin: 0; font-size: 22px; }
+.board .park-head h2 .pick { color: var(--ink); }
+.board .clock-tile { display: flex; align-items: baseline; gap: 10px; padding: 6px 14px; border-radius: 12px; background: #1c2a3a; color: #fff; }
+.board .clock-tile .eyebrow { color: #9fb0c3; }
+.board .clock-tile .clock { font-size: 26px; font-weight: 900; letter-spacing: -0.01em; }
+.board .clock-tile .caption { color: #cfd9e4; font-weight: 700; }
+.board .clock-tile[data-running="yes"] .caption::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background: #3ddc84; box-shadow: 0 0 0 3px rgb(61 220 132 / 0.25); vertical-align: 1px; }
+.board .tiles { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 10px; }
+.board .tile { position: relative; display: flex; flex-direction: column; gap: 4px; padding: 10px 12px 10px 16px; border-radius: 12px; background: var(--soft); overflow: hidden; }
+.board .tile::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 5px; background: var(--tone, #c3ccd8); }
+.board [data-tone="people"] { --tone: #4b32c3; } .board [data-tone="rides"] { --tone: #8b5cf6; } .board [data-tone="turns"] { --tone: #52627a; }
+.board [data-tone="riding"] { --tone: var(--r); } .board [data-tone="queuing"] { --tone: var(--q); } .board [data-tone="away"] { --tone: var(--a); }
+.board [data-tone="done"] { --tone: var(--x); } .board [data-tone="time"] { --tone: var(--c); } .board [data-tone="sales"] { --tone: #f08a24; }
+
+/* The middle: the rides, the boards and the stands on the left; the one picked on the right. */
+.board .middle { display: grid; grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+.board .middle > .lhs { display: grid; gap: 14px; min-width: 0; }
+.board .pair { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+.board .ride-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
+.board .ride-card { border: 1px solid var(--hair); border-radius: 14px; padding: 12px 14px; display: grid; gap: 10px; background: linear-gradient(180deg, #fbfcfe 0, #fff 60px); }
+.board .ride-card.picked { border-color: var(--accent); box-shadow: 0 0 0 2px rgb(75 50 195 / 0.25); }
+.board .ride-card header { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.board .ride-card header .chain { flex-basis: 100%; }
+.board .ride-name { font-size: 19px; font-weight: 800; color: var(--ink); }
+.board .ride-name.picked { color: #fff; }
+.board .busy { padding: 1px 8px; border-radius: 999px; background: #ffe3ea; color: var(--r); font-weight: 900; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; }
+.board .ride-card .now { display: grid; grid-template-columns: auto auto 1fr; gap: 14px; align-items: center; }
+.board .stat { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.board .ride-card .now .stat { padding-left: 10px; border-left: 4px solid var(--tone); }
+.board .riders { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
+.board .line-up { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.board .line-up small { color: var(--quiet); font-size: 13px; margin-right: 2px; }
+.board .who-chip { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px 2px 2px; border-radius: 999px; background: #f1f3f8; color: var(--ink); text-decoration: none; font-weight: 700; font-size: 14.5px; }
+.board .who-chip:hover { background: #e6e9f3; }
+.board .who-chip.picked { background: var(--accent); color: #fff; }
+.board .face { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; background: #dfe5ee; flex: none; }
+.board .face.initial { display: inline-grid; place-items: center; font-weight: 800; font-size: 13px; color: var(--ink2); }
+.board .face.huge { width: 64px; height: 64px; font-size: 26px; box-shadow: 0 0 0 3px #fff, 0 0 0 5px #e2e7f0; }
+.board .steps { display: flex; align-items: stretch; gap: 3px; }
+.board .steps .step[data-stage="riding"] { flex-grow: 1.4; }
+.board .step { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 1px; padding: 6px 8px; border-radius: 10px; background: var(--soft); border-top: 3px solid var(--tone); }
+.board .step small { font-size: 12.5px; color: var(--quiet); font-weight: 700; white-space: nowrap; }
+.board .step[data-stage="qualifying"], .board .seg[data-seg="qualifying"] { --tone: var(--c); }
+.board .step[data-stage="riding"], .board .seg[data-seg="riding"] { --tone: var(--r); }
+.board .step[data-stage="exiting"], .board .seg[data-seg="exiting"] { --tone: var(--x); }
+.board .seg[data-seg="queuing"] { --tone: var(--q); } .board .seg[data-seg="turnedAway"] { --tone: var(--a); }
+.board .steps .arrow { align-self: center; color: #a8b3bf; font-style: normal; font-weight: 700; }
+.board .limits { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; font-size: 15px; }
+.board .limits .caption { margin-right: 4px; }
+.board .dot-sep { color: #a8b3bf; }
+.board .day { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 10px; margin: 0; padding-top: 10px; border-top: 1px solid var(--hair); }
+.board .day div { display: flex; flex-direction: column-reverse; gap: 1px; min-width: 0; }
+.board .day dt { font-size: 12px; color: var(--quiet); line-height: 1.2; }
+.board .day dd { margin: 0; }
+
+/* The height boards, in the order they went up, and the stands. */
+.board .board-line { display: grid; grid-template-columns: 150px 1fr; gap: 10px; align-items: center; padding: 8px 0; border-top: 1px solid var(--hair); }
+.board .board-line:first-of-type { border-top: 0; }
+.board .board-line .ride-name { font-size: 16px; }
+.board .board-line ol { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.board .board-step { display: flex; flex-direction: column; padding: 5px 10px; border-radius: 10px; background: var(--soft); border: 1px solid var(--hair); }
+.board .board-step.picked { border-color: var(--accent); background: #f3f0ff; }
+.board .board-step .limit { color: var(--ink); text-decoration: none; font-size: 15px; }
+.board .board-step .when { font-size: 13.5px; color: var(--quiet); }
+.board .board-step .when .v { font-weight: 700; color: var(--ink2); }
+.board .board-step .open { color: var(--x); font-weight: 700; }
+.board .then { color: #a8b3bf; font-weight: 800; }
+.board .stand { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-items: center; padding: 8px 0; border-top: 1px solid var(--hair); }
+.board .stand:first-of-type { border-top: 0; }
+.board .stand .chain { grid-column: 1; }
+.board .stand .stat { grid-column: 2; grid-row: 1 / span 2; align-items: flex-end; }
+.board .stand .riders { grid-column: 1 / -1; justify-content: flex-start; }
+
+/* The one picked: who they are, their numbers, their afternoon as a story of turns, and every fact about them. */
+.board .dossier { padding: 14px 18px; }
+.board .dossier .people { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--hair); }
+.board .dossier .who { display: flex; align-items: center; gap: 14px; }
+.board .dossier .who h2 { margin: 0 0 4px; font-size: 22px; }
+.board .dossier .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 8px; margin-top: 12px; }
+.board .dossier .stats .stat { padding: 8px 10px; border-radius: 12px; background: var(--soft); }
+.board .dossier .stats .stat .v.big { font-size: 24px; }
+.board .dossier .stats .stat.derived { background: #f4f8ff; }
+.board .turns { list-style: none; margin: 0; padding: 0 0 0 18px; position: relative; display: grid; gap: 10px; }
+.board .turns::before { content: ''; position: absolute; left: 6px; top: 10px; bottom: 10px; width: 2px; background: var(--hair); border-radius: 2px; }
+.board .turn { position: relative; padding: 8px 12px 10px; border-radius: 12px; border: 1px solid var(--hair); background: #fff; }
+.board .turn.picked { border-color: var(--accent); box-shadow: 0 0 0 2px rgb(75 50 195 / 0.2); }
+.board .turn .dot { position: absolute; left: -19px; top: 14px; width: 12px; height: 12px; border-radius: 50%; background: var(--st, #a8b3bf); box-shadow: 0 0 0 3px #fff; }
+.board .turn[data-stage="queuing"] { --st: var(--q); } .board .turn[data-stage="qualifying"] { --st: var(--c); } .board .turn[data-stage="riding"] { --st: var(--r); }
+.board .turn[data-stage="exiting"] { --st: var(--x); } .board .turn[data-stage="done"] { --st: var(--d); } .board .turn[data-stage="turnedAway"] { --st: var(--a); }
+.board .turn-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.board .turn-head .ride-name { font-size: 17px; }
+.board .turn-head .joined { margin-left: auto; font-size: 14px; color: var(--quiet); }
+.board .turn-head .joined .v { font-size: 16px; color: var(--ink2); }
+.board .turn-head .ago { font-weight: 700; color: var(--ink2); }
+.board .stage { font-weight: 800; font-size: 13px; letter-spacing: 0.02em; padding: 2px 9px; border-radius: 999px; background: color-mix(in srgb, var(--st, #a8b3bf) 14%, #fff); color: color-mix(in srgb, var(--st, #52627a) 85%, #000); }
+.board .stage[data-stage="queuing"] { --st: var(--q); } .board .stage[data-stage="qualifying"] { --st: var(--c); } .board .stage[data-stage="riding"] { --st: var(--r); }
+.board .stage[data-stage="exiting"] { --st: var(--x); } .board .stage[data-stage="done"] { --st: var(--d); } .board .stage[data-stage="turnedAway"] { --st: var(--a); }
+.board .left { font-weight: 800; font-size: 15px; color: var(--r); }
+.board .segments { display: flex; gap: 3px; margin: 8px 0 6px; align-items: stretch; }
+.board .seg { min-width: 84px; display: flex; flex-direction: column; justify-content: center; padding: 3px 8px 4px; border-radius: 8px; background: color-mix(in srgb, var(--tone) 13%, #fff); border-bottom: 4px solid var(--tone); }
+.board .seg small { font-size: 12px; font-weight: 700; color: color-mix(in srgb, var(--tone) 70%, #1c2a3a); white-space: nowrap; }
+.board .seg[data-where="ahead"] { background: #fff; border: 1px dashed color-mix(in srgb, var(--tone) 50%, #fff); border-bottom-width: 4px; opacity: 0.75; }
+.board .seg[data-where="now"] { background: color-mix(in srgb, var(--tone) 24%, #fff); box-shadow: inset 0 0 0 2px var(--tone); }
+.board .seg[data-seg="turnedAway"] { flex-grow: 0; min-width: 110px; }
+.board .seg[data-seg="turnedAway"] small { font-size: 14px; color: var(--a); font-weight: 900; }
+.board .whole { flex: none; display: flex; flex-direction: column; justify-content: center; align-items: flex-end; padding: 0 2px 0 10px; border-left: 1px solid var(--hair); }
+.board .whole small { font-size: 12px; color: var(--quiet); font-weight: 700; white-space: nowrap; }
+.board .story { margin: 0; font-size: 15px; line-height: 1.4; color: var(--ink2); }
+.board .story .v { font-size: 16px; color: var(--ink); }
+.board .story .checked { color: var(--quiet); }
+.board .facts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 16px; }
+.board .fact { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 3px 0; border-bottom: 1px solid #f0f3f7; font-size: 15px; }
+.board .fact .how { flex: none; font-style: normal; font-size: 12px; font-weight: 700; padding: 0 6px; border-radius: 6px; background: #eef1f6; color: var(--quiet); }
+.board .fact .how.concluded { background: #ece8fb; color: #4b32c3; }
+
+/* The machinery: a turn's state machine, the classes, the rules and the kinds of fact. */
+.board .machinery-head { display: flex; align-items: baseline; gap: 14px; }
+.board .machinery .counts { display: flex; gap: 8px; }
+.board .machinery .count { padding: 3px 12px; border-radius: 999px; font-size: 14px; border: 1.5px solid #1c2a3a; }
+.board .machinery .count.concluded { border-color: #0d7d6c; border-style: dashed; color: #0a5c50; }
+.board .machinery .cols { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 0.75fr) minmax(0, 1.05fr); gap: 14px; }
+.board .panel { min-width: 0; border-radius: 14px; background: var(--soft); padding: 4px 14px 14px; }
+.board .machine { width: 100%; height: auto; display: block; }
+.board .machine .state .body { fill: #fff; stroke: #d7dee8; stroke-width: 1.5; filter: drop-shadow(0 2px 3px rgb(16 24 40 / 0.08)); }
+.board .machine .state .stripe { fill: var(--st, #a8b3bf); }
+.board .machine .state .name { font: 800 17px Figtree, system-ui, sans-serif; fill: #1c2a3a; }
+.board .machine .state .badge { fill: var(--st, #a8b3bf); }
+.board .machine .state .n { font: 900 16px Figtree, system-ui, sans-serif; text-anchor: middle; fill: #fff; }
+.board .machine .state[data-stage="queuing"] { --st: var(--q); } .board .machine .state[data-stage="qualifying"] { --st: var(--c); } .board .machine .state[data-stage="riding"] { --st: var(--r); }
+.board .machine .state[data-stage="exiting"] { --st: var(--x); } .board .machine .state[data-stage="done"] { --st: var(--d); } .board .machine .state[data-stage="turnedAway"] { --st: var(--a); }
+.board .machine .move line { stroke: #8795a6; stroke-width: 2; }
+.board .machine .move.no line { stroke: var(--a); stroke-dasharray: 5 4; }
+.board .machine .move text { font: 700 14px Figtree, system-ui, sans-serif; text-anchor: middle; fill: #52627a; }
+.board .machine .move text.side { text-anchor: start; }
+.board .machine .move text.side.left { text-anchor: end; }
+.board .machine .move.no text { fill: var(--a); }
+.board .machine marker path { fill: #8795a6; }
+.board .machine #board-arrow-no path { fill: var(--a); }
+.board .formula { margin: 8px 0 0; }
+.board .formula figcaption { font-size: 12px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--quiet); margin-bottom: 4px; }
+.board .formula pre { margin: 0; white-space: pre; overflow: auto; font: 500 12.5px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; background: #1c2a3a; color: #dfe8f2; padding: 10px 12px; border-radius: 10px; max-height: 13em; }
+.board .tree, .board .tree ul { list-style: none; margin: 0; padding: 0; }
+.board .tree ul { margin-left: 10px; padding-left: 12px; border-left: 2px solid var(--hair); }
+.board .tree li { margin: 4px 0; }
+.board .n { display: inline-block; min-width: 22px; margin-left: 6px; padding: 0 6px; border-radius: 999px; background: #4b32c3; color: #fff; font-size: 13px; font-weight: 800; text-align: center; }
+.board .defs { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.board .meaning { display: block; font-size: 13px; color: var(--quiet); margin-top: 2px; }
+.board .rules { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 12px; }
+.board .rule { position: relative; display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 15px; cursor: pointer; }
+.board .rule input { position: absolute; opacity: 0; width: 34px; height: 20px; margin: 0; cursor: pointer; }
+.board .rule .track { flex: none; width: 34px; height: 20px; border-radius: 999px; background: #c8d1dc; position: relative; transition: background .15s; }
+.board .rule .track::after { content: ''; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgb(0 0 0 / 0.25); transition: transform .15s; }
+.board .rule input:checked + .track { background: var(--x); }
+.board .rule input:checked + .track::after { transform: translateX(14px); }
+.board .rule.held { opacity: 0.6; cursor: not-allowed; }
+.board .props { width: 100%; border-collapse: collapse; font-size: 14px; }
+.board .props td { padding: 4px 6px; border-bottom: 1px solid var(--hair); vertical-align: top; }
+.board .props .kind { font-weight: 700; }
+.board .props .to { color: #a8b3bf; margin: 0 4px; }
+.board .axiom { display: inline-block; margin: 0 4px 2px 0; padding: 0 6px; border-radius: 6px; background: #fff; border: 1px solid var(--hair); font-size: 12.5px; }
+/* Inside a stop's frame the Dashboard sits on a quiet ground of its own, its panels white on it. */
+html.in-frame .board { background: #f3f5f9; padding: 12px 14px 24px; }

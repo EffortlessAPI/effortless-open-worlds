@@ -3,7 +3,7 @@
 // A build's last step drops the project's database and loads it again, and its steps write the generated TypeScript again.
 // On 2026-12-18 each of the day's builds did two things to the owner's running app, which nobody saw until one was watched:
 //
-// - it CRASHED the app: the sign-in's own connections to the database (app/server.js, the pool handed to the sign-in seed)
+// - it CRASHED the app: the sign-in's own connections to the database (app/routes/door.mjs, the pool handed to the sign-in seed)
 //   had nobody listening for an error, so the database's "terminating connection due to administrator command" on an idle
 //   connection ended the process;
 // - an app that lived through it answered "Cannot use import statement outside a module" to every request that needed the
@@ -37,7 +37,7 @@ test('the app lives through its database connections being ended, as a build\'s 
 
 test('the TypeScript engine takes in sources a build wrote again under it', { timeout: 5 * 60 * 1000 }, async () => {
   // A project folder of this test's own: the generated TypeScript as built, with the project's compiler.
-  const dir = tempDir('towns-engine-reload-'), from = path.join(PROJECT, 'effortless-typescript'), to = path.join(dir, 'effortless-typescript');
+  const dir = tempDir('worlds-engine-reload-'), from = path.join(PROJECT, 'effortless-typescript'), to = path.join(dir, 'effortless-typescript');
   fs.mkdirSync(to);
   for (const f of fs.readdirSync(from)) if (f !== 'node_modules') fs.cpSync(path.join(from, f), path.join(to, f), { recursive: true });
   fs.symlinkSync(path.join(from, 'node_modules'), path.join(to, 'node_modules'));

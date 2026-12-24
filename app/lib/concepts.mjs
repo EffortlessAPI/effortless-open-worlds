@@ -18,6 +18,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFile, execFileSync } from 'node:child_process';
 import { rulebookWithRows } from './hub.mjs';
+import { keepStatedSpellings } from './instants.mjs';
 import { syncCandidates } from './candidates.mjs';
 import { pythonEnv } from './engines.mjs';
 
@@ -56,7 +57,7 @@ export function createConcepts({ ws }) {
   }
   const mapping = (args) => platform('ontology_form.py', args);
   async function inTemp(fn) {
-    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'towns-concepts-'));
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'worlds-concepts-'));
     try { return await fn(dir); } finally { fs.rmSync(dir, { recursive: true, force: true }); }
   }
   const put = (dir, name, value) => { const file = path.join(dir, name); fs.writeFileSync(file, JSON.stringify(value)); return file; };
@@ -81,6 +82,7 @@ export function createConcepts({ ws }) {
   // The ontology the mapping gave back becomes the live rows, then the candidate
   // facts its things and properties imply (the generator's job, as after any edit).
   function load(back, nextCandidate) {
+    keepStatedSpellings(back, ws.rows('Statements'));   // (the same instant is the same stated fact, whatever a file spelled)
     const rows = {};
     for (const [name, table] of Object.entries(ws.tables)) {
       if (!back[name] || !Array.isArray(back[name].data)) throw new Error(`The ontology that came back has no table ${name}`);

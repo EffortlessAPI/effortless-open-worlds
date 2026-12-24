@@ -1,4 +1,4 @@
-// The town's graph beside a stop (owner, 2026-12-13, on a screenshot of his app: the legend, the rule switches and the settings at the foot
+// The world's graph beside a stop (owner, 2026-12-13, on a screenshot of his app: the legend, the rule switches and the settings at the foot
 // of the page took "3 inches (and growing)" and left the graph short above them): "compress that bottom section so that it is just pinned at
 // the bottom of that page, and the graph can take as much room as is left, after a scrolling right panel to describe the rules".
 // So in a frame wider than tall the key, the rule switches and the settings are one small block against the bottom of the frame, the graph
@@ -12,12 +12,12 @@ import { openPage } from './browser.mjs';
 
 const boxes = `(() => { const r = (q) => { const b = document.querySelector(q).getBoundingClientRect(); return { t: b.top, b: b.bottom, h: b.height }; };
   const foot = ['.key', '#alarms', '.rulebox'].map((q) => document.querySelector(q)).filter(Boolean).map((e) => e.getBoundingClientRect()).filter((b) => b.height > 0);
-  return { graph: r('#graph'), lists: r('.town-main'), rules: r('.rulebox'), footTop: Math.min(...foot.map((b) => b.top)), footBottom: Math.max(...foot.map((b) => b.bottom)),
+  return { graph: r('#graph'), lists: r('.world-main'), rules: r('.rulebox'), footTop: Math.min(...foot.map((b) => b.top)), footBottom: Math.max(...foot.map((b) => b.bottom)),
     vh: innerHeight, scrolls: document.scrollingElement.scrollHeight > innerHeight + 1 }; })()`;
 
 test('beside a stop the key, the rule switches and the settings are one small block at the bottom, and the graph takes the height that is left', async () => {
   const app = await startApp({ engine: 'typescript', port: 43319 });
-  const page = await openPage('http://127.0.0.1:43319/v2/graph.html?frame=graph');
+  const page = await openPage('http://127.0.0.1:43319/graph.html?frame=graph');
   try {
     for (const [w, h] of [[1000, 800], [1000, 1000]]) {
       await page.size(w, h);

@@ -1,0 +1,235 @@
+# World files
+
+A world is one JSON file, `<id>.world.json`. It says who and what is in the world and what is true of them. It holds no
+rules of its own: the rules are the platform's, and a world says only which of them are switched on.
+
+The files in this folder are the worlds the platform ships with (the rulebook's `WorldTemplates` rows name them). Any
+other world file can be dropped onto the home page to start a world from it.
+
+## The three layers
+
+1. **The world file** says everything that is true of the world.
+2. **The rulebook** understands some kinds of fact (a parent, a school, a grade) and applies its rules to them. A kind
+   of fact it does not understand is **carried**: kept with the world, shown switched off, exported again unchanged.
+3. **The street** draws some of what the rulebook understands. A thing of a kind it cannot draw is listed as being in
+   world, never drawn as something it is not.
+
+So a world may say more than the platform knows. That is not an error, and a good world does it on purpose (a teacher,
+a courthouse, who teaches whom).
+
+## The format
+
+```json
+{
+  "format": "effortless-world/1",
+  "type": "Town",
+  "id": "bremen-musician-town",
+  "name": "Bremen Musician Town",
+  "description": "One or two sentences a person reads before picking this world.",
+  "source": "Where the story is from and why it is free to use (e.g. Brothers Grimm, 1819, public domain).",
+
+  "classes":    [{ "id": "Teacher", "label": "Teacher", "subClassOf": "Person" }, { "id": "Library", "label": "Library", "subClassOf": "Building", "disjointWith": ["Person"] }],
+  "properties": [{ "id": "teaches", "label": "teaches", "kind": "link" }],
+
+  "individuals": [
+    { "id": "Donny", "label": "Donny", "name": "Donny Miller", "portrait": { "face": { "age": "child" } } }
+  ],
+  "portraits": [{ "id": "Extra", "name": "Somebody who can move in", "portrait": { "emoji": "🙂" } }],
+
+  "facts": [
+    ["Martin", "isParentOf", "Donny"],
+    ["Donny", "attends", "BremenElementary"],
+    ["Donny", "hasGradeLevel", 3],
+    ["MsCarter", "isA", "Teacher"],
+    ["MsCarter", "teaches", "Donny"]
+  ],
+
+  "rules":    { "inverse": true, "symmetric": true, "chain": true, "domain": true, "disjoint": true, "subproperty": true, "transitive": true, "subclass": true },
+  "uses":     { "isSiblingOf": true, "hasAddress": true },
+  "settings": { "BigSchoolMinSize": 3 }
+}
+```
+
+- **`type`**: the type of the open world the file holds, `"Town"`, `"Administration"` or `"Process"`; a file that says
+  none is a Town. A world is a world of people and places. A Process world has no street, houses or people as such: steps,
+  the skills they need and what leads to what (`brake-job.world.json`); it opens in the Workflow. An Administration world holds the platform's own catalog (which
+  visualizers show which kinds of world, which widgets each implements, which stories plug words into which widgets,
+  which engines compute them: `administration.world.json`) as facts like any other, reasoned over by the same rules and
+  shown by the same pages. The type is the file's and the rulebook's `WorldTemplates.WorldType`; it is read and written in
+  `app/lib/worldfile.mjs` only. The catalog states each type a `WorldType` individual, which visualizers show it (`shows`)
+  and the one it opens in (`opensIn`: stop 1's first tab; `visualizersFor` in `app/lib/catalog.mjs`).
+  **Every term of a world has an address in the namespace of its type**: the rulebook's `__meta__` row `type-namespaces`
+  says `Town` is `.../ns/towns#` (`towns:`), `Administration` is `.../ns/administration#` (`admin:`) and `Process` is
+  `.../ns/process#` (`process:`); laying a world
+  (`layNamespace` in `app/lib/layworld.mjs`) sets the OWL export's namespace from it, and `tools/publish-namespace.py`
+  publishes each type's page and Turtle under `docs/ns/` of the platform repository.
+- **`id`**: lower case words joined by hyphens. **`individuals[].id`**, class ids and property ids: letters and digits
+  only, starting with a letter (`BremenElementary`, `MsCarter`). Ids are what facts name; labels are what people read.
+- **`individuals`**: every person, school and other thing, in the order they are shown. `label` is the short name
+  under a picture; `name` is the full name.
+- **`facts`**: `[subject, property, object]`, in the order they were said. The object is an individual's id for a
+  link, a class's id for `isA`, and a number, `true`/`false` or text for a value.
+- **`classes`** and **`properties`**: ONLY the ones the platform does not have (see below). They are the carried
+  kinds. A property is `"kind": "link"` (between two individuals; `"symmetric": true` says it holds both ways, which
+  is kept as a statement about the kind: no rule concludes anything for a kind the platform does not model) or
+  `"kind": "value"` with `"datatype": "string" | "integer" | "number" | "boolean" | "datetime"` (a datetime is an
+  ISO-8601 instant, `"2026-12-20T14:00:00Z"`). A value may be **worked out by a formula** instead of stated (below).
+- **`rules`**: which of the platform's rules are on. Leave one out and it is off.
+- **`uses`**: which of the platform's kinds are part of this world (`app/lib/world-kinds.mjs`, the one place that decides). A world that
+  brings no kinds of its own (no `properties`) has the platform's: every one is in unless it says `false`. A world that brings its own
+  holds only its own: a platform kind (is parent of, attends, has role; the classes `Person`, `Building`, `School`, `Student`) is part of it
+  when the file states a fact of it (a class: somebody is stated to be of it), or says `true`, or a kind that is in needs it (its domain and
+  range, the other end of its inverse, the parts of its chain, what an axiom ties it to, what a formula or one of the world's own
+  definitions reads, a class's broader classes). **Any other platform kind is not part of the world: leave it out of `uses`**, say nothing
+  of it; it is not in the gear, the graph, the Board or the file the world goes out as. (A garage, a kitchen, a railway has no
+  `"isParentOf": false` lines.) A kind that is part of the world and that you want off says `false`. A kind the world brought (`properties`) is out
+  unless the world says `true`, so it arrives switched off. A kind that is out keeps its facts; none of them is in effect, and one tick in the
+  world's panel brings it in. Nobody is of a class that is out, stated or concluded, and nothing follows from being one; the facts that say
+  somebody is one are kept. A kind of fact that is in needs the classes it is said of (its domain and range): the gear brings them in with it.
+- **`groups`** (optional): the world's own headings for its gear (the ⚙ box), each `{ "label": "Pictures", "picks": ["isInverseOf", "rule:inverse"] }`:
+  kinds of fact (a property's id) and rules (`rule:<RuleId>`) in the order they are listed. A pick is in one group only, and a label is the world's
+  own, never one of the platform's (`Family`, `School`...). A platform group is listed in a world's gear only while a kind of fact in it is in the
+  world, so a garage has no Family or School heading; a pick in no group of the world's is listed under its platform group, else under Other.
+- **`settings`**: fields of the world's one world row, by name. `BigSchoolMinSize` (a school with at least this many
+  students is big), `StreetSpeed` (1, 2, 4 or 10), the street's switches (`StreetJugglerIsOn`, ...) and **the world's
+  own clock**: `ClockInstant` (the time it showed when it was last set), `ClockSetAt` (the time outside when it was
+  set), `ClockIsRunning` and `ClockSpeed` (world seconds per second outside). A world without them has the build's.
+- **`portraits`**: optional. More faces than there are people: each can be added to the world later with one click.
+- **`views`**: optional. The views the world is shown in, in order: ids of visualizers of the platform's catalog (`["Workflow",
+  "Board", "Docs"]`), each a tab of the line of views. Left out, the world is shown in the ones the catalog suggests for its type
+  (every visualizer that `shows` it, the one it `opensIn` first). A view the catalog does not have is kept and says so.
+
+### A value worked out by a formula, and the world's clock
+
+A value property may say `"formula"`: the world works the value out for every individual, and nobody states it (a fact
+of it is refused). The formula is the rulebook's formula language (`IF`, `AND`, arithmetic, `ROUND`,
+`DATEADD(x, n, "seconds")`, `DATETIME_DIFF(end, start, "seconds")`, `CONCAT`...) over the ontology's own names:
+
+| Name | Is |
+| --- | --- |
+| `{{heightCm}}` | the individual's own value of a value property (a value worked out by a formula too) |
+| `{{isRiding.rideSeconds}}` | the number at the other end of one of its links (a link read its own way; an inverse by its own id): blank when no link of the kind, or several, reach one |
+| `SUM({{link.value}})`, `MIN(...)`, `MAX(...)` | over every link of the kind that holds (SUM of none is 0; MIN and MAX of none are blank) |
+| `COUNT({{link}})` | how many links of the kind hold |
+| `SUM({{link.value}}, {{link.when}} <= {{mine}})`, `COUNT({{link}}, {{link.when}} > NOW())` | only the links whose far end meets each condition: a value there (of the same link) compared (`<`, `<=`, `>`, `>=`, `=`) with the individual's own value, the world's now or a number; times with times, numbers with numbers, and a blank meets none |
+| `NOW()` | the world's now, from its own clock: never the time outside it (`TODAY()` is refused: write `NOW()`) |
+
+A value is blank while any value it reads is blank (an unknown start has no end), except a SUM or a COUNT, which read
+the facts in hand (so a ride's own number read along one link is `SUM({{isTurnOn.rideSeconds}})`: 0 where the ride says
+none). A value with a `"domain"` is worked out for the members of that class only, and never makes anything one. A
+defined class can read it (`"OnProperty": "stage", "HasValue": "riding"`), so whoever has it is concluded, and follows
+the clock: the Family Fair's turn works out when it reaches the front of its line, when its height check, its ride and
+its way out end, the stage it is in now and the seconds left in it, and concludes a class for each stage. A ride's limits are its
+height boards, each in force from a moment (and until the next went up), and a turn's limits are the board in force at
+its own check: `SUM({{hasRideBoard.minHeight}}, {{hasRideBoard.inForceFrom}} <= {{checkDoneAt}}) - SUM({{hasRideBoard.minHeight}},
+{{hasRideBoard.inForceUntil}} <= {{checkDoneAt}})`, so a board put up later never changes a turn already checked. Stop the clock
+and every turn stands in its stage, speed it up and they move faster, wind it back and a rider is on the ride again.
+
+### A chain through a class
+
+A chain axiom may say the class it goes through: `{ "kind": "chain", "property": "isRiding", "first": "hasTurn",
+"second": "isTurnOn", "through": "RidingTurn" }`. It holds only where the individual between its two links is a member
+of that class: Max is riding the Comet while his turn on it is on the ride, and not while it is in the line or after it
+was turned away. The class may be one the world defines (a stage, over the clock). In OWL it is the middle link of the
+chain, the class's own property of being itself (`owl:hasSelf`; OWL 2 DL, outside OWL 2 RL). A world in which such a
+chain has something to go through is reasoned from its tables, whatever its size: the step-by-step form cannot read a
+class that reads the clock.
+
+The platform writes each as formulas of the world's tables (rulebook-to-ontology's `reasoning.py`), so every engine
+computes it; the world's now is the tables' `Reasoning.WorldNow` (the clock's instant, and while it runs, the seconds
+since it was set times its speed), and each engine's own `NOW()` in it is pinned by the app to the instant of the look.
+In OWL a formula is carried as `erb:valueFormula`, never an axiom, and a class defined on one is no OWL (a reasoner
+computes no value).
+
+### What the platform understands
+
+Classes: `Person`, `Student` (a kind of Person), `Building`, `School` (a kind of Building). Nobody has to be stated a
+Student or a School: whoever `attends` something is concluded a Student, and what is attended a School (the Domain
+and range rule); a Student is concluded a Person and a School a Building (the Subclass rule).
+
+**A person, a school, a building, or not known yet.** The street draws three things, and each only once the world can
+conclude it (stated, or concluded by a rule that is on): a `Person` lives in a house, a `School` is a school, and any
+other `Building` stands beside the schools as a building, named for what it is. Whatever is none of the three waits in
+the list of unknowns beside the street, whatever else is said of it, until one of them can be concluded: the street
+never guesses. So a class a world brings says what it is a kind of (`subClassOf`): a class of people is a kind of
+`Person` (`Teacher`, `Judge`), a class of places a kind of `Building` (`Library`, `Bandstand`, `Courthouse`), and
+then `["MsCarter", "isA", "Teacher"]` is enough for her to be a person and `["TownBandstand", "isA", "Bandstand"]`
+for the bandstand to be a building, with the Subclass rule on. Most people need nothing stated at all: a property
+that is said of a Person (`hasAddress`, `hasFavoriteColor`, `isJuggler`, `isSiblingOf`) or of a Student concludes it
+with the Domain and range rule on. A building nobody attends is an Empty building (a school is a building).
+
+**Classes that share no member (`disjointWith`).** A class may list the classes (the platform's or the world's) that
+nothing is a member of together with it (`owl:disjointWith`, a column `DisjointWith` of `Things`). With the Disjoint rule
+on, anything that is, stated or concluded, a member of two of them is a contradiction: counted, listed with the
+others, and drawn where the world shows contradictions. Stating that a person is friend of a ward concludes the ward
+is a Person (`isFriendOf` has the domain and range Person), and a Ward is disjoint with Person, so the world says so.
+Say it from either end; a pair said from both is one check.
+
+| Property | Object | What it does |
+| --- | --- | --- |
+| `isParentOf`, `isChildOf` | individual | Inverse of each other. A child lives with their parents. |
+| `isSpouseOf` | individual | Symmetric. Spouses live together. Disjoint with parent. |
+| `isFriendOf` | individual | Symmetric. Friends play at the park each afternoon. |
+| `isSiblingOf` | individual | Symmetric. Siblings in one house fight at night. |
+| `attends` | individual | The subject is concluded a Student, the object a School. One school each. |
+| `hasGradeLevel` | whole number | One current value. Its subject is concluded a Student. |
+| `hasRole` | text | One current value. Its subject is concluded a Student, so give roles to pupils. |
+| `hasAge` | whole number | |
+| `hasFavoriteColor` | text (a CSS color) | One current value. Colours the edge of a picture. |
+| `hasAddress` | text (`101 Main St`) | One current value. People who say one address live in one house. |
+| `isJuggler` | `true` | One current value. A juggler juggles beside the park. |
+| `isA` | class | States a class. |
+| `isGrandparentOf`, `isAncestorOf` | individual | Never stated: concluded by the Property chain and Transitive rules. |
+
+Rules: `inverse`, `symmetric`, `chain` (a parent of a parent is a grandparent), `domain` (domain and range),
+`disjoint`, `subproperty` (a parent is an ancestor), `transitive` (an ancestor of an ancestor), `subclass`.
+
+### Portraits
+
+One of:
+
+- `{ "emoji": "🐱" }` one emoji.
+- `{ "ascii": ["(\\_/)", "(o.o)"] }` up to 5 lines of up to 9 characters, drawn in a fixed-width font. Optional `"color"` (the ink) and `"background"`: `#rgb`, `#rrggbb` or a colour name, so that characters are told apart by colour (the default is terminal green on dark).
+- `{ "face": { ... } }` a drawn face. Every part is optional:
+  `age` `"child" | "adult" | "elder"`, `skin` and `hairColor` and `shirt` and `background` (CSS colors),
+  `hair` `"short" | "long" | "bun" | "curly" | "braids" | "spiky" | "bald" | "cap"`,
+  `glasses` `true`, `beard` `true`, `ears` `"donkey" | "dog" | "cat" | "rooster"` (a costume hood).
+- `{ "building": "school" | "hall" | "plain", "color": "#b5651d" }` for a place.
+- `{ "svg": "<svg viewBox=\"0 0 64 64\">...</svg>" }` your own drawing.
+- `{ "url": "https://..." }` a picture somewhere else. Never in a world of this folder.
+
+## Using a world
+
+- **Start one**: on the home page, "Design a new world from a template" offers the worlds of this folder. Any other
+  world file is dropped anywhere on that page, or picked there.
+- **Take one out**: each house on the home page downloads as a world file. It says what the house says, with whatever
+  the world carried.
+- **Make one the build's own**: `node tools/lay-world.mjs [<id> | <file>]` makes a world version 1 of the rulebook
+  files (with no argument, the default world), then build.
+- **Add a built-in world**: its file here and a row of the rulebook's `WorldTemplates`. `testing/app/world-files.test.mjs`
+  holds every built-in world to this page.
+- **See it another way**: stop 1 has a tab for each visualizer the platform's catalog lists (`administration.world.json`): the
+  Street, the Board, the Garage, the Workflow, the Fair, the Railway and the Kitchen. Every world opens in every one of them; what a visualizer cannot draw is listed
+  beside it as carried. Rosa's Garage (`rosas-garage.world.json`) is made for the Garage, A Brake Job (`brake-job.world.json`) for the
+  Workflow, Family Fair (`family-fair.world.json`) for the Fair, The Valley Line (`valley-line.world.json`) for the Railway and The Corner
+  Kitchen (`corner-kitchen.world.json`) for the Kitchen: open any of them on the Street too, and see the same facts carried there.
+
+## What makes a good world
+
+A world is a teaching tool: each rule should have something to show, and nothing should be there by accident.
+
+- **Small.** (A world of type Town; an Administration world may be larger, because past 12 individuals a world is
+  reasoned by its tables, which scale.) At most 10 individuals in all, people and places together (the one built-in
+  exception, by name, is the Linden Family: its four homes for the Family Map make 14, measured in
+  `testing/app/family-map-visualizer.test.mjs`). Every pair of individuals is a row for each
+  kind of link the platform has, and every three of them a row for each two-step rule, so a world half as big again
+  is several times the work (at 15 the build's own tools give up). A kind of link the world brings costs only its
+  facts, so carry as many as the story wants.
+- **A family of three generations**: a grandparent, a parent, a child (grandparent and ancestor are concluded).
+- **A married couple**, **two friends**, **two siblings in one house**.
+- **A school** that is big (at least `BigSchoolMinSize` students, so it gets the bus). A second one that nobody
+  attends (state it `isA School`: the empty building) only where ten individuals leave room for it.
+- **A few values**: grades, a role, a favorite color or two, a juggler, addresses for at least two houses.
+- **Something carried**: one class the platform does not have, with an individual of it, and one kind of link it does
+  not have, with two or three facts.
+- **Nothing that is somebody else's**: no names, places or pictures from a work still under copyright or trademark.

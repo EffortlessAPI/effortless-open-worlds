@@ -9,9 +9,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { startApp, committedHub, tempDir, townHub } from '../her-app/lib.mjs';
+import { startApp, committedHub, tempDir, worldHub } from '../her-app/lib.mjs';
 import { openPage } from './browser.mjs';
-import { townOf, CARD, showCard } from './town.mjs';
+import { worldOf, CARD, showCard } from './world.mjs';
 
 const PORT = 43284;
 
@@ -29,13 +29,13 @@ test('the rulebook carries no crop of its own for a picture', () => {
   }
 });
 
-test('her graph and the town\'s draw every picture with the one crop', async () => {
-  const dir = tempDir('towns-portraits-');
-  const hub = path.join(dir, path.basename(townHub()));
-  fs.copyFileSync(townHub(), hub);
+test('her graph and the world\'s draw every picture with the one crop', async () => {
+  const dir = tempDir('worlds-portraits-');
+  const hub = path.join(dir, path.basename(worldHub()));
+  fs.copyFileSync(worldHub(), hub);
   const app = await startApp({ engine: 'typescript', port: PORT, env: { RULEBOOK_PATH: hub } });
   try {
-    for (const [address, where] of [['/index.html?frame=editor&backend=typescript', '#graph'], ['/v2/graph.html?frame=graph&backend=typescript', '#graph']]) {
+    for (const [address, where] of [['/graph.html?frame=graph&backend=typescript', '#graph']]) {
       const page = await openPage(`http://127.0.0.1:${PORT}${address}`);
       try {
         await page.until(`document.querySelectorAll('${where} image').length >= 7`, `${address}: a picture for each of the seven individuals`);
@@ -57,14 +57,14 @@ test('her graph and the town\'s draw every picture with the one crop', async () 
 
 // A portrait is changed from the person's card (owner, 2026-12-12: "We should be able to change the portrait from the edit profile
 // page"): pick another of the portraits there are, or give the address of an image (linked, never downloaded: the Portraits row says
-// whose it is). Both are edits of the town's rows, so they reach her ontology (Things.Portrait, Portraits) like any other edit.
+// whose it is). Both are edits of the world's rows, so they reach her ontology (Things.Portrait, Portraits) like any other edit.
 test('a portrait is changed from the person\'s card: another portrait, or the address of an image', async () => {
-  const dir = tempDir('towns-portrait-card-');
-  const hub = path.join(dir, path.basename(townHub()));
-  fs.copyFileSync(townHub(), hub);
+  const dir = tempDir('worlds-portrait-card-');
+  const hub = path.join(dir, path.basename(worldHub()));
+  fs.copyFileSync(worldHub(), hub);
   const app = await startApp({ engine: 'typescript', port: PORT + 100, env: { RULEBOOK_PATH: hub } });
   const base = `http://127.0.0.1:${PORT + 100}`;
-  const image = (who) => townOf(app).then((v) => v.individuals.find((r) => r.id === who).image);
+  const image = (who) => worldOf(app).then((v) => v.individuals.find((r) => r.id === who).image);
   try {
     const page = await openPage(`${base}${CARD}`);
     try {
@@ -74,15 +74,18 @@ test('a portrait is changed from the person\'s card: another portrait, or the ad
       // Another portrait, from the ones there are.
       await page.run(`document.querySelector('.person[data-id="Dax"] button[data-portrait-pick="Otto"]').click()`);
       await page.until(`document.querySelector('.person[data-id="Dax"] .avatar img')?.getAttribute('src') === ${JSON.stringify(otto)}`, 'Dax wears Otto\'s portrait');
-      assert.equal(await image('Dax'), otto, 'and the town says so');
+      assert.equal(await image('Dax'), otto, 'and the world says so');
       // The address of an image.
       const mine = 'https://example.org/dax.png';
       await page.run(`(() => { const f = document.querySelector('.person[data-id="Dax"] form[data-portrait]'); f.querySelector('input[type="text"]').value = ${JSON.stringify(mine)}; f.requestSubmit(); })()`);
-      await page.until(`document.querySelector('.person[data-id="Dax"] .avatar img')?.getAttribute('src') === ${JSON.stringify(mine)}`, 'Dax wears the image at that address');
-      assert.equal(await image('Dax'), mine, 'the town says so');
+      await page.until(`document.querySelector('.person[data-id="Dax"] .avatar img')?.getAttribute('src') === ${JSON.stringify(mine)}`, 'Dax wears the image at that address').catch(async (e) => {
+        // (what the card and the world said when it did not)
+        throw new Error(`${e.message}\n${await page.run(`JSON.stringify({ img: document.querySelector('.person[data-id="Dax"] .avatar img')?.getAttribute('src'), text: document.querySelector('.person[data-id="Dax"] form[data-portrait] input[type="text"]')?.value, message: document.getElementById('message')?.textContent })`)}\nthe world: ${await image('Dax')}`);
+      });
+      assert.equal(await image('Dax'), mine, 'the world says so');
       assert.equal(await image('Otto'), otto, 'and nobody else changed');
       // Her ontology has it: the same facts in both.
-      const rows = async (t) => (await app.api('GET', `/api/town-admin/tables/${t}`)).rows;
+      const rows = async (t) => (await app.api('GET', `/api/world-admin/tables/${t}`)).rows;
       const portrait = (await rows('Things')).find((r) => r.ThingId === 'Dax').Portrait;
       assert.ok(portrait, 'Dax has a portrait in the ontology');
       assert.equal((await rows('Portraits')).find((r) => r.PortraitId === portrait).Image, mine, 'a row of its Portraits, whose image is the one given');
@@ -102,13 +105,13 @@ test('a portrait is changed from the person\'s card: another portrait, or the ad
 // the app started asks for words the running app never had, and the owner saw only 'The SDLAF rulebook has no page text "portrait-title"'
 // and a profile editor that did nothing. The page says what to do.
 test('a page newer than the app that serves it says the app has to be started again', async () => {
-  const dir = tempDir('towns-stale-');
-  const hub = path.join(dir, path.basename(townHub()));
-  const rulebook = JSON.parse(fs.readFileSync(townHub(), 'utf8'));
-  rulebook.TownTexts.data = rulebook.TownTexts.data.filter((r) => r.TownTextId !== 'title');           // (the words of the pages that show the town)
+  const dir = tempDir('worlds-stale-');
+  const hub = path.join(dir, path.basename(worldHub()));
+  const rulebook = JSON.parse(fs.readFileSync(worldHub(), 'utf8'));
+  rulebook.WorldTexts.data = rulebook.WorldTexts.data.filter((r) => r.WorldTextId !== 'title');           // (the words of the pages that show the world)
   fs.writeFileSync(hub, JSON.stringify(rulebook));
   const app = await startApp({ engine: 'typescript', port: PORT + 101, env: { RULEBOOK_PATH: hub } });
-  const page = await openPage(`http://127.0.0.1:${PORT + 101}/v2/graph.html?frame=graph&backend=typescript`);
+  const page = await openPage(`http://127.0.0.1:${PORT + 101}/graph.html?frame=graph&backend=typescript`);
   try {
     await page.until(`document.getElementById('message').textContent.includes('"title"')`, 'the missing text is said');
     const said = await page.run(`document.getElementById('message').textContent`);

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="/ticket.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Kitchen</title>
+<link rel="stylesheet" href="kitchen.css">
+<script>if (self !== top) { document.documentElement.classList.add('in-frame'); }</script>
+</head>
+<!-- The Kitchen, a visualizer of a world of type Town: a restaurant kitchen seen from the pass, drawn from the world's own answer (GET /api/world). Which
+     classes and kinds of fact it draws are the catalog's (GET /api/visualizers/Kitchen: its widgets and the terms each binds); plan.js works out where each
+     thing belongs from the facts that hold, and kitchen.js draws it and keeps it moving. It states nothing, except when a late van is said to have arrived, an ingredient is dragged off a dish or
+     onto one, or a cook is dragged onto a dish. -->
+<body>
+<header>
+  <h1 id="title"></h1>
+  <p id="lede" class="lede"></p>
+  <p id="note" class="note" role="status" hidden></p>
+  <p id="message" role="status"></p>
+</header>
+<main>
+  <div class="scene">
+    <!-- The suppliers the world says are late: a row for each (what was promised, how late it is, what it puts at risk) and the button that says the van arrived. -->
+    <div id="late" class="late" role="status" hidden></div>
+    <!-- What the world holds that the Kitchen has no drawing for: its individuals (a face and a name each, opening their card) and its kinds of fact. -->
+    <aside id="carried" class="unknowns kitchen-carried" aria-label="Not drawn here" hidden><div id="carried-things"></div><div id="carried-kinds"></div></aside>
+    <svg id="kitchen" role="img" aria-label="The kitchen: the cooks at their stoves, the dishes on the pass, the pantry and the suppliers at the delivery door" preserveAspectRatio="xMidYMid meet"></svg>
+  </div>
+</main>
+<script type="module" src="kitchen.js"></script>
+</body>
+</html>

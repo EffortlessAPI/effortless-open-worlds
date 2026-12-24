@@ -9,7 +9,7 @@ import { openPage } from './browser.mjs';
 
 test('a stated fact hovered lights its link and both its people; the rest steps back', async () => {
   const app = await startApp({ engine: 'typescript', port: 43281 });
-  const page = await openPage('http://127.0.0.1:43281/v2/graph.html?frame=graph');
+  const page = await openPage('http://127.0.0.1:43281/graph.html?frame=graph');
   try {
     await page.size(1300, 900);
     await page.until(`document.querySelectorAll('#stated li[data-light]').length > 0 && document.querySelector('#graph [data-node="Donny"]')`, 'the graph and the stated facts');
@@ -25,7 +25,7 @@ test('a stated fact hovered lights its link and both its people; the rest steps 
 
 test('a line of the graph\'s lists wraps and never clips, so its provenance badge is always whole; the hover card has its grip in a pane of this width', async () => {
   const app = await startApp({ engine: 'typescript', port: 43285 });
-  const page = await openPage('http://127.0.0.1:43285/v2/graph.html?frame=graph');
+  const page = await openPage('http://127.0.0.1:43285/graph.html?frame=graph');
   try {
     await page.size(700, 900);
     await page.until(`document.querySelectorAll('#stated li').length > 0 && window.EffortlessExplainer`, 'the lists and the explainer');
@@ -37,7 +37,7 @@ test('a line of the graph\'s lists wraps and never clips, so its provenance badg
 test('What is stated, What follows and What is defined are in alphabetical order', async () => {
   const app = await startApp({ engine: 'typescript', port: 43287 });
   for (const rule of ['inverse', 'symmetric', 'domain', 'subclass']) await app.api('POST', `/api/rules/${rule}/switch`, { on: true });          // so there is a good deal that follows
-  const page = await openPage('http://127.0.0.1:43287/v2/graph.html?frame=graph');
+  const page = await openPage('http://127.0.0.1:43287/graph.html?frame=graph');
   try {
     await page.size(1300, 900);
     await page.until(`document.querySelectorAll('#stated li').length > 3 && document.querySelectorAll('#inferences li:not(.none)').length > 3`, 'the lists');

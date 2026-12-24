@@ -1,5 +1,5 @@
 // The world the scale tests build (scale.test.mjs; the reasoner's check of a large world in testing/app/owl-reasoner.test.mjs).
-// A town file of n individuals: n - 1 people in families of four, and one school.
+// A world file of n individuals: n - 1 people in families of four, and one school.
 export function world(n) {
   const people = Array.from({ length: n - 1 }, (_, i) => `P${i}`), facts = [];
   for (let i = 0; i < people.length; i += 4) {
@@ -12,7 +12,7 @@ export function world(n) {
   facts.push(['School0', 'isA', 'School']);
   for (let i = 0; i < people.length; i += 4) facts.push([people[i], 'isA', 'Person']);
   return {
-    format: 'effortless-town/1', id: `scale-${n}`, name: `A world of ${n}`, description: `Families of four and one school, ${n} individuals.`,
+    format: 'effortless-world/1', id: `scale-${n}`, name: `A world of ${n}`, description: `Families of four and one school, ${n} individuals.`,
     source: 'Made by the scale test.',
     individuals: [...people.map((id) => ({ id, label: id, name: id, portrait: { emoji: '🙂' } })), { id: 'School0', label: 'School0', name: 'School 0', portrait: { emoji: '🏫' } }],
     facts, rules: { inverse: true, symmetric: true, chain: true, domain: true, disjoint: true, subproperty: true, transitive: true, subclass: true },

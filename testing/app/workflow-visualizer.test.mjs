@@ -1,39 +1,40 @@
-// The Workflow (app/public/v2/workflow/), a visualizer of any world that has steps, and A Brake Job (towns/brake-job.town.json), the built-in world that
+// The Workflow (app/public/workflow/), a visualizer of any world that has steps, and A Brake Job (worlds/brake-job.world.json), the built-in world that
 // shows it off (2026-12-19). Held here: the steps stand left to right in the order "leads to" gives, each with the skills it needs; a tick states the step
 // done through the pages' own edit and the steps after it redraw; a skill picked lights the steps that need it; a step pointed at shows what comes before
 // it, the transitive part concluded by the world's own rules; a click opens the card the Street opens; the page names no term of any world (the catalog
-// binds them); the default town opens and says it has no workflow; and the Workflow is the first tab of stop 1 for a world of type Process (A Brake Job's
-// type since 2026-12-20), and still a tab for a town.
+// binds them); the default world opens and says it has no workflow; and the Workflow is the first tab of stop 1 for a world of type Process (A Brake Job's
+// type since 2026-12-20), and still a tab for a world.
 // Run: node --test testing/app/workflow-visualizer.test.mjs   (ports 44021-44023)
 import test, { before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { PROJECT, startApp, committedHub, tempDir } from '../her-app/lib.mjs';
-import { townRows } from '../../app/lib/townfile.mjs';
-import { layTown } from '../../app/lib/laytown.mjs';
+import { worldRows } from '../../app/lib/worldfile.mjs';
+import { layWorld } from '../../app/lib/layworld.mjs';
 import { widgetBindings } from '../../app/lib/catalog.mjs';
 import { openPage } from './browser.mjs';
+import { shotsDir } from '../her-app/lib.mjs';
 
-const SHOTS = '/private/tmp/claude-502/s/320288506669/scratchpad/workflow';
-const WORKFLOW = path.join(PROJECT, 'app/public/v2/workflow');
-const brakeJob = () => JSON.parse(fs.readFileSync(path.join(PROJECT, 'towns/brake-job.town.json'), 'utf8'));
+const SHOTS = shotsDir('workflow');
+const WORKFLOW = path.join(PROJECT, 'app/public/workflow');
+const brakeJob = () => JSON.parse(fs.readFileSync(path.join(PROJECT, 'worlds/brake-job.world.json'), 'utf8'));
 const box = (sel) => `(() => { const r = document.querySelector(${JSON.stringify(sel)}).getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; })()`;
 
 let app;
 before(async () => {
   const hubPath = path.join(tempDir('workflow-'), 'effortless-rulebook.json');
   fs.copyFileSync(committedHub(), hubPath);
-  const rows = townRows(fs.readFileSync(path.join(PROJECT, 'towns/brake-job.town.json'), 'utf8'), hubPath);
-  layTown({ hubPath, town: Object.fromEntries(Object.entries(rows).map(([name, data]) => [name, { data }])) });
+  const rows = worldRows(fs.readFileSync(path.join(PROJECT, 'worlds/brake-job.world.json'), 'utf8'), hubPath);
+  layWorld({ hubPath, world: Object.fromEntries(Object.entries(rows).map(([name, data]) => [name, { data }])) });
   app = await startApp({ port: 44021, env: { RULEBOOK_PATH: hubPath } });
 });
 after(() => app?.stop());
 
 test('the page names no term of any world: the catalog binds every one it draws', () => {
-  const bindings = widgetBindings(JSON.parse(fs.readFileSync(path.join(PROJECT, 'towns/administration.town.json'), 'utf8')));
+  const bindings = widgetBindings(JSON.parse(fs.readFileSync(path.join(PROJECT, 'worlds/administration.world.json'), 'utf8')));
   const terms = new Set(['StepCard', 'FlowArrows', 'SkillChips'].flatMap((w) => Object.values(bindings[w].roles)));
-  assert.deepEqual([...terms].sort(), ['Skill', 'Step', 'comesBefore', 'isDone', 'leadsTo', 'needsSkill', 'takesMinutes']);
+  assert.deepEqual([...terms].sort(), ['OpenStep', 'ReadyStep', 'Skill', 'Step', 'WaitingStep', 'comesBefore', 'isDone', 'leadsTo', 'needsSkill', 'takesMinutes']);
   const found = [];
   for (const file of fs.readdirSync(WORKFLOW).filter((f) => f.endsWith('.js'))) fs.readFileSync(path.join(WORKFLOW, file), 'utf8').split('\n').forEach((line, i) => {
     const code = line.replace(/^\s*\/\/.*$/, '').replace(/\s\/\/\s.*$/, '');
@@ -43,16 +44,16 @@ test('the page names no term of any world: the catalog binds every one it draws'
 });
 
 test('A Brake Job: every step in "leads to" order with its skills; a tick states it done and the next step is ready; a skill lights its steps; a click opens the card', { timeout: 300000 }, async () => {
-  const town = await app.api('GET', '/api/town');
+  const world = await app.api('GET', '/api/world');
   const file = brakeJob(), steps = file.individuals.filter((i) => file.facts.some(([s, p]) => s === i.id && p === 'leadsTo') || file.facts.some(([, p, o]) => p === 'leadsTo' && o === i.id)).map((i) => i.id);
   assert.equal(steps.length, 6);
-  const leads = town.links.filter((l) => l.property === 'leadsTo');
+  const leads = world.links.filter((l) => l.property === 'leadsTo');
   assert.equal(leads.length, 6);
   // the world's own rules conclude what comes before what: leads to is a subproperty of it, and it is transitive
-  const before = town.links.filter((l) => l.property === 'comesBefore');
+  const before = world.links.filter((l) => l.property === 'comesBefore');
   assert.ok(before.some((l) => l.subject === 'CarComesIn' && l.object === 'Invoice' && !l.stated && l.rules.includes('transitive')), 'the car coming in comes before the invoice, concluded');
 
-  const page = await openPage('http://127.0.0.1:44021/v2/workflow/', { timeoutMs: 30000 });
+  const page = await openPage('http://127.0.0.1:44021/workflow/', { timeoutMs: 30000 });
   try {
     await page.size(1500, 900);
     await page.until('document.querySelectorAll(".step").length === 6', 'six steps');
@@ -61,7 +62,7 @@ test('A Brake Job: every step in "leads to" order with its skills; a tick states
     for (const l of leads) assert.ok(lefts[l.subject] < lefts[l.object], `${l.subject} stands left of ${l.object}, which it leads to`);
     assert.equal(await page.run('document.querySelectorAll("#arrow-paths .arrow").length'), leads.length, 'an arrow for each "leads to"');
     const chips = await page.run('Object.fromEntries([...document.querySelectorAll(".step")].map((el) => [el.dataset.step, [...el.querySelectorAll(".chip")].map((c) => c.dataset.skill).sort()]))');
-    for (const id of steps) assert.deepEqual(chips[id], town.links.filter((l) => l.property === 'needsSkill' && l.subject === id).map((l) => l.object).sort(), `${id}'s skills`);
+    for (const id of steps) assert.deepEqual(chips[id], world.links.filter((l) => l.property === 'needsSkill' && l.subject === id).map((l) => l.object).sort(), `${id}'s skills`);
     const states = () => page.run('Object.fromEntries([...document.querySelectorAll(".step")].map((el) => [el.dataset.step, el.dataset.state]))');
     assert.deepEqual(await states(), { CarComesIn: 'done', Inspect: 'done', OrderPads: 'ready', ReplacePads: 'waiting', TestDrive: 'waiting', Invoice: 'waiting' });
     assert.match(await page.run('document.getElementById("progress-steps").textContent'), /^2 of 6/);
@@ -83,14 +84,14 @@ test('A Brake Job: every step in "leads to" order with its skills; a tick states
     const tick = await page.run(box('.step[data-step="OrderPads"] .tick'));
     await page.click(tick.x, tick.y);
     await page.until('document.querySelector(".step[data-step=OrderPads]")?.dataset.state === "done" && document.querySelector(".step[data-step=ReplacePads]")?.dataset.state === "ready"', 'Order pads done, Replace pads ready');
-    const now = await app.api('GET', '/api/town');
+    const now = await app.api('GET', '/api/world');
     assert.ok(now.values.some((v) => v.property === 'isDone' && v.individual === 'OrderPads' && v.value === true), 'the fact is stated');
     assert.match(await page.run('document.getElementById("progress-steps").textContent'), /^3 of 6/);
     // and back: the fact taken back, the step ready again
     const again = await page.run(box('.step[data-step="OrderPads"] .tick'));
     await page.click(again.x, again.y);
     await page.until('document.querySelector(".step[data-step=OrderPads]")?.dataset.state === "ready" && document.querySelector(".step[data-step=ReplacePads]")?.dataset.state === "waiting"', 'Order pads not done again');
-    assert.ok(!(await app.api('GET', '/api/town')).values.some((v) => v.property === 'isDone' && v.individual === 'OrderPads'), 'the fact is taken back');
+    assert.ok(!(await app.api('GET', '/api/world')).values.some((v) => v.property === 'isDone' && v.individual === 'OrderPads'), 'the fact is taken back');
     await page.click(again.x, again.y);
     await page.until('document.querySelector(".step[data-step=OrderPads]")?.dataset.state === "done"', 'Order pads done for the picture');
     // The tick drew the steps again under the pointer: once the pointer leaves, nothing is pointed at (until 2026-12-20 the step stayed in focus, since
@@ -102,9 +103,9 @@ test('A Brake Job: every step in "leads to" order with its skills; a tick states
     const paperwork = await page.run(box('#skill-list .skill[data-skill="Paperwork"]'));
     await page.click(paperwork.x, paperwork.y);
     await page.until('document.querySelectorAll(".step.skill-lit").length > 0', 'the steps that need paperwork');
-    const needing = town.links.filter((l) => l.property === 'needsSkill' && l.object === 'Paperwork').map((l) => l.subject).sort();
+    const needing = world.links.filter((l) => l.property === 'needsSkill' && l.object === 'Paperwork').map((l) => l.subject).sort();
     assert.deepEqual(await page.run('[...document.querySelectorAll(".step.skill-lit")].map((el) => el.dataset.step).sort()'), needing);
-    // (the board is drawn again whenever the town is looked at, so wait for the lighting to settle rather than read it once)
+    // (the board is drawn again whenever the world is looked at, so wait for the lighting to settle rather than read it once)
     const dimmed = JSON.stringify(steps.filter((s) => !needing.includes(s)).sort());
     await page.until(`JSON.stringify([...document.querySelectorAll(".step.dim")].map((el) => el.dataset.step).sort()) === ${JSON.stringify(dimmed)}`, `the other steps dimmed: ${dimmed}`);
     await page.shot(path.join(SHOTS, 'workflow-skill.png'));
@@ -131,14 +132,14 @@ test('the Workflow is the first view of a world of type Process, and the Street,
   assert.equal(type, 'Process');
   assert.equal(visualizers[0].id, 'Workflow', 'a Process opens in the Workflow');
   const wf = visualizers.find((v) => v.id === 'Workflow');
-  assert.deepEqual([wf?.page, wf?.hosting, wf?.canShow], ['/v2/workflow/', 'in-page', true]);
+  assert.deepEqual([wf?.page, wf?.hosting, wf?.canShow], ['/workflow/', 'in-page', true]);
   assert.deepEqual(Object.keys(wf.widgets).sort(), ['FlowArrows', 'LinksOnHover', 'SkillChips', 'StepCard', 'Unknowns']);
   // A Brake Job's file names its views (the Workflow, the Graph and the forms); the Street is one + away, and installed here.
   const { views, available } = await app.api('GET', '/api/views');
   assert.equal(views[0].id, 'Workflow', 'A Brake Job opens in the Workflow');
   assert.ok(available.some((v) => v.id === 'Street'), 'the + offers the Street');
-  await app.api('POST', '/api/town/edit', { ops: [{ op: 'view', id: 'Street', on: true }] });
-  const page = await openPage('http://127.0.0.1:44021/v2/?stop=street&visualizer=Street', { timeoutMs: 30000 });
+  await app.api('POST', '/api/world/edit', { ops: [{ op: 'view', id: 'Street', on: true }] });
+  const page = await openPage('http://127.0.0.1:44021/?stop=street&visualizer=Street', { timeoutMs: 30000 });
   const left = (expr) => `(() => { const d = document.getElementById('stop-editor').contentDocument; return ${expr}; })()`;
   try {
     // The Street, asked for by the address: a world with no person, school or building has everybody in its list of unknowns.
@@ -146,7 +147,7 @@ test('the Workflow is the first view of a world of type Process, and the Street,
     await page.until('document.querySelector("#steps .step[data-view=Workflow]")', 'the Workflow tab');
     await page.run('document.querySelector("#steps .step[data-view=Workflow]").click()');
     await page.until(left('d && d.querySelectorAll(".step").length === 6'), 'the steps in the left frame');
-    assert.match(await page.run('document.getElementById("stop-editor").src'), /\/v2\/workflow\//);
+    assert.match(await page.run('document.getElementById("stop-editor").src'), /\/workflow\//);
     assert.match(await page.run('location.search'), /stop=Workflow/);
     assert.equal(await page.run(left('getComputedStyle(d.querySelector("header h1")).display')), 'none', 'no second heading inside the frame');
     await page.size(1500, 900);
@@ -156,19 +157,19 @@ test('the Workflow is the first view of a world of type Process, and the Street,
   } finally { await page.close(); }
 });
 
-test('the default town opens on the Workflow and says it has no workflow, listing what it carries', { timeout: 180000 }, async () => {
+test('the default world opens on the Workflow and says it has no workflow, listing what it carries', { timeout: 180000 }, async () => {
   const bremen = await startApp({ port: 44022 });
-  const page = await openPage('http://127.0.0.1:44022/v2/workflow/', { timeoutMs: 30000 });
+  const page = await openPage('http://127.0.0.1:44022/workflow/', { timeoutMs: 30000 });
   try {
-    const town = await bremen.api('GET', '/api/town');
-    assert.ok((await bremen.api('GET', '/api/visualizers')).visualizers.some((v) => v.id === 'Workflow' && v.canShow), 'a tab of the default town too');
+    const world = await bremen.api('GET', '/api/world');
+    assert.ok((await bremen.api('GET', '/api/visualizers')).visualizers.some((v) => v.id === 'Workflow' && v.canShow), 'a tab of the default world too');
     await page.until('!document.getElementById("none").hidden', 'the words that say there is no workflow');
-    assert.equal(await page.run('document.getElementById("none").textContent'), town.texts['workflow-none'].replace('{class}', 'Step'));
+    assert.equal(await page.run('document.getElementById("none").textContent'), world.texts['workflow-none'].replace('{class}', 'Step'));
     assert.equal(await page.run('document.querySelectorAll(".step").length'), 0);
-    assert.deepEqual(await page.run('window.workflow.carried()'), town.individuals.map((i) => i.id), 'everybody, carried');
-    assert.equal(await page.run('document.querySelectorAll("#carried-things [data-unknown]").length'), town.individuals.length);
+    assert.deepEqual(await page.run('window.workflow.carried()'), world.individuals.map((i) => i.id), 'everybody, carried');
+    assert.equal(await page.run('document.querySelectorAll("#carried-things [data-unknown]").length'), world.individuals.length);
     assert.ok(await page.run('document.querySelectorAll("#carried-kinds .kind").length') > 3, 'and every kind of fact it says');
-    await page.shot(path.join(SHOTS, 'workflow-default-town.png'));
+    await page.shot(path.join(SHOTS, 'workflow-default-world.png'));
     assert.deepEqual(await page.errors(), []);
   } finally { await page.close(); bremen.stop(); }
 });

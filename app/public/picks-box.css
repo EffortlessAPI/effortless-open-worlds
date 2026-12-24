@@ -1,0 +1,31 @@
+/* The picks of a world, one box for every gear (picks-box.js): the street's own, and the world bar's on every other visualizer and beside every view.
+   The head (the title, its count, All and None) is drawn here too, so the box looks the same wherever it is. */
+.ss-picks { margin: 10px 0 0; padding-top: 8px; border-top: 2px solid #1c2a3a; font: 13px/1.35 Figtree, system-ui, sans-serif; color: #1c2a3a; text-align: left; }
+.ss-picks .ss-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 0 0 4px; }
+.ss-picks .ss-head b { font-size: 14px; }
+.ss-picks .ss-count { color: #62707d; font-size: 12px; font-weight: 400; }
+.ss-picks .ss-bulk { display: inline-flex; gap: 8px; }
+.ss-picks button.linkish { background: none; border: 0; padding: 0; font: inherit; font-size: 12px; color: #62707d; text-decoration: underline; cursor: pointer; }
+.ss-picks button.linkish:hover { color: #0f4f46; }
+.ss-picks .pk-group { margin: 10px 0 0; padding-top: 8px; border-top: 1px solid #e3e9ee; }
+.ss-picks .pk-name { display: block; margin: 0 0 6px; font-size: 13px; }
+/* Pills in rows that all start at the same left edge. A link is a round teal pill; a rule is 80% of its size, light blue, on a blue rail; a class the world works out is the same
+   size, dashed lavender, on a violet rail. The colour and the rail say what each is, so no row needs a label. */
+.ss-picks .pk-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 6px; }
+.ss-picks .pk-row-rules, .ss-picks .pk-row-classes { gap: 5px; padding: 4px 0 4px 8px; border-left: 3px solid #9cc4ea; }
+.ss-picks .pk-row-classes { border-left-color: #c4b3ee; }
+.ss-picks .pk { display: inline-flex; align-items: center; gap: 5px; height: 26px; padding: 0 10px 0 7px; box-sizing: border-box; border: 1px solid #c9d3dc; border-radius: 999px; background: #fff; font-size: 12.5px; line-height: 1; cursor: pointer; white-space: nowrap; }
+.ss-picks .pk input { width: 13px; height: 13px; margin: 0; }
+.ss-picks .pk i { font-style: normal; font-weight: 700; }
+.ss-picks .pk.on { border-color: #17635a; background: #e3f3ef; color: #0f4f46; }
+.ss-picks .pk-rule, .ss-picks .pk-class { height: 21px; padding: 0 8px 0 6px; gap: 4px; font-size: 10px; border-radius: 6px; }
+.ss-picks .pk-rule input, .ss-picks .pk-class input { width: 10.5px; height: 10.5px; }
+.ss-picks .pk-rule { border-color: #b6d4f2; background: #eaf3fc; color: #1d4f82; }
+.ss-picks .pk-rule.on { border-color: #6aa6de; background: #d6e8fa; color: #123f6e; }
+.ss-picks .pk-class { border-style: dashed; border-color: #c4b3ee; background: #f5f1fd; color: #4b32a3; }
+.ss-picks .pk-class.on { border-color: #8f74dc; background: #e7defa; color: #3a2688; }
+/* Simple or advanced: a small two-part switch in the head of the relationships. */
+.ss-picks .ss-mode { display: flex; margin: 2px 0 4px; border: 1px solid #c9d3dc; border-radius: 999px; overflow: hidden; }
+.ss-picks .ss-mode button { flex: 1; padding: 4px 11px; border: 0; background: #fff; color: #33475b; font: 700 11.5px/1.2 Figtree, system-ui, sans-serif; cursor: pointer; }
+.ss-picks .ss-mode button[aria-pressed="true"] { background: #1c2a3a; color: #fff; }
+.ss-picks .pk.held { cursor: not-allowed; opacity: 0.75; }

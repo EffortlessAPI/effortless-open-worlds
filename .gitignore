@@ -13,15 +13,15 @@ node_modules/
 loops.json
 
 # The first chat session's output (a rulebook read off a screenshot of somebody else's page) and the
-# campaign's videos: on this machine only since 2026-12-17. They show another town's people, which this
+# campaign's videos: on this machine only since 2026-12-17. They show another world's people, which this
 # repository never names.
 bootstrap/
 # A leftover of a grading run.
 testing/_recompute_failures.json
-app/public/town-docs/documentation.html
+app/public/world-docs/documentation.html
 # What rulebook-to-documentation writes when a run of the step fails ("No input provided..."): a run's
 # error, not a page of the app.
-app/public/town-docs/error.txt
+app/public/world-docs/error.txt
 
 # What the root of effortless-rulebooks ignored for this folder while the project lived there (until 2026-12-17).
 **/__pycache__/
@@ -35,5 +35,8 @@ app/public/town-docs/error.txt
 **/_substrate_results.json
 app/.env.local
 
-# Towns that are somebody else's (a show, a film): files on this machine only, dropped on the home page like any town file. Never committed.
+# Worlds that are somebody else's (a show, a film): files on this machine only, dropped on the home page like any world file. Never committed.
 towns-local/
+
+# What testing/run-all.mjs keeps of each test file it runs
+testing/.run-all/

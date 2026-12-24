@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="/ticket.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Family Tree</title>
+<link rel="stylesheet" href="family-tree.css">
+<script>if (self !== top) { document.documentElement.classList.add('in-frame'); }</script>
+</head>
+<!-- The Family Tree, a visualizer of a world of type Town: the world's families drawn as a family tree, from the world's own answer (GET /api/world). Which
+     classes and kinds of fact it draws are the catalog's (GET /api/visualizers/FamilyTree: its widgets and the terms each binds); plan.js works out the
+     generations, the couples and the families from the facts that hold, and family-tree.js draws them and keeps them gently moving. It states nothing, except
+     when one person is dragged onto another and a link between them is picked (a parent, a child, a spouse, a sibling). Every word it shows is a WorldTexts
+     row (tree-*). -->
+<body>
+<header>
+  <h1 id="title"></h1>
+  <p id="lede" class="lede"></p>
+  <p id="note" class="note" role="status" hidden></p>
+  <p id="message" role="status"></p>
+</header>
+<main>
+  <div class="scene">
+    <!-- What the world holds that the tree has no drawing for: its individuals (a face and a name each, opening their card) and its kinds of fact. -->
+    <aside id="carried" class="unknowns tree-carried" aria-label="Not drawn here" hidden><div id="carried-things"></div><div id="carried-kinds"></div></aside>
+    <!-- One person dropped on another: the links that can be stated between them. -->
+    <div id="link-menu" class="link-menu" role="menu" hidden></div>
+    <svg id="tree" role="img" aria-label="The family tree: each generation on a branch, couples side by side, children under their parents" preserveAspectRatio="xMidYMid meet"></svg>
+  </div>
+  <!-- Who is picked, and who the world says their ancestors, grandparents and descendants are. -->
+  <p id="lineage" class="lineage" role="status" hidden></p>
+</main>
+<script type="module" src="family-tree.js"></script>
+</body>
+</html>
