@@ -23,8 +23,9 @@ test('a maximized Town Hall fits its frame: the picture is no taller than the fr
   const page = await openPage('http://127.0.0.1:44121/?stop=TownHall');
   try {
     await page.size(1920, 1080);
+    await page.until(`location.href.startsWith('http') && document.readyState === 'complete'`, 'the page');
     await page.run(`localStorage.setItem('worlds.stops.split.TownHall', JSON.stringify({ left: 70, max: 'left' }))`);
-    await page.run('location.reload()');
+    await page.reload();
     await page.until(`(() => { const w = document.getElementById('stop-editor')?.contentWindow; return w?.townHall?.plan() && w.document.querySelector('.business'); })()`, 'the Town Hall in its frame');
     await new Promise((r) => setTimeout(r, 800));
     const m = await page.run(`(() => { const f = document.getElementById('stop-editor'), h = f.contentDocument.getElementById('hall').getBoundingClientRect(), s = f.contentDocument.querySelector('.business').getBoundingClientRect(); return { frame: f.getBoundingClientRect().height, hall: h.height, wide: h.width, shopBottom: s.bottom }; })()`);
