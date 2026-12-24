@@ -38,7 +38,10 @@ test('the badge\'s card waits a second under the pointer, opens at once on a cli
     await page.hover(x, y);
     await page.until(card, 'the card, a second after the pointer rests on the badge');
     await page.hover(2, 2);
-    await page.until(`!${card}`, 'the card goes when the pointer leaves');
+    await page.until(`!${card}`, 'the card goes when the pointer leaves').catch(async (e) => {
+      // (what the page was in when it did not: the shell, what is at the point the pointer went to, and where the page is scrolled)
+      throw new Error(`${e.message}\n${await page.run(`JSON.stringify({ shell: document.querySelector('.dag-hovercard-shell')?.outerHTML.slice(0, 300), at: document.elementFromPoint(2, 2)?.outerHTML.slice(0, 160), scroll: [scrollX, scrollY], size: [innerWidth, innerHeight], icon: ${JSON.stringify([x, y])}, hover: [...document.querySelectorAll(':hover')].map((n) => n.tagName + '.' + n.className).slice(-4) })`)}`);
+    });
 
     // A click: the card at once, and the page stays where it is.
     const [cx, cy] = await page.run(centre(2));

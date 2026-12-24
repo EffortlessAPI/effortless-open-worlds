@@ -78,7 +78,10 @@ test('a portrait is changed from the person\'s card: another portrait, or the ad
       // The address of an image.
       const mine = 'https://example.org/dax.png';
       await page.run(`(() => { const f = document.querySelector('.person[data-id="Dax"] form[data-portrait]'); f.querySelector('input[type="text"]').value = ${JSON.stringify(mine)}; f.requestSubmit(); })()`);
-      await page.until(`document.querySelector('.person[data-id="Dax"] .avatar img')?.getAttribute('src') === ${JSON.stringify(mine)}`, 'Dax wears the image at that address');
+      await page.until(`document.querySelector('.person[data-id="Dax"] .avatar img')?.getAttribute('src') === ${JSON.stringify(mine)}`, 'Dax wears the image at that address').catch(async (e) => {
+        // (what the card and the world said when it did not)
+        throw new Error(`${e.message}\n${await page.run(`JSON.stringify({ img: document.querySelector('.person[data-id="Dax"] .avatar img')?.getAttribute('src'), text: document.querySelector('.person[data-id="Dax"] form[data-portrait] input[type="text"]')?.value, message: document.getElementById('message')?.textContent })`)}\nthe world: ${await image('Dax')}`);
+      });
       assert.equal(await image('Dax'), mine, 'the world says so');
       assert.equal(await image('Otto'), otto, 'and nobody else changed');
       // Her ontology has it: the same facts in both.
