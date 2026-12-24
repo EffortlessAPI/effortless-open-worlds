@@ -479,7 +479,7 @@ function makeVan(s) {
   const ask = mk('g', { class: 'van-call', 'data-call': s.id, transform: 'translate(0 49)' }, g);
   mk('rect', { x: -70, y: -11, width: 140, height: 22, rx: 11 }, ask);
   const at = mk('text', { y: 4 }, ask); at.textContent = `\u{1F4DE} ${words('kitchen-ask-manager')}`;
-  ask.addEventListener('click', (e) => { e.stopPropagation(); edit([{ op: 'state', subject: s.id, property: plan.terms.called, value: true }]).catch((err) => { console.error(err); say(err.message); }); });
+  ask.addEventListener('click', (e) => { e.stopPropagation(); edit([{ op: 'state', subject: s.id, property: plan.terms.asked, value: true }]).catch((err) => { console.error(err); say(err.message); }); });
   mk('title', {}, g);
   return { g, role: 'van', body, wheels, sign: sg, strip, ask };
 }
@@ -550,7 +550,7 @@ function paintSigns() {
     t.sign.classList.toggle('answered', calling && !ringing);
     t.sign.querySelector('.van-sign-due').textContent = !calling ? dueText : ringing ? `\u{1F4DE} ${words('kitchen-call-ring')}` : words('kitchen-call-reply');
     t.sign.querySelector('.van-sign-state').textContent = !calling ? stateText : ringing ? '' : words('kitchen-call-late');
-    t.ask.style.display = !sp.called && !sp.arrived && !sp.left && (sp.soon || sp.late) ? '' : 'none';
+    t.ask.style.display = !sp.asked && !sp.called && !sp.arrived && !sp.left && (sp.soon || sp.late) ? '' : 'none';
   }
 }
 // The wall clock: the world's now, moved on at the clock's speed since it was read.
@@ -586,7 +586,7 @@ function applyLate() {
     const st = t.g.querySelector('.stamp text'); if (st) st.textContent = words(t.g.classList.contains('at-risk') ? 'kitchen-stamp-late' : 'kitchen-stamp-warn');
     const left = t.g.querySelector('.ticket-left');
     if (left) {
-      const mins = d.secondsPast == null ? null : Math.ceil(-d.secondsPast / 60);
+      const mins = d.minutesPast == null ? null : -d.minutesPast;
       left.textContent = d.served ? words('kitchen-served') : mins == null ? '' : mins >= 0 ? words('kitchen-left', { minutes: mins }) : words('kitchen-over', { minutes: -mins });
       left.classList.toggle('over', !!d.pastServe && !d.served);
       t.g.classList.toggle('served', !!d.served);
@@ -846,8 +846,8 @@ async function look() {
   const p = kitchenPlan(view, BINDINGS);
   clockRead = { clock: view.clock ?? null, at: Date.now() };
   // (what the world says about time moves with the clock: it is painted on every look and is no reason to draw the kitchen again)
-  const timeless = { ...p, clock: null, suppliers: p.suppliers.map((x) => ({ ...x, secondsLate: null, minutesLate: null })) };
-  const key = JSON.stringify([timeless, view.links, view.isA, view.values.filter((v) => !(p.suppliers.length && [p.terms.secondsLate, p.terms.minutesLate].includes(v.property))), view.texts?.['kitchen-title']]);
+  const timeless = { ...p, clock: null, suppliers: p.suppliers.map((x) => ({ ...x, secondsLate: null, minutesLate: null })), dishes: p.dishes.map((d) => ({ ...d, secondsPast: null, minutesPast: null })) };
+  const key = JSON.stringify([timeless, view.links, view.isA, view.values.filter((v) => !(p.suppliers.length && [p.terms.secondsLate, p.terms.minutesLate, p.terms.secondsPast, p.terms.minutesPast].includes(v.property))), view.texts?.['kitchen-title']]);
   Card.lookAgain();
   Facts.render();
   if (key === seen) { plan = p; paintSigns(); paintClock(); applyLate(); return pencils(svg, { label: (id) => labelOf(id), open: openCard }); }

@@ -2750,6 +2750,16 @@
       "done=wasServed"
     ],
     [
+      "Pass",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#minutesPastServe"
+    ],
+    [
+      "Pass",
+      "binds",
+      "minutesPast=minutesPastServe"
+    ],
+    [
       "Pantry",
       "isA",
       "Widget"
@@ -5638,6 +5648,16 @@
       "DeliveryClock",
       "binds",
       "nervous=WarnedCook"
+    ],
+    [
+      "DeliveryClock",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#wasAsked"
+    ],
+    [
+      "DeliveryClock",
+      "binds",
+      "asked=wasAsked"
     ],
     [
       "Kitchen",

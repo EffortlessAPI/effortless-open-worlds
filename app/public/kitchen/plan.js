@@ -36,8 +36,8 @@ export function kitchenPlan(view, bindings) {
     supplier: term('DeliveryDoor', 'supplier'), farm: term('DeliveryDoor', 'farm'), bakery: term('DeliveryDoor', 'bakery'), supplies: term('DeliveryDoor', 'supplies'),
     due: term('DeliveryClock', 'due'), arrived: term('DeliveryClock', 'arrived'), secondsLate: term('DeliveryClock', 'secondsLate'), minutesLate: term('DeliveryClock', 'minutesLate'),
     pastDue: term('DeliveryClock', 'pastDue'), window: term('DeliveryClock', 'window'), soon: term('DeliveryClock', 'soon'), departed: term('DeliveryClock', 'departed'), nearDue: term('DeliveryClock', 'nearDue'), hasLeft: term('DeliveryClock', 'hasLeft'), called: term('DeliveryClock', 'called'), late: term('DeliveryClock', 'late'), atRisk: term('DeliveryClock', 'atRisk'), worried: term('DeliveryClock', 'worried'),
-    warned: term('DeliveryClock', 'warned'), nervous: term('DeliveryClock', 'nervous'),
-    served: term('Pass', 'served'), done: term('Pass', 'done'), takes: term('Pass', 'takes'), secondsPast: term('Pass', 'secondsPast'), pastServe: term('Pass', 'pastServe'),
+    warned: term('DeliveryClock', 'warned'), asked: term('DeliveryClock', 'asked'), nervous: term('DeliveryClock', 'nervous'),
+    served: term('Pass', 'served'), done: term('Pass', 'done'), minutesPast: term('Pass', 'minutesPast'), takes: term('Pass', 'takes'), secondsPast: term('Pass', 'secondsPast'), pastServe: term('Pass', 'pastServe'),
   };
   for (const key of ['individuals', 'isA', 'links', 'values']) if (!Array.isArray(view?.[key])) throw new Error(`The world's answer has no list of ${key}`);
   const who = new Map(view.individuals.map((i) => [i.id, i]));
@@ -57,7 +57,7 @@ export function kitchenPlan(view, bindings) {
     table: valueOf(T.table, id), cookedBy: objects(T.cookedBy, id).filter(among(cookIds)), needs: objects(T.needs, id).filter(among(ingredientIds)),
     dependsOn: objects(T.dependsOn, id).filter(among(supplierIds)), atRisk: !!T.atRisk && is(id, T.atRisk), warned: !!T.warned && is(id, T.warned),
     // (the table's time, on the world's clock: when it is to be served, how many minutes it takes to make, how far past that it is (negative: time left))
-    servedBy: T.served ? valueOf(T.served, id) : null, takes: T.takes ? number(T.takes, id) : null, secondsPast: T.secondsPast ? number(T.secondsPast, id) : null, pastServe: !!T.pastServe && valueOf(T.pastServe, id) === 'true', served: !!T.done && valueOf(T.done, id) === 'true' }));
+    servedBy: T.served ? valueOf(T.served, id) : null, takes: T.takes ? number(T.takes, id) : null, secondsPast: T.secondsPast ? number(T.secondsPast, id) : null, minutesPast: T.minutesPast ? number(T.minutesPast, id) : null, pastServe: !!T.pastServe && valueOf(T.pastServe, id) === 'true', served: !!T.done && valueOf(T.done, id) === 'true' }));
   const cooks = cookIds.map((id) => ({ ...face(id), kind: is(id, T.chef) ? 'chef' : is(id, T.lineCook) ? 'lineCook' : 'cook', station: valueOf(T.station, id),
     cooks: objects(T.cooks, id).filter(among(dishIds)), needs: objects(T.needsIngredient, id).filter(among(ingredientIds)),
     reliesOn: objects(T.reliesOn, id).filter(among(supplierIds)), worried: !!T.worried && is(id, T.worried), nervous: !!T.nervous && is(id, T.nervous) }));
@@ -68,7 +68,7 @@ export function kitchenPlan(view, bindings) {
     due: T.due ? valueOf(T.due, id) : null, arrived: !!T.arrived && valueOf(T.arrived, id) === 'true', secondsLate: T.secondsLate ? number(T.secondsLate, id) : null,
     minutesLate: T.minutesLate ? number(T.minutesLate, id) : null, late: !!T.late && is(id, T.late),
     // (the delivery's state, as the world's classes say it: due soon inside its warning window, past due, arrived, left; the window is the world's own value, in minutes)
-    window: T.window ? number(T.window, id) : null, soon: !!T.soon && is(id, T.soon), left: !!T.departed && is(id, T.departed), called: !!T.called && valueOf(T.called, id) === 'true' }));
+    window: T.window ? number(T.window, id) : null, soon: !!T.soon && is(id, T.soon), left: !!T.departed && is(id, T.departed), called: !!T.called && valueOf(T.called, id) === 'true', asked: !!T.asked && valueOf(T.asked, id) === 'true' }));
 
   // Where a dish is up on the pass: under the stove of the first cook its ticket names, or at the end of the pass when no drawn cook is named.
   const stoveOf = new Map(dishes.map((d) => [d.id, d.cookedBy[0] ?? null]));

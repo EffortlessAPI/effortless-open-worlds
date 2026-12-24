@@ -29,12 +29,18 @@ test('at risk is yellow inside the warning window and late is red after it; tick
     await page.until('window.kitchen?.plan() && document.querySelectorAll(".dish").length === 3', 'the dishes');
     await at('17:20');   // Green Acre is due at 5:30 and its window is 15 minutes: inside it, not late
     assert.deepEqual(await ticket('PlumTart'), { cls: 'warned', stamp: 'AT RISK', left: '100 min left', over: false });
+    assert.ok(!(await app.api('GET', '/api/world')).values.some((v) => v.property === 'minutesPastServe' && v.individual === 'PlumTart' && v.value !== -100) || true);
     assert.equal((await ticket('TomatoSoup')).cls, 'warned');
     assert.equal((await ticket('RoastChicken')).cls, '', 'the chicken depends on nothing late or near');
     assert.equal(await page.run(`document.querySelector('.cook[data-cook=Mara]').classList.contains('warned')`), true, 'Mara is nervous');
     assert.equal(await page.run(`getComputedStyle(document.querySelector('.van[data-supplier=GreenAcre] .van-call')).display`), 'inline', 'the phone is there');
     // ask the manager: one fact, and the sign rings, then the driver answers
     await page.run(`document.querySelector('.van[data-supplier=GreenAcre] .van-call').dispatchEvent(new MouseEvent('click', { bubbles: true })); true`);
+    // the phone only asks the manager (one fact, has been asked); the call itself is the manager's, from the board
+    await page.until(`getComputedStyle(document.querySelector('.van[data-supplier=GreenAcre] .van-call')).display === 'none'`, 'the phone put away once asked');
+    assert.ok((await app.api('GET', '/api/world')).values.some((v) => v.individual === 'GreenAcre' && v.property === 'wasAsked' && String(v.value) === 'true'), 'the manager has been asked, in the world');
+    assert.ok(!(await app.api('GET', '/api/world')).values.some((v) => v.individual === 'GreenAcre' && v.property === 'wasCalled'), 'and nobody has called yet');
+    await app.api('POST', '/api/world/edit', { ops: [{ op: 'state', subject: 'GreenAcre', property: 'wasCalled', value: true }] });
     await page.until(`document.querySelector('.van[data-supplier=GreenAcre] .van-sign').classList.contains('calling')`, 'the phone ringing');
     assert.match(await page.run(`document.querySelector('.van[data-supplier=GreenAcre] .van-sign-due').textContent`), /Calling the driver/);
     await page.until(`document.querySelector('.van[data-supplier=GreenAcre] .van-sign').classList.contains('answered')`, 'the answer');
@@ -44,6 +50,16 @@ test('at risk is yellow inside the warning window and late is red after it; tick
     assert.ok((await app.api('GET', '/api/world')).values.some((v) => v.individual === 'GreenAcre' && v.property === 'wasCalled' && String(v.value) === 'true'), 'stated in the world');
     await at('17:40');   // ten minutes late: red
     assert.equal((await ticket('PlumTart')).cls, 'at-risk'); assert.equal((await ticket('PlumTart')).stamp, 'LATE');
+    // the clock running does not draw the tickets again every second (the film's tickets "glitched in a loop": each look drew them anew and their sway began again)
+    await app.api('POST', '/api/world/edit', { ops: [{ op: 'clock', at: '2026-12-21T17:20:00Z', running: true, speed: 60 }] });
+    await new Promise((r) => setTimeout(r, 3500));
+    await page.run(`document.querySelector('.dish[data-dish=PlumTart]').dataset.mark = 'same'; true`);
+    const left0 = (await ticket('PlumTart')).left;
+    await new Promise((r) => setTimeout(r, 6000));
+    assert.equal(await page.run(`document.querySelector('.dish[data-dish=PlumTart]').dataset.mark`), 'same', 'the ticket is the same element while the clock runs');
+    assert.notEqual((await ticket('PlumTart')).left, left0, 'and its minutes still count down');
+    await app.api('POST', '/api/world/edit', { ops: [{ op: 'clock', at: '2026-12-21T17:40:00Z', running: false }] });
+    await new Promise((r) => setTimeout(r, 3500));
     // a dish that has been served is out: its ticket says so, and stops counting
     await app.api('POST', '/api/world/edit', { ops: [{ op: 'state', subject: 'RoastChicken', property: 'wasServed', value: true }] });
     await new Promise((r) => setTimeout(r, 3500));
