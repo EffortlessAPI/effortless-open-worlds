@@ -1,0 +1,27 @@
+{
+  "about": "Schema-level datatype reasoning: integer ranges on data properties, one functional and one not. Classes are combined with subclass/negation clauses. A bound of null is unbounded. No individuals, no object properties.",
+  "classes": ["Adult", "Voter", "Teen", "TeenVoter", "Low", "Topper", "Both", "Capped", "CappedTopper"],
+  "dataProperties": [
+    {"name": "age", "functional": true},
+    {"name": "grade", "functional": false}
+  ],
+  "clauses": [
+    {"says": "TeenVoter SubClassOf Teen", "anyOf": [["TeenVoter", false], ["Teen", true]]},
+    {"says": "TeenVoter SubClassOf Voter", "anyOf": [["TeenVoter", false], ["Voter", true]]},
+    {"says": "Both SubClassOf Low", "anyOf": [["Both", false], ["Low", true]]},
+    {"says": "Both SubClassOf Topper", "anyOf": [["Both", false], ["Topper", true]]},
+    {"says": "CappedTopper SubClassOf Capped", "anyOf": [["CappedTopper", false], ["Capped", true]]},
+    {"says": "CappedTopper SubClassOf Topper", "anyOf": [["CappedTopper", false], ["Topper", true]]}
+  ],
+  "some": [
+    {"says": "Adult SubClassOf age some integer[>= 18]", "subject": ["Adult", true], "property": "age", "lo": 18, "hi": null},
+    {"says": "Voter SubClassOf age some integer[>= 21]", "subject": ["Voter", true], "property": "age", "lo": 21, "hi": null},
+    {"says": "Teen SubClassOf age some integer[13 .. 17]", "subject": ["Teen", true], "property": "age", "lo": 13, "hi": 17},
+    {"says": "Low SubClassOf grade some integer[0 .. 40]", "subject": ["Low", true], "property": "grade", "lo": 0, "hi": 40},
+    {"says": "Topper SubClassOf grade some integer[90 .. 100]", "subject": ["Topper", true], "property": "grade", "lo": 90, "hi": 100}
+  ],
+  "only": [
+    {"says": "(not Adult) SubClassOf age only integer[<= 17]  (so: age some [>= 18] SubClassOf Adult)", "subject": ["Adult", false], "property": "age", "lo": null, "hi": 17},
+    {"says": "Capped SubClassOf grade only integer[0 .. 60]", "subject": ["Capped", true], "property": "grade", "lo": 0, "hi": 60}
+  ]
+}

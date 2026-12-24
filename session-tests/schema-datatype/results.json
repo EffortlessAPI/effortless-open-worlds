@@ -1,0 +1,68 @@
+{
+  "test": "Schema-level reasoning, integer datatype restrictions and a functional data property, no instance data",
+  "run_on": "2026-12-23",
+  "compiler": "effortless compile-rulebook (catalog tool)",
+  "second_engine": {
+    "engine": "effortless rulebook-to-typescript (catalog tool), run with node",
+    "computed_cells": 335156,
+    "equal": 335156,
+    "blank_written_differently": 0,
+    "other_differences": 0,
+    "examples": []
+  },
+  "reasoner": "HermiT 1.3.8.1099",
+  "catalog_tools": {
+    "compile-rulebook": "v2026.12.15.1409",
+    "rulebook-to-typescript": "v2026.12.20.0412"
+  },
+  "classes": 9,
+  "types": 512,
+  "possible_types": 28,
+  "questions": 81,
+  "agree": 81,
+  "disagreements": [],
+  "hermit_yes": 28,
+  "hermit_yes_between_different_classes": 19,
+  "rulebook_yes_between_different_classes": 19,
+  "hermit_yes_the_rulebook_also_says_between_different_classes": 19,
+  "sound": "28 of 28 rulebook yes are HermiT yes",
+  "rulebook_yes_hermit_no": [],
+  "complete": "28 of 28 HermiT yes are rulebook yes",
+  "hermit_yes_rulebook_no": [],
+  "unsatisfiable": {
+    "rulebook": [
+      "CappedTopper",
+      "TeenVoter"
+    ],
+    "hermit": [
+      "CappedTopper",
+      "TeenVoter"
+    ]
+  },
+  "unsatisfiable_if_age_were_not_functional_hermit_only": [
+    "CappedTopper"
+  ],
+  "rulebook_rows": 66176,
+  "rulebook_formula_cells": 335156,
+  "entailed_subsumptions_between_different_classes": [
+    "Both SubClassOf Low",
+    "Both SubClassOf Topper",
+    "CappedTopper SubClassOf Adult",
+    "CappedTopper SubClassOf Both",
+    "CappedTopper SubClassOf Capped",
+    "CappedTopper SubClassOf Low",
+    "CappedTopper SubClassOf Teen",
+    "CappedTopper SubClassOf TeenVoter",
+    "CappedTopper SubClassOf Topper",
+    "CappedTopper SubClassOf Voter",
+    "TeenVoter SubClassOf Adult",
+    "TeenVoter SubClassOf Both",
+    "TeenVoter SubClassOf Capped",
+    "TeenVoter SubClassOf CappedTopper",
+    "TeenVoter SubClassOf Low",
+    "TeenVoter SubClassOf Teen",
+    "TeenVoter SubClassOf Topper",
+    "TeenVoter SubClassOf Voter",
+    "Voter SubClassOf Adult"
+  ]
+}
