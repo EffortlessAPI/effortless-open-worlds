@@ -74,8 +74,9 @@ jobs:
       - name: Python packages
         run: |
           export PATH="/usr/local/bin:$PATH"
-          python3 -m pip install psycopg2-binary rdflib owlrl pyshacl pyoxigraph pyyaml tzdata
-          python3 -c "import psycopg2, rdflib, owlrl, pyshacl, pyoxigraph; print('python3', __import__('sys').executable)"
+          # openpyxl: testing/tables/workbook-instants.test.mjs edits one cell of a workbook (in the quick set since it was timed at 10 s).
+          python3 -m pip install psycopg2-binary rdflib owlrl pyshacl pyoxigraph pyyaml tzdata openpyxl
+          python3 -c "import psycopg2, rdflib, owlrl, pyshacl, pyoxigraph, openpyxl; print('python3', __import__('sys').executable)"
 
       # The database as README.md says: made, and loaded from the build's reset script (the tests make copies of it for themselves)
       - name: The database

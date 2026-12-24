@@ -35,8 +35,10 @@ A line leaves this file when it is committed, pushed and green in `testing/test-
 - **A late answer can be drawn over a newer world on every page but the graph**: each visualizer asks `/api/world` itself and draws
   whatever comes back. The graph drops an answer older than the one drawn (`rowsAt` and `boot` in the answer, 2026-12-23,
   `world-answers-in-order.test.mjs`); the others need the same, from one shared loader.
-- **`explainer-badge-waits` is red now and then on GitHub's runner** (the hover card stays open after the pointer leaves); not
-  explained. `card-values-readable` failed there once (a date box 6 px too narrow: fonts).
+- **Three page tests are red on GitHub's runner and green here** (the run on aa97704, 2026-12-24: 202 of 206 files): `portraits`
+  (the world says Dax wears the image at an address and his card still shows the portrait before), `save-flow` (a text typed on a
+  stop is not taken in before Save) and `explainer-badge-waits` (the hover card stays open after the pointer leaves). Not explained;
+  each file's log is the run's `test-logs`. `card-values-readable` failed there once (a date box 6 px too narrow: fonts).
 - **The generic import does not reason over class expressions**: the Pizza ontology through `ontology-to-rulebook` concludes none
   of its 163 classifications (`session-tests/pizza-imported/`, with what the tool would need, construct by construct).
 - **Scale past 1,025 individuals in one ancestor line**: at 2,049 Postgres and the OWL rules take half a minute

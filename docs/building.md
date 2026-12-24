@@ -60,6 +60,7 @@ node --test testing/app/street.test.mjs          # needs Google Chrome
 | Ask HermiT | Docker with the `obolibrary/robot` image, or the network once (a private Java runtime and ROBOT are fetched) |
 | The Rulebook stop | Docker, or without it a local run of the same editor; a first start takes a few minutes |
 | Discuss | `ANTHROPIC_API_KEY` in the environment |
+| The app's Python (the OWL rules, the SHACL checks, the database reset) and the tests | `python3 -m pip install psycopg2-binary rdflib owlrl pyshacl pyoxigraph pyyaml tzdata openpyxl`: the list the push workflow installs on a clean machine ([`tests.yml`](../.github/workflows/tests.yml)) |
 | The street's tests and the other page tests | Google Chrome (on Linux `google-chrome` or `chromium` on the PATH; `CHROME_PATH` names any other) |
 
 ## The history
