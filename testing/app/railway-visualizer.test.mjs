@@ -462,7 +462,7 @@ test('The Valley Line, day one: grown one rule and one station at a time, a trai
     assert.deepEqual(now.links.filter((l) => l.subject === 'OldBess' && l.property === 'isAt' && l.stated).map((l) => l.object), ['Pinecrest'], 'one stated fact: where she is');
 
     // The signal box, from the list at the side dropped on Ashford: the fact said from the station's end. Drawn beside Ashford once Inverse says it controls it.
-    await edit({ op: 'join', label: 'Ashford Box', portrait: 'AshfordBox' });
+    await edit({ op: 'join', label: 'Ashford Box' });   // (the world no longer lists the box among those it could take in: one is made from its name)
     await page.until('document.querySelector("#carried [data-unknown=AshfordBox]")', 'the box in the list');
     await drag('#carried [data-unknown="AshfordBox"]', '.station[data-station="Ashford"] .board');
     await menuHas('Ashford Box controls Ashford');

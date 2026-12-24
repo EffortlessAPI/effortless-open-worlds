@@ -49,7 +49,6 @@
   "portraits": [
     {"id": "Ashford", "name": "Ashford", "portrait": {"emoji": "🌳"}},
     {"id": "Pinecrest", "name": "Pinecrest", "portrait": {"emoji": "🌲"}},
-    {"id": "AshfordBox", "name": "Ashford box", "portrait": {"emoji": "🚦"}},
     {"id": "Biscuit", "name": "Biscuit, the junction cat", "portrait": {"emoji": "🐈"}}
   ],
   "facts": [
