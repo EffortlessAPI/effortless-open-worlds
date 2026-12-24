@@ -868,6 +868,13 @@
    "fail": 0,
    "skipped": 0
   },
+  "testing/app/linkml-tabs.test.mjs": {
+   "green": true,
+   "seconds": 9,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
   "testing/app/linkml.test.mjs": {
    "green": true,
    "seconds": 65,
@@ -1323,6 +1330,13 @@
    "fail": 0,
    "skipped": 0
   },
+  "testing/app/town-hall-runoff.test.mjs": {
+   "green": true,
+   "seconds": 13,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
   "testing/app/town-hall-selection.test.mjs": {
    "green": true,
    "seconds": 6,
@@ -1586,6 +1600,13 @@
    "green": true,
    "seconds": 29,
    "pass": 4,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/tables/explainer-part-is-whole.test.mjs": {
+   "green": true,
+   "seconds": 2,
+   "pass": 2,
    "fail": 0,
    "skipped": 0
   },
