@@ -25,7 +25,9 @@ function world(file) {
   return hubPath;
 }
 const plan = (page) => page.run('window.familyMap.plan()');
-const centre = (page, selector) => page.run(`(() => { const r = document.querySelector(${JSON.stringify(selector)}).getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`);
+// A thing's place is read once the page has drawn it: the world's model puts a new person at their place the moment they exist, and the picture follows on the next frame
+// (measured before that, a new person's name is still at the picture's corner: the year box never opened under it, 1 run in 8).
+const centre = (page, selector) => page.run(`new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)))`).then(() => page.run(`(() => { const r = document.querySelector(${JSON.stringify(selector)}).getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`));
 const edit = (app, ...ops) => app.api('POST', '/api/world/edit', { ops });
 const valueOf = (world, individual, property) => world.values.find((v) => v.individual === individual && v.property === property)?.value ?? null;
 
@@ -45,7 +47,7 @@ test('The Linden Family on the map: who lives where, Maple Court open by the wor
     const hours = p.places.find((x) => x.id === 'MapleCourt').hours;
     assert.deepEqual([Date.parse(hours.from), Date.parse(hours.until)], [Date.parse('2026-12-21T10:00:00Z'), Date.parse('2026-12-21T18:00:00Z')], 'by the instant: each engine spells a time its own way');
     assert.equal((await page.run('window.familyMap.signs()')).MapleCourt.open, 'false');
-    assert.match((await page.run('window.familyMap.signs()')).MapleCourt.text, /Visiting 10:00 to 18:00\s*CLOSED/);
+    assert.match((await page.run('window.familyMap.signs()')).MapleCourt.text, /Visiting 10:00 AM to 6:00 PM\s*CLOSED/);
 
     // Picked, Hugo has no ancestor while the kind is out of this world (its `uses` says false): the strip offers no pill for it (the gear brings a kind in).
     await page.run('window.familyMap.pick("Hugo")');
