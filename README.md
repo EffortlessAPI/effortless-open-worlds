@@ -106,7 +106,8 @@ HermiT numbers in full.
   ([`four-generations.test.mjs`](testing/app/four-generations.test.mjs)). On 2026-12-19 and 2026-12-20 the scale test
   ran 1,025 individuals with 65,792 ancestor links: TypeScript, Postgres and the OWL rules each answered within ten
   seconds of a change, and all 1,073,593 cells the OWL rules computed matched TypeScript
-  ([`scale.test.mjs`](testing/scale/scale.test.mjs)).
+  ([`scale.test.mjs`](testing/scale/scale.test.mjs)). Measured from 9 to 2,049 individuals on 2026-12-23, the
+  ten-second limit falls between 1,025 and 2,049 ([the curve](docs/checks.md#scale)).
 
 ### In the larger corpus
 

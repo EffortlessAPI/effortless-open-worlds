@@ -71,3 +71,40 @@ The run of 2026-11-26 before the first green one scored every value but HermiT f
 file inconsistent: the OWL generator had declared the property-to-property links on
 `Properties` to be inverses of one another. Those links now live in `PropertyAxioms`, which
 the generator reads correctly; the generator's defect is finding `cr-28-01`.
+
+## Scale
+
+[`testing/scale/scale.test.mjs`](../testing/scale/scale.test.mjs) lays a world of N individuals the platform's whole way, makes
+one change as a page makes it, and asks every engine for the world after it. It holds each engine to ten seconds, to saying the
+same links and classes as the others, and to saying where every conclusion is held. The world is families of four, each
+family's first parent a child of the family before, so one line of ancestors runs the whole world: the worst case for a
+transitive property, whose conclusions then grow with the square of the size.
+
+![Seconds to answer after a change, by the size of the world, on each engine](../assets/scale-curve.svg)
+
+| Individuals | Conclusions | The change | TypeScript | Postgres | OWL rules |
+|---:|---:|---:|---:|---:|---:|
+| 9 | 29 | 0.3 s | under 0.05 s | 0.8 s | 1.2 s |
+| 65 | 476 | 0.2 s | under 0.05 s | 0.6 s | 0.6 s |
+| 129 | 1,468 | 0.3 s | under 0.05 s | 0.8 s | 0.8 s |
+| 257 | 4,988 | 0.4 s | under 0.05 s | 1.1 s | 1.1 s |
+| 513 | 18,172 | 0.8 s | 0.1 s | 2.3 s | 2.5 s |
+| 1,025 | 69,116 | 2.0 s | 0.9 s | 7.2 s | 7.7 s |
+| 2,049 | 269,308 | 7.0 s | 3.6 s | 26.7 s | 29.5 s |
+
+What the figures say:
+
+- **The limit is between 1,025 and 2,049 individuals of this shape.** At 1,025 every engine answers inside ten seconds; at
+  2,049 Postgres and the OWL rules take about half a minute and only TypeScript is inside it. The three engines said the same
+  at every size, 2,049 included.
+- **The time follows the conclusions, not the individuals.** From 1,025 to 2,049 the conclusions grow 3.9 times and each
+  engine's time 3.7 to 4 times. A world of the same size whose families are not one unbroken line concludes far less and answers
+  sooner; that was not measured here.
+- **The first asking of a new set of fields is slower**, because the engine's part is made then (generated code, a database
+  schema): at 2,049, TypeScript 7 s, the OWL rules 30 s, Postgres two minutes. It happens once for every world of those fields.
+- **At 4,097 nothing past TypeScript was measured.** TypeScript first answered in 28.7 s; Postgres's first asking was still
+  running when the test's request gave up after five minutes.
+
+One run, on 2026-12-23, on an Apple M4 Pro (14 cores, 48 GB), with another test running now and then on the same machine.
+To measure again: `SCALE_SIZES=9,65,129,257,513,1025,2049 SPEED_FACTOR=360 node --test testing/scale/scale.test.mjs` (the
+factor lifts the ten-second limit, so a slow size is measured instead of failed). `SCALE_BIG=1` is the run that holds 1,025.

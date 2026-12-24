@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" width="760" height="430" role="img" aria-labelledby="t d" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title id="t">Seconds to answer after a change, by the size of the world, on each engine</title>
+<desc id="d">Measured on 2026-12-23. At 1,025 individuals: TypeScript 0.9 s, Postgres 7.2 s, the OWL rules 7.7 s. At 2,049: 3.6 s, 26.7 s and 29.5 s. The test holds every engine to ten seconds.</desc>
+<rect width="760" height="430" fill="#ffffff"/>
+<text x="64" y="24" font-size="15" font-weight="600" fill="#191919">Seconds to answer after a change, by the size of the world</text>
+<text x="64" y="42" font-size="12" fill="#666666">One line of ancestors runs the whole world, so the conclusions grow with the square of its size</text>
+<line x1="64" x2="610" y1="372.0" y2="372.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="56" y="376.0" font-size="12" fill="#666666" text-anchor="end">0 s</text>
+<line x1="64" x2="610" y1="273.2" y2="273.2" stroke="#e6e6e6" stroke-width="1"/>
+<text x="56" y="277.2" font-size="12" fill="#666666" text-anchor="end">10 s</text>
+<line x1="64" x2="610" y1="174.5" y2="174.5" stroke="#e6e6e6" stroke-width="1"/>
+<text x="56" y="178.5" font-size="12" fill="#666666" text-anchor="end">20 s</text>
+<line x1="64" x2="610" y1="75.8" y2="75.8" stroke="#e6e6e6" stroke-width="1"/>
+<text x="56" y="79.8" font-size="12" fill="#666666" text-anchor="end">30 s</text>
+<text x="64.0" y="390" font-size="12" fill="#666666" text-anchor="middle">9</text>
+<text x="262.9" y="390" font-size="12" fill="#666666" text-anchor="middle">65</text>
+<text x="331.8" y="390" font-size="12" fill="#666666" text-anchor="middle">129</text>
+<text x="401.2" y="390" font-size="12" fill="#666666" text-anchor="middle">257</text>
+<text x="470.7" y="390" font-size="12" fill="#666666" text-anchor="middle">513</text>
+<text x="540.3" y="390" font-size="12" fill="#666666" text-anchor="middle">1,025</text>
+<text x="610.0" y="390" font-size="12" fill="#666666" text-anchor="middle">2,049</text>
+<text x="337.0" y="416" font-size="12" fill="#666666" text-anchor="middle">individuals in the world</text>
+<line x1="64" x2="610" y1="273.2" y2="273.2" stroke="#666666" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="70" y="267.2" font-size="12" fill="#666666">the limit the test holds: 10 s</text>
+<polyline points="64.0,372.0 262.9,372.0 331.8,372.0 401.2,372.0 470.7,371.0 540.3,363.1 610.0,336.4" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="64.0,364.1 262.9,366.1 331.8,364.1 401.2,361.1 470.7,349.3 540.3,300.9 610.0,108.3" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="64.0,360.2 262.9,366.1 331.8,364.1 401.2,361.1 470.7,347.3 540.3,296.0 610.0,80.7" fill="none" stroke="#00b894" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="64.0" cy="372.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="262.9" cy="372.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="331.8" cy="372.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="401.2" cy="372.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="470.7" cy="371.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="540.3" cy="363.1" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="610.0" cy="336.4" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="64.0" cy="364.1" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="262.9" cy="366.1" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="331.8" cy="364.1" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="401.2" cy="361.1" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="470.7" cy="349.3" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="540.3" cy="300.9" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="610.0" cy="108.3" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="64.0" cy="360.2" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="262.9" cy="366.1" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="331.8" cy="364.1" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="401.2" cy="361.1" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="470.7" cy="347.3" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="540.3" cy="296.0" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="610.0" cy="80.7" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="626" cy="72.7" r="4" fill="#00b894"/>
+<text x="636" y="76.7" font-size="12" fill="#191919">OWL rules <tspan fill="#666666">29.5 s</tspan></text>
+<circle cx="626" cy="118.3" r="4" fill="#f47230"/>
+<text x="636" y="122.3" font-size="12" fill="#191919">Postgres <tspan fill="#666666">26.7 s</tspan></text>
+<circle cx="626" cy="336.4" r="4" fill="#257de0"/>
+<text x="636" y="340.4" font-size="12" fill="#191919">TypeScript <tspan fill="#666666">3.6 s</tspan></text>
+<text x="496.3" y="310.0" font-size="12" fill="#191919" text-anchor="end">at 1,025: 7.7 s, 7.2 s and 0.9 s</text>
+</svg>
