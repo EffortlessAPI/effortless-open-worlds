@@ -302,10 +302,10 @@
    "skipped": 0
   },
   "testing/app/explainer-window.test.mjs": {
-   "green": false,
-   "seconds": 38,
-   "pass": 0,
-   "fail": 1,
+   "green": true,
+   "seconds": 5,
+   "pass": 1,
+   "fail": 0,
    "skipped": 0
   },
   "testing/app/export-is-saved-by-link.test.mjs": {
@@ -1268,10 +1268,10 @@
    "skipped": 0
   },
   "testing/app/town-hall-fits-its-frame.test.mjs": {
-   "green": false,
-   "seconds": 2,
-   "pass": 0,
-   "fail": 1,
+   "green": true,
+   "seconds": 3,
+   "pass": 1,
+   "fail": 0,
    "skipped": 0
   },
   "testing/app/town-hall-moves.test.mjs": {
@@ -1415,10 +1415,10 @@
    "skipped": 0
   },
   "testing/app/workflow-facts-bar.test.mjs": {
-   "green": false,
-   "seconds": 40,
-   "pass": 0,
-   "fail": 1,
+   "green": true,
+   "seconds": 2,
+   "pass": 1,
+   "fail": 0,
    "skipped": 0
   },
   "testing/app/workflow-visualizer.test.mjs": {
