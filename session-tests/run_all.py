@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Run every session test and print one line each. Exit 1 if any disagrees.
 
+The four newest schema tests (inverse, number, chain, datatype) take about two minutes each.
+
     python3 run_all.py
 
 Needs: python3 with owlready2 (for the HermiT jar and to read pizza.owl), java, node and npm,
@@ -14,7 +16,8 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-TESTS = ["open-world", "schema-el", "schema-alc", "pizza"]
+TESTS = ["open-world", "schema-el", "schema-alc", "pizza",
+         "schema-inverse", "schema-number", "schema-chain", "schema-datatype"]
 
 
 def main():
@@ -26,7 +29,7 @@ def main():
     print()
     for test in TESTS:
         result = json.loads((HERE / test / "results.json").read_text(encoding="utf-8"))
-        print(f"{'FAILED' if test in failed else 'ok':7} {test:11} {result['test']}")
+        print(f"{'FAILED' if test in failed else 'ok':7} {test:16} {result['test']}")
     return 1 if failed else 0
 
 
