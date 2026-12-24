@@ -263,7 +263,9 @@
     const from = find(drop.from), into = find(drop.into), v = { from: from.number, into: into.number };
     const box = (attrs, on, label, title = '') => `<label class="drop-item"${title ? ` title="${esc(title)}"` : ''}><input type="checkbox" ${attrs}${on ? ' checked' : ''}> ${label}</label>`;
     const bulk = (group) => `<span class="pick-bulk"><button type="button" class="linkish" data-drop-all="${group}">${esc(T('home-drop-all'))}</button><button type="button" class="linkish" data-drop-none="${group}">${esc(T('home-drop-none'))}</button></span>`;
-    const setting = (h) => T('home-drop-settings-line', { number: h.number, rules: h.rules.all.filter((r) => r.on).map((r) => r.label).join(', ') || '–', properties: h.rules.properties.length, big: h.rules.bigSchoolMinSize ?? '–' });
+    // (the big-school size only where the house says one, as its card does: a world no defined class of which reads it has none, a Process for one)
+    const setting = (h) => T('home-drop-settings-line', { number: h.number, rules: h.rules.all.filter((r) => r.on).map((r) => r.label).join(', ') || '–', properties: h.rules.properties.length })
+      + (h.rules.bigSchoolMinSize == null ? '' : T('home-drop-settings-big', { big: h.rules.bigSchoolMinSize }));
     // which parts of the street differ between the two houses, as each says it (the rows' own words; nothing is worked out beyond comparing the two)
     const differ = () => {
       const a = into.view, b = from.view, out = [];
@@ -275,7 +277,7 @@
     };
     pop.innerHTML = `<div class="drop-box"><h3>${esc(T('home-drop-title', v))}</h3>
       <p class="drop-intro">${esc(T('home-drop-intro', { from: `v${from.number} ${draw.nameOf(from)}`, into: `v${into.number} ${draw.nameOf(into)}` }))}</p>
-      <section data-group="people"><h4>${esc(T('home-drop-people', v))} ${bulk('people')}</h4><div class="drop-list">${from.data.people.map((p) => box(`data-person="${esc(p.id)}"`, drop.people.has(p.id), `${p.image ? `<img src="${esc(p.image)}" alt="" referrerpolicy="no-referrer">` : ''}${esc(p.label)}`)).join('')}</div></section>
+      <section data-group="people"><h4>${esc(T('home-drop-people', { ...v, in: T(`world-in-${from.data.type}`) }))} ${bulk('people')}</h4><div class="drop-list">${from.data.people.map((p) => box(`data-person="${esc(p.id)}"`, drop.people.has(p.id), `${p.image ? `<img src="${esc(p.image)}" alt="" referrerpolicy="no-referrer">` : ''}${esc(p.label)}`)).join('')}</div></section>
       <section data-group="kinds"><h4>${esc(T('home-drop-kinds', v))} ${bulk('kinds')}</h4><div class="drop-list">${from.data.kinds.map((k) => box(`data-kind="${esc(k.id)}"`, drop.kinds.has(k.id), esc(T('home-drop-kind', { label: k.label, count: k.count })))).join('')}</div></section>
       <section data-group="settings" class="drop-settings"><h4>${esc(T('home-drop-settings'))}</h4>${box('data-settings', drop.settings, esc(T('home-drop-settings-take', v)), T('home-drop-settings-hint', v))}
         <p class="drop-line${drop.settings ? '' : ' chosen'}">${esc(setting(into))}</p><p class="drop-line${drop.settings ? ' chosen' : ''}">${esc(setting(from))}</p></section>
