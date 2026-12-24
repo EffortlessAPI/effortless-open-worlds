@@ -1,0 +1,2324 @@
+{
+  "test": "The published Pizza ontology through the generic path (ontology-to-rulebook, reasoning=true), against HermiT",
+  "run_on": "2026-12-23",
+  "published_file": "https://raw.githubusercontent.com/owlcs/pizza-ontology/4922ecbdf5535a00a6515276324c3aa7f5e4407a/pizza.owl",
+  "published_file_sha256": "0de2cd4df0bc09dfd9403df46ae7aa9d26ec31c32cc9a59c514f459c312a751c",
+  "rdf_xml_to_turtle": {
+    "triples": 2332,
+    "same_graph_as_rdf_xml": true
+  },
+  "reasoner": "HermiT 1.3.8.1099",
+  "catalog_tools": {
+    "ontology-to-rulebook": "v2026.12.23.0012",
+    "rulebook-to-ontology": "v2026.12.23.0009",
+    "compile-rulebook": "v2026.12.15.1409",
+    "rulebook-to-typescript": "v2026.12.20.0412"
+  },
+  "reasoning_parameters": "-p direction=to-rulebook -p reasoning=true -p self_links=false -p property_switches=true",
+  "questions": {
+    "pizza": 253,
+    "topping": 192,
+    "source": "the question lists of session-tests/pizza/run.py (23 named pizzas x 11 defined pizza classes, 48 toppings x 4 topping classes), asked of HermiT the same way"
+  },
+  "1_round_trip": {
+    "imported_rulebook": "pizza-imported-rulebook.json",
+    "written_back": "pizza-imported-rulebook.ttl",
+    "triples": {
+      "published": 2332,
+      "written_back": 2523,
+      "in_both": 2195,
+      "only_in_published": 137,
+      "only_in_written_back": 328,
+      "same_graph": false
+    },
+    "statements": {
+      "note": "A statement is a triple with a named subject, or a blank-node axiom nothing points at, with its blank nodes written out as the tree they are. Every differing triple is in one of these.",
+      "published": 1346,
+      "written_back": 1537,
+      "only_in_published": 124,
+      "only_in_written_back": 315,
+      "language_tag_dropped": {
+        "count": 119,
+        "statements": [
+          "<https://raw.githubusercontent.com/owlcs/pizza-ontology/refs/heads/master/pizza.owl> rdfs:comment \"An example ontology that contains all constructs required for the various versions of the Pizza Tutorial run by Manchester University\"@en",
+          "American rdfs:label \"Americana\"@pt",
+          "AmericanHot rdfs:label \"AmericanaPicante\"@pt",
+          "AnchoviesTopping rdfs:label \"CoberturaDeAnchovies\"@pt",
+          "ArtichokeTopping rdfs:label \"CoberturaDeArtichoke\"@pt",
+          "AsparagusTopping rdfs:label \"CoberturaDeAspargos\"@pt",
+          "Cajun rdfs:label \"Cajun\"@pt",
+          "CajunSpiceTopping rdfs:label \"CoberturaDeCajun\"@pt",
+          "CaperTopping rdfs:label \"CoberturaDeCaper\"@pt",
+          "Capricciosa rdfs:label \"Capricciosa\"@pt",
+          "Caprina rdfs:label \"Caprina\"@pt",
+          "CheeseTopping rdfs:label \"CoberturaDeQueijo\"@pt",
+          "CheeseyPizza rdfs:comment \"Any pizza that has at least 1 cheese topping.\"@en",
+          "CheeseyPizza rdfs:label \"PizzaComQueijo\"@pt",
+          "CheeseyVegetableTopping rdfs:comment \"This class will be inconsistent. This is because we have given it 2 disjoint parents, which means it could never have any members (as nothing can simultaneously be a CheeseTopping and a VegetableTopping). NB Called ProbeInconsistentTopping in the ProtegeOWL Tutorial.\"@en",
+          "CheeseyVegetableTopping rdfs:label \"CoberturaDeQueijoComVegetais\"@pt",
+          "ChickenTopping rdfs:label \"CoberturaDeFrango\"@pt",
+          "Country rdfs:comment \"A class that is equivalent to the set of individuals that are described in the enumeration - ie Countries can only be either America, England, France, Germany or Italy and nothing else. Note that these individuals have been asserted to be allDifferent from each other.\"@en",
+          "Country rdfs:label \"Pais\"@pt",
+          "DeepPanBase rdfs:label \"BaseEspessa\"@pt",
+          "Fiorentina rdfs:label \"Fiorentina\"@pt",
+          "FishTopping rdfs:label \"CoberturaDePeixe\"@pt",
+          "FourCheesesTopping rdfs:label \"CoberturaQuatroQueijos\"@pt",
+          "FourSeasons rdfs:label \"QuatroQueijos\"@pt",
+          "FruitTopping rdfs:label \"CoberturaDeFrutas\"@pt",
+          "FruttiDiMare rdfs:label \"FrutosDoMar\"@pt",
+          "GarlicTopping rdfs:label \"CoberturaDeAlho\"@pt",
+          "Giardiniera rdfs:label \"Giardiniera\"@pt",
+          "GoatsCheeseTopping rdfs:label \"CoberturaDeQueijoDeCabra\"@pt",
+          "GorgonzolaTopping rdfs:label \"CoberturaDeGorgonzola\"@pt",
+          "GreenPepperTopping rdfs:label \"CoberturaDePimentaoVerde\"@pt",
+          "HamTopping rdfs:label \"CoberturaDePresunto\"@pt",
+          "HerbSpiceTopping rdfs:label \"CoberturaDeErvas\"@pt",
+          "Hot rdfs:label \"Picante\"@pt",
+          "HotGreenPepperTopping rdfs:label \"CoberturaDePimentaoVerdePicante\"@pt",
+          "HotSpicedBeefTopping rdfs:label \"CoberturaDeBifePicante\"@pt",
+          "IceCream rdfs:comment \"A class to demonstrate mistakes made with setting a property domain. The property hasTopping has a domain of Pizza. This means that the reasoner can infer that all individuals using the hasTopping property must be of type Pizza. Because of the restriction on this class, all members of IceCream must use the hasTopping property, and therefore must also be members of Pizza. However, Pizza and IceCream are disjoint, so this causes an inconsistency. If they were not disjoint, IceCream would be inferred to be a subclass of Pizza.\"@en",
+          "IceCream rdfs:label \"Sorvete\"@pt",
+          "InterestingPizza rdfs:comment \"Any pizza that has at least 3 toppings. Note that this is a cardinality constraint on the hasTopping property and NOT a qualified cardinality constraint (QCR). A QCR would specify from which class the members in this relationship must be. eg has at least 3 toppings from PizzaTopping. This is currently not supported in OWL.\"@en",
+          "InterestingPizza rdfs:label \"PizzaInteressante\"@pt",
+          "JalapenoPepperTopping rdfs:label \"CoberturaDeJalapeno\"@pt",
+          "LaReine rdfs:label \"LaReine\"@pt",
+          "LeekTopping rdfs:label \"CoberturaDeLeek\"@pt",
+          "Margherita rdfs:label \"Margherita\"@pt",
+          "MeatTopping rdfs:label \"CoberturaDeCarne\"@pt",
+          "MeatyPizza rdfs:comment \"Any pizza that has at least one meat topping\"@en",
+          "MeatyPizza rdfs:label \"PizzaDeCarne\"@pt",
+          "Medium rdfs:label \"Media\"@pt",
+          "Mild rdfs:label \"NaoPicante\"@pt",
+          "MixedSeafoodTopping rdfs:label \"CoberturaDeFrutosDoMarMistos\"@pt",
+          "MozzarellaTopping rdfs:label \"CoberturaDeMozzarella\"@pt",
+          "Mushroom rdfs:label \"Cogumelo\"@pt",
+          "MushroomTopping rdfs:label \"CoberturaDeCogumelo\"@pt",
+          "NamedPizza rdfs:comment \"A pizza that can be found on a pizza menu\"@en",
+          "NamedPizza rdfs:label \"PizzaComUmNome\"@pt",
+          "Napoletana rdfs:label \"Napoletana\"@pt",
+          "NonVegetarianPizza rdfs:comment \"Any Pizza that is not a VegetarianPizza\"@en",
+          "NonVegetarianPizza rdfs:label \"PizzaNaoVegetariana\"@pt",
+          "NutTopping rdfs:label \"CoberturaDeCastanha\"@pt",
+          "OliveTopping rdfs:label \"CoberturaDeAzeitona\"@pt",
+          "OnionTopping rdfs:label \"CoberturaDeCebola\"@pt",
+          "ParmaHamTopping rdfs:label \"CoberturaDePrezuntoParma\"@pt",
+          "Parmense rdfs:label \"Parmense\"@pt",
+          "ParmesanTopping rdfs:label \"CoberturaDeParmesao\"@pt",
+          "PeperonataTopping rdfs:label \"CoberturaPeperonata\"@pt",
+          "PeperoniSausageTopping rdfs:label \"CoberturaDeCalabreza\"@pt",
+          "PepperTopping rdfs:label \"CoberturaDePimentao\"@pt",
+          "PetitPoisTopping rdfs:label \"CoberturaPetitPois\"@pt",
+          "PineKernels rdfs:label \"CoberturaPineKernels\"@pt",
+          "Pizza rdfs:label \"Pizza\"@en",
+          "PizzaBase rdfs:label \"BaseDaPizza\"@pt",
+          "PizzaTopping rdfs:label \"CoberturaDaPizza\"@pt",
+          "PolloAdAstra rdfs:label \"PolloAdAstra\"@pt",
+          "PrawnsTopping rdfs:label \"CoberturaDeCamarao\"@pt",
+          "PrinceCarlo rdfs:label \"CoberturaPrinceCarlo\"@pt",
+          "QuattroFormaggi rdfs:label \"QuatroQueijos\"@pt",
+          "RealItalianPizza rdfs:comment \"This defined class has conditions that are part of the definition: ie any Pizza that has the country of origin, Italy is a RealItalianPizza. It also has conditions that merely describe the members - that all RealItalianPizzas must only have ThinAndCrispy bases. In essence, all pizzas from Italy must have ThinAndCrispy bases.\"@en",
+          "RealItalianPizza rdfs:label \"PizzaItalianaReal\"@pt",
+          "RedOnionTopping rdfs:label \"CoberturaDeCebolaVermelha\"@pt",
+          "RocketTopping rdfs:label \"CoberturaRocket\"@pt",
+          "Rosa rdfs:label \"Rosa\"@pt",
+          "RosemaryTopping rdfs:label \"CoberturaRosemary\"@pt",
+          "SauceTopping rdfs:label \"CoberturaEmMolho\"@pt",
+          "Siciliana rdfs:label \"Siciliana\"@pt",
+          "SlicedTomatoTopping rdfs:label \"CoberturaDeTomateFatiado\"@pt",
+          "SloppyGiuseppe rdfs:label \"SloppyGiuseppe\"@pt",
+          "Soho rdfs:label \"Soho\"@pt",
+          "Spiciness rdfs:comment \"A ValuePartition that describes only values from Hot, Medium or Mild. NB Subclasses can themselves be divided up into further partitions.\"@en",
+          "Spiciness rdfs:label \"Tempero\"@pt",
+          "SpicyPizza rdfs:comment \"Any pizza that has a spicy topping is a SpicyPizza\"@en",
+          "SpicyPizza rdfs:label \"PizzaTemperada\"@pt",
+          "SpicyPizzaEquivalent rdfs:comment \"An alternative definition for the SpicyPizza which does away with needing a definition of SpicyTopping and uses a slightly more complicated restriction: Pizzas that have at least one topping that is both a PizzaTopping and has spiciness hot are members of this class.\"@en",
+          "SpicyPizzaEquivalent rdfs:label \"PizzaTemperadaEquivalente\"@pt",
+          "SpicyTopping rdfs:comment \"Any pizza topping that has spiciness Hot\"@en",
+          "SpicyTopping rdfs:label \"CoberturaTemperada\"@pt",
+          "SpinachTopping rdfs:label \"CoberturaDeEspinafre\"@pt",
+          "SultanaTopping rdfs:label \"CoberturaSultana\"@pt",
+          "SundriedTomatoTopping rdfs:label \"CoberturaDeTomateRessecadoAoSol\"@pt",
+          "SweetPepperTopping rdfs:label \"CoberturaDePimentaoDoce\"@pt",
+          "ThinAndCrispyBase rdfs:label \"BaseFinaEQuebradica\"@pt",
+          "TobascoPepperSauce rdfs:label \"MolhoTobascoPepper\"@pt",
+          "TomatoTopping rdfs:label \"CoberturaDeTomate\"@pt",
+          "UnclosedPizza rdfs:label \"PizzaAberta\"@pt",
+          "ValuePartition rdfs:label \"ValorDaParticao\"@pt",
+          "VegetableTopping rdfs:label \"CoberturaDeVegetais\"@pt",
+          "VegetarianPizza rdfs:comment \"Any pizza that does not have fish topping and does not have meat topping is a VegetarianPizza. Members of this class do not need to have any toppings at all.\"@en",
+          "VegetarianPizza rdfs:label \"PizzaVegetariana\"@pt",
+          "VegetarianPizzaEquivalent1 rdfs:comment \"Any pizza that only has vegetarian toppings or no toppings is a VegetarianPizzaEquiv1. Should be inferred to be equivalent to VegetarianPizzaEquiv2.  Not equivalent to VegetarianPizza because PizzaTopping is not covering\"@en",
+          "VegetarianPizzaEquivalent1 rdfs:label \"PizzaVegetarianaEquivalente1\"@pt",
+          "VegetarianPizzaEquivalent2 rdfs:comment \"An alternative to VegetarianPizzaEquiv1 that does not require a definition of VegetarianTopping. Perhaps more difficult to maintain. Not equivalent to VegetarianPizza\"@en",
+          "VegetarianPizzaEquivalent2 rdfs:label \"PizzaVegetarianaEquivalente2\"@pt",
+          "VegetarianTopping rdfs:comment \"An example of a covering axiom. VegetarianTopping is equivalent to the union of all toppings in the given axiom. VegetarianToppings can only be Cheese or Vegetable or....etc.\"@en",
+          "VegetarianTopping rdfs:label \"CoberturaVegetariana\"@pt",
+          "Veneziana rdfs:label \"Veneziana\"@pt",
+          "hasIngredient rdfs:comment \"NB Transitive - the ingredients of ingredients are ingredients of the whole\"@en",
+          "hasSpiciness rdfs:comment \"A property created to be used with the ValuePartition - Spiciness.\"@en",
+          "hasTopping rdfs:comment \"Note that hasTopping is inverse functional because isToppingOf is functional\"@en",
+          "isIngredientOf rdfs:comment \"The inverse property tree to hasIngredient - all subproperties and attributes of the properties should reflect those under hasIngredient.\"@en",
+          "isToppingOf rdfs:comment \"Any given instance of topping should only be added to a single pizza (no cheap half-measures on our pizzas)\"@en"
+        ]
+      },
+      "rdf_list_in_another_order": {
+        "count": 2,
+        "published": [
+          "[owl:distinctMembers (America Italy Germany France England); rdf:type owl:AllDifferent] owl:distinctMembers (America Italy Germany France England)",
+          "[owl:distinctMembers (America Italy Germany France England); rdf:type owl:AllDifferent] rdf:type owl:AllDifferent"
+        ],
+        "written_back": [
+          "[owl:distinctMembers (America England France Germany Italy); rdf:type owl:AllDifferent] owl:distinctMembers (America England France Germany Italy)",
+          "[owl:distinctMembers (America England France Germany Italy); rdf:type owl:AllDifferent] rdf:type owl:AllDifferent"
+        ]
+      },
+      "ontology_header": {
+        "published": [
+          "<https://raw.githubusercontent.com/owlcs/pizza-ontology/refs/heads/master/pizza.owl> owl:versionInfo \"v.1.4. Added Food class (used in domain/range of hasIngredient), Added several hasCountryOfOrigin restrictions on pizzas, Made hasTopping invers functional\"@en",
+          "<https://raw.githubusercontent.com/owlcs/pizza-ontology/refs/heads/master/pizza.owl> owl:versionInfo \"v.1.5. Removed protege.owl import and references. Made ontology URI date-independent\"@en",
+          "<https://raw.githubusercontent.com/owlcs/pizza-ontology/refs/heads/master/pizza.owl> owl:versionInfo \"version 1.5\"^^<http://www.w3.org/2001/XMLSchema#string>"
+        ],
+        "written_back": [
+          "<https://raw.githubusercontent.com/owlcs/pizza-ontology/refs/heads/master/pizza.owl> owl:versionIRI <https://raw.githubusercontent.com/owlcs/pizza-ontology/refs/heads/master/pizza.owl/version/8019ae6386e0ba83>",
+          "<https://raw.githubusercontent.com/owlcs/pizza-ontology/refs/heads/master/pizza.owl> owl:versionInfo \"8019ae6386e0ba83\"",
+          "<https://raw.githubusercontent.com/owlcs/pizza-ontology/refs/heads/master/pizza.owl> rdfs:label \"An ontology\""
+        ]
+      },
+      "tool_provenance_added": {
+        "count": 191,
+        "class_named_with_another_class_field": [
+          "AmericanHot prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsAmerican",
+          "AsparagusTopping prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsArtichokeTopping",
+          "Cajun prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsAmerican",
+          "CaperTopping prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsArtichokeTopping",
+          "Capricciosa prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsAmerican",
+          "Caprina prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsAmerican",
+          "Fiorentina prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsAmerican",
+          "FishTopping prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsCheeseTopping",
+          "FourSeasons prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsAmerican",
+          "FruitTopping prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsCheeseTopping",
+          "FruttiDiMare prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsAmerican",
+          "GarlicTopping prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsArtichokeTopping",
+          "Giardiniera prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsAmerican",
+          "GoatsCheeseTopping prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsFourCheesesTopping",
+          "GorgonzolaTopping prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsFourCheesesTopping",
+          "HamTopping prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsChickenTopping",
+          "HerbSpiceTopping prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsCheeseTopping",
+          "HotSpicedBeefTopping prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsChickenTopping",
+          "JalapenoPepperTopping prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsGreenPepperTopping",
+          "LaReine prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsAmerican",
+          "LeekTopping prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsArtichokeTopping",
+          "Margherita prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsAmerican",
+          "MeatTopping prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsCheeseTopping",
+          "Medium prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsHot",
+          "Mild prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsHot",
+          "MixedSeafoodTopping prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsAnchoviesTopping",
+          "MozzarellaTopping prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsFourCheesesTopping",
+          "Mushroom prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsAmerican",
+          "MushroomTopping prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsArtichokeTopping",
+          "Napoletana prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsAmerican",
+          "NutTopping prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsCheeseTopping",
+          "OliveTopping prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsArtichokeTopping",
+          "OnionTopping prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsArtichokeTopping",
+          "Parmense prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsAmerican",
+          "ParmesanTopping prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsFourCheesesTopping",
+          "PeperonataTopping prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsGreenPepperTopping",
+          "PeperoniSausageTopping prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsChickenTopping",
+          "PepperTopping prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsArtichokeTopping",
+          "PetitPoisTopping prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsArtichokeTopping",
+          "Pizza prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsIceCream",
+          "PizzaBase prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsIceCream",
+          "PizzaTopping prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsIceCream",
+          "PolloAdAstra prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsAmerican",
+          "PrawnsTopping prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsAnchoviesTopping",
+          "PrinceCarlo prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsAmerican",
+          "QuattroFormaggi prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsAmerican",
+          "RocketTopping prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsArtichokeTopping",
+          "Rosa prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsAmerican",
+          "RosemaryTopping prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsCajunSpiceTopping",
+          "SauceTopping prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsCheeseTopping",
+          "Siciliana prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsAmerican",
+          "SloppyGiuseppe prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsAmerican",
+          "Soho prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsAmerican",
+          "SpinachTopping prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsArtichokeTopping",
+          "SundriedTomatoTopping prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsSlicedTomatoTopping",
+          "SweetPepperTopping prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsGreenPepperTopping",
+          "ThinAndCrispyBase prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsDeepPanBase",
+          "TomatoTopping prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsArtichokeTopping",
+          "UnclosedPizza prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsAmerican",
+          "ValuePartition prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsDomainConcept",
+          "VegetableTopping prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsCheeseTopping",
+          "VegetarianPizza prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsNonVegetarianPizza",
+          "Veneziana prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsAmerican"
+        ],
+        "of_which_the_named_row_lists_the_class_in_DisjointClasses": 63,
+        "statements": [
+          "American prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsAmerican",
+          "AmericanHot prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsAmerican",
+          "AnchoviesTopping prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsAnchoviesTopping",
+          "ArtichokeTopping prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsArtichokeTopping",
+          "AsparagusTopping prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsArtichokeTopping",
+          "Cajun prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsAmerican",
+          "CajunSpiceTopping prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsCajunSpiceTopping",
+          "CaperTopping prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsArtichokeTopping",
+          "Capricciosa prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsAmerican",
+          "Caprina prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsAmerican",
+          "CheeseTopping prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsCheeseTopping",
+          "CheeseyPizza prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsCheeseyPizza",
+          "CheeseyVegetableTopping prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsCheeseyVegetableTopping",
+          "ChickenTopping prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsChickenTopping",
+          "Country prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsCountry",
+          "DeepPanBase prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsDeepPanBase",
+          "DomainConcept prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsDomainConcept",
+          "Fiorentina prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsAmerican",
+          "FishTopping prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsCheeseTopping",
+          "Food prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsFood",
+          "FourCheesesTopping prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsFourCheesesTopping",
+          "FourSeasons prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsAmerican",
+          "FruitTopping prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsCheeseTopping",
+          "FruttiDiMare prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsAmerican",
+          "GarlicTopping prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsArtichokeTopping",
+          "Giardiniera prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsAmerican",
+          "GoatsCheeseTopping prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsFourCheesesTopping",
+          "GorgonzolaTopping prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsFourCheesesTopping",
+          "GreenPepperTopping prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsGreenPepperTopping",
+          "HamTopping prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsChickenTopping",
+          "HerbSpiceTopping prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsCheeseTopping",
+          "Hot prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsHot",
+          "HotGreenPepperTopping prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsHotGreenPepperTopping",
+          "HotSpicedBeefTopping prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsChickenTopping",
+          "IceCream prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsIceCream",
+          "InterestingPizza prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsInterestingPizza",
+          "JalapenoPepperTopping prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsGreenPepperTopping",
+          "LaReine prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsAmerican",
+          "LeekTopping prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsArtichokeTopping",
+          "Margherita prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsAmerican",
+          "MeatTopping prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsCheeseTopping",
+          "MeatyPizza prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsMeatyPizza",
+          "Medium prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsHot",
+          "Mild prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsHot",
+          "MixedSeafoodTopping prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsAnchoviesTopping",
+          "MozzarellaTopping prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsFourCheesesTopping",
+          "Mushroom prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsAmerican",
+          "MushroomTopping prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsArtichokeTopping",
+          "NamedPizza prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsNamedPizza",
+          "Napoletana prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsAmerican",
+          "NonVegetarianPizza prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsNonVegetarianPizza",
+          "NutTopping prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsCheeseTopping",
+          "OliveTopping prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsArtichokeTopping",
+          "OnionTopping prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsArtichokeTopping",
+          "ParmaHamTopping prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsParmaHamTopping",
+          "Parmense prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsAmerican",
+          "ParmesanTopping prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsFourCheesesTopping",
+          "PeperonataTopping prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsGreenPepperTopping",
+          "PeperoniSausageTopping prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsChickenTopping",
+          "PepperTopping prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsArtichokeTopping",
+          "PetitPoisTopping prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsArtichokeTopping",
+          "PineKernels prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsPineKernels",
+          "Pizza prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsIceCream",
+          "PizzaBase prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsIceCream",
+          "PizzaTopping prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsIceCream",
+          "PolloAdAstra prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsAmerican",
+          "PrawnsTopping prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsAnchoviesTopping",
+          "PrinceCarlo prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsAmerican",
+          "QuattroFormaggi prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsAmerican",
+          "RealItalianPizza prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsRealItalianPizza",
+          "RedOnionTopping prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsRedOnionTopping",
+          "RocketTopping prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsArtichokeTopping",
+          "Rosa prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsAmerican",
+          "RosemaryTopping prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsCajunSpiceTopping",
+          "SauceTopping prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsCheeseTopping",
+          "Siciliana prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsAmerican",
+          "SlicedTomatoTopping prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsSlicedTomatoTopping",
+          "SloppyGiuseppe prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsAmerican",
+          "Soho prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsAmerican",
+          "Spiciness prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsSpiciness",
+          "SpicyPizza prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsSpicyPizza",
+          "SpicyPizzaEquivalent prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsSpicyPizzaEquivalent",
+          "SpicyTopping prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsSpicyTopping",
+          "SpinachTopping prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsArtichokeTopping",
+          "SultanaTopping prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsSultanaTopping",
+          "SundriedTomatoTopping prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsSlicedTomatoTopping",
+          "SweetPepperTopping prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsGreenPepperTopping",
+          "ThinAndCrispyBase prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsDeepPanBase",
+          "ThinAndCrispyPizza prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsThinAndCrispyPizza",
+          "TobascoPepperSauce prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsTobascoPepperSauce",
+          "TomatoTopping prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsArtichokeTopping",
+          "UnclosedPizza prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsAmerican",
+          "ValuePartition prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsDomainConcept",
+          "VegetableTopping prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsCheeseTopping",
+          "VegetarianPizza prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsNonVegetarianPizza",
+          "VegetarianPizzaEquivalent1 prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsVegetarianPizzaEquivalent1",
+          "VegetarianPizzaEquivalent2 prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsVegetarianPizzaEquivalent2",
+          "VegetarianTopping prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsVegetarianTopping",
+          "Veneziana prov:wasDerivedFrom rulebook/ERBFields/Individuals.IsAmerican",
+          "hasBase prov:wasDerivedFrom rulebook/ERBTables/HasBaseLinks",
+          "hasCountryOfOrigin prov:wasDerivedFrom rulebook/ERBTables/HasCountryOfOriginLinks",
+          "hasIngredient prov:wasDerivedFrom rulebook/ERBTables/HasIngredientLinks",
+          "hasSpiciness prov:wasDerivedFrom rulebook/ERBTables/HasSpicinessLinks",
+          "hasTopping prov:wasDerivedFrom rulebook/ERBTables/HasToppingLinks",
+          "isBaseOf prov:wasDerivedFrom rulebook/ERBTables/HasBaseLinks",
+          "isIngredientOf prov:wasDerivedFrom rulebook/ERBTables/HasIngredientLinks",
+          "isToppingOf prov:wasDerivedFrom rulebook/ERBTables/HasToppingLinks",
+          "prov:Entity rdf:type owl:Class",
+          "prov:wasDerivedFrom rdf:type owl:AnnotationProperty",
+          "rulebook/ERBFields/Individuals.IsAmerican rdf:type prov:Entity",
+          "rulebook/ERBFields/Individuals.IsAmerican rdfs:label \"the ERBFields row Individuals.IsAmerican\"",
+          "rulebook/ERBFields/Individuals.IsAnchoviesTopping rdf:type prov:Entity",
+          "rulebook/ERBFields/Individuals.IsAnchoviesTopping rdfs:label \"the ERBFields row Individuals.IsAnchoviesTopping\"",
+          "rulebook/ERBFields/Individuals.IsArtichokeTopping rdf:type prov:Entity",
+          "rulebook/ERBFields/Individuals.IsArtichokeTopping rdfs:label \"the ERBFields row Individuals.IsArtichokeTopping\"",
+          "rulebook/ERBFields/Individuals.IsCajunSpiceTopping rdf:type prov:Entity",
+          "rulebook/ERBFields/Individuals.IsCajunSpiceTopping rdfs:label \"the ERBFields row Individuals.IsCajunSpiceTopping\"",
+          "rulebook/ERBFields/Individuals.IsCheeseTopping rdf:type prov:Entity",
+          "rulebook/ERBFields/Individuals.IsCheeseTopping rdfs:label \"the ERBFields row Individuals.IsCheeseTopping\"",
+          "rulebook/ERBFields/Individuals.IsCheeseyPizza rdf:type prov:Entity",
+          "rulebook/ERBFields/Individuals.IsCheeseyPizza rdfs:label \"the ERBFields row Individuals.IsCheeseyPizza\"",
+          "rulebook/ERBFields/Individuals.IsCheeseyVegetableTopping rdf:type prov:Entity",
+          "rulebook/ERBFields/Individuals.IsCheeseyVegetableTopping rdfs:label \"the ERBFields row Individuals.IsCheeseyVegetableTopping\"",
+          "rulebook/ERBFields/Individuals.IsChickenTopping rdf:type prov:Entity",
+          "rulebook/ERBFields/Individuals.IsChickenTopping rdfs:label \"the ERBFields row Individuals.IsChickenTopping\"",
+          "rulebook/ERBFields/Individuals.IsCountry rdf:type prov:Entity",
+          "rulebook/ERBFields/Individuals.IsCountry rdfs:label \"the ERBFields row Individuals.IsCountry\"",
+          "rulebook/ERBFields/Individuals.IsDeepPanBase rdf:type prov:Entity",
+          "rulebook/ERBFields/Individuals.IsDeepPanBase rdfs:label \"the ERBFields row Individuals.IsDeepPanBase\"",
+          "rulebook/ERBFields/Individuals.IsDomainConcept rdf:type prov:Entity",
+          "rulebook/ERBFields/Individuals.IsDomainConcept rdfs:label \"the ERBFields row Individuals.IsDomainConcept\"",
+          "rulebook/ERBFields/Individuals.IsFood rdf:type prov:Entity",
+          "rulebook/ERBFields/Individuals.IsFood rdfs:label \"the ERBFields row Individuals.IsFood\"",
+          "rulebook/ERBFields/Individuals.IsFourCheesesTopping rdf:type prov:Entity",
+          "rulebook/ERBFields/Individuals.IsFourCheesesTopping rdfs:label \"the ERBFields row Individuals.IsFourCheesesTopping\"",
+          "rulebook/ERBFields/Individuals.IsGreenPepperTopping rdf:type prov:Entity",
+          "rulebook/ERBFields/Individuals.IsGreenPepperTopping rdfs:label \"the ERBFields row Individuals.IsGreenPepperTopping\"",
+          "rulebook/ERBFields/Individuals.IsHot rdf:type prov:Entity",
+          "rulebook/ERBFields/Individuals.IsHot rdfs:label \"the ERBFields row Individuals.IsHot\"",
+          "rulebook/ERBFields/Individuals.IsHotGreenPepperTopping rdf:type prov:Entity",
+          "rulebook/ERBFields/Individuals.IsHotGreenPepperTopping rdfs:label \"the ERBFields row Individuals.IsHotGreenPepperTopping\"",
+          "rulebook/ERBFields/Individuals.IsIceCream rdf:type prov:Entity",
+          "rulebook/ERBFields/Individuals.IsIceCream rdfs:label \"the ERBFields row Individuals.IsIceCream\"",
+          "rulebook/ERBFields/Individuals.IsInterestingPizza rdf:type prov:Entity",
+          "rulebook/ERBFields/Individuals.IsInterestingPizza rdfs:label \"the ERBFields row Individuals.IsInterestingPizza\"",
+          "rulebook/ERBFields/Individuals.IsMeatyPizza rdf:type prov:Entity",
+          "rulebook/ERBFields/Individuals.IsMeatyPizza rdfs:label \"the ERBFields row Individuals.IsMeatyPizza\"",
+          "rulebook/ERBFields/Individuals.IsNamedPizza rdf:type prov:Entity",
+          "rulebook/ERBFields/Individuals.IsNamedPizza rdfs:label \"the ERBFields row Individuals.IsNamedPizza\"",
+          "rulebook/ERBFields/Individuals.IsNonVegetarianPizza rdf:type prov:Entity",
+          "rulebook/ERBFields/Individuals.IsNonVegetarianPizza rdfs:label \"the ERBFields row Individuals.IsNonVegetarianPizza\"",
+          "rulebook/ERBFields/Individuals.IsParmaHamTopping rdf:type prov:Entity",
+          "rulebook/ERBFields/Individuals.IsParmaHamTopping rdfs:label \"the ERBFields row Individuals.IsParmaHamTopping\"",
+          "rulebook/ERBFields/Individuals.IsPineKernels rdf:type prov:Entity",
+          "rulebook/ERBFields/Individuals.IsPineKernels rdfs:label \"the ERBFields row Individuals.IsPineKernels\"",
+          "rulebook/ERBFields/Individuals.IsRealItalianPizza rdf:type prov:Entity",
+          "rulebook/ERBFields/Individuals.IsRealItalianPizza rdfs:label \"the ERBFields row Individuals.IsRealItalianPizza\"",
+          "rulebook/ERBFields/Individuals.IsRedOnionTopping rdf:type prov:Entity",
+          "rulebook/ERBFields/Individuals.IsRedOnionTopping rdfs:label \"the ERBFields row Individuals.IsRedOnionTopping\"",
+          "rulebook/ERBFields/Individuals.IsSlicedTomatoTopping rdf:type prov:Entity",
+          "rulebook/ERBFields/Individuals.IsSlicedTomatoTopping rdfs:label \"the ERBFields row Individuals.IsSlicedTomatoTopping\"",
+          "rulebook/ERBFields/Individuals.IsSpiciness rdf:type prov:Entity",
+          "rulebook/ERBFields/Individuals.IsSpiciness rdfs:label \"the ERBFields row Individuals.IsSpiciness\"",
+          "rulebook/ERBFields/Individuals.IsSpicyPizza rdf:type prov:Entity",
+          "rulebook/ERBFields/Individuals.IsSpicyPizza rdfs:label \"the ERBFields row Individuals.IsSpicyPizza\"",
+          "rulebook/ERBFields/Individuals.IsSpicyPizzaEquivalent rdf:type prov:Entity",
+          "rulebook/ERBFields/Individuals.IsSpicyPizzaEquivalent rdfs:label \"the ERBFields row Individuals.IsSpicyPizzaEquivalent\"",
+          "rulebook/ERBFields/Individuals.IsSpicyTopping rdf:type prov:Entity",
+          "rulebook/ERBFields/Individuals.IsSpicyTopping rdfs:label \"the ERBFields row Individuals.IsSpicyTopping\"",
+          "rulebook/ERBFields/Individuals.IsSultanaTopping rdf:type prov:Entity",
+          "rulebook/ERBFields/Individuals.IsSultanaTopping rdfs:label \"the ERBFields row Individuals.IsSultanaTopping\"",
+          "rulebook/ERBFields/Individuals.IsThinAndCrispyPizza rdf:type prov:Entity",
+          "rulebook/ERBFields/Individuals.IsThinAndCrispyPizza rdfs:label \"the ERBFields row Individuals.IsThinAndCrispyPizza\"",
+          "rulebook/ERBFields/Individuals.IsTobascoPepperSauce rdf:type prov:Entity",
+          "rulebook/ERBFields/Individuals.IsTobascoPepperSauce rdfs:label \"the ERBFields row Individuals.IsTobascoPepperSauce\"",
+          "rulebook/ERBFields/Individuals.IsVegetarianPizzaEquivalent1 rdf:type prov:Entity",
+          "rulebook/ERBFields/Individuals.IsVegetarianPizzaEquivalent1 rdfs:label \"the ERBFields row Individuals.IsVegetarianPizzaEquivalent1\"",
+          "rulebook/ERBFields/Individuals.IsVegetarianPizzaEquivalent2 rdf:type prov:Entity",
+          "rulebook/ERBFields/Individuals.IsVegetarianPizzaEquivalent2 rdfs:label \"the ERBFields row Individuals.IsVegetarianPizzaEquivalent2\"",
+          "rulebook/ERBFields/Individuals.IsVegetarianTopping rdf:type prov:Entity",
+          "rulebook/ERBFields/Individuals.IsVegetarianTopping rdfs:label \"the ERBFields row Individuals.IsVegetarianTopping\"",
+          "rulebook/ERBTables/HasBaseLinks rdf:type prov:Entity",
+          "rulebook/ERBTables/HasBaseLinks rdfs:label \"the ERBTables row HasBaseLinks\"",
+          "rulebook/ERBTables/HasCountryOfOriginLinks rdf:type prov:Entity",
+          "rulebook/ERBTables/HasCountryOfOriginLinks rdfs:label \"the ERBTables row HasCountryOfOriginLinks\"",
+          "rulebook/ERBTables/HasIngredientLinks rdf:type prov:Entity",
+          "rulebook/ERBTables/HasIngredientLinks rdfs:label \"the ERBTables row HasIngredientLinks\"",
+          "rulebook/ERBTables/HasSpicinessLinks rdf:type prov:Entity",
+          "rulebook/ERBTables/HasSpicinessLinks rdfs:label \"the ERBTables row HasSpicinessLinks\"",
+          "rulebook/ERBTables/HasToppingLinks rdf:type prov:Entity",
+          "rulebook/ERBTables/HasToppingLinks rdfs:label \"the ERBTables row HasToppingLinks\""
+        ]
+      },
+      "other_only_in_published": [],
+      "other_only_in_written_back": []
+    },
+    "hermit": {
+      "named_classes": {
+        "published": 99,
+        "written_back": 99,
+        "only_in_published": [],
+        "only_in_written_back": []
+      },
+      "subsumptions_between_named_classes": {
+        "published": 795,
+        "written_back": 795,
+        "only_in_published": [],
+        "only_in_written_back": []
+      },
+      "unsatisfiable": {
+        "published": [
+          "CheeseyVegetableTopping",
+          "IceCream"
+        ],
+        "written_back": [
+          "CheeseyVegetableTopping",
+          "IceCream"
+        ]
+      },
+      "same_classification": true,
+      "the_445_questions_on_the_written_back_file": {
+        "agree_with_published": 445,
+        "questions": 445
+      }
+    },
+    "imported_rulebook_tables": {
+      "__meta__": 6,
+      "Individuals": 5,
+      "HasBaseLinks": 0,
+      "HasToppingLinks": 0,
+      "HasIngredientLinks": 0,
+      "HasSpicinessLinks": 0,
+      "HasCountryOfOriginLinks": 0,
+      "ERBTables": 6,
+      "ERBFields": 100,
+      "ERBOntologyAxioms": 128
+    },
+    "kept_in_ERBOntologyAxioms": {
+      "rows_of_one_triple": 127,
+      "triples_kept_as_turtle": 1166
+    }
+  },
+  "2a_reasoning_as_published": {
+    "individuals": [
+      "America",
+      "England",
+      "France",
+      "Germany",
+      "Italy"
+    ],
+    "classes_each_individual_is_concluded_to_be": {
+      "America": [
+        "Country"
+      ],
+      "England": [
+        "Country"
+      ],
+      "France": [
+        "Country"
+      ],
+      "Germany": [
+        "Country"
+      ],
+      "Italy": [
+        "Country"
+      ]
+    },
+    "note": "No row of the rulebook is a pizza or a topping, so none of the questions has a row to be answered on: every one HermiT answers yes is not known to the rulebook.",
+    "pizza_classifications": {
+      "questions": 253,
+      "entailed_by_hermit": 105,
+      "not_entailed_by_hermit": 148,
+      "concluded_by_rulebook": 0,
+      "concluded_and_entailed": 0,
+      "entailed_but_not_known_to_rulebook": 105,
+      "concluded_but_not_entailed_UNSOUND": [],
+      "same_answer_as_hermit": 148,
+      "not_known": 105
+    },
+    "topping_classifications": {
+      "questions": 192,
+      "entailed_by_hermit": 58,
+      "not_entailed_by_hermit": 134,
+      "concluded_by_rulebook": 0,
+      "concluded_and_entailed": 0,
+      "entailed_but_not_known_to_rulebook": 58,
+      "concluded_but_not_entailed_UNSOUND": [],
+      "same_answer_as_hermit": 134,
+      "not_known": 58
+    },
+    "unsatisfiable": {
+      "rulebook": [],
+      "hermit": [
+        "CheeseyVegetableTopping",
+        "IceCream"
+      ]
+    },
+    "reasoning_row": {
+      "CountOfStatedFacts": 5,
+      "CountOfConclusions": 0,
+      "CountOfContradictions": 0,
+      "IsConsistent": true
+    }
+  },
+  "2b_reasoning_with_one_prototype_per_class": {
+    "prototype_individuals": 99,
+    "why_this_is_sound": "C SubClassOf D holds exactly when a fresh individual stated to be a C, and nothing else, is entailed to be a D (or C is unsatisfiable). The prototype rows have no links, so each row's answer is its own. The answer key is still HermiT on the published file, unchanged.",
+    "pizza_classifications": {
+      "questions": 253,
+      "entailed_by_hermit": 105,
+      "not_entailed_by_hermit": 148,
+      "concluded_by_rulebook": 0,
+      "concluded_and_entailed": 0,
+      "entailed_but_not_known_to_rulebook": 105,
+      "concluded_but_not_entailed_UNSOUND": [],
+      "same_answer_as_hermit": 148,
+      "not_known": [
+        {
+          "question": "American SubClassOf CheeseyPizza",
+          "because": "CheeseyPizza's definition is a formula over links between individuals (someValuesFrom). What would make a member of American meet it is said of the class, as SubClassOf restrictions (allValuesFrom + hasValue + someValuesFrom + unionOf), kept as Turtle: no row stands for the anonymous filler, so the formula has no link to count.",
+          "construct": "someValuesFrom in the subject's SubClassOf, kept as Turtle (the definition of CheeseyPizza is read)"
+        },
+        {
+          "question": "American SubClassOf InterestingPizza",
+          "because": "InterestingPizza's definition is kept as Turtle and no formula reads it (intersectionOf + minCardinality); the tool says: at least 3 of them: counting needs the individuals declared distinct (owl:AllDifferent); OWL does not assume two names are two things, so a reasoner concludes nothing here either.",
+          "construct": "definition of InterestingPizza: intersectionOf + minCardinality"
+        },
+        {
+          "question": "American SubClassOf MeatyPizza",
+          "because": "MeatyPizza's definition is a formula over links between individuals (someValuesFrom). What would make a member of American meet it is said of the class, as SubClassOf restrictions (allValuesFrom + hasValue + someValuesFrom + unionOf), kept as Turtle: no row stands for the anonymous filler, so the formula has no link to count.",
+          "construct": "someValuesFrom in the subject's SubClassOf, kept as Turtle (the definition of MeatyPizza is read)"
+        },
+        {
+          "question": "American SubClassOf NonVegetarianPizza",
+          "because": "NonVegetarianPizza's definition is kept as Turtle and no formula reads it (complementOf + intersectionOf).",
+          "construct": "definition of NonVegetarianPizza: complementOf + intersectionOf"
+        },
+        {
+          "question": "AmericanHot SubClassOf CheeseyPizza",
+          "because": "CheeseyPizza's definition is a formula over links between individuals (someValuesFrom). What would make a member of AmericanHot meet it is said of the class, as SubClassOf restrictions (allValuesFrom + hasValue + someValuesFrom + unionOf), kept as Turtle: no row stands for the anonymous filler, so the formula has no link to count.",
+          "construct": "someValuesFrom in the subject's SubClassOf, kept as Turtle (the definition of CheeseyPizza is read)"
+        },
+        {
+          "question": "AmericanHot SubClassOf InterestingPizza",
+          "because": "InterestingPizza's definition is kept as Turtle and no formula reads it (intersectionOf + minCardinality); the tool says: at least 3 of them: counting needs the individuals declared distinct (owl:AllDifferent); OWL does not assume two names are two things, so a reasoner concludes nothing here either.",
+          "construct": "definition of InterestingPizza: intersectionOf + minCardinality"
+        },
+        {
+          "question": "AmericanHot SubClassOf MeatyPizza",
+          "because": "MeatyPizza's definition is a formula over links between individuals (someValuesFrom). What would make a member of AmericanHot meet it is said of the class, as SubClassOf restrictions (allValuesFrom + hasValue + someValuesFrom + unionOf), kept as Turtle: no row stands for the anonymous filler, so the formula has no link to count.",
+          "construct": "someValuesFrom in the subject's SubClassOf, kept as Turtle (the definition of MeatyPizza is read)"
+        },
+        {
+          "question": "AmericanHot SubClassOf NonVegetarianPizza",
+          "because": "NonVegetarianPizza's definition is kept as Turtle and no formula reads it (complementOf + intersectionOf).",
+          "construct": "definition of NonVegetarianPizza: complementOf + intersectionOf"
+        },
+        {
+          "question": "AmericanHot SubClassOf SpicyPizza",
+          "because": "SpicyPizza's definition is a formula over links between individuals (someValuesFrom). What would make a member of AmericanHot meet it is said of the class, as SubClassOf restrictions (allValuesFrom + hasValue + someValuesFrom + unionOf), kept as Turtle: no row stands for the anonymous filler, so the formula has no link to count.",
+          "construct": "someValuesFrom in the subject's SubClassOf, kept as Turtle (the definition of SpicyPizza is read)"
+        },
+        {
+          "question": "AmericanHot SubClassOf SpicyPizzaEquivalent",
+          "because": "SpicyPizzaEquivalent's definition is kept as Turtle and no formula reads it (intersectionOf + someValuesFrom).",
+          "construct": "definition of SpicyPizzaEquivalent: intersectionOf + someValuesFrom"
+        },
+        {
+          "question": "Cajun SubClassOf CheeseyPizza",
+          "because": "CheeseyPizza's definition is a formula over links between individuals (someValuesFrom). What would make a member of Cajun meet it is said of the class, as SubClassOf restrictions (allValuesFrom + someValuesFrom + unionOf), kept as Turtle: no row stands for the anonymous filler, so the formula has no link to count.",
+          "construct": "someValuesFrom in the subject's SubClassOf, kept as Turtle (the definition of CheeseyPizza is read)"
+        },
+        {
+          "question": "Cajun SubClassOf InterestingPizza",
+          "because": "InterestingPizza's definition is kept as Turtle and no formula reads it (intersectionOf + minCardinality); the tool says: at least 3 of them: counting needs the individuals declared distinct (owl:AllDifferent); OWL does not assume two names are two things, so a reasoner concludes nothing here either.",
+          "construct": "definition of InterestingPizza: intersectionOf + minCardinality"
+        },
+        {
+          "question": "Cajun SubClassOf NonVegetarianPizza",
+          "because": "NonVegetarianPizza's definition is kept as Turtle and no formula reads it (complementOf + intersectionOf).",
+          "construct": "definition of NonVegetarianPizza: complementOf + intersectionOf"
+        },
+        {
+          "question": "Cajun SubClassOf SpicyPizza",
+          "because": "SpicyPizza's definition is a formula over links between individuals (someValuesFrom). What would make a member of Cajun meet it is said of the class, as SubClassOf restrictions (allValuesFrom + someValuesFrom + unionOf), kept as Turtle: no row stands for the anonymous filler, so the formula has no link to count.",
+          "construct": "someValuesFrom in the subject's SubClassOf, kept as Turtle (the definition of SpicyPizza is read)"
+        },
+        {
+          "question": "Cajun SubClassOf SpicyPizzaEquivalent",
+          "because": "SpicyPizzaEquivalent's definition is kept as Turtle and no formula reads it (intersectionOf + someValuesFrom).",
+          "construct": "definition of SpicyPizzaEquivalent: intersectionOf + someValuesFrom"
+        },
+        {
+          "question": "Capricciosa SubClassOf CheeseyPizza",
+          "because": "CheeseyPizza's definition is a formula over links between individuals (someValuesFrom). What would make a member of Capricciosa meet it is said of the class, as SubClassOf restrictions (allValuesFrom + someValuesFrom + unionOf), kept as Turtle: no row stands for the anonymous filler, so the formula has no link to count.",
+          "construct": "someValuesFrom in the subject's SubClassOf, kept as Turtle (the definition of CheeseyPizza is read)"
+        },
+        {
+          "question": "Capricciosa SubClassOf InterestingPizza",
+          "because": "InterestingPizza's definition is kept as Turtle and no formula reads it (intersectionOf + minCardinality); the tool says: at least 3 of them: counting needs the individuals declared distinct (owl:AllDifferent); OWL does not assume two names are two things, so a reasoner concludes nothing here either.",
+          "construct": "definition of InterestingPizza: intersectionOf + minCardinality"
+        },
+        {
+          "question": "Capricciosa SubClassOf MeatyPizza",
+          "because": "MeatyPizza's definition is a formula over links between individuals (someValuesFrom). What would make a member of Capricciosa meet it is said of the class, as SubClassOf restrictions (allValuesFrom + someValuesFrom + unionOf), kept as Turtle: no row stands for the anonymous filler, so the formula has no link to count.",
+          "construct": "someValuesFrom in the subject's SubClassOf, kept as Turtle (the definition of MeatyPizza is read)"
+        },
+        {
+          "question": "Capricciosa SubClassOf NonVegetarianPizza",
+          "because": "NonVegetarianPizza's definition is kept as Turtle and no formula reads it (complementOf + intersectionOf).",
+          "construct": "definition of NonVegetarianPizza: complementOf + intersectionOf"
+        },
+        {
+          "question": "Caprina SubClassOf CheeseyPizza",
+          "because": "CheeseyPizza's definition is a formula over links between individuals (someValuesFrom). What would make a member of Caprina meet it is said of the class, as SubClassOf restrictions (allValuesFrom + someValuesFrom + unionOf), kept as Turtle: no row stands for the anonymous filler, so the formula has no link to count.",
+          "construct": "someValuesFrom in the subject's SubClassOf, kept as Turtle (the definition of CheeseyPizza is read)"
+        },
+        {
+          "question": "Caprina SubClassOf InterestingPizza",
+          "because": "InterestingPizza's definition is kept as Turtle and no formula reads it (intersectionOf + minCardinality); the tool says: at least 3 of them: counting needs the individuals declared distinct (owl:AllDifferent); OWL does not assume two names are two things, so a reasoner concludes nothing here either.",
+          "construct": "definition of InterestingPizza: intersectionOf + minCardinality"
+        },
+        {
+          "question": "Caprina SubClassOf VegetarianPizza",
+          "because": "VegetarianPizza's definition is kept as Turtle and no formula reads it (complementOf + intersectionOf + someValuesFrom).",
+          "construct": "definition of VegetarianPizza: complementOf + intersectionOf + someValuesFrom"
+        },
+        {
+          "question": "Caprina SubClassOf VegetarianPizzaEquivalent1",
+          "because": "VegetarianPizzaEquivalent1's definition is kept as Turtle and no formula reads it (allValuesFrom + intersectionOf).",
+          "construct": "definition of VegetarianPizzaEquivalent1: allValuesFrom + intersectionOf"
+        },
+        {
+          "question": "Caprina SubClassOf VegetarianPizzaEquivalent2",
+          "because": "VegetarianPizzaEquivalent2's definition is kept as Turtle and no formula reads it (allValuesFrom + intersectionOf + unionOf).",
+          "construct": "definition of VegetarianPizzaEquivalent2: allValuesFrom + intersectionOf + unionOf"
+        },
+        {
+          "question": "Fiorentina SubClassOf CheeseyPizza",
+          "because": "CheeseyPizza's definition is a formula over links between individuals (someValuesFrom). What would make a member of Fiorentina meet it is said of the class, as SubClassOf restrictions (allValuesFrom + someValuesFrom + unionOf), kept as Turtle: no row stands for the anonymous filler, so the formula has no link to count.",
+          "construct": "someValuesFrom in the subject's SubClassOf, kept as Turtle (the definition of CheeseyPizza is read)"
+        },
+        {
+          "question": "Fiorentina SubClassOf InterestingPizza",
+          "because": "InterestingPizza's definition is kept as Turtle and no formula reads it (intersectionOf + minCardinality); the tool says: at least 3 of them: counting needs the individuals declared distinct (owl:AllDifferent); OWL does not assume two names are two things, so a reasoner concludes nothing here either.",
+          "construct": "definition of InterestingPizza: intersectionOf + minCardinality"
+        },
+        {
+          "question": "Fiorentina SubClassOf VegetarianPizza",
+          "because": "VegetarianPizza's definition is kept as Turtle and no formula reads it (complementOf + intersectionOf + someValuesFrom).",
+          "construct": "definition of VegetarianPizza: complementOf + intersectionOf + someValuesFrom"
+        },
+        {
+          "question": "Fiorentina SubClassOf VegetarianPizzaEquivalent1",
+          "because": "VegetarianPizzaEquivalent1's definition is kept as Turtle and no formula reads it (allValuesFrom + intersectionOf).",
+          "construct": "definition of VegetarianPizzaEquivalent1: allValuesFrom + intersectionOf"
+        },
+        {
+          "question": "Fiorentina SubClassOf VegetarianPizzaEquivalent2",
+          "because": "VegetarianPizzaEquivalent2's definition is kept as Turtle and no formula reads it (allValuesFrom + intersectionOf + unionOf).",
+          "construct": "definition of VegetarianPizzaEquivalent2: allValuesFrom + intersectionOf + unionOf"
+        },
+        {
+          "question": "FourSeasons SubClassOf CheeseyPizza",
+          "because": "CheeseyPizza's definition is a formula over links between individuals (someValuesFrom). What would make a member of FourSeasons meet it is said of the class, as SubClassOf restrictions (allValuesFrom + someValuesFrom + unionOf), kept as Turtle: no row stands for the anonymous filler, so the formula has no link to count.",
+          "construct": "someValuesFrom in the subject's SubClassOf, kept as Turtle (the definition of CheeseyPizza is read)"
+        },
+        {
+          "question": "FourSeasons SubClassOf InterestingPizza",
+          "because": "InterestingPizza's definition is kept as Turtle and no formula reads it (intersectionOf + minCardinality); the tool says: at least 3 of them: counting needs the individuals declared distinct (owl:AllDifferent); OWL does not assume two names are two things, so a reasoner concludes nothing here either.",
+          "construct": "definition of InterestingPizza: intersectionOf + minCardinality"
+        },
+        {
+          "question": "FourSeasons SubClassOf MeatyPizza",
+          "because": "MeatyPizza's definition is a formula over links between individuals (someValuesFrom). What would make a member of FourSeasons meet it is said of the class, as SubClassOf restrictions (allValuesFrom + someValuesFrom + unionOf), kept as Turtle: no row stands for the anonymous filler, so the formula has no link to count.",
+          "construct": "someValuesFrom in the subject's SubClassOf, kept as Turtle (the definition of MeatyPizza is read)"
+        },
+        {
+          "question": "FourSeasons SubClassOf NonVegetarianPizza",
+          "because": "NonVegetarianPizza's definition is kept as Turtle and no formula reads it (complementOf + intersectionOf).",
+          "construct": "definition of NonVegetarianPizza: complementOf + intersectionOf"
+        },
+        {
+          "question": "FruttiDiMare SubClassOf InterestingPizza",
+          "because": "InterestingPizza's definition is kept as Turtle and no formula reads it (intersectionOf + minCardinality); the tool says: at least 3 of them: counting needs the individuals declared distinct (owl:AllDifferent); OWL does not assume two names are two things, so a reasoner concludes nothing here either.",
+          "construct": "definition of InterestingPizza: intersectionOf + minCardinality"
+        },
+        {
+          "question": "FruttiDiMare SubClassOf NonVegetarianPizza",
+          "because": "NonVegetarianPizza's definition is kept as Turtle and no formula reads it (complementOf + intersectionOf).",
+          "construct": "definition of NonVegetarianPizza: complementOf + intersectionOf"
+        },
+        {
+          "question": "Giardiniera SubClassOf CheeseyPizza",
+          "because": "CheeseyPizza's definition is a formula over links between individuals (someValuesFrom). What would make a member of Giardiniera meet it is said of the class, as SubClassOf restrictions (allValuesFrom + someValuesFrom + unionOf), kept as Turtle: no row stands for the anonymous filler, so the formula has no link to count.",
+          "construct": "someValuesFrom in the subject's SubClassOf, kept as Turtle (the definition of CheeseyPizza is read)"
+        },
+        {
+          "question": "Giardiniera SubClassOf InterestingPizza",
+          "because": "InterestingPizza's definition is kept as Turtle and no formula reads it (intersectionOf + minCardinality); the tool says: at least 3 of them: counting needs the individuals declared distinct (owl:AllDifferent); OWL does not assume two names are two things, so a reasoner concludes nothing here either.",
+          "construct": "definition of InterestingPizza: intersectionOf + minCardinality"
+        },
+        {
+          "question": "Giardiniera SubClassOf VegetarianPizza",
+          "because": "VegetarianPizza's definition is kept as Turtle and no formula reads it (complementOf + intersectionOf + someValuesFrom).",
+          "construct": "definition of VegetarianPizza: complementOf + intersectionOf + someValuesFrom"
+        },
+        {
+          "question": "Giardiniera SubClassOf VegetarianPizzaEquivalent1",
+          "because": "VegetarianPizzaEquivalent1's definition is kept as Turtle and no formula reads it (allValuesFrom + intersectionOf).",
+          "construct": "definition of VegetarianPizzaEquivalent1: allValuesFrom + intersectionOf"
+        },
+        {
+          "question": "Giardiniera SubClassOf VegetarianPizzaEquivalent2",
+          "because": "VegetarianPizzaEquivalent2's definition is kept as Turtle and no formula reads it (allValuesFrom + intersectionOf + unionOf).",
+          "construct": "definition of VegetarianPizzaEquivalent2: allValuesFrom + intersectionOf + unionOf"
+        },
+        {
+          "question": "LaReine SubClassOf CheeseyPizza",
+          "because": "CheeseyPizza's definition is a formula over links between individuals (someValuesFrom). What would make a member of LaReine meet it is said of the class, as SubClassOf restrictions (allValuesFrom + someValuesFrom + unionOf), kept as Turtle: no row stands for the anonymous filler, so the formula has no link to count.",
+          "construct": "someValuesFrom in the subject's SubClassOf, kept as Turtle (the definition of CheeseyPizza is read)"
+        },
+        {
+          "question": "LaReine SubClassOf InterestingPizza",
+          "because": "InterestingPizza's definition is kept as Turtle and no formula reads it (intersectionOf + minCardinality); the tool says: at least 3 of them: counting needs the individuals declared distinct (owl:AllDifferent); OWL does not assume two names are two things, so a reasoner concludes nothing here either.",
+          "construct": "definition of InterestingPizza: intersectionOf + minCardinality"
+        },
+        {
+          "question": "LaReine SubClassOf MeatyPizza",
+          "because": "MeatyPizza's definition is a formula over links between individuals (someValuesFrom). What would make a member of LaReine meet it is said of the class, as SubClassOf restrictions (allValuesFrom + someValuesFrom + unionOf), kept as Turtle: no row stands for the anonymous filler, so the formula has no link to count.",
+          "construct": "someValuesFrom in the subject's SubClassOf, kept as Turtle (the definition of MeatyPizza is read)"
+        },
+        {
+          "question": "LaReine SubClassOf NonVegetarianPizza",
+          "because": "NonVegetarianPizza's definition is kept as Turtle and no formula reads it (complementOf + intersectionOf).",
+          "construct": "definition of NonVegetarianPizza: complementOf + intersectionOf"
+        },
+        {
+          "question": "Margherita SubClassOf CheeseyPizza",
+          "because": "CheeseyPizza's definition is a formula over links between individuals (someValuesFrom). What would make a member of Margherita meet it is said of the class, as SubClassOf restrictions (allValuesFrom + someValuesFrom + unionOf), kept as Turtle: no row stands for the anonymous filler, so the formula has no link to count.",
+          "construct": "someValuesFrom in the subject's SubClassOf, kept as Turtle (the definition of CheeseyPizza is read)"
+        },
+        {
+          "question": "Margherita SubClassOf VegetarianPizza",
+          "because": "VegetarianPizza's definition is kept as Turtle and no formula reads it (complementOf + intersectionOf + someValuesFrom).",
+          "construct": "definition of VegetarianPizza: complementOf + intersectionOf + someValuesFrom"
+        },
+        {
+          "question": "Margherita SubClassOf VegetarianPizzaEquivalent1",
+          "because": "VegetarianPizzaEquivalent1's definition is kept as Turtle and no formula reads it (allValuesFrom + intersectionOf).",
+          "construct": "definition of VegetarianPizzaEquivalent1: allValuesFrom + intersectionOf"
+        },
+        {
+          "question": "Margherita SubClassOf VegetarianPizzaEquivalent2",
+          "because": "VegetarianPizzaEquivalent2's definition is kept as Turtle and no formula reads it (allValuesFrom + intersectionOf + unionOf).",
+          "construct": "definition of VegetarianPizzaEquivalent2: allValuesFrom + intersectionOf + unionOf"
+        },
+        {
+          "question": "Mushroom SubClassOf CheeseyPizza",
+          "because": "CheeseyPizza's definition is a formula over links between individuals (someValuesFrom). What would make a member of Mushroom meet it is said of the class, as SubClassOf restrictions (allValuesFrom + someValuesFrom + unionOf), kept as Turtle: no row stands for the anonymous filler, so the formula has no link to count.",
+          "construct": "someValuesFrom in the subject's SubClassOf, kept as Turtle (the definition of CheeseyPizza is read)"
+        },
+        {
+          "question": "Mushroom SubClassOf InterestingPizza",
+          "because": "InterestingPizza's definition is kept as Turtle and no formula reads it (intersectionOf + minCardinality); the tool says: at least 3 of them: counting needs the individuals declared distinct (owl:AllDifferent); OWL does not assume two names are two things, so a reasoner concludes nothing here either.",
+          "construct": "definition of InterestingPizza: intersectionOf + minCardinality"
+        },
+        {
+          "question": "Mushroom SubClassOf VegetarianPizza",
+          "because": "VegetarianPizza's definition is kept as Turtle and no formula reads it (complementOf + intersectionOf + someValuesFrom).",
+          "construct": "definition of VegetarianPizza: complementOf + intersectionOf + someValuesFrom"
+        },
+        {
+          "question": "Mushroom SubClassOf VegetarianPizzaEquivalent1",
+          "because": "VegetarianPizzaEquivalent1's definition is kept as Turtle and no formula reads it (allValuesFrom + intersectionOf).",
+          "construct": "definition of VegetarianPizzaEquivalent1: allValuesFrom + intersectionOf"
+        },
+        {
+          "question": "Mushroom SubClassOf VegetarianPizzaEquivalent2",
+          "because": "VegetarianPizzaEquivalent2's definition is kept as Turtle and no formula reads it (allValuesFrom + intersectionOf + unionOf).",
+          "construct": "definition of VegetarianPizzaEquivalent2: allValuesFrom + intersectionOf + unionOf"
+        },
+        {
+          "question": "Napoletana SubClassOf CheeseyPizza",
+          "because": "CheeseyPizza's definition is a formula over links between individuals (someValuesFrom). What would make a member of Napoletana meet it is said of the class, as SubClassOf restrictions (allValuesFrom + hasValue + someValuesFrom + unionOf), kept as Turtle: no row stands for the anonymous filler, so the formula has no link to count.",
+          "construct": "someValuesFrom in the subject's SubClassOf, kept as Turtle (the definition of CheeseyPizza is read)"
+        },
+        {
+          "question": "Napoletana SubClassOf InterestingPizza",
+          "because": "InterestingPizza's definition is kept as Turtle and no formula reads it (intersectionOf + minCardinality); the tool says: at least 3 of them: counting needs the individuals declared distinct (owl:AllDifferent); OWL does not assume two names are two things, so a reasoner concludes nothing here either.",
+          "construct": "definition of InterestingPizza: intersectionOf + minCardinality"
+        },
+        {
+          "question": "Napoletana SubClassOf NonVegetarianPizza",
+          "because": "NonVegetarianPizza's definition is kept as Turtle and no formula reads it (complementOf + intersectionOf).",
+          "construct": "definition of NonVegetarianPizza: complementOf + intersectionOf"
+        },
+        {
+          "question": "Napoletana SubClassOf RealItalianPizza",
+          "because": "RealItalianPizza's definition is a formula over links between individuals (hasValue). What would make a member of Napoletana meet it is said of the class, as SubClassOf restrictions (allValuesFrom + hasValue + someValuesFrom + unionOf), kept as Turtle: no row stands for the anonymous filler, so the formula has no link to count.",
+          "construct": "hasValue in the subject's SubClassOf, kept as Turtle (the definition of RealItalianPizza is read)"
+        },
+        {
+          "question": "Napoletana SubClassOf ThinAndCrispyPizza",
+          "because": "ThinAndCrispyPizza's definition is kept as Turtle and no formula reads it (allValuesFrom + intersectionOf).",
+          "construct": "definition of ThinAndCrispyPizza: allValuesFrom + intersectionOf"
+        },
+        {
+          "question": "Parmense SubClassOf CheeseyPizza",
+          "because": "CheeseyPizza's definition is a formula over links between individuals (someValuesFrom). What would make a member of Parmense meet it is said of the class, as SubClassOf restrictions (allValuesFrom + someValuesFrom + unionOf), kept as Turtle: no row stands for the anonymous filler, so the formula has no link to count.",
+          "construct": "someValuesFrom in the subject's SubClassOf, kept as Turtle (the definition of CheeseyPizza is read)"
+        },
+        {
+          "question": "Parmense SubClassOf InterestingPizza",
+          "because": "InterestingPizza's definition is kept as Turtle and no formula reads it (intersectionOf + minCardinality); the tool says: at least 3 of them: counting needs the individuals declared distinct (owl:AllDifferent); OWL does not assume two names are two things, so a reasoner concludes nothing here either.",
+          "construct": "definition of InterestingPizza: intersectionOf + minCardinality"
+        },
+        {
+          "question": "Parmense SubClassOf MeatyPizza",
+          "because": "MeatyPizza's definition is a formula over links between individuals (someValuesFrom). What would make a member of Parmense meet it is said of the class, as SubClassOf restrictions (allValuesFrom + someValuesFrom + unionOf), kept as Turtle: no row stands for the anonymous filler, so the formula has no link to count.",
+          "construct": "someValuesFrom in the subject's SubClassOf, kept as Turtle (the definition of MeatyPizza is read)"
+        },
+        {
+          "question": "Parmense SubClassOf NonVegetarianPizza",
+          "because": "NonVegetarianPizza's definition is kept as Turtle and no formula reads it (complementOf + intersectionOf).",
+          "construct": "definition of NonVegetarianPizza: complementOf + intersectionOf"
+        },
+        {
+          "question": "PolloAdAstra SubClassOf CheeseyPizza",
+          "because": "CheeseyPizza's definition is a formula over links between individuals (someValuesFrom). What would make a member of PolloAdAstra meet it is said of the class, as SubClassOf restrictions (allValuesFrom + someValuesFrom + unionOf), kept as Turtle: no row stands for the anonymous filler, so the formula has no link to count.",
+          "construct": "someValuesFrom in the subject's SubClassOf, kept as Turtle (the definition of CheeseyPizza is read)"
+        },
+        {
+          "question": "PolloAdAstra SubClassOf InterestingPizza",
+          "because": "InterestingPizza's definition is kept as Turtle and no formula reads it (intersectionOf + minCardinality); the tool says: at least 3 of them: counting needs the individuals declared distinct (owl:AllDifferent); OWL does not assume two names are two things, so a reasoner concludes nothing here either.",
+          "construct": "definition of InterestingPizza: intersectionOf + minCardinality"
+        },
+        {
+          "question": "PolloAdAstra SubClassOf MeatyPizza",
+          "because": "MeatyPizza's definition is a formula over links between individuals (someValuesFrom). What would make a member of PolloAdAstra meet it is said of the class, as SubClassOf restrictions (allValuesFrom + someValuesFrom + unionOf), kept as Turtle: no row stands for the anonymous filler, so the formula has no link to count.",
+          "construct": "someValuesFrom in the subject's SubClassOf, kept as Turtle (the definition of MeatyPizza is read)"
+        },
+        {
+          "question": "PolloAdAstra SubClassOf NonVegetarianPizza",
+          "because": "NonVegetarianPizza's definition is kept as Turtle and no formula reads it (complementOf + intersectionOf).",
+          "construct": "definition of NonVegetarianPizza: complementOf + intersectionOf"
+        },
+        {
+          "question": "PolloAdAstra SubClassOf SpicyPizza",
+          "because": "SpicyPizza's definition is a formula over links between individuals (someValuesFrom). What would make a member of PolloAdAstra meet it is said of the class, as SubClassOf restrictions (allValuesFrom + someValuesFrom + unionOf), kept as Turtle: no row stands for the anonymous filler, so the formula has no link to count.",
+          "construct": "someValuesFrom in the subject's SubClassOf, kept as Turtle (the definition of SpicyPizza is read)"
+        },
+        {
+          "question": "PolloAdAstra SubClassOf SpicyPizzaEquivalent",
+          "because": "SpicyPizzaEquivalent's definition is kept as Turtle and no formula reads it (intersectionOf + someValuesFrom).",
+          "construct": "definition of SpicyPizzaEquivalent: intersectionOf + someValuesFrom"
+        },
+        {
+          "question": "PrinceCarlo SubClassOf CheeseyPizza",
+          "because": "CheeseyPizza's definition is a formula over links between individuals (someValuesFrom). What would make a member of PrinceCarlo meet it is said of the class, as SubClassOf restrictions (allValuesFrom + someValuesFrom + unionOf), kept as Turtle: no row stands for the anonymous filler, so the formula has no link to count.",
+          "construct": "someValuesFrom in the subject's SubClassOf, kept as Turtle (the definition of CheeseyPizza is read)"
+        },
+        {
+          "question": "PrinceCarlo SubClassOf InterestingPizza",
+          "because": "InterestingPizza's definition is kept as Turtle and no formula reads it (intersectionOf + minCardinality); the tool says: at least 3 of them: counting needs the individuals declared distinct (owl:AllDifferent); OWL does not assume two names are two things, so a reasoner concludes nothing here either.",
+          "construct": "definition of InterestingPizza: intersectionOf + minCardinality"
+        },
+        {
+          "question": "PrinceCarlo SubClassOf VegetarianPizza",
+          "because": "VegetarianPizza's definition is kept as Turtle and no formula reads it (complementOf + intersectionOf + someValuesFrom).",
+          "construct": "definition of VegetarianPizza: complementOf + intersectionOf + someValuesFrom"
+        },
+        {
+          "question": "PrinceCarlo SubClassOf VegetarianPizzaEquivalent1",
+          "because": "VegetarianPizzaEquivalent1's definition is kept as Turtle and no formula reads it (allValuesFrom + intersectionOf).",
+          "construct": "definition of VegetarianPizzaEquivalent1: allValuesFrom + intersectionOf"
+        },
+        {
+          "question": "PrinceCarlo SubClassOf VegetarianPizzaEquivalent2",
+          "because": "VegetarianPizzaEquivalent2's definition is kept as Turtle and no formula reads it (allValuesFrom + intersectionOf + unionOf).",
+          "construct": "definition of VegetarianPizzaEquivalent2: allValuesFrom + intersectionOf + unionOf"
+        },
+        {
+          "question": "QuattroFormaggi SubClassOf CheeseyPizza",
+          "because": "CheeseyPizza's definition is a formula over links between individuals (someValuesFrom). What would make a member of QuattroFormaggi meet it is said of the class, as SubClassOf restrictions (allValuesFrom + someValuesFrom + unionOf), kept as Turtle: no row stands for the anonymous filler, so the formula has no link to count.",
+          "construct": "someValuesFrom in the subject's SubClassOf, kept as Turtle (the definition of CheeseyPizza is read)"
+        },
+        {
+          "question": "QuattroFormaggi SubClassOf VegetarianPizza",
+          "because": "VegetarianPizza's definition is kept as Turtle and no formula reads it (complementOf + intersectionOf + someValuesFrom).",
+          "construct": "definition of VegetarianPizza: complementOf + intersectionOf + someValuesFrom"
+        },
+        {
+          "question": "QuattroFormaggi SubClassOf VegetarianPizzaEquivalent1",
+          "because": "VegetarianPizzaEquivalent1's definition is kept as Turtle and no formula reads it (allValuesFrom + intersectionOf).",
+          "construct": "definition of VegetarianPizzaEquivalent1: allValuesFrom + intersectionOf"
+        },
+        {
+          "question": "QuattroFormaggi SubClassOf VegetarianPizzaEquivalent2",
+          "because": "VegetarianPizzaEquivalent2's definition is kept as Turtle and no formula reads it (allValuesFrom + intersectionOf + unionOf).",
+          "construct": "definition of VegetarianPizzaEquivalent2: allValuesFrom + intersectionOf + unionOf"
+        },
+        {
+          "question": "Rosa SubClassOf CheeseyPizza",
+          "because": "CheeseyPizza's definition is a formula over links between individuals (someValuesFrom). What would make a member of Rosa meet it is said of the class, as SubClassOf restrictions (allValuesFrom + someValuesFrom + unionOf), kept as Turtle: no row stands for the anonymous filler, so the formula has no link to count.",
+          "construct": "someValuesFrom in the subject's SubClassOf, kept as Turtle (the definition of CheeseyPizza is read)"
+        },
+        {
+          "question": "Rosa SubClassOf InterestingPizza",
+          "because": "InterestingPizza's definition is kept as Turtle and no formula reads it (intersectionOf + minCardinality); the tool says: at least 3 of them: counting needs the individuals declared distinct (owl:AllDifferent); OWL does not assume two names are two things, so a reasoner concludes nothing here either.",
+          "construct": "definition of InterestingPizza: intersectionOf + minCardinality"
+        },
+        {
+          "question": "Rosa SubClassOf VegetarianPizza",
+          "because": "VegetarianPizza's definition is kept as Turtle and no formula reads it (complementOf + intersectionOf + someValuesFrom).",
+          "construct": "definition of VegetarianPizza: complementOf + intersectionOf + someValuesFrom"
+        },
+        {
+          "question": "Rosa SubClassOf VegetarianPizzaEquivalent1",
+          "because": "VegetarianPizzaEquivalent1's definition is kept as Turtle and no formula reads it (allValuesFrom + intersectionOf).",
+          "construct": "definition of VegetarianPizzaEquivalent1: allValuesFrom + intersectionOf"
+        },
+        {
+          "question": "Rosa SubClassOf VegetarianPizzaEquivalent2",
+          "because": "VegetarianPizzaEquivalent2's definition is kept as Turtle and no formula reads it (allValuesFrom + intersectionOf + unionOf).",
+          "construct": "definition of VegetarianPizzaEquivalent2: allValuesFrom + intersectionOf + unionOf"
+        },
+        {
+          "question": "Siciliana SubClassOf CheeseyPizza",
+          "because": "CheeseyPizza's definition is a formula over links between individuals (someValuesFrom). What would make a member of Siciliana meet it is said of the class, as SubClassOf restrictions (allValuesFrom + someValuesFrom + unionOf), kept as Turtle: no row stands for the anonymous filler, so the formula has no link to count.",
+          "construct": "someValuesFrom in the subject's SubClassOf, kept as Turtle (the definition of CheeseyPizza is read)"
+        },
+        {
+          "question": "Siciliana SubClassOf InterestingPizza",
+          "because": "InterestingPizza's definition is kept as Turtle and no formula reads it (intersectionOf + minCardinality); the tool says: at least 3 of them: counting needs the individuals declared distinct (owl:AllDifferent); OWL does not assume two names are two things, so a reasoner concludes nothing here either.",
+          "construct": "definition of InterestingPizza: intersectionOf + minCardinality"
+        },
+        {
+          "question": "Siciliana SubClassOf MeatyPizza",
+          "because": "MeatyPizza's definition is a formula over links between individuals (someValuesFrom). What would make a member of Siciliana meet it is said of the class, as SubClassOf restrictions (allValuesFrom + someValuesFrom + unionOf), kept as Turtle: no row stands for the anonymous filler, so the formula has no link to count.",
+          "construct": "someValuesFrom in the subject's SubClassOf, kept as Turtle (the definition of MeatyPizza is read)"
+        },
+        {
+          "question": "Siciliana SubClassOf NonVegetarianPizza",
+          "because": "NonVegetarianPizza's definition is kept as Turtle and no formula reads it (complementOf + intersectionOf).",
+          "construct": "definition of NonVegetarianPizza: complementOf + intersectionOf"
+        },
+        {
+          "question": "SloppyGiuseppe SubClassOf CheeseyPizza",
+          "because": "CheeseyPizza's definition is a formula over links between individuals (someValuesFrom). What would make a member of SloppyGiuseppe meet it is said of the class, as SubClassOf restrictions (allValuesFrom + someValuesFrom + unionOf), kept as Turtle: no row stands for the anonymous filler, so the formula has no link to count.",
+          "construct": "someValuesFrom in the subject's SubClassOf, kept as Turtle (the definition of CheeseyPizza is read)"
+        },
+        {
+          "question": "SloppyGiuseppe SubClassOf InterestingPizza",
+          "because": "InterestingPizza's definition is kept as Turtle and no formula reads it (intersectionOf + minCardinality); the tool says: at least 3 of them: counting needs the individuals declared distinct (owl:AllDifferent); OWL does not assume two names are two things, so a reasoner concludes nothing here either.",
+          "construct": "definition of InterestingPizza: intersectionOf + minCardinality"
+        },
+        {
+          "question": "SloppyGiuseppe SubClassOf MeatyPizza",
+          "because": "MeatyPizza's definition is a formula over links between individuals (someValuesFrom). What would make a member of SloppyGiuseppe meet it is said of the class, as SubClassOf restrictions (allValuesFrom + someValuesFrom + unionOf), kept as Turtle: no row stands for the anonymous filler, so the formula has no link to count.",
+          "construct": "someValuesFrom in the subject's SubClassOf, kept as Turtle (the definition of MeatyPizza is read)"
+        },
+        {
+          "question": "SloppyGiuseppe SubClassOf NonVegetarianPizza",
+          "because": "NonVegetarianPizza's definition is kept as Turtle and no formula reads it (complementOf + intersectionOf).",
+          "construct": "definition of NonVegetarianPizza: complementOf + intersectionOf"
+        },
+        {
+          "question": "SloppyGiuseppe SubClassOf SpicyPizza",
+          "because": "SpicyPizza's definition is a formula over links between individuals (someValuesFrom). What would make a member of SloppyGiuseppe meet it is said of the class, as SubClassOf restrictions (allValuesFrom + someValuesFrom + unionOf), kept as Turtle: no row stands for the anonymous filler, so the formula has no link to count.",
+          "construct": "someValuesFrom in the subject's SubClassOf, kept as Turtle (the definition of SpicyPizza is read)"
+        },
+        {
+          "question": "SloppyGiuseppe SubClassOf SpicyPizzaEquivalent",
+          "because": "SpicyPizzaEquivalent's definition is kept as Turtle and no formula reads it (intersectionOf + someValuesFrom).",
+          "construct": "definition of SpicyPizzaEquivalent: intersectionOf + someValuesFrom"
+        },
+        {
+          "question": "Soho SubClassOf CheeseyPizza",
+          "because": "CheeseyPizza's definition is a formula over links between individuals (someValuesFrom). What would make a member of Soho meet it is said of the class, as SubClassOf restrictions (allValuesFrom + someValuesFrom + unionOf), kept as Turtle: no row stands for the anonymous filler, so the formula has no link to count.",
+          "construct": "someValuesFrom in the subject's SubClassOf, kept as Turtle (the definition of CheeseyPizza is read)"
+        },
+        {
+          "question": "Soho SubClassOf InterestingPizza",
+          "because": "InterestingPizza's definition is kept as Turtle and no formula reads it (intersectionOf + minCardinality); the tool says: at least 3 of them: counting needs the individuals declared distinct (owl:AllDifferent); OWL does not assume two names are two things, so a reasoner concludes nothing here either.",
+          "construct": "definition of InterestingPizza: intersectionOf + minCardinality"
+        },
+        {
+          "question": "Soho SubClassOf VegetarianPizza",
+          "because": "VegetarianPizza's definition is kept as Turtle and no formula reads it (complementOf + intersectionOf + someValuesFrom).",
+          "construct": "definition of VegetarianPizza: complementOf + intersectionOf + someValuesFrom"
+        },
+        {
+          "question": "Soho SubClassOf VegetarianPizzaEquivalent1",
+          "because": "VegetarianPizzaEquivalent1's definition is kept as Turtle and no formula reads it (allValuesFrom + intersectionOf).",
+          "construct": "definition of VegetarianPizzaEquivalent1: allValuesFrom + intersectionOf"
+        },
+        {
+          "question": "Soho SubClassOf VegetarianPizzaEquivalent2",
+          "because": "VegetarianPizzaEquivalent2's definition is kept as Turtle and no formula reads it (allValuesFrom + intersectionOf + unionOf).",
+          "construct": "definition of VegetarianPizzaEquivalent2: allValuesFrom + intersectionOf + unionOf"
+        },
+        {
+          "question": "UnclosedPizza SubClassOf CheeseyPizza",
+          "because": "CheeseyPizza's definition is a formula over links between individuals (someValuesFrom). What would make a member of UnclosedPizza meet it is said of the class, as SubClassOf restrictions (someValuesFrom), kept as Turtle: no row stands for the anonymous filler, so the formula has no link to count.",
+          "construct": "someValuesFrom in the subject's SubClassOf, kept as Turtle (the definition of CheeseyPizza is read)"
+        },
+        {
+          "question": "Veneziana SubClassOf CheeseyPizza",
+          "because": "CheeseyPizza's definition is a formula over links between individuals (someValuesFrom). What would make a member of Veneziana meet it is said of the class, as SubClassOf restrictions (allValuesFrom + hasValue + someValuesFrom + unionOf), kept as Turtle: no row stands for the anonymous filler, so the formula has no link to count.",
+          "construct": "someValuesFrom in the subject's SubClassOf, kept as Turtle (the definition of CheeseyPizza is read)"
+        },
+        {
+          "question": "Veneziana SubClassOf InterestingPizza",
+          "because": "InterestingPizza's definition is kept as Turtle and no formula reads it (intersectionOf + minCardinality); the tool says: at least 3 of them: counting needs the individuals declared distinct (owl:AllDifferent); OWL does not assume two names are two things, so a reasoner concludes nothing here either.",
+          "construct": "definition of InterestingPizza: intersectionOf + minCardinality"
+        },
+        {
+          "question": "Veneziana SubClassOf RealItalianPizza",
+          "because": "RealItalianPizza's definition is a formula over links between individuals (hasValue). What would make a member of Veneziana meet it is said of the class, as SubClassOf restrictions (allValuesFrom + hasValue + someValuesFrom + unionOf), kept as Turtle: no row stands for the anonymous filler, so the formula has no link to count.",
+          "construct": "hasValue in the subject's SubClassOf, kept as Turtle (the definition of RealItalianPizza is read)"
+        },
+        {
+          "question": "Veneziana SubClassOf ThinAndCrispyPizza",
+          "because": "ThinAndCrispyPizza's definition is kept as Turtle and no formula reads it (allValuesFrom + intersectionOf).",
+          "construct": "definition of ThinAndCrispyPizza: allValuesFrom + intersectionOf"
+        },
+        {
+          "question": "Veneziana SubClassOf VegetarianPizza",
+          "because": "VegetarianPizza's definition is kept as Turtle and no formula reads it (complementOf + intersectionOf + someValuesFrom).",
+          "construct": "definition of VegetarianPizza: complementOf + intersectionOf + someValuesFrom"
+        },
+        {
+          "question": "Veneziana SubClassOf VegetarianPizzaEquivalent1",
+          "because": "VegetarianPizzaEquivalent1's definition is kept as Turtle and no formula reads it (allValuesFrom + intersectionOf).",
+          "construct": "definition of VegetarianPizzaEquivalent1: allValuesFrom + intersectionOf"
+        },
+        {
+          "question": "Veneziana SubClassOf VegetarianPizzaEquivalent2",
+          "because": "VegetarianPizzaEquivalent2's definition is kept as Turtle and no formula reads it (allValuesFrom + intersectionOf + unionOf).",
+          "construct": "definition of VegetarianPizzaEquivalent2: allValuesFrom + intersectionOf + unionOf"
+        }
+      ]
+    },
+    "topping_classifications": {
+      "questions": 192,
+      "entailed_by_hermit": 58,
+      "not_entailed_by_hermit": 134,
+      "concluded_by_rulebook": 13,
+      "concluded_and_entailed": 13,
+      "entailed_but_not_known_to_rulebook": 45,
+      "concluded_but_not_entailed_UNSOUND": [],
+      "same_answer_as_hermit": 147,
+      "not_known": [
+        {
+          "question": "CheeseTopping SubClassOf VegetarianTopping",
+          "because": "VegetarianTopping's definition is kept as Turtle and no formula reads it (intersectionOf + unionOf).",
+          "construct": "definition of VegetarianTopping: intersectionOf + unionOf"
+        },
+        {
+          "question": "FruitTopping SubClassOf VegetarianTopping",
+          "because": "VegetarianTopping's definition is kept as Turtle and no formula reads it (intersectionOf + unionOf).",
+          "construct": "definition of VegetarianTopping: intersectionOf + unionOf"
+        },
+        {
+          "question": "HerbSpiceTopping SubClassOf VegetarianTopping",
+          "because": "VegetarianTopping's definition is kept as Turtle and no formula reads it (intersectionOf + unionOf).",
+          "construct": "definition of VegetarianTopping: intersectionOf + unionOf"
+        },
+        {
+          "question": "NutTopping SubClassOf VegetarianTopping",
+          "because": "VegetarianTopping's definition is kept as Turtle and no formula reads it (intersectionOf + unionOf).",
+          "construct": "definition of VegetarianTopping: intersectionOf + unionOf"
+        },
+        {
+          "question": "SauceTopping SubClassOf VegetarianTopping",
+          "because": "VegetarianTopping's definition is kept as Turtle and no formula reads it (intersectionOf + unionOf).",
+          "construct": "definition of VegetarianTopping: intersectionOf + unionOf"
+        },
+        {
+          "question": "VegetableTopping SubClassOf VegetarianTopping",
+          "because": "VegetarianTopping's definition is kept as Turtle and no formula reads it (intersectionOf + unionOf).",
+          "construct": "definition of VegetarianTopping: intersectionOf + unionOf"
+        },
+        {
+          "question": "CheeseyVegetableTopping SubClassOf VegetarianTopping",
+          "because": "CheeseyVegetableTopping is unsatisfiable, so it is under every class. The rulebook flags the contradiction on its prototype (CheeseTopping, VegetableTopping) and concludes no class from a contradiction.",
+          "construct": "unsatisfiable subject (contradiction flagged)"
+        },
+        {
+          "question": "CheeseyVegetableTopping SubClassOf SpicyTopping",
+          "because": "CheeseyVegetableTopping is unsatisfiable, so it is under every class. The rulebook flags the contradiction on its prototype (CheeseTopping, VegetableTopping) and concludes no class from a contradiction.",
+          "construct": "unsatisfiable subject (contradiction flagged)"
+        },
+        {
+          "question": "CheeseyVegetableTopping SubClassOf MeatTopping",
+          "because": "CheeseyVegetableTopping is unsatisfiable, so it is under every class. The rulebook flags the contradiction on its prototype (CheeseTopping, VegetableTopping) and concludes no class from a contradiction.",
+          "construct": "unsatisfiable subject (contradiction flagged)"
+        },
+        {
+          "question": "FourCheesesTopping SubClassOf VegetarianTopping",
+          "because": "VegetarianTopping's definition is kept as Turtle and no formula reads it (intersectionOf + unionOf).",
+          "construct": "definition of VegetarianTopping: intersectionOf + unionOf"
+        },
+        {
+          "question": "GoatsCheeseTopping SubClassOf VegetarianTopping",
+          "because": "VegetarianTopping's definition is kept as Turtle and no formula reads it (intersectionOf + unionOf).",
+          "construct": "definition of VegetarianTopping: intersectionOf + unionOf"
+        },
+        {
+          "question": "GorgonzolaTopping SubClassOf VegetarianTopping",
+          "because": "VegetarianTopping's definition is kept as Turtle and no formula reads it (intersectionOf + unionOf).",
+          "construct": "definition of VegetarianTopping: intersectionOf + unionOf"
+        },
+        {
+          "question": "MozzarellaTopping SubClassOf VegetarianTopping",
+          "because": "VegetarianTopping's definition is kept as Turtle and no formula reads it (intersectionOf + unionOf).",
+          "construct": "definition of VegetarianTopping: intersectionOf + unionOf"
+        },
+        {
+          "question": "ParmesanTopping SubClassOf VegetarianTopping",
+          "because": "VegetarianTopping's definition is kept as Turtle and no formula reads it (intersectionOf + unionOf).",
+          "construct": "definition of VegetarianTopping: intersectionOf + unionOf"
+        },
+        {
+          "question": "SultanaTopping SubClassOf VegetarianTopping",
+          "because": "VegetarianTopping's definition is kept as Turtle and no formula reads it (intersectionOf + unionOf).",
+          "construct": "definition of VegetarianTopping: intersectionOf + unionOf"
+        },
+        {
+          "question": "CajunSpiceTopping SubClassOf VegetarianTopping",
+          "because": "VegetarianTopping's definition is kept as Turtle and no formula reads it (intersectionOf + unionOf).",
+          "construct": "definition of VegetarianTopping: intersectionOf + unionOf"
+        },
+        {
+          "question": "CajunSpiceTopping SubClassOf SpicyTopping",
+          "because": "SpicyTopping's definition is a formula over links between individuals (someValuesFrom). What would make a member of CajunSpiceTopping meet it is said of the class, as SubClassOf restrictions (someValuesFrom), kept as Turtle: no row stands for the anonymous filler, so the formula has no link to count.",
+          "construct": "someValuesFrom in the subject's SubClassOf, kept as Turtle (the definition of SpicyTopping is read)"
+        },
+        {
+          "question": "RosemaryTopping SubClassOf VegetarianTopping",
+          "because": "VegetarianTopping's definition is kept as Turtle and no formula reads it (intersectionOf + unionOf).",
+          "construct": "definition of VegetarianTopping: intersectionOf + unionOf"
+        },
+        {
+          "question": "HotSpicedBeefTopping SubClassOf SpicyTopping",
+          "because": "SpicyTopping's definition is a formula over links between individuals (someValuesFrom). What would make a member of HotSpicedBeefTopping meet it is said of the class, as SubClassOf restrictions (someValuesFrom), kept as Turtle: no row stands for the anonymous filler, so the formula has no link to count.",
+          "construct": "someValuesFrom in the subject's SubClassOf, kept as Turtle (the definition of SpicyTopping is read)"
+        },
+        {
+          "question": "PineKernels SubClassOf VegetarianTopping",
+          "because": "VegetarianTopping's definition is kept as Turtle and no formula reads it (intersectionOf + unionOf).",
+          "construct": "definition of VegetarianTopping: intersectionOf + unionOf"
+        },
+        {
+          "question": "TobascoPepperSauce SubClassOf VegetarianTopping",
+          "because": "VegetarianTopping's definition is kept as Turtle and no formula reads it (intersectionOf + unionOf).",
+          "construct": "definition of VegetarianTopping: intersectionOf + unionOf"
+        },
+        {
+          "question": "TobascoPepperSauce SubClassOf SpicyTopping",
+          "because": "SpicyTopping's definition is a formula over links between individuals (someValuesFrom). What would make a member of TobascoPepperSauce meet it is said of the class, as SubClassOf restrictions (someValuesFrom), kept as Turtle: no row stands for the anonymous filler, so the formula has no link to count.",
+          "construct": "someValuesFrom in the subject's SubClassOf, kept as Turtle (the definition of SpicyTopping is read)"
+        },
+        {
+          "question": "ArtichokeTopping SubClassOf VegetarianTopping",
+          "because": "VegetarianTopping's definition is kept as Turtle and no formula reads it (intersectionOf + unionOf).",
+          "construct": "definition of VegetarianTopping: intersectionOf + unionOf"
+        },
+        {
+          "question": "AsparagusTopping SubClassOf VegetarianTopping",
+          "because": "VegetarianTopping's definition is kept as Turtle and no formula reads it (intersectionOf + unionOf).",
+          "construct": "definition of VegetarianTopping: intersectionOf + unionOf"
+        },
+        {
+          "question": "CaperTopping SubClassOf VegetarianTopping",
+          "because": "VegetarianTopping's definition is kept as Turtle and no formula reads it (intersectionOf + unionOf).",
+          "construct": "definition of VegetarianTopping: intersectionOf + unionOf"
+        },
+        {
+          "question": "GarlicTopping SubClassOf VegetarianTopping",
+          "because": "VegetarianTopping's definition is kept as Turtle and no formula reads it (intersectionOf + unionOf).",
+          "construct": "definition of VegetarianTopping: intersectionOf + unionOf"
+        },
+        {
+          "question": "LeekTopping SubClassOf VegetarianTopping",
+          "because": "VegetarianTopping's definition is kept as Turtle and no formula reads it (intersectionOf + unionOf).",
+          "construct": "definition of VegetarianTopping: intersectionOf + unionOf"
+        },
+        {
+          "question": "MushroomTopping SubClassOf VegetarianTopping",
+          "because": "VegetarianTopping's definition is kept as Turtle and no formula reads it (intersectionOf + unionOf).",
+          "construct": "definition of VegetarianTopping: intersectionOf + unionOf"
+        },
+        {
+          "question": "OliveTopping SubClassOf VegetarianTopping",
+          "because": "VegetarianTopping's definition is kept as Turtle and no formula reads it (intersectionOf + unionOf).",
+          "construct": "definition of VegetarianTopping: intersectionOf + unionOf"
+        },
+        {
+          "question": "OnionTopping SubClassOf VegetarianTopping",
+          "because": "VegetarianTopping's definition is kept as Turtle and no formula reads it (intersectionOf + unionOf).",
+          "construct": "definition of VegetarianTopping: intersectionOf + unionOf"
+        },
+        {
+          "question": "PepperTopping SubClassOf VegetarianTopping",
+          "because": "VegetarianTopping's definition is kept as Turtle and no formula reads it (intersectionOf + unionOf).",
+          "construct": "definition of VegetarianTopping: intersectionOf + unionOf"
+        },
+        {
+          "question": "PetitPoisTopping SubClassOf VegetarianTopping",
+          "because": "VegetarianTopping's definition is kept as Turtle and no formula reads it (intersectionOf + unionOf).",
+          "construct": "definition of VegetarianTopping: intersectionOf + unionOf"
+        },
+        {
+          "question": "RocketTopping SubClassOf VegetarianTopping",
+          "because": "VegetarianTopping's definition is kept as Turtle and no formula reads it (intersectionOf + unionOf).",
+          "construct": "definition of VegetarianTopping: intersectionOf + unionOf"
+        },
+        {
+          "question": "SpinachTopping SubClassOf VegetarianTopping",
+          "because": "VegetarianTopping's definition is kept as Turtle and no formula reads it (intersectionOf + unionOf).",
+          "construct": "definition of VegetarianTopping: intersectionOf + unionOf"
+        },
+        {
+          "question": "TomatoTopping SubClassOf VegetarianTopping",
+          "because": "VegetarianTopping's definition is kept as Turtle and no formula reads it (intersectionOf + unionOf).",
+          "construct": "definition of VegetarianTopping: intersectionOf + unionOf"
+        },
+        {
+          "question": "RedOnionTopping SubClassOf VegetarianTopping",
+          "because": "VegetarianTopping's definition is kept as Turtle and no formula reads it (intersectionOf + unionOf).",
+          "construct": "definition of VegetarianTopping: intersectionOf + unionOf"
+        },
+        {
+          "question": "GreenPepperTopping SubClassOf VegetarianTopping",
+          "because": "VegetarianTopping's definition is kept as Turtle and no formula reads it (intersectionOf + unionOf).",
+          "construct": "definition of VegetarianTopping: intersectionOf + unionOf"
+        },
+        {
+          "question": "JalapenoPepperTopping SubClassOf VegetarianTopping",
+          "because": "VegetarianTopping's definition is kept as Turtle and no formula reads it (intersectionOf + unionOf).",
+          "construct": "definition of VegetarianTopping: intersectionOf + unionOf"
+        },
+        {
+          "question": "JalapenoPepperTopping SubClassOf SpicyTopping",
+          "because": "SpicyTopping's definition is a formula over links between individuals (someValuesFrom). What would make a member of JalapenoPepperTopping meet it is said of the class, as SubClassOf restrictions (someValuesFrom), kept as Turtle: no row stands for the anonymous filler, so the formula has no link to count.",
+          "construct": "someValuesFrom in the subject's SubClassOf, kept as Turtle (the definition of SpicyTopping is read)"
+        },
+        {
+          "question": "PeperonataTopping SubClassOf VegetarianTopping",
+          "because": "VegetarianTopping's definition is kept as Turtle and no formula reads it (intersectionOf + unionOf).",
+          "construct": "definition of VegetarianTopping: intersectionOf + unionOf"
+        },
+        {
+          "question": "SweetPepperTopping SubClassOf VegetarianTopping",
+          "because": "VegetarianTopping's definition is kept as Turtle and no formula reads it (intersectionOf + unionOf).",
+          "construct": "definition of VegetarianTopping: intersectionOf + unionOf"
+        },
+        {
+          "question": "SlicedTomatoTopping SubClassOf VegetarianTopping",
+          "because": "VegetarianTopping's definition is kept as Turtle and no formula reads it (intersectionOf + unionOf).",
+          "construct": "definition of VegetarianTopping: intersectionOf + unionOf"
+        },
+        {
+          "question": "SundriedTomatoTopping SubClassOf VegetarianTopping",
+          "because": "VegetarianTopping's definition is kept as Turtle and no formula reads it (intersectionOf + unionOf).",
+          "construct": "definition of VegetarianTopping: intersectionOf + unionOf"
+        },
+        {
+          "question": "HotGreenPepperTopping SubClassOf VegetarianTopping",
+          "because": "VegetarianTopping's definition is kept as Turtle and no formula reads it (intersectionOf + unionOf).",
+          "construct": "definition of VegetarianTopping: intersectionOf + unionOf"
+        },
+        {
+          "question": "HotGreenPepperTopping SubClassOf SpicyTopping",
+          "because": "SpicyTopping's definition is a formula over links between individuals (someValuesFrom). What would make a member of HotGreenPepperTopping meet it is said of the class, as SubClassOf restrictions (someValuesFrom), kept as Turtle: no row stands for the anonymous filler, so the formula has no link to count.",
+          "construct": "someValuesFrom in the subject's SubClassOf, kept as Turtle (the definition of SpicyTopping is read)"
+        }
+      ]
+    },
+    "every_ordered_pair_of_named_classes": {
+      "questions": 9702,
+      "entailed_by_hermit": 696,
+      "not_entailed_by_hermit": 9006,
+      "concluded_by_rulebook": 327,
+      "concluded_and_entailed": 327,
+      "entailed_but_not_known_to_rulebook": 369,
+      "concluded_but_not_entailed_UNSOUND": [],
+      "same_answer_as_hermit": 9333,
+      "not_known": [
+        "American SubClassOf CheeseyPizza",
+        "American SubClassOf InterestingPizza",
+        "American SubClassOf MeatyPizza",
+        "American SubClassOf NonVegetarianPizza",
+        "AmericanHot SubClassOf CheeseyPizza",
+        "AmericanHot SubClassOf InterestingPizza",
+        "AmericanHot SubClassOf MeatyPizza",
+        "AmericanHot SubClassOf NonVegetarianPizza",
+        "AmericanHot SubClassOf SpicyPizza",
+        "AmericanHot SubClassOf SpicyPizzaEquivalent",
+        "ArtichokeTopping SubClassOf VegetarianTopping",
+        "AsparagusTopping SubClassOf VegetarianTopping",
+        "Cajun SubClassOf CheeseyPizza",
+        "Cajun SubClassOf InterestingPizza",
+        "Cajun SubClassOf NonVegetarianPizza",
+        "Cajun SubClassOf SpicyPizza",
+        "Cajun SubClassOf SpicyPizzaEquivalent",
+        "CajunSpiceTopping SubClassOf SpicyTopping",
+        "CajunSpiceTopping SubClassOf VegetarianTopping",
+        "CaperTopping SubClassOf VegetarianTopping",
+        "Capricciosa SubClassOf CheeseyPizza",
+        "Capricciosa SubClassOf InterestingPizza",
+        "Capricciosa SubClassOf MeatyPizza",
+        "Capricciosa SubClassOf NonVegetarianPizza",
+        "Caprina SubClassOf CheeseyPizza",
+        "Caprina SubClassOf InterestingPizza",
+        "Caprina SubClassOf VegetarianPizza",
+        "Caprina SubClassOf VegetarianPizzaEquivalent1",
+        "Caprina SubClassOf VegetarianPizzaEquivalent2",
+        "CheeseTopping SubClassOf VegetarianTopping",
+        "CheeseyVegetableTopping SubClassOf American",
+        "CheeseyVegetableTopping SubClassOf AmericanHot",
+        "CheeseyVegetableTopping SubClassOf AnchoviesTopping",
+        "CheeseyVegetableTopping SubClassOf ArtichokeTopping",
+        "CheeseyVegetableTopping SubClassOf AsparagusTopping",
+        "CheeseyVegetableTopping SubClassOf Cajun",
+        "CheeseyVegetableTopping SubClassOf CajunSpiceTopping",
+        "CheeseyVegetableTopping SubClassOf CaperTopping",
+        "CheeseyVegetableTopping SubClassOf Capricciosa",
+        "CheeseyVegetableTopping SubClassOf Caprina",
+        "CheeseyVegetableTopping SubClassOf CheeseyPizza",
+        "CheeseyVegetableTopping SubClassOf ChickenTopping",
+        "CheeseyVegetableTopping SubClassOf Country",
+        "CheeseyVegetableTopping SubClassOf DeepPanBase",
+        "CheeseyVegetableTopping SubClassOf Fiorentina",
+        "CheeseyVegetableTopping SubClassOf FishTopping",
+        "CheeseyVegetableTopping SubClassOf FourCheesesTopping",
+        "CheeseyVegetableTopping SubClassOf FourSeasons",
+        "CheeseyVegetableTopping SubClassOf FruitTopping",
+        "CheeseyVegetableTopping SubClassOf FruttiDiMare",
+        "CheeseyVegetableTopping SubClassOf GarlicTopping",
+        "CheeseyVegetableTopping SubClassOf Giardiniera",
+        "CheeseyVegetableTopping SubClassOf GoatsCheeseTopping",
+        "CheeseyVegetableTopping SubClassOf GorgonzolaTopping",
+        "CheeseyVegetableTopping SubClassOf GreenPepperTopping",
+        "CheeseyVegetableTopping SubClassOf HamTopping",
+        "CheeseyVegetableTopping SubClassOf HerbSpiceTopping",
+        "CheeseyVegetableTopping SubClassOf Hot",
+        "CheeseyVegetableTopping SubClassOf HotGreenPepperTopping",
+        "CheeseyVegetableTopping SubClassOf HotSpicedBeefTopping",
+        "CheeseyVegetableTopping SubClassOf IceCream",
+        "CheeseyVegetableTopping SubClassOf InterestingPizza",
+        "CheeseyVegetableTopping SubClassOf JalapenoPepperTopping",
+        "CheeseyVegetableTopping SubClassOf LaReine",
+        "CheeseyVegetableTopping SubClassOf LeekTopping",
+        "CheeseyVegetableTopping SubClassOf Margherita",
+        "CheeseyVegetableTopping SubClassOf MeatTopping",
+        "CheeseyVegetableTopping SubClassOf MeatyPizza",
+        "CheeseyVegetableTopping SubClassOf Medium",
+        "CheeseyVegetableTopping SubClassOf Mild",
+        "CheeseyVegetableTopping SubClassOf MixedSeafoodTopping",
+        "CheeseyVegetableTopping SubClassOf MozzarellaTopping",
+        "CheeseyVegetableTopping SubClassOf Mushroom",
+        "CheeseyVegetableTopping SubClassOf MushroomTopping",
+        "CheeseyVegetableTopping SubClassOf NamedPizza",
+        "CheeseyVegetableTopping SubClassOf Napoletana",
+        "CheeseyVegetableTopping SubClassOf NonVegetarianPizza",
+        "CheeseyVegetableTopping SubClassOf NutTopping",
+        "CheeseyVegetableTopping SubClassOf OliveTopping",
+        "CheeseyVegetableTopping SubClassOf OnionTopping",
+        "CheeseyVegetableTopping SubClassOf ParmaHamTopping",
+        "CheeseyVegetableTopping SubClassOf Parmense",
+        "CheeseyVegetableTopping SubClassOf ParmesanTopping",
+        "CheeseyVegetableTopping SubClassOf PeperonataTopping",
+        "CheeseyVegetableTopping SubClassOf PeperoniSausageTopping",
+        "CheeseyVegetableTopping SubClassOf PepperTopping",
+        "CheeseyVegetableTopping SubClassOf PetitPoisTopping",
+        "CheeseyVegetableTopping SubClassOf PineKernels",
+        "CheeseyVegetableTopping SubClassOf Pizza",
+        "CheeseyVegetableTopping SubClassOf PizzaBase",
+        "CheeseyVegetableTopping SubClassOf PolloAdAstra",
+        "CheeseyVegetableTopping SubClassOf PrawnsTopping",
+        "CheeseyVegetableTopping SubClassOf PrinceCarlo",
+        "CheeseyVegetableTopping SubClassOf QuattroFormaggi",
+        "CheeseyVegetableTopping SubClassOf RealItalianPizza",
+        "CheeseyVegetableTopping SubClassOf RedOnionTopping",
+        "CheeseyVegetableTopping SubClassOf RocketTopping",
+        "CheeseyVegetableTopping SubClassOf Rosa",
+        "CheeseyVegetableTopping SubClassOf RosemaryTopping",
+        "CheeseyVegetableTopping SubClassOf SauceTopping",
+        "CheeseyVegetableTopping SubClassOf Siciliana",
+        "CheeseyVegetableTopping SubClassOf SlicedTomatoTopping",
+        "CheeseyVegetableTopping SubClassOf SloppyGiuseppe",
+        "CheeseyVegetableTopping SubClassOf Soho",
+        "CheeseyVegetableTopping SubClassOf Spiciness",
+        "CheeseyVegetableTopping SubClassOf SpicyPizza",
+        "CheeseyVegetableTopping SubClassOf SpicyPizzaEquivalent",
+        "CheeseyVegetableTopping SubClassOf SpicyTopping",
+        "CheeseyVegetableTopping SubClassOf SpinachTopping",
+        "CheeseyVegetableTopping SubClassOf SultanaTopping",
+        "CheeseyVegetableTopping SubClassOf SundriedTomatoTopping",
+        "CheeseyVegetableTopping SubClassOf SweetPepperTopping",
+        "CheeseyVegetableTopping SubClassOf ThinAndCrispyBase",
+        "CheeseyVegetableTopping SubClassOf ThinAndCrispyPizza",
+        "CheeseyVegetableTopping SubClassOf TobascoPepperSauce",
+        "CheeseyVegetableTopping SubClassOf TomatoTopping",
+        "CheeseyVegetableTopping SubClassOf UnclosedPizza",
+        "CheeseyVegetableTopping SubClassOf ValuePartition",
+        "CheeseyVegetableTopping SubClassOf VegetarianPizza",
+        "CheeseyVegetableTopping SubClassOf VegetarianPizzaEquivalent1",
+        "CheeseyVegetableTopping SubClassOf VegetarianPizzaEquivalent2",
+        "CheeseyVegetableTopping SubClassOf VegetarianTopping",
+        "CheeseyVegetableTopping SubClassOf Veneziana",
+        "Country SubClassOf DomainConcept",
+        "Fiorentina SubClassOf CheeseyPizza",
+        "Fiorentina SubClassOf InterestingPizza",
+        "Fiorentina SubClassOf VegetarianPizza",
+        "Fiorentina SubClassOf VegetarianPizzaEquivalent1",
+        "Fiorentina SubClassOf VegetarianPizzaEquivalent2",
+        "FourCheesesTopping SubClassOf VegetarianTopping",
+        "FourSeasons SubClassOf CheeseyPizza",
+        "FourSeasons SubClassOf InterestingPizza",
+        "FourSeasons SubClassOf MeatyPizza",
+        "FourSeasons SubClassOf NonVegetarianPizza",
+        "FruitTopping SubClassOf VegetarianTopping",
+        "FruttiDiMare SubClassOf InterestingPizza",
+        "FruttiDiMare SubClassOf NonVegetarianPizza",
+        "GarlicTopping SubClassOf VegetarianTopping",
+        "Giardiniera SubClassOf CheeseyPizza",
+        "Giardiniera SubClassOf InterestingPizza",
+        "Giardiniera SubClassOf VegetarianPizza",
+        "Giardiniera SubClassOf VegetarianPizzaEquivalent1",
+        "Giardiniera SubClassOf VegetarianPizzaEquivalent2",
+        "GoatsCheeseTopping SubClassOf VegetarianTopping",
+        "GorgonzolaTopping SubClassOf VegetarianTopping",
+        "GreenPepperTopping SubClassOf VegetarianTopping",
+        "HerbSpiceTopping SubClassOf VegetarianTopping",
+        "HotGreenPepperTopping SubClassOf SpicyTopping",
+        "HotGreenPepperTopping SubClassOf VegetarianTopping",
+        "HotSpicedBeefTopping SubClassOf SpicyTopping",
+        "IceCream SubClassOf American",
+        "IceCream SubClassOf AmericanHot",
+        "IceCream SubClassOf AnchoviesTopping",
+        "IceCream SubClassOf ArtichokeTopping",
+        "IceCream SubClassOf AsparagusTopping",
+        "IceCream SubClassOf Cajun",
+        "IceCream SubClassOf CajunSpiceTopping",
+        "IceCream SubClassOf CaperTopping",
+        "IceCream SubClassOf Capricciosa",
+        "IceCream SubClassOf Caprina",
+        "IceCream SubClassOf CheeseTopping",
+        "IceCream SubClassOf CheeseyPizza",
+        "IceCream SubClassOf CheeseyVegetableTopping",
+        "IceCream SubClassOf ChickenTopping",
+        "IceCream SubClassOf Country",
+        "IceCream SubClassOf DeepPanBase",
+        "IceCream SubClassOf Fiorentina",
+        "IceCream SubClassOf FishTopping",
+        "IceCream SubClassOf FourCheesesTopping",
+        "IceCream SubClassOf FourSeasons",
+        "IceCream SubClassOf FruitTopping",
+        "IceCream SubClassOf FruttiDiMare",
+        "IceCream SubClassOf GarlicTopping",
+        "IceCream SubClassOf Giardiniera",
+        "IceCream SubClassOf GoatsCheeseTopping",
+        "IceCream SubClassOf GorgonzolaTopping",
+        "IceCream SubClassOf GreenPepperTopping",
+        "IceCream SubClassOf HamTopping",
+        "IceCream SubClassOf HerbSpiceTopping",
+        "IceCream SubClassOf Hot",
+        "IceCream SubClassOf HotGreenPepperTopping",
+        "IceCream SubClassOf HotSpicedBeefTopping",
+        "IceCream SubClassOf InterestingPizza",
+        "IceCream SubClassOf JalapenoPepperTopping",
+        "IceCream SubClassOf LaReine",
+        "IceCream SubClassOf LeekTopping",
+        "IceCream SubClassOf Margherita",
+        "IceCream SubClassOf MeatTopping",
+        "IceCream SubClassOf MeatyPizza",
+        "IceCream SubClassOf Medium",
+        "IceCream SubClassOf Mild",
+        "IceCream SubClassOf MixedSeafoodTopping",
+        "IceCream SubClassOf MozzarellaTopping",
+        "IceCream SubClassOf Mushroom",
+        "IceCream SubClassOf MushroomTopping",
+        "IceCream SubClassOf NamedPizza",
+        "IceCream SubClassOf Napoletana",
+        "IceCream SubClassOf NonVegetarianPizza",
+        "IceCream SubClassOf NutTopping",
+        "IceCream SubClassOf OliveTopping",
+        "IceCream SubClassOf OnionTopping",
+        "IceCream SubClassOf ParmaHamTopping",
+        "IceCream SubClassOf Parmense",
+        "IceCream SubClassOf ParmesanTopping",
+        "IceCream SubClassOf PeperonataTopping",
+        "IceCream SubClassOf PeperoniSausageTopping",
+        "IceCream SubClassOf PepperTopping",
+        "IceCream SubClassOf PetitPoisTopping",
+        "IceCream SubClassOf PineKernels",
+        "IceCream SubClassOf Pizza",
+        "IceCream SubClassOf PizzaBase",
+        "IceCream SubClassOf PizzaTopping",
+        "IceCream SubClassOf PolloAdAstra",
+        "IceCream SubClassOf PrawnsTopping",
+        "IceCream SubClassOf PrinceCarlo",
+        "IceCream SubClassOf QuattroFormaggi",
+        "IceCream SubClassOf RealItalianPizza",
+        "IceCream SubClassOf RedOnionTopping",
+        "IceCream SubClassOf RocketTopping",
+        "IceCream SubClassOf Rosa",
+        "IceCream SubClassOf RosemaryTopping",
+        "IceCream SubClassOf SauceTopping",
+        "IceCream SubClassOf Siciliana",
+        "IceCream SubClassOf SlicedTomatoTopping",
+        "IceCream SubClassOf SloppyGiuseppe",
+        "IceCream SubClassOf Soho",
+        "IceCream SubClassOf Spiciness",
+        "IceCream SubClassOf SpicyPizza",
+        "IceCream SubClassOf SpicyPizzaEquivalent",
+        "IceCream SubClassOf SpicyTopping",
+        "IceCream SubClassOf SpinachTopping",
+        "IceCream SubClassOf SultanaTopping",
+        "IceCream SubClassOf SundriedTomatoTopping",
+        "IceCream SubClassOf SweetPepperTopping",
+        "IceCream SubClassOf ThinAndCrispyBase",
+        "IceCream SubClassOf ThinAndCrispyPizza",
+        "IceCream SubClassOf TobascoPepperSauce",
+        "IceCream SubClassOf TomatoTopping",
+        "IceCream SubClassOf UnclosedPizza",
+        "IceCream SubClassOf ValuePartition",
+        "IceCream SubClassOf VegetableTopping",
+        "IceCream SubClassOf VegetarianPizza",
+        "IceCream SubClassOf VegetarianPizzaEquivalent1",
+        "IceCream SubClassOf VegetarianPizzaEquivalent2",
+        "IceCream SubClassOf VegetarianTopping",
+        "IceCream SubClassOf Veneziana",
+        "InterestingPizza SubClassOf DomainConcept",
+        "InterestingPizza SubClassOf Food",
+        "InterestingPizza SubClassOf Pizza",
+        "JalapenoPepperTopping SubClassOf SpicyTopping",
+        "JalapenoPepperTopping SubClassOf VegetarianTopping",
+        "LaReine SubClassOf CheeseyPizza",
+        "LaReine SubClassOf InterestingPizza",
+        "LaReine SubClassOf MeatyPizza",
+        "LaReine SubClassOf NonVegetarianPizza",
+        "LeekTopping SubClassOf VegetarianTopping",
+        "Margherita SubClassOf CheeseyPizza",
+        "Margherita SubClassOf VegetarianPizza",
+        "Margherita SubClassOf VegetarianPizzaEquivalent1",
+        "Margherita SubClassOf VegetarianPizzaEquivalent2",
+        "MeatyPizza SubClassOf NonVegetarianPizza",
+        "MozzarellaTopping SubClassOf VegetarianTopping",
+        "Mushroom SubClassOf CheeseyPizza",
+        "Mushroom SubClassOf InterestingPizza",
+        "Mushroom SubClassOf VegetarianPizza",
+        "Mushroom SubClassOf VegetarianPizzaEquivalent1",
+        "Mushroom SubClassOf VegetarianPizzaEquivalent2",
+        "MushroomTopping SubClassOf VegetarianTopping",
+        "Napoletana SubClassOf CheeseyPizza",
+        "Napoletana SubClassOf InterestingPizza",
+        "Napoletana SubClassOf NonVegetarianPizza",
+        "Napoletana SubClassOf RealItalianPizza",
+        "Napoletana SubClassOf ThinAndCrispyPizza",
+        "NonVegetarianPizza SubClassOf DomainConcept",
+        "NonVegetarianPizza SubClassOf Food",
+        "NonVegetarianPizza SubClassOf Pizza",
+        "NutTopping SubClassOf VegetarianTopping",
+        "OliveTopping SubClassOf VegetarianTopping",
+        "OnionTopping SubClassOf VegetarianTopping",
+        "Parmense SubClassOf CheeseyPizza",
+        "Parmense SubClassOf InterestingPizza",
+        "Parmense SubClassOf MeatyPizza",
+        "Parmense SubClassOf NonVegetarianPizza",
+        "ParmesanTopping SubClassOf VegetarianTopping",
+        "PeperonataTopping SubClassOf VegetarianTopping",
+        "PepperTopping SubClassOf VegetarianTopping",
+        "PetitPoisTopping SubClassOf VegetarianTopping",
+        "PineKernels SubClassOf VegetarianTopping",
+        "PolloAdAstra SubClassOf CheeseyPizza",
+        "PolloAdAstra SubClassOf InterestingPizza",
+        "PolloAdAstra SubClassOf MeatyPizza",
+        "PolloAdAstra SubClassOf NonVegetarianPizza",
+        "PolloAdAstra SubClassOf SpicyPizza",
+        "PolloAdAstra SubClassOf SpicyPizzaEquivalent",
+        "PrinceCarlo SubClassOf CheeseyPizza",
+        "PrinceCarlo SubClassOf InterestingPizza",
+        "PrinceCarlo SubClassOf VegetarianPizza",
+        "PrinceCarlo SubClassOf VegetarianPizzaEquivalent1",
+        "PrinceCarlo SubClassOf VegetarianPizzaEquivalent2",
+        "QuattroFormaggi SubClassOf CheeseyPizza",
+        "QuattroFormaggi SubClassOf VegetarianPizza",
+        "QuattroFormaggi SubClassOf VegetarianPizzaEquivalent1",
+        "QuattroFormaggi SubClassOf VegetarianPizzaEquivalent2",
+        "RealItalianPizza SubClassOf ThinAndCrispyPizza",
+        "RedOnionTopping SubClassOf VegetarianTopping",
+        "RocketTopping SubClassOf VegetarianTopping",
+        "Rosa SubClassOf CheeseyPizza",
+        "Rosa SubClassOf InterestingPizza",
+        "Rosa SubClassOf VegetarianPizza",
+        "Rosa SubClassOf VegetarianPizzaEquivalent1",
+        "Rosa SubClassOf VegetarianPizzaEquivalent2",
+        "RosemaryTopping SubClassOf VegetarianTopping",
+        "SauceTopping SubClassOf VegetarianTopping",
+        "Siciliana SubClassOf CheeseyPizza",
+        "Siciliana SubClassOf InterestingPizza",
+        "Siciliana SubClassOf MeatyPizza",
+        "Siciliana SubClassOf NonVegetarianPizza",
+        "SlicedTomatoTopping SubClassOf VegetarianTopping",
+        "SloppyGiuseppe SubClassOf CheeseyPizza",
+        "SloppyGiuseppe SubClassOf InterestingPizza",
+        "SloppyGiuseppe SubClassOf MeatyPizza",
+        "SloppyGiuseppe SubClassOf NonVegetarianPizza",
+        "SloppyGiuseppe SubClassOf SpicyPizza",
+        "SloppyGiuseppe SubClassOf SpicyPizzaEquivalent",
+        "Soho SubClassOf CheeseyPizza",
+        "Soho SubClassOf InterestingPizza",
+        "Soho SubClassOf VegetarianPizza",
+        "Soho SubClassOf VegetarianPizzaEquivalent1",
+        "Soho SubClassOf VegetarianPizzaEquivalent2",
+        "SpicyPizza SubClassOf SpicyPizzaEquivalent",
+        "SpicyPizzaEquivalent SubClassOf DomainConcept",
+        "SpicyPizzaEquivalent SubClassOf Food",
+        "SpicyPizzaEquivalent SubClassOf Pizza",
+        "SpicyPizzaEquivalent SubClassOf SpicyPizza",
+        "SpinachTopping SubClassOf VegetarianTopping",
+        "SultanaTopping SubClassOf VegetarianTopping",
+        "SundriedTomatoTopping SubClassOf VegetarianTopping",
+        "SweetPepperTopping SubClassOf VegetarianTopping",
+        "ThinAndCrispyPizza SubClassOf DomainConcept",
+        "ThinAndCrispyPizza SubClassOf Food",
+        "ThinAndCrispyPizza SubClassOf Pizza",
+        "TobascoPepperSauce SubClassOf SpicyTopping",
+        "TobascoPepperSauce SubClassOf VegetarianTopping",
+        "TomatoTopping SubClassOf VegetarianTopping",
+        "UnclosedPizza SubClassOf CheeseyPizza",
+        "VegetableTopping SubClassOf VegetarianTopping",
+        "VegetarianPizza SubClassOf DomainConcept",
+        "VegetarianPizza SubClassOf Food",
+        "VegetarianPizza SubClassOf Pizza",
+        "VegetarianPizzaEquivalent1 SubClassOf DomainConcept",
+        "VegetarianPizzaEquivalent1 SubClassOf Food",
+        "VegetarianPizzaEquivalent1 SubClassOf Pizza",
+        "VegetarianPizzaEquivalent1 SubClassOf VegetarianPizza",
+        "VegetarianPizzaEquivalent1 SubClassOf VegetarianPizzaEquivalent2",
+        "VegetarianPizzaEquivalent2 SubClassOf DomainConcept",
+        "VegetarianPizzaEquivalent2 SubClassOf Food",
+        "VegetarianPizzaEquivalent2 SubClassOf Pizza",
+        "VegetarianPizzaEquivalent2 SubClassOf VegetarianPizza",
+        "VegetarianPizzaEquivalent2 SubClassOf VegetarianPizzaEquivalent1",
+        "VegetarianTopping SubClassOf DomainConcept",
+        "VegetarianTopping SubClassOf Food",
+        "VegetarianTopping SubClassOf PizzaTopping",
+        "Veneziana SubClassOf CheeseyPizza",
+        "Veneziana SubClassOf InterestingPizza",
+        "Veneziana SubClassOf RealItalianPizza",
+        "Veneziana SubClassOf ThinAndCrispyPizza",
+        "Veneziana SubClassOf VegetarianPizza",
+        "Veneziana SubClassOf VegetarianPizzaEquivalent1",
+        "Veneziana SubClassOf VegetarianPizzaEquivalent2"
+      ]
+    },
+    "unsatisfiable": {
+      "rulebook_flags_a_contradiction_on": [
+        "CheeseyVegetableTopping"
+      ],
+      "hermit": [
+        "CheeseyVegetableTopping",
+        "IceCream"
+      ]
+    },
+    "not_known_by_construct": {
+      "definition of VegetarianTopping: intersectionOf + unionOf": 37,
+      "someValuesFrom in the subject's SubClassOf, kept as Turtle (the definition of CheeseyPizza is read)": 22,
+      "definition of InterestingPizza: intersectionOf + minCardinality": 20,
+      "definition of NonVegetarianPizza: complementOf + intersectionOf": 12,
+      "definition of VegetarianPizza: complementOf + intersectionOf + someValuesFrom": 10,
+      "definition of VegetarianPizzaEquivalent1: allValuesFrom + intersectionOf": 10,
+      "definition of VegetarianPizzaEquivalent2: allValuesFrom + intersectionOf + unionOf": 10,
+      "someValuesFrom in the subject's SubClassOf, kept as Turtle (the definition of MeatyPizza is read)": 9,
+      "someValuesFrom in the subject's SubClassOf, kept as Turtle (the definition of SpicyTopping is read)": 5,
+      "someValuesFrom in the subject's SubClassOf, kept as Turtle (the definition of SpicyPizza is read)": 4,
+      "definition of SpicyPizzaEquivalent: intersectionOf + someValuesFrom": 4,
+      "unsatisfiable subject (contradiction flagged)": 3,
+      "hasValue in the subject's SubClassOf, kept as Turtle (the definition of RealItalianPizza is read)": 2,
+      "definition of ThinAndCrispyPizza: allValuesFrom + intersectionOf": 2
+    },
+    "reasoning_row": {
+      "CountOfStatedFacts": 104,
+      "CountOfConclusions": 327,
+      "CountOfContradictions": 1,
+      "IsConsistent": false
+    },
+    "second_engine": {
+      "engine": "effortless rulebook-to-typescript (catalog tool), run with node",
+      "computed_cells": 92157,
+      "equal": 92157,
+      "blank_written_differently": 0,
+      "other_differences": 0,
+      "examples": []
+    },
+    "rulebook": {
+      "individuals_fields": 987,
+      "rows": 1839,
+      "derived_fields": 1085,
+      "reasoning_gaps": [
+        "hasBase is functional | Two values of a functional property are the same individual (owl:sameAs); the rows of Individuals are distinct, and no formula concludes that two are one.",
+        "hasSpiciness is functional | Two values of a functional property are the same individual (owl:sameAs); the rows of Individuals are distinct, and no formula concludes that two are one.",
+        "{America} <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Thing> | Kept as it is; no formula reads it.",
+        "{England} <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Thing> | Kept as it is; no formula reads it.",
+        "{France} <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Thing> | Kept as it is; no formula reads it.",
+        "{Germany} <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Thing> | Kept as it is; no formula reads it.",
+        "{Italy} <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Thing> | Kept as it is; no formula reads it.",
+        "{hasBase} <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#InverseFunctionalProperty> | Kept as it is; no formula reads it.",
+        "{hasTopping} <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#InverseFunctionalProperty> | Kept as it is; no formula reads it.",
+        "{isBaseOf} <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#FunctionalProperty> | Kept as it is; no formula reads it.",
+        "{isBaseOf} <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#InverseFunctionalProperty> | Kept as it is; no formula reads it.",
+        "{isToppingOf} <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#FunctionalProperty> | Kept as it is; no formula reads it.",
+        "InterestingPizza is defined (owl:equivalentClass) | at least 3 of them: counting needs the individuals declared distinct (owl:AllDifferent); OWL does not assume two names are two things, so a reasoner concludes nothing here either",
+        "An axiom with a class expression or a list (ERBOntologyAxioms kept-turtle: 1128 triples) | Kept as Turtle; the tables have no place for it, so no formula reads it."
+      ]
+    }
+  },
+  "3_the_question_classes": {
+    "CheeseyPizza": {
+      "definition": [
+        "intersectionOf",
+        "someValuesFrom"
+      ],
+      "read_as_formula_as_published": true,
+      "read_as_formula_with_prototypes": true
+    },
+    "InterestingPizza": {
+      "definition": [
+        "intersectionOf",
+        "minCardinality"
+      ],
+      "read_as_formula_as_published": true,
+      "read_as_formula_with_prototypes": false,
+      "why_not_with_prototypes": "at least 3 of them: counting needs the individuals declared distinct (owl:AllDifferent); OWL does not assume two names are two things, so a reasoner concludes nothing here either"
+    },
+    "MeatyPizza": {
+      "definition": [
+        "intersectionOf",
+        "someValuesFrom"
+      ],
+      "read_as_formula_as_published": true,
+      "read_as_formula_with_prototypes": true
+    },
+    "NonVegetarianPizza": {
+      "definition": [
+        "complementOf",
+        "intersectionOf"
+      ],
+      "read_as_formula_as_published": false,
+      "read_as_formula_with_prototypes": false
+    },
+    "RealItalianPizza": {
+      "definition": [
+        "hasValue",
+        "intersectionOf"
+      ],
+      "read_as_formula_as_published": true,
+      "read_as_formula_with_prototypes": true
+    },
+    "SpicyPizza": {
+      "definition": [
+        "intersectionOf",
+        "someValuesFrom"
+      ],
+      "read_as_formula_as_published": true,
+      "read_as_formula_with_prototypes": true
+    },
+    "SpicyPizzaEquivalent": {
+      "definition": [
+        "intersectionOf",
+        "someValuesFrom"
+      ],
+      "read_as_formula_as_published": false,
+      "read_as_formula_with_prototypes": false
+    },
+    "ThinAndCrispyPizza": {
+      "definition": [
+        "allValuesFrom",
+        "intersectionOf"
+      ],
+      "read_as_formula_as_published": false,
+      "read_as_formula_with_prototypes": false
+    },
+    "VegetarianPizza": {
+      "definition": [
+        "complementOf",
+        "intersectionOf",
+        "someValuesFrom"
+      ],
+      "read_as_formula_as_published": false,
+      "read_as_formula_with_prototypes": false
+    },
+    "VegetarianPizzaEquivalent1": {
+      "definition": [
+        "allValuesFrom",
+        "intersectionOf"
+      ],
+      "read_as_formula_as_published": false,
+      "read_as_formula_with_prototypes": false
+    },
+    "VegetarianPizzaEquivalent2": {
+      "definition": [
+        "allValuesFrom",
+        "intersectionOf",
+        "unionOf"
+      ],
+      "read_as_formula_as_published": false,
+      "read_as_formula_with_prototypes": false
+    },
+    "VegetarianTopping": {
+      "definition": [
+        "intersectionOf",
+        "unionOf"
+      ],
+      "read_as_formula_as_published": false,
+      "read_as_formula_with_prototypes": false
+    },
+    "SpicyTopping": {
+      "definition": [
+        "intersectionOf",
+        "someValuesFrom"
+      ],
+      "read_as_formula_as_published": true,
+      "read_as_formula_with_prototypes": true
+    },
+    "CheeseTopping": {
+      "definition": [],
+      "read_as_formula_as_published": false,
+      "read_as_formula_with_prototypes": false
+    },
+    "MeatTopping": {
+      "definition": [],
+      "read_as_formula_as_published": false,
+      "read_as_formula_with_prototypes": false
+    }
+  },
+  "3_constructs": [
+    {
+      "kind": "owl:disjointWith (named)",
+      "axioms": 796,
+      "treatment": [
+        {
+          "what_the_tool_does": "held in the tables; read by the Disjoint check (ERBFields DisjointClasses)",
+          "axioms": 796,
+          "examples": [
+            "Caprina owl:disjointWith Soho",
+            "HerbSpiceTopping owl:disjointWith FishTopping",
+            "AmericanHot owl:disjointWith QuattroFormaggi",
+            "FourSeasons owl:disjointWith Parmense"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "rdfs:subClassOf (expression: someValuesFrom)",
+      "axioms": 147,
+      "treatment": [
+        {
+          "what_the_tool_does": "kept as Turtle; no formula reads it",
+          "axioms": 147,
+          "examples": [
+            "AmericanHot rdfs:subClassOf [owl:onProperty hasTopping; owl:someValuesFrom HotGreenPepperTopping; rdf:type owl:Restriction]",
+            "Parmense rdfs:subClassOf [owl:onProperty hasTopping; owl:someValuesFrom MozzarellaTopping; rdf:type owl:Restriction]",
+            "Siciliana rdfs:subClassOf [owl:onProperty hasTopping; owl:someValuesFrom MozzarellaTopping; rdf:type owl:Restriction]",
+            "Caprina rdfs:subClassOf [owl:onProperty hasTopping; owl:someValuesFrom MozzarellaTopping; rdf:type owl:Restriction]"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "rdfs:subClassOf (named)",
+      "axioms": 84,
+      "treatment": [
+        {
+          "what_the_tool_does": "kept as a row; read by a rule",
+          "axioms": 84,
+          "examples": [
+            "Margherita rdfs:subClassOf NamedPizza",
+            "PetitPoisTopping rdfs:subClassOf VegetableTopping",
+            "FishTopping rdfs:subClassOf PizzaTopping",
+            "Capricciosa rdfs:subClassOf NamedPizza"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "rdfs:subClassOf (expression: allValuesFrom+unionOf)",
+      "axioms": 22,
+      "treatment": [
+        {
+          "what_the_tool_does": "kept as Turtle; no formula reads it",
+          "axioms": 22,
+          "examples": [
+            "QuattroFormaggi rdfs:subClassOf [owl:allValuesFrom [owl:unionOf (FourCheesesTopping TomatoTopping); rdf:type owl:Class]; owl:onProperty hasTopping; rdf:type ...",
+            "Margherita rdfs:subClassOf [owl:allValuesFrom [owl:unionOf (MozzarellaTopping TomatoTopping); rdf:type owl:Class]; owl:onProperty hasTopping; rdf:type owl:Re...",
+            "Mushroom rdfs:subClassOf [owl:allValuesFrom [owl:unionOf (MozzarellaTopping TomatoTopping MushroomTopping); rdf:type owl:Class]; owl:onProperty hasTopping; r...",
+            "American rdfs:subClassOf [owl:allValuesFrom [owl:unionOf (MozzarellaTopping PeperoniSausageTopping TomatoTopping); rdf:type owl:Class]; owl:onProperty hasTop..."
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "rdfs:range (named)",
+      "axioms": 7,
+      "treatment": [
+        {
+          "what_the_tool_does": "held in the tables; read by the Domain and range rule (ERBTables RangeClass)",
+          "axioms": 4,
+          "examples": [
+            "hasIngredient rdfs:range Food",
+            "hasTopping rdfs:range PizzaTopping",
+            "hasBase rdfs:range PizzaBase",
+            "hasSpiciness rdfs:range Spiciness"
+          ]
+        },
+        {
+          "what_the_tool_does": "kept as a row; read by a rule",
+          "axioms": 3,
+          "examples": [
+            "isBaseOf rdfs:range Pizza",
+            "isIngredientOf rdfs:range Food",
+            "isToppingOf rdfs:range Pizza"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "rdfs:domain (named)",
+      "axioms": 6,
+      "treatment": [
+        {
+          "what_the_tool_does": "held in the tables; read by the Domain and range rule (ERBTables DomainClass)",
+          "axioms": 3,
+          "examples": [
+            "hasTopping rdfs:domain Pizza",
+            "hasBase rdfs:domain Pizza",
+            "hasIngredient rdfs:domain Food"
+          ]
+        },
+        {
+          "what_the_tool_does": "kept as a row; read by a rule",
+          "axioms": 3,
+          "examples": [
+            "isBaseOf rdfs:domain PizzaBase",
+            "isIngredientOf rdfs:domain Food",
+            "isToppingOf rdfs:domain PizzaTopping"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "owl:inverseOf (named)",
+      "axioms": 6,
+      "treatment": [
+        {
+          "what_the_tool_does": "held in the tables; read by the Inverse rule (ERBTables InverseLabel)",
+          "axioms": 6,
+          "examples": [
+            "isBaseOf owl:inverseOf hasBase",
+            "isToppingOf owl:inverseOf hasTopping",
+            "hasIngredient owl:inverseOf isIngredientOf",
+            "isIngredientOf owl:inverseOf hasIngredient"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "rdf:type (an individual's class)",
+      "axioms": 5,
+      "treatment": [
+        {
+          "what_the_tool_does": "held in the tables (Individuals Is<Class>, stated)",
+          "axioms": 5,
+          "examples": [
+            "France rdf:type Country",
+            "England rdf:type Country",
+            "Italy rdf:type Country",
+            "America rdf:type Country"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "rdf:type owl:Thing",
+      "axioms": 5,
+      "treatment": [
+        {
+          "what_the_tool_does": "kept as a row; no formula reads it (ERBReasoningGaps)",
+          "axioms": 5,
+          "examples": [
+            "England rdf:type owl:Thing",
+            "Germany rdf:type owl:Thing",
+            "Italy rdf:type owl:Thing",
+            "France rdf:type owl:Thing"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "owl:equivalentClass (expression: intersectionOf+someValuesFrom)",
+      "axioms": 5,
+      "treatment": [
+        {
+          "what_the_tool_does": "kept as Turtle; no formula reads it",
+          "axioms": 1,
+          "examples": [
+            "SpicyPizzaEquivalent owl:equivalentClass [owl:intersectionOf (Pizza [owl:onProperty hasTopping; owl:someValuesFrom [owl:intersectionOf ([owl:onProperty hasSp..."
+          ]
+        },
+        {
+          "what_the_tool_does": "kept as Turtle; read as a definition (Is<Class>ByDefinition)",
+          "axioms": 4,
+          "examples": [
+            "SpicyPizza owl:equivalentClass [owl:intersectionOf (Pizza [owl:onProperty hasTopping; owl:someValuesFrom SpicyTopping; rdf:type owl:Restriction]); rdf:type o...",
+            "CheeseyPizza owl:equivalentClass [owl:intersectionOf (Pizza [owl:onProperty hasTopping; owl:someValuesFrom CheeseTopping; rdf:type owl:Restriction]); rdf:typ...",
+            "MeatyPizza owl:equivalentClass [owl:intersectionOf ([owl:onProperty hasTopping; owl:someValuesFrom MeatTopping; rdf:type owl:Restriction] Pizza); rdf:type ow...",
+            "SpicyTopping owl:equivalentClass [owl:intersectionOf ([owl:onProperty hasSpiciness; owl:someValuesFrom Hot; rdf:type owl:Restriction] PizzaTopping); rdf:type..."
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "rdfs:subClassOf (expression: hasValue)",
+      "axioms": 5,
+      "treatment": [
+        {
+          "what_the_tool_does": "kept as Turtle; no formula reads it",
+          "axioms": 5,
+          "examples": [
+            "MozzarellaTopping rdfs:subClassOf [owl:hasValue Italy; owl:onProperty hasCountryOfOrigin; rdf:type owl:Restriction]",
+            "AmericanHot rdfs:subClassOf [owl:hasValue America; owl:onProperty hasCountryOfOrigin; rdf:type owl:Restriction]",
+            "Napoletana rdfs:subClassOf [owl:hasValue Italy; owl:onProperty hasCountryOfOrigin; rdf:type owl:Restriction]",
+            "Veneziana rdfs:subClassOf [owl:hasValue Italy; owl:onProperty hasCountryOfOrigin; rdf:type owl:Restriction]"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "rdfs:subPropertyOf (named)",
+      "axioms": 4,
+      "treatment": [
+        {
+          "what_the_tool_does": "held in the tables; read by the Subproperty rule (ERBTables SubPropertyOf)",
+          "axioms": 2,
+          "examples": [
+            "hasBase rdfs:subPropertyOf hasIngredient",
+            "hasTopping rdfs:subPropertyOf hasIngredient"
+          ]
+        },
+        {
+          "what_the_tool_does": "kept as a row; read by a rule",
+          "axioms": 2,
+          "examples": [
+            "isToppingOf rdfs:subPropertyOf isIngredientOf",
+            "isBaseOf rdfs:subPropertyOf isIngredientOf"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "rdf:type owl:FunctionalProperty",
+      "axioms": 4,
+      "treatment": [
+        {
+          "what_the_tool_does": "held in the tables; held (ERBTables IsFunctional); no formula concludes sameness (ERBReasoningGaps)",
+          "axioms": 2,
+          "examples": [
+            "hasSpiciness rdf:type owl:FunctionalProperty",
+            "hasBase rdf:type owl:FunctionalProperty"
+          ]
+        },
+        {
+          "what_the_tool_does": "kept as a row; no formula reads it (ERBReasoningGaps)",
+          "axioms": 2,
+          "examples": [
+            "isBaseOf rdf:type owl:FunctionalProperty",
+            "isToppingOf rdf:type owl:FunctionalProperty"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "rdf:type owl:InverseFunctionalProperty",
+      "axioms": 3,
+      "treatment": [
+        {
+          "what_the_tool_does": "kept as a row; no formula reads it (ERBReasoningGaps)",
+          "axioms": 3,
+          "examples": [
+            "hasTopping rdf:type owl:InverseFunctionalProperty",
+            "isBaseOf rdf:type owl:InverseFunctionalProperty",
+            "hasBase rdf:type owl:InverseFunctionalProperty"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "owl:equivalentClass (expression: allValuesFrom+intersectionOf)",
+      "axioms": 2,
+      "treatment": [
+        {
+          "what_the_tool_does": "kept as Turtle; no formula reads it",
+          "axioms": 2,
+          "examples": [
+            "VegetarianPizzaEquivalent1 owl:equivalentClass [owl:intersectionOf (Pizza [owl:allValuesFrom VegetarianTopping; owl:onProperty hasTopping; rdf:type owl:Restr...",
+            "ThinAndCrispyPizza owl:equivalentClass [owl:intersectionOf (Pizza [owl:allValuesFrom ThinAndCrispyBase; owl:onProperty hasBase; rdf:type owl:Restriction]); r..."
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "rdf:type owl:TransitiveProperty",
+      "axioms": 2,
+      "treatment": [
+        {
+          "what_the_tool_does": "held in the tables; read by the Transitive rule (ERBTables IsTransitive, a closure field)",
+          "axioms": 1,
+          "examples": [
+            "hasIngredient rdf:type owl:TransitiveProperty"
+          ]
+        },
+        {
+          "what_the_tool_does": "kept as a row; read by a rule",
+          "axioms": 1,
+          "examples": [
+            "isIngredientOf rdf:type owl:TransitiveProperty"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "owl:AllDifferent axiom",
+      "axioms": 1,
+      "treatment": [
+        {
+          "what_the_tool_does": "held in the tables; read by __meta__ unique_names (a count of distinct individuals may be written)",
+          "axioms": 1,
+          "examples": [
+            "[owl:distinctMembers (America Italy Germany France England); rdf:type owl:AllDifferent] owl:distinctMembers (America Italy Germany France England)"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "rdfs:subClassOf (expression: allValuesFrom)",
+      "axioms": 1,
+      "treatment": [
+        {
+          "what_the_tool_does": "kept as Turtle; no formula reads it",
+          "axioms": 1,
+          "examples": [
+            "RealItalianPizza rdfs:subClassOf [owl:allValuesFrom ThinAndCrispyBase; owl:onProperty hasBase; rdf:type owl:Restriction]"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "owl:equivalentClass (expression: intersectionOf+unionOf)",
+      "axioms": 1,
+      "treatment": [
+        {
+          "what_the_tool_does": "kept as Turtle; no formula reads it",
+          "axioms": 1,
+          "examples": [
+            "VegetarianTopping owl:equivalentClass [owl:intersectionOf (PizzaTopping [owl:unionOf (SauceTopping CheeseTopping VegetableTopping FruitTopping NutTopping Her..."
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "owl:equivalentClass (expression: intersectionOf+minCardinality)",
+      "axioms": 1,
+      "treatment": [
+        {
+          "what_the_tool_does": "kept as Turtle; no formula reads it",
+          "axioms": 1,
+          "examples": [
+            "InterestingPizza owl:equivalentClass [owl:intersectionOf ([owl:minCardinality \"3\"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger>; owl:onProperty hasT..."
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "owl:equivalentClass (expression: hasValue+intersectionOf)",
+      "axioms": 1,
+      "treatment": [
+        {
+          "what_the_tool_does": "kept as Turtle; read as a definition (Is<Class>ByDefinition)",
+          "axioms": 1,
+          "examples": [
+            "RealItalianPizza owl:equivalentClass [owl:intersectionOf (Pizza [owl:hasValue Italy; owl:onProperty hasCountryOfOrigin; rdf:type owl:Restriction]); rdf:type ..."
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "owl:equivalentClass (expression: complementOf+intersectionOf)",
+      "axioms": 1,
+      "treatment": [
+        {
+          "what_the_tool_does": "kept as Turtle; no formula reads it",
+          "axioms": 1,
+          "examples": [
+            "NonVegetarianPizza owl:equivalentClass [owl:intersectionOf (Pizza [owl:complementOf VegetarianPizza; rdf:type owl:Class]); rdf:type owl:Class]"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "owl:equivalentClass (expression: unionOf)",
+      "axioms": 1,
+      "treatment": [
+        {
+          "what_the_tool_does": "kept as Turtle; no formula reads it",
+          "axioms": 1,
+          "examples": [
+            "Spiciness owl:equivalentClass [owl:unionOf (Hot Medium Mild); rdf:type owl:Class]"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "owl:equivalentClass (expression: allValuesFrom+intersectionOf+unionOf)",
+      "axioms": 1,
+      "treatment": [
+        {
+          "what_the_tool_does": "kept as Turtle; no formula reads it",
+          "axioms": 1,
+          "examples": [
+            "VegetarianPizzaEquivalent2 owl:equivalentClass [owl:intersectionOf (Pizza [owl:allValuesFrom [owl:unionOf (SauceTopping CheeseTopping VegetableTopping FruitT..."
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "owl:equivalentClass (expression: complementOf+intersectionOf+someValuesFrom)",
+      "axioms": 1,
+      "treatment": [
+        {
+          "what_the_tool_does": "kept as Turtle; no formula reads it",
+          "axioms": 1,
+          "examples": [
+            "VegetarianPizza owl:equivalentClass [owl:intersectionOf (Pizza [owl:complementOf [owl:onProperty hasTopping; owl:someValuesFrom MeatTopping; rdf:type owl:Res..."
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "owl:equivalentClass (expression: intersectionOf+oneOf)",
+      "axioms": 1,
+      "treatment": [
+        {
+          "what_the_tool_does": "kept as Turtle; no formula reads it",
+          "axioms": 1,
+          "examples": [
+            "Country owl:equivalentClass [owl:intersectionOf ([owl:oneOf (America Italy Germany France England); rdf:type owl:Class] DomainConcept); rdf:type owl:Class]"
+          ]
+        }
+      ]
+    }
+  ],
+  "seconds": 68
+}
