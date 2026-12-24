@@ -1,0 +1,113 @@
+{
+  "about": "Schema-level reasoning with inverse properties (ALCI): disjunction, negation, 'some' and 'only' restrictions on a property and on its inverse. No individuals. A literal is [class, true] for the class and [class, false] for its complement. 'inverses' lists pairs of properties declared inverse of each other.",
+  "classes": [
+    "Adult",
+    "Minor",
+    "Parent",
+    "Child",
+    "TeenParent"
+  ],
+  "properties": [
+    "hasChild",
+    "hasParent"
+  ],
+  "inverses": [
+    [
+      "hasChild",
+      "hasParent"
+    ]
+  ],
+  "clauses": [
+    {
+      "says": "TeenParent SubClassOf Minor",
+      "anyOf": [
+        [
+          "TeenParent",
+          false
+        ],
+        [
+          "Minor",
+          true
+        ]
+      ]
+    },
+    {
+      "says": "TeenParent SubClassOf Parent",
+      "anyOf": [
+        [
+          "TeenParent",
+          false
+        ],
+        [
+          "Parent",
+          true
+        ]
+      ]
+    },
+    {
+      "says": "Adult and Minor are disjoint",
+      "anyOf": [
+        [
+          "Adult",
+          false
+        ],
+        [
+          "Minor",
+          false
+        ]
+      ]
+    }
+  ],
+  "some": [
+    {
+      "says": "Parent SubClassOf hasChild some Child",
+      "subject": [
+        "Parent",
+        true
+      ],
+      "property": "hasChild",
+      "filler": [
+        "Child",
+        true
+      ]
+    },
+    {
+      "says": "Child SubClassOf hasParent some Parent",
+      "subject": [
+        "Child",
+        true
+      ],
+      "property": "hasParent",
+      "filler": [
+        "Parent",
+        true
+      ]
+    }
+  ],
+  "only": [
+    {
+      "says": "Child SubClassOf hasParent only Adult",
+      "subject": [
+        "Child",
+        true
+      ],
+      "property": "hasParent",
+      "filler": [
+        "Adult",
+        true
+      ]
+    },
+    {
+      "says": "Parent SubClassOf hasChild only Child",
+      "subject": [
+        "Parent",
+        true
+      ],
+      "property": "hasChild",
+      "filler": [
+        "Child",
+        true
+      ]
+    }
+  ]
+}
