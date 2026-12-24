@@ -157,8 +157,10 @@ function write(fn, { log = true } = {}) {
   return run;
 }
 
+// An error is a 400 unless it says its own status (a route throws Object.assign(new Error(...), { status: 404 })), which is the one answered.
+const statusOf = (e) => (Number.isInteger(e?.status) && e.status >= 400 && e.status < 600 ? e.status : 400);
 const route = (fn) => async (req, res) => {
-  try { res.json(await fn(req)); } catch (e) { console.error(e.message); res.status(400).json({ error: e.message }); }
+  try { res.json(await fn(req)); } catch (e) { console.error(e.message); res.status(statusOf(e)).json({ error: e.message }); }
 };
 // A page action: the write, then the page as the request's engine now computes it.
 const action = (fn) => route((req) => write(async () => {
