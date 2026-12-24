@@ -13450,7 +13450,7 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('home-drop-intro', 'The world will be {into}, with its rules and settings, and the facts you tick below from {from} in place of its own. Nothing is saved until you save it.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('home-drop-people', 'People and places from v{from}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('home-drop-people', 'Who and what is {in}, from v{from}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('home-drop-kinds', 'Facts from v{from}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -13495,7 +13495,10 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('home-drop-view-note', 'the street note') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('home-drop-settings-line', 'v{number}: {rules} · relationships: {properties} · big school from {big} students') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('home-drop-settings-line', 'v{number}: {rules} · relationships: {properties}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('home-drop-settings-big', ' · big school from {big} students') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('home-drop-all', 'All') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;

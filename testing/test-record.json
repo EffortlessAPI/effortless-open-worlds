@@ -282,7 +282,7 @@
   },
   "testing/app/drop-says-the-worlds-words.test.mjs": {
    "green": true,
-   "seconds": 5,
+   "seconds": 6,
    "pass": 1,
    "fail": 0,
    "skipped": 0

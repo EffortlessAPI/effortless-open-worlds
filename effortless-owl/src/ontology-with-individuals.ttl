@@ -32539,7 +32539,7 @@ effortless-open-worlds:home-drop-intro a owl:NamedIndividual , effortless-open-w
 effortless-open-worlds:home-drop-people a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
     erb:key "home-drop-people" ;
     effortless-open-worlds:pageTextId "home-drop-people" ;
-    effortless-open-worlds:text "People and places from v{from}" .
+    effortless-open-worlds:text "Who and what is {in}, from v{from}" .
 
 effortless-open-worlds:home-drop-kinds a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
     erb:key "home-drop-kinds" ;
@@ -32614,7 +32614,12 @@ effortless-open-worlds:home-drop-view-note a owl:NamedIndividual , effortless-op
 effortless-open-worlds:home-drop-settings-line a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
     erb:key "home-drop-settings-line" ;
     effortless-open-worlds:pageTextId "home-drop-settings-line" ;
-    effortless-open-worlds:text "v{number}: {rules} · relationships: {properties} · big school from {big} students" .
+    effortless-open-worlds:text "v{number}: {rules} · relationships: {properties}" .
+
+effortless-open-worlds:home-drop-settings-big a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
+    erb:key "home-drop-settings-big" ;
+    effortless-open-worlds:pageTextId "home-drop-settings-big" ;
+    effortless-open-worlds:text " · big school from {big} students" .
 
 effortless-open-worlds:home-drop-all a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
     erb:key "home-drop-all" ;
