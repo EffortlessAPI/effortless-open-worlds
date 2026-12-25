@@ -111,7 +111,8 @@ function drawVerdict() {
   $('seal').title = words(`validator-seal-${early ? 'clash' : state}`);
   $('headline').textContent = a ? a.headline : early ? words(clashes === 1 ? 'validator-headline-clash' : 'validator-headline-clash-many', { name, count: clashes }) : !pov.lines.length ? words('validator-headline-none', { name }) : words(pov.lines.length === 1 ? 'validator-checking-one' : 'validator-checking', { lines: pov.lines.length, name });
   if (!draws('Vouchers')) { $('tally').innerHTML = ''; $('says').innerHTML = ''; return; }
-  const all = [...pov.lines, ...(pov.reasonerOnly ?? [])];
+  // (a contradiction has a chip of its own, and is not counted a second time under whoever finds it too)
+  const all = [...pov.lines.filter((l) => l.part !== 'contradiction'), ...(pov.reasonerOnly ?? [])];
   const n = (by) => all.filter((l) => byOf(l) === by).length;
   // (a chip is a count of lines that wear that mark: a count of none is no chip, so nobody reads "0 the engines agree" as the engines not agreeing)
   const item = (by, key) => { const c = n(by); return c ? `<li data-by="${by}"${lit === by ? ' class="lit"' : ''} tabindex="0" title="${esc(by === 'pending' ? words('validator-mark-pending') : by === 'difference' ? '' : markTitle({}, { by }))}"><span class="mark" data-by="${by}">${GLYPH[by]}</span><b>${c}</b> ${esc(words(key))}</li>` : ''; };
