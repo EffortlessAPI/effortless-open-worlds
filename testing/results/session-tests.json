@@ -1,0 +1,80 @@
+{
+  "source": "session-tests/*/results.json (each test's own record of its last run)",
+  "collectedAtCommit": "e26fe2a",
+  "tests": {
+    "open-world": {
+      "test": "Open-world answers over incomplete data (known true, known false, not known)",
+      "runOn": "2026-12-01",
+      "questions": 65,
+      "agreed": 65,
+      "disagreements": 0,
+      "limits": "Five small worlds; the question lists and the rulebook are written by the script."
+    },
+    "schema-el": {
+      "test": "Schema-level reasoning, restricted profile (EL), no instance data",
+      "runOn": "2026-12-23",
+      "questions": 169,
+      "agreed": 169,
+      "disagreements": 0,
+      "limits": "13 classes, restricted profile (EL) only; no individuals."
+    },
+    "schema-alc": {
+      "test": "Schema-level reasoning, full connectives (ALC), no instance data",
+      "runOn": "2026-12-23",
+      "questions": 25,
+      "agreed": 25,
+      "disagreements": 0,
+      "limits": "5 classes: reasoning by cases is exponential in the classes; no individuals."
+    },
+    "schema-inverse": {
+      "test": "Schema-level reasoning, inverse properties (ALCI), no instance data",
+      "runOn": "2026-12-23",
+      "questions": 25,
+      "agreed": 25,
+      "disagreements": 0,
+      "limits": "5 classes; inverse pairs only: no number restrictions, sub-properties or chains with them."
+    },
+    "schema-number": {
+      "test": "Schema-level reasoning, qualified number restrictions (ALCQ, one property), no instance data",
+      "runOn": "2026-12-23",
+      "questions": 36,
+      "agreed": 36,
+      "disagreements": 0,
+      "limits": "6 classes, one property, counts up to 2."
+    },
+    "schema-chain": {
+      "test": "Schema-level reasoning, property chains, a transitive property and a sub-property (EL with role inclusions), no instance data",
+      "runOn": "2026-12-23",
+      "questions": 100,
+      "agreed": 100,
+      "disagreements": 0,
+      "limits": "10 classes; EL with role inclusions, no negation; chains of two properties."
+    },
+    "schema-datatype": {
+      "test": "Schema-level reasoning, integer datatype restrictions and a functional data property, no instance data",
+      "runOn": "2026-12-23",
+      "questions": 81,
+      "agreed": 81,
+      "disagreements": 0,
+      "limits": "9 classes; integer ranges only, one functional and one other data property."
+    },
+    "pizza": {
+      "test": "The Pizza ontology as a rulebook, against HermiT on the published file",
+      "runOn": "2026-12-01",
+      "questions": 445,
+      "agreed": 445,
+      "disagreements": 0,
+      "limits": "A model of Pizza with each defined class written as a formula; not a general OWL interpreter."
+    },
+    "pizza-imported": {
+      "test": "The published Pizza ontology through the generic path (ontology-to-rulebook, reasoning=true), against HermiT",
+      "runOn": "2026-12-23",
+      "questions": 445,
+      "hermitYes": 163,
+      "concludedAsPublished": 0,
+      "concludedWithPrototypes": 13,
+      "concludedThatHermitDoesNot": 0,
+      "limits": "The generic importer keeps class expressions as Turtle that no formula reads: it concludes none as published and 13 with one prototype individual per class."
+    }
+  }
+}

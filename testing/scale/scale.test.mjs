@@ -50,6 +50,7 @@ import { SPEED_FACTOR, startApp, committedHub, tempDir } from '../her-app/lib.mj
 import { worldRows } from '../../app/lib/worldfile.mjs';
 import { layWorld } from '../../app/lib/layworld.mjs';
 import { world } from './world.mjs';
+import { recordScale } from '../../tools/results.mjs';
 
 const BIG = process.env.SCALE_BIG === '1';
 const SIZES = (process.env.SCALE_SIZES || (BIG ? '1025' : '9,65,129,257')).split(',').map(Number);
@@ -86,8 +87,10 @@ for (const n of SIZES) {
       assert.ok(!answer.error, `${engine}: ${answer.error}`);
       return { answer, s: (Date.now() - t0) / 1000 };
     };
+    let cellsCompared = null;
     try {
-      for (const engine of ENGINES) t.diagnostic(`${engine}, first asked (its part made if these fields are new): ${(await ask(engine)).s.toFixed(1)} s`);
+      const firstAskSeconds = {};
+      for (const engine of ENGINES) { const first = (await ask(engine)).s; firstAskSeconds[engine] = Math.round(first * 10) / 10; t.diagnostic(`${engine}, first asked (its part made if these fields are new): ${first.toFixed(1)} s`); }
 
       // The stored rulebook's own reading (GET /api/page: the form that reasons step by step) says whether this world is small enough for it.
       const page = await (await fetch(`http://127.0.0.1:${PORT}/api/page`, { headers: { 'X-ERB-Backend': 'typescript' } })).json();
@@ -105,10 +108,13 @@ for (const n of SIZES) {
       t.diagnostic(`a change (${parent} is no longer stated a parent of ${child}): ${changeS.toFixed(1)} s`);
       assert.ok(changeS <= SECONDS, `a change took ${changeS.toFixed(1)} s in a world of ${n}`);
 
-      const said = {};
+      const said = {}, engineSeconds = {};
+      let conclusions;
       for (const engine of ENGINES) {
         const { answer, s } = await ask(engine);
         t.diagnostic(`${engine}: ${s.toFixed(1)} s, ${answer.links.length} links, ${answer.classes.length} classes, ${answer.totals.CountOfConclusions} conclusions`);
+        engineSeconds[engine] = Math.round(s * 100) / 100;
+        conclusions = answer.totals.CountOfConclusions;
         if (HELD.includes(engine)) assert.ok(s <= SECONDS, `${engine} took ${s.toFixed(1)} s over a world of ${n}`);
         // The message: every conclusion is somewhere the explainer can open.
         const lost = [...answer.links, ...answer.classes].filter((f) => f.concluded && !(f.at && f.at.table && f.at.key && f.at.concluded));
@@ -131,7 +137,11 @@ for (const n of SIZES) {
         t.diagnostic(`${compared.cells} cells compared on ${compared.engines.map((e) => e.id).join(', ')}, ${compared.differingCount} differing`);
         assert.ok(compared.cells > 1000000, `${compared.cells} cells compared`);
         assert.deepEqual([compared.differingCount, compared.missingRowCount], [0, 0], `no cell differs between the engines: ${JSON.stringify(compared.differing.slice(0, 5))}`);
+        cellsCompared = compared.cells;
       }
+      // The figures the documents publish (docs/checks.md "Scale", the README), written here and never typed: testing/results/scale.json keeps one
+      // entry per size, each with its own date, commit and machine. Everything above passed, so the engines said the same (enginesAgreed).
+      recordScale(n, { individuals: n, conclusions, changeSeconds: Math.round(changeS * 100) / 100, engineSeconds, firstAskSeconds, enginesAgreed: true, speedFactor: SPEED_FACTOR, ...(cellsCompared ? { owlCellsComparedWithTypeScript: cellsCompared, differingCells: 0 } : {}) });
     } finally { app.stop(); }
   });
 }

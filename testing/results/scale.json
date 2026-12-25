@@ -1,0 +1,180 @@
+{
+  "machineNote": "another test running now and then on the same machine",
+  "sizes": {
+    "9": {
+      "measuredOn": "2026-12-25",
+      "commit": "e26fe2a",
+      "workingTreeChanged": true,
+      "machine": "Apple M4 Pro, 14 cores, 48 GB",
+      "tools": {
+        "node": "v24.2.0",
+        "python3": "3.13.5",
+        "postgres": "18.7 (Postgres.app)"
+      },
+      "individuals": 9,
+      "conclusions": 29,
+      "changeSeconds": 0.34,
+      "engineSeconds": {
+        "typescript": 0.01,
+        "postgres": 0.88,
+        "owl": 1.84
+      },
+      "firstAskSeconds": {
+        "typescript": 0.6,
+        "postgres": 7.5,
+        "owl": 1.4
+      },
+      "enginesAgreed": true,
+      "speedFactor": 1
+    },
+    "65": {
+      "measuredOn": "2026-12-25",
+      "commit": "e26fe2a",
+      "workingTreeChanged": true,
+      "machine": "Apple M4 Pro, 14 cores, 48 GB",
+      "tools": {
+        "node": "v24.2.0",
+        "python3": "3.13.5",
+        "postgres": "18.7 (Postgres.app)"
+      },
+      "individuals": 65,
+      "conclusions": 476,
+      "changeSeconds": 0.29,
+      "engineSeconds": {
+        "typescript": 0.01,
+        "postgres": 0.73,
+        "owl": 1.16
+      },
+      "firstAskSeconds": {
+        "typescript": 0.9,
+        "postgres": 2.5,
+        "owl": 1.5
+      },
+      "enginesAgreed": true,
+      "speedFactor": 1
+    },
+    "129": {
+      "measuredOn": "2026-12-25",
+      "commit": "e26fe2a",
+      "workingTreeChanged": true,
+      "machine": "Apple M4 Pro, 14 cores, 48 GB",
+      "tools": {
+        "node": "v24.2.0",
+        "python3": "3.13.5",
+        "postgres": "18.7 (Postgres.app)"
+      },
+      "individuals": 129,
+      "conclusions": 1468,
+      "changeSeconds": 0.39,
+      "engineSeconds": {
+        "typescript": 0.01,
+        "postgres": 0.88,
+        "owl": 1.08
+      },
+      "firstAskSeconds": {
+        "typescript": 0.6,
+        "postgres": 2.7,
+        "owl": 1
+      },
+      "enginesAgreed": true,
+      "speedFactor": 1
+    },
+    "257": {
+      "measuredOn": "2026-12-25",
+      "commit": "e26fe2a",
+      "workingTreeChanged": true,
+      "machine": "Apple M4 Pro, 14 cores, 48 GB",
+      "tools": {
+        "node": "v24.2.0",
+        "python3": "3.13.5",
+        "postgres": "18.7 (Postgres.app)"
+      },
+      "individuals": 257,
+      "conclusions": 4988,
+      "changeSeconds": 0.55,
+      "engineSeconds": {
+        "typescript": 0.1,
+        "postgres": 1.33,
+        "owl": 1.53
+      },
+      "firstAskSeconds": {
+        "typescript": 0.7,
+        "postgres": 4.3,
+        "owl": 1.5
+      },
+      "enginesAgreed": true,
+      "speedFactor": 1
+    },
+    "513": {
+      "measuredOn": "2026-12-23",
+      "commit": null,
+      "workingTreeChanged": null,
+      "machine": "Apple M4 Pro, 14 cores, 48 GB",
+      "tools": null,
+      "source": "seeded by hand from the Scale table of docs/checks.md as measured 2026-12-23 (SCALE_SIZES=9,65,129,257,513,1025,2049 SPEED_FACTOR=360); no file held it before, so its commit and tool versions were not recorded",
+      "individuals": 513,
+      "conclusions": 18172,
+      "changeSeconds": 0.8,
+      "engineSeconds": {
+        "typescript": 0.1,
+        "postgres": 2.3,
+        "owl": 2.5
+      },
+      "enginesAgreed": true,
+      "speedFactor": 360
+    },
+    "1025": {
+      "measuredOn": "2026-12-23",
+      "commit": null,
+      "workingTreeChanged": null,
+      "machine": "Apple M4 Pro, 14 cores, 48 GB",
+      "tools": null,
+      "source": "seeded by hand from the Scale table of docs/checks.md as measured 2026-12-23 (SCALE_SIZES=9,65,129,257,513,1025,2049 SPEED_FACTOR=360); no file held it before, so its commit and tool versions were not recorded",
+      "individuals": 1025,
+      "conclusions": 69116,
+      "changeSeconds": 2,
+      "engineSeconds": {
+        "typescript": 0.9,
+        "postgres": 7.2,
+        "owl": 7.7
+      },
+      "enginesAgreed": true,
+      "speedFactor": 360
+    },
+    "2049": {
+      "measuredOn": "2026-12-23",
+      "commit": null,
+      "workingTreeChanged": null,
+      "machine": "Apple M4 Pro, 14 cores, 48 GB",
+      "tools": null,
+      "source": "seeded by hand from the Scale table of docs/checks.md as measured 2026-12-23 (SCALE_SIZES=9,65,129,257,513,1025,2049 SPEED_FACTOR=360); no file held it before, so its commit and tool versions were not recorded",
+      "individuals": 2049,
+      "conclusions": 269308,
+      "changeSeconds": 7,
+      "engineSeconds": {
+        "typescript": 3.6,
+        "postgres": 26.7,
+        "owl": 29.5
+      },
+      "enginesAgreed": true,
+      "speedFactor": 360,
+      "firstAskSeconds": {
+        "typescript": 7,
+        "postgres": 120,
+        "owl": 30
+      },
+      "firstAskSecondsAre": "rounded, as written on 2026-12-23"
+    }
+  },
+  "largeRun": {
+    "individuals": 1025,
+    "ancestorLinks": 65792,
+    "cellsCompared": 1073593,
+    "differing": 0,
+    "measuredOn": "2026-12-19 and 2026-12-20",
+    "source": "SCALE_BIG=1, as the README gave it then"
+  },
+  "notes": [
+    "**At 4,097 nothing past TypeScript was measured** (2026-12-23). TypeScript first answered in 28.7 s; Postgres's first asking was still running when the test's request gave up after five minutes."
+  ]
+}

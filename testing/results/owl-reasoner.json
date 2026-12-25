@@ -1,0 +1,72 @@
+{
+  "measuredOn": "2026-12-25",
+  "commit": "e26fe2a",
+  "workingTreeChanged": true,
+  "machine": "Apple M4 Pro, 14 cores, 48 GB",
+  "tools": {
+    "node": "v24.2.0",
+    "python3": "3.13.5",
+    "robot": "1.9.11",
+    "robotImage": "cfbad9fb0b05"
+  },
+  "seed": 20261201,
+  "engines": {
+    "typescript": {
+      "walks": 3,
+      "stepsPerWalk": 30,
+      "firstSeed": 20261201,
+      "states": 90,
+      "sameFactsAtFirstAsking": 87,
+      "factsComparedInThose": 1469,
+      "selfLinksStatedAndAskedAgain": 2,
+      "exactlyTheSameOnceStated": 1,
+      "factsThatFollowedOnceStated": 1,
+      "moreToConclude": 2,
+      "contradictionsBothFound": 0,
+      "refusedAsOutsideOwl2Dl": 0,
+      "differing": 0
+    },
+    "postgres": {
+      "walks": 1,
+      "stepsPerWalk": 30,
+      "firstSeed": 20261218,
+      "states": 31,
+      "sameFactsAtFirstAsking": 17,
+      "factsComparedInThose": 228,
+      "selfLinksStatedAndAskedAgain": 1,
+      "exactlyTheSameOnceStated": 1,
+      "factsThatFollowedOnceStated": 0,
+      "moreToConclude": 0,
+      "contradictionsBothFound": 6,
+      "refusedAsOutsideOwl2Dl": 7,
+      "differing": 0
+    },
+    "owl": {
+      "walks": 1,
+      "stepsPerWalk": 12,
+      "firstSeed": 20261218,
+      "states": 12,
+      "sameFactsAtFirstAsking": 12,
+      "factsComparedInThose": 151,
+      "selfLinksStatedAndAskedAgain": 0,
+      "exactlyTheSameOnceStated": 0,
+      "factsThatFollowedOnceStated": 0,
+      "moreToConclude": 0,
+      "contradictionsBothFound": 0,
+      "refusedAsOutsideOwl2Dl": 0,
+      "differing": 0
+    }
+  },
+  "totals": {
+    "states": 133,
+    "sameFactsAtFirstAsking": 116,
+    "factsComparedInThose": 1848,
+    "selfLinksStatedAndAskedAgain": 3,
+    "exactlyTheSameOnceStated": 2,
+    "factsThatFollowedOnceStated": 1,
+    "moreToConclude": 2,
+    "contradictionsBothFound": 6,
+    "refusedAsOutsideOwl2Dl": 7,
+    "differing": 0
+  }
+}

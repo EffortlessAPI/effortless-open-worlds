@@ -34,6 +34,7 @@ import { PROJECT, herOpening, startApp, seeded, committedHub, tempDir } from '..
 import { worldRows } from '../../app/lib/worldfile.mjs';
 import { layWorld } from '../../app/lib/layworld.mjs';
 import { world } from '../scale/world.mjs';
+import { recordOwlReasoner } from '../../tools/results.mjs';
 
 const PORT = 43293;
 const WALKS = Number(process.env.WALKS || 3), STEPS = Number(process.env.STEPS || 30), SEED = Number(process.env.SEED || 20261201);
@@ -294,6 +295,7 @@ for (const engine of ['typescript', 'postgres', 'owl']) {
   });
 }
 
+const walked = {};
 for (const engine of ['typescript', 'postgres', 'owl']) {
   // The slow engine takes one short walk: the three are held to each other, value for value, by Compare.
   const walks = engine === 'typescript' ? WALKS : 1, steps = engine === 'owl' ? Math.min(STEPS, 12) : STEPS;
@@ -310,5 +312,23 @@ for (const engine of ['typescript', 'postgres', 'owl']) {
     }
     console.log(`${engine}: ${JSON.stringify(tally)}`);
     assert.ok(tally.sameFacts > 0, 'no state was compared exactly');
+    // Kept for the figures file below, only after every assertion of this walk held (a state that differed throws before this line).
+    walked[engine] = {
+      walks, stepsPerWalk: steps, firstSeed: SEED + (engine === 'typescript' ? 0 : 17), states: tally.worlds, sameFactsAtFirstAsking: tally.sameFacts, factsComparedInThose: tally.facts,
+      selfLinksStatedAndAskedAgain: tally.selfLinks, exactlyTheSameOnceStated: tally.sameFactsOnceSelfLinksStated, factsThatFollowedOnceStated: tally.factsThatFollowedOnceStated,
+      moreToConclude: tally.moreToConclude, contradictionsBothFound: tally.contradictions, refusedAsOutsideOwl2Dl: tally.refusedByHermit, differing: 0,
+    };
   });
 }
+
+// The figures the documents publish (README, docs/ontologists.md, docs/checks.md), written by this test, never typed: testing/results/owl-reasoner.json.
+// Written only when the three walks above all passed and the run was the default one (no WALKS, STEPS or SEED in the environment): a narrowed or
+// reseeded debugging run is a different measurement and must not replace the published figure. "differing" is 0 because a difference fails the walk.
+test('the walk\'s figures are written for the documents (default seed and size only)', { skip }, () => {
+  const narrowed = ['WALKS', 'STEPS', 'SEED'].filter((name) => process.env[name] !== undefined);
+  if (narrowed.length) { console.log(`not writing testing/results/owl-reasoner.json: ${narrowed.join(', ')} set, so this is not the published walk`); return; }
+  const engines = ['typescript', 'postgres', 'owl'];
+  const missing = engines.filter((e) => !walked[e]);
+  if (missing.length) { console.log(`not writing testing/results/owl-reasoner.json: no passing walk for ${missing.join(', ')} (a filtered or failed run)`); return; }
+  recordOwlReasoner({ engines: Object.fromEntries(engines.map((e) => [e, walked[e]])), seed: SEED });
+});
