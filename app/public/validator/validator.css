@@ -58,6 +58,8 @@ button.crumb:hover { border-color: var(--engines); }
 #lede { flex: 1 1 0; min-width: 0; margin: 0; text-align: center; font-size: 14px; color: var(--quiet); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 #controls { display: flex; align-items: center; gap: 10px; font-size: 14px; }
 #engine-label { color: var(--quiet); }
+#clock { padding: 3px 10px; border: 1px solid var(--line); border-radius: 999px; background: #fff; font-weight: 600; white-space: nowrap; }
+#clock[hidden] { display: none; }
 .seg { display: inline-flex; border: 1px solid #9fb2c6; border-radius: 10px; overflow: hidden; background: #fff; }
 .seg button { white-space: nowrap; padding: 6px 14px; border: 0; border-left: 1px solid #c9d5e1; background: none; font-weight: 600; cursor: pointer; }
 .seg button:first-child { border-left: 0; }
@@ -131,7 +133,8 @@ button.crumb:hover { border-color: var(--engines); }
 .door-name { font: 700 17px/1.2 'Bricolage Grotesque', Figtree, sans-serif; }
 .came-tag { margin-left: 8px; font: 600 11px/1 Figtree, sans-serif; color: var(--engines); white-space: nowrap; }
 .door-line { display: flex; align-items: center; font-size: 14px; color: #33445a; white-space: nowrap; }
-.door-line .way { width: 18px; font-style: normal; color: var(--quiet); }
+.door-line .way { width: 20px; font: 800 16px/1 system-ui, sans-serif; color: var(--ink); }
+.door-line.concluded .way { color: #6b7d92; }
 .door-line .words { overflow: hidden; text-overflow: ellipsis; }
 .door-line.concluded .words { border-bottom: 1.5px dashed #9aabbd; }
 .door-line .mark { width: 19px; height: 19px; font-size: 11px; margin-left: 8px; }
@@ -254,3 +257,15 @@ body[data-lit="hermit-only"] [data-line]:not([data-by="hermit-only"]), body[data
   .cast-title, #go { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .mark.arrive, #verdict[data-state="good"] .seal, #me.arrived .me-face .face { animation: none; } }
+
+/* A concluded line can be put on record from where it stands: a ring where a stated line has its cross (the filled dot is a line on record). */
+.ring { flex: none; width: 16px; height: 16px; margin-left: 5px; padding: 0; border: 2px solid #9aabbd; border-radius: 50%; background: none; cursor: pointer; opacity: .55; }
+.ring:hover, .ring:focus-visible { opacity: 1; border-color: var(--stated); background: radial-gradient(circle, var(--stated) 0 38%, transparent 42%); }
+/* The red of a contradiction is there before the check is back: what still turns is who else finds it. */
+#verdict.still-checking .seal { animation: pulse 1s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: .55; } }
+.part.clash .axiom { margin: 4px 0 0; font-size: 13.5px; color: #8f1422; }
+.q small.moved { color: #7a4a00; }
+.q-said.quiet { color: var(--quiet); font-size: 13px; }
+.answers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (prefers-reduced-motion: reduce) { #verdict.still-checking .seal { animation: none; } }

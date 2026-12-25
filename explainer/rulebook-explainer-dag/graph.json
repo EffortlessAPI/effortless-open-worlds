@@ -207049,7 +207049,7 @@
       },
       {
         "WorldTextId": "validator-say-self",
-        "Text": "HermiT also concludes {count} facts about {name} that this world does not: a link from a thing to itself, and what may follow from one. No rule of this world concludes that a thing is linked to itself. That is this world’s own decision, and the one place it parts from OWL 2 DL. They are listed under {name} and are not counted above.",
+        "Text": "HermiT also concludes {count} facts about {name} that this world does not: a link from a thing to itself, and what may follow from one. No rule of this world concludes that a thing is linked to itself. That is this world’s own decision. They are listed under {name} and are not counted above.",
         "Name": "validator-say-self"
       },
       {
@@ -207129,7 +207129,7 @@
       },
       {
         "WorldTextId": "validator-checked",
-        "Text": "HermiT answered in {hermit} ms, the engines were compared in {engines} ms.",
+        "Text": "Checked on {engine}. HermiT answered in {hermit} ms, the engines were compared in {engines} ms.",
         "Name": "validator-checked"
       },
       {
@@ -207359,12 +207359,12 @@
       },
       {
         "WorldTextId": "validator-q-closed",
-        "Text": "A closed world",
+        "Text": "A closed world, as stated",
         "Name": "validator-q-closed"
       },
       {
         "WorldTextId": "validator-q-closed-rl",
-        "Text": "A closed world, after OWL 2 RL’s rules",
+        "Text": "A closed world, after the rules",
         "Name": "validator-q-closed-rl"
       },
       {
@@ -207514,7 +207514,7 @@
       },
       {
         "WorldTextId": "validator-say-self-one",
-        "Text": "HermiT also concludes one fact about {name} that this world does not: a link from a thing to itself, or what may follow from one. No rule of this world concludes that a thing is linked to itself. That is this world’s own decision, and the one place it parts from OWL 2 DL. It is listed under {name} and is not counted above.",
+        "Text": "HermiT also concludes one fact about {name} that this world does not: a link from a thing to itself, or what may follow from one. No rule of this world concludes that a thing is linked to itself. That is this world’s own decision. It is listed under {name} and is not counted above.",
         "Name": "validator-say-self-one"
       },
       {
@@ -207579,7 +207579,7 @@
       },
       {
         "WorldTextId": "validator-seal-partial",
-        "Text": "Vouched for by the engines alone: HermiT gave no answer",
+        "Text": "Every line is vouched for, and HermiT was not heard on this world as it stands",
         "Name": "validator-seal-partial"
       },
       {
@@ -207591,6 +207591,66 @@
         "WorldTextId": "validator-seal-checking",
         "Text": "Being checked",
         "Name": "validator-seal-checking"
+      },
+      {
+        "WorldTextId": "validator-headline-clash",
+        "Text": "{name} is part of a contradiction",
+        "Name": "validator-headline-clash"
+      },
+      {
+        "WorldTextId": "validator-headline-clash-many",
+        "Text": "{name} is part of {count} contradictions",
+        "Name": "validator-headline-clash-many"
+      },
+      {
+        "WorldTextId": "validator-say-self-world",
+        "Text": "In the whole world HermiT concludes this many links from a thing to itself: {self}. Facts that may follow from them: {after}.",
+        "Name": "validator-say-self-world"
+      },
+      {
+        "WorldTextId": "validator-contradiction-axiom",
+        "Text": "{rule}: “{a}” and “{b}” cannot both hold between the same two things.",
+        "Name": "validator-contradiction-axiom"
+      },
+      {
+        "WorldTextId": "validator-contradiction-axiom-class",
+        "Text": "{rule}: nothing can be both {a} and {b}.",
+        "Name": "validator-contradiction-axiom-class"
+      },
+      {
+        "WorldTextId": "validator-put-on-record",
+        "Text": "Put this on record: state it",
+        "Name": "validator-put-on-record"
+      },
+      {
+        "WorldTextId": "validator-clock-running",
+        "Text": "{time}, running",
+        "Name": "validator-clock-running"
+      },
+      {
+        "WorldTextId": "validator-clock-stopped",
+        "Text": "{time}, stopped",
+        "Name": "validator-clock-stopped"
+      },
+      {
+        "WorldTextId": "validator-q-expected-other",
+        "Text": "expected {answer} when it was written: this world answers otherwise now",
+        "Name": "validator-q-expected-other"
+      },
+      {
+        "WorldTextId": "validator-q-needs-rules",
+        "Text": "Not asked here: the question is for a world with {rules} on.",
+        "Name": "validator-q-needs-rules"
+      },
+      {
+        "WorldTextId": "validator-q-needs-kind",
+        "Text": "Not asked here: “{kind}” is switched out of this world’s ontology.",
+        "Name": "validator-q-needs-kind"
+      },
+      {
+        "WorldTextId": "validator-q-open-world",
+        "Text": "This world never says no: a fact holds or is not known. HermiT says “does not hold” when stating the fact would contradict what is on record.",
+        "Name": "validator-q-open-world"
       }
     ]
   },

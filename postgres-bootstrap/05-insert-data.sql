@@ -15985,7 +15985,7 @@ INSERT INTO world_texts (world_text_id, text)
 VALUES ('validator-say-hermit-differs', 'HermiT read this world as OWL 2 DL, and the two differ about {name}: look at the red lines.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
-VALUES ('validator-say-self', 'HermiT also concludes {count} facts about {name} that this world does not: a link from a thing to itself, and what may follow from one. No rule of this world concludes that a thing is linked to itself. That is this world’s own decision, and the one place it parts from OWL 2 DL. They are listed under {name} and are not counted above.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('validator-say-self', 'HermiT also concludes {count} facts about {name} that this world does not: a link from a thing to itself, and what may follow from one. No rule of this world concludes that a thing is linked to itself. That is this world’s own decision. They are listed under {name} and are not counted above.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('validator-say-engines-agree', '{engines} each worked this world out, and give the same answer on every line about {name}.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -16033,7 +16033,7 @@ INSERT INTO world_texts (world_text_id, text)
 VALUES ('validator-checking-who', 'HermiT is reading this world as OWL 2 DL, and the engines are being held against each other, cell for cell.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
-VALUES ('validator-checked', 'HermiT answered in {hermit} ms, the engines were compared in {engines} ms.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('validator-checked', 'Checked on {engine}. HermiT answered in {hermit} ms, the engines were compared in {engines} ms.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('validator-tally-stated', 'on record') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -16171,10 +16171,10 @@ INSERT INTO world_texts (world_text_id, text)
 VALUES ('validator-q-hermit', 'HermiT') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
-VALUES ('validator-q-closed', 'A closed world') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('validator-q-closed', 'A closed world, as stated') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
-VALUES ('validator-q-closed-rl', 'A closed world, after OWL 2 RL’s rules') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('validator-q-closed-rl', 'A closed world, after the rules') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('validator-q-expected', 'expected: {answer}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -16264,7 +16264,7 @@ INSERT INTO world_texts (world_text_id, text)
 VALUES ('validator-say-hermit-agrees-one', 'HermiT, a reasoner from outside this project, read this world as OWL 2 DL, finds it consistent, and reaches the one conclusion about {name} that OWL 2 DL can state.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
-VALUES ('validator-say-self-one', 'HermiT also concludes one fact about {name} that this world does not: a link from a thing to itself, or what may follow from one. No rule of this world concludes that a thing is linked to itself. That is this world’s own decision, and the one place it parts from OWL 2 DL. It is listed under {name} and is not counted above.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('validator-say-self-one', 'HermiT also concludes one fact about {name} that this world does not: a link from a thing to itself, or what may follow from one. No rule of this world concludes that a thing is linked to itself. That is this world’s own decision. It is listed under {name} and is not counted above.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('validator-say-engines-agree-some', '{engines} each worked this world out, and give the same answer on every line about {name} that an engine works out ({cells} of the {lines}: a value somebody typed is nobody’s to work out).') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -16303,13 +16303,49 @@ INSERT INTO world_texts (world_text_id, text)
 VALUES ('validator-seal-bad', 'Something differs, or nobody else could be asked') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
-VALUES ('validator-seal-partial', 'Vouched for by the engines alone: HermiT gave no answer') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('validator-seal-partial', 'Every line is vouched for, and HermiT was not heard on this world as it stands') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('validator-seal-empty', 'Nothing to check') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('validator-seal-checking', 'Being checked') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('validator-headline-clash', '{name} is part of a contradiction') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('validator-headline-clash-many', '{name} is part of {count} contradictions') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('validator-say-self-world', 'In the whole world HermiT concludes this many links from a thing to itself: {self}. Facts that may follow from them: {after}.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('validator-contradiction-axiom', '{rule}: “{a}” and “{b}” cannot both hold between the same two things.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('validator-contradiction-axiom-class', '{rule}: nothing can be both {a} and {b}.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('validator-put-on-record', 'Put this on record: state it') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('validator-clock-running', '{time}, running') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('validator-clock-stopped', '{time}, stopped') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('validator-q-expected-other', 'expected {answer} when it was written: this world answers otherwise now') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('validator-q-needs-rules', 'Not asked here: the question is for a world with {rules} on.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('validator-q-needs-kind', 'Not asked here: “{kind}” is switched out of this world’s ontology.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('validator-q-open-world', 'This world never says no: a fact holds or is not known. HermiT says “does not hold” when stating the fact would contradict what is on record.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 -- ----------------------------------------------------------------------------
 -- Engines: The execution engines the page can be computed by. Each is a build output of this rulebook.

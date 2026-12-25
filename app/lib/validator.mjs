@@ -38,6 +38,7 @@ export function pointOfView(view, id, { questions = [] } = {}) {
   const classOf = new Map(view.isA.map((m) => [`${m.individual}|${m.class}`, m]));
   const valueOf = new Map(view.values.map((v) => [`${v.individual}|${v.property}|${v.value}`, v]));
   const lists = WorldTools.facts(view);
+  const statable = new Set(WorldTools.statable(view).map((k) => k.id));
   const mine = (f) => f.subject === id || (f.kind === 'link' && f.object === id);
   const lines = [];
   const add = (f, state) => {
@@ -47,14 +48,17 @@ export function pointOfView(view, id, { questions = [] } = {}) {
       lines.push({ id: `link:${f.key}`, part: stated ? 'record' : 'follows', kind: 'link', subject: f.subject, property: f.property, object: f.object, words: f.words,
         way: f.subject === id ? 'out' : 'in', other: f.subject === id ? f.object : f.subject, stated, rules: stated ? [] : f.rules,
         at: { table: raw.at.table, key: raw.at.key, field: stated ? raw.at.holds : raw.at.concluded ?? raw.at.holds, cells: [raw.at.holds, raw.at.concluded].filter((x) => !blank(x)) },
-        hermitKey: `${f.subject}|${f.property}|${f.object}`, takeBack: stated ? WorldTools.unstateOp(f) : null });
+        hermitKey: `${f.subject}|${f.property}|${f.object}`, takeBack: stated ? WorldTools.unstateOp(f) : null,
+        // (a concluded line can be put on record from where it stands, when its kind is one a reader may state)
+        putOnRecord: !stated && statable.has(f.property) ? { op: 'state', subject: f.subject, property: f.property, object: f.object } : null });
     } else if (f.kind === 'isA') {
       const raw = classOf.get(`${f.subject}|${f.object}`), defined = state === 'defined';
       lines.push({ id: `is:${f.subject}|${f.object}`, part: 'is', kind: 'class', subject: f.subject, property: typeId, class: f.object, words: f.objectLabel, state,
         stated, rules: stated || defined ? [] : f.rules, definition: defined && f.definition ? { label: f.definition.Label ?? f.objectLabel, meaning: f.definition.Meaning ?? '', closedWorld: f.definition.IsClosedWorld === true } : null,
         at: { table: raw.at.table, key: raw.at.key, field: stated || defined ? raw.at.holds : raw.at.concluded ?? raw.at.holds, cells: [raw.at.holds, raw.at.concluded].filter((x) => !blank(x)) },
         // (a class the world works out by a definition is no rule with a switch: the file HermiT is asked about does not carry it)
-        hermitKey: defined ? null : `${f.subject}|${typeId}|${f.object}`, takeBack: stated ? { op: 'unstate', subject: f.subject, property: typeId, object: f.object } : null });
+        hermitKey: defined ? null : `${f.subject}|${typeId}|${f.object}`, takeBack: stated ? { op: 'unstate', subject: f.subject, property: typeId, object: f.object } : null,
+        putOnRecord: state === 'concluded' ? { op: 'state', subject: f.subject, property: typeId, object: f.object } : null });
     } else {
       const raw = valueOf.get(f.key), p = property.get(f.property);
       const derived = raw.derived === true;
@@ -76,8 +80,12 @@ export function pointOfView(view, id, { questions = [] } = {}) {
     const sentence = c.object == null
       ? T('check-disjoint-classes', { name: nameOf(c.subject), a: nameOf(terms[0]), b: nameOf(terms[1]) })
       : `${nameOf(c.subject)} ${view.texts[`check-${c.kind}-${terms.join('-')}`] ?? terms.map((t) => property.get(t)?.Label ?? t).join(' and ')} ${nameOf(c.object)}`;
+    // (which axiom found it, in the world's words: the rule by its label, the two kinds of fact or the two classes it holds apart)
+    const rule = view.rules.find((r) => r.RuleId === c.kind)?.Label ?? c.kind;
+    const said = (t) => property.get(t)?.Label ?? nameOf(t);
+    const axiom = terms.length === 2 ? T(c.object == null ? 'validator-contradiction-axiom-class' : 'validator-contradiction-axiom', { rule, a: said(terms[0]), b: said(terms[1]) }) : `${rule}: ${terms.map(said).join(', ')}`;
     lines.push({ id: `check:${c.at.table}|${c.at.key}`, part: 'contradiction', kind: 'check', check: c.kind, terms, subject: c.subject, object: c.object ?? null, other: c.object == null ? null : (c.subject === id ? c.object : c.subject),
-      sentence, stated: false, rules: [], at: { table: c.at.table, key: c.at.key, field: c.at.field, cells: [c.at.field] }, hermitKey: null, takeBack: null });
+      sentence, axiom, stated: false, rules: [], at: { table: c.at.table, key: c.at.key, field: c.at.field, cells: [c.at.field] }, hermitKey: null, takeBack: null });
   }
 
   // What is not known: a kind of fact the world keeps and a reader may state of which nothing is said of this thing (near: its domain is one of
@@ -190,19 +198,22 @@ export function vouch(view, pov, reading, compared) {
   const contradictions = pov.lines.filter((l) => l.part === 'contradiction');
   // (the conclusions HermiT vouches for: the contradiction itself is HermiT's first answer, never one of the list it gives when asked again)
   const conclusions = pov.lines.filter((l) => l.vouch.by === 'hermit' && l.part !== 'contradiction').length;
-  // HermiT was heard when it answered at all: a list, a list without the axioms that only forbid, or "inconsistent". Refused and unreachable are not answers.
-  const heard = asked || list !== null;
+  // HermiT was heard on the world as it stands when it answered about the whole file: a list, or "inconsistent". A file it refused (outside OWL 2 DL) or
+  // could not be reached for is not an answer, and an answer about the file without the axioms that only forbid says nothing of what those forbid: the
+  // lines may each be vouched for, and nobody outside has said the world holds together. The seal is then amber, never green.
+  const heard = asked;
   const without = () => (reading.aside?.rules ?? []).map((r) => view.rules.find((x) => x.RuleId === r)?.Label ?? r).join(', ');
   const whyNot = (r) => (r.violations?.length ? r.violations.join('; ') : r.reason);
   const again = () => (conclusions ? N('validator-say-aside', conclusions, { rules: without(), name }) : T('validator-say-aside-nothing', { rules: without(), name }));
   if (reading.failed) says.push({ tone: 'warn', about: 'hermit', text: T('validator-say-unavailable', { reason: reading.failed }) });
   else if (!reading.ran) {
     // (refused: the file is outside OWL 2 DL, which is the world's own doing and is said as that; anything else is HermiT not reached)
-    says.push({ tone: heard ? 'note' : 'warn', about: 'hermit', text: T(reading.refused ? 'validator-say-refused' : 'validator-say-unavailable', { reason: whyNot(reading) }) });
+    says.push({ tone: 'warn', about: 'hermit', text: T(reading.refused ? 'validator-say-refused' : 'validator-say-unavailable', { reason: whyNot(reading) }) });
     if (aside) says.push({ tone: 'good', about: 'hermit', text: again() });
     else if (reading.aside && !reading.aside.ran) says.push({ tone: 'warn', about: 'hermit', text: T('validator-say-aside-refused', { rules: without(), reason: whyNot(reading.aside) }) });
   } else if (!reading.consistent) {
-    says.push({ tone: view.totals.IsConsistent === true ? 'bad' : 'clash', about: 'hermit', text: T(view.totals.IsConsistent === true ? 'validator-say-inconsistent-only-hermit' : contradictions.length ? 'validator-say-inconsistent-here' : 'validator-say-inconsistent-elsewhere', { name }) });
+    // (the thing's own contradiction is red; one somewhere else in the world is a note: this thing's lines are still each vouched for)
+    says.push({ tone: view.totals.IsConsistent === true ? 'bad' : contradictions.length ? 'clash' : 'note', about: 'hermit', text: T(view.totals.IsConsistent === true ? 'validator-say-inconsistent-only-hermit' : contradictions.length ? 'validator-say-inconsistent-here' : 'validator-say-inconsistent-elsewhere', { name }) });
     if (aside) says.push({ tone: 'good', about: 'hermit', text: again() });
   } else {
     if (view.totals.IsConsistent !== true) says.push({ tone: 'bad', about: 'hermit', text: T('validator-say-consistent-only-hermit') });
@@ -210,7 +221,12 @@ export function vouch(view, pov, reading, compared) {
       ? { tone: 'bad', about: 'hermit', text: T('validator-say-hermit-differs', { name }) }
       : { tone: 'good', about: 'hermit', text: conclusions ? N('validator-say-hermit-agrees', conclusions, { name }) : T('validator-say-hermit-nothing', { name }) });
   }
-  if (counts.hermitOnly) says.push({ tone: 'note', about: 'self', text: N('validator-say-self', counts.hermitOnly, { name }) });
+  // (and how many there are in the whole world, so one page can say it of every thing: HermiT's facts the world does not hold, the links from a thing to
+  // itself among them counted apart)
+  const beyond = holds ? list.facts.filter((f) => !here.has(f.join('|'))) : [];
+  const selfInWorld = beyond.filter((f) => f[0] === f[2]).length;
+  counts.selfLinksInWorld = selfInWorld; counts.afterSelfLinksInWorld = selfInWorld ? beyond.length - selfInWorld : 0;
+  if (counts.hermitOnly) says.push({ tone: 'note', about: 'self', text: `${N('validator-say-self', counts.hermitOnly, { name })} ${T('validator-say-self-world', { self: selfInWorld, after: beyond.length - selfInWorld })}` });
   if (compared.failed) says.push({ tone: 'warn', about: 'engines', text: T('validator-say-engines-unavailable', { reason: compared.failed }) });
   else {
     const who = compared.engines.map((e) => e.label).join(', ');
@@ -239,9 +255,11 @@ export function vouch(view, pov, reading, compared) {
     : counts.verified !== counts.lines || says.some((s) => s.tone === 'bad') ? 'bad'
     : contradictions.length ? 'clash'
     : !heard ? 'partial' : 'good';
+  // (a contradiction is the headline, with no count: "12 of 12" beside a red seal read as a better score than the "9 of 9" before the mistake)
   const headline = state === 'empty' ? T('validator-headline-none', { name })
+    : state === 'clash' ? T(contradictions.length === 1 ? 'validator-headline-clash' : 'validator-headline-clash-many', { name, count: contradictions.length })
     : counts.verified !== counts.lines ? T('validator-headline-short', { verified: counts.verified, lines: counts.lines, name })
-    : state === 'partial' ? N('validator-headline-engines-only', counts.lines, { verified: counts.verified, lines: counts.lines, name })
+    : state === 'partial' && list === null ? N('validator-headline-engines-only', counts.lines, { verified: counts.verified, lines: counts.lines, name })
     : N('validator-headline', counts.lines, { verified: counts.verified, lines: counts.lines, name });
 
   return {

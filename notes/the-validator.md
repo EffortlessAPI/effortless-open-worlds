@@ -5,22 +5,18 @@
 > 1st person experience ... it would be verifying N cells from a specific entity's perspective - and nothing else. And this is another
 > place where switching the engine would be an appropriate top level control"). Later paragraphs say what was built and what changed.
 
-## Where it stands (kept current; 2026-12-24)
+## Where it stands (kept current; 2026-12-25)
 
-Built and committed: the server's answer (`app/lib/validator.mjs`, `app/routes/validator.mjs`, `owl_reasoner.py` `reading` and `ask --about`,
-`owl.reading`), the page (`app/public/validator/`), the catalog rows, the words, the header's Ask HermiT as a window (`askReasoner` in
-`admin-shared.js`), the docs, and the three tests (`validator-answer`, `validator-page`, `hermit-anywhere`).
+Built, reviewed by use and committed: the server's answer (`app/lib/validator.mjs`, `app/routes/validator.mjs`, `owl_reasoner.py` `reading` and
+`ask --about`, `owl.reading`), the page (`app/public/validator/`), the catalog rows, the words, the header's Ask HermiT as a window (`askReasoner`
+in `admin-shared.js`), the docs, and the tests (`validator-answer`, `validator-page`, `hermit-anywhere`).
 
-Green and recorded: `validator-answer` (7 tests, 55 s), `validator-page` (2, 24 s), `hermit-anywhere`. The pictures at 1920 by 1080 were
-looked at (Ella; Ella with the wrong marriage; Mara and Hill Farm of the Kitchen; Odile; Ashford; Millbrook on day one with the rules on;
-Clara; the window over the Kitchen; Marlow Primary's 27 doors; a phone) and what read badly was put right (below, "What the pictures
-showed"). The quick suite (`node testing/run-all.mjs --under 30`, 216 files) found what this had turned red, and each was put right: the
-catalog's own world counted its individuals and concluded the validator's widgets to be used by no story; the published Administration
-namespace was behind; `docs/model.md` counted the text rows; three words were read by nothing; `visualizers.test.mjs` listed the views.
-`world-views.test.mjs` opens the validator on a Town, an Administration world and a Process with no error.
+The review (the last two sections of this note) walked eleven worlds on the three engines and held every line to `GET /api/world` and to HermiT
+asked apart. No line wore a mark it had not earned. What was wrong was round the lines: the seal, the sentences, the counts, and the engines'
+comparison of a world whose clock runs. Each is put right with a test.
 
-Not done, and known: HermiT could vouch for a class whose definition OWL can say (Big school) and today the engines do; a door is not
-dragged onto another to state a link (the State a fact popup does it); `POST /api/owl/check` still answers as before for a small world.
+Not done, and why: HermiT vouching for a class whose definition OWL 2 DL can say (it belongs in the catalog tool that writes the OWL, see "Not
+done" at the end); a door dragged onto another to state a link (the ring and the State a fact popup state it).
 
 ## What it is
 
@@ -34,8 +30,8 @@ graph). It names no class and no property. It shows the world from ONE thing:
   are linked by the same kinds of fact stand together under those kinds' words. A line stated is solid, a line concluded dashed, as
   everywhere in this app. A click on a door walks through it: that thing becomes the middle, with a visible shift, and the way back is
   the trail at the top (and the browser's Back). The whole cast is a strip along the bottom, for a jump to anybody.
-- **Every line wears a mark for who vouches for it**, and the header counts them: "13 of 13 from Ella's point of view", so many on
-  record, so many HermiT agrees, so many the engines agree. A line's "why" is the explainer's own mark (`data-er-dag`), down to ground
+- **Every line wears a mark for who vouches for it**, and the header counts them: "13 of 13 lines about Ella are vouched for", so many
+  on record, so many HermiT agrees, so many by the engines alone (a count of none is not shown). A line's "why" is the explainer's own mark (`data-er-dag`), down to ground
   truth, in its window over the page.
 - **It is an editor**: a stated line has a cross (taken back); a blank is a place to fill (the shared State a fact popup, `fact-pop.js`,
   opened with the thing and the kind); a value is typed where it stands; the thing's pencil opens the shared card
@@ -67,6 +63,15 @@ the lines it is given, with the mark each line names.
   - `difference`: the world holds it and HermiT does not, HermiT holds it with no self link to explain it, or two engines give
     different cells. Red, with the values.
   - `nobody`: neither could be asked (HermiT not there, and fewer than two engines): said, never passed.
+- **The seal is the server's word** (`audit.state`), and the page only draws it:
+  - `good` (green): every line is vouched for, and HermiT answered about the world as it stands.
+  - `partial` (amber): every line is vouched for, and HermiT was not heard on the world as it stands. Either it gave no answer at all (not reached,
+    or it refused both askings: the headline then says "by the engines alone"), or it refused the file as outside OWL 2 DL and answered only without
+    the axioms that forbid. What those axioms forbid, nobody outside looked at, so green would say more than was checked.
+  - `clash` (red, "!"): the thing is part of a contradiction. The headline is the contradiction, with no count. The page shows this red before the
+    check is back, since the contradiction is a line of the world's own answer.
+  - `bad` (red): a difference, or a line nobody else could be asked about.
+  - `empty` (grey): nothing is said about the thing, so nothing was checked.
 - **HermiT gives no list for an inconsistent ontology, and refuses one outside OWL 2 DL.** In both cases it is asked a second time
   with the axioms that only forbid left out (the Disjoint rule's: `owl_reasoner.reading`, `aside`). An ontology that contradicts itself
   is consistent without them, and the Valley Line's day one (a disjoint pair on a transitive property, which OWL 2 DL does not allow)
@@ -86,8 +91,10 @@ three links away, a transitive property from any distance): the app would be dec
 verified is exactly the thing's N cells, and what is asked is the world.
 
 Kept, with the engines' own contract (an answer stands while the rows stand, `ws.version`; `tables-engine.mjs` keeps its answers the
-same way): ONE reading of HermiT and ONE comparison of the engines (which is also for the instant the world's clock was pinned to).
-A write to any row lets both go. Nothing is kept across a restart, and nothing is written anywhere.
+same way): ONE reading of HermiT and ONE comparison of the engines. A write to any row lets both go. Nothing is kept across a restart,
+and nothing is written anywhere. **While the world's clock runs the comparison is not kept**: its values are worked out anew at every
+look, so the engines are held against each other again at each check, all at one instant (`tablesEngine.compare` names the instant and
+`engines.compare({ at })` sets it right before each engine is asked). HermiT reads no clock, so its reading stands while the rows stand.
 
 What it costs is under "Measured" below: about a second for a check asked afresh, a few milliseconds for a walk to the next thing
 (both answers are kept). The point of view itself is `/api/world`'s cost on the engine picked, and is drawn first, its marks filled
@@ -135,10 +142,12 @@ them. The old route is left as it is for the test that holds the rounds (`owl-re
 
 ## Tests
 
-`testing/app/validator-answer.test.mjs` (the server's answer on each engine: all agreed; a contradiction; outside OWL 2 DL; self
-links; a formula value and a closed-world class the engines vouch for; a blank; the questions), `validator-page.test.mjs` (a real
-browser: the walk and the trail, the marks, the header's count, an edit followed by its check, the engine control) and
-`validator-ask-hermit.test.mjs` (the header's button opens it over another view, on the thing picked there).
+`testing/app/validator-answer.test.mjs` (the server's answer on each engine: all agreed; a contradiction; outside OWL 2 DL; self links and
+their count in the whole world; a formula value and a closed-world class the engines vouch for; a blank; a concluded line put on record; the
+questions; a world whose clock runs; each state of the seal; the whole-world claim; a ROBOT run that fails), `validator-page.test.mjs` (a real
+browser: the walk and the trail, the marks, the header's count, an edit followed by its check, the ring, the engine control, the clock, a
+phone's width, Go to somebody, a class picked, the questions of Bremen) and `hermit-anywhere.test.mjs` (the header's button opens it over
+another view, on the thing picked there).
 
 ## What the pictures showed, and what changed (2026-12-24)
 
@@ -152,3 +161,77 @@ browser: the walk and the trail, the marks, the header's count, an edit followed
 - As a tab of a world the cast was under the window's foot (the stop's frame reaches below it): it stays at the foot of what is seen.
 - The catalog's own world concluded that the validator's six widgets were "widgets no story uses": the story Points of view uses them.
 
+
+## Reviewed by use (2026-12-24 and 25): how it was held to the truth
+
+One app per world on a port of the review's own, driven in headless Chrome at 1920 by 1080 and a phone's width. For every individual of the
+Linden Family (also with Desmond stated as his daughter's spouse), the Corner Kitchen, the Town Hall, the Family Fair, Bremen Musician Town, the
+Valley Line and its day one (also with every rule on), A Brake Job, ASCII Town, the Administration world (104 individuals) and Four Generations
+(54), on TypeScript, Postgres and the OWL rules:
+
+- the lines of `GET /api/validator?thing=&check=1` against `GET /api/world` on the same engine (every link, class, value and check of the
+  thing, and nothing else);
+- each "on record" against the world's own `stated`; each "HermiT agrees" against HermiT asked apart about the file the app exports
+  (`/api/owl/ontology.ttl?switched=1`, reasoned by the same runner in a process of the review's own); each "by the engines alone" against the
+  three engines' own `/api/world` answers; each cell a line names against the tables' own fields (a computed field, in a row that is there);
+- the headline and the chips against the lines' marks; what HermiT alone holds about the thing against HermiT asked apart.
+
+About 800 points of view. None wore a mark it had not earned.
+
+## What the review found, and what changed
+
+Each has a test that failed before (the outputs are in the commit messages of 2026-12-25).
+
+- **A world whose clock runs: the engines "differed" when they did not.** The comparison asked each engine at whatever instant the latest look
+  had pinned (`sheet.now`), and every page looks every few seconds. A look between two engines moved the instant, and cells that read the clock
+  came back different: the Family Fair's first check said 19 of 4,308 cells differ. A kept comparison would have left those red on a line until
+  a row changed. One instant is named for the whole comparison now.
+- **A green seal over a world HermiT had said nothing about.** A ROBOT run that failed after the profile check passed (its container did not
+  start, it ran out of memory) was reported as a refusal of the file, said as a note among good news, and the verdict was green. It is HermiT not
+  reached (`owl_reasoner.reason`), and the seal is amber.
+- **A green seal and "0 of 0"** on a thing of which nothing is said (the Fair's Gran).
+- **A green seal over a refusal** (the Valley Line's day one with every rule on, before any contradiction): amber now, for the reason above.
+- **"(and the same 1968 for the whole world)"** was said whenever the thing's own cells agreed. It is said only when the whole world agreed; a
+  cell that differs elsewhere is said with how many, and an engine left out of the comparison is named.
+- **The sentence after a contradiction** counted the contradiction among the conclusions HermiT reaches when asked again (8 for 7).
+- **`POST /api/owl/check`** said "HermiT and this page differ on 18 facts" on the Corner Kitchen: it held HermiT against the stored rulebook's
+  engine, which has no candidate rows for a kind of link a world brings (`Properties.IsCarried`). Such a world is read from its tables.
+- **Words.** The headline says what it counts ("N of N lines about X are vouched for"; "from X's point of view" gave "Dot's Dogs's"). A count of
+  one is said as one. "OWL" is "OWL 2 DL". A chip that counts nothing is not shown ("0 the engines agree" read as a failing score) and the
+  engines' chip is "by the engines alone", since the engines also agree on the lines HermiT vouches for. The engines' sentence counts lines and
+  says why it may be fewer than the headline's (a typed value is nobody's to work out: "4 of 4" beside "the same 3 cells" had no word on why).
+  What HermiT alone concludes says "not counted", says "concludes" as its chip does, counts one as one, and says how many there are in the whole
+  world. "The one place it parts from OWL" is gone: on day one it stood under a refusal that is a second place. A refusal names the kind of fact
+  by its label ("can reach"), and the contradiction's card names the axiom that found it.
+- **The headline over a contradiction** was a count that went up when the mistake was made (9 of 9, then 12 of 12, beside a red seal). It is
+  "Desmond is part of a contradiction". A contradiction that is somebody else's is a note under a green seal (it was a red bullet).
+- **What a person sees while a check is out.** A line on record wears its mark at once; the red of a contradiction is there on the press that
+  made it; what is still out says "N being checked" (it was a bare number, and "0 on record" for a moment).
+- **Gestures.** A concluded line has a ring where a stated line has its cross: pressed, the line is on record (when its kind is one a reader
+  may state). Go to somebody takes a part of a name and says when nobody is called that. A class or a kind of fact picked on the page around
+  opens on the world's first thing and says why (it was one line of error on an empty page). The mark of what HermiT alone concludes is a loop
+  (it was a plus, the sign that states a fact). A door's arrows are larger. The world's clock is at the validator's top (as a window, the
+  header's clock is covered). The line of timings says which engine the check ran on.
+- **Worked-out values.** A yes or no worked out as no is folded, as on a card, and is still checked and counted.
+- **The questions** stand right under the thing (they were below the fold). Each has four answers (the closed world after the rules was a hover
+  title). "Not known" beside "does not hold" has a line on why that pair is expected: the world never says no, and HermiT says "does not hold"
+  when stating the fact would contradict what is on record (in Bremen, Martin is Donny's parent, and parent and spouse are disjoint). A question
+  the world has moved past says what was expected "when it was written". A question that waits says what for, in plain words.
+
+Looked at and left: the Town Hall lists "candidates with the most votes 0" for a person, because its worked-out values name no class they are
+about (the Family Fair's do, and a person there has none of a ride's). That is the world file's to say (`domain` on each formula); the cards
+show the same. Maple Court of the Linden Family is an "Empty building" with two people living in it: the class counts who attends.
+
+## Not done
+
+- **HermiT vouching for a class whose definition OWL 2 DL can say.** Of the built-in worlds' definitions, the ones HermiT could be handed are a
+  value on record (Arrived, Departed, Done step), a link to a member of a class it can reach (Thrill seeker), and a least number of links (Big
+  school, Junction), which also needs the individuals declared different from each other. The rest read a value a formula works out or count
+  absence over the closed world. Writing those as OWL is the catalog tool's work (`rulebook-to-ontology` writes the file and its SHACL; the app
+  never edits its runtime), and a second writer of OWL inside `owl_reasoner.py` would be a copy that drifts. Until the tool carries them, the
+  engines vouch for every defined class, and the page says so.
+- **A door dragged onto another.** The ring, the blanks and the State a fact popup state a link; a drag between two doors would state a fact
+  that is not about the thing in the middle.
+- **The validator's parts are not tested by leaving one out.** The page asks the catalog once, at its start, which parts it implements
+  (`draws`), and the catalog a world's app reads is a file (`worlds/administration.world.json`): a test would have to stand in for that answer
+  before the page's script runs. `visualizers-draw-what-the-catalog-implements.test.mjs` holds the same rule for the pictures that have a plan.

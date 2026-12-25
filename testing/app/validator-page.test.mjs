@@ -117,6 +117,18 @@ test('the validator as a view: the count, the marks, the walk and its trail, the
     await page.click(undo.x, undo.y);
     await worldSays(app, (t) => !holds(t, 'Ella', 'isVisiting', 'MapleCourt'), 'the visit taken back');
     await page.until(`${V}.validator.checked() && ${D}.getElementById('headline').textContent === '13 of 13 lines about Ella are vouched for'`, 'thirteen again');
+    // a concluded line is put on record from where it stands: the ring where a stated line has its cross; then its cross takes it back
+    const ring = await at('[data-line="link:Ella|isChildOf|Carla"] .ring');
+    assert.ok(ring, 'a concluded line a reader may state has the ring');
+    assert.ok(await page.run(`!${D}.querySelector('[data-line="link:Ella|isParentOf|Hugo"] .ring')`), 'a line on record has none');
+    await page.click(ring.x, ring.y);
+    await worldSays(app, (t) => t.links.some((l) => l.subject === 'Ella' && l.property === 'isChildOf' && l.object === 'Carla' && l.stated), 'Ella is child of Carla, on record');
+    await page.until(`${V}.validator.checked() && ${D}.querySelector('[data-line="link:Ella|isChildOf|Carla"] .mark')?.dataset.by === 'stated'`, 'the line wears the mark of a line on record');
+    assert.equal(await page.run(`${V}.validator.thing()`), 'Ella', 'the press stated the line: it did not walk through the door');
+    assert.deepEqual(await tally(), { stated: 8, hermit: 5 });
+    const back = await at('[data-line="link:Ella|isChildOf|Carla"] .x');
+    await page.click(back.x, back.y);
+    await page.until(`${V}.validator.checked() && ${D}.querySelector('[data-line="link:Ella|isChildOf|Carla"] .mark')?.dataset.by === 'hermit'`, 'concluded again, and HermiT agrees');
     // her pencil opens the card every visualizer shares (the name, the picture, a new kind of fact)
     const pencil = await at('#pencil');
     await page.click(pencil.x, pencil.y);
@@ -148,7 +160,9 @@ test('the validator as a view: the count, the marks, the walk and its trail, the
     assert.ok(await page.run(`${D}.querySelector('.door[data-door="Desmond"]').classList.contains('clash')`), 'the door of the other one in it is red');
     assert.match(await page.run(`${D}.getElementById('says').textContent`), /Asked again without the axioms that only forbid \(Disjoint\), HermiT reaches each of the/);
     assert.equal((await tally()).contradiction, 1);
-    assert.equal(await headline(), '14 of 14 lines about Ella are vouched for', 'the rules still conclude the rest, and it is all vouched for');
+    assert.equal(await headline(), 'Ella is part of a contradiction', 'the headline is the contradiction, with no count beside the red seal');
+    assert.equal(await page.run(`${D}.querySelector('#me .part.clash .axiom').textContent`), 'Disjoint: “is parent of” and “is spouse of” cannot both hold between the same two things.');
+    assert.deepEqual(await tally(), { contradiction: 1, stated: 7, hermit: 6 }, 'the counts are the chips\'');
     await page.shot(path.join(SHOTS, 'contradiction.png'), { width: 1920, height: 1080 });
 
     // the engine is a control at the top: the point of view worked out again on Postgres, with its milliseconds
@@ -157,7 +171,10 @@ test('the validator as a view: the count, the marks, the walk and its trail, the
     await page.until(`${V}.validator.checked() && ${V}.validator.answer().engine === 'postgres'`, 'the point of view, on Postgres');
     assert.equal(await page.run(`${D}.querySelector('#engines [aria-pressed="true"]').dataset.engine`), 'postgres');
     assert.match(await page.run(`${D}.querySelector('#engines [data-engine="postgres"]').textContent`), /Postgres \d+ ms/);
-    assert.equal(await headline(), '14 of 14 lines about Ella are vouched for');
+    assert.equal(await headline(), 'Ella is part of a contradiction');
+    assert.match(await page.run(`${D}.querySelector('#says [data-about="timing"]').textContent`), /^Checked on Postgres\. HermiT answered in \d+ ms/, 'the page says which engine the check ran on');
+    // the world's clock is at the validator's top (as a window, the header's clock is covered)
+    assert.match(await page.run(`${D}.getElementById('clock').textContent`), /^\d+:\d\d:\d\d [AP]M, (stopped|running)$/);
     assert.deepEqual(page.errors(), [], 'the page threw nothing');
   } finally { await page.close(); await app.stop(); }
 });
@@ -220,5 +237,41 @@ test('going to somebody by a part of the name, a name nobody has, a class picked
     await page.until(`window.validator.checked() && !!window.__during`, 'checked again');
     assert.deepEqual(await page.run(`window.__during`), { stated: 'stated', concluded: 'pending', chips: ['●5 on record', '3 being checked'] });
     assert.deepEqual(page.errors().filter((e) => !/Person is a class/.test(e)), [], 'the page threw nothing else');
+  } finally { await page.close(); await app.stop(); }
+});
+
+// The competency questions of a world, on the thing they are about (Bremen Musician Town; found in the way of a story written to be filmed, 2026-12-24).
+test('the questions asked of the world: above the fold, four answers each, and plain words where a question waits or the world has moved on', { skip, timeout: 5 * 60 * 1000 }, async () => {
+  const PORT = 44307;
+  const hubPath = path.join(tempDir('validator-questions-'), 'effortless-rulebook.json');
+  fs.copyFileSync(committedHub(), hubPath);
+  const rows = worldRows(fs.readFileSync(path.join(PROJECT, 'worlds/bremen-musician-town.world.json'), 'utf8'), hubPath);
+  layWorld({ hubPath, world: Object.fromEntries(Object.entries(rows).map(([name, data]) => [name, { data }])) });
+  const app = await startApp({ port: PORT, engine: 'typescript', env: { RULEBOOK_PATH: hubPath } });
+  const page = await openPage(`http://127.0.0.1:${PORT}/validator/?thing=Donny`, { timeoutMs: 60000 });
+  const asked = (question) => page.run(`(() => { const li = [...document.querySelectorAll('.questions li')].find((x) => x.querySelector('.q').textContent.startsWith(${JSON.stringify(question)})); if (!li) return null;
+    return { small: li.querySelector('.q small').textContent, moved: li.querySelector('.q small').classList.contains('moved'), boxes: [...li.querySelectorAll('.answers div')].map((d) => d.querySelector('dt').textContent + ': ' + d.querySelector('dd').textContent), said: [...li.querySelectorAll('.q-said')].map((p) => p.textContent) }; })()`);
+  try {
+    await page.size(1920, 1080);
+    await page.until(`window.validator?.thing() === 'Donny' && window.validator.checked() && document.querySelectorAll('.questions .answers').length >= 3`, 'Donny, checked, his questions answered');
+    // the questions stand right under the thing itself, on the screen without a scroll (they were under everything else)
+    const where = await page.run(`(() => { const q = document.querySelector('[data-part="questions"]').getBoundingClientRect(), r = document.querySelector('[data-part="record"]').getBoundingClientRect(); return { top: q.top, record: r.top, window: innerHeight }; })()`);
+    assert.ok(where.top < where.record && where.top < where.window - 200, JSON.stringify(where));
+    // four answers side by side: this world, HermiT, a closed world as stated and after the rules (the last was only a hover title)
+    assert.deepEqual((await asked('Is Donny a child of Martin?')).boxes, ['This world: holds', 'HermiT: holds', 'A closed world, as stated: absent', 'A closed world, after the rules: present']);
+    // "not known" beside "does not hold" is the expected pair, and the page says why it is no disagreement
+    const spouse = await asked('Is Martin Donny\'s spouse?');
+    assert.deepEqual(spouse.boxes.slice(0, 2), ['This world: not known', 'HermiT: does not hold']);
+    assert.deepEqual(spouse.said, ['This world never says no: a fact holds or is not known. HermiT says “does not hold” when stating the fact would contradict what is on record.']);
+    // a question that waits for a kind of fact kept out of the ontology says so plainly (it read "Not asked: needs is grandparent of in the ontology: it is switched out")
+    assert.deepEqual((await asked('Is Otto Donny\'s grandparent?')).said, ['Not asked here: “is grandparent of” is switched out of this world’s ontology.']);
+    // a question the world has moved past: Clara is stated to be his parent, and what was expected is said as of when it was written
+    const before = await asked('Is Clara Donny\'s parent?');
+    assert.deepEqual([before.small, before.moved], ['expected: not known', false]);
+    await app.api('POST', '/api/world/edit', { ops: [{ op: 'state', subject: 'Clara', property: 'isParentOf', object: 'Donny' }] });
+    await page.until(`window.validator.checked() && [...document.querySelectorAll('.questions li')].some((x) => /Is Clara Donny/.test(x.textContent) && /This world: ?holds|This worldholds/.test(x.textContent.replace(/\\s+/g, ' ')))`, 'the question, asked again of the world as it is now');
+    const after = await asked('Is Clara Donny\'s parent?');
+    assert.deepEqual([after.small, after.moved, after.boxes.slice(0, 2)], ['expected not known when it was written: this world answers otherwise now', true, ['This world: holds', 'HermiT: holds']]);
+    assert.deepEqual(page.errors(), [], 'the page threw nothing');
   } finally { await page.close(); await app.stop(); }
 });

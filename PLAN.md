@@ -43,16 +43,22 @@ A line leaves this file when it is committed, pushed and green in `testing/test-
 - **Scale past 1,025 individuals in one ancestor line**: at 2,049 Postgres and the OWL rules take half a minute
   (`docs/checks.md`, Scale).
 
-## The HermiT validator (owner, 2026-12-24; built: `notes/the-validator.md`)
+## The HermiT validator (owner, 2026-12-24; built and reviewed by use: `notes/the-validator.md`)
 
-Built, pushed and green (`validator-answer`, `validator-page`, `hermit-anywhere`): the view, its server, the header's Ask HermiT as a window. Open:
+Built, reviewed, pushed and green (`validator-answer`, `validator-page`, `hermit-anywhere`): the view, its server, the header's Ask HermiT as a window.
+The review's findings and what changed are the last sections of the note. Open:
 
 - **The owner has not looked at it yet.** It is on this machine once the app is started again (Ask HermiT on any page, or the + of the row of views).
-- **HermiT could vouch for a class whose definition OWL can say** (Big school: a least number of links). Today every defined class is the engines' to
-  vouch for, because the file HermiT is asked about carries the rules that have a switch and no definition.
-- **A door cannot be dragged onto another** to state a link between two things that are not the middle: stating is the State a fact popup and the card.
-- **`POST /api/owl/check` still holds HermiT against the stored rulebook's own engine in a small world**, which concludes nothing for a kind of fact a
-  world brings (the Corner Kitchen: "differ on 18 facts"). No page asks it any more; `owl-reasoner.test.mjs` does, for the rounds.
+- **HermiT could vouch for a class whose definition OWL 2 DL can say** (Big school: a least number of links; Arrived: a value on record). Today every
+  defined class is the engines' to vouch for. The work is the catalog tool's (`rulebook-to-ontology` writes the file HermiT reads): the note says which
+  definitions it could carry and what a least number needs (the individuals declared different).
+- **The Town Hall's worked-out values name no class they are about**, so a person's point of view (and card) lists "candidates with the most votes 0",
+  a number of the hall's. The Family Fair's formulas each say their `domain`; the Town Hall's world file should, with its tests run after.
+- **A door cannot be dragged onto another** to state a link between two things that are not the middle: stating is the ring on a concluded line, a blank,
+  the State a fact popup and the card.
+- **The validator's parts are not tested by leaving one out of the catalog** (the page reads the catalog once, from a file).
+- **A check takes one to three seconds after a change** (HermiT is a new process each asking, twice for a world with a contradiction). What is on
+  record and a contradiction show at once; the green seal waits for HermiT. A reasoner kept running between askings would shorten it.
 - **A published stage has not run it**: there HermiT is a Java process fetched on the first asking, and the engines' comparison needs each engine's part.
 - **A view's column name over 63 bytes** is cut short by Postgres (the hosted `rulebook-to-postgres` writes it whole): the app now finds the column by the
   name as the database kept it (`cutShort` in `app/lib/engines.mjs`); the tool could shorten such a name itself, as it does a function's.

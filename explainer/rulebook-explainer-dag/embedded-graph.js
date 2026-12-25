@@ -5893,7 +5893,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"WorldTextId": "validator-say-hermit-agrees", "Text": "HermiT, a reasoner from outside this project, read this world as OWL 2 DL, finds it consistent, and reaches each of the {count} conclusions about {name} that OWL 2 DL can state.", "Name": "validator-say-hermit-agrees"},
       {"WorldTextId": "validator-say-hermit-nothing", "Text": "HermiT, a reasoner from outside this project, read this world as OWL 2 DL and finds it consistent. No line about {name} is a conclusion OWL 2 DL can state.", "Name": "validator-say-hermit-nothing"},
       {"WorldTextId": "validator-say-hermit-differs", "Text": "HermiT read this world as OWL 2 DL, and the two differ about {name}: look at the red lines.", "Name": "validator-say-hermit-differs"},
-      {"WorldTextId": "validator-say-self", "Text": "HermiT also concludes {count} facts about {name} that this world does not: a link from a thing to itself, and what may follow from one. No rule of this world concludes that a thing is linked to itself. That is this world’s own decision, and the one place it parts from OWL 2 DL. They are listed under {name} and are not counted above.", "Name": "validator-say-self"},
+      {"WorldTextId": "validator-say-self", "Text": "HermiT also concludes {count} facts about {name} that this world does not: a link from a thing to itself, and what may follow from one. No rule of this world concludes that a thing is linked to itself. That is this world’s own decision. They are listed under {name} and are not counted above.", "Name": "validator-say-self"},
       {"WorldTextId": "validator-say-engines-agree", "Text": "{engines} each worked this world out, and give the same answer on every line about {name}.", "Name": "validator-say-engines-agree"},
       {"WorldTextId": "validator-say-engines-differ", "Text": "{engines} each worked this world out, and do not all give the same answer about {name}: look at the red lines ({count}).", "Name": "validator-say-engines-differ"},
       {"WorldTextId": "validator-say-engines-unavailable", "Text": "The engines could not be held against each other: {reason}", "Name": "validator-say-engines-unavailable"},
@@ -5909,7 +5909,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"WorldTextId": "validator-again-title", "Text": "Ask HermiT again, and hold the engines against each other again", "Name": "validator-again-title"},
       {"WorldTextId": "validator-checking", "Text": "Checking {lines} lines about {name}", "Name": "validator-checking"},
       {"WorldTextId": "validator-checking-who", "Text": "HermiT is reading this world as OWL 2 DL, and the engines are being held against each other, cell for cell.", "Name": "validator-checking-who"},
-      {"WorldTextId": "validator-checked", "Text": "HermiT answered in {hermit} ms, the engines were compared in {engines} ms.", "Name": "validator-checked"},
+      {"WorldTextId": "validator-checked", "Text": "Checked on {engine}. HermiT answered in {hermit} ms, the engines were compared in {engines} ms.", "Name": "validator-checked"},
       {"WorldTextId": "validator-tally-stated", "Text": "on record", "Name": "validator-tally-stated"},
       {"WorldTextId": "validator-tally-hermit", "Text": "HermiT agrees", "Name": "validator-tally-hermit"},
       {"WorldTextId": "validator-tally-engines", "Text": "by the engines alone", "Name": "validator-tally-engines"},
@@ -5955,8 +5955,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"WorldTextId": "validator-why-difference", "Text": "this world does not conclude it", "Name": "validator-why-difference"},
       {"WorldTextId": "validator-q-world", "Text": "This world", "Name": "validator-q-world"},
       {"WorldTextId": "validator-q-hermit", "Text": "HermiT", "Name": "validator-q-hermit"},
-      {"WorldTextId": "validator-q-closed", "Text": "A closed world", "Name": "validator-q-closed"},
-      {"WorldTextId": "validator-q-closed-rl", "Text": "A closed world, after OWL 2 RL’s rules", "Name": "validator-q-closed-rl"},
+      {"WorldTextId": "validator-q-closed", "Text": "A closed world, as stated", "Name": "validator-q-closed"},
+      {"WorldTextId": "validator-q-closed-rl", "Text": "A closed world, after the rules", "Name": "validator-q-closed-rl"},
       {"WorldTextId": "validator-q-expected", "Text": "expected: {answer}", "Name": "validator-q-expected"},
       {"WorldTextId": "validator-q-asking", "Text": "Asking HermiT", "Name": "validator-q-asking"},
       {"WorldTextId": "validator-q-not-asked", "Text": "Not asked: {reason}", "Name": "validator-q-not-asked"},
@@ -5986,7 +5986,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"WorldTextId": "validator-say-aside-one", "Text": "Asked again without the axioms that only forbid ({rules}), HermiT reaches the one conclusion about {name} that OWL 2 DL can state.", "Name": "validator-say-aside-one"},
       {"WorldTextId": "validator-say-aside-nothing", "Text": "Asked again without the axioms that only forbid ({rules}), HermiT answers. No line about {name} is a conclusion OWL 2 DL can state.", "Name": "validator-say-aside-nothing"},
       {"WorldTextId": "validator-say-hermit-agrees-one", "Text": "HermiT, a reasoner from outside this project, read this world as OWL 2 DL, finds it consistent, and reaches the one conclusion about {name} that OWL 2 DL can state.", "Name": "validator-say-hermit-agrees-one"},
-      {"WorldTextId": "validator-say-self-one", "Text": "HermiT also concludes one fact about {name} that this world does not: a link from a thing to itself, or what may follow from one. No rule of this world concludes that a thing is linked to itself. That is this world’s own decision, and the one place it parts from OWL 2 DL. It is listed under {name} and is not counted above.", "Name": "validator-say-self-one"},
+      {"WorldTextId": "validator-say-self-one", "Text": "HermiT also concludes one fact about {name} that this world does not: a link from a thing to itself, or what may follow from one. No rule of this world concludes that a thing is linked to itself. That is this world’s own decision. It is listed under {name} and is not counted above.", "Name": "validator-say-self-one"},
       {"WorldTextId": "validator-say-engines-agree-some", "Text": "{engines} each worked this world out, and give the same answer on every line about {name} that an engine works out ({cells} of the {lines}: a value somebody typed is nobody’s to work out).", "Name": "validator-say-engines-agree-some"},
       {"WorldTextId": "validator-say-engines-none", "Text": "{engines} each worked this world out. No line about {name} is worked out by an engine: all of it was typed.", "Name": "validator-say-engines-none"},
       {"WorldTextId": "validator-say-engines-whole", "Text": "The same goes for all {all} cells of the whole world.", "Name": "validator-say-engines-whole"},
@@ -5999,9 +5999,21 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"WorldTextId": "validator-seal-good", "Text": "Every line is vouched for", "Name": "validator-seal-good"},
       {"WorldTextId": "validator-seal-clash", "Text": "A contradiction", "Name": "validator-seal-clash"},
       {"WorldTextId": "validator-seal-bad", "Text": "Something differs, or nobody else could be asked", "Name": "validator-seal-bad"},
-      {"WorldTextId": "validator-seal-partial", "Text": "Vouched for by the engines alone: HermiT gave no answer", "Name": "validator-seal-partial"},
+      {"WorldTextId": "validator-seal-partial", "Text": "Every line is vouched for, and HermiT was not heard on this world as it stands", "Name": "validator-seal-partial"},
       {"WorldTextId": "validator-seal-empty", "Text": "Nothing to check", "Name": "validator-seal-empty"},
-      {"WorldTextId": "validator-seal-checking", "Text": "Being checked", "Name": "validator-seal-checking"}
+      {"WorldTextId": "validator-seal-checking", "Text": "Being checked", "Name": "validator-seal-checking"},
+      {"WorldTextId": "validator-headline-clash", "Text": "{name} is part of a contradiction", "Name": "validator-headline-clash"},
+      {"WorldTextId": "validator-headline-clash-many", "Text": "{name} is part of {count} contradictions", "Name": "validator-headline-clash-many"},
+      {"WorldTextId": "validator-say-self-world", "Text": "In the whole world HermiT concludes this many links from a thing to itself: {self}. Facts that may follow from them: {after}.", "Name": "validator-say-self-world"},
+      {"WorldTextId": "validator-contradiction-axiom", "Text": "{rule}: “{a}” and “{b}” cannot both hold between the same two things.", "Name": "validator-contradiction-axiom"},
+      {"WorldTextId": "validator-contradiction-axiom-class", "Text": "{rule}: nothing can be both {a} and {b}.", "Name": "validator-contradiction-axiom-class"},
+      {"WorldTextId": "validator-put-on-record", "Text": "Put this on record: state it", "Name": "validator-put-on-record"},
+      {"WorldTextId": "validator-clock-running", "Text": "{time}, running", "Name": "validator-clock-running"},
+      {"WorldTextId": "validator-clock-stopped", "Text": "{time}, stopped", "Name": "validator-clock-stopped"},
+      {"WorldTextId": "validator-q-expected-other", "Text": "expected {answer} when it was written: this world answers otherwise now", "Name": "validator-q-expected-other"},
+      {"WorldTextId": "validator-q-needs-rules", "Text": "Not asked here: the question is for a world with {rules} on.", "Name": "validator-q-needs-rules"},
+      {"WorldTextId": "validator-q-needs-kind", "Text": "Not asked here: “{kind}” is switched out of this world’s ontology.", "Name": "validator-q-needs-kind"},
+      {"WorldTextId": "validator-q-open-world", "Text": "This world never says no: a fact holds or is not known. HermiT says “does not hold” when stating the fact would contradict what is on record.", "Name": "validator-q-open-world"}
     ]
   },
   "Engines": {
@@ -90974,4 +90986,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Worlds": "world"
     }
   }
-}, stamp: "b38870238d2cdae5" };
+}, stamp: "e05d2eca9ef8eb00" };

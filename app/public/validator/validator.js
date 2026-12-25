@@ -8,7 +8,7 @@
 // the card (street/scene/card.js) and the world's bar (street/scene/worldbar.js). It names no class, no property and no table.
 import { cardPopup, visibleBox } from '../street/scene/card.js';
 import { worldBar } from '../street/scene/worldbar.js';
-import { momentWords, instantMs } from '../time-words.js';
+import { momentWords, instantMs, clockTime } from '../time-words.js';
 
 const $ = (id) => document.getElementById(id);
 const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -50,7 +50,7 @@ const face = (id, size = '') => {
 };
 
 // ------------------------------------------------------------------ who vouches: the mark a line wears
-const GLYPH = { stated: '●', hermit: '✓', engines: '≡', 'hermit-only': '+', difference: '≠', nobody: '?', open: '?', pending: '' };
+const GLYPH = { stated: '●', hermit: '✓', engines: '≡', 'hermit-only': '↺', difference: '≠', nobody: '?', open: '?', pending: '' };
 // (a line on record wears its mark before the check is back: that somebody stated it is the world's own answer, and needs nobody else)
 const ON_RECORD = { by: 'stated', hermit: null, engines: null };
 const vouchOf = (line) => line.vouch ?? marks.get(line.id) ?? (line.stated === true ? ON_RECORD : null);
@@ -68,6 +68,7 @@ const mark = (line) => { const v = vouchOf(line), by = v ? v.by : 'pending'; ret
 // A line's "why": the explainer's own mark on the cell that holds it (the rule behind it and the values it came from, down to what was stated).
 const why = (line) => (line.at ? `<span class="why-icon" role="img" aria-label="${esc(words('explain-icon'))}" data-er-dag="${esc(line.at.table)}.${esc(line.at.field)}" data-er-row="${esc(line.at.key)}">i</span>` : '');
 const cross = (line) => (line.takeBack ? `<button type="button" class="x" data-take-back="${esc(line.id)}" title="${esc(words('validator-take-back'))}" aria-label="${esc(words('validator-take-back'))}">×</button>` : '');
+const ring = (line) => (line.putOnRecord ? `<button type="button" class="ring" data-put-on-record="${esc(line.id)}" title="${esc(words('validator-put-on-record'))}" aria-label="${esc(words('validator-put-on-record'))}"></button>` : '');
 const how = (line) => (line.rules?.length ? words('validator-rule', { rule: line.rules.map((r) => r.label).join(', ') }) : line.definition ? words('validator-definition') : line.formula ? words('validator-formula') : '');
 const byOf = (line) => vouchOf(line)?.by ?? 'pending';
 
@@ -86,6 +87,9 @@ function drawTop() {
     const ms = e.id === now ? pov?.ms : took.get(e.id);
     return `<button type="button" data-engine="${esc(e.id)}" aria-pressed="${e.id === now}"${e.ok ? '' : ' disabled'} title="${esc(e.ok ? `${e.label}: ${e.description}` : words('validator-engine-unavailable', { engine: e.label, reason: e.reason }))}">${esc(world.engineLabels?.[e.id] ?? e.label)}${ms != null ? ` <small>${esc(words('validator-ms', { ms }))}</small>` : ''}</button>`;
   }).join('');
+  const clock = pov?.clock ?? world.clock;
+  $('clock').hidden = !clock?.now;
+  if (clock?.now) { $('clock').textContent = words(clock.running ? 'validator-clock-running' : 'validator-clock-stopped', { time: clockTime(clock.now) }); $('clock').title = words('hall-clock', { time: momentWords(clock.now, null) }); }
   $('again').textContent = words('validator-again');
   $('again').title = words('validator-again-title');
   $('again').disabled = checked === null;
@@ -98,10 +102,14 @@ function drawVerdict() {
   // What the seal says is the server's word (audit.state): good, clash, bad, partial (the engines alone: HermiT gave no answer), empty (nothing is said
   // of the thing, so nothing was checked). Until the check is back it turns, unless there is nothing to check.
   const state = a ? a.state : pov.lines.length ? 'checking' : 'empty';
-  $('verdict').dataset.state = state;
-  $('seal').textContent = { good: '✓', bad: '≠', clash: '!', partial: '~', empty: '–', checking: '' }[state];
-  $('seal').title = words(`validator-seal-${state}`);
-  $('headline').textContent = a ? a.headline : !pov.lines.length ? words('validator-headline-none', { name }) : words(pov.lines.length === 1 ? 'validator-checking-one' : 'validator-checking', { lines: pov.lines.length, name });
+  // (a contradiction the thing is part of is the world's own finding, a line of the answer before anybody else is asked: the red is there at once, on the
+  // press that made it, and what turns meanwhile is the check of who else finds it)
+  const early = !a && clashes > 0;
+  $('verdict').dataset.state = early ? 'clash' : state;
+  $('verdict').classList.toggle('still-checking', early);
+  $('seal').textContent = { good: '✓', bad: '≠', clash: '!', partial: '~', empty: '–', checking: '' }[early ? 'clash' : state];
+  $('seal').title = words(`validator-seal-${early ? 'clash' : state}`);
+  $('headline').textContent = a ? a.headline : early ? words(clashes === 1 ? 'validator-headline-clash' : 'validator-headline-clash-many', { name, count: clashes }) : !pov.lines.length ? words('validator-headline-none', { name }) : words(pov.lines.length === 1 ? 'validator-checking-one' : 'validator-checking', { lines: pov.lines.length, name });
   if (!draws('Vouchers')) { $('tally').innerHTML = ''; $('says').innerHTML = ''; return; }
   const all = [...pov.lines, ...(pov.reasonerOnly ?? [])];
   const n = (by) => all.filter((l) => byOf(l) === by).length;
@@ -111,7 +119,7 @@ function drawVerdict() {
     + item('difference', 'validator-tally-difference') + item('nobody', 'validator-tally-nobody') + item('pending', 'validator-tally-pending') + item('hermit-only', 'validator-tally-hermit-only');
   $('says').innerHTML = a
     ? a.says.map((s) => `<li class="${esc(s.tone)}" data-about="${esc(s.about)}">${esc(s.text)}</li>`).join('')
-      + (a.hermit.ms != null && a.engines.ms != null ? `<li class="quiet" data-about="timing">${esc(words('validator-checked', { hermit: a.hermit.ms, engines: a.engines.ms }))}${pov.clock?.running && a.engines.compared ? ` ${esc(words('validator-clock-runs'))}` : ''}</li>` : '')
+      + (a.hermit.ms != null && a.engines.ms != null ? `<li class="quiet" data-about="timing">${esc(words('validator-checked', { engine: world.engineLabels?.[pov.engine] ?? pov.engine, hermit: a.hermit.ms, engines: a.engines.ms }))}${pov.clock?.running && a.engines.compared ? ` ${esc(words('validator-clock-runs'))}` : ''}</li>` : '')
     : pov.lines.length ? `<li class="quiet working">${esc(words('validator-checking-who'))}</li>` : '';
 }
 
@@ -138,7 +146,7 @@ function drawMe() {
   const id = pov.thing.id, name = pov.thing.label;
   const of = (part) => pov.lines.filter((l) => l.part === part);
   const section = (part, title, body, extra = '') => (body ? `<section class="part" data-part="${part}"><h3>${esc(title)}${extra}</h3>${body}</section>` : '');
-  const is = of('is').map((l) => `<span class="chip is ${esc(l.state)}" data-line="${esc(l.id)}" data-by="${byOf(l)}" title="${esc([how(l), l.definition?.meaning].filter(Boolean).join(': '))}">${esc(l.words)}<small>${esc(words(l.state === 'stated' ? 'stated-tag' : l.state === 'defined' ? 'defined-tag' : 'concluded-tag'))}</small>${mark(l)}${l.stated ? '' : why(l)}${cross(l)}</span>`).join('');
+  const is = of('is').map((l) => `<span class="chip is ${esc(l.state)}" data-line="${esc(l.id)}" data-by="${byOf(l)}" title="${esc([how(l), l.definition?.meaning].filter(Boolean).join(': '))}">${esc(l.words)}<small>${esc(words(l.state === 'stated' ? 'stated-tag' : l.state === 'defined' ? 'defined-tag' : 'concluded-tag'))}</small>${mark(l)}${l.stated ? '' : why(l)}${cross(l)}${ring(l)}</span>`).join('');
   const record = of('record').filter((l) => l.kind === 'value');
   // (as on a card: a helper value the world's arithmetic reads is folded, and so is a yes or no worked out as no: in an open world a fact is true or
   // not known, and a list of every "no" hides the lines that say something. Folded lines are checked and counted like the others.)
@@ -157,10 +165,15 @@ function drawMe() {
     if (q?.error) return `<p class="q-said bad">${esc(q.error)}</p>`;
     if (q?.answer && !q.answer.ran) return `<p class="q-said">${esc(words('validator-q-not-asked', { reason: q.answer.reason }))}</p>`;
     if (!got) return `<p class="q-said working">${esc(words('validator-q-asking'))}</p>`;
-    if (!got.asked) return `<p class="q-said">${esc(words('validator-q-not-asked', { reason: got.reason }))}</p>`;
+    if (!got.asked) return `<p class="q-said quiet">${esc(got.needs?.rules ? words('validator-q-needs-rules', { rules: got.needs.rules.join(', ') }) : got.needs?.kind ? words('validator-q-needs-kind', { kind: got.needs.kind }) : words('validator-q-not-asked', { reason: got.reason }))}</p>`;
     return `<dl class="answers" data-agree="${got.hermitAgrees && got.engineAgrees}"><div><dt>${esc(words('validator-q-world'))}</dt><dd>${answer(got.engine)}</dd></div><div><dt>${esc(words('validator-q-hermit'))}</dt><dd>${answer(got.hermit)}</dd></div>`
-      + `<div title="${esc(words('validator-q-closed-rl'))}: ${esc(words(`validator-answer-${got.afterRL}`))}"><dt>${esc(words('validator-q-closed'))}</dt><dd>${answer(got.closedWorld)}</dd></div></dl>`;
+      + `<div><dt>${esc(words('validator-q-closed'))}</dt><dd>${answer(got.closedWorld)}</dd></div><div><dt>${esc(words('validator-q-closed-rl'))}</dt><dd>${answer(got.afterRL)}</dd></div></dl>`
+      // (an open world never says no, and HermiT can: the pair "not known" and "does not hold" is the expected one, said so it is not read as a disagreement)
+      + (got.engine === 'not-known' && got.hermit === 'does-not-hold' ? `<p class="q-said quiet">${esc(words('validator-q-open-world'))}</p>` : '');
   };
+  // (what was expected of a question is said as it stands while the world still answers so; a world that has since been told more says the question is behind it)
+  const expected = (row) => { const got = q?.answer?.questions?.find((x) => x.id === row.id); const moved = got?.asked && !(got.hermitAgrees && got.engineAgrees);
+    return `<small${moved ? ' class="moved"' : ''}>${esc(words(moved ? 'validator-q-expected-other' : 'validator-q-expected', { answer: words(`validator-answer-${row.expected}`) }))}</small>`; };
   $('me').dataset.thing = id;
   $('me').innerHTML = `
     <div class="me-top${clashes.length ? ' clash' : ''}">
@@ -168,12 +181,12 @@ function drawMe() {
       <h2 id="me-name">${esc(name)}</h2>
       ${is && draws('PointOfView') ? `<div class="me-is" data-part="is"><span class="wording">${esc(words('validator-part-is'))}</span>${is}</div>` : ''}
     </div>
-    ${clashes.map((c) => `<section class="part clash" data-part="contradiction" data-line="${esc(c.id)}" data-by="${byOf(c)}"><h3>${esc(words('validator-part-contradiction'))}${mark(c)}${why(c)}</h3><p class="sentence">${esc(c.sentence)}</p>${vouchOf(c) ? `<p class="who">${esc(words(`validator-contradiction-${vouchOf(c).by}`))}</p>` : ''}</section>`).join('')}
+    ${clashes.map((c) => `<section class="part clash" data-part="contradiction" data-line="${esc(c.id)}" data-by="${byOf(c)}"><h3>${esc(words('validator-part-contradiction'))}${mark(c)}${why(c)}</h3><p class="sentence">${esc(c.sentence)}</p>${c.axiom ? `<p class="axiom">${esc(c.axiom)}</p>` : ''}${vouchOf(c) ? `<p class="who">${esc(words(`validator-contradiction-${vouchOf(c).by}`))}</p>` : ''}</section>`).join('')}
+    ${draws('Questions') ? section('questions', words('validator-part-questions'), pov.questions.length ? `<ul class="questions">${pov.questions.map((row) => `<li data-question="${esc(row.id)}"><p class="q">${esc(row.question)} ${expected(row)}</p>${asked(row)}</li>`).join('')}</ul>` : '') : ''}
     ${draws('PointOfView') ? section('record', words('validator-part-record'), record.length ? `<ul class="lines">${record.map(valueRow).join('')}</ul>` : '') : ''}
     ${draws('PointOfView') ? section('worked-out', words('validator-part-worked-out'), worked.length ? `<ul class="lines">${shown.map(valueRow).join('')}</ul>${noes.length ? `<details class="fold" data-fold="noes"><summary>${esc(words('validator-noes', { n: noes.length }))}</summary><ul class="lines">${noes.map(valueRow).join('')}</ul></details>` : ''}${workings.length ? `<details class="fold" data-fold="workings"><summary>${esc(words('validator-workings', { n: workings.length }))}</summary><ul class="lines">${workings.map(valueRow).join('')}</ul></details>` : ''}` : '') : ''}
     ${draws('Vouchers') ? section('reasoner', words('validator-part-reasoner'), only.length ? `<ul class="lines">${only.map((l) => `<li class="line" data-line="${esc(l.id)}" data-by="${byOf(l)}"><span class="said">${l.kind === 'class' ? `${esc(nameOf(l.subject))} ${esc(Tools.isWording('is a', l.words))} ${esc(l.words)}` : `${l.subject === id ? esc(nameOf(l.subject)) : `<button type="button" class="to" data-walk="${esc(l.subject)}">${esc(nameOf(l.subject))}</button>`} ${esc(l.words)} ${l.object === id ? esc(nameOf(l.object)) : `<button type="button" class="to" data-walk="${esc(l.object)}">${esc(nameOf(l.object))}</button>`}`}</span><small>${esc(words(`validator-why-${l.why}`))}</small>${mark(l)}</li>`).join('')}</ul>` : '') : ''}
-    ${draws('Blanks') ? section('not-known', words('validator-part-not-known'), `<div class="blanks">${near.map(blank).join('')}<button type="button" class="blank state" id="state" title="${esc(words('validator-state-title', { name }))}"><span class="plus">+</span>${esc(words('validator-state'))}</button></div>${far.length ? `<details class="fold"><summary>${esc(words('validator-more-kinds', { n: far.length }))}</summary><div class="blanks">${far.map(blank).join('')}</div></details>` : ''}`) : ''}
-    ${draws('Questions') ? section('questions', words('validator-part-questions'), pov.questions.length ? `<ul class="questions">${pov.questions.map((row) => `<li data-question="${esc(row.id)}"><p class="q">${esc(row.question)} <small>${esc(words('validator-q-expected', { answer: words(`validator-answer-${row.expected}`) }))}</small></p>${asked(row)}</li>`).join('')}</ul>` : '') : ''}`;
+    ${draws('Blanks') ? section('not-known', words('validator-part-not-known'), `<div class="blanks">${near.map(blank).join('')}<button type="button" class="blank state" id="state" title="${esc(words('validator-state-title', { name }))}"><span class="plus">+</span>${esc(words('validator-state'))}</button></div>${far.length ? `<details class="fold"><summary>${esc(words('validator-more-kinds', { n: far.length }))}</summary><div class="blanks">${far.map(blank).join('')}</div></details>` : ''}`) : ''}`;
 }
 
 // ------------------------------------------------------------------ the doors: every thing it is linked to, once, with the lines between the two
@@ -220,7 +233,7 @@ function drawDoors() {
     return `<div class="door ${solid ? 'stated' : 'concluded'}${d.clash ? ' clash' : ''}${d.id === came ? ' came' : ''}" role="button" tabindex="0" data-door="${esc(d.id)}" data-thing="${esc(d.id)}" data-walk="${esc(d.id)}" title="${esc(words('validator-door-walk', { name: nameOf(d.id) }))}">
       ${face(d.id)}
       <div class="door-text"><b class="door-name">${esc(nameOf(d.id))}${d.id === came ? `<small class="came-tag">${esc(words('validator-door-came'))}</small>` : ''}</b>
-      ${d.lines.map((l) => `<span class="door-line ${l.stated ? 'stated' : 'concluded'}" data-line="${esc(l.id)}" data-by="${byOf(l)}" title="${esc([l.way === 'out' ? `${name} ${l.words} ${nameOf(l.other)}` : `${nameOf(l.other)} ${l.words} ${name}`, how(l)].filter(Boolean).join(', '))}"><i class="way">${l.way === 'out' ? '→' : '←'}</i><span class="words">${esc(l.words)}</span>${mark(l)}${l.stated ? '' : why(l)}${cross(l)}</span>`).join('')}
+      ${d.lines.map((l) => `<span class="door-line ${l.stated ? 'stated' : 'concluded'}" data-line="${esc(l.id)}" data-by="${byOf(l)}" title="${esc([l.way === 'out' ? `${name} ${l.words} ${nameOf(l.other)}` : `${nameOf(l.other)} ${l.words} ${name}`, how(l)].filter(Boolean).join(', '))}"><i class="way">${l.way === 'out' ? '→' : '←'}</i><span class="words">${esc(l.words)}</span>${mark(l)}${l.stated ? '' : why(l)}${cross(l)}${ring(l)}</span>`).join('')}
       </div></div>`;
   };
   const side = (list) => list.map((g) => `<section class="group" data-kinds="${esc(g.kinds)}"><h3>${g.title.map(esc).join('<i class="sep">·</i>')}</h3><div class="group-doors">${g.doors.map(door).join('')}</div></section>`).join('');
@@ -419,6 +432,8 @@ document.addEventListener('click', (e) => {
   if (t.closest('.why-icon')) return;                        // (the explainer's own mark)
   const takeBack = t.closest('[data-take-back]');
   if (takeBack) { e.stopPropagation(); const line = pov.lines.find((l) => l.id === takeBack.dataset.takeBack); if (line?.takeBack) edit([line.takeBack]).catch((err) => say(err.message)); return; }
+  const put = t.closest('[data-put-on-record]');
+  if (put) { e.stopPropagation(); const line = pov.lines.find((l) => l.id === put.dataset.putOnRecord); if (line?.putOnRecord) edit([line.putOnRecord]).catch((err) => say(err.message)); return; }
   if (t.closest('#back')) { if (trail.length > 1) walk(trail[trail.length - 2], { from: document.querySelector('#trail .crumb:nth-last-of-type(2)') }); return; }
   if (t.closest('#again')) { check({ fresh: true }); return; }
   if (t.closest('#pencil')) { Card.show(pov.thing.id, $('me-face')); return; }
@@ -428,7 +443,7 @@ document.addEventListener('click', (e) => {
   if (blank) { window.FactPop.open({ anchor: blank, view: world, words, edit, subject: pov.thing.id, property: blank.dataset.blank }); return; }
   if (t.closest('#state')) { window.FactPop.open({ anchor: t.closest('#state'), view: world, words, edit, subject: pov.thing.id }); return; }
   const to = t.closest('[data-walk]');
-  if (to && !t.closest('input, .x')) walk(to.dataset.walk, { from: to });
+  if (to && !t.closest('input, .x, .ring')) walk(to.dataset.walk, { from: to });
 });
 document.addEventListener('keydown', (e) => {
   if ((e.key === 'Enter' || e.key === ' ') && e.target.matches?.('.door')) { e.preventDefault(); walk(e.target.dataset.walk, { from: e.target }); }

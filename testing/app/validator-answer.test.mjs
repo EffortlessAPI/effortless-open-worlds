@@ -77,6 +77,10 @@ test('all agreed: every line of Ella\'s point of view says who vouches for it, t
       assert.deepEqual(child.rules.map((r) => r.label), ['Inverse']);
       assert.ok(child.at.table && child.at.key && child.at.field, `the line says the cell that holds it (its explainer mark): ${JSON.stringify(child.at)}`);
       assert.equal(line(a, 'link:Hugo|isChildOf|Ella').way, 'in', 'a link she is the object of is hers too, read from her side');
+      // a concluded line can be put on record from where it stands: it says the change that states it (a line on record says none)
+      assert.deepEqual(child.putOnRecord, { op: 'state', subject: 'Ella', property: 'isChildOf', object: 'Carla' });
+      assert.equal(parent.putOnRecord, null);
+      assert.deepEqual(line(a, 'is:Ella|Person').putOnRecord, { op: 'state', subject: 'Ella', property: 'isA', object: 'Person' });
       // what she is: a class concluded by Domain and range
       const person = line(a, 'is:Ella|Person');
       assert.deepEqual([person.part, person.state, person.vouch.by], ['is', 'concluded', 'hermit']);
@@ -110,6 +114,12 @@ test('all agreed: every line of Ella\'s point of view says who vouches for it, t
     assert.ok(!visiting.blanks.some((b) => b.property === 'isVisiting'));
     await w.edit(line(visiting, 'link:Ella|isVisiting|MapleCourt').takeBack);
     assert.ok((await w.ask('Ella', 'typescript', { check: false })).blanks.some((b) => b.property === 'isVisiting'));
+    // the concluded line put on record: it is a stated line now, with the change that takes it back, and one line more is on record
+    await w.edit(line(ella, 'link:Ella|isChildOf|Carla').putOnRecord);
+    const put = await w.ask('Ella');
+    assert.deepEqual([line(put, 'link:Ella|isChildOf|Carla').stated, line(put, 'link:Ella|isChildOf|Carla').vouch.by, put.audit.counts.stated, put.audit.counts.hermit], [true, 'stated', 8, 5]);
+    await w.edit(line(put, 'link:Ella|isChildOf|Carla').takeBack);
+    assert.equal(line(await w.ask('Ella'), 'link:Ella|isChildOf|Carla').vouch.by, 'hermit');
     // nobody named: the first of the world's own order; somebody who is not here: said in words
     assert.equal((await w.ask(null, 'typescript', { check: false })).thing.id, 'Ada');
     await assert.rejects(w.ask('Nobody', 'typescript', { check: false }), /Nobody and nothing in this world is called Nobody/);
@@ -135,12 +145,16 @@ test('a contradiction: HermiT gives no list for an inconsistent world; asked aga
       // (seven: the conclusions it reaches when asked again. The contradiction is its first answer, and is not one of them: until 2026-12-24 the sentence said eight)
       assert.match(a.audit.says[1].text, /without the axioms that only forbid \(Disjoint\), HermiT reaches each of the 7 conclusions about Ella that OWL 2 DL can state/);
       assert.equal(a.audit.state, 'clash', 'the seal is the contradiction\'s');
+      // the headline is the contradiction, with no count ("16 of 16" beside a red seal read as a better score than the "13 of 13" before the mistake)
+      assert.equal(a.audit.headline, 'Ella is part of a contradiction');
+      assert.equal(clash.axiom, 'Disjoint: “is parent of” and “is spouse of” cannot both hold between the same two things.', 'the card names the axiom that found it');
       assert.equal(a.world.consistent, false);
     }
     // somebody who is no part of it is told where it is not
     const hugo = await w.ask('Hugo');
     assert.ok(!hugo.lines.some((l) => l.part === 'contradiction'));
     assert.match(hugo.audit.says[0].text, /a contradiction somewhere else in it, which Hugo is no part of/);
+    assert.deepEqual([hugo.audit.says[0].tone, hugo.audit.state, hugo.audit.headline], ['note', 'good', '7 of 7 lines about Hugo are vouched for'], 'a contradiction that is not his is a note under his green seal, not a red bullet');
     // nobody named, in a world with a contradiction: the validator opens on somebody in it
     assert.equal((await w.ask(null, 'typescript', { check: false })).thing.id, 'Desmond');
     // the Disjoint rule switched off: nothing forbids, the world is consistent, and HermiT's first answer is its list
@@ -167,7 +181,10 @@ test('outside OWL 2 DL: HermiT refuses the Valley Line\'s day one with every rul
       assert.match(a.audit.says[0].text, /^HermiT was not asked for conclusions about this world as it stands: with these rules on it is outside OWL 2 DL, where its answer would not be complete\. What puts it outside: .*"can reach"/);
       assert.ok(!/https?:/.test(a.audit.says[0].text), `no address of a term in the sentence: ${a.audit.says[0].text}`);
       assert.match(a.audit.says[1].text, /Asked again without the axioms that only forbid \(Disjoint\)/);
-      assert.deepEqual([a.audit.says[0].tone, a.audit.state], ['note', 'good'], 'HermiT was heard the second time: the seal is green, and the refusal is a note');
+      // HermiT answered only about the file without the axioms that forbid: nobody outside has said this world holds together, so the seal is amber
+      // (it was green, "7 of 7", over a refusal)
+      assert.deepEqual([a.audit.says[0].tone, a.audit.state, a.audit.headline], ['warn', 'partial', '7 of 7 lines about Millbrook are vouched for']);
+      assert.equal(line(a, 'link:Millbrook|canReach|HollowEnd').putOnRecord, null, 'a kind of fact the world works out by a transitive rule is not a reader\'s to state');
     }
     // the world still finds a contradiction, and with HermiT refusing, the engines are who vouches for it
     await w.edit({ op: 'state', subject: 'Millbrook', property: 'isCutOffFrom', object: 'HollowEnd' });
@@ -176,6 +193,8 @@ test('outside OWL 2 DL: HermiT refuses the Valley Line\'s day one with every rul
       const clash = a.lines.find((l) => l.part === 'contradiction');
       assert.ok(clash, `${engine}: the rules of the world find the contradiction`);
       assert.deepEqual([clash.vouch.by, clash.vouch.hermit, clash.vouch.engines], ['engines', null, true]);
+      assert.deepEqual([a.audit.state, a.audit.headline], ['clash', 'Millbrook is part of a contradiction']);
+      assert.equal(clash.axiom, 'Disjoint: “is cut off from” and “can reach” cannot both hold between the same two things.');
       assert.equal(a.audit.counts.verified, a.audit.counts.lines);
     }
   } finally { w.stop(); }
@@ -194,6 +213,13 @@ test('self links: HermiT also concludes that a station can reach itself, and wha
       const self = a.audit.says.find((s) => s.about === 'self');
       assert.match(self.text, /No rule of this world concludes that a thing is linked to itself\. That is this world’s own decision/);
       assert.ok(!/Her page/.test(JSON.stringify(a)), 'the first explainer\'s wording is gone');
+      // one fact is said as one, with the word the chip uses (it was "HermiT also holds 1 about Ashford"), and one page says how many there are in the
+      // whole world (the old one-line answer did; the validator said it one thing at a time)
+      assert.match(self.text, /^HermiT also concludes one fact about Ashford that this world does not/);
+      assert.match(self.text, /In the whole world HermiT concludes this many links from a thing to itself: 6\. Facts that may follow from them: 2\.$/);
+      assert.deepEqual([a.audit.counts.selfLinksInWorld, a.audit.counts.afterSelfLinksInWorld], [6, 2]);
+      // (on the Valley Line's day one the same sentence stands under a refusal for being outside OWL 2 DL: self links are not "the one place" it parts from OWL)
+      assert.ok(!/the one place/.test(self.text));
     }
     // a fact that may follow from a self link is listed as that (nothing here applies a rule to say which)
     const m = await w.ask('Millbrook');
@@ -248,6 +274,9 @@ test('the competency questions about one thing: the world\'s answer, HermiT\'s a
       assert.deepEqual(q.questions.map((x) => [x.question, x.asked, x.engine, x.hermit, x.closedWorld, x.afterRL]),
         [['Is Clara Martin\'s spouse?', true, 'holds', 'holds', 'absent', 'present'], ['Is Clara Donny\'s parent?', true, 'not-known', 'not-known', 'absent', 'absent']], engine);
     }
+    // a question that waits for a kind of fact this world keeps out of its ontology says what it waits for, for the page to say in its own words
+    const waiting = (await w.get('/api/validator/questions?thing=Donny')).questions.filter((x) => !x.asked);
+    assert.ok(waiting.length >= 1 && waiting.every((x) => x.needs && (Array.isArray(x.needs.rules) || typeof x.needs.kind === 'string')), JSON.stringify(waiting));
     // somebody no question is about: HermiT is not asked at all
     const carter = (await w.get('/api/world')).individuals.find((i) => /Carter/.test(i.label)).id;
     assert.deepEqual((await w.ask(carter, 'typescript', { check: false })).questions, []);
@@ -332,10 +361,11 @@ test('a line HermiT does not hold, a cell the engines differ on, and nobody to a
       assert.equal(a.headline, '13 of 13 lines about Ella are vouched for, by the engines alone');
       assert.equal(a.says[0].tone, 'warn', 'that HermiT gave no answer is a warning, never a note among good news');
     }
-    // HermiT refused the file and answered when asked again without the axioms that only forbid: it was heard, and the seal is green
+    // HermiT refused the file and answered when asked again without the axioms that only forbid: it vouches for the conclusions, and it was not heard on
+    // the world as it stands (what those axioms forbid, nobody outside looked at), so the seal is amber
     pov = of();
     a = vouch(view, pov, { ran: false, refused: true, reason: 'outside OWL 2 DL', violations: ['Use of non-simple property in an axiom "can reach"'], aside: { rules: ['disjoint'], ...hermit(all) } }, agreed);
-    assert.deepEqual([a.state, a.says[0].tone, a.counts.hermit], ['good', 'note', 6]);
+    assert.deepEqual([a.state, a.says[0].tone, a.counts.hermit, a.headline], ['partial', 'warn', 6, '13 of 13 lines about Ella are vouched for']);
     assert.match(a.says[0].text, /What puts it outside: Use of non-simple property in an axiom "can reach"$/);
 
     // the engines agree about her, and somewhere else in the world a cell differs: the whole world is not claimed. Until 2026-12-24 the sentence said

@@ -346,6 +346,7 @@ def ask(rulebook: dict, what: str = "the rulebook", about: str | None = None) ->
         raise of.OntologyFormError(f"{what}: Statements rows carry no Holds value: build the rulebook first, or hand over an engine's values")
     rules_on = {r["RuleId"] for r in rulebook["Rules"]["data"] if r.get("IsEnabled") is True}
     known_rules = {r["RuleId"] for r in rulebook["Rules"]["data"]}
+    rule_label = {r["RuleId"]: r.get("Label") or r["RuleId"] for r in rulebook["Rules"]["data"]}
     holds = {(s["Subject"], s["Property"], s.get("ObjectThing")): s.get("Holds") is True for s in statements}
     out_of_ontology = {p["PropertyId"]: p.get("Label") or p["PropertyId"] for p in onto.properties if p.get("IsOutOfOntology") is True}
     rows = [r for r in rulebook["CompetencyQuestions"]["data"] if about is None or about in (r.get("Subject"), r.get("Object"))]
@@ -378,12 +379,15 @@ def ask(rulebook: dict, what: str = "the rulebook", about: str | None = None) ->
         q = {"id": qid, "question": row.get("Question"), "expected": expected, "rulesOn": needs}
         off = [r for r in needs if r not in rules_on]
         if off:
-            result["questions"].append({**q, "asked": False, "reason": "needs these rules on: " + ", ".join(off)})
+            # (needs: what the question waits for, for a page that says it in its own words: the rules by their labels)
+            result["questions"].append({**q, "asked": False, "reason": "needs these rules on: " + ", ".join(off),
+                                        "needs": {"rules": [rule_label.get(r, r) for r in off]}})
             continue
         # A kind of fact switched out of the ontology is not in the file HermiT reads (to_owl, switched): nothing is
         # known of it there or here, so the question is not one this state of the ontology can be asked.
         if prop in out_of_ontology:
-            result["questions"].append({**q, "asked": False, "reason": f"needs {out_of_ontology[prop]} in the ontology: it is switched out"})
+            result["questions"].append({**q, "asked": False, "reason": f"needs {out_of_ontology[prop]} in the ontology: it is switched out",
+                                        "needs": {"kind": out_of_ontology[prop]}})
             continue
         s_iri, o_iri = onto.thing_iri[subject], onto.thing_iri[obj]
         p_iri = RDF_TYPE if prop == onto.type_pid else onto.property_iri[prop]
