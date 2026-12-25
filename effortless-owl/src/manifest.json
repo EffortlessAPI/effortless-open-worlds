@@ -183,7 +183,8 @@
         "RecordOrder": "https://example.org/effortless-open-worlds#recordOrder",
         "ValueFormula": "https://example.org/effortless-open-worlds#valueFormula",
         "IsAWorking": "https://example.org/effortless-open-worlds#isAWorking",
-        "Name": "https://example.org/effortless-open-worlds#name"
+        "Name": "https://example.org/effortless-open-worlds#name",
+        "CountOfStatedFacts": "https://example.org/effortless-open-worlds#countOfStatedFacts"
       }
     },
     "PropertyAxioms": {
@@ -290,6 +291,8 @@
         "LatestSiblingActivationSeq": "https://example.org/effortless-open-worlds#latestSiblingActivationSeq",
         "IsInEffectWhenStated": "https://example.org/effortless-open-worlds#isInEffectWhenStated",
         "IsInEffect": "https://example.org/effortless-open-worlds#isInEffect",
+        "IsOnRecord": "https://example.org/effortless-open-worlds#isOnRecord",
+        "OnRecordUnit": "https://example.org/effortless-open-worlds#onRecordUnit",
         "ListedUnit": "https://example.org/effortless-open-worlds#listedUnit",
         "InEffectUnit": "https://example.org/effortless-open-worlds#inEffectUnit",
         "ListedOffUnit": "https://example.org/effortless-open-worlds#listedOffUnit",
@@ -996,8 +999,8 @@
   },
   "junctions": {},
   "conclusionsFromAbsence": {
-    "derivedFields": 172,
-    "fromAbsence": 95,
+    "derivedFields": 175,
+    "fromAbsence": 98,
     "neverFromAbsence": 77,
     "tablesCountedWithoutBeingDeclaredComplete": [
       "DisjointChecks",
@@ -1476,6 +1479,20 @@
         ]
       },
       {
+        "table": "Properties",
+        "field": "CountOfStatedFacts",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "Statements",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": [
+          "Statements.OnRecordUnit"
+        ]
+      },
+      {
         "table": "Scenarios",
         "field": "GraphHasFactsToAdd",
         "restsOn": [],
@@ -1738,6 +1755,14 @@
       },
       {
         "table": "Statements",
+        "field": "IsOnRecord",
+        "restsOn": [],
+        "inherits": [
+          "Statements.IsInEffectWhenStated"
+        ]
+      },
+      {
+        "table": "Statements",
         "field": "LatestSiblingActivationSeq",
         "restsOn": [
           {
@@ -1813,6 +1838,14 @@
         "restsOn": [],
         "inherits": [
           "Things.NodeKind"
+        ]
+      },
+      {
+        "table": "Statements",
+        "field": "OnRecordUnit",
+        "restsOn": [],
+        "inherits": [
+          "Statements.IsOnRecord"
         ]
       },
       {

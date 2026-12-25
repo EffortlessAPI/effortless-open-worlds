@@ -88,7 +88,7 @@ const versionsView = async () => {
 //   its rules: which are on and which off, by name; the kinds of fact in its ontology; each class it works out, with its switch; and each setting such
 //     a class reads while it is on (a ClassDefinitions row names both: SwitchField, MinCountFrom), under the class's own name;
 //   its data: the type of world, who and what is in it (each with the engine's NodeKind), how many facts it states and how many follow (the world row's
-//     own counts), and the kinds of fact it states with how many of each;
+//     own counts), and the kinds of fact it states with how many of each (each kind's own count: nothing is counted here);
 //   how it is shown: the street's features, its speed and its note.
 // A version is not the live rows, so the default engine computes it over its own rows (laid over today's tables, as a switch lays them). What a version
 // says is a function of its rows alone, and a version's rows are named by their hash: asked again for the same hash (every look at the list of versions,
@@ -108,8 +108,6 @@ const filled = (v) => v !== null && v !== undefined && v !== '';
 async function saysOf(rows, hash) {
   const r = await readingFor(rows, hash), world = r.world;
   const switched = r.definitions.filter((d) => filled(d.SwitchField));
-  const counts = new Map();
-  for (const s of r.stated) counts.set(s.property, (counts.get(s.property) || 0) + 1);
   return {
     view: { features: r.features.map((f) => ({ id: f.StreetFeatureId, label: f.Label, on: world[f.SwitchField] !== false })), speed: world.StreetSpeed ?? null, noteClosed: world.StreetNoteIsClosed === true },
     rules: { on: r.rules.filter((x) => x.IsEnabled).map((x) => x.RuleId), off: r.rules.filter((x) => !x.IsEnabled).map((x) => x.RuleId), count: r.rules.length,
@@ -120,7 +118,8 @@ async function saysOf(rows, hash) {
     // (type: the type of world, which says what its words call being in it; a world row that says none is a Town, as its field says)
     data: { type: world.WorldType || 'Town', people: r.things.filter((t) => t.Kind === 'individual').map((t) => ({ id: t.ThingId, label: t.Label, kind: t.NodeKind, image: t.PortraitImage ?? null })),
       facts: world.CountOfStatedFacts ?? null, concluded: world.CountOfConclusions ?? null,
-      kinds: r.properties.filter((x) => counts.has(x.PropertyId)).map((x) => ({ id: x.PropertyId, label: x.Label, count: counts.get(x.PropertyId) })) },
+      // (each kind of fact the version has on record, with how many: the kind's own count, Properties.CountOfStatedFacts)
+      kinds: r.properties.filter((x) => Number(x.CountOfStatedFacts) > 0).map((x) => ({ id: x.PropertyId, label: x.Label, count: Number(x.CountOfStatedFacts) })) },
   };
 }
 // What a version changed since another (the one it was saved from): what is on record in one and not in the other, and which rules and settings differ,

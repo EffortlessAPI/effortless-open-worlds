@@ -227,15 +227,16 @@ _ƒ marks a computed column._
 | Value Formula | A defined attribute. | _A derived value: the formula that works out an individual's value of this property, in the ontology's own names: {{a value}} of the individual itself, {{a link.a value}} at the other end of one of its links, SUM, MIN, MAX({{a link.a value}}), COUNT({{a link}}), and NOW(), the world's own clock. Blank for a property whose values are stated. The platform writes it as the formulas of the world's tables (rulebook-to-ontology, reasoning.py) and carries it in OWL as erb:valueFormula; nobody states a value of it._ |
 | Is a Working | A defined attribute. | _True for a helper value that only the world's own arithmetic reads (a unit a ride adds up, a seconds count another formula builds on): a person reading an individual's card does not need it, so the card folds it behind its "another kind of fact" row. The Dashboard and the tables still hold and show every value._ |
 | Name | The same as its label. | _Order 1. The property's wording._ |
+| Count of Stated Facts | The total on record unit across the statements related to the property. | _Order 6. How many facts of this kind the version has on record: what a version says of itself lists each kind of fact with it._ |
 
 <details open>
 <summary>Example data</summary>
 
-| Label | Property Kind | Datatype | Is User Addable | Has One Current Value | Is Symmetric | Is Transitive | Is Out of Ontology | Is Carried | Pick Group | Inverse Wording | Lineage | Sort Order | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Value Formula | Is a Working | Name ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| is parent of | object | — | true | false | false | false | false | false | family | — | above | 1 | — | — | — | — | — | — | — | is parent of |
-| is child of | object | — | true | false | false | false | false | false | family | — | below | 2 | — | — | — | — | — | — | — | is child of |
-| is spouse of | object | — | true | false | true | false | false | false | family | — | — | 3 | — | — | — | — | — | — | — | is spouse of |
+| Label | Property Kind | Datatype | Is User Addable | Has One Current Value | Is Symmetric | Is Transitive | Is Out of Ontology | Is Carried | Pick Group | Inverse Wording | Lineage | Sort Order | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Value Formula | Is a Working | Name ƒ | Count of Stated Facts ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| is parent of | object | — | true | false | false | false | false | false | family | — | above | 1 | — | — | — | — | — | — | — | is parent of | 4 |
+| is child of | object | — | true | false | false | false | false | false | family | — | below | 2 | — | — | — | — | — | — | — | is child of | 0 |
+| is spouse of | object | — | true | false | true | false | false | false | family | — | — | 3 | — | — | — | — | — | — | — | is spouse of | 1 |
 
 _ƒ marks a computed column._
 
@@ -383,6 +384,8 @@ _ƒ marks a computed column._
 | Latest Sibling Activation Seq | The largest activation seq across the statements related to the statement. | _Order 2. The most recent activation among this subject's values for this property._ |
 | Is in Effect When Stated | True when all of the following hold: the activation seq is greater than 0 and at least one of the following holds: the property has one current value flag is not set or the activation seq is the latest sibling activation seq. | _Order 3. Switched on at some time, and switching it on again puts it in effect with the number it has: its property keeps every value, or it is the most recently switched on of this subject's values for this property. So a fact switched off and back on is the same statement as before (and the rulebook the same version)._ |
 | Is in Effect | True when all of the following hold: the stated flag is set; the property is out of ontology flag is not set; and at least one of the following holds: the property has one current value flag is not set or the activation seq is the latest sibling activation seq. | _Order 3. Switched on, its property part of the town's ontology and, for a one-value property, the most recently switched-on value. Drawn as a solid line._ |
+| Is on Record | True when all of the following hold: the stated flag is set and the in effect when stated flag is set. | _Order 4. Stated, and the current one of its group (a property that keeps one value counts its latest): what the version has on record, whether or not its kind of fact is part of the ontology. What a version says it states, and what a comparison of two versions lists as on record in one and not in the other._ |
+| On Record Unit | Determined by priority: 1 if the on record flag is set; in all other cases, 0. | _Order 5. 1 when the fact is on record._ |
 | Listed Unit | Determined by priority: 1 if the listed flag is set; in all other cases, 0. | _Order 1. 1 when the fact is in the fact list._ |
 | In Effect Unit | Determined by priority: 1 if the in effect flag is set; in all other cases, 0. | _Order 4. 1 when the fact is in effect._ |
 | Listed Off Unit | Determined by priority: 1 if all of the following hold: the listed flag is set and the in effect flag is not set; in all other cases, 0. | _Order 4. 1 when the fact is listed but not in effect._ |
@@ -418,11 +421,11 @@ _ƒ marks a computed column._
 <details open>
 <summary>Example data</summary>
 
-| Object Value | Is Listed | Is Built in | Is Detail | Is Stated | Activation Seq | Sort Order | Subject Label ƒ | Property Label ƒ | Object Label ƒ | Property Datatype ƒ | Property Has One Current Value ƒ | Property is Out of Ontology ƒ | Property Domain Class ƒ | Property Range Class ƒ | Literal Quote ƒ | Literal Type Marker ƒ | Built in Source Text ƒ | User Source Text ƒ | Next Fact Sort Order ƒ | Is Literal ƒ | Object Text ƒ | Name ƒ | Words ƒ | Source ƒ | Subject Property Key ƒ | Latest Sibling Activation Seq ƒ | Is in Effect When Stated ƒ | Is in Effect ƒ | Listed Unit ƒ | In Effect Unit ƒ | Listed Off Unit ƒ | Is Next to Add ƒ | Count of Firings in Round1 ƒ | Holds After Round1 ƒ | Count of Firings in Round2 ƒ | Holds After Round2 ƒ | Count of Firings in Round3 ƒ | Holds ƒ | Is Conclusion ƒ | Holds Unit ƒ | Conclusion Unit ƒ | Concluded Round ƒ | Ancestor Unit ƒ | Parent Unit ƒ | Grandparent Unit ƒ | Place Unit ƒ | First Round One Order Key ƒ | Snap Position ƒ | First Fired Order Key ƒ | Subject Node Key ƒ | Object Node Key ƒ | Object Thing Node Kind ƒ | Object Node Kind ƒ | Object Value Node Label ƒ | Count of Violations As First ƒ | Count of Violations As Second ƒ | Is in Contradiction ƒ | Count of Pending Firings ƒ | Pending Unit ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| — | true | true | false | true | 1 | 1 | Otto | is parent of | Martin | — | false | false | Person | Person | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | 9 | false | Martin | Otto is parent of Martin | Otto is parent of Martin | Stated as a teaching example on this page. | Otto\|isParentOf | 1 | true | true | 1 | 1 | 0 | false | 0 | true | 1 | true | 1 | true | — | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0.0 | 1.0 | 2010001110000000.0 | Otto | Martin | person | person | — | 0 | 0 | false | 0 | 0 |
-| — | true | true | false | true | 2 | 2 | Martin | is parent of | Donny | — | false | false | Person | Person | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | 9 | false | Donny | Martin is parent of Donny | Martin is parent of Donny | Stated as a teaching example on this page. | Martin\|isParentOf | 2 | true | true | 1 | 1 | 0 | false | 0 | true | 1 | true | 1 | true | — | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0.0 | 2.0 | 2010002110000000.0 | Martin | Donny | person | person | — | 0 | 0 | false | 0 | 0 |
-| — | true | true | false | true | 3 | 3 | Martin | is spouse of | Clara | — | false | false | Person | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | 9 | false | Clara | Martin is spouse of Clara | Martin is spouse of Clara | Stated as a teaching example on this page. | Martin\|isSpouseOf | 3 | true | true | 1 | 1 | 0 | false | 0 | true | 1 | true | 1 | true | — | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0.0 | 3.0 | 2010003220000000.0 | Martin | Clara | person | person | — | 0 | 0 | false | 0 | 0 |
+| Object Value | Is Listed | Is Built in | Is Detail | Is Stated | Activation Seq | Sort Order | Subject Label ƒ | Property Label ƒ | Object Label ƒ | Property Datatype ƒ | Property Has One Current Value ƒ | Property is Out of Ontology ƒ | Property Domain Class ƒ | Property Range Class ƒ | Literal Quote ƒ | Literal Type Marker ƒ | Built in Source Text ƒ | User Source Text ƒ | Next Fact Sort Order ƒ | Is Literal ƒ | Object Text ƒ | Name ƒ | Words ƒ | Source ƒ | Subject Property Key ƒ | Latest Sibling Activation Seq ƒ | Is in Effect When Stated ƒ | Is in Effect ƒ | Is on Record ƒ | On Record Unit ƒ | Listed Unit ƒ | In Effect Unit ƒ | Listed Off Unit ƒ | Is Next to Add ƒ | Count of Firings in Round1 ƒ | Holds After Round1 ƒ | Count of Firings in Round2 ƒ | Holds After Round2 ƒ | Count of Firings in Round3 ƒ | Holds ƒ | Is Conclusion ƒ | Holds Unit ƒ | Conclusion Unit ƒ | Concluded Round ƒ | Ancestor Unit ƒ | Parent Unit ƒ | Grandparent Unit ƒ | Place Unit ƒ | First Round One Order Key ƒ | Snap Position ƒ | First Fired Order Key ƒ | Subject Node Key ƒ | Object Node Key ƒ | Object Thing Node Kind ƒ | Object Node Kind ƒ | Object Value Node Label ƒ | Count of Violations As First ƒ | Count of Violations As Second ƒ | Is in Contradiction ƒ | Count of Pending Firings ƒ | Pending Unit ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| — | true | true | false | true | 1 | 1 | Otto | is parent of | Martin | — | false | false | Person | Person | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | 9 | false | Martin | Otto is parent of Martin | Otto is parent of Martin | Stated as a teaching example on this page. | Otto\|isParentOf | 1 | true | true | true | 1 | 1 | 1 | 0 | false | 0 | true | 1 | true | 1 | true | — | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0.0 | 1.0 | 2010001110000000.0 | Otto | Martin | person | person | — | 0 | 0 | false | 0 | 0 |
+| — | true | true | false | true | 2 | 2 | Martin | is parent of | Donny | — | false | false | Person | Person | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | 9 | false | Donny | Martin is parent of Donny | Martin is parent of Donny | Stated as a teaching example on this page. | Martin\|isParentOf | 2 | true | true | true | 1 | 1 | 1 | 0 | false | 0 | true | 1 | true | 1 | true | — | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0.0 | 2.0 | 2010002110000000.0 | Martin | Donny | person | person | — | 0 | 0 | false | 0 | 0 |
+| — | true | true | false | true | 3 | 3 | Martin | is spouse of | Clara | — | false | false | Person | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | 9 | false | Clara | Martin is spouse of Clara | Martin is spouse of Clara | Stated as a teaching example on this page. | Martin\|isSpouseOf | 3 | true | true | true | 1 | 1 | 1 | 0 | false | 0 | true | 1 | true | 1 | true | — | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0.0 | 3.0 | 2010003220000000.0 | Martin | Clara | person | person | — | 0 | 0 | false | 0 | 0 |
 
 _ƒ marks a computed column._
 
@@ -1539,142 +1542,145 @@ but clunky — a flag for an optional downstream reword pass, not a defect._
 | **DR-34 Name** | A portrait's name is the same as its display name. |
 | **DR-35 Name** | A portrait aliase's name is the same as its portrait alias ID. |
 | **DR-36 Name** | A property's name is the same as its label. |
-| **DR-37 Name** | A property axiom's name is the same as its property axiom ID. |
-| **DR-38 Name** | A class definition's name is the same as its class definition ID. |
-| **DR-39 Name** | A pick group's name is the same as its label. |
-| **DR-40 Name** | A pick link's name is the same as its pick link ID. |
-| **DR-41 Subject Label** | A statement's subject label — taken from the linked subject. |
-| **DR-42 Property Label** | A statement's property label — taken from the linked property. |
-| **DR-43 Object Label** | A statement's object label — taken from the linked object thing. |
-| **DR-44 Property Datatype** | A statement's property datatype — taken from the linked property. |
-| **DR-45 Property Has One Current Value** | A statement's property has one current value when the linked property has a one current value. |
-| **DR-46 Property is Out of Ontology** | A statement's property is out of ontology when the linked property is out of ontology. |
-| **DR-47 Property Domain Class** | A statement's property domain class — taken from the linked property. |
-| **DR-48 Property Range Class** | A statement's property range class — taken from the linked property. |
-| **DR-49 Literal Quote** | A statement's literal quote — taken from the linked graph. |
-| **DR-50 Literal Type Marker** | A statement's literal type marker — taken from the linked graph. |
-| **DR-51 Built in Source Text** | A statement's built in source text — taken from the linked graph. |
-| **DR-52 User Source Text** | A statement's user source text — taken from the linked graph. |
-| **DR-53 Next Fact Sort Order** | A statement's next fact sort order — taken from the linked graph. |
-| **DR-54 Is Literal** | A statement is considered literal if the object thing is blank. |
-| **DR-55 Object Text** | The statement's object text is determined by the following priority:<br>1. the object value, if the object thing is blank;<br>2. in all other cases, the object label. |
-| **DR-56 Name** | A statement's name is computed as the subject label, followed by a space, followed by the property label, followed by a space, followed by the object text. |
-| **DR-57 Words** | A statement's words is computed as the subject label, followed by a space, followed by the property label, followed by a space, followed by the literal quote, followed by the object value, followed by the literal quote, followed by the literal type marker, followed by the property datatype if the object thing is blank, in all other cases the object label. ⚠︎ mechanical <!-- rulespeak:reword --> |
-| **DR-58 Source** | The statement's source is determined by the following priority:<br>1. the built in source text, if the built in flag is set;<br>2. in all other cases, the user source text. |
-| **DR-59 Subject Property Key** | A statement's subject property key is computed as the subject, followed by “|”, followed by the property. |
-| **DR-60 Latest Sibling Activation Seq** | A statement's latest sibling activation seq is the largest activation seq across the statements related to the statement. |
-| **DR-61 Is in Effect When Stated** | A statement is considered in-effect-when-stated if all of the following hold: the activation seq is greater than 0 and at least one of the following holds: the property has one current value flag is not set or the activation seq is the latest sibling activation seq. |
-| **DR-62 Is in Effect** | A statement is considered in-effect if all of the following hold: the stated flag is set; the property is out of ontology flag is not set; and at least one of the following holds: the property has one current value flag is not set or the activation seq is the latest sibling activation seq. |
-| **DR-63 Listed Unit** | The statement's listed unit is determined by the following priority:<br>1. 1, if the listed flag is set;<br>2. in all other cases, 0. |
-| **DR-64 In Effect Unit** | The statement's in effect unit is determined by the following priority:<br>1. 1, if the in effect flag is set;<br>2. in all other cases, 0. |
-| **DR-65 Listed Off Unit** | The statement's listed off unit is determined by the following priority:<br>1. 1, if all of the following hold: the listed flag is set and the in effect flag is not set;<br>2. in all other cases, 0. |
-| **DR-66 Is Next to Add** | A statement is considered a next to add if all of the following hold: the listed off unit is 1 and the sort order is the next fact sort order. |
-| **DR-67 Count of Firings in Round1** | A statement's count of firings in round1 is the total fired in round1 unit across the firings related to the statement. |
-| **DR-68 Holds After Round1** | A statement is considered to hold an after round1 if at least one of the following holds: the in effect flag is set or the count of firings in round1 is greater than 0. |
-| **DR-69 Count of Firings in Round2** | A statement's count of firings in round2 is the total fired in round2 unit across the firings related to the statement. |
-| **DR-70 Holds After Round2** | A statement is considered to hold an after round2 if at least one of the following holds: the in effect flag is set or the count of firings in round2 is greater than 0. |
-| **DR-71 Count of Firings in Round3** | A statement's count of firings in round3 is the total fired in round3 unit across the firings related to the statement. |
-| **DR-72 Holds** | A statement is considered to hold if at least one of the following holds: the in effect flag is set or the count of firings in round3 is greater than 0. |
-| **DR-73 Is Conclusion** | A statement is considered a conclusion if all of the following hold: the holds flag is set and the in effect flag is not set. |
-| **DR-74 Holds Unit** | The statement's holds unit is determined by the following priority:<br>1. 1, if the holds flag is set;<br>2. in all other cases, 0. |
-| **DR-75 Conclusion Unit** | The statement's conclusion unit is determined by the following priority:<br>1. 1, if the conclusion flag is set;<br>2. in all other cases, 0. |
-| **DR-76 Concluded Round** | The statement's concluded round is determined by the following priority:<br>1. 0, if the in effect flag is set;<br>2. 1, if the holds after round1 flag is set;<br>3. 2, if the holds after round2 flag is set;<br>4. 3, if the holds flag is set;<br>5. in all other cases, 0. |
-| **DR-77 Ancestor Unit** | The statement's ancestor unit is determined by the following priority:<br>1. 1, if all of the following hold: the holds flag is set and the property is “isAncestorOf”;<br>2. in all other cases, 0. |
-| **DR-78 Parent Unit** | The statement's parent unit is determined by the following priority:<br>1. 1, if all of the following hold: the holds flag is set and the property is “isParentOf”;<br>2. in all other cases, 0. |
-| **DR-79 Grandparent Unit** | The statement's grandparent unit is determined by the following priority:<br>1. 1, if all of the following hold: the holds flag is set and the property is “isGrandparentOf”;<br>2. in all other cases, 0. |
-| **DR-80 Place Unit** | The statement's place unit is determined by the following priority:<br>1. 1, if all of the following hold: the holds flag is set and the property is “attends”;<br>2. in all other cases, 0. |
-| **DR-81 First Round One Order Key** | A statement's first round one order key is the smallest round one order key across the statement's firings that are round one single fired unit. |
-| **DR-82 Snap Position** | The statement's snap position is determined by the following priority:<br>1. the sort order, if the in effect flag is set;<br>2. 100000 plus the first round one order key, if the first round one order key is greater than 0;<br>3. the concluded round times 1000000 plus the sort order, if the holds flag is set;<br>4. in all other cases, 0. |
-| **DR-83 First Fired Order Key** | A statement's first fired order key is the smallest order key across the statement's firings that are fired unit. |
-| **DR-84 Subject Node Key** | A statement's subject node key is the same as its subject. |
-| **DR-85 Object Node Key** | The statement's object node key is determined by the following priority:<br>1. “literal|”, followed by the object value, followed by “|”, followed by the property datatype, if the object thing is blank;<br>2. in all other cases, the object thing. |
-| **DR-86 Object Thing Node Kind** | A statement's object thing node kind — taken from the linked object thing. |
-| **DR-87 Object Node Kind** | The statement's object node kind is determined by the following priority:<br>1. “value”, if the object thing is blank;<br>2. in all other cases, the object thing node kind. |
-| **DR-88 Object Value Node Label** | A statement's object value node label — taken from the linked property. |
-| **DR-89 Count of Violations As First** | A statement's count of violations as first is the total violation unit across the disjoint checks related to the statement. |
-| **DR-90 Count of Violations As Second** | A statement's count of violations as second is the total violation unit across the disjoint checks related to the statement. |
-| **DR-91 Is in Contradiction** | A statement is considered in-contradiction if at least one of the following holds: the count of violations as first is greater than 0 or the count of violations as second is greater than 0. |
-| **DR-92 Count of Pending Firings** | A statement's count of pending firings is the total pending unit across the firings related to the statement. |
-| **DR-93 Pending Unit** | The statement's pending unit is determined by the following priority:<br>1. 1, if the count of pending firings is greater than 0;<br>2. in all other cases, 0. |
-| **DR-94 Rule Enabled** | A firing's rule enabled when the linked rule is enabled. |
-| **DR-95 Kind Wording** | A firing's kind wording — taken from the linked kind. |
-| **DR-96 Kind Sort Order** | A firing's kind sort order — taken from the linked kind. |
-| **DR-97 Target Subject Label** | A firing's target subject label — taken from the linked target. |
-| **DR-98 Target Property Label** | A firing's target property label — taken from the linked target. |
-| **DR-99 Target Object Text** | A firing's target object text — taken from the linked target. |
-| **DR-100 Target is Conclusion** | A firing's target is conclusion when the linked target is a conclusion. |
-| **DR-101 Target Subject Node Key** | A firing's target subject node key — taken from the linked target. |
-| **DR-102 Target Object Node Key** | A firing's target object node key — taken from the linked target. |
-| **DR-103 Target First Fired Order Key** | A firing's target first fired order key — taken from the linked target. |
-| **DR-104 First Words** | A firing's first words — taken from the linked first. |
-| **DR-105 Second Words** | A firing's second words — taken from the linked second. |
-| **DR-106 First is in Effect** | A firing's first is in effect when the linked first is in effect. |
-| **DR-107 First Property** | A firing's first property — taken from the linked first. |
-| **DR-108 First Property Domain Class** | A firing's first property domain class — taken from the linked first. |
-| **DR-109 First Property Range Class** | A firing's first property range class — taken from the linked first. |
-| **DR-110 First Sort Order** | A firing's first sort order — taken from the linked first. |
-| **DR-111 Second is in Effect** | A firing's second is in effect when the linked second is in effect. |
-| **DR-112 First Holds After Round1** | A firing's first holds after round1 when the linked first is holds after round1. |
-| **DR-113 Second Holds After Round1** | A firing's second holds after round1 when the linked second is holds after round1. |
-| **DR-114 First Holds After Round2** | A firing's first holds after round2 when the linked first is holds after round2. |
-| **DR-115 Second Holds After Round2** | A firing's second holds after round2 when the linked second is holds after round2. |
-| **DR-116 First Holds** | A firing's first holds when the linked first is holds. |
-| **DR-117 Second Holds** | A firing's second holds when the linked second is holds. |
-| **DR-118 Target Holds** | A firing's target holds when the linked target is holds. |
-| **DR-119 Target Property** | A firing's target property — taken from the linked target. |
-| **DR-120 Target Property is Out of Ontology** | A firing's target property is out of ontology when the linked target is out of ontology. |
-| **DR-121 Applies** | A firing is considered to applie if all of the following hold: the rule enabled flag is set and the target property is out of ontology flag is not set. |
-| **DR-122 First Snap Position** | A firing's first snap position — taken from the linked first. |
-| **DR-123 Second Snap Position** | A firing's second snap position — taken from the linked second. |
-| **DR-124 Fired in Round1 Unit** | The firing's fired in round1 unit is determined by the following priority:<br>1. 1, if all of the following hold: the applies flag is set; the first is in effect flag is set; and at least one of the following holds: the second is blank or the second is in effect flag is set;<br>2. in all other cases, 0. |
-| **DR-125 Fired in Round2 Unit** | The firing's fired in round2 unit is determined by the following priority:<br>1. 1, if all of the following hold: the applies flag is set; the first holds after round1 flag is set; and at least one of the following holds: the second is blank or the second holds after round1 flag is set;<br>2. in all other cases, 0. |
-| **DR-126 Fired in Round3 Unit** | The firing's fired in round3 unit is determined by the following priority:<br>1. 1, if all of the following hold: the applies flag is set; the first holds after round2 flag is set; and at least one of the following holds: the second is blank or the second holds after round2 flag is set;<br>2. in all other cases, 0. |
-| **DR-127 Round One Single Fired Unit** | The firing's round one single fired unit is determined by the following priority:<br>1. 1, if all of the following hold: the fired in round1 unit is 1 and the second is blank;<br>2. in all other cases, 0. |
-| **DR-128 Round One Order Key** | A firing's round one order key is computed as the first sort order times 10 plus the kind sort order. |
-| **DR-129 Pending Unit** | The firing's pending unit is determined by the following priority:<br>1. 1, if all of the following hold: the applies flag is set; the first holds flag is set; at least one of the following holds: the second is blank or the second holds flag is set; and the target holds flag is not set;<br>2. in all other cases, 0. |
-| **DR-130 Fired Unit** | A firing's fired unit is the same as its fired in round3 unit. |
-| **DR-131 Round** | The firing's round is determined by the following priority:<br>1. 1, if the fired in round1 unit is 1;<br>2. 2, if the fired in round2 unit is 1;<br>3. 3, if the fired in round3 unit is 1;<br>4. in all other cases, 0. |
-| **DR-132 Order Key** | A firing's order key is computed as the round times 1000000000000000 plus the first snap position times 100000000 plus the kind sort order times 10000000 plus 0 if the second is blank, in all other cases the second snap position. |
-| **DR-133 Is Chosen** | A firing is considered chosen if all of the following hold: the fired unit is 1; the target is conclusion flag is set; and the order key is the target first fired order key. |
-| **DR-134 Card Text** | The firing's card text is determined by the following priority:<br>1. “Worked out by the ”, followed by the kind wording, followed by “ from “”, followed by the first words, followed by “””, followed by “ and “”, followed by the second words, followed by “”” if at least one of the following holds: the kind is “chain” or the kind is “transitive”, in all other cases “ and “”, followed by the first property, followed by “ has domain ”, followed by the first property domain class, followed by “”” if the kind is “domain”, in all other cases “ and “”, followed by the first property, followed by “ has range ”, followed by the first property range class, followed by “”” if the kind is “range”, in all other cases “ and “”, followed by the first property, followed by “ is a subproperty of ”, followed by the target property, followed by “””, followed by a period, if the chosen flag is set;<br>2. in all other cases, an empty string. ⚠︎ mechanical <!-- rulespeak:reword --> |
-| **DR-135 Name** | A firing's name is the same as its firing ID. |
-| **DR-136 Rule Enabled** | A disjoint check's rule enabled when the linked rule is enabled. |
-| **DR-137 First Holds** | A disjoint check's first holds when the linked first is holds. |
-| **DR-138 Second Holds** | A disjoint check's second holds when the linked second is holds. |
-| **DR-139 Subject Label** | A disjoint check's subject label — taken from the linked first. |
-| **DR-140 Object Label** | A disjoint check's object label — taken from the linked first. |
-| **DR-141 Violation Unit** | The disjoint check's violation unit is determined by the following priority:<br>1. 1, if all of the following hold: the rule enabled flag is set; the first holds flag is set; and the second holds flag is set;<br>2. in all other cases, 0. |
-| **DR-142 Alarm Text** | The disjoint check's alarm text is determined by the following priority:<br>1. “Contradiction found. ”, followed by the subject label, followed by “ is recorded as both parent and spouse of ”, followed by the object label, followed by “. Check those facts and the selected disjoint rule.”, if the violation unit is 1;<br>2. in all other cases, an empty string. |
-| **DR-143 Name** | A disjoint check's name is the same as its disjoint check ID. |
-| **DR-144 Name** | A vocabulary's name is the same as its label. |
-| **DR-145 Namespace** | A vocabulary link's namespace — taken from the linked vocabulary. |
-| **DR-146 Thing Label** | A vocabulary link's thing label — taken from the linked thing. |
-| **DR-147 Property Label** | A vocabulary link's property label — taken from the linked property. |
-| **DR-148 Curie** | A vocabulary link's curie is computed as the vocabulary, followed by “:”, followed by the local name. |
-| **DR-149 Term Label** | The vocabulary link's term label is determined by the following priority:<br>1. the property label, if the thing is blank;<br>2. in all other cases, the thing label. |
-| **DR-150 Name** | A vocabulary link's name is computed as the term label, followed by a space, followed by the relation, followed by a space, followed by the curie. |
-| **DR-151 Name** | A scenario's name is the same as its label. |
-| **DR-152 Graph Has Facts to Add** | A scenario's graph has facts to add when the linked graph has a facts to add. |
-| **DR-153 Is Available** | A scenario is considered available if at least one of the following holds: the fact baseline is not “next” or the graph has facts to add flag is set. |
-| **DR-154 Name** | A scenario fact change's name is the same as its scenario fact change ID. |
-| **DR-155 Name** | A scenario rule setting's name is the same as its scenario rule setting ID. |
-| **DR-156 Name** | A scenario pick's name is the same as its scenario pick ID. |
-| **DR-157 Name** | A scenario departure's name is the same as its scenario departure ID. |
-| **DR-158 Name** | A node layout's name is the same as its node layout ID. |
-| **DR-159 Name** | A layout slot's name is the same as its layout slot ID. |
-| **DR-160 Name** | A page text's name is the same as its page text ID. |
-| **DR-161 Name** | A world text's name is the same as its world text ID. |
-| **DR-162 Name** | An engine's name is the same as its label. |
-| **DR-163 Name** | A rulebook tool's name is the same as its label. |
-| **DR-164 Name** | A stop's name is the same as its label. |
-| **DR-165 Name** | A street feature group's name is the same as its label. |
-| **DR-166 Name** | A street feature's name is the same as its label. |
-| **DR-167 Name** | A world template's name is the same as its label. |
-| **DR-168 Name** | A rulebook version's name is computed as “v”, followed by the number. |
-| **DR-169 Name** | A rulebook edit's name is computed as the table name, followed by a space, followed by the row key. |
-| **DR-170 Name** | An app user's name is the same as its display name. |
-| **DR-171 Name** | An app role's name is the same as its title. |
-| **DR-172 Name** | A world's name is the same as its label. |
+| **DR-37 Count of Stated Facts** | A property's count of stated facts is the total on record unit across the statements related to the property. |
+| **DR-38 Name** | A property axiom's name is the same as its property axiom ID. |
+| **DR-39 Name** | A class definition's name is the same as its class definition ID. |
+| **DR-40 Name** | A pick group's name is the same as its label. |
+| **DR-41 Name** | A pick link's name is the same as its pick link ID. |
+| **DR-42 Subject Label** | A statement's subject label — taken from the linked subject. |
+| **DR-43 Property Label** | A statement's property label — taken from the linked property. |
+| **DR-44 Object Label** | A statement's object label — taken from the linked object thing. |
+| **DR-45 Property Datatype** | A statement's property datatype — taken from the linked property. |
+| **DR-46 Property Has One Current Value** | A statement's property has one current value when the linked property has a one current value. |
+| **DR-47 Property is Out of Ontology** | A statement's property is out of ontology when the linked property is out of ontology. |
+| **DR-48 Property Domain Class** | A statement's property domain class — taken from the linked property. |
+| **DR-49 Property Range Class** | A statement's property range class — taken from the linked property. |
+| **DR-50 Literal Quote** | A statement's literal quote — taken from the linked graph. |
+| **DR-51 Literal Type Marker** | A statement's literal type marker — taken from the linked graph. |
+| **DR-52 Built in Source Text** | A statement's built in source text — taken from the linked graph. |
+| **DR-53 User Source Text** | A statement's user source text — taken from the linked graph. |
+| **DR-54 Next Fact Sort Order** | A statement's next fact sort order — taken from the linked graph. |
+| **DR-55 Is Literal** | A statement is considered literal if the object thing is blank. |
+| **DR-56 Object Text** | The statement's object text is determined by the following priority:<br>1. the object value, if the object thing is blank;<br>2. in all other cases, the object label. |
+| **DR-57 Name** | A statement's name is computed as the subject label, followed by a space, followed by the property label, followed by a space, followed by the object text. |
+| **DR-58 Words** | A statement's words is computed as the subject label, followed by a space, followed by the property label, followed by a space, followed by the literal quote, followed by the object value, followed by the literal quote, followed by the literal type marker, followed by the property datatype if the object thing is blank, in all other cases the object label. ⚠︎ mechanical <!-- rulespeak:reword --> |
+| **DR-59 Source** | The statement's source is determined by the following priority:<br>1. the built in source text, if the built in flag is set;<br>2. in all other cases, the user source text. |
+| **DR-60 Subject Property Key** | A statement's subject property key is computed as the subject, followed by “|”, followed by the property. |
+| **DR-61 Latest Sibling Activation Seq** | A statement's latest sibling activation seq is the largest activation seq across the statements related to the statement. |
+| **DR-62 Is in Effect When Stated** | A statement is considered in-effect-when-stated if all of the following hold: the activation seq is greater than 0 and at least one of the following holds: the property has one current value flag is not set or the activation seq is the latest sibling activation seq. |
+| **DR-63 Is in Effect** | A statement is considered in-effect if all of the following hold: the stated flag is set; the property is out of ontology flag is not set; and at least one of the following holds: the property has one current value flag is not set or the activation seq is the latest sibling activation seq. |
+| **DR-64 Is on Record** | A statement is considered on-record if all of the following hold: the stated flag is set and the in effect when stated flag is set. |
+| **DR-65 On Record Unit** | The statement's on record unit is determined by the following priority:<br>1. 1, if the on record flag is set;<br>2. in all other cases, 0. |
+| **DR-66 Listed Unit** | The statement's listed unit is determined by the following priority:<br>1. 1, if the listed flag is set;<br>2. in all other cases, 0. |
+| **DR-67 In Effect Unit** | The statement's in effect unit is determined by the following priority:<br>1. 1, if the in effect flag is set;<br>2. in all other cases, 0. |
+| **DR-68 Listed Off Unit** | The statement's listed off unit is determined by the following priority:<br>1. 1, if all of the following hold: the listed flag is set and the in effect flag is not set;<br>2. in all other cases, 0. |
+| **DR-69 Is Next to Add** | A statement is considered a next to add if all of the following hold: the listed off unit is 1 and the sort order is the next fact sort order. |
+| **DR-70 Count of Firings in Round1** | A statement's count of firings in round1 is the total fired in round1 unit across the firings related to the statement. |
+| **DR-71 Holds After Round1** | A statement is considered to hold an after round1 if at least one of the following holds: the in effect flag is set or the count of firings in round1 is greater than 0. |
+| **DR-72 Count of Firings in Round2** | A statement's count of firings in round2 is the total fired in round2 unit across the firings related to the statement. |
+| **DR-73 Holds After Round2** | A statement is considered to hold an after round2 if at least one of the following holds: the in effect flag is set or the count of firings in round2 is greater than 0. |
+| **DR-74 Count of Firings in Round3** | A statement's count of firings in round3 is the total fired in round3 unit across the firings related to the statement. |
+| **DR-75 Holds** | A statement is considered to hold if at least one of the following holds: the in effect flag is set or the count of firings in round3 is greater than 0. |
+| **DR-76 Is Conclusion** | A statement is considered a conclusion if all of the following hold: the holds flag is set and the in effect flag is not set. |
+| **DR-77 Holds Unit** | The statement's holds unit is determined by the following priority:<br>1. 1, if the holds flag is set;<br>2. in all other cases, 0. |
+| **DR-78 Conclusion Unit** | The statement's conclusion unit is determined by the following priority:<br>1. 1, if the conclusion flag is set;<br>2. in all other cases, 0. |
+| **DR-79 Concluded Round** | The statement's concluded round is determined by the following priority:<br>1. 0, if the in effect flag is set;<br>2. 1, if the holds after round1 flag is set;<br>3. 2, if the holds after round2 flag is set;<br>4. 3, if the holds flag is set;<br>5. in all other cases, 0. |
+| **DR-80 Ancestor Unit** | The statement's ancestor unit is determined by the following priority:<br>1. 1, if all of the following hold: the holds flag is set and the property is “isAncestorOf”;<br>2. in all other cases, 0. |
+| **DR-81 Parent Unit** | The statement's parent unit is determined by the following priority:<br>1. 1, if all of the following hold: the holds flag is set and the property is “isParentOf”;<br>2. in all other cases, 0. |
+| **DR-82 Grandparent Unit** | The statement's grandparent unit is determined by the following priority:<br>1. 1, if all of the following hold: the holds flag is set and the property is “isGrandparentOf”;<br>2. in all other cases, 0. |
+| **DR-83 Place Unit** | The statement's place unit is determined by the following priority:<br>1. 1, if all of the following hold: the holds flag is set and the property is “attends”;<br>2. in all other cases, 0. |
+| **DR-84 First Round One Order Key** | A statement's first round one order key is the smallest round one order key across the statement's firings that are round one single fired unit. |
+| **DR-85 Snap Position** | The statement's snap position is determined by the following priority:<br>1. the sort order, if the in effect flag is set;<br>2. 100000 plus the first round one order key, if the first round one order key is greater than 0;<br>3. the concluded round times 1000000 plus the sort order, if the holds flag is set;<br>4. in all other cases, 0. |
+| **DR-86 First Fired Order Key** | A statement's first fired order key is the smallest order key across the statement's firings that are fired unit. |
+| **DR-87 Subject Node Key** | A statement's subject node key is the same as its subject. |
+| **DR-88 Object Node Key** | The statement's object node key is determined by the following priority:<br>1. “literal|”, followed by the object value, followed by “|”, followed by the property datatype, if the object thing is blank;<br>2. in all other cases, the object thing. |
+| **DR-89 Object Thing Node Kind** | A statement's object thing node kind — taken from the linked object thing. |
+| **DR-90 Object Node Kind** | The statement's object node kind is determined by the following priority:<br>1. “value”, if the object thing is blank;<br>2. in all other cases, the object thing node kind. |
+| **DR-91 Object Value Node Label** | A statement's object value node label — taken from the linked property. |
+| **DR-92 Count of Violations As First** | A statement's count of violations as first is the total violation unit across the disjoint checks related to the statement. |
+| **DR-93 Count of Violations As Second** | A statement's count of violations as second is the total violation unit across the disjoint checks related to the statement. |
+| **DR-94 Is in Contradiction** | A statement is considered in-contradiction if at least one of the following holds: the count of violations as first is greater than 0 or the count of violations as second is greater than 0. |
+| **DR-95 Count of Pending Firings** | A statement's count of pending firings is the total pending unit across the firings related to the statement. |
+| **DR-96 Pending Unit** | The statement's pending unit is determined by the following priority:<br>1. 1, if the count of pending firings is greater than 0;<br>2. in all other cases, 0. |
+| **DR-97 Rule Enabled** | A firing's rule enabled when the linked rule is enabled. |
+| **DR-98 Kind Wording** | A firing's kind wording — taken from the linked kind. |
+| **DR-99 Kind Sort Order** | A firing's kind sort order — taken from the linked kind. |
+| **DR-100 Target Subject Label** | A firing's target subject label — taken from the linked target. |
+| **DR-101 Target Property Label** | A firing's target property label — taken from the linked target. |
+| **DR-102 Target Object Text** | A firing's target object text — taken from the linked target. |
+| **DR-103 Target is Conclusion** | A firing's target is conclusion when the linked target is a conclusion. |
+| **DR-104 Target Subject Node Key** | A firing's target subject node key — taken from the linked target. |
+| **DR-105 Target Object Node Key** | A firing's target object node key — taken from the linked target. |
+| **DR-106 Target First Fired Order Key** | A firing's target first fired order key — taken from the linked target. |
+| **DR-107 First Words** | A firing's first words — taken from the linked first. |
+| **DR-108 Second Words** | A firing's second words — taken from the linked second. |
+| **DR-109 First is in Effect** | A firing's first is in effect when the linked first is in effect. |
+| **DR-110 First Property** | A firing's first property — taken from the linked first. |
+| **DR-111 First Property Domain Class** | A firing's first property domain class — taken from the linked first. |
+| **DR-112 First Property Range Class** | A firing's first property range class — taken from the linked first. |
+| **DR-113 First Sort Order** | A firing's first sort order — taken from the linked first. |
+| **DR-114 Second is in Effect** | A firing's second is in effect when the linked second is in effect. |
+| **DR-115 First Holds After Round1** | A firing's first holds after round1 when the linked first is holds after round1. |
+| **DR-116 Second Holds After Round1** | A firing's second holds after round1 when the linked second is holds after round1. |
+| **DR-117 First Holds After Round2** | A firing's first holds after round2 when the linked first is holds after round2. |
+| **DR-118 Second Holds After Round2** | A firing's second holds after round2 when the linked second is holds after round2. |
+| **DR-119 First Holds** | A firing's first holds when the linked first is holds. |
+| **DR-120 Second Holds** | A firing's second holds when the linked second is holds. |
+| **DR-121 Target Holds** | A firing's target holds when the linked target is holds. |
+| **DR-122 Target Property** | A firing's target property — taken from the linked target. |
+| **DR-123 Target Property is Out of Ontology** | A firing's target property is out of ontology when the linked target is out of ontology. |
+| **DR-124 Applies** | A firing is considered to applie if all of the following hold: the rule enabled flag is set and the target property is out of ontology flag is not set. |
+| **DR-125 First Snap Position** | A firing's first snap position — taken from the linked first. |
+| **DR-126 Second Snap Position** | A firing's second snap position — taken from the linked second. |
+| **DR-127 Fired in Round1 Unit** | The firing's fired in round1 unit is determined by the following priority:<br>1. 1, if all of the following hold: the applies flag is set; the first is in effect flag is set; and at least one of the following holds: the second is blank or the second is in effect flag is set;<br>2. in all other cases, 0. |
+| **DR-128 Fired in Round2 Unit** | The firing's fired in round2 unit is determined by the following priority:<br>1. 1, if all of the following hold: the applies flag is set; the first holds after round1 flag is set; and at least one of the following holds: the second is blank or the second holds after round1 flag is set;<br>2. in all other cases, 0. |
+| **DR-129 Fired in Round3 Unit** | The firing's fired in round3 unit is determined by the following priority:<br>1. 1, if all of the following hold: the applies flag is set; the first holds after round2 flag is set; and at least one of the following holds: the second is blank or the second holds after round2 flag is set;<br>2. in all other cases, 0. |
+| **DR-130 Round One Single Fired Unit** | The firing's round one single fired unit is determined by the following priority:<br>1. 1, if all of the following hold: the fired in round1 unit is 1 and the second is blank;<br>2. in all other cases, 0. |
+| **DR-131 Round One Order Key** | A firing's round one order key is computed as the first sort order times 10 plus the kind sort order. |
+| **DR-132 Pending Unit** | The firing's pending unit is determined by the following priority:<br>1. 1, if all of the following hold: the applies flag is set; the first holds flag is set; at least one of the following holds: the second is blank or the second holds flag is set; and the target holds flag is not set;<br>2. in all other cases, 0. |
+| **DR-133 Fired Unit** | A firing's fired unit is the same as its fired in round3 unit. |
+| **DR-134 Round** | The firing's round is determined by the following priority:<br>1. 1, if the fired in round1 unit is 1;<br>2. 2, if the fired in round2 unit is 1;<br>3. 3, if the fired in round3 unit is 1;<br>4. in all other cases, 0. |
+| **DR-135 Order Key** | A firing's order key is computed as the round times 1000000000000000 plus the first snap position times 100000000 plus the kind sort order times 10000000 plus 0 if the second is blank, in all other cases the second snap position. |
+| **DR-136 Is Chosen** | A firing is considered chosen if all of the following hold: the fired unit is 1; the target is conclusion flag is set; and the order key is the target first fired order key. |
+| **DR-137 Card Text** | The firing's card text is determined by the following priority:<br>1. “Worked out by the ”, followed by the kind wording, followed by “ from “”, followed by the first words, followed by “””, followed by “ and “”, followed by the second words, followed by “”” if at least one of the following holds: the kind is “chain” or the kind is “transitive”, in all other cases “ and “”, followed by the first property, followed by “ has domain ”, followed by the first property domain class, followed by “”” if the kind is “domain”, in all other cases “ and “”, followed by the first property, followed by “ has range ”, followed by the first property range class, followed by “”” if the kind is “range”, in all other cases “ and “”, followed by the first property, followed by “ is a subproperty of ”, followed by the target property, followed by “””, followed by a period, if the chosen flag is set;<br>2. in all other cases, an empty string. ⚠︎ mechanical <!-- rulespeak:reword --> |
+| **DR-138 Name** | A firing's name is the same as its firing ID. |
+| **DR-139 Rule Enabled** | A disjoint check's rule enabled when the linked rule is enabled. |
+| **DR-140 First Holds** | A disjoint check's first holds when the linked first is holds. |
+| **DR-141 Second Holds** | A disjoint check's second holds when the linked second is holds. |
+| **DR-142 Subject Label** | A disjoint check's subject label — taken from the linked first. |
+| **DR-143 Object Label** | A disjoint check's object label — taken from the linked first. |
+| **DR-144 Violation Unit** | The disjoint check's violation unit is determined by the following priority:<br>1. 1, if all of the following hold: the rule enabled flag is set; the first holds flag is set; and the second holds flag is set;<br>2. in all other cases, 0. |
+| **DR-145 Alarm Text** | The disjoint check's alarm text is determined by the following priority:<br>1. “Contradiction found. ”, followed by the subject label, followed by “ is recorded as both parent and spouse of ”, followed by the object label, followed by “. Check those facts and the selected disjoint rule.”, if the violation unit is 1;<br>2. in all other cases, an empty string. |
+| **DR-146 Name** | A disjoint check's name is the same as its disjoint check ID. |
+| **DR-147 Name** | A vocabulary's name is the same as its label. |
+| **DR-148 Namespace** | A vocabulary link's namespace — taken from the linked vocabulary. |
+| **DR-149 Thing Label** | A vocabulary link's thing label — taken from the linked thing. |
+| **DR-150 Property Label** | A vocabulary link's property label — taken from the linked property. |
+| **DR-151 Curie** | A vocabulary link's curie is computed as the vocabulary, followed by “:”, followed by the local name. |
+| **DR-152 Term Label** | The vocabulary link's term label is determined by the following priority:<br>1. the property label, if the thing is blank;<br>2. in all other cases, the thing label. |
+| **DR-153 Name** | A vocabulary link's name is computed as the term label, followed by a space, followed by the relation, followed by a space, followed by the curie. |
+| **DR-154 Name** | A scenario's name is the same as its label. |
+| **DR-155 Graph Has Facts to Add** | A scenario's graph has facts to add when the linked graph has a facts to add. |
+| **DR-156 Is Available** | A scenario is considered available if at least one of the following holds: the fact baseline is not “next” or the graph has facts to add flag is set. |
+| **DR-157 Name** | A scenario fact change's name is the same as its scenario fact change ID. |
+| **DR-158 Name** | A scenario rule setting's name is the same as its scenario rule setting ID. |
+| **DR-159 Name** | A scenario pick's name is the same as its scenario pick ID. |
+| **DR-160 Name** | A scenario departure's name is the same as its scenario departure ID. |
+| **DR-161 Name** | A node layout's name is the same as its node layout ID. |
+| **DR-162 Name** | A layout slot's name is the same as its layout slot ID. |
+| **DR-163 Name** | A page text's name is the same as its page text ID. |
+| **DR-164 Name** | A world text's name is the same as its world text ID. |
+| **DR-165 Name** | An engine's name is the same as its label. |
+| **DR-166 Name** | A rulebook tool's name is the same as its label. |
+| **DR-167 Name** | A stop's name is the same as its label. |
+| **DR-168 Name** | A street feature group's name is the same as its label. |
+| **DR-169 Name** | A street feature's name is the same as its label. |
+| **DR-170 Name** | A world template's name is the same as its label. |
+| **DR-171 Name** | A rulebook version's name is computed as “v”, followed by the number. |
+| **DR-172 Name** | A rulebook edit's name is computed as the table name, followed by a space, followed by the row key. |
+| **DR-173 Name** | An app user's name is the same as its display name. |
+| **DR-174 Name** | An app role's name is the same as its title. |
+| **DR-175 Name** | A world's name is the same as its label. |
 
 ## 5 Traceability to Schema
 
@@ -1719,6 +1725,7 @@ the same logic the rulebook stores, written for a business reader._
 | **Portraits.Name** | formula | `DisplayName` |
 | **PortraitAliases.Name** | formula | `PortraitAliasId` |
 | **Properties.Name** | formula | `Label` |
+| **Properties.CountOfStatedFacts** | rollup | `Sum(Statements.OnRecordUnit via Property)` |
 | **PropertyAxioms.Name** | formula | `PropertyAxiomId` |
 | **ClassDefinitions.Name** | formula | `ClassDefinitionId` |
 | **PickGroups.Name** | formula | `Label` |
@@ -1745,6 +1752,8 @@ the same logic the rulebook stores, written for a business reader._
 | **Statements.LatestSiblingActivationSeq** | rollup | `Max(Statements.ActivationSeq via SubjectPropertyKey)` |
 | **Statements.IsInEffectWhenStated** | formula | `And(ActivationSeq > 0, Or(Not(PropertyHasOneCurrentValue), ActivationSeq = LatestSiblingActivationSeq))` |
 | **Statements.IsInEffect** | formula | `And(IsStated, Not(PropertyIsOutOfOntology), Or(Not(PropertyHasOneCurrentValue), ActivationSeq = LatestSiblingActivationSeq))` |
+| **Statements.IsOnRecord** | formula | `And(IsStated, IsInEffectWhenStated)` |
+| **Statements.OnRecordUnit** | formula | `If(IsOnRecord, 1, 0)` |
 | **Statements.ListedUnit** | formula | `If(IsListed, 1, 0)` |
 | **Statements.InEffectUnit** | formula | `If(IsInEffect, 1, 0)` |
 | **Statements.ListedOffUnit** | formula | `If(And(IsListed, Not(IsInEffect)), 1, 0)` |

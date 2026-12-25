@@ -703,6 +703,16 @@ RETURNS TEXT AS $$
   SELECT ((SELECT NULLIF(label, '') FROM properties WHERE property_id = p_property_id))::text;
 $$ LANGUAGE sql STABLE;
 
+-- calc_properties_count_of_stated_facts
+-- Field: Properties.CountOfStatedFacts
+-- Type: aggregation | DataType: integer | Returns: INTEGER
+
+
+CREATE OR REPLACE FUNCTION calc_properties_count_of_stated_facts(p_property_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT ((SELECT COALESCE(SUM((((SELECT (NULLIF((CASE WHEN calc_statements_is_on_record(erb_r1.statement_id) THEN (1)::text ELSE (0)::text END)::text, '')::numeric)::integer))::integer)::numeric), 0) FROM statements erb_r1 WHERE property = p_property_id))::integer;
+$$ LANGUAGE sql STABLE;
+
 -- get_firing_kinds_wording
 -- Helper function: Get Wording from FiringKinds by FiringKindId
 -- Used for join-free cross-table references in aggregations
@@ -1464,6 +1474,26 @@ $$ LANGUAGE sql STABLE;
 CREATE OR REPLACE FUNCTION calc_statements_is_in_effect__compute(p_statement_id TEXT)
 RETURNS BOOLEAN AS $$
   SELECT ((COALESCE(COALESCE((SELECT is_stated FROM statements WHERE statement_id = p_statement_id), FALSE), FALSE) AND COALESCE(NOT (COALESCE(calc_statements_property_is_out_of_ontology(p_statement_id), FALSE)), FALSE) AND COALESCE((COALESCE(NOT (COALESCE(calc_statements_property_has_one_current_value(p_statement_id), FALSE)), FALSE) OR COALESCE(COALESCE((SELECT activation_seq FROM statements WHERE statement_id = p_statement_id), 0) = COALESCE(calc_statements_latest_sibling_activation_seq(p_statement_id), 0), FALSE)), FALSE)))::boolean;
+$$ LANGUAGE sql STABLE;
+
+-- calc_statements_is_on_record
+-- Field: Statements.IsOnRecord
+-- Type: calculated | DataType: boolean | Returns: BOOLEAN
+
+
+CREATE OR REPLACE FUNCTION calc_statements_is_on_record(p_statement_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT ((COALESCE(COALESCE((SELECT is_stated FROM statements WHERE statement_id = p_statement_id), FALSE), FALSE) AND COALESCE(calc_statements_is_in_effect_when_stated(p_statement_id), FALSE)))::boolean;
+$$ LANGUAGE sql STABLE;
+
+-- calc_statements_on_record_unit
+-- Field: Statements.OnRecordUnit
+-- Type: calculated | DataType: integer | Returns: INTEGER
+
+
+CREATE OR REPLACE FUNCTION calc_statements_on_record_unit(p_statement_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT (NULLIF((CASE WHEN calc_statements_is_on_record(p_statement_id) THEN (1)::text ELSE (0)::text END)::text, '')::numeric)::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_statements_listed_unit

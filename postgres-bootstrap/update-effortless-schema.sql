@@ -2229,6 +2229,16 @@ RETURNS TEXT AS $$
   SELECT ((SELECT NULLIF(label, '') FROM properties WHERE property_id = p_property_id))::text;
 $$ LANGUAGE sql STABLE;
 
+-- calc_properties_count_of_stated_facts
+-- Field: Properties.CountOfStatedFacts
+-- Type: aggregation | DataType: integer | Returns: INTEGER
+
+
+CREATE OR REPLACE FUNCTION calc_properties_count_of_stated_facts(p_property_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT ((SELECT COALESCE(SUM((((SELECT (NULLIF((CASE WHEN calc_statements_is_on_record(erb_r1.statement_id) THEN (1)::text ELSE (0)::text END)::text, '')::numeric)::integer))::integer)::numeric), 0) FROM statements erb_r1 WHERE property = p_property_id))::integer;
+$$ LANGUAGE sql STABLE;
+
 -- get_firing_kinds_wording
 -- Helper function: Get Wording from FiringKinds by FiringKindId
 -- Used for join-free cross-table references in aggregations
@@ -2990,6 +3000,26 @@ $$ LANGUAGE sql STABLE;
 CREATE OR REPLACE FUNCTION calc_statements_is_in_effect(p_statement_id TEXT)
 RETURNS BOOLEAN AS $$
   SELECT ((COALESCE(COALESCE((SELECT is_stated FROM statements WHERE statement_id = p_statement_id), FALSE), FALSE) AND COALESCE(NOT (COALESCE(calc_statements_property_is_out_of_ontology(p_statement_id), FALSE)), FALSE) AND COALESCE((COALESCE(NOT (COALESCE(calc_statements_property_has_one_current_value(p_statement_id), FALSE)), FALSE) OR COALESCE(COALESCE((SELECT activation_seq FROM statements WHERE statement_id = p_statement_id), 0) = COALESCE(calc_statements_latest_sibling_activation_seq(p_statement_id), 0), FALSE)), FALSE)))::boolean;
+$$ LANGUAGE sql STABLE;
+
+-- calc_statements_is_on_record
+-- Field: Statements.IsOnRecord
+-- Type: calculated | DataType: boolean | Returns: BOOLEAN
+
+
+CREATE OR REPLACE FUNCTION calc_statements_is_on_record(p_statement_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT ((COALESCE(COALESCE((SELECT is_stated FROM statements WHERE statement_id = p_statement_id), FALSE), FALSE) AND COALESCE(calc_statements_is_in_effect_when_stated(p_statement_id), FALSE)))::boolean;
+$$ LANGUAGE sql STABLE;
+
+-- calc_statements_on_record_unit
+-- Field: Statements.OnRecordUnit
+-- Type: calculated | DataType: integer | Returns: INTEGER
+
+
+CREATE OR REPLACE FUNCTION calc_statements_on_record_unit(p_statement_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT (NULLIF((CASE WHEN calc_statements_is_on_record(p_statement_id) THEN (1)::text ELSE (0)::text END)::text, '')::numeric)::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_statements_listed_unit
@@ -5530,7 +5560,8 @@ SELECT
   t.record_order,                                                               -- Position of this property in the current-record summary.
   t.value_formula,                                                              -- A derived value: the formula that works out an individual's value of this property, in the ontology's own names: {{a value}} of the individual itself, {{a link.a value}} at the other end of one of its links, SUM, MIN, MAX({{a link.a value}}), COUNT({{a link}}), and NOW(), the world's own clock. Blank for a property whose values are stated. The platform writes it as the formulas of the world's tables (rulebook-to-ontology, reasoning.py) and carries it in OWL as erb:valueFormula; nobody states a value of it.
   t.is_a_working,                                                               -- True for a helper value that only the world's own arithmetic reads (a unit a ride adds up, a seconds count another formula builds on): a person reading an individual's card does not need it, so the card folds it behind its "another kind of fact" row. The Dashboard and the tables still hold and show every value.
-  calc_properties_name(t.property_id) AS name                                   -- Order 1. The property's wording.
+  calc_properties_name(t.property_id) AS name,                                  -- Order 1. The property's wording.
+  calc_properties_count_of_stated_facts(t.property_id) AS count_of_stated_facts -- Order 6. How many facts of this kind the version has on record: what a version says of itself lists each kind of fact with it.
 FROM properties t;
 
 -- ----------------------------------------------------------------------------
@@ -5652,6 +5683,8 @@ SELECT
   calc_statements_latest_sibling_activation_seq(t.statement_id) AS latest_sibling_activation_seq,-- Order 2. The most recent activation among this subject's values for this property.
   calc_statements_is_in_effect_when_stated(t.statement_id) AS is_in_effect_when_stated,-- Order 3. Switched on at some time, and switching it on again puts it in effect with the number it has: its property keeps every value, or it is the most recently switched on of this subject's values for this property. So a fact switched off and back on is the same statement as before (and the rulebook the same version).
   calc_statements_is_in_effect(t.statement_id) AS is_in_effect,                 -- Order 3. Switched on, its property part of the town's ontology and, for a one-value property, the most recently switched-on value. Drawn as a solid line.
+  calc_statements_is_on_record(t.statement_id) AS is_on_record,                 -- Order 4. Stated, and the current one of its group (a property that keeps one value counts its latest): what the version has on record, whether or not its kind of fact is part of the ontology. What a version says it states, and what a comparison of two versions lists as on record in one and not in the other.
+  calc_statements_on_record_unit(t.statement_id) AS on_record_unit,             -- Order 5. 1 when the fact is on record.
   calc_statements_listed_unit(t.statement_id) AS listed_unit,                   -- Order 1. 1 when the fact is in the fact list.
   calc_statements_in_effect_unit(t.statement_id) AS in_effect_unit,             -- Order 4. 1 when the fact is in effect.
   calc_statements_listed_off_unit(t.statement_id) AS listed_off_unit,           -- Order 4. 1 when the fact is listed but not in effect.

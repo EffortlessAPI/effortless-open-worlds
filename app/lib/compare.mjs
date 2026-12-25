@@ -29,8 +29,8 @@ const list = (v) => String(v ?? '').split(/,\s*/).filter(Boolean);
 // ------------------------------------------------------------------ what a version's rows say
 // tables: every table of the version as the default engine computed it (evaluateRows over its stored rows). Kept small on purpose
 // (a reading is kept for every version a person has): of Statements only what is stated and current, with the engine's own labels.
-// A fact is on record when it is stated and is the current one of its group (Statements.IsInEffectWhenStated: a property that keeps
-// one value counts its latest), whether or not its kind of fact is in the ontology: that switch is the rules' side.
+// A fact is on record when the rulebook says so (Statements.IsOnRecord: stated, and the current one of its group, a property that keeps
+// one value counting its latest), whether or not its kind of fact is in the ontology: that switch is the rules' side.
 const STATED = ['StatementId', 'Subject', 'Property', 'ObjectThing', 'ObjectValue', 'IsListed', 'IsBuiltIn', 'IsDetail', 'IsStated', 'ActivationSeq', 'SortOrder', 'Graph'];
 export function readingOf(tables) {
   if (tables.Graphs.length !== 1) throw new Error(`A version's Graphs table holds ${tables.Graphs.length} rows; it describes exactly one world`);
@@ -39,7 +39,7 @@ export function readingOf(tables) {
     world: tables.Graphs[0],
     things: inOrder(tables.Things), properties: inOrder(tables.Properties), rules: inOrder(tables.Rules),
     axioms: tables.PropertyAxioms, definitions: inOrder(tables.ClassDefinitions), features: inOrder(tables.StreetFeatures ?? []),
-    stated: tables.Statements.filter((s) => s.IsStated === true && s.IsInEffectWhenStated === true).sort((a, b) => (a.ActivationSeq - b.ActivationSeq) || (a.SortOrder - b.SortOrder))
+    stated: tables.Statements.filter((s) => s.IsOnRecord === true).sort((a, b) => (a.ActivationSeq - b.ActivationSeq) || (a.SortOrder - b.SortOrder))
       .map((s) => ({ row: Object.fromEntries(STATED.map((f) => [f, s[f] ?? null])), id: s.StatementId, subject: s.Subject, subjectLabel: s.SubjectLabel, property: s.Property, words: s.PropertyLabel,
         object: s.ObjectThing ?? null, objectLabel: said(s.ObjectThing) ? s.ObjectLabel : null, value: said(s.ObjectThing) ? null : s.ObjectValue,
         isA: kind.get(s.Property)?.PropertyKind === 'type', single: kind.get(s.Property)?.HasOneCurrentValue === true,

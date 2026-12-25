@@ -674,10 +674,8 @@ effortless-open-worlds:countOfPendingFirings a owl:DatatypeProperty ;
     rdfs:comment "Order 18. Rule applications whose premises hold while this fact does not: what a further round would conclude." .
 
 effortless-open-worlds:countOfStatedFacts a owl:DatatypeProperty ;
-    rdfs:domain effortless-open-worlds:Graphs ;
     rdfs:range xsd:integer ;
-    rdfs:label "CountOfStatedFacts" ;
-    rdfs:comment "Order 5. Facts that are switched on and in effect." .
+    rdfs:label "CountOfStatedFacts" .
 
 effortless-open-worlds:countOfViolations a owl:DatatypeProperty ;
     rdfs:domain effortless-open-worlds:Graphs ;
@@ -1482,6 +1480,12 @@ effortless-open-worlds:isOn a owl:DatatypeProperty ;
     rdfs:label "IsOn" ;
     rdfs:comment "Whether the template has the pick on. A pick with no row here follows the template's PicksDefault." .
 
+effortless-open-worlds:isOnRecord a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds:Statements ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "IsOnRecord" ;
+    rdfs:comment "Order 4. Stated, and the current one of its group (a property that keeps one value counts its latest): what the version has on record, whether or not its kind of fact is part of the ontology. What a version says it states, and what a comparison of two versions lists as on record in one and not in the other." .
+
 effortless-open-worlds:isOptional a owl:DatatypeProperty ;
     rdfs:domain effortless-open-worlds:ERBProposalLines ;
     rdfs:range xsd:boolean ;
@@ -1855,6 +1859,12 @@ effortless-open-worlds:onProperty a owl:ObjectProperty ;
     rdfs:range effortless-open-worlds:Properties ;
     rdfs:label "OnProperty" ;
     rdfs:comment "The property the restriction is about." .
+
+effortless-open-worlds:onRecordUnit a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds:Statements ;
+    rdfs:range xsd:integer ;
+    rdfs:label "OnRecordUnit" ;
+    rdfs:comment "Order 5. 1 when the fact is on record." .
 
 effortless-open-worlds:opensAlone a owl:DatatypeProperty ;
     rdfs:domain effortless-open-worlds:Stops ;

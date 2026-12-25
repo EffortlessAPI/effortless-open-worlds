@@ -227,15 +227,16 @@ _ƒ, hesaplanan bir sütunu gösterir._
 | Value Formula | Tanımlı bir öznitelik. | _A derived value: the formula that works out an individual's value of this property, in the ontology's own names: {{a value}} of the individual itself, {{a link.a value}} at the other end of one of its links, SUM, MIN, MAX({{a link.a value}}), COUNT({{a link}}), and NOW(), the world's own clock. Blank for a property whose values are stated. The platform writes it as the formulas of the world's tables (rulebook-to-ontology, reasoning.py) and carries it in OWL as erb:valueFormula; nobody states a value of it._ |
 | Is a Working | Tanımlı bir öznitelik. | _True for a helper value that only the world's own arithmetic reads (a unit a ride adds up, a seconds count another formula builds on): a person reading an individual's card does not need it, so the card folds it behind its "another kind of fact" row. The Dashboard and the tables still hold and show every value._ |
 | Name | “label” alanı ile aynı değeri taşır. | _Order 1. The property's wording._ |
+| Count of Stated Facts | “property” kaydıyla ilişkili “statements” kayıtları üzerinden hesaplanan toplam “on record unit” değeri. | _Order 6. How many facts of this kind the version has on record: what a version says of itself lists each kind of fact with it._ |
 
 <details open>
 <summary>Örnek veri</summary>
 
-| Label | Property Kind | Datatype | Is User Addable | Has One Current Value | Is Symmetric | Is Transitive | Is Out of Ontology | Is Carried | Pick Group | Inverse Wording | Lineage | Sort Order | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Value Formula | Is a Working | Name ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| is parent of | object | — | true | false | false | false | false | false | family | — | above | 1 | — | — | — | — | — | — | — | is parent of |
-| is child of | object | — | true | false | false | false | false | false | family | — | below | 2 | — | — | — | — | — | — | — | is child of |
-| is spouse of | object | — | true | false | true | false | false | false | family | — | — | 3 | — | — | — | — | — | — | — | is spouse of |
+| Label | Property Kind | Datatype | Is User Addable | Has One Current Value | Is Symmetric | Is Transitive | Is Out of Ontology | Is Carried | Pick Group | Inverse Wording | Lineage | Sort Order | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Value Formula | Is a Working | Name ƒ | Count of Stated Facts ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| is parent of | object | — | true | false | false | false | false | false | family | — | above | 1 | — | — | — | — | — | — | — | is parent of | 4 |
+| is child of | object | — | true | false | false | false | false | false | family | — | below | 2 | — | — | — | — | — | — | — | is child of | 0 |
+| is spouse of | object | — | true | false | true | false | false | false | family | — | — | 3 | — | — | — | — | — | — | — | is spouse of | 1 |
 
 _ƒ, hesaplanan bir sütunu gösterir._
 
@@ -383,6 +384,8 @@ _ƒ, hesaplanan bir sütunu gösterir._
 | Latest Sibling Activation Seq | “statement” kaydıyla ilişkili “statements” kayıtları üzerinden hesaplanan en büyük “activation seq” değeri. | _Order 2. The most recent activation among this subject's values for this property._ |
 | Is in Effect When Stated | Doğru olma koşulu: “activation seq” alanı 0 değerinden büyük ve (“property has one current value” bayrağı etkin değil veya “activation seq” alanı “latest sibling activation seq” alanı değerine eşit). | _Order 3. Switched on at some time, and switching it on again puts it in effect with the number it has: its property keeps every value, or it is the most recently switched on of this subject's values for this property. So a fact switched off and back on is the same statement as before (and the rulebook the same version)._ |
 | Is in Effect | Doğru olma koşulu: “stated” bayrağı etkin, “property is out of ontology” bayrağı etkin değil ve (“property has one current value” bayrağı etkin değil veya “activation seq” alanı “latest sibling activation seq” alanı değerine eşit). | _Order 3. Switched on, its property part of the town's ontology and, for a one-value property, the most recently switched-on value. Drawn as a solid line._ |
+| Is on Record | Doğru olma koşulu: “stated” bayrağı etkin ve “in effect when stated” bayrağı etkin. | _Order 4. Stated, and the current one of its group (a property that keeps one value counts its latest): what the version has on record, whether or not its kind of fact is part of the ontology. What a version says it states, and what a comparison of two versions lists as on record in one and not in the other._ |
+| On Record Unit | Öncelik sırasına göre belirlenir: “on record” bayrağı etkin ise 1; diğer tüm durumlarda 0. | _Order 5. 1 when the fact is on record._ |
 | Listed Unit | Öncelik sırasına göre belirlenir: “listed” bayrağı etkin ise 1; diğer tüm durumlarda 0. | _Order 1. 1 when the fact is in the fact list._ |
 | In Effect Unit | Öncelik sırasına göre belirlenir: “in effect” bayrağı etkin ise 1; diğer tüm durumlarda 0. | _Order 4. 1 when the fact is in effect._ |
 | Listed Off Unit | Öncelik sırasına göre belirlenir: “listed” bayrağı etkin ve “in effect” bayrağı etkin değil ise 1; diğer tüm durumlarda 0. | _Order 4. 1 when the fact is listed but not in effect._ |
@@ -418,11 +421,11 @@ _ƒ, hesaplanan bir sütunu gösterir._
 <details open>
 <summary>Örnek veri</summary>
 
-| Object Value | Is Listed | Is Built in | Is Detail | Is Stated | Activation Seq | Sort Order | Subject Label ƒ | Property Label ƒ | Object Label ƒ | Property Datatype ƒ | Property Has One Current Value ƒ | Property is Out of Ontology ƒ | Property Domain Class ƒ | Property Range Class ƒ | Literal Quote ƒ | Literal Type Marker ƒ | Built in Source Text ƒ | User Source Text ƒ | Next Fact Sort Order ƒ | Is Literal ƒ | Object Text ƒ | Name ƒ | Words ƒ | Source ƒ | Subject Property Key ƒ | Latest Sibling Activation Seq ƒ | Is in Effect When Stated ƒ | Is in Effect ƒ | Listed Unit ƒ | In Effect Unit ƒ | Listed Off Unit ƒ | Is Next to Add ƒ | Count of Firings in Round1 ƒ | Holds After Round1 ƒ | Count of Firings in Round2 ƒ | Holds After Round2 ƒ | Count of Firings in Round3 ƒ | Holds ƒ | Is Conclusion ƒ | Holds Unit ƒ | Conclusion Unit ƒ | Concluded Round ƒ | Ancestor Unit ƒ | Parent Unit ƒ | Grandparent Unit ƒ | Place Unit ƒ | First Round One Order Key ƒ | Snap Position ƒ | First Fired Order Key ƒ | Subject Node Key ƒ | Object Node Key ƒ | Object Thing Node Kind ƒ | Object Node Kind ƒ | Object Value Node Label ƒ | Count of Violations As First ƒ | Count of Violations As Second ƒ | Is in Contradiction ƒ | Count of Pending Firings ƒ | Pending Unit ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| — | true | true | false | true | 1 | 1 | Otto | is parent of | Martin | — | false | false | Person | Person | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | 9 | false | Martin | Otto is parent of Martin | Otto is parent of Martin | Stated as a teaching example on this page. | Otto\|isParentOf | 1 | true | true | 1 | 1 | 0 | false | 0 | true | 1 | true | 1 | true | — | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0.0 | 1.0 | 2010001110000000.0 | Otto | Martin | person | person | — | 0 | 0 | false | 0 | 0 |
-| — | true | true | false | true | 2 | 2 | Martin | is parent of | Donny | — | false | false | Person | Person | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | 9 | false | Donny | Martin is parent of Donny | Martin is parent of Donny | Stated as a teaching example on this page. | Martin\|isParentOf | 2 | true | true | 1 | 1 | 0 | false | 0 | true | 1 | true | 1 | true | — | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0.0 | 2.0 | 2010002110000000.0 | Martin | Donny | person | person | — | 0 | 0 | false | 0 | 0 |
-| — | true | true | false | true | 3 | 3 | Martin | is spouse of | Clara | — | false | false | Person | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | 9 | false | Clara | Martin is spouse of Clara | Martin is spouse of Clara | Stated as a teaching example on this page. | Martin\|isSpouseOf | 3 | true | true | 1 | 1 | 0 | false | 0 | true | 1 | true | 1 | true | — | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0.0 | 3.0 | 2010003220000000.0 | Martin | Clara | person | person | — | 0 | 0 | false | 0 | 0 |
+| Object Value | Is Listed | Is Built in | Is Detail | Is Stated | Activation Seq | Sort Order | Subject Label ƒ | Property Label ƒ | Object Label ƒ | Property Datatype ƒ | Property Has One Current Value ƒ | Property is Out of Ontology ƒ | Property Domain Class ƒ | Property Range Class ƒ | Literal Quote ƒ | Literal Type Marker ƒ | Built in Source Text ƒ | User Source Text ƒ | Next Fact Sort Order ƒ | Is Literal ƒ | Object Text ƒ | Name ƒ | Words ƒ | Source ƒ | Subject Property Key ƒ | Latest Sibling Activation Seq ƒ | Is in Effect When Stated ƒ | Is in Effect ƒ | Is on Record ƒ | On Record Unit ƒ | Listed Unit ƒ | In Effect Unit ƒ | Listed Off Unit ƒ | Is Next to Add ƒ | Count of Firings in Round1 ƒ | Holds After Round1 ƒ | Count of Firings in Round2 ƒ | Holds After Round2 ƒ | Count of Firings in Round3 ƒ | Holds ƒ | Is Conclusion ƒ | Holds Unit ƒ | Conclusion Unit ƒ | Concluded Round ƒ | Ancestor Unit ƒ | Parent Unit ƒ | Grandparent Unit ƒ | Place Unit ƒ | First Round One Order Key ƒ | Snap Position ƒ | First Fired Order Key ƒ | Subject Node Key ƒ | Object Node Key ƒ | Object Thing Node Kind ƒ | Object Node Kind ƒ | Object Value Node Label ƒ | Count of Violations As First ƒ | Count of Violations As Second ƒ | Is in Contradiction ƒ | Count of Pending Firings ƒ | Pending Unit ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| — | true | true | false | true | 1 | 1 | Otto | is parent of | Martin | — | false | false | Person | Person | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | 9 | false | Martin | Otto is parent of Martin | Otto is parent of Martin | Stated as a teaching example on this page. | Otto\|isParentOf | 1 | true | true | true | 1 | 1 | 1 | 0 | false | 0 | true | 1 | true | 1 | true | — | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0.0 | 1.0 | 2010001110000000.0 | Otto | Martin | person | person | — | 0 | 0 | false | 0 | 0 |
+| — | true | true | false | true | 2 | 2 | Martin | is parent of | Donny | — | false | false | Person | Person | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | 9 | false | Donny | Martin is parent of Donny | Martin is parent of Donny | Stated as a teaching example on this page. | Martin\|isParentOf | 2 | true | true | true | 1 | 1 | 1 | 0 | false | 0 | true | 1 | true | 1 | true | — | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0.0 | 2.0 | 2010002110000000.0 | Martin | Donny | person | person | — | 0 | 0 | false | 0 | 0 |
+| — | true | true | false | true | 3 | 3 | Martin | is spouse of | Clara | — | false | false | Person | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | 9 | false | Clara | Martin is spouse of Clara | Martin is spouse of Clara | Stated as a teaching example on this page. | Martin\|isSpouseOf | 3 | true | true | true | 1 | 1 | 1 | 0 | false | 0 | true | 1 | true | 1 | true | — | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0.0 | 3.0 | 2010003220000000.0 | Martin | Clara | person | person | — | 0 | 0 | false | 0 | 0 |
 
 _ƒ, hesaplanan bir sütunu gösterir._
 
@@ -1539,142 +1542,145 @@ bir işarettir, kusur değildir._
 | **DR-34 Name** | “portrait” kaydının “name” alanı, “display name” alanı ile aynı değeri taşır. |
 | **DR-35 Name** | “portrait aliase” kaydının “name” alanı, “portrait alias ID” alanı ile aynı değeri taşır. |
 | **DR-36 Name** | “property” kaydının “name” alanı, “label” alanı ile aynı değeri taşır. |
-| **DR-37 Name** | “property axiom” kaydının “name” alanı, “property axiom ID” alanı ile aynı değeri taşır. |
-| **DR-38 Name** | “class definition” kaydının “name” alanı, “class definition ID” alanı ile aynı değeri taşır. |
-| **DR-39 Name** | “pick group” kaydının “name” alanı, “label” alanı ile aynı değeri taşır. |
-| **DR-40 Name** | “pick link” kaydının “name” alanı, “pick link ID” alanı ile aynı değeri taşır. |
-| **DR-41 Subject Label** | “statement” kaydının “subject label” alanı, “subject” alanı üzerinden bağlı kayıttan alınır. |
-| **DR-42 Property Label** | “statement” kaydının “property label” alanı, “property” alanı üzerinden bağlı kayıttan alınır. |
-| **DR-43 Object Label** | “statement” kaydının “object label” alanı, “object thing” alanı üzerinden bağlı kayıttan alınır. |
-| **DR-44 Property Datatype** | “statement” kaydının “property datatype” alanı, “property” alanı üzerinden bağlı kayıttan alınır. |
-| **DR-45 Property Has One Current Value** | “statement” kaydının “property has one current value” alanı, “property” alanı üzerinden bağlı kayıt “one current value” sahibi ise doğrudur. |
-| **DR-46 Property is Out of Ontology** | “statement” kaydının “property is out of ontology” alanı, “property” alanı üzerinden bağlı kayıt “out of ontology” ise doğrudur. |
-| **DR-47 Property Domain Class** | “statement” kaydının “property domain class” alanı, “property” alanı üzerinden bağlı kayıttan alınır. |
-| **DR-48 Property Range Class** | “statement” kaydının “property range class” alanı, “property” alanı üzerinden bağlı kayıttan alınır. |
-| **DR-49 Literal Quote** | “statement” kaydının “literal quote” alanı, “graph” alanı üzerinden bağlı kayıttan alınır. |
-| **DR-50 Literal Type Marker** | “statement” kaydının “literal type marker” alanı, “graph” alanı üzerinden bağlı kayıttan alınır. |
-| **DR-51 Built in Source Text** | “statement” kaydının “built in source text” alanı, “graph” alanı üzerinden bağlı kayıttan alınır. |
-| **DR-52 User Source Text** | “statement” kaydının “user source text” alanı, “graph” alanı üzerinden bağlı kayıttan alınır. |
-| **DR-53 Next Fact Sort Order** | “statement” kaydının “next fact sort order” alanı, “graph” alanı üzerinden bağlı kayıttan alınır. |
-| **DR-54 Is Literal** | “statement” kaydı, “object thing” alanı boş ise “literal” sayılır. |
-| **DR-55 Object Text** | “statement” kaydının “object text” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “object thing” alanı boş ise “object value” alanı;<br>2. diğer tüm durumlarda “object label” alanı. |
-| **DR-56 Name** | “statement” kaydının “name” alanı, “subject label” alanı, ardından bir boşluk, ardından “property label” alanı, ardından bir boşluk, ardından “object text” alanı olarak hesaplanır. |
-| **DR-57 Words** | “statement” kaydının “words” alanı, “subject label” alanı, ardından bir boşluk, ardından “property label” alanı, ardından bir boşluk, ardından “object thing” alanı boş ise “literal quote” alanı, ardından “object value” alanı, ardından “literal quote” alanı, ardından “literal type marker” alanı, ardından “property datatype” alanı, diğer tüm durumlarda “object label” alanı olarak hesaplanır. ⚠︎ mekanik <!-- rulespeak:reword --> |
-| **DR-58 Source** | “statement” kaydının “source” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “built in” bayrağı etkin ise “built in source text” alanı;<br>2. diğer tüm durumlarda “user source text” alanı. |
-| **DR-59 Subject Property Key** | “statement” kaydının “subject property key” alanı, “subject” alanı, ardından “|”, ardından “property” alanı olarak hesaplanır. |
-| **DR-60 Latest Sibling Activation Seq** | “statement” kaydının “latest sibling activation seq” alanı, “statement” kaydıyla ilişkili “statements” kayıtları üzerinden hesaplanan en büyük “activation seq” değeri olarak belirlenir. |
-| **DR-61 Is in Effect When Stated** | “statement” kaydı, “activation seq” alanı 0 değerinden büyük ve (“property has one current value” bayrağı etkin değil veya “activation seq” alanı “latest sibling activation seq” alanı değerine eşit) ise “in effect when stated” sayılır. |
-| **DR-62 Is in Effect** | “statement” kaydı, “stated” bayrağı etkin, “property is out of ontology” bayrağı etkin değil ve (“property has one current value” bayrağı etkin değil veya “activation seq” alanı “latest sibling activation seq” alanı değerine eşit) ise “in effect” sayılır. |
-| **DR-63 Listed Unit** | “statement” kaydının “listed unit” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “listed” bayrağı etkin ise 1;<br>2. diğer tüm durumlarda 0. |
-| **DR-64 In Effect Unit** | “statement” kaydının “in effect unit” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “in effect” bayrağı etkin ise 1;<br>2. diğer tüm durumlarda 0. |
-| **DR-65 Listed Off Unit** | “statement” kaydının “listed off unit” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “listed” bayrağı etkin ve “in effect” bayrağı etkin değil ise 1;<br>2. diğer tüm durumlarda 0. |
-| **DR-66 Is Next to Add** | “statement” kaydı, “listed off unit” alanı 1 değerine eşit ve “sort order” alanı “next fact sort order” alanı değerine eşit ise “next to add” sayılır. |
-| **DR-67 Count of Firings in Round1** | “statement” kaydının “count of firings in round1” alanı, “statement” kaydıyla ilişkili “firings” kayıtları üzerinden hesaplanan toplam “fired in round1 unit” değeri olarak belirlenir. |
-| **DR-68 Holds After Round1** | “statement” kaydı, “in effect” bayrağı etkin veya “count of firings in round1” alanı 0 değerinden büyük ise “holds after round1” koşulunu sağlamış sayılır. |
-| **DR-69 Count of Firings in Round2** | “statement” kaydının “count of firings in round2” alanı, “statement” kaydıyla ilişkili “firings” kayıtları üzerinden hesaplanan toplam “fired in round2 unit” değeri olarak belirlenir. |
-| **DR-70 Holds After Round2** | “statement” kaydı, “in effect” bayrağı etkin veya “count of firings in round2” alanı 0 değerinden büyük ise “holds after round2” koşulunu sağlamış sayılır. |
-| **DR-71 Count of Firings in Round3** | “statement” kaydının “count of firings in round3” alanı, “statement” kaydıyla ilişkili “firings” kayıtları üzerinden hesaplanan toplam “fired in round3 unit” değeri olarak belirlenir. |
-| **DR-72 Holds** | “statement” kaydı, “in effect” bayrağı etkin veya “count of firings in round3” alanı 0 değerinden büyük ise “holds” koşulunu sağlamış sayılır. |
-| **DR-73 Is Conclusion** | “statement” kaydı, “holds” bayrağı etkin ve “in effect” bayrağı etkin değil ise “conclusion” sayılır. |
-| **DR-74 Holds Unit** | “statement” kaydının “holds unit” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “holds” bayrağı etkin ise 1;<br>2. diğer tüm durumlarda 0. |
-| **DR-75 Conclusion Unit** | “statement” kaydının “conclusion unit” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “conclusion” bayrağı etkin ise 1;<br>2. diğer tüm durumlarda 0. |
-| **DR-76 Concluded Round** | “statement” kaydının “concluded round” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “in effect” bayrağı etkin ise 0;<br>2. “holds after round1” bayrağı etkin ise 1;<br>3. “holds after round2” bayrağı etkin ise 2;<br>4. “holds” bayrağı etkin ise 3;<br>5. diğer tüm durumlarda 0. |
-| **DR-77 Ancestor Unit** | “statement” kaydının “ancestor unit” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “holds” bayrağı etkin ve “property” alanı “isAncestorOf” değerine eşit ise 1;<br>2. diğer tüm durumlarda 0. |
-| **DR-78 Parent Unit** | “statement” kaydının “parent unit” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “holds” bayrağı etkin ve “property” alanı “isParentOf” değerine eşit ise 1;<br>2. diğer tüm durumlarda 0. |
-| **DR-79 Grandparent Unit** | “statement” kaydının “grandparent unit” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “holds” bayrağı etkin ve “property” alanı “isGrandparentOf” değerine eşit ise 1;<br>2. diğer tüm durumlarda 0. |
-| **DR-80 Place Unit** | “statement” kaydının “place unit” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “holds” bayrağı etkin ve “property” alanı “attends” değerine eşit ise 1;<br>2. diğer tüm durumlarda 0. |
-| **DR-81 First Round One Order Key** | “statement” kaydının “first round one order key” alanı, “statement” kaydıyla ilişkili, “round one single fired unit” olarak işaretli olan “firings” kayıtları üzerinden hesaplanan en küçük “round one order key” değeri olarak belirlenir. |
-| **DR-82 Snap Position** | “statement” kaydının “snap position” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “in effect” bayrağı etkin ise “sort order” alanı;<br>2. “first round one order key” alanı 0 değerinden büyük ise 100000 artı “first round one order key” alanı;<br>3. “holds” bayrağı etkin ise “concluded round” alanı çarpı 1000000 artı “sort order” alanı;<br>4. diğer tüm durumlarda 0. |
-| **DR-83 First Fired Order Key** | “statement” kaydının “first fired order key” alanı, “statement” kaydıyla ilişkili, “fired unit” olarak işaretli olan “firings” kayıtları üzerinden hesaplanan en küçük “order key” değeri olarak belirlenir. |
-| **DR-84 Subject Node Key** | “statement” kaydının “subject node key” alanı, “subject” alanı ile aynı değeri taşır. |
-| **DR-85 Object Node Key** | “statement” kaydının “object node key” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “object thing” alanı boş ise “literal|”, ardından “object value” alanı, ardından “|”, ardından “property datatype” alanı;<br>2. diğer tüm durumlarda “object thing” alanı. |
-| **DR-86 Object Thing Node Kind** | “statement” kaydının “object thing node kind” alanı, “object thing” alanı üzerinden bağlı kayıttan alınır. |
-| **DR-87 Object Node Kind** | “statement” kaydının “object node kind” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “object thing” alanı boş ise “value”;<br>2. diğer tüm durumlarda “object thing node kind” alanı. |
-| **DR-88 Object Value Node Label** | “statement” kaydının “object value node label” alanı, “property” alanı üzerinden bağlı kayıttan alınır. |
-| **DR-89 Count of Violations As First** | “statement” kaydının “count of violations as first” alanı, “statement” kaydıyla ilişkili “disjoint checks” kayıtları üzerinden hesaplanan toplam “violation unit” değeri olarak belirlenir. |
-| **DR-90 Count of Violations As Second** | “statement” kaydının “count of violations as second” alanı, “statement” kaydıyla ilişkili “disjoint checks” kayıtları üzerinden hesaplanan toplam “violation unit” değeri olarak belirlenir. |
-| **DR-91 Is in Contradiction** | “statement” kaydı, “count of violations as first” alanı 0 değerinden büyük veya “count of violations as second” alanı 0 değerinden büyük ise “in contradiction” sayılır. |
-| **DR-92 Count of Pending Firings** | “statement” kaydının “count of pending firings” alanı, “statement” kaydıyla ilişkili “firings” kayıtları üzerinden hesaplanan toplam “pending unit” değeri olarak belirlenir. |
-| **DR-93 Pending Unit** | “statement” kaydının “pending unit” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “count of pending firings” alanı 0 değerinden büyük ise 1;<br>2. diğer tüm durumlarda 0. |
-| **DR-94 Rule Enabled** | “firing” kaydının “rule enabled” alanı, “rule” alanı üzerinden bağlı kayıt “enabled” ise doğrudur. |
-| **DR-95 Kind Wording** | “firing” kaydının “kind wording” alanı, “kind” alanı üzerinden bağlı kayıttan alınır. |
-| **DR-96 Kind Sort Order** | “firing” kaydının “kind sort order” alanı, “kind” alanı üzerinden bağlı kayıttan alınır. |
-| **DR-97 Target Subject Label** | “firing” kaydının “target subject label” alanı, “target” alanı üzerinden bağlı kayıttan alınır. |
-| **DR-98 Target Property Label** | “firing” kaydının “target property label” alanı, “target” alanı üzerinden bağlı kayıttan alınır. |
-| **DR-99 Target Object Text** | “firing” kaydının “target object text” alanı, “target” alanı üzerinden bağlı kayıttan alınır. |
-| **DR-100 Target is Conclusion** | “firing” kaydının “target is conclusion” alanı, “target” alanı üzerinden bağlı kayıt “conclusion” ise doğrudur. |
-| **DR-101 Target Subject Node Key** | “firing” kaydının “target subject node key” alanı, “target” alanı üzerinden bağlı kayıttan alınır. |
-| **DR-102 Target Object Node Key** | “firing” kaydının “target object node key” alanı, “target” alanı üzerinden bağlı kayıttan alınır. |
-| **DR-103 Target First Fired Order Key** | “firing” kaydının “target first fired order key” alanı, “target” alanı üzerinden bağlı kayıttan alınır. |
-| **DR-104 First Words** | “firing” kaydının “first words” alanı, “first” alanı üzerinden bağlı kayıttan alınır. |
-| **DR-105 Second Words** | “firing” kaydının “second words” alanı, “second” alanı üzerinden bağlı kayıttan alınır. |
-| **DR-106 First is in Effect** | “firing” kaydının “first is in effect” alanı, “first” alanı üzerinden bağlı kayıt “in effect” ise doğrudur. |
-| **DR-107 First Property** | “firing” kaydının “first property” alanı, “first” alanı üzerinden bağlı kayıttan alınır. |
-| **DR-108 First Property Domain Class** | “firing” kaydının “first property domain class” alanı, “first” alanı üzerinden bağlı kayıttan alınır. |
-| **DR-109 First Property Range Class** | “firing” kaydının “first property range class” alanı, “first” alanı üzerinden bağlı kayıttan alınır. |
-| **DR-110 First Sort Order** | “firing” kaydının “first sort order” alanı, “first” alanı üzerinden bağlı kayıttan alınır. |
-| **DR-111 Second is in Effect** | “firing” kaydının “second is in effect” alanı, “second” alanı üzerinden bağlı kayıt “in effect” ise doğrudur. |
-| **DR-112 First Holds After Round1** | “firing” kaydının “first holds after round1” alanı, “first” alanı üzerinden bağlı kayıt “holds after round1” olarak işaretli ise doğrudur. |
-| **DR-113 Second Holds After Round1** | “firing” kaydının “second holds after round1” alanı, “second” alanı üzerinden bağlı kayıt “holds after round1” olarak işaretli ise doğrudur. |
-| **DR-114 First Holds After Round2** | “firing” kaydının “first holds after round2” alanı, “first” alanı üzerinden bağlı kayıt “holds after round2” olarak işaretli ise doğrudur. |
-| **DR-115 Second Holds After Round2** | “firing” kaydının “second holds after round2” alanı, “second” alanı üzerinden bağlı kayıt “holds after round2” olarak işaretli ise doğrudur. |
-| **DR-116 First Holds** | “firing” kaydının “first holds” alanı, “first” alanı üzerinden bağlı kayıt “holds” olarak işaretli ise doğrudur. |
-| **DR-117 Second Holds** | “firing” kaydının “second holds” alanı, “second” alanı üzerinden bağlı kayıt “holds” olarak işaretli ise doğrudur. |
-| **DR-118 Target Holds** | “firing” kaydının “target holds” alanı, “target” alanı üzerinden bağlı kayıt “holds” olarak işaretli ise doğrudur. |
-| **DR-119 Target Property** | “firing” kaydının “target property” alanı, “target” alanı üzerinden bağlı kayıttan alınır. |
-| **DR-120 Target Property is Out of Ontology** | “firing” kaydının “target property is out of ontology” alanı, “target” alanı üzerinden bağlı kayıt “out of ontology” ise doğrudur. |
-| **DR-121 Applies** | “firing” kaydı, “rule enabled” bayrağı etkin ve “target property is out of ontology” bayrağı etkin değil ise “applies” koşulunu sağlamış sayılır. |
-| **DR-122 First Snap Position** | “firing” kaydının “first snap position” alanı, “first” alanı üzerinden bağlı kayıttan alınır. |
-| **DR-123 Second Snap Position** | “firing” kaydının “second snap position” alanı, “second” alanı üzerinden bağlı kayıttan alınır. |
-| **DR-124 Fired in Round1 Unit** | “firing” kaydının “fired in round1 unit” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “applies” bayrağı etkin, “first is in effect” bayrağı etkin ve (“second” alanı boş veya “second is in effect” bayrağı etkin) ise 1;<br>2. diğer tüm durumlarda 0. |
-| **DR-125 Fired in Round2 Unit** | “firing” kaydının “fired in round2 unit” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “applies” bayrağı etkin, “first holds after round1” bayrağı etkin ve (“second” alanı boş veya “second holds after round1” bayrağı etkin) ise 1;<br>2. diğer tüm durumlarda 0. |
-| **DR-126 Fired in Round3 Unit** | “firing” kaydının “fired in round3 unit” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “applies” bayrağı etkin, “first holds after round2” bayrağı etkin ve (“second” alanı boş veya “second holds after round2” bayrağı etkin) ise 1;<br>2. diğer tüm durumlarda 0. |
-| **DR-127 Round One Single Fired Unit** | “firing” kaydının “round one single fired unit” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “fired in round1 unit” alanı 1 değerine eşit ve “second” alanı boş ise 1;<br>2. diğer tüm durumlarda 0. |
-| **DR-128 Round One Order Key** | “firing” kaydının “round one order key” alanı, “first sort order” alanı çarpı 10 artı “kind sort order” alanı olarak hesaplanır. |
-| **DR-129 Pending Unit** | “firing” kaydının “pending unit” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “applies” bayrağı etkin, “first holds” bayrağı etkin, (“second” alanı boş veya “second holds” bayrağı etkin) ve “target holds” bayrağı etkin değil ise 1;<br>2. diğer tüm durumlarda 0. |
-| **DR-130 Fired Unit** | “firing” kaydının “fired unit” alanı, “fired in round3 unit” alanı ile aynı değeri taşır. |
-| **DR-131 Round** | “firing” kaydının “round” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “fired in round1 unit” alanı 1 değerine eşit ise 1;<br>2. “fired in round2 unit” alanı 1 değerine eşit ise 2;<br>3. “fired in round3 unit” alanı 1 değerine eşit ise 3;<br>4. diğer tüm durumlarda 0. |
-| **DR-132 Order Key** | “firing” kaydının “order key” alanı, “round” alanı çarpı 1000000000000000 artı “first snap position” alanı çarpı 100000000 artı “kind sort order” alanı çarpı 10000000 artı “second” alanı boş ise 0, diğer tüm durumlarda “second snap position” alanı olarak hesaplanır. |
-| **DR-133 Is Chosen** | “firing” kaydı, “fired unit” alanı 1 değerine eşit, “target is conclusion” bayrağı etkin ve “order key” alanı “target first fired order key” alanı değerine eşit ise “chosen” sayılır. |
-| **DR-134 Card Text** | “firing” kaydının “card text” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “chosen” bayrağı etkin ise “Worked out by the ”, ardından “kind wording” alanı, ardından “ from “”, ardından “first words” alanı, ardından “””, ardından “kind” alanı “chain” değerine eşit veya “kind” alanı “transitive” değerine eşit ise “ and “”, ardından “second words” alanı, ardından “””, diğer tüm durumlarda “kind” alanı “domain” değerine eşit ise “ and “”, ardından “first property” alanı, ardından “ has domain ”, ardından “first property domain class” alanı, ardından “””, diğer tüm durumlarda “kind” alanı “range” değerine eşit ise “ and “”, ardından “first property” alanı, ardından “ has range ”, ardından “first property range class” alanı, ardından “””, diğer tüm durumlarda “ and “”, ardından “first property” alanı, ardından “ is a subproperty of ”, ardından “target property” alanı, ardından “””, ardından bir nokta;<br>2. diğer tüm durumlarda boş metin. ⚠︎ mekanik <!-- rulespeak:reword --> |
-| **DR-135 Name** | “firing” kaydının “name” alanı, “firing ID” alanı ile aynı değeri taşır. |
-| **DR-136 Rule Enabled** | “disjoint check” kaydının “rule enabled” alanı, “rule” alanı üzerinden bağlı kayıt “enabled” ise doğrudur. |
-| **DR-137 First Holds** | “disjoint check” kaydının “first holds” alanı, “first” alanı üzerinden bağlı kayıt “holds” olarak işaretli ise doğrudur. |
-| **DR-138 Second Holds** | “disjoint check” kaydının “second holds” alanı, “second” alanı üzerinden bağlı kayıt “holds” olarak işaretli ise doğrudur. |
-| **DR-139 Subject Label** | “disjoint check” kaydının “subject label” alanı, “first” alanı üzerinden bağlı kayıttan alınır. |
-| **DR-140 Object Label** | “disjoint check” kaydının “object label” alanı, “first” alanı üzerinden bağlı kayıttan alınır. |
-| **DR-141 Violation Unit** | “disjoint check” kaydının “violation unit” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “rule enabled” bayrağı etkin, “first holds” bayrağı etkin ve “second holds” bayrağı etkin ise 1;<br>2. diğer tüm durumlarda 0. |
-| **DR-142 Alarm Text** | “disjoint check” kaydının “alarm text” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “violation unit” alanı 1 değerine eşit ise “Contradiction found. ”, ardından “subject label” alanı, ardından “ is recorded as both parent and spouse of ”, ardından “object label” alanı, ardından “. Check those facts and the selected disjoint rule.”;<br>2. diğer tüm durumlarda boş metin. |
-| **DR-143 Name** | “disjoint check” kaydının “name” alanı, “disjoint check ID” alanı ile aynı değeri taşır. |
-| **DR-144 Name** | “vocabulary” kaydının “name” alanı, “label” alanı ile aynı değeri taşır. |
-| **DR-145 Namespace** | “vocabulary link” kaydının “namespace” alanı, “vocabulary” alanı üzerinden bağlı kayıttan alınır. |
-| **DR-146 Thing Label** | “vocabulary link” kaydının “thing label” alanı, “thing” alanı üzerinden bağlı kayıttan alınır. |
-| **DR-147 Property Label** | “vocabulary link” kaydının “property label” alanı, “property” alanı üzerinden bağlı kayıttan alınır. |
-| **DR-148 Curie** | “vocabulary link” kaydının “curie” alanı, “vocabulary” alanı, ardından “:”, ardından “local name” alanı olarak hesaplanır. |
-| **DR-149 Term Label** | “vocabulary link” kaydının “term label” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “thing” alanı boş ise “property label” alanı;<br>2. diğer tüm durumlarda “thing label” alanı. |
-| **DR-150 Name** | “vocabulary link” kaydının “name” alanı, “term label” alanı, ardından bir boşluk, ardından “relation” alanı, ardından bir boşluk, ardından “curie” alanı olarak hesaplanır. |
-| **DR-151 Name** | “scenario” kaydının “name” alanı, “label” alanı ile aynı değeri taşır. |
-| **DR-152 Graph Has Facts to Add** | “scenario” kaydının “graph has facts to add” alanı, “graph” alanı üzerinden bağlı kayıt “facts to add” sahibi ise doğrudur. |
-| **DR-153 Is Available** | “scenario” kaydı, “fact baseline” alanı “next” değerine eşit değil veya “graph has facts to add” bayrağı etkin ise “available” sayılır. |
-| **DR-154 Name** | “scenario fact change” kaydının “name” alanı, “scenario fact change ID” alanı ile aynı değeri taşır. |
-| **DR-155 Name** | “scenario rule setting” kaydının “name” alanı, “scenario rule setting ID” alanı ile aynı değeri taşır. |
-| **DR-156 Name** | “scenario pick” kaydının “name” alanı, “scenario pick ID” alanı ile aynı değeri taşır. |
-| **DR-157 Name** | “scenario departure” kaydının “name” alanı, “scenario departure ID” alanı ile aynı değeri taşır. |
-| **DR-158 Name** | “node layout” kaydının “name” alanı, “node layout ID” alanı ile aynı değeri taşır. |
-| **DR-159 Name** | “layout slot” kaydının “name” alanı, “layout slot ID” alanı ile aynı değeri taşır. |
-| **DR-160 Name** | “page text” kaydının “name” alanı, “page text ID” alanı ile aynı değeri taşır. |
-| **DR-161 Name** | “world text” kaydının “name” alanı, “world text ID” alanı ile aynı değeri taşır. |
-| **DR-162 Name** | “engine” kaydının “name” alanı, “label” alanı ile aynı değeri taşır. |
-| **DR-163 Name** | “rulebook tool” kaydının “name” alanı, “label” alanı ile aynı değeri taşır. |
-| **DR-164 Name** | “stop” kaydının “name” alanı, “label” alanı ile aynı değeri taşır. |
-| **DR-165 Name** | “street feature group” kaydının “name” alanı, “label” alanı ile aynı değeri taşır. |
-| **DR-166 Name** | “street feature” kaydının “name” alanı, “label” alanı ile aynı değeri taşır. |
-| **DR-167 Name** | “world template” kaydının “name” alanı, “label” alanı ile aynı değeri taşır. |
-| **DR-168 Name** | “rulebook version” kaydının “name” alanı, “v”, ardından “number” alanı olarak hesaplanır. |
-| **DR-169 Name** | “rulebook edit” kaydının “name” alanı, “table name” alanı, ardından bir boşluk, ardından “row key” alanı olarak hesaplanır. |
-| **DR-170 Name** | “app user” kaydının “name” alanı, “display name” alanı ile aynı değeri taşır. |
-| **DR-171 Name** | “app role” kaydının “name” alanı, “title” alanı ile aynı değeri taşır. |
-| **DR-172 Name** | “world” kaydının “name” alanı, “label” alanı ile aynı değeri taşır. |
+| **DR-37 Count of Stated Facts** | “property” kaydının “count of stated facts” alanı, “property” kaydıyla ilişkili “statements” kayıtları üzerinden hesaplanan toplam “on record unit” değeri olarak belirlenir. |
+| **DR-38 Name** | “property axiom” kaydının “name” alanı, “property axiom ID” alanı ile aynı değeri taşır. |
+| **DR-39 Name** | “class definition” kaydının “name” alanı, “class definition ID” alanı ile aynı değeri taşır. |
+| **DR-40 Name** | “pick group” kaydının “name” alanı, “label” alanı ile aynı değeri taşır. |
+| **DR-41 Name** | “pick link” kaydının “name” alanı, “pick link ID” alanı ile aynı değeri taşır. |
+| **DR-42 Subject Label** | “statement” kaydının “subject label” alanı, “subject” alanı üzerinden bağlı kayıttan alınır. |
+| **DR-43 Property Label** | “statement” kaydının “property label” alanı, “property” alanı üzerinden bağlı kayıttan alınır. |
+| **DR-44 Object Label** | “statement” kaydının “object label” alanı, “object thing” alanı üzerinden bağlı kayıttan alınır. |
+| **DR-45 Property Datatype** | “statement” kaydının “property datatype” alanı, “property” alanı üzerinden bağlı kayıttan alınır. |
+| **DR-46 Property Has One Current Value** | “statement” kaydının “property has one current value” alanı, “property” alanı üzerinden bağlı kayıt “one current value” sahibi ise doğrudur. |
+| **DR-47 Property is Out of Ontology** | “statement” kaydının “property is out of ontology” alanı, “property” alanı üzerinden bağlı kayıt “out of ontology” ise doğrudur. |
+| **DR-48 Property Domain Class** | “statement” kaydının “property domain class” alanı, “property” alanı üzerinden bağlı kayıttan alınır. |
+| **DR-49 Property Range Class** | “statement” kaydının “property range class” alanı, “property” alanı üzerinden bağlı kayıttan alınır. |
+| **DR-50 Literal Quote** | “statement” kaydının “literal quote” alanı, “graph” alanı üzerinden bağlı kayıttan alınır. |
+| **DR-51 Literal Type Marker** | “statement” kaydının “literal type marker” alanı, “graph” alanı üzerinden bağlı kayıttan alınır. |
+| **DR-52 Built in Source Text** | “statement” kaydının “built in source text” alanı, “graph” alanı üzerinden bağlı kayıttan alınır. |
+| **DR-53 User Source Text** | “statement” kaydının “user source text” alanı, “graph” alanı üzerinden bağlı kayıttan alınır. |
+| **DR-54 Next Fact Sort Order** | “statement” kaydının “next fact sort order” alanı, “graph” alanı üzerinden bağlı kayıttan alınır. |
+| **DR-55 Is Literal** | “statement” kaydı, “object thing” alanı boş ise “literal” sayılır. |
+| **DR-56 Object Text** | “statement” kaydının “object text” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “object thing” alanı boş ise “object value” alanı;<br>2. diğer tüm durumlarda “object label” alanı. |
+| **DR-57 Name** | “statement” kaydının “name” alanı, “subject label” alanı, ardından bir boşluk, ardından “property label” alanı, ardından bir boşluk, ardından “object text” alanı olarak hesaplanır. |
+| **DR-58 Words** | “statement” kaydının “words” alanı, “subject label” alanı, ardından bir boşluk, ardından “property label” alanı, ardından bir boşluk, ardından “object thing” alanı boş ise “literal quote” alanı, ardından “object value” alanı, ardından “literal quote” alanı, ardından “literal type marker” alanı, ardından “property datatype” alanı, diğer tüm durumlarda “object label” alanı olarak hesaplanır. ⚠︎ mekanik <!-- rulespeak:reword --> |
+| **DR-59 Source** | “statement” kaydının “source” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “built in” bayrağı etkin ise “built in source text” alanı;<br>2. diğer tüm durumlarda “user source text” alanı. |
+| **DR-60 Subject Property Key** | “statement” kaydının “subject property key” alanı, “subject” alanı, ardından “|”, ardından “property” alanı olarak hesaplanır. |
+| **DR-61 Latest Sibling Activation Seq** | “statement” kaydının “latest sibling activation seq” alanı, “statement” kaydıyla ilişkili “statements” kayıtları üzerinden hesaplanan en büyük “activation seq” değeri olarak belirlenir. |
+| **DR-62 Is in Effect When Stated** | “statement” kaydı, “activation seq” alanı 0 değerinden büyük ve (“property has one current value” bayrağı etkin değil veya “activation seq” alanı “latest sibling activation seq” alanı değerine eşit) ise “in effect when stated” sayılır. |
+| **DR-63 Is in Effect** | “statement” kaydı, “stated” bayrağı etkin, “property is out of ontology” bayrağı etkin değil ve (“property has one current value” bayrağı etkin değil veya “activation seq” alanı “latest sibling activation seq” alanı değerine eşit) ise “in effect” sayılır. |
+| **DR-64 Is on Record** | “statement” kaydı, “stated” bayrağı etkin ve “in effect when stated” bayrağı etkin ise “on record” sayılır. |
+| **DR-65 On Record Unit** | “statement” kaydının “on record unit” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “on record” bayrağı etkin ise 1;<br>2. diğer tüm durumlarda 0. |
+| **DR-66 Listed Unit** | “statement” kaydının “listed unit” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “listed” bayrağı etkin ise 1;<br>2. diğer tüm durumlarda 0. |
+| **DR-67 In Effect Unit** | “statement” kaydının “in effect unit” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “in effect” bayrağı etkin ise 1;<br>2. diğer tüm durumlarda 0. |
+| **DR-68 Listed Off Unit** | “statement” kaydının “listed off unit” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “listed” bayrağı etkin ve “in effect” bayrağı etkin değil ise 1;<br>2. diğer tüm durumlarda 0. |
+| **DR-69 Is Next to Add** | “statement” kaydı, “listed off unit” alanı 1 değerine eşit ve “sort order” alanı “next fact sort order” alanı değerine eşit ise “next to add” sayılır. |
+| **DR-70 Count of Firings in Round1** | “statement” kaydının “count of firings in round1” alanı, “statement” kaydıyla ilişkili “firings” kayıtları üzerinden hesaplanan toplam “fired in round1 unit” değeri olarak belirlenir. |
+| **DR-71 Holds After Round1** | “statement” kaydı, “in effect” bayrağı etkin veya “count of firings in round1” alanı 0 değerinden büyük ise “holds after round1” koşulunu sağlamış sayılır. |
+| **DR-72 Count of Firings in Round2** | “statement” kaydının “count of firings in round2” alanı, “statement” kaydıyla ilişkili “firings” kayıtları üzerinden hesaplanan toplam “fired in round2 unit” değeri olarak belirlenir. |
+| **DR-73 Holds After Round2** | “statement” kaydı, “in effect” bayrağı etkin veya “count of firings in round2” alanı 0 değerinden büyük ise “holds after round2” koşulunu sağlamış sayılır. |
+| **DR-74 Count of Firings in Round3** | “statement” kaydının “count of firings in round3” alanı, “statement” kaydıyla ilişkili “firings” kayıtları üzerinden hesaplanan toplam “fired in round3 unit” değeri olarak belirlenir. |
+| **DR-75 Holds** | “statement” kaydı, “in effect” bayrağı etkin veya “count of firings in round3” alanı 0 değerinden büyük ise “holds” koşulunu sağlamış sayılır. |
+| **DR-76 Is Conclusion** | “statement” kaydı, “holds” bayrağı etkin ve “in effect” bayrağı etkin değil ise “conclusion” sayılır. |
+| **DR-77 Holds Unit** | “statement” kaydının “holds unit” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “holds” bayrağı etkin ise 1;<br>2. diğer tüm durumlarda 0. |
+| **DR-78 Conclusion Unit** | “statement” kaydının “conclusion unit” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “conclusion” bayrağı etkin ise 1;<br>2. diğer tüm durumlarda 0. |
+| **DR-79 Concluded Round** | “statement” kaydının “concluded round” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “in effect” bayrağı etkin ise 0;<br>2. “holds after round1” bayrağı etkin ise 1;<br>3. “holds after round2” bayrağı etkin ise 2;<br>4. “holds” bayrağı etkin ise 3;<br>5. diğer tüm durumlarda 0. |
+| **DR-80 Ancestor Unit** | “statement” kaydının “ancestor unit” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “holds” bayrağı etkin ve “property” alanı “isAncestorOf” değerine eşit ise 1;<br>2. diğer tüm durumlarda 0. |
+| **DR-81 Parent Unit** | “statement” kaydının “parent unit” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “holds” bayrağı etkin ve “property” alanı “isParentOf” değerine eşit ise 1;<br>2. diğer tüm durumlarda 0. |
+| **DR-82 Grandparent Unit** | “statement” kaydının “grandparent unit” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “holds” bayrağı etkin ve “property” alanı “isGrandparentOf” değerine eşit ise 1;<br>2. diğer tüm durumlarda 0. |
+| **DR-83 Place Unit** | “statement” kaydının “place unit” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “holds” bayrağı etkin ve “property” alanı “attends” değerine eşit ise 1;<br>2. diğer tüm durumlarda 0. |
+| **DR-84 First Round One Order Key** | “statement” kaydının “first round one order key” alanı, “statement” kaydıyla ilişkili, “round one single fired unit” olarak işaretli olan “firings” kayıtları üzerinden hesaplanan en küçük “round one order key” değeri olarak belirlenir. |
+| **DR-85 Snap Position** | “statement” kaydının “snap position” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “in effect” bayrağı etkin ise “sort order” alanı;<br>2. “first round one order key” alanı 0 değerinden büyük ise 100000 artı “first round one order key” alanı;<br>3. “holds” bayrağı etkin ise “concluded round” alanı çarpı 1000000 artı “sort order” alanı;<br>4. diğer tüm durumlarda 0. |
+| **DR-86 First Fired Order Key** | “statement” kaydının “first fired order key” alanı, “statement” kaydıyla ilişkili, “fired unit” olarak işaretli olan “firings” kayıtları üzerinden hesaplanan en küçük “order key” değeri olarak belirlenir. |
+| **DR-87 Subject Node Key** | “statement” kaydının “subject node key” alanı, “subject” alanı ile aynı değeri taşır. |
+| **DR-88 Object Node Key** | “statement” kaydının “object node key” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “object thing” alanı boş ise “literal|”, ardından “object value” alanı, ardından “|”, ardından “property datatype” alanı;<br>2. diğer tüm durumlarda “object thing” alanı. |
+| **DR-89 Object Thing Node Kind** | “statement” kaydının “object thing node kind” alanı, “object thing” alanı üzerinden bağlı kayıttan alınır. |
+| **DR-90 Object Node Kind** | “statement” kaydının “object node kind” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “object thing” alanı boş ise “value”;<br>2. diğer tüm durumlarda “object thing node kind” alanı. |
+| **DR-91 Object Value Node Label** | “statement” kaydının “object value node label” alanı, “property” alanı üzerinden bağlı kayıttan alınır. |
+| **DR-92 Count of Violations As First** | “statement” kaydının “count of violations as first” alanı, “statement” kaydıyla ilişkili “disjoint checks” kayıtları üzerinden hesaplanan toplam “violation unit” değeri olarak belirlenir. |
+| **DR-93 Count of Violations As Second** | “statement” kaydının “count of violations as second” alanı, “statement” kaydıyla ilişkili “disjoint checks” kayıtları üzerinden hesaplanan toplam “violation unit” değeri olarak belirlenir. |
+| **DR-94 Is in Contradiction** | “statement” kaydı, “count of violations as first” alanı 0 değerinden büyük veya “count of violations as second” alanı 0 değerinden büyük ise “in contradiction” sayılır. |
+| **DR-95 Count of Pending Firings** | “statement” kaydının “count of pending firings” alanı, “statement” kaydıyla ilişkili “firings” kayıtları üzerinden hesaplanan toplam “pending unit” değeri olarak belirlenir. |
+| **DR-96 Pending Unit** | “statement” kaydının “pending unit” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “count of pending firings” alanı 0 değerinden büyük ise 1;<br>2. diğer tüm durumlarda 0. |
+| **DR-97 Rule Enabled** | “firing” kaydının “rule enabled” alanı, “rule” alanı üzerinden bağlı kayıt “enabled” ise doğrudur. |
+| **DR-98 Kind Wording** | “firing” kaydının “kind wording” alanı, “kind” alanı üzerinden bağlı kayıttan alınır. |
+| **DR-99 Kind Sort Order** | “firing” kaydının “kind sort order” alanı, “kind” alanı üzerinden bağlı kayıttan alınır. |
+| **DR-100 Target Subject Label** | “firing” kaydının “target subject label” alanı, “target” alanı üzerinden bağlı kayıttan alınır. |
+| **DR-101 Target Property Label** | “firing” kaydının “target property label” alanı, “target” alanı üzerinden bağlı kayıttan alınır. |
+| **DR-102 Target Object Text** | “firing” kaydının “target object text” alanı, “target” alanı üzerinden bağlı kayıttan alınır. |
+| **DR-103 Target is Conclusion** | “firing” kaydının “target is conclusion” alanı, “target” alanı üzerinden bağlı kayıt “conclusion” ise doğrudur. |
+| **DR-104 Target Subject Node Key** | “firing” kaydının “target subject node key” alanı, “target” alanı üzerinden bağlı kayıttan alınır. |
+| **DR-105 Target Object Node Key** | “firing” kaydının “target object node key” alanı, “target” alanı üzerinden bağlı kayıttan alınır. |
+| **DR-106 Target First Fired Order Key** | “firing” kaydının “target first fired order key” alanı, “target” alanı üzerinden bağlı kayıttan alınır. |
+| **DR-107 First Words** | “firing” kaydının “first words” alanı, “first” alanı üzerinden bağlı kayıttan alınır. |
+| **DR-108 Second Words** | “firing” kaydının “second words” alanı, “second” alanı üzerinden bağlı kayıttan alınır. |
+| **DR-109 First is in Effect** | “firing” kaydının “first is in effect” alanı, “first” alanı üzerinden bağlı kayıt “in effect” ise doğrudur. |
+| **DR-110 First Property** | “firing” kaydının “first property” alanı, “first” alanı üzerinden bağlı kayıttan alınır. |
+| **DR-111 First Property Domain Class** | “firing” kaydının “first property domain class” alanı, “first” alanı üzerinden bağlı kayıttan alınır. |
+| **DR-112 First Property Range Class** | “firing” kaydının “first property range class” alanı, “first” alanı üzerinden bağlı kayıttan alınır. |
+| **DR-113 First Sort Order** | “firing” kaydının “first sort order” alanı, “first” alanı üzerinden bağlı kayıttan alınır. |
+| **DR-114 Second is in Effect** | “firing” kaydının “second is in effect” alanı, “second” alanı üzerinden bağlı kayıt “in effect” ise doğrudur. |
+| **DR-115 First Holds After Round1** | “firing” kaydının “first holds after round1” alanı, “first” alanı üzerinden bağlı kayıt “holds after round1” olarak işaretli ise doğrudur. |
+| **DR-116 Second Holds After Round1** | “firing” kaydının “second holds after round1” alanı, “second” alanı üzerinden bağlı kayıt “holds after round1” olarak işaretli ise doğrudur. |
+| **DR-117 First Holds After Round2** | “firing” kaydının “first holds after round2” alanı, “first” alanı üzerinden bağlı kayıt “holds after round2” olarak işaretli ise doğrudur. |
+| **DR-118 Second Holds After Round2** | “firing” kaydının “second holds after round2” alanı, “second” alanı üzerinden bağlı kayıt “holds after round2” olarak işaretli ise doğrudur. |
+| **DR-119 First Holds** | “firing” kaydının “first holds” alanı, “first” alanı üzerinden bağlı kayıt “holds” olarak işaretli ise doğrudur. |
+| **DR-120 Second Holds** | “firing” kaydının “second holds” alanı, “second” alanı üzerinden bağlı kayıt “holds” olarak işaretli ise doğrudur. |
+| **DR-121 Target Holds** | “firing” kaydının “target holds” alanı, “target” alanı üzerinden bağlı kayıt “holds” olarak işaretli ise doğrudur. |
+| **DR-122 Target Property** | “firing” kaydının “target property” alanı, “target” alanı üzerinden bağlı kayıttan alınır. |
+| **DR-123 Target Property is Out of Ontology** | “firing” kaydının “target property is out of ontology” alanı, “target” alanı üzerinden bağlı kayıt “out of ontology” ise doğrudur. |
+| **DR-124 Applies** | “firing” kaydı, “rule enabled” bayrağı etkin ve “target property is out of ontology” bayrağı etkin değil ise “applies” koşulunu sağlamış sayılır. |
+| **DR-125 First Snap Position** | “firing” kaydının “first snap position” alanı, “first” alanı üzerinden bağlı kayıttan alınır. |
+| **DR-126 Second Snap Position** | “firing” kaydının “second snap position” alanı, “second” alanı üzerinden bağlı kayıttan alınır. |
+| **DR-127 Fired in Round1 Unit** | “firing” kaydının “fired in round1 unit” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “applies” bayrağı etkin, “first is in effect” bayrağı etkin ve (“second” alanı boş veya “second is in effect” bayrağı etkin) ise 1;<br>2. diğer tüm durumlarda 0. |
+| **DR-128 Fired in Round2 Unit** | “firing” kaydının “fired in round2 unit” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “applies” bayrağı etkin, “first holds after round1” bayrağı etkin ve (“second” alanı boş veya “second holds after round1” bayrağı etkin) ise 1;<br>2. diğer tüm durumlarda 0. |
+| **DR-129 Fired in Round3 Unit** | “firing” kaydının “fired in round3 unit” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “applies” bayrağı etkin, “first holds after round2” bayrağı etkin ve (“second” alanı boş veya “second holds after round2” bayrağı etkin) ise 1;<br>2. diğer tüm durumlarda 0. |
+| **DR-130 Round One Single Fired Unit** | “firing” kaydının “round one single fired unit” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “fired in round1 unit” alanı 1 değerine eşit ve “second” alanı boş ise 1;<br>2. diğer tüm durumlarda 0. |
+| **DR-131 Round One Order Key** | “firing” kaydının “round one order key” alanı, “first sort order” alanı çarpı 10 artı “kind sort order” alanı olarak hesaplanır. |
+| **DR-132 Pending Unit** | “firing” kaydının “pending unit” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “applies” bayrağı etkin, “first holds” bayrağı etkin, (“second” alanı boş veya “second holds” bayrağı etkin) ve “target holds” bayrağı etkin değil ise 1;<br>2. diğer tüm durumlarda 0. |
+| **DR-133 Fired Unit** | “firing” kaydının “fired unit” alanı, “fired in round3 unit” alanı ile aynı değeri taşır. |
+| **DR-134 Round** | “firing” kaydının “round” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “fired in round1 unit” alanı 1 değerine eşit ise 1;<br>2. “fired in round2 unit” alanı 1 değerine eşit ise 2;<br>3. “fired in round3 unit” alanı 1 değerine eşit ise 3;<br>4. diğer tüm durumlarda 0. |
+| **DR-135 Order Key** | “firing” kaydının “order key” alanı, “round” alanı çarpı 1000000000000000 artı “first snap position” alanı çarpı 100000000 artı “kind sort order” alanı çarpı 10000000 artı “second” alanı boş ise 0, diğer tüm durumlarda “second snap position” alanı olarak hesaplanır. |
+| **DR-136 Is Chosen** | “firing” kaydı, “fired unit” alanı 1 değerine eşit, “target is conclusion” bayrağı etkin ve “order key” alanı “target first fired order key” alanı değerine eşit ise “chosen” sayılır. |
+| **DR-137 Card Text** | “firing” kaydının “card text” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “chosen” bayrağı etkin ise “Worked out by the ”, ardından “kind wording” alanı, ardından “ from “”, ardından “first words” alanı, ardından “””, ardından “kind” alanı “chain” değerine eşit veya “kind” alanı “transitive” değerine eşit ise “ and “”, ardından “second words” alanı, ardından “””, diğer tüm durumlarda “kind” alanı “domain” değerine eşit ise “ and “”, ardından “first property” alanı, ardından “ has domain ”, ardından “first property domain class” alanı, ardından “””, diğer tüm durumlarda “kind” alanı “range” değerine eşit ise “ and “”, ardından “first property” alanı, ardından “ has range ”, ardından “first property range class” alanı, ardından “””, diğer tüm durumlarda “ and “”, ardından “first property” alanı, ardından “ is a subproperty of ”, ardından “target property” alanı, ardından “””, ardından bir nokta;<br>2. diğer tüm durumlarda boş metin. ⚠︎ mekanik <!-- rulespeak:reword --> |
+| **DR-138 Name** | “firing” kaydının “name” alanı, “firing ID” alanı ile aynı değeri taşır. |
+| **DR-139 Rule Enabled** | “disjoint check” kaydının “rule enabled” alanı, “rule” alanı üzerinden bağlı kayıt “enabled” ise doğrudur. |
+| **DR-140 First Holds** | “disjoint check” kaydının “first holds” alanı, “first” alanı üzerinden bağlı kayıt “holds” olarak işaretli ise doğrudur. |
+| **DR-141 Second Holds** | “disjoint check” kaydının “second holds” alanı, “second” alanı üzerinden bağlı kayıt “holds” olarak işaretli ise doğrudur. |
+| **DR-142 Subject Label** | “disjoint check” kaydının “subject label” alanı, “first” alanı üzerinden bağlı kayıttan alınır. |
+| **DR-143 Object Label** | “disjoint check” kaydının “object label” alanı, “first” alanı üzerinden bağlı kayıttan alınır. |
+| **DR-144 Violation Unit** | “disjoint check” kaydının “violation unit” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “rule enabled” bayrağı etkin, “first holds” bayrağı etkin ve “second holds” bayrağı etkin ise 1;<br>2. diğer tüm durumlarda 0. |
+| **DR-145 Alarm Text** | “disjoint check” kaydının “alarm text” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “violation unit” alanı 1 değerine eşit ise “Contradiction found. ”, ardından “subject label” alanı, ardından “ is recorded as both parent and spouse of ”, ardından “object label” alanı, ardından “. Check those facts and the selected disjoint rule.”;<br>2. diğer tüm durumlarda boş metin. |
+| **DR-146 Name** | “disjoint check” kaydının “name” alanı, “disjoint check ID” alanı ile aynı değeri taşır. |
+| **DR-147 Name** | “vocabulary” kaydının “name” alanı, “label” alanı ile aynı değeri taşır. |
+| **DR-148 Namespace** | “vocabulary link” kaydının “namespace” alanı, “vocabulary” alanı üzerinden bağlı kayıttan alınır. |
+| **DR-149 Thing Label** | “vocabulary link” kaydının “thing label” alanı, “thing” alanı üzerinden bağlı kayıttan alınır. |
+| **DR-150 Property Label** | “vocabulary link” kaydının “property label” alanı, “property” alanı üzerinden bağlı kayıttan alınır. |
+| **DR-151 Curie** | “vocabulary link” kaydının “curie” alanı, “vocabulary” alanı, ardından “:”, ardından “local name” alanı olarak hesaplanır. |
+| **DR-152 Term Label** | “vocabulary link” kaydının “term label” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “thing” alanı boş ise “property label” alanı;<br>2. diğer tüm durumlarda “thing label” alanı. |
+| **DR-153 Name** | “vocabulary link” kaydının “name” alanı, “term label” alanı, ardından bir boşluk, ardından “relation” alanı, ardından bir boşluk, ardından “curie” alanı olarak hesaplanır. |
+| **DR-154 Name** | “scenario” kaydının “name” alanı, “label” alanı ile aynı değeri taşır. |
+| **DR-155 Graph Has Facts to Add** | “scenario” kaydının “graph has facts to add” alanı, “graph” alanı üzerinden bağlı kayıt “facts to add” sahibi ise doğrudur. |
+| **DR-156 Is Available** | “scenario” kaydı, “fact baseline” alanı “next” değerine eşit değil veya “graph has facts to add” bayrağı etkin ise “available” sayılır. |
+| **DR-157 Name** | “scenario fact change” kaydının “name” alanı, “scenario fact change ID” alanı ile aynı değeri taşır. |
+| **DR-158 Name** | “scenario rule setting” kaydının “name” alanı, “scenario rule setting ID” alanı ile aynı değeri taşır. |
+| **DR-159 Name** | “scenario pick” kaydının “name” alanı, “scenario pick ID” alanı ile aynı değeri taşır. |
+| **DR-160 Name** | “scenario departure” kaydının “name” alanı, “scenario departure ID” alanı ile aynı değeri taşır. |
+| **DR-161 Name** | “node layout” kaydının “name” alanı, “node layout ID” alanı ile aynı değeri taşır. |
+| **DR-162 Name** | “layout slot” kaydının “name” alanı, “layout slot ID” alanı ile aynı değeri taşır. |
+| **DR-163 Name** | “page text” kaydının “name” alanı, “page text ID” alanı ile aynı değeri taşır. |
+| **DR-164 Name** | “world text” kaydının “name” alanı, “world text ID” alanı ile aynı değeri taşır. |
+| **DR-165 Name** | “engine” kaydının “name” alanı, “label” alanı ile aynı değeri taşır. |
+| **DR-166 Name** | “rulebook tool” kaydının “name” alanı, “label” alanı ile aynı değeri taşır. |
+| **DR-167 Name** | “stop” kaydının “name” alanı, “label” alanı ile aynı değeri taşır. |
+| **DR-168 Name** | “street feature group” kaydının “name” alanı, “label” alanı ile aynı değeri taşır. |
+| **DR-169 Name** | “street feature” kaydının “name” alanı, “label” alanı ile aynı değeri taşır. |
+| **DR-170 Name** | “world template” kaydının “name” alanı, “label” alanı ile aynı değeri taşır. |
+| **DR-171 Name** | “rulebook version” kaydının “name” alanı, “v”, ardından “number” alanı olarak hesaplanır. |
+| **DR-172 Name** | “rulebook edit” kaydının “name” alanı, “table name” alanı, ardından bir boşluk, ardından “row key” alanı olarak hesaplanır. |
+| **DR-173 Name** | “app user” kaydının “name” alanı, “display name” alanı ile aynı değeri taşır. |
+| **DR-174 Name** | “app role” kaydının “name” alanı, “title” alanı ile aynı değeri taşır. |
+| **DR-175 Name** | “world” kaydının “name” alanı, “label” alanı ile aynı değeri taşır. |
 
 ## 5 Şemaya İzlenebilirlik
 
@@ -1719,6 +1725,7 @@ kural kitabının sakladığı mantığın aynısı, iş okuru için yazılmış
 | **Portraits.Name** | formül | `DisplayName` |
 | **PortraitAliases.Name** | formül | `PortraitAliasId` |
 | **Properties.Name** | formül | `Label` |
+| **Properties.CountOfStatedFacts** | özet | `Sum(Statements.OnRecordUnit via Property)` |
 | **PropertyAxioms.Name** | formül | `PropertyAxiomId` |
 | **ClassDefinitions.Name** | formül | `ClassDefinitionId` |
 | **PickGroups.Name** | formül | `Label` |
@@ -1745,6 +1752,8 @@ kural kitabının sakladığı mantığın aynısı, iş okuru için yazılmış
 | **Statements.LatestSiblingActivationSeq** | özet | `Max(Statements.ActivationSeq via SubjectPropertyKey)` |
 | **Statements.IsInEffectWhenStated** | formül | `And(ActivationSeq > 0, Or(Not(PropertyHasOneCurrentValue), ActivationSeq = LatestSiblingActivationSeq))` |
 | **Statements.IsInEffect** | formül | `And(IsStated, Not(PropertyIsOutOfOntology), Or(Not(PropertyHasOneCurrentValue), ActivationSeq = LatestSiblingActivationSeq))` |
+| **Statements.IsOnRecord** | formül | `And(IsStated, IsInEffectWhenStated)` |
+| **Statements.OnRecordUnit** | formül | `If(IsOnRecord, 1, 0)` |
 | **Statements.ListedUnit** | formül | `If(IsListed, 1, 0)` |
 | **Statements.InEffectUnit** | formül | `If(IsInEffect, 1, 0)` |
 | **Statements.ListedOffUnit** | formül | `If(And(IsListed, Not(IsInEffect)), 1, 0)` |

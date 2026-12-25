@@ -1684,6 +1684,35 @@ effortless-open-worlds-shapes:Properties_Name a sh:NodeShape ;
             }
         """ ;
     ] .
+effortless-open-worlds-shapes:Properties_CountOfStatedFacts a sh:NodeShape ;
+    sh:targetClass effortless-open-worlds:Properties ;
+    sh:order 6 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Properties_CountOfStatedFacts" ;
+        sh:construct """
+            PREFIX effortless-open-worlds: <https://example.org/effortless-open-worlds#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-open-worlds:countOfStatedFacts ?_result .
+            }
+            WHERE {
+    $this a effortless-open-worlds:Properties .
+                OPTIONAL {
+                    SELECT $this (SUM(?cval) AS ?_agg1) WHERE {
+                        SELECT $this ?child (MAX(?sumval) AS ?cval) WHERE {
+                        $this a effortless-open-worlds:Properties .
+                    ?child a effortless-open-worlds:Statements .
+                    ?child effortless-open-worlds:property $this .
+                    OPTIONAL { ?child effortless-open-worlds:onRecordUnit ?sumraw . }
+                    BIND(IF(BOUND(?sumraw), xsd:double(STR(?sumraw)), 0.0) AS ?sumval)
+                        } GROUP BY $this ?child
+                    } GROUP BY $this
+                }
+                BIND(COALESCE(?_agg1, 0) AS ?_result)
+            }
+        """ ;
+    ] .
 
 # === Rules for PropertyAxioms ===
 effortless-open-worlds-shapes:PropertyAxioms_Name a sh:NodeShape ;
@@ -2374,6 +2403,43 @@ effortless-open-worlds-shapes:Statements_IsInEffect a sh:NodeShape ;
     OPTIONAL { $this effortless-open-worlds:propertyHasOneCurrentValue ?property_has_one_current_value . }
     OPTIONAL { $this effortless-open-worlds:propertyIsOutOfOntology ?property_is_out_of_ontology . }
                 BIND((COALESCE(?is_stated, false) && COALESCE((!(COALESCE(?property_is_out_of_ontology, false))), false) && COALESCE((COALESCE((!(COALESCE(?property_has_one_current_value, false))), false) || COALESCE((COALESCE(?activation_seq, 0) = COALESCE(?latest_sibling_activation_seq, 0)), false)), false)) AS ?_result)
+            }
+        """ ;
+    ] .
+effortless-open-worlds-shapes:Statements_IsOnRecord a sh:NodeShape ;
+    sh:targetClass effortless-open-worlds:Statements ;
+    sh:order 4 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Statements_IsOnRecord" ;
+        sh:construct """
+            PREFIX effortless-open-worlds: <https://example.org/effortless-open-worlds#>
+            CONSTRUCT {
+                $this effortless-open-worlds:isOnRecord ?_result .
+            }
+            WHERE {
+    $this a effortless-open-worlds:Statements .
+    OPTIONAL { $this effortless-open-worlds:isInEffectWhenStated ?is_in_effect_when_stated . }
+    OPTIONAL { $this effortless-open-worlds:isStated ?is_stated . }
+                BIND((COALESCE(?is_stated, false) && COALESCE(?is_in_effect_when_stated, false)) AS ?_result)
+            }
+        """ ;
+    ] .
+effortless-open-worlds-shapes:Statements_OnRecordUnit a sh:NodeShape ;
+    sh:targetClass effortless-open-worlds:Statements ;
+    sh:order 5 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Statements_OnRecordUnit" ;
+        sh:construct """
+            PREFIX effortless-open-worlds: <https://example.org/effortless-open-worlds#>
+            CONSTRUCT {
+                $this effortless-open-worlds:onRecordUnit ?_result .
+            }
+            WHERE {
+    $this a effortless-open-worlds:Statements .
+    OPTIONAL { $this effortless-open-worlds:isOnRecord ?is_on_record . }
+                BIND(ROUND(IF(COALESCE(?is_on_record, false), 1, 0)) AS ?_result)
             }
         """ ;
     ] .
@@ -3791,4 +3857,4 @@ effortless-open-worlds-shapes:WorldsCardinality a sh:NodeShape ;
     sh:targetClass effortless-open-worlds:Worlds ;
     sh:property [ sh:path effortless-open-worlds:appUser ; sh:maxCount 1 ] .
 
-# Generated 172 SHACL rules
+# Generated 175 SHACL rules

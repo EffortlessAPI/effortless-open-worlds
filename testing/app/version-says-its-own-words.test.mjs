@@ -51,6 +51,14 @@ test('a brake job: a version says the kinds of fact it states and which rules ar
     assert.deepEqual(since(v2), { number: 1, facts: ['b fact: Test drive is done'], rules: [] });
     assert.deepEqual(since(v3), { number: 2, facts: [], rules: ['rule Transitive: true / false'] });
     assert.deepEqual([v3.rules.all.filter((r) => !r.on).map((r) => r.label), v3.data.kinds.find((k) => k.id === 'isDone').count], [['Transitive'], 3]);
+    // how many facts of a kind are on record is the rulebook's own field (Properties.CountOfStatedFacts over Statements.IsOnRecord), the same on every
+    // engine: the server counts nothing (until 2026-12-25 it counted the stated rows of each kind itself)
+    for (const engine of ['typescript', 'postgres', 'owl']) {
+      const rows = (await app.api('GET', `/api/world-admin/tables/Properties?computed=1&backend=${engine}`)).rows;
+      assert.deepEqual(Object.fromEntries(rows.filter((p) => Number(p.CountOfStatedFacts) > 0).map((p) => [p.PropertyId, Number(p.CountOfStatedFacts)])), Object.fromEntries(v3.data.kinds.map((k) => [k.id, k.count])), `${engine}: the kinds a version says it states, with the engine's own counts`);
+      const facts = (await app.api('GET', `/api/world-admin/tables/Statements?computed=1&backend=${engine}`)).rows;
+      assert.equal(facts.filter((f) => f.IsOnRecord === true).length, 23, `${engine}: the facts on record`);
+    }
 
     // the page: the Data column is the kinds of fact and what changed, the Rules column which rules are on; no school anywhere
     await page.reload();

@@ -27573,6 +27573,406 @@ effortless-open-worlds:versions-take-lost a effortless-open-worlds:PageTexts ;
     effortless-open-worlds:pageTextId "versions-take-lost" ;
     effortless-open-worlds:text "The {part} of version {number} cannot be taken: {count} stated facts would have no property or person to stand on ({facts}). Switch to the version instead, or take both." .
 
+effortless-open-worlds:compare-cannot-lay a effortless-open-worlds:PageTexts ;
+    erb:key "compare-cannot-lay" ;
+    effortless-open-worlds:pageTextId "compare-cannot-lay" ;
+    effortless-open-worlds:text "these facts cannot be read under these rules: {count} stated facts would have no property or person to stand on ({facts})" .
+
+effortless-open-worlds:compare-title a effortless-open-worlds:PageTexts ;
+    erb:key "compare-title" ;
+    effortless-open-worlds:pageTextId "compare-title" ;
+    effortless-open-worlds:text "Two versions, side by side" .
+
+effortless-open-worlds:compare-lede a effortless-open-worlds:PageTexts ;
+    erb:key "compare-lede" ;
+    effortless-open-worlds:pageTextId "compare-lede" ;
+    effortless-open-worlds:text "What is on record in one and not in the other, which rules differ, and what each difference changes." .
+
+effortless-open-worlds:compare-home a effortless-open-worlds:PageTexts ;
+    erb:key "compare-home" ;
+    effortless-open-worlds:pageTextId "compare-home" ;
+    effortless-open-worlds:text "Home" .
+
+effortless-open-worlds:compare-back a effortless-open-worlds:PageTexts ;
+    erb:key "compare-back" ;
+    effortless-open-worlds:pageTextId "compare-back" ;
+    effortless-open-worlds:text "Back to the versions" .
+
+effortless-open-worlds:compare-swap a effortless-open-worlds:PageTexts ;
+    erb:key "compare-swap" ;
+    effortless-open-worlds:pageTextId "compare-swap" ;
+    effortless-open-worlds:text "Swap the two" .
+
+effortless-open-worlds:compare-engine a effortless-open-worlds:PageTexts ;
+    erb:key "compare-engine" ;
+    effortless-open-worlds:pageTextId "compare-engine" ;
+    effortless-open-worlds:text "Worked out by" .
+
+effortless-open-worlds:compare-computing a effortless-open-worlds:PageTexts ;
+    erb:key "compare-computing" ;
+    effortless-open-worlds:pageTextId "compare-computing" ;
+    effortless-open-worlds:text "Working out four worlds with {engine}: each version’s facts under each version’s rules" .
+
+effortless-open-worlds:compare-took a effortless-open-worlds:PageTexts ;
+    erb:key "compare-took" ;
+    effortless-open-worlds:pageTextId "compare-took" ;
+    effortless-open-worlds:text "{engine} worked out the four worlds in {ms} ms" .
+
+effortless-open-worlds:compare-at a effortless-open-worlds:PageTexts ;
+    erb:key "compare-at" ;
+    effortless-open-worlds:pageTextId "compare-at" ;
+    effortless-open-worlds:text "The world’s clock runs: all four are as of {time}" .
+
+effortless-open-worlds:compare-unsaved a effortless-open-worlds:PageTexts ;
+    erb:key "compare-unsaved" ;
+    effortless-open-worlds:pageTextId "compare-unsaved" ;
+    effortless-open-worlds:text "the unsaved changes" .
+
+effortless-open-worlds:compare-same a effortless-open-worlds:PageTexts ;
+    erb:key "compare-same" ;
+    effortless-open-worlds:pageTextId "compare-same" ;
+    effortless-open-worlds:text "These two say the same: nothing is on record in one only, no rule differs, and every conclusion is the same." .
+
+effortless-open-worlds:compare-headline-title a effortless-open-worlds:PageTexts ;
+    erb:key "compare-headline-title" ;
+    effortless-open-worlds:pageTextId "compare-headline-title" ;
+    effortless-open-worlds:text "What decides it" .
+
+effortless-open-worlds:compare-headline-none a effortless-open-worlds:PageTexts ;
+    erb:key "compare-headline-none" ;
+    effortless-open-worlds:pageTextId "compare-headline-none" ;
+    effortless-open-worlds:text "Nothing this world works out for itself differs between the two." .
+
+effortless-open-worlds:compare-in-only a effortless-open-worlds:PageTexts ;
+    erb:key "compare-in-only" ;
+    effortless-open-worlds:pageTextId "compare-in-only" ;
+    effortless-open-worlds:text "in {version} only" .
+
+effortless-open-worlds:compare-value-in a effortless-open-worlds:PageTexts ;
+    erb:key "compare-value-in" ;
+    effortless-open-worlds:pageTextId "compare-value-in" ;
+    effortless-open-worlds:text "{value} in {version}" .
+
+effortless-open-worlds:compare-blank a effortless-open-worlds:PageTexts ;
+    erb:key "compare-blank" ;
+    effortless-open-worlds:pageTextId "compare-blank" ;
+    effortless-open-worlds:text "not known" .
+
+effortless-open-worlds:compare-cause-facts a effortless-open-worlds:PageTexts ;
+    erb:key "compare-cause-facts" ;
+    effortless-open-worlds:pageTextId "compare-cause-facts" ;
+    effortless-open-worlds:text "because of the facts" .
+
+effortless-open-worlds:compare-cause-rules a effortless-open-worlds:PageTexts ;
+    erb:key "compare-cause-rules" ;
+    effortless-open-worlds:pageTextId "compare-cause-rules" ;
+    effortless-open-worlds:text "because of the rules" .
+
+effortless-open-worlds:compare-cause-both a effortless-open-worlds:PageTexts ;
+    erb:key "compare-cause-both" ;
+    effortless-open-worlds:pageTextId "compare-cause-both" ;
+    effortless-open-worlds:text "it takes the facts and the rules" .
+
+effortless-open-worlds:compare-cause-either a effortless-open-worlds:PageTexts ;
+    erb:key "compare-cause-either" ;
+    effortless-open-worlds:pageTextId "compare-cause-either" ;
+    effortless-open-worlds:text "the facts or the rules alone would do" .
+
+effortless-open-worlds:compare-cause-unknown a effortless-open-worlds:PageTexts ;
+    erb:key "compare-cause-unknown" ;
+    effortless-open-worlds:pageTextId "compare-cause-unknown" ;
+    effortless-open-worlds:text "cause not told" .
+
+effortless-open-worlds:compare-group-facts a effortless-open-worlds:PageTexts ;
+    erb:key "compare-group-facts" ;
+    effortless-open-worlds:pageTextId "compare-group-facts" ;
+    effortless-open-worlds:text "Because of the facts" .
+
+effortless-open-worlds:compare-group-facts-about a effortless-open-worlds:PageTexts ;
+    erb:key "compare-group-facts-about" ;
+    effortless-open-worlds:pageTextId "compare-group-facts-about" ;
+    effortless-open-worlds:text "These go where the facts go, under either version’s rules." .
+
+effortless-open-worlds:compare-group-rules a effortless-open-worlds:PageTexts ;
+    erb:key "compare-group-rules" ;
+    effortless-open-worlds:pageTextId "compare-group-rules" ;
+    effortless-open-worlds:text "Because of the rules" .
+
+effortless-open-worlds:compare-group-rules-about a effortless-open-worlds:PageTexts ;
+    erb:key "compare-group-rules-about" ;
+    effortless-open-worlds:pageTextId "compare-group-rules-about" ;
+    effortless-open-worlds:text "These go where the rules go, with either version’s facts." .
+
+effortless-open-worlds:compare-group-both a effortless-open-worlds:PageTexts ;
+    erb:key "compare-group-both" ;
+    effortless-open-worlds:pageTextId "compare-group-both" ;
+    effortless-open-worlds:text "It takes both" .
+
+effortless-open-worlds:compare-group-both-about a effortless-open-worlds:PageTexts ;
+    erb:key "compare-group-both-about" ;
+    effortless-open-worlds:pageTextId "compare-group-both-about" ;
+    effortless-open-worlds:text "Only one version’s facts under that version’s own rules give these." .
+
+effortless-open-worlds:compare-group-either a effortless-open-worlds:PageTexts ;
+    erb:key "compare-group-either" ;
+    effortless-open-worlds:pageTextId "compare-group-either" ;
+    effortless-open-worlds:text "Either would do" .
+
+effortless-open-worlds:compare-group-either-about a effortless-open-worlds:PageTexts ;
+    erb:key "compare-group-either-about" ;
+    effortless-open-worlds:pageTextId "compare-group-either-about" ;
+    effortless-open-worlds:text "One version’s facts alone, or its rules alone, would have brought these." .
+
+effortless-open-worlds:compare-group-unknown a effortless-open-worlds:PageTexts ;
+    erb:key "compare-group-unknown" ;
+    effortless-open-worlds:pageTextId "compare-group-unknown" ;
+    effortless-open-worlds:text "Cause not told" .
+
+effortless-open-worlds:compare-group-unknown-about a effortless-open-worlds:PageTexts ;
+    erb:key "compare-group-unknown-about" ;
+    effortless-open-worlds:pageTextId "compare-group-unknown-about" ;
+    effortless-open-worlds:text "One version’s facts cannot be read under the other’s rules, so these cannot be put under a cause." .
+
+effortless-open-worlds:compare-decided-alone a effortless-open-worlds:PageTexts ;
+    erb:key "compare-decided-alone" ;
+    effortless-open-worlds:pageTextId "compare-decided-alone" ;
+    effortless-open-worlds:text "Decided by {items}" .
+
+effortless-open-worlds:compare-decided-together a effortless-open-worlds:PageTexts ;
+    erb:key "compare-decided-together" ;
+    effortless-open-worlds:pageTextId "compare-decided-together" ;
+    effortless-open-worlds:text "Decided by these together: {items}" .
+
+effortless-open-worlds:compare-decided-many a effortless-open-worlds:PageTexts ;
+    erb:key "compare-decided-many" ;
+    effortless-open-worlds:pageTextId "compare-decided-many" ;
+    effortless-open-worlds:text "Decided among the {count} differences on that side" .
+
+effortless-open-worlds:compare-facts-title a effortless-open-worlds:PageTexts ;
+    erb:key "compare-facts-title" ;
+    effortless-open-worlds:pageTextId "compare-facts-title" ;
+    effortless-open-worlds:text "On record in one, not the other" .
+
+effortless-open-worlds:compare-facts-same a effortless-open-worlds:PageTexts ;
+    erb:key "compare-facts-same" ;
+    effortless-open-worlds:pageTextId "compare-facts-same" ;
+    effortless-open-worlds:text "{count} facts are on record in both." .
+
+effortless-open-worlds:compare-facts-none a effortless-open-worlds:PageTexts ;
+    erb:key "compare-facts-none" ;
+    effortless-open-worlds:pageTextId "compare-facts-none" ;
+    effortless-open-worlds:text "The same facts are on record in both." .
+
+effortless-open-worlds:compare-concluded-anyway a effortless-open-worlds:PageTexts ;
+    erb:key "compare-concluded-anyway" ;
+    effortless-open-worlds:pageTextId "compare-concluded-anyway" ;
+    effortless-open-worlds:text "{version} concludes it all the same" .
+
+effortless-open-worlds:compare-on-record-both a effortless-open-worlds:PageTexts ;
+    erb:key "compare-on-record-both" ;
+    effortless-open-worlds:pageTextId "compare-on-record-both" ;
+    effortless-open-worlds:text "on record in both" .
+
+effortless-open-worlds:compare-item-thing a effortless-open-worlds:PageTexts ;
+    erb:key "compare-item-thing" ;
+    effortless-open-worlds:pageTextId "compare-item-thing" ;
+    effortless-open-worlds:text "{name} is there" .
+
+effortless-open-worlds:compare-item-class a effortless-open-worlds:PageTexts ;
+    erb:key "compare-item-class" ;
+    effortless-open-worlds:pageTextId "compare-item-class" ;
+    effortless-open-worlds:text "{name}, a kind of thing" .
+
+effortless-open-worlds:compare-item-class-said a effortless-open-worlds:PageTexts ;
+    erb:key "compare-item-class-said" ;
+    effortless-open-worlds:pageTextId "compare-item-class-said" ;
+    effortless-open-worlds:text "{name}, a kind of thing, is said differently ({fields})" .
+
+effortless-open-worlds:compare-item-kind a effortless-open-worlds:PageTexts ;
+    erb:key "compare-item-kind" ;
+    effortless-open-worlds:pageTextId "compare-item-kind" ;
+    effortless-open-worlds:text "{name}, a kind of fact" .
+
+effortless-open-worlds:compare-item-property a effortless-open-worlds:PageTexts ;
+    erb:key "compare-item-property" ;
+    effortless-open-worlds:pageTextId "compare-item-property" ;
+    effortless-open-worlds:text "{name} says something else of itself ({fields})" .
+
+effortless-open-worlds:compare-item-axiom a effortless-open-worlds:PageTexts ;
+    erb:key "compare-item-axiom" ;
+    effortless-open-worlds:pageTextId "compare-item-axiom" ;
+    effortless-open-worlds:text "An axiom of {name} ({kind})" .
+
+effortless-open-worlds:compare-item-definition a effortless-open-worlds:PageTexts ;
+    erb:key "compare-item-definition" ;
+    effortless-open-worlds:pageTextId "compare-item-definition" ;
+    effortless-open-worlds:text "{name} is defined differently" .
+
+effortless-open-worlds:compare-item-definition-only a effortless-open-worlds:PageTexts ;
+    erb:key "compare-item-definition-only" ;
+    effortless-open-worlds:pageTextId "compare-item-definition-only" ;
+    effortless-open-worlds:text "{name}, a class the world works out" .
+
+effortless-open-worlds:compare-item-switch a effortless-open-worlds:PageTexts ;
+    erb:key "compare-item-switch" ;
+    effortless-open-worlds:pageTextId "compare-item-switch" ;
+    effortless-open-worlds:text "{name} is worked out" .
+
+effortless-open-worlds:compare-item-setting a effortless-open-worlds:PageTexts ;
+    erb:key "compare-item-setting" ;
+    effortless-open-worlds:pageTextId "compare-item-setting" ;
+    effortless-open-worlds:text "{name} from" .
+
+effortless-open-worlds:compare-item-clock a effortless-open-worlds:PageTexts ;
+    erb:key "compare-item-clock" ;
+    effortless-open-worlds:pageTextId "compare-item-clock" ;
+    effortless-open-worlds:text "The world’s clock" .
+
+effortless-open-worlds:compare-item-type a effortless-open-worlds:PageTexts ;
+    erb:key "compare-item-type" ;
+    effortless-open-worlds:pageTextId "compare-item-type" ;
+    effortless-open-worlds:text "The type of world" .
+
+effortless-open-worlds:compare-state-on a effortless-open-worlds:PageTexts ;
+    erb:key "compare-state-on" ;
+    effortless-open-worlds:pageTextId "compare-state-on" ;
+    effortless-open-worlds:text "on" .
+
+effortless-open-worlds:compare-state-off a effortless-open-worlds:PageTexts ;
+    erb:key "compare-state-off" ;
+    effortless-open-worlds:pageTextId "compare-state-off" ;
+    effortless-open-worlds:text "off" .
+
+effortless-open-worlds:compare-state-in a effortless-open-worlds:PageTexts ;
+    erb:key "compare-state-in" ;
+    effortless-open-worlds:pageTextId "compare-state-in" ;
+    effortless-open-worlds:text "in the ontology" .
+
+effortless-open-worlds:compare-state-out a effortless-open-worlds:PageTexts ;
+    erb:key "compare-state-out" ;
+    effortless-open-worlds:pageTextId "compare-state-out" ;
+    effortless-open-worlds:text "left out" .
+
+effortless-open-worlds:compare-state-none a effortless-open-worlds:PageTexts ;
+    erb:key "compare-state-none" ;
+    effortless-open-worlds:pageTextId "compare-state-none" ;
+    effortless-open-worlds:text "not there" .
+
+effortless-open-worlds:compare-clock-running a effortless-open-worlds:PageTexts ;
+    erb:key "compare-clock-running" ;
+    effortless-open-worlds:pageTextId "compare-clock-running" ;
+    effortless-open-worlds:text "{time}, running" .
+
+effortless-open-worlds:compare-clock-stopped a effortless-open-worlds:PageTexts ;
+    erb:key "compare-clock-stopped" ;
+    effortless-open-worlds:pageTextId "compare-clock-stopped" ;
+    effortless-open-worlds:text "{time}, stopped" .
+
+effortless-open-worlds:compare-rules-title a effortless-open-worlds:PageTexts ;
+    erb:key "compare-rules-title" ;
+    effortless-open-worlds:pageTextId "compare-rules-title" ;
+    effortless-open-worlds:text "Rules and settings that differ" .
+
+effortless-open-worlds:compare-rules-none a effortless-open-worlds:PageTexts ;
+    erb:key "compare-rules-none" ;
+    effortless-open-worlds:pageTextId "compare-rules-none" ;
+    effortless-open-worlds:text "The rules and settings are the same in both." .
+
+effortless-open-worlds:compare-rules-rest a effortless-open-worlds:PageTexts ;
+    erb:key "compare-rules-rest" ;
+    effortless-open-worlds:pageTextId "compare-rules-rest" ;
+    effortless-open-worlds:text "Every other rule and setting is the same in both." .
+
+effortless-open-worlds:compare-conclusions-title a effortless-open-worlds:PageTexts ;
+    erb:key "compare-conclusions-title" ;
+    effortless-open-worlds:pageTextId "compare-conclusions-title" ;
+    effortless-open-worlds:text "Conclusions that differ" .
+
+effortless-open-worlds:compare-conclusions-same a effortless-open-worlds:PageTexts ;
+    erb:key "compare-conclusions-same" ;
+    effortless-open-worlds:pageTextId "compare-conclusions-same" ;
+    effortless-open-worlds:text "{count} conclusions are the same in both." .
+
+effortless-open-worlds:compare-conclusions-none a effortless-open-worlds:PageTexts ;
+    erb:key "compare-conclusions-none" ;
+    effortless-open-worlds:pageTextId "compare-conclusions-none" ;
+    effortless-open-worlds:text "Every conclusion is the same in both." .
+
+effortless-open-worlds:compare-workings a effortless-open-worlds:PageTexts ;
+    erb:key "compare-workings" ;
+    effortless-open-worlds:pageTextId "compare-workings" ;
+    effortless-open-worlds:text "{count} workings on the way" .
+
+effortless-open-worlds:compare-more a effortless-open-worlds:PageTexts ;
+    erb:key "compare-more" ;
+    effortless-open-worlds:pageTextId "compare-more" ;
+    effortless-open-worlds:text "{count} more" .
+
+effortless-open-worlds:compare-check a effortless-open-worlds:PageTexts ;
+    erb:key "compare-check" ;
+    effortless-open-worlds:pageTextId "compare-check" ;
+    effortless-open-worlds:text "A contradiction about {name}" .
+
+effortless-open-worlds:compare-worlds-title a effortless-open-worlds:PageTexts ;
+    erb:key "compare-worlds-title" ;
+    effortless-open-worlds:pageTextId "compare-worlds-title" ;
+    effortless-open-worlds:text "The four worlds" .
+
+effortless-open-worlds:compare-worlds-lede a effortless-open-worlds:PageTexts ;
+    erb:key "compare-worlds-lede" ;
+    effortless-open-worlds:pageTextId "compare-worlds-lede" ;
+    effortless-open-worlds:text "Each version’s facts under each version’s rules. Each one opens as a world." .
+
+effortless-open-worlds:compare-worlds-facts a effortless-open-worlds:PageTexts ;
+    erb:key "compare-worlds-facts" ;
+    effortless-open-worlds:pageTextId "compare-worlds-facts" ;
+    effortless-open-worlds:text "Facts of {version}" .
+
+effortless-open-worlds:compare-worlds-rules a effortless-open-worlds:PageTexts ;
+    erb:key "compare-worlds-rules" ;
+    effortless-open-worlds:pageTextId "compare-worlds-rules" ;
+    effortless-open-worlds:text "Rules of {version}" .
+
+effortless-open-worlds:compare-world-itself a effortless-open-worlds:PageTexts ;
+    erb:key "compare-world-itself" ;
+    effortless-open-worlds:pageTextId "compare-world-itself" ;
+    effortless-open-worlds:text "{version} itself" .
+
+effortless-open-worlds:compare-world-mix a effortless-open-worlds:PageTexts ;
+    erb:key "compare-world-mix" ;
+    effortless-open-worlds:pageTextId "compare-world-mix" ;
+    effortless-open-worlds:text "{facts}’s facts under {rules}’s rules" .
+
+effortless-open-worlds:compare-world-counts a effortless-open-worlds:PageTexts ;
+    erb:key "compare-world-counts" ;
+    effortless-open-worlds:pageTextId "compare-world-counts" ;
+    effortless-open-worlds:text "{stated} stated · {concluded} follow" .
+
+effortless-open-worlds:compare-world-contradictions a effortless-open-worlds:PageTexts ;
+    erb:key "compare-world-contradictions" ;
+    effortless-open-worlds:pageTextId "compare-world-contradictions" ;
+    effortless-open-worlds:text "{count} contradictions" .
+
+effortless-open-worlds:compare-world-open a effortless-open-worlds:PageTexts ;
+    erb:key "compare-world-open" ;
+    effortless-open-worlds:pageTextId "compare-world-open" ;
+    effortless-open-worlds:text "Open it" .
+
+effortless-open-worlds:compare-world-open-mix a effortless-open-worlds:PageTexts ;
+    erb:key "compare-world-open-mix" ;
+    effortless-open-worlds:pageTextId "compare-world-open-mix" ;
+    effortless-open-worlds:text "Open the mix" .
+
+effortless-open-worlds:compare-world-cannot a effortless-open-worlds:PageTexts ;
+    erb:key "compare-world-cannot" ;
+    effortless-open-worlds:pageTextId "compare-world-cannot" ;
+    effortless-open-worlds:text "Cannot be worked out: {reason}" .
+
+effortless-open-worlds:compare-opening a effortless-open-worlds:PageTexts ;
+    erb:key "compare-opening" ;
+    effortless-open-worlds:pageTextId "compare-opening" ;
+    effortless-open-worlds:text "Opening" .
+
 effortless-open-worlds:versions-col-rules a effortless-open-worlds:PageTexts ;
     erb:key "versions-col-rules" ;
     effortless-open-worlds:pageTextId "versions-col-rules" ;
@@ -27581,7 +27981,7 @@ effortless-open-worlds:versions-col-rules a effortless-open-worlds:PageTexts ;
 effortless-open-worlds:versions-col-rules-hint a effortless-open-worlds:PageTexts ;
     erb:key "versions-col-rules-hint" ;
     effortless-open-worlds:pageTextId "versions-col-rules-hint" ;
-    effortless-open-worlds:text "What this version's rules say makes a school big. Just Rules takes it, with the rest of the rules." .
+    effortless-open-worlds:text "Which rules this version has on, and each setting a class it works out reads. They are the version's rules: another version's facts can be read under them." .
 
 effortless-open-worlds:versions-col-data a effortless-open-worlds:PageTexts ;
     erb:key "versions-col-data" ;
@@ -27591,27 +27991,37 @@ effortless-open-worlds:versions-col-data a effortless-open-worlds:PageTexts ;
 effortless-open-worlds:versions-col-data-hint a effortless-open-worlds:PageTexts ;
     erb:key "versions-col-data-hint" ;
     effortless-open-worlds:pageTextId "versions-col-data-hint" ;
-    effortless-open-worlds:text "Each school somebody attends in this version, and how many attend it: its facts. Just Data takes them, with the rest of the facts." .
+    effortless-open-worlds:text "What this version has on record: each kind of fact it states, with how many, and what changed since the version it was saved from." .
 
-effortless-open-worlds:versions-rules-big a effortless-open-worlds:PageTexts ;
-    erb:key "versions-rules-big" ;
-    effortless-open-worlds:pageTextId "versions-rules-big" ;
-    effortless-open-worlds:text "Big school: {count}+ students" .
+effortless-open-worlds:versions-data-kind a effortless-open-worlds:PageTexts ;
+    erb:key "versions-data-kind" ;
+    effortless-open-worlds:pageTextId "versions-data-kind" ;
+    effortless-open-worlds:text "{label} {count}" .
 
-effortless-open-worlds:versions-data-school a effortless-open-worlds:PageTexts ;
-    erb:key "versions-data-school" ;
-    effortless-open-worlds:pageTextId "versions-data-school" ;
-    effortless-open-worlds:text "{name}: {count} students" .
+effortless-open-worlds:versions-data-nothing a effortless-open-worlds:PageTexts ;
+    erb:key "versions-data-nothing" ;
+    effortless-open-worlds:pageTextId "versions-data-nothing" ;
+    effortless-open-worlds:text "Nothing is stated" .
 
-effortless-open-worlds:versions-data-school-one a effortless-open-worlds:PageTexts ;
-    erb:key "versions-data-school-one" ;
-    effortless-open-worlds:pageTextId "versions-data-school-one" ;
-    effortless-open-worlds:text "{name}: 1 student" .
+effortless-open-worlds:versions-compare a effortless-open-worlds:PageTexts ;
+    erb:key "versions-compare" ;
+    effortless-open-worlds:pageTextId "versions-compare" ;
+    effortless-open-worlds:text "Compare" .
 
-effortless-open-worlds:versions-data-none a effortless-open-worlds:PageTexts ;
-    erb:key "versions-data-none" ;
-    effortless-open-worlds:pageTextId "versions-data-none" ;
-    effortless-open-worlds:text "Nobody attends a school" .
+effortless-open-worlds:versions-compare-hint a effortless-open-worlds:PageTexts ;
+    erb:key "versions-compare-hint" ;
+    effortless-open-worlds:pageTextId "versions-compare-hint" ;
+    effortless-open-worlds:text "Compare v{number} with v{current}, the version the rows are at: what is on record in one only, which rules differ, and what each difference changes" .
+
+effortless-open-worlds:versions-compare-unsaved a effortless-open-worlds:PageTexts ;
+    erb:key "versions-compare-unsaved" ;
+    effortless-open-worlds:pageTextId "versions-compare-unsaved" ;
+    effortless-open-worlds:text "What do they change?" .
+
+effortless-open-worlds:versions-compare-unsaved-hint a effortless-open-worlds:PageTexts ;
+    erb:key "versions-compare-unsaved-hint" ;
+    effortless-open-worlds:pageTextId "versions-compare-unsaved-hint" ;
+    effortless-open-worlds:text "Compare the unsaved changes with v{current}, the version they would be saved over" .
 
 effortless-open-worlds:versions-name-conflict a effortless-open-worlds:PageTexts ;
     erb:key "versions-name-conflict" ;
@@ -28513,10 +28923,30 @@ effortless-open-worlds:worlds-rules a effortless-open-worlds:PageTexts ;
     effortless-open-worlds:pageTextId "worlds-rules" ;
     effortless-open-worlds:text "{on} of {count} rules on" .
 
-effortless-open-worlds:worlds-big a effortless-open-worlds:PageTexts ;
-    erb:key "worlds-big" ;
-    effortless-open-worlds:pageTextId "worlds-big" ;
-    effortless-open-worlds:text "big school: {count}+" .
+effortless-open-worlds:worlds-rules-all a effortless-open-worlds:PageTexts ;
+    erb:key "worlds-rules-all" ;
+    effortless-open-worlds:pageTextId "worlds-rules-all" ;
+    effortless-open-worlds:text "Every rule on" .
+
+effortless-open-worlds:worlds-rules-but a effortless-open-worlds:PageTexts ;
+    erb:key "worlds-rules-but" ;
+    effortless-open-worlds:pageTextId "worlds-rules-but" ;
+    effortless-open-worlds:text "Every rule on but {names}" .
+
+effortless-open-worlds:worlds-rules-only a effortless-open-worlds:PageTexts ;
+    erb:key "worlds-rules-only" ;
+    effortless-open-worlds:pageTextId "worlds-rules-only" ;
+    effortless-open-worlds:text "Rules on: {names}" .
+
+effortless-open-worlds:worlds-rules-none a effortless-open-worlds:PageTexts ;
+    erb:key "worlds-rules-none" ;
+    effortless-open-worlds:pageTextId "worlds-rules-none" ;
+    effortless-open-worlds:text "No rule on" .
+
+effortless-open-worlds:worlds-setting a effortless-open-worlds:PageTexts ;
+    erb:key "worlds-setting" ;
+    effortless-open-worlds:pageTextId "worlds-setting" ;
+    effortless-open-worlds:text "{label} from {value}" .
 
 effortless-open-worlds:worlds-since a effortless-open-worlds:PageTexts ;
     erb:key "worlds-since" ;
@@ -28543,25 +28973,70 @@ effortless-open-worlds:worlds-since-rules-off a effortless-open-worlds:PageTexts
     effortless-open-worlds:pageTextId "worlds-since-rules-off" ;
     effortless-open-worlds:text "{names} switched off" .
 
-effortless-open-worlds:worlds-since-facts-more a effortless-open-worlds:PageTexts ;
-    erb:key "worlds-since-facts-more" ;
-    effortless-open-worlds:pageTextId "worlds-since-facts-more" ;
-    effortless-open-worlds:text "{count} more facts" .
+effortless-open-worlds:worlds-since-stated a effortless-open-worlds:PageTexts ;
+    erb:key "worlds-since-stated" ;
+    effortless-open-worlds:pageTextId "worlds-since-stated" ;
+    effortless-open-worlds:text "stated: {facts}" .
 
-effortless-open-worlds:worlds-since-facts-fewer a effortless-open-worlds:PageTexts ;
-    erb:key "worlds-since-facts-fewer" ;
-    effortless-open-worlds:pageTextId "worlds-since-facts-fewer" ;
-    effortless-open-worlds:text "{count} fewer facts" .
+effortless-open-worlds:worlds-since-taken-back a effortless-open-worlds:PageTexts ;
+    erb:key "worlds-since-taken-back" ;
+    effortless-open-worlds:pageTextId "worlds-since-taken-back" ;
+    effortless-open-worlds:text "taken back: {facts}" .
 
-effortless-open-worlds:worlds-since-big a effortless-open-worlds:PageTexts ;
-    erb:key "worlds-since-big" ;
-    effortless-open-worlds:pageTextId "worlds-since-big" ;
-    effortless-open-worlds:text "big school now {count}+" .
+effortless-open-worlds:worlds-since-value a effortless-open-worlds:PageTexts ;
+    erb:key "worlds-since-value" ;
+    effortless-open-worlds:pageTextId "worlds-since-value" ;
+    effortless-open-worlds:text "{fact} {b} (was {a})" .
+
+effortless-open-worlds:worlds-since-more a effortless-open-worlds:PageTexts ;
+    erb:key "worlds-since-more" ;
+    effortless-open-worlds:pageTextId "worlds-since-more" ;
+    effortless-open-worlds:text "{shown} and {count} more" .
+
+effortless-open-worlds:worlds-since-kinds-in a effortless-open-worlds:PageTexts ;
+    erb:key "worlds-since-kinds-in" ;
+    effortless-open-worlds:pageTextId "worlds-since-kinds-in" ;
+    effortless-open-worlds:text "{names} brought into the ontology" .
+
+effortless-open-worlds:worlds-since-kinds-out a effortless-open-worlds:PageTexts ;
+    erb:key "worlds-since-kinds-out" ;
+    effortless-open-worlds:pageTextId "worlds-since-kinds-out" ;
+    effortless-open-worlds:text "{names} left out of the ontology" .
+
+effortless-open-worlds:worlds-since-setting a effortless-open-worlds:PageTexts ;
+    erb:key "worlds-since-setting" ;
+    effortless-open-worlds:pageTextId "worlds-since-setting" ;
+    effortless-open-worlds:text "{label} from {value}" .
+
+effortless-open-worlds:worlds-since-switch-on a effortless-open-worlds:PageTexts ;
+    erb:key "worlds-since-switch-on" ;
+    effortless-open-worlds:pageTextId "worlds-since-switch-on" ;
+    effortless-open-worlds:text "{names} worked out" .
+
+effortless-open-worlds:worlds-since-switch-off a effortless-open-worlds:PageTexts ;
+    erb:key "worlds-since-switch-off" ;
+    effortless-open-worlds:pageTextId "worlds-since-switch-off" ;
+    effortless-open-worlds:text "{names} no longer worked out" .
+
+effortless-open-worlds:worlds-since-said a effortless-open-worlds:PageTexts ;
+    erb:key "worlds-since-said" ;
+    effortless-open-worlds:pageTextId "worlds-since-said" ;
+    effortless-open-worlds:text "{names} changed" .
+
+effortless-open-worlds:worlds-since-clock a effortless-open-worlds:PageTexts ;
+    erb:key "worlds-since-clock" ;
+    effortless-open-worlds:pageTextId "worlds-since-clock" ;
+    effortless-open-worlds:text "the clock set" .
+
+effortless-open-worlds:worlds-since-compare a effortless-open-worlds:PageTexts ;
+    erb:key "worlds-since-compare" ;
+    effortless-open-worlds:pageTextId "worlds-since-compare" ;
+    effortless-open-worlds:text "Compare v{number} with v{base}: what each change changes" .
 
 effortless-open-worlds:worlds-since-quiet a effortless-open-worlds:PageTexts ;
     erb:key "worlds-since-quiet" ;
     effortless-open-worlds:pageTextId "worlds-since-quiet" ;
-    effortless-open-worlds:text "the same people, rules and number of facts" .
+    effortless-open-worlds:text "nothing on record and no rule changed" .
 
 effortless-open-worlds:worlds-more-people a effortless-open-worlds:PageTexts ;
     erb:key "worlds-more-people" ;
@@ -29436,7 +29911,7 @@ effortless-open-worlds:home-drop-settings-take a effortless-open-worlds:PageText
 effortless-open-worlds:home-drop-settings-hint a effortless-open-worlds:PageTexts ;
     erb:key "home-drop-settings-hint" ;
     effortless-open-worlds:pageTextId "home-drop-settings-hint" ;
-    effortless-open-worlds:text "Left off, the rules, the relationships of the ontology and the big-school size stay those of v{into}, the house dropped on." .
+    effortless-open-worlds:text "Left off, the rules, the kinds of fact in the ontology and the settings stay those of v{into}, the house dropped on." .
 
 effortless-open-worlds:home-drop-view a effortless-open-worlds:PageTexts ;
     erb:key "home-drop-view" ;
@@ -29491,7 +29966,7 @@ effortless-open-worlds:home-drop-settings-line a effortless-open-worlds:PageText
 effortless-open-worlds:home-drop-settings-big a effortless-open-worlds:PageTexts ;
     erb:key "home-drop-settings-big" ;
     effortless-open-worlds:pageTextId "home-drop-settings-big" ;
-    effortless-open-worlds:text " · big school from {big} students" .
+    effortless-open-worlds:text " · {settings}" .
 
 effortless-open-worlds:home-drop-all a effortless-open-worlds:PageTexts ;
     erb:key "home-drop-all" ;
@@ -29507,6 +29982,16 @@ effortless-open-worlds:home-drop-go a effortless-open-worlds:PageTexts ;
     erb:key "home-drop-go" ;
     effortless-open-worlds:pageTextId "home-drop-go" ;
     effortless-open-worlds:text "Open the mix" .
+
+effortless-open-worlds:home-drop-compare a effortless-open-worlds:PageTexts ;
+    erb:key "home-drop-compare" ;
+    effortless-open-worlds:pageTextId "home-drop-compare" ;
+    effortless-open-worlds:text "Compare them" .
+
+effortless-open-worlds:home-drop-compare-hint a effortless-open-worlds:PageTexts ;
+    erb:key "home-drop-compare-hint" ;
+    effortless-open-worlds:pageTextId "home-drop-compare-hint" ;
+    effortless-open-worlds:text "What is on record in one and not in the other, which rules differ, and what each difference changes" .
 
 effortless-open-worlds:home-drop-cancel a effortless-open-worlds:PageTexts ;
     erb:key "home-drop-cancel" ;
@@ -44165,7 +44650,7 @@ effortless-open-worlds:world-current a effortless-open-worlds:WorldTexts ;
 effortless-open-worlds:world-says a effortless-open-worlds:WorldTexts ;
     erb:key "world-says" ;
     effortless-open-worlds:worldTextId "world-says" ;
-    effortless-open-worlds:text "{people} people · {facts} facts · {rules} of {ruleCount} rules · {props} of {propCount} relationships · big ≥ {min}" .
+    effortless-open-worlds:text "{people} {in} · {facts} facts · {rules} of {ruleCount} rules · {props} of {propCount} relationships{settings}" .
 
 effortless-open-worlds:world-pull a effortless-open-worlds:WorldTexts ;
     erb:key "world-pull" ;

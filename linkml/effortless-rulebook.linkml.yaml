@@ -865,6 +865,13 @@ classes:
           erb:fieldType: calculated
           erb:nullable: false
           erb:formula: ={{Label}}
+      CountOfStatedFacts:
+        description: 'Order 6. How many facts of this kind the version has on record: what a version says of itself lists each kind of fact with it.'
+        range: integer
+        annotations:
+          erb:fieldType: aggregation
+          erb:nullable: false
+          erb:formula: =SUMIFS(Statements!{{OnRecordUnit}}, Statements!{{Property}}, {{PropertyId}})
   PropertyAxioms:
     description: 'Axioms that relate one property to others, as OWL states them: an inverse (owl:inverseOf), a subproperty (rdfs:subPropertyOf), a two-link chain (owl:propertyChainAxiom), which may go through a class (Through), or a disjoint pair (owl:propertyDisjointWith). Property is the axiom''s subject, as OWL writes it. The candidate generator reads these rows.'
     attributes:
@@ -1224,6 +1231,20 @@ classes:
           erb:fieldType: calculated
           erb:nullable: false
           erb:formula: =AND({{IsStated}}, NOT({{PropertyIsOutOfOntology}}), OR(NOT({{PropertyHasOneCurrentValue}}), {{ActivationSeq}} = {{LatestSiblingActivationSeq}}))
+      IsOnRecord:
+        description: 'Order 4. Stated, and the current one of its group (a property that keeps one value counts its latest): what the version has on record, whether or not its kind of fact is part of the ontology. What a version says it states, and what a comparison of two versions lists as on record in one and not in the other.'
+        range: boolean
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: =AND({{IsStated}}, {{IsInEffectWhenStated}})
+      OnRecordUnit:
+        description: Order 5. 1 when the fact is on record.
+        range: integer
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: =IF({{IsOnRecord}}, 1, 0)
       ListedUnit:
         description: Order 1. 1 when the fact is in the fact list.
         range: integer
