@@ -240,7 +240,9 @@ test('the day on the street, on the real model: on foot to a small school, by bu
     await app.api('POST', '/api/rules/domain/switch', { on: true });
     await page.until(`window.street && street.plan()?.schools.length === 1`, 'a street with a school');
     assert.ok(await page.run(`!!document.querySelector('.school[data-school="BremenElementary"] .playground') && !document.querySelector('.building')`), 'once it is a school it has a playground, and is no plain building');
-    assert.ok(await page.run(`(() => { const s = document.querySelector('.school > rect').getBoundingClientRect(), p = document.querySelector('.playground:not(.park)').getBoundingClientRect(); return p.x >= s.right - 20 && p.width > 60; })()`), 'beside the building');
+    const beside = await page.run(`(() => { const s = document.querySelector('.school > rect').getBoundingClientRect(), p = document.querySelector('.playground:not(.park)').getBoundingClientRect(); return { ok: p.x >= s.right - 20 && p.width > (s.right - s.x) * 0.3, school: [s.x, s.right], playground: [p.x, p.width] }; })()`);
+    // (its size is the picture's: the street is a little wider since 2026-12-25, with the empty lot after the houses, so it is drawn a little smaller)
+    assert.ok(beside.ok, `beside the building: ${JSON.stringify(beside)}`);
     const yard = `(() => { const st = document.querySelector('#street'); return document.querySelector('.playground:not(.park)').getBoundingClientRect().width / (st.getBoundingClientRect().width / st.viewBox.baseVal.width); })()`;
     const small = await page.run(yard);
     // A thing with nothing about it is an unknown, no building; once it is said to be a Library it is drawn as one; a school is listed with how many students it has.

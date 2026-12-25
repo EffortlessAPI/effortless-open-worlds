@@ -317,7 +317,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_graphs_max_house_number(p_graph_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT ((SELECT COALESCE(MAX((((SELECT (NULLIF((CASE WHEN (COALESCE(COALESCE(NULLIF(erb_r1.property, ''), '') = 'houseNumber', FALSE) AND COALESCE(COALESCE((calc_statements_in_effect_unit(erb_r1.statement_id))::NUMERIC, 0) = 1, FALSE)) THEN (NULLIF(erb_r1.object_value, ''))::text ELSE (0)::text END)::text, '')::numeric)::integer))::integer)::numeric), 0) FROM statements erb_r1 WHERE graph = p_graph_id))::integer;
+  SELECT ((SELECT COALESCE(MAX((((SELECT (NULLIF((CASE WHEN (COALESCE(COALESCE(NULLIF(erb_r1.property, ''), '') = 'houseNumber', FALSE) AND COALESCE(COALESCE((calc_statements_in_effect_unit(erb_r1.statement_id))::NUMERIC, 0) = 1, FALSE)) THEN ((NULLIF(erb_r1.object_value, ''))::NUMERIC)::text ELSE (0)::text END)::text, '')::numeric)::integer))::integer)::numeric), 0) FROM statements erb_r1 WHERE graph = p_graph_id))::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_graphs_next_house_number
@@ -1262,6 +1262,33 @@ RETURNS BOOLEAN AS $$
   SELECT (SELECT empty_building_is_on FROM graphs WHERE graph_id = p_graph_id);
 $$ LANGUAGE sql STABLE;
 
+-- get_graphs_has_no_home_stated_is_on
+-- Helper function: Get HasNoHomeStatedIsOn from Graphs by GraphId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_graphs_has_no_home_stated_is_on(p_graph_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT has_no_home_stated_is_on FROM graphs WHERE graph_id = p_graph_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_graphs_not_a_parent_is_on
+-- Helper function: Get NotAParentIsOn from Graphs by GraphId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_graphs_not_a_parent_is_on(p_graph_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT not_a_parent_is_on FROM graphs WHERE graph_id = p_graph_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_graphs_child_at_home_is_on
+-- Helper function: Get ChildAtHomeIsOn from Graphs by GraphId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_graphs_child_at_home_is_on(p_graph_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT child_at_home_is_on FROM graphs WHERE graph_id = p_graph_id);
+$$ LANGUAGE sql STABLE;
+
 -- get_graphs_street_friends_play_is_on
 -- Helper function: Get StreetFriendsPlayIsOn from Graphs by GraphId
 -- Used for join-free cross-table references in aggregations
@@ -1703,7 +1730,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_statements_house_number_value(p_statement_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT (NULLIF((CASE WHEN (COALESCE(COALESCE((SELECT NULLIF(property, '') FROM statements WHERE statement_id = p_statement_id), '') = 'houseNumber', FALSE) AND COALESCE(COALESCE((calc_statements_in_effect_unit(p_statement_id))::NUMERIC, 0) = 1, FALSE)) THEN ((SELECT NULLIF(object_value, '') FROM statements WHERE statement_id = p_statement_id))::text ELSE (0)::text END)::text, '')::numeric)::integer;
+  SELECT (NULLIF((CASE WHEN (COALESCE(COALESCE((SELECT NULLIF(property, '') FROM statements WHERE statement_id = p_statement_id), '') = 'houseNumber', FALSE) AND COALESCE(COALESCE((calc_statements_in_effect_unit(p_statement_id))::NUMERIC, 0) = 1, FALSE)) THEN (((SELECT NULLIF(object_value, '') FROM statements WHERE statement_id = p_statement_id))::NUMERIC)::text ELSE (0)::text END)::text, '')::numeric)::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_statements_first_round_one_order_key

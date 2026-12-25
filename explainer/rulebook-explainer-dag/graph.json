@@ -308,6 +308,27 @@
         "Description": "The world's switch of the defined class Empty building; carried to the world's Reasoning.EmptyBuildingIsOn as BigSchoolMinSize is, so it is part of a version."
       },
       {
+        "name": "HasNoHomeStatedIsOn",
+        "datatype": "boolean",
+        "type": "raw",
+        "nullable": true,
+        "Description": "Whether the pages show who is of the class \"Has no home stated\" (the ClassDefinitions row names this field as its SwitchField). A stored value of the one world row, so it is part of a version. No rule reads it: the class is worked out whatever it says, and where people live follows from it; off (as a world starts), the cards and the lists of what is defined do not list it."
+      },
+      {
+        "name": "NotAParentIsOn",
+        "datatype": "boolean",
+        "type": "raw",
+        "nullable": true,
+        "Description": "Whether the pages show who is of the class \"Not a parent\" (the ClassDefinitions row names this field as its SwitchField). A stored value of the one world row, so it is part of a version. No rule reads it: the class is worked out whatever it says, and where people live follows from it; off (as a world starts), the cards and the lists of what is defined do not list it."
+      },
+      {
+        "name": "ChildAtHomeIsOn",
+        "datatype": "boolean",
+        "type": "raw",
+        "nullable": true,
+        "Description": "Whether the pages show who is of the class \"Child at home\" (the ClassDefinitions row names this field as its SwitchField). A stored value of the one world row, so it is part of a version. No rule reads it: the class is worked out whatever it says, and where people live follows from it; off (as a world starts), the cards and the lists of what is defined do not list it."
+      },
+      {
         "name": "StreetFriendsPlayIsOn",
         "datatype": "boolean",
         "type": "raw",
@@ -590,6 +611,9 @@
         "BigSchoolIsOn": true,
         "BigSchoolStudentIsOn": true,
         "EmptyBuildingIsOn": true,
+        "HasNoHomeStatedIsOn": false,
+        "NotAParentIsOn": false,
+        "ChildAtHomeIsOn": false,
         "StreetFriendsPlayIsOn": true,
         "StreetJugglerIsOn": true,
         "StreetSiblingFightsIsOn": true,
@@ -3431,7 +3455,7 @@
         "CompareOp": null,
         "CompareToValue": null,
         "NotIn": null,
-        "SwitchField": null,
+        "SwitchField": "HasNoHomeStatedIsOn",
         "Badge": null,
         "PickGroup": "home",
         "IsCarried": null,
@@ -3456,7 +3480,7 @@
         "CompareOp": null,
         "CompareToValue": null,
         "NotIn": null,
-        "SwitchField": null,
+        "SwitchField": "NotAParentIsOn",
         "Badge": null,
         "PickGroup": "home",
         "IsCarried": null,
@@ -3481,7 +3505,7 @@
         "CompareOp": null,
         "CompareToValue": null,
         "NotIn": null,
-        "SwitchField": null,
+        "SwitchField": "ChildAtHomeIsOn",
         "Badge": null,
         "PickGroup": "home",
         "IsCarried": null,
@@ -4187,8 +4211,8 @@
         "datatype": "integer",
         "type": "calculated",
         "nullable": false,
-        "Description": "The number this fact states of a house, when it is a house's number in effect (has the house number), else 0: what the world's next house number is worked out from. (The value is the fact's text, read as the whole number the field is: rulebook-to-typescript translates no VALUE.)",
-        "formula": "=IF(AND({{Property}} = \"houseNumber\", {{InEffectUnit}} = 1), {{ObjectValue}}, 0)"
+        "Description": "The number this fact states of a house, when it is a house's number in effect (has the house number), else 0: what the world's next house number is worked out from. (VALUE reads the fact's text as its number, on every engine: rulebook-to-typescript translates it since 2026-12-25, and the OWL rules compute nothing for a text read as a number without it.)",
+        "formula": "=IF(AND({{Property}} = \"houseNumber\", {{InEffectUnit}} = 1), VALUE({{ObjectValue}}), 0)"
       },
       {
         "name": "FirstRoundOneOrderKey",
@@ -271379,6 +271403,21 @@
         "WorldTextId": "workflow-minutes-chip",
         "Text": "{minutes} min",
         "Name": "workflow-minutes-chip"
+      },
+      {
+        "WorldTextId": "workflow-running-over",
+        "Text": "running {late} min over its estimate",
+        "Name": "workflow-running-over"
+      },
+      {
+        "WorldTextId": "workflow-behind-plan",
+        "Text": "({behind} min behind its plan)",
+        "Name": "workflow-behind-plan"
+      },
+      {
+        "WorldTextId": "workflow-running-note",
+        "Text": "{step} is {late} minutes past its {planned} and still running.",
+        "Name": "workflow-running-note"
       },
       {
         "WorldTextId": "workflow-took",

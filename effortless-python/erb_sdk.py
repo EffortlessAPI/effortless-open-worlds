@@ -862,11 +862,11 @@ def calc_statements_place_unit(holds, property):
 
 def calc_statements_house_number_value(property, in_effect_unit, object_value):
     """
-    The number this fact states of a house, when it is a house's number in effect (has the house number), else 0: what the world's next house number is worked out from. (The value is the fact's text, read as the whole number the field is: rulebook-to-typescript translates no VALUE.)
+    The number this fact states of a house, when it is a house's number in effect (has the house number), else 0: what the world's next house number is worked out from. (VALUE reads the fact's text as its number, on every engine: rulebook-to-typescript translates it since 2026-12-25, and the OWL rules compute nothing for a text read as a number without it.)
     
-    Formula: =IF(AND({{Property}} = "houseNumber", {{InEffectUnit}} = 1), {{ObjectValue}}, 0)
+    Formula: =IF(AND({{Property}} = "houseNumber", {{InEffectUnit}} = 1), VALUE({{ObjectValue}}), 0)
     """
-    return _erb.erb_integer((object_value if _erb.erb_bool3(_erb.erb_and(_erb.erb_bool3(_erb.erb_eq(_erb.erb_nullif(property), 'houseNumber')), _erb.erb_bool3(_erb.erb_eq(in_effect_unit, 1)))) else 0))
+    return _erb.erb_integer((_erb.erb_value(object_value) if _erb.erb_bool3(_erb.erb_and(_erb.erb_bool3(_erb.erb_eq(_erb.erb_nullif(property), 'houseNumber')), _erb.erb_bool3(_erb.erb_eq(in_effect_unit, 1)))) else 0))
 
 # Level 4
 
@@ -2740,7 +2740,7 @@ ERB_TABLES = [
      'aggregations': []},
     {'name': 'Graphs', 'file': 'graphs', 'rulebook_rows': 1, 'key': 'graph_id',
      'compute': compute_graphs_fields,
-     'fields': ['graph_id', 'label', 'world_id', 'world_description', 'world_source', 'world_type', 'literal_quote', 'literal_type_marker', 'built_in_source_text', 'user_source_text', 'no_conclusions_text', 'rounds', 'big_school_min_size', 'big_school_is_on', 'big_school_student_is_on', 'empty_building_is_on', 'street_friends_play_is_on', 'street_juggler_is_on', 'street_sibling_fights_is_on', 'street_favorite_color_is_on', 'street_address_is_on', 'street_student_cap_is_on', 'street_go_to_school_is_on', 'street_big_school_is_on', 'street_school_bus_is_on', 'street_empty_school_is_on', 'street_speed', 'street_note_is_closed', 'clock_instant', 'clock_set_at', 'clock_is_running', 'clock_speed', 'name', 'count_of_stated_facts', 'count_of_conclusions', 'count_of_violations', 'is_consistent', 'count_of_pending_conclusions', 'is_complete', 'conclusions_message', 'count_of_facts_to_add', 'has_facts_to_add', 'next_fact_sort_order', 'max_activation_seq', 'next_activation_seq', 'max_listed_sort_order', 'next_listed_sort_order', 'max_sort_order', 'max_house_number', 'next_house_number', 'next_candidate_sort_order'],
+     'fields': ['graph_id', 'label', 'world_id', 'world_description', 'world_source', 'world_type', 'literal_quote', 'literal_type_marker', 'built_in_source_text', 'user_source_text', 'no_conclusions_text', 'rounds', 'big_school_min_size', 'big_school_is_on', 'big_school_student_is_on', 'empty_building_is_on', 'has_no_home_stated_is_on', 'not_a_parent_is_on', 'child_at_home_is_on', 'street_friends_play_is_on', 'street_juggler_is_on', 'street_sibling_fights_is_on', 'street_favorite_color_is_on', 'street_address_is_on', 'street_student_cap_is_on', 'street_go_to_school_is_on', 'street_big_school_is_on', 'street_school_bus_is_on', 'street_empty_school_is_on', 'street_speed', 'street_note_is_closed', 'clock_instant', 'clock_set_at', 'clock_is_running', 'clock_speed', 'name', 'count_of_stated_facts', 'count_of_conclusions', 'count_of_violations', 'is_consistent', 'count_of_pending_conclusions', 'is_complete', 'conclusions_message', 'count_of_facts_to_add', 'has_facts_to_add', 'next_fact_sort_order', 'max_activation_seq', 'next_activation_seq', 'max_listed_sort_order', 'next_listed_sort_order', 'max_sort_order', 'max_house_number', 'next_house_number', 'next_candidate_sort_order'],
      'datatypes': {'name': 'string', 'count_of_stated_facts': 'integer', 'count_of_conclusions': 'integer', 'count_of_violations': 'integer', 'is_consistent': 'boolean', 'count_of_pending_conclusions': 'integer', 'is_complete': 'boolean', 'conclusions_message': 'string', 'count_of_facts_to_add': 'integer', 'has_facts_to_add': 'boolean', 'next_fact_sort_order': 'integer', 'max_activation_seq': 'integer', 'next_activation_seq': 'integer', 'max_listed_sort_order': 'integer', 'next_listed_sort_order': 'integer', 'max_sort_order': 'integer', 'max_house_number': 'integer', 'next_house_number': 'integer', 'next_candidate_sort_order': 'integer'},
      'calculated': {'conclusions_message', 'has_facts_to_add', 'is_complete', 'is_consistent', 'name', 'next_activation_seq', 'next_candidate_sort_order', 'next_house_number', 'next_listed_sort_order'},
      'lookups': [],
@@ -2996,7 +2996,7 @@ ERB_TABLES = [
      'calculated': {'name'},
      'lookups': [],
      'aggregations': []},
-    {'name': 'WorldTexts', 'file': 'world_texts', 'rulebook_rows': 901, 'key': 'world_text_id',
+    {'name': 'WorldTexts', 'file': 'world_texts', 'rulebook_rows': 904, 'key': 'world_text_id',
      'compute': compute_world_texts_fields,
      'fields': ['world_text_id', 'text', 'name'],
      'datatypes': {'name': 'string'},

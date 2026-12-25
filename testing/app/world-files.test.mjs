@@ -104,7 +104,7 @@ test('what the platform does not model is carried: a row marked so, its facts st
   const carried = rows.Properties.filter((p) => p.IsCarried === true);
   assert.deepEqual(carried.map((p) => p.PropertyId), ['teaches', 'isClassmateOf', 'playsAt', 'teachesAt'], 'Bremen\'s own kinds, the teacher\'s school among them (teaches, then attends: 2026-12-25)');
   assert.ok(carried.every((p) => p.IsOutOfOntology === true), 'each arrives switched off: kept, not in effect, one tick away');
-  assert.deepEqual(carried.map((p) => [p.PropertyKind, p.IsSymmetric]), [['object', false], ['object', true], ['object', false]]);
+  assert.deepEqual(carried.map((p) => [p.PropertyKind, p.IsSymmetric]), [['object', false], ['object', true], ['object', false], ['object', false]]);
   assert.deepEqual(rows.Things.filter((x) => x.IsCarried === true).map((x) => [x.ThingId, x.Kind]), [['Teacher', 'class'], ['Bandstand', 'class']]);
   for (const id of ['MsCarter|teaches|Donny', 'Donny|isClassmateOf|Dax', 'Donny|playsAt|TownBandstand', 'MsCarter|isA|Teacher', 'TownBandstand|isA|Bandstand']) {
     assert.equal(rows.Statements.find((r) => r.StatementId === id)?.IsStated, true, `${id} is stated, like any fact`);

@@ -7,7 +7,7 @@
 // in-process. Formulas compute through erb_runtime.ts; nothing here parses a
 // formula, reads the rulebook, or calls a database.
 /* eslint-disable */
-import { Null, vB, vS, vI, vStr, vStrPlain, vBool, vBoolPlain, vInt, vIntPlain, vNum, toStringPtr, toBoolPtr, toIntPtr, toFloatPtr, erbText, erbConcat, erbConfigure, erbAdd, erbMul, erbInteger, erbBool3, erbIsTrue, erbAnd, erbOr, erbNot, erbIf, erbIsBlank, erbNullif, erbEq, erbNe, erbCmp, calcGuard, loadRows, erbEvaluate, } from "./erb_runtime.js";
+import { Null, vB, vS, vI, vStr, vStrPlain, vBool, vBoolPlain, vInt, vIntPlain, vNum, toStringPtr, toBoolPtr, toIntPtr, toFloatPtr, erbText, erbConcat, erbConfigure, erbAdd, erbMul, erbInteger, erbValue, erbBool3, erbIsTrue, erbAnd, erbOr, erbNot, erbIf, erbIsBlank, erbNullif, erbEq, erbNe, erbCmp, calcGuard, loadRows, erbEvaluate, } from "./erb_runtime.js";
 /** The ERB build parameters this SDK was generated under
  *  (docs/ERB-BUILD-PARAMETERS.md). The runtime refuses to run unconfigured. */
 export const erbBuildParameters = { "erbDateDiff": "calendar", "erbTimezone": "UTC", "erbDateTimeText": "iso8601", "erbBlankLogic": "coerce", "erbWholeNumber": "by-field-type" };
@@ -52,6 +52,9 @@ const graphsFieldTypes = {
     big_school_is_on: "bool",
     big_school_student_is_on: "bool",
     empty_building_is_on: "bool",
+    has_no_home_stated_is_on: "*bool",
+    not_a_parent_is_on: "*bool",
+    child_at_home_is_on: "*bool",
     street_friends_play_is_on: "bool",
     street_juggler_is_on: "bool",
     street_sibling_fights_is_on: "bool",
@@ -699,10 +702,10 @@ export function calcStatementsPlaceUnit(tc) {
     return toIntPtr(erbInteger(erbIf(erbBool3(erbAnd(erbBool3(vBool(tc.holds)), erbBool3(erbEq(erbNullif(vStrPlain(tc.property)), vS("attends"))))), () => vI(1), () => vI(0))));
 }
 /** Computes the HouseNumberValue calculated field.
- *  The number this fact states of a house, when it is a house's number in effect (has the house number), else 0: what the world's next house number is worked out from. (The value is the fact's text, read as the whole number the field is: rulebook-to-typescript translates no VALUE.)
- *  Formula: =IF(AND({{Property}} = "houseNumber", {{InEffectUnit}} = 1), {{ObjectValue}}, 0) */
+ *  The number this fact states of a house, when it is a house's number in effect (has the house number), else 0: what the world's next house number is worked out from. (VALUE reads the fact's text as its number, on every engine: rulebook-to-typescript translates it since 2026-12-25, and the OWL rules compute nothing for a text read as a number without it.)
+ *  Formula: =IF(AND({{Property}} = "houseNumber", {{InEffectUnit}} = 1), VALUE({{ObjectValue}}), 0) */
 export function calcStatementsHouseNumberValue(tc) {
-    return toIntPtr(erbInteger(erbIf(erbBool3(erbAnd(erbBool3(erbEq(erbNullif(vStrPlain(tc.property)), vS("houseNumber"))), erbBool3(erbEq(vInt(tc.in_effect_unit), vI(1))))), () => vStr(tc.object_value), () => vI(0))));
+    return toIntPtr(erbInteger(erbIf(erbBool3(erbAnd(erbBool3(erbEq(erbNullif(vStrPlain(tc.property)), vS("houseNumber"))), erbBool3(erbEq(vInt(tc.in_effect_unit), vI(1))))), () => erbValue(vStr(tc.object_value)), () => vI(0))));
 }
 /** Computes the SnapPosition calculated field.
  *  Order 17. Where the page's reasoner meets this fact as a premise: a stated fact at its list position; a fact a one-premise rule concluded from a stated fact after every stated fact, in the order it was concluded (her page's order); any other conclusion after those, by its round.
@@ -1970,8 +1973,8 @@ export const erbTables = [
         lookups: [],
         aggregations: [] },
     { name: "Graphs", file: "graphs", rulebookRows: 1, fields: graphsFieldTypes,
-        columns: { graph_id: "GraphId", label: "Label", world_id: "WorldId", world_description: "WorldDescription", world_source: "WorldSource", world_type: "WorldType", literal_quote: "LiteralQuote", literal_type_marker: "LiteralTypeMarker", built_in_source_text: "BuiltInSourceText", user_source_text: "UserSourceText", no_conclusions_text: "NoConclusionsText", rounds: "Rounds", big_school_min_size: "BigSchoolMinSize", big_school_is_on: "BigSchoolIsOn", big_school_student_is_on: "BigSchoolStudentIsOn", empty_building_is_on: "EmptyBuildingIsOn", street_friends_play_is_on: "StreetFriendsPlayIsOn", street_juggler_is_on: "StreetJugglerIsOn", street_sibling_fights_is_on: "StreetSiblingFightsIsOn", street_favorite_color_is_on: "StreetFavoriteColorIsOn", street_address_is_on: "StreetAddressIsOn", street_student_cap_is_on: "StreetStudentCapIsOn", street_go_to_school_is_on: "StreetGoToSchoolIsOn", street_big_school_is_on: "StreetBigSchoolIsOn", street_school_bus_is_on: "StreetSchoolBusIsOn", street_empty_school_is_on: "StreetEmptySchoolIsOn", street_speed: "StreetSpeed", street_note_is_closed: "StreetNoteIsClosed", clock_instant: "ClockInstant", clock_set_at: "ClockSetAt", clock_is_running: "ClockIsRunning", clock_speed: "ClockSpeed", name: "Name", count_of_stated_facts: "CountOfStatedFacts", count_of_conclusions: "CountOfConclusions", count_of_violations: "CountOfViolations", is_consistent: "IsConsistent", count_of_pending_conclusions: "CountOfPendingConclusions", is_complete: "IsComplete", conclusions_message: "ConclusionsMessage", count_of_facts_to_add: "CountOfFactsToAdd", has_facts_to_add: "HasFactsToAdd", next_fact_sort_order: "NextFactSortOrder", max_activation_seq: "MaxActivationSeq", next_activation_seq: "NextActivationSeq", max_listed_sort_order: "MaxListedSortOrder", next_listed_sort_order: "NextListedSortOrder", max_sort_order: "MaxSortOrder", max_house_number: "MaxHouseNumber", next_house_number: "NextHouseNumber", next_candidate_sort_order: "NextCandidateSortOrder" },
-        stored: ["graph_id", "label", "world_id", "world_description", "world_source", "world_type", "literal_quote", "literal_type_marker", "built_in_source_text", "user_source_text", "no_conclusions_text", "rounds", "big_school_min_size", "big_school_is_on", "big_school_student_is_on", "empty_building_is_on", "street_friends_play_is_on", "street_juggler_is_on", "street_sibling_fights_is_on", "street_favorite_color_is_on", "street_address_is_on", "street_student_cap_is_on", "street_go_to_school_is_on", "street_big_school_is_on", "street_school_bus_is_on", "street_empty_school_is_on", "street_speed", "street_note_is_closed", "clock_instant", "clock_set_at", "clock_is_running", "clock_speed"],
+        columns: { graph_id: "GraphId", label: "Label", world_id: "WorldId", world_description: "WorldDescription", world_source: "WorldSource", world_type: "WorldType", literal_quote: "LiteralQuote", literal_type_marker: "LiteralTypeMarker", built_in_source_text: "BuiltInSourceText", user_source_text: "UserSourceText", no_conclusions_text: "NoConclusionsText", rounds: "Rounds", big_school_min_size: "BigSchoolMinSize", big_school_is_on: "BigSchoolIsOn", big_school_student_is_on: "BigSchoolStudentIsOn", empty_building_is_on: "EmptyBuildingIsOn", has_no_home_stated_is_on: "HasNoHomeStatedIsOn", not_a_parent_is_on: "NotAParentIsOn", child_at_home_is_on: "ChildAtHomeIsOn", street_friends_play_is_on: "StreetFriendsPlayIsOn", street_juggler_is_on: "StreetJugglerIsOn", street_sibling_fights_is_on: "StreetSiblingFightsIsOn", street_favorite_color_is_on: "StreetFavoriteColorIsOn", street_address_is_on: "StreetAddressIsOn", street_student_cap_is_on: "StreetStudentCapIsOn", street_go_to_school_is_on: "StreetGoToSchoolIsOn", street_big_school_is_on: "StreetBigSchoolIsOn", street_school_bus_is_on: "StreetSchoolBusIsOn", street_empty_school_is_on: "StreetEmptySchoolIsOn", street_speed: "StreetSpeed", street_note_is_closed: "StreetNoteIsClosed", clock_instant: "ClockInstant", clock_set_at: "ClockSetAt", clock_is_running: "ClockIsRunning", clock_speed: "ClockSpeed", name: "Name", count_of_stated_facts: "CountOfStatedFacts", count_of_conclusions: "CountOfConclusions", count_of_violations: "CountOfViolations", is_consistent: "IsConsistent", count_of_pending_conclusions: "CountOfPendingConclusions", is_complete: "IsComplete", conclusions_message: "ConclusionsMessage", count_of_facts_to_add: "CountOfFactsToAdd", has_facts_to_add: "HasFactsToAdd", next_fact_sort_order: "NextFactSortOrder", max_activation_seq: "MaxActivationSeq", next_activation_seq: "NextActivationSeq", max_listed_sort_order: "MaxListedSortOrder", next_listed_sort_order: "NextListedSortOrder", max_sort_order: "MaxSortOrder", max_house_number: "MaxHouseNumber", next_house_number: "NextHouseNumber", next_candidate_sort_order: "NextCandidateSortOrder" },
+        stored: ["graph_id", "label", "world_id", "world_description", "world_source", "world_type", "literal_quote", "literal_type_marker", "built_in_source_text", "user_source_text", "no_conclusions_text", "rounds", "big_school_min_size", "big_school_is_on", "big_school_student_is_on", "empty_building_is_on", "has_no_home_stated_is_on", "not_a_parent_is_on", "child_at_home_is_on", "street_friends_play_is_on", "street_juggler_is_on", "street_sibling_fights_is_on", "street_favorite_color_is_on", "street_address_is_on", "street_student_cap_is_on", "street_go_to_school_is_on", "street_big_school_is_on", "street_school_bus_is_on", "street_empty_school_is_on", "street_speed", "street_note_is_closed", "clock_instant", "clock_set_at", "clock_is_running", "clock_speed"],
         compute: (row) => computeGraphs(row),
         calcs: [
             { field: "name", deps: ["label"], run: (tc) => calcGuard(tc, graphsFieldTypes, "name", () => { tc.name = calcGraphsName(tc); }) },
@@ -2345,7 +2348,7 @@ export const erbTables = [
         ],
         lookups: [],
         aggregations: [] },
-    { name: "WorldTexts", file: "world_texts", rulebookRows: 901, fields: worldTextsFieldTypes,
+    { name: "WorldTexts", file: "world_texts", rulebookRows: 904, fields: worldTextsFieldTypes,
         columns: { world_text_id: "WorldTextId", text: "Text", name: "Name" },
         stored: ["world_text_id", "text"],
         compute: (row) => computeWorldTexts(row),

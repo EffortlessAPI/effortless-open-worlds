@@ -45,6 +45,7 @@ import {
   erbMul,
   erbDiv,
   erbInteger,
+  erbValue,
   erbRound,
   erbRoundup,
   erbAbs,

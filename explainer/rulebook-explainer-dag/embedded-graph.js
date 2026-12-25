@@ -55,6 +55,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "BigSchoolIsOn", "datatype": "boolean", "type": "raw", "nullable": false, "Description": "The world's switch of the defined class Big school; carried to the world's Reasoning.BigSchoolIsOn as BigSchoolMinSize is, so it is part of a version."},
       {"name": "BigSchoolStudentIsOn", "datatype": "boolean", "type": "raw", "nullable": false, "Description": "The world's switch of the defined class At a big school; carried to the world's Reasoning.BigSchoolStudentIsOn as BigSchoolMinSize is, so it is part of a version."},
       {"name": "EmptyBuildingIsOn", "datatype": "boolean", "type": "raw", "nullable": false, "Description": "The world's switch of the defined class Empty building; carried to the world's Reasoning.EmptyBuildingIsOn as BigSchoolMinSize is, so it is part of a version."},
+      {"name": "HasNoHomeStatedIsOn", "datatype": "boolean", "type": "raw", "nullable": true, "Description": "Whether the pages show who is of the class \"Has no home stated\" (the ClassDefinitions row names this field as its SwitchField). A stored value of the one world row, so it is part of a version. No rule reads it: the class is worked out whatever it says, and where people live follows from it; off (as a world starts), the cards and the lists of what is defined do not list it."},
+      {"name": "NotAParentIsOn", "datatype": "boolean", "type": "raw", "nullable": true, "Description": "Whether the pages show who is of the class \"Not a parent\" (the ClassDefinitions row names this field as its SwitchField). A stored value of the one world row, so it is part of a version. No rule reads it: the class is worked out whatever it says, and where people live follows from it; off (as a world starts), the cards and the lists of what is defined do not list it."},
+      {"name": "ChildAtHomeIsOn", "datatype": "boolean", "type": "raw", "nullable": true, "Description": "Whether the pages show who is of the class \"Child at home\" (the ClassDefinitions row names this field as its SwitchField). A stored value of the one world row, so it is part of a version. No rule reads it: the class is worked out whatever it says, and where people live follows from it; off (as a world starts), the cards and the lists of what is defined do not list it."},
       {"name": "StreetFriendsPlayIsOn", "datatype": "boolean", "type": "raw", "nullable": false, "Description": "Whether the street draws \"Friends play at the park\" (the StreetFeatures row friendsPlay names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says."},
       {"name": "StreetJugglerIsOn", "datatype": "boolean", "type": "raw", "nullable": false, "Description": "Whether the street draws \"A juggler juggles\" (the StreetFeatures row juggler names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says."},
       {"name": "StreetSiblingFightsIsOn", "datatype": "boolean", "type": "raw", "nullable": false, "Description": "Whether the street draws \"Siblings fight at night\" (the StreetFeatures row siblingFights names this field as its SwitchField). A stored value of the one world row, carried to and from the world's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the world whatever it says."},
@@ -92,7 +95,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "NextCandidateSortOrder", "datatype": "integer", "type": "calculated", "nullable": false, "Description": "Order 2. The sort order a new candidate fact, or a fact removed from the list, takes.", "formula": "={{MaxSortOrder}} + 1"}
     ],
     "data": [
-      {"GraphId": "world", "Label": "Bremen Musician Town", "WorldId": "bremen-musician-town", "WorldDescription": "Four friends in third grade at Bremen Elementary, nicknamed for the donkey, the dog, the cat and the rooster of the old tale, with a family of three generations, their teacher and the bandstand on the square.", "WorldSource": "After \"The Town Musicians of Bremen\" (Brothers Grimm, 1819), which is in the public domain. Only the four nicknames come from the tale; every person and place is invented for this project.", "WorldType": "Town", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NoConclusionsText": "These facts and selected rules add no further conclusions. Try another fact or rule.", "Rounds": 3, "BigSchoolMinSize": 3, "BigSchoolIsOn": true, "BigSchoolStudentIsOn": true, "EmptyBuildingIsOn": true, "StreetFriendsPlayIsOn": true, "StreetJugglerIsOn": true, "StreetSiblingFightsIsOn": true, "StreetFavoriteColorIsOn": true, "StreetAddressIsOn": true, "StreetStudentCapIsOn": true, "StreetGoToSchoolIsOn": true, "StreetBigSchoolIsOn": true, "StreetSchoolBusIsOn": true, "StreetEmptySchoolIsOn": true, "StreetSpeed": 2, "StreetNoteIsClosed": true, "ClockInstant": "2026-12-20T12:00:00Z", "ClockSetAt": "2026-12-20T12:00:00Z", "ClockIsRunning": true, "ClockSpeed": 1, "Name": "Bremen Musician Town", "CountOfStatedFacts": 40, "CountOfConclusions": 30, "CountOfViolations": 0, "IsConsistent": true, "CountOfPendingConclusions": 0, "IsComplete": true, "ConclusionsMessage": null, "CountOfFactsToAdd": 16, "HasFactsToAdd": true, "NextFactSortOrder": 9, "MaxActivationSeq": 56, "NextActivationSeq": 57, "MaxListedSortOrder": 56, "NextListedSortOrder": 57, "MaxSortOrder": 1257, "MaxHouseNumber": 16, "NextHouseNumber": 101, "NextCandidateSortOrder": 1258}
+      {"GraphId": "world", "Label": "Bremen Musician Town", "WorldId": "bremen-musician-town", "WorldDescription": "Four friends in third grade at Bremen Elementary, nicknamed for the donkey, the dog, the cat and the rooster of the old tale, with a family of three generations, their teacher and the bandstand on the square.", "WorldSource": "After \"The Town Musicians of Bremen\" (Brothers Grimm, 1819), which is in the public domain. Only the four nicknames come from the tale; every person and place is invented for this project.", "WorldType": "Town", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NoConclusionsText": "These facts and selected rules add no further conclusions. Try another fact or rule.", "Rounds": 3, "BigSchoolMinSize": 3, "BigSchoolIsOn": true, "BigSchoolStudentIsOn": true, "EmptyBuildingIsOn": true, "HasNoHomeStatedIsOn": false, "NotAParentIsOn": false, "ChildAtHomeIsOn": false, "StreetFriendsPlayIsOn": true, "StreetJugglerIsOn": true, "StreetSiblingFightsIsOn": true, "StreetFavoriteColorIsOn": true, "StreetAddressIsOn": true, "StreetStudentCapIsOn": true, "StreetGoToSchoolIsOn": true, "StreetBigSchoolIsOn": true, "StreetSchoolBusIsOn": true, "StreetEmptySchoolIsOn": true, "StreetSpeed": 2, "StreetNoteIsClosed": true, "ClockInstant": "2026-12-20T12:00:00Z", "ClockSetAt": "2026-12-20T12:00:00Z", "ClockIsRunning": true, "ClockSpeed": 1, "Name": "Bremen Musician Town", "CountOfStatedFacts": 40, "CountOfConclusions": 30, "CountOfViolations": 0, "IsConsistent": true, "CountOfPendingConclusions": 0, "IsComplete": true, "ConclusionsMessage": null, "CountOfFactsToAdd": 16, "HasFactsToAdd": true, "NextFactSortOrder": 9, "MaxActivationSeq": 56, "NextActivationSeq": 57, "MaxListedSortOrder": 56, "NextListedSortOrder": 57, "MaxSortOrder": 1257, "MaxHouseNumber": 16, "NextHouseNumber": 101, "NextCandidateSortOrder": 1258}
     ]
   },
   "Rules": {
@@ -399,9 +402,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"ClassDefinitionId": "BigSchool", "Label": "Big school", "Meaning": "A school that at least so many students attend; how many is the world's setting.", "IntersectionOf": "School", "OnProperty": "attends", "OnInverse": true, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "MinCountFrom": "Graphs.BigSchoolMinSize", "OnClass": "Student", "MaxCount": null, "IsClosedWorld": null, "CompareValue": null, "CompareOp": null, "CompareToValue": null, "NotIn": null, "SwitchField": "BigSchoolIsOn", "Badge": "big", "PickGroup": "school", "IsCarried": null, "SortOrder": 1, "Name": "BigSchool"},
       {"ClassDefinitionId": "BigSchoolStudent", "Label": "At a big school", "Meaning": "Somebody who attends a big school.", "IntersectionOf": null, "OnProperty": "attends", "OnInverse": null, "HasValue": null, "SomeValuesFrom": "BigSchool", "MinCount": null, "MinCountFrom": null, "OnClass": null, "MaxCount": null, "IsClosedWorld": null, "CompareValue": null, "CompareOp": null, "CompareToValue": null, "NotIn": null, "SwitchField": "BigSchoolStudentIsOn", "Badge": "bus", "PickGroup": "school", "IsCarried": null, "SortOrder": 2, "Name": "BigSchoolStudent"},
       {"ClassDefinitionId": "EmptyBuilding", "Label": "Empty building", "Meaning": "A building nobody attends, as far as the world's facts say. A school is a building.", "IntersectionOf": "Building", "OnProperty": "attends", "OnInverse": true, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "MinCountFrom": null, "OnClass": null, "MaxCount": 0, "IsClosedWorld": true, "CompareValue": null, "CompareOp": null, "CompareToValue": null, "NotIn": null, "SwitchField": "EmptyBuildingIsOn", "Badge": "empty", "PickGroup": "school", "IsCarried": null, "SortOrder": 3, "Name": "EmptyBuilding"},
-      {"ClassDefinitionId": "HasNoHomeStated", "Label": "Has no home stated", "Meaning": "A person of whom no home is stated: counted over the facts in hand (closed world). Such a person lives where the one they make their home with states their home: their spouse, or (a child at home) a parent.", "IntersectionOf": "Person", "OnProperty": "hasHome", "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "MinCountFrom": null, "OnClass": null, "MaxCount": 0, "IsClosedWorld": true, "CompareValue": null, "CompareOp": null, "CompareToValue": null, "NotIn": null, "SwitchField": null, "Badge": null, "PickGroup": "home", "IsCarried": null, "SortOrder": 4, "Name": "HasNoHomeStated"},
-      {"ClassDefinitionId": "NotAParent", "Label": "Not a parent", "Meaning": "A person who is nobody's parent, as far as the facts in hand say (closed world): a child who has a family of their own lives with it, not with their own parents.", "IntersectionOf": "Person", "OnProperty": "isParentOf", "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "MinCountFrom": null, "OnClass": null, "MaxCount": 0, "IsClosedWorld": true, "CompareValue": null, "CompareOp": null, "CompareToValue": null, "NotIn": null, "SwitchField": null, "Badge": null, "PickGroup": "home", "IsCarried": null, "SortOrder": 5, "Name": "NotAParent"},
-      {"ClassDefinitionId": "ChildAtHome", "Label": "Child at home", "Meaning": "A person with no home stated who is nobody's parent (closed world): they live at the home of each of their parents.", "IntersectionOf": "HasNoHomeStated, NotAParent", "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "MinCountFrom": null, "OnClass": null, "MaxCount": null, "IsClosedWorld": true, "CompareValue": null, "CompareOp": null, "CompareToValue": null, "NotIn": null, "SwitchField": null, "Badge": null, "PickGroup": "home", "IsCarried": null, "SortOrder": 6, "Name": "ChildAtHome"},
+      {"ClassDefinitionId": "HasNoHomeStated", "Label": "Has no home stated", "Meaning": "A person of whom no home is stated: counted over the facts in hand (closed world). Such a person lives where the one they make their home with states their home: their spouse, or (a child at home) a parent.", "IntersectionOf": "Person", "OnProperty": "hasHome", "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "MinCountFrom": null, "OnClass": null, "MaxCount": 0, "IsClosedWorld": true, "CompareValue": null, "CompareOp": null, "CompareToValue": null, "NotIn": null, "SwitchField": "HasNoHomeStatedIsOn", "Badge": null, "PickGroup": "home", "IsCarried": null, "SortOrder": 4, "Name": "HasNoHomeStated"},
+      {"ClassDefinitionId": "NotAParent", "Label": "Not a parent", "Meaning": "A person who is nobody's parent, as far as the facts in hand say (closed world): a child who has a family of their own lives with it, not with their own parents.", "IntersectionOf": "Person", "OnProperty": "isParentOf", "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "MinCountFrom": null, "OnClass": null, "MaxCount": 0, "IsClosedWorld": true, "CompareValue": null, "CompareOp": null, "CompareToValue": null, "NotIn": null, "SwitchField": "NotAParentIsOn", "Badge": null, "PickGroup": "home", "IsCarried": null, "SortOrder": 5, "Name": "NotAParent"},
+      {"ClassDefinitionId": "ChildAtHome", "Label": "Child at home", "Meaning": "A person with no home stated who is nobody's parent (closed world): they live at the home of each of their parents.", "IntersectionOf": "HasNoHomeStated, NotAParent", "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "MinCountFrom": null, "OnClass": null, "MaxCount": null, "IsClosedWorld": true, "CompareValue": null, "CompareOp": null, "CompareToValue": null, "NotIn": null, "SwitchField": "ChildAtHomeIsOn", "Badge": null, "PickGroup": "home", "IsCarried": null, "SortOrder": 6, "Name": "ChildAtHome"},
       {"ClassDefinitionId": "Juggles", "Label": "Juggler", "Meaning": "Somebody of whom is juggler is stated true: they juggle beside the park in the afternoon.", "IntersectionOf": null, "OnProperty": "isJuggler", "OnInverse": null, "HasValue": "true", "SomeValuesFrom": null, "MinCount": null, "MinCountFrom": null, "OnClass": null, "MaxCount": null, "IsClosedWorld": null, "CompareValue": null, "CompareOp": null, "CompareToValue": null, "NotIn": null, "SwitchField": null, "Badge": null, "PickGroup": "person", "IsCarried": null, "SortOrder": 7, "Name": "Juggles"}
     ]
   },
@@ -506,7 +509,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "ParentUnit", "datatype": "integer", "type": "calculated", "nullable": false, "Description": "Order 16. 1 for a holding parent link.", "formula": "=IF(AND({{Holds}}, {{Property}} = \"isParentOf\"), 1, 0)"},
       {"name": "GrandparentUnit", "datatype": "integer", "type": "calculated", "nullable": false, "Description": "Order 16. 1 for a holding grandparent link.", "formula": "=IF(AND({{Holds}}, {{Property}} = \"isGrandparentOf\"), 1, 0)"},
       {"name": "PlaceUnit", "datatype": "integer", "type": "calculated", "nullable": false, "Description": "Order 16. 1 for a holding attends link.", "formula": "=IF(AND({{Holds}}, {{Property}} = \"attends\"), 1, 0)"},
-      {"name": "HouseNumberValue", "datatype": "integer", "type": "calculated", "nullable": false, "Description": "The number this fact states of a house, when it is a house's number in effect (has the house number), else 0: what the world's next house number is worked out from. (The value is the fact's text, read as the whole number the field is: rulebook-to-typescript translates no VALUE.)", "formula": "=IF(AND({{Property}} = \"houseNumber\", {{InEffectUnit}} = 1), {{ObjectValue}}, 0)"},
+      {"name": "HouseNumberValue", "datatype": "integer", "type": "calculated", "nullable": false, "Description": "The number this fact states of a house, when it is a house's number in effect (has the house number), else 0: what the world's next house number is worked out from. (VALUE reads the fact's text as its number, on every engine: rulebook-to-typescript translates it since 2026-12-25, and the OWL rules compute nothing for a text read as a number without it.)", "formula": "=IF(AND({{Property}} = \"houseNumber\", {{InEffectUnit}} = 1), VALUE({{ObjectValue}}), 0)"},
       {"name": "FirstRoundOneOrderKey", "datatype": "number", "type": "aggregation", "nullable": false, "Description": "Order 7. Order key of the first one-premise rule application that concludes this fact from a stated fact, in the first round.", "formula": "=MINIFS(Firings!{{RoundOneOrderKey}}, Firings!{{Target}}, {{StatementId}}, Firings!{{RoundOneSingleFiredUnit}}, 1)"},
       {"name": "SnapPosition", "datatype": "number", "type": "calculated", "nullable": false, "Description": "Order 17. Where the page's reasoner meets this fact as a premise: a stated fact at its list position; a fact a one-premise rule concluded from a stated fact after every stated fact, in the order it was concluded (her page's order); any other conclusion after those, by its round.", "formula": "=IF({{IsInEffect}}, {{SortOrder}}, IF({{FirstRoundOneOrderKey}} > 0, 100000 + {{FirstRoundOneOrderKey}}, IF({{Holds}}, ({{ConcludedRound}} * 1000000) + {{SortOrder}}, 0)))"},
       {"name": "FirstFiredOrderKey", "datatype": "number", "type": "aggregation", "nullable": false, "Description": "Order 20. Order key of the first rule application that concludes this fact, in the page reasoner's order.", "formula": "=MINIFS(Firings!{{OrderKey}}, Firings!{{Target}}, {{StatementId}}, Firings!{{FiredUnit}}, 1)"},
@@ -6682,6 +6685,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"WorldTextId": "workflow-mark-done", "Text": "Mark {step} done", "Name": "workflow-mark-done"},
       {"WorldTextId": "workflow-mark-undone", "Text": "Mark {step} not done", "Name": "workflow-mark-undone"},
       {"WorldTextId": "workflow-minutes-chip", "Text": "{minutes} min", "Name": "workflow-minutes-chip"},
+      {"WorldTextId": "workflow-running-over", "Text": "running {late} min over its estimate", "Name": "workflow-running-over"},
+      {"WorldTextId": "workflow-behind-plan", "Text": "({behind} min behind its plan)", "Name": "workflow-behind-plan"},
+      {"WorldTextId": "workflow-running-note", "Text": "{step} is {late} minutes past its {planned} and still running.", "Name": "workflow-running-note"},
       {"WorldTextId": "workflow-took", "Text": "took {took} min, {over} over its estimate", "Name": "workflow-took"},
       {"WorldTextId": "workflow-expected-start", "Text": "expected to start at {time}", "Name": "workflow-expected-start"},
       {"WorldTextId": "workflow-over", "Text": "{step} took {took} minutes, {over} more than its {planned}.", "Name": "workflow-over"},
@@ -10395,7 +10401,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HouseNumberValue",
         "kind": "formula",
-        "rule": "The statement's house number value is determined by the following priority:\n1. the object value, if all of the following hold: the property is “houseNumber” and the in effect unit is 1;\n2. in all other cases, 0.",
+        "rule": "The statement's house number value is determined by the following priority:\n1. the object value interpreted as a number, if all of the following hold: the property is “houseNumber” and the in effect unit is 1;\n2. in all other cases, 0.",
         "mechanical": false,
         "refs": [
           {
@@ -10419,7 +10425,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           "headline": "The statement's house number value is determined by the following priority:",
           "cases": [
             {
-              "value": "the object value",
+              "value": "the object value interpreted as a number",
               "when": {
                 "kind": "all",
                 "children": [
@@ -15673,7 +15679,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HouseNumberValue",
         "kind": "formula",
-        "rule": "حقل «house number value» في سجل «statement» يتحدد وفق ترتيب الأولوية الآتي:\n1. حقل «object value»، إذا تحقق أنّ جميع الشروط الآتية متحققة: حقل «property» يساوي «houseNumber» وحقل «in effect unit» يساوي 1؛\n2. 0، في سائر الحالات.",
+        "rule": "حقل «house number value» في سجل «statement» يتحدد وفق ترتيب الأولوية الآتي:\n1. حقل «object value» محوّلًا إلى عدد، إذا تحقق أنّ جميع الشروط الآتية متحققة: حقل «property» يساوي «houseNumber» وحقل «in effect unit» يساوي 1؛\n2. 0، في سائر الحالات.",
         "mechanical": false,
         "refs": [
           {
@@ -15697,7 +15703,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           "headline": "حقل «house number value» في سجل «statement» يتحدد وفق ترتيب الأولوية الآتي:",
           "cases": [
             {
-              "value": "حقل «object value»",
+              "value": "حقل «object value» محوّلًا إلى عدد",
               "when": {
                 "kind": "all",
                 "children": [
@@ -15719,7 +15725,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           ],
           "children": null
         },
-        "plain": "إذا تحقق أنّ property هو \"houseNumber\" وin effect unit يساوي 1 فالناتج object value، وإلا فالناتج 0"
+        "plain": "إذا تحقق أنّ property هو \"houseNumber\" وin effect unit يساوي 1 فالناتج value(object value)، وإلا فالناتج 0"
       },
       "Statements.FirstRoundOneOrderKey": {
         "table": "Statements",
@@ -21044,7 +21050,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HouseNumberValue",
         "kind": "formula",
-        "rule": "Das Feld „House Number Value“ des Statement wird nach folgender Priorität bestimmt:\n1. die Object Value, wenn alles Folgende gilt: der Property „houseNumber“ ist und der In Effect Unit 1 ist;\n2. andernfalls 0.",
+        "rule": "Das Feld „House Number Value“ des Statement wird nach folgender Priorität bestimmt:\n1. die Object Value als Zahl interpretiert, wenn alles Folgende gilt: der Property „houseNumber“ ist und der In Effect Unit 1 ist;\n2. andernfalls 0.",
         "mechanical": false,
         "refs": [
           {
@@ -21068,7 +21074,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           "headline": "Das Feld „House Number Value“ des Statement wird nach folgender Priorität bestimmt:",
           "cases": [
             {
-              "value": "die Object Value",
+              "value": "die Object Value als Zahl interpretiert",
               "when": {
                 "kind": "all",
                 "children": [
@@ -21090,7 +21096,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           ],
           "children": null
         },
-        "plain": "Wenn Property ist \"houseNumber\" und In Effect Unit gleich 1 ist, dann Object Value, andernfalls 0"
+        "plain": "Wenn Property ist \"houseNumber\" und In Effect Unit gleich 1 ist, dann value(Object Value), andernfalls 0"
       },
       "Statements.FirstRoundOneOrderKey": {
         "table": "Statements",
@@ -26415,7 +26421,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HouseNumberValue",
         "kind": "formula",
-        "rule": "El campo «house number value» del statement se determina según la siguiente prioridad:\n1. el object value, si se cumple todo lo siguiente: el property es «houseNumber» y el in effect unit es 1;\n2. en todos los demás casos, 0.",
+        "rule": "El campo «house number value» del statement se determina según la siguiente prioridad:\n1. el object value interpretado como número, si se cumple todo lo siguiente: el property es «houseNumber» y el in effect unit es 1;\n2. en todos los demás casos, 0.",
         "mechanical": false,
         "refs": [
           {
@@ -26439,7 +26445,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           "headline": "El campo «house number value» del statement se determina según la siguiente prioridad:",
           "cases": [
             {
-              "value": "el object value",
+              "value": "el object value interpretado como número",
               "when": {
                 "kind": "all",
                 "children": [
@@ -26461,7 +26467,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           ],
           "children": null
         },
-        "plain": "Si property es \"houseNumber\" y in effect unit es igual a 1, entonces object value, de lo contrario 0"
+        "plain": "Si property es \"houseNumber\" y in effect unit es igual a 1, entonces value(object value), de lo contrario 0"
       },
       "Statements.FirstRoundOneOrderKey": {
         "table": "Statements",
@@ -31786,7 +31792,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HouseNumberValue",
         "kind": "formula",
-        "rule": "Le champ « house number value » du statement est déterminé selon la priorité suivante :\n1. l'object value, si tout ce qui suit est vrai : le property est « houseNumber » et l'in effect unit est 1 ;\n2. dans tous les autres cas, 0.",
+        "rule": "Le champ « house number value » du statement est déterminé selon la priorité suivante :\n1. l'object value interprété comme un nombre, si tout ce qui suit est vrai : le property est « houseNumber » et l'in effect unit est 1 ;\n2. dans tous les autres cas, 0.",
         "mechanical": false,
         "refs": [
           {
@@ -31810,7 +31816,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           "headline": "Le champ « house number value » du statement est déterminé selon la priorité suivante :",
           "cases": [
             {
-              "value": "l'object value",
+              "value": "l'object value interprété comme un nombre",
               "when": {
                 "kind": "all",
                 "children": [
@@ -31832,7 +31838,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           ],
           "children": null
         },
-        "plain": "Si property est \"houseNumber\" et in effect unit est égal à 1, alors object value, sinon 0"
+        "plain": "Si property est \"houseNumber\" et in effect unit est égal à 1, alors value(object value), sinon 0"
       },
       "Statements.FirstRoundOneOrderKey": {
         "table": "Statements",
@@ -37157,7 +37163,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HouseNumberValue",
         "kind": "formula",
-        "rule": "Statement का “house number value” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:\n1. object value, यदि निम्नलिखित सभी सही हैं: property “houseNumber” है और in effect unit 1 है;\n2. अन्य सभी स्थितियों में, 0।",
+        "rule": "Statement का “house number value” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:\n1. object value, संख्या के रूप में पढ़ा गया, यदि निम्नलिखित सभी सही हैं: property “houseNumber” है और in effect unit 1 है;\n2. अन्य सभी स्थितियों में, 0।",
         "mechanical": false,
         "refs": [
           {
@@ -37181,7 +37187,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           "headline": "Statement का “house number value” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:",
           "cases": [
             {
-              "value": "object value",
+              "value": "object value, संख्या के रूप में पढ़ा गया",
               "when": {
                 "kind": "all",
                 "children": [
@@ -37203,7 +37209,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           ],
           "children": null
         },
-        "plain": "यदि property \"houseNumber\" है और in effect unit 1 के बराबर है, तो object value, अन्यथा 0"
+        "plain": "यदि property \"houseNumber\" है और in effect unit 1 के बराबर है, तो value(object value), अन्यथा 0"
       },
       "Statements.FirstRoundOneOrderKey": {
         "table": "Statements",
@@ -42528,7 +42534,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HouseNumberValue",
         "kind": "formula",
-        "rule": "Untuk setiap statement, house number value ditentukan menurut urutan prioritas berikut:\n1. object value, jika semua kondisi berikut terpenuhi: property adalah “houseNumber” dan in effect unit adalah 1;\n2. dalam semua kasus lainnya, 0.",
+        "rule": "Untuk setiap statement, house number value ditentukan menurut urutan prioritas berikut:\n1. object value yang ditafsirkan sebagai bilangan, jika semua kondisi berikut terpenuhi: property adalah “houseNumber” dan in effect unit adalah 1;\n2. dalam semua kasus lainnya, 0.",
         "mechanical": false,
         "refs": [
           {
@@ -42552,7 +42558,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           "headline": "Untuk setiap statement, house number value ditentukan menurut urutan prioritas berikut:",
           "cases": [
             {
-              "value": "object value",
+              "value": "object value yang ditafsirkan sebagai bilangan",
               "when": {
                 "kind": "all",
                 "children": [
@@ -42574,7 +42580,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           ],
           "children": null
         },
-        "plain": "Jika property adalah \"houseNumber\" dan in effect unit sama dengan 1 maka object value, selain itu 0"
+        "plain": "Jika property adalah \"houseNumber\" dan in effect unit sama dengan 1 maka value(object value), selain itu 0"
       },
       "Statements.FirstRoundOneOrderKey": {
         "table": "Statements",
@@ -47899,7 +47905,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HouseNumberValue",
         "kind": "formula",
-        "rule": "Il campo “house number value” del statement è determinato secondo la seguente priorità:\n1. l'object value, se vale tutto quanto segue: il property è «houseNumber» e l'in effect unit è 1;\n2. in tutti gli altri casi, 0.",
+        "rule": "Il campo “house number value” del statement è determinato secondo la seguente priorità:\n1. l'object value interpretato come numero, se vale tutto quanto segue: il property è «houseNumber» e l'in effect unit è 1;\n2. in tutti gli altri casi, 0.",
         "mechanical": false,
         "refs": [
           {
@@ -47923,7 +47929,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           "headline": "Il campo “house number value” del statement è determinato secondo la seguente priorità:",
           "cases": [
             {
-              "value": "l'object value",
+              "value": "l'object value interpretato come numero",
               "when": {
                 "kind": "all",
                 "children": [
@@ -47945,7 +47951,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           ],
           "children": null
         },
-        "plain": "Se property è \"houseNumber\" e in effect unit è uguale a 1, allora object value, altrimenti 0"
+        "plain": "Se property è \"houseNumber\" e in effect unit è uguale a 1, allora value(object value), altrimenti 0"
       },
       "Statements.FirstRoundOneOrderKey": {
         "table": "Statements",
@@ -53270,7 +53276,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HouseNumberValue",
         "kind": "formula",
-        "rule": "Statementの「house number value」は、次の優先順位で決まります:\n1. 次のすべてが成り立つ: property が 「houseNumber」 であるおよびin effect unit が 1 である場合は object value;\n2. それ以外の場合は 0。",
+        "rule": "Statementの「house number value」は、次の優先順位で決まります:\n1. 次のすべてが成り立つ: property が 「houseNumber」 であるおよびin effect unit が 1 である場合は object value を数値として解釈したもの;\n2. それ以外の場合は 0。",
         "mechanical": false,
         "refs": [
           {
@@ -53294,7 +53300,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           "headline": "Statementの「house number value」は、次の優先順位で決まります:",
           "cases": [
             {
-              "value": "object value",
+              "value": "object value を数値として解釈したもの",
               "when": {
                 "kind": "all",
                 "children": [
@@ -53316,7 +53322,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           ],
           "children": null
         },
-        "plain": "Property は \"houseNumber\"およびin effect unit が 1 と等しいなら object value、そうでなければ 0"
+        "plain": "Property は \"houseNumber\"およびin effect unit が 1 と等しいなら value(object value)、そうでなければ 0"
       },
       "Statements.FirstRoundOneOrderKey": {
         "table": "Statements",
@@ -58641,7 +58647,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HouseNumberValue",
         "kind": "formula",
-        "rule": "‘statement’ 레코드의 ‘house number value’ 값은 다음 우선순위에 따라 결정됩니다:\n1. 다음 모두에 해당하는 경우(‘property’ 값이 “houseNumber”인 경우 및 ‘in effect unit’ 값이 1인 경우): ‘object value’\n2. 그 밖의 경우: 0.",
+        "rule": "‘statement’ 레코드의 ‘house number value’ 값은 다음 우선순위에 따라 결정됩니다:\n1. 다음 모두에 해당하는 경우(‘property’ 값이 “houseNumber”인 경우 및 ‘in effect unit’ 값이 1인 경우): ‘object value’의 숫자 해석 결과\n2. 그 밖의 경우: 0.",
         "mechanical": false,
         "refs": [
           {
@@ -58665,7 +58671,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           "headline": "‘statement’ 레코드의 ‘house number value’ 값은 다음 우선순위에 따라 결정됩니다:",
           "cases": [
             {
-              "value": "‘object value’",
+              "value": "‘object value’의 숫자 해석 결과",
               "when": {
                 "kind": "all",
                 "children": [
@@ -58687,7 +58693,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           ],
           "children": null
         },
-        "plain": "조건(property 값이 \"houseNumber\"임 및 in effect unit 값이 1 값과 같음)이 성립하면 object value, 그렇지 않으면 0"
+        "plain": "조건(property 값이 \"houseNumber\"임 및 in effect unit 값이 1 값과 같음)이 성립하면 value(object value), 그렇지 않으면 0"
       },
       "Statements.FirstRoundOneOrderKey": {
         "table": "Statements",
@@ -64012,7 +64018,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HouseNumberValue",
         "kind": "formula",
-        "rule": "Het veld ‘house number value’ van het statement wordt bepaald volgens de volgende prioriteit:\n1. de object value, als al het volgende geldt: de property ‘houseNumber’ is en de in effect unit 1 is;\n2. in alle andere gevallen 0.",
+        "rule": "Het veld ‘house number value’ van het statement wordt bepaald volgens de volgende prioriteit:\n1. de object value geïnterpreteerd als getal, als al het volgende geldt: de property ‘houseNumber’ is en de in effect unit 1 is;\n2. in alle andere gevallen 0.",
         "mechanical": false,
         "refs": [
           {
@@ -64036,7 +64042,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           "headline": "Het veld ‘house number value’ van het statement wordt bepaald volgens de volgende prioriteit:",
           "cases": [
             {
-              "value": "de object value",
+              "value": "de object value geïnterpreteerd als getal",
               "when": {
                 "kind": "all",
                 "children": [
@@ -64058,7 +64064,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           ],
           "children": null
         },
-        "plain": "Als property is \"houseNumber\" en in effect unit is gelijk aan 1, dan object value, anders 0"
+        "plain": "Als property is \"houseNumber\" en in effect unit is gelijk aan 1, dan value(object value), anders 0"
       },
       "Statements.FirstRoundOneOrderKey": {
         "table": "Statements",
@@ -69383,7 +69389,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HouseNumberValue",
         "kind": "formula",
-        "rule": "O campo “house number value” do statement é determinado pela seguinte prioridade:\n1. o object value, se tudo o que segue é verdadeiro: o property é “houseNumber” e o in effect unit é 1;\n2. em todos os outros casos, 0.",
+        "rule": "O campo “house number value” do statement é determinado pela seguinte prioridade:\n1. o object value interpretado como número, se tudo o que segue é verdadeiro: o property é “houseNumber” e o in effect unit é 1;\n2. em todos os outros casos, 0.",
         "mechanical": false,
         "refs": [
           {
@@ -69407,7 +69413,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           "headline": "O campo “house number value” do statement é determinado pela seguinte prioridade:",
           "cases": [
             {
-              "value": "o object value",
+              "value": "o object value interpretado como número",
               "when": {
                 "kind": "all",
                 "children": [
@@ -69429,7 +69435,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           ],
           "children": null
         },
-        "plain": "Se property é \"houseNumber\" e in effect unit é igual a 1, então object value, caso contrário 0"
+        "plain": "Se property é \"houseNumber\" e in effect unit é igual a 1, então value(object value), caso contrário 0"
       },
       "Statements.FirstRoundOneOrderKey": {
         "table": "Statements",
@@ -74754,7 +74760,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HouseNumberValue",
         "kind": "formula",
-        "rule": "Поле «house number value» (Statement) определяется по следующему приоритету:\n1. object value, если выполняется всё следующее: property равно «houseNumber» и in effect unit равно 1;\n2. во всех остальных случаях — 0.",
+        "rule": "Поле «house number value» (Statement) определяется по следующему приоритету:\n1. object value как число, если выполняется всё следующее: property равно «houseNumber» и in effect unit равно 1;\n2. во всех остальных случаях — 0.",
         "mechanical": false,
         "refs": [
           {
@@ -74778,7 +74784,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           "headline": "Поле «house number value» (Statement) определяется по следующему приоритету:",
           "cases": [
             {
-              "value": "object value",
+              "value": "object value как число",
               "when": {
                 "kind": "all",
                 "children": [
@@ -74800,7 +74806,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           ],
           "children": null
         },
-        "plain": "Если property равно \"houseNumber\" и in effect unit равно 1, то object value, иначе 0"
+        "plain": "Если property равно \"houseNumber\" и in effect unit равно 1, то value(object value), иначе 0"
       },
       "Statements.FirstRoundOneOrderKey": {
         "table": "Statements",
@@ -80125,7 +80131,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HouseNumberValue",
         "kind": "formula",
-        "rule": "“statement” kaydının “house number value” alanı, aşağıdaki öncelik sırasına göre belirlenir:\n1. “property” alanı “houseNumber” değerine eşit ve “in effect unit” alanı 1 değerine eşit ise “object value” alanı;\n2. diğer tüm durumlarda 0.",
+        "rule": "“statement” kaydının “house number value” alanı, aşağıdaki öncelik sırasına göre belirlenir:\n1. “property” alanı “houseNumber” değerine eşit ve “in effect unit” alanı 1 değerine eşit ise sayı olarak yorumlanan “object value” alanı;\n2. diğer tüm durumlarda 0.",
         "mechanical": false,
         "refs": [
           {
@@ -80149,7 +80155,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           "headline": "“statement” kaydının “house number value” alanı, aşağıdaki öncelik sırasına göre belirlenir:",
           "cases": [
             {
-              "value": "“object value” alanı",
+              "value": "sayı olarak yorumlanan “object value” alanı",
               "when": {
                 "kind": "all",
                 "children": [
@@ -80171,7 +80177,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           ],
           "children": null
         },
-        "plain": "Property, \"houseNumber\" değerine eşit ve in effect unit, 1 değerine eşit ise object value, aksi takdirde 0"
+        "plain": "Property, \"houseNumber\" değerine eşit ve in effect unit, 1 değerine eşit ise value(object value), aksi takdirde 0"
       },
       "Statements.FirstRoundOneOrderKey": {
         "table": "Statements",
@@ -85496,7 +85502,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HouseNumberValue",
         "kind": "formula",
-        "rule": "Trường “house number value” của mỗi statement được xác định theo thứ tự ưu tiên sau:\n1. object value, nếu tất cả các điều kiện sau đều đúng: property là “houseNumber” và in effect unit là 1;\n2. trong mọi trường hợp còn lại, 0.",
+        "rule": "Trường “house number value” của mỗi statement được xác định theo thứ tự ưu tiên sau:\n1. object value được diễn giải thành số, nếu tất cả các điều kiện sau đều đúng: property là “houseNumber” và in effect unit là 1;\n2. trong mọi trường hợp còn lại, 0.",
         "mechanical": false,
         "refs": [
           {
@@ -85520,7 +85526,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           "headline": "Trường “house number value” của mỗi statement được xác định theo thứ tự ưu tiên sau:",
           "cases": [
             {
-              "value": "object value",
+              "value": "object value được diễn giải thành số",
               "when": {
                 "kind": "all",
                 "children": [
@@ -85542,7 +85548,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           ],
           "children": null
         },
-        "plain": "Nếu property là \"houseNumber\" và in effect unit bằng 1 thì object value, nếu không thì 0"
+        "plain": "Nếu property là \"houseNumber\" và in effect unit bằng 1 thì value(object value), nếu không thì 0"
       },
       "Statements.FirstRoundOneOrderKey": {
         "table": "Statements",
@@ -90867,7 +90873,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HouseNumberValue",
         "kind": "formula",
-        "rule": "Statement的“house number value”按以下优先级确定:\n1. 当以下全部成立:property为“houseNumber”且in effect unit为1时,取 object value;\n2. 其余情况取 0。",
+        "rule": "Statement的“house number value”按以下优先级确定:\n1. 当以下全部成立:property为“houseNumber”且in effect unit为1时,取 按数字解释的object value;\n2. 其余情况取 0。",
         "mechanical": false,
         "refs": [
           {
@@ -90891,7 +90897,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           "headline": "Statement的“house number value”按以下优先级确定:",
           "cases": [
             {
-              "value": "object value",
+              "value": "按数字解释的object value",
               "when": {
                 "kind": "all",
                 "children": [
@@ -90913,7 +90919,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           ],
           "children": null
         },
-        "plain": "若property为\"houseNumber\"且in effect unit等于1,则object value,否则0"
+        "plain": "若property为\"houseNumber\"且in effect unit等于1,则value(object value),否则0"
       },
       "Statements.FirstRoundOneOrderKey": {
         "table": "Statements",
@@ -93769,4 +93775,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Worlds": "world"
     }
   }
-}, stamp: "8abd781a436ad576" };
+}, stamp: "f0674f6b315ca389" };

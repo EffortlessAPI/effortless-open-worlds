@@ -90,8 +90,8 @@ A world can be built on the street from nothing, without leaving it:
 - **Drop one person on another** and the street asks what the first is to the second, offering the kinds of link
   the world keeps. **Drag anybody onto a school or another building** and they attend it. **Drag somebody onto
   another house** and the street asks what is true there: that it is their home, or that they are the spouse of
-  somebody who lives there. **Drag somebody out of their house** and it offers the facts that put them there (their
-  home, a spouse), to take back. **Drag somebody onto the empty lot** and they have a new home there.
+  somebody who lives there. **Drag somebody out of a house they share with their spouse** and it offers the facts that
+  put them there (their home, the marriage), to take back; anybody else dropped on bare ground is set aside. **Drag somebody onto the empty lot** and they have a new home there.
 - **The gear** has two parts. The first switches what the street draws, and sets how many students make a school
   big. The second is what the world keeps: each kind of fact, each rule and each class the world works out, grouped as
   the world groups them. Ticking a kind of fact brings the rule it cannot do without (a child link brings Inverse),

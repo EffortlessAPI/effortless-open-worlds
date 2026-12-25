@@ -489,6 +489,12 @@ effortless-open-worlds:changeNumber a owl:DatatypeProperty ;
     rdfs:label "ChangeNumber" ;
     rdfs:comment "The number of the change this row is part of. One change by the reader (a row removed, a triple stated, a file taken in) may touch many rows, and Undo and Redo take it back or forward as one." .
 
+effortless-open-worlds:childAtHomeIsOn a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds:Graphs ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "ChildAtHomeIsOn" ;
+    rdfs:comment "Whether the pages show who is of the class \"Child at home\" (the ClassDefinitions row names this field as its SwitchField). A stored value of the one world row, so it is part of a version. No rule reads it: the class is worked out whatever it says, and where people live follows from it; off (as a world starts), the cards and the lists of what is defined do not list it." .
+
 effortless-open-worlds:chipLabel a owl:DatatypeProperty ;
     rdfs:domain effortless-open-worlds:Stops ;
     rdfs:range xsd:string ;
@@ -1216,6 +1222,12 @@ effortless-open-worlds:hasFactsToAdd a owl:DatatypeProperty ;
     rdfs:label "HasFactsToAdd" ;
     rdfs:comment "Order 6. True while some listed fact can still be added." .
 
+effortless-open-worlds:hasNoHomeStatedIsOn a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds:Graphs ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "HasNoHomeStatedIsOn" ;
+    rdfs:comment "Whether the pages show who is of the class \"Has no home stated\" (the ClassDefinitions row names this field as its SwitchField). A stored value of the one world row, so it is part of a version. No rule reads it: the class is worked out whatever it says, and where people live follows from it; off (as a world starts), the cards and the lists of what is defined do not list it." .
+
 effortless-open-worlds:hasOneCurrentValue a owl:DatatypeProperty ;
     rdfs:domain effortless-open-worlds:Properties ;
     rdfs:range xsd:boolean ;
@@ -1280,7 +1292,7 @@ effortless-open-worlds:houseNumberValue a owl:DatatypeProperty ;
     rdfs:domain effortless-open-worlds:Statements ;
     rdfs:range xsd:integer ;
     rdfs:label "HouseNumberValue" ;
-    rdfs:comment "The number this fact states of a house, when it is a house's number in effect (has the house number), else 0: what the world's next house number is worked out from. (The value is the fact's text, read as the whole number the field is: rulebook-to-typescript translates no VALUE.)" .
+    rdfs:comment "The number this fact states of a house, when it is a house's number in effect (has the house number), else 0: what the world's next house number is worked out from. (VALUE reads the fact's text as its number, on every engine: rulebook-to-typescript translates it since 2026-12-25, and the OWL rules compute nothing for a text read as a number without it.)" .
 
 effortless-open-worlds:href a owl:DatatypeProperty ;
     rdfs:domain effortless-open-worlds:RulebookTools ;
@@ -1793,6 +1805,12 @@ effortless-open-worlds:nodeLayoutId a owl:DatatypeProperty ;
     rdfs:range xsd:string ;
     rdfs:label "NodeLayoutId" ;
     rdfs:comment "Key: layout:node." .
+
+effortless-open-worlds:notAParentIsOn a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds:Graphs ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "NotAParentIsOn" ;
+    rdfs:comment "Whether the pages show who is of the class \"Not a parent\" (the ClassDefinitions row names this field as its SwitchField). A stored value of the one world row, so it is part of a version. No rule reads it: the class is worked out whatever it says, and where people live follows from it; off (as a world starts), the cards and the lists of what is defined do not list it." .
 
 effortless-open-worlds:notIn a owl:DatatypeProperty ;
     rdfs:domain effortless-open-worlds:ClassDefinitions ;
@@ -3259,6 +3277,7 @@ effortless-open-worlds:HasNoHomeStated a owl:NamedIndividual , effortless-open-w
     effortless-open-worlds:onProperty effortless-open-worlds:hasHome ;
     effortless-open-worlds:maxCount 0 ;
     effortless-open-worlds:isClosedWorld true ;
+    effortless-open-worlds:switchField "HasNoHomeStatedIsOn" ;
     effortless-open-worlds:pickGroup "home" ;
     effortless-open-worlds:sortOrder 4 .
 
@@ -3271,6 +3290,7 @@ effortless-open-worlds:NotAParent a owl:NamedIndividual , effortless-open-worlds
     effortless-open-worlds:onProperty effortless-open-worlds:isParentOf ;
     effortless-open-worlds:maxCount 0 ;
     effortless-open-worlds:isClosedWorld true ;
+    effortless-open-worlds:switchField "NotAParentIsOn" ;
     effortless-open-worlds:pickGroup "home" ;
     effortless-open-worlds:sortOrder 5 .
 
@@ -3281,6 +3301,7 @@ effortless-open-worlds:ChildAtHome a owl:NamedIndividual , effortless-open-world
     effortless-open-worlds:meaning "A person with no home stated who is nobody's parent (closed world): they live at the home of each of their parents." ;
     effortless-open-worlds:intersectionOf "HasNoHomeStated, NotAParent" ;
     effortless-open-worlds:isClosedWorld true ;
+    effortless-open-worlds:switchField "ChildAtHomeIsOn" ;
     effortless-open-worlds:pickGroup "home" ;
     effortless-open-worlds:sortOrder 6 .
 
@@ -35794,6 +35815,9 @@ effortless-open-worlds:world a owl:NamedIndividual , effortless-open-worlds:Grap
     effortless-open-worlds:bigSchoolIsOn true ;
     effortless-open-worlds:bigSchoolStudentIsOn true ;
     effortless-open-worlds:emptyBuildingIsOn true ;
+    effortless-open-worlds:hasNoHomeStatedIsOn false ;
+    effortless-open-worlds:notAParentIsOn false ;
+    effortless-open-worlds:childAtHomeIsOn false ;
     effortless-open-worlds:streetFriendsPlayIsOn true ;
     effortless-open-worlds:streetJugglerIsOn true ;
     effortless-open-worlds:streetSiblingFightsIsOn true ;
@@ -60139,6 +60163,21 @@ effortless-open-worlds:workflow-minutes-chip a owl:NamedIndividual , effortless-
     erb:key "workflow-minutes-chip" ;
     effortless-open-worlds:worldTextId "workflow-minutes-chip" ;
     effortless-open-worlds:text "{minutes} min" .
+
+effortless-open-worlds:workflow-running-over a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
+    erb:key "workflow-running-over" ;
+    effortless-open-worlds:worldTextId "workflow-running-over" ;
+    effortless-open-worlds:text "running {late} min over its estimate" .
+
+effortless-open-worlds:workflow-behind-plan a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
+    erb:key "workflow-behind-plan" ;
+    effortless-open-worlds:worldTextId "workflow-behind-plan" ;
+    effortless-open-worlds:text "({behind} min behind its plan)" .
+
+effortless-open-worlds:workflow-running-note a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
+    erb:key "workflow-running-note" ;
+    effortless-open-worlds:worldTextId "workflow-running-note" ;
+    effortless-open-worlds:text "{step} is {late} minutes past its {planned} and still running." .
 
 effortless-open-worlds:workflow-took a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "workflow-took" ;

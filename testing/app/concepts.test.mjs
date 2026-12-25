@@ -124,7 +124,9 @@ for (const engine of ['typescript', 'postgres', 'owl']) {
       r = await edit(
         { op: 'addProperty', name: 'isRelativeOf', label: 'is relative of' },
         { op: 'patch', table: 'ERBTables', key: 'isCousinOf', values: { SubPropertyOf: 'isRelativeOf' } },
-        { op: 'patch', table: 'ERBTables', key: 'isRelativeOf', values: { IsTransitive: true } },
+        // (said of people: the tests' world has three homes since 2026-12-25, and a kind with no domain could join a home too, so the world
+        // would be past the size it is reasoned step by step at, and this page's conclusions would be the tables' alone)
+        { op: 'patch', table: 'ERBTables', key: 'isRelativeOf', values: { IsTransitive: true, DomainClass: 'Person', RangeClass: 'Person' } },
         { op: 'insert', table: 'isRelativeOf', values: { Subject: 'Tessa', Object: 'Liam' } });
       assert.deepEqual([row(r, 'ERBTables', 'isCousinOf').SubPropertyOf, row(r, 'ERBTables', 'isRelativeOf').IsTransitive], ['isRelativeOf', true]);
       await api('POST', '/api/rules/subproperty/switch', { on: true });

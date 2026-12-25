@@ -97,6 +97,7 @@ effortless-open-worlds:HasNoHomeStated a effortless-open-worlds:ClassDefinitions
     effortless-open-worlds:onProperty effortless-open-worlds:hasHome ;
     effortless-open-worlds:maxCount 0 ;
     effortless-open-worlds:isClosedWorld true ;
+    effortless-open-worlds:switchField "HasNoHomeStatedIsOn" ;
     effortless-open-worlds:pickGroup "home" ;
     effortless-open-worlds:sortOrder 4 .
 
@@ -109,6 +110,7 @@ effortless-open-worlds:NotAParent a effortless-open-worlds:ClassDefinitions ;
     effortless-open-worlds:onProperty effortless-open-worlds:isParentOf ;
     effortless-open-worlds:maxCount 0 ;
     effortless-open-worlds:isClosedWorld true ;
+    effortless-open-worlds:switchField "NotAParentIsOn" ;
     effortless-open-worlds:pickGroup "home" ;
     effortless-open-worlds:sortOrder 5 .
 
@@ -119,6 +121,7 @@ effortless-open-worlds:ChildAtHome a effortless-open-worlds:ClassDefinitions ;
     effortless-open-worlds:meaning "A person with no home stated who is nobody's parent (closed world): they live at the home of each of their parents." ;
     effortless-open-worlds:intersectionOf "HasNoHomeStated, NotAParent" ;
     effortless-open-worlds:isClosedWorld true ;
+    effortless-open-worlds:switchField "ChildAtHomeIsOn" ;
     effortless-open-worlds:pickGroup "home" ;
     effortless-open-worlds:sortOrder 6 .
 
@@ -32632,6 +32635,9 @@ effortless-open-worlds:world a effortless-open-worlds:Graphs ;
     effortless-open-worlds:bigSchoolIsOn true ;
     effortless-open-worlds:bigSchoolStudentIsOn true ;
     effortless-open-worlds:emptyBuildingIsOn true ;
+    effortless-open-worlds:hasNoHomeStatedIsOn false ;
+    effortless-open-worlds:notAParentIsOn false ;
+    effortless-open-worlds:childAtHomeIsOn false ;
     effortless-open-worlds:streetFriendsPlayIsOn true ;
     effortless-open-worlds:streetJugglerIsOn true ;
     effortless-open-worlds:streetSiblingFightsIsOn true ;
@@ -56985,6 +56991,21 @@ effortless-open-worlds:workflow-minutes-chip a effortless-open-worlds:WorldTexts
     erb:key "workflow-minutes-chip" ;
     effortless-open-worlds:worldTextId "workflow-minutes-chip" ;
     effortless-open-worlds:text "{minutes} min" .
+
+effortless-open-worlds:workflow-running-over a effortless-open-worlds:WorldTexts ;
+    erb:key "workflow-running-over" ;
+    effortless-open-worlds:worldTextId "workflow-running-over" ;
+    effortless-open-worlds:text "running {late} min over its estimate" .
+
+effortless-open-worlds:workflow-behind-plan a effortless-open-worlds:WorldTexts ;
+    erb:key "workflow-behind-plan" ;
+    effortless-open-worlds:worldTextId "workflow-behind-plan" ;
+    effortless-open-worlds:text "({behind} min behind its plan)" .
+
+effortless-open-worlds:workflow-running-note a effortless-open-worlds:WorldTexts ;
+    erb:key "workflow-running-note" ;
+    effortless-open-worlds:worldTextId "workflow-running-note" ;
+    effortless-open-worlds:text "{step} is {late} minutes past its {planned} and still running." .
 
 effortless-open-worlds:workflow-took a effortless-open-worlds:WorldTexts ;
     erb:key "workflow-took" ;
