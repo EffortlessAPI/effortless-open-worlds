@@ -80,8 +80,12 @@ its own (the **+** of the row of views: HermiT validator).
 - **A contradiction** is red, in the middle and on the door of the other thing in it. HermiT reads such a world as
   inconsistent and gives no list, so it is asked a second time without the axioms that only forbid, and then vouches
   for everything the rules still conclude. The same second asking answers for a world outside OWL 2 DL.
-- **It is an editor**: a cross takes a stated line back, a blank is a place to state a fact, a value is typed where
-  it stands, and the pencil opens the thing's card. Each change is followed by the same check.
+- **It is an editor**: a cross takes a stated line back, a ring puts a concluded line on record, a blank is a place
+  to state a fact, a value is typed where it stands, and the pencil opens the thing's card. Each change is followed
+  by the same check.
+- **The world's competency questions about the thing** stand right under it, each with four answers: this world's,
+  HermiT's, and a closed world's before and after the rules have run. This world never says no (a fact holds or is
+  not known); HermiT says "does not hold" when stating the fact would contradict what is on record.
 - **The engine is a switch at its top**: the point of view is worked out again on the engine picked.
 
 Only the lines of the thing in the middle are checked, and the header says how many lines that is. HermiT is asked

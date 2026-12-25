@@ -121,14 +121,35 @@ very first check of a world on a machine also waits for each engine to make its 
 catalog writes it under `.run/tables-engine/`). The competency questions cost one more asking of HermiT, and one for each question
 it does not already entail (Clara's two: 1.4 s).
 
+### Measured again in a browser (this machine, 2026-12-25): what a person waits
+
+From the address to a settled seal, a walk through to the next thing's settled seal (0.43 s of it is the picture travelling), and Check again, in
+headless Chrome at 1920 by 1080, on TypeScript / Postgres / the OWL rules.
+
+| World | Things | Open, to a settled seal | A walk | Check again | Of which HermiT |
+|---|---|---|---|---|---|
+| The Linden Family | 14 | 1.1 s / 0.8 s / 0.7 s | 0.1 s | 0.7 to 0.9 s | 0.7 to 0.9 s |
+| The Corner Kitchen | 12 | 0.5 s / 0.5 s / 0.5 s | 0.5 s | 0.75 s | 0.7 s |
+| The Family Fair (its clock runs) | 15 | 1.1 s / 1.5 s / 1.6 s | 0.3 to 0.7 s | 0.9 s | 0.8 to 0.9 s |
+| Four Generations | 54 | 0.6 s / 1.0 s / 0.8 s | 0.2 to 0.5 s | 0.65 to 0.75 s | 0.65 s |
+| The Administration world | 104 | 0.8 s / 1.3 s / 1.6 s | 1.0 to 1.15 s | 0.95 s | 0.9 s |
+
+- **The first check of a world after the app starts** waits for each engine to make its part for that world's fields: 2 to 7 s for most, 11 s for the
+  Administration world and 19 s for the Family Fair. It happens once for a run of the app. After three seconds the page says what it is doing.
+- **After a change** the line is on the page when the edit answers (what is on record with its mark, a contradiction with its red), and the seal
+  follows when HermiT has answered: 0.7 to 1.0 s, about 1.3 s for a world with a contradiction (HermiT is asked twice). HermiT is a new process at
+  each asking; that start is most of the second.
+- **A walk in the Administration world** is two askings of the world's whole answer (the point of view, then the check), each 0.3 to 0.5 s there.
+
 ## Why the check reads the tables (found on the way)
 
 `POST /api/owl/check` holds HermiT against the STORED rulebook's own engine while a world is small enough to reason step by step (12
 individuals), and that engine concludes nothing for a kind of fact a world brings (it has no candidate rows). On the Corner Kitchen it
-says "HermiT and this page differ on 18 facts", and on the Valley Line "47 more that may follow" from self links, all of them facts the
+said "HermiT and this page differ on 18 facts", and on the Valley Line "47 more that may follow" from self links, all of them facts the
 world's tables do conclude and every page shows. The validator compares HermiT with what the pages show, the tables, for a world of
 any size (`owl.reading`): the Kitchen agrees, and the Valley Line differs by its six self links and the two facts that follow from
-them. The old route is left as it is for the test that holds the rounds (`owl-reasoner.test.mjs`); no page asks it any more.
+them. Since 2026-12-25 the old route reads the tables too for a world that brings a kind of link of its own (`bringsKinds` in
+`app/lib/owl.mjs`); a world of the platform's own kinds is still held to its rounds (`owl-reasoner.test.mjs`). No page asks it any more.
 
 ## Words, the catalog, and what the app does not decide
 
