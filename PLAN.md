@@ -44,14 +44,19 @@ A line leaves this file when it is committed, pushed and green in `testing/test-
 - **Scale past 1,025 individuals in one ancestor line**: at 2,049 Postgres and the OWL rules take half a minute
   (`docs/checks.md`, Scale).
 
-## The HermiT validator (owner, 2026-12-24; the design is `notes/the-validator.md`)
+## The HermiT validator (owner, 2026-12-24; built: `notes/the-validator.md`)
 
-A visualizer that walks the world in the first person, every line with who vouches for it; the header's Ask HermiT opens it on every page.
-Being built to the note. Open until it is committed, pushed and green:
+Built, pushed and green (`validator-answer`, `validator-page`, `hermit-anywhere`): the view, its server, the header's Ask HermiT as a window. Open:
 
-- the server's answer about one thing (`GET /api/validator`), HermiT's reading held against the tables, the second asking without the axioms that only forbid;
-- the page (`/validator/`), its catalog rows and its words; the header's Ask HermiT as a window over the page;
-- its tests, the docs (`docs/tour.md`, `docs/worlds.md`, the README), and screenshots looked at.
+- **The owner has not looked at it yet.** It is on this machine once the app is started again (Ask HermiT on any page, or the + of the row of views).
+- **HermiT could vouch for a class whose definition OWL can say** (Big school: a least number of links). Today every defined class is the engines' to
+  vouch for, because the file HermiT is asked about carries the rules that have a switch and no definition.
+- **A door cannot be dragged onto another** to state a link between two things that are not the middle: stating is the State a fact popup and the card.
+- **`POST /api/owl/check` still holds HermiT against the stored rulebook's own engine in a small world**, which concludes nothing for a kind of fact a
+  world brings (the Corner Kitchen: "differ on 18 facts"). No page asks it any more; `owl-reasoner.test.mjs` does, for the rounds.
+- **A published stage has not run it**: there HermiT is a Java process fetched on the first asking, and the engines' comparison needs each engine's part.
+- **A view's column name over 63 bytes** is cut short by Postgres (the hosted `rulebook-to-postgres` writes it whole): the app now finds the column by the
+  name as the database kept it (`cutShort` in `app/lib/engines.mjs`); the tool could shorten such a name itself, as it does a function's.
 
 ## Comparing two versions (owner, 2026-12-24; the design is `notes/comparing-versions.md`)
 
