@@ -42,6 +42,9 @@ h1, h2, h3 { font-family: 'Bricolage Grotesque', Figtree, system-ui, sans-serif;
 .x { flex: none; width: 20px; height: 20px; margin-left: 4px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--quiet); font: 700 15px/1 system-ui, sans-serif; cursor: pointer; opacity: .55; }
 .x:hover, .x:focus-visible { background: #fdeef0; color: var(--bad); opacity: 1; }
 
+/* (the page is a column: only the stage grows, and nothing above or below it is ever squeezed under its own content) */
+#top, #verdict, #message, #cast { flex: none; }
+
 /* ---- the top: the way here, the engine, the check */
 #top { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 10px 20px 4px; min-height: 52px; }
 html.has-world-bar #top { padding-right: 172px; }      /* (the world's bar, + ⚙ ?, has the top right corner: worldbar.css) */
@@ -55,7 +58,7 @@ button.crumb:hover { border-color: var(--engines); }
 #controls { display: flex; align-items: center; gap: 10px; font-size: 14px; }
 #engine-label { color: var(--quiet); }
 .seg { display: inline-flex; border: 1px solid #9fb2c6; border-radius: 10px; overflow: hidden; background: #fff; }
-.seg button { padding: 6px 14px; border: 0; border-left: 1px solid #c9d5e1; background: none; font-weight: 600; cursor: pointer; }
+.seg button { white-space: nowrap; padding: 6px 14px; border: 0; border-left: 1px solid #c9d5e1; background: none; font-weight: 600; cursor: pointer; }
 .seg button:first-child { border-left: 0; }
 .seg button[aria-pressed="true"] { background: var(--ink); color: #fff; }
 .seg button:disabled { opacity: .45; cursor: default; }
@@ -226,8 +229,11 @@ body[data-lit="hermit-only"] [data-line]:not([data-by="hermit-only"]), body[data
   :root { font-size: 15px; }
   #top { padding: 8px 12px 2px; }
   html.has-world-bar body > header#top { padding-right: 12px; padding-top: 58px; }
-  #controls { flex-wrap: wrap; }
+  #controls { flex-wrap: wrap; gap: 6px; }
   #engine-label { display: none; }
+  .seg button { padding: 6px 9px; }
+  .seg button:not([aria-pressed="true"]) small { display: none; }
+  #again { padding: 6px 10px; }
   #verdict { margin: 6px 10px 0; padding: 12px 14px; gap: 6px 12px; }
   .seal { width: 44px; height: 44px; font-size: 24px; }
   #headline { font-size: 21px; }
