@@ -63,6 +63,24 @@ note. Open until it is committed, pushed and green:
 - the page (`/compare/...` at home, Compare on the versions page), its words, a house dropped on a house offering Compare;
 - what a version says of itself, in its own world's words (`computeSays`, `changedSince`), a test first.
 
+## Found by a frame-by-frame review of five films of the app (2026-12-24), the app's to fix once
+
+From `series/29-open-world-shorts/REVIEW-second-cuts.md` in the videos repository; each is on screen in a film and no film can work round it.
+
+- **Times and durations as a person says them** in lists, cards and tags (5:30 PM, 10 minutes late), not as stored ("2026-12-21T17:30:00+00:00",
+  "seconds past its serving time -4800").
+- **The OWL text's header comment** tells the reader "Change the rulebook, not this file" in a tab whose button is Apply the text, and the tab
+  opens on it.
+- **A world's Turtle carries another world's classes** (the kitchen's file has `towns:BigSchool`), and every world's file has a `dcterms:source`
+  naming an outside writer's page (see "Nothing borrowed" in `CLAUDE.md`).
+- **The database grid** clips a cell it is showing ("almonds, a tre") and shows a fragment of a column beside the frozen one.
+- **The Kitchen**: when the manager is asked to call a driver, the van's sign shows no answer (the page texts `kitchen-call-ring` and
+  `kitchen-call-reply` exist); say what "asked" is meant to show and show it.
+- **The Street's header clock** does not agree with the day the street is drawing (8:54 PM in the header over a morning).
+- **A visualizer's own Stated list leaves out a kind of fact it does not draw** (the Kitchen: only the count goes up), so a fact just stated is
+  not in the list beside the picture.
+- **The Manager's desk says "On track"** for a dish whose supplier has no due time; in an open world it should say nothing until it is known.
+
 ## Asked of the owner, not answered
 
 - For a small world, what should "the default on Postgres" mean beyond what is there: today every picture reads the tables' answer on
