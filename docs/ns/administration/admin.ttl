@@ -19,8 +19,8 @@
     dcterms:description "Generated from a rulebook in the ontology form by the Effortless tool rulebook-to-ontology: every class, property, axiom and fact here is a row of that rulebook." ;
     dcterms:source <https://jessicatalisman.substack.com/p/what-is-an-ontology> ;
     rdfs:comment "Outside OWL 2 RL (inside OWL 2 DL): the chain of parentHome from ChildAtHome (owl:hasSelf); the chain of spouseHome from HasNoHomeStated (owl:hasSelf); the definition of admin:BigSchool (a minimum cardinality); the definition of admin:BigSchoolStudent (an existential, owl:someValuesFrom, in an equivalence)." ;
-    owl:versionIRI <https://effortlessapi.github.io/effortless-open-worlds/ns/administration/version/8d462e0db52ff665> ;
-    owl:versionInfo "8d462e0db52ff665" .
+    owl:versionIRI <https://effortlessapi.github.io/effortless-open-worlds/ns/administration/version/623239a4711b0e81> ;
+    owl:versionInfo "623239a4711b0e81" .
 
 dcterms:title a owl:AnnotationProperty .
 dcterms:description a owl:AnnotationProperty .
@@ -309,7 +309,7 @@ admin:BigSchoolStudent rdfs:comment "BigSchoolStudent is defined: a member is ex
 admin:Juggles owl:equivalentClass [ a owl:Restriction ; owl:onProperty admin:isJuggler ; owl:hasValue "true"^^xsd:boolean ] .
 admin:Juggles rdfs:comment "Juggles is defined: a member is exactly something that has isJuggler \"true\". Membership is concluded, never stated." .
 [] a owl:AllDifferent ;
-    owl:distinctMembers ( admin:Act admin:Administration admin:Badge admin:Ballot admin:Blanks admin:Board admin:BoxesAndArrows admin:BuildingsAndWork admin:Capitol admin:CarRepairs admin:Cast admin:Catalog admin:CivicLife admin:ConceptEditor admin:Concession admin:Constituency admin:Council admin:Couples admin:DailyTrip admin:DayAtTheFair admin:Deliveries admin:DeliveryClock admin:DeliveryDoor admin:DinnerService admin:Discuss admin:Docs admin:Doors admin:Dwelling admin:Excel admin:Fair admin:Fairgoer admin:Families admin:FamilyHistory admin:FamilyMap admin:FamilyTree admin:FamilyVisits admin:FlowArrows admin:Garage admin:Gathering admin:Generations admin:Graph admin:Hoist admin:Homes admin:HostedApp admin:JobClock admin:Kitchen admin:Lane admin:Lineage admin:LinkML admin:LinksOnHover admin:Manager admin:Midway admin:OWL admin:OldestAncestor admin:Onlookers admin:OntologyEditor admin:Ordinance admin:OwlAndShacl admin:Pantry admin:ParkedVehicle admin:ParksAndPlay admin:Pass admin:Pets admin:Place admin:PointOfView admin:PointsOfView admin:Postgres admin:PostgresTables admin:Process admin:Quarrel admin:Questions admin:RailJourneys admin:RailStation admin:RailTrack admin:RailTrain admin:Railway admin:Reach admin:Repair admin:Ride admin:RideQueue admin:Ring admin:RulebookEditor admin:Schooling admin:SiblingBar admin:Sign admin:Signalling admin:SkillChips admin:StepCard admin:StepSchedule admin:Stove admin:Street admin:Supplier admin:Town admin:TownHall admin:Turns admin:TypeScript admin:Unknowns admin:Validator admin:Visit admin:VisitingHours admin:Vouchers admin:WaitingRoom admin:WorkProcesses admin:Workflow admin:Workshop ) .
+    owl:distinctMembers ( admin:Act admin:Administration admin:Badge admin:Ballot admin:Blanks admin:Board admin:BoxesAndArrows admin:BuildingsAndWork admin:Capitol admin:CarRepairs admin:Cast admin:Catalog admin:CivicLife admin:ConceptEditor admin:Concession admin:Constituency admin:Council admin:Couples admin:DailyTrip admin:DayAtTheFair admin:Deliveries admin:DeliveryClock admin:DeliveryDoor admin:DinnerService admin:Discuss admin:Docs admin:Doors admin:Dwelling admin:Excel admin:Fair admin:Fairgoer admin:Families admin:FamilyHistory admin:FamilyMap admin:FamilyTree admin:FamilyVisits admin:FlowArrows admin:Garage admin:Garages admin:Gathering admin:Generations admin:Graph admin:Hoist admin:Homes admin:HostedApp admin:JobClock admin:Kitchen admin:Lane admin:Lineage admin:LinkML admin:LinksOnHover admin:Manager admin:Midway admin:OWL admin:OldestAncestor admin:Onlookers admin:OntologyEditor admin:Ordinance admin:OwlAndShacl admin:Pantry admin:ParkedVehicle admin:ParksAndPlay admin:Pass admin:Pets admin:Place admin:PointOfView admin:PointsOfView admin:Postgres admin:PostgresTables admin:Process admin:Quarrel admin:Questions admin:RailJourneys admin:RailStation admin:RailTrack admin:RailTrain admin:Railway admin:Reach admin:Repair admin:Ride admin:RideQueue admin:Ring admin:RulebookEditor admin:Schooling admin:SiblingBar admin:Sign admin:Signalling admin:SkillChips admin:StepCard admin:StepSchedule admin:Stove admin:Street admin:Supplier admin:Town admin:TownHall admin:Turns admin:TypeScript admin:Unknowns admin:Validator admin:Visit admin:VisitingHours admin:Vouchers admin:WaitingRoom admin:WorkProcesses admin:Workflow admin:Workshop ) .
 
 # Terms of other vocabularies that the links above name
 
@@ -346,12 +346,19 @@ admin:Process a owl:NamedIndividual, admin:WorldType ;
     admin:startsWith admin:Graph, admin:OntologyEditor ;
     admin:offersNext admin:Docs, admin:Discuss .
 
+admin:Garages a owl:NamedIndividual, admin:WorldType ;
+    rdfs:label "Garages" ;
+    rdfs:seeAlso <world:administration> ;
+    admin:opensIn admin:Garage ;
+    admin:startsWith admin:Graph, admin:OntologyEditor ;
+    admin:offersNext admin:Docs, admin:Discuss .
+
 admin:Street a owl:NamedIndividual, admin:Visualizer ;
     rdfs:label "Street" ;
     rdfs:seeAlso <world:administration> ;
     admin:hasPage "/street/"^^xsd:string ;
     admin:hosting "in-page"^^xsd:string ;
-    admin:shows admin:Town, admin:Process ;
+    admin:shows admin:Town, admin:Garages, admin:Process ;
     admin:implements admin:Dwelling, admin:Place, admin:Lane, admin:LinksOnHover, admin:Unknowns, admin:DailyTrip, admin:Ride, admin:Gathering, admin:Quarrel, admin:Sign, admin:Badge, admin:Ring, admin:Act ;
     admin:reads "facts"^^xsd:string ;
     admin:writes "facts"^^xsd:string ;
@@ -363,7 +370,7 @@ admin:Board a owl:NamedIndividual, admin:Visualizer ;
     rdfs:seeAlso <world:administration> ;
     admin:hasPage "/board/"^^xsd:string ;
     admin:hosting "in-page"^^xsd:string ;
-    admin:shows admin:Town, admin:Administration, admin:Process ;
+    admin:shows admin:Town, admin:Garages, admin:Administration, admin:Process ;
     admin:implements admin:Unknowns, admin:BoxesAndArrows ;
     admin:reads "facts"^^xsd:string ;
     admin:writes "nothing"^^xsd:string ;
@@ -374,7 +381,7 @@ admin:Garage a owl:NamedIndividual, admin:Visualizer ;
     rdfs:seeAlso <world:administration> ;
     admin:hasPage "/garage/"^^xsd:string ;
     admin:hosting "in-page"^^xsd:string ;
-    admin:shows admin:Town ;
+    admin:shows admin:Garages ;
     admin:implements admin:Workshop, admin:ParkedVehicle, admin:Repair, admin:Hoist, admin:WaitingRoom, admin:Unknowns, admin:LinksOnHover, admin:JobClock, admin:Supplier ;
     admin:reads "facts"^^xsd:string ;
     admin:writes "facts"^^xsd:string ;
@@ -385,7 +392,7 @@ admin:Workflow a owl:NamedIndividual, admin:Visualizer ;
     rdfs:seeAlso <world:administration> ;
     admin:hasPage "/workflow/"^^xsd:string ;
     admin:hosting "in-page"^^xsd:string ;
-    admin:shows admin:Town, admin:Process ;
+    admin:shows admin:Town, admin:Garages, admin:Process ;
     admin:implements admin:StepCard, admin:FlowArrows, admin:SkillChips, admin:Unknowns, admin:LinksOnHover, admin:StepSchedule ;
     admin:reads "facts"^^xsd:string ;
     admin:writes "facts"^^xsd:string ;
@@ -396,7 +403,7 @@ admin:Fair a owl:NamedIndividual, admin:Visualizer ;
     rdfs:seeAlso <world:administration> ;
     admin:hasPage "/fair/"^^xsd:string ;
     admin:hosting "in-page"^^xsd:string ;
-    admin:shows admin:Town ;
+    admin:shows admin:Town, admin:Garages ;
     admin:implements admin:Midway, admin:Concession, admin:RideQueue, admin:Onlookers, admin:Fairgoer, admin:Unknowns, admin:LinksOnHover, admin:Turns ;
     admin:reads "facts"^^xsd:string ;
     admin:writes "facts"^^xsd:string ;
@@ -407,7 +414,7 @@ admin:Railway a owl:NamedIndividual, admin:Visualizer ;
     rdfs:seeAlso <world:administration> ;
     admin:hasPage "/railway/"^^xsd:string ;
     admin:hosting "in-page"^^xsd:string ;
-    admin:shows admin:Town ;
+    admin:shows admin:Town, admin:Garages ;
     admin:implements admin:RailStation, admin:RailTrack, admin:Reach, admin:RailTrain, admin:Signalling, admin:Unknowns, admin:LinksOnHover ;
     admin:reads "facts"^^xsd:string ;
     admin:writes "facts"^^xsd:string ;
@@ -418,7 +425,7 @@ admin:Kitchen a owl:NamedIndividual, admin:Visualizer ;
     rdfs:seeAlso <world:administration> ;
     admin:hasPage "/kitchen/"^^xsd:string ;
     admin:hosting "in-page"^^xsd:string ;
-    admin:shows admin:Town ;
+    admin:shows admin:Town, admin:Garages ;
     admin:implements admin:Stove, admin:Pass, admin:Pantry, admin:DeliveryDoor, admin:Unknowns, admin:LinksOnHover, admin:DeliveryClock ;
     admin:reads "facts"^^xsd:string ;
     admin:writes "facts"^^xsd:string ;
@@ -429,7 +436,7 @@ admin:Deliveries a owl:NamedIndividual, admin:Visualizer ;
     rdfs:seeAlso <world:administration> ;
     admin:hasPage "/deliveries/"^^xsd:string ;
     admin:hosting "in-page"^^xsd:string ;
-    admin:shows admin:Town ;
+    admin:shows admin:Town, admin:Garages ;
     admin:implements admin:DeliveryDoor, admin:DeliveryClock ;
     admin:reads "facts"^^xsd:string ;
     admin:writes "facts"^^xsd:string ;
@@ -440,7 +447,7 @@ admin:Manager a owl:NamedIndividual, admin:Visualizer ;
     rdfs:seeAlso <world:administration> ;
     admin:hasPage "/manager/"^^xsd:string ;
     admin:hosting "in-page"^^xsd:string ;
-    admin:shows admin:Town ;
+    admin:shows admin:Town, admin:Garages ;
     admin:implements admin:DeliveryDoor, admin:DeliveryClock, admin:Pass, admin:Stove ;
     admin:reads "facts"^^xsd:string ;
     admin:writes "facts"^^xsd:string ;
@@ -545,7 +552,7 @@ admin:StepCard a owl:NamedIndividual, admin:Widget ;
 admin:StepSchedule a owl:NamedIndividual, admin:Widget ;
     rdfs:label "StepSchedule" ;
     rdfs:seeAlso <world:administration> ;
-    admin:supportsTerm "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#expectedStartAt"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#actualMinutes"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#overMinutes"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#startedAt"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#finishedAt"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#expectedReadyAt"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#minutesBehindQuote"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#runningSince"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#runningOverMinutes"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#delayMinutes"^^xsd:string ;
+    admin:supportsTerm "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#expectedStartAt"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#actualMinutes"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#overMinutes"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#startedAt"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#finishedAt"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#expectedReadyAt"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#minutesBehindQuote"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#runningSince"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#runningOverMinutes"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#delayMinutes"^^xsd:string ;
     admin:binds "startsAt=expectedStartAt"^^xsd:string, "took=actualMinutes"^^xsd:string, "over=overMinutes"^^xsd:string, "began=startedAt"^^xsd:string, "ended=finishedAt"^^xsd:string, "readyAt=expectedReadyAt"^^xsd:string, "behind=minutesBehindQuote"^^xsd:string, "running=runningSince"^^xsd:string, "lateNow=runningOverMinutes"^^xsd:string, "delay=delayMinutes"^^xsd:string .
 
 admin:FlowArrows a owl:NamedIndividual, admin:Widget ;
@@ -595,63 +602,63 @@ admin:Catalog a owl:NamedIndividual, admin:Story ;
 admin:TypeScript a owl:NamedIndividual, admin:Engine ;
     rdfs:label "TypeScript" ;
     rdfs:seeAlso <world:administration> ;
-    admin:computes admin:Town, admin:Administration, admin:Process .
+    admin:computes admin:Town, admin:Garages, admin:Administration, admin:Process .
 
 admin:Postgres a owl:NamedIndividual, admin:Engine ;
     rdfs:label "Postgres" ;
     rdfs:seeAlso <world:administration> ;
-    admin:computes admin:Town, admin:Administration, admin:Process .
+    admin:computes admin:Town, admin:Garages, admin:Administration, admin:Process .
 
 admin:OWL a owl:NamedIndividual, admin:Engine ;
     rdfs:label "OWL" ;
     rdfs:seeAlso <world:administration> ;
-    admin:computes admin:Town, admin:Administration, admin:Process .
+    admin:computes admin:Town, admin:Garages, admin:Administration, admin:Process .
 
 admin:Workshop a owl:NamedIndividual, admin:Widget ;
     rdfs:label "Workshop" ;
     rdfs:seeAlso <world:administration> ;
-    admin:requiresTerm "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Garage"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Bay"^^xsd:string ;
-    admin:supportsTerm "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#hasBay"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#worksAt"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#ClosedGarage"^^xsd:string ;
+    admin:requiresTerm "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#Garage"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#Bay"^^xsd:string ;
+    admin:supportsTerm "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#hasBay"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#worksAt"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#ClosedGarage"^^xsd:string ;
     admin:binds "garage=Garage"^^xsd:string, "bay=Bay"^^xsd:string, "hasBay=hasBay"^^xsd:string, "worksAt=worksAt"^^xsd:string, "closed=ClosedGarage"^^xsd:string .
 
 admin:ParkedVehicle a owl:NamedIndividual, admin:Widget ;
     rdfs:label "Parked vehicle" ;
     rdfs:seeAlso <world:administration> ;
-    admin:requiresTerm "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Vehicle"^^xsd:string ;
-    admin:supportsTerm "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isParkedIn"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Car"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Truck"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#hasPlate"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#hasProblem"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isBrandNew"^^xsd:string ;
+    admin:requiresTerm "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#Vehicle"^^xsd:string ;
+    admin:supportsTerm "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#isParkedIn"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#Car"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#Truck"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#hasPlate"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#hasProblem"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#isBrandNew"^^xsd:string ;
     admin:binds "vehicle=Vehicle"^^xsd:string, "car=Car"^^xsd:string, "truck=Truck"^^xsd:string, "parkedIn=isParkedIn"^^xsd:string, "plate=hasPlate"^^xsd:string, "problem=hasProblem"^^xsd:string, "brandNew=isBrandNew"^^xsd:string .
 
 admin:Repair a owl:NamedIndividual, admin:Widget ;
     rdfs:label "Repair" ;
     rdfs:seeAlso <world:administration> ;
-    admin:requiresTerm "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Mechanic"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isRepairing"^^xsd:string ;
-    admin:supportsTerm "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#usesTool"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Tool"^^xsd:string ;
+    admin:requiresTerm "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#Mechanic"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#isRepairing"^^xsd:string ;
+    admin:supportsTerm "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#usesTool"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#Tool"^^xsd:string ;
     admin:binds "mechanic=Mechanic"^^xsd:string, "repairs=isRepairing"^^xsd:string, "uses=usesTool"^^xsd:string, "tool=Tool"^^xsd:string .
 
 admin:Hoist a owl:NamedIndividual, admin:Widget ;
     rdfs:label "Hoist" ;
     rdfs:seeAlso <world:administration> ;
-    admin:requiresTerm "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#CarLift"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#usesTool"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isRepairing"^^xsd:string ;
+    admin:requiresTerm "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#CarLift"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#usesTool"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#isRepairing"^^xsd:string ;
     admin:binds "lift=CarLift"^^xsd:string, "uses=usesTool"^^xsd:string, "repairs=isRepairing"^^xsd:string, "raisedOn=isOnLift"^^xsd:string ;
-    admin:supportsTerm "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isOnLift"^^xsd:string .
+    admin:supportsTerm "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#isOnLift"^^xsd:string .
 
 admin:WaitingRoom a owl:NamedIndividual, admin:Widget ;
     rdfs:label "Waiting room" ;
     rdfs:seeAlso <world:administration> ;
-    admin:requiresTerm "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Customer"^^xsd:string ;
-    admin:supportsTerm "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#waitsBy"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Stressed"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Fuming"^^xsd:string ;
+    admin:requiresTerm "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#Customer"^^xsd:string ;
+    admin:supportsTerm "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#waitsBy"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#Stressed"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#Fuming"^^xsd:string ;
     admin:binds "customer=Customer"^^xsd:string, "waitsBy=waitsBy"^^xsd:string, "stressed=Stressed"^^xsd:string, "fuming=Fuming"^^xsd:string .
 
 admin:Supplier a owl:NamedIndividual, admin:Widget ;
     rdfs:label "Supplier" ;
     rdfs:seeAlso <world:administration> ;
-    admin:requiresTerm "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Vendor"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isFetchingFrom"^^xsd:string ;
+    admin:requiresTerm "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#Vendor"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#isFetchingFrom"^^xsd:string ;
     admin:binds "vendor=Vendor"^^xsd:string, "fetchesFrom=isFetchingFrom"^^xsd:string .
 
 admin:CarRepairs a owl:NamedIndividual, admin:Story ;
     rdfs:label "Car repairs" ;
     rdfs:seeAlso <world:administration> ;
-    admin:isStoryOf admin:Town ;
+    admin:isStoryOf admin:Garages ;
     admin:uses admin:Workshop, admin:ParkedVehicle, admin:Repair, admin:Hoist, admin:WaitingRoom, admin:Supplier, admin:JobClock .
 
 admin:WorkProcesses a owl:NamedIndividual, admin:Story ;
@@ -784,7 +791,7 @@ admin:FamilyTree a owl:NamedIndividual, admin:Visualizer ;
     rdfs:seeAlso <world:administration> ;
     admin:hasPage "/family-tree/"^^xsd:string ;
     admin:hosting "in-page"^^xsd:string ;
-    admin:shows admin:Town ;
+    admin:shows admin:Town, admin:Garages ;
     admin:implements admin:Generations, admin:Couples, admin:SiblingBar, admin:Lineage, admin:Unknowns, admin:LinksOnHover ;
     admin:reads "facts"^^xsd:string ;
     admin:writes "facts"^^xsd:string ;
@@ -826,7 +833,7 @@ admin:FamilyMap a owl:NamedIndividual, admin:Visualizer ;
     rdfs:seeAlso <world:administration> ;
     admin:hasPage "/family-map/"^^xsd:string ;
     admin:hosting "in-page"^^xsd:string ;
-    admin:shows admin:Town ;
+    admin:shows admin:Town, admin:Garages ;
     admin:implements admin:Homes, admin:Visit, admin:VisitingHours, admin:OldestAncestor, admin:Generations, admin:Couples, admin:Lineage, admin:Unknowns, admin:LinksOnHover ;
     admin:reads "facts"^^xsd:string ;
     admin:writes "facts"^^xsd:string ;
@@ -873,7 +880,7 @@ admin:Graph a owl:NamedIndividual, admin:Visualizer ;
     admin:reads "facts"^^xsd:string ;
     admin:writes "facts"^^xsd:string ;
     admin:hasDescription "The world's graph, the one beside every view, on its own: everybody, the links between them and what follows from them."^^xsd:string ;
-    admin:shows admin:Town, admin:Administration, admin:Process .
+    admin:shows admin:Town, admin:Garages, admin:Administration, admin:Process .
 
 admin:OwlAndShacl a owl:NamedIndividual, admin:Visualizer ;
     rdfs:label "OWL and SHACL" ;
@@ -884,7 +891,7 @@ admin:OwlAndShacl a owl:NamedIndividual, admin:Visualizer ;
     admin:reads "OWL file"^^xsd:string ;
     admin:writes "an import of the ontology form"^^xsd:string ;
     admin:hasDescription "The world as the Turtle an ontologist opens, with the SHACL checks beside it."^^xsd:string ;
-    admin:shows admin:Town, admin:Administration, admin:Process .
+    admin:shows admin:Town, admin:Garages, admin:Administration, admin:Process .
 
 admin:LinkML a owl:NamedIndividual, admin:Visualizer ;
     rdfs:label "LinkML" ;
@@ -895,7 +902,7 @@ admin:LinkML a owl:NamedIndividual, admin:Visualizer ;
     admin:reads "LinkML file"^^xsd:string ;
     admin:writes "an import of the concept form"^^xsd:string ;
     admin:hasDescription "The same model as a LinkML schema and its data; the data is edited on the page."^^xsd:string ;
-    admin:shows admin:Town, admin:Administration, admin:Process .
+    admin:shows admin:Town, admin:Garages, admin:Administration, admin:Process .
 
 admin:OntologyEditor a owl:NamedIndividual, admin:Visualizer ;
     rdfs:label "Ontology editor" ;
@@ -906,7 +913,7 @@ admin:OntologyEditor a owl:NamedIndividual, admin:Visualizer ;
     admin:reads "ontology form"^^xsd:string ;
     admin:writes "the ontology form"^^xsd:string ;
     admin:hasDescription "The ontology as tables: things, properties, statements, axioms and rules."^^xsd:string ;
-    admin:shows admin:Town, admin:Administration, admin:Process .
+    admin:shows admin:Town, admin:Garages, admin:Administration, admin:Process .
 
 admin:ConceptEditor a owl:NamedIndividual, admin:Visualizer ;
     rdfs:label "Concept editor" ;
@@ -917,7 +924,7 @@ admin:ConceptEditor a owl:NamedIndividual, admin:Visualizer ;
     admin:reads "concept form"^^xsd:string ;
     admin:writes "the concept form"^^xsd:string ;
     admin:hasDescription "A table per class and per property, as a domain expert would lay it out."^^xsd:string ;
-    admin:shows admin:Town, admin:Administration, admin:Process .
+    admin:shows admin:Town, admin:Garages, admin:Administration, admin:Process .
 
 admin:PostgresTables a owl:NamedIndividual, admin:Visualizer ;
     rdfs:label "Postgres database" ;
@@ -928,7 +935,7 @@ admin:PostgresTables a owl:NamedIndividual, admin:Visualizer ;
     admin:reads "tables"^^xsd:string ;
     admin:writes "facts"^^xsd:string ;
     admin:hasDescription "The world as the tables the platform writes from its rulebook: a fact is a row, a rule a column."^^xsd:string ;
-    admin:shows admin:Town, admin:Administration, admin:Process .
+    admin:shows admin:Town, admin:Garages, admin:Administration, admin:Process .
 
 admin:RulebookEditor a owl:NamedIndividual, admin:Visualizer ;
     rdfs:label "Rulebook editor" ;
@@ -939,7 +946,7 @@ admin:RulebookEditor a owl:NamedIndividual, admin:Visualizer ;
     admin:reads "tables"^^xsd:string ;
     admin:writes "an import of the tables"^^xsd:string ;
     admin:hasDescription "The general-purpose editor every rulebook gets, on the world's tables."^^xsd:string ;
-    admin:shows admin:Town, admin:Administration, admin:Process .
+    admin:shows admin:Town, admin:Garages, admin:Administration, admin:Process .
 
 admin:Excel a owl:NamedIndividual, admin:Visualizer ;
     rdfs:label "Excel" ;
@@ -950,7 +957,7 @@ admin:Excel a owl:NamedIndividual, admin:Visualizer ;
     admin:reads "Excel file"^^xsd:string ;
     admin:writes "an import of the tables"^^xsd:string ;
     admin:hasDescription "The world's tables as a workbook: every rule a live formula."^^xsd:string ;
-    admin:shows admin:Town, admin:Administration, admin:Process .
+    admin:shows admin:Town, admin:Garages, admin:Administration, admin:Process .
 
 admin:Docs a owl:NamedIndividual, admin:Visualizer ;
     rdfs:label "Docs" ;
@@ -961,7 +968,7 @@ admin:Docs a owl:NamedIndividual, admin:Visualizer ;
     admin:reads "tables"^^xsd:string ;
     admin:writes "nothing"^^xsd:string ;
     admin:hasDescription "The rules of the world's tables in plain language, in 16 languages."^^xsd:string ;
-    admin:shows admin:Town, admin:Administration, admin:Process .
+    admin:shows admin:Town, admin:Garages, admin:Administration, admin:Process .
 
 admin:Discuss a owl:NamedIndividual, admin:Visualizer ;
     rdfs:label "Discuss" ;
@@ -971,14 +978,14 @@ admin:Discuss a owl:NamedIndividual, admin:Visualizer ;
     admin:reads "facts"^^xsd:string ;
     admin:writes "facts"^^xsd:string ;
     admin:hasDescription "A conversation that changes the world: say in your own words what should change, and a language model makes the change."^^xsd:string ;
-    admin:shows admin:Town, admin:Administration, admin:Process .
+    admin:shows admin:Town, admin:Garages, admin:Administration, admin:Process .
 
 admin:TownHall a owl:NamedIndividual, admin:Visualizer ;
     rdfs:label "Town Hall" ;
     rdfs:seeAlso <world:administration> ;
     admin:hasPage "/town-hall/"^^xsd:string ;
     admin:hosting "in-page"^^xsd:string ;
-    admin:shows admin:Town ;
+    admin:shows admin:Town, admin:Garages ;
     admin:implements admin:Capitol, admin:Council, admin:Ballot, admin:Constituency, admin:Ordinance, admin:Unknowns, admin:LinksOnHover ;
     admin:reads "facts"^^xsd:string ;
     admin:writes "facts"^^xsd:string ;
@@ -1034,8 +1041,8 @@ admin:Pets a owl:NamedIndividual, admin:Widget ;
 admin:JobClock a owl:NamedIndividual, admin:Widget ;
     rdfs:label "Job clock" ;
     rdfs:seeAlso <world:administration> ;
-    admin:requiresTerm "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#minutesPastPromise"^^xsd:string ;
-    admin:supportsTerm "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#quotedMinutes"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#droppedOffAt"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#promisedBy"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isLate"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#minutesOfWork"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#NotSafeToDrive"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#ReadyToGo"^^xsd:string ;
+    admin:requiresTerm "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#minutesPastPromise"^^xsd:string ;
+    admin:supportsTerm "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#quotedMinutes"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#droppedOffAt"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#promisedBy"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#isLate"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#minutesOfWork"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#NotSafeToDrive"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#ReadyToGo"^^xsd:string ;
     admin:binds "quoted=quotedMinutes"^^xsd:string, "droppedOff=droppedOffAt"^^xsd:string, "promisedBy=promisedBy"^^xsd:string, "pastPromise=minutesPastPromise"^^xsd:string, "late=isLate"^^xsd:string, "work=minutesOfWork"^^xsd:string, "notSafe=NotSafeToDrive"^^xsd:string, "readyToGo=ReadyToGo"^^xsd:string .
 
 admin:DeliveryClock a owl:NamedIndividual, admin:Widget ;
@@ -1051,7 +1058,7 @@ admin:Validator a owl:NamedIndividual, admin:Visualizer ;
     admin:hasPage "/validator/"^^xsd:string ;
     admin:hosting "in-page"^^xsd:string ;
     admin:showsGraphBeside "false"^^xsd:boolean ;
-    admin:shows admin:Town, admin:Administration, admin:Process ;
+    admin:shows admin:Town, admin:Garages, admin:Administration, admin:Process ;
     admin:implements admin:PointOfView, admin:Doors, admin:Vouchers, admin:Blanks, admin:Questions, admin:Cast ;
     admin:reads "facts"^^xsd:string ;
     admin:writes "facts"^^xsd:string ;
@@ -1084,5 +1091,5 @@ admin:Cast a owl:NamedIndividual, admin:Widget ;
 admin:PointsOfView a owl:NamedIndividual, admin:Story ;
     rdfs:label "Points of view" ;
     rdfs:seeAlso <world:administration> ;
-    admin:isStoryOf admin:Town, admin:Administration, admin:Process ;
+    admin:isStoryOf admin:Town, admin:Garages, admin:Administration, admin:Process ;
     admin:uses admin:PointOfView, admin:Doors, admin:Vouchers, admin:Blanks, admin:Questions, admin:Cast .

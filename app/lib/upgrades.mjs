@@ -121,6 +121,32 @@ UPGRADES.push({
   },
 });
 
+// The garage worlds' terms are in the garages namespace (2026-12-25; owner: a domain's terms are minted in a namespace of the domain, never in towns). A garage is a
+// world of type Garages; one saved before says it is a Town (its terms were towns:<term>). The ids of a term never changed, only the namespace the world's type gives them, so
+// a saved world's rows are brought level by the type its world row says (and the namespace rows of its __meta__, when it kept them).
+export const GARAGE_WORLDS = ['rosas-garage', 'anns-brakes'];
+const GARAGES_NS = 'https://effortlessapi.github.io/effortless-open-worlds/ns/garages#';
+UPGRADES.push({
+  since: '2026-12-25',
+  what: 'a garage is a world of type Garages and its terms are garages:<term> (they were towns:<term>, the world a Town)',
+  apply(rows) {
+    for (const g of rows.Graphs ?? []) {
+      if (GARAGE_WORLDS.includes(g.WorldId) && (!g.WorldType || g.WorldType === 'Town')) {
+        g.WorldType = 'Garages';
+        for (const m of rows.__meta__ ?? []) {
+          if (m.MetaKey === 'model_namespace') m.StringValue = GARAGES_NS;
+          if (m.MetaKey === 'model_iri') m.StringValue = GARAGES_NS.replace(/#$/, '');
+          if (m.MetaKey === 'model_prefix') m.StringValue = 'garages';
+        }
+      }
+    }
+    return rows;
+  },
+  file(file) {
+    return GARAGE_WORLDS.includes(file.id) && (!file.type || file.type === 'Town') ? { ...file, type: 'Garages' } : file;
+  },
+});
+
 export function upgraded(rows) {
   return UPGRADES.reduce((r, u) => u.apply(r), rows);
 }

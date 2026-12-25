@@ -264,6 +264,14 @@
       }
     },
     {
+      "id": "Garages",
+      "label": "Garages",
+      "name": "Garages",
+      "portrait": {
+        "emoji": "🔧"
+      }
+    },
+    {
       "id": "Street",
       "label": "Street",
       "name": "Street",
@@ -1097,6 +1105,11 @@
       "WorldType"
     ],
     [
+      "Garages",
+      "isA",
+      "WorldType"
+    ],
+    [
       "Town",
       "opensIn",
       "Street"
@@ -1112,6 +1125,11 @@
       "Workflow"
     ],
     [
+      "Garages",
+      "opensIn",
+      "Garage"
+    ],
+    [
       "Town",
       "startsWith",
       "Graph"
@@ -1162,12 +1180,32 @@
       "OntologyEditor"
     ],
     [
+      "Garages",
+      "startsWith",
+      "Graph"
+    ],
+    [
+      "Garages",
+      "startsWith",
+      "OntologyEditor"
+    ],
+    [
       "Process",
       "offersNext",
       "Docs"
     ],
     [
       "Process",
+      "offersNext",
+      "Discuss"
+    ],
+    [
+      "Garages",
+      "offersNext",
+      "Docs"
+    ],
+    [
+      "Garages",
       "offersNext",
       "Discuss"
     ],
@@ -1294,12 +1332,22 @@
     [
       "Street",
       "shows",
+      "Garages"
+    ],
+    [
+      "Street",
+      "shows",
       "Process"
     ],
     [
       "Board",
       "shows",
       "Town"
+    ],
+    [
+      "Board",
+      "shows",
+      "Garages"
     ],
     [
       "Board",
@@ -1314,12 +1362,17 @@
     [
       "Garage",
       "shows",
-      "Town"
+      "Garages"
     ],
     [
       "Workflow",
       "shows",
       "Town"
+    ],
+    [
+      "Workflow",
+      "shows",
+      "Garages"
     ],
     [
       "Workflow",
@@ -1332,14 +1385,29 @@
       "Town"
     ],
     [
+      "Fair",
+      "shows",
+      "Garages"
+    ],
+    [
       "Railway",
+      "shows",
+      "Town"
+    ],
+    [
+      "Railway",
+      "shows",
+      "Garages"
+    ],
+    [
+      "Kitchen",
       "shows",
       "Town"
     ],
     [
       "Kitchen",
       "shows",
-      "Town"
+      "Garages"
     ],
     [
       "Street",
@@ -1884,6 +1952,11 @@
     [
       "TypeScript",
       "computes",
+      "Garages"
+    ],
+    [
+      "TypeScript",
+      "computes",
       "Administration"
     ],
     [
@@ -1899,6 +1972,11 @@
     [
       "Postgres",
       "computes",
+      "Garages"
+    ],
+    [
+      "Postgres",
+      "computes",
       "Administration"
     ],
     [
@@ -1910,6 +1988,11 @@
       "OWL",
       "computes",
       "Town"
+    ],
+    [
+      "OWL",
+      "computes",
+      "Garages"
     ],
     [
       "OWL",
@@ -2029,7 +2112,7 @@
     [
       "StepSchedule",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#expectedStartAt"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#expectedStartAt"
     ],
     [
       "StepSchedule",
@@ -2039,7 +2122,7 @@
     [
       "StepSchedule",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#actualMinutes"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#actualMinutes"
     ],
     [
       "StepSchedule",
@@ -2049,7 +2132,7 @@
     [
       "StepSchedule",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#overMinutes"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#overMinutes"
     ],
     [
       "StepSchedule",
@@ -2059,7 +2142,7 @@
     [
       "StepSchedule",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#startedAt"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#startedAt"
     ],
     [
       "StepSchedule",
@@ -2069,7 +2152,7 @@
     [
       "StepSchedule",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#finishedAt"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#finishedAt"
     ],
     [
       "StepSchedule",
@@ -2079,7 +2162,7 @@
     [
       "StepSchedule",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#expectedReadyAt"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#expectedReadyAt"
     ],
     [
       "StepSchedule",
@@ -2089,7 +2172,7 @@
     [
       "StepSchedule",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#minutesBehindQuote"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#minutesBehindQuote"
     ],
     [
       "StepSchedule",
@@ -2099,7 +2182,7 @@
     [
       "StepSchedule",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#runningSince"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#runningSince"
     ],
     [
       "StepSchedule",
@@ -2109,7 +2192,7 @@
     [
       "StepSchedule",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#runningOverMinutes"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#runningOverMinutes"
     ],
     [
       "StepSchedule",
@@ -2119,7 +2202,7 @@
     [
       "StepSchedule",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#delayMinutes"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#delayMinutes"
     ],
     [
       "StepSchedule",
@@ -2194,22 +2277,22 @@
     [
       "Workshop",
       "requiresTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Garage"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#Garage"
     ],
     [
       "Workshop",
       "requiresTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Bay"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#Bay"
     ],
     [
       "Workshop",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#hasBay"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#hasBay"
     ],
     [
       "Workshop",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#worksAt"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#worksAt"
     ],
     [
       "Workshop",
@@ -2234,7 +2317,7 @@
     [
       "Workshop",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#ClosedGarage"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#ClosedGarage"
     ],
     [
       "Workshop",
@@ -2249,32 +2332,32 @@
     [
       "ParkedVehicle",
       "requiresTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Vehicle"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#Vehicle"
     ],
     [
       "ParkedVehicle",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isParkedIn"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#isParkedIn"
     ],
     [
       "ParkedVehicle",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Car"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#Car"
     ],
     [
       "ParkedVehicle",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Truck"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#Truck"
     ],
     [
       "ParkedVehicle",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#hasPlate"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#hasPlate"
     ],
     [
       "ParkedVehicle",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#hasProblem"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#hasProblem"
     ],
     [
       "ParkedVehicle",
@@ -2309,7 +2392,7 @@
     [
       "ParkedVehicle",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isBrandNew"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#isBrandNew"
     ],
     [
       "ParkedVehicle",
@@ -2324,22 +2407,22 @@
     [
       "Repair",
       "requiresTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Mechanic"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#Mechanic"
     ],
     [
       "Repair",
       "requiresTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isRepairing"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#isRepairing"
     ],
     [
       "Repair",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#usesTool"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#usesTool"
     ],
     [
       "Repair",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Tool"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#Tool"
     ],
     [
       "Repair",
@@ -2369,17 +2452,17 @@
     [
       "Hoist",
       "requiresTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#CarLift"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#CarLift"
     ],
     [
       "Hoist",
       "requiresTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#usesTool"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#usesTool"
     ],
     [
       "Hoist",
       "requiresTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isRepairing"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#isRepairing"
     ],
     [
       "Hoist",
@@ -2404,12 +2487,12 @@
     [
       "WaitingRoom",
       "requiresTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Customer"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#Customer"
     ],
     [
       "WaitingRoom",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#waitsBy"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#waitsBy"
     ],
     [
       "WaitingRoom",
@@ -2464,7 +2547,7 @@
     [
       "CarRepairs",
       "isStoryOf",
-      "Town"
+      "Garages"
     ],
     [
       "CarRepairs",
@@ -3802,6 +3885,11 @@
       "Town"
     ],
     [
+      "FamilyTree",
+      "shows",
+      "Garages"
+    ],
+    [
       "Generations",
       "isA",
       "Widget"
@@ -3970,6 +4058,11 @@
       "FamilyMap",
       "shows",
       "Town"
+    ],
+    [
+      "FamilyMap",
+      "shows",
+      "Garages"
     ],
     [
       "Homes",
@@ -4239,6 +4332,11 @@
     [
       "Graph",
       "shows",
+      "Garages"
+    ],
+    [
+      "Graph",
+      "shows",
       "Administration"
     ],
     [
@@ -4285,6 +4383,11 @@
       "OwlAndShacl",
       "shows",
       "Town"
+    ],
+    [
+      "OwlAndShacl",
+      "shows",
+      "Garages"
     ],
     [
       "OwlAndShacl",
@@ -4339,6 +4442,11 @@
     [
       "LinkML",
       "shows",
+      "Garages"
+    ],
+    [
+      "LinkML",
+      "shows",
       "Administration"
     ],
     [
@@ -4385,6 +4493,11 @@
       "OntologyEditor",
       "shows",
       "Town"
+    ],
+    [
+      "OntologyEditor",
+      "shows",
+      "Garages"
     ],
     [
       "OntologyEditor",
@@ -4439,6 +4552,11 @@
     [
       "ConceptEditor",
       "shows",
+      "Garages"
+    ],
+    [
+      "ConceptEditor",
+      "shows",
       "Administration"
     ],
     [
@@ -4485,6 +4603,11 @@
       "PostgresTables",
       "shows",
       "Town"
+    ],
+    [
+      "PostgresTables",
+      "shows",
+      "Garages"
     ],
     [
       "PostgresTables",
@@ -4539,6 +4662,11 @@
     [
       "RulebookEditor",
       "shows",
+      "Garages"
+    ],
+    [
+      "RulebookEditor",
+      "shows",
       "Administration"
     ],
     [
@@ -4585,6 +4713,11 @@
       "Excel",
       "shows",
       "Town"
+    ],
+    [
+      "Excel",
+      "shows",
+      "Garages"
     ],
     [
       "Excel",
@@ -4639,6 +4772,11 @@
     [
       "Docs",
       "shows",
+      "Garages"
+    ],
+    [
+      "Docs",
+      "shows",
       "Administration"
     ],
     [
@@ -4680,6 +4818,11 @@
       "Discuss",
       "shows",
       "Town"
+    ],
+    [
+      "Discuss",
+      "shows",
+      "Garages"
     ],
     [
       "Discuss",
@@ -4833,6 +4976,11 @@
     ],
     [
       "Deliveries",
+      "shows",
+      "Garages"
+    ],
+    [
+      "Deliveries",
       "implements",
       "DeliveryDoor"
     ],
@@ -4875,6 +5023,11 @@
       "Manager",
       "shows",
       "Town"
+    ],
+    [
+      "Manager",
+      "shows",
+      "Garages"
     ],
     [
       "Manager",
@@ -4960,6 +5113,11 @@
       "TownHall",
       "shows",
       "Town"
+    ],
+    [
+      "TownHall",
+      "shows",
+      "Garages"
     ],
     [
       "Capitol",
@@ -5574,42 +5732,42 @@
     [
       "JobClock",
       "requiresTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#minutesPastPromise"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#minutesPastPromise"
     ],
     [
       "JobClock",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#quotedMinutes"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#quotedMinutes"
     ],
     [
       "JobClock",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#droppedOffAt"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#droppedOffAt"
     ],
     [
       "JobClock",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#promisedBy"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#promisedBy"
     ],
     [
       "JobClock",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isLate"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#isLate"
     ],
     [
       "JobClock",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#minutesOfWork"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#minutesOfWork"
     ],
     [
       "JobClock",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#NotSafeToDrive"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#NotSafeToDrive"
     ],
     [
       "JobClock",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#ReadyToGo"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#ReadyToGo"
     ],
     [
       "JobClock",
@@ -5654,7 +5812,7 @@
     [
       "Hoist",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isOnLift"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#isOnLift"
     ],
     [
       "Hoist",
@@ -5664,12 +5822,12 @@
     [
       "WaitingRoom",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Stressed"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#Stressed"
     ],
     [
       "WaitingRoom",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Fuming"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#Fuming"
     ],
     [
       "WaitingRoom",
@@ -5694,12 +5852,12 @@
     [
       "Supplier",
       "requiresTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Vendor"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#Vendor"
     ],
     [
       "Supplier",
       "requiresTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isFetchingFrom"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#isFetchingFrom"
     ],
     [
       "Supplier",
@@ -5939,6 +6097,11 @@
     [
       "Validator",
       "shows",
+      "Garages"
+    ],
+    [
+      "Validator",
+      "shows",
       "Administration"
     ],
     [
@@ -6030,6 +6193,11 @@
       "PointsOfView",
       "isStoryOf",
       "Town"
+    ],
+    [
+      "PointsOfView",
+      "isStoryOf",
+      "Garages"
     ],
     [
       "PointsOfView",
