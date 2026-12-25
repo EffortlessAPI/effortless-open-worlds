@@ -104,6 +104,25 @@ test('the validator as a view: the count, the marks, the walk and its trail, the
     await checked('Ella');
     assert.deepEqual(await page.run(`${V}.validator.trail()`), ['Ella']);
 
+    // a blank is filled through the State a fact popup every page shares, opened with her and the kind already said; the new door's cross takes it back
+    const blank = await at('button.blank[data-blank="isVisiting"]');
+    await page.click(blank.x, blank.y);
+    await page.until(`!!${D}.querySelector('.fact-pop [data-fp="whom"]')`, 'the State a fact popup, beside the blank');
+    assert.equal(await page.run(`${D}.querySelector('.fact-pop .fp-who').textContent + ' ' + ${D}.querySelector('.fact-pop .fp-what').textContent`), 'Ella is visiting');
+    await page.run(`(() => { const i = ${D}.querySelector('.fact-pop [data-fp="whom"]'); i.value = 'Maple Court'; i.dispatchEvent(new Event('change', { bubbles: true })); return true; })()`);
+    await worldSays(app, (t) => holds(t, 'Ella', 'isVisiting', 'MapleCourt'), 'Ella is visiting Maple Court');
+    await page.until(`${V}.validator.checked() && ${D}.getElementById('headline').textContent === '14 of 14 from Ella’s point of view'`, 'fourteen lines, checked');
+    assert.equal(await markOf('link:Ella|isVisiting|MapleCourt'), 'stated');
+    const undo = await at('.door[data-door="MapleCourt"] [data-line="link:Ella|isVisiting|MapleCourt"] .x');
+    await page.click(undo.x, undo.y);
+    await worldSays(app, (t) => !holds(t, 'Ella', 'isVisiting', 'MapleCourt'), 'the visit taken back');
+    await page.until(`${V}.validator.checked() && ${D}.getElementById('headline').textContent === '13 of 13 from Ella’s point of view'`, 'thirteen again');
+    // her pencil opens the card every visualizer shares (the name, the picture, a new kind of fact)
+    const pencil = await at('#pencil');
+    await page.click(pencil.x, pencil.y);
+    await page.until(`!!${D}.querySelector('#card-pop:not([hidden]) iframe')?.contentWindow?.document.querySelector('.person[data-id="Ella"] [data-add-property]')`, 'Ella\'s card, with its + property');
+    await page.run(`${V}.card.hide()`);
+
     // an edit: a value typed where it stands is one change of the world, and the check follows it
     const before = (await worldOf(app)).rowsAt;
     const box = await at('#me input[data-value="bornIn"]');
