@@ -41,6 +41,10 @@ export const clockText = (seconds) => {
   return h ? `${h}:${String(m).padStart(2, '0')}:${r}` : `${m}:${r}`;
 };
 
+// Seconds as whole minutes, for a countdown that needs no seconds: "23m", "<1m" in the last minute (owner, 2026-12-25, of the Valley Flyer: "I don't think we
+// probably need the seconds in the visualizer"). A count that ends at 0s says 0m.
+export const minutesText = (seconds) => { const s = Math.max(0, Math.ceil(seconds)); return s === 0 ? '0m' : s < 60 ? '<1m' : `${Math.ceil(s / 60)}m`; };
+
 export function countdownRing(parent, { cls = 'countdown', data = {} } = {}) {
   const g = mk('g', { class: cls }, parent);
   for (const [k, v] of Object.entries(data)) g.dataset[k] = v;

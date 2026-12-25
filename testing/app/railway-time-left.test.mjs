@@ -56,18 +56,19 @@ test('the Valley Flyer\'s time left: one countdown, on its tag and in the Follow
       })()`));
       await new Promise((r) => setTimeout(r, 200));
     }
-    const tagLeft = samples.map((s) => { const m = /leaves in (\d+(?::\d{2}){1,2})\b/.exec(s.tag); assert.ok(m, `the tag says the time left as a clock reads it: "${s.tag}"`); return seconds(m[1]); });
+    // (the tag says it in whole minutes, no seconds: owner, 2026-12-25; the list beside keeps the clock's m:ss)
+    const tagLeft = samples.map((s) => { const m = /leaves in (\d+)m\b/.exec(s.tag); assert.ok(m, `the tag says the time left in minutes: "${s.tag}"`); return Number(m[1]) * 60; });
     const listLeft = samples.map((s) => { assert.match(s.list, /^\d+(?::\d{2}){1,2}$/, `the list says it as a clock reads it: "${s.list}"`); return seconds(s.list); });
     samples.forEach((s, i) => {
       const byClock = (departs - Date.parse(s.now)) / 1000;
-      assert.ok(Math.abs(byClock - tagLeft[i]) <= 3, `the station clock (${s.now}) and the tag's time left (${s.tag}) make 9:00`);
-      assert.ok(Math.abs(listLeft[i] - tagLeft[i]) <= 4, `the list (${s.list}) and the tag (${s.tag}) say the same time left`);
+      assert.ok(Math.abs(byClock - tagLeft[i]) <= 60, `the station clock (${s.now}) and the tag's time left (${s.tag}) make 9:00`);
+      assert.ok(Math.abs(listLeft[i] - tagLeft[i]) <= 60, `the list (${s.list}) and the tag (${s.tag}) say the same time left`);
     });
     for (let i = 1; i < samples.length; i++) {
       assert.ok(tagLeft[i] <= tagLeft[i - 1], `the tag's time left never goes up: ${tagLeft.join(', ')}`);
       assert.ok(listLeft[i] <= listLeft[i - 1], `the list's time left never goes up: ${listLeft.join(', ')}`);
     }
-    const fell = tagLeft[0] - tagLeft.at(-1);
+    const fell = listLeft[0] - listLeft.at(-1);
     assert.ok(fell > 30 && fell < 90, `at ten times, about ten seconds of time left go by each second (${fell} in six)`);
     assert.ok(tagLeft[0] > 40 * 60 && tagLeft[0] <= 45 * 60, `at 8:15, about 45 minutes left (${tagLeft[0]} s)`);
   } finally { await page.close(); await app.stop(); }
@@ -197,12 +198,12 @@ test('a train\'s tag says what holds now: a way lost and found again with the cl
   try {
     await page.size(1500, 900);
     await edit(...RULES.map((rule) => ({ op: 'rule', rule, on: true })), { op: 'clock', at: '2026-12-21T08:42:00Z', running: false });
-    await page.until(`/leaves in 18:00/.test([...document.querySelectorAll('.train-tag')].find((t) => /Valley Flyer/.test(t.textContent))?.textContent ?? '')`, 'the Flyer leaving in 18 minutes');
+    await page.until(`/leaves in 18m/.test([...document.querySelectorAll('.train-tag')].find((t) => /Valley Flyer/.test(t.textContent))?.textContent ?? '')`, 'the Flyer leaving in 18 minutes');
     await edit({ op: 'unstate', subject: 'Millbrook', property: 'isTrackTo', object: 'HollowEnd' });
     await page.until(`/no known way/.test([...document.querySelectorAll('.train-tag')].find((t) => /Valley Flyer/.test(t.textContent))?.textContent ?? '')`, 'no known way, the track taken up');
     await edit({ op: 'state', subject: 'Millbrook', property: 'isTrackTo', object: 'HollowEnd' });
     await page.until('window.railway.plan().trains.find((t) => t.id === "ValleyFlyer").canGet', 'a way again');
     await new Promise((r) => setTimeout(r, 600));
-    assert.match(await tag(), /leaves in 18:00/, 'the tag says the time left again');
+    assert.match(await tag(), /leaves in 18m/, 'the tag says the time left again');
   } finally { await page.close(); await app.stop(); }
 });

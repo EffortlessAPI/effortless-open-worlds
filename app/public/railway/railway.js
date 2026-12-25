@@ -18,7 +18,7 @@ import { unknownsInto } from '../street/widgets/unknowns.js';
 import { railwayPlan, mapOf, riverOf } from './plan.js';
 import { worldNowOf, steadyReadAt, clockFace, paintClockFace } from '../street/scene/clock.js';
 import { clockTime as clockTimeOf } from '../time-words.js';
-import { passed, clockText } from '../street/scene/countdown.js';
+import { passed, clockText, minutesText } from '../street/scene/countdown.js';
 
 const $ = (id) => document.getElementById(id);
 const engine = () => new URLSearchParams(location.search).get('backend') || '';
@@ -795,7 +795,7 @@ function tagWords(x) {
   let text;
   if (x.left != null) {
     const left = Math.max(0, Math.ceil(x.left - passed(view.clock, readAt)));
-    text = words('railway-leaves-in', { station: labelOf(t.headsTo), left: clockText(left) });
+    text = words('railway-leaves-in', { station: labelOf(t.headsTo), left: minutesText(left) });
   } else {
     text = !t.at ? words('railway-depot') : !t.headsTo ? words('railway-no-destination') : t.there ? words('railway-there', { station: labelOf(t.headsTo) })
       : t.canGet ? words('railway-heads', { station: labelOf(t.headsTo) }) : words('railway-cannot', { station: labelOf(t.headsTo) });

@@ -398,7 +398,7 @@ test('The Valley Line, day one: grown one rule and one station at a time, a trai
     }
     const tag = await page.run('[...document.querySelectorAll(".train-tag")].find((t) => /Valley Flyer/.test(t.textContent)).textContent');
     assert.match(tag, /dep\. 9:00 AM/, 'the departure said as the clock says it, on 12 hours');
-    assert.match(tag, /leaves in 18:00/, 'the time left said as a clock reads it');
+    assert.match(tag, /leaves in 18m/, 'the time left said in minutes, with no seconds');
     await edit({ op: 'clock', at: '2026-12-21T09:00:05Z' });
     await page.until('window.railway.trainAt("ValleyFlyer")?.runs', 'at 9:00 the world says it has left, and it runs');
     await page.until('document.querySelector("#station-clock .station-clock-digits")?.textContent === "9:00 AM"', 'the station clock at 9:00 AM');

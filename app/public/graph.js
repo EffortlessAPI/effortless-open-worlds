@@ -193,9 +193,13 @@
     const n = Math.max(0, Math.ceil(from - gone)); shownLeft.set(key, n); return { from, n };
   };
   let lookedAt = 0, looksAtTheEnd = false;
+  // A moment still to come, said beside its time as the minutes to it, ticking with the world's clock: " (in 23m)" (owner, 2026-12-25: "the departs at can be 9:00 (in 23m)").
+  const worldNowMs = () => TW.instantMs(V.clock?.now) + (CD ? CD.passed(V.clock, lookedAt) * 1000 : 0);
+  const inMinutes = (atMs) => { const left = (atMs - worldNowMs()) / 1000; return Number.isFinite(left) && left > 0 && CD ? ` (in ${CD.minutesText(left)})` : ''; };
   setInterval(() => {
     if (!CD || !V?.clock) return;
     const gone = CD.passed(V.clock, lookedAt);
+    for (const el of document.querySelectorAll('.in-minutes')) { const t = inMinutes(Number(el.dataset.at)); if (el.textContent !== t) el.textContent = t; }
     for (const el of document.querySelectorAll('.count-down')) {
       const was = Number(el.dataset.left), left = Math.max(0, Math.ceil(was - gone));
       if (el.dataset.seconds !== String(left)) { el.dataset.seconds = String(left); el.textContent = CD.clockText(left); }
@@ -1455,7 +1459,7 @@
       if (p.boolean) { const on = String(value) === 'true'; lineIn(p.Property, p.Wording).push(`<input type="checkbox" data-value="${esc(p.Property)}" data-was="${on ? 'true' : ''}"${on ? ' checked' : ''} aria-label="${label}">`); }
       else lineIn(p.Property, p.Wording).push(`<input type="${p.number ? 'number' : 'text'}" data-value="${esc(p.Property)}" data-was="${esc(value ?? '')}" value="${esc(value ?? '')}" aria-label="${label}">` +
         // (a stated moment is typed as the world reads it, and said beside the box as a person reads it: a 12-hour time)
-        (p.instant && Number.isFinite(TW.instantMs(value)) ? `<small class="as-time" data-as-time="${esc(p.Property)}">${esc(timeOfDay(p, value))}</small>` : ''));
+        (p.instant && Number.isFinite(TW.instantMs(value)) ? `<small class="as-time" data-as-time="${esc(p.Property)}">${esc(TW.clockTime(value, { seconds: false }))}<span class="in-minutes" data-at="${TW.instantMs(value)}">${inMinutes(TW.instantMs(value))}</span></small>` : ''));
     }
     // A kind of link nobody has stated of them yet is a line too, with just its +, when a reader may state it and its domain fits what they are (no
     // domain, or one of their classes, stated or concluded): "is parked in" on a car that is parked nowhere (owner, 2026-12-20: "You can see that
