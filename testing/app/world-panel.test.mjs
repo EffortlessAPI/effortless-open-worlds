@@ -269,8 +269,9 @@ test('links, rules and classes are bands of a group, a rule names the links it a
     assert.deepEqual(bands, [['family', ['Links', 'Rules']], ['friends', ['Links', 'Rules']], ['school', ['Links', 'Rules', 'Works out']], ['person', ['Links', 'Rules']], ['home', ['Links', 'Rules', 'Works out']]], 'links, rules, what the world works out: a band is left out when it has nothing (About a person has the ghost line of Domain and range: an address or a favorite color makes somebody a Person)');
     const line = (rule) => page.run(`document.querySelector('#world-pop li.rule-tab[data-pick="${rule}"]:not(.ghost) .sentence').textContent`);
     assert.equal(await line('rule:inverse'), 'is parent of ⇄ is child of', 'a rule says which links it acts on, and the other end of its line');
-    assert.equal(await line('rule:subproperty'), 'is parent of ⊂ is ancestor of');
-    assert.equal(await line('rule:chain'), 'is grandparent of = is parent of ∘ is parent of');
+    assert.equal(await line('rule:subproperty'), "is parent of ⊂ is ancestor of · has home ⊂ keeps house at · keeps house at ⊂ lives at · lives at their spouse's home ⊂ keeps house at · lives at a parent's home ⊂ lives at",
+      'with the links of a home (2026-12-25), each said where it is a kind of another');
+    assert.equal(await line('rule:chain'), "is grandparent of = is parent of ∘ is parent of · lives at their spouse's home = is spouse of ∘ has home · lives at a parent's home = is child of ∘ keeps house at");
     assert.equal(await line('rule:disjoint'), 'is parent of ⊥ is spouse of');
     assert.match(await line('rule:symmetric'), /is spouse of ↔.*is friend of ↔.*is sibling of ↔/, 'Symmetric acts on spouse, friend and sibling');
     assert.match(await line('rule:domain'), /attends ⇥ Student → School/);

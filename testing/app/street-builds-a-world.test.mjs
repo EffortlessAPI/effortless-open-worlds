@@ -219,6 +219,8 @@ test('a world is built on the street from nothing: everyone leaves, the world ke
     await page.click(ux, uy);
     await page.until(`window.street.plan().households.length === 0 && window.street.plan().nowhere.length === 2 && window.street.plan().unknowns.length === 0`, 'each is a Person, on the empty lot');
     assert.deepEqual((await worldNow(app)).links, []);
+    // (the counts are drawn from the world's next answer, which may come a moment after the street's plan)
+    await page.until(`document.querySelector('#world-facts [data-facts="follows"]').textContent.trim().startsWith('0 ')`, 'no conclusion left');
     assert.deepEqual(await counts(), ['2 stated', '0 concluded', '0 defined']);
     await app.api('POST', '/api/edits/undo');
     await page.until(`window.street.plan().people.length === 2`, "the street after Undo");

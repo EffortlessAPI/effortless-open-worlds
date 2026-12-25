@@ -84,6 +84,11 @@ removes a thing, a literal fact, a property or a property axiom must call `syncC
 afterwards (the admin's write path and the Add fact form do). After editing `Things`,
 `Properties` or `PropertyAxioms` in the rulebook FILE by hand, run `node tools/sync-candidates.mjs`
 (`--check` says what would change): an axiom with no candidate rows concludes nothing, without a word.
+Since 2026-12-25 which rows there are also depends on what is STATED (no candidate a stated fact rules out: a house is
+nobody's parent), so every logged write ends by making them level (`levelCandidates` in `app/core/state.mjs`), whatever
+path made the change; a fact stated that a stated fact rules out gets its row and keeps it while it is said, and two
+disjoint classes of one individual are a `DisjointChecks` row as two disjoint kinds of link are
+(`testing/app/street-homes-are-the-worlds.test.mjs`).
 
 ## Every rule, in rounds, and a count of what is left (2026-12-01)
 

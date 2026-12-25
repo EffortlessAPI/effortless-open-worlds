@@ -44,13 +44,14 @@ test('a new individual gets its candidates, and loses them when it goes', () => 
   // The tests' world has 11 individuals before (8 and their 3 homes, since 2026-12-25), 13 object properties (her six, isAncestorOf, isSiblingOf and the five of a
   // home) and 5 classes (Person, Building, School, Student, House). A new individual gets each person-to-person kind both ways with each of the eight people,
   // never with a home (a house is nobody's parent or friend: House is disjoint with Person) = 7 kinds x 2 x 8; attends both ways where nothing rules it out (19); has
-  // home and lives at, which a house is the far end of (18 and 21); the home links none (only a chain from a class makes them true); and the 5 classes.
+  // home, keeps house at and lives at, which a house is the far end of (18, 21 and 21); the two chains from a class none (only such a chain makes them true); and
+  // the 5 classes.
   assert.deepEqual([ws.rows('Things').filter((t) => t.Kind === 'individual').length - 1, ws.rows('Properties').filter((p) => p.PropertyKind === 'object').length,
     ws.rows('Things').filter((t) => t.Kind === 'class').length], [11, 13, 5], 'the world the test starts from');
-  assert.equal(ws.rows('Statements').length - before.s, 7 * 2 * 8 + 19 + 18 + 21 + 5);
+  assert.equal(ws.rows('Statements').length - before.s, 7 * 2 * 8 + 19 + 18 + 21 + 21 + 5);
   assert.ok(ws.get('Firings', 'subproperty:Martin|isParentOf|Wendy>Martin|isAncestorOf|Wendy'), 'a parent is an ancestor');
   assert.ok(ws.get('Firings', 'transitive:Otto|isAncestorOf|Martin+Martin|isAncestorOf|Wendy>Otto|isAncestorOf|Wendy'), 'and an ancestor of an ancestor');
-  assert.equal(ws.rows('DisjointChecks').length - before.d, 2 * 8);
+  assert.equal(ws.rows('DisjointChecks').length - before.d, 2 * 8 + 1, 'parent and spouse with each of the eight, both ways, and House and Person of the new one (nothing says which it is)');
   assert.ok(ws.get('Firings', 'chain:Otto|isParentOf|Martin+Martin|isParentOf|Wendy>Otto|isGrandparentOf|Wendy'));
   assert.equal(ws.get('Statements', 'Wendy|isFriendOf|Donny').SortOrder >= 500000, true);
   assert.equal(added.removed, 0);

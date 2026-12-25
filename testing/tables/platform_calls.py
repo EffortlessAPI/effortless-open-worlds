@@ -84,7 +84,10 @@ def reasoner(stored: Path, tables: Path) -> dict:
                     if isinstance(o, URIRef) and p != RDF.type and local(p) in props and local(s) in ids and local(o) in ids})
     members = sorted({(local(c), local(i)) for i, c in g.subject_objects(RDF.type) if local(c) in classes and local(i) in ids})
     # (how many classes the tables' file defines: the comparison above is of two files that say the definitions)
-    defined_in_the_tables = sorted({local(c) for c in b.subjects(OWL.equivalentClass, None) if isinstance(c, URIRef)})
+    # (a class a chain begins from or goes through is also the equivalent of "is this C itself", a hasSelf restriction: that says how the chain is
+    # written, and defines nothing)
+    rolified = lambda r: (r, OWL.hasSelf, None) in b
+    defined_in_the_tables = sorted({local(c) for c, r in b.subject_objects(OWL.equivalentClass) if isinstance(c, URIRef) and not rolified(r)})
     return {"links": links, "classes": members, "sameOntology": same, "differences": differences, "triples": len(a), "defined": defined_in_the_tables}
 
 

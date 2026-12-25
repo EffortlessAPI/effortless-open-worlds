@@ -42,8 +42,8 @@ async function startOneSchool(options, { notPeople = [] } = {}) {
 // A world as it answers (GET /api/world), with only what the street asks about: who is in it, the links that hold, who is of which class, and
 // what each says. said: [who, property, what], a class when the property is isA, a link when what is somebody in the world, a value otherwise.
 // Everybody but the schools, the homes and whoever is `bare` has something known about them (a value the street does not read).
-// homes: [id, number, street] (a House of the world and what it states); lives: [who, home, stated = true] (lives at, as the world answers it: stated, or
-// concluded by its rules, which are the engines' and are held in street-homes-are-the-worlds.test.mjs, never here).
+// homes: [id, number, street] (a House of the world and what it states); lives: [who, home, stated = true] (lives at, as the world answers it: from a has home
+// stated, or concluded by its other rules, which are the engines' and are held in street-homes-are-the-worlds.test.mjs, never here).
 function world({ people, schools = [], parents = [], spouses = [], attends = [], big = [], bare = [], said = [], friends = [], homes = [], lives = [] }) {
   const homeIds = homes.map(([id]) => id), ids = [...people, ...homeIds, ...schools];
   const link = (property, subject, object) => ({ property, subject, object, stated: true });
@@ -54,7 +54,9 @@ function world({ people, schools = [], parents = [], spouses = [], attends = [],
     links: [...parents.map(([parent, child]) => link('isParentOf', parent, child)), ...spouses.map(([a, b]) => link('isSpouseOf', a, b)),
       ...friends.flatMap(([a, b, mirrored = false]) => (mirrored ? [link('isFriendOf', a, b), { ...link('isFriendOf', b, a), stated: false }] : [link('isFriendOf', a, b)])),
       ...attends.map(([student, school]) => link('attends', student, school)),
-      ...lives.map(([who, home, stated = true]) => ({ ...link('livesAt', who, home), stated, rules: stated ? ['subproperty'] : ['chain'] })),
+      ...lives.map(([who, home, stated = true]) => ({ ...link('livesAt', who, home), stated: false, rules: stated ? ['subproperty'] : ['chain'] })),
+      // (a home stated is a has home; the lives at it makes is the Subproperty rule's conclusion, as the world answers it)
+      ...lives.filter(([, , stated = true]) => stated).map(([who, home]) => ({ ...link('hasHome', who, home), stated: true, rules: [] })),
       ...said.filter(([, property, what]) => property !== 'isA' && ids.includes(what)).map(([who, property, what]) => link(property, who, what))],
     // Somebody is a person when the world says so: the fixture states Person for everybody the real model's rules would conclude it of (anyone not `bare`, and anyone a link or a
     // value names), and for nobody else.

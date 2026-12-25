@@ -323,6 +323,8 @@ export function createExplainer({ ws, definedSwitches = () => [] }) {
         ws.insert('Statements', { StatementId: id, Graph: ws.rows('Graphs')[0].GraphId, Subject: subjectId, Property: prop.PropertyId,
           ObjectThing: objectId ?? null, ObjectValue: objectId == null ? value : null, IsListed: false, IsBuiltIn: false, IsDetail: false,
           IsStated: false, ActivationSeq: 0, SortOrder: next.candidate++ });
+        // (listed before the rows are made level: a fact that a stated fact rules out, a house as somebody's ancestor, is a row only while somebody says it)
+        addToList(id, next);
         const more = syncCandidates(ws, next.candidate);          // and the ways a rule can read this fact
         next.candidate = more.nextSortOrder;
         candidates = { added: candidates.added + more.added + 1, removed: candidates.removed + more.removed };

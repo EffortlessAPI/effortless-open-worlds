@@ -124,6 +124,34 @@ test('a candidate a stated fact rules out is no row, and comes back when that fa
   assert.ok(!row('Home101MainSt|isParentOf|Otto'), 'stated again, it goes again');
 });
 
+// Which candidate rows there are depends on what is stated, so every change leaves them level with the facts, whatever made it (core/state.mjs write).
+// Until 2026-12-25 Start blank kept the rows the seed's stated houses had ruled out, and an OWL file taken straight back in made 2,800 of them (lap.test.mjs);
+// and a house said to be somebody's ancestor (so a Person, by the range) was no contradiction in the step-by-step form, which checked two disjoint kinds of
+// link but not two disjoint classes (owl-reasoner.test.mjs's random walk: HermiT inconsistent, here consistent).
+test('the candidate rows follow what is stated after any change, and two disjoint classes of one thing are a contradiction', async () => {
+  const hub = path.join(tempDir('homes-level-'), 'effortless-rulebook.json');
+  fs.copyFileSync(worldHub(), hub);
+  const app = await startApp({ engine: 'typescript', port: 44606, env: { RULEBOOK_PATH: hub } });
+  try {
+    const rows = async () => new Set((await app.api('GET', '/api/world-admin/tables/Statements')).rows.map((r) => r.StatementId));
+    assert.ok(!(await rows()).has('Home101MainSt|isParentOf|Otto'), 'a stated house is nobody\'s parent: no row');
+    await app.api('POST', '/api/scenarios/blank/run');
+    assert.ok((await rows()).has('Home101MainSt|isParentOf|Otto'), 'with nothing stated, nothing rules it out: the row is there after Start blank');
+    const ttl = await (await fetch('http://127.0.0.1:44606/api/owl/ontology.ttl?view=1')).text();
+    const before = (await app.api('GET', '/api/world-admin/changes')).unsavedTotal;
+    await fetch('http://127.0.0.1:44606/api/owl/import', { method: 'POST', headers: { 'content-type': 'text/turtle' }, body: ttl });
+    assert.equal((await app.api('GET', '/api/world-admin/changes')).unsavedTotal, before, 'the OWL file taken straight back in changes nothing');
+    await change(app, { op: 'rule', rule: 'domain', on: true }, { op: 'rule', rule: 'disjoint', on: true },
+      { op: 'state', subject: 'Home103MainSt', property: 'isA', object: 'House' });
+    assert.ok(!(await rows()).has('Otto|isAncestorOf|Home103MainSt'), 'the house stated again: nobody\'s descendant is a row');
+    await change(app, { op: 'state', subject: 'Otto', property: 'isAncestorOf', object: 'Home103MainSt' });
+    assert.ok((await rows()).has('Home103MainSt|isA|Person'), 'said anyway: the row the range concludes is there, for the check to find');
+    const checks = (await app.api('GET', '/api/world-admin/tables/DisjointChecks?computed=1')).rows.filter((r) => r.ViolationUnit === 1);
+    assert.deepEqual(checks.map((r) => r.DisjointCheckId), ['Home103MainSt|isA|House~Person'], 'a house that is somebody\'s descendant is a Person by the range: House and Person, which are disjoint');
+    assert.match(checks[0].AlarmText, /103 Main St is recorded as both House and Person, which are disjoint/);
+  } finally { app.stop(); }
+});
+
 test('a world saved with addresses, and a world file written with them, are read with homes', () => {
   const rows = {
     Things: [{ ThingId: 'Ann', Label: 'Ann', Kind: 'individual', SortOrder: 1 }, { ThingId: 'Bo', Label: 'Bo', Kind: 'individual', SortOrder: 2 }],

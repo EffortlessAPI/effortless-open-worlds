@@ -148,10 +148,16 @@ async function recordEdit(before) {
   const entries = ws.diffSince(before);
   return entries.length ? edits.record(ws.baseline, entries) : null;
 }
+// Which candidate rows there are depends on what is stated (candidates.mjs: none a stated fact rules out, a house as somebody's parent; and every row of an
+// individual of whom something is stated that leads to a class its classes rule out), so after every change, whatever made it (a scenario, a fact switched
+// on the explainer's page, an edit of the world, a file taken in), the rows are made level with the facts: one place, not each change's own. Until
+// 2026-12-25 only some paths did: Start blank kept the rows the seed's stated houses had ruled out, and the OWL file taken straight back in made 2,800 of
+// them (lap.test.mjs). A new candidate takes the sort order after the highest in use (Graphs.NextCandidateSortOrder says the same of the rows).
+const levelCandidates = () => syncCandidates(ws, Math.max(0, ...ws.rows('Statements').map((r) => Number(r.SortOrder) || 0)) + 1);
 function write(fn, { log = true } = {}) {
   const run = writing.catch(() => {}).then(async () => {
     const snapshot = ws.snapshot(), was = first, conceptWas = conceptFileVersion;
-    try { const result = await fn(); if (log) await recordEdit(snapshot); return result; } catch (e) { ws.restore(snapshot); first = was; conceptFileVersion = conceptWas; throw e; }
+    try { const result = await fn(); if (log) { levelCandidates(); await recordEdit(snapshot); } return result; } catch (e) { ws.restore(snapshot); first = was; conceptFileVersion = conceptWas; throw e; }
   });
   writing = run;
   return run;
@@ -166,6 +172,7 @@ const route = (fn) => async (req, res) => {
 const action = (fn) => route((req) => write(async () => {
   const engine = engineOf(req);
   const result = (await fn(req, engine)) || {};
+  levelCandidates();          // (before the page is computed: it shows the rows as they will stand)
   return { ...result, page: await explainer.page(engine) };
 }));
 
