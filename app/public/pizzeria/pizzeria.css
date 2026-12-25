@@ -50,9 +50,10 @@ main { position: relative; }
 .pie .pan { fill: #3b4148; } .pie .pan-in { fill: #23272c; }
 .pie .dough { fill: #f3d9a4; }
 .pie .crust { fill: none; stroke: var(--crust); stroke-linecap: butt; transition: stroke-dasharray .7s ease; }
-.pie:not(.closed) .crust { stroke: #e0b06e; }
+.pie:not(.closed) .crust { stroke: #ecc88f; }      /* (an open crust is paler: not baked shut) */
+.pie:not(.closed) .crust-shine { opacity: .35; }
 .pie .crust-shine { fill: none; stroke: #f0c98a; opacity: .7; transition: stroke-dasharray .7s ease; }
-.pie.closed .crust { stroke: #cf8f47; }
+.pie.closed .crust { stroke: #cb8a41; }
 .pie .open-edge { fill: none; stroke: #7d5a33; stroke-width: 1.6; stroke-dasharray: 3 6; stroke-linecap: round; opacity: .8; }
 .pie .char { fill: #7d4a1e; opacity: .55; }
 .pie .no-base { fill: #f4ead7; stroke: #b9a88c; stroke-width: 2; stroke-dasharray: 7 7; }

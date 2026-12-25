@@ -207,7 +207,11 @@ test('the pizza worlds are of type Pizza: every term is under the pizza namespac
     assert.ok(subjects.length > 60 && subjects.every((m) => m[1] === 'pizza'), 'no term of the world is written in another namespace');
     assert.ok(!text.includes(`<${TOWNS}`));
     // Every term the catalog binds for the Pizzeria is a term the world's export defines.
-    for (const iri of terms) assert.match(text, new RegExp(`^pizza:${iri.slice(PIZZA.length)} a `, 'm'), `${iri} is a term of the world`);
+    // (two kinds of class are never written as OWL, so the export has no term for them: one the world defines over the facts in hand, closed world, and one
+    // defined on a value a formula works out, the oven's two: a reasoner computes no value)
+    const menu = JSON.parse(fs.readFileSync(path.join(PROJECT, 'worlds', 'open-crust-menu.world.json'), 'utf8')), worked = new Set(menu.properties.filter((p) => p.formula).map((p) => p.id));
+    const notOwl = new Set(menu.definitions.filter((d) => d.IsClosedWorld === true || worked.has(d.OnProperty)).map((d) => d.ClassDefinitionId));
+    for (const iri of terms) if (!notOwl.has(iri.slice(PIZZA.length))) assert.match(text, new RegExp(`^pizza:${iri.slice(PIZZA.length)} a `, 'm'), `${iri} is a term of the world`);
     const published = path.join(PROJECT, 'docs', 'ns', 'pizza', 'pizza.ttl');
     assert.equal(fs.readFileSync(published, 'utf8'), text, 'docs/ns/pizza/pizza.ttl is not the export: python3 tools/publish-namespace.py');
     const page = fs.readFileSync(path.join(PROJECT, 'docs', 'ns', 'pizza', 'index.html'), 'utf8');

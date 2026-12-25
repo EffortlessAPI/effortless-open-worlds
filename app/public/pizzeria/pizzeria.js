@@ -15,7 +15,8 @@
 //   a new pizza, a new topping in a tub                              somebody new by that name, stated to be of that class
 //
 // Shared with the Street, never copied: the drawing helpers (../street/scene/svg.js), one individual's card (../street/scene/card.js), the world's bar and
-// the three counts (worldbar.js, factsbar.js), picking and the edit pencils (pick.js), the links of what is picked (../street/widgets/links.js), the list
+// the three counts (worldbar.js, factsbar.js), picking and the edit pencils (pick.js), a drag that states a fact, the lists beside a button and the explainer's
+// marks (dropfact.js), the links of what is picked (../street/widgets/links.js), the list
 // of what is not drawn (../street/widgets/unknowns.js), the notes under the picture (notes.js), the world's clock and its counts (clock.js, countdown.js),
 // the words of a time (/time-words.js) and the explainer every page of the world opens.
 import { mk, esc } from '../street/scene/svg.js';
@@ -29,6 +30,7 @@ import { unknownsInto } from '../street/widgets/unknowns.js';
 import { worldNowOf, steadyReadAt } from '../street/scene/clock.js';
 import { passed, clockText, countAt } from '../street/scene/countdown.js';
 import { clockTime } from '../time-words.js';
+import { dropFact, choose, ask, explainMarks } from '../street/scene/dropfact.js';
 import { pizzeriaPlan, scatter, seedOf, seeded } from './plan.js';
 
 const $ = (id) => document.getElementById(id);
@@ -87,7 +89,7 @@ function pie(p) {
   if (deep) s += '<circle class="pan" r="108"/><circle class="pan-in" r="103"/>';
   if (base) {
     // (the crust: a ring in pieces. Closed, the pieces meet and it is whole; open, there are gaps the board shows through: a topping could still come in)
-    const mid = R - crust / 2, circ = 2 * Math.PI * mid, n = 7, dash = circ / n, dashes = p.closed ? `${dash.toFixed(2)} 0` : `${(dash * 0.7).toFixed(2)} ${(dash * 0.3).toFixed(2)}`, turn = Math.round(rnd() * 40);
+    const mid = R - crust / 2, circ = 2 * Math.PI * mid, n = 7, dash = circ / n, dashes = p.closed ? `${dash.toFixed(2)} 0` : `${(dash * 0.64).toFixed(2)} ${(dash * 0.36).toFixed(2)}`, turn = Math.round(rnd() * 40);
     s += `<circle class="dough" r="${p.closed ? R - 1 : inner + 1.5}"/>`;
     s += `<circle class="crust" r="${mid}" stroke-width="${crust}" stroke-dasharray="${dashes}" transform="rotate(${turn})"/>`;
     s += `<circle class="crust-shine" r="${(mid + crust * 0.16).toFixed(1)}" stroke-width="${Math.max(2, crust * 0.2).toFixed(1)}" stroke-dasharray="${dashes}" transform="rotate(${turn})"/>`;
@@ -270,13 +272,13 @@ const linksOf = (id) => { const trap = new Set(plan.pizzas.filter((p) => p.alsoD
 const Pick = picking({ root: main, label: (id) => labelOf(id), changed: (id) => {
   for (const el of main.querySelectorAll('.lit')) el.classList.remove('lit');
   if (!id || !plan) { Links.show([], null); return; }
-  const lines = dragging ? [] : linksOf(id);
+  const lines = Drag.active() ? [] : linksOf(id);
   Links.show(lines, [id, ...lines.flatMap((l) => [l.s, l.o])]);
   // (a topping pointed at lights its pieces on every pizza that has it, and a pizza its toppings in the tray)
   for (const el of main.querySelectorAll(`[data-piece="${CSS.escape(id)}"], [data-chip="${CSS.escape(id)}"]`)) el.classList.add('lit');
   for (const l of lines) for (const other of [l.s, l.o]) if (other !== id) main.querySelector(`[data-thing="${CSS.escape(other)}"]`)?.classList.add('lit');
 } });
-main.addEventListener('pointerover', (e) => { const el = e.target.closest?.('[data-thing]'); if (el && !dragging) Pick.point(el.dataset.thing); });
+main.addEventListener('pointerover', (e) => { const el = e.target.closest?.('[data-thing]'); if (el && !Drag.active()) Pick.point(el.dataset.thing); });
 main.addEventListener('pointerout', (e) => { const el = e.target.closest?.('[data-thing]'); if (el && !el.contains(e.relatedTarget) && Pick.hovered() === el.dataset.thing) Pick.point(null); });
 
 // ------------------------------------------------------------------------------------------------ changing the world: one fact a gesture
@@ -318,97 +320,19 @@ function dropOf(src, target) {
   }
   return null;
 }
-// A drag: a copy of the thing follows the pointer, whatever it would say something of is marked, and the fact is said in words before it is dropped.
-let dragging = null;
-const hint = $('drop-hint');
-const targetAt = (x, y) => { for (const el of document.elementsFromPoint(x, y)) { let at = el.closest?.('[data-drop]'); while (at) { if (dropOf(dragging.src, at)) return at; at = at.parentElement?.closest?.('[data-drop]'); } } return null; };
-main.addEventListener('pointerdown', (e) => {
-  if (dragging || e.button !== 0 || e.target.closest('button, .pencil, .pencil-host, input, a')) return;      // (one drag at a time: a second finger starts nothing)
-  const el = e.target.closest('[data-drag]');
-  if (!el || !plan) return;
-  const kind = el.dataset.drag, id = el.dataset.inOven ?? el.dataset.thing ?? el.dataset.chip;
-  const start = { x: e.clientX, y: e.clientY };
-  let ghost = null;
-  const move = (ev) => {
-    if (!dragging && Math.hypot(ev.clientX - start.x, ev.clientY - start.y) < 6) return;
-    if (!dragging) {
-      dragging = { src: { kind, id, from: el.dataset.inOven ? 'oven' : null } };
-      ghost = document.createElement('div');
-      ghost.className = 'drag-ghost';
-      ghost.innerHTML = kind === 'pizza' ? `<span class="mini">${el.querySelector('.pie')?.outerHTML ?? face(imageOf(id), labelOf(id))}</span><b>${esc(labelOf(id))}</b>` : `${face(imageOf(id), labelOf(id))}<b>${esc(labelOf(id))}</b>`;
-      document.body.append(ghost);
-      document.documentElement.classList.add('dragging');
-      Pick.point(null);
-      for (const t of document.querySelectorAll('[data-drop]')) t.classList.toggle('drop-ok', !!dropOf(dragging.src, t)?.ops.length);
-    }
-    ev.preventDefault();
-    ghost.style.transform = `translate(${ev.clientX + 10}px, ${ev.clientY + 10}px)`;
-    const at = targetAt(ev.clientX, ev.clientY), would = at ? dropOf(dragging.src, at) : null;
-    for (const t of document.querySelectorAll('.drop-on')) if (t !== at) t.classList.remove('drop-on');
-    at?.classList.add('drop-on');
-    hint.hidden = !would; hint.textContent = would?.says ?? '';
-    hint.classList.toggle('nothing', !!would && !would.ops.length);
-    hint.style.transform = `translate(${Math.min(ev.clientX + 14, innerWidth - 260)}px, ${ev.clientY + 44}px)`;
-  };
-  const up = async (ev) => {
-    for (const [type, fn] of [['pointermove', move], ['pointerup', up], ['pointercancel', up]]) document.removeEventListener(type, fn);
-    if (!dragging) return;
-    const at = ev.type === 'pointerup' ? targetAt(ev.clientX, ev.clientY) : null, would = at ? dropOf(dragging.src, at) : null;
-    ghost?.remove(); hint.hidden = true; dragging = null;
-    document.documentElement.classList.remove('dragging');
-    for (const t of document.querySelectorAll('.drop-ok, .drop-on')) t.classList.remove('drop-ok', 'drop-on');
-    suppressClick = true; setTimeout(() => { suppressClick = false; }, 0);
-    if (would?.ops.length) await edit(would.ops);
-  };
-  document.addEventListener('pointermove', move, { passive: false }); document.addEventListener('pointerup', up); document.addEventListener('pointercancel', up);
-});
-let suppressClick = false;
+// A drag (../street/scene/dropfact.js, shared): a copy of the thing follows the pointer, whatever it would say something of is marked, and the fact is said in
+// words before it is dropped.
+const Drag = dropFact({ root: main, hint: $('drop-hint'), dropOf, onDrop: (ops) => edit(ops), started: () => Pick.point(null),
+  sourceOf: (el) => ({ kind: el.dataset.drag, id: el.dataset.inOven ?? el.dataset.thing ?? el.dataset.chip, from: el.dataset.inOven ? 'oven' : null }),
+  ghost: (src, el) => (src.kind === 'pizza' ? `<span class="mini">${el.querySelector('.pie')?.outerHTML ?? face(imageOf(src.id), labelOf(src.id))}</span><b>${esc(labelOf(src.id))}</b>` : `${face(imageOf(src.id), labelOf(src.id))}<b>${esc(labelOf(src.id))}</b>`) });
 
-// A small list beside a button, for a hand with no room to drag: pick one and the fact is stated. Each line says the fact first.
-let menu = null;
-function closeMenu() { menu?.remove(); menu = null; }
-function choose(anchor, title, items) {
-  closeMenu();
-  return new Promise((resolve) => {
-    menu = document.createElement('div');
-    menu.className = 'choose'; menu.setAttribute('role', 'dialog');
-    menu.innerHTML = `<b>${esc(title)}</b>${items.map((i, n) => `<button type="button" data-n="${n}"${i.already ? ' class="already"' : ''} title="${esc(i.says)}">${face(i.image, i.label)}<span>${esc(i.label)}</span>${i.note ? `<small>${i.note}</small>` : ''}</button>`).join('')}`;
-    document.body.append(menu);
-    const r = anchor.getBoundingClientRect(), w = Math.min(280, innerWidth - 16);
-    menu.style.width = `${w}px`;
-    menu.style.left = `${Math.max(8, Math.min(r.left, innerWidth - w - 8))}px`;
-    const h = menu.offsetHeight;
-    menu.style.top = `${r.bottom + 6 + h > innerHeight && r.top - 6 - h > 0 ? r.top - 6 - h : Math.min(r.bottom + 6, Math.max(8, innerHeight - h - 8))}px`;
-    menu.addEventListener('click', (e) => { const b = e.target.closest('button[data-n]'); if (b) { const pickd = items[Number(b.dataset.n)]; closeMenu(); resolve(pickd); } });
-    const away = (e) => { if (menu && !menu.contains(e.target)) { document.removeEventListener('pointerdown', away, true); closeMenu(); resolve(null); } };
-    setTimeout(() => document.addEventListener('pointerdown', away, true), 0);
-  });
-}
-// A name asked beside a button (a new pizza, a new topping): Enter says it, Escape or a press elsewhere lets it go.
-function ask(anchor, question) {
-  closeMenu();
-  return new Promise((resolve) => {
-    menu = document.createElement('form');
-    menu.className = 'choose ask';
-    menu.innerHTML = `<b>${esc(question)}</b><input type="text" autocomplete="off" enterkeyhint="done" aria-label="${esc(question)}">`;
-    document.body.append(menu);
-    const r = anchor.getBoundingClientRect(), w = Math.min(280, innerWidth - 16);
-    menu.style.width = `${w}px`; menu.style.left = `${Math.max(8, Math.min(r.left, innerWidth - w - 8))}px`; menu.style.top = `${Math.min(r.bottom + 6, innerHeight - 90)}px`;
-    const box = menu.querySelector('input');
-    box.focus();
-    const done = (v) => { document.removeEventListener('pointerdown', away, true); closeMenu(); resolve(v); };
-    const away = (e) => { if (menu && !menu.contains(e.target)) done(null); };
-    menu.addEventListener('submit', (e) => { e.preventDefault(); done(box.value.trim() || null); });
-    box.addEventListener('keydown', (e) => { if (e.key === 'Escape') done(null); });
-    setTimeout(() => document.addEventListener('pointerdown', away, true), 0);
-  });
-}
+// A list beside a button (dropfact.js choose), for a hand with no room to drag: pick one and the fact is stated. Each line says the fact first.
 async function pickFor(anchor, title, candidates, factOf) {
   const picked = await choose(anchor, title, candidates.map((c) => { const [s, p, o] = factOf(c.id); return { ...c, says: factWords(s, p, o), already: holdsStated(s, p, o) }; }));
   if (picked && !picked.already) { const [s, p, o] = factOf(picked.id); await edit([state(s, p, o)]); }
 }
 document.addEventListener('click', (e) => {
-  if (suppressClick || !plan) return;
+  if (Drag.justEnded() || !plan) return;
   const b = e.target.closest('button');
   if (!b || !document.body.contains(b)) return;
   const d = b.dataset, t = T();
@@ -423,23 +347,6 @@ document.addEventListener('click', (e) => {
   else if (d.newIn) newOf(d.newIn, b);
   else if (d.newPizza !== undefined) newOf(t.pie.pizza, b);
 });
-
-// ------------------------------------------------------------------------------------------------ the explainer (the same one every page of the world opens)
-let explainerReady = false, handed = null;
-const pageWindow = () => { let w = window; for (;;) { let up = null; try { up = w.parent !== w && w.parent.document ? w.parent : null; } catch { up = null; } if (!up) return w; w = up; } };
-async function explain() {
-  const X = window.EffortlessExplainer;
-  if (!X) return;
-  const served = (await api('GET', '/world-tables/explainer/rulebook-explainer-dag/stamp.json')).stamp;
-  if (served !== window.__EFFORTLESS_EXPLAINER__?.stamp) { handed = null; await X.refresh(); }
-  if (served !== window.__EFFORTLESS_EXPLAINER__?.stamp) return;
-  if (!explainerReady) { X.init({ mode: 'modal', corner: 'bottom-right', cardWindow: pageWindow, routing: { navigateTable: (table) => X.openModal(table || null) } }); explainerReady = true; } else X.enhanceCells(document);
-  const { rows, at } = await api('GET', '/api/tables/rows');
-  const these = JSON.stringify([rows, at]);
-  if (these === handed) return;
-  handed = these;
-  X.setRows(rows, { now: at });
-}
 
 // ------------------------------------------------------------------------------------------------ the world, looked at every couple of seconds
 // What moves with the clock is painted on every look and every second between looks; the page is drawn again only when what the world says changed.
@@ -496,7 +403,7 @@ async function look() {
   Pick.sync((id) => !!main.querySelector(`[data-thing="${CSS.escape(id)}"]`));
   pencils(main, { label: (id) => labelOf(id), open: (id, el) => Card.show(id, el) });
   paintClock();
-  explain().catch((e) => console.error(e));
+  explainMarks(api).catch((e) => console.error(e));      // (the explainer every page of the world opens: dropfact.js)
 }
 const guard = () => look().catch((e) => { console.error(e); say(e.message); });
 window.addEventListener('message', (e) => { if (e.origin === location.origin && e.data?.type === 'erb-look') guard(); });
