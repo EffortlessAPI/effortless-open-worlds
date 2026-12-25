@@ -49,7 +49,7 @@ such names out.
 
 ## A visualizer is a row of the catalog
 
-The twenty visualizers are individuals of class Visualizer in the Administration world. Each one states:
+The visualizers (twenty-four today) are individuals of class Visualizer in the Administration world. Each one states:
 
 - its page and where it is hosted (in the platform, or on another site);
 - what it reads (the facts, the tables, a form, a file);
@@ -68,7 +68,13 @@ rules conclude (a step is ready when it is not done and no step before it is not
 shows the class a step is in. A world that defines neither shows no such state.
 
 **Standard views, on every world:** Graph, OWL and SHACL, LinkML, the Ontology editor, the Concept editor, the
-Postgres tables, the rulebook editor, Excel, Docs and Discuss.
+Postgres tables, the rulebook editor, Excel, Docs, Discuss and the HermiT validator.
+
+**The HermiT validator** is the one view that walks a world in the first person: one thing in the middle, the things
+it is linked to round it as doors, and on every line a mark for who vouches for it (stated; HermiT agrees; the
+engines agree). It names no class and no property, so it shows any world of any type, and it is what the header's
+Ask HermiT opens on every page ([The tour](tour.md#the-hermit-validator)). Its parts (the point of view, the doors,
+the vouchers, the blanks, the questions, the cast) are widgets of the catalog like any picture's.
 
 Every picture reads one call, `GET /api/world`, which returns what holds, stated or concluded, and by which kind of
 rule. A picture changes the world with `POST /api/world/edit`, as an operation such as "state this fact". The terms

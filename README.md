@@ -79,7 +79,8 @@ the world what holds and draws the answer; it decides nothing. Formulas run on t
 - **Beyond OWL.** A class defined by a closed-world count or by comparing two values is concluded by the rules and
   kept out of the OWL file, because OWL has no way to say it ([Formats and round trips](docs/formats.md)).
 - **Two checks, two questions.** The engines agreeing shows each compiler is faithful to the formulas. HermiT, which
-  knows nothing of this project, shows the formulas are right.
+  knows nothing of this project, shows the formulas are right. **Ask HermiT**, on every page, opens the HermiT
+  validator: the world from one thing's point of view, each line with who vouches for it.
 
 ## The receipts
 

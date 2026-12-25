@@ -93,7 +93,11 @@ Three engines agreeing shows that three compilers are faithful to one set of for
 are right. For that, the exported OWL (with the axioms of the rules that are switched on) goes to HermiT, which knows
 nothing of this project, and what it entails is held against what the rulebook concluded, fact for fact.
 
-- **In the app**: **Ask HermiT**, beside Compare, does it for the world as it stands and says how many facts both hold.
+- **In the app**: **Ask HermiT**, on the header of every page, opens the HermiT validator
+  ([The tour](tour.md#the-hermit-validator)): the world as it stands from one thing's point of view, each of that
+  thing's conclusions marked as entailed by HermiT, or, where OWL cannot say it, as the same cell on every engine.
+  It holds HermiT against what the pages show, the world's tables, which also conclude for the kinds of fact a
+  world brings.
 - **In the tests**: [`testing/app/owl-reasoner.test.mjs`](../testing/app/owl-reasoner.test.mjs) walks random worlds: facts
   stated and switched, every rule on and off, and axioms the seed does not have (a property made symmetric or
   transitive, an inverse, a subproperty, a chain), added the way the ontology form adds a row. On 2026-12-01 it compared 128 worlds (86 on TypeScript, 30 on
@@ -130,12 +134,14 @@ orchestration/owl_reasoner.py ask <ontology.json>`) answers each three ways:
   rebuild keeps her rule. OWL does not: make `isFriendOf` transitive as well as symmetric and HermiT concludes that
   Donny is a friend of Donny, and may conclude further facts from that. This is the only difference the tests found,
   and they show it is the only one: when HermiT concludes self links, the test states those same links in the
-  rulebook (a stated self link is read by the rules here too), asks again, and the two then agree exactly. Ask HermiT
-  lists them when there are any.
+  rulebook (a stated self link is read by the rules here too), asks again, and the two then agree exactly. The
+  validator lists them for the thing in the middle, as what HermiT also concludes.
 - **HermiT refuses what OWL 2 DL forbids, and the rulebook does not.** A disjoint pair on a property that is
   transitive or chained, or chains that feed each other in a circle, are outside OWL 2 DL and HermiT will not reason
-  over them. The rulebook has no such restriction and concludes anyway; there is then no answer to hold it against,
-  and Ask HermiT says so in HermiT's words.
+  over them. The rulebook has no such restriction and concludes anyway. The validator says so in HermiT's words,
+  and asks a second time without the axioms that only forbid (the Disjoint rule's): where a disjoint pair is all that
+  put the file outside the profile, HermiT then answers, and what it cannot be asked about is vouched for by the
+  engines agreeing.
   One built-in world is that case on purpose: in **The Valley Line, day one**, "is cut off from" is disjoint with "can
   reach", and "can reach" is transitive, so the world's ontology is outside OWL 2 DL ("Use of non-simple property in
   an axiom", in HermiT's words). Its links and classes are still held to an OWL 2 RL reasoner, which has no such
