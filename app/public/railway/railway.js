@@ -466,11 +466,14 @@ function drawStation(s) {
   const board = mk('g', { class: 'board', transform: 'translate(0 -80)' }, g);
   mk('rect', { x: -bw / 2, y: -11, width: bw, height: 20, rx: 4 }, board);
   const t = mk('text', { y: 4 }, board); t.textContent = name;
-  // the platform in front of the track: its paving, the yellow line along its edge, its face, two benches
-  mk('rect', { x: -60, y: 15, width: 120, height: 12, rx: 2, fill: '#e4ddcc' }, g);
-  mk('rect', { x: -60, y: 23, width: 120, height: 4, fill: '#b8ac94' }, g);
-  mk('rect', { x: -60, y: 15, width: 120, height: 2.2, fill: '#e6b43c' }, g);
-  for (const x of [-40, 24]) { mk('rect', { x, y: 18.5, width: 16, height: 3, rx: 1, fill: '#7b5b3e' }, g); mk('rect', { x: x + 1, y: 17, width: 14, height: 1.4, fill: '#9a7652' }, g); }
+  // the platform in front of the track: its paving, the yellow line along its edge, its face, two benches. Only where the track runs level past the
+  // station: the branch up to a station in the hills arrives on a slope, and a flat strip lay across its rails like a stray slab (owner, 2026-12-25)
+  if (p.y >= BASE - 1) {
+    mk('rect', { x: -60, y: 15, width: 120, height: 12, rx: 2, fill: '#e4ddcc' }, g);
+    mk('rect', { x: -60, y: 23, width: 120, height: 4, fill: '#b8ac94' }, g);
+    mk('rect', { x: -60, y: 15, width: 120, height: 2.2, fill: '#e6b43c' }, g);
+    for (const x of [-40, 24]) { mk('rect', { x, y: 18.5, width: 16, height: 3, rx: 1, fill: '#7b5b3e' }, g); mk('rect', { x: x + 1, y: 17, width: 14, height: 1.4, fill: '#9a7652' }, g); }
+  }
   if (s.kind === 'terminus') {
     // buffers at the end the track does not go on from
     const away = awayFrom(s.id);

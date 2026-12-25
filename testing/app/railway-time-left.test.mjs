@@ -37,17 +37,17 @@ test('a value worked out as seconds from now counts down as seconds; one divided
   assert.ok(!countsDown('=DATETIME_DIFF(NOW(), {{departsAt}}, "seconds") >= 0'), 'a yes or no counts nothing');
 });
 
-test('the Valley Flyer\'s time left: one countdown, on its tag and in the Follows list, going down with the station clock and always making 9:40', { timeout: 300000 }, async () => {
+test('the Valley Flyer\'s time left: one countdown, on its tag and in the Follows list, going down with the station clock and always making 9:00', { timeout: 300000 }, async () => {
   const app = await startApp({ port: 44150, env: { RULEBOOK_PATH: dayOne('railway-time-left-') } });
   const page = await openPage('http://127.0.0.1:44150/railway/', { timeoutMs: 30000 });
   try {
     await page.size(1500, 900);
     await app.api('POST', '/api/world/edit', { ops: [...RULES.map((rule) => ({ op: 'rule', rule, on: true })), { op: 'clock', at: '2026-12-21T08:15:00Z', running: true, speed: 10 }] });
-    await page.until('window.railway?.plan()?.trains.find((t) => t.id === "ValleyFlyer")?.waits', 'the Flyer waiting for 9:40');
+    await page.until('window.railway?.plan()?.trains.find((t) => t.id === "ValleyFlyer")?.waits', 'the Flyer waiting for 9:00');
     await page.run('window.railway.pick("ValleyFlyer"); window.railway.facts.open("follows"); true');
     const LIST = '#facts-pop li.fact .count-down[data-key="ValleyFlyer|timeLeft"]';
     await page.until(`!!document.querySelector(${JSON.stringify(LIST)})`, 'the Flyer\'s time left in the Follows list, counting');
-    const departs = Date.parse('2026-12-21T09:40:00Z');
+    const departs = Date.parse('2026-12-21T09:00:00Z');
     const samples = [];
     for (let i = 0; i < 30; i++) {
       samples.push(await page.run(`(() => {
@@ -60,7 +60,7 @@ test('the Valley Flyer\'s time left: one countdown, on its tag and in the Follow
     const listLeft = samples.map((s) => { assert.match(s.list, /^\d+(?::\d{2}){1,2}$/, `the list says it as a clock reads it: "${s.list}"`); return seconds(s.list); });
     samples.forEach((s, i) => {
       const byClock = (departs - Date.parse(s.now)) / 1000;
-      assert.ok(Math.abs(byClock - tagLeft[i]) <= 3, `the station clock (${s.now}) and the tag's time left (${s.tag}) make 9:40`);
+      assert.ok(Math.abs(byClock - tagLeft[i]) <= 3, `the station clock (${s.now}) and the tag's time left (${s.tag}) make 9:00`);
       assert.ok(Math.abs(listLeft[i] - tagLeft[i]) <= 4, `the list (${s.list}) and the tag (${s.tag}) say the same time left`);
     });
     for (let i = 1; i < samples.length; i++) {
@@ -69,7 +69,7 @@ test('the Valley Flyer\'s time left: one countdown, on its tag and in the Follow
     }
     const fell = tagLeft[0] - tagLeft.at(-1);
     assert.ok(fell > 30 && fell < 90, `at ten times, about ten seconds of time left go by each second (${fell} in six)`);
-    assert.ok(tagLeft[0] > 80 * 60 && tagLeft[0] <= 85 * 60, `at 8:15, about 85 minutes left (${tagLeft[0]} s)`);
+    assert.ok(tagLeft[0] > 40 * 60 && tagLeft[0] <= 45 * 60, `at 8:15, about 45 minutes left (${tagLeft[0]} s)`);
   } finally { await page.close(); await app.stop(); }
 });
 
@@ -196,13 +196,13 @@ test('a train\'s tag says what holds now: a way lost and found again with the cl
   const tag = () => page.run(`[...document.querySelectorAll('.train-tag')].find((t) => /Valley Flyer/.test(t.textContent))?.querySelector('.tag-where')?.textContent ?? ''`);
   try {
     await page.size(1500, 900);
-    await edit(...RULES.map((rule) => ({ op: 'rule', rule, on: true })), { op: 'clock', at: '2026-12-21T09:12:00Z', running: false });
-    await page.until(`/leaves in 28:00/.test([...document.querySelectorAll('.train-tag')].find((t) => /Valley Flyer/.test(t.textContent))?.textContent ?? '')`, 'the Flyer leaving in 28 minutes');
+    await edit(...RULES.map((rule) => ({ op: 'rule', rule, on: true })), { op: 'clock', at: '2026-12-21T08:42:00Z', running: false });
+    await page.until(`/leaves in 18:00/.test([...document.querySelectorAll('.train-tag')].find((t) => /Valley Flyer/.test(t.textContent))?.textContent ?? '')`, 'the Flyer leaving in 18 minutes');
     await edit({ op: 'unstate', subject: 'Millbrook', property: 'isTrackTo', object: 'HollowEnd' });
     await page.until(`/no known way/.test([...document.querySelectorAll('.train-tag')].find((t) => /Valley Flyer/.test(t.textContent))?.textContent ?? '')`, 'no known way, the track taken up');
     await edit({ op: 'state', subject: 'Millbrook', property: 'isTrackTo', object: 'HollowEnd' });
     await page.until('window.railway.plan().trains.find((t) => t.id === "ValleyFlyer").canGet', 'a way again');
     await new Promise((r) => setTimeout(r, 600));
-    assert.match(await tag(), /leaves in 28:00/, 'the tag says the time left again');
+    assert.match(await tag(), /leaves in 18:00/, 'the tag says the time left again');
   } finally { await page.close(); await app.stop(); }
 });
