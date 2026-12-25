@@ -35,7 +35,7 @@ test('the page names no term of any world: the catalog binds every one it draws'
   const bindings = widgetBindings(JSON.parse(fs.readFileSync(path.join(PROJECT, 'worlds/administration.world.json'), 'utf8')));
   const terms = new Set(['StepCard', 'FlowArrows', 'SkillChips'].flatMap((w) => Object.values(bindings[w].roles)));
   const schedule = Object.values(bindings.StepSchedule.roles);   // (the step schedule's own terms, the world's: what the steps' times are concluded from)
-  assert.deepEqual([...schedule].sort(), ['actualMinutes', 'expectedReadyAt', 'expectedStartAt', 'finishedAt', 'minutesBehindQuote', 'overMinutes', 'startedAt']);
+  assert.deepEqual([...schedule].sort(), ['actualMinutes', 'delayMinutes', 'expectedReadyAt', 'expectedStartAt', 'finishedAt', 'minutesBehindQuote', 'overMinutes', 'runningOverMinutes', 'runningSince', 'startedAt']);
   assert.deepEqual([...terms].sort(), ['OpenStep', 'ReadyStep', 'Skill', 'Step', 'WaitingStep', 'comesBefore', 'isDone', 'leadsTo', 'needsSkill', 'takesMinutes']);
   const found = [];
   for (const file of fs.readdirSync(WORKFLOW).filter((f) => f.endsWith('.js'))) fs.readFileSync(path.join(WORKFLOW, file), 'utf8').split('\n').forEach((line, i) => {
