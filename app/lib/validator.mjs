@@ -236,12 +236,14 @@ export function vouch(view, pov, reading, compared) {
       // What the engines agree on here is said in lines, the unit of the headline: a line the engines work out has a cell, a value somebody typed has none.
       // The whole world is claimed only when the whole world agreed: a cell that differs somewhere else is said, with how many.
       const elsewhere = compared.differingCount + compared.missingRowCount;
-      const mine = cells === 0 ? T('validator-say-engines-none', { engines: who, name })
+      const mine = pov.lines.length === 0 ? T('validator-say-engines-nothing', { engines: who, name })
+        : cells === 0 ? T('validator-say-engines-none', { engines: who, name })
         : cells === pov.lines.length ? T('validator-say-engines-agree', { engines: who, name })
         : T('validator-say-engines-agree-some', { engines: who, name, cells, lines: pov.lines.length });
       const rest = elsewhere ? T('validator-say-engines-elsewhere', { count: elsewhere, all: compared.cells }) : T('validator-say-engines-whole', { all: compared.cells });
       const left = compared.skipped?.length ? ` ${T('validator-say-engines-skipped', { engines: compared.skipped.map((e) => e.label).join(', ') })}` : '';
-      says.push({ tone: elsewhere ? 'note' : 'good', about: 'engines', text: `${mine} ${rest}${left}` });
+      // (of a thing nothing is said about there is no "the same goes for": only a difference elsewhere is added)
+      says.push({ tone: elsewhere ? 'note' : 'good', about: 'engines', text: `${mine}${pov.lines.length || elsewhere ? ` ${rest}` : ''}${left}` });
     }
   }
   if (counts.nobody) says.push({ tone: 'bad', about: 'nobody', text: N('validator-say-nobody', counts.nobody) });

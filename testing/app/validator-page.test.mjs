@@ -232,10 +232,12 @@ test('going to somebody by a part of the name, a name nobody has, a class picked
     await page.until(`document.getElementById('message').textContent === 'Nobody in this world is called fl'`, 'Flat 4B and Flat 7A both begin so');
     assert.equal(await page.run(`window.validator.thing()`), 'MapleCourt');
     // while a check is out, what is on record already wears its mark: that it was stated is the world's own answer
-    await page.run(`(() => { window.__during = null; const seen = () => { if (document.body.dataset.checked === '0' && !window.__during) window.__during = { stated: document.querySelector('[data-line="is:MapleCourt|RetirementHome"] .mark').dataset.by, concluded: document.querySelector('[data-line="is:MapleCourt|Building"] .mark').dataset.by, chips: [...document.querySelectorAll('#tally li')].map((li) => li.textContent.trim()) }; }; new MutationObserver(seen).observe(document.body, { attributes: true, subtree: true, childList: true }); return true; })()`);
+    await page.run(`(() => { window.__during = null; const seen = () => { if (document.body.dataset.checked === '0' && !window.__during) window.__during = { stated: document.querySelector('[data-line="is:MapleCourt|RetirementHome"] .mark').dataset.by, concluded: document.querySelector('[data-line="is:MapleCourt|Building"] .mark').dataset.by, chips: [...document.querySelectorAll('#tally li')].map((li) => li.textContent.trim()), slow: [document.querySelector('#says .slow')?.hidden, document.querySelector('#says .slow')?.textContent] }; }; new MutationObserver(seen).observe(document.body, { attributes: true, subtree: true, childList: true }); return true; })()`);
     await page.run(`document.getElementById('again').click()`);
     await page.until(`window.validator.checked() && !!window.__during`, 'checked again');
-    assert.deepEqual(await page.run(`window.__during`), { stated: 'stated', concluded: 'pending', chips: ['●5 on record', '3 being checked'] });
+    assert.deepEqual(await page.run(`window.__during`), { stated: 'stated', concluded: 'pending', chips: ['●5 on record', '3 being checked'],
+      // (what a check that is still out after three seconds is doing waits there, hidden: the first check of a world makes each engine's part, up to a quarter of a minute)
+      slow: [true, 'The first check of a world after the app starts makes each engine’s part for that world. It can take a quarter of a minute, once.'] });
     assert.deepEqual(page.errors().filter((e) => !/Person is a class/.test(e)), [], 'the page threw nothing else');
   } finally { await page.close(); await app.stop(); }
 });

@@ -6013,7 +6013,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"WorldTextId": "validator-q-expected-other", "Text": "expected {answer} when it was written: this world answers otherwise now", "Name": "validator-q-expected-other"},
       {"WorldTextId": "validator-q-needs-rules", "Text": "Not asked here: the question is for a world with {rules} on.", "Name": "validator-q-needs-rules"},
       {"WorldTextId": "validator-q-needs-kind", "Text": "Not asked here: “{kind}” is switched out of this world’s ontology.", "Name": "validator-q-needs-kind"},
-      {"WorldTextId": "validator-q-open-world", "Text": "This world never says no: a fact holds or is not known. HermiT says “does not hold” when stating the fact would contradict what is on record.", "Name": "validator-q-open-world"}
+      {"WorldTextId": "validator-q-open-world", "Text": "This world never says no: a fact holds or is not known. HermiT says “does not hold” when stating the fact would contradict what is on record.", "Name": "validator-q-open-world"},
+      {"WorldTextId": "validator-say-engines-nothing", "Text": "{engines} each worked this world out. Nothing is said about {name} for them to work out.", "Name": "validator-say-engines-nothing"},
+      {"WorldTextId": "validator-checking-first", "Text": "The first check of a world after the app starts makes each engine’s part for that world. It can take a quarter of a minute, once.", "Name": "validator-checking-first"}
     ]
   },
   "Engines": {
@@ -90986,4 +90988,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Worlds": "world"
     }
   }
-}, stamp: "e05d2eca9ef8eb00" };
+}, stamp: "735bb6efe4db1175" };

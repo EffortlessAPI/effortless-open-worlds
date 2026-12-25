@@ -393,6 +393,7 @@ test('a line HermiT does not hold, a cell the engines differ on, and nobody to a
     const zed = pointOfView(lone, 'Zed');
     a = vouch(lone, zed, hermit(all), agreed);
     assert.deepEqual([zed.lines.length, a.state, a.headline, a.counts.verified], [0, 'empty', 'Nothing is said about Zed yet', 0]);
+    assert.match(a.says.find((x) => x.about === 'engines').text, /Nothing is said about Zed for them to work out\. The same goes for all 100 cells of the whole world\.$/);
     // a class or a kind of fact is no thing to see the world from, and says what it is
     assert.throws(() => pointOfView(view, 'Person'), /^Error: Person is a class of this world, and the validator shows the world from one of its things$/);
     assert.throws(() => pointOfView(view, 'isParentOf'), /^Error: “is parent of” is a kind of fact of this world/);

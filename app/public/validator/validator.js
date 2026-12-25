@@ -25,7 +25,7 @@ let questions = null;        // { thing, rowsAt, answer | error }: the questions
 let engines = [];            // the platform's engines (GET /api/engines)
 let parts = null;            // the widgets the catalog says the validator implements
 let trail = [];              // the way here: the things walked through, the last the one in the middle
-let asking = 0, looking = false, lit = null;
+let asking = 0, looking = false, lit = null, slow = null;
 const marks = new Map();     // line id -> vouch, of the last check (kept while the rows stand, so a look between checks keeps its marks)
 
 const words = (key, values) => {
@@ -121,7 +121,10 @@ function drawVerdict() {
   $('says').innerHTML = a
     ? a.says.map((s) => `<li class="${esc(s.tone)}" data-about="${esc(s.about)}">${esc(s.text)}</li>`).join('')
       + (a.hermit.ms != null && a.engines.ms != null ? `<li class="quiet" data-about="timing">${esc(words('validator-checked', { engine: world.engineLabels?.[pov.engine] ?? pov.engine, hermit: a.hermit.ms, engines: a.engines.ms }))}${pov.clock?.running && a.engines.compared ? ` ${esc(words('validator-clock-runs'))}` : ''}</li>` : '')
-    : pov.lines.length ? `<li class="quiet working">${esc(words('validator-checking-who'))}</li>` : '';
+    : pov.lines.length ? `<li class="quiet working">${esc(words('validator-checking-who'))}</li><li class="quiet slow" hidden>${esc(words('validator-checking-first'))}</li>` : '';
+  // (a check that is still out after three seconds is the first of this world since the app started: each engine's part is being made, and the page says so)
+  clearTimeout(slow);
+  if (!a && pov.lines.length) slow = setTimeout(() => { const li = document.querySelector('#says .slow'); if (li) li.hidden = false; }, 3000);
 }
 
 // ------------------------------------------------------------------ the middle: the thing itself

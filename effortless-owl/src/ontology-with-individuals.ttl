@@ -51026,3 +51026,13 @@ effortless-open-worlds:validator-q-open-world a owl:NamedIndividual , effortless
     erb:key "validator-q-open-world" ;
     effortless-open-worlds:worldTextId "validator-q-open-world" ;
     effortless-open-worlds:text "This world never says no: a fact holds or is not known. HermiT says “does not hold” when stating the fact would contradict what is on record." .
+
+effortless-open-worlds:validator-say-engines-nothing a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
+    erb:key "validator-say-engines-nothing" ;
+    effortless-open-worlds:worldTextId "validator-say-engines-nothing" ;
+    effortless-open-worlds:text "{engines} each worked this world out. Nothing is said about {name} for them to work out." .
+
+effortless-open-worlds:validator-checking-first a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
+    erb:key "validator-checking-first" ;
+    effortless-open-worlds:worldTextId "validator-checking-first" ;
+    effortless-open-worlds:text "The first check of a world after the app starts makes each engine’s part for that world. It can take a quarter of a minute, once." .

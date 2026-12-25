@@ -16347,6 +16347,12 @@ VALUES ('validator-q-needs-kind', 'Not asked here: “{kind}” is switched out 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('validator-q-open-world', 'This world never says no: a fact holds or is not known. HermiT says “does not hold” when stating the fact would contradict what is on record.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('validator-say-engines-nothing', '{engines} each worked this world out. Nothing is said about {name} for them to work out.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('validator-checking-first', 'The first check of a world after the app starts makes each engine’s part for that world. It can take a quarter of a minute, once.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
 -- ----------------------------------------------------------------------------
 -- Engines: The execution engines the page can be computed by. Each is a build output of this rulebook.
 -- ----------------------------------------------------------------------------
