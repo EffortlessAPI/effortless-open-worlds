@@ -14,7 +14,10 @@ Built and committed: the server's answer (`app/lib/validator.mjs`, `app/routes/v
 Green and recorded: `validator-answer` (7 tests, 55 s), `validator-page` (2, 24 s), `hermit-anywhere`. The pictures at 1920 by 1080 were
 looked at (Ella; Ella with the wrong marriage; Mara and Hill Farm of the Kitchen; Odile; Ashford; Millbrook on day one with the rules on;
 Clara; the window over the Kitchen; Marlow Primary's 27 doors; a phone) and what read badly was put right (below, "What the pictures
-showed"). Next: the quick suite (`node testing/run-all.mjs --under 30`) with whatever this turned red put right.
+showed"). The quick suite (`node testing/run-all.mjs --under 30`, 216 files) found what this had turned red, and each was put right: the
+catalog's own world counted its individuals and concluded the validator's widgets to be used by no story; the published Administration
+namespace was behind; `docs/model.md` counted the text rows; three words were read by nothing; `visualizers.test.mjs` listed the views.
+`world-views.test.mjs` opens the validator on a Town, an Administration world and a Process with no error.
 
 Not done, and known: HermiT could vouch for a class whose definition OWL can say (Big school) and today the engines do; a door is not
 dragged onto another to state a link (the State a fact popup does it); `POST /api/owl/check` still answers as before for a small world.
