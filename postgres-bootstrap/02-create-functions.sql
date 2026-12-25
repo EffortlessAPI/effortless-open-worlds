@@ -310,6 +310,26 @@ RETURNS INTEGER AS $$
   SELECT ((SELECT COALESCE(MAX((sort_order)::numeric), 0) FROM statements WHERE graph = p_graph_id))::integer;
 $$ LANGUAGE sql STABLE;
 
+-- calc_graphs_max_house_number
+-- Field: Graphs.MaxHouseNumber
+-- Type: aggregation | DataType: integer | Returns: INTEGER
+
+
+CREATE OR REPLACE FUNCTION calc_graphs_max_house_number(p_graph_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT ((SELECT COALESCE(MAX((((SELECT (NULLIF((CASE WHEN (COALESCE(COALESCE(NULLIF(erb_r1.property, ''), '') = 'houseNumber', FALSE) AND COALESCE(COALESCE((calc_statements_in_effect_unit(erb_r1.statement_id))::NUMERIC, 0) = 1, FALSE)) THEN ((NULLIF(erb_r1.object_value, ''))::NUMERIC)::text ELSE (0)::text END)::text, '')::numeric)::integer))::integer)::numeric), 0) FROM statements erb_r1 WHERE graph = p_graph_id))::integer;
+$$ LANGUAGE sql STABLE;
+
+-- calc_graphs_next_house_number
+-- Field: Graphs.NextHouseNumber
+-- Type: calculated | DataType: integer | Returns: INTEGER
+
+
+CREATE OR REPLACE FUNCTION calc_graphs_next_house_number(p_graph_id TEXT)
+RETURNS INTEGER AS $$
+  WITH __erb_dedup_v1 AS (SELECT calc_graphs_max_house_number(p_graph_id) AS val) SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (CASE WHEN COALESCE(((SELECT val FROM __erb_dedup_v1))::NUMERIC, 0) > 100 THEN ((SELECT val FROM __erb_dedup_v1))::text ELSE (100)::text END) AS v OFFSET 0) __safe_numeric), 0) + COALESCE(1, 0)))::integer;
+$$ LANGUAGE sql STABLE;
+
 -- calc_graphs_next_candidate_sort_order
 -- Field: Graphs.NextCandidateSortOrder
 -- Type: calculated | DataType: integer | Returns: INTEGER
@@ -1674,6 +1694,16 @@ $$ LANGUAGE sql STABLE;
 CREATE OR REPLACE FUNCTION calc_statements_place_unit(p_statement_id TEXT)
 RETURNS INTEGER AS $$
   SELECT (NULLIF((CASE WHEN (COALESCE(calc_statements_holds(p_statement_id), FALSE) AND COALESCE(COALESCE((SELECT NULLIF(property, '') FROM statements WHERE statement_id = p_statement_id), '') = 'attends', FALSE)) THEN (1)::text ELSE (0)::text END)::text, '')::numeric)::integer;
+$$ LANGUAGE sql STABLE;
+
+-- calc_statements_house_number_value
+-- Field: Statements.HouseNumberValue
+-- Type: calculated | DataType: integer | Returns: INTEGER
+
+
+CREATE OR REPLACE FUNCTION calc_statements_house_number_value(p_statement_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT (NULLIF((CASE WHEN (COALESCE(COALESCE((SELECT NULLIF(property, '') FROM statements WHERE statement_id = p_statement_id), '') = 'houseNumber', FALSE) AND COALESCE(COALESCE((calc_statements_in_effect_unit(p_statement_id))::NUMERIC, 0) = 1, FALSE)) THEN (((SELECT NULLIF(object_value, '') FROM statements WHERE statement_id = p_statement_id))::NUMERIC)::text ELSE (0)::text END)::text, '')::numeric)::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_statements_first_round_one_order_key

@@ -38,17 +38,16 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 | Thing | Un attribut défini. | _The individual's row in Things._ |
 | Is Asserted | Un attribut défini. | _True when a fact states it is a Person. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand._ |
 | has Favorite Color | Un attribut défini. | _has favorite color: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
-| has Address | Un attribut défini. | _has address: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
 | is Juggler | Un attribut défini. | _is juggler: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
 
 <details open>
 <summary>Données d'exemple</summary>
 
-| Is Asserted | has Favorite Color | has Address | is Juggler |
-|---|---|---|---|
-| false | — | 14 Old Mill Rd | — |
-| false | — | 12 Old Mill Rd | — |
-| false | — | 12 Old Mill Rd | — |
+| Is Asserted | has Favorite Color | is Juggler |
+|---|---|---|
+| false | — | — |
+| false | — | — |
+| false | — | — |
 
 </details>
 
@@ -89,6 +88,25 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 | false | 3 | — |
 | false | 3 | — |
 | false | 3 | — |
+
+</details>
+
+| Terme | Description | Commentaire narratif |
+|------|-------------|-------------------|
+| **House** | The class House: one row per individual that belongs to it. Its label and place are its ERBTables row. | — |
+| Thing | Un attribut défini. | _The individual's row in Things._ |
+| Is Asserted | Un attribut défini. | _True when a fact states it is a House. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand._ |
+| house Number | Un attribut défini. | _has house number: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
+| on Street | Un attribut défini. | _is on street: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
+
+<details open>
+<summary>Données d'exemple</summary>
+
+| Is Asserted | house Number | on Street |
+|---|---|---|
+| true | 14 | Old Mill Rd |
+| true | 12 | Old Mill Rd |
+| true | 16 | Old Mill Rd |
 
 </details>
 
@@ -172,6 +190,30 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 
 | Terme | Description | Commentaire narratif |
 |------|-------------|-------------------|
+| **has Home** | has home: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| Subject | Un attribut défini. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
+| Object | Un attribut défini. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
+
+| Terme | Description | Commentaire narratif |
+|------|-------------|-------------------|
+| **lives At** | lives at: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| Subject | Un attribut défini. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
+| Object | Un attribut défini. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
+
+| Terme | Description | Commentaire narratif |
+|------|-------------|-------------------|
+| **makes Home With** | makes their home with: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| Subject | Un attribut défini. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
+| Object | Un attribut défini. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
+
+| Terme | Description | Commentaire narratif |
+|------|-------------|-------------------|
+| **is Child At Home of** | is a child at home of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| Subject | Un attribut défini. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
+| Object | Un attribut défini. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
+
+| Terme | Description | Commentaire narratif |
+|------|-------------|-------------------|
 | **teach** | teaches: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
 | Subject | Un attribut défini. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
 | Object | Un attribut défini. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
@@ -185,6 +227,18 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 | Terme | Description | Commentaire narratif |
 |------|-------------|-------------------|
 | **plays At** | plays at: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| Subject | Un attribut défini. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
+| Object | Un attribut défini. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
+
+| Terme | Description | Commentaire narratif |
+|------|-------------|-------------------|
+| **teaches At** | teaches at: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| Subject | Un attribut défini. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
+| Object | Un attribut défini. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
+
+| Terme | Description | Commentaire narratif |
+|------|-------------|-------------------|
+| **is Spouse At Home of** | is a spouse at home of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
 | Subject | Un attribut défini. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
 | Object | Un attribut défini. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
 
@@ -244,15 +298,16 @@ _ƒ signale une colonne calculée._
 | Sub Property of | Un attribut défini. | _The broader properties this one implies (RDFS subPropertyOf): when A has this link to B, the subproperty rule concludes that A has each of those to B. Several are separated by ', '._ |
 | Chain First | Un attribut défini. | _With ChainSecond, the property chain that concludes this property (OWL propertyChainAxiom): a ChainFirst link followed by a ChainSecond link._ |
 | Chain Second | Un attribut défini. | _The chain's second link. Set together with ChainFirst._ |
+| Chain From | Un attribut défini. | _With ChainFirst (and ChainSecond, or alone for a chain of one link), the class the chain is from: the chain holds only where the individual it begins at is a member of this class (OWL: the chain's first link is the class's own property of being itself, owl:hasSelf)._ |
 
 <details open>
 <summary>Données d'exemple</summary>
 
-| Table Name | Description | Is Meta Table | Is Tenant Scoped | Tenant Parent Field | Sort Order | Label | Sub Class of | Disjoint With | Is Carried | Is Out of Ontology | Badge | Is User Addable | Is Symmetric | Is Transitive | Pick Group | Inverse Wording | Lineage | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Value Formula | Is a Working | Inverse of | Sub Property of | Chain First | Chain Second |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Things | Every individual of the ontology (owl:Thing). A class's table lists the individuals that belong to it. | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| Person | The class Person: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 8 | Person | — | — | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| Building | The class Building: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 9 | Building | — | — | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Table Name | Description | Is Meta Table | Is Tenant Scoped | Tenant Parent Field | Sort Order | Label | Sub Class of | Disjoint With | Is Carried | Is Out of Ontology | Badge | Is User Addable | Is Symmetric | Is Transitive | Pick Group | Inverse Wording | Lineage | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Value Formula | Is a Working | Inverse of | Sub Property of | Chain First | Chain Second | Chain From |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Things | Every individual of the ontology (owl:Thing). A class's table lists the individuals that belong to it. | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Person | The class Person: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 8 | Person | — | — | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Building | The class Building: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 9 | Building | — | — | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 
 </details>
 
@@ -287,15 +342,16 @@ _ƒ signale une colonne calculée._
 | Chain First | Un attribut défini. | _With ChainSecond, the property chain that concludes this property (OWL propertyChainAxiom): a ChainFirst link followed by a ChainSecond link._ |
 | Chain Second | Un attribut défini. | _The chain's second link. Set together with ChainFirst._ |
 | Disjoint With | Un attribut défini. | _Properties that never both hold between the same two things (OWL propertyDisjointWith). Several are separated by ', '._ |
+| Chain From | Un attribut défini. | _With ChainFirst (and ChainSecond, or alone for a chain of one link), the class the chain is from: the chain holds only where the individual it begins at is a member of this class (OWL: the chain's first link is the class's own property of being itself, owl:hasSelf)._ |
 
 <details open>
 <summary>Données d'exemple</summary>
 
-| Field Name | Field Type | Datatype | Is Primary Key | Description | Label | Is User Addable | Is Symmetric | Is Transitive | Is Out of Ontology | Is Carried | Pick Group | Inverse Wording | Lineage | Sort Order | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Value Formula | Is a Working | Inverse of | Sub Property of | Chain First | Chain Second | Disjoint With |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| ThingId | raw | string | true | Key of the thing; also its local name in the model namespace. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| Label | raw | string | false | The name the page shows. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| SortOrder | raw | integer | false | Position in the cast. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Field Name | Field Type | Datatype | Is Primary Key | Description | Label | Is User Addable | Is Symmetric | Is Transitive | Is Out of Ontology | Is Carried | Pick Group | Inverse Wording | Lineage | Sort Order | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Value Formula | Is a Working | Inverse of | Sub Property of | Chain First | Chain Second | Disjoint With | Chain From |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ThingId | raw | string | true | Key of the thing; also its local name in the model namespace. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Label | raw | string | false | The name the page shows. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| SortOrder | raw | integer | false | Position in the cast. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 
 </details>
 
@@ -306,6 +362,7 @@ _ƒ signale une colonne calculée._
 - un **building** référence exactement un **thing**
 - un **school** référence exactement un **thing**
 - un **student** référence exactement un **thing**
+- un **house** référence exactement un **thing**
 - un **teacher** référence exactement un **thing**
 - un **bandstand** référence exactement un **thing**
 - un **is parent of** référence exactement un **person**
@@ -316,12 +373,20 @@ _ƒ signale une colonne calculée._
 - un **attend** référence exactement un **student**
 - un **attend** référence exactement un **school**
 - un **is grandparent of** référence exactement un **thing**
-- un **is ancestor of** référence exactement un **thing**
+- un **is ancestor of** référence exactement un **person**
 - un **is sibling of** référence exactement un **person**
 - un **is sibling of** référence exactement un **thing**
+- un **has home** référence exactement un **person**
+- un **has home** référence exactement un **house**
+- un **lives at** référence exactement un **thing**
+- un **lives at** référence exactement un **house**
+- un **makes home with** référence exactement un **thing**
+- un **is child at home of** référence exactement un **thing**
 - un **teach** référence exactement un **thing**
 - un **is classmate of** référence exactement un **thing**
 - un **plays at** référence exactement un **thing**
+- un **teaches at** référence exactement un **thing**
+- un **is spouse at home of** référence exactement un **thing**
 - un **ERB table** peut référencer un **ERB table**
 - un **ERB table** peut référencer un **portrait**
 - un **ERB field** peut référencer un **ERB table**
@@ -344,6 +409,8 @@ s'appuyant sur un booléen déjà calculé (référencé DR-N dans les règles d
 - Un school **doit** consigner si il est asserted.
 - Un student **doit** référencer exactement un thing.
 - Un student **doit** consigner si il est asserted.
+- Un house **doit** référencer exactement un thing.
+- Un house **doit** consigner si il est asserted.
 - Un teacher **doit** référencer exactement un thing.
 - Un teacher **doit** consigner si il est asserted.
 - Un bandstand **doit** référencer exactement un thing.
@@ -360,16 +427,28 @@ s'appuyant sur un booléen déjà calculé (référencé DR-N dans les règles d
 - Un attend **doit** référencer exactement un school comme son object.
 - Un is grandparent of **doit** référencer exactement un thing comme son subject.
 - Un is grandparent of **doit** référencer exactement un thing comme son object.
-- Un is ancestor of **doit** référencer exactement un thing comme son subject.
-- Un is ancestor of **doit** référencer exactement un thing comme son object.
+- Un is ancestor of **doit** référencer exactement un person comme son subject.
+- Un is ancestor of **doit** référencer exactement un person comme son object.
 - Un is sibling of **doit** référencer exactement un person comme son subject.
 - Un is sibling of **doit** référencer exactement un thing comme son object.
+- Un has home **doit** référencer exactement un person comme son subject.
+- Un has home **doit** référencer exactement un house comme son object.
+- Un lives at **doit** référencer exactement un thing comme son subject.
+- Un lives at **doit** référencer exactement un house comme son object.
+- Un makes home with **doit** référencer exactement un thing comme son subject.
+- Un makes home with **doit** référencer exactement un thing comme son object.
+- Un is child at home of **doit** référencer exactement un thing comme son subject.
+- Un is child at home of **doit** référencer exactement un thing comme son object.
 - Un teach **doit** référencer exactement un thing comme son subject.
 - Un teach **doit** référencer exactement un thing comme son object.
 - Un is classmate of **doit** référencer exactement un thing comme son subject.
 - Un is classmate of **doit** référencer exactement un thing comme son object.
 - Un plays at **doit** référencer exactement un thing comme son subject.
 - Un plays at **doit** référencer exactement un thing comme son object.
+- Un teaches at **doit** référencer exactement un thing comme son subject.
+- Un teaches at **doit** référencer exactement un thing comme son object.
+- Un is spouse at home of **doit** référencer exactement un thing comme son subject.
+- Un is spouse at home of **doit** référencer exactement un thing comme son object.
 - Un portrait **doit** avoir un display name; un page; un image; et un sort order.
 
 ## 4 Règles définitionnelles

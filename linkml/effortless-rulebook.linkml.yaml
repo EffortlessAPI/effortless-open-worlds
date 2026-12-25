@@ -520,6 +520,20 @@ classes:
           erb:fieldType: aggregation
           erb:nullable: false
           erb:formula: =MAXIFS(Statements!{{SortOrder}}, Statements!{{Graph}}, {{GraphId}})
+      MaxHouseNumber:
+        description: The highest number a house of the world has (0 when no house has one).
+        range: integer
+        annotations:
+          erb:fieldType: aggregation
+          erb:nullable: false
+          erb:formula: =MAXIFS(Statements!{{HouseNumberValue}}, Statements!{{Graph}}, {{GraphId}})
+      NextHouseNumber:
+        description: 'The number a new house of the world is given (a person dragged onto the empty lot of the street makes one): the next after the highest a house has, and 101 when none has one higher than 100 (owner, 2026-12-13: 101 Main St when none is stated).'
+        range: integer
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: =IF({{MaxHouseNumber}} > 100, {{MaxHouseNumber}}, 100) + 1
       NextCandidateSortOrder:
         description: Order 2. The sort order a new candidate fact, or a fact removed from the list, takes.
         range: integer
@@ -896,6 +910,9 @@ classes:
         range: Properties
       Through:
         description: 'Of a chain: the class it goes through, blank for none. The chain holds only where the individual between its two links is a member of this class (OWL: the middle link is the class''s own property of being itself, owl:hasSelf). The Family Fair''s is riding is has turn, then is a turn on, through the class of turns that are on the ride. The class may be one the world only defines (a ClassDefinitions row), so it is not a link to Things.'
+        range: string
+      From:
+        description: 'Of a chain: the class it begins from, blank for none. The chain holds only where the individual it begins at is a member of this class (OWL: its first link is the class''s own property of being itself, owl:hasSelf). A chain from a class may have one link (First, and no Second): the link restricted to subjects of the class. Where people live when nobody states it: a spouse who states no home lives at the home of the one they are married to (lives at is makes their home with, then lives at, from Has no home stated). The class may be one the world only defines (a ClassDefinitions row), so it is not a link to Things.'
         range: string
       IsCarried:
         description: 'TRUE for an axiom the world wrote itself (through the conversation, a page or its world file): it is written into the world''s file. Blank for the platform''s own axioms.'
@@ -1364,6 +1381,13 @@ classes:
           erb:fieldType: calculated
           erb:nullable: false
           erb:formula: =IF(AND({{Holds}}, {{Property}} = "attends"), 1, 0)
+      HouseNumberValue:
+        description: 'The number this fact states of a house, when it is a house''s number in effect (has the house number), else 0: what the world''s next house number is worked out from.'
+        range: integer
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: =IF(AND({{Property}} = "houseNumber", {{InEffectUnit}} = 1), VALUE({{ObjectValue}}), 0)
       FirstRoundOneOrderKey:
         description: Order 7. Order key of the first one-premise rule application that concludes this fact from a stated fact, in the first round.
         range: float

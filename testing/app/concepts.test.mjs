@@ -60,7 +60,7 @@ for (const engine of ['typescript', 'postgres', 'owl']) {
       assert.deepEqual([role(view, 'Things'), role(view, 'Person'), role(view, 'isParentOf'), role(view, 'ERBTables')],
         ['individuals', 'class', 'relationship', 'attributes']);
       assert.deepEqual(rows(view, 'isParentOf').map((r) => `${r.Subject}>${r.Object}`), ['Otto>Martin', 'Martin>Donny', 'Martin>Tessa']);
-      assert.deepEqual(row(view, 'Person', 'Donny'), { PersonId: 'Donny', Thing: 'Donny', IsAsserted: true, hasFavoriteColor: 'royalblue', hasAddress: '102 Main St', isJuggler: null });   // the street's three: a color, a physical address and juggling (Tessa juggles)
+      assert.deepEqual(row(view, 'Person', 'Donny'), { PersonId: 'Donny', Thing: 'Donny', IsAsserted: true, hasFavoriteColor: 'royalblue', isJuggler: null });   // the street's two of a person: a color and juggling (Tessa juggles); a home is a link of its own table now
       // The domain of hasGradeLevel and hasRole is Student (this rebuild's swap; her page's is Person), so their columns are Student's.
       assert.deepEqual(row(view, 'Student', 'Donny'), { StudentId: 'Donny', Thing: 'Donny', IsAsserted: false, hasGradeLevel: 4, hasRole: 'Student' });
       const parent = row(view, 'ERBTables', 'isParentOf');

@@ -28,25 +28,46 @@ BEGIN
   DELETE FROM erb_memo_individuals_subclass_is_on;
   DELETE FROM erb_memo_individuals_building_class_is_in;
   DELETE FROM erb_memo_individuals_is_building;
-  DELETE FROM erb_memo_individuals_empty_building_count;
-  DELETE FROM erb_memo_individuals_empty_building_class_is_in;
-  DELETE FROM erb_memo_individuals_is_empty_building;
+  DELETE FROM erb_memo_individuals_child_at_home_class_is_in;
+  DELETE FROM erb_memo_individuals_has_no_home_stated_class_is_in;
+  DELETE FROM erb_memo_individuals_has_home_as_subject_count;
+  DELETE FROM erb_memo_individuals_is_ancestor_of_as_subject_count;
   DELETE FROM erb_memo_individuals_is_friend_of_as_subject_count;
   DELETE FROM erb_memo_individuals_is_parent_of_as_subject_count;
   DELETE FROM erb_memo_individuals_is_sibling_of_as_subject_count;
   DELETE FROM erb_memo_individuals_is_spouse_of_as_subject_count;
+  DELETE FROM erb_memo_individuals_is_ancestor_of_as_object_count;
   DELETE FROM erb_memo_individuals_is_friend_of_as_object_count;
   DELETE FROM erb_memo_individuals_is_parent_of_as_object_count;
+  DELETE FROM erb_memo_individuals_not_a_parent_class_is_in;
   DELETE FROM erb_memo_individuals_person_class_is_in;
   DELETE FROM erb_memo_individuals_is_person;
+  DELETE FROM erb_memo_individuals_has_no_home_stated_count;
+  DELETE FROM erb_memo_individuals_is_has_no_home_stated;
+  DELETE FROM erb_memo_individuals_not_a_parent_count;
+  DELETE FROM erb_memo_individuals_is_not_a_parent;
+  DELETE FROM erb_memo_individuals_is_child_at_home;
+  DELETE FROM erb_memo_individuals_empty_building_count;
+  DELETE FROM erb_memo_individuals_empty_building_class_is_in;
+  DELETE FROM erb_memo_individuals_is_empty_building;
+  DELETE FROM erb_memo_individuals_has_home_as_object_count;
+  DELETE FROM erb_memo_individuals_lives_at_as_object_count;
+  DELETE FROM erb_memo_individuals_house_class_is_in;
+  DELETE FROM erb_memo_individuals_is_house;
+  DELETE FROM erb_memo_individuals_juggles_class_is_in;
+  DELETE FROM erb_memo_individuals_is_juggles;
   DELETE FROM erb_memo_individuals_teacher_class_is_in;
   DELETE FROM erb_memo_individuals_is_teacher;
   DELETE FROM erb_memo_individuals_is_bandstand_concluded;
   DELETE FROM erb_memo_individuals_is_building_concluded;
+  DELETE FROM erb_memo_individuals_is_child_at_home_concluded;
+  DELETE FROM erb_memo_individuals_is_has_no_home_stated_concluded;
+  DELETE FROM erb_memo_individuals_is_house_concluded;
   DELETE FROM erb_memo_individuals_is_person_concluded;
   DELETE FROM erb_memo_individuals_is_school_concluded;
   DELETE FROM erb_memo_individuals_is_student_concluded;
   DELETE FROM erb_memo_individuals_is_teacher_concluded;
+  DELETE FROM erb_memo_individuals_disjoint_is_on;
   DELETE FROM erb_memo_is_parent_of_links_is_child_of_is_in;
   DELETE FROM erb_memo_is_parent_of_links_is_parent_of_is_in;
   DELETE FROM erb_memo_is_parent_of_links_inverse_is_on;
@@ -67,6 +88,13 @@ BEGIN
   DELETE FROM erb_memo_is_friend_of_links_is_friend_of_is_concluded;
   DELETE FROM erb_memo_is_friend_of_links_subject_label;
   DELETE FROM erb_memo_is_friend_of_links_object_label;
+  DELETE FROM erb_memo_has_home_links_has_home_is_in;
+  DELETE FROM erb_memo_has_home_links_has_home_holds;
+  DELETE FROM erb_memo_has_home_links_lives_at_is_in;
+  DELETE FROM erb_memo_has_home_links_subproperty_is_on;
+  DELETE FROM erb_memo_has_home_links_has_home_is_concluded;
+  DELETE FROM erb_memo_has_home_links_subject_label;
+  DELETE FROM erb_memo_has_home_links_object_label;
   DELETE FROM erb_memo_is_spouse_of_links_is_spouse_of_is_in;
   DELETE FROM erb_memo_is_spouse_of_links_symmetric_is_on;
   DELETE FROM erb_memo_is_spouse_of_links_is_spouse_of_from_is_spouse_of_links_reversed_count;
@@ -81,6 +109,38 @@ BEGIN
   DELETE FROM erb_memo_attends_links_attends_is_concluded;
   DELETE FROM erb_memo_attends_links_subject_label;
   DELETE FROM erb_memo_attends_links_object_label;
+  DELETE FROM erb_memo_is_ancestor_of_links_is_ancestor_of_is_in;
+  DELETE FROM erb_memo_is_ancestor_of_links_is_ancestor_of_from_is_parent_of_links_count;
+  DELETE FROM erb_memo_is_ancestor_of_links_holds_directly;
+  DELETE FROM erb_memo_is_ancestor_of_links_is_ancestor_of_reach_count;
+  DELETE FROM erb_memo_is_ancestor_of_links_transitive_is_on;
+  DELETE FROM erb_memo_is_ancestor_of_links_is_ancestor_of_holds;
+  DELETE FROM erb_memo_is_ancestor_of_links_is_ancestor_of_is_concluded;
+  DELETE FROM erb_memo_is_ancestor_of_links_subject_label;
+  DELETE FROM erb_memo_is_ancestor_of_links_object_label;
+  DELETE FROM erb_memo_is_child_at_home_of_links_is_child_at_home_of_is_in;
+  DELETE FROM erb_memo_is_child_at_home_of_links_is_child_at_home_of_from_is_child_at_home_of_paths_count;
+  DELETE FROM erb_memo_is_child_at_home_of_links_is_child_at_home_of_holds;
+  DELETE FROM erb_memo_is_child_at_home_of_links_makes_home_with_is_in;
+  DELETE FROM erb_memo_is_child_at_home_of_links_subproperty_is_on;
+  DELETE FROM erb_memo_is_child_at_home_of_links_is_child_at_home_of_is_concluded;
+  DELETE FROM erb_memo_is_child_at_home_of_links_subject_label;
+  DELETE FROM erb_memo_is_child_at_home_of_links_object_label;
+  DELETE FROM erb_memo_is_spouse_at_home_of_links_is_spouse_at_home_of_is_in;
+  DELETE FROM erb_memo_is_spouse_at_home_of_links_is_spouse_at_home_of_from_is_spouse_at_home_of_paths_count;
+  DELETE FROM erb_memo_is_spouse_at_home_of_links_is_spouse_at_home_of_holds;
+  DELETE FROM erb_memo_is_spouse_at_home_of_links_makes_home_with_is_in;
+  DELETE FROM erb_memo_is_spouse_at_home_of_links_subproperty_is_on;
+  DELETE FROM erb_memo_is_spouse_at_home_of_links_is_spouse_at_home_of_is_concluded;
+  DELETE FROM erb_memo_is_spouse_at_home_of_links_subject_label;
+  DELETE FROM erb_memo_is_spouse_at_home_of_links_object_label;
+  DELETE FROM erb_memo_lives_at_links_lives_at_is_in;
+  DELETE FROM erb_memo_lives_at_links_lives_at_from_has_home_links_count;
+  DELETE FROM erb_memo_lives_at_links_lives_at_from_lives_at_paths_count;
+  DELETE FROM erb_memo_lives_at_links_lives_at_holds;
+  DELETE FROM erb_memo_lives_at_links_lives_at_is_concluded;
+  DELETE FROM erb_memo_lives_at_links_subject_label;
+  DELETE FROM erb_memo_lives_at_links_object_label;
   DELETE FROM erb_memo_is_grandparent_of_links_is_grandparent_of_is_in;
   DELETE FROM erb_memo_is_grandparent_of_links_is_grandparent_of_from_is_grandparent_of_paths_count;
   DELETE FROM erb_memo_is_grandparent_of_links_is_grandparent_of_holds;
@@ -94,15 +154,12 @@ BEGIN
   DELETE FROM erb_memo_is_sibling_of_links_is_sibling_of_is_concluded;
   DELETE FROM erb_memo_is_sibling_of_links_subject_label;
   DELETE FROM erb_memo_is_sibling_of_links_object_label;
-  DELETE FROM erb_memo_is_ancestor_of_links_is_ancestor_of_is_in;
-  DELETE FROM erb_memo_is_ancestor_of_links_is_ancestor_of_from_is_parent_of_links_count;
-  DELETE FROM erb_memo_is_ancestor_of_links_holds_directly;
-  DELETE FROM erb_memo_is_ancestor_of_links_is_ancestor_of_reach_count;
-  DELETE FROM erb_memo_is_ancestor_of_links_transitive_is_on;
-  DELETE FROM erb_memo_is_ancestor_of_links_is_ancestor_of_holds;
-  DELETE FROM erb_memo_is_ancestor_of_links_is_ancestor_of_is_concluded;
-  DELETE FROM erb_memo_is_ancestor_of_links_subject_label;
-  DELETE FROM erb_memo_is_ancestor_of_links_object_label;
+  DELETE FROM erb_memo_teaches_at_links_teaches_at_is_in;
+  DELETE FROM erb_memo_teaches_at_links_teaches_at_from_teaches_at_paths_count;
+  DELETE FROM erb_memo_teaches_at_links_teaches_at_holds;
+  DELETE FROM erb_memo_teaches_at_links_teaches_at_is_concluded;
+  DELETE FROM erb_memo_teaches_at_links_subject_label;
+  DELETE FROM erb_memo_teaches_at_links_object_label;
   DELETE FROM erb_memo_is_classmate_of_links_is_classmate_of_is_in;
   DELETE FROM erb_memo_is_classmate_of_links_symmetric_is_on;
   DELETE FROM erb_memo_is_classmate_of_links_is_classmate_of_from_is_classmate_of_links_reversed_count;
@@ -110,6 +167,18 @@ BEGIN
   DELETE FROM erb_memo_is_classmate_of_links_is_classmate_of_is_concluded;
   DELETE FROM erb_memo_is_classmate_of_links_subject_label;
   DELETE FROM erb_memo_is_classmate_of_links_object_label;
+  DELETE FROM erb_memo_makes_home_with_links_makes_home_with_is_in;
+  DELETE FROM erb_memo_makes_home_with_links_makes_home_with_from_is_child_at_home_of_links_count;
+  DELETE FROM erb_memo_makes_home_with_links_makes_home_with_from_is_child_at_home_of_paths_count;
+  DELETE FROM erb_memo_makes_home_with_links_makes_home_with_from_is_spouse_at_home_of_links_count;
+  DELETE FROM erb_memo_makes_home_with_links_makes_home_with_from_is_spouse_at_home_of_paths_count;
+  DELETE FROM erb_memo_makes_home_with_links_holds_directly;
+  DELETE FROM erb_memo_makes_home_with_links_makes_home_with_reach_count;
+  DELETE FROM erb_memo_makes_home_with_links_transitive_is_on;
+  DELETE FROM erb_memo_makes_home_with_links_makes_home_with_holds;
+  DELETE FROM erb_memo_makes_home_with_links_makes_home_with_is_concluded;
+  DELETE FROM erb_memo_makes_home_with_links_subject_label;
+  DELETE FROM erb_memo_makes_home_with_links_object_label;
   DELETE FROM erb_memo_plays_at_links_plays_at_is_in;
   DELETE FROM erb_memo_plays_at_links_plays_at_holds;
   DELETE FROM erb_memo_plays_at_links_plays_at_is_concluded;
@@ -122,10 +191,15 @@ BEGIN
   DELETE FROM erb_memo_teaches_links_object_label;
   DELETE FROM erb_memo_reasoning_attends_links_conclusion_count;
   DELETE FROM erb_memo_reasoning_attends_links_stated_count;
+  DELETE FROM erb_memo_reasoning_has_home_links_conclusion_count;
+  DELETE FROM erb_memo_reasoning_has_home_links_stated_count;
   DELETE FROM erb_memo_reasoning_individuals_conclusion_count;
+  DELETE FROM erb_memo_reasoning_individuals_contradiction_count;
   DELETE FROM erb_memo_reasoning_individuals_stated_count;
   DELETE FROM erb_memo_reasoning_is_ancestor_of_links_conclusion_count;
   DELETE FROM erb_memo_reasoning_is_ancestor_of_links_stated_count;
+  DELETE FROM erb_memo_reasoning_is_child_at_home_of_links_conclusion_count;
+  DELETE FROM erb_memo_reasoning_is_child_at_home_of_links_stated_count;
   DELETE FROM erb_memo_reasoning_is_classmate_of_links_conclusion_count;
   DELETE FROM erb_memo_reasoning_is_classmate_of_links_stated_count;
   DELETE FROM erb_memo_reasoning_is_friend_of_links_conclusion_count;
@@ -137,21 +211,44 @@ BEGIN
   DELETE FROM erb_memo_reasoning_is_parent_of_links_stated_count;
   DELETE FROM erb_memo_reasoning_is_sibling_of_links_conclusion_count;
   DELETE FROM erb_memo_reasoning_is_sibling_of_links_stated_count;
+  DELETE FROM erb_memo_reasoning_is_spouse_at_home_of_links_conclusion_count;
+  DELETE FROM erb_memo_reasoning_is_spouse_at_home_of_links_stated_count;
   DELETE FROM erb_memo_reasoning_is_spouse_of_links_conclusion_count;
   DELETE FROM erb_memo_reasoning_is_spouse_of_links_stated_count;
+  DELETE FROM erb_memo_reasoning_lives_at_links_conclusion_count;
+  DELETE FROM erb_memo_reasoning_lives_at_links_stated_count;
+  DELETE FROM erb_memo_reasoning_makes_home_with_links_conclusion_count;
+  DELETE FROM erb_memo_reasoning_makes_home_with_links_stated_count;
   DELETE FROM erb_memo_reasoning_plays_at_links_conclusion_count;
   DELETE FROM erb_memo_reasoning_plays_at_links_stated_count;
+  DELETE FROM erb_memo_reasoning_teaches_at_links_conclusion_count;
+  DELETE FROM erb_memo_reasoning_teaches_at_links_stated_count;
   DELETE FROM erb_memo_reasoning_teaches_links_conclusion_count;
   DELETE FROM erb_memo_reasoning_teaches_links_stated_count;
   DELETE FROM erb_memo_reasoning_bandstand_member_count;
   DELETE FROM erb_memo_reasoning_big_school_member_count;
   DELETE FROM erb_memo_reasoning_big_school_student_member_count;
   DELETE FROM erb_memo_reasoning_building_member_count;
+  DELETE FROM erb_memo_reasoning_child_at_home_member_count;
   DELETE FROM erb_memo_reasoning_empty_building_member_count;
+  DELETE FROM erb_memo_reasoning_has_no_home_stated_member_count;
+  DELETE FROM erb_memo_reasoning_house_member_count;
+  DELETE FROM erb_memo_reasoning_juggles_member_count;
+  DELETE FROM erb_memo_reasoning_not_a_parent_member_count;
   DELETE FROM erb_memo_reasoning_person_member_count;
   DELETE FROM erb_memo_reasoning_school_member_count;
   DELETE FROM erb_memo_reasoning_student_member_count;
   DELETE FROM erb_memo_reasoning_teacher_member_count;
+  DELETE FROM erb_memo_is_spouse_at_home_of_paths_path_start;
+  DELETE FROM erb_memo_is_spouse_at_home_of_paths_path_end;
+  DELETE FROM erb_memo_is_spouse_at_home_of_paths_upper_holds;
+  DELETE FROM erb_memo_is_spouse_at_home_of_paths_chain_is_on;
+  DELETE FROM erb_memo_is_spouse_at_home_of_paths_start_is_has_no_home_stated;
+  DELETE FROM erb_memo_is_spouse_at_home_of_paths_is_spouse_at_home_of_is_in;
+  DELETE FROM erb_memo_is_spouse_at_home_of_paths_makes_home_with_is_in;
+  DELETE FROM erb_memo_is_spouse_at_home_of_paths_subproperty_is_on;
+  DELETE FROM erb_memo_is_spouse_at_home_of_paths_path_start_label;
+  DELETE FROM erb_memo_is_spouse_at_home_of_paths_path_end_label;
   DELETE FROM erb_memo_is_grandparent_of_paths_path_start;
   DELETE FROM erb_memo_is_grandparent_of_paths_middle;
   DELETE FROM erb_memo_is_grandparent_of_paths_lower_start;
@@ -163,8 +260,42 @@ BEGIN
   DELETE FROM erb_memo_is_grandparent_of_paths_path_start_label;
   DELETE FROM erb_memo_is_grandparent_of_paths_middle_label;
   DELETE FROM erb_memo_is_grandparent_of_paths_path_end_label;
+  DELETE FROM erb_memo_is_child_at_home_of_paths_path_start;
+  DELETE FROM erb_memo_is_child_at_home_of_paths_path_end;
+  DELETE FROM erb_memo_is_child_at_home_of_paths_upper_holds;
+  DELETE FROM erb_memo_is_child_at_home_of_paths_chain_is_on;
+  DELETE FROM erb_memo_is_child_at_home_of_paths_start_is_child_at_home;
+  DELETE FROM erb_memo_is_child_at_home_of_paths_is_child_at_home_of_is_in;
+  DELETE FROM erb_memo_is_child_at_home_of_paths_makes_home_with_is_in;
+  DELETE FROM erb_memo_is_child_at_home_of_paths_subproperty_is_on;
+  DELETE FROM erb_memo_is_child_at_home_of_paths_path_start_label;
+  DELETE FROM erb_memo_is_child_at_home_of_paths_path_end_label;
+  DELETE FROM erb_memo_lives_at_paths_path_start;
+  DELETE FROM erb_memo_lives_at_paths_middle;
+  DELETE FROM erb_memo_lives_at_paths_lower_start;
+  DELETE FROM erb_memo_lives_at_paths_path_end;
+  DELETE FROM erb_memo_lives_at_paths_upper_holds;
+  DELETE FROM erb_memo_lives_at_paths_lower_holds;
+  DELETE FROM erb_memo_lives_at_paths_chain_is_on;
+  DELETE FROM erb_memo_lives_at_paths_lives_at_is_in;
+  DELETE FROM erb_memo_lives_at_paths_path_start_label;
+  DELETE FROM erb_memo_lives_at_paths_middle_label;
+  DELETE FROM erb_memo_lives_at_paths_path_end_label;
+  DELETE FROM erb_memo_teaches_at_paths_path_start;
+  DELETE FROM erb_memo_teaches_at_paths_middle;
+  DELETE FROM erb_memo_teaches_at_paths_lower_start;
+  DELETE FROM erb_memo_teaches_at_paths_path_end;
+  DELETE FROM erb_memo_teaches_at_paths_upper_holds;
+  DELETE FROM erb_memo_teaches_at_paths_lower_holds;
+  DELETE FROM erb_memo_teaches_at_paths_chain_is_on;
+  DELETE FROM erb_memo_teaches_at_paths_teaches_at_is_in;
+  DELETE FROM erb_memo_teaches_at_paths_path_start_label;
+  DELETE FROM erb_memo_teaches_at_paths_middle_label;
+  DELETE FROM erb_memo_teaches_at_paths_path_end_label;
   DELETE FROM erb_memo_filled WHERE name = 'vw_is_ancestor_of_links_closure_where_holds_directly';
   DELETE FROM erb_closure_is_ancestor_of_links_closure_where_holds_directly;
+  DELETE FROM erb_memo_filled WHERE name = 'vw_makes_home_with_links_closure_where_holds_directly';
+  DELETE FROM erb_closure_makes_home_with_links_closure_where_holds_directly;
   INSERT INTO erb_memo_individuals_bandstand_class_is_in(id, val) SELECT c.individual_id::text, calc_individuals_bandstand_class_is_in__compute(c.individual_id) FROM individuals c;
   INSERT INTO erb_memo_individuals_is_bandstand(id, val) SELECT c.individual_id::text, calc_individuals_is_bandstand__compute(c.individual_id) FROM individuals c;
   INSERT INTO erb_memo_individuals_domain_range_is_on(id, val) SELECT c.individual_id::text, calc_individuals_domain_range_is_on__compute(c.individual_id) FROM individuals c;
@@ -175,12 +306,19 @@ BEGIN
   INSERT INTO erb_memo_individuals_big_school_student_class_is_in(id, val) SELECT c.individual_id::text, calc_individuals_big_school_student_class_is_in__compute(c.individual_id) FROM individuals c;
   INSERT INTO erb_memo_individuals_subclass_is_on(id, val) SELECT c.individual_id::text, calc_individuals_subclass_is_on__compute(c.individual_id) FROM individuals c;
   INSERT INTO erb_memo_individuals_building_class_is_in(id, val) SELECT c.individual_id::text, calc_individuals_building_class_is_in__compute(c.individual_id) FROM individuals c;
-  INSERT INTO erb_memo_individuals_empty_building_class_is_in(id, val) SELECT c.individual_id::text, calc_individuals_empty_building_class_is_in__compute(c.individual_id) FROM individuals c;
+  INSERT INTO erb_memo_individuals_child_at_home_class_is_in(id, val) SELECT c.individual_id::text, calc_individuals_child_at_home_class_is_in__compute(c.individual_id) FROM individuals c;
+  INSERT INTO erb_memo_individuals_has_no_home_stated_class_is_in(id, val) SELECT c.individual_id::text, calc_individuals_has_no_home_stated_class_is_in__compute(c.individual_id) FROM individuals c;
+  INSERT INTO erb_memo_individuals_not_a_parent_class_is_in(id, val) SELECT c.individual_id::text, calc_individuals_not_a_parent_class_is_in__compute(c.individual_id) FROM individuals c;
   INSERT INTO erb_memo_individuals_person_class_is_in(id, val) SELECT c.individual_id::text, calc_individuals_person_class_is_in__compute(c.individual_id) FROM individuals c;
+  INSERT INTO erb_memo_individuals_empty_building_class_is_in(id, val) SELECT c.individual_id::text, calc_individuals_empty_building_class_is_in__compute(c.individual_id) FROM individuals c;
+  INSERT INTO erb_memo_individuals_house_class_is_in(id, val) SELECT c.individual_id::text, calc_individuals_house_class_is_in__compute(c.individual_id) FROM individuals c;
+  INSERT INTO erb_memo_individuals_juggles_class_is_in(id, val) SELECT c.individual_id::text, calc_individuals_juggles_class_is_in__compute(c.individual_id) FROM individuals c;
+  INSERT INTO erb_memo_individuals_is_juggles(id, val) SELECT c.individual_id::text, calc_individuals_is_juggles__compute(c.individual_id) FROM individuals c;
   INSERT INTO erb_memo_individuals_teacher_class_is_in(id, val) SELECT c.individual_id::text, calc_individuals_teacher_class_is_in__compute(c.individual_id) FROM individuals c;
   INSERT INTO erb_memo_individuals_is_teacher(id, val) SELECT c.individual_id::text, calc_individuals_is_teacher__compute(c.individual_id) FROM individuals c;
   INSERT INTO erb_memo_individuals_is_bandstand_concluded(id, val) SELECT c.individual_id::text, calc_individuals_is_bandstand_concluded__compute(c.individual_id) FROM individuals c;
   INSERT INTO erb_memo_individuals_is_teacher_concluded(id, val) SELECT c.individual_id::text, calc_individuals_is_teacher_concluded__compute(c.individual_id) FROM individuals c;
+  INSERT INTO erb_memo_individuals_disjoint_is_on(id, val) SELECT c.individual_id::text, calc_individuals_disjoint_is_on__compute(c.individual_id) FROM individuals c;
   INSERT INTO erb_memo_is_parent_of_links_is_child_of_is_in(id, val) SELECT c.is_parent_of_links_id::text, calc_is_parent_of_links_is_child_of_is_in__compute(c.is_parent_of_links_id) FROM is_parent_of_links c;
   INSERT INTO erb_memo_is_parent_of_links_is_parent_of_is_in(id, val) SELECT c.is_parent_of_links_id::text, calc_is_parent_of_links_is_parent_of_is_in__compute(c.is_parent_of_links_id) FROM is_parent_of_links c;
   INSERT INTO erb_memo_is_parent_of_links_inverse_is_on(id, val) SELECT c.is_parent_of_links_id::text, calc_is_parent_of_links_inverse_is_on__compute(c.is_parent_of_links_id) FROM is_parent_of_links c;
@@ -188,6 +326,7 @@ BEGIN
   INSERT INTO erb_memo_is_parent_of_links_is_parent_of_holds(id, val) SELECT c.is_parent_of_links_id::text, calc_is_parent_of_links_is_parent_of_holds__compute(c.is_parent_of_links_id) FROM is_parent_of_links c;
   INSERT INTO erb_memo_individuals_is_parent_of_as_subject_count(id, val) SELECT c.individual_id::text, calc_individuals_is_parent_of_as_subject_count__compute(c.individual_id) FROM individuals c;
   INSERT INTO erb_memo_individuals_is_parent_of_as_object_count(id, val) SELECT c.individual_id::text, calc_individuals_is_parent_of_as_object_count__compute(c.individual_id) FROM individuals c;
+  INSERT INTO erb_memo_individuals_not_a_parent_count(id, val) SELECT c.individual_id::text, calc_individuals_not_a_parent_count__compute(c.individual_id) FROM individuals c;
   INSERT INTO erb_memo_is_parent_of_links_is_ancestor_of_is_in(id, val) SELECT c.is_parent_of_links_id::text, calc_is_parent_of_links_is_ancestor_of_is_in__compute(c.is_parent_of_links_id) FROM is_parent_of_links c;
   INSERT INTO erb_memo_is_parent_of_links_subproperty_is_on(id, val) SELECT c.is_parent_of_links_id::text, calc_is_parent_of_links_subproperty_is_on__compute(c.is_parent_of_links_id) FROM is_parent_of_links c;
   INSERT INTO erb_memo_is_parent_of_links_is_child_of_is_concluded_reversed(id, val) SELECT c.is_parent_of_links_id::text, calc_is_parent_of_links_is_child_of_is_conclu_3070c6b4__compute(c.is_parent_of_links_id) FROM is_parent_of_links c;
@@ -204,6 +343,16 @@ BEGIN
   INSERT INTO erb_memo_is_friend_of_links_is_friend_of_is_concluded(id, val) SELECT c.is_friend_of_links_id::text, calc_is_friend_of_links_is_friend_of_is_concluded__compute(c.is_friend_of_links_id) FROM is_friend_of_links c;
   INSERT INTO erb_memo_is_friend_of_links_subject_label(id, val) SELECT c.is_friend_of_links_id::text, calc_is_friend_of_links_subject_label__compute(c.is_friend_of_links_id) FROM is_friend_of_links c;
   INSERT INTO erb_memo_is_friend_of_links_object_label(id, val) SELECT c.is_friend_of_links_id::text, calc_is_friend_of_links_object_label__compute(c.is_friend_of_links_id) FROM is_friend_of_links c;
+  INSERT INTO erb_memo_has_home_links_has_home_is_in(id, val) SELECT c.has_home_links_id::text, calc_has_home_links_has_home_is_in__compute(c.has_home_links_id) FROM has_home_links c;
+  INSERT INTO erb_memo_has_home_links_has_home_holds(id, val) SELECT c.has_home_links_id::text, calc_has_home_links_has_home_holds__compute(c.has_home_links_id) FROM has_home_links c;
+  INSERT INTO erb_memo_individuals_has_home_as_subject_count(id, val) SELECT c.individual_id::text, calc_individuals_has_home_as_subject_count__compute(c.individual_id) FROM individuals c;
+  INSERT INTO erb_memo_individuals_has_no_home_stated_count(id, val) SELECT c.individual_id::text, calc_individuals_has_no_home_stated_count__compute(c.individual_id) FROM individuals c;
+  INSERT INTO erb_memo_individuals_has_home_as_object_count(id, val) SELECT c.individual_id::text, calc_individuals_has_home_as_object_count__compute(c.individual_id) FROM individuals c;
+  INSERT INTO erb_memo_has_home_links_lives_at_is_in(id, val) SELECT c.has_home_links_id::text, calc_has_home_links_lives_at_is_in__compute(c.has_home_links_id) FROM has_home_links c;
+  INSERT INTO erb_memo_has_home_links_subproperty_is_on(id, val) SELECT c.has_home_links_id::text, calc_has_home_links_subproperty_is_on__compute(c.has_home_links_id) FROM has_home_links c;
+  INSERT INTO erb_memo_has_home_links_has_home_is_concluded(id, val) SELECT c.has_home_links_id::text, calc_has_home_links_has_home_is_concluded__compute(c.has_home_links_id) FROM has_home_links c;
+  INSERT INTO erb_memo_has_home_links_subject_label(id, val) SELECT c.has_home_links_id::text, calc_has_home_links_subject_label__compute(c.has_home_links_id) FROM has_home_links c;
+  INSERT INTO erb_memo_has_home_links_object_label(id, val) SELECT c.has_home_links_id::text, calc_has_home_links_object_label__compute(c.has_home_links_id) FROM has_home_links c;
   INSERT INTO erb_memo_is_spouse_of_links_is_spouse_of_is_in(id, val) SELECT c.is_spouse_of_links_id::text, calc_is_spouse_of_links_is_spouse_of_is_in__compute(c.is_spouse_of_links_id) FROM is_spouse_of_links c;
   INSERT INTO erb_memo_is_spouse_of_links_symmetric_is_on(id, val) SELECT c.is_spouse_of_links_id::text, calc_is_spouse_of_links_symmetric_is_on__compute(c.is_spouse_of_links_id) FROM is_spouse_of_links c;
   INSERT INTO erb_memo_is_spouse_of_links_is_spouse_of_from_is_spouse_of_links_reversed_count(id, val) SELECT c.is_spouse_of_links_id::text, calc_is_spouse_of_links_is_spouse_of_from_is__dba12cb5__compute(c.is_spouse_of_links_id) FROM is_spouse_of_links c;
@@ -234,6 +383,26 @@ BEGIN
   INSERT INTO erb_memo_attends_links_attends_is_concluded(id, val) SELECT c.attends_links_id::text, calc_attends_links_attends_is_concluded__compute(c.attends_links_id) FROM attends_links c;
   INSERT INTO erb_memo_attends_links_subject_label(id, val) SELECT c.attends_links_id::text, calc_attends_links_subject_label__compute(c.attends_links_id) FROM attends_links c;
   INSERT INTO erb_memo_attends_links_object_label(id, val) SELECT c.attends_links_id::text, calc_attends_links_object_label__compute(c.attends_links_id) FROM attends_links c;
+  INSERT INTO erb_memo_is_ancestor_of_links_is_ancestor_of_is_in(id, val) SELECT c.is_ancestor_of_links_id::text, calc_is_ancestor_of_links_is_ancestor_of_is_in__compute(c.is_ancestor_of_links_id) FROM is_ancestor_of_links c;
+  INSERT INTO erb_memo_is_ancestor_of_links_is_ancestor_of_from_is_parent_of_links_count(id, val) SELECT c.is_ancestor_of_links_id::text, calc_is_ancestor_of_links_is_ancestor_of_from_f1134c45__compute(c.is_ancestor_of_links_id) FROM is_ancestor_of_links c;
+  INSERT INTO erb_memo_is_ancestor_of_links_holds_directly(id, val) SELECT c.is_ancestor_of_links_id::text, calc_is_ancestor_of_links_holds_directly__compute(c.is_ancestor_of_links_id) FROM is_ancestor_of_links c;
+  INSERT INTO erb_memo_is_ancestor_of_links_transitive_is_on(id, val) SELECT c.is_ancestor_of_links_id::text, calc_is_ancestor_of_links_transitive_is_on__compute(c.is_ancestor_of_links_id) FROM is_ancestor_of_links c;
+  INSERT INTO erb_memo_is_ancestor_of_links_subject_label(id, val) SELECT c.is_ancestor_of_links_id::text, calc_is_ancestor_of_links_subject_label__compute(c.is_ancestor_of_links_id) FROM is_ancestor_of_links c;
+  INSERT INTO erb_memo_is_ancestor_of_links_object_label(id, val) SELECT c.is_ancestor_of_links_id::text, calc_is_ancestor_of_links_object_label__compute(c.is_ancestor_of_links_id) FROM is_ancestor_of_links c;
+  INSERT INTO erb_memo_is_child_at_home_of_links_is_child_at_home_of_is_in(id, val) SELECT c.is_child_at_home_of_links_id::text, calc_is_child_at_home_of_links_is_child_at_ho_b1899a7d__compute(c.is_child_at_home_of_links_id) FROM is_child_at_home_of_links c;
+  INSERT INTO erb_memo_is_child_at_home_of_links_makes_home_with_is_in(id, val) SELECT c.is_child_at_home_of_links_id::text, calc_is_child_at_home_of_links_makes_home_with_is_in__compute(c.is_child_at_home_of_links_id) FROM is_child_at_home_of_links c;
+  INSERT INTO erb_memo_is_child_at_home_of_links_subproperty_is_on(id, val) SELECT c.is_child_at_home_of_links_id::text, calc_is_child_at_home_of_links_subproperty_is_on__compute(c.is_child_at_home_of_links_id) FROM is_child_at_home_of_links c;
+  INSERT INTO erb_memo_is_child_at_home_of_links_subject_label(id, val) SELECT c.is_child_at_home_of_links_id::text, calc_is_child_at_home_of_links_subject_label__compute(c.is_child_at_home_of_links_id) FROM is_child_at_home_of_links c;
+  INSERT INTO erb_memo_is_child_at_home_of_links_object_label(id, val) SELECT c.is_child_at_home_of_links_id::text, calc_is_child_at_home_of_links_object_label__compute(c.is_child_at_home_of_links_id) FROM is_child_at_home_of_links c;
+  INSERT INTO erb_memo_is_spouse_at_home_of_links_is_spouse_at_home_of_is_in(id, val) SELECT c.is_spouse_at_home_of_links_id::text, calc_is_spouse_at_home_of_links_is_spouse_at__34285a68__compute(c.is_spouse_at_home_of_links_id) FROM is_spouse_at_home_of_links c;
+  INSERT INTO erb_memo_is_spouse_at_home_of_links_makes_home_with_is_in(id, val) SELECT c.is_spouse_at_home_of_links_id::text, calc_is_spouse_at_home_of_links_makes_home_with_is_in__compute(c.is_spouse_at_home_of_links_id) FROM is_spouse_at_home_of_links c;
+  INSERT INTO erb_memo_is_spouse_at_home_of_links_subproperty_is_on(id, val) SELECT c.is_spouse_at_home_of_links_id::text, calc_is_spouse_at_home_of_links_subproperty_is_on__compute(c.is_spouse_at_home_of_links_id) FROM is_spouse_at_home_of_links c;
+  INSERT INTO erb_memo_is_spouse_at_home_of_links_subject_label(id, val) SELECT c.is_spouse_at_home_of_links_id::text, calc_is_spouse_at_home_of_links_subject_label__compute(c.is_spouse_at_home_of_links_id) FROM is_spouse_at_home_of_links c;
+  INSERT INTO erb_memo_is_spouse_at_home_of_links_object_label(id, val) SELECT c.is_spouse_at_home_of_links_id::text, calc_is_spouse_at_home_of_links_object_label__compute(c.is_spouse_at_home_of_links_id) FROM is_spouse_at_home_of_links c;
+  INSERT INTO erb_memo_lives_at_links_lives_at_is_in(id, val) SELECT c.lives_at_links_id::text, calc_lives_at_links_lives_at_is_in__compute(c.lives_at_links_id) FROM lives_at_links c;
+  INSERT INTO erb_memo_lives_at_links_lives_at_from_has_home_links_count(id, val) SELECT c.lives_at_links_id::text, calc_lives_at_links_lives_at_from_has_home_links_count__compute(c.lives_at_links_id) FROM lives_at_links c;
+  INSERT INTO erb_memo_lives_at_links_subject_label(id, val) SELECT c.lives_at_links_id::text, calc_lives_at_links_subject_label__compute(c.lives_at_links_id) FROM lives_at_links c;
+  INSERT INTO erb_memo_lives_at_links_object_label(id, val) SELECT c.lives_at_links_id::text, calc_lives_at_links_object_label__compute(c.lives_at_links_id) FROM lives_at_links c;
   INSERT INTO erb_memo_is_grandparent_of_links_is_grandparent_of_is_in(id, val) SELECT c.is_grandparent_of_links_id::text, calc_is_grandparent_of_links_is_grandparent_of_is_in__compute(c.is_grandparent_of_links_id) FROM is_grandparent_of_links c;
   INSERT INTO erb_memo_is_grandparent_of_links_subject_label(id, val) SELECT c.is_grandparent_of_links_id::text, calc_is_grandparent_of_links_subject_label__compute(c.is_grandparent_of_links_id) FROM is_grandparent_of_links c;
   INSERT INTO erb_memo_is_grandparent_of_links_object_label(id, val) SELECT c.is_grandparent_of_links_id::text, calc_is_grandparent_of_links_object_label__compute(c.is_grandparent_of_links_id) FROM is_grandparent_of_links c;
@@ -242,17 +411,12 @@ BEGIN
   INSERT INTO erb_memo_is_sibling_of_links_is_sibling_of_from_is_sibling_of_links_reversed_count(id, val) SELECT c.is_sibling_of_links_id::text, calc_is_sibling_of_links_is_sibling_of_from_i_6c2218cf__compute(c.is_sibling_of_links_id) FROM is_sibling_of_links c;
   INSERT INTO erb_memo_is_sibling_of_links_is_sibling_of_holds(id, val) SELECT c.is_sibling_of_links_id::text, calc_is_sibling_of_links_is_sibling_of_holds__compute(c.is_sibling_of_links_id) FROM is_sibling_of_links c;
   INSERT INTO erb_memo_individuals_is_sibling_of_as_subject_count(id, val) SELECT c.individual_id::text, calc_individuals_is_sibling_of_as_subject_count__compute(c.individual_id) FROM individuals c;
-  INSERT INTO erb_memo_individuals_is_person(id, val) SELECT c.individual_id::text, calc_individuals_is_person__compute(c.individual_id) FROM individuals c;
-  INSERT INTO erb_memo_individuals_is_person_concluded(id, val) SELECT c.individual_id::text, calc_individuals_is_person_concluded__compute(c.individual_id) FROM individuals c;
   INSERT INTO erb_memo_is_sibling_of_links_is_sibling_of_is_concluded(id, val) SELECT c.is_sibling_of_links_id::text, calc_is_sibling_of_links_is_sibling_of_is_concluded__compute(c.is_sibling_of_links_id) FROM is_sibling_of_links c;
   INSERT INTO erb_memo_is_sibling_of_links_subject_label(id, val) SELECT c.is_sibling_of_links_id::text, calc_is_sibling_of_links_subject_label__compute(c.is_sibling_of_links_id) FROM is_sibling_of_links c;
   INSERT INTO erb_memo_is_sibling_of_links_object_label(id, val) SELECT c.is_sibling_of_links_id::text, calc_is_sibling_of_links_object_label__compute(c.is_sibling_of_links_id) FROM is_sibling_of_links c;
-  INSERT INTO erb_memo_is_ancestor_of_links_is_ancestor_of_is_in(id, val) SELECT c.is_ancestor_of_links_id::text, calc_is_ancestor_of_links_is_ancestor_of_is_in__compute(c.is_ancestor_of_links_id) FROM is_ancestor_of_links c;
-  INSERT INTO erb_memo_is_ancestor_of_links_is_ancestor_of_from_is_parent_of_links_count(id, val) SELECT c.is_ancestor_of_links_id::text, calc_is_ancestor_of_links_is_ancestor_of_from_f1134c45__compute(c.is_ancestor_of_links_id) FROM is_ancestor_of_links c;
-  INSERT INTO erb_memo_is_ancestor_of_links_holds_directly(id, val) SELECT c.is_ancestor_of_links_id::text, calc_is_ancestor_of_links_holds_directly__compute(c.is_ancestor_of_links_id) FROM is_ancestor_of_links c;
-  INSERT INTO erb_memo_is_ancestor_of_links_transitive_is_on(id, val) SELECT c.is_ancestor_of_links_id::text, calc_is_ancestor_of_links_transitive_is_on__compute(c.is_ancestor_of_links_id) FROM is_ancestor_of_links c;
-  INSERT INTO erb_memo_is_ancestor_of_links_subject_label(id, val) SELECT c.is_ancestor_of_links_id::text, calc_is_ancestor_of_links_subject_label__compute(c.is_ancestor_of_links_id) FROM is_ancestor_of_links c;
-  INSERT INTO erb_memo_is_ancestor_of_links_object_label(id, val) SELECT c.is_ancestor_of_links_id::text, calc_is_ancestor_of_links_object_label__compute(c.is_ancestor_of_links_id) FROM is_ancestor_of_links c;
+  INSERT INTO erb_memo_teaches_at_links_teaches_at_is_in(id, val) SELECT c.teaches_at_links_id::text, calc_teaches_at_links_teaches_at_is_in__compute(c.teaches_at_links_id) FROM teaches_at_links c;
+  INSERT INTO erb_memo_teaches_at_links_subject_label(id, val) SELECT c.teaches_at_links_id::text, calc_teaches_at_links_subject_label__compute(c.teaches_at_links_id) FROM teaches_at_links c;
+  INSERT INTO erb_memo_teaches_at_links_object_label(id, val) SELECT c.teaches_at_links_id::text, calc_teaches_at_links_object_label__compute(c.teaches_at_links_id) FROM teaches_at_links c;
   INSERT INTO erb_memo_is_classmate_of_links_is_classmate_of_is_in(id, val) SELECT c.is_classmate_of_links_id::text, calc_is_classmate_of_links_is_classmate_of_is_in__compute(c.is_classmate_of_links_id) FROM is_classmate_of_links c;
   INSERT INTO erb_memo_is_classmate_of_links_symmetric_is_on(id, val) SELECT c.is_classmate_of_links_id::text, calc_is_classmate_of_links_symmetric_is_on__compute(c.is_classmate_of_links_id) FROM is_classmate_of_links c;
   INSERT INTO erb_memo_is_classmate_of_links_is_classmate_of_from_is_classmate_of_links_reversed_count(id, val) SELECT c.is_classmate_of_links_id::text, calc_is_classmate_of_links_is_classmate_of_fr_6e18616a__compute(c.is_classmate_of_links_id) FROM is_classmate_of_links c;
@@ -260,6 +424,12 @@ BEGIN
   INSERT INTO erb_memo_is_classmate_of_links_is_classmate_of_is_concluded(id, val) SELECT c.is_classmate_of_links_id::text, calc_is_classmate_of_links_is_classmate_of_is_f3c3bc21__compute(c.is_classmate_of_links_id) FROM is_classmate_of_links c;
   INSERT INTO erb_memo_is_classmate_of_links_subject_label(id, val) SELECT c.is_classmate_of_links_id::text, calc_is_classmate_of_links_subject_label__compute(c.is_classmate_of_links_id) FROM is_classmate_of_links c;
   INSERT INTO erb_memo_is_classmate_of_links_object_label(id, val) SELECT c.is_classmate_of_links_id::text, calc_is_classmate_of_links_object_label__compute(c.is_classmate_of_links_id) FROM is_classmate_of_links c;
+  INSERT INTO erb_memo_makes_home_with_links_makes_home_with_is_in(id, val) SELECT c.makes_home_with_links_id::text, calc_makes_home_with_links_makes_home_with_is_in__compute(c.makes_home_with_links_id) FROM makes_home_with_links c;
+  INSERT INTO erb_memo_makes_home_with_links_makes_home_with_from_is_child_at_home_of_links_count(id, val) SELECT c.makes_home_with_links_id::text, calc_makes_home_with_links_makes_home_with_fr_f3a954cc__compute(c.makes_home_with_links_id) FROM makes_home_with_links c;
+  INSERT INTO erb_memo_makes_home_with_links_makes_home_with_from_is_spouse_at_home_of_links_count(id, val) SELECT c.makes_home_with_links_id::text, calc_makes_home_with_links_makes_home_with_fr_27830d70__compute(c.makes_home_with_links_id) FROM makes_home_with_links c;
+  INSERT INTO erb_memo_makes_home_with_links_transitive_is_on(id, val) SELECT c.makes_home_with_links_id::text, calc_makes_home_with_links_transitive_is_on__compute(c.makes_home_with_links_id) FROM makes_home_with_links c;
+  INSERT INTO erb_memo_makes_home_with_links_subject_label(id, val) SELECT c.makes_home_with_links_id::text, calc_makes_home_with_links_subject_label__compute(c.makes_home_with_links_id) FROM makes_home_with_links c;
+  INSERT INTO erb_memo_makes_home_with_links_object_label(id, val) SELECT c.makes_home_with_links_id::text, calc_makes_home_with_links_object_label__compute(c.makes_home_with_links_id) FROM makes_home_with_links c;
   INSERT INTO erb_memo_plays_at_links_plays_at_is_in(id, val) SELECT c.plays_at_links_id::text, calc_plays_at_links_plays_at_is_in__compute(c.plays_at_links_id) FROM plays_at_links c;
   INSERT INTO erb_memo_plays_at_links_plays_at_holds(id, val) SELECT c.plays_at_links_id::text, calc_plays_at_links_plays_at_holds__compute(c.plays_at_links_id) FROM plays_at_links c;
   INSERT INTO erb_memo_plays_at_links_plays_at_is_concluded(id, val) SELECT c.plays_at_links_id::text, calc_plays_at_links_plays_at_is_concluded__compute(c.plays_at_links_id) FROM plays_at_links c;
@@ -272,9 +442,11 @@ BEGIN
   INSERT INTO erb_memo_teaches_links_object_label(id, val) SELECT c.teaches_links_id::text, calc_teaches_links_object_label__compute(c.teaches_links_id) FROM teaches_links c;
   INSERT INTO erb_memo_reasoning_attends_links_conclusion_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_attends_links_conclusion_count__compute(c.reasoning_id) FROM reasoning c;
   INSERT INTO erb_memo_reasoning_attends_links_stated_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_attends_links_stated_count__compute(c.reasoning_id) FROM reasoning c;
-  INSERT INTO erb_memo_reasoning_individuals_conclusion_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_individuals_conclusion_count__compute(c.reasoning_id) FROM reasoning c;
+  INSERT INTO erb_memo_reasoning_has_home_links_conclusion_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_has_home_links_conclusion_count__compute(c.reasoning_id) FROM reasoning c;
+  INSERT INTO erb_memo_reasoning_has_home_links_stated_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_has_home_links_stated_count__compute(c.reasoning_id) FROM reasoning c;
   INSERT INTO erb_memo_reasoning_individuals_stated_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_individuals_stated_count__compute(c.reasoning_id) FROM reasoning c;
   INSERT INTO erb_memo_reasoning_is_ancestor_of_links_stated_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_is_ancestor_of_links_stated_count__compute(c.reasoning_id) FROM reasoning c;
+  INSERT INTO erb_memo_reasoning_is_child_at_home_of_links_stated_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_is_child_at_home_of_links_stated_count__compute(c.reasoning_id) FROM reasoning c;
   INSERT INTO erb_memo_reasoning_is_classmate_of_links_conclusion_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_is_classmate_of_links_conclusion_count__compute(c.reasoning_id) FROM reasoning c;
   INSERT INTO erb_memo_reasoning_is_classmate_of_links_stated_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_is_classmate_of_links_stated_count__compute(c.reasoning_id) FROM reasoning c;
   INSERT INTO erb_memo_reasoning_is_friend_of_links_conclusion_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_is_friend_of_links_conclusion_count__compute(c.reasoning_id) FROM reasoning c;
@@ -285,10 +457,14 @@ BEGIN
   INSERT INTO erb_memo_reasoning_is_parent_of_links_stated_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_is_parent_of_links_stated_count__compute(c.reasoning_id) FROM reasoning c;
   INSERT INTO erb_memo_reasoning_is_sibling_of_links_conclusion_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_is_sibling_of_links_conclusion_count__compute(c.reasoning_id) FROM reasoning c;
   INSERT INTO erb_memo_reasoning_is_sibling_of_links_stated_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_is_sibling_of_links_stated_count__compute(c.reasoning_id) FROM reasoning c;
+  INSERT INTO erb_memo_reasoning_is_spouse_at_home_of_links_stated_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_is_spouse_at_home_of_links_stated_count__compute(c.reasoning_id) FROM reasoning c;
   INSERT INTO erb_memo_reasoning_is_spouse_of_links_conclusion_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_is_spouse_of_links_conclusion_count__compute(c.reasoning_id) FROM reasoning c;
   INSERT INTO erb_memo_reasoning_is_spouse_of_links_stated_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_is_spouse_of_links_stated_count__compute(c.reasoning_id) FROM reasoning c;
+  INSERT INTO erb_memo_reasoning_lives_at_links_stated_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_lives_at_links_stated_count__compute(c.reasoning_id) FROM reasoning c;
+  INSERT INTO erb_memo_reasoning_makes_home_with_links_stated_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_makes_home_with_links_stated_count__compute(c.reasoning_id) FROM reasoning c;
   INSERT INTO erb_memo_reasoning_plays_at_links_conclusion_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_plays_at_links_conclusion_count__compute(c.reasoning_id) FROM reasoning c;
   INSERT INTO erb_memo_reasoning_plays_at_links_stated_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_plays_at_links_stated_count__compute(c.reasoning_id) FROM reasoning c;
+  INSERT INTO erb_memo_reasoning_teaches_at_links_stated_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_teaches_at_links_stated_count__compute(c.reasoning_id) FROM reasoning c;
   INSERT INTO erb_memo_reasoning_teaches_links_conclusion_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_teaches_links_conclusion_count__compute(c.reasoning_id) FROM reasoning c;
   INSERT INTO erb_memo_reasoning_teaches_links_stated_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_teaches_links_stated_count__compute(c.reasoning_id) FROM reasoning c;
   INSERT INTO erb_memo_reasoning_bandstand_member_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_bandstand_member_count__compute(c.reasoning_id) FROM reasoning c;
@@ -296,10 +472,19 @@ BEGIN
   INSERT INTO erb_memo_reasoning_big_school_student_member_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_big_school_student_member_count__compute(c.reasoning_id) FROM reasoning c;
   INSERT INTO erb_memo_reasoning_building_member_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_building_member_count__compute(c.reasoning_id) FROM reasoning c;
   INSERT INTO erb_memo_reasoning_empty_building_member_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_empty_building_member_count__compute(c.reasoning_id) FROM reasoning c;
-  INSERT INTO erb_memo_reasoning_person_member_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_person_member_count__compute(c.reasoning_id) FROM reasoning c;
+  INSERT INTO erb_memo_reasoning_juggles_member_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_juggles_member_count__compute(c.reasoning_id) FROM reasoning c;
   INSERT INTO erb_memo_reasoning_school_member_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_school_member_count__compute(c.reasoning_id) FROM reasoning c;
   INSERT INTO erb_memo_reasoning_student_member_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_student_member_count__compute(c.reasoning_id) FROM reasoning c;
   INSERT INTO erb_memo_reasoning_teacher_member_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_teacher_member_count__compute(c.reasoning_id) FROM reasoning c;
+  INSERT INTO erb_memo_is_spouse_at_home_of_paths_path_start(id, val) SELECT c.is_spouse_at_home_of_paths_id::text, calc_is_spouse_at_home_of_paths_path_start__compute(c.is_spouse_at_home_of_paths_id) FROM is_spouse_at_home_of_paths c;
+  INSERT INTO erb_memo_is_spouse_at_home_of_paths_path_end(id, val) SELECT c.is_spouse_at_home_of_paths_id::text, calc_is_spouse_at_home_of_paths_path_end__compute(c.is_spouse_at_home_of_paths_id) FROM is_spouse_at_home_of_paths c;
+  INSERT INTO erb_memo_is_spouse_at_home_of_paths_upper_holds(id, val) SELECT c.is_spouse_at_home_of_paths_id::text, calc_is_spouse_at_home_of_paths_upper_holds__compute(c.is_spouse_at_home_of_paths_id) FROM is_spouse_at_home_of_paths c;
+  INSERT INTO erb_memo_is_spouse_at_home_of_paths_chain_is_on(id, val) SELECT c.is_spouse_at_home_of_paths_id::text, calc_is_spouse_at_home_of_paths_chain_is_on__compute(c.is_spouse_at_home_of_paths_id) FROM is_spouse_at_home_of_paths c;
+  INSERT INTO erb_memo_is_spouse_at_home_of_paths_is_spouse_at_home_of_is_in(id, val) SELECT c.is_spouse_at_home_of_paths_id::text, calc_is_spouse_at_home_of_paths_is_spouse_at__02b8f852__compute(c.is_spouse_at_home_of_paths_id) FROM is_spouse_at_home_of_paths c;
+  INSERT INTO erb_memo_is_spouse_at_home_of_paths_makes_home_with_is_in(id, val) SELECT c.is_spouse_at_home_of_paths_id::text, calc_is_spouse_at_home_of_paths_makes_home_with_is_in__compute(c.is_spouse_at_home_of_paths_id) FROM is_spouse_at_home_of_paths c;
+  INSERT INTO erb_memo_is_spouse_at_home_of_paths_subproperty_is_on(id, val) SELECT c.is_spouse_at_home_of_paths_id::text, calc_is_spouse_at_home_of_paths_subproperty_is_on__compute(c.is_spouse_at_home_of_paths_id) FROM is_spouse_at_home_of_paths c;
+  INSERT INTO erb_memo_is_spouse_at_home_of_paths_path_start_label(id, val) SELECT c.is_spouse_at_home_of_paths_id::text, calc_is_spouse_at_home_of_paths_path_start_label__compute(c.is_spouse_at_home_of_paths_id) FROM is_spouse_at_home_of_paths c;
+  INSERT INTO erb_memo_is_spouse_at_home_of_paths_path_end_label(id, val) SELECT c.is_spouse_at_home_of_paths_id::text, calc_is_spouse_at_home_of_paths_path_end_label__compute(c.is_spouse_at_home_of_paths_id) FROM is_spouse_at_home_of_paths c;
   INSERT INTO erb_memo_is_grandparent_of_paths_path_start(id, val) SELECT c.is_grandparent_of_paths_id::text, calc_is_grandparent_of_paths_path_start__compute(c.is_grandparent_of_paths_id) FROM is_grandparent_of_paths c;
   INSERT INTO erb_memo_is_grandparent_of_paths_middle(id, val) SELECT c.is_grandparent_of_paths_id::text, calc_is_grandparent_of_paths_middle__compute(c.is_grandparent_of_paths_id) FROM is_grandparent_of_paths c;
   INSERT INTO erb_memo_is_grandparent_of_paths_lower_start(id, val) SELECT c.is_grandparent_of_paths_id::text, calc_is_grandparent_of_paths_lower_start__compute(c.is_grandparent_of_paths_id) FROM is_grandparent_of_paths c;
@@ -315,12 +500,89 @@ BEGIN
   INSERT INTO erb_memo_is_grandparent_of_paths_path_start_label(id, val) SELECT c.is_grandparent_of_paths_id::text, calc_is_grandparent_of_paths_path_start_label__compute(c.is_grandparent_of_paths_id) FROM is_grandparent_of_paths c;
   INSERT INTO erb_memo_is_grandparent_of_paths_middle_label(id, val) SELECT c.is_grandparent_of_paths_id::text, calc_is_grandparent_of_paths_middle_label__compute(c.is_grandparent_of_paths_id) FROM is_grandparent_of_paths c;
   INSERT INTO erb_memo_is_grandparent_of_paths_path_end_label(id, val) SELECT c.is_grandparent_of_paths_id::text, calc_is_grandparent_of_paths_path_end_label__compute(c.is_grandparent_of_paths_id) FROM is_grandparent_of_paths c;
+  INSERT INTO erb_memo_is_child_at_home_of_paths_path_start(id, val) SELECT c.is_child_at_home_of_paths_id::text, calc_is_child_at_home_of_paths_path_start__compute(c.is_child_at_home_of_paths_id) FROM is_child_at_home_of_paths c;
+  INSERT INTO erb_memo_is_child_at_home_of_paths_path_end(id, val) SELECT c.is_child_at_home_of_paths_id::text, calc_is_child_at_home_of_paths_path_end__compute(c.is_child_at_home_of_paths_id) FROM is_child_at_home_of_paths c;
+  INSERT INTO erb_memo_is_child_at_home_of_paths_upper_holds(id, val) SELECT c.is_child_at_home_of_paths_id::text, calc_is_child_at_home_of_paths_upper_holds__compute(c.is_child_at_home_of_paths_id) FROM is_child_at_home_of_paths c;
+  INSERT INTO erb_memo_is_child_at_home_of_paths_chain_is_on(id, val) SELECT c.is_child_at_home_of_paths_id::text, calc_is_child_at_home_of_paths_chain_is_on__compute(c.is_child_at_home_of_paths_id) FROM is_child_at_home_of_paths c;
+  INSERT INTO erb_memo_is_child_at_home_of_paths_is_child_at_home_of_is_in(id, val) SELECT c.is_child_at_home_of_paths_id::text, calc_is_child_at_home_of_paths_is_child_at_ho_13caa6d3__compute(c.is_child_at_home_of_paths_id) FROM is_child_at_home_of_paths c;
+  INSERT INTO erb_memo_is_child_at_home_of_paths_makes_home_with_is_in(id, val) SELECT c.is_child_at_home_of_paths_id::text, calc_is_child_at_home_of_paths_makes_home_with_is_in__compute(c.is_child_at_home_of_paths_id) FROM is_child_at_home_of_paths c;
+  INSERT INTO erb_memo_is_child_at_home_of_paths_subproperty_is_on(id, val) SELECT c.is_child_at_home_of_paths_id::text, calc_is_child_at_home_of_paths_subproperty_is_on__compute(c.is_child_at_home_of_paths_id) FROM is_child_at_home_of_paths c;
+  INSERT INTO erb_memo_is_child_at_home_of_paths_path_start_label(id, val) SELECT c.is_child_at_home_of_paths_id::text, calc_is_child_at_home_of_paths_path_start_label__compute(c.is_child_at_home_of_paths_id) FROM is_child_at_home_of_paths c;
+  INSERT INTO erb_memo_is_child_at_home_of_paths_path_end_label(id, val) SELECT c.is_child_at_home_of_paths_id::text, calc_is_child_at_home_of_paths_path_end_label__compute(c.is_child_at_home_of_paths_id) FROM is_child_at_home_of_paths c;
+  INSERT INTO erb_memo_lives_at_paths_path_start(id, val) SELECT c.lives_at_paths_id::text, calc_lives_at_paths_path_start__compute(c.lives_at_paths_id) FROM lives_at_paths c;
+  INSERT INTO erb_memo_lives_at_paths_middle(id, val) SELECT c.lives_at_paths_id::text, calc_lives_at_paths_middle__compute(c.lives_at_paths_id) FROM lives_at_paths c;
+  INSERT INTO erb_memo_lives_at_paths_lower_start(id, val) SELECT c.lives_at_paths_id::text, calc_lives_at_paths_lower_start__compute(c.lives_at_paths_id) FROM lives_at_paths c;
+  INSERT INTO erb_memo_lives_at_paths_path_end(id, val) SELECT c.lives_at_paths_id::text, calc_lives_at_paths_path_end__compute(c.lives_at_paths_id) FROM lives_at_paths c;
+  INSERT INTO erb_memo_lives_at_paths_lower_holds(id, val) SELECT c.lives_at_paths_id::text, calc_lives_at_paths_lower_holds__compute(c.lives_at_paths_id) FROM lives_at_paths c;
+  INSERT INTO erb_memo_lives_at_paths_chain_is_on(id, val) SELECT c.lives_at_paths_id::text, calc_lives_at_paths_chain_is_on__compute(c.lives_at_paths_id) FROM lives_at_paths c;
+  INSERT INTO erb_memo_lives_at_paths_lives_at_is_in(id, val) SELECT c.lives_at_paths_id::text, calc_lives_at_paths_lives_at_is_in__compute(c.lives_at_paths_id) FROM lives_at_paths c;
+  INSERT INTO erb_memo_lives_at_paths_path_start_label(id, val) SELECT c.lives_at_paths_id::text, calc_lives_at_paths_path_start_label__compute(c.lives_at_paths_id) FROM lives_at_paths c;
+  INSERT INTO erb_memo_lives_at_paths_middle_label(id, val) SELECT c.lives_at_paths_id::text, calc_lives_at_paths_middle_label__compute(c.lives_at_paths_id) FROM lives_at_paths c;
+  INSERT INTO erb_memo_lives_at_paths_path_end_label(id, val) SELECT c.lives_at_paths_id::text, calc_lives_at_paths_path_end_label__compute(c.lives_at_paths_id) FROM lives_at_paths c;
+  INSERT INTO erb_memo_teaches_at_paths_path_start(id, val) SELECT c.teaches_at_paths_id::text, calc_teaches_at_paths_path_start__compute(c.teaches_at_paths_id) FROM teaches_at_paths c;
+  INSERT INTO erb_memo_teaches_at_paths_middle(id, val) SELECT c.teaches_at_paths_id::text, calc_teaches_at_paths_middle__compute(c.teaches_at_paths_id) FROM teaches_at_paths c;
+  INSERT INTO erb_memo_teaches_at_paths_lower_start(id, val) SELECT c.teaches_at_paths_id::text, calc_teaches_at_paths_lower_start__compute(c.teaches_at_paths_id) FROM teaches_at_paths c;
+  INSERT INTO erb_memo_teaches_at_paths_path_end(id, val) SELECT c.teaches_at_paths_id::text, calc_teaches_at_paths_path_end__compute(c.teaches_at_paths_id) FROM teaches_at_paths c;
+  INSERT INTO erb_memo_teaches_at_paths_upper_holds(id, val) SELECT c.teaches_at_paths_id::text, calc_teaches_at_paths_upper_holds__compute(c.teaches_at_paths_id) FROM teaches_at_paths c;
+  INSERT INTO erb_memo_teaches_at_paths_lower_holds(id, val) SELECT c.teaches_at_paths_id::text, calc_teaches_at_paths_lower_holds__compute(c.teaches_at_paths_id) FROM teaches_at_paths c;
+  INSERT INTO erb_memo_teaches_at_paths_chain_is_on(id, val) SELECT c.teaches_at_paths_id::text, calc_teaches_at_paths_chain_is_on__compute(c.teaches_at_paths_id) FROM teaches_at_paths c;
+  INSERT INTO erb_memo_teaches_at_paths_teaches_at_is_in(id, val) SELECT c.teaches_at_paths_id::text, calc_teaches_at_paths_teaches_at_is_in__compute(c.teaches_at_paths_id) FROM teaches_at_paths c;
+  INSERT INTO erb_memo_teaches_at_links_teaches_at_from_teaches_at_paths_count(id, val) SELECT c.teaches_at_links_id::text, calc_teaches_at_links_teaches_at_from_teaches_1b73a7c3__compute(c.teaches_at_links_id) FROM teaches_at_links c;
+  INSERT INTO erb_memo_teaches_at_links_teaches_at_holds(id, val) SELECT c.teaches_at_links_id::text, calc_teaches_at_links_teaches_at_holds__compute(c.teaches_at_links_id) FROM teaches_at_links c;
+  INSERT INTO erb_memo_teaches_at_links_teaches_at_is_concluded(id, val) SELECT c.teaches_at_links_id::text, calc_teaches_at_links_teaches_at_is_concluded__compute(c.teaches_at_links_id) FROM teaches_at_links c;
+  INSERT INTO erb_memo_reasoning_teaches_at_links_conclusion_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_teaches_at_links_conclusion_count__compute(c.reasoning_id) FROM reasoning c;
+  INSERT INTO erb_memo_teaches_at_paths_path_start_label(id, val) SELECT c.teaches_at_paths_id::text, calc_teaches_at_paths_path_start_label__compute(c.teaches_at_paths_id) FROM teaches_at_paths c;
+  INSERT INTO erb_memo_teaches_at_paths_middle_label(id, val) SELECT c.teaches_at_paths_id::text, calc_teaches_at_paths_middle_label__compute(c.teaches_at_paths_id) FROM teaches_at_paths c;
+  INSERT INTO erb_memo_teaches_at_paths_path_end_label(id, val) SELECT c.teaches_at_paths_id::text, calc_teaches_at_paths_path_end_label__compute(c.teaches_at_paths_id) FROM teaches_at_paths c;
   INSERT INTO erb_closure_is_ancestor_of_links_closure_where_holds_directly(from_id, to_id, hop_distance, is_inferred) SELECT from_id, to_id, hop_distance, is_inferred FROM vw_is_ancestor_of_links_closure_where_holds_directly__compute;
   INSERT INTO erb_memo_filled(name) VALUES ('vw_is_ancestor_of_links_closure_where_holds_directly') ON CONFLICT DO NOTHING;
   INSERT INTO erb_memo_is_ancestor_of_links_is_ancestor_of_reach_count(id, val) SELECT c.is_ancestor_of_links_id::text, calc_is_ancestor_of_links_is_ancestor_of_reach_count__compute(c.is_ancestor_of_links_id) FROM is_ancestor_of_links c;
   INSERT INTO erb_memo_is_ancestor_of_links_is_ancestor_of_holds(id, val) SELECT c.is_ancestor_of_links_id::text, calc_is_ancestor_of_links_is_ancestor_of_holds__compute(c.is_ancestor_of_links_id) FROM is_ancestor_of_links c;
+  INSERT INTO erb_memo_individuals_is_ancestor_of_as_subject_count(id, val) SELECT c.individual_id::text, calc_individuals_is_ancestor_of_as_subject_count__compute(c.individual_id) FROM individuals c;
+  INSERT INTO erb_memo_individuals_is_ancestor_of_as_object_count(id, val) SELECT c.individual_id::text, calc_individuals_is_ancestor_of_as_object_count__compute(c.individual_id) FROM individuals c;
+  INSERT INTO erb_memo_individuals_is_person(id, val) SELECT c.individual_id::text, calc_individuals_is_person__compute(c.individual_id) FROM individuals c;
+  INSERT INTO erb_memo_individuals_is_has_no_home_stated(id, val) SELECT c.individual_id::text, calc_individuals_is_has_no_home_stated__compute(c.individual_id) FROM individuals c;
+  INSERT INTO erb_memo_individuals_is_not_a_parent(id, val) SELECT c.individual_id::text, calc_individuals_is_not_a_parent__compute(c.individual_id) FROM individuals c;
+  INSERT INTO erb_memo_individuals_is_child_at_home(id, val) SELECT c.individual_id::text, calc_individuals_is_child_at_home__compute(c.individual_id) FROM individuals c;
+  INSERT INTO erb_memo_individuals_is_child_at_home_concluded(id, val) SELECT c.individual_id::text, calc_individuals_is_child_at_home_concluded__compute(c.individual_id) FROM individuals c;
+  INSERT INTO erb_memo_individuals_is_has_no_home_stated_concluded(id, val) SELECT c.individual_id::text, calc_individuals_is_has_no_home_stated_concluded__compute(c.individual_id) FROM individuals c;
+  INSERT INTO erb_memo_individuals_is_person_concluded(id, val) SELECT c.individual_id::text, calc_individuals_is_person_concluded__compute(c.individual_id) FROM individuals c;
   INSERT INTO erb_memo_is_ancestor_of_links_is_ancestor_of_is_concluded(id, val) SELECT c.is_ancestor_of_links_id::text, calc_is_ancestor_of_links_is_ancestor_of_is_concluded__compute(c.is_ancestor_of_links_id) FROM is_ancestor_of_links c;
   INSERT INTO erb_memo_reasoning_is_ancestor_of_links_conclusion_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_is_ancestor_of_links_conclusion_count__compute(c.reasoning_id) FROM reasoning c;
+  INSERT INTO erb_memo_reasoning_child_at_home_member_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_child_at_home_member_count__compute(c.reasoning_id) FROM reasoning c;
+  INSERT INTO erb_memo_reasoning_has_no_home_stated_member_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_has_no_home_stated_member_count__compute(c.reasoning_id) FROM reasoning c;
+  INSERT INTO erb_memo_reasoning_not_a_parent_member_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_not_a_parent_member_count__compute(c.reasoning_id) FROM reasoning c;
+  INSERT INTO erb_memo_reasoning_person_member_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_person_member_count__compute(c.reasoning_id) FROM reasoning c;
+  INSERT INTO erb_memo_is_spouse_at_home_of_paths_start_is_has_no_home_stated(id, val) SELECT c.is_spouse_at_home_of_paths_id::text, calc_is_spouse_at_home_of_paths_start_is_has__0401f557__compute(c.is_spouse_at_home_of_paths_id) FROM is_spouse_at_home_of_paths c;
+  INSERT INTO erb_memo_is_spouse_at_home_of_links_is_spouse_at_home_of_from_is_spouse_at_home_of_paths_count(id, val) SELECT c.is_spouse_at_home_of_links_id::text, calc_is_spouse_at_home_of_links_is_spouse_at__23b1b111__compute(c.is_spouse_at_home_of_links_id) FROM is_spouse_at_home_of_links c;
+  INSERT INTO erb_memo_is_spouse_at_home_of_links_is_spouse_at_home_of_holds(id, val) SELECT c.is_spouse_at_home_of_links_id::text, calc_is_spouse_at_home_of_links_is_spouse_at__e638f171__compute(c.is_spouse_at_home_of_links_id) FROM is_spouse_at_home_of_links c;
+  INSERT INTO erb_memo_is_spouse_at_home_of_links_is_spouse_at_home_of_is_concluded(id, val) SELECT c.is_spouse_at_home_of_links_id::text, calc_is_spouse_at_home_of_links_is_spouse_at__ecc52eef__compute(c.is_spouse_at_home_of_links_id) FROM is_spouse_at_home_of_links c;
+  INSERT INTO erb_memo_makes_home_with_links_makes_home_with_from_is_spouse_at_home_of_paths_count(id, val) SELECT c.makes_home_with_links_id::text, calc_makes_home_with_links_makes_home_with_fr_8226a8cb__compute(c.makes_home_with_links_id) FROM makes_home_with_links c;
+  INSERT INTO erb_memo_reasoning_is_spouse_at_home_of_links_conclusion_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_is_spouse_at_home_of_links_con_ac444f74__compute(c.reasoning_id) FROM reasoning c;
+  INSERT INTO erb_memo_is_child_at_home_of_paths_start_is_child_at_home(id, val) SELECT c.is_child_at_home_of_paths_id::text, calc_is_child_at_home_of_paths_start_is_child_at_home__compute(c.is_child_at_home_of_paths_id) FROM is_child_at_home_of_paths c;
+  INSERT INTO erb_memo_is_child_at_home_of_links_is_child_at_home_of_from_is_child_at_home_of_paths_count(id, val) SELECT c.is_child_at_home_of_links_id::text, calc_is_child_at_home_of_links_is_child_at_ho_5e55faf7__compute(c.is_child_at_home_of_links_id) FROM is_child_at_home_of_links c;
+  INSERT INTO erb_memo_is_child_at_home_of_links_is_child_at_home_of_holds(id, val) SELECT c.is_child_at_home_of_links_id::text, calc_is_child_at_home_of_links_is_child_at_ho_c37fed54__compute(c.is_child_at_home_of_links_id) FROM is_child_at_home_of_links c;
+  INSERT INTO erb_memo_is_child_at_home_of_links_is_child_at_home_of_is_concluded(id, val) SELECT c.is_child_at_home_of_links_id::text, calc_is_child_at_home_of_links_is_child_at_ho_8d0e2043__compute(c.is_child_at_home_of_links_id) FROM is_child_at_home_of_links c;
+  INSERT INTO erb_memo_makes_home_with_links_makes_home_with_from_is_child_at_home_of_paths_count(id, val) SELECT c.makes_home_with_links_id::text, calc_makes_home_with_links_makes_home_with_fr_c73d5ed3__compute(c.makes_home_with_links_id) FROM makes_home_with_links c;
+  INSERT INTO erb_memo_makes_home_with_links_holds_directly(id, val) SELECT c.makes_home_with_links_id::text, calc_makes_home_with_links_holds_directly__compute(c.makes_home_with_links_id) FROM makes_home_with_links c;
+  INSERT INTO erb_memo_reasoning_is_child_at_home_of_links_conclusion_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_is_child_at_home_of_links_conc_65875ab1__compute(c.reasoning_id) FROM reasoning c;
+  INSERT INTO erb_closure_makes_home_with_links_closure_where_holds_directly(from_id, to_id, hop_distance, is_inferred) SELECT from_id, to_id, hop_distance, is_inferred FROM vw_makes_home_with_links_closure_where_holds_directly__compute;
+  INSERT INTO erb_memo_filled(name) VALUES ('vw_makes_home_with_links_closure_where_holds_directly') ON CONFLICT DO NOTHING;
+  INSERT INTO erb_memo_makes_home_with_links_makes_home_with_reach_count(id, val) SELECT c.makes_home_with_links_id::text, calc_makes_home_with_links_makes_home_with_reach_count__compute(c.makes_home_with_links_id) FROM makes_home_with_links c;
+  INSERT INTO erb_memo_makes_home_with_links_makes_home_with_holds(id, val) SELECT c.makes_home_with_links_id::text, calc_makes_home_with_links_makes_home_with_holds__compute(c.makes_home_with_links_id) FROM makes_home_with_links c;
+  INSERT INTO erb_memo_makes_home_with_links_makes_home_with_is_concluded(id, val) SELECT c.makes_home_with_links_id::text, calc_makes_home_with_links_makes_home_with_is_4e62f4f1__compute(c.makes_home_with_links_id) FROM makes_home_with_links c;
+  INSERT INTO erb_memo_reasoning_makes_home_with_links_conclusion_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_makes_home_with_links_conclusion_count__compute(c.reasoning_id) FROM reasoning c;
+  INSERT INTO erb_memo_lives_at_paths_upper_holds(id, val) SELECT c.lives_at_paths_id::text, calc_lives_at_paths_upper_holds__compute(c.lives_at_paths_id) FROM lives_at_paths c;
+  INSERT INTO erb_memo_lives_at_links_lives_at_from_lives_at_paths_count(id, val) SELECT c.lives_at_links_id::text, calc_lives_at_links_lives_at_from_lives_at_paths_count__compute(c.lives_at_links_id) FROM lives_at_links c;
+  INSERT INTO erb_memo_lives_at_links_lives_at_holds(id, val) SELECT c.lives_at_links_id::text, calc_lives_at_links_lives_at_holds__compute(c.lives_at_links_id) FROM lives_at_links c;
+  INSERT INTO erb_memo_individuals_lives_at_as_object_count(id, val) SELECT c.individual_id::text, calc_individuals_lives_at_as_object_count__compute(c.individual_id) FROM individuals c;
+  INSERT INTO erb_memo_individuals_is_house(id, val) SELECT c.individual_id::text, calc_individuals_is_house__compute(c.individual_id) FROM individuals c;
+  INSERT INTO erb_memo_individuals_is_house_concluded(id, val) SELECT c.individual_id::text, calc_individuals_is_house_concluded__compute(c.individual_id) FROM individuals c;
+  INSERT INTO erb_memo_lives_at_links_lives_at_is_concluded(id, val) SELECT c.lives_at_links_id::text, calc_lives_at_links_lives_at_is_concluded__compute(c.lives_at_links_id) FROM lives_at_links c;
+  INSERT INTO erb_memo_reasoning_individuals_conclusion_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_individuals_conclusion_count__compute(c.reasoning_id) FROM reasoning c;
+  INSERT INTO erb_memo_reasoning_individuals_contradiction_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_individuals_contradiction_count__compute(c.reasoning_id) FROM reasoning c;
+  INSERT INTO erb_memo_reasoning_lives_at_links_conclusion_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_lives_at_links_conclusion_count__compute(c.reasoning_id) FROM reasoning c;
+  INSERT INTO erb_memo_reasoning_house_member_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_house_member_count__compute(c.reasoning_id) FROM reasoning c;
 END $$;
 
 CREATE OR REPLACE FUNCTION erb_refresh_memos_missing() RETURNS void LANGUAGE plpgsql AS $$
@@ -355,11 +617,29 @@ BEGIN
   IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'individuals.building_class_is_in') THEN
     INSERT INTO erb_memo_individuals_building_class_is_in(id, val) SELECT c.individual_id::text, calc_individuals_building_class_is_in__compute(c.individual_id) FROM individuals c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_individuals_building_class_is_in m WHERE m.id = c.individual_id::text);
   END IF;
-  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'individuals.empty_building_class_is_in') THEN
-    INSERT INTO erb_memo_individuals_empty_building_class_is_in(id, val) SELECT c.individual_id::text, calc_individuals_empty_building_class_is_in__compute(c.individual_id) FROM individuals c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_individuals_empty_building_class_is_in m WHERE m.id = c.individual_id::text);
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'individuals.child_at_home_class_is_in') THEN
+    INSERT INTO erb_memo_individuals_child_at_home_class_is_in(id, val) SELECT c.individual_id::text, calc_individuals_child_at_home_class_is_in__compute(c.individual_id) FROM individuals c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_individuals_child_at_home_class_is_in m WHERE m.id = c.individual_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'individuals.has_no_home_stated_class_is_in') THEN
+    INSERT INTO erb_memo_individuals_has_no_home_stated_class_is_in(id, val) SELECT c.individual_id::text, calc_individuals_has_no_home_stated_class_is_in__compute(c.individual_id) FROM individuals c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_individuals_has_no_home_stated_class_is_in m WHERE m.id = c.individual_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'individuals.not_a_parent_class_is_in') THEN
+    INSERT INTO erb_memo_individuals_not_a_parent_class_is_in(id, val) SELECT c.individual_id::text, calc_individuals_not_a_parent_class_is_in__compute(c.individual_id) FROM individuals c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_individuals_not_a_parent_class_is_in m WHERE m.id = c.individual_id::text);
   END IF;
   IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'individuals.person_class_is_in') THEN
     INSERT INTO erb_memo_individuals_person_class_is_in(id, val) SELECT c.individual_id::text, calc_individuals_person_class_is_in__compute(c.individual_id) FROM individuals c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_individuals_person_class_is_in m WHERE m.id = c.individual_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'individuals.empty_building_class_is_in') THEN
+    INSERT INTO erb_memo_individuals_empty_building_class_is_in(id, val) SELECT c.individual_id::text, calc_individuals_empty_building_class_is_in__compute(c.individual_id) FROM individuals c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_individuals_empty_building_class_is_in m WHERE m.id = c.individual_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'individuals.house_class_is_in') THEN
+    INSERT INTO erb_memo_individuals_house_class_is_in(id, val) SELECT c.individual_id::text, calc_individuals_house_class_is_in__compute(c.individual_id) FROM individuals c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_individuals_house_class_is_in m WHERE m.id = c.individual_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'individuals.juggles_class_is_in') THEN
+    INSERT INTO erb_memo_individuals_juggles_class_is_in(id, val) SELECT c.individual_id::text, calc_individuals_juggles_class_is_in__compute(c.individual_id) FROM individuals c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_individuals_juggles_class_is_in m WHERE m.id = c.individual_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'individuals.is_juggles') THEN
+    INSERT INTO erb_memo_individuals_is_juggles(id, val) SELECT c.individual_id::text, calc_individuals_is_juggles__compute(c.individual_id) FROM individuals c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_individuals_is_juggles m WHERE m.id = c.individual_id::text);
   END IF;
   IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'individuals.teacher_class_is_in') THEN
     INSERT INTO erb_memo_individuals_teacher_class_is_in(id, val) SELECT c.individual_id::text, calc_individuals_teacher_class_is_in__compute(c.individual_id) FROM individuals c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_individuals_teacher_class_is_in m WHERE m.id = c.individual_id::text);
@@ -372,6 +652,9 @@ BEGIN
   END IF;
   IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'individuals.is_teacher_concluded') THEN
     INSERT INTO erb_memo_individuals_is_teacher_concluded(id, val) SELECT c.individual_id::text, calc_individuals_is_teacher_concluded__compute(c.individual_id) FROM individuals c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_individuals_is_teacher_concluded m WHERE m.id = c.individual_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'individuals.disjoint_is_on') THEN
+    INSERT INTO erb_memo_individuals_disjoint_is_on(id, val) SELECT c.individual_id::text, calc_individuals_disjoint_is_on__compute(c.individual_id) FROM individuals c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_individuals_disjoint_is_on m WHERE m.id = c.individual_id::text);
   END IF;
   IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'is_parent_of_links.is_child_of_is_in') THEN
     INSERT INTO erb_memo_is_parent_of_links_is_child_of_is_in(id, val) SELECT c.is_parent_of_links_id::text, calc_is_parent_of_links_is_child_of_is_in__compute(c.is_parent_of_links_id) FROM is_parent_of_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_is_parent_of_links_is_child_of_is_in m WHERE m.id = c.is_parent_of_links_id::text);
@@ -393,6 +676,9 @@ BEGIN
   END IF;
   IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'individuals.is_parent_of_as_object_count') THEN
     INSERT INTO erb_memo_individuals_is_parent_of_as_object_count(id, val) SELECT c.individual_id::text, calc_individuals_is_parent_of_as_object_count__compute(c.individual_id) FROM individuals c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_individuals_is_parent_of_as_object_count m WHERE m.id = c.individual_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'individuals.not_a_parent_count') THEN
+    INSERT INTO erb_memo_individuals_not_a_parent_count(id, val) SELECT c.individual_id::text, calc_individuals_not_a_parent_count__compute(c.individual_id) FROM individuals c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_individuals_not_a_parent_count m WHERE m.id = c.individual_id::text);
   END IF;
   IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'is_parent_of_links.is_ancestor_of_is_in') THEN
     INSERT INTO erb_memo_is_parent_of_links_is_ancestor_of_is_in(id, val) SELECT c.is_parent_of_links_id::text, calc_is_parent_of_links_is_ancestor_of_is_in__compute(c.is_parent_of_links_id) FROM is_parent_of_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_is_parent_of_links_is_ancestor_of_is_in m WHERE m.id = c.is_parent_of_links_id::text);
@@ -441,6 +727,36 @@ BEGIN
   END IF;
   IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'is_friend_of_links.object_label') THEN
     INSERT INTO erb_memo_is_friend_of_links_object_label(id, val) SELECT c.is_friend_of_links_id::text, calc_is_friend_of_links_object_label__compute(c.is_friend_of_links_id) FROM is_friend_of_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_is_friend_of_links_object_label m WHERE m.id = c.is_friend_of_links_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'has_home_links.has_home_is_in') THEN
+    INSERT INTO erb_memo_has_home_links_has_home_is_in(id, val) SELECT c.has_home_links_id::text, calc_has_home_links_has_home_is_in__compute(c.has_home_links_id) FROM has_home_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_has_home_links_has_home_is_in m WHERE m.id = c.has_home_links_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'has_home_links.has_home_holds') THEN
+    INSERT INTO erb_memo_has_home_links_has_home_holds(id, val) SELECT c.has_home_links_id::text, calc_has_home_links_has_home_holds__compute(c.has_home_links_id) FROM has_home_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_has_home_links_has_home_holds m WHERE m.id = c.has_home_links_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'individuals.has_home_as_subject_count') THEN
+    INSERT INTO erb_memo_individuals_has_home_as_subject_count(id, val) SELECT c.individual_id::text, calc_individuals_has_home_as_subject_count__compute(c.individual_id) FROM individuals c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_individuals_has_home_as_subject_count m WHERE m.id = c.individual_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'individuals.has_no_home_stated_count') THEN
+    INSERT INTO erb_memo_individuals_has_no_home_stated_count(id, val) SELECT c.individual_id::text, calc_individuals_has_no_home_stated_count__compute(c.individual_id) FROM individuals c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_individuals_has_no_home_stated_count m WHERE m.id = c.individual_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'individuals.has_home_as_object_count') THEN
+    INSERT INTO erb_memo_individuals_has_home_as_object_count(id, val) SELECT c.individual_id::text, calc_individuals_has_home_as_object_count__compute(c.individual_id) FROM individuals c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_individuals_has_home_as_object_count m WHERE m.id = c.individual_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'has_home_links.lives_at_is_in') THEN
+    INSERT INTO erb_memo_has_home_links_lives_at_is_in(id, val) SELECT c.has_home_links_id::text, calc_has_home_links_lives_at_is_in__compute(c.has_home_links_id) FROM has_home_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_has_home_links_lives_at_is_in m WHERE m.id = c.has_home_links_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'has_home_links.subproperty_is_on') THEN
+    INSERT INTO erb_memo_has_home_links_subproperty_is_on(id, val) SELECT c.has_home_links_id::text, calc_has_home_links_subproperty_is_on__compute(c.has_home_links_id) FROM has_home_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_has_home_links_subproperty_is_on m WHERE m.id = c.has_home_links_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'has_home_links.has_home_is_concluded') THEN
+    INSERT INTO erb_memo_has_home_links_has_home_is_concluded(id, val) SELECT c.has_home_links_id::text, calc_has_home_links_has_home_is_concluded__compute(c.has_home_links_id) FROM has_home_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_has_home_links_has_home_is_concluded m WHERE m.id = c.has_home_links_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'has_home_links.subject_label') THEN
+    INSERT INTO erb_memo_has_home_links_subject_label(id, val) SELECT c.has_home_links_id::text, calc_has_home_links_subject_label__compute(c.has_home_links_id) FROM has_home_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_has_home_links_subject_label m WHERE m.id = c.has_home_links_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'has_home_links.object_label') THEN
+    INSERT INTO erb_memo_has_home_links_object_label(id, val) SELECT c.has_home_links_id::text, calc_has_home_links_object_label__compute(c.has_home_links_id) FROM has_home_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_has_home_links_object_label m WHERE m.id = c.has_home_links_id::text);
   END IF;
   IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'is_spouse_of_links.is_spouse_of_is_in') THEN
     INSERT INTO erb_memo_is_spouse_of_links_is_spouse_of_is_in(id, val) SELECT c.is_spouse_of_links_id::text, calc_is_spouse_of_links_is_spouse_of_is_in__compute(c.is_spouse_of_links_id) FROM is_spouse_of_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_is_spouse_of_links_is_spouse_of_is_in m WHERE m.id = c.is_spouse_of_links_id::text);
@@ -532,6 +848,66 @@ BEGIN
   IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'attends_links.object_label') THEN
     INSERT INTO erb_memo_attends_links_object_label(id, val) SELECT c.attends_links_id::text, calc_attends_links_object_label__compute(c.attends_links_id) FROM attends_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_attends_links_object_label m WHERE m.id = c.attends_links_id::text);
   END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'is_ancestor_of_links.is_ancestor_of_is_in') THEN
+    INSERT INTO erb_memo_is_ancestor_of_links_is_ancestor_of_is_in(id, val) SELECT c.is_ancestor_of_links_id::text, calc_is_ancestor_of_links_is_ancestor_of_is_in__compute(c.is_ancestor_of_links_id) FROM is_ancestor_of_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_is_ancestor_of_links_is_ancestor_of_is_in m WHERE m.id = c.is_ancestor_of_links_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'is_ancestor_of_links.is_ancestor_of_from_is_parent_of_links_count') THEN
+    INSERT INTO erb_memo_is_ancestor_of_links_is_ancestor_of_from_is_parent_of_links_count(id, val) SELECT c.is_ancestor_of_links_id::text, calc_is_ancestor_of_links_is_ancestor_of_from_f1134c45__compute(c.is_ancestor_of_links_id) FROM is_ancestor_of_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_is_ancestor_of_links_is_ancestor_of_from_is_parent_of_links_count m WHERE m.id = c.is_ancestor_of_links_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'is_ancestor_of_links.holds_directly') THEN
+    INSERT INTO erb_memo_is_ancestor_of_links_holds_directly(id, val) SELECT c.is_ancestor_of_links_id::text, calc_is_ancestor_of_links_holds_directly__compute(c.is_ancestor_of_links_id) FROM is_ancestor_of_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_is_ancestor_of_links_holds_directly m WHERE m.id = c.is_ancestor_of_links_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'is_ancestor_of_links.transitive_is_on') THEN
+    INSERT INTO erb_memo_is_ancestor_of_links_transitive_is_on(id, val) SELECT c.is_ancestor_of_links_id::text, calc_is_ancestor_of_links_transitive_is_on__compute(c.is_ancestor_of_links_id) FROM is_ancestor_of_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_is_ancestor_of_links_transitive_is_on m WHERE m.id = c.is_ancestor_of_links_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'is_ancestor_of_links.subject_label') THEN
+    INSERT INTO erb_memo_is_ancestor_of_links_subject_label(id, val) SELECT c.is_ancestor_of_links_id::text, calc_is_ancestor_of_links_subject_label__compute(c.is_ancestor_of_links_id) FROM is_ancestor_of_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_is_ancestor_of_links_subject_label m WHERE m.id = c.is_ancestor_of_links_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'is_ancestor_of_links.object_label') THEN
+    INSERT INTO erb_memo_is_ancestor_of_links_object_label(id, val) SELECT c.is_ancestor_of_links_id::text, calc_is_ancestor_of_links_object_label__compute(c.is_ancestor_of_links_id) FROM is_ancestor_of_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_is_ancestor_of_links_object_label m WHERE m.id = c.is_ancestor_of_links_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'is_child_at_home_of_links.is_child_at_home_of_is_in') THEN
+    INSERT INTO erb_memo_is_child_at_home_of_links_is_child_at_home_of_is_in(id, val) SELECT c.is_child_at_home_of_links_id::text, calc_is_child_at_home_of_links_is_child_at_ho_b1899a7d__compute(c.is_child_at_home_of_links_id) FROM is_child_at_home_of_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_is_child_at_home_of_links_is_child_at_home_of_is_in m WHERE m.id = c.is_child_at_home_of_links_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'is_child_at_home_of_links.makes_home_with_is_in') THEN
+    INSERT INTO erb_memo_is_child_at_home_of_links_makes_home_with_is_in(id, val) SELECT c.is_child_at_home_of_links_id::text, calc_is_child_at_home_of_links_makes_home_with_is_in__compute(c.is_child_at_home_of_links_id) FROM is_child_at_home_of_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_is_child_at_home_of_links_makes_home_with_is_in m WHERE m.id = c.is_child_at_home_of_links_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'is_child_at_home_of_links.subproperty_is_on') THEN
+    INSERT INTO erb_memo_is_child_at_home_of_links_subproperty_is_on(id, val) SELECT c.is_child_at_home_of_links_id::text, calc_is_child_at_home_of_links_subproperty_is_on__compute(c.is_child_at_home_of_links_id) FROM is_child_at_home_of_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_is_child_at_home_of_links_subproperty_is_on m WHERE m.id = c.is_child_at_home_of_links_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'is_child_at_home_of_links.subject_label') THEN
+    INSERT INTO erb_memo_is_child_at_home_of_links_subject_label(id, val) SELECT c.is_child_at_home_of_links_id::text, calc_is_child_at_home_of_links_subject_label__compute(c.is_child_at_home_of_links_id) FROM is_child_at_home_of_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_is_child_at_home_of_links_subject_label m WHERE m.id = c.is_child_at_home_of_links_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'is_child_at_home_of_links.object_label') THEN
+    INSERT INTO erb_memo_is_child_at_home_of_links_object_label(id, val) SELECT c.is_child_at_home_of_links_id::text, calc_is_child_at_home_of_links_object_label__compute(c.is_child_at_home_of_links_id) FROM is_child_at_home_of_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_is_child_at_home_of_links_object_label m WHERE m.id = c.is_child_at_home_of_links_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'is_spouse_at_home_of_links.is_spouse_at_home_of_is_in') THEN
+    INSERT INTO erb_memo_is_spouse_at_home_of_links_is_spouse_at_home_of_is_in(id, val) SELECT c.is_spouse_at_home_of_links_id::text, calc_is_spouse_at_home_of_links_is_spouse_at__34285a68__compute(c.is_spouse_at_home_of_links_id) FROM is_spouse_at_home_of_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_is_spouse_at_home_of_links_is_spouse_at_home_of_is_in m WHERE m.id = c.is_spouse_at_home_of_links_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'is_spouse_at_home_of_links.makes_home_with_is_in') THEN
+    INSERT INTO erb_memo_is_spouse_at_home_of_links_makes_home_with_is_in(id, val) SELECT c.is_spouse_at_home_of_links_id::text, calc_is_spouse_at_home_of_links_makes_home_with_is_in__compute(c.is_spouse_at_home_of_links_id) FROM is_spouse_at_home_of_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_is_spouse_at_home_of_links_makes_home_with_is_in m WHERE m.id = c.is_spouse_at_home_of_links_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'is_spouse_at_home_of_links.subproperty_is_on') THEN
+    INSERT INTO erb_memo_is_spouse_at_home_of_links_subproperty_is_on(id, val) SELECT c.is_spouse_at_home_of_links_id::text, calc_is_spouse_at_home_of_links_subproperty_is_on__compute(c.is_spouse_at_home_of_links_id) FROM is_spouse_at_home_of_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_is_spouse_at_home_of_links_subproperty_is_on m WHERE m.id = c.is_spouse_at_home_of_links_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'is_spouse_at_home_of_links.subject_label') THEN
+    INSERT INTO erb_memo_is_spouse_at_home_of_links_subject_label(id, val) SELECT c.is_spouse_at_home_of_links_id::text, calc_is_spouse_at_home_of_links_subject_label__compute(c.is_spouse_at_home_of_links_id) FROM is_spouse_at_home_of_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_is_spouse_at_home_of_links_subject_label m WHERE m.id = c.is_spouse_at_home_of_links_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'is_spouse_at_home_of_links.object_label') THEN
+    INSERT INTO erb_memo_is_spouse_at_home_of_links_object_label(id, val) SELECT c.is_spouse_at_home_of_links_id::text, calc_is_spouse_at_home_of_links_object_label__compute(c.is_spouse_at_home_of_links_id) FROM is_spouse_at_home_of_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_is_spouse_at_home_of_links_object_label m WHERE m.id = c.is_spouse_at_home_of_links_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'lives_at_links.lives_at_is_in') THEN
+    INSERT INTO erb_memo_lives_at_links_lives_at_is_in(id, val) SELECT c.lives_at_links_id::text, calc_lives_at_links_lives_at_is_in__compute(c.lives_at_links_id) FROM lives_at_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_lives_at_links_lives_at_is_in m WHERE m.id = c.lives_at_links_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'lives_at_links.lives_at_from_has_home_links_count') THEN
+    INSERT INTO erb_memo_lives_at_links_lives_at_from_has_home_links_count(id, val) SELECT c.lives_at_links_id::text, calc_lives_at_links_lives_at_from_has_home_links_count__compute(c.lives_at_links_id) FROM lives_at_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_lives_at_links_lives_at_from_has_home_links_count m WHERE m.id = c.lives_at_links_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'lives_at_links.subject_label') THEN
+    INSERT INTO erb_memo_lives_at_links_subject_label(id, val) SELECT c.lives_at_links_id::text, calc_lives_at_links_subject_label__compute(c.lives_at_links_id) FROM lives_at_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_lives_at_links_subject_label m WHERE m.id = c.lives_at_links_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'lives_at_links.object_label') THEN
+    INSERT INTO erb_memo_lives_at_links_object_label(id, val) SELECT c.lives_at_links_id::text, calc_lives_at_links_object_label__compute(c.lives_at_links_id) FROM lives_at_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_lives_at_links_object_label m WHERE m.id = c.lives_at_links_id::text);
+  END IF;
   IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'is_grandparent_of_links.is_grandparent_of_is_in') THEN
     INSERT INTO erb_memo_is_grandparent_of_links_is_grandparent_of_is_in(id, val) SELECT c.is_grandparent_of_links_id::text, calc_is_grandparent_of_links_is_grandparent_of_is_in__compute(c.is_grandparent_of_links_id) FROM is_grandparent_of_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_is_grandparent_of_links_is_grandparent_of_is_in m WHERE m.id = c.is_grandparent_of_links_id::text);
   END IF;
@@ -556,12 +932,6 @@ BEGIN
   IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'individuals.is_sibling_of_as_subject_count') THEN
     INSERT INTO erb_memo_individuals_is_sibling_of_as_subject_count(id, val) SELECT c.individual_id::text, calc_individuals_is_sibling_of_as_subject_count__compute(c.individual_id) FROM individuals c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_individuals_is_sibling_of_as_subject_count m WHERE m.id = c.individual_id::text);
   END IF;
-  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'individuals.is_person') THEN
-    INSERT INTO erb_memo_individuals_is_person(id, val) SELECT c.individual_id::text, calc_individuals_is_person__compute(c.individual_id) FROM individuals c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_individuals_is_person m WHERE m.id = c.individual_id::text);
-  END IF;
-  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'individuals.is_person_concluded') THEN
-    INSERT INTO erb_memo_individuals_is_person_concluded(id, val) SELECT c.individual_id::text, calc_individuals_is_person_concluded__compute(c.individual_id) FROM individuals c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_individuals_is_person_concluded m WHERE m.id = c.individual_id::text);
-  END IF;
   IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'is_sibling_of_links.is_sibling_of_is_concluded') THEN
     INSERT INTO erb_memo_is_sibling_of_links_is_sibling_of_is_concluded(id, val) SELECT c.is_sibling_of_links_id::text, calc_is_sibling_of_links_is_sibling_of_is_concluded__compute(c.is_sibling_of_links_id) FROM is_sibling_of_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_is_sibling_of_links_is_sibling_of_is_concluded m WHERE m.id = c.is_sibling_of_links_id::text);
   END IF;
@@ -571,23 +941,14 @@ BEGIN
   IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'is_sibling_of_links.object_label') THEN
     INSERT INTO erb_memo_is_sibling_of_links_object_label(id, val) SELECT c.is_sibling_of_links_id::text, calc_is_sibling_of_links_object_label__compute(c.is_sibling_of_links_id) FROM is_sibling_of_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_is_sibling_of_links_object_label m WHERE m.id = c.is_sibling_of_links_id::text);
   END IF;
-  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'is_ancestor_of_links.is_ancestor_of_is_in') THEN
-    INSERT INTO erb_memo_is_ancestor_of_links_is_ancestor_of_is_in(id, val) SELECT c.is_ancestor_of_links_id::text, calc_is_ancestor_of_links_is_ancestor_of_is_in__compute(c.is_ancestor_of_links_id) FROM is_ancestor_of_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_is_ancestor_of_links_is_ancestor_of_is_in m WHERE m.id = c.is_ancestor_of_links_id::text);
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'teaches_at_links.teaches_at_is_in') THEN
+    INSERT INTO erb_memo_teaches_at_links_teaches_at_is_in(id, val) SELECT c.teaches_at_links_id::text, calc_teaches_at_links_teaches_at_is_in__compute(c.teaches_at_links_id) FROM teaches_at_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_teaches_at_links_teaches_at_is_in m WHERE m.id = c.teaches_at_links_id::text);
   END IF;
-  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'is_ancestor_of_links.is_ancestor_of_from_is_parent_of_links_count') THEN
-    INSERT INTO erb_memo_is_ancestor_of_links_is_ancestor_of_from_is_parent_of_links_count(id, val) SELECT c.is_ancestor_of_links_id::text, calc_is_ancestor_of_links_is_ancestor_of_from_f1134c45__compute(c.is_ancestor_of_links_id) FROM is_ancestor_of_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_is_ancestor_of_links_is_ancestor_of_from_is_parent_of_links_count m WHERE m.id = c.is_ancestor_of_links_id::text);
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'teaches_at_links.subject_label') THEN
+    INSERT INTO erb_memo_teaches_at_links_subject_label(id, val) SELECT c.teaches_at_links_id::text, calc_teaches_at_links_subject_label__compute(c.teaches_at_links_id) FROM teaches_at_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_teaches_at_links_subject_label m WHERE m.id = c.teaches_at_links_id::text);
   END IF;
-  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'is_ancestor_of_links.holds_directly') THEN
-    INSERT INTO erb_memo_is_ancestor_of_links_holds_directly(id, val) SELECT c.is_ancestor_of_links_id::text, calc_is_ancestor_of_links_holds_directly__compute(c.is_ancestor_of_links_id) FROM is_ancestor_of_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_is_ancestor_of_links_holds_directly m WHERE m.id = c.is_ancestor_of_links_id::text);
-  END IF;
-  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'is_ancestor_of_links.transitive_is_on') THEN
-    INSERT INTO erb_memo_is_ancestor_of_links_transitive_is_on(id, val) SELECT c.is_ancestor_of_links_id::text, calc_is_ancestor_of_links_transitive_is_on__compute(c.is_ancestor_of_links_id) FROM is_ancestor_of_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_is_ancestor_of_links_transitive_is_on m WHERE m.id = c.is_ancestor_of_links_id::text);
-  END IF;
-  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'is_ancestor_of_links.subject_label') THEN
-    INSERT INTO erb_memo_is_ancestor_of_links_subject_label(id, val) SELECT c.is_ancestor_of_links_id::text, calc_is_ancestor_of_links_subject_label__compute(c.is_ancestor_of_links_id) FROM is_ancestor_of_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_is_ancestor_of_links_subject_label m WHERE m.id = c.is_ancestor_of_links_id::text);
-  END IF;
-  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'is_ancestor_of_links.object_label') THEN
-    INSERT INTO erb_memo_is_ancestor_of_links_object_label(id, val) SELECT c.is_ancestor_of_links_id::text, calc_is_ancestor_of_links_object_label__compute(c.is_ancestor_of_links_id) FROM is_ancestor_of_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_is_ancestor_of_links_object_label m WHERE m.id = c.is_ancestor_of_links_id::text);
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'teaches_at_links.object_label') THEN
+    INSERT INTO erb_memo_teaches_at_links_object_label(id, val) SELECT c.teaches_at_links_id::text, calc_teaches_at_links_object_label__compute(c.teaches_at_links_id) FROM teaches_at_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_teaches_at_links_object_label m WHERE m.id = c.teaches_at_links_id::text);
   END IF;
   IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'is_classmate_of_links.is_classmate_of_is_in') THEN
     INSERT INTO erb_memo_is_classmate_of_links_is_classmate_of_is_in(id, val) SELECT c.is_classmate_of_links_id::text, calc_is_classmate_of_links_is_classmate_of_is_in__compute(c.is_classmate_of_links_id) FROM is_classmate_of_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_is_classmate_of_links_is_classmate_of_is_in m WHERE m.id = c.is_classmate_of_links_id::text);
@@ -609,6 +970,24 @@ BEGIN
   END IF;
   IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'is_classmate_of_links.object_label') THEN
     INSERT INTO erb_memo_is_classmate_of_links_object_label(id, val) SELECT c.is_classmate_of_links_id::text, calc_is_classmate_of_links_object_label__compute(c.is_classmate_of_links_id) FROM is_classmate_of_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_is_classmate_of_links_object_label m WHERE m.id = c.is_classmate_of_links_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'makes_home_with_links.makes_home_with_is_in') THEN
+    INSERT INTO erb_memo_makes_home_with_links_makes_home_with_is_in(id, val) SELECT c.makes_home_with_links_id::text, calc_makes_home_with_links_makes_home_with_is_in__compute(c.makes_home_with_links_id) FROM makes_home_with_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_makes_home_with_links_makes_home_with_is_in m WHERE m.id = c.makes_home_with_links_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'makes_home_with_links.makes_home_with_from_is_child_at_home_of_links_count') THEN
+    INSERT INTO erb_memo_makes_home_with_links_makes_home_with_from_is_child_at_home_of_links_count(id, val) SELECT c.makes_home_with_links_id::text, calc_makes_home_with_links_makes_home_with_fr_f3a954cc__compute(c.makes_home_with_links_id) FROM makes_home_with_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_makes_home_with_links_makes_home_with_from_is_child_at_home_of_links_count m WHERE m.id = c.makes_home_with_links_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'makes_home_with_links.makes_home_with_from_is_spouse_at_home_of_links_count') THEN
+    INSERT INTO erb_memo_makes_home_with_links_makes_home_with_from_is_spouse_at_home_of_links_count(id, val) SELECT c.makes_home_with_links_id::text, calc_makes_home_with_links_makes_home_with_fr_27830d70__compute(c.makes_home_with_links_id) FROM makes_home_with_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_makes_home_with_links_makes_home_with_from_is_spouse_at_home_of_links_count m WHERE m.id = c.makes_home_with_links_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'makes_home_with_links.transitive_is_on') THEN
+    INSERT INTO erb_memo_makes_home_with_links_transitive_is_on(id, val) SELECT c.makes_home_with_links_id::text, calc_makes_home_with_links_transitive_is_on__compute(c.makes_home_with_links_id) FROM makes_home_with_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_makes_home_with_links_transitive_is_on m WHERE m.id = c.makes_home_with_links_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'makes_home_with_links.subject_label') THEN
+    INSERT INTO erb_memo_makes_home_with_links_subject_label(id, val) SELECT c.makes_home_with_links_id::text, calc_makes_home_with_links_subject_label__compute(c.makes_home_with_links_id) FROM makes_home_with_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_makes_home_with_links_subject_label m WHERE m.id = c.makes_home_with_links_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'makes_home_with_links.object_label') THEN
+    INSERT INTO erb_memo_makes_home_with_links_object_label(id, val) SELECT c.makes_home_with_links_id::text, calc_makes_home_with_links_object_label__compute(c.makes_home_with_links_id) FROM makes_home_with_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_makes_home_with_links_object_label m WHERE m.id = c.makes_home_with_links_id::text);
   END IF;
   IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'plays_at_links.plays_at_is_in') THEN
     INSERT INTO erb_memo_plays_at_links_plays_at_is_in(id, val) SELECT c.plays_at_links_id::text, calc_plays_at_links_plays_at_is_in__compute(c.plays_at_links_id) FROM plays_at_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_plays_at_links_plays_at_is_in m WHERE m.id = c.plays_at_links_id::text);
@@ -646,14 +1025,20 @@ BEGIN
   IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'reasoning.attends_links_stated_count') THEN
     INSERT INTO erb_memo_reasoning_attends_links_stated_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_attends_links_stated_count__compute(c.reasoning_id) FROM reasoning c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_reasoning_attends_links_stated_count m WHERE m.id = c.reasoning_id::text);
   END IF;
-  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'reasoning.individuals_conclusion_count') THEN
-    INSERT INTO erb_memo_reasoning_individuals_conclusion_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_individuals_conclusion_count__compute(c.reasoning_id) FROM reasoning c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_reasoning_individuals_conclusion_count m WHERE m.id = c.reasoning_id::text);
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'reasoning.has_home_links_conclusion_count') THEN
+    INSERT INTO erb_memo_reasoning_has_home_links_conclusion_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_has_home_links_conclusion_count__compute(c.reasoning_id) FROM reasoning c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_reasoning_has_home_links_conclusion_count m WHERE m.id = c.reasoning_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'reasoning.has_home_links_stated_count') THEN
+    INSERT INTO erb_memo_reasoning_has_home_links_stated_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_has_home_links_stated_count__compute(c.reasoning_id) FROM reasoning c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_reasoning_has_home_links_stated_count m WHERE m.id = c.reasoning_id::text);
   END IF;
   IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'reasoning.individuals_stated_count') THEN
     INSERT INTO erb_memo_reasoning_individuals_stated_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_individuals_stated_count__compute(c.reasoning_id) FROM reasoning c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_reasoning_individuals_stated_count m WHERE m.id = c.reasoning_id::text);
   END IF;
   IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'reasoning.is_ancestor_of_links_stated_count') THEN
     INSERT INTO erb_memo_reasoning_is_ancestor_of_links_stated_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_is_ancestor_of_links_stated_count__compute(c.reasoning_id) FROM reasoning c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_reasoning_is_ancestor_of_links_stated_count m WHERE m.id = c.reasoning_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'reasoning.is_child_at_home_of_links_stated_count') THEN
+    INSERT INTO erb_memo_reasoning_is_child_at_home_of_links_stated_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_is_child_at_home_of_links_stated_count__compute(c.reasoning_id) FROM reasoning c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_reasoning_is_child_at_home_of_links_stated_count m WHERE m.id = c.reasoning_id::text);
   END IF;
   IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'reasoning.is_classmate_of_links_conclusion_count') THEN
     INSERT INTO erb_memo_reasoning_is_classmate_of_links_conclusion_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_is_classmate_of_links_conclusion_count__compute(c.reasoning_id) FROM reasoning c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_reasoning_is_classmate_of_links_conclusion_count m WHERE m.id = c.reasoning_id::text);
@@ -685,17 +1070,29 @@ BEGIN
   IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'reasoning.is_sibling_of_links_stated_count') THEN
     INSERT INTO erb_memo_reasoning_is_sibling_of_links_stated_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_is_sibling_of_links_stated_count__compute(c.reasoning_id) FROM reasoning c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_reasoning_is_sibling_of_links_stated_count m WHERE m.id = c.reasoning_id::text);
   END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'reasoning.is_spouse_at_home_of_links_stated_count') THEN
+    INSERT INTO erb_memo_reasoning_is_spouse_at_home_of_links_stated_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_is_spouse_at_home_of_links_stated_count__compute(c.reasoning_id) FROM reasoning c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_reasoning_is_spouse_at_home_of_links_stated_count m WHERE m.id = c.reasoning_id::text);
+  END IF;
   IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'reasoning.is_spouse_of_links_conclusion_count') THEN
     INSERT INTO erb_memo_reasoning_is_spouse_of_links_conclusion_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_is_spouse_of_links_conclusion_count__compute(c.reasoning_id) FROM reasoning c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_reasoning_is_spouse_of_links_conclusion_count m WHERE m.id = c.reasoning_id::text);
   END IF;
   IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'reasoning.is_spouse_of_links_stated_count') THEN
     INSERT INTO erb_memo_reasoning_is_spouse_of_links_stated_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_is_spouse_of_links_stated_count__compute(c.reasoning_id) FROM reasoning c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_reasoning_is_spouse_of_links_stated_count m WHERE m.id = c.reasoning_id::text);
   END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'reasoning.lives_at_links_stated_count') THEN
+    INSERT INTO erb_memo_reasoning_lives_at_links_stated_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_lives_at_links_stated_count__compute(c.reasoning_id) FROM reasoning c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_reasoning_lives_at_links_stated_count m WHERE m.id = c.reasoning_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'reasoning.makes_home_with_links_stated_count') THEN
+    INSERT INTO erb_memo_reasoning_makes_home_with_links_stated_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_makes_home_with_links_stated_count__compute(c.reasoning_id) FROM reasoning c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_reasoning_makes_home_with_links_stated_count m WHERE m.id = c.reasoning_id::text);
+  END IF;
   IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'reasoning.plays_at_links_conclusion_count') THEN
     INSERT INTO erb_memo_reasoning_plays_at_links_conclusion_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_plays_at_links_conclusion_count__compute(c.reasoning_id) FROM reasoning c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_reasoning_plays_at_links_conclusion_count m WHERE m.id = c.reasoning_id::text);
   END IF;
   IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'reasoning.plays_at_links_stated_count') THEN
     INSERT INTO erb_memo_reasoning_plays_at_links_stated_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_plays_at_links_stated_count__compute(c.reasoning_id) FROM reasoning c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_reasoning_plays_at_links_stated_count m WHERE m.id = c.reasoning_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'reasoning.teaches_at_links_stated_count') THEN
+    INSERT INTO erb_memo_reasoning_teaches_at_links_stated_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_teaches_at_links_stated_count__compute(c.reasoning_id) FROM reasoning c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_reasoning_teaches_at_links_stated_count m WHERE m.id = c.reasoning_id::text);
   END IF;
   IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'reasoning.teaches_links_conclusion_count') THEN
     INSERT INTO erb_memo_reasoning_teaches_links_conclusion_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_teaches_links_conclusion_count__compute(c.reasoning_id) FROM reasoning c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_reasoning_teaches_links_conclusion_count m WHERE m.id = c.reasoning_id::text);
@@ -718,8 +1115,8 @@ BEGIN
   IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'reasoning.empty_building_member_count') THEN
     INSERT INTO erb_memo_reasoning_empty_building_member_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_empty_building_member_count__compute(c.reasoning_id) FROM reasoning c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_reasoning_empty_building_member_count m WHERE m.id = c.reasoning_id::text);
   END IF;
-  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'reasoning.person_member_count') THEN
-    INSERT INTO erb_memo_reasoning_person_member_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_person_member_count__compute(c.reasoning_id) FROM reasoning c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_reasoning_person_member_count m WHERE m.id = c.reasoning_id::text);
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'reasoning.juggles_member_count') THEN
+    INSERT INTO erb_memo_reasoning_juggles_member_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_juggles_member_count__compute(c.reasoning_id) FROM reasoning c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_reasoning_juggles_member_count m WHERE m.id = c.reasoning_id::text);
   END IF;
   IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'reasoning.school_member_count') THEN
     INSERT INTO erb_memo_reasoning_school_member_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_school_member_count__compute(c.reasoning_id) FROM reasoning c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_reasoning_school_member_count m WHERE m.id = c.reasoning_id::text);
@@ -729,6 +1126,33 @@ BEGIN
   END IF;
   IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'reasoning.teacher_member_count') THEN
     INSERT INTO erb_memo_reasoning_teacher_member_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_teacher_member_count__compute(c.reasoning_id) FROM reasoning c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_reasoning_teacher_member_count m WHERE m.id = c.reasoning_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'is_spouse_at_home_of_paths.path_start') THEN
+    INSERT INTO erb_memo_is_spouse_at_home_of_paths_path_start(id, val) SELECT c.is_spouse_at_home_of_paths_id::text, calc_is_spouse_at_home_of_paths_path_start__compute(c.is_spouse_at_home_of_paths_id) FROM is_spouse_at_home_of_paths c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_is_spouse_at_home_of_paths_path_start m WHERE m.id = c.is_spouse_at_home_of_paths_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'is_spouse_at_home_of_paths.path_end') THEN
+    INSERT INTO erb_memo_is_spouse_at_home_of_paths_path_end(id, val) SELECT c.is_spouse_at_home_of_paths_id::text, calc_is_spouse_at_home_of_paths_path_end__compute(c.is_spouse_at_home_of_paths_id) FROM is_spouse_at_home_of_paths c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_is_spouse_at_home_of_paths_path_end m WHERE m.id = c.is_spouse_at_home_of_paths_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'is_spouse_at_home_of_paths.upper_holds') THEN
+    INSERT INTO erb_memo_is_spouse_at_home_of_paths_upper_holds(id, val) SELECT c.is_spouse_at_home_of_paths_id::text, calc_is_spouse_at_home_of_paths_upper_holds__compute(c.is_spouse_at_home_of_paths_id) FROM is_spouse_at_home_of_paths c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_is_spouse_at_home_of_paths_upper_holds m WHERE m.id = c.is_spouse_at_home_of_paths_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'is_spouse_at_home_of_paths.chain_is_on') THEN
+    INSERT INTO erb_memo_is_spouse_at_home_of_paths_chain_is_on(id, val) SELECT c.is_spouse_at_home_of_paths_id::text, calc_is_spouse_at_home_of_paths_chain_is_on__compute(c.is_spouse_at_home_of_paths_id) FROM is_spouse_at_home_of_paths c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_is_spouse_at_home_of_paths_chain_is_on m WHERE m.id = c.is_spouse_at_home_of_paths_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'is_spouse_at_home_of_paths.is_spouse_at_home_of_is_in') THEN
+    INSERT INTO erb_memo_is_spouse_at_home_of_paths_is_spouse_at_home_of_is_in(id, val) SELECT c.is_spouse_at_home_of_paths_id::text, calc_is_spouse_at_home_of_paths_is_spouse_at__02b8f852__compute(c.is_spouse_at_home_of_paths_id) FROM is_spouse_at_home_of_paths c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_is_spouse_at_home_of_paths_is_spouse_at_home_of_is_in m WHERE m.id = c.is_spouse_at_home_of_paths_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'is_spouse_at_home_of_paths.makes_home_with_is_in') THEN
+    INSERT INTO erb_memo_is_spouse_at_home_of_paths_makes_home_with_is_in(id, val) SELECT c.is_spouse_at_home_of_paths_id::text, calc_is_spouse_at_home_of_paths_makes_home_with_is_in__compute(c.is_spouse_at_home_of_paths_id) FROM is_spouse_at_home_of_paths c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_is_spouse_at_home_of_paths_makes_home_with_is_in m WHERE m.id = c.is_spouse_at_home_of_paths_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'is_spouse_at_home_of_paths.subproperty_is_on') THEN
+    INSERT INTO erb_memo_is_spouse_at_home_of_paths_subproperty_is_on(id, val) SELECT c.is_spouse_at_home_of_paths_id::text, calc_is_spouse_at_home_of_paths_subproperty_is_on__compute(c.is_spouse_at_home_of_paths_id) FROM is_spouse_at_home_of_paths c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_is_spouse_at_home_of_paths_subproperty_is_on m WHERE m.id = c.is_spouse_at_home_of_paths_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'is_spouse_at_home_of_paths.path_start_label') THEN
+    INSERT INTO erb_memo_is_spouse_at_home_of_paths_path_start_label(id, val) SELECT c.is_spouse_at_home_of_paths_id::text, calc_is_spouse_at_home_of_paths_path_start_label__compute(c.is_spouse_at_home_of_paths_id) FROM is_spouse_at_home_of_paths c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_is_spouse_at_home_of_paths_path_start_label m WHERE m.id = c.is_spouse_at_home_of_paths_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'is_spouse_at_home_of_paths.path_end_label') THEN
+    INSERT INTO erb_memo_is_spouse_at_home_of_paths_path_end_label(id, val) SELECT c.is_spouse_at_home_of_paths_id::text, calc_is_spouse_at_home_of_paths_path_end_label__compute(c.is_spouse_at_home_of_paths_id) FROM is_spouse_at_home_of_paths c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_is_spouse_at_home_of_paths_path_end_label m WHERE m.id = c.is_spouse_at_home_of_paths_id::text);
   END IF;
   IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'is_grandparent_of_paths.path_start') THEN
     INSERT INTO erb_memo_is_grandparent_of_paths_path_start(id, val) SELECT c.is_grandparent_of_paths_id::text, calc_is_grandparent_of_paths_path_start__compute(c.is_grandparent_of_paths_id) FROM is_grandparent_of_paths c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_is_grandparent_of_paths_path_start m WHERE m.id = c.is_grandparent_of_paths_id::text);
@@ -775,6 +1199,108 @@ BEGIN
   IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'is_grandparent_of_paths.path_end_label') THEN
     INSERT INTO erb_memo_is_grandparent_of_paths_path_end_label(id, val) SELECT c.is_grandparent_of_paths_id::text, calc_is_grandparent_of_paths_path_end_label__compute(c.is_grandparent_of_paths_id) FROM is_grandparent_of_paths c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_is_grandparent_of_paths_path_end_label m WHERE m.id = c.is_grandparent_of_paths_id::text);
   END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'is_child_at_home_of_paths.path_start') THEN
+    INSERT INTO erb_memo_is_child_at_home_of_paths_path_start(id, val) SELECT c.is_child_at_home_of_paths_id::text, calc_is_child_at_home_of_paths_path_start__compute(c.is_child_at_home_of_paths_id) FROM is_child_at_home_of_paths c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_is_child_at_home_of_paths_path_start m WHERE m.id = c.is_child_at_home_of_paths_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'is_child_at_home_of_paths.path_end') THEN
+    INSERT INTO erb_memo_is_child_at_home_of_paths_path_end(id, val) SELECT c.is_child_at_home_of_paths_id::text, calc_is_child_at_home_of_paths_path_end__compute(c.is_child_at_home_of_paths_id) FROM is_child_at_home_of_paths c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_is_child_at_home_of_paths_path_end m WHERE m.id = c.is_child_at_home_of_paths_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'is_child_at_home_of_paths.upper_holds') THEN
+    INSERT INTO erb_memo_is_child_at_home_of_paths_upper_holds(id, val) SELECT c.is_child_at_home_of_paths_id::text, calc_is_child_at_home_of_paths_upper_holds__compute(c.is_child_at_home_of_paths_id) FROM is_child_at_home_of_paths c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_is_child_at_home_of_paths_upper_holds m WHERE m.id = c.is_child_at_home_of_paths_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'is_child_at_home_of_paths.chain_is_on') THEN
+    INSERT INTO erb_memo_is_child_at_home_of_paths_chain_is_on(id, val) SELECT c.is_child_at_home_of_paths_id::text, calc_is_child_at_home_of_paths_chain_is_on__compute(c.is_child_at_home_of_paths_id) FROM is_child_at_home_of_paths c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_is_child_at_home_of_paths_chain_is_on m WHERE m.id = c.is_child_at_home_of_paths_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'is_child_at_home_of_paths.is_child_at_home_of_is_in') THEN
+    INSERT INTO erb_memo_is_child_at_home_of_paths_is_child_at_home_of_is_in(id, val) SELECT c.is_child_at_home_of_paths_id::text, calc_is_child_at_home_of_paths_is_child_at_ho_13caa6d3__compute(c.is_child_at_home_of_paths_id) FROM is_child_at_home_of_paths c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_is_child_at_home_of_paths_is_child_at_home_of_is_in m WHERE m.id = c.is_child_at_home_of_paths_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'is_child_at_home_of_paths.makes_home_with_is_in') THEN
+    INSERT INTO erb_memo_is_child_at_home_of_paths_makes_home_with_is_in(id, val) SELECT c.is_child_at_home_of_paths_id::text, calc_is_child_at_home_of_paths_makes_home_with_is_in__compute(c.is_child_at_home_of_paths_id) FROM is_child_at_home_of_paths c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_is_child_at_home_of_paths_makes_home_with_is_in m WHERE m.id = c.is_child_at_home_of_paths_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'is_child_at_home_of_paths.subproperty_is_on') THEN
+    INSERT INTO erb_memo_is_child_at_home_of_paths_subproperty_is_on(id, val) SELECT c.is_child_at_home_of_paths_id::text, calc_is_child_at_home_of_paths_subproperty_is_on__compute(c.is_child_at_home_of_paths_id) FROM is_child_at_home_of_paths c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_is_child_at_home_of_paths_subproperty_is_on m WHERE m.id = c.is_child_at_home_of_paths_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'is_child_at_home_of_paths.path_start_label') THEN
+    INSERT INTO erb_memo_is_child_at_home_of_paths_path_start_label(id, val) SELECT c.is_child_at_home_of_paths_id::text, calc_is_child_at_home_of_paths_path_start_label__compute(c.is_child_at_home_of_paths_id) FROM is_child_at_home_of_paths c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_is_child_at_home_of_paths_path_start_label m WHERE m.id = c.is_child_at_home_of_paths_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'is_child_at_home_of_paths.path_end_label') THEN
+    INSERT INTO erb_memo_is_child_at_home_of_paths_path_end_label(id, val) SELECT c.is_child_at_home_of_paths_id::text, calc_is_child_at_home_of_paths_path_end_label__compute(c.is_child_at_home_of_paths_id) FROM is_child_at_home_of_paths c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_is_child_at_home_of_paths_path_end_label m WHERE m.id = c.is_child_at_home_of_paths_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'lives_at_paths.path_start') THEN
+    INSERT INTO erb_memo_lives_at_paths_path_start(id, val) SELECT c.lives_at_paths_id::text, calc_lives_at_paths_path_start__compute(c.lives_at_paths_id) FROM lives_at_paths c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_lives_at_paths_path_start m WHERE m.id = c.lives_at_paths_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'lives_at_paths.middle') THEN
+    INSERT INTO erb_memo_lives_at_paths_middle(id, val) SELECT c.lives_at_paths_id::text, calc_lives_at_paths_middle__compute(c.lives_at_paths_id) FROM lives_at_paths c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_lives_at_paths_middle m WHERE m.id = c.lives_at_paths_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'lives_at_paths.lower_start') THEN
+    INSERT INTO erb_memo_lives_at_paths_lower_start(id, val) SELECT c.lives_at_paths_id::text, calc_lives_at_paths_lower_start__compute(c.lives_at_paths_id) FROM lives_at_paths c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_lives_at_paths_lower_start m WHERE m.id = c.lives_at_paths_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'lives_at_paths.path_end') THEN
+    INSERT INTO erb_memo_lives_at_paths_path_end(id, val) SELECT c.lives_at_paths_id::text, calc_lives_at_paths_path_end__compute(c.lives_at_paths_id) FROM lives_at_paths c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_lives_at_paths_path_end m WHERE m.id = c.lives_at_paths_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'lives_at_paths.lower_holds') THEN
+    INSERT INTO erb_memo_lives_at_paths_lower_holds(id, val) SELECT c.lives_at_paths_id::text, calc_lives_at_paths_lower_holds__compute(c.lives_at_paths_id) FROM lives_at_paths c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_lives_at_paths_lower_holds m WHERE m.id = c.lives_at_paths_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'lives_at_paths.chain_is_on') THEN
+    INSERT INTO erb_memo_lives_at_paths_chain_is_on(id, val) SELECT c.lives_at_paths_id::text, calc_lives_at_paths_chain_is_on__compute(c.lives_at_paths_id) FROM lives_at_paths c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_lives_at_paths_chain_is_on m WHERE m.id = c.lives_at_paths_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'lives_at_paths.lives_at_is_in') THEN
+    INSERT INTO erb_memo_lives_at_paths_lives_at_is_in(id, val) SELECT c.lives_at_paths_id::text, calc_lives_at_paths_lives_at_is_in__compute(c.lives_at_paths_id) FROM lives_at_paths c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_lives_at_paths_lives_at_is_in m WHERE m.id = c.lives_at_paths_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'lives_at_paths.path_start_label') THEN
+    INSERT INTO erb_memo_lives_at_paths_path_start_label(id, val) SELECT c.lives_at_paths_id::text, calc_lives_at_paths_path_start_label__compute(c.lives_at_paths_id) FROM lives_at_paths c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_lives_at_paths_path_start_label m WHERE m.id = c.lives_at_paths_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'lives_at_paths.middle_label') THEN
+    INSERT INTO erb_memo_lives_at_paths_middle_label(id, val) SELECT c.lives_at_paths_id::text, calc_lives_at_paths_middle_label__compute(c.lives_at_paths_id) FROM lives_at_paths c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_lives_at_paths_middle_label m WHERE m.id = c.lives_at_paths_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'lives_at_paths.path_end_label') THEN
+    INSERT INTO erb_memo_lives_at_paths_path_end_label(id, val) SELECT c.lives_at_paths_id::text, calc_lives_at_paths_path_end_label__compute(c.lives_at_paths_id) FROM lives_at_paths c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_lives_at_paths_path_end_label m WHERE m.id = c.lives_at_paths_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'teaches_at_paths.path_start') THEN
+    INSERT INTO erb_memo_teaches_at_paths_path_start(id, val) SELECT c.teaches_at_paths_id::text, calc_teaches_at_paths_path_start__compute(c.teaches_at_paths_id) FROM teaches_at_paths c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_teaches_at_paths_path_start m WHERE m.id = c.teaches_at_paths_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'teaches_at_paths.middle') THEN
+    INSERT INTO erb_memo_teaches_at_paths_middle(id, val) SELECT c.teaches_at_paths_id::text, calc_teaches_at_paths_middle__compute(c.teaches_at_paths_id) FROM teaches_at_paths c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_teaches_at_paths_middle m WHERE m.id = c.teaches_at_paths_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'teaches_at_paths.lower_start') THEN
+    INSERT INTO erb_memo_teaches_at_paths_lower_start(id, val) SELECT c.teaches_at_paths_id::text, calc_teaches_at_paths_lower_start__compute(c.teaches_at_paths_id) FROM teaches_at_paths c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_teaches_at_paths_lower_start m WHERE m.id = c.teaches_at_paths_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'teaches_at_paths.path_end') THEN
+    INSERT INTO erb_memo_teaches_at_paths_path_end(id, val) SELECT c.teaches_at_paths_id::text, calc_teaches_at_paths_path_end__compute(c.teaches_at_paths_id) FROM teaches_at_paths c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_teaches_at_paths_path_end m WHERE m.id = c.teaches_at_paths_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'teaches_at_paths.upper_holds') THEN
+    INSERT INTO erb_memo_teaches_at_paths_upper_holds(id, val) SELECT c.teaches_at_paths_id::text, calc_teaches_at_paths_upper_holds__compute(c.teaches_at_paths_id) FROM teaches_at_paths c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_teaches_at_paths_upper_holds m WHERE m.id = c.teaches_at_paths_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'teaches_at_paths.lower_holds') THEN
+    INSERT INTO erb_memo_teaches_at_paths_lower_holds(id, val) SELECT c.teaches_at_paths_id::text, calc_teaches_at_paths_lower_holds__compute(c.teaches_at_paths_id) FROM teaches_at_paths c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_teaches_at_paths_lower_holds m WHERE m.id = c.teaches_at_paths_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'teaches_at_paths.chain_is_on') THEN
+    INSERT INTO erb_memo_teaches_at_paths_chain_is_on(id, val) SELECT c.teaches_at_paths_id::text, calc_teaches_at_paths_chain_is_on__compute(c.teaches_at_paths_id) FROM teaches_at_paths c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_teaches_at_paths_chain_is_on m WHERE m.id = c.teaches_at_paths_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'teaches_at_paths.teaches_at_is_in') THEN
+    INSERT INTO erb_memo_teaches_at_paths_teaches_at_is_in(id, val) SELECT c.teaches_at_paths_id::text, calc_teaches_at_paths_teaches_at_is_in__compute(c.teaches_at_paths_id) FROM teaches_at_paths c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_teaches_at_paths_teaches_at_is_in m WHERE m.id = c.teaches_at_paths_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'teaches_at_links.teaches_at_from_teaches_at_paths_count') THEN
+    INSERT INTO erb_memo_teaches_at_links_teaches_at_from_teaches_at_paths_count(id, val) SELECT c.teaches_at_links_id::text, calc_teaches_at_links_teaches_at_from_teaches_1b73a7c3__compute(c.teaches_at_links_id) FROM teaches_at_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_teaches_at_links_teaches_at_from_teaches_at_paths_count m WHERE m.id = c.teaches_at_links_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'teaches_at_links.teaches_at_holds') THEN
+    INSERT INTO erb_memo_teaches_at_links_teaches_at_holds(id, val) SELECT c.teaches_at_links_id::text, calc_teaches_at_links_teaches_at_holds__compute(c.teaches_at_links_id) FROM teaches_at_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_teaches_at_links_teaches_at_holds m WHERE m.id = c.teaches_at_links_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'teaches_at_links.teaches_at_is_concluded') THEN
+    INSERT INTO erb_memo_teaches_at_links_teaches_at_is_concluded(id, val) SELECT c.teaches_at_links_id::text, calc_teaches_at_links_teaches_at_is_concluded__compute(c.teaches_at_links_id) FROM teaches_at_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_teaches_at_links_teaches_at_is_concluded m WHERE m.id = c.teaches_at_links_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'reasoning.teaches_at_links_conclusion_count') THEN
+    INSERT INTO erb_memo_reasoning_teaches_at_links_conclusion_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_teaches_at_links_conclusion_count__compute(c.reasoning_id) FROM reasoning c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_reasoning_teaches_at_links_conclusion_count m WHERE m.id = c.reasoning_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'teaches_at_paths.path_start_label') THEN
+    INSERT INTO erb_memo_teaches_at_paths_path_start_label(id, val) SELECT c.teaches_at_paths_id::text, calc_teaches_at_paths_path_start_label__compute(c.teaches_at_paths_id) FROM teaches_at_paths c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_teaches_at_paths_path_start_label m WHERE m.id = c.teaches_at_paths_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'teaches_at_paths.middle_label') THEN
+    INSERT INTO erb_memo_teaches_at_paths_middle_label(id, val) SELECT c.teaches_at_paths_id::text, calc_teaches_at_paths_middle_label__compute(c.teaches_at_paths_id) FROM teaches_at_paths c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_teaches_at_paths_middle_label m WHERE m.id = c.teaches_at_paths_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'teaches_at_paths.path_end_label') THEN
+    INSERT INTO erb_memo_teaches_at_paths_path_end_label(id, val) SELECT c.teaches_at_paths_id::text, calc_teaches_at_paths_path_end_label__compute(c.teaches_at_paths_id) FROM teaches_at_paths c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_teaches_at_paths_path_end_label m WHERE m.id = c.teaches_at_paths_id::text);
+  END IF;
   IF NOT EXISTS (SELECT 1 FROM erb_memo_filled WHERE name = 'vw_is_ancestor_of_links_closure_where_holds_directly') THEN
     DELETE FROM erb_closure_is_ancestor_of_links_closure_where_holds_directly;
     INSERT INTO erb_closure_is_ancestor_of_links_closure_where_holds_directly(from_id, to_id, hop_distance, is_inferred) SELECT from_id, to_id, hop_distance, is_inferred FROM vw_is_ancestor_of_links_closure_where_holds_directly__compute;
@@ -786,11 +1312,139 @@ BEGIN
   IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'is_ancestor_of_links.is_ancestor_of_holds') THEN
     INSERT INTO erb_memo_is_ancestor_of_links_is_ancestor_of_holds(id, val) SELECT c.is_ancestor_of_links_id::text, calc_is_ancestor_of_links_is_ancestor_of_holds__compute(c.is_ancestor_of_links_id) FROM is_ancestor_of_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_is_ancestor_of_links_is_ancestor_of_holds m WHERE m.id = c.is_ancestor_of_links_id::text);
   END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'individuals.is_ancestor_of_as_subject_count') THEN
+    INSERT INTO erb_memo_individuals_is_ancestor_of_as_subject_count(id, val) SELECT c.individual_id::text, calc_individuals_is_ancestor_of_as_subject_count__compute(c.individual_id) FROM individuals c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_individuals_is_ancestor_of_as_subject_count m WHERE m.id = c.individual_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'individuals.is_ancestor_of_as_object_count') THEN
+    INSERT INTO erb_memo_individuals_is_ancestor_of_as_object_count(id, val) SELECT c.individual_id::text, calc_individuals_is_ancestor_of_as_object_count__compute(c.individual_id) FROM individuals c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_individuals_is_ancestor_of_as_object_count m WHERE m.id = c.individual_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'individuals.is_person') THEN
+    INSERT INTO erb_memo_individuals_is_person(id, val) SELECT c.individual_id::text, calc_individuals_is_person__compute(c.individual_id) FROM individuals c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_individuals_is_person m WHERE m.id = c.individual_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'individuals.is_has_no_home_stated') THEN
+    INSERT INTO erb_memo_individuals_is_has_no_home_stated(id, val) SELECT c.individual_id::text, calc_individuals_is_has_no_home_stated__compute(c.individual_id) FROM individuals c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_individuals_is_has_no_home_stated m WHERE m.id = c.individual_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'individuals.is_not_a_parent') THEN
+    INSERT INTO erb_memo_individuals_is_not_a_parent(id, val) SELECT c.individual_id::text, calc_individuals_is_not_a_parent__compute(c.individual_id) FROM individuals c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_individuals_is_not_a_parent m WHERE m.id = c.individual_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'individuals.is_child_at_home') THEN
+    INSERT INTO erb_memo_individuals_is_child_at_home(id, val) SELECT c.individual_id::text, calc_individuals_is_child_at_home__compute(c.individual_id) FROM individuals c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_individuals_is_child_at_home m WHERE m.id = c.individual_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'individuals.is_child_at_home_concluded') THEN
+    INSERT INTO erb_memo_individuals_is_child_at_home_concluded(id, val) SELECT c.individual_id::text, calc_individuals_is_child_at_home_concluded__compute(c.individual_id) FROM individuals c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_individuals_is_child_at_home_concluded m WHERE m.id = c.individual_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'individuals.is_has_no_home_stated_concluded') THEN
+    INSERT INTO erb_memo_individuals_is_has_no_home_stated_concluded(id, val) SELECT c.individual_id::text, calc_individuals_is_has_no_home_stated_concluded__compute(c.individual_id) FROM individuals c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_individuals_is_has_no_home_stated_concluded m WHERE m.id = c.individual_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'individuals.is_person_concluded') THEN
+    INSERT INTO erb_memo_individuals_is_person_concluded(id, val) SELECT c.individual_id::text, calc_individuals_is_person_concluded__compute(c.individual_id) FROM individuals c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_individuals_is_person_concluded m WHERE m.id = c.individual_id::text);
+  END IF;
   IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'is_ancestor_of_links.is_ancestor_of_is_concluded') THEN
     INSERT INTO erb_memo_is_ancestor_of_links_is_ancestor_of_is_concluded(id, val) SELECT c.is_ancestor_of_links_id::text, calc_is_ancestor_of_links_is_ancestor_of_is_concluded__compute(c.is_ancestor_of_links_id) FROM is_ancestor_of_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_is_ancestor_of_links_is_ancestor_of_is_concluded m WHERE m.id = c.is_ancestor_of_links_id::text);
   END IF;
   IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'reasoning.is_ancestor_of_links_conclusion_count') THEN
     INSERT INTO erb_memo_reasoning_is_ancestor_of_links_conclusion_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_is_ancestor_of_links_conclusion_count__compute(c.reasoning_id) FROM reasoning c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_reasoning_is_ancestor_of_links_conclusion_count m WHERE m.id = c.reasoning_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'reasoning.child_at_home_member_count') THEN
+    INSERT INTO erb_memo_reasoning_child_at_home_member_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_child_at_home_member_count__compute(c.reasoning_id) FROM reasoning c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_reasoning_child_at_home_member_count m WHERE m.id = c.reasoning_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'reasoning.has_no_home_stated_member_count') THEN
+    INSERT INTO erb_memo_reasoning_has_no_home_stated_member_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_has_no_home_stated_member_count__compute(c.reasoning_id) FROM reasoning c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_reasoning_has_no_home_stated_member_count m WHERE m.id = c.reasoning_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'reasoning.not_a_parent_member_count') THEN
+    INSERT INTO erb_memo_reasoning_not_a_parent_member_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_not_a_parent_member_count__compute(c.reasoning_id) FROM reasoning c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_reasoning_not_a_parent_member_count m WHERE m.id = c.reasoning_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'reasoning.person_member_count') THEN
+    INSERT INTO erb_memo_reasoning_person_member_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_person_member_count__compute(c.reasoning_id) FROM reasoning c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_reasoning_person_member_count m WHERE m.id = c.reasoning_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'is_spouse_at_home_of_paths.start_is_has_no_home_stated') THEN
+    INSERT INTO erb_memo_is_spouse_at_home_of_paths_start_is_has_no_home_stated(id, val) SELECT c.is_spouse_at_home_of_paths_id::text, calc_is_spouse_at_home_of_paths_start_is_has__0401f557__compute(c.is_spouse_at_home_of_paths_id) FROM is_spouse_at_home_of_paths c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_is_spouse_at_home_of_paths_start_is_has_no_home_stated m WHERE m.id = c.is_spouse_at_home_of_paths_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'is_spouse_at_home_of_links.is_spouse_at_home_of_from_is_spouse_at_home_of_paths_count') THEN
+    INSERT INTO erb_memo_is_spouse_at_home_of_links_is_spouse_at_home_of_from_is_spouse_at_home_of_paths_count(id, val) SELECT c.is_spouse_at_home_of_links_id::text, calc_is_spouse_at_home_of_links_is_spouse_at__23b1b111__compute(c.is_spouse_at_home_of_links_id) FROM is_spouse_at_home_of_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_is_spouse_at_home_of_links_is_spouse_at_home_of_from_is_spouse_at_home_of_paths_count m WHERE m.id = c.is_spouse_at_home_of_links_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'is_spouse_at_home_of_links.is_spouse_at_home_of_holds') THEN
+    INSERT INTO erb_memo_is_spouse_at_home_of_links_is_spouse_at_home_of_holds(id, val) SELECT c.is_spouse_at_home_of_links_id::text, calc_is_spouse_at_home_of_links_is_spouse_at__e638f171__compute(c.is_spouse_at_home_of_links_id) FROM is_spouse_at_home_of_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_is_spouse_at_home_of_links_is_spouse_at_home_of_holds m WHERE m.id = c.is_spouse_at_home_of_links_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'is_spouse_at_home_of_links.is_spouse_at_home_of_is_concluded') THEN
+    INSERT INTO erb_memo_is_spouse_at_home_of_links_is_spouse_at_home_of_is_concluded(id, val) SELECT c.is_spouse_at_home_of_links_id::text, calc_is_spouse_at_home_of_links_is_spouse_at__ecc52eef__compute(c.is_spouse_at_home_of_links_id) FROM is_spouse_at_home_of_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_is_spouse_at_home_of_links_is_spouse_at_home_of_is_concluded m WHERE m.id = c.is_spouse_at_home_of_links_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'makes_home_with_links.makes_home_with_from_is_spouse_at_home_of_paths_count') THEN
+    INSERT INTO erb_memo_makes_home_with_links_makes_home_with_from_is_spouse_at_home_of_paths_count(id, val) SELECT c.makes_home_with_links_id::text, calc_makes_home_with_links_makes_home_with_fr_8226a8cb__compute(c.makes_home_with_links_id) FROM makes_home_with_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_makes_home_with_links_makes_home_with_from_is_spouse_at_home_of_paths_count m WHERE m.id = c.makes_home_with_links_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'reasoning.is_spouse_at_home_of_links_conclusion_count') THEN
+    INSERT INTO erb_memo_reasoning_is_spouse_at_home_of_links_conclusion_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_is_spouse_at_home_of_links_con_ac444f74__compute(c.reasoning_id) FROM reasoning c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_reasoning_is_spouse_at_home_of_links_conclusion_count m WHERE m.id = c.reasoning_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'is_child_at_home_of_paths.start_is_child_at_home') THEN
+    INSERT INTO erb_memo_is_child_at_home_of_paths_start_is_child_at_home(id, val) SELECT c.is_child_at_home_of_paths_id::text, calc_is_child_at_home_of_paths_start_is_child_at_home__compute(c.is_child_at_home_of_paths_id) FROM is_child_at_home_of_paths c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_is_child_at_home_of_paths_start_is_child_at_home m WHERE m.id = c.is_child_at_home_of_paths_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'is_child_at_home_of_links.is_child_at_home_of_from_is_child_at_home_of_paths_count') THEN
+    INSERT INTO erb_memo_is_child_at_home_of_links_is_child_at_home_of_from_is_child_at_home_of_paths_count(id, val) SELECT c.is_child_at_home_of_links_id::text, calc_is_child_at_home_of_links_is_child_at_ho_5e55faf7__compute(c.is_child_at_home_of_links_id) FROM is_child_at_home_of_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_is_child_at_home_of_links_is_child_at_home_of_from_is_child_at_home_of_paths_count m WHERE m.id = c.is_child_at_home_of_links_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'is_child_at_home_of_links.is_child_at_home_of_holds') THEN
+    INSERT INTO erb_memo_is_child_at_home_of_links_is_child_at_home_of_holds(id, val) SELECT c.is_child_at_home_of_links_id::text, calc_is_child_at_home_of_links_is_child_at_ho_c37fed54__compute(c.is_child_at_home_of_links_id) FROM is_child_at_home_of_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_is_child_at_home_of_links_is_child_at_home_of_holds m WHERE m.id = c.is_child_at_home_of_links_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'is_child_at_home_of_links.is_child_at_home_of_is_concluded') THEN
+    INSERT INTO erb_memo_is_child_at_home_of_links_is_child_at_home_of_is_concluded(id, val) SELECT c.is_child_at_home_of_links_id::text, calc_is_child_at_home_of_links_is_child_at_ho_8d0e2043__compute(c.is_child_at_home_of_links_id) FROM is_child_at_home_of_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_is_child_at_home_of_links_is_child_at_home_of_is_concluded m WHERE m.id = c.is_child_at_home_of_links_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'makes_home_with_links.makes_home_with_from_is_child_at_home_of_paths_count') THEN
+    INSERT INTO erb_memo_makes_home_with_links_makes_home_with_from_is_child_at_home_of_paths_count(id, val) SELECT c.makes_home_with_links_id::text, calc_makes_home_with_links_makes_home_with_fr_c73d5ed3__compute(c.makes_home_with_links_id) FROM makes_home_with_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_makes_home_with_links_makes_home_with_from_is_child_at_home_of_paths_count m WHERE m.id = c.makes_home_with_links_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'makes_home_with_links.holds_directly') THEN
+    INSERT INTO erb_memo_makes_home_with_links_holds_directly(id, val) SELECT c.makes_home_with_links_id::text, calc_makes_home_with_links_holds_directly__compute(c.makes_home_with_links_id) FROM makes_home_with_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_makes_home_with_links_holds_directly m WHERE m.id = c.makes_home_with_links_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'reasoning.is_child_at_home_of_links_conclusion_count') THEN
+    INSERT INTO erb_memo_reasoning_is_child_at_home_of_links_conclusion_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_is_child_at_home_of_links_conc_65875ab1__compute(c.reasoning_id) FROM reasoning c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_reasoning_is_child_at_home_of_links_conclusion_count m WHERE m.id = c.reasoning_id::text);
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM erb_memo_filled WHERE name = 'vw_makes_home_with_links_closure_where_holds_directly') THEN
+    DELETE FROM erb_closure_makes_home_with_links_closure_where_holds_directly;
+    INSERT INTO erb_closure_makes_home_with_links_closure_where_holds_directly(from_id, to_id, hop_distance, is_inferred) SELECT from_id, to_id, hop_distance, is_inferred FROM vw_makes_home_with_links_closure_where_holds_directly__compute;
+    INSERT INTO erb_memo_filled(name) VALUES ('vw_makes_home_with_links_closure_where_holds_directly') ON CONFLICT DO NOTHING;
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'makes_home_with_links.makes_home_with_reach_count') THEN
+    INSERT INTO erb_memo_makes_home_with_links_makes_home_with_reach_count(id, val) SELECT c.makes_home_with_links_id::text, calc_makes_home_with_links_makes_home_with_reach_count__compute(c.makes_home_with_links_id) FROM makes_home_with_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_makes_home_with_links_makes_home_with_reach_count m WHERE m.id = c.makes_home_with_links_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'makes_home_with_links.makes_home_with_holds') THEN
+    INSERT INTO erb_memo_makes_home_with_links_makes_home_with_holds(id, val) SELECT c.makes_home_with_links_id::text, calc_makes_home_with_links_makes_home_with_holds__compute(c.makes_home_with_links_id) FROM makes_home_with_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_makes_home_with_links_makes_home_with_holds m WHERE m.id = c.makes_home_with_links_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'makes_home_with_links.makes_home_with_is_concluded') THEN
+    INSERT INTO erb_memo_makes_home_with_links_makes_home_with_is_concluded(id, val) SELECT c.makes_home_with_links_id::text, calc_makes_home_with_links_makes_home_with_is_4e62f4f1__compute(c.makes_home_with_links_id) FROM makes_home_with_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_makes_home_with_links_makes_home_with_is_concluded m WHERE m.id = c.makes_home_with_links_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'reasoning.makes_home_with_links_conclusion_count') THEN
+    INSERT INTO erb_memo_reasoning_makes_home_with_links_conclusion_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_makes_home_with_links_conclusion_count__compute(c.reasoning_id) FROM reasoning c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_reasoning_makes_home_with_links_conclusion_count m WHERE m.id = c.reasoning_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'lives_at_paths.upper_holds') THEN
+    INSERT INTO erb_memo_lives_at_paths_upper_holds(id, val) SELECT c.lives_at_paths_id::text, calc_lives_at_paths_upper_holds__compute(c.lives_at_paths_id) FROM lives_at_paths c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_lives_at_paths_upper_holds m WHERE m.id = c.lives_at_paths_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'lives_at_links.lives_at_from_lives_at_paths_count') THEN
+    INSERT INTO erb_memo_lives_at_links_lives_at_from_lives_at_paths_count(id, val) SELECT c.lives_at_links_id::text, calc_lives_at_links_lives_at_from_lives_at_paths_count__compute(c.lives_at_links_id) FROM lives_at_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_lives_at_links_lives_at_from_lives_at_paths_count m WHERE m.id = c.lives_at_links_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'lives_at_links.lives_at_holds') THEN
+    INSERT INTO erb_memo_lives_at_links_lives_at_holds(id, val) SELECT c.lives_at_links_id::text, calc_lives_at_links_lives_at_holds__compute(c.lives_at_links_id) FROM lives_at_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_lives_at_links_lives_at_holds m WHERE m.id = c.lives_at_links_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'individuals.lives_at_as_object_count') THEN
+    INSERT INTO erb_memo_individuals_lives_at_as_object_count(id, val) SELECT c.individual_id::text, calc_individuals_lives_at_as_object_count__compute(c.individual_id) FROM individuals c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_individuals_lives_at_as_object_count m WHERE m.id = c.individual_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'individuals.is_house') THEN
+    INSERT INTO erb_memo_individuals_is_house(id, val) SELECT c.individual_id::text, calc_individuals_is_house__compute(c.individual_id) FROM individuals c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_individuals_is_house m WHERE m.id = c.individual_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'individuals.is_house_concluded') THEN
+    INSERT INTO erb_memo_individuals_is_house_concluded(id, val) SELECT c.individual_id::text, calc_individuals_is_house_concluded__compute(c.individual_id) FROM individuals c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_individuals_is_house_concluded m WHERE m.id = c.individual_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'lives_at_links.lives_at_is_concluded') THEN
+    INSERT INTO erb_memo_lives_at_links_lives_at_is_concluded(id, val) SELECT c.lives_at_links_id::text, calc_lives_at_links_lives_at_is_concluded__compute(c.lives_at_links_id) FROM lives_at_links c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_lives_at_links_lives_at_is_concluded m WHERE m.id = c.lives_at_links_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'reasoning.individuals_conclusion_count') THEN
+    INSERT INTO erb_memo_reasoning_individuals_conclusion_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_individuals_conclusion_count__compute(c.reasoning_id) FROM reasoning c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_reasoning_individuals_conclusion_count m WHERE m.id = c.reasoning_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'reasoning.individuals_contradiction_count') THEN
+    INSERT INTO erb_memo_reasoning_individuals_contradiction_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_individuals_contradiction_count__compute(c.reasoning_id) FROM reasoning c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_reasoning_individuals_contradiction_count m WHERE m.id = c.reasoning_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'reasoning.lives_at_links_conclusion_count') THEN
+    INSERT INTO erb_memo_reasoning_lives_at_links_conclusion_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_lives_at_links_conclusion_count__compute(c.reasoning_id) FROM reasoning c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_reasoning_lives_at_links_conclusion_count m WHERE m.id = c.reasoning_id::text);
+  END IF;
+  IF EXISTS (SELECT 1 FROM erb_memo_pending WHERE tag = 'reasoning.house_member_count') THEN
+    INSERT INTO erb_memo_reasoning_house_member_count(id, val) SELECT c.reasoning_id::text, calc_reasoning_house_member_count__compute(c.reasoning_id) FROM reasoning c WHERE NOT EXISTS (SELECT 1 FROM erb_memo_reasoning_house_member_count m WHERE m.id = c.reasoning_id::text);
   END IF;
   DELETE FROM erb_memo_pending;
 END $$;

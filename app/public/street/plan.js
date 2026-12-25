@@ -3,32 +3,29 @@
 // which school, whether a school is big) and arranges the world's day from them. It decides nothing about the facts
 // themselves, and it holds no rule of the ontology.
 //
-//   plan(world) -> { toSchool, people, unknowns, households, schools, structures, homeOf, shared, spouseOf, parents, friends, siblings, attends, why }
+//   plan(world) -> { toSchool, people, unknowns, households, nowhere, schools, structures, homeOf, homeFacts, spouseOf, parents, friends, siblings, attends }
 // where `world` is the world's own answer (GET /api/world): who is in it (individuals), the links that hold between them
 // (links: property, subject, object), who is of which class (isA: class, individual), the values each says (values:
 // property, individual, value), the classes the world works out (definitions) and its one world row (world). The street
 // asks by property and by class; it names no table, and whether a fact was stated or concluded is not its business: a
 // link that holds, holds.
 //
-// The street's rules, in the order of their priority (owner, 2026-12-13: "the house NUMBER overrides everything else. No house numbers then get matched with the same
-// housing arrangements that currently drive the world. But it means that we can put anyone in the same house by just explicitly setting their address"):
-//   * people who say they live at the same physical address (`has address`: 101 Main St) live in one house, and the house has that address, whoever they are: it comes
-//     before a marriage and before a parent's house (two spouses who say two addresses live at two);
-//   * spouses live together, before anything below (a spouse who says no address lives at the address of the one who does);
-//   * a child (someone with a parent in the world) who says no address of their own lives at home with their parents, whether or not they go to a
-//     school, unless they are a parent too: then they live with their own family, so a grandparent lives alone;
-//   * a child whose parents live in two houses is in one or the other (`shared`: the street picks, at random);
-//   * everybody else has a house of their own: someone with no parent, child or spouse in the world.
-//   Every house has a number: the address somebody in it says, or, for a house where nobody says one, the next number after the numbers stated (101 Main St when none
-//   is: the first of them is 101), in the cast's order. A world whose street shows no addresses (the `address` feature off) has no numbers and no plates.
-// Friends (`friends`: both ways) go to the park together every afternoon and play there until it is time to go home; a juggler (`juggler`) goes to the
-// spot beside it instead, and ignores them. Siblings (`siblings`: `is sibling of` holds, from either end) who live in one house fight each night.
+// Where people live is the world's, never this page's (2026-12-25): a home is a House of the world, with its number and street stated of it (`has house
+// number`, `is on street`), and whoever `lives at` it lives there. That link the world concludes: a home somebody states (`has home`: owner, 2026-12-13,
+// "we can put anyone in the same house by just explicitly setting their address"), and, for somebody who states none, the home of the one they make their home
+// with (a spouse; a parent, for a child who is nobody's parent: the rules of the platform's rulebook, worked out on every engine). The street draws each home
+// the world has, in the world's order, with the number and street it states on its plate, and in it whoever lives there; somebody who lives at two homes (a
+// child of parents who live apart) is drawn at the first of them in the world's order and says so; somebody the world says lives nowhere stands on the empty lot
+// beside the houses, under "where they live is not known". The page numbers no house, joins nobody, and gives no reason of its own: what it shows of why
+// somebody lives where they do is the facts the world gives (`homeFacts`), in the world's own words (WorldTexts).
+// Friends (whoever is a friend of somebody, as the world says) go to the park every afternoon and play there until it is time to go home; a juggler (the
+// world's class Juggler) goes to the spot beside it instead. Siblings (`siblings`: `is sibling of` holds, from either end) who live in one house fight each night.
 // A person's favorite color (`has favorite color`) is on their `people` row, for the street to colour the outside of their picture with.
 //
 // What the street can draw (owner, 2026-12-13: "The UI just shows what it is given ... it has no understanding of what gives someone a sibling, or what
 // makes someone a juggler, or a bus rider"): every drawing above is a feature of the world's StreetFeatures catalog (StreetFeatureId), and which are off is the
 // world's (each row's SwitchField names a field of the one world row; street.js reads it and its gear writes it): `plan(world, { off })` takes the ids of the features switched off. An off
-// feature is not drawn and has no effect on this plan (no friends, no juggler, no fights, no colour, no address, no cap, no big school, no bus, no empty
+// feature is not drawn and has no effect on this plan (no friends, no juggler, no fights, no colour, no house plates, no cap, no big school, no bus, no empty
 // sign, nobody at school); the fact stays in the world and on the graph, and the street decides nothing about it. With no `off`, everything is drawn.
 (function (root, factory) { if (typeof module === 'object' && module.exports) module.exports = factory(); else root.StreetPlan = factory(); })(this, function () {
   // Which words the street reads is the platform's catalog's, never this file's: `options.bindings` is the street's widgets with the terms each reads
@@ -48,13 +45,14 @@
       return inactive.includes(widget) ? null : b.roles[role];
     };
     // the term of a role whatever the widget's state: for the classes a drawing is made of, which other widgets' roles are gated by their own
-    const T = { person: term('Dwelling', 'person'), student: term('Dwelling', 'student'), partner: term('Dwelling', 'partner'), parent: term('Dwelling', 'parent'), dwellAddress: term('Dwelling', 'address'),
-      building: term('Place', 'building'), school: term('Place', 'school'), lane: term('Lane', 'address'), attends: term('DailyTrip', 'goesTo'), teaches: term('DailyTrip', 'teachesAt'),
+    const T = { person: term('Dwelling', 'person'), student: term('Dwelling', 'student'), partner: term('Dwelling', 'partner'), parent: term('Dwelling', 'parent'), home: term('Dwelling', 'home'), livesAt: term('Dwelling', 'livesAt'),
+      homeWith: term('Dwelling', 'homeWith'), number: term('Dwelling', 'number'), street: term('Dwelling', 'street'),
+      building: term('Place', 'building'), school: term('Place', 'school'), lane: term('Lane', 'street'), attends: term('DailyTrip', 'goesTo'), teaches: term('DailyTrip', 'teachesAt'),
       bigStudent: term('Ride', 'bigStudent'), friend: term('Gathering', 'friend'), sibling: term('Quarrel', 'sibling'), big: term('Sign', 'big'), empty: term('Sign', 'empty'),
       cap: term('Badge', 'student'), grade: term('Badge', 'grade'), color: term('Ring', 'color'), juggler: term('Act', 'juggler') };
     // The classes the street has a drawing for: a person, a student (a person with a cap), a school, a building; and the ones the world works out, which it draws as marks
     // on those. Anything stated to be of another class is in the world and is listed as what it is, never drawn as a person, a house or a school.
-    const DRAWN = [T.person, T.student, T.school, T.building].filter(Boolean);
+    const DRAWN = [T.person, T.student, T.school, T.building, T.home].filter(Boolean);
     const draws = (feature) => !switchedOff.has(feature);
     const worldRow = world.world || {}, definitions = world.definitions || [];
     // A class the world works out (Big school, Empty building) is computed from the facts whatever any switch says (a school with 5 students, 2 being enough, IS a big school);
@@ -67,6 +65,8 @@
     const valuesOf = (property) => new Map(property ? world.values.filter((v) => v.property === property).map((v) => [v.individual, v.value]) : []);
     const individuals = world.individuals;
     const schoolIds = is(T.school), isPerson = is(T.person), isStudent = is(T.student), isCap = is(T.cap);
+    // A home is a House of the world (stated, or concluded: what somebody has as their home is one); it is drawn as a house, never as a person or a building.
+    const homeIds = is(T.home);
     // A place somebody attends that nothing says is a school yet (a rule concludes it) is no house and no person: it is said so.
     const attending = holds(T.attends);
     const attended = new Set(attending.map((l) => l.object));
@@ -86,9 +86,9 @@
     // Somebody is a person on the street only when the world says `isA Person` or `isA Student` holds (stated, or concluded by a rule: the Domain and range rule, the Subclass rule,
     // so a Teacher, a kind of Person, is one). Whatever else is in the world (nothing known, an unfamiliar kind, a link and no class) waits beside the street, in `unknowns`, until
     // something concludes what it is (owner, 2026-12-19: "If it is not any of those things - then it's unknown"). No house for them (owner, 2026-12-17).
-    const unknowns = individuals.filter((p) => !schoolIds.has(p.id) && !places.has(p.id) && !isPerson.has(p.id) && !isStudent.has(p.id));
+    const unknowns = individuals.filter((p) => !schoolIds.has(p.id) && !places.has(p.id) && !homeIds.has(p.id) && !isPerson.has(p.id) && !isStudent.has(p.id));
     const unknownIds = new Set(unknowns.map((p) => p.id));
-    const people = individuals.filter((p) => !schoolIds.has(p.id) && !places.has(p.id) && !unknownIds.has(p.id));
+    const people = individuals.filter((p) => !schoolIds.has(p.id) && !places.has(p.id) && !homeIds.has(p.id) && !unknownIds.has(p.id));
     const person = new Map(people.map((p) => [p.id, p]));
     const label = (id) => (person.get(id) || individuals.find((p) => p.id === id) || { label: id }).label;
     const both = (l) => l.subject !== l.object && person.has(l.subject) && person.has(l.object);
@@ -100,17 +100,15 @@
     const spouses = new Map(people.map((p) => [p.id, []]));
     const pair = (map, a, b) => { if (!map.get(a).includes(b)) map.get(a).push(b); if (!map.get(b).includes(a)) map.get(b).push(a); };
     for (const l of holds(T.partner)) if (both(l)) pair(spouses, l.subject, l.object);
-    // Friends who are friends both ways: the link holds from both ends, stated from each or stated from one and mirrored by the Symmetric rule (when that rule is
-    // off a one-sided link is not a friendship: the street follows the rules). They are the ones who go and play together after school.
+    // Friends: whoever the world says is a friend of somebody (a friend link that holds from them: stated, or mirrored by the Symmetric rule when it is on).
+    // They are the ones who go and play after school.
     const friendOf = new Map(people.map((p) => [p.id, new Set()]));
-    const friendly = draws('friendsPlay') ? holds(T.friend).filter(both) : [];
-    const oneWay = new Set(friendly.map((l) => `${l.subject}>${l.object}`));
-    for (const l of friendly) if (oneWay.has(`${l.object}>${l.subject}`)) { friendOf.get(l.subject).add(l.object); friendOf.get(l.object).add(l.subject); }
+    for (const l of draws('friendsPlay') ? holds(T.friend).filter(both) : []) friendOf.get(l.subject).add(l.object);
     // What a person says about themselves in a property with a value.
     const said = (property) => new Map([...valuesOf(property)].filter(([who]) => person.has(who)).map(([who, v]) => [who, String(v).trim().replace(/\s+/g, ' ')]).filter(([, text]) => text));
-    const colorOf = draws('favoriteColor') ? said(T.color) : new Map(), addressOf = draws('address') ? said(T.dwellAddress) : new Map();
-    // The one who juggles: `is juggler` said true (yes, y or 1 will do). They go to the park every afternoon and ignore their friends there.
-    const jugglers = new Set([...(draws('juggler') ? said(T.juggler) : [])].filter(([, v]) => /^(true|yes|y|1)$/i.test(v)).map(([who]) => who));
+    const colorOf = draws('favoriteColor') ? said(T.color) : new Map();
+    // The one who juggles: of the world's class Juggler (is juggler stated true). They go to the spot beside the park every afternoon.
+    const jugglers = new Set(draws('juggler') ? [...is(T.juggler)].filter((id) => person.has(id)) : []);
     // Siblings: two people of whom `is sibling of` holds (from either end: a sibling of mine is one I am a sibling of). A parent in
     // common is not enough (owner, 2026-12-13: "the sibling fight only happens if isSibling is true"). They fight, each night.
     const siblingsOf = new Map(people.map((p) => [p.id, new Set()]));
@@ -119,100 +117,37 @@
     // Going to school is a feature too (goToSchool): off, nobody goes, so nobody walks or rides to a school and no bus runs; the schools and the facts stay.
     for (const l of draws('goToSchool') ? attending : []) if (schoolIds.has(l.object) && person.has(l.subject) && !attends.has(l.subject)) attends.set(l.subject, l.object);
 
-    // Households: the people joined by the rules above, in this order: the same address first; then spouses; then each child without an address of their own
-    // to a parent. A join that would put two different addresses in one house is not made. A child who is a parent themselves lives with their own family,
-    // so a grandparent lives alone. A child whose parents are in two houses lives in one of them or the other: `shared`.
-    const group = new Map(people.map((p) => [p.id, p.id]));
-    const find = (id) => { while (group.get(id) !== id) { group.set(id, group.get(group.get(id))); id = group.get(id); } return id; };
-    // the address (the same words, whatever their spacing and case) a group of people is at, by its root
-    const addressKey = (text) => text.toLowerCase();
-    const groupAddress = new Map();
-    const join = (a, b) => {
-      const ra = find(a), rb = find(b);
-      if (ra === rb) return true;
-      const ka = groupAddress.get(ra), kb = groupAddress.get(rb);
-      if (ka && kb && ka !== kb) return false;                 // two addresses: two houses
-      group.set(ra, rb); if (ka || kb) groupAddress.set(rb, ka || kb);
-      return true;
-    };
-    const why = new Map(people.map((p) => [p.id, []]));
-    // The same reasons, short and each about the person who has it (a chip in the popup of the house number): `why` is the sentences, `reasons` is what each person is.
-    const reasons = new Map(people.map((p) => [p.id, []]));
-    const atAddress = new Map();
-    for (const p of people) { const a = addressOf.get(p.id); if (a) { const k = addressKey(a); if (!atAddress.has(k)) atAddress.set(k, []); atAddress.get(k).push(p.id); } }
-    for (const [k, members] of atAddress) { groupAddress.set(find(members[0]), k); for (const m of members.slice(1)) join(m, members[0]); }
-    for (const p of people) {
-      const id = p.id;
-      for (const s of spouses.get(id)) {
-        if (join(id, s)) { why.get(id).push(`spouse of ${label(s)}: they live together`); reasons.get(id).push(`spouse of ${label(s)}`); }
-        else { why.get(id).push(`spouse of ${label(s)}, but they say different addresses: each lives at the one they say`); reasons.get(id).push(`spouse of ${label(s)}, at another address`); }
-      }
-    }
-    for (const p of people) { const a = addressOf.get(p.id); if (a) { why.get(p.id).push(`lives at ${a}`); reasons.get(p.id).push(`says ${a}`); } }
-    const isParent = new Set([...parentsOf.values()].flat());
-    const sharedWith = new Map();                       // child -> the people whose houses they may live in, the first being the default
-    for (const p of people) {
-      const id = p.id, school = attends.has(id) ? ` and goes to ${label(attends.get(id))}` : '';
-      const parents = parentsOf.get(id);
-      if (!parents.length) continue;
-      if (addressOf.has(id)) {
-        why.get(id).push(`child of ${parents.map(label).join(' and ')}, but says they live at ${addressOf.get(id)}${school}`);
-        reasons.get(id).push(`child of ${parents.map(label).join(' and ')}`, ...(attends.has(id) ? [`goes to ${label(attends.get(id))}`] : []));
-        for (const home of parents) { why.get(home).push(`${label(id)}, a child, says they live at ${addressOf.get(id)}`); reasons.get(home).push(`parent of ${label(id)}`); }   // so a parent is never told they have nobody in the world
-        continue;
-      }
-      if (isParent.has(id)) {
-        why.get(id).push(`child of ${parents.map(label).join(' and ')}, but a parent too: lives with their own family${school}`);
-        reasons.get(id).push(`child of ${parents.map(label).join(' and ')}`, 'a parent too: has a family of their own', ...(attends.has(id) ? [`goes to ${label(attends.get(id))}`] : []));
-        for (const home of parents) { why.get(home).push(`${label(id)} has a family of their own: a grandparent lives alone`); reasons.get(home).push(`parent of ${label(id)}`); }
-        continue;
-      }
-      // Every house the child may live in: each parent's (a parent's spouse is in it too, whatever else is true).
-      const roots = new Map();
-      for (const o of parents) if (!roots.has(find(o))) roots.set(find(o), o);
-      const houses = [...roots.values()];
-      join(id, houses[0]);
-      why.get(id).push(`child of ${label(houses[0])}${school}: lives at home`);
-      why.get(houses[0]).push(`${label(id)}, a child${school ? ' who goes to ' + label(attends.get(id)) : ''}, lives here`);
-      reasons.get(id).push(`child of ${label(houses[0])}`, ...(attends.has(id) ? [`goes to ${label(attends.get(id))}`] : []), 'lives at home');
-      reasons.get(houses[0]).push(`parent of ${label(id)}`);
-      if (houses.length > 1) {
-        sharedWith.set(id, houses);
-        why.get(id).push(`their parents live in two houses: ${label(id)} is at ${houses.map(label).join(' or ')}'s house, by chance`);
-        reasons.get(id).push(`parents in two houses: here by chance`);
-        for (const h of houses.slice(1)) why.get(h).push(`${label(id)} may be here: their parents live in two houses`);
-      }
-    }
-    const order = new Map(people.map((p, i) => [p.id, i]));
-    const byRoot = new Map();
-    for (const p of people) { const root = find(p.id); if (!byRoot.has(root)) byRoot.set(root, []); byRoot.get(root).push(p.id); }
-    const households = [...byRoot.values()].map((members) => {
-      members.sort((a, b) => order.get(a) - order.get(b));
-      // The house has the address somebody in it says (they all say the same one: a join of two addresses is never made).
-      const says = members.filter((m) => addressOf.has(m)), address = says.length ? addressOf.get(says[0]) : null;
-      return { id: members[0], members, address, said: address !== null, label: members.length === 1 ? label(members[0]) : `${members.slice(0, -1).map(label).join(', ')} & ${label(members.at(-1))}` };
-    }).sort((a, b) => order.get(a.id) - order.get(b.id));
-    // Every house has a number: the next one after those stated, for each house where nobody says an address, in the cast's order (a street with no `address` feature has none).
-    if (draws('address')) {
-      const stated = households.map((h) => /^(\d+)\b/.exec(h.address || '')).filter(Boolean).map((m) => Number(m[1]));
-      let next = Math.max(100, ...stated) + 1;
-      for (const h of households) if (h.address === null) h.address = `${next++} Main St`;
-    }
+    // The homes: every House of the world, in the world's order, each with the number and street it states (the plate, while the street draws them), and
+    // whoever the world says lives at it (`lives at`, stated or concluded). Somebody who lives at several is drawn at the first of them in the world's order and
+    // is a guest of the others; somebody who lives at none is `nowhere` (the empty lot).
+    const order = new Map(individuals.map((p, i) => [p.id, i]));
+    const houses = individuals.filter((p) => homeIds.has(p.id));
+    const valueOf = (property) => valuesOf(property);
+    const numbers = valueOf(T.number), streets = valueOf(T.street);
+    const homeLinks = holds(T.livesAt).filter((l) => person.has(l.subject) && homeIds.has(l.object));
+    const homesOf = new Map(people.map((p) => [p.id, [...new Set(homeLinks.filter((l) => l.subject === p.id).map((l) => l.object))].sort((a, b) => order.get(a) - order.get(b))]));
+    // What the world gives of why: each person's lives-at facts (stated or concluded, by which rules) and whom they make their home with (stated or concluded).
+    const homeFacts = Object.fromEntries(people.map((p) => [p.id, {
+      at: homeLinks.filter((l) => l.subject === p.id).map((l) => ({ house: l.object, stated: !!l.stated, rules: l.rules ?? [], words: l.words ?? null })),
+      with: holds(T.homeWith).filter((l) => l.subject === p.id && person.has(l.object)).map((l) => ({ other: l.object, stated: !!l.stated, rules: l.rules ?? [], words: l.words ?? null })),
+    }]));
+    const text = (v) => (v === undefined || v === null || String(v).trim() === '' ? null : String(v).trim());
+    const households = houses.map((h) => {
+      const number = text(numbers.get(h.id)), street = text(streets.get(h.id));
+      const members = people.filter((p) => homesOf.get(p.id)[0] === h.id).map((p) => p.id);
+      const guests = people.filter((p) => homesOf.get(p.id).slice(1).includes(h.id)).map((p) => p.id);
+      return { id: h.id, house: h.id, label: h.label, members, guests, number, street, address: draws('address') ? [number, street].filter(Boolean).join(' ') || null : null };
+    });
+    const nowhere = people.filter((p) => !homesOf.get(p.id).length).map((p) => p.id);
     const homeOf = new Map();
     households.forEach((h, i) => h.members.forEach((m) => homeOf.set(m, i)));
-
-    // Why somebody lives alone is said in the street's own words: nobody here is their parent, child or spouse.
-    for (const h of households) if (h.members.length === 1 && !why.get(h.members[0]).length) { why.get(h.members[0]).push('no parent, child or spouse in the world: a house of their own'); reasons.get(h.members[0]).push('a house of their own'); }
-
-    // The houses a child may be at, as indexes of `households` (the default one first), for each child whose parents live in two houses.
-    const shared = {};
-    for (const [child, houses] of sharedWith) { const idx = [...new Set(houses.map((h) => homeOf.get(h)))]; if (idx.length > 1) shared[child] = idx; }
+    for (const m of nowhere) homeOf.set(m, households.length);          // (the empty lot, after the last house)
     const spouseOf = Object.fromEntries([...spouses].map(([k, v]) => [k, v]));
     const isBig = is(T.big), atBig = is(T.bigStudent), isEmpty = is(T.empty);
     // How many students make a school big: the setting the big school's own row names (a field of the world row).
     // A teacher goes to the school of the students they teach (owner, 2026-12-19: "Teachers always walk to school"): on foot, whatever the school's bus does.
     const teaches = new Map();
-    if (draws('goToSchool')) for (const l of holds(T.teaches)) if (person.has(l.subject) && !attends.has(l.subject) && !teaches.has(l.subject) && attends.has(l.object)) teaches.set(l.subject, attends.get(l.object));
+    if (draws('goToSchool')) for (const l of holds(T.teaches)) if (person.has(l.subject) && !attends.has(l.subject) && !teaches.has(l.subject) && schoolIds.has(l.object)) teaches.set(l.subject, l.object);
     // Whoever is linked to a school or a building by any link at all (works at, plays at, ...) goes there by day, on foot, as a teacher goes to school (owner, 2026-12-19:
     // "People linked to any building should walk there during the day"; "Why are you working on the streets before asterisk is walking to work?"). A person with a school
     // of their own (attends, teaches) keeps it; the first link is the one that counts. The street names no property: a link whose other end is a school or a building is enough.
@@ -253,9 +188,9 @@
       unknowns: unknowns.map((p) => ({ id: p.id, label: p.label, image: p.image ?? null, types: typesOf.get(p.id) || [] })),
       unknown: unknown.map((p) => ({ id: p.id, label: p.label, students: attending.filter((l) => l.object === p.id).map((l) => l.subject) })),
       people: people.map((p) => ({ id: p.id, label: p.label, image: p.image ?? null, bigSchool: atBig.has(p.id) && busOf.get(attends.get(p.id)) === true, student: isCap.has(p.id) && draws('studentCap'),
-        color: colorOf.get(p.id) ?? null, grade: gradeOf(p.id), juggler: jugglers.has(p.id), address: addressOf.get(p.id) ?? null })),
-      households, schools,
-      homeOf: Object.fromEntries(homeOf), shared, spouseOf, parents: Object.fromEntries(parentsOf), friends: Object.fromEntries([...friendOf].map(([k, v]) => [k, [...v]])), siblings: Object.fromEntries([...siblingsOf].map(([k, v]) => [k, [...v]])), attends: Object.fromEntries(attends), reasons: Object.fromEntries(reasons), why: Object.fromEntries([...why].map(([k, v]) => [k, v])) };
+        color: colorOf.get(p.id) ?? null, grade: gradeOf(p.id), juggler: jugglers.has(p.id), homes: homesOf.get(p.id) })),
+      households, nowhere, schools,
+      homeOf: Object.fromEntries(homeOf), homeFacts, spouseOf, parents: Object.fromEntries(parentsOf), friends: Object.fromEntries([...friendOf].map(([k, v]) => [k, [...v]])), siblings: Object.fromEntries([...siblingsOf].map(([k, v]) => [k, [...v]])), attends: Object.fromEntries(attends) };
   }
   return { plan };
 });

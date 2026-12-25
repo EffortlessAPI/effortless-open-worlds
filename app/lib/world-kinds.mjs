@@ -39,6 +39,7 @@ export function close(model, within, except = new Set()) {
       else if (a.kind === 'chain' && within.properties.has(a.property)) {
         for (const m of [a.first, a.second]) changed = addProperty(m) || changed;
         changed = addClass(a.through) || changed;         // (a chain through a class cannot do without the class: the Fair's turns that are on the ride)
+        changed = addClass(a.from) || changed;
       }
     }
     for (const id of [...within.classes]) changed = addClass(classes.get(id).subClassOf) || changed;
@@ -72,7 +73,16 @@ export function hiddenOf(model, held, stated) {
   const properties = new Set(model.properties.filter((p) => p.platform && p.kind !== 'type' && !within.properties.has(p.id)).map((p) => p.id));
   const classes = new Set(model.classes.filter((c) => c.platform && !within.classes.has(c.id)).map((c) => c.id));
   // a defined class of the platform's is hidden with the kinds it reads (Big school reads attends, School and Student)
-  const definitions = new Set(model.definitions.filter((d) => !d.own && ((!blank(d.onProperty) && properties.has(d.onProperty)) || [d.intersectionOf, d.onClass].some((c) => !blank(c) && classes.has(c)))).map((d) => d.id));
+  // (and with a class it intersects that is hidden, the platform's or another definition: Child at home is Has no home stated and Not a parent)
+  const parts = (v) => String(v ?? '').split(/,\s*/).filter(Boolean);
+  const definitions = new Set();
+  for (let grew = true; grew;) {
+    grew = false;
+    for (const d of model.definitions) {
+      if (d.own || definitions.has(d.id)) continue;
+      if ((!blank(d.onProperty) && properties.has(d.onProperty)) || [...parts(d.intersectionOf), d.onClass].some((c) => !blank(c) && (classes.has(c) || definitions.has(c)))) { definitions.add(d.id); grew = true; }
+    }
+  }
   return { properties, classes, definitions };
 }
 
@@ -84,7 +94,7 @@ export function modelOfRows(ws) {
   const model = {
     properties: properties.map((p) => ({ id: p.PropertyId, kind: p.PropertyKind, group: p.PickGroup ?? null, domain: p.DomainClass ?? null, range: p.RangeClass ?? null, formula: p.ValueFormula ?? null, platform: platformProperties.has(p.PropertyId) })),
     classes: ws.rows('Things').filter((t) => t.Kind === 'class').map((t) => ({ id: t.ThingId, subClassOf: t.SubClassOf ?? null, platform: platformClasses.has(t.ThingId) })),
-    axioms: ws.rows('PropertyAxioms').map((a) => ({ kind: a.Kind, property: a.Property, first: a.First, second: a.Second, through: a.Through ?? null })),
+    axioms: ws.rows('PropertyAxioms').map((a) => ({ kind: a.Kind, property: a.Property, first: a.First, second: a.Second, through: a.Through ?? null, from: a.From ?? null })),
     definitions: (ws.tables.ClassDefinitions ? ws.rows('ClassDefinitions') : []).map((d) => ({ id: d.ClassDefinitionId, onProperty: d.OnProperty, intersectionOf: d.IntersectionOf, onClass: d.OnClass, someValuesFrom: d.SomeValuesFrom, own: d.IsCarried === true })),
     groups: new Set(ws.rows('PickGroups').map((g) => g.PickGroupId)),
   };

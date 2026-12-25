@@ -1439,7 +1439,32 @@
     [
       "Dwelling",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#hasAddress"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#House"
+    ],
+    [
+      "Dwelling",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#livesAt"
+    ],
+    [
+      "Dwelling",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#hasHome"
+    ],
+    [
+      "Dwelling",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#houseNumber"
+    ],
+    [
+      "Dwelling",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#onStreet"
+    ],
+    [
+      "Dwelling",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#makesHomeWith"
     ],
     [
       "Dwelling",
@@ -1469,7 +1494,32 @@
     [
       "Dwelling",
       "binds",
-      "address=hasAddress"
+      "home=House"
+    ],
+    [
+      "Dwelling",
+      "binds",
+      "livesAt=livesAt"
+    ],
+    [
+      "Dwelling",
+      "binds",
+      "hasHome=hasHome"
+    ],
+    [
+      "Dwelling",
+      "binds",
+      "number=houseNumber"
+    ],
+    [
+      "Dwelling",
+      "binds",
+      "street=onStreet"
+    ],
+    [
+      "Dwelling",
+      "binds",
+      "homeWith=makesHomeWith"
     ],
     [
       "Place",
@@ -1504,12 +1554,12 @@
     [
       "Lane",
       "requiresTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#hasAddress"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#onStreet"
     ],
     [
       "Lane",
       "binds",
-      "address=hasAddress"
+      "street=onStreet"
     ],
     [
       "LinksOnHover",
@@ -1534,7 +1584,7 @@
     [
       "DailyTrip",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#teaches"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#teachesAt"
     ],
     [
       "DailyTrip",
@@ -1544,7 +1594,7 @@
     [
       "DailyTrip",
       "binds",
-      "teachesAt=teaches"
+      "teachesAt=teachesAt"
     ],
     [
       "Ride",
@@ -1674,12 +1724,12 @@
     [
       "Act",
       "requiresTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isJuggler"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Juggles"
     ],
     [
       "Act",
       "binds",
-      "juggler=isJuggler"
+      "juggler=Juggles"
     ],
     [
       "BoxesAndArrows",

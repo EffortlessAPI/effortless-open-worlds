@@ -154,6 +154,19 @@ export function layWorldInto(ws, world) {
     });
     const list = (v) => String(v ?? '').split(/,\s*/).filter(Boolean);
     if (laidColumns.size) rows.Rules = rows.Rules.map((r) => (r.IsRequired === true && r.IsEnabled !== true && list(r.AxiomColumn).some((c) => laidColumns.has(c)) ? { ...r, IsEnabled: true } : r));
+    // A kind of fact of the platform's own that the world has no row for at all (a world saved before the platform had it: a home, 2026-12-25) is this
+    // build's row, as a class of the platform's is (above), and so is each axiom of the platform's between kinds the world then has: the world was laid
+    // whole, and without them a saved world's homes (upgrades.mjs) would name kinds of fact it does not have.
+    const have = new Set(rows.Properties.map((p) => p[t.key]));
+    let last = Math.max(0, ...rows.Properties.map((p) => Number(p.SortOrder) || 0));
+    for (const [id, ours] of mine) if (!have.has(id)) rows.Properties.push(Object.fromEntries(t.stored.map((f) => [f, f === 'SortOrder' ? ++last : ours[f] ?? null])));
+    if (rows.PropertyAxioms) {
+      const ta = ws.table('PropertyAxioms'), known = new Set(rows.Properties.map((p) => p[t.key])), axiomIds = new Set(rows.PropertyAxioms.map((a) => a[ta.key]));
+      for (const a of ws.hub.doc.PropertyAxioms?.data || []) {
+        if (a.IsCarried === true || axiomIds.has(a[ta.key]) || ![a.Property, a.First, a.Second].every((p) => p == null || known.has(p))) continue;
+        rows.PropertyAxioms.push(Object.fromEntries(ta.stored.map((f) => [f, a[f] ?? null])));
+      }
+    }
   }
   // The world's clock (the world row's CLOCK fields, which NOW() in a derived value reads) is this BUILD's when the world's row says nothing of it
   // (owner, 2026-12-20, of a Family Fair saved before the clock: no countdown, "no clock · stopped", a rider who never got off): a world saved, or a

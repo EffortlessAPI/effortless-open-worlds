@@ -323,7 +323,7 @@ test('the gear on the graph bar is a thumbnail of the usable relationships; pare
     assert.ok(props.includes('isParentOf') && props.includes('isFriendOf') && props.includes('hasGradeLevel'), 'the relationships and values that can be used');
     // what the world works out is in it too, and all of About a person
     assert.deepEqual(await page.run(`[...document.querySelectorAll('#props-pop input[data-pick^="class:"]')].map((i) => i.dataset.pick).sort()`), ['class:BigSchool', 'class:BigSchoolStudent', 'class:EmptyBuilding']);
-    assert.deepEqual(await page.run(`[...document.querySelectorAll('#props-pop input[data-pick]:not([data-pick*=":"])')].map((i) => i.dataset.pick).filter((id) => ['hasFavoriteColor', 'hasAddress', 'isJuggler'].includes(id))`), ['hasFavoriteColor', 'hasAddress', 'isJuggler'], 'all of About a person');
+    assert.deepEqual(await page.run(`[...document.querySelectorAll('#props-pop input[data-pick]:not([data-pick*=":"])')].map((i) => i.dataset.pick).filter((id) => ['hasFavoriteColor', 'isJuggler'].includes(id))`), ['hasFavoriteColor', 'isJuggler'], 'all of About a person');
     // the gear is in the graph's bar, in the top right corner, right beside the plus that adds people (owner, 2026-12-15), and its pop-up opens under it
     const place = await page.run(`(() => { const box = (id) => { const r = document.getElementById(id).getBoundingClientRect(); return { l: r.left, r: r.right, t: r.top, b: r.bottom }; };
       return { gear: box('props-open'), plus: box('join-open'), pop: box('props-pop'), inBar: !!document.getElementById('props-open').closest('#graph-bar'), w: innerWidth, h: innerHeight }; })()`);

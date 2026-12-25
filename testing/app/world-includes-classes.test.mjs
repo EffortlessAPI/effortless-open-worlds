@@ -63,11 +63,11 @@ test('the picks: a class is a pick of its own, a kind of fact that is on holds t
     world: {}, rules: [], definitions: [], picks: { links: [], groups: [] }, schema: { tables: [], fields: [] },
     classes: [{ id: 'Person', label: 'Person', in: true }, { id: 'School', label: 'School', in: false }, { id: 'Student', label: 'Student', in: false }],
     properties: [{ PropertyId: 'attends', Label: 'attends', PropertyKind: 'object', DomainClass: 'Student', RangeClass: 'School', IsOutOfOntology: true },
-      { PropertyId: 'hasAddress', Label: 'has address', PropertyKind: 'datatype', DomainClass: 'Person', IsOutOfOntology: false }],
+      { PropertyId: 'hasFavoriteColor', Label: 'has favorite color', PropertyKind: 'datatype', DomainClass: 'Person', IsOutOfOntology: false }],
   };
   const P = WorldTools.picks(view);
   assert.deepEqual(P.groups[0].kinds.map((p) => [p.id, p.on]), [['type:Person', true], ['type:School', false], ['type:Student', false]], 'the kinds of thing lead');
-  assert.deepEqual(P.byId.get('type:Person').heldBy, ['has address'], 'a kind of fact that is on holds its class');
+  assert.deepEqual(P.byId.get('type:Person').heldBy, ['has favorite color'], 'a kind of fact that is on holds its class');
   assert.deepEqual(WorldTools.pickOps(view, ['attends'], true).ops, [{ op: 'property', property: 'attends', on: true }, { op: 'uses', class: 'Student', on: true }, { op: 'uses', class: 'School', on: true }]);
   assert.deepEqual(WorldTools.pickOps(view, ['type:Person'], false).ops, [{ op: 'uses', class: 'Person', on: false }]);
 });

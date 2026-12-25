@@ -38,17 +38,16 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 | Thing | Tanımlı bir öznitelik. | _The individual's row in Things._ |
 | Is Asserted | Tanımlı bir öznitelik. | _True when a fact states it is a Person. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand._ |
 | has Favorite Color | Tanımlı bir öznitelik. | _has favorite color: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
-| has Address | Tanımlı bir öznitelik. | _has address: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
 | is Juggler | Tanımlı bir öznitelik. | _is juggler: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
 
 <details open>
 <summary>Örnek veri</summary>
 
-| Is Asserted | has Favorite Color | has Address | is Juggler |
-|---|---|---|---|
-| false | — | 14 Old Mill Rd | — |
-| false | — | 12 Old Mill Rd | — |
-| false | — | 12 Old Mill Rd | — |
+| Is Asserted | has Favorite Color | is Juggler |
+|---|---|---|
+| false | — | — |
+| false | — | — |
+| false | — | — |
 
 </details>
 
@@ -89,6 +88,25 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 | false | 3 | — |
 | false | 3 | — |
 | false | 3 | — |
+
+</details>
+
+| Terim | Açıklama | Açıklayıcı Not |
+|------|-------------|-------------------|
+| **House** | The class House: one row per individual that belongs to it. Its label and place are its ERBTables row. | — |
+| Thing | Tanımlı bir öznitelik. | _The individual's row in Things._ |
+| Is Asserted | Tanımlı bir öznitelik. | _True when a fact states it is a House. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand._ |
+| house Number | Tanımlı bir öznitelik. | _has house number: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
+| on Street | Tanımlı bir öznitelik. | _is on street: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
+
+<details open>
+<summary>Örnek veri</summary>
+
+| Is Asserted | house Number | on Street |
+|---|---|---|
+| true | 14 | Old Mill Rd |
+| true | 12 | Old Mill Rd |
+| true | 16 | Old Mill Rd |
 
 </details>
 
@@ -172,6 +190,30 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 
 | Terim | Açıklama | Açıklayıcı Not |
 |------|-------------|-------------------|
+| **has Home** | has home: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| Subject | Tanımlı bir öznitelik. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
+| Object | Tanımlı bir öznitelik. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
+
+| Terim | Açıklama | Açıklayıcı Not |
+|------|-------------|-------------------|
+| **lives At** | lives at: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| Subject | Tanımlı bir öznitelik. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
+| Object | Tanımlı bir öznitelik. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
+
+| Terim | Açıklama | Açıklayıcı Not |
+|------|-------------|-------------------|
+| **makes Home With** | makes their home with: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| Subject | Tanımlı bir öznitelik. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
+| Object | Tanımlı bir öznitelik. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
+
+| Terim | Açıklama | Açıklayıcı Not |
+|------|-------------|-------------------|
+| **is Child At Home of** | is a child at home of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| Subject | Tanımlı bir öznitelik. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
+| Object | Tanımlı bir öznitelik. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
+
+| Terim | Açıklama | Açıklayıcı Not |
+|------|-------------|-------------------|
 | **teach** | teaches: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
 | Subject | Tanımlı bir öznitelik. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
 | Object | Tanımlı bir öznitelik. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
@@ -185,6 +227,18 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 | Terim | Açıklama | Açıklayıcı Not |
 |------|-------------|-------------------|
 | **plays At** | plays at: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| Subject | Tanımlı bir öznitelik. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
+| Object | Tanımlı bir öznitelik. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
+
+| Terim | Açıklama | Açıklayıcı Not |
+|------|-------------|-------------------|
+| **teaches At** | teaches at: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| Subject | Tanımlı bir öznitelik. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
+| Object | Tanımlı bir öznitelik. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
+
+| Terim | Açıklama | Açıklayıcı Not |
+|------|-------------|-------------------|
+| **is Spouse At Home of** | is a spouse at home of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
 | Subject | Tanımlı bir öznitelik. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
 | Object | Tanımlı bir öznitelik. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
 
@@ -244,15 +298,16 @@ _ƒ, hesaplanan bir sütunu gösterir._
 | Sub Property of | Tanımlı bir öznitelik. | _The broader properties this one implies (RDFS subPropertyOf): when A has this link to B, the subproperty rule concludes that A has each of those to B. Several are separated by ', '._ |
 | Chain First | Tanımlı bir öznitelik. | _With ChainSecond, the property chain that concludes this property (OWL propertyChainAxiom): a ChainFirst link followed by a ChainSecond link._ |
 | Chain Second | Tanımlı bir öznitelik. | _The chain's second link. Set together with ChainFirst._ |
+| Chain From | Tanımlı bir öznitelik. | _With ChainFirst (and ChainSecond, or alone for a chain of one link), the class the chain is from: the chain holds only where the individual it begins at is a member of this class (OWL: the chain's first link is the class's own property of being itself, owl:hasSelf)._ |
 
 <details open>
 <summary>Örnek veri</summary>
 
-| Table Name | Description | Is Meta Table | Is Tenant Scoped | Tenant Parent Field | Sort Order | Label | Sub Class of | Disjoint With | Is Carried | Is Out of Ontology | Badge | Is User Addable | Is Symmetric | Is Transitive | Pick Group | Inverse Wording | Lineage | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Value Formula | Is a Working | Inverse of | Sub Property of | Chain First | Chain Second |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Things | Every individual of the ontology (owl:Thing). A class's table lists the individuals that belong to it. | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| Person | The class Person: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 8 | Person | — | — | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| Building | The class Building: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 9 | Building | — | — | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Table Name | Description | Is Meta Table | Is Tenant Scoped | Tenant Parent Field | Sort Order | Label | Sub Class of | Disjoint With | Is Carried | Is Out of Ontology | Badge | Is User Addable | Is Symmetric | Is Transitive | Pick Group | Inverse Wording | Lineage | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Value Formula | Is a Working | Inverse of | Sub Property of | Chain First | Chain Second | Chain From |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Things | Every individual of the ontology (owl:Thing). A class's table lists the individuals that belong to it. | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Person | The class Person: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 8 | Person | — | — | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Building | The class Building: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 9 | Building | — | — | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 
 </details>
 
@@ -287,15 +342,16 @@ _ƒ, hesaplanan bir sütunu gösterir._
 | Chain First | Tanımlı bir öznitelik. | _With ChainSecond, the property chain that concludes this property (OWL propertyChainAxiom): a ChainFirst link followed by a ChainSecond link._ |
 | Chain Second | Tanımlı bir öznitelik. | _The chain's second link. Set together with ChainFirst._ |
 | Disjoint With | Tanımlı bir öznitelik. | _Properties that never both hold between the same two things (OWL propertyDisjointWith). Several are separated by ', '._ |
+| Chain From | Tanımlı bir öznitelik. | _With ChainFirst (and ChainSecond, or alone for a chain of one link), the class the chain is from: the chain holds only where the individual it begins at is a member of this class (OWL: the chain's first link is the class's own property of being itself, owl:hasSelf)._ |
 
 <details open>
 <summary>Örnek veri</summary>
 
-| Field Name | Field Type | Datatype | Is Primary Key | Description | Label | Is User Addable | Is Symmetric | Is Transitive | Is Out of Ontology | Is Carried | Pick Group | Inverse Wording | Lineage | Sort Order | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Value Formula | Is a Working | Inverse of | Sub Property of | Chain First | Chain Second | Disjoint With |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| ThingId | raw | string | true | Key of the thing; also its local name in the model namespace. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| Label | raw | string | false | The name the page shows. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| SortOrder | raw | integer | false | Position in the cast. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Field Name | Field Type | Datatype | Is Primary Key | Description | Label | Is User Addable | Is Symmetric | Is Transitive | Is Out of Ontology | Is Carried | Pick Group | Inverse Wording | Lineage | Sort Order | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Value Formula | Is a Working | Inverse of | Sub Property of | Chain First | Chain Second | Disjoint With | Chain From |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ThingId | raw | string | true | Key of the thing; also its local name in the model namespace. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Label | raw | string | false | The name the page shows. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| SortOrder | raw | integer | false | Position in the cast. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 
 </details>
 
@@ -306,6 +362,7 @@ _ƒ, hesaplanan bir sütunu gösterir._
 - Her **building** kaydı tam olarak bir **thing** kaydına referans verir
 - Her **school** kaydı tam olarak bir **thing** kaydına referans verir
 - Her **student** kaydı tam olarak bir **thing** kaydına referans verir
+- Her **house** kaydı tam olarak bir **thing** kaydına referans verir
 - Her **teacher** kaydı tam olarak bir **thing** kaydına referans verir
 - Her **bandstand** kaydı tam olarak bir **thing** kaydına referans verir
 - Her **is parent of** kaydı tam olarak bir **person** kaydına referans verir
@@ -316,12 +373,20 @@ _ƒ, hesaplanan bir sütunu gösterir._
 - Her **attend** kaydı tam olarak bir **student** kaydına referans verir
 - Her **attend** kaydı tam olarak bir **school** kaydına referans verir
 - Her **is grandparent of** kaydı tam olarak bir **thing** kaydına referans verir
-- Her **is ancestor of** kaydı tam olarak bir **thing** kaydına referans verir
+- Her **is ancestor of** kaydı tam olarak bir **person** kaydına referans verir
 - Her **is sibling of** kaydı tam olarak bir **person** kaydına referans verir
 - Her **is sibling of** kaydı tam olarak bir **thing** kaydına referans verir
+- Her **has home** kaydı tam olarak bir **person** kaydına referans verir
+- Her **has home** kaydı tam olarak bir **house** kaydına referans verir
+- Her **lives at** kaydı tam olarak bir **thing** kaydına referans verir
+- Her **lives at** kaydı tam olarak bir **house** kaydına referans verir
+- Her **makes home with** kaydı tam olarak bir **thing** kaydına referans verir
+- Her **is child at home of** kaydı tam olarak bir **thing** kaydına referans verir
 - Her **teach** kaydı tam olarak bir **thing** kaydına referans verir
 - Her **is classmate of** kaydı tam olarak bir **thing** kaydına referans verir
 - Her **plays at** kaydı tam olarak bir **thing** kaydına referans verir
+- Her **teaches at** kaydı tam olarak bir **thing** kaydına referans verir
+- Her **is spouse at home of** kaydı tam olarak bir **thing** kaydına referans verir
 - Her **ERB table** kaydı bir **ERB table** kaydına referans verebilir
 - Her **ERB table** kaydı bir **portrait** kaydına referans verebilir
 - Her **ERB field** kaydı bir **ERB table** kaydına referans verebilir
@@ -344,6 +409,8 @@ bir mantıksal değere dayanır (aşağıdaki Tanımsal Kurallar bölümünde DR
 - “school” kaydı, “asserted” olup olmadığı bilgisini kaydetmek **zorundadır**.
 - “student” kaydı, tam olarak bir “thing” kaydına referans vermek **zorundadır**.
 - “student” kaydı, “asserted” olup olmadığı bilgisini kaydetmek **zorundadır**.
+- “house” kaydı, tam olarak bir “thing” kaydına referans vermek **zorundadır**.
+- “house” kaydı, “asserted” olup olmadığı bilgisini kaydetmek **zorundadır**.
 - “teacher” kaydı, tam olarak bir “thing” kaydına referans vermek **zorundadır**.
 - “teacher” kaydı, “asserted” olup olmadığı bilgisini kaydetmek **zorundadır**.
 - “bandstand” kaydı, tam olarak bir “thing” kaydına referans vermek **zorundadır**.
@@ -360,16 +427,28 @@ bir mantıksal değere dayanır (aşağıdaki Tanımsal Kurallar bölümünde DR
 - “attend” kaydı, “object” alanı aracılığıyla tam olarak bir “school” kaydına referans vermek **zorundadır**.
 - “is grandparent of” kaydı, “subject” alanı aracılığıyla tam olarak bir “thing” kaydına referans vermek **zorundadır**.
 - “is grandparent of” kaydı, “object” alanı aracılığıyla tam olarak bir “thing” kaydına referans vermek **zorundadır**.
-- “is ancestor of” kaydı, “subject” alanı aracılığıyla tam olarak bir “thing” kaydına referans vermek **zorundadır**.
-- “is ancestor of” kaydı, “object” alanı aracılığıyla tam olarak bir “thing” kaydına referans vermek **zorundadır**.
+- “is ancestor of” kaydı, “subject” alanı aracılığıyla tam olarak bir “person” kaydına referans vermek **zorundadır**.
+- “is ancestor of” kaydı, “object” alanı aracılığıyla tam olarak bir “person” kaydına referans vermek **zorundadır**.
 - “is sibling of” kaydı, “subject” alanı aracılığıyla tam olarak bir “person” kaydına referans vermek **zorundadır**.
 - “is sibling of” kaydı, “object” alanı aracılığıyla tam olarak bir “thing” kaydına referans vermek **zorundadır**.
+- “has home” kaydı, “subject” alanı aracılığıyla tam olarak bir “person” kaydına referans vermek **zorundadır**.
+- “has home” kaydı, “object” alanı aracılığıyla tam olarak bir “house” kaydına referans vermek **zorundadır**.
+- “lives at” kaydı, “subject” alanı aracılığıyla tam olarak bir “thing” kaydına referans vermek **zorundadır**.
+- “lives at” kaydı, “object” alanı aracılığıyla tam olarak bir “house” kaydına referans vermek **zorundadır**.
+- “makes home with” kaydı, “subject” alanı aracılığıyla tam olarak bir “thing” kaydına referans vermek **zorundadır**.
+- “makes home with” kaydı, “object” alanı aracılığıyla tam olarak bir “thing” kaydına referans vermek **zorundadır**.
+- “is child at home of” kaydı, “subject” alanı aracılığıyla tam olarak bir “thing” kaydına referans vermek **zorundadır**.
+- “is child at home of” kaydı, “object” alanı aracılığıyla tam olarak bir “thing” kaydına referans vermek **zorundadır**.
 - “teach” kaydı, “subject” alanı aracılığıyla tam olarak bir “thing” kaydına referans vermek **zorundadır**.
 - “teach” kaydı, “object” alanı aracılığıyla tam olarak bir “thing” kaydına referans vermek **zorundadır**.
 - “is classmate of” kaydı, “subject” alanı aracılığıyla tam olarak bir “thing” kaydına referans vermek **zorundadır**.
 - “is classmate of” kaydı, “object” alanı aracılığıyla tam olarak bir “thing” kaydına referans vermek **zorundadır**.
 - “plays at” kaydı, “subject” alanı aracılığıyla tam olarak bir “thing” kaydına referans vermek **zorundadır**.
 - “plays at” kaydı, “object” alanı aracılığıyla tam olarak bir “thing” kaydına referans vermek **zorundadır**.
+- “teaches at” kaydı, “subject” alanı aracılığıyla tam olarak bir “thing” kaydına referans vermek **zorundadır**.
+- “teaches at” kaydı, “object” alanı aracılığıyla tam olarak bir “thing” kaydına referans vermek **zorundadır**.
+- “is spouse at home of” kaydı, “subject” alanı aracılığıyla tam olarak bir “thing” kaydına referans vermek **zorundadır**.
+- “is spouse at home of” kaydı, “object” alanı aracılığıyla tam olarak bir “thing” kaydına referans vermek **zorundadır**.
 - “portrait” kaydı, “display name” alanı, “page” alanı, “image” alanı ve “sort order” alanı dolu olmak **zorundadır**.
 
 ## 4 Tanımsal Kurallar

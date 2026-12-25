@@ -64,8 +64,7 @@ const termOf = (widget, role) => {
 
 
   function layout() {
-    // A child whose parents live apart may be at either house: each has a place for them (a guest where they do not live by default),
-    // and which house they are at is chosen at random whenever the street is laid out and at every new day.
+    // The world's homes, in its order, and the empty lot after them (Dwelling): somebody who lives at two is drawn at the first.
     const arranged = Dwelling.arrange(), houses = arranged.houses;
     let x = arranged.x;
     // To the right of the houses, a playground of the street's own (the school's are at the schools): the friends who go to a school come here after it, and play.
@@ -116,8 +115,12 @@ const termOf = (widget, role) => {
   const { dwelling: Dwelling, gathering: Gathering, place: Place, sign: Sign, ride: Ride, trip: Trip, unknowns: Unknowns, links: Links, quarrel: Quarrel } = byId;
   const S = { svg, layers, defs, people, w: byId, say, term: termOf,
     showCard: (...a) => showCard(...a), redraw: () => { layout(); drawStatic(); syncPeople(); notes(); syncPicked(); },
-    placeAt: (...a) => placeAt(...a), houseAt: (...a) => houseAt(...a), partnerAt: (...a) => partnerAt(...a), personAt: (...a) => personAt(...a),
-    linkMenu: (...a) => linkMenu(...a), moveStudent: (...a) => moveStudent(...a), marryTo: (...a) => marryTo(...a), placeIdOf: (...a) => placeIdOf(...a) };
+    placeAt: (...a) => placeAt(...a), houseAt: (...a) => houseAt(...a), lotAt: (...a) => lotAt(...a), personAt: (...a) => personAt(...a),
+    linkMenu: (...a) => linkMenu(...a), homeMenu: (...a) => homeMenu(...a), newHome: (...a) => newHome(...a), moveStudent: (...a) => moveStudent(...a), placeIdOf: (...a) => placeIdOf(...a),
+    words: (...a) => words(...a), ruleWords: (...a) => ruleWords(...a), labelOf: (...a) => labelOf(...a), homeChips: (...a) => homeChips(...a),
+    // a kind of fact's and a class's own words, as the world names them (its Properties and classes, or a defined class's Label)
+    propertyWords: (id) => lastView?.properties?.find((x) => x.PropertyId === id)?.Label ?? id,
+    classWords: (id) => lastView?.classes?.find((c) => c.id === id)?.label ?? lastView?.definitions?.find((d) => d.ClassDefinitionId === id)?.Label ?? id };
   Object.defineProperties(S, { plan: { get: () => plan, enumerable: true }, L: { get: () => L, enumerable: true }, u: { get: () => u, enumerable: true } });
   for (const w of WIDGETS) w.install(S);
   const where = (id, at) => Trip.where(id, at), busAt = (b, at) => Ride.busAt(b, at), playAt = (...a) => Place.playAt(...a);
@@ -194,28 +197,22 @@ const termOf = (widget, role) => {
         people.set(q.id, p);
       }
       for (const w of WIDGETS) w.syncActor?.(q, p);
-      p.g.querySelector(':scope > title').textContent = `${q.label}: ${[...(plan.why[q.id] || []), p.colorSaid].filter(Boolean).join('; ')}`;
+      const home = plan.households[plan.homeOf[q.id]];
+      p.g.querySelector(':scope > title').textContent = `${q.label}: ${[...(home ? homeChips(q.id, home.house) : [words('street-lot-title')]), p.colorSaid].filter(Boolean).join('; ')}`;
     }
   }
-  // Dragging, in two ways. Anybody dragged onto a school or any other building attends it from then on, and what is big is worked out
-  // again at once (the world's own rows say so, on the engine picked in the header). Who lives in which house is who is married: a spouse
-  // who is at home is dragged out of the house and the marriage is gone (the world's own row, so every tab says it); somebody who has no
-  // spouse is dragged onto a house and is married to the one who lives there with no spouse. A drop anywhere else puts them back.
+  // Dragging. Anybody dragged onto a school or any other building attends it from then on, and what is big is worked out again at once (the world's own
+  // rows say so, on the engine picked in the header). Dragged onto another house, they are asked there what is true: that it is their home, or that they are
+  // the spouse of somebody who lives there (the world then says where everybody lives, and what contradicts itself). Dragged out of their house, they are
+  // asked which of the facts that put them there is no longer so. Dragged onto the empty lot, they have a new home there, with the world's next number.
+  // A drop anywhere else sets them aside. The page tests nothing of its own: what follows is the world's.
   let drag = null, lastView = null;
   const toSvg = (e) => { const m = svg.getScreenCTM().inverse(), pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; const r = pt.matrixTransform(m); return { x: r.x, y: r.y }; };
   const under = (e, selector) => document.elementsFromPoint(e.clientX, e.clientY).map((el) => el.closest?.(selector)).find(Boolean) || null;
   const placeIdOf = (el) => el.dataset.school || el.dataset.building;
   const placeAt = (e) => { const el = under(e, '.school, .building'); return el ? placeIdOf(el) : null; };
   const houseAt = (e) => { const h = under(e, '.house'); return h ? Number(h.dataset.house) : null; };
-  const spousesHere = (id) => (plan.spouseOf[id] || []).filter((sp) => L.home.get(sp) && L.home.get(sp).i === L.home.get(id)?.i);
-  // Who somebody dropped on a house would be married to: a grown-up of that house with no spouse, who is no parent or child of theirs.
-  const partnerAt = (id, house) => {
-    if (house === null || !plan || !plan.households[house]) return null;
-    const members = plan.households[house].members;
-    const related = (a, b) => (plan.parents[a] || []).includes(b) || (plan.parents[b] || []).includes(a);
-    return members.find((m) => m !== id && !(plan.spouseOf[m] || []).length && !related(id, m) && !(plan.parents[m] || []).some((q) => members.includes(q))) ?? null;
-  };
-  const canMarry = (id, house) => house !== null && house !== drag.home && !(plan.spouseOf[id] || []).length && partnerAt(id, house) !== null;
+  const lotAt = (e) => !!under(e, '.lot');
   const aside = new Map();       // somebody set aside by hand: id -> { x, y, mode } (held while their mode stays the mode they were in)
   function startDrag(id, e) {
     if (e.button !== 0 || drag || !L || !plan) return;
@@ -233,8 +230,9 @@ const termOf = (widget, role) => {
     drag.pos = toSvg(e);
     const place = placeAt(e), house = houseAt(e);
     for (const el of svg.querySelectorAll('.school, .building')) el.classList.toggle('drop', !!place && placeIdOf(el) === place && place !== drag.from);
-    // A house that would take them in as a spouse lights up.
-    for (const el of svg.querySelectorAll('.house')) el.classList.toggle('drop', !place && house !== null && Number(el.dataset.house) === house && canMarry(drag.id, house));
+    // Another house lights up (what is true there is asked on the drop), and so does the empty lot.
+    for (const el of svg.querySelectorAll('.house')) el.classList.toggle('drop', !place && house !== null && Number(el.dataset.house) === house && house !== drag.home);
+    for (const el of svg.querySelectorAll('.lot')) el.classList.toggle('drop', !place && lotAt(e));
   });
   const endDrag = async (e) => {
     if (!drag || e.pointerId !== drag.pointer) return;
@@ -256,8 +254,7 @@ const termOf = (widget, role) => {
       drag = null; p?.g.classList.remove('dragging');
       return linkMenu(id, onto, e);
     }
-    const place = dropped ? placeAt(e) : null, house = dropped ? houseAt(e) : null;
-    const marry = dropped && !place && canMarry(id, house) ? partnerAt(id, house) : null;
+    const place = dropped ? placeAt(e) : null, house = dropped ? houseAt(e) : null, lot = dropped && !place && lotAt(e);
     for (const el of svg.querySelectorAll('.drop')) el.classList.remove('drop');
     svg.classList.remove('dragging');
     try { svg.releasePointerCapture(e.pointerId); } catch { /* already let go */ }
@@ -269,15 +266,15 @@ const termOf = (widget, role) => {
       try { await moveStudent(id, from, place); } catch (err) { console.error(err); say(err.message); } finally { done(); }
       return;
     }
-    // Not onto a building: out of the house (a spouse who is at home, dropped anywhere but their own house), or onto the house of
-    // somebody they can be married to.
-    const leaving = dropped && mode === 'home' && spousesHere(id).length > 0 && house !== home;
-    // Dropped on bare ground, where it changes nothing in the world: they are SET ASIDE there (owner, 2026-12-13: "we need to be able to move them out of the way if they are
-    // blocking something. It can forget when they go away"): they stay where they were put for as long as they are doing what they were doing, and the street forgets it when they go.
-    if (dropped && !leaving && marry === null) aside.set(id, { x: drag.pos.x, y: drag.pos.y - 6, mode });
-    if (!leaving && marry === null) return putBack();
-    p.hold = true;                         // stays where it was dropped until the world has answered
-    try { await (leaving ? separate(id) : marryTo(id, marry)); } catch (err) { console.error(err); say(err.message); } finally { done(); }
+    if (lot) { p.hold = true; try { await newHome(id); } catch (err) { console.error(err); say(err.message); } finally { done(); } return; }
+    if (dropped && house !== null && house !== home) { putBack(); return homeMenu(id, house, e); }
+    // Out of the house they are at home in, onto bare ground: what the world states that puts them there is offered to take back (their home, a spouse there);
+    // with nothing such, or "just stand here", they are SET ASIDE there (owner, 2026-12-13: "we need to be able to move them out of the way if they are
+    // blocking something. It can forget when they go away"): they stay where they were put for as long as they are doing what they were doing.
+    const spot = { x: drag.pos.x, y: drag.pos.y - 6, mode };
+    if (dropped && mode === 'home' && house !== home && leaveChoices(id).length) { putBack(); return leaveMenu(id, spot, e); }
+    if (dropped) aside.set(id, spot);
+    return putBack();
   };
   svg.addEventListener('pointerup', endDrag);
   // Picking somebody or something, as on the world's graph (owner, 2026-12-18: "click on things in the Street view and have that become the selected node (toggle
@@ -299,18 +296,18 @@ const termOf = (widget, role) => {
     if (whyKey?.startsWith('school:')) {
       const sc = plan?.schools?.find((x) => x.id === whyKey.slice(7));
       if (!sc) return null;
-      const n = sc.students.length, big = !!sc.big, w = world();
-      const lead = `This school is ${big ? 'big' : 'small'} because it has ${n} student${n === 1 ? '' : 's'}` + (sc.minSize != null ? (big ? `, and the world says a school with at least ${sc.minSize} is big.` : `, and the world says a school needs at least ${sc.minSize} to be big.`) : '.');
+      const n = sc.students.length, big = !!sc.big, w = world(), students = studentsWords(n);
+      const lead = words(`street-school-lead-${big ? 'big' : 'small'}${sc.minSize != null ? '' : '-nomin'}`, { students, min: sc.minSize });
       const size = sc.minSize != null && w && w.row.BigSchoolMinSize !== undefined
         ? `<div class="why-size"><span>${esc(words('street-bigsize-before'))}</span><button type="button" data-why-step="-1" aria-label="${esc(words('street-bigsize-fewer'))}"${Number(w.row.BigSchoolMinSize) <= 1 ? ' disabled' : ''}>-</button><b>${Number(w.row.BigSchoolMinSize)}</b><button type="button" data-why-step="1" aria-label="${esc(words('street-bigsize-more'))}"${Number(w.row.BigSchoolMinSize) >= 9 ? ' disabled' : ''}>+</button><span>${esc(words('street-bigsize-after'))}</span></div>` : '';
-      return { head: `${sc.label}: ${big ? 'BIG school' : 'small school'}`, lead: lead + (big ? ' A bus takes its children there and back.' : ''), facts: [`${n} student${n === 1 ? '' : 's'}`, ...(sc.minSize != null ? [`big from ${sc.minSize}`] : []), big ? 'big school' : 'small school'], rows: [], extra: size };
+      return { head: words(`street-school-head-${big ? 'big' : 'small'}`, { school: sc.label }), lead, facts: [students, ...(sc.minSize != null ? [words('street-school-big-from', { min: sc.minSize })] : []), words(`street-school-${big ? 'big' : 'small'}`)], rows: [], extra: size };
     }
     if (!whyEl?.dataset.why) return null;
     return { ...JSON.parse(whyEl.dataset.why), extra: '' };
   }
   // A person in a popup: their picture (or their first letter on their colour), their name and what is true of them.
   const whoHtml = (r, head) => {
-    const chips = (r.chips || []).filter((c) => c !== `says ${head}`);          // the address is the popup's own head
+    const chips = r.chips || [];
     const q = plan?.people.find((x) => x.id === r.id); if (!q) return '';
     const av = q.image ? `<img class="why-av" src="${esc(q.image)}" alt="">` : `<span class="why-av" style="background:${esc(q.color || '#8aa0b4')}">${esc(String(q.label).slice(0, 1))}</span>`;
     return `<div class="why-who">${av}<div><b>${esc(q.label)}</b>${chips.length ? `<div class="why-chips">${chips.map((c) => `<i>${esc(c)}</i>`).join('')}</div>` : ''}</div></div>`;
@@ -387,16 +384,48 @@ const termOf = (widget, role) => {
     await refresh();
     if (window.parent !== window) window.parent.postMessage({ type: 'erb-changed', reload: true }, location.origin);       // the world's graph beside this page draws again at once
   }
-  // The marriages of somebody who is at home with a spouse are taken away: they live in a house of their own from then on.
   // A link is a fact of the world: taking it away is the fact stated from either end taken back, and making one is the fact stated.
   const statedLinks = (property) => lastView.links.filter((l) => l.property === property && l.stated);
-  async function separate(id) {
-    const here = new Set(spousesHere(id));
-    const ops = statedLinks(termOf('Dwelling', 'partner')).filter((l) => (l.subject === id && here.has(l.object)) || (l.object === id && here.has(l.subject))).map((l) => ({ op: 'unstate', subject: l.subject, property: l.property, object: l.object }));
-    if (ops.length) await postEdits(ops);
+  const unstateOf = (l) => ({ op: 'unstate', subject: l.subject, property: l.property, object: l.object });
+  // The homes somebody states (has home), each taken back when they move: a new home, or another house said to be theirs.
+  const statedHomes = (id) => statedLinks(termOf('Dwelling', 'hasHome')).filter((l) => l.subject === id);
+  const houseLabel = (i) => plan.households[i]?.address || plan.households[i]?.label || '';
+  // A menu of what could be true, at the drop: each choice is the facts it states or takes back (one change of the world); Cancel changes nothing.
+  function choiceMenu(title, choices, at) {
+    const box = $('link-menu'), scene = box.parentElement.getBoundingClientRect();
+    linking = { choices };
+    box.innerHTML = `<b>${esc(title)}</b>${choices.map((c, i) => `<button type="button" data-choice="${i}">${esc(c.label)}</button>`).join('')}<button type="button" class="linkish" data-link-cancel>${esc(words('link-cancel'))}</button>`;
+    box.hidden = false;
+    box.style.left = `${Math.max(6, Math.min(scene.width - box.offsetWidth - 6, at.clientX - scene.left - 20))}px`;
+    box.style.top = `${Math.max(6, Math.min(scene.height - box.offsetHeight - 6, at.clientY - scene.top + 8))}px`;
   }
-  async function marryTo(id, partner) {
-    await postEdits([{ op: 'state', subject: partner, property: termOf('Dwelling', 'partner'), object: id }]);
+  // Onto another house: that it is their home (and no longer the one they state), or that they are the spouse of somebody who lives there.
+  function homeMenu(id, house, at) {
+    const h = plan.households[house];
+    if (!h) return;
+    const hasHome = termOf('Dwelling', 'hasHome'), partner = termOf('Dwelling', 'partner'), who = labelOf(id), where = houseLabel(house);
+    const choices = [{ label: words('street-drop-moves-in', { who, house: where }), ops: [...statedHomes(id).filter((l) => l.object !== h.house).map(unstateOf), { op: 'state', subject: id, property: hasHome, object: h.house }] },
+      ...h.members.filter((m) => m !== id).map((m) => ({ label: words('street-drop-marries', { who, other: labelOf(m) }), ops: [{ op: 'state', subject: id, property: partner, object: m }] }))];
+    choiceMenu(words('street-drop-house-title', { who, house: where }), choices, at);
+  }
+  // Out of their house: the facts the world states that put them there (their home; a spouse who lives there), each to take back, or just standing aside.
+  function leaveChoices(id) {
+    const i = L.home.get(id)?.i, h = plan.households[i];
+    if (!h || L.home.get(id)?.lot) return [];
+    const who = labelOf(id), partner = termOf('Dwelling', 'partner');
+    return [...statedHomes(id).filter((l) => l.object === h.house).map((l) => ({ label: words('street-drop-moves-out', { who, house: houseLabel(i) }), ops: [unstateOf(l)] })),
+      ...statedLinks(partner).filter((l) => (l.subject === id && h.members.includes(l.object)) || (l.object === id && h.members.includes(l.subject)))
+        .map((l) => ({ label: words('street-drop-separates', { who, other: labelOf(l.subject === id ? l.object : l.subject) }), ops: [unstateOf(l)] }))];
+  }
+  function leaveMenu(id, spot, at) {
+    const i = L.home.get(id)?.i;
+    choiceMenu(words('street-drop-out-title', { who: labelOf(id), house: houseLabel(i) }), [...leaveChoices(id), { label: words('street-drop-aside'), aside: () => aside.set(id, spot), ops: [] }], at);
+  }
+  // Onto the empty lot: a new home, with the number the world gives the next house, on the main street (the street of the first home that names one:
+  // owner, 2026-12-19, the main road is "the main street name"), and no longer the home they state.
+  async function newHome(id) {
+    const street = plan.households.find((h) => h.street)?.street || words('street-main-default');
+    await postEdits([...statedHomes(id).map(unstateOf), { op: 'home', of: id, street }]);
   }
   async function moveStudent(id, from, to) {
     // They attend the place they were dropped on, and no other: every other place of theirs goes (a place that is no school yet counts too,
@@ -423,26 +452,25 @@ const termOf = (widget, role) => {
   // What the street shows, in words, under it: the shared notes (widgets/notes.js), with the street's own two sections.
   function notes() {
     Unknowns.list();
-    const name = (id) => plan.people.find((p) => p.id === id).label;
-    // Every school and building, with how many go there: a school by its students (and whether it sends a bus), a place somebody
-    // attends that nothing says is a school, and the empty buildings: individuals nothing is known about.
-    const aOrAn = (word) => (/^[aeiou]/i.test(word) ? 'An' : 'A');       // the article agrees with the word that follows
-    const count = (n) => `${n} student${n === 1 ? '' : 's'}`;
-    const names = (ids) => ids.map((m) => esc(plan.people.find((p) => p.id === m)?.label ?? m)).join(', ');
+    const names = (ids) => ids.map((m) => esc(labelOf(m))).join(', ');
+    const homeLine = (h) => ({ label: h.address || h.label, lights: [...h.members, ...h.guests], tag: h.number ?? null,
+      said: [...h.members, ...h.guests].map((m) => `${esc(labelOf(m))}: ${esc(homeChips(m, h.house).join(' · '))}`).join(' · ') || esc(words('street-house-empty')) });
     notesInto(document.querySelector('main'), lastView, { words, sections: [
-      { title: 'Who lives where', id: 'lives', empty: 'Nobody lives on this street yet.',
-        lines: plan.households.map((h) => ({ label: h.label, lights: h.members, tag: h.address || null, said: h.members.map((m) => `${esc(name(m))}: ${esc((plan.why[m] || [''])[0])}`).join(' · ') })) },
-      { title: 'Schools and buildings', id: 'schools', empty: 'There is no school or building in the world yet: a place becomes a school when somebody attends it, once the rule that concludes it is on.',
+      { title: words('street-notes-lives-title'), id: 'lives', empty: words('street-notes-lives-empty'),
+        lines: [...plan.households.map(homeLine), ...(plan.nowhere.length ? [{ label: words('street-lot-title'), lights: plan.nowhere, tag: null, said: names(plan.nowhere) }] : [])] },
+      { title: words('street-notes-schools-title'), id: 'schools', empty: words('street-notes-schools-empty'),
         lines: [
           ...plan.schools.map((s) => ({ label: s.label, lights: s.students,
-            tag: !plan.toSchool ? 'nobody goes' : !s.students.length ? 'empty building' : s.bus ? 'bus' : 'on foot', tagClass: !plan.toSchool ? 'empty' : s.students.length ? (s.bus ? '' : 'walk') : 'empty',
-            said: !plan.toSchool ? 'Going to school is switched off in the street\'s settings: everybody stays home today.' : !s.students.length ? 'A school, and nobody goes here yet: 0 students.'
-              : `${count(s.students.length)}: ${names(s.students)}. ${s.bus ? `A big school${s.minSize != null ? ` (${esc(s.minSize)} students or more)` : ''}: a bus takes them there and back.` : `${s.students.length === 1 ? 'Walks' : 'They walk'} there and back${s.minSize != null ? ` (it takes ${esc(s.minSize)} for a bus)` : ''}.`}` })),
-          ...plan.unknown.map((p) => ({ label: p.label, lights: p.students, tag: 'building', said: `${count(p.students.length)} attend${p.students.length === 1 ? 's' : ''} it (${names(p.students)}), but nothing says it is a school yet, so nobody walks there.` })),
-          ...plan.structures.filter((b) => b.kind === 'building' && b.types.length).map((p) => ({ label: p.label, tag: p.types.join(', '), said: `${aOrAn(p.types[0])} ${esc(p.types[0])}${p.types.slice(1).map((t) => ` and ${aOrAn(t).toLowerCase()} ${esc(t)}`).join('')}, drawn as a building: the world says it is one.` })),
+            tag: words(!plan.toSchool ? 'street-tag-nobody-goes' : !s.students.length ? 'street-tag-empty' : s.bus ? 'street-tag-bus' : 'street-tag-walk'), tagClass: !plan.toSchool ? 'empty' : s.students.length ? (s.bus ? '' : 'walk') : 'empty',
+            said: !plan.toSchool ? esc(words('street-notes-school-off')) : !s.students.length ? esc(words('street-notes-school-none'))
+              : esc(words(s.bus ? 'street-notes-school-bus' : 'street-notes-school-walk', { students: studentsWords(s.students.length), names: s.students.map(labelOf).join(', ') }) + (s.minSize != null ? words('street-notes-school-min', { min: s.minSize }) : '')) })),
+          ...plan.unknown.map((p) => ({ label: p.label, lights: p.students, tag: words('street-tag-building'), said: esc(words('street-notes-attended', { students: studentsWords(p.students.length), names: p.students.map(labelOf).join(', ') })) })),
+          ...plan.structures.filter((b) => b.kind === 'building' && b.types.length).map((p) => ({ label: p.label, tag: p.types.join(', '), said: esc(words('street-notes-building-kind', { kinds: p.types.join(', ') })) })),
         ] },
     ] });
   }
+  // "1 student", "3 students": the world's words for a count of students.
+  const studentsWords = (n) => words(n === 1 ? 'street-notes-students-one' : 'street-notes-students', { count: n });
 
   function frame(now) {
     const dt = Math.min(0.1, (now - last) / 1000 || 0);
@@ -455,8 +483,7 @@ const termOf = (widget, role) => {
       u = uOfHour(d.getUTCHours() + d.getUTCMinutes() / 60 + d.getUTCSeconds() / 3600);
     } else if (playing && !paused && plan) {
       u = advance(u, dt, speed);
-      // A new day: the children whose parents live apart are at one house or the other again, by chance.
-      if (u >= 1) { u -= 1; day++; if (L && Object.keys(plan.shared).length) { layout(); drawStatic(); } }
+      if (u >= 1) { u -= 1; day++; }
     }
     if (plan && L) render(dt);
     requestAnimationFrame(frame);
@@ -511,14 +538,15 @@ const termOf = (widget, role) => {
         if (win) goal = phase === 2 ? win : phase === 1 ? along([...path.slice(0, 4), win], (u - t1) / TRANSIT) : along([win, ...path.slice(0, 4).reverse(), path[0]], (u - t3) / TRANSIT);
       }
       if (t.mode === 'park') goal = playAt(L.players.get(id).slot, performance.now() / 1000, L.park.x0, 252, L.park.k);
-      if (t.mode === 'home') { goal = p.inside ? nest : door; if (!p.inside && near(p.cur, door)) p.inside = true; }
+      if (house.lot) { if (t.mode === 'home') goal = nest; p.inside = false; }          // (on the empty lot they stand on the grass: there is no door to go in by)
+      else if (t.mode === 'home') { goal = p.inside ? nest : door; if (!p.inside && near(p.cur, door)) p.inside = true; }
       else if (p.inside) { goal = door; if (near(p.cur, door)) p.inside = false; }
       if (aside.has(id) && aside.get(id).mode !== t.mode) aside.delete(id);          // they have gone: the street forgets where they were put
       if (drag?.id === id) p.cur = { x: drag.pos.x, y: drag.pos.y - 6 };            // carried by the pointer
       else if (aside.has(id)) { p.cur = { x: aside.get(id).x, y: aside.get(id).y }; p.inside = false; }       // where they were put, out of the way
       else if (!p.hold) { p.cur.x += (goal.x - p.cur.x) * alpha; p.cur.y += (goal.y - p.cur.y) * alpha; }
       // How big they are comes from how far out of the house they are: small inside, full size on the lawn.
-      const grown = drag?.id === id || sch || t.mode === 'park' || t.mode === 'juggle' ? 1 : Math.max(0, Math.min(1, (p.cur.y - nest.y) / (LAWN_Y - nest.y)));
+      const grown = drag?.id === id || sch || house.lot || t.mode === 'park' || t.mode === 'juggle' ? 1 : Math.max(0, Math.min(1, (p.cur.y - nest.y) / (LAWN_Y - nest.y)));
       // Behind a school's wall (in it, and not yet out at the side) they show only at its windows and door.
       let clipId = null;
       for (const s2 of [...L.schools, ...L.buildings]) if (p.cur.x >= s2.x && p.cur.x <= s2.x + s2.w && p.cur.y < 246 + DY && p.cur.y > (s2.kind === 'building' ? 196 : s2.big ? 122 : 186) + DY) { clipId = s2.clipId; break; }
@@ -577,7 +605,7 @@ const termOf = (widget, role) => {
     const next = window.StreetPlan.plan(view, { off, bindings: BINDINGS }), key = JSON.stringify(next);
     if (key === seen) { if (toolsChanged) { renderSettings(); renderWorldTools(); } return; }
     seen = key; plan = next;
-    $('hint').textContent = plan.unknown.length ? `${plan.unknown.map((p) => p.label).join(' and ')} ${plan.unknown.length === 1 ? 'is' : 'are'} attended, but nothing says ${plan.unknown.length === 1 ? 'it is a school' : 'they are schools'} yet: a rule concludes that (the Domain and range rule). Until then nobody walks there.` : '';
+    $('hint').textContent = plan.unknown.length ? words(plan.unknown.length === 1 ? 'street-hint-unattended-one' : 'street-hint-unattended', { places: plan.unknown.map((p) => p.label).join(', ') }) : '';
     layout(); drawStatic(); syncPeople(); notes(); syncPicked();
     renderSettings(); renderWorldTools();
     say('');
@@ -730,6 +758,20 @@ const termOf = (widget, role) => {
   // links them. What each offers is read from the world's answer by WorldTools; each change is one request to the world (postEdits), an unsaved change like any other.
   const put = (el, html) => { if (el.__html !== html) { el.__html = html; el.innerHTML = html; } };       // drawn again only when it says something else (a look every few seconds must not undo a hover)
   const labelOf = (id) => plan?.people.find((q) => q.id === id)?.label ?? lastView?.individuals.find((i) => i.id === id)?.label ?? id;
+  // The rules a conclusion came from, in the world's words (the Rules rows' labels).
+  const ruleWords = (ids) => (ids || []).map((r) => lastView?.rules?.find((x) => x.RuleId === (r?.id ?? r))?.Label ?? r?.label ?? r).join(', ');
+  // What the world says of why somebody lives at a home (plan.homeFacts), in the world's words: their home stated, or worked out by which rules; whom they make
+  // their home with; the other homes they live at. Nothing here is a reason of the page's own.
+  const homeChips = (id, house) => {
+    const f = plan?.homeFacts?.[id];
+    if (!f) return [];
+    const at = f.at.find((a) => a.house === house), homeWith = termOf('Dwelling', 'homeWith');
+    const withWords = lastView?.properties?.find((x) => x.PropertyId === homeWith)?.Label ?? homeWith;
+    const name = (h) => plan.households.find((x) => x.house === h)?.address || labelOf(h);
+    return [...(at ? [at.stated ? words('street-home-stated') : words('street-home-concluded', { rules: ruleWords(at.rules) })] : []),
+      ...f.with.map((w) => `${w.words || withWords} ${labelOf(w.other)}`),
+      ...f.at.filter((a) => a.house !== house).map((a) => words('street-home-also', { address: name(a.house) }))];
+  };
   const act = (ops) => (ops.length ? postEdits(ops).catch((e) => { console.error(e); say(e.message); }) : Promise.resolve());
   // -- the plus: the portraits nobody wears yet. A click adds that one to the world and the list goes; with nothing known about them yet they wait in the list of
   // unknowns. Its foot: everyone leaves the world, asked twice (Undo brings them back).
@@ -819,6 +861,8 @@ const termOf = (widget, role) => {
   }
   const closeLinkMenu = () => { linking = null; $('link-menu').hidden = true; };
   $('link-menu').addEventListener('click', (e) => {
+    const choice = e.target.closest('[data-choice]'), was = linking;
+    if (choice && was?.choices) { closeLinkMenu(); const c = was.choices[Number(choice.dataset.choice)]; c.aside?.(); return act(c.ops); }
     const b = e.target.closest('[data-link]'), pair = linking;
     if (e.target.closest('[data-link-cancel]') || !b || !pair) return closeLinkMenu();
     closeLinkMenu();

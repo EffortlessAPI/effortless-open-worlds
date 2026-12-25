@@ -16,16 +16,20 @@ _Read from an ontology by ontology-to-rulebook; rulebook-to-ontology writes the 
 | Label | Een gedefinieerd attribuut. | _Its rdfs:label._ |
 | Is Stated Bandstand | Een gedefinieerd attribuut. | _Stated to be a Bandstand (rdf:type)._ |
 | Is Stated Building | Een gedefinieerd attribuut. | _Stated to be a Building (rdf:type)._ |
+| Is Stated Child At Home | Een gedefinieerd attribuut. | _Stated to be a ChildAtHome (rdf:type)._ |
+| Is Stated Has No Home Stated | Een gedefinieerd attribuut. | _Stated to be a HasNoHomeStated (rdf:type)._ |
+| Is Stated House | Een gedefinieerd attribuut. | _Stated to be a House (rdf:type)._ |
 | Is Stated Person | Een gedefinieerd attribuut. | _Stated to be a Person (rdf:type)._ |
 | Is Stated School | Een gedefinieerd attribuut. | _Stated to be a School (rdf:type)._ |
 | Is Stated Student | Een gedefinieerd attribuut. | _Stated to be a Student (rdf:type)._ |
 | Is Stated Teacher | Een gedefinieerd attribuut. | _Stated to be a Teacher (rdf:type)._ |
 | See Also | Een gedefinieerd attribuut. | _A page about it (rdfs:seeAlso)._ |
-| Has Address | Een gedefinieerd attribuut. | _hasAddress._ |
 | Has Favorite Color | Een gedefinieerd attribuut. | _hasFavoriteColor._ |
 | Has Grade Level | Een gedefinieerd attribuut. | _hasGradeLevel._ |
 | Has Role | Een gedefinieerd attribuut. | _hasRole._ |
+| House Number | Een gedefinieerd attribuut. | _houseNumber._ |
 | Is Juggler | Een gedefinieerd attribuut. | _isJuggler._ |
+| On Street | Een gedefinieerd attribuut. | _onStreet._ |
 | Reasoning | Een gedefinieerd attribuut. | _The row of Reasoning this row reads its switches from._ |
 | Bandstand Class is in | Waar wanneer de gekoppelde reasoning is in. | _Whether the class Bandstand is part of the ontology._ |
 | Is Bandstand | Waar wanneer al het volgende geldt: de vlag ‘bandstand class is in’ is gezet en de vlag ‘stated bandstand’ is gezet. | _TRUE when this individual is a Bandstand: stated, or concluded._ |
@@ -49,44 +53,79 @@ _Read from an ontology by ontology-to-rulebook; rulebook-to-ontology writes the 
 | Is Building by Subclass | Waar wanneer al het volgende geldt: de vlag ‘subclass is on’ is gezet en de vlag ‘school’ is gezet. | _TRUE when this individual is of a class that is a kind of Building, and the Subclass rule is on._ |
 | Building Class is in | Waar wanneer de gekoppelde reasoning is in. | _Whether the class Building is part of the ontology._ |
 | Is Building | Waar wanneer al het volgende geldt: de vlag ‘building class is in’ is gezet en ten minste één van het volgende geldt: de vlag ‘stated building’ is gezet of de vlag ‘building by subclass’ is gezet. | _TRUE when this individual is a Building: stated, or concluded._ |
-| Empty Building Count | Het aantal attends links van de individual dat voldoen aan: holds. | _How many attends facts to it hold: what EmptyBuilding is defined by._ |
-| Empty Building Class is in | Waar wanneer de gekoppelde reasoning is in. | _Whether the class EmptyBuilding is part of the ontology._ |
-| Is Empty Building | Waar wanneer al het volgende geldt: de vlag ‘empty building class is in’ is gezet en al het volgende geldt: de vlag ‘building’ is gezet en de empty building count 0 is. | _TRUE when this individual is what EmptyBuilding is defined as (closed world: counted over the facts in hand)._ |
+| Child At Home Class is in | Waar wanneer de gekoppelde reasoning is in. | _Whether the class ChildAtHome is part of the ontology._ |
+| Is Child At Home Itself | Waar wanneer al het volgende geldt: de vlag ‘child at home class is in’ is gezet en de vlag ‘stated child at home’ is gezet. | _TRUE when this individual is a ChildAtHome without its definition: stated, or concluded by the other rules._ |
+| Is Has No Home Stated by Subclass | Waar wanneer al het volgende geldt: de vlag ‘subclass is on’ is gezet en de vlag ‘child at home itself’ is gezet. | _TRUE when this individual is of a class that is a kind of HasNoHomeStated, and the Subclass rule is on._ |
+| Has No Home Stated Class is in | Waar wanneer de gekoppelde reasoning heeft een no home stated class is in. | _Whether the class HasNoHomeStated is part of the ontology._ |
+| Is Has No Home Stated Itself | Waar wanneer al het volgende geldt: de vlag ‘no home stated class is in’ is gezet en ten minste één van het volgende geldt: de vlag ‘stated has no home stated’ is gezet of de vlag ‘has no home stated by subclass’ is gezet. | _TRUE when this individual is a HasNoHomeStated without its definition: stated, or concluded by the other rules._ |
+| Has Home As Subject Count | Het aantal has home links van de individual dat home holds hebben. | _How many hasHome facts hold with this individual as their subject._ |
+| Is Ancestor of As Subject Count | Het aantal is ancestor of links van de individual dat ancestor of holds zijn. | _How many isAncestorOf facts hold with this individual as their subject._ |
 | Is Friend of As Subject Count | Het aantal is friend of links van de individual dat friend of holds zijn. | _How many isFriendOf facts hold with this individual as their subject._ |
 | Is Parent of As Subject Count | Het aantal is parent of links van de individual dat parent of holds zijn. | _How many isParentOf facts hold with this individual as their subject._ |
 | Is Sibling of As Subject Count | Het aantal is sibling of links van de individual dat sibling of holds zijn. | _How many isSiblingOf facts hold with this individual as their subject._ |
 | Is Spouse of As Subject Count | Het aantal is spouse of links van de individual dat spouse of holds zijn. | _How many isSpouseOf facts hold with this individual as their subject._ |
+| Is Ancestor of As Object Count | Het aantal is ancestor of links van de individual dat ancestor of holds zijn. | _How many isAncestorOf facts hold with this individual as their object._ |
 | Is Friend of As Object Count | Het aantal is friend of links van de individual dat friend of holds zijn. | _How many isFriendOf facts hold with this individual as their object._ |
 | Is Parent of As Object Count | Het aantal is parent of links van de individual dat parent of holds zijn. | _How many isParentOf facts hold with this individual as their object._ |
-| Is Person by Domain | Waar wanneer al het volgende geldt: de vlag ‘domain range is on’ is gezet en ten minste één van het volgende geldt: de is friend of as subject count groter is dan 0; de is parent of as subject count groter is dan 0; de is sibling of as subject count groter is dan 0; de is spouse of as subject count groter is dan 0; de is friend of as object count groter is dan 0; de is parent of as object count groter is dan 0; de has address een waarde heeft; de has favorite color een waarde heeft; of de is juggler, gevolgd door een lege tekenreeks een waarde heeft. | _TRUE when a property whose domain or range is Person is said of, or links to, this individual, and the Domain and range rule is on._ |
-| Is Person by Subclass | Waar wanneer al het volgende geldt: de vlag ‘subclass is on’ is gezet en de vlag ‘student’ is gezet. | _TRUE when this individual is of a class that is a kind of Person, and the Subclass rule is on._ |
+| Is Person by Domain | Waar wanneer al het volgende geldt: de vlag ‘domain range is on’ is gezet en ten minste één van het volgende geldt: de has home as subject count groter is dan 0; de is ancestor of as subject count groter is dan 0; de is friend of as subject count groter is dan 0; de is parent of as subject count groter is dan 0; de is sibling of as subject count groter is dan 0; de is spouse of as subject count groter is dan 0; de is ancestor of as object count groter is dan 0; de is friend of as object count groter is dan 0; de is parent of as object count groter is dan 0; de has favorite color een waarde heeft; of de is juggler, gevolgd door een lege tekenreeks een waarde heeft. | _TRUE when a property whose domain or range is Person is said of, or links to, this individual, and the Domain and range rule is on._ |
+| Is Not a Parent by Subclass | Waar wanneer al het volgende geldt: de vlag ‘subclass is on’ is gezet en de vlag ‘child at home itself’ is gezet. | _TRUE when this individual is of a class that is a kind of NotAParent, and the Subclass rule is on._ |
+| Not a Parent Class is in | Waar wanneer de gekoppelde reasoning is in. | _Whether the class NotAParent is part of the ontology._ |
+| Is Not a Parent Itself | Waar wanneer al het volgende geldt: de vlag ‘not a parent class is in’ is gezet en de vlag ‘not a parent by subclass’ is gezet. | _TRUE when this individual is a NotAParent without its definition: stated, or concluded by the other rules._ |
+| Is Person by Subclass | Waar wanneer al het volgende geldt: de vlag ‘subclass is on’ is gezet en ten minste één van het volgende geldt: de vlag ‘has no home stated itself’ is gezet; de vlag ‘not a parent itself’ is gezet; of de vlag ‘student’ is gezet. | _TRUE when this individual is of a class that is a kind of Person, and the Subclass rule is on._ |
 | Person Class is in | Waar wanneer de gekoppelde reasoning is in. | _Whether the class Person is part of the ontology._ |
 | Is Person | Waar wanneer al het volgende geldt: de vlag ‘person class is in’ is gezet en ten minste één van het volgende geldt: de vlag ‘stated person’ is gezet; de vlag ‘person by domain’ is gezet; of de vlag ‘person by subclass’ is gezet. | _TRUE when this individual is a Person: stated, or concluded._ |
+| Has No Home Stated Count | Het aantal has home links van de individual dat home holds hebben. | _How many hasHome facts of it hold: what HasNoHomeStated is defined by._ |
+| Is Has No Home Stated by Definition | Waar wanneer al het volgende geldt: de vlag ‘person’ is gezet en de has no home stated count 0 is. | _TRUE when this individual is what HasNoHomeStated is defined as (closed world: counted over the facts in hand)._ |
+| Is Has No Home Stated | Waar wanneer al het volgende geldt: de vlag ‘no home stated class is in’ is gezet en ten minste één van het volgende geldt: de vlag ‘has no home stated itself’ is gezet of de vlag ‘has no home stated by definition’ is gezet. | _TRUE when this individual is a HasNoHomeStated: stated, concluded, or by its definition._ |
+| Not a Parent Count | Het aantal is parent of links van de individual dat parent of holds zijn. | _How many isParentOf facts of it hold: what NotAParent is defined by._ |
+| Is Not a Parent by Definition | Waar wanneer al het volgende geldt: de vlag ‘person’ is gezet en de not a parent count 0 is. | _TRUE when this individual is what NotAParent is defined as (closed world: counted over the facts in hand)._ |
+| Is Not a Parent | Waar wanneer al het volgende geldt: de vlag ‘not a parent class is in’ is gezet en ten minste één van het volgende geldt: de vlag ‘not a parent itself’ is gezet of de vlag ‘not a parent by definition’ is gezet. | _TRUE when this individual is a NotAParent: stated, concluded, or by its definition._ |
+| Is Child At Home by Definition | Waar wanneer al het volgende geldt: de vlag ‘has no home stated’ is gezet en de vlag ‘not a parent’ is gezet. | _TRUE when this individual is what ChildAtHome is defined as._ |
+| Is Child At Home | Waar wanneer al het volgende geldt: de vlag ‘child at home class is in’ is gezet en ten minste één van het volgende geldt: de vlag ‘child at home itself’ is gezet of de vlag ‘child at home by definition’ is gezet. | _TRUE when this individual is a ChildAtHome: stated, concluded, or by its definition._ |
+| Empty Building Count | Het aantal attends links van de individual dat voldoen aan: holds. | _How many attends facts to it hold: what EmptyBuilding is defined by._ |
+| Empty Building Class is in | Waar wanneer de gekoppelde reasoning is in. | _Whether the class EmptyBuilding is part of the ontology._ |
+| Is Empty Building | Waar wanneer al het volgende geldt: de vlag ‘empty building class is in’ is gezet en al het volgende geldt: de vlag ‘building’ is gezet en de empty building count 0 is. | _TRUE when this individual is what EmptyBuilding is defined as (closed world: counted over the facts in hand)._ |
+| Has Home As Object Count | Het aantal has home links van de individual dat home holds hebben. | _How many hasHome facts hold with this individual as their object._ |
+| Lives At As Object Count | Het aantal lives at links van de individual dat voldoen aan: at holds. | _How many livesAt facts hold with this individual as their object._ |
+| Is House by Domain | Waar wanneer al het volgende geldt: de vlag ‘domain range is on’ is gezet en ten minste één van het volgende geldt: de has home as object count groter is dan 0; de lives at as object count groter is dan 0; de house number een waarde heeft; of de on street een waarde heeft. | _TRUE when a property whose domain or range is House is said of, or links to, this individual, and the Domain and range rule is on._ |
+| House Class is in | Waar wanneer de gekoppelde reasoning is in. | _Whether the class House is part of the ontology._ |
+| Is House | Waar wanneer al het volgende geldt: de vlag ‘house class is in’ is gezet en ten minste één van het volgende geldt: de vlag ‘stated house’ is gezet of de vlag ‘house by domain’ is gezet. | _TRUE when this individual is a House: stated, or concluded._ |
+| Juggles Class is in | Waar wanneer de gekoppelde reasoning is in. | _Whether the class Juggles is part of the ontology._ |
+| Is Juggles | Waar wanneer al het volgende geldt: de vlag ‘juggles class is in’ is gezet en al het volgende geldt: de is juggler, gevolgd door een lege tekenreeks een waarde heeft en de is juggler waar is. | _TRUE when this individual is what Juggles is defined as._ |
 | Teacher Class is in | Waar wanneer de gekoppelde reasoning is in. | _Whether the class Teacher is part of the ontology._ |
 | Is Teacher | Waar wanneer al het volgende geldt: de vlag ‘teacher class is in’ is gezet en de vlag ‘stated teacher’ is gezet. | _TRUE when this individual is a Teacher: stated, or concluded._ |
 | Is Bandstand Concluded | Waar wanneer al het volgende geldt: de vlag ‘bandstand’ is gezet en de vlag ‘stated bandstand’ niet is gezet. | _TRUE when this individual is a Bandstand and nobody stated it: a conclusion._ |
 | Is Building Concluded | Waar wanneer al het volgende geldt: de vlag ‘building’ is gezet en de vlag ‘stated building’ niet is gezet. | _TRUE when this individual is a Building and nobody stated it: a conclusion._ |
+| Is Child At Home Concluded | Waar wanneer al het volgende geldt: de vlag ‘child at home’ is gezet en de vlag ‘stated child at home’ niet is gezet. | _TRUE when this individual is a ChildAtHome and nobody stated it: a conclusion._ |
+| Is Has No Home Stated Concluded | Waar wanneer al het volgende geldt: de vlag ‘has no home stated’ is gezet en de vlag ‘stated has no home stated’ niet is gezet. | _TRUE when this individual is a HasNoHomeStated and nobody stated it: a conclusion._ |
+| Is House Concluded | Waar wanneer al het volgende geldt: de vlag ‘house’ is gezet en de vlag ‘stated house’ niet is gezet. | _TRUE when this individual is a House and nobody stated it: a conclusion._ |
 | Is Person Concluded | Waar wanneer al het volgende geldt: de vlag ‘person’ is gezet en de vlag ‘stated person’ niet is gezet. | _TRUE when this individual is a Person and nobody stated it: a conclusion._ |
 | Is School Concluded | Waar wanneer al het volgende geldt: de vlag ‘school’ is gezet en de vlag ‘stated school’ niet is gezet. | _TRUE when this individual is a School and nobody stated it: a conclusion._ |
 | Is Student Concluded | Waar wanneer al het volgende geldt: de vlag ‘student’ is gezet en de vlag ‘stated student’ niet is gezet. | _TRUE when this individual is a Student and nobody stated it: a conclusion._ |
 | Is Teacher Concluded | Waar wanneer al het volgende geldt: de vlag ‘teacher’ is gezet en de vlag ‘stated teacher’ niet is gezet. | _TRUE when this individual is a Teacher and nobody stated it: a conclusion._ |
+| Disjoint is on | Waar wanneer de gekoppelde reasoning is on. | _Whether the rule is switched on. Disjoint: two properties, or two classes, that are disjoint and both hold are a contradiction._ |
+| Is House and Person | Waar wanneer al het volgende geldt: de vlag ‘disjoint is on’ is gezet; de vlag ‘house’ is gezet; en de vlag ‘person’ is gezet. | _TRUE when this individual is a House and a Person, which are disjoint, and the Disjoint rule is on: a contradiction._ |
 | Is Stated Bandstand and in | Waar wanneer al het volgende geldt: de vlag ‘stated bandstand’ is gezet en de vlag ‘bandstand class is in’ is gezet. | _TRUE when this individual is stated to be a Bandstand and Bandstand is part of the ontology._ |
 | Is Stated Building and in | Waar wanneer al het volgende geldt: de vlag ‘stated building’ is gezet en de vlag ‘building class is in’ is gezet. | _TRUE when this individual is stated to be a Building and Building is part of the ontology._ |
+| Is Stated Child At Home and in | Waar wanneer al het volgende geldt: de vlag ‘stated child at home’ is gezet en de vlag ‘child at home class is in’ is gezet. | _TRUE when this individual is stated to be a ChildAtHome and ChildAtHome is part of the ontology._ |
+| Is Stated Has No Home Stated and in | Waar wanneer al het volgende geldt: de vlag ‘stated has no home stated’ is gezet en de vlag ‘no home stated class is in’ is gezet. | _TRUE when this individual is stated to be a HasNoHomeStated and HasNoHomeStated is part of the ontology._ |
+| Is Stated House and in | Waar wanneer al het volgende geldt: de vlag ‘stated house’ is gezet en de vlag ‘house class is in’ is gezet. | _TRUE when this individual is stated to be a House and House is part of the ontology._ |
 | Is Stated Person and in | Waar wanneer al het volgende geldt: de vlag ‘stated person’ is gezet en de vlag ‘person class is in’ is gezet. | _TRUE when this individual is stated to be a Person and Person is part of the ontology._ |
 | Is Stated School and in | Waar wanneer al het volgende geldt: de vlag ‘stated school’ is gezet en de vlag ‘school class is in’ is gezet. | _TRUE when this individual is stated to be a School and School is part of the ontology._ |
 | Is Stated Student and in | Waar wanneer al het volgende geldt: de vlag ‘stated student’ is gezet en de vlag ‘student class is in’ is gezet. | _TRUE when this individual is stated to be a Student and Student is part of the ontology._ |
 | Is Stated Teacher and in | Waar wanneer al het volgende geldt: de vlag ‘stated teacher’ is gezet en de vlag ‘teacher class is in’ is gezet. | _TRUE when this individual is stated to be a Teacher and Teacher is part of the ontology._ |
-| Conclusion Count | Berekend als het aantal van de volgende voorwaarden dat geldt: de vlag ‘bandstand concluded’ is gezet; de vlag ‘big school’ is gezet; de vlag ‘big school student’ is gezet; de vlag ‘building concluded’ is gezet; de vlag ‘empty building’ is gezet; de vlag ‘person concluded’ is gezet; de vlag ‘school concluded’ is gezet; de vlag ‘student concluded’ is gezet; en de vlag ‘teacher concluded’ is gezet. | _How many conclusions are counted on this row._ |
-| Stated Count | Berekend als het aantal van de volgende voorwaarden dat geldt: de vlag ‘stated bandstand and in’ is gezet; de vlag ‘stated building and in’ is gezet; de vlag ‘stated person and in’ is gezet; de vlag ‘stated school and in’ is gezet; de vlag ‘stated student and in’ is gezet; de vlag ‘stated teacher and in’ is gezet; de has address een waarde heeft; de has favorite color een waarde heeft; de has grade level een waarde heeft; de has role een waarde heeft; en de is juggler, gevolgd door een lege tekenreeks een waarde heeft. | _How many facts this row states._ |
+| Conclusion Count | Berekend als het aantal van de volgende voorwaarden dat geldt: de vlag ‘bandstand concluded’ is gezet; de vlag ‘big school’ is gezet; de vlag ‘big school student’ is gezet; de vlag ‘building concluded’ is gezet; de vlag ‘child at home concluded’ is gezet; de vlag ‘empty building’ is gezet; de vlag ‘has no home stated concluded’ is gezet; de vlag ‘house concluded’ is gezet; de vlag ‘juggles’ is gezet; de vlag ‘not a parent’ is gezet; de vlag ‘person concluded’ is gezet; de vlag ‘school concluded’ is gezet; de vlag ‘student concluded’ is gezet; en de vlag ‘teacher concluded’ is gezet. | _How many conclusions are counted on this row._ |
+| Contradiction Count | Bepaald op prioriteit: 1 als de vlag ‘house and person’ is gezet; in alle andere gevallen 0. | _How many contradictions this row shows._ |
+| Stated Count | Berekend als het aantal van de volgende voorwaarden dat geldt: de vlag ‘stated bandstand and in’ is gezet; de vlag ‘stated building and in’ is gezet; de vlag ‘stated child at home and in’ is gezet; de vlag ‘stated has no home stated and in’ is gezet; de vlag ‘stated house and in’ is gezet; de vlag ‘stated person and in’ is gezet; de vlag ‘stated school and in’ is gezet; de vlag ‘stated student and in’ is gezet; de vlag ‘stated teacher and in’ is gezet; de has favorite color een waarde heeft; de has grade level een waarde heeft; de has role een waarde heeft; de house number een waarde heeft; de is juggler, gevolgd door een lege tekenreeks een waarde heeft; en de on street een waarde heeft. | _How many facts this row states._ |
 
 <details open>
 <summary>Voorbeeldgegevens</summary>
 
-| Name ƒ | Label | Is Stated Bandstand | Is Stated Building | Is Stated Person | Is Stated School | Is Stated Student | Is Stated Teacher | See Also | Has Address | Has Favorite Color | Has Grade Level | Has Role | Is Juggler | Bandstand Class is in ƒ | Is Bandstand ƒ | Attends As Object Count ƒ | Domain Range is on ƒ | Is School by Domain ƒ | School Class is in ƒ | Is School ƒ | Attends As Subject Count ƒ | Is Student by Domain ƒ | Student Class is in ƒ | Is Student ƒ | Big School Min Size ƒ | Big School Count ƒ | Big School Class is in ƒ | Is Big School ƒ | Big School Student Count ƒ | Big School Student Class is in ƒ | Is Big School Student ƒ | Subclass is on ƒ | Is Building by Subclass ƒ | Building Class is in ƒ | Is Building ƒ | Empty Building Count ƒ | Empty Building Class is in ƒ | Is Empty Building ƒ | Is Friend of As Subject Count ƒ | Is Parent of As Subject Count ƒ | Is Sibling of As Subject Count ƒ | Is Spouse of As Subject Count ƒ | Is Friend of As Object Count ƒ | Is Parent of As Object Count ƒ | Is Person by Domain ƒ | Is Person by Subclass ƒ | Person Class is in ƒ | Is Person ƒ | Teacher Class is in ƒ | Is Teacher ƒ | Is Bandstand Concluded ƒ | Is Building Concluded ƒ | Is Person Concluded ƒ | Is School Concluded ƒ | Is Student Concluded ƒ | Is Teacher Concluded ƒ | Is Stated Bandstand and in ƒ | Is Stated Building and in ƒ | Is Stated Person and in ƒ | Is Stated School and in ƒ | Is Stated Student and in ƒ | Is Stated Teacher and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Bremen Elementary | Bremen Elementary | — | — | — | — | — | — | world:bremen-musician-town | — | — | — | — | — | true | — | 4 | true | true | true | true | 0 | false | true | — | 3 | 4 | true | true | 0 | true | — | true | true | true | true | 4 | true | — | 0 | 0 | 0 | 0 | 0 | 0 | false | false | true | — | true | — | — | true | — | true | — | — | false | false | false | false | false | false | 3 | 0 |
-| Clara | Clara | — | — | — | — | — | — | world:bremen-musician-town | 12 Old Mill Rd | — | — | — | — | true | — | 0 | true | false | true | — | 0 | false | true | — | 3 | 0 | true | — | 0 | true | — | true | false | true | — | 0 | true | — | 0 | 0 | 0 | 1 | 0 | 0 | true | false | true | true | true | — | — | — | true | — | — | — | false | false | false | false | false | false | 1 | 1 |
-| Cleo | Cleo | — | — | — | — | — | — | world:bremen-musician-town | 3 Market Sq | — | 3 | — | — | true | — | 0 | true | false | true | — | 1 | true | true | true | 3 | 0 | true | — | 1 | true | true | true | false | true | — | 0 | true | — | 2 | 0 | 1 | 0 | 2 | 1 | true | true | true | true | true | — | — | — | true | — | true | — | false | false | false | false | false | false | 3 | 2 |
+| Name ƒ | Label | Is Stated Bandstand | Is Stated Building | Is Stated Child At Home | Is Stated Has No Home Stated | Is Stated House | Is Stated Person | Is Stated School | Is Stated Student | Is Stated Teacher | See Also | Has Favorite Color | Has Grade Level | Has Role | House Number | Is Juggler | On Street | Bandstand Class is in ƒ | Is Bandstand ƒ | Attends As Object Count ƒ | Domain Range is on ƒ | Is School by Domain ƒ | School Class is in ƒ | Is School ƒ | Attends As Subject Count ƒ | Is Student by Domain ƒ | Student Class is in ƒ | Is Student ƒ | Big School Min Size ƒ | Big School Count ƒ | Big School Class is in ƒ | Is Big School ƒ | Big School Student Count ƒ | Big School Student Class is in ƒ | Is Big School Student ƒ | Subclass is on ƒ | Is Building by Subclass ƒ | Building Class is in ƒ | Is Building ƒ | Child At Home Class is in ƒ | Is Child At Home Itself ƒ | Is Has No Home Stated by Subclass ƒ | Has No Home Stated Class is in ƒ | Is Has No Home Stated Itself ƒ | Has Home As Subject Count ƒ | Is Ancestor of As Subject Count ƒ | Is Friend of As Subject Count ƒ | Is Parent of As Subject Count ƒ | Is Sibling of As Subject Count ƒ | Is Spouse of As Subject Count ƒ | Is Ancestor of As Object Count ƒ | Is Friend of As Object Count ƒ | Is Parent of As Object Count ƒ | Is Person by Domain ƒ | Is Not a Parent by Subclass ƒ | Not a Parent Class is in ƒ | Is Not a Parent Itself ƒ | Is Person by Subclass ƒ | Person Class is in ƒ | Is Person ƒ | Has No Home Stated Count ƒ | Is Has No Home Stated by Definition ƒ | Is Has No Home Stated ƒ | Not a Parent Count ƒ | Is Not a Parent by Definition ƒ | Is Not a Parent ƒ | Is Child At Home by Definition ƒ | Is Child At Home ƒ | Empty Building Count ƒ | Empty Building Class is in ƒ | Is Empty Building ƒ | Has Home As Object Count ƒ | Lives At As Object Count ƒ | Is House by Domain ƒ | House Class is in ƒ | Is House ƒ | Juggles Class is in ƒ | Is Juggles ƒ | Teacher Class is in ƒ | Is Teacher ƒ | Is Bandstand Concluded ƒ | Is Building Concluded ƒ | Is Child At Home Concluded ƒ | Is Has No Home Stated Concluded ƒ | Is House Concluded ƒ | Is Person Concluded ƒ | Is School Concluded ƒ | Is Student Concluded ƒ | Is Teacher Concluded ƒ | Disjoint is on ƒ | Is House and Person ƒ | Is Stated Bandstand and in ƒ | Is Stated Building and in ƒ | Is Stated Child At Home and in ƒ | Is Stated Has No Home Stated and in ƒ | Is Stated House and in ƒ | Is Stated Person and in ƒ | Is Stated School and in ƒ | Is Stated Student and in ƒ | Is Stated Teacher and in ƒ | Conclusion Count ƒ | Contradiction Count ƒ | Stated Count ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Bremen Elementary | Bremen Elementary | — | — | — | — | — | — | — | — | — | world:bremen-musician-town | — | — | — | — | — | — | true | — | 4 | true | true | true | true | 0 | false | true | — | 3 | 4 | true | true | 0 | true | — | true | true | true | true | true | — | false | true | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | false | false | true | — | false | true | — | 0 | false | — | 0 | false | — | false | — | 4 | true | — | 0 | 0 | false | true | — | true | — | true | — | — | true | — | — | — | — | true | — | — | true | — | false | false | false | false | false | false | false | false | false | 3 | 0 | 0 |
+| Clara | Clara | — | — | — | — | — | — | — | — | — | world:bremen-musician-town | — | — | — | — | — | — | true | — | 0 | true | false | true | — | 0 | false | true | — | 3 | 0 | true | — | 0 | true | — | true | false | true | — | true | — | false | true | — | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | true | false | true | — | false | true | true | 1 | false | — | 0 | true | true | false | — | 0 | true | — | 0 | 0 | false | true | — | true | — | true | — | — | — | — | — | — | true | — | — | — | true | — | false | false | false | false | false | false | false | false | false | 2 | 0 | 0 |
+| Cleo | Cleo | — | — | — | — | — | — | — | — | — | world:bremen-musician-town | — | 3 | — | — | — | — | true | — | 0 | true | false | true | — | 1 | true | true | true | 3 | 0 | true | — | 1 | true | true | true | false | true | — | true | — | false | true | — | 1 | 0 | 2 | 0 | 1 | 0 | 0 | 2 | 1 | true | false | true | — | true | true | true | 1 | false | — | 0 | true | true | false | — | 0 | true | — | 0 | 0 | false | true | — | true | — | true | — | — | — | — | — | — | true | — | true | — | true | — | false | false | false | false | false | false | false | false | false | 4 | 0 | 1 |
 
 _ƒ markeert een berekende kolom._
 
@@ -171,6 +210,39 @@ _ƒ markeert een berekende kolom._
 
 | Term | Beschrijving | Toelichting |
 |------|-------------|-------------------|
+| **Has Home Link** | hasHome: one row per pair it links. | — |
+| Name | Berekend als de subject label, gevolgd door ‘ has home ’, gevolgd door de object label. | _The row in words._ |
+| Subject | Een gedefinieerd attribuut. | — |
+| Object | Een gedefinieerd attribuut. | — |
+| Is Stated | Een gedefinieerd attribuut. | — |
+| Reasoning | Een gedefinieerd attribuut. | _The row of Reasoning this row reads its switches from._ |
+| Has Home is in | Waar wanneer de gekoppelde reasoning heeft een home is in. | _Whether hasHome is part of the ontology._ |
+| Has Home Holds | Waar wanneer al het volgende geldt: de vlag ‘stated’ is gezet en de vlag ‘home is in’ is gezet. | _TRUE when this row states hasHome from Subject to Object._ |
+| Lives At is in | Waar wanneer de gekoppelde reasoning is in. | _Whether livesAt is part of the ontology._ |
+| Subproperty is on | Waar wanneer de gekoppelde reasoning is on. | _Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of._ |
+| Lives At Holds | Waar wanneer al het volgende geldt: de vlag ‘stated’ is gezet; de vlag ‘home is in’ is gezet; de vlag ‘lives at is in’ is gezet; de vlag ‘subproperty is on’ is gezet; en de subject niet de object is. | _TRUE when this row makes livesAt true from Subject to Object: stated, or concluded by the rules subproperty._ |
+| Has Home is Concluded | Waar wanneer al het volgende geldt: de vlag ‘home holds’ is gezet en de vlag ‘stated’ niet is gezet. | _TRUE when hasHome holds on this row and nobody stated it: a conclusion._ |
+| Subject Label | De name van de gekoppelde subject van de has home link. | _The name of the individual the row begins at._ |
+| Object Label | De name van de gekoppelde object van de has home link. | _The name of the individual the row ends at._ |
+| Has Home is Stated and in | Waar wanneer al het volgende geldt: de vlag ‘stated’ is gezet en de vlag ‘home is in’ is gezet. | _TRUE when this row states hasHome and hasHome is part of the ontology._ |
+| Conclusion Count | Bepaald op prioriteit: 1 als de vlag ‘home is concluded’ is gezet; in alle andere gevallen 0. | _How many conclusions are counted on this row._ |
+| Stated Count | Bepaald op prioriteit: 1 als de vlag ‘home is stated and in’ is gezet; in alle andere gevallen 0. | _How many facts this row states._ |
+
+<details open>
+<summary>Voorbeeldgegevens</summary>
+
+| Name ƒ | Is Stated | Has Home is in ƒ | Has Home Holds ƒ | Lives At is in ƒ | Subproperty is on ƒ | Lives At Holds ƒ | Has Home is Concluded ƒ | Subject Label ƒ | Object Label ƒ | Has Home is Stated and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Clara has home 12 Old Mill Rd | true | true | true | true | true | true | — | Clara | 12 Old Mill Rd | true | 0 | 1 |
+| Cleo has home 3 Market Sq | true | true | true | true | true | true | — | Cleo | 3 Market Sq | true | 0 | 1 |
+| Dax has home 16 Old Mill Rd | true | true | true | true | true | true | — | Dax | 16 Old Mill Rd | true | 0 | 1 |
+
+_ƒ markeert een berekende kolom._
+
+</details>
+
+| Term | Beschrijving | Toelichting |
+|------|-------------|-------------------|
 | **Is Spouse of Links** | isSpouseOf: one row per pair it links. | — |
 | Name | Berekend als de subject label, gevolgd door ‘ is spouse of ’, gevolgd door de object label. | _The row in words._ |
 | Subject | Een gedefinieerd attribuut. | — |
@@ -229,6 +301,144 @@ _ƒ markeert een berekende kolom._
 | Cleo attends Bremen Elementary | true | true | true | true | true | — | Cleo | Bremen Elementary | true | 0 | 1 |
 | Dax attends Bremen Elementary | true | true | true | true | true | — | Dax | Bremen Elementary | true | 0 | 1 |
 | Donny attends Bremen Elementary | true | true | true | true | true | — | Donny | Bremen Elementary | true | 0 | 1 |
+
+_ƒ markeert een berekende kolom._
+
+</details>
+
+| Term | Beschrijving | Toelichting |
+|------|-------------|-------------------|
+| **Is Ancestor of Links** | isAncestorOf: one row per pair it links. | — |
+| Name | Berekend als de subject label, gevolgd door ‘ is ancestor of ’, gevolgd door de object label. | _The row in words._ |
+| Subject | Een gedefinieerd attribuut. | — |
+| Object | Een gedefinieerd attribuut. | — |
+| Is Stated | Een gedefinieerd attribuut. | — |
+| Reasoning | Een gedefinieerd attribuut. | _The row of Reasoning this row reads its switches from._ |
+| Is Ancestor of is in | Waar wanneer de gekoppelde reasoning is een ancestor of is in. | _Whether isAncestorOf is part of the ontology._ |
+| Is Ancestor of Stated Here | Waar wanneer al het volgende geldt: de vlag ‘stated’ is gezet en de vlag ‘ancestor of is in’ is gezet. | _TRUE when this row states isAncestorOf from Subject to Object._ |
+| Is Ancestor of From is Parent of Links Count | Het aantal is parent of links dat is gekoppeld aan de is ancestor of links. | _How many rows of IsParentOfLinks make isAncestorOf true between this row's two ends._ |
+| Holds Directly | Waar wanneer ten minste één van het volgende geldt: de vlag ‘ancestor of stated here’ is gezet of de is ancestor of from is parent of links count groter is dan 0. | _TRUE when isAncestorOf holds between this row's two ends without the Transitive rule: stated, or concluded by the other rules. These are the links the closure runs over._ |
+| Is Ancestor of Closure | Een gedefinieerd attribuut. | _The transitive closure of isAncestorOf: every pair joined by one or more direct links._ |
+| Is Ancestor of Reach Count | Het aantal vw is ancestor of links closure where holds directly dat is gekoppeld aan de is ancestor of links. | _1 when the closure of isAncestorOf joins this row's two ends, by any number of links._ |
+| Transitive is on | Waar wanneer de gekoppelde reasoning is on. | _Whether the rule is switched on. Transitive: a transitive property holds over any number of its links._ |
+| Is Ancestor of Holds | Waar wanneer ten minste één van het volgende geldt: de vlag ‘holds directly’ is gezet of al het volgende geldt: de vlag ‘transitive is on’ is gezet en de is ancestor of reach count groter is dan 0. | _TRUE when isAncestorOf holds between this row's two ends: directly, or over any number of links when the Transitive rule is on._ |
+| Is Ancestor of is Concluded | Waar wanneer al het volgende geldt: de vlag ‘ancestor of holds’ is gezet en de vlag ‘stated’ niet is gezet. | _TRUE when isAncestorOf holds on this row and nobody stated it: a conclusion._ |
+| Subject Label | De name van de gekoppelde subject van de is ancestor of links. | _The name of the individual the row begins at._ |
+| Object Label | De name van de gekoppelde object van de is ancestor of links. | _The name of the individual the row ends at._ |
+| Is Ancestor of is Stated and in | Waar wanneer al het volgende geldt: de vlag ‘stated’ is gezet en de vlag ‘ancestor of is in’ is gezet. | _TRUE when this row states isAncestorOf and isAncestorOf is part of the ontology._ |
+| Conclusion Count | Bepaald op prioriteit: 1 als de vlag ‘ancestor of is concluded’ is gezet; in alle andere gevallen 0. | _How many conclusions are counted on this row._ |
+| Stated Count | Bepaald op prioriteit: 1 als de vlag ‘ancestor of is stated and in’ is gezet; in alle andere gevallen 0. | _How many facts this row states._ |
+
+<details open>
+<summary>Voorbeeldgegevens</summary>
+
+| Name ƒ | Is Stated | Is Ancestor of is in ƒ | Is Ancestor of Stated Here ƒ | Is Ancestor of From is Parent of Links Count ƒ | Holds Directly ƒ | Is Ancestor of Reach Count ƒ | Transitive is on ƒ | Is Ancestor of Holds ƒ | Is Ancestor of is Concluded ƒ | Subject Label ƒ | Object Label ƒ | Is Ancestor of is Stated and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Martin is ancestor of Donny | false | false | — | 0 | — | 0 | true | — | — | Martin | Donny | false | 0 | 0 |
+| Ms. Carter is ancestor of Cleo | false | false | — | 0 | — | 0 | true | — | — | Ms. Carter | Cleo | false | 0 | 0 |
+| Ms. Carter is ancestor of Rory | false | false | — | 0 | — | 0 | true | — | — | Ms. Carter | Rory | false | 0 | 0 |
+
+_ƒ markeert een berekende kolom._
+
+</details>
+
+| Term | Beschrijving | Toelichting |
+|------|-------------|-------------------|
+| **Is Child At Home of Links** | isChildAtHomeOf: one row per pair it links. | — |
+| Name | Berekend als de subject label, gevolgd door ‘ is a child at home of ’, gevolgd door de object label. | _The row in words._ |
+| Subject | Een gedefinieerd attribuut. | — |
+| Object | Een gedefinieerd attribuut. | — |
+| Is Stated | Een gedefinieerd attribuut. | — |
+| Reasoning | Een gedefinieerd attribuut. | _The row of Reasoning this row reads its switches from._ |
+| Is Child At Home of is in | Waar wanneer de gekoppelde reasoning is een child at home of is in. | _Whether isChildAtHomeOf is part of the ontology._ |
+| Is Child At Home of Stated Here | Waar wanneer al het volgende geldt: de vlag ‘stated’ is gezet en de vlag ‘child at home of is in’ is gezet. | _TRUE when this row states isChildAtHomeOf from Subject to Object._ |
+| Is Child At Home of From is Child At Home of Paths Count | Het aantal is child at home of paths dat is gekoppeld aan de is child at home of links. | _How many rows of IsChildAtHomeOfPaths make isChildAtHomeOf true between this row's two ends._ |
+| Is Child At Home of Holds | Waar wanneer ten minste één van het volgende geldt: de vlag ‘child at home of stated here’ is gezet of de is child at home of from is child at home of paths count groter is dan 0. | _TRUE when isChildAtHomeOf holds from Subject to Object: stated here, or made true by a row of another table._ |
+| Makes Home With is in | Waar wanneer de gekoppelde reasoning is in. | _Whether makesHomeWith is part of the ontology._ |
+| Subproperty is on | Waar wanneer de gekoppelde reasoning is on. | _Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of._ |
+| Makes Home With Holds | Waar wanneer al het volgende geldt: de vlag ‘stated’ is gezet; de vlag ‘child at home of is in’ is gezet; de vlag ‘makes home with is in’ is gezet; de vlag ‘subproperty is on’ is gezet; en de subject niet de object is. | _TRUE when this row makes makesHomeWith true from Subject to Object: stated, or concluded by the rules subproperty._ |
+| Is Child At Home of is Concluded | Waar wanneer al het volgende geldt: de vlag ‘child at home of holds’ is gezet en de vlag ‘stated’ niet is gezet. | _TRUE when isChildAtHomeOf holds on this row and nobody stated it: a conclusion._ |
+| Subject Label | De name van de gekoppelde subject van de is child at home of links. | _The name of the individual the row begins at._ |
+| Object Label | De name van de gekoppelde object van de is child at home of links. | _The name of the individual the row ends at._ |
+| Is Child At Home of is Stated and in | Waar wanneer al het volgende geldt: de vlag ‘stated’ is gezet en de vlag ‘child at home of is in’ is gezet. | _TRUE when this row states isChildAtHomeOf and isChildAtHomeOf is part of the ontology._ |
+| Conclusion Count | Bepaald op prioriteit: 1 als de vlag ‘child at home of is concluded’ is gezet; in alle andere gevallen 0. | _How many conclusions are counted on this row._ |
+| Stated Count | Bepaald op prioriteit: 1 als de vlag ‘child at home of is stated and in’ is gezet; in alle andere gevallen 0. | _How many facts this row states._ |
+
+<details open>
+<summary>Voorbeeldgegevens</summary>
+
+| Name ƒ | Is Stated | Is Child At Home of is in ƒ | Is Child At Home of Stated Here ƒ | Is Child At Home of From is Child At Home of Paths Count ƒ | Is Child At Home of Holds ƒ | Makes Home With is in ƒ | Subproperty is on ƒ | Makes Home With Holds ƒ | Is Child At Home of is Concluded ƒ | Subject Label ƒ | Object Label ƒ | Is Child At Home of is Stated and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Cleo is a child at home of Ms. Carter | false | true | — | 0 | — | true | true | — | — | Cleo | Ms. Carter | false | 0 | 0 |
+| Donny is a child at home of Martin | false | true | — | 0 | — | true | true | — | — | Donny | Martin | false | 0 | 0 |
+| Martin is a child at home of Otto | false | true | — | 0 | — | true | true | — | — | Martin | Otto | false | 0 | 0 |
+
+_ƒ markeert een berekende kolom._
+
+</details>
+
+| Term | Beschrijving | Toelichting |
+|------|-------------|-------------------|
+| **Is Spouse At Home of Links** | isSpouseAtHomeOf: one row per pair it links. | — |
+| Name | Berekend als de subject label, gevolgd door ‘ is a spouse at home of ’, gevolgd door de object label. | _The row in words._ |
+| Subject | Een gedefinieerd attribuut. | — |
+| Object | Een gedefinieerd attribuut. | — |
+| Is Stated | Een gedefinieerd attribuut. | — |
+| Reasoning | Een gedefinieerd attribuut. | _The row of Reasoning this row reads its switches from._ |
+| Is Spouse At Home of is in | Waar wanneer de gekoppelde reasoning is een spouse at home of is in. | _Whether isSpouseAtHomeOf is part of the ontology._ |
+| Is Spouse At Home of Stated Here | Waar wanneer al het volgende geldt: de vlag ‘stated’ is gezet en de vlag ‘spouse at home of is in’ is gezet. | _TRUE when this row states isSpouseAtHomeOf from Subject to Object._ |
+| Is Spouse At Home of From is Spouse At Home of Paths Count | Het aantal is spouse at home of paths dat is gekoppeld aan de is spouse at home of links. | _How many rows of IsSpouseAtHomeOfPaths make isSpouseAtHomeOf true between this row's two ends._ |
+| Is Spouse At Home of Holds | Waar wanneer ten minste één van het volgende geldt: de vlag ‘spouse at home of stated here’ is gezet of de is spouse at home of from is spouse at home of paths count groter is dan 0. | _TRUE when isSpouseAtHomeOf holds from Subject to Object: stated here, or made true by a row of another table._ |
+| Makes Home With is in | Waar wanneer de gekoppelde reasoning is in. | _Whether makesHomeWith is part of the ontology._ |
+| Subproperty is on | Waar wanneer de gekoppelde reasoning is on. | _Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of._ |
+| Makes Home With Holds | Waar wanneer al het volgende geldt: de vlag ‘stated’ is gezet; de vlag ‘spouse at home of is in’ is gezet; de vlag ‘makes home with is in’ is gezet; de vlag ‘subproperty is on’ is gezet; en de subject niet de object is. | _TRUE when this row makes makesHomeWith true from Subject to Object: stated, or concluded by the rules subproperty._ |
+| Is Spouse At Home of is Concluded | Waar wanneer al het volgende geldt: de vlag ‘spouse at home of holds’ is gezet en de vlag ‘stated’ niet is gezet. | _TRUE when isSpouseAtHomeOf holds on this row and nobody stated it: a conclusion._ |
+| Subject Label | De name van de gekoppelde subject van de is spouse at home of links. | _The name of the individual the row begins at._ |
+| Object Label | De name van de gekoppelde object van de is spouse at home of links. | _The name of the individual the row ends at._ |
+| Is Spouse At Home of is Stated and in | Waar wanneer al het volgende geldt: de vlag ‘stated’ is gezet en de vlag ‘spouse at home of is in’ is gezet. | _TRUE when this row states isSpouseAtHomeOf and isSpouseAtHomeOf is part of the ontology._ |
+| Conclusion Count | Bepaald op prioriteit: 1 als de vlag ‘spouse at home of is concluded’ is gezet; in alle andere gevallen 0. | _How many conclusions are counted on this row._ |
+| Stated Count | Bepaald op prioriteit: 1 als de vlag ‘spouse at home of is stated and in’ is gezet; in alle andere gevallen 0. | _How many facts this row states._ |
+
+<details open>
+<summary>Voorbeeldgegevens</summary>
+
+| Name ƒ | Is Stated | Is Spouse At Home of is in ƒ | Is Spouse At Home of Stated Here ƒ | Is Spouse At Home of From is Spouse At Home of Paths Count ƒ | Is Spouse At Home of Holds ƒ | Makes Home With is in ƒ | Subproperty is on ƒ | Makes Home With Holds ƒ | Is Spouse At Home of is Concluded ƒ | Subject Label ƒ | Object Label ƒ | Is Spouse At Home of is Stated and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Clara is a spouse at home of Martin | false | true | — | 0 | — | true | true | — | — | Clara | Martin | false | 0 | 0 |
+| Martin is a spouse at home of Clara | false | true | — | 0 | — | true | true | — | — | Martin | Clara | false | 0 | 0 |
+
+_ƒ markeert een berekende kolom._
+
+</details>
+
+| Term | Beschrijving | Toelichting |
+|------|-------------|-------------------|
+| **Lives At Link** | livesAt: one row per pair it links. | — |
+| Name | Berekend als de subject label, gevolgd door ‘ lives at ’, gevolgd door de object label. | _The row in words._ |
+| Subject | Een gedefinieerd attribuut. | — |
+| Object | Een gedefinieerd attribuut. | — |
+| Is Stated | Een gedefinieerd attribuut. | — |
+| Reasoning | Een gedefinieerd attribuut. | _The row of Reasoning this row reads its switches from._ |
+| Lives At is in | Waar wanneer de gekoppelde reasoning is in. | _Whether livesAt is part of the ontology._ |
+| Lives At Stated Here | Waar wanneer al het volgende geldt: de vlag ‘stated’ is gezet en de vlag ‘lives at is in’ is gezet. | _TRUE when this row states livesAt from Subject to Object._ |
+| Lives At From Has Home Links Count | Het aantal has home links dat is gekoppeld aan de lives at link. | _How many rows of HasHomeLinks make livesAt true between this row's two ends._ |
+| Lives At From Lives At Paths Count | Het aantal lives at paths dat is gekoppeld aan de lives at link. | _How many rows of LivesAtPaths make livesAt true between this row's two ends._ |
+| Lives At Holds | Waar wanneer ten minste één van het volgende geldt: de vlag ‘lives at stated here’ is gezet; de lives at from has home links count groter is dan 0; of de lives at from lives at paths count groter is dan 0. | _TRUE when livesAt holds from Subject to Object: stated here, or made true by a row of another table._ |
+| Lives At is Concluded | Waar wanneer al het volgende geldt: de vlag ‘lives at holds’ is gezet en de vlag ‘stated’ niet is gezet. | _TRUE when livesAt holds on this row and nobody stated it: a conclusion._ |
+| Subject Label | De name van de gekoppelde subject van de lives at link. | _The name of the individual the row begins at._ |
+| Object Label | De name van de gekoppelde object van de lives at link. | _The name of the individual the row ends at._ |
+| Lives At is Stated and in | Waar wanneer al het volgende geldt: de vlag ‘stated’ is gezet en de vlag ‘lives at is in’ is gezet. | _TRUE when this row states livesAt and livesAt is part of the ontology._ |
+| Conclusion Count | Bepaald op prioriteit: 1 als de vlag ‘lives at is concluded’ is gezet; in alle andere gevallen 0. | _How many conclusions are counted on this row._ |
+| Stated Count | Bepaald op prioriteit: 1 als de vlag ‘lives at is stated and in’ is gezet; in alle andere gevallen 0. | _How many facts this row states._ |
+
+<details open>
+<summary>Voorbeeldgegevens</summary>
+
+| Name ƒ | Is Stated | Lives At is in ƒ | Lives At Stated Here ƒ | Lives At From Has Home Links Count ƒ | Lives At From Lives At Paths Count ƒ | Lives At Holds ƒ | Lives At is Concluded ƒ | Subject Label ƒ | Object Label ƒ | Lives At is Stated and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Clara lives at 12 Old Mill Rd | false | true | — | 1 | 0 | true | true | Clara | 12 Old Mill Rd | false | 1 | 0 |
+| Clara lives at 14 Old Mill Rd | false | true | — | 0 | 0 | — | — | Clara | 14 Old Mill Rd | false | 0 | 0 |
+| Cleo lives at 3 Market Sq | false | true | — | 1 | 0 | true | true | Cleo | 3 Market Sq | false | 1 | 0 |
 
 _ƒ markeert een berekende kolom._
 
@@ -299,39 +509,22 @@ _ƒ markeert een berekende kolom._
 
 | Term | Beschrijving | Toelichting |
 |------|-------------|-------------------|
-| **Is Ancestor of Links** | isAncestorOf: one row per pair it links. | — |
-| Name | Berekend als de subject label, gevolgd door ‘ is ancestor of ’, gevolgd door de object label. | _The row in words._ |
+| **Teaches At Link** | teachesAt: one row per pair it links. | — |
+| Name | Berekend als de subject label, gevolgd door ‘ teaches at ’, gevolgd door de object label. | _The row in words._ |
 | Subject | Een gedefinieerd attribuut. | — |
 | Object | Een gedefinieerd attribuut. | — |
 | Is Stated | Een gedefinieerd attribuut. | — |
 | Reasoning | Een gedefinieerd attribuut. | _The row of Reasoning this row reads its switches from._ |
-| Is Ancestor of is in | Waar wanneer de gekoppelde reasoning is een ancestor of is in. | _Whether isAncestorOf is part of the ontology._ |
-| Is Ancestor of Stated Here | Waar wanneer al het volgende geldt: de vlag ‘stated’ is gezet en de vlag ‘ancestor of is in’ is gezet. | _TRUE when this row states isAncestorOf from Subject to Object._ |
-| Is Ancestor of From is Parent of Links Count | Het aantal is parent of links dat is gekoppeld aan de is ancestor of links. | _How many rows of IsParentOfLinks make isAncestorOf true between this row's two ends._ |
-| Holds Directly | Waar wanneer ten minste één van het volgende geldt: de vlag ‘ancestor of stated here’ is gezet of de is ancestor of from is parent of links count groter is dan 0. | _TRUE when isAncestorOf holds between this row's two ends without the Transitive rule: stated, or concluded by the other rules. These are the links the closure runs over._ |
-| Is Ancestor of Closure | Een gedefinieerd attribuut. | _The transitive closure of isAncestorOf: every pair joined by one or more direct links._ |
-| Is Ancestor of Reach Count | Het aantal vw is ancestor of links closure where holds directly dat is gekoppeld aan de is ancestor of links. | _1 when the closure of isAncestorOf joins this row's two ends, by any number of links._ |
-| Transitive is on | Waar wanneer de gekoppelde reasoning is on. | _Whether the rule is switched on. Transitive: a transitive property holds over any number of its links._ |
-| Is Ancestor of Holds | Waar wanneer ten minste één van het volgende geldt: de vlag ‘holds directly’ is gezet of al het volgende geldt: de vlag ‘transitive is on’ is gezet en de is ancestor of reach count groter is dan 0. | _TRUE when isAncestorOf holds between this row's two ends: directly, or over any number of links when the Transitive rule is on._ |
-| Is Ancestor of is Concluded | Waar wanneer al het volgende geldt: de vlag ‘ancestor of holds’ is gezet en de vlag ‘stated’ niet is gezet. | _TRUE when isAncestorOf holds on this row and nobody stated it: a conclusion._ |
-| Subject Label | De name van de gekoppelde subject van de is ancestor of links. | _The name of the individual the row begins at._ |
-| Object Label | De name van de gekoppelde object van de is ancestor of links. | _The name of the individual the row ends at._ |
-| Is Ancestor of is Stated and in | Waar wanneer al het volgende geldt: de vlag ‘stated’ is gezet en de vlag ‘ancestor of is in’ is gezet. | _TRUE when this row states isAncestorOf and isAncestorOf is part of the ontology._ |
-| Conclusion Count | Bepaald op prioriteit: 1 als de vlag ‘ancestor of is concluded’ is gezet; in alle andere gevallen 0. | _How many conclusions are counted on this row._ |
-| Stated Count | Bepaald op prioriteit: 1 als de vlag ‘ancestor of is stated and in’ is gezet; in alle andere gevallen 0. | _How many facts this row states._ |
-
-<details open>
-<summary>Voorbeeldgegevens</summary>
-
-| Name ƒ | Is Stated | Is Ancestor of is in ƒ | Is Ancestor of Stated Here ƒ | Is Ancestor of From is Parent of Links Count ƒ | Holds Directly ƒ | Is Ancestor of Reach Count ƒ | Transitive is on ƒ | Is Ancestor of Holds ƒ | Is Ancestor of is Concluded ƒ | Subject Label ƒ | Object Label ƒ | Is Ancestor of is Stated and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Martin is ancestor of Donny | false | false | — | 0 | — | 0 | true | — | — | Martin | Donny | false | 0 | 0 |
-| Ms. Carter is ancestor of Cleo | false | false | — | 0 | — | 0 | true | — | — | Ms. Carter | Cleo | false | 0 | 0 |
-| Ms. Carter is ancestor of Rory | false | false | — | 0 | — | 0 | true | — | — | Ms. Carter | Rory | false | 0 | 0 |
-
-_ƒ markeert een berekende kolom._
-
-</details>
+| Teaches At is in | Waar wanneer de gekoppelde reasoning is in. | _Whether teachesAt is part of the ontology._ |
+| Teaches At Stated Here | Waar wanneer al het volgende geldt: de vlag ‘stated’ is gezet en de vlag ‘teaches at is in’ is gezet. | _TRUE when this row states teachesAt from Subject to Object._ |
+| Teaches At From Teaches At Paths Count | Het aantal teaches at paths dat is gekoppeld aan de teaches at link. | _How many rows of TeachesAtPaths make teachesAt true between this row's two ends._ |
+| Teaches At Holds | Waar wanneer ten minste één van het volgende geldt: de vlag ‘teaches at stated here’ is gezet of de teaches at from teaches at paths count groter is dan 0. | _TRUE when teachesAt holds from Subject to Object: stated here, or made true by a row of another table._ |
+| Teaches At is Concluded | Waar wanneer al het volgende geldt: de vlag ‘teaches at holds’ is gezet en de vlag ‘stated’ niet is gezet. | _TRUE when teachesAt holds on this row and nobody stated it: a conclusion._ |
+| Subject Label | De name van de gekoppelde subject van de teaches at link. | _The name of the individual the row begins at._ |
+| Object Label | De name van de gekoppelde object van de teaches at link. | _The name of the individual the row ends at._ |
+| Teaches At is Stated and in | Waar wanneer al het volgende geldt: de vlag ‘stated’ is gezet en de vlag ‘teaches at is in’ is gezet. | _TRUE when this row states teachesAt and teachesAt is part of the ontology._ |
+| Conclusion Count | Bepaald op prioriteit: 1 als de vlag ‘teaches at is concluded’ is gezet; in alle andere gevallen 0. | _How many conclusions are counted on this row._ |
+| Stated Count | Bepaald op prioriteit: 1 als de vlag ‘teaches at is stated and in’ is gezet; in alle andere gevallen 0. | _How many facts this row states._ |
 
 | Term | Beschrijving | Toelichting |
 |------|-------------|-------------------|
@@ -353,6 +546,45 @@ _ƒ markeert een berekende kolom._
 | Is Classmate of is Stated and in | Waar wanneer al het volgende geldt: de vlag ‘stated’ is gezet en de vlag ‘classmate of is in’ is gezet. | _TRUE when this row states isClassmateOf and isClassmateOf is part of the ontology._ |
 | Conclusion Count | Bepaald op prioriteit: 1 als de vlag ‘classmate of is concluded’ is gezet; in alle andere gevallen 0. | _How many conclusions are counted on this row._ |
 | Stated Count | Bepaald op prioriteit: 1 als de vlag ‘classmate of is stated and in’ is gezet; in alle andere gevallen 0. | _How many facts this row states._ |
+
+| Term | Beschrijving | Toelichting |
+|------|-------------|-------------------|
+| **Makes Home With Link** | makesHomeWith: one row per pair it links. | — |
+| Name | Berekend als de subject label, gevolgd door ‘ makes their home with ’, gevolgd door de object label. | _The row in words._ |
+| Subject | Een gedefinieerd attribuut. | — |
+| Object | Een gedefinieerd attribuut. | — |
+| Is Stated | Een gedefinieerd attribuut. | — |
+| Reasoning | Een gedefinieerd attribuut. | _The row of Reasoning this row reads its switches from._ |
+| Makes Home With is in | Waar wanneer de gekoppelde reasoning is in. | _Whether makesHomeWith is part of the ontology._ |
+| Makes Home With Stated Here | Waar wanneer al het volgende geldt: de vlag ‘stated’ is gezet en de vlag ‘makes home with is in’ is gezet. | _TRUE when this row states makesHomeWith from Subject to Object._ |
+| Makes Home With From is Child At Home of Links Count | Het aantal is child at home of links dat is gekoppeld aan de makes home with link. | _How many rows of IsChildAtHomeOfLinks make makesHomeWith true between this row's two ends._ |
+| Makes Home With From is Child At Home of Paths Count | Het aantal is child at home of paths dat is gekoppeld aan de makes home with link. | _How many rows of IsChildAtHomeOfPaths make makesHomeWith true between this row's two ends._ |
+| Makes Home With From is Spouse At Home of Links Count | Het aantal is spouse at home of links dat is gekoppeld aan de makes home with link. | _How many rows of IsSpouseAtHomeOfLinks make makesHomeWith true between this row's two ends._ |
+| Makes Home With From is Spouse At Home of Paths Count | Het aantal is spouse at home of paths dat is gekoppeld aan de makes home with link. | _How many rows of IsSpouseAtHomeOfPaths make makesHomeWith true between this row's two ends._ |
+| Holds Directly | Waar wanneer ten minste één van het volgende geldt: de vlag ‘makes home with stated here’ is gezet; de makes home with from is child at home of links count groter is dan 0; de makes home with from is child at home of paths count groter is dan 0; de makes home with from is spouse at home of links count groter is dan 0; of de makes home with from is spouse at home of paths count groter is dan 0. | _TRUE when makesHomeWith holds between this row's two ends without the Transitive rule: stated, or concluded by the other rules. These are the links the closure runs over._ |
+| Makes Home With Closure | Een gedefinieerd attribuut. | _The transitive closure of makesHomeWith: every pair joined by one or more direct links._ |
+| Makes Home With Reach Count | Het aantal vw makes home with links closure where holds directly dat is gekoppeld aan de makes home with link. | _1 when the closure of makesHomeWith joins this row's two ends, by any number of links._ |
+| Transitive is on | Waar wanneer de gekoppelde reasoning is on. | _Whether the rule is switched on. Transitive: a transitive property holds over any number of its links._ |
+| Makes Home With Holds | Waar wanneer ten minste één van het volgende geldt: de vlag ‘holds directly’ is gezet of al het volgende geldt: de vlag ‘transitive is on’ is gezet en de makes home with reach count groter is dan 0. | _TRUE when makesHomeWith holds between this row's two ends: directly, or over any number of links when the Transitive rule is on._ |
+| Makes Home With is Concluded | Waar wanneer al het volgende geldt: de vlag ‘makes home with holds’ is gezet en de vlag ‘stated’ niet is gezet. | _TRUE when makesHomeWith holds on this row and nobody stated it: a conclusion._ |
+| Subject Label | De name van de gekoppelde subject van de makes home with link. | _The name of the individual the row begins at._ |
+| Object Label | De name van de gekoppelde object van de makes home with link. | _The name of the individual the row ends at._ |
+| Makes Home With is Stated and in | Waar wanneer al het volgende geldt: de vlag ‘stated’ is gezet en de vlag ‘makes home with is in’ is gezet. | _TRUE when this row states makesHomeWith and makesHomeWith is part of the ontology._ |
+| Conclusion Count | Bepaald op prioriteit: 1 als de vlag ‘makes home with is concluded’ is gezet; in alle andere gevallen 0. | _How many conclusions are counted on this row._ |
+| Stated Count | Bepaald op prioriteit: 1 als de vlag ‘makes home with is stated and in’ is gezet; in alle andere gevallen 0. | _How many facts this row states._ |
+
+<details open>
+<summary>Voorbeeldgegevens</summary>
+
+| Name ƒ | Is Stated | Makes Home With is in ƒ | Makes Home With Stated Here ƒ | Makes Home With From is Child At Home of Links Count ƒ | Makes Home With From is Child At Home of Paths Count ƒ | Makes Home With From is Spouse At Home of Links Count ƒ | Makes Home With From is Spouse At Home of Paths Count ƒ | Holds Directly ƒ | Makes Home With Reach Count ƒ | Transitive is on ƒ | Makes Home With Holds ƒ | Makes Home With is Concluded ƒ | Subject Label ƒ | Object Label ƒ | Makes Home With is Stated and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Clara makes their home with Martin | false | true | — | 0 | 0 | 0 | 0 | — | 0 | true | — | — | Clara | Martin | false | 0 | 0 |
+| Clara makes their home with Otto | false | true | — | 0 | 0 | 0 | 0 | — | 0 | true | — | — | Clara | Otto | false | 0 | 0 |
+| Cleo makes their home with Ms. Carter | false | true | — | 0 | 0 | 0 | 0 | — | 0 | true | — | — | Cleo | Ms. Carter | false | 0 | 0 |
+
+_ƒ markeert een berekende kolom._
+
+</details>
 
 | Term | Beschrijving | Toelichting |
 |------|-------------|-------------------|
@@ -410,17 +642,18 @@ _ƒ markeert een berekende kolom._
 | Sub Property of | Een gedefinieerd attribuut. | — |
 | Disjoint With | Een gedefinieerd attribuut. | — |
 | Chain of | Een gedefinieerd attribuut. | — |
+| Chain From | Een gedefinieerd attribuut. | — |
 | Domain Class | Een gedefinieerd attribuut. | — |
 | Range Class | Een gedefinieerd attribuut. | — |
 
 <details open>
 <summary>Voorbeeldgegevens</summary>
 
-| Table Name | Ontology Role | Ontology Label | Rdfs Label | Subject Field | Object Field | Value Field | Stated Field | Inverse Label | Inverse Rdfs Label | Inverse Stated Field | Is Symmetric | Is Transitive | Is Functional | Is Irreflexive | Is Asymmetric | Sub Property of | Disjoint With | Chain of | Domain Class | Range Class |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Individuals | individuals | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| IsParentOfLinks | relationship | isParentOf | is parent of | Subject | Object | — | IsStated | isChildOf | is child of | IsStatedAsInverse | — | — | — | — | — | isAncestorOf | isSpouseOf | — | Person | Person |
-| IsFriendOfLinks | relationship | isFriendOf | is friend of | Subject | Object | — | IsStated | — | — | — | true | — | — | — | — | — | — | — | Person | Person |
+| Table Name | Ontology Role | Ontology Label | Rdfs Label | Subject Field | Object Field | Value Field | Stated Field | Inverse Label | Inverse Rdfs Label | Inverse Stated Field | Is Symmetric | Is Transitive | Is Functional | Is Irreflexive | Is Asymmetric | Sub Property of | Disjoint With | Chain of | Chain From | Domain Class | Range Class |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Individuals | individuals | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| IsParentOfLinks | relationship | isParentOf | is parent of | Subject | Object | — | IsStated | isChildOf | is child of | IsStatedAsInverse | — | — | — | — | — | isAncestorOf | isSpouseOf | — | — | Person | Person |
+| IsFriendOfLinks | relationship | isFriendOf | is friend of | Subject | Object | — | IsStated | — | — | — | true | — | — | — | — | — | — | — | — | Person | Person |
 
 </details>
 
@@ -533,21 +766,32 @@ _ƒ markeert een berekende kolom._
 | Subclass is on | Een gedefinieerd attribuut. | _Subclass: a member of a class is a member of each class it is a kind of._ |
 | Disjoint is on | Een gedefinieerd attribuut. | _Disjoint: two properties, or two classes, that are disjoint and both hold are a contradiction._ |
 | Attends is in | Een gedefinieerd attribuut. | _Whether attends is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Has Home is in | Een gedefinieerd attribuut. | _Whether hasHome is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Is Ancestor of is in | Een gedefinieerd attribuut. | _Whether isAncestorOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Is Child At Home of is in | Een gedefinieerd attribuut. | _Whether isChildAtHomeOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Is Child of is in | Een gedefinieerd attribuut. | _Whether isChildOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Is Classmate of is in | Een gedefinieerd attribuut. | _Whether isClassmateOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Is Friend of is in | Een gedefinieerd attribuut. | _Whether isFriendOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Is Grandparent of is in | Een gedefinieerd attribuut. | _Whether isGrandparentOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Is Parent of is in | Een gedefinieerd attribuut. | _Whether isParentOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Is Sibling of is in | Een gedefinieerd attribuut. | _Whether isSiblingOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Is Spouse At Home of is in | Een gedefinieerd attribuut. | _Whether isSpouseAtHomeOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Is Spouse of is in | Een gedefinieerd attribuut. | _Whether isSpouseOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Lives At is in | Een gedefinieerd attribuut. | _Whether livesAt is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Makes Home With is in | Een gedefinieerd attribuut. | _Whether makesHomeWith is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Plays At is in | Een gedefinieerd attribuut. | _Whether playsAt is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Teaches is in | Een gedefinieerd attribuut. | _Whether teaches is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Teaches At is in | Een gedefinieerd attribuut. | _Whether teachesAt is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Bandstand Class is in | Een gedefinieerd attribuut. | _Whether the class Bandstand is part of the ontology. Switched off, nobody is a Bandstand, stated or concluded._ |
 | Big School Class is in | Een gedefinieerd attribuut. | _Whether the class BigSchool is part of the ontology. Switched off, nobody is a BigSchool, stated or concluded._ |
 | Big School Student Class is in | Een gedefinieerd attribuut. | _Whether the class BigSchoolStudent is part of the ontology. Switched off, nobody is a BigSchoolStudent, stated or concluded._ |
 | Building Class is in | Een gedefinieerd attribuut. | _Whether the class Building is part of the ontology. Switched off, nobody is a Building, stated or concluded._ |
+| Child At Home Class is in | Een gedefinieerd attribuut. | _Whether the class ChildAtHome is part of the ontology. Switched off, nobody is a ChildAtHome, stated or concluded._ |
 | Empty Building Class is in | Een gedefinieerd attribuut. | _Whether the class EmptyBuilding is part of the ontology. Switched off, nobody is a EmptyBuilding, stated or concluded._ |
+| Has No Home Stated Class is in | Een gedefinieerd attribuut. | _Whether the class HasNoHomeStated is part of the ontology. Switched off, nobody is a HasNoHomeStated, stated or concluded._ |
+| House Class is in | Een gedefinieerd attribuut. | _Whether the class House is part of the ontology. Switched off, nobody is a House, stated or concluded._ |
+| Juggles Class is in | Een gedefinieerd attribuut. | _Whether the class Juggles is part of the ontology. Switched off, nobody is a Juggles, stated or concluded._ |
+| Not a Parent Class is in | Een gedefinieerd attribuut. | _Whether the class NotAParent is part of the ontology. Switched off, nobody is a NotAParent, stated or concluded._ |
 | Person Class is in | Een gedefinieerd attribuut. | _Whether the class Person is part of the ontology. Switched off, nobody is a Person, stated or concluded._ |
 | School Class is in | Een gedefinieerd attribuut. | _Whether the class School is part of the ontology. Switched off, nobody is a School, stated or concluded._ |
 | Student Class is in | Een gedefinieerd attribuut. | _Whether the class Student is part of the ontology. Switched off, nobody is a Student, stated or concluded._ |
@@ -560,10 +804,15 @@ _ƒ markeert een berekende kolom._
 | Big School Min Size | Een gedefinieerd attribuut. | _A setting: the least number that makes a BigSchool._ |
 | Attends Links Conclusion Count | Het totaal van conclusion count over de attends links gekoppeld aan de reasoning. | _How many conclusions are counted on this row, over every row of AttendsLinks._ |
 | Attends Links Stated Count | Het totaal van stated count over de attends links gekoppeld aan de reasoning. | _How many facts this row states, over every row of AttendsLinks._ |
+| Has Home Links Conclusion Count | Het totaal van conclusion count over de has home links gekoppeld aan de reasoning. | _How many conclusions are counted on this row, over every row of HasHomeLinks._ |
+| Has Home Links Stated Count | Het totaal van stated count over de has home links gekoppeld aan de reasoning. | _How many facts this row states, over every row of HasHomeLinks._ |
 | Individuals Conclusion Count | Het totaal van conclusion count over de individuals gekoppeld aan de reasoning. | _How many conclusions are counted on this row, over every row of Individuals._ |
+| Individuals Contradiction Count | Het totaal van contradiction count over de individuals gekoppeld aan de reasoning. | _How many contradictions this row shows, over every row of Individuals._ |
 | Individuals Stated Count | Het totaal van stated count over de individuals gekoppeld aan de reasoning. | _How many facts this row states, over every row of Individuals._ |
 | Is Ancestor of Links Conclusion Count | Het totaal van conclusion count over de is ancestor of links gekoppeld aan de reasoning. | _How many conclusions are counted on this row, over every row of IsAncestorOfLinks._ |
 | Is Ancestor of Links Stated Count | Het totaal van stated count over de is ancestor of links gekoppeld aan de reasoning. | _How many facts this row states, over every row of IsAncestorOfLinks._ |
+| Is Child At Home of Links Conclusion Count | Het totaal van conclusion count over de is child at home of links gekoppeld aan de reasoning. | _How many conclusions are counted on this row, over every row of IsChildAtHomeOfLinks._ |
+| Is Child At Home of Links Stated Count | Het totaal van stated count over de is child at home of links gekoppeld aan de reasoning. | _How many facts this row states, over every row of IsChildAtHomeOfLinks._ |
 | Is Classmate of Links Conclusion Count | Het totaal van conclusion count over de is classmate of links gekoppeld aan de reasoning. | _How many conclusions are counted on this row, over every row of IsClassmateOfLinks._ |
 | Is Classmate of Links Stated Count | Het totaal van stated count over de is classmate of links gekoppeld aan de reasoning. | _How many facts this row states, over every row of IsClassmateOfLinks._ |
 | Is Friend of Links Conclusion Count | Het totaal van conclusion count over de is friend of links gekoppeld aan de reasoning. | _How many conclusions are counted on this row, over every row of IsFriendOfLinks._ |
@@ -575,33 +824,79 @@ _ƒ markeert een berekende kolom._
 | Is Parent of Links Stated Count | Het totaal van stated count over de is parent of links gekoppeld aan de reasoning. | _How many facts this row states, over every row of IsParentOfLinks._ |
 | Is Sibling of Links Conclusion Count | Het totaal van conclusion count over de is sibling of links gekoppeld aan de reasoning. | _How many conclusions are counted on this row, over every row of IsSiblingOfLinks._ |
 | Is Sibling of Links Stated Count | Het totaal van stated count over de is sibling of links gekoppeld aan de reasoning. | _How many facts this row states, over every row of IsSiblingOfLinks._ |
+| Is Spouse At Home of Links Conclusion Count | Het totaal van conclusion count over de is spouse at home of links gekoppeld aan de reasoning. | _How many conclusions are counted on this row, over every row of IsSpouseAtHomeOfLinks._ |
+| Is Spouse At Home of Links Stated Count | Het totaal van stated count over de is spouse at home of links gekoppeld aan de reasoning. | _How many facts this row states, over every row of IsSpouseAtHomeOfLinks._ |
 | Is Spouse of Links Conclusion Count | Het totaal van conclusion count over de is spouse of links gekoppeld aan de reasoning. | _How many conclusions are counted on this row, over every row of IsSpouseOfLinks._ |
 | Is Spouse of Links Stated Count | Het totaal van stated count over de is spouse of links gekoppeld aan de reasoning. | _How many facts this row states, over every row of IsSpouseOfLinks._ |
+| Lives At Links Conclusion Count | Het totaal van conclusion count over de lives at links gekoppeld aan de reasoning. | _How many conclusions are counted on this row, over every row of LivesAtLinks._ |
+| Lives At Links Stated Count | Het totaal van stated count over de lives at links gekoppeld aan de reasoning. | _How many facts this row states, over every row of LivesAtLinks._ |
+| Makes Home With Links Conclusion Count | Het totaal van conclusion count over de makes home with links gekoppeld aan de reasoning. | _How many conclusions are counted on this row, over every row of MakesHomeWithLinks._ |
+| Makes Home With Links Stated Count | Het totaal van stated count over de makes home with links gekoppeld aan de reasoning. | _How many facts this row states, over every row of MakesHomeWithLinks._ |
 | Plays At Links Conclusion Count | Het totaal van conclusion count over de plays at links gekoppeld aan de reasoning. | _How many conclusions are counted on this row, over every row of PlaysAtLinks._ |
 | Plays At Links Stated Count | Het totaal van stated count over de plays at links gekoppeld aan de reasoning. | _How many facts this row states, over every row of PlaysAtLinks._ |
+| Teaches At Links Conclusion Count | Het totaal van conclusion count over de teaches at links gekoppeld aan de reasoning. | _How many conclusions are counted on this row, over every row of TeachesAtLinks._ |
+| Teaches At Links Stated Count | Het totaal van stated count over de teaches at links gekoppeld aan de reasoning. | _How many facts this row states, over every row of TeachesAtLinks._ |
 | Teaches Links Conclusion Count | Het totaal van conclusion count over de teaches links gekoppeld aan de reasoning. | _How many conclusions are counted on this row, over every row of TeachesLinks._ |
 | Teaches Links Stated Count | Het totaal van stated count over de teaches links gekoppeld aan de reasoning. | _How many facts this row states, over every row of TeachesLinks._ |
 | Bandstand Member Count | Het aantal individuals van de reasoning dat bandstand zijn. | _How many individuals are a Bandstand: stated, concluded or by its definition._ |
 | Big School Member Count | Het aantal individuals van de reasoning dat big school zijn. | _How many individuals are a BigSchool: stated, concluded or by its definition._ |
 | Big School Student Member Count | Het aantal individuals van de reasoning dat big school student zijn. | _How many individuals are a BigSchoolStudent: stated, concluded or by its definition._ |
 | Building Member Count | Het aantal individuals van de reasoning dat building zijn. | _How many individuals are a Building: stated, concluded or by its definition._ |
+| Child At Home Member Count | Het aantal individuals van de reasoning dat child at home zijn. | _How many individuals are a ChildAtHome: stated, concluded or by its definition._ |
 | Empty Building Member Count | Het aantal individuals van de reasoning dat empty building zijn. | _How many individuals are a EmptyBuilding: stated, concluded or by its definition._ |
+| Has No Home Stated Member Count | Het aantal individuals van de reasoning dat has no home stated zijn. | _How many individuals are a HasNoHomeStated: stated, concluded or by its definition._ |
+| House Member Count | Het aantal individuals van de reasoning dat house zijn. | _How many individuals are a House: stated, concluded or by its definition._ |
+| Juggles Member Count | Het aantal individuals van de reasoning dat juggles zijn. | _How many individuals are a Juggles: stated, concluded or by its definition._ |
+| Not a Parent Member Count | Het aantal individuals van de reasoning dat not a parent zijn. | _How many individuals are a NotAParent: stated, concluded or by its definition._ |
 | Person Member Count | Het aantal individuals van de reasoning dat person zijn. | _How many individuals are a Person: stated, concluded or by its definition._ |
 | School Member Count | Het aantal individuals van de reasoning dat school zijn. | _How many individuals are a School: stated, concluded or by its definition._ |
 | Student Member Count | Het aantal individuals van de reasoning dat student zijn. | _How many individuals are a Student: stated, concluded or by its definition._ |
 | Teacher Member Count | Het aantal individuals van de reasoning dat teacher zijn. | _How many individuals are a Teacher: stated, concluded or by its definition._ |
-| Count of Stated Facts | Berekend als de attends links stated count plus de individuals stated count plus de is ancestor of links stated count plus de is classmate of links stated count plus de is friend of links stated count plus de is grandparent of links stated count plus de is parent of links stated count plus de is sibling of links stated count plus de is spouse of links stated count plus de plays at links stated count plus de teaches links stated count. | _How many facts are stated._ |
-| Count of Conclusions | Berekend als de attends links conclusion count plus de individuals conclusion count plus de is ancestor of links conclusion count plus de is classmate of links conclusion count plus de is friend of links conclusion count plus de is grandparent of links conclusion count plus de is parent of links conclusion count plus de is sibling of links conclusion count plus de is spouse of links conclusion count plus de plays at links conclusion count plus de teaches links conclusion count. | _How many facts hold that nobody stated, each counted once._ |
-| Count of Contradictions | Gelijk aan is parent of links contradiction count. | _How many times two disjoint properties, or two disjoint classes, both hold._ |
+| Count of Stated Facts | Berekend als de attends links stated count plus de has home links stated count plus de individuals stated count plus de is ancestor of links stated count plus de is child at home of links stated count plus de is classmate of links stated count plus de is friend of links stated count plus de is grandparent of links stated count plus de is parent of links stated count plus de is sibling of links stated count plus de is spouse at home of links stated count plus de is spouse of links stated count plus de lives at links stated count plus de makes home with links stated count plus de plays at links stated count plus de teaches at links stated count plus de teaches links stated count. | _How many facts are stated._ |
+| Count of Conclusions | Berekend als de attends links conclusion count plus de has home links conclusion count plus de individuals conclusion count plus de is ancestor of links conclusion count plus de is child at home of links conclusion count plus de is classmate of links conclusion count plus de is friend of links conclusion count plus de is grandparent of links conclusion count plus de is parent of links conclusion count plus de is sibling of links conclusion count plus de is spouse at home of links conclusion count plus de is spouse of links conclusion count plus de lives at links conclusion count plus de makes home with links conclusion count plus de plays at links conclusion count plus de teaches at links conclusion count plus de teaches links conclusion count. | _How many facts hold that nobody stated, each counted once._ |
+| Count of Contradictions | Berekend als de individuals contradiction count plus de is parent of links contradiction count. | _How many times two disjoint properties, or two disjoint classes, both hold._ |
 | Count of Violations | Berekend als 0. | _How many times an irreflexive property holds of a thing and itself, or an asymmetric one both ways._ |
 | Is Consistent | Waar wanneer al het volgende geldt: de count of contradictions 0 is en de count of violations 0 is. | _TRUE when nothing that must not hold does._ |
 
 <details open>
 <summary>Voorbeeldgegevens</summary>
 
-| Inverse is on | Symmetric is on | Subproperty is on | Chain is on | Transitive is on | Domain Range is on | Subclass is on | Disjoint is on | Attends is in | Is Ancestor of is in | Is Child of is in | Is Classmate of is in | Is Friend of is in | Is Grandparent of is in | Is Parent of is in | Is Sibling of is in | Is Spouse of is in | Plays At is in | Teaches is in | Bandstand Class is in | Big School Class is in | Big School Student Class is in | Building Class is in | Empty Building Class is in | Person Class is in | School Class is in | Student Class is in | Teacher Class is in | Clock Instant | Clock Set At | Clock is Running | Clock Speed | World Now ƒ | Big School Min Size | Attends Links Conclusion Count ƒ | Attends Links Stated Count ƒ | Individuals Conclusion Count ƒ | Individuals Stated Count ƒ | Is Ancestor of Links Conclusion Count ƒ | Is Ancestor of Links Stated Count ƒ | Is Classmate of Links Conclusion Count ƒ | Is Classmate of Links Stated Count ƒ | Is Friend of Links Conclusion Count ƒ | Is Friend of Links Stated Count ƒ | Is Grandparent of Links Conclusion Count ƒ | Is Grandparent of Links Stated Count ƒ | Is Parent of Links Conclusion Count ƒ | Is Parent of Links Contradiction Count ƒ | Is Parent of Links Stated Count ƒ | Is Sibling of Links Conclusion Count ƒ | Is Sibling of Links Stated Count ƒ | Is Spouse of Links Conclusion Count ƒ | Is Spouse of Links Stated Count ƒ | Plays At Links Conclusion Count ƒ | Plays At Links Stated Count ƒ | Teaches Links Conclusion Count ƒ | Teaches Links Stated Count ƒ | Bandstand Member Count ƒ | Big School Member Count ƒ | Big School Student Member Count ƒ | Building Member Count ƒ | Empty Building Member Count ƒ | Person Member Count ƒ | School Member Count ƒ | Student Member Count ƒ | Teacher Member Count ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Violations ƒ | Is Consistent ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| true | true | true | true | true | true | true | true | true | false | true | false | true | false | true | true | true | false | false | true | true | true | true | true | true | true | true | true | 2026-12-20T12:00:00Z | 2026-12-20T12:00:00Z | true | 1 | 2026-12-24T05:03:45+00:00 | 3 | 0 | 4 | 18 | 15 | 0 | 0 | 0 | 0 | 3 | 3 | 0 | 0 | 4 | 0 | 4 | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 1 | 1 | 4 | 1 | 0 | 8 | 1 | 4 | 1 | 28 | 27 | 0 | 0 | true |
+| Inverse is on | Symmetric is on | Subproperty is on | Chain is on | Transitive is on | Domain Range is on | Subclass is on | Disjoint is on | Attends is in | Has Home is in | Is Ancestor of is in | Is Child At Home of is in | Is Child of is in | Is Classmate of is in | Is Friend of is in | Is Grandparent of is in | Is Parent of is in | Is Sibling of is in | Is Spouse At Home of is in | Is Spouse of is in | Lives At is in | Makes Home With is in | Plays At is in | Teaches is in | Teaches At is in | Bandstand Class is in | Big School Class is in | Big School Student Class is in | Building Class is in | Child At Home Class is in | Empty Building Class is in | Has No Home Stated Class is in | House Class is in | Juggles Class is in | Not a Parent Class is in | Person Class is in | School Class is in | Student Class is in | Teacher Class is in | Clock Instant | Clock Set At | Clock is Running | Clock Speed | World Now ƒ | Big School Min Size | Attends Links Conclusion Count ƒ | Attends Links Stated Count ƒ | Has Home Links Conclusion Count ƒ | Has Home Links Stated Count ƒ | Individuals Conclusion Count ƒ | Individuals Contradiction Count ƒ | Individuals Stated Count ƒ | Is Ancestor of Links Conclusion Count ƒ | Is Ancestor of Links Stated Count ƒ | Is Child At Home of Links Conclusion Count ƒ | Is Child At Home of Links Stated Count ƒ | Is Classmate of Links Conclusion Count ƒ | Is Classmate of Links Stated Count ƒ | Is Friend of Links Conclusion Count ƒ | Is Friend of Links Stated Count ƒ | Is Grandparent of Links Conclusion Count ƒ | Is Grandparent of Links Stated Count ƒ | Is Parent of Links Conclusion Count ƒ | Is Parent of Links Contradiction Count ƒ | Is Parent of Links Stated Count ƒ | Is Sibling of Links Conclusion Count ƒ | Is Sibling of Links Stated Count ƒ | Is Spouse At Home of Links Conclusion Count ƒ | Is Spouse At Home of Links Stated Count ƒ | Is Spouse of Links Conclusion Count ƒ | Is Spouse of Links Stated Count ƒ | Lives At Links Conclusion Count ƒ | Lives At Links Stated Count ƒ | Makes Home With Links Conclusion Count ƒ | Makes Home With Links Stated Count ƒ | Plays At Links Conclusion Count ƒ | Plays At Links Stated Count ƒ | Teaches At Links Conclusion Count ƒ | Teaches At Links Stated Count ƒ | Teaches Links Conclusion Count ƒ | Teaches Links Stated Count ƒ | Bandstand Member Count ƒ | Big School Member Count ƒ | Big School Student Member Count ƒ | Building Member Count ƒ | Child At Home Member Count ƒ | Empty Building Member Count ƒ | Has No Home Stated Member Count ƒ | House Member Count ƒ | Juggles Member Count ƒ | Not a Parent Member Count ƒ | Person Member Count ƒ | School Member Count ƒ | Student Member Count ƒ | Teacher Member Count ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Violations ƒ | Is Consistent ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| true | true | true | true | true | true | true | true | true | true | false | true | true | false | true | false | true | true | true | true | true | true | false | false | false | true | true | true | true | true | true | true | true | true | true | true | true | true | true | 2026-12-20T12:00:00Z | 2026-12-20T12:00:00Z | true | 1 | 2026-12-25T19:41:28+00:00 | 3 | 0 | 4 | 0 | 8 | 23 | 0 | 19 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 3 | 0 | 0 | 4 | 0 | 4 | 1 | 1 | 0 | 0 | 1 | 1 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 4 | 1 | 0 | 0 | 0 | 4 | 0 | 5 | 8 | 1 | 4 | 1 | 40 | 40 | 0 | 0 | true |
+
+_ƒ markeert een berekende kolom._
+
+</details>
+
+| Term | Beschrijving | Toelichting |
+|------|-------------|-------------------|
+| **Is Spouse At Home of Paths** | isSpouseAtHomeOf: every row that makes isSpouseOf true. A path holds when it does and it begins at a HasNoHomeStated. | — |
+| Name | Berekend als de path start label, gevolgd door ‘ is a spouse at home of ’, gevolgd door de path end label. | _The row in words._ |
+| Upper | Een gedefinieerd attribuut. | _The row that makes isSpouseOf true._ |
+| Path Start | De subject van de gekoppelde upper van de is spouse at home of paths. | _Where the path begins: who the isSpouseOf fact is said of._ |
+| Path End | De object van de gekoppelde upper van de is spouse at home of paths. | _Where the path ends: what the isSpouseOf fact links to._ |
+| Upper Holds | Waar wanneer de gekoppelde upper is een spouse of holds. | _Whether the isSpouseOf fact holds._ |
+| Reasoning | Een gedefinieerd attribuut. | _The row of Reasoning this row reads its switches from._ |
+| Meets | Waar wanneer de path start niet de path end is. | _Whether the path does not come back to where it began._ |
+| Chain is on | Waar wanneer de gekoppelde reasoning is on. | _Whether the rule is switched on. Property chain: a property follows from one link then another._ |
+| Start is Has No Home Stated | Waar wanneer de gekoppelde path start is has no home stated. | _Whether the individual the path begins at (PathStart) is a HasNoHomeStated: the chain is from it._ |
+| Holds | Waar wanneer al het volgende geldt: de vlag ‘meets’ is gezet; de vlag ‘chain is on’ is gezet; de vlag ‘upper holds’ is gezet; en de vlag ‘start is has no home stated’ is gezet. | _TRUE when this path makes isSpouseAtHomeOf true from PathStart to PathEnd: the isSpouseOf fact holds, it begins at a HasNoHomeStated, and the Property chain rule is on._ |
+| Is Spouse At Home of is in | Waar wanneer de gekoppelde reasoning is een spouse at home of is in. | _Whether isSpouseAtHomeOf is part of the ontology._ |
+| Is Spouse At Home of Holds | Waar wanneer al het volgende geldt: de vlag ‘holds’ is gezet en de vlag ‘spouse at home of is in’ is gezet. | _TRUE when this row states isSpouseAtHomeOf from PathStart to PathEnd._ |
+| Makes Home With is in | Waar wanneer de gekoppelde reasoning is in. | _Whether makesHomeWith is part of the ontology._ |
+| Subproperty is on | Waar wanneer de gekoppelde reasoning is on. | _Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of._ |
+| Makes Home With Holds | Waar wanneer al het volgende geldt: de vlag ‘holds’ is gezet; de vlag ‘spouse at home of is in’ is gezet; de vlag ‘makes home with is in’ is gezet; de vlag ‘subproperty is on’ is gezet; en de path start niet de path end is. | _TRUE when this row makes makesHomeWith true from PathStart to PathEnd: stated, or concluded by the rules subproperty._ |
+| Path Start Label | De subject label van de gekoppelde upper van de is spouse at home of paths. | _The name of the individual the path begins at._ |
+| Path End Label | De object label van de gekoppelde upper van de is spouse at home of paths. | _The name of the individual the path ends at._ |
+
+<details open>
+<summary>Voorbeeldgegevens</summary>
+
+| Name ƒ | Path Start ƒ | Path End ƒ | Upper Holds ƒ | Meets ƒ | Chain is on ƒ | Start is Has No Home Stated ƒ | Holds ƒ | Is Spouse At Home of is in ƒ | Is Spouse At Home of Holds ƒ | Makes Home With is in ƒ | Subproperty is on ƒ | Makes Home With Holds ƒ | Path Start Label ƒ | Path End Label ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Clara is a spouse at home of Martin | Clara | Martin | true | true | true | — | — | true | — | true | true | — | Clara | Martin |
+| Martin is a spouse at home of Clara | Martin | Clara | true | true | true | — | — | true | — | true | true | — | Martin | Clara |
 
 _ƒ markeert een berekende kolom._
 
@@ -642,6 +937,97 @@ _ƒ markeert een berekende kolom._
 
 | Term | Beschrijving | Toelichting |
 |------|-------------|-------------------|
+| **Is Child At Home of Paths** | isChildAtHomeOf: every row that makes isChildOf true. A path holds when it does and it begins at a ChildAtHome. | — |
+| Name | Berekend als de path start label, gevolgd door ‘ is a child at home of ’, gevolgd door de path end label. | _The row in words._ |
+| Upper | Een gedefinieerd attribuut. | _The row that makes isChildOf true._ |
+| Path Start | De object van de gekoppelde upper van de is child at home of paths. | _Where the path begins: who the isChildOf fact is said of._ |
+| Path End | De subject van de gekoppelde upper van de is child at home of paths. | _Where the path ends: what the isChildOf fact links to._ |
+| Upper Holds | Waar wanneer de gekoppelde upper is child of holds reversed. | _Whether the isChildOf fact holds._ |
+| Reasoning | Een gedefinieerd attribuut. | _The row of Reasoning this row reads its switches from._ |
+| Meets | Waar wanneer de path start niet de path end is. | _Whether the path does not come back to where it began._ |
+| Chain is on | Waar wanneer de gekoppelde reasoning is on. | _Whether the rule is switched on. Property chain: a property follows from one link then another._ |
+| Start is Child At Home | Waar wanneer de gekoppelde path start is een child at home. | _Whether the individual the path begins at (PathStart) is a ChildAtHome: the chain is from it._ |
+| Holds | Waar wanneer al het volgende geldt: de vlag ‘meets’ is gezet; de vlag ‘chain is on’ is gezet; de vlag ‘upper holds’ is gezet; en de vlag ‘start is child at home’ is gezet. | _TRUE when this path makes isChildAtHomeOf true from PathStart to PathEnd: the isChildOf fact holds, it begins at a ChildAtHome, and the Property chain rule is on._ |
+| Is Child At Home of is in | Waar wanneer de gekoppelde reasoning is een child at home of is in. | _Whether isChildAtHomeOf is part of the ontology._ |
+| Is Child At Home of Holds | Waar wanneer al het volgende geldt: de vlag ‘holds’ is gezet en de vlag ‘child at home of is in’ is gezet. | _TRUE when this row states isChildAtHomeOf from PathStart to PathEnd._ |
+| Makes Home With is in | Waar wanneer de gekoppelde reasoning is in. | _Whether makesHomeWith is part of the ontology._ |
+| Subproperty is on | Waar wanneer de gekoppelde reasoning is on. | _Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of._ |
+| Makes Home With Holds | Waar wanneer al het volgende geldt: de vlag ‘holds’ is gezet; de vlag ‘child at home of is in’ is gezet; de vlag ‘makes home with is in’ is gezet; de vlag ‘subproperty is on’ is gezet; en de path start niet de path end is. | _TRUE when this row makes makesHomeWith true from PathStart to PathEnd: stated, or concluded by the rules subproperty._ |
+| Path Start Label | De object label van de gekoppelde upper van de is child at home of paths. | _The name of the individual the path begins at._ |
+| Path End Label | De subject label van de gekoppelde upper van de is child at home of paths. | _The name of the individual the path ends at._ |
+
+<details open>
+<summary>Voorbeeldgegevens</summary>
+
+| Name ƒ | Path Start ƒ | Path End ƒ | Upper Holds ƒ | Meets ƒ | Chain is on ƒ | Start is Child At Home ƒ | Holds ƒ | Is Child At Home of is in ƒ | Is Child At Home of Holds ƒ | Makes Home With is in ƒ | Subproperty is on ƒ | Makes Home With Holds ƒ | Path Start Label ƒ | Path End Label ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Donny is a child at home of Martin | Donny | Martin | true | true | true | — | — | true | — | true | true | — | Donny | Martin |
+| Cleo is a child at home of Ms. Carter | Cleo | MsCarter | true | true | true | — | — | true | — | true | true | — | Cleo | Ms. Carter |
+| Rory is a child at home of Ms. Carter | Rory | MsCarter | true | true | true | — | — | true | — | true | true | — | Rory | Ms. Carter |
+
+_ƒ markeert een berekende kolom._
+
+</details>
+
+| Term | Beschrijving | Toelichting |
+|------|-------------|-------------------|
+| **Lives At Path** | livesAt: every pair of rows that meet, a makesHomeWith fact then a hasHome fact. A path holds when both do. | — |
+| Name | Berekend als de path start label, gevolgd door ‘ lives at ’, gevolgd door de path end label, gevolgd door ‘ through ’, gevolgd door de middle label. | _The row in words._ |
+| Upper | Een gedefinieerd attribuut. | _The row that makes makesHomeWith true._ |
+| Lower | Een gedefinieerd attribuut. | _The row that makes hasHome true._ |
+| Path Start | De subject van de gekoppelde upper van de lives at path. | _Where the path begins: who the makesHomeWith fact is said of._ |
+| Middle | De object van de gekoppelde upper van de lives at path. | _Where the makesHomeWith fact ends._ |
+| Lower Start | De subject van de gekoppelde lower van de lives at path. | _Where the hasHome fact begins._ |
+| Path End | De object van de gekoppelde lower van de lives at path. | _Where the path ends: what the hasHome fact links to._ |
+| Upper Holds | Waar wanneer de gekoppelde upper is makes home with holds. | _Whether the makesHomeWith fact holds._ |
+| Lower Holds | Waar wanneer de gekoppelde lower heeft een home holds. | _Whether the hasHome fact holds._ |
+| Reasoning | Een gedefinieerd attribuut. | _The row of Reasoning this row reads its switches from._ |
+| Meets | Waar wanneer al het volgende geldt: de middle de lower start is en de path start niet de path end is. | _Whether the first fact ends where the second begins, and the path does not come back to where it began._ |
+| Chain is on | Waar wanneer de gekoppelde reasoning is on. | _Whether the rule is switched on. Property chain: a property follows from one link then another._ |
+| Holds | Waar wanneer al het volgende geldt: de vlag ‘meets’ is gezet; de vlag ‘chain is on’ is gezet; de vlag ‘upper holds’ is gezet; en de vlag ‘lower holds’ is gezet. | _TRUE when this path makes livesAt true from PathStart to PathEnd: both facts hold and the Property chain rule is on._ |
+| Lives At is in | Waar wanneer de gekoppelde reasoning is in. | _Whether livesAt is part of the ontology._ |
+| Lives At Holds | Waar wanneer al het volgende geldt: de vlag ‘holds’ is gezet en de vlag ‘lives at is in’ is gezet. | _TRUE when this row states livesAt from PathStart to PathEnd._ |
+| Path Start Label | De subject label van de gekoppelde upper van de lives at path. | _The name of the individual the path begins at._ |
+| Middle Label | De object label van de gekoppelde upper van de lives at path. | _The name of the individual the path passes through._ |
+| Path End Label | De object label van de gekoppelde lower van de lives at path. | _The name of the individual the path ends at._ |
+
+<details open>
+<summary>Voorbeeldgegevens</summary>
+
+| Name ƒ | Path Start ƒ | Middle ƒ | Lower Start ƒ | Path End ƒ | Upper Holds ƒ | Lower Holds ƒ | Meets ƒ | Chain is on ƒ | Holds ƒ | Lives At is in ƒ | Lives At Holds ƒ | Path Start Label ƒ | Middle Label ƒ | Path End Label ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Clara lives at 12 Old Mill Rd through Martin | Clara | Martin | Martin | Home12OldMillRd | — | true | true | true | — | true | — | Clara | Martin | 12 Old Mill Rd |
+| Clara lives at 14 Old Mill Rd through Otto | Clara | Otto | Otto | Home14OldMillRd | — | true | true | true | — | true | — | Clara | Otto | 14 Old Mill Rd |
+| Cleo lives at 3 Market Sq through Ms. Carter | Cleo | MsCarter | MsCarter | Home3MarketSq | — | true | true | true | — | true | — | Cleo | Ms. Carter | 3 Market Sq |
+
+_ƒ markeert een berekende kolom._
+
+</details>
+
+| Term | Beschrijving | Toelichting |
+|------|-------------|-------------------|
+| **Teaches At Path** | teachesAt: every pair of rows that meet, a teaches fact then a attends fact. A path holds when both do. | — |
+| Name | Berekend als de path start label, gevolgd door ‘ teaches at ’, gevolgd door de path end label, gevolgd door ‘ through ’, gevolgd door de middle label. | _The row in words._ |
+| Upper | Een gedefinieerd attribuut. | _The row that makes teaches true._ |
+| Lower | Een gedefinieerd attribuut. | _The row that makes attends true._ |
+| Path Start | De subject van de gekoppelde upper van de teaches at path. | _Where the path begins: who the teaches fact is said of._ |
+| Middle | De object van de gekoppelde upper van de teaches at path. | _Where the teaches fact ends._ |
+| Lower Start | De subject van de gekoppelde lower van de teaches at path. | _Where the attends fact begins._ |
+| Path End | De object van de gekoppelde lower van de teaches at path. | _Where the path ends: what the attends fact links to._ |
+| Upper Holds | Waar wanneer de gekoppelde upper is teaches holds. | _Whether the teaches fact holds._ |
+| Lower Holds | Waar wanneer de gekoppelde lower is attends holds. | _Whether the attends fact holds._ |
+| Reasoning | Een gedefinieerd attribuut. | _The row of Reasoning this row reads its switches from._ |
+| Meets | Waar wanneer al het volgende geldt: de middle de lower start is en de path start niet de path end is. | _Whether the first fact ends where the second begins, and the path does not come back to where it began._ |
+| Chain is on | Waar wanneer de gekoppelde reasoning is on. | _Whether the rule is switched on. Property chain: a property follows from one link then another._ |
+| Holds | Waar wanneer al het volgende geldt: de vlag ‘meets’ is gezet; de vlag ‘chain is on’ is gezet; de vlag ‘upper holds’ is gezet; en de vlag ‘lower holds’ is gezet. | _TRUE when this path makes teachesAt true from PathStart to PathEnd: both facts hold and the Property chain rule is on._ |
+| Teaches At is in | Waar wanneer de gekoppelde reasoning is in. | _Whether teachesAt is part of the ontology._ |
+| Teaches At Holds | Waar wanneer al het volgende geldt: de vlag ‘holds’ is gezet en de vlag ‘teaches at is in’ is gezet. | _TRUE when this row states teachesAt from PathStart to PathEnd._ |
+| Path Start Label | De subject label van de gekoppelde upper van de teaches at path. | _The name of the individual the path begins at._ |
+| Middle Label | De object label van de gekoppelde upper van de teaches at path. | _The name of the individual the path passes through._ |
+| Path End Label | De object label van de gekoppelde lower van de teaches at path. | _The name of the individual the path ends at._ |
+
+| Term | Beschrijving | Toelichting |
+|------|-------------|-------------------|
 | **ERB Fact Source** | Where each kind of fact holds, one row for each property and class: the contract for whoever lists the facts. | — |
 | Kind | Een gedefinieerd attribuut. | _link (a property's fact) or class (a membership)._ |
 | Term | Een gedefinieerd attribuut. | _The property or the class._ |
@@ -660,8 +1046,8 @@ _ƒ markeert een berekende kolom._
 | Kind | Term | Words | Table Name | Subject Field | Object Field | Holds Field | Stated Field | Concluded Field | Rules |
 |---|---|---|---|---|---|---|---|---|---|
 | link | attends | attends | AttendsLinks | Subject | Object | AttendsHolds | IsStated | AttendsIsConcluded | — |
+| link | hasHome | has home | HasHomeLinks | Subject | Object | HasHomeHolds | IsStated | HasHomeIsConcluded | — |
 | link | isAncestorOf | is ancestor of | IsAncestorOfLinks | Subject | Object | IsAncestorOfHolds | IsStated | IsAncestorOfIsConcluded | inverse, subproperty, transitive |
-| link | isChildOf | is child of | IsParentOfLinks | Object | Subject | IsChildOfHoldsReversed | IsStatedAsInverse | IsChildOfIsConcludedReversed | inverse |
 
 </details>
 
@@ -681,6 +1067,7 @@ _ƒ markeert een berekende kolom._
 | Kind | Terms | Table Name | Subject Field | Object Field | Flag Field |
 |---|---|---|---|---|---|
 | disjoint | isParentOf, isSpouseOf | IsParentOfLinks | Subject | Object | IsParentOfClashesIsSpouseOf |
+| disjoint-classes | House, Person | Individuals | IndividualId | — | IsHouseAndPerson |
 
 </details>
 
@@ -724,15 +1111,27 @@ _ƒ markeert een berekende kolom._
 
 - een **is parent of links** kan naar één **individual** verwijzen
 - een **is friend of links** kan naar één **individual** verwijzen
+- een **has home link** kan naar één **individual** verwijzen
 - een **is spouse of links** kan naar één **individual** verwijzen
 - een **attends link** kan naar één **individual** verwijzen
+- een **is ancestor of links** kan naar één **individual** verwijzen
+- een **is child at home of links** kan naar één **individual** verwijzen
+- een **is spouse at home of links** kan naar één **individual** verwijzen
+- een **lives at link** kan naar één **individual** verwijzen
 - een **is grandparent of links** kan naar één **individual** verwijzen
 - een **is sibling of links** kan naar één **individual** verwijzen
-- een **is ancestor of links** kan naar één **individual** verwijzen
+- een **teaches at link** kan naar één **individual** verwijzen
 - een **is classmate of links** kan naar één **individual** verwijzen
+- een **makes home with link** kan naar één **individual** verwijzen
 - een **plays at link** kan naar één **individual** verwijzen
 - een **teaches link** kan naar één **individual** verwijzen
+- een **is spouse at home of paths** kan naar één **is spouse of links** verwijzen
 - een **is grandparent of paths** kan naar één **is parent of links** verwijzen
+- een **is child at home of paths** kan naar één **is parent of links** verwijzen
+- een **lives at path** kan naar één **makes home with link** verwijzen
+- een **lives at path** kan naar één **has home link** verwijzen
+- een **teaches at path** kan naar één **teaches link** verwijzen
+- een **teaches at path** kan naar één **attends link** verwijzen
 
 ## 2b Bereikbaarheidsregels
 
@@ -748,6 +1147,14 @@ enige bron van waarheid; de afgeleide kanten zijn hun noodzakelijke gevolgen._
   - De **sprongafstand** van een bereikbaar paar is de lengte van de kortste keten
     (1 voor een direct beweerde kant).
   - _The transitive closure of isAncestorOf: every pair joined by one or more direct links._
+- **Makes Home With Closure** — een makes home with link is vanaf een andere bereikbaar via de relatie **makes home with**
+  wanneer de tweede vanaf de eerste kan worden bereikt via één of meer **makes home with**-kanten
+  (van zijn subject naar zijn object), direct beweerd of transitief bereikt.
+  - Een kant is **beweerd** wanneer die direct in makes home with links bestaat; hij is **afgeleid**
+    wanneer geen directe kant hem uitspreekt maar hij volgt uit een keten van beweerde kanten.
+  - De **sprongafstand** van een bereikbaar paar is de lengte van de kortste keten
+    (1 voor een direct beweerde kant).
+  - _The transitive closure of makesHomeWith: every pair joined by one or more direct links._
 
 ## 3 Operationele regels
 
@@ -789,215 +1196,408 @@ formulering trouw maar houterig is — een signaal voor optionele herformulering
 | **DR-21 Is Building by Subclass** | Een individual geldt als een building by subclass als al het volgende geldt: de vlag ‘subclass is on’ is gezet en de vlag ‘school’ is gezet. |
 | **DR-22 Building Class is in** | Een individual: building class is in geldt wanneer de gekoppelde reasoning is in. |
 | **DR-23 Is Building** | Een individual geldt als building als al het volgende geldt: de vlag ‘building class is in’ is gezet en ten minste één van het volgende geldt: de vlag ‘stated building’ is gezet of de vlag ‘building by subclass’ is gezet. |
-| **DR-24 Empty Building Count** | Een individual: empty building count is het aantal attends links van de individual dat voldoen aan: holds. |
-| **DR-25 Empty Building Class is in** | Een individual: empty building class is in geldt wanneer de gekoppelde reasoning is in. |
-| **DR-26 Is Empty Building** | Een individual geldt als empty building als al het volgende geldt: de vlag ‘empty building class is in’ is gezet en al het volgende geldt: de vlag ‘building’ is gezet en de empty building count 0 is. |
-| **DR-27 Is Friend of As Subject Count** | Een individual: is friend of as subject count is het aantal is friend of links van de individual dat friend of holds zijn. |
-| **DR-28 Is Parent of As Subject Count** | Een individual: is parent of as subject count is het aantal is parent of links van de individual dat parent of holds zijn. |
-| **DR-29 Is Sibling of As Subject Count** | Een individual: is sibling of as subject count is het aantal is sibling of links van de individual dat sibling of holds zijn. |
-| **DR-30 Is Spouse of As Subject Count** | Een individual: is spouse of as subject count is het aantal is spouse of links van de individual dat spouse of holds zijn. |
-| **DR-31 Is Friend of As Object Count** | Een individual: is friend of as object count is het aantal is friend of links van de individual dat friend of holds zijn. |
-| **DR-32 Is Parent of As Object Count** | Een individual: is parent of as object count is het aantal is parent of links van de individual dat parent of holds zijn. |
-| **DR-33 Is Person by Domain** | Een individual geldt als een person by domain als al het volgende geldt: de vlag ‘domain range is on’ is gezet en ten minste één van het volgende geldt: de is friend of as subject count groter is dan 0; de is parent of as subject count groter is dan 0; de is sibling of as subject count groter is dan 0; de is spouse of as subject count groter is dan 0; de is friend of as object count groter is dan 0; de is parent of as object count groter is dan 0; de has address een waarde heeft; de has favorite color een waarde heeft; of de is juggler, gevolgd door een lege tekenreeks een waarde heeft. |
-| **DR-34 Is Person by Subclass** | Een individual geldt als een person by subclass als al het volgende geldt: de vlag ‘subclass is on’ is gezet en de vlag ‘student’ is gezet. |
-| **DR-35 Person Class is in** | Een individual: person class is in geldt wanneer de gekoppelde reasoning is in. |
-| **DR-36 Is Person** | Een individual geldt als een person als al het volgende geldt: de vlag ‘person class is in’ is gezet en ten minste één van het volgende geldt: de vlag ‘stated person’ is gezet; de vlag ‘person by domain’ is gezet; of de vlag ‘person by subclass’ is gezet. |
-| **DR-37 Teacher Class is in** | Een individual: teacher class is in geldt wanneer de gekoppelde reasoning is in. |
-| **DR-38 Is Teacher** | Een individual geldt als een teacher als al het volgende geldt: de vlag ‘teacher class is in’ is gezet en de vlag ‘stated teacher’ is gezet. |
-| **DR-39 Is Bandstand Concluded** | Een individual geldt als bandstand concluded als al het volgende geldt: de vlag ‘bandstand’ is gezet en de vlag ‘stated bandstand’ niet is gezet. |
-| **DR-40 Is Building Concluded** | Een individual geldt als building concluded als al het volgende geldt: de vlag ‘building’ is gezet en de vlag ‘stated building’ niet is gezet. |
-| **DR-41 Is Person Concluded** | Een individual geldt als person concluded als al het volgende geldt: de vlag ‘person’ is gezet en de vlag ‘stated person’ niet is gezet. |
-| **DR-42 Is School Concluded** | Een individual geldt als school concluded als al het volgende geldt: de vlag ‘school’ is gezet en de vlag ‘stated school’ niet is gezet. |
-| **DR-43 Is Student Concluded** | Een individual geldt als student concluded als al het volgende geldt: de vlag ‘student’ is gezet en de vlag ‘stated student’ niet is gezet. |
-| **DR-44 Is Teacher Concluded** | Een individual geldt als teacher concluded als al het volgende geldt: de vlag ‘teacher’ is gezet en de vlag ‘stated teacher’ niet is gezet. |
-| **DR-45 Is Stated Bandstand and in** | Een individual geldt als een stated bandstand and in als al het volgende geldt: de vlag ‘stated bandstand’ is gezet en de vlag ‘bandstand class is in’ is gezet. |
-| **DR-46 Is Stated Building and in** | Een individual geldt als een stated building and in als al het volgende geldt: de vlag ‘stated building’ is gezet en de vlag ‘building class is in’ is gezet. |
-| **DR-47 Is Stated Person and in** | Een individual geldt als een stated person and in als al het volgende geldt: de vlag ‘stated person’ is gezet en de vlag ‘person class is in’ is gezet. |
-| **DR-48 Is Stated School and in** | Een individual geldt als een stated school and in als al het volgende geldt: de vlag ‘stated school’ is gezet en de vlag ‘school class is in’ is gezet. |
-| **DR-49 Is Stated Student and in** | Een individual geldt als een stated student and in als al het volgende geldt: de vlag ‘stated student’ is gezet en de vlag ‘student class is in’ is gezet. |
-| **DR-50 Is Stated Teacher and in** | Een individual geldt als een stated teacher and in als al het volgende geldt: de vlag ‘stated teacher’ is gezet en de vlag ‘teacher class is in’ is gezet. |
-| **DR-51 Conclusion Count** | Een individual: conclusion count wordt berekend als het aantal van de volgende voorwaarden dat geldt: de vlag ‘bandstand concluded’ is gezet; de vlag ‘big school’ is gezet; de vlag ‘big school student’ is gezet; de vlag ‘building concluded’ is gezet; de vlag ‘empty building’ is gezet; de vlag ‘person concluded’ is gezet; de vlag ‘school concluded’ is gezet; de vlag ‘student concluded’ is gezet; en de vlag ‘teacher concluded’ is gezet. |
-| **DR-52 Stated Count** | Een individual: stated count wordt berekend als het aantal van de volgende voorwaarden dat geldt: de vlag ‘stated bandstand and in’ is gezet; de vlag ‘stated building and in’ is gezet; de vlag ‘stated person and in’ is gezet; de vlag ‘stated school and in’ is gezet; de vlag ‘stated student and in’ is gezet; de vlag ‘stated teacher and in’ is gezet; de has address een waarde heeft; de has favorite color een waarde heeft; de has grade level een waarde heeft; de has role een waarde heeft; en de is juggler, gevolgd door een lege tekenreeks een waarde heeft. |
-| **DR-53 Name** | Een is parent of links: name wordt berekend als de subject label, gevolgd door ‘ is parent of ’, gevolgd door de object label. |
-| **DR-54 Is Child of is in** | Een is parent of links: is child of is in is waar wanneer de gekoppelde reasoning is een child of is in. |
-| **DR-55 Is Parent of is in** | Een is parent of links: is parent of is in is waar wanneer de gekoppelde reasoning is een parent of is in. |
-| **DR-56 Inverse is on** | Een is parent of links: inverse is on geldt wanneer de gekoppelde reasoning is on. |
-| **DR-57 Is Child of Holds Reversed** | Een is parent of links geldt als child of holds reversed als ten minste één van het volgende geldt: al het volgende geldt: de vlag ‘stated’ is gezet; de vlag ‘child of is in’ is gezet; de vlag ‘parent of is in’ is gezet; de vlag ‘inverse is on’ is gezet; en de subject niet de object is of al het volgende geldt: de vlag ‘stated as inverse’ is gezet en de vlag ‘child of is in’ is gezet. |
-| **DR-58 Is Parent of Holds** | Een is parent of links geldt als een parent of holds als ten minste één van het volgende geldt: al het volgende geldt: de vlag ‘stated’ is gezet en de vlag ‘parent of is in’ is gezet of al het volgende geldt: de vlag ‘stated as inverse’ is gezet; de vlag ‘child of is in’ is gezet; de vlag ‘parent of is in’ is gezet; de vlag ‘inverse is on’ is gezet; en de subject niet de object is. |
-| **DR-59 Is Ancestor of is in** | Een is parent of links: is ancestor of is in is waar wanneer de gekoppelde reasoning is een ancestor of is in. |
-| **DR-60 Subproperty is on** | Een is parent of links: subproperty is on geldt wanneer de gekoppelde reasoning is on. |
-| **DR-61 Is Ancestor of Holds** | Een is parent of links geldt als een ancestor of holds als ten minste één van het volgende geldt: al het volgende geldt: de vlag ‘stated’ is gezet; de vlag ‘ancestor of is in’ is gezet; de vlag ‘parent of is in’ is gezet; de vlag ‘subproperty is on’ is gezet; en de subject niet de object is of al het volgende geldt: de vlag ‘stated as inverse’ is gezet; de vlag ‘ancestor of is in’ is gezet; de vlag ‘child of is in’ is gezet; de vlag ‘parent of is in’ is gezet; de vlag ‘inverse is on’ is gezet; de vlag ‘subproperty is on’ is gezet; en de subject niet de object is. |
-| **DR-62 Is Child of is Concluded Reversed** | Een is parent of links geldt als child of is concluded reversed als al het volgende geldt: de vlag ‘child of holds reversed’ is gezet en de vlag ‘stated as inverse’ niet is gezet. |
-| **DR-63 Is Parent of is Concluded** | Een is parent of links geldt als parent of is concluded als al het volgende geldt: de vlag ‘parent of holds’ is gezet en de vlag ‘stated’ niet is gezet. |
-| **DR-64 Is Parent of Meets is Spouse of Count** | Een is parent of links: is parent of meets is spouse of count is het aantal is spouse of links dat is gekoppeld aan de is parent of links. |
-| **DR-65 Disjoint is on** | Een is parent of links: disjoint is on geldt wanneer de gekoppelde reasoning is on. |
-| **DR-66 Is Parent of Clashes is Spouse of** | Een is parent of links geldt als een parent of clashes is spouse of als al het volgende geldt: de vlag ‘disjoint is on’ is gezet; de vlag ‘parent of holds’ is gezet; en de is parent of meets is spouse of count groter is dan 0. |
-| **DR-67 Subject Label** | Een is parent of links: subject label is de name van de gekoppelde subject. |
-| **DR-68 Object Label** | Een is parent of links: object label is de name van de gekoppelde object. |
-| **DR-69 Is Child of is Stated and in** | Een is parent of links geldt als een child of is stated and in als al het volgende geldt: de vlag ‘stated as inverse’ is gezet en de vlag ‘child of is in’ is gezet. |
-| **DR-70 Is Parent of is Stated and in** | Een is parent of links geldt als een parent of is stated and in als al het volgende geldt: de vlag ‘stated’ is gezet en de vlag ‘parent of is in’ is gezet. |
-| **DR-71 Conclusion Count** | Een is parent of links: conclusion count wordt berekend als het aantal van de volgende voorwaarden dat geldt: de vlag ‘child of is concluded reversed’ is gezet en de vlag ‘parent of is concluded’ is gezet. |
-| **DR-72 Contradiction Count** | Het veld ‘contradiction count’ van de is parent of links wordt bepaald volgens de volgende prioriteit:<br>1. 1, als de vlag ‘parent of clashes is spouse of’ is gezet;<br>2. in alle andere gevallen 0. |
-| **DR-73 Stated Count** | Een is parent of links: stated count wordt berekend als het aantal van de volgende voorwaarden dat geldt: de vlag ‘child of is stated and in’ is gezet en de vlag ‘parent of is stated and in’ is gezet. |
-| **DR-74 Name** | Een is friend of links: name wordt berekend als de subject label, gevolgd door ‘ is friend of ’, gevolgd door de object label. |
-| **DR-75 Is Friend of is in** | Een is friend of links: is friend of is in is waar wanneer de gekoppelde reasoning is een friend of is in. |
-| **DR-76 Is Friend of Stated Here** | Een is friend of links geldt als een friend of stated here als al het volgende geldt: de vlag ‘stated’ is gezet en de vlag ‘friend of is in’ is gezet. |
-| **DR-77 Symmetric is on** | Een is friend of links: symmetric is on geldt wanneer de gekoppelde reasoning is on. |
-| **DR-78 Is Friend of Holds Reversed** | Een is friend of links geldt als friend of holds reversed als al het volgende geldt: de vlag ‘stated’ is gezet; de vlag ‘friend of is in’ is gezet; de vlag ‘symmetric is on’ is gezet; en de subject niet de object is. |
-| **DR-79 Is Friend of From is Friend of Links Reversed Count** | Een is friend of links: is friend of from is friend of links reversed count is het aantal is friend of links dat is gekoppeld aan de is friend of links. |
-| **DR-80 Is Friend of Holds** | Een is friend of links geldt als een friend of holds als ten minste één van het volgende geldt: de vlag ‘friend of stated here’ is gezet of de is friend of from is friend of links reversed count groter is dan 0. |
-| **DR-81 Is Friend of is Concluded** | Een is friend of links geldt als friend of is concluded als al het volgende geldt: de vlag ‘friend of holds’ is gezet en de vlag ‘stated’ niet is gezet. |
-| **DR-82 Subject Label** | Een is friend of links: subject label is de name van de gekoppelde subject. |
-| **DR-83 Object Label** | Een is friend of links: object label is de name van de gekoppelde object. |
-| **DR-84 Is Friend of is Stated and in** | Een is friend of links geldt als een friend of is stated and in als al het volgende geldt: de vlag ‘stated’ is gezet en de vlag ‘friend of is in’ is gezet. |
-| **DR-85 Conclusion Count** | Het veld ‘conclusion count’ van de is friend of links wordt bepaald volgens de volgende prioriteit:<br>1. 1, als de vlag ‘friend of is concluded’ is gezet;<br>2. in alle andere gevallen 0. |
-| **DR-86 Stated Count** | Het veld ‘stated count’ van de is friend of links wordt bepaald volgens de volgende prioriteit:<br>1. 1, als de vlag ‘friend of is stated and in’ is gezet;<br>2. in alle andere gevallen 0. |
-| **DR-87 Name** | Een is spouse of links: name wordt berekend als de subject label, gevolgd door ‘ is spouse of ’, gevolgd door de object label. |
-| **DR-88 Is Spouse of is in** | Een is spouse of links: is spouse of is in is waar wanneer de gekoppelde reasoning is een spouse of is in. |
-| **DR-89 Is Spouse of Stated Here** | Een is spouse of links geldt als een spouse of stated here als al het volgende geldt: de vlag ‘stated’ is gezet en de vlag ‘spouse of is in’ is gezet. |
-| **DR-90 Symmetric is on** | Een is spouse of links: symmetric is on geldt wanneer de gekoppelde reasoning is on. |
-| **DR-91 Is Spouse of Holds Reversed** | Een is spouse of links geldt als spouse of holds reversed als al het volgende geldt: de vlag ‘stated’ is gezet; de vlag ‘spouse of is in’ is gezet; de vlag ‘symmetric is on’ is gezet; en de subject niet de object is. |
-| **DR-92 Is Spouse of From is Spouse of Links Reversed Count** | Een is spouse of links: is spouse of from is spouse of links reversed count is het aantal is spouse of links dat is gekoppeld aan de is spouse of links. |
-| **DR-93 Is Spouse of Holds** | Een is spouse of links geldt als een spouse of holds als ten minste één van het volgende geldt: de vlag ‘spouse of stated here’ is gezet of de is spouse of from is spouse of links reversed count groter is dan 0. |
-| **DR-94 Is Spouse of is Concluded** | Een is spouse of links geldt als spouse of is concluded als al het volgende geldt: de vlag ‘spouse of holds’ is gezet en de vlag ‘stated’ niet is gezet. |
-| **DR-95 Subject Label** | Een is spouse of links: subject label is de name van de gekoppelde subject. |
-| **DR-96 Object Label** | Een is spouse of links: object label is de name van de gekoppelde object. |
-| **DR-97 Is Spouse of is Stated and in** | Een is spouse of links geldt als een spouse of is stated and in als al het volgende geldt: de vlag ‘stated’ is gezet en de vlag ‘spouse of is in’ is gezet. |
-| **DR-98 Conclusion Count** | Het veld ‘conclusion count’ van de is spouse of links wordt bepaald volgens de volgende prioriteit:<br>1. 1, als de vlag ‘spouse of is concluded’ is gezet;<br>2. in alle andere gevallen 0. |
-| **DR-99 Stated Count** | Het veld ‘stated count’ van de is spouse of links wordt bepaald volgens de volgende prioriteit:<br>1. 1, als de vlag ‘spouse of is stated and in’ is gezet;<br>2. in alle andere gevallen 0. |
-| **DR-100 Name** | Een attends link: name wordt berekend als de subject label, gevolgd door ‘ attends ’, gevolgd door de object label. |
-| **DR-101 Attends is in** | Een attends link: attends is in geldt wanneer de gekoppelde reasoning is in. |
-| **DR-102 Attends Holds** | Een attends link geldt als voldoend aan: holds als al het volgende geldt: de vlag ‘stated’ is gezet en de vlag ‘attends is in’ is gezet. |
-| **DR-103 Subject is Student** | Een attends link: subject is student is waar wanneer de gekoppelde subject is een student. |
-| **DR-104 Object is Big School** | Een attends link: object is big school is waar wanneer de gekoppelde object is een big school. |
-| **DR-105 Attends is Concluded** | Een attends link geldt als voldoend aan: is concluded als al het volgende geldt: de vlag ‘attends holds’ is gezet en de vlag ‘stated’ niet is gezet. |
-| **DR-106 Subject Label** | Een attends link: subject label is de name van de gekoppelde subject. |
-| **DR-107 Object Label** | Een attends link: object label is de name van de gekoppelde object. |
-| **DR-108 Attends is Stated and in** | Een attends link geldt als voldoend aan: is stated and in als al het volgende geldt: de vlag ‘stated’ is gezet en de vlag ‘attends is in’ is gezet. |
-| **DR-109 Conclusion Count** | Het veld ‘conclusion count’ van de attends link wordt bepaald volgens de volgende prioriteit:<br>1. 1, als de vlag ‘attends is concluded’ is gezet;<br>2. in alle andere gevallen 0. |
-| **DR-110 Stated Count** | Het veld ‘stated count’ van de attends link wordt bepaald volgens de volgende prioriteit:<br>1. 1, als de vlag ‘attends is stated and in’ is gezet;<br>2. in alle andere gevallen 0. |
-| **DR-111 Name** | Een is grandparent of links: name wordt berekend als de subject label, gevolgd door ‘ is grandparent of ’, gevolgd door de object label. |
-| **DR-112 Is Grandparent of is in** | Een is grandparent of links: is grandparent of is in is waar wanneer de gekoppelde reasoning is een grandparent of is in. |
-| **DR-113 Is Grandparent of Stated Here** | Een is grandparent of links geldt als een grandparent of stated here als al het volgende geldt: de vlag ‘stated’ is gezet en de vlag ‘grandparent of is in’ is gezet. |
-| **DR-114 Is Grandparent of From is Grandparent of Paths Count** | Een is grandparent of links: is grandparent of from is grandparent of paths count is het aantal is grandparent of paths dat is gekoppeld aan de is grandparent of links. |
-| **DR-115 Is Grandparent of Holds** | Een is grandparent of links geldt als een grandparent of holds als ten minste één van het volgende geldt: de vlag ‘grandparent of stated here’ is gezet of de is grandparent of from is grandparent of paths count groter is dan 0. |
-| **DR-116 Is Grandparent of is Concluded** | Een is grandparent of links geldt als grandparent of is concluded als al het volgende geldt: de vlag ‘grandparent of holds’ is gezet en de vlag ‘stated’ niet is gezet. |
-| **DR-117 Subject Label** | Een is grandparent of links: subject label is de name van de gekoppelde subject. |
-| **DR-118 Object Label** | Een is grandparent of links: object label is de name van de gekoppelde object. |
-| **DR-119 Is Grandparent of is Stated and in** | Een is grandparent of links geldt als een grandparent of is stated and in als al het volgende geldt: de vlag ‘stated’ is gezet en de vlag ‘grandparent of is in’ is gezet. |
-| **DR-120 Conclusion Count** | Het veld ‘conclusion count’ van de is grandparent of links wordt bepaald volgens de volgende prioriteit:<br>1. 1, als de vlag ‘grandparent of is concluded’ is gezet;<br>2. in alle andere gevallen 0. |
-| **DR-121 Stated Count** | Het veld ‘stated count’ van de is grandparent of links wordt bepaald volgens de volgende prioriteit:<br>1. 1, als de vlag ‘grandparent of is stated and in’ is gezet;<br>2. in alle andere gevallen 0. |
-| **DR-122 Name** | Een is sibling of links: name wordt berekend als de subject label, gevolgd door ‘ is sibling of ’, gevolgd door de object label. |
-| **DR-123 Is Sibling of is in** | Een is sibling of links: is sibling of is in is waar wanneer de gekoppelde reasoning is een sibling of is in. |
-| **DR-124 Is Sibling of Stated Here** | Een is sibling of links geldt als een sibling of stated here als al het volgende geldt: de vlag ‘stated’ is gezet en de vlag ‘sibling of is in’ is gezet. |
-| **DR-125 Symmetric is on** | Een is sibling of links: symmetric is on geldt wanneer de gekoppelde reasoning is on. |
-| **DR-126 Is Sibling of Holds Reversed** | Een is sibling of links geldt als sibling of holds reversed als al het volgende geldt: de vlag ‘stated’ is gezet; de vlag ‘sibling of is in’ is gezet; de vlag ‘symmetric is on’ is gezet; en de subject niet de object is. |
-| **DR-127 Is Sibling of From is Sibling of Links Reversed Count** | Een is sibling of links: is sibling of from is sibling of links reversed count is het aantal is sibling of links dat is gekoppeld aan de is sibling of links. |
-| **DR-128 Is Sibling of Holds** | Een is sibling of links geldt als een sibling of holds als ten minste één van het volgende geldt: de vlag ‘sibling of stated here’ is gezet of de is sibling of from is sibling of links reversed count groter is dan 0. |
-| **DR-129 Is Sibling of is Concluded** | Een is sibling of links geldt als sibling of is concluded als al het volgende geldt: de vlag ‘sibling of holds’ is gezet en de vlag ‘stated’ niet is gezet. |
-| **DR-130 Subject Label** | Een is sibling of links: subject label is de name van de gekoppelde subject. |
-| **DR-131 Object Label** | Een is sibling of links: object label is de name van de gekoppelde object. |
-| **DR-132 Is Sibling of is Stated and in** | Een is sibling of links geldt als een sibling of is stated and in als al het volgende geldt: de vlag ‘stated’ is gezet en de vlag ‘sibling of is in’ is gezet. |
-| **DR-133 Conclusion Count** | Het veld ‘conclusion count’ van de is sibling of links wordt bepaald volgens de volgende prioriteit:<br>1. 1, als de vlag ‘sibling of is concluded’ is gezet;<br>2. in alle andere gevallen 0. |
-| **DR-134 Stated Count** | Het veld ‘stated count’ van de is sibling of links wordt bepaald volgens de volgende prioriteit:<br>1. 1, als de vlag ‘sibling of is stated and in’ is gezet;<br>2. in alle andere gevallen 0. |
-| **DR-135 Name** | Een is ancestor of links: name wordt berekend als de subject label, gevolgd door ‘ is ancestor of ’, gevolgd door de object label. |
-| **DR-136 Is Ancestor of is in** | Een is ancestor of links: is ancestor of is in is waar wanneer de gekoppelde reasoning is een ancestor of is in. |
-| **DR-137 Is Ancestor of Stated Here** | Een is ancestor of links geldt als een ancestor of stated here als al het volgende geldt: de vlag ‘stated’ is gezet en de vlag ‘ancestor of is in’ is gezet. |
-| **DR-138 Is Ancestor of From is Parent of Links Count** | Een is ancestor of links: is ancestor of from is parent of links count is het aantal is parent of links dat is gekoppeld aan de is ancestor of links. |
-| **DR-139 Holds Directly** | Een is ancestor of links geldt als voldoend aan: directly als ten minste één van het volgende geldt: de vlag ‘ancestor of stated here’ is gezet of de is ancestor of from is parent of links count groter is dan 0. |
-| **DR-140 Is Ancestor of Reach Count** | Een is ancestor of links: is ancestor of reach count is het aantal vw is ancestor of links closure where holds directly dat is gekoppeld aan de is ancestor of links. |
-| **DR-141 Transitive is on** | Een is ancestor of links: transitive is on geldt wanneer de gekoppelde reasoning is on. |
-| **DR-142 Is Ancestor of Holds** | Een is ancestor of links geldt als een ancestor of holds als ten minste één van het volgende geldt: de vlag ‘holds directly’ is gezet of al het volgende geldt: de vlag ‘transitive is on’ is gezet en de is ancestor of reach count groter is dan 0. |
-| **DR-143 Is Ancestor of is Concluded** | Een is ancestor of links geldt als ancestor of is concluded als al het volgende geldt: de vlag ‘ancestor of holds’ is gezet en de vlag ‘stated’ niet is gezet. |
-| **DR-144 Subject Label** | Een is ancestor of links: subject label is de name van de gekoppelde subject. |
-| **DR-145 Object Label** | Een is ancestor of links: object label is de name van de gekoppelde object. |
-| **DR-146 Is Ancestor of is Stated and in** | Een is ancestor of links geldt als een ancestor of is stated and in als al het volgende geldt: de vlag ‘stated’ is gezet en de vlag ‘ancestor of is in’ is gezet. |
-| **DR-147 Conclusion Count** | Het veld ‘conclusion count’ van de is ancestor of links wordt bepaald volgens de volgende prioriteit:<br>1. 1, als de vlag ‘ancestor of is concluded’ is gezet;<br>2. in alle andere gevallen 0. |
-| **DR-148 Stated Count** | Het veld ‘stated count’ van de is ancestor of links wordt bepaald volgens de volgende prioriteit:<br>1. 1, als de vlag ‘ancestor of is stated and in’ is gezet;<br>2. in alle andere gevallen 0. |
-| **DR-149 Name** | Een is classmate of links: name wordt berekend als de subject label, gevolgd door ‘ is classmate of ’, gevolgd door de object label. |
-| **DR-150 Is Classmate of is in** | Een is classmate of links: is classmate of is in is waar wanneer de gekoppelde reasoning is een classmate of is in. |
-| **DR-151 Is Classmate of Stated Here** | Een is classmate of links geldt als een classmate of stated here als al het volgende geldt: de vlag ‘stated’ is gezet en de vlag ‘classmate of is in’ is gezet. |
-| **DR-152 Symmetric is on** | Een is classmate of links: symmetric is on geldt wanneer de gekoppelde reasoning is on. |
-| **DR-153 Is Classmate of Holds Reversed** | Een is classmate of links geldt als classmate of holds reversed als al het volgende geldt: de vlag ‘stated’ is gezet; de vlag ‘classmate of is in’ is gezet; de vlag ‘symmetric is on’ is gezet; en de subject niet de object is. |
-| **DR-154 Is Classmate of From is Classmate of Links Reversed Count** | Een is classmate of links: is classmate of from is classmate of links reversed count is het aantal is classmate of links dat is gekoppeld aan de is classmate of links. |
-| **DR-155 Is Classmate of Holds** | Een is classmate of links geldt als een classmate of holds als ten minste één van het volgende geldt: de vlag ‘classmate of stated here’ is gezet of de is classmate of from is classmate of links reversed count groter is dan 0. |
-| **DR-156 Is Classmate of is Concluded** | Een is classmate of links geldt als classmate of is concluded als al het volgende geldt: de vlag ‘classmate of holds’ is gezet en de vlag ‘stated’ niet is gezet. |
-| **DR-157 Subject Label** | Een is classmate of links: subject label is de name van de gekoppelde subject. |
-| **DR-158 Object Label** | Een is classmate of links: object label is de name van de gekoppelde object. |
-| **DR-159 Is Classmate of is Stated and in** | Een is classmate of links geldt als een classmate of is stated and in als al het volgende geldt: de vlag ‘stated’ is gezet en de vlag ‘classmate of is in’ is gezet. |
-| **DR-160 Conclusion Count** | Het veld ‘conclusion count’ van de is classmate of links wordt bepaald volgens de volgende prioriteit:<br>1. 1, als de vlag ‘classmate of is concluded’ is gezet;<br>2. in alle andere gevallen 0. |
-| **DR-161 Stated Count** | Het veld ‘stated count’ van de is classmate of links wordt bepaald volgens de volgende prioriteit:<br>1. 1, als de vlag ‘classmate of is stated and in’ is gezet;<br>2. in alle andere gevallen 0. |
-| **DR-162 Name** | Een plays at link: name wordt berekend als de subject label, gevolgd door ‘ plays at ’, gevolgd door de object label. |
-| **DR-163 Plays At is in** | Een plays at link: plays at is in geldt wanneer de gekoppelde reasoning is in. |
-| **DR-164 Plays At Holds** | Een plays at link geldt als voldoend aan: at holds als al het volgende geldt: de vlag ‘stated’ is gezet en de vlag ‘plays at is in’ is gezet. |
-| **DR-165 Plays At is Concluded** | Een plays at link geldt als voldoend aan: at is concluded als al het volgende geldt: de vlag ‘plays at holds’ is gezet en de vlag ‘stated’ niet is gezet. |
-| **DR-166 Subject Label** | Een plays at link: subject label is de name van de gekoppelde subject. |
-| **DR-167 Object Label** | Een plays at link: object label is de name van de gekoppelde object. |
-| **DR-168 Plays At is Stated and in** | Een plays at link geldt als voldoend aan: at is stated and in als al het volgende geldt: de vlag ‘stated’ is gezet en de vlag ‘plays at is in’ is gezet. |
-| **DR-169 Conclusion Count** | Het veld ‘conclusion count’ van de plays at link wordt bepaald volgens de volgende prioriteit:<br>1. 1, als de vlag ‘plays at is concluded’ is gezet;<br>2. in alle andere gevallen 0. |
-| **DR-170 Stated Count** | Het veld ‘stated count’ van de plays at link wordt bepaald volgens de volgende prioriteit:<br>1. 1, als de vlag ‘plays at is stated and in’ is gezet;<br>2. in alle andere gevallen 0. |
-| **DR-171 Name** | Een teaches link: name wordt berekend als de subject label, gevolgd door ‘ teaches ’, gevolgd door de object label. |
-| **DR-172 Teaches is in** | Een teaches link: teaches is in geldt wanneer de gekoppelde reasoning is in. |
-| **DR-173 Teaches Holds** | Een teaches link geldt als voldoend aan: holds als al het volgende geldt: de vlag ‘stated’ is gezet en de vlag ‘teaches is in’ is gezet. |
-| **DR-174 Teaches is Concluded** | Een teaches link geldt als voldoend aan: is concluded als al het volgende geldt: de vlag ‘teaches holds’ is gezet en de vlag ‘stated’ niet is gezet. |
-| **DR-175 Subject Label** | Een teaches link: subject label is de name van de gekoppelde subject. |
-| **DR-176 Object Label** | Een teaches link: object label is de name van de gekoppelde object. |
-| **DR-177 Teaches is Stated and in** | Een teaches link geldt als voldoend aan: is stated and in als al het volgende geldt: de vlag ‘stated’ is gezet en de vlag ‘teaches is in’ is gezet. |
-| **DR-178 Conclusion Count** | Het veld ‘conclusion count’ van de teaches link wordt bepaald volgens de volgende prioriteit:<br>1. 1, als de vlag ‘teaches is concluded’ is gezet;<br>2. in alle andere gevallen 0. |
-| **DR-179 Stated Count** | Het veld ‘stated count’ van de teaches link wordt bepaald volgens de volgende prioriteit:<br>1. 1, als de vlag ‘teaches is stated and in’ is gezet;<br>2. in alle andere gevallen 0. |
-| **DR-180 World Now** | Een reasoning: world now wordt berekend als het aantal seconden van de clock set at tot de huidige datum en tijd maal de clock speed afgerond op 0 decimalen seconden na de clock instant als al het volgende geldt: de vlag ‘clock is running’ is gezet en de clock set at een waarde heeft, in alle andere gevallen de clock instant als de clock instant een waarde heeft, in alle andere gevallen geen waarde. ⚠︎ mechanisch <!-- rulespeak:reword --> |
-| **DR-181 Attends Links Conclusion Count** | Een reasoning: attends links conclusion count is het totaal van conclusion count over de attends links gekoppeld aan de reasoning. |
-| **DR-182 Attends Links Stated Count** | Een reasoning: attends links stated count is het totaal van stated count over de attends links gekoppeld aan de reasoning. |
-| **DR-183 Individuals Conclusion Count** | Een reasoning: individuals conclusion count is het totaal van conclusion count over de individuals gekoppeld aan de reasoning. |
-| **DR-184 Individuals Stated Count** | Een reasoning: individuals stated count is het totaal van stated count over de individuals gekoppeld aan de reasoning. |
-| **DR-185 Is Ancestor of Links Conclusion Count** | Een reasoning: is ancestor of links conclusion count is het totaal van conclusion count over de is ancestor of links gekoppeld aan de reasoning. |
-| **DR-186 Is Ancestor of Links Stated Count** | Een reasoning: is ancestor of links stated count is het totaal van stated count over de is ancestor of links gekoppeld aan de reasoning. |
-| **DR-187 Is Classmate of Links Conclusion Count** | Een reasoning: is classmate of links conclusion count is het totaal van conclusion count over de is classmate of links gekoppeld aan de reasoning. |
-| **DR-188 Is Classmate of Links Stated Count** | Een reasoning: is classmate of links stated count is het totaal van stated count over de is classmate of links gekoppeld aan de reasoning. |
-| **DR-189 Is Friend of Links Conclusion Count** | Een reasoning: is friend of links conclusion count is het totaal van conclusion count over de is friend of links gekoppeld aan de reasoning. |
-| **DR-190 Is Friend of Links Stated Count** | Een reasoning: is friend of links stated count is het totaal van stated count over de is friend of links gekoppeld aan de reasoning. |
-| **DR-191 Is Grandparent of Links Conclusion Count** | Een reasoning: is grandparent of links conclusion count is het totaal van conclusion count over de is grandparent of links gekoppeld aan de reasoning. |
-| **DR-192 Is Grandparent of Links Stated Count** | Een reasoning: is grandparent of links stated count is het totaal van stated count over de is grandparent of links gekoppeld aan de reasoning. |
-| **DR-193 Is Parent of Links Conclusion Count** | Een reasoning: is parent of links conclusion count is het totaal van conclusion count over de is parent of links gekoppeld aan de reasoning. |
-| **DR-194 Is Parent of Links Contradiction Count** | Een reasoning: is parent of links contradiction count is het totaal van contradiction count over de is parent of links gekoppeld aan de reasoning. |
-| **DR-195 Is Parent of Links Stated Count** | Een reasoning: is parent of links stated count is het totaal van stated count over de is parent of links gekoppeld aan de reasoning. |
-| **DR-196 Is Sibling of Links Conclusion Count** | Een reasoning: is sibling of links conclusion count is het totaal van conclusion count over de is sibling of links gekoppeld aan de reasoning. |
-| **DR-197 Is Sibling of Links Stated Count** | Een reasoning: is sibling of links stated count is het totaal van stated count over de is sibling of links gekoppeld aan de reasoning. |
-| **DR-198 Is Spouse of Links Conclusion Count** | Een reasoning: is spouse of links conclusion count is het totaal van conclusion count over de is spouse of links gekoppeld aan de reasoning. |
-| **DR-199 Is Spouse of Links Stated Count** | Een reasoning: is spouse of links stated count is het totaal van stated count over de is spouse of links gekoppeld aan de reasoning. |
-| **DR-200 Plays At Links Conclusion Count** | Een reasoning: plays at links conclusion count is het totaal van conclusion count over de plays at links gekoppeld aan de reasoning. |
-| **DR-201 Plays At Links Stated Count** | Een reasoning: plays at links stated count is het totaal van stated count over de plays at links gekoppeld aan de reasoning. |
-| **DR-202 Teaches Links Conclusion Count** | Een reasoning: teaches links conclusion count is het totaal van conclusion count over de teaches links gekoppeld aan de reasoning. |
-| **DR-203 Teaches Links Stated Count** | Een reasoning: teaches links stated count is het totaal van stated count over de teaches links gekoppeld aan de reasoning. |
-| **DR-204 Bandstand Member Count** | Een reasoning: bandstand member count is het aantal individuals van de reasoning dat bandstand zijn. |
-| **DR-205 Big School Member Count** | Een reasoning: big school member count is het aantal individuals van de reasoning dat big school zijn. |
-| **DR-206 Big School Student Member Count** | Een reasoning: big school student member count is het aantal individuals van de reasoning dat big school student zijn. |
-| **DR-207 Building Member Count** | Een reasoning: building member count is het aantal individuals van de reasoning dat building zijn. |
-| **DR-208 Empty Building Member Count** | Een reasoning: empty building member count is het aantal individuals van de reasoning dat empty building zijn. |
-| **DR-209 Person Member Count** | Een reasoning: person member count is het aantal individuals van de reasoning dat person zijn. |
-| **DR-210 School Member Count** | Een reasoning: school member count is het aantal individuals van de reasoning dat school zijn. |
-| **DR-211 Student Member Count** | Een reasoning: student member count is het aantal individuals van de reasoning dat student zijn. |
-| **DR-212 Teacher Member Count** | Een reasoning: teacher member count is het aantal individuals van de reasoning dat teacher zijn. |
-| **DR-213 Count of Stated Facts** | Een reasoning: count of stated facts wordt berekend als de attends links stated count plus de individuals stated count plus de is ancestor of links stated count plus de is classmate of links stated count plus de is friend of links stated count plus de is grandparent of links stated count plus de is parent of links stated count plus de is sibling of links stated count plus de is spouse of links stated count plus de plays at links stated count plus de teaches links stated count. |
-| **DR-214 Count of Conclusions** | Een reasoning: count of conclusions wordt berekend als de attends links conclusion count plus de individuals conclusion count plus de is ancestor of links conclusion count plus de is classmate of links conclusion count plus de is friend of links conclusion count plus de is grandparent of links conclusion count plus de is parent of links conclusion count plus de is sibling of links conclusion count plus de is spouse of links conclusion count plus de plays at links conclusion count plus de teaches links conclusion count. |
-| **DR-215 Count of Contradictions** | Een reasoning: count of contradictions is gelijk aan is parent of links contradiction count. |
-| **DR-216 Count of Violations** | Een reasoning: count of violations wordt berekend als 0. |
-| **DR-217 Is Consistent** | Een reasoning geldt als consistent als al het volgende geldt: de count of contradictions 0 is en de count of violations 0 is. |
-| **DR-218 Name** | Een is grandparent of paths: name wordt berekend als de path start label, gevolgd door ‘ is grandparent of ’, gevolgd door de path end label, gevolgd door ‘ through ’, gevolgd door de middle label. |
-| **DR-219 Path Start** | Een is grandparent of paths: path start is de subject van de gekoppelde upper. |
-| **DR-220 Middle** | Een is grandparent of paths: middle is de object van de gekoppelde upper. |
-| **DR-221 Lower Start** | Een is grandparent of paths: lower start is de subject van de gekoppelde lower. |
-| **DR-222 Path End** | Een is grandparent of paths: path end is de object van de gekoppelde lower. |
-| **DR-223 Upper Holds** | Een is grandparent of paths: upper holds is waar wanneer de gekoppelde upper is een parent of holds. |
-| **DR-224 Lower Holds** | Een is grandparent of paths: lower holds is waar wanneer de gekoppelde lower is een parent of holds. |
-| **DR-225 Meets** | Een is grandparent of paths geldt als voldoend aan: als al het volgende geldt: de middle de lower start is en de path start niet de path end is. |
-| **DR-226 Chain is on** | Een is grandparent of paths: chain is on geldt wanneer de gekoppelde reasoning is on. |
-| **DR-227 Holds** | Een is grandparent of paths geldt als voldoend aan: als al het volgende geldt: de vlag ‘meets’ is gezet; de vlag ‘chain is on’ is gezet; de vlag ‘upper holds’ is gezet; en de vlag ‘lower holds’ is gezet. |
-| **DR-228 Is Grandparent of is in** | Een is grandparent of paths: is grandparent of is in is waar wanneer de gekoppelde reasoning is een grandparent of is in. |
-| **DR-229 Is Grandparent of Holds** | Een is grandparent of paths geldt als een grandparent of holds als al het volgende geldt: de vlag ‘holds’ is gezet en de vlag ‘grandparent of is in’ is gezet. |
-| **DR-230 Path Start Label** | Een is grandparent of paths: path start label is de subject label van de gekoppelde upper. |
-| **DR-231 Middle Label** | Een is grandparent of paths: middle label is de object label van de gekoppelde upper. |
-| **DR-232 Path End Label** | Een is grandparent of paths: path end label is de object label van de gekoppelde lower. |
+| **DR-24 Child At Home Class is in** | Een individual: child at home class is in geldt wanneer de gekoppelde reasoning is in. |
+| **DR-25 Is Child At Home Itself** | Een individual geldt als een child at home itself als al het volgende geldt: de vlag ‘child at home class is in’ is gezet en de vlag ‘stated child at home’ is gezet. |
+| **DR-26 Is Has No Home Stated by Subclass** | Een individual geldt als een has no home stated by subclass als al het volgende geldt: de vlag ‘subclass is on’ is gezet en de vlag ‘child at home itself’ is gezet. |
+| **DR-27 Has No Home Stated Class is in** | Een individual: has no home stated class is in is waar wanneer de gekoppelde reasoning heeft een no home stated class is in. |
+| **DR-28 Is Has No Home Stated Itself** | Een individual geldt als een has no home stated itself als al het volgende geldt: de vlag ‘no home stated class is in’ is gezet en ten minste één van het volgende geldt: de vlag ‘stated has no home stated’ is gezet of de vlag ‘has no home stated by subclass’ is gezet. |
+| **DR-29 Has Home As Subject Count** | Een individual: has home as subject count is het aantal has home links van de individual dat home holds hebben. |
+| **DR-30 Is Ancestor of As Subject Count** | Een individual: is ancestor of as subject count is het aantal is ancestor of links van de individual dat ancestor of holds zijn. |
+| **DR-31 Is Friend of As Subject Count** | Een individual: is friend of as subject count is het aantal is friend of links van de individual dat friend of holds zijn. |
+| **DR-32 Is Parent of As Subject Count** | Een individual: is parent of as subject count is het aantal is parent of links van de individual dat parent of holds zijn. |
+| **DR-33 Is Sibling of As Subject Count** | Een individual: is sibling of as subject count is het aantal is sibling of links van de individual dat sibling of holds zijn. |
+| **DR-34 Is Spouse of As Subject Count** | Een individual: is spouse of as subject count is het aantal is spouse of links van de individual dat spouse of holds zijn. |
+| **DR-35 Is Ancestor of As Object Count** | Een individual: is ancestor of as object count is het aantal is ancestor of links van de individual dat ancestor of holds zijn. |
+| **DR-36 Is Friend of As Object Count** | Een individual: is friend of as object count is het aantal is friend of links van de individual dat friend of holds zijn. |
+| **DR-37 Is Parent of As Object Count** | Een individual: is parent of as object count is het aantal is parent of links van de individual dat parent of holds zijn. |
+| **DR-38 Is Person by Domain** | Een individual geldt als een person by domain als al het volgende geldt: de vlag ‘domain range is on’ is gezet en ten minste één van het volgende geldt: de has home as subject count groter is dan 0; de is ancestor of as subject count groter is dan 0; de is friend of as subject count groter is dan 0; de is parent of as subject count groter is dan 0; de is sibling of as subject count groter is dan 0; de is spouse of as subject count groter is dan 0; de is ancestor of as object count groter is dan 0; de is friend of as object count groter is dan 0; de is parent of as object count groter is dan 0; de has favorite color een waarde heeft; of de is juggler, gevolgd door een lege tekenreeks een waarde heeft. |
+| **DR-39 Is Not a Parent by Subclass** | Een individual geldt als een not a parent by subclass als al het volgende geldt: de vlag ‘subclass is on’ is gezet en de vlag ‘child at home itself’ is gezet. |
+| **DR-40 Not a Parent Class is in** | Een individual: not a parent class is in geldt wanneer de gekoppelde reasoning is in. |
+| **DR-41 Is Not a Parent Itself** | Een individual geldt als een not a parent itself als al het volgende geldt: de vlag ‘not a parent class is in’ is gezet en de vlag ‘not a parent by subclass’ is gezet. |
+| **DR-42 Is Person by Subclass** | Een individual geldt als een person by subclass als al het volgende geldt: de vlag ‘subclass is on’ is gezet en ten minste één van het volgende geldt: de vlag ‘has no home stated itself’ is gezet; de vlag ‘not a parent itself’ is gezet; of de vlag ‘student’ is gezet. |
+| **DR-43 Person Class is in** | Een individual: person class is in geldt wanneer de gekoppelde reasoning is in. |
+| **DR-44 Is Person** | Een individual geldt als een person als al het volgende geldt: de vlag ‘person class is in’ is gezet en ten minste één van het volgende geldt: de vlag ‘stated person’ is gezet; de vlag ‘person by domain’ is gezet; of de vlag ‘person by subclass’ is gezet. |
+| **DR-45 Has No Home Stated Count** | Een individual: has no home stated count is het aantal has home links van de individual dat home holds hebben. |
+| **DR-46 Is Has No Home Stated by Definition** | Een individual geldt als een has no home stated by definition als al het volgende geldt: de vlag ‘person’ is gezet en de has no home stated count 0 is. |
+| **DR-47 Is Has No Home Stated** | Een individual geldt als has no home stated als al het volgende geldt: de vlag ‘no home stated class is in’ is gezet en ten minste één van het volgende geldt: de vlag ‘has no home stated itself’ is gezet of de vlag ‘has no home stated by definition’ is gezet. |
+| **DR-48 Not a Parent Count** | Een individual: not a parent count is het aantal is parent of links van de individual dat parent of holds zijn. |
+| **DR-49 Is Not a Parent by Definition** | Een individual geldt als een not a parent by definition als al het volgende geldt: de vlag ‘person’ is gezet en de not a parent count 0 is. |
+| **DR-50 Is Not a Parent** | Een individual geldt als een not a parent als al het volgende geldt: de vlag ‘not a parent class is in’ is gezet en ten minste één van het volgende geldt: de vlag ‘not a parent itself’ is gezet of de vlag ‘not a parent by definition’ is gezet. |
+| **DR-51 Is Child At Home by Definition** | Een individual geldt als een child at home by definition als al het volgende geldt: de vlag ‘has no home stated’ is gezet en de vlag ‘not a parent’ is gezet. |
+| **DR-52 Is Child At Home** | Een individual geldt als een child at home als al het volgende geldt: de vlag ‘child at home class is in’ is gezet en ten minste één van het volgende geldt: de vlag ‘child at home itself’ is gezet of de vlag ‘child at home by definition’ is gezet. |
+| **DR-53 Empty Building Count** | Een individual: empty building count is het aantal attends links van de individual dat voldoen aan: holds. |
+| **DR-54 Empty Building Class is in** | Een individual: empty building class is in geldt wanneer de gekoppelde reasoning is in. |
+| **DR-55 Is Empty Building** | Een individual geldt als empty building als al het volgende geldt: de vlag ‘empty building class is in’ is gezet en al het volgende geldt: de vlag ‘building’ is gezet en de empty building count 0 is. |
+| **DR-56 Has Home As Object Count** | Een individual: has home as object count is het aantal has home links van de individual dat home holds hebben. |
+| **DR-57 Lives At As Object Count** | Een individual: lives at as object count is het aantal lives at links van de individual dat voldoen aan: at holds. |
+| **DR-58 Is House by Domain** | Een individual geldt als een house by domain als al het volgende geldt: de vlag ‘domain range is on’ is gezet en ten minste één van het volgende geldt: de has home as object count groter is dan 0; de lives at as object count groter is dan 0; de house number een waarde heeft; of de on street een waarde heeft. |
+| **DR-59 House Class is in** | Een individual: house class is in geldt wanneer de gekoppelde reasoning is in. |
+| **DR-60 Is House** | Een individual geldt als een house als al het volgende geldt: de vlag ‘house class is in’ is gezet en ten minste één van het volgende geldt: de vlag ‘stated house’ is gezet of de vlag ‘house by domain’ is gezet. |
+| **DR-61 Juggles Class is in** | Een individual: juggles class is in geldt wanneer de gekoppelde reasoning is in. |
+| **DR-62 Is Juggles** | Een individual geldt als een juggles als al het volgende geldt: de vlag ‘juggles class is in’ is gezet en al het volgende geldt: de is juggler, gevolgd door een lege tekenreeks een waarde heeft en de is juggler waar is. |
+| **DR-63 Teacher Class is in** | Een individual: teacher class is in geldt wanneer de gekoppelde reasoning is in. |
+| **DR-64 Is Teacher** | Een individual geldt als een teacher als al het volgende geldt: de vlag ‘teacher class is in’ is gezet en de vlag ‘stated teacher’ is gezet. |
+| **DR-65 Is Bandstand Concluded** | Een individual geldt als bandstand concluded als al het volgende geldt: de vlag ‘bandstand’ is gezet en de vlag ‘stated bandstand’ niet is gezet. |
+| **DR-66 Is Building Concluded** | Een individual geldt als building concluded als al het volgende geldt: de vlag ‘building’ is gezet en de vlag ‘stated building’ niet is gezet. |
+| **DR-67 Is Child At Home Concluded** | Een individual geldt als child at home concluded als al het volgende geldt: de vlag ‘child at home’ is gezet en de vlag ‘stated child at home’ niet is gezet. |
+| **DR-68 Is Has No Home Stated Concluded** | Een individual geldt als has no home stated concluded als al het volgende geldt: de vlag ‘has no home stated’ is gezet en de vlag ‘stated has no home stated’ niet is gezet. |
+| **DR-69 Is House Concluded** | Een individual geldt als house concluded als al het volgende geldt: de vlag ‘house’ is gezet en de vlag ‘stated house’ niet is gezet. |
+| **DR-70 Is Person Concluded** | Een individual geldt als person concluded als al het volgende geldt: de vlag ‘person’ is gezet en de vlag ‘stated person’ niet is gezet. |
+| **DR-71 Is School Concluded** | Een individual geldt als school concluded als al het volgende geldt: de vlag ‘school’ is gezet en de vlag ‘stated school’ niet is gezet. |
+| **DR-72 Is Student Concluded** | Een individual geldt als student concluded als al het volgende geldt: de vlag ‘student’ is gezet en de vlag ‘stated student’ niet is gezet. |
+| **DR-73 Is Teacher Concluded** | Een individual geldt als teacher concluded als al het volgende geldt: de vlag ‘teacher’ is gezet en de vlag ‘stated teacher’ niet is gezet. |
+| **DR-74 Disjoint is on** | Een individual: disjoint is on geldt wanneer de gekoppelde reasoning is on. |
+| **DR-75 Is House and Person** | Een individual geldt als een house and person als al het volgende geldt: de vlag ‘disjoint is on’ is gezet; de vlag ‘house’ is gezet; en de vlag ‘person’ is gezet. |
+| **DR-76 Is Stated Bandstand and in** | Een individual geldt als een stated bandstand and in als al het volgende geldt: de vlag ‘stated bandstand’ is gezet en de vlag ‘bandstand class is in’ is gezet. |
+| **DR-77 Is Stated Building and in** | Een individual geldt als een stated building and in als al het volgende geldt: de vlag ‘stated building’ is gezet en de vlag ‘building class is in’ is gezet. |
+| **DR-78 Is Stated Child At Home and in** | Een individual geldt als een stated child at home and in als al het volgende geldt: de vlag ‘stated child at home’ is gezet en de vlag ‘child at home class is in’ is gezet. |
+| **DR-79 Is Stated Has No Home Stated and in** | Een individual geldt als een stated has no home stated and in als al het volgende geldt: de vlag ‘stated has no home stated’ is gezet en de vlag ‘no home stated class is in’ is gezet. |
+| **DR-80 Is Stated House and in** | Een individual geldt als een stated house and in als al het volgende geldt: de vlag ‘stated house’ is gezet en de vlag ‘house class is in’ is gezet. |
+| **DR-81 Is Stated Person and in** | Een individual geldt als een stated person and in als al het volgende geldt: de vlag ‘stated person’ is gezet en de vlag ‘person class is in’ is gezet. |
+| **DR-82 Is Stated School and in** | Een individual geldt als een stated school and in als al het volgende geldt: de vlag ‘stated school’ is gezet en de vlag ‘school class is in’ is gezet. |
+| **DR-83 Is Stated Student and in** | Een individual geldt als een stated student and in als al het volgende geldt: de vlag ‘stated student’ is gezet en de vlag ‘student class is in’ is gezet. |
+| **DR-84 Is Stated Teacher and in** | Een individual geldt als een stated teacher and in als al het volgende geldt: de vlag ‘stated teacher’ is gezet en de vlag ‘teacher class is in’ is gezet. |
+| **DR-85 Conclusion Count** | Een individual: conclusion count wordt berekend als het aantal van de volgende voorwaarden dat geldt: de vlag ‘bandstand concluded’ is gezet; de vlag ‘big school’ is gezet; de vlag ‘big school student’ is gezet; de vlag ‘building concluded’ is gezet; de vlag ‘child at home concluded’ is gezet; de vlag ‘empty building’ is gezet; de vlag ‘has no home stated concluded’ is gezet; de vlag ‘house concluded’ is gezet; de vlag ‘juggles’ is gezet; de vlag ‘not a parent’ is gezet; de vlag ‘person concluded’ is gezet; de vlag ‘school concluded’ is gezet; de vlag ‘student concluded’ is gezet; en de vlag ‘teacher concluded’ is gezet. |
+| **DR-86 Contradiction Count** | Het veld ‘contradiction count’ van de individual wordt bepaald volgens de volgende prioriteit:<br>1. 1, als de vlag ‘house and person’ is gezet;<br>2. in alle andere gevallen 0. |
+| **DR-87 Stated Count** | Een individual: stated count wordt berekend als het aantal van de volgende voorwaarden dat geldt: de vlag ‘stated bandstand and in’ is gezet; de vlag ‘stated building and in’ is gezet; de vlag ‘stated child at home and in’ is gezet; de vlag ‘stated has no home stated and in’ is gezet; de vlag ‘stated house and in’ is gezet; de vlag ‘stated person and in’ is gezet; de vlag ‘stated school and in’ is gezet; de vlag ‘stated student and in’ is gezet; de vlag ‘stated teacher and in’ is gezet; de has favorite color een waarde heeft; de has grade level een waarde heeft; de has role een waarde heeft; de house number een waarde heeft; de is juggler, gevolgd door een lege tekenreeks een waarde heeft; en de on street een waarde heeft. |
+| **DR-88 Name** | Een is parent of links: name wordt berekend als de subject label, gevolgd door ‘ is parent of ’, gevolgd door de object label. |
+| **DR-89 Is Child of is in** | Een is parent of links: is child of is in is waar wanneer de gekoppelde reasoning is een child of is in. |
+| **DR-90 Is Parent of is in** | Een is parent of links: is parent of is in is waar wanneer de gekoppelde reasoning is een parent of is in. |
+| **DR-91 Inverse is on** | Een is parent of links: inverse is on geldt wanneer de gekoppelde reasoning is on. |
+| **DR-92 Is Child of Holds Reversed** | Een is parent of links geldt als child of holds reversed als ten minste één van het volgende geldt: al het volgende geldt: de vlag ‘stated’ is gezet; de vlag ‘child of is in’ is gezet; de vlag ‘parent of is in’ is gezet; de vlag ‘inverse is on’ is gezet; en de subject niet de object is of al het volgende geldt: de vlag ‘stated as inverse’ is gezet en de vlag ‘child of is in’ is gezet. |
+| **DR-93 Is Parent of Holds** | Een is parent of links geldt als een parent of holds als ten minste één van het volgende geldt: al het volgende geldt: de vlag ‘stated’ is gezet en de vlag ‘parent of is in’ is gezet of al het volgende geldt: de vlag ‘stated as inverse’ is gezet; de vlag ‘child of is in’ is gezet; de vlag ‘parent of is in’ is gezet; de vlag ‘inverse is on’ is gezet; en de subject niet de object is. |
+| **DR-94 Is Ancestor of is in** | Een is parent of links: is ancestor of is in is waar wanneer de gekoppelde reasoning is een ancestor of is in. |
+| **DR-95 Subproperty is on** | Een is parent of links: subproperty is on geldt wanneer de gekoppelde reasoning is on. |
+| **DR-96 Is Ancestor of Holds** | Een is parent of links geldt als een ancestor of holds als ten minste één van het volgende geldt: al het volgende geldt: de vlag ‘stated’ is gezet; de vlag ‘ancestor of is in’ is gezet; de vlag ‘parent of is in’ is gezet; de vlag ‘subproperty is on’ is gezet; en de subject niet de object is of al het volgende geldt: de vlag ‘stated as inverse’ is gezet; de vlag ‘ancestor of is in’ is gezet; de vlag ‘child of is in’ is gezet; de vlag ‘parent of is in’ is gezet; de vlag ‘inverse is on’ is gezet; de vlag ‘subproperty is on’ is gezet; en de subject niet de object is. |
+| **DR-97 Is Child of is Concluded Reversed** | Een is parent of links geldt als child of is concluded reversed als al het volgende geldt: de vlag ‘child of holds reversed’ is gezet en de vlag ‘stated as inverse’ niet is gezet. |
+| **DR-98 Is Parent of is Concluded** | Een is parent of links geldt als parent of is concluded als al het volgende geldt: de vlag ‘parent of holds’ is gezet en de vlag ‘stated’ niet is gezet. |
+| **DR-99 Is Parent of Meets is Spouse of Count** | Een is parent of links: is parent of meets is spouse of count is het aantal is spouse of links dat is gekoppeld aan de is parent of links. |
+| **DR-100 Disjoint is on** | Een is parent of links: disjoint is on geldt wanneer de gekoppelde reasoning is on. |
+| **DR-101 Is Parent of Clashes is Spouse of** | Een is parent of links geldt als een parent of clashes is spouse of als al het volgende geldt: de vlag ‘disjoint is on’ is gezet; de vlag ‘parent of holds’ is gezet; en de is parent of meets is spouse of count groter is dan 0. |
+| **DR-102 Subject Label** | Een is parent of links: subject label is de name van de gekoppelde subject. |
+| **DR-103 Object Label** | Een is parent of links: object label is de name van de gekoppelde object. |
+| **DR-104 Is Child of is Stated and in** | Een is parent of links geldt als een child of is stated and in als al het volgende geldt: de vlag ‘stated as inverse’ is gezet en de vlag ‘child of is in’ is gezet. |
+| **DR-105 Is Parent of is Stated and in** | Een is parent of links geldt als een parent of is stated and in als al het volgende geldt: de vlag ‘stated’ is gezet en de vlag ‘parent of is in’ is gezet. |
+| **DR-106 Conclusion Count** | Een is parent of links: conclusion count wordt berekend als het aantal van de volgende voorwaarden dat geldt: de vlag ‘child of is concluded reversed’ is gezet en de vlag ‘parent of is concluded’ is gezet. |
+| **DR-107 Contradiction Count** | Het veld ‘contradiction count’ van de is parent of links wordt bepaald volgens de volgende prioriteit:<br>1. 1, als de vlag ‘parent of clashes is spouse of’ is gezet;<br>2. in alle andere gevallen 0. |
+| **DR-108 Stated Count** | Een is parent of links: stated count wordt berekend als het aantal van de volgende voorwaarden dat geldt: de vlag ‘child of is stated and in’ is gezet en de vlag ‘parent of is stated and in’ is gezet. |
+| **DR-109 Name** | Een is friend of links: name wordt berekend als de subject label, gevolgd door ‘ is friend of ’, gevolgd door de object label. |
+| **DR-110 Is Friend of is in** | Een is friend of links: is friend of is in is waar wanneer de gekoppelde reasoning is een friend of is in. |
+| **DR-111 Is Friend of Stated Here** | Een is friend of links geldt als een friend of stated here als al het volgende geldt: de vlag ‘stated’ is gezet en de vlag ‘friend of is in’ is gezet. |
+| **DR-112 Symmetric is on** | Een is friend of links: symmetric is on geldt wanneer de gekoppelde reasoning is on. |
+| **DR-113 Is Friend of Holds Reversed** | Een is friend of links geldt als friend of holds reversed als al het volgende geldt: de vlag ‘stated’ is gezet; de vlag ‘friend of is in’ is gezet; de vlag ‘symmetric is on’ is gezet; en de subject niet de object is. |
+| **DR-114 Is Friend of From is Friend of Links Reversed Count** | Een is friend of links: is friend of from is friend of links reversed count is het aantal is friend of links dat is gekoppeld aan de is friend of links. |
+| **DR-115 Is Friend of Holds** | Een is friend of links geldt als een friend of holds als ten minste één van het volgende geldt: de vlag ‘friend of stated here’ is gezet of de is friend of from is friend of links reversed count groter is dan 0. |
+| **DR-116 Is Friend of is Concluded** | Een is friend of links geldt als friend of is concluded als al het volgende geldt: de vlag ‘friend of holds’ is gezet en de vlag ‘stated’ niet is gezet. |
+| **DR-117 Subject Label** | Een is friend of links: subject label is de name van de gekoppelde subject. |
+| **DR-118 Object Label** | Een is friend of links: object label is de name van de gekoppelde object. |
+| **DR-119 Is Friend of is Stated and in** | Een is friend of links geldt als een friend of is stated and in als al het volgende geldt: de vlag ‘stated’ is gezet en de vlag ‘friend of is in’ is gezet. |
+| **DR-120 Conclusion Count** | Het veld ‘conclusion count’ van de is friend of links wordt bepaald volgens de volgende prioriteit:<br>1. 1, als de vlag ‘friend of is concluded’ is gezet;<br>2. in alle andere gevallen 0. |
+| **DR-121 Stated Count** | Het veld ‘stated count’ van de is friend of links wordt bepaald volgens de volgende prioriteit:<br>1. 1, als de vlag ‘friend of is stated and in’ is gezet;<br>2. in alle andere gevallen 0. |
+| **DR-122 Name** | Een has home link: name wordt berekend als de subject label, gevolgd door ‘ has home ’, gevolgd door de object label. |
+| **DR-123 Has Home is in** | Een has home link: has home is in is waar wanneer de gekoppelde reasoning heeft een home is in. |
+| **DR-124 Has Home Holds** | Een has home link geldt als beschikkend over een home holds als al het volgende geldt: de vlag ‘stated’ is gezet en de vlag ‘home is in’ is gezet. |
+| **DR-125 Lives At is in** | Een has home link: lives at is in geldt wanneer de gekoppelde reasoning is in. |
+| **DR-126 Subproperty is on** | Een has home link: subproperty is on geldt wanneer de gekoppelde reasoning is on. |
+| **DR-127 Lives At Holds** | Een has home link geldt als voldoend aan: at holds als al het volgende geldt: de vlag ‘stated’ is gezet; de vlag ‘home is in’ is gezet; de vlag ‘lives at is in’ is gezet; de vlag ‘subproperty is on’ is gezet; en de subject niet de object is. |
+| **DR-128 Has Home is Concluded** | Een has home link geldt als beschikkend over een home is concluded als al het volgende geldt: de vlag ‘home holds’ is gezet en de vlag ‘stated’ niet is gezet. |
+| **DR-129 Subject Label** | Een has home link: subject label is de name van de gekoppelde subject. |
+| **DR-130 Object Label** | Een has home link: object label is de name van de gekoppelde object. |
+| **DR-131 Has Home is Stated and in** | Een has home link geldt als beschikkend over een home is stated and in als al het volgende geldt: de vlag ‘stated’ is gezet en de vlag ‘home is in’ is gezet. |
+| **DR-132 Conclusion Count** | Het veld ‘conclusion count’ van de has home link wordt bepaald volgens de volgende prioriteit:<br>1. 1, als de vlag ‘home is concluded’ is gezet;<br>2. in alle andere gevallen 0. |
+| **DR-133 Stated Count** | Het veld ‘stated count’ van de has home link wordt bepaald volgens de volgende prioriteit:<br>1. 1, als de vlag ‘home is stated and in’ is gezet;<br>2. in alle andere gevallen 0. |
+| **DR-134 Name** | Een is spouse of links: name wordt berekend als de subject label, gevolgd door ‘ is spouse of ’, gevolgd door de object label. |
+| **DR-135 Is Spouse of is in** | Een is spouse of links: is spouse of is in is waar wanneer de gekoppelde reasoning is een spouse of is in. |
+| **DR-136 Is Spouse of Stated Here** | Een is spouse of links geldt als een spouse of stated here als al het volgende geldt: de vlag ‘stated’ is gezet en de vlag ‘spouse of is in’ is gezet. |
+| **DR-137 Symmetric is on** | Een is spouse of links: symmetric is on geldt wanneer de gekoppelde reasoning is on. |
+| **DR-138 Is Spouse of Holds Reversed** | Een is spouse of links geldt als spouse of holds reversed als al het volgende geldt: de vlag ‘stated’ is gezet; de vlag ‘spouse of is in’ is gezet; de vlag ‘symmetric is on’ is gezet; en de subject niet de object is. |
+| **DR-139 Is Spouse of From is Spouse of Links Reversed Count** | Een is spouse of links: is spouse of from is spouse of links reversed count is het aantal is spouse of links dat is gekoppeld aan de is spouse of links. |
+| **DR-140 Is Spouse of Holds** | Een is spouse of links geldt als een spouse of holds als ten minste één van het volgende geldt: de vlag ‘spouse of stated here’ is gezet of de is spouse of from is spouse of links reversed count groter is dan 0. |
+| **DR-141 Is Spouse of is Concluded** | Een is spouse of links geldt als spouse of is concluded als al het volgende geldt: de vlag ‘spouse of holds’ is gezet en de vlag ‘stated’ niet is gezet. |
+| **DR-142 Subject Label** | Een is spouse of links: subject label is de name van de gekoppelde subject. |
+| **DR-143 Object Label** | Een is spouse of links: object label is de name van de gekoppelde object. |
+| **DR-144 Is Spouse of is Stated and in** | Een is spouse of links geldt als een spouse of is stated and in als al het volgende geldt: de vlag ‘stated’ is gezet en de vlag ‘spouse of is in’ is gezet. |
+| **DR-145 Conclusion Count** | Het veld ‘conclusion count’ van de is spouse of links wordt bepaald volgens de volgende prioriteit:<br>1. 1, als de vlag ‘spouse of is concluded’ is gezet;<br>2. in alle andere gevallen 0. |
+| **DR-146 Stated Count** | Het veld ‘stated count’ van de is spouse of links wordt bepaald volgens de volgende prioriteit:<br>1. 1, als de vlag ‘spouse of is stated and in’ is gezet;<br>2. in alle andere gevallen 0. |
+| **DR-147 Name** | Een attends link: name wordt berekend als de subject label, gevolgd door ‘ attends ’, gevolgd door de object label. |
+| **DR-148 Attends is in** | Een attends link: attends is in geldt wanneer de gekoppelde reasoning is in. |
+| **DR-149 Attends Holds** | Een attends link geldt als voldoend aan: holds als al het volgende geldt: de vlag ‘stated’ is gezet en de vlag ‘attends is in’ is gezet. |
+| **DR-150 Subject is Student** | Een attends link: subject is student is waar wanneer de gekoppelde subject is een student. |
+| **DR-151 Object is Big School** | Een attends link: object is big school is waar wanneer de gekoppelde object is een big school. |
+| **DR-152 Attends is Concluded** | Een attends link geldt als voldoend aan: is concluded als al het volgende geldt: de vlag ‘attends holds’ is gezet en de vlag ‘stated’ niet is gezet. |
+| **DR-153 Subject Label** | Een attends link: subject label is de name van de gekoppelde subject. |
+| **DR-154 Object Label** | Een attends link: object label is de name van de gekoppelde object. |
+| **DR-155 Attends is Stated and in** | Een attends link geldt als voldoend aan: is stated and in als al het volgende geldt: de vlag ‘stated’ is gezet en de vlag ‘attends is in’ is gezet. |
+| **DR-156 Conclusion Count** | Het veld ‘conclusion count’ van de attends link wordt bepaald volgens de volgende prioriteit:<br>1. 1, als de vlag ‘attends is concluded’ is gezet;<br>2. in alle andere gevallen 0. |
+| **DR-157 Stated Count** | Het veld ‘stated count’ van de attends link wordt bepaald volgens de volgende prioriteit:<br>1. 1, als de vlag ‘attends is stated and in’ is gezet;<br>2. in alle andere gevallen 0. |
+| **DR-158 Name** | Een is ancestor of links: name wordt berekend als de subject label, gevolgd door ‘ is ancestor of ’, gevolgd door de object label. |
+| **DR-159 Is Ancestor of is in** | Een is ancestor of links: is ancestor of is in is waar wanneer de gekoppelde reasoning is een ancestor of is in. |
+| **DR-160 Is Ancestor of Stated Here** | Een is ancestor of links geldt als een ancestor of stated here als al het volgende geldt: de vlag ‘stated’ is gezet en de vlag ‘ancestor of is in’ is gezet. |
+| **DR-161 Is Ancestor of From is Parent of Links Count** | Een is ancestor of links: is ancestor of from is parent of links count is het aantal is parent of links dat is gekoppeld aan de is ancestor of links. |
+| **DR-162 Holds Directly** | Een is ancestor of links geldt als voldoend aan: directly als ten minste één van het volgende geldt: de vlag ‘ancestor of stated here’ is gezet of de is ancestor of from is parent of links count groter is dan 0. |
+| **DR-163 Is Ancestor of Reach Count** | Een is ancestor of links: is ancestor of reach count is het aantal vw is ancestor of links closure where holds directly dat is gekoppeld aan de is ancestor of links. |
+| **DR-164 Transitive is on** | Een is ancestor of links: transitive is on geldt wanneer de gekoppelde reasoning is on. |
+| **DR-165 Is Ancestor of Holds** | Een is ancestor of links geldt als een ancestor of holds als ten minste één van het volgende geldt: de vlag ‘holds directly’ is gezet of al het volgende geldt: de vlag ‘transitive is on’ is gezet en de is ancestor of reach count groter is dan 0. |
+| **DR-166 Is Ancestor of is Concluded** | Een is ancestor of links geldt als ancestor of is concluded als al het volgende geldt: de vlag ‘ancestor of holds’ is gezet en de vlag ‘stated’ niet is gezet. |
+| **DR-167 Subject Label** | Een is ancestor of links: subject label is de name van de gekoppelde subject. |
+| **DR-168 Object Label** | Een is ancestor of links: object label is de name van de gekoppelde object. |
+| **DR-169 Is Ancestor of is Stated and in** | Een is ancestor of links geldt als een ancestor of is stated and in als al het volgende geldt: de vlag ‘stated’ is gezet en de vlag ‘ancestor of is in’ is gezet. |
+| **DR-170 Conclusion Count** | Het veld ‘conclusion count’ van de is ancestor of links wordt bepaald volgens de volgende prioriteit:<br>1. 1, als de vlag ‘ancestor of is concluded’ is gezet;<br>2. in alle andere gevallen 0. |
+| **DR-171 Stated Count** | Het veld ‘stated count’ van de is ancestor of links wordt bepaald volgens de volgende prioriteit:<br>1. 1, als de vlag ‘ancestor of is stated and in’ is gezet;<br>2. in alle andere gevallen 0. |
+| **DR-172 Name** | Een is child at home of links: name wordt berekend als de subject label, gevolgd door ‘ is a child at home of ’, gevolgd door de object label. |
+| **DR-173 Is Child At Home of is in** | Een is child at home of links: is child at home of is in is waar wanneer de gekoppelde reasoning is een child at home of is in. |
+| **DR-174 Is Child At Home of Stated Here** | Een is child at home of links geldt als een child at home of stated here als al het volgende geldt: de vlag ‘stated’ is gezet en de vlag ‘child at home of is in’ is gezet. |
+| **DR-175 Is Child At Home of From is Child At Home of Paths Count** | Een is child at home of links: is child at home of from is child at home of paths count is het aantal is child at home of paths dat is gekoppeld aan de is child at home of links. |
+| **DR-176 Is Child At Home of Holds** | Een is child at home of links geldt als een child at home of holds als ten minste één van het volgende geldt: de vlag ‘child at home of stated here’ is gezet of de is child at home of from is child at home of paths count groter is dan 0. |
+| **DR-177 Makes Home With is in** | Een is child at home of links: makes home with is in geldt wanneer de gekoppelde reasoning is in. |
+| **DR-178 Subproperty is on** | Een is child at home of links: subproperty is on geldt wanneer de gekoppelde reasoning is on. |
+| **DR-179 Makes Home With Holds** | Een is child at home of links geldt als voldoend aan: home with holds als al het volgende geldt: de vlag ‘stated’ is gezet; de vlag ‘child at home of is in’ is gezet; de vlag ‘makes home with is in’ is gezet; de vlag ‘subproperty is on’ is gezet; en de subject niet de object is. |
+| **DR-180 Is Child At Home of is Concluded** | Een is child at home of links geldt als child at home of is concluded als al het volgende geldt: de vlag ‘child at home of holds’ is gezet en de vlag ‘stated’ niet is gezet. |
+| **DR-181 Subject Label** | Een is child at home of links: subject label is de name van de gekoppelde subject. |
+| **DR-182 Object Label** | Een is child at home of links: object label is de name van de gekoppelde object. |
+| **DR-183 Is Child At Home of is Stated and in** | Een is child at home of links geldt als een child at home of is stated and in als al het volgende geldt: de vlag ‘stated’ is gezet en de vlag ‘child at home of is in’ is gezet. |
+| **DR-184 Conclusion Count** | Het veld ‘conclusion count’ van de is child at home of links wordt bepaald volgens de volgende prioriteit:<br>1. 1, als de vlag ‘child at home of is concluded’ is gezet;<br>2. in alle andere gevallen 0. |
+| **DR-185 Stated Count** | Het veld ‘stated count’ van de is child at home of links wordt bepaald volgens de volgende prioriteit:<br>1. 1, als de vlag ‘child at home of is stated and in’ is gezet;<br>2. in alle andere gevallen 0. |
+| **DR-186 Name** | Een is spouse at home of links: name wordt berekend als de subject label, gevolgd door ‘ is a spouse at home of ’, gevolgd door de object label. |
+| **DR-187 Is Spouse At Home of is in** | Een is spouse at home of links: is spouse at home of is in is waar wanneer de gekoppelde reasoning is een spouse at home of is in. |
+| **DR-188 Is Spouse At Home of Stated Here** | Een is spouse at home of links geldt als een spouse at home of stated here als al het volgende geldt: de vlag ‘stated’ is gezet en de vlag ‘spouse at home of is in’ is gezet. |
+| **DR-189 Is Spouse At Home of From is Spouse At Home of Paths Count** | Een is spouse at home of links: is spouse at home of from is spouse at home of paths count is het aantal is spouse at home of paths dat is gekoppeld aan de is spouse at home of links. |
+| **DR-190 Is Spouse At Home of Holds** | Een is spouse at home of links geldt als een spouse at home of holds als ten minste één van het volgende geldt: de vlag ‘spouse at home of stated here’ is gezet of de is spouse at home of from is spouse at home of paths count groter is dan 0. |
+| **DR-191 Makes Home With is in** | Een is spouse at home of links: makes home with is in geldt wanneer de gekoppelde reasoning is in. |
+| **DR-192 Subproperty is on** | Een is spouse at home of links: subproperty is on geldt wanneer de gekoppelde reasoning is on. |
+| **DR-193 Makes Home With Holds** | Een is spouse at home of links geldt als voldoend aan: home with holds als al het volgende geldt: de vlag ‘stated’ is gezet; de vlag ‘spouse at home of is in’ is gezet; de vlag ‘makes home with is in’ is gezet; de vlag ‘subproperty is on’ is gezet; en de subject niet de object is. |
+| **DR-194 Is Spouse At Home of is Concluded** | Een is spouse at home of links geldt als spouse at home of is concluded als al het volgende geldt: de vlag ‘spouse at home of holds’ is gezet en de vlag ‘stated’ niet is gezet. |
+| **DR-195 Subject Label** | Een is spouse at home of links: subject label is de name van de gekoppelde subject. |
+| **DR-196 Object Label** | Een is spouse at home of links: object label is de name van de gekoppelde object. |
+| **DR-197 Is Spouse At Home of is Stated and in** | Een is spouse at home of links geldt als een spouse at home of is stated and in als al het volgende geldt: de vlag ‘stated’ is gezet en de vlag ‘spouse at home of is in’ is gezet. |
+| **DR-198 Conclusion Count** | Het veld ‘conclusion count’ van de is spouse at home of links wordt bepaald volgens de volgende prioriteit:<br>1. 1, als de vlag ‘spouse at home of is concluded’ is gezet;<br>2. in alle andere gevallen 0. |
+| **DR-199 Stated Count** | Het veld ‘stated count’ van de is spouse at home of links wordt bepaald volgens de volgende prioriteit:<br>1. 1, als de vlag ‘spouse at home of is stated and in’ is gezet;<br>2. in alle andere gevallen 0. |
+| **DR-200 Name** | Een lives at link: name wordt berekend als de subject label, gevolgd door ‘ lives at ’, gevolgd door de object label. |
+| **DR-201 Lives At is in** | Een lives at link: lives at is in geldt wanneer de gekoppelde reasoning is in. |
+| **DR-202 Lives At Stated Here** | Een lives at link geldt als voldoend aan: at stated here als al het volgende geldt: de vlag ‘stated’ is gezet en de vlag ‘lives at is in’ is gezet. |
+| **DR-203 Lives At From Has Home Links Count** | Een lives at link: lives at from has home links count is het aantal has home links dat is gekoppeld aan de lives at link. |
+| **DR-204 Lives At From Lives At Paths Count** | Een lives at link: lives at from lives at paths count is het aantal lives at paths dat is gekoppeld aan de lives at link. |
+| **DR-205 Lives At Holds** | Een lives at link geldt als voldoend aan: at holds als ten minste één van het volgende geldt: de vlag ‘lives at stated here’ is gezet; de lives at from has home links count groter is dan 0; of de lives at from lives at paths count groter is dan 0. |
+| **DR-206 Lives At is Concluded** | Een lives at link geldt als voldoend aan: at is concluded als al het volgende geldt: de vlag ‘lives at holds’ is gezet en de vlag ‘stated’ niet is gezet. |
+| **DR-207 Subject Label** | Een lives at link: subject label is de name van de gekoppelde subject. |
+| **DR-208 Object Label** | Een lives at link: object label is de name van de gekoppelde object. |
+| **DR-209 Lives At is Stated and in** | Een lives at link geldt als voldoend aan: at is stated and in als al het volgende geldt: de vlag ‘stated’ is gezet en de vlag ‘lives at is in’ is gezet. |
+| **DR-210 Conclusion Count** | Het veld ‘conclusion count’ van de lives at link wordt bepaald volgens de volgende prioriteit:<br>1. 1, als de vlag ‘lives at is concluded’ is gezet;<br>2. in alle andere gevallen 0. |
+| **DR-211 Stated Count** | Het veld ‘stated count’ van de lives at link wordt bepaald volgens de volgende prioriteit:<br>1. 1, als de vlag ‘lives at is stated and in’ is gezet;<br>2. in alle andere gevallen 0. |
+| **DR-212 Name** | Een is grandparent of links: name wordt berekend als de subject label, gevolgd door ‘ is grandparent of ’, gevolgd door de object label. |
+| **DR-213 Is Grandparent of is in** | Een is grandparent of links: is grandparent of is in is waar wanneer de gekoppelde reasoning is een grandparent of is in. |
+| **DR-214 Is Grandparent of Stated Here** | Een is grandparent of links geldt als een grandparent of stated here als al het volgende geldt: de vlag ‘stated’ is gezet en de vlag ‘grandparent of is in’ is gezet. |
+| **DR-215 Is Grandparent of From is Grandparent of Paths Count** | Een is grandparent of links: is grandparent of from is grandparent of paths count is het aantal is grandparent of paths dat is gekoppeld aan de is grandparent of links. |
+| **DR-216 Is Grandparent of Holds** | Een is grandparent of links geldt als een grandparent of holds als ten minste één van het volgende geldt: de vlag ‘grandparent of stated here’ is gezet of de is grandparent of from is grandparent of paths count groter is dan 0. |
+| **DR-217 Is Grandparent of is Concluded** | Een is grandparent of links geldt als grandparent of is concluded als al het volgende geldt: de vlag ‘grandparent of holds’ is gezet en de vlag ‘stated’ niet is gezet. |
+| **DR-218 Subject Label** | Een is grandparent of links: subject label is de name van de gekoppelde subject. |
+| **DR-219 Object Label** | Een is grandparent of links: object label is de name van de gekoppelde object. |
+| **DR-220 Is Grandparent of is Stated and in** | Een is grandparent of links geldt als een grandparent of is stated and in als al het volgende geldt: de vlag ‘stated’ is gezet en de vlag ‘grandparent of is in’ is gezet. |
+| **DR-221 Conclusion Count** | Het veld ‘conclusion count’ van de is grandparent of links wordt bepaald volgens de volgende prioriteit:<br>1. 1, als de vlag ‘grandparent of is concluded’ is gezet;<br>2. in alle andere gevallen 0. |
+| **DR-222 Stated Count** | Het veld ‘stated count’ van de is grandparent of links wordt bepaald volgens de volgende prioriteit:<br>1. 1, als de vlag ‘grandparent of is stated and in’ is gezet;<br>2. in alle andere gevallen 0. |
+| **DR-223 Name** | Een is sibling of links: name wordt berekend als de subject label, gevolgd door ‘ is sibling of ’, gevolgd door de object label. |
+| **DR-224 Is Sibling of is in** | Een is sibling of links: is sibling of is in is waar wanneer de gekoppelde reasoning is een sibling of is in. |
+| **DR-225 Is Sibling of Stated Here** | Een is sibling of links geldt als een sibling of stated here als al het volgende geldt: de vlag ‘stated’ is gezet en de vlag ‘sibling of is in’ is gezet. |
+| **DR-226 Symmetric is on** | Een is sibling of links: symmetric is on geldt wanneer de gekoppelde reasoning is on. |
+| **DR-227 Is Sibling of Holds Reversed** | Een is sibling of links geldt als sibling of holds reversed als al het volgende geldt: de vlag ‘stated’ is gezet; de vlag ‘sibling of is in’ is gezet; de vlag ‘symmetric is on’ is gezet; en de subject niet de object is. |
+| **DR-228 Is Sibling of From is Sibling of Links Reversed Count** | Een is sibling of links: is sibling of from is sibling of links reversed count is het aantal is sibling of links dat is gekoppeld aan de is sibling of links. |
+| **DR-229 Is Sibling of Holds** | Een is sibling of links geldt als een sibling of holds als ten minste één van het volgende geldt: de vlag ‘sibling of stated here’ is gezet of de is sibling of from is sibling of links reversed count groter is dan 0. |
+| **DR-230 Is Sibling of is Concluded** | Een is sibling of links geldt als sibling of is concluded als al het volgende geldt: de vlag ‘sibling of holds’ is gezet en de vlag ‘stated’ niet is gezet. |
+| **DR-231 Subject Label** | Een is sibling of links: subject label is de name van de gekoppelde subject. |
+| **DR-232 Object Label** | Een is sibling of links: object label is de name van de gekoppelde object. |
+| **DR-233 Is Sibling of is Stated and in** | Een is sibling of links geldt als een sibling of is stated and in als al het volgende geldt: de vlag ‘stated’ is gezet en de vlag ‘sibling of is in’ is gezet. |
+| **DR-234 Conclusion Count** | Het veld ‘conclusion count’ van de is sibling of links wordt bepaald volgens de volgende prioriteit:<br>1. 1, als de vlag ‘sibling of is concluded’ is gezet;<br>2. in alle andere gevallen 0. |
+| **DR-235 Stated Count** | Het veld ‘stated count’ van de is sibling of links wordt bepaald volgens de volgende prioriteit:<br>1. 1, als de vlag ‘sibling of is stated and in’ is gezet;<br>2. in alle andere gevallen 0. |
+| **DR-236 Name** | Een teaches at link: name wordt berekend als de subject label, gevolgd door ‘ teaches at ’, gevolgd door de object label. |
+| **DR-237 Teaches At is in** | Een teaches at link: teaches at is in geldt wanneer de gekoppelde reasoning is in. |
+| **DR-238 Teaches At Stated Here** | Een teaches at link geldt als voldoend aan: at stated here als al het volgende geldt: de vlag ‘stated’ is gezet en de vlag ‘teaches at is in’ is gezet. |
+| **DR-239 Teaches At From Teaches At Paths Count** | Een teaches at link: teaches at from teaches at paths count is het aantal teaches at paths dat is gekoppeld aan de teaches at link. |
+| **DR-240 Teaches At Holds** | Een teaches at link geldt als voldoend aan: at holds als ten minste één van het volgende geldt: de vlag ‘teaches at stated here’ is gezet of de teaches at from teaches at paths count groter is dan 0. |
+| **DR-241 Teaches At is Concluded** | Een teaches at link geldt als voldoend aan: at is concluded als al het volgende geldt: de vlag ‘teaches at holds’ is gezet en de vlag ‘stated’ niet is gezet. |
+| **DR-242 Subject Label** | Een teaches at link: subject label is de name van de gekoppelde subject. |
+| **DR-243 Object Label** | Een teaches at link: object label is de name van de gekoppelde object. |
+| **DR-244 Teaches At is Stated and in** | Een teaches at link geldt als voldoend aan: at is stated and in als al het volgende geldt: de vlag ‘stated’ is gezet en de vlag ‘teaches at is in’ is gezet. |
+| **DR-245 Conclusion Count** | Het veld ‘conclusion count’ van de teaches at link wordt bepaald volgens de volgende prioriteit:<br>1. 1, als de vlag ‘teaches at is concluded’ is gezet;<br>2. in alle andere gevallen 0. |
+| **DR-246 Stated Count** | Het veld ‘stated count’ van de teaches at link wordt bepaald volgens de volgende prioriteit:<br>1. 1, als de vlag ‘teaches at is stated and in’ is gezet;<br>2. in alle andere gevallen 0. |
+| **DR-247 Name** | Een is classmate of links: name wordt berekend als de subject label, gevolgd door ‘ is classmate of ’, gevolgd door de object label. |
+| **DR-248 Is Classmate of is in** | Een is classmate of links: is classmate of is in is waar wanneer de gekoppelde reasoning is een classmate of is in. |
+| **DR-249 Is Classmate of Stated Here** | Een is classmate of links geldt als een classmate of stated here als al het volgende geldt: de vlag ‘stated’ is gezet en de vlag ‘classmate of is in’ is gezet. |
+| **DR-250 Symmetric is on** | Een is classmate of links: symmetric is on geldt wanneer de gekoppelde reasoning is on. |
+| **DR-251 Is Classmate of Holds Reversed** | Een is classmate of links geldt als classmate of holds reversed als al het volgende geldt: de vlag ‘stated’ is gezet; de vlag ‘classmate of is in’ is gezet; de vlag ‘symmetric is on’ is gezet; en de subject niet de object is. |
+| **DR-252 Is Classmate of From is Classmate of Links Reversed Count** | Een is classmate of links: is classmate of from is classmate of links reversed count is het aantal is classmate of links dat is gekoppeld aan de is classmate of links. |
+| **DR-253 Is Classmate of Holds** | Een is classmate of links geldt als een classmate of holds als ten minste één van het volgende geldt: de vlag ‘classmate of stated here’ is gezet of de is classmate of from is classmate of links reversed count groter is dan 0. |
+| **DR-254 Is Classmate of is Concluded** | Een is classmate of links geldt als classmate of is concluded als al het volgende geldt: de vlag ‘classmate of holds’ is gezet en de vlag ‘stated’ niet is gezet. |
+| **DR-255 Subject Label** | Een is classmate of links: subject label is de name van de gekoppelde subject. |
+| **DR-256 Object Label** | Een is classmate of links: object label is de name van de gekoppelde object. |
+| **DR-257 Is Classmate of is Stated and in** | Een is classmate of links geldt als een classmate of is stated and in als al het volgende geldt: de vlag ‘stated’ is gezet en de vlag ‘classmate of is in’ is gezet. |
+| **DR-258 Conclusion Count** | Het veld ‘conclusion count’ van de is classmate of links wordt bepaald volgens de volgende prioriteit:<br>1. 1, als de vlag ‘classmate of is concluded’ is gezet;<br>2. in alle andere gevallen 0. |
+| **DR-259 Stated Count** | Het veld ‘stated count’ van de is classmate of links wordt bepaald volgens de volgende prioriteit:<br>1. 1, als de vlag ‘classmate of is stated and in’ is gezet;<br>2. in alle andere gevallen 0. |
+| **DR-260 Name** | Een makes home with link: name wordt berekend als de subject label, gevolgd door ‘ makes their home with ’, gevolgd door de object label. |
+| **DR-261 Makes Home With is in** | Een makes home with link: makes home with is in geldt wanneer de gekoppelde reasoning is in. |
+| **DR-262 Makes Home With Stated Here** | Een makes home with link geldt als voldoend aan: home with stated here als al het volgende geldt: de vlag ‘stated’ is gezet en de vlag ‘makes home with is in’ is gezet. |
+| **DR-263 Makes Home With From is Child At Home of Links Count** | Een makes home with link: makes home with from is child at home of links count is het aantal is child at home of links dat is gekoppeld aan de makes home with link. |
+| **DR-264 Makes Home With From is Child At Home of Paths Count** | Een makes home with link: makes home with from is child at home of paths count is het aantal is child at home of paths dat is gekoppeld aan de makes home with link. |
+| **DR-265 Makes Home With From is Spouse At Home of Links Count** | Een makes home with link: makes home with from is spouse at home of links count is het aantal is spouse at home of links dat is gekoppeld aan de makes home with link. |
+| **DR-266 Makes Home With From is Spouse At Home of Paths Count** | Een makes home with link: makes home with from is spouse at home of paths count is het aantal is spouse at home of paths dat is gekoppeld aan de makes home with link. |
+| **DR-267 Holds Directly** | Een makes home with link geldt als voldoend aan: directly als ten minste één van het volgende geldt: de vlag ‘makes home with stated here’ is gezet; de makes home with from is child at home of links count groter is dan 0; de makes home with from is child at home of paths count groter is dan 0; de makes home with from is spouse at home of links count groter is dan 0; of de makes home with from is spouse at home of paths count groter is dan 0. |
+| **DR-268 Makes Home With Reach Count** | Een makes home with link: makes home with reach count is het aantal vw makes home with links closure where holds directly dat is gekoppeld aan de makes home with link. |
+| **DR-269 Transitive is on** | Een makes home with link: transitive is on geldt wanneer de gekoppelde reasoning is on. |
+| **DR-270 Makes Home With Holds** | Een makes home with link geldt als voldoend aan: home with holds als ten minste één van het volgende geldt: de vlag ‘holds directly’ is gezet of al het volgende geldt: de vlag ‘transitive is on’ is gezet en de makes home with reach count groter is dan 0. |
+| **DR-271 Makes Home With is Concluded** | Een makes home with link geldt als voldoend aan: home with is concluded als al het volgende geldt: de vlag ‘makes home with holds’ is gezet en de vlag ‘stated’ niet is gezet. |
+| **DR-272 Subject Label** | Een makes home with link: subject label is de name van de gekoppelde subject. |
+| **DR-273 Object Label** | Een makes home with link: object label is de name van de gekoppelde object. |
+| **DR-274 Makes Home With is Stated and in** | Een makes home with link geldt als voldoend aan: home with is stated and in als al het volgende geldt: de vlag ‘stated’ is gezet en de vlag ‘makes home with is in’ is gezet. |
+| **DR-275 Conclusion Count** | Het veld ‘conclusion count’ van de makes home with link wordt bepaald volgens de volgende prioriteit:<br>1. 1, als de vlag ‘makes home with is concluded’ is gezet;<br>2. in alle andere gevallen 0. |
+| **DR-276 Stated Count** | Het veld ‘stated count’ van de makes home with link wordt bepaald volgens de volgende prioriteit:<br>1. 1, als de vlag ‘makes home with is stated and in’ is gezet;<br>2. in alle andere gevallen 0. |
+| **DR-277 Name** | Een plays at link: name wordt berekend als de subject label, gevolgd door ‘ plays at ’, gevolgd door de object label. |
+| **DR-278 Plays At is in** | Een plays at link: plays at is in geldt wanneer de gekoppelde reasoning is in. |
+| **DR-279 Plays At Holds** | Een plays at link geldt als voldoend aan: at holds als al het volgende geldt: de vlag ‘stated’ is gezet en de vlag ‘plays at is in’ is gezet. |
+| **DR-280 Plays At is Concluded** | Een plays at link geldt als voldoend aan: at is concluded als al het volgende geldt: de vlag ‘plays at holds’ is gezet en de vlag ‘stated’ niet is gezet. |
+| **DR-281 Subject Label** | Een plays at link: subject label is de name van de gekoppelde subject. |
+| **DR-282 Object Label** | Een plays at link: object label is de name van de gekoppelde object. |
+| **DR-283 Plays At is Stated and in** | Een plays at link geldt als voldoend aan: at is stated and in als al het volgende geldt: de vlag ‘stated’ is gezet en de vlag ‘plays at is in’ is gezet. |
+| **DR-284 Conclusion Count** | Het veld ‘conclusion count’ van de plays at link wordt bepaald volgens de volgende prioriteit:<br>1. 1, als de vlag ‘plays at is concluded’ is gezet;<br>2. in alle andere gevallen 0. |
+| **DR-285 Stated Count** | Het veld ‘stated count’ van de plays at link wordt bepaald volgens de volgende prioriteit:<br>1. 1, als de vlag ‘plays at is stated and in’ is gezet;<br>2. in alle andere gevallen 0. |
+| **DR-286 Name** | Een teaches link: name wordt berekend als de subject label, gevolgd door ‘ teaches ’, gevolgd door de object label. |
+| **DR-287 Teaches is in** | Een teaches link: teaches is in geldt wanneer de gekoppelde reasoning is in. |
+| **DR-288 Teaches Holds** | Een teaches link geldt als voldoend aan: holds als al het volgende geldt: de vlag ‘stated’ is gezet en de vlag ‘teaches is in’ is gezet. |
+| **DR-289 Teaches is Concluded** | Een teaches link geldt als voldoend aan: is concluded als al het volgende geldt: de vlag ‘teaches holds’ is gezet en de vlag ‘stated’ niet is gezet. |
+| **DR-290 Subject Label** | Een teaches link: subject label is de name van de gekoppelde subject. |
+| **DR-291 Object Label** | Een teaches link: object label is de name van de gekoppelde object. |
+| **DR-292 Teaches is Stated and in** | Een teaches link geldt als voldoend aan: is stated and in als al het volgende geldt: de vlag ‘stated’ is gezet en de vlag ‘teaches is in’ is gezet. |
+| **DR-293 Conclusion Count** | Het veld ‘conclusion count’ van de teaches link wordt bepaald volgens de volgende prioriteit:<br>1. 1, als de vlag ‘teaches is concluded’ is gezet;<br>2. in alle andere gevallen 0. |
+| **DR-294 Stated Count** | Het veld ‘stated count’ van de teaches link wordt bepaald volgens de volgende prioriteit:<br>1. 1, als de vlag ‘teaches is stated and in’ is gezet;<br>2. in alle andere gevallen 0. |
+| **DR-295 World Now** | Een reasoning: world now wordt berekend als het aantal seconden van de clock set at tot de huidige datum en tijd maal de clock speed afgerond op 0 decimalen seconden na de clock instant als al het volgende geldt: de vlag ‘clock is running’ is gezet en de clock set at een waarde heeft, in alle andere gevallen de clock instant als de clock instant een waarde heeft, in alle andere gevallen geen waarde. ⚠︎ mechanisch <!-- rulespeak:reword --> |
+| **DR-296 Attends Links Conclusion Count** | Een reasoning: attends links conclusion count is het totaal van conclusion count over de attends links gekoppeld aan de reasoning. |
+| **DR-297 Attends Links Stated Count** | Een reasoning: attends links stated count is het totaal van stated count over de attends links gekoppeld aan de reasoning. |
+| **DR-298 Has Home Links Conclusion Count** | Een reasoning: has home links conclusion count is het totaal van conclusion count over de has home links gekoppeld aan de reasoning. |
+| **DR-299 Has Home Links Stated Count** | Een reasoning: has home links stated count is het totaal van stated count over de has home links gekoppeld aan de reasoning. |
+| **DR-300 Individuals Conclusion Count** | Een reasoning: individuals conclusion count is het totaal van conclusion count over de individuals gekoppeld aan de reasoning. |
+| **DR-301 Individuals Contradiction Count** | Een reasoning: individuals contradiction count is het totaal van contradiction count over de individuals gekoppeld aan de reasoning. |
+| **DR-302 Individuals Stated Count** | Een reasoning: individuals stated count is het totaal van stated count over de individuals gekoppeld aan de reasoning. |
+| **DR-303 Is Ancestor of Links Conclusion Count** | Een reasoning: is ancestor of links conclusion count is het totaal van conclusion count over de is ancestor of links gekoppeld aan de reasoning. |
+| **DR-304 Is Ancestor of Links Stated Count** | Een reasoning: is ancestor of links stated count is het totaal van stated count over de is ancestor of links gekoppeld aan de reasoning. |
+| **DR-305 Is Child At Home of Links Conclusion Count** | Een reasoning: is child at home of links conclusion count is het totaal van conclusion count over de is child at home of links gekoppeld aan de reasoning. |
+| **DR-306 Is Child At Home of Links Stated Count** | Een reasoning: is child at home of links stated count is het totaal van stated count over de is child at home of links gekoppeld aan de reasoning. |
+| **DR-307 Is Classmate of Links Conclusion Count** | Een reasoning: is classmate of links conclusion count is het totaal van conclusion count over de is classmate of links gekoppeld aan de reasoning. |
+| **DR-308 Is Classmate of Links Stated Count** | Een reasoning: is classmate of links stated count is het totaal van stated count over de is classmate of links gekoppeld aan de reasoning. |
+| **DR-309 Is Friend of Links Conclusion Count** | Een reasoning: is friend of links conclusion count is het totaal van conclusion count over de is friend of links gekoppeld aan de reasoning. |
+| **DR-310 Is Friend of Links Stated Count** | Een reasoning: is friend of links stated count is het totaal van stated count over de is friend of links gekoppeld aan de reasoning. |
+| **DR-311 Is Grandparent of Links Conclusion Count** | Een reasoning: is grandparent of links conclusion count is het totaal van conclusion count over de is grandparent of links gekoppeld aan de reasoning. |
+| **DR-312 Is Grandparent of Links Stated Count** | Een reasoning: is grandparent of links stated count is het totaal van stated count over de is grandparent of links gekoppeld aan de reasoning. |
+| **DR-313 Is Parent of Links Conclusion Count** | Een reasoning: is parent of links conclusion count is het totaal van conclusion count over de is parent of links gekoppeld aan de reasoning. |
+| **DR-314 Is Parent of Links Contradiction Count** | Een reasoning: is parent of links contradiction count is het totaal van contradiction count over de is parent of links gekoppeld aan de reasoning. |
+| **DR-315 Is Parent of Links Stated Count** | Een reasoning: is parent of links stated count is het totaal van stated count over de is parent of links gekoppeld aan de reasoning. |
+| **DR-316 Is Sibling of Links Conclusion Count** | Een reasoning: is sibling of links conclusion count is het totaal van conclusion count over de is sibling of links gekoppeld aan de reasoning. |
+| **DR-317 Is Sibling of Links Stated Count** | Een reasoning: is sibling of links stated count is het totaal van stated count over de is sibling of links gekoppeld aan de reasoning. |
+| **DR-318 Is Spouse At Home of Links Conclusion Count** | Een reasoning: is spouse at home of links conclusion count is het totaal van conclusion count over de is spouse at home of links gekoppeld aan de reasoning. |
+| **DR-319 Is Spouse At Home of Links Stated Count** | Een reasoning: is spouse at home of links stated count is het totaal van stated count over de is spouse at home of links gekoppeld aan de reasoning. |
+| **DR-320 Is Spouse of Links Conclusion Count** | Een reasoning: is spouse of links conclusion count is het totaal van conclusion count over de is spouse of links gekoppeld aan de reasoning. |
+| **DR-321 Is Spouse of Links Stated Count** | Een reasoning: is spouse of links stated count is het totaal van stated count over de is spouse of links gekoppeld aan de reasoning. |
+| **DR-322 Lives At Links Conclusion Count** | Een reasoning: lives at links conclusion count is het totaal van conclusion count over de lives at links gekoppeld aan de reasoning. |
+| **DR-323 Lives At Links Stated Count** | Een reasoning: lives at links stated count is het totaal van stated count over de lives at links gekoppeld aan de reasoning. |
+| **DR-324 Makes Home With Links Conclusion Count** | Een reasoning: makes home with links conclusion count is het totaal van conclusion count over de makes home with links gekoppeld aan de reasoning. |
+| **DR-325 Makes Home With Links Stated Count** | Een reasoning: makes home with links stated count is het totaal van stated count over de makes home with links gekoppeld aan de reasoning. |
+| **DR-326 Plays At Links Conclusion Count** | Een reasoning: plays at links conclusion count is het totaal van conclusion count over de plays at links gekoppeld aan de reasoning. |
+| **DR-327 Plays At Links Stated Count** | Een reasoning: plays at links stated count is het totaal van stated count over de plays at links gekoppeld aan de reasoning. |
+| **DR-328 Teaches At Links Conclusion Count** | Een reasoning: teaches at links conclusion count is het totaal van conclusion count over de teaches at links gekoppeld aan de reasoning. |
+| **DR-329 Teaches At Links Stated Count** | Een reasoning: teaches at links stated count is het totaal van stated count over de teaches at links gekoppeld aan de reasoning. |
+| **DR-330 Teaches Links Conclusion Count** | Een reasoning: teaches links conclusion count is het totaal van conclusion count over de teaches links gekoppeld aan de reasoning. |
+| **DR-331 Teaches Links Stated Count** | Een reasoning: teaches links stated count is het totaal van stated count over de teaches links gekoppeld aan de reasoning. |
+| **DR-332 Bandstand Member Count** | Een reasoning: bandstand member count is het aantal individuals van de reasoning dat bandstand zijn. |
+| **DR-333 Big School Member Count** | Een reasoning: big school member count is het aantal individuals van de reasoning dat big school zijn. |
+| **DR-334 Big School Student Member Count** | Een reasoning: big school student member count is het aantal individuals van de reasoning dat big school student zijn. |
+| **DR-335 Building Member Count** | Een reasoning: building member count is het aantal individuals van de reasoning dat building zijn. |
+| **DR-336 Child At Home Member Count** | Een reasoning: child at home member count is het aantal individuals van de reasoning dat child at home zijn. |
+| **DR-337 Empty Building Member Count** | Een reasoning: empty building member count is het aantal individuals van de reasoning dat empty building zijn. |
+| **DR-338 Has No Home Stated Member Count** | Een reasoning: has no home stated member count is het aantal individuals van de reasoning dat has no home stated zijn. |
+| **DR-339 House Member Count** | Een reasoning: house member count is het aantal individuals van de reasoning dat house zijn. |
+| **DR-340 Juggles Member Count** | Een reasoning: juggles member count is het aantal individuals van de reasoning dat juggles zijn. |
+| **DR-341 Not a Parent Member Count** | Een reasoning: not a parent member count is het aantal individuals van de reasoning dat not a parent zijn. |
+| **DR-342 Person Member Count** | Een reasoning: person member count is het aantal individuals van de reasoning dat person zijn. |
+| **DR-343 School Member Count** | Een reasoning: school member count is het aantal individuals van de reasoning dat school zijn. |
+| **DR-344 Student Member Count** | Een reasoning: student member count is het aantal individuals van de reasoning dat student zijn. |
+| **DR-345 Teacher Member Count** | Een reasoning: teacher member count is het aantal individuals van de reasoning dat teacher zijn. |
+| **DR-346 Count of Stated Facts** | Een reasoning: count of stated facts wordt berekend als de attends links stated count plus de has home links stated count plus de individuals stated count plus de is ancestor of links stated count plus de is child at home of links stated count plus de is classmate of links stated count plus de is friend of links stated count plus de is grandparent of links stated count plus de is parent of links stated count plus de is sibling of links stated count plus de is spouse at home of links stated count plus de is spouse of links stated count plus de lives at links stated count plus de makes home with links stated count plus de plays at links stated count plus de teaches at links stated count plus de teaches links stated count. |
+| **DR-347 Count of Conclusions** | Een reasoning: count of conclusions wordt berekend als de attends links conclusion count plus de has home links conclusion count plus de individuals conclusion count plus de is ancestor of links conclusion count plus de is child at home of links conclusion count plus de is classmate of links conclusion count plus de is friend of links conclusion count plus de is grandparent of links conclusion count plus de is parent of links conclusion count plus de is sibling of links conclusion count plus de is spouse at home of links conclusion count plus de is spouse of links conclusion count plus de lives at links conclusion count plus de makes home with links conclusion count plus de plays at links conclusion count plus de teaches at links conclusion count plus de teaches links conclusion count. |
+| **DR-348 Count of Contradictions** | Een reasoning: count of contradictions wordt berekend als de individuals contradiction count plus de is parent of links contradiction count. |
+| **DR-349 Count of Violations** | Een reasoning: count of violations wordt berekend als 0. |
+| **DR-350 Is Consistent** | Een reasoning geldt als consistent als al het volgende geldt: de count of contradictions 0 is en de count of violations 0 is. |
+| **DR-351 Name** | Een is spouse at home of paths: name wordt berekend als de path start label, gevolgd door ‘ is a spouse at home of ’, gevolgd door de path end label. |
+| **DR-352 Path Start** | Een is spouse at home of paths: path start is de subject van de gekoppelde upper. |
+| **DR-353 Path End** | Een is spouse at home of paths: path end is de object van de gekoppelde upper. |
+| **DR-354 Upper Holds** | Een is spouse at home of paths: upper holds is waar wanneer de gekoppelde upper is een spouse of holds. |
+| **DR-355 Meets** | Een is spouse at home of paths geldt als voldoend aan: als de path start niet de path end is. |
+| **DR-356 Chain is on** | Een is spouse at home of paths: chain is on geldt wanneer de gekoppelde reasoning is on. |
+| **DR-357 Start is Has No Home Stated** | Een is spouse at home of paths: start is has no home stated geldt wanneer de gekoppelde path start is has no home stated. |
+| **DR-358 Holds** | Een is spouse at home of paths geldt als voldoend aan: als al het volgende geldt: de vlag ‘meets’ is gezet; de vlag ‘chain is on’ is gezet; de vlag ‘upper holds’ is gezet; en de vlag ‘start is has no home stated’ is gezet. |
+| **DR-359 Is Spouse At Home of is in** | Een is spouse at home of paths: is spouse at home of is in is waar wanneer de gekoppelde reasoning is een spouse at home of is in. |
+| **DR-360 Is Spouse At Home of Holds** | Een is spouse at home of paths geldt als een spouse at home of holds als al het volgende geldt: de vlag ‘holds’ is gezet en de vlag ‘spouse at home of is in’ is gezet. |
+| **DR-361 Makes Home With is in** | Een is spouse at home of paths: makes home with is in geldt wanneer de gekoppelde reasoning is in. |
+| **DR-362 Subproperty is on** | Een is spouse at home of paths: subproperty is on geldt wanneer de gekoppelde reasoning is on. |
+| **DR-363 Makes Home With Holds** | Een is spouse at home of paths geldt als voldoend aan: home with holds als al het volgende geldt: de vlag ‘holds’ is gezet; de vlag ‘spouse at home of is in’ is gezet; de vlag ‘makes home with is in’ is gezet; de vlag ‘subproperty is on’ is gezet; en de path start niet de path end is. |
+| **DR-364 Path Start Label** | Een is spouse at home of paths: path start label is de subject label van de gekoppelde upper. |
+| **DR-365 Path End Label** | Een is spouse at home of paths: path end label is de object label van de gekoppelde upper. |
+| **DR-366 Name** | Een is grandparent of paths: name wordt berekend als de path start label, gevolgd door ‘ is grandparent of ’, gevolgd door de path end label, gevolgd door ‘ through ’, gevolgd door de middle label. |
+| **DR-367 Path Start** | Een is grandparent of paths: path start is de subject van de gekoppelde upper. |
+| **DR-368 Middle** | Een is grandparent of paths: middle is de object van de gekoppelde upper. |
+| **DR-369 Lower Start** | Een is grandparent of paths: lower start is de subject van de gekoppelde lower. |
+| **DR-370 Path End** | Een is grandparent of paths: path end is de object van de gekoppelde lower. |
+| **DR-371 Upper Holds** | Een is grandparent of paths: upper holds is waar wanneer de gekoppelde upper is een parent of holds. |
+| **DR-372 Lower Holds** | Een is grandparent of paths: lower holds is waar wanneer de gekoppelde lower is een parent of holds. |
+| **DR-373 Meets** | Een is grandparent of paths geldt als voldoend aan: als al het volgende geldt: de middle de lower start is en de path start niet de path end is. |
+| **DR-374 Chain is on** | Een is grandparent of paths: chain is on geldt wanneer de gekoppelde reasoning is on. |
+| **DR-375 Holds** | Een is grandparent of paths geldt als voldoend aan: als al het volgende geldt: de vlag ‘meets’ is gezet; de vlag ‘chain is on’ is gezet; de vlag ‘upper holds’ is gezet; en de vlag ‘lower holds’ is gezet. |
+| **DR-376 Is Grandparent of is in** | Een is grandparent of paths: is grandparent of is in is waar wanneer de gekoppelde reasoning is een grandparent of is in. |
+| **DR-377 Is Grandparent of Holds** | Een is grandparent of paths geldt als een grandparent of holds als al het volgende geldt: de vlag ‘holds’ is gezet en de vlag ‘grandparent of is in’ is gezet. |
+| **DR-378 Path Start Label** | Een is grandparent of paths: path start label is de subject label van de gekoppelde upper. |
+| **DR-379 Middle Label** | Een is grandparent of paths: middle label is de object label van de gekoppelde upper. |
+| **DR-380 Path End Label** | Een is grandparent of paths: path end label is de object label van de gekoppelde lower. |
+| **DR-381 Name** | Een is child at home of paths: name wordt berekend als de path start label, gevolgd door ‘ is a child at home of ’, gevolgd door de path end label. |
+| **DR-382 Path Start** | Een is child at home of paths: path start is de object van de gekoppelde upper. |
+| **DR-383 Path End** | Een is child at home of paths: path end is de subject van de gekoppelde upper. |
+| **DR-384 Upper Holds** | Een is child at home of paths: upper holds is waar wanneer de gekoppelde upper is child of holds reversed. |
+| **DR-385 Meets** | Een is child at home of paths geldt als voldoend aan: als de path start niet de path end is. |
+| **DR-386 Chain is on** | Een is child at home of paths: chain is on geldt wanneer de gekoppelde reasoning is on. |
+| **DR-387 Start is Child At Home** | Een is child at home of paths: start is child at home is waar wanneer de gekoppelde path start is een child at home. |
+| **DR-388 Holds** | Een is child at home of paths geldt als voldoend aan: als al het volgende geldt: de vlag ‘meets’ is gezet; de vlag ‘chain is on’ is gezet; de vlag ‘upper holds’ is gezet; en de vlag ‘start is child at home’ is gezet. |
+| **DR-389 Is Child At Home of is in** | Een is child at home of paths: is child at home of is in is waar wanneer de gekoppelde reasoning is een child at home of is in. |
+| **DR-390 Is Child At Home of Holds** | Een is child at home of paths geldt als een child at home of holds als al het volgende geldt: de vlag ‘holds’ is gezet en de vlag ‘child at home of is in’ is gezet. |
+| **DR-391 Makes Home With is in** | Een is child at home of paths: makes home with is in geldt wanneer de gekoppelde reasoning is in. |
+| **DR-392 Subproperty is on** | Een is child at home of paths: subproperty is on geldt wanneer de gekoppelde reasoning is on. |
+| **DR-393 Makes Home With Holds** | Een is child at home of paths geldt als voldoend aan: home with holds als al het volgende geldt: de vlag ‘holds’ is gezet; de vlag ‘child at home of is in’ is gezet; de vlag ‘makes home with is in’ is gezet; de vlag ‘subproperty is on’ is gezet; en de path start niet de path end is. |
+| **DR-394 Path Start Label** | Een is child at home of paths: path start label is de object label van de gekoppelde upper. |
+| **DR-395 Path End Label** | Een is child at home of paths: path end label is de subject label van de gekoppelde upper. |
+| **DR-396 Name** | Een lives at path: name wordt berekend als de path start label, gevolgd door ‘ lives at ’, gevolgd door de path end label, gevolgd door ‘ through ’, gevolgd door de middle label. |
+| **DR-397 Path Start** | Een lives at path: path start is de subject van de gekoppelde upper. |
+| **DR-398 Middle** | Een lives at path: middle is de object van de gekoppelde upper. |
+| **DR-399 Lower Start** | Een lives at path: lower start is de subject van de gekoppelde lower. |
+| **DR-400 Path End** | Een lives at path: path end is de object van de gekoppelde lower. |
+| **DR-401 Upper Holds** | Een lives at path: upper holds is waar wanneer de gekoppelde upper is makes home with holds. |
+| **DR-402 Lower Holds** | Een lives at path: lower holds is waar wanneer de gekoppelde lower heeft een home holds. |
+| **DR-403 Meets** | Een lives at path geldt als voldoend aan: als al het volgende geldt: de middle de lower start is en de path start niet de path end is. |
+| **DR-404 Chain is on** | Een lives at path: chain is on geldt wanneer de gekoppelde reasoning is on. |
+| **DR-405 Holds** | Een lives at path geldt als voldoend aan: als al het volgende geldt: de vlag ‘meets’ is gezet; de vlag ‘chain is on’ is gezet; de vlag ‘upper holds’ is gezet; en de vlag ‘lower holds’ is gezet. |
+| **DR-406 Lives At is in** | Een lives at path: lives at is in geldt wanneer de gekoppelde reasoning is in. |
+| **DR-407 Lives At Holds** | Een lives at path geldt als voldoend aan: at holds als al het volgende geldt: de vlag ‘holds’ is gezet en de vlag ‘lives at is in’ is gezet. |
+| **DR-408 Path Start Label** | Een lives at path: path start label is de subject label van de gekoppelde upper. |
+| **DR-409 Middle Label** | Een lives at path: middle label is de object label van de gekoppelde upper. |
+| **DR-410 Path End Label** | Een lives at path: path end label is de object label van de gekoppelde lower. |
+| **DR-411 Name** | Een teaches at path: name wordt berekend als de path start label, gevolgd door ‘ teaches at ’, gevolgd door de path end label, gevolgd door ‘ through ’, gevolgd door de middle label. |
+| **DR-412 Path Start** | Een teaches at path: path start is de subject van de gekoppelde upper. |
+| **DR-413 Middle** | Een teaches at path: middle is de object van de gekoppelde upper. |
+| **DR-414 Lower Start** | Een teaches at path: lower start is de subject van de gekoppelde lower. |
+| **DR-415 Path End** | Een teaches at path: path end is de object van de gekoppelde lower. |
+| **DR-416 Upper Holds** | Een teaches at path: upper holds is waar wanneer de gekoppelde upper is teaches holds. |
+| **DR-417 Lower Holds** | Een teaches at path: lower holds is waar wanneer de gekoppelde lower is attends holds. |
+| **DR-418 Meets** | Een teaches at path geldt als voldoend aan: als al het volgende geldt: de middle de lower start is en de path start niet de path end is. |
+| **DR-419 Chain is on** | Een teaches at path: chain is on geldt wanneer de gekoppelde reasoning is on. |
+| **DR-420 Holds** | Een teaches at path geldt als voldoend aan: als al het volgende geldt: de vlag ‘meets’ is gezet; de vlag ‘chain is on’ is gezet; de vlag ‘upper holds’ is gezet; en de vlag ‘lower holds’ is gezet. |
+| **DR-421 Teaches At is in** | Een teaches at path: teaches at is in geldt wanneer de gekoppelde reasoning is in. |
+| **DR-422 Teaches At Holds** | Een teaches at path geldt als voldoend aan: at holds als al het volgende geldt: de vlag ‘holds’ is gezet en de vlag ‘teaches at is in’ is gezet. |
+| **DR-423 Path Start Label** | Een teaches at path: path start label is de subject label van de gekoppelde upper. |
+| **DR-424 Middle Label** | Een teaches at path: middle label is de object label van de gekoppelde upper. |
+| **DR-425 Path End Label** | Een teaches at path: path end label is de object label van de gekoppelde lower. |
 
 ## 5 Herleidbaarheid naar het schema
 
@@ -1029,35 +1629,70 @@ dezelfde logica die het regelboek opslaat, geschreven voor een zakelijke lezer._
 | **Individuals.IsBuildingBySubclass** | formule | `And(SubclassIsOn, IsSchool)` |
 | **Individuals.BuildingClassIsIn** | opzoekwaarde | `Lookup(Reasoning.BuildingClassIsIn via Reasoning)` |
 | **Individuals.IsBuilding** | formule | `If(And(BuildingClassIsIn, Or(IsStatedBuilding, IsBuildingBySubclass)), True())` |
-| **Individuals.EmptyBuildingCount** | rollup | `Count(AttendsLinks via Object)` |
-| **Individuals.EmptyBuildingClassIsIn** | opzoekwaarde | `Lookup(Reasoning.EmptyBuildingClassIsIn via Reasoning)` |
-| **Individuals.IsEmptyBuilding** | formule | `If(And(EmptyBuildingClassIsIn, And(IsBuilding, EmptyBuildingCount = 0)), True())` |
+| **Individuals.ChildAtHomeClassIsIn** | opzoekwaarde | `Lookup(Reasoning.ChildAtHomeClassIsIn via Reasoning)` |
+| **Individuals.IsChildAtHomeItself** | formule | `If(And(ChildAtHomeClassIsIn, IsStatedChildAtHome), True())` |
+| **Individuals.IsHasNoHomeStatedBySubclass** | formule | `And(SubclassIsOn, IsChildAtHomeItself)` |
+| **Individuals.HasNoHomeStatedClassIsIn** | opzoekwaarde | `Lookup(Reasoning.HasNoHomeStatedClassIsIn via Reasoning)` |
+| **Individuals.IsHasNoHomeStatedItself** | formule | `If(And(HasNoHomeStatedClassIsIn, Or(IsStatedHasNoHomeStated, IsHasNoHomeStatedBySubclass)), True())` |
+| **Individuals.HasHomeAsSubjectCount** | rollup | `Count(HasHomeLinks via Subject)` |
+| **Individuals.IsAncestorOfAsSubjectCount** | rollup | `Count(IsAncestorOfLinks via Subject)` |
 | **Individuals.IsFriendOfAsSubjectCount** | rollup | `Count(IsFriendOfLinks via Subject)` |
 | **Individuals.IsParentOfAsSubjectCount** | rollup | `Count(IsParentOfLinks via Subject)` |
 | **Individuals.IsSiblingOfAsSubjectCount** | rollup | `Count(IsSiblingOfLinks via Subject)` |
 | **Individuals.IsSpouseOfAsSubjectCount** | rollup | `Count(IsSpouseOfLinks via Subject)` |
+| **Individuals.IsAncestorOfAsObjectCount** | rollup | `Count(IsAncestorOfLinks via Object)` |
 | **Individuals.IsFriendOfAsObjectCount** | rollup | `Count(IsFriendOfLinks via Object)` |
 | **Individuals.IsParentOfAsObjectCount** | rollup | `Count(IsParentOfLinks via Object)` |
-| **Individuals.IsPersonByDomain** | formule | `And(DomainRangeIsOn, Or(IsFriendOfAsSubjectCount > 0, IsParentOfAsSubjectCount > 0, IsSiblingOfAsSubjectCount > 0, IsSpouseOfAsSubjectCount > 0, IsFriendOfAsObjectCount > 0, IsParentOfAsObjectCount > 0, HasAddress <> "", HasFavoriteColor <> "", Concat(IsJuggler, "") <> ""))` |
-| **Individuals.IsPersonBySubclass** | formule | `And(SubclassIsOn, IsStudent)` |
+| **Individuals.IsPersonByDomain** | formule | `And(DomainRangeIsOn, Or(HasHomeAsSubjectCount > 0, IsAncestorOfAsSubjectCount > 0, IsFriendOfAsSubjectCount > 0, IsParentOfAsSubjectCount > 0, IsSiblingOfAsSubjectCount > 0, IsSpouseOfAsSubjectCount > 0, IsAncestorOfAsObjectCount > 0, IsFriendOfAsObjectCount > 0, IsParentOfAsObjectCount > 0, HasFavoriteColor <> "", Concat(IsJuggler, "") <> ""))` |
+| **Individuals.IsNotAParentBySubclass** | formule | `And(SubclassIsOn, IsChildAtHomeItself)` |
+| **Individuals.NotAParentClassIsIn** | opzoekwaarde | `Lookup(Reasoning.NotAParentClassIsIn via Reasoning)` |
+| **Individuals.IsNotAParentItself** | formule | `If(And(NotAParentClassIsIn, IsNotAParentBySubclass), True())` |
+| **Individuals.IsPersonBySubclass** | formule | `And(SubclassIsOn, Or(IsHasNoHomeStatedItself, IsNotAParentItself, IsStudent))` |
 | **Individuals.PersonClassIsIn** | opzoekwaarde | `Lookup(Reasoning.PersonClassIsIn via Reasoning)` |
 | **Individuals.IsPerson** | formule | `If(And(PersonClassIsIn, Or(IsStatedPerson, IsPersonByDomain, IsPersonBySubclass)), True())` |
+| **Individuals.HasNoHomeStatedCount** | rollup | `Count(HasHomeLinks via Subject)` |
+| **Individuals.IsHasNoHomeStatedByDefinition** | formule | `And(IsPerson, HasNoHomeStatedCount = 0)` |
+| **Individuals.IsHasNoHomeStated** | formule | `If(And(HasNoHomeStatedClassIsIn, Or(IsHasNoHomeStatedItself, IsHasNoHomeStatedByDefinition)), True())` |
+| **Individuals.NotAParentCount** | rollup | `Count(IsParentOfLinks via Subject)` |
+| **Individuals.IsNotAParentByDefinition** | formule | `And(IsPerson, NotAParentCount = 0)` |
+| **Individuals.IsNotAParent** | formule | `If(And(NotAParentClassIsIn, Or(IsNotAParentItself, IsNotAParentByDefinition)), True())` |
+| **Individuals.IsChildAtHomeByDefinition** | formule | `And(IsHasNoHomeStated, IsNotAParent)` |
+| **Individuals.IsChildAtHome** | formule | `If(And(ChildAtHomeClassIsIn, Or(IsChildAtHomeItself, IsChildAtHomeByDefinition)), True())` |
+| **Individuals.EmptyBuildingCount** | rollup | `Count(AttendsLinks via Object)` |
+| **Individuals.EmptyBuildingClassIsIn** | opzoekwaarde | `Lookup(Reasoning.EmptyBuildingClassIsIn via Reasoning)` |
+| **Individuals.IsEmptyBuilding** | formule | `If(And(EmptyBuildingClassIsIn, And(IsBuilding, EmptyBuildingCount = 0)), True())` |
+| **Individuals.HasHomeAsObjectCount** | rollup | `Count(HasHomeLinks via Object)` |
+| **Individuals.LivesAtAsObjectCount** | rollup | `Count(LivesAtLinks via Object)` |
+| **Individuals.IsHouseByDomain** | formule | `And(DomainRangeIsOn, Or(HasHomeAsObjectCount > 0, LivesAtAsObjectCount > 0, HouseNumber <> "", OnStreet <> ""))` |
+| **Individuals.HouseClassIsIn** | opzoekwaarde | `Lookup(Reasoning.HouseClassIsIn via Reasoning)` |
+| **Individuals.IsHouse** | formule | `If(And(HouseClassIsIn, Or(IsStatedHouse, IsHouseByDomain)), True())` |
+| **Individuals.JugglesClassIsIn** | opzoekwaarde | `Lookup(Reasoning.JugglesClassIsIn via Reasoning)` |
+| **Individuals.IsJuggles** | formule | `If(And(JugglesClassIsIn, And(Concat(IsJuggler, "") <> "", IsJuggler = True())), True())` |
 | **Individuals.TeacherClassIsIn** | opzoekwaarde | `Lookup(Reasoning.TeacherClassIsIn via Reasoning)` |
 | **Individuals.IsTeacher** | formule | `If(And(TeacherClassIsIn, IsStatedTeacher), True())` |
 | **Individuals.IsBandstandConcluded** | formule | `If(And(IsBandstand, Not(IsStatedBandstand)), True())` |
 | **Individuals.IsBuildingConcluded** | formule | `If(And(IsBuilding, Not(IsStatedBuilding)), True())` |
+| **Individuals.IsChildAtHomeConcluded** | formule | `If(And(IsChildAtHome, Not(IsStatedChildAtHome)), True())` |
+| **Individuals.IsHasNoHomeStatedConcluded** | formule | `If(And(IsHasNoHomeStated, Not(IsStatedHasNoHomeStated)), True())` |
+| **Individuals.IsHouseConcluded** | formule | `If(And(IsHouse, Not(IsStatedHouse)), True())` |
 | **Individuals.IsPersonConcluded** | formule | `If(And(IsPerson, Not(IsStatedPerson)), True())` |
 | **Individuals.IsSchoolConcluded** | formule | `If(And(IsSchool, Not(IsStatedSchool)), True())` |
 | **Individuals.IsStudentConcluded** | formule | `If(And(IsStudent, Not(IsStatedStudent)), True())` |
 | **Individuals.IsTeacherConcluded** | formule | `If(And(IsTeacher, Not(IsStatedTeacher)), True())` |
+| **Individuals.DisjointIsOn** | opzoekwaarde | `Lookup(Reasoning.DisjointIsOn via Reasoning)` |
+| **Individuals.IsHouseAndPerson** | formule | `If(And(DisjointIsOn, IsHouse, IsPerson), True())` |
 | **Individuals.IsStatedBandstandAndIn** | formule | `And(IsStatedBandstand, BandstandClassIsIn)` |
 | **Individuals.IsStatedBuildingAndIn** | formule | `And(IsStatedBuilding, BuildingClassIsIn)` |
+| **Individuals.IsStatedChildAtHomeAndIn** | formule | `And(IsStatedChildAtHome, ChildAtHomeClassIsIn)` |
+| **Individuals.IsStatedHasNoHomeStatedAndIn** | formule | `And(IsStatedHasNoHomeStated, HasNoHomeStatedClassIsIn)` |
+| **Individuals.IsStatedHouseAndIn** | formule | `And(IsStatedHouse, HouseClassIsIn)` |
 | **Individuals.IsStatedPersonAndIn** | formule | `And(IsStatedPerson, PersonClassIsIn)` |
 | **Individuals.IsStatedSchoolAndIn** | formule | `And(IsStatedSchool, SchoolClassIsIn)` |
 | **Individuals.IsStatedStudentAndIn** | formule | `And(IsStatedStudent, StudentClassIsIn)` |
 | **Individuals.IsStatedTeacherAndIn** | formule | `And(IsStatedTeacher, TeacherClassIsIn)` |
-| **Individuals.ConclusionCount** | formule | `If(IsBandstandConcluded, 1, 0) + If(IsBigSchool, 1, 0) + If(IsBigSchoolStudent, 1, 0) + If(IsBuildingConcluded, 1, 0) + If(IsEmptyBuilding, 1, 0) + If(IsPersonConcluded, 1, 0) + If(IsSchoolConcluded, 1, 0) + If(IsStudentConcluded, 1, 0) + If(IsTeacherConcluded, 1, 0)` |
-| **Individuals.StatedCount** | formule | `If(IsStatedBandstandAndIn, 1, 0) + If(IsStatedBuildingAndIn, 1, 0) + If(IsStatedPersonAndIn, 1, 0) + If(IsStatedSchoolAndIn, 1, 0) + If(IsStatedStudentAndIn, 1, 0) + If(IsStatedTeacherAndIn, 1, 0) + If(HasAddress <> "", 1, 0) + If(HasFavoriteColor <> "", 1, 0) + If(HasGradeLevel <> "", 1, 0) + If(HasRole <> "", 1, 0) + If(Concat(IsJuggler, "") <> "", 1, 0)` |
+| **Individuals.ConclusionCount** | formule | `If(IsBandstandConcluded, 1, 0) + If(IsBigSchool, 1, 0) + If(IsBigSchoolStudent, 1, 0) + If(IsBuildingConcluded, 1, 0) + If(IsChildAtHomeConcluded, 1, 0) + If(IsEmptyBuilding, 1, 0) + If(IsHasNoHomeStatedConcluded, 1, 0) + If(IsHouseConcluded, 1, 0) + If(IsJuggles, 1, 0) + If(IsNotAParent, 1, 0) + If(IsPersonConcluded, 1, 0) + If(IsSchoolConcluded, 1, 0) + If(IsStudentConcluded, 1, 0) + If(IsTeacherConcluded, 1, 0)` |
+| **Individuals.ContradictionCount** | formule | `If(IsHouseAndPerson, 1, 0)` |
+| **Individuals.StatedCount** | formule | `If(IsStatedBandstandAndIn, 1, 0) + If(IsStatedBuildingAndIn, 1, 0) + If(IsStatedChildAtHomeAndIn, 1, 0) + If(IsStatedHasNoHomeStatedAndIn, 1, 0) + If(IsStatedHouseAndIn, 1, 0) + If(IsStatedPersonAndIn, 1, 0) + If(IsStatedSchoolAndIn, 1, 0) + If(IsStatedStudentAndIn, 1, 0) + If(IsStatedTeacherAndIn, 1, 0) + If(HasFavoriteColor <> "", 1, 0) + If(HasGradeLevel <> "", 1, 0) + If(HasRole <> "", 1, 0) + If(HouseNumber <> "", 1, 0) + If(Concat(IsJuggler, "") <> "", 1, 0) + If(OnStreet <> "", 1, 0)` |
 | **IsParentOfLinks.Name** | formule | `Concat(SubjectLabel, " is parent of ", ObjectLabel)` |
 | **IsParentOfLinks.IsChildOfIsIn** | opzoekwaarde | `Lookup(Reasoning.IsChildOfIsIn via Reasoning)` |
 | **IsParentOfLinks.IsParentOfIsIn** | opzoekwaarde | `Lookup(Reasoning.IsParentOfIsIn via Reasoning)` |
@@ -1092,6 +1727,18 @@ dezelfde logica die het regelboek opslaat, geschreven voor een zakelijke lezer._
 | **IsFriendOfLinks.IsFriendOfIsStatedAndIn** | formule | `And(IsStated, IsFriendOfIsIn)` |
 | **IsFriendOfLinks.ConclusionCount** | formule | `If(IsFriendOfIsConcluded, 1, 0)` |
 | **IsFriendOfLinks.StatedCount** | formule | `If(IsFriendOfIsStatedAndIn, 1, 0)` |
+| **HasHomeLinks.Name** | formule | `Concat(SubjectLabel, " has home ", ObjectLabel)` |
+| **HasHomeLinks.HasHomeIsIn** | opzoekwaarde | `Lookup(Reasoning.HasHomeIsIn via Reasoning)` |
+| **HasHomeLinks.HasHomeHolds** | formule | `If(And(IsStated, HasHomeIsIn), True())` |
+| **HasHomeLinks.LivesAtIsIn** | opzoekwaarde | `Lookup(Reasoning.LivesAtIsIn via Reasoning)` |
+| **HasHomeLinks.SubpropertyIsOn** | opzoekwaarde | `Lookup(Reasoning.SubpropertyIsOn via Reasoning)` |
+| **HasHomeLinks.LivesAtHolds** | formule | `If(And(IsStated, HasHomeIsIn, LivesAtIsIn, SubpropertyIsOn, Subject <> Object), True())` |
+| **HasHomeLinks.HasHomeIsConcluded** | formule | `If(And(HasHomeHolds, Not(IsStated)), True())` |
+| **HasHomeLinks.SubjectLabel** | opzoekwaarde | `Lookup(Individuals.Name via Subject)` |
+| **HasHomeLinks.ObjectLabel** | opzoekwaarde | `Lookup(Individuals.Name via Object)` |
+| **HasHomeLinks.HasHomeIsStatedAndIn** | formule | `And(IsStated, HasHomeIsIn)` |
+| **HasHomeLinks.ConclusionCount** | formule | `If(HasHomeIsConcluded, 1, 0)` |
+| **HasHomeLinks.StatedCount** | formule | `If(HasHomeIsStatedAndIn, 1, 0)` |
 | **IsSpouseOfLinks.Name** | formule | `Concat(SubjectLabel, " is spouse of ", ObjectLabel)` |
 | **IsSpouseOfLinks.IsSpouseOfIsIn** | opzoekwaarde | `Lookup(Reasoning.IsSpouseOfIsIn via Reasoning)` |
 | **IsSpouseOfLinks.IsSpouseOfStatedHere** | formule | `If(And(IsStated, IsSpouseOfIsIn), True())` |
@@ -1116,6 +1763,60 @@ dezelfde logica die het regelboek opslaat, geschreven voor een zakelijke lezer._
 | **AttendsLinks.AttendsIsStatedAndIn** | formule | `And(IsStated, AttendsIsIn)` |
 | **AttendsLinks.ConclusionCount** | formule | `If(AttendsIsConcluded, 1, 0)` |
 | **AttendsLinks.StatedCount** | formule | `If(AttendsIsStatedAndIn, 1, 0)` |
+| **IsAncestorOfLinks.Name** | formule | `Concat(SubjectLabel, " is ancestor of ", ObjectLabel)` |
+| **IsAncestorOfLinks.IsAncestorOfIsIn** | opzoekwaarde | `Lookup(Reasoning.IsAncestorOfIsIn via Reasoning)` |
+| **IsAncestorOfLinks.IsAncestorOfStatedHere** | formule | `If(And(IsStated, IsAncestorOfIsIn), True())` |
+| **IsAncestorOfLinks.IsAncestorOfFromIsParentOfLinksCount** | rollup | `Count(IsParentOfLinks via Subject)` |
+| **IsAncestorOfLinks.HoldsDirectly** | formule | `If(Or(IsAncestorOfStatedHere, IsAncestorOfFromIsParentOfLinksCount > 0), True())` |
+| **IsAncestorOfLinks.IsAncestorOfReachCount** | rollup | `Count(vw_is_ancestor_of_links_closure_where_holds_directly via FromId)` |
+| **IsAncestorOfLinks.TransitiveIsOn** | opzoekwaarde | `Lookup(Reasoning.TransitiveIsOn via Reasoning)` |
+| **IsAncestorOfLinks.IsAncestorOfHolds** | formule | `If(Or(HoldsDirectly, And(TransitiveIsOn, IsAncestorOfReachCount > 0)), True())` |
+| **IsAncestorOfLinks.IsAncestorOfIsConcluded** | formule | `If(And(IsAncestorOfHolds, Not(IsStated)), True())` |
+| **IsAncestorOfLinks.SubjectLabel** | opzoekwaarde | `Lookup(Individuals.Name via Subject)` |
+| **IsAncestorOfLinks.ObjectLabel** | opzoekwaarde | `Lookup(Individuals.Name via Object)` |
+| **IsAncestorOfLinks.IsAncestorOfIsStatedAndIn** | formule | `And(IsStated, IsAncestorOfIsIn)` |
+| **IsAncestorOfLinks.ConclusionCount** | formule | `If(IsAncestorOfIsConcluded, 1, 0)` |
+| **IsAncestorOfLinks.StatedCount** | formule | `If(IsAncestorOfIsStatedAndIn, 1, 0)` |
+| **IsChildAtHomeOfLinks.Name** | formule | `Concat(SubjectLabel, " is a child at home of ", ObjectLabel)` |
+| **IsChildAtHomeOfLinks.IsChildAtHomeOfIsIn** | opzoekwaarde | `Lookup(Reasoning.IsChildAtHomeOfIsIn via Reasoning)` |
+| **IsChildAtHomeOfLinks.IsChildAtHomeOfStatedHere** | formule | `If(And(IsStated, IsChildAtHomeOfIsIn), True())` |
+| **IsChildAtHomeOfLinks.IsChildAtHomeOfFromIsChildAtHomeOfPathsCount** | rollup | `Count(IsChildAtHomeOfPaths via PathStart)` |
+| **IsChildAtHomeOfLinks.IsChildAtHomeOfHolds** | formule | `If(Or(IsChildAtHomeOfStatedHere, IsChildAtHomeOfFromIsChildAtHomeOfPathsCount > 0), True())` |
+| **IsChildAtHomeOfLinks.MakesHomeWithIsIn** | opzoekwaarde | `Lookup(Reasoning.MakesHomeWithIsIn via Reasoning)` |
+| **IsChildAtHomeOfLinks.SubpropertyIsOn** | opzoekwaarde | `Lookup(Reasoning.SubpropertyIsOn via Reasoning)` |
+| **IsChildAtHomeOfLinks.MakesHomeWithHolds** | formule | `If(And(IsStated, IsChildAtHomeOfIsIn, MakesHomeWithIsIn, SubpropertyIsOn, Subject <> Object), True())` |
+| **IsChildAtHomeOfLinks.IsChildAtHomeOfIsConcluded** | formule | `If(And(IsChildAtHomeOfHolds, Not(IsStated)), True())` |
+| **IsChildAtHomeOfLinks.SubjectLabel** | opzoekwaarde | `Lookup(Individuals.Name via Subject)` |
+| **IsChildAtHomeOfLinks.ObjectLabel** | opzoekwaarde | `Lookup(Individuals.Name via Object)` |
+| **IsChildAtHomeOfLinks.IsChildAtHomeOfIsStatedAndIn** | formule | `And(IsStated, IsChildAtHomeOfIsIn)` |
+| **IsChildAtHomeOfLinks.ConclusionCount** | formule | `If(IsChildAtHomeOfIsConcluded, 1, 0)` |
+| **IsChildAtHomeOfLinks.StatedCount** | formule | `If(IsChildAtHomeOfIsStatedAndIn, 1, 0)` |
+| **IsSpouseAtHomeOfLinks.Name** | formule | `Concat(SubjectLabel, " is a spouse at home of ", ObjectLabel)` |
+| **IsSpouseAtHomeOfLinks.IsSpouseAtHomeOfIsIn** | opzoekwaarde | `Lookup(Reasoning.IsSpouseAtHomeOfIsIn via Reasoning)` |
+| **IsSpouseAtHomeOfLinks.IsSpouseAtHomeOfStatedHere** | formule | `If(And(IsStated, IsSpouseAtHomeOfIsIn), True())` |
+| **IsSpouseAtHomeOfLinks.IsSpouseAtHomeOfFromIsSpouseAtHomeOfPathsCount** | rollup | `Count(IsSpouseAtHomeOfPaths via PathStart)` |
+| **IsSpouseAtHomeOfLinks.IsSpouseAtHomeOfHolds** | formule | `If(Or(IsSpouseAtHomeOfStatedHere, IsSpouseAtHomeOfFromIsSpouseAtHomeOfPathsCount > 0), True())` |
+| **IsSpouseAtHomeOfLinks.MakesHomeWithIsIn** | opzoekwaarde | `Lookup(Reasoning.MakesHomeWithIsIn via Reasoning)` |
+| **IsSpouseAtHomeOfLinks.SubpropertyIsOn** | opzoekwaarde | `Lookup(Reasoning.SubpropertyIsOn via Reasoning)` |
+| **IsSpouseAtHomeOfLinks.MakesHomeWithHolds** | formule | `If(And(IsStated, IsSpouseAtHomeOfIsIn, MakesHomeWithIsIn, SubpropertyIsOn, Subject <> Object), True())` |
+| **IsSpouseAtHomeOfLinks.IsSpouseAtHomeOfIsConcluded** | formule | `If(And(IsSpouseAtHomeOfHolds, Not(IsStated)), True())` |
+| **IsSpouseAtHomeOfLinks.SubjectLabel** | opzoekwaarde | `Lookup(Individuals.Name via Subject)` |
+| **IsSpouseAtHomeOfLinks.ObjectLabel** | opzoekwaarde | `Lookup(Individuals.Name via Object)` |
+| **IsSpouseAtHomeOfLinks.IsSpouseAtHomeOfIsStatedAndIn** | formule | `And(IsStated, IsSpouseAtHomeOfIsIn)` |
+| **IsSpouseAtHomeOfLinks.ConclusionCount** | formule | `If(IsSpouseAtHomeOfIsConcluded, 1, 0)` |
+| **IsSpouseAtHomeOfLinks.StatedCount** | formule | `If(IsSpouseAtHomeOfIsStatedAndIn, 1, 0)` |
+| **LivesAtLinks.Name** | formule | `Concat(SubjectLabel, " lives at ", ObjectLabel)` |
+| **LivesAtLinks.LivesAtIsIn** | opzoekwaarde | `Lookup(Reasoning.LivesAtIsIn via Reasoning)` |
+| **LivesAtLinks.LivesAtStatedHere** | formule | `If(And(IsStated, LivesAtIsIn), True())` |
+| **LivesAtLinks.LivesAtFromHasHomeLinksCount** | rollup | `Count(HasHomeLinks via Subject)` |
+| **LivesAtLinks.LivesAtFromLivesAtPathsCount** | rollup | `Count(LivesAtPaths via PathStart)` |
+| **LivesAtLinks.LivesAtHolds** | formule | `If(Or(LivesAtStatedHere, LivesAtFromHasHomeLinksCount > 0, LivesAtFromLivesAtPathsCount > 0), True())` |
+| **LivesAtLinks.LivesAtIsConcluded** | formule | `If(And(LivesAtHolds, Not(IsStated)), True())` |
+| **LivesAtLinks.SubjectLabel** | opzoekwaarde | `Lookup(Individuals.Name via Subject)` |
+| **LivesAtLinks.ObjectLabel** | opzoekwaarde | `Lookup(Individuals.Name via Object)` |
+| **LivesAtLinks.LivesAtIsStatedAndIn** | formule | `And(IsStated, LivesAtIsIn)` |
+| **LivesAtLinks.ConclusionCount** | formule | `If(LivesAtIsConcluded, 1, 0)` |
+| **LivesAtLinks.StatedCount** | formule | `If(LivesAtIsStatedAndIn, 1, 0)` |
 | **IsGrandparentOfLinks.Name** | formule | `Concat(SubjectLabel, " is grandparent of ", ObjectLabel)` |
 | **IsGrandparentOfLinks.IsGrandparentOfIsIn** | opzoekwaarde | `Lookup(Reasoning.IsGrandparentOfIsIn via Reasoning)` |
 | **IsGrandparentOfLinks.IsGrandparentOfStatedHere** | formule | `If(And(IsStated, IsGrandparentOfIsIn), True())` |
@@ -1140,20 +1841,17 @@ dezelfde logica die het regelboek opslaat, geschreven voor een zakelijke lezer._
 | **IsSiblingOfLinks.IsSiblingOfIsStatedAndIn** | formule | `And(IsStated, IsSiblingOfIsIn)` |
 | **IsSiblingOfLinks.ConclusionCount** | formule | `If(IsSiblingOfIsConcluded, 1, 0)` |
 | **IsSiblingOfLinks.StatedCount** | formule | `If(IsSiblingOfIsStatedAndIn, 1, 0)` |
-| **IsAncestorOfLinks.Name** | formule | `Concat(SubjectLabel, " is ancestor of ", ObjectLabel)` |
-| **IsAncestorOfLinks.IsAncestorOfIsIn** | opzoekwaarde | `Lookup(Reasoning.IsAncestorOfIsIn via Reasoning)` |
-| **IsAncestorOfLinks.IsAncestorOfStatedHere** | formule | `If(And(IsStated, IsAncestorOfIsIn), True())` |
-| **IsAncestorOfLinks.IsAncestorOfFromIsParentOfLinksCount** | rollup | `Count(IsParentOfLinks via Subject)` |
-| **IsAncestorOfLinks.HoldsDirectly** | formule | `If(Or(IsAncestorOfStatedHere, IsAncestorOfFromIsParentOfLinksCount > 0), True())` |
-| **IsAncestorOfLinks.IsAncestorOfReachCount** | rollup | `Count(vw_is_ancestor_of_links_closure_where_holds_directly via FromId)` |
-| **IsAncestorOfLinks.TransitiveIsOn** | opzoekwaarde | `Lookup(Reasoning.TransitiveIsOn via Reasoning)` |
-| **IsAncestorOfLinks.IsAncestorOfHolds** | formule | `If(Or(HoldsDirectly, And(TransitiveIsOn, IsAncestorOfReachCount > 0)), True())` |
-| **IsAncestorOfLinks.IsAncestorOfIsConcluded** | formule | `If(And(IsAncestorOfHolds, Not(IsStated)), True())` |
-| **IsAncestorOfLinks.SubjectLabel** | opzoekwaarde | `Lookup(Individuals.Name via Subject)` |
-| **IsAncestorOfLinks.ObjectLabel** | opzoekwaarde | `Lookup(Individuals.Name via Object)` |
-| **IsAncestorOfLinks.IsAncestorOfIsStatedAndIn** | formule | `And(IsStated, IsAncestorOfIsIn)` |
-| **IsAncestorOfLinks.ConclusionCount** | formule | `If(IsAncestorOfIsConcluded, 1, 0)` |
-| **IsAncestorOfLinks.StatedCount** | formule | `If(IsAncestorOfIsStatedAndIn, 1, 0)` |
+| **TeachesAtLinks.Name** | formule | `Concat(SubjectLabel, " teaches at ", ObjectLabel)` |
+| **TeachesAtLinks.TeachesAtIsIn** | opzoekwaarde | `Lookup(Reasoning.TeachesAtIsIn via Reasoning)` |
+| **TeachesAtLinks.TeachesAtStatedHere** | formule | `If(And(IsStated, TeachesAtIsIn), True())` |
+| **TeachesAtLinks.TeachesAtFromTeachesAtPathsCount** | rollup | `Count(TeachesAtPaths via PathStart)` |
+| **TeachesAtLinks.TeachesAtHolds** | formule | `If(Or(TeachesAtStatedHere, TeachesAtFromTeachesAtPathsCount > 0), True())` |
+| **TeachesAtLinks.TeachesAtIsConcluded** | formule | `If(And(TeachesAtHolds, Not(IsStated)), True())` |
+| **TeachesAtLinks.SubjectLabel** | opzoekwaarde | `Lookup(Individuals.Name via Subject)` |
+| **TeachesAtLinks.ObjectLabel** | opzoekwaarde | `Lookup(Individuals.Name via Object)` |
+| **TeachesAtLinks.TeachesAtIsStatedAndIn** | formule | `And(IsStated, TeachesAtIsIn)` |
+| **TeachesAtLinks.ConclusionCount** | formule | `If(TeachesAtIsConcluded, 1, 0)` |
+| **TeachesAtLinks.StatedCount** | formule | `If(TeachesAtIsStatedAndIn, 1, 0)` |
 | **IsClassmateOfLinks.Name** | formule | `Concat(SubjectLabel, " is classmate of ", ObjectLabel)` |
 | **IsClassmateOfLinks.IsClassmateOfIsIn** | opzoekwaarde | `Lookup(Reasoning.IsClassmateOfIsIn via Reasoning)` |
 | **IsClassmateOfLinks.IsClassmateOfStatedHere** | formule | `If(And(IsStated, IsClassmateOfIsIn), True())` |
@@ -1167,6 +1865,23 @@ dezelfde logica die het regelboek opslaat, geschreven voor een zakelijke lezer._
 | **IsClassmateOfLinks.IsClassmateOfIsStatedAndIn** | formule | `And(IsStated, IsClassmateOfIsIn)` |
 | **IsClassmateOfLinks.ConclusionCount** | formule | `If(IsClassmateOfIsConcluded, 1, 0)` |
 | **IsClassmateOfLinks.StatedCount** | formule | `If(IsClassmateOfIsStatedAndIn, 1, 0)` |
+| **MakesHomeWithLinks.Name** | formule | `Concat(SubjectLabel, " makes their home with ", ObjectLabel)` |
+| **MakesHomeWithLinks.MakesHomeWithIsIn** | opzoekwaarde | `Lookup(Reasoning.MakesHomeWithIsIn via Reasoning)` |
+| **MakesHomeWithLinks.MakesHomeWithStatedHere** | formule | `If(And(IsStated, MakesHomeWithIsIn), True())` |
+| **MakesHomeWithLinks.MakesHomeWithFromIsChildAtHomeOfLinksCount** | rollup | `Count(IsChildAtHomeOfLinks via Subject)` |
+| **MakesHomeWithLinks.MakesHomeWithFromIsChildAtHomeOfPathsCount** | rollup | `Count(IsChildAtHomeOfPaths via PathStart)` |
+| **MakesHomeWithLinks.MakesHomeWithFromIsSpouseAtHomeOfLinksCount** | rollup | `Count(IsSpouseAtHomeOfLinks via Subject)` |
+| **MakesHomeWithLinks.MakesHomeWithFromIsSpouseAtHomeOfPathsCount** | rollup | `Count(IsSpouseAtHomeOfPaths via PathStart)` |
+| **MakesHomeWithLinks.HoldsDirectly** | formule | `If(Or(MakesHomeWithStatedHere, MakesHomeWithFromIsChildAtHomeOfLinksCount > 0, MakesHomeWithFromIsChildAtHomeOfPathsCount > 0, MakesHomeWithFromIsSpouseAtHomeOfLinksCount > 0, MakesHomeWithFromIsSpouseAtHomeOfPathsCount > 0), True())` |
+| **MakesHomeWithLinks.MakesHomeWithReachCount** | rollup | `Count(vw_makes_home_with_links_closure_where_holds_directly via FromId)` |
+| **MakesHomeWithLinks.TransitiveIsOn** | opzoekwaarde | `Lookup(Reasoning.TransitiveIsOn via Reasoning)` |
+| **MakesHomeWithLinks.MakesHomeWithHolds** | formule | `If(Or(HoldsDirectly, And(TransitiveIsOn, MakesHomeWithReachCount > 0)), True())` |
+| **MakesHomeWithLinks.MakesHomeWithIsConcluded** | formule | `If(And(MakesHomeWithHolds, Not(IsStated)), True())` |
+| **MakesHomeWithLinks.SubjectLabel** | opzoekwaarde | `Lookup(Individuals.Name via Subject)` |
+| **MakesHomeWithLinks.ObjectLabel** | opzoekwaarde | `Lookup(Individuals.Name via Object)` |
+| **MakesHomeWithLinks.MakesHomeWithIsStatedAndIn** | formule | `And(IsStated, MakesHomeWithIsIn)` |
+| **MakesHomeWithLinks.ConclusionCount** | formule | `If(MakesHomeWithIsConcluded, 1, 0)` |
+| **MakesHomeWithLinks.StatedCount** | formule | `If(MakesHomeWithIsStatedAndIn, 1, 0)` |
 | **PlaysAtLinks.Name** | formule | `Concat(SubjectLabel, " plays at ", ObjectLabel)` |
 | **PlaysAtLinks.PlaysAtIsIn** | opzoekwaarde | `Lookup(Reasoning.PlaysAtIsIn via Reasoning)` |
 | **PlaysAtLinks.PlaysAtHolds** | formule | `If(And(IsStated, PlaysAtIsIn), True())` |
@@ -1188,10 +1903,15 @@ dezelfde logica die het regelboek opslaat, geschreven voor een zakelijke lezer._
 | **Reasoning.WorldNow** | formule | `If(ClockInstant <> "", If(And(ClockIsRunning, ClockSetAt <> ""), DateAdd(ClockInstant, Round(DaysBetween(Now(), ClockSetAt) * ClockSpeed, 0), "seconds"), ClockInstant))` |
 | **Reasoning.AttendsLinksConclusionCount** | rollup | `Sum(AttendsLinks.ConclusionCount via Reasoning)` |
 | **Reasoning.AttendsLinksStatedCount** | rollup | `Sum(AttendsLinks.StatedCount via Reasoning)` |
+| **Reasoning.HasHomeLinksConclusionCount** | rollup | `Sum(HasHomeLinks.ConclusionCount via Reasoning)` |
+| **Reasoning.HasHomeLinksStatedCount** | rollup | `Sum(HasHomeLinks.StatedCount via Reasoning)` |
 | **Reasoning.IndividualsConclusionCount** | rollup | `Sum(Individuals.ConclusionCount via Reasoning)` |
+| **Reasoning.IndividualsContradictionCount** | rollup | `Sum(Individuals.ContradictionCount via Reasoning)` |
 | **Reasoning.IndividualsStatedCount** | rollup | `Sum(Individuals.StatedCount via Reasoning)` |
 | **Reasoning.IsAncestorOfLinksConclusionCount** | rollup | `Sum(IsAncestorOfLinks.ConclusionCount via Reasoning)` |
 | **Reasoning.IsAncestorOfLinksStatedCount** | rollup | `Sum(IsAncestorOfLinks.StatedCount via Reasoning)` |
+| **Reasoning.IsChildAtHomeOfLinksConclusionCount** | rollup | `Sum(IsChildAtHomeOfLinks.ConclusionCount via Reasoning)` |
+| **Reasoning.IsChildAtHomeOfLinksStatedCount** | rollup | `Sum(IsChildAtHomeOfLinks.StatedCount via Reasoning)` |
 | **Reasoning.IsClassmateOfLinksConclusionCount** | rollup | `Sum(IsClassmateOfLinks.ConclusionCount via Reasoning)` |
 | **Reasoning.IsClassmateOfLinksStatedCount** | rollup | `Sum(IsClassmateOfLinks.StatedCount via Reasoning)` |
 | **Reasoning.IsFriendOfLinksConclusionCount** | rollup | `Sum(IsFriendOfLinks.ConclusionCount via Reasoning)` |
@@ -1203,26 +1923,54 @@ dezelfde logica die het regelboek opslaat, geschreven voor een zakelijke lezer._
 | **Reasoning.IsParentOfLinksStatedCount** | rollup | `Sum(IsParentOfLinks.StatedCount via Reasoning)` |
 | **Reasoning.IsSiblingOfLinksConclusionCount** | rollup | `Sum(IsSiblingOfLinks.ConclusionCount via Reasoning)` |
 | **Reasoning.IsSiblingOfLinksStatedCount** | rollup | `Sum(IsSiblingOfLinks.StatedCount via Reasoning)` |
+| **Reasoning.IsSpouseAtHomeOfLinksConclusionCount** | rollup | `Sum(IsSpouseAtHomeOfLinks.ConclusionCount via Reasoning)` |
+| **Reasoning.IsSpouseAtHomeOfLinksStatedCount** | rollup | `Sum(IsSpouseAtHomeOfLinks.StatedCount via Reasoning)` |
 | **Reasoning.IsSpouseOfLinksConclusionCount** | rollup | `Sum(IsSpouseOfLinks.ConclusionCount via Reasoning)` |
 | **Reasoning.IsSpouseOfLinksStatedCount** | rollup | `Sum(IsSpouseOfLinks.StatedCount via Reasoning)` |
+| **Reasoning.LivesAtLinksConclusionCount** | rollup | `Sum(LivesAtLinks.ConclusionCount via Reasoning)` |
+| **Reasoning.LivesAtLinksStatedCount** | rollup | `Sum(LivesAtLinks.StatedCount via Reasoning)` |
+| **Reasoning.MakesHomeWithLinksConclusionCount** | rollup | `Sum(MakesHomeWithLinks.ConclusionCount via Reasoning)` |
+| **Reasoning.MakesHomeWithLinksStatedCount** | rollup | `Sum(MakesHomeWithLinks.StatedCount via Reasoning)` |
 | **Reasoning.PlaysAtLinksConclusionCount** | rollup | `Sum(PlaysAtLinks.ConclusionCount via Reasoning)` |
 | **Reasoning.PlaysAtLinksStatedCount** | rollup | `Sum(PlaysAtLinks.StatedCount via Reasoning)` |
+| **Reasoning.TeachesAtLinksConclusionCount** | rollup | `Sum(TeachesAtLinks.ConclusionCount via Reasoning)` |
+| **Reasoning.TeachesAtLinksStatedCount** | rollup | `Sum(TeachesAtLinks.StatedCount via Reasoning)` |
 | **Reasoning.TeachesLinksConclusionCount** | rollup | `Sum(TeachesLinks.ConclusionCount via Reasoning)` |
 | **Reasoning.TeachesLinksStatedCount** | rollup | `Sum(TeachesLinks.StatedCount via Reasoning)` |
 | **Reasoning.BandstandMemberCount** | rollup | `Count(Individuals via Reasoning)` |
 | **Reasoning.BigSchoolMemberCount** | rollup | `Count(Individuals via Reasoning)` |
 | **Reasoning.BigSchoolStudentMemberCount** | rollup | `Count(Individuals via Reasoning)` |
 | **Reasoning.BuildingMemberCount** | rollup | `Count(Individuals via Reasoning)` |
+| **Reasoning.ChildAtHomeMemberCount** | rollup | `Count(Individuals via Reasoning)` |
 | **Reasoning.EmptyBuildingMemberCount** | rollup | `Count(Individuals via Reasoning)` |
+| **Reasoning.HasNoHomeStatedMemberCount** | rollup | `Count(Individuals via Reasoning)` |
+| **Reasoning.HouseMemberCount** | rollup | `Count(Individuals via Reasoning)` |
+| **Reasoning.JugglesMemberCount** | rollup | `Count(Individuals via Reasoning)` |
+| **Reasoning.NotAParentMemberCount** | rollup | `Count(Individuals via Reasoning)` |
 | **Reasoning.PersonMemberCount** | rollup | `Count(Individuals via Reasoning)` |
 | **Reasoning.SchoolMemberCount** | rollup | `Count(Individuals via Reasoning)` |
 | **Reasoning.StudentMemberCount** | rollup | `Count(Individuals via Reasoning)` |
 | **Reasoning.TeacherMemberCount** | rollup | `Count(Individuals via Reasoning)` |
-| **Reasoning.CountOfStatedFacts** | formule | `AttendsLinksStatedCount + IndividualsStatedCount + IsAncestorOfLinksStatedCount + IsClassmateOfLinksStatedCount + IsFriendOfLinksStatedCount + IsGrandparentOfLinksStatedCount + IsParentOfLinksStatedCount + IsSiblingOfLinksStatedCount + IsSpouseOfLinksStatedCount + PlaysAtLinksStatedCount + TeachesLinksStatedCount` |
-| **Reasoning.CountOfConclusions** | formule | `AttendsLinksConclusionCount + IndividualsConclusionCount + IsAncestorOfLinksConclusionCount + IsClassmateOfLinksConclusionCount + IsFriendOfLinksConclusionCount + IsGrandparentOfLinksConclusionCount + IsParentOfLinksConclusionCount + IsSiblingOfLinksConclusionCount + IsSpouseOfLinksConclusionCount + PlaysAtLinksConclusionCount + TeachesLinksConclusionCount` |
-| **Reasoning.CountOfContradictions** | formule | `IsParentOfLinksContradictionCount` |
+| **Reasoning.CountOfStatedFacts** | formule | `AttendsLinksStatedCount + HasHomeLinksStatedCount + IndividualsStatedCount + IsAncestorOfLinksStatedCount + IsChildAtHomeOfLinksStatedCount + IsClassmateOfLinksStatedCount + IsFriendOfLinksStatedCount + IsGrandparentOfLinksStatedCount + IsParentOfLinksStatedCount + IsSiblingOfLinksStatedCount + IsSpouseAtHomeOfLinksStatedCount + IsSpouseOfLinksStatedCount + LivesAtLinksStatedCount + MakesHomeWithLinksStatedCount + PlaysAtLinksStatedCount + TeachesAtLinksStatedCount + TeachesLinksStatedCount` |
+| **Reasoning.CountOfConclusions** | formule | `AttendsLinksConclusionCount + HasHomeLinksConclusionCount + IndividualsConclusionCount + IsAncestorOfLinksConclusionCount + IsChildAtHomeOfLinksConclusionCount + IsClassmateOfLinksConclusionCount + IsFriendOfLinksConclusionCount + IsGrandparentOfLinksConclusionCount + IsParentOfLinksConclusionCount + IsSiblingOfLinksConclusionCount + IsSpouseAtHomeOfLinksConclusionCount + IsSpouseOfLinksConclusionCount + LivesAtLinksConclusionCount + MakesHomeWithLinksConclusionCount + PlaysAtLinksConclusionCount + TeachesAtLinksConclusionCount + TeachesLinksConclusionCount` |
+| **Reasoning.CountOfContradictions** | formule | `IndividualsContradictionCount + IsParentOfLinksContradictionCount` |
 | **Reasoning.CountOfViolations** | formule | `0` |
 | **Reasoning.IsConsistent** | formule | `And(CountOfContradictions = 0, CountOfViolations = 0)` |
+| **IsSpouseAtHomeOfPaths.Name** | formule | `Concat(PathStartLabel, " is a spouse at home of ", PathEndLabel)` |
+| **IsSpouseAtHomeOfPaths.PathStart** | opzoekwaarde | `Lookup(IsSpouseOfLinks.Subject via Upper)` |
+| **IsSpouseAtHomeOfPaths.PathEnd** | opzoekwaarde | `Lookup(IsSpouseOfLinks.Object via Upper)` |
+| **IsSpouseAtHomeOfPaths.UpperHolds** | opzoekwaarde | `Lookup(IsSpouseOfLinks.IsSpouseOfHolds via Upper)` |
+| **IsSpouseAtHomeOfPaths.Meets** | formule | `PathStart <> PathEnd` |
+| **IsSpouseAtHomeOfPaths.ChainIsOn** | opzoekwaarde | `Lookup(Reasoning.ChainIsOn via Reasoning)` |
+| **IsSpouseAtHomeOfPaths.StartIsHasNoHomeStated** | opzoekwaarde | `Lookup(Individuals.IsHasNoHomeStated via PathStart)` |
+| **IsSpouseAtHomeOfPaths.Holds** | formule | `If(And(Meets, ChainIsOn, UpperHolds, StartIsHasNoHomeStated), True())` |
+| **IsSpouseAtHomeOfPaths.IsSpouseAtHomeOfIsIn** | opzoekwaarde | `Lookup(Reasoning.IsSpouseAtHomeOfIsIn via Reasoning)` |
+| **IsSpouseAtHomeOfPaths.IsSpouseAtHomeOfHolds** | formule | `If(And(Holds, IsSpouseAtHomeOfIsIn), True())` |
+| **IsSpouseAtHomeOfPaths.MakesHomeWithIsIn** | opzoekwaarde | `Lookup(Reasoning.MakesHomeWithIsIn via Reasoning)` |
+| **IsSpouseAtHomeOfPaths.SubpropertyIsOn** | opzoekwaarde | `Lookup(Reasoning.SubpropertyIsOn via Reasoning)` |
+| **IsSpouseAtHomeOfPaths.MakesHomeWithHolds** | formule | `If(And(Holds, IsSpouseAtHomeOfIsIn, MakesHomeWithIsIn, SubpropertyIsOn, PathStart <> PathEnd), True())` |
+| **IsSpouseAtHomeOfPaths.PathStartLabel** | opzoekwaarde | `Lookup(IsSpouseOfLinks.SubjectLabel via Upper)` |
+| **IsSpouseAtHomeOfPaths.PathEndLabel** | opzoekwaarde | `Lookup(IsSpouseOfLinks.ObjectLabel via Upper)` |
 | **IsGrandparentOfPaths.Name** | formule | `Concat(PathStartLabel, " is grandparent of ", PathEndLabel, " through ", MiddleLabel)` |
 | **IsGrandparentOfPaths.PathStart** | opzoekwaarde | `Lookup(IsParentOfLinks.Subject via Upper)` |
 | **IsGrandparentOfPaths.Middle** | opzoekwaarde | `Lookup(IsParentOfLinks.Object via Upper)` |
@@ -1238,6 +1986,51 @@ dezelfde logica die het regelboek opslaat, geschreven voor een zakelijke lezer._
 | **IsGrandparentOfPaths.PathStartLabel** | opzoekwaarde | `Lookup(IsParentOfLinks.SubjectLabel via Upper)` |
 | **IsGrandparentOfPaths.MiddleLabel** | opzoekwaarde | `Lookup(IsParentOfLinks.ObjectLabel via Upper)` |
 | **IsGrandparentOfPaths.PathEndLabel** | opzoekwaarde | `Lookup(IsParentOfLinks.ObjectLabel via Lower)` |
+| **IsChildAtHomeOfPaths.Name** | formule | `Concat(PathStartLabel, " is a child at home of ", PathEndLabel)` |
+| **IsChildAtHomeOfPaths.PathStart** | opzoekwaarde | `Lookup(IsParentOfLinks.Object via Upper)` |
+| **IsChildAtHomeOfPaths.PathEnd** | opzoekwaarde | `Lookup(IsParentOfLinks.Subject via Upper)` |
+| **IsChildAtHomeOfPaths.UpperHolds** | opzoekwaarde | `Lookup(IsParentOfLinks.IsChildOfHoldsReversed via Upper)` |
+| **IsChildAtHomeOfPaths.Meets** | formule | `PathStart <> PathEnd` |
+| **IsChildAtHomeOfPaths.ChainIsOn** | opzoekwaarde | `Lookup(Reasoning.ChainIsOn via Reasoning)` |
+| **IsChildAtHomeOfPaths.StartIsChildAtHome** | opzoekwaarde | `Lookup(Individuals.IsChildAtHome via PathStart)` |
+| **IsChildAtHomeOfPaths.Holds** | formule | `If(And(Meets, ChainIsOn, UpperHolds, StartIsChildAtHome), True())` |
+| **IsChildAtHomeOfPaths.IsChildAtHomeOfIsIn** | opzoekwaarde | `Lookup(Reasoning.IsChildAtHomeOfIsIn via Reasoning)` |
+| **IsChildAtHomeOfPaths.IsChildAtHomeOfHolds** | formule | `If(And(Holds, IsChildAtHomeOfIsIn), True())` |
+| **IsChildAtHomeOfPaths.MakesHomeWithIsIn** | opzoekwaarde | `Lookup(Reasoning.MakesHomeWithIsIn via Reasoning)` |
+| **IsChildAtHomeOfPaths.SubpropertyIsOn** | opzoekwaarde | `Lookup(Reasoning.SubpropertyIsOn via Reasoning)` |
+| **IsChildAtHomeOfPaths.MakesHomeWithHolds** | formule | `If(And(Holds, IsChildAtHomeOfIsIn, MakesHomeWithIsIn, SubpropertyIsOn, PathStart <> PathEnd), True())` |
+| **IsChildAtHomeOfPaths.PathStartLabel** | opzoekwaarde | `Lookup(IsParentOfLinks.ObjectLabel via Upper)` |
+| **IsChildAtHomeOfPaths.PathEndLabel** | opzoekwaarde | `Lookup(IsParentOfLinks.SubjectLabel via Upper)` |
+| **LivesAtPaths.Name** | formule | `Concat(PathStartLabel, " lives at ", PathEndLabel, " through ", MiddleLabel)` |
+| **LivesAtPaths.PathStart** | opzoekwaarde | `Lookup(MakesHomeWithLinks.Subject via Upper)` |
+| **LivesAtPaths.Middle** | opzoekwaarde | `Lookup(MakesHomeWithLinks.Object via Upper)` |
+| **LivesAtPaths.LowerStart** | opzoekwaarde | `Lookup(HasHomeLinks.Subject via Lower)` |
+| **LivesAtPaths.PathEnd** | opzoekwaarde | `Lookup(HasHomeLinks.Object via Lower)` |
+| **LivesAtPaths.UpperHolds** | opzoekwaarde | `Lookup(MakesHomeWithLinks.MakesHomeWithHolds via Upper)` |
+| **LivesAtPaths.LowerHolds** | opzoekwaarde | `Lookup(HasHomeLinks.HasHomeHolds via Lower)` |
+| **LivesAtPaths.Meets** | formule | `And(Middle = LowerStart, PathStart <> PathEnd)` |
+| **LivesAtPaths.ChainIsOn** | opzoekwaarde | `Lookup(Reasoning.ChainIsOn via Reasoning)` |
+| **LivesAtPaths.Holds** | formule | `If(And(Meets, ChainIsOn, UpperHolds, LowerHolds), True())` |
+| **LivesAtPaths.LivesAtIsIn** | opzoekwaarde | `Lookup(Reasoning.LivesAtIsIn via Reasoning)` |
+| **LivesAtPaths.LivesAtHolds** | formule | `If(And(Holds, LivesAtIsIn), True())` |
+| **LivesAtPaths.PathStartLabel** | opzoekwaarde | `Lookup(MakesHomeWithLinks.SubjectLabel via Upper)` |
+| **LivesAtPaths.MiddleLabel** | opzoekwaarde | `Lookup(MakesHomeWithLinks.ObjectLabel via Upper)` |
+| **LivesAtPaths.PathEndLabel** | opzoekwaarde | `Lookup(HasHomeLinks.ObjectLabel via Lower)` |
+| **TeachesAtPaths.Name** | formule | `Concat(PathStartLabel, " teaches at ", PathEndLabel, " through ", MiddleLabel)` |
+| **TeachesAtPaths.PathStart** | opzoekwaarde | `Lookup(TeachesLinks.Subject via Upper)` |
+| **TeachesAtPaths.Middle** | opzoekwaarde | `Lookup(TeachesLinks.Object via Upper)` |
+| **TeachesAtPaths.LowerStart** | opzoekwaarde | `Lookup(AttendsLinks.Subject via Lower)` |
+| **TeachesAtPaths.PathEnd** | opzoekwaarde | `Lookup(AttendsLinks.Object via Lower)` |
+| **TeachesAtPaths.UpperHolds** | opzoekwaarde | `Lookup(TeachesLinks.TeachesHolds via Upper)` |
+| **TeachesAtPaths.LowerHolds** | opzoekwaarde | `Lookup(AttendsLinks.AttendsHolds via Lower)` |
+| **TeachesAtPaths.Meets** | formule | `And(Middle = LowerStart, PathStart <> PathEnd)` |
+| **TeachesAtPaths.ChainIsOn** | opzoekwaarde | `Lookup(Reasoning.ChainIsOn via Reasoning)` |
+| **TeachesAtPaths.Holds** | formule | `If(And(Meets, ChainIsOn, UpperHolds, LowerHolds), True())` |
+| **TeachesAtPaths.TeachesAtIsIn** | opzoekwaarde | `Lookup(Reasoning.TeachesAtIsIn via Reasoning)` |
+| **TeachesAtPaths.TeachesAtHolds** | formule | `If(And(Holds, TeachesAtIsIn), True())` |
+| **TeachesAtPaths.PathStartLabel** | opzoekwaarde | `Lookup(TeachesLinks.SubjectLabel via Upper)` |
+| **TeachesAtPaths.MiddleLabel** | opzoekwaarde | `Lookup(TeachesLinks.ObjectLabel via Upper)` |
+| **TeachesAtPaths.PathEndLabel** | opzoekwaarde | `Lookup(AttendsLinks.ObjectLabel via Lower)` |
 
 ---
 

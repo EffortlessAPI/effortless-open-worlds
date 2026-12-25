@@ -67,7 +67,7 @@ chooses its own row of views.
 | **A visualizer** | A fixed drawing of what it knows: a bus when a school is big, a car in a bay. | What it cannot draw is listed beside it as carried, never drawn as something else. |
 
 **A fact is true or not known, never false.** Taking a fact away does not state its opposite. A visualizer asks
-the world what holds and draws the answer; it decides nothing. Formulas run on the **world's own clock**
+the world what holds and draws the answer; it decides nothing, not even who lives in which house. Formulas run on the **world's own clock**
 (stop, start, speed up), so a conclusion that depends on time, such as a ride that has ended, comes from the rules.
 
 ## How it reasons

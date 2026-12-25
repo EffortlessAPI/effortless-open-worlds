@@ -51,8 +51,16 @@ export function stepByStepUpTo(ws) {
 // tables compute and the step-by-step form never does (it computes no derived value). So such a chain has no candidate rows, and a world in which one
 // has something to go through (a fact of either of its links, or of a kind of fact either follows from, is stated) is reasoned from its tables, however
 // small: what its pages show is the tables' (owner, 2026-12-22, of the Fair: step by step until its first turn; notes/the-fair-turns-and-its-board.md).
-const throughChains = (ws) => ws.rows('PropertyAxioms').filter((a) => a.Kind === 'chain' && a.Through != null && a.Through !== '');
+const said = (v) => v != null && v !== '';
+const throughChains = (ws) => ws.rows('PropertyAxioms').filter((a) => a.Kind === 'chain' && said(a.Through));
+// A chain FROM a class (PropertyAxioms.From: where people live when nobody states it, "a spouse who states no home lives at the home of the one they are married
+// to"; rulebook-to-ontology's ChainFrom) holds only where the individual it begins at is of the class, which is a class the world's tables work out (often in
+// the closed world: "has no home stated"). The step-by-step form holds no candidates for it, as for a chain through a class; it leaves the world to its tables
+// only once the chain could conclude something (fromChainCould below), so a world in which everybody states their home stays step by step.
+const fromChains = (ws) => ws.rows('PropertyAxioms').filter((a) => a.Kind === 'chain' && said(a.From));
+const isTwoLink = (a) => a.Kind === 'chain' && said(a.Second) && !said(a.Through) && !said(a.From);
 function goesThroughSomething(ws) {
+  if (fromChainCould(ws)) return true;
   const chains = throughChains(ws);
   if (!chains.length) return false;
   const axioms = ws.rows('PropertyAxioms');
@@ -66,9 +74,141 @@ function goesThroughSomething(ws) {
   }
   return ws.rows('Statements').some((s) => s.IsStated === true && feeding.has(s.Property));
 }
+
+// ---- What a candidate fact can be about. A candidate is a row only where nothing STATED rules its fact out (2026-12-25; a world's homes, and a house is no
+// person). An individual stated to be of a class rules out every class disjoint with it (Things.DisjointWith, either way, with their kinds); a fact of a
+// property cannot be said of an individual its property's domain is ruled out for, nor link to one its range is ruled out for. A property's domain and range
+// are its own, its broader kinds', its inverse's turned round, a symmetric one's both ways, and a chain's (its first link's domain, its last link's range): the
+// classes a rule would conclude its two ends to be. Such a fact could only hold in a world that contradicts itself (the rules would make a house a Person),
+// so it has no row; and an individual of whom such a fact IS stated has every candidate it would have had, so that the rules conclude from it as they always
+// did. Without this, a world's four homes made Bremen 1,946 statements and 7,872 rule applications, where the build's tools time out (measured 2026-12-25).
+function whatEachCanBe(ws) {
+  const things = ws.rows('Things'), props = ws.rows('Properties'), axioms = ws.rows('PropertyAxioms');
+  const type = props.find((p) => p.PropertyKind === 'type')?.PropertyId;
+  const domain = new Map(props.map((p) => [p.PropertyId, new Set(said(p.DomainClass) ? [p.DomainClass] : [])]));
+  const range = new Map(props.map((p) => [p.PropertyId, new Set(said(p.RangeClass) ? [p.RangeClass] : [])]));
+  const add = (map, id, from) => { const s = map.get(id); if (!s || !from) return false; const n = s.size; for (const c of from) s.add(c); return s.size > n; };
+  for (let grew = true; grew;) {
+    grew = false;
+    for (const p of props) if (p.IsSymmetric === true) { grew = add(domain, p.PropertyId, range.get(p.PropertyId)) || grew; grew = add(range, p.PropertyId, domain.get(p.PropertyId)) || grew; }
+    for (const a of axioms) {
+      if (a.Kind === 'inverse') { grew = add(domain, a.Property, range.get(a.First)) || grew; grew = add(range, a.Property, domain.get(a.First)) || grew; }
+      else if (a.Kind === 'subproperty') { grew = add(domain, a.Property, domain.get(a.First)) || grew; grew = add(range, a.Property, range.get(a.First)) || grew; }
+      else if (a.Kind === 'chain') { grew = add(domain, a.Property, domain.get(a.First)) || grew; grew = add(range, a.Property, range.get(said(a.Second) ? a.Second : a.First)) || grew; }
+    }
+  }
+  const classes = things.filter((t) => t.Kind === 'class');
+  const broader = (c) => { const out = []; for (let at = classes.find((t) => t.ThingId === c), seen = new Set(); at && !seen.has(at.ThingId); at = classes.find((t) => t.ThingId === at.SubClassOf)) { seen.add(at.ThingId); out.push(at.ThingId); } return out; };
+  const list = (v) => String(v ?? '').split(/,\s*/).filter(Boolean);
+  const disjoint = new Map(classes.map((t) => [t.ThingId, new Set()]));
+  for (const t of classes) for (const o of list(t.DisjointWith)) { disjoint.get(t.ThingId)?.add(o); disjoint.get(o)?.add(t.ThingId); }
+  const stated = ws.rows('Statements').filter((s) => s.IsStated === true);
+  const statedClasses = new Map();
+  for (const s of stated) if (s.Property === type && s.ObjectThing) (statedClasses.get(s.Subject) || statedClasses.set(s.Subject, new Set()).get(s.Subject)).add(s.ObjectThing);
+  const ruled = new Map();
+  for (const [who, cs] of statedClasses) {
+    const mine = new Set([...cs].flatMap(broader)), out = new Set();
+    for (const c of classes) if (broader(c.ThingId).some((b) => [...mine].some((m) => disjoint.get(m)?.has(b)))) out.add(c.ThingId);
+    if (out.size) ruled.set(who, out);
+  }
+  const clash = (who, cs) => [...cs].some((c) => ruled.get(who)?.has(c));
+  // an individual of whom a fact its classes rule out is stated: nothing is ruled out for it
+  for (const s of stated) {
+    if (s.Property === type) { if (s.ObjectThing && clash(s.Subject, [s.ObjectThing])) ruled.delete(s.Subject); continue; }
+    if (clash(s.Subject, domain.get(s.Property) ?? [])) ruled.delete(s.Subject);
+    if (s.ObjectThing && clash(s.ObjectThing, range.get(s.Property) ?? [])) ruled.delete(s.ObjectThing);
+  }
+  return {
+    ruledOut: (who) => ruled.get(who) ?? new Set(),
+    canBeSubject: (who, p) => !clash(who, domain.get(p) ?? []),
+    canBeObject: (who, p) => !clash(who, range.get(p) ?? []),
+    canBe: (who, c) => !ruled.get(who)?.has(c),
+  };
+}
+
+// Whether a chain from a class could conclude anything with the facts as they are stated: some individual that no stated fact rules out of its class is the
+// subject of a fact its first link could hold. A class's definition rules somebody out by what is stated of them in the closed world ("has no home stated":
+// a home stated of them), or by being stated of a class disjoint with it; an intersection, by any of its parts; anything else rules nobody out.
+function fromChainCould(ws) {
+  const chains = fromChains(ws);
+  if (!chains.length) return false;
+  const can = whatEachCanBe(ws), axioms = ws.rows('PropertyAxioms'), props = new Map(ws.rows('Properties').map((p) => [p.PropertyId, p]));
+  const defs = new Map((ws.tables.ClassDefinitions ? ws.rows('ClassDefinitions') : []).map((d) => [d.ClassDefinitionId, d]));
+  const stated = ws.rows('Statements').filter((s) => s.IsStated === true);
+  const list = (v) => String(v ?? '').split(/,\s*/).filter(Boolean);
+  const outOf = (who, c, seen = new Set()) => {
+    if (seen.has(c)) return false;
+    seen.add(c);
+    const d = defs.get(c);
+    if (!d) return !can.canBe(who, c);
+    if (list(d.IntersectionOf).some((part) => outOf(who, part, seen))) return true;
+    if (said(d.OnProperty) && d.IsClosedWorld === true && Number(d.MaxCount) === 0) return stated.some((s) => s.Property === d.OnProperty && (d.OnInverse === true ? s.ObjectThing === who : s.Subject === who));
+    return false;
+  };
+  const chainOf = new Map(axioms.filter((a) => a.Kind === 'chain').map((a) => [a.Property, a]));
+  const memo = new Map();
+  // who a fact of the property could be said of, read from what is stated: its own facts, a narrower kind's, its inverse's turned round, a symmetric one's both
+  // ends, and a chain's (from a class: only those not ruled out of it)
+  const subjects = (p, seen = new Set()) => {
+    if (memo.has(p)) return memo.get(p);
+    if (seen.has(p)) return new Set();
+    seen.add(p);
+    const out = new Set();
+    for (const s of stated) if (s.Property === p) { out.add(s.Subject); if (props.get(p)?.IsSymmetric === true && s.ObjectThing) out.add(s.ObjectThing); }
+    for (const a of axioms) {
+      if (a.Kind === 'subproperty' && a.First === p) for (const x of subjects(a.Property, seen)) out.add(x);
+      if (a.Kind === 'inverse' && a.Property === p) for (const s of stated) if (s.Property === a.First && s.ObjectThing) out.add(s.ObjectThing);
+    }
+    const chain = chainOf.get(p);
+    if (chain) for (const x of subjects(chain.First, seen)) if (!said(chain.From) || !outOf(x, chain.From)) out.add(x);
+    memo.set(p, out);
+    return out;
+  };
+  return chains.some((c) => [...subjects(c.First)].some((x) => !outOf(x, c.From)));
+}
+
+// The kinds of link that only a chain from or through a class makes true (is a spouse at home of, is a child at home of), and the kinds made true only by
+// those (makes their home with: their broader kind, transitive over itself). The step-by-step form holds no candidates for such a chain, so nothing could
+// make one of their facts hold here: they have no candidate rows (a fact of one somebody states is a row, as every stated fact is).
+function onlyByAClassChain(ws) {
+  const axioms = ws.rows('PropertyAxioms'), out = new Set();
+  const makers = (id) => [...axioms.filter((a) => (a.Kind === 'inverse' && a.Property === id) ).map((a) => a.First),
+    ...axioms.filter((a) => a.Kind === 'subproperty' && a.First === id).map((a) => a.Property),
+    ...axioms.filter((a) => a.Kind === 'chain' && a.Property === id && isTwoLink(a)).map(() => null)];
+  for (const a of axioms) if (a.Kind === 'chain' && (said(a.From) || said(a.Through))) out.add(a.Property);
+  for (const p of ws.rows('Properties')) if (p.IsSymmetric === true) out.delete(p.PropertyId);
+  for (let grew = true; grew;) {
+    grew = false;
+    for (const p of ws.rows('Properties')) {
+      if (out.has(p.PropertyId) || p.IsSymmetric === true) continue;
+      const by = makers(p.PropertyId);
+      if (by.length && by.every((m) => m !== null && (m === p.PropertyId || out.has(m)))) { out.add(p.PropertyId); grew = true; }
+    }
+  }
+  // (a kind a class chain makes true that something else makes true too keeps its candidates)
+  for (const id of [...out]) if (makers(id).some((m) => m === null || (m !== id && !out.has(m)))) out.delete(id);
+  return out;
+}
+
+// How big a world is, for the step-by-step form: the most individuals that one kind of link a rule reads two facts of (a chain of two that concludes a kind the
+// platform models, a transitive kind) can join, after what is ruled out (above). Those rules are what grows with the cube of the world; a world's homes, which no person-to-person link can join, do
+// not make it bigger. A world with no such kind is as big as its individuals.
+function sizeOf(ws) {
+  const individuals = ws.rows('Things').filter((t) => t.Kind === 'individual').map((t) => t.ThingId);
+  const props = ws.rows('Properties').filter((p) => p.PropertyKind === 'object' && p.IsCarried !== true);
+  const known = new Set(props.map((p) => p.PropertyId));
+  const none = onlyByAClassChain(ws);
+  const read = new Set([...ws.rows('PropertyAxioms').filter((a) => isTwoLink(a) && [a.Property, a.First, a.Second].every((p) => known.has(p) && !none.has(p))).flatMap((a) => [a.Property, a.First, a.Second]),
+    ...props.filter((p) => p.IsTransitive === true && !none.has(p.PropertyId)).map((p) => p.PropertyId)].filter((p) => known.has(p)));
+  if (!read.size) return individuals.length;
+  const can = whatEachCanBe(ws);
+  return Math.max(...[...read].map((p) => individuals.filter((i) => can.canBeSubject(i, p) || can.canBeObject(i, p)).length));
+}
+
 // Whether the world is reasoned step by step, and if not why: { stepByStep, individuals, upTo, why: null | 'size' | 'clock' }. The one reading of it.
+// `individuals` is the world's size as sizeOf counts it.
 export function stepByStepOf(ws) {
-  const individuals = ws.rows('Things').filter((t) => t.Kind === 'individual').length, upTo = stepByStepUpTo(ws);
+  const individuals = sizeOf(ws), upTo = stepByStepUpTo(ws);
   const why = individuals > upTo ? 'size' : goesThroughSomething(ws) ? 'clock' : null;
   return { stepByStep: why === null, individuals, upTo, why };
 }
@@ -101,15 +241,22 @@ export function expectedCandidates(ws) {
   // (kept below, as every stored fact is). A world may carry any number of such kinds at the cost of its facts alone; every candidate of a modelled
   // kind is a row each rule reads, and a world of 15 individuals with three carried kinds was 2,400 statements the build's tools timed out on (2026-12-17).
   if (stepByStep) {
-    for (const p of properties.filter((x) => x.PropertyKind === 'object' && x.IsCarried !== true)) {
-      for (const s of individuals) for (const o of individuals) if (s !== o) add(s, p.PropertyId, o);
+    const can = whatEachCanBe(ws);       // (no candidate for a fact a stated fact rules out: a house is no person)
+    const none = onlyByAClassChain(ws);      // (no candidates for a kind only a chain from or through a class makes true: above)
+    for (const p of properties.filter((x) => x.PropertyKind === 'object' && x.IsCarried !== true && !none.has(x.PropertyId))) {
+      for (const s of individuals) if (can.canBeSubject(s, p.PropertyId)) for (const o of individuals) if (s !== o && can.canBeObject(o, p.PropertyId)) add(s, p.PropertyId, o);
     }
-    for (const s of individuals) for (const c of classes) add(s, isA, c);
+    for (const s of individuals) for (const c of classes) if (can.canBe(s, c)) add(s, isA, c);
   }
+  const kept = whatEachCanBe(ws), noCandidates = onlyByAClassChain(ws);
   for (const row of ws.rows('Statements')) {
     // A literal fact, or a fact a reader stated outside the structural set (say, about a class).
     const alive = prop.has(row.Property) && thingIds.has(row.Subject) && (row.ObjectThing == null || thingIds.has(row.ObjectThing));
-    if (alive) add(row.Subject, row.Property, row.ObjectThing, row.ObjectValue);
+    // (a link between two individuals that nobody ever stated or listed, and that a stated fact now rules out, a house as somebody's parent, goes: it comes back
+    // when that fact is taken back. Every other row stays a row, so whatever a person may state has its row to switch on.)
+    const said = row.IsStated === true || row.IsListed === true || Number(row.ActivationSeq) > 0 || row.ObjectThing == null || !['object', 'type'].includes(prop.get(row.Property)?.PropertyKind);
+    const ruledOut = !said && (prop.get(row.Property)?.PropertyKind === 'type' ? !kept.canBe(row.Subject, row.ObjectThing) : !kept.canBeSubject(row.Subject, row.Property) || !kept.canBeObject(row.ObjectThing, row.Property) || noCandidates.has(row.Property));
+    if (alive && !ruledOut) add(row.Subject, row.Property, row.ObjectThing, row.ObjectValue);
   }
 
   // --- Firings: every way the Properties wiring lets a rule conclude a candidate (none past the step-by-step size: the tables conclude).
@@ -148,7 +295,7 @@ export function expectedCandidates(ws) {
   // a link from a thing to itself when a reader stated one, and such a fact is a row only then (fire() skips
   // an application whose premise is no row).
   const twoLinks = [
-    ...axiomsOf('chain').filter((x) => x.Second != null && (x.Through == null || x.Through === '')).map((g) => ({ kind: 'chain', target: g.Property, first: g.First, second: g.Second })),
+    ...axiomsOf('chain').filter(isTwoLink).map((g) => ({ kind: 'chain', target: g.Property, first: g.First, second: g.Second })),
     ...properties.filter((p) => p.IsTransitive && p.PropertyKind === 'object').map((p) => ({ kind: 'transitive', target: p.PropertyId, first: p.PropertyId, second: p.PropertyId })),
   ];
   for (const g of twoLinks) {
@@ -164,6 +311,7 @@ export function expectedCandidates(ws) {
     for (const s of individuals) for (const o of individuals) {
       if (s === o) continue;
       const first = statementId(s, a.Property, o);
+      if (!statements.has(first) || !statements.has(statementId(s, a.First, o))) continue;      // (a pair a stated fact rules out has no rows to watch)
       const id = `${first}~${a.First}`;
       checks.set(id, { DisjointCheckId: id, Graph: graph, Rule: rule.Rule, First: first, Second: statementId(s, a.First, o) });
     }

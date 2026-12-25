@@ -31,16 +31,20 @@
         "Label": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#label",
         "IsStatedBandstand": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isStatedBandstand",
         "IsStatedBuilding": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isStatedBuilding",
+        "IsStatedChildAtHome": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isStatedChildAtHome",
+        "IsStatedHasNoHomeStated": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isStatedHasNoHomeStated",
+        "IsStatedHouse": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isStatedHouse",
         "IsStatedPerson": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isStatedPerson",
         "IsStatedSchool": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isStatedSchool",
         "IsStatedStudent": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isStatedStudent",
         "IsStatedTeacher": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isStatedTeacher",
         "SeeAlso": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#seeAlso",
-        "HasAddress": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#hasAddress",
         "HasFavoriteColor": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#hasFavoriteColor",
         "HasGradeLevel": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#hasGradeLevel",
         "HasRole": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#hasRole",
+        "HouseNumber": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#houseNumber",
         "IsJuggler": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isJuggler",
+        "OnStreet": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#onStreet",
         "Reasoning": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#reasoning",
         "BandstandClassIsIn": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#bandstandClassIsIn",
         "IsBandstand": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isBandstand",
@@ -64,34 +68,69 @@
         "IsBuildingBySubclass": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isBuildingBySubclass",
         "BuildingClassIsIn": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#buildingClassIsIn",
         "IsBuilding": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isBuilding",
-        "EmptyBuildingCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#emptyBuildingCount",
-        "EmptyBuildingClassIsIn": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#emptyBuildingClassIsIn",
-        "IsEmptyBuilding": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isEmptyBuilding",
+        "ChildAtHomeClassIsIn": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#childAtHomeClassIsIn",
+        "IsChildAtHomeItself": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isChildAtHomeItself",
+        "IsHasNoHomeStatedBySubclass": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isHasNoHomeStatedBySubclass",
+        "HasNoHomeStatedClassIsIn": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#hasNoHomeStatedClassIsIn",
+        "IsHasNoHomeStatedItself": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isHasNoHomeStatedItself",
+        "HasHomeAsSubjectCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#hasHomeAsSubjectCount",
+        "IsAncestorOfAsSubjectCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isAncestorOfAsSubjectCount",
         "IsFriendOfAsSubjectCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isFriendOfAsSubjectCount",
         "IsParentOfAsSubjectCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isParentOfAsSubjectCount",
         "IsSiblingOfAsSubjectCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isSiblingOfAsSubjectCount",
         "IsSpouseOfAsSubjectCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isSpouseOfAsSubjectCount",
+        "IsAncestorOfAsObjectCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isAncestorOfAsObjectCount",
         "IsFriendOfAsObjectCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isFriendOfAsObjectCount",
         "IsParentOfAsObjectCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isParentOfAsObjectCount",
         "IsPersonByDomain": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isPersonByDomain",
+        "IsNotAParentBySubclass": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isNotAParentBySubclass",
+        "NotAParentClassIsIn": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#notAParentClassIsIn",
+        "IsNotAParentItself": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isNotAParentItself",
         "IsPersonBySubclass": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isPersonBySubclass",
         "PersonClassIsIn": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#personClassIsIn",
         "IsPerson": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isPerson",
+        "HasNoHomeStatedCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#hasNoHomeStatedCount",
+        "IsHasNoHomeStatedByDefinition": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isHasNoHomeStatedByDefinition",
+        "IsHasNoHomeStated": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isHasNoHomeStated",
+        "NotAParentCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#notAParentCount",
+        "IsNotAParentByDefinition": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isNotAParentByDefinition",
+        "IsNotAParent": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isNotAParent",
+        "IsChildAtHomeByDefinition": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isChildAtHomeByDefinition",
+        "IsChildAtHome": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isChildAtHome",
+        "EmptyBuildingCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#emptyBuildingCount",
+        "EmptyBuildingClassIsIn": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#emptyBuildingClassIsIn",
+        "IsEmptyBuilding": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isEmptyBuilding",
+        "HasHomeAsObjectCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#hasHomeAsObjectCount",
+        "LivesAtAsObjectCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#livesAtAsObjectCount",
+        "IsHouseByDomain": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isHouseByDomain",
+        "HouseClassIsIn": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#houseClassIsIn",
+        "IsHouse": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isHouse",
+        "JugglesClassIsIn": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#jugglesClassIsIn",
+        "IsJuggles": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isJuggles",
         "TeacherClassIsIn": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#teacherClassIsIn",
         "IsTeacher": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isTeacher",
         "IsBandstandConcluded": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isBandstandConcluded",
         "IsBuildingConcluded": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isBuildingConcluded",
+        "IsChildAtHomeConcluded": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isChildAtHomeConcluded",
+        "IsHasNoHomeStatedConcluded": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isHasNoHomeStatedConcluded",
+        "IsHouseConcluded": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isHouseConcluded",
         "IsPersonConcluded": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isPersonConcluded",
         "IsSchoolConcluded": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isSchoolConcluded",
         "IsStudentConcluded": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isStudentConcluded",
         "IsTeacherConcluded": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isTeacherConcluded",
+        "DisjointIsOn": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#disjointIsOn",
+        "IsHouseAndPerson": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isHouseAndPerson",
         "IsStatedBandstandAndIn": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isStatedBandstandAndIn",
         "IsStatedBuildingAndIn": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isStatedBuildingAndIn",
+        "IsStatedChildAtHomeAndIn": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isStatedChildAtHomeAndIn",
+        "IsStatedHasNoHomeStatedAndIn": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isStatedHasNoHomeStatedAndIn",
+        "IsStatedHouseAndIn": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isStatedHouseAndIn",
         "IsStatedPersonAndIn": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isStatedPersonAndIn",
         "IsStatedSchoolAndIn": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isStatedSchoolAndIn",
         "IsStatedStudentAndIn": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isStatedStudentAndIn",
         "IsStatedTeacherAndIn": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isStatedTeacherAndIn",
         "ConclusionCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#conclusionCount",
+        "ContradictionCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#contradictionCount",
         "StatedCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#statedCount"
       }
     },
@@ -152,6 +191,29 @@
         "StatedCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#statedCount"
       }
     },
+    "HasHomeLinks": {
+      "class": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#HasHomeLinks",
+      "keyField": "HasHomeLinksId",
+      "fields": {
+        "HasHomeLinksId": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#hasHomeLinksId",
+        "Name": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#name",
+        "Subject": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#subject",
+        "Object": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#object",
+        "IsStated": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isStated",
+        "Reasoning": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#reasoning",
+        "HasHomeIsIn": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#hasHomeIsIn",
+        "HasHomeHolds": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#hasHomeHolds",
+        "LivesAtIsIn": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#livesAtIsIn",
+        "SubpropertyIsOn": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#subpropertyIsOn",
+        "LivesAtHolds": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#livesAtHolds",
+        "HasHomeIsConcluded": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#hasHomeIsConcluded",
+        "SubjectLabel": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#subjectLabel",
+        "ObjectLabel": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#objectLabel",
+        "HasHomeIsStatedAndIn": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#hasHomeIsStatedAndIn",
+        "ConclusionCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#conclusionCount",
+        "StatedCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#statedCount"
+      }
+    },
     "IsSpouseOfLinks": {
       "class": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#IsSpouseOfLinks",
       "keyField": "IsSpouseOfLinksId",
@@ -194,6 +256,105 @@
         "SubjectLabel": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#subjectLabel",
         "ObjectLabel": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#objectLabel",
         "AttendsIsStatedAndIn": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#attendsIsStatedAndIn",
+        "ConclusionCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#conclusionCount",
+        "StatedCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#statedCount"
+      }
+    },
+    "IsAncestorOfLinks": {
+      "class": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#IsAncestorOfLinks",
+      "keyField": "IsAncestorOfLinksId",
+      "fields": {
+        "IsAncestorOfLinksId": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isAncestorOfLinksId",
+        "Name": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#name",
+        "Subject": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#subject",
+        "Object": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#object",
+        "IsStated": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isStated",
+        "Reasoning": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#reasoning",
+        "IsAncestorOfIsIn": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isAncestorOfIsIn",
+        "IsAncestorOfStatedHere": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isAncestorOfStatedHere",
+        "IsAncestorOfFromIsParentOfLinksCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isAncestorOfFromIsParentOfLinksCount",
+        "HoldsDirectly": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#holdsDirectly",
+        "IsAncestorOfClosure": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isAncestorOfClosure",
+        "IsAncestorOfReachCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isAncestorOfReachCount",
+        "TransitiveIsOn": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#transitiveIsOn",
+        "IsAncestorOfHolds": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isAncestorOfHolds",
+        "IsAncestorOfIsConcluded": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isAncestorOfIsConcluded",
+        "SubjectLabel": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#subjectLabel",
+        "ObjectLabel": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#objectLabel",
+        "IsAncestorOfIsStatedAndIn": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isAncestorOfIsStatedAndIn",
+        "ConclusionCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#conclusionCount",
+        "StatedCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#statedCount"
+      }
+    },
+    "IsChildAtHomeOfLinks": {
+      "class": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#IsChildAtHomeOfLinks",
+      "keyField": "IsChildAtHomeOfLinksId",
+      "fields": {
+        "IsChildAtHomeOfLinksId": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isChildAtHomeOfLinksId",
+        "Name": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#name",
+        "Subject": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#subject",
+        "Object": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#object",
+        "IsStated": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isStated",
+        "Reasoning": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#reasoning",
+        "IsChildAtHomeOfIsIn": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isChildAtHomeOfIsIn",
+        "IsChildAtHomeOfStatedHere": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isChildAtHomeOfStatedHere",
+        "IsChildAtHomeOfFromIsChildAtHomeOfPathsCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isChildAtHomeOfFromIsChildAtHomeOfPathsCount",
+        "IsChildAtHomeOfHolds": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isChildAtHomeOfHolds",
+        "MakesHomeWithIsIn": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#makesHomeWithIsIn",
+        "SubpropertyIsOn": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#subpropertyIsOn",
+        "MakesHomeWithHolds": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#makesHomeWithHolds",
+        "IsChildAtHomeOfIsConcluded": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isChildAtHomeOfIsConcluded",
+        "SubjectLabel": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#subjectLabel",
+        "ObjectLabel": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#objectLabel",
+        "IsChildAtHomeOfIsStatedAndIn": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isChildAtHomeOfIsStatedAndIn",
+        "ConclusionCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#conclusionCount",
+        "StatedCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#statedCount"
+      }
+    },
+    "IsSpouseAtHomeOfLinks": {
+      "class": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#IsSpouseAtHomeOfLinks",
+      "keyField": "IsSpouseAtHomeOfLinksId",
+      "fields": {
+        "IsSpouseAtHomeOfLinksId": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isSpouseAtHomeOfLinksId",
+        "Name": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#name",
+        "Subject": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#subject",
+        "Object": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#object",
+        "IsStated": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isStated",
+        "Reasoning": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#reasoning",
+        "IsSpouseAtHomeOfIsIn": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isSpouseAtHomeOfIsIn",
+        "IsSpouseAtHomeOfStatedHere": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isSpouseAtHomeOfStatedHere",
+        "IsSpouseAtHomeOfFromIsSpouseAtHomeOfPathsCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isSpouseAtHomeOfFromIsSpouseAtHomeOfPathsCount",
+        "IsSpouseAtHomeOfHolds": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isSpouseAtHomeOfHolds",
+        "MakesHomeWithIsIn": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#makesHomeWithIsIn",
+        "SubpropertyIsOn": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#subpropertyIsOn",
+        "MakesHomeWithHolds": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#makesHomeWithHolds",
+        "IsSpouseAtHomeOfIsConcluded": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isSpouseAtHomeOfIsConcluded",
+        "SubjectLabel": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#subjectLabel",
+        "ObjectLabel": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#objectLabel",
+        "IsSpouseAtHomeOfIsStatedAndIn": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isSpouseAtHomeOfIsStatedAndIn",
+        "ConclusionCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#conclusionCount",
+        "StatedCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#statedCount"
+      }
+    },
+    "LivesAtLinks": {
+      "class": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#LivesAtLinks",
+      "keyField": "LivesAtLinksId",
+      "fields": {
+        "LivesAtLinksId": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#livesAtLinksId",
+        "Name": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#name",
+        "Subject": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#subject",
+        "Object": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#object",
+        "IsStated": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isStated",
+        "Reasoning": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#reasoning",
+        "LivesAtIsIn": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#livesAtIsIn",
+        "LivesAtStatedHere": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#livesAtStatedHere",
+        "LivesAtFromHasHomeLinksCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#livesAtFromHasHomeLinksCount",
+        "LivesAtFromLivesAtPathsCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#livesAtFromLivesAtPathsCount",
+        "LivesAtHolds": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#livesAtHolds",
+        "LivesAtIsConcluded": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#livesAtIsConcluded",
+        "SubjectLabel": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#subjectLabel",
+        "ObjectLabel": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#objectLabel",
+        "LivesAtIsStatedAndIn": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#livesAtIsStatedAndIn",
         "ConclusionCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#conclusionCount",
         "StatedCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#statedCount"
       }
@@ -244,28 +405,24 @@
         "StatedCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#statedCount"
       }
     },
-    "IsAncestorOfLinks": {
-      "class": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#IsAncestorOfLinks",
-      "keyField": "IsAncestorOfLinksId",
+    "TeachesAtLinks": {
+      "class": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#TeachesAtLinks",
+      "keyField": "TeachesAtLinksId",
       "fields": {
-        "IsAncestorOfLinksId": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isAncestorOfLinksId",
+        "TeachesAtLinksId": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#teachesAtLinksId",
         "Name": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#name",
         "Subject": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#subject",
         "Object": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#object",
         "IsStated": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isStated",
         "Reasoning": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#reasoning",
-        "IsAncestorOfIsIn": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isAncestorOfIsIn",
-        "IsAncestorOfStatedHere": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isAncestorOfStatedHere",
-        "IsAncestorOfFromIsParentOfLinksCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isAncestorOfFromIsParentOfLinksCount",
-        "HoldsDirectly": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#holdsDirectly",
-        "IsAncestorOfClosure": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isAncestorOfClosure",
-        "IsAncestorOfReachCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isAncestorOfReachCount",
-        "TransitiveIsOn": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#transitiveIsOn",
-        "IsAncestorOfHolds": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isAncestorOfHolds",
-        "IsAncestorOfIsConcluded": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isAncestorOfIsConcluded",
+        "TeachesAtIsIn": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#teachesAtIsIn",
+        "TeachesAtStatedHere": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#teachesAtStatedHere",
+        "TeachesAtFromTeachesAtPathsCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#teachesAtFromTeachesAtPathsCount",
+        "TeachesAtHolds": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#teachesAtHolds",
+        "TeachesAtIsConcluded": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#teachesAtIsConcluded",
         "SubjectLabel": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#subjectLabel",
         "ObjectLabel": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#objectLabel",
-        "IsAncestorOfIsStatedAndIn": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isAncestorOfIsStatedAndIn",
+        "TeachesAtIsStatedAndIn": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#teachesAtIsStatedAndIn",
         "ConclusionCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#conclusionCount",
         "StatedCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#statedCount"
       }
@@ -290,6 +447,35 @@
         "SubjectLabel": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#subjectLabel",
         "ObjectLabel": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#objectLabel",
         "IsClassmateOfIsStatedAndIn": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isClassmateOfIsStatedAndIn",
+        "ConclusionCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#conclusionCount",
+        "StatedCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#statedCount"
+      }
+    },
+    "MakesHomeWithLinks": {
+      "class": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#MakesHomeWithLinks",
+      "keyField": "MakesHomeWithLinksId",
+      "fields": {
+        "MakesHomeWithLinksId": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#makesHomeWithLinksId",
+        "Name": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#name",
+        "Subject": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#subject",
+        "Object": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#object",
+        "IsStated": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isStated",
+        "Reasoning": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#reasoning",
+        "MakesHomeWithIsIn": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#makesHomeWithIsIn",
+        "MakesHomeWithStatedHere": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#makesHomeWithStatedHere",
+        "MakesHomeWithFromIsChildAtHomeOfLinksCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#makesHomeWithFromIsChildAtHomeOfLinksCount",
+        "MakesHomeWithFromIsChildAtHomeOfPathsCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#makesHomeWithFromIsChildAtHomeOfPathsCount",
+        "MakesHomeWithFromIsSpouseAtHomeOfLinksCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#makesHomeWithFromIsSpouseAtHomeOfLinksCount",
+        "MakesHomeWithFromIsSpouseAtHomeOfPathsCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#makesHomeWithFromIsSpouseAtHomeOfPathsCount",
+        "HoldsDirectly": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#holdsDirectly",
+        "MakesHomeWithClosure": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#makesHomeWithClosure",
+        "MakesHomeWithReachCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#makesHomeWithReachCount",
+        "TransitiveIsOn": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#transitiveIsOn",
+        "MakesHomeWithHolds": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#makesHomeWithHolds",
+        "MakesHomeWithIsConcluded": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#makesHomeWithIsConcluded",
+        "SubjectLabel": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#subjectLabel",
+        "ObjectLabel": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#objectLabel",
+        "MakesHomeWithIsStatedAndIn": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#makesHomeWithIsStatedAndIn",
         "ConclusionCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#conclusionCount",
         "StatedCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#statedCount"
       }
@@ -358,6 +544,7 @@
         "SubPropertyOf": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#subPropertyOf",
         "DisjointWith": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#disjointWith",
         "ChainOf": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#chainOf",
+        "ChainFrom": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#chainFrom",
         "DomainClass": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#domainClass",
         "RangeClass": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#rangeClass"
       }
@@ -442,21 +629,32 @@
         "SubclassIsOn": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#subclassIsOn",
         "DisjointIsOn": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#disjointIsOn",
         "AttendsIsIn": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#attendsIsIn",
+        "HasHomeIsIn": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#hasHomeIsIn",
         "IsAncestorOfIsIn": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isAncestorOfIsIn",
+        "IsChildAtHomeOfIsIn": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isChildAtHomeOfIsIn",
         "IsChildOfIsIn": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isChildOfIsIn",
         "IsClassmateOfIsIn": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isClassmateOfIsIn",
         "IsFriendOfIsIn": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isFriendOfIsIn",
         "IsGrandparentOfIsIn": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isGrandparentOfIsIn",
         "IsParentOfIsIn": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isParentOfIsIn",
         "IsSiblingOfIsIn": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isSiblingOfIsIn",
+        "IsSpouseAtHomeOfIsIn": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isSpouseAtHomeOfIsIn",
         "IsSpouseOfIsIn": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isSpouseOfIsIn",
+        "LivesAtIsIn": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#livesAtIsIn",
+        "MakesHomeWithIsIn": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#makesHomeWithIsIn",
         "PlaysAtIsIn": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#playsAtIsIn",
         "TeachesIsIn": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#teachesIsIn",
+        "TeachesAtIsIn": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#teachesAtIsIn",
         "BandstandClassIsIn": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#bandstandClassIsIn",
         "BigSchoolClassIsIn": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#bigSchoolClassIsIn",
         "BigSchoolStudentClassIsIn": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#bigSchoolStudentClassIsIn",
         "BuildingClassIsIn": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#buildingClassIsIn",
+        "ChildAtHomeClassIsIn": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#childAtHomeClassIsIn",
         "EmptyBuildingClassIsIn": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#emptyBuildingClassIsIn",
+        "HasNoHomeStatedClassIsIn": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#hasNoHomeStatedClassIsIn",
+        "HouseClassIsIn": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#houseClassIsIn",
+        "JugglesClassIsIn": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#jugglesClassIsIn",
+        "NotAParentClassIsIn": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#notAParentClassIsIn",
         "PersonClassIsIn": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#personClassIsIn",
         "SchoolClassIsIn": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#schoolClassIsIn",
         "StudentClassIsIn": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#studentClassIsIn",
@@ -469,10 +667,15 @@
         "BigSchoolMinSize": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#bigSchoolMinSize",
         "AttendsLinksConclusionCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#attendsLinksConclusionCount",
         "AttendsLinksStatedCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#attendsLinksStatedCount",
+        "HasHomeLinksConclusionCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#hasHomeLinksConclusionCount",
+        "HasHomeLinksStatedCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#hasHomeLinksStatedCount",
         "IndividualsConclusionCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#individualsConclusionCount",
+        "IndividualsContradictionCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#individualsContradictionCount",
         "IndividualsStatedCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#individualsStatedCount",
         "IsAncestorOfLinksConclusionCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isAncestorOfLinksConclusionCount",
         "IsAncestorOfLinksStatedCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isAncestorOfLinksStatedCount",
+        "IsChildAtHomeOfLinksConclusionCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isChildAtHomeOfLinksConclusionCount",
+        "IsChildAtHomeOfLinksStatedCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isChildAtHomeOfLinksStatedCount",
         "IsClassmateOfLinksConclusionCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isClassmateOfLinksConclusionCount",
         "IsClassmateOfLinksStatedCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isClassmateOfLinksStatedCount",
         "IsFriendOfLinksConclusionCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isFriendOfLinksConclusionCount",
@@ -484,17 +687,30 @@
         "IsParentOfLinksStatedCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isParentOfLinksStatedCount",
         "IsSiblingOfLinksConclusionCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isSiblingOfLinksConclusionCount",
         "IsSiblingOfLinksStatedCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isSiblingOfLinksStatedCount",
+        "IsSpouseAtHomeOfLinksConclusionCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isSpouseAtHomeOfLinksConclusionCount",
+        "IsSpouseAtHomeOfLinksStatedCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isSpouseAtHomeOfLinksStatedCount",
         "IsSpouseOfLinksConclusionCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isSpouseOfLinksConclusionCount",
         "IsSpouseOfLinksStatedCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isSpouseOfLinksStatedCount",
+        "LivesAtLinksConclusionCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#livesAtLinksConclusionCount",
+        "LivesAtLinksStatedCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#livesAtLinksStatedCount",
+        "MakesHomeWithLinksConclusionCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#makesHomeWithLinksConclusionCount",
+        "MakesHomeWithLinksStatedCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#makesHomeWithLinksStatedCount",
         "PlaysAtLinksConclusionCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#playsAtLinksConclusionCount",
         "PlaysAtLinksStatedCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#playsAtLinksStatedCount",
+        "TeachesAtLinksConclusionCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#teachesAtLinksConclusionCount",
+        "TeachesAtLinksStatedCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#teachesAtLinksStatedCount",
         "TeachesLinksConclusionCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#teachesLinksConclusionCount",
         "TeachesLinksStatedCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#teachesLinksStatedCount",
         "BandstandMemberCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#bandstandMemberCount",
         "BigSchoolMemberCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#bigSchoolMemberCount",
         "BigSchoolStudentMemberCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#bigSchoolStudentMemberCount",
         "BuildingMemberCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#buildingMemberCount",
+        "ChildAtHomeMemberCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#childAtHomeMemberCount",
         "EmptyBuildingMemberCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#emptyBuildingMemberCount",
+        "HasNoHomeStatedMemberCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#hasNoHomeStatedMemberCount",
+        "HouseMemberCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#houseMemberCount",
+        "JugglesMemberCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#jugglesMemberCount",
+        "NotAParentMemberCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#notAParentMemberCount",
         "PersonMemberCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#personMemberCount",
         "SchoolMemberCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#schoolMemberCount",
         "StudentMemberCount": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#studentMemberCount",
@@ -504,6 +720,30 @@
         "CountOfContradictions": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#countOfContradictions",
         "CountOfViolations": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#countOfViolations",
         "IsConsistent": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isConsistent"
+      }
+    },
+    "IsSpouseAtHomeOfPaths": {
+      "class": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#IsSpouseAtHomeOfPaths",
+      "keyField": "IsSpouseAtHomeOfPathsId",
+      "fields": {
+        "IsSpouseAtHomeOfPathsId": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isSpouseAtHomeOfPathsId",
+        "Name": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#name",
+        "Upper": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#upper",
+        "PathStart": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#pathStart",
+        "PathEnd": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#pathEnd",
+        "UpperHolds": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#upperHolds",
+        "Reasoning": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#reasoning",
+        "Meets": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#meets",
+        "ChainIsOn": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#chainIsOn",
+        "StartIsHasNoHomeStated": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#startIsHasNoHomeStated",
+        "Holds": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#holds",
+        "IsSpouseAtHomeOfIsIn": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isSpouseAtHomeOfIsIn",
+        "IsSpouseAtHomeOfHolds": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isSpouseAtHomeOfHolds",
+        "MakesHomeWithIsIn": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#makesHomeWithIsIn",
+        "SubpropertyIsOn": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#subpropertyIsOn",
+        "MakesHomeWithHolds": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#makesHomeWithHolds",
+        "PathStartLabel": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#pathStartLabel",
+        "PathEndLabel": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#pathEndLabel"
       }
     },
     "IsGrandparentOfPaths": {
@@ -526,6 +766,80 @@
         "Holds": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#holds",
         "IsGrandparentOfIsIn": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isGrandparentOfIsIn",
         "IsGrandparentOfHolds": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isGrandparentOfHolds",
+        "PathStartLabel": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#pathStartLabel",
+        "MiddleLabel": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#middleLabel",
+        "PathEndLabel": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#pathEndLabel"
+      }
+    },
+    "IsChildAtHomeOfPaths": {
+      "class": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#IsChildAtHomeOfPaths",
+      "keyField": "IsChildAtHomeOfPathsId",
+      "fields": {
+        "IsChildAtHomeOfPathsId": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isChildAtHomeOfPathsId",
+        "Name": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#name",
+        "Upper": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#upper",
+        "PathStart": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#pathStart",
+        "PathEnd": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#pathEnd",
+        "UpperHolds": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#upperHolds",
+        "Reasoning": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#reasoning",
+        "Meets": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#meets",
+        "ChainIsOn": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#chainIsOn",
+        "StartIsChildAtHome": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#startIsChildAtHome",
+        "Holds": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#holds",
+        "IsChildAtHomeOfIsIn": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isChildAtHomeOfIsIn",
+        "IsChildAtHomeOfHolds": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isChildAtHomeOfHolds",
+        "MakesHomeWithIsIn": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#makesHomeWithIsIn",
+        "SubpropertyIsOn": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#subpropertyIsOn",
+        "MakesHomeWithHolds": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#makesHomeWithHolds",
+        "PathStartLabel": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#pathStartLabel",
+        "PathEndLabel": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#pathEndLabel"
+      }
+    },
+    "LivesAtPaths": {
+      "class": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#LivesAtPaths",
+      "keyField": "LivesAtPathsId",
+      "fields": {
+        "LivesAtPathsId": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#livesAtPathsId",
+        "Name": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#name",
+        "Upper": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#upper",
+        "Lower": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#lower",
+        "PathStart": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#pathStart",
+        "Middle": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#middle",
+        "LowerStart": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#lowerStart",
+        "PathEnd": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#pathEnd",
+        "UpperHolds": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#upperHolds",
+        "LowerHolds": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#lowerHolds",
+        "Reasoning": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#reasoning",
+        "Meets": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#meets",
+        "ChainIsOn": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#chainIsOn",
+        "Holds": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#holds",
+        "LivesAtIsIn": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#livesAtIsIn",
+        "LivesAtHolds": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#livesAtHolds",
+        "PathStartLabel": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#pathStartLabel",
+        "MiddleLabel": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#middleLabel",
+        "PathEndLabel": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#pathEndLabel"
+      }
+    },
+    "TeachesAtPaths": {
+      "class": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#TeachesAtPaths",
+      "keyField": "TeachesAtPathsId",
+      "fields": {
+        "TeachesAtPathsId": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#teachesAtPathsId",
+        "Name": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#name",
+        "Upper": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#upper",
+        "Lower": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#lower",
+        "PathStart": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#pathStart",
+        "Middle": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#middle",
+        "LowerStart": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#lowerStart",
+        "PathEnd": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#pathEnd",
+        "UpperHolds": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#upperHolds",
+        "LowerHolds": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#lowerHolds",
+        "Reasoning": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#reasoning",
+        "Meets": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#meets",
+        "ChainIsOn": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#chainIsOn",
+        "Holds": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#holds",
+        "TeachesAtIsIn": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#teachesAtIsIn",
+        "TeachesAtHolds": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#teachesAtHolds",
         "PathStartLabel": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#pathStartLabel",
         "MiddleLabel": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#middleLabel",
         "PathEndLabel": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#pathEndLabel"
@@ -595,23 +909,34 @@
   },
   "junctions": {},
   "conclusionsFromAbsence": {
-    "derivedFields": 232,
-    "fromAbsence": 132,
-    "neverFromAbsence": 100,
+    "derivedFields": 425,
+    "fromAbsence": 240,
+    "neverFromAbsence": 185,
     "tablesCountedWithoutBeingDeclaredComplete": [
       "AttendsLinks",
+      "HasHomeLinks",
       "Individuals",
       "IsAncestorOfLinks",
+      "IsChildAtHomeOfLinks",
+      "IsChildAtHomeOfPaths",
       "IsClassmateOfLinks",
       "IsFriendOfLinks",
       "IsGrandparentOfLinks",
       "IsGrandparentOfPaths",
       "IsParentOfLinks",
       "IsSiblingOfLinks",
+      "IsSpouseAtHomeOfLinks",
+      "IsSpouseAtHomeOfPaths",
       "IsSpouseOfLinks",
+      "LivesAtLinks",
+      "LivesAtPaths",
+      "MakesHomeWithLinks",
       "PlaysAtLinks",
+      "TeachesAtLinks",
+      "TeachesAtPaths",
       "TeachesLinks",
-      "vw_is_ancestor_of_links_closure_where_holds_directly"
+      "vw_is_ancestor_of_links_closure_where_holds_directly",
+      "vw_makes_home_with_links_closure_where_holds_directly"
     ],
     "tablesDeclaredComplete": [],
     "fields": [
@@ -650,6 +975,31 @@
       },
       {
         "table": "AttendsLinks",
+        "field": "SubjectLabel",
+        "restsOn": [],
+        "inherits": [
+          "Individuals.Name"
+        ]
+      },
+      {
+        "table": "HasHomeLinks",
+        "field": "Name",
+        "restsOn": [],
+        "inherits": [
+          "HasHomeLinks.ObjectLabel",
+          "HasHomeLinks.SubjectLabel"
+        ]
+      },
+      {
+        "table": "HasHomeLinks",
+        "field": "ObjectLabel",
+        "restsOn": [],
+        "inherits": [
+          "Individuals.Name"
+        ]
+      },
+      {
+        "table": "HasHomeLinks",
         "field": "SubjectLabel",
         "restsOn": [],
         "inherits": [
@@ -716,10 +1066,22 @@
           "Individuals.IsBigSchool",
           "Individuals.IsBigSchoolStudent",
           "Individuals.IsBuildingConcluded",
+          "Individuals.IsChildAtHomeConcluded",
           "Individuals.IsEmptyBuilding",
+          "Individuals.IsHasNoHomeStatedConcluded",
+          "Individuals.IsHouseConcluded",
+          "Individuals.IsNotAParent",
           "Individuals.IsPersonConcluded",
           "Individuals.IsSchoolConcluded",
           "Individuals.IsStudentConcluded"
+        ]
+      },
+      {
+        "table": "Individuals",
+        "field": "ContradictionCount",
+        "restsOn": [],
+        "inherits": [
+          "Individuals.IsHouseAndPerson"
         ]
       },
       {
@@ -733,6 +1095,70 @@
           }
         ],
         "inherits": []
+      },
+      {
+        "table": "Individuals",
+        "field": "HasHomeAsObjectCount",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "HasHomeLinks",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": []
+      },
+      {
+        "table": "Individuals",
+        "field": "HasHomeAsSubjectCount",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "HasHomeLinks",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": []
+      },
+      {
+        "table": "Individuals",
+        "field": "HasNoHomeStatedCount",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "HasHomeLinks",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": []
+      },
+      {
+        "table": "Individuals",
+        "field": "IsAncestorOfAsObjectCount",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "IsAncestorOfLinks",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": [
+          "IsAncestorOfLinks.IsAncestorOfHolds"
+        ]
+      },
+      {
+        "table": "Individuals",
+        "field": "IsAncestorOfAsSubjectCount",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "IsAncestorOfLinks",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": [
+          "IsAncestorOfLinks.IsAncestorOfHolds"
+        ]
       },
       {
         "table": "Individuals",
@@ -777,6 +1203,31 @@
       },
       {
         "table": "Individuals",
+        "field": "IsChildAtHome",
+        "restsOn": [],
+        "inherits": [
+          "Individuals.IsChildAtHomeByDefinition"
+        ]
+      },
+      {
+        "table": "Individuals",
+        "field": "IsChildAtHomeByDefinition",
+        "restsOn": [],
+        "inherits": [
+          "Individuals.IsHasNoHomeStated",
+          "Individuals.IsNotAParent"
+        ]
+      },
+      {
+        "table": "Individuals",
+        "field": "IsChildAtHomeConcluded",
+        "restsOn": [],
+        "inherits": [
+          "Individuals.IsChildAtHome"
+        ]
+      },
+      {
+        "table": "Individuals",
         "field": "IsEmptyBuilding",
         "restsOn": [],
         "inherits": [
@@ -810,6 +1261,91 @@
         ],
         "inherits": [
           "IsFriendOfLinks.IsFriendOfHolds"
+        ]
+      },
+      {
+        "table": "Individuals",
+        "field": "IsHasNoHomeStated",
+        "restsOn": [],
+        "inherits": [
+          "Individuals.IsHasNoHomeStatedByDefinition"
+        ]
+      },
+      {
+        "table": "Individuals",
+        "field": "IsHasNoHomeStatedByDefinition",
+        "restsOn": [],
+        "inherits": [
+          "Individuals.HasNoHomeStatedCount",
+          "Individuals.IsPerson"
+        ]
+      },
+      {
+        "table": "Individuals",
+        "field": "IsHasNoHomeStatedConcluded",
+        "restsOn": [],
+        "inherits": [
+          "Individuals.IsHasNoHomeStated"
+        ]
+      },
+      {
+        "table": "Individuals",
+        "field": "IsHouse",
+        "restsOn": [],
+        "inherits": [
+          "Individuals.IsHouseByDomain"
+        ]
+      },
+      {
+        "table": "Individuals",
+        "field": "IsHouseAndPerson",
+        "restsOn": [],
+        "inherits": [
+          "Individuals.IsHouse",
+          "Individuals.IsPerson"
+        ]
+      },
+      {
+        "table": "Individuals",
+        "field": "IsHouseByDomain",
+        "restsOn": [
+          {
+            "kind": "blank",
+            "of": "Individuals.HouseNumber"
+          },
+          {
+            "kind": "blank",
+            "of": "Individuals.OnStreet"
+          }
+        ],
+        "inherits": [
+          "Individuals.HasHomeAsObjectCount",
+          "Individuals.LivesAtAsObjectCount"
+        ]
+      },
+      {
+        "table": "Individuals",
+        "field": "IsHouseConcluded",
+        "restsOn": [],
+        "inherits": [
+          "Individuals.IsHouse"
+        ]
+      },
+      {
+        "table": "Individuals",
+        "field": "IsNotAParent",
+        "restsOn": [],
+        "inherits": [
+          "Individuals.IsNotAParentByDefinition"
+        ]
+      },
+      {
+        "table": "Individuals",
+        "field": "IsNotAParentByDefinition",
+        "restsOn": [],
+        "inherits": [
+          "Individuals.IsPerson",
+          "Individuals.NotAParentCount"
         ]
       },
       {
@@ -851,14 +1387,13 @@
         "restsOn": [
           {
             "kind": "blank",
-            "of": "Individuals.HasAddress"
-          },
-          {
-            "kind": "blank",
             "of": "Individuals.HasFavoriteColor"
           }
         ],
         "inherits": [
+          "Individuals.HasHomeAsSubjectCount",
+          "Individuals.IsAncestorOfAsObjectCount",
+          "Individuals.IsAncestorOfAsSubjectCount",
           "Individuals.IsFriendOfAsObjectCount",
           "Individuals.IsFriendOfAsSubjectCount",
           "Individuals.IsParentOfAsObjectCount",
@@ -970,6 +1505,20 @@
       },
       {
         "table": "Individuals",
+        "field": "LivesAtAsObjectCount",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "LivesAtLinks",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": [
+          "LivesAtLinks.LivesAtHolds"
+        ]
+      },
+      {
+        "table": "Individuals",
         "field": "Name",
         "restsOn": [
           {
@@ -981,12 +1530,20 @@
       },
       {
         "table": "Individuals",
-        "field": "StatedCount",
+        "field": "NotAParentCount",
         "restsOn": [
           {
-            "kind": "blank",
-            "of": "Individuals.HasAddress"
-          },
+            "kind": "rollup",
+            "over": "IsParentOfLinks",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": []
+      },
+      {
+        "table": "Individuals",
+        "field": "StatedCount",
+        "restsOn": [
           {
             "kind": "blank",
             "of": "Individuals.HasFavoriteColor"
@@ -998,6 +1555,14 @@
           {
             "kind": "blank",
             "of": "Individuals.HasRole"
+          },
+          {
+            "kind": "blank",
+            "of": "Individuals.HouseNumber"
+          },
+          {
+            "kind": "blank",
+            "of": "Individuals.OnStreet"
           }
         ],
         "inherits": []
@@ -1082,6 +1647,126 @@
         "restsOn": [],
         "inherits": [
           "Individuals.Name"
+        ]
+      },
+      {
+        "table": "IsChildAtHomeOfLinks",
+        "field": "ConclusionCount",
+        "restsOn": [],
+        "inherits": [
+          "IsChildAtHomeOfLinks.IsChildAtHomeOfIsConcluded"
+        ]
+      },
+      {
+        "table": "IsChildAtHomeOfLinks",
+        "field": "IsChildAtHomeOfFromIsChildAtHomeOfPathsCount",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "IsChildAtHomeOfPaths",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": [
+          "IsChildAtHomeOfPaths.IsChildAtHomeOfHolds"
+        ]
+      },
+      {
+        "table": "IsChildAtHomeOfLinks",
+        "field": "IsChildAtHomeOfHolds",
+        "restsOn": [],
+        "inherits": [
+          "IsChildAtHomeOfLinks.IsChildAtHomeOfFromIsChildAtHomeOfPathsCount"
+        ]
+      },
+      {
+        "table": "IsChildAtHomeOfLinks",
+        "field": "IsChildAtHomeOfIsConcluded",
+        "restsOn": [],
+        "inherits": [
+          "IsChildAtHomeOfLinks.IsChildAtHomeOfHolds"
+        ]
+      },
+      {
+        "table": "IsChildAtHomeOfLinks",
+        "field": "Name",
+        "restsOn": [],
+        "inherits": [
+          "IsChildAtHomeOfLinks.ObjectLabel",
+          "IsChildAtHomeOfLinks.SubjectLabel"
+        ]
+      },
+      {
+        "table": "IsChildAtHomeOfLinks",
+        "field": "ObjectLabel",
+        "restsOn": [],
+        "inherits": [
+          "Individuals.Name"
+        ]
+      },
+      {
+        "table": "IsChildAtHomeOfLinks",
+        "field": "SubjectLabel",
+        "restsOn": [],
+        "inherits": [
+          "Individuals.Name"
+        ]
+      },
+      {
+        "table": "IsChildAtHomeOfPaths",
+        "field": "Holds",
+        "restsOn": [],
+        "inherits": [
+          "IsChildAtHomeOfPaths.StartIsChildAtHome"
+        ]
+      },
+      {
+        "table": "IsChildAtHomeOfPaths",
+        "field": "IsChildAtHomeOfHolds",
+        "restsOn": [],
+        "inherits": [
+          "IsChildAtHomeOfPaths.Holds"
+        ]
+      },
+      {
+        "table": "IsChildAtHomeOfPaths",
+        "field": "MakesHomeWithHolds",
+        "restsOn": [],
+        "inherits": [
+          "IsChildAtHomeOfPaths.Holds"
+        ]
+      },
+      {
+        "table": "IsChildAtHomeOfPaths",
+        "field": "Name",
+        "restsOn": [],
+        "inherits": [
+          "IsChildAtHomeOfPaths.PathEndLabel",
+          "IsChildAtHomeOfPaths.PathStartLabel"
+        ]
+      },
+      {
+        "table": "IsChildAtHomeOfPaths",
+        "field": "PathEndLabel",
+        "restsOn": [],
+        "inherits": [
+          "IsParentOfLinks.SubjectLabel"
+        ]
+      },
+      {
+        "table": "IsChildAtHomeOfPaths",
+        "field": "PathStartLabel",
+        "restsOn": [],
+        "inherits": [
+          "IsParentOfLinks.ObjectLabel"
+        ]
+      },
+      {
+        "table": "IsChildAtHomeOfPaths",
+        "field": "StartIsChildAtHome",
+        "restsOn": [],
+        "inherits": [
+          "Individuals.IsChildAtHome"
         ]
       },
       {
@@ -1418,6 +2103,135 @@
         ]
       },
       {
+        "table": "IsSpouseAtHomeOfLinks",
+        "field": "ConclusionCount",
+        "restsOn": [],
+        "inherits": [
+          "IsSpouseAtHomeOfLinks.IsSpouseAtHomeOfIsConcluded"
+        ]
+      },
+      {
+        "table": "IsSpouseAtHomeOfLinks",
+        "field": "IsSpouseAtHomeOfFromIsSpouseAtHomeOfPathsCount",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "IsSpouseAtHomeOfPaths",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": [
+          "IsSpouseAtHomeOfPaths.IsSpouseAtHomeOfHolds"
+        ]
+      },
+      {
+        "table": "IsSpouseAtHomeOfLinks",
+        "field": "IsSpouseAtHomeOfHolds",
+        "restsOn": [],
+        "inherits": [
+          "IsSpouseAtHomeOfLinks.IsSpouseAtHomeOfFromIsSpouseAtHomeOfPathsCount"
+        ]
+      },
+      {
+        "table": "IsSpouseAtHomeOfLinks",
+        "field": "IsSpouseAtHomeOfIsConcluded",
+        "restsOn": [],
+        "inherits": [
+          "IsSpouseAtHomeOfLinks.IsSpouseAtHomeOfHolds"
+        ]
+      },
+      {
+        "table": "IsSpouseAtHomeOfLinks",
+        "field": "Name",
+        "restsOn": [],
+        "inherits": [
+          "IsSpouseAtHomeOfLinks.ObjectLabel",
+          "IsSpouseAtHomeOfLinks.SubjectLabel"
+        ]
+      },
+      {
+        "table": "IsSpouseAtHomeOfLinks",
+        "field": "ObjectLabel",
+        "restsOn": [],
+        "inherits": [
+          "Individuals.Name"
+        ]
+      },
+      {
+        "table": "IsSpouseAtHomeOfLinks",
+        "field": "SubjectLabel",
+        "restsOn": [],
+        "inherits": [
+          "Individuals.Name"
+        ]
+      },
+      {
+        "table": "IsSpouseAtHomeOfPaths",
+        "field": "Holds",
+        "restsOn": [],
+        "inherits": [
+          "IsSpouseAtHomeOfPaths.StartIsHasNoHomeStated",
+          "IsSpouseAtHomeOfPaths.UpperHolds"
+        ]
+      },
+      {
+        "table": "IsSpouseAtHomeOfPaths",
+        "field": "IsSpouseAtHomeOfHolds",
+        "restsOn": [],
+        "inherits": [
+          "IsSpouseAtHomeOfPaths.Holds"
+        ]
+      },
+      {
+        "table": "IsSpouseAtHomeOfPaths",
+        "field": "MakesHomeWithHolds",
+        "restsOn": [],
+        "inherits": [
+          "IsSpouseAtHomeOfPaths.Holds"
+        ]
+      },
+      {
+        "table": "IsSpouseAtHomeOfPaths",
+        "field": "Name",
+        "restsOn": [],
+        "inherits": [
+          "IsSpouseAtHomeOfPaths.PathEndLabel",
+          "IsSpouseAtHomeOfPaths.PathStartLabel"
+        ]
+      },
+      {
+        "table": "IsSpouseAtHomeOfPaths",
+        "field": "PathEndLabel",
+        "restsOn": [],
+        "inherits": [
+          "IsSpouseOfLinks.ObjectLabel"
+        ]
+      },
+      {
+        "table": "IsSpouseAtHomeOfPaths",
+        "field": "PathStartLabel",
+        "restsOn": [],
+        "inherits": [
+          "IsSpouseOfLinks.SubjectLabel"
+        ]
+      },
+      {
+        "table": "IsSpouseAtHomeOfPaths",
+        "field": "StartIsHasNoHomeStated",
+        "restsOn": [],
+        "inherits": [
+          "Individuals.IsHasNoHomeStated"
+        ]
+      },
+      {
+        "table": "IsSpouseAtHomeOfPaths",
+        "field": "UpperHolds",
+        "restsOn": [],
+        "inherits": [
+          "IsSpouseOfLinks.IsSpouseOfHolds"
+        ]
+      },
+      {
         "table": "IsSpouseOfLinks",
         "field": "ConclusionCount",
         "restsOn": [],
@@ -1472,6 +2286,265 @@
       },
       {
         "table": "IsSpouseOfLinks",
+        "field": "SubjectLabel",
+        "restsOn": [],
+        "inherits": [
+          "Individuals.Name"
+        ]
+      },
+      {
+        "table": "LivesAtLinks",
+        "field": "ConclusionCount",
+        "restsOn": [],
+        "inherits": [
+          "LivesAtLinks.LivesAtIsConcluded"
+        ]
+      },
+      {
+        "table": "LivesAtLinks",
+        "field": "LivesAtFromHasHomeLinksCount",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "HasHomeLinks",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": []
+      },
+      {
+        "table": "LivesAtLinks",
+        "field": "LivesAtFromLivesAtPathsCount",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "LivesAtPaths",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": [
+          "LivesAtPaths.LivesAtHolds"
+        ]
+      },
+      {
+        "table": "LivesAtLinks",
+        "field": "LivesAtHolds",
+        "restsOn": [],
+        "inherits": [
+          "LivesAtLinks.LivesAtFromHasHomeLinksCount",
+          "LivesAtLinks.LivesAtFromLivesAtPathsCount"
+        ]
+      },
+      {
+        "table": "LivesAtLinks",
+        "field": "LivesAtIsConcluded",
+        "restsOn": [],
+        "inherits": [
+          "LivesAtLinks.LivesAtHolds"
+        ]
+      },
+      {
+        "table": "LivesAtLinks",
+        "field": "Name",
+        "restsOn": [],
+        "inherits": [
+          "LivesAtLinks.ObjectLabel",
+          "LivesAtLinks.SubjectLabel"
+        ]
+      },
+      {
+        "table": "LivesAtLinks",
+        "field": "ObjectLabel",
+        "restsOn": [],
+        "inherits": [
+          "Individuals.Name"
+        ]
+      },
+      {
+        "table": "LivesAtLinks",
+        "field": "SubjectLabel",
+        "restsOn": [],
+        "inherits": [
+          "Individuals.Name"
+        ]
+      },
+      {
+        "table": "LivesAtPaths",
+        "field": "Holds",
+        "restsOn": [],
+        "inherits": [
+          "LivesAtPaths.UpperHolds"
+        ]
+      },
+      {
+        "table": "LivesAtPaths",
+        "field": "LivesAtHolds",
+        "restsOn": [],
+        "inherits": [
+          "LivesAtPaths.Holds"
+        ]
+      },
+      {
+        "table": "LivesAtPaths",
+        "field": "MiddleLabel",
+        "restsOn": [],
+        "inherits": [
+          "MakesHomeWithLinks.ObjectLabel"
+        ]
+      },
+      {
+        "table": "LivesAtPaths",
+        "field": "Name",
+        "restsOn": [],
+        "inherits": [
+          "LivesAtPaths.MiddleLabel",
+          "LivesAtPaths.PathEndLabel",
+          "LivesAtPaths.PathStartLabel"
+        ]
+      },
+      {
+        "table": "LivesAtPaths",
+        "field": "PathEndLabel",
+        "restsOn": [],
+        "inherits": [
+          "HasHomeLinks.ObjectLabel"
+        ]
+      },
+      {
+        "table": "LivesAtPaths",
+        "field": "PathStartLabel",
+        "restsOn": [],
+        "inherits": [
+          "MakesHomeWithLinks.SubjectLabel"
+        ]
+      },
+      {
+        "table": "LivesAtPaths",
+        "field": "UpperHolds",
+        "restsOn": [],
+        "inherits": [
+          "MakesHomeWithLinks.MakesHomeWithHolds"
+        ]
+      },
+      {
+        "table": "MakesHomeWithLinks",
+        "field": "ConclusionCount",
+        "restsOn": [],
+        "inherits": [
+          "MakesHomeWithLinks.MakesHomeWithIsConcluded"
+        ]
+      },
+      {
+        "table": "MakesHomeWithLinks",
+        "field": "HoldsDirectly",
+        "restsOn": [],
+        "inherits": [
+          "MakesHomeWithLinks.MakesHomeWithFromIsChildAtHomeOfLinksCount",
+          "MakesHomeWithLinks.MakesHomeWithFromIsChildAtHomeOfPathsCount",
+          "MakesHomeWithLinks.MakesHomeWithFromIsSpouseAtHomeOfLinksCount",
+          "MakesHomeWithLinks.MakesHomeWithFromIsSpouseAtHomeOfPathsCount"
+        ]
+      },
+      {
+        "table": "MakesHomeWithLinks",
+        "field": "MakesHomeWithFromIsChildAtHomeOfLinksCount",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "IsChildAtHomeOfLinks",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": []
+      },
+      {
+        "table": "MakesHomeWithLinks",
+        "field": "MakesHomeWithFromIsChildAtHomeOfPathsCount",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "IsChildAtHomeOfPaths",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": [
+          "IsChildAtHomeOfPaths.MakesHomeWithHolds"
+        ]
+      },
+      {
+        "table": "MakesHomeWithLinks",
+        "field": "MakesHomeWithFromIsSpouseAtHomeOfLinksCount",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "IsSpouseAtHomeOfLinks",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": []
+      },
+      {
+        "table": "MakesHomeWithLinks",
+        "field": "MakesHomeWithFromIsSpouseAtHomeOfPathsCount",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "IsSpouseAtHomeOfPaths",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": [
+          "IsSpouseAtHomeOfPaths.MakesHomeWithHolds"
+        ]
+      },
+      {
+        "table": "MakesHomeWithLinks",
+        "field": "MakesHomeWithHolds",
+        "restsOn": [],
+        "inherits": [
+          "MakesHomeWithLinks.HoldsDirectly",
+          "MakesHomeWithLinks.MakesHomeWithReachCount"
+        ]
+      },
+      {
+        "table": "MakesHomeWithLinks",
+        "field": "MakesHomeWithIsConcluded",
+        "restsOn": [],
+        "inherits": [
+          "MakesHomeWithLinks.MakesHomeWithHolds"
+        ]
+      },
+      {
+        "table": "MakesHomeWithLinks",
+        "field": "MakesHomeWithReachCount",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "vw_makes_home_with_links_closure_where_holds_directly",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": []
+      },
+      {
+        "table": "MakesHomeWithLinks",
+        "field": "Name",
+        "restsOn": [],
+        "inherits": [
+          "MakesHomeWithLinks.ObjectLabel",
+          "MakesHomeWithLinks.SubjectLabel"
+        ]
+      },
+      {
+        "table": "MakesHomeWithLinks",
+        "field": "ObjectLabel",
+        "restsOn": [],
+        "inherits": [
+          "Individuals.Name"
+        ]
+      },
+      {
+        "table": "MakesHomeWithLinks",
         "field": "SubjectLabel",
         "restsOn": [],
         "inherits": [
@@ -1583,19 +2656,39 @@
       },
       {
         "table": "Reasoning",
+        "field": "ChildAtHomeMemberCount",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "Individuals",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": [
+          "Individuals.IsChildAtHome"
+        ]
+      },
+      {
+        "table": "Reasoning",
         "field": "CountOfConclusions",
         "restsOn": [],
         "inherits": [
           "Reasoning.AttendsLinksConclusionCount",
+          "Reasoning.HasHomeLinksConclusionCount",
           "Reasoning.IndividualsConclusionCount",
           "Reasoning.IsAncestorOfLinksConclusionCount",
+          "Reasoning.IsChildAtHomeOfLinksConclusionCount",
           "Reasoning.IsClassmateOfLinksConclusionCount",
           "Reasoning.IsFriendOfLinksConclusionCount",
           "Reasoning.IsGrandparentOfLinksConclusionCount",
           "Reasoning.IsParentOfLinksConclusionCount",
           "Reasoning.IsSiblingOfLinksConclusionCount",
+          "Reasoning.IsSpouseAtHomeOfLinksConclusionCount",
           "Reasoning.IsSpouseOfLinksConclusionCount",
+          "Reasoning.LivesAtLinksConclusionCount",
+          "Reasoning.MakesHomeWithLinksConclusionCount",
           "Reasoning.PlaysAtLinksConclusionCount",
+          "Reasoning.TeachesAtLinksConclusionCount",
           "Reasoning.TeachesLinksConclusionCount"
         ]
       },
@@ -1604,6 +2697,7 @@
         "field": "CountOfContradictions",
         "restsOn": [],
         "inherits": [
+          "Reasoning.IndividualsContradictionCount",
           "Reasoning.IsParentOfLinksContradictionCount"
         ]
       },
@@ -1613,15 +2707,21 @@
         "restsOn": [],
         "inherits": [
           "Reasoning.AttendsLinksStatedCount",
+          "Reasoning.HasHomeLinksStatedCount",
           "Reasoning.IndividualsStatedCount",
           "Reasoning.IsAncestorOfLinksStatedCount",
+          "Reasoning.IsChildAtHomeOfLinksStatedCount",
           "Reasoning.IsClassmateOfLinksStatedCount",
           "Reasoning.IsFriendOfLinksStatedCount",
           "Reasoning.IsGrandparentOfLinksStatedCount",
           "Reasoning.IsParentOfLinksStatedCount",
           "Reasoning.IsSiblingOfLinksStatedCount",
+          "Reasoning.IsSpouseAtHomeOfLinksStatedCount",
           "Reasoning.IsSpouseOfLinksStatedCount",
+          "Reasoning.LivesAtLinksStatedCount",
+          "Reasoning.MakesHomeWithLinksStatedCount",
           "Reasoning.PlaysAtLinksStatedCount",
+          "Reasoning.TeachesAtLinksStatedCount",
           "Reasoning.TeachesLinksStatedCount"
         ]
       },
@@ -1641,6 +2741,58 @@
       },
       {
         "table": "Reasoning",
+        "field": "HasHomeLinksConclusionCount",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "HasHomeLinks",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": []
+      },
+      {
+        "table": "Reasoning",
+        "field": "HasHomeLinksStatedCount",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "HasHomeLinks",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": []
+      },
+      {
+        "table": "Reasoning",
+        "field": "HasNoHomeStatedMemberCount",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "Individuals",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": [
+          "Individuals.IsHasNoHomeStated"
+        ]
+      },
+      {
+        "table": "Reasoning",
+        "field": "HouseMemberCount",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "Individuals",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": [
+          "Individuals.IsHouse"
+        ]
+      },
+      {
+        "table": "Reasoning",
         "field": "IndividualsConclusionCount",
         "restsOn": [
           {
@@ -1651,6 +2803,20 @@
         ],
         "inherits": [
           "Individuals.ConclusionCount"
+        ]
+      },
+      {
+        "table": "Reasoning",
+        "field": "IndividualsContradictionCount",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "Individuals",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": [
+          "Individuals.ContradictionCount"
         ]
       },
       {
@@ -1688,6 +2854,32 @@
           {
             "kind": "rollup",
             "over": "IsAncestorOfLinks",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": []
+      },
+      {
+        "table": "Reasoning",
+        "field": "IsChildAtHomeOfLinksConclusionCount",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "IsChildAtHomeOfLinks",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": [
+          "IsChildAtHomeOfLinks.ConclusionCount"
+        ]
+      },
+      {
+        "table": "Reasoning",
+        "field": "IsChildAtHomeOfLinksStatedCount",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "IsChildAtHomeOfLinks",
             "declaredComplete": false
           }
         ],
@@ -1845,6 +3037,32 @@
       },
       {
         "table": "Reasoning",
+        "field": "IsSpouseAtHomeOfLinksConclusionCount",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "IsSpouseAtHomeOfLinks",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": [
+          "IsSpouseAtHomeOfLinks.ConclusionCount"
+        ]
+      },
+      {
+        "table": "Reasoning",
+        "field": "IsSpouseAtHomeOfLinksStatedCount",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "IsSpouseAtHomeOfLinks",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": []
+      },
+      {
+        "table": "Reasoning",
         "field": "IsSpouseOfLinksConclusionCount",
         "restsOn": [
           {
@@ -1868,6 +3086,84 @@
           }
         ],
         "inherits": []
+      },
+      {
+        "table": "Reasoning",
+        "field": "JugglesMemberCount",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "Individuals",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": []
+      },
+      {
+        "table": "Reasoning",
+        "field": "LivesAtLinksConclusionCount",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "LivesAtLinks",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": [
+          "LivesAtLinks.ConclusionCount"
+        ]
+      },
+      {
+        "table": "Reasoning",
+        "field": "LivesAtLinksStatedCount",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "LivesAtLinks",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": []
+      },
+      {
+        "table": "Reasoning",
+        "field": "MakesHomeWithLinksConclusionCount",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "MakesHomeWithLinks",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": [
+          "MakesHomeWithLinks.ConclusionCount"
+        ]
+      },
+      {
+        "table": "Reasoning",
+        "field": "MakesHomeWithLinksStatedCount",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "MakesHomeWithLinks",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": []
+      },
+      {
+        "table": "Reasoning",
+        "field": "NotAParentMemberCount",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "Individuals",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": [
+          "Individuals.IsNotAParent"
+        ]
       },
       {
         "table": "Reasoning",
@@ -1949,6 +3245,32 @@
       },
       {
         "table": "Reasoning",
+        "field": "TeachesAtLinksConclusionCount",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "TeachesAtLinks",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": [
+          "TeachesAtLinks.ConclusionCount"
+        ]
+      },
+      {
+        "table": "Reasoning",
+        "field": "TeachesAtLinksStatedCount",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "TeachesAtLinks",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": []
+      },
+      {
+        "table": "Reasoning",
         "field": "TeachesLinksConclusionCount",
         "restsOn": [
           {
@@ -1985,6 +3307,101 @@
           }
         ],
         "inherits": []
+      },
+      {
+        "table": "TeachesAtLinks",
+        "field": "ConclusionCount",
+        "restsOn": [],
+        "inherits": [
+          "TeachesAtLinks.TeachesAtIsConcluded"
+        ]
+      },
+      {
+        "table": "TeachesAtLinks",
+        "field": "Name",
+        "restsOn": [],
+        "inherits": [
+          "TeachesAtLinks.ObjectLabel",
+          "TeachesAtLinks.SubjectLabel"
+        ]
+      },
+      {
+        "table": "TeachesAtLinks",
+        "field": "ObjectLabel",
+        "restsOn": [],
+        "inherits": [
+          "Individuals.Name"
+        ]
+      },
+      {
+        "table": "TeachesAtLinks",
+        "field": "SubjectLabel",
+        "restsOn": [],
+        "inherits": [
+          "Individuals.Name"
+        ]
+      },
+      {
+        "table": "TeachesAtLinks",
+        "field": "TeachesAtFromTeachesAtPathsCount",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "TeachesAtPaths",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": []
+      },
+      {
+        "table": "TeachesAtLinks",
+        "field": "TeachesAtHolds",
+        "restsOn": [],
+        "inherits": [
+          "TeachesAtLinks.TeachesAtFromTeachesAtPathsCount"
+        ]
+      },
+      {
+        "table": "TeachesAtLinks",
+        "field": "TeachesAtIsConcluded",
+        "restsOn": [],
+        "inherits": [
+          "TeachesAtLinks.TeachesAtHolds"
+        ]
+      },
+      {
+        "table": "TeachesAtPaths",
+        "field": "MiddleLabel",
+        "restsOn": [],
+        "inherits": [
+          "TeachesLinks.ObjectLabel"
+        ]
+      },
+      {
+        "table": "TeachesAtPaths",
+        "field": "Name",
+        "restsOn": [],
+        "inherits": [
+          "TeachesAtPaths.MiddleLabel",
+          "TeachesAtPaths.PathEndLabel",
+          "TeachesAtPaths.PathStartLabel"
+        ]
+      },
+      {
+        "table": "TeachesAtPaths",
+        "field": "PathEndLabel",
+        "restsOn": [],
+        "inherits": [
+          "AttendsLinks.ObjectLabel"
+        ]
+      },
+      {
+        "table": "TeachesAtPaths",
+        "field": "PathStartLabel",
+        "restsOn": [],
+        "inherits": [
+          "TeachesLinks.SubjectLabel"
+        ]
       },
       {
         "table": "TeachesLinks",

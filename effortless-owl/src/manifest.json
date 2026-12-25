@@ -74,6 +74,8 @@
         "MaxListedSortOrder": "https://example.org/effortless-open-worlds#maxListedSortOrder",
         "NextListedSortOrder": "https://example.org/effortless-open-worlds#nextListedSortOrder",
         "MaxSortOrder": "https://example.org/effortless-open-worlds#maxSortOrder",
+        "MaxHouseNumber": "https://example.org/effortless-open-worlds#maxHouseNumber",
+        "NextHouseNumber": "https://example.org/effortless-open-worlds#nextHouseNumber",
         "NextCandidateSortOrder": "https://example.org/effortless-open-worlds#nextCandidateSortOrder"
       }
     },
@@ -197,6 +199,7 @@
         "First": "https://example.org/effortless-open-worlds#first",
         "Second": "https://example.org/effortless-open-worlds#second",
         "Through": "https://example.org/effortless-open-worlds#through",
+        "From": "https://example.org/effortless-open-worlds#from",
         "IsCarried": "https://example.org/effortless-open-worlds#isCarried",
         "Name": "https://example.org/effortless-open-worlds#name"
       }
@@ -311,6 +314,7 @@
         "ParentUnit": "https://example.org/effortless-open-worlds#parentUnit",
         "GrandparentUnit": "https://example.org/effortless-open-worlds#grandparentUnit",
         "PlaceUnit": "https://example.org/effortless-open-worlds#placeUnit",
+        "HouseNumberValue": "https://example.org/effortless-open-worlds#houseNumberValue",
         "FirstRoundOneOrderKey": "https://example.org/effortless-open-worlds#firstRoundOneOrderKey",
         "SnapPosition": "https://example.org/effortless-open-worlds#snapPosition",
         "FirstFiredOrderKey": "https://example.org/effortless-open-worlds#firstFiredOrderKey",
@@ -999,8 +1003,8 @@
   },
   "junctions": {},
   "conclusionsFromAbsence": {
-    "derivedFields": 175,
-    "fromAbsence": 98,
+    "derivedFields": 178,
+    "fromAbsence": 101,
     "neverFromAbsence": 77,
     "tablesCountedWithoutBeingDeclaredComplete": [
       "DisjointChecks",
@@ -1418,6 +1422,20 @@
       },
       {
         "table": "Graphs",
+        "field": "MaxHouseNumber",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "Statements",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": [
+          "Statements.HouseNumberValue"
+        ]
+      },
+      {
+        "table": "Graphs",
         "field": "MaxListedSortOrder",
         "restsOn": [
           {
@@ -1468,6 +1486,14 @@
         ],
         "inherits": [
           "Statements.ListedOffUnit"
+        ]
+      },
+      {
+        "table": "Graphs",
+        "field": "NextHouseNumber",
+        "restsOn": [],
+        "inherits": [
+          "Graphs.MaxHouseNumber"
         ]
       },
       {
@@ -1689,6 +1715,14 @@
         "restsOn": [],
         "inherits": [
           "Statements.Holds"
+        ]
+      },
+      {
+        "table": "Statements",
+        "field": "HouseNumberValue",
+        "restsOn": [],
+        "inherits": [
+          "Statements.InEffectUnit"
         ]
       },
       {

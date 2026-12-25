@@ -37,17 +37,16 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 | Thing | 一个已定义的属性。 | _The individual's row in Things._ |
 | Is Asserted | 一个已定义的属性。 | _True when a fact states it is a Person. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand._ |
 | has Favorite Color | 一个已定义的属性。 | _has favorite color: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
-| has Address | 一个已定义的属性。 | _has address: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
 | is Juggler | 一个已定义的属性。 | _is juggler: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
 
 <details open>
 <summary>示例数据</summary>
 
-| Is Asserted | has Favorite Color | has Address | is Juggler |
-|---|---|---|---|
-| false | — | 14 Old Mill Rd | — |
-| false | — | 12 Old Mill Rd | — |
-| false | — | 12 Old Mill Rd | — |
+| Is Asserted | has Favorite Color | is Juggler |
+|---|---|---|
+| false | — | — |
+| false | — | — |
+| false | — | — |
 
 </details>
 
@@ -88,6 +87,25 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 | false | 3 | — |
 | false | 3 | — |
 | false | 3 | — |
+
+</details>
+
+| 术语 | 描述 | 补充说明 |
+|------|-------------|-------------------|
+| **House** | The class House: one row per individual that belongs to it. Its label and place are its ERBTables row. | — |
+| Thing | 一个已定义的属性。 | _The individual's row in Things._ |
+| Is Asserted | 一个已定义的属性。 | _True when a fact states it is a House. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand._ |
+| house Number | 一个已定义的属性。 | _has house number: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
+| on Street | 一个已定义的属性。 | _is on street: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
+
+<details open>
+<summary>示例数据</summary>
+
+| Is Asserted | house Number | on Street |
+|---|---|---|
+| true | 14 | Old Mill Rd |
+| true | 12 | Old Mill Rd |
+| true | 16 | Old Mill Rd |
 
 </details>
 
@@ -171,6 +189,30 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 
 | 术语 | 描述 | 补充说明 |
 |------|-------------|-------------------|
+| **has Home** | has home: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| Subject | 一个已定义的属性。 | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
+| Object | 一个已定义的属性。 | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
+
+| 术语 | 描述 | 补充说明 |
+|------|-------------|-------------------|
+| **lives At** | lives at: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| Subject | 一个已定义的属性。 | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
+| Object | 一个已定义的属性。 | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
+
+| 术语 | 描述 | 补充说明 |
+|------|-------------|-------------------|
+| **makes Home With** | makes their home with: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| Subject | 一个已定义的属性。 | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
+| Object | 一个已定义的属性。 | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
+
+| 术语 | 描述 | 补充说明 |
+|------|-------------|-------------------|
+| **is Child At Home of** | is a child at home of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| Subject | 一个已定义的属性。 | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
+| Object | 一个已定义的属性。 | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
+
+| 术语 | 描述 | 补充说明 |
+|------|-------------|-------------------|
 | **teach** | teaches: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
 | Subject | 一个已定义的属性。 | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
 | Object | 一个已定义的属性。 | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
@@ -184,6 +226,18 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 | 术语 | 描述 | 补充说明 |
 |------|-------------|-------------------|
 | **plays At** | plays at: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| Subject | 一个已定义的属性。 | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
+| Object | 一个已定义的属性。 | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
+
+| 术语 | 描述 | 补充说明 |
+|------|-------------|-------------------|
+| **teaches At** | teaches at: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| Subject | 一个已定义的属性。 | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
+| Object | 一个已定义的属性。 | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
+
+| 术语 | 描述 | 补充说明 |
+|------|-------------|-------------------|
+| **is Spouse At Home of** | is a spouse at home of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
 | Subject | 一个已定义的属性。 | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
 | Object | 一个已定义的属性。 | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
 
@@ -243,15 +297,16 @@ _ƒ 表示计算列。_
 | Sub Property of | 一个已定义的属性。 | _The broader properties this one implies (RDFS subPropertyOf): when A has this link to B, the subproperty rule concludes that A has each of those to B. Several are separated by ', '._ |
 | Chain First | 一个已定义的属性。 | _With ChainSecond, the property chain that concludes this property (OWL propertyChainAxiom): a ChainFirst link followed by a ChainSecond link._ |
 | Chain Second | 一个已定义的属性。 | _The chain's second link. Set together with ChainFirst._ |
+| Chain From | 一个已定义的属性。 | _With ChainFirst (and ChainSecond, or alone for a chain of one link), the class the chain is from: the chain holds only where the individual it begins at is a member of this class (OWL: the chain's first link is the class's own property of being itself, owl:hasSelf)._ |
 
 <details open>
 <summary>示例数据</summary>
 
-| Table Name | Description | Is Meta Table | Is Tenant Scoped | Tenant Parent Field | Sort Order | Label | Sub Class of | Disjoint With | Is Carried | Is Out of Ontology | Badge | Is User Addable | Is Symmetric | Is Transitive | Pick Group | Inverse Wording | Lineage | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Value Formula | Is a Working | Inverse of | Sub Property of | Chain First | Chain Second |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Things | Every individual of the ontology (owl:Thing). A class's table lists the individuals that belong to it. | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| Person | The class Person: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 8 | Person | — | — | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| Building | The class Building: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 9 | Building | — | — | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Table Name | Description | Is Meta Table | Is Tenant Scoped | Tenant Parent Field | Sort Order | Label | Sub Class of | Disjoint With | Is Carried | Is Out of Ontology | Badge | Is User Addable | Is Symmetric | Is Transitive | Pick Group | Inverse Wording | Lineage | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Value Formula | Is a Working | Inverse of | Sub Property of | Chain First | Chain Second | Chain From |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Things | Every individual of the ontology (owl:Thing). A class's table lists the individuals that belong to it. | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Person | The class Person: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 8 | Person | — | — | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Building | The class Building: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 9 | Building | — | — | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 
 </details>
 
@@ -286,15 +341,16 @@ _ƒ 表示计算列。_
 | Chain First | 一个已定义的属性。 | _With ChainSecond, the property chain that concludes this property (OWL propertyChainAxiom): a ChainFirst link followed by a ChainSecond link._ |
 | Chain Second | 一个已定义的属性。 | _The chain's second link. Set together with ChainFirst._ |
 | Disjoint With | 一个已定义的属性。 | _Properties that never both hold between the same two things (OWL propertyDisjointWith). Several are separated by ', '._ |
+| Chain From | 一个已定义的属性。 | _With ChainFirst (and ChainSecond, or alone for a chain of one link), the class the chain is from: the chain holds only where the individual it begins at is a member of this class (OWL: the chain's first link is the class's own property of being itself, owl:hasSelf)._ |
 
 <details open>
 <summary>示例数据</summary>
 
-| Field Name | Field Type | Datatype | Is Primary Key | Description | Label | Is User Addable | Is Symmetric | Is Transitive | Is Out of Ontology | Is Carried | Pick Group | Inverse Wording | Lineage | Sort Order | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Value Formula | Is a Working | Inverse of | Sub Property of | Chain First | Chain Second | Disjoint With |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| ThingId | raw | string | true | Key of the thing; also its local name in the model namespace. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| Label | raw | string | false | The name the page shows. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| SortOrder | raw | integer | false | Position in the cast. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Field Name | Field Type | Datatype | Is Primary Key | Description | Label | Is User Addable | Is Symmetric | Is Transitive | Is Out of Ontology | Is Carried | Pick Group | Inverse Wording | Lineage | Sort Order | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Value Formula | Is a Working | Inverse of | Sub Property of | Chain First | Chain Second | Disjoint With | Chain From |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ThingId | raw | string | true | Key of the thing; also its local name in the model namespace. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Label | raw | string | false | The name the page shows. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| SortOrder | raw | integer | false | Position in the cast. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 
 </details>
 
@@ -305,6 +361,7 @@ _ƒ 表示计算列。_
 - **building**恰好引用一个**thing**
 - **school**恰好引用一个**thing**
 - **student**恰好引用一个**thing**
+- **house**恰好引用一个**thing**
 - **teacher**恰好引用一个**thing**
 - **bandstand**恰好引用一个**thing**
 - **is parent of**恰好引用一个**person**
@@ -315,12 +372,20 @@ _ƒ 表示计算列。_
 - **attend**恰好引用一个**student**
 - **attend**恰好引用一个**school**
 - **is grandparent of**恰好引用一个**thing**
-- **is ancestor of**恰好引用一个**thing**
+- **is ancestor of**恰好引用一个**person**
 - **is sibling of**恰好引用一个**person**
 - **is sibling of**恰好引用一个**thing**
+- **has home**恰好引用一个**person**
+- **has home**恰好引用一个**house**
+- **lives at**恰好引用一个**thing**
+- **lives at**恰好引用一个**house**
+- **makes home with**恰好引用一个**thing**
+- **is child at home of**恰好引用一个**thing**
 - **teach**恰好引用一个**thing**
 - **is classmate of**恰好引用一个**thing**
 - **plays at**恰好引用一个**thing**
+- **teaches at**恰好引用一个**thing**
+- **is spouse at home of**恰好引用一个**thing**
 - **ERB table**可引用一个**ERB table**
 - **ERB table**可引用一个**portrait**
 - **ERB field**可引用一个**ERB table**
@@ -342,6 +407,8 @@ _操作性规则陈述业务**强制**、**禁止**或**建议**的内容。结�
 - school**必须**记录其是“Asserted”与否。
 - student**必须**恰好引用一个“thing”。
 - student**必须**记录其是“Asserted”与否。
+- house**必须**恰好引用一个“thing”。
+- house**必须**记录其是“Asserted”与否。
 - teacher**必须**恰好引用一个“thing”。
 - teacher**必须**记录其是“Asserted”与否。
 - bandstand**必须**恰好引用一个“thing”。
@@ -358,16 +425,28 @@ _操作性规则陈述业务**强制**、**禁止**或**建议**的内容。结�
 - attend**必须**恰好引用一个“school”作为其object。
 - is grandparent of**必须**恰好引用一个“thing”作为其subject。
 - is grandparent of**必须**恰好引用一个“thing”作为其object。
-- is ancestor of**必须**恰好引用一个“thing”作为其subject。
-- is ancestor of**必须**恰好引用一个“thing”作为其object。
+- is ancestor of**必须**恰好引用一个“person”作为其subject。
+- is ancestor of**必须**恰好引用一个“person”作为其object。
 - is sibling of**必须**恰好引用一个“person”作为其subject。
 - is sibling of**必须**恰好引用一个“thing”作为其object。
+- has home**必须**恰好引用一个“person”作为其subject。
+- has home**必须**恰好引用一个“house”作为其object。
+- lives at**必须**恰好引用一个“thing”作为其subject。
+- lives at**必须**恰好引用一个“house”作为其object。
+- makes home with**必须**恰好引用一个“thing”作为其subject。
+- makes home with**必须**恰好引用一个“thing”作为其object。
+- is child at home of**必须**恰好引用一个“thing”作为其subject。
+- is child at home of**必须**恰好引用一个“thing”作为其object。
 - teach**必须**恰好引用一个“thing”作为其subject。
 - teach**必须**恰好引用一个“thing”作为其object。
 - is classmate of**必须**恰好引用一个“thing”作为其subject。
 - is classmate of**必须**恰好引用一个“thing”作为其object。
 - plays at**必须**恰好引用一个“thing”作为其subject。
 - plays at**必须**恰好引用一个“thing”作为其object。
+- teaches at**必须**恰好引用一个“thing”作为其subject。
+- teaches at**必须**恰好引用一个“thing”作为其object。
+- is spouse at home of**必须**恰好引用一个“thing”作为其subject。
+- is spouse at home of**必须**恰好引用一个“thing”作为其object。
 - portrait**必须**具有display name、page、image,且sort order。
 
 ## 4 定义性规则

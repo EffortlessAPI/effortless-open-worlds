@@ -25,7 +25,7 @@ The same holds for everything else it draws:
 | A juggler in a clown hat beside the park | Somebody `isJuggler` |
 | Two siblings fighting at bedtime | They are siblings and live in one house |
 | A ring of colour round a picture | Somebody has a favorite color |
-| A number plate on a house, and who shares it | People say an address |
+| A number plate on a house, and who lives in it | A House states its number and street, and the world says who lives at it |
 | A graduation cap on a picture | Somebody is a Student, stated or concluded |
 | Children going to school and back | Somebody attends a school |
 | A bigger school with the BIG sign | A school is big |
@@ -61,14 +61,25 @@ and exported with the world.
 
 ## Who lives where
 
-The street works out the houses from the facts, in this order:
+Where people live is the world's, like everything else the street draws. A home is a thing of the world: a House,
+with its number and street stated of it (`has house number`, `is on street`). Whoever `lives at` a home lives there,
+and the world concludes that link, on every engine:
 
-1. People who say the same address live in one house.
-2. Spouses live together.
-3. A child who is not a parent themselves lives with a parent. A child of parents in two houses is at one or the other by chance each day.
-4. Everybody else has a house of their own.
+1. A home somebody states is theirs (`has home`). That beats everything below, whoever they are: two friends who
+   state one home live in it together.
+2. Somebody who states no home lives where the one they make their home with lives: their spouse, or, for a child
+   who is nobody's parent, each of their parents (so a grandparent does not live with their grown-up children).
+   These are the rulebook's own rules: a link that holds only from somebody of the class "Has no home stated" (or
+   "Child at home"), both worked out over the facts in hand, and followed any number of steps to somebody who
+   states a home.
+3. Nothing else. Somebody the world says lives nowhere stands on the empty lot after the houses, under "Where they
+   live is not known".
 
-Every house has a number: the address somebody in it says, or the next free one.
+The street draws every home the world has, in the world's order, with the number and street it states on the
+plate. Somebody who lives at two homes (a child whose parents live apart) is drawn at the first of them and the
+hover says they live at both. Point at a plate and it says, for each person, what the world says: their home as
+stated, or as the world works it out and by which rules. The street numbers no house: a new home made on the street
+takes the number the world works out (`NextHouseNumber`: the next after the highest, 101 when there is none).
 
 ## What you can do on it
 
@@ -77,7 +88,10 @@ A world can be built on the street from nothing, without leaving it:
 - **The plus** lists whoever could still join the world; a click adds one. Somebody nothing is known about yet waits
   in the list of unknowns at the side. At its foot, everyone leaves the world (asked twice; Undo brings them back).
 - **Drop one person on another** and the street asks what the first is to the second, offering the kinds of link
-  the world keeps. **Drag anybody onto a school or another building** and they attend it.
+  the world keeps. **Drag anybody onto a school or another building** and they attend it. **Drag somebody onto
+  another house** and the street asks what is true there: that it is their home, or that they are the spouse of
+  somebody who lives there. **Drag somebody out of their house** and it offers the facts that put them there (their
+  home, a spouse), to take back. **Drag somebody onto the empty lot** and they have a new home there.
 - **The gear** has two parts. The first switches what the street draws, and sets how many students make a school
   big. The second is what the world keeps: each kind of fact, each rule and each class the world works out, grouped as
   the world groups them. Ticking a kind of fact brings the rule it cannot do without (a child link brings Inverse),
@@ -96,7 +110,8 @@ A world can be built on the street from nothing, without leaving it:
 Every one of these is a change of the world itself, said as the fact it is: an unsaved change like any other, saved
 with a version and taken back by Undo.
 
-[`testing/app/street.test.mjs`](../testing/app/street.test.mjs) holds the rules of who lives where and the day
+[`testing/app/street-homes-are-the-worlds.test.mjs`](../testing/app/street-homes-are-the-worlds.test.mjs) holds
+who lives where on the three engines; [`testing/app/street.test.mjs`](../testing/app/street.test.mjs) holds the day
 itself in a real browser; [`street-settings.test.mjs`](../testing/app/street-settings.test.mjs) holds the gear, and
 [`street-builds-a-world.test.mjs`](../testing/app/street-builds-a-world.test.mjs) a world built on the street from
 nothing.

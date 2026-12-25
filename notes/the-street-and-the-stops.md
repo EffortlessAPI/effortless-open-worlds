@@ -237,3 +237,22 @@ The line of stops is built (its plan, `SLICE-PLAN.md`, was retired on 2026-12-14
   gap. Run it before a change to an export, an import, `FORMS`, `sdlaf.mjs` or either rulebook's facts is pushed.
 
 - **The street's day is the world's clock (2026-12-23; Family Fair film: the sky went to night while the world's clock read 15:08)**: a world with a clock (`view.clock`, running or stopped) tells the street the hour (`uOfHour`, the inverse of `hourOf`, in `scene/clock.js`; `worldNowOf` for the moving reading); the sky, light, wall clock and people follow it. A day taken in hand (the picker's speed, Morning/Day/Evening/Night, `setTime`, `jump`, `setPace`, `resume`) is the street's own (`byHand`), as is any world with no clock. `testing/app/street-sky-follows-world-clock.test.mjs`. The graph shows whoever the pointer is on as though picked, and the street no longer moves under a still pointer: a test that lets go of somebody moves the pointer off them (`street-settings`).
+
+- **Where people live is the world's (2026-12-25; owner: "I want whatever the RIGHT answer is - and do not want to do anything later")**: the paragraphs
+  above that say `plan.js` decides who lives with whom, numbers houses or picks a house "at random", and that `street.js` marries somebody dropped on a
+  house, are history. A home is a House of the world (platform class `House`, disjoint with Person), its number and street stated of it (`houseNumber`,
+  `onStreet`); `hasHome` (stated) is a subproperty of `livesAt`, and the rulebook concludes the rest: `livesAt` is also the chain `makesHomeWith`
+  then `hasHome`; `makesHomeWith` is transitive, and its facts come from two links that begin FROM a class (one-link chains): `isSpouseAtHomeOf`
+  (`isSpouseOf` from `HasNoHomeStated`) and `isChildAtHomeOf` (`isChildOf` from `ChildAtHome`: `HasNoHomeStated` and `NotAParent`, closed world).
+  So every step of a home that follows somebody else's starts from a person who states no home of their own, to any depth. The chain from a class
+  is rulebook-to-ontology's (v2026.12.25.1123, `PropertyAxioms.From`). A chain whose head is one of its own links (makes their home with, then lives
+  at) was the first design; rulebook-to-owl cannot write the closure of its steps (`StepFrom is not a relationship`), so the transitive link is
+  used instead, which every engine closes the way it closes `isAncestorOf`. No class here may intersect a class whose membership reads these links
+  (a domain of Person on them made Person read `isChildAtHomeOf`): `livesAt`, `makesHomeWith` and the two links have no domain. The owner's address ruling (2026-12-13, "we can put anyone in the same house by just explicitly setting
+  their address") is a stated `hasHome`; "every house has a number" is each House's stated number, and a new home made on the street (the empty lot)
+  takes `Graphs.NextHouseNumber` (`{ op: 'home' }`). A child of parents in two houses lives at both and is drawn at the first in the world's order.
+  Dropped on another house a person is asked what is true (their home; a spouse there); dragged out, which stated fact to take back; the world
+  reports a marriage of a parent and child (the `disjoint:isParentOf~isSpouseOf` axiom). Every sentence the street shows is a `WorldTexts` row
+  (`street-*`). A saved world's or an old file's addresses are read as homes (`upgrades.mjs`). Bremen and the other Town worlds state their homes, so
+  they stay step by step (candidates.mjs: no candidate a stated fact rules out, and a world's size is what one kind of link can join).
+  `node --test testing/app/street-homes-are-the-worlds.test.mjs`.

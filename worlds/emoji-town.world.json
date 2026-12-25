@@ -21,6 +21,9 @@
     { "id": "Ivy", "label": "Ivy", "name": "Ivy Hartley", "portrait": { "emoji": "👧" } },
     { "id": "Rosa", "label": "Rosa", "name": "Rosa Bell", "portrait": { "emoji": "🥐" } },
     { "id": "Ben", "label": "Ben", "name": "Ben Bell", "portrait": { "emoji": "🧒" } },
+    { "id": "Home14MapleSt", "label": "14 Maple St", "portrait": { "emoji": "🏠" } },
+    { "id": "Home12MapleSt", "label": "12 Maple St", "portrait": { "emoji": "🏠" } },
+    { "id": "Home5MillSt", "label": "5 Mill St", "portrait": { "emoji": "🏠" } },
     { "id": "Theo", "label": "Theo", "name": "Theo Dale", "portrait": { "emoji": "🤹" } },
     { "id": "MapleSchool", "label": "Maple School", "name": "Maple Street School", "portrait": { "emoji": "🏫" } },
     { "id": "BellBakery", "label": "Bakery", "name": "Bell Family Bakery", "portrait": { "emoji": "🏪" } }
@@ -64,9 +67,18 @@
 
     ["Theo", "isJuggler", true],
 
-    ["Nell", "hasAddress", "14 Maple St"],
-    ["Tom", "hasAddress", "12 Maple St"],
-    ["Rosa", "hasAddress", "5 Mill St"],
+    ["Home14MapleSt", "isA", "House"],
+    ["Home14MapleSt", "houseNumber", 14],
+    ["Home14MapleSt", "onStreet", "Maple St"],
+    ["Home12MapleSt", "isA", "House"],
+    ["Home12MapleSt", "houseNumber", 12],
+    ["Home12MapleSt", "onStreet", "Maple St"],
+    ["Home5MillSt", "isA", "House"],
+    ["Home5MillSt", "houseNumber", 5],
+    ["Home5MillSt", "onStreet", "Mill St"],
+    ["Nell", "hasHome", "Home14MapleSt"],
+    ["Tom", "hasHome", "Home12MapleSt"],
+    ["Rosa", "hasHome", "Home5MillSt"],
 
     ["BellBakery", "isA", "Bakery"],
     ["Rosa", "isA", "Person"],
@@ -77,7 +89,7 @@
 
   "rules": { "inverse": true, "symmetric": true, "chain": true, "domain": true, "disjoint": true, "subproperty": true, "transitive": true, "subclass": true },
   "uses": {
-    "hasFavoriteColor": false, "hasRole": false, "isJuggler": false
+    "hasFavoriteColor": false, "hasRole": false, "isJuggler": false, "livesAt": true, "makesHomeWith": true, "isSpouseAtHomeOf": true, "isChildAtHomeOf": true
   },
   "settings": { "BigSchoolMinSize": 3 },
   "views": ["Street", "Graph", "OntologyEditor", "LinkML", "Docs"]

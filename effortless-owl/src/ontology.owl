@@ -1170,6 +1170,12 @@ effortless-open-worlds:form a owl:DatatypeProperty ;
     rdfs:range xsd:string ;
     rdfs:label "Form" .
 
+effortless-open-worlds:from a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds:PropertyAxioms ;
+    rdfs:range xsd:string ;
+    rdfs:label "From" ;
+    rdfs:comment "Of a chain: the class it begins from, blank for none. The chain holds only where the individual it begins at is a member of this class (OWL: its first link is the class's own property of being itself, owl:hasSelf). A chain from a class may have one link (First, and no Second): the link restricted to subjects of the class. Where people live when nobody states it: a spouse who states no home lives at the home of the one they are married to (lives at is makes their home with, then lives at, from Has no home stated). The class may be one the world only defines (a ClassDefinitions row), so it is not a link to Things." .
+
 effortless-open-worlds:fromPick a owl:DatatypeProperty ;
     rdfs:domain effortless-open-worlds:PickLinks ;
     rdfs:range xsd:string ;
@@ -1269,6 +1275,12 @@ effortless-open-worlds:hours a owl:DatatypeProperty ;
     rdfs:range xsd:decimal ;
     rdfs:label "Hours" ;
     rdfs:comment "The hours of an hourly line." .
+
+effortless-open-worlds:houseNumberValue a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds:Statements ;
+    rdfs:range xsd:integer ;
+    rdfs:label "HouseNumberValue" ;
+    rdfs:comment "The number this fact states of a house, when it is a house's number in effect (has the house number), else 0: what the world's next house number is worked out from." .
 
 effortless-open-worlds:href a owl:DatatypeProperty ;
     rdfs:domain effortless-open-worlds:RulebookTools ;
@@ -1670,6 +1682,12 @@ effortless-open-worlds:maxCount a owl:DatatypeProperty ;
     rdfs:label "MaxCount" ;
     rdfs:comment "A most number, counted over the facts in hand (0: nobody). In an open world a low count concludes nothing, so a row that says this says IsClosedWorld too, and is never written as OWL." .
 
+effortless-open-worlds:maxHouseNumber a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds:Graphs ;
+    rdfs:range xsd:integer ;
+    rdfs:label "MaxHouseNumber" ;
+    rdfs:comment "The highest number a house of the world has (0 when no house has one)." .
+
 effortless-open-worlds:maxListedSortOrder a owl:DatatypeProperty ;
     rdfs:domain effortless-open-worlds:Graphs ;
     rdfs:range xsd:integer ;
@@ -1741,6 +1759,12 @@ effortless-open-worlds:nextCandidateSortOrder a owl:DatatypeProperty ;
 effortless-open-worlds:nextFactSortOrder a owl:DatatypeProperty ;
     rdfs:range xsd:integer ;
     rdfs:label "NextFactSortOrder" .
+
+effortless-open-worlds:nextHouseNumber a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds:Graphs ;
+    rdfs:range xsd:integer ;
+    rdfs:label "NextHouseNumber" ;
+    rdfs:comment "The number a new house of the world is given (a person dragged onto the empty lot of the street makes one): the next after the highest a house has, and 101 when none has one higher than 100 (owner, 2026-12-13: 101 Main St when none is stated)." .
 
 effortless-open-worlds:nextListedSortOrder a owl:DatatypeProperty ;
     rdfs:domain effortless-open-worlds:Graphs ;
@@ -2811,7 +2835,7 @@ effortless-open-worlds:ClassDefinitions
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty effortless-open-worlds:onProperty ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ;
     owl:hasKey ( erb:key ) .
 
-[] a owl:AllDifferent ; owl:distinctMembers ( effortless-open-worlds:BigSchool effortless-open-worlds:BigSchoolStudent effortless-open-worlds:EmptyBuilding ) .
+[] a owl:AllDifferent ; owl:distinctMembers ( effortless-open-worlds:BigSchool effortless-open-worlds:BigSchoolStudent effortless-open-worlds:EmptyBuilding effortless-open-worlds:HasNoHomeStated effortless-open-worlds:NotAParent effortless-open-worlds:ChildAtHome effortless-open-worlds:Juggles ) .
 
 effortless-open-worlds:CompetencyQuestions
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty effortless-open-worlds:subject ; owl:someValuesFrom effortless-open-worlds:Things ] ;
@@ -2984,7 +3008,7 @@ effortless-open-worlds:PageTexts
 effortless-open-worlds:PickGroups
     owl:hasKey ( erb:key ) .
 
-[] a owl:AllDifferent ; owl:distinctMembers ( effortless-open-worlds:family effortless-open-worlds:friends effortless-open-worlds:school effortless-open-worlds:person ) .
+[] a owl:AllDifferent ; owl:distinctMembers ( effortless-open-worlds:family effortless-open-worlds:friends effortless-open-worlds:school effortless-open-worlds:person effortless-open-worlds:home ) .
 
 effortless-open-worlds:PickLinks
     owl:hasKey ( erb:key ) .
@@ -2996,19 +3020,19 @@ effortless-open-worlds:PortraitAliases
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty effortless-open-worlds:portrait ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ;
     owl:hasKey ( erb:key ) .
 
-[] a owl:AllDifferent ; owl:distinctMembers ( effortless-open-worlds:otto effortless-open-worlds:otto-miller effortless-open-worlds:martin effortless-open-worlds:martin-miller effortless-open-worlds:clara effortless-open-worlds:clara-miller effortless-open-worlds:donny effortless-open-worlds:donny--donkey--miller effortless-open-worlds:dax effortless-open-worlds:dax--dog--bennett effortless-open-worlds:cleo effortless-open-worlds:cleo--cat--carter effortless-open-worlds:rory effortless-open-worlds:rory--rooster--carter effortless-open-worlds:ms.-carter effortless-open-worlds:diane-carter effortless-open-worlds:mscarter effortless-open-worlds:bremen-elementary effortless-open-worlds:bremenelementary effortless-open-worlds:town-square-bandstand effortless-open-worlds:townbandstand effortless-open-worlds:tessa-miller effortless-open-worlds:tessa effortless-open-worlds:hannah-bennett effortless-open-worlds:hannah effortless-open-worlds:milo-novak effortless-open-worlds:milo effortless-open-worlds:elena-novak effortless-open-worlds:elena effortless-open-worlds:greg-bennett effortless-open-worlds:greg effortless-open-worlds:liam-foster effortless-open-worlds:liam effortless-open-worlds:maya-lin effortless-open-worlds:maya effortless-open-worlds:thomas-reid effortless-open-worlds:principalreid ) .
+[] a owl:AllDifferent ; owl:distinctMembers ( effortless-open-worlds:otto effortless-open-worlds:otto-miller effortless-open-worlds:martin effortless-open-worlds:martin-miller effortless-open-worlds:clara effortless-open-worlds:clara-miller effortless-open-worlds:donny effortless-open-worlds:donny--donkey--miller effortless-open-worlds:dax effortless-open-worlds:dax--dog--bennett effortless-open-worlds:cleo effortless-open-worlds:cleo--cat--carter effortless-open-worlds:rory effortless-open-worlds:rory--rooster--carter effortless-open-worlds:ms.-carter effortless-open-worlds:diane-carter effortless-open-worlds:mscarter effortless-open-worlds:14-old-mill-rd effortless-open-worlds:home14oldmillrd effortless-open-worlds:12-old-mill-rd effortless-open-worlds:home12oldmillrd effortless-open-worlds:16-old-mill-rd effortless-open-worlds:home16oldmillrd effortless-open-worlds:3-market-sq effortless-open-worlds:home3marketsq effortless-open-worlds:bremen-elementary effortless-open-worlds:bremenelementary effortless-open-worlds:town-square-bandstand effortless-open-worlds:townbandstand effortless-open-worlds:tessa-miller effortless-open-worlds:tessa effortless-open-worlds:hannah-bennett effortless-open-worlds:hannah effortless-open-worlds:milo-novak effortless-open-worlds:milo effortless-open-worlds:elena-novak effortless-open-worlds:elena effortless-open-worlds:greg-bennett effortless-open-worlds:greg effortless-open-worlds:liam-foster effortless-open-worlds:liam effortless-open-worlds:maya-lin effortless-open-worlds:maya effortless-open-worlds:thomas-reid effortless-open-worlds:principalreid ) .
 
 effortless-open-worlds:Portraits
     owl:hasKey ( erb:key ) .
 
-[] a owl:AllDifferent ; owl:distinctMembers ( effortless-open-worlds:Portraits-Otto effortless-open-worlds:Portraits-Martin effortless-open-worlds:Portraits-Clara effortless-open-worlds:Portraits-Donny effortless-open-worlds:Portraits-Dax effortless-open-worlds:Portraits-Cleo effortless-open-worlds:Portraits-Rory effortless-open-worlds:Portraits-MsCarter effortless-open-worlds:Portraits-BremenElementary effortless-open-worlds:Portraits-TownBandstand effortless-open-worlds:Tessa effortless-open-worlds:Hannah effortless-open-worlds:Milo effortless-open-worlds:Elena effortless-open-worlds:Greg effortless-open-worlds:Liam effortless-open-worlds:Maya effortless-open-worlds:PrincipalReid ) .
+[] a owl:AllDifferent ; owl:distinctMembers ( effortless-open-worlds:Portraits-Otto effortless-open-worlds:Portraits-Martin effortless-open-worlds:Portraits-Clara effortless-open-worlds:Portraits-Donny effortless-open-worlds:Portraits-Dax effortless-open-worlds:Portraits-Cleo effortless-open-worlds:Portraits-Rory effortless-open-worlds:Portraits-MsCarter effortless-open-worlds:Portraits-Home14OldMillRd effortless-open-worlds:Portraits-Home12OldMillRd effortless-open-worlds:Portraits-Home16OldMillRd effortless-open-worlds:Portraits-Home3MarketSq effortless-open-worlds:Portraits-BremenElementary effortless-open-worlds:Portraits-TownBandstand effortless-open-worlds:Tessa effortless-open-worlds:Hannah effortless-open-worlds:Milo effortless-open-worlds:Elena effortless-open-worlds:Greg effortless-open-worlds:Liam effortless-open-worlds:Maya effortless-open-worlds:PrincipalReid ) .
 
 effortless-open-worlds:Properties
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty effortless-open-worlds:domainClass ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ;
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty effortless-open-worlds:rangeClass ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ;
     owl:hasKey ( erb:key ) .
 
-[] a owl:AllDifferent ; owl:distinctMembers ( effortless-open-worlds:isParentOf effortless-open-worlds:isChildOf effortless-open-worlds:isSpouseOf effortless-open-worlds:isFriendOf effortless-open-worlds:attends effortless-open-worlds:hasGradeLevel effortless-open-worlds:hasRole effortless-open-worlds:isGrandparentOf effortless-open-worlds:isA effortless-open-worlds:isAncestorOf effortless-open-worlds:hasFavoriteColor effortless-open-worlds:hasAddress effortless-open-worlds:isJuggler effortless-open-worlds:isSiblingOf effortless-open-worlds:teaches effortless-open-worlds:isClassmateOf effortless-open-worlds:playsAt ) .
+[] a owl:AllDifferent ; owl:distinctMembers ( effortless-open-worlds:isParentOf effortless-open-worlds:isChildOf effortless-open-worlds:isSpouseOf effortless-open-worlds:isFriendOf effortless-open-worlds:attends effortless-open-worlds:hasGradeLevel effortless-open-worlds:hasRole effortless-open-worlds:isGrandparentOf effortless-open-worlds:isA effortless-open-worlds:isAncestorOf effortless-open-worlds:hasFavoriteColor effortless-open-worlds:isJuggler effortless-open-worlds:isSiblingOf effortless-open-worlds:hasHome effortless-open-worlds:livesAt effortless-open-worlds:makesHomeWith effortless-open-worlds:isChildAtHomeOf effortless-open-worlds:houseNumber effortless-open-worlds:onStreet effortless-open-worlds:teaches effortless-open-worlds:isClassmateOf effortless-open-worlds:playsAt effortless-open-worlds:teachesAt effortless-open-worlds:isSpouseAtHomeOf ) .
 
 effortless-open-worlds:PropertyAxioms
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty effortless-open-worlds:kind ; owl:someValuesFrom effortless-open-worlds:FiringKinds ] ;
@@ -3020,7 +3044,7 @@ effortless-open-worlds:PropertyAxioms
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty effortless-open-worlds:second ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ;
     owl:hasKey ( erb:key ) .
 
-[] a owl:AllDifferent ; owl:distinctMembers ( effortless-open-worlds:inverse-isParentOf effortless-open-worlds:disjoint-isParentOf-isSpouseOf effortless-open-worlds:inverse-isChildOf effortless-open-worlds:chain-isGrandparentOf effortless-open-worlds:subproperty-isParentOf-isAncestorOf ) .
+[] a owl:AllDifferent ; owl:distinctMembers ( effortless-open-worlds:inverse-isParentOf effortless-open-worlds:disjoint-isParentOf-isSpouseOf effortless-open-worlds:inverse-isChildOf effortless-open-worlds:chain-isGrandparentOf effortless-open-worlds:subproperty-isParentOf-isAncestorOf effortless-open-worlds:subproperty-hasHome-livesAt effortless-open-worlds:subproperty-isChildAtHomeOf-makesHomeWith effortless-open-worlds:chain-isChildAtHomeOf effortless-open-worlds:chain-livesAt effortless-open-worlds:chain-teachesAt effortless-open-worlds:chain-isSpouseAtHomeOf effortless-open-worlds:subproperty-isSpouseAtHomeOf-makesHomeWith ) .
 
 effortless-open-worlds:RulebookEdits
     owl:hasKey ( erb:key ) .
@@ -3109,7 +3133,7 @@ effortless-open-worlds:Things
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty effortless-open-worlds:portrait ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ;
     owl:hasKey ( erb:key ) .
 
-[] a owl:AllDifferent ; owl:distinctMembers ( effortless-open-worlds:Things-Otto effortless-open-worlds:Things-Martin effortless-open-worlds:Things-Clara effortless-open-worlds:Things-Donny effortless-open-worlds:Things-Dax effortless-open-worlds:Things-Cleo effortless-open-worlds:Things-Rory effortless-open-worlds:Things-MsCarter effortless-open-worlds:Things-BremenElementary effortless-open-worlds:Things-TownBandstand effortless-open-worlds:Person effortless-open-worlds:Building effortless-open-worlds:School effortless-open-worlds:Student effortless-open-worlds:Teacher effortless-open-worlds:Bandstand ) .
+[] a owl:AllDifferent ; owl:distinctMembers ( effortless-open-worlds:Things-Otto effortless-open-worlds:Things-Martin effortless-open-worlds:Things-Clara effortless-open-worlds:Things-Donny effortless-open-worlds:Things-Dax effortless-open-worlds:Things-Cleo effortless-open-worlds:Things-Rory effortless-open-worlds:Things-MsCarter effortless-open-worlds:Things-Home14OldMillRd effortless-open-worlds:Things-Home12OldMillRd effortless-open-worlds:Things-Home16OldMillRd effortless-open-worlds:Things-Home3MarketSq effortless-open-worlds:Things-BremenElementary effortless-open-worlds:Things-TownBandstand effortless-open-worlds:Person effortless-open-worlds:Building effortless-open-worlds:School effortless-open-worlds:Student effortless-open-worlds:House effortless-open-worlds:Teacher effortless-open-worlds:Bandstand ) .
 
 effortless-open-worlds:Vocabularies
     owl:hasKey ( erb:key ) .

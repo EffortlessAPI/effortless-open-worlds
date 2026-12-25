@@ -123,6 +123,8 @@ SELECT
   calc_graphs_max_listed_sort_order(t.graph_id) AS max_listed_sort_order,       -- Order 2. Highest list position among listed facts.
   calc_graphs_next_listed_sort_order(t.graph_id) AS next_listed_sort_order,     -- Order 3. The list position a newly added fact takes.
   calc_graphs_max_sort_order(t.graph_id) AS max_sort_order,                     -- Order 1. Highest sort order of any fact, listed or candidate.
+  calc_graphs_max_house_number(t.graph_id) AS max_house_number,                 -- The highest number a house of the world has (0 when no house has one).
+  calc_graphs_next_house_number(t.graph_id) AS next_house_number,               -- The number a new house of the world is given (a person dragged onto the empty lot of the street makes one): the next after the highest a house has, and 101 when none has one higher than 100 (owner, 2026-12-13: 101 Main St when none is stated).
   calc_graphs_next_candidate_sort_order(t.graph_id) AS next_candidate_sort_order-- Order 2. The sort order a new candidate fact, or a fact removed from the list, takes.
 FROM graphs t;
 
@@ -267,6 +269,7 @@ SELECT
   t.first,                                                                      -- The inverse property, the broader property a subproperty implies, the chain's first link, or the other property of a disjoint pair.
   t.second,                                                                     -- The chain's second link.
   t.through,                                                                    -- Of a chain: the class it goes through, blank for none. The chain holds only where the individual between its two links is a member of this class (OWL: the middle link is the class's own property of being itself, owl:hasSelf). The Family Fair's is riding is has turn, then is a turn on, through the class of turns that are on the ride. The class may be one the world only defines (a ClassDefinitions row), so it is not a link to Things.
+  t."from",                                                                     -- Of a chain: the class it begins from, blank for none. The chain holds only where the individual it begins at is a member of this class (OWL: its first link is the class's own property of being itself, owl:hasSelf). A chain from a class may have one link (First, and no Second): the link restricted to subjects of the class. Where people live when nobody states it: a spouse who states no home lives at the home of the one they are married to (lives at is makes their home with, then lives at, from Has no home stated). The class may be one the world only defines (a ClassDefinitions row), so it is not a link to Things.
   t.is_carried,                                                                 -- TRUE for an axiom the world wrote itself (through the conversation, a page or its world file): it is written into the world's file. Blank for the platform's own axioms.
   calc_property_axioms_name(t.property_axiom_id) AS name                        -- Order 1. The axiom's key.
 FROM property_axioms t;
@@ -393,6 +396,7 @@ SELECT
   calc_statements_parent_unit(t.statement_id) AS parent_unit,                   -- Order 16. 1 for a holding parent link.
   calc_statements_grandparent_unit(t.statement_id) AS grandparent_unit,         -- Order 16. 1 for a holding grandparent link.
   calc_statements_place_unit(t.statement_id) AS place_unit,                     -- Order 16. 1 for a holding attends link.
+  calc_statements_house_number_value(t.statement_id) AS house_number_value,     -- The number this fact states of a house, when it is a house's number in effect (has the house number), else 0: what the world's next house number is worked out from.
   calc_statements_first_round_one_order_key(t.statement_id) AS first_round_one_order_key,-- Order 7. Order key of the first one-premise rule application that concludes this fact from a stated fact, in the first round.
   calc_statements_snap_position(t.statement_id) AS snap_position,               -- Order 17. Where the page's reasoner meets this fact as a premise: a stated fact at its list position; a fact a one-premise rule concluded from a stated fact after every stated fact, in the order it was concluded (her page's order); any other conclusion after those, by its round.
   calc_statements_first_fired_order_key(t.statement_id) AS first_fired_order_key,-- Order 20. Order key of the first rule application that concludes this fact, in the page reasoner's order.

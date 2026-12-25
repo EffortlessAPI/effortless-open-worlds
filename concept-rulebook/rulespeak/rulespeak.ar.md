@@ -37,17 +37,16 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 | Thing | سمة معرّفة. | _The individual's row in Things._ |
 | Is Asserted | سمة معرّفة. | _True when a fact states it is a Person. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand._ |
 | has Favorite Color | سمة معرّفة. | _has favorite color: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
-| has Address | سمة معرّفة. | _has address: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
 | is Juggler | سمة معرّفة. | _is juggler: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
 
 <details open>
 <summary>بيانات توضيحية</summary>
 
-| Is Asserted | has Favorite Color | has Address | is Juggler |
-|---|---|---|---|
-| false | — | 14 Old Mill Rd | — |
-| false | — | 12 Old Mill Rd | — |
-| false | — | 12 Old Mill Rd | — |
+| Is Asserted | has Favorite Color | is Juggler |
+|---|---|---|
+| false | — | — |
+| false | — | — |
+| false | — | — |
 
 </details>
 
@@ -88,6 +87,25 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 | false | 3 | — |
 | false | 3 | — |
 | false | 3 | — |
+
+</details>
+
+| المصطلح | الوصف | تعليق توضيحي |
+|------|-------------|-------------------|
+| **House** | The class House: one row per individual that belongs to it. Its label and place are its ERBTables row. | — |
+| Thing | سمة معرّفة. | _The individual's row in Things._ |
+| Is Asserted | سمة معرّفة. | _True when a fact states it is a House. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand._ |
+| house Number | سمة معرّفة. | _has house number: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
+| on Street | سمة معرّفة. | _is on street: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
+
+<details open>
+<summary>بيانات توضيحية</summary>
+
+| Is Asserted | house Number | on Street |
+|---|---|---|
+| true | 14 | Old Mill Rd |
+| true | 12 | Old Mill Rd |
+| true | 16 | Old Mill Rd |
 
 </details>
 
@@ -171,6 +189,30 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 
 | المصطلح | الوصف | تعليق توضيحي |
 |------|-------------|-------------------|
+| **has Home** | has home: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| Subject | سمة معرّفة. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
+| Object | سمة معرّفة. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
+
+| المصطلح | الوصف | تعليق توضيحي |
+|------|-------------|-------------------|
+| **lives At** | lives at: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| Subject | سمة معرّفة. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
+| Object | سمة معرّفة. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
+
+| المصطلح | الوصف | تعليق توضيحي |
+|------|-------------|-------------------|
+| **makes Home With** | makes their home with: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| Subject | سمة معرّفة. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
+| Object | سمة معرّفة. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
+
+| المصطلح | الوصف | تعليق توضيحي |
+|------|-------------|-------------------|
+| **is Child At Home of** | is a child at home of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| Subject | سمة معرّفة. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
+| Object | سمة معرّفة. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
+
+| المصطلح | الوصف | تعليق توضيحي |
+|------|-------------|-------------------|
 | **teach** | teaches: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
 | Subject | سمة معرّفة. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
 | Object | سمة معرّفة. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
@@ -184,6 +226,18 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 | المصطلح | الوصف | تعليق توضيحي |
 |------|-------------|-------------------|
 | **plays At** | plays at: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| Subject | سمة معرّفة. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
+| Object | سمة معرّفة. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
+
+| المصطلح | الوصف | تعليق توضيحي |
+|------|-------------|-------------------|
+| **teaches At** | teaches at: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| Subject | سمة معرّفة. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
+| Object | سمة معرّفة. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
+
+| المصطلح | الوصف | تعليق توضيحي |
+|------|-------------|-------------------|
+| **is Spouse At Home of** | is a spouse at home of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
 | Subject | سمة معرّفة. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
 | Object | سمة معرّفة. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
 
@@ -243,15 +297,16 @@ _ƒ تدل على عمود محسوب._
 | Sub Property of | سمة معرّفة. | _The broader properties this one implies (RDFS subPropertyOf): when A has this link to B, the subproperty rule concludes that A has each of those to B. Several are separated by ', '._ |
 | Chain First | سمة معرّفة. | _With ChainSecond, the property chain that concludes this property (OWL propertyChainAxiom): a ChainFirst link followed by a ChainSecond link._ |
 | Chain Second | سمة معرّفة. | _The chain's second link. Set together with ChainFirst._ |
+| Chain From | سمة معرّفة. | _With ChainFirst (and ChainSecond, or alone for a chain of one link), the class the chain is from: the chain holds only where the individual it begins at is a member of this class (OWL: the chain's first link is the class's own property of being itself, owl:hasSelf)._ |
 
 <details open>
 <summary>بيانات توضيحية</summary>
 
-| Table Name | Description | Is Meta Table | Is Tenant Scoped | Tenant Parent Field | Sort Order | Label | Sub Class of | Disjoint With | Is Carried | Is Out of Ontology | Badge | Is User Addable | Is Symmetric | Is Transitive | Pick Group | Inverse Wording | Lineage | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Value Formula | Is a Working | Inverse of | Sub Property of | Chain First | Chain Second |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Things | Every individual of the ontology (owl:Thing). A class's table lists the individuals that belong to it. | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| Person | The class Person: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 8 | Person | — | — | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| Building | The class Building: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 9 | Building | — | — | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Table Name | Description | Is Meta Table | Is Tenant Scoped | Tenant Parent Field | Sort Order | Label | Sub Class of | Disjoint With | Is Carried | Is Out of Ontology | Badge | Is User Addable | Is Symmetric | Is Transitive | Pick Group | Inverse Wording | Lineage | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Value Formula | Is a Working | Inverse of | Sub Property of | Chain First | Chain Second | Chain From |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Things | Every individual of the ontology (owl:Thing). A class's table lists the individuals that belong to it. | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Person | The class Person: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 8 | Person | — | — | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Building | The class Building: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 9 | Building | — | — | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 
 </details>
 
@@ -286,15 +341,16 @@ _ƒ تدل على عمود محسوب._
 | Chain First | سمة معرّفة. | _With ChainSecond, the property chain that concludes this property (OWL propertyChainAxiom): a ChainFirst link followed by a ChainSecond link._ |
 | Chain Second | سمة معرّفة. | _The chain's second link. Set together with ChainFirst._ |
 | Disjoint With | سمة معرّفة. | _Properties that never both hold between the same two things (OWL propertyDisjointWith). Several are separated by ', '._ |
+| Chain From | سمة معرّفة. | _With ChainFirst (and ChainSecond, or alone for a chain of one link), the class the chain is from: the chain holds only where the individual it begins at is a member of this class (OWL: the chain's first link is the class's own property of being itself, owl:hasSelf)._ |
 
 <details open>
 <summary>بيانات توضيحية</summary>
 
-| Field Name | Field Type | Datatype | Is Primary Key | Description | Label | Is User Addable | Is Symmetric | Is Transitive | Is Out of Ontology | Is Carried | Pick Group | Inverse Wording | Lineage | Sort Order | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Value Formula | Is a Working | Inverse of | Sub Property of | Chain First | Chain Second | Disjoint With |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| ThingId | raw | string | true | Key of the thing; also its local name in the model namespace. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| Label | raw | string | false | The name the page shows. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| SortOrder | raw | integer | false | Position in the cast. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Field Name | Field Type | Datatype | Is Primary Key | Description | Label | Is User Addable | Is Symmetric | Is Transitive | Is Out of Ontology | Is Carried | Pick Group | Inverse Wording | Lineage | Sort Order | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Value Formula | Is a Working | Inverse of | Sub Property of | Chain First | Chain Second | Disjoint With | Chain From |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ThingId | raw | string | true | Key of the thing; also its local name in the model namespace. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Label | raw | string | false | The name the page shows. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| SortOrder | raw | integer | false | Position in the cast. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 
 </details>
 
@@ -305,6 +361,7 @@ _ƒ تدل على عمود محسوب._
 - كل سجل «**building**» يشير إلى سجل «**thing**» واحد فقط
 - كل سجل «**school**» يشير إلى سجل «**thing**» واحد فقط
 - كل سجل «**student**» يشير إلى سجل «**thing**» واحد فقط
+- كل سجل «**house**» يشير إلى سجل «**thing**» واحد فقط
 - كل سجل «**teacher**» يشير إلى سجل «**thing**» واحد فقط
 - كل سجل «**bandstand**» يشير إلى سجل «**thing**» واحد فقط
 - كل سجل «**is parent of**» يشير إلى سجل «**person**» واحد فقط
@@ -315,12 +372,20 @@ _ƒ تدل على عمود محسوب._
 - كل سجل «**attend**» يشير إلى سجل «**student**» واحد فقط
 - كل سجل «**attend**» يشير إلى سجل «**school**» واحد فقط
 - كل سجل «**is grandparent of**» يشير إلى سجل «**thing**» واحد فقط
-- كل سجل «**is ancestor of**» يشير إلى سجل «**thing**» واحد فقط
+- كل سجل «**is ancestor of**» يشير إلى سجل «**person**» واحد فقط
 - كل سجل «**is sibling of**» يشير إلى سجل «**person**» واحد فقط
 - كل سجل «**is sibling of**» يشير إلى سجل «**thing**» واحد فقط
+- كل سجل «**has home**» يشير إلى سجل «**person**» واحد فقط
+- كل سجل «**has home**» يشير إلى سجل «**house**» واحد فقط
+- كل سجل «**lives at**» يشير إلى سجل «**thing**» واحد فقط
+- كل سجل «**lives at**» يشير إلى سجل «**house**» واحد فقط
+- كل سجل «**makes home with**» يشير إلى سجل «**thing**» واحد فقط
+- كل سجل «**is child at home of**» يشير إلى سجل «**thing**» واحد فقط
 - كل سجل «**teach**» يشير إلى سجل «**thing**» واحد فقط
 - كل سجل «**is classmate of**» يشير إلى سجل «**thing**» واحد فقط
 - كل سجل «**plays at**» يشير إلى سجل «**thing**» واحد فقط
+- كل سجل «**teaches at**» يشير إلى سجل «**thing**» واحد فقط
+- كل سجل «**is spouse at home of**» يشير إلى سجل «**thing**» واحد فقط
 - كل سجل «**ERB table**» يجوز أن يشير إلى سجل «**ERB table**» واحد
 - كل سجل «**ERB table**» يجوز أن يشير إلى سجل «**portrait**» واحد
 - كل سجل «**ERB field**» يجوز أن يشير إلى سجل «**ERB table**» واحد
@@ -343,6 +408,8 @@ _القواعد التشغيلية تبيّن ما **يوجبه** العمل و�
 - في كل سجل «school»، **يجب أن** يُسجّل ما إذا كان مصنّفًا على أنه «asserted».
 - **يجب أن** يشير كل سجل «student» إلى سجل «thing» واحد فقط.
 - في كل سجل «student»، **يجب أن** يُسجّل ما إذا كان مصنّفًا على أنه «asserted».
+- **يجب أن** يشير كل سجل «house» إلى سجل «thing» واحد فقط.
+- في كل سجل «house»، **يجب أن** يُسجّل ما إذا كان مصنّفًا على أنه «asserted».
 - **يجب أن** يشير كل سجل «teacher» إلى سجل «thing» واحد فقط.
 - في كل سجل «teacher»، **يجب أن** يُسجّل ما إذا كان مصنّفًا على أنه «asserted».
 - **يجب أن** يشير كل سجل «bandstand» إلى سجل «thing» واحد فقط.
@@ -359,16 +426,28 @@ _القواعد التشغيلية تبيّن ما **يوجبه** العمل و�
 - **يجب أن** يشير كل سجل «attend» إلى سجل «school» واحد فقط عبر حقل «object».
 - **يجب أن** يشير كل سجل «is grandparent of» إلى سجل «thing» واحد فقط عبر حقل «subject».
 - **يجب أن** يشير كل سجل «is grandparent of» إلى سجل «thing» واحد فقط عبر حقل «object».
-- **يجب أن** يشير كل سجل «is ancestor of» إلى سجل «thing» واحد فقط عبر حقل «subject».
-- **يجب أن** يشير كل سجل «is ancestor of» إلى سجل «thing» واحد فقط عبر حقل «object».
+- **يجب أن** يشير كل سجل «is ancestor of» إلى سجل «person» واحد فقط عبر حقل «subject».
+- **يجب أن** يشير كل سجل «is ancestor of» إلى سجل «person» واحد فقط عبر حقل «object».
 - **يجب أن** يشير كل سجل «is sibling of» إلى سجل «person» واحد فقط عبر حقل «subject».
 - **يجب أن** يشير كل سجل «is sibling of» إلى سجل «thing» واحد فقط عبر حقل «object».
+- **يجب أن** يشير كل سجل «has home» إلى سجل «person» واحد فقط عبر حقل «subject».
+- **يجب أن** يشير كل سجل «has home» إلى سجل «house» واحد فقط عبر حقل «object».
+- **يجب أن** يشير كل سجل «lives at» إلى سجل «thing» واحد فقط عبر حقل «subject».
+- **يجب أن** يشير كل سجل «lives at» إلى سجل «house» واحد فقط عبر حقل «object».
+- **يجب أن** يشير كل سجل «makes home with» إلى سجل «thing» واحد فقط عبر حقل «subject».
+- **يجب أن** يشير كل سجل «makes home with» إلى سجل «thing» واحد فقط عبر حقل «object».
+- **يجب أن** يشير كل سجل «is child at home of» إلى سجل «thing» واحد فقط عبر حقل «subject».
+- **يجب أن** يشير كل سجل «is child at home of» إلى سجل «thing» واحد فقط عبر حقل «object».
 - **يجب أن** يشير كل سجل «teach» إلى سجل «thing» واحد فقط عبر حقل «subject».
 - **يجب أن** يشير كل سجل «teach» إلى سجل «thing» واحد فقط عبر حقل «object».
 - **يجب أن** يشير كل سجل «is classmate of» إلى سجل «thing» واحد فقط عبر حقل «subject».
 - **يجب أن** يشير كل سجل «is classmate of» إلى سجل «thing» واحد فقط عبر حقل «object».
 - **يجب أن** يشير كل سجل «plays at» إلى سجل «thing» واحد فقط عبر حقل «subject».
 - **يجب أن** يشير كل سجل «plays at» إلى سجل «thing» واحد فقط عبر حقل «object».
+- **يجب أن** يشير كل سجل «teaches at» إلى سجل «thing» واحد فقط عبر حقل «subject».
+- **يجب أن** يشير كل سجل «teaches at» إلى سجل «thing» واحد فقط عبر حقل «object».
+- **يجب أن** يشير كل سجل «is spouse at home of» إلى سجل «thing» واحد فقط عبر حقل «subject».
+- **يجب أن** يشير كل سجل «is spouse at home of» إلى سجل «thing» واحد فقط عبر حقل «object».
 - في كل سجل «portrait»، **يجب أن** تُحدّد قيمة حقل «display name»، وحقل «page»، وحقل «image»، وحقل «sort order».
 
 ## 4 القواعد التعريفية

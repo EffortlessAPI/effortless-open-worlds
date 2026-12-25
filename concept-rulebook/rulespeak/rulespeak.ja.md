@@ -37,17 +37,16 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 | Thing | 定義済みの属性。 | _The individual's row in Things._ |
 | Is Asserted | 定義済みの属性。 | _True when a fact states it is a Person. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand._ |
 | has Favorite Color | 定義済みの属性。 | _has favorite color: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
-| has Address | 定義済みの属性。 | _has address: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
 | is Juggler | 定義済みの属性。 | _is juggler: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
 
 <details open>
 <summary>サンプルデータ</summary>
 
-| Is Asserted | has Favorite Color | has Address | is Juggler |
-|---|---|---|---|
-| false | — | 14 Old Mill Rd | — |
-| false | — | 12 Old Mill Rd | — |
-| false | — | 12 Old Mill Rd | — |
+| Is Asserted | has Favorite Color | is Juggler |
+|---|---|---|
+| false | — | — |
+| false | — | — |
+| false | — | — |
 
 </details>
 
@@ -88,6 +87,25 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 | false | 3 | — |
 | false | 3 | — |
 | false | 3 | — |
+
+</details>
+
+| 用語 | 説明 | 補足コメント |
+|------|-------------|-------------------|
+| **House** | The class House: one row per individual that belongs to it. Its label and place are its ERBTables row. | — |
+| Thing | 定義済みの属性。 | _The individual's row in Things._ |
+| Is Asserted | 定義済みの属性。 | _True when a fact states it is a House. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand._ |
+| house Number | 定義済みの属性。 | _has house number: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
+| on Street | 定義済みの属性。 | _is on street: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
+
+<details open>
+<summary>サンプルデータ</summary>
+
+| Is Asserted | house Number | on Street |
+|---|---|---|
+| true | 14 | Old Mill Rd |
+| true | 12 | Old Mill Rd |
+| true | 16 | Old Mill Rd |
 
 </details>
 
@@ -171,6 +189,30 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 
 | 用語 | 説明 | 補足コメント |
 |------|-------------|-------------------|
+| **has Home** | has home: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| Subject | 定義済みの属性。 | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
+| Object | 定義済みの属性。 | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
+
+| 用語 | 説明 | 補足コメント |
+|------|-------------|-------------------|
+| **lives At** | lives at: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| Subject | 定義済みの属性。 | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
+| Object | 定義済みの属性。 | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
+
+| 用語 | 説明 | 補足コメント |
+|------|-------------|-------------------|
+| **makes Home With** | makes their home with: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| Subject | 定義済みの属性。 | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
+| Object | 定義済みの属性。 | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
+
+| 用語 | 説明 | 補足コメント |
+|------|-------------|-------------------|
+| **is Child At Home of** | is a child at home of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| Subject | 定義済みの属性。 | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
+| Object | 定義済みの属性。 | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
+
+| 用語 | 説明 | 補足コメント |
+|------|-------------|-------------------|
 | **teach** | teaches: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
 | Subject | 定義済みの属性。 | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
 | Object | 定義済みの属性。 | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
@@ -184,6 +226,18 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 | 用語 | 説明 | 補足コメント |
 |------|-------------|-------------------|
 | **plays At** | plays at: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| Subject | 定義済みの属性。 | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
+| Object | 定義済みの属性。 | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
+
+| 用語 | 説明 | 補足コメント |
+|------|-------------|-------------------|
+| **teaches At** | teaches at: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| Subject | 定義済みの属性。 | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
+| Object | 定義済みの属性。 | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
+
+| 用語 | 説明 | 補足コメント |
+|------|-------------|-------------------|
+| **is Spouse At Home of** | is a spouse at home of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
 | Subject | 定義済みの属性。 | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
 | Object | 定義済みの属性。 | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
 
@@ -243,15 +297,16 @@ _ƒ は計算列を示します。_
 | Sub Property of | 定義済みの属性。 | _The broader properties this one implies (RDFS subPropertyOf): when A has this link to B, the subproperty rule concludes that A has each of those to B. Several are separated by ', '._ |
 | Chain First | 定義済みの属性。 | _With ChainSecond, the property chain that concludes this property (OWL propertyChainAxiom): a ChainFirst link followed by a ChainSecond link._ |
 | Chain Second | 定義済みの属性。 | _The chain's second link. Set together with ChainFirst._ |
+| Chain From | 定義済みの属性。 | _With ChainFirst (and ChainSecond, or alone for a chain of one link), the class the chain is from: the chain holds only where the individual it begins at is a member of this class (OWL: the chain's first link is the class's own property of being itself, owl:hasSelf)._ |
 
 <details open>
 <summary>サンプルデータ</summary>
 
-| Table Name | Description | Is Meta Table | Is Tenant Scoped | Tenant Parent Field | Sort Order | Label | Sub Class of | Disjoint With | Is Carried | Is Out of Ontology | Badge | Is User Addable | Is Symmetric | Is Transitive | Pick Group | Inverse Wording | Lineage | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Value Formula | Is a Working | Inverse of | Sub Property of | Chain First | Chain Second |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Things | Every individual of the ontology (owl:Thing). A class's table lists the individuals that belong to it. | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| Person | The class Person: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 8 | Person | — | — | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| Building | The class Building: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 9 | Building | — | — | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Table Name | Description | Is Meta Table | Is Tenant Scoped | Tenant Parent Field | Sort Order | Label | Sub Class of | Disjoint With | Is Carried | Is Out of Ontology | Badge | Is User Addable | Is Symmetric | Is Transitive | Pick Group | Inverse Wording | Lineage | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Value Formula | Is a Working | Inverse of | Sub Property of | Chain First | Chain Second | Chain From |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Things | Every individual of the ontology (owl:Thing). A class's table lists the individuals that belong to it. | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Person | The class Person: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 8 | Person | — | — | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Building | The class Building: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 9 | Building | — | — | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 
 </details>
 
@@ -286,15 +341,16 @@ _ƒ は計算列を示します。_
 | Chain First | 定義済みの属性。 | _With ChainSecond, the property chain that concludes this property (OWL propertyChainAxiom): a ChainFirst link followed by a ChainSecond link._ |
 | Chain Second | 定義済みの属性。 | _The chain's second link. Set together with ChainFirst._ |
 | Disjoint With | 定義済みの属性。 | _Properties that never both hold between the same two things (OWL propertyDisjointWith). Several are separated by ', '._ |
+| Chain From | 定義済みの属性。 | _With ChainFirst (and ChainSecond, or alone for a chain of one link), the class the chain is from: the chain holds only where the individual it begins at is a member of this class (OWL: the chain's first link is the class's own property of being itself, owl:hasSelf)._ |
 
 <details open>
 <summary>サンプルデータ</summary>
 
-| Field Name | Field Type | Datatype | Is Primary Key | Description | Label | Is User Addable | Is Symmetric | Is Transitive | Is Out of Ontology | Is Carried | Pick Group | Inverse Wording | Lineage | Sort Order | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Value Formula | Is a Working | Inverse of | Sub Property of | Chain First | Chain Second | Disjoint With |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| ThingId | raw | string | true | Key of the thing; also its local name in the model namespace. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| Label | raw | string | false | The name the page shows. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| SortOrder | raw | integer | false | Position in the cast. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Field Name | Field Type | Datatype | Is Primary Key | Description | Label | Is User Addable | Is Symmetric | Is Transitive | Is Out of Ontology | Is Carried | Pick Group | Inverse Wording | Lineage | Sort Order | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Value Formula | Is a Working | Inverse of | Sub Property of | Chain First | Chain Second | Disjoint With | Chain From |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ThingId | raw | string | true | Key of the thing; also its local name in the model namespace. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Label | raw | string | false | The name the page shows. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| SortOrder | raw | integer | false | Position in the cast. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 
 </details>
 
@@ -305,6 +361,7 @@ _ƒ は計算列を示します。_
 - **building**は**thing**をちょうど 1 件参照します
 - **school**は**thing**をちょうど 1 件参照します
 - **student**は**thing**をちょうど 1 件参照します
+- **house**は**thing**をちょうど 1 件参照します
 - **teacher**は**thing**をちょうど 1 件参照します
 - **bandstand**は**thing**をちょうど 1 件参照します
 - **is parent of**は**person**をちょうど 1 件参照します
@@ -315,12 +372,20 @@ _ƒ は計算列を示します。_
 - **attend**は**student**をちょうど 1 件参照します
 - **attend**は**school**をちょうど 1 件参照します
 - **is grandparent of**は**thing**をちょうど 1 件参照します
-- **is ancestor of**は**thing**をちょうど 1 件参照します
+- **is ancestor of**は**person**をちょうど 1 件参照します
 - **is sibling of**は**person**をちょうど 1 件参照します
 - **is sibling of**は**thing**をちょうど 1 件参照します
+- **has home**は**person**をちょうど 1 件参照します
+- **has home**は**house**をちょうど 1 件参照します
+- **lives at**は**thing**をちょうど 1 件参照します
+- **lives at**は**house**をちょうど 1 件参照します
+- **makes home with**は**thing**をちょうど 1 件参照します
+- **is child at home of**は**thing**をちょうど 1 件参照します
 - **teach**は**thing**をちょうど 1 件参照します
 - **is classmate of**は**thing**をちょうど 1 件参照します
 - **plays at**は**thing**をちょうど 1 件参照します
+- **teaches at**は**thing**をちょうど 1 件参照します
+- **is spouse at home of**は**thing**をちょうど 1 件参照します
 - **ERB table**は**ERB table**を 1 件参照できます
 - **ERB table**は**portrait**を 1 件参照できます
 - **ERB field**は**ERB table**を 1 件参照できます
@@ -343,6 +408,8 @@ _運用ルールは、ビジネスが**義務付ける**こと、**禁止する*
 - schoolは 「Asserted」であるかどうかを記録し**なければなりません**。
 - studentは「thing」をちょうど 1 件参照し**なければなりません**。
 - studentは 「Asserted」であるかどうかを記録し**なければなりません**。
+- houseは「thing」をちょうど 1 件参照し**なければなりません**。
+- houseは 「Asserted」であるかどうかを記録し**なければなりません**。
 - teacherは「thing」をちょうど 1 件参照し**なければなりません**。
 - teacherは 「Asserted」であるかどうかを記録し**なければなりません**。
 - bandstandは「thing」をちょうど 1 件参照し**なければなりません**。
@@ -359,16 +426,28 @@ _運用ルールは、ビジネスが**義務付ける**こと、**禁止する*
 - attendは、objectとして「school」をちょうど 1 件参照し**なければなりません**。
 - is grandparent ofは、subjectとして「thing」をちょうど 1 件参照し**なければなりません**。
 - is grandparent ofは、objectとして「thing」をちょうど 1 件参照し**なければなりません**。
-- is ancestor ofは、subjectとして「thing」をちょうど 1 件参照し**なければなりません**。
-- is ancestor ofは、objectとして「thing」をちょうど 1 件参照し**なければなりません**。
+- is ancestor ofは、subjectとして「person」をちょうど 1 件参照し**なければなりません**。
+- is ancestor ofは、objectとして「person」をちょうど 1 件参照し**なければなりません**。
 - is sibling ofは、subjectとして「person」をちょうど 1 件参照し**なければなりません**。
 - is sibling ofは、objectとして「thing」をちょうど 1 件参照し**なければなりません**。
+- has homeは、subjectとして「person」をちょうど 1 件参照し**なければなりません**。
+- has homeは、objectとして「house」をちょうど 1 件参照し**なければなりません**。
+- lives atは、subjectとして「thing」をちょうど 1 件参照し**なければなりません**。
+- lives atは、objectとして「house」をちょうど 1 件参照し**なければなりません**。
+- makes home withは、subjectとして「thing」をちょうど 1 件参照し**なければなりません**。
+- makes home withは、objectとして「thing」をちょうど 1 件参照し**なければなりません**。
+- is child at home ofは、subjectとして「thing」をちょうど 1 件参照し**なければなりません**。
+- is child at home ofは、objectとして「thing」をちょうど 1 件参照し**なければなりません**。
 - teachは、subjectとして「thing」をちょうど 1 件参照し**なければなりません**。
 - teachは、objectとして「thing」をちょうど 1 件参照し**なければなりません**。
 - is classmate ofは、subjectとして「thing」をちょうど 1 件参照し**なければなりません**。
 - is classmate ofは、objectとして「thing」をちょうど 1 件参照し**なければなりません**。
 - plays atは、subjectとして「thing」をちょうど 1 件参照し**なければなりません**。
 - plays atは、objectとして「thing」をちょうど 1 件参照し**なければなりません**。
+- teaches atは、subjectとして「thing」をちょうど 1 件参照し**なければなりません**。
+- teaches atは、objectとして「thing」をちょうど 1 件参照し**なければなりません**。
+- is spouse at home ofは、subjectとして「thing」をちょうど 1 件参照し**なければなりません**。
+- is spouse at home ofは、objectとして「thing」をちょうど 1 件参照し**なければなりません**。
 - portraitは display name、page、image、およびsort order を持た**なければなりません**。
 
 ## 4 定義ルール

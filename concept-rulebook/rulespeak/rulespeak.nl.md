@@ -38,17 +38,16 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 | Thing | Een gedefinieerd attribuut. | _The individual's row in Things._ |
 | Is Asserted | Een gedefinieerd attribuut. | _True when a fact states it is a Person. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand._ |
 | has Favorite Color | Een gedefinieerd attribuut. | _has favorite color: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
-| has Address | Een gedefinieerd attribuut. | _has address: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
 | is Juggler | Een gedefinieerd attribuut. | _is juggler: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
 
 <details open>
 <summary>Voorbeeldgegevens</summary>
 
-| Is Asserted | has Favorite Color | has Address | is Juggler |
-|---|---|---|---|
-| false | — | 14 Old Mill Rd | — |
-| false | — | 12 Old Mill Rd | — |
-| false | — | 12 Old Mill Rd | — |
+| Is Asserted | has Favorite Color | is Juggler |
+|---|---|---|
+| false | — | — |
+| false | — | — |
+| false | — | — |
 
 </details>
 
@@ -89,6 +88,25 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 | false | 3 | — |
 | false | 3 | — |
 | false | 3 | — |
+
+</details>
+
+| Term | Beschrijving | Toelichting |
+|------|-------------|-------------------|
+| **House** | The class House: one row per individual that belongs to it. Its label and place are its ERBTables row. | — |
+| Thing | Een gedefinieerd attribuut. | _The individual's row in Things._ |
+| Is Asserted | Een gedefinieerd attribuut. | _True when a fact states it is a House. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand._ |
+| house Number | Een gedefinieerd attribuut. | _has house number: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
+| on Street | Een gedefinieerd attribuut. | _is on street: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
+
+<details open>
+<summary>Voorbeeldgegevens</summary>
+
+| Is Asserted | house Number | on Street |
+|---|---|---|
+| true | 14 | Old Mill Rd |
+| true | 12 | Old Mill Rd |
+| true | 16 | Old Mill Rd |
 
 </details>
 
@@ -172,6 +190,30 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 
 | Term | Beschrijving | Toelichting |
 |------|-------------|-------------------|
+| **has Home** | has home: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| Subject | Een gedefinieerd attribuut. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
+| Object | Een gedefinieerd attribuut. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
+
+| Term | Beschrijving | Toelichting |
+|------|-------------|-------------------|
+| **lives At** | lives at: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| Subject | Een gedefinieerd attribuut. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
+| Object | Een gedefinieerd attribuut. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
+
+| Term | Beschrijving | Toelichting |
+|------|-------------|-------------------|
+| **makes Home With** | makes their home with: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| Subject | Een gedefinieerd attribuut. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
+| Object | Een gedefinieerd attribuut. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
+
+| Term | Beschrijving | Toelichting |
+|------|-------------|-------------------|
+| **is Child At Home of** | is a child at home of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| Subject | Een gedefinieerd attribuut. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
+| Object | Een gedefinieerd attribuut. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
+
+| Term | Beschrijving | Toelichting |
+|------|-------------|-------------------|
 | **teach** | teaches: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
 | Subject | Een gedefinieerd attribuut. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
 | Object | Een gedefinieerd attribuut. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
@@ -185,6 +227,18 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 | Term | Beschrijving | Toelichting |
 |------|-------------|-------------------|
 | **plays At** | plays at: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| Subject | Een gedefinieerd attribuut. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
+| Object | Een gedefinieerd attribuut. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
+
+| Term | Beschrijving | Toelichting |
+|------|-------------|-------------------|
+| **teaches At** | teaches at: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| Subject | Een gedefinieerd attribuut. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
+| Object | Een gedefinieerd attribuut. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
+
+| Term | Beschrijving | Toelichting |
+|------|-------------|-------------------|
+| **is Spouse At Home of** | is a spouse at home of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
 | Subject | Een gedefinieerd attribuut. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
 | Object | Een gedefinieerd attribuut. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
 
@@ -244,15 +298,16 @@ _ƒ markeert een berekende kolom._
 | Sub Property of | Een gedefinieerd attribuut. | _The broader properties this one implies (RDFS subPropertyOf): when A has this link to B, the subproperty rule concludes that A has each of those to B. Several are separated by ', '._ |
 | Chain First | Een gedefinieerd attribuut. | _With ChainSecond, the property chain that concludes this property (OWL propertyChainAxiom): a ChainFirst link followed by a ChainSecond link._ |
 | Chain Second | Een gedefinieerd attribuut. | _The chain's second link. Set together with ChainFirst._ |
+| Chain From | Een gedefinieerd attribuut. | _With ChainFirst (and ChainSecond, or alone for a chain of one link), the class the chain is from: the chain holds only where the individual it begins at is a member of this class (OWL: the chain's first link is the class's own property of being itself, owl:hasSelf)._ |
 
 <details open>
 <summary>Voorbeeldgegevens</summary>
 
-| Table Name | Description | Is Meta Table | Is Tenant Scoped | Tenant Parent Field | Sort Order | Label | Sub Class of | Disjoint With | Is Carried | Is Out of Ontology | Badge | Is User Addable | Is Symmetric | Is Transitive | Pick Group | Inverse Wording | Lineage | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Value Formula | Is a Working | Inverse of | Sub Property of | Chain First | Chain Second |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Things | Every individual of the ontology (owl:Thing). A class's table lists the individuals that belong to it. | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| Person | The class Person: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 8 | Person | — | — | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| Building | The class Building: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 9 | Building | — | — | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Table Name | Description | Is Meta Table | Is Tenant Scoped | Tenant Parent Field | Sort Order | Label | Sub Class of | Disjoint With | Is Carried | Is Out of Ontology | Badge | Is User Addable | Is Symmetric | Is Transitive | Pick Group | Inverse Wording | Lineage | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Value Formula | Is a Working | Inverse of | Sub Property of | Chain First | Chain Second | Chain From |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Things | Every individual of the ontology (owl:Thing). A class's table lists the individuals that belong to it. | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Person | The class Person: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 8 | Person | — | — | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Building | The class Building: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 9 | Building | — | — | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 
 </details>
 
@@ -287,15 +342,16 @@ _ƒ markeert een berekende kolom._
 | Chain First | Een gedefinieerd attribuut. | _With ChainSecond, the property chain that concludes this property (OWL propertyChainAxiom): a ChainFirst link followed by a ChainSecond link._ |
 | Chain Second | Een gedefinieerd attribuut. | _The chain's second link. Set together with ChainFirst._ |
 | Disjoint With | Een gedefinieerd attribuut. | _Properties that never both hold between the same two things (OWL propertyDisjointWith). Several are separated by ', '._ |
+| Chain From | Een gedefinieerd attribuut. | _With ChainFirst (and ChainSecond, or alone for a chain of one link), the class the chain is from: the chain holds only where the individual it begins at is a member of this class (OWL: the chain's first link is the class's own property of being itself, owl:hasSelf)._ |
 
 <details open>
 <summary>Voorbeeldgegevens</summary>
 
-| Field Name | Field Type | Datatype | Is Primary Key | Description | Label | Is User Addable | Is Symmetric | Is Transitive | Is Out of Ontology | Is Carried | Pick Group | Inverse Wording | Lineage | Sort Order | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Value Formula | Is a Working | Inverse of | Sub Property of | Chain First | Chain Second | Disjoint With |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| ThingId | raw | string | true | Key of the thing; also its local name in the model namespace. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| Label | raw | string | false | The name the page shows. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| SortOrder | raw | integer | false | Position in the cast. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Field Name | Field Type | Datatype | Is Primary Key | Description | Label | Is User Addable | Is Symmetric | Is Transitive | Is Out of Ontology | Is Carried | Pick Group | Inverse Wording | Lineage | Sort Order | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Value Formula | Is a Working | Inverse of | Sub Property of | Chain First | Chain Second | Disjoint With | Chain From |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ThingId | raw | string | true | Key of the thing; also its local name in the model namespace. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Label | raw | string | false | The name the page shows. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| SortOrder | raw | integer | false | Position in the cast. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 
 </details>
 
@@ -306,6 +362,7 @@ _ƒ markeert een berekende kolom._
 - een **building** verwijst naar precies één **thing**
 - een **school** verwijst naar precies één **thing**
 - een **student** verwijst naar precies één **thing**
+- een **house** verwijst naar precies één **thing**
 - een **teacher** verwijst naar precies één **thing**
 - een **bandstand** verwijst naar precies één **thing**
 - een **is parent of** verwijst naar precies één **person**
@@ -316,12 +373,20 @@ _ƒ markeert een berekende kolom._
 - een **attend** verwijst naar precies één **student**
 - een **attend** verwijst naar precies één **school**
 - een **is grandparent of** verwijst naar precies één **thing**
-- een **is ancestor of** verwijst naar precies één **thing**
+- een **is ancestor of** verwijst naar precies één **person**
 - een **is sibling of** verwijst naar precies één **person**
 - een **is sibling of** verwijst naar precies één **thing**
+- een **has home** verwijst naar precies één **person**
+- een **has home** verwijst naar precies één **house**
+- een **lives at** verwijst naar precies één **thing**
+- een **lives at** verwijst naar precies één **house**
+- een **makes home with** verwijst naar precies één **thing**
+- een **is child at home of** verwijst naar precies één **thing**
 - een **teach** verwijst naar precies één **thing**
 - een **is classmate of** verwijst naar precies één **thing**
 - een **plays at** verwijst naar precies één **thing**
+- een **teaches at** verwijst naar precies één **thing**
+- een **is spouse at home of** verwijst naar precies één **thing**
 - een **ERB table** kan naar één **ERB table** verwijzen
 - een **ERB table** kan naar één **portrait** verwijzen
 - een **ERB field** kan naar één **ERB table** verwijzen
@@ -344,6 +409,8 @@ boolean die het regelboek al berekent (verwezen als DR-N in de definitieregels).
 - Een school **moet** vastleggen of het is asserted.
 - Een student **moet** naar precies één thing verwijzen.
 - Een student **moet** vastleggen of het is asserted.
+- Een house **moet** naar precies één thing verwijzen.
+- Een house **moet** vastleggen of het is asserted.
 - Een teacher **moet** naar precies één thing verwijzen.
 - Een teacher **moet** vastleggen of het is asserted.
 - Een bandstand **moet** naar precies één thing verwijzen.
@@ -360,16 +427,28 @@ boolean die het regelboek al berekent (verwezen als DR-N in de definitieregels).
 - Een attend **moet** naar precies één school verwijzen als zijn object.
 - Een is grandparent of **moet** naar precies één thing verwijzen als zijn subject.
 - Een is grandparent of **moet** naar precies één thing verwijzen als zijn object.
-- Een is ancestor of **moet** naar precies één thing verwijzen als zijn subject.
-- Een is ancestor of **moet** naar precies één thing verwijzen als zijn object.
+- Een is ancestor of **moet** naar precies één person verwijzen als zijn subject.
+- Een is ancestor of **moet** naar precies één person verwijzen als zijn object.
 - Een is sibling of **moet** naar precies één person verwijzen als zijn subject.
 - Een is sibling of **moet** naar precies één thing verwijzen als zijn object.
+- Een has home **moet** naar precies één person verwijzen als zijn subject.
+- Een has home **moet** naar precies één house verwijzen als zijn object.
+- Een lives at **moet** naar precies één thing verwijzen als zijn subject.
+- Een lives at **moet** naar precies één house verwijzen als zijn object.
+- Een makes home with **moet** naar precies één thing verwijzen als zijn subject.
+- Een makes home with **moet** naar precies één thing verwijzen als zijn object.
+- Een is child at home of **moet** naar precies één thing verwijzen als zijn subject.
+- Een is child at home of **moet** naar precies één thing verwijzen als zijn object.
 - Een teach **moet** naar precies één thing verwijzen als zijn subject.
 - Een teach **moet** naar precies één thing verwijzen als zijn object.
 - Een is classmate of **moet** naar precies één thing verwijzen als zijn subject.
 - Een is classmate of **moet** naar precies één thing verwijzen als zijn object.
 - Een plays at **moet** naar precies één thing verwijzen als zijn subject.
 - Een plays at **moet** naar precies één thing verwijzen als zijn object.
+- Een teaches at **moet** naar precies één thing verwijzen als zijn subject.
+- Een teaches at **moet** naar precies één thing verwijzen als zijn object.
+- Een is spouse at home of **moet** naar precies één thing verwijzen als zijn subject.
+- Een is spouse at home of **moet** naar precies één thing verwijzen als zijn object.
 - Een portrait **moet** een display name; een page; een image; en een sort order hebben.
 
 ## 4 Definitieregels

@@ -60,6 +60,11 @@ effortless-open-worlds-with-a-rulebook-underneath:ERBReasoningGaps a owl:Class ;
 effortless-open-worlds-with-a-rulebook-underneath:ERBTables a owl:Class ;
     rdfs:label "ERBTables" .
 
+# === Class: HasHomeLinks ===
+effortless-open-worlds-with-a-rulebook-underneath:HasHomeLinks a owl:Class ;
+    rdfs:label "HasHomeLinks" ;
+    rdfs:comment "hasHome: one row per pair it links." .
+
 # === Class: Individuals ===
 effortless-open-worlds-with-a-rulebook-underneath:Individuals a owl:Class ;
     rdfs:label "Individuals" ;
@@ -69,6 +74,16 @@ effortless-open-worlds-with-a-rulebook-underneath:Individuals a owl:Class ;
 effortless-open-worlds-with-a-rulebook-underneath:IsAncestorOfLinks a owl:Class ;
     rdfs:label "IsAncestorOfLinks" ;
     rdfs:comment "isAncestorOf: one row per pair it links." .
+
+# === Class: IsChildAtHomeOfLinks ===
+effortless-open-worlds-with-a-rulebook-underneath:IsChildAtHomeOfLinks a owl:Class ;
+    rdfs:label "IsChildAtHomeOfLinks" ;
+    rdfs:comment "isChildAtHomeOf: one row per pair it links." .
+
+# === Class: IsChildAtHomeOfPaths ===
+effortless-open-worlds-with-a-rulebook-underneath:IsChildAtHomeOfPaths a owl:Class ;
+    rdfs:label "IsChildAtHomeOfPaths" ;
+    rdfs:comment "isChildAtHomeOf: every row that makes isChildOf true. A path holds when it does and it begins at a ChildAtHome." .
 
 # === Class: IsClassmateOfLinks ===
 effortless-open-worlds-with-a-rulebook-underneath:IsClassmateOfLinks a owl:Class ;
@@ -100,10 +115,35 @@ effortless-open-worlds-with-a-rulebook-underneath:IsSiblingOfLinks a owl:Class ;
     rdfs:label "IsSiblingOfLinks" ;
     rdfs:comment "isSiblingOf: one row per pair it links." .
 
+# === Class: IsSpouseAtHomeOfLinks ===
+effortless-open-worlds-with-a-rulebook-underneath:IsSpouseAtHomeOfLinks a owl:Class ;
+    rdfs:label "IsSpouseAtHomeOfLinks" ;
+    rdfs:comment "isSpouseAtHomeOf: one row per pair it links." .
+
+# === Class: IsSpouseAtHomeOfPaths ===
+effortless-open-worlds-with-a-rulebook-underneath:IsSpouseAtHomeOfPaths a owl:Class ;
+    rdfs:label "IsSpouseAtHomeOfPaths" ;
+    rdfs:comment "isSpouseAtHomeOf: every row that makes isSpouseOf true. A path holds when it does and it begins at a HasNoHomeStated." .
+
 # === Class: IsSpouseOfLinks ===
 effortless-open-worlds-with-a-rulebook-underneath:IsSpouseOfLinks a owl:Class ;
     rdfs:label "IsSpouseOfLinks" ;
     rdfs:comment "isSpouseOf: one row per pair it links." .
+
+# === Class: LivesAtLinks ===
+effortless-open-worlds-with-a-rulebook-underneath:LivesAtLinks a owl:Class ;
+    rdfs:label "LivesAtLinks" ;
+    rdfs:comment "livesAt: one row per pair it links." .
+
+# === Class: LivesAtPaths ===
+effortless-open-worlds-with-a-rulebook-underneath:LivesAtPaths a owl:Class ;
+    rdfs:label "LivesAtPaths" ;
+    rdfs:comment "livesAt: every pair of rows that meet, a makesHomeWith fact then a hasHome fact. A path holds when both do." .
+
+# === Class: MakesHomeWithLinks ===
+effortless-open-worlds-with-a-rulebook-underneath:MakesHomeWithLinks a owl:Class ;
+    rdfs:label "MakesHomeWithLinks" ;
+    rdfs:comment "makesHomeWith: one row per pair it links." .
 
 # === Class: PlaysAtLinks ===
 effortless-open-worlds-with-a-rulebook-underneath:PlaysAtLinks a owl:Class ;
@@ -114,6 +154,16 @@ effortless-open-worlds-with-a-rulebook-underneath:PlaysAtLinks a owl:Class ;
 effortless-open-worlds-with-a-rulebook-underneath:Reasoning a owl:Class ;
     rdfs:label "Reasoning" ;
     rdfs:comment "Which rules are switched on. One row; every table reads its switches from it." .
+
+# === Class: TeachesAtLinks ===
+effortless-open-worlds-with-a-rulebook-underneath:TeachesAtLinks a owl:Class ;
+    rdfs:label "TeachesAtLinks" ;
+    rdfs:comment "teachesAt: one row per pair it links." .
+
+# === Class: TeachesAtPaths ===
+effortless-open-worlds-with-a-rulebook-underneath:TeachesAtPaths a owl:Class ;
+    rdfs:label "TeachesAtPaths" ;
+    rdfs:comment "teachesAt: every pair of rows that meet, a teaches fact then a attends fact. A path holds when both do." .
 
 # === Class: TeachesLinks ===
 effortless-open-worlds-with-a-rulebook-underneath:TeachesLinks a owl:Class ;
@@ -241,6 +291,11 @@ effortless-open-worlds-with-a-rulebook-underneath:buildingMemberCount a owl:Data
     rdfs:label "BuildingMemberCount" ;
     rdfs:comment "How many individuals are a Building: stated, concluded or by its definition." .
 
+effortless-open-worlds-with-a-rulebook-underneath:chainFrom a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:ERBTables ;
+    rdfs:range xsd:string ;
+    rdfs:label "ChainFrom" .
+
 effortless-open-worlds-with-a-rulebook-underneath:chainIsOn a owl:DatatypeProperty ;
     rdfs:range xsd:boolean ;
     rdfs:label "ChainIsOn" .
@@ -249,6 +304,16 @@ effortless-open-worlds-with-a-rulebook-underneath:chainOf a owl:DatatypeProperty
     rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:ERBTables ;
     rdfs:range xsd:string ;
     rdfs:label "ChainOf" .
+
+effortless-open-worlds-with-a-rulebook-underneath:childAtHomeClassIsIn a owl:DatatypeProperty ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "ChildAtHomeClassIsIn" .
+
+effortless-open-worlds-with-a-rulebook-underneath:childAtHomeMemberCount a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:Reasoning ;
+    rdfs:range xsd:integer ;
+    rdfs:label "ChildAtHomeMemberCount" ;
+    rdfs:comment "How many individuals are a ChildAtHome: stated, concluded or by its definition." .
 
 effortless-open-worlds-with-a-rulebook-underneath:classDefinitionId a owl:DatatypeProperty ;
     rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:ClassDefinitions ;
@@ -309,10 +374,8 @@ effortless-open-worlds-with-a-rulebook-underneath:conclusionCount a owl:Datatype
     rdfs:label "ConclusionCount" .
 
 effortless-open-worlds-with-a-rulebook-underneath:contradictionCount a owl:DatatypeProperty ;
-    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:IsParentOfLinks ;
     rdfs:range xsd:integer ;
-    rdfs:label "ContradictionCount" ;
-    rdfs:comment "How many contradictions this row shows." .
+    rdfs:label "ContradictionCount" .
 
 effortless-open-worlds-with-a-rulebook-underneath:countOfConclusions a owl:DatatypeProperty ;
     rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:Reasoning ;
@@ -429,12 +492,6 @@ effortless-open-worlds-with-a-rulebook-underneath:flagField a owl:DatatypeProper
     rdfs:label "FlagField" ;
     rdfs:comment "The yes/no field that is TRUE on a row where the check fails." .
 
-effortless-open-worlds-with-a-rulebook-underneath:hasAddress a owl:DatatypeProperty ;
-    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:Individuals ;
-    rdfs:range xsd:string ;
-    rdfs:label "HasAddress" ;
-    rdfs:comment "hasAddress." .
-
 effortless-open-worlds-with-a-rulebook-underneath:hasFavoriteColor a owl:DatatypeProperty ;
     rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:Individuals ;
     rdfs:range xsd:string ;
@@ -447,6 +504,73 @@ effortless-open-worlds-with-a-rulebook-underneath:hasGradeLevel a owl:DatatypePr
     rdfs:label "HasGradeLevel" ;
     rdfs:comment "hasGradeLevel." .
 
+effortless-open-worlds-with-a-rulebook-underneath:hasHomeAsObjectCount a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:Individuals ;
+    rdfs:range xsd:integer ;
+    rdfs:label "HasHomeAsObjectCount" ;
+    rdfs:comment "How many hasHome facts hold with this individual as their object." .
+
+effortless-open-worlds-with-a-rulebook-underneath:hasHomeAsSubjectCount a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:Individuals ;
+    rdfs:range xsd:integer ;
+    rdfs:label "HasHomeAsSubjectCount" ;
+    rdfs:comment "How many hasHome facts hold with this individual as their subject." .
+
+effortless-open-worlds-with-a-rulebook-underneath:hasHomeHolds a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:HasHomeLinks ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "HasHomeHolds" ;
+    rdfs:comment "TRUE when this row states hasHome from Subject to Object." .
+
+effortless-open-worlds-with-a-rulebook-underneath:hasHomeIsConcluded a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:HasHomeLinks ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "HasHomeIsConcluded" ;
+    rdfs:comment "TRUE when hasHome holds on this row and nobody stated it: a conclusion." .
+
+effortless-open-worlds-with-a-rulebook-underneath:hasHomeIsIn a owl:DatatypeProperty ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "HasHomeIsIn" .
+
+effortless-open-worlds-with-a-rulebook-underneath:hasHomeIsStatedAndIn a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:HasHomeLinks ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "HasHomeIsStatedAndIn" ;
+    rdfs:comment "TRUE when this row states hasHome and hasHome is part of the ontology." .
+
+effortless-open-worlds-with-a-rulebook-underneath:hasHomeLinksConclusionCount a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:Reasoning ;
+    rdfs:range xsd:integer ;
+    rdfs:label "HasHomeLinksConclusionCount" ;
+    rdfs:comment "How many conclusions are counted on this row, over every row of HasHomeLinks." .
+
+effortless-open-worlds-with-a-rulebook-underneath:hasHomeLinksId a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:HasHomeLinks ;
+    rdfs:range xsd:string ;
+    rdfs:label "HasHomeLinksId" .
+
+effortless-open-worlds-with-a-rulebook-underneath:hasHomeLinksStatedCount a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:Reasoning ;
+    rdfs:range xsd:integer ;
+    rdfs:label "HasHomeLinksStatedCount" ;
+    rdfs:comment "How many facts this row states, over every row of HasHomeLinks." .
+
+effortless-open-worlds-with-a-rulebook-underneath:hasNoHomeStatedClassIsIn a owl:DatatypeProperty ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "HasNoHomeStatedClassIsIn" .
+
+effortless-open-worlds-with-a-rulebook-underneath:hasNoHomeStatedCount a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:Individuals ;
+    rdfs:range xsd:integer ;
+    rdfs:label "HasNoHomeStatedCount" ;
+    rdfs:comment "How many hasHome facts of it hold: what HasNoHomeStated is defined by." .
+
+effortless-open-worlds-with-a-rulebook-underneath:hasNoHomeStatedMemberCount a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:Reasoning ;
+    rdfs:range xsd:integer ;
+    rdfs:label "HasNoHomeStatedMemberCount" ;
+    rdfs:comment "How many individuals are a HasNoHomeStated: stated, concluded or by its definition." .
+
 effortless-open-worlds-with-a-rulebook-underneath:hasRole a owl:DatatypeProperty ;
     rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:Individuals ;
     rdfs:range xsd:string ;
@@ -458,22 +582,34 @@ effortless-open-worlds-with-a-rulebook-underneath:hasValue a owl:DatatypePropert
     rdfs:label "HasValue" .
 
 effortless-open-worlds-with-a-rulebook-underneath:holds a owl:DatatypeProperty ;
-    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:IsGrandparentOfPaths ;
     rdfs:range xsd:boolean ;
-    rdfs:label "Holds" ;
-    rdfs:comment "TRUE when this path makes isGrandparentOf true from PathStart to PathEnd: both facts hold and the Property chain rule is on." .
+    rdfs:label "Holds" .
 
 effortless-open-worlds-with-a-rulebook-underneath:holdsDirectly a owl:DatatypeProperty ;
-    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:IsAncestorOfLinks ;
     rdfs:range xsd:boolean ;
-    rdfs:label "HoldsDirectly" ;
-    rdfs:comment "TRUE when isAncestorOf holds between this row's two ends without the Transitive rule: stated, or concluded by the other rules. These are the links the closure runs over." .
+    rdfs:label "HoldsDirectly" .
 
 effortless-open-worlds-with-a-rulebook-underneath:holdsField a owl:DatatypeProperty ;
     rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:ERBFactSources ;
     rdfs:range xsd:string ;
     rdfs:label "HoldsField" ;
     rdfs:comment "The yes/no field that is TRUE on a row that makes the fact true." .
+
+effortless-open-worlds-with-a-rulebook-underneath:houseClassIsIn a owl:DatatypeProperty ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "HouseClassIsIn" .
+
+effortless-open-worlds-with-a-rulebook-underneath:houseMemberCount a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:Reasoning ;
+    rdfs:range xsd:integer ;
+    rdfs:label "HouseMemberCount" ;
+    rdfs:comment "How many individuals are a House: stated, concluded or by its definition." .
+
+effortless-open-worlds-with-a-rulebook-underneath:houseNumber a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:Individuals ;
+    rdfs:range xsd:integer ;
+    rdfs:label "HouseNumber" ;
+    rdfs:comment "houseNumber." .
 
 effortless-open-worlds-with-a-rulebook-underneath:individualId a owl:DatatypeProperty ;
     rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:Individuals ;
@@ -486,6 +622,12 @@ effortless-open-worlds-with-a-rulebook-underneath:individualsConclusionCount a o
     rdfs:range xsd:integer ;
     rdfs:label "IndividualsConclusionCount" ;
     rdfs:comment "How many conclusions are counted on this row, over every row of Individuals." .
+
+effortless-open-worlds-with-a-rulebook-underneath:individualsContradictionCount a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:Reasoning ;
+    rdfs:range xsd:integer ;
+    rdfs:label "IndividualsContradictionCount" ;
+    rdfs:comment "How many contradictions this row shows, over every row of Individuals." .
 
 effortless-open-worlds-with-a-rulebook-underneath:individualsStatedCount a owl:DatatypeProperty ;
     rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:Reasoning ;
@@ -519,6 +661,18 @@ effortless-open-worlds-with-a-rulebook-underneath:inverseStatedField a owl:Datat
 # effortless-open-worlds-with-a-rulebook-underneath:isAncestorOf holds the edges whose transitive closure the rulebook counts
 effortless-open-worlds-with-a-rulebook-underneath:isAncestorOf a owl:ObjectProperty , owl:TransitiveProperty ;
     rdfs:label "IsAncestorOf" .
+
+effortless-open-worlds-with-a-rulebook-underneath:isAncestorOfAsObjectCount a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:Individuals ;
+    rdfs:range xsd:integer ;
+    rdfs:label "IsAncestorOfAsObjectCount" ;
+    rdfs:comment "How many isAncestorOf facts hold with this individual as their object." .
+
+effortless-open-worlds-with-a-rulebook-underneath:isAncestorOfAsSubjectCount a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:Individuals ;
+    rdfs:range xsd:integer ;
+    rdfs:label "IsAncestorOfAsSubjectCount" ;
+    rdfs:comment "How many isAncestorOf facts hold with this individual as their subject." .
 
 effortless-open-worlds-with-a-rulebook-underneath:isAncestorOfFromIsParentOfLinksCount a owl:DatatypeProperty ;
     rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:IsAncestorOfLinks ;
@@ -620,6 +774,85 @@ effortless-open-worlds-with-a-rulebook-underneath:isBuildingConcluded a owl:Data
     rdfs:range xsd:boolean ;
     rdfs:label "IsBuildingConcluded" ;
     rdfs:comment "TRUE when this individual is a Building and nobody stated it: a conclusion." .
+
+effortless-open-worlds-with-a-rulebook-underneath:isChildAtHome a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:Individuals ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "IsChildAtHome" ;
+    rdfs:comment "TRUE when this individual is a ChildAtHome: stated, concluded, or by its definition." .
+
+effortless-open-worlds-with-a-rulebook-underneath:isChildAtHomeByDefinition a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:Individuals ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "IsChildAtHomeByDefinition" ;
+    rdfs:comment "TRUE when this individual is what ChildAtHome is defined as." .
+
+effortless-open-worlds-with-a-rulebook-underneath:isChildAtHomeConcluded a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:Individuals ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "IsChildAtHomeConcluded" ;
+    rdfs:comment "TRUE when this individual is a ChildAtHome and nobody stated it: a conclusion." .
+
+effortless-open-worlds-with-a-rulebook-underneath:isChildAtHomeItself a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:Individuals ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "IsChildAtHomeItself" ;
+    rdfs:comment "TRUE when this individual is a ChildAtHome without its definition: stated, or concluded by the other rules." .
+
+effortless-open-worlds-with-a-rulebook-underneath:isChildAtHomeOfFromIsChildAtHomeOfPathsCount a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:IsChildAtHomeOfLinks ;
+    rdfs:range xsd:integer ;
+    rdfs:label "IsChildAtHomeOfFromIsChildAtHomeOfPathsCount" ;
+    rdfs:comment "How many rows of IsChildAtHomeOfPaths make isChildAtHomeOf true between this row's two ends." .
+
+effortless-open-worlds-with-a-rulebook-underneath:isChildAtHomeOfHolds a owl:DatatypeProperty ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "IsChildAtHomeOfHolds" .
+
+effortless-open-worlds-with-a-rulebook-underneath:isChildAtHomeOfIsConcluded a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:IsChildAtHomeOfLinks ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "IsChildAtHomeOfIsConcluded" ;
+    rdfs:comment "TRUE when isChildAtHomeOf holds on this row and nobody stated it: a conclusion." .
+
+effortless-open-worlds-with-a-rulebook-underneath:isChildAtHomeOfIsIn a owl:DatatypeProperty ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "IsChildAtHomeOfIsIn" .
+
+effortless-open-worlds-with-a-rulebook-underneath:isChildAtHomeOfIsStatedAndIn a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:IsChildAtHomeOfLinks ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "IsChildAtHomeOfIsStatedAndIn" ;
+    rdfs:comment "TRUE when this row states isChildAtHomeOf and isChildAtHomeOf is part of the ontology." .
+
+effortless-open-worlds-with-a-rulebook-underneath:isChildAtHomeOfLinksConclusionCount a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:Reasoning ;
+    rdfs:range xsd:integer ;
+    rdfs:label "IsChildAtHomeOfLinksConclusionCount" ;
+    rdfs:comment "How many conclusions are counted on this row, over every row of IsChildAtHomeOfLinks." .
+
+effortless-open-worlds-with-a-rulebook-underneath:isChildAtHomeOfLinksId a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:IsChildAtHomeOfLinks ;
+    rdfs:range xsd:string ;
+    rdfs:label "IsChildAtHomeOfLinksId" .
+
+effortless-open-worlds-with-a-rulebook-underneath:isChildAtHomeOfLinksStatedCount a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:Reasoning ;
+    rdfs:range xsd:integer ;
+    rdfs:label "IsChildAtHomeOfLinksStatedCount" ;
+    rdfs:comment "How many facts this row states, over every row of IsChildAtHomeOfLinks." .
+
+effortless-open-worlds-with-a-rulebook-underneath:isChildAtHomeOfPathsId a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:IsChildAtHomeOfPaths ;
+    rdfs:range xsd:string ;
+    rdfs:label "IsChildAtHomeOfPathsId" ;
+    rdfs:comment "One way isChildAtHomeOf could follow: a row that makes isChildOf true, from a ChildAtHome." .
+
+effortless-open-worlds-with-a-rulebook-underneath:isChildAtHomeOfStatedHere a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:IsChildAtHomeOfLinks ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "IsChildAtHomeOfStatedHere" ;
+    rdfs:comment "TRUE when this row states isChildAtHomeOf from Subject to Object." .
 
 effortless-open-worlds-with-a-rulebook-underneath:isChildOfHoldsReversed a owl:DatatypeProperty ;
     rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:IsParentOfLinks ;
@@ -846,6 +1079,60 @@ effortless-open-worlds-with-a-rulebook-underneath:isGrandparentOfStatedHere a ow
     rdfs:label "IsGrandparentOfStatedHere" ;
     rdfs:comment "TRUE when this row states isGrandparentOf from Subject to Object." .
 
+effortless-open-worlds-with-a-rulebook-underneath:isHasNoHomeStated a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:Individuals ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "IsHasNoHomeStated" ;
+    rdfs:comment "TRUE when this individual is a HasNoHomeStated: stated, concluded, or by its definition." .
+
+effortless-open-worlds-with-a-rulebook-underneath:isHasNoHomeStatedByDefinition a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:Individuals ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "IsHasNoHomeStatedByDefinition" ;
+    rdfs:comment "TRUE when this individual is what HasNoHomeStated is defined as (closed world: counted over the facts in hand)." .
+
+effortless-open-worlds-with-a-rulebook-underneath:isHasNoHomeStatedBySubclass a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:Individuals ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "IsHasNoHomeStatedBySubclass" ;
+    rdfs:comment "TRUE when this individual is of a class that is a kind of HasNoHomeStated, and the Subclass rule is on." .
+
+effortless-open-worlds-with-a-rulebook-underneath:isHasNoHomeStatedConcluded a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:Individuals ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "IsHasNoHomeStatedConcluded" ;
+    rdfs:comment "TRUE when this individual is a HasNoHomeStated and nobody stated it: a conclusion." .
+
+effortless-open-worlds-with-a-rulebook-underneath:isHasNoHomeStatedItself a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:Individuals ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "IsHasNoHomeStatedItself" ;
+    rdfs:comment "TRUE when this individual is a HasNoHomeStated without its definition: stated, or concluded by the other rules." .
+
+effortless-open-worlds-with-a-rulebook-underneath:isHouse a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:Individuals ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "IsHouse" ;
+    rdfs:comment "TRUE when this individual is a House: stated, or concluded." .
+
+effortless-open-worlds-with-a-rulebook-underneath:isHouseAndPerson a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:Individuals ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "IsHouseAndPerson" ;
+    rdfs:comment "TRUE when this individual is a House and a Person, which are disjoint, and the Disjoint rule is on: a contradiction." .
+
+effortless-open-worlds-with-a-rulebook-underneath:isHouseByDomain a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:Individuals ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "IsHouseByDomain" ;
+    rdfs:comment "TRUE when a property whose domain or range is House is said of, or links to, this individual, and the Domain and range rule is on." .
+
+effortless-open-worlds-with-a-rulebook-underneath:isHouseConcluded a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:Individuals ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "IsHouseConcluded" ;
+    rdfs:comment "TRUE when this individual is a House and nobody stated it: a conclusion." .
+
 effortless-open-worlds-with-a-rulebook-underneath:isIrreflexive a owl:DatatypeProperty ;
     rdfs:range xsd:boolean ;
     rdfs:label "IsIrreflexive" .
@@ -855,6 +1142,36 @@ effortless-open-worlds-with-a-rulebook-underneath:isJuggler a owl:DatatypeProper
     rdfs:range xsd:boolean ;
     rdfs:label "IsJuggler" ;
     rdfs:comment "isJuggler." .
+
+effortless-open-worlds-with-a-rulebook-underneath:isJuggles a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:Individuals ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "IsJuggles" ;
+    rdfs:comment "TRUE when this individual is what Juggles is defined as." .
+
+effortless-open-worlds-with-a-rulebook-underneath:isNotAParent a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:Individuals ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "IsNotAParent" ;
+    rdfs:comment "TRUE when this individual is a NotAParent: stated, concluded, or by its definition." .
+
+effortless-open-worlds-with-a-rulebook-underneath:isNotAParentByDefinition a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:Individuals ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "IsNotAParentByDefinition" ;
+    rdfs:comment "TRUE when this individual is what NotAParent is defined as (closed world: counted over the facts in hand)." .
+
+effortless-open-worlds-with-a-rulebook-underneath:isNotAParentBySubclass a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:Individuals ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "IsNotAParentBySubclass" ;
+    rdfs:comment "TRUE when this individual is of a class that is a kind of NotAParent, and the Subclass rule is on." .
+
+effortless-open-worlds-with-a-rulebook-underneath:isNotAParentItself a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:Individuals ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "IsNotAParentItself" ;
+    rdfs:comment "TRUE when this individual is a NotAParent without its definition: stated, or concluded by the other rules." .
 
 effortless-open-worlds-with-a-rulebook-underneath:isParentOfAsObjectCount a owl:DatatypeProperty ;
     rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:Individuals ;
@@ -1030,6 +1347,61 @@ effortless-open-worlds-with-a-rulebook-underneath:isSiblingOfStatedHere a owl:Da
     rdfs:label "IsSiblingOfStatedHere" ;
     rdfs:comment "TRUE when this row states isSiblingOf from Subject to Object." .
 
+effortless-open-worlds-with-a-rulebook-underneath:isSpouseAtHomeOfFromIsSpouseAtHomeOfPathsCount a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:IsSpouseAtHomeOfLinks ;
+    rdfs:range xsd:integer ;
+    rdfs:label "IsSpouseAtHomeOfFromIsSpouseAtHomeOfPathsCount" ;
+    rdfs:comment "How many rows of IsSpouseAtHomeOfPaths make isSpouseAtHomeOf true between this row's two ends." .
+
+effortless-open-worlds-with-a-rulebook-underneath:isSpouseAtHomeOfHolds a owl:DatatypeProperty ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "IsSpouseAtHomeOfHolds" .
+
+effortless-open-worlds-with-a-rulebook-underneath:isSpouseAtHomeOfIsConcluded a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:IsSpouseAtHomeOfLinks ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "IsSpouseAtHomeOfIsConcluded" ;
+    rdfs:comment "TRUE when isSpouseAtHomeOf holds on this row and nobody stated it: a conclusion." .
+
+effortless-open-worlds-with-a-rulebook-underneath:isSpouseAtHomeOfIsIn a owl:DatatypeProperty ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "IsSpouseAtHomeOfIsIn" .
+
+effortless-open-worlds-with-a-rulebook-underneath:isSpouseAtHomeOfIsStatedAndIn a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:IsSpouseAtHomeOfLinks ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "IsSpouseAtHomeOfIsStatedAndIn" ;
+    rdfs:comment "TRUE when this row states isSpouseAtHomeOf and isSpouseAtHomeOf is part of the ontology." .
+
+effortless-open-worlds-with-a-rulebook-underneath:isSpouseAtHomeOfLinksConclusionCount a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:Reasoning ;
+    rdfs:range xsd:integer ;
+    rdfs:label "IsSpouseAtHomeOfLinksConclusionCount" ;
+    rdfs:comment "How many conclusions are counted on this row, over every row of IsSpouseAtHomeOfLinks." .
+
+effortless-open-worlds-with-a-rulebook-underneath:isSpouseAtHomeOfLinksId a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:IsSpouseAtHomeOfLinks ;
+    rdfs:range xsd:string ;
+    rdfs:label "IsSpouseAtHomeOfLinksId" .
+
+effortless-open-worlds-with-a-rulebook-underneath:isSpouseAtHomeOfLinksStatedCount a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:Reasoning ;
+    rdfs:range xsd:integer ;
+    rdfs:label "IsSpouseAtHomeOfLinksStatedCount" ;
+    rdfs:comment "How many facts this row states, over every row of IsSpouseAtHomeOfLinks." .
+
+effortless-open-worlds-with-a-rulebook-underneath:isSpouseAtHomeOfPathsId a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:IsSpouseAtHomeOfPaths ;
+    rdfs:range xsd:string ;
+    rdfs:label "IsSpouseAtHomeOfPathsId" ;
+    rdfs:comment "One way isSpouseAtHomeOf could follow: a row that makes isSpouseOf true, from a HasNoHomeStated." .
+
+effortless-open-worlds-with-a-rulebook-underneath:isSpouseAtHomeOfStatedHere a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:IsSpouseAtHomeOfLinks ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "IsSpouseAtHomeOfStatedHere" ;
+    rdfs:comment "TRUE when this row states isSpouseAtHomeOf from Subject to Object." .
+
 effortless-open-worlds-with-a-rulebook-underneath:isSpouseOfAsSubjectCount a owl:DatatypeProperty ;
     rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:Individuals ;
     rdfs:range xsd:integer ;
@@ -1126,6 +1498,42 @@ effortless-open-worlds-with-a-rulebook-underneath:isStatedBuildingAndIn a owl:Da
     rdfs:label "IsStatedBuildingAndIn" ;
     rdfs:comment "TRUE when this individual is stated to be a Building and Building is part of the ontology." .
 
+effortless-open-worlds-with-a-rulebook-underneath:isStatedChildAtHome a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:Individuals ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "IsStatedChildAtHome" ;
+    rdfs:comment "Stated to be a ChildAtHome (rdf:type)." .
+
+effortless-open-worlds-with-a-rulebook-underneath:isStatedChildAtHomeAndIn a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:Individuals ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "IsStatedChildAtHomeAndIn" ;
+    rdfs:comment "TRUE when this individual is stated to be a ChildAtHome and ChildAtHome is part of the ontology." .
+
+effortless-open-worlds-with-a-rulebook-underneath:isStatedHasNoHomeStated a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:Individuals ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "IsStatedHasNoHomeStated" ;
+    rdfs:comment "Stated to be a HasNoHomeStated (rdf:type)." .
+
+effortless-open-worlds-with-a-rulebook-underneath:isStatedHasNoHomeStatedAndIn a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:Individuals ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "IsStatedHasNoHomeStatedAndIn" ;
+    rdfs:comment "TRUE when this individual is stated to be a HasNoHomeStated and HasNoHomeStated is part of the ontology." .
+
+effortless-open-worlds-with-a-rulebook-underneath:isStatedHouse a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:Individuals ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "IsStatedHouse" ;
+    rdfs:comment "Stated to be a House (rdf:type)." .
+
+effortless-open-worlds-with-a-rulebook-underneath:isStatedHouseAndIn a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:Individuals ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "IsStatedHouseAndIn" ;
+    rdfs:comment "TRUE when this individual is stated to be a House and House is part of the ontology." .
+
 effortless-open-worlds-with-a-rulebook-underneath:isStatedPerson a owl:DatatypeProperty ;
     rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:Individuals ;
     rdfs:range xsd:boolean ;
@@ -1212,6 +1620,16 @@ effortless-open-worlds-with-a-rulebook-underneath:isTransitive a owl:DatatypePro
     rdfs:range xsd:boolean ;
     rdfs:label "IsTransitive" .
 
+effortless-open-worlds-with-a-rulebook-underneath:jugglesClassIsIn a owl:DatatypeProperty ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "JugglesClassIsIn" .
+
+effortless-open-worlds-with-a-rulebook-underneath:jugglesMemberCount a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:Reasoning ;
+    rdfs:range xsd:integer ;
+    rdfs:label "JugglesMemberCount" ;
+    rdfs:comment "How many individuals are a Juggles: stated, concluded or by its definition." .
+
 effortless-open-worlds-with-a-rulebook-underneath:kind a owl:DatatypeProperty ;
     rdfs:range xsd:string ;
     rdfs:label "Kind" .
@@ -1220,28 +1638,165 @@ effortless-open-worlds-with-a-rulebook-underneath:label a owl:DatatypeProperty ;
     rdfs:range xsd:string ;
     rdfs:label "Label" .
 
+effortless-open-worlds-with-a-rulebook-underneath:livesAtAsObjectCount a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:Individuals ;
+    rdfs:range xsd:integer ;
+    rdfs:label "LivesAtAsObjectCount" ;
+    rdfs:comment "How many livesAt facts hold with this individual as their object." .
+
+effortless-open-worlds-with-a-rulebook-underneath:livesAtFromHasHomeLinksCount a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:LivesAtLinks ;
+    rdfs:range xsd:integer ;
+    rdfs:label "LivesAtFromHasHomeLinksCount" ;
+    rdfs:comment "How many rows of HasHomeLinks make livesAt true between this row's two ends." .
+
+effortless-open-worlds-with-a-rulebook-underneath:livesAtFromLivesAtPathsCount a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:LivesAtLinks ;
+    rdfs:range xsd:integer ;
+    rdfs:label "LivesAtFromLivesAtPathsCount" ;
+    rdfs:comment "How many rows of LivesAtPaths make livesAt true between this row's two ends." .
+
+effortless-open-worlds-with-a-rulebook-underneath:livesAtHolds a owl:DatatypeProperty ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "LivesAtHolds" .
+
+effortless-open-worlds-with-a-rulebook-underneath:livesAtIsConcluded a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:LivesAtLinks ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "LivesAtIsConcluded" ;
+    rdfs:comment "TRUE when livesAt holds on this row and nobody stated it: a conclusion." .
+
+effortless-open-worlds-with-a-rulebook-underneath:livesAtIsIn a owl:DatatypeProperty ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "LivesAtIsIn" .
+
+effortless-open-worlds-with-a-rulebook-underneath:livesAtIsStatedAndIn a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:LivesAtLinks ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "LivesAtIsStatedAndIn" ;
+    rdfs:comment "TRUE when this row states livesAt and livesAt is part of the ontology." .
+
+effortless-open-worlds-with-a-rulebook-underneath:livesAtLinksConclusionCount a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:Reasoning ;
+    rdfs:range xsd:integer ;
+    rdfs:label "LivesAtLinksConclusionCount" ;
+    rdfs:comment "How many conclusions are counted on this row, over every row of LivesAtLinks." .
+
+effortless-open-worlds-with-a-rulebook-underneath:livesAtLinksId a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:LivesAtLinks ;
+    rdfs:range xsd:string ;
+    rdfs:label "LivesAtLinksId" .
+
+effortless-open-worlds-with-a-rulebook-underneath:livesAtLinksStatedCount a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:Reasoning ;
+    rdfs:range xsd:integer ;
+    rdfs:label "LivesAtLinksStatedCount" ;
+    rdfs:comment "How many facts this row states, over every row of LivesAtLinks." .
+
+effortless-open-worlds-with-a-rulebook-underneath:livesAtPathsId a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:LivesAtPaths ;
+    rdfs:range xsd:string ;
+    rdfs:label "LivesAtPathsId" ;
+    rdfs:comment "One way livesAt could follow: a row that makes makesHomeWith true, then a row that makes hasHome true." .
+
+effortless-open-worlds-with-a-rulebook-underneath:livesAtStatedHere a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:LivesAtLinks ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "LivesAtStatedHere" ;
+    rdfs:comment "TRUE when this row states livesAt from Subject to Object." .
+
 effortless-open-worlds-with-a-rulebook-underneath:localName a owl:DatatypeProperty ;
     rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:VocabularyLinks ;
     rdfs:range xsd:string ;
     rdfs:label "LocalName" .
 
 effortless-open-worlds-with-a-rulebook-underneath:lower a owl:ObjectProperty ;
-    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:IsGrandparentOfPaths ;
-    rdfs:range effortless-open-worlds-with-a-rulebook-underneath:IsParentOfLinks ;
-    rdfs:label "Lower" ;
-    rdfs:comment "The row that makes isParentOf true." .
+    rdfs:label "Lower" .
 
 effortless-open-worlds-with-a-rulebook-underneath:lowerHolds a owl:DatatypeProperty ;
-    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:IsGrandparentOfPaths ;
     rdfs:range xsd:boolean ;
-    rdfs:label "LowerHolds" ;
-    rdfs:comment "Whether the isParentOf fact holds." .
+    rdfs:label "LowerHolds" .
 
 effortless-open-worlds-with-a-rulebook-underneath:lowerStart a owl:DatatypeProperty ;
-    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:IsGrandparentOfPaths ;
     rdfs:range xsd:string ;
-    rdfs:label "LowerStart" ;
-    rdfs:comment "Where the isParentOf fact begins." .
+    rdfs:label "LowerStart" .
+
+# effortless-open-worlds-with-a-rulebook-underneath:makesHomeWith holds the edges whose transitive closure the rulebook counts
+effortless-open-worlds-with-a-rulebook-underneath:makesHomeWith a owl:ObjectProperty , owl:TransitiveProperty ;
+    rdfs:label "MakesHomeWith" .
+
+effortless-open-worlds-with-a-rulebook-underneath:makesHomeWithFromIsChildAtHomeOfLinksCount a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:MakesHomeWithLinks ;
+    rdfs:range xsd:integer ;
+    rdfs:label "MakesHomeWithFromIsChildAtHomeOfLinksCount" ;
+    rdfs:comment "How many rows of IsChildAtHomeOfLinks make makesHomeWith true between this row's two ends." .
+
+effortless-open-worlds-with-a-rulebook-underneath:makesHomeWithFromIsChildAtHomeOfPathsCount a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:MakesHomeWithLinks ;
+    rdfs:range xsd:integer ;
+    rdfs:label "MakesHomeWithFromIsChildAtHomeOfPathsCount" ;
+    rdfs:comment "How many rows of IsChildAtHomeOfPaths make makesHomeWith true between this row's two ends." .
+
+effortless-open-worlds-with-a-rulebook-underneath:makesHomeWithFromIsSpouseAtHomeOfLinksCount a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:MakesHomeWithLinks ;
+    rdfs:range xsd:integer ;
+    rdfs:label "MakesHomeWithFromIsSpouseAtHomeOfLinksCount" ;
+    rdfs:comment "How many rows of IsSpouseAtHomeOfLinks make makesHomeWith true between this row's two ends." .
+
+effortless-open-worlds-with-a-rulebook-underneath:makesHomeWithFromIsSpouseAtHomeOfPathsCount a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:MakesHomeWithLinks ;
+    rdfs:range xsd:integer ;
+    rdfs:label "MakesHomeWithFromIsSpouseAtHomeOfPathsCount" ;
+    rdfs:comment "How many rows of IsSpouseAtHomeOfPaths make makesHomeWith true between this row's two ends." .
+
+effortless-open-worlds-with-a-rulebook-underneath:makesHomeWithHolds a owl:DatatypeProperty ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "MakesHomeWithHolds" .
+
+effortless-open-worlds-with-a-rulebook-underneath:makesHomeWithIsConcluded a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:MakesHomeWithLinks ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "MakesHomeWithIsConcluded" ;
+    rdfs:comment "TRUE when makesHomeWith holds on this row and nobody stated it: a conclusion." .
+
+effortless-open-worlds-with-a-rulebook-underneath:makesHomeWithIsIn a owl:DatatypeProperty ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "MakesHomeWithIsIn" .
+
+effortless-open-worlds-with-a-rulebook-underneath:makesHomeWithIsStatedAndIn a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:MakesHomeWithLinks ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "MakesHomeWithIsStatedAndIn" ;
+    rdfs:comment "TRUE when this row states makesHomeWith and makesHomeWith is part of the ontology." .
+
+effortless-open-worlds-with-a-rulebook-underneath:makesHomeWithLinksConclusionCount a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:Reasoning ;
+    rdfs:range xsd:integer ;
+    rdfs:label "MakesHomeWithLinksConclusionCount" ;
+    rdfs:comment "How many conclusions are counted on this row, over every row of MakesHomeWithLinks." .
+
+effortless-open-worlds-with-a-rulebook-underneath:makesHomeWithLinksId a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:MakesHomeWithLinks ;
+    rdfs:range xsd:string ;
+    rdfs:label "MakesHomeWithLinksId" .
+
+effortless-open-worlds-with-a-rulebook-underneath:makesHomeWithLinksStatedCount a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:Reasoning ;
+    rdfs:range xsd:integer ;
+    rdfs:label "MakesHomeWithLinksStatedCount" ;
+    rdfs:comment "How many facts this row states, over every row of MakesHomeWithLinks." .
+
+effortless-open-worlds-with-a-rulebook-underneath:makesHomeWithReachCount a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:MakesHomeWithLinks ;
+    rdfs:range xsd:integer ;
+    rdfs:label "MakesHomeWithReachCount" ;
+    rdfs:comment "1 when the closure of makesHomeWith joins this row's two ends, by any number of links." .
+
+effortless-open-worlds-with-a-rulebook-underneath:makesHomeWithStatedHere a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:MakesHomeWithLinks ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "MakesHomeWithStatedHere" ;
+    rdfs:comment "TRUE when this row states makesHomeWith from Subject to Object." .
 
 effortless-open-worlds-with-a-rulebook-underneath:maxCount a owl:DatatypeProperty ;
     rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:ClassDefinitions ;
@@ -1250,22 +1805,16 @@ effortless-open-worlds-with-a-rulebook-underneath:maxCount a owl:DatatypePropert
     rdfs:comment "The greatest number of the property's values (closed world only)." .
 
 effortless-open-worlds-with-a-rulebook-underneath:meets a owl:DatatypeProperty ;
-    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:IsGrandparentOfPaths ;
     rdfs:range xsd:boolean ;
-    rdfs:label "Meets" ;
-    rdfs:comment "Whether the first fact ends where the second begins, and the path does not come back to where it began." .
+    rdfs:label "Meets" .
 
 effortless-open-worlds-with-a-rulebook-underneath:middle a owl:DatatypeProperty ;
-    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:IsGrandparentOfPaths ;
     rdfs:range xsd:string ;
-    rdfs:label "Middle" ;
-    rdfs:comment "Where the isParentOf fact ends." .
+    rdfs:label "Middle" .
 
 effortless-open-worlds-with-a-rulebook-underneath:middleLabel a owl:DatatypeProperty ;
-    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:IsGrandparentOfPaths ;
     rdfs:range xsd:string ;
-    rdfs:label "MiddleLabel" ;
-    rdfs:comment "The name of the individual the path passes through." .
+    rdfs:label "MiddleLabel" .
 
 effortless-open-worlds-with-a-rulebook-underneath:minCount a owl:DatatypeProperty ;
     rdfs:range xsd:integer ;
@@ -1285,6 +1834,22 @@ effortless-open-worlds-with-a-rulebook-underneath:namespace a owl:DatatypeProper
     rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:Vocabularies ;
     rdfs:range xsd:string ;
     rdfs:label "Namespace" .
+
+effortless-open-worlds-with-a-rulebook-underneath:notAParentClassIsIn a owl:DatatypeProperty ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "NotAParentClassIsIn" .
+
+effortless-open-worlds-with-a-rulebook-underneath:notAParentCount a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:Individuals ;
+    rdfs:range xsd:integer ;
+    rdfs:label "NotAParentCount" ;
+    rdfs:comment "How many isParentOf facts of it hold: what NotAParent is defined by." .
+
+effortless-open-worlds-with-a-rulebook-underneath:notAParentMemberCount a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:Reasoning ;
+    rdfs:range xsd:integer ;
+    rdfs:label "NotAParentMemberCount" ;
+    rdfs:comment "How many individuals are a NotAParent: stated, concluded or by its definition." .
 
 effortless-open-worlds-with-a-rulebook-underneath:notIn a owl:DatatypeProperty ;
     rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:ClassDefinitions ;
@@ -1332,6 +1897,12 @@ effortless-open-worlds-with-a-rulebook-underneath:onProperty a owl:DatatypePrope
     rdfs:range xsd:string ;
     rdfs:label "OnProperty" .
 
+effortless-open-worlds-with-a-rulebook-underneath:onStreet a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:Individuals ;
+    rdfs:range xsd:string ;
+    rdfs:label "OnStreet" ;
+    rdfs:comment "onStreet." .
+
 effortless-open-worlds-with-a-rulebook-underneath:ontologyLabel a owl:DatatypeProperty ;
     rdfs:range xsd:string ;
     rdfs:label "OntologyLabel" .
@@ -1346,28 +1917,20 @@ effortless-open-worlds-with-a-rulebook-underneath:outsideLabel a owl:DatatypePro
     rdfs:label "OutsideLabel" .
 
 effortless-open-worlds-with-a-rulebook-underneath:pathEnd a owl:DatatypeProperty ;
-    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:IsGrandparentOfPaths ;
     rdfs:range xsd:string ;
-    rdfs:label "PathEnd" ;
-    rdfs:comment "Where the path ends: what the isParentOf fact links to." .
+    rdfs:label "PathEnd" .
 
 effortless-open-worlds-with-a-rulebook-underneath:pathEndLabel a owl:DatatypeProperty ;
-    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:IsGrandparentOfPaths ;
     rdfs:range xsd:string ;
-    rdfs:label "PathEndLabel" ;
-    rdfs:comment "The name of the individual the path ends at." .
+    rdfs:label "PathEndLabel" .
 
 effortless-open-worlds-with-a-rulebook-underneath:pathStart a owl:DatatypeProperty ;
-    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:IsGrandparentOfPaths ;
     rdfs:range xsd:string ;
-    rdfs:label "PathStart" ;
-    rdfs:comment "Where the path begins: who the isParentOf fact is said of." .
+    rdfs:label "PathStart" .
 
 effortless-open-worlds-with-a-rulebook-underneath:pathStartLabel a owl:DatatypeProperty ;
-    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:IsGrandparentOfPaths ;
     rdfs:range xsd:string ;
-    rdfs:label "PathStartLabel" ;
-    rdfs:comment "The name of the individual the path begins at." .
+    rdfs:label "PathStartLabel" .
 
 effortless-open-worlds-with-a-rulebook-underneath:personClassIsIn a owl:DatatypeProperty ;
     rdfs:range xsd:boolean ;
@@ -1482,6 +2045,18 @@ effortless-open-worlds-with-a-rulebook-underneath:someValuesFrom a owl:DatatypeP
     rdfs:range xsd:string ;
     rdfs:label "SomeValuesFrom" .
 
+effortless-open-worlds-with-a-rulebook-underneath:startIsChildAtHome a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:IsChildAtHomeOfPaths ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "StartIsChildAtHome" ;
+    rdfs:comment "Whether the individual the path begins at (PathStart) is a ChildAtHome: the chain is from it." .
+
+effortless-open-worlds-with-a-rulebook-underneath:startIsHasNoHomeStated a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:IsSpouseAtHomeOfPaths ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "StartIsHasNoHomeStated" ;
+    rdfs:comment "Whether the individual the path begins at (PathStart) is a HasNoHomeStated: the chain is from it." .
+
 effortless-open-worlds-with-a-rulebook-underneath:statedCount a owl:DatatypeProperty ;
     rdfs:range xsd:integer ;
     rdfs:label "StatedCount" .
@@ -1552,6 +2127,61 @@ effortless-open-worlds-with-a-rulebook-underneath:teacherMemberCount a owl:Datat
     rdfs:range xsd:integer ;
     rdfs:label "TeacherMemberCount" ;
     rdfs:comment "How many individuals are a Teacher: stated, concluded or by its definition." .
+
+effortless-open-worlds-with-a-rulebook-underneath:teachesAtFromTeachesAtPathsCount a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:TeachesAtLinks ;
+    rdfs:range xsd:integer ;
+    rdfs:label "TeachesAtFromTeachesAtPathsCount" ;
+    rdfs:comment "How many rows of TeachesAtPaths make teachesAt true between this row's two ends." .
+
+effortless-open-worlds-with-a-rulebook-underneath:teachesAtHolds a owl:DatatypeProperty ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "TeachesAtHolds" .
+
+effortless-open-worlds-with-a-rulebook-underneath:teachesAtIsConcluded a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:TeachesAtLinks ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "TeachesAtIsConcluded" ;
+    rdfs:comment "TRUE when teachesAt holds on this row and nobody stated it: a conclusion." .
+
+effortless-open-worlds-with-a-rulebook-underneath:teachesAtIsIn a owl:DatatypeProperty ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "TeachesAtIsIn" .
+
+effortless-open-worlds-with-a-rulebook-underneath:teachesAtIsStatedAndIn a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:TeachesAtLinks ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "TeachesAtIsStatedAndIn" ;
+    rdfs:comment "TRUE when this row states teachesAt and teachesAt is part of the ontology." .
+
+effortless-open-worlds-with-a-rulebook-underneath:teachesAtLinksConclusionCount a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:Reasoning ;
+    rdfs:range xsd:integer ;
+    rdfs:label "TeachesAtLinksConclusionCount" ;
+    rdfs:comment "How many conclusions are counted on this row, over every row of TeachesAtLinks." .
+
+effortless-open-worlds-with-a-rulebook-underneath:teachesAtLinksId a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:TeachesAtLinks ;
+    rdfs:range xsd:string ;
+    rdfs:label "TeachesAtLinksId" .
+
+effortless-open-worlds-with-a-rulebook-underneath:teachesAtLinksStatedCount a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:Reasoning ;
+    rdfs:range xsd:integer ;
+    rdfs:label "TeachesAtLinksStatedCount" ;
+    rdfs:comment "How many facts this row states, over every row of TeachesAtLinks." .
+
+effortless-open-worlds-with-a-rulebook-underneath:teachesAtPathsId a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:TeachesAtPaths ;
+    rdfs:range xsd:string ;
+    rdfs:label "TeachesAtPathsId" ;
+    rdfs:comment "One way teachesAt could follow: a row that makes teaches true, then a row that makes attends true." .
+
+effortless-open-worlds-with-a-rulebook-underneath:teachesAtStatedHere a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:TeachesAtLinks ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "TeachesAtStatedHere" ;
+    rdfs:comment "TRUE when this row states teachesAt from Subject to Object." .
 
 effortless-open-worlds-with-a-rulebook-underneath:teachesHolds a owl:DatatypeProperty ;
     rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:TeachesLinks ;
@@ -1624,16 +2254,11 @@ effortless-open-worlds-with-a-rulebook-underneath:typeOf a owl:DatatypeProperty 
     rdfs:label "TypeOf" .
 
 effortless-open-worlds-with-a-rulebook-underneath:upper a owl:ObjectProperty ;
-    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:IsGrandparentOfPaths ;
-    rdfs:range effortless-open-worlds-with-a-rulebook-underneath:IsParentOfLinks ;
-    rdfs:label "Upper" ;
-    rdfs:comment "The row that makes isParentOf true." .
+    rdfs:label "Upper" .
 
 effortless-open-worlds-with-a-rulebook-underneath:upperHolds a owl:DatatypeProperty ;
-    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:IsGrandparentOfPaths ;
     rdfs:range xsd:boolean ;
-    rdfs:label "UpperHolds" ;
-    rdfs:comment "Whether the isParentOf fact holds." .
+    rdfs:label "UpperHolds" .
 
 effortless-open-worlds-with-a-rulebook-underneath:valueField a owl:DatatypeProperty ;
     rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:ERBTables ;
@@ -1684,20 +2309,22 @@ effortless-open-worlds-with-a-rulebook-underneath:AttendsLinks
 effortless-open-worlds-with-a-rulebook-underneath:ClassDefinitions
     owl:hasKey ( erb:key ) .
 
-[] a owl:AllDifferent ; owl:distinctMembers ( effortless-open-worlds-with-a-rulebook-underneath:BigSchool effortless-open-worlds-with-a-rulebook-underneath:BigSchoolStudent effortless-open-worlds-with-a-rulebook-underneath:EmptyBuilding ) .
+[] a owl:AllDifferent ; owl:distinctMembers ( effortless-open-worlds-with-a-rulebook-underneath:BigSchool effortless-open-worlds-with-a-rulebook-underneath:BigSchoolStudent effortless-open-worlds-with-a-rulebook-underneath:EmptyBuilding effortless-open-worlds-with-a-rulebook-underneath:HasNoHomeStated effortless-open-worlds-with-a-rulebook-underneath:NotAParent effortless-open-worlds-with-a-rulebook-underneath:ChildAtHome effortless-open-worlds-with-a-rulebook-underneath:Juggles ) .
 
 effortless-open-worlds-with-a-rulebook-underneath:ERBCheckSources
     owl:hasKey ( erb:key ) .
 
+[] a owl:AllDifferent ; owl:distinctMembers ( effortless-open-worlds-with-a-rulebook-underneath:disjoint-isParentOf--isSpouseOf-IsParentOfLinks-IsParentOfClashesIsSpouseOf effortless-open-worlds-with-a-rulebook-underneath:disjoint-classes-House--Person-Individuals-IsHouseAndPerson ) .
+
 effortless-open-worlds-with-a-rulebook-underneath:ERBFactSources
     owl:hasKey ( erb:key ) .
 
-[] a owl:AllDifferent ; owl:distinctMembers ( effortless-open-worlds-with-a-rulebook-underneath:link-attends effortless-open-worlds-with-a-rulebook-underneath:link-isAncestorOf effortless-open-worlds-with-a-rulebook-underneath:link-isChildOf effortless-open-worlds-with-a-rulebook-underneath:link-isClassmateOf effortless-open-worlds-with-a-rulebook-underneath:link-isFriendOf effortless-open-worlds-with-a-rulebook-underneath:link-isGrandparentOf effortless-open-worlds-with-a-rulebook-underneath:link-isParentOf effortless-open-worlds-with-a-rulebook-underneath:link-isSiblingOf effortless-open-worlds-with-a-rulebook-underneath:link-isSpouseOf effortless-open-worlds-with-a-rulebook-underneath:link-playsAt effortless-open-worlds-with-a-rulebook-underneath:link-teaches effortless-open-worlds-with-a-rulebook-underneath:class-Bandstand effortless-open-worlds-with-a-rulebook-underneath:class-BigSchool effortless-open-worlds-with-a-rulebook-underneath:class-BigSchoolStudent effortless-open-worlds-with-a-rulebook-underneath:class-Building effortless-open-worlds-with-a-rulebook-underneath:class-EmptyBuilding effortless-open-worlds-with-a-rulebook-underneath:class-Person effortless-open-worlds-with-a-rulebook-underneath:class-School effortless-open-worlds-with-a-rulebook-underneath:class-Student effortless-open-worlds-with-a-rulebook-underneath:class-Teacher ) .
+[] a owl:AllDifferent ; owl:distinctMembers ( effortless-open-worlds-with-a-rulebook-underneath:link-attends effortless-open-worlds-with-a-rulebook-underneath:link-hasHome effortless-open-worlds-with-a-rulebook-underneath:link-isAncestorOf effortless-open-worlds-with-a-rulebook-underneath:link-isChildAtHomeOf effortless-open-worlds-with-a-rulebook-underneath:link-isChildOf effortless-open-worlds-with-a-rulebook-underneath:link-isClassmateOf effortless-open-worlds-with-a-rulebook-underneath:link-isFriendOf effortless-open-worlds-with-a-rulebook-underneath:link-isGrandparentOf effortless-open-worlds-with-a-rulebook-underneath:link-isParentOf effortless-open-worlds-with-a-rulebook-underneath:link-isSiblingOf effortless-open-worlds-with-a-rulebook-underneath:link-isSpouseAtHomeOf effortless-open-worlds-with-a-rulebook-underneath:link-isSpouseOf effortless-open-worlds-with-a-rulebook-underneath:link-livesAt effortless-open-worlds-with-a-rulebook-underneath:link-makesHomeWith effortless-open-worlds-with-a-rulebook-underneath:link-playsAt effortless-open-worlds-with-a-rulebook-underneath:link-teaches effortless-open-worlds-with-a-rulebook-underneath:link-teachesAt effortless-open-worlds-with-a-rulebook-underneath:class-Bandstand effortless-open-worlds-with-a-rulebook-underneath:class-BigSchool effortless-open-worlds-with-a-rulebook-underneath:class-BigSchoolStudent effortless-open-worlds-with-a-rulebook-underneath:class-Building effortless-open-worlds-with-a-rulebook-underneath:class-ChildAtHome effortless-open-worlds-with-a-rulebook-underneath:class-EmptyBuilding effortless-open-worlds-with-a-rulebook-underneath:class-HasNoHomeStated effortless-open-worlds-with-a-rulebook-underneath:class-House effortless-open-worlds-with-a-rulebook-underneath:class-Juggles effortless-open-worlds-with-a-rulebook-underneath:class-NotAParent effortless-open-worlds-with-a-rulebook-underneath:class-Person effortless-open-worlds-with-a-rulebook-underneath:class-School effortless-open-worlds-with-a-rulebook-underneath:class-Student effortless-open-worlds-with-a-rulebook-underneath:class-Teacher ) .
 
 effortless-open-worlds-with-a-rulebook-underneath:ERBFields
     owl:hasKey ( erb:key ) .
 
-[] a owl:AllDifferent ; owl:distinctMembers ( effortless-open-worlds-with-a-rulebook-underneath:Individuals.Label effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsStatedBandstand effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsStatedBuilding effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsStatedPerson effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsStatedSchool effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsStatedStudent effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsStatedTeacher effortless-open-worlds-with-a-rulebook-underneath:Individuals.SeeAlso effortless-open-worlds-with-a-rulebook-underneath:Individuals.HasAddress effortless-open-worlds-with-a-rulebook-underneath:Individuals.HasFavoriteColor effortless-open-worlds-with-a-rulebook-underneath:Individuals.HasGradeLevel effortless-open-worlds-with-a-rulebook-underneath:Individuals.HasRole effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsJuggler effortless-open-worlds-with-a-rulebook-underneath:TeachesLinks.Reasoning effortless-open-worlds-with-a-rulebook-underneath:TeachesLinks.TeachesIsIn effortless-open-worlds-with-a-rulebook-underneath:TeachesLinks.TeachesHolds effortless-open-worlds-with-a-rulebook-underneath:PlaysAtLinks.Reasoning effortless-open-worlds-with-a-rulebook-underneath:PlaysAtLinks.PlaysAtIsIn effortless-open-worlds-with-a-rulebook-underneath:PlaysAtLinks.PlaysAtHolds effortless-open-worlds-with-a-rulebook-underneath:IsSpouseOfLinks.Reasoning effortless-open-worlds-with-a-rulebook-underneath:IsSpouseOfLinks.IsSpouseOfIsIn effortless-open-worlds-with-a-rulebook-underneath:IsSpouseOfLinks.IsSpouseOfStatedHere effortless-open-worlds-with-a-rulebook-underneath:IsSpouseOfLinks.SymmetricIsOn effortless-open-worlds-with-a-rulebook-underneath:IsSpouseOfLinks.IsSpouseOfHoldsReversed effortless-open-worlds-with-a-rulebook-underneath:IsSpouseOfLinks.IsSpouseOfFromIsSpouseOfLinksReversedCount effortless-open-worlds-with-a-rulebook-underneath:IsSpouseOfLinks.IsSpouseOfHolds effortless-open-worlds-with-a-rulebook-underneath:IsSiblingOfLinks.Reasoning effortless-open-worlds-with-a-rulebook-underneath:IsSiblingOfLinks.IsSiblingOfIsIn effortless-open-worlds-with-a-rulebook-underneath:IsSiblingOfLinks.IsSiblingOfStatedHere effortless-open-worlds-with-a-rulebook-underneath:IsSiblingOfLinks.SymmetricIsOn effortless-open-worlds-with-a-rulebook-underneath:IsSiblingOfLinks.IsSiblingOfHoldsReversed effortless-open-worlds-with-a-rulebook-underneath:IsSiblingOfLinks.IsSiblingOfFromIsSiblingOfLinksReversedCount effortless-open-worlds-with-a-rulebook-underneath:IsSiblingOfLinks.IsSiblingOfHolds effortless-open-worlds-with-a-rulebook-underneath:IsFriendOfLinks.Reasoning effortless-open-worlds-with-a-rulebook-underneath:IsFriendOfLinks.IsFriendOfIsIn effortless-open-worlds-with-a-rulebook-underneath:IsFriendOfLinks.IsFriendOfStatedHere effortless-open-worlds-with-a-rulebook-underneath:IsFriendOfLinks.SymmetricIsOn effortless-open-worlds-with-a-rulebook-underneath:IsFriendOfLinks.IsFriendOfHoldsReversed effortless-open-worlds-with-a-rulebook-underneath:IsFriendOfLinks.IsFriendOfFromIsFriendOfLinksReversedCount effortless-open-worlds-with-a-rulebook-underneath:IsFriendOfLinks.IsFriendOfHolds effortless-open-worlds-with-a-rulebook-underneath:IsClassmateOfLinks.Reasoning effortless-open-worlds-with-a-rulebook-underneath:IsClassmateOfLinks.IsClassmateOfIsIn effortless-open-worlds-with-a-rulebook-underneath:IsClassmateOfLinks.IsClassmateOfStatedHere effortless-open-worlds-with-a-rulebook-underneath:IsClassmateOfLinks.SymmetricIsOn effortless-open-worlds-with-a-rulebook-underneath:IsClassmateOfLinks.IsClassmateOfHoldsReversed effortless-open-worlds-with-a-rulebook-underneath:IsClassmateOfLinks.IsClassmateOfFromIsClassmateOfLinksReversedCount effortless-open-worlds-with-a-rulebook-underneath:IsClassmateOfLinks.IsClassmateOfHolds effortless-open-worlds-with-a-rulebook-underneath:IsParentOfLinks.Reasoning effortless-open-worlds-with-a-rulebook-underneath:IsParentOfLinks.IsChildOfIsIn effortless-open-worlds-with-a-rulebook-underneath:IsParentOfLinks.IsParentOfIsIn effortless-open-worlds-with-a-rulebook-underneath:IsParentOfLinks.InverseIsOn effortless-open-worlds-with-a-rulebook-underneath:IsParentOfLinks.IsChildOfHoldsReversed effortless-open-worlds-with-a-rulebook-underneath:IsParentOfLinks.IsParentOfHolds effortless-open-worlds-with-a-rulebook-underneath:IsGrandparentOfLinks.Reasoning effortless-open-worlds-with-a-rulebook-underneath:IsGrandparentOfLinks.IsGrandparentOfIsIn effortless-open-worlds-with-a-rulebook-underneath:IsGrandparentOfLinks.IsGrandparentOfStatedHere effortless-open-worlds-with-a-rulebook-underneath:IsGrandparentOfLinks.IsGrandparentOfFromIsGrandparentOfPathsCount effortless-open-worlds-with-a-rulebook-underneath:IsGrandparentOfLinks.IsGrandparentOfHolds effortless-open-worlds-with-a-rulebook-underneath:IsAncestorOfLinks.Reasoning effortless-open-worlds-with-a-rulebook-underneath:IsAncestorOfLinks.IsAncestorOfIsIn effortless-open-worlds-with-a-rulebook-underneath:IsAncestorOfLinks.IsAncestorOfStatedHere effortless-open-worlds-with-a-rulebook-underneath:IsParentOfLinks.IsAncestorOfIsIn effortless-open-worlds-with-a-rulebook-underneath:IsParentOfLinks.SubpropertyIsOn effortless-open-worlds-with-a-rulebook-underneath:IsParentOfLinks.IsAncestorOfHolds effortless-open-worlds-with-a-rulebook-underneath:IsAncestorOfLinks.IsAncestorOfFromIsParentOfLinksCount effortless-open-worlds-with-a-rulebook-underneath:IsAncestorOfLinks.HoldsDirectly effortless-open-worlds-with-a-rulebook-underneath:IsAncestorOfLinks.IsAncestorOfClosure effortless-open-worlds-with-a-rulebook-underneath:IsAncestorOfLinks.IsAncestorOfReachCount effortless-open-worlds-with-a-rulebook-underneath:IsAncestorOfLinks.TransitiveIsOn effortless-open-worlds-with-a-rulebook-underneath:IsAncestorOfLinks.IsAncestorOfHolds effortless-open-worlds-with-a-rulebook-underneath:AttendsLinks.Reasoning effortless-open-worlds-with-a-rulebook-underneath:AttendsLinks.AttendsIsIn effortless-open-worlds-with-a-rulebook-underneath:AttendsLinks.AttendsHolds effortless-open-worlds-with-a-rulebook-underneath:Individuals.Reasoning effortless-open-worlds-with-a-rulebook-underneath:Individuals.BandstandClassIsIn effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsBandstand effortless-open-worlds-with-a-rulebook-underneath:Individuals.AttendsAsObjectCount effortless-open-worlds-with-a-rulebook-underneath:Individuals.DomainRangeIsOn effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsSchoolByDomain effortless-open-worlds-with-a-rulebook-underneath:Individuals.SchoolClassIsIn effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsSchool effortless-open-worlds-with-a-rulebook-underneath:Individuals.AttendsAsSubjectCount effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsStudentByDomain effortless-open-worlds-with-a-rulebook-underneath:Individuals.StudentClassIsIn effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsStudent effortless-open-worlds-with-a-rulebook-underneath:AttendsLinks.SubjectIsStudent effortless-open-worlds-with-a-rulebook-underneath:Individuals.BigSchoolMinSize effortless-open-worlds-with-a-rulebook-underneath:Individuals.BigSchoolCount effortless-open-worlds-with-a-rulebook-underneath:Individuals.BigSchoolClassIsIn effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsBigSchool effortless-open-worlds-with-a-rulebook-underneath:AttendsLinks.ObjectIsBigSchool effortless-open-worlds-with-a-rulebook-underneath:Individuals.BigSchoolStudentCount effortless-open-worlds-with-a-rulebook-underneath:Individuals.BigSchoolStudentClassIsIn effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsBigSchoolStudent effortless-open-worlds-with-a-rulebook-underneath:Individuals.SubclassIsOn effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsBuildingBySubclass effortless-open-worlds-with-a-rulebook-underneath:Individuals.BuildingClassIsIn effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsBuilding effortless-open-worlds-with-a-rulebook-underneath:Individuals.EmptyBuildingCount effortless-open-worlds-with-a-rulebook-underneath:Individuals.EmptyBuildingClassIsIn effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsEmptyBuilding effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsFriendOfAsSubjectCount effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsParentOfAsSubjectCount effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsSiblingOfAsSubjectCount effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsSpouseOfAsSubjectCount effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsFriendOfAsObjectCount effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsParentOfAsObjectCount effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsPersonByDomain effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsPersonBySubclass effortless-open-worlds-with-a-rulebook-underneath:Individuals.PersonClassIsIn effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsPerson effortless-open-worlds-with-a-rulebook-underneath:Individuals.TeacherClassIsIn effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsTeacher effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsBandstandConcluded effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsBuildingConcluded effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsPersonConcluded effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsSchoolConcluded effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsStudentConcluded effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsTeacherConcluded effortless-open-worlds-with-a-rulebook-underneath:AttendsLinks.AttendsIsConcluded effortless-open-worlds-with-a-rulebook-underneath:IsAncestorOfLinks.IsAncestorOfIsConcluded effortless-open-worlds-with-a-rulebook-underneath:IsParentOfLinks.IsChildOfIsConcludedReversed effortless-open-worlds-with-a-rulebook-underneath:IsClassmateOfLinks.IsClassmateOfIsConcluded effortless-open-worlds-with-a-rulebook-underneath:IsFriendOfLinks.IsFriendOfIsConcluded effortless-open-worlds-with-a-rulebook-underneath:IsGrandparentOfLinks.IsGrandparentOfIsConcluded effortless-open-worlds-with-a-rulebook-underneath:IsParentOfLinks.IsParentOfIsConcluded effortless-open-worlds-with-a-rulebook-underneath:IsSiblingOfLinks.IsSiblingOfIsConcluded effortless-open-worlds-with-a-rulebook-underneath:IsSpouseOfLinks.IsSpouseOfIsConcluded effortless-open-worlds-with-a-rulebook-underneath:PlaysAtLinks.PlaysAtIsConcluded effortless-open-worlds-with-a-rulebook-underneath:TeachesLinks.TeachesIsConcluded effortless-open-worlds-with-a-rulebook-underneath:IsParentOfLinks.IsParentOfMeetsIsSpouseOfCount effortless-open-worlds-with-a-rulebook-underneath:IsParentOfLinks.DisjointIsOn effortless-open-worlds-with-a-rulebook-underneath:IsParentOfLinks.IsParentOfClashesIsSpouseOf effortless-open-worlds-with-a-rulebook-underneath:Individuals.Name effortless-open-worlds-with-a-rulebook-underneath:IsParentOfLinks.SubjectLabel effortless-open-worlds-with-a-rulebook-underneath:IsParentOfLinks.ObjectLabel effortless-open-worlds-with-a-rulebook-underneath:IsParentOfLinks.Name effortless-open-worlds-with-a-rulebook-underneath:IsFriendOfLinks.SubjectLabel effortless-open-worlds-with-a-rulebook-underneath:IsFriendOfLinks.ObjectLabel effortless-open-worlds-with-a-rulebook-underneath:IsFriendOfLinks.Name effortless-open-worlds-with-a-rulebook-underneath:IsSpouseOfLinks.SubjectLabel effortless-open-worlds-with-a-rulebook-underneath:IsSpouseOfLinks.ObjectLabel effortless-open-worlds-with-a-rulebook-underneath:IsSpouseOfLinks.Name effortless-open-worlds-with-a-rulebook-underneath:AttendsLinks.SubjectLabel effortless-open-worlds-with-a-rulebook-underneath:AttendsLinks.ObjectLabel effortless-open-worlds-with-a-rulebook-underneath:AttendsLinks.Name effortless-open-worlds-with-a-rulebook-underneath:IsGrandparentOfLinks.SubjectLabel effortless-open-worlds-with-a-rulebook-underneath:IsGrandparentOfLinks.ObjectLabel effortless-open-worlds-with-a-rulebook-underneath:IsGrandparentOfLinks.Name effortless-open-worlds-with-a-rulebook-underneath:IsSiblingOfLinks.SubjectLabel effortless-open-worlds-with-a-rulebook-underneath:IsSiblingOfLinks.ObjectLabel effortless-open-worlds-with-a-rulebook-underneath:IsSiblingOfLinks.Name effortless-open-worlds-with-a-rulebook-underneath:IsAncestorOfLinks.SubjectLabel effortless-open-worlds-with-a-rulebook-underneath:IsAncestorOfLinks.ObjectLabel effortless-open-worlds-with-a-rulebook-underneath:IsAncestorOfLinks.Name effortless-open-worlds-with-a-rulebook-underneath:IsClassmateOfLinks.SubjectLabel effortless-open-worlds-with-a-rulebook-underneath:IsClassmateOfLinks.ObjectLabel effortless-open-worlds-with-a-rulebook-underneath:IsClassmateOfLinks.Name effortless-open-worlds-with-a-rulebook-underneath:PlaysAtLinks.SubjectLabel effortless-open-worlds-with-a-rulebook-underneath:PlaysAtLinks.ObjectLabel effortless-open-worlds-with-a-rulebook-underneath:PlaysAtLinks.Name effortless-open-worlds-with-a-rulebook-underneath:TeachesLinks.SubjectLabel effortless-open-worlds-with-a-rulebook-underneath:TeachesLinks.ObjectLabel effortless-open-worlds-with-a-rulebook-underneath:TeachesLinks.Name effortless-open-worlds-with-a-rulebook-underneath:AttendsLinks.AttendsIsStatedAndIn effortless-open-worlds-with-a-rulebook-underneath:IsAncestorOfLinks.IsAncestorOfIsStatedAndIn effortless-open-worlds-with-a-rulebook-underneath:IsParentOfLinks.IsChildOfIsStatedAndIn effortless-open-worlds-with-a-rulebook-underneath:IsClassmateOfLinks.IsClassmateOfIsStatedAndIn effortless-open-worlds-with-a-rulebook-underneath:IsFriendOfLinks.IsFriendOfIsStatedAndIn effortless-open-worlds-with-a-rulebook-underneath:IsGrandparentOfLinks.IsGrandparentOfIsStatedAndIn effortless-open-worlds-with-a-rulebook-underneath:IsParentOfLinks.IsParentOfIsStatedAndIn effortless-open-worlds-with-a-rulebook-underneath:IsSiblingOfLinks.IsSiblingOfIsStatedAndIn effortless-open-worlds-with-a-rulebook-underneath:IsSpouseOfLinks.IsSpouseOfIsStatedAndIn effortless-open-worlds-with-a-rulebook-underneath:PlaysAtLinks.PlaysAtIsStatedAndIn effortless-open-worlds-with-a-rulebook-underneath:TeachesLinks.TeachesIsStatedAndIn effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsStatedBandstandAndIn effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsStatedBuildingAndIn effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsStatedPersonAndIn effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsStatedSchoolAndIn effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsStatedStudentAndIn effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsStatedTeacherAndIn effortless-open-worlds-with-a-rulebook-underneath:AttendsLinks.ConclusionCount effortless-open-worlds-with-a-rulebook-underneath:AttendsLinks.StatedCount effortless-open-worlds-with-a-rulebook-underneath:Individuals.ConclusionCount effortless-open-worlds-with-a-rulebook-underneath:Individuals.StatedCount effortless-open-worlds-with-a-rulebook-underneath:IsAncestorOfLinks.ConclusionCount effortless-open-worlds-with-a-rulebook-underneath:IsAncestorOfLinks.StatedCount effortless-open-worlds-with-a-rulebook-underneath:IsClassmateOfLinks.ConclusionCount effortless-open-worlds-with-a-rulebook-underneath:IsClassmateOfLinks.StatedCount effortless-open-worlds-with-a-rulebook-underneath:IsFriendOfLinks.ConclusionCount effortless-open-worlds-with-a-rulebook-underneath:IsFriendOfLinks.StatedCount effortless-open-worlds-with-a-rulebook-underneath:IsGrandparentOfLinks.ConclusionCount effortless-open-worlds-with-a-rulebook-underneath:IsGrandparentOfLinks.StatedCount effortless-open-worlds-with-a-rulebook-underneath:IsParentOfLinks.ConclusionCount effortless-open-worlds-with-a-rulebook-underneath:IsParentOfLinks.ContradictionCount effortless-open-worlds-with-a-rulebook-underneath:IsParentOfLinks.StatedCount effortless-open-worlds-with-a-rulebook-underneath:IsSiblingOfLinks.ConclusionCount effortless-open-worlds-with-a-rulebook-underneath:IsSiblingOfLinks.StatedCount effortless-open-worlds-with-a-rulebook-underneath:IsSpouseOfLinks.ConclusionCount effortless-open-worlds-with-a-rulebook-underneath:IsSpouseOfLinks.StatedCount effortless-open-worlds-with-a-rulebook-underneath:PlaysAtLinks.ConclusionCount effortless-open-worlds-with-a-rulebook-underneath:PlaysAtLinks.StatedCount effortless-open-worlds-with-a-rulebook-underneath:TeachesLinks.ConclusionCount effortless-open-worlds-with-a-rulebook-underneath:TeachesLinks.StatedCount ) .
+[] a owl:AllDifferent ; owl:distinctMembers ( effortless-open-worlds-with-a-rulebook-underneath:Individuals.Label effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsStatedBandstand effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsStatedBuilding effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsStatedChildAtHome effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsStatedHasNoHomeStated effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsStatedHouse effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsStatedPerson effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsStatedSchool effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsStatedStudent effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsStatedTeacher effortless-open-worlds-with-a-rulebook-underneath:Individuals.SeeAlso effortless-open-worlds-with-a-rulebook-underneath:Individuals.HasFavoriteColor effortless-open-worlds-with-a-rulebook-underneath:Individuals.HasGradeLevel effortless-open-worlds-with-a-rulebook-underneath:Individuals.HasRole effortless-open-worlds-with-a-rulebook-underneath:Individuals.HouseNumber effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsJuggler effortless-open-worlds-with-a-rulebook-underneath:Individuals.OnStreet effortless-open-worlds-with-a-rulebook-underneath:TeachesLinks.Reasoning effortless-open-worlds-with-a-rulebook-underneath:TeachesLinks.TeachesIsIn effortless-open-worlds-with-a-rulebook-underneath:TeachesLinks.TeachesHolds effortless-open-worlds-with-a-rulebook-underneath:PlaysAtLinks.Reasoning effortless-open-worlds-with-a-rulebook-underneath:PlaysAtLinks.PlaysAtIsIn effortless-open-worlds-with-a-rulebook-underneath:PlaysAtLinks.PlaysAtHolds effortless-open-worlds-with-a-rulebook-underneath:IsSpouseOfLinks.Reasoning effortless-open-worlds-with-a-rulebook-underneath:IsSpouseOfLinks.IsSpouseOfIsIn effortless-open-worlds-with-a-rulebook-underneath:IsSpouseOfLinks.IsSpouseOfStatedHere effortless-open-worlds-with-a-rulebook-underneath:IsSpouseOfLinks.SymmetricIsOn effortless-open-worlds-with-a-rulebook-underneath:IsSpouseOfLinks.IsSpouseOfHoldsReversed effortless-open-worlds-with-a-rulebook-underneath:IsSpouseOfLinks.IsSpouseOfFromIsSpouseOfLinksReversedCount effortless-open-worlds-with-a-rulebook-underneath:IsSpouseOfLinks.IsSpouseOfHolds effortless-open-worlds-with-a-rulebook-underneath:IsSpouseAtHomeOfLinks.Reasoning effortless-open-worlds-with-a-rulebook-underneath:IsSpouseAtHomeOfLinks.IsSpouseAtHomeOfIsIn effortless-open-worlds-with-a-rulebook-underneath:IsSpouseAtHomeOfLinks.IsSpouseAtHomeOfStatedHere effortless-open-worlds-with-a-rulebook-underneath:IsSpouseAtHomeOfLinks.IsSpouseAtHomeOfFromIsSpouseAtHomeOfPathsCount effortless-open-worlds-with-a-rulebook-underneath:IsSpouseAtHomeOfLinks.IsSpouseAtHomeOfHolds effortless-open-worlds-with-a-rulebook-underneath:IsSiblingOfLinks.Reasoning effortless-open-worlds-with-a-rulebook-underneath:IsSiblingOfLinks.IsSiblingOfIsIn effortless-open-worlds-with-a-rulebook-underneath:IsSiblingOfLinks.IsSiblingOfStatedHere effortless-open-worlds-with-a-rulebook-underneath:IsSiblingOfLinks.SymmetricIsOn effortless-open-worlds-with-a-rulebook-underneath:IsSiblingOfLinks.IsSiblingOfHoldsReversed effortless-open-worlds-with-a-rulebook-underneath:IsSiblingOfLinks.IsSiblingOfFromIsSiblingOfLinksReversedCount effortless-open-worlds-with-a-rulebook-underneath:IsSiblingOfLinks.IsSiblingOfHolds effortless-open-worlds-with-a-rulebook-underneath:IsFriendOfLinks.Reasoning effortless-open-worlds-with-a-rulebook-underneath:IsFriendOfLinks.IsFriendOfIsIn effortless-open-worlds-with-a-rulebook-underneath:IsFriendOfLinks.IsFriendOfStatedHere effortless-open-worlds-with-a-rulebook-underneath:IsFriendOfLinks.SymmetricIsOn effortless-open-worlds-with-a-rulebook-underneath:IsFriendOfLinks.IsFriendOfHoldsReversed effortless-open-worlds-with-a-rulebook-underneath:IsFriendOfLinks.IsFriendOfFromIsFriendOfLinksReversedCount effortless-open-worlds-with-a-rulebook-underneath:IsFriendOfLinks.IsFriendOfHolds effortless-open-worlds-with-a-rulebook-underneath:IsClassmateOfLinks.Reasoning effortless-open-worlds-with-a-rulebook-underneath:IsClassmateOfLinks.IsClassmateOfIsIn effortless-open-worlds-with-a-rulebook-underneath:IsClassmateOfLinks.IsClassmateOfStatedHere effortless-open-worlds-with-a-rulebook-underneath:IsClassmateOfLinks.SymmetricIsOn effortless-open-worlds-with-a-rulebook-underneath:IsClassmateOfLinks.IsClassmateOfHoldsReversed effortless-open-worlds-with-a-rulebook-underneath:IsClassmateOfLinks.IsClassmateOfFromIsClassmateOfLinksReversedCount effortless-open-worlds-with-a-rulebook-underneath:IsClassmateOfLinks.IsClassmateOfHolds effortless-open-worlds-with-a-rulebook-underneath:IsParentOfLinks.Reasoning effortless-open-worlds-with-a-rulebook-underneath:IsParentOfLinks.IsChildOfIsIn effortless-open-worlds-with-a-rulebook-underneath:IsParentOfLinks.IsParentOfIsIn effortless-open-worlds-with-a-rulebook-underneath:IsParentOfLinks.InverseIsOn effortless-open-worlds-with-a-rulebook-underneath:IsParentOfLinks.IsChildOfHoldsReversed effortless-open-worlds-with-a-rulebook-underneath:IsParentOfLinks.IsParentOfHolds effortless-open-worlds-with-a-rulebook-underneath:IsGrandparentOfLinks.Reasoning effortless-open-worlds-with-a-rulebook-underneath:IsGrandparentOfLinks.IsGrandparentOfIsIn effortless-open-worlds-with-a-rulebook-underneath:IsGrandparentOfLinks.IsGrandparentOfStatedHere effortless-open-worlds-with-a-rulebook-underneath:IsGrandparentOfLinks.IsGrandparentOfFromIsGrandparentOfPathsCount effortless-open-worlds-with-a-rulebook-underneath:IsGrandparentOfLinks.IsGrandparentOfHolds effortless-open-worlds-with-a-rulebook-underneath:IsChildAtHomeOfLinks.Reasoning effortless-open-worlds-with-a-rulebook-underneath:IsChildAtHomeOfLinks.IsChildAtHomeOfIsIn effortless-open-worlds-with-a-rulebook-underneath:IsChildAtHomeOfLinks.IsChildAtHomeOfStatedHere effortless-open-worlds-with-a-rulebook-underneath:IsChildAtHomeOfLinks.IsChildAtHomeOfFromIsChildAtHomeOfPathsCount effortless-open-worlds-with-a-rulebook-underneath:IsChildAtHomeOfLinks.IsChildAtHomeOfHolds effortless-open-worlds-with-a-rulebook-underneath:IsChildAtHomeOfLinks.MakesHomeWithIsIn effortless-open-worlds-with-a-rulebook-underneath:IsChildAtHomeOfLinks.SubpropertyIsOn effortless-open-worlds-with-a-rulebook-underneath:IsChildAtHomeOfLinks.MakesHomeWithHolds effortless-open-worlds-with-a-rulebook-underneath:IsSpouseAtHomeOfLinks.MakesHomeWithIsIn effortless-open-worlds-with-a-rulebook-underneath:IsSpouseAtHomeOfLinks.SubpropertyIsOn effortless-open-worlds-with-a-rulebook-underneath:IsSpouseAtHomeOfLinks.MakesHomeWithHolds effortless-open-worlds-with-a-rulebook-underneath:MakesHomeWithLinks.Reasoning effortless-open-worlds-with-a-rulebook-underneath:MakesHomeWithLinks.MakesHomeWithIsIn effortless-open-worlds-with-a-rulebook-underneath:MakesHomeWithLinks.MakesHomeWithStatedHere effortless-open-worlds-with-a-rulebook-underneath:MakesHomeWithLinks.MakesHomeWithFromIsChildAtHomeOfLinksCount effortless-open-worlds-with-a-rulebook-underneath:MakesHomeWithLinks.MakesHomeWithFromIsChildAtHomeOfPathsCount effortless-open-worlds-with-a-rulebook-underneath:MakesHomeWithLinks.MakesHomeWithFromIsSpouseAtHomeOfLinksCount effortless-open-worlds-with-a-rulebook-underneath:MakesHomeWithLinks.MakesHomeWithFromIsSpouseAtHomeOfPathsCount effortless-open-worlds-with-a-rulebook-underneath:MakesHomeWithLinks.HoldsDirectly effortless-open-worlds-with-a-rulebook-underneath:MakesHomeWithLinks.MakesHomeWithClosure effortless-open-worlds-with-a-rulebook-underneath:MakesHomeWithLinks.MakesHomeWithReachCount effortless-open-worlds-with-a-rulebook-underneath:MakesHomeWithLinks.TransitiveIsOn effortless-open-worlds-with-a-rulebook-underneath:MakesHomeWithLinks.MakesHomeWithHolds effortless-open-worlds-with-a-rulebook-underneath:IsAncestorOfLinks.Reasoning effortless-open-worlds-with-a-rulebook-underneath:IsAncestorOfLinks.IsAncestorOfIsIn effortless-open-worlds-with-a-rulebook-underneath:IsAncestorOfLinks.IsAncestorOfStatedHere effortless-open-worlds-with-a-rulebook-underneath:IsParentOfLinks.IsAncestorOfIsIn effortless-open-worlds-with-a-rulebook-underneath:IsParentOfLinks.SubpropertyIsOn effortless-open-worlds-with-a-rulebook-underneath:IsParentOfLinks.IsAncestorOfHolds effortless-open-worlds-with-a-rulebook-underneath:IsAncestorOfLinks.IsAncestorOfFromIsParentOfLinksCount effortless-open-worlds-with-a-rulebook-underneath:IsAncestorOfLinks.HoldsDirectly effortless-open-worlds-with-a-rulebook-underneath:IsAncestorOfLinks.IsAncestorOfClosure effortless-open-worlds-with-a-rulebook-underneath:IsAncestorOfLinks.IsAncestorOfReachCount effortless-open-worlds-with-a-rulebook-underneath:IsAncestorOfLinks.TransitiveIsOn effortless-open-worlds-with-a-rulebook-underneath:IsAncestorOfLinks.IsAncestorOfHolds effortless-open-worlds-with-a-rulebook-underneath:HasHomeLinks.Reasoning effortless-open-worlds-with-a-rulebook-underneath:HasHomeLinks.HasHomeIsIn effortless-open-worlds-with-a-rulebook-underneath:HasHomeLinks.HasHomeHolds effortless-open-worlds-with-a-rulebook-underneath:HasHomeLinks.LivesAtIsIn effortless-open-worlds-with-a-rulebook-underneath:HasHomeLinks.SubpropertyIsOn effortless-open-worlds-with-a-rulebook-underneath:HasHomeLinks.LivesAtHolds effortless-open-worlds-with-a-rulebook-underneath:LivesAtLinks.Reasoning effortless-open-worlds-with-a-rulebook-underneath:LivesAtLinks.LivesAtIsIn effortless-open-worlds-with-a-rulebook-underneath:LivesAtLinks.LivesAtStatedHere effortless-open-worlds-with-a-rulebook-underneath:LivesAtLinks.LivesAtFromHasHomeLinksCount effortless-open-worlds-with-a-rulebook-underneath:LivesAtLinks.LivesAtFromLivesAtPathsCount effortless-open-worlds-with-a-rulebook-underneath:LivesAtLinks.LivesAtHolds effortless-open-worlds-with-a-rulebook-underneath:AttendsLinks.Reasoning effortless-open-worlds-with-a-rulebook-underneath:AttendsLinks.AttendsIsIn effortless-open-worlds-with-a-rulebook-underneath:AttendsLinks.AttendsHolds effortless-open-worlds-with-a-rulebook-underneath:TeachesAtLinks.Reasoning effortless-open-worlds-with-a-rulebook-underneath:TeachesAtLinks.TeachesAtIsIn effortless-open-worlds-with-a-rulebook-underneath:TeachesAtLinks.TeachesAtStatedHere effortless-open-worlds-with-a-rulebook-underneath:TeachesAtLinks.TeachesAtFromTeachesAtPathsCount effortless-open-worlds-with-a-rulebook-underneath:TeachesAtLinks.TeachesAtHolds effortless-open-worlds-with-a-rulebook-underneath:Individuals.Reasoning effortless-open-worlds-with-a-rulebook-underneath:Individuals.BandstandClassIsIn effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsBandstand effortless-open-worlds-with-a-rulebook-underneath:Individuals.AttendsAsObjectCount effortless-open-worlds-with-a-rulebook-underneath:Individuals.DomainRangeIsOn effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsSchoolByDomain effortless-open-worlds-with-a-rulebook-underneath:Individuals.SchoolClassIsIn effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsSchool effortless-open-worlds-with-a-rulebook-underneath:Individuals.AttendsAsSubjectCount effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsStudentByDomain effortless-open-worlds-with-a-rulebook-underneath:Individuals.StudentClassIsIn effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsStudent effortless-open-worlds-with-a-rulebook-underneath:AttendsLinks.SubjectIsStudent effortless-open-worlds-with-a-rulebook-underneath:Individuals.BigSchoolMinSize effortless-open-worlds-with-a-rulebook-underneath:Individuals.BigSchoolCount effortless-open-worlds-with-a-rulebook-underneath:Individuals.BigSchoolClassIsIn effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsBigSchool effortless-open-worlds-with-a-rulebook-underneath:AttendsLinks.ObjectIsBigSchool effortless-open-worlds-with-a-rulebook-underneath:Individuals.BigSchoolStudentCount effortless-open-worlds-with-a-rulebook-underneath:Individuals.BigSchoolStudentClassIsIn effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsBigSchoolStudent effortless-open-worlds-with-a-rulebook-underneath:Individuals.SubclassIsOn effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsBuildingBySubclass effortless-open-worlds-with-a-rulebook-underneath:Individuals.BuildingClassIsIn effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsBuilding effortless-open-worlds-with-a-rulebook-underneath:Individuals.ChildAtHomeClassIsIn effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsChildAtHomeItself effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsHasNoHomeStatedBySubclass effortless-open-worlds-with-a-rulebook-underneath:Individuals.HasNoHomeStatedClassIsIn effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsHasNoHomeStatedItself effortless-open-worlds-with-a-rulebook-underneath:Individuals.HasHomeAsSubjectCount effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsAncestorOfAsSubjectCount effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsFriendOfAsSubjectCount effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsParentOfAsSubjectCount effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsSiblingOfAsSubjectCount effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsSpouseOfAsSubjectCount effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsAncestorOfAsObjectCount effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsFriendOfAsObjectCount effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsParentOfAsObjectCount effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsPersonByDomain effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsNotAParentBySubclass effortless-open-worlds-with-a-rulebook-underneath:Individuals.NotAParentClassIsIn effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsNotAParentItself effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsPersonBySubclass effortless-open-worlds-with-a-rulebook-underneath:Individuals.PersonClassIsIn effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsPerson effortless-open-worlds-with-a-rulebook-underneath:Individuals.HasNoHomeStatedCount effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsHasNoHomeStatedByDefinition effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsHasNoHomeStated effortless-open-worlds-with-a-rulebook-underneath:Individuals.NotAParentCount effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsNotAParentByDefinition effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsNotAParent effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsChildAtHomeByDefinition effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsChildAtHome effortless-open-worlds-with-a-rulebook-underneath:Individuals.EmptyBuildingCount effortless-open-worlds-with-a-rulebook-underneath:Individuals.EmptyBuildingClassIsIn effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsEmptyBuilding effortless-open-worlds-with-a-rulebook-underneath:Individuals.HasHomeAsObjectCount effortless-open-worlds-with-a-rulebook-underneath:Individuals.LivesAtAsObjectCount effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsHouseByDomain effortless-open-worlds-with-a-rulebook-underneath:Individuals.HouseClassIsIn effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsHouse effortless-open-worlds-with-a-rulebook-underneath:Individuals.JugglesClassIsIn effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsJuggles effortless-open-worlds-with-a-rulebook-underneath:Individuals.TeacherClassIsIn effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsTeacher effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsBandstandConcluded effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsBuildingConcluded effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsChildAtHomeConcluded effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsHasNoHomeStatedConcluded effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsHouseConcluded effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsPersonConcluded effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsSchoolConcluded effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsStudentConcluded effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsTeacherConcluded effortless-open-worlds-with-a-rulebook-underneath:AttendsLinks.AttendsIsConcluded effortless-open-worlds-with-a-rulebook-underneath:HasHomeLinks.HasHomeIsConcluded effortless-open-worlds-with-a-rulebook-underneath:IsAncestorOfLinks.IsAncestorOfIsConcluded effortless-open-worlds-with-a-rulebook-underneath:IsChildAtHomeOfLinks.IsChildAtHomeOfIsConcluded effortless-open-worlds-with-a-rulebook-underneath:IsParentOfLinks.IsChildOfIsConcludedReversed effortless-open-worlds-with-a-rulebook-underneath:IsClassmateOfLinks.IsClassmateOfIsConcluded effortless-open-worlds-with-a-rulebook-underneath:IsFriendOfLinks.IsFriendOfIsConcluded effortless-open-worlds-with-a-rulebook-underneath:IsGrandparentOfLinks.IsGrandparentOfIsConcluded effortless-open-worlds-with-a-rulebook-underneath:IsParentOfLinks.IsParentOfIsConcluded effortless-open-worlds-with-a-rulebook-underneath:IsSiblingOfLinks.IsSiblingOfIsConcluded effortless-open-worlds-with-a-rulebook-underneath:IsSpouseAtHomeOfLinks.IsSpouseAtHomeOfIsConcluded effortless-open-worlds-with-a-rulebook-underneath:IsSpouseOfLinks.IsSpouseOfIsConcluded effortless-open-worlds-with-a-rulebook-underneath:LivesAtLinks.LivesAtIsConcluded effortless-open-worlds-with-a-rulebook-underneath:MakesHomeWithLinks.MakesHomeWithIsConcluded effortless-open-worlds-with-a-rulebook-underneath:PlaysAtLinks.PlaysAtIsConcluded effortless-open-worlds-with-a-rulebook-underneath:TeachesLinks.TeachesIsConcluded effortless-open-worlds-with-a-rulebook-underneath:TeachesAtLinks.TeachesAtIsConcluded effortless-open-worlds-with-a-rulebook-underneath:IsParentOfLinks.IsParentOfMeetsIsSpouseOfCount effortless-open-worlds-with-a-rulebook-underneath:IsParentOfLinks.DisjointIsOn effortless-open-worlds-with-a-rulebook-underneath:IsParentOfLinks.IsParentOfClashesIsSpouseOf effortless-open-worlds-with-a-rulebook-underneath:Individuals.DisjointIsOn effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsHouseAndPerson effortless-open-worlds-with-a-rulebook-underneath:Individuals.Name effortless-open-worlds-with-a-rulebook-underneath:IsParentOfLinks.SubjectLabel effortless-open-worlds-with-a-rulebook-underneath:IsParentOfLinks.ObjectLabel effortless-open-worlds-with-a-rulebook-underneath:IsParentOfLinks.Name effortless-open-worlds-with-a-rulebook-underneath:IsFriendOfLinks.SubjectLabel effortless-open-worlds-with-a-rulebook-underneath:IsFriendOfLinks.ObjectLabel effortless-open-worlds-with-a-rulebook-underneath:IsFriendOfLinks.Name effortless-open-worlds-with-a-rulebook-underneath:HasHomeLinks.SubjectLabel effortless-open-worlds-with-a-rulebook-underneath:HasHomeLinks.ObjectLabel effortless-open-worlds-with-a-rulebook-underneath:HasHomeLinks.Name effortless-open-worlds-with-a-rulebook-underneath:IsSpouseOfLinks.SubjectLabel effortless-open-worlds-with-a-rulebook-underneath:IsSpouseOfLinks.ObjectLabel effortless-open-worlds-with-a-rulebook-underneath:IsSpouseOfLinks.Name effortless-open-worlds-with-a-rulebook-underneath:AttendsLinks.SubjectLabel effortless-open-worlds-with-a-rulebook-underneath:AttendsLinks.ObjectLabel effortless-open-worlds-with-a-rulebook-underneath:AttendsLinks.Name effortless-open-worlds-with-a-rulebook-underneath:IsAncestorOfLinks.SubjectLabel effortless-open-worlds-with-a-rulebook-underneath:IsAncestorOfLinks.ObjectLabel effortless-open-worlds-with-a-rulebook-underneath:IsAncestorOfLinks.Name effortless-open-worlds-with-a-rulebook-underneath:IsChildAtHomeOfLinks.SubjectLabel effortless-open-worlds-with-a-rulebook-underneath:IsChildAtHomeOfLinks.ObjectLabel effortless-open-worlds-with-a-rulebook-underneath:IsChildAtHomeOfLinks.Name effortless-open-worlds-with-a-rulebook-underneath:IsSpouseAtHomeOfLinks.SubjectLabel effortless-open-worlds-with-a-rulebook-underneath:IsSpouseAtHomeOfLinks.ObjectLabel effortless-open-worlds-with-a-rulebook-underneath:IsSpouseAtHomeOfLinks.Name effortless-open-worlds-with-a-rulebook-underneath:LivesAtLinks.SubjectLabel effortless-open-worlds-with-a-rulebook-underneath:LivesAtLinks.ObjectLabel effortless-open-worlds-with-a-rulebook-underneath:LivesAtLinks.Name effortless-open-worlds-with-a-rulebook-underneath:IsGrandparentOfLinks.SubjectLabel effortless-open-worlds-with-a-rulebook-underneath:IsGrandparentOfLinks.ObjectLabel effortless-open-worlds-with-a-rulebook-underneath:IsGrandparentOfLinks.Name effortless-open-worlds-with-a-rulebook-underneath:IsSiblingOfLinks.SubjectLabel effortless-open-worlds-with-a-rulebook-underneath:IsSiblingOfLinks.ObjectLabel effortless-open-worlds-with-a-rulebook-underneath:IsSiblingOfLinks.Name effortless-open-worlds-with-a-rulebook-underneath:TeachesAtLinks.SubjectLabel effortless-open-worlds-with-a-rulebook-underneath:TeachesAtLinks.ObjectLabel effortless-open-worlds-with-a-rulebook-underneath:TeachesAtLinks.Name effortless-open-worlds-with-a-rulebook-underneath:IsClassmateOfLinks.SubjectLabel effortless-open-worlds-with-a-rulebook-underneath:IsClassmateOfLinks.ObjectLabel effortless-open-worlds-with-a-rulebook-underneath:IsClassmateOfLinks.Name effortless-open-worlds-with-a-rulebook-underneath:MakesHomeWithLinks.SubjectLabel effortless-open-worlds-with-a-rulebook-underneath:MakesHomeWithLinks.ObjectLabel effortless-open-worlds-with-a-rulebook-underneath:MakesHomeWithLinks.Name effortless-open-worlds-with-a-rulebook-underneath:PlaysAtLinks.SubjectLabel effortless-open-worlds-with-a-rulebook-underneath:PlaysAtLinks.ObjectLabel effortless-open-worlds-with-a-rulebook-underneath:PlaysAtLinks.Name effortless-open-worlds-with-a-rulebook-underneath:TeachesLinks.SubjectLabel effortless-open-worlds-with-a-rulebook-underneath:TeachesLinks.ObjectLabel effortless-open-worlds-with-a-rulebook-underneath:TeachesLinks.Name effortless-open-worlds-with-a-rulebook-underneath:AttendsLinks.AttendsIsStatedAndIn effortless-open-worlds-with-a-rulebook-underneath:HasHomeLinks.HasHomeIsStatedAndIn effortless-open-worlds-with-a-rulebook-underneath:IsAncestorOfLinks.IsAncestorOfIsStatedAndIn effortless-open-worlds-with-a-rulebook-underneath:IsChildAtHomeOfLinks.IsChildAtHomeOfIsStatedAndIn effortless-open-worlds-with-a-rulebook-underneath:IsParentOfLinks.IsChildOfIsStatedAndIn effortless-open-worlds-with-a-rulebook-underneath:IsClassmateOfLinks.IsClassmateOfIsStatedAndIn effortless-open-worlds-with-a-rulebook-underneath:IsFriendOfLinks.IsFriendOfIsStatedAndIn effortless-open-worlds-with-a-rulebook-underneath:IsGrandparentOfLinks.IsGrandparentOfIsStatedAndIn effortless-open-worlds-with-a-rulebook-underneath:IsParentOfLinks.IsParentOfIsStatedAndIn effortless-open-worlds-with-a-rulebook-underneath:IsSiblingOfLinks.IsSiblingOfIsStatedAndIn effortless-open-worlds-with-a-rulebook-underneath:IsSpouseAtHomeOfLinks.IsSpouseAtHomeOfIsStatedAndIn effortless-open-worlds-with-a-rulebook-underneath:IsSpouseOfLinks.IsSpouseOfIsStatedAndIn effortless-open-worlds-with-a-rulebook-underneath:LivesAtLinks.LivesAtIsStatedAndIn effortless-open-worlds-with-a-rulebook-underneath:MakesHomeWithLinks.MakesHomeWithIsStatedAndIn effortless-open-worlds-with-a-rulebook-underneath:PlaysAtLinks.PlaysAtIsStatedAndIn effortless-open-worlds-with-a-rulebook-underneath:TeachesLinks.TeachesIsStatedAndIn effortless-open-worlds-with-a-rulebook-underneath:TeachesAtLinks.TeachesAtIsStatedAndIn effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsStatedBandstandAndIn effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsStatedBuildingAndIn effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsStatedChildAtHomeAndIn effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsStatedHasNoHomeStatedAndIn effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsStatedHouseAndIn effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsStatedPersonAndIn effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsStatedSchoolAndIn effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsStatedStudentAndIn effortless-open-worlds-with-a-rulebook-underneath:Individuals.IsStatedTeacherAndIn effortless-open-worlds-with-a-rulebook-underneath:AttendsLinks.ConclusionCount effortless-open-worlds-with-a-rulebook-underneath:AttendsLinks.StatedCount effortless-open-worlds-with-a-rulebook-underneath:HasHomeLinks.ConclusionCount effortless-open-worlds-with-a-rulebook-underneath:HasHomeLinks.StatedCount effortless-open-worlds-with-a-rulebook-underneath:Individuals.ConclusionCount effortless-open-worlds-with-a-rulebook-underneath:Individuals.ContradictionCount effortless-open-worlds-with-a-rulebook-underneath:Individuals.StatedCount effortless-open-worlds-with-a-rulebook-underneath:IsAncestorOfLinks.ConclusionCount effortless-open-worlds-with-a-rulebook-underneath:IsAncestorOfLinks.StatedCount effortless-open-worlds-with-a-rulebook-underneath:IsChildAtHomeOfLinks.ConclusionCount effortless-open-worlds-with-a-rulebook-underneath:IsChildAtHomeOfLinks.StatedCount effortless-open-worlds-with-a-rulebook-underneath:IsClassmateOfLinks.ConclusionCount effortless-open-worlds-with-a-rulebook-underneath:IsClassmateOfLinks.StatedCount effortless-open-worlds-with-a-rulebook-underneath:IsFriendOfLinks.ConclusionCount effortless-open-worlds-with-a-rulebook-underneath:IsFriendOfLinks.StatedCount effortless-open-worlds-with-a-rulebook-underneath:IsGrandparentOfLinks.ConclusionCount effortless-open-worlds-with-a-rulebook-underneath:IsGrandparentOfLinks.StatedCount effortless-open-worlds-with-a-rulebook-underneath:IsParentOfLinks.ConclusionCount effortless-open-worlds-with-a-rulebook-underneath:IsParentOfLinks.ContradictionCount effortless-open-worlds-with-a-rulebook-underneath:IsParentOfLinks.StatedCount effortless-open-worlds-with-a-rulebook-underneath:IsSiblingOfLinks.ConclusionCount effortless-open-worlds-with-a-rulebook-underneath:IsSiblingOfLinks.StatedCount effortless-open-worlds-with-a-rulebook-underneath:IsSpouseAtHomeOfLinks.ConclusionCount effortless-open-worlds-with-a-rulebook-underneath:IsSpouseAtHomeOfLinks.StatedCount effortless-open-worlds-with-a-rulebook-underneath:IsSpouseOfLinks.ConclusionCount effortless-open-worlds-with-a-rulebook-underneath:IsSpouseOfLinks.StatedCount effortless-open-worlds-with-a-rulebook-underneath:LivesAtLinks.ConclusionCount effortless-open-worlds-with-a-rulebook-underneath:LivesAtLinks.StatedCount effortless-open-worlds-with-a-rulebook-underneath:MakesHomeWithLinks.ConclusionCount effortless-open-worlds-with-a-rulebook-underneath:MakesHomeWithLinks.StatedCount effortless-open-worlds-with-a-rulebook-underneath:PlaysAtLinks.ConclusionCount effortless-open-worlds-with-a-rulebook-underneath:PlaysAtLinks.StatedCount effortless-open-worlds-with-a-rulebook-underneath:TeachesAtLinks.ConclusionCount effortless-open-worlds-with-a-rulebook-underneath:TeachesAtLinks.StatedCount effortless-open-worlds-with-a-rulebook-underneath:TeachesLinks.ConclusionCount effortless-open-worlds-with-a-rulebook-underneath:TeachesLinks.StatedCount ) .
 
 effortless-open-worlds-with-a-rulebook-underneath:ERBOntologyAxioms
     owl:hasKey ( erb:key ) .
@@ -1710,12 +2337,19 @@ effortless-open-worlds-with-a-rulebook-underneath:ERBReasoningGaps
 effortless-open-worlds-with-a-rulebook-underneath:ERBTables
     owl:hasKey ( erb:key ) .
 
-[] a owl:AllDifferent ; owl:distinctMembers ( effortless-open-worlds-with-a-rulebook-underneath:Individuals effortless-open-worlds-with-a-rulebook-underneath:IsParentOfLinks effortless-open-worlds-with-a-rulebook-underneath:IsFriendOfLinks effortless-open-worlds-with-a-rulebook-underneath:IsSpouseOfLinks effortless-open-worlds-with-a-rulebook-underneath:AttendsLinks effortless-open-worlds-with-a-rulebook-underneath:IsGrandparentOfLinks effortless-open-worlds-with-a-rulebook-underneath:IsSiblingOfLinks effortless-open-worlds-with-a-rulebook-underneath:IsAncestorOfLinks effortless-open-worlds-with-a-rulebook-underneath:IsClassmateOfLinks effortless-open-worlds-with-a-rulebook-underneath:PlaysAtLinks effortless-open-worlds-with-a-rulebook-underneath:TeachesLinks effortless-open-worlds-with-a-rulebook-underneath:Reasoning effortless-open-worlds-with-a-rulebook-underneath:IsGrandparentOfPaths effortless-open-worlds-with-a-rulebook-underneath:ClassDefinitions ) .
+[] a owl:AllDifferent ; owl:distinctMembers ( effortless-open-worlds-with-a-rulebook-underneath:Individuals effortless-open-worlds-with-a-rulebook-underneath:IsParentOfLinks effortless-open-worlds-with-a-rulebook-underneath:IsFriendOfLinks effortless-open-worlds-with-a-rulebook-underneath:HasHomeLinks effortless-open-worlds-with-a-rulebook-underneath:IsSpouseOfLinks effortless-open-worlds-with-a-rulebook-underneath:AttendsLinks effortless-open-worlds-with-a-rulebook-underneath:IsAncestorOfLinks effortless-open-worlds-with-a-rulebook-underneath:IsChildAtHomeOfLinks effortless-open-worlds-with-a-rulebook-underneath:IsSpouseAtHomeOfLinks effortless-open-worlds-with-a-rulebook-underneath:LivesAtLinks effortless-open-worlds-with-a-rulebook-underneath:IsGrandparentOfLinks effortless-open-worlds-with-a-rulebook-underneath:IsSiblingOfLinks effortless-open-worlds-with-a-rulebook-underneath:TeachesAtLinks effortless-open-worlds-with-a-rulebook-underneath:IsClassmateOfLinks effortless-open-worlds-with-a-rulebook-underneath:MakesHomeWithLinks effortless-open-worlds-with-a-rulebook-underneath:PlaysAtLinks effortless-open-worlds-with-a-rulebook-underneath:TeachesLinks effortless-open-worlds-with-a-rulebook-underneath:Reasoning effortless-open-worlds-with-a-rulebook-underneath:IsSpouseAtHomeOfPaths effortless-open-worlds-with-a-rulebook-underneath:IsGrandparentOfPaths effortless-open-worlds-with-a-rulebook-underneath:IsChildAtHomeOfPaths effortless-open-worlds-with-a-rulebook-underneath:LivesAtPaths effortless-open-worlds-with-a-rulebook-underneath:TeachesAtPaths effortless-open-worlds-with-a-rulebook-underneath:ClassDefinitions ) .
+
+effortless-open-worlds-with-a-rulebook-underneath:HasHomeLinks
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty effortless-open-worlds-with-a-rulebook-underneath:subject ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty effortless-open-worlds-with-a-rulebook-underneath:object ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ;
+    owl:hasKey ( erb:key ) .
+
+[] a owl:AllDifferent ; owl:distinctMembers ( effortless-open-worlds-with-a-rulebook-underneath:Clara-hasHome-Home12OldMillRd effortless-open-worlds-with-a-rulebook-underneath:Cleo-hasHome-Home3MarketSq effortless-open-worlds-with-a-rulebook-underneath:Dax-hasHome-Home16OldMillRd effortless-open-worlds-with-a-rulebook-underneath:Donny-hasHome-Home12OldMillRd effortless-open-worlds-with-a-rulebook-underneath:Martin-hasHome-Home12OldMillRd effortless-open-worlds-with-a-rulebook-underneath:MsCarter-hasHome-Home3MarketSq effortless-open-worlds-with-a-rulebook-underneath:Otto-hasHome-Home14OldMillRd effortless-open-worlds-with-a-rulebook-underneath:Rory-hasHome-Home3MarketSq ) .
 
 effortless-open-worlds-with-a-rulebook-underneath:Individuals
     owl:hasKey ( erb:key ) .
 
-[] a owl:AllDifferent ; owl:distinctMembers ( effortless-open-worlds-with-a-rulebook-underneath:BremenElementary effortless-open-worlds-with-a-rulebook-underneath:Clara effortless-open-worlds-with-a-rulebook-underneath:Cleo effortless-open-worlds-with-a-rulebook-underneath:Dax effortless-open-worlds-with-a-rulebook-underneath:Donny effortless-open-worlds-with-a-rulebook-underneath:Martin effortless-open-worlds-with-a-rulebook-underneath:MsCarter effortless-open-worlds-with-a-rulebook-underneath:Otto effortless-open-worlds-with-a-rulebook-underneath:Rory effortless-open-worlds-with-a-rulebook-underneath:TownBandstand ) .
+[] a owl:AllDifferent ; owl:distinctMembers ( effortless-open-worlds-with-a-rulebook-underneath:BremenElementary effortless-open-worlds-with-a-rulebook-underneath:Clara effortless-open-worlds-with-a-rulebook-underneath:Cleo effortless-open-worlds-with-a-rulebook-underneath:Dax effortless-open-worlds-with-a-rulebook-underneath:Donny effortless-open-worlds-with-a-rulebook-underneath:Home12OldMillRd effortless-open-worlds-with-a-rulebook-underneath:Home14OldMillRd effortless-open-worlds-with-a-rulebook-underneath:Home16OldMillRd effortless-open-worlds-with-a-rulebook-underneath:Home3MarketSq effortless-open-worlds-with-a-rulebook-underneath:Martin effortless-open-worlds-with-a-rulebook-underneath:MsCarter effortless-open-worlds-with-a-rulebook-underneath:Otto effortless-open-worlds-with-a-rulebook-underneath:Rory effortless-open-worlds-with-a-rulebook-underneath:TownBandstand ) .
 
 effortless-open-worlds-with-a-rulebook-underneath:IsAncestorOfLinks
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty effortless-open-worlds-with-a-rulebook-underneath:subject ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ;
@@ -1723,6 +2357,19 @@ effortless-open-worlds-with-a-rulebook-underneath:IsAncestorOfLinks
     owl:hasKey ( erb:key ) .
 
 [] a owl:AllDifferent ; owl:distinctMembers ( effortless-open-worlds-with-a-rulebook-underneath:Martin-isAncestorOf-Donny effortless-open-worlds-with-a-rulebook-underneath:MsCarter-isAncestorOf-Cleo effortless-open-worlds-with-a-rulebook-underneath:MsCarter-isAncestorOf-Rory effortless-open-worlds-with-a-rulebook-underneath:Otto-isAncestorOf-Donny effortless-open-worlds-with-a-rulebook-underneath:Otto-isAncestorOf-Martin ) .
+
+effortless-open-worlds-with-a-rulebook-underneath:IsChildAtHomeOfLinks
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty effortless-open-worlds-with-a-rulebook-underneath:subject ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty effortless-open-worlds-with-a-rulebook-underneath:object ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ;
+    owl:hasKey ( erb:key ) .
+
+[] a owl:AllDifferent ; owl:distinctMembers ( effortless-open-worlds-with-a-rulebook-underneath:Cleo-isChildAtHomeOf-MsCarter effortless-open-worlds-with-a-rulebook-underneath:Donny-isChildAtHomeOf-Martin effortless-open-worlds-with-a-rulebook-underneath:Martin-isChildAtHomeOf-Otto effortless-open-worlds-with-a-rulebook-underneath:Rory-isChildAtHomeOf-MsCarter ) .
+
+effortless-open-worlds-with-a-rulebook-underneath:IsChildAtHomeOfPaths
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty effortless-open-worlds-with-a-rulebook-underneath:upper ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ;
+    owl:hasKey ( erb:key ) .
+
+[] a owl:AllDifferent ; owl:distinctMembers ( effortless-open-worlds-with-a-rulebook-underneath:IsChildAtHomeOfPaths-Martin-isParentOf-Donny effortless-open-worlds-with-a-rulebook-underneath:IsChildAtHomeOfPaths-MsCarter-isParentOf-Cleo effortless-open-worlds-with-a-rulebook-underneath:IsChildAtHomeOfPaths-MsCarter-isParentOf-Rory effortless-open-worlds-with-a-rulebook-underneath:IsChildAtHomeOfPaths-Otto-isParentOf-Martin ) .
 
 effortless-open-worlds-with-a-rulebook-underneath:IsClassmateOfLinks
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty effortless-open-worlds-with-a-rulebook-underneath:subject ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ;
@@ -1751,7 +2398,7 @@ effortless-open-worlds-with-a-rulebook-underneath:IsParentOfLinks
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty effortless-open-worlds-with-a-rulebook-underneath:object ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ;
     owl:hasKey ( erb:key ) .
 
-[] a owl:AllDifferent ; owl:distinctMembers ( effortless-open-worlds-with-a-rulebook-underneath:Martin-isParentOf-Donny effortless-open-worlds-with-a-rulebook-underneath:MsCarter-isParentOf-Cleo effortless-open-worlds-with-a-rulebook-underneath:MsCarter-isParentOf-Rory effortless-open-worlds-with-a-rulebook-underneath:Otto-isParentOf-Martin ) .
+[] a owl:AllDifferent ; owl:distinctMembers ( effortless-open-worlds-with-a-rulebook-underneath:IsParentOfLinks-Martin-isParentOf-Donny effortless-open-worlds-with-a-rulebook-underneath:IsParentOfLinks-MsCarter-isParentOf-Cleo effortless-open-worlds-with-a-rulebook-underneath:IsParentOfLinks-MsCarter-isParentOf-Rory effortless-open-worlds-with-a-rulebook-underneath:IsParentOfLinks-Otto-isParentOf-Martin ) .
 
 effortless-open-worlds-with-a-rulebook-underneath:IsSiblingOfLinks
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty effortless-open-worlds-with-a-rulebook-underneath:subject ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ;
@@ -1760,12 +2407,46 @@ effortless-open-worlds-with-a-rulebook-underneath:IsSiblingOfLinks
 
 [] a owl:AllDifferent ; owl:distinctMembers ( effortless-open-worlds-with-a-rulebook-underneath:Cleo-isSiblingOf-Rory effortless-open-worlds-with-a-rulebook-underneath:Rory-isSiblingOf-Cleo ) .
 
+effortless-open-worlds-with-a-rulebook-underneath:IsSpouseAtHomeOfLinks
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty effortless-open-worlds-with-a-rulebook-underneath:subject ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty effortless-open-worlds-with-a-rulebook-underneath:object ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ;
+    owl:hasKey ( erb:key ) .
+
+[] a owl:AllDifferent ; owl:distinctMembers ( effortless-open-worlds-with-a-rulebook-underneath:Clara-isSpouseAtHomeOf-Martin effortless-open-worlds-with-a-rulebook-underneath:Martin-isSpouseAtHomeOf-Clara ) .
+
+effortless-open-worlds-with-a-rulebook-underneath:IsSpouseAtHomeOfPaths
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty effortless-open-worlds-with-a-rulebook-underneath:upper ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ;
+    owl:hasKey ( erb:key ) .
+
+[] a owl:AllDifferent ; owl:distinctMembers ( effortless-open-worlds-with-a-rulebook-underneath:IsSpouseAtHomeOfPaths-Clara-isSpouseOf-Martin effortless-open-worlds-with-a-rulebook-underneath:IsSpouseAtHomeOfPaths-Martin-isSpouseOf-Clara ) .
+
 effortless-open-worlds-with-a-rulebook-underneath:IsSpouseOfLinks
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty effortless-open-worlds-with-a-rulebook-underneath:subject ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ;
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty effortless-open-worlds-with-a-rulebook-underneath:object ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ;
     owl:hasKey ( erb:key ) .
 
-[] a owl:AllDifferent ; owl:distinctMembers ( effortless-open-worlds-with-a-rulebook-underneath:Martin-isSpouseOf-Clara effortless-open-worlds-with-a-rulebook-underneath:Clara-isSpouseOf-Martin ) .
+[] a owl:AllDifferent ; owl:distinctMembers ( effortless-open-worlds-with-a-rulebook-underneath:IsSpouseOfLinks-Martin-isSpouseOf-Clara effortless-open-worlds-with-a-rulebook-underneath:IsSpouseOfLinks-Clara-isSpouseOf-Martin ) .
+
+effortless-open-worlds-with-a-rulebook-underneath:LivesAtLinks
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty effortless-open-worlds-with-a-rulebook-underneath:subject ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty effortless-open-worlds-with-a-rulebook-underneath:object ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ;
+    owl:hasKey ( erb:key ) .
+
+[] a owl:AllDifferent ; owl:distinctMembers ( effortless-open-worlds-with-a-rulebook-underneath:Clara-livesAt-Home12OldMillRd effortless-open-worlds-with-a-rulebook-underneath:Clara-livesAt-Home14OldMillRd effortless-open-worlds-with-a-rulebook-underneath:Cleo-livesAt-Home3MarketSq effortless-open-worlds-with-a-rulebook-underneath:Dax-livesAt-Home16OldMillRd effortless-open-worlds-with-a-rulebook-underneath:Donny-livesAt-Home12OldMillRd effortless-open-worlds-with-a-rulebook-underneath:Donny-livesAt-Home14OldMillRd effortless-open-worlds-with-a-rulebook-underneath:Martin-livesAt-Home12OldMillRd effortless-open-worlds-with-a-rulebook-underneath:Martin-livesAt-Home14OldMillRd effortless-open-worlds-with-a-rulebook-underneath:MsCarter-livesAt-Home3MarketSq effortless-open-worlds-with-a-rulebook-underneath:Otto-livesAt-Home14OldMillRd effortless-open-worlds-with-a-rulebook-underneath:Rory-livesAt-Home3MarketSq ) .
+
+effortless-open-worlds-with-a-rulebook-underneath:LivesAtPaths
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty effortless-open-worlds-with-a-rulebook-underneath:upper ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty effortless-open-worlds-with-a-rulebook-underneath:lower ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ;
+    owl:hasKey ( erb:key ) .
+
+[] a owl:AllDifferent ; owl:distinctMembers ( effortless-open-worlds-with-a-rulebook-underneath:Clara-makesHomeWith-Martin-Martin-hasHome-Home12OldMillRd effortless-open-worlds-with-a-rulebook-underneath:Clara-makesHomeWith-Otto-Otto-hasHome-Home14OldMillRd effortless-open-worlds-with-a-rulebook-underneath:Cleo-makesHomeWith-MsCarter-MsCarter-hasHome-Home3MarketSq effortless-open-worlds-with-a-rulebook-underneath:Donny-makesHomeWith-Clara-Clara-hasHome-Home12OldMillRd effortless-open-worlds-with-a-rulebook-underneath:Donny-makesHomeWith-Martin-Martin-hasHome-Home12OldMillRd effortless-open-worlds-with-a-rulebook-underneath:Donny-makesHomeWith-Otto-Otto-hasHome-Home14OldMillRd effortless-open-worlds-with-a-rulebook-underneath:Martin-makesHomeWith-Clara-Clara-hasHome-Home12OldMillRd effortless-open-worlds-with-a-rulebook-underneath:Martin-makesHomeWith-Otto-Otto-hasHome-Home14OldMillRd effortless-open-worlds-with-a-rulebook-underneath:Rory-makesHomeWith-MsCarter-MsCarter-hasHome-Home3MarketSq ) .
+
+effortless-open-worlds-with-a-rulebook-underneath:MakesHomeWithLinks
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty effortless-open-worlds-with-a-rulebook-underneath:subject ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty effortless-open-worlds-with-a-rulebook-underneath:object ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ;
+    owl:hasKey ( erb:key ) .
+
+[] a owl:AllDifferent ; owl:distinctMembers ( effortless-open-worlds-with-a-rulebook-underneath:Clara-makesHomeWith-Martin effortless-open-worlds-with-a-rulebook-underneath:Clara-makesHomeWith-Otto effortless-open-worlds-with-a-rulebook-underneath:Cleo-makesHomeWith-MsCarter effortless-open-worlds-with-a-rulebook-underneath:Donny-makesHomeWith-Clara effortless-open-worlds-with-a-rulebook-underneath:Donny-makesHomeWith-Martin effortless-open-worlds-with-a-rulebook-underneath:Donny-makesHomeWith-Otto effortless-open-worlds-with-a-rulebook-underneath:Martin-makesHomeWith-Clara effortless-open-worlds-with-a-rulebook-underneath:Martin-makesHomeWith-Otto effortless-open-worlds-with-a-rulebook-underneath:Rory-makesHomeWith-MsCarter ) .
 
 effortless-open-worlds-with-a-rulebook-underneath:PlaysAtLinks
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty effortless-open-worlds-with-a-rulebook-underneath:subject ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ;
@@ -1773,6 +2454,16 @@ effortless-open-worlds-with-a-rulebook-underneath:PlaysAtLinks
     owl:hasKey ( erb:key ) .
 
 effortless-open-worlds-with-a-rulebook-underneath:Reasoning
+    owl:hasKey ( erb:key ) .
+
+effortless-open-worlds-with-a-rulebook-underneath:TeachesAtLinks
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty effortless-open-worlds-with-a-rulebook-underneath:subject ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty effortless-open-worlds-with-a-rulebook-underneath:object ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ;
+    owl:hasKey ( erb:key ) .
+
+effortless-open-worlds-with-a-rulebook-underneath:TeachesAtPaths
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty effortless-open-worlds-with-a-rulebook-underneath:upper ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty effortless-open-worlds-with-a-rulebook-underneath:lower ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ;
     owl:hasKey ( erb:key ) .
 
 effortless-open-worlds-with-a-rulebook-underneath:TeachesLinks

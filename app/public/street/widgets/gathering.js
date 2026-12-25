@@ -14,8 +14,7 @@ function layoutPlayers() {
     // juggler goes to the spot just beside the park instead and juggles, and ignores their friends. Whoever goes to a school walks from its front (crossing at
     // the side of it), everybody else from the house. The walks are made quicker when the park is far, so there is always time to play.
     const juggles = (m) => !!plan.people.find((q) => q.id === m)?.juggler;
-    const mates = (m) => (plan.friends[m] || []).filter((f) => !juggles(f));
-    const going = plan.people.map((q) => q.id).filter((m) => juggles(m) || (mates(m).length && !juggles(m)));
+    const going = plan.people.map((q) => q.id).filter((m) => juggles(m) || (plan.friends[m] || []).length);
     const spotJ = { x: park.x0 + park.w + 46, y: LAWN_Y };
     let slot = 0;
     going.forEach((m) => {
@@ -38,10 +37,10 @@ function draw() {
   const playground = S.w.place.playground;
     { const g = playground(layers.places, L.park.x0, L.park.k); g.classList.add('park'); g.querySelector('title').remove();          // (no tooltip: the park says who plays here in a popup of its own)
       // Who plays here and why (hover the park): the friends, each with whose friend they are; a juggler is beside it instead.
-      const name = (id) => plan.people.find((q) => q.id === id)?.label ?? id, pals = plan.people.filter((q) => (plan.friends[q.id] || []).length);
-      why(g, 'The park', pals.length ? 'Friends go to the park every afternoon and play there until it is time to go home.' : 'Nobody in the world is a friend of anybody yet. Friends go to the park every afternoon and play there.',
-        { facts: ['is friend of', 'every afternoon'], rows: pals.map((q) => ({ id: q.id, chips: [`friend of ${plan.friends[q.id].map(name).join(' and ')}`, ...(q.juggler ? ['juggles beside it instead'] : [])] })) }); }
-    { const sign = mk('text', { class: 'sign park-name', x: L.park.x0 + L.park.w / 2, y: 252 - 66 }, layers.places); sign.textContent = 'Park'; }
+      const name = (id) => plan.people.find((q) => q.id === id)?.label ?? id, pals = plan.people.filter((q) => (plan.friends[q.id] || []).length), w = S.words, friend = S.propertyWords(S.term('Gathering', 'friend'));
+      why(g, w('street-park-head'), w(pals.length ? 'street-park-lead' : 'street-park-lead-none'),
+        { facts: [friend, w('street-chip-afternoon')], rows: pals.map((q) => ({ id: q.id, chips: [`${friend} ${plan.friends[q.id].map(name).join(', ')}`, ...(q.juggler ? [w('street-chip-juggles')] : [])] })) }); }
+    { const sign = mk('text', { class: 'sign park-name', x: L.park.x0 + L.park.w / 2, y: 252 - 66 }, layers.places); sign.textContent = S.words('street-park-sign'); }
 }
 
 export default {

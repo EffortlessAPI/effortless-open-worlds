@@ -73,12 +73,13 @@ app.post('/api/owl/check', route(async (req) => {
   else {
     // (with HermiT's self links stated and HermiT asked again: r is that last comparison, and what it says is of the rows with them stated. "The same N
     // facts" is the page's own count, before anything was stated, and is said only when nothing but the self links stood between the two; when facts
-    // HermiT drew from them hold here once they are stated, r.followedOnceStated lists them and no row of words says so yet)
+    // HermiT drew from them hold here once they are stated, r.followedOnceStated lists them: owl-check-followed says so)
     const plainAgree = r.agree && !r.followedOnceStated.length;
     message = [plainAgree ? T('owl-check-agree', { facts: r.firstAsking.here.facts }) : null,
       r.agree ? null : T('owl-check-differ', { count: r.onlyHere.length + r.onlyReasoner.length, reasoner: some(r.onlyReasoner) || T('concepts-none'), here: some(r.onlyHere) || T('concepts-none') }),
       r.pending.length ? T('owl-check-pending', { count: r.pending.length, facts: some(r.pending) }) : null,
-      r.selfLinks.length ? T('owl-check-self', { count: r.selfLinks.length, facts: some(r.selfLinks.map((f) => f.join(' '))) }) : null].filter(Boolean).join(' ');
+      r.selfLinks.length ? T('owl-check-self', { count: r.selfLinks.length, facts: some(r.selfLinks.map((f) => f.join(' '))) }) : null,
+      r.followedOnceStated.length ? T('owl-check-followed', { count: r.followedOnceStated.length, facts: some(r.followedOnceStated) }) : null].filter(Boolean).join(' ');
   }
   return { ...r, message };
 }));

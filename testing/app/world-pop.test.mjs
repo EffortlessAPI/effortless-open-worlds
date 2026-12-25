@@ -35,10 +35,10 @@ test('the full world is version 1 with everything on; the basic world is her fam
     assert.ok(full.properties.every((r) => isIn(full, r.PropertyId)), 'and every property');
     // (who says a fact of a kind: a link's subject, or whoever says a value)
     const said = (t, p) => [...t.links.filter((l) => l.property === p && l.stated).map((l) => l.subject), ...t.values.filter((v) => v.property === p).map((v) => v.individual)].sort();
-    const EXTRA = ['hasAddress', 'hasFavoriteColor', 'isJuggler', 'isSiblingOf'];
+    const EXTRA = ['hasHome', 'hasFavoriteColor', 'isJuggler', 'isSiblingOf'];
     assert.deepEqual(said(full, 'isSiblingOf'), ['Donny'], 'siblings');
     assert.deepEqual(said(full, 'isJuggler'), ['Tessa'], 'a juggler');
-    assert.equal(said(full, 'hasAddress').length, 6, 'everybody\'s address');
+    assert.equal(said(full, 'hasHome').length, 6, 'everybody\'s home');
     assert.ok(full.individuals.some((r) => r.id === 'BremenHigh'));
 
     const resets = (await app.api('GET', '/api/world/resets')).resets.map((r) => r.id);

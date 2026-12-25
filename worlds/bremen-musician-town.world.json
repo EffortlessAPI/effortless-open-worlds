@@ -30,6 +30,19 @@
       "id": "playsAt",
       "label": "plays at",
       "kind": "link"
+    },
+    {
+      "id": "teachesAt",
+      "label": "teaches at",
+      "kind": "link"
+    }
+  ],
+  "axioms": [
+    {
+      "kind": "chain",
+      "property": "teachesAt",
+      "first": "teaches",
+      "second": "attends"
     }
   ],
   "individuals": [
@@ -149,6 +162,34 @@
           "shirt": "#2f8f9b",
           "glasses": true
         }
+      }
+    },
+    {
+      "id": "Home14OldMillRd",
+      "label": "14 Old Mill Rd",
+      "portrait": {
+        "emoji": "🏠"
+      }
+    },
+    {
+      "id": "Home12OldMillRd",
+      "label": "12 Old Mill Rd",
+      "portrait": {
+        "emoji": "🏠"
+      }
+    },
+    {
+      "id": "Home16OldMillRd",
+      "label": "16 Old Mill Rd",
+      "portrait": {
+        "emoji": "🏠"
+      }
+    },
+    {
+      "id": "Home3MarketSq",
+      "label": "3 Market Sq",
+      "portrait": {
+        "emoji": "🏠"
       }
     },
     {
@@ -392,44 +433,104 @@
       "crimson"
     ],
     [
+      "Home14OldMillRd",
+      "isA",
+      "House"
+    ],
+    [
+      "Home14OldMillRd",
+      "houseNumber",
+      14
+    ],
+    [
+      "Home14OldMillRd",
+      "onStreet",
+      "Old Mill Rd"
+    ],
+    [
+      "Home12OldMillRd",
+      "isA",
+      "House"
+    ],
+    [
+      "Home12OldMillRd",
+      "houseNumber",
+      12
+    ],
+    [
+      "Home12OldMillRd",
+      "onStreet",
+      "Old Mill Rd"
+    ],
+    [
+      "Home16OldMillRd",
+      "isA",
+      "House"
+    ],
+    [
+      "Home16OldMillRd",
+      "houseNumber",
+      16
+    ],
+    [
+      "Home16OldMillRd",
+      "onStreet",
+      "Old Mill Rd"
+    ],
+    [
+      "Home3MarketSq",
+      "isA",
+      "House"
+    ],
+    [
+      "Home3MarketSq",
+      "houseNumber",
+      3
+    ],
+    [
+      "Home3MarketSq",
+      "onStreet",
+      "Market Sq"
+    ],
+    [
       "Otto",
-      "hasAddress",
-      "14 Old Mill Rd"
+      "hasHome",
+      "Home14OldMillRd"
     ],
     [
       "Martin",
-      "hasAddress",
-      "12 Old Mill Rd"
+      "hasHome",
+      "Home12OldMillRd"
     ],
     [
       "Clara",
-      "hasAddress",
-      "12 Old Mill Rd"
+      "hasHome",
+      "Home12OldMillRd"
     ],
     [
       "Donny",
-      "hasAddress",
-      "12 Old Mill Rd"
+      "hasHome",
+      "Home12OldMillRd"
     ],
     [
       "Dax",
-      "hasAddress",
-      "16 Old Mill Rd"
-    ],
-    [
-      "MsCarter",
-      "hasAddress",
-      "3 Market Sq"
+      "hasHome",
+      "Home16OldMillRd"
     ],
     [
       "Cleo",
-      "hasAddress",
-      "3 Market Sq"
+      "hasHome",
+      "Home3MarketSq"
     ],
     [
       "Rory",
-      "hasAddress",
-      "3 Market Sq"
+      "hasHome",
+      "Home3MarketSq"
+    ],
+    [
+      "MsCarter",
+      "hasHome",
+      "Home3MarketSq"
     ],
     [
       "MsCarter",
@@ -508,7 +609,7 @@
     "subclass": true
   },
   "uses": {
-    "hasRole": false, "hasFavoriteColor": false, "isJuggler": false
+    "hasRole": false, "hasFavoriteColor": false, "isJuggler": false, "livesAt": true, "makesHomeWith": true, "isSpouseAtHomeOf": true, "isChildAtHomeOf": true
   },
   "settings": {
     "BigSchoolMinSize": 3
