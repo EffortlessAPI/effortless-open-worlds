@@ -92,7 +92,11 @@ def page(onto, turtle_name: str) -> str:
             elif a["Kind"] == "subproperty":
                 lines.append(f"<li><code>rdfs:subPropertyOf</code> {first}</li>")
             elif a["Kind"] == "chain":
-                lines.append(f"<li><code>owl:propertyChainAxiom</code> ( {first} {term(onto.property_iri[a['Second']])} )</li>")
+                # (a chain may begin from a class, go through one, and be of one link: the class's own property of being itself, owl:hasSelf, is its link there)
+                self = lambda c: f"<code>{e(c)}</code> itself"  # noqa: E731
+                parts = ([self(a['From'])] if a.get('From') else []) + [first] + ([self(a['Through'])] if a.get('Through') else []) \
+                    + ([term(onto.property_iri[a['Second']])] if a.get('Second') else [])
+                lines.append(f"<li><code>owl:propertyChainAxiom</code> ( {' '.join(parts)} )</li>")
             elif a["Kind"] == "disjoint":
                 lines.append(f"<li><code>owl:propertyDisjointWith</code> {first}</li>")
         lines.append(links(onto.property_links.get(pid, [])))

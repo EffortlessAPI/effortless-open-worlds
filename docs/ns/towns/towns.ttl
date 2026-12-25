@@ -18,9 +18,9 @@
     dcterms:title "Effortless Open Worlds, with a rulebook underneath" ;
     dcterms:description "Generated from a rulebook in the ontology form by the Effortless tool rulebook-to-ontology: every class, property, axiom and fact here is a row of that rulebook." ;
     dcterms:source <https://jessicatalisman.substack.com/p/what-is-an-ontology> ;
-    rdfs:comment "Outside OWL 2 RL (inside OWL 2 DL): the definition of towns:BigSchool (a minimum cardinality); the definition of towns:BigSchoolStudent (an existential, owl:someValuesFrom, in an equivalence)." ;
-    owl:versionIRI <https://effortlessapi.github.io/effortless-open-worlds/ns/towns/version/c6d4e4b1b7b87f5d> ;
-    owl:versionInfo "c6d4e4b1b7b87f5d" .
+    rdfs:comment "Outside OWL 2 RL (inside OWL 2 DL): the chain of parentHome from ChildAtHome (owl:hasSelf); the chain of spouseHome from HasNoHomeStated (owl:hasSelf); the definition of towns:BigSchool (a minimum cardinality); the definition of towns:BigSchoolStudent (an existential, owl:someValuesFrom, in an equivalence)." ;
+    owl:versionIRI <https://effortlessapi.github.io/effortless-open-worlds/ns/towns/version/60b67044f8b63e0c> ;
+    owl:versionInfo "60b67044f8b63e0c" .
 
 dcterms:title a owl:AnnotationProperty .
 dcterms:description a owl:AnnotationProperty .
@@ -43,6 +43,10 @@ towns:Student a owl:Class ;
     rdfs:label "Student" ;
     rdfs:subClassOf towns:Person .
 
+towns:House a owl:Class ;
+    rdfs:label "House" ;
+    owl:disjointWith towns:Person .
+
 towns:Teacher a owl:Class ;
     rdfs:label "Teacher" .
 
@@ -54,6 +58,9 @@ towns:BigSchool a owl:Class ;
 
 towns:BigSchoolStudent a owl:Class ;
     rdfs:label "At a big school" .
+
+towns:Juggles a owl:Class ;
+    rdfs:label "Juggler" .
 
 # Properties
 
@@ -101,15 +108,12 @@ towns:isGrandparentOf a owl:ObjectProperty ;
     owl:propertyChainAxiom ( towns:isParentOf towns:isParentOf ) .
 
 towns:isAncestorOf a owl:ObjectProperty, owl:TransitiveProperty ;
-    rdfs:label "is ancestor of" .
+    rdfs:label "is ancestor of" ;
+    rdfs:domain towns:Person ;
+    rdfs:range towns:Person .
 
 towns:hasFavoriteColor a owl:DatatypeProperty ;
     rdfs:label "has favorite color" ;
-    rdfs:domain towns:Person ;
-    rdfs:range xsd:string .
-
-towns:hasAddress a owl:DatatypeProperty ;
-    rdfs:label "has address" ;
     rdfs:domain towns:Person ;
     rdfs:range xsd:string .
 
@@ -122,6 +126,35 @@ towns:isSiblingOf a owl:ObjectProperty, owl:SymmetricProperty ;
     rdfs:label "is sibling of" ;
     rdfs:domain towns:Person .
 
+towns:hasHome a owl:ObjectProperty ;
+    rdfs:label "has home" ;
+    rdfs:domain towns:Person ;
+    rdfs:range towns:House ;
+    rdfs:subPropertyOf towns:livesAt .
+
+towns:livesAt a owl:ObjectProperty ;
+    rdfs:label "lives at" ;
+    rdfs:range towns:House ;
+    owl:propertyChainAxiom ( towns:homeWith towns:hasHome ) .
+
+towns:homeWith a owl:ObjectProperty, owl:TransitiveProperty ;
+    rdfs:label "makes their home with" .
+
+towns:parentHome a owl:ObjectProperty ;
+    rdfs:label "makes their home with their parent" ;
+    rdfs:subPropertyOf towns:homeWith ;
+    owl:propertyChainAxiom ( towns:ChildAtHomeSelf towns:isChildOf ) .
+
+towns:houseNumber a owl:DatatypeProperty ;
+    rdfs:label "has house number" ;
+    rdfs:domain towns:House ;
+    rdfs:range xsd:integer .
+
+towns:onStreet a owl:DatatypeProperty ;
+    rdfs:label "is on street" ;
+    rdfs:domain towns:House ;
+    rdfs:range xsd:string .
+
 towns:teaches a owl:ObjectProperty ;
     rdfs:label "teaches" .
 
@@ -131,14 +164,43 @@ towns:isClassmateOf a owl:ObjectProperty, owl:SymmetricProperty ;
 towns:playsAt a owl:ObjectProperty ;
     rdfs:label "plays at" .
 
+towns:teachesAt a owl:ObjectProperty ;
+    rdfs:label "teaches at" ;
+    owl:propertyChainAxiom ( towns:teaches towns:attends ) .
+
+towns:spouseHome a owl:ObjectProperty ;
+    rdfs:label "makes their home with their spouse" ;
+    rdfs:subPropertyOf towns:homeWith ;
+    owl:propertyChainAxiom ( towns:HasNoHomeStatedSelf towns:isSpouseOf ) .
+
+towns:ChildAtHome a owl:Class ;
+    rdfs:label "Child at home" .
+
+towns:ChildAtHomeSelf a owl:ObjectProperty ;
+    rdfs:label "is this Child at home itself" ;
+    rdfs:comment "Links a ChildAtHome to itself and nothing else: the first link of the chain of parentHome, which therefore holds only from a ChildAtHome." .
+
+towns:ChildAtHome owl:equivalentClass [ a owl:Restriction ; owl:onProperty towns:ChildAtHomeSelf ; owl:hasSelf true ] .
+
+towns:HasNoHomeStated a owl:Class ;
+    rdfs:label "Has no home stated" .
+
+towns:HasNoHomeStatedSelf a owl:ObjectProperty ;
+    rdfs:label "is this Has no home stated itself" ;
+    rdfs:comment "Links a HasNoHomeStated to itself and nothing else: the first link of the chain of spouseHome, which therefore holds only from a HasNoHomeStated." .
+
+towns:HasNoHomeStated owl:equivalentClass [ a owl:Restriction ; owl:onProperty towns:HasNoHomeStatedSelf ; owl:hasSelf true ] .
+
 # Said by the rulebook beyond the ontology form (class axioms, ERBOntologyAxioms)
 
 towns:BigSchool owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( towns:School [ a owl:Restriction ; owl:onProperty [ owl:inverseOf towns:attends ] ; owl:minQualifiedCardinality "3"^^xsd:nonNegativeInteger ; owl:onClass towns:Student ] ) ] .
 towns:BigSchool rdfs:comment "BigSchool is defined: a member is exactly something that is a School, and that is what at least 3 Student have attends to. Membership is concluded, never stated. The number 3 is pinned to the value of Graphs.BigSchoolMinSize when the ontology was built: a change to that setting is a new ontology." .
 towns:BigSchoolStudent owl:equivalentClass [ a owl:Restriction ; owl:onProperty towns:attends ; owl:someValuesFrom towns:BigSchool ] .
 towns:BigSchoolStudent rdfs:comment "BigSchoolStudent is defined: a member is exactly something that has attends to some BigSchool. Membership is concluded, never stated." .
+towns:Juggles owl:equivalentClass [ a owl:Restriction ; owl:onProperty towns:isJuggler ; owl:hasValue "true"^^xsd:boolean ] .
+towns:Juggles rdfs:comment "Juggles is defined: a member is exactly something that has isJuggler \"true\". Membership is concluded, never stated." .
 [] a owl:AllDifferent ;
-    owl:distinctMembers ( towns:BremenElementary towns:Clara towns:Cleo towns:Dax towns:Donny towns:Martin towns:MsCarter towns:Otto towns:Rory towns:TownBandstand ) .
+    owl:distinctMembers ( towns:BremenElementary towns:Clara towns:Cleo towns:Dax towns:Donny towns:Home12OldMillRd towns:Home14OldMillRd towns:Home16OldMillRd towns:Home3MarketSq towns:Martin towns:MsCarter towns:Otto towns:Rory towns:TownBandstand ) .
 
 # Terms of other vocabularies that the links above name
 
@@ -158,19 +220,19 @@ towns:Otto a owl:NamedIndividual ;
     rdfs:label "Otto" ;
     rdfs:seeAlso <world:bremen-musician-town> ;
     towns:isParentOf towns:Martin ;
-    towns:hasAddress "14 Old Mill Rd"^^xsd:string .
+    towns:hasHome towns:Home14OldMillRd .
 
 towns:Martin a owl:NamedIndividual ;
     rdfs:label "Martin" ;
     rdfs:seeAlso <world:bremen-musician-town> ;
     towns:isParentOf towns:Donny ;
     towns:isSpouseOf towns:Clara ;
-    towns:hasAddress "12 Old Mill Rd"^^xsd:string .
+    towns:hasHome towns:Home12OldMillRd .
 
 towns:Clara a owl:NamedIndividual ;
     rdfs:label "Clara" ;
     rdfs:seeAlso <world:bremen-musician-town> ;
-    towns:hasAddress "12 Old Mill Rd"^^xsd:string .
+    towns:hasHome towns:Home12OldMillRd .
 
 towns:Donny a owl:NamedIndividual ;
     rdfs:label "Donny" ;
@@ -178,14 +240,14 @@ towns:Donny a owl:NamedIndividual ;
     towns:isFriendOf towns:Dax, towns:Cleo ;
     towns:attends towns:BremenElementary ;
     towns:hasGradeLevel "3"^^xsd:integer ;
-    towns:hasAddress "12 Old Mill Rd"^^xsd:string .
+    towns:hasHome towns:Home12OldMillRd .
 
 towns:Dax a owl:NamedIndividual ;
     rdfs:label "Dax" ;
     rdfs:seeAlso <world:bremen-musician-town> ;
     towns:attends towns:BremenElementary ;
     towns:hasGradeLevel "3"^^xsd:integer ;
-    towns:hasAddress "16 Old Mill Rd"^^xsd:string .
+    towns:hasHome towns:Home16OldMillRd .
 
 towns:Cleo a owl:NamedIndividual ;
     rdfs:label "Cleo" ;
@@ -194,20 +256,44 @@ towns:Cleo a owl:NamedIndividual ;
     towns:attends towns:BremenElementary ;
     towns:hasGradeLevel "3"^^xsd:integer ;
     towns:isSiblingOf towns:Rory ;
-    towns:hasAddress "3 Market Sq"^^xsd:string .
+    towns:hasHome towns:Home3MarketSq .
 
 towns:Rory a owl:NamedIndividual ;
     rdfs:label "Rory" ;
     rdfs:seeAlso <world:bremen-musician-town> ;
     towns:attends towns:BremenElementary ;
     towns:hasGradeLevel "3"^^xsd:integer ;
-    towns:hasAddress "3 Market Sq"^^xsd:string .
+    towns:hasHome towns:Home3MarketSq .
 
 towns:MsCarter a owl:NamedIndividual, towns:Person, towns:Teacher ;
     rdfs:label "Ms. Carter" ;
     rdfs:seeAlso <world:bremen-musician-town> ;
     towns:isParentOf towns:Cleo, towns:Rory ;
-    towns:hasAddress "3 Market Sq"^^xsd:string .
+    towns:hasHome towns:Home3MarketSq .
+
+towns:Home14OldMillRd a owl:NamedIndividual, towns:House ;
+    rdfs:label "14 Old Mill Rd" ;
+    rdfs:seeAlso <world:bremen-musician-town> ;
+    towns:houseNumber "14"^^xsd:integer ;
+    towns:onStreet "Old Mill Rd"^^xsd:string .
+
+towns:Home12OldMillRd a owl:NamedIndividual, towns:House ;
+    rdfs:label "12 Old Mill Rd" ;
+    rdfs:seeAlso <world:bremen-musician-town> ;
+    towns:houseNumber "12"^^xsd:integer ;
+    towns:onStreet "Old Mill Rd"^^xsd:string .
+
+towns:Home16OldMillRd a owl:NamedIndividual, towns:House ;
+    rdfs:label "16 Old Mill Rd" ;
+    rdfs:seeAlso <world:bremen-musician-town> ;
+    towns:houseNumber "16"^^xsd:integer ;
+    towns:onStreet "Old Mill Rd"^^xsd:string .
+
+towns:Home3MarketSq a owl:NamedIndividual, towns:House ;
+    rdfs:label "3 Market Sq" ;
+    rdfs:seeAlso <world:bremen-musician-town> ;
+    towns:houseNumber "3"^^xsd:integer ;
+    towns:onStreet "Market Sq"^^xsd:string .
 
 towns:BremenElementary a owl:NamedIndividual ;
     rdfs:label "Bremen Elementary" ;
