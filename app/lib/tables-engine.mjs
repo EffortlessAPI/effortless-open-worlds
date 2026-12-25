@@ -364,6 +364,7 @@ export function createTablesEngine({ tables, ws, projectDir, workDir, effortless
     },
     // Every engine's answers for the tables as they are, compared by the conformance harness's own rule (as the stored rulebook's are).
     // An engine whose part cannot be made here is left out by the comparison itself, with why (its status).
-    async compare(engine) { const { h } = await ready(engine); for (const row of engineRows()) await prepare(h, row.EngineId).catch(() => {}); return h.engines.compare(); },
+    // (whole: every differing cell, not the first hundred; rowsAt: the rows the tables were written for)
+    async compare(engine, { whole = false } = {}) { const version = ws.version; const { h } = await ready(engine); for (const row of engineRows()) await prepare(h, row.EngineId).catch(() => {}); return { ...(await h.engines.compare({ whole })), rowsAt: version, at: h.sheet.now ?? null }; },
   };
 }

@@ -18,9 +18,11 @@ const CHECK_LIMIT_MS = 6 * 60 * 1000;   // the reasoner's own limit is 5 minutes
 
 export function createOwl({ ws, concepts, worldFacts }) {
   // The live ontology, and with `conclusions` what the engine concluded from it (for the reasoner's comparison).
-  async function live(engine, { conclusions = false, id } = {}) {
+  // tables: the conclusions are the world's tables' whatever the world's size (what every page shows: the stored rulebook's own engine concludes nothing
+  // for a kind of fact a world brings, so in a small world of such kinds it holds less than the pages do).
+  async function live(engine, { conclusions = false, id, tables = false } = {}) {
     const { doc, nextCandidate } = await concepts.ontology(engine);
-    if (conclusions && !isStepByStep(ws)) {
+    if (conclusions && (tables || !isStepByStep(ws))) {
       // A world past the step-by-step size has no candidate rows: the stored rulebook holds what was stated, and what this app concludes is
       // what holds in the world's tables (candidates.mjs, stepByStepUpTo). So the facts handed to the reasoner's comparison are those: a row for
       // each link and each class membership the tables hold, stated or concluded. A class the rulebook DEFINES is left out, as it is for a
@@ -84,10 +86,19 @@ export function createOwl({ ws, concepts, worldFacts }) {
 
     // The rulebook's competency questions (CompetencyQuestions rows), asked of the ontology as it is now: by this
     // engine's values, by HermiT and by SHACL's closed world. Which are asked and how each is graded is the platform's.
-    ask: (engine, id) => concepts.inTemp(async (dir) => {
-      const { doc } = await live(engine, { conclusions: true, id });
+    // about: only the questions one thing is the subject or the object of, answered by what the world's tables hold (the validator's: lib/validator.mjs).
+    ask: (engine, id, { about = null } = {}) => concepts.inTemp(async (dir) => {
+      const { doc } = await live(engine, { conclusions: true, id, tables: about !== null });
       await ensurePythonPackages();
-      return JSON.parse(await concepts.platform('owl_reasoner.py', ['ask', concepts.put(dir, 'ontology.json', doc)], { timeout: CHECK_LIMIT_MS, packages: true }));
+      return JSON.parse(await concepts.platform('owl_reasoner.py', ['ask', concepts.put(dir, 'ontology.json', doc), ...(about !== null ? ['--about', about] : [])], { timeout: CHECK_LIMIT_MS, packages: true }));
+    }),
+
+    // HermiT's reading alone, for the rules that are switched on: every link and every class it holds, in the rulebook's own ids, with nothing
+    // compared (owl_reasoner.py reading). An ontology it finds inconsistent or refuses is read a second time without the axioms that only forbid.
+    reading: (engine) => concepts.inTemp(async (dir) => {
+      const { doc } = await live(engine);
+      await ensurePythonPackages();
+      return JSON.parse(await concepts.platform('owl_reasoner.py', ['reading', concepts.put(dir, 'ontology.json', doc)], { timeout: CHECK_LIMIT_MS, packages: true }));
     }),
 
     // HermiT's reading of the ontology as it is now, for the rules that are switched on, beside this engine's.

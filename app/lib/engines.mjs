@@ -17,6 +17,16 @@ import { fileURLToPath } from 'node:url';
 import { DATABASE_TABLES } from './hub.mjs';
 
 const norm = (name) => name.toLowerCase().replace(/_/g, '');
+// Postgres keeps the first 63 bytes of a name and drops the rest without a word, so a field whose column would be longer is in the database under
+// the name cut short (the tables of a world with a long kind of fact: IsOutOfServiceToFromIsOutOfServiceToLinksReversedCount, 67 bytes as a column;
+// the Valley Line's day one could not be read on Postgres at all, 2026-12-24). The column of such a field is the one of exactly that length that its
+// name begins with, when it is the only field of the table that does: read from the database, as every other column is.
+const PG_NAME_BYTES = 63;
+const cutShort = (columns, field, fields) => {
+  const begins = (f, c) => Buffer.byteLength(c) === PG_NAME_BYTES && norm(f).startsWith(norm(c)) && norm(f) !== norm(c);
+  const found = columns.filter((c) => begins(field, c));
+  return found.length === 1 && fields.filter((f) => begins(f, found[0])).length === 1 ? found[0] : null;
+};
 
 // One value in the shape the page expects, whatever the engine's own spelling of it.
 // A blank yes/no field stays blank (null): the model is open world, so a fact that
@@ -351,7 +361,7 @@ class PostgresEngine {
       const view = relations.find((r) => r.startsWith('vw_') && norm(r.slice(3)) === norm(name));
       if (!base || !view) { names[name] = null; continue; }   // a table the database build leaves out (__meta__)
       const pick = (relation, fields) => Object.fromEntries(fields.map((f) => {
-        const col = byRelation[relation].find((c) => norm(c) === norm(f));
+        const col = byRelation[relation].find((c) => norm(c) === norm(f)) ?? cutShort(byRelation[relation], f, fields);
         if (!col) throw new Error(`${relation} has no column for ${name}.${f}: the database is from another build; reload it`);
         return [f, col];
       }));
@@ -551,7 +561,8 @@ export function createEngines({ ws, projectDir, databaseUrl, engineRows = () => 
 
     // Every available engine's answers for the live rows, compared by the
     // conformance harness's own rule (orchestration/live_substrates.py compare).
-    async compare() {
+    // whole: every differing cell and every missing row, for whoever reads the answer cell by cell (the validator); a page's message shows the first of them.
+    async compare({ whole = false } = {}) {
       const started = Date.now();
       const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'worlds-compare-'));
       try {
@@ -574,7 +585,7 @@ export function createEngines({ ws, projectDir, databaseUrl, engineRows = () => 
         const result = JSON.parse(fs.readFileSync(outFile, 'utf8'));
         return {
           engines: used, skipped, cells: result.cells, differingCount: result.differing.length, missingRowCount: result.missingRows.length,
-          differing: result.differing.slice(0, 100), missingRows: result.missingRows.slice(0, 50), elapsedMs: Date.now() - started,
+          differing: whole ? result.differing : result.differing.slice(0, 100), missingRows: whole ? result.missingRows : result.missingRows.slice(0, 50), elapsedMs: Date.now() - started,
         };
       } finally {
         fs.rmSync(dir, { recursive: true, force: true });
