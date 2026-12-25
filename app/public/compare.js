@@ -52,7 +52,9 @@
     : l.kind === 'check' ? T('compare-check', { name: l.subject.label }) : `${l.subject.label} ${l.words}${l.said !== undefined ? ` ${l.said}` : ''}`);
   const STATE = { rule: ['compare-state-on', 'compare-state-off'], switch: ['compare-state-on', 'compare-state-off'], kind: ['compare-state-in', 'compare-state-out'], class: ['compare-state-in', 'compare-state-out'] };
   const state = (kind, v) => (v === null || v === undefined ? T('compare-state-none') : T(STATE[kind][v ? 0 : 1]));
-  const clock = (c) => T(c.running ? 'compare-clock-running' : 'compare-clock-stopped', { time: c.instant ? new Date(c.instant).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' }) : T('compare-blank') });
+  // (a time is said by the one place every page says one: time-words.js)
+  const { clockTime, momentWords } = await import('/time-words.js');
+  const clock = (c) => T(c.running ? 'compare-clock-running' : 'compare-clock-stopped', { time: c.instant ? momentWords(c.instant) : T('compare-blank') });
   // One difference of the two sides: what it is, and how the two versions stand on it.
   function item(i) {
     const there = i.in === 'both' ? null : chip(i.in);
@@ -90,7 +92,7 @@
     $('engine').innerHTML = `<span class="runs-label">${esc(T('compare-engine'))}</span><span class="switch engine-pick" role="radiogroup" aria-label="${esc(T('compare-engine'))}">${R.engines.map((e) =>
       `<button type="button" role="radio" aria-checked="${e.id === R.engine}" aria-pressed="${e.id === R.engine}" data-engine="${esc(e.id)}"${e.ok ? '' : ' disabled'} title="${esc(e.ok ? e.label : `${e.label}: ${e.reason}`)}">${esc(texts[`engine-short-${e.id}`] ?? e.label)}</button>`).join('')}</span>`;
     const engineName = texts[`engine-short-${R.engine}`] ?? R.engine;
-    say([T('compare-took', { engine: engineName, ms: R.ms }), R.at ? T('compare-at', { time: new Date(R.at).toLocaleTimeString() }) : ''].filter(Boolean).join(' · '));
+    say([T('compare-took', { engine: engineName, ms: R.ms }), R.at ? T('compare-at', { time: clockTime(R.at) }) : ''].filter(Boolean).join(' · '));
     if (R.same) { $('answer').innerHTML = `<p class="cmp-same">${esc(T('compare-same'))}</p>${worlds()}`; return; }
 
     // the headline: what the world works out that differs, each with its cause and the difference that decides it
@@ -169,7 +171,9 @@
         location.href = `/worlds/${encodeURIComponent(r.at.world)}/v${r.at.number}`;
       } else {
         await api('POST', '/api/versions/open', { facts: R[w.facts].number, rules: R[w.rules].number });
-        location.href = '/';
+        // (the world as it now is, on its first view, as a Switch on the versions page goes: the site's bare address is home)
+        const { views } = await api('GET', '/api/views');
+        location.href = `/?stop=${encodeURIComponent(views[0].id)}`;
       }
     } catch (e) { console.error(e); say(e.message, true); render(); }
   }

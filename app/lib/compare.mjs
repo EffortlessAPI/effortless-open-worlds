@@ -186,6 +186,10 @@ export function conclusions({ aa, ab, ba, bb }, A, B) {
   const definitions = new Map([...B.definitions, ...A.definitions].map((d) => [d.ClassDefinitionId, d]));
   const properties = new Map([...B.properties, ...A.properties].map((p) => [p.PropertyId, p]));
   const cell = (world, key) => (H[world] === null ? undefined : H[world].get(key)?.value ?? null);
+  // (the values each version has on record of one thing in one kind of fact: an engine may spell a value its own way, a time above all, so a stated value
+  // is matched to the record by whose it is and of which kind, never by its spelling)
+  const valuesSaid = (R) => { const m = new Map(); for (const s of R.stated) if (s.object === null) { const g = `${s.subject}|${s.property}`; m.set(g, [...(m.get(g) ?? []), s.id].sort()); } return m; };
+  const saidIn = { a: valuesSaid(A), b: valuesSaid(B) };
   const lines = [];
   let sameCount = 0;
   for (const key of new Set([...H.aa.keys(), ...H.bb.keys()])) {
@@ -194,7 +198,8 @@ export function conclusions({ aa, ab, ba, bb }, A, B) {
     if (same(a, b)) { if (!(inA?.stated && inB?.stated)) sameCount += 1; continue; }
     // a fact on record in one version and not in the other is the facts side's own line, not a conclusion
     const stated = (inA ?? inB).stated === true;
-    if (stated && e.kind !== 'check' && !(onRecord.a.has(key) && onRecord.b.has(key)) && (inA ? onRecord.a.has(key) : onRecord.b.has(key))) continue;
+    if (e.kind === 'value' && !e.derived) { const g = `${e.subject}|${e.term}`; if (!same(saidIn.a.get(g) ?? [], saidIn.b.get(g) ?? [])) continue; }
+    else if (stated && e.kind !== 'check' && !(onRecord.a.has(key) && onRecord.b.has(key)) && (inA ? onRecord.a.has(key) : onRecord.b.has(key))) continue;
     const cells = { aa: a, ab: cell('ab', key), ba: cell('ba', key), bb: b };
     const p = properties.get(e.term);
     lines.push({ key, kind: e.kind, term: e.term, words: e.kind === 'class' ? definitions.get(e.term)?.Label ?? label.get(e.term) ?? e.words : e.words,

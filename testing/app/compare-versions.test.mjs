@@ -144,4 +144,9 @@ test('a conclusion that either difference alone would bring: only one of the fou
   assert.equal(cause(false, true, true, true), 'either');
   assert.equal(cause(false, false, false, true), 'both');
   assert.equal(conclusions({ aa: world(true), ab: { error: 'cannot be laid' }, ba: world(false), bb: world(false) }, reading, reading).lines[0].cause, null, 'a pairing that could not be laid: no cause is told');
+  // a value stated in one version only is the facts side's line, however the engine spells it (a time comes back with its offset written out)
+  const due = (holds) => ({ links: [], classes: [], checks: [], values: holds ? [{ individual: 'Ann', property: 'due', words: 'is due at', value: '2026-12-20T15:00:00+00:00' }] : [] });
+  const withDue = { ...reading, stated: [{ id: 'Ann|due|2026-12-20T15:00:00Z', subject: 'Ann', property: 'due', object: null }] };
+  assert.deepEqual(conclusions({ aa: due(true), ab: due(true), ba: due(false), bb: due(false) }, withDue, reading).lines, [], 'no conclusion: it is on record in one and not the other');
+  assert.equal(conclusions({ aa: due(true), ab: due(false), ba: due(true), bb: due(false) }, withDue, withDue).lines[0].cause, 'rules', 'on record in both and counted in one only: the rules\' (its kind of fact is out of the other\'s ontology)');
 });

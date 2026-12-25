@@ -40,8 +40,8 @@ facts, and 477 conclusions once grandparent and ancestor are brought in. A carri
 ## Every Save is a version
 
 Version 1 of a world is where it started. Every Save is the next version, with a name. The home page shows a world
-as a street of houses, one house per saved version, newest first: who was in the world, what it says, and what changed
-since the version it was saved from.
+as a street of houses, one house per saved version, newest first: who was in the world, what it says (which rules are on, by
+name), and what changed since the version it was saved from, fact by fact and rule by rule.
 
 A version is the whole world at that moment: its people, its facts, which kinds of fact and which rules it uses,
 its settings, what the street draws. Nothing that belongs to the world is kept in the browser.
@@ -62,6 +62,26 @@ the next house on that street.
 So the same facts can be read under different rules. A school with three students is a big school under a
 version whose setting says "three or more", and an ordinary school under one that says five. Nothing about the
 students changed.
+
+## Two versions compared
+
+When two versions give different answers, the first question is whether they differ in what was said or in the rules. Drag one
+house onto another and choose **Compare them** (or click the "Since v2:" line under a house, or **Compare** on the versions page).
+The page that opens says, in the world's own words:
+
+- **What is on record in one and not in the other**: each stated fact, who is there, a value said differently.
+- **Which rules and settings differ**: a rule switched, a kind of fact in or out of the ontology, a class definition, a setting.
+- **The conclusions that differ, each under its cause.** The platform computes four worlds: each version's facts under each
+  version's rules. A conclusion that goes where the facts go, whatever the rules, is there *because of the facts*; one that goes
+  where the rules go is there *because of the rules*; one that only a version's own facts under its own rules give *takes both*.
+- **What decides it**, first: of the things the world itself works out (who is elected, whether the invoice is ready), which
+  differ, and which single difference decides each.
+
+Two counts of one election: the clerk's count has one ballot more and the Property chain rule on; the campaign's copy has
+neither. Who leads and who is elected differ because of the ballot; who represents whom differs because of the rule; and the
+clerk's ballots under the campaign's rules still elect the same candidate. Each of the four worlds opens from the page (a mix is
+unsaved, like any mix), so every line can be checked. The four are computed by the engine picked on the page, and the three
+engines give the same comparison ([notes/comparing-versions.md](../notes/comparing-versions.md) is the design).
 
 ## A world designer for each person
 
