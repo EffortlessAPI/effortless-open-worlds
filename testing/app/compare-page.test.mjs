@@ -36,7 +36,8 @@ test('the versions page compares a version with the one the rows are at; the pag
     assert.deepEqual(await page.run(lines('#headline .cmp-why')), ['because of the facts Decided by Tessa attends Bremen Elementary']);
     // what is on record in one only, and the rule that differs
     assert.deepEqual(await page.run(lines('#on-record .cmp-line')), ['Tessa attends Bremen Elementary in v2 only']);
-    assert.match((await page.run(lines('#on-record .cmp-quiet')))[0], /^21 facts are on record in both\.$/);
+    // (the tests' world states 30 facts since its addresses became three homes, each a House with its number and street: 2026-12-25)
+    assert.match((await page.run(lines('#on-record .cmp-quiet')))[0], /^30 facts are on record in both\.$/);
     assert.deepEqual(await page.run(lines('#rules .cmp-line')), ['Property chain on in v1 off in v2']);
     // the conclusions, each under its cause
     const under = async (cause) => page.run(lines(`#conclusions [data-group="${cause}"] .cmp-line`));

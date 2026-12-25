@@ -386,6 +386,12 @@
     // Somebody who points down at others and nobody at them stands just above the highest of them again, now the rows have moved (a
     // teacher who is a parent beside the other parents); whoever is joined to nobody but a class stands on the lowest row of the others.
     for (const id of directed) if (!up.has(id)) layer.set(id, Math.max(0, Math.min(...of(down, id).map((c) => layer.get(c))) - 1));
+    // ... and beside a spouse who stands higher, which is still above all they point at (a spouse who states a home and is the parent of nobody points
+    // only at the house, under the children who live there, and so stood a row under her husband: 2026-12-25, the world's homes).
+    for (const id of directed) if (!up.has(id)) {
+      const partners = of(beside, id).filter((x) => layer.has(x)).map((x) => layer.get(x));
+      if (partners.length) layer.set(id, Math.min(layer.get(id), ...partners));
+    }
     const alone = people.filter((id) => !of(near, id).some((x) => !isClassNode(x)));
     const joined = people.filter((id) => !alone.includes(id));
     if (joined.length) { const lowest = Math.max(...joined.map((id) => layer.get(id))); for (const id of alone) layer.set(id, lowest); }
