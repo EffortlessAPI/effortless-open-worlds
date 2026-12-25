@@ -420,7 +420,12 @@ window.RulebookAdmin = (function () {
     const q = new URLSearchParams({ frame: 'window' });
     if (pickedHere) q.set('thing', pickedHere);
     if (engine) q.set('backend', engine);
-    win.querySelector('iframe').src = `/validator/?${q}`;
+    // (its head says HermiT is being asked until the page in it has the thing's point of view)
+    const title = win.querySelector('.vw-head b'), frame = win.querySelector('iframe');
+    title.textContent = T('owl-check-running');
+    const ready = (e) => { if (e.origin === location.origin && e.source === frame.contentWindow && e.data?.type === 'erb-validator-ready') { title.textContent = T('validator-window-title'); window.removeEventListener('message', ready); } };
+    window.addEventListener('message', ready);
+    frame.src = `/validator/?${q}`;
     win.querySelector('.vw').style.transform = ''; win.dispatchEvent(new Event('close-window'));
     win.hidden = false;
     win.querySelector('.vw-close').focus();

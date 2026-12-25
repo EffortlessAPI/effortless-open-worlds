@@ -20,7 +20,7 @@ test('the default world: Street and Board can show it, each with its page, hosti
   try {
     const { type, visualizers } = await app.api('GET', '/api/visualizers');
     assert.equal(type, 'Town');
-    assert.deepEqual(visualizers.map((v) => v.id), ['Street', 'Board', 'Garage', 'Workflow', 'Fair', 'Railway', 'Kitchen', 'Deliveries', 'Manager', 'FamilyTree', 'FamilyMap', ...FORMS, 'Discuss', 'TownHall'], 'the Street first, then the catalog\'s order; the hosted app shows no type of world, so it is suggested for none');
+    assert.deepEqual(visualizers.map((v) => v.id), ['Street', 'Board', 'Garage', 'Workflow', 'Fair', 'Railway', 'Kitchen', 'Deliveries', 'Manager', 'FamilyTree', 'FamilyMap', ...FORMS, 'Discuss', 'TownHall', 'Validator'], 'the Street first, then the catalog\'s order; the hosted app shows no type of world, so it is suggested for none');
     const by = Object.fromEntries(visualizers.map((v) => [v.id, v]));
     assert.deepEqual([by.Street.page, by.Street.hosting, by.Street.canShow], ['/street/', 'in-page', true]);
     assert.deepEqual([by.Board.page, by.Board.hosting, by.Board.canShow], ['/board/', 'in-page', true]);
@@ -67,7 +67,7 @@ test('a world of type Administration is shown only by the visualizers that show 
   try {
     const { type, visualizers } = await app.api('GET', '/api/visualizers');
     assert.equal(type, 'Administration');
-    assert.deepEqual(visualizers.map((v) => v.id), ['Board', ...FORMS, 'Discuss'], 'of the pictures, only the board shows an Administration world; the street does not');
+    assert.deepEqual(visualizers.map((v) => v.id), ['Board', ...FORMS, 'Discuss', 'Validator'], 'of the pictures, only the board shows an Administration world; the street does not (the HermiT validator, which names no class and no property, shows every type)');
     const views = await app.api('GET', '/api/views');
     assert.deepEqual([views.named, views.views.map((v) => v.id)], [true, ['Board', 'Graph', 'OntologyEditor', 'RulebookEditor', 'Docs']], 'The Platform names its views: the Board, the Graph, the Ontology, the Rulebook editor and Docs');
   } finally { app.stop(); }

@@ -55,6 +55,7 @@ html.has-world-bar #top { padding-right: 172px; }      /* (the world's bar, + âš
 .crumb.here { border-color: var(--ink); background: var(--ink); color: #fff; cursor: default; }
 button.crumb:hover { border-color: var(--engines); }
 #trail .sep { color: var(--quiet); font-style: normal; }
+#lede { flex: 1 1 0; min-width: 0; margin: 0; text-align: center; font-size: 14px; color: var(--quiet); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 #controls { display: flex; align-items: center; gap: 10px; font-size: 14px; }
 #engine-label { color: var(--quiet); }
 .seg { display: inline-flex; border: 1px solid #9fb2c6; border-radius: 10px; overflow: hidden; background: #fff; }
@@ -216,6 +217,7 @@ body[data-lit="hermit-only"] [data-line]:not([data-by="hermit-only"]), body[data
 
 /* ---- narrower: the doors under the middle, no threads; a phone: one column */
 @media (max-width: 1180px) {
+  #lede { display: none; }
   #stage { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px 20px; }
   #me { grid-column: 1 / -1; grid-row: 1; max-width: 560px; width: 100%; justify-self: center; }
   #left, #right { align-items: stretch; }

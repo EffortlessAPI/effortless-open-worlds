@@ -76,6 +76,7 @@ function drawTop() {
     : `<button type="button" class="crumb" data-walk="${esc(id)}" data-back="${i}" title="${esc(words('validator-door-walk', { name: nameOf(id) }))}">${face(id, 'mini')}<span>${esc(nameOf(id))}</span></button>`));
   $('trail').setAttribute('aria-label', words('validator-trail-label'));
   $('trail').innerHTML = `<button type="button" id="back" title="${esc(words('validator-back'))}" aria-label="${esc(words('validator-back'))}"${trail.length > 1 ? '' : ' disabled'}>‹</button>${crumbs.join('<i class="sep">›</i>')}`;
+  $('lede').textContent = words('validator-lede');
   $('engine-label').textContent = words('validator-engine-label');
   const now = pov?.engine ?? backend;
   const took = new Map((pov?.audit?.engines?.engines ?? []).map((e) => [e.id, e.ms]));
@@ -170,7 +171,8 @@ function drawMe() {
 // ------------------------------------------------------------------ the doors: every thing it is linked to, once, with the lines between the two
 function drawDoors() {
   const id = pov.thing.id, name = pov.thing.label;
-  if (!draws('Doors')) { $('left').innerHTML = ''; $('right').innerHTML = ''; return; }
+  // (a part the catalog does not say the validator implements is not drawn, and the page says so where it would stand)
+  if (!draws('Doors')) { $('left').innerHTML = ''; $('right').innerHTML = `<p class="none">${esc(words('validator-not-drawn'))}</p>`; return; }
   const order = new Map(world.properties.map((p, i) => [p.PropertyId, i]));
   const doors = new Map();
   for (const l of pov.lines) {
