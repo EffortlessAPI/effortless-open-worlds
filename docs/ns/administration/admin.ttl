@@ -19,8 +19,8 @@
     dcterms:description "Generated from a rulebook in the ontology form by the Effortless tool rulebook-to-ontology: every class, property, axiom and fact here is a row of that rulebook." ;
     dcterms:source <https://jessicatalisman.substack.com/p/what-is-an-ontology> ;
     rdfs:comment "Outside OWL 2 RL (inside OWL 2 DL): the definition of admin:BigSchool (a minimum cardinality); the definition of admin:BigSchoolStudent (an existential, owl:someValuesFrom, in an equivalence)." ;
-    owl:versionIRI <https://effortlessapi.github.io/effortless-open-worlds/ns/administration/version/61785eaeefc89e47> ;
-    owl:versionInfo "61785eaeefc89e47" .
+    owl:versionIRI <https://effortlessapi.github.io/effortless-open-worlds/ns/administration/version/a9337fd843923bfe> ;
+    owl:versionInfo "a9337fd843923bfe" .
 
 dcterms:title a owl:AnnotationProperty .
 dcterms:description a owl:AnnotationProperty .
@@ -248,7 +248,7 @@ admin:BigSchool rdfs:comment "BigSchool is defined: a member is exactly somethin
 admin:BigSchoolStudent owl:equivalentClass [ a owl:Restriction ; owl:onProperty admin:attends ; owl:someValuesFrom admin:BigSchool ] .
 admin:BigSchoolStudent rdfs:comment "BigSchoolStudent is defined: a member is exactly something that has attends to some BigSchool. Membership is concluded, never stated." .
 [] a owl:AllDifferent ;
-    owl:distinctMembers ( admin:Act admin:Administration admin:Badge admin:Ballot admin:Board admin:BoxesAndArrows admin:BuildingsAndWork admin:Capitol admin:CarRepairs admin:Catalog admin:CivicLife admin:ConceptEditor admin:Concession admin:Constituency admin:Council admin:Couples admin:DailyTrip admin:DayAtTheFair admin:Deliveries admin:DeliveryClock admin:DeliveryDoor admin:DinnerService admin:Discuss admin:Docs admin:Dwelling admin:Excel admin:Fair admin:Fairgoer admin:Families admin:FamilyHistory admin:FamilyMap admin:FamilyTree admin:FamilyVisits admin:FlowArrows admin:Garage admin:Gathering admin:Generations admin:Graph admin:Hoist admin:Homes admin:HostedApp admin:JobClock admin:Kitchen admin:Lane admin:Lineage admin:LinkML admin:LinksOnHover admin:Manager admin:Midway admin:OWL admin:OldestAncestor admin:Onlookers admin:OntologyEditor admin:Ordinance admin:OwlAndShacl admin:Pantry admin:ParkedVehicle admin:ParksAndPlay admin:Pass admin:Pets admin:Place admin:Postgres admin:PostgresTables admin:Process admin:Quarrel admin:RailJourneys admin:RailStation admin:RailTrack admin:RailTrain admin:Railway admin:Reach admin:Repair admin:Ride admin:RideQueue admin:Ring admin:RulebookEditor admin:Schooling admin:SiblingBar admin:Sign admin:Signalling admin:SkillChips admin:StepCard admin:Stove admin:Street admin:Supplier admin:Town admin:TownHall admin:Turns admin:TypeScript admin:Unknowns admin:Visit admin:VisitingHours admin:WaitingRoom admin:WorkProcesses admin:Workflow admin:Workshop ) .
+    owl:distinctMembers ( admin:Act admin:Administration admin:Badge admin:Ballot admin:Blanks admin:Board admin:BoxesAndArrows admin:BuildingsAndWork admin:Capitol admin:CarRepairs admin:Cast admin:Catalog admin:CivicLife admin:ConceptEditor admin:Concession admin:Constituency admin:Council admin:Couples admin:DailyTrip admin:DayAtTheFair admin:Deliveries admin:DeliveryClock admin:DeliveryDoor admin:DinnerService admin:Discuss admin:Docs admin:Doors admin:Dwelling admin:Excel admin:Fair admin:Fairgoer admin:Families admin:FamilyHistory admin:FamilyMap admin:FamilyTree admin:FamilyVisits admin:FlowArrows admin:Garage admin:Gathering admin:Generations admin:Graph admin:Hoist admin:Homes admin:HostedApp admin:JobClock admin:Kitchen admin:Lane admin:Lineage admin:LinkML admin:LinksOnHover admin:Manager admin:Midway admin:OWL admin:OldestAncestor admin:Onlookers admin:OntologyEditor admin:Ordinance admin:OwlAndShacl admin:Pantry admin:ParkedVehicle admin:ParksAndPlay admin:Pass admin:Pets admin:Place admin:PointOfView admin:PointsOfView admin:Postgres admin:PostgresTables admin:Process admin:Quarrel admin:Questions admin:RailJourneys admin:RailStation admin:RailTrack admin:RailTrain admin:Railway admin:Reach admin:Repair admin:Ride admin:RideQueue admin:Ring admin:RulebookEditor admin:Schooling admin:SiblingBar admin:Sign admin:Signalling admin:SkillChips admin:StepCard admin:Stove admin:Street admin:Supplier admin:Town admin:TownHall admin:Turns admin:TypeScript admin:Unknowns admin:Validator admin:Visit admin:VisitingHours admin:Vouchers admin:WaitingRoom admin:WorkProcesses admin:Workflow admin:Workshop ) .
 
 # Terms of other vocabularies that the links above name
 
@@ -977,3 +977,45 @@ admin:DeliveryClock a owl:NamedIndividual, admin:Widget ;
     admin:requiresTerm "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#LateSupplier"^^xsd:string ;
     admin:supportsTerm "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#dueAt"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#hasArrived"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#secondsLate"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#minutesLate"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#hasPassedDue"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#dueSoonMinutes"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isNearDue"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#hasLeft"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#wasCalled"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#DueSoon"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Departed"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#AtRiskDish"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#WorriedCook"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#WarnedDish"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#WarnedCook"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#wasAsked"^^xsd:string ;
     admin:binds "due=dueAt"^^xsd:string, "arrived=hasArrived"^^xsd:string, "secondsLate=secondsLate"^^xsd:string, "minutesLate=minutesLate"^^xsd:string, "pastDue=hasPassedDue"^^xsd:string, "window=dueSoonMinutes"^^xsd:string, "soon=DueSoon"^^xsd:string, "departed=Departed"^^xsd:string, "nearDue=isNearDue"^^xsd:string, "hasLeft=hasLeft"^^xsd:string, "called=wasCalled"^^xsd:string, "late=LateSupplier"^^xsd:string, "atRisk=AtRiskDish"^^xsd:string, "worried=WorriedCook"^^xsd:string, "warned=WarnedDish"^^xsd:string, "nervous=WarnedCook"^^xsd:string, "asked=wasAsked"^^xsd:string .
+
+admin:Validator a owl:NamedIndividual, admin:Visualizer ;
+    rdfs:label "HermiT validator" ;
+    rdfs:seeAlso <world:administration> ;
+    admin:hasPage "/validator/"^^xsd:string ;
+    admin:hosting "in-page"^^xsd:string ;
+    admin:showsGraphBeside "false"^^xsd:boolean ;
+    admin:shows admin:Town, admin:Administration, admin:Process ;
+    admin:implements admin:PointOfView, admin:Doors, admin:Vouchers, admin:Blanks, admin:Questions, admin:Cast ;
+    admin:reads "facts"^^xsd:string ;
+    admin:writes "facts"^^xsd:string ;
+    admin:hasDescription "The world from one thing's point of view, walked from thing to thing: every line says who vouches for it (stated, HermiT agrees, the engines agree)."^^xsd:string .
+
+admin:PointOfView a owl:NamedIndividual, admin:Widget ;
+    rdfs:label "PointOfView" ;
+    rdfs:seeAlso <world:administration> .
+
+admin:Doors a owl:NamedIndividual, admin:Widget ;
+    rdfs:label "Doors" ;
+    rdfs:seeAlso <world:administration> .
+
+admin:Vouchers a owl:NamedIndividual, admin:Widget ;
+    rdfs:label "Vouchers" ;
+    rdfs:seeAlso <world:administration> .
+
+admin:Blanks a owl:NamedIndividual, admin:Widget ;
+    rdfs:label "Blanks" ;
+    rdfs:seeAlso <world:administration> .
+
+admin:Questions a owl:NamedIndividual, admin:Widget ;
+    rdfs:label "Questions" ;
+    rdfs:seeAlso <world:administration> .
+
+admin:Cast a owl:NamedIndividual, admin:Widget ;
+    rdfs:label "Cast" ;
+    rdfs:seeAlso <world:administration> .
+
+admin:PointsOfView a owl:NamedIndividual, admin:Story ;
+    rdfs:label "Points of view" ;
+    rdfs:seeAlso <world:administration> ;
+    admin:isStoryOf admin:Town, admin:Administration, admin:Process ;
+    admin:uses admin:PointOfView, admin:Doors, admin:Vouchers, admin:Blanks, admin:Questions, admin:Cast .
