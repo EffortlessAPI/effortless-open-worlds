@@ -109,7 +109,7 @@ Every size was measured on Apple M4 Pro, 14 cores, 48 GB (another test running n
 - **The limit is between 1,025 and 2,049 individuals of this shape.** Up to 1,025 every engine answers a change inside 10 seconds; at 2,049 only TypeScript is inside it.
 - **The time follows the conclusions, not the individuals.** From 1,025 to 2,049 the conclusions grow 3.9 times and each engine's time 3.7 to 4 times. A world of the same size whose families are not one unbroken line concludes far less and answers sooner; that was not measured here.
 - **The first asking of a new set of fields is slower**, because the engine's part is made then (generated code, a database schema): at 2,049, TypeScript 7 s, the OWL rules 30 s, Postgres 120 s (rounded, as written on 2026-12-23). It happens once for every world of those fields.
-- **The 1,025-individual run also compared the cells**: 1,073,593 cells the OWL rules computed against TypeScript's, 0 differing (65,792 ancestor links; 2026-12-19 and 2026-12-20; SCALE_BIG=1, as the README gave it then).
+- **The 1,025-individual run also compared the cells**: 1,073,593 cells the OWL rules computed against TypeScript's, 0 differing (65,792 ancestor links; 2026-12-19 and 2026-12-20; `SCALE_BIG=1`, as the README gave it then).
 - **At 4,097 nothing past TypeScript was measured** (2026-12-23). TypeScript first answered in 28.7 s; Postgres's first asking was still running when the test's request gave up after five minutes.
 <!--results:end scale-->
 

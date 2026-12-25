@@ -1,6 +1,6 @@
 # For ontologists
 
-This is a small ontology (ten individuals, six classes, 17 properties) held as data in one rulebook. Every
+This is a small ontology (fourteen individuals, seven classes, 24 properties) held as data in one rulebook. Every
 conclusion is computed by formulas over those rows, and the ontology itself is also written as OWL 2 by a tool, so
 that a reasoner you already trust can be asked the same questions. It is offered for review: this section says how it
 maps to OWL and RDF, how it reasons, how that was checked against HermiT, and where it stops.
@@ -262,9 +262,10 @@ things were added, each marked as an addition wherever it shows, and each a rule
   individuals, and a rule application for each way an axiom could conclude one: the grounding is a hundred lines of
   code, the inference is formulas. It reads only the things, properties and axioms and decides nothing about which
   facts hold, and a test holds the committed rows to it.
-- **It does not scale, and is not meant to.** Ten individuals are 808 candidate facts and 2738 rule applications; an
-  eleventh adds 166 and 822. The count grows with the cube of the cast for each chain and each transitive property.
-  The rulebook file is about <!--r:rulebook-mb-->6<!--/r--> MB because the build bakes every computed value of every candidate into it (the answer key
+- **It does not scale, and is not meant to.** Fourteen individuals (the seed's ten and their four homes) are 1167 candidate facts
+  and 3534 rule applications; a fifteenth adds 221 and 966. A candidate a stated fact rules out (a house as somebody's
+  parent: a House is no Person) is not kept, so the homes cost far less than four more people would. The count grows with the cube of the cast for each chain and each transitive property.
+  The rulebook file is about <!--r:rulebook-mb-->8<!--/r--> MB because the build bakes every computed value of every candidate into it (the answer key
   the conformance harness grades against); its stored rows are a quarter of that. This is a teaching ontology.
 - **One world in memory per running designer.** On the published site each person who signs in has a designer of
   their own; on one machine every world opened runs in the site itself ([Worlds and versions](worlds-and-versions.md)).

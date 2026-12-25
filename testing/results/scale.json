@@ -172,7 +172,7 @@
     "cellsCompared": 1073593,
     "differing": 0,
     "measuredOn": "2026-12-19 and 2026-12-20",
-    "source": "SCALE_BIG=1, as the README gave it then"
+    "source": "`SCALE_BIG=1`, as the README gave it then"
   },
   "notes": [
     "**At 4,097 nothing past TypeScript was measured** (2026-12-23). TypeScript first answered in 28.7 s; Postgres's first asking was still running when the test's request gave up after five minutes."
