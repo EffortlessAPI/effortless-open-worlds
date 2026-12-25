@@ -1,5 +1,5 @@
 /* Two versions of a world, side by side (compare.html). One colour for each version wherever it is named (A: --onto, B: --owl), and one for
-   each cause. Wide, it is three columns under the headline and a grid of the four worlds; on a phone everything stacks. */
+   each cause, none of them a version's (the facts green, the rules purple, both the ink's own, either teal). Wide, it is three columns under the headline and a grid of the four worlds; on a phone everything stacks. */
 body.compare { --a: var(--onto); --a-soft: var(--onto-soft); --b: var(--owl); --b-soft: var(--owl-soft); }
 .compare-page.wrap.wide { max-width: 1780px; gap: 16px; }
 .cmp-head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px 36px; align-items: center; }
@@ -36,10 +36,10 @@ body.compare.computing .cmp-said::before { content: ''; display: inline-block; v
 .cmp-chip { display: inline-block; padding: 1px 9px; border-radius: 999px; font-size: 0.82em; font-weight: 600; white-space: nowrap; color: var(--side); background: var(--side-soft); border: 1px solid var(--side); }
 .cmp-two { display: inline-flex; flex-wrap: wrap; gap: 5px; }
 .cmp-note { color: var(--quiet); font-size: 0.85em; font-style: italic; }
-.cmp-cause { display: inline-block; padding: 1px 10px; border-radius: 6px; font-size: 0.82em; font-weight: 700; white-space: nowrap; color: var(--on-accent); background: var(--cause); }
+.cmp-cause { display: inline-block; padding: 1px 10px; border-radius: 6px; font-size: 0.82em; font-weight: 700; white-space: nowrap; color: var(--panel); background: var(--cause); }
 .cmp-cause.facts, .cmp-group.facts { --cause: var(--pine); }
-.cmp-cause.rules, .cmp-group.rules { --cause: var(--fx); }
-.cmp-cause.both, .cmp-group.both { --cause: var(--flare); }
+.cmp-cause.rules, .cmp-group.rules { --cause: var(--concept); }
+.cmp-cause.both, .cmp-group.both { --cause: var(--ink); }
 .cmp-cause.either, .cmp-group.either { --cause: var(--sdlaf); }
 .cmp-cause.unknown, .cmp-group.unknown { --cause: var(--quiet); }
 .cmp-decided { color: var(--ink); font-size: 1.05rem; font-weight: 600; }
