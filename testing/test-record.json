@@ -779,7 +779,7 @@
   },
   "testing/app/hermit-anywhere.test.mjs": {
    "green": true,
-   "seconds": 5,
+   "seconds": 17,
    "pass": 1,
    "fail": 0,
    "skipped": 0
@@ -1430,15 +1430,15 @@
   },
   "testing/app/validator-answer.test.mjs": {
    "green": true,
-   "seconds": 55,
-   "pass": 7,
+   "seconds": 78,
+   "pass": 9,
    "fail": 0,
    "skipped": 0
   },
   "testing/app/validator-page.test.mjs": {
    "green": true,
-   "seconds": 24,
-   "pass": 2,
+   "seconds": 47,
+   "pass": 4,
    "fail": 0,
    "skipped": 0
   },
