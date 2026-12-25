@@ -39,8 +39,9 @@ Each of these is held by a test that sends the file out and straight back:
 ## Where OWL and the rulebook part ways
 
 - **Self links.** An OWL reasoner concludes that a symmetric and transitive property links a thing to itself. This
-  rulebook never does, following the explainer it began from. This is the one place HermiT and the rulebook
-  disagree, and the comparison counts and names each such link ([For ontologists](ontologists.md)).
+  rulebook never does, following the explainer it began from. Ask HermiT names each such link, states them on a copy
+  of the rows and asks HermiT again, so a fact drawn from one is checked, never assumed. This is one of the known
+  differences, all listed in [For ontologists](ontologists.md#where-it-differs-from-owl) with the tests that show them.
 - **Closed-world classes.** A class defined by counting the facts in hand ("an empty building: nobody attends it")
   or by comparing two values ("too short to ride") is concluded by every engine. It is never written as OWL,
   because OWL cannot conclude absence and has no comparison across a link. A file read back keeps such a row as it

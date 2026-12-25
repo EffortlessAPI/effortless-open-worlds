@@ -115,8 +115,9 @@ of a symmetric property, a chain over a chained property) gave a wrong answer in
   the fact's own sort order. `OrderKey` must stay under 2^53: a round is 10^15.
 - **No rule concludes that a thing is linked to itself** (her reasoner refuses those: `add` returns
   when subject and object are the same). OWL does conclude such links, and what follows from them.
-  That is the one place this ontology and an OWL reasoner part ways, and it is written down in the
-  README and counted by the reasoner test, never hidden. It is decided (owner, 2026-12-01, asked whether
+  It is one of the places this ontology and an OWL reasoner part ways (all of them, with their tests:
+  docs/ontologists.md, "Where it differs from OWL"), and Ask HermiT checks it by stating the links on a
+  copy and asking again, never by assuming what follows. It is decided (owner, 2026-12-01, asked whether
   to keep her rule or conclude self links like OWL: "just follow hers"): do not add self links, and do
   not offer to.
 

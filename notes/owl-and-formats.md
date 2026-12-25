@@ -25,9 +25,14 @@ is asked the same questions.
 - **Ask HermiT** (`POST /api/owl/check`, `orchestration/owl_reasoner.py`): the export with only the axioms of the
   rules that are on (`to_owl(switched=True)`), reasoned by HermiT through ROBOT in Docker (the harness's own
   runner), held against the engine's `Statements.Holds`. HermiT is the answer key, never an engine: nothing it
-  says goes into the rows. Its words are `owl-check-*` in `PageTexts`. The comparison applies no rule: a fact that
-  may follow from a self link is listed as that, and `testing/app/owl-reasoner.test.mjs` proves it by stating
-  those links here and asking again.
+  says goes into the rows. Its words are `owl-check-*` in `PageTexts`. The comparison applies no rule, so it never
+  files a fact as following from a self link (2026-12-25: until then any self link excused every other fact only HermiT
+  held, and the page said the two agree over a real difference). `owl_reasoner.settle` has the app state HermiT's self
+  links on a scratch copy (`restated` in `app/lib/owl.mjs`: a copy of the workspace, its candidates, the request's
+  engine's `evaluateRows`; Postgres in a transaction it rolls back), asks HermiT again, and compares exactly
+  (`testing/app/owl-self-links.test.mjs`). A world reasoned from its tables cannot be computed on a copy yet: there the
+  second asking fails by name. The validator's own reading (`app/lib/validator.mjs` `vouch`) still files what HermiT
+  holds beyond a self link as `after-self` and does not ask again.
 - **Where there is no Docker (a published site) HermiT runs as a Java process** (2026-12-07): the runner
   (`take-test.py`, `_robot`) fetches a private JRE (Temurin 17, from Adoptium) and the pinned `robot.jar` (v1.9.11,
   sha256 checked) once into `towns-robot/` of the temporary folder and runs ROBOT on it; the first Ask HermiT

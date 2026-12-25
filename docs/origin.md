@@ -32,9 +32,11 @@ The Graph stop is her page's layout, cards and wording on this project's rows. W
 - **Attribution.** The page says it is a rebuild of her explainer.
 - **Worlds of one's own.** Her page keeps its state in the visitor's browser. Here a world is rows on a server: each
   person who signs in has their own worlds ([Worlds and versions](worlds-and-versions.md)).
-- **A link to a class.** Her page lets a class name (Person) be typed as an ordinary name. Here that fact is stored
-  and shown (and written to the OWL file, where a class used as an individual is a pun), but no rule concludes
-  anything from it; her page and HermiT do.
+- **A link to a class.** Her page lets a class name (Person) be typed as an ordinary name. Here the page refuses
+  it (a link is between two individuals); an OWL file taken in may still state one, and it is kept (written to the
+  OWL file, where a class used as an individual is a pun), but no rule concludes anything from it; her page and HermiT
+  do, and Ask HermiT reports what HermiT concludes of it as a difference
+  ([Where it differs from OWL](ontologists.md#where-it-differs-from-owl)).
 - **Student, not Person, from the Domain and range rule.** Her rule concludes Person; this one concludes Student, a
   kind of Person, and Person is stated (see [What this rebuild added](ontologists.md#what-this-rebuild-added-to-her-ontology)).
 - **Three more rules, more properties, and links to other vocabularies**, each marked as an addition (see

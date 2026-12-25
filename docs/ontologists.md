@@ -71,7 +71,7 @@ all work, because each round applies all of them.
 **Then the rulebook proves it missed nothing.** `Firings.PendingUnit` is 1 for a rule application whose premises hold
 and whose conclusion does not, and `Graphs.IsComplete` is true when there is none. At that point the facts that hold
 are closed under every rule that is switched on: they are the least fixpoint, which for these axioms is the set of
-class and property assertions about named individuals that OWL entails, with the one exception set out below (no
+class and property assertions about named individuals that OWL entails, except where set out below (first: no
 conclusion links a thing to itself). When three rounds are not enough the page says how many
 facts are still to come; it never shows a list as finished that is not. (`python3 tools/set-rounds.py 8` writes more
 rounds. A two-premise rule doubles its reach each round, so a transitive property reaches 4 links by round 3. Three
@@ -101,11 +101,18 @@ nothing of this project, and what it entails is held against what the rulebook c
   world brings.
 - **In the tests**: [`testing/app/owl-reasoner.test.mjs`](../testing/app/owl-reasoner.test.mjs) walks random worlds: facts
   stated and switched, every rule on and off, and axioms the seed does not have (a property made symmetric or
-  transitive, an inverse, a subproperty, a chain), added the way the ontology form adds a row. On 2026-12-01 it compared 128 worlds (86 on TypeScript, 30 on
-  Postgres, 12 on the OWL engine). In 124 of them HermiT and the rulebook held exactly the same facts. In the other 4
-  HermiT had concluded links from a thing to itself; with those links stated in the rulebook the two agreed fact for
-  fact in all 4 (in one of them the rulebook had also said its six rounds were not enough, and what HermiT held beyond
-  it was exactly what the rulebook had named as still to come). 2,060 facts were held by both, and none by one alone.
+  transitive, an inverse, a subproperty, a chain), added the way the ontology form adds a row. Every state it reaches is
+  small: her page's opening world and the people and facts the walk adds to it, at most twelve individuals. On
+  2026-12-25 it compared 133 states (90 on TypeScript, 31 on Postgres, 12 on the OWL engine). In 116 HermiT and the
+  rulebook held exactly the same facts at the first asking. In 3 HermiT also concluded links from a thing to itself;
+  Ask HermiT stated them on a copy and asked again, and in 2 of those the two then held exactly the same facts (one
+  fact HermiT had drawn from a self link held here too once the link was stated), and in the third what HermiT held
+  beyond the rulebook was exactly what the rulebook named as still to come; that happened in one more state without
+  self links. 6 states were contradictions both found, and in 7 HermiT refused the file as outside OWL 2 DL. In none
+  did the two differ. (On 2026-12-01, when the test stated the self links itself, it compared 128 states, 124 the same
+  at once and 4 the same once the self links were stated.) That is what the walk shows: no difference beyond the
+  ones listed under "Where it differs from OWL", in the states it reaches. It does not show there is none in a state
+  it never reaches, or in a large world.
   Three cases a random walk may never reach are made on purpose: a contradiction (both find it, and only when the
   rule that makes it is on), a symmetric and transitive property, and a wiring outside OWL 2 DL.
 
@@ -129,14 +136,35 @@ orchestration/owl_reasoner.py ask <ontology.json>`) answers each three ways:
 
 [`testing/app/owl-reasoner.test.mjs`](../testing/app/owl-reasoner.test.mjs) asks them of the tests' own world, which has eight. With her five rules on, all eight agree on each engine.
 
-## Where it differs from OWL, exactly
+## Where it differs from OWL
+
+Every way this rulebook's conclusions are known to differ from what OWL entails of the same file, each with what the
+rulebook does, what OWL does, and what shows it. This is the list of the differences found, not a proof that there are
+no others: the random walk below finds no other in the states it reaches, and it reaches only small ones.
 
 - **No rule concludes that a thing is linked to itself.** Her page's reasoner refuses such a conclusion, and this
   rebuild keeps her rule. OWL does not: make `isFriendOf` transitive as well as symmetric and HermiT concludes that
-  Donny is a friend of Donny, and may conclude further facts from that. This is the only difference the tests found,
-  and they show it is the only one: when HermiT concludes self links, the test states those same links in the
-  rulebook (a stated self link is read by the rules here too), asks again, and the two then agree exactly. The
-  validator lists them for the thing in the middle, as what HermiT also concludes.
+  Donny is a friend of Donny, and may conclude further facts from that link. Ask HermiT (`POST /api/owl/check`) never
+  assumes which facts follow from one: it states HermiT's self links on a scratch copy of the world's rows (the
+  person's world is not touched), has the same engine compute that copy (a stated self link is read by the rules here
+  too), asks HermiT again, and compares exactly. The answer is the same facts, the same facts once HermiT's self links
+  are stated (it lists them, and the facts that then hold here too), or a difference with every fact listed each way.
+  Until 2026-12-25 any one self link made it file every other fact only HermiT held as "may follow from a self link",
+  so it could say the two agree over a real difference; [`owl-self-links.test.mjs`](../testing/app/owl-self-links.test.mjs)
+  holds it to the strict answer on TypeScript, Postgres and the OWL rules, with a real case (the next item) and an
+  engine made faulty on purpose. A world reasoned from its tables (past twelve individuals, or one bringing kinds of
+  fact of its own) cannot yet be computed on a scratch copy, so there Ask HermiT says the second asking could not be
+  made, never that the two agree. The validator's answer for one thing ([The tour](tour.md#the-hermit-validator)) does
+  not ask a second time yet: it still lists what HermiT holds beyond the self links as what HermiT also concludes.
+- **A class used as an individual.** The page refuses a link to a class ("Person is a class, not somebody or
+  something in the world"), but an OWL file taken in may state one (`Dax isFriendOf Person`, a pun in OWL), and the
+  import keeps it. No rule here concludes anything of it, because a class has no candidate facts; HermiT does (with
+  friendship symmetric, `Person isFriendOf Dax`). Ask HermiT reports each such fact as a difference, self links or
+  none ([`owl-self-links.test.mjs`](../testing/app/owl-self-links.test.mjs)).
+- **A contradiction.** For OWL an inconsistent ontology entails everything, so there is no list of facts to compare.
+  The rulebook marks the contradiction (`Graphs.IsConsistent`, an alarm on the page) and goes on concluding. The two
+  are compared only on whether each finds it: they do, and only when the rule that makes it is on
+  ([`owl-reasoner.test.mjs`](../testing/app/owl-reasoner.test.mjs), the contradiction case and 6 states of the walk).
 - **HermiT refuses what OWL 2 DL forbids, and the rulebook does not.** A disjoint pair on a property that is
   transitive or chained, or chains that feed each other in a circle, are outside OWL 2 DL and HermiT will not reason
   over them. The rulebook has no such restriction and concludes anyway. The validator says so in HermiT's words,
@@ -149,9 +177,29 @@ orchestration/owl_reasoner.py ask <ontology.json>`) answers each three ways:
   limit; only the question HermiT is asked (who is of each defined class) has no answer for that world.
   [`world-tables.test.mjs`](../testing/tables/world-tables.test.mjs) names it, so a second such world is added on
   purpose, never met by chance. The Valley Line itself, without that disjoint pair, is inside OWL 2 DL.
+- **The rounds are finite.** OWL's entailments are complete; the rulebook reasons in a fixed number of rounds (three).
+  When those are not enough it says so (`Graphs.IsComplete`, `Statements.PendingUnit`), and every fact HermiT holds
+  beyond it must be one the rulebook names as still to come (`owl-reasoner.test.mjs`; `scripts/tests/test_owl_reasoner.py`
+  in the platform repository).
+- **Classes defined by what is absent, or by comparing values.** A class the rulebook defines by a closed-world count
+  ("an empty building: nobody attends it"), a comparison, a complement or a derived value is concluded by every
+  engine and is never written as OWL, which cannot conclude absence and has no comparison across a link. Ask HermiT
+  leaves defined classes out of what it compares; [`world-tables.test.mjs`](../testing/tables/world-tables.test.mjs)
+  holds the definitions OWL can say to HermiT and the others to what they say ([Formats](formats.md)).
+- **Different names, different things.** Every individual is a row with its own `ThingId`, and the rules treat two
+  rows as two things; OWL assumes nothing of the kind unless told. The file Ask HermiT reads has no axiom that counts
+  or limits values, so no entailment depends on it there; the file the defined classes are checked with declares the
+  individuals distinct, because a least number counts them.
 - **One current value is the page's policy, not an axiom.** `Properties.HasOneCurrentValue` (grade level, role) keeps
   the value switched on most recently in effect and the earlier ones as a record. It is not `owl:FunctionalProperty`:
   the file states the one value in effect and no constraint, as her own Turtle file says of itself.
+- **Facts in other vocabularies and values are not compared.** HermiT also concludes facts in the terms the
+  `VocabularyLinks` rows point to (`Martin schema:spouse Clara`); no rule here concludes any. Ask HermiT counts them
+  (`outsideVocabularyFacts`) and leaves them out of the comparison. Only links and class memberships are compared: a
+  value is stated, or worked out by a formula that OWL carries (`erb:valueFormula`) and does not compute.
+- **"Does not hold" is not an answer here.** HermiT can entail that a fact does not hold (Martin is not Donny's spouse,
+  because no one is both parent and spouse); the rulebook is open world and says "not known". The competency
+  questions grade that as agreement on purpose (above).
 - **Only named individuals.** No rule creates an individual: there are no existentials here, so every conclusion is
   about something already in `Things`. (The same repository reasons over existentials and case analysis at the schema
   level, against HermiT, in [`session-tests/`](../session-tests/README.md); those are other rulebooks, not this page's.)
@@ -203,7 +251,7 @@ things were added, each marked as an addition wherever it shows, and each switch
 ## What it does not do
 
 - **Property axioms only.** There are no class expressions (intersection, union, complement), no restrictions (some or
-  all values, cardinality), no `rdfs:subClassOf` reasoning between this ontology's own classes, and no functional,
+  all values, cardinality), and no functional,
   reflexive, irreflexive or asymmetric properties. A new kind of axiom is new fields and formulas in the rulebook,
   then a rebuild; the import refuses each of these by name until then.
 - **A chain has exactly two links.**

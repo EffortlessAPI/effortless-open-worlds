@@ -75,7 +75,7 @@ the world what holds and draws the answer; it decides nothing. Formulas run on t
 - **Materialisation.** The rules forward-chain until a count proves nothing is left to conclude, on every engine.
 - **What it covers.** Property axioms (inverse, symmetric, transitive, subproperty, disjoint, domain and range,
   chains of two links) and defined classes. Like her reasoner, it never concludes that a thing is linked to itself;
-  OWL does, and that is the one place the two part ways ([For ontologists](docs/ontologists.md)).
+  OWL does. That and the other known differences are listed in [For ontologists](docs/ontologists.md#where-it-differs-from-owl).
 - **Beyond OWL.** A class defined by a closed-world count or by comparing two values is concluded by the rules and
   kept out of the OWL file, because OWL has no way to say it ([Formats and round trips](docs/formats.md)).
 - **Two checks, two questions.** The engines agreeing shows each compiler is faithful to the formulas. HermiT, which
