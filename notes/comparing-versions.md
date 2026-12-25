@@ -103,7 +103,7 @@ Until this date a version was described in the first town's words: the versions 
 somebody attends) and said "Nobody attends a school" of an election or a brake job; a house said "7 of 8 rules on", not which; and
 "since v2" counted facts. `PLAN.md` listed `computeSays` and `changedSince` as server code that decides something about facts.
 
-- **What a version says** is its own rows: who and what is in it, the kinds of fact it states with how many of each, which rules
+- **What a version says** is its own rows, as the default engine computes them: who and what is in it, the kinds of fact it states with how many of each, which rules
   are on and which off (by name), the kinds of fact in its ontology, each defined class that is switched on with the setting it
   reads (a row names both: `ClassDefinitions.SwitchField`, `MinCountFrom`). Nothing names a school, a place or a setting.
 - **What changed since the version it was saved from** is the comparison's first two parts between the two: each fact stated or
@@ -126,6 +126,11 @@ since its base (`saysOf`, `sinceOf` in `app/routes/versions.mjs`; `computeSays` 
 (`app/public/compare.html`, `compare.js`, `compare.css`); Compare in the list a house dropped on a house opens, the "Since v2:" line of
 a house as the way to the comparison with that version, Compare on each row of the versions page and on its unsaved row.
 
+The counts and "on record" are the rulebook's own fields since 2026-12-25: `Statements.IsOnRecord` (stated, and the current one of
+its group), `OnRecordUnit` and `Properties.CountOfStatedFacts`, computed by every engine. `readingOf` reads the one field and `saysOf`
+each kind's own count; the server counts nothing (it counted the stated rows of each kind, and put `IsStated` and
+`IsInEffectWhenStated` together itself, for one day).
+
 How the page says things, decided while looking at it at 1920 by 1080:
 
 - A class the world works out is said as the name and the class ("June: Elected", "Invoice: Ready"), never "is a Ready": such a class is
@@ -138,14 +143,9 @@ How the page says things, decided while looking at it at 1920 by 1080:
 
 Still open, and said in `PLAN.md`:
 
-- **How many facts of each kind a version states is still counted in the server** (`saysOf`: the stated, current facts of the reading,
-  by kind). The total is the world row's own `CountOfStatedFacts`. The platform's way is a field, `Properties.CountOfStatedFacts`
-  (an aggregation over `Statements`), and a build.
 - **"N more follow" on a house's card is the stored rulebook's count** (`Graphs.CountOfConclusions`), which concludes nothing for a
   kind of fact a world brings: the Town Hall's card says 16 where its pages say 74. The true figure is the tables' own, which costs
   a world computed for every house at home (about half a second each on TypeScript): to be asked for lazily, not at every look.
-- **On record means stated and current, read as two fields** (`Statements.IsStated` and the engine's `IsInEffectWhenStated`), put
-  together in `readingOf`. One field of the rulebook should say it.
 - A house of a template (a built-in world nobody saved) cannot be compared: only a person's own houses are dragged.
 - On a published front the comparison is computed by the front itself (its engines, its database's schema `world_tables_compare`),
   not by a person's copy. Not yet seen on a stage.

@@ -26,7 +26,7 @@ A line leaves this file when it is committed, pushed and green in `testing/test-
 - **Sign-in on a stage**: the Sign in button's link (`login_url`) once the site has its address, and a check against open sign-up.
 - **The chat's key inside a copy**, as a Secret.
 - **Server code that decides something about facts** (found when the server was split into files, 2026-12-23), each a field the
-  rulebook is missing: how many facts of each kind a version states, in `saysOf` of `app/routes/versions.mjs` (the comparison's section); `sameValue`, `unwornPortrait`, the no-self-link check and the clock's top speed in
+  rulebook is missing: `sameValue`, `unwornPortrait`, the no-self-link check and the clock's top speed in
   `app/routes/world.mjs`; the `applies_to` words in `app/routes/discuss.mjs`; `saidByTables` in `app/core/rows.mjs`.
 - **Two `fill` functions that differ**: the one in `app/core/rows.mjs` writes the word "undefined" for a value nobody gave, where
   `app/lib/explainer.mjs`'s throws. Making the first strict needs its callers read first.
@@ -62,9 +62,6 @@ Built, pushed and green (`validator-answer`, `validator-page`, `hermit-anywhere`
 Built and pushed: the answer on each engine, the page, Compare at home and on the versions page, and a version said in its own
 world's words. Open:
 
-- **How many facts of each kind a version states is counted in the server** (`saysOf` in `app/routes/versions.mjs`); the field the
-  rulebook is missing is `Properties.CountOfStatedFacts`. "On record" is likewise two fields put together in `readingOf`
-  (`IsStated`, `IsInEffectWhenStated`): one field should say it.
 - **A house's "N more follow" is the stored rulebook's count**, which concludes nothing for a kind of fact a world brings (the Town
   Hall's card says 16, its pages 74): the tables' count, asked for lazily.
 - The comparison on a published front (it is computed by the front, in the schema `world_tables_compare`): not yet seen on a stage.
