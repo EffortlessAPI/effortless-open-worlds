@@ -66,8 +66,9 @@ test('changing the world\'s rule changes the street: a spouse with no home state
     await change(app, { op: 'unstate', subject: 'Clara', property: 'hasHome', object: 'Home102MainSt' });
     let view = await worldOf(app), p = plan(view, { bindings });
     assert.deepEqual(drawnHomes(p).Home102MainSt, ['Clara', 'Donny', 'Martin', 'Tessa'], 'Clara still lives at 102: the world concludes it from her spouse');
-    const hers = view.links.find((l) => l.subject === 'Clara' && l.property === 'livesAt');
-    assert.equal(hers.stated, false, 'and it is a conclusion, not a stated fact');
+    assert.ok(!view.links.some((l) => l.subject === 'Clara' && l.property === 'hasHome'), 'her home is stated no more');
+    assert.deepEqual(p.homeFacts.Clara.at.map((a) => [a.house, a.stated]), [['Home102MainSt', false]], 'it is worked out, and the street says so');
+    assert.deepEqual(p.homeFacts.Martin.at.map((a) => [a.house, a.stated]), [['Home102MainSt', true]], 'his is his home, as stated');
     assert.ok(p.homeFacts.Clara.with.some((w) => w.other === 'Martin'), 'the plan carries whom she makes her home with, as the world says');
     await change(app, { op: 'rule', rule: 'chain', on: false });
     view = await worldOf(app); p = plan(view, { bindings });

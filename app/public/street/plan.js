@@ -46,7 +46,7 @@
     };
     // the term of a role whatever the widget's state: for the classes a drawing is made of, which other widgets' roles are gated by their own
     const T = { person: term('Dwelling', 'person'), student: term('Dwelling', 'student'), partner: term('Dwelling', 'partner'), parent: term('Dwelling', 'parent'), home: term('Dwelling', 'home'), livesAt: term('Dwelling', 'lives'),
-      homeWith: term('Dwelling', 'follows'), number: term('Dwelling', 'number'), street: term('Dwelling', 'street'),
+      homeWith: term('Dwelling', 'follows'), hasHome: term('Dwelling', 'stated'), number: term('Dwelling', 'number'), street: term('Dwelling', 'street'),
       building: term('Place', 'building'), school: term('Place', 'school'), lane: term('Lane', 'street'), attends: term('DailyTrip', 'goesTo'), teaches: term('DailyTrip', 'teacher'),
       bigStudent: term('Ride', 'bigStudent'), friend: term('Gathering', 'friend'), sibling: term('Quarrel', 'sibling'), big: term('Sign', 'big'), empty: term('Sign', 'empty'),
       cap: term('Badge', 'student'), grade: term('Badge', 'grade'), color: term('Ring', 'color'), juggler: term('Act', 'juggler') };
@@ -126,9 +126,11 @@
     const numbers = valueOf(T.number), streets = valueOf(T.street);
     const homeLinks = holds(T.livesAt).filter((l) => person.has(l.subject) && homeIds.has(l.object));
     const homesOf = new Map(people.map((p) => [p.id, [...new Set(homeLinks.filter((l) => l.subject === p.id).map((l) => l.object))].sort((a, b) => order.get(a) - order.get(b))]));
-    // What the world gives of why: each person's lives-at facts (stated or concluded, by which rules) and whom they make their home with (stated or concluded).
+    // What the world gives of why: each person's homes, each said to be theirs (a home stated: has home) or worked out (lives at, by which rules), and whom they
+    // make their home with (stated or concluded). (A lives at is always a conclusion: the one a stated home makes is the Subproperty rule's.)
+    const statedHome = new Set(holds(T.hasHome).filter((l) => l.stated).map((l) => `${l.subject}>${l.object}`));
     const homeFacts = Object.fromEntries(people.map((p) => [p.id, {
-      at: homeLinks.filter((l) => l.subject === p.id).map((l) => ({ house: l.object, stated: !!l.stated, rules: l.rules ?? [], words: l.words ?? null })),
+      at: homeLinks.filter((l) => l.subject === p.id).map((l) => ({ house: l.object, stated: statedHome.has(`${l.subject}>${l.object}`), rules: l.rules ?? [], words: l.words ?? null })),
       with: holds(T.homeWith).filter((l) => l.subject === p.id && person.has(l.object)).map((l) => ({ other: l.object, stated: !!l.stated, rules: l.rules ?? [], words: l.words ?? null })),
     }]));
     const text = (v) => (v === undefined || v === null || String(v).trim() === '' ? null : String(v).trim());

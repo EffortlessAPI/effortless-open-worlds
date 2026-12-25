@@ -105,7 +105,7 @@ test('the pop-up: big setting slider, versions, avatars that add a person and go
     assert.equal(await page.run(`!!document.querySelector('#world-pop input[data-feature]')`), false, 'what the street draws is not here');
     assert.equal(await page.run(`document.querySelectorAll('#world-pop input[data-define]').length`), 20, 'every relationship is a switch (the six of a home among them, 2026-12-25)');
     assert.equal(await page.run(`document.querySelectorAll('#world-pop input[data-rule]').length`), 8, 'her rules and ours');
-    assert.equal(await page.run(`document.querySelectorAll('#world-pop input[data-world]').length`), 3, 'and the three classes the world works out');
+    assert.equal(await page.run(`document.querySelectorAll('#world-pop input[data-world]').length`), 6, 'and the six classes the world works out (the three a home is worked out with among them, 2026-12-25)');
     assert.ok(await page.run(`[...document.querySelectorAll('#world-pop input[data-define], #world-pop input[data-rule], #world-pop input[data-world]')].every((i) => i.closest('label').title.length > 30)`), 'each says how it is defined, on hover');
     const hover = await page.run(`document.querySelector('#world-pop input[data-define="isAncestorOf"]').closest('label').title`);
     assert.match(hover, /IsAncestorOfLinks/, 'the table that holds it, read from the contract of the world\'s tables');
@@ -155,10 +155,10 @@ test('picks are grouped by rows; ticking a relationship switches on what it need
     await page.until(`document.querySelector('#world-pop .pick-group') && document.querySelector('#world-pop .world-num')`, 'the graph');
         await page.until(`document.querySelectorAll('#world-pop .pick-group').length === 5`, 'five groups of picks (Home among them, 2026-12-25)');
     const groups = await page.run(`[...document.querySelectorAll('#world-pop .pick-group')].map((g) => [g.dataset.group, g.querySelector('h4').firstChild.textContent.trim(), [...g.querySelectorAll('input')].length])`);
-    assert.deepEqual(groups.map((g) => g.slice(0, 2)), [['family', 'Family'], ['friends', 'Friends and siblings'], ['school', 'School'], ['person', 'About a person']], 'the groups are the PickGroups rows, in their order');
+    assert.deepEqual(groups.map((g) => g.slice(0, 2)), [['family', 'Family'], ['friends', 'Friends and siblings'], ['school', 'School'], ['person', 'About a person'], ['home', 'Home']], 'the groups are the PickGroups rows, in their order');
     const friends = await page.run(`[...document.querySelectorAll('#world-pop .pick-group[data-group="friends"] input')].map((i) => i.dataset.define || i.dataset.rule)`);
     assert.deepEqual(friends, ['isFriendOf', 'isSiblingOf', 'symmetric'], 'friend, sibling and the Symmetric rule are one story');
-    assert.equal(groups.reduce((n, g) => n + g[2], 0), 14 + 8 + 3, 'every pick is in a group: nothing falls into Other');
+    assert.equal(groups.reduce((n, g) => n + g[2], 0), 20 + 8 + 6, 'every pick is in a group: nothing falls into Other');
     // What a relationship needs is read from rows: a friend link needs Symmetric, a child link Inverse
     await change(app, { op: 'rule', rule: 'symmetric', on: false });
     await page.until(`document.querySelector('#world-pop li[data-light="rel:isFriendOf"] small.needs')`, 'friend of says it needs Symmetric');
@@ -266,7 +266,7 @@ test('links, rules and classes are bands of a group, a rule names the links it a
     await page.size(700, 1400);
     await page.until(`document.querySelectorAll('#world-pop .pick-group').length === 5`, 'the groups');
     const bands = await page.run(`[...document.querySelectorAll('#world-pop .pick-group')].map((g) => [g.dataset.group, [...g.querySelectorAll('.pick-band-name')].map((b) => b.textContent.trim())])`);
-    assert.deepEqual(bands, [['family', ['Links', 'Rules']], ['friends', ['Links', 'Rules']], ['school', ['Links', 'Rules', 'Works out']], ['person', ['Links', 'Rules']]], 'links, rules, what the world works out: a band is left out when it has nothing (About a person has the ghost line of Domain and range: an address or a favorite color makes somebody a Person)');
+    assert.deepEqual(bands, [['family', ['Links', 'Rules']], ['friends', ['Links', 'Rules']], ['school', ['Links', 'Rules', 'Works out']], ['person', ['Links', 'Rules']], ['home', ['Links', 'Rules', 'Works out']]], 'links, rules, what the world works out: a band is left out when it has nothing (About a person has the ghost line of Domain and range: an address or a favorite color makes somebody a Person)');
     const line = (rule) => page.run(`document.querySelector('#world-pop li.rule-tab[data-pick="${rule}"]:not(.ghost) .sentence').textContent`);
     assert.equal(await line('rule:inverse'), 'is parent of ⇄ is child of', 'a rule says which links it acts on, and the other end of its line');
     assert.equal(await line('rule:subproperty'), 'is parent of ⊂ is ancestor of');
@@ -322,7 +322,7 @@ test('the gear on the graph bar is a thumbnail of the usable relationships; pare
     const props = await page.run(`[...document.querySelectorAll('#props-pop input[data-pick]:not([data-pick*=":"])')].map((i) => i.dataset.pick)`);
     assert.ok(props.includes('isParentOf') && props.includes('isFriendOf') && props.includes('hasGradeLevel'), 'the relationships and values that can be used');
     // what the world works out is in it too, and all of About a person
-    assert.deepEqual(await page.run(`[...document.querySelectorAll('#props-pop input[data-pick^="class:"]')].map((i) => i.dataset.pick).sort()`), ['class:BigSchool', 'class:BigSchoolStudent', 'class:EmptyBuilding']);
+    assert.deepEqual(await page.run(`[...document.querySelectorAll('#props-pop input[data-pick^="class:"]')].map((i) => i.dataset.pick).sort()`), ['class:BigSchool', 'class:BigSchoolStudent', 'class:ChildAtHome', 'class:EmptyBuilding', 'class:HasNoHomeStated', 'class:NotAParent']);
     assert.deepEqual(await page.run(`[...document.querySelectorAll('#props-pop input[data-pick]:not([data-pick*=":"])')].map((i) => i.dataset.pick).filter((id) => ['hasFavoriteColor', 'isJuggler'].includes(id))`), ['hasFavoriteColor', 'isJuggler'], 'all of About a person');
     // the gear is in the graph's bar, in the top right corner, right beside the plus that adds people (owner, 2026-12-15), and its pop-up opens under it
     const place = await page.run(`(() => { const box = (id) => { const r = document.getElementById(id).getBoundingClientRect(); return { l: r.left, r: r.right, t: r.top, b: r.bottom }; };
