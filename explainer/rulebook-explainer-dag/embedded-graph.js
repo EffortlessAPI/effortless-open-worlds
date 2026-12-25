@@ -7248,7 +7248,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"WorldTextId": "street-notes-school-walk", "Text": "{students}: {names}. They walk there and back.", "Name": "street-notes-school-walk"},
       {"WorldTextId": "street-notes-school-min", "Text": " It takes {min} students for a school to be big.", "Name": "street-notes-school-min"},
       {"WorldTextId": "street-notes-attended", "Text": "{students} attend it ({names}), but nothing says it is a school yet, so nobody walks there.", "Name": "street-notes-attended"},
-      {"WorldTextId": "street-notes-building-kind", "Text": "{kinds}: drawn as a building, as the world says it is one.", "Name": "street-notes-building-kind"},
+      {"WorldTextId": "street-notes-building-kind", "Text": "{kinds}, drawn as a building: the world says it is one.", "Name": "street-notes-building-kind"},
       {"WorldTextId": "street-tag-nobody-goes", "Text": "nobody goes", "Name": "street-tag-nobody-goes"},
       {"WorldTextId": "street-tag-empty", "Text": "empty building", "Name": "street-tag-empty"},
       {"WorldTextId": "street-tag-bus", "Text": "bus", "Name": "street-tag-bus"},
@@ -93769,4 +93769,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Worlds": "world"
     }
   }
-}, stamp: "d9071e30e9bf280f" };
+}, stamp: "8abd781a436ad576" };

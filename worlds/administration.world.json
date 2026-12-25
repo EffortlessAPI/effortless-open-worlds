@@ -1499,12 +1499,12 @@
     [
       "Dwelling",
       "binds",
-      "livesAt=livesAt"
+      "lives=livesAt"
     ],
     [
       "Dwelling",
       "binds",
-      "hasHome=hasHome"
+      "stated=hasHome"
     ],
     [
       "Dwelling",
@@ -1519,7 +1519,7 @@
     [
       "Dwelling",
       "binds",
-      "homeWith=homeWith"
+      "follows=homeWith"
     ],
     [
       "Place",
@@ -1594,7 +1594,7 @@
     [
       "DailyTrip",
       "binds",
-      "teachesAt=teachesAt"
+      "teacher=teachesAt"
     ],
     [
       "Ride",

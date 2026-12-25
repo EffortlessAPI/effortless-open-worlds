@@ -45,9 +45,9 @@
       return inactive.includes(widget) ? null : b.roles[role];
     };
     // the term of a role whatever the widget's state: for the classes a drawing is made of, which other widgets' roles are gated by their own
-    const T = { person: term('Dwelling', 'person'), student: term('Dwelling', 'student'), partner: term('Dwelling', 'partner'), parent: term('Dwelling', 'parent'), home: term('Dwelling', 'home'), livesAt: term('Dwelling', 'livesAt'),
-      homeWith: term('Dwelling', 'homeWith'), number: term('Dwelling', 'number'), street: term('Dwelling', 'street'),
-      building: term('Place', 'building'), school: term('Place', 'school'), lane: term('Lane', 'street'), attends: term('DailyTrip', 'goesTo'), teaches: term('DailyTrip', 'teachesAt'),
+    const T = { person: term('Dwelling', 'person'), student: term('Dwelling', 'student'), partner: term('Dwelling', 'partner'), parent: term('Dwelling', 'parent'), home: term('Dwelling', 'home'), livesAt: term('Dwelling', 'lives'),
+      homeWith: term('Dwelling', 'follows'), number: term('Dwelling', 'number'), street: term('Dwelling', 'street'),
+      building: term('Place', 'building'), school: term('Place', 'school'), lane: term('Lane', 'street'), attends: term('DailyTrip', 'goesTo'), teaches: term('DailyTrip', 'teacher'),
       bigStudent: term('Ride', 'bigStudent'), friend: term('Gathering', 'friend'), sibling: term('Quarrel', 'sibling'), big: term('Sign', 'big'), empty: term('Sign', 'empty'),
       cap: term('Badge', 'student'), grade: term('Badge', 'grade'), color: term('Ring', 'color'), juggler: term('Act', 'juggler') };
     // The classes the street has a drawing for: a person, a student (a person with a cap), a school, a building; and the ones the world works out, which it draws as marks

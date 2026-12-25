@@ -795,7 +795,7 @@ test('a favorite color colours the outside of a picture, and somebody lives at t
     assert.equal(await page.run(`getComputedStyle(document.querySelector('.person[data-person="Donny"] .fav')).stroke`), 'rgb(0, 128, 128)', 'the outside of Donny\'s picture is teal');
     assert.equal(await page.run(`document.querySelectorAll('.person.has-color').length`), 1, 'and nobody else\'s');
     const p = await page.run('street.plan()');
-    assert.deepEqual(p.households.map((h) => [h.address, h.members]), [['101 Main St', []], ['102 Main St', ['Martin', 'Clara', 'Donny', 'Tessa']], ['103 Main St', ['Otto', 'Dax']]],
+    assert.deepEqual(p.households.map((h) => [h.address, [...h.members].sort()]), [['101 Main St', []], ['102 Main St', ['Clara', 'Donny', 'Martin', 'Tessa']], ['103 Main St', ['Dax', 'Otto']]],
       'Otto and Dax live at 103; 101 is a house nobody lives at, and keeps its number');
     assert.match(await page.run(`document.getElementById('lives').textContent`), /103 Main St/, 'the list of who lives where says it');
     // A color the browser does not know is said, and not drawn.
@@ -835,7 +835,7 @@ test('a building is what the world says is one (isA Building), named by its narr
   assert.deepEqual(p.structures.filter((x) => x.kind === 'building').map((x) => [x.id, x.types]), [['Court', ['Court house']], ['Jail', ['Jail']]], 'a courthouse and a jail are buildings, named for what they are');
   assert.deepEqual(p.unknowns.map((x) => x.id), ['Band'], 'a bandstand the world does not say is a building is unknown, whatever else is said of it');
   assert.deepEqual(p.people.map((x) => x.id).sort(), ['Clerk', 'Judge'], 'a judge is a person; a courthouse is not');
-  assert.deepEqual(homes(p), ['Clerk+Judge'], 'and nobody lives in a house with the courthouse, nor it in one of its own');
+  assert.deepEqual([homes(p), [...p.nowhere].sort()], [[], ['Clerk', 'Judge']], 'the judge and the clerk live nowhere the world says (the empty lot); the courthouse lives nowhere at all: it is no person');
   assert.deepEqual(p.structures.map((x) => [x.id, x.kind]).sort(), [['Court', 'building'], ['Elementary', 'school'], ['Jail', 'building']], 'the school is a school, and they are buildings beside it');
   // Empty is the world's to say: a building it says is an EmptyBuilding (nobody attends it) is drawn empty.
   assert.deepEqual(p.structures.filter((x) => x.kind === 'building').map((x) => [x.id, x.empty]), [['Court', false], ['Jail', false]], 'a building the world does not call empty is in use');
@@ -971,9 +971,10 @@ test('a child of a big school who goes to the park rides the school bus there, s
   } finally { await page.close(); app.stop(); }
 });
 
-// Owner, 2026-12-19: "Teachers always walk to school." A teacher is at the school of the students they teach, on foot, whether or not that school's bus runs.
+// Owner, 2026-12-19: "Teachers always walk to school." A teacher is at the school of the students they teach, on foot, whether or not that school's bus runs. Which
+// school that is, is the world's (2026-12-25): its chain teaches at = teaches, then attends (Bremen's file brings it), never worked out in the page.
 test('a teacher goes to the school of their students: on the school, not among its riders', () => {
-  const p = plan(world({ people: ['Ms', 'Kid', 'Pal', 'Dad'], schools: ['Big'], attends: [['Kid', 'Big'], ['Pal', 'Big']], big: ['Big'], parents: [['Dad', 'Kid']], said: [['Ms', 'teaches', 'Kid'], ['Ms', 'teaches', 'Pal']] }));
+  const p = plan(world({ people: ['Ms', 'Kid', 'Pal', 'Dad'], schools: ['Big'], attends: [['Kid', 'Big'], ['Pal', 'Big']], big: ['Big'], parents: [['Dad', 'Kid']], said: [['Ms', 'teaches', 'Kid'], ['Ms', 'teaches', 'Pal'], ['Ms', 'teachesAt', 'Big']] }));
   const big = p.schools.find((s) => s.id === 'Big');
   assert.deepEqual([big.students, big.teachers, big.bus], [['Kid', 'Pal'], ['Ms'], true], 'the school has its two students, its teacher, and a bus');
   assert.equal(plan(world({ people: ['Ms'], schools: ['Big'], said: [] })).schools[0].teachers.length, 0, 'nobody teaches without a student to teach');

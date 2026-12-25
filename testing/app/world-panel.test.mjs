@@ -103,7 +103,7 @@ test('the pop-up: big setting slider, versions, avatars that add a person and go
     await page.until(`document.querySelector('#world-pop .pick-group') && document.querySelector('#world-pop .world-num')`, 'the graph');
         await page.until(`document.querySelectorAll('#world-pop .avatar-cell').length > 5 && document.querySelector('#world-pop .vrow')`, 'the pop-up, with its avatars and versions');
     assert.equal(await page.run(`!!document.querySelector('#world-pop input[data-feature]')`), false, 'what the street draws is not here');
-    assert.equal(await page.run(`document.querySelectorAll('#world-pop input[data-define]').length`), 14, 'every relationship is a switch');
+    assert.equal(await page.run(`document.querySelectorAll('#world-pop input[data-define]').length`), 20, 'every relationship is a switch (the six of a home among them, 2026-12-25)');
     assert.equal(await page.run(`document.querySelectorAll('#world-pop input[data-rule]').length`), 8, 'her rules and ours');
     assert.equal(await page.run(`document.querySelectorAll('#world-pop input[data-world]').length`), 3, 'and the three classes the world works out');
     assert.ok(await page.run(`[...document.querySelectorAll('#world-pop input[data-define], #world-pop input[data-rule], #world-pop input[data-world]')].every((i) => i.closest('label').title.length > 30)`), 'each says how it is defined, on hover');
@@ -153,7 +153,7 @@ test('picks are grouped by rows; ticking a relationship switches on what it need
   try {
     await page.size(700, 1300);
     await page.until(`document.querySelector('#world-pop .pick-group') && document.querySelector('#world-pop .world-num')`, 'the graph');
-        await page.until(`document.querySelectorAll('#world-pop .pick-group').length === 4`, 'four groups of picks');
+        await page.until(`document.querySelectorAll('#world-pop .pick-group').length === 5`, 'five groups of picks (Home among them, 2026-12-25)');
     const groups = await page.run(`[...document.querySelectorAll('#world-pop .pick-group')].map((g) => [g.dataset.group, g.querySelector('h4').firstChild.textContent.trim(), [...g.querySelectorAll('input')].length])`);
     assert.deepEqual(groups.map((g) => g.slice(0, 2)), [['family', 'Family'], ['friends', 'Friends and siblings'], ['school', 'School'], ['person', 'About a person']], 'the groups are the PickGroups rows, in their order');
     const friends = await page.run(`[...document.querySelectorAll('#world-pop .pick-group[data-group="friends"] input')].map((i) => i.dataset.define || i.dataset.rule)`);
@@ -240,7 +240,7 @@ test('the header\'s version opens the World panel from the top right (the street
     assert.ok(p[1] >= 1500 - 40 && p[2] >= hdr[3], `the panel drops from the top right, under the header (${p} under ${hdr})`);
     assert.ok(p[3] - p[2] >= 600, `the panel has the room under the header, not a squished strip (${p[3] - p[2]} px high)`);
     assert.equal(await page.run(`document.getElementById('version').getAttribute('aria-expanded')`), 'true');
-    assert.ok(await page.run(`document.getElementById('stop-panel').contentDocument.querySelectorAll('.pick-group').length === 4`), 'the picks are in it');
+    assert.ok(await page.run(`document.getElementById('stop-panel').contentDocument.querySelectorAll('.pick-group').length === 5`), 'the picks are in it');
     await page.until(`document.getElementById('stop-panel').contentDocument.querySelectorAll('[data-switch]').length >= 1`, 'and the versions');
     // ticking in the panel changes the graph beside it (no reload), and the header counts the unsaved change
     await page.run(`document.getElementById('stop-panel').contentDocument.querySelector('input[data-rule="inverse"]').click()`);
@@ -264,7 +264,7 @@ test('links, rules and classes are bands of a group, a rule names the links it a
   const page = await openPage(`http://127.0.0.1:${PORT + 7}/graph.html?frame=world&backend=typescript`);
   try {
     await page.size(700, 1400);
-    await page.until(`document.querySelectorAll('#world-pop .pick-group').length === 4`, 'the groups');
+    await page.until(`document.querySelectorAll('#world-pop .pick-group').length === 5`, 'the groups');
     const bands = await page.run(`[...document.querySelectorAll('#world-pop .pick-group')].map((g) => [g.dataset.group, [...g.querySelectorAll('.pick-band-name')].map((b) => b.textContent.trim())])`);
     assert.deepEqual(bands, [['family', ['Links', 'Rules']], ['friends', ['Links', 'Rules']], ['school', ['Links', 'Rules', 'Works out']], ['person', ['Links', 'Rules']]], 'links, rules, what the world works out: a band is left out when it has nothing (About a person has the ghost line of Domain and range: an address or a favorite color makes somebody a Person)');
     const line = (rule) => page.run(`document.querySelector('#world-pop li.rule-tab[data-pick="${rule}"]:not(.ghost) .sentence').textContent`);

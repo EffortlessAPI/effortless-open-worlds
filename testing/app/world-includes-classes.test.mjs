@@ -30,7 +30,7 @@ test('the stored rulebook says of a class whether the world includes it', () => 
 
 test('a built-in world that is no school leaves School and Student out, and its file says so again', () => {
   const hub = hubCopy();
-  for (const [id, out] of [['rosas-garage', ['School', 'Student']], ['family-fair', ['Building', 'School', 'Student']], ['brake-job', ['Building', 'Person', 'School', 'Student']], ['bremen-musician-town', []]]) {
+  for (const [id, out] of [['rosas-garage', ['House', 'School', 'Student']], ['family-fair', ['Building', 'House', 'School', 'Student']], ['brake-job', ['Building', 'House', 'Person', 'School', 'Student']], ['bremen-musician-town', []]]) {   // (House: a world with no homes leaves it out, since 2026-12-25)
     const ws = new Workspace(hub);
     ws.replaceAll(worldRows(fileOf(id), hub));
     assert.deepEqual(outOf(ws), out, `${id}: the classes it leaves out`);
@@ -45,7 +45,7 @@ test('a built-in world that is no school leaves School and Student out, and its 
 test('a world saved before classes could be left out is laid with every class in, whatever world was laid before it', () => {
   const hub = hubCopy(), ws = new Workspace(hub);
   layWorldInto(ws, asWorld(worldRows(fileOf('rosas-garage'), hub)));
-  assert.deepEqual(outOf(ws), ['School', 'Student']);
+  assert.deepEqual(outOf(ws), ['House', 'School', 'Student']);
   const old = asWorld(worldRows(fileOf('bremen-musician-town'), hub));
   old.Things.data = old.Things.data.map(({ IsOutOfOntology, ...t }) => t);
   layWorldInto(ws, old);

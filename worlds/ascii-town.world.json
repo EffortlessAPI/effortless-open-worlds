@@ -149,28 +149,44 @@
       "id": "Home7BitRow",
       "label": "7 Bit Row",
       "portrait": {
-        "emoji": "🏠"
+        "ascii": [
+          "/^\\",
+          "|#|"
+        ],
+        "color": "#ff9e64"
       }
     },
     {
       "id": "Home45HyphenSt",
       "label": "45 Hyphen St",
       "portrait": {
-        "emoji": "🏠"
+        "ascii": [
+          "/^\\",
+          "|#|"
+        ],
+        "color": "#7dcfff"
       }
     },
     {
       "id": "Home94CaretCt",
       "label": "94 Caret Ct",
       "portrait": {
-        "emoji": "🏠"
+        "ascii": [
+          "/^\\",
+          "|#|"
+        ],
+        "color": "#c3e88d"
       }
     },
     {
       "id": "Home32SpaceAve",
       "label": "32 Space Ave",
       "portrait": {
-        "emoji": "🏠"
+        "ascii": [
+          "/^\\",
+          "|#|"
+        ],
+        "color": "#f7768e"
       }
     },
     {

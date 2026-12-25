@@ -20038,7 +20038,7 @@ INSERT INTO world_texts (world_text_id, text)
 VALUES ('street-notes-attended', '{students} attend it ({names}), but nothing says it is a school yet, so nobody walks there.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
-VALUES ('street-notes-building-kind', '{kinds}: drawn as a building, as the world says it is one.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('street-notes-building-kind', '{kinds}, drawn as a building: the world says it is one.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('street-tag-nobody-goes', 'nobody goes') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;

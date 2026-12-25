@@ -115,7 +115,7 @@ test('GET /api/world says the world\'s axioms, a chain\'s through included', { t
     const world = await app.api('GET', '/api/world');
     assert.ok(Array.isArray(world.axioms), 'the answer has the axioms');
     const riding = world.axioms.find((a) => a.id === 'chain:isRiding');
-    assert.deepEqual(riding, { id: 'chain:isRiding', kind: 'chain', property: 'isRiding', first: 'hasTurn', second: 'isTurnOn', through: 'OnTheRide', carried: true });
+    assert.deepEqual(riding, { id: 'chain:isRiding', kind: 'chain', property: 'isRiding', first: 'hasTurn', second: 'isTurnOn', through: 'OnTheRide', from: null, carried: true });   // (from: the class a chain begins from, 2026-12-25)
     assert.equal(world.axioms.find((a) => a.id === 'chain:isWatching').through, null);
     assert.ok(!world.axioms.some((a) => [a.property, a.first, a.second].includes('isGrandparentOf')), 'none about a kind the world does not hold');
   } finally { app.stop(); }

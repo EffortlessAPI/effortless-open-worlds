@@ -37,9 +37,9 @@ test('the catalog gives each widget its terms and its roles, and refuses a bindi
   assert.equal(b.Gathering.iris.isFriendOf, `${NS}isFriendOf`);
   assert.equal(b.Dwelling.roles.partner, 'isSpouseOf');
   assert.equal(b.Dwelling.roles.parent, 'isParentOf');
-  assert.deepEqual([b.Dwelling.roles.home, b.Dwelling.roles.livesAt, b.Dwelling.roles.hasHome, b.Dwelling.roles.number, b.Dwelling.roles.street, b.Dwelling.roles.homeWith],
+  assert.deepEqual([b.Dwelling.roles.home, b.Dwelling.roles.lives, b.Dwelling.roles.stated, b.Dwelling.roles.number, b.Dwelling.roles.street, b.Dwelling.roles.follows],
     ['House', 'livesAt', 'hasHome', 'houseNumber', 'onStreet', 'homeWith'], 'where people live is the world\'s homes (2026-12-25)');
-  assert.equal(b.DailyTrip.roles.teachesAt, 'teachesAt');
+  assert.equal(b.DailyTrip.roles.teacher, 'teachesAt');
   assert.equal(b.Act.roles.juggler, 'Juggles', 'a juggler is the world\'s class');
   for (const [id, w] of Object.entries(b)) for (const t of w.requires) assert.ok(w.iris[t], `${id} requires ${t}`);
   const street = visualizers(null, null, { file }).find((v) => v.id === 'Street');

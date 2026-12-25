@@ -55,12 +55,12 @@ const said = (v) => v != null && v !== '';
 const throughChains = (ws) => ws.rows('PropertyAxioms').filter((a) => a.Kind === 'chain' && said(a.Through));
 // A chain FROM a class (PropertyAxioms.From: where people live when nobody states it, "a spouse who states no home lives at the home of the one they are married
 // to"; rulebook-to-ontology's ChainFrom) holds only where the individual it begins at is of the class, which is a class the world's tables work out (often in
-// the closed world: "has no home stated"). The step-by-step form holds no candidates for it, as for a chain through a class; it leaves the world to its tables
-// only once the chain could conclude something (fromChainCould below), so a world in which everybody states their home stays step by step.
-const fromChains = (ws) => ws.rows('PropertyAxioms').filter((a) => a.Kind === 'chain' && said(a.From));
+// the closed world: "has no home stated"). The step-by-step form holds no candidates for it, nor for the kinds only it makes true (onlyByAClassChain), as it
+// holds none for a kind a world carries: what such a chain concludes is the world's tables' alone, and the world stays step by step (her page keeps its rounds
+// when a child with no home stated is added: the street's homes are the tables' answer, GET /api/world). Unlike a chain THROUGH a class, whose head is a kind
+// the step-by-step form reasons about (the Fair's riding), nothing the step-by-step form shows contradicts it.
 const isTwoLink = (a) => a.Kind === 'chain' && said(a.Second) && !said(a.Through) && !said(a.From);
 function goesThroughSomething(ws) {
-  if (fromChainCould(ws)) return true;
   const chains = throughChains(ws);
   if (!chains.length) return false;
   const axioms = ws.rows('PropertyAxioms');
@@ -124,47 +124,6 @@ function whatEachCanBe(ws) {
     canBeObject: (who, p) => !clash(who, range.get(p) ?? []),
     canBe: (who, c) => !ruled.get(who)?.has(c),
   };
-}
-
-// Whether a chain from a class could conclude anything with the facts as they are stated: some individual that no stated fact rules out of its class is the
-// subject of a fact its first link could hold. A class's definition rules somebody out by what is stated of them in the closed world ("has no home stated":
-// a home stated of them), or by being stated of a class disjoint with it; an intersection, by any of its parts; anything else rules nobody out.
-function fromChainCould(ws) {
-  const chains = fromChains(ws);
-  if (!chains.length) return false;
-  const can = whatEachCanBe(ws), axioms = ws.rows('PropertyAxioms'), props = new Map(ws.rows('Properties').map((p) => [p.PropertyId, p]));
-  const defs = new Map((ws.tables.ClassDefinitions ? ws.rows('ClassDefinitions') : []).map((d) => [d.ClassDefinitionId, d]));
-  const stated = ws.rows('Statements').filter((s) => s.IsStated === true);
-  const list = (v) => String(v ?? '').split(/,\s*/).filter(Boolean);
-  const outOf = (who, c, seen = new Set()) => {
-    if (seen.has(c)) return false;
-    seen.add(c);
-    const d = defs.get(c);
-    if (!d) return !can.canBe(who, c);
-    if (list(d.IntersectionOf).some((part) => outOf(who, part, seen))) return true;
-    if (said(d.OnProperty) && d.IsClosedWorld === true && Number(d.MaxCount) === 0) return stated.some((s) => s.Property === d.OnProperty && (d.OnInverse === true ? s.ObjectThing === who : s.Subject === who));
-    return false;
-  };
-  const chainOf = new Map(axioms.filter((a) => a.Kind === 'chain').map((a) => [a.Property, a]));
-  const memo = new Map();
-  // who a fact of the property could be said of, read from what is stated: its own facts, a narrower kind's, its inverse's turned round, a symmetric one's both
-  // ends, and a chain's (from a class: only those not ruled out of it)
-  const subjects = (p, seen = new Set()) => {
-    if (memo.has(p)) return memo.get(p);
-    if (seen.has(p)) return new Set();
-    seen.add(p);
-    const out = new Set();
-    for (const s of stated) if (s.Property === p) { out.add(s.Subject); if (props.get(p)?.IsSymmetric === true && s.ObjectThing) out.add(s.ObjectThing); }
-    for (const a of axioms) {
-      if (a.Kind === 'subproperty' && a.First === p) for (const x of subjects(a.Property, seen)) out.add(x);
-      if (a.Kind === 'inverse' && a.Property === p) for (const s of stated) if (s.Property === a.First && s.ObjectThing) out.add(s.ObjectThing);
-    }
-    const chain = chainOf.get(p);
-    if (chain) for (const x of subjects(chain.First, seen)) if (!said(chain.From) || !outOf(x, chain.From)) out.add(x);
-    memo.set(p, out);
-    return out;
-  };
-  return chains.some((c) => [...subjects(c.First)].some((x) => !outOf(x, c.From)));
 }
 
 // The kinds of link that only a chain from or through a class makes true (is a spouse at home of, is a child at home of), and the kinds made true only by

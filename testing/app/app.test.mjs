@@ -41,11 +41,13 @@ test('a new individual gets its candidates, and loses them when it goes', () => 
   const before = { s: ws.rows('Statements').length, f: ws.rows('Firings').length, d: ws.rows('DisjointChecks').length };
   ws.insert('Things', { ThingId: 'Wendy', Label: 'Wendy', Kind: 'individual', SortOrder: 99, Portrait: null });
   const added = syncCandidates(ws, 500000);
-  // The tests' world has 8 individuals before, and 8 object properties (her six, isAncestorOf and isSiblingOf): each property in both
-  // directions with each of them, and membership of 4 classes (Person, Building, School and Student).
+  // The tests' world has 11 individuals before (8 and their 3 homes, since 2026-12-25), 13 object properties (her six, isAncestorOf, isSiblingOf and the five of a
+  // home) and 5 classes (Person, Building, School, Student, House). A new individual gets each person-to-person kind both ways with each of the eight people,
+  // never with a home (a house is nobody's parent or friend: House is disjoint with Person) = 7 kinds x 2 x 8; attends both ways where nothing rules it out (19); has
+  // home and lives at, which a house is the far end of (18 and 21); the home links none (only a chain from a class makes them true); and the 5 classes.
   assert.deepEqual([ws.rows('Things').filter((t) => t.Kind === 'individual').length - 1, ws.rows('Properties').filter((p) => p.PropertyKind === 'object').length,
-    ws.rows('Things').filter((t) => t.Kind === 'class').length], [8, 8, 4], 'the world the test starts from');
-  assert.equal(ws.rows('Statements').length - before.s, 8 * 2 * 8 + 4);
+    ws.rows('Things').filter((t) => t.Kind === 'class').length], [11, 13, 5], 'the world the test starts from');
+  assert.equal(ws.rows('Statements').length - before.s, 7 * 2 * 8 + 19 + 18 + 21 + 5);
   assert.ok(ws.get('Firings', 'subproperty:Martin|isParentOf|Wendy>Martin|isAncestorOf|Wendy'), 'a parent is an ancestor');
   assert.ok(ws.get('Firings', 'transitive:Otto|isAncestorOf|Martin+Martin|isAncestorOf|Wendy>Otto|isAncestorOf|Wendy'), 'and an ancestor of an ancestor');
   assert.equal(ws.rows('DisjointChecks').length - before.d, 2 * 8);
@@ -144,7 +146,8 @@ for (const engine of ['typescript', 'owl', 'postgres']) {
       // 1. A property the original page does not have, wired to the Symmetric rule by a row.
       const made = await api('POST', '/api/world-admin/tables/Properties/rows', { PropertyId: 'isCousinOf', Label: 'is cousin of', PropertyKind: 'object',
         IsUserAddable: true, HasOneCurrentValue: false, IsSymmetric: true, SortOrder: 11 });
-      assert.equal(made.candidates.added, 56 + 56, 'a candidate fact for every ordered pair of the eight, and a symmetric application for each');
+      // (a kind with no domain or range: nothing rules a home out of it, so every ordered pair of the eleven, the eight and their three homes, since 2026-12-25)
+      assert.equal(made.candidates.added, 110 + 110, 'a candidate fact for every ordered pair of the eleven, and a symmetric application for each');
       let page = await api('GET', '/api/page');
       assert.ok(page.properties.some((p) => p.label === 'is cousin of'), 'the Add fact form offers it');
       // 2. A fact with it, about a name the rulebook has never seen but a portrait answers to.

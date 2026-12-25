@@ -13,8 +13,10 @@ function layoutPlayers() {
     // Every afternoon, when the bell goes, friends (friends both ways) go to the park, play there, and walk home from it before home time; the one who is a
     // juggler goes to the spot just beside the park instead and juggles, and ignores their friends. Whoever goes to a school walks from its front (crossing at
     // the side of it), everybody else from the house. The walks are made quicker when the park is far, so there is always time to play.
+    // (who plays with whom is the drawing's: a juggler juggles instead of playing, so a friend whose only friend juggles has nobody to play with; owner, 2026-12-13)
     const juggles = (m) => !!plan.people.find((q) => q.id === m)?.juggler;
-    const going = plan.people.map((q) => q.id).filter((m) => juggles(m) || (plan.friends[m] || []).length);
+    const mates = (m) => (plan.friends[m] || []).filter((f) => !juggles(f));
+    const going = plan.people.map((q) => q.id).filter((m) => juggles(m) || mates(m).length);
     const spotJ = { x: park.x0 + park.w + 46, y: LAWN_Y };
     let slot = 0;
     going.forEach((m) => {

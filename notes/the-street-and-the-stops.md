@@ -256,5 +256,8 @@ The line of stops is built (its plan, `SLICE-PLAN.md`, was retired on 2026-12-14
   Dropped on another house a person is asked what is true (their home; a spouse there); dragged out, which stated fact to take back; the world
   reports a marriage of a parent and child (the `disjoint:isParentOf~isSpouseOf` axiom). Every sentence the street shows is a `WorldTexts` row
   (`street-*`). A saved world's or an old file's addresses are read as homes (`upgrades.mjs`). Bremen and the other Town worlds state their homes, so
-  they stay step by step (candidates.mjs: no candidate a stated fact rules out, and a world's size is what one kind of link can join).
+  they stay step by step (candidates.mjs: no candidate a stated fact rules out, and a world's size is what one kind of link can join). The step-by-step
+  form holds no candidates for a chain from a class, nor for the kinds only it makes true (`spouseHome`, `parentHome`, `homeWith`), as it holds none for a
+  carried kind: a home somebody follows is the tables' conclusion alone, and a world stays step by step when a child with no home stated is added (her page's
+  rounds, `rounds.test.mjs`).
   `node --test testing/app/street-homes-are-the-worlds.test.mjs`.

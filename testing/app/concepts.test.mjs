@@ -55,8 +55,8 @@ for (const engine of ['typescript', 'postgres', 'owl']) {
       let view = await api('GET', '/api/concepts');
       assert.equal(view.changes.total, 0);
       assert.deepEqual(Object.keys(view.concepts).filter((k) => view.concepts[k].schema),
-        ['__meta__', 'Things', 'Person', 'School', 'Student', 'Building', 'isParentOf', 'isChildOf', 'isSpouseOf', 'isFriendOf', 'attends',
-          'isGrandparentOf', 'isAncestorOf', 'isSiblingOf', 'Portraits', 'ERBTables', 'ERBFields']);
+        ['__meta__', 'Things', 'Person', 'School', 'Student', 'Building', 'House', 'isParentOf', 'isChildOf', 'isSpouseOf', 'isFriendOf', 'attends',
+          'isGrandparentOf', 'isAncestorOf', 'isSiblingOf', 'hasHome', 'livesAt', 'homeWith', 'spouseHome', 'parentHome', 'Portraits', 'ERBTables', 'ERBFields']);   // (a home and its links: 2026-12-25)
       assert.deepEqual([role(view, 'Things'), role(view, 'Person'), role(view, 'isParentOf'), role(view, 'ERBTables')],
         ['individuals', 'class', 'relationship', 'attributes']);
       assert.deepEqual(rows(view, 'isParentOf').map((r) => `${r.Subject}>${r.Object}`), ['Otto>Martin', 'Martin>Donny', 'Martin>Tessa']);

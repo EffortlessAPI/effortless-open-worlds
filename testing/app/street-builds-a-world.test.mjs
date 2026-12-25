@@ -68,7 +68,8 @@ test('what the world offers to change it with is read from its own answer: who c
     assert.deepEqual(P.groups.map((g) => g.id).filter((id) => id && id !== P.CARRIED && id !== P.KINDS), view.picks.groups.map((g) => g.PickGroupId), 'grouped as the world\'s rows group them');
     assert.equal(P.groups[0].id, P.KINDS, 'the kinds of thing the world includes lead');
     const kindsOfThing = view.classes.filter((c) => !view.definitions.some((d) => d.ClassDefinitionId === c.id));
-    assert.equal(P.all.length, view.properties.length + view.rules.length + view.definitions.length + kindsOfThing.length, 'every kind of fact, every rule, every defined class and every class is a pick');
+    // (a defined class is a pick when it has a switch of the pages, SwitchField: Big school does; the classes a home is worked out with, like a world file's own, do not)
+    assert.equal(P.all.length, view.properties.length + view.rules.length + view.definitions.filter((d) => d.SwitchField).length + kindsOfThing.length, 'every kind of fact, every rule, every defined class with a switch and every class is a pick');
 
     // switched off, a pick takes nothing with it: every rule stays as it is, and is switched off by its own tick (owner, 2026-12-19: "Can we have all of
     // the types of rules enabled by default?"); switched on, a pick brings what it needs
@@ -173,8 +174,9 @@ test('a world is built on the street from nothing: everyone leaves, the world ke
     assert.equal(await page.run(`window.street.plan().households.length`), 0, 'nothing concludes that either is a Person: no house yet');
     await edit(app, [{ op: 'property', property: 'isA', on: true }, { op: 'state', subject: 'Otto', property: 'isA', object: 'Person' }, { op: 'state', subject: 'Martin', property: 'isA', object: 'Person' }]);
     await worldSays(app, (t) => t.isA.some((m) => m.individual === 'Otto' && m.class === 'Person') && t.isA.some((m) => m.individual === 'Martin' && m.class === 'Person'), 'both are Persons');
-    await page.until(`window.street.plan().households.length === 1`, 'a house, once both are Persons');
-    assert.deepEqual(await page.run(`window.street.plan().households.map((h) => [...h.members].sort().join('+'))`), ['Martin+Otto'], 'the child lives with the parent');
+    // (2026-12-25: where people live is the world's; this world keeps only parents and states no home, so both stand on the empty lot: the street makes no house up)
+    await page.until(`window.street.plan().nowhere.length === 2`, 'both on the empty lot, once both are Persons');
+    assert.deepEqual(await page.run(`[window.street.plan().households.length, [...window.street.plan().nowhere].sort().join('+'), !!document.querySelector('.lot')]`), [0, 'Martin+Otto', true], 'no house the world does not have; both on the lot');
     const now = await worldNow(app);
     assert.deepEqual(now.links.filter((l) => l.stated).map((l) => [l.subject, l.property, l.object]), [['Otto', 'isParentOf', 'Martin']]);
     await page.until(`document.querySelector('#world-facts [data-facts="follows"]').textContent.trim().startsWith('1 ')`, 'one conclusion');
@@ -283,7 +285,8 @@ test('the list of what is stated has a trash can on every fact and a + that stat
     assert.ok(await has('Otto', 'isFriendOf', 'Clara'), 'the form stated it');
     // the trash can takes it back at once, asking nothing
     const row = `document.evaluate("//li[contains(@class,'fact')][.//b[text()='Otto'] and .//b[text()='Clara'] and contains(.,'friend')]", document, null, 9, null).singleNodeValue`;
-    const [x, y] = await page.run(`(() => { const r = ${row}.querySelector('.trash').getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`);
+    // (the list is longer since the world's homes are facts too: the line is scrolled into view first)
+    const [x, y] = await page.run(`(() => { const t = ${row}.querySelector('.trash'); t.scrollIntoView({ block: 'center' }); const r = t.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`);
     await page.click(x, y);
     for (let i = 0; i < 40 && await has('Otto', 'isFriendOf', 'Clara'); i++) await new Promise((r) => setTimeout(r, 150));
     assert.ok(!await has('Otto', 'isFriendOf', 'Clara'), 'the trash can took it back');

@@ -272,7 +272,9 @@ const termOf = (widget, role) => {
     // with nothing such, or "just stand here", they are SET ASIDE there (owner, 2026-12-13: "we need to be able to move them out of the way if they are
     // blocking something. It can forget when they go away"): they stay where they were put for as long as they are doing what they were doing.
     const spot = { x: drag.pos.x, y: drag.pos.y - 6, mode };
-    if (dropped && mode === 'home' && house !== home && leaveChoices(id).length) { putBack(); return leaveMenu(id, spot, e); }
+    // (asked only of somebody at home with a spouse in the house, as the street always asked: anybody else dragged onto bare ground is just set aside)
+    const spouseHere = (plan.spouseOf[id] || []).some((sp) => L.home.get(sp) && L.home.get(sp) === L.home.get(id));
+    if (dropped && mode === 'home' && house !== home && spouseHere && leaveChoices(id).length) { putBack(); return leaveMenu(id, spot, e); }
     if (dropped) aside.set(id, spot);
     return putBack();
   };
@@ -388,7 +390,7 @@ const termOf = (widget, role) => {
   const statedLinks = (property) => lastView.links.filter((l) => l.property === property && l.stated);
   const unstateOf = (l) => ({ op: 'unstate', subject: l.subject, property: l.property, object: l.object });
   // The homes somebody states (has home), each taken back when they move: a new home, or another house said to be theirs.
-  const statedHomes = (id) => statedLinks(termOf('Dwelling', 'hasHome')).filter((l) => l.subject === id);
+  const statedHomes = (id) => statedLinks(termOf('Dwelling', 'stated')).filter((l) => l.subject === id);
   const houseLabel = (i) => plan.households[i]?.address || plan.households[i]?.label || '';
   // A menu of what could be true, at the drop: each choice is the facts it states or takes back (one change of the world); Cancel changes nothing.
   function choiceMenu(title, choices, at) {
@@ -403,7 +405,7 @@ const termOf = (widget, role) => {
   function homeMenu(id, house, at) {
     const h = plan.households[house];
     if (!h) return;
-    const hasHome = termOf('Dwelling', 'hasHome'), partner = termOf('Dwelling', 'partner'), who = labelOf(id), where = houseLabel(house);
+    const hasHome = termOf('Dwelling', 'stated'), partner = termOf('Dwelling', 'partner'), who = labelOf(id), where = houseLabel(house);
     const choices = [{ label: words('street-drop-moves-in', { who, house: where }), ops: [...statedHomes(id).filter((l) => l.object !== h.house).map(unstateOf), { op: 'state', subject: id, property: hasHome, object: h.house }] },
       ...h.members.filter((m) => m !== id).map((m) => ({ label: words('street-drop-marries', { who, other: labelOf(m) }), ops: [{ op: 'state', subject: id, property: partner, object: m }] }))];
     choiceMenu(words('street-drop-house-title', { who, house: where }), choices, at);
@@ -453,6 +455,7 @@ const termOf = (widget, role) => {
   function notes() {
     Unknowns.list();
     const names = (ids) => ids.map((m) => esc(labelOf(m))).join(', ');
+    const aOrAn = (word) => (/^[aeiou]/i.test(word) ? 'An' : 'A');       // the article agrees with the word that follows (f54b837)
     const homeLine = (h) => ({ label: h.address || h.label, lights: [...h.members, ...h.guests], tag: h.number ?? null,
       said: [...h.members, ...h.guests].map((m) => `${esc(labelOf(m))}: ${esc(homeChips(m, h.house).join(' · '))}`).join(' · ') || esc(words('street-house-empty')) });
     notesInto(document.querySelector('main'), lastView, { words, sections: [
@@ -465,7 +468,8 @@ const termOf = (widget, role) => {
             said: !plan.toSchool ? esc(words('street-notes-school-off')) : !s.students.length ? esc(words('street-notes-school-none'))
               : esc(words(s.bus ? 'street-notes-school-bus' : 'street-notes-school-walk', { students: studentsWords(s.students.length), names: s.students.map(labelOf).join(', ') }) + (s.minSize != null ? words('street-notes-school-min', { min: s.minSize }) : '')) })),
           ...plan.unknown.map((p) => ({ label: p.label, lights: p.students, tag: words('street-tag-building'), said: esc(words('street-notes-attended', { students: studentsWords(p.students.length), names: p.students.map(labelOf).join(', ') })) })),
-          ...plan.structures.filter((b) => b.kind === 'building' && b.types.length).map((p) => ({ label: p.label, tag: p.types.join(', '), said: esc(words('street-notes-building-kind', { kinds: p.types.join(', ') })) })),
+          ...plan.structures.filter((b) => b.kind === 'building' && b.types.length).map((p) => ({ label: p.label, tag: p.types.join(', '),
+            said: esc(words('street-notes-building-kind', { kinds: `${aOrAn(p.types[0])} ${p.types[0]}${p.types.slice(1).map((t) => ` and ${aOrAn(t).toLowerCase()} ${t}`).join('')}` })) })),
         ] },
     ] });
   }
@@ -765,7 +769,7 @@ const termOf = (widget, role) => {
   const homeChips = (id, house) => {
     const f = plan?.homeFacts?.[id];
     if (!f) return [];
-    const at = f.at.find((a) => a.house === house), homeWith = termOf('Dwelling', 'homeWith');
+    const at = f.at.find((a) => a.house === house), homeWith = termOf('Dwelling', 'follows');
     const withWords = lastView?.properties?.find((x) => x.PropertyId === homeWith)?.Label ?? homeWith;
     const name = (h) => plan.households.find((x) => x.house === h)?.address || labelOf(h);
     return [...(at ? [at.stated ? words('street-home-stated') : words('street-home-concluded', { rules: ruleWords(at.rules) })] : []),

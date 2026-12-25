@@ -274212,7 +274212,7 @@
       },
       {
         "WorldTextId": "street-notes-building-kind",
-        "Text": "{kinds}: drawn as a building, as the world says it is one.",
+        "Text": "{kinds}, drawn as a building: the world says it is one.",
         "Name": "street-notes-building-kind"
       },
       {

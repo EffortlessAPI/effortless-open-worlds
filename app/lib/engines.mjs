@@ -15,6 +15,8 @@ import { pathToFileURL } from 'node:url';
 import { spawn, execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { DATABASE_TABLES } from './hub.mjs';
+// A Postgres identifier, quoted (a column called "from" is no keyword then).
+const ident = (c) => `"${String(c).replace(/"/g, '""')}"`;
 
 const norm = (name) => name.toLowerCase().replace(/_/g, '');
 // Postgres keeps the first 63 bytes of a name and drops the rest without a word, so a field whose column would be longer is in the database under
@@ -439,7 +441,7 @@ class PostgresEngine {
         if (now != null) await client.query("SELECT set_config('erb.now', $1, true)", [now]);
         const out = {};
         for (const t of only ? tables.filter((x) => only.includes(x)) : tables) {
-          const cols = this.ws.table(t).fields.filter(inView).map((f) => `${names[t].viewCols[f.name]} AS "${f.name}"`).join(', ');
+          const cols = this.ws.table(t).fields.filter(inView).map((f) => `${ident(names[t].viewCols[f.name])} AS "${f.name}"`).join(', ');
           out[t] = (await client.query(`SELECT ${cols} FROM ${names[t].view}`)).rows;
         }
         return out;
@@ -502,7 +504,6 @@ class PostgresEngine {
   }
 
   async writePlan(client, plan) {
-    const ident = (c) => `"${c.replace(/"/g, '""')}"`;
     const rowsOf = (p) => `json_populate_recordset(null::${p.base}, $1::json)`;
     const same = (p, a, b) => p.key.map((k) => `${a}.${ident(k)} = ${b}.${ident(k)}`).join(' AND ');
     for (const p of plan.filter((x) => x.key && x.rows.length)) {
@@ -528,7 +529,8 @@ class PostgresEngine {
     if (!names) throw new Error(`The Postgres build has no view for ${tableName}`);
     const wanted = fields || table.fields.map((f) => f.name);
     for (const f of wanted) if (!table.byName[f]) throw new Error(`${tableName} has no field ${f}`);
-    const col = (f) => { if (!names.viewCols[f]) throw new Error(`${tableName}.${f} is no column of ${names.view}`); return names.viewCols[f]; };
+    // (a column is named as an identifier: a field called From is the column "from", which Postgres reads as a keyword when it is bare)
+    const col = (f) => { if (!names.viewCols[f]) throw new Error(`${tableName}.${f} is no column of ${names.view}`); return ident(names.viewCols[f]); };
     const params = [];
     const conditions = Object.entries(where || {}).map(([f, v]) => { params.push(v); return `${col(f)} = $${params.length}`; });
     // A closure field is asked of no column: its cell comes back blank (see inView).
@@ -559,7 +561,7 @@ class PostgresEngine {
     const read = async (query) => {
       for (const [name, table] of Object.entries(this.ws.tables)) {
         if (!names[name]) { out[name] = null; continue; }
-        const cols = table.fields.filter(inView).map((f) => `${names[name].viewCols[f.name]} AS "${f.name}"`).join(', ');
+        const cols = table.fields.filter(inView).map((f) => `${ident(names[name].viewCols[f.name])} AS "${f.name}"`).join(', ');
         out[name] = (await query(`SELECT ${cols} FROM ${names[name].view}`)).rows;
       }
     };
