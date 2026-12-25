@@ -343,7 +343,7 @@ export function worldFile(ws, as = {}) {
     source: as.source ?? world.WorldSource ?? undefined,
     classes: things.filter((t) => t.Kind === 'class' && t.IsCarried === true).sort(bySort).map((t) => ({ id: t.ThingId, label: t.Label, ...(t.SubClassOf ? { subClassOf: t.SubClassOf } : {}), ...(t.DisjointWith ? { disjointWith: String(t.DisjointWith).split(',').map((x) => x.trim()).filter(Boolean) } : {}) })),
     properties: properties.filter(own).sort(bySort).map((p) => ({ ...(p.PropertyKind === 'object'
-      ? { id: p.PropertyId, label: p.Label, kind: 'link', ...(p.IsSymmetric ? { symmetric: true } : {}), ...(p.IsTransitive ? { transitive: true } : {}) }
+      ? { id: p.PropertyId, label: p.Label, kind: 'link', ...(p.HasOneCurrentValue ? { single: true } : {}), ...(p.IsSymmetric ? { symmetric: true } : {}), ...(p.IsTransitive ? { transitive: true } : {}) }      // (single: a link with one current value, a pizza's base: said of a link as of a value)
       : { id: p.PropertyId, label: p.Label, kind: 'value', datatype: fromXsd[p.Datatype] ?? 'string', ...(p.HasOneCurrentValue ? { single: true } : {}), ...(p.ValueFormula ? { formula: p.ValueFormula } : {}), ...(p.IsAWorking ? { working: true } : {}) }),
       ...(p.DomainClass ? { domain: p.DomainClass } : {}), ...(p.RangeClass ? { range: p.RangeClass } : {}) })),
     axioms: ws.rows('PropertyAxioms').filter((x) => x.IsCarried === true).map((x) => ({ id: x.PropertyAxiomId, kind: x.Kind, property: x.Property, first: x.First, ...(x.Second != null ? { second: x.Second } : {}), ...(x.Through ? { through: x.Through } : {}), ...(x.From ? { from: x.From } : {}) })),
