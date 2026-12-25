@@ -102,15 +102,16 @@ nothing of this project, and what it entails is held against what the rulebook c
 - **In the tests**: [`testing/app/owl-reasoner.test.mjs`](../testing/app/owl-reasoner.test.mjs) walks random worlds: facts
   stated and switched, every rule on and off, and axioms the seed does not have (a property made symmetric or
   transitive, an inverse, a subproperty, a chain), added the way the ontology form adds a row. Every state it reaches is
-  small: her page's opening world and the people and facts the walk adds to it, at most twelve individuals. On
-  2026-12-25 it compared 133 states (90 on TypeScript, 31 on Postgres, 12 on the OWL engine). In 116 HermiT and the
-  rulebook held exactly the same facts at the first asking. In 3 HermiT also concluded links from a thing to itself;
-  Ask HermiT stated them on a copy and asked again, and in 2 of those the two then held exactly the same facts (one
-  fact HermiT had drawn from a self link held here too once the link was stated), and in the third what HermiT held
-  beyond the rulebook was exactly what the rulebook named as still to come; that happened in one more state without
-  self links. 6 states were contradictions both found, and in 7 HermiT refused the file as outside OWL 2 DL. In none
-  did the two differ. (On 2026-12-01, when the test stated the self links itself, it compared 128 states, 124 the same
-  at once and 4 the same once the self links were stated.) That is what the walk shows: no difference beyond the
+  small: her page's opening world and the people and facts the walk adds to it, at most twelve individuals.
+  <!--results:begin hermit-walk-->
+On 2026-12-25 (commit e26fe2a, seed 20261201; 3 walks of up to 30 steps on TypeScript, 1 walk of up to 30 steps on Postgres, 1 walk of up to 12 steps on the OWL engine; ROBOT 1.9.11) it compared 133 states (90 on TypeScript, 31 on Postgres, 12 on the OWL engine), 1,848 facts in all.
+In 116 HermiT and the rulebook held exactly the same facts at the first asking. In 3 HermiT also concluded links from a
+thing to itself; Ask HermiT stated them on a copy and asked again, and in 2 of those the two then held exactly the same facts
+(1 fact HermiT had drawn from a self link held here too once the link was stated). In 2 states the rulebook said its
+rounds did not reach everything, and every fact HermiT held beyond it was one the rulebook named as still to come. 6 states were contradictions
+both found, and in 7 HermiT refused the file as outside OWL 2 DL. In 0 did the two differ.
+<!--results:end hermit-walk-->
+  That is what the walk shows: no difference beyond the
   ones listed under "Where it differs from OWL", in the states it reaches. It does not show there is none in a state
   it never reaches, or in a large world.
   Three cases a random walk may never reach are made on purpose: a contradiction (both find it, and only when the
@@ -217,7 +218,7 @@ is one (and the concept form lists it in School with `IsAsserted` false). Every 
 ## What this rebuild added to her ontology
 
 Her page has five rules and ten properties, and says of itself that it does not perform full OWL reasoning. Three
-things were added, each marked as an addition wherever it shows, and each switched off until a reader turns it on:
+things were added, each marked as an addition wherever it shows, and each a rule with a switch of its own (the seed has every rule on, as [How the model works](model.md) says; a world may switch any off):
 
 - **Subproperty** (`rdfs:subPropertyOf`), **Transitive** (`owl:TransitiveProperty`) and **Subclass**
   (`rdfs:subClassOf`: a class's broader class is `Things.SubClassOf`, and a member of the class is concluded to be a
@@ -263,7 +264,7 @@ things were added, each marked as an addition wherever it shows, and each switch
   facts hold, and a test holds the committed rows to it.
 - **It does not scale, and is not meant to.** Ten individuals are 808 candidate facts and 2738 rule applications; an
   eleventh adds 166 and 822. The count grows with the cube of the cast for each chain and each transitive property.
-  The rulebook file is 2 MB because the build bakes every computed value of every candidate into it (the answer key
+  The rulebook file is about <!--r:rulebook-mb-->6<!--/r--> MB because the build bakes every computed value of every candidate into it (the answer key
   the conformance harness grades against); its stored rows are a quarter of that. This is a teaching ontology.
 - **One world in memory per running designer.** On the published site each person who signs in has a designer of
   their own; on one machine every world opened runs in the site itself ([Worlds and versions](worlds-and-versions.md)).
