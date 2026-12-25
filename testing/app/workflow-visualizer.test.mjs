@@ -34,11 +34,13 @@ after(() => app?.stop());
 test('the page names no term of any world: the catalog binds every one it draws', () => {
   const bindings = widgetBindings(JSON.parse(fs.readFileSync(path.join(PROJECT, 'worlds/administration.world.json'), 'utf8')));
   const terms = new Set(['StepCard', 'FlowArrows', 'SkillChips'].flatMap((w) => Object.values(bindings[w].roles)));
+  const schedule = Object.values(bindings.StepSchedule.roles);   // (the step schedule's own terms, the world's: what the steps' times are concluded from)
+  assert.deepEqual([...schedule].sort(), ['actualMinutes', 'expectedReadyAt', 'expectedStartAt', 'finishedAt', 'minutesBehindQuote', 'overMinutes', 'startedAt']);
   assert.deepEqual([...terms].sort(), ['OpenStep', 'ReadyStep', 'Skill', 'Step', 'WaitingStep', 'comesBefore', 'isDone', 'leadsTo', 'needsSkill', 'takesMinutes']);
   const found = [];
   for (const file of fs.readdirSync(WORKFLOW).filter((f) => f.endsWith('.js'))) fs.readFileSync(path.join(WORKFLOW, file), 'utf8').split('\n').forEach((line, i) => {
     const code = line.replace(/^\s*\/\/.*$/, '').replace(/\s\/\/\s.*$/, '');
-    for (const term of terms) if (new RegExp(`(['"\`])${term}\\1`).test(code)) found.push(`${file}:${i + 1} ${term}`);
+    for (const term of [...terms, ...schedule]) if (new RegExp(`(['"\`])${term}\\1`).test(code)) found.push(`${file}:${i + 1} ${term}`);
   });
   assert.deepEqual(found, []);
 });
@@ -133,7 +135,7 @@ test('the Workflow is the first view of a world of type Process, and the Street,
   assert.equal(visualizers[0].id, 'Workflow', 'a Process opens in the Workflow');
   const wf = visualizers.find((v) => v.id === 'Workflow');
   assert.deepEqual([wf?.page, wf?.hosting, wf?.canShow], ['/workflow/', 'in-page', true]);
-  assert.deepEqual(Object.keys(wf.widgets).sort(), ['FlowArrows', 'LinksOnHover', 'SkillChips', 'StepCard', 'Unknowns']);
+  assert.deepEqual(Object.keys(wf.widgets).sort(), ['FlowArrows', 'LinksOnHover', 'SkillChips', 'StepCard', 'StepSchedule', 'Unknowns']);
   // A Brake Job's file names its views (the Workflow, the Graph and the forms); the Street is one + away, and installed here.
   const { views, available } = await app.api('GET', '/api/views');
   assert.equal(views[0].id, 'Workflow', 'A Brake Job opens in the Workflow');

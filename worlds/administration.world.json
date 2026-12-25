@@ -464,6 +464,14 @@
       }
     },
     {
+      "id": "StepSchedule",
+      "label": "StepSchedule",
+      "name": "StepSchedule",
+      "portrait": {
+        "emoji": "⏱️"
+      }
+    },
+    {
       "id": "FlowArrows",
       "label": "FlowArrows",
       "name": "FlowArrows",
@@ -1959,74 +1967,89 @@
       "open=OpenStep"
     ],
     [
-      "StepCard",
-      "supportsTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/process#expectedStartAt"
+      "StepSchedule",
+      "isA",
+      "Widget"
     ],
     [
-      "StepCard",
+      "StepSchedule",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#expectedStartAt"
+    ],
+    [
+      "StepSchedule",
       "binds",
       "startsAt=expectedStartAt"
     ],
     [
-      "StepCard",
+      "StepSchedule",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/process#actualMinutes"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#actualMinutes"
     ],
     [
-      "StepCard",
+      "StepSchedule",
       "binds",
       "took=actualMinutes"
     ],
     [
-      "StepCard",
+      "StepSchedule",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/process#overMinutes"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#overMinutes"
     ],
     [
-      "StepCard",
+      "StepSchedule",
       "binds",
       "over=overMinutes"
     ],
     [
-      "StepCard",
+      "StepSchedule",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/process#startedAt"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#startedAt"
     ],
     [
-      "StepCard",
+      "StepSchedule",
       "binds",
-      "startedAt=startedAt"
+      "began=startedAt"
     ],
     [
-      "StepCard",
+      "StepSchedule",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/process#finishedAt"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#finishedAt"
     ],
     [
-      "StepCard",
+      "StepSchedule",
       "binds",
-      "finishedAt=finishedAt"
+      "ended=finishedAt"
     ],
     [
-      "StepCard",
+      "StepSchedule",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/process#expectedReadyAt"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#expectedReadyAt"
     ],
     [
-      "StepCard",
+      "StepSchedule",
       "binds",
       "readyAt=expectedReadyAt"
     ],
     [
-      "StepCard",
+      "StepSchedule",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/process#minutesBehindQuote"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#minutesBehindQuote"
     ],
     [
-      "StepCard",
+      "StepSchedule",
       "binds",
       "behind=minutesBehindQuote"
+    ],
+    [
+      "Workflow",
+      "implements",
+      "StepSchedule"
+    ],
+    [
+      "WorkProcesses",
+      "uses",
+      "StepSchedule"
     ],
     [
       "FlowArrows",

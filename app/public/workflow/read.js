@@ -11,8 +11,8 @@ export const termsOf = (CATALOG) => {
   };
   return {
     step: termOf('StepCard', 'step'), done: termOf('StepCard', 'done'), minutes: termOf('StepCard', 'minutes'),
-    startsAt: termOf('StepCard', 'startsAt'), took: termOf('StepCard', 'took'), over: termOf('StepCard', 'over'), startedAt: termOf('StepCard', 'startedAt'), finishedAt: termOf('StepCard', 'finishedAt'),
-    readyAt: termOf('StepCard', 'readyAt'), behind: termOf('StepCard', 'behind'),
+    startsAt: termOf('StepSchedule', 'startsAt'), took: termOf('StepSchedule', 'took'), over: termOf('StepSchedule', 'over'), startedAt: termOf('StepSchedule', 'began'), finishedAt: termOf('StepSchedule', 'ended'),
+    readyAt: termOf('StepSchedule', 'readyAt'), behind: termOf('StepSchedule', 'behind'),
     ready: termOf('StepCard', 'ready'), waiting: termOf('StepCard', 'waiting'), open: termOf('StepCard', 'open'),
     next: termOf('FlowArrows', 'next'), before: termOf('FlowArrows', 'before'),
     needs: termOf('SkillChips', 'needs'), skill: termOf('SkillChips', 'skill'),
