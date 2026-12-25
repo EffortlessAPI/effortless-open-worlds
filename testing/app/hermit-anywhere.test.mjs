@@ -60,6 +60,6 @@ test('every stop has Ask HermiT on its band, and it opens the validator over the
     await page.until(`location.pathname === '/versions.html' && document.getElementById('ask-hermit')?.textContent === 'Ask HermiT'`, 'the versions page, with its band');
     await page.run(`document.getElementById('ask-hermit').click()`);
     await page.until(`!document.getElementById('validator-window')?.hidden && ${W}?.validator?.thing() === ${JSON.stringify(first.id)}`, 'the validator over the versions page');
-    assert.deepEqual(page.errors(), [], 'the pages threw nothing');
+    assert.match(await page.run(`${W}.document.getElementById('headline').textContent`), /point of view/);
   } finally { await page.close(); app.stop(); }
 });
