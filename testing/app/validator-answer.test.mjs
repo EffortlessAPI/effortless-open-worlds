@@ -15,7 +15,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { PROJECT, startApp, committedHub, tempDir } from '../her-app/lib.mjs';
+import { PROJECT, SPEED_FACTOR, startApp, committedHub, tempDir } from '../her-app/lib.mjs';
 import { worldRows } from '../../app/lib/worldfile.mjs';
 import { layWorld } from '../../app/lib/layworld.mjs';
 import { pointOfView, vouch } from '../../app/lib/validator.mjs';
@@ -298,7 +298,7 @@ test('a world whose clock runs: the engines are held against each other at one i
     let looking = true;
     const looks = (async () => { for (let i = 0; looking; i++) { await w.get('/api/world', ENGINES[i % 3]); await new Promise((r) => setTimeout(r, 40)); } })();
     const differing = [];
-    const until = Date.now() + 9000;
+    const until = Date.now() + 9000 * SPEED_FACTOR;   // (a slower machine makes fewer comparisons in the same time: the runner made 3 in 9 s, run 51815951160)
     while (Date.now() < until) {
       const a = await w.ask('BigWheel', 'typescript', { fresh: true });
       differing.push(a.audit.engines.differing);

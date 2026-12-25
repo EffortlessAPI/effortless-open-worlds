@@ -29,8 +29,10 @@ export function findChrome() {
 // Headless Chromium on Linux has no pointing device, so the page's `(hover: none)` and `(pointer: coarse)` media queries match, as on a phone (the pencils
 // of the street and the Fair are always shown there, by design); a test of what a person with a mouse sees says it has one, as headless Chrome on macOS does.
 // No sound card: Chrome's audio clock follows the machine's output device and stands still when it is busy or gone (street-music saw 0.005 s after 3 s), so a page's music never played a step; with the output off the clock runs on its own.
+// Headless Chrome on Linux draws classic scrollbars of 15 px (macOS's are overlays that take no room), so a page was 15 px narrower than the window
+// it was sized to ("the picture is as wide as its frame (1770 of 1785)", nightly run 51815951160): hidden, as on the Mac the figures come from.
 const LINUX_FLAGS = process.platform === 'linux'
-  ? ['--no-sandbox', '--disable-dev-shm-usage', '--blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4'] : [];
+  ? ['--no-sandbox', '--hide-scrollbars', '--disable-dev-shm-usage', '--blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4'] : [];
 
 export async function openPage(url, { timeoutMs = 20000 } = {}) {
   const CHROME = findChrome();

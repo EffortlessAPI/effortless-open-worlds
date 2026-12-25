@@ -69,6 +69,8 @@ seconds of a change on each of the three engines, and they agree cell for cell.
 - **The quick tests run on every push** and on a pull request into main (`.github/workflows/tests.yml`: `--under 30` on a clean Linux
   runner, the run on the pull request's Checks tab, each file's log in its `test-logs` artifact). A wall-clock limit in a test is times
   `SPEED_FACTOR` (1 here, 2 there); never raise a limit for this machine.
+- **The slow tests run every night** (`.github/workflows/nightly.yml`: `run-all.mjs --over 30`, the files the quick run leaves out, then
+  `session-tests/run_all.py`, with Docker's ROBOT image, Java and the global CLI; about an hour). A red there is a file to fix, never to skip.
 - **On this machine you may always stop, build, test and start the app** (`./start.sh`, in the foreground, port 43210). An app a
   session starts has no chat (no `ANTHROPIC_API_KEY`: never read or set it): say so, and let the owner restart his own.
 - A published stage is production: nothing there without the owner's yes.
