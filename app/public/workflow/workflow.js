@@ -22,6 +22,7 @@
 //  - a click on a step opens the same card the Street opens (../street/scene/card.js), where anything about it can be said or renamed.
 import { esc } from '../street/scene/svg.js';
 import { lens, readWorld } from './read.js';
+import { clockTime } from '../time-words.js';
 import { cardPopup } from '../street/scene/card.js';
 import { worldBar } from '../street/scene/worldbar.js';
 import { notesInto } from '../street/widgets/notes.js';
@@ -100,6 +101,13 @@ function drawProgress() {
   const total = [...W.minutes.values()].reduce((a, m) => a + m, 0), left = [...W.minutes].filter(([id]) => !W.done.has(id)).reduce((a, [, m]) => a + m, 0);
   $('progress-minutes').hidden = !W.minutes.size;
   $('progress-minutes').textContent = W.minutes.size ? words('workflow-minutes', { left, total }) : '';
+  // what the world concludes of the job's time (the formulas of the world; the page words them): when it is now expected to be ready, and how far behind its quote
+  const late = [...W.over].filter(([, m]) => m > 0).map(([id, m]) => ({ id, m })), j = W.job;
+  $('progress-job').hidden = !(j.readyAt != null && late.length);
+  $('progress-job').textContent = j.readyAt != null && late.length
+    ? [...late.map(({ id, m }) => words('workflow-over', { step: W.label.get(id), took: W.took.get(id), planned: W.minutes.get(id), over: m })),
+       words('workflow-job-behind', { time: clockTime(j.readyAt, { seconds: false }), behind: j.behind })].join(' ')
+    : '';
 }
 
 function stepHtml(s) {
@@ -114,6 +122,9 @@ function stepHtml(s) {
     : waitingFor.length ? words('workflow-waiting-for', { steps: list(waitingFor.map((id) => W.label.get(id))) }) : words('workflow-state-waiting');
   const tick = words(st === 'done' ? 'workflow-mark-undone' : 'workflow-mark-done', { step: name });
   const min = W.minutes.get(s.id);
+  // when a step is done: what it actually took and how far over its estimate; until then, when the steps before it have it expected to start
+  const sched = st === 'done' ? (W.took.has(s.id) && W.over.get(s.id) > 0 ? words('workflow-took', { took: W.took.get(s.id), over: W.over.get(s.id) }) : '')
+    : W.startsAt.has(s.id) ? words('workflow-expected-start', { time: clockTime(W.startsAt.get(s.id), { seconds: false }) }) : '';
   return `<article class="step ${st}" data-step="${esc(s.id)}" data-state="${st}" tabindex="0" aria-label="${esc(status ? `${name}: ${status}` : name)}" title="${esc(words('workflow-open-card', { step: name }))}">
     ${linking() ? `<button type="button" class="handle" data-handle="${esc(s.id)}" title="${esc(words('workflow-handle', { step: name, link: linkWords() }))}" aria-label="${esc(words('workflow-handle', { step: name, link: linkWords() }))}"></button>` : ''}
     <span class="tag before">${esc(words('workflow-before'))}</span><span class="tag after">${esc(words('workflow-after'))}</span>
@@ -126,6 +137,7 @@ function stepHtml(s) {
     </div>
     <p class="status" title="${esc(st === 'ready' ? words('workflow-ready-hint') : status)}"><i></i>${esc(status)}</p>
     ${chips ? `<div class="chips">${chips}</div>` : ''}
+    ${sched ? `<p class="schedule${st === 'done' && W.over.get(s.id) > 0 ? ' over' : ''}" data-schedule="${esc(s.id)}">${esc(sched)}</p>` : ''}
     ${min != null ? `<span class="minutes">${esc(words('workflow-minutes-chip', { minutes: min }))}</span>` : ''}
   </article>`;
 }
@@ -406,9 +418,22 @@ async function tick(id) {
   el?.classList.add('busy');
   writing += 1;
   try {
-    const res = await fetch('/api/world/edit', { method: 'POST', headers: { 'content-type': 'application/json', ...headers() }, body: JSON.stringify({ ops: [{ op: on ? 'state' : 'unstate', subject: id, property: T.done, value: true }] }) });
-    const body = await res.json();
-    if (!res.ok) throw new Error(body.error || `/api/world/edit answered ${res.status}`);
+    const call = async (ops) => {
+      const res = await fetch('/api/world/edit', { method: 'POST', headers: { 'content-type': 'application/json', ...headers() }, body: JSON.stringify({ ops }) });
+      const body = await res.json();
+      if (!res.ok) throw new Error(body.error || `/api/world/edit answered ${res.status}`);
+      return body;
+    };
+    // The tick states that the step is done, and when: the instant of the world's own clock (a fact; what it makes of the steps after it is the world's)
+    const ops = [{ op: on ? 'state' : 'unstate', subject: id, property: T.done, value: true }];
+    const stated = (term, subject) => view.values.filter((x) => x.property === term && x.individual === subject && x.value != null && x.value !== '').at(-1)?.value;
+    const after = W.next.filter((l) => l.subject === id).map((l) => l.object);
+    if (on) {
+      const now = (await (await fetch('/api/world', { headers: headers() })).json()).clock?.now;
+      if (now && hasTerm(view, T.finishedAt)) ops.push({ op: 'state', subject: id, property: T.finishedAt, value: now });
+      if (now && hasTerm(view, T.startedAt)) for (const n of after) if (!stated(T.startedAt, n)) ops.push({ op: 'state', subject: n, property: T.startedAt, value: now });
+    } else if (hasTerm(view, T.finishedAt) && stated(T.finishedAt, id)) ops.push({ op: 'unstate', subject: id, property: T.finishedAt, value: stated(T.finishedAt, id) });
+    await call(ops);
     writing -= 1;
     await look(true);
     toParent();

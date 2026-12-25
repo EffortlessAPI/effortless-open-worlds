@@ -11,6 +11,8 @@ export const termsOf = (CATALOG) => {
   };
   return {
     step: termOf('StepCard', 'step'), done: termOf('StepCard', 'done'), minutes: termOf('StepCard', 'minutes'),
+    startsAt: termOf('StepCard', 'startsAt'), took: termOf('StepCard', 'took'), over: termOf('StepCard', 'over'), startedAt: termOf('StepCard', 'startedAt'), finishedAt: termOf('StepCard', 'finishedAt'),
+    readyAt: termOf('StepCard', 'readyAt'), behind: termOf('StepCard', 'behind'),
     ready: termOf('StepCard', 'ready'), waiting: termOf('StepCard', 'waiting'), open: termOf('StepCard', 'open'),
     next: termOf('FlowArrows', 'next'), before: termOf('FlowArrows', 'before'),
     needs: termOf('SkillChips', 'needs'), skill: termOf('SkillChips', 'skill'),
@@ -36,6 +38,15 @@ export function readWorld(v, CATALOG) {
   const valueOf = (property, id) => v.values.filter((x) => x.property === property && x.individual === id).map((x) => x.value).at(-1);
   const done = new Set(steps.filter((s) => hasTerm(v, T.done) && [true, 'true'].includes(valueOf(T.done, s.id))).map((s) => s.id));
   const minutes = new Map(steps.map((s) => [s.id, hasTerm(v, T.minutes) ? Number(valueOf(T.minutes, s.id)) : NaN]).filter(([, m]) => Number.isFinite(m)));
+  // What the world concludes of each step's time, and of the job's: when it is expected to start (every step before it, its actual time once it is done, its
+  // estimate until then), what it actually took and how far over its estimate that was, and when the job is expected to be ready and how far behind its quote
+  // (the formulas of the world; the page only reads them).
+  const valueIf = (term, id) => (hasTerm(v, term) ? valueOf(term, id) : undefined);
+  const startsAt = new Map(steps.map((s) => [s.id, valueIf(T.startsAt, s.id)]).filter(([, x]) => x != null && x !== ''));
+  const took = new Map(steps.map((s) => [s.id, Number(valueIf(T.took, s.id))]).filter(([, x]) => Number.isFinite(x)));
+  const over = new Map(steps.map((s) => [s.id, Number(valueIf(T.over, s.id))]).filter(([, x]) => Number.isFinite(x)));
+  const jobOf = (term) => (hasTerm(v, term) ? v.values.filter((x) => x.property === term && !isStep.has(x.individual) && x.value != null && x.value !== '').at(0)?.value : undefined);
+  const job = { readyAt: jobOf(T.readyAt), behind: jobOf(T.behind) == null ? undefined : Number(jobOf(T.behind)) };
   // The skills: what a step needs, and whatever else the world says is of the class of a skill.
   const skillIds = new Set([...needs.map((l) => l.object), ...(hasTerm(v, T.skill) ? ofClass(T.skill) : [])]);
   const skills = v.individuals.filter((i) => skillIds.has(i.id) && !isStep.has(i.id));
@@ -91,5 +102,5 @@ export function readWorld(v, CATALOG) {
   for (const x of v.values) if (!BOUND.has(x.property) || !drawn.has(x.individual)) count(x.property, x.words || x.property);
   for (const m of v.isA) if (!drawn.has(m.individual)) count(`isA:${m.class}`, m.words || m.class);
 
-  return { label, steps, skills, next, before, needs, done, minutes, columns, place, depth, circle, earlier, state, waitingFor, carried, kinds: [...kinds.values()] };
+  return { label, steps, skills, next, before, needs, done, minutes, startsAt, took, over, job, columns, place, depth, circle, earlier, state, waitingFor, carried, kinds: [...kinds.values()] };
 }

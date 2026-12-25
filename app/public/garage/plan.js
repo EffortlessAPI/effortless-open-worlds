@@ -13,8 +13,8 @@
 //                  many seconds past the promise the world's clock is (pastPromise, the world's minutes made seconds: below zero, still to come), whether it is late (late), the minutes of
 //                  work in its steps (work); a vehicle the world concludes is not safe to drive (notSafe) or ready to go (readyToGo)
 //   Supplier       a parts supplier (vendor), drawn to the right of the lot; a mechanic the world says is fetching parts from one (fetchesFrom) is at its counter
-//   WaitingRoom    a customer (customer) waits by the bay the world says they wait by (waitsBy), or in the lot; one the world concludes is fuming or
-//                  furious (fuming, furious) is drawn so
+//   WaitingRoom    a customer (customer) waits by the bay the world says they wait by (waitsBy), or in the lot; one the world concludes is stressed or
+//                  fuming (stressed, fuming) is drawn so
 //
 // Each individual is drawn as ONE thing, the first of: garage, bay, vehicle, mechanic, customer, a tool a drawn mechanic uses. Whatever is none of them is
 // carried: kept in the world as it is, listed at the side, never drawn as something it is not. A kind of fact no widget reads is carried too.
@@ -32,7 +32,7 @@ export function garagePlan(view, bindings) {
     mechanic: term('Repair', 'mechanic'), repairs: term('Repair', 'repairs'), uses: term('Repair', 'uses'), tool: term('Repair', 'tool'),
     vendor: term('Supplier', 'vendor'), fetchesFrom: term('Supplier', 'fetchesFrom'),
     lift: term('Hoist', 'lift'), raisedOn: term('Hoist', 'raisedOn'), customer: term('WaitingRoom', 'customer'), waitsBy: term('WaitingRoom', 'waitsBy'),
-    fuming: term('WaitingRoom', 'fuming'), furious: term('WaitingRoom', 'furious'),
+    stressed: term('WaitingRoom', 'stressed'), fuming: term('WaitingRoom', 'fuming'),
     quoted: term('JobClock', 'quoted'), droppedOff: term('JobClock', 'droppedOff'), promisedBy: term('JobClock', 'promisedBy'), pastPromise: term('JobClock', 'pastPromise'),
     late: term('JobClock', 'late'), work: term('JobClock', 'work'), notSafe: term('JobClock', 'notSafe'), readyToGo: term('JobClock', 'readyToGo'),
   };
@@ -80,7 +80,7 @@ export function garagePlan(view, bindings) {
     return m;
   });
   const customers = claim(T.customer).map((id) => {
-    const c = { ...face(id), bay: objects(T.waitsBy, id).find((x) => bay.has(x)) ?? null, mood: is(id, T.furious) ? 'furious' : is(id, T.fuming) ? 'fuming' : null };
+    const c = { ...face(id), bay: objects(T.waitsBy, id).find((x) => bay.has(x)) ?? null, mood: is(id, T.fuming) ? 'fuming' : is(id, T.stressed) ? 'stressed' : null };
     if (c.bay) bay.get(c.bay).waiting.push(id);
     return c;
   });

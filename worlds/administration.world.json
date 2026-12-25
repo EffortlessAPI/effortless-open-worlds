@@ -1959,6 +1959,76 @@
       "open=OpenStep"
     ],
     [
+      "StepCard",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/process#expectedStartAt"
+    ],
+    [
+      "StepCard",
+      "binds",
+      "startsAt=expectedStartAt"
+    ],
+    [
+      "StepCard",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/process#actualMinutes"
+    ],
+    [
+      "StepCard",
+      "binds",
+      "took=actualMinutes"
+    ],
+    [
+      "StepCard",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/process#overMinutes"
+    ],
+    [
+      "StepCard",
+      "binds",
+      "over=overMinutes"
+    ],
+    [
+      "StepCard",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/process#startedAt"
+    ],
+    [
+      "StepCard",
+      "binds",
+      "startedAt=startedAt"
+    ],
+    [
+      "StepCard",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/process#finishedAt"
+    ],
+    [
+      "StepCard",
+      "binds",
+      "finishedAt=finishedAt"
+    ],
+    [
+      "StepCard",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/process#expectedReadyAt"
+    ],
+    [
+      "StepCard",
+      "binds",
+      "readyAt=expectedReadyAt"
+    ],
+    [
+      "StepCard",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/process#minutesBehindQuote"
+    ],
+    [
+      "StepCard",
+      "binds",
+      "behind=minutesBehindQuote"
+    ],
+    [
       "FlowArrows",
       "isA",
       "Widget"
@@ -5486,22 +5556,22 @@
     [
       "WaitingRoom",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Fuming"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Stressed"
     ],
     [
       "WaitingRoom",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Furious"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Fuming"
+    ],
+    [
+      "WaitingRoom",
+      "binds",
+      "stressed=Stressed"
     ],
     [
       "WaitingRoom",
       "binds",
       "fuming=Fuming"
-    ],
-    [
-      "WaitingRoom",
-      "binds",
-      "furious=Furious"
     ],
     [
       "Garage",
