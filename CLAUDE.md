@@ -97,6 +97,13 @@ namespace, `https://effortlessapi.github.io/effortless-open-worlds/ns/<type>#`, 
 Kept until the owner says otherwise, each a name outside this repository's files: the Loops branch
 `effortless-loops-talismans-towns`, the Control Plane GVC, the copy's image and its service account, the sign-in tenant.
 
+## A domain's terms live in a namespace of the domain (owner, 2026-12-25)
+
+Every domain has a namespace named for it (`garages`, `kitchens`, `railways`, `process`...), and the terms of its worlds are minted there, never in `towns`. `towns`
+(`ns/towns#`) is a legacy reference, from when every world was a town: a new term, class, property or widget binding never goes into it, and the namespaces of the
+existing domains move out of it one domain at a time (a rename of a domain's namespace is a migration of its IRIs in the worlds, the catalog, the published pages and
+the tests, done as one change with its tests, never by hand). Until a domain has moved, its terms still read `towns#`: that is what is old, not what to copy.
+
 ## Formula traps (all three engines must agree)
 
 - Arithmetic on a blank, and a lookup through an empty link: guard both (`IF({{Holds}}, 100000 + {{Key}}, 0)`); the OWL rules
