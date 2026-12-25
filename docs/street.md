@@ -67,11 +67,11 @@ and the world concludes that link, on every engine:
 
 1. A home somebody states is theirs (`has home`). That beats everything below, whoever they are: two friends who
    state one home live in it together.
-2. Somebody who states no home lives where the one they make their home with lives: their spouse, or, for a child
-   who is nobody's parent, each of their parents (so a grandparent does not live with their grown-up children).
-   These are the rulebook's own rules: a link that holds only from somebody of the class "Has no home stated" (or
-   "Child at home"), both worked out over the facts in hand, and followed any number of steps to somebody who
-   states a home.
+2. Somebody who states no home lives at the home their spouse states ("lives at their spouse's home"), and that
+   home and their own stated one are where they keep house. A child who states no home and is nobody's parent
+   lives at each home a parent keeps house at ("lives at a parent's home"), so a grandparent does not live with
+   their grown-up children. These are the rulebook's own rules: two chains that hold only from somebody of the
+   class "Has no home stated" (or "Child at home"), both worked out over the facts in hand.
 3. Nothing else. Somebody the world says lives nowhere stands on the empty lot after the houses, under "Where they
    live is not known".
 

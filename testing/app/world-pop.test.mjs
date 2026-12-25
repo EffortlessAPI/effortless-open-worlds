@@ -36,7 +36,7 @@ test('the full world is version 1 with everything on; the basic world is her fam
     // (who says a fact of a kind: a link's subject, or whoever says a value)
     const said = (t, p) => [...t.links.filter((l) => l.property === p && l.stated).map((l) => l.subject), ...t.values.filter((v) => v.property === p).map((v) => v.individual)].sort();
     // (the home kinds are out of the basic world too: its template keeps her family alone; 2026-12-25)
-    const EXTRA = ['hasFavoriteColor', 'hasHome', 'homeWith', 'houseNumber', 'isJuggler', 'isSiblingOf', 'livesAt', 'onStreet', 'parentHome', 'spouseHome'];
+    const EXTRA = ['hasFavoriteColor', 'hasHome', 'houseNumber', 'isJuggler', 'isSiblingOf', 'keepsHouseAt', 'livesAt', 'onStreet', 'parentHome', 'spouseHome'];
     assert.deepEqual(said(full, 'isSiblingOf'), ['Donny'], 'siblings');
     assert.deepEqual(said(full, 'isJuggler'), ['Tessa'], 'a juggler');
     assert.equal(said(full, 'hasHome').length, 6, 'everybody\'s home');

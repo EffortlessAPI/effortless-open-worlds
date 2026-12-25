@@ -274,21 +274,21 @@ effortless-open-worlds-with-a-rulebook-underneath-shapes:HasHomeLinks_HasHomeHol
             }
         """ ;
     ] .
-effortless-open-worlds-with-a-rulebook-underneath-shapes:HasHomeLinks_LivesAtIsIn a sh:NodeShape ;
+effortless-open-worlds-with-a-rulebook-underneath-shapes:HasHomeLinks_KeepsHouseAtIsIn a sh:NodeShape ;
     sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:HasHomeLinks ;
     sh:order 1 ;
     sh:rule [
         a sh:SPARQLRule ;
-        rdfs:label "rule_HasHomeLinks_LivesAtIsIn" ;
+        rdfs:label "rule_HasHomeLinks_KeepsHouseAtIsIn" ;
         sh:construct """
             PREFIX effortless-open-worlds-with-a-rulebook-underneath: <https://example.org/effortless-open-worlds-with-a-rulebook-underneath#>
             PREFIX erb: <https://effortlessapi.com/ns/erb#>
             CONSTRUCT {
-                $this effortless-open-worlds-with-a-rulebook-underneath:livesAtIsIn ?_result .
+                $this effortless-open-worlds-with-a-rulebook-underneath:keepsHouseAtIsIn ?_result .
             }
             WHERE {
     $this a effortless-open-worlds-with-a-rulebook-underneath:HasHomeLinks .
-                OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:reasoning ?j0 . OPTIONAL { ?j0 erb:key ?j2_of . } BIND(COALESCE(?j2_of, STR(?j0)) AS ?j2) ?j1 erb:key ?j2 ; a effortless-open-worlds-with-a-rulebook-underneath:Reasoning . OPTIONAL { ?j1 effortless-open-worlds-with-a-rulebook-underneath:livesAtIsIn ?j3 . } }
+                OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:reasoning ?j0 . OPTIONAL { ?j0 erb:key ?j2_of . } BIND(COALESCE(?j2_of, STR(?j0)) AS ?j2) ?j1 erb:key ?j2 ; a effortless-open-worlds-with-a-rulebook-underneath:Reasoning . OPTIONAL { ?j1 effortless-open-worlds-with-a-rulebook-underneath:keepsHouseAtIsIn ?j3 . } }
                 BIND(?j3 AS ?_result)
             }
         """ ;
@@ -312,6 +312,49 @@ effortless-open-worlds-with-a-rulebook-underneath-shapes:HasHomeLinks_Subpropert
             }
         """ ;
     ] .
+effortless-open-worlds-with-a-rulebook-underneath-shapes:HasHomeLinks_KeepsHouseAtHolds a sh:NodeShape ;
+    sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:HasHomeLinks ;
+    sh:order 2 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_HasHomeLinks_KeepsHouseAtHolds" ;
+        sh:construct """
+            PREFIX effortless-open-worlds-with-a-rulebook-underneath: <https://example.org/effortless-open-worlds-with-a-rulebook-underneath#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
+            CONSTRUCT {
+                $this effortless-open-worlds-with-a-rulebook-underneath:keepsHouseAtHolds ?_result .
+            }
+            WHERE {
+    $this a effortless-open-worlds-with-a-rulebook-underneath:HasHomeLinks .
+    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:hasHomeIsIn ?has_home_is_in . }
+    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:isStated ?is_stated . }
+    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:keepsHouseAtIsIn ?keeps_house_at_is_in . }
+    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:object ?object . OPTIONAL { ?object erb:key ?object__key . } }
+    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:subject ?subject . OPTIONAL { ?subject erb:key ?subject__key . } }
+    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:subpropertyIsOn ?subproperty_is_on . }
+                BIND(IF(COALESCE((COALESCE(?is_stated, false) && COALESCE(?has_home_is_in, false) && COALESCE(?keeps_house_at_is_in, false) && COALESCE(?subproperty_is_on, false) && COALESCE((COALESCE(?subject__key, COALESCE(IF(isIRI(?subject), REPLACE(STR(?subject), "^.*[#/]", ""), STR(?subject)), "")) != COALESCE(?object__key, COALESCE(IF(isIRI(?object), REPLACE(STR(?object), "^.*[#/]", ""), STR(?object)), ""))), false)), false), true, "") AS ?_result)
+            }
+        """ ;
+    ] .
+effortless-open-worlds-with-a-rulebook-underneath-shapes:HasHomeLinks_LivesAtIsIn a sh:NodeShape ;
+    sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:HasHomeLinks ;
+    sh:order 1 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_HasHomeLinks_LivesAtIsIn" ;
+        sh:construct """
+            PREFIX effortless-open-worlds-with-a-rulebook-underneath: <https://example.org/effortless-open-worlds-with-a-rulebook-underneath#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
+            CONSTRUCT {
+                $this effortless-open-worlds-with-a-rulebook-underneath:livesAtIsIn ?_result .
+            }
+            WHERE {
+    $this a effortless-open-worlds-with-a-rulebook-underneath:HasHomeLinks .
+                OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:reasoning ?j0 . OPTIONAL { ?j0 erb:key ?j2_of . } BIND(COALESCE(?j2_of, STR(?j0)) AS ?j2) ?j1 erb:key ?j2 ; a effortless-open-worlds-with-a-rulebook-underneath:Reasoning . OPTIONAL { ?j1 effortless-open-worlds-with-a-rulebook-underneath:livesAtIsIn ?j3 . } }
+                BIND(?j3 AS ?_result)
+            }
+        """ ;
+    ] .
 effortless-open-worlds-with-a-rulebook-underneath-shapes:HasHomeLinks_LivesAtHolds a sh:NodeShape ;
     sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:HasHomeLinks ;
     sh:order 2 ;
@@ -328,11 +371,12 @@ effortless-open-worlds-with-a-rulebook-underneath-shapes:HasHomeLinks_LivesAtHol
     $this a effortless-open-worlds-with-a-rulebook-underneath:HasHomeLinks .
     OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:hasHomeIsIn ?has_home_is_in . }
     OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:isStated ?is_stated . }
+    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:keepsHouseAtIsIn ?keeps_house_at_is_in . }
     OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:livesAtIsIn ?lives_at_is_in . }
     OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:object ?object . OPTIONAL { ?object erb:key ?object__key . } }
     OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:subject ?subject . OPTIONAL { ?subject erb:key ?subject__key . } }
     OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:subpropertyIsOn ?subproperty_is_on . }
-                BIND(IF(COALESCE((COALESCE(?is_stated, false) && COALESCE(?has_home_is_in, false) && COALESCE(?lives_at_is_in, false) && COALESCE(?subproperty_is_on, false) && COALESCE((COALESCE(?subject__key, COALESCE(IF(isIRI(?subject), REPLACE(STR(?subject), "^.*[#/]", ""), STR(?subject)), "")) != COALESCE(?object__key, COALESCE(IF(isIRI(?object), REPLACE(STR(?object), "^.*[#/]", ""), STR(?object)), ""))), false)), false), true, "") AS ?_result)
+                BIND(IF(COALESCE((COALESCE(?is_stated, false) && COALESCE(?has_home_is_in, false) && COALESCE(?keeps_house_at_is_in, false) && COALESCE(?lives_at_is_in, false) && COALESCE(?subproperty_is_on, false) && COALESCE((COALESCE(?subject__key, COALESCE(IF(isIRI(?subject), REPLACE(STR(?subject), "^.*[#/]", ""), STR(?subject)), "")) != COALESCE(?object__key, COALESCE(IF(isIRI(?object), REPLACE(STR(?object), "^.*[#/]", ""), STR(?object)), ""))), false)), false), true, "") AS ?_result)
             }
         """ ;
     ] .
@@ -445,392 +489,6 @@ effortless-open-worlds-with-a-rulebook-underneath-shapes:HasHomeLinks_StatedCoun
     $this a effortless-open-worlds-with-a-rulebook-underneath:HasHomeLinks .
     OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:hasHomeIsStatedAndIn ?has_home_is_stated_and_in . }
                 BIND(ROUND(IF(COALESCE(?has_home_is_stated_and_in, false), 1, 0)) AS ?_result)
-            }
-        """ ;
-    ] .
-
-# === Rules for HomeWithLinks ===
-effortless-open-worlds-with-a-rulebook-underneath-shapes:HomeWithLinks_Name a sh:NodeShape ;
-    sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:HomeWithLinks ;
-    sh:order 3 ;
-    sh:rule [
-        a sh:SPARQLRule ;
-        rdfs:label "rule_HomeWithLinks_Name" ;
-        sh:construct """
-            PREFIX effortless-open-worlds-with-a-rulebook-underneath: <https://example.org/effortless-open-worlds-with-a-rulebook-underneath#>
-            PREFIX erb: <https://effortlessapi.com/ns/erb#>
-            CONSTRUCT {
-                $this effortless-open-worlds-with-a-rulebook-underneath:name ?_result .
-            }
-            WHERE {
-    $this a effortless-open-worlds-with-a-rulebook-underneath:HomeWithLinks .
-    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:objectLabel ?object_label . OPTIONAL { ?object_label erb:key ?object_label__key . } }
-    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:subjectLabel ?subject_label . OPTIONAL { ?subject_label erb:key ?subject_label__key . } }
-                BIND(CONCAT(COALESCE(COALESCE(?subject_label__key, IF(isIRI(?subject_label), REPLACE(STR(?subject_label), "^.*[#/]", ""), STR(?subject_label))), ""), " makes their home with ", COALESCE(COALESCE(?object_label__key, IF(isIRI(?object_label), REPLACE(STR(?object_label), "^.*[#/]", ""), STR(?object_label))), "")) AS ?_result)
-            }
-        """ ;
-    ] .
-effortless-open-worlds-with-a-rulebook-underneath-shapes:HomeWithLinks_HomeWithIsIn a sh:NodeShape ;
-    sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:HomeWithLinks ;
-    sh:order 1 ;
-    sh:rule [
-        a sh:SPARQLRule ;
-        rdfs:label "rule_HomeWithLinks_HomeWithIsIn" ;
-        sh:construct """
-            PREFIX effortless-open-worlds-with-a-rulebook-underneath: <https://example.org/effortless-open-worlds-with-a-rulebook-underneath#>
-            PREFIX erb: <https://effortlessapi.com/ns/erb#>
-            CONSTRUCT {
-                $this effortless-open-worlds-with-a-rulebook-underneath:homeWithIsIn ?_result .
-            }
-            WHERE {
-    $this a effortless-open-worlds-with-a-rulebook-underneath:HomeWithLinks .
-                OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:reasoning ?j0 . OPTIONAL { ?j0 erb:key ?j2_of . } BIND(COALESCE(?j2_of, STR(?j0)) AS ?j2) ?j1 erb:key ?j2 ; a effortless-open-worlds-with-a-rulebook-underneath:Reasoning . OPTIONAL { ?j1 effortless-open-worlds-with-a-rulebook-underneath:homeWithIsIn ?j3 . } }
-                BIND(?j3 AS ?_result)
-            }
-        """ ;
-    ] .
-effortless-open-worlds-with-a-rulebook-underneath-shapes:HomeWithLinks_HomeWithStatedHere a sh:NodeShape ;
-    sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:HomeWithLinks ;
-    sh:order 2 ;
-    sh:rule [
-        a sh:SPARQLRule ;
-        rdfs:label "rule_HomeWithLinks_HomeWithStatedHere" ;
-        sh:construct """
-            PREFIX effortless-open-worlds-with-a-rulebook-underneath: <https://example.org/effortless-open-worlds-with-a-rulebook-underneath#>
-            CONSTRUCT {
-                $this effortless-open-worlds-with-a-rulebook-underneath:homeWithStatedHere ?_result .
-            }
-            WHERE {
-    $this a effortless-open-worlds-with-a-rulebook-underneath:HomeWithLinks .
-    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:homeWithIsIn ?home_with_is_in . }
-    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:isStated ?is_stated . }
-                BIND(IF(COALESCE((COALESCE(?is_stated, false) && COALESCE(?home_with_is_in, false)), false), true, "") AS ?_result)
-            }
-        """ ;
-    ] .
-effortless-open-worlds-with-a-rulebook-underneath-shapes:HomeWithLinks_HomeWithFromParentHomeLinksCount a sh:NodeShape ;
-    sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:HomeWithLinks ;
-    sh:order 3 ;
-    sh:rule [
-        a sh:SPARQLRule ;
-        rdfs:label "rule_HomeWithLinks_HomeWithFromParentHomeLinksCount" ;
-        sh:construct """
-            PREFIX effortless-open-worlds-with-a-rulebook-underneath: <https://example.org/effortless-open-worlds-with-a-rulebook-underneath#>
-            PREFIX erb: <https://effortlessapi.com/ns/erb#>
-            CONSTRUCT {
-                $this effortless-open-worlds-with-a-rulebook-underneath:homeWithFromParentHomeLinksCount ?_result .
-            }
-            WHERE {
-    $this a effortless-open-worlds-with-a-rulebook-underneath:HomeWithLinks .
-                OPTIONAL {
-                    SELECT $this (COUNT(?child) AS ?_agg1) WHERE {
-                        $this a effortless-open-worlds-with-a-rulebook-underneath:HomeWithLinks .
-                    ?child a effortless-open-worlds-with-a-rulebook-underneath:ParentHomeLinks .
-                    ?child effortless-open-worlds-with-a-rulebook-underneath:subject ?backfk . OPTIONAL { ?backfk erb:key ?backfk__key . }
-                    $this effortless-open-worlds-with-a-rulebook-underneath:subject ?backpv . OPTIONAL { ?backpv erb:key ?backpv__key . }
-                    OPTIONAL { ?child effortless-open-worlds-with-a-rulebook-underneath:object ?c2 . OPTIONAL { ?c2 erb:key ?c2__key . } }
-                    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:object ?p2 . OPTIONAL { ?p2 erb:key ?p2__key . } }
-                    OPTIONAL { ?child effortless-open-worlds-with-a-rulebook-underneath:homeWithHolds ?c4 . OPTIONAL { ?c4 erb:key ?c4__key . } }
-                    FILTER(COALESCE(?backfk__key, STR(?backfk)) = COALESCE(?backpv__key, STR(?backpv)))
-                    FILTER(COALESCE(?c2__key, STR(?c2)) = COALESCE(?p2__key, STR(?p2)))
-                    FILTER(BOUND(?c4) && ?c4 = true)
-                    } GROUP BY $this
-                }
-                BIND(COALESCE(?_agg1, 0) AS ?_result)
-            }
-        """ ;
-    ] .
-effortless-open-worlds-with-a-rulebook-underneath-shapes:HomeWithLinks_HomeWithFromParentHomePathsCount a sh:NodeShape ;
-    sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:HomeWithLinks ;
-    sh:order 18 ;
-    sh:rule [
-        a sh:SPARQLRule ;
-        rdfs:label "rule_HomeWithLinks_HomeWithFromParentHomePathsCount" ;
-        sh:construct """
-            PREFIX effortless-open-worlds-with-a-rulebook-underneath: <https://example.org/effortless-open-worlds-with-a-rulebook-underneath#>
-            PREFIX erb: <https://effortlessapi.com/ns/erb#>
-            CONSTRUCT {
-                $this effortless-open-worlds-with-a-rulebook-underneath:homeWithFromParentHomePathsCount ?_result .
-            }
-            WHERE {
-    $this a effortless-open-worlds-with-a-rulebook-underneath:HomeWithLinks .
-                OPTIONAL {
-                    SELECT $this (COUNT(?child) AS ?_agg1) WHERE {
-                        $this a effortless-open-worlds-with-a-rulebook-underneath:HomeWithLinks .
-                    ?child a effortless-open-worlds-with-a-rulebook-underneath:ParentHomePaths .
-                    ?child effortless-open-worlds-with-a-rulebook-underneath:pathStart ?backfk . OPTIONAL { ?backfk erb:key ?backfk__key . }
-                    $this effortless-open-worlds-with-a-rulebook-underneath:subject ?backpv . OPTIONAL { ?backpv erb:key ?backpv__key . }
-                    OPTIONAL { ?child effortless-open-worlds-with-a-rulebook-underneath:pathEnd ?c2 . OPTIONAL { ?c2 erb:key ?c2__key . } }
-                    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:object ?p2 . OPTIONAL { ?p2 erb:key ?p2__key . } }
-                    OPTIONAL { ?child effortless-open-worlds-with-a-rulebook-underneath:homeWithHolds ?c4 . OPTIONAL { ?c4 erb:key ?c4__key . } }
-                    FILTER(COALESCE(?backfk__key, STR(?backfk)) = COALESCE(?backpv__key, STR(?backpv)))
-                    FILTER(COALESCE(?c2__key, STR(?c2)) = COALESCE(?p2__key, STR(?p2)))
-                    FILTER(BOUND(?c4) && ?c4 = true)
-                    } GROUP BY $this
-                }
-                BIND(COALESCE(?_agg1, 0) AS ?_result)
-            }
-        """ ;
-    ] .
-effortless-open-worlds-with-a-rulebook-underneath-shapes:HomeWithLinks_HomeWithFromSpouseHomeLinksCount a sh:NodeShape ;
-    sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:HomeWithLinks ;
-    sh:order 3 ;
-    sh:rule [
-        a sh:SPARQLRule ;
-        rdfs:label "rule_HomeWithLinks_HomeWithFromSpouseHomeLinksCount" ;
-        sh:construct """
-            PREFIX effortless-open-worlds-with-a-rulebook-underneath: <https://example.org/effortless-open-worlds-with-a-rulebook-underneath#>
-            PREFIX erb: <https://effortlessapi.com/ns/erb#>
-            CONSTRUCT {
-                $this effortless-open-worlds-with-a-rulebook-underneath:homeWithFromSpouseHomeLinksCount ?_result .
-            }
-            WHERE {
-    $this a effortless-open-worlds-with-a-rulebook-underneath:HomeWithLinks .
-                OPTIONAL {
-                    SELECT $this (COUNT(?child) AS ?_agg1) WHERE {
-                        $this a effortless-open-worlds-with-a-rulebook-underneath:HomeWithLinks .
-                    ?child a effortless-open-worlds-with-a-rulebook-underneath:SpouseHomeLinks .
-                    ?child effortless-open-worlds-with-a-rulebook-underneath:subject ?backfk . OPTIONAL { ?backfk erb:key ?backfk__key . }
-                    $this effortless-open-worlds-with-a-rulebook-underneath:subject ?backpv . OPTIONAL { ?backpv erb:key ?backpv__key . }
-                    OPTIONAL { ?child effortless-open-worlds-with-a-rulebook-underneath:object ?c2 . OPTIONAL { ?c2 erb:key ?c2__key . } }
-                    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:object ?p2 . OPTIONAL { ?p2 erb:key ?p2__key . } }
-                    OPTIONAL { ?child effortless-open-worlds-with-a-rulebook-underneath:homeWithHolds ?c4 . OPTIONAL { ?c4 erb:key ?c4__key . } }
-                    FILTER(COALESCE(?backfk__key, STR(?backfk)) = COALESCE(?backpv__key, STR(?backpv)))
-                    FILTER(COALESCE(?c2__key, STR(?c2)) = COALESCE(?p2__key, STR(?p2)))
-                    FILTER(BOUND(?c4) && ?c4 = true)
-                    } GROUP BY $this
-                }
-                BIND(COALESCE(?_agg1, 0) AS ?_result)
-            }
-        """ ;
-    ] .
-effortless-open-worlds-with-a-rulebook-underneath-shapes:HomeWithLinks_HomeWithFromSpouseHomePathsCount a sh:NodeShape ;
-    sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:HomeWithLinks ;
-    sh:order 16 ;
-    sh:rule [
-        a sh:SPARQLRule ;
-        rdfs:label "rule_HomeWithLinks_HomeWithFromSpouseHomePathsCount" ;
-        sh:construct """
-            PREFIX effortless-open-worlds-with-a-rulebook-underneath: <https://example.org/effortless-open-worlds-with-a-rulebook-underneath#>
-            PREFIX erb: <https://effortlessapi.com/ns/erb#>
-            CONSTRUCT {
-                $this effortless-open-worlds-with-a-rulebook-underneath:homeWithFromSpouseHomePathsCount ?_result .
-            }
-            WHERE {
-    $this a effortless-open-worlds-with-a-rulebook-underneath:HomeWithLinks .
-                OPTIONAL {
-                    SELECT $this (COUNT(?child) AS ?_agg1) WHERE {
-                        $this a effortless-open-worlds-with-a-rulebook-underneath:HomeWithLinks .
-                    ?child a effortless-open-worlds-with-a-rulebook-underneath:SpouseHomePaths .
-                    ?child effortless-open-worlds-with-a-rulebook-underneath:pathStart ?backfk . OPTIONAL { ?backfk erb:key ?backfk__key . }
-                    $this effortless-open-worlds-with-a-rulebook-underneath:subject ?backpv . OPTIONAL { ?backpv erb:key ?backpv__key . }
-                    OPTIONAL { ?child effortless-open-worlds-with-a-rulebook-underneath:pathEnd ?c2 . OPTIONAL { ?c2 erb:key ?c2__key . } }
-                    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:object ?p2 . OPTIONAL { ?p2 erb:key ?p2__key . } }
-                    OPTIONAL { ?child effortless-open-worlds-with-a-rulebook-underneath:homeWithHolds ?c4 . OPTIONAL { ?c4 erb:key ?c4__key . } }
-                    FILTER(COALESCE(?backfk__key, STR(?backfk)) = COALESCE(?backpv__key, STR(?backpv)))
-                    FILTER(COALESCE(?c2__key, STR(?c2)) = COALESCE(?p2__key, STR(?p2)))
-                    FILTER(BOUND(?c4) && ?c4 = true)
-                    } GROUP BY $this
-                }
-                BIND(COALESCE(?_agg1, 0) AS ?_result)
-            }
-        """ ;
-    ] .
-effortless-open-worlds-with-a-rulebook-underneath-shapes:HomeWithLinks_HoldsDirectly a sh:NodeShape ;
-    sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:HomeWithLinks ;
-    sh:order 19 ;
-    sh:rule [
-        a sh:SPARQLRule ;
-        rdfs:label "rule_HomeWithLinks_HoldsDirectly" ;
-        sh:construct """
-            PREFIX effortless-open-worlds-with-a-rulebook-underneath: <https://example.org/effortless-open-worlds-with-a-rulebook-underneath#>
-            CONSTRUCT {
-                $this effortless-open-worlds-with-a-rulebook-underneath:holdsDirectly ?_result .
-            }
-            WHERE {
-    $this a effortless-open-worlds-with-a-rulebook-underneath:HomeWithLinks .
-    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:homeWithFromParentHomeLinksCount ?home_with_from_parent_home_links_count . }
-    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:homeWithFromParentHomePathsCount ?home_with_from_parent_home_paths_count . }
-    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:homeWithFromSpouseHomeLinksCount ?home_with_from_spouse_home_links_count . }
-    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:homeWithFromSpouseHomePathsCount ?home_with_from_spouse_home_paths_count . }
-    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:homeWithStatedHere ?home_with_stated_here . }
-                BIND(IF(COALESCE((COALESCE(?home_with_stated_here, false) || COALESCE((COALESCE(?home_with_from_parent_home_links_count, 0) > 0), false) || COALESCE((COALESCE(?home_with_from_parent_home_paths_count, 0) > 0), false) || COALESCE((COALESCE(?home_with_from_spouse_home_links_count, 0) > 0), false) || COALESCE((COALESCE(?home_with_from_spouse_home_paths_count, 0) > 0), false)), false), true, "") AS ?_result)
-            }
-        """ ;
-    ] .
-effortless-open-worlds-with-a-rulebook-underneath-shapes:HomeWithLinks_HomeWithReachCount a sh:NodeShape ;
-    sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:HomeWithLinks ;
-    sh:order 21 ;
-    sh:rule [
-        a sh:SPARQLRule ;
-        rdfs:label "rule_HomeWithLinks_HomeWithReachCount" ;
-        sh:construct """
-            PREFIX effortless-open-worlds-with-a-rulebook-underneath: <https://example.org/effortless-open-worlds-with-a-rulebook-underneath#>
-            CONSTRUCT {
-                $this effortless-open-worlds-with-a-rulebook-underneath:homeWithReachCount ?_result .
-            }
-            WHERE {
-    $this a effortless-open-worlds-with-a-rulebook-underneath:HomeWithLinks .
-                OPTIONAL {
-                    SELECT $this (COUNT(*) AS ?_agg1) WHERE {
-                        $this a effortless-open-worlds-with-a-rulebook-underneath:HomeWithLinks .
-                        $this effortless-open-worlds-with-a-rulebook-underneath:subject ?_from_id .
-                        $this effortless-open-worlds-with-a-rulebook-underneath:object ?_to_id .
-                        ?_from_id effortless-open-worlds-with-a-rulebook-underneath:homeWith+ ?_to_id .
-                    } GROUP BY $this
-                }
-                BIND(COALESCE(?_agg1, 0) AS ?_result)
-            }
-        """ ;
-    ] .
-effortless-open-worlds-with-a-rulebook-underneath-shapes:HomeWithLinks_TransitiveIsOn a sh:NodeShape ;
-    sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:HomeWithLinks ;
-    sh:order 1 ;
-    sh:rule [
-        a sh:SPARQLRule ;
-        rdfs:label "rule_HomeWithLinks_TransitiveIsOn" ;
-        sh:construct """
-            PREFIX effortless-open-worlds-with-a-rulebook-underneath: <https://example.org/effortless-open-worlds-with-a-rulebook-underneath#>
-            PREFIX erb: <https://effortlessapi.com/ns/erb#>
-            CONSTRUCT {
-                $this effortless-open-worlds-with-a-rulebook-underneath:transitiveIsOn ?_result .
-            }
-            WHERE {
-    $this a effortless-open-worlds-with-a-rulebook-underneath:HomeWithLinks .
-                OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:reasoning ?j0 . OPTIONAL { ?j0 erb:key ?j2_of . } BIND(COALESCE(?j2_of, STR(?j0)) AS ?j2) ?j1 erb:key ?j2 ; a effortless-open-worlds-with-a-rulebook-underneath:Reasoning . OPTIONAL { ?j1 effortless-open-worlds-with-a-rulebook-underneath:transitiveIsOn ?j3 . } }
-                BIND(?j3 AS ?_result)
-            }
-        """ ;
-    ] .
-effortless-open-worlds-with-a-rulebook-underneath-shapes:HomeWithLinks_HomeWithHolds a sh:NodeShape ;
-    sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:HomeWithLinks ;
-    sh:order 22 ;
-    sh:rule [
-        a sh:SPARQLRule ;
-        rdfs:label "rule_HomeWithLinks_HomeWithHolds" ;
-        sh:construct """
-            PREFIX effortless-open-worlds-with-a-rulebook-underneath: <https://example.org/effortless-open-worlds-with-a-rulebook-underneath#>
-            CONSTRUCT {
-                $this effortless-open-worlds-with-a-rulebook-underneath:homeWithHolds ?_result .
-            }
-            WHERE {
-    $this a effortless-open-worlds-with-a-rulebook-underneath:HomeWithLinks .
-    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:holdsDirectly ?holds_directly . }
-    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:homeWithReachCount ?home_with_reach_count . }
-    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:transitiveIsOn ?transitive_is_on . }
-                BIND(IF(COALESCE((COALESCE(?holds_directly, false) || COALESCE((COALESCE(?transitive_is_on, false) && COALESCE((COALESCE(?home_with_reach_count, 0) > 0), false)), false)), false), true, "") AS ?_result)
-            }
-        """ ;
-    ] .
-effortless-open-worlds-with-a-rulebook-underneath-shapes:HomeWithLinks_HomeWithIsConcluded a sh:NodeShape ;
-    sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:HomeWithLinks ;
-    sh:order 23 ;
-    sh:rule [
-        a sh:SPARQLRule ;
-        rdfs:label "rule_HomeWithLinks_HomeWithIsConcluded" ;
-        sh:construct """
-            PREFIX effortless-open-worlds-with-a-rulebook-underneath: <https://example.org/effortless-open-worlds-with-a-rulebook-underneath#>
-            CONSTRUCT {
-                $this effortless-open-worlds-with-a-rulebook-underneath:homeWithIsConcluded ?_result .
-            }
-            WHERE {
-    $this a effortless-open-worlds-with-a-rulebook-underneath:HomeWithLinks .
-    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:homeWithHolds ?home_with_holds . }
-    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:isStated ?is_stated . }
-                BIND(IF(COALESCE((COALESCE(?home_with_holds, false) && COALESCE((!(COALESCE(?is_stated, false))), false)), false), true, "") AS ?_result)
-            }
-        """ ;
-    ] .
-effortless-open-worlds-with-a-rulebook-underneath-shapes:HomeWithLinks_SubjectLabel a sh:NodeShape ;
-    sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:HomeWithLinks ;
-    sh:order 2 ;
-    sh:rule [
-        a sh:SPARQLRule ;
-        rdfs:label "rule_HomeWithLinks_SubjectLabel" ;
-        sh:construct """
-            PREFIX effortless-open-worlds-with-a-rulebook-underneath: <https://example.org/effortless-open-worlds-with-a-rulebook-underneath#>
-            PREFIX erb: <https://effortlessapi.com/ns/erb#>
-            CONSTRUCT {
-                $this effortless-open-worlds-with-a-rulebook-underneath:subjectLabel ?_result .
-            }
-            WHERE {
-    $this a effortless-open-worlds-with-a-rulebook-underneath:HomeWithLinks .
-                OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:subject ?j0 . OPTIONAL { ?j0 erb:key ?j2_of . } BIND(COALESCE(?j2_of, STR(?j0)) AS ?j2) ?j1 erb:key ?j2 ; a effortless-open-worlds-with-a-rulebook-underneath:Individuals . OPTIONAL { ?j1 effortless-open-worlds-with-a-rulebook-underneath:name ?j3 . } }
-                BIND(?j3 AS ?_result)
-            }
-        """ ;
-    ] .
-effortless-open-worlds-with-a-rulebook-underneath-shapes:HomeWithLinks_ObjectLabel a sh:NodeShape ;
-    sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:HomeWithLinks ;
-    sh:order 2 ;
-    sh:rule [
-        a sh:SPARQLRule ;
-        rdfs:label "rule_HomeWithLinks_ObjectLabel" ;
-        sh:construct """
-            PREFIX effortless-open-worlds-with-a-rulebook-underneath: <https://example.org/effortless-open-worlds-with-a-rulebook-underneath#>
-            PREFIX erb: <https://effortlessapi.com/ns/erb#>
-            CONSTRUCT {
-                $this effortless-open-worlds-with-a-rulebook-underneath:objectLabel ?_result .
-            }
-            WHERE {
-    $this a effortless-open-worlds-with-a-rulebook-underneath:HomeWithLinks .
-                OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:object ?j0 . OPTIONAL { ?j0 erb:key ?j2_of . } BIND(COALESCE(?j2_of, STR(?j0)) AS ?j2) ?j1 erb:key ?j2 ; a effortless-open-worlds-with-a-rulebook-underneath:Individuals . OPTIONAL { ?j1 effortless-open-worlds-with-a-rulebook-underneath:name ?j3 . } }
-                BIND(?j3 AS ?_result)
-            }
-        """ ;
-    ] .
-effortless-open-worlds-with-a-rulebook-underneath-shapes:HomeWithLinks_HomeWithIsStatedAndIn a sh:NodeShape ;
-    sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:HomeWithLinks ;
-    sh:order 2 ;
-    sh:rule [
-        a sh:SPARQLRule ;
-        rdfs:label "rule_HomeWithLinks_HomeWithIsStatedAndIn" ;
-        sh:construct """
-            PREFIX effortless-open-worlds-with-a-rulebook-underneath: <https://example.org/effortless-open-worlds-with-a-rulebook-underneath#>
-            CONSTRUCT {
-                $this effortless-open-worlds-with-a-rulebook-underneath:homeWithIsStatedAndIn ?_result .
-            }
-            WHERE {
-    $this a effortless-open-worlds-with-a-rulebook-underneath:HomeWithLinks .
-    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:homeWithIsIn ?home_with_is_in . }
-    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:isStated ?is_stated . }
-                BIND((COALESCE(?is_stated, false) && COALESCE(?home_with_is_in, false)) AS ?_result)
-            }
-        """ ;
-    ] .
-effortless-open-worlds-with-a-rulebook-underneath-shapes:HomeWithLinks_ConclusionCount a sh:NodeShape ;
-    sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:HomeWithLinks ;
-    sh:order 24 ;
-    sh:rule [
-        a sh:SPARQLRule ;
-        rdfs:label "rule_HomeWithLinks_ConclusionCount" ;
-        sh:construct """
-            PREFIX effortless-open-worlds-with-a-rulebook-underneath: <https://example.org/effortless-open-worlds-with-a-rulebook-underneath#>
-            CONSTRUCT {
-                $this effortless-open-worlds-with-a-rulebook-underneath:conclusionCount ?_result .
-            }
-            WHERE {
-    $this a effortless-open-worlds-with-a-rulebook-underneath:HomeWithLinks .
-    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:homeWithIsConcluded ?home_with_is_concluded . }
-                BIND(ROUND(IF(COALESCE(?home_with_is_concluded, false), 1, 0)) AS ?_result)
-            }
-        """ ;
-    ] .
-effortless-open-worlds-with-a-rulebook-underneath-shapes:HomeWithLinks_StatedCount a sh:NodeShape ;
-    sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:HomeWithLinks ;
-    sh:order 3 ;
-    sh:rule [
-        a sh:SPARQLRule ;
-        rdfs:label "rule_HomeWithLinks_StatedCount" ;
-        sh:construct """
-            PREFIX effortless-open-worlds-with-a-rulebook-underneath: <https://example.org/effortless-open-worlds-with-a-rulebook-underneath#>
-            CONSTRUCT {
-                $this effortless-open-worlds-with-a-rulebook-underneath:statedCount ?_result .
-            }
-            WHERE {
-    $this a effortless-open-worlds-with-a-rulebook-underneath:HomeWithLinks .
-    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:homeWithIsStatedAndIn ?home_with_is_stated_and_in . }
-                BIND(ROUND(IF(COALESCE(?home_with_is_stated_and_in, false), 1, 0)) AS ?_result)
             }
         """ ;
     ] .
@@ -2069,9 +1727,36 @@ effortless-open-worlds-with-a-rulebook-underneath-shapes:Individuals_HasHomeAsOb
             }
         """ ;
     ] .
+effortless-open-worlds-with-a-rulebook-underneath-shapes:Individuals_KeepsHouseAtAsObjectCount a sh:NodeShape ;
+    sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:Individuals ;
+    sh:order 18 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Individuals_KeepsHouseAtAsObjectCount" ;
+        sh:construct """
+            PREFIX effortless-open-worlds-with-a-rulebook-underneath: <https://example.org/effortless-open-worlds-with-a-rulebook-underneath#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
+            CONSTRUCT {
+                $this effortless-open-worlds-with-a-rulebook-underneath:keepsHouseAtAsObjectCount ?_result .
+            }
+            WHERE {
+    $this a effortless-open-worlds-with-a-rulebook-underneath:Individuals .
+                OPTIONAL {
+                    SELECT $this (COUNT(?child) AS ?_agg1) WHERE {
+                        $this a effortless-open-worlds-with-a-rulebook-underneath:Individuals .
+                    ?child a effortless-open-worlds-with-a-rulebook-underneath:KeepsHouseAtLinks .
+                    ?child effortless-open-worlds-with-a-rulebook-underneath:object $this .
+                    OPTIONAL { ?child effortless-open-worlds-with-a-rulebook-underneath:keepsHouseAtHolds ?c2 . OPTIONAL { ?c2 erb:key ?c2__key . } }
+                    FILTER(BOUND(?c2) && ?c2 = true)
+                    } GROUP BY $this
+                }
+                BIND(COALESCE(?_agg1, 0) AS ?_result)
+            }
+        """ ;
+    ] .
 effortless-open-worlds-with-a-rulebook-underneath-shapes:Individuals_LivesAtAsObjectCount a sh:NodeShape ;
     sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:Individuals ;
-    sh:order 28 ;
+    sh:order 23 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Individuals_LivesAtAsObjectCount" ;
@@ -2096,9 +1781,63 @@ effortless-open-worlds-with-a-rulebook-underneath-shapes:Individuals_LivesAtAsOb
             }
         """ ;
     ] .
+effortless-open-worlds-with-a-rulebook-underneath-shapes:Individuals_ParentHomeAsObjectCount a sh:NodeShape ;
+    sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:Individuals ;
+    sh:order 23 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Individuals_ParentHomeAsObjectCount" ;
+        sh:construct """
+            PREFIX effortless-open-worlds-with-a-rulebook-underneath: <https://example.org/effortless-open-worlds-with-a-rulebook-underneath#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
+            CONSTRUCT {
+                $this effortless-open-worlds-with-a-rulebook-underneath:parentHomeAsObjectCount ?_result .
+            }
+            WHERE {
+    $this a effortless-open-worlds-with-a-rulebook-underneath:Individuals .
+                OPTIONAL {
+                    SELECT $this (COUNT(?child) AS ?_agg1) WHERE {
+                        $this a effortless-open-worlds-with-a-rulebook-underneath:Individuals .
+                    ?child a effortless-open-worlds-with-a-rulebook-underneath:ParentHomeLinks .
+                    ?child effortless-open-worlds-with-a-rulebook-underneath:object $this .
+                    OPTIONAL { ?child effortless-open-worlds-with-a-rulebook-underneath:parentHomeHolds ?c2 . OPTIONAL { ?c2 erb:key ?c2__key . } }
+                    FILTER(BOUND(?c2) && ?c2 = true)
+                    } GROUP BY $this
+                }
+                BIND(COALESCE(?_agg1, 0) AS ?_result)
+            }
+        """ ;
+    ] .
+effortless-open-worlds-with-a-rulebook-underneath-shapes:Individuals_SpouseHomeAsObjectCount a sh:NodeShape ;
+    sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:Individuals ;
+    sh:order 18 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Individuals_SpouseHomeAsObjectCount" ;
+        sh:construct """
+            PREFIX effortless-open-worlds-with-a-rulebook-underneath: <https://example.org/effortless-open-worlds-with-a-rulebook-underneath#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
+            CONSTRUCT {
+                $this effortless-open-worlds-with-a-rulebook-underneath:spouseHomeAsObjectCount ?_result .
+            }
+            WHERE {
+    $this a effortless-open-worlds-with-a-rulebook-underneath:Individuals .
+                OPTIONAL {
+                    SELECT $this (COUNT(?child) AS ?_agg1) WHERE {
+                        $this a effortless-open-worlds-with-a-rulebook-underneath:Individuals .
+                    ?child a effortless-open-worlds-with-a-rulebook-underneath:SpouseHomeLinks .
+                    ?child effortless-open-worlds-with-a-rulebook-underneath:object $this .
+                    OPTIONAL { ?child effortless-open-worlds-with-a-rulebook-underneath:spouseHomeHolds ?c2 . OPTIONAL { ?c2 erb:key ?c2__key . } }
+                    FILTER(BOUND(?c2) && ?c2 = true)
+                    } GROUP BY $this
+                }
+                BIND(COALESCE(?_agg1, 0) AS ?_result)
+            }
+        """ ;
+    ] .
 effortless-open-worlds-with-a-rulebook-underneath-shapes:Individuals_IsHouseByDomain a sh:NodeShape ;
     sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:Individuals ;
-    sh:order 29 ;
+    sh:order 24 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Individuals_IsHouseByDomain" ;
@@ -2113,9 +1852,12 @@ effortless-open-worlds-with-a-rulebook-underneath-shapes:Individuals_IsHouseByDo
     OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:domainRangeIsOn ?domain_range_is_on . }
     OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:hasHomeAsObjectCount ?has_home_as_object_count . }
     OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:houseNumber ?house_number . OPTIONAL { ?house_number erb:key ?house_number__key . } }
+    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:keepsHouseAtAsObjectCount ?keeps_house_at_as_object_count . }
     OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:livesAtAsObjectCount ?lives_at_as_object_count . }
     OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:onStreet ?on_street . OPTIONAL { ?on_street erb:key ?on_street__key . } }
-                BIND((COALESCE(?domain_range_is_on, false) && COALESCE((COALESCE((COALESCE(?has_home_as_object_count, 0) > 0), false) || COALESCE((COALESCE(?lives_at_as_object_count, 0) > 0), false) || COALESCE((COALESCE(COALESCE(?house_number__key, COALESCE(IF(isIRI(?house_number), REPLACE(STR(?house_number), "^.*[#/]", ""), STR(?house_number)), "")), 0) != ""), false) || COALESCE((COALESCE(?on_street__key, COALESCE(IF(isIRI(?on_street), REPLACE(STR(?on_street), "^.*[#/]", ""), STR(?on_street)), "")) != ""), false)), false)) AS ?_result)
+    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:parentHomeAsObjectCount ?parent_home_as_object_count . }
+    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:spouseHomeAsObjectCount ?spouse_home_as_object_count . }
+                BIND((COALESCE(?domain_range_is_on, false) && COALESCE((COALESCE((COALESCE(?has_home_as_object_count, 0) > 0), false) || COALESCE((COALESCE(?keeps_house_at_as_object_count, 0) > 0), false) || COALESCE((COALESCE(?lives_at_as_object_count, 0) > 0), false) || COALESCE((COALESCE(?parent_home_as_object_count, 0) > 0), false) || COALESCE((COALESCE(?spouse_home_as_object_count, 0) > 0), false) || COALESCE((COALESCE(COALESCE(?house_number__key, COALESCE(IF(isIRI(?house_number), REPLACE(STR(?house_number), "^.*[#/]", ""), STR(?house_number)), "")), 0) != ""), false) || COALESCE((COALESCE(?on_street__key, COALESCE(IF(isIRI(?on_street), REPLACE(STR(?on_street), "^.*[#/]", ""), STR(?on_street)), "")) != ""), false)), false)) AS ?_result)
             }
         """ ;
     ] .
@@ -2140,7 +1882,7 @@ effortless-open-worlds-with-a-rulebook-underneath-shapes:Individuals_HouseClassI
     ] .
 effortless-open-worlds-with-a-rulebook-underneath-shapes:Individuals_IsHouse a sh:NodeShape ;
     sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:Individuals ;
-    sh:order 30 ;
+    sh:order 25 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Individuals_IsHouse" ;
@@ -2313,7 +2055,7 @@ effortless-open-worlds-with-a-rulebook-underneath-shapes:Individuals_IsHasNoHome
     ] .
 effortless-open-worlds-with-a-rulebook-underneath-shapes:Individuals_IsHouseConcluded a sh:NodeShape ;
     sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:Individuals ;
-    sh:order 31 ;
+    sh:order 26 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Individuals_IsHouseConcluded" ;
@@ -2427,7 +2169,7 @@ effortless-open-worlds-with-a-rulebook-underneath-shapes:Individuals_DisjointIsO
     ] .
 effortless-open-worlds-with-a-rulebook-underneath-shapes:Individuals_IsHouseAndPerson a sh:NodeShape ;
     sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:Individuals ;
-    sh:order 31 ;
+    sh:order 26 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Individuals_IsHouseAndPerson" ;
@@ -2618,7 +2360,7 @@ effortless-open-worlds-with-a-rulebook-underneath-shapes:Individuals_IsStatedTea
     ] .
 effortless-open-worlds-with-a-rulebook-underneath-shapes:Individuals_ConclusionCount a sh:NodeShape ;
     sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:Individuals ;
-    sh:order 32 ;
+    sh:order 27 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Individuals_ConclusionCount" ;
@@ -2649,7 +2391,7 @@ effortless-open-worlds-with-a-rulebook-underneath-shapes:Individuals_ConclusionC
     ] .
 effortless-open-worlds-with-a-rulebook-underneath-shapes:Individuals_ContradictionCount a sh:NodeShape ;
     sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:Individuals ;
-    sh:order 32 ;
+    sh:order 27 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Individuals_ContradictionCount" ;
@@ -4998,6 +4740,357 @@ effortless-open-worlds-with-a-rulebook-underneath-shapes:IsSpouseOfLinks_StatedC
         """ ;
     ] .
 
+# === Rules for KeepsHouseAtLinks ===
+effortless-open-worlds-with-a-rulebook-underneath-shapes:KeepsHouseAtLinks_Name a sh:NodeShape ;
+    sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:KeepsHouseAtLinks ;
+    sh:order 3 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_KeepsHouseAtLinks_Name" ;
+        sh:construct """
+            PREFIX effortless-open-worlds-with-a-rulebook-underneath: <https://example.org/effortless-open-worlds-with-a-rulebook-underneath#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
+            CONSTRUCT {
+                $this effortless-open-worlds-with-a-rulebook-underneath:name ?_result .
+            }
+            WHERE {
+    $this a effortless-open-worlds-with-a-rulebook-underneath:KeepsHouseAtLinks .
+    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:objectLabel ?object_label . OPTIONAL { ?object_label erb:key ?object_label__key . } }
+    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:subjectLabel ?subject_label . OPTIONAL { ?subject_label erb:key ?subject_label__key . } }
+                BIND(CONCAT(COALESCE(COALESCE(?subject_label__key, IF(isIRI(?subject_label), REPLACE(STR(?subject_label), "^.*[#/]", ""), STR(?subject_label))), ""), " keeps house at ", COALESCE(COALESCE(?object_label__key, IF(isIRI(?object_label), REPLACE(STR(?object_label), "^.*[#/]", ""), STR(?object_label))), "")) AS ?_result)
+            }
+        """ ;
+    ] .
+effortless-open-worlds-with-a-rulebook-underneath-shapes:KeepsHouseAtLinks_KeepsHouseAtIsIn a sh:NodeShape ;
+    sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:KeepsHouseAtLinks ;
+    sh:order 1 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_KeepsHouseAtLinks_KeepsHouseAtIsIn" ;
+        sh:construct """
+            PREFIX effortless-open-worlds-with-a-rulebook-underneath: <https://example.org/effortless-open-worlds-with-a-rulebook-underneath#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
+            CONSTRUCT {
+                $this effortless-open-worlds-with-a-rulebook-underneath:keepsHouseAtIsIn ?_result .
+            }
+            WHERE {
+    $this a effortless-open-worlds-with-a-rulebook-underneath:KeepsHouseAtLinks .
+                OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:reasoning ?j0 . OPTIONAL { ?j0 erb:key ?j2_of . } BIND(COALESCE(?j2_of, STR(?j0)) AS ?j2) ?j1 erb:key ?j2 ; a effortless-open-worlds-with-a-rulebook-underneath:Reasoning . OPTIONAL { ?j1 effortless-open-worlds-with-a-rulebook-underneath:keepsHouseAtIsIn ?j3 . } }
+                BIND(?j3 AS ?_result)
+            }
+        """ ;
+    ] .
+effortless-open-worlds-with-a-rulebook-underneath-shapes:KeepsHouseAtLinks_KeepsHouseAtStatedHere a sh:NodeShape ;
+    sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:KeepsHouseAtLinks ;
+    sh:order 2 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_KeepsHouseAtLinks_KeepsHouseAtStatedHere" ;
+        sh:construct """
+            PREFIX effortless-open-worlds-with-a-rulebook-underneath: <https://example.org/effortless-open-worlds-with-a-rulebook-underneath#>
+            CONSTRUCT {
+                $this effortless-open-worlds-with-a-rulebook-underneath:keepsHouseAtStatedHere ?_result .
+            }
+            WHERE {
+    $this a effortless-open-worlds-with-a-rulebook-underneath:KeepsHouseAtLinks .
+    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:isStated ?is_stated . }
+    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:keepsHouseAtIsIn ?keeps_house_at_is_in . }
+                BIND(IF(COALESCE((COALESCE(?is_stated, false) && COALESCE(?keeps_house_at_is_in, false)), false), true, "") AS ?_result)
+            }
+        """ ;
+    ] .
+effortless-open-worlds-with-a-rulebook-underneath-shapes:KeepsHouseAtLinks_KeepsHouseAtFromHasHomeLinksCount a sh:NodeShape ;
+    sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:KeepsHouseAtLinks ;
+    sh:order 3 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_KeepsHouseAtLinks_KeepsHouseAtFromHasHomeLinksCount" ;
+        sh:construct """
+            PREFIX effortless-open-worlds-with-a-rulebook-underneath: <https://example.org/effortless-open-worlds-with-a-rulebook-underneath#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
+            CONSTRUCT {
+                $this effortless-open-worlds-with-a-rulebook-underneath:keepsHouseAtFromHasHomeLinksCount ?_result .
+            }
+            WHERE {
+    $this a effortless-open-worlds-with-a-rulebook-underneath:KeepsHouseAtLinks .
+                OPTIONAL {
+                    SELECT $this (COUNT(?child) AS ?_agg1) WHERE {
+                        $this a effortless-open-worlds-with-a-rulebook-underneath:KeepsHouseAtLinks .
+                    ?child a effortless-open-worlds-with-a-rulebook-underneath:HasHomeLinks .
+                    ?child effortless-open-worlds-with-a-rulebook-underneath:subject ?backfk . OPTIONAL { ?backfk erb:key ?backfk__key . }
+                    $this effortless-open-worlds-with-a-rulebook-underneath:subject ?backpv . OPTIONAL { ?backpv erb:key ?backpv__key . }
+                    OPTIONAL { ?child effortless-open-worlds-with-a-rulebook-underneath:object ?c2 . OPTIONAL { ?c2 erb:key ?c2__key . } }
+                    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:object ?p2 . OPTIONAL { ?p2 erb:key ?p2__key . } }
+                    OPTIONAL { ?child effortless-open-worlds-with-a-rulebook-underneath:keepsHouseAtHolds ?c4 . OPTIONAL { ?c4 erb:key ?c4__key . } }
+                    FILTER(COALESCE(?backfk__key, STR(?backfk)) = COALESCE(?backpv__key, STR(?backpv)))
+                    FILTER(COALESCE(?c2__key, STR(?c2)) = COALESCE(?p2__key, STR(?p2)))
+                    FILTER(BOUND(?c4) && ?c4 = true)
+                    } GROUP BY $this
+                }
+                BIND(COALESCE(?_agg1, 0) AS ?_result)
+            }
+        """ ;
+    ] .
+effortless-open-worlds-with-a-rulebook-underneath-shapes:KeepsHouseAtLinks_KeepsHouseAtFromSpouseHomeLinksCount a sh:NodeShape ;
+    sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:KeepsHouseAtLinks ;
+    sh:order 3 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_KeepsHouseAtLinks_KeepsHouseAtFromSpouseHomeLinksCount" ;
+        sh:construct """
+            PREFIX effortless-open-worlds-with-a-rulebook-underneath: <https://example.org/effortless-open-worlds-with-a-rulebook-underneath#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
+            CONSTRUCT {
+                $this effortless-open-worlds-with-a-rulebook-underneath:keepsHouseAtFromSpouseHomeLinksCount ?_result .
+            }
+            WHERE {
+    $this a effortless-open-worlds-with-a-rulebook-underneath:KeepsHouseAtLinks .
+                OPTIONAL {
+                    SELECT $this (COUNT(?child) AS ?_agg1) WHERE {
+                        $this a effortless-open-worlds-with-a-rulebook-underneath:KeepsHouseAtLinks .
+                    ?child a effortless-open-worlds-with-a-rulebook-underneath:SpouseHomeLinks .
+                    ?child effortless-open-worlds-with-a-rulebook-underneath:subject ?backfk . OPTIONAL { ?backfk erb:key ?backfk__key . }
+                    $this effortless-open-worlds-with-a-rulebook-underneath:subject ?backpv . OPTIONAL { ?backpv erb:key ?backpv__key . }
+                    OPTIONAL { ?child effortless-open-worlds-with-a-rulebook-underneath:object ?c2 . OPTIONAL { ?c2 erb:key ?c2__key . } }
+                    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:object ?p2 . OPTIONAL { ?p2 erb:key ?p2__key . } }
+                    OPTIONAL { ?child effortless-open-worlds-with-a-rulebook-underneath:keepsHouseAtHolds ?c4 . OPTIONAL { ?c4 erb:key ?c4__key . } }
+                    FILTER(COALESCE(?backfk__key, STR(?backfk)) = COALESCE(?backpv__key, STR(?backpv)))
+                    FILTER(COALESCE(?c2__key, STR(?c2)) = COALESCE(?p2__key, STR(?p2)))
+                    FILTER(BOUND(?c4) && ?c4 = true)
+                    } GROUP BY $this
+                }
+                BIND(COALESCE(?_agg1, 0) AS ?_result)
+            }
+        """ ;
+    ] .
+effortless-open-worlds-with-a-rulebook-underneath-shapes:KeepsHouseAtLinks_KeepsHouseAtFromSpouseHomePathsCount a sh:NodeShape ;
+    sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:KeepsHouseAtLinks ;
+    sh:order 16 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_KeepsHouseAtLinks_KeepsHouseAtFromSpouseHomePathsCount" ;
+        sh:construct """
+            PREFIX effortless-open-worlds-with-a-rulebook-underneath: <https://example.org/effortless-open-worlds-with-a-rulebook-underneath#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
+            CONSTRUCT {
+                $this effortless-open-worlds-with-a-rulebook-underneath:keepsHouseAtFromSpouseHomePathsCount ?_result .
+            }
+            WHERE {
+    $this a effortless-open-worlds-with-a-rulebook-underneath:KeepsHouseAtLinks .
+                OPTIONAL {
+                    SELECT $this (COUNT(?child) AS ?_agg1) WHERE {
+                        $this a effortless-open-worlds-with-a-rulebook-underneath:KeepsHouseAtLinks .
+                    ?child a effortless-open-worlds-with-a-rulebook-underneath:SpouseHomePaths .
+                    ?child effortless-open-worlds-with-a-rulebook-underneath:pathStart ?backfk . OPTIONAL { ?backfk erb:key ?backfk__key . }
+                    $this effortless-open-worlds-with-a-rulebook-underneath:subject ?backpv . OPTIONAL { ?backpv erb:key ?backpv__key . }
+                    OPTIONAL { ?child effortless-open-worlds-with-a-rulebook-underneath:pathEnd ?c2 . OPTIONAL { ?c2 erb:key ?c2__key . } }
+                    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:object ?p2 . OPTIONAL { ?p2 erb:key ?p2__key . } }
+                    OPTIONAL { ?child effortless-open-worlds-with-a-rulebook-underneath:keepsHouseAtHolds ?c4 . OPTIONAL { ?c4 erb:key ?c4__key . } }
+                    FILTER(COALESCE(?backfk__key, STR(?backfk)) = COALESCE(?backpv__key, STR(?backpv)))
+                    FILTER(COALESCE(?c2__key, STR(?c2)) = COALESCE(?p2__key, STR(?p2)))
+                    FILTER(BOUND(?c4) && ?c4 = true)
+                    } GROUP BY $this
+                }
+                BIND(COALESCE(?_agg1, 0) AS ?_result)
+            }
+        """ ;
+    ] .
+effortless-open-worlds-with-a-rulebook-underneath-shapes:KeepsHouseAtLinks_KeepsHouseAtHolds a sh:NodeShape ;
+    sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:KeepsHouseAtLinks ;
+    sh:order 17 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_KeepsHouseAtLinks_KeepsHouseAtHolds" ;
+        sh:construct """
+            PREFIX effortless-open-worlds-with-a-rulebook-underneath: <https://example.org/effortless-open-worlds-with-a-rulebook-underneath#>
+            CONSTRUCT {
+                $this effortless-open-worlds-with-a-rulebook-underneath:keepsHouseAtHolds ?_result .
+            }
+            WHERE {
+    $this a effortless-open-worlds-with-a-rulebook-underneath:KeepsHouseAtLinks .
+    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:keepsHouseAtFromHasHomeLinksCount ?keeps_house_at_from_has_home_links_count . }
+    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:keepsHouseAtFromSpouseHomeLinksCount ?keeps_house_at_from_spouse_home_links_count . }
+    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:keepsHouseAtFromSpouseHomePathsCount ?keeps_house_at_from_spouse_home_paths_count . }
+    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:keepsHouseAtStatedHere ?keeps_house_at_stated_here . }
+                BIND(IF(COALESCE((COALESCE(?keeps_house_at_stated_here, false) || COALESCE((COALESCE(?keeps_house_at_from_has_home_links_count, 0) > 0), false) || COALESCE((COALESCE(?keeps_house_at_from_spouse_home_links_count, 0) > 0), false) || COALESCE((COALESCE(?keeps_house_at_from_spouse_home_paths_count, 0) > 0), false)), false), true, "") AS ?_result)
+            }
+        """ ;
+    ] .
+effortless-open-worlds-with-a-rulebook-underneath-shapes:KeepsHouseAtLinks_LivesAtIsIn a sh:NodeShape ;
+    sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:KeepsHouseAtLinks ;
+    sh:order 1 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_KeepsHouseAtLinks_LivesAtIsIn" ;
+        sh:construct """
+            PREFIX effortless-open-worlds-with-a-rulebook-underneath: <https://example.org/effortless-open-worlds-with-a-rulebook-underneath#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
+            CONSTRUCT {
+                $this effortless-open-worlds-with-a-rulebook-underneath:livesAtIsIn ?_result .
+            }
+            WHERE {
+    $this a effortless-open-worlds-with-a-rulebook-underneath:KeepsHouseAtLinks .
+                OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:reasoning ?j0 . OPTIONAL { ?j0 erb:key ?j2_of . } BIND(COALESCE(?j2_of, STR(?j0)) AS ?j2) ?j1 erb:key ?j2 ; a effortless-open-worlds-with-a-rulebook-underneath:Reasoning . OPTIONAL { ?j1 effortless-open-worlds-with-a-rulebook-underneath:livesAtIsIn ?j3 . } }
+                BIND(?j3 AS ?_result)
+            }
+        """ ;
+    ] .
+effortless-open-worlds-with-a-rulebook-underneath-shapes:KeepsHouseAtLinks_SubpropertyIsOn a sh:NodeShape ;
+    sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:KeepsHouseAtLinks ;
+    sh:order 1 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_KeepsHouseAtLinks_SubpropertyIsOn" ;
+        sh:construct """
+            PREFIX effortless-open-worlds-with-a-rulebook-underneath: <https://example.org/effortless-open-worlds-with-a-rulebook-underneath#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
+            CONSTRUCT {
+                $this effortless-open-worlds-with-a-rulebook-underneath:subpropertyIsOn ?_result .
+            }
+            WHERE {
+    $this a effortless-open-worlds-with-a-rulebook-underneath:KeepsHouseAtLinks .
+                OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:reasoning ?j0 . OPTIONAL { ?j0 erb:key ?j2_of . } BIND(COALESCE(?j2_of, STR(?j0)) AS ?j2) ?j1 erb:key ?j2 ; a effortless-open-worlds-with-a-rulebook-underneath:Reasoning . OPTIONAL { ?j1 effortless-open-worlds-with-a-rulebook-underneath:subpropertyIsOn ?j3 . } }
+                BIND(?j3 AS ?_result)
+            }
+        """ ;
+    ] .
+effortless-open-worlds-with-a-rulebook-underneath-shapes:KeepsHouseAtLinks_LivesAtHolds a sh:NodeShape ;
+    sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:KeepsHouseAtLinks ;
+    sh:order 2 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_KeepsHouseAtLinks_LivesAtHolds" ;
+        sh:construct """
+            PREFIX effortless-open-worlds-with-a-rulebook-underneath: <https://example.org/effortless-open-worlds-with-a-rulebook-underneath#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
+            CONSTRUCT {
+                $this effortless-open-worlds-with-a-rulebook-underneath:livesAtHolds ?_result .
+            }
+            WHERE {
+    $this a effortless-open-worlds-with-a-rulebook-underneath:KeepsHouseAtLinks .
+    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:isStated ?is_stated . }
+    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:keepsHouseAtIsIn ?keeps_house_at_is_in . }
+    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:livesAtIsIn ?lives_at_is_in . }
+    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:object ?object . OPTIONAL { ?object erb:key ?object__key . } }
+    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:subject ?subject . OPTIONAL { ?subject erb:key ?subject__key . } }
+    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:subpropertyIsOn ?subproperty_is_on . }
+                BIND(IF(COALESCE((COALESCE(?is_stated, false) && COALESCE(?keeps_house_at_is_in, false) && COALESCE(?lives_at_is_in, false) && COALESCE(?subproperty_is_on, false) && COALESCE((COALESCE(?subject__key, COALESCE(IF(isIRI(?subject), REPLACE(STR(?subject), "^.*[#/]", ""), STR(?subject)), "")) != COALESCE(?object__key, COALESCE(IF(isIRI(?object), REPLACE(STR(?object), "^.*[#/]", ""), STR(?object)), ""))), false)), false), true, "") AS ?_result)
+            }
+        """ ;
+    ] .
+effortless-open-worlds-with-a-rulebook-underneath-shapes:KeepsHouseAtLinks_KeepsHouseAtIsConcluded a sh:NodeShape ;
+    sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:KeepsHouseAtLinks ;
+    sh:order 18 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_KeepsHouseAtLinks_KeepsHouseAtIsConcluded" ;
+        sh:construct """
+            PREFIX effortless-open-worlds-with-a-rulebook-underneath: <https://example.org/effortless-open-worlds-with-a-rulebook-underneath#>
+            CONSTRUCT {
+                $this effortless-open-worlds-with-a-rulebook-underneath:keepsHouseAtIsConcluded ?_result .
+            }
+            WHERE {
+    $this a effortless-open-worlds-with-a-rulebook-underneath:KeepsHouseAtLinks .
+    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:isStated ?is_stated . }
+    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:keepsHouseAtHolds ?keeps_house_at_holds . }
+                BIND(IF(COALESCE((COALESCE(?keeps_house_at_holds, false) && COALESCE((!(COALESCE(?is_stated, false))), false)), false), true, "") AS ?_result)
+            }
+        """ ;
+    ] .
+effortless-open-worlds-with-a-rulebook-underneath-shapes:KeepsHouseAtLinks_SubjectLabel a sh:NodeShape ;
+    sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:KeepsHouseAtLinks ;
+    sh:order 2 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_KeepsHouseAtLinks_SubjectLabel" ;
+        sh:construct """
+            PREFIX effortless-open-worlds-with-a-rulebook-underneath: <https://example.org/effortless-open-worlds-with-a-rulebook-underneath#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
+            CONSTRUCT {
+                $this effortless-open-worlds-with-a-rulebook-underneath:subjectLabel ?_result .
+            }
+            WHERE {
+    $this a effortless-open-worlds-with-a-rulebook-underneath:KeepsHouseAtLinks .
+                OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:subject ?j0 . OPTIONAL { ?j0 erb:key ?j2_of . } BIND(COALESCE(?j2_of, STR(?j0)) AS ?j2) ?j1 erb:key ?j2 ; a effortless-open-worlds-with-a-rulebook-underneath:Individuals . OPTIONAL { ?j1 effortless-open-worlds-with-a-rulebook-underneath:name ?j3 . } }
+                BIND(?j3 AS ?_result)
+            }
+        """ ;
+    ] .
+effortless-open-worlds-with-a-rulebook-underneath-shapes:KeepsHouseAtLinks_ObjectLabel a sh:NodeShape ;
+    sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:KeepsHouseAtLinks ;
+    sh:order 2 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_KeepsHouseAtLinks_ObjectLabel" ;
+        sh:construct """
+            PREFIX effortless-open-worlds-with-a-rulebook-underneath: <https://example.org/effortless-open-worlds-with-a-rulebook-underneath#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
+            CONSTRUCT {
+                $this effortless-open-worlds-with-a-rulebook-underneath:objectLabel ?_result .
+            }
+            WHERE {
+    $this a effortless-open-worlds-with-a-rulebook-underneath:KeepsHouseAtLinks .
+                OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:object ?j0 . OPTIONAL { ?j0 erb:key ?j2_of . } BIND(COALESCE(?j2_of, STR(?j0)) AS ?j2) ?j1 erb:key ?j2 ; a effortless-open-worlds-with-a-rulebook-underneath:Individuals . OPTIONAL { ?j1 effortless-open-worlds-with-a-rulebook-underneath:name ?j3 . } }
+                BIND(?j3 AS ?_result)
+            }
+        """ ;
+    ] .
+effortless-open-worlds-with-a-rulebook-underneath-shapes:KeepsHouseAtLinks_KeepsHouseAtIsStatedAndIn a sh:NodeShape ;
+    sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:KeepsHouseAtLinks ;
+    sh:order 2 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_KeepsHouseAtLinks_KeepsHouseAtIsStatedAndIn" ;
+        sh:construct """
+            PREFIX effortless-open-worlds-with-a-rulebook-underneath: <https://example.org/effortless-open-worlds-with-a-rulebook-underneath#>
+            CONSTRUCT {
+                $this effortless-open-worlds-with-a-rulebook-underneath:keepsHouseAtIsStatedAndIn ?_result .
+            }
+            WHERE {
+    $this a effortless-open-worlds-with-a-rulebook-underneath:KeepsHouseAtLinks .
+    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:isStated ?is_stated . }
+    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:keepsHouseAtIsIn ?keeps_house_at_is_in . }
+                BIND((COALESCE(?is_stated, false) && COALESCE(?keeps_house_at_is_in, false)) AS ?_result)
+            }
+        """ ;
+    ] .
+effortless-open-worlds-with-a-rulebook-underneath-shapes:KeepsHouseAtLinks_ConclusionCount a sh:NodeShape ;
+    sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:KeepsHouseAtLinks ;
+    sh:order 19 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_KeepsHouseAtLinks_ConclusionCount" ;
+        sh:construct """
+            PREFIX effortless-open-worlds-with-a-rulebook-underneath: <https://example.org/effortless-open-worlds-with-a-rulebook-underneath#>
+            CONSTRUCT {
+                $this effortless-open-worlds-with-a-rulebook-underneath:conclusionCount ?_result .
+            }
+            WHERE {
+    $this a effortless-open-worlds-with-a-rulebook-underneath:KeepsHouseAtLinks .
+    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:keepsHouseAtIsConcluded ?keeps_house_at_is_concluded . }
+                BIND(ROUND(IF(COALESCE(?keeps_house_at_is_concluded, false), 1, 0)) AS ?_result)
+            }
+        """ ;
+    ] .
+effortless-open-worlds-with-a-rulebook-underneath-shapes:KeepsHouseAtLinks_StatedCount a sh:NodeShape ;
+    sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:KeepsHouseAtLinks ;
+    sh:order 3 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_KeepsHouseAtLinks_StatedCount" ;
+        sh:construct """
+            PREFIX effortless-open-worlds-with-a-rulebook-underneath: <https://example.org/effortless-open-worlds-with-a-rulebook-underneath#>
+            CONSTRUCT {
+                $this effortless-open-worlds-with-a-rulebook-underneath:statedCount ?_result .
+            }
+            WHERE {
+    $this a effortless-open-worlds-with-a-rulebook-underneath:KeepsHouseAtLinks .
+    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:keepsHouseAtIsStatedAndIn ?keeps_house_at_is_stated_and_in . }
+                BIND(ROUND(IF(COALESCE(?keeps_house_at_is_stated_and_in, false), 1, 0)) AS ?_result)
+            }
+        """ ;
+    ] .
+
 # === Rules for LivesAtLinks ===
 effortless-open-worlds-with-a-rulebook-underneath-shapes:LivesAtLinks_Name a sh:NodeShape ;
     sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:LivesAtLinks ;
@@ -5089,24 +5182,152 @@ effortless-open-worlds-with-a-rulebook-underneath-shapes:LivesAtLinks_LivesAtFro
             }
         """ ;
     ] .
-effortless-open-worlds-with-a-rulebook-underneath-shapes:LivesAtLinks_LivesAtFromLivesAtPathsCount a sh:NodeShape ;
+effortless-open-worlds-with-a-rulebook-underneath-shapes:LivesAtLinks_LivesAtFromKeepsHouseAtLinksCount a sh:NodeShape ;
     sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:LivesAtLinks ;
-    sh:order 26 ;
+    sh:order 3 ;
     sh:rule [
         a sh:SPARQLRule ;
-        rdfs:label "rule_LivesAtLinks_LivesAtFromLivesAtPathsCount" ;
+        rdfs:label "rule_LivesAtLinks_LivesAtFromKeepsHouseAtLinksCount" ;
         sh:construct """
             PREFIX effortless-open-worlds-with-a-rulebook-underneath: <https://example.org/effortless-open-worlds-with-a-rulebook-underneath#>
             PREFIX erb: <https://effortlessapi.com/ns/erb#>
             CONSTRUCT {
-                $this effortless-open-worlds-with-a-rulebook-underneath:livesAtFromLivesAtPathsCount ?_result .
+                $this effortless-open-worlds-with-a-rulebook-underneath:livesAtFromKeepsHouseAtLinksCount ?_result .
             }
             WHERE {
     $this a effortless-open-worlds-with-a-rulebook-underneath:LivesAtLinks .
                 OPTIONAL {
                     SELECT $this (COUNT(?child) AS ?_agg1) WHERE {
                         $this a effortless-open-worlds-with-a-rulebook-underneath:LivesAtLinks .
-                    ?child a effortless-open-worlds-with-a-rulebook-underneath:LivesAtPaths .
+                    ?child a effortless-open-worlds-with-a-rulebook-underneath:KeepsHouseAtLinks .
+                    ?child effortless-open-worlds-with-a-rulebook-underneath:subject ?backfk . OPTIONAL { ?backfk erb:key ?backfk__key . }
+                    $this effortless-open-worlds-with-a-rulebook-underneath:subject ?backpv . OPTIONAL { ?backpv erb:key ?backpv__key . }
+                    OPTIONAL { ?child effortless-open-worlds-with-a-rulebook-underneath:object ?c2 . OPTIONAL { ?c2 erb:key ?c2__key . } }
+                    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:object ?p2 . OPTIONAL { ?p2 erb:key ?p2__key . } }
+                    OPTIONAL { ?child effortless-open-worlds-with-a-rulebook-underneath:livesAtHolds ?c4 . OPTIONAL { ?c4 erb:key ?c4__key . } }
+                    FILTER(COALESCE(?backfk__key, STR(?backfk)) = COALESCE(?backpv__key, STR(?backpv)))
+                    FILTER(COALESCE(?c2__key, STR(?c2)) = COALESCE(?p2__key, STR(?p2)))
+                    FILTER(BOUND(?c4) && ?c4 = true)
+                    } GROUP BY $this
+                }
+                BIND(COALESCE(?_agg1, 0) AS ?_result)
+            }
+        """ ;
+    ] .
+effortless-open-worlds-with-a-rulebook-underneath-shapes:LivesAtLinks_LivesAtFromParentHomeLinksCount a sh:NodeShape ;
+    sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:LivesAtLinks ;
+    sh:order 3 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_LivesAtLinks_LivesAtFromParentHomeLinksCount" ;
+        sh:construct """
+            PREFIX effortless-open-worlds-with-a-rulebook-underneath: <https://example.org/effortless-open-worlds-with-a-rulebook-underneath#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
+            CONSTRUCT {
+                $this effortless-open-worlds-with-a-rulebook-underneath:livesAtFromParentHomeLinksCount ?_result .
+            }
+            WHERE {
+    $this a effortless-open-worlds-with-a-rulebook-underneath:LivesAtLinks .
+                OPTIONAL {
+                    SELECT $this (COUNT(?child) AS ?_agg1) WHERE {
+                        $this a effortless-open-worlds-with-a-rulebook-underneath:LivesAtLinks .
+                    ?child a effortless-open-worlds-with-a-rulebook-underneath:ParentHomeLinks .
+                    ?child effortless-open-worlds-with-a-rulebook-underneath:subject ?backfk . OPTIONAL { ?backfk erb:key ?backfk__key . }
+                    $this effortless-open-worlds-with-a-rulebook-underneath:subject ?backpv . OPTIONAL { ?backpv erb:key ?backpv__key . }
+                    OPTIONAL { ?child effortless-open-worlds-with-a-rulebook-underneath:object ?c2 . OPTIONAL { ?c2 erb:key ?c2__key . } }
+                    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:object ?p2 . OPTIONAL { ?p2 erb:key ?p2__key . } }
+                    OPTIONAL { ?child effortless-open-worlds-with-a-rulebook-underneath:livesAtHolds ?c4 . OPTIONAL { ?c4 erb:key ?c4__key . } }
+                    FILTER(COALESCE(?backfk__key, STR(?backfk)) = COALESCE(?backpv__key, STR(?backpv)))
+                    FILTER(COALESCE(?c2__key, STR(?c2)) = COALESCE(?p2__key, STR(?p2)))
+                    FILTER(BOUND(?c4) && ?c4 = true)
+                    } GROUP BY $this
+                }
+                BIND(COALESCE(?_agg1, 0) AS ?_result)
+            }
+        """ ;
+    ] .
+effortless-open-worlds-with-a-rulebook-underneath-shapes:LivesAtLinks_LivesAtFromParentHomePathsCount a sh:NodeShape ;
+    sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:LivesAtLinks ;
+    sh:order 21 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_LivesAtLinks_LivesAtFromParentHomePathsCount" ;
+        sh:construct """
+            PREFIX effortless-open-worlds-with-a-rulebook-underneath: <https://example.org/effortless-open-worlds-with-a-rulebook-underneath#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
+            CONSTRUCT {
+                $this effortless-open-worlds-with-a-rulebook-underneath:livesAtFromParentHomePathsCount ?_result .
+            }
+            WHERE {
+    $this a effortless-open-worlds-with-a-rulebook-underneath:LivesAtLinks .
+                OPTIONAL {
+                    SELECT $this (COUNT(?child) AS ?_agg1) WHERE {
+                        $this a effortless-open-worlds-with-a-rulebook-underneath:LivesAtLinks .
+                    ?child a effortless-open-worlds-with-a-rulebook-underneath:ParentHomePaths .
+                    ?child effortless-open-worlds-with-a-rulebook-underneath:pathStart ?backfk . OPTIONAL { ?backfk erb:key ?backfk__key . }
+                    $this effortless-open-worlds-with-a-rulebook-underneath:subject ?backpv . OPTIONAL { ?backpv erb:key ?backpv__key . }
+                    OPTIONAL { ?child effortless-open-worlds-with-a-rulebook-underneath:pathEnd ?c2 . OPTIONAL { ?c2 erb:key ?c2__key . } }
+                    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:object ?p2 . OPTIONAL { ?p2 erb:key ?p2__key . } }
+                    OPTIONAL { ?child effortless-open-worlds-with-a-rulebook-underneath:livesAtHolds ?c4 . OPTIONAL { ?c4 erb:key ?c4__key . } }
+                    FILTER(COALESCE(?backfk__key, STR(?backfk)) = COALESCE(?backpv__key, STR(?backpv)))
+                    FILTER(COALESCE(?c2__key, STR(?c2)) = COALESCE(?p2__key, STR(?p2)))
+                    FILTER(BOUND(?c4) && ?c4 = true)
+                    } GROUP BY $this
+                }
+                BIND(COALESCE(?_agg1, 0) AS ?_result)
+            }
+        """ ;
+    ] .
+effortless-open-worlds-with-a-rulebook-underneath-shapes:LivesAtLinks_LivesAtFromSpouseHomeLinksCount a sh:NodeShape ;
+    sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:LivesAtLinks ;
+    sh:order 3 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_LivesAtLinks_LivesAtFromSpouseHomeLinksCount" ;
+        sh:construct """
+            PREFIX effortless-open-worlds-with-a-rulebook-underneath: <https://example.org/effortless-open-worlds-with-a-rulebook-underneath#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
+            CONSTRUCT {
+                $this effortless-open-worlds-with-a-rulebook-underneath:livesAtFromSpouseHomeLinksCount ?_result .
+            }
+            WHERE {
+    $this a effortless-open-worlds-with-a-rulebook-underneath:LivesAtLinks .
+                OPTIONAL {
+                    SELECT $this (COUNT(?child) AS ?_agg1) WHERE {
+                        $this a effortless-open-worlds-with-a-rulebook-underneath:LivesAtLinks .
+                    ?child a effortless-open-worlds-with-a-rulebook-underneath:SpouseHomeLinks .
+                    ?child effortless-open-worlds-with-a-rulebook-underneath:subject ?backfk . OPTIONAL { ?backfk erb:key ?backfk__key . }
+                    $this effortless-open-worlds-with-a-rulebook-underneath:subject ?backpv . OPTIONAL { ?backpv erb:key ?backpv__key . }
+                    OPTIONAL { ?child effortless-open-worlds-with-a-rulebook-underneath:object ?c2 . OPTIONAL { ?c2 erb:key ?c2__key . } }
+                    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:object ?p2 . OPTIONAL { ?p2 erb:key ?p2__key . } }
+                    OPTIONAL { ?child effortless-open-worlds-with-a-rulebook-underneath:livesAtHolds ?c4 . OPTIONAL { ?c4 erb:key ?c4__key . } }
+                    FILTER(COALESCE(?backfk__key, STR(?backfk)) = COALESCE(?backpv__key, STR(?backpv)))
+                    FILTER(COALESCE(?c2__key, STR(?c2)) = COALESCE(?p2__key, STR(?p2)))
+                    FILTER(BOUND(?c4) && ?c4 = true)
+                    } GROUP BY $this
+                }
+                BIND(COALESCE(?_agg1, 0) AS ?_result)
+            }
+        """ ;
+    ] .
+effortless-open-worlds-with-a-rulebook-underneath-shapes:LivesAtLinks_LivesAtFromSpouseHomePathsCount a sh:NodeShape ;
+    sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:LivesAtLinks ;
+    sh:order 16 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_LivesAtLinks_LivesAtFromSpouseHomePathsCount" ;
+        sh:construct """
+            PREFIX effortless-open-worlds-with-a-rulebook-underneath: <https://example.org/effortless-open-worlds-with-a-rulebook-underneath#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
+            CONSTRUCT {
+                $this effortless-open-worlds-with-a-rulebook-underneath:livesAtFromSpouseHomePathsCount ?_result .
+            }
+            WHERE {
+    $this a effortless-open-worlds-with-a-rulebook-underneath:LivesAtLinks .
+                OPTIONAL {
+                    SELECT $this (COUNT(?child) AS ?_agg1) WHERE {
+                        $this a effortless-open-worlds-with-a-rulebook-underneath:LivesAtLinks .
+                    ?child a effortless-open-worlds-with-a-rulebook-underneath:SpouseHomePaths .
                     ?child effortless-open-worlds-with-a-rulebook-underneath:pathStart ?backfk . OPTIONAL { ?backfk erb:key ?backfk__key . }
                     $this effortless-open-worlds-with-a-rulebook-underneath:subject ?backpv . OPTIONAL { ?backpv erb:key ?backpv__key . }
                     OPTIONAL { ?child effortless-open-worlds-with-a-rulebook-underneath:pathEnd ?c2 . OPTIONAL { ?c2 erb:key ?c2__key . } }
@@ -5123,7 +5344,7 @@ effortless-open-worlds-with-a-rulebook-underneath-shapes:LivesAtLinks_LivesAtFro
     ] .
 effortless-open-worlds-with-a-rulebook-underneath-shapes:LivesAtLinks_LivesAtHolds a sh:NodeShape ;
     sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:LivesAtLinks ;
-    sh:order 27 ;
+    sh:order 22 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_LivesAtLinks_LivesAtHolds" ;
@@ -5135,15 +5356,19 @@ effortless-open-worlds-with-a-rulebook-underneath-shapes:LivesAtLinks_LivesAtHol
             WHERE {
     $this a effortless-open-worlds-with-a-rulebook-underneath:LivesAtLinks .
     OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:livesAtFromHasHomeLinksCount ?lives_at_from_has_home_links_count . }
-    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:livesAtFromLivesAtPathsCount ?lives_at_from_lives_at_paths_count . }
+    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:livesAtFromKeepsHouseAtLinksCount ?lives_at_from_keeps_house_at_links_count . }
+    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:livesAtFromParentHomeLinksCount ?lives_at_from_parent_home_links_count . }
+    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:livesAtFromParentHomePathsCount ?lives_at_from_parent_home_paths_count . }
+    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:livesAtFromSpouseHomeLinksCount ?lives_at_from_spouse_home_links_count . }
+    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:livesAtFromSpouseHomePathsCount ?lives_at_from_spouse_home_paths_count . }
     OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:livesAtStatedHere ?lives_at_stated_here . }
-                BIND(IF(COALESCE((COALESCE(?lives_at_stated_here, false) || COALESCE((COALESCE(?lives_at_from_has_home_links_count, 0) > 0), false) || COALESCE((COALESCE(?lives_at_from_lives_at_paths_count, 0) > 0), false)), false), true, "") AS ?_result)
+                BIND(IF(COALESCE((COALESCE(?lives_at_stated_here, false) || COALESCE((COALESCE(?lives_at_from_has_home_links_count, 0) > 0), false) || COALESCE((COALESCE(?lives_at_from_keeps_house_at_links_count, 0) > 0), false) || COALESCE((COALESCE(?lives_at_from_parent_home_links_count, 0) > 0), false) || COALESCE((COALESCE(?lives_at_from_parent_home_paths_count, 0) > 0), false) || COALESCE((COALESCE(?lives_at_from_spouse_home_links_count, 0) > 0), false) || COALESCE((COALESCE(?lives_at_from_spouse_home_paths_count, 0) > 0), false)), false), true, "") AS ?_result)
             }
         """ ;
     ] .
 effortless-open-worlds-with-a-rulebook-underneath-shapes:LivesAtLinks_LivesAtIsConcluded a sh:NodeShape ;
     sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:LivesAtLinks ;
-    sh:order 28 ;
+    sh:order 23 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_LivesAtLinks_LivesAtIsConcluded" ;
@@ -5219,7 +5444,7 @@ effortless-open-worlds-with-a-rulebook-underneath-shapes:LivesAtLinks_LivesAtIsS
     ] .
 effortless-open-worlds-with-a-rulebook-underneath-shapes:LivesAtLinks_ConclusionCount a sh:NodeShape ;
     sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:LivesAtLinks ;
-    sh:order 29 ;
+    sh:order 24 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_LivesAtLinks_ConclusionCount" ;
@@ -5254,300 +5479,6 @@ effortless-open-worlds-with-a-rulebook-underneath-shapes:LivesAtLinks_StatedCoun
         """ ;
     ] .
 
-# === Rules for LivesAtPaths ===
-effortless-open-worlds-with-a-rulebook-underneath-shapes:LivesAtPaths_Name a sh:NodeShape ;
-    sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:LivesAtPaths ;
-    sh:order 4 ;
-    sh:rule [
-        a sh:SPARQLRule ;
-        rdfs:label "rule_LivesAtPaths_Name" ;
-        sh:construct """
-            PREFIX effortless-open-worlds-with-a-rulebook-underneath: <https://example.org/effortless-open-worlds-with-a-rulebook-underneath#>
-            PREFIX erb: <https://effortlessapi.com/ns/erb#>
-            CONSTRUCT {
-                $this effortless-open-worlds-with-a-rulebook-underneath:name ?_result .
-            }
-            WHERE {
-    $this a effortless-open-worlds-with-a-rulebook-underneath:LivesAtPaths .
-    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:middleLabel ?middle_label . OPTIONAL { ?middle_label erb:key ?middle_label__key . } }
-    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:pathEndLabel ?path_end_label . OPTIONAL { ?path_end_label erb:key ?path_end_label__key . } }
-    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:pathStartLabel ?path_start_label . OPTIONAL { ?path_start_label erb:key ?path_start_label__key . } }
-                BIND(CONCAT(COALESCE(COALESCE(?path_start_label__key, IF(isIRI(?path_start_label), REPLACE(STR(?path_start_label), "^.*[#/]", ""), STR(?path_start_label))), ""), " lives at ", COALESCE(COALESCE(?path_end_label__key, IF(isIRI(?path_end_label), REPLACE(STR(?path_end_label), "^.*[#/]", ""), STR(?path_end_label))), ""), " through ", COALESCE(COALESCE(?middle_label__key, IF(isIRI(?middle_label), REPLACE(STR(?middle_label), "^.*[#/]", ""), STR(?middle_label))), "")) AS ?_result)
-            }
-        """ ;
-    ] .
-effortless-open-worlds-with-a-rulebook-underneath-shapes:LivesAtPaths_PathStart a sh:NodeShape ;
-    sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:LivesAtPaths ;
-    sh:order 1 ;
-    sh:rule [
-        a sh:SPARQLRule ;
-        rdfs:label "rule_LivesAtPaths_PathStart" ;
-        sh:construct """
-            PREFIX effortless-open-worlds-with-a-rulebook-underneath: <https://example.org/effortless-open-worlds-with-a-rulebook-underneath#>
-            PREFIX erb: <https://effortlessapi.com/ns/erb#>
-            CONSTRUCT {
-                $this effortless-open-worlds-with-a-rulebook-underneath:pathStart ?_result .
-            }
-            WHERE {
-    $this a effortless-open-worlds-with-a-rulebook-underneath:LivesAtPaths .
-                OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:upper ?j0 . OPTIONAL { ?j0 erb:key ?j2_of . } BIND(COALESCE(?j2_of, STR(?j0)) AS ?j2) ?j1 erb:key ?j2 ; a effortless-open-worlds-with-a-rulebook-underneath:HomeWithLinks . OPTIONAL { ?j1 effortless-open-worlds-with-a-rulebook-underneath:subject ?j3 . } }
-                BIND(?j3 AS ?_result)
-            }
-        """ ;
-    ] .
-effortless-open-worlds-with-a-rulebook-underneath-shapes:LivesAtPaths_Middle a sh:NodeShape ;
-    sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:LivesAtPaths ;
-    sh:order 1 ;
-    sh:rule [
-        a sh:SPARQLRule ;
-        rdfs:label "rule_LivesAtPaths_Middle" ;
-        sh:construct """
-            PREFIX effortless-open-worlds-with-a-rulebook-underneath: <https://example.org/effortless-open-worlds-with-a-rulebook-underneath#>
-            PREFIX erb: <https://effortlessapi.com/ns/erb#>
-            CONSTRUCT {
-                $this effortless-open-worlds-with-a-rulebook-underneath:middle ?_result .
-            }
-            WHERE {
-    $this a effortless-open-worlds-with-a-rulebook-underneath:LivesAtPaths .
-                OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:upper ?j0 . OPTIONAL { ?j0 erb:key ?j2_of . } BIND(COALESCE(?j2_of, STR(?j0)) AS ?j2) ?j1 erb:key ?j2 ; a effortless-open-worlds-with-a-rulebook-underneath:HomeWithLinks . OPTIONAL { ?j1 effortless-open-worlds-with-a-rulebook-underneath:object ?j3 . } }
-                BIND(?j3 AS ?_result)
-            }
-        """ ;
-    ] .
-effortless-open-worlds-with-a-rulebook-underneath-shapes:LivesAtPaths_LowerStart a sh:NodeShape ;
-    sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:LivesAtPaths ;
-    sh:order 1 ;
-    sh:rule [
-        a sh:SPARQLRule ;
-        rdfs:label "rule_LivesAtPaths_LowerStart" ;
-        sh:construct """
-            PREFIX effortless-open-worlds-with-a-rulebook-underneath: <https://example.org/effortless-open-worlds-with-a-rulebook-underneath#>
-            PREFIX erb: <https://effortlessapi.com/ns/erb#>
-            CONSTRUCT {
-                $this effortless-open-worlds-with-a-rulebook-underneath:lowerStart ?_result .
-            }
-            WHERE {
-    $this a effortless-open-worlds-with-a-rulebook-underneath:LivesAtPaths .
-                OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:lower ?j0 . OPTIONAL { ?j0 erb:key ?j2_of . } BIND(COALESCE(?j2_of, STR(?j0)) AS ?j2) ?j1 erb:key ?j2 ; a effortless-open-worlds-with-a-rulebook-underneath:HasHomeLinks . OPTIONAL { ?j1 effortless-open-worlds-with-a-rulebook-underneath:subject ?j3 . } }
-                BIND(?j3 AS ?_result)
-            }
-        """ ;
-    ] .
-effortless-open-worlds-with-a-rulebook-underneath-shapes:LivesAtPaths_PathEnd a sh:NodeShape ;
-    sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:LivesAtPaths ;
-    sh:order 1 ;
-    sh:rule [
-        a sh:SPARQLRule ;
-        rdfs:label "rule_LivesAtPaths_PathEnd" ;
-        sh:construct """
-            PREFIX effortless-open-worlds-with-a-rulebook-underneath: <https://example.org/effortless-open-worlds-with-a-rulebook-underneath#>
-            PREFIX erb: <https://effortlessapi.com/ns/erb#>
-            CONSTRUCT {
-                $this effortless-open-worlds-with-a-rulebook-underneath:pathEnd ?_result .
-            }
-            WHERE {
-    $this a effortless-open-worlds-with-a-rulebook-underneath:LivesAtPaths .
-                OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:lower ?j0 . OPTIONAL { ?j0 erb:key ?j2_of . } BIND(COALESCE(?j2_of, STR(?j0)) AS ?j2) ?j1 erb:key ?j2 ; a effortless-open-worlds-with-a-rulebook-underneath:HasHomeLinks . OPTIONAL { ?j1 effortless-open-worlds-with-a-rulebook-underneath:object ?j3 . } }
-                BIND(?j3 AS ?_result)
-            }
-        """ ;
-    ] .
-effortless-open-worlds-with-a-rulebook-underneath-shapes:LivesAtPaths_UpperHolds a sh:NodeShape ;
-    sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:LivesAtPaths ;
-    sh:order 23 ;
-    sh:rule [
-        a sh:SPARQLRule ;
-        rdfs:label "rule_LivesAtPaths_UpperHolds" ;
-        sh:construct """
-            PREFIX effortless-open-worlds-with-a-rulebook-underneath: <https://example.org/effortless-open-worlds-with-a-rulebook-underneath#>
-            PREFIX erb: <https://effortlessapi.com/ns/erb#>
-            CONSTRUCT {
-                $this effortless-open-worlds-with-a-rulebook-underneath:upperHolds ?_result .
-            }
-            WHERE {
-    $this a effortless-open-worlds-with-a-rulebook-underneath:LivesAtPaths .
-                OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:upper ?j0 . OPTIONAL { ?j0 erb:key ?j2_of . } BIND(COALESCE(?j2_of, STR(?j0)) AS ?j2) ?j1 erb:key ?j2 ; a effortless-open-worlds-with-a-rulebook-underneath:HomeWithLinks . OPTIONAL { ?j1 effortless-open-worlds-with-a-rulebook-underneath:homeWithHolds ?j3 . } }
-                BIND(?j3 AS ?_result)
-            }
-        """ ;
-    ] .
-effortless-open-worlds-with-a-rulebook-underneath-shapes:LivesAtPaths_LowerHolds a sh:NodeShape ;
-    sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:LivesAtPaths ;
-    sh:order 3 ;
-    sh:rule [
-        a sh:SPARQLRule ;
-        rdfs:label "rule_LivesAtPaths_LowerHolds" ;
-        sh:construct """
-            PREFIX effortless-open-worlds-with-a-rulebook-underneath: <https://example.org/effortless-open-worlds-with-a-rulebook-underneath#>
-            PREFIX erb: <https://effortlessapi.com/ns/erb#>
-            CONSTRUCT {
-                $this effortless-open-worlds-with-a-rulebook-underneath:lowerHolds ?_result .
-            }
-            WHERE {
-    $this a effortless-open-worlds-with-a-rulebook-underneath:LivesAtPaths .
-                OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:lower ?j0 . OPTIONAL { ?j0 erb:key ?j2_of . } BIND(COALESCE(?j2_of, STR(?j0)) AS ?j2) ?j1 erb:key ?j2 ; a effortless-open-worlds-with-a-rulebook-underneath:HasHomeLinks . OPTIONAL { ?j1 effortless-open-worlds-with-a-rulebook-underneath:hasHomeHolds ?j3 . } }
-                BIND(?j3 AS ?_result)
-            }
-        """ ;
-    ] .
-effortless-open-worlds-with-a-rulebook-underneath-shapes:LivesAtPaths_Meets a sh:NodeShape ;
-    sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:LivesAtPaths ;
-    sh:order 2 ;
-    sh:rule [
-        a sh:SPARQLRule ;
-        rdfs:label "rule_LivesAtPaths_Meets" ;
-        sh:construct """
-            PREFIX effortless-open-worlds-with-a-rulebook-underneath: <https://example.org/effortless-open-worlds-with-a-rulebook-underneath#>
-            PREFIX erb: <https://effortlessapi.com/ns/erb#>
-            CONSTRUCT {
-                $this effortless-open-worlds-with-a-rulebook-underneath:meets ?_result .
-            }
-            WHERE {
-    $this a effortless-open-worlds-with-a-rulebook-underneath:LivesAtPaths .
-    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:lowerStart ?lower_start . OPTIONAL { ?lower_start erb:key ?lower_start__key . } }
-    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:middle ?middle . OPTIONAL { ?middle erb:key ?middle__key . } }
-    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:pathEnd ?path_end . OPTIONAL { ?path_end erb:key ?path_end__key . } }
-    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:pathStart ?path_start . OPTIONAL { ?path_start erb:key ?path_start__key . } }
-                BIND((COALESCE((COALESCE(?middle__key, COALESCE(IF(isIRI(?middle), REPLACE(STR(?middle), "^.*[#/]", ""), STR(?middle)), "")) = COALESCE(?lower_start__key, COALESCE(IF(isIRI(?lower_start), REPLACE(STR(?lower_start), "^.*[#/]", ""), STR(?lower_start)), ""))), false) && COALESCE((COALESCE(?path_start__key, COALESCE(IF(isIRI(?path_start), REPLACE(STR(?path_start), "^.*[#/]", ""), STR(?path_start)), "")) != COALESCE(?path_end__key, COALESCE(IF(isIRI(?path_end), REPLACE(STR(?path_end), "^.*[#/]", ""), STR(?path_end)), ""))), false)) AS ?_result)
-            }
-        """ ;
-    ] .
-effortless-open-worlds-with-a-rulebook-underneath-shapes:LivesAtPaths_ChainIsOn a sh:NodeShape ;
-    sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:LivesAtPaths ;
-    sh:order 1 ;
-    sh:rule [
-        a sh:SPARQLRule ;
-        rdfs:label "rule_LivesAtPaths_ChainIsOn" ;
-        sh:construct """
-            PREFIX effortless-open-worlds-with-a-rulebook-underneath: <https://example.org/effortless-open-worlds-with-a-rulebook-underneath#>
-            PREFIX erb: <https://effortlessapi.com/ns/erb#>
-            CONSTRUCT {
-                $this effortless-open-worlds-with-a-rulebook-underneath:chainIsOn ?_result .
-            }
-            WHERE {
-    $this a effortless-open-worlds-with-a-rulebook-underneath:LivesAtPaths .
-                OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:reasoning ?j0 . OPTIONAL { ?j0 erb:key ?j2_of . } BIND(COALESCE(?j2_of, STR(?j0)) AS ?j2) ?j1 erb:key ?j2 ; a effortless-open-worlds-with-a-rulebook-underneath:Reasoning . OPTIONAL { ?j1 effortless-open-worlds-with-a-rulebook-underneath:chainIsOn ?j3 . } }
-                BIND(?j3 AS ?_result)
-            }
-        """ ;
-    ] .
-effortless-open-worlds-with-a-rulebook-underneath-shapes:LivesAtPaths_Holds a sh:NodeShape ;
-    sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:LivesAtPaths ;
-    sh:order 24 ;
-    sh:rule [
-        a sh:SPARQLRule ;
-        rdfs:label "rule_LivesAtPaths_Holds" ;
-        sh:construct """
-            PREFIX effortless-open-worlds-with-a-rulebook-underneath: <https://example.org/effortless-open-worlds-with-a-rulebook-underneath#>
-            CONSTRUCT {
-                $this effortless-open-worlds-with-a-rulebook-underneath:holds ?_result .
-            }
-            WHERE {
-    $this a effortless-open-worlds-with-a-rulebook-underneath:LivesAtPaths .
-    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:chainIsOn ?chain_is_on . }
-    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:lowerHolds ?lower_holds . }
-    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:meets ?meets . }
-    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:upperHolds ?upper_holds . }
-                BIND(IF(COALESCE((COALESCE(?meets, false) && COALESCE(?chain_is_on, false) && COALESCE(?upper_holds, false) && COALESCE(?lower_holds, false)), false), true, "") AS ?_result)
-            }
-        """ ;
-    ] .
-effortless-open-worlds-with-a-rulebook-underneath-shapes:LivesAtPaths_LivesAtIsIn a sh:NodeShape ;
-    sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:LivesAtPaths ;
-    sh:order 1 ;
-    sh:rule [
-        a sh:SPARQLRule ;
-        rdfs:label "rule_LivesAtPaths_LivesAtIsIn" ;
-        sh:construct """
-            PREFIX effortless-open-worlds-with-a-rulebook-underneath: <https://example.org/effortless-open-worlds-with-a-rulebook-underneath#>
-            PREFIX erb: <https://effortlessapi.com/ns/erb#>
-            CONSTRUCT {
-                $this effortless-open-worlds-with-a-rulebook-underneath:livesAtIsIn ?_result .
-            }
-            WHERE {
-    $this a effortless-open-worlds-with-a-rulebook-underneath:LivesAtPaths .
-                OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:reasoning ?j0 . OPTIONAL { ?j0 erb:key ?j2_of . } BIND(COALESCE(?j2_of, STR(?j0)) AS ?j2) ?j1 erb:key ?j2 ; a effortless-open-worlds-with-a-rulebook-underneath:Reasoning . OPTIONAL { ?j1 effortless-open-worlds-with-a-rulebook-underneath:livesAtIsIn ?j3 . } }
-                BIND(?j3 AS ?_result)
-            }
-        """ ;
-    ] .
-effortless-open-worlds-with-a-rulebook-underneath-shapes:LivesAtPaths_LivesAtHolds a sh:NodeShape ;
-    sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:LivesAtPaths ;
-    sh:order 25 ;
-    sh:rule [
-        a sh:SPARQLRule ;
-        rdfs:label "rule_LivesAtPaths_LivesAtHolds" ;
-        sh:construct """
-            PREFIX effortless-open-worlds-with-a-rulebook-underneath: <https://example.org/effortless-open-worlds-with-a-rulebook-underneath#>
-            CONSTRUCT {
-                $this effortless-open-worlds-with-a-rulebook-underneath:livesAtHolds ?_result .
-            }
-            WHERE {
-    $this a effortless-open-worlds-with-a-rulebook-underneath:LivesAtPaths .
-    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:holds ?holds . }
-    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:livesAtIsIn ?lives_at_is_in . }
-                BIND(IF(COALESCE((COALESCE(?holds, false) && COALESCE(?lives_at_is_in, false)), false), true, "") AS ?_result)
-            }
-        """ ;
-    ] .
-effortless-open-worlds-with-a-rulebook-underneath-shapes:LivesAtPaths_PathStartLabel a sh:NodeShape ;
-    sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:LivesAtPaths ;
-    sh:order 3 ;
-    sh:rule [
-        a sh:SPARQLRule ;
-        rdfs:label "rule_LivesAtPaths_PathStartLabel" ;
-        sh:construct """
-            PREFIX effortless-open-worlds-with-a-rulebook-underneath: <https://example.org/effortless-open-worlds-with-a-rulebook-underneath#>
-            PREFIX erb: <https://effortlessapi.com/ns/erb#>
-            CONSTRUCT {
-                $this effortless-open-worlds-with-a-rulebook-underneath:pathStartLabel ?_result .
-            }
-            WHERE {
-    $this a effortless-open-worlds-with-a-rulebook-underneath:LivesAtPaths .
-                OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:upper ?j0 . OPTIONAL { ?j0 erb:key ?j2_of . } BIND(COALESCE(?j2_of, STR(?j0)) AS ?j2) ?j1 erb:key ?j2 ; a effortless-open-worlds-with-a-rulebook-underneath:HomeWithLinks . OPTIONAL { ?j1 effortless-open-worlds-with-a-rulebook-underneath:subjectLabel ?j3 . } }
-                BIND(?j3 AS ?_result)
-            }
-        """ ;
-    ] .
-effortless-open-worlds-with-a-rulebook-underneath-shapes:LivesAtPaths_MiddleLabel a sh:NodeShape ;
-    sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:LivesAtPaths ;
-    sh:order 3 ;
-    sh:rule [
-        a sh:SPARQLRule ;
-        rdfs:label "rule_LivesAtPaths_MiddleLabel" ;
-        sh:construct """
-            PREFIX effortless-open-worlds-with-a-rulebook-underneath: <https://example.org/effortless-open-worlds-with-a-rulebook-underneath#>
-            PREFIX erb: <https://effortlessapi.com/ns/erb#>
-            CONSTRUCT {
-                $this effortless-open-worlds-with-a-rulebook-underneath:middleLabel ?_result .
-            }
-            WHERE {
-    $this a effortless-open-worlds-with-a-rulebook-underneath:LivesAtPaths .
-                OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:upper ?j0 . OPTIONAL { ?j0 erb:key ?j2_of . } BIND(COALESCE(?j2_of, STR(?j0)) AS ?j2) ?j1 erb:key ?j2 ; a effortless-open-worlds-with-a-rulebook-underneath:HomeWithLinks . OPTIONAL { ?j1 effortless-open-worlds-with-a-rulebook-underneath:objectLabel ?j3 . } }
-                BIND(?j3 AS ?_result)
-            }
-        """ ;
-    ] .
-effortless-open-worlds-with-a-rulebook-underneath-shapes:LivesAtPaths_PathEndLabel a sh:NodeShape ;
-    sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:LivesAtPaths ;
-    sh:order 3 ;
-    sh:rule [
-        a sh:SPARQLRule ;
-        rdfs:label "rule_LivesAtPaths_PathEndLabel" ;
-        sh:construct """
-            PREFIX effortless-open-worlds-with-a-rulebook-underneath: <https://example.org/effortless-open-worlds-with-a-rulebook-underneath#>
-            PREFIX erb: <https://effortlessapi.com/ns/erb#>
-            CONSTRUCT {
-                $this effortless-open-worlds-with-a-rulebook-underneath:pathEndLabel ?_result .
-            }
-            WHERE {
-    $this a effortless-open-worlds-with-a-rulebook-underneath:LivesAtPaths .
-                OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:lower ?j0 . OPTIONAL { ?j0 erb:key ?j2_of . } BIND(COALESCE(?j2_of, STR(?j0)) AS ?j2) ?j1 erb:key ?j2 ; a effortless-open-worlds-with-a-rulebook-underneath:HasHomeLinks . OPTIONAL { ?j1 effortless-open-worlds-with-a-rulebook-underneath:objectLabel ?j3 . } }
-                BIND(?j3 AS ?_result)
-            }
-        """ ;
-    ] .
-
 # === Rules for ParentHomeLinks ===
 effortless-open-worlds-with-a-rulebook-underneath-shapes:ParentHomeLinks_Name a sh:NodeShape ;
     sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:ParentHomeLinks ;
@@ -5565,7 +5496,7 @@ effortless-open-worlds-with-a-rulebook-underneath-shapes:ParentHomeLinks_Name a 
     $this a effortless-open-worlds-with-a-rulebook-underneath:ParentHomeLinks .
     OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:objectLabel ?object_label . OPTIONAL { ?object_label erb:key ?object_label__key . } }
     OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:subjectLabel ?subject_label . OPTIONAL { ?subject_label erb:key ?subject_label__key . } }
-                BIND(CONCAT(COALESCE(COALESCE(?subject_label__key, IF(isIRI(?subject_label), REPLACE(STR(?subject_label), "^.*[#/]", ""), STR(?subject_label))), ""), " makes their home with their parent ", COALESCE(COALESCE(?object_label__key, IF(isIRI(?object_label), REPLACE(STR(?object_label), "^.*[#/]", ""), STR(?object_label))), "")) AS ?_result)
+                BIND(CONCAT(COALESCE(COALESCE(?subject_label__key, IF(isIRI(?subject_label), REPLACE(STR(?subject_label), "^.*[#/]", ""), STR(?subject_label))), ""), " lives at a parent\'s home ", COALESCE(COALESCE(?object_label__key, IF(isIRI(?object_label), REPLACE(STR(?object_label), "^.*[#/]", ""), STR(?object_label))), "")) AS ?_result)
             }
         """ ;
     ] .
@@ -5609,7 +5540,7 @@ effortless-open-worlds-with-a-rulebook-underneath-shapes:ParentHomeLinks_ParentH
     ] .
 effortless-open-worlds-with-a-rulebook-underneath-shapes:ParentHomeLinks_ParentHomeFromParentHomePathsCount a sh:NodeShape ;
     sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:ParentHomeLinks ;
-    sh:order 18 ;
+    sh:order 21 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_ParentHomeLinks_ParentHomeFromParentHomePathsCount" ;
@@ -5641,7 +5572,7 @@ effortless-open-worlds-with-a-rulebook-underneath-shapes:ParentHomeLinks_ParentH
     ] .
 effortless-open-worlds-with-a-rulebook-underneath-shapes:ParentHomeLinks_ParentHomeHolds a sh:NodeShape ;
     sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:ParentHomeLinks ;
-    sh:order 19 ;
+    sh:order 22 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_ParentHomeLinks_ParentHomeHolds" ;
@@ -5658,21 +5589,21 @@ effortless-open-worlds-with-a-rulebook-underneath-shapes:ParentHomeLinks_ParentH
             }
         """ ;
     ] .
-effortless-open-worlds-with-a-rulebook-underneath-shapes:ParentHomeLinks_HomeWithIsIn a sh:NodeShape ;
+effortless-open-worlds-with-a-rulebook-underneath-shapes:ParentHomeLinks_LivesAtIsIn a sh:NodeShape ;
     sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:ParentHomeLinks ;
     sh:order 1 ;
     sh:rule [
         a sh:SPARQLRule ;
-        rdfs:label "rule_ParentHomeLinks_HomeWithIsIn" ;
+        rdfs:label "rule_ParentHomeLinks_LivesAtIsIn" ;
         sh:construct """
             PREFIX effortless-open-worlds-with-a-rulebook-underneath: <https://example.org/effortless-open-worlds-with-a-rulebook-underneath#>
             PREFIX erb: <https://effortlessapi.com/ns/erb#>
             CONSTRUCT {
-                $this effortless-open-worlds-with-a-rulebook-underneath:homeWithIsIn ?_result .
+                $this effortless-open-worlds-with-a-rulebook-underneath:livesAtIsIn ?_result .
             }
             WHERE {
     $this a effortless-open-worlds-with-a-rulebook-underneath:ParentHomeLinks .
-                OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:reasoning ?j0 . OPTIONAL { ?j0 erb:key ?j2_of . } BIND(COALESCE(?j2_of, STR(?j0)) AS ?j2) ?j1 erb:key ?j2 ; a effortless-open-worlds-with-a-rulebook-underneath:Reasoning . OPTIONAL { ?j1 effortless-open-worlds-with-a-rulebook-underneath:homeWithIsIn ?j3 . } }
+                OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:reasoning ?j0 . OPTIONAL { ?j0 erb:key ?j2_of . } BIND(COALESCE(?j2_of, STR(?j0)) AS ?j2) ?j1 erb:key ?j2 ; a effortless-open-worlds-with-a-rulebook-underneath:Reasoning . OPTIONAL { ?j1 effortless-open-worlds-with-a-rulebook-underneath:livesAtIsIn ?j3 . } }
                 BIND(?j3 AS ?_result)
             }
         """ ;
@@ -5696,33 +5627,33 @@ effortless-open-worlds-with-a-rulebook-underneath-shapes:ParentHomeLinks_Subprop
             }
         """ ;
     ] .
-effortless-open-worlds-with-a-rulebook-underneath-shapes:ParentHomeLinks_HomeWithHolds a sh:NodeShape ;
+effortless-open-worlds-with-a-rulebook-underneath-shapes:ParentHomeLinks_LivesAtHolds a sh:NodeShape ;
     sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:ParentHomeLinks ;
     sh:order 2 ;
     sh:rule [
         a sh:SPARQLRule ;
-        rdfs:label "rule_ParentHomeLinks_HomeWithHolds" ;
+        rdfs:label "rule_ParentHomeLinks_LivesAtHolds" ;
         sh:construct """
             PREFIX effortless-open-worlds-with-a-rulebook-underneath: <https://example.org/effortless-open-worlds-with-a-rulebook-underneath#>
             PREFIX erb: <https://effortlessapi.com/ns/erb#>
             CONSTRUCT {
-                $this effortless-open-worlds-with-a-rulebook-underneath:homeWithHolds ?_result .
+                $this effortless-open-worlds-with-a-rulebook-underneath:livesAtHolds ?_result .
             }
             WHERE {
     $this a effortless-open-worlds-with-a-rulebook-underneath:ParentHomeLinks .
-    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:homeWithIsIn ?home_with_is_in . }
     OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:isStated ?is_stated . }
+    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:livesAtIsIn ?lives_at_is_in . }
     OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:object ?object . OPTIONAL { ?object erb:key ?object__key . } }
     OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:parentHomeIsIn ?parent_home_is_in . }
     OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:subject ?subject . OPTIONAL { ?subject erb:key ?subject__key . } }
     OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:subpropertyIsOn ?subproperty_is_on . }
-                BIND(IF(COALESCE((COALESCE(?is_stated, false) && COALESCE(?home_with_is_in, false) && COALESCE(?parent_home_is_in, false) && COALESCE(?subproperty_is_on, false) && COALESCE((COALESCE(?subject__key, COALESCE(IF(isIRI(?subject), REPLACE(STR(?subject), "^.*[#/]", ""), STR(?subject)), "")) != COALESCE(?object__key, COALESCE(IF(isIRI(?object), REPLACE(STR(?object), "^.*[#/]", ""), STR(?object)), ""))), false)), false), true, "") AS ?_result)
+                BIND(IF(COALESCE((COALESCE(?is_stated, false) && COALESCE(?lives_at_is_in, false) && COALESCE(?parent_home_is_in, false) && COALESCE(?subproperty_is_on, false) && COALESCE((COALESCE(?subject__key, COALESCE(IF(isIRI(?subject), REPLACE(STR(?subject), "^.*[#/]", ""), STR(?subject)), "")) != COALESCE(?object__key, COALESCE(IF(isIRI(?object), REPLACE(STR(?object), "^.*[#/]", ""), STR(?object)), ""))), false)), false), true, "") AS ?_result)
             }
         """ ;
     ] .
 effortless-open-worlds-with-a-rulebook-underneath-shapes:ParentHomeLinks_ParentHomeIsConcluded a sh:NodeShape ;
     sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:ParentHomeLinks ;
-    sh:order 20 ;
+    sh:order 23 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_ParentHomeLinks_ParentHomeIsConcluded" ;
@@ -5798,7 +5729,7 @@ effortless-open-worlds-with-a-rulebook-underneath-shapes:ParentHomeLinks_ParentH
     ] .
 effortless-open-worlds-with-a-rulebook-underneath-shapes:ParentHomeLinks_ConclusionCount a sh:NodeShape ;
     sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:ParentHomeLinks ;
-    sh:order 21 ;
+    sh:order 24 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_ParentHomeLinks_ConclusionCount" ;
@@ -5848,9 +5779,10 @@ effortless-open-worlds-with-a-rulebook-underneath-shapes:ParentHomePaths_Name a 
             }
             WHERE {
     $this a effortless-open-worlds-with-a-rulebook-underneath:ParentHomePaths .
+    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:middleLabel ?middle_label . OPTIONAL { ?middle_label erb:key ?middle_label__key . } }
     OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:pathEndLabel ?path_end_label . OPTIONAL { ?path_end_label erb:key ?path_end_label__key . } }
     OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:pathStartLabel ?path_start_label . OPTIONAL { ?path_start_label erb:key ?path_start_label__key . } }
-                BIND(CONCAT(COALESCE(COALESCE(?path_start_label__key, IF(isIRI(?path_start_label), REPLACE(STR(?path_start_label), "^.*[#/]", ""), STR(?path_start_label))), ""), " makes their home with their parent ", COALESCE(COALESCE(?path_end_label__key, IF(isIRI(?path_end_label), REPLACE(STR(?path_end_label), "^.*[#/]", ""), STR(?path_end_label))), "")) AS ?_result)
+                BIND(CONCAT(COALESCE(COALESCE(?path_start_label__key, IF(isIRI(?path_start_label), REPLACE(STR(?path_start_label), "^.*[#/]", ""), STR(?path_start_label))), ""), " lives at a parent\'s home ", COALESCE(COALESCE(?path_end_label__key, IF(isIRI(?path_end_label), REPLACE(STR(?path_end_label), "^.*[#/]", ""), STR(?path_end_label))), ""), " through ", COALESCE(COALESCE(?middle_label__key, IF(isIRI(?middle_label), REPLACE(STR(?middle_label), "^.*[#/]", ""), STR(?middle_label))), "")) AS ?_result)
             }
         """ ;
     ] .
@@ -5873,6 +5805,44 @@ effortless-open-worlds-with-a-rulebook-underneath-shapes:ParentHomePaths_PathSta
             }
         """ ;
     ] .
+effortless-open-worlds-with-a-rulebook-underneath-shapes:ParentHomePaths_Middle a sh:NodeShape ;
+    sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:ParentHomePaths ;
+    sh:order 1 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_ParentHomePaths_Middle" ;
+        sh:construct """
+            PREFIX effortless-open-worlds-with-a-rulebook-underneath: <https://example.org/effortless-open-worlds-with-a-rulebook-underneath#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
+            CONSTRUCT {
+                $this effortless-open-worlds-with-a-rulebook-underneath:middle ?_result .
+            }
+            WHERE {
+    $this a effortless-open-worlds-with-a-rulebook-underneath:ParentHomePaths .
+                OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:upper ?j0 . OPTIONAL { ?j0 erb:key ?j2_of . } BIND(COALESCE(?j2_of, STR(?j0)) AS ?j2) ?j1 erb:key ?j2 ; a effortless-open-worlds-with-a-rulebook-underneath:IsParentOfLinks . OPTIONAL { ?j1 effortless-open-worlds-with-a-rulebook-underneath:subject ?j3 . } }
+                BIND(?j3 AS ?_result)
+            }
+        """ ;
+    ] .
+effortless-open-worlds-with-a-rulebook-underneath-shapes:ParentHomePaths_LowerStart a sh:NodeShape ;
+    sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:ParentHomePaths ;
+    sh:order 1 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_ParentHomePaths_LowerStart" ;
+        sh:construct """
+            PREFIX effortless-open-worlds-with-a-rulebook-underneath: <https://example.org/effortless-open-worlds-with-a-rulebook-underneath#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
+            CONSTRUCT {
+                $this effortless-open-worlds-with-a-rulebook-underneath:lowerStart ?_result .
+            }
+            WHERE {
+    $this a effortless-open-worlds-with-a-rulebook-underneath:ParentHomePaths .
+                OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:lower ?j0 . OPTIONAL { ?j0 erb:key ?j2_of . } BIND(COALESCE(?j2_of, STR(?j0)) AS ?j2) ?j1 erb:key ?j2 ; a effortless-open-worlds-with-a-rulebook-underneath:KeepsHouseAtLinks . OPTIONAL { ?j1 effortless-open-worlds-with-a-rulebook-underneath:subject ?j3 . } }
+                BIND(?j3 AS ?_result)
+            }
+        """ ;
+    ] .
 effortless-open-worlds-with-a-rulebook-underneath-shapes:ParentHomePaths_PathEnd a sh:NodeShape ;
     sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:ParentHomePaths ;
     sh:order 1 ;
@@ -5887,7 +5857,7 @@ effortless-open-worlds-with-a-rulebook-underneath-shapes:ParentHomePaths_PathEnd
             }
             WHERE {
     $this a effortless-open-worlds-with-a-rulebook-underneath:ParentHomePaths .
-                OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:upper ?j0 . OPTIONAL { ?j0 erb:key ?j2_of . } BIND(COALESCE(?j2_of, STR(?j0)) AS ?j2) ?j1 erb:key ?j2 ; a effortless-open-worlds-with-a-rulebook-underneath:IsParentOfLinks . OPTIONAL { ?j1 effortless-open-worlds-with-a-rulebook-underneath:subject ?j3 . } }
+                OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:lower ?j0 . OPTIONAL { ?j0 erb:key ?j2_of . } BIND(COALESCE(?j2_of, STR(?j0)) AS ?j2) ?j1 erb:key ?j2 ; a effortless-open-worlds-with-a-rulebook-underneath:KeepsHouseAtLinks . OPTIONAL { ?j1 effortless-open-worlds-with-a-rulebook-underneath:object ?j3 . } }
                 BIND(?j3 AS ?_result)
             }
         """ ;
@@ -5911,6 +5881,25 @@ effortless-open-worlds-with-a-rulebook-underneath-shapes:ParentHomePaths_UpperHo
             }
         """ ;
     ] .
+effortless-open-worlds-with-a-rulebook-underneath-shapes:ParentHomePaths_LowerHolds a sh:NodeShape ;
+    sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:ParentHomePaths ;
+    sh:order 18 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_ParentHomePaths_LowerHolds" ;
+        sh:construct """
+            PREFIX effortless-open-worlds-with-a-rulebook-underneath: <https://example.org/effortless-open-worlds-with-a-rulebook-underneath#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
+            CONSTRUCT {
+                $this effortless-open-worlds-with-a-rulebook-underneath:lowerHolds ?_result .
+            }
+            WHERE {
+    $this a effortless-open-worlds-with-a-rulebook-underneath:ParentHomePaths .
+                OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:lower ?j0 . OPTIONAL { ?j0 erb:key ?j2_of . } BIND(COALESCE(?j2_of, STR(?j0)) AS ?j2) ?j1 erb:key ?j2 ; a effortless-open-worlds-with-a-rulebook-underneath:KeepsHouseAtLinks . OPTIONAL { ?j1 effortless-open-worlds-with-a-rulebook-underneath:keepsHouseAtHolds ?j3 . } }
+                BIND(?j3 AS ?_result)
+            }
+        """ ;
+    ] .
 effortless-open-worlds-with-a-rulebook-underneath-shapes:ParentHomePaths_Meets a sh:NodeShape ;
     sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:ParentHomePaths ;
     sh:order 2 ;
@@ -5925,9 +5914,11 @@ effortless-open-worlds-with-a-rulebook-underneath-shapes:ParentHomePaths_Meets a
             }
             WHERE {
     $this a effortless-open-worlds-with-a-rulebook-underneath:ParentHomePaths .
+    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:lowerStart ?lower_start . OPTIONAL { ?lower_start erb:key ?lower_start__key . } }
+    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:middle ?middle . OPTIONAL { ?middle erb:key ?middle__key . } }
     OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:pathEnd ?path_end . OPTIONAL { ?path_end erb:key ?path_end__key . } }
     OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:pathStart ?path_start . OPTIONAL { ?path_start erb:key ?path_start__key . } }
-                BIND((COALESCE(?path_start__key, COALESCE(IF(isIRI(?path_start), REPLACE(STR(?path_start), "^.*[#/]", ""), STR(?path_start)), "")) != COALESCE(?path_end__key, COALESCE(IF(isIRI(?path_end), REPLACE(STR(?path_end), "^.*[#/]", ""), STR(?path_end)), ""))) AS ?_result)
+                BIND((COALESCE((COALESCE(?middle__key, COALESCE(IF(isIRI(?middle), REPLACE(STR(?middle), "^.*[#/]", ""), STR(?middle)), "")) = COALESCE(?lower_start__key, COALESCE(IF(isIRI(?lower_start), REPLACE(STR(?lower_start), "^.*[#/]", ""), STR(?lower_start)), ""))), false) && COALESCE((COALESCE(?path_start__key, COALESCE(IF(isIRI(?path_start), REPLACE(STR(?path_start), "^.*[#/]", ""), STR(?path_start)), "")) != COALESCE(?path_end__key, COALESCE(IF(isIRI(?path_end), REPLACE(STR(?path_end), "^.*[#/]", ""), STR(?path_end)), ""))), false)) AS ?_result)
             }
         """ ;
     ] .
@@ -5971,7 +5962,7 @@ effortless-open-worlds-with-a-rulebook-underneath-shapes:ParentHomePaths_StartIs
     ] .
 effortless-open-worlds-with-a-rulebook-underneath-shapes:ParentHomePaths_Holds a sh:NodeShape ;
     sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:ParentHomePaths ;
-    sh:order 16 ;
+    sh:order 19 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_ParentHomePaths_Holds" ;
@@ -5983,10 +5974,11 @@ effortless-open-worlds-with-a-rulebook-underneath-shapes:ParentHomePaths_Holds a
             WHERE {
     $this a effortless-open-worlds-with-a-rulebook-underneath:ParentHomePaths .
     OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:chainIsOn ?chain_is_on . }
+    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:lowerHolds ?lower_holds . }
     OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:meets ?meets . }
     OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:startIsChildAtHome ?start_is_child_at_home . }
     OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:upperHolds ?upper_holds . }
-                BIND(IF(COALESCE((COALESCE(?meets, false) && COALESCE(?chain_is_on, false) && COALESCE(?upper_holds, false) && COALESCE(?start_is_child_at_home, false)), false), true, "") AS ?_result)
+                BIND(IF(COALESCE((COALESCE(?meets, false) && COALESCE(?chain_is_on, false) && COALESCE(?upper_holds, false) && COALESCE(?lower_holds, false) && COALESCE(?start_is_child_at_home, false)), false), true, "") AS ?_result)
             }
         """ ;
     ] .
@@ -6011,7 +6003,7 @@ effortless-open-worlds-with-a-rulebook-underneath-shapes:ParentHomePaths_ParentH
     ] .
 effortless-open-worlds-with-a-rulebook-underneath-shapes:ParentHomePaths_ParentHomeHolds a sh:NodeShape ;
     sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:ParentHomePaths ;
-    sh:order 17 ;
+    sh:order 20 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_ParentHomePaths_ParentHomeHolds" ;
@@ -6028,21 +6020,21 @@ effortless-open-worlds-with-a-rulebook-underneath-shapes:ParentHomePaths_ParentH
             }
         """ ;
     ] .
-effortless-open-worlds-with-a-rulebook-underneath-shapes:ParentHomePaths_HomeWithIsIn a sh:NodeShape ;
+effortless-open-worlds-with-a-rulebook-underneath-shapes:ParentHomePaths_LivesAtIsIn a sh:NodeShape ;
     sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:ParentHomePaths ;
     sh:order 1 ;
     sh:rule [
         a sh:SPARQLRule ;
-        rdfs:label "rule_ParentHomePaths_HomeWithIsIn" ;
+        rdfs:label "rule_ParentHomePaths_LivesAtIsIn" ;
         sh:construct """
             PREFIX effortless-open-worlds-with-a-rulebook-underneath: <https://example.org/effortless-open-worlds-with-a-rulebook-underneath#>
             PREFIX erb: <https://effortlessapi.com/ns/erb#>
             CONSTRUCT {
-                $this effortless-open-worlds-with-a-rulebook-underneath:homeWithIsIn ?_result .
+                $this effortless-open-worlds-with-a-rulebook-underneath:livesAtIsIn ?_result .
             }
             WHERE {
     $this a effortless-open-worlds-with-a-rulebook-underneath:ParentHomePaths .
-                OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:reasoning ?j0 . OPTIONAL { ?j0 erb:key ?j2_of . } BIND(COALESCE(?j2_of, STR(?j0)) AS ?j2) ?j1 erb:key ?j2 ; a effortless-open-worlds-with-a-rulebook-underneath:Reasoning . OPTIONAL { ?j1 effortless-open-worlds-with-a-rulebook-underneath:homeWithIsIn ?j3 . } }
+                OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:reasoning ?j0 . OPTIONAL { ?j0 erb:key ?j2_of . } BIND(COALESCE(?j2_of, STR(?j0)) AS ?j2) ?j1 erb:key ?j2 ; a effortless-open-worlds-with-a-rulebook-underneath:Reasoning . OPTIONAL { ?j1 effortless-open-worlds-with-a-rulebook-underneath:livesAtIsIn ?j3 . } }
                 BIND(?j3 AS ?_result)
             }
         """ ;
@@ -6066,27 +6058,27 @@ effortless-open-worlds-with-a-rulebook-underneath-shapes:ParentHomePaths_Subprop
             }
         """ ;
     ] .
-effortless-open-worlds-with-a-rulebook-underneath-shapes:ParentHomePaths_HomeWithHolds a sh:NodeShape ;
+effortless-open-worlds-with-a-rulebook-underneath-shapes:ParentHomePaths_LivesAtHolds a sh:NodeShape ;
     sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:ParentHomePaths ;
-    sh:order 17 ;
+    sh:order 20 ;
     sh:rule [
         a sh:SPARQLRule ;
-        rdfs:label "rule_ParentHomePaths_HomeWithHolds" ;
+        rdfs:label "rule_ParentHomePaths_LivesAtHolds" ;
         sh:construct """
             PREFIX effortless-open-worlds-with-a-rulebook-underneath: <https://example.org/effortless-open-worlds-with-a-rulebook-underneath#>
             PREFIX erb: <https://effortlessapi.com/ns/erb#>
             CONSTRUCT {
-                $this effortless-open-worlds-with-a-rulebook-underneath:homeWithHolds ?_result .
+                $this effortless-open-worlds-with-a-rulebook-underneath:livesAtHolds ?_result .
             }
             WHERE {
     $this a effortless-open-worlds-with-a-rulebook-underneath:ParentHomePaths .
     OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:holds ?holds . }
-    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:homeWithIsIn ?home_with_is_in . }
+    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:livesAtIsIn ?lives_at_is_in . }
     OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:parentHomeIsIn ?parent_home_is_in . }
     OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:pathEnd ?path_end . OPTIONAL { ?path_end erb:key ?path_end__key . } }
     OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:pathStart ?path_start . OPTIONAL { ?path_start erb:key ?path_start__key . } }
     OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:subpropertyIsOn ?subproperty_is_on . }
-                BIND(IF(COALESCE((COALESCE(?holds, false) && COALESCE(?home_with_is_in, false) && COALESCE(?parent_home_is_in, false) && COALESCE(?subproperty_is_on, false) && COALESCE((COALESCE(?path_start__key, COALESCE(IF(isIRI(?path_start), REPLACE(STR(?path_start), "^.*[#/]", ""), STR(?path_start)), "")) != COALESCE(?path_end__key, COALESCE(IF(isIRI(?path_end), REPLACE(STR(?path_end), "^.*[#/]", ""), STR(?path_end)), ""))), false)), false), true, "") AS ?_result)
+                BIND(IF(COALESCE((COALESCE(?holds, false) && COALESCE(?lives_at_is_in, false) && COALESCE(?parent_home_is_in, false) && COALESCE(?subproperty_is_on, false) && COALESCE((COALESCE(?path_start__key, COALESCE(IF(isIRI(?path_start), REPLACE(STR(?path_start), "^.*[#/]", ""), STR(?path_start)), "")) != COALESCE(?path_end__key, COALESCE(IF(isIRI(?path_end), REPLACE(STR(?path_end), "^.*[#/]", ""), STR(?path_end)), ""))), false)), false), true, "") AS ?_result)
             }
         """ ;
     ] .
@@ -6109,6 +6101,25 @@ effortless-open-worlds-with-a-rulebook-underneath-shapes:ParentHomePaths_PathSta
             }
         """ ;
     ] .
+effortless-open-worlds-with-a-rulebook-underneath-shapes:ParentHomePaths_MiddleLabel a sh:NodeShape ;
+    sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:ParentHomePaths ;
+    sh:order 3 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_ParentHomePaths_MiddleLabel" ;
+        sh:construct """
+            PREFIX effortless-open-worlds-with-a-rulebook-underneath: <https://example.org/effortless-open-worlds-with-a-rulebook-underneath#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
+            CONSTRUCT {
+                $this effortless-open-worlds-with-a-rulebook-underneath:middleLabel ?_result .
+            }
+            WHERE {
+    $this a effortless-open-worlds-with-a-rulebook-underneath:ParentHomePaths .
+                OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:upper ?j0 . OPTIONAL { ?j0 erb:key ?j2_of . } BIND(COALESCE(?j2_of, STR(?j0)) AS ?j2) ?j1 erb:key ?j2 ; a effortless-open-worlds-with-a-rulebook-underneath:IsParentOfLinks . OPTIONAL { ?j1 effortless-open-worlds-with-a-rulebook-underneath:subjectLabel ?j3 . } }
+                BIND(?j3 AS ?_result)
+            }
+        """ ;
+    ] .
 effortless-open-worlds-with-a-rulebook-underneath-shapes:ParentHomePaths_PathEndLabel a sh:NodeShape ;
     sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:ParentHomePaths ;
     sh:order 3 ;
@@ -6123,7 +6134,7 @@ effortless-open-worlds-with-a-rulebook-underneath-shapes:ParentHomePaths_PathEnd
             }
             WHERE {
     $this a effortless-open-worlds-with-a-rulebook-underneath:ParentHomePaths .
-                OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:upper ?j0 . OPTIONAL { ?j0 erb:key ?j2_of . } BIND(COALESCE(?j2_of, STR(?j0)) AS ?j2) ?j1 erb:key ?j2 ; a effortless-open-worlds-with-a-rulebook-underneath:IsParentOfLinks . OPTIONAL { ?j1 effortless-open-worlds-with-a-rulebook-underneath:subjectLabel ?j3 . } }
+                OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:lower ?j0 . OPTIONAL { ?j0 erb:key ?j2_of . } BIND(COALESCE(?j2_of, STR(?j0)) AS ?j2) ?j1 erb:key ?j2 ; a effortless-open-worlds-with-a-rulebook-underneath:KeepsHouseAtLinks . OPTIONAL { ?j1 effortless-open-worlds-with-a-rulebook-underneath:objectLabel ?j3 . } }
                 BIND(?j3 AS ?_result)
             }
         """ ;
@@ -6441,67 +6452,9 @@ effortless-open-worlds-with-a-rulebook-underneath-shapes:Reasoning_HasHomeLinksS
             }
         """ ;
     ] .
-effortless-open-worlds-with-a-rulebook-underneath-shapes:Reasoning_HomeWithLinksConclusionCount a sh:NodeShape ;
-    sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:Reasoning ;
-    sh:order 25 ;
-    sh:rule [
-        a sh:SPARQLRule ;
-        rdfs:label "rule_Reasoning_HomeWithLinksConclusionCount" ;
-        sh:construct """
-            PREFIX effortless-open-worlds-with-a-rulebook-underneath: <https://example.org/effortless-open-worlds-with-a-rulebook-underneath#>
-            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
-            CONSTRUCT {
-                $this effortless-open-worlds-with-a-rulebook-underneath:homeWithLinksConclusionCount ?_result .
-            }
-            WHERE {
-    $this a effortless-open-worlds-with-a-rulebook-underneath:Reasoning .
-                OPTIONAL {
-                    SELECT $this (SUM(?cval) AS ?_agg1) WHERE {
-                        SELECT $this ?child (MAX(?sumval) AS ?cval) WHERE {
-                        $this a effortless-open-worlds-with-a-rulebook-underneath:Reasoning .
-                    ?child a effortless-open-worlds-with-a-rulebook-underneath:HomeWithLinks .
-                    ?child effortless-open-worlds-with-a-rulebook-underneath:reasoning $this .
-                    OPTIONAL { ?child effortless-open-worlds-with-a-rulebook-underneath:conclusionCount ?sumraw . }
-                    BIND(IF(BOUND(?sumraw), xsd:double(STR(?sumraw)), 0.0) AS ?sumval)
-                        } GROUP BY $this ?child
-                    } GROUP BY $this
-                }
-                BIND(COALESCE(?_agg1, 0) AS ?_result)
-            }
-        """ ;
-    ] .
-effortless-open-worlds-with-a-rulebook-underneath-shapes:Reasoning_HomeWithLinksStatedCount a sh:NodeShape ;
-    sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:Reasoning ;
-    sh:order 4 ;
-    sh:rule [
-        a sh:SPARQLRule ;
-        rdfs:label "rule_Reasoning_HomeWithLinksStatedCount" ;
-        sh:construct """
-            PREFIX effortless-open-worlds-with-a-rulebook-underneath: <https://example.org/effortless-open-worlds-with-a-rulebook-underneath#>
-            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
-            CONSTRUCT {
-                $this effortless-open-worlds-with-a-rulebook-underneath:homeWithLinksStatedCount ?_result .
-            }
-            WHERE {
-    $this a effortless-open-worlds-with-a-rulebook-underneath:Reasoning .
-                OPTIONAL {
-                    SELECT $this (SUM(?cval) AS ?_agg1) WHERE {
-                        SELECT $this ?child (MAX(?sumval) AS ?cval) WHERE {
-                        $this a effortless-open-worlds-with-a-rulebook-underneath:Reasoning .
-                    ?child a effortless-open-worlds-with-a-rulebook-underneath:HomeWithLinks .
-                    ?child effortless-open-worlds-with-a-rulebook-underneath:reasoning $this .
-                    OPTIONAL { ?child effortless-open-worlds-with-a-rulebook-underneath:statedCount ?sumraw . }
-                    BIND(IF(BOUND(?sumraw), xsd:double(STR(?sumraw)), 0.0) AS ?sumval)
-                        } GROUP BY $this ?child
-                    } GROUP BY $this
-                }
-                BIND(COALESCE(?_agg1, 0) AS ?_result)
-            }
-        """ ;
-    ] .
 effortless-open-worlds-with-a-rulebook-underneath-shapes:Reasoning_IndividualsConclusionCount a sh:NodeShape ;
     sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:Reasoning ;
-    sh:order 33 ;
+    sh:order 28 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Reasoning_IndividualsConclusionCount" ;
@@ -6530,7 +6483,7 @@ effortless-open-worlds-with-a-rulebook-underneath-shapes:Reasoning_IndividualsCo
     ] .
 effortless-open-worlds-with-a-rulebook-underneath-shapes:Reasoning_IndividualsContradictionCount a sh:NodeShape ;
     sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:Reasoning ;
-    sh:order 33 ;
+    sh:order 28 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Reasoning_IndividualsContradictionCount" ;
@@ -7021,9 +6974,67 @@ effortless-open-worlds-with-a-rulebook-underneath-shapes:Reasoning_IsSpouseOfLin
             }
         """ ;
     ] .
+effortless-open-worlds-with-a-rulebook-underneath-shapes:Reasoning_KeepsHouseAtLinksConclusionCount a sh:NodeShape ;
+    sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:Reasoning ;
+    sh:order 20 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Reasoning_KeepsHouseAtLinksConclusionCount" ;
+        sh:construct """
+            PREFIX effortless-open-worlds-with-a-rulebook-underneath: <https://example.org/effortless-open-worlds-with-a-rulebook-underneath#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-open-worlds-with-a-rulebook-underneath:keepsHouseAtLinksConclusionCount ?_result .
+            }
+            WHERE {
+    $this a effortless-open-worlds-with-a-rulebook-underneath:Reasoning .
+                OPTIONAL {
+                    SELECT $this (SUM(?cval) AS ?_agg1) WHERE {
+                        SELECT $this ?child (MAX(?sumval) AS ?cval) WHERE {
+                        $this a effortless-open-worlds-with-a-rulebook-underneath:Reasoning .
+                    ?child a effortless-open-worlds-with-a-rulebook-underneath:KeepsHouseAtLinks .
+                    ?child effortless-open-worlds-with-a-rulebook-underneath:reasoning $this .
+                    OPTIONAL { ?child effortless-open-worlds-with-a-rulebook-underneath:conclusionCount ?sumraw . }
+                    BIND(IF(BOUND(?sumraw), xsd:double(STR(?sumraw)), 0.0) AS ?sumval)
+                        } GROUP BY $this ?child
+                    } GROUP BY $this
+                }
+                BIND(COALESCE(?_agg1, 0) AS ?_result)
+            }
+        """ ;
+    ] .
+effortless-open-worlds-with-a-rulebook-underneath-shapes:Reasoning_KeepsHouseAtLinksStatedCount a sh:NodeShape ;
+    sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:Reasoning ;
+    sh:order 4 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Reasoning_KeepsHouseAtLinksStatedCount" ;
+        sh:construct """
+            PREFIX effortless-open-worlds-with-a-rulebook-underneath: <https://example.org/effortless-open-worlds-with-a-rulebook-underneath#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-open-worlds-with-a-rulebook-underneath:keepsHouseAtLinksStatedCount ?_result .
+            }
+            WHERE {
+    $this a effortless-open-worlds-with-a-rulebook-underneath:Reasoning .
+                OPTIONAL {
+                    SELECT $this (SUM(?cval) AS ?_agg1) WHERE {
+                        SELECT $this ?child (MAX(?sumval) AS ?cval) WHERE {
+                        $this a effortless-open-worlds-with-a-rulebook-underneath:Reasoning .
+                    ?child a effortless-open-worlds-with-a-rulebook-underneath:KeepsHouseAtLinks .
+                    ?child effortless-open-worlds-with-a-rulebook-underneath:reasoning $this .
+                    OPTIONAL { ?child effortless-open-worlds-with-a-rulebook-underneath:statedCount ?sumraw . }
+                    BIND(IF(BOUND(?sumraw), xsd:double(STR(?sumraw)), 0.0) AS ?sumval)
+                        } GROUP BY $this ?child
+                    } GROUP BY $this
+                }
+                BIND(COALESCE(?_agg1, 0) AS ?_result)
+            }
+        """ ;
+    ] .
 effortless-open-worlds-with-a-rulebook-underneath-shapes:Reasoning_LivesAtLinksConclusionCount a sh:NodeShape ;
     sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:Reasoning ;
-    sh:order 30 ;
+    sh:order 25 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Reasoning_LivesAtLinksConclusionCount" ;
@@ -7081,7 +7092,7 @@ effortless-open-worlds-with-a-rulebook-underneath-shapes:Reasoning_LivesAtLinksS
     ] .
 effortless-open-worlds-with-a-rulebook-underneath-shapes:Reasoning_ParentHomeLinksConclusionCount a sh:NodeShape ;
     sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:Reasoning ;
-    sh:order 22 ;
+    sh:order 25 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Reasoning_ParentHomeLinksConclusionCount" ;
@@ -7560,7 +7571,7 @@ effortless-open-worlds-with-a-rulebook-underneath-shapes:Reasoning_HasNoHomeStat
     ] .
 effortless-open-worlds-with-a-rulebook-underneath-shapes:Reasoning_HouseMemberCount a sh:NodeShape ;
     sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:Reasoning ;
-    sh:order 31 ;
+    sh:order 26 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Reasoning_HouseMemberCount" ;
@@ -7762,7 +7773,6 @@ effortless-open-worlds-with-a-rulebook-underneath-shapes:Reasoning_CountOfStated
     $this a effortless-open-worlds-with-a-rulebook-underneath:Reasoning .
     OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:attendsLinksStatedCount ?attends_links_stated_count . }
     OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:hasHomeLinksStatedCount ?has_home_links_stated_count . }
-    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:homeWithLinksStatedCount ?home_with_links_stated_count . }
     OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:individualsStatedCount ?individuals_stated_count . }
     OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:isAncestorOfLinksStatedCount ?is_ancestor_of_links_stated_count . }
     OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:isClassmateOfLinksStatedCount ?is_classmate_of_links_stated_count . }
@@ -7771,19 +7781,20 @@ effortless-open-worlds-with-a-rulebook-underneath-shapes:Reasoning_CountOfStated
     OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:isParentOfLinksStatedCount ?is_parent_of_links_stated_count . }
     OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:isSiblingOfLinksStatedCount ?is_sibling_of_links_stated_count . }
     OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:isSpouseOfLinksStatedCount ?is_spouse_of_links_stated_count . }
+    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:keepsHouseAtLinksStatedCount ?keeps_house_at_links_stated_count . }
     OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:livesAtLinksStatedCount ?lives_at_links_stated_count . }
     OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:parentHomeLinksStatedCount ?parent_home_links_stated_count . }
     OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:playsAtLinksStatedCount ?plays_at_links_stated_count . }
     OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:spouseHomeLinksStatedCount ?spouse_home_links_stated_count . }
     OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:teachesAtLinksStatedCount ?teaches_at_links_stated_count . }
     OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:teachesLinksStatedCount ?teaches_links_stated_count . }
-                BIND(ROUND(((((((((((((((((COALESCE(?attends_links_stated_count, 0) + COALESCE(?has_home_links_stated_count, 0)) + COALESCE(?home_with_links_stated_count, 0)) + COALESCE(?individuals_stated_count, 0)) + COALESCE(?is_ancestor_of_links_stated_count, 0)) + COALESCE(?is_classmate_of_links_stated_count, 0)) + COALESCE(?is_friend_of_links_stated_count, 0)) + COALESCE(?is_grandparent_of_links_stated_count, 0)) + COALESCE(?is_parent_of_links_stated_count, 0)) + COALESCE(?is_sibling_of_links_stated_count, 0)) + COALESCE(?is_spouse_of_links_stated_count, 0)) + COALESCE(?lives_at_links_stated_count, 0)) + COALESCE(?parent_home_links_stated_count, 0)) + COALESCE(?plays_at_links_stated_count, 0)) + COALESCE(?spouse_home_links_stated_count, 0)) + COALESCE(?teaches_at_links_stated_count, 0)) + COALESCE(?teaches_links_stated_count, 0))) AS ?_result)
+                BIND(ROUND(((((((((((((((((COALESCE(?attends_links_stated_count, 0) + COALESCE(?has_home_links_stated_count, 0)) + COALESCE(?individuals_stated_count, 0)) + COALESCE(?is_ancestor_of_links_stated_count, 0)) + COALESCE(?is_classmate_of_links_stated_count, 0)) + COALESCE(?is_friend_of_links_stated_count, 0)) + COALESCE(?is_grandparent_of_links_stated_count, 0)) + COALESCE(?is_parent_of_links_stated_count, 0)) + COALESCE(?is_sibling_of_links_stated_count, 0)) + COALESCE(?is_spouse_of_links_stated_count, 0)) + COALESCE(?keeps_house_at_links_stated_count, 0)) + COALESCE(?lives_at_links_stated_count, 0)) + COALESCE(?parent_home_links_stated_count, 0)) + COALESCE(?plays_at_links_stated_count, 0)) + COALESCE(?spouse_home_links_stated_count, 0)) + COALESCE(?teaches_at_links_stated_count, 0)) + COALESCE(?teaches_links_stated_count, 0))) AS ?_result)
             }
         """ ;
     ] .
 effortless-open-worlds-with-a-rulebook-underneath-shapes:Reasoning_CountOfConclusions a sh:NodeShape ;
     sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:Reasoning ;
-    sh:order 34 ;
+    sh:order 29 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Reasoning_CountOfConclusions" ;
@@ -7796,7 +7807,6 @@ effortless-open-worlds-with-a-rulebook-underneath-shapes:Reasoning_CountOfConclu
     $this a effortless-open-worlds-with-a-rulebook-underneath:Reasoning .
     OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:attendsLinksConclusionCount ?attends_links_conclusion_count . }
     OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:hasHomeLinksConclusionCount ?has_home_links_conclusion_count . }
-    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:homeWithLinksConclusionCount ?home_with_links_conclusion_count . }
     OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:individualsConclusionCount ?individuals_conclusion_count . }
     OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:isAncestorOfLinksConclusionCount ?is_ancestor_of_links_conclusion_count . }
     OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:isClassmateOfLinksConclusionCount ?is_classmate_of_links_conclusion_count . }
@@ -7805,19 +7815,20 @@ effortless-open-worlds-with-a-rulebook-underneath-shapes:Reasoning_CountOfConclu
     OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:isParentOfLinksConclusionCount ?is_parent_of_links_conclusion_count . }
     OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:isSiblingOfLinksConclusionCount ?is_sibling_of_links_conclusion_count . }
     OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:isSpouseOfLinksConclusionCount ?is_spouse_of_links_conclusion_count . }
+    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:keepsHouseAtLinksConclusionCount ?keeps_house_at_links_conclusion_count . }
     OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:livesAtLinksConclusionCount ?lives_at_links_conclusion_count . }
     OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:parentHomeLinksConclusionCount ?parent_home_links_conclusion_count . }
     OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:playsAtLinksConclusionCount ?plays_at_links_conclusion_count . }
     OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:spouseHomeLinksConclusionCount ?spouse_home_links_conclusion_count . }
     OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:teachesAtLinksConclusionCount ?teaches_at_links_conclusion_count . }
     OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:teachesLinksConclusionCount ?teaches_links_conclusion_count . }
-                BIND(ROUND(((((((((((((((((COALESCE(?attends_links_conclusion_count, 0) + COALESCE(?has_home_links_conclusion_count, 0)) + COALESCE(?home_with_links_conclusion_count, 0)) + COALESCE(?individuals_conclusion_count, 0)) + COALESCE(?is_ancestor_of_links_conclusion_count, 0)) + COALESCE(?is_classmate_of_links_conclusion_count, 0)) + COALESCE(?is_friend_of_links_conclusion_count, 0)) + COALESCE(?is_grandparent_of_links_conclusion_count, 0)) + COALESCE(?is_parent_of_links_conclusion_count, 0)) + COALESCE(?is_sibling_of_links_conclusion_count, 0)) + COALESCE(?is_spouse_of_links_conclusion_count, 0)) + COALESCE(?lives_at_links_conclusion_count, 0)) + COALESCE(?parent_home_links_conclusion_count, 0)) + COALESCE(?plays_at_links_conclusion_count, 0)) + COALESCE(?spouse_home_links_conclusion_count, 0)) + COALESCE(?teaches_at_links_conclusion_count, 0)) + COALESCE(?teaches_links_conclusion_count, 0))) AS ?_result)
+                BIND(ROUND(((((((((((((((((COALESCE(?attends_links_conclusion_count, 0) + COALESCE(?has_home_links_conclusion_count, 0)) + COALESCE(?individuals_conclusion_count, 0)) + COALESCE(?is_ancestor_of_links_conclusion_count, 0)) + COALESCE(?is_classmate_of_links_conclusion_count, 0)) + COALESCE(?is_friend_of_links_conclusion_count, 0)) + COALESCE(?is_grandparent_of_links_conclusion_count, 0)) + COALESCE(?is_parent_of_links_conclusion_count, 0)) + COALESCE(?is_sibling_of_links_conclusion_count, 0)) + COALESCE(?is_spouse_of_links_conclusion_count, 0)) + COALESCE(?keeps_house_at_links_conclusion_count, 0)) + COALESCE(?lives_at_links_conclusion_count, 0)) + COALESCE(?parent_home_links_conclusion_count, 0)) + COALESCE(?plays_at_links_conclusion_count, 0)) + COALESCE(?spouse_home_links_conclusion_count, 0)) + COALESCE(?teaches_at_links_conclusion_count, 0)) + COALESCE(?teaches_links_conclusion_count, 0))) AS ?_result)
             }
         """ ;
     ] .
 effortless-open-worlds-with-a-rulebook-underneath-shapes:Reasoning_CountOfContradictions a sh:NodeShape ;
     sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:Reasoning ;
-    sh:order 34 ;
+    sh:order 29 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Reasoning_CountOfContradictions" ;
@@ -7853,7 +7864,7 @@ effortless-open-worlds-with-a-rulebook-underneath-shapes:Reasoning_CountOfViolat
     ] .
 effortless-open-worlds-with-a-rulebook-underneath-shapes:Reasoning_IsConsistent a sh:NodeShape ;
     sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:Reasoning ;
-    sh:order 35 ;
+    sh:order 30 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Reasoning_IsConsistent" ;
@@ -7888,7 +7899,7 @@ effortless-open-worlds-with-a-rulebook-underneath-shapes:SpouseHomeLinks_Name a 
     $this a effortless-open-worlds-with-a-rulebook-underneath:SpouseHomeLinks .
     OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:objectLabel ?object_label . OPTIONAL { ?object_label erb:key ?object_label__key . } }
     OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:subjectLabel ?subject_label . OPTIONAL { ?subject_label erb:key ?subject_label__key . } }
-                BIND(CONCAT(COALESCE(COALESCE(?subject_label__key, IF(isIRI(?subject_label), REPLACE(STR(?subject_label), "^.*[#/]", ""), STR(?subject_label))), ""), " makes their home with their spouse ", COALESCE(COALESCE(?object_label__key, IF(isIRI(?object_label), REPLACE(STR(?object_label), "^.*[#/]", ""), STR(?object_label))), "")) AS ?_result)
+                BIND(CONCAT(COALESCE(COALESCE(?subject_label__key, IF(isIRI(?subject_label), REPLACE(STR(?subject_label), "^.*[#/]", ""), STR(?subject_label))), ""), " lives at their spouse\'s home ", COALESCE(COALESCE(?object_label__key, IF(isIRI(?object_label), REPLACE(STR(?object_label), "^.*[#/]", ""), STR(?object_label))), "")) AS ?_result)
             }
         """ ;
     ] .
@@ -7981,21 +7992,21 @@ effortless-open-worlds-with-a-rulebook-underneath-shapes:SpouseHomeLinks_SpouseH
             }
         """ ;
     ] .
-effortless-open-worlds-with-a-rulebook-underneath-shapes:SpouseHomeLinks_HomeWithIsIn a sh:NodeShape ;
+effortless-open-worlds-with-a-rulebook-underneath-shapes:SpouseHomeLinks_KeepsHouseAtIsIn a sh:NodeShape ;
     sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:SpouseHomeLinks ;
     sh:order 1 ;
     sh:rule [
         a sh:SPARQLRule ;
-        rdfs:label "rule_SpouseHomeLinks_HomeWithIsIn" ;
+        rdfs:label "rule_SpouseHomeLinks_KeepsHouseAtIsIn" ;
         sh:construct """
             PREFIX effortless-open-worlds-with-a-rulebook-underneath: <https://example.org/effortless-open-worlds-with-a-rulebook-underneath#>
             PREFIX erb: <https://effortlessapi.com/ns/erb#>
             CONSTRUCT {
-                $this effortless-open-worlds-with-a-rulebook-underneath:homeWithIsIn ?_result .
+                $this effortless-open-worlds-with-a-rulebook-underneath:keepsHouseAtIsIn ?_result .
             }
             WHERE {
     $this a effortless-open-worlds-with-a-rulebook-underneath:SpouseHomeLinks .
-                OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:reasoning ?j0 . OPTIONAL { ?j0 erb:key ?j2_of . } BIND(COALESCE(?j2_of, STR(?j0)) AS ?j2) ?j1 erb:key ?j2 ; a effortless-open-worlds-with-a-rulebook-underneath:Reasoning . OPTIONAL { ?j1 effortless-open-worlds-with-a-rulebook-underneath:homeWithIsIn ?j3 . } }
+                OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:reasoning ?j0 . OPTIONAL { ?j0 erb:key ?j2_of . } BIND(COALESCE(?j2_of, STR(?j0)) AS ?j2) ?j1 erb:key ?j2 ; a effortless-open-worlds-with-a-rulebook-underneath:Reasoning . OPTIONAL { ?j1 effortless-open-worlds-with-a-rulebook-underneath:keepsHouseAtIsIn ?j3 . } }
                 BIND(?j3 AS ?_result)
             }
         """ ;
@@ -8019,27 +8030,71 @@ effortless-open-worlds-with-a-rulebook-underneath-shapes:SpouseHomeLinks_Subprop
             }
         """ ;
     ] .
-effortless-open-worlds-with-a-rulebook-underneath-shapes:SpouseHomeLinks_HomeWithHolds a sh:NodeShape ;
+effortless-open-worlds-with-a-rulebook-underneath-shapes:SpouseHomeLinks_KeepsHouseAtHolds a sh:NodeShape ;
     sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:SpouseHomeLinks ;
     sh:order 2 ;
     sh:rule [
         a sh:SPARQLRule ;
-        rdfs:label "rule_SpouseHomeLinks_HomeWithHolds" ;
+        rdfs:label "rule_SpouseHomeLinks_KeepsHouseAtHolds" ;
         sh:construct """
             PREFIX effortless-open-worlds-with-a-rulebook-underneath: <https://example.org/effortless-open-worlds-with-a-rulebook-underneath#>
             PREFIX erb: <https://effortlessapi.com/ns/erb#>
             CONSTRUCT {
-                $this effortless-open-worlds-with-a-rulebook-underneath:homeWithHolds ?_result .
+                $this effortless-open-worlds-with-a-rulebook-underneath:keepsHouseAtHolds ?_result .
             }
             WHERE {
     $this a effortless-open-worlds-with-a-rulebook-underneath:SpouseHomeLinks .
-    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:homeWithIsIn ?home_with_is_in . }
     OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:isStated ?is_stated . }
+    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:keepsHouseAtIsIn ?keeps_house_at_is_in . }
     OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:object ?object . OPTIONAL { ?object erb:key ?object__key . } }
     OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:spouseHomeIsIn ?spouse_home_is_in . }
     OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:subject ?subject . OPTIONAL { ?subject erb:key ?subject__key . } }
     OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:subpropertyIsOn ?subproperty_is_on . }
-                BIND(IF(COALESCE((COALESCE(?is_stated, false) && COALESCE(?home_with_is_in, false) && COALESCE(?spouse_home_is_in, false) && COALESCE(?subproperty_is_on, false) && COALESCE((COALESCE(?subject__key, COALESCE(IF(isIRI(?subject), REPLACE(STR(?subject), "^.*[#/]", ""), STR(?subject)), "")) != COALESCE(?object__key, COALESCE(IF(isIRI(?object), REPLACE(STR(?object), "^.*[#/]", ""), STR(?object)), ""))), false)), false), true, "") AS ?_result)
+                BIND(IF(COALESCE((COALESCE(?is_stated, false) && COALESCE(?keeps_house_at_is_in, false) && COALESCE(?spouse_home_is_in, false) && COALESCE(?subproperty_is_on, false) && COALESCE((COALESCE(?subject__key, COALESCE(IF(isIRI(?subject), REPLACE(STR(?subject), "^.*[#/]", ""), STR(?subject)), "")) != COALESCE(?object__key, COALESCE(IF(isIRI(?object), REPLACE(STR(?object), "^.*[#/]", ""), STR(?object)), ""))), false)), false), true, "") AS ?_result)
+            }
+        """ ;
+    ] .
+effortless-open-worlds-with-a-rulebook-underneath-shapes:SpouseHomeLinks_LivesAtIsIn a sh:NodeShape ;
+    sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:SpouseHomeLinks ;
+    sh:order 1 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_SpouseHomeLinks_LivesAtIsIn" ;
+        sh:construct """
+            PREFIX effortless-open-worlds-with-a-rulebook-underneath: <https://example.org/effortless-open-worlds-with-a-rulebook-underneath#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
+            CONSTRUCT {
+                $this effortless-open-worlds-with-a-rulebook-underneath:livesAtIsIn ?_result .
+            }
+            WHERE {
+    $this a effortless-open-worlds-with-a-rulebook-underneath:SpouseHomeLinks .
+                OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:reasoning ?j0 . OPTIONAL { ?j0 erb:key ?j2_of . } BIND(COALESCE(?j2_of, STR(?j0)) AS ?j2) ?j1 erb:key ?j2 ; a effortless-open-worlds-with-a-rulebook-underneath:Reasoning . OPTIONAL { ?j1 effortless-open-worlds-with-a-rulebook-underneath:livesAtIsIn ?j3 . } }
+                BIND(?j3 AS ?_result)
+            }
+        """ ;
+    ] .
+effortless-open-worlds-with-a-rulebook-underneath-shapes:SpouseHomeLinks_LivesAtHolds a sh:NodeShape ;
+    sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:SpouseHomeLinks ;
+    sh:order 2 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_SpouseHomeLinks_LivesAtHolds" ;
+        sh:construct """
+            PREFIX effortless-open-worlds-with-a-rulebook-underneath: <https://example.org/effortless-open-worlds-with-a-rulebook-underneath#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
+            CONSTRUCT {
+                $this effortless-open-worlds-with-a-rulebook-underneath:livesAtHolds ?_result .
+            }
+            WHERE {
+    $this a effortless-open-worlds-with-a-rulebook-underneath:SpouseHomeLinks .
+    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:isStated ?is_stated . }
+    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:keepsHouseAtIsIn ?keeps_house_at_is_in . }
+    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:livesAtIsIn ?lives_at_is_in . }
+    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:object ?object . OPTIONAL { ?object erb:key ?object__key . } }
+    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:spouseHomeIsIn ?spouse_home_is_in . }
+    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:subject ?subject . OPTIONAL { ?subject erb:key ?subject__key . } }
+    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:subpropertyIsOn ?subproperty_is_on . }
+                BIND(IF(COALESCE((COALESCE(?is_stated, false) && COALESCE(?keeps_house_at_is_in, false) && COALESCE(?lives_at_is_in, false) && COALESCE(?spouse_home_is_in, false) && COALESCE(?subproperty_is_on, false) && COALESCE((COALESCE(?subject__key, COALESCE(IF(isIRI(?subject), REPLACE(STR(?subject), "^.*[#/]", ""), STR(?subject)), "")) != COALESCE(?object__key, COALESCE(IF(isIRI(?object), REPLACE(STR(?object), "^.*[#/]", ""), STR(?object)), ""))), false)), false), true, "") AS ?_result)
             }
         """ ;
     ] .
@@ -8171,9 +8226,10 @@ effortless-open-worlds-with-a-rulebook-underneath-shapes:SpouseHomePaths_Name a 
             }
             WHERE {
     $this a effortless-open-worlds-with-a-rulebook-underneath:SpouseHomePaths .
+    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:middleLabel ?middle_label . OPTIONAL { ?middle_label erb:key ?middle_label__key . } }
     OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:pathEndLabel ?path_end_label . OPTIONAL { ?path_end_label erb:key ?path_end_label__key . } }
     OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:pathStartLabel ?path_start_label . OPTIONAL { ?path_start_label erb:key ?path_start_label__key . } }
-                BIND(CONCAT(COALESCE(COALESCE(?path_start_label__key, IF(isIRI(?path_start_label), REPLACE(STR(?path_start_label), "^.*[#/]", ""), STR(?path_start_label))), ""), " makes their home with their spouse ", COALESCE(COALESCE(?path_end_label__key, IF(isIRI(?path_end_label), REPLACE(STR(?path_end_label), "^.*[#/]", ""), STR(?path_end_label))), "")) AS ?_result)
+                BIND(CONCAT(COALESCE(COALESCE(?path_start_label__key, IF(isIRI(?path_start_label), REPLACE(STR(?path_start_label), "^.*[#/]", ""), STR(?path_start_label))), ""), " lives at their spouse\'s home ", COALESCE(COALESCE(?path_end_label__key, IF(isIRI(?path_end_label), REPLACE(STR(?path_end_label), "^.*[#/]", ""), STR(?path_end_label))), ""), " through ", COALESCE(COALESCE(?middle_label__key, IF(isIRI(?middle_label), REPLACE(STR(?middle_label), "^.*[#/]", ""), STR(?middle_label))), "")) AS ?_result)
             }
         """ ;
     ] .
@@ -8196,6 +8252,44 @@ effortless-open-worlds-with-a-rulebook-underneath-shapes:SpouseHomePaths_PathSta
             }
         """ ;
     ] .
+effortless-open-worlds-with-a-rulebook-underneath-shapes:SpouseHomePaths_Middle a sh:NodeShape ;
+    sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:SpouseHomePaths ;
+    sh:order 1 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_SpouseHomePaths_Middle" ;
+        sh:construct """
+            PREFIX effortless-open-worlds-with-a-rulebook-underneath: <https://example.org/effortless-open-worlds-with-a-rulebook-underneath#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
+            CONSTRUCT {
+                $this effortless-open-worlds-with-a-rulebook-underneath:middle ?_result .
+            }
+            WHERE {
+    $this a effortless-open-worlds-with-a-rulebook-underneath:SpouseHomePaths .
+                OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:upper ?j0 . OPTIONAL { ?j0 erb:key ?j2_of . } BIND(COALESCE(?j2_of, STR(?j0)) AS ?j2) ?j1 erb:key ?j2 ; a effortless-open-worlds-with-a-rulebook-underneath:IsSpouseOfLinks . OPTIONAL { ?j1 effortless-open-worlds-with-a-rulebook-underneath:object ?j3 . } }
+                BIND(?j3 AS ?_result)
+            }
+        """ ;
+    ] .
+effortless-open-worlds-with-a-rulebook-underneath-shapes:SpouseHomePaths_LowerStart a sh:NodeShape ;
+    sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:SpouseHomePaths ;
+    sh:order 1 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_SpouseHomePaths_LowerStart" ;
+        sh:construct """
+            PREFIX effortless-open-worlds-with-a-rulebook-underneath: <https://example.org/effortless-open-worlds-with-a-rulebook-underneath#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
+            CONSTRUCT {
+                $this effortless-open-worlds-with-a-rulebook-underneath:lowerStart ?_result .
+            }
+            WHERE {
+    $this a effortless-open-worlds-with-a-rulebook-underneath:SpouseHomePaths .
+                OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:lower ?j0 . OPTIONAL { ?j0 erb:key ?j2_of . } BIND(COALESCE(?j2_of, STR(?j0)) AS ?j2) ?j1 erb:key ?j2 ; a effortless-open-worlds-with-a-rulebook-underneath:HasHomeLinks . OPTIONAL { ?j1 effortless-open-worlds-with-a-rulebook-underneath:subject ?j3 . } }
+                BIND(?j3 AS ?_result)
+            }
+        """ ;
+    ] .
 effortless-open-worlds-with-a-rulebook-underneath-shapes:SpouseHomePaths_PathEnd a sh:NodeShape ;
     sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:SpouseHomePaths ;
     sh:order 1 ;
@@ -8210,7 +8304,7 @@ effortless-open-worlds-with-a-rulebook-underneath-shapes:SpouseHomePaths_PathEnd
             }
             WHERE {
     $this a effortless-open-worlds-with-a-rulebook-underneath:SpouseHomePaths .
-                OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:upper ?j0 . OPTIONAL { ?j0 erb:key ?j2_of . } BIND(COALESCE(?j2_of, STR(?j0)) AS ?j2) ?j1 erb:key ?j2 ; a effortless-open-worlds-with-a-rulebook-underneath:IsSpouseOfLinks . OPTIONAL { ?j1 effortless-open-worlds-with-a-rulebook-underneath:object ?j3 . } }
+                OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:lower ?j0 . OPTIONAL { ?j0 erb:key ?j2_of . } BIND(COALESCE(?j2_of, STR(?j0)) AS ?j2) ?j1 erb:key ?j2 ; a effortless-open-worlds-with-a-rulebook-underneath:HasHomeLinks . OPTIONAL { ?j1 effortless-open-worlds-with-a-rulebook-underneath:object ?j3 . } }
                 BIND(?j3 AS ?_result)
             }
         """ ;
@@ -8234,6 +8328,25 @@ effortless-open-worlds-with-a-rulebook-underneath-shapes:SpouseHomePaths_UpperHo
             }
         """ ;
     ] .
+effortless-open-worlds-with-a-rulebook-underneath-shapes:SpouseHomePaths_LowerHolds a sh:NodeShape ;
+    sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:SpouseHomePaths ;
+    sh:order 3 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_SpouseHomePaths_LowerHolds" ;
+        sh:construct """
+            PREFIX effortless-open-worlds-with-a-rulebook-underneath: <https://example.org/effortless-open-worlds-with-a-rulebook-underneath#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
+            CONSTRUCT {
+                $this effortless-open-worlds-with-a-rulebook-underneath:lowerHolds ?_result .
+            }
+            WHERE {
+    $this a effortless-open-worlds-with-a-rulebook-underneath:SpouseHomePaths .
+                OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:lower ?j0 . OPTIONAL { ?j0 erb:key ?j2_of . } BIND(COALESCE(?j2_of, STR(?j0)) AS ?j2) ?j1 erb:key ?j2 ; a effortless-open-worlds-with-a-rulebook-underneath:HasHomeLinks . OPTIONAL { ?j1 effortless-open-worlds-with-a-rulebook-underneath:hasHomeHolds ?j3 . } }
+                BIND(?j3 AS ?_result)
+            }
+        """ ;
+    ] .
 effortless-open-worlds-with-a-rulebook-underneath-shapes:SpouseHomePaths_Meets a sh:NodeShape ;
     sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:SpouseHomePaths ;
     sh:order 2 ;
@@ -8248,9 +8361,11 @@ effortless-open-worlds-with-a-rulebook-underneath-shapes:SpouseHomePaths_Meets a
             }
             WHERE {
     $this a effortless-open-worlds-with-a-rulebook-underneath:SpouseHomePaths .
+    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:lowerStart ?lower_start . OPTIONAL { ?lower_start erb:key ?lower_start__key . } }
+    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:middle ?middle . OPTIONAL { ?middle erb:key ?middle__key . } }
     OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:pathEnd ?path_end . OPTIONAL { ?path_end erb:key ?path_end__key . } }
     OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:pathStart ?path_start . OPTIONAL { ?path_start erb:key ?path_start__key . } }
-                BIND((COALESCE(?path_start__key, COALESCE(IF(isIRI(?path_start), REPLACE(STR(?path_start), "^.*[#/]", ""), STR(?path_start)), "")) != COALESCE(?path_end__key, COALESCE(IF(isIRI(?path_end), REPLACE(STR(?path_end), "^.*[#/]", ""), STR(?path_end)), ""))) AS ?_result)
+                BIND((COALESCE((COALESCE(?middle__key, COALESCE(IF(isIRI(?middle), REPLACE(STR(?middle), "^.*[#/]", ""), STR(?middle)), "")) = COALESCE(?lower_start__key, COALESCE(IF(isIRI(?lower_start), REPLACE(STR(?lower_start), "^.*[#/]", ""), STR(?lower_start)), ""))), false) && COALESCE((COALESCE(?path_start__key, COALESCE(IF(isIRI(?path_start), REPLACE(STR(?path_start), "^.*[#/]", ""), STR(?path_start)), "")) != COALESCE(?path_end__key, COALESCE(IF(isIRI(?path_end), REPLACE(STR(?path_end), "^.*[#/]", ""), STR(?path_end)), ""))), false)) AS ?_result)
             }
         """ ;
     ] .
@@ -8306,10 +8421,11 @@ effortless-open-worlds-with-a-rulebook-underneath-shapes:SpouseHomePaths_Holds a
             WHERE {
     $this a effortless-open-worlds-with-a-rulebook-underneath:SpouseHomePaths .
     OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:chainIsOn ?chain_is_on . }
+    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:lowerHolds ?lower_holds . }
     OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:meets ?meets . }
     OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:startIsHasNoHomeStated ?start_is_has_no_home_stated . }
     OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:upperHolds ?upper_holds . }
-                BIND(IF(COALESCE((COALESCE(?meets, false) && COALESCE(?chain_is_on, false) && COALESCE(?upper_holds, false) && COALESCE(?start_is_has_no_home_stated, false)), false), true, "") AS ?_result)
+                BIND(IF(COALESCE((COALESCE(?meets, false) && COALESCE(?chain_is_on, false) && COALESCE(?upper_holds, false) && COALESCE(?lower_holds, false) && COALESCE(?start_is_has_no_home_stated, false)), false), true, "") AS ?_result)
             }
         """ ;
     ] .
@@ -8351,21 +8467,21 @@ effortless-open-worlds-with-a-rulebook-underneath-shapes:SpouseHomePaths_SpouseH
             }
         """ ;
     ] .
-effortless-open-worlds-with-a-rulebook-underneath-shapes:SpouseHomePaths_HomeWithIsIn a sh:NodeShape ;
+effortless-open-worlds-with-a-rulebook-underneath-shapes:SpouseHomePaths_KeepsHouseAtIsIn a sh:NodeShape ;
     sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:SpouseHomePaths ;
     sh:order 1 ;
     sh:rule [
         a sh:SPARQLRule ;
-        rdfs:label "rule_SpouseHomePaths_HomeWithIsIn" ;
+        rdfs:label "rule_SpouseHomePaths_KeepsHouseAtIsIn" ;
         sh:construct """
             PREFIX effortless-open-worlds-with-a-rulebook-underneath: <https://example.org/effortless-open-worlds-with-a-rulebook-underneath#>
             PREFIX erb: <https://effortlessapi.com/ns/erb#>
             CONSTRUCT {
-                $this effortless-open-worlds-with-a-rulebook-underneath:homeWithIsIn ?_result .
+                $this effortless-open-worlds-with-a-rulebook-underneath:keepsHouseAtIsIn ?_result .
             }
             WHERE {
     $this a effortless-open-worlds-with-a-rulebook-underneath:SpouseHomePaths .
-                OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:reasoning ?j0 . OPTIONAL { ?j0 erb:key ?j2_of . } BIND(COALESCE(?j2_of, STR(?j0)) AS ?j2) ?j1 erb:key ?j2 ; a effortless-open-worlds-with-a-rulebook-underneath:Reasoning . OPTIONAL { ?j1 effortless-open-worlds-with-a-rulebook-underneath:homeWithIsIn ?j3 . } }
+                OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:reasoning ?j0 . OPTIONAL { ?j0 erb:key ?j2_of . } BIND(COALESCE(?j2_of, STR(?j0)) AS ?j2) ?j1 erb:key ?j2 ; a effortless-open-worlds-with-a-rulebook-underneath:Reasoning . OPTIONAL { ?j1 effortless-open-worlds-with-a-rulebook-underneath:keepsHouseAtIsIn ?j3 . } }
                 BIND(?j3 AS ?_result)
             }
         """ ;
@@ -8389,27 +8505,71 @@ effortless-open-worlds-with-a-rulebook-underneath-shapes:SpouseHomePaths_Subprop
             }
         """ ;
     ] .
-effortless-open-worlds-with-a-rulebook-underneath-shapes:SpouseHomePaths_HomeWithHolds a sh:NodeShape ;
+effortless-open-worlds-with-a-rulebook-underneath-shapes:SpouseHomePaths_KeepsHouseAtHolds a sh:NodeShape ;
     sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:SpouseHomePaths ;
     sh:order 15 ;
     sh:rule [
         a sh:SPARQLRule ;
-        rdfs:label "rule_SpouseHomePaths_HomeWithHolds" ;
+        rdfs:label "rule_SpouseHomePaths_KeepsHouseAtHolds" ;
         sh:construct """
             PREFIX effortless-open-worlds-with-a-rulebook-underneath: <https://example.org/effortless-open-worlds-with-a-rulebook-underneath#>
             PREFIX erb: <https://effortlessapi.com/ns/erb#>
             CONSTRUCT {
-                $this effortless-open-worlds-with-a-rulebook-underneath:homeWithHolds ?_result .
+                $this effortless-open-worlds-with-a-rulebook-underneath:keepsHouseAtHolds ?_result .
             }
             WHERE {
     $this a effortless-open-worlds-with-a-rulebook-underneath:SpouseHomePaths .
     OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:holds ?holds . }
-    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:homeWithIsIn ?home_with_is_in . }
+    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:keepsHouseAtIsIn ?keeps_house_at_is_in . }
     OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:pathEnd ?path_end . OPTIONAL { ?path_end erb:key ?path_end__key . } }
     OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:pathStart ?path_start . OPTIONAL { ?path_start erb:key ?path_start__key . } }
     OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:spouseHomeIsIn ?spouse_home_is_in . }
     OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:subpropertyIsOn ?subproperty_is_on . }
-                BIND(IF(COALESCE((COALESCE(?holds, false) && COALESCE(?home_with_is_in, false) && COALESCE(?spouse_home_is_in, false) && COALESCE(?subproperty_is_on, false) && COALESCE((COALESCE(?path_start__key, COALESCE(IF(isIRI(?path_start), REPLACE(STR(?path_start), "^.*[#/]", ""), STR(?path_start)), "")) != COALESCE(?path_end__key, COALESCE(IF(isIRI(?path_end), REPLACE(STR(?path_end), "^.*[#/]", ""), STR(?path_end)), ""))), false)), false), true, "") AS ?_result)
+                BIND(IF(COALESCE((COALESCE(?holds, false) && COALESCE(?keeps_house_at_is_in, false) && COALESCE(?spouse_home_is_in, false) && COALESCE(?subproperty_is_on, false) && COALESCE((COALESCE(?path_start__key, COALESCE(IF(isIRI(?path_start), REPLACE(STR(?path_start), "^.*[#/]", ""), STR(?path_start)), "")) != COALESCE(?path_end__key, COALESCE(IF(isIRI(?path_end), REPLACE(STR(?path_end), "^.*[#/]", ""), STR(?path_end)), ""))), false)), false), true, "") AS ?_result)
+            }
+        """ ;
+    ] .
+effortless-open-worlds-with-a-rulebook-underneath-shapes:SpouseHomePaths_LivesAtIsIn a sh:NodeShape ;
+    sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:SpouseHomePaths ;
+    sh:order 1 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_SpouseHomePaths_LivesAtIsIn" ;
+        sh:construct """
+            PREFIX effortless-open-worlds-with-a-rulebook-underneath: <https://example.org/effortless-open-worlds-with-a-rulebook-underneath#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
+            CONSTRUCT {
+                $this effortless-open-worlds-with-a-rulebook-underneath:livesAtIsIn ?_result .
+            }
+            WHERE {
+    $this a effortless-open-worlds-with-a-rulebook-underneath:SpouseHomePaths .
+                OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:reasoning ?j0 . OPTIONAL { ?j0 erb:key ?j2_of . } BIND(COALESCE(?j2_of, STR(?j0)) AS ?j2) ?j1 erb:key ?j2 ; a effortless-open-worlds-with-a-rulebook-underneath:Reasoning . OPTIONAL { ?j1 effortless-open-worlds-with-a-rulebook-underneath:livesAtIsIn ?j3 . } }
+                BIND(?j3 AS ?_result)
+            }
+        """ ;
+    ] .
+effortless-open-worlds-with-a-rulebook-underneath-shapes:SpouseHomePaths_LivesAtHolds a sh:NodeShape ;
+    sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:SpouseHomePaths ;
+    sh:order 15 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_SpouseHomePaths_LivesAtHolds" ;
+        sh:construct """
+            PREFIX effortless-open-worlds-with-a-rulebook-underneath: <https://example.org/effortless-open-worlds-with-a-rulebook-underneath#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
+            CONSTRUCT {
+                $this effortless-open-worlds-with-a-rulebook-underneath:livesAtHolds ?_result .
+            }
+            WHERE {
+    $this a effortless-open-worlds-with-a-rulebook-underneath:SpouseHomePaths .
+    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:holds ?holds . }
+    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:keepsHouseAtIsIn ?keeps_house_at_is_in . }
+    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:livesAtIsIn ?lives_at_is_in . }
+    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:pathEnd ?path_end . OPTIONAL { ?path_end erb:key ?path_end__key . } }
+    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:pathStart ?path_start . OPTIONAL { ?path_start erb:key ?path_start__key . } }
+    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:spouseHomeIsIn ?spouse_home_is_in . }
+    OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:subpropertyIsOn ?subproperty_is_on . }
+                BIND(IF(COALESCE((COALESCE(?holds, false) && COALESCE(?keeps_house_at_is_in, false) && COALESCE(?lives_at_is_in, false) && COALESCE(?spouse_home_is_in, false) && COALESCE(?subproperty_is_on, false) && COALESCE((COALESCE(?path_start__key, COALESCE(IF(isIRI(?path_start), REPLACE(STR(?path_start), "^.*[#/]", ""), STR(?path_start)), "")) != COALESCE(?path_end__key, COALESCE(IF(isIRI(?path_end), REPLACE(STR(?path_end), "^.*[#/]", ""), STR(?path_end)), ""))), false)), false), true, "") AS ?_result)
             }
         """ ;
     ] .
@@ -8432,6 +8592,25 @@ effortless-open-worlds-with-a-rulebook-underneath-shapes:SpouseHomePaths_PathSta
             }
         """ ;
     ] .
+effortless-open-worlds-with-a-rulebook-underneath-shapes:SpouseHomePaths_MiddleLabel a sh:NodeShape ;
+    sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:SpouseHomePaths ;
+    sh:order 3 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_SpouseHomePaths_MiddleLabel" ;
+        sh:construct """
+            PREFIX effortless-open-worlds-with-a-rulebook-underneath: <https://example.org/effortless-open-worlds-with-a-rulebook-underneath#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
+            CONSTRUCT {
+                $this effortless-open-worlds-with-a-rulebook-underneath:middleLabel ?_result .
+            }
+            WHERE {
+    $this a effortless-open-worlds-with-a-rulebook-underneath:SpouseHomePaths .
+                OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:upper ?j0 . OPTIONAL { ?j0 erb:key ?j2_of . } BIND(COALESCE(?j2_of, STR(?j0)) AS ?j2) ?j1 erb:key ?j2 ; a effortless-open-worlds-with-a-rulebook-underneath:IsSpouseOfLinks . OPTIONAL { ?j1 effortless-open-worlds-with-a-rulebook-underneath:objectLabel ?j3 . } }
+                BIND(?j3 AS ?_result)
+            }
+        """ ;
+    ] .
 effortless-open-worlds-with-a-rulebook-underneath-shapes:SpouseHomePaths_PathEndLabel a sh:NodeShape ;
     sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:SpouseHomePaths ;
     sh:order 3 ;
@@ -8446,7 +8625,7 @@ effortless-open-worlds-with-a-rulebook-underneath-shapes:SpouseHomePaths_PathEnd
             }
             WHERE {
     $this a effortless-open-worlds-with-a-rulebook-underneath:SpouseHomePaths .
-                OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:upper ?j0 . OPTIONAL { ?j0 erb:key ?j2_of . } BIND(COALESCE(?j2_of, STR(?j0)) AS ?j2) ?j1 erb:key ?j2 ; a effortless-open-worlds-with-a-rulebook-underneath:IsSpouseOfLinks . OPTIONAL { ?j1 effortless-open-worlds-with-a-rulebook-underneath:objectLabel ?j3 . } }
+                OPTIONAL { $this effortless-open-worlds-with-a-rulebook-underneath:lower ?j0 . OPTIONAL { ?j0 erb:key ?j2_of . } BIND(COALESCE(?j2_of, STR(?j0)) AS ?j2) ?j1 erb:key ?j2 ; a effortless-open-worlds-with-a-rulebook-underneath:HasHomeLinks . OPTIONAL { ?j1 effortless-open-worlds-with-a-rulebook-underneath:objectLabel ?j3 . } }
                 BIND(?j3 AS ?_result)
             }
         """ ;
@@ -9152,11 +9331,6 @@ effortless-open-worlds-with-a-rulebook-underneath-shapes:HasHomeLinksCardinality
     sh:property [ sh:path effortless-open-worlds-with-a-rulebook-underneath:object ; sh:maxCount 1 ] ;
     sh:property [ sh:path effortless-open-worlds-with-a-rulebook-underneath:subject ; sh:maxCount 1 ] .
 
-effortless-open-worlds-with-a-rulebook-underneath-shapes:HomeWithLinksCardinality a sh:NodeShape ;
-    sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:HomeWithLinks ;
-    sh:property [ sh:path effortless-open-worlds-with-a-rulebook-underneath:object ; sh:maxCount 1 ] ;
-    sh:property [ sh:path effortless-open-worlds-with-a-rulebook-underneath:subject ; sh:maxCount 1 ] .
-
 effortless-open-worlds-with-a-rulebook-underneath-shapes:IsAncestorOfLinksCardinality a sh:NodeShape ;
     sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:IsAncestorOfLinks ;
     sh:property [ sh:path effortless-open-worlds-with-a-rulebook-underneath:object ; sh:maxCount 1 ] ;
@@ -9197,15 +9371,15 @@ effortless-open-worlds-with-a-rulebook-underneath-shapes:IsSpouseOfLinksCardinal
     sh:property [ sh:path effortless-open-worlds-with-a-rulebook-underneath:object ; sh:maxCount 1 ] ;
     sh:property [ sh:path effortless-open-worlds-with-a-rulebook-underneath:subject ; sh:maxCount 1 ] .
 
+effortless-open-worlds-with-a-rulebook-underneath-shapes:KeepsHouseAtLinksCardinality a sh:NodeShape ;
+    sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:KeepsHouseAtLinks ;
+    sh:property [ sh:path effortless-open-worlds-with-a-rulebook-underneath:object ; sh:maxCount 1 ] ;
+    sh:property [ sh:path effortless-open-worlds-with-a-rulebook-underneath:subject ; sh:maxCount 1 ] .
+
 effortless-open-worlds-with-a-rulebook-underneath-shapes:LivesAtLinksCardinality a sh:NodeShape ;
     sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:LivesAtLinks ;
     sh:property [ sh:path effortless-open-worlds-with-a-rulebook-underneath:object ; sh:maxCount 1 ] ;
     sh:property [ sh:path effortless-open-worlds-with-a-rulebook-underneath:subject ; sh:maxCount 1 ] .
-
-effortless-open-worlds-with-a-rulebook-underneath-shapes:LivesAtPathsCardinality a sh:NodeShape ;
-    sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:LivesAtPaths ;
-    sh:property [ sh:path effortless-open-worlds-with-a-rulebook-underneath:lower ; sh:maxCount 1 ] ;
-    sh:property [ sh:path effortless-open-worlds-with-a-rulebook-underneath:upper ; sh:maxCount 1 ] .
 
 effortless-open-worlds-with-a-rulebook-underneath-shapes:ParentHomeLinksCardinality a sh:NodeShape ;
     sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:ParentHomeLinks ;
@@ -9214,6 +9388,7 @@ effortless-open-worlds-with-a-rulebook-underneath-shapes:ParentHomeLinksCardinal
 
 effortless-open-worlds-with-a-rulebook-underneath-shapes:ParentHomePathsCardinality a sh:NodeShape ;
     sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:ParentHomePaths ;
+    sh:property [ sh:path effortless-open-worlds-with-a-rulebook-underneath:lower ; sh:maxCount 1 ] ;
     sh:property [ sh:path effortless-open-worlds-with-a-rulebook-underneath:upper ; sh:maxCount 1 ] .
 
 effortless-open-worlds-with-a-rulebook-underneath-shapes:PlaysAtLinksCardinality a sh:NodeShape ;
@@ -9228,6 +9403,7 @@ effortless-open-worlds-with-a-rulebook-underneath-shapes:SpouseHomeLinksCardinal
 
 effortless-open-worlds-with-a-rulebook-underneath-shapes:SpouseHomePathsCardinality a sh:NodeShape ;
     sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:SpouseHomePaths ;
+    sh:property [ sh:path effortless-open-worlds-with-a-rulebook-underneath:lower ; sh:maxCount 1 ] ;
     sh:property [ sh:path effortless-open-worlds-with-a-rulebook-underneath:upper ; sh:maxCount 1 ] .
 
 effortless-open-worlds-with-a-rulebook-underneath-shapes:TeachesAtLinksCardinality a sh:NodeShape ;
@@ -9244,25 +9420,6 @@ effortless-open-worlds-with-a-rulebook-underneath-shapes:TeachesLinksCardinality
     sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:TeachesLinks ;
     sh:property [ sh:path effortless-open-worlds-with-a-rulebook-underneath:object ; sh:maxCount 1 ] ;
     sh:property [ sh:path effortless-open-worlds-with-a-rulebook-underneath:subject ; sh:maxCount 1 ] .
-
-# === Filtered closure edges for vw_home_with_links_closure_where_holds_directly ===
-effortless-open-worlds-with-a-rulebook-underneath-shapes:homeWithEdge a sh:NodeShape ;
-    sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:Individuals ;
-    sh:order 20 ;
-    sh:rule [
-        a sh:SPARQLRule ;
-        rdfs:label "rule_Individuals_homeWith" ;
-        sh:construct """
-            PREFIX effortless-open-worlds-with-a-rulebook-underneath: <https://example.org/effortless-open-worlds-with-a-rulebook-underneath#>
-            CONSTRUCT {
-                $this effortless-open-worlds-with-a-rulebook-underneath:homeWith ?_to .
-            }
-            WHERE {
-    $this a effortless-open-worlds-with-a-rulebook-underneath:Individuals .
-    ?_edge a effortless-open-worlds-with-a-rulebook-underneath:HomeWithLinks ; effortless-open-worlds-with-a-rulebook-underneath:subject $this ; effortless-open-worlds-with-a-rulebook-underneath:object ?_to ; effortless-open-worlds-with-a-rulebook-underneath:holdsDirectly true .
-            }
-        """ ;
-    ] .
 
 # === Filtered closure edges for vw_is_ancestor_of_links_closure_where_holds_directly ===
 effortless-open-worlds-with-a-rulebook-underneath-shapes:isAncestorOfEdge a sh:NodeShape ;
@@ -9283,4 +9440,4 @@ effortless-open-worlds-with-a-rulebook-underneath-shapes:isAncestorOfEdge a sh:N
         """ ;
     ] .
 
-# Generated 425 SHACL rules
+# Generated 430 SHACL rules

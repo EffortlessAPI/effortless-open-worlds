@@ -1196,11 +1196,11 @@
     ],
     "data": []
   },
-  "homeWith": {
-    "Description": "makes their home with: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.",
+  "keepsHouseAt": {
+    "Description": "keeps house at: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.",
     "schema": [
       {
-        "name": "homeWithId",
+        "name": "keepsHouseAtId",
         "datatype": "string",
         "type": "raw",
         "nullable": false,
@@ -1220,13 +1220,13 @@
         "type": "relationship",
         "nullable": false,
         "Description": "What it links to. The table it links to is the property's range: a class's table, or Things for any thing.",
-        "RelatedTo": "Things"
+        "RelatedTo": "House"
       }
     ],
     "data": []
   },
   "parentHome": {
-    "Description": "makes their home with their parent: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.",
+    "Description": "lives at a parent's home: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.",
     "schema": [
       {
         "name": "parentHomeId",
@@ -1249,7 +1249,7 @@
         "type": "relationship",
         "nullable": false,
         "Description": "What it links to. The table it links to is the property's range: a class's table, or Things for any thing.",
-        "RelatedTo": "Things"
+        "RelatedTo": "House"
       }
     ],
     "data": []
@@ -1371,7 +1371,7 @@
     "data": []
   },
   "spouseHome": {
-    "Description": "makes their home with their spouse: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.",
+    "Description": "lives at their spouse's home: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.",
     "schema": [
       {
         "name": "spouseHomeId",
@@ -1394,7 +1394,7 @@
         "type": "relationship",
         "nullable": false,
         "Description": "What it links to. The table it links to is the property's range: a class's table, or Things for any thing.",
-        "RelatedTo": "Things"
+        "RelatedTo": "House"
       }
     ],
     "data": []
@@ -2453,7 +2453,7 @@
         "ValueFormula": null,
         "IsAWorking": null,
         "InverseOf": null,
-        "SubPropertyOf": "livesAt",
+        "SubPropertyOf": "keepsHouseAt",
         "ChainFirst": null,
         "ChainSecond": null,
         "ChainFrom": null
@@ -2489,55 +2489,20 @@
         "IsAWorking": null,
         "InverseOf": null,
         "SubPropertyOf": null,
-        "ChainFirst": "homeWith",
-        "ChainSecond": "hasHome",
-        "ChainFrom": null
-      },
-      {
-        "ERBTableId": "homeWith",
-        "TableName": "homeWith",
-        "Description": "makes their home with: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.",
-        "IsMetaTable": false,
-        "IsTenantScoped": null,
-        "TenantParentTable": null,
-        "TenantParentField": null,
-        "SortOrder": 21,
-        "Label": "makes their home with",
-        "Portrait": null,
-        "SubClassOf": null,
-        "DisjointWith": null,
-        "IsCarried": false,
-        "IsOutOfOntology": false,
-        "Badge": null,
-        "IsUserAddable": false,
-        "IsSymmetric": false,
-        "IsTransitive": true,
-        "PickGroup": "home",
-        "InverseWording": null,
-        "Lineage": null,
-        "ValueNodeLabel": null,
-        "CurrentValueWording": null,
-        "InputName": null,
-        "RecordKind": null,
-        "RecordOrder": null,
-        "ValueFormula": null,
-        "IsAWorking": null,
-        "InverseOf": null,
-        "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
         "ChainFrom": null
       },
       {
-        "ERBTableId": "parentHome",
-        "TableName": "parentHome",
-        "Description": "makes their home with their parent: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.",
+        "ERBTableId": "keepsHouseAt",
+        "TableName": "keepsHouseAt",
+        "Description": "keeps house at: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.",
         "IsMetaTable": false,
         "IsTenantScoped": null,
         "TenantParentTable": null,
         "TenantParentField": null,
-        "SortOrder": 22,
-        "Label": "makes their home with their parent",
+        "SortOrder": 21,
+        "Label": "keeps house at",
         "Portrait": null,
         "SubClassOf": null,
         "DisjointWith": null,
@@ -2558,9 +2523,44 @@
         "ValueFormula": null,
         "IsAWorking": null,
         "InverseOf": null,
-        "SubPropertyOf": "homeWith",
-        "ChainFirst": "isChildOf",
+        "SubPropertyOf": "livesAt",
+        "ChainFirst": null,
         "ChainSecond": null,
+        "ChainFrom": null
+      },
+      {
+        "ERBTableId": "parentHome",
+        "TableName": "parentHome",
+        "Description": "lives at a parent's home: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.",
+        "IsMetaTable": false,
+        "IsTenantScoped": null,
+        "TenantParentTable": null,
+        "TenantParentField": null,
+        "SortOrder": 22,
+        "Label": "lives at a parent's home",
+        "Portrait": null,
+        "SubClassOf": null,
+        "DisjointWith": null,
+        "IsCarried": false,
+        "IsOutOfOntology": false,
+        "Badge": null,
+        "IsUserAddable": false,
+        "IsSymmetric": false,
+        "IsTransitive": false,
+        "PickGroup": "home",
+        "InverseWording": null,
+        "Lineage": null,
+        "ValueNodeLabel": null,
+        "CurrentValueWording": null,
+        "InputName": null,
+        "RecordKind": null,
+        "RecordOrder": null,
+        "ValueFormula": null,
+        "IsAWorking": null,
+        "InverseOf": null,
+        "SubPropertyOf": "livesAt",
+        "ChainFirst": "isChildOf",
+        "ChainSecond": "keepsHouseAt",
         "ChainFrom": "ChildAtHome"
       },
       {
@@ -2706,13 +2706,13 @@
       {
         "ERBTableId": "spouseHome",
         "TableName": "spouseHome",
-        "Description": "makes their home with their spouse: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.",
+        "Description": "lives at their spouse's home: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.",
         "IsMetaTable": false,
         "IsTenantScoped": null,
         "TenantParentTable": null,
         "TenantParentField": null,
         "SortOrder": 29,
-        "Label": "makes their home with their spouse",
+        "Label": "lives at their spouse's home",
         "Portrait": null,
         "SubClassOf": null,
         "DisjointWith": null,
@@ -2733,9 +2733,9 @@
         "ValueFormula": null,
         "IsAWorking": null,
         "InverseOf": null,
-        "SubPropertyOf": "homeWith",
+        "SubPropertyOf": "keepsHouseAt",
         "ChainFirst": "isSpouseOf",
-        "ChainSecond": null,
+        "ChainSecond": "hasHome",
         "ChainFrom": "HasNoHomeStated"
       },
       {
@@ -5174,9 +5174,9 @@
         "ChainFrom": null
       },
       {
-        "ERBFieldId": "homeWith.homeWithId",
-        "ERBTable": "homeWith",
-        "FieldName": "homeWithId",
+        "ERBFieldId": "keepsHouseAt.keepsHouseAtId",
+        "ERBTable": "keepsHouseAt",
+        "FieldName": "keepsHouseAtId",
         "FieldType": "raw",
         "Datatype": "string",
         "IsPrimaryKey": true,
@@ -5206,8 +5206,8 @@
         "ChainFrom": null
       },
       {
-        "ERBFieldId": "homeWith.Subject",
-        "ERBTable": "homeWith",
+        "ERBFieldId": "keepsHouseAt.Subject",
+        "ERBTable": "keepsHouseAt",
         "FieldName": "Subject",
         "FieldType": "relationship",
         "Datatype": "string",
@@ -5238,8 +5238,8 @@
         "ChainFrom": null
       },
       {
-        "ERBFieldId": "homeWith.Object",
-        "ERBTable": "homeWith",
+        "ERBFieldId": "keepsHouseAt.Object",
+        "ERBTable": "keepsHouseAt",
         "FieldName": "Object",
         "FieldType": "relationship",
         "Datatype": "string",

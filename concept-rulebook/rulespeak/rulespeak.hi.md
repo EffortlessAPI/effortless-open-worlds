@@ -202,13 +202,13 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 
 | पद | विवरण | व्याख्यात्मक टिप्पणी |
 |------|-------------|-------------------|
-| **home With** | makes their home with: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| **keeps House At** | keeps house at: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
 | Subject | एक परिभाषित विशेषता। | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
 | Object | एक परिभाषित विशेषता। | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
 
 | पद | विवरण | व्याख्यात्मक टिप्पणी |
 |------|-------------|-------------------|
-| **parent Home** | makes their home with their parent: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| **parent Home** | lives at a parent's home: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
 | Subject | एक परिभाषित विशेषता। | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
 | Object | एक परिभाषित विशेषता। | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
 
@@ -238,7 +238,7 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 
 | पद | विवरण | व्याख्यात्मक टिप्पणी |
 |------|-------------|-------------------|
-| **spouse Home** | makes their home with their spouse: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| **spouse Home** | lives at their spouse's home: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
 | Subject | एक परिभाषित विशेषता। | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
 | Object | एक परिभाषित विशेषता। | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
 
@@ -380,13 +380,16 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 - **has home** ठीक एक **house** का संदर्भ देता है
 - **lives at** ठीक एक **thing** का संदर्भ देता है
 - **lives at** ठीक एक **house** का संदर्भ देता है
-- **home with** ठीक एक **thing** का संदर्भ देता है
+- **keeps house at** ठीक एक **thing** का संदर्भ देता है
+- **keeps house at** ठीक एक **house** का संदर्भ देता है
 - **parent home** ठीक एक **thing** का संदर्भ देता है
+- **parent home** ठीक एक **house** का संदर्भ देता है
 - **teach** ठीक एक **thing** का संदर्भ देता है
 - **is classmate of** ठीक एक **thing** का संदर्भ देता है
 - **plays at** ठीक एक **thing** का संदर्भ देता है
 - **teaches at** ठीक एक **thing** का संदर्भ देता है
 - **spouse home** ठीक एक **thing** का संदर्भ देता है
+- **spouse home** ठीक एक **house** का संदर्भ देता है
 - **ERB table** एक **ERB table** का संदर्भ दे सकता है
 - **ERB table** एक **portrait** का संदर्भ दे सकता है
 - **ERB field** एक **ERB table** का संदर्भ दे सकता है
@@ -435,10 +438,10 @@ _प्रवर्तनकारी नियम बताते हैं क
 - has home को अपने “object” के रूप में ठीक एक “house” का संदर्भ देना **अनिवार्य** है।
 - lives at को अपने “subject” के रूप में ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।
 - lives at को अपने “object” के रूप में ठीक एक “house” का संदर्भ देना **अनिवार्य** है।
-- home with को अपने “subject” के रूप में ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।
-- home with को अपने “object” के रूप में ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।
+- keeps house at को अपने “subject” के रूप में ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।
+- keeps house at को अपने “object” के रूप में ठीक एक “house” का संदर्भ देना **अनिवार्य** है।
 - parent home को अपने “subject” के रूप में ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।
-- parent home को अपने “object” के रूप में ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।
+- parent home को अपने “object” के रूप में ठीक एक “house” का संदर्भ देना **अनिवार्य** है।
 - teach को अपने “subject” के रूप में ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।
 - teach को अपने “object” के रूप में ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।
 - is classmate of को अपने “subject” के रूप में ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।
@@ -448,7 +451,7 @@ _प्रवर्तनकारी नियम बताते हैं क
 - teaches at को अपने “subject” के रूप में ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।
 - teaches at को अपने “object” के रूप में ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।
 - spouse home को अपने “subject” के रूप में ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।
-- spouse home को अपने “object” के रूप में ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।
+- spouse home को अपने “object” के रूप में ठीक एक “house” का संदर्भ देना **अनिवार्य** है।
 - portrait को display name, page, image और sort order रखना **अनिवार्य** है।
 
 ## 4 परिभाषात्मक नियम

@@ -202,13 +202,13 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
-| **home With** | makes their home with: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| **keeps House At** | keeps house at: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
 | Subject | A defined attribute. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
 | Object | A defined attribute. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
-| **parent Home** | makes their home with their parent: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| **parent Home** | lives at a parent's home: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
 | Subject | A defined attribute. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
 | Object | A defined attribute. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
 
@@ -238,7 +238,7 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
-| **spouse Home** | makes their home with their spouse: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| **spouse Home** | lives at their spouse's home: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
 | Subject | A defined attribute. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
 | Object | A defined attribute. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
 
@@ -380,13 +380,16 @@ _ƒ marks a computed column._
 - a **has home** references exactly one **house**
 - a **lives at** references exactly one **thing**
 - a **lives at** references exactly one **house**
-- a **home with** references exactly one **thing**
+- a **keeps house at** references exactly one **thing**
+- a **keeps house at** references exactly one **house**
 - a **parent home** references exactly one **thing**
+- a **parent home** references exactly one **house**
 - a **teach** references exactly one **thing**
 - an **is classmate of** references exactly one **thing**
 - a **plays at** references exactly one **thing**
 - a **teaches at** references exactly one **thing**
 - a **spouse home** references exactly one **thing**
+- a **spouse home** references exactly one **house**
 - an **ERB table** may reference one **ERB table**
 - an **ERB table** may reference one **portrait**
 - an **ERB field** may reference one **ERB table**
@@ -435,10 +438,10 @@ already computes (cross-referenced as DR-N in the Definitional Rules below)._
 - A has home **must** reference exactly one house as its object.
 - A lives at **must** reference exactly one thing as its subject.
 - A lives at **must** reference exactly one house as its object.
-- A home with **must** reference exactly one thing as its subject.
-- A home with **must** reference exactly one thing as its object.
+- A keeps house at **must** reference exactly one thing as its subject.
+- A keeps house at **must** reference exactly one house as its object.
 - A parent home **must** reference exactly one thing as its subject.
-- A parent home **must** reference exactly one thing as its object.
+- A parent home **must** reference exactly one house as its object.
 - A teach **must** reference exactly one thing as its subject.
 - A teach **must** reference exactly one thing as its object.
 - An is classmate of **must** reference exactly one thing as its subject.
@@ -448,7 +451,7 @@ already computes (cross-referenced as DR-N in the Definitional Rules below)._
 - A teaches at **must** reference exactly one thing as its subject.
 - A teaches at **must** reference exactly one thing as its object.
 - A spouse home **must** reference exactly one thing as its subject.
-- A spouse home **must** reference exactly one thing as its object.
+- A spouse home **must** reference exactly one house as its object.
 - A portrait **must** have a display name; a page; an image; and a sort order.
 
 ## 4 Definitional Rules

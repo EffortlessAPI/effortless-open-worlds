@@ -2410,6 +2410,49 @@ RETURNS TEXT AS $$
   SELECT (SELECT calc_statements_object_label(statement_id) FROM statements WHERE statement_id = (SELECT first FROM disjoint_checks WHERE disjoint_check_id = p_disjoint_check_id));
 $$ LANGUAGE sql STABLE;
 
+-- calc_disjoint_checks_second_object_label
+-- Field: DisjointChecks.SecondObjectLabel
+-- Type: lookup | DataType: string | Returns: TEXT
+-- Lookup: ObjectLabel from related Statements
+
+
+CREATE OR REPLACE FUNCTION calc_disjoint_checks_second_object_label(p_disjoint_check_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT calc_statements_object_label(statement_id) FROM statements WHERE statement_id = (SELECT second FROM disjoint_checks WHERE disjoint_check_id = p_disjoint_check_id));
+$$ LANGUAGE sql STABLE;
+
+-- calc_disjoint_checks_first_property
+-- Field: DisjointChecks.FirstProperty
+-- Type: lookup | DataType: string | Returns: TEXT
+-- Lookup: Property from related Statements
+
+
+CREATE OR REPLACE FUNCTION calc_disjoint_checks_first_property(p_disjoint_check_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT property::text FROM statements WHERE statement_id = (SELECT first FROM disjoint_checks WHERE disjoint_check_id = p_disjoint_check_id));
+$$ LANGUAGE sql STABLE;
+
+-- calc_disjoint_checks_second_property
+-- Field: DisjointChecks.SecondProperty
+-- Type: lookup | DataType: string | Returns: TEXT
+-- Lookup: Property from related Statements
+
+
+CREATE OR REPLACE FUNCTION calc_disjoint_checks_second_property(p_disjoint_check_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT property::text FROM statements WHERE statement_id = (SELECT second FROM disjoint_checks WHERE disjoint_check_id = p_disjoint_check_id));
+$$ LANGUAGE sql STABLE;
+
+-- calc_disjoint_checks_is_about_classes
+-- Field: DisjointChecks.IsAboutClasses
+-- Type: calculated | DataType: boolean | Returns: BOOLEAN
+
+
+CREATE OR REPLACE FUNCTION calc_disjoint_checks_is_about_classes(p_disjoint_check_id TEXT)
+RETURNS BOOLEAN AS $$
+  WITH __erb_dedup_v1 AS (SELECT calc_disjoint_checks_first_property(p_disjoint_check_id) AS val) SELECT ((COALESCE((((SELECT val FROM __erb_dedup_v1)) IS NOT NULL AND ((SELECT val FROM __erb_dedup_v1))::text <> ''), FALSE) AND COALESCE(COALESCE((SELECT val FROM __erb_dedup_v1), '') = COALESCE(calc_disjoint_checks_second_property(p_disjoint_check_id), ''), FALSE)))::boolean;
+$$ LANGUAGE sql STABLE;
+
 -- calc_disjoint_checks_violation_unit
 -- Field: DisjointChecks.ViolationUnit
 -- Type: calculated | DataType: integer | Returns: INTEGER
@@ -2427,7 +2470,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_disjoint_checks_alarm_text(p_disjoint_check_id TEXT)
 RETURNS TEXT AS $$
-  SELECT (CASE WHEN COALESCE((calc_disjoint_checks_violation_unit(p_disjoint_check_id))::NUMERIC, 0) = 1 THEN (CONCAT('Contradiction found. ', calc_disjoint_checks_subject_label(p_disjoint_check_id), ' is recorded as both parent and spouse of ', calc_disjoint_checks_object_label(p_disjoint_check_id), '. Check those facts and the selected disjoint rule.'))::text ELSE ('')::text END)::text;
+  WITH __erb_dedup_v1 AS (SELECT calc_disjoint_checks_subject_label(p_disjoint_check_id) AS val), __erb_dedup_v2 AS (SELECT calc_disjoint_checks_object_label(p_disjoint_check_id) AS val) SELECT (CASE WHEN COALESCE((calc_disjoint_checks_violation_unit(p_disjoint_check_id))::NUMERIC, 0) = 1 THEN (CASE WHEN calc_disjoint_checks_is_about_classes(p_disjoint_check_id) THEN (CONCAT('Contradiction found. ', (SELECT val FROM __erb_dedup_v1), ' is recorded as both ', (SELECT val FROM __erb_dedup_v2), ' and ', calc_disjoint_checks_second_object_label(p_disjoint_check_id), ', which are disjoint. Check those facts and the selected disjoint rule.'))::text ELSE (CONCAT('Contradiction found. ', (SELECT val FROM __erb_dedup_v1), ' is recorded as both parent and spouse of ', (SELECT val FROM __erb_dedup_v2), '. Check those facts and the selected disjoint rule.'))::text END)::text ELSE ('')::text END)::text;
 $$ LANGUAGE sql STABLE;
 
 -- calc_disjoint_checks_name

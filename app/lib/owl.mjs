@@ -15,6 +15,7 @@ import { ensurePythonPackages, readerOfRows } from './engines.mjs';
 import { isStepByStep, syncCandidates } from './candidates.mjs';
 import { Workspace } from './workspace.mjs';
 import { createConcepts } from './concepts.mjs';
+import { hiddenInRows } from './world-kinds.mjs';
 
 const CHECK_LIMIT_MS = 6 * 60 * 1000;   // the reasoner's own limit is 5 minutes (owl_reasoner.TIMEOUT)
 const SETTLE_MARK = '@@owl-settle ';     // owl_reasoner.SETTLE_MARK: the start of each line settle writes for its caller
@@ -51,6 +52,21 @@ export function createOwl({ ws, concepts, worldFacts }) {
       };
       for (const l of facts.links) holds(l.subject, l.property, l.object, l.words ?? l.property);
       for (const c of facts.classes) if (classes.has(c.class)) holds(c.individual, type, c.class, 'is a');
+      // A chain from or through a class the rulebook defines over the closed world (where people live when nobody states it: a spouse with no home stated
+      // lives at the other's) holds where the tables say an individual is of that class, which OWL cannot say. So the memberships the tables hold of such
+      // a class are handed to HermiT as given, a class of the file and facts of it, and HermiT is held to everything that follows from them; the engines
+      // vouch for the memberships themselves (the validator says so). Without them HermiT concludes none of what follows (owl-reasoner.test.mjs, a world of 33).
+      const hidden = hiddenInRows(ws).definitions, defined = new Set(ws.rows('ClassDefinitions').map((d) => d.ClassDefinitionId).filter((c) => !hidden.has(c)));     // (not a class of a kind the world does not hold)
+      const premises = new Set(ws.rows('PropertyAxioms').filter((a) => a.Kind === 'chain').flatMap((a) => [a.From, a.Through]).filter((c) => c && defined.has(c) && !classes.has(c)));
+      if (premises.size) {
+        const shape = doc.Things.data.find((t) => t.Kind === 'class');
+        for (const c of premises) {
+          const d = ws.get('ClassDefinitions', c);
+          if (!doc.Things.data.some((t) => t.ThingId === c)) doc.Things.data.push({ ...Object.fromEntries(Object.keys(shape).map((k) => [k, null])), ThingId: c, Label: d.Label ?? c, Kind: 'class' });
+          label.set(c, d.Label ?? c);
+        }
+        for (const m of facts.classes) if (premises.has(m.class)) { holds(m.individual, type, m.class, 'is a'); Object.assign(rows.get([m.individual, type, m.class].join('|')), { IsStated: true, IsInEffect: true }); }
+      }
       // (the tables' transitive rule is a closure, with no rounds to run out of: nothing is left to conclude)
       for (const row of doc.Graphs.data) Object.assign(row, { IsConsistent: facts.totals.IsConsistent === true, IsComplete: true });
       return { doc, nextCandidate };

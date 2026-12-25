@@ -764,14 +764,14 @@ export function loadlivesAtRows(file: string): livesAtRow[] {
 }
 
 // =============================================================================
-// HOMEWITH TABLE
-// makes their home with: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.
+// KEEPSHOUSEAT TABLE
+// keeps house at: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.
 // =============================================================================
 
-/** A row in the homeWith table. */
-export interface homeWithRow {
+/** A row in the keepsHouseAt table. */
+export interface keepsHouseAtRow {
   /** The fact: subject|property|object. */
-  home_with_id: string;
+  keeps_house_at_id: string;
   /** Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing. */
   subject: string;
   /** What it links to. The table it links to is the property's range: a class's table, or Things for any thing. */
@@ -779,25 +779,25 @@ export interface homeWithRow {
   _erb_errors?: Record<string, string>;
 }
 
-const homeWithFieldTypes: Record<string, FieldType> = {
-  home_with_id: "string",
+const keepsHouseAtFieldTypes: Record<string, FieldType> = {
+  keeps_house_at_id: "string",
   subject: "string",
   object: "string",
 };
 
 /** Computes every calculated field of the row in dependency order. */
-export function computehomeWith(tc: homeWithRow): homeWithRow {
+export function computekeepsHouseAt(tc: keepsHouseAtRow): keepsHouseAtRow {
   return tc;
 }
 
-/** Reads homeWith rows from a JSON array file. */
-export function loadhomeWithRows(file: string): homeWithRow[] {
-  return loadRows(file, { fields: homeWithFieldTypes }) as unknown as homeWithRow[];
+/** Reads keepsHouseAt rows from a JSON array file. */
+export function loadkeepsHouseAtRows(file: string): keepsHouseAtRow[] {
+  return loadRows(file, { fields: keepsHouseAtFieldTypes }) as unknown as keepsHouseAtRow[];
 }
 
 // =============================================================================
 // PARENTHOME TABLE
-// makes their home with their parent: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.
+// lives at a parent's home: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.
 // =============================================================================
 
 /** A row in the parentHome table. */
@@ -957,7 +957,7 @@ export function loadteachesAtRows(file: string): teachesAtRow[] {
 
 // =============================================================================
 // SPOUSEHOME TABLE
-// makes their home with their spouse: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.
+// lives at their spouse's home: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.
 // =============================================================================
 
 /** A row in the spouseHome table. */
@@ -1411,10 +1411,10 @@ export const erbTables: TableSpec[] = [
     calcs: [],
     lookups: [],
     aggregations: [] },
-  { name: "homeWith", file: "home_with", rulebookRows: 0, fields: homeWithFieldTypes,
-    columns: { home_with_id: "homeWithId", subject: "Subject", object: "Object" },
-    stored: ["home_with_id", "subject", "object"],
-    compute: (row: any) => computehomeWith(row as homeWithRow),
+  { name: "keepsHouseAt", file: "keeps_house_at", rulebookRows: 0, fields: keepsHouseAtFieldTypes,
+    columns: { keeps_house_at_id: "keepsHouseAtId", subject: "Subject", object: "Object" },
+    stored: ["keeps_house_at_id", "subject", "object"],
+    compute: (row: any) => computekeepsHouseAt(row as keepsHouseAtRow),
     calcs: [],
     lookups: [],
     aggregations: [] },

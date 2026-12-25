@@ -112,11 +112,27 @@ function whatEachCanBe(ws) {
     if (out.size) ruled.set(who, out);
   }
   const clash = (who, cs) => [...cs].some((c) => ruled.get(who)?.has(c));
-  // an individual of whom a fact its classes rule out is stated: nothing is ruled out for it
+  // What a stated fact can lead the rules to say of its two ends: its own domain and range, and those of every kind it leads to with the same end (a chain's
+  // first link leads to the chain's kind from the same subject, its last link to the same object; a narrower kind to its broader; an inverse turned round).
+  // Wider than the domain and range above, on purpose: a fact a chain needs another link for may still be the start of a contradiction.
+  const leadsDomain = new Map([...domain].map(([p, s]) => [p, new Set(s)])), leadsRange = new Map([...range].map(([p, s]) => [p, new Set(s)]));
+  for (let grew = true; grew;) {
+    grew = false;
+    for (const p of props) if (p.IsSymmetric === true) { grew = add(leadsDomain, p.PropertyId, leadsRange.get(p.PropertyId)) || grew; grew = add(leadsRange, p.PropertyId, leadsDomain.get(p.PropertyId)) || grew; }
+    for (const a of axioms) {
+      if (a.Kind === 'inverse') {
+        grew = add(leadsDomain, a.Property, leadsRange.get(a.First)) || grew; grew = add(leadsRange, a.Property, leadsDomain.get(a.First)) || grew;
+        grew = add(leadsDomain, a.First, leadsRange.get(a.Property)) || grew; grew = add(leadsRange, a.First, leadsDomain.get(a.Property)) || grew;
+      } else if (a.Kind === 'subproperty') { grew = add(leadsDomain, a.Property, leadsDomain.get(a.First)) || grew; grew = add(leadsRange, a.Property, leadsRange.get(a.First)) || grew; }
+      else if (a.Kind === 'chain') { grew = add(leadsDomain, a.First, leadsDomain.get(a.Property)) || grew; grew = add(leadsRange, said(a.Second) ? a.Second : a.First, leadsRange.get(a.Property)) || grew; }
+    }
+  }
+  // An individual of whom a fact is stated that leads the rules to a class its classes rule out: nothing is ruled out for it. The world is on its way to
+  // contradicting itself (a house said to be somebody's ancestor), and the rows that let the rules say so, and the check that finds it, must be there.
   for (const s of stated) {
     if (s.Property === type) { if (s.ObjectThing && clash(s.Subject, [s.ObjectThing])) ruled.delete(s.Subject); continue; }
-    if (clash(s.Subject, domain.get(s.Property) ?? [])) ruled.delete(s.Subject);
-    if (s.ObjectThing && clash(s.ObjectThing, range.get(s.Property) ?? [])) ruled.delete(s.ObjectThing);
+    if (clash(s.Subject, leadsDomain.get(s.Property) ?? [])) ruled.delete(s.Subject);
+    if (s.ObjectThing && clash(s.ObjectThing, leadsRange.get(s.Property) ?? [])) ruled.delete(s.ObjectThing);
   }
   return {
     ruledOut: (who) => ruled.get(who) ?? new Set(),
@@ -126,8 +142,8 @@ function whatEachCanBe(ws) {
   };
 }
 
-// The kinds of link that only a chain from or through a class makes true (is a spouse at home of, is a child at home of), and the kinds made true only by
-// those (makes their home with: their broader kind, transitive over itself). The step-by-step form holds no candidates for such a chain, so nothing could
+// The kinds of link that only a chain from or through a class makes true (lives at their spouse's home, lives at a parent's home), and the kinds made true
+// only by those. The step-by-step form holds no candidates for such a chain, so nothing could
 // make one of their facts hold here: they have no candidate rows (a fact of one somebody states is a row, as every stated fact is).
 function onlyByAClassChain(ws) {
   const axioms = ws.rows('PropertyAxioms'), out = new Set();
@@ -273,6 +289,24 @@ export function expectedCandidates(ws) {
       if (!statements.has(first) || !statements.has(statementId(s, a.First, o))) continue;      // (a pair a stated fact rules out has no rows to watch)
       const id = `${first}~${a.First}`;
       checks.set(id, { DisjointCheckId: id, Graph: graph, Rule: rule.Rule, First: first, Second: statementId(s, a.First, o) });
+    }
+  }
+  // Two disjoint classes (Things.DisjointWith: a house is no person), one check per pair and individual, where both memberships are rows. The world's tables
+  // check the same pairs (ERBCheckSources disjoint-classes), and HermiT reads them as owl:disjointWith: until 2026-12-25 a small world that said a house was
+  // somebody's ancestor was consistent here and inconsistent to HermiT.
+  const pairs = new Map();
+  for (const t of things.filter((x) => x.Kind === 'class')) for (const o of String(t.DisjointWith ?? '').split(/,\s*/).filter(Boolean)) {
+    const [c, d] = [t.ThingId, o].sort();
+    if (c !== d && classes.includes(d)) pairs.set(`${c}~${d}`, [c, d]);
+  }
+  if (pairs.size) {
+    const rule = kinds.get('disjoint');
+    if (!rule) throw new Error('FiringKinds has no row disjoint (the rule the disjointness checks answer to)');
+    for (const [c, d] of pairs.values()) for (const s of individuals) {
+      const first = statementId(s, isA, c), second = statementId(s, isA, d);
+      if (!statements.has(first) || !statements.has(second)) continue;      // (a membership a stated fact rules out has no row to watch)
+      const id = `${first}~${d}`;
+      checks.set(id, { DisjointCheckId: id, Graph: graph, Rule: rule.Rule, First: first, Second: second });
     }
   }
   return { Statements: statements, Firings: firings, DisjointChecks: checks };

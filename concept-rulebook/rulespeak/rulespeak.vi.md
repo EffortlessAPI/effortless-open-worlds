@@ -202,13 +202,13 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 
 | Thuật ngữ | Mô tả | Ghi chú diễn giải |
 |------|-------------|-------------------|
-| **home With** | makes their home with: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| **keeps House At** | keeps house at: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
 | Subject | Thuộc tính đã được định nghĩa. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
 | Object | Thuộc tính đã được định nghĩa. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
 
 | Thuật ngữ | Mô tả | Ghi chú diễn giải |
 |------|-------------|-------------------|
-| **parent Home** | makes their home with their parent: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| **parent Home** | lives at a parent's home: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
 | Subject | Thuộc tính đã được định nghĩa. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
 | Object | Thuộc tính đã được định nghĩa. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
 
@@ -238,7 +238,7 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 
 | Thuật ngữ | Mô tả | Ghi chú diễn giải |
 |------|-------------|-------------------|
-| **spouse Home** | makes their home with their spouse: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| **spouse Home** | lives at their spouse's home: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
 | Subject | Thuộc tính đã được định nghĩa. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
 | Object | Thuộc tính đã được định nghĩa. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
 
@@ -380,13 +380,16 @@ _ƒ đánh dấu cột được tính._
 - Mỗi **has home** tham chiếu đến đúng một **house**
 - Mỗi **lives at** tham chiếu đến đúng một **thing**
 - Mỗi **lives at** tham chiếu đến đúng một **house**
-- Mỗi **home with** tham chiếu đến đúng một **thing**
+- Mỗi **keeps house at** tham chiếu đến đúng một **thing**
+- Mỗi **keeps house at** tham chiếu đến đúng một **house**
 - Mỗi **parent home** tham chiếu đến đúng một **thing**
+- Mỗi **parent home** tham chiếu đến đúng một **house**
 - Mỗi **teach** tham chiếu đến đúng một **thing**
 - Mỗi **is classmate of** tham chiếu đến đúng một **thing**
 - Mỗi **plays at** tham chiếu đến đúng một **thing**
 - Mỗi **teaches at** tham chiếu đến đúng một **thing**
 - Mỗi **spouse home** tham chiếu đến đúng một **thing**
+- Mỗi **spouse home** tham chiếu đến đúng một **house**
 - Mỗi **ERB table** có thể tham chiếu đến một **ERB table**
 - Mỗi **ERB table** có thể tham chiếu đến một **portrait**
 - Mỗi **ERB field** có thể tham chiếu đến một **ERB table**
@@ -435,10 +438,10 @@ quy tắc ngữ nghĩa bắt nguồn từ bảng Constraints, mỗi quy tắc c�
 - Mỗi has home **phải** tham chiếu đến đúng một house với vai trò object.
 - Mỗi lives at **phải** tham chiếu đến đúng một thing với vai trò subject.
 - Mỗi lives at **phải** tham chiếu đến đúng một house với vai trò object.
-- Mỗi home with **phải** tham chiếu đến đúng một thing với vai trò subject.
-- Mỗi home with **phải** tham chiếu đến đúng một thing với vai trò object.
+- Mỗi keeps house at **phải** tham chiếu đến đúng một thing với vai trò subject.
+- Mỗi keeps house at **phải** tham chiếu đến đúng một house với vai trò object.
 - Mỗi parent home **phải** tham chiếu đến đúng một thing với vai trò subject.
-- Mỗi parent home **phải** tham chiếu đến đúng một thing với vai trò object.
+- Mỗi parent home **phải** tham chiếu đến đúng một house với vai trò object.
 - Mỗi teach **phải** tham chiếu đến đúng một thing với vai trò subject.
 - Mỗi teach **phải** tham chiếu đến đúng một thing với vai trò object.
 - Mỗi is classmate of **phải** tham chiếu đến đúng một thing với vai trò subject.
@@ -448,7 +451,7 @@ quy tắc ngữ nghĩa bắt nguồn từ bảng Constraints, mỗi quy tắc c�
 - Mỗi teaches at **phải** tham chiếu đến đúng một thing với vai trò subject.
 - Mỗi teaches at **phải** tham chiếu đến đúng một thing với vai trò object.
 - Mỗi spouse home **phải** tham chiếu đến đúng một thing với vai trò subject.
-- Mỗi spouse home **phải** tham chiếu đến đúng một thing với vai trò object.
+- Mỗi spouse home **phải** tham chiếu đến đúng một house với vai trò object.
 - Mỗi portrait **phải** có display name, page, image và sort order.
 
 ## 4 Quy tắc định nghĩa

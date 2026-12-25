@@ -116,7 +116,7 @@ export function drawWorld(file, random = Math.random) {
   const colors = shuffled(random, ['teal', 'tomato', 'goldenrod', 'orchid', 'seagreen', 'royalblue']);
   [...kids, other].slice(0, 2).forEach((k, i) => facts.push([k.id, 'hasFavoriteColor', colors[i]]));
   // Three homes on one street, each a House of the world with its number and street; the grandparent, the parent and the neighbour say which is theirs, and
-  // the spouse and the children live where the world concludes they do (with the one they make their home with).
+  // the spouse and the children live where the world concludes they do (the home a spouse states; the home a parent keeps house at).
   const street = shuffled(random, ['Elm St', 'Oak St', 'Mill Rd', 'Park Ave'])[0];
   const homes = [gran, a, c].map((head, i) => ({ head, id: `Home${11 + i * 2}${street.replace(/\W/g, '')}`, label: `${11 + i * 2} ${street}`, number: 11 + i * 2 }));
   for (const h of homes) facts.push([h.id, 'isA', 'House'], [h.id, 'houseNumber', h.number], [h.id, 'onStreet', street], [h.head.id, 'hasHome', h.id]);

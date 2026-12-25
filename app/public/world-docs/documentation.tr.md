@@ -86,8 +86,11 @@ _Read from an ontology by ontology-to-rulebook; rulebook-to-ontology writes the 
 | Empty Building Class is in | “reasoning” alanı üzerinden bağlı kayıt “in” ise doğru. | _Whether the class EmptyBuilding is part of the ontology._ |
 | Is Empty Building | Doğru olma koşulu: “empty building class is in” bayrağı etkin ve “building” bayrağı etkin ve “empty building count” alanı 0 değerine eşit. | _TRUE when this individual is what EmptyBuilding is defined as (closed world: counted over the facts in hand)._ |
 | Has Home As Object Count | “individual” kaydıyla ilişkili, “home holds” sahibi olan “has home links” kayıtlarının sayısı. | _How many hasHome facts hold with this individual as their object._ |
+| Keeps House At As Object Count | “individual” kaydıyla ilişkili, “keeps house at holds” koşulunu sağlayan “keeps house at links” kayıtlarının sayısı. | _How many keepsHouseAt facts hold with this individual as their object._ |
 | Lives At As Object Count | “individual” kaydıyla ilişkili, “lives at holds” koşulunu sağlayan “lives at links” kayıtlarının sayısı. | _How many livesAt facts hold with this individual as their object._ |
-| Is House by Domain | Doğru olma koşulu: “domain range is on” bayrağı etkin ve (“has home as object count” alanı 0 değerinden büyük, “lives at as object count” alanı 0 değerinden büyük, “house number” alanı boş değil veya “on street” alanı boş değil). | _TRUE when a property whose domain or range is House is said of, or links to, this individual, and the Domain and range rule is on._ |
+| Parent Home As Object Count | “individual” kaydıyla ilişkili, “parent home holds” olarak işaretli olan “parent home links” kayıtlarının sayısı. | _How many parentHome facts hold with this individual as their object._ |
+| Spouse Home As Object Count | “individual” kaydıyla ilişkili, “spouse home holds” olarak işaretli olan “spouse home links” kayıtlarının sayısı. | _How many spouseHome facts hold with this individual as their object._ |
+| Is House by Domain | Doğru olma koşulu: “domain range is on” bayrağı etkin ve (“has home as object count” alanı 0 değerinden büyük, “keeps house at as object count” alanı 0 değerinden büyük, “lives at as object count” alanı 0 değerinden büyük, “parent home as object count” alanı 0 değerinden büyük, “spouse home as object count” alanı 0 değerinden büyük, “house number” alanı boş değil veya “on street” alanı boş değil). | _TRUE when a property whose domain or range is House is said of, or links to, this individual, and the Domain and range rule is on._ |
 | House Class is in | “reasoning” alanı üzerinden bağlı kayıt “in” ise doğru. | _Whether the class House is part of the ontology._ |
 | Is House | Doğru olma koşulu: “house class is in” bayrağı etkin ve (“stated house” bayrağı etkin veya “house by domain” bayrağı etkin). | _TRUE when this individual is a House: stated, or concluded._ |
 | Juggles Class is in | “reasoning” alanı üzerinden bağlı kayıt “in” ise doğru. | _Whether the class Juggles is part of the ontology._ |
@@ -121,11 +124,11 @@ _Read from an ontology by ontology-to-rulebook; rulebook-to-ontology writes the 
 <details open>
 <summary>Örnek veri</summary>
 
-| Name ƒ | Label | Is Stated Bandstand | Is Stated Building | Is Stated Child At Home | Is Stated Has No Home Stated | Is Stated House | Is Stated Person | Is Stated School | Is Stated Student | Is Stated Teacher | See Also | Has Favorite Color | Has Grade Level | Has Role | House Number | Is Juggler | On Street | Bandstand Class is in ƒ | Is Bandstand ƒ | Attends As Object Count ƒ | Domain Range is on ƒ | Is School by Domain ƒ | School Class is in ƒ | Is School ƒ | Attends As Subject Count ƒ | Is Student by Domain ƒ | Student Class is in ƒ | Is Student ƒ | Big School Min Size ƒ | Big School Count ƒ | Big School Class is in ƒ | Is Big School ƒ | Big School Student Count ƒ | Big School Student Class is in ƒ | Is Big School Student ƒ | Subclass is on ƒ | Is Building by Subclass ƒ | Building Class is in ƒ | Is Building ƒ | Child At Home Class is in ƒ | Is Child At Home Itself ƒ | Is Has No Home Stated by Subclass ƒ | Has No Home Stated Class is in ƒ | Is Has No Home Stated Itself ƒ | Has Home As Subject Count ƒ | Is Ancestor of As Subject Count ƒ | Is Friend of As Subject Count ƒ | Is Parent of As Subject Count ƒ | Is Sibling of As Subject Count ƒ | Is Spouse of As Subject Count ƒ | Is Ancestor of As Object Count ƒ | Is Friend of As Object Count ƒ | Is Parent of As Object Count ƒ | Is Person by Domain ƒ | Is Not a Parent by Subclass ƒ | Not a Parent Class is in ƒ | Is Not a Parent Itself ƒ | Is Person by Subclass ƒ | Person Class is in ƒ | Is Person ƒ | Has No Home Stated Count ƒ | Is Has No Home Stated by Definition ƒ | Is Has No Home Stated ƒ | Not a Parent Count ƒ | Is Not a Parent by Definition ƒ | Is Not a Parent ƒ | Is Child At Home by Definition ƒ | Is Child At Home ƒ | Empty Building Count ƒ | Empty Building Class is in ƒ | Is Empty Building ƒ | Has Home As Object Count ƒ | Lives At As Object Count ƒ | Is House by Domain ƒ | House Class is in ƒ | Is House ƒ | Juggles Class is in ƒ | Is Juggles ƒ | Teacher Class is in ƒ | Is Teacher ƒ | Is Bandstand Concluded ƒ | Is Building Concluded ƒ | Is Child At Home Concluded ƒ | Is Has No Home Stated Concluded ƒ | Is House Concluded ƒ | Is Person Concluded ƒ | Is School Concluded ƒ | Is Student Concluded ƒ | Is Teacher Concluded ƒ | Disjoint is on ƒ | Is House and Person ƒ | Is Stated Bandstand and in ƒ | Is Stated Building and in ƒ | Is Stated Child At Home and in ƒ | Is Stated Has No Home Stated and in ƒ | Is Stated House and in ƒ | Is Stated Person and in ƒ | Is Stated School and in ƒ | Is Stated Student and in ƒ | Is Stated Teacher and in ƒ | Conclusion Count ƒ | Contradiction Count ƒ | Stated Count ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Bremen Elementary | Bremen Elementary | — | — | — | — | — | — | — | — | — | world:bremen-musician-town | — | — | — | — | — | — | true | — | 4 | true | true | true | true | 0 | false | true | — | 3 | 4 | true | true | 0 | true | — | true | true | true | true | true | — | false | true | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | false | false | true | — | false | true | — | 0 | false | — | 0 | false | — | false | — | 4 | true | — | 0 | 0 | false | true | — | true | — | true | — | — | true | — | — | — | — | true | — | — | true | — | false | false | false | false | false | false | false | false | false | 3 | 0 | 0 |
-| Clara | Clara | — | — | — | — | — | — | — | — | — | world:bremen-musician-town | — | — | — | — | — | — | true | — | 0 | true | false | true | — | 0 | false | true | — | 3 | 0 | true | — | 0 | true | — | true | false | true | — | true | — | false | true | — | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | true | false | true | — | false | true | true | 1 | false | — | 0 | true | true | false | — | 0 | true | — | 0 | 0 | false | true | — | true | — | true | — | — | — | — | — | — | true | — | — | — | true | — | false | false | false | false | false | false | false | false | false | 2 | 0 | 0 |
-| Cleo | Cleo | — | — | — | — | — | — | — | — | — | world:bremen-musician-town | — | 3 | — | — | — | — | true | — | 0 | true | false | true | — | 1 | true | true | true | 3 | 0 | true | — | 1 | true | true | true | false | true | — | true | — | false | true | — | 1 | 0 | 2 | 0 | 1 | 0 | 0 | 2 | 1 | true | false | true | — | true | true | true | 1 | false | — | 0 | true | true | false | — | 0 | true | — | 0 | 0 | false | true | — | true | — | true | — | — | — | — | — | — | true | — | true | — | true | — | false | false | false | false | false | false | false | false | false | 4 | 0 | 1 |
+| Name ƒ | Label | Is Stated Bandstand | Is Stated Building | Is Stated Child At Home | Is Stated Has No Home Stated | Is Stated House | Is Stated Person | Is Stated School | Is Stated Student | Is Stated Teacher | See Also | Has Favorite Color | Has Grade Level | Has Role | House Number | Is Juggler | On Street | Bandstand Class is in ƒ | Is Bandstand ƒ | Attends As Object Count ƒ | Domain Range is on ƒ | Is School by Domain ƒ | School Class is in ƒ | Is School ƒ | Attends As Subject Count ƒ | Is Student by Domain ƒ | Student Class is in ƒ | Is Student ƒ | Big School Min Size ƒ | Big School Count ƒ | Big School Class is in ƒ | Is Big School ƒ | Big School Student Count ƒ | Big School Student Class is in ƒ | Is Big School Student ƒ | Subclass is on ƒ | Is Building by Subclass ƒ | Building Class is in ƒ | Is Building ƒ | Child At Home Class is in ƒ | Is Child At Home Itself ƒ | Is Has No Home Stated by Subclass ƒ | Has No Home Stated Class is in ƒ | Is Has No Home Stated Itself ƒ | Has Home As Subject Count ƒ | Is Ancestor of As Subject Count ƒ | Is Friend of As Subject Count ƒ | Is Parent of As Subject Count ƒ | Is Sibling of As Subject Count ƒ | Is Spouse of As Subject Count ƒ | Is Ancestor of As Object Count ƒ | Is Friend of As Object Count ƒ | Is Parent of As Object Count ƒ | Is Person by Domain ƒ | Is Not a Parent by Subclass ƒ | Not a Parent Class is in ƒ | Is Not a Parent Itself ƒ | Is Person by Subclass ƒ | Person Class is in ƒ | Is Person ƒ | Has No Home Stated Count ƒ | Is Has No Home Stated by Definition ƒ | Is Has No Home Stated ƒ | Not a Parent Count ƒ | Is Not a Parent by Definition ƒ | Is Not a Parent ƒ | Is Child At Home by Definition ƒ | Is Child At Home ƒ | Empty Building Count ƒ | Empty Building Class is in ƒ | Is Empty Building ƒ | Has Home As Object Count ƒ | Keeps House At As Object Count ƒ | Lives At As Object Count ƒ | Parent Home As Object Count ƒ | Spouse Home As Object Count ƒ | Is House by Domain ƒ | House Class is in ƒ | Is House ƒ | Juggles Class is in ƒ | Is Juggles ƒ | Teacher Class is in ƒ | Is Teacher ƒ | Is Bandstand Concluded ƒ | Is Building Concluded ƒ | Is Child At Home Concluded ƒ | Is Has No Home Stated Concluded ƒ | Is House Concluded ƒ | Is Person Concluded ƒ | Is School Concluded ƒ | Is Student Concluded ƒ | Is Teacher Concluded ƒ | Disjoint is on ƒ | Is House and Person ƒ | Is Stated Bandstand and in ƒ | Is Stated Building and in ƒ | Is Stated Child At Home and in ƒ | Is Stated Has No Home Stated and in ƒ | Is Stated House and in ƒ | Is Stated Person and in ƒ | Is Stated School and in ƒ | Is Stated Student and in ƒ | Is Stated Teacher and in ƒ | Conclusion Count ƒ | Contradiction Count ƒ | Stated Count ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Bremen Elementary | Bremen Elementary | — | — | — | — | — | — | — | — | — | world:bremen-musician-town | — | — | — | — | — | — | true | — | 4 | true | true | true | true | 0 | false | true | — | 3 | 4 | true | true | 0 | true | — | true | true | true | true | true | — | false | true | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | false | false | true | — | false | true | — | 0 | false | — | 0 | false | — | false | — | 4 | true | — | 0 | 0 | 0 | 0 | 0 | false | true | — | true | — | true | — | — | true | — | — | — | — | true | — | — | true | — | false | false | false | false | false | false | false | false | false | 3 | 0 | 0 |
+| Clara | Clara | — | — | — | — | — | — | — | — | — | world:bremen-musician-town | — | — | — | — | — | — | true | — | 0 | true | false | true | — | 0 | false | true | — | 3 | 0 | true | — | 0 | true | — | true | false | true | — | true | — | false | true | — | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | true | false | true | — | false | true | true | 1 | false | — | 0 | true | true | false | — | 0 | true | — | 0 | 0 | 0 | 0 | 0 | false | true | — | true | — | true | — | — | — | — | — | — | true | — | — | — | true | — | false | false | false | false | false | false | false | false | false | 2 | 0 | 0 |
+| Cleo | Cleo | — | — | — | — | — | — | — | — | — | world:bremen-musician-town | — | 3 | — | — | — | — | true | — | 0 | true | false | true | — | 1 | true | true | true | 3 | 0 | true | — | 1 | true | true | true | false | true | — | true | — | false | true | — | 1 | 0 | 2 | 0 | 1 | 0 | 0 | 2 | 1 | true | false | true | — | true | true | true | 1 | false | — | 0 | true | true | false | — | 0 | true | — | 0 | 0 | 0 | 0 | 0 | false | true | — | true | — | true | — | — | — | — | — | — | true | — | true | — | true | — | false | false | false | false | false | false | false | false | false | 4 | 0 | 1 |
 
 _ƒ, hesaplanan bir sütunu gösterir._
 
@@ -218,9 +221,11 @@ _ƒ, hesaplanan bir sütunu gösterir._
 | Reasoning | Tanımlı bir öznitelik. | _The row of Reasoning this row reads its switches from._ |
 | Has Home is in | “reasoning” alanı üzerinden bağlı kayıt “home is in” sahibi ise doğru. | _Whether hasHome is part of the ontology._ |
 | Has Home Holds | Doğru olma koşulu: “stated” bayrağı etkin ve “home is in” bayrağı etkin. | _TRUE when this row states hasHome from Subject to Object._ |
-| Lives At is in | “reasoning” alanı üzerinden bağlı kayıt “in” ise doğru. | _Whether livesAt is part of the ontology._ |
+| Keeps House At is in | “reasoning” alanı üzerinden bağlı kayıt “in” ise doğru. | _Whether keepsHouseAt is part of the ontology._ |
 | Subproperty is on | “reasoning” alanı üzerinden bağlı kayıt “on” ise doğru. | _Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of._ |
-| Lives At Holds | Doğru olma koşulu: “stated” bayrağı etkin, “home is in” bayrağı etkin, “lives at is in” bayrağı etkin, “subproperty is on” bayrağı etkin ve “subject” alanı “object” alanı değerine eşit değil. | _TRUE when this row makes livesAt true from Subject to Object: stated, or concluded by the rules subproperty._ |
+| Keeps House At Holds | Doğru olma koşulu: “stated” bayrağı etkin, “home is in” bayrağı etkin, “keeps house at is in” bayrağı etkin, “subproperty is on” bayrağı etkin ve “subject” alanı “object” alanı değerine eşit değil. | _TRUE when this row makes keepsHouseAt true from Subject to Object: stated, or concluded by the rules subproperty._ |
+| Lives At is in | “reasoning” alanı üzerinden bağlı kayıt “in” ise doğru. | _Whether livesAt is part of the ontology._ |
+| Lives At Holds | Doğru olma koşulu: “stated” bayrağı etkin, “home is in” bayrağı etkin, “keeps house at is in” bayrağı etkin, “lives at is in” bayrağı etkin, “subproperty is on” bayrağı etkin ve “subject” alanı “object” alanı değerine eşit değil. | _TRUE when this row makes livesAt true from Subject to Object: stated, or concluded by the rules subproperty._ |
 | Has Home is Concluded | Doğru olma koşulu: “home holds” bayrağı etkin ve “stated” bayrağı etkin değil. | _TRUE when hasHome holds on this row and nobody stated it: a conclusion._ |
 | Subject Label | “subject” alanı üzerinden bağlı kaydın “name” alanı. | _The name of the individual the row begins at._ |
 | Object Label | “object” alanı üzerinden bağlı kaydın “name” alanı. | _The name of the individual the row ends at._ |
@@ -231,11 +236,11 @@ _ƒ, hesaplanan bir sütunu gösterir._
 <details open>
 <summary>Örnek veri</summary>
 
-| Name ƒ | Is Stated | Has Home is in ƒ | Has Home Holds ƒ | Lives At is in ƒ | Subproperty is on ƒ | Lives At Holds ƒ | Has Home is Concluded ƒ | Subject Label ƒ | Object Label ƒ | Has Home is Stated and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Clara has home 12 Old Mill Rd | true | true | true | true | true | true | — | Clara | 12 Old Mill Rd | true | 0 | 1 |
-| Cleo has home 3 Market Sq | true | true | true | true | true | true | — | Cleo | 3 Market Sq | true | 0 | 1 |
-| Dax has home 16 Old Mill Rd | true | true | true | true | true | true | — | Dax | 16 Old Mill Rd | true | 0 | 1 |
+| Name ƒ | Is Stated | Has Home is in ƒ | Has Home Holds ƒ | Keeps House At is in ƒ | Subproperty is on ƒ | Keeps House At Holds ƒ | Lives At is in ƒ | Lives At Holds ƒ | Has Home is Concluded ƒ | Subject Label ƒ | Object Label ƒ | Has Home is Stated and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Clara has home 12 Old Mill Rd | true | true | true | true | true | true | true | true | — | Clara | 12 Old Mill Rd | true | 0 | 1 |
+| Cleo has home 3 Market Sq | true | true | true | true | true | true | true | true | — | Cleo | 3 Market Sq | true | 0 | 1 |
+| Dax has home 16 Old Mill Rd | true | true | true | true | true | true | true | true | — | Dax | 16 Old Mill Rd | true | 0 | 1 |
 
 _ƒ, hesaplanan bir sütunu gösterir._
 
@@ -269,6 +274,77 @@ _ƒ, hesaplanan bir sütunu gösterir._
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Martin is spouse of Clara | true | true | true | true | true | 0 | true | — | Martin | Clara | true | 0 | 1 |
 | Clara is spouse of Martin | false | true | — | true | — | 1 | true | true | Clara | Martin | false | 1 | 0 |
+
+_ƒ, hesaplanan bir sütunu gösterir._
+
+</details>
+
+| Terim | Açıklama | Açıklayıcı Not |
+|------|-------------|-------------------|
+| **Parent Home Link** | parentHome: one row per pair it links. | — |
+| Name | Hesaplanan değer: “subject label” alanı, ardından “ lives at a parent's home ”, ardından “object label” alanı. | _The row in words._ |
+| Subject | Tanımlı bir öznitelik. | — |
+| Object | Tanımlı bir öznitelik. | — |
+| Is Stated | Tanımlı bir öznitelik. | — |
+| Reasoning | Tanımlı bir öznitelik. | _The row of Reasoning this row reads its switches from._ |
+| Parent Home is in | “reasoning” alanı üzerinden bağlı kayıt “in” ise doğru. | _Whether parentHome is part of the ontology._ |
+| Parent Home Stated Here | Doğru olma koşulu: “stated” bayrağı etkin ve “parent home is in” bayrağı etkin. | _TRUE when this row states parentHome from Subject to Object._ |
+| Parent Home From Parent Home Paths Count | “parent home link” kaydıyla ilişkili “parent home paths” kayıtlarının sayısı. | _How many rows of ParentHomePaths make parentHome true between this row's two ends._ |
+| Parent Home Holds | Doğru olma koşulu: “parent home stated here” bayrağı etkin veya “parent home from parent home paths count” alanı 0 değerinden büyük. | _TRUE when parentHome holds from Subject to Object: stated here, or made true by a row of another table._ |
+| Lives At is in | “reasoning” alanı üzerinden bağlı kayıt “in” ise doğru. | _Whether livesAt is part of the ontology._ |
+| Subproperty is on | “reasoning” alanı üzerinden bağlı kayıt “on” ise doğru. | _Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of._ |
+| Lives At Holds | Doğru olma koşulu: “stated” bayrağı etkin, “lives at is in” bayrağı etkin, “parent home is in” bayrağı etkin, “subproperty is on” bayrağı etkin ve “subject” alanı “object” alanı değerine eşit değil. | _TRUE when this row makes livesAt true from Subject to Object: stated, or concluded by the rules subproperty._ |
+| Parent Home is Concluded | Doğru olma koşulu: “parent home holds” bayrağı etkin ve “stated” bayrağı etkin değil. | _TRUE when parentHome holds on this row and nobody stated it: a conclusion._ |
+| Subject Label | “subject” alanı üzerinden bağlı kaydın “name” alanı. | _The name of the individual the row begins at._ |
+| Object Label | “object” alanı üzerinden bağlı kaydın “name” alanı. | _The name of the individual the row ends at._ |
+| Parent Home is Stated and in | Doğru olma koşulu: “stated” bayrağı etkin ve “parent home is in” bayrağı etkin. | _TRUE when this row states parentHome and parentHome is part of the ontology._ |
+| Conclusion Count | Öncelik sırasına göre belirlenir: “parent home is concluded” bayrağı etkin ise 1; diğer tüm durumlarda 0. | _How many conclusions are counted on this row._ |
+| Stated Count | Öncelik sırasına göre belirlenir: “parent home is stated and in” bayrağı etkin ise 1; diğer tüm durumlarda 0. | _How many facts this row states._ |
+
+<details open>
+<summary>Örnek veri</summary>
+
+| Name ƒ | Is Stated | Parent Home is in ƒ | Parent Home Stated Here ƒ | Parent Home From Parent Home Paths Count ƒ | Parent Home Holds ƒ | Lives At is in ƒ | Subproperty is on ƒ | Lives At Holds ƒ | Parent Home is Concluded ƒ | Subject Label ƒ | Object Label ƒ | Parent Home is Stated and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Cleo lives at a parent's home 3 Market Sq | false | true | — | 0 | — | true | true | — | — | Cleo | 3 Market Sq | false | 0 | 0 |
+| Donny lives at a parent's home 12 Old Mill Rd | false | true | — | 0 | — | true | true | — | — | Donny | 12 Old Mill Rd | false | 0 | 0 |
+| Martin lives at a parent's home 14 Old Mill Rd | false | true | — | 0 | — | true | true | — | — | Martin | 14 Old Mill Rd | false | 0 | 0 |
+
+_ƒ, hesaplanan bir sütunu gösterir._
+
+</details>
+
+| Terim | Açıklama | Açıklayıcı Not |
+|------|-------------|-------------------|
+| **Spouse Home Link** | spouseHome: one row per pair it links. | — |
+| Name | Hesaplanan değer: “subject label” alanı, ardından “ lives at their spouse's home ”, ardından “object label” alanı. | _The row in words._ |
+| Subject | Tanımlı bir öznitelik. | — |
+| Object | Tanımlı bir öznitelik. | — |
+| Is Stated | Tanımlı bir öznitelik. | — |
+| Reasoning | Tanımlı bir öznitelik. | _The row of Reasoning this row reads its switches from._ |
+| Spouse Home is in | “reasoning” alanı üzerinden bağlı kayıt “in” ise doğru. | _Whether spouseHome is part of the ontology._ |
+| Spouse Home Stated Here | Doğru olma koşulu: “stated” bayrağı etkin ve “spouse home is in” bayrağı etkin. | _TRUE when this row states spouseHome from Subject to Object._ |
+| Spouse Home From Spouse Home Paths Count | “spouse home link” kaydıyla ilişkili “spouse home paths” kayıtlarının sayısı. | _How many rows of SpouseHomePaths make spouseHome true between this row's two ends._ |
+| Spouse Home Holds | Doğru olma koşulu: “spouse home stated here” bayrağı etkin veya “spouse home from spouse home paths count” alanı 0 değerinden büyük. | _TRUE when spouseHome holds from Subject to Object: stated here, or made true by a row of another table._ |
+| Keeps House At is in | “reasoning” alanı üzerinden bağlı kayıt “in” ise doğru. | _Whether keepsHouseAt is part of the ontology._ |
+| Subproperty is on | “reasoning” alanı üzerinden bağlı kayıt “on” ise doğru. | _Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of._ |
+| Keeps House At Holds | Doğru olma koşulu: “stated” bayrağı etkin, “keeps house at is in” bayrağı etkin, “spouse home is in” bayrağı etkin, “subproperty is on” bayrağı etkin ve “subject” alanı “object” alanı değerine eşit değil. | _TRUE when this row makes keepsHouseAt true from Subject to Object: stated, or concluded by the rules subproperty._ |
+| Lives At is in | “reasoning” alanı üzerinden bağlı kayıt “in” ise doğru. | _Whether livesAt is part of the ontology._ |
+| Lives At Holds | Doğru olma koşulu: “stated” bayrağı etkin, “keeps house at is in” bayrağı etkin, “lives at is in” bayrağı etkin, “spouse home is in” bayrağı etkin, “subproperty is on” bayrağı etkin ve “subject” alanı “object” alanı değerine eşit değil. | _TRUE when this row makes livesAt true from Subject to Object: stated, or concluded by the rules subproperty._ |
+| Spouse Home is Concluded | Doğru olma koşulu: “spouse home holds” bayrağı etkin ve “stated” bayrağı etkin değil. | _TRUE when spouseHome holds on this row and nobody stated it: a conclusion._ |
+| Subject Label | “subject” alanı üzerinden bağlı kaydın “name” alanı. | _The name of the individual the row begins at._ |
+| Object Label | “object” alanı üzerinden bağlı kaydın “name” alanı. | _The name of the individual the row ends at._ |
+| Spouse Home is Stated and in | Doğru olma koşulu: “stated” bayrağı etkin ve “spouse home is in” bayrağı etkin. | _TRUE when this row states spouseHome and spouseHome is part of the ontology._ |
+| Conclusion Count | Öncelik sırasına göre belirlenir: “spouse home is concluded” bayrağı etkin ise 1; diğer tüm durumlarda 0. | _How many conclusions are counted on this row._ |
+| Stated Count | Öncelik sırasına göre belirlenir: “spouse home is stated and in” bayrağı etkin ise 1; diğer tüm durumlarda 0. | _How many facts this row states._ |
+
+<details open>
+<summary>Örnek veri</summary>
+
+| Name ƒ | Is Stated | Spouse Home is in ƒ | Spouse Home Stated Here ƒ | Spouse Home From Spouse Home Paths Count ƒ | Spouse Home Holds ƒ | Keeps House At is in ƒ | Subproperty is on ƒ | Keeps House At Holds ƒ | Lives At is in ƒ | Lives At Holds ƒ | Spouse Home is Concluded ƒ | Subject Label ƒ | Object Label ƒ | Spouse Home is Stated and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Clara lives at their spouse's home 12 Old Mill Rd | false | true | — | 0 | — | true | true | — | true | — | — | Clara | 12 Old Mill Rd | false | 0 | 0 |
+| Martin lives at their spouse's home 12 Old Mill Rd | false | true | — | 0 | — | true | true | — | true | — | — | Martin | 12 Old Mill Rd | false | 0 | 0 |
 
 _ƒ, hesaplanan bir sütunu gösterir._
 
@@ -344,101 +420,36 @@ _ƒ, hesaplanan bir sütunu gösterir._
 
 | Terim | Açıklama | Açıklayıcı Not |
 |------|-------------|-------------------|
-| **Lives At Link** | livesAt: one row per pair it links. | — |
-| Name | Hesaplanan değer: “subject label” alanı, ardından “ lives at ”, ardından “object label” alanı. | _The row in words._ |
+| **Keeps House At Link** | keepsHouseAt: one row per pair it links. | — |
+| Name | Hesaplanan değer: “subject label” alanı, ardından “ keeps house at ”, ardından “object label” alanı. | _The row in words._ |
 | Subject | Tanımlı bir öznitelik. | — |
 | Object | Tanımlı bir öznitelik. | — |
 | Is Stated | Tanımlı bir öznitelik. | — |
 | Reasoning | Tanımlı bir öznitelik. | _The row of Reasoning this row reads its switches from._ |
+| Keeps House At is in | “reasoning” alanı üzerinden bağlı kayıt “in” ise doğru. | _Whether keepsHouseAt is part of the ontology._ |
+| Keeps House At Stated Here | Doğru olma koşulu: “stated” bayrağı etkin ve “keeps house at is in” bayrağı etkin. | _TRUE when this row states keepsHouseAt from Subject to Object._ |
+| Keeps House At From Has Home Links Count | “keeps house at link” kaydıyla ilişkili “has home links” kayıtlarının sayısı. | _How many rows of HasHomeLinks make keepsHouseAt true between this row's two ends._ |
+| Keeps House At From Spouse Home Links Count | “keeps house at link” kaydıyla ilişkili “spouse home links” kayıtlarının sayısı. | _How many rows of SpouseHomeLinks make keepsHouseAt true between this row's two ends._ |
+| Keeps House At From Spouse Home Paths Count | “keeps house at link” kaydıyla ilişkili “spouse home paths” kayıtlarının sayısı. | _How many rows of SpouseHomePaths make keepsHouseAt true between this row's two ends._ |
+| Keeps House At Holds | Doğru olma koşulu: “keeps house at stated here” bayrağı etkin, “keeps house at from has home links count” alanı 0 değerinden büyük, “keeps house at from spouse home links count” alanı 0 değerinden büyük veya “keeps house at from spouse home paths count” alanı 0 değerinden büyük. | _TRUE when keepsHouseAt holds from Subject to Object: stated here, or made true by a row of another table._ |
 | Lives At is in | “reasoning” alanı üzerinden bağlı kayıt “in” ise doğru. | _Whether livesAt is part of the ontology._ |
-| Lives At Stated Here | Doğru olma koşulu: “stated” bayrağı etkin ve “lives at is in” bayrağı etkin. | _TRUE when this row states livesAt from Subject to Object._ |
-| Lives At From Has Home Links Count | “lives at link” kaydıyla ilişkili “has home links” kayıtlarının sayısı. | _How many rows of HasHomeLinks make livesAt true between this row's two ends._ |
-| Lives At From Lives At Paths Count | “lives at link” kaydıyla ilişkili “lives at paths” kayıtlarının sayısı. | _How many rows of LivesAtPaths make livesAt true between this row's two ends._ |
-| Lives At Holds | Doğru olma koşulu: “lives at stated here” bayrağı etkin, “lives at from has home links count” alanı 0 değerinden büyük veya “lives at from lives at paths count” alanı 0 değerinden büyük. | _TRUE when livesAt holds from Subject to Object: stated here, or made true by a row of another table._ |
-| Lives At is Concluded | Doğru olma koşulu: “lives at holds” bayrağı etkin ve “stated” bayrağı etkin değil. | _TRUE when livesAt holds on this row and nobody stated it: a conclusion._ |
-| Subject Label | “subject” alanı üzerinden bağlı kaydın “name” alanı. | _The name of the individual the row begins at._ |
-| Object Label | “object” alanı üzerinden bağlı kaydın “name” alanı. | _The name of the individual the row ends at._ |
-| Lives At is Stated and in | Doğru olma koşulu: “stated” bayrağı etkin ve “lives at is in” bayrağı etkin. | _TRUE when this row states livesAt and livesAt is part of the ontology._ |
-| Conclusion Count | Öncelik sırasına göre belirlenir: “lives at is concluded” bayrağı etkin ise 1; diğer tüm durumlarda 0. | _How many conclusions are counted on this row._ |
-| Stated Count | Öncelik sırasına göre belirlenir: “lives at is stated and in” bayrağı etkin ise 1; diğer tüm durumlarda 0. | _How many facts this row states._ |
-
-<details open>
-<summary>Örnek veri</summary>
-
-| Name ƒ | Is Stated | Lives At is in ƒ | Lives At Stated Here ƒ | Lives At From Has Home Links Count ƒ | Lives At From Lives At Paths Count ƒ | Lives At Holds ƒ | Lives At is Concluded ƒ | Subject Label ƒ | Object Label ƒ | Lives At is Stated and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Clara lives at 12 Old Mill Rd | false | true | — | 1 | 0 | true | true | Clara | 12 Old Mill Rd | false | 1 | 0 |
-| Clara lives at 14 Old Mill Rd | false | true | — | 0 | 0 | — | — | Clara | 14 Old Mill Rd | false | 0 | 0 |
-| Cleo lives at 3 Market Sq | false | true | — | 1 | 0 | true | true | Cleo | 3 Market Sq | false | 1 | 0 |
-
-_ƒ, hesaplanan bir sütunu gösterir._
-
-</details>
-
-| Terim | Açıklama | Açıklayıcı Not |
-|------|-------------|-------------------|
-| **Parent Home Link** | parentHome: one row per pair it links. | — |
-| Name | Hesaplanan değer: “subject label” alanı, ardından “ makes their home with their parent ”, ardından “object label” alanı. | _The row in words._ |
-| Subject | Tanımlı bir öznitelik. | — |
-| Object | Tanımlı bir öznitelik. | — |
-| Is Stated | Tanımlı bir öznitelik. | — |
-| Reasoning | Tanımlı bir öznitelik. | _The row of Reasoning this row reads its switches from._ |
-| Parent Home is in | “reasoning” alanı üzerinden bağlı kayıt “in” ise doğru. | _Whether parentHome is part of the ontology._ |
-| Parent Home Stated Here | Doğru olma koşulu: “stated” bayrağı etkin ve “parent home is in” bayrağı etkin. | _TRUE when this row states parentHome from Subject to Object._ |
-| Parent Home From Parent Home Paths Count | “parent home link” kaydıyla ilişkili “parent home paths” kayıtlarının sayısı. | _How many rows of ParentHomePaths make parentHome true between this row's two ends._ |
-| Parent Home Holds | Doğru olma koşulu: “parent home stated here” bayrağı etkin veya “parent home from parent home paths count” alanı 0 değerinden büyük. | _TRUE when parentHome holds from Subject to Object: stated here, or made true by a row of another table._ |
-| Home With is in | “reasoning” alanı üzerinden bağlı kayıt “in” ise doğru. | _Whether homeWith is part of the ontology._ |
 | Subproperty is on | “reasoning” alanı üzerinden bağlı kayıt “on” ise doğru. | _Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of._ |
-| Home With Holds | Doğru olma koşulu: “stated” bayrağı etkin, “home with is in” bayrağı etkin, “parent home is in” bayrağı etkin, “subproperty is on” bayrağı etkin ve “subject” alanı “object” alanı değerine eşit değil. | _TRUE when this row makes homeWith true from Subject to Object: stated, or concluded by the rules subproperty._ |
-| Parent Home is Concluded | Doğru olma koşulu: “parent home holds” bayrağı etkin ve “stated” bayrağı etkin değil. | _TRUE when parentHome holds on this row and nobody stated it: a conclusion._ |
+| Lives At Holds | Doğru olma koşulu: “stated” bayrağı etkin, “keeps house at is in” bayrağı etkin, “lives at is in” bayrağı etkin, “subproperty is on” bayrağı etkin ve “subject” alanı “object” alanı değerine eşit değil. | _TRUE when this row makes livesAt true from Subject to Object: stated, or concluded by the rules subproperty._ |
+| Keeps House At is Concluded | Doğru olma koşulu: “keeps house at holds” bayrağı etkin ve “stated” bayrağı etkin değil. | _TRUE when keepsHouseAt holds on this row and nobody stated it: a conclusion._ |
 | Subject Label | “subject” alanı üzerinden bağlı kaydın “name” alanı. | _The name of the individual the row begins at._ |
 | Object Label | “object” alanı üzerinden bağlı kaydın “name” alanı. | _The name of the individual the row ends at._ |
-| Parent Home is Stated and in | Doğru olma koşulu: “stated” bayrağı etkin ve “parent home is in” bayrağı etkin. | _TRUE when this row states parentHome and parentHome is part of the ontology._ |
-| Conclusion Count | Öncelik sırasına göre belirlenir: “parent home is concluded” bayrağı etkin ise 1; diğer tüm durumlarda 0. | _How many conclusions are counted on this row._ |
-| Stated Count | Öncelik sırasına göre belirlenir: “parent home is stated and in” bayrağı etkin ise 1; diğer tüm durumlarda 0. | _How many facts this row states._ |
+| Keeps House At is Stated and in | Doğru olma koşulu: “stated” bayrağı etkin ve “keeps house at is in” bayrağı etkin. | _TRUE when this row states keepsHouseAt and keepsHouseAt is part of the ontology._ |
+| Conclusion Count | Öncelik sırasına göre belirlenir: “keeps house at is concluded” bayrağı etkin ise 1; diğer tüm durumlarda 0. | _How many conclusions are counted on this row._ |
+| Stated Count | Öncelik sırasına göre belirlenir: “keeps house at is stated and in” bayrağı etkin ise 1; diğer tüm durumlarda 0. | _How many facts this row states._ |
 
 <details open>
 <summary>Örnek veri</summary>
 
-| Name ƒ | Is Stated | Parent Home is in ƒ | Parent Home Stated Here ƒ | Parent Home From Parent Home Paths Count ƒ | Parent Home Holds ƒ | Home With is in ƒ | Subproperty is on ƒ | Home With Holds ƒ | Parent Home is Concluded ƒ | Subject Label ƒ | Object Label ƒ | Parent Home is Stated and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Cleo makes their home with their parent Ms. Carter | false | true | — | 0 | — | true | true | — | — | Cleo | Ms. Carter | false | 0 | 0 |
-| Donny makes their home with their parent Martin | false | true | — | 0 | — | true | true | — | — | Donny | Martin | false | 0 | 0 |
-| Martin makes their home with their parent Otto | false | true | — | 0 | — | true | true | — | — | Martin | Otto | false | 0 | 0 |
-
-_ƒ, hesaplanan bir sütunu gösterir._
-
-</details>
-
-| Terim | Açıklama | Açıklayıcı Not |
-|------|-------------|-------------------|
-| **Spouse Home Link** | spouseHome: one row per pair it links. | — |
-| Name | Hesaplanan değer: “subject label” alanı, ardından “ makes their home with their spouse ”, ardından “object label” alanı. | _The row in words._ |
-| Subject | Tanımlı bir öznitelik. | — |
-| Object | Tanımlı bir öznitelik. | — |
-| Is Stated | Tanımlı bir öznitelik. | — |
-| Reasoning | Tanımlı bir öznitelik. | _The row of Reasoning this row reads its switches from._ |
-| Spouse Home is in | “reasoning” alanı üzerinden bağlı kayıt “in” ise doğru. | _Whether spouseHome is part of the ontology._ |
-| Spouse Home Stated Here | Doğru olma koşulu: “stated” bayrağı etkin ve “spouse home is in” bayrağı etkin. | _TRUE when this row states spouseHome from Subject to Object._ |
-| Spouse Home From Spouse Home Paths Count | “spouse home link” kaydıyla ilişkili “spouse home paths” kayıtlarının sayısı. | _How many rows of SpouseHomePaths make spouseHome true between this row's two ends._ |
-| Spouse Home Holds | Doğru olma koşulu: “spouse home stated here” bayrağı etkin veya “spouse home from spouse home paths count” alanı 0 değerinden büyük. | _TRUE when spouseHome holds from Subject to Object: stated here, or made true by a row of another table._ |
-| Home With is in | “reasoning” alanı üzerinden bağlı kayıt “in” ise doğru. | _Whether homeWith is part of the ontology._ |
-| Subproperty is on | “reasoning” alanı üzerinden bağlı kayıt “on” ise doğru. | _Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of._ |
-| Home With Holds | Doğru olma koşulu: “stated” bayrağı etkin, “home with is in” bayrağı etkin, “spouse home is in” bayrağı etkin, “subproperty is on” bayrağı etkin ve “subject” alanı “object” alanı değerine eşit değil. | _TRUE when this row makes homeWith true from Subject to Object: stated, or concluded by the rules subproperty._ |
-| Spouse Home is Concluded | Doğru olma koşulu: “spouse home holds” bayrağı etkin ve “stated” bayrağı etkin değil. | _TRUE when spouseHome holds on this row and nobody stated it: a conclusion._ |
-| Subject Label | “subject” alanı üzerinden bağlı kaydın “name” alanı. | _The name of the individual the row begins at._ |
-| Object Label | “object” alanı üzerinden bağlı kaydın “name” alanı. | _The name of the individual the row ends at._ |
-| Spouse Home is Stated and in | Doğru olma koşulu: “stated” bayrağı etkin ve “spouse home is in” bayrağı etkin. | _TRUE when this row states spouseHome and spouseHome is part of the ontology._ |
-| Conclusion Count | Öncelik sırasına göre belirlenir: “spouse home is concluded” bayrağı etkin ise 1; diğer tüm durumlarda 0. | _How many conclusions are counted on this row._ |
-| Stated Count | Öncelik sırasına göre belirlenir: “spouse home is stated and in” bayrağı etkin ise 1; diğer tüm durumlarda 0. | _How many facts this row states._ |
-
-<details open>
-<summary>Örnek veri</summary>
-
-| Name ƒ | Is Stated | Spouse Home is in ƒ | Spouse Home Stated Here ƒ | Spouse Home From Spouse Home Paths Count ƒ | Spouse Home Holds ƒ | Home With is in ƒ | Subproperty is on ƒ | Home With Holds ƒ | Spouse Home is Concluded ƒ | Subject Label ƒ | Object Label ƒ | Spouse Home is Stated and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Clara makes their home with their spouse Martin | false | true | — | 0 | — | true | true | — | — | Clara | Martin | false | 0 | 0 |
-| Martin makes their home with their spouse Clara | false | true | — | 0 | — | true | true | — | — | Martin | Clara | false | 0 | 0 |
+| Name ƒ | Is Stated | Keeps House At is in ƒ | Keeps House At Stated Here ƒ | Keeps House At From Has Home Links Count ƒ | Keeps House At From Spouse Home Links Count ƒ | Keeps House At From Spouse Home Paths Count ƒ | Keeps House At Holds ƒ | Lives At is in ƒ | Subproperty is on ƒ | Lives At Holds ƒ | Keeps House At is Concluded ƒ | Subject Label ƒ | Object Label ƒ | Keeps House At is Stated and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Clara keeps house at 12 Old Mill Rd | false | true | — | 1 | 0 | 0 | true | true | true | — | true | Clara | 12 Old Mill Rd | false | 1 | 0 |
+| Cleo keeps house at 3 Market Sq | false | true | — | 1 | 0 | 0 | true | true | true | — | true | Cleo | 3 Market Sq | false | 1 | 0 |
+| Dax keeps house at 16 Old Mill Rd | false | true | — | 1 | 0 | 0 | true | true | true | — | true | Dax | 16 Old Mill Rd | false | 1 | 0 |
 
 _ƒ, hesaplanan bir sütunu gösterir._
 
@@ -509,6 +520,43 @@ _ƒ, hesaplanan bir sütunu gösterir._
 
 | Terim | Açıklama | Açıklayıcı Not |
 |------|-------------|-------------------|
+| **Lives At Link** | livesAt: one row per pair it links. | — |
+| Name | Hesaplanan değer: “subject label” alanı, ardından “ lives at ”, ardından “object label” alanı. | _The row in words._ |
+| Subject | Tanımlı bir öznitelik. | — |
+| Object | Tanımlı bir öznitelik. | — |
+| Is Stated | Tanımlı bir öznitelik. | — |
+| Reasoning | Tanımlı bir öznitelik. | _The row of Reasoning this row reads its switches from._ |
+| Lives At is in | “reasoning” alanı üzerinden bağlı kayıt “in” ise doğru. | _Whether livesAt is part of the ontology._ |
+| Lives At Stated Here | Doğru olma koşulu: “stated” bayrağı etkin ve “lives at is in” bayrağı etkin. | _TRUE when this row states livesAt from Subject to Object._ |
+| Lives At From Has Home Links Count | “lives at link” kaydıyla ilişkili “has home links” kayıtlarının sayısı. | _How many rows of HasHomeLinks make livesAt true between this row's two ends._ |
+| Lives At From Keeps House At Links Count | “lives at link” kaydıyla ilişkili “keeps house at links” kayıtlarının sayısı. | _How many rows of KeepsHouseAtLinks make livesAt true between this row's two ends._ |
+| Lives At From Parent Home Links Count | “lives at link” kaydıyla ilişkili “parent home links” kayıtlarının sayısı. | _How many rows of ParentHomeLinks make livesAt true between this row's two ends._ |
+| Lives At From Parent Home Paths Count | “lives at link” kaydıyla ilişkili “parent home paths” kayıtlarının sayısı. | _How many rows of ParentHomePaths make livesAt true between this row's two ends._ |
+| Lives At From Spouse Home Links Count | “lives at link” kaydıyla ilişkili “spouse home links” kayıtlarının sayısı. | _How many rows of SpouseHomeLinks make livesAt true between this row's two ends._ |
+| Lives At From Spouse Home Paths Count | “lives at link” kaydıyla ilişkili “spouse home paths” kayıtlarının sayısı. | _How many rows of SpouseHomePaths make livesAt true between this row's two ends._ |
+| Lives At Holds | Doğru olma koşulu: “lives at stated here” bayrağı etkin, “lives at from has home links count” alanı 0 değerinden büyük, “lives at from keeps house at links count” alanı 0 değerinden büyük, “lives at from parent home links count” alanı 0 değerinden büyük, “lives at from parent home paths count” alanı 0 değerinden büyük, “lives at from spouse home links count” alanı 0 değerinden büyük veya “lives at from spouse home paths count” alanı 0 değerinden büyük. | _TRUE when livesAt holds from Subject to Object: stated here, or made true by a row of another table._ |
+| Lives At is Concluded | Doğru olma koşulu: “lives at holds” bayrağı etkin ve “stated” bayrağı etkin değil. | _TRUE when livesAt holds on this row and nobody stated it: a conclusion._ |
+| Subject Label | “subject” alanı üzerinden bağlı kaydın “name” alanı. | _The name of the individual the row begins at._ |
+| Object Label | “object” alanı üzerinden bağlı kaydın “name” alanı. | _The name of the individual the row ends at._ |
+| Lives At is Stated and in | Doğru olma koşulu: “stated” bayrağı etkin ve “lives at is in” bayrağı etkin. | _TRUE when this row states livesAt and livesAt is part of the ontology._ |
+| Conclusion Count | Öncelik sırasına göre belirlenir: “lives at is concluded” bayrağı etkin ise 1; diğer tüm durumlarda 0. | _How many conclusions are counted on this row._ |
+| Stated Count | Öncelik sırasına göre belirlenir: “lives at is stated and in” bayrağı etkin ise 1; diğer tüm durumlarda 0. | _How many facts this row states._ |
+
+<details open>
+<summary>Örnek veri</summary>
+
+| Name ƒ | Is Stated | Lives At is in ƒ | Lives At Stated Here ƒ | Lives At From Has Home Links Count ƒ | Lives At From Keeps House At Links Count ƒ | Lives At From Parent Home Links Count ƒ | Lives At From Parent Home Paths Count ƒ | Lives At From Spouse Home Links Count ƒ | Lives At From Spouse Home Paths Count ƒ | Lives At Holds ƒ | Lives At is Concluded ƒ | Subject Label ƒ | Object Label ƒ | Lives At is Stated and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Clara lives at 12 Old Mill Rd | false | true | — | 1 | 0 | 0 | 0 | 0 | 0 | true | true | Clara | 12 Old Mill Rd | false | 1 | 0 |
+| Cleo lives at 3 Market Sq | false | true | — | 1 | 0 | 0 | 0 | 0 | 0 | true | true | Cleo | 3 Market Sq | false | 1 | 0 |
+| Dax lives at 16 Old Mill Rd | false | true | — | 1 | 0 | 0 | 0 | 0 | 0 | true | true | Dax | 16 Old Mill Rd | false | 1 | 0 |
+
+_ƒ, hesaplanan bir sütunu gösterir._
+
+</details>
+
+| Terim | Açıklama | Açıklayıcı Not |
+|------|-------------|-------------------|
 | **Teaches At Link** | teachesAt: one row per pair it links. | — |
 | Name | Hesaplanan değer: “subject label” alanı, ardından “ teaches at ”, ardından “object label” alanı. | _The row in words._ |
 | Subject | Tanımlı bir öznitelik. | — |
@@ -525,45 +573,6 @@ _ƒ, hesaplanan bir sütunu gösterir._
 | Teaches At is Stated and in | Doğru olma koşulu: “stated” bayrağı etkin ve “teaches at is in” bayrağı etkin. | _TRUE when this row states teachesAt and teachesAt is part of the ontology._ |
 | Conclusion Count | Öncelik sırasına göre belirlenir: “teaches at is concluded” bayrağı etkin ise 1; diğer tüm durumlarda 0. | _How many conclusions are counted on this row._ |
 | Stated Count | Öncelik sırasına göre belirlenir: “teaches at is stated and in” bayrağı etkin ise 1; diğer tüm durumlarda 0. | _How many facts this row states._ |
-
-| Terim | Açıklama | Açıklayıcı Not |
-|------|-------------|-------------------|
-| **Home With Link** | homeWith: one row per pair it links. | — |
-| Name | Hesaplanan değer: “subject label” alanı, ardından “ makes their home with ”, ardından “object label” alanı. | _The row in words._ |
-| Subject | Tanımlı bir öznitelik. | — |
-| Object | Tanımlı bir öznitelik. | — |
-| Is Stated | Tanımlı bir öznitelik. | — |
-| Reasoning | Tanımlı bir öznitelik. | _The row of Reasoning this row reads its switches from._ |
-| Home With is in | “reasoning” alanı üzerinden bağlı kayıt “in” ise doğru. | _Whether homeWith is part of the ontology._ |
-| Home With Stated Here | Doğru olma koşulu: “stated” bayrağı etkin ve “home with is in” bayrağı etkin. | _TRUE when this row states homeWith from Subject to Object._ |
-| Home With From Parent Home Links Count | “home with link” kaydıyla ilişkili “parent home links” kayıtlarının sayısı. | _How many rows of ParentHomeLinks make homeWith true between this row's two ends._ |
-| Home With From Parent Home Paths Count | “home with link” kaydıyla ilişkili “parent home paths” kayıtlarının sayısı. | _How many rows of ParentHomePaths make homeWith true between this row's two ends._ |
-| Home With From Spouse Home Links Count | “home with link” kaydıyla ilişkili “spouse home links” kayıtlarının sayısı. | _How many rows of SpouseHomeLinks make homeWith true between this row's two ends._ |
-| Home With From Spouse Home Paths Count | “home with link” kaydıyla ilişkili “spouse home paths” kayıtlarının sayısı. | _How many rows of SpouseHomePaths make homeWith true between this row's two ends._ |
-| Holds Directly | Doğru olma koşulu: “home with stated here” bayrağı etkin, “home with from parent home links count” alanı 0 değerinden büyük, “home with from parent home paths count” alanı 0 değerinden büyük, “home with from spouse home links count” alanı 0 değerinden büyük veya “home with from spouse home paths count” alanı 0 değerinden büyük. | _TRUE when homeWith holds between this row's two ends without the Transitive rule: stated, or concluded by the other rules. These are the links the closure runs over._ |
-| Home With Closure | Tanımlı bir öznitelik. | _The transitive closure of homeWith: every pair joined by one or more direct links._ |
-| Home With Reach Count | “home with link” kaydıyla ilişkili “vw home with links closure where holds directly” kayıtlarının sayısı. | _1 when the closure of homeWith joins this row's two ends, by any number of links._ |
-| Transitive is on | “reasoning” alanı üzerinden bağlı kayıt “on” ise doğru. | _Whether the rule is switched on. Transitive: a transitive property holds over any number of its links._ |
-| Home With Holds | Doğru olma koşulu: “holds directly” bayrağı etkin veya (“transitive is on” bayrağı etkin ve “home with reach count” alanı 0 değerinden büyük). | _TRUE when homeWith holds between this row's two ends: directly, or over any number of links when the Transitive rule is on._ |
-| Home With is Concluded | Doğru olma koşulu: “home with holds” bayrağı etkin ve “stated” bayrağı etkin değil. | _TRUE when homeWith holds on this row and nobody stated it: a conclusion._ |
-| Subject Label | “subject” alanı üzerinden bağlı kaydın “name” alanı. | _The name of the individual the row begins at._ |
-| Object Label | “object” alanı üzerinden bağlı kaydın “name” alanı. | _The name of the individual the row ends at._ |
-| Home With is Stated and in | Doğru olma koşulu: “stated” bayrağı etkin ve “home with is in” bayrağı etkin. | _TRUE when this row states homeWith and homeWith is part of the ontology._ |
-| Conclusion Count | Öncelik sırasına göre belirlenir: “home with is concluded” bayrağı etkin ise 1; diğer tüm durumlarda 0. | _How many conclusions are counted on this row._ |
-| Stated Count | Öncelik sırasına göre belirlenir: “home with is stated and in” bayrağı etkin ise 1; diğer tüm durumlarda 0. | _How many facts this row states._ |
-
-<details open>
-<summary>Örnek veri</summary>
-
-| Name ƒ | Is Stated | Home With is in ƒ | Home With Stated Here ƒ | Home With From Parent Home Links Count ƒ | Home With From Parent Home Paths Count ƒ | Home With From Spouse Home Links Count ƒ | Home With From Spouse Home Paths Count ƒ | Holds Directly ƒ | Home With Reach Count ƒ | Transitive is on ƒ | Home With Holds ƒ | Home With is Concluded ƒ | Subject Label ƒ | Object Label ƒ | Home With is Stated and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Clara makes their home with Martin | false | true | — | 0 | 0 | 0 | 0 | — | 0 | true | — | — | Clara | Martin | false | 0 | 0 |
-| Clara makes their home with Otto | false | true | — | 0 | 0 | 0 | 0 | — | 0 | true | — | — | Clara | Otto | false | 0 | 0 |
-| Cleo makes their home with Ms. Carter | false | true | — | 0 | 0 | 0 | 0 | — | 0 | true | — | — | Cleo | Ms. Carter | false | 0 | 0 |
-
-_ƒ, hesaplanan bir sütunu gösterir._
-
-</details>
 
 | Terim | Açıklama | Açıklayıcı Not |
 |------|-------------|-------------------|
@@ -767,7 +776,6 @@ _ƒ, hesaplanan bir sütunu gösterir._
 | Disjoint is on | Tanımlı bir öznitelik. | _Disjoint: two properties, or two classes, that are disjoint and both hold are a contradiction._ |
 | Attends is in | Tanımlı bir öznitelik. | _Whether attends is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Has Home is in | Tanımlı bir öznitelik. | _Whether hasHome is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Home With is in | Tanımlı bir öznitelik. | _Whether homeWith is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Is Ancestor of is in | Tanımlı bir öznitelik. | _Whether isAncestorOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Is Child of is in | Tanımlı bir öznitelik. | _Whether isChildOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Is Classmate of is in | Tanımlı bir öznitelik. | _Whether isClassmateOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
@@ -776,6 +784,7 @@ _ƒ, hesaplanan bir sütunu gösterir._
 | Is Parent of is in | Tanımlı bir öznitelik. | _Whether isParentOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Is Sibling of is in | Tanımlı bir öznitelik. | _Whether isSiblingOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Is Spouse of is in | Tanımlı bir öznitelik. | _Whether isSpouseOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Keeps House At is in | Tanımlı bir öznitelik. | _Whether keepsHouseAt is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Lives At is in | Tanımlı bir öznitelik. | _Whether livesAt is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Parent Home is in | Tanımlı bir öznitelik. | _Whether parentHome is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Plays At is in | Tanımlı bir öznitelik. | _Whether playsAt is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
@@ -806,8 +815,6 @@ _ƒ, hesaplanan bir sütunu gösterir._
 | Attends Links Stated Count | “reasoning” kaydıyla ilişkili “attends links” kayıtları üzerinden hesaplanan toplam “stated count” değeri. | _How many facts this row states, over every row of AttendsLinks._ |
 | Has Home Links Conclusion Count | “reasoning” kaydıyla ilişkili “has home links” kayıtları üzerinden hesaplanan toplam “conclusion count” değeri. | _How many conclusions are counted on this row, over every row of HasHomeLinks._ |
 | Has Home Links Stated Count | “reasoning” kaydıyla ilişkili “has home links” kayıtları üzerinden hesaplanan toplam “stated count” değeri. | _How many facts this row states, over every row of HasHomeLinks._ |
-| Home With Links Conclusion Count | “reasoning” kaydıyla ilişkili “home with links” kayıtları üzerinden hesaplanan toplam “conclusion count” değeri. | _How many conclusions are counted on this row, over every row of HomeWithLinks._ |
-| Home With Links Stated Count | “reasoning” kaydıyla ilişkili “home with links” kayıtları üzerinden hesaplanan toplam “stated count” değeri. | _How many facts this row states, over every row of HomeWithLinks._ |
 | Individuals Conclusion Count | “reasoning” kaydıyla ilişkili “individuals” kayıtları üzerinden hesaplanan toplam “conclusion count” değeri. | _How many conclusions are counted on this row, over every row of Individuals._ |
 | Individuals Contradiction Count | “reasoning” kaydıyla ilişkili “individuals” kayıtları üzerinden hesaplanan toplam “contradiction count” değeri. | _How many contradictions this row shows, over every row of Individuals._ |
 | Individuals Stated Count | “reasoning” kaydıyla ilişkili “individuals” kayıtları üzerinden hesaplanan toplam “stated count” değeri. | _How many facts this row states, over every row of Individuals._ |
@@ -826,6 +833,8 @@ _ƒ, hesaplanan bir sütunu gösterir._
 | Is Sibling of Links Stated Count | “reasoning” kaydıyla ilişkili “is sibling of links” kayıtları üzerinden hesaplanan toplam “stated count” değeri. | _How many facts this row states, over every row of IsSiblingOfLinks._ |
 | Is Spouse of Links Conclusion Count | “reasoning” kaydıyla ilişkili “is spouse of links” kayıtları üzerinden hesaplanan toplam “conclusion count” değeri. | _How many conclusions are counted on this row, over every row of IsSpouseOfLinks._ |
 | Is Spouse of Links Stated Count | “reasoning” kaydıyla ilişkili “is spouse of links” kayıtları üzerinden hesaplanan toplam “stated count” değeri. | _How many facts this row states, over every row of IsSpouseOfLinks._ |
+| Keeps House At Links Conclusion Count | “reasoning” kaydıyla ilişkili “keeps house at links” kayıtları üzerinden hesaplanan toplam “conclusion count” değeri. | _How many conclusions are counted on this row, over every row of KeepsHouseAtLinks._ |
+| Keeps House At Links Stated Count | “reasoning” kaydıyla ilişkili “keeps house at links” kayıtları üzerinden hesaplanan toplam “stated count” değeri. | _How many facts this row states, over every row of KeepsHouseAtLinks._ |
 | Lives At Links Conclusion Count | “reasoning” kaydıyla ilişkili “lives at links” kayıtları üzerinden hesaplanan toplam “conclusion count” değeri. | _How many conclusions are counted on this row, over every row of LivesAtLinks._ |
 | Lives At Links Stated Count | “reasoning” kaydıyla ilişkili “lives at links” kayıtları üzerinden hesaplanan toplam “stated count” değeri. | _How many facts this row states, over every row of LivesAtLinks._ |
 | Parent Home Links Conclusion Count | “reasoning” kaydıyla ilişkili “parent home links” kayıtları üzerinden hesaplanan toplam “conclusion count” değeri. | _How many conclusions are counted on this row, over every row of ParentHomeLinks._ |
@@ -852,8 +861,8 @@ _ƒ, hesaplanan bir sütunu gösterir._
 | School Member Count | “reasoning” kaydıyla ilişkili, “school” olan “individuals” kayıtlarının sayısı. | _How many individuals are a School: stated, concluded or by its definition._ |
 | Student Member Count | “reasoning” kaydıyla ilişkili, “student” olan “individuals” kayıtlarının sayısı. | _How many individuals are a Student: stated, concluded or by its definition._ |
 | Teacher Member Count | “reasoning” kaydıyla ilişkili, “teacher” olan “individuals” kayıtlarının sayısı. | _How many individuals are a Teacher: stated, concluded or by its definition._ |
-| Count of Stated Facts | Hesaplanan değer: “attends links stated count” alanı artı “has home links stated count” alanı artı “home with links stated count” alanı artı “individuals stated count” alanı artı “is ancestor of links stated count” alanı artı “is classmate of links stated count” alanı artı “is friend of links stated count” alanı artı “is grandparent of links stated count” alanı artı “is parent of links stated count” alanı artı “is sibling of links stated count” alanı artı “is spouse of links stated count” alanı artı “lives at links stated count” alanı artı “parent home links stated count” alanı artı “plays at links stated count” alanı artı “spouse home links stated count” alanı artı “teaches at links stated count” alanı artı “teaches links stated count” alanı. | _How many facts are stated._ |
-| Count of Conclusions | Hesaplanan değer: “attends links conclusion count” alanı artı “has home links conclusion count” alanı artı “home with links conclusion count” alanı artı “individuals conclusion count” alanı artı “is ancestor of links conclusion count” alanı artı “is classmate of links conclusion count” alanı artı “is friend of links conclusion count” alanı artı “is grandparent of links conclusion count” alanı artı “is parent of links conclusion count” alanı artı “is sibling of links conclusion count” alanı artı “is spouse of links conclusion count” alanı artı “lives at links conclusion count” alanı artı “parent home links conclusion count” alanı artı “plays at links conclusion count” alanı artı “spouse home links conclusion count” alanı artı “teaches at links conclusion count” alanı artı “teaches links conclusion count” alanı. | _How many facts hold that nobody stated, each counted once._ |
+| Count of Stated Facts | Hesaplanan değer: “attends links stated count” alanı artı “has home links stated count” alanı artı “individuals stated count” alanı artı “is ancestor of links stated count” alanı artı “is classmate of links stated count” alanı artı “is friend of links stated count” alanı artı “is grandparent of links stated count” alanı artı “is parent of links stated count” alanı artı “is sibling of links stated count” alanı artı “is spouse of links stated count” alanı artı “keeps house at links stated count” alanı artı “lives at links stated count” alanı artı “parent home links stated count” alanı artı “plays at links stated count” alanı artı “spouse home links stated count” alanı artı “teaches at links stated count” alanı artı “teaches links stated count” alanı. | _How many facts are stated._ |
+| Count of Conclusions | Hesaplanan değer: “attends links conclusion count” alanı artı “has home links conclusion count” alanı artı “individuals conclusion count” alanı artı “is ancestor of links conclusion count” alanı artı “is classmate of links conclusion count” alanı artı “is friend of links conclusion count” alanı artı “is grandparent of links conclusion count” alanı artı “is parent of links conclusion count” alanı artı “is sibling of links conclusion count” alanı artı “is spouse of links conclusion count” alanı artı “keeps house at links conclusion count” alanı artı “lives at links conclusion count” alanı artı “parent home links conclusion count” alanı artı “plays at links conclusion count” alanı artı “spouse home links conclusion count” alanı artı “teaches at links conclusion count” alanı artı “teaches links conclusion count” alanı. | _How many facts hold that nobody stated, each counted once._ |
 | Count of Contradictions | Hesaplanan değer: “individuals contradiction count” alanı artı “is parent of links contradiction count” alanı. | _How many times two disjoint properties, or two disjoint classes, both hold._ |
 | Count of Violations | Hesaplanan değer: 0. | _How many times an irreflexive property holds of a thing and itself, or an asymmetric one both ways._ |
 | Is Consistent | Doğru olma koşulu: “count of contradictions” alanı 0 değerine eşit ve “count of violations” alanı 0 değerine eşit. | _TRUE when nothing that must not hold does._ |
@@ -861,76 +870,9 @@ _ƒ, hesaplanan bir sütunu gösterir._
 <details open>
 <summary>Örnek veri</summary>
 
-| Inverse is on | Symmetric is on | Subproperty is on | Chain is on | Transitive is on | Domain Range is on | Subclass is on | Disjoint is on | Attends is in | Has Home is in | Home With is in | Is Ancestor of is in | Is Child of is in | Is Classmate of is in | Is Friend of is in | Is Grandparent of is in | Is Parent of is in | Is Sibling of is in | Is Spouse of is in | Lives At is in | Parent Home is in | Plays At is in | Spouse Home is in | Teaches is in | Teaches At is in | Bandstand Class is in | Big School Class is in | Big School Student Class is in | Building Class is in | Child At Home Class is in | Empty Building Class is in | Has No Home Stated Class is in | House Class is in | Juggles Class is in | Not a Parent Class is in | Person Class is in | School Class is in | Student Class is in | Teacher Class is in | Clock Instant | Clock Set At | Clock is Running | Clock Speed | World Now ƒ | Big School Min Size | Attends Links Conclusion Count ƒ | Attends Links Stated Count ƒ | Has Home Links Conclusion Count ƒ | Has Home Links Stated Count ƒ | Home With Links Conclusion Count ƒ | Home With Links Stated Count ƒ | Individuals Conclusion Count ƒ | Individuals Contradiction Count ƒ | Individuals Stated Count ƒ | Is Ancestor of Links Conclusion Count ƒ | Is Ancestor of Links Stated Count ƒ | Is Classmate of Links Conclusion Count ƒ | Is Classmate of Links Stated Count ƒ | Is Friend of Links Conclusion Count ƒ | Is Friend of Links Stated Count ƒ | Is Grandparent of Links Conclusion Count ƒ | Is Grandparent of Links Stated Count ƒ | Is Parent of Links Conclusion Count ƒ | Is Parent of Links Contradiction Count ƒ | Is Parent of Links Stated Count ƒ | Is Sibling of Links Conclusion Count ƒ | Is Sibling of Links Stated Count ƒ | Is Spouse of Links Conclusion Count ƒ | Is Spouse of Links Stated Count ƒ | Lives At Links Conclusion Count ƒ | Lives At Links Stated Count ƒ | Parent Home Links Conclusion Count ƒ | Parent Home Links Stated Count ƒ | Plays At Links Conclusion Count ƒ | Plays At Links Stated Count ƒ | Spouse Home Links Conclusion Count ƒ | Spouse Home Links Stated Count ƒ | Teaches At Links Conclusion Count ƒ | Teaches At Links Stated Count ƒ | Teaches Links Conclusion Count ƒ | Teaches Links Stated Count ƒ | Bandstand Member Count ƒ | Big School Member Count ƒ | Big School Student Member Count ƒ | Building Member Count ƒ | Child At Home Member Count ƒ | Empty Building Member Count ƒ | Has No Home Stated Member Count ƒ | House Member Count ƒ | Juggles Member Count ƒ | Not a Parent Member Count ƒ | Person Member Count ƒ | School Member Count ƒ | Student Member Count ƒ | Teacher Member Count ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Violations ƒ | Is Consistent ƒ |
+| Inverse is on | Symmetric is on | Subproperty is on | Chain is on | Transitive is on | Domain Range is on | Subclass is on | Disjoint is on | Attends is in | Has Home is in | Is Ancestor of is in | Is Child of is in | Is Classmate of is in | Is Friend of is in | Is Grandparent of is in | Is Parent of is in | Is Sibling of is in | Is Spouse of is in | Keeps House At is in | Lives At is in | Parent Home is in | Plays At is in | Spouse Home is in | Teaches is in | Teaches At is in | Bandstand Class is in | Big School Class is in | Big School Student Class is in | Building Class is in | Child At Home Class is in | Empty Building Class is in | Has No Home Stated Class is in | House Class is in | Juggles Class is in | Not a Parent Class is in | Person Class is in | School Class is in | Student Class is in | Teacher Class is in | Clock Instant | Clock Set At | Clock is Running | Clock Speed | World Now ƒ | Big School Min Size | Attends Links Conclusion Count ƒ | Attends Links Stated Count ƒ | Has Home Links Conclusion Count ƒ | Has Home Links Stated Count ƒ | Individuals Conclusion Count ƒ | Individuals Contradiction Count ƒ | Individuals Stated Count ƒ | Is Ancestor of Links Conclusion Count ƒ | Is Ancestor of Links Stated Count ƒ | Is Classmate of Links Conclusion Count ƒ | Is Classmate of Links Stated Count ƒ | Is Friend of Links Conclusion Count ƒ | Is Friend of Links Stated Count ƒ | Is Grandparent of Links Conclusion Count ƒ | Is Grandparent of Links Stated Count ƒ | Is Parent of Links Conclusion Count ƒ | Is Parent of Links Contradiction Count ƒ | Is Parent of Links Stated Count ƒ | Is Sibling of Links Conclusion Count ƒ | Is Sibling of Links Stated Count ƒ | Is Spouse of Links Conclusion Count ƒ | Is Spouse of Links Stated Count ƒ | Keeps House At Links Conclusion Count ƒ | Keeps House At Links Stated Count ƒ | Lives At Links Conclusion Count ƒ | Lives At Links Stated Count ƒ | Parent Home Links Conclusion Count ƒ | Parent Home Links Stated Count ƒ | Plays At Links Conclusion Count ƒ | Plays At Links Stated Count ƒ | Spouse Home Links Conclusion Count ƒ | Spouse Home Links Stated Count ƒ | Teaches At Links Conclusion Count ƒ | Teaches At Links Stated Count ƒ | Teaches Links Conclusion Count ƒ | Teaches Links Stated Count ƒ | Bandstand Member Count ƒ | Big School Member Count ƒ | Big School Student Member Count ƒ | Building Member Count ƒ | Child At Home Member Count ƒ | Empty Building Member Count ƒ | Has No Home Stated Member Count ƒ | House Member Count ƒ | Juggles Member Count ƒ | Not a Parent Member Count ƒ | Person Member Count ƒ | School Member Count ƒ | Student Member Count ƒ | Teacher Member Count ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Violations ƒ | Is Consistent ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| true | true | true | true | true | true | true | true | true | true | true | false | true | false | true | false | true | true | true | true | true | false | true | false | false | true | true | true | true | true | true | true | true | true | true | true | true | true | true | 2026-12-20T12:00:00Z | 2026-12-20T12:00:00Z | true | 1 | 2026-12-25T20:55:57+00:00 | 3 | 0 | 4 | 0 | 8 | 0 | 0 | 23 | 0 | 19 | 0 | 0 | 0 | 0 | 3 | 3 | 0 | 0 | 4 | 0 | 4 | 1 | 1 | 1 | 1 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 4 | 1 | 0 | 0 | 0 | 4 | 0 | 5 | 8 | 1 | 4 | 1 | 40 | 40 | 0 | 0 | true |
-
-_ƒ, hesaplanan bir sütunu gösterir._
-
-</details>
-
-| Terim | Açıklama | Açıklayıcı Not |
-|------|-------------|-------------------|
-| **Spouse Home Path** | spouseHome: every row that makes isSpouseOf true. A path holds when it does and it begins at a HasNoHomeStated. | — |
-| Name | Hesaplanan değer: “path start label” alanı, ardından “ makes their home with their spouse ”, ardından “path end label” alanı. | _The row in words._ |
-| Upper | Tanımlı bir öznitelik. | _The row that makes isSpouseOf true._ |
-| Path Start | “upper” alanı üzerinden bağlı kaydın “subject” alanı. | _Where the path begins: who the isSpouseOf fact is said of._ |
-| Path End | “upper” alanı üzerinden bağlı kaydın “object” alanı. | _Where the path ends: what the isSpouseOf fact links to._ |
-| Upper Holds | “upper” alanı üzerinden bağlı kayıt “spouse of holds” ise doğru. | _Whether the isSpouseOf fact holds._ |
-| Reasoning | Tanımlı bir öznitelik. | _The row of Reasoning this row reads its switches from._ |
-| Meets | Doğru olma koşulu: “path start” alanı “path end” alanı değerine eşit değil. | _Whether the path does not come back to where it began._ |
-| Chain is on | “reasoning” alanı üzerinden bağlı kayıt “on” ise doğru. | _Whether the rule is switched on. Property chain: a property follows from one link then another._ |
-| Start is Has No Home Stated | “path start” alanı üzerinden bağlı kayıt “has no home stated” ise doğru. | _Whether the individual the path begins at (PathStart) is a HasNoHomeStated: the chain is from it._ |
-| Holds | Doğru olma koşulu: “meets” bayrağı etkin, “chain is on” bayrağı etkin, “upper holds” bayrağı etkin ve “start is has no home stated” bayrağı etkin. | _TRUE when this path makes spouseHome true from PathStart to PathEnd: the isSpouseOf fact holds, it begins at a HasNoHomeStated, and the Property chain rule is on._ |
-| Spouse Home is in | “reasoning” alanı üzerinden bağlı kayıt “in” ise doğru. | _Whether spouseHome is part of the ontology._ |
-| Spouse Home Holds | Doğru olma koşulu: “holds” bayrağı etkin ve “spouse home is in” bayrağı etkin. | _TRUE when this row states spouseHome from PathStart to PathEnd._ |
-| Home With is in | “reasoning” alanı üzerinden bağlı kayıt “in” ise doğru. | _Whether homeWith is part of the ontology._ |
-| Subproperty is on | “reasoning” alanı üzerinden bağlı kayıt “on” ise doğru. | _Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of._ |
-| Home With Holds | Doğru olma koşulu: “holds” bayrağı etkin, “home with is in” bayrağı etkin, “spouse home is in” bayrağı etkin, “subproperty is on” bayrağı etkin ve “path start” alanı “path end” alanı değerine eşit değil. | _TRUE when this row makes homeWith true from PathStart to PathEnd: stated, or concluded by the rules subproperty._ |
-| Path Start Label | “upper” alanı üzerinden bağlı kaydın “subject label” alanı. | _The name of the individual the path begins at._ |
-| Path End Label | “upper” alanı üzerinden bağlı kaydın “object label” alanı. | _The name of the individual the path ends at._ |
-
-<details open>
-<summary>Örnek veri</summary>
-
-| Name ƒ | Path Start ƒ | Path End ƒ | Upper Holds ƒ | Meets ƒ | Chain is on ƒ | Start is Has No Home Stated ƒ | Holds ƒ | Spouse Home is in ƒ | Spouse Home Holds ƒ | Home With is in ƒ | Subproperty is on ƒ | Home With Holds ƒ | Path Start Label ƒ | Path End Label ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Clara makes their home with their spouse Martin | Clara | Martin | true | true | true | — | — | true | — | true | true | — | Clara | Martin |
-| Martin makes their home with their spouse Clara | Martin | Clara | true | true | true | — | — | true | — | true | true | — | Martin | Clara |
-
-_ƒ, hesaplanan bir sütunu gösterir._
-
-</details>
-
-| Terim | Açıklama | Açıklayıcı Not |
-|------|-------------|-------------------|
-| **Parent Home Path** | parentHome: every row that makes isChildOf true. A path holds when it does and it begins at a ChildAtHome. | — |
-| Name | Hesaplanan değer: “path start label” alanı, ardından “ makes their home with their parent ”, ardından “path end label” alanı. | _The row in words._ |
-| Upper | Tanımlı bir öznitelik. | _The row that makes isChildOf true._ |
-| Path Start | “upper” alanı üzerinden bağlı kaydın “object” alanı. | _Where the path begins: who the isChildOf fact is said of._ |
-| Path End | “upper” alanı üzerinden bağlı kaydın “subject” alanı. | _Where the path ends: what the isChildOf fact links to._ |
-| Upper Holds | “upper” alanı üzerinden bağlı kayıt “child of holds reversed” ise doğru. | _Whether the isChildOf fact holds._ |
-| Reasoning | Tanımlı bir öznitelik. | _The row of Reasoning this row reads its switches from._ |
-| Meets | Doğru olma koşulu: “path start” alanı “path end” alanı değerine eşit değil. | _Whether the path does not come back to where it began._ |
-| Chain is on | “reasoning” alanı üzerinden bağlı kayıt “on” ise doğru. | _Whether the rule is switched on. Property chain: a property follows from one link then another._ |
-| Start is Child At Home | “path start” alanı üzerinden bağlı kayıt “child at home” ise doğru. | _Whether the individual the path begins at (PathStart) is a ChildAtHome: the chain is from it._ |
-| Holds | Doğru olma koşulu: “meets” bayrağı etkin, “chain is on” bayrağı etkin, “upper holds” bayrağı etkin ve “start is child at home” bayrağı etkin. | _TRUE when this path makes parentHome true from PathStart to PathEnd: the isChildOf fact holds, it begins at a ChildAtHome, and the Property chain rule is on._ |
-| Parent Home is in | “reasoning” alanı üzerinden bağlı kayıt “in” ise doğru. | _Whether parentHome is part of the ontology._ |
-| Parent Home Holds | Doğru olma koşulu: “holds” bayrağı etkin ve “parent home is in” bayrağı etkin. | _TRUE when this row states parentHome from PathStart to PathEnd._ |
-| Home With is in | “reasoning” alanı üzerinden bağlı kayıt “in” ise doğru. | _Whether homeWith is part of the ontology._ |
-| Subproperty is on | “reasoning” alanı üzerinden bağlı kayıt “on” ise doğru. | _Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of._ |
-| Home With Holds | Doğru olma koşulu: “holds” bayrağı etkin, “home with is in” bayrağı etkin, “parent home is in” bayrağı etkin, “subproperty is on” bayrağı etkin ve “path start” alanı “path end” alanı değerine eşit değil. | _TRUE when this row makes homeWith true from PathStart to PathEnd: stated, or concluded by the rules subproperty._ |
-| Path Start Label | “upper” alanı üzerinden bağlı kaydın “object label” alanı. | _The name of the individual the path begins at._ |
-| Path End Label | “upper” alanı üzerinden bağlı kaydın “subject label” alanı. | _The name of the individual the path ends at._ |
-
-<details open>
-<summary>Örnek veri</summary>
-
-| Name ƒ | Path Start ƒ | Path End ƒ | Upper Holds ƒ | Meets ƒ | Chain is on ƒ | Start is Child At Home ƒ | Holds ƒ | Parent Home is in ƒ | Parent Home Holds ƒ | Home With is in ƒ | Subproperty is on ƒ | Home With Holds ƒ | Path Start Label ƒ | Path End Label ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Donny makes their home with their parent Martin | Donny | Martin | true | true | true | — | — | true | — | true | true | — | Donny | Martin |
-| Cleo makes their home with their parent Ms. Carter | Cleo | MsCarter | true | true | true | — | — | true | — | true | true | — | Cleo | Ms. Carter |
-| Rory makes their home with their parent Ms. Carter | Rory | MsCarter | true | true | true | — | — | true | — | true | true | — | Rory | Ms. Carter |
+| true | true | true | true | true | true | true | true | true | true | false | true | false | true | false | true | true | true | true | true | true | false | true | false | false | true | true | true | true | true | true | true | true | true | true | true | true | true | true | 2026-12-20T12:00:00Z | 2026-12-20T12:00:00Z | true | 1 | 2026-12-25T21:38:02+00:00 | 3 | 0 | 4 | 0 | 8 | 23 | 0 | 19 | 0 | 0 | 0 | 0 | 3 | 3 | 0 | 0 | 4 | 0 | 4 | 1 | 1 | 1 | 1 | 8 | 0 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 4 | 1 | 0 | 0 | 0 | 4 | 0 | 5 | 8 | 1 | 4 | 1 | 40 | 48 | 0 | 0 | true |
 
 _ƒ, hesaplanan bir sütunu gösterir._
 
@@ -971,22 +913,28 @@ _ƒ, hesaplanan bir sütunu gösterir._
 
 | Terim | Açıklama | Açıklayıcı Not |
 |------|-------------|-------------------|
-| **Lives At Path** | livesAt: every pair of rows that meet, a homeWith fact then a hasHome fact. A path holds when both do. | — |
-| Name | Hesaplanan değer: “path start label” alanı, ardından “ lives at ”, ardından “path end label” alanı, ardından “ through ”, ardından “middle label” alanı. | _The row in words._ |
-| Upper | Tanımlı bir öznitelik. | _The row that makes homeWith true._ |
+| **Spouse Home Path** | spouseHome: every pair of rows that meet, a isSpouseOf fact then a hasHome fact. A path holds when both do. | — |
+| Name | Hesaplanan değer: “path start label” alanı, ardından “ lives at their spouse's home ”, ardından “path end label” alanı, ardından “ through ”, ardından “middle label” alanı. | _The row in words._ |
+| Upper | Tanımlı bir öznitelik. | _The row that makes isSpouseOf true._ |
 | Lower | Tanımlı bir öznitelik. | _The row that makes hasHome true._ |
-| Path Start | “upper” alanı üzerinden bağlı kaydın “subject” alanı. | _Where the path begins: who the homeWith fact is said of._ |
-| Middle | “upper” alanı üzerinden bağlı kaydın “object” alanı. | _Where the homeWith fact ends._ |
+| Path Start | “upper” alanı üzerinden bağlı kaydın “subject” alanı. | _Where the path begins: who the isSpouseOf fact is said of._ |
+| Middle | “upper” alanı üzerinden bağlı kaydın “object” alanı. | _Where the isSpouseOf fact ends._ |
 | Lower Start | “lower” alanı üzerinden bağlı kaydın “subject” alanı. | _Where the hasHome fact begins._ |
 | Path End | “lower” alanı üzerinden bağlı kaydın “object” alanı. | _Where the path ends: what the hasHome fact links to._ |
-| Upper Holds | “upper” alanı üzerinden bağlı kayıt “home with holds” olarak işaretli ise doğru. | _Whether the homeWith fact holds._ |
+| Upper Holds | “upper” alanı üzerinden bağlı kayıt “spouse of holds” ise doğru. | _Whether the isSpouseOf fact holds._ |
 | Lower Holds | “lower” alanı üzerinden bağlı kayıt “home holds” sahibi ise doğru. | _Whether the hasHome fact holds._ |
 | Reasoning | Tanımlı bir öznitelik. | _The row of Reasoning this row reads its switches from._ |
 | Meets | Doğru olma koşulu: “middle” alanı “lower start” alanı değerine eşit ve “path start” alanı “path end” alanı değerine eşit değil. | _Whether the first fact ends where the second begins, and the path does not come back to where it began._ |
 | Chain is on | “reasoning” alanı üzerinden bağlı kayıt “on” ise doğru. | _Whether the rule is switched on. Property chain: a property follows from one link then another._ |
-| Holds | Doğru olma koşulu: “meets” bayrağı etkin, “chain is on” bayrağı etkin, “upper holds” bayrağı etkin ve “lower holds” bayrağı etkin. | _TRUE when this path makes livesAt true from PathStart to PathEnd: both facts hold and the Property chain rule is on._ |
+| Start is Has No Home Stated | “path start” alanı üzerinden bağlı kayıt “has no home stated” ise doğru. | _Whether the individual the path begins at (PathStart) is a HasNoHomeStated: the chain is from it._ |
+| Holds | Doğru olma koşulu: “meets” bayrağı etkin, “chain is on” bayrağı etkin, “upper holds” bayrağı etkin, “lower holds” bayrağı etkin ve “start is has no home stated” bayrağı etkin. | _TRUE when this path makes spouseHome true from PathStart to PathEnd: both facts hold, it begins at a HasNoHomeStated, and the Property chain rule is on._ |
+| Spouse Home is in | “reasoning” alanı üzerinden bağlı kayıt “in” ise doğru. | _Whether spouseHome is part of the ontology._ |
+| Spouse Home Holds | Doğru olma koşulu: “holds” bayrağı etkin ve “spouse home is in” bayrağı etkin. | _TRUE when this row states spouseHome from PathStart to PathEnd._ |
+| Keeps House At is in | “reasoning” alanı üzerinden bağlı kayıt “in” ise doğru. | _Whether keepsHouseAt is part of the ontology._ |
+| Subproperty is on | “reasoning” alanı üzerinden bağlı kayıt “on” ise doğru. | _Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of._ |
+| Keeps House At Holds | Doğru olma koşulu: “holds” bayrağı etkin, “keeps house at is in” bayrağı etkin, “spouse home is in” bayrağı etkin, “subproperty is on” bayrağı etkin ve “path start” alanı “path end” alanı değerine eşit değil. | _TRUE when this row makes keepsHouseAt true from PathStart to PathEnd: stated, or concluded by the rules subproperty._ |
 | Lives At is in | “reasoning” alanı üzerinden bağlı kayıt “in” ise doğru. | _Whether livesAt is part of the ontology._ |
-| Lives At Holds | Doğru olma koşulu: “holds” bayrağı etkin ve “lives at is in” bayrağı etkin. | _TRUE when this row states livesAt from PathStart to PathEnd._ |
+| Lives At Holds | Doğru olma koşulu: “holds” bayrağı etkin, “keeps house at is in” bayrağı etkin, “lives at is in” bayrağı etkin, “spouse home is in” bayrağı etkin, “subproperty is on” bayrağı etkin ve “path start” alanı “path end” alanı değerine eşit değil. | _TRUE when this row makes livesAt true from PathStart to PathEnd: stated, or concluded by the rules subproperty._ |
 | Path Start Label | “upper” alanı üzerinden bağlı kaydın “subject label” alanı. | _The name of the individual the path begins at._ |
 | Middle Label | “upper” alanı üzerinden bağlı kaydın “object label” alanı. | _The name of the individual the path passes through._ |
 | Path End Label | “lower” alanı üzerinden bağlı kaydın “object label” alanı. | _The name of the individual the path ends at._ |
@@ -994,11 +942,49 @@ _ƒ, hesaplanan bir sütunu gösterir._
 <details open>
 <summary>Örnek veri</summary>
 
-| Name ƒ | Path Start ƒ | Middle ƒ | Lower Start ƒ | Path End ƒ | Upper Holds ƒ | Lower Holds ƒ | Meets ƒ | Chain is on ƒ | Holds ƒ | Lives At is in ƒ | Lives At Holds ƒ | Path Start Label ƒ | Middle Label ƒ | Path End Label ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Clara lives at 12 Old Mill Rd through Martin | Clara | Martin | Martin | Home12OldMillRd | — | true | true | true | — | true | — | Clara | Martin | 12 Old Mill Rd |
-| Clara lives at 14 Old Mill Rd through Otto | Clara | Otto | Otto | Home14OldMillRd | — | true | true | true | — | true | — | Clara | Otto | 14 Old Mill Rd |
-| Cleo lives at 3 Market Sq through Ms. Carter | Cleo | MsCarter | MsCarter | Home3MarketSq | — | true | true | true | — | true | — | Cleo | Ms. Carter | 3 Market Sq |
+| Name ƒ | Path Start ƒ | Middle ƒ | Lower Start ƒ | Path End ƒ | Upper Holds ƒ | Lower Holds ƒ | Meets ƒ | Chain is on ƒ | Start is Has No Home Stated ƒ | Holds ƒ | Spouse Home is in ƒ | Spouse Home Holds ƒ | Keeps House At is in ƒ | Subproperty is on ƒ | Keeps House At Holds ƒ | Lives At is in ƒ | Lives At Holds ƒ | Path Start Label ƒ | Middle Label ƒ | Path End Label ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Clara lives at their spouse's home 12 Old Mill Rd through Martin | Clara | Martin | Martin | Home12OldMillRd | true | true | true | true | — | — | true | — | true | true | — | true | — | Clara | Martin | 12 Old Mill Rd |
+| Martin lives at their spouse's home 12 Old Mill Rd through Clara | Martin | Clara | Clara | Home12OldMillRd | true | true | true | true | — | — | true | — | true | true | — | true | — | Martin | Clara | 12 Old Mill Rd |
+
+_ƒ, hesaplanan bir sütunu gösterir._
+
+</details>
+
+| Terim | Açıklama | Açıklayıcı Not |
+|------|-------------|-------------------|
+| **Parent Home Path** | parentHome: every pair of rows that meet, a isChildOf fact then a keepsHouseAt fact. A path holds when both do. | — |
+| Name | Hesaplanan değer: “path start label” alanı, ardından “ lives at a parent's home ”, ardından “path end label” alanı, ardından “ through ”, ardından “middle label” alanı. | _The row in words._ |
+| Upper | Tanımlı bir öznitelik. | _The row that makes isChildOf true._ |
+| Lower | Tanımlı bir öznitelik. | _The row that makes keepsHouseAt true._ |
+| Path Start | “upper” alanı üzerinden bağlı kaydın “object” alanı. | _Where the path begins: who the isChildOf fact is said of._ |
+| Middle | “upper” alanı üzerinden bağlı kaydın “subject” alanı. | _Where the isChildOf fact ends._ |
+| Lower Start | “lower” alanı üzerinden bağlı kaydın “subject” alanı. | _Where the keepsHouseAt fact begins._ |
+| Path End | “lower” alanı üzerinden bağlı kaydın “object” alanı. | _Where the path ends: what the keepsHouseAt fact links to._ |
+| Upper Holds | “upper” alanı üzerinden bağlı kayıt “child of holds reversed” ise doğru. | _Whether the isChildOf fact holds._ |
+| Lower Holds | “lower” alanı üzerinden bağlı kayıt “keeps house at holds” olarak işaretli ise doğru. | _Whether the keepsHouseAt fact holds._ |
+| Reasoning | Tanımlı bir öznitelik. | _The row of Reasoning this row reads its switches from._ |
+| Meets | Doğru olma koşulu: “middle” alanı “lower start” alanı değerine eşit ve “path start” alanı “path end” alanı değerine eşit değil. | _Whether the first fact ends where the second begins, and the path does not come back to where it began._ |
+| Chain is on | “reasoning” alanı üzerinden bağlı kayıt “on” ise doğru. | _Whether the rule is switched on. Property chain: a property follows from one link then another._ |
+| Start is Child At Home | “path start” alanı üzerinden bağlı kayıt “child at home” ise doğru. | _Whether the individual the path begins at (PathStart) is a ChildAtHome: the chain is from it._ |
+| Holds | Doğru olma koşulu: “meets” bayrağı etkin, “chain is on” bayrağı etkin, “upper holds” bayrağı etkin, “lower holds” bayrağı etkin ve “start is child at home” bayrağı etkin. | _TRUE when this path makes parentHome true from PathStart to PathEnd: both facts hold, it begins at a ChildAtHome, and the Property chain rule is on._ |
+| Parent Home is in | “reasoning” alanı üzerinden bağlı kayıt “in” ise doğru. | _Whether parentHome is part of the ontology._ |
+| Parent Home Holds | Doğru olma koşulu: “holds” bayrağı etkin ve “parent home is in” bayrağı etkin. | _TRUE when this row states parentHome from PathStart to PathEnd._ |
+| Lives At is in | “reasoning” alanı üzerinden bağlı kayıt “in” ise doğru. | _Whether livesAt is part of the ontology._ |
+| Subproperty is on | “reasoning” alanı üzerinden bağlı kayıt “on” ise doğru. | _Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of._ |
+| Lives At Holds | Doğru olma koşulu: “holds” bayrağı etkin, “lives at is in” bayrağı etkin, “parent home is in” bayrağı etkin, “subproperty is on” bayrağı etkin ve “path start” alanı “path end” alanı değerine eşit değil. | _TRUE when this row makes livesAt true from PathStart to PathEnd: stated, or concluded by the rules subproperty._ |
+| Path Start Label | “upper” alanı üzerinden bağlı kaydın “object label” alanı. | _The name of the individual the path begins at._ |
+| Middle Label | “upper” alanı üzerinden bağlı kaydın “subject label” alanı. | _The name of the individual the path passes through._ |
+| Path End Label | “lower” alanı üzerinden bağlı kaydın “object label” alanı. | _The name of the individual the path ends at._ |
+
+<details open>
+<summary>Örnek veri</summary>
+
+| Name ƒ | Path Start ƒ | Middle ƒ | Lower Start ƒ | Path End ƒ | Upper Holds ƒ | Lower Holds ƒ | Meets ƒ | Chain is on ƒ | Start is Child At Home ƒ | Holds ƒ | Parent Home is in ƒ | Parent Home Holds ƒ | Lives At is in ƒ | Subproperty is on ƒ | Lives At Holds ƒ | Path Start Label ƒ | Middle Label ƒ | Path End Label ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Donny lives at a parent's home 12 Old Mill Rd through Martin | Donny | Martin | Martin | Home12OldMillRd | true | true | true | true | — | — | true | — | true | true | — | Donny | Martin | 12 Old Mill Rd |
+| Cleo lives at a parent's home 3 Market Sq through Ms. Carter | Cleo | MsCarter | MsCarter | Home3MarketSq | true | true | true | true | — | — | true | — | true | true | — | Cleo | Ms. Carter | 3 Market Sq |
+| Rory lives at a parent's home 3 Market Sq through Ms. Carter | Rory | MsCarter | MsCarter | Home3MarketSq | true | true | true | true | — | — | true | — | true | true | — | Rory | Ms. Carter | 3 Market Sq |
 
 _ƒ, hesaplanan bir sütunu gösterir._
 
@@ -1047,7 +1033,7 @@ _ƒ, hesaplanan bir sütunu gösterir._
 |---|---|---|---|---|---|---|---|---|---|
 | link | attends | attends | AttendsLinks | Subject | Object | AttendsHolds | IsStated | AttendsIsConcluded | — |
 | link | hasHome | has home | HasHomeLinks | Subject | Object | HasHomeHolds | IsStated | HasHomeIsConcluded | — |
-| link | homeWith | makes their home with | HomeWithLinks | Subject | Object | HomeWithHolds | IsStated | HomeWithIsConcluded | chain, subproperty, transitive |
+| link | isAncestorOf | is ancestor of | IsAncestorOfLinks | Subject | Object | IsAncestorOfHolds | IsStated | IsAncestorOfIsConcluded | inverse, subproperty, transitive |
 
 </details>
 
@@ -1113,23 +1099,23 @@ _ƒ, hesaplanan bir sütunu gösterir._
 - Her **is friend of links** kaydı bir **individual** kaydına referans verebilir
 - Her **has home link** kaydı bir **individual** kaydına referans verebilir
 - Her **is spouse of links** kaydı bir **individual** kaydına referans verebilir
-- Her **attends link** kaydı bir **individual** kaydına referans verebilir
-- Her **is ancestor of links** kaydı bir **individual** kaydına referans verebilir
-- Her **lives at link** kaydı bir **individual** kaydına referans verebilir
 - Her **parent home link** kaydı bir **individual** kaydına referans verebilir
 - Her **spouse home link** kaydı bir **individual** kaydına referans verebilir
+- Her **attends link** kaydı bir **individual** kaydına referans verebilir
+- Her **is ancestor of links** kaydı bir **individual** kaydına referans verebilir
+- Her **keeps house at link** kaydı bir **individual** kaydına referans verebilir
 - Her **is grandparent of links** kaydı bir **individual** kaydına referans verebilir
 - Her **is sibling of links** kaydı bir **individual** kaydına referans verebilir
+- Her **lives at link** kaydı bir **individual** kaydına referans verebilir
 - Her **teaches at link** kaydı bir **individual** kaydına referans verebilir
-- Her **home with link** kaydı bir **individual** kaydına referans verebilir
 - Her **is classmate of links** kaydı bir **individual** kaydına referans verebilir
 - Her **plays at link** kaydı bir **individual** kaydına referans verebilir
 - Her **teaches link** kaydı bir **individual** kaydına referans verebilir
-- Her **spouse home path** kaydı bir **is spouse of links** kaydına referans verebilir
-- Her **parent home path** kaydı bir **is parent of links** kaydına referans verebilir
 - Her **is grandparent of paths** kaydı bir **is parent of links** kaydına referans verebilir
-- Her **lives at path** kaydı bir **home with link** kaydına referans verebilir
-- Her **lives at path** kaydı bir **has home link** kaydına referans verebilir
+- Her **spouse home path** kaydı bir **is spouse of links** kaydına referans verebilir
+- Her **spouse home path** kaydı bir **has home link** kaydına referans verebilir
+- Her **parent home path** kaydı bir **is parent of links** kaydına referans verebilir
+- Her **parent home path** kaydı bir **keeps house at link** kaydına referans verebilir
 - Her **teaches at path** kaydı bir **teaches link** kaydına referans verebilir
 - Her **teaches at path** kaydı bir **attends link** kaydına referans verebilir
 
@@ -1147,14 +1133,6 @@ doğruluk kaynağıdır; çıkarsanan kenarlar bunların zorunlu sonuçlarıdır
   - Erişilebilir bir çiftin **adım uzaklığı**, bu tür en kısa zincirin uzunluğudur
     (doğrudan beyan edilmiş bir kenar için 1).
   - _The transitive closure of isAncestorOf: every pair joined by one or more direct links._
-- **Home With Closure** — bir “home with link” kaydı, bir başkasından **home with** ilişkisi yoluyla şu durumda erişilebilir sayılır:
-  ikincisine birincisinden bir veya daha fazla **home with** kenarı izlenerek ulaşılabiliyorsa
-  (her kenarda “subject” alanından “object” alanına doğru); kenarın doğrudan beyan edilmiş ya da geçişli olarak elde edilmiş olması fark etmez.
-  - Bir kenar, “home with links” kayıtları arasında doğrudan yer alıyorsa **beyan edilmiş**;
-    doğrudan bir kenarla belirtilmemiş ancak beyan edilmiş kenarlar zincirinden çıkıyorsa **çıkarsanmış** sayılır.
-  - Erişilebilir bir çiftin **adım uzaklığı**, bu tür en kısa zincirin uzunluğudur
-    (doğrudan beyan edilmiş bir kenar için 1).
-  - _The transitive closure of homeWith: every pair joined by one or more direct links._
 
 ## 3 İşletimsel Kurallar
 
@@ -1228,375 +1206,380 @@ bir işarettir, kusur değildir._
 | **DR-54 Empty Building Class is in** | “individual” kaydının “empty building class is in” alanı, “reasoning” alanı üzerinden bağlı kayıt “in” ise doğrudur. |
 | **DR-55 Is Empty Building** | “individual” kaydı, “empty building class is in” bayrağı etkin ve “building” bayrağı etkin ve “empty building count” alanı 0 değerine eşit ise “empty building” sayılır. |
 | **DR-56 Has Home As Object Count** | “individual” kaydının “has home as object count” alanı, “individual” kaydıyla ilişkili, “home holds” sahibi olan “has home links” kayıtlarının sayısı olarak belirlenir. |
-| **DR-57 Lives At As Object Count** | “individual” kaydının “lives at as object count” alanı, “individual” kaydıyla ilişkili, “lives at holds” koşulunu sağlayan “lives at links” kayıtlarının sayısı olarak belirlenir. |
-| **DR-58 Is House by Domain** | “individual” kaydı, “domain range is on” bayrağı etkin ve (“has home as object count” alanı 0 değerinden büyük, “lives at as object count” alanı 0 değerinden büyük, “house number” alanı boş değil veya “on street” alanı boş değil) ise “house by domain” sayılır. |
-| **DR-59 House Class is in** | “individual” kaydının “house class is in” alanı, “reasoning” alanı üzerinden bağlı kayıt “in” ise doğrudur. |
-| **DR-60 Is House** | “individual” kaydı, “house class is in” bayrağı etkin ve (“stated house” bayrağı etkin veya “house by domain” bayrağı etkin) ise “house” sayılır. |
-| **DR-61 Juggles Class is in** | “individual” kaydının “juggles class is in” alanı, “reasoning” alanı üzerinden bağlı kayıt “in” ise doğrudur. |
-| **DR-62 Is Juggles** | “individual” kaydı, “juggles class is in” bayrağı etkin ve “is juggler” alanı, ardından boş metin boş değil ve “is juggler” alanı doğru değerine eşit ise “juggles” sayılır. |
-| **DR-63 Teacher Class is in** | “individual” kaydının “teacher class is in” alanı, “reasoning” alanı üzerinden bağlı kayıt “in” ise doğrudur. |
-| **DR-64 Is Teacher** | “individual” kaydı, “teacher class is in” bayrağı etkin ve “stated teacher” bayrağı etkin ise “teacher” sayılır. |
-| **DR-65 Is Bandstand Concluded** | “individual” kaydı, “bandstand” bayrağı etkin ve “stated bandstand” bayrağı etkin değil ise “bandstand concluded” sayılır. |
-| **DR-66 Is Building Concluded** | “individual” kaydı, “building” bayrağı etkin ve “stated building” bayrağı etkin değil ise “building concluded” sayılır. |
-| **DR-67 Is Child At Home Concluded** | “individual” kaydı, “child at home” bayrağı etkin ve “stated child at home” bayrağı etkin değil ise “child at home concluded” sayılır. |
-| **DR-68 Is Has No Home Stated Concluded** | “individual” kaydı, “has no home stated” bayrağı etkin ve “stated has no home stated” bayrağı etkin değil ise “has no home stated concluded” sayılır. |
-| **DR-69 Is House Concluded** | “individual” kaydı, “house” bayrağı etkin ve “stated house” bayrağı etkin değil ise “house concluded” sayılır. |
-| **DR-70 Is Person Concluded** | “individual” kaydı, “person” bayrağı etkin ve “stated person” bayrağı etkin değil ise “person concluded” sayılır. |
-| **DR-71 Is School Concluded** | “individual” kaydı, “school” bayrağı etkin ve “stated school” bayrağı etkin değil ise “school concluded” sayılır. |
-| **DR-72 Is Student Concluded** | “individual” kaydı, “student” bayrağı etkin ve “stated student” bayrağı etkin değil ise “student concluded” sayılır. |
-| **DR-73 Is Teacher Concluded** | “individual” kaydı, “teacher” bayrağı etkin ve “stated teacher” bayrağı etkin değil ise “teacher concluded” sayılır. |
-| **DR-74 Disjoint is on** | “individual” kaydının “disjoint is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
-| **DR-75 Is House and Person** | “individual” kaydı, “disjoint is on” bayrağı etkin, “house” bayrağı etkin ve “person” bayrağı etkin ise “house and person” sayılır. |
-| **DR-76 Is Stated Bandstand and in** | “individual” kaydı, “stated bandstand” bayrağı etkin ve “bandstand class is in” bayrağı etkin ise “stated bandstand and in” sayılır. |
-| **DR-77 Is Stated Building and in** | “individual” kaydı, “stated building” bayrağı etkin ve “building class is in” bayrağı etkin ise “stated building and in” sayılır. |
-| **DR-78 Is Stated Child At Home and in** | “individual” kaydı, “stated child at home” bayrağı etkin ve “child at home class is in” bayrağı etkin ise “stated child at home and in” sayılır. |
-| **DR-79 Is Stated Has No Home Stated and in** | “individual” kaydı, “stated has no home stated” bayrağı etkin ve “no home stated class is in” bayrağı etkin ise “stated has no home stated and in” sayılır. |
-| **DR-80 Is Stated House and in** | “individual” kaydı, “stated house” bayrağı etkin ve “house class is in” bayrağı etkin ise “stated house and in” sayılır. |
-| **DR-81 Is Stated Person and in** | “individual” kaydı, “stated person” bayrağı etkin ve “person class is in” bayrağı etkin ise “stated person and in” sayılır. |
-| **DR-82 Is Stated School and in** | “individual” kaydı, “stated school” bayrağı etkin ve “school class is in” bayrağı etkin ise “stated school and in” sayılır. |
-| **DR-83 Is Stated Student and in** | “individual” kaydı, “stated student” bayrağı etkin ve “student class is in” bayrağı etkin ise “stated student and in” sayılır. |
-| **DR-84 Is Stated Teacher and in** | “individual” kaydı, “stated teacher” bayrağı etkin ve “teacher class is in” bayrağı etkin ise “stated teacher and in” sayılır. |
-| **DR-85 Conclusion Count** | “individual” kaydının “conclusion count” alanı, (“bandstand concluded” bayrağı etkin, “big school” bayrağı etkin, “big school student” bayrağı etkin, “building concluded” bayrağı etkin, “child at home concluded” bayrağı etkin, “empty building” bayrağı etkin, “has no home stated concluded” bayrağı etkin, “house concluded” bayrağı etkin, “juggles” bayrağı etkin, “not a parent” bayrağı etkin, “person concluded” bayrağı etkin, “school concluded” bayrağı etkin, “student concluded” bayrağı etkin ve “teacher concluded” bayrağı etkin) koşullarından sağlananların sayısı olarak hesaplanır. |
-| **DR-86 Contradiction Count** | “individual” kaydının “contradiction count” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “house and person” bayrağı etkin ise 1;<br>2. diğer tüm durumlarda 0. |
-| **DR-87 Stated Count** | “individual” kaydının “stated count” alanı, (“stated bandstand and in” bayrağı etkin; “stated building and in” bayrağı etkin; “stated child at home and in” bayrağı etkin; “stated has no home stated and in” bayrağı etkin; “stated house and in” bayrağı etkin; “stated person and in” bayrağı etkin; “stated school and in” bayrağı etkin; “stated student and in” bayrağı etkin; “stated teacher and in” bayrağı etkin; “has favorite color” alanı boş değil; “has grade level” alanı boş değil; “has role” alanı boş değil; “house number” alanı boş değil; “is juggler” alanı, ardından boş metin boş değil ve “on street” alanı boş değil) koşullarından sağlananların sayısı olarak hesaplanır. |
-| **DR-88 Name** | “is parent of links” kaydının “name” alanı, “subject label” alanı, ardından “ is parent of ”, ardından “object label” alanı olarak hesaplanır. |
-| **DR-89 Is Child of is in** | “is parent of links” kaydının “is child of is in” alanı, “reasoning” alanı üzerinden bağlı kayıt “child of is in” ise doğrudur. |
-| **DR-90 Is Parent of is in** | “is parent of links” kaydının “is parent of is in” alanı, “reasoning” alanı üzerinden bağlı kayıt “parent of is in” ise doğrudur. |
-| **DR-91 Inverse is on** | “is parent of links” kaydının “inverse is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
-| **DR-92 Is Child of Holds Reversed** | “is parent of links” kaydı, (“stated” bayrağı etkin, “child of is in” bayrağı etkin, “parent of is in” bayrağı etkin, “inverse is on” bayrağı etkin ve “subject” alanı “object” alanı değerine eşit değil) veya (“stated as inverse” bayrağı etkin ve “child of is in” bayrağı etkin) ise “child of holds reversed” sayılır. |
-| **DR-93 Is Parent of Holds** | “is parent of links” kaydı, (“stated” bayrağı etkin ve “parent of is in” bayrağı etkin) veya (“stated as inverse” bayrağı etkin, “child of is in” bayrağı etkin, “parent of is in” bayrağı etkin, “inverse is on” bayrağı etkin ve “subject” alanı “object” alanı değerine eşit değil) ise “parent of holds” sayılır. |
-| **DR-94 Is Ancestor of is in** | “is parent of links” kaydının “is ancestor of is in” alanı, “reasoning” alanı üzerinden bağlı kayıt “ancestor of is in” ise doğrudur. |
-| **DR-95 Subproperty is on** | “is parent of links” kaydının “subproperty is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
-| **DR-96 Is Ancestor of Holds** | “is parent of links” kaydı, (“stated” bayrağı etkin, “ancestor of is in” bayrağı etkin, “parent of is in” bayrağı etkin, “subproperty is on” bayrağı etkin ve “subject” alanı “object” alanı değerine eşit değil) veya (“stated as inverse” bayrağı etkin, “ancestor of is in” bayrağı etkin, “child of is in” bayrağı etkin, “parent of is in” bayrağı etkin, “inverse is on” bayrağı etkin, “subproperty is on” bayrağı etkin ve “subject” alanı “object” alanı değerine eşit değil) ise “ancestor of holds” sayılır. |
-| **DR-97 Is Child of is Concluded Reversed** | “is parent of links” kaydı, “child of holds reversed” bayrağı etkin ve “stated as inverse” bayrağı etkin değil ise “child of is concluded reversed” sayılır. |
-| **DR-98 Is Parent of is Concluded** | “is parent of links” kaydı, “parent of holds” bayrağı etkin ve “stated” bayrağı etkin değil ise “parent of is concluded” sayılır. |
-| **DR-99 Is Parent of Meets is Spouse of Count** | “is parent of links” kaydının “is parent of meets is spouse of count” alanı, “is parent of links” kaydıyla ilişkili “is spouse of links” kayıtlarının sayısı olarak belirlenir. |
-| **DR-100 Disjoint is on** | “is parent of links” kaydının “disjoint is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
-| **DR-101 Is Parent of Clashes is Spouse of** | “is parent of links” kaydı, “disjoint is on” bayrağı etkin, “parent of holds” bayrağı etkin ve “is parent of meets is spouse of count” alanı 0 değerinden büyük ise “parent of clashes is spouse of” sayılır. |
-| **DR-102 Subject Label** | “is parent of links” kaydının “subject label” alanı, “subject” alanı üzerinden bağlı kaydın “name” alanından alınır. |
-| **DR-103 Object Label** | “is parent of links” kaydının “object label” alanı, “object” alanı üzerinden bağlı kaydın “name” alanından alınır. |
-| **DR-104 Is Child of is Stated and in** | “is parent of links” kaydı, “stated as inverse” bayrağı etkin ve “child of is in” bayrağı etkin ise “child of is stated and in” sayılır. |
-| **DR-105 Is Parent of is Stated and in** | “is parent of links” kaydı, “stated” bayrağı etkin ve “parent of is in” bayrağı etkin ise “parent of is stated and in” sayılır. |
-| **DR-106 Conclusion Count** | “is parent of links” kaydının “conclusion count” alanı, (“child of is concluded reversed” bayrağı etkin ve “parent of is concluded” bayrağı etkin) koşullarından sağlananların sayısı olarak hesaplanır. |
-| **DR-107 Contradiction Count** | “is parent of links” kaydının “contradiction count” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “parent of clashes is spouse of” bayrağı etkin ise 1;<br>2. diğer tüm durumlarda 0. |
-| **DR-108 Stated Count** | “is parent of links” kaydının “stated count” alanı, (“child of is stated and in” bayrağı etkin ve “parent of is stated and in” bayrağı etkin) koşullarından sağlananların sayısı olarak hesaplanır. |
-| **DR-109 Name** | “is friend of links” kaydının “name” alanı, “subject label” alanı, ardından “ is friend of ”, ardından “object label” alanı olarak hesaplanır. |
-| **DR-110 Is Friend of is in** | “is friend of links” kaydının “is friend of is in” alanı, “reasoning” alanı üzerinden bağlı kayıt “friend of is in” ise doğrudur. |
-| **DR-111 Is Friend of Stated Here** | “is friend of links” kaydı, “stated” bayrağı etkin ve “friend of is in” bayrağı etkin ise “friend of stated here” sayılır. |
-| **DR-112 Symmetric is on** | “is friend of links” kaydının “symmetric is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
-| **DR-113 Is Friend of Holds Reversed** | “is friend of links” kaydı, “stated” bayrağı etkin, “friend of is in” bayrağı etkin, “symmetric is on” bayrağı etkin ve “subject” alanı “object” alanı değerine eşit değil ise “friend of holds reversed” sayılır. |
-| **DR-114 Is Friend of From is Friend of Links Reversed Count** | “is friend of links” kaydının “is friend of from is friend of links reversed count” alanı, “is friend of links” kaydıyla ilişkili “is friend of links” kayıtlarının sayısı olarak belirlenir. |
-| **DR-115 Is Friend of Holds** | “is friend of links” kaydı, “friend of stated here” bayrağı etkin veya “is friend of from is friend of links reversed count” alanı 0 değerinden büyük ise “friend of holds” sayılır. |
-| **DR-116 Is Friend of is Concluded** | “is friend of links” kaydı, “friend of holds” bayrağı etkin ve “stated” bayrağı etkin değil ise “friend of is concluded” sayılır. |
-| **DR-117 Subject Label** | “is friend of links” kaydının “subject label” alanı, “subject” alanı üzerinden bağlı kaydın “name” alanından alınır. |
-| **DR-118 Object Label** | “is friend of links” kaydının “object label” alanı, “object” alanı üzerinden bağlı kaydın “name” alanından alınır. |
-| **DR-119 Is Friend of is Stated and in** | “is friend of links” kaydı, “stated” bayrağı etkin ve “friend of is in” bayrağı etkin ise “friend of is stated and in” sayılır. |
-| **DR-120 Conclusion Count** | “is friend of links” kaydının “conclusion count” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “friend of is concluded” bayrağı etkin ise 1;<br>2. diğer tüm durumlarda 0. |
-| **DR-121 Stated Count** | “is friend of links” kaydının “stated count” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “friend of is stated and in” bayrağı etkin ise 1;<br>2. diğer tüm durumlarda 0. |
-| **DR-122 Name** | “has home link” kaydının “name” alanı, “subject label” alanı, ardından “ has home ”, ardından “object label” alanı olarak hesaplanır. |
-| **DR-123 Has Home is in** | “has home link” kaydının “has home is in” alanı, “reasoning” alanı üzerinden bağlı kayıt “home is in” sahibi ise doğrudur. |
-| **DR-124 Has Home Holds** | “has home link” kaydı, “stated” bayrağı etkin ve “home is in” bayrağı etkin ise “home holds” sahibi sayılır. |
-| **DR-125 Lives At is in** | “has home link” kaydının “lives at is in” alanı, “reasoning” alanı üzerinden bağlı kayıt “in” ise doğrudur. |
-| **DR-126 Subproperty is on** | “has home link” kaydının “subproperty is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
-| **DR-127 Lives At Holds** | “has home link” kaydı, “stated” bayrağı etkin, “home is in” bayrağı etkin, “lives at is in” bayrağı etkin, “subproperty is on” bayrağı etkin ve “subject” alanı “object” alanı değerine eşit değil ise “lives at holds” koşulunu sağlamış sayılır. |
-| **DR-128 Has Home is Concluded** | “has home link” kaydı, “home holds” bayrağı etkin ve “stated” bayrağı etkin değil ise “home is concluded” sahibi sayılır. |
-| **DR-129 Subject Label** | “has home link” kaydının “subject label” alanı, “subject” alanı üzerinden bağlı kaydın “name” alanından alınır. |
-| **DR-130 Object Label** | “has home link” kaydının “object label” alanı, “object” alanı üzerinden bağlı kaydın “name” alanından alınır. |
-| **DR-131 Has Home is Stated and in** | “has home link” kaydı, “stated” bayrağı etkin ve “home is in” bayrağı etkin ise “home is stated and in” sahibi sayılır. |
-| **DR-132 Conclusion Count** | “has home link” kaydının “conclusion count” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “home is concluded” bayrağı etkin ise 1;<br>2. diğer tüm durumlarda 0. |
-| **DR-133 Stated Count** | “has home link” kaydının “stated count” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “home is stated and in” bayrağı etkin ise 1;<br>2. diğer tüm durumlarda 0. |
-| **DR-134 Name** | “is spouse of links” kaydının “name” alanı, “subject label” alanı, ardından “ is spouse of ”, ardından “object label” alanı olarak hesaplanır. |
-| **DR-135 Is Spouse of is in** | “is spouse of links” kaydının “is spouse of is in” alanı, “reasoning” alanı üzerinden bağlı kayıt “spouse of is in” ise doğrudur. |
-| **DR-136 Is Spouse of Stated Here** | “is spouse of links” kaydı, “stated” bayrağı etkin ve “spouse of is in” bayrağı etkin ise “spouse of stated here” sayılır. |
-| **DR-137 Symmetric is on** | “is spouse of links” kaydının “symmetric is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
-| **DR-138 Is Spouse of Holds Reversed** | “is spouse of links” kaydı, “stated” bayrağı etkin, “spouse of is in” bayrağı etkin, “symmetric is on” bayrağı etkin ve “subject” alanı “object” alanı değerine eşit değil ise “spouse of holds reversed” sayılır. |
-| **DR-139 Is Spouse of From is Spouse of Links Reversed Count** | “is spouse of links” kaydının “is spouse of from is spouse of links reversed count” alanı, “is spouse of links” kaydıyla ilişkili “is spouse of links” kayıtlarının sayısı olarak belirlenir. |
-| **DR-140 Is Spouse of Holds** | “is spouse of links” kaydı, “spouse of stated here” bayrağı etkin veya “is spouse of from is spouse of links reversed count” alanı 0 değerinden büyük ise “spouse of holds” sayılır. |
-| **DR-141 Is Spouse of is Concluded** | “is spouse of links” kaydı, “spouse of holds” bayrağı etkin ve “stated” bayrağı etkin değil ise “spouse of is concluded” sayılır. |
-| **DR-142 Subject Label** | “is spouse of links” kaydının “subject label” alanı, “subject” alanı üzerinden bağlı kaydın “name” alanından alınır. |
-| **DR-143 Object Label** | “is spouse of links” kaydının “object label” alanı, “object” alanı üzerinden bağlı kaydın “name” alanından alınır. |
-| **DR-144 Is Spouse of is Stated and in** | “is spouse of links” kaydı, “stated” bayrağı etkin ve “spouse of is in” bayrağı etkin ise “spouse of is stated and in” sayılır. |
-| **DR-145 Conclusion Count** | “is spouse of links” kaydının “conclusion count” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “spouse of is concluded” bayrağı etkin ise 1;<br>2. diğer tüm durumlarda 0. |
-| **DR-146 Stated Count** | “is spouse of links” kaydının “stated count” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “spouse of is stated and in” bayrağı etkin ise 1;<br>2. diğer tüm durumlarda 0. |
-| **DR-147 Name** | “attends link” kaydının “name” alanı, “subject label” alanı, ardından “ attends ”, ardından “object label” alanı olarak hesaplanır. |
-| **DR-148 Attends is in** | “attends link” kaydının “attends is in” alanı, “reasoning” alanı üzerinden bağlı kayıt “in” ise doğrudur. |
-| **DR-149 Attends Holds** | “attends link” kaydı, “stated” bayrağı etkin ve “attends is in” bayrağı etkin ise “attends holds” koşulunu sağlamış sayılır. |
-| **DR-150 Subject is Student** | “attends link” kaydının “subject is student” alanı, “subject” alanı üzerinden bağlı kayıt “student” ise doğrudur. |
-| **DR-151 Object is Big School** | “attends link” kaydının “object is big school” alanı, “object” alanı üzerinden bağlı kayıt “big school” ise doğrudur. |
-| **DR-152 Attends is Concluded** | “attends link” kaydı, “attends holds” bayrağı etkin ve “stated” bayrağı etkin değil ise “attends is concluded” koşulunu sağlamış sayılır. |
-| **DR-153 Subject Label** | “attends link” kaydının “subject label” alanı, “subject” alanı üzerinden bağlı kaydın “name” alanından alınır. |
-| **DR-154 Object Label** | “attends link” kaydının “object label” alanı, “object” alanı üzerinden bağlı kaydın “name” alanından alınır. |
-| **DR-155 Attends is Stated and in** | “attends link” kaydı, “stated” bayrağı etkin ve “attends is in” bayrağı etkin ise “attends is stated and in” koşulunu sağlamış sayılır. |
-| **DR-156 Conclusion Count** | “attends link” kaydının “conclusion count” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “attends is concluded” bayrağı etkin ise 1;<br>2. diğer tüm durumlarda 0. |
-| **DR-157 Stated Count** | “attends link” kaydının “stated count” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “attends is stated and in” bayrağı etkin ise 1;<br>2. diğer tüm durumlarda 0. |
-| **DR-158 Name** | “is ancestor of links” kaydının “name” alanı, “subject label” alanı, ardından “ is ancestor of ”, ardından “object label” alanı olarak hesaplanır. |
-| **DR-159 Is Ancestor of is in** | “is ancestor of links” kaydının “is ancestor of is in” alanı, “reasoning” alanı üzerinden bağlı kayıt “ancestor of is in” ise doğrudur. |
-| **DR-160 Is Ancestor of Stated Here** | “is ancestor of links” kaydı, “stated” bayrağı etkin ve “ancestor of is in” bayrağı etkin ise “ancestor of stated here” sayılır. |
-| **DR-161 Is Ancestor of From is Parent of Links Count** | “is ancestor of links” kaydının “is ancestor of from is parent of links count” alanı, “is ancestor of links” kaydıyla ilişkili “is parent of links” kayıtlarının sayısı olarak belirlenir. |
-| **DR-162 Holds Directly** | “is ancestor of links” kaydı, “ancestor of stated here” bayrağı etkin veya “is ancestor of from is parent of links count” alanı 0 değerinden büyük ise “holds directly” koşulunu sağlamış sayılır. |
-| **DR-163 Is Ancestor of Reach Count** | “is ancestor of links” kaydının “is ancestor of reach count” alanı, “is ancestor of links” kaydıyla ilişkili “vw is ancestor of links closure where holds directly” kayıtlarının sayısı olarak belirlenir. |
-| **DR-164 Transitive is on** | “is ancestor of links” kaydının “transitive is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
-| **DR-165 Is Ancestor of Holds** | “is ancestor of links” kaydı, “holds directly” bayrağı etkin veya (“transitive is on” bayrağı etkin ve “is ancestor of reach count” alanı 0 değerinden büyük) ise “ancestor of holds” sayılır. |
-| **DR-166 Is Ancestor of is Concluded** | “is ancestor of links” kaydı, “ancestor of holds” bayrağı etkin ve “stated” bayrağı etkin değil ise “ancestor of is concluded” sayılır. |
-| **DR-167 Subject Label** | “is ancestor of links” kaydının “subject label” alanı, “subject” alanı üzerinden bağlı kaydın “name” alanından alınır. |
-| **DR-168 Object Label** | “is ancestor of links” kaydının “object label” alanı, “object” alanı üzerinden bağlı kaydın “name” alanından alınır. |
-| **DR-169 Is Ancestor of is Stated and in** | “is ancestor of links” kaydı, “stated” bayrağı etkin ve “ancestor of is in” bayrağı etkin ise “ancestor of is stated and in” sayılır. |
-| **DR-170 Conclusion Count** | “is ancestor of links” kaydının “conclusion count” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “ancestor of is concluded” bayrağı etkin ise 1;<br>2. diğer tüm durumlarda 0. |
-| **DR-171 Stated Count** | “is ancestor of links” kaydının “stated count” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “ancestor of is stated and in” bayrağı etkin ise 1;<br>2. diğer tüm durumlarda 0. |
-| **DR-172 Name** | “lives at link” kaydının “name” alanı, “subject label” alanı, ardından “ lives at ”, ardından “object label” alanı olarak hesaplanır. |
-| **DR-173 Lives At is in** | “lives at link” kaydının “lives at is in” alanı, “reasoning” alanı üzerinden bağlı kayıt “in” ise doğrudur. |
-| **DR-174 Lives At Stated Here** | “lives at link” kaydı, “stated” bayrağı etkin ve “lives at is in” bayrağı etkin ise “lives at stated here” koşulunu sağlamış sayılır. |
-| **DR-175 Lives At From Has Home Links Count** | “lives at link” kaydının “lives at from has home links count” alanı, “lives at link” kaydıyla ilişkili “has home links” kayıtlarının sayısı olarak belirlenir. |
-| **DR-176 Lives At From Lives At Paths Count** | “lives at link” kaydının “lives at from lives at paths count” alanı, “lives at link” kaydıyla ilişkili “lives at paths” kayıtlarının sayısı olarak belirlenir. |
-| **DR-177 Lives At Holds** | “lives at link” kaydı, “lives at stated here” bayrağı etkin, “lives at from has home links count” alanı 0 değerinden büyük veya “lives at from lives at paths count” alanı 0 değerinden büyük ise “lives at holds” koşulunu sağlamış sayılır. |
-| **DR-178 Lives At is Concluded** | “lives at link” kaydı, “lives at holds” bayrağı etkin ve “stated” bayrağı etkin değil ise “lives at is concluded” koşulunu sağlamış sayılır. |
-| **DR-179 Subject Label** | “lives at link” kaydının “subject label” alanı, “subject” alanı üzerinden bağlı kaydın “name” alanından alınır. |
-| **DR-180 Object Label** | “lives at link” kaydının “object label” alanı, “object” alanı üzerinden bağlı kaydın “name” alanından alınır. |
-| **DR-181 Lives At is Stated and in** | “lives at link” kaydı, “stated” bayrağı etkin ve “lives at is in” bayrağı etkin ise “lives at is stated and in” koşulunu sağlamış sayılır. |
-| **DR-182 Conclusion Count** | “lives at link” kaydının “conclusion count” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “lives at is concluded” bayrağı etkin ise 1;<br>2. diğer tüm durumlarda 0. |
-| **DR-183 Stated Count** | “lives at link” kaydının “stated count” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “lives at is stated and in” bayrağı etkin ise 1;<br>2. diğer tüm durumlarda 0. |
-| **DR-184 Name** | “parent home link” kaydının “name” alanı, “subject label” alanı, ardından “ makes their home with their parent ”, ardından “object label” alanı olarak hesaplanır. |
-| **DR-185 Parent Home is in** | “parent home link” kaydının “parent home is in” alanı, “reasoning” alanı üzerinden bağlı kayıt “in” ise doğrudur. |
-| **DR-186 Parent Home Stated Here** | “parent home link” kaydı, “stated” bayrağı etkin ve “parent home is in” bayrağı etkin ise “parent home stated here” olarak işaretlenir. |
-| **DR-187 Parent Home From Parent Home Paths Count** | “parent home link” kaydının “parent home from parent home paths count” alanı, “parent home link” kaydıyla ilişkili “parent home paths” kayıtlarının sayısı olarak belirlenir. |
-| **DR-188 Parent Home Holds** | “parent home link” kaydı, “parent home stated here” bayrağı etkin veya “parent home from parent home paths count” alanı 0 değerinden büyük ise “parent home holds” olarak işaretlenir. |
-| **DR-189 Home With is in** | “parent home link” kaydının “home with is in” alanı, “reasoning” alanı üzerinden bağlı kayıt “in” ise doğrudur. |
-| **DR-190 Subproperty is on** | “parent home link” kaydının “subproperty is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
-| **DR-191 Home With Holds** | “parent home link” kaydı, “stated” bayrağı etkin, “home with is in” bayrağı etkin, “parent home is in” bayrağı etkin, “subproperty is on” bayrağı etkin ve “subject” alanı “object” alanı değerine eşit değil ise “home with holds” olarak işaretlenir. |
-| **DR-192 Parent Home is Concluded** | “parent home link” kaydı, “parent home holds” bayrağı etkin ve “stated” bayrağı etkin değil ise “parent home is concluded” olarak işaretlenir. |
-| **DR-193 Subject Label** | “parent home link” kaydının “subject label” alanı, “subject” alanı üzerinden bağlı kaydın “name” alanından alınır. |
-| **DR-194 Object Label** | “parent home link” kaydının “object label” alanı, “object” alanı üzerinden bağlı kaydın “name” alanından alınır. |
-| **DR-195 Parent Home is Stated and in** | “parent home link” kaydı, “stated” bayrağı etkin ve “parent home is in” bayrağı etkin ise “parent home is stated and in” olarak işaretlenir. |
-| **DR-196 Conclusion Count** | “parent home link” kaydının “conclusion count” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “parent home is concluded” bayrağı etkin ise 1;<br>2. diğer tüm durumlarda 0. |
-| **DR-197 Stated Count** | “parent home link” kaydının “stated count” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “parent home is stated and in” bayrağı etkin ise 1;<br>2. diğer tüm durumlarda 0. |
-| **DR-198 Name** | “spouse home link” kaydının “name” alanı, “subject label” alanı, ardından “ makes their home with their spouse ”, ardından “object label” alanı olarak hesaplanır. |
-| **DR-199 Spouse Home is in** | “spouse home link” kaydının “spouse home is in” alanı, “reasoning” alanı üzerinden bağlı kayıt “in” ise doğrudur. |
-| **DR-200 Spouse Home Stated Here** | “spouse home link” kaydı, “stated” bayrağı etkin ve “spouse home is in” bayrağı etkin ise “spouse home stated here” olarak işaretlenir. |
-| **DR-201 Spouse Home From Spouse Home Paths Count** | “spouse home link” kaydının “spouse home from spouse home paths count” alanı, “spouse home link” kaydıyla ilişkili “spouse home paths” kayıtlarının sayısı olarak belirlenir. |
-| **DR-202 Spouse Home Holds** | “spouse home link” kaydı, “spouse home stated here” bayrağı etkin veya “spouse home from spouse home paths count” alanı 0 değerinden büyük ise “spouse home holds” olarak işaretlenir. |
-| **DR-203 Home With is in** | “spouse home link” kaydının “home with is in” alanı, “reasoning” alanı üzerinden bağlı kayıt “in” ise doğrudur. |
-| **DR-204 Subproperty is on** | “spouse home link” kaydının “subproperty is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
-| **DR-205 Home With Holds** | “spouse home link” kaydı, “stated” bayrağı etkin, “home with is in” bayrağı etkin, “spouse home is in” bayrağı etkin, “subproperty is on” bayrağı etkin ve “subject” alanı “object” alanı değerine eşit değil ise “home with holds” olarak işaretlenir. |
-| **DR-206 Spouse Home is Concluded** | “spouse home link” kaydı, “spouse home holds” bayrağı etkin ve “stated” bayrağı etkin değil ise “spouse home is concluded” olarak işaretlenir. |
-| **DR-207 Subject Label** | “spouse home link” kaydının “subject label” alanı, “subject” alanı üzerinden bağlı kaydın “name” alanından alınır. |
-| **DR-208 Object Label** | “spouse home link” kaydının “object label” alanı, “object” alanı üzerinden bağlı kaydın “name” alanından alınır. |
-| **DR-209 Spouse Home is Stated and in** | “spouse home link” kaydı, “stated” bayrağı etkin ve “spouse home is in” bayrağı etkin ise “spouse home is stated and in” olarak işaretlenir. |
-| **DR-210 Conclusion Count** | “spouse home link” kaydının “conclusion count” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “spouse home is concluded” bayrağı etkin ise 1;<br>2. diğer tüm durumlarda 0. |
-| **DR-211 Stated Count** | “spouse home link” kaydının “stated count” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “spouse home is stated and in” bayrağı etkin ise 1;<br>2. diğer tüm durumlarda 0. |
-| **DR-212 Name** | “is grandparent of links” kaydının “name” alanı, “subject label” alanı, ardından “ is grandparent of ”, ardından “object label” alanı olarak hesaplanır. |
-| **DR-213 Is Grandparent of is in** | “is grandparent of links” kaydının “is grandparent of is in” alanı, “reasoning” alanı üzerinden bağlı kayıt “grandparent of is in” ise doğrudur. |
-| **DR-214 Is Grandparent of Stated Here** | “is grandparent of links” kaydı, “stated” bayrağı etkin ve “grandparent of is in” bayrağı etkin ise “grandparent of stated here” sayılır. |
-| **DR-215 Is Grandparent of From is Grandparent of Paths Count** | “is grandparent of links” kaydının “is grandparent of from is grandparent of paths count” alanı, “is grandparent of links” kaydıyla ilişkili “is grandparent of paths” kayıtlarının sayısı olarak belirlenir. |
-| **DR-216 Is Grandparent of Holds** | “is grandparent of links” kaydı, “grandparent of stated here” bayrağı etkin veya “is grandparent of from is grandparent of paths count” alanı 0 değerinden büyük ise “grandparent of holds” sayılır. |
-| **DR-217 Is Grandparent of is Concluded** | “is grandparent of links” kaydı, “grandparent of holds” bayrağı etkin ve “stated” bayrağı etkin değil ise “grandparent of is concluded” sayılır. |
-| **DR-218 Subject Label** | “is grandparent of links” kaydının “subject label” alanı, “subject” alanı üzerinden bağlı kaydın “name” alanından alınır. |
-| **DR-219 Object Label** | “is grandparent of links” kaydının “object label” alanı, “object” alanı üzerinden bağlı kaydın “name” alanından alınır. |
-| **DR-220 Is Grandparent of is Stated and in** | “is grandparent of links” kaydı, “stated” bayrağı etkin ve “grandparent of is in” bayrağı etkin ise “grandparent of is stated and in” sayılır. |
-| **DR-221 Conclusion Count** | “is grandparent of links” kaydının “conclusion count” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “grandparent of is concluded” bayrağı etkin ise 1;<br>2. diğer tüm durumlarda 0. |
-| **DR-222 Stated Count** | “is grandparent of links” kaydının “stated count” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “grandparent of is stated and in” bayrağı etkin ise 1;<br>2. diğer tüm durumlarda 0. |
-| **DR-223 Name** | “is sibling of links” kaydının “name” alanı, “subject label” alanı, ardından “ is sibling of ”, ardından “object label” alanı olarak hesaplanır. |
-| **DR-224 Is Sibling of is in** | “is sibling of links” kaydının “is sibling of is in” alanı, “reasoning” alanı üzerinden bağlı kayıt “sibling of is in” ise doğrudur. |
-| **DR-225 Is Sibling of Stated Here** | “is sibling of links” kaydı, “stated” bayrağı etkin ve “sibling of is in” bayrağı etkin ise “sibling of stated here” sayılır. |
-| **DR-226 Symmetric is on** | “is sibling of links” kaydının “symmetric is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
-| **DR-227 Is Sibling of Holds Reversed** | “is sibling of links” kaydı, “stated” bayrağı etkin, “sibling of is in” bayrağı etkin, “symmetric is on” bayrağı etkin ve “subject” alanı “object” alanı değerine eşit değil ise “sibling of holds reversed” sayılır. |
-| **DR-228 Is Sibling of From is Sibling of Links Reversed Count** | “is sibling of links” kaydının “is sibling of from is sibling of links reversed count” alanı, “is sibling of links” kaydıyla ilişkili “is sibling of links” kayıtlarının sayısı olarak belirlenir. |
-| **DR-229 Is Sibling of Holds** | “is sibling of links” kaydı, “sibling of stated here” bayrağı etkin veya “is sibling of from is sibling of links reversed count” alanı 0 değerinden büyük ise “sibling of holds” sayılır. |
-| **DR-230 Is Sibling of is Concluded** | “is sibling of links” kaydı, “sibling of holds” bayrağı etkin ve “stated” bayrağı etkin değil ise “sibling of is concluded” sayılır. |
-| **DR-231 Subject Label** | “is sibling of links” kaydının “subject label” alanı, “subject” alanı üzerinden bağlı kaydın “name” alanından alınır. |
-| **DR-232 Object Label** | “is sibling of links” kaydının “object label” alanı, “object” alanı üzerinden bağlı kaydın “name” alanından alınır. |
-| **DR-233 Is Sibling of is Stated and in** | “is sibling of links” kaydı, “stated” bayrağı etkin ve “sibling of is in” bayrağı etkin ise “sibling of is stated and in” sayılır. |
-| **DR-234 Conclusion Count** | “is sibling of links” kaydının “conclusion count” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “sibling of is concluded” bayrağı etkin ise 1;<br>2. diğer tüm durumlarda 0. |
-| **DR-235 Stated Count** | “is sibling of links” kaydının “stated count” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “sibling of is stated and in” bayrağı etkin ise 1;<br>2. diğer tüm durumlarda 0. |
-| **DR-236 Name** | “teaches at link” kaydının “name” alanı, “subject label” alanı, ardından “ teaches at ”, ardından “object label” alanı olarak hesaplanır. |
-| **DR-237 Teaches At is in** | “teaches at link” kaydının “teaches at is in” alanı, “reasoning” alanı üzerinden bağlı kayıt “in” ise doğrudur. |
-| **DR-238 Teaches At Stated Here** | “teaches at link” kaydı, “stated” bayrağı etkin ve “teaches at is in” bayrağı etkin ise “teaches at stated here” koşulunu sağlamış sayılır. |
-| **DR-239 Teaches At From Teaches At Paths Count** | “teaches at link” kaydının “teaches at from teaches at paths count” alanı, “teaches at link” kaydıyla ilişkili “teaches at paths” kayıtlarının sayısı olarak belirlenir. |
-| **DR-240 Teaches At Holds** | “teaches at link” kaydı, “teaches at stated here” bayrağı etkin veya “teaches at from teaches at paths count” alanı 0 değerinden büyük ise “teaches at holds” koşulunu sağlamış sayılır. |
-| **DR-241 Teaches At is Concluded** | “teaches at link” kaydı, “teaches at holds” bayrağı etkin ve “stated” bayrağı etkin değil ise “teaches at is concluded” koşulunu sağlamış sayılır. |
-| **DR-242 Subject Label** | “teaches at link” kaydının “subject label” alanı, “subject” alanı üzerinden bağlı kaydın “name” alanından alınır. |
-| **DR-243 Object Label** | “teaches at link” kaydının “object label” alanı, “object” alanı üzerinden bağlı kaydın “name” alanından alınır. |
-| **DR-244 Teaches At is Stated and in** | “teaches at link” kaydı, “stated” bayrağı etkin ve “teaches at is in” bayrağı etkin ise “teaches at is stated and in” koşulunu sağlamış sayılır. |
-| **DR-245 Conclusion Count** | “teaches at link” kaydının “conclusion count” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “teaches at is concluded” bayrağı etkin ise 1;<br>2. diğer tüm durumlarda 0. |
-| **DR-246 Stated Count** | “teaches at link” kaydının “stated count” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “teaches at is stated and in” bayrağı etkin ise 1;<br>2. diğer tüm durumlarda 0. |
-| **DR-247 Name** | “home with link” kaydının “name” alanı, “subject label” alanı, ardından “ makes their home with ”, ardından “object label” alanı olarak hesaplanır. |
-| **DR-248 Home With is in** | “home with link” kaydının “home with is in” alanı, “reasoning” alanı üzerinden bağlı kayıt “in” ise doğrudur. |
-| **DR-249 Home With Stated Here** | “home with link” kaydı, “stated” bayrağı etkin ve “home with is in” bayrağı etkin ise “home with stated here” olarak işaretlenir. |
-| **DR-250 Home With From Parent Home Links Count** | “home with link” kaydının “home with from parent home links count” alanı, “home with link” kaydıyla ilişkili “parent home links” kayıtlarının sayısı olarak belirlenir. |
-| **DR-251 Home With From Parent Home Paths Count** | “home with link” kaydının “home with from parent home paths count” alanı, “home with link” kaydıyla ilişkili “parent home paths” kayıtlarının sayısı olarak belirlenir. |
-| **DR-252 Home With From Spouse Home Links Count** | “home with link” kaydının “home with from spouse home links count” alanı, “home with link” kaydıyla ilişkili “spouse home links” kayıtlarının sayısı olarak belirlenir. |
-| **DR-253 Home With From Spouse Home Paths Count** | “home with link” kaydının “home with from spouse home paths count” alanı, “home with link” kaydıyla ilişkili “spouse home paths” kayıtlarının sayısı olarak belirlenir. |
-| **DR-254 Holds Directly** | “home with link” kaydı, “home with stated here” bayrağı etkin, “home with from parent home links count” alanı 0 değerinden büyük, “home with from parent home paths count” alanı 0 değerinden büyük, “home with from spouse home links count” alanı 0 değerinden büyük veya “home with from spouse home paths count” alanı 0 değerinden büyük ise “holds directly” koşulunu sağlamış sayılır. |
-| **DR-255 Home With Reach Count** | “home with link” kaydının “home with reach count” alanı, “home with link” kaydıyla ilişkili “vw home with links closure where holds directly” kayıtlarının sayısı olarak belirlenir. |
-| **DR-256 Transitive is on** | “home with link” kaydının “transitive is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
-| **DR-257 Home With Holds** | “home with link” kaydı, “holds directly” bayrağı etkin veya (“transitive is on” bayrağı etkin ve “home with reach count” alanı 0 değerinden büyük) ise “home with holds” olarak işaretlenir. |
-| **DR-258 Home With is Concluded** | “home with link” kaydı, “home with holds” bayrağı etkin ve “stated” bayrağı etkin değil ise “home with is concluded” olarak işaretlenir. |
-| **DR-259 Subject Label** | “home with link” kaydının “subject label” alanı, “subject” alanı üzerinden bağlı kaydın “name” alanından alınır. |
-| **DR-260 Object Label** | “home with link” kaydının “object label” alanı, “object” alanı üzerinden bağlı kaydın “name” alanından alınır. |
-| **DR-261 Home With is Stated and in** | “home with link” kaydı, “stated” bayrağı etkin ve “home with is in” bayrağı etkin ise “home with is stated and in” olarak işaretlenir. |
-| **DR-262 Conclusion Count** | “home with link” kaydının “conclusion count” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “home with is concluded” bayrağı etkin ise 1;<br>2. diğer tüm durumlarda 0. |
-| **DR-263 Stated Count** | “home with link” kaydının “stated count” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “home with is stated and in” bayrağı etkin ise 1;<br>2. diğer tüm durumlarda 0. |
-| **DR-264 Name** | “is classmate of links” kaydının “name” alanı, “subject label” alanı, ardından “ is classmate of ”, ardından “object label” alanı olarak hesaplanır. |
-| **DR-265 Is Classmate of is in** | “is classmate of links” kaydının “is classmate of is in” alanı, “reasoning” alanı üzerinden bağlı kayıt “classmate of is in” ise doğrudur. |
-| **DR-266 Is Classmate of Stated Here** | “is classmate of links” kaydı, “stated” bayrağı etkin ve “classmate of is in” bayrağı etkin ise “classmate of stated here” sayılır. |
-| **DR-267 Symmetric is on** | “is classmate of links” kaydının “symmetric is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
-| **DR-268 Is Classmate of Holds Reversed** | “is classmate of links” kaydı, “stated” bayrağı etkin, “classmate of is in” bayrağı etkin, “symmetric is on” bayrağı etkin ve “subject” alanı “object” alanı değerine eşit değil ise “classmate of holds reversed” sayılır. |
-| **DR-269 Is Classmate of From is Classmate of Links Reversed Count** | “is classmate of links” kaydının “is classmate of from is classmate of links reversed count” alanı, “is classmate of links” kaydıyla ilişkili “is classmate of links” kayıtlarının sayısı olarak belirlenir. |
-| **DR-270 Is Classmate of Holds** | “is classmate of links” kaydı, “classmate of stated here” bayrağı etkin veya “is classmate of from is classmate of links reversed count” alanı 0 değerinden büyük ise “classmate of holds” sayılır. |
-| **DR-271 Is Classmate of is Concluded** | “is classmate of links” kaydı, “classmate of holds” bayrağı etkin ve “stated” bayrağı etkin değil ise “classmate of is concluded” sayılır. |
-| **DR-272 Subject Label** | “is classmate of links” kaydının “subject label” alanı, “subject” alanı üzerinden bağlı kaydın “name” alanından alınır. |
-| **DR-273 Object Label** | “is classmate of links” kaydının “object label” alanı, “object” alanı üzerinden bağlı kaydın “name” alanından alınır. |
-| **DR-274 Is Classmate of is Stated and in** | “is classmate of links” kaydı, “stated” bayrağı etkin ve “classmate of is in” bayrağı etkin ise “classmate of is stated and in” sayılır. |
-| **DR-275 Conclusion Count** | “is classmate of links” kaydının “conclusion count” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “classmate of is concluded” bayrağı etkin ise 1;<br>2. diğer tüm durumlarda 0. |
-| **DR-276 Stated Count** | “is classmate of links” kaydının “stated count” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “classmate of is stated and in” bayrağı etkin ise 1;<br>2. diğer tüm durumlarda 0. |
-| **DR-277 Name** | “plays at link” kaydının “name” alanı, “subject label” alanı, ardından “ plays at ”, ardından “object label” alanı olarak hesaplanır. |
-| **DR-278 Plays At is in** | “plays at link” kaydının “plays at is in” alanı, “reasoning” alanı üzerinden bağlı kayıt “in” ise doğrudur. |
-| **DR-279 Plays At Holds** | “plays at link” kaydı, “stated” bayrağı etkin ve “plays at is in” bayrağı etkin ise “plays at holds” koşulunu sağlamış sayılır. |
-| **DR-280 Plays At is Concluded** | “plays at link” kaydı, “plays at holds” bayrağı etkin ve “stated” bayrağı etkin değil ise “plays at is concluded” koşulunu sağlamış sayılır. |
-| **DR-281 Subject Label** | “plays at link” kaydının “subject label” alanı, “subject” alanı üzerinden bağlı kaydın “name” alanından alınır. |
-| **DR-282 Object Label** | “plays at link” kaydının “object label” alanı, “object” alanı üzerinden bağlı kaydın “name” alanından alınır. |
-| **DR-283 Plays At is Stated and in** | “plays at link” kaydı, “stated” bayrağı etkin ve “plays at is in” bayrağı etkin ise “plays at is stated and in” koşulunu sağlamış sayılır. |
-| **DR-284 Conclusion Count** | “plays at link” kaydının “conclusion count” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “plays at is concluded” bayrağı etkin ise 1;<br>2. diğer tüm durumlarda 0. |
-| **DR-285 Stated Count** | “plays at link” kaydının “stated count” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “plays at is stated and in” bayrağı etkin ise 1;<br>2. diğer tüm durumlarda 0. |
-| **DR-286 Name** | “teaches link” kaydının “name” alanı, “subject label” alanı, ardından “ teaches ”, ardından “object label” alanı olarak hesaplanır. |
-| **DR-287 Teaches is in** | “teaches link” kaydının “teaches is in” alanı, “reasoning” alanı üzerinden bağlı kayıt “in” ise doğrudur. |
-| **DR-288 Teaches Holds** | “teaches link” kaydı, “stated” bayrağı etkin ve “teaches is in” bayrağı etkin ise “teaches holds” koşulunu sağlamış sayılır. |
-| **DR-289 Teaches is Concluded** | “teaches link” kaydı, “teaches holds” bayrağı etkin ve “stated” bayrağı etkin değil ise “teaches is concluded” koşulunu sağlamış sayılır. |
-| **DR-290 Subject Label** | “teaches link” kaydının “subject label” alanı, “subject” alanı üzerinden bağlı kaydın “name” alanından alınır. |
-| **DR-291 Object Label** | “teaches link” kaydının “object label” alanı, “object” alanı üzerinden bağlı kaydın “name” alanından alınır. |
-| **DR-292 Teaches is Stated and in** | “teaches link” kaydı, “stated” bayrağı etkin ve “teaches is in” bayrağı etkin ise “teaches is stated and in” koşulunu sağlamış sayılır. |
-| **DR-293 Conclusion Count** | “teaches link” kaydının “conclusion count” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “teaches is concluded” bayrağı etkin ise 1;<br>2. diğer tüm durumlarda 0. |
-| **DR-294 Stated Count** | “teaches link” kaydının “stated count” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “teaches is stated and in” bayrağı etkin ise 1;<br>2. diğer tüm durumlarda 0. |
-| **DR-295 World Now** | “reasoning” kaydının “world now” alanı, “clock instant” alanı boş değil ise “clock is running” bayrağı etkin ve “clock set at” alanı boş değil ise “clock instant” alanı değerinden 0 ondalık basamağa yuvarlanmış “clock set at” alanı ile geçerli tarih ve saat arasındaki saniye sayısı çarpı “clock speed” alanı saniye sonrası, diğer tüm durumlarda “clock instant” alanı, diğer tüm durumlarda boş değer olarak hesaplanır. ⚠︎ mekanik <!-- rulespeak:reword --> |
-| **DR-296 Attends Links Conclusion Count** | “reasoning” kaydının “attends links conclusion count” alanı, “reasoning” kaydıyla ilişkili “attends links” kayıtları üzerinden hesaplanan toplam “conclusion count” değeri olarak belirlenir. |
-| **DR-297 Attends Links Stated Count** | “reasoning” kaydının “attends links stated count” alanı, “reasoning” kaydıyla ilişkili “attends links” kayıtları üzerinden hesaplanan toplam “stated count” değeri olarak belirlenir. |
-| **DR-298 Has Home Links Conclusion Count** | “reasoning” kaydının “has home links conclusion count” alanı, “reasoning” kaydıyla ilişkili “has home links” kayıtları üzerinden hesaplanan toplam “conclusion count” değeri olarak belirlenir. |
-| **DR-299 Has Home Links Stated Count** | “reasoning” kaydının “has home links stated count” alanı, “reasoning” kaydıyla ilişkili “has home links” kayıtları üzerinden hesaplanan toplam “stated count” değeri olarak belirlenir. |
-| **DR-300 Home With Links Conclusion Count** | “reasoning” kaydının “home with links conclusion count” alanı, “reasoning” kaydıyla ilişkili “home with links” kayıtları üzerinden hesaplanan toplam “conclusion count” değeri olarak belirlenir. |
-| **DR-301 Home With Links Stated Count** | “reasoning” kaydının “home with links stated count” alanı, “reasoning” kaydıyla ilişkili “home with links” kayıtları üzerinden hesaplanan toplam “stated count” değeri olarak belirlenir. |
-| **DR-302 Individuals Conclusion Count** | “reasoning” kaydının “individuals conclusion count” alanı, “reasoning” kaydıyla ilişkili “individuals” kayıtları üzerinden hesaplanan toplam “conclusion count” değeri olarak belirlenir. |
-| **DR-303 Individuals Contradiction Count** | “reasoning” kaydının “individuals contradiction count” alanı, “reasoning” kaydıyla ilişkili “individuals” kayıtları üzerinden hesaplanan toplam “contradiction count” değeri olarak belirlenir. |
-| **DR-304 Individuals Stated Count** | “reasoning” kaydının “individuals stated count” alanı, “reasoning” kaydıyla ilişkili “individuals” kayıtları üzerinden hesaplanan toplam “stated count” değeri olarak belirlenir. |
-| **DR-305 Is Ancestor of Links Conclusion Count** | “reasoning” kaydının “is ancestor of links conclusion count” alanı, “reasoning” kaydıyla ilişkili “is ancestor of links” kayıtları üzerinden hesaplanan toplam “conclusion count” değeri olarak belirlenir. |
-| **DR-306 Is Ancestor of Links Stated Count** | “reasoning” kaydının “is ancestor of links stated count” alanı, “reasoning” kaydıyla ilişkili “is ancestor of links” kayıtları üzerinden hesaplanan toplam “stated count” değeri olarak belirlenir. |
-| **DR-307 Is Classmate of Links Conclusion Count** | “reasoning” kaydının “is classmate of links conclusion count” alanı, “reasoning” kaydıyla ilişkili “is classmate of links” kayıtları üzerinden hesaplanan toplam “conclusion count” değeri olarak belirlenir. |
-| **DR-308 Is Classmate of Links Stated Count** | “reasoning” kaydının “is classmate of links stated count” alanı, “reasoning” kaydıyla ilişkili “is classmate of links” kayıtları üzerinden hesaplanan toplam “stated count” değeri olarak belirlenir. |
-| **DR-309 Is Friend of Links Conclusion Count** | “reasoning” kaydının “is friend of links conclusion count” alanı, “reasoning” kaydıyla ilişkili “is friend of links” kayıtları üzerinden hesaplanan toplam “conclusion count” değeri olarak belirlenir. |
-| **DR-310 Is Friend of Links Stated Count** | “reasoning” kaydının “is friend of links stated count” alanı, “reasoning” kaydıyla ilişkili “is friend of links” kayıtları üzerinden hesaplanan toplam “stated count” değeri olarak belirlenir. |
-| **DR-311 Is Grandparent of Links Conclusion Count** | “reasoning” kaydının “is grandparent of links conclusion count” alanı, “reasoning” kaydıyla ilişkili “is grandparent of links” kayıtları üzerinden hesaplanan toplam “conclusion count” değeri olarak belirlenir. |
-| **DR-312 Is Grandparent of Links Stated Count** | “reasoning” kaydının “is grandparent of links stated count” alanı, “reasoning” kaydıyla ilişkili “is grandparent of links” kayıtları üzerinden hesaplanan toplam “stated count” değeri olarak belirlenir. |
-| **DR-313 Is Parent of Links Conclusion Count** | “reasoning” kaydının “is parent of links conclusion count” alanı, “reasoning” kaydıyla ilişkili “is parent of links” kayıtları üzerinden hesaplanan toplam “conclusion count” değeri olarak belirlenir. |
-| **DR-314 Is Parent of Links Contradiction Count** | “reasoning” kaydının “is parent of links contradiction count” alanı, “reasoning” kaydıyla ilişkili “is parent of links” kayıtları üzerinden hesaplanan toplam “contradiction count” değeri olarak belirlenir. |
-| **DR-315 Is Parent of Links Stated Count** | “reasoning” kaydının “is parent of links stated count” alanı, “reasoning” kaydıyla ilişkili “is parent of links” kayıtları üzerinden hesaplanan toplam “stated count” değeri olarak belirlenir. |
-| **DR-316 Is Sibling of Links Conclusion Count** | “reasoning” kaydının “is sibling of links conclusion count” alanı, “reasoning” kaydıyla ilişkili “is sibling of links” kayıtları üzerinden hesaplanan toplam “conclusion count” değeri olarak belirlenir. |
-| **DR-317 Is Sibling of Links Stated Count** | “reasoning” kaydının “is sibling of links stated count” alanı, “reasoning” kaydıyla ilişkili “is sibling of links” kayıtları üzerinden hesaplanan toplam “stated count” değeri olarak belirlenir. |
-| **DR-318 Is Spouse of Links Conclusion Count** | “reasoning” kaydının “is spouse of links conclusion count” alanı, “reasoning” kaydıyla ilişkili “is spouse of links” kayıtları üzerinden hesaplanan toplam “conclusion count” değeri olarak belirlenir. |
-| **DR-319 Is Spouse of Links Stated Count** | “reasoning” kaydının “is spouse of links stated count” alanı, “reasoning” kaydıyla ilişkili “is spouse of links” kayıtları üzerinden hesaplanan toplam “stated count” değeri olarak belirlenir. |
-| **DR-320 Lives At Links Conclusion Count** | “reasoning” kaydının “lives at links conclusion count” alanı, “reasoning” kaydıyla ilişkili “lives at links” kayıtları üzerinden hesaplanan toplam “conclusion count” değeri olarak belirlenir. |
-| **DR-321 Lives At Links Stated Count** | “reasoning” kaydının “lives at links stated count” alanı, “reasoning” kaydıyla ilişkili “lives at links” kayıtları üzerinden hesaplanan toplam “stated count” değeri olarak belirlenir. |
-| **DR-322 Parent Home Links Conclusion Count** | “reasoning” kaydının “parent home links conclusion count” alanı, “reasoning” kaydıyla ilişkili “parent home links” kayıtları üzerinden hesaplanan toplam “conclusion count” değeri olarak belirlenir. |
-| **DR-323 Parent Home Links Stated Count** | “reasoning” kaydının “parent home links stated count” alanı, “reasoning” kaydıyla ilişkili “parent home links” kayıtları üzerinden hesaplanan toplam “stated count” değeri olarak belirlenir. |
-| **DR-324 Plays At Links Conclusion Count** | “reasoning” kaydının “plays at links conclusion count” alanı, “reasoning” kaydıyla ilişkili “plays at links” kayıtları üzerinden hesaplanan toplam “conclusion count” değeri olarak belirlenir. |
-| **DR-325 Plays At Links Stated Count** | “reasoning” kaydının “plays at links stated count” alanı, “reasoning” kaydıyla ilişkili “plays at links” kayıtları üzerinden hesaplanan toplam “stated count” değeri olarak belirlenir. |
-| **DR-326 Spouse Home Links Conclusion Count** | “reasoning” kaydının “spouse home links conclusion count” alanı, “reasoning” kaydıyla ilişkili “spouse home links” kayıtları üzerinden hesaplanan toplam “conclusion count” değeri olarak belirlenir. |
-| **DR-327 Spouse Home Links Stated Count** | “reasoning” kaydının “spouse home links stated count” alanı, “reasoning” kaydıyla ilişkili “spouse home links” kayıtları üzerinden hesaplanan toplam “stated count” değeri olarak belirlenir. |
-| **DR-328 Teaches At Links Conclusion Count** | “reasoning” kaydının “teaches at links conclusion count” alanı, “reasoning” kaydıyla ilişkili “teaches at links” kayıtları üzerinden hesaplanan toplam “conclusion count” değeri olarak belirlenir. |
-| **DR-329 Teaches At Links Stated Count** | “reasoning” kaydının “teaches at links stated count” alanı, “reasoning” kaydıyla ilişkili “teaches at links” kayıtları üzerinden hesaplanan toplam “stated count” değeri olarak belirlenir. |
-| **DR-330 Teaches Links Conclusion Count** | “reasoning” kaydının “teaches links conclusion count” alanı, “reasoning” kaydıyla ilişkili “teaches links” kayıtları üzerinden hesaplanan toplam “conclusion count” değeri olarak belirlenir. |
-| **DR-331 Teaches Links Stated Count** | “reasoning” kaydının “teaches links stated count” alanı, “reasoning” kaydıyla ilişkili “teaches links” kayıtları üzerinden hesaplanan toplam “stated count” değeri olarak belirlenir. |
-| **DR-332 Bandstand Member Count** | “reasoning” kaydının “bandstand member count” alanı, “reasoning” kaydıyla ilişkili, “bandstand” olan “individuals” kayıtlarının sayısı olarak belirlenir. |
-| **DR-333 Big School Member Count** | “reasoning” kaydının “big school member count” alanı, “reasoning” kaydıyla ilişkili, “big school” olan “individuals” kayıtlarının sayısı olarak belirlenir. |
-| **DR-334 Big School Student Member Count** | “reasoning” kaydının “big school student member count” alanı, “reasoning” kaydıyla ilişkili, “big school student” olan “individuals” kayıtlarının sayısı olarak belirlenir. |
-| **DR-335 Building Member Count** | “reasoning” kaydının “building member count” alanı, “reasoning” kaydıyla ilişkili, “building” olan “individuals” kayıtlarının sayısı olarak belirlenir. |
-| **DR-336 Child At Home Member Count** | “reasoning” kaydının “child at home member count” alanı, “reasoning” kaydıyla ilişkili, “child at home” olan “individuals” kayıtlarının sayısı olarak belirlenir. |
-| **DR-337 Empty Building Member Count** | “reasoning” kaydının “empty building member count” alanı, “reasoning” kaydıyla ilişkili, “empty building” olan “individuals” kayıtlarının sayısı olarak belirlenir. |
-| **DR-338 Has No Home Stated Member Count** | “reasoning” kaydının “has no home stated member count” alanı, “reasoning” kaydıyla ilişkili, “has no home stated” olan “individuals” kayıtlarının sayısı olarak belirlenir. |
-| **DR-339 House Member Count** | “reasoning” kaydının “house member count” alanı, “reasoning” kaydıyla ilişkili, “house” olan “individuals” kayıtlarının sayısı olarak belirlenir. |
-| **DR-340 Juggles Member Count** | “reasoning” kaydının “juggles member count” alanı, “reasoning” kaydıyla ilişkili, “juggles” olan “individuals” kayıtlarının sayısı olarak belirlenir. |
-| **DR-341 Not a Parent Member Count** | “reasoning” kaydının “not a parent member count” alanı, “reasoning” kaydıyla ilişkili, “not a parent” olan “individuals” kayıtlarının sayısı olarak belirlenir. |
-| **DR-342 Person Member Count** | “reasoning” kaydının “person member count” alanı, “reasoning” kaydıyla ilişkili, “person” olan “individuals” kayıtlarının sayısı olarak belirlenir. |
-| **DR-343 School Member Count** | “reasoning” kaydının “school member count” alanı, “reasoning” kaydıyla ilişkili, “school” olan “individuals” kayıtlarının sayısı olarak belirlenir. |
-| **DR-344 Student Member Count** | “reasoning” kaydının “student member count” alanı, “reasoning” kaydıyla ilişkili, “student” olan “individuals” kayıtlarının sayısı olarak belirlenir. |
-| **DR-345 Teacher Member Count** | “reasoning” kaydının “teacher member count” alanı, “reasoning” kaydıyla ilişkili, “teacher” olan “individuals” kayıtlarının sayısı olarak belirlenir. |
-| **DR-346 Count of Stated Facts** | “reasoning” kaydının “count of stated facts” alanı, “attends links stated count” alanı artı “has home links stated count” alanı artı “home with links stated count” alanı artı “individuals stated count” alanı artı “is ancestor of links stated count” alanı artı “is classmate of links stated count” alanı artı “is friend of links stated count” alanı artı “is grandparent of links stated count” alanı artı “is parent of links stated count” alanı artı “is sibling of links stated count” alanı artı “is spouse of links stated count” alanı artı “lives at links stated count” alanı artı “parent home links stated count” alanı artı “plays at links stated count” alanı artı “spouse home links stated count” alanı artı “teaches at links stated count” alanı artı “teaches links stated count” alanı olarak hesaplanır. |
-| **DR-347 Count of Conclusions** | “reasoning” kaydının “count of conclusions” alanı, “attends links conclusion count” alanı artı “has home links conclusion count” alanı artı “home with links conclusion count” alanı artı “individuals conclusion count” alanı artı “is ancestor of links conclusion count” alanı artı “is classmate of links conclusion count” alanı artı “is friend of links conclusion count” alanı artı “is grandparent of links conclusion count” alanı artı “is parent of links conclusion count” alanı artı “is sibling of links conclusion count” alanı artı “is spouse of links conclusion count” alanı artı “lives at links conclusion count” alanı artı “parent home links conclusion count” alanı artı “plays at links conclusion count” alanı artı “spouse home links conclusion count” alanı artı “teaches at links conclusion count” alanı artı “teaches links conclusion count” alanı olarak hesaplanır. |
-| **DR-348 Count of Contradictions** | “reasoning” kaydının “count of contradictions” alanı, “individuals contradiction count” alanı artı “is parent of links contradiction count” alanı olarak hesaplanır. |
-| **DR-349 Count of Violations** | “reasoning” kaydının “count of violations” alanı, 0 olarak hesaplanır. |
-| **DR-350 Is Consistent** | “reasoning” kaydı, “count of contradictions” alanı 0 değerine eşit ve “count of violations” alanı 0 değerine eşit ise “consistent” sayılır. |
-| **DR-351 Name** | “spouse home path” kaydının “name” alanı, “path start label” alanı, ardından “ makes their home with their spouse ”, ardından “path end label” alanı olarak hesaplanır. |
-| **DR-352 Path Start** | “spouse home path” kaydının “path start” alanı, “upper” alanı üzerinden bağlı kaydın “subject” alanından alınır. |
-| **DR-353 Path End** | “spouse home path” kaydının “path end” alanı, “upper” alanı üzerinden bağlı kaydın “object” alanından alınır. |
-| **DR-354 Upper Holds** | “spouse home path” kaydının “upper holds” alanı, “upper” alanı üzerinden bağlı kayıt “spouse of holds” ise doğrudur. |
-| **DR-355 Meets** | “spouse home path” kaydı, “path start” alanı “path end” alanı değerine eşit değil ise “meets” koşulunu sağlamış sayılır. |
-| **DR-356 Chain is on** | “spouse home path” kaydının “chain is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
-| **DR-357 Start is Has No Home Stated** | “spouse home path” kaydının “start is has no home stated” alanı, “path start” alanı üzerinden bağlı kayıt “has no home stated” ise doğrudur. |
-| **DR-358 Holds** | “spouse home path” kaydı, “meets” bayrağı etkin, “chain is on” bayrağı etkin, “upper holds” bayrağı etkin ve “start is has no home stated” bayrağı etkin ise “holds” koşulunu sağlamış sayılır. |
-| **DR-359 Spouse Home is in** | “spouse home path” kaydının “spouse home is in” alanı, “reasoning” alanı üzerinden bağlı kayıt “in” ise doğrudur. |
-| **DR-360 Spouse Home Holds** | “spouse home path” kaydı, “holds” bayrağı etkin ve “spouse home is in” bayrağı etkin ise “spouse home holds” olarak işaretlenir. |
-| **DR-361 Home With is in** | “spouse home path” kaydının “home with is in” alanı, “reasoning” alanı üzerinden bağlı kayıt “in” ise doğrudur. |
-| **DR-362 Subproperty is on** | “spouse home path” kaydının “subproperty is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
-| **DR-363 Home With Holds** | “spouse home path” kaydı, “holds” bayrağı etkin, “home with is in” bayrağı etkin, “spouse home is in” bayrağı etkin, “subproperty is on” bayrağı etkin ve “path start” alanı “path end” alanı değerine eşit değil ise “home with holds” olarak işaretlenir. |
-| **DR-364 Path Start Label** | “spouse home path” kaydının “path start label” alanı, “upper” alanı üzerinden bağlı kaydın “subject label” alanından alınır. |
-| **DR-365 Path End Label** | “spouse home path” kaydının “path end label” alanı, “upper” alanı üzerinden bağlı kaydın “object label” alanından alınır. |
-| **DR-366 Name** | “parent home path” kaydının “name” alanı, “path start label” alanı, ardından “ makes their home with their parent ”, ardından “path end label” alanı olarak hesaplanır. |
-| **DR-367 Path Start** | “parent home path” kaydının “path start” alanı, “upper” alanı üzerinden bağlı kaydın “object” alanından alınır. |
-| **DR-368 Path End** | “parent home path” kaydının “path end” alanı, “upper” alanı üzerinden bağlı kaydın “subject” alanından alınır. |
-| **DR-369 Upper Holds** | “parent home path” kaydının “upper holds” alanı, “upper” alanı üzerinden bağlı kayıt “child of holds reversed” ise doğrudur. |
-| **DR-370 Meets** | “parent home path” kaydı, “path start” alanı “path end” alanı değerine eşit değil ise “meets” koşulunu sağlamış sayılır. |
-| **DR-371 Chain is on** | “parent home path” kaydının “chain is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
-| **DR-372 Start is Child At Home** | “parent home path” kaydının “start is child at home” alanı, “path start” alanı üzerinden bağlı kayıt “child at home” ise doğrudur. |
-| **DR-373 Holds** | “parent home path” kaydı, “meets” bayrağı etkin, “chain is on” bayrağı etkin, “upper holds” bayrağı etkin ve “start is child at home” bayrağı etkin ise “holds” koşulunu sağlamış sayılır. |
-| **DR-374 Parent Home is in** | “parent home path” kaydının “parent home is in” alanı, “reasoning” alanı üzerinden bağlı kayıt “in” ise doğrudur. |
-| **DR-375 Parent Home Holds** | “parent home path” kaydı, “holds” bayrağı etkin ve “parent home is in” bayrağı etkin ise “parent home holds” olarak işaretlenir. |
-| **DR-376 Home With is in** | “parent home path” kaydının “home with is in” alanı, “reasoning” alanı üzerinden bağlı kayıt “in” ise doğrudur. |
-| **DR-377 Subproperty is on** | “parent home path” kaydının “subproperty is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
-| **DR-378 Home With Holds** | “parent home path” kaydı, “holds” bayrağı etkin, “home with is in” bayrağı etkin, “parent home is in” bayrağı etkin, “subproperty is on” bayrağı etkin ve “path start” alanı “path end” alanı değerine eşit değil ise “home with holds” olarak işaretlenir. |
-| **DR-379 Path Start Label** | “parent home path” kaydının “path start label” alanı, “upper” alanı üzerinden bağlı kaydın “object label” alanından alınır. |
-| **DR-380 Path End Label** | “parent home path” kaydının “path end label” alanı, “upper” alanı üzerinden bağlı kaydın “subject label” alanından alınır. |
-| **DR-381 Name** | “is grandparent of paths” kaydının “name” alanı, “path start label” alanı, ardından “ is grandparent of ”, ardından “path end label” alanı, ardından “ through ”, ardından “middle label” alanı olarak hesaplanır. |
-| **DR-382 Path Start** | “is grandparent of paths” kaydının “path start” alanı, “upper” alanı üzerinden bağlı kaydın “subject” alanından alınır. |
-| **DR-383 Middle** | “is grandparent of paths” kaydının “middle” alanı, “upper” alanı üzerinden bağlı kaydın “object” alanından alınır. |
-| **DR-384 Lower Start** | “is grandparent of paths” kaydının “lower start” alanı, “lower” alanı üzerinden bağlı kaydın “subject” alanından alınır. |
-| **DR-385 Path End** | “is grandparent of paths” kaydının “path end” alanı, “lower” alanı üzerinden bağlı kaydın “object” alanından alınır. |
-| **DR-386 Upper Holds** | “is grandparent of paths” kaydının “upper holds” alanı, “upper” alanı üzerinden bağlı kayıt “parent of holds” ise doğrudur. |
-| **DR-387 Lower Holds** | “is grandparent of paths” kaydının “lower holds” alanı, “lower” alanı üzerinden bağlı kayıt “parent of holds” ise doğrudur. |
-| **DR-388 Meets** | “is grandparent of paths” kaydı, “middle” alanı “lower start” alanı değerine eşit ve “path start” alanı “path end” alanı değerine eşit değil ise “meets” koşulunu sağlamış sayılır. |
-| **DR-389 Chain is on** | “is grandparent of paths” kaydının “chain is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
-| **DR-390 Holds** | “is grandparent of paths” kaydı, “meets” bayrağı etkin, “chain is on” bayrağı etkin, “upper holds” bayrağı etkin ve “lower holds” bayrağı etkin ise “holds” koşulunu sağlamış sayılır. |
-| **DR-391 Is Grandparent of is in** | “is grandparent of paths” kaydının “is grandparent of is in” alanı, “reasoning” alanı üzerinden bağlı kayıt “grandparent of is in” ise doğrudur. |
-| **DR-392 Is Grandparent of Holds** | “is grandparent of paths” kaydı, “holds” bayrağı etkin ve “grandparent of is in” bayrağı etkin ise “grandparent of holds” sayılır. |
-| **DR-393 Path Start Label** | “is grandparent of paths” kaydının “path start label” alanı, “upper” alanı üzerinden bağlı kaydın “subject label” alanından alınır. |
-| **DR-394 Middle Label** | “is grandparent of paths” kaydının “middle label” alanı, “upper” alanı üzerinden bağlı kaydın “object label” alanından alınır. |
-| **DR-395 Path End Label** | “is grandparent of paths” kaydının “path end label” alanı, “lower” alanı üzerinden bağlı kaydın “object label” alanından alınır. |
-| **DR-396 Name** | “lives at path” kaydının “name” alanı, “path start label” alanı, ardından “ lives at ”, ardından “path end label” alanı, ardından “ through ”, ardından “middle label” alanı olarak hesaplanır. |
-| **DR-397 Path Start** | “lives at path” kaydının “path start” alanı, “upper” alanı üzerinden bağlı kaydın “subject” alanından alınır. |
-| **DR-398 Middle** | “lives at path” kaydının “middle” alanı, “upper” alanı üzerinden bağlı kaydın “object” alanından alınır. |
-| **DR-399 Lower Start** | “lives at path” kaydının “lower start” alanı, “lower” alanı üzerinden bağlı kaydın “subject” alanından alınır. |
-| **DR-400 Path End** | “lives at path” kaydının “path end” alanı, “lower” alanı üzerinden bağlı kaydın “object” alanından alınır. |
-| **DR-401 Upper Holds** | “lives at path” kaydının “upper holds” alanı, “upper” alanı üzerinden bağlı kayıt “home with holds” olarak işaretli ise doğrudur. |
-| **DR-402 Lower Holds** | “lives at path” kaydının “lower holds” alanı, “lower” alanı üzerinden bağlı kayıt “home holds” sahibi ise doğrudur. |
-| **DR-403 Meets** | “lives at path” kaydı, “middle” alanı “lower start” alanı değerine eşit ve “path start” alanı “path end” alanı değerine eşit değil ise “meets” koşulunu sağlamış sayılır. |
-| **DR-404 Chain is on** | “lives at path” kaydının “chain is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
-| **DR-405 Holds** | “lives at path” kaydı, “meets” bayrağı etkin, “chain is on” bayrağı etkin, “upper holds” bayrağı etkin ve “lower holds” bayrağı etkin ise “holds” koşulunu sağlamış sayılır. |
-| **DR-406 Lives At is in** | “lives at path” kaydının “lives at is in” alanı, “reasoning” alanı üzerinden bağlı kayıt “in” ise doğrudur. |
-| **DR-407 Lives At Holds** | “lives at path” kaydı, “holds” bayrağı etkin ve “lives at is in” bayrağı etkin ise “lives at holds” koşulunu sağlamış sayılır. |
-| **DR-408 Path Start Label** | “lives at path” kaydının “path start label” alanı, “upper” alanı üzerinden bağlı kaydın “subject label” alanından alınır. |
-| **DR-409 Middle Label** | “lives at path” kaydının “middle label” alanı, “upper” alanı üzerinden bağlı kaydın “object label” alanından alınır. |
-| **DR-410 Path End Label** | “lives at path” kaydının “path end label” alanı, “lower” alanı üzerinden bağlı kaydın “object label” alanından alınır. |
-| **DR-411 Name** | “teaches at path” kaydının “name” alanı, “path start label” alanı, ardından “ teaches at ”, ardından “path end label” alanı, ardından “ through ”, ardından “middle label” alanı olarak hesaplanır. |
-| **DR-412 Path Start** | “teaches at path” kaydının “path start” alanı, “upper” alanı üzerinden bağlı kaydın “subject” alanından alınır. |
-| **DR-413 Middle** | “teaches at path” kaydının “middle” alanı, “upper” alanı üzerinden bağlı kaydın “object” alanından alınır. |
-| **DR-414 Lower Start** | “teaches at path” kaydının “lower start” alanı, “lower” alanı üzerinden bağlı kaydın “subject” alanından alınır. |
-| **DR-415 Path End** | “teaches at path” kaydının “path end” alanı, “lower” alanı üzerinden bağlı kaydın “object” alanından alınır. |
-| **DR-416 Upper Holds** | “teaches at path” kaydının “upper holds” alanı, “upper” alanı üzerinden bağlı kayıt “teaches holds” olarak işaretli ise doğrudur. |
-| **DR-417 Lower Holds** | “teaches at path” kaydının “lower holds” alanı, “lower” alanı üzerinden bağlı kayıt “attends holds” olarak işaretli ise doğrudur. |
-| **DR-418 Meets** | “teaches at path” kaydı, “middle” alanı “lower start” alanı değerine eşit ve “path start” alanı “path end” alanı değerine eşit değil ise “meets” koşulunu sağlamış sayılır. |
-| **DR-419 Chain is on** | “teaches at path” kaydının “chain is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
-| **DR-420 Holds** | “teaches at path” kaydı, “meets” bayrağı etkin, “chain is on” bayrağı etkin, “upper holds” bayrağı etkin ve “lower holds” bayrağı etkin ise “holds” koşulunu sağlamış sayılır. |
-| **DR-421 Teaches At is in** | “teaches at path” kaydının “teaches at is in” alanı, “reasoning” alanı üzerinden bağlı kayıt “in” ise doğrudur. |
-| **DR-422 Teaches At Holds** | “teaches at path” kaydı, “holds” bayrağı etkin ve “teaches at is in” bayrağı etkin ise “teaches at holds” koşulunu sağlamış sayılır. |
-| **DR-423 Path Start Label** | “teaches at path” kaydının “path start label” alanı, “upper” alanı üzerinden bağlı kaydın “subject label” alanından alınır. |
-| **DR-424 Middle Label** | “teaches at path” kaydının “middle label” alanı, “upper” alanı üzerinden bağlı kaydın “object label” alanından alınır. |
-| **DR-425 Path End Label** | “teaches at path” kaydının “path end label” alanı, “lower” alanı üzerinden bağlı kaydın “object label” alanından alınır. |
+| **DR-57 Keeps House At As Object Count** | “individual” kaydının “keeps house at as object count” alanı, “individual” kaydıyla ilişkili, “keeps house at holds” koşulunu sağlayan “keeps house at links” kayıtlarının sayısı olarak belirlenir. |
+| **DR-58 Lives At As Object Count** | “individual” kaydının “lives at as object count” alanı, “individual” kaydıyla ilişkili, “lives at holds” koşulunu sağlayan “lives at links” kayıtlarının sayısı olarak belirlenir. |
+| **DR-59 Parent Home As Object Count** | “individual” kaydının “parent home as object count” alanı, “individual” kaydıyla ilişkili, “parent home holds” olarak işaretli olan “parent home links” kayıtlarının sayısı olarak belirlenir. |
+| **DR-60 Spouse Home As Object Count** | “individual” kaydının “spouse home as object count” alanı, “individual” kaydıyla ilişkili, “spouse home holds” olarak işaretli olan “spouse home links” kayıtlarının sayısı olarak belirlenir. |
+| **DR-61 Is House by Domain** | “individual” kaydı, “domain range is on” bayrağı etkin ve (“has home as object count” alanı 0 değerinden büyük, “keeps house at as object count” alanı 0 değerinden büyük, “lives at as object count” alanı 0 değerinden büyük, “parent home as object count” alanı 0 değerinden büyük, “spouse home as object count” alanı 0 değerinden büyük, “house number” alanı boş değil veya “on street” alanı boş değil) ise “house by domain” sayılır. |
+| **DR-62 House Class is in** | “individual” kaydının “house class is in” alanı, “reasoning” alanı üzerinden bağlı kayıt “in” ise doğrudur. |
+| **DR-63 Is House** | “individual” kaydı, “house class is in” bayrağı etkin ve (“stated house” bayrağı etkin veya “house by domain” bayrağı etkin) ise “house” sayılır. |
+| **DR-64 Juggles Class is in** | “individual” kaydının “juggles class is in” alanı, “reasoning” alanı üzerinden bağlı kayıt “in” ise doğrudur. |
+| **DR-65 Is Juggles** | “individual” kaydı, “juggles class is in” bayrağı etkin ve “is juggler” alanı, ardından boş metin boş değil ve “is juggler” alanı doğru değerine eşit ise “juggles” sayılır. |
+| **DR-66 Teacher Class is in** | “individual” kaydının “teacher class is in” alanı, “reasoning” alanı üzerinden bağlı kayıt “in” ise doğrudur. |
+| **DR-67 Is Teacher** | “individual” kaydı, “teacher class is in” bayrağı etkin ve “stated teacher” bayrağı etkin ise “teacher” sayılır. |
+| **DR-68 Is Bandstand Concluded** | “individual” kaydı, “bandstand” bayrağı etkin ve “stated bandstand” bayrağı etkin değil ise “bandstand concluded” sayılır. |
+| **DR-69 Is Building Concluded** | “individual” kaydı, “building” bayrağı etkin ve “stated building” bayrağı etkin değil ise “building concluded” sayılır. |
+| **DR-70 Is Child At Home Concluded** | “individual” kaydı, “child at home” bayrağı etkin ve “stated child at home” bayrağı etkin değil ise “child at home concluded” sayılır. |
+| **DR-71 Is Has No Home Stated Concluded** | “individual” kaydı, “has no home stated” bayrağı etkin ve “stated has no home stated” bayrağı etkin değil ise “has no home stated concluded” sayılır. |
+| **DR-72 Is House Concluded** | “individual” kaydı, “house” bayrağı etkin ve “stated house” bayrağı etkin değil ise “house concluded” sayılır. |
+| **DR-73 Is Person Concluded** | “individual” kaydı, “person” bayrağı etkin ve “stated person” bayrağı etkin değil ise “person concluded” sayılır. |
+| **DR-74 Is School Concluded** | “individual” kaydı, “school” bayrağı etkin ve “stated school” bayrağı etkin değil ise “school concluded” sayılır. |
+| **DR-75 Is Student Concluded** | “individual” kaydı, “student” bayrağı etkin ve “stated student” bayrağı etkin değil ise “student concluded” sayılır. |
+| **DR-76 Is Teacher Concluded** | “individual” kaydı, “teacher” bayrağı etkin ve “stated teacher” bayrağı etkin değil ise “teacher concluded” sayılır. |
+| **DR-77 Disjoint is on** | “individual” kaydının “disjoint is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
+| **DR-78 Is House and Person** | “individual” kaydı, “disjoint is on” bayrağı etkin, “house” bayrağı etkin ve “person” bayrağı etkin ise “house and person” sayılır. |
+| **DR-79 Is Stated Bandstand and in** | “individual” kaydı, “stated bandstand” bayrağı etkin ve “bandstand class is in” bayrağı etkin ise “stated bandstand and in” sayılır. |
+| **DR-80 Is Stated Building and in** | “individual” kaydı, “stated building” bayrağı etkin ve “building class is in” bayrağı etkin ise “stated building and in” sayılır. |
+| **DR-81 Is Stated Child At Home and in** | “individual” kaydı, “stated child at home” bayrağı etkin ve “child at home class is in” bayrağı etkin ise “stated child at home and in” sayılır. |
+| **DR-82 Is Stated Has No Home Stated and in** | “individual” kaydı, “stated has no home stated” bayrağı etkin ve “no home stated class is in” bayrağı etkin ise “stated has no home stated and in” sayılır. |
+| **DR-83 Is Stated House and in** | “individual” kaydı, “stated house” bayrağı etkin ve “house class is in” bayrağı etkin ise “stated house and in” sayılır. |
+| **DR-84 Is Stated Person and in** | “individual” kaydı, “stated person” bayrağı etkin ve “person class is in” bayrağı etkin ise “stated person and in” sayılır. |
+| **DR-85 Is Stated School and in** | “individual” kaydı, “stated school” bayrağı etkin ve “school class is in” bayrağı etkin ise “stated school and in” sayılır. |
+| **DR-86 Is Stated Student and in** | “individual” kaydı, “stated student” bayrağı etkin ve “student class is in” bayrağı etkin ise “stated student and in” sayılır. |
+| **DR-87 Is Stated Teacher and in** | “individual” kaydı, “stated teacher” bayrağı etkin ve “teacher class is in” bayrağı etkin ise “stated teacher and in” sayılır. |
+| **DR-88 Conclusion Count** | “individual” kaydının “conclusion count” alanı, (“bandstand concluded” bayrağı etkin, “big school” bayrağı etkin, “big school student” bayrağı etkin, “building concluded” bayrağı etkin, “child at home concluded” bayrağı etkin, “empty building” bayrağı etkin, “has no home stated concluded” bayrağı etkin, “house concluded” bayrağı etkin, “juggles” bayrağı etkin, “not a parent” bayrağı etkin, “person concluded” bayrağı etkin, “school concluded” bayrağı etkin, “student concluded” bayrağı etkin ve “teacher concluded” bayrağı etkin) koşullarından sağlananların sayısı olarak hesaplanır. |
+| **DR-89 Contradiction Count** | “individual” kaydının “contradiction count” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “house and person” bayrağı etkin ise 1;<br>2. diğer tüm durumlarda 0. |
+| **DR-90 Stated Count** | “individual” kaydının “stated count” alanı, (“stated bandstand and in” bayrağı etkin; “stated building and in” bayrağı etkin; “stated child at home and in” bayrağı etkin; “stated has no home stated and in” bayrağı etkin; “stated house and in” bayrağı etkin; “stated person and in” bayrağı etkin; “stated school and in” bayrağı etkin; “stated student and in” bayrağı etkin; “stated teacher and in” bayrağı etkin; “has favorite color” alanı boş değil; “has grade level” alanı boş değil; “has role” alanı boş değil; “house number” alanı boş değil; “is juggler” alanı, ardından boş metin boş değil ve “on street” alanı boş değil) koşullarından sağlananların sayısı olarak hesaplanır. |
+| **DR-91 Name** | “is parent of links” kaydının “name” alanı, “subject label” alanı, ardından “ is parent of ”, ardından “object label” alanı olarak hesaplanır. |
+| **DR-92 Is Child of is in** | “is parent of links” kaydının “is child of is in” alanı, “reasoning” alanı üzerinden bağlı kayıt “child of is in” ise doğrudur. |
+| **DR-93 Is Parent of is in** | “is parent of links” kaydının “is parent of is in” alanı, “reasoning” alanı üzerinden bağlı kayıt “parent of is in” ise doğrudur. |
+| **DR-94 Inverse is on** | “is parent of links” kaydının “inverse is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
+| **DR-95 Is Child of Holds Reversed** | “is parent of links” kaydı, (“stated” bayrağı etkin, “child of is in” bayrağı etkin, “parent of is in” bayrağı etkin, “inverse is on” bayrağı etkin ve “subject” alanı “object” alanı değerine eşit değil) veya (“stated as inverse” bayrağı etkin ve “child of is in” bayrağı etkin) ise “child of holds reversed” sayılır. |
+| **DR-96 Is Parent of Holds** | “is parent of links” kaydı, (“stated” bayrağı etkin ve “parent of is in” bayrağı etkin) veya (“stated as inverse” bayrağı etkin, “child of is in” bayrağı etkin, “parent of is in” bayrağı etkin, “inverse is on” bayrağı etkin ve “subject” alanı “object” alanı değerine eşit değil) ise “parent of holds” sayılır. |
+| **DR-97 Is Ancestor of is in** | “is parent of links” kaydının “is ancestor of is in” alanı, “reasoning” alanı üzerinden bağlı kayıt “ancestor of is in” ise doğrudur. |
+| **DR-98 Subproperty is on** | “is parent of links” kaydının “subproperty is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
+| **DR-99 Is Ancestor of Holds** | “is parent of links” kaydı, (“stated” bayrağı etkin, “ancestor of is in” bayrağı etkin, “parent of is in” bayrağı etkin, “subproperty is on” bayrağı etkin ve “subject” alanı “object” alanı değerine eşit değil) veya (“stated as inverse” bayrağı etkin, “ancestor of is in” bayrağı etkin, “child of is in” bayrağı etkin, “parent of is in” bayrağı etkin, “inverse is on” bayrağı etkin, “subproperty is on” bayrağı etkin ve “subject” alanı “object” alanı değerine eşit değil) ise “ancestor of holds” sayılır. |
+| **DR-100 Is Child of is Concluded Reversed** | “is parent of links” kaydı, “child of holds reversed” bayrağı etkin ve “stated as inverse” bayrağı etkin değil ise “child of is concluded reversed” sayılır. |
+| **DR-101 Is Parent of is Concluded** | “is parent of links” kaydı, “parent of holds” bayrağı etkin ve “stated” bayrağı etkin değil ise “parent of is concluded” sayılır. |
+| **DR-102 Is Parent of Meets is Spouse of Count** | “is parent of links” kaydının “is parent of meets is spouse of count” alanı, “is parent of links” kaydıyla ilişkili “is spouse of links” kayıtlarının sayısı olarak belirlenir. |
+| **DR-103 Disjoint is on** | “is parent of links” kaydının “disjoint is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
+| **DR-104 Is Parent of Clashes is Spouse of** | “is parent of links” kaydı, “disjoint is on” bayrağı etkin, “parent of holds” bayrağı etkin ve “is parent of meets is spouse of count” alanı 0 değerinden büyük ise “parent of clashes is spouse of” sayılır. |
+| **DR-105 Subject Label** | “is parent of links” kaydının “subject label” alanı, “subject” alanı üzerinden bağlı kaydın “name” alanından alınır. |
+| **DR-106 Object Label** | “is parent of links” kaydının “object label” alanı, “object” alanı üzerinden bağlı kaydın “name” alanından alınır. |
+| **DR-107 Is Child of is Stated and in** | “is parent of links” kaydı, “stated as inverse” bayrağı etkin ve “child of is in” bayrağı etkin ise “child of is stated and in” sayılır. |
+| **DR-108 Is Parent of is Stated and in** | “is parent of links” kaydı, “stated” bayrağı etkin ve “parent of is in” bayrağı etkin ise “parent of is stated and in” sayılır. |
+| **DR-109 Conclusion Count** | “is parent of links” kaydının “conclusion count” alanı, (“child of is concluded reversed” bayrağı etkin ve “parent of is concluded” bayrağı etkin) koşullarından sağlananların sayısı olarak hesaplanır. |
+| **DR-110 Contradiction Count** | “is parent of links” kaydının “contradiction count” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “parent of clashes is spouse of” bayrağı etkin ise 1;<br>2. diğer tüm durumlarda 0. |
+| **DR-111 Stated Count** | “is parent of links” kaydının “stated count” alanı, (“child of is stated and in” bayrağı etkin ve “parent of is stated and in” bayrağı etkin) koşullarından sağlananların sayısı olarak hesaplanır. |
+| **DR-112 Name** | “is friend of links” kaydının “name” alanı, “subject label” alanı, ardından “ is friend of ”, ardından “object label” alanı olarak hesaplanır. |
+| **DR-113 Is Friend of is in** | “is friend of links” kaydının “is friend of is in” alanı, “reasoning” alanı üzerinden bağlı kayıt “friend of is in” ise doğrudur. |
+| **DR-114 Is Friend of Stated Here** | “is friend of links” kaydı, “stated” bayrağı etkin ve “friend of is in” bayrağı etkin ise “friend of stated here” sayılır. |
+| **DR-115 Symmetric is on** | “is friend of links” kaydının “symmetric is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
+| **DR-116 Is Friend of Holds Reversed** | “is friend of links” kaydı, “stated” bayrağı etkin, “friend of is in” bayrağı etkin, “symmetric is on” bayrağı etkin ve “subject” alanı “object” alanı değerine eşit değil ise “friend of holds reversed” sayılır. |
+| **DR-117 Is Friend of From is Friend of Links Reversed Count** | “is friend of links” kaydının “is friend of from is friend of links reversed count” alanı, “is friend of links” kaydıyla ilişkili “is friend of links” kayıtlarının sayısı olarak belirlenir. |
+| **DR-118 Is Friend of Holds** | “is friend of links” kaydı, “friend of stated here” bayrağı etkin veya “is friend of from is friend of links reversed count” alanı 0 değerinden büyük ise “friend of holds” sayılır. |
+| **DR-119 Is Friend of is Concluded** | “is friend of links” kaydı, “friend of holds” bayrağı etkin ve “stated” bayrağı etkin değil ise “friend of is concluded” sayılır. |
+| **DR-120 Subject Label** | “is friend of links” kaydının “subject label” alanı, “subject” alanı üzerinden bağlı kaydın “name” alanından alınır. |
+| **DR-121 Object Label** | “is friend of links” kaydının “object label” alanı, “object” alanı üzerinden bağlı kaydın “name” alanından alınır. |
+| **DR-122 Is Friend of is Stated and in** | “is friend of links” kaydı, “stated” bayrağı etkin ve “friend of is in” bayrağı etkin ise “friend of is stated and in” sayılır. |
+| **DR-123 Conclusion Count** | “is friend of links” kaydının “conclusion count” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “friend of is concluded” bayrağı etkin ise 1;<br>2. diğer tüm durumlarda 0. |
+| **DR-124 Stated Count** | “is friend of links” kaydının “stated count” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “friend of is stated and in” bayrağı etkin ise 1;<br>2. diğer tüm durumlarda 0. |
+| **DR-125 Name** | “has home link” kaydının “name” alanı, “subject label” alanı, ardından “ has home ”, ardından “object label” alanı olarak hesaplanır. |
+| **DR-126 Has Home is in** | “has home link” kaydının “has home is in” alanı, “reasoning” alanı üzerinden bağlı kayıt “home is in” sahibi ise doğrudur. |
+| **DR-127 Has Home Holds** | “has home link” kaydı, “stated” bayrağı etkin ve “home is in” bayrağı etkin ise “home holds” sahibi sayılır. |
+| **DR-128 Keeps House At is in** | “has home link” kaydının “keeps house at is in” alanı, “reasoning” alanı üzerinden bağlı kayıt “in” ise doğrudur. |
+| **DR-129 Subproperty is on** | “has home link” kaydının “subproperty is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
+| **DR-130 Keeps House At Holds** | “has home link” kaydı, “stated” bayrağı etkin, “home is in” bayrağı etkin, “keeps house at is in” bayrağı etkin, “subproperty is on” bayrağı etkin ve “subject” alanı “object” alanı değerine eşit değil ise “keeps house at holds” koşulunu sağlamış sayılır. |
+| **DR-131 Lives At is in** | “has home link” kaydının “lives at is in” alanı, “reasoning” alanı üzerinden bağlı kayıt “in” ise doğrudur. |
+| **DR-132 Lives At Holds** | “has home link” kaydı, “stated” bayrağı etkin, “home is in” bayrağı etkin, “keeps house at is in” bayrağı etkin, “lives at is in” bayrağı etkin, “subproperty is on” bayrağı etkin ve “subject” alanı “object” alanı değerine eşit değil ise “lives at holds” koşulunu sağlamış sayılır. |
+| **DR-133 Has Home is Concluded** | “has home link” kaydı, “home holds” bayrağı etkin ve “stated” bayrağı etkin değil ise “home is concluded” sahibi sayılır. |
+| **DR-134 Subject Label** | “has home link” kaydının “subject label” alanı, “subject” alanı üzerinden bağlı kaydın “name” alanından alınır. |
+| **DR-135 Object Label** | “has home link” kaydının “object label” alanı, “object” alanı üzerinden bağlı kaydın “name” alanından alınır. |
+| **DR-136 Has Home is Stated and in** | “has home link” kaydı, “stated” bayrağı etkin ve “home is in” bayrağı etkin ise “home is stated and in” sahibi sayılır. |
+| **DR-137 Conclusion Count** | “has home link” kaydının “conclusion count” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “home is concluded” bayrağı etkin ise 1;<br>2. diğer tüm durumlarda 0. |
+| **DR-138 Stated Count** | “has home link” kaydının “stated count” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “home is stated and in” bayrağı etkin ise 1;<br>2. diğer tüm durumlarda 0. |
+| **DR-139 Name** | “is spouse of links” kaydının “name” alanı, “subject label” alanı, ardından “ is spouse of ”, ardından “object label” alanı olarak hesaplanır. |
+| **DR-140 Is Spouse of is in** | “is spouse of links” kaydının “is spouse of is in” alanı, “reasoning” alanı üzerinden bağlı kayıt “spouse of is in” ise doğrudur. |
+| **DR-141 Is Spouse of Stated Here** | “is spouse of links” kaydı, “stated” bayrağı etkin ve “spouse of is in” bayrağı etkin ise “spouse of stated here” sayılır. |
+| **DR-142 Symmetric is on** | “is spouse of links” kaydının “symmetric is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
+| **DR-143 Is Spouse of Holds Reversed** | “is spouse of links” kaydı, “stated” bayrağı etkin, “spouse of is in” bayrağı etkin, “symmetric is on” bayrağı etkin ve “subject” alanı “object” alanı değerine eşit değil ise “spouse of holds reversed” sayılır. |
+| **DR-144 Is Spouse of From is Spouse of Links Reversed Count** | “is spouse of links” kaydının “is spouse of from is spouse of links reversed count” alanı, “is spouse of links” kaydıyla ilişkili “is spouse of links” kayıtlarının sayısı olarak belirlenir. |
+| **DR-145 Is Spouse of Holds** | “is spouse of links” kaydı, “spouse of stated here” bayrağı etkin veya “is spouse of from is spouse of links reversed count” alanı 0 değerinden büyük ise “spouse of holds” sayılır. |
+| **DR-146 Is Spouse of is Concluded** | “is spouse of links” kaydı, “spouse of holds” bayrağı etkin ve “stated” bayrağı etkin değil ise “spouse of is concluded” sayılır. |
+| **DR-147 Subject Label** | “is spouse of links” kaydının “subject label” alanı, “subject” alanı üzerinden bağlı kaydın “name” alanından alınır. |
+| **DR-148 Object Label** | “is spouse of links” kaydının “object label” alanı, “object” alanı üzerinden bağlı kaydın “name” alanından alınır. |
+| **DR-149 Is Spouse of is Stated and in** | “is spouse of links” kaydı, “stated” bayrağı etkin ve “spouse of is in” bayrağı etkin ise “spouse of is stated and in” sayılır. |
+| **DR-150 Conclusion Count** | “is spouse of links” kaydının “conclusion count” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “spouse of is concluded” bayrağı etkin ise 1;<br>2. diğer tüm durumlarda 0. |
+| **DR-151 Stated Count** | “is spouse of links” kaydının “stated count” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “spouse of is stated and in” bayrağı etkin ise 1;<br>2. diğer tüm durumlarda 0. |
+| **DR-152 Name** | “parent home link” kaydının “name” alanı, “subject label” alanı, ardından “ lives at a parent's home ”, ardından “object label” alanı olarak hesaplanır. |
+| **DR-153 Parent Home is in** | “parent home link” kaydının “parent home is in” alanı, “reasoning” alanı üzerinden bağlı kayıt “in” ise doğrudur. |
+| **DR-154 Parent Home Stated Here** | “parent home link” kaydı, “stated” bayrağı etkin ve “parent home is in” bayrağı etkin ise “parent home stated here” olarak işaretlenir. |
+| **DR-155 Parent Home From Parent Home Paths Count** | “parent home link” kaydının “parent home from parent home paths count” alanı, “parent home link” kaydıyla ilişkili “parent home paths” kayıtlarının sayısı olarak belirlenir. |
+| **DR-156 Parent Home Holds** | “parent home link” kaydı, “parent home stated here” bayrağı etkin veya “parent home from parent home paths count” alanı 0 değerinden büyük ise “parent home holds” olarak işaretlenir. |
+| **DR-157 Lives At is in** | “parent home link” kaydının “lives at is in” alanı, “reasoning” alanı üzerinden bağlı kayıt “in” ise doğrudur. |
+| **DR-158 Subproperty is on** | “parent home link” kaydının “subproperty is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
+| **DR-159 Lives At Holds** | “parent home link” kaydı, “stated” bayrağı etkin, “lives at is in” bayrağı etkin, “parent home is in” bayrağı etkin, “subproperty is on” bayrağı etkin ve “subject” alanı “object” alanı değerine eşit değil ise “lives at holds” koşulunu sağlamış sayılır. |
+| **DR-160 Parent Home is Concluded** | “parent home link” kaydı, “parent home holds” bayrağı etkin ve “stated” bayrağı etkin değil ise “parent home is concluded” olarak işaretlenir. |
+| **DR-161 Subject Label** | “parent home link” kaydının “subject label” alanı, “subject” alanı üzerinden bağlı kaydın “name” alanından alınır. |
+| **DR-162 Object Label** | “parent home link” kaydının “object label” alanı, “object” alanı üzerinden bağlı kaydın “name” alanından alınır. |
+| **DR-163 Parent Home is Stated and in** | “parent home link” kaydı, “stated” bayrağı etkin ve “parent home is in” bayrağı etkin ise “parent home is stated and in” olarak işaretlenir. |
+| **DR-164 Conclusion Count** | “parent home link” kaydının “conclusion count” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “parent home is concluded” bayrağı etkin ise 1;<br>2. diğer tüm durumlarda 0. |
+| **DR-165 Stated Count** | “parent home link” kaydının “stated count” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “parent home is stated and in” bayrağı etkin ise 1;<br>2. diğer tüm durumlarda 0. |
+| **DR-166 Name** | “spouse home link” kaydının “name” alanı, “subject label” alanı, ardından “ lives at their spouse's home ”, ardından “object label” alanı olarak hesaplanır. |
+| **DR-167 Spouse Home is in** | “spouse home link” kaydının “spouse home is in” alanı, “reasoning” alanı üzerinden bağlı kayıt “in” ise doğrudur. |
+| **DR-168 Spouse Home Stated Here** | “spouse home link” kaydı, “stated” bayrağı etkin ve “spouse home is in” bayrağı etkin ise “spouse home stated here” olarak işaretlenir. |
+| **DR-169 Spouse Home From Spouse Home Paths Count** | “spouse home link” kaydının “spouse home from spouse home paths count” alanı, “spouse home link” kaydıyla ilişkili “spouse home paths” kayıtlarının sayısı olarak belirlenir. |
+| **DR-170 Spouse Home Holds** | “spouse home link” kaydı, “spouse home stated here” bayrağı etkin veya “spouse home from spouse home paths count” alanı 0 değerinden büyük ise “spouse home holds” olarak işaretlenir. |
+| **DR-171 Keeps House At is in** | “spouse home link” kaydının “keeps house at is in” alanı, “reasoning” alanı üzerinden bağlı kayıt “in” ise doğrudur. |
+| **DR-172 Subproperty is on** | “spouse home link” kaydının “subproperty is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
+| **DR-173 Keeps House At Holds** | “spouse home link” kaydı, “stated” bayrağı etkin, “keeps house at is in” bayrağı etkin, “spouse home is in” bayrağı etkin, “subproperty is on” bayrağı etkin ve “subject” alanı “object” alanı değerine eşit değil ise “keeps house at holds” koşulunu sağlamış sayılır. |
+| **DR-174 Lives At is in** | “spouse home link” kaydının “lives at is in” alanı, “reasoning” alanı üzerinden bağlı kayıt “in” ise doğrudur. |
+| **DR-175 Lives At Holds** | “spouse home link” kaydı, “stated” bayrağı etkin, “keeps house at is in” bayrağı etkin, “lives at is in” bayrağı etkin, “spouse home is in” bayrağı etkin, “subproperty is on” bayrağı etkin ve “subject” alanı “object” alanı değerine eşit değil ise “lives at holds” koşulunu sağlamış sayılır. |
+| **DR-176 Spouse Home is Concluded** | “spouse home link” kaydı, “spouse home holds” bayrağı etkin ve “stated” bayrağı etkin değil ise “spouse home is concluded” olarak işaretlenir. |
+| **DR-177 Subject Label** | “spouse home link” kaydının “subject label” alanı, “subject” alanı üzerinden bağlı kaydın “name” alanından alınır. |
+| **DR-178 Object Label** | “spouse home link” kaydının “object label” alanı, “object” alanı üzerinden bağlı kaydın “name” alanından alınır. |
+| **DR-179 Spouse Home is Stated and in** | “spouse home link” kaydı, “stated” bayrağı etkin ve “spouse home is in” bayrağı etkin ise “spouse home is stated and in” olarak işaretlenir. |
+| **DR-180 Conclusion Count** | “spouse home link” kaydının “conclusion count” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “spouse home is concluded” bayrağı etkin ise 1;<br>2. diğer tüm durumlarda 0. |
+| **DR-181 Stated Count** | “spouse home link” kaydının “stated count” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “spouse home is stated and in” bayrağı etkin ise 1;<br>2. diğer tüm durumlarda 0. |
+| **DR-182 Name** | “attends link” kaydının “name” alanı, “subject label” alanı, ardından “ attends ”, ardından “object label” alanı olarak hesaplanır. |
+| **DR-183 Attends is in** | “attends link” kaydının “attends is in” alanı, “reasoning” alanı üzerinden bağlı kayıt “in” ise doğrudur. |
+| **DR-184 Attends Holds** | “attends link” kaydı, “stated” bayrağı etkin ve “attends is in” bayrağı etkin ise “attends holds” koşulunu sağlamış sayılır. |
+| **DR-185 Subject is Student** | “attends link” kaydının “subject is student” alanı, “subject” alanı üzerinden bağlı kayıt “student” ise doğrudur. |
+| **DR-186 Object is Big School** | “attends link” kaydının “object is big school” alanı, “object” alanı üzerinden bağlı kayıt “big school” ise doğrudur. |
+| **DR-187 Attends is Concluded** | “attends link” kaydı, “attends holds” bayrağı etkin ve “stated” bayrağı etkin değil ise “attends is concluded” koşulunu sağlamış sayılır. |
+| **DR-188 Subject Label** | “attends link” kaydının “subject label” alanı, “subject” alanı üzerinden bağlı kaydın “name” alanından alınır. |
+| **DR-189 Object Label** | “attends link” kaydının “object label” alanı, “object” alanı üzerinden bağlı kaydın “name” alanından alınır. |
+| **DR-190 Attends is Stated and in** | “attends link” kaydı, “stated” bayrağı etkin ve “attends is in” bayrağı etkin ise “attends is stated and in” koşulunu sağlamış sayılır. |
+| **DR-191 Conclusion Count** | “attends link” kaydının “conclusion count” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “attends is concluded” bayrağı etkin ise 1;<br>2. diğer tüm durumlarda 0. |
+| **DR-192 Stated Count** | “attends link” kaydının “stated count” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “attends is stated and in” bayrağı etkin ise 1;<br>2. diğer tüm durumlarda 0. |
+| **DR-193 Name** | “is ancestor of links” kaydının “name” alanı, “subject label” alanı, ardından “ is ancestor of ”, ardından “object label” alanı olarak hesaplanır. |
+| **DR-194 Is Ancestor of is in** | “is ancestor of links” kaydının “is ancestor of is in” alanı, “reasoning” alanı üzerinden bağlı kayıt “ancestor of is in” ise doğrudur. |
+| **DR-195 Is Ancestor of Stated Here** | “is ancestor of links” kaydı, “stated” bayrağı etkin ve “ancestor of is in” bayrağı etkin ise “ancestor of stated here” sayılır. |
+| **DR-196 Is Ancestor of From is Parent of Links Count** | “is ancestor of links” kaydının “is ancestor of from is parent of links count” alanı, “is ancestor of links” kaydıyla ilişkili “is parent of links” kayıtlarının sayısı olarak belirlenir. |
+| **DR-197 Holds Directly** | “is ancestor of links” kaydı, “ancestor of stated here” bayrağı etkin veya “is ancestor of from is parent of links count” alanı 0 değerinden büyük ise “holds directly” koşulunu sağlamış sayılır. |
+| **DR-198 Is Ancestor of Reach Count** | “is ancestor of links” kaydının “is ancestor of reach count” alanı, “is ancestor of links” kaydıyla ilişkili “vw is ancestor of links closure where holds directly” kayıtlarının sayısı olarak belirlenir. |
+| **DR-199 Transitive is on** | “is ancestor of links” kaydının “transitive is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
+| **DR-200 Is Ancestor of Holds** | “is ancestor of links” kaydı, “holds directly” bayrağı etkin veya (“transitive is on” bayrağı etkin ve “is ancestor of reach count” alanı 0 değerinden büyük) ise “ancestor of holds” sayılır. |
+| **DR-201 Is Ancestor of is Concluded** | “is ancestor of links” kaydı, “ancestor of holds” bayrağı etkin ve “stated” bayrağı etkin değil ise “ancestor of is concluded” sayılır. |
+| **DR-202 Subject Label** | “is ancestor of links” kaydının “subject label” alanı, “subject” alanı üzerinden bağlı kaydın “name” alanından alınır. |
+| **DR-203 Object Label** | “is ancestor of links” kaydının “object label” alanı, “object” alanı üzerinden bağlı kaydın “name” alanından alınır. |
+| **DR-204 Is Ancestor of is Stated and in** | “is ancestor of links” kaydı, “stated” bayrağı etkin ve “ancestor of is in” bayrağı etkin ise “ancestor of is stated and in” sayılır. |
+| **DR-205 Conclusion Count** | “is ancestor of links” kaydının “conclusion count” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “ancestor of is concluded” bayrağı etkin ise 1;<br>2. diğer tüm durumlarda 0. |
+| **DR-206 Stated Count** | “is ancestor of links” kaydının “stated count” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “ancestor of is stated and in” bayrağı etkin ise 1;<br>2. diğer tüm durumlarda 0. |
+| **DR-207 Name** | “keeps house at link” kaydının “name” alanı, “subject label” alanı, ardından “ keeps house at ”, ardından “object label” alanı olarak hesaplanır. |
+| **DR-208 Keeps House At is in** | “keeps house at link” kaydının “keeps house at is in” alanı, “reasoning” alanı üzerinden bağlı kayıt “in” ise doğrudur. |
+| **DR-209 Keeps House At Stated Here** | “keeps house at link” kaydı, “stated” bayrağı etkin ve “keeps house at is in” bayrağı etkin ise “keeps house at stated here” koşulunu sağlamış sayılır. |
+| **DR-210 Keeps House At From Has Home Links Count** | “keeps house at link” kaydının “keeps house at from has home links count” alanı, “keeps house at link” kaydıyla ilişkili “has home links” kayıtlarının sayısı olarak belirlenir. |
+| **DR-211 Keeps House At From Spouse Home Links Count** | “keeps house at link” kaydının “keeps house at from spouse home links count” alanı, “keeps house at link” kaydıyla ilişkili “spouse home links” kayıtlarının sayısı olarak belirlenir. |
+| **DR-212 Keeps House At From Spouse Home Paths Count** | “keeps house at link” kaydının “keeps house at from spouse home paths count” alanı, “keeps house at link” kaydıyla ilişkili “spouse home paths” kayıtlarının sayısı olarak belirlenir. |
+| **DR-213 Keeps House At Holds** | “keeps house at link” kaydı, “keeps house at stated here” bayrağı etkin, “keeps house at from has home links count” alanı 0 değerinden büyük, “keeps house at from spouse home links count” alanı 0 değerinden büyük veya “keeps house at from spouse home paths count” alanı 0 değerinden büyük ise “keeps house at holds” koşulunu sağlamış sayılır. |
+| **DR-214 Lives At is in** | “keeps house at link” kaydının “lives at is in” alanı, “reasoning” alanı üzerinden bağlı kayıt “in” ise doğrudur. |
+| **DR-215 Subproperty is on** | “keeps house at link” kaydının “subproperty is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
+| **DR-216 Lives At Holds** | “keeps house at link” kaydı, “stated” bayrağı etkin, “keeps house at is in” bayrağı etkin, “lives at is in” bayrağı etkin, “subproperty is on” bayrağı etkin ve “subject” alanı “object” alanı değerine eşit değil ise “lives at holds” koşulunu sağlamış sayılır. |
+| **DR-217 Keeps House At is Concluded** | “keeps house at link” kaydı, “keeps house at holds” bayrağı etkin ve “stated” bayrağı etkin değil ise “keeps house at is concluded” koşulunu sağlamış sayılır. |
+| **DR-218 Subject Label** | “keeps house at link” kaydının “subject label” alanı, “subject” alanı üzerinden bağlı kaydın “name” alanından alınır. |
+| **DR-219 Object Label** | “keeps house at link” kaydının “object label” alanı, “object” alanı üzerinden bağlı kaydın “name” alanından alınır. |
+| **DR-220 Keeps House At is Stated and in** | “keeps house at link” kaydı, “stated” bayrağı etkin ve “keeps house at is in” bayrağı etkin ise “keeps house at is stated and in” koşulunu sağlamış sayılır. |
+| **DR-221 Conclusion Count** | “keeps house at link” kaydının “conclusion count” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “keeps house at is concluded” bayrağı etkin ise 1;<br>2. diğer tüm durumlarda 0. |
+| **DR-222 Stated Count** | “keeps house at link” kaydının “stated count” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “keeps house at is stated and in” bayrağı etkin ise 1;<br>2. diğer tüm durumlarda 0. |
+| **DR-223 Name** | “is grandparent of links” kaydının “name” alanı, “subject label” alanı, ardından “ is grandparent of ”, ardından “object label” alanı olarak hesaplanır. |
+| **DR-224 Is Grandparent of is in** | “is grandparent of links” kaydının “is grandparent of is in” alanı, “reasoning” alanı üzerinden bağlı kayıt “grandparent of is in” ise doğrudur. |
+| **DR-225 Is Grandparent of Stated Here** | “is grandparent of links” kaydı, “stated” bayrağı etkin ve “grandparent of is in” bayrağı etkin ise “grandparent of stated here” sayılır. |
+| **DR-226 Is Grandparent of From is Grandparent of Paths Count** | “is grandparent of links” kaydının “is grandparent of from is grandparent of paths count” alanı, “is grandparent of links” kaydıyla ilişkili “is grandparent of paths” kayıtlarının sayısı olarak belirlenir. |
+| **DR-227 Is Grandparent of Holds** | “is grandparent of links” kaydı, “grandparent of stated here” bayrağı etkin veya “is grandparent of from is grandparent of paths count” alanı 0 değerinden büyük ise “grandparent of holds” sayılır. |
+| **DR-228 Is Grandparent of is Concluded** | “is grandparent of links” kaydı, “grandparent of holds” bayrağı etkin ve “stated” bayrağı etkin değil ise “grandparent of is concluded” sayılır. |
+| **DR-229 Subject Label** | “is grandparent of links” kaydının “subject label” alanı, “subject” alanı üzerinden bağlı kaydın “name” alanından alınır. |
+| **DR-230 Object Label** | “is grandparent of links” kaydının “object label” alanı, “object” alanı üzerinden bağlı kaydın “name” alanından alınır. |
+| **DR-231 Is Grandparent of is Stated and in** | “is grandparent of links” kaydı, “stated” bayrağı etkin ve “grandparent of is in” bayrağı etkin ise “grandparent of is stated and in” sayılır. |
+| **DR-232 Conclusion Count** | “is grandparent of links” kaydının “conclusion count” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “grandparent of is concluded” bayrağı etkin ise 1;<br>2. diğer tüm durumlarda 0. |
+| **DR-233 Stated Count** | “is grandparent of links” kaydının “stated count” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “grandparent of is stated and in” bayrağı etkin ise 1;<br>2. diğer tüm durumlarda 0. |
+| **DR-234 Name** | “is sibling of links” kaydının “name” alanı, “subject label” alanı, ardından “ is sibling of ”, ardından “object label” alanı olarak hesaplanır. |
+| **DR-235 Is Sibling of is in** | “is sibling of links” kaydının “is sibling of is in” alanı, “reasoning” alanı üzerinden bağlı kayıt “sibling of is in” ise doğrudur. |
+| **DR-236 Is Sibling of Stated Here** | “is sibling of links” kaydı, “stated” bayrağı etkin ve “sibling of is in” bayrağı etkin ise “sibling of stated here” sayılır. |
+| **DR-237 Symmetric is on** | “is sibling of links” kaydının “symmetric is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
+| **DR-238 Is Sibling of Holds Reversed** | “is sibling of links” kaydı, “stated” bayrağı etkin, “sibling of is in” bayrağı etkin, “symmetric is on” bayrağı etkin ve “subject” alanı “object” alanı değerine eşit değil ise “sibling of holds reversed” sayılır. |
+| **DR-239 Is Sibling of From is Sibling of Links Reversed Count** | “is sibling of links” kaydının “is sibling of from is sibling of links reversed count” alanı, “is sibling of links” kaydıyla ilişkili “is sibling of links” kayıtlarının sayısı olarak belirlenir. |
+| **DR-240 Is Sibling of Holds** | “is sibling of links” kaydı, “sibling of stated here” bayrağı etkin veya “is sibling of from is sibling of links reversed count” alanı 0 değerinden büyük ise “sibling of holds” sayılır. |
+| **DR-241 Is Sibling of is Concluded** | “is sibling of links” kaydı, “sibling of holds” bayrağı etkin ve “stated” bayrağı etkin değil ise “sibling of is concluded” sayılır. |
+| **DR-242 Subject Label** | “is sibling of links” kaydının “subject label” alanı, “subject” alanı üzerinden bağlı kaydın “name” alanından alınır. |
+| **DR-243 Object Label** | “is sibling of links” kaydının “object label” alanı, “object” alanı üzerinden bağlı kaydın “name” alanından alınır. |
+| **DR-244 Is Sibling of is Stated and in** | “is sibling of links” kaydı, “stated” bayrağı etkin ve “sibling of is in” bayrağı etkin ise “sibling of is stated and in” sayılır. |
+| **DR-245 Conclusion Count** | “is sibling of links” kaydının “conclusion count” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “sibling of is concluded” bayrağı etkin ise 1;<br>2. diğer tüm durumlarda 0. |
+| **DR-246 Stated Count** | “is sibling of links” kaydının “stated count” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “sibling of is stated and in” bayrağı etkin ise 1;<br>2. diğer tüm durumlarda 0. |
+| **DR-247 Name** | “lives at link” kaydının “name” alanı, “subject label” alanı, ardından “ lives at ”, ardından “object label” alanı olarak hesaplanır. |
+| **DR-248 Lives At is in** | “lives at link” kaydının “lives at is in” alanı, “reasoning” alanı üzerinden bağlı kayıt “in” ise doğrudur. |
+| **DR-249 Lives At Stated Here** | “lives at link” kaydı, “stated” bayrağı etkin ve “lives at is in” bayrağı etkin ise “lives at stated here” koşulunu sağlamış sayılır. |
+| **DR-250 Lives At From Has Home Links Count** | “lives at link” kaydının “lives at from has home links count” alanı, “lives at link” kaydıyla ilişkili “has home links” kayıtlarının sayısı olarak belirlenir. |
+| **DR-251 Lives At From Keeps House At Links Count** | “lives at link” kaydının “lives at from keeps house at links count” alanı, “lives at link” kaydıyla ilişkili “keeps house at links” kayıtlarının sayısı olarak belirlenir. |
+| **DR-252 Lives At From Parent Home Links Count** | “lives at link” kaydının “lives at from parent home links count” alanı, “lives at link” kaydıyla ilişkili “parent home links” kayıtlarının sayısı olarak belirlenir. |
+| **DR-253 Lives At From Parent Home Paths Count** | “lives at link” kaydının “lives at from parent home paths count” alanı, “lives at link” kaydıyla ilişkili “parent home paths” kayıtlarının sayısı olarak belirlenir. |
+| **DR-254 Lives At From Spouse Home Links Count** | “lives at link” kaydının “lives at from spouse home links count” alanı, “lives at link” kaydıyla ilişkili “spouse home links” kayıtlarının sayısı olarak belirlenir. |
+| **DR-255 Lives At From Spouse Home Paths Count** | “lives at link” kaydının “lives at from spouse home paths count” alanı, “lives at link” kaydıyla ilişkili “spouse home paths” kayıtlarının sayısı olarak belirlenir. |
+| **DR-256 Lives At Holds** | “lives at link” kaydı, “lives at stated here” bayrağı etkin, “lives at from has home links count” alanı 0 değerinden büyük, “lives at from keeps house at links count” alanı 0 değerinden büyük, “lives at from parent home links count” alanı 0 değerinden büyük, “lives at from parent home paths count” alanı 0 değerinden büyük, “lives at from spouse home links count” alanı 0 değerinden büyük veya “lives at from spouse home paths count” alanı 0 değerinden büyük ise “lives at holds” koşulunu sağlamış sayılır. |
+| **DR-257 Lives At is Concluded** | “lives at link” kaydı, “lives at holds” bayrağı etkin ve “stated” bayrağı etkin değil ise “lives at is concluded” koşulunu sağlamış sayılır. |
+| **DR-258 Subject Label** | “lives at link” kaydının “subject label” alanı, “subject” alanı üzerinden bağlı kaydın “name” alanından alınır. |
+| **DR-259 Object Label** | “lives at link” kaydının “object label” alanı, “object” alanı üzerinden bağlı kaydın “name” alanından alınır. |
+| **DR-260 Lives At is Stated and in** | “lives at link” kaydı, “stated” bayrağı etkin ve “lives at is in” bayrağı etkin ise “lives at is stated and in” koşulunu sağlamış sayılır. |
+| **DR-261 Conclusion Count** | “lives at link” kaydının “conclusion count” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “lives at is concluded” bayrağı etkin ise 1;<br>2. diğer tüm durumlarda 0. |
+| **DR-262 Stated Count** | “lives at link” kaydının “stated count” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “lives at is stated and in” bayrağı etkin ise 1;<br>2. diğer tüm durumlarda 0. |
+| **DR-263 Name** | “teaches at link” kaydının “name” alanı, “subject label” alanı, ardından “ teaches at ”, ardından “object label” alanı olarak hesaplanır. |
+| **DR-264 Teaches At is in** | “teaches at link” kaydının “teaches at is in” alanı, “reasoning” alanı üzerinden bağlı kayıt “in” ise doğrudur. |
+| **DR-265 Teaches At Stated Here** | “teaches at link” kaydı, “stated” bayrağı etkin ve “teaches at is in” bayrağı etkin ise “teaches at stated here” koşulunu sağlamış sayılır. |
+| **DR-266 Teaches At From Teaches At Paths Count** | “teaches at link” kaydının “teaches at from teaches at paths count” alanı, “teaches at link” kaydıyla ilişkili “teaches at paths” kayıtlarının sayısı olarak belirlenir. |
+| **DR-267 Teaches At Holds** | “teaches at link” kaydı, “teaches at stated here” bayrağı etkin veya “teaches at from teaches at paths count” alanı 0 değerinden büyük ise “teaches at holds” koşulunu sağlamış sayılır. |
+| **DR-268 Teaches At is Concluded** | “teaches at link” kaydı, “teaches at holds” bayrağı etkin ve “stated” bayrağı etkin değil ise “teaches at is concluded” koşulunu sağlamış sayılır. |
+| **DR-269 Subject Label** | “teaches at link” kaydının “subject label” alanı, “subject” alanı üzerinden bağlı kaydın “name” alanından alınır. |
+| **DR-270 Object Label** | “teaches at link” kaydının “object label” alanı, “object” alanı üzerinden bağlı kaydın “name” alanından alınır. |
+| **DR-271 Teaches At is Stated and in** | “teaches at link” kaydı, “stated” bayrağı etkin ve “teaches at is in” bayrağı etkin ise “teaches at is stated and in” koşulunu sağlamış sayılır. |
+| **DR-272 Conclusion Count** | “teaches at link” kaydının “conclusion count” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “teaches at is concluded” bayrağı etkin ise 1;<br>2. diğer tüm durumlarda 0. |
+| **DR-273 Stated Count** | “teaches at link” kaydının “stated count” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “teaches at is stated and in” bayrağı etkin ise 1;<br>2. diğer tüm durumlarda 0. |
+| **DR-274 Name** | “is classmate of links” kaydının “name” alanı, “subject label” alanı, ardından “ is classmate of ”, ardından “object label” alanı olarak hesaplanır. |
+| **DR-275 Is Classmate of is in** | “is classmate of links” kaydının “is classmate of is in” alanı, “reasoning” alanı üzerinden bağlı kayıt “classmate of is in” ise doğrudur. |
+| **DR-276 Is Classmate of Stated Here** | “is classmate of links” kaydı, “stated” bayrağı etkin ve “classmate of is in” bayrağı etkin ise “classmate of stated here” sayılır. |
+| **DR-277 Symmetric is on** | “is classmate of links” kaydının “symmetric is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
+| **DR-278 Is Classmate of Holds Reversed** | “is classmate of links” kaydı, “stated” bayrağı etkin, “classmate of is in” bayrağı etkin, “symmetric is on” bayrağı etkin ve “subject” alanı “object” alanı değerine eşit değil ise “classmate of holds reversed” sayılır. |
+| **DR-279 Is Classmate of From is Classmate of Links Reversed Count** | “is classmate of links” kaydının “is classmate of from is classmate of links reversed count” alanı, “is classmate of links” kaydıyla ilişkili “is classmate of links” kayıtlarının sayısı olarak belirlenir. |
+| **DR-280 Is Classmate of Holds** | “is classmate of links” kaydı, “classmate of stated here” bayrağı etkin veya “is classmate of from is classmate of links reversed count” alanı 0 değerinden büyük ise “classmate of holds” sayılır. |
+| **DR-281 Is Classmate of is Concluded** | “is classmate of links” kaydı, “classmate of holds” bayrağı etkin ve “stated” bayrağı etkin değil ise “classmate of is concluded” sayılır. |
+| **DR-282 Subject Label** | “is classmate of links” kaydının “subject label” alanı, “subject” alanı üzerinden bağlı kaydın “name” alanından alınır. |
+| **DR-283 Object Label** | “is classmate of links” kaydının “object label” alanı, “object” alanı üzerinden bağlı kaydın “name” alanından alınır. |
+| **DR-284 Is Classmate of is Stated and in** | “is classmate of links” kaydı, “stated” bayrağı etkin ve “classmate of is in” bayrağı etkin ise “classmate of is stated and in” sayılır. |
+| **DR-285 Conclusion Count** | “is classmate of links” kaydının “conclusion count” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “classmate of is concluded” bayrağı etkin ise 1;<br>2. diğer tüm durumlarda 0. |
+| **DR-286 Stated Count** | “is classmate of links” kaydının “stated count” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “classmate of is stated and in” bayrağı etkin ise 1;<br>2. diğer tüm durumlarda 0. |
+| **DR-287 Name** | “plays at link” kaydının “name” alanı, “subject label” alanı, ardından “ plays at ”, ardından “object label” alanı olarak hesaplanır. |
+| **DR-288 Plays At is in** | “plays at link” kaydının “plays at is in” alanı, “reasoning” alanı üzerinden bağlı kayıt “in” ise doğrudur. |
+| **DR-289 Plays At Holds** | “plays at link” kaydı, “stated” bayrağı etkin ve “plays at is in” bayrağı etkin ise “plays at holds” koşulunu sağlamış sayılır. |
+| **DR-290 Plays At is Concluded** | “plays at link” kaydı, “plays at holds” bayrağı etkin ve “stated” bayrağı etkin değil ise “plays at is concluded” koşulunu sağlamış sayılır. |
+| **DR-291 Subject Label** | “plays at link” kaydının “subject label” alanı, “subject” alanı üzerinden bağlı kaydın “name” alanından alınır. |
+| **DR-292 Object Label** | “plays at link” kaydının “object label” alanı, “object” alanı üzerinden bağlı kaydın “name” alanından alınır. |
+| **DR-293 Plays At is Stated and in** | “plays at link” kaydı, “stated” bayrağı etkin ve “plays at is in” bayrağı etkin ise “plays at is stated and in” koşulunu sağlamış sayılır. |
+| **DR-294 Conclusion Count** | “plays at link” kaydının “conclusion count” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “plays at is concluded” bayrağı etkin ise 1;<br>2. diğer tüm durumlarda 0. |
+| **DR-295 Stated Count** | “plays at link” kaydının “stated count” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “plays at is stated and in” bayrağı etkin ise 1;<br>2. diğer tüm durumlarda 0. |
+| **DR-296 Name** | “teaches link” kaydının “name” alanı, “subject label” alanı, ardından “ teaches ”, ardından “object label” alanı olarak hesaplanır. |
+| **DR-297 Teaches is in** | “teaches link” kaydının “teaches is in” alanı, “reasoning” alanı üzerinden bağlı kayıt “in” ise doğrudur. |
+| **DR-298 Teaches Holds** | “teaches link” kaydı, “stated” bayrağı etkin ve “teaches is in” bayrağı etkin ise “teaches holds” koşulunu sağlamış sayılır. |
+| **DR-299 Teaches is Concluded** | “teaches link” kaydı, “teaches holds” bayrağı etkin ve “stated” bayrağı etkin değil ise “teaches is concluded” koşulunu sağlamış sayılır. |
+| **DR-300 Subject Label** | “teaches link” kaydının “subject label” alanı, “subject” alanı üzerinden bağlı kaydın “name” alanından alınır. |
+| **DR-301 Object Label** | “teaches link” kaydının “object label” alanı, “object” alanı üzerinden bağlı kaydın “name” alanından alınır. |
+| **DR-302 Teaches is Stated and in** | “teaches link” kaydı, “stated” bayrağı etkin ve “teaches is in” bayrağı etkin ise “teaches is stated and in” koşulunu sağlamış sayılır. |
+| **DR-303 Conclusion Count** | “teaches link” kaydının “conclusion count” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “teaches is concluded” bayrağı etkin ise 1;<br>2. diğer tüm durumlarda 0. |
+| **DR-304 Stated Count** | “teaches link” kaydının “stated count” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “teaches is stated and in” bayrağı etkin ise 1;<br>2. diğer tüm durumlarda 0. |
+| **DR-305 World Now** | “reasoning” kaydının “world now” alanı, “clock instant” alanı boş değil ise “clock is running” bayrağı etkin ve “clock set at” alanı boş değil ise “clock instant” alanı değerinden 0 ondalık basamağa yuvarlanmış “clock set at” alanı ile geçerli tarih ve saat arasındaki saniye sayısı çarpı “clock speed” alanı saniye sonrası, diğer tüm durumlarda “clock instant” alanı, diğer tüm durumlarda boş değer olarak hesaplanır. ⚠︎ mekanik <!-- rulespeak:reword --> |
+| **DR-306 Attends Links Conclusion Count** | “reasoning” kaydının “attends links conclusion count” alanı, “reasoning” kaydıyla ilişkili “attends links” kayıtları üzerinden hesaplanan toplam “conclusion count” değeri olarak belirlenir. |
+| **DR-307 Attends Links Stated Count** | “reasoning” kaydının “attends links stated count” alanı, “reasoning” kaydıyla ilişkili “attends links” kayıtları üzerinden hesaplanan toplam “stated count” değeri olarak belirlenir. |
+| **DR-308 Has Home Links Conclusion Count** | “reasoning” kaydının “has home links conclusion count” alanı, “reasoning” kaydıyla ilişkili “has home links” kayıtları üzerinden hesaplanan toplam “conclusion count” değeri olarak belirlenir. |
+| **DR-309 Has Home Links Stated Count** | “reasoning” kaydının “has home links stated count” alanı, “reasoning” kaydıyla ilişkili “has home links” kayıtları üzerinden hesaplanan toplam “stated count” değeri olarak belirlenir. |
+| **DR-310 Individuals Conclusion Count** | “reasoning” kaydının “individuals conclusion count” alanı, “reasoning” kaydıyla ilişkili “individuals” kayıtları üzerinden hesaplanan toplam “conclusion count” değeri olarak belirlenir. |
+| **DR-311 Individuals Contradiction Count** | “reasoning” kaydının “individuals contradiction count” alanı, “reasoning” kaydıyla ilişkili “individuals” kayıtları üzerinden hesaplanan toplam “contradiction count” değeri olarak belirlenir. |
+| **DR-312 Individuals Stated Count** | “reasoning” kaydının “individuals stated count” alanı, “reasoning” kaydıyla ilişkili “individuals” kayıtları üzerinden hesaplanan toplam “stated count” değeri olarak belirlenir. |
+| **DR-313 Is Ancestor of Links Conclusion Count** | “reasoning” kaydının “is ancestor of links conclusion count” alanı, “reasoning” kaydıyla ilişkili “is ancestor of links” kayıtları üzerinden hesaplanan toplam “conclusion count” değeri olarak belirlenir. |
+| **DR-314 Is Ancestor of Links Stated Count** | “reasoning” kaydının “is ancestor of links stated count” alanı, “reasoning” kaydıyla ilişkili “is ancestor of links” kayıtları üzerinden hesaplanan toplam “stated count” değeri olarak belirlenir. |
+| **DR-315 Is Classmate of Links Conclusion Count** | “reasoning” kaydının “is classmate of links conclusion count” alanı, “reasoning” kaydıyla ilişkili “is classmate of links” kayıtları üzerinden hesaplanan toplam “conclusion count” değeri olarak belirlenir. |
+| **DR-316 Is Classmate of Links Stated Count** | “reasoning” kaydının “is classmate of links stated count” alanı, “reasoning” kaydıyla ilişkili “is classmate of links” kayıtları üzerinden hesaplanan toplam “stated count” değeri olarak belirlenir. |
+| **DR-317 Is Friend of Links Conclusion Count** | “reasoning” kaydının “is friend of links conclusion count” alanı, “reasoning” kaydıyla ilişkili “is friend of links” kayıtları üzerinden hesaplanan toplam “conclusion count” değeri olarak belirlenir. |
+| **DR-318 Is Friend of Links Stated Count** | “reasoning” kaydının “is friend of links stated count” alanı, “reasoning” kaydıyla ilişkili “is friend of links” kayıtları üzerinden hesaplanan toplam “stated count” değeri olarak belirlenir. |
+| **DR-319 Is Grandparent of Links Conclusion Count** | “reasoning” kaydının “is grandparent of links conclusion count” alanı, “reasoning” kaydıyla ilişkili “is grandparent of links” kayıtları üzerinden hesaplanan toplam “conclusion count” değeri olarak belirlenir. |
+| **DR-320 Is Grandparent of Links Stated Count** | “reasoning” kaydının “is grandparent of links stated count” alanı, “reasoning” kaydıyla ilişkili “is grandparent of links” kayıtları üzerinden hesaplanan toplam “stated count” değeri olarak belirlenir. |
+| **DR-321 Is Parent of Links Conclusion Count** | “reasoning” kaydının “is parent of links conclusion count” alanı, “reasoning” kaydıyla ilişkili “is parent of links” kayıtları üzerinden hesaplanan toplam “conclusion count” değeri olarak belirlenir. |
+| **DR-322 Is Parent of Links Contradiction Count** | “reasoning” kaydının “is parent of links contradiction count” alanı, “reasoning” kaydıyla ilişkili “is parent of links” kayıtları üzerinden hesaplanan toplam “contradiction count” değeri olarak belirlenir. |
+| **DR-323 Is Parent of Links Stated Count** | “reasoning” kaydının “is parent of links stated count” alanı, “reasoning” kaydıyla ilişkili “is parent of links” kayıtları üzerinden hesaplanan toplam “stated count” değeri olarak belirlenir. |
+| **DR-324 Is Sibling of Links Conclusion Count** | “reasoning” kaydının “is sibling of links conclusion count” alanı, “reasoning” kaydıyla ilişkili “is sibling of links” kayıtları üzerinden hesaplanan toplam “conclusion count” değeri olarak belirlenir. |
+| **DR-325 Is Sibling of Links Stated Count** | “reasoning” kaydının “is sibling of links stated count” alanı, “reasoning” kaydıyla ilişkili “is sibling of links” kayıtları üzerinden hesaplanan toplam “stated count” değeri olarak belirlenir. |
+| **DR-326 Is Spouse of Links Conclusion Count** | “reasoning” kaydının “is spouse of links conclusion count” alanı, “reasoning” kaydıyla ilişkili “is spouse of links” kayıtları üzerinden hesaplanan toplam “conclusion count” değeri olarak belirlenir. |
+| **DR-327 Is Spouse of Links Stated Count** | “reasoning” kaydının “is spouse of links stated count” alanı, “reasoning” kaydıyla ilişkili “is spouse of links” kayıtları üzerinden hesaplanan toplam “stated count” değeri olarak belirlenir. |
+| **DR-328 Keeps House At Links Conclusion Count** | “reasoning” kaydının “keeps house at links conclusion count” alanı, “reasoning” kaydıyla ilişkili “keeps house at links” kayıtları üzerinden hesaplanan toplam “conclusion count” değeri olarak belirlenir. |
+| **DR-329 Keeps House At Links Stated Count** | “reasoning” kaydının “keeps house at links stated count” alanı, “reasoning” kaydıyla ilişkili “keeps house at links” kayıtları üzerinden hesaplanan toplam “stated count” değeri olarak belirlenir. |
+| **DR-330 Lives At Links Conclusion Count** | “reasoning” kaydının “lives at links conclusion count” alanı, “reasoning” kaydıyla ilişkili “lives at links” kayıtları üzerinden hesaplanan toplam “conclusion count” değeri olarak belirlenir. |
+| **DR-331 Lives At Links Stated Count** | “reasoning” kaydının “lives at links stated count” alanı, “reasoning” kaydıyla ilişkili “lives at links” kayıtları üzerinden hesaplanan toplam “stated count” değeri olarak belirlenir. |
+| **DR-332 Parent Home Links Conclusion Count** | “reasoning” kaydının “parent home links conclusion count” alanı, “reasoning” kaydıyla ilişkili “parent home links” kayıtları üzerinden hesaplanan toplam “conclusion count” değeri olarak belirlenir. |
+| **DR-333 Parent Home Links Stated Count** | “reasoning” kaydının “parent home links stated count” alanı, “reasoning” kaydıyla ilişkili “parent home links” kayıtları üzerinden hesaplanan toplam “stated count” değeri olarak belirlenir. |
+| **DR-334 Plays At Links Conclusion Count** | “reasoning” kaydının “plays at links conclusion count” alanı, “reasoning” kaydıyla ilişkili “plays at links” kayıtları üzerinden hesaplanan toplam “conclusion count” değeri olarak belirlenir. |
+| **DR-335 Plays At Links Stated Count** | “reasoning” kaydının “plays at links stated count” alanı, “reasoning” kaydıyla ilişkili “plays at links” kayıtları üzerinden hesaplanan toplam “stated count” değeri olarak belirlenir. |
+| **DR-336 Spouse Home Links Conclusion Count** | “reasoning” kaydının “spouse home links conclusion count” alanı, “reasoning” kaydıyla ilişkili “spouse home links” kayıtları üzerinden hesaplanan toplam “conclusion count” değeri olarak belirlenir. |
+| **DR-337 Spouse Home Links Stated Count** | “reasoning” kaydının “spouse home links stated count” alanı, “reasoning” kaydıyla ilişkili “spouse home links” kayıtları üzerinden hesaplanan toplam “stated count” değeri olarak belirlenir. |
+| **DR-338 Teaches At Links Conclusion Count** | “reasoning” kaydının “teaches at links conclusion count” alanı, “reasoning” kaydıyla ilişkili “teaches at links” kayıtları üzerinden hesaplanan toplam “conclusion count” değeri olarak belirlenir. |
+| **DR-339 Teaches At Links Stated Count** | “reasoning” kaydının “teaches at links stated count” alanı, “reasoning” kaydıyla ilişkili “teaches at links” kayıtları üzerinden hesaplanan toplam “stated count” değeri olarak belirlenir. |
+| **DR-340 Teaches Links Conclusion Count** | “reasoning” kaydının “teaches links conclusion count” alanı, “reasoning” kaydıyla ilişkili “teaches links” kayıtları üzerinden hesaplanan toplam “conclusion count” değeri olarak belirlenir. |
+| **DR-341 Teaches Links Stated Count** | “reasoning” kaydının “teaches links stated count” alanı, “reasoning” kaydıyla ilişkili “teaches links” kayıtları üzerinden hesaplanan toplam “stated count” değeri olarak belirlenir. |
+| **DR-342 Bandstand Member Count** | “reasoning” kaydının “bandstand member count” alanı, “reasoning” kaydıyla ilişkili, “bandstand” olan “individuals” kayıtlarının sayısı olarak belirlenir. |
+| **DR-343 Big School Member Count** | “reasoning” kaydının “big school member count” alanı, “reasoning” kaydıyla ilişkili, “big school” olan “individuals” kayıtlarının sayısı olarak belirlenir. |
+| **DR-344 Big School Student Member Count** | “reasoning” kaydının “big school student member count” alanı, “reasoning” kaydıyla ilişkili, “big school student” olan “individuals” kayıtlarının sayısı olarak belirlenir. |
+| **DR-345 Building Member Count** | “reasoning” kaydının “building member count” alanı, “reasoning” kaydıyla ilişkili, “building” olan “individuals” kayıtlarının sayısı olarak belirlenir. |
+| **DR-346 Child At Home Member Count** | “reasoning” kaydının “child at home member count” alanı, “reasoning” kaydıyla ilişkili, “child at home” olan “individuals” kayıtlarının sayısı olarak belirlenir. |
+| **DR-347 Empty Building Member Count** | “reasoning” kaydının “empty building member count” alanı, “reasoning” kaydıyla ilişkili, “empty building” olan “individuals” kayıtlarının sayısı olarak belirlenir. |
+| **DR-348 Has No Home Stated Member Count** | “reasoning” kaydının “has no home stated member count” alanı, “reasoning” kaydıyla ilişkili, “has no home stated” olan “individuals” kayıtlarının sayısı olarak belirlenir. |
+| **DR-349 House Member Count** | “reasoning” kaydının “house member count” alanı, “reasoning” kaydıyla ilişkili, “house” olan “individuals” kayıtlarının sayısı olarak belirlenir. |
+| **DR-350 Juggles Member Count** | “reasoning” kaydının “juggles member count” alanı, “reasoning” kaydıyla ilişkili, “juggles” olan “individuals” kayıtlarının sayısı olarak belirlenir. |
+| **DR-351 Not a Parent Member Count** | “reasoning” kaydının “not a parent member count” alanı, “reasoning” kaydıyla ilişkili, “not a parent” olan “individuals” kayıtlarının sayısı olarak belirlenir. |
+| **DR-352 Person Member Count** | “reasoning” kaydının “person member count” alanı, “reasoning” kaydıyla ilişkili, “person” olan “individuals” kayıtlarının sayısı olarak belirlenir. |
+| **DR-353 School Member Count** | “reasoning” kaydının “school member count” alanı, “reasoning” kaydıyla ilişkili, “school” olan “individuals” kayıtlarının sayısı olarak belirlenir. |
+| **DR-354 Student Member Count** | “reasoning” kaydının “student member count” alanı, “reasoning” kaydıyla ilişkili, “student” olan “individuals” kayıtlarının sayısı olarak belirlenir. |
+| **DR-355 Teacher Member Count** | “reasoning” kaydının “teacher member count” alanı, “reasoning” kaydıyla ilişkili, “teacher” olan “individuals” kayıtlarının sayısı olarak belirlenir. |
+| **DR-356 Count of Stated Facts** | “reasoning” kaydının “count of stated facts” alanı, “attends links stated count” alanı artı “has home links stated count” alanı artı “individuals stated count” alanı artı “is ancestor of links stated count” alanı artı “is classmate of links stated count” alanı artı “is friend of links stated count” alanı artı “is grandparent of links stated count” alanı artı “is parent of links stated count” alanı artı “is sibling of links stated count” alanı artı “is spouse of links stated count” alanı artı “keeps house at links stated count” alanı artı “lives at links stated count” alanı artı “parent home links stated count” alanı artı “plays at links stated count” alanı artı “spouse home links stated count” alanı artı “teaches at links stated count” alanı artı “teaches links stated count” alanı olarak hesaplanır. |
+| **DR-357 Count of Conclusions** | “reasoning” kaydının “count of conclusions” alanı, “attends links conclusion count” alanı artı “has home links conclusion count” alanı artı “individuals conclusion count” alanı artı “is ancestor of links conclusion count” alanı artı “is classmate of links conclusion count” alanı artı “is friend of links conclusion count” alanı artı “is grandparent of links conclusion count” alanı artı “is parent of links conclusion count” alanı artı “is sibling of links conclusion count” alanı artı “is spouse of links conclusion count” alanı artı “keeps house at links conclusion count” alanı artı “lives at links conclusion count” alanı artı “parent home links conclusion count” alanı artı “plays at links conclusion count” alanı artı “spouse home links conclusion count” alanı artı “teaches at links conclusion count” alanı artı “teaches links conclusion count” alanı olarak hesaplanır. |
+| **DR-358 Count of Contradictions** | “reasoning” kaydının “count of contradictions” alanı, “individuals contradiction count” alanı artı “is parent of links contradiction count” alanı olarak hesaplanır. |
+| **DR-359 Count of Violations** | “reasoning” kaydının “count of violations” alanı, 0 olarak hesaplanır. |
+| **DR-360 Is Consistent** | “reasoning” kaydı, “count of contradictions” alanı 0 değerine eşit ve “count of violations” alanı 0 değerine eşit ise “consistent” sayılır. |
+| **DR-361 Name** | “is grandparent of paths” kaydının “name” alanı, “path start label” alanı, ardından “ is grandparent of ”, ardından “path end label” alanı, ardından “ through ”, ardından “middle label” alanı olarak hesaplanır. |
+| **DR-362 Path Start** | “is grandparent of paths” kaydının “path start” alanı, “upper” alanı üzerinden bağlı kaydın “subject” alanından alınır. |
+| **DR-363 Middle** | “is grandparent of paths” kaydının “middle” alanı, “upper” alanı üzerinden bağlı kaydın “object” alanından alınır. |
+| **DR-364 Lower Start** | “is grandparent of paths” kaydının “lower start” alanı, “lower” alanı üzerinden bağlı kaydın “subject” alanından alınır. |
+| **DR-365 Path End** | “is grandparent of paths” kaydının “path end” alanı, “lower” alanı üzerinden bağlı kaydın “object” alanından alınır. |
+| **DR-366 Upper Holds** | “is grandparent of paths” kaydının “upper holds” alanı, “upper” alanı üzerinden bağlı kayıt “parent of holds” ise doğrudur. |
+| **DR-367 Lower Holds** | “is grandparent of paths” kaydının “lower holds” alanı, “lower” alanı üzerinden bağlı kayıt “parent of holds” ise doğrudur. |
+| **DR-368 Meets** | “is grandparent of paths” kaydı, “middle” alanı “lower start” alanı değerine eşit ve “path start” alanı “path end” alanı değerine eşit değil ise “meets” koşulunu sağlamış sayılır. |
+| **DR-369 Chain is on** | “is grandparent of paths” kaydının “chain is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
+| **DR-370 Holds** | “is grandparent of paths” kaydı, “meets” bayrağı etkin, “chain is on” bayrağı etkin, “upper holds” bayrağı etkin ve “lower holds” bayrağı etkin ise “holds” koşulunu sağlamış sayılır. |
+| **DR-371 Is Grandparent of is in** | “is grandparent of paths” kaydının “is grandparent of is in” alanı, “reasoning” alanı üzerinden bağlı kayıt “grandparent of is in” ise doğrudur. |
+| **DR-372 Is Grandparent of Holds** | “is grandparent of paths” kaydı, “holds” bayrağı etkin ve “grandparent of is in” bayrağı etkin ise “grandparent of holds” sayılır. |
+| **DR-373 Path Start Label** | “is grandparent of paths” kaydının “path start label” alanı, “upper” alanı üzerinden bağlı kaydın “subject label” alanından alınır. |
+| **DR-374 Middle Label** | “is grandparent of paths” kaydının “middle label” alanı, “upper” alanı üzerinden bağlı kaydın “object label” alanından alınır. |
+| **DR-375 Path End Label** | “is grandparent of paths” kaydının “path end label” alanı, “lower” alanı üzerinden bağlı kaydın “object label” alanından alınır. |
+| **DR-376 Name** | “spouse home path” kaydının “name” alanı, “path start label” alanı, ardından “ lives at their spouse's home ”, ardından “path end label” alanı, ardından “ through ”, ardından “middle label” alanı olarak hesaplanır. |
+| **DR-377 Path Start** | “spouse home path” kaydının “path start” alanı, “upper” alanı üzerinden bağlı kaydın “subject” alanından alınır. |
+| **DR-378 Middle** | “spouse home path” kaydının “middle” alanı, “upper” alanı üzerinden bağlı kaydın “object” alanından alınır. |
+| **DR-379 Lower Start** | “spouse home path” kaydının “lower start” alanı, “lower” alanı üzerinden bağlı kaydın “subject” alanından alınır. |
+| **DR-380 Path End** | “spouse home path” kaydının “path end” alanı, “lower” alanı üzerinden bağlı kaydın “object” alanından alınır. |
+| **DR-381 Upper Holds** | “spouse home path” kaydının “upper holds” alanı, “upper” alanı üzerinden bağlı kayıt “spouse of holds” ise doğrudur. |
+| **DR-382 Lower Holds** | “spouse home path” kaydının “lower holds” alanı, “lower” alanı üzerinden bağlı kayıt “home holds” sahibi ise doğrudur. |
+| **DR-383 Meets** | “spouse home path” kaydı, “middle” alanı “lower start” alanı değerine eşit ve “path start” alanı “path end” alanı değerine eşit değil ise “meets” koşulunu sağlamış sayılır. |
+| **DR-384 Chain is on** | “spouse home path” kaydının “chain is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
+| **DR-385 Start is Has No Home Stated** | “spouse home path” kaydının “start is has no home stated” alanı, “path start” alanı üzerinden bağlı kayıt “has no home stated” ise doğrudur. |
+| **DR-386 Holds** | “spouse home path” kaydı, “meets” bayrağı etkin, “chain is on” bayrağı etkin, “upper holds” bayrağı etkin, “lower holds” bayrağı etkin ve “start is has no home stated” bayrağı etkin ise “holds” koşulunu sağlamış sayılır. |
+| **DR-387 Spouse Home is in** | “spouse home path” kaydının “spouse home is in” alanı, “reasoning” alanı üzerinden bağlı kayıt “in” ise doğrudur. |
+| **DR-388 Spouse Home Holds** | “spouse home path” kaydı, “holds” bayrağı etkin ve “spouse home is in” bayrağı etkin ise “spouse home holds” olarak işaretlenir. |
+| **DR-389 Keeps House At is in** | “spouse home path” kaydının “keeps house at is in” alanı, “reasoning” alanı üzerinden bağlı kayıt “in” ise doğrudur. |
+| **DR-390 Subproperty is on** | “spouse home path” kaydının “subproperty is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
+| **DR-391 Keeps House At Holds** | “spouse home path” kaydı, “holds” bayrağı etkin, “keeps house at is in” bayrağı etkin, “spouse home is in” bayrağı etkin, “subproperty is on” bayrağı etkin ve “path start” alanı “path end” alanı değerine eşit değil ise “keeps house at holds” koşulunu sağlamış sayılır. |
+| **DR-392 Lives At is in** | “spouse home path” kaydının “lives at is in” alanı, “reasoning” alanı üzerinden bağlı kayıt “in” ise doğrudur. |
+| **DR-393 Lives At Holds** | “spouse home path” kaydı, “holds” bayrağı etkin, “keeps house at is in” bayrağı etkin, “lives at is in” bayrağı etkin, “spouse home is in” bayrağı etkin, “subproperty is on” bayrağı etkin ve “path start” alanı “path end” alanı değerine eşit değil ise “lives at holds” koşulunu sağlamış sayılır. |
+| **DR-394 Path Start Label** | “spouse home path” kaydının “path start label” alanı, “upper” alanı üzerinden bağlı kaydın “subject label” alanından alınır. |
+| **DR-395 Middle Label** | “spouse home path” kaydının “middle label” alanı, “upper” alanı üzerinden bağlı kaydın “object label” alanından alınır. |
+| **DR-396 Path End Label** | “spouse home path” kaydının “path end label” alanı, “lower” alanı üzerinden bağlı kaydın “object label” alanından alınır. |
+| **DR-397 Name** | “parent home path” kaydının “name” alanı, “path start label” alanı, ardından “ lives at a parent's home ”, ardından “path end label” alanı, ardından “ through ”, ardından “middle label” alanı olarak hesaplanır. |
+| **DR-398 Path Start** | “parent home path” kaydının “path start” alanı, “upper” alanı üzerinden bağlı kaydın “object” alanından alınır. |
+| **DR-399 Middle** | “parent home path” kaydının “middle” alanı, “upper” alanı üzerinden bağlı kaydın “subject” alanından alınır. |
+| **DR-400 Lower Start** | “parent home path” kaydının “lower start” alanı, “lower” alanı üzerinden bağlı kaydın “subject” alanından alınır. |
+| **DR-401 Path End** | “parent home path” kaydının “path end” alanı, “lower” alanı üzerinden bağlı kaydın “object” alanından alınır. |
+| **DR-402 Upper Holds** | “parent home path” kaydının “upper holds” alanı, “upper” alanı üzerinden bağlı kayıt “child of holds reversed” ise doğrudur. |
+| **DR-403 Lower Holds** | “parent home path” kaydının “lower holds” alanı, “lower” alanı üzerinden bağlı kayıt “keeps house at holds” olarak işaretli ise doğrudur. |
+| **DR-404 Meets** | “parent home path” kaydı, “middle” alanı “lower start” alanı değerine eşit ve “path start” alanı “path end” alanı değerine eşit değil ise “meets” koşulunu sağlamış sayılır. |
+| **DR-405 Chain is on** | “parent home path” kaydının “chain is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
+| **DR-406 Start is Child At Home** | “parent home path” kaydının “start is child at home” alanı, “path start” alanı üzerinden bağlı kayıt “child at home” ise doğrudur. |
+| **DR-407 Holds** | “parent home path” kaydı, “meets” bayrağı etkin, “chain is on” bayrağı etkin, “upper holds” bayrağı etkin, “lower holds” bayrağı etkin ve “start is child at home” bayrağı etkin ise “holds” koşulunu sağlamış sayılır. |
+| **DR-408 Parent Home is in** | “parent home path” kaydının “parent home is in” alanı, “reasoning” alanı üzerinden bağlı kayıt “in” ise doğrudur. |
+| **DR-409 Parent Home Holds** | “parent home path” kaydı, “holds” bayrağı etkin ve “parent home is in” bayrağı etkin ise “parent home holds” olarak işaretlenir. |
+| **DR-410 Lives At is in** | “parent home path” kaydının “lives at is in” alanı, “reasoning” alanı üzerinden bağlı kayıt “in” ise doğrudur. |
+| **DR-411 Subproperty is on** | “parent home path” kaydının “subproperty is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
+| **DR-412 Lives At Holds** | “parent home path” kaydı, “holds” bayrağı etkin, “lives at is in” bayrağı etkin, “parent home is in” bayrağı etkin, “subproperty is on” bayrağı etkin ve “path start” alanı “path end” alanı değerine eşit değil ise “lives at holds” koşulunu sağlamış sayılır. |
+| **DR-413 Path Start Label** | “parent home path” kaydının “path start label” alanı, “upper” alanı üzerinden bağlı kaydın “object label” alanından alınır. |
+| **DR-414 Middle Label** | “parent home path” kaydının “middle label” alanı, “upper” alanı üzerinden bağlı kaydın “subject label” alanından alınır. |
+| **DR-415 Path End Label** | “parent home path” kaydının “path end label” alanı, “lower” alanı üzerinden bağlı kaydın “object label” alanından alınır. |
+| **DR-416 Name** | “teaches at path” kaydının “name” alanı, “path start label” alanı, ardından “ teaches at ”, ardından “path end label” alanı, ardından “ through ”, ardından “middle label” alanı olarak hesaplanır. |
+| **DR-417 Path Start** | “teaches at path” kaydının “path start” alanı, “upper” alanı üzerinden bağlı kaydın “subject” alanından alınır. |
+| **DR-418 Middle** | “teaches at path” kaydının “middle” alanı, “upper” alanı üzerinden bağlı kaydın “object” alanından alınır. |
+| **DR-419 Lower Start** | “teaches at path” kaydının “lower start” alanı, “lower” alanı üzerinden bağlı kaydın “subject” alanından alınır. |
+| **DR-420 Path End** | “teaches at path” kaydının “path end” alanı, “lower” alanı üzerinden bağlı kaydın “object” alanından alınır. |
+| **DR-421 Upper Holds** | “teaches at path” kaydının “upper holds” alanı, “upper” alanı üzerinden bağlı kayıt “teaches holds” olarak işaretli ise doğrudur. |
+| **DR-422 Lower Holds** | “teaches at path” kaydının “lower holds” alanı, “lower” alanı üzerinden bağlı kayıt “attends holds” olarak işaretli ise doğrudur. |
+| **DR-423 Meets** | “teaches at path” kaydı, “middle” alanı “lower start” alanı değerine eşit ve “path start” alanı “path end” alanı değerine eşit değil ise “meets” koşulunu sağlamış sayılır. |
+| **DR-424 Chain is on** | “teaches at path” kaydının “chain is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
+| **DR-425 Holds** | “teaches at path” kaydı, “meets” bayrağı etkin, “chain is on” bayrağı etkin, “upper holds” bayrağı etkin ve “lower holds” bayrağı etkin ise “holds” koşulunu sağlamış sayılır. |
+| **DR-426 Teaches At is in** | “teaches at path” kaydının “teaches at is in” alanı, “reasoning” alanı üzerinden bağlı kayıt “in” ise doğrudur. |
+| **DR-427 Teaches At Holds** | “teaches at path” kaydı, “holds” bayrağı etkin ve “teaches at is in” bayrağı etkin ise “teaches at holds” koşulunu sağlamış sayılır. |
+| **DR-428 Path Start Label** | “teaches at path” kaydının “path start label” alanı, “upper” alanı üzerinden bağlı kaydın “subject label” alanından alınır. |
+| **DR-429 Middle Label** | “teaches at path” kaydının “middle label” alanı, “upper” alanı üzerinden bağlı kaydın “object label” alanından alınır. |
+| **DR-430 Path End Label** | “teaches at path” kaydının “path end label” alanı, “lower” alanı üzerinden bağlı kaydın “object label” alanından alınır. |
 
 ## 5 Şemaya İzlenebilirlik
 
@@ -1661,8 +1644,11 @@ kural kitabının sakladığı mantığın aynısı, iş okuru için yazılmış
 | **Individuals.EmptyBuildingClassIsIn** | arama | `Lookup(Reasoning.EmptyBuildingClassIsIn via Reasoning)` |
 | **Individuals.IsEmptyBuilding** | formül | `If(And(EmptyBuildingClassIsIn, And(IsBuilding, EmptyBuildingCount = 0)), True())` |
 | **Individuals.HasHomeAsObjectCount** | özet | `Count(HasHomeLinks via Object)` |
+| **Individuals.KeepsHouseAtAsObjectCount** | özet | `Count(KeepsHouseAtLinks via Object)` |
 | **Individuals.LivesAtAsObjectCount** | özet | `Count(LivesAtLinks via Object)` |
-| **Individuals.IsHouseByDomain** | formül | `And(DomainRangeIsOn, Or(HasHomeAsObjectCount > 0, LivesAtAsObjectCount > 0, HouseNumber <> "", OnStreet <> ""))` |
+| **Individuals.ParentHomeAsObjectCount** | özet | `Count(ParentHomeLinks via Object)` |
+| **Individuals.SpouseHomeAsObjectCount** | özet | `Count(SpouseHomeLinks via Object)` |
+| **Individuals.IsHouseByDomain** | formül | `And(DomainRangeIsOn, Or(HasHomeAsObjectCount > 0, KeepsHouseAtAsObjectCount > 0, LivesAtAsObjectCount > 0, ParentHomeAsObjectCount > 0, SpouseHomeAsObjectCount > 0, HouseNumber <> "", OnStreet <> ""))` |
 | **Individuals.HouseClassIsIn** | arama | `Lookup(Reasoning.HouseClassIsIn via Reasoning)` |
 | **Individuals.IsHouse** | formül | `If(And(HouseClassIsIn, Or(IsStatedHouse, IsHouseByDomain)), True())` |
 | **Individuals.JugglesClassIsIn** | arama | `Lookup(Reasoning.JugglesClassIsIn via Reasoning)` |
@@ -1729,9 +1715,11 @@ kural kitabının sakladığı mantığın aynısı, iş okuru için yazılmış
 | **HasHomeLinks.Name** | formül | `Concat(SubjectLabel, " has home ", ObjectLabel)` |
 | **HasHomeLinks.HasHomeIsIn** | arama | `Lookup(Reasoning.HasHomeIsIn via Reasoning)` |
 | **HasHomeLinks.HasHomeHolds** | formül | `If(And(IsStated, HasHomeIsIn), True())` |
-| **HasHomeLinks.LivesAtIsIn** | arama | `Lookup(Reasoning.LivesAtIsIn via Reasoning)` |
+| **HasHomeLinks.KeepsHouseAtIsIn** | arama | `Lookup(Reasoning.KeepsHouseAtIsIn via Reasoning)` |
 | **HasHomeLinks.SubpropertyIsOn** | arama | `Lookup(Reasoning.SubpropertyIsOn via Reasoning)` |
-| **HasHomeLinks.LivesAtHolds** | formül | `If(And(IsStated, HasHomeIsIn, LivesAtIsIn, SubpropertyIsOn, Subject <> Object), True())` |
+| **HasHomeLinks.KeepsHouseAtHolds** | formül | `If(And(IsStated, HasHomeIsIn, KeepsHouseAtIsIn, SubpropertyIsOn, Subject <> Object), True())` |
+| **HasHomeLinks.LivesAtIsIn** | arama | `Lookup(Reasoning.LivesAtIsIn via Reasoning)` |
+| **HasHomeLinks.LivesAtHolds** | formül | `If(And(IsStated, HasHomeIsIn, KeepsHouseAtIsIn, LivesAtIsIn, SubpropertyIsOn, Subject <> Object), True())` |
 | **HasHomeLinks.HasHomeIsConcluded** | formül | `If(And(HasHomeHolds, Not(IsStated)), True())` |
 | **HasHomeLinks.SubjectLabel** | arama | `Lookup(Individuals.Name via Subject)` |
 | **HasHomeLinks.ObjectLabel** | arama | `Lookup(Individuals.Name via Object)` |
@@ -1751,6 +1739,36 @@ kural kitabının sakladığı mantığın aynısı, iş okuru için yazılmış
 | **IsSpouseOfLinks.IsSpouseOfIsStatedAndIn** | formül | `And(IsStated, IsSpouseOfIsIn)` |
 | **IsSpouseOfLinks.ConclusionCount** | formül | `If(IsSpouseOfIsConcluded, 1, 0)` |
 | **IsSpouseOfLinks.StatedCount** | formül | `If(IsSpouseOfIsStatedAndIn, 1, 0)` |
+| **ParentHomeLinks.Name** | formül | `Concat(SubjectLabel, " lives at a parent's home ", ObjectLabel)` |
+| **ParentHomeLinks.ParentHomeIsIn** | arama | `Lookup(Reasoning.ParentHomeIsIn via Reasoning)` |
+| **ParentHomeLinks.ParentHomeStatedHere** | formül | `If(And(IsStated, ParentHomeIsIn), True())` |
+| **ParentHomeLinks.ParentHomeFromParentHomePathsCount** | özet | `Count(ParentHomePaths via PathStart)` |
+| **ParentHomeLinks.ParentHomeHolds** | formül | `If(Or(ParentHomeStatedHere, ParentHomeFromParentHomePathsCount > 0), True())` |
+| **ParentHomeLinks.LivesAtIsIn** | arama | `Lookup(Reasoning.LivesAtIsIn via Reasoning)` |
+| **ParentHomeLinks.SubpropertyIsOn** | arama | `Lookup(Reasoning.SubpropertyIsOn via Reasoning)` |
+| **ParentHomeLinks.LivesAtHolds** | formül | `If(And(IsStated, LivesAtIsIn, ParentHomeIsIn, SubpropertyIsOn, Subject <> Object), True())` |
+| **ParentHomeLinks.ParentHomeIsConcluded** | formül | `If(And(ParentHomeHolds, Not(IsStated)), True())` |
+| **ParentHomeLinks.SubjectLabel** | arama | `Lookup(Individuals.Name via Subject)` |
+| **ParentHomeLinks.ObjectLabel** | arama | `Lookup(Individuals.Name via Object)` |
+| **ParentHomeLinks.ParentHomeIsStatedAndIn** | formül | `And(IsStated, ParentHomeIsIn)` |
+| **ParentHomeLinks.ConclusionCount** | formül | `If(ParentHomeIsConcluded, 1, 0)` |
+| **ParentHomeLinks.StatedCount** | formül | `If(ParentHomeIsStatedAndIn, 1, 0)` |
+| **SpouseHomeLinks.Name** | formül | `Concat(SubjectLabel, " lives at their spouse's home ", ObjectLabel)` |
+| **SpouseHomeLinks.SpouseHomeIsIn** | arama | `Lookup(Reasoning.SpouseHomeIsIn via Reasoning)` |
+| **SpouseHomeLinks.SpouseHomeStatedHere** | formül | `If(And(IsStated, SpouseHomeIsIn), True())` |
+| **SpouseHomeLinks.SpouseHomeFromSpouseHomePathsCount** | özet | `Count(SpouseHomePaths via PathStart)` |
+| **SpouseHomeLinks.SpouseHomeHolds** | formül | `If(Or(SpouseHomeStatedHere, SpouseHomeFromSpouseHomePathsCount > 0), True())` |
+| **SpouseHomeLinks.KeepsHouseAtIsIn** | arama | `Lookup(Reasoning.KeepsHouseAtIsIn via Reasoning)` |
+| **SpouseHomeLinks.SubpropertyIsOn** | arama | `Lookup(Reasoning.SubpropertyIsOn via Reasoning)` |
+| **SpouseHomeLinks.KeepsHouseAtHolds** | formül | `If(And(IsStated, KeepsHouseAtIsIn, SpouseHomeIsIn, SubpropertyIsOn, Subject <> Object), True())` |
+| **SpouseHomeLinks.LivesAtIsIn** | arama | `Lookup(Reasoning.LivesAtIsIn via Reasoning)` |
+| **SpouseHomeLinks.LivesAtHolds** | formül | `If(And(IsStated, KeepsHouseAtIsIn, LivesAtIsIn, SpouseHomeIsIn, SubpropertyIsOn, Subject <> Object), True())` |
+| **SpouseHomeLinks.SpouseHomeIsConcluded** | formül | `If(And(SpouseHomeHolds, Not(IsStated)), True())` |
+| **SpouseHomeLinks.SubjectLabel** | arama | `Lookup(Individuals.Name via Subject)` |
+| **SpouseHomeLinks.ObjectLabel** | arama | `Lookup(Individuals.Name via Object)` |
+| **SpouseHomeLinks.SpouseHomeIsStatedAndIn** | formül | `And(IsStated, SpouseHomeIsIn)` |
+| **SpouseHomeLinks.ConclusionCount** | formül | `If(SpouseHomeIsConcluded, 1, 0)` |
+| **SpouseHomeLinks.StatedCount** | formül | `If(SpouseHomeIsStatedAndIn, 1, 0)` |
 | **AttendsLinks.Name** | formül | `Concat(SubjectLabel, " attends ", ObjectLabel)` |
 | **AttendsLinks.AttendsIsIn** | arama | `Lookup(Reasoning.AttendsIsIn via Reasoning)` |
 | **AttendsLinks.AttendsHolds** | formül | `If(And(IsStated, AttendsIsIn), True())` |
@@ -1776,46 +1794,22 @@ kural kitabının sakladığı mantığın aynısı, iş okuru için yazılmış
 | **IsAncestorOfLinks.IsAncestorOfIsStatedAndIn** | formül | `And(IsStated, IsAncestorOfIsIn)` |
 | **IsAncestorOfLinks.ConclusionCount** | formül | `If(IsAncestorOfIsConcluded, 1, 0)` |
 | **IsAncestorOfLinks.StatedCount** | formül | `If(IsAncestorOfIsStatedAndIn, 1, 0)` |
-| **LivesAtLinks.Name** | formül | `Concat(SubjectLabel, " lives at ", ObjectLabel)` |
-| **LivesAtLinks.LivesAtIsIn** | arama | `Lookup(Reasoning.LivesAtIsIn via Reasoning)` |
-| **LivesAtLinks.LivesAtStatedHere** | formül | `If(And(IsStated, LivesAtIsIn), True())` |
-| **LivesAtLinks.LivesAtFromHasHomeLinksCount** | özet | `Count(HasHomeLinks via Subject)` |
-| **LivesAtLinks.LivesAtFromLivesAtPathsCount** | özet | `Count(LivesAtPaths via PathStart)` |
-| **LivesAtLinks.LivesAtHolds** | formül | `If(Or(LivesAtStatedHere, LivesAtFromHasHomeLinksCount > 0, LivesAtFromLivesAtPathsCount > 0), True())` |
-| **LivesAtLinks.LivesAtIsConcluded** | formül | `If(And(LivesAtHolds, Not(IsStated)), True())` |
-| **LivesAtLinks.SubjectLabel** | arama | `Lookup(Individuals.Name via Subject)` |
-| **LivesAtLinks.ObjectLabel** | arama | `Lookup(Individuals.Name via Object)` |
-| **LivesAtLinks.LivesAtIsStatedAndIn** | formül | `And(IsStated, LivesAtIsIn)` |
-| **LivesAtLinks.ConclusionCount** | formül | `If(LivesAtIsConcluded, 1, 0)` |
-| **LivesAtLinks.StatedCount** | formül | `If(LivesAtIsStatedAndIn, 1, 0)` |
-| **ParentHomeLinks.Name** | formül | `Concat(SubjectLabel, " makes their home with their parent ", ObjectLabel)` |
-| **ParentHomeLinks.ParentHomeIsIn** | arama | `Lookup(Reasoning.ParentHomeIsIn via Reasoning)` |
-| **ParentHomeLinks.ParentHomeStatedHere** | formül | `If(And(IsStated, ParentHomeIsIn), True())` |
-| **ParentHomeLinks.ParentHomeFromParentHomePathsCount** | özet | `Count(ParentHomePaths via PathStart)` |
-| **ParentHomeLinks.ParentHomeHolds** | formül | `If(Or(ParentHomeStatedHere, ParentHomeFromParentHomePathsCount > 0), True())` |
-| **ParentHomeLinks.HomeWithIsIn** | arama | `Lookup(Reasoning.HomeWithIsIn via Reasoning)` |
-| **ParentHomeLinks.SubpropertyIsOn** | arama | `Lookup(Reasoning.SubpropertyIsOn via Reasoning)` |
-| **ParentHomeLinks.HomeWithHolds** | formül | `If(And(IsStated, HomeWithIsIn, ParentHomeIsIn, SubpropertyIsOn, Subject <> Object), True())` |
-| **ParentHomeLinks.ParentHomeIsConcluded** | formül | `If(And(ParentHomeHolds, Not(IsStated)), True())` |
-| **ParentHomeLinks.SubjectLabel** | arama | `Lookup(Individuals.Name via Subject)` |
-| **ParentHomeLinks.ObjectLabel** | arama | `Lookup(Individuals.Name via Object)` |
-| **ParentHomeLinks.ParentHomeIsStatedAndIn** | formül | `And(IsStated, ParentHomeIsIn)` |
-| **ParentHomeLinks.ConclusionCount** | formül | `If(ParentHomeIsConcluded, 1, 0)` |
-| **ParentHomeLinks.StatedCount** | formül | `If(ParentHomeIsStatedAndIn, 1, 0)` |
-| **SpouseHomeLinks.Name** | formül | `Concat(SubjectLabel, " makes their home with their spouse ", ObjectLabel)` |
-| **SpouseHomeLinks.SpouseHomeIsIn** | arama | `Lookup(Reasoning.SpouseHomeIsIn via Reasoning)` |
-| **SpouseHomeLinks.SpouseHomeStatedHere** | formül | `If(And(IsStated, SpouseHomeIsIn), True())` |
-| **SpouseHomeLinks.SpouseHomeFromSpouseHomePathsCount** | özet | `Count(SpouseHomePaths via PathStart)` |
-| **SpouseHomeLinks.SpouseHomeHolds** | formül | `If(Or(SpouseHomeStatedHere, SpouseHomeFromSpouseHomePathsCount > 0), True())` |
-| **SpouseHomeLinks.HomeWithIsIn** | arama | `Lookup(Reasoning.HomeWithIsIn via Reasoning)` |
-| **SpouseHomeLinks.SubpropertyIsOn** | arama | `Lookup(Reasoning.SubpropertyIsOn via Reasoning)` |
-| **SpouseHomeLinks.HomeWithHolds** | formül | `If(And(IsStated, HomeWithIsIn, SpouseHomeIsIn, SubpropertyIsOn, Subject <> Object), True())` |
-| **SpouseHomeLinks.SpouseHomeIsConcluded** | formül | `If(And(SpouseHomeHolds, Not(IsStated)), True())` |
-| **SpouseHomeLinks.SubjectLabel** | arama | `Lookup(Individuals.Name via Subject)` |
-| **SpouseHomeLinks.ObjectLabel** | arama | `Lookup(Individuals.Name via Object)` |
-| **SpouseHomeLinks.SpouseHomeIsStatedAndIn** | formül | `And(IsStated, SpouseHomeIsIn)` |
-| **SpouseHomeLinks.ConclusionCount** | formül | `If(SpouseHomeIsConcluded, 1, 0)` |
-| **SpouseHomeLinks.StatedCount** | formül | `If(SpouseHomeIsStatedAndIn, 1, 0)` |
+| **KeepsHouseAtLinks.Name** | formül | `Concat(SubjectLabel, " keeps house at ", ObjectLabel)` |
+| **KeepsHouseAtLinks.KeepsHouseAtIsIn** | arama | `Lookup(Reasoning.KeepsHouseAtIsIn via Reasoning)` |
+| **KeepsHouseAtLinks.KeepsHouseAtStatedHere** | formül | `If(And(IsStated, KeepsHouseAtIsIn), True())` |
+| **KeepsHouseAtLinks.KeepsHouseAtFromHasHomeLinksCount** | özet | `Count(HasHomeLinks via Subject)` |
+| **KeepsHouseAtLinks.KeepsHouseAtFromSpouseHomeLinksCount** | özet | `Count(SpouseHomeLinks via Subject)` |
+| **KeepsHouseAtLinks.KeepsHouseAtFromSpouseHomePathsCount** | özet | `Count(SpouseHomePaths via PathStart)` |
+| **KeepsHouseAtLinks.KeepsHouseAtHolds** | formül | `If(Or(KeepsHouseAtStatedHere, KeepsHouseAtFromHasHomeLinksCount > 0, KeepsHouseAtFromSpouseHomeLinksCount > 0, KeepsHouseAtFromSpouseHomePathsCount > 0), True())` |
+| **KeepsHouseAtLinks.LivesAtIsIn** | arama | `Lookup(Reasoning.LivesAtIsIn via Reasoning)` |
+| **KeepsHouseAtLinks.SubpropertyIsOn** | arama | `Lookup(Reasoning.SubpropertyIsOn via Reasoning)` |
+| **KeepsHouseAtLinks.LivesAtHolds** | formül | `If(And(IsStated, KeepsHouseAtIsIn, LivesAtIsIn, SubpropertyIsOn, Subject <> Object), True())` |
+| **KeepsHouseAtLinks.KeepsHouseAtIsConcluded** | formül | `If(And(KeepsHouseAtHolds, Not(IsStated)), True())` |
+| **KeepsHouseAtLinks.SubjectLabel** | arama | `Lookup(Individuals.Name via Subject)` |
+| **KeepsHouseAtLinks.ObjectLabel** | arama | `Lookup(Individuals.Name via Object)` |
+| **KeepsHouseAtLinks.KeepsHouseAtIsStatedAndIn** | formül | `And(IsStated, KeepsHouseAtIsIn)` |
+| **KeepsHouseAtLinks.ConclusionCount** | formül | `If(KeepsHouseAtIsConcluded, 1, 0)` |
+| **KeepsHouseAtLinks.StatedCount** | formül | `If(KeepsHouseAtIsStatedAndIn, 1, 0)` |
 | **IsGrandparentOfLinks.Name** | formül | `Concat(SubjectLabel, " is grandparent of ", ObjectLabel)` |
 | **IsGrandparentOfLinks.IsGrandparentOfIsIn** | arama | `Lookup(Reasoning.IsGrandparentOfIsIn via Reasoning)` |
 | **IsGrandparentOfLinks.IsGrandparentOfStatedHere** | formül | `If(And(IsStated, IsGrandparentOfIsIn), True())` |
@@ -1840,6 +1834,22 @@ kural kitabının sakladığı mantığın aynısı, iş okuru için yazılmış
 | **IsSiblingOfLinks.IsSiblingOfIsStatedAndIn** | formül | `And(IsStated, IsSiblingOfIsIn)` |
 | **IsSiblingOfLinks.ConclusionCount** | formül | `If(IsSiblingOfIsConcluded, 1, 0)` |
 | **IsSiblingOfLinks.StatedCount** | formül | `If(IsSiblingOfIsStatedAndIn, 1, 0)` |
+| **LivesAtLinks.Name** | formül | `Concat(SubjectLabel, " lives at ", ObjectLabel)` |
+| **LivesAtLinks.LivesAtIsIn** | arama | `Lookup(Reasoning.LivesAtIsIn via Reasoning)` |
+| **LivesAtLinks.LivesAtStatedHere** | formül | `If(And(IsStated, LivesAtIsIn), True())` |
+| **LivesAtLinks.LivesAtFromHasHomeLinksCount** | özet | `Count(HasHomeLinks via Subject)` |
+| **LivesAtLinks.LivesAtFromKeepsHouseAtLinksCount** | özet | `Count(KeepsHouseAtLinks via Subject)` |
+| **LivesAtLinks.LivesAtFromParentHomeLinksCount** | özet | `Count(ParentHomeLinks via Subject)` |
+| **LivesAtLinks.LivesAtFromParentHomePathsCount** | özet | `Count(ParentHomePaths via PathStart)` |
+| **LivesAtLinks.LivesAtFromSpouseHomeLinksCount** | özet | `Count(SpouseHomeLinks via Subject)` |
+| **LivesAtLinks.LivesAtFromSpouseHomePathsCount** | özet | `Count(SpouseHomePaths via PathStart)` |
+| **LivesAtLinks.LivesAtHolds** | formül | `If(Or(LivesAtStatedHere, LivesAtFromHasHomeLinksCount > 0, LivesAtFromKeepsHouseAtLinksCount > 0, LivesAtFromParentHomeLinksCount > 0, LivesAtFromParentHomePathsCount > 0, LivesAtFromSpouseHomeLinksCount > 0, LivesAtFromSpouseHomePathsCount > 0), True())` |
+| **LivesAtLinks.LivesAtIsConcluded** | formül | `If(And(LivesAtHolds, Not(IsStated)), True())` |
+| **LivesAtLinks.SubjectLabel** | arama | `Lookup(Individuals.Name via Subject)` |
+| **LivesAtLinks.ObjectLabel** | arama | `Lookup(Individuals.Name via Object)` |
+| **LivesAtLinks.LivesAtIsStatedAndIn** | formül | `And(IsStated, LivesAtIsIn)` |
+| **LivesAtLinks.ConclusionCount** | formül | `If(LivesAtIsConcluded, 1, 0)` |
+| **LivesAtLinks.StatedCount** | formül | `If(LivesAtIsStatedAndIn, 1, 0)` |
 | **TeachesAtLinks.Name** | formül | `Concat(SubjectLabel, " teaches at ", ObjectLabel)` |
 | **TeachesAtLinks.TeachesAtIsIn** | arama | `Lookup(Reasoning.TeachesAtIsIn via Reasoning)` |
 | **TeachesAtLinks.TeachesAtStatedHere** | formül | `If(And(IsStated, TeachesAtIsIn), True())` |
@@ -1851,23 +1861,6 @@ kural kitabının sakladığı mantığın aynısı, iş okuru için yazılmış
 | **TeachesAtLinks.TeachesAtIsStatedAndIn** | formül | `And(IsStated, TeachesAtIsIn)` |
 | **TeachesAtLinks.ConclusionCount** | formül | `If(TeachesAtIsConcluded, 1, 0)` |
 | **TeachesAtLinks.StatedCount** | formül | `If(TeachesAtIsStatedAndIn, 1, 0)` |
-| **HomeWithLinks.Name** | formül | `Concat(SubjectLabel, " makes their home with ", ObjectLabel)` |
-| **HomeWithLinks.HomeWithIsIn** | arama | `Lookup(Reasoning.HomeWithIsIn via Reasoning)` |
-| **HomeWithLinks.HomeWithStatedHere** | formül | `If(And(IsStated, HomeWithIsIn), True())` |
-| **HomeWithLinks.HomeWithFromParentHomeLinksCount** | özet | `Count(ParentHomeLinks via Subject)` |
-| **HomeWithLinks.HomeWithFromParentHomePathsCount** | özet | `Count(ParentHomePaths via PathStart)` |
-| **HomeWithLinks.HomeWithFromSpouseHomeLinksCount** | özet | `Count(SpouseHomeLinks via Subject)` |
-| **HomeWithLinks.HomeWithFromSpouseHomePathsCount** | özet | `Count(SpouseHomePaths via PathStart)` |
-| **HomeWithLinks.HoldsDirectly** | formül | `If(Or(HomeWithStatedHere, HomeWithFromParentHomeLinksCount > 0, HomeWithFromParentHomePathsCount > 0, HomeWithFromSpouseHomeLinksCount > 0, HomeWithFromSpouseHomePathsCount > 0), True())` |
-| **HomeWithLinks.HomeWithReachCount** | özet | `Count(vw_home_with_links_closure_where_holds_directly via FromId)` |
-| **HomeWithLinks.TransitiveIsOn** | arama | `Lookup(Reasoning.TransitiveIsOn via Reasoning)` |
-| **HomeWithLinks.HomeWithHolds** | formül | `If(Or(HoldsDirectly, And(TransitiveIsOn, HomeWithReachCount > 0)), True())` |
-| **HomeWithLinks.HomeWithIsConcluded** | formül | `If(And(HomeWithHolds, Not(IsStated)), True())` |
-| **HomeWithLinks.SubjectLabel** | arama | `Lookup(Individuals.Name via Subject)` |
-| **HomeWithLinks.ObjectLabel** | arama | `Lookup(Individuals.Name via Object)` |
-| **HomeWithLinks.HomeWithIsStatedAndIn** | formül | `And(IsStated, HomeWithIsIn)` |
-| **HomeWithLinks.ConclusionCount** | formül | `If(HomeWithIsConcluded, 1, 0)` |
-| **HomeWithLinks.StatedCount** | formül | `If(HomeWithIsStatedAndIn, 1, 0)` |
 | **IsClassmateOfLinks.Name** | formül | `Concat(SubjectLabel, " is classmate of ", ObjectLabel)` |
 | **IsClassmateOfLinks.IsClassmateOfIsIn** | arama | `Lookup(Reasoning.IsClassmateOfIsIn via Reasoning)` |
 | **IsClassmateOfLinks.IsClassmateOfStatedHere** | formül | `If(And(IsStated, IsClassmateOfIsIn), True())` |
@@ -1904,8 +1897,6 @@ kural kitabının sakladığı mantığın aynısı, iş okuru için yazılmış
 | **Reasoning.AttendsLinksStatedCount** | özet | `Sum(AttendsLinks.StatedCount via Reasoning)` |
 | **Reasoning.HasHomeLinksConclusionCount** | özet | `Sum(HasHomeLinks.ConclusionCount via Reasoning)` |
 | **Reasoning.HasHomeLinksStatedCount** | özet | `Sum(HasHomeLinks.StatedCount via Reasoning)` |
-| **Reasoning.HomeWithLinksConclusionCount** | özet | `Sum(HomeWithLinks.ConclusionCount via Reasoning)` |
-| **Reasoning.HomeWithLinksStatedCount** | özet | `Sum(HomeWithLinks.StatedCount via Reasoning)` |
 | **Reasoning.IndividualsConclusionCount** | özet | `Sum(Individuals.ConclusionCount via Reasoning)` |
 | **Reasoning.IndividualsContradictionCount** | özet | `Sum(Individuals.ContradictionCount via Reasoning)` |
 | **Reasoning.IndividualsStatedCount** | özet | `Sum(Individuals.StatedCount via Reasoning)` |
@@ -1924,6 +1915,8 @@ kural kitabının sakladığı mantığın aynısı, iş okuru için yazılmış
 | **Reasoning.IsSiblingOfLinksStatedCount** | özet | `Sum(IsSiblingOfLinks.StatedCount via Reasoning)` |
 | **Reasoning.IsSpouseOfLinksConclusionCount** | özet | `Sum(IsSpouseOfLinks.ConclusionCount via Reasoning)` |
 | **Reasoning.IsSpouseOfLinksStatedCount** | özet | `Sum(IsSpouseOfLinks.StatedCount via Reasoning)` |
+| **Reasoning.KeepsHouseAtLinksConclusionCount** | özet | `Sum(KeepsHouseAtLinks.ConclusionCount via Reasoning)` |
+| **Reasoning.KeepsHouseAtLinksStatedCount** | özet | `Sum(KeepsHouseAtLinks.StatedCount via Reasoning)` |
 | **Reasoning.LivesAtLinksConclusionCount** | özet | `Sum(LivesAtLinks.ConclusionCount via Reasoning)` |
 | **Reasoning.LivesAtLinksStatedCount** | özet | `Sum(LivesAtLinks.StatedCount via Reasoning)` |
 | **Reasoning.ParentHomeLinksConclusionCount** | özet | `Sum(ParentHomeLinks.ConclusionCount via Reasoning)` |
@@ -1950,41 +1943,11 @@ kural kitabının sakladığı mantığın aynısı, iş okuru için yazılmış
 | **Reasoning.SchoolMemberCount** | özet | `Count(Individuals via Reasoning)` |
 | **Reasoning.StudentMemberCount** | özet | `Count(Individuals via Reasoning)` |
 | **Reasoning.TeacherMemberCount** | özet | `Count(Individuals via Reasoning)` |
-| **Reasoning.CountOfStatedFacts** | formül | `AttendsLinksStatedCount + HasHomeLinksStatedCount + HomeWithLinksStatedCount + IndividualsStatedCount + IsAncestorOfLinksStatedCount + IsClassmateOfLinksStatedCount + IsFriendOfLinksStatedCount + IsGrandparentOfLinksStatedCount + IsParentOfLinksStatedCount + IsSiblingOfLinksStatedCount + IsSpouseOfLinksStatedCount + LivesAtLinksStatedCount + ParentHomeLinksStatedCount + PlaysAtLinksStatedCount + SpouseHomeLinksStatedCount + TeachesAtLinksStatedCount + TeachesLinksStatedCount` |
-| **Reasoning.CountOfConclusions** | formül | `AttendsLinksConclusionCount + HasHomeLinksConclusionCount + HomeWithLinksConclusionCount + IndividualsConclusionCount + IsAncestorOfLinksConclusionCount + IsClassmateOfLinksConclusionCount + IsFriendOfLinksConclusionCount + IsGrandparentOfLinksConclusionCount + IsParentOfLinksConclusionCount + IsSiblingOfLinksConclusionCount + IsSpouseOfLinksConclusionCount + LivesAtLinksConclusionCount + ParentHomeLinksConclusionCount + PlaysAtLinksConclusionCount + SpouseHomeLinksConclusionCount + TeachesAtLinksConclusionCount + TeachesLinksConclusionCount` |
+| **Reasoning.CountOfStatedFacts** | formül | `AttendsLinksStatedCount + HasHomeLinksStatedCount + IndividualsStatedCount + IsAncestorOfLinksStatedCount + IsClassmateOfLinksStatedCount + IsFriendOfLinksStatedCount + IsGrandparentOfLinksStatedCount + IsParentOfLinksStatedCount + IsSiblingOfLinksStatedCount + IsSpouseOfLinksStatedCount + KeepsHouseAtLinksStatedCount + LivesAtLinksStatedCount + ParentHomeLinksStatedCount + PlaysAtLinksStatedCount + SpouseHomeLinksStatedCount + TeachesAtLinksStatedCount + TeachesLinksStatedCount` |
+| **Reasoning.CountOfConclusions** | formül | `AttendsLinksConclusionCount + HasHomeLinksConclusionCount + IndividualsConclusionCount + IsAncestorOfLinksConclusionCount + IsClassmateOfLinksConclusionCount + IsFriendOfLinksConclusionCount + IsGrandparentOfLinksConclusionCount + IsParentOfLinksConclusionCount + IsSiblingOfLinksConclusionCount + IsSpouseOfLinksConclusionCount + KeepsHouseAtLinksConclusionCount + LivesAtLinksConclusionCount + ParentHomeLinksConclusionCount + PlaysAtLinksConclusionCount + SpouseHomeLinksConclusionCount + TeachesAtLinksConclusionCount + TeachesLinksConclusionCount` |
 | **Reasoning.CountOfContradictions** | formül | `IndividualsContradictionCount + IsParentOfLinksContradictionCount` |
 | **Reasoning.CountOfViolations** | formül | `0` |
 | **Reasoning.IsConsistent** | formül | `And(CountOfContradictions = 0, CountOfViolations = 0)` |
-| **SpouseHomePaths.Name** | formül | `Concat(PathStartLabel, " makes their home with their spouse ", PathEndLabel)` |
-| **SpouseHomePaths.PathStart** | arama | `Lookup(IsSpouseOfLinks.Subject via Upper)` |
-| **SpouseHomePaths.PathEnd** | arama | `Lookup(IsSpouseOfLinks.Object via Upper)` |
-| **SpouseHomePaths.UpperHolds** | arama | `Lookup(IsSpouseOfLinks.IsSpouseOfHolds via Upper)` |
-| **SpouseHomePaths.Meets** | formül | `PathStart <> PathEnd` |
-| **SpouseHomePaths.ChainIsOn** | arama | `Lookup(Reasoning.ChainIsOn via Reasoning)` |
-| **SpouseHomePaths.StartIsHasNoHomeStated** | arama | `Lookup(Individuals.IsHasNoHomeStated via PathStart)` |
-| **SpouseHomePaths.Holds** | formül | `If(And(Meets, ChainIsOn, UpperHolds, StartIsHasNoHomeStated), True())` |
-| **SpouseHomePaths.SpouseHomeIsIn** | arama | `Lookup(Reasoning.SpouseHomeIsIn via Reasoning)` |
-| **SpouseHomePaths.SpouseHomeHolds** | formül | `If(And(Holds, SpouseHomeIsIn), True())` |
-| **SpouseHomePaths.HomeWithIsIn** | arama | `Lookup(Reasoning.HomeWithIsIn via Reasoning)` |
-| **SpouseHomePaths.SubpropertyIsOn** | arama | `Lookup(Reasoning.SubpropertyIsOn via Reasoning)` |
-| **SpouseHomePaths.HomeWithHolds** | formül | `If(And(Holds, HomeWithIsIn, SpouseHomeIsIn, SubpropertyIsOn, PathStart <> PathEnd), True())` |
-| **SpouseHomePaths.PathStartLabel** | arama | `Lookup(IsSpouseOfLinks.SubjectLabel via Upper)` |
-| **SpouseHomePaths.PathEndLabel** | arama | `Lookup(IsSpouseOfLinks.ObjectLabel via Upper)` |
-| **ParentHomePaths.Name** | formül | `Concat(PathStartLabel, " makes their home with their parent ", PathEndLabel)` |
-| **ParentHomePaths.PathStart** | arama | `Lookup(IsParentOfLinks.Object via Upper)` |
-| **ParentHomePaths.PathEnd** | arama | `Lookup(IsParentOfLinks.Subject via Upper)` |
-| **ParentHomePaths.UpperHolds** | arama | `Lookup(IsParentOfLinks.IsChildOfHoldsReversed via Upper)` |
-| **ParentHomePaths.Meets** | formül | `PathStart <> PathEnd` |
-| **ParentHomePaths.ChainIsOn** | arama | `Lookup(Reasoning.ChainIsOn via Reasoning)` |
-| **ParentHomePaths.StartIsChildAtHome** | arama | `Lookup(Individuals.IsChildAtHome via PathStart)` |
-| **ParentHomePaths.Holds** | formül | `If(And(Meets, ChainIsOn, UpperHolds, StartIsChildAtHome), True())` |
-| **ParentHomePaths.ParentHomeIsIn** | arama | `Lookup(Reasoning.ParentHomeIsIn via Reasoning)` |
-| **ParentHomePaths.ParentHomeHolds** | formül | `If(And(Holds, ParentHomeIsIn), True())` |
-| **ParentHomePaths.HomeWithIsIn** | arama | `Lookup(Reasoning.HomeWithIsIn via Reasoning)` |
-| **ParentHomePaths.SubpropertyIsOn** | arama | `Lookup(Reasoning.SubpropertyIsOn via Reasoning)` |
-| **ParentHomePaths.HomeWithHolds** | formül | `If(And(Holds, HomeWithIsIn, ParentHomeIsIn, SubpropertyIsOn, PathStart <> PathEnd), True())` |
-| **ParentHomePaths.PathStartLabel** | arama | `Lookup(IsParentOfLinks.ObjectLabel via Upper)` |
-| **ParentHomePaths.PathEndLabel** | arama | `Lookup(IsParentOfLinks.SubjectLabel via Upper)` |
 | **IsGrandparentOfPaths.Name** | formül | `Concat(PathStartLabel, " is grandparent of ", PathEndLabel, " through ", MiddleLabel)` |
 | **IsGrandparentOfPaths.PathStart** | arama | `Lookup(IsParentOfLinks.Subject via Upper)` |
 | **IsGrandparentOfPaths.Middle** | arama | `Lookup(IsParentOfLinks.Object via Upper)` |
@@ -2000,21 +1963,46 @@ kural kitabının sakladığı mantığın aynısı, iş okuru için yazılmış
 | **IsGrandparentOfPaths.PathStartLabel** | arama | `Lookup(IsParentOfLinks.SubjectLabel via Upper)` |
 | **IsGrandparentOfPaths.MiddleLabel** | arama | `Lookup(IsParentOfLinks.ObjectLabel via Upper)` |
 | **IsGrandparentOfPaths.PathEndLabel** | arama | `Lookup(IsParentOfLinks.ObjectLabel via Lower)` |
-| **LivesAtPaths.Name** | formül | `Concat(PathStartLabel, " lives at ", PathEndLabel, " through ", MiddleLabel)` |
-| **LivesAtPaths.PathStart** | arama | `Lookup(HomeWithLinks.Subject via Upper)` |
-| **LivesAtPaths.Middle** | arama | `Lookup(HomeWithLinks.Object via Upper)` |
-| **LivesAtPaths.LowerStart** | arama | `Lookup(HasHomeLinks.Subject via Lower)` |
-| **LivesAtPaths.PathEnd** | arama | `Lookup(HasHomeLinks.Object via Lower)` |
-| **LivesAtPaths.UpperHolds** | arama | `Lookup(HomeWithLinks.HomeWithHolds via Upper)` |
-| **LivesAtPaths.LowerHolds** | arama | `Lookup(HasHomeLinks.HasHomeHolds via Lower)` |
-| **LivesAtPaths.Meets** | formül | `And(Middle = LowerStart, PathStart <> PathEnd)` |
-| **LivesAtPaths.ChainIsOn** | arama | `Lookup(Reasoning.ChainIsOn via Reasoning)` |
-| **LivesAtPaths.Holds** | formül | `If(And(Meets, ChainIsOn, UpperHolds, LowerHolds), True())` |
-| **LivesAtPaths.LivesAtIsIn** | arama | `Lookup(Reasoning.LivesAtIsIn via Reasoning)` |
-| **LivesAtPaths.LivesAtHolds** | formül | `If(And(Holds, LivesAtIsIn), True())` |
-| **LivesAtPaths.PathStartLabel** | arama | `Lookup(HomeWithLinks.SubjectLabel via Upper)` |
-| **LivesAtPaths.MiddleLabel** | arama | `Lookup(HomeWithLinks.ObjectLabel via Upper)` |
-| **LivesAtPaths.PathEndLabel** | arama | `Lookup(HasHomeLinks.ObjectLabel via Lower)` |
+| **SpouseHomePaths.Name** | formül | `Concat(PathStartLabel, " lives at their spouse's home ", PathEndLabel, " through ", MiddleLabel)` |
+| **SpouseHomePaths.PathStart** | arama | `Lookup(IsSpouseOfLinks.Subject via Upper)` |
+| **SpouseHomePaths.Middle** | arama | `Lookup(IsSpouseOfLinks.Object via Upper)` |
+| **SpouseHomePaths.LowerStart** | arama | `Lookup(HasHomeLinks.Subject via Lower)` |
+| **SpouseHomePaths.PathEnd** | arama | `Lookup(HasHomeLinks.Object via Lower)` |
+| **SpouseHomePaths.UpperHolds** | arama | `Lookup(IsSpouseOfLinks.IsSpouseOfHolds via Upper)` |
+| **SpouseHomePaths.LowerHolds** | arama | `Lookup(HasHomeLinks.HasHomeHolds via Lower)` |
+| **SpouseHomePaths.Meets** | formül | `And(Middle = LowerStart, PathStart <> PathEnd)` |
+| **SpouseHomePaths.ChainIsOn** | arama | `Lookup(Reasoning.ChainIsOn via Reasoning)` |
+| **SpouseHomePaths.StartIsHasNoHomeStated** | arama | `Lookup(Individuals.IsHasNoHomeStated via PathStart)` |
+| **SpouseHomePaths.Holds** | formül | `If(And(Meets, ChainIsOn, UpperHolds, LowerHolds, StartIsHasNoHomeStated), True())` |
+| **SpouseHomePaths.SpouseHomeIsIn** | arama | `Lookup(Reasoning.SpouseHomeIsIn via Reasoning)` |
+| **SpouseHomePaths.SpouseHomeHolds** | formül | `If(And(Holds, SpouseHomeIsIn), True())` |
+| **SpouseHomePaths.KeepsHouseAtIsIn** | arama | `Lookup(Reasoning.KeepsHouseAtIsIn via Reasoning)` |
+| **SpouseHomePaths.SubpropertyIsOn** | arama | `Lookup(Reasoning.SubpropertyIsOn via Reasoning)` |
+| **SpouseHomePaths.KeepsHouseAtHolds** | formül | `If(And(Holds, KeepsHouseAtIsIn, SpouseHomeIsIn, SubpropertyIsOn, PathStart <> PathEnd), True())` |
+| **SpouseHomePaths.LivesAtIsIn** | arama | `Lookup(Reasoning.LivesAtIsIn via Reasoning)` |
+| **SpouseHomePaths.LivesAtHolds** | formül | `If(And(Holds, KeepsHouseAtIsIn, LivesAtIsIn, SpouseHomeIsIn, SubpropertyIsOn, PathStart <> PathEnd), True())` |
+| **SpouseHomePaths.PathStartLabel** | arama | `Lookup(IsSpouseOfLinks.SubjectLabel via Upper)` |
+| **SpouseHomePaths.MiddleLabel** | arama | `Lookup(IsSpouseOfLinks.ObjectLabel via Upper)` |
+| **SpouseHomePaths.PathEndLabel** | arama | `Lookup(HasHomeLinks.ObjectLabel via Lower)` |
+| **ParentHomePaths.Name** | formül | `Concat(PathStartLabel, " lives at a parent's home ", PathEndLabel, " through ", MiddleLabel)` |
+| **ParentHomePaths.PathStart** | arama | `Lookup(IsParentOfLinks.Object via Upper)` |
+| **ParentHomePaths.Middle** | arama | `Lookup(IsParentOfLinks.Subject via Upper)` |
+| **ParentHomePaths.LowerStart** | arama | `Lookup(KeepsHouseAtLinks.Subject via Lower)` |
+| **ParentHomePaths.PathEnd** | arama | `Lookup(KeepsHouseAtLinks.Object via Lower)` |
+| **ParentHomePaths.UpperHolds** | arama | `Lookup(IsParentOfLinks.IsChildOfHoldsReversed via Upper)` |
+| **ParentHomePaths.LowerHolds** | arama | `Lookup(KeepsHouseAtLinks.KeepsHouseAtHolds via Lower)` |
+| **ParentHomePaths.Meets** | formül | `And(Middle = LowerStart, PathStart <> PathEnd)` |
+| **ParentHomePaths.ChainIsOn** | arama | `Lookup(Reasoning.ChainIsOn via Reasoning)` |
+| **ParentHomePaths.StartIsChildAtHome** | arama | `Lookup(Individuals.IsChildAtHome via PathStart)` |
+| **ParentHomePaths.Holds** | formül | `If(And(Meets, ChainIsOn, UpperHolds, LowerHolds, StartIsChildAtHome), True())` |
+| **ParentHomePaths.ParentHomeIsIn** | arama | `Lookup(Reasoning.ParentHomeIsIn via Reasoning)` |
+| **ParentHomePaths.ParentHomeHolds** | formül | `If(And(Holds, ParentHomeIsIn), True())` |
+| **ParentHomePaths.LivesAtIsIn** | arama | `Lookup(Reasoning.LivesAtIsIn via Reasoning)` |
+| **ParentHomePaths.SubpropertyIsOn** | arama | `Lookup(Reasoning.SubpropertyIsOn via Reasoning)` |
+| **ParentHomePaths.LivesAtHolds** | formül | `If(And(Holds, LivesAtIsIn, ParentHomeIsIn, SubpropertyIsOn, PathStart <> PathEnd), True())` |
+| **ParentHomePaths.PathStartLabel** | arama | `Lookup(IsParentOfLinks.ObjectLabel via Upper)` |
+| **ParentHomePaths.MiddleLabel** | arama | `Lookup(IsParentOfLinks.SubjectLabel via Upper)` |
+| **ParentHomePaths.PathEndLabel** | arama | `Lookup(KeepsHouseAtLinks.ObjectLabel via Lower)` |
 | **TeachesAtPaths.Name** | formül | `Concat(PathStartLabel, " teaches at ", PathEndLabel, " through ", MiddleLabel)` |
 | **TeachesAtPaths.PathStart** | arama | `Lookup(TeachesLinks.Subject via Upper)` |
 | **TeachesAtPaths.Middle** | arama | `Lookup(TeachesLinks.Object via Upper)` |

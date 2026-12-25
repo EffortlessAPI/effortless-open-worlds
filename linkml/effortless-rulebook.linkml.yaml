@@ -921,7 +921,7 @@ classes:
         description: 'Of a chain: the class it goes through, blank for none. The chain holds only where the individual between its two links is a member of this class (OWL: the middle link is the class''s own property of being itself, owl:hasSelf). The Family Fair''s is riding is has turn, then is a turn on, through the class of turns that are on the ride. The class may be one the world only defines (a ClassDefinitions row), so it is not a link to Things.'
         range: string
       From:
-        description: 'Of a chain: the class it begins from, blank for none. The chain holds only where the individual it begins at is a member of this class (OWL: its first link is the class''s own property of being itself, owl:hasSelf). A chain from a class may have one link (First, and no Second): the link restricted to subjects of the class. Where people live when nobody states it: a spouse who states no home lives at the home of the one they are married to (lives at is makes their home with, then lives at, from Has no home stated). The class may be one the world only defines (a ClassDefinitions row), so it is not a link to Things.'
+        description: 'Of a chain: the class it begins from, blank for none. The chain holds only where the individual it begins at is a member of this class (OWL: its first link is the class''s own property of being itself, owl:hasSelf). A chain from a class may have one link (First, and no Second): the link restricted to subjects of the class. Where people live when nobody states it: a spouse who states no home lives at the home of the one they are married to (lives at their spouse''s home is is spouse of, then has home, from Has no home stated). The class may be one the world only defines (a ClassDefinitions row), so it is not a link to Things.'
         range: string
       IsCarried:
         description: 'TRUE for an axiom the world wrote itself (through the conversation, a page or its world file): it is written into the world''s file. Blank for the platform''s own axioms.'
@@ -1830,6 +1830,31 @@ classes:
         annotations:
           erb:fieldType: lookup
           erb:formula: =INDEX(Statements!{{ObjectLabel}}, MATCH({{First}}, Statements!{{StatementId}}, 0))
+      SecondObjectLabel:
+        description: 'What the second fact links to: of two disjoint classes of one individual, the second class.'
+        range: string
+        annotations:
+          erb:fieldType: lookup
+          erb:formula: =INDEX(Statements!{{ObjectLabel}}, MATCH({{Second}}, Statements!{{StatementId}}, 0))
+      FirstProperty:
+        description: The kind of fact the first fact is.
+        range: string
+        annotations:
+          erb:fieldType: lookup
+          erb:formula: =INDEX(Statements!{{Property}}, MATCH({{First}}, Statements!{{StatementId}}, 0))
+      SecondProperty:
+        description: The kind of fact the second fact is.
+        range: string
+        annotations:
+          erb:fieldType: lookup
+          erb:formula: =INDEX(Statements!{{Property}}, MATCH({{Second}}, Statements!{{StatementId}}, 0))
+      IsAboutClasses:
+        description: 'TRUE when the check watches two classes of one individual (both facts say what it is: a house is no person), not two kinds of link between two things.'
+        range: boolean
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: =AND({{FirstProperty}} <> "", {{FirstProperty}} = {{SecondProperty}})
       ViolationUnit:
         description: Order 17. 1 when both links hold.
         range: integer
@@ -1843,7 +1868,7 @@ classes:
         annotations:
           erb:fieldType: calculated
           erb:nullable: false
-          erb:formula: =IF({{ViolationUnit}} = 1, CONCAT("Contradiction found. ", {{SubjectLabel}}, " is recorded as both parent and spouse of ", {{ObjectLabel}}, ". Check those facts and the selected disjoint rule."), "")
+          erb:formula: =IF({{ViolationUnit}} = 1, IF({{IsAboutClasses}}, CONCAT("Contradiction found. ", {{SubjectLabel}}, " is recorded as both ", {{ObjectLabel}}, " and ", {{SecondObjectLabel}}, ", which are disjoint. Check those facts and the selected disjoint rule."), CONCAT("Contradiction found. ", {{SubjectLabel}}, " is recorded as both parent and spouse of ", {{ObjectLabel}}, ". Check those facts and the selected disjoint rule.")), "")
       Name:
         description: Order 1. The check's key.
         range: string

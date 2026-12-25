@@ -85,8 +85,11 @@ _Read from an ontology by ontology-to-rulebook; rulebook-to-ontology writes the 
 | Empty Building Class is in | リンクされた「reasoning」が「In」であるとき真。 | _Whether the class EmptyBuilding is part of the ontology._ |
 | Is Empty Building | 次のすべてが成り立つ: フラグ「empty building class is in」が設定されているおよび次のすべてが成り立つ: フラグ「building」が設定されているおよびempty building count が 0 であるとき真。 | _TRUE when this individual is what EmptyBuilding is defined as (closed world: counted over the facts in hand)._ |
 | Has Home As Object Count | Individualの「has home links」のうち、「Home Holds」を持つものの件数。 | _How many hasHome facts hold with this individual as their object._ |
+| Keeps House At As Object Count | Individualの「keeps house at links」のうち、「House At Holds」を満たすものの件数。 | _How many keepsHouseAt facts hold with this individual as their object._ |
 | Lives At As Object Count | Individualの「lives at links」のうち、「At Holds」を満たすものの件数。 | _How many livesAt facts hold with this individual as their object._ |
-| Is House by Domain | 次のすべてが成り立つ: フラグ「domain range is on」が設定されているおよび次のいずれかが成り立つ: has home as object count が 0 より大きい、lives at as object count が 0 より大きい、house number に値がある、またはon street に値があるとき真。 | _TRUE when a property whose domain or range is House is said of, or links to, this individual, and the Domain and range rule is on._ |
+| Parent Home As Object Count | Individualの「parent home links」のうち、「Parent Home Holds」であるものの件数。 | _How many parentHome facts hold with this individual as their object._ |
+| Spouse Home As Object Count | Individualの「spouse home links」のうち、「Spouse Home Holds」であるものの件数。 | _How many spouseHome facts hold with this individual as their object._ |
+| Is House by Domain | 次のすべてが成り立つ: フラグ「domain range is on」が設定されているおよび次のいずれかが成り立つ: has home as object count が 0 より大きい、keeps house at as object count が 0 より大きい、lives at as object count が 0 より大きい、parent home as object count が 0 より大きい、spouse home as object count が 0 より大きい、house number に値がある、またはon street に値があるとき真。 | _TRUE when a property whose domain or range is House is said of, or links to, this individual, and the Domain and range rule is on._ |
 | House Class is in | リンクされた「reasoning」が「In」であるとき真。 | _Whether the class House is part of the ontology._ |
 | Is House | 次のすべてが成り立つ: フラグ「house class is in」が設定されているおよび次のいずれかが成り立つ: フラグ「stated house」が設定されているまたはフラグ「house by domain」が設定されているとき真。 | _TRUE when this individual is a House: stated, or concluded._ |
 | Juggles Class is in | リンクされた「reasoning」が「In」であるとき真。 | _Whether the class Juggles is part of the ontology._ |
@@ -120,11 +123,11 @@ _Read from an ontology by ontology-to-rulebook; rulebook-to-ontology writes the 
 <details open>
 <summary>サンプルデータ</summary>
 
-| Name ƒ | Label | Is Stated Bandstand | Is Stated Building | Is Stated Child At Home | Is Stated Has No Home Stated | Is Stated House | Is Stated Person | Is Stated School | Is Stated Student | Is Stated Teacher | See Also | Has Favorite Color | Has Grade Level | Has Role | House Number | Is Juggler | On Street | Bandstand Class is in ƒ | Is Bandstand ƒ | Attends As Object Count ƒ | Domain Range is on ƒ | Is School by Domain ƒ | School Class is in ƒ | Is School ƒ | Attends As Subject Count ƒ | Is Student by Domain ƒ | Student Class is in ƒ | Is Student ƒ | Big School Min Size ƒ | Big School Count ƒ | Big School Class is in ƒ | Is Big School ƒ | Big School Student Count ƒ | Big School Student Class is in ƒ | Is Big School Student ƒ | Subclass is on ƒ | Is Building by Subclass ƒ | Building Class is in ƒ | Is Building ƒ | Child At Home Class is in ƒ | Is Child At Home Itself ƒ | Is Has No Home Stated by Subclass ƒ | Has No Home Stated Class is in ƒ | Is Has No Home Stated Itself ƒ | Has Home As Subject Count ƒ | Is Ancestor of As Subject Count ƒ | Is Friend of As Subject Count ƒ | Is Parent of As Subject Count ƒ | Is Sibling of As Subject Count ƒ | Is Spouse of As Subject Count ƒ | Is Ancestor of As Object Count ƒ | Is Friend of As Object Count ƒ | Is Parent of As Object Count ƒ | Is Person by Domain ƒ | Is Not a Parent by Subclass ƒ | Not a Parent Class is in ƒ | Is Not a Parent Itself ƒ | Is Person by Subclass ƒ | Person Class is in ƒ | Is Person ƒ | Has No Home Stated Count ƒ | Is Has No Home Stated by Definition ƒ | Is Has No Home Stated ƒ | Not a Parent Count ƒ | Is Not a Parent by Definition ƒ | Is Not a Parent ƒ | Is Child At Home by Definition ƒ | Is Child At Home ƒ | Empty Building Count ƒ | Empty Building Class is in ƒ | Is Empty Building ƒ | Has Home As Object Count ƒ | Lives At As Object Count ƒ | Is House by Domain ƒ | House Class is in ƒ | Is House ƒ | Juggles Class is in ƒ | Is Juggles ƒ | Teacher Class is in ƒ | Is Teacher ƒ | Is Bandstand Concluded ƒ | Is Building Concluded ƒ | Is Child At Home Concluded ƒ | Is Has No Home Stated Concluded ƒ | Is House Concluded ƒ | Is Person Concluded ƒ | Is School Concluded ƒ | Is Student Concluded ƒ | Is Teacher Concluded ƒ | Disjoint is on ƒ | Is House and Person ƒ | Is Stated Bandstand and in ƒ | Is Stated Building and in ƒ | Is Stated Child At Home and in ƒ | Is Stated Has No Home Stated and in ƒ | Is Stated House and in ƒ | Is Stated Person and in ƒ | Is Stated School and in ƒ | Is Stated Student and in ƒ | Is Stated Teacher and in ƒ | Conclusion Count ƒ | Contradiction Count ƒ | Stated Count ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Bremen Elementary | Bremen Elementary | — | — | — | — | — | — | — | — | — | world:bremen-musician-town | — | — | — | — | — | — | true | — | 4 | true | true | true | true | 0 | false | true | — | 3 | 4 | true | true | 0 | true | — | true | true | true | true | true | — | false | true | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | false | false | true | — | false | true | — | 0 | false | — | 0 | false | — | false | — | 4 | true | — | 0 | 0 | false | true | — | true | — | true | — | — | true | — | — | — | — | true | — | — | true | — | false | false | false | false | false | false | false | false | false | 3 | 0 | 0 |
-| Clara | Clara | — | — | — | — | — | — | — | — | — | world:bremen-musician-town | — | — | — | — | — | — | true | — | 0 | true | false | true | — | 0 | false | true | — | 3 | 0 | true | — | 0 | true | — | true | false | true | — | true | — | false | true | — | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | true | false | true | — | false | true | true | 1 | false | — | 0 | true | true | false | — | 0 | true | — | 0 | 0 | false | true | — | true | — | true | — | — | — | — | — | — | true | — | — | — | true | — | false | false | false | false | false | false | false | false | false | 2 | 0 | 0 |
-| Cleo | Cleo | — | — | — | — | — | — | — | — | — | world:bremen-musician-town | — | 3 | — | — | — | — | true | — | 0 | true | false | true | — | 1 | true | true | true | 3 | 0 | true | — | 1 | true | true | true | false | true | — | true | — | false | true | — | 1 | 0 | 2 | 0 | 1 | 0 | 0 | 2 | 1 | true | false | true | — | true | true | true | 1 | false | — | 0 | true | true | false | — | 0 | true | — | 0 | 0 | false | true | — | true | — | true | — | — | — | — | — | — | true | — | true | — | true | — | false | false | false | false | false | false | false | false | false | 4 | 0 | 1 |
+| Name ƒ | Label | Is Stated Bandstand | Is Stated Building | Is Stated Child At Home | Is Stated Has No Home Stated | Is Stated House | Is Stated Person | Is Stated School | Is Stated Student | Is Stated Teacher | See Also | Has Favorite Color | Has Grade Level | Has Role | House Number | Is Juggler | On Street | Bandstand Class is in ƒ | Is Bandstand ƒ | Attends As Object Count ƒ | Domain Range is on ƒ | Is School by Domain ƒ | School Class is in ƒ | Is School ƒ | Attends As Subject Count ƒ | Is Student by Domain ƒ | Student Class is in ƒ | Is Student ƒ | Big School Min Size ƒ | Big School Count ƒ | Big School Class is in ƒ | Is Big School ƒ | Big School Student Count ƒ | Big School Student Class is in ƒ | Is Big School Student ƒ | Subclass is on ƒ | Is Building by Subclass ƒ | Building Class is in ƒ | Is Building ƒ | Child At Home Class is in ƒ | Is Child At Home Itself ƒ | Is Has No Home Stated by Subclass ƒ | Has No Home Stated Class is in ƒ | Is Has No Home Stated Itself ƒ | Has Home As Subject Count ƒ | Is Ancestor of As Subject Count ƒ | Is Friend of As Subject Count ƒ | Is Parent of As Subject Count ƒ | Is Sibling of As Subject Count ƒ | Is Spouse of As Subject Count ƒ | Is Ancestor of As Object Count ƒ | Is Friend of As Object Count ƒ | Is Parent of As Object Count ƒ | Is Person by Domain ƒ | Is Not a Parent by Subclass ƒ | Not a Parent Class is in ƒ | Is Not a Parent Itself ƒ | Is Person by Subclass ƒ | Person Class is in ƒ | Is Person ƒ | Has No Home Stated Count ƒ | Is Has No Home Stated by Definition ƒ | Is Has No Home Stated ƒ | Not a Parent Count ƒ | Is Not a Parent by Definition ƒ | Is Not a Parent ƒ | Is Child At Home by Definition ƒ | Is Child At Home ƒ | Empty Building Count ƒ | Empty Building Class is in ƒ | Is Empty Building ƒ | Has Home As Object Count ƒ | Keeps House At As Object Count ƒ | Lives At As Object Count ƒ | Parent Home As Object Count ƒ | Spouse Home As Object Count ƒ | Is House by Domain ƒ | House Class is in ƒ | Is House ƒ | Juggles Class is in ƒ | Is Juggles ƒ | Teacher Class is in ƒ | Is Teacher ƒ | Is Bandstand Concluded ƒ | Is Building Concluded ƒ | Is Child At Home Concluded ƒ | Is Has No Home Stated Concluded ƒ | Is House Concluded ƒ | Is Person Concluded ƒ | Is School Concluded ƒ | Is Student Concluded ƒ | Is Teacher Concluded ƒ | Disjoint is on ƒ | Is House and Person ƒ | Is Stated Bandstand and in ƒ | Is Stated Building and in ƒ | Is Stated Child At Home and in ƒ | Is Stated Has No Home Stated and in ƒ | Is Stated House and in ƒ | Is Stated Person and in ƒ | Is Stated School and in ƒ | Is Stated Student and in ƒ | Is Stated Teacher and in ƒ | Conclusion Count ƒ | Contradiction Count ƒ | Stated Count ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Bremen Elementary | Bremen Elementary | — | — | — | — | — | — | — | — | — | world:bremen-musician-town | — | — | — | — | — | — | true | — | 4 | true | true | true | true | 0 | false | true | — | 3 | 4 | true | true | 0 | true | — | true | true | true | true | true | — | false | true | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | false | false | true | — | false | true | — | 0 | false | — | 0 | false | — | false | — | 4 | true | — | 0 | 0 | 0 | 0 | 0 | false | true | — | true | — | true | — | — | true | — | — | — | — | true | — | — | true | — | false | false | false | false | false | false | false | false | false | 3 | 0 | 0 |
+| Clara | Clara | — | — | — | — | — | — | — | — | — | world:bremen-musician-town | — | — | — | — | — | — | true | — | 0 | true | false | true | — | 0 | false | true | — | 3 | 0 | true | — | 0 | true | — | true | false | true | — | true | — | false | true | — | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | true | false | true | — | false | true | true | 1 | false | — | 0 | true | true | false | — | 0 | true | — | 0 | 0 | 0 | 0 | 0 | false | true | — | true | — | true | — | — | — | — | — | — | true | — | — | — | true | — | false | false | false | false | false | false | false | false | false | 2 | 0 | 0 |
+| Cleo | Cleo | — | — | — | — | — | — | — | — | — | world:bremen-musician-town | — | 3 | — | — | — | — | true | — | 0 | true | false | true | — | 1 | true | true | true | 3 | 0 | true | — | 1 | true | true | true | false | true | — | true | — | false | true | — | 1 | 0 | 2 | 0 | 1 | 0 | 0 | 2 | 1 | true | false | true | — | true | true | true | 1 | false | — | 0 | true | true | false | — | 0 | true | — | 0 | 0 | 0 | 0 | 0 | false | true | — | true | — | true | — | — | — | — | — | — | true | — | true | — | true | — | false | false | false | false | false | false | false | false | false | 4 | 0 | 1 |
 
 _ƒ は計算列を示します。_
 
@@ -217,9 +220,11 @@ _ƒ は計算列を示します。_
 | Reasoning | 定義済みの属性。 | _The row of Reasoning this row reads its switches from._ |
 | Has Home is in | リンクされた「reasoning」が「Home is in」を持つとき真。 | _Whether hasHome is part of the ontology._ |
 | Has Home Holds | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「home is in」が設定されているとき真。 | _TRUE when this row states hasHome from Subject to Object._ |
-| Lives At is in | リンクされた「reasoning」が「In」であるとき真。 | _Whether livesAt is part of the ontology._ |
+| Keeps House At is in | リンクされた「reasoning」が「In」であるとき真。 | _Whether keepsHouseAt is part of the ontology._ |
 | Subproperty is on | リンクされた「reasoning」が「On」であるとき真。 | _Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of._ |
-| Lives At Holds | 次のすべてが成り立つ: フラグ「stated」が設定されている、フラグ「home is in」が設定されている、フラグ「lives at is in」が設定されている、フラグ「subproperty is on」が設定されている、およびsubject が object でないとき真。 | _TRUE when this row makes livesAt true from Subject to Object: stated, or concluded by the rules subproperty._ |
+| Keeps House At Holds | 次のすべてが成り立つ: フラグ「stated」が設定されている、フラグ「home is in」が設定されている、フラグ「keeps house at is in」が設定されている、フラグ「subproperty is on」が設定されている、およびsubject が object でないとき真。 | _TRUE when this row makes keepsHouseAt true from Subject to Object: stated, or concluded by the rules subproperty._ |
+| Lives At is in | リンクされた「reasoning」が「In」であるとき真。 | _Whether livesAt is part of the ontology._ |
+| Lives At Holds | 次のすべてが成り立つ: フラグ「stated」が設定されている、フラグ「home is in」が設定されている、フラグ「keeps house at is in」が設定されている、フラグ「lives at is in」が設定されている、フラグ「subproperty is on」が設定されている、およびsubject が object でないとき真。 | _TRUE when this row makes livesAt true from Subject to Object: stated, or concluded by the rules subproperty._ |
 | Has Home is Concluded | 次のすべてが成り立つ: フラグ「home holds」が設定されているおよびフラグ「stated」が設定されていないとき真。 | _TRUE when hasHome holds on this row and nobody stated it: a conclusion._ |
 | Subject Label | リンクされた「subject」の「name」。 | _The name of the individual the row begins at._ |
 | Object Label | リンクされた「object」の「name」。 | _The name of the individual the row ends at._ |
@@ -230,11 +235,11 @@ _ƒ は計算列を示します。_
 <details open>
 <summary>サンプルデータ</summary>
 
-| Name ƒ | Is Stated | Has Home is in ƒ | Has Home Holds ƒ | Lives At is in ƒ | Subproperty is on ƒ | Lives At Holds ƒ | Has Home is Concluded ƒ | Subject Label ƒ | Object Label ƒ | Has Home is Stated and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Clara has home 12 Old Mill Rd | true | true | true | true | true | true | — | Clara | 12 Old Mill Rd | true | 0 | 1 |
-| Cleo has home 3 Market Sq | true | true | true | true | true | true | — | Cleo | 3 Market Sq | true | 0 | 1 |
-| Dax has home 16 Old Mill Rd | true | true | true | true | true | true | — | Dax | 16 Old Mill Rd | true | 0 | 1 |
+| Name ƒ | Is Stated | Has Home is in ƒ | Has Home Holds ƒ | Keeps House At is in ƒ | Subproperty is on ƒ | Keeps House At Holds ƒ | Lives At is in ƒ | Lives At Holds ƒ | Has Home is Concluded ƒ | Subject Label ƒ | Object Label ƒ | Has Home is Stated and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Clara has home 12 Old Mill Rd | true | true | true | true | true | true | true | true | — | Clara | 12 Old Mill Rd | true | 0 | 1 |
+| Cleo has home 3 Market Sq | true | true | true | true | true | true | true | true | — | Cleo | 3 Market Sq | true | 0 | 1 |
+| Dax has home 16 Old Mill Rd | true | true | true | true | true | true | true | true | — | Dax | 16 Old Mill Rd | true | 0 | 1 |
 
 _ƒ は計算列を示します。_
 
@@ -268,6 +273,77 @@ _ƒ は計算列を示します。_
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Martin is spouse of Clara | true | true | true | true | true | 0 | true | — | Martin | Clara | true | 0 | 1 |
 | Clara is spouse of Martin | false | true | — | true | — | 1 | true | true | Clara | Martin | false | 1 | 0 |
+
+_ƒ は計算列を示します。_
+
+</details>
+
+| 用語 | 説明 | 補足コメント |
+|------|-------------|-------------------|
+| **Parent Home Link** | parentHome: one row per pair it links. | — |
+| Name | subject label、続いて 「 lives at a parent's home 」、続いて object label として計算。 | _The row in words._ |
+| Subject | 定義済みの属性。 | — |
+| Object | 定義済みの属性。 | — |
+| Is Stated | 定義済みの属性。 | — |
+| Reasoning | 定義済みの属性。 | _The row of Reasoning this row reads its switches from._ |
+| Parent Home is in | リンクされた「reasoning」が「In」であるとき真。 | _Whether parentHome is part of the ontology._ |
+| Parent Home Stated Here | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「parent home is in」が設定されているとき真。 | _TRUE when this row states parentHome from Subject to Object._ |
+| Parent Home From Parent Home Paths Count | Parent home linkに関連する「parent home paths」の件数。 | _How many rows of ParentHomePaths make parentHome true between this row's two ends._ |
+| Parent Home Holds | 次のいずれかが成り立つ: フラグ「parent home stated here」が設定されているまたはparent home from parent home paths count が 0 より大きいとき真。 | _TRUE when parentHome holds from Subject to Object: stated here, or made true by a row of another table._ |
+| Lives At is in | リンクされた「reasoning」が「In」であるとき真。 | _Whether livesAt is part of the ontology._ |
+| Subproperty is on | リンクされた「reasoning」が「On」であるとき真。 | _Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of._ |
+| Lives At Holds | 次のすべてが成り立つ: フラグ「stated」が設定されている、フラグ「lives at is in」が設定されている、フラグ「parent home is in」が設定されている、フラグ「subproperty is on」が設定されている、およびsubject が object でないとき真。 | _TRUE when this row makes livesAt true from Subject to Object: stated, or concluded by the rules subproperty._ |
+| Parent Home is Concluded | 次のすべてが成り立つ: フラグ「parent home holds」が設定されているおよびフラグ「stated」が設定されていないとき真。 | _TRUE when parentHome holds on this row and nobody stated it: a conclusion._ |
+| Subject Label | リンクされた「subject」の「name」。 | _The name of the individual the row begins at._ |
+| Object Label | リンクされた「object」の「name」。 | _The name of the individual the row ends at._ |
+| Parent Home is Stated and in | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「parent home is in」が設定されているとき真。 | _TRUE when this row states parentHome and parentHome is part of the ontology._ |
+| Conclusion Count | 優先順位で決定: フラグ「parent home is concluded」が設定されている場合は 1; それ以外の場合は 0。 | _How many conclusions are counted on this row._ |
+| Stated Count | 優先順位で決定: フラグ「parent home is stated and in」が設定されている場合は 1; それ以外の場合は 0。 | _How many facts this row states._ |
+
+<details open>
+<summary>サンプルデータ</summary>
+
+| Name ƒ | Is Stated | Parent Home is in ƒ | Parent Home Stated Here ƒ | Parent Home From Parent Home Paths Count ƒ | Parent Home Holds ƒ | Lives At is in ƒ | Subproperty is on ƒ | Lives At Holds ƒ | Parent Home is Concluded ƒ | Subject Label ƒ | Object Label ƒ | Parent Home is Stated and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Cleo lives at a parent's home 3 Market Sq | false | true | — | 0 | — | true | true | — | — | Cleo | 3 Market Sq | false | 0 | 0 |
+| Donny lives at a parent's home 12 Old Mill Rd | false | true | — | 0 | — | true | true | — | — | Donny | 12 Old Mill Rd | false | 0 | 0 |
+| Martin lives at a parent's home 14 Old Mill Rd | false | true | — | 0 | — | true | true | — | — | Martin | 14 Old Mill Rd | false | 0 | 0 |
+
+_ƒ は計算列を示します。_
+
+</details>
+
+| 用語 | 説明 | 補足コメント |
+|------|-------------|-------------------|
+| **Spouse Home Link** | spouseHome: one row per pair it links. | — |
+| Name | subject label、続いて 「 lives at their spouse's home 」、続いて object label として計算。 | _The row in words._ |
+| Subject | 定義済みの属性。 | — |
+| Object | 定義済みの属性。 | — |
+| Is Stated | 定義済みの属性。 | — |
+| Reasoning | 定義済みの属性。 | _The row of Reasoning this row reads its switches from._ |
+| Spouse Home is in | リンクされた「reasoning」が「In」であるとき真。 | _Whether spouseHome is part of the ontology._ |
+| Spouse Home Stated Here | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「spouse home is in」が設定されているとき真。 | _TRUE when this row states spouseHome from Subject to Object._ |
+| Spouse Home From Spouse Home Paths Count | Spouse home linkに関連する「spouse home paths」の件数。 | _How many rows of SpouseHomePaths make spouseHome true between this row's two ends._ |
+| Spouse Home Holds | 次のいずれかが成り立つ: フラグ「spouse home stated here」が設定されているまたはspouse home from spouse home paths count が 0 より大きいとき真。 | _TRUE when spouseHome holds from Subject to Object: stated here, or made true by a row of another table._ |
+| Keeps House At is in | リンクされた「reasoning」が「In」であるとき真。 | _Whether keepsHouseAt is part of the ontology._ |
+| Subproperty is on | リンクされた「reasoning」が「On」であるとき真。 | _Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of._ |
+| Keeps House At Holds | 次のすべてが成り立つ: フラグ「stated」が設定されている、フラグ「keeps house at is in」が設定されている、フラグ「spouse home is in」が設定されている、フラグ「subproperty is on」が設定されている、およびsubject が object でないとき真。 | _TRUE when this row makes keepsHouseAt true from Subject to Object: stated, or concluded by the rules subproperty._ |
+| Lives At is in | リンクされた「reasoning」が「In」であるとき真。 | _Whether livesAt is part of the ontology._ |
+| Lives At Holds | 次のすべてが成り立つ: フラグ「stated」が設定されている、フラグ「keeps house at is in」が設定されている、フラグ「lives at is in」が設定されている、フラグ「spouse home is in」が設定されている、フラグ「subproperty is on」が設定されている、およびsubject が object でないとき真。 | _TRUE when this row makes livesAt true from Subject to Object: stated, or concluded by the rules subproperty._ |
+| Spouse Home is Concluded | 次のすべてが成り立つ: フラグ「spouse home holds」が設定されているおよびフラグ「stated」が設定されていないとき真。 | _TRUE when spouseHome holds on this row and nobody stated it: a conclusion._ |
+| Subject Label | リンクされた「subject」の「name」。 | _The name of the individual the row begins at._ |
+| Object Label | リンクされた「object」の「name」。 | _The name of the individual the row ends at._ |
+| Spouse Home is Stated and in | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「spouse home is in」が設定されているとき真。 | _TRUE when this row states spouseHome and spouseHome is part of the ontology._ |
+| Conclusion Count | 優先順位で決定: フラグ「spouse home is concluded」が設定されている場合は 1; それ以外の場合は 0。 | _How many conclusions are counted on this row._ |
+| Stated Count | 優先順位で決定: フラグ「spouse home is stated and in」が設定されている場合は 1; それ以外の場合は 0。 | _How many facts this row states._ |
+
+<details open>
+<summary>サンプルデータ</summary>
+
+| Name ƒ | Is Stated | Spouse Home is in ƒ | Spouse Home Stated Here ƒ | Spouse Home From Spouse Home Paths Count ƒ | Spouse Home Holds ƒ | Keeps House At is in ƒ | Subproperty is on ƒ | Keeps House At Holds ƒ | Lives At is in ƒ | Lives At Holds ƒ | Spouse Home is Concluded ƒ | Subject Label ƒ | Object Label ƒ | Spouse Home is Stated and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Clara lives at their spouse's home 12 Old Mill Rd | false | true | — | 0 | — | true | true | — | true | — | — | Clara | 12 Old Mill Rd | false | 0 | 0 |
+| Martin lives at their spouse's home 12 Old Mill Rd | false | true | — | 0 | — | true | true | — | true | — | — | Martin | 12 Old Mill Rd | false | 0 | 0 |
 
 _ƒ は計算列を示します。_
 
@@ -343,101 +419,36 @@ _ƒ は計算列を示します。_
 
 | 用語 | 説明 | 補足コメント |
 |------|-------------|-------------------|
-| **Lives At Link** | livesAt: one row per pair it links. | — |
-| Name | subject label、続いて 「 lives at 」、続いて object label として計算。 | _The row in words._ |
+| **Keeps House At Link** | keepsHouseAt: one row per pair it links. | — |
+| Name | subject label、続いて 「 keeps house at 」、続いて object label として計算。 | _The row in words._ |
 | Subject | 定義済みの属性。 | — |
 | Object | 定義済みの属性。 | — |
 | Is Stated | 定義済みの属性。 | — |
 | Reasoning | 定義済みの属性。 | _The row of Reasoning this row reads its switches from._ |
+| Keeps House At is in | リンクされた「reasoning」が「In」であるとき真。 | _Whether keepsHouseAt is part of the ontology._ |
+| Keeps House At Stated Here | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「keeps house at is in」が設定されているとき真。 | _TRUE when this row states keepsHouseAt from Subject to Object._ |
+| Keeps House At From Has Home Links Count | Keeps house at linkに関連する「has home links」の件数。 | _How many rows of HasHomeLinks make keepsHouseAt true between this row's two ends._ |
+| Keeps House At From Spouse Home Links Count | Keeps house at linkに関連する「spouse home links」の件数。 | _How many rows of SpouseHomeLinks make keepsHouseAt true between this row's two ends._ |
+| Keeps House At From Spouse Home Paths Count | Keeps house at linkに関連する「spouse home paths」の件数。 | _How many rows of SpouseHomePaths make keepsHouseAt true between this row's two ends._ |
+| Keeps House At Holds | 次のいずれかが成り立つ: フラグ「keeps house at stated here」が設定されている、keeps house at from has home links count が 0 より大きい、keeps house at from spouse home links count が 0 より大きい、またはkeeps house at from spouse home paths count が 0 より大きいとき真。 | _TRUE when keepsHouseAt holds from Subject to Object: stated here, or made true by a row of another table._ |
 | Lives At is in | リンクされた「reasoning」が「In」であるとき真。 | _Whether livesAt is part of the ontology._ |
-| Lives At Stated Here | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「lives at is in」が設定されているとき真。 | _TRUE when this row states livesAt from Subject to Object._ |
-| Lives At From Has Home Links Count | Lives at linkに関連する「has home links」の件数。 | _How many rows of HasHomeLinks make livesAt true between this row's two ends._ |
-| Lives At From Lives At Paths Count | Lives at linkに関連する「lives at paths」の件数。 | _How many rows of LivesAtPaths make livesAt true between this row's two ends._ |
-| Lives At Holds | 次のいずれかが成り立つ: フラグ「lives at stated here」が設定されている、lives at from has home links count が 0 より大きい、またはlives at from lives at paths count が 0 より大きいとき真。 | _TRUE when livesAt holds from Subject to Object: stated here, or made true by a row of another table._ |
-| Lives At is Concluded | 次のすべてが成り立つ: フラグ「lives at holds」が設定されているおよびフラグ「stated」が設定されていないとき真。 | _TRUE when livesAt holds on this row and nobody stated it: a conclusion._ |
-| Subject Label | リンクされた「subject」の「name」。 | _The name of the individual the row begins at._ |
-| Object Label | リンクされた「object」の「name」。 | _The name of the individual the row ends at._ |
-| Lives At is Stated and in | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「lives at is in」が設定されているとき真。 | _TRUE when this row states livesAt and livesAt is part of the ontology._ |
-| Conclusion Count | 優先順位で決定: フラグ「lives at is concluded」が設定されている場合は 1; それ以外の場合は 0。 | _How many conclusions are counted on this row._ |
-| Stated Count | 優先順位で決定: フラグ「lives at is stated and in」が設定されている場合は 1; それ以外の場合は 0。 | _How many facts this row states._ |
-
-<details open>
-<summary>サンプルデータ</summary>
-
-| Name ƒ | Is Stated | Lives At is in ƒ | Lives At Stated Here ƒ | Lives At From Has Home Links Count ƒ | Lives At From Lives At Paths Count ƒ | Lives At Holds ƒ | Lives At is Concluded ƒ | Subject Label ƒ | Object Label ƒ | Lives At is Stated and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Clara lives at 12 Old Mill Rd | false | true | — | 1 | 0 | true | true | Clara | 12 Old Mill Rd | false | 1 | 0 |
-| Clara lives at 14 Old Mill Rd | false | true | — | 0 | 0 | — | — | Clara | 14 Old Mill Rd | false | 0 | 0 |
-| Cleo lives at 3 Market Sq | false | true | — | 1 | 0 | true | true | Cleo | 3 Market Sq | false | 1 | 0 |
-
-_ƒ は計算列を示します。_
-
-</details>
-
-| 用語 | 説明 | 補足コメント |
-|------|-------------|-------------------|
-| **Parent Home Link** | parentHome: one row per pair it links. | — |
-| Name | subject label、続いて 「 makes their home with their parent 」、続いて object label として計算。 | _The row in words._ |
-| Subject | 定義済みの属性。 | — |
-| Object | 定義済みの属性。 | — |
-| Is Stated | 定義済みの属性。 | — |
-| Reasoning | 定義済みの属性。 | _The row of Reasoning this row reads its switches from._ |
-| Parent Home is in | リンクされた「reasoning」が「In」であるとき真。 | _Whether parentHome is part of the ontology._ |
-| Parent Home Stated Here | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「parent home is in」が設定されているとき真。 | _TRUE when this row states parentHome from Subject to Object._ |
-| Parent Home From Parent Home Paths Count | Parent home linkに関連する「parent home paths」の件数。 | _How many rows of ParentHomePaths make parentHome true between this row's two ends._ |
-| Parent Home Holds | 次のいずれかが成り立つ: フラグ「parent home stated here」が設定されているまたはparent home from parent home paths count が 0 より大きいとき真。 | _TRUE when parentHome holds from Subject to Object: stated here, or made true by a row of another table._ |
-| Home With is in | リンクされた「reasoning」が「In」であるとき真。 | _Whether homeWith is part of the ontology._ |
 | Subproperty is on | リンクされた「reasoning」が「On」であるとき真。 | _Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of._ |
-| Home With Holds | 次のすべてが成り立つ: フラグ「stated」が設定されている、フラグ「home with is in」が設定されている、フラグ「parent home is in」が設定されている、フラグ「subproperty is on」が設定されている、およびsubject が object でないとき真。 | _TRUE when this row makes homeWith true from Subject to Object: stated, or concluded by the rules subproperty._ |
-| Parent Home is Concluded | 次のすべてが成り立つ: フラグ「parent home holds」が設定されているおよびフラグ「stated」が設定されていないとき真。 | _TRUE when parentHome holds on this row and nobody stated it: a conclusion._ |
+| Lives At Holds | 次のすべてが成り立つ: フラグ「stated」が設定されている、フラグ「keeps house at is in」が設定されている、フラグ「lives at is in」が設定されている、フラグ「subproperty is on」が設定されている、およびsubject が object でないとき真。 | _TRUE when this row makes livesAt true from Subject to Object: stated, or concluded by the rules subproperty._ |
+| Keeps House At is Concluded | 次のすべてが成り立つ: フラグ「keeps house at holds」が設定されているおよびフラグ「stated」が設定されていないとき真。 | _TRUE when keepsHouseAt holds on this row and nobody stated it: a conclusion._ |
 | Subject Label | リンクされた「subject」の「name」。 | _The name of the individual the row begins at._ |
 | Object Label | リンクされた「object」の「name」。 | _The name of the individual the row ends at._ |
-| Parent Home is Stated and in | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「parent home is in」が設定されているとき真。 | _TRUE when this row states parentHome and parentHome is part of the ontology._ |
-| Conclusion Count | 優先順位で決定: フラグ「parent home is concluded」が設定されている場合は 1; それ以外の場合は 0。 | _How many conclusions are counted on this row._ |
-| Stated Count | 優先順位で決定: フラグ「parent home is stated and in」が設定されている場合は 1; それ以外の場合は 0。 | _How many facts this row states._ |
+| Keeps House At is Stated and in | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「keeps house at is in」が設定されているとき真。 | _TRUE when this row states keepsHouseAt and keepsHouseAt is part of the ontology._ |
+| Conclusion Count | 優先順位で決定: フラグ「keeps house at is concluded」が設定されている場合は 1; それ以外の場合は 0。 | _How many conclusions are counted on this row._ |
+| Stated Count | 優先順位で決定: フラグ「keeps house at is stated and in」が設定されている場合は 1; それ以外の場合は 0。 | _How many facts this row states._ |
 
 <details open>
 <summary>サンプルデータ</summary>
 
-| Name ƒ | Is Stated | Parent Home is in ƒ | Parent Home Stated Here ƒ | Parent Home From Parent Home Paths Count ƒ | Parent Home Holds ƒ | Home With is in ƒ | Subproperty is on ƒ | Home With Holds ƒ | Parent Home is Concluded ƒ | Subject Label ƒ | Object Label ƒ | Parent Home is Stated and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Cleo makes their home with their parent Ms. Carter | false | true | — | 0 | — | true | true | — | — | Cleo | Ms. Carter | false | 0 | 0 |
-| Donny makes their home with their parent Martin | false | true | — | 0 | — | true | true | — | — | Donny | Martin | false | 0 | 0 |
-| Martin makes their home with their parent Otto | false | true | — | 0 | — | true | true | — | — | Martin | Otto | false | 0 | 0 |
-
-_ƒ は計算列を示します。_
-
-</details>
-
-| 用語 | 説明 | 補足コメント |
-|------|-------------|-------------------|
-| **Spouse Home Link** | spouseHome: one row per pair it links. | — |
-| Name | subject label、続いて 「 makes their home with their spouse 」、続いて object label として計算。 | _The row in words._ |
-| Subject | 定義済みの属性。 | — |
-| Object | 定義済みの属性。 | — |
-| Is Stated | 定義済みの属性。 | — |
-| Reasoning | 定義済みの属性。 | _The row of Reasoning this row reads its switches from._ |
-| Spouse Home is in | リンクされた「reasoning」が「In」であるとき真。 | _Whether spouseHome is part of the ontology._ |
-| Spouse Home Stated Here | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「spouse home is in」が設定されているとき真。 | _TRUE when this row states spouseHome from Subject to Object._ |
-| Spouse Home From Spouse Home Paths Count | Spouse home linkに関連する「spouse home paths」の件数。 | _How many rows of SpouseHomePaths make spouseHome true between this row's two ends._ |
-| Spouse Home Holds | 次のいずれかが成り立つ: フラグ「spouse home stated here」が設定されているまたはspouse home from spouse home paths count が 0 より大きいとき真。 | _TRUE when spouseHome holds from Subject to Object: stated here, or made true by a row of another table._ |
-| Home With is in | リンクされた「reasoning」が「In」であるとき真。 | _Whether homeWith is part of the ontology._ |
-| Subproperty is on | リンクされた「reasoning」が「On」であるとき真。 | _Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of._ |
-| Home With Holds | 次のすべてが成り立つ: フラグ「stated」が設定されている、フラグ「home with is in」が設定されている、フラグ「spouse home is in」が設定されている、フラグ「subproperty is on」が設定されている、およびsubject が object でないとき真。 | _TRUE when this row makes homeWith true from Subject to Object: stated, or concluded by the rules subproperty._ |
-| Spouse Home is Concluded | 次のすべてが成り立つ: フラグ「spouse home holds」が設定されているおよびフラグ「stated」が設定されていないとき真。 | _TRUE when spouseHome holds on this row and nobody stated it: a conclusion._ |
-| Subject Label | リンクされた「subject」の「name」。 | _The name of the individual the row begins at._ |
-| Object Label | リンクされた「object」の「name」。 | _The name of the individual the row ends at._ |
-| Spouse Home is Stated and in | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「spouse home is in」が設定されているとき真。 | _TRUE when this row states spouseHome and spouseHome is part of the ontology._ |
-| Conclusion Count | 優先順位で決定: フラグ「spouse home is concluded」が設定されている場合は 1; それ以外の場合は 0。 | _How many conclusions are counted on this row._ |
-| Stated Count | 優先順位で決定: フラグ「spouse home is stated and in」が設定されている場合は 1; それ以外の場合は 0。 | _How many facts this row states._ |
-
-<details open>
-<summary>サンプルデータ</summary>
-
-| Name ƒ | Is Stated | Spouse Home is in ƒ | Spouse Home Stated Here ƒ | Spouse Home From Spouse Home Paths Count ƒ | Spouse Home Holds ƒ | Home With is in ƒ | Subproperty is on ƒ | Home With Holds ƒ | Spouse Home is Concluded ƒ | Subject Label ƒ | Object Label ƒ | Spouse Home is Stated and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Clara makes their home with their spouse Martin | false | true | — | 0 | — | true | true | — | — | Clara | Martin | false | 0 | 0 |
-| Martin makes their home with their spouse Clara | false | true | — | 0 | — | true | true | — | — | Martin | Clara | false | 0 | 0 |
+| Name ƒ | Is Stated | Keeps House At is in ƒ | Keeps House At Stated Here ƒ | Keeps House At From Has Home Links Count ƒ | Keeps House At From Spouse Home Links Count ƒ | Keeps House At From Spouse Home Paths Count ƒ | Keeps House At Holds ƒ | Lives At is in ƒ | Subproperty is on ƒ | Lives At Holds ƒ | Keeps House At is Concluded ƒ | Subject Label ƒ | Object Label ƒ | Keeps House At is Stated and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Clara keeps house at 12 Old Mill Rd | false | true | — | 1 | 0 | 0 | true | true | true | — | true | Clara | 12 Old Mill Rd | false | 1 | 0 |
+| Cleo keeps house at 3 Market Sq | false | true | — | 1 | 0 | 0 | true | true | true | — | true | Cleo | 3 Market Sq | false | 1 | 0 |
+| Dax keeps house at 16 Old Mill Rd | false | true | — | 1 | 0 | 0 | true | true | true | — | true | Dax | 16 Old Mill Rd | false | 1 | 0 |
 
 _ƒ は計算列を示します。_
 
@@ -508,6 +519,43 @@ _ƒ は計算列を示します。_
 
 | 用語 | 説明 | 補足コメント |
 |------|-------------|-------------------|
+| **Lives At Link** | livesAt: one row per pair it links. | — |
+| Name | subject label、続いて 「 lives at 」、続いて object label として計算。 | _The row in words._ |
+| Subject | 定義済みの属性。 | — |
+| Object | 定義済みの属性。 | — |
+| Is Stated | 定義済みの属性。 | — |
+| Reasoning | 定義済みの属性。 | _The row of Reasoning this row reads its switches from._ |
+| Lives At is in | リンクされた「reasoning」が「In」であるとき真。 | _Whether livesAt is part of the ontology._ |
+| Lives At Stated Here | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「lives at is in」が設定されているとき真。 | _TRUE when this row states livesAt from Subject to Object._ |
+| Lives At From Has Home Links Count | Lives at linkに関連する「has home links」の件数。 | _How many rows of HasHomeLinks make livesAt true between this row's two ends._ |
+| Lives At From Keeps House At Links Count | Lives at linkに関連する「keeps house at links」の件数。 | _How many rows of KeepsHouseAtLinks make livesAt true between this row's two ends._ |
+| Lives At From Parent Home Links Count | Lives at linkに関連する「parent home links」の件数。 | _How many rows of ParentHomeLinks make livesAt true between this row's two ends._ |
+| Lives At From Parent Home Paths Count | Lives at linkに関連する「parent home paths」の件数。 | _How many rows of ParentHomePaths make livesAt true between this row's two ends._ |
+| Lives At From Spouse Home Links Count | Lives at linkに関連する「spouse home links」の件数。 | _How many rows of SpouseHomeLinks make livesAt true between this row's two ends._ |
+| Lives At From Spouse Home Paths Count | Lives at linkに関連する「spouse home paths」の件数。 | _How many rows of SpouseHomePaths make livesAt true between this row's two ends._ |
+| Lives At Holds | 次のいずれかが成り立つ: フラグ「lives at stated here」が設定されている、lives at from has home links count が 0 より大きい、lives at from keeps house at links count が 0 より大きい、lives at from parent home links count が 0 より大きい、lives at from parent home paths count が 0 より大きい、lives at from spouse home links count が 0 より大きい、またはlives at from spouse home paths count が 0 より大きいとき真。 | _TRUE when livesAt holds from Subject to Object: stated here, or made true by a row of another table._ |
+| Lives At is Concluded | 次のすべてが成り立つ: フラグ「lives at holds」が設定されているおよびフラグ「stated」が設定されていないとき真。 | _TRUE when livesAt holds on this row and nobody stated it: a conclusion._ |
+| Subject Label | リンクされた「subject」の「name」。 | _The name of the individual the row begins at._ |
+| Object Label | リンクされた「object」の「name」。 | _The name of the individual the row ends at._ |
+| Lives At is Stated and in | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「lives at is in」が設定されているとき真。 | _TRUE when this row states livesAt and livesAt is part of the ontology._ |
+| Conclusion Count | 優先順位で決定: フラグ「lives at is concluded」が設定されている場合は 1; それ以外の場合は 0。 | _How many conclusions are counted on this row._ |
+| Stated Count | 優先順位で決定: フラグ「lives at is stated and in」が設定されている場合は 1; それ以外の場合は 0。 | _How many facts this row states._ |
+
+<details open>
+<summary>サンプルデータ</summary>
+
+| Name ƒ | Is Stated | Lives At is in ƒ | Lives At Stated Here ƒ | Lives At From Has Home Links Count ƒ | Lives At From Keeps House At Links Count ƒ | Lives At From Parent Home Links Count ƒ | Lives At From Parent Home Paths Count ƒ | Lives At From Spouse Home Links Count ƒ | Lives At From Spouse Home Paths Count ƒ | Lives At Holds ƒ | Lives At is Concluded ƒ | Subject Label ƒ | Object Label ƒ | Lives At is Stated and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Clara lives at 12 Old Mill Rd | false | true | — | 1 | 0 | 0 | 0 | 0 | 0 | true | true | Clara | 12 Old Mill Rd | false | 1 | 0 |
+| Cleo lives at 3 Market Sq | false | true | — | 1 | 0 | 0 | 0 | 0 | 0 | true | true | Cleo | 3 Market Sq | false | 1 | 0 |
+| Dax lives at 16 Old Mill Rd | false | true | — | 1 | 0 | 0 | 0 | 0 | 0 | true | true | Dax | 16 Old Mill Rd | false | 1 | 0 |
+
+_ƒ は計算列を示します。_
+
+</details>
+
+| 用語 | 説明 | 補足コメント |
+|------|-------------|-------------------|
 | **Teaches At Link** | teachesAt: one row per pair it links. | — |
 | Name | subject label、続いて 「 teaches at 」、続いて object label として計算。 | _The row in words._ |
 | Subject | 定義済みの属性。 | — |
@@ -524,45 +572,6 @@ _ƒ は計算列を示します。_
 | Teaches At is Stated and in | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「teaches at is in」が設定されているとき真。 | _TRUE when this row states teachesAt and teachesAt is part of the ontology._ |
 | Conclusion Count | 優先順位で決定: フラグ「teaches at is concluded」が設定されている場合は 1; それ以外の場合は 0。 | _How many conclusions are counted on this row._ |
 | Stated Count | 優先順位で決定: フラグ「teaches at is stated and in」が設定されている場合は 1; それ以外の場合は 0。 | _How many facts this row states._ |
-
-| 用語 | 説明 | 補足コメント |
-|------|-------------|-------------------|
-| **Home With Link** | homeWith: one row per pair it links. | — |
-| Name | subject label、続いて 「 makes their home with 」、続いて object label として計算。 | _The row in words._ |
-| Subject | 定義済みの属性。 | — |
-| Object | 定義済みの属性。 | — |
-| Is Stated | 定義済みの属性。 | — |
-| Reasoning | 定義済みの属性。 | _The row of Reasoning this row reads its switches from._ |
-| Home With is in | リンクされた「reasoning」が「In」であるとき真。 | _Whether homeWith is part of the ontology._ |
-| Home With Stated Here | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「home with is in」が設定されているとき真。 | _TRUE when this row states homeWith from Subject to Object._ |
-| Home With From Parent Home Links Count | Home with linkに関連する「parent home links」の件数。 | _How many rows of ParentHomeLinks make homeWith true between this row's two ends._ |
-| Home With From Parent Home Paths Count | Home with linkに関連する「parent home paths」の件数。 | _How many rows of ParentHomePaths make homeWith true between this row's two ends._ |
-| Home With From Spouse Home Links Count | Home with linkに関連する「spouse home links」の件数。 | _How many rows of SpouseHomeLinks make homeWith true between this row's two ends._ |
-| Home With From Spouse Home Paths Count | Home with linkに関連する「spouse home paths」の件数。 | _How many rows of SpouseHomePaths make homeWith true between this row's two ends._ |
-| Holds Directly | 次のいずれかが成り立つ: フラグ「home with stated here」が設定されている、home with from parent home links count が 0 より大きい、home with from parent home paths count が 0 より大きい、home with from spouse home links count が 0 より大きい、またはhome with from spouse home paths count が 0 より大きいとき真。 | _TRUE when homeWith holds between this row's two ends without the Transitive rule: stated, or concluded by the other rules. These are the links the closure runs over._ |
-| Home With Closure | 定義済みの属性。 | _The transitive closure of homeWith: every pair joined by one or more direct links._ |
-| Home With Reach Count | Home with linkに関連する「vw home with links closure where holds directly」の件数。 | _1 when the closure of homeWith joins this row's two ends, by any number of links._ |
-| Transitive is on | リンクされた「reasoning」が「On」であるとき真。 | _Whether the rule is switched on. Transitive: a transitive property holds over any number of its links._ |
-| Home With Holds | 次のいずれかが成り立つ: フラグ「holds directly」が設定されているまたは次のすべてが成り立つ: フラグ「transitive is on」が設定されているおよびhome with reach count が 0 より大きいとき真。 | _TRUE when homeWith holds between this row's two ends: directly, or over any number of links when the Transitive rule is on._ |
-| Home With is Concluded | 次のすべてが成り立つ: フラグ「home with holds」が設定されているおよびフラグ「stated」が設定されていないとき真。 | _TRUE when homeWith holds on this row and nobody stated it: a conclusion._ |
-| Subject Label | リンクされた「subject」の「name」。 | _The name of the individual the row begins at._ |
-| Object Label | リンクされた「object」の「name」。 | _The name of the individual the row ends at._ |
-| Home With is Stated and in | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「home with is in」が設定されているとき真。 | _TRUE when this row states homeWith and homeWith is part of the ontology._ |
-| Conclusion Count | 優先順位で決定: フラグ「home with is concluded」が設定されている場合は 1; それ以外の場合は 0。 | _How many conclusions are counted on this row._ |
-| Stated Count | 優先順位で決定: フラグ「home with is stated and in」が設定されている場合は 1; それ以外の場合は 0。 | _How many facts this row states._ |
-
-<details open>
-<summary>サンプルデータ</summary>
-
-| Name ƒ | Is Stated | Home With is in ƒ | Home With Stated Here ƒ | Home With From Parent Home Links Count ƒ | Home With From Parent Home Paths Count ƒ | Home With From Spouse Home Links Count ƒ | Home With From Spouse Home Paths Count ƒ | Holds Directly ƒ | Home With Reach Count ƒ | Transitive is on ƒ | Home With Holds ƒ | Home With is Concluded ƒ | Subject Label ƒ | Object Label ƒ | Home With is Stated and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Clara makes their home with Martin | false | true | — | 0 | 0 | 0 | 0 | — | 0 | true | — | — | Clara | Martin | false | 0 | 0 |
-| Clara makes their home with Otto | false | true | — | 0 | 0 | 0 | 0 | — | 0 | true | — | — | Clara | Otto | false | 0 | 0 |
-| Cleo makes their home with Ms. Carter | false | true | — | 0 | 0 | 0 | 0 | — | 0 | true | — | — | Cleo | Ms. Carter | false | 0 | 0 |
-
-_ƒ は計算列を示します。_
-
-</details>
 
 | 用語 | 説明 | 補足コメント |
 |------|-------------|-------------------|
@@ -766,7 +775,6 @@ _ƒ は計算列を示します。_
 | Disjoint is on | 定義済みの属性。 | _Disjoint: two properties, or two classes, that are disjoint and both hold are a contradiction._ |
 | Attends is in | 定義済みの属性。 | _Whether attends is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Has Home is in | 定義済みの属性。 | _Whether hasHome is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Home With is in | 定義済みの属性。 | _Whether homeWith is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Is Ancestor of is in | 定義済みの属性。 | _Whether isAncestorOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Is Child of is in | 定義済みの属性。 | _Whether isChildOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Is Classmate of is in | 定義済みの属性。 | _Whether isClassmateOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
@@ -775,6 +783,7 @@ _ƒ は計算列を示します。_
 | Is Parent of is in | 定義済みの属性。 | _Whether isParentOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Is Sibling of is in | 定義済みの属性。 | _Whether isSiblingOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Is Spouse of is in | 定義済みの属性。 | _Whether isSpouseOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Keeps House At is in | 定義済みの属性。 | _Whether keepsHouseAt is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Lives At is in | 定義済みの属性。 | _Whether livesAt is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Parent Home is in | 定義済みの属性。 | _Whether parentHome is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Plays At is in | 定義済みの属性。 | _Whether playsAt is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
@@ -805,8 +814,6 @@ _ƒ は計算列を示します。_
 | Attends Links Stated Count | Reasoningに関連する「attends links」全体での「stated count」の合計。 | _How many facts this row states, over every row of AttendsLinks._ |
 | Has Home Links Conclusion Count | Reasoningに関連する「has home links」全体での「conclusion count」の合計。 | _How many conclusions are counted on this row, over every row of HasHomeLinks._ |
 | Has Home Links Stated Count | Reasoningに関連する「has home links」全体での「stated count」の合計。 | _How many facts this row states, over every row of HasHomeLinks._ |
-| Home With Links Conclusion Count | Reasoningに関連する「home with links」全体での「conclusion count」の合計。 | _How many conclusions are counted on this row, over every row of HomeWithLinks._ |
-| Home With Links Stated Count | Reasoningに関連する「home with links」全体での「stated count」の合計。 | _How many facts this row states, over every row of HomeWithLinks._ |
 | Individuals Conclusion Count | Reasoningに関連する「individuals」全体での「conclusion count」の合計。 | _How many conclusions are counted on this row, over every row of Individuals._ |
 | Individuals Contradiction Count | Reasoningに関連する「individuals」全体での「contradiction count」の合計。 | _How many contradictions this row shows, over every row of Individuals._ |
 | Individuals Stated Count | Reasoningに関連する「individuals」全体での「stated count」の合計。 | _How many facts this row states, over every row of Individuals._ |
@@ -825,6 +832,8 @@ _ƒ は計算列を示します。_
 | Is Sibling of Links Stated Count | Reasoningに関連する「is sibling of links」全体での「stated count」の合計。 | _How many facts this row states, over every row of IsSiblingOfLinks._ |
 | Is Spouse of Links Conclusion Count | Reasoningに関連する「is spouse of links」全体での「conclusion count」の合計。 | _How many conclusions are counted on this row, over every row of IsSpouseOfLinks._ |
 | Is Spouse of Links Stated Count | Reasoningに関連する「is spouse of links」全体での「stated count」の合計。 | _How many facts this row states, over every row of IsSpouseOfLinks._ |
+| Keeps House At Links Conclusion Count | Reasoningに関連する「keeps house at links」全体での「conclusion count」の合計。 | _How many conclusions are counted on this row, over every row of KeepsHouseAtLinks._ |
+| Keeps House At Links Stated Count | Reasoningに関連する「keeps house at links」全体での「stated count」の合計。 | _How many facts this row states, over every row of KeepsHouseAtLinks._ |
 | Lives At Links Conclusion Count | Reasoningに関連する「lives at links」全体での「conclusion count」の合計。 | _How many conclusions are counted on this row, over every row of LivesAtLinks._ |
 | Lives At Links Stated Count | Reasoningに関連する「lives at links」全体での「stated count」の合計。 | _How many facts this row states, over every row of LivesAtLinks._ |
 | Parent Home Links Conclusion Count | Reasoningに関連する「parent home links」全体での「conclusion count」の合計。 | _How many conclusions are counted on this row, over every row of ParentHomeLinks._ |
@@ -851,8 +860,8 @@ _ƒ は計算列を示します。_
 | School Member Count | Reasoningの「individuals」のうち、「School」であるものの件数。 | _How many individuals are a School: stated, concluded or by its definition._ |
 | Student Member Count | Reasoningの「individuals」のうち、「Student」であるものの件数。 | _How many individuals are a Student: stated, concluded or by its definition._ |
 | Teacher Member Count | Reasoningの「individuals」のうち、「Teacher」であるものの件数。 | _How many individuals are a Teacher: stated, concluded or by its definition._ |
-| Count of Stated Facts | attends links stated count たす has home links stated count たす home with links stated count たす individuals stated count たす is ancestor of links stated count たす is classmate of links stated count たす is friend of links stated count たす is grandparent of links stated count たす is parent of links stated count たす is sibling of links stated count たす is spouse of links stated count たす lives at links stated count たす parent home links stated count たす plays at links stated count たす spouse home links stated count たす teaches at links stated count たす teaches links stated count として計算。 | _How many facts are stated._ |
-| Count of Conclusions | attends links conclusion count たす has home links conclusion count たす home with links conclusion count たす individuals conclusion count たす is ancestor of links conclusion count たす is classmate of links conclusion count たす is friend of links conclusion count たす is grandparent of links conclusion count たす is parent of links conclusion count たす is sibling of links conclusion count たす is spouse of links conclusion count たす lives at links conclusion count たす parent home links conclusion count たす plays at links conclusion count たす spouse home links conclusion count たす teaches at links conclusion count たす teaches links conclusion count として計算。 | _How many facts hold that nobody stated, each counted once._ |
+| Count of Stated Facts | attends links stated count たす has home links stated count たす individuals stated count たす is ancestor of links stated count たす is classmate of links stated count たす is friend of links stated count たす is grandparent of links stated count たす is parent of links stated count たす is sibling of links stated count たす is spouse of links stated count たす keeps house at links stated count たす lives at links stated count たす parent home links stated count たす plays at links stated count たす spouse home links stated count たす teaches at links stated count たす teaches links stated count として計算。 | _How many facts are stated._ |
+| Count of Conclusions | attends links conclusion count たす has home links conclusion count たす individuals conclusion count たす is ancestor of links conclusion count たす is classmate of links conclusion count たす is friend of links conclusion count たす is grandparent of links conclusion count たす is parent of links conclusion count たす is sibling of links conclusion count たす is spouse of links conclusion count たす keeps house at links conclusion count たす lives at links conclusion count たす parent home links conclusion count たす plays at links conclusion count たす spouse home links conclusion count たす teaches at links conclusion count たす teaches links conclusion count として計算。 | _How many facts hold that nobody stated, each counted once._ |
 | Count of Contradictions | individuals contradiction count たす is parent of links contradiction count として計算。 | _How many times two disjoint properties, or two disjoint classes, both hold._ |
 | Count of Violations | 0 として計算。 | _How many times an irreflexive property holds of a thing and itself, or an asymmetric one both ways._ |
 | Is Consistent | 次のすべてが成り立つ: count of contradictions が 0 であるおよびcount of violations が 0 であるとき真。 | _TRUE when nothing that must not hold does._ |
@@ -860,76 +869,9 @@ _ƒ は計算列を示します。_
 <details open>
 <summary>サンプルデータ</summary>
 
-| Inverse is on | Symmetric is on | Subproperty is on | Chain is on | Transitive is on | Domain Range is on | Subclass is on | Disjoint is on | Attends is in | Has Home is in | Home With is in | Is Ancestor of is in | Is Child of is in | Is Classmate of is in | Is Friend of is in | Is Grandparent of is in | Is Parent of is in | Is Sibling of is in | Is Spouse of is in | Lives At is in | Parent Home is in | Plays At is in | Spouse Home is in | Teaches is in | Teaches At is in | Bandstand Class is in | Big School Class is in | Big School Student Class is in | Building Class is in | Child At Home Class is in | Empty Building Class is in | Has No Home Stated Class is in | House Class is in | Juggles Class is in | Not a Parent Class is in | Person Class is in | School Class is in | Student Class is in | Teacher Class is in | Clock Instant | Clock Set At | Clock is Running | Clock Speed | World Now ƒ | Big School Min Size | Attends Links Conclusion Count ƒ | Attends Links Stated Count ƒ | Has Home Links Conclusion Count ƒ | Has Home Links Stated Count ƒ | Home With Links Conclusion Count ƒ | Home With Links Stated Count ƒ | Individuals Conclusion Count ƒ | Individuals Contradiction Count ƒ | Individuals Stated Count ƒ | Is Ancestor of Links Conclusion Count ƒ | Is Ancestor of Links Stated Count ƒ | Is Classmate of Links Conclusion Count ƒ | Is Classmate of Links Stated Count ƒ | Is Friend of Links Conclusion Count ƒ | Is Friend of Links Stated Count ƒ | Is Grandparent of Links Conclusion Count ƒ | Is Grandparent of Links Stated Count ƒ | Is Parent of Links Conclusion Count ƒ | Is Parent of Links Contradiction Count ƒ | Is Parent of Links Stated Count ƒ | Is Sibling of Links Conclusion Count ƒ | Is Sibling of Links Stated Count ƒ | Is Spouse of Links Conclusion Count ƒ | Is Spouse of Links Stated Count ƒ | Lives At Links Conclusion Count ƒ | Lives At Links Stated Count ƒ | Parent Home Links Conclusion Count ƒ | Parent Home Links Stated Count ƒ | Plays At Links Conclusion Count ƒ | Plays At Links Stated Count ƒ | Spouse Home Links Conclusion Count ƒ | Spouse Home Links Stated Count ƒ | Teaches At Links Conclusion Count ƒ | Teaches At Links Stated Count ƒ | Teaches Links Conclusion Count ƒ | Teaches Links Stated Count ƒ | Bandstand Member Count ƒ | Big School Member Count ƒ | Big School Student Member Count ƒ | Building Member Count ƒ | Child At Home Member Count ƒ | Empty Building Member Count ƒ | Has No Home Stated Member Count ƒ | House Member Count ƒ | Juggles Member Count ƒ | Not a Parent Member Count ƒ | Person Member Count ƒ | School Member Count ƒ | Student Member Count ƒ | Teacher Member Count ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Violations ƒ | Is Consistent ƒ |
+| Inverse is on | Symmetric is on | Subproperty is on | Chain is on | Transitive is on | Domain Range is on | Subclass is on | Disjoint is on | Attends is in | Has Home is in | Is Ancestor of is in | Is Child of is in | Is Classmate of is in | Is Friend of is in | Is Grandparent of is in | Is Parent of is in | Is Sibling of is in | Is Spouse of is in | Keeps House At is in | Lives At is in | Parent Home is in | Plays At is in | Spouse Home is in | Teaches is in | Teaches At is in | Bandstand Class is in | Big School Class is in | Big School Student Class is in | Building Class is in | Child At Home Class is in | Empty Building Class is in | Has No Home Stated Class is in | House Class is in | Juggles Class is in | Not a Parent Class is in | Person Class is in | School Class is in | Student Class is in | Teacher Class is in | Clock Instant | Clock Set At | Clock is Running | Clock Speed | World Now ƒ | Big School Min Size | Attends Links Conclusion Count ƒ | Attends Links Stated Count ƒ | Has Home Links Conclusion Count ƒ | Has Home Links Stated Count ƒ | Individuals Conclusion Count ƒ | Individuals Contradiction Count ƒ | Individuals Stated Count ƒ | Is Ancestor of Links Conclusion Count ƒ | Is Ancestor of Links Stated Count ƒ | Is Classmate of Links Conclusion Count ƒ | Is Classmate of Links Stated Count ƒ | Is Friend of Links Conclusion Count ƒ | Is Friend of Links Stated Count ƒ | Is Grandparent of Links Conclusion Count ƒ | Is Grandparent of Links Stated Count ƒ | Is Parent of Links Conclusion Count ƒ | Is Parent of Links Contradiction Count ƒ | Is Parent of Links Stated Count ƒ | Is Sibling of Links Conclusion Count ƒ | Is Sibling of Links Stated Count ƒ | Is Spouse of Links Conclusion Count ƒ | Is Spouse of Links Stated Count ƒ | Keeps House At Links Conclusion Count ƒ | Keeps House At Links Stated Count ƒ | Lives At Links Conclusion Count ƒ | Lives At Links Stated Count ƒ | Parent Home Links Conclusion Count ƒ | Parent Home Links Stated Count ƒ | Plays At Links Conclusion Count ƒ | Plays At Links Stated Count ƒ | Spouse Home Links Conclusion Count ƒ | Spouse Home Links Stated Count ƒ | Teaches At Links Conclusion Count ƒ | Teaches At Links Stated Count ƒ | Teaches Links Conclusion Count ƒ | Teaches Links Stated Count ƒ | Bandstand Member Count ƒ | Big School Member Count ƒ | Big School Student Member Count ƒ | Building Member Count ƒ | Child At Home Member Count ƒ | Empty Building Member Count ƒ | Has No Home Stated Member Count ƒ | House Member Count ƒ | Juggles Member Count ƒ | Not a Parent Member Count ƒ | Person Member Count ƒ | School Member Count ƒ | Student Member Count ƒ | Teacher Member Count ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Violations ƒ | Is Consistent ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| true | true | true | true | true | true | true | true | true | true | true | false | true | false | true | false | true | true | true | true | true | false | true | false | false | true | true | true | true | true | true | true | true | true | true | true | true | true | true | 2026-12-20T12:00:00Z | 2026-12-20T12:00:00Z | true | 1 | 2026-12-25T20:55:57+00:00 | 3 | 0 | 4 | 0 | 8 | 0 | 0 | 23 | 0 | 19 | 0 | 0 | 0 | 0 | 3 | 3 | 0 | 0 | 4 | 0 | 4 | 1 | 1 | 1 | 1 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 4 | 1 | 0 | 0 | 0 | 4 | 0 | 5 | 8 | 1 | 4 | 1 | 40 | 40 | 0 | 0 | true |
-
-_ƒ は計算列を示します。_
-
-</details>
-
-| 用語 | 説明 | 補足コメント |
-|------|-------------|-------------------|
-| **Spouse Home Path** | spouseHome: every row that makes isSpouseOf true. A path holds when it does and it begins at a HasNoHomeStated. | — |
-| Name | path start label、続いて 「 makes their home with their spouse 」、続いて path end label として計算。 | _The row in words._ |
-| Upper | 定義済みの属性。 | _The row that makes isSpouseOf true._ |
-| Path Start | リンクされた「upper」の「subject」。 | _Where the path begins: who the isSpouseOf fact is said of._ |
-| Path End | リンクされた「upper」の「object」。 | _Where the path ends: what the isSpouseOf fact links to._ |
-| Upper Holds | リンクされた「upper」が「Spouse of Holds」であるとき真。 | _Whether the isSpouseOf fact holds._ |
-| Reasoning | 定義済みの属性。 | _The row of Reasoning this row reads its switches from._ |
-| Meets | path start が path end でないとき真。 | _Whether the path does not come back to where it began._ |
-| Chain is on | リンクされた「reasoning」が「On」であるとき真。 | _Whether the rule is switched on. Property chain: a property follows from one link then another._ |
-| Start is Has No Home Stated | リンクされた「path start」が「Has No Home Stated」であるとき真。 | _Whether the individual the path begins at (PathStart) is a HasNoHomeStated: the chain is from it._ |
-| Holds | 次のすべてが成り立つ: フラグ「meets」が設定されている、フラグ「chain is on」が設定されている、フラグ「upper holds」が設定されている、およびフラグ「start is has no home stated」が設定されているとき真。 | _TRUE when this path makes spouseHome true from PathStart to PathEnd: the isSpouseOf fact holds, it begins at a HasNoHomeStated, and the Property chain rule is on._ |
-| Spouse Home is in | リンクされた「reasoning」が「In」であるとき真。 | _Whether spouseHome is part of the ontology._ |
-| Spouse Home Holds | 次のすべてが成り立つ: フラグ「holds」が設定されているおよびフラグ「spouse home is in」が設定されているとき真。 | _TRUE when this row states spouseHome from PathStart to PathEnd._ |
-| Home With is in | リンクされた「reasoning」が「In」であるとき真。 | _Whether homeWith is part of the ontology._ |
-| Subproperty is on | リンクされた「reasoning」が「On」であるとき真。 | _Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of._ |
-| Home With Holds | 次のすべてが成り立つ: フラグ「holds」が設定されている、フラグ「home with is in」が設定されている、フラグ「spouse home is in」が設定されている、フラグ「subproperty is on」が設定されている、およびpath start が path end でないとき真。 | _TRUE when this row makes homeWith true from PathStart to PathEnd: stated, or concluded by the rules subproperty._ |
-| Path Start Label | リンクされた「upper」の「subject label」。 | _The name of the individual the path begins at._ |
-| Path End Label | リンクされた「upper」の「object label」。 | _The name of the individual the path ends at._ |
-
-<details open>
-<summary>サンプルデータ</summary>
-
-| Name ƒ | Path Start ƒ | Path End ƒ | Upper Holds ƒ | Meets ƒ | Chain is on ƒ | Start is Has No Home Stated ƒ | Holds ƒ | Spouse Home is in ƒ | Spouse Home Holds ƒ | Home With is in ƒ | Subproperty is on ƒ | Home With Holds ƒ | Path Start Label ƒ | Path End Label ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Clara makes their home with their spouse Martin | Clara | Martin | true | true | true | — | — | true | — | true | true | — | Clara | Martin |
-| Martin makes their home with their spouse Clara | Martin | Clara | true | true | true | — | — | true | — | true | true | — | Martin | Clara |
-
-_ƒ は計算列を示します。_
-
-</details>
-
-| 用語 | 説明 | 補足コメント |
-|------|-------------|-------------------|
-| **Parent Home Path** | parentHome: every row that makes isChildOf true. A path holds when it does and it begins at a ChildAtHome. | — |
-| Name | path start label、続いて 「 makes their home with their parent 」、続いて path end label として計算。 | _The row in words._ |
-| Upper | 定義済みの属性。 | _The row that makes isChildOf true._ |
-| Path Start | リンクされた「upper」の「object」。 | _Where the path begins: who the isChildOf fact is said of._ |
-| Path End | リンクされた「upper」の「subject」。 | _Where the path ends: what the isChildOf fact links to._ |
-| Upper Holds | リンクされた「upper」が「Child of Holds Reversed」であるとき真。 | _Whether the isChildOf fact holds._ |
-| Reasoning | 定義済みの属性。 | _The row of Reasoning this row reads its switches from._ |
-| Meets | path start が path end でないとき真。 | _Whether the path does not come back to where it began._ |
-| Chain is on | リンクされた「reasoning」が「On」であるとき真。 | _Whether the rule is switched on. Property chain: a property follows from one link then another._ |
-| Start is Child At Home | リンクされた「path start」が「Child At Home」であるとき真。 | _Whether the individual the path begins at (PathStart) is a ChildAtHome: the chain is from it._ |
-| Holds | 次のすべてが成り立つ: フラグ「meets」が設定されている、フラグ「chain is on」が設定されている、フラグ「upper holds」が設定されている、およびフラグ「start is child at home」が設定されているとき真。 | _TRUE when this path makes parentHome true from PathStart to PathEnd: the isChildOf fact holds, it begins at a ChildAtHome, and the Property chain rule is on._ |
-| Parent Home is in | リンクされた「reasoning」が「In」であるとき真。 | _Whether parentHome is part of the ontology._ |
-| Parent Home Holds | 次のすべてが成り立つ: フラグ「holds」が設定されているおよびフラグ「parent home is in」が設定されているとき真。 | _TRUE when this row states parentHome from PathStart to PathEnd._ |
-| Home With is in | リンクされた「reasoning」が「In」であるとき真。 | _Whether homeWith is part of the ontology._ |
-| Subproperty is on | リンクされた「reasoning」が「On」であるとき真。 | _Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of._ |
-| Home With Holds | 次のすべてが成り立つ: フラグ「holds」が設定されている、フラグ「home with is in」が設定されている、フラグ「parent home is in」が設定されている、フラグ「subproperty is on」が設定されている、およびpath start が path end でないとき真。 | _TRUE when this row makes homeWith true from PathStart to PathEnd: stated, or concluded by the rules subproperty._ |
-| Path Start Label | リンクされた「upper」の「object label」。 | _The name of the individual the path begins at._ |
-| Path End Label | リンクされた「upper」の「subject label」。 | _The name of the individual the path ends at._ |
-
-<details open>
-<summary>サンプルデータ</summary>
-
-| Name ƒ | Path Start ƒ | Path End ƒ | Upper Holds ƒ | Meets ƒ | Chain is on ƒ | Start is Child At Home ƒ | Holds ƒ | Parent Home is in ƒ | Parent Home Holds ƒ | Home With is in ƒ | Subproperty is on ƒ | Home With Holds ƒ | Path Start Label ƒ | Path End Label ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Donny makes their home with their parent Martin | Donny | Martin | true | true | true | — | — | true | — | true | true | — | Donny | Martin |
-| Cleo makes their home with their parent Ms. Carter | Cleo | MsCarter | true | true | true | — | — | true | — | true | true | — | Cleo | Ms. Carter |
-| Rory makes their home with their parent Ms. Carter | Rory | MsCarter | true | true | true | — | — | true | — | true | true | — | Rory | Ms. Carter |
+| true | true | true | true | true | true | true | true | true | true | false | true | false | true | false | true | true | true | true | true | true | false | true | false | false | true | true | true | true | true | true | true | true | true | true | true | true | true | true | 2026-12-20T12:00:00Z | 2026-12-20T12:00:00Z | true | 1 | 2026-12-25T21:38:02+00:00 | 3 | 0 | 4 | 0 | 8 | 23 | 0 | 19 | 0 | 0 | 0 | 0 | 3 | 3 | 0 | 0 | 4 | 0 | 4 | 1 | 1 | 1 | 1 | 8 | 0 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 4 | 1 | 0 | 0 | 0 | 4 | 0 | 5 | 8 | 1 | 4 | 1 | 40 | 48 | 0 | 0 | true |
 
 _ƒ は計算列を示します。_
 
@@ -970,22 +912,28 @@ _ƒ は計算列を示します。_
 
 | 用語 | 説明 | 補足コメント |
 |------|-------------|-------------------|
-| **Lives At Path** | livesAt: every pair of rows that meet, a homeWith fact then a hasHome fact. A path holds when both do. | — |
-| Name | path start label、続いて 「 lives at 」、続いて path end label、続いて 「 through 」、続いて middle label として計算。 | _The row in words._ |
-| Upper | 定義済みの属性。 | _The row that makes homeWith true._ |
+| **Spouse Home Path** | spouseHome: every pair of rows that meet, a isSpouseOf fact then a hasHome fact. A path holds when both do. | — |
+| Name | path start label、続いて 「 lives at their spouse's home 」、続いて path end label、続いて 「 through 」、続いて middle label として計算。 | _The row in words._ |
+| Upper | 定義済みの属性。 | _The row that makes isSpouseOf true._ |
 | Lower | 定義済みの属性。 | _The row that makes hasHome true._ |
-| Path Start | リンクされた「upper」の「subject」。 | _Where the path begins: who the homeWith fact is said of._ |
-| Middle | リンクされた「upper」の「object」。 | _Where the homeWith fact ends._ |
+| Path Start | リンクされた「upper」の「subject」。 | _Where the path begins: who the isSpouseOf fact is said of._ |
+| Middle | リンクされた「upper」の「object」。 | _Where the isSpouseOf fact ends._ |
 | Lower Start | リンクされた「lower」の「subject」。 | _Where the hasHome fact begins._ |
 | Path End | リンクされた「lower」の「object」。 | _Where the path ends: what the hasHome fact links to._ |
-| Upper Holds | リンクされた「upper」が「Home With Holds」であるとき真。 | _Whether the homeWith fact holds._ |
+| Upper Holds | リンクされた「upper」が「Spouse of Holds」であるとき真。 | _Whether the isSpouseOf fact holds._ |
 | Lower Holds | リンクされた「lower」が「Home Holds」を持つとき真。 | _Whether the hasHome fact holds._ |
 | Reasoning | 定義済みの属性。 | _The row of Reasoning this row reads its switches from._ |
 | Meets | 次のすべてが成り立つ: middle が lower start であるおよびpath start が path end でないとき真。 | _Whether the first fact ends where the second begins, and the path does not come back to where it began._ |
 | Chain is on | リンクされた「reasoning」が「On」であるとき真。 | _Whether the rule is switched on. Property chain: a property follows from one link then another._ |
-| Holds | 次のすべてが成り立つ: フラグ「meets」が設定されている、フラグ「chain is on」が設定されている、フラグ「upper holds」が設定されている、およびフラグ「lower holds」が設定されているとき真。 | _TRUE when this path makes livesAt true from PathStart to PathEnd: both facts hold and the Property chain rule is on._ |
+| Start is Has No Home Stated | リンクされた「path start」が「Has No Home Stated」であるとき真。 | _Whether the individual the path begins at (PathStart) is a HasNoHomeStated: the chain is from it._ |
+| Holds | 次のすべてが成り立つ: フラグ「meets」が設定されている、フラグ「chain is on」が設定されている、フラグ「upper holds」が設定されている、フラグ「lower holds」が設定されている、およびフラグ「start is has no home stated」が設定されているとき真。 | _TRUE when this path makes spouseHome true from PathStart to PathEnd: both facts hold, it begins at a HasNoHomeStated, and the Property chain rule is on._ |
+| Spouse Home is in | リンクされた「reasoning」が「In」であるとき真。 | _Whether spouseHome is part of the ontology._ |
+| Spouse Home Holds | 次のすべてが成り立つ: フラグ「holds」が設定されているおよびフラグ「spouse home is in」が設定されているとき真。 | _TRUE when this row states spouseHome from PathStart to PathEnd._ |
+| Keeps House At is in | リンクされた「reasoning」が「In」であるとき真。 | _Whether keepsHouseAt is part of the ontology._ |
+| Subproperty is on | リンクされた「reasoning」が「On」であるとき真。 | _Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of._ |
+| Keeps House At Holds | 次のすべてが成り立つ: フラグ「holds」が設定されている、フラグ「keeps house at is in」が設定されている、フラグ「spouse home is in」が設定されている、フラグ「subproperty is on」が設定されている、およびpath start が path end でないとき真。 | _TRUE when this row makes keepsHouseAt true from PathStart to PathEnd: stated, or concluded by the rules subproperty._ |
 | Lives At is in | リンクされた「reasoning」が「In」であるとき真。 | _Whether livesAt is part of the ontology._ |
-| Lives At Holds | 次のすべてが成り立つ: フラグ「holds」が設定されているおよびフラグ「lives at is in」が設定されているとき真。 | _TRUE when this row states livesAt from PathStart to PathEnd._ |
+| Lives At Holds | 次のすべてが成り立つ: フラグ「holds」が設定されている、フラグ「keeps house at is in」が設定されている、フラグ「lives at is in」が設定されている、フラグ「spouse home is in」が設定されている、フラグ「subproperty is on」が設定されている、およびpath start が path end でないとき真。 | _TRUE when this row makes livesAt true from PathStart to PathEnd: stated, or concluded by the rules subproperty._ |
 | Path Start Label | リンクされた「upper」の「subject label」。 | _The name of the individual the path begins at._ |
 | Middle Label | リンクされた「upper」の「object label」。 | _The name of the individual the path passes through._ |
 | Path End Label | リンクされた「lower」の「object label」。 | _The name of the individual the path ends at._ |
@@ -993,11 +941,49 @@ _ƒ は計算列を示します。_
 <details open>
 <summary>サンプルデータ</summary>
 
-| Name ƒ | Path Start ƒ | Middle ƒ | Lower Start ƒ | Path End ƒ | Upper Holds ƒ | Lower Holds ƒ | Meets ƒ | Chain is on ƒ | Holds ƒ | Lives At is in ƒ | Lives At Holds ƒ | Path Start Label ƒ | Middle Label ƒ | Path End Label ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Clara lives at 12 Old Mill Rd through Martin | Clara | Martin | Martin | Home12OldMillRd | — | true | true | true | — | true | — | Clara | Martin | 12 Old Mill Rd |
-| Clara lives at 14 Old Mill Rd through Otto | Clara | Otto | Otto | Home14OldMillRd | — | true | true | true | — | true | — | Clara | Otto | 14 Old Mill Rd |
-| Cleo lives at 3 Market Sq through Ms. Carter | Cleo | MsCarter | MsCarter | Home3MarketSq | — | true | true | true | — | true | — | Cleo | Ms. Carter | 3 Market Sq |
+| Name ƒ | Path Start ƒ | Middle ƒ | Lower Start ƒ | Path End ƒ | Upper Holds ƒ | Lower Holds ƒ | Meets ƒ | Chain is on ƒ | Start is Has No Home Stated ƒ | Holds ƒ | Spouse Home is in ƒ | Spouse Home Holds ƒ | Keeps House At is in ƒ | Subproperty is on ƒ | Keeps House At Holds ƒ | Lives At is in ƒ | Lives At Holds ƒ | Path Start Label ƒ | Middle Label ƒ | Path End Label ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Clara lives at their spouse's home 12 Old Mill Rd through Martin | Clara | Martin | Martin | Home12OldMillRd | true | true | true | true | — | — | true | — | true | true | — | true | — | Clara | Martin | 12 Old Mill Rd |
+| Martin lives at their spouse's home 12 Old Mill Rd through Clara | Martin | Clara | Clara | Home12OldMillRd | true | true | true | true | — | — | true | — | true | true | — | true | — | Martin | Clara | 12 Old Mill Rd |
+
+_ƒ は計算列を示します。_
+
+</details>
+
+| 用語 | 説明 | 補足コメント |
+|------|-------------|-------------------|
+| **Parent Home Path** | parentHome: every pair of rows that meet, a isChildOf fact then a keepsHouseAt fact. A path holds when both do. | — |
+| Name | path start label、続いて 「 lives at a parent's home 」、続いて path end label、続いて 「 through 」、続いて middle label として計算。 | _The row in words._ |
+| Upper | 定義済みの属性。 | _The row that makes isChildOf true._ |
+| Lower | 定義済みの属性。 | _The row that makes keepsHouseAt true._ |
+| Path Start | リンクされた「upper」の「object」。 | _Where the path begins: who the isChildOf fact is said of._ |
+| Middle | リンクされた「upper」の「subject」。 | _Where the isChildOf fact ends._ |
+| Lower Start | リンクされた「lower」の「subject」。 | _Where the keepsHouseAt fact begins._ |
+| Path End | リンクされた「lower」の「object」。 | _Where the path ends: what the keepsHouseAt fact links to._ |
+| Upper Holds | リンクされた「upper」が「Child of Holds Reversed」であるとき真。 | _Whether the isChildOf fact holds._ |
+| Lower Holds | リンクされた「lower」が「Keeps House At Holds」であるとき真。 | _Whether the keepsHouseAt fact holds._ |
+| Reasoning | 定義済みの属性。 | _The row of Reasoning this row reads its switches from._ |
+| Meets | 次のすべてが成り立つ: middle が lower start であるおよびpath start が path end でないとき真。 | _Whether the first fact ends where the second begins, and the path does not come back to where it began._ |
+| Chain is on | リンクされた「reasoning」が「On」であるとき真。 | _Whether the rule is switched on. Property chain: a property follows from one link then another._ |
+| Start is Child At Home | リンクされた「path start」が「Child At Home」であるとき真。 | _Whether the individual the path begins at (PathStart) is a ChildAtHome: the chain is from it._ |
+| Holds | 次のすべてが成り立つ: フラグ「meets」が設定されている、フラグ「chain is on」が設定されている、フラグ「upper holds」が設定されている、フラグ「lower holds」が設定されている、およびフラグ「start is child at home」が設定されているとき真。 | _TRUE when this path makes parentHome true from PathStart to PathEnd: both facts hold, it begins at a ChildAtHome, and the Property chain rule is on._ |
+| Parent Home is in | リンクされた「reasoning」が「In」であるとき真。 | _Whether parentHome is part of the ontology._ |
+| Parent Home Holds | 次のすべてが成り立つ: フラグ「holds」が設定されているおよびフラグ「parent home is in」が設定されているとき真。 | _TRUE when this row states parentHome from PathStart to PathEnd._ |
+| Lives At is in | リンクされた「reasoning」が「In」であるとき真。 | _Whether livesAt is part of the ontology._ |
+| Subproperty is on | リンクされた「reasoning」が「On」であるとき真。 | _Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of._ |
+| Lives At Holds | 次のすべてが成り立つ: フラグ「holds」が設定されている、フラグ「lives at is in」が設定されている、フラグ「parent home is in」が設定されている、フラグ「subproperty is on」が設定されている、およびpath start が path end でないとき真。 | _TRUE when this row makes livesAt true from PathStart to PathEnd: stated, or concluded by the rules subproperty._ |
+| Path Start Label | リンクされた「upper」の「object label」。 | _The name of the individual the path begins at._ |
+| Middle Label | リンクされた「upper」の「subject label」。 | _The name of the individual the path passes through._ |
+| Path End Label | リンクされた「lower」の「object label」。 | _The name of the individual the path ends at._ |
+
+<details open>
+<summary>サンプルデータ</summary>
+
+| Name ƒ | Path Start ƒ | Middle ƒ | Lower Start ƒ | Path End ƒ | Upper Holds ƒ | Lower Holds ƒ | Meets ƒ | Chain is on ƒ | Start is Child At Home ƒ | Holds ƒ | Parent Home is in ƒ | Parent Home Holds ƒ | Lives At is in ƒ | Subproperty is on ƒ | Lives At Holds ƒ | Path Start Label ƒ | Middle Label ƒ | Path End Label ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Donny lives at a parent's home 12 Old Mill Rd through Martin | Donny | Martin | Martin | Home12OldMillRd | true | true | true | true | — | — | true | — | true | true | — | Donny | Martin | 12 Old Mill Rd |
+| Cleo lives at a parent's home 3 Market Sq through Ms. Carter | Cleo | MsCarter | MsCarter | Home3MarketSq | true | true | true | true | — | — | true | — | true | true | — | Cleo | Ms. Carter | 3 Market Sq |
+| Rory lives at a parent's home 3 Market Sq through Ms. Carter | Rory | MsCarter | MsCarter | Home3MarketSq | true | true | true | true | — | — | true | — | true | true | — | Rory | Ms. Carter | 3 Market Sq |
 
 _ƒ は計算列を示します。_
 
@@ -1046,7 +1032,7 @@ _ƒ は計算列を示します。_
 |---|---|---|---|---|---|---|---|---|---|
 | link | attends | attends | AttendsLinks | Subject | Object | AttendsHolds | IsStated | AttendsIsConcluded | — |
 | link | hasHome | has home | HasHomeLinks | Subject | Object | HasHomeHolds | IsStated | HasHomeIsConcluded | — |
-| link | homeWith | makes their home with | HomeWithLinks | Subject | Object | HomeWithHolds | IsStated | HomeWithIsConcluded | chain, subproperty, transitive |
+| link | isAncestorOf | is ancestor of | IsAncestorOfLinks | Subject | Object | IsAncestorOfHolds | IsStated | IsAncestorOfIsConcluded | inverse, subproperty, transitive |
 
 </details>
 
@@ -1112,23 +1098,23 @@ _ƒ は計算列を示します。_
 - **is friend of links**は**individual**を 1 件参照できます
 - **has home link**は**individual**を 1 件参照できます
 - **is spouse of links**は**individual**を 1 件参照できます
-- **attends link**は**individual**を 1 件参照できます
-- **is ancestor of links**は**individual**を 1 件参照できます
-- **lives at link**は**individual**を 1 件参照できます
 - **parent home link**は**individual**を 1 件参照できます
 - **spouse home link**は**individual**を 1 件参照できます
+- **attends link**は**individual**を 1 件参照できます
+- **is ancestor of links**は**individual**を 1 件参照できます
+- **keeps house at link**は**individual**を 1 件参照できます
 - **is grandparent of links**は**individual**を 1 件参照できます
 - **is sibling of links**は**individual**を 1 件参照できます
+- **lives at link**は**individual**を 1 件参照できます
 - **teaches at link**は**individual**を 1 件参照できます
-- **home with link**は**individual**を 1 件参照できます
 - **is classmate of links**は**individual**を 1 件参照できます
 - **plays at link**は**individual**を 1 件参照できます
 - **teaches link**は**individual**を 1 件参照できます
-- **spouse home path**は**is spouse of links**を 1 件参照できます
-- **parent home path**は**is parent of links**を 1 件参照できます
 - **is grandparent of paths**は**is parent of links**を 1 件参照できます
-- **lives at path**は**home with link**を 1 件参照できます
-- **lives at path**は**has home link**を 1 件参照できます
+- **spouse home path**は**is spouse of links**を 1 件参照できます
+- **spouse home path**は**has home link**を 1 件参照できます
+- **parent home path**は**is parent of links**を 1 件参照できます
+- **parent home path**は**keeps house at link**を 1 件参照できます
 - **teaches at path**は**teaches link**を 1 件参照できます
 - **teaches at path**は**attends link**を 1 件参照できます
 
@@ -1145,14 +1131,6 @@ _到達可能性ルールは推移閉包です。同じ関係の任意の連鎖�
   - 到達可能な組の**ホップ距離**は、そのような最短連鎖の長さです
     (直接主張された辺は 1)。
   - _The transitive closure of isAncestorOf: every pair joined by one or more direct links._
-- **Home With Closure** — あるhome with linkは関係 **home with** によって別のhome with linkから到達可能です
-  2 番目のものが 1 番目から 1 本以上の **home with** の辺をたどって到達できるとき
-  (その subject から object へ)、直接主張されたか推移的に到達したかを問いません。
-  - 辺は home with links に直接存在するとき**主張済み**であり、直接の辺がなくても
-    主張済みの辺の連鎖から導かれるとき**推論済み**です。
-  - 到達可能な組の**ホップ距離**は、そのような最短連鎖の長さです
-    (直接主張された辺は 1)。
-  - _The transitive closure of homeWith: every pair joined by one or more direct links._
 
 ## 3 運用ルール
 
@@ -1226,375 +1204,380 @@ _すべての文はビジネスドメインの真実を表し、手続きでも�
 | **DR-54 Empty Building Class is in** | individualの「empty building class is in」は、リンクされた「reasoning」が「In」であるとき真になります。 |
 | **DR-55 Is Empty Building** | 次のすべてが成り立つ: フラグ「empty building class is in」が設定されているおよび次のすべてが成り立つ: フラグ「building」が設定されているおよびempty building count が 0 である場合、individualは「Empty Building」と見なされます。 |
 | **DR-56 Has Home As Object Count** | individualの「has home as object count」は individualの「has home links」のうち、「Home Holds」を持つものの件数 です。 |
-| **DR-57 Lives At As Object Count** | individualの「lives at as object count」は individualの「lives at links」のうち、「At Holds」を満たすものの件数 です。 |
-| **DR-58 Is House by Domain** | 次のすべてが成り立つ: フラグ「domain range is on」が設定されているおよび次のいずれかが成り立つ: has home as object count が 0 より大きい、lives at as object count が 0 より大きい、house number に値がある、またはon street に値がある場合、individualは「House by Domain」と見なされます。 |
-| **DR-59 House Class is in** | individualの「house class is in」は、リンクされた「reasoning」が「In」であるとき真になります。 |
-| **DR-60 Is House** | 次のすべてが成り立つ: フラグ「house class is in」が設定されているおよび次のいずれかが成り立つ: フラグ「stated house」が設定されているまたはフラグ「house by domain」が設定されている場合、individualは「House」と見なされます。 |
-| **DR-61 Juggles Class is in** | individualの「juggles class is in」は、リンクされた「reasoning」が「In」であるとき真になります。 |
-| **DR-62 Is Juggles** | 次のすべてが成り立つ: フラグ「juggles class is in」が設定されているおよび次のすべてが成り立つ: is juggler、続いて 空文字列 に値があるおよびis juggler が 真 である場合、individualは「Juggles」と見なされます。 |
-| **DR-63 Teacher Class is in** | individualの「teacher class is in」は、リンクされた「reasoning」が「In」であるとき真になります。 |
-| **DR-64 Is Teacher** | 次のすべてが成り立つ: フラグ「teacher class is in」が設定されているおよびフラグ「stated teacher」が設定されている場合、individualは「Teacher」と見なされます。 |
-| **DR-65 Is Bandstand Concluded** | 次のすべてが成り立つ: フラグ「bandstand」が設定されているおよびフラグ「stated bandstand」が設定されていない場合、individualは「Bandstand Concluded」と見なされます。 |
-| **DR-66 Is Building Concluded** | 次のすべてが成り立つ: フラグ「building」が設定されているおよびフラグ「stated building」が設定されていない場合、individualは「Building Concluded」と見なされます。 |
-| **DR-67 Is Child At Home Concluded** | 次のすべてが成り立つ: フラグ「child at home」が設定されているおよびフラグ「stated child at home」が設定されていない場合、individualは「Child At Home Concluded」と見なされます。 |
-| **DR-68 Is Has No Home Stated Concluded** | 次のすべてが成り立つ: フラグ「has no home stated」が設定されているおよびフラグ「stated has no home stated」が設定されていない場合、individualは「Has No Home Stated Concluded」と見なされます。 |
-| **DR-69 Is House Concluded** | 次のすべてが成り立つ: フラグ「house」が設定されているおよびフラグ「stated house」が設定されていない場合、individualは「House Concluded」と見なされます。 |
-| **DR-70 Is Person Concluded** | 次のすべてが成り立つ: フラグ「person」が設定されているおよびフラグ「stated person」が設定されていない場合、individualは「Person Concluded」と見なされます。 |
-| **DR-71 Is School Concluded** | 次のすべてが成り立つ: フラグ「school」が設定されているおよびフラグ「stated school」が設定されていない場合、individualは「School Concluded」と見なされます。 |
-| **DR-72 Is Student Concluded** | 次のすべてが成り立つ: フラグ「student」が設定されているおよびフラグ「stated student」が設定されていない場合、individualは「Student Concluded」と見なされます。 |
-| **DR-73 Is Teacher Concluded** | 次のすべてが成り立つ: フラグ「teacher」が設定されているおよびフラグ「stated teacher」が設定されていない場合、individualは「Teacher Concluded」と見なされます。 |
-| **DR-74 Disjoint is on** | individualの「disjoint is on」は、リンクされた「reasoning」が「On」であるとき真になります。 |
-| **DR-75 Is House and Person** | 次のすべてが成り立つ: フラグ「disjoint is on」が設定されている、フラグ「house」が設定されている、およびフラグ「person」が設定されている場合、individualは「House and Person」と見なされます。 |
-| **DR-76 Is Stated Bandstand and in** | 次のすべてが成り立つ: フラグ「stated bandstand」が設定されているおよびフラグ「bandstand class is in」が設定されている場合、individualは「Stated Bandstand and in」と見なされます。 |
-| **DR-77 Is Stated Building and in** | 次のすべてが成り立つ: フラグ「stated building」が設定されているおよびフラグ「building class is in」が設定されている場合、individualは「Stated Building and in」と見なされます。 |
-| **DR-78 Is Stated Child At Home and in** | 次のすべてが成り立つ: フラグ「stated child at home」が設定されているおよびフラグ「child at home class is in」が設定されている場合、individualは「Stated Child At Home and in」と見なされます。 |
-| **DR-79 Is Stated Has No Home Stated and in** | 次のすべてが成り立つ: フラグ「stated has no home stated」が設定されているおよびフラグ「no home stated class is in」が設定されている場合、individualは「Stated Has No Home Stated and in」と見なされます。 |
-| **DR-80 Is Stated House and in** | 次のすべてが成り立つ: フラグ「stated house」が設定されているおよびフラグ「house class is in」が設定されている場合、individualは「Stated House and in」と見なされます。 |
-| **DR-81 Is Stated Person and in** | 次のすべてが成り立つ: フラグ「stated person」が設定されているおよびフラグ「person class is in」が設定されている場合、individualは「Stated Person and in」と見なされます。 |
-| **DR-82 Is Stated School and in** | 次のすべてが成り立つ: フラグ「stated school」が設定されているおよびフラグ「school class is in」が設定されている場合、individualは「Stated School and in」と見なされます。 |
-| **DR-83 Is Stated Student and in** | 次のすべてが成り立つ: フラグ「stated student」が設定されているおよびフラグ「student class is in」が設定されている場合、individualは「Stated Student and in」と見なされます。 |
-| **DR-84 Is Stated Teacher and in** | 次のすべてが成り立つ: フラグ「stated teacher」が設定されているおよびフラグ「teacher class is in」が設定されている場合、individualは「Stated Teacher and in」と見なされます。 |
-| **DR-85 Conclusion Count** | individualの「conclusion count」は 次の条件のうち成り立つものの数: フラグ「bandstand concluded」が設定されている、フラグ「big school」が設定されている、フラグ「big school student」が設定されている、フラグ「building concluded」が設定されている、フラグ「child at home concluded」が設定されている、フラグ「empty building」が設定されている、フラグ「has no home stated concluded」が設定されている、フラグ「house concluded」が設定されている、フラグ「juggles」が設定されている、フラグ「not a parent」が設定されている、フラグ「person concluded」が設定されている、フラグ「school concluded」が設定されている、フラグ「student concluded」が設定されている、およびフラグ「teacher concluded」が設定されている として計算されます。 |
-| **DR-86 Contradiction Count** | Individualの「contradiction count」は、次の優先順位で決まります:<br>1. フラグ「house and person」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
-| **DR-87 Stated Count** | individualの「stated count」は 次の条件のうち成り立つものの数: フラグ「stated bandstand and in」が設定されている、フラグ「stated building and in」が設定されている、フラグ「stated child at home and in」が設定されている、フラグ「stated has no home stated and in」が設定されている、フラグ「stated house and in」が設定されている、フラグ「stated person and in」が設定されている、フラグ「stated school and in」が設定されている、フラグ「stated student and in」が設定されている、フラグ「stated teacher and in」が設定されている、has favorite color に値がある、has grade level に値がある、has role に値がある、house number に値がある、is juggler、続いて 空文字列 に値がある、およびon street に値がある として計算されます。 |
-| **DR-88 Name** | is parent of linksの「name」は subject label、続いて 「 is parent of 」、続いて object label として計算されます。 |
-| **DR-89 Is Child of is in** | is parent of linksの「is child of is in」は、リンクされた「reasoning」が「Child of is in」であるとき真になります。 |
-| **DR-90 Is Parent of is in** | is parent of linksの「is parent of is in」は、リンクされた「reasoning」が「Parent of is in」であるとき真になります。 |
-| **DR-91 Inverse is on** | is parent of linksの「inverse is on」は、リンクされた「reasoning」が「On」であるとき真になります。 |
-| **DR-92 Is Child of Holds Reversed** | 次のいずれかが成り立つ: 次のすべてが成り立つ: フラグ「stated」が設定されている、フラグ「child of is in」が設定されている、フラグ「parent of is in」が設定されている、フラグ「inverse is on」が設定されている、およびsubject が object でないまたは次のすべてが成り立つ: フラグ「stated as inverse」が設定されているおよびフラグ「child of is in」が設定されている場合、is parent of linksは「Child of Holds Reversed」と見なされます。 |
-| **DR-93 Is Parent of Holds** | 次のいずれかが成り立つ: 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「parent of is in」が設定されているまたは次のすべてが成り立つ: フラグ「stated as inverse」が設定されている、フラグ「child of is in」が設定されている、フラグ「parent of is in」が設定されている、フラグ「inverse is on」が設定されている、およびsubject が object でない場合、is parent of linksは「Parent of Holds」と見なされます。 |
-| **DR-94 Is Ancestor of is in** | is parent of linksの「is ancestor of is in」は、リンクされた「reasoning」が「Ancestor of is in」であるとき真になります。 |
-| **DR-95 Subproperty is on** | is parent of linksの「subproperty is on」は、リンクされた「reasoning」が「On」であるとき真になります。 |
-| **DR-96 Is Ancestor of Holds** | 次のいずれかが成り立つ: 次のすべてが成り立つ: フラグ「stated」が設定されている、フラグ「ancestor of is in」が設定されている、フラグ「parent of is in」が設定されている、フラグ「subproperty is on」が設定されている、およびsubject が object でないまたは次のすべてが成り立つ: フラグ「stated as inverse」が設定されている、フラグ「ancestor of is in」が設定されている、フラグ「child of is in」が設定されている、フラグ「parent of is in」が設定されている、フラグ「inverse is on」が設定されている、フラグ「subproperty is on」が設定されている、およびsubject が object でない場合、is parent of linksは「Ancestor of Holds」と見なされます。 |
-| **DR-97 Is Child of is Concluded Reversed** | 次のすべてが成り立つ: フラグ「child of holds reversed」が設定されているおよびフラグ「stated as inverse」が設定されていない場合、is parent of linksは「Child of is Concluded Reversed」と見なされます。 |
-| **DR-98 Is Parent of is Concluded** | 次のすべてが成り立つ: フラグ「parent of holds」が設定されているおよびフラグ「stated」が設定されていない場合、is parent of linksは「Parent of is Concluded」と見なされます。 |
-| **DR-99 Is Parent of Meets is Spouse of Count** | is parent of linksの「is parent of meets is spouse of count」は is parent of linksに関連する「is spouse of links」の件数 です。 |
-| **DR-100 Disjoint is on** | is parent of linksの「disjoint is on」は、リンクされた「reasoning」が「On」であるとき真になります。 |
-| **DR-101 Is Parent of Clashes is Spouse of** | 次のすべてが成り立つ: フラグ「disjoint is on」が設定されている、フラグ「parent of holds」が設定されている、およびis parent of meets is spouse of count が 0 より大きい場合、is parent of linksは「Parent of Clashes is Spouse of」と見なされます。 |
-| **DR-102 Subject Label** | is parent of linksの「subject label」は、リンクされた「subject」の「name」です。 |
-| **DR-103 Object Label** | is parent of linksの「object label」は、リンクされた「object」の「name」です。 |
-| **DR-104 Is Child of is Stated and in** | 次のすべてが成り立つ: フラグ「stated as inverse」が設定されているおよびフラグ「child of is in」が設定されている場合、is parent of linksは「Child of is Stated and in」と見なされます。 |
-| **DR-105 Is Parent of is Stated and in** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「parent of is in」が設定されている場合、is parent of linksは「Parent of is Stated and in」と見なされます。 |
-| **DR-106 Conclusion Count** | is parent of linksの「conclusion count」は 次の条件のうち成り立つものの数: フラグ「child of is concluded reversed」が設定されているおよびフラグ「parent of is concluded」が設定されている として計算されます。 |
-| **DR-107 Contradiction Count** | Is parent of linksの「contradiction count」は、次の優先順位で決まります:<br>1. フラグ「parent of clashes is spouse of」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
-| **DR-108 Stated Count** | is parent of linksの「stated count」は 次の条件のうち成り立つものの数: フラグ「child of is stated and in」が設定されているおよびフラグ「parent of is stated and in」が設定されている として計算されます。 |
-| **DR-109 Name** | is friend of linksの「name」は subject label、続いて 「 is friend of 」、続いて object label として計算されます。 |
-| **DR-110 Is Friend of is in** | is friend of linksの「is friend of is in」は、リンクされた「reasoning」が「Friend of is in」であるとき真になります。 |
-| **DR-111 Is Friend of Stated Here** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「friend of is in」が設定されている場合、is friend of linksは「Friend of Stated Here」と見なされます。 |
-| **DR-112 Symmetric is on** | is friend of linksの「symmetric is on」は、リンクされた「reasoning」が「On」であるとき真になります。 |
-| **DR-113 Is Friend of Holds Reversed** | 次のすべてが成り立つ: フラグ「stated」が設定されている、フラグ「friend of is in」が設定されている、フラグ「symmetric is on」が設定されている、およびsubject が object でない場合、is friend of linksは「Friend of Holds Reversed」と見なされます。 |
-| **DR-114 Is Friend of From is Friend of Links Reversed Count** | is friend of linksの「is friend of from is friend of links reversed count」は is friend of linksに関連する「is friend of links」の件数 です。 |
-| **DR-115 Is Friend of Holds** | 次のいずれかが成り立つ: フラグ「friend of stated here」が設定されているまたはis friend of from is friend of links reversed count が 0 より大きい場合、is friend of linksは「Friend of Holds」と見なされます。 |
-| **DR-116 Is Friend of is Concluded** | 次のすべてが成り立つ: フラグ「friend of holds」が設定されているおよびフラグ「stated」が設定されていない場合、is friend of linksは「Friend of is Concluded」と見なされます。 |
-| **DR-117 Subject Label** | is friend of linksの「subject label」は、リンクされた「subject」の「name」です。 |
-| **DR-118 Object Label** | is friend of linksの「object label」は、リンクされた「object」の「name」です。 |
-| **DR-119 Is Friend of is Stated and in** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「friend of is in」が設定されている場合、is friend of linksは「Friend of is Stated and in」と見なされます。 |
-| **DR-120 Conclusion Count** | Is friend of linksの「conclusion count」は、次の優先順位で決まります:<br>1. フラグ「friend of is concluded」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
-| **DR-121 Stated Count** | Is friend of linksの「stated count」は、次の優先順位で決まります:<br>1. フラグ「friend of is stated and in」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
-| **DR-122 Name** | has home linkの「name」は subject label、続いて 「 has home 」、続いて object label として計算されます。 |
-| **DR-123 Has Home is in** | has home linkの「has home is in」は、リンクされた「reasoning」が「Home is in」を持つとき真になります。 |
-| **DR-124 Has Home Holds** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「home is in」が設定されている場合、has home linkは「Home Holds」を持つと見なされます。 |
-| **DR-125 Lives At is in** | has home linkの「lives at is in」は、リンクされた「reasoning」が「In」であるとき真になります。 |
-| **DR-126 Subproperty is on** | has home linkの「subproperty is on」は、リンクされた「reasoning」が「On」であるとき真になります。 |
-| **DR-127 Lives At Holds** | 次のすべてが成り立つ: フラグ「stated」が設定されている、フラグ「home is in」が設定されている、フラグ「lives at is in」が設定されている、フラグ「subproperty is on」が設定されている、およびsubject が object でない場合、has home linkは「At Holds」を満たすと見なされます。 |
-| **DR-128 Has Home is Concluded** | 次のすべてが成り立つ: フラグ「home holds」が設定されているおよびフラグ「stated」が設定されていない場合、has home linkは「Home is Concluded」を持つと見なされます。 |
-| **DR-129 Subject Label** | has home linkの「subject label」は、リンクされた「subject」の「name」です。 |
-| **DR-130 Object Label** | has home linkの「object label」は、リンクされた「object」の「name」です。 |
-| **DR-131 Has Home is Stated and in** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「home is in」が設定されている場合、has home linkは「Home is Stated and in」を持つと見なされます。 |
-| **DR-132 Conclusion Count** | Has home linkの「conclusion count」は、次の優先順位で決まります:<br>1. フラグ「home is concluded」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
-| **DR-133 Stated Count** | Has home linkの「stated count」は、次の優先順位で決まります:<br>1. フラグ「home is stated and in」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
-| **DR-134 Name** | is spouse of linksの「name」は subject label、続いて 「 is spouse of 」、続いて object label として計算されます。 |
-| **DR-135 Is Spouse of is in** | is spouse of linksの「is spouse of is in」は、リンクされた「reasoning」が「Spouse of is in」であるとき真になります。 |
-| **DR-136 Is Spouse of Stated Here** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「spouse of is in」が設定されている場合、is spouse of linksは「Spouse of Stated Here」と見なされます。 |
-| **DR-137 Symmetric is on** | is spouse of linksの「symmetric is on」は、リンクされた「reasoning」が「On」であるとき真になります。 |
-| **DR-138 Is Spouse of Holds Reversed** | 次のすべてが成り立つ: フラグ「stated」が設定されている、フラグ「spouse of is in」が設定されている、フラグ「symmetric is on」が設定されている、およびsubject が object でない場合、is spouse of linksは「Spouse of Holds Reversed」と見なされます。 |
-| **DR-139 Is Spouse of From is Spouse of Links Reversed Count** | is spouse of linksの「is spouse of from is spouse of links reversed count」は is spouse of linksに関連する「is spouse of links」の件数 です。 |
-| **DR-140 Is Spouse of Holds** | 次のいずれかが成り立つ: フラグ「spouse of stated here」が設定されているまたはis spouse of from is spouse of links reversed count が 0 より大きい場合、is spouse of linksは「Spouse of Holds」と見なされます。 |
-| **DR-141 Is Spouse of is Concluded** | 次のすべてが成り立つ: フラグ「spouse of holds」が設定されているおよびフラグ「stated」が設定されていない場合、is spouse of linksは「Spouse of is Concluded」と見なされます。 |
-| **DR-142 Subject Label** | is spouse of linksの「subject label」は、リンクされた「subject」の「name」です。 |
-| **DR-143 Object Label** | is spouse of linksの「object label」は、リンクされた「object」の「name」です。 |
-| **DR-144 Is Spouse of is Stated and in** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「spouse of is in」が設定されている場合、is spouse of linksは「Spouse of is Stated and in」と見なされます。 |
-| **DR-145 Conclusion Count** | Is spouse of linksの「conclusion count」は、次の優先順位で決まります:<br>1. フラグ「spouse of is concluded」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
-| **DR-146 Stated Count** | Is spouse of linksの「stated count」は、次の優先順位で決まります:<br>1. フラグ「spouse of is stated and in」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
-| **DR-147 Name** | attends linkの「name」は subject label、続いて 「 attends 」、続いて object label として計算されます。 |
-| **DR-148 Attends is in** | attends linkの「attends is in」は、リンクされた「reasoning」が「In」であるとき真になります。 |
-| **DR-149 Attends Holds** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「attends is in」が設定されている場合、attends linkは「Holds」を満たすと見なされます。 |
-| **DR-150 Subject is Student** | attends linkの「subject is student」は、リンクされた「subject」が「Student」であるとき真になります。 |
-| **DR-151 Object is Big School** | attends linkの「object is big school」は、リンクされた「object」が「Big School」であるとき真になります。 |
-| **DR-152 Attends is Concluded** | 次のすべてが成り立つ: フラグ「attends holds」が設定されているおよびフラグ「stated」が設定されていない場合、attends linkは「Is Concluded」を満たすと見なされます。 |
-| **DR-153 Subject Label** | attends linkの「subject label」は、リンクされた「subject」の「name」です。 |
-| **DR-154 Object Label** | attends linkの「object label」は、リンクされた「object」の「name」です。 |
-| **DR-155 Attends is Stated and in** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「attends is in」が設定されている場合、attends linkは「Is Stated and in」を満たすと見なされます。 |
-| **DR-156 Conclusion Count** | Attends linkの「conclusion count」は、次の優先順位で決まります:<br>1. フラグ「attends is concluded」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
-| **DR-157 Stated Count** | Attends linkの「stated count」は、次の優先順位で決まります:<br>1. フラグ「attends is stated and in」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
-| **DR-158 Name** | is ancestor of linksの「name」は subject label、続いて 「 is ancestor of 」、続いて object label として計算されます。 |
-| **DR-159 Is Ancestor of is in** | is ancestor of linksの「is ancestor of is in」は、リンクされた「reasoning」が「Ancestor of is in」であるとき真になります。 |
-| **DR-160 Is Ancestor of Stated Here** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「ancestor of is in」が設定されている場合、is ancestor of linksは「Ancestor of Stated Here」と見なされます。 |
-| **DR-161 Is Ancestor of From is Parent of Links Count** | is ancestor of linksの「is ancestor of from is parent of links count」は is ancestor of linksに関連する「is parent of links」の件数 です。 |
-| **DR-162 Holds Directly** | 次のいずれかが成り立つ: フラグ「ancestor of stated here」が設定されているまたはis ancestor of from is parent of links count が 0 より大きい場合、is ancestor of linksは「Directly」を満たすと見なされます。 |
-| **DR-163 Is Ancestor of Reach Count** | is ancestor of linksの「is ancestor of reach count」は is ancestor of linksに関連する「vw is ancestor of links closure where holds directly」の件数 です。 |
-| **DR-164 Transitive is on** | is ancestor of linksの「transitive is on」は、リンクされた「reasoning」が「On」であるとき真になります。 |
-| **DR-165 Is Ancestor of Holds** | 次のいずれかが成り立つ: フラグ「holds directly」が設定されているまたは次のすべてが成り立つ: フラグ「transitive is on」が設定されているおよびis ancestor of reach count が 0 より大きい場合、is ancestor of linksは「Ancestor of Holds」と見なされます。 |
-| **DR-166 Is Ancestor of is Concluded** | 次のすべてが成り立つ: フラグ「ancestor of holds」が設定されているおよびフラグ「stated」が設定されていない場合、is ancestor of linksは「Ancestor of is Concluded」と見なされます。 |
-| **DR-167 Subject Label** | is ancestor of linksの「subject label」は、リンクされた「subject」の「name」です。 |
-| **DR-168 Object Label** | is ancestor of linksの「object label」は、リンクされた「object」の「name」です。 |
-| **DR-169 Is Ancestor of is Stated and in** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「ancestor of is in」が設定されている場合、is ancestor of linksは「Ancestor of is Stated and in」と見なされます。 |
-| **DR-170 Conclusion Count** | Is ancestor of linksの「conclusion count」は、次の優先順位で決まります:<br>1. フラグ「ancestor of is concluded」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
-| **DR-171 Stated Count** | Is ancestor of linksの「stated count」は、次の優先順位で決まります:<br>1. フラグ「ancestor of is stated and in」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
-| **DR-172 Name** | lives at linkの「name」は subject label、続いて 「 lives at 」、続いて object label として計算されます。 |
-| **DR-173 Lives At is in** | lives at linkの「lives at is in」は、リンクされた「reasoning」が「In」であるとき真になります。 |
-| **DR-174 Lives At Stated Here** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「lives at is in」が設定されている場合、lives at linkは「At Stated Here」を満たすと見なされます。 |
-| **DR-175 Lives At From Has Home Links Count** | lives at linkの「lives at from has home links count」は lives at linkに関連する「has home links」の件数 です。 |
-| **DR-176 Lives At From Lives At Paths Count** | lives at linkの「lives at from lives at paths count」は lives at linkに関連する「lives at paths」の件数 です。 |
-| **DR-177 Lives At Holds** | 次のいずれかが成り立つ: フラグ「lives at stated here」が設定されている、lives at from has home links count が 0 より大きい、またはlives at from lives at paths count が 0 より大きい場合、lives at linkは「At Holds」を満たすと見なされます。 |
-| **DR-178 Lives At is Concluded** | 次のすべてが成り立つ: フラグ「lives at holds」が設定されているおよびフラグ「stated」が設定されていない場合、lives at linkは「At is Concluded」を満たすと見なされます。 |
-| **DR-179 Subject Label** | lives at linkの「subject label」は、リンクされた「subject」の「name」です。 |
-| **DR-180 Object Label** | lives at linkの「object label」は、リンクされた「object」の「name」です。 |
-| **DR-181 Lives At is Stated and in** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「lives at is in」が設定されている場合、lives at linkは「At is Stated and in」を満たすと見なされます。 |
-| **DR-182 Conclusion Count** | Lives at linkの「conclusion count」は、次の優先順位で決まります:<br>1. フラグ「lives at is concluded」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
-| **DR-183 Stated Count** | Lives at linkの「stated count」は、次の優先順位で決まります:<br>1. フラグ「lives at is stated and in」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
-| **DR-184 Name** | parent home linkの「name」は subject label、続いて 「 makes their home with their parent 」、続いて object label として計算されます。 |
-| **DR-185 Parent Home is in** | parent home linkの「parent home is in」は、リンクされた「reasoning」が「In」であるとき真になります。 |
-| **DR-186 Parent Home Stated Here** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「parent home is in」が設定されている場合、parent home linkは「Parent Home Stated Here」と記録されます。 |
-| **DR-187 Parent Home From Parent Home Paths Count** | parent home linkの「parent home from parent home paths count」は parent home linkに関連する「parent home paths」の件数 です。 |
-| **DR-188 Parent Home Holds** | 次のいずれかが成り立つ: フラグ「parent home stated here」が設定されているまたはparent home from parent home paths count が 0 より大きい場合、parent home linkは「Parent Home Holds」と記録されます。 |
-| **DR-189 Home With is in** | parent home linkの「home with is in」は、リンクされた「reasoning」が「In」であるとき真になります。 |
-| **DR-190 Subproperty is on** | parent home linkの「subproperty is on」は、リンクされた「reasoning」が「On」であるとき真になります。 |
-| **DR-191 Home With Holds** | 次のすべてが成り立つ: フラグ「stated」が設定されている、フラグ「home with is in」が設定されている、フラグ「parent home is in」が設定されている、フラグ「subproperty is on」が設定されている、およびsubject が object でない場合、parent home linkは「Home With Holds」と記録されます。 |
-| **DR-192 Parent Home is Concluded** | 次のすべてが成り立つ: フラグ「parent home holds」が設定されているおよびフラグ「stated」が設定されていない場合、parent home linkは「Parent Home is Concluded」と記録されます。 |
-| **DR-193 Subject Label** | parent home linkの「subject label」は、リンクされた「subject」の「name」です。 |
-| **DR-194 Object Label** | parent home linkの「object label」は、リンクされた「object」の「name」です。 |
-| **DR-195 Parent Home is Stated and in** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「parent home is in」が設定されている場合、parent home linkは「Parent Home is Stated and in」と記録されます。 |
-| **DR-196 Conclusion Count** | Parent home linkの「conclusion count」は、次の優先順位で決まります:<br>1. フラグ「parent home is concluded」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
-| **DR-197 Stated Count** | Parent home linkの「stated count」は、次の優先順位で決まります:<br>1. フラグ「parent home is stated and in」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
-| **DR-198 Name** | spouse home linkの「name」は subject label、続いて 「 makes their home with their spouse 」、続いて object label として計算されます。 |
-| **DR-199 Spouse Home is in** | spouse home linkの「spouse home is in」は、リンクされた「reasoning」が「In」であるとき真になります。 |
-| **DR-200 Spouse Home Stated Here** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「spouse home is in」が設定されている場合、spouse home linkは「Spouse Home Stated Here」と記録されます。 |
-| **DR-201 Spouse Home From Spouse Home Paths Count** | spouse home linkの「spouse home from spouse home paths count」は spouse home linkに関連する「spouse home paths」の件数 です。 |
-| **DR-202 Spouse Home Holds** | 次のいずれかが成り立つ: フラグ「spouse home stated here」が設定されているまたはspouse home from spouse home paths count が 0 より大きい場合、spouse home linkは「Spouse Home Holds」と記録されます。 |
-| **DR-203 Home With is in** | spouse home linkの「home with is in」は、リンクされた「reasoning」が「In」であるとき真になります。 |
-| **DR-204 Subproperty is on** | spouse home linkの「subproperty is on」は、リンクされた「reasoning」が「On」であるとき真になります。 |
-| **DR-205 Home With Holds** | 次のすべてが成り立つ: フラグ「stated」が設定されている、フラグ「home with is in」が設定されている、フラグ「spouse home is in」が設定されている、フラグ「subproperty is on」が設定されている、およびsubject が object でない場合、spouse home linkは「Home With Holds」と記録されます。 |
-| **DR-206 Spouse Home is Concluded** | 次のすべてが成り立つ: フラグ「spouse home holds」が設定されているおよびフラグ「stated」が設定されていない場合、spouse home linkは「Spouse Home is Concluded」と記録されます。 |
-| **DR-207 Subject Label** | spouse home linkの「subject label」は、リンクされた「subject」の「name」です。 |
-| **DR-208 Object Label** | spouse home linkの「object label」は、リンクされた「object」の「name」です。 |
-| **DR-209 Spouse Home is Stated and in** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「spouse home is in」が設定されている場合、spouse home linkは「Spouse Home is Stated and in」と記録されます。 |
-| **DR-210 Conclusion Count** | Spouse home linkの「conclusion count」は、次の優先順位で決まります:<br>1. フラグ「spouse home is concluded」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
-| **DR-211 Stated Count** | Spouse home linkの「stated count」は、次の優先順位で決まります:<br>1. フラグ「spouse home is stated and in」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
-| **DR-212 Name** | is grandparent of linksの「name」は subject label、続いて 「 is grandparent of 」、続いて object label として計算されます。 |
-| **DR-213 Is Grandparent of is in** | is grandparent of linksの「is grandparent of is in」は、リンクされた「reasoning」が「Grandparent of is in」であるとき真になります。 |
-| **DR-214 Is Grandparent of Stated Here** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「grandparent of is in」が設定されている場合、is grandparent of linksは「Grandparent of Stated Here」と見なされます。 |
-| **DR-215 Is Grandparent of From is Grandparent of Paths Count** | is grandparent of linksの「is grandparent of from is grandparent of paths count」は is grandparent of linksに関連する「is grandparent of paths」の件数 です。 |
-| **DR-216 Is Grandparent of Holds** | 次のいずれかが成り立つ: フラグ「grandparent of stated here」が設定されているまたはis grandparent of from is grandparent of paths count が 0 より大きい場合、is grandparent of linksは「Grandparent of Holds」と見なされます。 |
-| **DR-217 Is Grandparent of is Concluded** | 次のすべてが成り立つ: フラグ「grandparent of holds」が設定されているおよびフラグ「stated」が設定されていない場合、is grandparent of linksは「Grandparent of is Concluded」と見なされます。 |
-| **DR-218 Subject Label** | is grandparent of linksの「subject label」は、リンクされた「subject」の「name」です。 |
-| **DR-219 Object Label** | is grandparent of linksの「object label」は、リンクされた「object」の「name」です。 |
-| **DR-220 Is Grandparent of is Stated and in** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「grandparent of is in」が設定されている場合、is grandparent of linksは「Grandparent of is Stated and in」と見なされます。 |
-| **DR-221 Conclusion Count** | Is grandparent of linksの「conclusion count」は、次の優先順位で決まります:<br>1. フラグ「grandparent of is concluded」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
-| **DR-222 Stated Count** | Is grandparent of linksの「stated count」は、次の優先順位で決まります:<br>1. フラグ「grandparent of is stated and in」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
-| **DR-223 Name** | is sibling of linksの「name」は subject label、続いて 「 is sibling of 」、続いて object label として計算されます。 |
-| **DR-224 Is Sibling of is in** | is sibling of linksの「is sibling of is in」は、リンクされた「reasoning」が「Sibling of is in」であるとき真になります。 |
-| **DR-225 Is Sibling of Stated Here** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「sibling of is in」が設定されている場合、is sibling of linksは「Sibling of Stated Here」と見なされます。 |
-| **DR-226 Symmetric is on** | is sibling of linksの「symmetric is on」は、リンクされた「reasoning」が「On」であるとき真になります。 |
-| **DR-227 Is Sibling of Holds Reversed** | 次のすべてが成り立つ: フラグ「stated」が設定されている、フラグ「sibling of is in」が設定されている、フラグ「symmetric is on」が設定されている、およびsubject が object でない場合、is sibling of linksは「Sibling of Holds Reversed」と見なされます。 |
-| **DR-228 Is Sibling of From is Sibling of Links Reversed Count** | is sibling of linksの「is sibling of from is sibling of links reversed count」は is sibling of linksに関連する「is sibling of links」の件数 です。 |
-| **DR-229 Is Sibling of Holds** | 次のいずれかが成り立つ: フラグ「sibling of stated here」が設定されているまたはis sibling of from is sibling of links reversed count が 0 より大きい場合、is sibling of linksは「Sibling of Holds」と見なされます。 |
-| **DR-230 Is Sibling of is Concluded** | 次のすべてが成り立つ: フラグ「sibling of holds」が設定されているおよびフラグ「stated」が設定されていない場合、is sibling of linksは「Sibling of is Concluded」と見なされます。 |
-| **DR-231 Subject Label** | is sibling of linksの「subject label」は、リンクされた「subject」の「name」です。 |
-| **DR-232 Object Label** | is sibling of linksの「object label」は、リンクされた「object」の「name」です。 |
-| **DR-233 Is Sibling of is Stated and in** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「sibling of is in」が設定されている場合、is sibling of linksは「Sibling of is Stated and in」と見なされます。 |
-| **DR-234 Conclusion Count** | Is sibling of linksの「conclusion count」は、次の優先順位で決まります:<br>1. フラグ「sibling of is concluded」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
-| **DR-235 Stated Count** | Is sibling of linksの「stated count」は、次の優先順位で決まります:<br>1. フラグ「sibling of is stated and in」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
-| **DR-236 Name** | teaches at linkの「name」は subject label、続いて 「 teaches at 」、続いて object label として計算されます。 |
-| **DR-237 Teaches At is in** | teaches at linkの「teaches at is in」は、リンクされた「reasoning」が「In」であるとき真になります。 |
-| **DR-238 Teaches At Stated Here** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「teaches at is in」が設定されている場合、teaches at linkは「At Stated Here」を満たすと見なされます。 |
-| **DR-239 Teaches At From Teaches At Paths Count** | teaches at linkの「teaches at from teaches at paths count」は teaches at linkに関連する「teaches at paths」の件数 です。 |
-| **DR-240 Teaches At Holds** | 次のいずれかが成り立つ: フラグ「teaches at stated here」が設定されているまたはteaches at from teaches at paths count が 0 より大きい場合、teaches at linkは「At Holds」を満たすと見なされます。 |
-| **DR-241 Teaches At is Concluded** | 次のすべてが成り立つ: フラグ「teaches at holds」が設定されているおよびフラグ「stated」が設定されていない場合、teaches at linkは「At is Concluded」を満たすと見なされます。 |
-| **DR-242 Subject Label** | teaches at linkの「subject label」は、リンクされた「subject」の「name」です。 |
-| **DR-243 Object Label** | teaches at linkの「object label」は、リンクされた「object」の「name」です。 |
-| **DR-244 Teaches At is Stated and in** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「teaches at is in」が設定されている場合、teaches at linkは「At is Stated and in」を満たすと見なされます。 |
-| **DR-245 Conclusion Count** | Teaches at linkの「conclusion count」は、次の優先順位で決まります:<br>1. フラグ「teaches at is concluded」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
-| **DR-246 Stated Count** | Teaches at linkの「stated count」は、次の優先順位で決まります:<br>1. フラグ「teaches at is stated and in」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
-| **DR-247 Name** | home with linkの「name」は subject label、続いて 「 makes their home with 」、続いて object label として計算されます。 |
-| **DR-248 Home With is in** | home with linkの「home with is in」は、リンクされた「reasoning」が「In」であるとき真になります。 |
-| **DR-249 Home With Stated Here** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「home with is in」が設定されている場合、home with linkは「Home With Stated Here」と記録されます。 |
-| **DR-250 Home With From Parent Home Links Count** | home with linkの「home with from parent home links count」は home with linkに関連する「parent home links」の件数 です。 |
-| **DR-251 Home With From Parent Home Paths Count** | home with linkの「home with from parent home paths count」は home with linkに関連する「parent home paths」の件数 です。 |
-| **DR-252 Home With From Spouse Home Links Count** | home with linkの「home with from spouse home links count」は home with linkに関連する「spouse home links」の件数 です。 |
-| **DR-253 Home With From Spouse Home Paths Count** | home with linkの「home with from spouse home paths count」は home with linkに関連する「spouse home paths」の件数 です。 |
-| **DR-254 Holds Directly** | 次のいずれかが成り立つ: フラグ「home with stated here」が設定されている、home with from parent home links count が 0 より大きい、home with from parent home paths count が 0 より大きい、home with from spouse home links count が 0 より大きい、またはhome with from spouse home paths count が 0 より大きい場合、home with linkは「Directly」を満たすと見なされます。 |
-| **DR-255 Home With Reach Count** | home with linkの「home with reach count」は home with linkに関連する「vw home with links closure where holds directly」の件数 です。 |
-| **DR-256 Transitive is on** | home with linkの「transitive is on」は、リンクされた「reasoning」が「On」であるとき真になります。 |
-| **DR-257 Home With Holds** | 次のいずれかが成り立つ: フラグ「holds directly」が設定されているまたは次のすべてが成り立つ: フラグ「transitive is on」が設定されているおよびhome with reach count が 0 より大きい場合、home with linkは「Home With Holds」と記録されます。 |
-| **DR-258 Home With is Concluded** | 次のすべてが成り立つ: フラグ「home with holds」が設定されているおよびフラグ「stated」が設定されていない場合、home with linkは「Home With is Concluded」と記録されます。 |
-| **DR-259 Subject Label** | home with linkの「subject label」は、リンクされた「subject」の「name」です。 |
-| **DR-260 Object Label** | home with linkの「object label」は、リンクされた「object」の「name」です。 |
-| **DR-261 Home With is Stated and in** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「home with is in」が設定されている場合、home with linkは「Home With is Stated and in」と記録されます。 |
-| **DR-262 Conclusion Count** | Home with linkの「conclusion count」は、次の優先順位で決まります:<br>1. フラグ「home with is concluded」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
-| **DR-263 Stated Count** | Home with linkの「stated count」は、次の優先順位で決まります:<br>1. フラグ「home with is stated and in」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
-| **DR-264 Name** | is classmate of linksの「name」は subject label、続いて 「 is classmate of 」、続いて object label として計算されます。 |
-| **DR-265 Is Classmate of is in** | is classmate of linksの「is classmate of is in」は、リンクされた「reasoning」が「Classmate of is in」であるとき真になります。 |
-| **DR-266 Is Classmate of Stated Here** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「classmate of is in」が設定されている場合、is classmate of linksは「Classmate of Stated Here」と見なされます。 |
-| **DR-267 Symmetric is on** | is classmate of linksの「symmetric is on」は、リンクされた「reasoning」が「On」であるとき真になります。 |
-| **DR-268 Is Classmate of Holds Reversed** | 次のすべてが成り立つ: フラグ「stated」が設定されている、フラグ「classmate of is in」が設定されている、フラグ「symmetric is on」が設定されている、およびsubject が object でない場合、is classmate of linksは「Classmate of Holds Reversed」と見なされます。 |
-| **DR-269 Is Classmate of From is Classmate of Links Reversed Count** | is classmate of linksの「is classmate of from is classmate of links reversed count」は is classmate of linksに関連する「is classmate of links」の件数 です。 |
-| **DR-270 Is Classmate of Holds** | 次のいずれかが成り立つ: フラグ「classmate of stated here」が設定されているまたはis classmate of from is classmate of links reversed count が 0 より大きい場合、is classmate of linksは「Classmate of Holds」と見なされます。 |
-| **DR-271 Is Classmate of is Concluded** | 次のすべてが成り立つ: フラグ「classmate of holds」が設定されているおよびフラグ「stated」が設定されていない場合、is classmate of linksは「Classmate of is Concluded」と見なされます。 |
-| **DR-272 Subject Label** | is classmate of linksの「subject label」は、リンクされた「subject」の「name」です。 |
-| **DR-273 Object Label** | is classmate of linksの「object label」は、リンクされた「object」の「name」です。 |
-| **DR-274 Is Classmate of is Stated and in** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「classmate of is in」が設定されている場合、is classmate of linksは「Classmate of is Stated and in」と見なされます。 |
-| **DR-275 Conclusion Count** | Is classmate of linksの「conclusion count」は、次の優先順位で決まります:<br>1. フラグ「classmate of is concluded」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
-| **DR-276 Stated Count** | Is classmate of linksの「stated count」は、次の優先順位で決まります:<br>1. フラグ「classmate of is stated and in」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
-| **DR-277 Name** | plays at linkの「name」は subject label、続いて 「 plays at 」、続いて object label として計算されます。 |
-| **DR-278 Plays At is in** | plays at linkの「plays at is in」は、リンクされた「reasoning」が「In」であるとき真になります。 |
-| **DR-279 Plays At Holds** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「plays at is in」が設定されている場合、plays at linkは「At Holds」を満たすと見なされます。 |
-| **DR-280 Plays At is Concluded** | 次のすべてが成り立つ: フラグ「plays at holds」が設定されているおよびフラグ「stated」が設定されていない場合、plays at linkは「At is Concluded」を満たすと見なされます。 |
-| **DR-281 Subject Label** | plays at linkの「subject label」は、リンクされた「subject」の「name」です。 |
-| **DR-282 Object Label** | plays at linkの「object label」は、リンクされた「object」の「name」です。 |
-| **DR-283 Plays At is Stated and in** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「plays at is in」が設定されている場合、plays at linkは「At is Stated and in」を満たすと見なされます。 |
-| **DR-284 Conclusion Count** | Plays at linkの「conclusion count」は、次の優先順位で決まります:<br>1. フラグ「plays at is concluded」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
-| **DR-285 Stated Count** | Plays at linkの「stated count」は、次の優先順位で決まります:<br>1. フラグ「plays at is stated and in」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
-| **DR-286 Name** | teaches linkの「name」は subject label、続いて 「 teaches 」、続いて object label として計算されます。 |
-| **DR-287 Teaches is in** | teaches linkの「teaches is in」は、リンクされた「reasoning」が「In」であるとき真になります。 |
-| **DR-288 Teaches Holds** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「teaches is in」が設定されている場合、teaches linkは「Holds」を満たすと見なされます。 |
-| **DR-289 Teaches is Concluded** | 次のすべてが成り立つ: フラグ「teaches holds」が設定されているおよびフラグ「stated」が設定されていない場合、teaches linkは「Is Concluded」を満たすと見なされます。 |
-| **DR-290 Subject Label** | teaches linkの「subject label」は、リンクされた「subject」の「name」です。 |
-| **DR-291 Object Label** | teaches linkの「object label」は、リンクされた「object」の「name」です。 |
-| **DR-292 Teaches is Stated and in** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「teaches is in」が設定されている場合、teaches linkは「Is Stated and in」を満たすと見なされます。 |
-| **DR-293 Conclusion Count** | Teaches linkの「conclusion count」は、次の優先順位で決まります:<br>1. フラグ「teaches is concluded」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
-| **DR-294 Stated Count** | Teaches linkの「stated count」は、次の優先順位で決まります:<br>1. フラグ「teaches is stated and in」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
-| **DR-295 World Now** | reasoningの「world now」は clock instant に値がある場合は 次のすべてが成り立つ: フラグ「clock is running」が設定されているおよびclock set at に値がある場合は clock instant の clock set at から 現在の日時 までの秒数 かける clock speed を小数第 0 位に丸めたもの 秒後、それ以外の場合は clock instant、それ以外の場合は 値なし として計算されます。 ⚠︎ 機械的 <!-- rulespeak:reword --> |
-| **DR-296 Attends Links Conclusion Count** | reasoningの「attends links conclusion count」は reasoningに関連する「attends links」全体での「conclusion count」の合計 です。 |
-| **DR-297 Attends Links Stated Count** | reasoningの「attends links stated count」は reasoningに関連する「attends links」全体での「stated count」の合計 です。 |
-| **DR-298 Has Home Links Conclusion Count** | reasoningの「has home links conclusion count」は reasoningに関連する「has home links」全体での「conclusion count」の合計 です。 |
-| **DR-299 Has Home Links Stated Count** | reasoningの「has home links stated count」は reasoningに関連する「has home links」全体での「stated count」の合計 です。 |
-| **DR-300 Home With Links Conclusion Count** | reasoningの「home with links conclusion count」は reasoningに関連する「home with links」全体での「conclusion count」の合計 です。 |
-| **DR-301 Home With Links Stated Count** | reasoningの「home with links stated count」は reasoningに関連する「home with links」全体での「stated count」の合計 です。 |
-| **DR-302 Individuals Conclusion Count** | reasoningの「individuals conclusion count」は reasoningに関連する「individuals」全体での「conclusion count」の合計 です。 |
-| **DR-303 Individuals Contradiction Count** | reasoningの「individuals contradiction count」は reasoningに関連する「individuals」全体での「contradiction count」の合計 です。 |
-| **DR-304 Individuals Stated Count** | reasoningの「individuals stated count」は reasoningに関連する「individuals」全体での「stated count」の合計 です。 |
-| **DR-305 Is Ancestor of Links Conclusion Count** | reasoningの「is ancestor of links conclusion count」は reasoningに関連する「is ancestor of links」全体での「conclusion count」の合計 です。 |
-| **DR-306 Is Ancestor of Links Stated Count** | reasoningの「is ancestor of links stated count」は reasoningに関連する「is ancestor of links」全体での「stated count」の合計 です。 |
-| **DR-307 Is Classmate of Links Conclusion Count** | reasoningの「is classmate of links conclusion count」は reasoningに関連する「is classmate of links」全体での「conclusion count」の合計 です。 |
-| **DR-308 Is Classmate of Links Stated Count** | reasoningの「is classmate of links stated count」は reasoningに関連する「is classmate of links」全体での「stated count」の合計 です。 |
-| **DR-309 Is Friend of Links Conclusion Count** | reasoningの「is friend of links conclusion count」は reasoningに関連する「is friend of links」全体での「conclusion count」の合計 です。 |
-| **DR-310 Is Friend of Links Stated Count** | reasoningの「is friend of links stated count」は reasoningに関連する「is friend of links」全体での「stated count」の合計 です。 |
-| **DR-311 Is Grandparent of Links Conclusion Count** | reasoningの「is grandparent of links conclusion count」は reasoningに関連する「is grandparent of links」全体での「conclusion count」の合計 です。 |
-| **DR-312 Is Grandparent of Links Stated Count** | reasoningの「is grandparent of links stated count」は reasoningに関連する「is grandparent of links」全体での「stated count」の合計 です。 |
-| **DR-313 Is Parent of Links Conclusion Count** | reasoningの「is parent of links conclusion count」は reasoningに関連する「is parent of links」全体での「conclusion count」の合計 です。 |
-| **DR-314 Is Parent of Links Contradiction Count** | reasoningの「is parent of links contradiction count」は reasoningに関連する「is parent of links」全体での「contradiction count」の合計 です。 |
-| **DR-315 Is Parent of Links Stated Count** | reasoningの「is parent of links stated count」は reasoningに関連する「is parent of links」全体での「stated count」の合計 です。 |
-| **DR-316 Is Sibling of Links Conclusion Count** | reasoningの「is sibling of links conclusion count」は reasoningに関連する「is sibling of links」全体での「conclusion count」の合計 です。 |
-| **DR-317 Is Sibling of Links Stated Count** | reasoningの「is sibling of links stated count」は reasoningに関連する「is sibling of links」全体での「stated count」の合計 です。 |
-| **DR-318 Is Spouse of Links Conclusion Count** | reasoningの「is spouse of links conclusion count」は reasoningに関連する「is spouse of links」全体での「conclusion count」の合計 です。 |
-| **DR-319 Is Spouse of Links Stated Count** | reasoningの「is spouse of links stated count」は reasoningに関連する「is spouse of links」全体での「stated count」の合計 です。 |
-| **DR-320 Lives At Links Conclusion Count** | reasoningの「lives at links conclusion count」は reasoningに関連する「lives at links」全体での「conclusion count」の合計 です。 |
-| **DR-321 Lives At Links Stated Count** | reasoningの「lives at links stated count」は reasoningに関連する「lives at links」全体での「stated count」の合計 です。 |
-| **DR-322 Parent Home Links Conclusion Count** | reasoningの「parent home links conclusion count」は reasoningに関連する「parent home links」全体での「conclusion count」の合計 です。 |
-| **DR-323 Parent Home Links Stated Count** | reasoningの「parent home links stated count」は reasoningに関連する「parent home links」全体での「stated count」の合計 です。 |
-| **DR-324 Plays At Links Conclusion Count** | reasoningの「plays at links conclusion count」は reasoningに関連する「plays at links」全体での「conclusion count」の合計 です。 |
-| **DR-325 Plays At Links Stated Count** | reasoningの「plays at links stated count」は reasoningに関連する「plays at links」全体での「stated count」の合計 です。 |
-| **DR-326 Spouse Home Links Conclusion Count** | reasoningの「spouse home links conclusion count」は reasoningに関連する「spouse home links」全体での「conclusion count」の合計 です。 |
-| **DR-327 Spouse Home Links Stated Count** | reasoningの「spouse home links stated count」は reasoningに関連する「spouse home links」全体での「stated count」の合計 です。 |
-| **DR-328 Teaches At Links Conclusion Count** | reasoningの「teaches at links conclusion count」は reasoningに関連する「teaches at links」全体での「conclusion count」の合計 です。 |
-| **DR-329 Teaches At Links Stated Count** | reasoningの「teaches at links stated count」は reasoningに関連する「teaches at links」全体での「stated count」の合計 です。 |
-| **DR-330 Teaches Links Conclusion Count** | reasoningの「teaches links conclusion count」は reasoningに関連する「teaches links」全体での「conclusion count」の合計 です。 |
-| **DR-331 Teaches Links Stated Count** | reasoningの「teaches links stated count」は reasoningに関連する「teaches links」全体での「stated count」の合計 です。 |
-| **DR-332 Bandstand Member Count** | reasoningの「bandstand member count」は reasoningの「individuals」のうち、「Bandstand」であるものの件数 です。 |
-| **DR-333 Big School Member Count** | reasoningの「big school member count」は reasoningの「individuals」のうち、「Big School」であるものの件数 です。 |
-| **DR-334 Big School Student Member Count** | reasoningの「big school student member count」は reasoningの「individuals」のうち、「Big School Student」であるものの件数 です。 |
-| **DR-335 Building Member Count** | reasoningの「building member count」は reasoningの「individuals」のうち、「Building」であるものの件数 です。 |
-| **DR-336 Child At Home Member Count** | reasoningの「child at home member count」は reasoningの「individuals」のうち、「Child At Home」であるものの件数 です。 |
-| **DR-337 Empty Building Member Count** | reasoningの「empty building member count」は reasoningの「individuals」のうち、「Empty Building」であるものの件数 です。 |
-| **DR-338 Has No Home Stated Member Count** | reasoningの「has no home stated member count」は reasoningの「individuals」のうち、「Has No Home Stated」であるものの件数 です。 |
-| **DR-339 House Member Count** | reasoningの「house member count」は reasoningの「individuals」のうち、「House」であるものの件数 です。 |
-| **DR-340 Juggles Member Count** | reasoningの「juggles member count」は reasoningの「individuals」のうち、「Juggles」であるものの件数 です。 |
-| **DR-341 Not a Parent Member Count** | reasoningの「not a parent member count」は reasoningの「individuals」のうち、「Not a Parent」であるものの件数 です。 |
-| **DR-342 Person Member Count** | reasoningの「person member count」は reasoningの「individuals」のうち、「Person」であるものの件数 です。 |
-| **DR-343 School Member Count** | reasoningの「school member count」は reasoningの「individuals」のうち、「School」であるものの件数 です。 |
-| **DR-344 Student Member Count** | reasoningの「student member count」は reasoningの「individuals」のうち、「Student」であるものの件数 です。 |
-| **DR-345 Teacher Member Count** | reasoningの「teacher member count」は reasoningの「individuals」のうち、「Teacher」であるものの件数 です。 |
-| **DR-346 Count of Stated Facts** | reasoningの「count of stated facts」は attends links stated count たす has home links stated count たす home with links stated count たす individuals stated count たす is ancestor of links stated count たす is classmate of links stated count たす is friend of links stated count たす is grandparent of links stated count たす is parent of links stated count たす is sibling of links stated count たす is spouse of links stated count たす lives at links stated count たす parent home links stated count たす plays at links stated count たす spouse home links stated count たす teaches at links stated count たす teaches links stated count として計算されます。 |
-| **DR-347 Count of Conclusions** | reasoningの「count of conclusions」は attends links conclusion count たす has home links conclusion count たす home with links conclusion count たす individuals conclusion count たす is ancestor of links conclusion count たす is classmate of links conclusion count たす is friend of links conclusion count たす is grandparent of links conclusion count たす is parent of links conclusion count たす is sibling of links conclusion count たす is spouse of links conclusion count たす lives at links conclusion count たす parent home links conclusion count たす plays at links conclusion count たす spouse home links conclusion count たす teaches at links conclusion count たす teaches links conclusion count として計算されます。 |
-| **DR-348 Count of Contradictions** | reasoningの「count of contradictions」は individuals contradiction count たす is parent of links contradiction count として計算されます。 |
-| **DR-349 Count of Violations** | reasoningの「count of violations」は 0 として計算されます。 |
-| **DR-350 Is Consistent** | 次のすべてが成り立つ: count of contradictions が 0 であるおよびcount of violations が 0 である場合、reasoningは「Consistent」と見なされます。 |
-| **DR-351 Name** | spouse home pathの「name」は path start label、続いて 「 makes their home with their spouse 」、続いて path end label として計算されます。 |
-| **DR-352 Path Start** | spouse home pathの「path start」は、リンクされた「upper」の「subject」です。 |
-| **DR-353 Path End** | spouse home pathの「path end」は、リンクされた「upper」の「object」です。 |
-| **DR-354 Upper Holds** | spouse home pathの「upper holds」は、リンクされた「upper」が「Spouse of Holds」であるとき真になります。 |
-| **DR-355 Meets** | path start が path end でない場合、spouse home pathは「」を満たすと見なされます。 |
-| **DR-356 Chain is on** | spouse home pathの「chain is on」は、リンクされた「reasoning」が「On」であるとき真になります。 |
-| **DR-357 Start is Has No Home Stated** | spouse home pathの「start is has no home stated」は、リンクされた「path start」が「Has No Home Stated」であるとき真になります。 |
-| **DR-358 Holds** | 次のすべてが成り立つ: フラグ「meets」が設定されている、フラグ「chain is on」が設定されている、フラグ「upper holds」が設定されている、およびフラグ「start is has no home stated」が設定されている場合、spouse home pathは「」を満たすと見なされます。 |
-| **DR-359 Spouse Home is in** | spouse home pathの「spouse home is in」は、リンクされた「reasoning」が「In」であるとき真になります。 |
-| **DR-360 Spouse Home Holds** | 次のすべてが成り立つ: フラグ「holds」が設定されているおよびフラグ「spouse home is in」が設定されている場合、spouse home pathは「Spouse Home Holds」と記録されます。 |
-| **DR-361 Home With is in** | spouse home pathの「home with is in」は、リンクされた「reasoning」が「In」であるとき真になります。 |
-| **DR-362 Subproperty is on** | spouse home pathの「subproperty is on」は、リンクされた「reasoning」が「On」であるとき真になります。 |
-| **DR-363 Home With Holds** | 次のすべてが成り立つ: フラグ「holds」が設定されている、フラグ「home with is in」が設定されている、フラグ「spouse home is in」が設定されている、フラグ「subproperty is on」が設定されている、およびpath start が path end でない場合、spouse home pathは「Home With Holds」と記録されます。 |
-| **DR-364 Path Start Label** | spouse home pathの「path start label」は、リンクされた「upper」の「subject label」です。 |
-| **DR-365 Path End Label** | spouse home pathの「path end label」は、リンクされた「upper」の「object label」です。 |
-| **DR-366 Name** | parent home pathの「name」は path start label、続いて 「 makes their home with their parent 」、続いて path end label として計算されます。 |
-| **DR-367 Path Start** | parent home pathの「path start」は、リンクされた「upper」の「object」です。 |
-| **DR-368 Path End** | parent home pathの「path end」は、リンクされた「upper」の「subject」です。 |
-| **DR-369 Upper Holds** | parent home pathの「upper holds」は、リンクされた「upper」が「Child of Holds Reversed」であるとき真になります。 |
-| **DR-370 Meets** | path start が path end でない場合、parent home pathは「」を満たすと見なされます。 |
-| **DR-371 Chain is on** | parent home pathの「chain is on」は、リンクされた「reasoning」が「On」であるとき真になります。 |
-| **DR-372 Start is Child At Home** | parent home pathの「start is child at home」は、リンクされた「path start」が「Child At Home」であるとき真になります。 |
-| **DR-373 Holds** | 次のすべてが成り立つ: フラグ「meets」が設定されている、フラグ「chain is on」が設定されている、フラグ「upper holds」が設定されている、およびフラグ「start is child at home」が設定されている場合、parent home pathは「」を満たすと見なされます。 |
-| **DR-374 Parent Home is in** | parent home pathの「parent home is in」は、リンクされた「reasoning」が「In」であるとき真になります。 |
-| **DR-375 Parent Home Holds** | 次のすべてが成り立つ: フラグ「holds」が設定されているおよびフラグ「parent home is in」が設定されている場合、parent home pathは「Parent Home Holds」と記録されます。 |
-| **DR-376 Home With is in** | parent home pathの「home with is in」は、リンクされた「reasoning」が「In」であるとき真になります。 |
-| **DR-377 Subproperty is on** | parent home pathの「subproperty is on」は、リンクされた「reasoning」が「On」であるとき真になります。 |
-| **DR-378 Home With Holds** | 次のすべてが成り立つ: フラグ「holds」が設定されている、フラグ「home with is in」が設定されている、フラグ「parent home is in」が設定されている、フラグ「subproperty is on」が設定されている、およびpath start が path end でない場合、parent home pathは「Home With Holds」と記録されます。 |
-| **DR-379 Path Start Label** | parent home pathの「path start label」は、リンクされた「upper」の「object label」です。 |
-| **DR-380 Path End Label** | parent home pathの「path end label」は、リンクされた「upper」の「subject label」です。 |
-| **DR-381 Name** | is grandparent of pathsの「name」は path start label、続いて 「 is grandparent of 」、続いて path end label、続いて 「 through 」、続いて middle label として計算されます。 |
-| **DR-382 Path Start** | is grandparent of pathsの「path start」は、リンクされた「upper」の「subject」です。 |
-| **DR-383 Middle** | is grandparent of pathsの「middle」は、リンクされた「upper」の「object」です。 |
-| **DR-384 Lower Start** | is grandparent of pathsの「lower start」は、リンクされた「lower」の「subject」です。 |
-| **DR-385 Path End** | is grandparent of pathsの「path end」は、リンクされた「lower」の「object」です。 |
-| **DR-386 Upper Holds** | is grandparent of pathsの「upper holds」は、リンクされた「upper」が「Parent of Holds」であるとき真になります。 |
-| **DR-387 Lower Holds** | is grandparent of pathsの「lower holds」は、リンクされた「lower」が「Parent of Holds」であるとき真になります。 |
-| **DR-388 Meets** | 次のすべてが成り立つ: middle が lower start であるおよびpath start が path end でない場合、is grandparent of pathsは「」を満たすと見なされます。 |
-| **DR-389 Chain is on** | is grandparent of pathsの「chain is on」は、リンクされた「reasoning」が「On」であるとき真になります。 |
-| **DR-390 Holds** | 次のすべてが成り立つ: フラグ「meets」が設定されている、フラグ「chain is on」が設定されている、フラグ「upper holds」が設定されている、およびフラグ「lower holds」が設定されている場合、is grandparent of pathsは「」を満たすと見なされます。 |
-| **DR-391 Is Grandparent of is in** | is grandparent of pathsの「is grandparent of is in」は、リンクされた「reasoning」が「Grandparent of is in」であるとき真になります。 |
-| **DR-392 Is Grandparent of Holds** | 次のすべてが成り立つ: フラグ「holds」が設定されているおよびフラグ「grandparent of is in」が設定されている場合、is grandparent of pathsは「Grandparent of Holds」と見なされます。 |
-| **DR-393 Path Start Label** | is grandparent of pathsの「path start label」は、リンクされた「upper」の「subject label」です。 |
-| **DR-394 Middle Label** | is grandparent of pathsの「middle label」は、リンクされた「upper」の「object label」です。 |
-| **DR-395 Path End Label** | is grandparent of pathsの「path end label」は、リンクされた「lower」の「object label」です。 |
-| **DR-396 Name** | lives at pathの「name」は path start label、続いて 「 lives at 」、続いて path end label、続いて 「 through 」、続いて middle label として計算されます。 |
-| **DR-397 Path Start** | lives at pathの「path start」は、リンクされた「upper」の「subject」です。 |
-| **DR-398 Middle** | lives at pathの「middle」は、リンクされた「upper」の「object」です。 |
-| **DR-399 Lower Start** | lives at pathの「lower start」は、リンクされた「lower」の「subject」です。 |
-| **DR-400 Path End** | lives at pathの「path end」は、リンクされた「lower」の「object」です。 |
-| **DR-401 Upper Holds** | lives at pathの「upper holds」は、リンクされた「upper」が「Home With Holds」であるとき真になります。 |
-| **DR-402 Lower Holds** | lives at pathの「lower holds」は、リンクされた「lower」が「Home Holds」を持つとき真になります。 |
-| **DR-403 Meets** | 次のすべてが成り立つ: middle が lower start であるおよびpath start が path end でない場合、lives at pathは「」を満たすと見なされます。 |
-| **DR-404 Chain is on** | lives at pathの「chain is on」は、リンクされた「reasoning」が「On」であるとき真になります。 |
-| **DR-405 Holds** | 次のすべてが成り立つ: フラグ「meets」が設定されている、フラグ「chain is on」が設定されている、フラグ「upper holds」が設定されている、およびフラグ「lower holds」が設定されている場合、lives at pathは「」を満たすと見なされます。 |
-| **DR-406 Lives At is in** | lives at pathの「lives at is in」は、リンクされた「reasoning」が「In」であるとき真になります。 |
-| **DR-407 Lives At Holds** | 次のすべてが成り立つ: フラグ「holds」が設定されているおよびフラグ「lives at is in」が設定されている場合、lives at pathは「At Holds」を満たすと見なされます。 |
-| **DR-408 Path Start Label** | lives at pathの「path start label」は、リンクされた「upper」の「subject label」です。 |
-| **DR-409 Middle Label** | lives at pathの「middle label」は、リンクされた「upper」の「object label」です。 |
-| **DR-410 Path End Label** | lives at pathの「path end label」は、リンクされた「lower」の「object label」です。 |
-| **DR-411 Name** | teaches at pathの「name」は path start label、続いて 「 teaches at 」、続いて path end label、続いて 「 through 」、続いて middle label として計算されます。 |
-| **DR-412 Path Start** | teaches at pathの「path start」は、リンクされた「upper」の「subject」です。 |
-| **DR-413 Middle** | teaches at pathの「middle」は、リンクされた「upper」の「object」です。 |
-| **DR-414 Lower Start** | teaches at pathの「lower start」は、リンクされた「lower」の「subject」です。 |
-| **DR-415 Path End** | teaches at pathの「path end」は、リンクされた「lower」の「object」です。 |
-| **DR-416 Upper Holds** | teaches at pathの「upper holds」は、リンクされた「upper」が「Teaches Holds」であるとき真になります。 |
-| **DR-417 Lower Holds** | teaches at pathの「lower holds」は、リンクされた「lower」が「Attends Holds」であるとき真になります。 |
-| **DR-418 Meets** | 次のすべてが成り立つ: middle が lower start であるおよびpath start が path end でない場合、teaches at pathは「」を満たすと見なされます。 |
-| **DR-419 Chain is on** | teaches at pathの「chain is on」は、リンクされた「reasoning」が「On」であるとき真になります。 |
-| **DR-420 Holds** | 次のすべてが成り立つ: フラグ「meets」が設定されている、フラグ「chain is on」が設定されている、フラグ「upper holds」が設定されている、およびフラグ「lower holds」が設定されている場合、teaches at pathは「」を満たすと見なされます。 |
-| **DR-421 Teaches At is in** | teaches at pathの「teaches at is in」は、リンクされた「reasoning」が「In」であるとき真になります。 |
-| **DR-422 Teaches At Holds** | 次のすべてが成り立つ: フラグ「holds」が設定されているおよびフラグ「teaches at is in」が設定されている場合、teaches at pathは「At Holds」を満たすと見なされます。 |
-| **DR-423 Path Start Label** | teaches at pathの「path start label」は、リンクされた「upper」の「subject label」です。 |
-| **DR-424 Middle Label** | teaches at pathの「middle label」は、リンクされた「upper」の「object label」です。 |
-| **DR-425 Path End Label** | teaches at pathの「path end label」は、リンクされた「lower」の「object label」です。 |
+| **DR-57 Keeps House At As Object Count** | individualの「keeps house at as object count」は individualの「keeps house at links」のうち、「House At Holds」を満たすものの件数 です。 |
+| **DR-58 Lives At As Object Count** | individualの「lives at as object count」は individualの「lives at links」のうち、「At Holds」を満たすものの件数 です。 |
+| **DR-59 Parent Home As Object Count** | individualの「parent home as object count」は individualの「parent home links」のうち、「Parent Home Holds」であるものの件数 です。 |
+| **DR-60 Spouse Home As Object Count** | individualの「spouse home as object count」は individualの「spouse home links」のうち、「Spouse Home Holds」であるものの件数 です。 |
+| **DR-61 Is House by Domain** | 次のすべてが成り立つ: フラグ「domain range is on」が設定されているおよび次のいずれかが成り立つ: has home as object count が 0 より大きい、keeps house at as object count が 0 より大きい、lives at as object count が 0 より大きい、parent home as object count が 0 より大きい、spouse home as object count が 0 より大きい、house number に値がある、またはon street に値がある場合、individualは「House by Domain」と見なされます。 |
+| **DR-62 House Class is in** | individualの「house class is in」は、リンクされた「reasoning」が「In」であるとき真になります。 |
+| **DR-63 Is House** | 次のすべてが成り立つ: フラグ「house class is in」が設定されているおよび次のいずれかが成り立つ: フラグ「stated house」が設定されているまたはフラグ「house by domain」が設定されている場合、individualは「House」と見なされます。 |
+| **DR-64 Juggles Class is in** | individualの「juggles class is in」は、リンクされた「reasoning」が「In」であるとき真になります。 |
+| **DR-65 Is Juggles** | 次のすべてが成り立つ: フラグ「juggles class is in」が設定されているおよび次のすべてが成り立つ: is juggler、続いて 空文字列 に値があるおよびis juggler が 真 である場合、individualは「Juggles」と見なされます。 |
+| **DR-66 Teacher Class is in** | individualの「teacher class is in」は、リンクされた「reasoning」が「In」であるとき真になります。 |
+| **DR-67 Is Teacher** | 次のすべてが成り立つ: フラグ「teacher class is in」が設定されているおよびフラグ「stated teacher」が設定されている場合、individualは「Teacher」と見なされます。 |
+| **DR-68 Is Bandstand Concluded** | 次のすべてが成り立つ: フラグ「bandstand」が設定されているおよびフラグ「stated bandstand」が設定されていない場合、individualは「Bandstand Concluded」と見なされます。 |
+| **DR-69 Is Building Concluded** | 次のすべてが成り立つ: フラグ「building」が設定されているおよびフラグ「stated building」が設定されていない場合、individualは「Building Concluded」と見なされます。 |
+| **DR-70 Is Child At Home Concluded** | 次のすべてが成り立つ: フラグ「child at home」が設定されているおよびフラグ「stated child at home」が設定されていない場合、individualは「Child At Home Concluded」と見なされます。 |
+| **DR-71 Is Has No Home Stated Concluded** | 次のすべてが成り立つ: フラグ「has no home stated」が設定されているおよびフラグ「stated has no home stated」が設定されていない場合、individualは「Has No Home Stated Concluded」と見なされます。 |
+| **DR-72 Is House Concluded** | 次のすべてが成り立つ: フラグ「house」が設定されているおよびフラグ「stated house」が設定されていない場合、individualは「House Concluded」と見なされます。 |
+| **DR-73 Is Person Concluded** | 次のすべてが成り立つ: フラグ「person」が設定されているおよびフラグ「stated person」が設定されていない場合、individualは「Person Concluded」と見なされます。 |
+| **DR-74 Is School Concluded** | 次のすべてが成り立つ: フラグ「school」が設定されているおよびフラグ「stated school」が設定されていない場合、individualは「School Concluded」と見なされます。 |
+| **DR-75 Is Student Concluded** | 次のすべてが成り立つ: フラグ「student」が設定されているおよびフラグ「stated student」が設定されていない場合、individualは「Student Concluded」と見なされます。 |
+| **DR-76 Is Teacher Concluded** | 次のすべてが成り立つ: フラグ「teacher」が設定されているおよびフラグ「stated teacher」が設定されていない場合、individualは「Teacher Concluded」と見なされます。 |
+| **DR-77 Disjoint is on** | individualの「disjoint is on」は、リンクされた「reasoning」が「On」であるとき真になります。 |
+| **DR-78 Is House and Person** | 次のすべてが成り立つ: フラグ「disjoint is on」が設定されている、フラグ「house」が設定されている、およびフラグ「person」が設定されている場合、individualは「House and Person」と見なされます。 |
+| **DR-79 Is Stated Bandstand and in** | 次のすべてが成り立つ: フラグ「stated bandstand」が設定されているおよびフラグ「bandstand class is in」が設定されている場合、individualは「Stated Bandstand and in」と見なされます。 |
+| **DR-80 Is Stated Building and in** | 次のすべてが成り立つ: フラグ「stated building」が設定されているおよびフラグ「building class is in」が設定されている場合、individualは「Stated Building and in」と見なされます。 |
+| **DR-81 Is Stated Child At Home and in** | 次のすべてが成り立つ: フラグ「stated child at home」が設定されているおよびフラグ「child at home class is in」が設定されている場合、individualは「Stated Child At Home and in」と見なされます。 |
+| **DR-82 Is Stated Has No Home Stated and in** | 次のすべてが成り立つ: フラグ「stated has no home stated」が設定されているおよびフラグ「no home stated class is in」が設定されている場合、individualは「Stated Has No Home Stated and in」と見なされます。 |
+| **DR-83 Is Stated House and in** | 次のすべてが成り立つ: フラグ「stated house」が設定されているおよびフラグ「house class is in」が設定されている場合、individualは「Stated House and in」と見なされます。 |
+| **DR-84 Is Stated Person and in** | 次のすべてが成り立つ: フラグ「stated person」が設定されているおよびフラグ「person class is in」が設定されている場合、individualは「Stated Person and in」と見なされます。 |
+| **DR-85 Is Stated School and in** | 次のすべてが成り立つ: フラグ「stated school」が設定されているおよびフラグ「school class is in」が設定されている場合、individualは「Stated School and in」と見なされます。 |
+| **DR-86 Is Stated Student and in** | 次のすべてが成り立つ: フラグ「stated student」が設定されているおよびフラグ「student class is in」が設定されている場合、individualは「Stated Student and in」と見なされます。 |
+| **DR-87 Is Stated Teacher and in** | 次のすべてが成り立つ: フラグ「stated teacher」が設定されているおよびフラグ「teacher class is in」が設定されている場合、individualは「Stated Teacher and in」と見なされます。 |
+| **DR-88 Conclusion Count** | individualの「conclusion count」は 次の条件のうち成り立つものの数: フラグ「bandstand concluded」が設定されている、フラグ「big school」が設定されている、フラグ「big school student」が設定されている、フラグ「building concluded」が設定されている、フラグ「child at home concluded」が設定されている、フラグ「empty building」が設定されている、フラグ「has no home stated concluded」が設定されている、フラグ「house concluded」が設定されている、フラグ「juggles」が設定されている、フラグ「not a parent」が設定されている、フラグ「person concluded」が設定されている、フラグ「school concluded」が設定されている、フラグ「student concluded」が設定されている、およびフラグ「teacher concluded」が設定されている として計算されます。 |
+| **DR-89 Contradiction Count** | Individualの「contradiction count」は、次の優先順位で決まります:<br>1. フラグ「house and person」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
+| **DR-90 Stated Count** | individualの「stated count」は 次の条件のうち成り立つものの数: フラグ「stated bandstand and in」が設定されている、フラグ「stated building and in」が設定されている、フラグ「stated child at home and in」が設定されている、フラグ「stated has no home stated and in」が設定されている、フラグ「stated house and in」が設定されている、フラグ「stated person and in」が設定されている、フラグ「stated school and in」が設定されている、フラグ「stated student and in」が設定されている、フラグ「stated teacher and in」が設定されている、has favorite color に値がある、has grade level に値がある、has role に値がある、house number に値がある、is juggler、続いて 空文字列 に値がある、およびon street に値がある として計算されます。 |
+| **DR-91 Name** | is parent of linksの「name」は subject label、続いて 「 is parent of 」、続いて object label として計算されます。 |
+| **DR-92 Is Child of is in** | is parent of linksの「is child of is in」は、リンクされた「reasoning」が「Child of is in」であるとき真になります。 |
+| **DR-93 Is Parent of is in** | is parent of linksの「is parent of is in」は、リンクされた「reasoning」が「Parent of is in」であるとき真になります。 |
+| **DR-94 Inverse is on** | is parent of linksの「inverse is on」は、リンクされた「reasoning」が「On」であるとき真になります。 |
+| **DR-95 Is Child of Holds Reversed** | 次のいずれかが成り立つ: 次のすべてが成り立つ: フラグ「stated」が設定されている、フラグ「child of is in」が設定されている、フラグ「parent of is in」が設定されている、フラグ「inverse is on」が設定されている、およびsubject が object でないまたは次のすべてが成り立つ: フラグ「stated as inverse」が設定されているおよびフラグ「child of is in」が設定されている場合、is parent of linksは「Child of Holds Reversed」と見なされます。 |
+| **DR-96 Is Parent of Holds** | 次のいずれかが成り立つ: 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「parent of is in」が設定されているまたは次のすべてが成り立つ: フラグ「stated as inverse」が設定されている、フラグ「child of is in」が設定されている、フラグ「parent of is in」が設定されている、フラグ「inverse is on」が設定されている、およびsubject が object でない場合、is parent of linksは「Parent of Holds」と見なされます。 |
+| **DR-97 Is Ancestor of is in** | is parent of linksの「is ancestor of is in」は、リンクされた「reasoning」が「Ancestor of is in」であるとき真になります。 |
+| **DR-98 Subproperty is on** | is parent of linksの「subproperty is on」は、リンクされた「reasoning」が「On」であるとき真になります。 |
+| **DR-99 Is Ancestor of Holds** | 次のいずれかが成り立つ: 次のすべてが成り立つ: フラグ「stated」が設定されている、フラグ「ancestor of is in」が設定されている、フラグ「parent of is in」が設定されている、フラグ「subproperty is on」が設定されている、およびsubject が object でないまたは次のすべてが成り立つ: フラグ「stated as inverse」が設定されている、フラグ「ancestor of is in」が設定されている、フラグ「child of is in」が設定されている、フラグ「parent of is in」が設定されている、フラグ「inverse is on」が設定されている、フラグ「subproperty is on」が設定されている、およびsubject が object でない場合、is parent of linksは「Ancestor of Holds」と見なされます。 |
+| **DR-100 Is Child of is Concluded Reversed** | 次のすべてが成り立つ: フラグ「child of holds reversed」が設定されているおよびフラグ「stated as inverse」が設定されていない場合、is parent of linksは「Child of is Concluded Reversed」と見なされます。 |
+| **DR-101 Is Parent of is Concluded** | 次のすべてが成り立つ: フラグ「parent of holds」が設定されているおよびフラグ「stated」が設定されていない場合、is parent of linksは「Parent of is Concluded」と見なされます。 |
+| **DR-102 Is Parent of Meets is Spouse of Count** | is parent of linksの「is parent of meets is spouse of count」は is parent of linksに関連する「is spouse of links」の件数 です。 |
+| **DR-103 Disjoint is on** | is parent of linksの「disjoint is on」は、リンクされた「reasoning」が「On」であるとき真になります。 |
+| **DR-104 Is Parent of Clashes is Spouse of** | 次のすべてが成り立つ: フラグ「disjoint is on」が設定されている、フラグ「parent of holds」が設定されている、およびis parent of meets is spouse of count が 0 より大きい場合、is parent of linksは「Parent of Clashes is Spouse of」と見なされます。 |
+| **DR-105 Subject Label** | is parent of linksの「subject label」は、リンクされた「subject」の「name」です。 |
+| **DR-106 Object Label** | is parent of linksの「object label」は、リンクされた「object」の「name」です。 |
+| **DR-107 Is Child of is Stated and in** | 次のすべてが成り立つ: フラグ「stated as inverse」が設定されているおよびフラグ「child of is in」が設定されている場合、is parent of linksは「Child of is Stated and in」と見なされます。 |
+| **DR-108 Is Parent of is Stated and in** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「parent of is in」が設定されている場合、is parent of linksは「Parent of is Stated and in」と見なされます。 |
+| **DR-109 Conclusion Count** | is parent of linksの「conclusion count」は 次の条件のうち成り立つものの数: フラグ「child of is concluded reversed」が設定されているおよびフラグ「parent of is concluded」が設定されている として計算されます。 |
+| **DR-110 Contradiction Count** | Is parent of linksの「contradiction count」は、次の優先順位で決まります:<br>1. フラグ「parent of clashes is spouse of」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
+| **DR-111 Stated Count** | is parent of linksの「stated count」は 次の条件のうち成り立つものの数: フラグ「child of is stated and in」が設定されているおよびフラグ「parent of is stated and in」が設定されている として計算されます。 |
+| **DR-112 Name** | is friend of linksの「name」は subject label、続いて 「 is friend of 」、続いて object label として計算されます。 |
+| **DR-113 Is Friend of is in** | is friend of linksの「is friend of is in」は、リンクされた「reasoning」が「Friend of is in」であるとき真になります。 |
+| **DR-114 Is Friend of Stated Here** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「friend of is in」が設定されている場合、is friend of linksは「Friend of Stated Here」と見なされます。 |
+| **DR-115 Symmetric is on** | is friend of linksの「symmetric is on」は、リンクされた「reasoning」が「On」であるとき真になります。 |
+| **DR-116 Is Friend of Holds Reversed** | 次のすべてが成り立つ: フラグ「stated」が設定されている、フラグ「friend of is in」が設定されている、フラグ「symmetric is on」が設定されている、およびsubject が object でない場合、is friend of linksは「Friend of Holds Reversed」と見なされます。 |
+| **DR-117 Is Friend of From is Friend of Links Reversed Count** | is friend of linksの「is friend of from is friend of links reversed count」は is friend of linksに関連する「is friend of links」の件数 です。 |
+| **DR-118 Is Friend of Holds** | 次のいずれかが成り立つ: フラグ「friend of stated here」が設定されているまたはis friend of from is friend of links reversed count が 0 より大きい場合、is friend of linksは「Friend of Holds」と見なされます。 |
+| **DR-119 Is Friend of is Concluded** | 次のすべてが成り立つ: フラグ「friend of holds」が設定されているおよびフラグ「stated」が設定されていない場合、is friend of linksは「Friend of is Concluded」と見なされます。 |
+| **DR-120 Subject Label** | is friend of linksの「subject label」は、リンクされた「subject」の「name」です。 |
+| **DR-121 Object Label** | is friend of linksの「object label」は、リンクされた「object」の「name」です。 |
+| **DR-122 Is Friend of is Stated and in** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「friend of is in」が設定されている場合、is friend of linksは「Friend of is Stated and in」と見なされます。 |
+| **DR-123 Conclusion Count** | Is friend of linksの「conclusion count」は、次の優先順位で決まります:<br>1. フラグ「friend of is concluded」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
+| **DR-124 Stated Count** | Is friend of linksの「stated count」は、次の優先順位で決まります:<br>1. フラグ「friend of is stated and in」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
+| **DR-125 Name** | has home linkの「name」は subject label、続いて 「 has home 」、続いて object label として計算されます。 |
+| **DR-126 Has Home is in** | has home linkの「has home is in」は、リンクされた「reasoning」が「Home is in」を持つとき真になります。 |
+| **DR-127 Has Home Holds** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「home is in」が設定されている場合、has home linkは「Home Holds」を持つと見なされます。 |
+| **DR-128 Keeps House At is in** | has home linkの「keeps house at is in」は、リンクされた「reasoning」が「In」であるとき真になります。 |
+| **DR-129 Subproperty is on** | has home linkの「subproperty is on」は、リンクされた「reasoning」が「On」であるとき真になります。 |
+| **DR-130 Keeps House At Holds** | 次のすべてが成り立つ: フラグ「stated」が設定されている、フラグ「home is in」が設定されている、フラグ「keeps house at is in」が設定されている、フラグ「subproperty is on」が設定されている、およびsubject が object でない場合、has home linkは「House At Holds」を満たすと見なされます。 |
+| **DR-131 Lives At is in** | has home linkの「lives at is in」は、リンクされた「reasoning」が「In」であるとき真になります。 |
+| **DR-132 Lives At Holds** | 次のすべてが成り立つ: フラグ「stated」が設定されている、フラグ「home is in」が設定されている、フラグ「keeps house at is in」が設定されている、フラグ「lives at is in」が設定されている、フラグ「subproperty is on」が設定されている、およびsubject が object でない場合、has home linkは「At Holds」を満たすと見なされます。 |
+| **DR-133 Has Home is Concluded** | 次のすべてが成り立つ: フラグ「home holds」が設定されているおよびフラグ「stated」が設定されていない場合、has home linkは「Home is Concluded」を持つと見なされます。 |
+| **DR-134 Subject Label** | has home linkの「subject label」は、リンクされた「subject」の「name」です。 |
+| **DR-135 Object Label** | has home linkの「object label」は、リンクされた「object」の「name」です。 |
+| **DR-136 Has Home is Stated and in** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「home is in」が設定されている場合、has home linkは「Home is Stated and in」を持つと見なされます。 |
+| **DR-137 Conclusion Count** | Has home linkの「conclusion count」は、次の優先順位で決まります:<br>1. フラグ「home is concluded」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
+| **DR-138 Stated Count** | Has home linkの「stated count」は、次の優先順位で決まります:<br>1. フラグ「home is stated and in」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
+| **DR-139 Name** | is spouse of linksの「name」は subject label、続いて 「 is spouse of 」、続いて object label として計算されます。 |
+| **DR-140 Is Spouse of is in** | is spouse of linksの「is spouse of is in」は、リンクされた「reasoning」が「Spouse of is in」であるとき真になります。 |
+| **DR-141 Is Spouse of Stated Here** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「spouse of is in」が設定されている場合、is spouse of linksは「Spouse of Stated Here」と見なされます。 |
+| **DR-142 Symmetric is on** | is spouse of linksの「symmetric is on」は、リンクされた「reasoning」が「On」であるとき真になります。 |
+| **DR-143 Is Spouse of Holds Reversed** | 次のすべてが成り立つ: フラグ「stated」が設定されている、フラグ「spouse of is in」が設定されている、フラグ「symmetric is on」が設定されている、およびsubject が object でない場合、is spouse of linksは「Spouse of Holds Reversed」と見なされます。 |
+| **DR-144 Is Spouse of From is Spouse of Links Reversed Count** | is spouse of linksの「is spouse of from is spouse of links reversed count」は is spouse of linksに関連する「is spouse of links」の件数 です。 |
+| **DR-145 Is Spouse of Holds** | 次のいずれかが成り立つ: フラグ「spouse of stated here」が設定されているまたはis spouse of from is spouse of links reversed count が 0 より大きい場合、is spouse of linksは「Spouse of Holds」と見なされます。 |
+| **DR-146 Is Spouse of is Concluded** | 次のすべてが成り立つ: フラグ「spouse of holds」が設定されているおよびフラグ「stated」が設定されていない場合、is spouse of linksは「Spouse of is Concluded」と見なされます。 |
+| **DR-147 Subject Label** | is spouse of linksの「subject label」は、リンクされた「subject」の「name」です。 |
+| **DR-148 Object Label** | is spouse of linksの「object label」は、リンクされた「object」の「name」です。 |
+| **DR-149 Is Spouse of is Stated and in** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「spouse of is in」が設定されている場合、is spouse of linksは「Spouse of is Stated and in」と見なされます。 |
+| **DR-150 Conclusion Count** | Is spouse of linksの「conclusion count」は、次の優先順位で決まります:<br>1. フラグ「spouse of is concluded」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
+| **DR-151 Stated Count** | Is spouse of linksの「stated count」は、次の優先順位で決まります:<br>1. フラグ「spouse of is stated and in」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
+| **DR-152 Name** | parent home linkの「name」は subject label、続いて 「 lives at a parent's home 」、続いて object label として計算されます。 |
+| **DR-153 Parent Home is in** | parent home linkの「parent home is in」は、リンクされた「reasoning」が「In」であるとき真になります。 |
+| **DR-154 Parent Home Stated Here** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「parent home is in」が設定されている場合、parent home linkは「Parent Home Stated Here」と記録されます。 |
+| **DR-155 Parent Home From Parent Home Paths Count** | parent home linkの「parent home from parent home paths count」は parent home linkに関連する「parent home paths」の件数 です。 |
+| **DR-156 Parent Home Holds** | 次のいずれかが成り立つ: フラグ「parent home stated here」が設定されているまたはparent home from parent home paths count が 0 より大きい場合、parent home linkは「Parent Home Holds」と記録されます。 |
+| **DR-157 Lives At is in** | parent home linkの「lives at is in」は、リンクされた「reasoning」が「In」であるとき真になります。 |
+| **DR-158 Subproperty is on** | parent home linkの「subproperty is on」は、リンクされた「reasoning」が「On」であるとき真になります。 |
+| **DR-159 Lives At Holds** | 次のすべてが成り立つ: フラグ「stated」が設定されている、フラグ「lives at is in」が設定されている、フラグ「parent home is in」が設定されている、フラグ「subproperty is on」が設定されている、およびsubject が object でない場合、parent home linkは「At Holds」を満たすと見なされます。 |
+| **DR-160 Parent Home is Concluded** | 次のすべてが成り立つ: フラグ「parent home holds」が設定されているおよびフラグ「stated」が設定されていない場合、parent home linkは「Parent Home is Concluded」と記録されます。 |
+| **DR-161 Subject Label** | parent home linkの「subject label」は、リンクされた「subject」の「name」です。 |
+| **DR-162 Object Label** | parent home linkの「object label」は、リンクされた「object」の「name」です。 |
+| **DR-163 Parent Home is Stated and in** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「parent home is in」が設定されている場合、parent home linkは「Parent Home is Stated and in」と記録されます。 |
+| **DR-164 Conclusion Count** | Parent home linkの「conclusion count」は、次の優先順位で決まります:<br>1. フラグ「parent home is concluded」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
+| **DR-165 Stated Count** | Parent home linkの「stated count」は、次の優先順位で決まります:<br>1. フラグ「parent home is stated and in」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
+| **DR-166 Name** | spouse home linkの「name」は subject label、続いて 「 lives at their spouse's home 」、続いて object label として計算されます。 |
+| **DR-167 Spouse Home is in** | spouse home linkの「spouse home is in」は、リンクされた「reasoning」が「In」であるとき真になります。 |
+| **DR-168 Spouse Home Stated Here** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「spouse home is in」が設定されている場合、spouse home linkは「Spouse Home Stated Here」と記録されます。 |
+| **DR-169 Spouse Home From Spouse Home Paths Count** | spouse home linkの「spouse home from spouse home paths count」は spouse home linkに関連する「spouse home paths」の件数 です。 |
+| **DR-170 Spouse Home Holds** | 次のいずれかが成り立つ: フラグ「spouse home stated here」が設定されているまたはspouse home from spouse home paths count が 0 より大きい場合、spouse home linkは「Spouse Home Holds」と記録されます。 |
+| **DR-171 Keeps House At is in** | spouse home linkの「keeps house at is in」は、リンクされた「reasoning」が「In」であるとき真になります。 |
+| **DR-172 Subproperty is on** | spouse home linkの「subproperty is on」は、リンクされた「reasoning」が「On」であるとき真になります。 |
+| **DR-173 Keeps House At Holds** | 次のすべてが成り立つ: フラグ「stated」が設定されている、フラグ「keeps house at is in」が設定されている、フラグ「spouse home is in」が設定されている、フラグ「subproperty is on」が設定されている、およびsubject が object でない場合、spouse home linkは「House At Holds」を満たすと見なされます。 |
+| **DR-174 Lives At is in** | spouse home linkの「lives at is in」は、リンクされた「reasoning」が「In」であるとき真になります。 |
+| **DR-175 Lives At Holds** | 次のすべてが成り立つ: フラグ「stated」が設定されている、フラグ「keeps house at is in」が設定されている、フラグ「lives at is in」が設定されている、フラグ「spouse home is in」が設定されている、フラグ「subproperty is on」が設定されている、およびsubject が object でない場合、spouse home linkは「At Holds」を満たすと見なされます。 |
+| **DR-176 Spouse Home is Concluded** | 次のすべてが成り立つ: フラグ「spouse home holds」が設定されているおよびフラグ「stated」が設定されていない場合、spouse home linkは「Spouse Home is Concluded」と記録されます。 |
+| **DR-177 Subject Label** | spouse home linkの「subject label」は、リンクされた「subject」の「name」です。 |
+| **DR-178 Object Label** | spouse home linkの「object label」は、リンクされた「object」の「name」です。 |
+| **DR-179 Spouse Home is Stated and in** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「spouse home is in」が設定されている場合、spouse home linkは「Spouse Home is Stated and in」と記録されます。 |
+| **DR-180 Conclusion Count** | Spouse home linkの「conclusion count」は、次の優先順位で決まります:<br>1. フラグ「spouse home is concluded」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
+| **DR-181 Stated Count** | Spouse home linkの「stated count」は、次の優先順位で決まります:<br>1. フラグ「spouse home is stated and in」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
+| **DR-182 Name** | attends linkの「name」は subject label、続いて 「 attends 」、続いて object label として計算されます。 |
+| **DR-183 Attends is in** | attends linkの「attends is in」は、リンクされた「reasoning」が「In」であるとき真になります。 |
+| **DR-184 Attends Holds** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「attends is in」が設定されている場合、attends linkは「Holds」を満たすと見なされます。 |
+| **DR-185 Subject is Student** | attends linkの「subject is student」は、リンクされた「subject」が「Student」であるとき真になります。 |
+| **DR-186 Object is Big School** | attends linkの「object is big school」は、リンクされた「object」が「Big School」であるとき真になります。 |
+| **DR-187 Attends is Concluded** | 次のすべてが成り立つ: フラグ「attends holds」が設定されているおよびフラグ「stated」が設定されていない場合、attends linkは「Is Concluded」を満たすと見なされます。 |
+| **DR-188 Subject Label** | attends linkの「subject label」は、リンクされた「subject」の「name」です。 |
+| **DR-189 Object Label** | attends linkの「object label」は、リンクされた「object」の「name」です。 |
+| **DR-190 Attends is Stated and in** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「attends is in」が設定されている場合、attends linkは「Is Stated and in」を満たすと見なされます。 |
+| **DR-191 Conclusion Count** | Attends linkの「conclusion count」は、次の優先順位で決まります:<br>1. フラグ「attends is concluded」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
+| **DR-192 Stated Count** | Attends linkの「stated count」は、次の優先順位で決まります:<br>1. フラグ「attends is stated and in」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
+| **DR-193 Name** | is ancestor of linksの「name」は subject label、続いて 「 is ancestor of 」、続いて object label として計算されます。 |
+| **DR-194 Is Ancestor of is in** | is ancestor of linksの「is ancestor of is in」は、リンクされた「reasoning」が「Ancestor of is in」であるとき真になります。 |
+| **DR-195 Is Ancestor of Stated Here** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「ancestor of is in」が設定されている場合、is ancestor of linksは「Ancestor of Stated Here」と見なされます。 |
+| **DR-196 Is Ancestor of From is Parent of Links Count** | is ancestor of linksの「is ancestor of from is parent of links count」は is ancestor of linksに関連する「is parent of links」の件数 です。 |
+| **DR-197 Holds Directly** | 次のいずれかが成り立つ: フラグ「ancestor of stated here」が設定されているまたはis ancestor of from is parent of links count が 0 より大きい場合、is ancestor of linksは「Directly」を満たすと見なされます。 |
+| **DR-198 Is Ancestor of Reach Count** | is ancestor of linksの「is ancestor of reach count」は is ancestor of linksに関連する「vw is ancestor of links closure where holds directly」の件数 です。 |
+| **DR-199 Transitive is on** | is ancestor of linksの「transitive is on」は、リンクされた「reasoning」が「On」であるとき真になります。 |
+| **DR-200 Is Ancestor of Holds** | 次のいずれかが成り立つ: フラグ「holds directly」が設定されているまたは次のすべてが成り立つ: フラグ「transitive is on」が設定されているおよびis ancestor of reach count が 0 より大きい場合、is ancestor of linksは「Ancestor of Holds」と見なされます。 |
+| **DR-201 Is Ancestor of is Concluded** | 次のすべてが成り立つ: フラグ「ancestor of holds」が設定されているおよびフラグ「stated」が設定されていない場合、is ancestor of linksは「Ancestor of is Concluded」と見なされます。 |
+| **DR-202 Subject Label** | is ancestor of linksの「subject label」は、リンクされた「subject」の「name」です。 |
+| **DR-203 Object Label** | is ancestor of linksの「object label」は、リンクされた「object」の「name」です。 |
+| **DR-204 Is Ancestor of is Stated and in** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「ancestor of is in」が設定されている場合、is ancestor of linksは「Ancestor of is Stated and in」と見なされます。 |
+| **DR-205 Conclusion Count** | Is ancestor of linksの「conclusion count」は、次の優先順位で決まります:<br>1. フラグ「ancestor of is concluded」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
+| **DR-206 Stated Count** | Is ancestor of linksの「stated count」は、次の優先順位で決まります:<br>1. フラグ「ancestor of is stated and in」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
+| **DR-207 Name** | keeps house at linkの「name」は subject label、続いて 「 keeps house at 」、続いて object label として計算されます。 |
+| **DR-208 Keeps House At is in** | keeps house at linkの「keeps house at is in」は、リンクされた「reasoning」が「In」であるとき真になります。 |
+| **DR-209 Keeps House At Stated Here** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「keeps house at is in」が設定されている場合、keeps house at linkは「House At Stated Here」を満たすと見なされます。 |
+| **DR-210 Keeps House At From Has Home Links Count** | keeps house at linkの「keeps house at from has home links count」は keeps house at linkに関連する「has home links」の件数 です。 |
+| **DR-211 Keeps House At From Spouse Home Links Count** | keeps house at linkの「keeps house at from spouse home links count」は keeps house at linkに関連する「spouse home links」の件数 です。 |
+| **DR-212 Keeps House At From Spouse Home Paths Count** | keeps house at linkの「keeps house at from spouse home paths count」は keeps house at linkに関連する「spouse home paths」の件数 です。 |
+| **DR-213 Keeps House At Holds** | 次のいずれかが成り立つ: フラグ「keeps house at stated here」が設定されている、keeps house at from has home links count が 0 より大きい、keeps house at from spouse home links count が 0 より大きい、またはkeeps house at from spouse home paths count が 0 より大きい場合、keeps house at linkは「House At Holds」を満たすと見なされます。 |
+| **DR-214 Lives At is in** | keeps house at linkの「lives at is in」は、リンクされた「reasoning」が「In」であるとき真になります。 |
+| **DR-215 Subproperty is on** | keeps house at linkの「subproperty is on」は、リンクされた「reasoning」が「On」であるとき真になります。 |
+| **DR-216 Lives At Holds** | 次のすべてが成り立つ: フラグ「stated」が設定されている、フラグ「keeps house at is in」が設定されている、フラグ「lives at is in」が設定されている、フラグ「subproperty is on」が設定されている、およびsubject が object でない場合、keeps house at linkは「At Holds」を満たすと見なされます。 |
+| **DR-217 Keeps House At is Concluded** | 次のすべてが成り立つ: フラグ「keeps house at holds」が設定されているおよびフラグ「stated」が設定されていない場合、keeps house at linkは「House At is Concluded」を満たすと見なされます。 |
+| **DR-218 Subject Label** | keeps house at linkの「subject label」は、リンクされた「subject」の「name」です。 |
+| **DR-219 Object Label** | keeps house at linkの「object label」は、リンクされた「object」の「name」です。 |
+| **DR-220 Keeps House At is Stated and in** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「keeps house at is in」が設定されている場合、keeps house at linkは「House At is Stated and in」を満たすと見なされます。 |
+| **DR-221 Conclusion Count** | Keeps house at linkの「conclusion count」は、次の優先順位で決まります:<br>1. フラグ「keeps house at is concluded」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
+| **DR-222 Stated Count** | Keeps house at linkの「stated count」は、次の優先順位で決まります:<br>1. フラグ「keeps house at is stated and in」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
+| **DR-223 Name** | is grandparent of linksの「name」は subject label、続いて 「 is grandparent of 」、続いて object label として計算されます。 |
+| **DR-224 Is Grandparent of is in** | is grandparent of linksの「is grandparent of is in」は、リンクされた「reasoning」が「Grandparent of is in」であるとき真になります。 |
+| **DR-225 Is Grandparent of Stated Here** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「grandparent of is in」が設定されている場合、is grandparent of linksは「Grandparent of Stated Here」と見なされます。 |
+| **DR-226 Is Grandparent of From is Grandparent of Paths Count** | is grandparent of linksの「is grandparent of from is grandparent of paths count」は is grandparent of linksに関連する「is grandparent of paths」の件数 です。 |
+| **DR-227 Is Grandparent of Holds** | 次のいずれかが成り立つ: フラグ「grandparent of stated here」が設定されているまたはis grandparent of from is grandparent of paths count が 0 より大きい場合、is grandparent of linksは「Grandparent of Holds」と見なされます。 |
+| **DR-228 Is Grandparent of is Concluded** | 次のすべてが成り立つ: フラグ「grandparent of holds」が設定されているおよびフラグ「stated」が設定されていない場合、is grandparent of linksは「Grandparent of is Concluded」と見なされます。 |
+| **DR-229 Subject Label** | is grandparent of linksの「subject label」は、リンクされた「subject」の「name」です。 |
+| **DR-230 Object Label** | is grandparent of linksの「object label」は、リンクされた「object」の「name」です。 |
+| **DR-231 Is Grandparent of is Stated and in** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「grandparent of is in」が設定されている場合、is grandparent of linksは「Grandparent of is Stated and in」と見なされます。 |
+| **DR-232 Conclusion Count** | Is grandparent of linksの「conclusion count」は、次の優先順位で決まります:<br>1. フラグ「grandparent of is concluded」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
+| **DR-233 Stated Count** | Is grandparent of linksの「stated count」は、次の優先順位で決まります:<br>1. フラグ「grandparent of is stated and in」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
+| **DR-234 Name** | is sibling of linksの「name」は subject label、続いて 「 is sibling of 」、続いて object label として計算されます。 |
+| **DR-235 Is Sibling of is in** | is sibling of linksの「is sibling of is in」は、リンクされた「reasoning」が「Sibling of is in」であるとき真になります。 |
+| **DR-236 Is Sibling of Stated Here** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「sibling of is in」が設定されている場合、is sibling of linksは「Sibling of Stated Here」と見なされます。 |
+| **DR-237 Symmetric is on** | is sibling of linksの「symmetric is on」は、リンクされた「reasoning」が「On」であるとき真になります。 |
+| **DR-238 Is Sibling of Holds Reversed** | 次のすべてが成り立つ: フラグ「stated」が設定されている、フラグ「sibling of is in」が設定されている、フラグ「symmetric is on」が設定されている、およびsubject が object でない場合、is sibling of linksは「Sibling of Holds Reversed」と見なされます。 |
+| **DR-239 Is Sibling of From is Sibling of Links Reversed Count** | is sibling of linksの「is sibling of from is sibling of links reversed count」は is sibling of linksに関連する「is sibling of links」の件数 です。 |
+| **DR-240 Is Sibling of Holds** | 次のいずれかが成り立つ: フラグ「sibling of stated here」が設定されているまたはis sibling of from is sibling of links reversed count が 0 より大きい場合、is sibling of linksは「Sibling of Holds」と見なされます。 |
+| **DR-241 Is Sibling of is Concluded** | 次のすべてが成り立つ: フラグ「sibling of holds」が設定されているおよびフラグ「stated」が設定されていない場合、is sibling of linksは「Sibling of is Concluded」と見なされます。 |
+| **DR-242 Subject Label** | is sibling of linksの「subject label」は、リンクされた「subject」の「name」です。 |
+| **DR-243 Object Label** | is sibling of linksの「object label」は、リンクされた「object」の「name」です。 |
+| **DR-244 Is Sibling of is Stated and in** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「sibling of is in」が設定されている場合、is sibling of linksは「Sibling of is Stated and in」と見なされます。 |
+| **DR-245 Conclusion Count** | Is sibling of linksの「conclusion count」は、次の優先順位で決まります:<br>1. フラグ「sibling of is concluded」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
+| **DR-246 Stated Count** | Is sibling of linksの「stated count」は、次の優先順位で決まります:<br>1. フラグ「sibling of is stated and in」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
+| **DR-247 Name** | lives at linkの「name」は subject label、続いて 「 lives at 」、続いて object label として計算されます。 |
+| **DR-248 Lives At is in** | lives at linkの「lives at is in」は、リンクされた「reasoning」が「In」であるとき真になります。 |
+| **DR-249 Lives At Stated Here** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「lives at is in」が設定されている場合、lives at linkは「At Stated Here」を満たすと見なされます。 |
+| **DR-250 Lives At From Has Home Links Count** | lives at linkの「lives at from has home links count」は lives at linkに関連する「has home links」の件数 です。 |
+| **DR-251 Lives At From Keeps House At Links Count** | lives at linkの「lives at from keeps house at links count」は lives at linkに関連する「keeps house at links」の件数 です。 |
+| **DR-252 Lives At From Parent Home Links Count** | lives at linkの「lives at from parent home links count」は lives at linkに関連する「parent home links」の件数 です。 |
+| **DR-253 Lives At From Parent Home Paths Count** | lives at linkの「lives at from parent home paths count」は lives at linkに関連する「parent home paths」の件数 です。 |
+| **DR-254 Lives At From Spouse Home Links Count** | lives at linkの「lives at from spouse home links count」は lives at linkに関連する「spouse home links」の件数 です。 |
+| **DR-255 Lives At From Spouse Home Paths Count** | lives at linkの「lives at from spouse home paths count」は lives at linkに関連する「spouse home paths」の件数 です。 |
+| **DR-256 Lives At Holds** | 次のいずれかが成り立つ: フラグ「lives at stated here」が設定されている、lives at from has home links count が 0 より大きい、lives at from keeps house at links count が 0 より大きい、lives at from parent home links count が 0 より大きい、lives at from parent home paths count が 0 より大きい、lives at from spouse home links count が 0 より大きい、またはlives at from spouse home paths count が 0 より大きい場合、lives at linkは「At Holds」を満たすと見なされます。 |
+| **DR-257 Lives At is Concluded** | 次のすべてが成り立つ: フラグ「lives at holds」が設定されているおよびフラグ「stated」が設定されていない場合、lives at linkは「At is Concluded」を満たすと見なされます。 |
+| **DR-258 Subject Label** | lives at linkの「subject label」は、リンクされた「subject」の「name」です。 |
+| **DR-259 Object Label** | lives at linkの「object label」は、リンクされた「object」の「name」です。 |
+| **DR-260 Lives At is Stated and in** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「lives at is in」が設定されている場合、lives at linkは「At is Stated and in」を満たすと見なされます。 |
+| **DR-261 Conclusion Count** | Lives at linkの「conclusion count」は、次の優先順位で決まります:<br>1. フラグ「lives at is concluded」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
+| **DR-262 Stated Count** | Lives at linkの「stated count」は、次の優先順位で決まります:<br>1. フラグ「lives at is stated and in」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
+| **DR-263 Name** | teaches at linkの「name」は subject label、続いて 「 teaches at 」、続いて object label として計算されます。 |
+| **DR-264 Teaches At is in** | teaches at linkの「teaches at is in」は、リンクされた「reasoning」が「In」であるとき真になります。 |
+| **DR-265 Teaches At Stated Here** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「teaches at is in」が設定されている場合、teaches at linkは「At Stated Here」を満たすと見なされます。 |
+| **DR-266 Teaches At From Teaches At Paths Count** | teaches at linkの「teaches at from teaches at paths count」は teaches at linkに関連する「teaches at paths」の件数 です。 |
+| **DR-267 Teaches At Holds** | 次のいずれかが成り立つ: フラグ「teaches at stated here」が設定されているまたはteaches at from teaches at paths count が 0 より大きい場合、teaches at linkは「At Holds」を満たすと見なされます。 |
+| **DR-268 Teaches At is Concluded** | 次のすべてが成り立つ: フラグ「teaches at holds」が設定されているおよびフラグ「stated」が設定されていない場合、teaches at linkは「At is Concluded」を満たすと見なされます。 |
+| **DR-269 Subject Label** | teaches at linkの「subject label」は、リンクされた「subject」の「name」です。 |
+| **DR-270 Object Label** | teaches at linkの「object label」は、リンクされた「object」の「name」です。 |
+| **DR-271 Teaches At is Stated and in** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「teaches at is in」が設定されている場合、teaches at linkは「At is Stated and in」を満たすと見なされます。 |
+| **DR-272 Conclusion Count** | Teaches at linkの「conclusion count」は、次の優先順位で決まります:<br>1. フラグ「teaches at is concluded」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
+| **DR-273 Stated Count** | Teaches at linkの「stated count」は、次の優先順位で決まります:<br>1. フラグ「teaches at is stated and in」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
+| **DR-274 Name** | is classmate of linksの「name」は subject label、続いて 「 is classmate of 」、続いて object label として計算されます。 |
+| **DR-275 Is Classmate of is in** | is classmate of linksの「is classmate of is in」は、リンクされた「reasoning」が「Classmate of is in」であるとき真になります。 |
+| **DR-276 Is Classmate of Stated Here** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「classmate of is in」が設定されている場合、is classmate of linksは「Classmate of Stated Here」と見なされます。 |
+| **DR-277 Symmetric is on** | is classmate of linksの「symmetric is on」は、リンクされた「reasoning」が「On」であるとき真になります。 |
+| **DR-278 Is Classmate of Holds Reversed** | 次のすべてが成り立つ: フラグ「stated」が設定されている、フラグ「classmate of is in」が設定されている、フラグ「symmetric is on」が設定されている、およびsubject が object でない場合、is classmate of linksは「Classmate of Holds Reversed」と見なされます。 |
+| **DR-279 Is Classmate of From is Classmate of Links Reversed Count** | is classmate of linksの「is classmate of from is classmate of links reversed count」は is classmate of linksに関連する「is classmate of links」の件数 です。 |
+| **DR-280 Is Classmate of Holds** | 次のいずれかが成り立つ: フラグ「classmate of stated here」が設定されているまたはis classmate of from is classmate of links reversed count が 0 より大きい場合、is classmate of linksは「Classmate of Holds」と見なされます。 |
+| **DR-281 Is Classmate of is Concluded** | 次のすべてが成り立つ: フラグ「classmate of holds」が設定されているおよびフラグ「stated」が設定されていない場合、is classmate of linksは「Classmate of is Concluded」と見なされます。 |
+| **DR-282 Subject Label** | is classmate of linksの「subject label」は、リンクされた「subject」の「name」です。 |
+| **DR-283 Object Label** | is classmate of linksの「object label」は、リンクされた「object」の「name」です。 |
+| **DR-284 Is Classmate of is Stated and in** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「classmate of is in」が設定されている場合、is classmate of linksは「Classmate of is Stated and in」と見なされます。 |
+| **DR-285 Conclusion Count** | Is classmate of linksの「conclusion count」は、次の優先順位で決まります:<br>1. フラグ「classmate of is concluded」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
+| **DR-286 Stated Count** | Is classmate of linksの「stated count」は、次の優先順位で決まります:<br>1. フラグ「classmate of is stated and in」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
+| **DR-287 Name** | plays at linkの「name」は subject label、続いて 「 plays at 」、続いて object label として計算されます。 |
+| **DR-288 Plays At is in** | plays at linkの「plays at is in」は、リンクされた「reasoning」が「In」であるとき真になります。 |
+| **DR-289 Plays At Holds** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「plays at is in」が設定されている場合、plays at linkは「At Holds」を満たすと見なされます。 |
+| **DR-290 Plays At is Concluded** | 次のすべてが成り立つ: フラグ「plays at holds」が設定されているおよびフラグ「stated」が設定されていない場合、plays at linkは「At is Concluded」を満たすと見なされます。 |
+| **DR-291 Subject Label** | plays at linkの「subject label」は、リンクされた「subject」の「name」です。 |
+| **DR-292 Object Label** | plays at linkの「object label」は、リンクされた「object」の「name」です。 |
+| **DR-293 Plays At is Stated and in** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「plays at is in」が設定されている場合、plays at linkは「At is Stated and in」を満たすと見なされます。 |
+| **DR-294 Conclusion Count** | Plays at linkの「conclusion count」は、次の優先順位で決まります:<br>1. フラグ「plays at is concluded」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
+| **DR-295 Stated Count** | Plays at linkの「stated count」は、次の優先順位で決まります:<br>1. フラグ「plays at is stated and in」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
+| **DR-296 Name** | teaches linkの「name」は subject label、続いて 「 teaches 」、続いて object label として計算されます。 |
+| **DR-297 Teaches is in** | teaches linkの「teaches is in」は、リンクされた「reasoning」が「In」であるとき真になります。 |
+| **DR-298 Teaches Holds** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「teaches is in」が設定されている場合、teaches linkは「Holds」を満たすと見なされます。 |
+| **DR-299 Teaches is Concluded** | 次のすべてが成り立つ: フラグ「teaches holds」が設定されているおよびフラグ「stated」が設定されていない場合、teaches linkは「Is Concluded」を満たすと見なされます。 |
+| **DR-300 Subject Label** | teaches linkの「subject label」は、リンクされた「subject」の「name」です。 |
+| **DR-301 Object Label** | teaches linkの「object label」は、リンクされた「object」の「name」です。 |
+| **DR-302 Teaches is Stated and in** | 次のすべてが成り立つ: フラグ「stated」が設定されているおよびフラグ「teaches is in」が設定されている場合、teaches linkは「Is Stated and in」を満たすと見なされます。 |
+| **DR-303 Conclusion Count** | Teaches linkの「conclusion count」は、次の優先順位で決まります:<br>1. フラグ「teaches is concluded」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
+| **DR-304 Stated Count** | Teaches linkの「stated count」は、次の優先順位で決まります:<br>1. フラグ「teaches is stated and in」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
+| **DR-305 World Now** | reasoningの「world now」は clock instant に値がある場合は 次のすべてが成り立つ: フラグ「clock is running」が設定されているおよびclock set at に値がある場合は clock instant の clock set at から 現在の日時 までの秒数 かける clock speed を小数第 0 位に丸めたもの 秒後、それ以外の場合は clock instant、それ以外の場合は 値なし として計算されます。 ⚠︎ 機械的 <!-- rulespeak:reword --> |
+| **DR-306 Attends Links Conclusion Count** | reasoningの「attends links conclusion count」は reasoningに関連する「attends links」全体での「conclusion count」の合計 です。 |
+| **DR-307 Attends Links Stated Count** | reasoningの「attends links stated count」は reasoningに関連する「attends links」全体での「stated count」の合計 です。 |
+| **DR-308 Has Home Links Conclusion Count** | reasoningの「has home links conclusion count」は reasoningに関連する「has home links」全体での「conclusion count」の合計 です。 |
+| **DR-309 Has Home Links Stated Count** | reasoningの「has home links stated count」は reasoningに関連する「has home links」全体での「stated count」の合計 です。 |
+| **DR-310 Individuals Conclusion Count** | reasoningの「individuals conclusion count」は reasoningに関連する「individuals」全体での「conclusion count」の合計 です。 |
+| **DR-311 Individuals Contradiction Count** | reasoningの「individuals contradiction count」は reasoningに関連する「individuals」全体での「contradiction count」の合計 です。 |
+| **DR-312 Individuals Stated Count** | reasoningの「individuals stated count」は reasoningに関連する「individuals」全体での「stated count」の合計 です。 |
+| **DR-313 Is Ancestor of Links Conclusion Count** | reasoningの「is ancestor of links conclusion count」は reasoningに関連する「is ancestor of links」全体での「conclusion count」の合計 です。 |
+| **DR-314 Is Ancestor of Links Stated Count** | reasoningの「is ancestor of links stated count」は reasoningに関連する「is ancestor of links」全体での「stated count」の合計 です。 |
+| **DR-315 Is Classmate of Links Conclusion Count** | reasoningの「is classmate of links conclusion count」は reasoningに関連する「is classmate of links」全体での「conclusion count」の合計 です。 |
+| **DR-316 Is Classmate of Links Stated Count** | reasoningの「is classmate of links stated count」は reasoningに関連する「is classmate of links」全体での「stated count」の合計 です。 |
+| **DR-317 Is Friend of Links Conclusion Count** | reasoningの「is friend of links conclusion count」は reasoningに関連する「is friend of links」全体での「conclusion count」の合計 です。 |
+| **DR-318 Is Friend of Links Stated Count** | reasoningの「is friend of links stated count」は reasoningに関連する「is friend of links」全体での「stated count」の合計 です。 |
+| **DR-319 Is Grandparent of Links Conclusion Count** | reasoningの「is grandparent of links conclusion count」は reasoningに関連する「is grandparent of links」全体での「conclusion count」の合計 です。 |
+| **DR-320 Is Grandparent of Links Stated Count** | reasoningの「is grandparent of links stated count」は reasoningに関連する「is grandparent of links」全体での「stated count」の合計 です。 |
+| **DR-321 Is Parent of Links Conclusion Count** | reasoningの「is parent of links conclusion count」は reasoningに関連する「is parent of links」全体での「conclusion count」の合計 です。 |
+| **DR-322 Is Parent of Links Contradiction Count** | reasoningの「is parent of links contradiction count」は reasoningに関連する「is parent of links」全体での「contradiction count」の合計 です。 |
+| **DR-323 Is Parent of Links Stated Count** | reasoningの「is parent of links stated count」は reasoningに関連する「is parent of links」全体での「stated count」の合計 です。 |
+| **DR-324 Is Sibling of Links Conclusion Count** | reasoningの「is sibling of links conclusion count」は reasoningに関連する「is sibling of links」全体での「conclusion count」の合計 です。 |
+| **DR-325 Is Sibling of Links Stated Count** | reasoningの「is sibling of links stated count」は reasoningに関連する「is sibling of links」全体での「stated count」の合計 です。 |
+| **DR-326 Is Spouse of Links Conclusion Count** | reasoningの「is spouse of links conclusion count」は reasoningに関連する「is spouse of links」全体での「conclusion count」の合計 です。 |
+| **DR-327 Is Spouse of Links Stated Count** | reasoningの「is spouse of links stated count」は reasoningに関連する「is spouse of links」全体での「stated count」の合計 です。 |
+| **DR-328 Keeps House At Links Conclusion Count** | reasoningの「keeps house at links conclusion count」は reasoningに関連する「keeps house at links」全体での「conclusion count」の合計 です。 |
+| **DR-329 Keeps House At Links Stated Count** | reasoningの「keeps house at links stated count」は reasoningに関連する「keeps house at links」全体での「stated count」の合計 です。 |
+| **DR-330 Lives At Links Conclusion Count** | reasoningの「lives at links conclusion count」は reasoningに関連する「lives at links」全体での「conclusion count」の合計 です。 |
+| **DR-331 Lives At Links Stated Count** | reasoningの「lives at links stated count」は reasoningに関連する「lives at links」全体での「stated count」の合計 です。 |
+| **DR-332 Parent Home Links Conclusion Count** | reasoningの「parent home links conclusion count」は reasoningに関連する「parent home links」全体での「conclusion count」の合計 です。 |
+| **DR-333 Parent Home Links Stated Count** | reasoningの「parent home links stated count」は reasoningに関連する「parent home links」全体での「stated count」の合計 です。 |
+| **DR-334 Plays At Links Conclusion Count** | reasoningの「plays at links conclusion count」は reasoningに関連する「plays at links」全体での「conclusion count」の合計 です。 |
+| **DR-335 Plays At Links Stated Count** | reasoningの「plays at links stated count」は reasoningに関連する「plays at links」全体での「stated count」の合計 です。 |
+| **DR-336 Spouse Home Links Conclusion Count** | reasoningの「spouse home links conclusion count」は reasoningに関連する「spouse home links」全体での「conclusion count」の合計 です。 |
+| **DR-337 Spouse Home Links Stated Count** | reasoningの「spouse home links stated count」は reasoningに関連する「spouse home links」全体での「stated count」の合計 です。 |
+| **DR-338 Teaches At Links Conclusion Count** | reasoningの「teaches at links conclusion count」は reasoningに関連する「teaches at links」全体での「conclusion count」の合計 です。 |
+| **DR-339 Teaches At Links Stated Count** | reasoningの「teaches at links stated count」は reasoningに関連する「teaches at links」全体での「stated count」の合計 です。 |
+| **DR-340 Teaches Links Conclusion Count** | reasoningの「teaches links conclusion count」は reasoningに関連する「teaches links」全体での「conclusion count」の合計 です。 |
+| **DR-341 Teaches Links Stated Count** | reasoningの「teaches links stated count」は reasoningに関連する「teaches links」全体での「stated count」の合計 です。 |
+| **DR-342 Bandstand Member Count** | reasoningの「bandstand member count」は reasoningの「individuals」のうち、「Bandstand」であるものの件数 です。 |
+| **DR-343 Big School Member Count** | reasoningの「big school member count」は reasoningの「individuals」のうち、「Big School」であるものの件数 です。 |
+| **DR-344 Big School Student Member Count** | reasoningの「big school student member count」は reasoningの「individuals」のうち、「Big School Student」であるものの件数 です。 |
+| **DR-345 Building Member Count** | reasoningの「building member count」は reasoningの「individuals」のうち、「Building」であるものの件数 です。 |
+| **DR-346 Child At Home Member Count** | reasoningの「child at home member count」は reasoningの「individuals」のうち、「Child At Home」であるものの件数 です。 |
+| **DR-347 Empty Building Member Count** | reasoningの「empty building member count」は reasoningの「individuals」のうち、「Empty Building」であるものの件数 です。 |
+| **DR-348 Has No Home Stated Member Count** | reasoningの「has no home stated member count」は reasoningの「individuals」のうち、「Has No Home Stated」であるものの件数 です。 |
+| **DR-349 House Member Count** | reasoningの「house member count」は reasoningの「individuals」のうち、「House」であるものの件数 です。 |
+| **DR-350 Juggles Member Count** | reasoningの「juggles member count」は reasoningの「individuals」のうち、「Juggles」であるものの件数 です。 |
+| **DR-351 Not a Parent Member Count** | reasoningの「not a parent member count」は reasoningの「individuals」のうち、「Not a Parent」であるものの件数 です。 |
+| **DR-352 Person Member Count** | reasoningの「person member count」は reasoningの「individuals」のうち、「Person」であるものの件数 です。 |
+| **DR-353 School Member Count** | reasoningの「school member count」は reasoningの「individuals」のうち、「School」であるものの件数 です。 |
+| **DR-354 Student Member Count** | reasoningの「student member count」は reasoningの「individuals」のうち、「Student」であるものの件数 です。 |
+| **DR-355 Teacher Member Count** | reasoningの「teacher member count」は reasoningの「individuals」のうち、「Teacher」であるものの件数 です。 |
+| **DR-356 Count of Stated Facts** | reasoningの「count of stated facts」は attends links stated count たす has home links stated count たす individuals stated count たす is ancestor of links stated count たす is classmate of links stated count たす is friend of links stated count たす is grandparent of links stated count たす is parent of links stated count たす is sibling of links stated count たす is spouse of links stated count たす keeps house at links stated count たす lives at links stated count たす parent home links stated count たす plays at links stated count たす spouse home links stated count たす teaches at links stated count たす teaches links stated count として計算されます。 |
+| **DR-357 Count of Conclusions** | reasoningの「count of conclusions」は attends links conclusion count たす has home links conclusion count たす individuals conclusion count たす is ancestor of links conclusion count たす is classmate of links conclusion count たす is friend of links conclusion count たす is grandparent of links conclusion count たす is parent of links conclusion count たす is sibling of links conclusion count たす is spouse of links conclusion count たす keeps house at links conclusion count たす lives at links conclusion count たす parent home links conclusion count たす plays at links conclusion count たす spouse home links conclusion count たす teaches at links conclusion count たす teaches links conclusion count として計算されます。 |
+| **DR-358 Count of Contradictions** | reasoningの「count of contradictions」は individuals contradiction count たす is parent of links contradiction count として計算されます。 |
+| **DR-359 Count of Violations** | reasoningの「count of violations」は 0 として計算されます。 |
+| **DR-360 Is Consistent** | 次のすべてが成り立つ: count of contradictions が 0 であるおよびcount of violations が 0 である場合、reasoningは「Consistent」と見なされます。 |
+| **DR-361 Name** | is grandparent of pathsの「name」は path start label、続いて 「 is grandparent of 」、続いて path end label、続いて 「 through 」、続いて middle label として計算されます。 |
+| **DR-362 Path Start** | is grandparent of pathsの「path start」は、リンクされた「upper」の「subject」です。 |
+| **DR-363 Middle** | is grandparent of pathsの「middle」は、リンクされた「upper」の「object」です。 |
+| **DR-364 Lower Start** | is grandparent of pathsの「lower start」は、リンクされた「lower」の「subject」です。 |
+| **DR-365 Path End** | is grandparent of pathsの「path end」は、リンクされた「lower」の「object」です。 |
+| **DR-366 Upper Holds** | is grandparent of pathsの「upper holds」は、リンクされた「upper」が「Parent of Holds」であるとき真になります。 |
+| **DR-367 Lower Holds** | is grandparent of pathsの「lower holds」は、リンクされた「lower」が「Parent of Holds」であるとき真になります。 |
+| **DR-368 Meets** | 次のすべてが成り立つ: middle が lower start であるおよびpath start が path end でない場合、is grandparent of pathsは「」を満たすと見なされます。 |
+| **DR-369 Chain is on** | is grandparent of pathsの「chain is on」は、リンクされた「reasoning」が「On」であるとき真になります。 |
+| **DR-370 Holds** | 次のすべてが成り立つ: フラグ「meets」が設定されている、フラグ「chain is on」が設定されている、フラグ「upper holds」が設定されている、およびフラグ「lower holds」が設定されている場合、is grandparent of pathsは「」を満たすと見なされます。 |
+| **DR-371 Is Grandparent of is in** | is grandparent of pathsの「is grandparent of is in」は、リンクされた「reasoning」が「Grandparent of is in」であるとき真になります。 |
+| **DR-372 Is Grandparent of Holds** | 次のすべてが成り立つ: フラグ「holds」が設定されているおよびフラグ「grandparent of is in」が設定されている場合、is grandparent of pathsは「Grandparent of Holds」と見なされます。 |
+| **DR-373 Path Start Label** | is grandparent of pathsの「path start label」は、リンクされた「upper」の「subject label」です。 |
+| **DR-374 Middle Label** | is grandparent of pathsの「middle label」は、リンクされた「upper」の「object label」です。 |
+| **DR-375 Path End Label** | is grandparent of pathsの「path end label」は、リンクされた「lower」の「object label」です。 |
+| **DR-376 Name** | spouse home pathの「name」は path start label、続いて 「 lives at their spouse's home 」、続いて path end label、続いて 「 through 」、続いて middle label として計算されます。 |
+| **DR-377 Path Start** | spouse home pathの「path start」は、リンクされた「upper」の「subject」です。 |
+| **DR-378 Middle** | spouse home pathの「middle」は、リンクされた「upper」の「object」です。 |
+| **DR-379 Lower Start** | spouse home pathの「lower start」は、リンクされた「lower」の「subject」です。 |
+| **DR-380 Path End** | spouse home pathの「path end」は、リンクされた「lower」の「object」です。 |
+| **DR-381 Upper Holds** | spouse home pathの「upper holds」は、リンクされた「upper」が「Spouse of Holds」であるとき真になります。 |
+| **DR-382 Lower Holds** | spouse home pathの「lower holds」は、リンクされた「lower」が「Home Holds」を持つとき真になります。 |
+| **DR-383 Meets** | 次のすべてが成り立つ: middle が lower start であるおよびpath start が path end でない場合、spouse home pathは「」を満たすと見なされます。 |
+| **DR-384 Chain is on** | spouse home pathの「chain is on」は、リンクされた「reasoning」が「On」であるとき真になります。 |
+| **DR-385 Start is Has No Home Stated** | spouse home pathの「start is has no home stated」は、リンクされた「path start」が「Has No Home Stated」であるとき真になります。 |
+| **DR-386 Holds** | 次のすべてが成り立つ: フラグ「meets」が設定されている、フラグ「chain is on」が設定されている、フラグ「upper holds」が設定されている、フラグ「lower holds」が設定されている、およびフラグ「start is has no home stated」が設定されている場合、spouse home pathは「」を満たすと見なされます。 |
+| **DR-387 Spouse Home is in** | spouse home pathの「spouse home is in」は、リンクされた「reasoning」が「In」であるとき真になります。 |
+| **DR-388 Spouse Home Holds** | 次のすべてが成り立つ: フラグ「holds」が設定されているおよびフラグ「spouse home is in」が設定されている場合、spouse home pathは「Spouse Home Holds」と記録されます。 |
+| **DR-389 Keeps House At is in** | spouse home pathの「keeps house at is in」は、リンクされた「reasoning」が「In」であるとき真になります。 |
+| **DR-390 Subproperty is on** | spouse home pathの「subproperty is on」は、リンクされた「reasoning」が「On」であるとき真になります。 |
+| **DR-391 Keeps House At Holds** | 次のすべてが成り立つ: フラグ「holds」が設定されている、フラグ「keeps house at is in」が設定されている、フラグ「spouse home is in」が設定されている、フラグ「subproperty is on」が設定されている、およびpath start が path end でない場合、spouse home pathは「House At Holds」を満たすと見なされます。 |
+| **DR-392 Lives At is in** | spouse home pathの「lives at is in」は、リンクされた「reasoning」が「In」であるとき真になります。 |
+| **DR-393 Lives At Holds** | 次のすべてが成り立つ: フラグ「holds」が設定されている、フラグ「keeps house at is in」が設定されている、フラグ「lives at is in」が設定されている、フラグ「spouse home is in」が設定されている、フラグ「subproperty is on」が設定されている、およびpath start が path end でない場合、spouse home pathは「At Holds」を満たすと見なされます。 |
+| **DR-394 Path Start Label** | spouse home pathの「path start label」は、リンクされた「upper」の「subject label」です。 |
+| **DR-395 Middle Label** | spouse home pathの「middle label」は、リンクされた「upper」の「object label」です。 |
+| **DR-396 Path End Label** | spouse home pathの「path end label」は、リンクされた「lower」の「object label」です。 |
+| **DR-397 Name** | parent home pathの「name」は path start label、続いて 「 lives at a parent's home 」、続いて path end label、続いて 「 through 」、続いて middle label として計算されます。 |
+| **DR-398 Path Start** | parent home pathの「path start」は、リンクされた「upper」の「object」です。 |
+| **DR-399 Middle** | parent home pathの「middle」は、リンクされた「upper」の「subject」です。 |
+| **DR-400 Lower Start** | parent home pathの「lower start」は、リンクされた「lower」の「subject」です。 |
+| **DR-401 Path End** | parent home pathの「path end」は、リンクされた「lower」の「object」です。 |
+| **DR-402 Upper Holds** | parent home pathの「upper holds」は、リンクされた「upper」が「Child of Holds Reversed」であるとき真になります。 |
+| **DR-403 Lower Holds** | parent home pathの「lower holds」は、リンクされた「lower」が「Keeps House At Holds」であるとき真になります。 |
+| **DR-404 Meets** | 次のすべてが成り立つ: middle が lower start であるおよびpath start が path end でない場合、parent home pathは「」を満たすと見なされます。 |
+| **DR-405 Chain is on** | parent home pathの「chain is on」は、リンクされた「reasoning」が「On」であるとき真になります。 |
+| **DR-406 Start is Child At Home** | parent home pathの「start is child at home」は、リンクされた「path start」が「Child At Home」であるとき真になります。 |
+| **DR-407 Holds** | 次のすべてが成り立つ: フラグ「meets」が設定されている、フラグ「chain is on」が設定されている、フラグ「upper holds」が設定されている、フラグ「lower holds」が設定されている、およびフラグ「start is child at home」が設定されている場合、parent home pathは「」を満たすと見なされます。 |
+| **DR-408 Parent Home is in** | parent home pathの「parent home is in」は、リンクされた「reasoning」が「In」であるとき真になります。 |
+| **DR-409 Parent Home Holds** | 次のすべてが成り立つ: フラグ「holds」が設定されているおよびフラグ「parent home is in」が設定されている場合、parent home pathは「Parent Home Holds」と記録されます。 |
+| **DR-410 Lives At is in** | parent home pathの「lives at is in」は、リンクされた「reasoning」が「In」であるとき真になります。 |
+| **DR-411 Subproperty is on** | parent home pathの「subproperty is on」は、リンクされた「reasoning」が「On」であるとき真になります。 |
+| **DR-412 Lives At Holds** | 次のすべてが成り立つ: フラグ「holds」が設定されている、フラグ「lives at is in」が設定されている、フラグ「parent home is in」が設定されている、フラグ「subproperty is on」が設定されている、およびpath start が path end でない場合、parent home pathは「At Holds」を満たすと見なされます。 |
+| **DR-413 Path Start Label** | parent home pathの「path start label」は、リンクされた「upper」の「object label」です。 |
+| **DR-414 Middle Label** | parent home pathの「middle label」は、リンクされた「upper」の「subject label」です。 |
+| **DR-415 Path End Label** | parent home pathの「path end label」は、リンクされた「lower」の「object label」です。 |
+| **DR-416 Name** | teaches at pathの「name」は path start label、続いて 「 teaches at 」、続いて path end label、続いて 「 through 」、続いて middle label として計算されます。 |
+| **DR-417 Path Start** | teaches at pathの「path start」は、リンクされた「upper」の「subject」です。 |
+| **DR-418 Middle** | teaches at pathの「middle」は、リンクされた「upper」の「object」です。 |
+| **DR-419 Lower Start** | teaches at pathの「lower start」は、リンクされた「lower」の「subject」です。 |
+| **DR-420 Path End** | teaches at pathの「path end」は、リンクされた「lower」の「object」です。 |
+| **DR-421 Upper Holds** | teaches at pathの「upper holds」は、リンクされた「upper」が「Teaches Holds」であるとき真になります。 |
+| **DR-422 Lower Holds** | teaches at pathの「lower holds」は、リンクされた「lower」が「Attends Holds」であるとき真になります。 |
+| **DR-423 Meets** | 次のすべてが成り立つ: middle が lower start であるおよびpath start が path end でない場合、teaches at pathは「」を満たすと見なされます。 |
+| **DR-424 Chain is on** | teaches at pathの「chain is on」は、リンクされた「reasoning」が「On」であるとき真になります。 |
+| **DR-425 Holds** | 次のすべてが成り立つ: フラグ「meets」が設定されている、フラグ「chain is on」が設定されている、フラグ「upper holds」が設定されている、およびフラグ「lower holds」が設定されている場合、teaches at pathは「」を満たすと見なされます。 |
+| **DR-426 Teaches At is in** | teaches at pathの「teaches at is in」は、リンクされた「reasoning」が「In」であるとき真になります。 |
+| **DR-427 Teaches At Holds** | 次のすべてが成り立つ: フラグ「holds」が設定されているおよびフラグ「teaches at is in」が設定されている場合、teaches at pathは「At Holds」を満たすと見なされます。 |
+| **DR-428 Path Start Label** | teaches at pathの「path start label」は、リンクされた「upper」の「subject label」です。 |
+| **DR-429 Middle Label** | teaches at pathの「middle label」は、リンクされた「upper」の「object label」です。 |
+| **DR-430 Path End Label** | teaches at pathの「path end label」は、リンクされた「lower」の「object label」です。 |
 
 ## 5 スキーマへのトレーサビリティ
 
@@ -1659,8 +1642,11 @@ _式の列は ドキュメント 記法によるルールの定義です —
 | **Individuals.EmptyBuildingClassIsIn** | 参照 | `Lookup(Reasoning.EmptyBuildingClassIsIn via Reasoning)` |
 | **Individuals.IsEmptyBuilding** | 数式 | `If(And(EmptyBuildingClassIsIn, And(IsBuilding, EmptyBuildingCount = 0)), True())` |
 | **Individuals.HasHomeAsObjectCount** | 集計 | `Count(HasHomeLinks via Object)` |
+| **Individuals.KeepsHouseAtAsObjectCount** | 集計 | `Count(KeepsHouseAtLinks via Object)` |
 | **Individuals.LivesAtAsObjectCount** | 集計 | `Count(LivesAtLinks via Object)` |
-| **Individuals.IsHouseByDomain** | 数式 | `And(DomainRangeIsOn, Or(HasHomeAsObjectCount > 0, LivesAtAsObjectCount > 0, HouseNumber <> "", OnStreet <> ""))` |
+| **Individuals.ParentHomeAsObjectCount** | 集計 | `Count(ParentHomeLinks via Object)` |
+| **Individuals.SpouseHomeAsObjectCount** | 集計 | `Count(SpouseHomeLinks via Object)` |
+| **Individuals.IsHouseByDomain** | 数式 | `And(DomainRangeIsOn, Or(HasHomeAsObjectCount > 0, KeepsHouseAtAsObjectCount > 0, LivesAtAsObjectCount > 0, ParentHomeAsObjectCount > 0, SpouseHomeAsObjectCount > 0, HouseNumber <> "", OnStreet <> ""))` |
 | **Individuals.HouseClassIsIn** | 参照 | `Lookup(Reasoning.HouseClassIsIn via Reasoning)` |
 | **Individuals.IsHouse** | 数式 | `If(And(HouseClassIsIn, Or(IsStatedHouse, IsHouseByDomain)), True())` |
 | **Individuals.JugglesClassIsIn** | 参照 | `Lookup(Reasoning.JugglesClassIsIn via Reasoning)` |
@@ -1727,9 +1713,11 @@ _式の列は ドキュメント 記法によるルールの定義です —
 | **HasHomeLinks.Name** | 数式 | `Concat(SubjectLabel, " has home ", ObjectLabel)` |
 | **HasHomeLinks.HasHomeIsIn** | 参照 | `Lookup(Reasoning.HasHomeIsIn via Reasoning)` |
 | **HasHomeLinks.HasHomeHolds** | 数式 | `If(And(IsStated, HasHomeIsIn), True())` |
-| **HasHomeLinks.LivesAtIsIn** | 参照 | `Lookup(Reasoning.LivesAtIsIn via Reasoning)` |
+| **HasHomeLinks.KeepsHouseAtIsIn** | 参照 | `Lookup(Reasoning.KeepsHouseAtIsIn via Reasoning)` |
 | **HasHomeLinks.SubpropertyIsOn** | 参照 | `Lookup(Reasoning.SubpropertyIsOn via Reasoning)` |
-| **HasHomeLinks.LivesAtHolds** | 数式 | `If(And(IsStated, HasHomeIsIn, LivesAtIsIn, SubpropertyIsOn, Subject <> Object), True())` |
+| **HasHomeLinks.KeepsHouseAtHolds** | 数式 | `If(And(IsStated, HasHomeIsIn, KeepsHouseAtIsIn, SubpropertyIsOn, Subject <> Object), True())` |
+| **HasHomeLinks.LivesAtIsIn** | 参照 | `Lookup(Reasoning.LivesAtIsIn via Reasoning)` |
+| **HasHomeLinks.LivesAtHolds** | 数式 | `If(And(IsStated, HasHomeIsIn, KeepsHouseAtIsIn, LivesAtIsIn, SubpropertyIsOn, Subject <> Object), True())` |
 | **HasHomeLinks.HasHomeIsConcluded** | 数式 | `If(And(HasHomeHolds, Not(IsStated)), True())` |
 | **HasHomeLinks.SubjectLabel** | 参照 | `Lookup(Individuals.Name via Subject)` |
 | **HasHomeLinks.ObjectLabel** | 参照 | `Lookup(Individuals.Name via Object)` |
@@ -1749,6 +1737,36 @@ _式の列は ドキュメント 記法によるルールの定義です —
 | **IsSpouseOfLinks.IsSpouseOfIsStatedAndIn** | 数式 | `And(IsStated, IsSpouseOfIsIn)` |
 | **IsSpouseOfLinks.ConclusionCount** | 数式 | `If(IsSpouseOfIsConcluded, 1, 0)` |
 | **IsSpouseOfLinks.StatedCount** | 数式 | `If(IsSpouseOfIsStatedAndIn, 1, 0)` |
+| **ParentHomeLinks.Name** | 数式 | `Concat(SubjectLabel, " lives at a parent's home ", ObjectLabel)` |
+| **ParentHomeLinks.ParentHomeIsIn** | 参照 | `Lookup(Reasoning.ParentHomeIsIn via Reasoning)` |
+| **ParentHomeLinks.ParentHomeStatedHere** | 数式 | `If(And(IsStated, ParentHomeIsIn), True())` |
+| **ParentHomeLinks.ParentHomeFromParentHomePathsCount** | 集計 | `Count(ParentHomePaths via PathStart)` |
+| **ParentHomeLinks.ParentHomeHolds** | 数式 | `If(Or(ParentHomeStatedHere, ParentHomeFromParentHomePathsCount > 0), True())` |
+| **ParentHomeLinks.LivesAtIsIn** | 参照 | `Lookup(Reasoning.LivesAtIsIn via Reasoning)` |
+| **ParentHomeLinks.SubpropertyIsOn** | 参照 | `Lookup(Reasoning.SubpropertyIsOn via Reasoning)` |
+| **ParentHomeLinks.LivesAtHolds** | 数式 | `If(And(IsStated, LivesAtIsIn, ParentHomeIsIn, SubpropertyIsOn, Subject <> Object), True())` |
+| **ParentHomeLinks.ParentHomeIsConcluded** | 数式 | `If(And(ParentHomeHolds, Not(IsStated)), True())` |
+| **ParentHomeLinks.SubjectLabel** | 参照 | `Lookup(Individuals.Name via Subject)` |
+| **ParentHomeLinks.ObjectLabel** | 参照 | `Lookup(Individuals.Name via Object)` |
+| **ParentHomeLinks.ParentHomeIsStatedAndIn** | 数式 | `And(IsStated, ParentHomeIsIn)` |
+| **ParentHomeLinks.ConclusionCount** | 数式 | `If(ParentHomeIsConcluded, 1, 0)` |
+| **ParentHomeLinks.StatedCount** | 数式 | `If(ParentHomeIsStatedAndIn, 1, 0)` |
+| **SpouseHomeLinks.Name** | 数式 | `Concat(SubjectLabel, " lives at their spouse's home ", ObjectLabel)` |
+| **SpouseHomeLinks.SpouseHomeIsIn** | 参照 | `Lookup(Reasoning.SpouseHomeIsIn via Reasoning)` |
+| **SpouseHomeLinks.SpouseHomeStatedHere** | 数式 | `If(And(IsStated, SpouseHomeIsIn), True())` |
+| **SpouseHomeLinks.SpouseHomeFromSpouseHomePathsCount** | 集計 | `Count(SpouseHomePaths via PathStart)` |
+| **SpouseHomeLinks.SpouseHomeHolds** | 数式 | `If(Or(SpouseHomeStatedHere, SpouseHomeFromSpouseHomePathsCount > 0), True())` |
+| **SpouseHomeLinks.KeepsHouseAtIsIn** | 参照 | `Lookup(Reasoning.KeepsHouseAtIsIn via Reasoning)` |
+| **SpouseHomeLinks.SubpropertyIsOn** | 参照 | `Lookup(Reasoning.SubpropertyIsOn via Reasoning)` |
+| **SpouseHomeLinks.KeepsHouseAtHolds** | 数式 | `If(And(IsStated, KeepsHouseAtIsIn, SpouseHomeIsIn, SubpropertyIsOn, Subject <> Object), True())` |
+| **SpouseHomeLinks.LivesAtIsIn** | 参照 | `Lookup(Reasoning.LivesAtIsIn via Reasoning)` |
+| **SpouseHomeLinks.LivesAtHolds** | 数式 | `If(And(IsStated, KeepsHouseAtIsIn, LivesAtIsIn, SpouseHomeIsIn, SubpropertyIsOn, Subject <> Object), True())` |
+| **SpouseHomeLinks.SpouseHomeIsConcluded** | 数式 | `If(And(SpouseHomeHolds, Not(IsStated)), True())` |
+| **SpouseHomeLinks.SubjectLabel** | 参照 | `Lookup(Individuals.Name via Subject)` |
+| **SpouseHomeLinks.ObjectLabel** | 参照 | `Lookup(Individuals.Name via Object)` |
+| **SpouseHomeLinks.SpouseHomeIsStatedAndIn** | 数式 | `And(IsStated, SpouseHomeIsIn)` |
+| **SpouseHomeLinks.ConclusionCount** | 数式 | `If(SpouseHomeIsConcluded, 1, 0)` |
+| **SpouseHomeLinks.StatedCount** | 数式 | `If(SpouseHomeIsStatedAndIn, 1, 0)` |
 | **AttendsLinks.Name** | 数式 | `Concat(SubjectLabel, " attends ", ObjectLabel)` |
 | **AttendsLinks.AttendsIsIn** | 参照 | `Lookup(Reasoning.AttendsIsIn via Reasoning)` |
 | **AttendsLinks.AttendsHolds** | 数式 | `If(And(IsStated, AttendsIsIn), True())` |
@@ -1774,46 +1792,22 @@ _式の列は ドキュメント 記法によるルールの定義です —
 | **IsAncestorOfLinks.IsAncestorOfIsStatedAndIn** | 数式 | `And(IsStated, IsAncestorOfIsIn)` |
 | **IsAncestorOfLinks.ConclusionCount** | 数式 | `If(IsAncestorOfIsConcluded, 1, 0)` |
 | **IsAncestorOfLinks.StatedCount** | 数式 | `If(IsAncestorOfIsStatedAndIn, 1, 0)` |
-| **LivesAtLinks.Name** | 数式 | `Concat(SubjectLabel, " lives at ", ObjectLabel)` |
-| **LivesAtLinks.LivesAtIsIn** | 参照 | `Lookup(Reasoning.LivesAtIsIn via Reasoning)` |
-| **LivesAtLinks.LivesAtStatedHere** | 数式 | `If(And(IsStated, LivesAtIsIn), True())` |
-| **LivesAtLinks.LivesAtFromHasHomeLinksCount** | 集計 | `Count(HasHomeLinks via Subject)` |
-| **LivesAtLinks.LivesAtFromLivesAtPathsCount** | 集計 | `Count(LivesAtPaths via PathStart)` |
-| **LivesAtLinks.LivesAtHolds** | 数式 | `If(Or(LivesAtStatedHere, LivesAtFromHasHomeLinksCount > 0, LivesAtFromLivesAtPathsCount > 0), True())` |
-| **LivesAtLinks.LivesAtIsConcluded** | 数式 | `If(And(LivesAtHolds, Not(IsStated)), True())` |
-| **LivesAtLinks.SubjectLabel** | 参照 | `Lookup(Individuals.Name via Subject)` |
-| **LivesAtLinks.ObjectLabel** | 参照 | `Lookup(Individuals.Name via Object)` |
-| **LivesAtLinks.LivesAtIsStatedAndIn** | 数式 | `And(IsStated, LivesAtIsIn)` |
-| **LivesAtLinks.ConclusionCount** | 数式 | `If(LivesAtIsConcluded, 1, 0)` |
-| **LivesAtLinks.StatedCount** | 数式 | `If(LivesAtIsStatedAndIn, 1, 0)` |
-| **ParentHomeLinks.Name** | 数式 | `Concat(SubjectLabel, " makes their home with their parent ", ObjectLabel)` |
-| **ParentHomeLinks.ParentHomeIsIn** | 参照 | `Lookup(Reasoning.ParentHomeIsIn via Reasoning)` |
-| **ParentHomeLinks.ParentHomeStatedHere** | 数式 | `If(And(IsStated, ParentHomeIsIn), True())` |
-| **ParentHomeLinks.ParentHomeFromParentHomePathsCount** | 集計 | `Count(ParentHomePaths via PathStart)` |
-| **ParentHomeLinks.ParentHomeHolds** | 数式 | `If(Or(ParentHomeStatedHere, ParentHomeFromParentHomePathsCount > 0), True())` |
-| **ParentHomeLinks.HomeWithIsIn** | 参照 | `Lookup(Reasoning.HomeWithIsIn via Reasoning)` |
-| **ParentHomeLinks.SubpropertyIsOn** | 参照 | `Lookup(Reasoning.SubpropertyIsOn via Reasoning)` |
-| **ParentHomeLinks.HomeWithHolds** | 数式 | `If(And(IsStated, HomeWithIsIn, ParentHomeIsIn, SubpropertyIsOn, Subject <> Object), True())` |
-| **ParentHomeLinks.ParentHomeIsConcluded** | 数式 | `If(And(ParentHomeHolds, Not(IsStated)), True())` |
-| **ParentHomeLinks.SubjectLabel** | 参照 | `Lookup(Individuals.Name via Subject)` |
-| **ParentHomeLinks.ObjectLabel** | 参照 | `Lookup(Individuals.Name via Object)` |
-| **ParentHomeLinks.ParentHomeIsStatedAndIn** | 数式 | `And(IsStated, ParentHomeIsIn)` |
-| **ParentHomeLinks.ConclusionCount** | 数式 | `If(ParentHomeIsConcluded, 1, 0)` |
-| **ParentHomeLinks.StatedCount** | 数式 | `If(ParentHomeIsStatedAndIn, 1, 0)` |
-| **SpouseHomeLinks.Name** | 数式 | `Concat(SubjectLabel, " makes their home with their spouse ", ObjectLabel)` |
-| **SpouseHomeLinks.SpouseHomeIsIn** | 参照 | `Lookup(Reasoning.SpouseHomeIsIn via Reasoning)` |
-| **SpouseHomeLinks.SpouseHomeStatedHere** | 数式 | `If(And(IsStated, SpouseHomeIsIn), True())` |
-| **SpouseHomeLinks.SpouseHomeFromSpouseHomePathsCount** | 集計 | `Count(SpouseHomePaths via PathStart)` |
-| **SpouseHomeLinks.SpouseHomeHolds** | 数式 | `If(Or(SpouseHomeStatedHere, SpouseHomeFromSpouseHomePathsCount > 0), True())` |
-| **SpouseHomeLinks.HomeWithIsIn** | 参照 | `Lookup(Reasoning.HomeWithIsIn via Reasoning)` |
-| **SpouseHomeLinks.SubpropertyIsOn** | 参照 | `Lookup(Reasoning.SubpropertyIsOn via Reasoning)` |
-| **SpouseHomeLinks.HomeWithHolds** | 数式 | `If(And(IsStated, HomeWithIsIn, SpouseHomeIsIn, SubpropertyIsOn, Subject <> Object), True())` |
-| **SpouseHomeLinks.SpouseHomeIsConcluded** | 数式 | `If(And(SpouseHomeHolds, Not(IsStated)), True())` |
-| **SpouseHomeLinks.SubjectLabel** | 参照 | `Lookup(Individuals.Name via Subject)` |
-| **SpouseHomeLinks.ObjectLabel** | 参照 | `Lookup(Individuals.Name via Object)` |
-| **SpouseHomeLinks.SpouseHomeIsStatedAndIn** | 数式 | `And(IsStated, SpouseHomeIsIn)` |
-| **SpouseHomeLinks.ConclusionCount** | 数式 | `If(SpouseHomeIsConcluded, 1, 0)` |
-| **SpouseHomeLinks.StatedCount** | 数式 | `If(SpouseHomeIsStatedAndIn, 1, 0)` |
+| **KeepsHouseAtLinks.Name** | 数式 | `Concat(SubjectLabel, " keeps house at ", ObjectLabel)` |
+| **KeepsHouseAtLinks.KeepsHouseAtIsIn** | 参照 | `Lookup(Reasoning.KeepsHouseAtIsIn via Reasoning)` |
+| **KeepsHouseAtLinks.KeepsHouseAtStatedHere** | 数式 | `If(And(IsStated, KeepsHouseAtIsIn), True())` |
+| **KeepsHouseAtLinks.KeepsHouseAtFromHasHomeLinksCount** | 集計 | `Count(HasHomeLinks via Subject)` |
+| **KeepsHouseAtLinks.KeepsHouseAtFromSpouseHomeLinksCount** | 集計 | `Count(SpouseHomeLinks via Subject)` |
+| **KeepsHouseAtLinks.KeepsHouseAtFromSpouseHomePathsCount** | 集計 | `Count(SpouseHomePaths via PathStart)` |
+| **KeepsHouseAtLinks.KeepsHouseAtHolds** | 数式 | `If(Or(KeepsHouseAtStatedHere, KeepsHouseAtFromHasHomeLinksCount > 0, KeepsHouseAtFromSpouseHomeLinksCount > 0, KeepsHouseAtFromSpouseHomePathsCount > 0), True())` |
+| **KeepsHouseAtLinks.LivesAtIsIn** | 参照 | `Lookup(Reasoning.LivesAtIsIn via Reasoning)` |
+| **KeepsHouseAtLinks.SubpropertyIsOn** | 参照 | `Lookup(Reasoning.SubpropertyIsOn via Reasoning)` |
+| **KeepsHouseAtLinks.LivesAtHolds** | 数式 | `If(And(IsStated, KeepsHouseAtIsIn, LivesAtIsIn, SubpropertyIsOn, Subject <> Object), True())` |
+| **KeepsHouseAtLinks.KeepsHouseAtIsConcluded** | 数式 | `If(And(KeepsHouseAtHolds, Not(IsStated)), True())` |
+| **KeepsHouseAtLinks.SubjectLabel** | 参照 | `Lookup(Individuals.Name via Subject)` |
+| **KeepsHouseAtLinks.ObjectLabel** | 参照 | `Lookup(Individuals.Name via Object)` |
+| **KeepsHouseAtLinks.KeepsHouseAtIsStatedAndIn** | 数式 | `And(IsStated, KeepsHouseAtIsIn)` |
+| **KeepsHouseAtLinks.ConclusionCount** | 数式 | `If(KeepsHouseAtIsConcluded, 1, 0)` |
+| **KeepsHouseAtLinks.StatedCount** | 数式 | `If(KeepsHouseAtIsStatedAndIn, 1, 0)` |
 | **IsGrandparentOfLinks.Name** | 数式 | `Concat(SubjectLabel, " is grandparent of ", ObjectLabel)` |
 | **IsGrandparentOfLinks.IsGrandparentOfIsIn** | 参照 | `Lookup(Reasoning.IsGrandparentOfIsIn via Reasoning)` |
 | **IsGrandparentOfLinks.IsGrandparentOfStatedHere** | 数式 | `If(And(IsStated, IsGrandparentOfIsIn), True())` |
@@ -1838,6 +1832,22 @@ _式の列は ドキュメント 記法によるルールの定義です —
 | **IsSiblingOfLinks.IsSiblingOfIsStatedAndIn** | 数式 | `And(IsStated, IsSiblingOfIsIn)` |
 | **IsSiblingOfLinks.ConclusionCount** | 数式 | `If(IsSiblingOfIsConcluded, 1, 0)` |
 | **IsSiblingOfLinks.StatedCount** | 数式 | `If(IsSiblingOfIsStatedAndIn, 1, 0)` |
+| **LivesAtLinks.Name** | 数式 | `Concat(SubjectLabel, " lives at ", ObjectLabel)` |
+| **LivesAtLinks.LivesAtIsIn** | 参照 | `Lookup(Reasoning.LivesAtIsIn via Reasoning)` |
+| **LivesAtLinks.LivesAtStatedHere** | 数式 | `If(And(IsStated, LivesAtIsIn), True())` |
+| **LivesAtLinks.LivesAtFromHasHomeLinksCount** | 集計 | `Count(HasHomeLinks via Subject)` |
+| **LivesAtLinks.LivesAtFromKeepsHouseAtLinksCount** | 集計 | `Count(KeepsHouseAtLinks via Subject)` |
+| **LivesAtLinks.LivesAtFromParentHomeLinksCount** | 集計 | `Count(ParentHomeLinks via Subject)` |
+| **LivesAtLinks.LivesAtFromParentHomePathsCount** | 集計 | `Count(ParentHomePaths via PathStart)` |
+| **LivesAtLinks.LivesAtFromSpouseHomeLinksCount** | 集計 | `Count(SpouseHomeLinks via Subject)` |
+| **LivesAtLinks.LivesAtFromSpouseHomePathsCount** | 集計 | `Count(SpouseHomePaths via PathStart)` |
+| **LivesAtLinks.LivesAtHolds** | 数式 | `If(Or(LivesAtStatedHere, LivesAtFromHasHomeLinksCount > 0, LivesAtFromKeepsHouseAtLinksCount > 0, LivesAtFromParentHomeLinksCount > 0, LivesAtFromParentHomePathsCount > 0, LivesAtFromSpouseHomeLinksCount > 0, LivesAtFromSpouseHomePathsCount > 0), True())` |
+| **LivesAtLinks.LivesAtIsConcluded** | 数式 | `If(And(LivesAtHolds, Not(IsStated)), True())` |
+| **LivesAtLinks.SubjectLabel** | 参照 | `Lookup(Individuals.Name via Subject)` |
+| **LivesAtLinks.ObjectLabel** | 参照 | `Lookup(Individuals.Name via Object)` |
+| **LivesAtLinks.LivesAtIsStatedAndIn** | 数式 | `And(IsStated, LivesAtIsIn)` |
+| **LivesAtLinks.ConclusionCount** | 数式 | `If(LivesAtIsConcluded, 1, 0)` |
+| **LivesAtLinks.StatedCount** | 数式 | `If(LivesAtIsStatedAndIn, 1, 0)` |
 | **TeachesAtLinks.Name** | 数式 | `Concat(SubjectLabel, " teaches at ", ObjectLabel)` |
 | **TeachesAtLinks.TeachesAtIsIn** | 参照 | `Lookup(Reasoning.TeachesAtIsIn via Reasoning)` |
 | **TeachesAtLinks.TeachesAtStatedHere** | 数式 | `If(And(IsStated, TeachesAtIsIn), True())` |
@@ -1849,23 +1859,6 @@ _式の列は ドキュメント 記法によるルールの定義です —
 | **TeachesAtLinks.TeachesAtIsStatedAndIn** | 数式 | `And(IsStated, TeachesAtIsIn)` |
 | **TeachesAtLinks.ConclusionCount** | 数式 | `If(TeachesAtIsConcluded, 1, 0)` |
 | **TeachesAtLinks.StatedCount** | 数式 | `If(TeachesAtIsStatedAndIn, 1, 0)` |
-| **HomeWithLinks.Name** | 数式 | `Concat(SubjectLabel, " makes their home with ", ObjectLabel)` |
-| **HomeWithLinks.HomeWithIsIn** | 参照 | `Lookup(Reasoning.HomeWithIsIn via Reasoning)` |
-| **HomeWithLinks.HomeWithStatedHere** | 数式 | `If(And(IsStated, HomeWithIsIn), True())` |
-| **HomeWithLinks.HomeWithFromParentHomeLinksCount** | 集計 | `Count(ParentHomeLinks via Subject)` |
-| **HomeWithLinks.HomeWithFromParentHomePathsCount** | 集計 | `Count(ParentHomePaths via PathStart)` |
-| **HomeWithLinks.HomeWithFromSpouseHomeLinksCount** | 集計 | `Count(SpouseHomeLinks via Subject)` |
-| **HomeWithLinks.HomeWithFromSpouseHomePathsCount** | 集計 | `Count(SpouseHomePaths via PathStart)` |
-| **HomeWithLinks.HoldsDirectly** | 数式 | `If(Or(HomeWithStatedHere, HomeWithFromParentHomeLinksCount > 0, HomeWithFromParentHomePathsCount > 0, HomeWithFromSpouseHomeLinksCount > 0, HomeWithFromSpouseHomePathsCount > 0), True())` |
-| **HomeWithLinks.HomeWithReachCount** | 集計 | `Count(vw_home_with_links_closure_where_holds_directly via FromId)` |
-| **HomeWithLinks.TransitiveIsOn** | 参照 | `Lookup(Reasoning.TransitiveIsOn via Reasoning)` |
-| **HomeWithLinks.HomeWithHolds** | 数式 | `If(Or(HoldsDirectly, And(TransitiveIsOn, HomeWithReachCount > 0)), True())` |
-| **HomeWithLinks.HomeWithIsConcluded** | 数式 | `If(And(HomeWithHolds, Not(IsStated)), True())` |
-| **HomeWithLinks.SubjectLabel** | 参照 | `Lookup(Individuals.Name via Subject)` |
-| **HomeWithLinks.ObjectLabel** | 参照 | `Lookup(Individuals.Name via Object)` |
-| **HomeWithLinks.HomeWithIsStatedAndIn** | 数式 | `And(IsStated, HomeWithIsIn)` |
-| **HomeWithLinks.ConclusionCount** | 数式 | `If(HomeWithIsConcluded, 1, 0)` |
-| **HomeWithLinks.StatedCount** | 数式 | `If(HomeWithIsStatedAndIn, 1, 0)` |
 | **IsClassmateOfLinks.Name** | 数式 | `Concat(SubjectLabel, " is classmate of ", ObjectLabel)` |
 | **IsClassmateOfLinks.IsClassmateOfIsIn** | 参照 | `Lookup(Reasoning.IsClassmateOfIsIn via Reasoning)` |
 | **IsClassmateOfLinks.IsClassmateOfStatedHere** | 数式 | `If(And(IsStated, IsClassmateOfIsIn), True())` |
@@ -1902,8 +1895,6 @@ _式の列は ドキュメント 記法によるルールの定義です —
 | **Reasoning.AttendsLinksStatedCount** | 集計 | `Sum(AttendsLinks.StatedCount via Reasoning)` |
 | **Reasoning.HasHomeLinksConclusionCount** | 集計 | `Sum(HasHomeLinks.ConclusionCount via Reasoning)` |
 | **Reasoning.HasHomeLinksStatedCount** | 集計 | `Sum(HasHomeLinks.StatedCount via Reasoning)` |
-| **Reasoning.HomeWithLinksConclusionCount** | 集計 | `Sum(HomeWithLinks.ConclusionCount via Reasoning)` |
-| **Reasoning.HomeWithLinksStatedCount** | 集計 | `Sum(HomeWithLinks.StatedCount via Reasoning)` |
 | **Reasoning.IndividualsConclusionCount** | 集計 | `Sum(Individuals.ConclusionCount via Reasoning)` |
 | **Reasoning.IndividualsContradictionCount** | 集計 | `Sum(Individuals.ContradictionCount via Reasoning)` |
 | **Reasoning.IndividualsStatedCount** | 集計 | `Sum(Individuals.StatedCount via Reasoning)` |
@@ -1922,6 +1913,8 @@ _式の列は ドキュメント 記法によるルールの定義です —
 | **Reasoning.IsSiblingOfLinksStatedCount** | 集計 | `Sum(IsSiblingOfLinks.StatedCount via Reasoning)` |
 | **Reasoning.IsSpouseOfLinksConclusionCount** | 集計 | `Sum(IsSpouseOfLinks.ConclusionCount via Reasoning)` |
 | **Reasoning.IsSpouseOfLinksStatedCount** | 集計 | `Sum(IsSpouseOfLinks.StatedCount via Reasoning)` |
+| **Reasoning.KeepsHouseAtLinksConclusionCount** | 集計 | `Sum(KeepsHouseAtLinks.ConclusionCount via Reasoning)` |
+| **Reasoning.KeepsHouseAtLinksStatedCount** | 集計 | `Sum(KeepsHouseAtLinks.StatedCount via Reasoning)` |
 | **Reasoning.LivesAtLinksConclusionCount** | 集計 | `Sum(LivesAtLinks.ConclusionCount via Reasoning)` |
 | **Reasoning.LivesAtLinksStatedCount** | 集計 | `Sum(LivesAtLinks.StatedCount via Reasoning)` |
 | **Reasoning.ParentHomeLinksConclusionCount** | 集計 | `Sum(ParentHomeLinks.ConclusionCount via Reasoning)` |
@@ -1948,41 +1941,11 @@ _式の列は ドキュメント 記法によるルールの定義です —
 | **Reasoning.SchoolMemberCount** | 集計 | `Count(Individuals via Reasoning)` |
 | **Reasoning.StudentMemberCount** | 集計 | `Count(Individuals via Reasoning)` |
 | **Reasoning.TeacherMemberCount** | 集計 | `Count(Individuals via Reasoning)` |
-| **Reasoning.CountOfStatedFacts** | 数式 | `AttendsLinksStatedCount + HasHomeLinksStatedCount + HomeWithLinksStatedCount + IndividualsStatedCount + IsAncestorOfLinksStatedCount + IsClassmateOfLinksStatedCount + IsFriendOfLinksStatedCount + IsGrandparentOfLinksStatedCount + IsParentOfLinksStatedCount + IsSiblingOfLinksStatedCount + IsSpouseOfLinksStatedCount + LivesAtLinksStatedCount + ParentHomeLinksStatedCount + PlaysAtLinksStatedCount + SpouseHomeLinksStatedCount + TeachesAtLinksStatedCount + TeachesLinksStatedCount` |
-| **Reasoning.CountOfConclusions** | 数式 | `AttendsLinksConclusionCount + HasHomeLinksConclusionCount + HomeWithLinksConclusionCount + IndividualsConclusionCount + IsAncestorOfLinksConclusionCount + IsClassmateOfLinksConclusionCount + IsFriendOfLinksConclusionCount + IsGrandparentOfLinksConclusionCount + IsParentOfLinksConclusionCount + IsSiblingOfLinksConclusionCount + IsSpouseOfLinksConclusionCount + LivesAtLinksConclusionCount + ParentHomeLinksConclusionCount + PlaysAtLinksConclusionCount + SpouseHomeLinksConclusionCount + TeachesAtLinksConclusionCount + TeachesLinksConclusionCount` |
+| **Reasoning.CountOfStatedFacts** | 数式 | `AttendsLinksStatedCount + HasHomeLinksStatedCount + IndividualsStatedCount + IsAncestorOfLinksStatedCount + IsClassmateOfLinksStatedCount + IsFriendOfLinksStatedCount + IsGrandparentOfLinksStatedCount + IsParentOfLinksStatedCount + IsSiblingOfLinksStatedCount + IsSpouseOfLinksStatedCount + KeepsHouseAtLinksStatedCount + LivesAtLinksStatedCount + ParentHomeLinksStatedCount + PlaysAtLinksStatedCount + SpouseHomeLinksStatedCount + TeachesAtLinksStatedCount + TeachesLinksStatedCount` |
+| **Reasoning.CountOfConclusions** | 数式 | `AttendsLinksConclusionCount + HasHomeLinksConclusionCount + IndividualsConclusionCount + IsAncestorOfLinksConclusionCount + IsClassmateOfLinksConclusionCount + IsFriendOfLinksConclusionCount + IsGrandparentOfLinksConclusionCount + IsParentOfLinksConclusionCount + IsSiblingOfLinksConclusionCount + IsSpouseOfLinksConclusionCount + KeepsHouseAtLinksConclusionCount + LivesAtLinksConclusionCount + ParentHomeLinksConclusionCount + PlaysAtLinksConclusionCount + SpouseHomeLinksConclusionCount + TeachesAtLinksConclusionCount + TeachesLinksConclusionCount` |
 | **Reasoning.CountOfContradictions** | 数式 | `IndividualsContradictionCount + IsParentOfLinksContradictionCount` |
 | **Reasoning.CountOfViolations** | 数式 | `0` |
 | **Reasoning.IsConsistent** | 数式 | `And(CountOfContradictions = 0, CountOfViolations = 0)` |
-| **SpouseHomePaths.Name** | 数式 | `Concat(PathStartLabel, " makes their home with their spouse ", PathEndLabel)` |
-| **SpouseHomePaths.PathStart** | 参照 | `Lookup(IsSpouseOfLinks.Subject via Upper)` |
-| **SpouseHomePaths.PathEnd** | 参照 | `Lookup(IsSpouseOfLinks.Object via Upper)` |
-| **SpouseHomePaths.UpperHolds** | 参照 | `Lookup(IsSpouseOfLinks.IsSpouseOfHolds via Upper)` |
-| **SpouseHomePaths.Meets** | 数式 | `PathStart <> PathEnd` |
-| **SpouseHomePaths.ChainIsOn** | 参照 | `Lookup(Reasoning.ChainIsOn via Reasoning)` |
-| **SpouseHomePaths.StartIsHasNoHomeStated** | 参照 | `Lookup(Individuals.IsHasNoHomeStated via PathStart)` |
-| **SpouseHomePaths.Holds** | 数式 | `If(And(Meets, ChainIsOn, UpperHolds, StartIsHasNoHomeStated), True())` |
-| **SpouseHomePaths.SpouseHomeIsIn** | 参照 | `Lookup(Reasoning.SpouseHomeIsIn via Reasoning)` |
-| **SpouseHomePaths.SpouseHomeHolds** | 数式 | `If(And(Holds, SpouseHomeIsIn), True())` |
-| **SpouseHomePaths.HomeWithIsIn** | 参照 | `Lookup(Reasoning.HomeWithIsIn via Reasoning)` |
-| **SpouseHomePaths.SubpropertyIsOn** | 参照 | `Lookup(Reasoning.SubpropertyIsOn via Reasoning)` |
-| **SpouseHomePaths.HomeWithHolds** | 数式 | `If(And(Holds, HomeWithIsIn, SpouseHomeIsIn, SubpropertyIsOn, PathStart <> PathEnd), True())` |
-| **SpouseHomePaths.PathStartLabel** | 参照 | `Lookup(IsSpouseOfLinks.SubjectLabel via Upper)` |
-| **SpouseHomePaths.PathEndLabel** | 参照 | `Lookup(IsSpouseOfLinks.ObjectLabel via Upper)` |
-| **ParentHomePaths.Name** | 数式 | `Concat(PathStartLabel, " makes their home with their parent ", PathEndLabel)` |
-| **ParentHomePaths.PathStart** | 参照 | `Lookup(IsParentOfLinks.Object via Upper)` |
-| **ParentHomePaths.PathEnd** | 参照 | `Lookup(IsParentOfLinks.Subject via Upper)` |
-| **ParentHomePaths.UpperHolds** | 参照 | `Lookup(IsParentOfLinks.IsChildOfHoldsReversed via Upper)` |
-| **ParentHomePaths.Meets** | 数式 | `PathStart <> PathEnd` |
-| **ParentHomePaths.ChainIsOn** | 参照 | `Lookup(Reasoning.ChainIsOn via Reasoning)` |
-| **ParentHomePaths.StartIsChildAtHome** | 参照 | `Lookup(Individuals.IsChildAtHome via PathStart)` |
-| **ParentHomePaths.Holds** | 数式 | `If(And(Meets, ChainIsOn, UpperHolds, StartIsChildAtHome), True())` |
-| **ParentHomePaths.ParentHomeIsIn** | 参照 | `Lookup(Reasoning.ParentHomeIsIn via Reasoning)` |
-| **ParentHomePaths.ParentHomeHolds** | 数式 | `If(And(Holds, ParentHomeIsIn), True())` |
-| **ParentHomePaths.HomeWithIsIn** | 参照 | `Lookup(Reasoning.HomeWithIsIn via Reasoning)` |
-| **ParentHomePaths.SubpropertyIsOn** | 参照 | `Lookup(Reasoning.SubpropertyIsOn via Reasoning)` |
-| **ParentHomePaths.HomeWithHolds** | 数式 | `If(And(Holds, HomeWithIsIn, ParentHomeIsIn, SubpropertyIsOn, PathStart <> PathEnd), True())` |
-| **ParentHomePaths.PathStartLabel** | 参照 | `Lookup(IsParentOfLinks.ObjectLabel via Upper)` |
-| **ParentHomePaths.PathEndLabel** | 参照 | `Lookup(IsParentOfLinks.SubjectLabel via Upper)` |
 | **IsGrandparentOfPaths.Name** | 数式 | `Concat(PathStartLabel, " is grandparent of ", PathEndLabel, " through ", MiddleLabel)` |
 | **IsGrandparentOfPaths.PathStart** | 参照 | `Lookup(IsParentOfLinks.Subject via Upper)` |
 | **IsGrandparentOfPaths.Middle** | 参照 | `Lookup(IsParentOfLinks.Object via Upper)` |
@@ -1998,21 +1961,46 @@ _式の列は ドキュメント 記法によるルールの定義です —
 | **IsGrandparentOfPaths.PathStartLabel** | 参照 | `Lookup(IsParentOfLinks.SubjectLabel via Upper)` |
 | **IsGrandparentOfPaths.MiddleLabel** | 参照 | `Lookup(IsParentOfLinks.ObjectLabel via Upper)` |
 | **IsGrandparentOfPaths.PathEndLabel** | 参照 | `Lookup(IsParentOfLinks.ObjectLabel via Lower)` |
-| **LivesAtPaths.Name** | 数式 | `Concat(PathStartLabel, " lives at ", PathEndLabel, " through ", MiddleLabel)` |
-| **LivesAtPaths.PathStart** | 参照 | `Lookup(HomeWithLinks.Subject via Upper)` |
-| **LivesAtPaths.Middle** | 参照 | `Lookup(HomeWithLinks.Object via Upper)` |
-| **LivesAtPaths.LowerStart** | 参照 | `Lookup(HasHomeLinks.Subject via Lower)` |
-| **LivesAtPaths.PathEnd** | 参照 | `Lookup(HasHomeLinks.Object via Lower)` |
-| **LivesAtPaths.UpperHolds** | 参照 | `Lookup(HomeWithLinks.HomeWithHolds via Upper)` |
-| **LivesAtPaths.LowerHolds** | 参照 | `Lookup(HasHomeLinks.HasHomeHolds via Lower)` |
-| **LivesAtPaths.Meets** | 数式 | `And(Middle = LowerStart, PathStart <> PathEnd)` |
-| **LivesAtPaths.ChainIsOn** | 参照 | `Lookup(Reasoning.ChainIsOn via Reasoning)` |
-| **LivesAtPaths.Holds** | 数式 | `If(And(Meets, ChainIsOn, UpperHolds, LowerHolds), True())` |
-| **LivesAtPaths.LivesAtIsIn** | 参照 | `Lookup(Reasoning.LivesAtIsIn via Reasoning)` |
-| **LivesAtPaths.LivesAtHolds** | 数式 | `If(And(Holds, LivesAtIsIn), True())` |
-| **LivesAtPaths.PathStartLabel** | 参照 | `Lookup(HomeWithLinks.SubjectLabel via Upper)` |
-| **LivesAtPaths.MiddleLabel** | 参照 | `Lookup(HomeWithLinks.ObjectLabel via Upper)` |
-| **LivesAtPaths.PathEndLabel** | 参照 | `Lookup(HasHomeLinks.ObjectLabel via Lower)` |
+| **SpouseHomePaths.Name** | 数式 | `Concat(PathStartLabel, " lives at their spouse's home ", PathEndLabel, " through ", MiddleLabel)` |
+| **SpouseHomePaths.PathStart** | 参照 | `Lookup(IsSpouseOfLinks.Subject via Upper)` |
+| **SpouseHomePaths.Middle** | 参照 | `Lookup(IsSpouseOfLinks.Object via Upper)` |
+| **SpouseHomePaths.LowerStart** | 参照 | `Lookup(HasHomeLinks.Subject via Lower)` |
+| **SpouseHomePaths.PathEnd** | 参照 | `Lookup(HasHomeLinks.Object via Lower)` |
+| **SpouseHomePaths.UpperHolds** | 参照 | `Lookup(IsSpouseOfLinks.IsSpouseOfHolds via Upper)` |
+| **SpouseHomePaths.LowerHolds** | 参照 | `Lookup(HasHomeLinks.HasHomeHolds via Lower)` |
+| **SpouseHomePaths.Meets** | 数式 | `And(Middle = LowerStart, PathStart <> PathEnd)` |
+| **SpouseHomePaths.ChainIsOn** | 参照 | `Lookup(Reasoning.ChainIsOn via Reasoning)` |
+| **SpouseHomePaths.StartIsHasNoHomeStated** | 参照 | `Lookup(Individuals.IsHasNoHomeStated via PathStart)` |
+| **SpouseHomePaths.Holds** | 数式 | `If(And(Meets, ChainIsOn, UpperHolds, LowerHolds, StartIsHasNoHomeStated), True())` |
+| **SpouseHomePaths.SpouseHomeIsIn** | 参照 | `Lookup(Reasoning.SpouseHomeIsIn via Reasoning)` |
+| **SpouseHomePaths.SpouseHomeHolds** | 数式 | `If(And(Holds, SpouseHomeIsIn), True())` |
+| **SpouseHomePaths.KeepsHouseAtIsIn** | 参照 | `Lookup(Reasoning.KeepsHouseAtIsIn via Reasoning)` |
+| **SpouseHomePaths.SubpropertyIsOn** | 参照 | `Lookup(Reasoning.SubpropertyIsOn via Reasoning)` |
+| **SpouseHomePaths.KeepsHouseAtHolds** | 数式 | `If(And(Holds, KeepsHouseAtIsIn, SpouseHomeIsIn, SubpropertyIsOn, PathStart <> PathEnd), True())` |
+| **SpouseHomePaths.LivesAtIsIn** | 参照 | `Lookup(Reasoning.LivesAtIsIn via Reasoning)` |
+| **SpouseHomePaths.LivesAtHolds** | 数式 | `If(And(Holds, KeepsHouseAtIsIn, LivesAtIsIn, SpouseHomeIsIn, SubpropertyIsOn, PathStart <> PathEnd), True())` |
+| **SpouseHomePaths.PathStartLabel** | 参照 | `Lookup(IsSpouseOfLinks.SubjectLabel via Upper)` |
+| **SpouseHomePaths.MiddleLabel** | 参照 | `Lookup(IsSpouseOfLinks.ObjectLabel via Upper)` |
+| **SpouseHomePaths.PathEndLabel** | 参照 | `Lookup(HasHomeLinks.ObjectLabel via Lower)` |
+| **ParentHomePaths.Name** | 数式 | `Concat(PathStartLabel, " lives at a parent's home ", PathEndLabel, " through ", MiddleLabel)` |
+| **ParentHomePaths.PathStart** | 参照 | `Lookup(IsParentOfLinks.Object via Upper)` |
+| **ParentHomePaths.Middle** | 参照 | `Lookup(IsParentOfLinks.Subject via Upper)` |
+| **ParentHomePaths.LowerStart** | 参照 | `Lookup(KeepsHouseAtLinks.Subject via Lower)` |
+| **ParentHomePaths.PathEnd** | 参照 | `Lookup(KeepsHouseAtLinks.Object via Lower)` |
+| **ParentHomePaths.UpperHolds** | 参照 | `Lookup(IsParentOfLinks.IsChildOfHoldsReversed via Upper)` |
+| **ParentHomePaths.LowerHolds** | 参照 | `Lookup(KeepsHouseAtLinks.KeepsHouseAtHolds via Lower)` |
+| **ParentHomePaths.Meets** | 数式 | `And(Middle = LowerStart, PathStart <> PathEnd)` |
+| **ParentHomePaths.ChainIsOn** | 参照 | `Lookup(Reasoning.ChainIsOn via Reasoning)` |
+| **ParentHomePaths.StartIsChildAtHome** | 参照 | `Lookup(Individuals.IsChildAtHome via PathStart)` |
+| **ParentHomePaths.Holds** | 数式 | `If(And(Meets, ChainIsOn, UpperHolds, LowerHolds, StartIsChildAtHome), True())` |
+| **ParentHomePaths.ParentHomeIsIn** | 参照 | `Lookup(Reasoning.ParentHomeIsIn via Reasoning)` |
+| **ParentHomePaths.ParentHomeHolds** | 数式 | `If(And(Holds, ParentHomeIsIn), True())` |
+| **ParentHomePaths.LivesAtIsIn** | 参照 | `Lookup(Reasoning.LivesAtIsIn via Reasoning)` |
+| **ParentHomePaths.SubpropertyIsOn** | 参照 | `Lookup(Reasoning.SubpropertyIsOn via Reasoning)` |
+| **ParentHomePaths.LivesAtHolds** | 数式 | `If(And(Holds, LivesAtIsIn, ParentHomeIsIn, SubpropertyIsOn, PathStart <> PathEnd), True())` |
+| **ParentHomePaths.PathStartLabel** | 参照 | `Lookup(IsParentOfLinks.ObjectLabel via Upper)` |
+| **ParentHomePaths.MiddleLabel** | 参照 | `Lookup(IsParentOfLinks.SubjectLabel via Upper)` |
+| **ParentHomePaths.PathEndLabel** | 参照 | `Lookup(KeepsHouseAtLinks.ObjectLabel via Lower)` |
 | **TeachesAtPaths.Name** | 数式 | `Concat(PathStartLabel, " teaches at ", PathEndLabel, " through ", MiddleLabel)` |
 | **TeachesAtPaths.PathStart** | 参照 | `Lookup(TeachesLinks.Subject via Upper)` |
 | **TeachesAtPaths.Middle** | 参照 | `Lookup(TeachesLinks.Object via Upper)` |

@@ -56,7 +56,7 @@ for (const engine of ['typescript', 'postgres', 'owl']) {
       assert.equal(view.changes.total, 0);
       assert.deepEqual(Object.keys(view.concepts).filter((k) => view.concepts[k].schema),
         ['__meta__', 'Things', 'Person', 'School', 'Student', 'Building', 'House', 'isParentOf', 'isChildOf', 'isSpouseOf', 'isFriendOf', 'attends',
-          'isGrandparentOf', 'isAncestorOf', 'isSiblingOf', 'hasHome', 'livesAt', 'homeWith', 'spouseHome', 'parentHome', 'Portraits', 'ERBTables', 'ERBFields']);   // (a home and its links: 2026-12-25)
+          'isGrandparentOf', 'isAncestorOf', 'isSiblingOf', 'hasHome', 'livesAt', 'keepsHouseAt', 'spouseHome', 'parentHome', 'Portraits', 'ERBTables', 'ERBFields']);   // (a home and its links: 2026-12-25)
       assert.deepEqual([role(view, 'Things'), role(view, 'Person'), role(view, 'isParentOf'), role(view, 'ERBTables')],
         ['individuals', 'class', 'relationship', 'attributes']);
       assert.deepEqual(rows(view, 'isParentOf').map((r) => `${r.Subject}>${r.Object}`), ['Otto>Martin', 'Martin>Donny', 'Martin>Tessa']);
@@ -122,11 +122,11 @@ for (const engine of ['typescript', 'postgres', 'owl']) {
       // 4b. The two axioms this rebuild added, made from the concept form like the others: a cousin is a kind of
       // relative, and being a relative carries along itself.
       r = await edit(
-        { op: 'addProperty', name: 'isRelativeOf', label: 'is relative of' },
+        // (of people, Subject and Object the class Person: the tests' world has three homes since 2026-12-25, and a kind any individual could have would join a
+        // home too, so the world would be past the size it is reasoned step by step at, and this page's conclusions would be the tables' alone)
+        { op: 'addProperty', name: 'isRelativeOf', label: 'is relative of', subject: 'Person', object: 'Person' },
         { op: 'patch', table: 'ERBTables', key: 'isCousinOf', values: { SubPropertyOf: 'isRelativeOf' } },
-        // (said of people: the tests' world has three homes since 2026-12-25, and a kind with no domain could join a home too, so the world
-        // would be past the size it is reasoned step by step at, and this page's conclusions would be the tables' alone)
-        { op: 'patch', table: 'ERBTables', key: 'isRelativeOf', values: { IsTransitive: true, DomainClass: 'Person', RangeClass: 'Person' } },
+        { op: 'patch', table: 'ERBTables', key: 'isRelativeOf', values: { IsTransitive: true } },
         { op: 'insert', table: 'isRelativeOf', values: { Subject: 'Tessa', Object: 'Liam' } });
       assert.deepEqual([row(r, 'ERBTables', 'isCousinOf').SubPropertyOf, row(r, 'ERBTables', 'isRelativeOf').IsTransitive], ['isRelativeOf', true]);
       await api('POST', '/api/rules/subproperty/switch', { on: true });

@@ -1,8 +1,8 @@
 // Where people live is the world's, and the Street draws it (2026-12-25; owner: "I want whatever the RIGHT answer is"). Until this date the Street's
 // plan.js worked out households itself (a union-find over spouses and parents, "a grandparent lives alone", a child of parents in two houses put in one
 // "by chance" with Math.random()), numbered every house nobody gave an address (`Math.max(100, ...) + 1`), and street.js decided who may marry whom. Now a
-// home is a House of the world with its number and street stated; whoever `lives at` it, as the world concludes (a stated home, or the home of the one they
-// make their home with: a spouse; a parent, for a child who is nobody's parent), lives there; and the Street draws what the world says.
+// home is a House of the world with its number and street stated; whoever `lives at` it, as the world concludes (a stated home; the home a spouse states, for
+// somebody who states none; each home a parent keeps house at, for a child who is nobody's parent), lives there; and the Street draws what the world says.
 //
 // Held here: the page's own reckoning is gone (the source); the households the Street draws are the world's livesAt on each of the three engines; changing
 // the world's rule changes the street; no house number is drawn that the world does not state; a new home takes the world's next number; a candidate row a
@@ -69,7 +69,7 @@ test('changing the world\'s rule changes the street: a spouse with no home state
     assert.ok(!view.links.some((l) => l.subject === 'Clara' && l.property === 'hasHome'), 'her home is stated no more');
     assert.deepEqual(p.homeFacts.Clara.at.map((a) => [a.house, a.stated]), [['Home102MainSt', false]], 'it is worked out, and the street says so');
     assert.deepEqual(p.homeFacts.Martin.at.map((a) => [a.house, a.stated]), [['Home102MainSt', true]], 'his is his home, as stated');
-    assert.ok(p.homeFacts.Clara.with.some((w) => w.other === 'Martin'), 'the plan carries whom she makes her home with, as the world says');
+    assert.deepEqual(p.homeFacts.Clara.at[0].by.map((b) => b.property).sort(), ['keepsHouseAt', 'spouseHome'], 'the plan carries the facts that put her there, as the world says: she lives at her spouse\'s home');
     await change(app, { op: 'rule', rule: 'chain', on: false });
     view = await worldOf(app); p = plan(view, { bindings });
     assert.ok(p.nowhere.includes('Clara'), `with the Property chain rule off nothing says where Clara lives: she stands on the empty lot (${JSON.stringify(drawnHomes(p))})`);

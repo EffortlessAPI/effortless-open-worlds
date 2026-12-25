@@ -201,13 +201,13 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 
 | 용어 | 설명 | 부연 설명 |
 |------|-------------|-------------------|
-| **home With** | makes their home with: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| **keeps House At** | keeps house at: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
 | Subject | 정의된 속성입니다. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
 | Object | 정의된 속성입니다. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
 
 | 용어 | 설명 | 부연 설명 |
 |------|-------------|-------------------|
-| **parent Home** | makes their home with their parent: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| **parent Home** | lives at a parent's home: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
 | Subject | 정의된 속성입니다. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
 | Object | 정의된 속성입니다. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
 
@@ -237,7 +237,7 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 
 | 용어 | 설명 | 부연 설명 |
 |------|-------------|-------------------|
-| **spouse Home** | makes their home with their spouse: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| **spouse Home** | lives at their spouse's home: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
 | Subject | 정의된 속성입니다. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
 | Object | 정의된 속성입니다. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
 
@@ -379,13 +379,16 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 - **has home** 레코드는 **house** 레코드를 정확히 하나 참조합니다
 - **lives at** 레코드는 **thing** 레코드를 정확히 하나 참조합니다
 - **lives at** 레코드는 **house** 레코드를 정확히 하나 참조합니다
-- **home with** 레코드는 **thing** 레코드를 정확히 하나 참조합니다
+- **keeps house at** 레코드는 **thing** 레코드를 정확히 하나 참조합니다
+- **keeps house at** 레코드는 **house** 레코드를 정확히 하나 참조합니다
 - **parent home** 레코드는 **thing** 레코드를 정확히 하나 참조합니다
+- **parent home** 레코드는 **house** 레코드를 정확히 하나 참조합니다
 - **teach** 레코드는 **thing** 레코드를 정확히 하나 참조합니다
 - **is classmate of** 레코드는 **thing** 레코드를 정확히 하나 참조합니다
 - **plays at** 레코드는 **thing** 레코드를 정확히 하나 참조합니다
 - **teaches at** 레코드는 **thing** 레코드를 정확히 하나 참조합니다
 - **spouse home** 레코드는 **thing** 레코드를 정확히 하나 참조합니다
+- **spouse home** 레코드는 **house** 레코드를 정확히 하나 참조합니다
 - **ERB table** 레코드는 **ERB table** 레코드를 하나 참조할 수 있습니다
 - **ERB table** 레코드는 **portrait** 레코드를 하나 참조할 수 있습니다
 - **ERB field** 레코드는 **ERB table** 레코드를 하나 참조할 수 있습니다
@@ -434,10 +437,10 @@ Constraints 테이블에서 도출되며, 각 의미적 규칙은 룰북이 이�
 - ‘has home’ 레코드는 ‘object’ 필드를 통해 ‘house’ 레코드를 정확히 하나 참조**해야 합니다**.
 - ‘lives at’ 레코드는 ‘subject’ 필드를 통해 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**.
 - ‘lives at’ 레코드는 ‘object’ 필드를 통해 ‘house’ 레코드를 정확히 하나 참조**해야 합니다**.
-- ‘home with’ 레코드는 ‘subject’ 필드를 통해 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**.
-- ‘home with’ 레코드는 ‘object’ 필드를 통해 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**.
+- ‘keeps house at’ 레코드는 ‘subject’ 필드를 통해 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**.
+- ‘keeps house at’ 레코드는 ‘object’ 필드를 통해 ‘house’ 레코드를 정확히 하나 참조**해야 합니다**.
 - ‘parent home’ 레코드는 ‘subject’ 필드를 통해 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**.
-- ‘parent home’ 레코드는 ‘object’ 필드를 통해 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**.
+- ‘parent home’ 레코드는 ‘object’ 필드를 통해 ‘house’ 레코드를 정확히 하나 참조**해야 합니다**.
 - ‘teach’ 레코드는 ‘subject’ 필드를 통해 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**.
 - ‘teach’ 레코드는 ‘object’ 필드를 통해 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**.
 - ‘is classmate of’ 레코드는 ‘subject’ 필드를 통해 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**.
@@ -447,7 +450,7 @@ Constraints 테이블에서 도출되며, 각 의미적 규칙은 룰북이 이�
 - ‘teaches at’ 레코드는 ‘subject’ 필드를 통해 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**.
 - ‘teaches at’ 레코드는 ‘object’ 필드를 통해 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**.
 - ‘spouse home’ 레코드는 ‘subject’ 필드를 통해 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**.
-- ‘spouse home’ 레코드는 ‘object’ 필드를 통해 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**.
+- ‘spouse home’ 레코드는 ‘object’ 필드를 통해 ‘house’ 레코드를 정확히 하나 참조**해야 합니다**.
 - ‘portrait’ 레코드는 ‘display name’, ‘page’, ‘image’ 및 ‘sort order’ 값을 포함**해야 합니다**.
 
 ## 4 정의 규칙

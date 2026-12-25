@@ -531,7 +531,9 @@ async function worldNow(req) {
   // The platform's kinds of fact and kinds of thing this world does not hold are not part of it (lib/world-kinds.mjs): no page lists them.
   const hidden = hiddenInRows(ws);
   things = things.filter((t) => !(t.Kind === 'class' && hidden.classes.has(t.ThingId)));
-  facts = { ...facts, kinds: facts.kinds.filter((k) => !hidden.properties.has(k.term) && !hidden.classes.has(k.term)) };
+  // (nor is membership of such a class, or of a class defined over such a kind: the Linden Family keeps no homes, so "has no home stated" says nothing there)
+  facts = { ...facts, kinds: facts.kinds.filter((k) => !hidden.properties.has(k.term) && !hidden.classes.has(k.term)),
+    classes: facts.classes.filter((m) => !hidden.classes.has(m.class) && !hidden.definitions.has(m.class)) };
   // A fact names the rules it can come from that are switched on (the tables say which kinds of rule a fact of its kind can come from, whatever the
   // switches say): a rule switched off concluded nothing, so it is not named; a source that is no switch of the Rules table (a definition) stays.
   const off = new Set(ws.rows('Rules').filter((r) => r.IsEnabled !== true).map((r) => r.RuleId));

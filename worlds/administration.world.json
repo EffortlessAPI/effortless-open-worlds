@@ -1464,7 +1464,17 @@
     [
       "Dwelling",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#homeWith"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#keepsHouseAt"
+    ],
+    [
+      "Dwelling",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#spouseHome"
+    ],
+    [
+      "Dwelling",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#parentHome"
     ],
     [
       "Dwelling",
@@ -1515,11 +1525,6 @@
       "Dwelling",
       "binds",
       "street=onStreet"
-    ],
-    [
-      "Dwelling",
-      "binds",
-      "follows=homeWith"
     ],
     [
       "Place",

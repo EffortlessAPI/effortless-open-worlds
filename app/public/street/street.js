@@ -764,16 +764,16 @@ const termOf = (widget, role) => {
   const labelOf = (id) => plan?.people.find((q) => q.id === id)?.label ?? lastView?.individuals.find((i) => i.id === id)?.label ?? id;
   // The rules a conclusion came from, in the world's words (the Rules rows' labels).
   const ruleWords = (ids) => (ids || []).map((r) => lastView?.rules?.find((x) => x.RuleId === (r?.id ?? r))?.Label ?? r?.label ?? r).join(', ');
-  // What the world says of why somebody lives at a home (plan.homeFacts), in the world's words: their home stated, or worked out by which rules; whom they make
-  // their home with; the other homes they live at. Nothing here is a reason of the page's own.
+  // What the world says of why somebody lives at a home (plan.homeFacts), in the world's words: their home stated, or worked out by which rules; the other facts
+  // between them and that house (lives at their spouse's home); the other homes they live at. Nothing here is a reason of the page's own.
   const homeChips = (id, house) => {
     const f = plan?.homeFacts?.[id];
     if (!f) return [];
-    const at = f.at.find((a) => a.house === house), homeWith = termOf('Dwelling', 'follows');
-    const withWords = lastView?.properties?.find((x) => x.PropertyId === homeWith)?.Label ?? homeWith;
+    const at = f.at.find((a) => a.house === house);
+    const kindWords = (b) => b.words || lastView?.properties?.find((x) => x.PropertyId === b.property)?.Label || b.property;
     const name = (h) => plan.households.find((x) => x.house === h)?.address || labelOf(h);
     return [...(at ? [at.stated ? words('street-home-stated') : words('street-home-concluded', { rules: ruleWords(at.rules) })] : []),
-      ...f.with.map((w) => `${w.words || withWords} ${labelOf(w.other)}`),
+      ...(at?.by ?? []).map(kindWords),
       ...f.at.filter((a) => a.house !== house).map((a) => words('street-home-also', { address: name(a.house) }))];
   };
   const act = (ops) => (ops.length ? postEdits(ops).catch((e) => { console.error(e); say(e.message); }) : Promise.resolve());

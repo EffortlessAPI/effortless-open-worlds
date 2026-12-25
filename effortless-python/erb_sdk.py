@@ -1291,6 +1291,14 @@ def compute_firings_fields(record: dict) -> dict:
 
 # Level 1
 
+def calc_disjoint_checks_is_about_classes(first_property, second_property):
+    """
+    TRUE when the check watches two classes of one individual (both facts say what it is: a house is no person), not two kinds of link between two things.
+    
+    Formula: =AND({{FirstProperty}} <> "", {{FirstProperty}} = {{SecondProperty}})
+    """
+    return _erb.erb_and(_erb.erb_bool3((not (first_property is None or first_property == ""))), _erb.erb_bool3(_erb.erb_eq(first_property, second_property)))
+
 def calc_disjoint_checks_violation_unit(rule_enabled, first_holds, second_holds):
     """
     Order 17. 1 when both links hold.
@@ -1309,13 +1317,13 @@ def calc_disjoint_checks_name(disjoint_check_id):
 
 # Level 2
 
-def calc_disjoint_checks_alarm_text(violation_unit, subject_label, object_label):
+def calc_disjoint_checks_alarm_text(violation_unit, is_about_classes, subject_label, object_label, second_object_label):
     """
     Order 18. The page's contradiction alert, blank when there is none.
     
-    Formula: =IF({{ViolationUnit}} = 1, CONCAT("Contradiction found. ", {{SubjectLabel}}, " is recorded as both parent and spouse of ", {{ObjectLabel}}, ". Check those facts and the selected disjoint rule."), "")
+    Formula: =IF({{ViolationUnit}} = 1, IF({{IsAboutClasses}}, CONCAT("Contradiction found. ", {{SubjectLabel}}, " is recorded as both ", {{ObjectLabel}}, " and ", {{SecondObjectLabel}}, ", which are disjoint. Check those facts and the selected disjoint rule."), CONCAT("Contradiction found. ", {{SubjectLabel}}, " is recorded as both parent and spouse of ", {{ObjectLabel}}, ". Check those facts and the selected disjoint rule.")), "")
     """
-    return (('Contradiction found. ' + _erb.erb_text(subject_label) + ' is recorded as both parent and spouse of ' + _erb.erb_text(object_label) + '. Check those facts and the selected disjoint rule.') if _erb.erb_bool3(_erb.erb_eq(violation_unit, 1)) else '')
+    return ((('Contradiction found. ' + _erb.erb_text(subject_label) + ' is recorded as both ' + _erb.erb_text(object_label) + ' and ' + _erb.erb_text(second_object_label) + ', which are disjoint. Check those facts and the selected disjoint rule.') if _erb.erb_bool3(is_about_classes) else ('Contradiction found. ' + _erb.erb_text(subject_label) + ' is recorded as both parent and spouse of ' + _erb.erb_text(object_label) + '. Check those facts and the selected disjoint rule.')) if _erb.erb_bool3(_erb.erb_eq(violation_unit, 1)) else '')
 
 
 def compute_disjoint_checks_fields(record: dict) -> dict:
@@ -1327,6 +1335,11 @@ def compute_disjoint_checks_fields(record: dict) -> dict:
     result = dict(record)
 
     # Level 1 calculations
+    try:
+        result['is_about_classes'] = calc_disjoint_checks_is_about_classes(result.get('first_property'), result.get('second_property'))
+    except Exception as _field_exc:
+        result['is_about_classes'] = None
+        result.setdefault('_erb_errors', {})['is_about_classes'] = str(_field_exc)
     try:
         result['violation_unit'] = calc_disjoint_checks_violation_unit(result.get('rule_enabled'), result.get('first_holds'), result.get('second_holds'))
     except Exception as _field_exc:
@@ -1340,7 +1353,7 @@ def compute_disjoint_checks_fields(record: dict) -> dict:
 
     # Level 2 calculations
     try:
-        result['alarm_text'] = calc_disjoint_checks_alarm_text(result.get('violation_unit'), result.get('subject_label'), result.get('object_label'))
+        result['alarm_text'] = calc_disjoint_checks_alarm_text(result.get('violation_unit'), result.get('is_about_classes'), result.get('subject_label'), result.get('object_label'), result.get('second_object_label'))
     except Exception as _field_exc:
         result['alarm_text'] = None
         result.setdefault('_erb_errors', {})['alarm_text'] = str(_field_exc)
@@ -2727,7 +2740,7 @@ _ERB_COMPUTE_BY_NAME = {
 
 
 # calculated_field_count bounds the runner's passes over the dataset.
-CALCULATED_FIELD_COUNT = 96
+CALCULATED_FIELD_COUNT = 97
 
 # ERB_TABLES is every table, in rulebook order.
 ERB_TABLES = [
@@ -2836,7 +2849,7 @@ ERB_TABLES = [
      'calculated': {'name'},
      'lookups': [],
      'aggregations': []},
-    {'name': 'Statements', 'file': 'statements', 'rulebook_rows': 1167, 'key': 'statement_id',
+    {'name': 'Statements', 'file': 'statements', 'rulebook_rows': 1336, 'key': 'statement_id',
      'compute': compute_statements_fields,
      'fields': ['statement_id', 'graph', 'subject', 'property', 'object_thing', 'object_value', 'is_listed', 'is_built_in', 'is_detail', 'is_stated', 'activation_seq', 'sort_order', 'subject_label', 'property_label', 'object_label', 'property_datatype', 'property_has_one_current_value', 'property_is_out_of_ontology', 'property_domain_class', 'property_range_class', 'literal_quote', 'literal_type_marker', 'built_in_source_text', 'user_source_text', 'next_fact_sort_order', 'is_literal', 'object_text', 'name', 'words', 'source', 'subject_property_key', 'latest_sibling_activation_seq', 'is_in_effect_when_stated', 'is_in_effect', 'is_on_record', 'on_record_unit', 'listed_unit', 'in_effect_unit', 'listed_off_unit', 'is_next_to_add', 'count_of_firings_in_round1', 'holds_after_round1', 'count_of_firings_in_round2', 'holds_after_round2', 'count_of_firings_in_round3', 'holds', 'is_conclusion', 'holds_unit', 'conclusion_unit', 'concluded_round', 'ancestor_unit', 'parent_unit', 'grandparent_unit', 'place_unit', 'house_number_value', 'first_round_one_order_key', 'snap_position', 'first_fired_order_key', 'subject_node_key', 'object_node_key', 'object_thing_node_kind', 'object_node_kind', 'object_value_node_label', 'count_of_violations_as_first', 'count_of_violations_as_second', 'is_in_contradiction', 'count_of_pending_firings', 'pending_unit'],
      'datatypes': {'subject_label': 'string', 'property_label': 'string', 'object_label': 'string', 'property_datatype': 'string', 'property_has_one_current_value': 'boolean', 'property_is_out_of_ontology': 'boolean', 'property_domain_class': 'string', 'property_range_class': 'string', 'literal_quote': 'string', 'literal_type_marker': 'string', 'built_in_source_text': 'string', 'user_source_text': 'string', 'next_fact_sort_order': 'integer', 'is_literal': 'boolean', 'object_text': 'string', 'name': 'string', 'words': 'string', 'source': 'string', 'subject_property_key': 'string', 'latest_sibling_activation_seq': 'integer', 'is_in_effect_when_stated': 'boolean', 'is_in_effect': 'boolean', 'is_on_record': 'boolean', 'on_record_unit': 'integer', 'listed_unit': 'integer', 'in_effect_unit': 'integer', 'listed_off_unit': 'integer', 'is_next_to_add': 'boolean', 'count_of_firings_in_round1': 'integer', 'holds_after_round1': 'boolean', 'count_of_firings_in_round2': 'integer', 'holds_after_round2': 'boolean', 'count_of_firings_in_round3': 'integer', 'holds': 'boolean', 'is_conclusion': 'boolean', 'holds_unit': 'integer', 'conclusion_unit': 'integer', 'concluded_round': 'integer', 'ancestor_unit': 'integer', 'parent_unit': 'integer', 'grandparent_unit': 'integer', 'place_unit': 'integer', 'house_number_value': 'integer', 'first_round_one_order_key': 'number', 'snap_position': 'number', 'first_fired_order_key': 'number', 'subject_node_key': 'string', 'object_node_key': 'string', 'object_thing_node_kind': 'string', 'object_node_kind': 'string', 'object_value_node_label': 'string', 'count_of_violations_as_first': 'integer', 'count_of_violations_as_second': 'integer', 'is_in_contradiction': 'boolean', 'count_of_pending_firings': 'integer', 'pending_unit': 'integer'},
@@ -2867,7 +2880,7 @@ ERB_TABLES = [
         {'field': 'count_of_violations_as_first', 'op': 'SUM', 'table': 'disjoint_checks', 'target': 'violation_unit', 'criteria': [('first', 'raw_field', 'statement_id')], 'suffix': None},
         {'field': 'count_of_violations_as_second', 'op': 'SUM', 'table': 'disjoint_checks', 'target': 'violation_unit', 'criteria': [('second', 'raw_field', 'statement_id')], 'suffix': None},
         {'field': 'count_of_pending_firings', 'op': 'SUM', 'table': 'firings', 'target': 'pending_unit', 'criteria': [('target', 'raw_field', 'statement_id')], 'suffix': None},]},
-    {'name': 'Firings', 'file': 'firings', 'rulebook_rows': 3534, 'key': 'firing_id',
+    {'name': 'Firings', 'file': 'firings', 'rulebook_rows': 3872, 'key': 'firing_id',
      'compute': compute_firings_fields,
      'fields': ['firing_id', 'kind', 'rule', 'target', 'first', 'second', 'rule_enabled', 'kind_wording', 'kind_sort_order', 'target_subject_label', 'target_property_label', 'target_object_text', 'target_is_conclusion', 'target_subject_node_key', 'target_object_node_key', 'target_first_fired_order_key', 'first_words', 'second_words', 'first_is_in_effect', 'first_property', 'first_property_domain_class', 'first_property_range_class', 'first_sort_order', 'second_is_in_effect', 'first_holds_after_round1', 'second_holds_after_round1', 'first_holds_after_round2', 'second_holds_after_round2', 'first_holds', 'second_holds', 'target_holds', 'target_property', 'target_property_is_out_of_ontology', 'applies', 'first_snap_position', 'second_snap_position', 'fired_in_round1_unit', 'fired_in_round2_unit', 'fired_in_round3_unit', 'round_one_single_fired_unit', 'round_one_order_key', 'pending_unit', 'fired_unit', 'round', 'order_key', 'is_chosen', 'card_text', 'name'],
      'datatypes': {'rule_enabled': 'boolean', 'kind_wording': 'string', 'kind_sort_order': 'integer', 'target_subject_label': 'string', 'target_property_label': 'string', 'target_object_text': 'string', 'target_is_conclusion': 'boolean', 'target_subject_node_key': 'string', 'target_object_node_key': 'string', 'target_first_fired_order_key': 'number', 'first_words': 'string', 'second_words': 'string', 'first_is_in_effect': 'boolean', 'first_property': 'string', 'first_property_domain_class': 'string', 'first_property_range_class': 'string', 'first_sort_order': 'integer', 'second_is_in_effect': 'boolean', 'first_holds_after_round1': 'boolean', 'second_holds_after_round1': 'boolean', 'first_holds_after_round2': 'boolean', 'second_holds_after_round2': 'boolean', 'first_holds': 'boolean', 'second_holds': 'boolean', 'target_holds': 'boolean', 'target_property': 'string', 'target_property_is_out_of_ontology': 'boolean', 'applies': 'boolean', 'first_snap_position': 'number', 'second_snap_position': 'number', 'fired_in_round1_unit': 'integer', 'fired_in_round2_unit': 'integer', 'fired_in_round3_unit': 'integer', 'round_one_single_fired_unit': 'integer', 'round_one_order_key': 'number', 'pending_unit': 'integer', 'fired_unit': 'integer', 'round': 'integer', 'order_key': 'number', 'is_chosen': 'boolean', 'card_text': 'string', 'name': 'string'},
@@ -2903,17 +2916,20 @@ ERB_TABLES = [
         {'field': 'first_snap_position', 'target': 'statements', 'return': 'snap_position', 'key': 'first', 'match': 'statement_id'},
         {'field': 'second_snap_position', 'target': 'statements', 'return': 'snap_position', 'key': 'second', 'match': 'statement_id'},],
      'aggregations': []},
-    {'name': 'DisjointChecks', 'file': 'disjoint_checks', 'rulebook_rows': 90, 'key': 'disjoint_check_id',
+    {'name': 'DisjointChecks', 'file': 'disjoint_checks', 'rulebook_rows': 99, 'key': 'disjoint_check_id',
      'compute': compute_disjoint_checks_fields,
-     'fields': ['disjoint_check_id', 'graph', 'rule', 'first', 'second', 'rule_enabled', 'first_holds', 'second_holds', 'subject_label', 'object_label', 'violation_unit', 'alarm_text', 'name'],
-     'datatypes': {'rule_enabled': 'boolean', 'first_holds': 'boolean', 'second_holds': 'boolean', 'subject_label': 'string', 'object_label': 'string', 'violation_unit': 'integer', 'alarm_text': 'string', 'name': 'string'},
-     'calculated': {'alarm_text', 'name', 'violation_unit'},
+     'fields': ['disjoint_check_id', 'graph', 'rule', 'first', 'second', 'rule_enabled', 'first_holds', 'second_holds', 'subject_label', 'object_label', 'second_object_label', 'first_property', 'second_property', 'is_about_classes', 'violation_unit', 'alarm_text', 'name'],
+     'datatypes': {'rule_enabled': 'boolean', 'first_holds': 'boolean', 'second_holds': 'boolean', 'subject_label': 'string', 'object_label': 'string', 'second_object_label': 'string', 'first_property': 'string', 'second_property': 'string', 'is_about_classes': 'boolean', 'violation_unit': 'integer', 'alarm_text': 'string', 'name': 'string'},
+     'calculated': {'alarm_text', 'is_about_classes', 'name', 'violation_unit'},
      'lookups': [
         {'field': 'rule_enabled', 'target': 'rules', 'return': 'is_enabled', 'key': 'rule', 'match': 'rule_id'},
         {'field': 'first_holds', 'target': 'statements', 'return': 'holds', 'key': 'first', 'match': 'statement_id'},
         {'field': 'second_holds', 'target': 'statements', 'return': 'holds', 'key': 'second', 'match': 'statement_id'},
         {'field': 'subject_label', 'target': 'statements', 'return': 'subject_label', 'key': 'first', 'match': 'statement_id'},
-        {'field': 'object_label', 'target': 'statements', 'return': 'object_label', 'key': 'first', 'match': 'statement_id'},],
+        {'field': 'object_label', 'target': 'statements', 'return': 'object_label', 'key': 'first', 'match': 'statement_id'},
+        {'field': 'second_object_label', 'target': 'statements', 'return': 'object_label', 'key': 'second', 'match': 'statement_id'},
+        {'field': 'first_property', 'target': 'statements', 'return': 'property', 'key': 'first', 'match': 'statement_id'},
+        {'field': 'second_property', 'target': 'statements', 'return': 'property', 'key': 'second', 'match': 'statement_id'},],
      'aggregations': []},
     {'name': 'Vocabularies', 'file': 'vocabularies', 'rulebook_rows': 3, 'key': 'vocabulary_id',
      'compute': compute_vocabularies_fields,

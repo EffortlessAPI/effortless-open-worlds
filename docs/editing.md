@@ -140,12 +140,12 @@ rebuild.
 
 A formula decides whether a fact holds, but only for a fact that is a row. So every fact a
 rule could conclude over the cast is a row of `Statements`, every way a rule could conclude
-it is a row of `Firings`, and every pair the disjoint rule watches is a row of
+it is a row of `Firings`, and every pair the disjoint rule watches (two kinds of link between two things, or two classes of one) is a row of
 `DisjointChecks`. [`app/lib/candidates.mjs`](../app/lib/candidates.mjs) is the one place those
 rows come from: the rulebook's own candidates are exactly what it produces for the seed
 cast (a test checks this), and the app calls it when a thing, a literal value, a property
 or an axiom is added or removed (after an edit to the file itself, `node tools/sync-candidates.mjs`
-does). A fifteenth name adds 221 candidate facts and 966 ways to conclude them; the count grows with
+does). A fifteenth name adds 248 candidate facts and 1020 ways to conclude them; the count grows with
 the cube of the cast, once for the property chain and once for each transitive property. A fact a stated
 fact rules out has no candidate (a house is nobody's parent: House is disjoint with Person), so a world's
 homes cost little.

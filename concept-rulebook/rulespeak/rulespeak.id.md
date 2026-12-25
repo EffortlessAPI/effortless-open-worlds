@@ -202,13 +202,13 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 
 | Istilah | Deskripsi | Catatan Naratif |
 |------|-------------|-------------------|
-| **home With** | makes their home with: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| **keeps House At** | keeps house at: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
 | Subject | Atribut terdefinisi. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
 | Object | Atribut terdefinisi. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
 
 | Istilah | Deskripsi | Catatan Naratif |
 |------|-------------|-------------------|
-| **parent Home** | makes their home with their parent: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| **parent Home** | lives at a parent's home: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
 | Subject | Atribut terdefinisi. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
 | Object | Atribut terdefinisi. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
 
@@ -238,7 +238,7 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 
 | Istilah | Deskripsi | Catatan Naratif |
 |------|-------------|-------------------|
-| **spouse Home** | makes their home with their spouse: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| **spouse Home** | lives at their spouse's home: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
 | Subject | Atribut terdefinisi. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
 | Object | Atribut terdefinisi. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
 
@@ -380,13 +380,16 @@ _ƒ menandai kolom terhitung._
 - Setiap **has home** merujuk pada tepat satu **house**
 - Setiap **lives at** merujuk pada tepat satu **thing**
 - Setiap **lives at** merujuk pada tepat satu **house**
-- Setiap **home with** merujuk pada tepat satu **thing**
+- Setiap **keeps house at** merujuk pada tepat satu **thing**
+- Setiap **keeps house at** merujuk pada tepat satu **house**
 - Setiap **parent home** merujuk pada tepat satu **thing**
+- Setiap **parent home** merujuk pada tepat satu **house**
 - Setiap **teach** merujuk pada tepat satu **thing**
 - Setiap **is classmate of** merujuk pada tepat satu **thing**
 - Setiap **plays at** merujuk pada tepat satu **thing**
 - Setiap **teaches at** merujuk pada tepat satu **thing**
 - Setiap **spouse home** merujuk pada tepat satu **thing**
+- Setiap **spouse home** merujuk pada tepat satu **house**
 - Setiap **ERB table** dapat merujuk pada satu **ERB table**
 - Setiap **ERB table** dapat merujuk pada satu **portrait**
 - Setiap **ERB field** dapat merujuk pada satu **ERB table**
@@ -435,10 +438,10 @@ dihitung oleh buku aturan (dirujuk silang sebagai DR-N dalam Aturan Definisional
 - Setiap has home **harus** merujuk pada tepat satu house sebagai object.
 - Setiap lives at **harus** merujuk pada tepat satu thing sebagai subject.
 - Setiap lives at **harus** merujuk pada tepat satu house sebagai object.
-- Setiap home with **harus** merujuk pada tepat satu thing sebagai subject.
-- Setiap home with **harus** merujuk pada tepat satu thing sebagai object.
+- Setiap keeps house at **harus** merujuk pada tepat satu thing sebagai subject.
+- Setiap keeps house at **harus** merujuk pada tepat satu house sebagai object.
 - Setiap parent home **harus** merujuk pada tepat satu thing sebagai subject.
-- Setiap parent home **harus** merujuk pada tepat satu thing sebagai object.
+- Setiap parent home **harus** merujuk pada tepat satu house sebagai object.
 - Setiap teach **harus** merujuk pada tepat satu thing sebagai subject.
 - Setiap teach **harus** merujuk pada tepat satu thing sebagai object.
 - Setiap is classmate of **harus** merujuk pada tepat satu thing sebagai subject.
@@ -448,7 +451,7 @@ dihitung oleh buku aturan (dirujuk silang sebagai DR-N dalam Aturan Definisional
 - Setiap teaches at **harus** merujuk pada tepat satu thing sebagai subject.
 - Setiap teaches at **harus** merujuk pada tepat satu thing sebagai object.
 - Setiap spouse home **harus** merujuk pada tepat satu thing sebagai subject.
-- Setiap spouse home **harus** merujuk pada tepat satu thing sebagai object.
+- Setiap spouse home **harus** merujuk pada tepat satu house sebagai object.
 - Setiap portrait **harus** memiliki display name, page, image, dan sort order.
 
 ## 4 Aturan Definisional

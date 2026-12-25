@@ -202,13 +202,13 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 
 | Terim | Açıklama | Açıklayıcı Not |
 |------|-------------|-------------------|
-| **home With** | makes their home with: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| **keeps House At** | keeps house at: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
 | Subject | Tanımlı bir öznitelik. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
 | Object | Tanımlı bir öznitelik. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
 
 | Terim | Açıklama | Açıklayıcı Not |
 |------|-------------|-------------------|
-| **parent Home** | makes their home with their parent: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| **parent Home** | lives at a parent's home: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
 | Subject | Tanımlı bir öznitelik. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
 | Object | Tanımlı bir öznitelik. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
 
@@ -238,7 +238,7 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 
 | Terim | Açıklama | Açıklayıcı Not |
 |------|-------------|-------------------|
-| **spouse Home** | makes their home with their spouse: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| **spouse Home** | lives at their spouse's home: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
 | Subject | Tanımlı bir öznitelik. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
 | Object | Tanımlı bir öznitelik. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
 
@@ -380,13 +380,16 @@ _ƒ, hesaplanan bir sütunu gösterir._
 - Her **has home** kaydı tam olarak bir **house** kaydına referans verir
 - Her **lives at** kaydı tam olarak bir **thing** kaydına referans verir
 - Her **lives at** kaydı tam olarak bir **house** kaydına referans verir
-- Her **home with** kaydı tam olarak bir **thing** kaydına referans verir
+- Her **keeps house at** kaydı tam olarak bir **thing** kaydına referans verir
+- Her **keeps house at** kaydı tam olarak bir **house** kaydına referans verir
 - Her **parent home** kaydı tam olarak bir **thing** kaydına referans verir
+- Her **parent home** kaydı tam olarak bir **house** kaydına referans verir
 - Her **teach** kaydı tam olarak bir **thing** kaydına referans verir
 - Her **is classmate of** kaydı tam olarak bir **thing** kaydına referans verir
 - Her **plays at** kaydı tam olarak bir **thing** kaydına referans verir
 - Her **teaches at** kaydı tam olarak bir **thing** kaydına referans verir
 - Her **spouse home** kaydı tam olarak bir **thing** kaydına referans verir
+- Her **spouse home** kaydı tam olarak bir **house** kaydına referans verir
 - Her **ERB table** kaydı bir **ERB table** kaydına referans verebilir
 - Her **ERB table** kaydı bir **portrait** kaydına referans verebilir
 - Her **ERB field** kaydı bir **ERB table** kaydına referans verebilir
@@ -435,10 +438,10 @@ bir mantıksal değere dayanır (aşağıdaki Tanımsal Kurallar bölümünde DR
 - “has home” kaydı, “object” alanı aracılığıyla tam olarak bir “house” kaydına referans vermek **zorundadır**.
 - “lives at” kaydı, “subject” alanı aracılığıyla tam olarak bir “thing” kaydına referans vermek **zorundadır**.
 - “lives at” kaydı, “object” alanı aracılığıyla tam olarak bir “house” kaydına referans vermek **zorundadır**.
-- “home with” kaydı, “subject” alanı aracılığıyla tam olarak bir “thing” kaydına referans vermek **zorundadır**.
-- “home with” kaydı, “object” alanı aracılığıyla tam olarak bir “thing” kaydına referans vermek **zorundadır**.
+- “keeps house at” kaydı, “subject” alanı aracılığıyla tam olarak bir “thing” kaydına referans vermek **zorundadır**.
+- “keeps house at” kaydı, “object” alanı aracılığıyla tam olarak bir “house” kaydına referans vermek **zorundadır**.
 - “parent home” kaydı, “subject” alanı aracılığıyla tam olarak bir “thing” kaydına referans vermek **zorundadır**.
-- “parent home” kaydı, “object” alanı aracılığıyla tam olarak bir “thing” kaydına referans vermek **zorundadır**.
+- “parent home” kaydı, “object” alanı aracılığıyla tam olarak bir “house” kaydına referans vermek **zorundadır**.
 - “teach” kaydı, “subject” alanı aracılığıyla tam olarak bir “thing” kaydına referans vermek **zorundadır**.
 - “teach” kaydı, “object” alanı aracılığıyla tam olarak bir “thing” kaydına referans vermek **zorundadır**.
 - “is classmate of” kaydı, “subject” alanı aracılığıyla tam olarak bir “thing” kaydına referans vermek **zorundadır**.
@@ -448,7 +451,7 @@ bir mantıksal değere dayanır (aşağıdaki Tanımsal Kurallar bölümünde DR
 - “teaches at” kaydı, “subject” alanı aracılığıyla tam olarak bir “thing” kaydına referans vermek **zorundadır**.
 - “teaches at” kaydı, “object” alanı aracılığıyla tam olarak bir “thing” kaydına referans vermek **zorundadır**.
 - “spouse home” kaydı, “subject” alanı aracılığıyla tam olarak bir “thing” kaydına referans vermek **zorundadır**.
-- “spouse home” kaydı, “object” alanı aracılığıyla tam olarak bir “thing” kaydına referans vermek **zorundadır**.
+- “spouse home” kaydı, “object” alanı aracılığıyla tam olarak bir “house” kaydına referans vermek **zorundadır**.
 - “portrait” kaydı, “display name” alanı, “page” alanı, “image” alanı ve “sort order” alanı dolu olmak **zorundadır**.
 
 ## 4 Tanımsal Kurallar

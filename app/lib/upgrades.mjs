@@ -62,7 +62,7 @@ export function homeOfAddress(text) {
   return { key: label.toLowerCase(), id: /^[A-Za-z]/.test(id) ? id : `Home${id}`, label, number, street };
 }
 // The kinds of fact a world with homes holds (a world that had addresses keeps them in its ontology): its homes, and the rules that conclude where people live.
-export const HOME_KINDS = ['hasHome', 'livesAt', 'homeWith', 'spouseHome', 'parentHome', 'houseNumber', 'onStreet'];
+export const HOME_KINDS = ['hasHome', 'livesAt', 'keepsHouseAt', 'spouseHome', 'parentHome', 'houseNumber', 'onStreet'];
 
 UPGRADES.push({
   since: '2026-12-25',
@@ -116,7 +116,7 @@ UPGRADES.push({
       for (const [who, text] of current) out.push([who, 'hasHome', homeOfAddress(text).id]);
     }
     const uses = { ...(file.uses ?? {}) };
-    for (const k of ['livesAt', 'homeWith', 'spouseHome', 'parentHome']) if (uses[k] !== false) uses[k] = true;
+    for (const k of ['livesAt', 'keepsHouseAt', 'spouseHome', 'parentHome']) if (uses[k] !== false) uses[k] = true;
     return { ...file, individuals, facts: out, uses };
   },
 });

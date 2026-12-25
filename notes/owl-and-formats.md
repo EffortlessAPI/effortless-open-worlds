@@ -31,7 +31,11 @@ is asked the same questions.
   links on a scratch copy (`restated` in `app/lib/owl.mjs`: a copy of the workspace, its candidates, the request's
   engine's `evaluateRows`; Postgres in a transaction it rolls back), asks HermiT again, and compares exactly
   (`testing/app/owl-self-links.test.mjs`). A world reasoned from its tables cannot be computed on a copy yet: there the
-  second asking fails by name. The validator's own reading (`app/lib/validator.mjs` `vouch`) still files what HermiT
+  second asking fails by name. A world reasoned from its tables hands HermiT, as given, the memberships the tables hold of
+  a class defined over the closed world that a chain begins from or goes through (Has no home stated, Child at home), and
+  that class (2026-12-25, `live` in `app/lib/owl.mjs`): OWL cannot work such a membership out, so without it HermiT
+  concluded none of where people live with no home stated, and the check of a world of 33 differed on 80 facts. The
+  engines vouch for the membership; HermiT for what follows from it. The validator's own reading (`app/lib/validator.mjs` `vouch`) still files what HermiT
   holds beyond a self link as `after-self` and does not ask again.
 - **Where there is no Docker (a published site) HermiT runs as a Java process** (2026-12-07): the runner
   (`take-test.py`, `_robot`) fetches a private JRE (Temurin 17, from Adoptium) and the pinned `robot.jar` (v1.9.11,

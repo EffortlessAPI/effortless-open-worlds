@@ -7,7 +7,7 @@
 // in-process. Formulas compute through erb_runtime.ts; nothing here parses a
 // formula, reads the rulebook, or calls a database.
 /* eslint-disable */
-import { Null, vB, vS, vI, vStr, vStrPlain, vBool, vBoolPlain, vInt, vIntPlain, vNum, toStringPtr, toBoolPtr, toIntPtr, toFloatPtr, erbText, erbConcat, erbConfigure, erbAdd, erbMul, erbInteger, erbValue, erbBool3, erbIsTrue, erbAnd, erbOr, erbNot, erbIf, erbIsBlank, erbNullif, erbEq, erbNe, erbCmp, calcGuard, loadRows, erbEvaluate, } from "./erb_runtime.js";
+import { Null, vB, vS, vI, vStr, vStrPlain, vBool, vBoolPlain, vInt, vIntPlain, vNum, toStringPtr, toBoolPtr, toIntPtr, toFloatPtr, erbText, erbConcat, erbConfigure, erbAdd, erbMul, erbInteger, erbValue, erbBool3, erbIsTrue, erbAnd, erbOr, erbNot, erbIf, erbIsBlank, erbIsNotBlank, erbNullif, erbEq, erbNe, erbCmp, calcGuard, loadRows, erbEvaluate, } from "./erb_runtime.js";
 /** The ERB build parameters this SDK was generated under
  *  (docs/ERB-BUILD-PARAMETERS.md). The runtime refuses to run unconfigured. */
 export const erbBuildParameters = { "erbDateDiff": "calendar", "erbTimezone": "UTC", "erbDateTimeText": "iso8601", "erbBlankLogic": "coerce", "erbWholeNumber": "by-field-type" };
@@ -953,10 +953,20 @@ const disjointChecksFieldTypes = {
     second_holds: "*bool",
     subject_label: "*string",
     object_label: "*string",
+    second_object_label: "*string",
+    first_property: "*string",
+    second_property: "*string",
+    is_about_classes: "*bool",
     violation_unit: "*int",
     alarm_text: "*string",
     name: "*string",
 };
+/** Computes the IsAboutClasses calculated field.
+ *  TRUE when the check watches two classes of one individual (both facts say what it is: a house is no person), not two kinds of link between two things.
+ *  Formula: =AND({{FirstProperty}} <> "", {{FirstProperty}} = {{SecondProperty}}) */
+export function calcDisjointChecksIsAboutClasses(tc) {
+    return toBoolPtr(erbAnd(erbBool3(erbIsNotBlank(vStr(tc.first_property))), erbBool3(erbEq(vStr(tc.first_property), vStr(tc.second_property)))));
+}
 /** Computes the ViolationUnit calculated field.
  *  Order 17. 1 when both links hold.
  *  Formula: =IF(AND({{RuleEnabled}}, {{FirstHolds}}, {{SecondHolds}}), 1, 0) */
@@ -965,9 +975,9 @@ export function calcDisjointChecksViolationUnit(tc) {
 }
 /** Computes the AlarmText calculated field.
  *  Order 18. The page's contradiction alert, blank when there is none.
- *  Formula: =IF({{ViolationUnit}} = 1, CONCAT("Contradiction found. ", {{SubjectLabel}}, " is recorded as both parent and spouse of ", {{ObjectLabel}}, ". Check those facts and the selected disjoint rule."), "") */
+ *  Formula: =IF({{ViolationUnit}} = 1, IF({{IsAboutClasses}}, CONCAT("Contradiction found. ", {{SubjectLabel}}, " is recorded as both ", {{ObjectLabel}}, " and ", {{SecondObjectLabel}}, ", which are disjoint. Check those facts and the selected disjoint rule."), CONCAT("Contradiction found. ", {{SubjectLabel}}, " is recorded as both parent and spouse of ", {{ObjectLabel}}, ". Check those facts and the selected disjoint rule.")), "") */
 export function calcDisjointChecksAlarmText(tc) {
-    return toStringPtr(erbIf(erbBool3(erbEq(vInt(tc.violation_unit), vI(1))), () => erbConcat(vS("Contradiction found. "), erbText(vStr(tc.subject_label)), vS(" is recorded as both parent and spouse of "), erbText(vStr(tc.object_label)), vS(". Check those facts and the selected disjoint rule.")), () => vS("")));
+    return toStringPtr(erbIf(erbBool3(erbEq(vInt(tc.violation_unit), vI(1))), () => erbIf(erbBool3(vBool(tc.is_about_classes)), () => erbConcat(vS("Contradiction found. "), erbText(vStr(tc.subject_label)), vS(" is recorded as both "), erbText(vStr(tc.object_label)), vS(" and "), erbText(vStr(tc.second_object_label)), vS(", which are disjoint. Check those facts and the selected disjoint rule.")), () => erbConcat(vS("Contradiction found. "), erbText(vStr(tc.subject_label)), vS(" is recorded as both parent and spouse of "), erbText(vStr(tc.object_label)), vS(". Check those facts and the selected disjoint rule."))), () => vS("")));
 }
 /** Computes the Name calculated field.
  *  Order 1. The check's key.
@@ -978,6 +988,7 @@ export function calcDisjointChecksName(tc) {
 /** Computes every calculated field of the row in dependency order. */
 export function computeDisjointChecks(tc) {
     // Level 1
+    calcGuard(tc, disjointChecksFieldTypes, "is_about_classes", () => { tc.is_about_classes = calcDisjointChecksIsAboutClasses(tc); });
     calcGuard(tc, disjointChecksFieldTypes, "violation_unit", () => { tc.violation_unit = calcDisjointChecksViolationUnit(tc); });
     calcGuard(tc, disjointChecksFieldTypes, "name", () => { tc.name = calcDisjointChecksName(tc); });
     // Level 2
@@ -1960,7 +1971,7 @@ export function loadWorldsRows(file) {
     return loadRows(file, { fields: worldsFieldTypes });
 }
 /** Bounds the runner's passes over the dataset. */
-export const calculatedFieldCount = 96;
+export const calculatedFieldCount = 97;
 /** Every table, in rulebook order. */
 export const erbTables = [
     { name: "__meta__", file: "__meta__", rulebookRows: 21, fields: __meta__FieldTypes,
@@ -2108,7 +2119,7 @@ export const erbTables = [
         ],
         lookups: [],
         aggregations: [] },
-    { name: "Statements", file: "statements", rulebookRows: 1167, fields: statementsFieldTypes,
+    { name: "Statements", file: "statements", rulebookRows: 1336, fields: statementsFieldTypes,
         columns: { statement_id: "StatementId", graph: "Graph", subject: "Subject", property: "Property", object_thing: "ObjectThing", object_value: "ObjectValue", is_listed: "IsListed", is_built_in: "IsBuiltIn", is_detail: "IsDetail", is_stated: "IsStated", activation_seq: "ActivationSeq", sort_order: "SortOrder", subject_label: "SubjectLabel", property_label: "PropertyLabel", object_label: "ObjectLabel", property_datatype: "PropertyDatatype", property_has_one_current_value: "PropertyHasOneCurrentValue", property_is_out_of_ontology: "PropertyIsOutOfOntology", property_domain_class: "PropertyDomainClass", property_range_class: "PropertyRangeClass", literal_quote: "LiteralQuote", literal_type_marker: "LiteralTypeMarker", built_in_source_text: "BuiltInSourceText", user_source_text: "UserSourceText", next_fact_sort_order: "NextFactSortOrder", is_literal: "IsLiteral", object_text: "ObjectText", name: "Name", words: "Words", source: "Source", subject_property_key: "SubjectPropertyKey", latest_sibling_activation_seq: "LatestSiblingActivationSeq", is_in_effect_when_stated: "IsInEffectWhenStated", is_in_effect: "IsInEffect", is_on_record: "IsOnRecord", on_record_unit: "OnRecordUnit", listed_unit: "ListedUnit", in_effect_unit: "InEffectUnit", listed_off_unit: "ListedOffUnit", is_next_to_add: "IsNextToAdd", count_of_firings_in_round1: "CountOfFiringsInRound1", holds_after_round1: "HoldsAfterRound1", count_of_firings_in_round2: "CountOfFiringsInRound2", holds_after_round2: "HoldsAfterRound2", count_of_firings_in_round3: "CountOfFiringsInRound3", holds: "Holds", is_conclusion: "IsConclusion", holds_unit: "HoldsUnit", conclusion_unit: "ConclusionUnit", concluded_round: "ConcludedRound", ancestor_unit: "AncestorUnit", parent_unit: "ParentUnit", grandparent_unit: "GrandparentUnit", place_unit: "PlaceUnit", house_number_value: "HouseNumberValue", first_round_one_order_key: "FirstRoundOneOrderKey", snap_position: "SnapPosition", first_fired_order_key: "FirstFiredOrderKey", subject_node_key: "SubjectNodeKey", object_node_key: "ObjectNodeKey", object_thing_node_kind: "ObjectThingNodeKind", object_node_kind: "ObjectNodeKind", object_value_node_label: "ObjectValueNodeLabel", count_of_violations_as_first: "CountOfViolationsAsFirst", count_of_violations_as_second: "CountOfViolationsAsSecond", is_in_contradiction: "IsInContradiction", count_of_pending_firings: "CountOfPendingFirings", pending_unit: "PendingUnit" },
         stored: ["statement_id", "graph", "subject", "property", "object_thing", "object_value", "is_listed", "is_built_in", "is_detail", "is_stated", "activation_seq", "sort_order"],
         compute: (row) => computeStatements(row),
@@ -2174,7 +2185,7 @@ export const erbTables = [
             { field: "count_of_violations_as_second", op: "SUM", table: "disjoint_checks", target: "violation_unit", criteria: [{ range: "second", kind: "field", field: "statement_id" }] },
             { field: "count_of_pending_firings", op: "SUM", table: "firings", target: "pending_unit", criteria: [{ range: "target", kind: "field", field: "statement_id" }] },
         ] },
-    { name: "Firings", file: "firings", rulebookRows: 3534, fields: firingsFieldTypes,
+    { name: "Firings", file: "firings", rulebookRows: 3872, fields: firingsFieldTypes,
         columns: { firing_id: "FiringId", kind: "Kind", rule: "Rule", target: "Target", first: "First", second: "Second", rule_enabled: "RuleEnabled", kind_wording: "KindWording", kind_sort_order: "KindSortOrder", target_subject_label: "TargetSubjectLabel", target_property_label: "TargetPropertyLabel", target_object_text: "TargetObjectText", target_is_conclusion: "TargetIsConclusion", target_subject_node_key: "TargetSubjectNodeKey", target_object_node_key: "TargetObjectNodeKey", target_first_fired_order_key: "TargetFirstFiredOrderKey", first_words: "FirstWords", second_words: "SecondWords", first_is_in_effect: "FirstIsInEffect", first_property: "FirstProperty", first_property_domain_class: "FirstPropertyDomainClass", first_property_range_class: "FirstPropertyRangeClass", first_sort_order: "FirstSortOrder", second_is_in_effect: "SecondIsInEffect", first_holds_after_round1: "FirstHoldsAfterRound1", second_holds_after_round1: "SecondHoldsAfterRound1", first_holds_after_round2: "FirstHoldsAfterRound2", second_holds_after_round2: "SecondHoldsAfterRound2", first_holds: "FirstHolds", second_holds: "SecondHolds", target_holds: "TargetHolds", target_property: "TargetProperty", target_property_is_out_of_ontology: "TargetPropertyIsOutOfOntology", applies: "Applies", first_snap_position: "FirstSnapPosition", second_snap_position: "SecondSnapPosition", fired_in_round1_unit: "FiredInRound1Unit", fired_in_round2_unit: "FiredInRound2Unit", fired_in_round3_unit: "FiredInRound3Unit", round_one_single_fired_unit: "RoundOneSingleFiredUnit", round_one_order_key: "RoundOneOrderKey", pending_unit: "PendingUnit", fired_unit: "FiredUnit", round: "Round", order_key: "OrderKey", is_chosen: "IsChosen", card_text: "CardText", name: "Name" },
         stored: ["firing_id", "kind", "rule", "target", "first", "second"],
         compute: (row) => computeFirings(row),
@@ -2225,14 +2236,15 @@ export const erbTables = [
             { field: "second_snap_position", target: "statements", ret: "snap_position", key: "second", match: "statement_id" },
         ],
         aggregations: [] },
-    { name: "DisjointChecks", file: "disjoint_checks", rulebookRows: 90, fields: disjointChecksFieldTypes,
-        columns: { disjoint_check_id: "DisjointCheckId", graph: "Graph", rule: "Rule", first: "First", second: "Second", rule_enabled: "RuleEnabled", first_holds: "FirstHolds", second_holds: "SecondHolds", subject_label: "SubjectLabel", object_label: "ObjectLabel", violation_unit: "ViolationUnit", alarm_text: "AlarmText", name: "Name" },
+    { name: "DisjointChecks", file: "disjoint_checks", rulebookRows: 99, fields: disjointChecksFieldTypes,
+        columns: { disjoint_check_id: "DisjointCheckId", graph: "Graph", rule: "Rule", first: "First", second: "Second", rule_enabled: "RuleEnabled", first_holds: "FirstHolds", second_holds: "SecondHolds", subject_label: "SubjectLabel", object_label: "ObjectLabel", second_object_label: "SecondObjectLabel", first_property: "FirstProperty", second_property: "SecondProperty", is_about_classes: "IsAboutClasses", violation_unit: "ViolationUnit", alarm_text: "AlarmText", name: "Name" },
         stored: ["disjoint_check_id", "graph", "rule", "first", "second"],
         compute: (row) => computeDisjointChecks(row),
         calcs: [
+            { field: "is_about_classes", deps: ["first_property", "second_property"], run: (tc) => calcGuard(tc, disjointChecksFieldTypes, "is_about_classes", () => { tc.is_about_classes = calcDisjointChecksIsAboutClasses(tc); }) },
             { field: "violation_unit", deps: ["rule_enabled", "first_holds", "second_holds"], run: (tc) => calcGuard(tc, disjointChecksFieldTypes, "violation_unit", () => { tc.violation_unit = calcDisjointChecksViolationUnit(tc); }) },
             { field: "name", deps: ["disjoint_check_id"], run: (tc) => calcGuard(tc, disjointChecksFieldTypes, "name", () => { tc.name = calcDisjointChecksName(tc); }) },
-            { field: "alarm_text", deps: ["violation_unit", "subject_label", "object_label"], run: (tc) => calcGuard(tc, disjointChecksFieldTypes, "alarm_text", () => { tc.alarm_text = calcDisjointChecksAlarmText(tc); }) },
+            { field: "alarm_text", deps: ["violation_unit", "is_about_classes", "subject_label", "object_label", "second_object_label"], run: (tc) => calcGuard(tc, disjointChecksFieldTypes, "alarm_text", () => { tc.alarm_text = calcDisjointChecksAlarmText(tc); }) },
         ],
         lookups: [
             { field: "rule_enabled", target: "rules", ret: "is_enabled", key: "rule", match: "rule_id" },
@@ -2240,6 +2252,9 @@ export const erbTables = [
             { field: "second_holds", target: "statements", ret: "holds", key: "second", match: "statement_id" },
             { field: "subject_label", target: "statements", ret: "subject_label", key: "first", match: "statement_id" },
             { field: "object_label", target: "statements", ret: "object_label", key: "first", match: "statement_id" },
+            { field: "second_object_label", target: "statements", ret: "object_label", key: "second", match: "statement_id" },
+            { field: "first_property", target: "statements", ret: "property", key: "first", match: "statement_id" },
+            { field: "second_property", target: "statements", ret: "property", key: "second", match: "statement_id" },
         ],
         aggregations: [] },
     { name: "Vocabularies", file: "vocabularies", rulebookRows: 3, fields: vocabulariesFieldTypes,

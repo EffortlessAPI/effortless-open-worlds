@@ -12,8 +12,8 @@
 //
 // Where people live is the world's, never this page's (2026-12-25): a home is a House of the world, with its number and street stated of it (`has house
 // number`, `is on street`), and whoever `lives at` it lives there. That link the world concludes: a home somebody states (`has home`: owner, 2026-12-13,
-// "we can put anyone in the same house by just explicitly setting their address"), and, for somebody who states none, the home of the one they make their home
-// with (a spouse; a parent, for a child who is nobody's parent: the rules of the platform's rulebook, worked out on every engine). The street draws each home
+// "we can put anyone in the same house by just explicitly setting their address"), and, for somebody who states none, the home their spouse states, or, for a
+// child who is nobody's parent, each home a parent keeps house at (the rules of the platform's rulebook, worked out on every engine). The street draws each home
 // the world has, in the world's order, with the number and street it states on its plate, and in it whoever lives there; somebody who lives at two homes (a
 // child of parents who live apart) is drawn at the first of them in the world's order and says so; somebody the world says lives nowhere stands on the empty lot
 // beside the houses, under "where they live is not known". The page numbers no house, joins nobody, and gives no reason of its own: what it shows of why
@@ -46,7 +46,7 @@
     };
     // the term of a role whatever the widget's state: for the classes a drawing is made of, which other widgets' roles are gated by their own
     const T = { person: term('Dwelling', 'person'), student: term('Dwelling', 'student'), partner: term('Dwelling', 'partner'), parent: term('Dwelling', 'parent'), home: term('Dwelling', 'home'), livesAt: term('Dwelling', 'lives'),
-      homeWith: term('Dwelling', 'follows'), hasHome: term('Dwelling', 'stated'), number: term('Dwelling', 'number'), street: term('Dwelling', 'street'),
+      hasHome: term('Dwelling', 'stated'), number: term('Dwelling', 'number'), street: term('Dwelling', 'street'),
       building: term('Place', 'building'), school: term('Place', 'school'), lane: term('Lane', 'street'), attends: term('DailyTrip', 'goesTo'), teaches: term('DailyTrip', 'teacher'),
       bigStudent: term('Ride', 'bigStudent'), friend: term('Gathering', 'friend'), sibling: term('Quarrel', 'sibling'), big: term('Sign', 'big'), empty: term('Sign', 'empty'),
       cap: term('Badge', 'student'), grade: term('Badge', 'grade'), color: term('Ring', 'color'), juggler: term('Act', 'juggler') };
@@ -126,12 +126,14 @@
     const numbers = valueOf(T.number), streets = valueOf(T.street);
     const homeLinks = holds(T.livesAt).filter((l) => person.has(l.subject) && homeIds.has(l.object));
     const homesOf = new Map(people.map((p) => [p.id, [...new Set(homeLinks.filter((l) => l.subject === p.id).map((l) => l.object))].sort((a, b) => order.get(a) - order.get(b))]));
-    // What the world gives of why: each person's homes, each said to be theirs (a home stated: has home) or worked out (lives at, by which rules), and whom they
-    // make their home with (stated or concluded). (A lives at is always a conclusion: the one a stated home makes is the Subproperty rule's.)
+    // What the world gives of why: each person's homes, each said to be theirs (a home stated: has home) or worked out (lives at, by which rules), with the other
+    // facts that hold between them and that house, in the world's words (lives at their spouse's home, lives at a parent's home: the rules' own kinds).
+    // (A lives at is always a conclusion: the one a stated home makes is the Subproperty rule's.)
     const statedHome = new Set(holds(T.hasHome).filter((l) => l.stated).map((l) => `${l.subject}>${l.object}`));
+    const between = (who, house) => world.links.filter((l) => l.subject === who && l.object === house && l.property !== T.livesAt && l.property !== T.hasHome)
+      .map((l) => ({ property: l.property, stated: !!l.stated, rules: l.rules ?? [], words: l.words ?? null }));
     const homeFacts = Object.fromEntries(people.map((p) => [p.id, {
-      at: homeLinks.filter((l) => l.subject === p.id).map((l) => ({ house: l.object, stated: statedHome.has(`${l.subject}>${l.object}`), rules: l.rules ?? [], words: l.words ?? null })),
-      with: holds(T.homeWith).filter((l) => l.subject === p.id && person.has(l.object)).map((l) => ({ other: l.object, stated: !!l.stated, rules: l.rules ?? [], words: l.words ?? null })),
+      at: homeLinks.filter((l) => l.subject === p.id).map((l) => ({ house: l.object, stated: statedHome.has(`${l.subject}>${l.object}`), rules: l.rules ?? [], words: l.words ?? null, by: between(p.id, l.object) })),
     }]));
     const text = (v) => (v === undefined || v === null || String(v).trim() === '' ? null : String(v).trim());
     const households = houses.map((h) => {

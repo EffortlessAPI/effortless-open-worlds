@@ -241,23 +241,25 @@ The line of stops is built (its plan, `SLICE-PLAN.md`, was retired on 2026-12-14
 - **Where people live is the world's (2026-12-25; owner: "I want whatever the RIGHT answer is - and do not want to do anything later")**: the paragraphs
   above that say `plan.js` decides who lives with whom, numbers houses or picks a house "at random", and that `street.js` marries somebody dropped on a
   house, are history. A home is a House of the world (platform class `House`, disjoint with Person), its number and street stated of it (`houseNumber`,
-  `onStreet`); `hasHome` (stated) is a subproperty of `livesAt`, and the rulebook concludes the rest: `livesAt` is also the chain `homeWith`
-  then `hasHome`; `homeWith` is transitive, and its facts come from two links that begin FROM a class (one-link chains): `spouseHome`
-  (`isSpouseOf` from `HasNoHomeStated`) and `parentHome` (`isChildOf` from `ChildAtHome`: `HasNoHomeStated` and `NotAParent`, closed world).
-  So every step of a home that follows somebody else's starts from a person who states no home of their own, to any depth. The chain from a class
-  is rulebook-to-ontology's (v2026.12.25.1123, `PropertyAxioms.From`). A chain whose head is one of its own links (makes their home with, then lives
-  at) was the first design; rulebook-to-owl cannot write the closure of its steps (`StepFrom is not a relationship`), so the transitive link is
-  used instead, which every engine closes the way it closes `isAncestorOf`. No class here may intersect a class whose membership reads these links
-  (a domain of Person on them made Person read `parentHome`): `livesAt`, `homeWith` and the two links have no domain. The names are short on purpose: rulebook-to-postgres cuts a
-  memo table's name at 63 characters and does not make it unique, so with the longer names (makesHomeWith, isSpouseAtHomeOf) two counts of one link were
-  one table and Postgres refused the world (`duplicate key ... erb_memo_makes_home_with_links_makes_home_with_from_is_spo_pkey`). The owner's address ruling (2026-12-13, "we can put anyone in the same house by just explicitly setting
+  `onStreet`); `hasHome` (stated) is under `keepsHouseAt`, which is under `livesAt`, and the rulebook concludes the rest with two chains that begin FROM a class:
+  `spouseHome` (lives at their spouse's home: `isSpouseOf` then `hasHome`, from `HasNoHomeStated`) under `keepsHouseAt`, and `parentHome` (lives at a
+  parent's home: `isChildOf` then `keepsHouseAt`, from `ChildAtHome`: `HasNoHomeStated` and `NotAParent`, closed world) under `livesAt`. Every link
+  goes from a person to a house, so nothing links a person to themself. The chain from a class is rulebook-to-ontology's (v2026.12.25.1123,
+  `PropertyAxioms.From`). Two designs came before it the same day: a chain whose head is one of its own links (makes their home with, then lives at),
+  whose closure rulebook-to-owl cannot write (`StepFrom is not a relationship`); then a transitive person-to-person `homeWith`, which HermiT, handed
+  the memberships the tables hold of the closed-world classes (`app/lib/owl.mjs`), read as two spouses with no home each making their home with
+  themself (a self link the tables never conclude, in a world past the step-by-step size, where the rows with it stated cannot be computed). No class
+  here may intersect a class whose membership reads these links (a domain of Person on them made Person read `parentHome`): `livesAt`,
+  `keepsHouseAt` and the two chains have no domain, only the range House. rulebook-to-postgres cut a memo table's name at 63 characters without
+  making it unique (two counts of one long link were one table: `duplicate key ... erb_memo_..._pkey`); it ends a longer one in a hash since
+  v2026.12.25.1515 (`MemoLongNameTests`). The owner's address ruling (2026-12-13, "we can put anyone in the same house by just explicitly setting
   their address") is a stated `hasHome`; "every house has a number" is each House's stated number, and a new home made on the street (the empty lot)
   takes `Graphs.NextHouseNumber` (`{ op: 'home' }`). A child of parents in two houses lives at both and is drawn at the first in the world's order.
   Dropped on another house a person is asked what is true (their home; a spouse there); dragged out, which stated fact to take back; the world
   reports a marriage of a parent and child (the `disjoint:isParentOf~isSpouseOf` axiom). Every sentence the street shows is a `WorldTexts` row
   (`street-*`). A saved world's or an old file's addresses are read as homes (`upgrades.mjs`). Bremen and the other Town worlds state their homes, so
   they stay step by step (candidates.mjs: no candidate a stated fact rules out, and a world's size is what one kind of link can join). The step-by-step
-  form holds no candidates for a chain from a class, nor for the kinds only it makes true (`spouseHome`, `parentHome`, `homeWith`), as it holds none for a
+  form holds no candidates for a chain from a class, nor for the kinds only it makes true (`spouseHome`, `parentHome`), as it holds none for a
   carried kind: a home somebody follows is the tables' conclusion alone, and a world stays step by step when a child with no home stated is added (her page's
   rounds, `rounds.test.mjs`).
   `node --test testing/app/street-homes-are-the-worlds.test.mjs`.

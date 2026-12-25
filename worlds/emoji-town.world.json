@@ -89,7 +89,7 @@
 
   "rules": { "inverse": true, "symmetric": true, "chain": true, "domain": true, "disjoint": true, "subproperty": true, "transitive": true, "subclass": true },
   "uses": {
-    "hasFavoriteColor": false, "hasRole": false, "isJuggler": false, "livesAt": true, "homeWith": true, "spouseHome": true, "parentHome": true
+    "hasFavoriteColor": false, "hasRole": false, "isJuggler": false, "livesAt": true, "keepsHouseAt": true, "spouseHome": true, "parentHome": true
   },
   "settings": { "BigSchoolMinSize": 3 },
   "views": ["Street", "Graph", "OntologyEditor", "LinkML", "Docs"]

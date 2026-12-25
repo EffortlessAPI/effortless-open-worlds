@@ -401,6 +401,10 @@
         "SecondHolds": "https://example.org/effortless-open-worlds#secondHolds",
         "SubjectLabel": "https://example.org/effortless-open-worlds#subjectLabel",
         "ObjectLabel": "https://example.org/effortless-open-worlds#objectLabel",
+        "SecondObjectLabel": "https://example.org/effortless-open-worlds#secondObjectLabel",
+        "FirstProperty": "https://example.org/effortless-open-worlds#firstProperty",
+        "SecondProperty": "https://example.org/effortless-open-worlds#secondProperty",
+        "IsAboutClasses": "https://example.org/effortless-open-worlds#isAboutClasses",
         "ViolationUnit": "https://example.org/effortless-open-worlds#violationUnit",
         "AlarmText": "https://example.org/effortless-open-worlds#alarmText",
         "Name": "https://example.org/effortless-open-worlds#name"
@@ -1006,9 +1010,9 @@
   },
   "junctions": {},
   "conclusionsFromAbsence": {
-    "derivedFields": 178,
-    "fromAbsence": 101,
-    "neverFromAbsence": 77,
+    "derivedFields": 182,
+    "fromAbsence": 102,
+    "neverFromAbsence": 80,
     "tablesCountedWithoutBeingDeclaredComplete": [
       "DisjointChecks",
       "Firings",
@@ -1021,6 +1025,7 @@
         "field": "AlarmText",
         "restsOn": [],
         "inherits": [
+          "DisjointChecks.IsAboutClasses",
           "DisjointChecks.ViolationUnit"
         ]
       },
@@ -1031,6 +1036,17 @@
         "inherits": [
           "Statements.Holds"
         ]
+      },
+      {
+        "table": "DisjointChecks",
+        "field": "IsAboutClasses",
+        "restsOn": [
+          {
+            "kind": "blank",
+            "of": "DisjointChecks.FirstProperty"
+          }
+        ],
+        "inherits": []
       },
       {
         "table": "DisjointChecks",

@@ -82,7 +82,7 @@ test('the street draws the world\'s homes, with the number and street each state
   assert.deepEqual(p.households.map((h) => [h.house, h.members, h.address]), [['H1', ['Otto'], '101 Main St'], ['H2', ['Martin', 'Clara', 'Donny'], '102 Main St'], ['H3', [], null]],
     'every home of the world, in its order, with the plate it states (none for one that states nothing), and who lives at it');
   assert.deepEqual(p.nowhere, ['Tessa', 'Dax'], 'Tessa is Martin\'s child, but the world says nowhere that she lives at home: the street does not put her there');
-  assert.deepEqual(p.homeFacts.Clara.at, [{ house: 'H2', stated: false, rules: ['chain'], words: null }], 'what the world gives of why: concluded, by which rules');
+  assert.deepEqual(p.homeFacts.Clara.at, [{ house: 'H2', stated: false, rules: ['chain'], words: null, by: [] }], 'what the world gives of why: concluded, by which rules (and no other fact links her to the house here)');
   assert.equal(p.homeFacts.Otto.at[0].stated, true);
   assert.deepEqual(plan(v, { off: ['address'] }).households.map((h) => h.address), [null, null, null], 'with the plates off, no house shows one');
   assert.deepEqual(p.schools.map((s) => [s.id, s.students, s.big]), [['School', ['Donny'], false]]);

@@ -201,13 +201,13 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 
 | 用語 | 説明 | 補足コメント |
 |------|-------------|-------------------|
-| **home With** | makes their home with: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| **keeps House At** | keeps house at: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
 | Subject | 定義済みの属性。 | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
 | Object | 定義済みの属性。 | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
 
 | 用語 | 説明 | 補足コメント |
 |------|-------------|-------------------|
-| **parent Home** | makes their home with their parent: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| **parent Home** | lives at a parent's home: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
 | Subject | 定義済みの属性。 | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
 | Object | 定義済みの属性。 | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
 
@@ -237,7 +237,7 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 
 | 用語 | 説明 | 補足コメント |
 |------|-------------|-------------------|
-| **spouse Home** | makes their home with their spouse: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| **spouse Home** | lives at their spouse's home: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
 | Subject | 定義済みの属性。 | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
 | Object | 定義済みの属性。 | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
 
@@ -379,13 +379,16 @@ _ƒ は計算列を示します。_
 - **has home**は**house**をちょうど 1 件参照します
 - **lives at**は**thing**をちょうど 1 件参照します
 - **lives at**は**house**をちょうど 1 件参照します
-- **home with**は**thing**をちょうど 1 件参照します
+- **keeps house at**は**thing**をちょうど 1 件参照します
+- **keeps house at**は**house**をちょうど 1 件参照します
 - **parent home**は**thing**をちょうど 1 件参照します
+- **parent home**は**house**をちょうど 1 件参照します
 - **teach**は**thing**をちょうど 1 件参照します
 - **is classmate of**は**thing**をちょうど 1 件参照します
 - **plays at**は**thing**をちょうど 1 件参照します
 - **teaches at**は**thing**をちょうど 1 件参照します
 - **spouse home**は**thing**をちょうど 1 件参照します
+- **spouse home**は**house**をちょうど 1 件参照します
 - **ERB table**は**ERB table**を 1 件参照できます
 - **ERB table**は**portrait**を 1 件参照できます
 - **ERB field**は**ERB table**を 1 件参照できます
@@ -434,10 +437,10 @@ _運用ルールは、ビジネスが**義務付ける**こと、**禁止する*
 - has homeは、objectとして「house」をちょうど 1 件参照し**なければなりません**。
 - lives atは、subjectとして「thing」をちょうど 1 件参照し**なければなりません**。
 - lives atは、objectとして「house」をちょうど 1 件参照し**なければなりません**。
-- home withは、subjectとして「thing」をちょうど 1 件参照し**なければなりません**。
-- home withは、objectとして「thing」をちょうど 1 件参照し**なければなりません**。
+- keeps house atは、subjectとして「thing」をちょうど 1 件参照し**なければなりません**。
+- keeps house atは、objectとして「house」をちょうど 1 件参照し**なければなりません**。
 - parent homeは、subjectとして「thing」をちょうど 1 件参照し**なければなりません**。
-- parent homeは、objectとして「thing」をちょうど 1 件参照し**なければなりません**。
+- parent homeは、objectとして「house」をちょうど 1 件参照し**なければなりません**。
 - teachは、subjectとして「thing」をちょうど 1 件参照し**なければなりません**。
 - teachは、objectとして「thing」をちょうど 1 件参照し**なければなりません**。
 - is classmate ofは、subjectとして「thing」をちょうど 1 件参照し**なければなりません**。
@@ -447,7 +450,7 @@ _運用ルールは、ビジネスが**義務付ける**こと、**禁止する*
 - teaches atは、subjectとして「thing」をちょうど 1 件参照し**なければなりません**。
 - teaches atは、objectとして「thing」をちょうど 1 件参照し**なければなりません**。
 - spouse homeは、subjectとして「thing」をちょうど 1 件参照し**なければなりません**。
-- spouse homeは、objectとして「thing」をちょうど 1 件参照し**なければなりません**。
+- spouse homeは、objectとして「house」をちょうど 1 件参照し**なければなりません**。
 - portraitは display name、page、image、およびsort order を持た**なければなりません**。
 
 ## 4 定義ルール

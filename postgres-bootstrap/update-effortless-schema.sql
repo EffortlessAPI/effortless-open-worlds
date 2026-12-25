@@ -283,7 +283,7 @@ ALTER TABLE property_axioms ADD COLUMN IF NOT EXISTS property TEXT;             
 ALTER TABLE property_axioms ADD COLUMN IF NOT EXISTS first TEXT;                                    -- The inverse property, the broader property a subproperty implies, the chain's first link, or the other property of a disjoint pair.
 ALTER TABLE property_axioms ADD COLUMN IF NOT EXISTS second TEXT;                                   -- The chain's second link.
 ALTER TABLE property_axioms ADD COLUMN IF NOT EXISTS through TEXT;                                  -- Of a chain: the class it goes through, blank for none. The chain holds only where the individual between its two links is a member of this class (OWL: the middle link is the class's own property of being itself, owl:hasSelf). The Family Fair's is riding is has turn, then is a turn on, through the class of turns that are on the ride. The class may be one the world only defines (a ClassDefinitions row), so it is not a link to Things.
-ALTER TABLE property_axioms ADD COLUMN IF NOT EXISTS "from" TEXT;                                   -- Of a chain: the class it begins from, blank for none. The chain holds only where the individual it begins at is a member of this class (OWL: its first link is the class's own property of being itself, owl:hasSelf). A chain from a class may have one link (First, and no Second): the link restricted to subjects of the class. Where people live when nobody states it: a spouse who states no home lives at the home of the one they are married to (lives at is makes their home with, then lives at, from Has no home stated). The class may be one the world only defines (a ClassDefinitions row), so it is not a link to Things.
+ALTER TABLE property_axioms ADD COLUMN IF NOT EXISTS "from" TEXT;                                   -- Of a chain: the class it begins from, blank for none. The chain holds only where the individual it begins at is a member of this class (OWL: its first link is the class's own property of being itself, owl:hasSelf). A chain from a class may have one link (First, and no Second): the link restricted to subjects of the class. Where people live when nobody states it: a spouse who states no home lives at the home of the one they are married to (lives at their spouse's home is is spouse of, then has home, from Has no home stated). The class may be one the world only defines (a ClassDefinitions row), so it is not a link to Things.
 ALTER TABLE property_axioms ADD COLUMN IF NOT EXISTS is_carried BOOLEAN;                            -- TRUE for an axiom the world wrote itself (through the conversation, a page or its world file): it is written into the world's file. Blank for the platform's own axioms.
 COMMENT ON TABLE property_axioms IS 'Axioms that relate one property to others, as OWL states them: an inverse (owl:inverseOf), a subproperty (rdfs:subPropertyOf), a two-link chain (owl:propertyChainAxiom), which may go through a class (Through), or a disjoint pair (owl:propertyDisjointWith). Property is the axiom''s subject, as OWL writes it. The candidate generator reads these rows.';
 COMMENT ON COLUMN property_axioms.property_axiom_id IS 'Key: kind:property, with ~other for a disjoint pair or a subproperty.';
@@ -292,7 +292,7 @@ COMMENT ON COLUMN property_axioms.property IS 'The property the axiom is about: 
 COMMENT ON COLUMN property_axioms.first IS 'The inverse property, the broader property a subproperty implies, the chain''s first link, or the other property of a disjoint pair.';
 COMMENT ON COLUMN property_axioms.second IS 'The chain''s second link.';
 COMMENT ON COLUMN property_axioms.through IS 'Of a chain: the class it goes through, blank for none. The chain holds only where the individual between its two links is a member of this class (OWL: the middle link is the class''s own property of being itself, owl:hasSelf). The Family Fair''s is riding is has turn, then is a turn on, through the class of turns that are on the ride. The class may be one the world only defines (a ClassDefinitions row), so it is not a link to Things.';
-COMMENT ON COLUMN property_axioms."from" IS 'Of a chain: the class it begins from, blank for none. The chain holds only where the individual it begins at is a member of this class (OWL: its first link is the class''s own property of being itself, owl:hasSelf). A chain from a class may have one link (First, and no Second): the link restricted to subjects of the class. Where people live when nobody states it: a spouse who states no home lives at the home of the one they are married to (lives at is makes their home with, then lives at, from Has no home stated). The class may be one the world only defines (a ClassDefinitions row), so it is not a link to Things.';
+COMMENT ON COLUMN property_axioms."from" IS 'Of a chain: the class it begins from, blank for none. The chain holds only where the individual it begins at is a member of this class (OWL: its first link is the class''s own property of being itself, owl:hasSelf). A chain from a class may have one link (First, and no Second): the link restricted to subjects of the class. Where people live when nobody states it: a spouse who states no home lives at the home of the one they are married to (lives at their spouse''s home is is spouse of, then has home, from Has no home stated). The class may be one the world only defines (a ClassDefinitions row), so it is not a link to Things.';
 COMMENT ON COLUMN property_axioms.is_carried IS 'TRUE for an axiom the world wrote itself (through the conversation, a page or its world file): it is written into the world''s file. Blank for the platform''s own axioms.';
 
 -- ----------------------------------------------------------------------------
@@ -3944,6 +3944,49 @@ RETURNS TEXT AS $$
   SELECT (SELECT calc_statements_object_label(statement_id) FROM statements WHERE statement_id = (SELECT first FROM disjoint_checks WHERE disjoint_check_id = p_disjoint_check_id));
 $$ LANGUAGE sql STABLE;
 
+-- calc_disjoint_checks_second_object_label
+-- Field: DisjointChecks.SecondObjectLabel
+-- Type: lookup | DataType: string | Returns: TEXT
+-- Lookup: ObjectLabel from related Statements
+
+
+CREATE OR REPLACE FUNCTION calc_disjoint_checks_second_object_label(p_disjoint_check_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT calc_statements_object_label(statement_id) FROM statements WHERE statement_id = (SELECT second FROM disjoint_checks WHERE disjoint_check_id = p_disjoint_check_id));
+$$ LANGUAGE sql STABLE;
+
+-- calc_disjoint_checks_first_property
+-- Field: DisjointChecks.FirstProperty
+-- Type: lookup | DataType: string | Returns: TEXT
+-- Lookup: Property from related Statements
+
+
+CREATE OR REPLACE FUNCTION calc_disjoint_checks_first_property(p_disjoint_check_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT property::text FROM statements WHERE statement_id = (SELECT first FROM disjoint_checks WHERE disjoint_check_id = p_disjoint_check_id));
+$$ LANGUAGE sql STABLE;
+
+-- calc_disjoint_checks_second_property
+-- Field: DisjointChecks.SecondProperty
+-- Type: lookup | DataType: string | Returns: TEXT
+-- Lookup: Property from related Statements
+
+
+CREATE OR REPLACE FUNCTION calc_disjoint_checks_second_property(p_disjoint_check_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT property::text FROM statements WHERE statement_id = (SELECT second FROM disjoint_checks WHERE disjoint_check_id = p_disjoint_check_id));
+$$ LANGUAGE sql STABLE;
+
+-- calc_disjoint_checks_is_about_classes
+-- Field: DisjointChecks.IsAboutClasses
+-- Type: calculated | DataType: boolean | Returns: BOOLEAN
+
+
+CREATE OR REPLACE FUNCTION calc_disjoint_checks_is_about_classes(p_disjoint_check_id TEXT)
+RETURNS BOOLEAN AS $$
+  WITH __erb_dedup_v1 AS (SELECT calc_disjoint_checks_first_property(p_disjoint_check_id) AS val) SELECT ((COALESCE((((SELECT val FROM __erb_dedup_v1)) IS NOT NULL AND ((SELECT val FROM __erb_dedup_v1))::text <> ''), FALSE) AND COALESCE(COALESCE((SELECT val FROM __erb_dedup_v1), '') = COALESCE(calc_disjoint_checks_second_property(p_disjoint_check_id), ''), FALSE)))::boolean;
+$$ LANGUAGE sql STABLE;
+
 -- calc_disjoint_checks_violation_unit
 -- Field: DisjointChecks.ViolationUnit
 -- Type: calculated | DataType: integer | Returns: INTEGER
@@ -3961,7 +4004,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_disjoint_checks_alarm_text(p_disjoint_check_id TEXT)
 RETURNS TEXT AS $$
-  SELECT (CASE WHEN COALESCE((calc_disjoint_checks_violation_unit(p_disjoint_check_id))::NUMERIC, 0) = 1 THEN (CONCAT('Contradiction found. ', calc_disjoint_checks_subject_label(p_disjoint_check_id), ' is recorded as both parent and spouse of ', calc_disjoint_checks_object_label(p_disjoint_check_id), '. Check those facts and the selected disjoint rule.'))::text ELSE ('')::text END)::text;
+  WITH __erb_dedup_v1 AS (SELECT calc_disjoint_checks_subject_label(p_disjoint_check_id) AS val), __erb_dedup_v2 AS (SELECT calc_disjoint_checks_object_label(p_disjoint_check_id) AS val) SELECT (CASE WHEN COALESCE((calc_disjoint_checks_violation_unit(p_disjoint_check_id))::NUMERIC, 0) = 1 THEN (CASE WHEN calc_disjoint_checks_is_about_classes(p_disjoint_check_id) THEN (CONCAT('Contradiction found. ', (SELECT val FROM __erb_dedup_v1), ' is recorded as both ', (SELECT val FROM __erb_dedup_v2), ' and ', calc_disjoint_checks_second_object_label(p_disjoint_check_id), ', which are disjoint. Check those facts and the selected disjoint rule.'))::text ELSE (CONCAT('Contradiction found. ', (SELECT val FROM __erb_dedup_v1), ' is recorded as both parent and spouse of ', (SELECT val FROM __erb_dedup_v2), '. Check those facts and the selected disjoint rule.'))::text END)::text ELSE ('')::text END)::text;
 $$ LANGUAGE sql STABLE;
 
 -- calc_disjoint_checks_name
@@ -5647,7 +5690,7 @@ SELECT
   t.first,                                                                      -- The inverse property, the broader property a subproperty implies, the chain's first link, or the other property of a disjoint pair.
   t.second,                                                                     -- The chain's second link.
   t.through,                                                                    -- Of a chain: the class it goes through, blank for none. The chain holds only where the individual between its two links is a member of this class (OWL: the middle link is the class's own property of being itself, owl:hasSelf). The Family Fair's is riding is has turn, then is a turn on, through the class of turns that are on the ride. The class may be one the world only defines (a ClassDefinitions row), so it is not a link to Things.
-  t."from",                                                                     -- Of a chain: the class it begins from, blank for none. The chain holds only where the individual it begins at is a member of this class (OWL: its first link is the class's own property of being itself, owl:hasSelf). A chain from a class may have one link (First, and no Second): the link restricted to subjects of the class. Where people live when nobody states it: a spouse who states no home lives at the home of the one they are married to (lives at is makes their home with, then lives at, from Has no home stated). The class may be one the world only defines (a ClassDefinitions row), so it is not a link to Things.
+  t."from",                                                                     -- Of a chain: the class it begins from, blank for none. The chain holds only where the individual it begins at is a member of this class (OWL: its first link is the class's own property of being itself, owl:hasSelf). A chain from a class may have one link (First, and no Second): the link restricted to subjects of the class. Where people live when nobody states it: a spouse who states no home lives at the home of the one they are married to (lives at their spouse's home is is spouse of, then has home, from Has no home stated). The class may be one the world only defines (a ClassDefinitions row), so it is not a link to Things.
   t.is_carried,                                                                 -- TRUE for an axiom the world wrote itself (through the conversation, a page or its world file): it is written into the world's file. Blank for the platform's own axioms.
   calc_property_axioms_name(t.property_axiom_id) AS name                        -- Order 1. The axiom's key.
 FROM property_axioms t;
@@ -5864,6 +5907,10 @@ SELECT
   calc_disjoint_checks_second_holds(t.disjoint_check_id) AS second_holds,       -- Order 16. Whether the second link holds.
   calc_disjoint_checks_subject_label(t.disjoint_check_id) AS subject_label,     -- Order 2. The person recorded with both links.
   calc_disjoint_checks_object_label(t.disjoint_check_id) AS object_label,       -- Order 2. The other person.
+  calc_disjoint_checks_second_object_label(t.disjoint_check_id) AS second_object_label,-- What the second fact links to: of two disjoint classes of one individual, the second class.
+  calc_disjoint_checks_first_property(t.disjoint_check_id) AS first_property,   -- The kind of fact the first fact is.
+  calc_disjoint_checks_second_property(t.disjoint_check_id) AS second_property, -- The kind of fact the second fact is.
+  calc_disjoint_checks_is_about_classes(t.disjoint_check_id) AS is_about_classes,-- TRUE when the check watches two classes of one individual (both facts say what it is: a house is no person), not two kinds of link between two things.
   calc_disjoint_checks_violation_unit(t.disjoint_check_id) AS violation_unit,   -- Order 17. 1 when both links hold.
   calc_disjoint_checks_alarm_text(t.disjoint_check_id) AS alarm_text,           -- Order 18. The page's contradiction alert, blank when there is none.
   calc_disjoint_checks_name(t.disjoint_check_id) AS name                        -- Order 1. The check's key.

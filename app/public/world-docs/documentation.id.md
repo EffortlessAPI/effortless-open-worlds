@@ -86,8 +86,11 @@ _Read from an ontology by ontology-to-rulebook; rulebook-to-ontology writes the 
 | Empty Building Class is in | Bernilai benar jika reasoning yang tertaut pada individual tersebut tergolong “in”. | _Whether the class EmptyBuilding is part of the ontology._ |
 | Is Empty Building | Bernilai benar jika semua kondisi berikut terpenuhi: penanda “empty building class is in” aktif dan semua kondisi berikut terpenuhi: penanda “building” aktif dan empty building count adalah 0. | _TRUE when this individual is what EmptyBuilding is defined as (closed world: counted over the facts in hand)._ |
 | Has Home As Object Count | Jumlah has home links dari individual tersebut yang memiliki “home holds”. | _How many hasHome facts hold with this individual as their object._ |
+| Keeps House At As Object Count | Jumlah keeps house at links dari individual tersebut yang memenuhi kondisi “keeps house at holds”. | _How many keepsHouseAt facts hold with this individual as their object._ |
 | Lives At As Object Count | Jumlah lives at links dari individual tersebut yang memenuhi kondisi “lives at holds”. | _How many livesAt facts hold with this individual as their object._ |
-| Is House by Domain | Bernilai benar jika semua kondisi berikut terpenuhi: penanda “domain range is on” aktif dan paling sedikit satu dari kondisi berikut terpenuhi: has home as object count lebih dari 0, lives at as object count lebih dari 0, house number memiliki nilai, atau on street memiliki nilai. | _TRUE when a property whose domain or range is House is said of, or links to, this individual, and the Domain and range rule is on._ |
+| Parent Home As Object Count | Jumlah parent home links dari individual tersebut yang tergolong “parent home holds”. | _How many parentHome facts hold with this individual as their object._ |
+| Spouse Home As Object Count | Jumlah spouse home links dari individual tersebut yang tergolong “spouse home holds”. | _How many spouseHome facts hold with this individual as their object._ |
+| Is House by Domain | Bernilai benar jika semua kondisi berikut terpenuhi: penanda “domain range is on” aktif dan paling sedikit satu dari kondisi berikut terpenuhi: has home as object count lebih dari 0, keeps house at as object count lebih dari 0, lives at as object count lebih dari 0, parent home as object count lebih dari 0, spouse home as object count lebih dari 0, house number memiliki nilai, atau on street memiliki nilai. | _TRUE when a property whose domain or range is House is said of, or links to, this individual, and the Domain and range rule is on._ |
 | House Class is in | Bernilai benar jika reasoning yang tertaut pada individual tersebut tergolong “in”. | _Whether the class House is part of the ontology._ |
 | Is House | Bernilai benar jika semua kondisi berikut terpenuhi: penanda “house class is in” aktif dan paling sedikit satu dari kondisi berikut terpenuhi: penanda “stated house” aktif atau penanda “house by domain” aktif. | _TRUE when this individual is a House: stated, or concluded._ |
 | Juggles Class is in | Bernilai benar jika reasoning yang tertaut pada individual tersebut tergolong “in”. | _Whether the class Juggles is part of the ontology._ |
@@ -121,11 +124,11 @@ _Read from an ontology by ontology-to-rulebook; rulebook-to-ontology writes the 
 <details open>
 <summary>Contoh data</summary>
 
-| Name ƒ | Label | Is Stated Bandstand | Is Stated Building | Is Stated Child At Home | Is Stated Has No Home Stated | Is Stated House | Is Stated Person | Is Stated School | Is Stated Student | Is Stated Teacher | See Also | Has Favorite Color | Has Grade Level | Has Role | House Number | Is Juggler | On Street | Bandstand Class is in ƒ | Is Bandstand ƒ | Attends As Object Count ƒ | Domain Range is on ƒ | Is School by Domain ƒ | School Class is in ƒ | Is School ƒ | Attends As Subject Count ƒ | Is Student by Domain ƒ | Student Class is in ƒ | Is Student ƒ | Big School Min Size ƒ | Big School Count ƒ | Big School Class is in ƒ | Is Big School ƒ | Big School Student Count ƒ | Big School Student Class is in ƒ | Is Big School Student ƒ | Subclass is on ƒ | Is Building by Subclass ƒ | Building Class is in ƒ | Is Building ƒ | Child At Home Class is in ƒ | Is Child At Home Itself ƒ | Is Has No Home Stated by Subclass ƒ | Has No Home Stated Class is in ƒ | Is Has No Home Stated Itself ƒ | Has Home As Subject Count ƒ | Is Ancestor of As Subject Count ƒ | Is Friend of As Subject Count ƒ | Is Parent of As Subject Count ƒ | Is Sibling of As Subject Count ƒ | Is Spouse of As Subject Count ƒ | Is Ancestor of As Object Count ƒ | Is Friend of As Object Count ƒ | Is Parent of As Object Count ƒ | Is Person by Domain ƒ | Is Not a Parent by Subclass ƒ | Not a Parent Class is in ƒ | Is Not a Parent Itself ƒ | Is Person by Subclass ƒ | Person Class is in ƒ | Is Person ƒ | Has No Home Stated Count ƒ | Is Has No Home Stated by Definition ƒ | Is Has No Home Stated ƒ | Not a Parent Count ƒ | Is Not a Parent by Definition ƒ | Is Not a Parent ƒ | Is Child At Home by Definition ƒ | Is Child At Home ƒ | Empty Building Count ƒ | Empty Building Class is in ƒ | Is Empty Building ƒ | Has Home As Object Count ƒ | Lives At As Object Count ƒ | Is House by Domain ƒ | House Class is in ƒ | Is House ƒ | Juggles Class is in ƒ | Is Juggles ƒ | Teacher Class is in ƒ | Is Teacher ƒ | Is Bandstand Concluded ƒ | Is Building Concluded ƒ | Is Child At Home Concluded ƒ | Is Has No Home Stated Concluded ƒ | Is House Concluded ƒ | Is Person Concluded ƒ | Is School Concluded ƒ | Is Student Concluded ƒ | Is Teacher Concluded ƒ | Disjoint is on ƒ | Is House and Person ƒ | Is Stated Bandstand and in ƒ | Is Stated Building and in ƒ | Is Stated Child At Home and in ƒ | Is Stated Has No Home Stated and in ƒ | Is Stated House and in ƒ | Is Stated Person and in ƒ | Is Stated School and in ƒ | Is Stated Student and in ƒ | Is Stated Teacher and in ƒ | Conclusion Count ƒ | Contradiction Count ƒ | Stated Count ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Bremen Elementary | Bremen Elementary | — | — | — | — | — | — | — | — | — | world:bremen-musician-town | — | — | — | — | — | — | true | — | 4 | true | true | true | true | 0 | false | true | — | 3 | 4 | true | true | 0 | true | — | true | true | true | true | true | — | false | true | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | false | false | true | — | false | true | — | 0 | false | — | 0 | false | — | false | — | 4 | true | — | 0 | 0 | false | true | — | true | — | true | — | — | true | — | — | — | — | true | — | — | true | — | false | false | false | false | false | false | false | false | false | 3 | 0 | 0 |
-| Clara | Clara | — | — | — | — | — | — | — | — | — | world:bremen-musician-town | — | — | — | — | — | — | true | — | 0 | true | false | true | — | 0 | false | true | — | 3 | 0 | true | — | 0 | true | — | true | false | true | — | true | — | false | true | — | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | true | false | true | — | false | true | true | 1 | false | — | 0 | true | true | false | — | 0 | true | — | 0 | 0 | false | true | — | true | — | true | — | — | — | — | — | — | true | — | — | — | true | — | false | false | false | false | false | false | false | false | false | 2 | 0 | 0 |
-| Cleo | Cleo | — | — | — | — | — | — | — | — | — | world:bremen-musician-town | — | 3 | — | — | — | — | true | — | 0 | true | false | true | — | 1 | true | true | true | 3 | 0 | true | — | 1 | true | true | true | false | true | — | true | — | false | true | — | 1 | 0 | 2 | 0 | 1 | 0 | 0 | 2 | 1 | true | false | true | — | true | true | true | 1 | false | — | 0 | true | true | false | — | 0 | true | — | 0 | 0 | false | true | — | true | — | true | — | — | — | — | — | — | true | — | true | — | true | — | false | false | false | false | false | false | false | false | false | 4 | 0 | 1 |
+| Name ƒ | Label | Is Stated Bandstand | Is Stated Building | Is Stated Child At Home | Is Stated Has No Home Stated | Is Stated House | Is Stated Person | Is Stated School | Is Stated Student | Is Stated Teacher | See Also | Has Favorite Color | Has Grade Level | Has Role | House Number | Is Juggler | On Street | Bandstand Class is in ƒ | Is Bandstand ƒ | Attends As Object Count ƒ | Domain Range is on ƒ | Is School by Domain ƒ | School Class is in ƒ | Is School ƒ | Attends As Subject Count ƒ | Is Student by Domain ƒ | Student Class is in ƒ | Is Student ƒ | Big School Min Size ƒ | Big School Count ƒ | Big School Class is in ƒ | Is Big School ƒ | Big School Student Count ƒ | Big School Student Class is in ƒ | Is Big School Student ƒ | Subclass is on ƒ | Is Building by Subclass ƒ | Building Class is in ƒ | Is Building ƒ | Child At Home Class is in ƒ | Is Child At Home Itself ƒ | Is Has No Home Stated by Subclass ƒ | Has No Home Stated Class is in ƒ | Is Has No Home Stated Itself ƒ | Has Home As Subject Count ƒ | Is Ancestor of As Subject Count ƒ | Is Friend of As Subject Count ƒ | Is Parent of As Subject Count ƒ | Is Sibling of As Subject Count ƒ | Is Spouse of As Subject Count ƒ | Is Ancestor of As Object Count ƒ | Is Friend of As Object Count ƒ | Is Parent of As Object Count ƒ | Is Person by Domain ƒ | Is Not a Parent by Subclass ƒ | Not a Parent Class is in ƒ | Is Not a Parent Itself ƒ | Is Person by Subclass ƒ | Person Class is in ƒ | Is Person ƒ | Has No Home Stated Count ƒ | Is Has No Home Stated by Definition ƒ | Is Has No Home Stated ƒ | Not a Parent Count ƒ | Is Not a Parent by Definition ƒ | Is Not a Parent ƒ | Is Child At Home by Definition ƒ | Is Child At Home ƒ | Empty Building Count ƒ | Empty Building Class is in ƒ | Is Empty Building ƒ | Has Home As Object Count ƒ | Keeps House At As Object Count ƒ | Lives At As Object Count ƒ | Parent Home As Object Count ƒ | Spouse Home As Object Count ƒ | Is House by Domain ƒ | House Class is in ƒ | Is House ƒ | Juggles Class is in ƒ | Is Juggles ƒ | Teacher Class is in ƒ | Is Teacher ƒ | Is Bandstand Concluded ƒ | Is Building Concluded ƒ | Is Child At Home Concluded ƒ | Is Has No Home Stated Concluded ƒ | Is House Concluded ƒ | Is Person Concluded ƒ | Is School Concluded ƒ | Is Student Concluded ƒ | Is Teacher Concluded ƒ | Disjoint is on ƒ | Is House and Person ƒ | Is Stated Bandstand and in ƒ | Is Stated Building and in ƒ | Is Stated Child At Home and in ƒ | Is Stated Has No Home Stated and in ƒ | Is Stated House and in ƒ | Is Stated Person and in ƒ | Is Stated School and in ƒ | Is Stated Student and in ƒ | Is Stated Teacher and in ƒ | Conclusion Count ƒ | Contradiction Count ƒ | Stated Count ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Bremen Elementary | Bremen Elementary | — | — | — | — | — | — | — | — | — | world:bremen-musician-town | — | — | — | — | — | — | true | — | 4 | true | true | true | true | 0 | false | true | — | 3 | 4 | true | true | 0 | true | — | true | true | true | true | true | — | false | true | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | false | false | true | — | false | true | — | 0 | false | — | 0 | false | — | false | — | 4 | true | — | 0 | 0 | 0 | 0 | 0 | false | true | — | true | — | true | — | — | true | — | — | — | — | true | — | — | true | — | false | false | false | false | false | false | false | false | false | 3 | 0 | 0 |
+| Clara | Clara | — | — | — | — | — | — | — | — | — | world:bremen-musician-town | — | — | — | — | — | — | true | — | 0 | true | false | true | — | 0 | false | true | — | 3 | 0 | true | — | 0 | true | — | true | false | true | — | true | — | false | true | — | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | true | false | true | — | false | true | true | 1 | false | — | 0 | true | true | false | — | 0 | true | — | 0 | 0 | 0 | 0 | 0 | false | true | — | true | — | true | — | — | — | — | — | — | true | — | — | — | true | — | false | false | false | false | false | false | false | false | false | 2 | 0 | 0 |
+| Cleo | Cleo | — | — | — | — | — | — | — | — | — | world:bremen-musician-town | — | 3 | — | — | — | — | true | — | 0 | true | false | true | — | 1 | true | true | true | 3 | 0 | true | — | 1 | true | true | true | false | true | — | true | — | false | true | — | 1 | 0 | 2 | 0 | 1 | 0 | 0 | 2 | 1 | true | false | true | — | true | true | true | 1 | false | — | 0 | true | true | false | — | 0 | true | — | 0 | 0 | 0 | 0 | 0 | false | true | — | true | — | true | — | — | — | — | — | — | true | — | true | — | true | — | false | false | false | false | false | false | false | false | false | 4 | 0 | 1 |
 
 _ƒ menandai kolom terhitung._
 
@@ -218,9 +221,11 @@ _ƒ menandai kolom terhitung._
 | Reasoning | Atribut terdefinisi. | _The row of Reasoning this row reads its switches from._ |
 | Has Home is in | Bernilai benar jika reasoning yang tertaut pada has home link tersebut memiliki “home is in”. | _Whether hasHome is part of the ontology._ |
 | Has Home Holds | Bernilai benar jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “home is in” aktif. | _TRUE when this row states hasHome from Subject to Object._ |
-| Lives At is in | Bernilai benar jika reasoning yang tertaut pada has home link tersebut tergolong “in”. | _Whether livesAt is part of the ontology._ |
+| Keeps House At is in | Bernilai benar jika reasoning yang tertaut pada has home link tersebut tergolong “in”. | _Whether keepsHouseAt is part of the ontology._ |
 | Subproperty is on | Bernilai benar jika reasoning yang tertaut pada has home link tersebut tergolong “on”. | _Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of._ |
-| Lives At Holds | Bernilai benar jika semua kondisi berikut terpenuhi: penanda “stated” aktif, penanda “home is in” aktif, penanda “lives at is in” aktif, penanda “subproperty is on” aktif, dan subject bukan object. | _TRUE when this row makes livesAt true from Subject to Object: stated, or concluded by the rules subproperty._ |
+| Keeps House At Holds | Bernilai benar jika semua kondisi berikut terpenuhi: penanda “stated” aktif, penanda “home is in” aktif, penanda “keeps house at is in” aktif, penanda “subproperty is on” aktif, dan subject bukan object. | _TRUE when this row makes keepsHouseAt true from Subject to Object: stated, or concluded by the rules subproperty._ |
+| Lives At is in | Bernilai benar jika reasoning yang tertaut pada has home link tersebut tergolong “in”. | _Whether livesAt is part of the ontology._ |
+| Lives At Holds | Bernilai benar jika semua kondisi berikut terpenuhi: penanda “stated” aktif, penanda “home is in” aktif, penanda “keeps house at is in” aktif, penanda “lives at is in” aktif, penanda “subproperty is on” aktif, dan subject bukan object. | _TRUE when this row makes livesAt true from Subject to Object: stated, or concluded by the rules subproperty._ |
 | Has Home is Concluded | Bernilai benar jika semua kondisi berikut terpenuhi: penanda “home holds” aktif dan penanda “stated” tidak aktif. | _TRUE when hasHome holds on this row and nobody stated it: a conclusion._ |
 | Subject Label | Nilai name dari subject yang tertaut pada has home link tersebut. | _The name of the individual the row begins at._ |
 | Object Label | Nilai name dari object yang tertaut pada has home link tersebut. | _The name of the individual the row ends at._ |
@@ -231,11 +236,11 @@ _ƒ menandai kolom terhitung._
 <details open>
 <summary>Contoh data</summary>
 
-| Name ƒ | Is Stated | Has Home is in ƒ | Has Home Holds ƒ | Lives At is in ƒ | Subproperty is on ƒ | Lives At Holds ƒ | Has Home is Concluded ƒ | Subject Label ƒ | Object Label ƒ | Has Home is Stated and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Clara has home 12 Old Mill Rd | true | true | true | true | true | true | — | Clara | 12 Old Mill Rd | true | 0 | 1 |
-| Cleo has home 3 Market Sq | true | true | true | true | true | true | — | Cleo | 3 Market Sq | true | 0 | 1 |
-| Dax has home 16 Old Mill Rd | true | true | true | true | true | true | — | Dax | 16 Old Mill Rd | true | 0 | 1 |
+| Name ƒ | Is Stated | Has Home is in ƒ | Has Home Holds ƒ | Keeps House At is in ƒ | Subproperty is on ƒ | Keeps House At Holds ƒ | Lives At is in ƒ | Lives At Holds ƒ | Has Home is Concluded ƒ | Subject Label ƒ | Object Label ƒ | Has Home is Stated and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Clara has home 12 Old Mill Rd | true | true | true | true | true | true | true | true | — | Clara | 12 Old Mill Rd | true | 0 | 1 |
+| Cleo has home 3 Market Sq | true | true | true | true | true | true | true | true | — | Cleo | 3 Market Sq | true | 0 | 1 |
+| Dax has home 16 Old Mill Rd | true | true | true | true | true | true | true | true | — | Dax | 16 Old Mill Rd | true | 0 | 1 |
 
 _ƒ menandai kolom terhitung._
 
@@ -269,6 +274,77 @@ _ƒ menandai kolom terhitung._
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Martin is spouse of Clara | true | true | true | true | true | 0 | true | — | Martin | Clara | true | 0 | 1 |
 | Clara is spouse of Martin | false | true | — | true | — | 1 | true | true | Clara | Martin | false | 1 | 0 |
+
+_ƒ menandai kolom terhitung._
+
+</details>
+
+| Istilah | Deskripsi | Catatan Naratif |
+|------|-------------|-------------------|
+| **Parent Home Link** | parentHome: one row per pair it links. | — |
+| Name | Dihitung sebagai subject label, diikuti “ lives at a parent's home ”, diikuti object label. | _The row in words._ |
+| Subject | Atribut terdefinisi. | — |
+| Object | Atribut terdefinisi. | — |
+| Is Stated | Atribut terdefinisi. | — |
+| Reasoning | Atribut terdefinisi. | _The row of Reasoning this row reads its switches from._ |
+| Parent Home is in | Bernilai benar jika reasoning yang tertaut pada parent home link tersebut tergolong “in”. | _Whether parentHome is part of the ontology._ |
+| Parent Home Stated Here | Bernilai benar jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “parent home is in” aktif. | _TRUE when this row states parentHome from Subject to Object._ |
+| Parent Home From Parent Home Paths Count | Jumlah parent home paths yang terkait dengan parent home link tersebut. | _How many rows of ParentHomePaths make parentHome true between this row's two ends._ |
+| Parent Home Holds | Bernilai benar jika paling sedikit satu dari kondisi berikut terpenuhi: penanda “parent home stated here” aktif atau parent home from parent home paths count lebih dari 0. | _TRUE when parentHome holds from Subject to Object: stated here, or made true by a row of another table._ |
+| Lives At is in | Bernilai benar jika reasoning yang tertaut pada parent home link tersebut tergolong “in”. | _Whether livesAt is part of the ontology._ |
+| Subproperty is on | Bernilai benar jika reasoning yang tertaut pada parent home link tersebut tergolong “on”. | _Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of._ |
+| Lives At Holds | Bernilai benar jika semua kondisi berikut terpenuhi: penanda “stated” aktif, penanda “lives at is in” aktif, penanda “parent home is in” aktif, penanda “subproperty is on” aktif, dan subject bukan object. | _TRUE when this row makes livesAt true from Subject to Object: stated, or concluded by the rules subproperty._ |
+| Parent Home is Concluded | Bernilai benar jika semua kondisi berikut terpenuhi: penanda “parent home holds” aktif dan penanda “stated” tidak aktif. | _TRUE when parentHome holds on this row and nobody stated it: a conclusion._ |
+| Subject Label | Nilai name dari subject yang tertaut pada parent home link tersebut. | _The name of the individual the row begins at._ |
+| Object Label | Nilai name dari object yang tertaut pada parent home link tersebut. | _The name of the individual the row ends at._ |
+| Parent Home is Stated and in | Bernilai benar jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “parent home is in” aktif. | _TRUE when this row states parentHome and parentHome is part of the ontology._ |
+| Conclusion Count | Ditentukan menurut prioritas: 1 jika penanda “parent home is concluded” aktif; dalam semua kasus lainnya, 0. | _How many conclusions are counted on this row._ |
+| Stated Count | Ditentukan menurut prioritas: 1 jika penanda “parent home is stated and in” aktif; dalam semua kasus lainnya, 0. | _How many facts this row states._ |
+
+<details open>
+<summary>Contoh data</summary>
+
+| Name ƒ | Is Stated | Parent Home is in ƒ | Parent Home Stated Here ƒ | Parent Home From Parent Home Paths Count ƒ | Parent Home Holds ƒ | Lives At is in ƒ | Subproperty is on ƒ | Lives At Holds ƒ | Parent Home is Concluded ƒ | Subject Label ƒ | Object Label ƒ | Parent Home is Stated and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Cleo lives at a parent's home 3 Market Sq | false | true | — | 0 | — | true | true | — | — | Cleo | 3 Market Sq | false | 0 | 0 |
+| Donny lives at a parent's home 12 Old Mill Rd | false | true | — | 0 | — | true | true | — | — | Donny | 12 Old Mill Rd | false | 0 | 0 |
+| Martin lives at a parent's home 14 Old Mill Rd | false | true | — | 0 | — | true | true | — | — | Martin | 14 Old Mill Rd | false | 0 | 0 |
+
+_ƒ menandai kolom terhitung._
+
+</details>
+
+| Istilah | Deskripsi | Catatan Naratif |
+|------|-------------|-------------------|
+| **Spouse Home Link** | spouseHome: one row per pair it links. | — |
+| Name | Dihitung sebagai subject label, diikuti “ lives at their spouse's home ”, diikuti object label. | _The row in words._ |
+| Subject | Atribut terdefinisi. | — |
+| Object | Atribut terdefinisi. | — |
+| Is Stated | Atribut terdefinisi. | — |
+| Reasoning | Atribut terdefinisi. | _The row of Reasoning this row reads its switches from._ |
+| Spouse Home is in | Bernilai benar jika reasoning yang tertaut pada spouse home link tersebut tergolong “in”. | _Whether spouseHome is part of the ontology._ |
+| Spouse Home Stated Here | Bernilai benar jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “spouse home is in” aktif. | _TRUE when this row states spouseHome from Subject to Object._ |
+| Spouse Home From Spouse Home Paths Count | Jumlah spouse home paths yang terkait dengan spouse home link tersebut. | _How many rows of SpouseHomePaths make spouseHome true between this row's two ends._ |
+| Spouse Home Holds | Bernilai benar jika paling sedikit satu dari kondisi berikut terpenuhi: penanda “spouse home stated here” aktif atau spouse home from spouse home paths count lebih dari 0. | _TRUE when spouseHome holds from Subject to Object: stated here, or made true by a row of another table._ |
+| Keeps House At is in | Bernilai benar jika reasoning yang tertaut pada spouse home link tersebut tergolong “in”. | _Whether keepsHouseAt is part of the ontology._ |
+| Subproperty is on | Bernilai benar jika reasoning yang tertaut pada spouse home link tersebut tergolong “on”. | _Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of._ |
+| Keeps House At Holds | Bernilai benar jika semua kondisi berikut terpenuhi: penanda “stated” aktif, penanda “keeps house at is in” aktif, penanda “spouse home is in” aktif, penanda “subproperty is on” aktif, dan subject bukan object. | _TRUE when this row makes keepsHouseAt true from Subject to Object: stated, or concluded by the rules subproperty._ |
+| Lives At is in | Bernilai benar jika reasoning yang tertaut pada spouse home link tersebut tergolong “in”. | _Whether livesAt is part of the ontology._ |
+| Lives At Holds | Bernilai benar jika semua kondisi berikut terpenuhi: penanda “stated” aktif, penanda “keeps house at is in” aktif, penanda “lives at is in” aktif, penanda “spouse home is in” aktif, penanda “subproperty is on” aktif, dan subject bukan object. | _TRUE when this row makes livesAt true from Subject to Object: stated, or concluded by the rules subproperty._ |
+| Spouse Home is Concluded | Bernilai benar jika semua kondisi berikut terpenuhi: penanda “spouse home holds” aktif dan penanda “stated” tidak aktif. | _TRUE when spouseHome holds on this row and nobody stated it: a conclusion._ |
+| Subject Label | Nilai name dari subject yang tertaut pada spouse home link tersebut. | _The name of the individual the row begins at._ |
+| Object Label | Nilai name dari object yang tertaut pada spouse home link tersebut. | _The name of the individual the row ends at._ |
+| Spouse Home is Stated and in | Bernilai benar jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “spouse home is in” aktif. | _TRUE when this row states spouseHome and spouseHome is part of the ontology._ |
+| Conclusion Count | Ditentukan menurut prioritas: 1 jika penanda “spouse home is concluded” aktif; dalam semua kasus lainnya, 0. | _How many conclusions are counted on this row._ |
+| Stated Count | Ditentukan menurut prioritas: 1 jika penanda “spouse home is stated and in” aktif; dalam semua kasus lainnya, 0. | _How many facts this row states._ |
+
+<details open>
+<summary>Contoh data</summary>
+
+| Name ƒ | Is Stated | Spouse Home is in ƒ | Spouse Home Stated Here ƒ | Spouse Home From Spouse Home Paths Count ƒ | Spouse Home Holds ƒ | Keeps House At is in ƒ | Subproperty is on ƒ | Keeps House At Holds ƒ | Lives At is in ƒ | Lives At Holds ƒ | Spouse Home is Concluded ƒ | Subject Label ƒ | Object Label ƒ | Spouse Home is Stated and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Clara lives at their spouse's home 12 Old Mill Rd | false | true | — | 0 | — | true | true | — | true | — | — | Clara | 12 Old Mill Rd | false | 0 | 0 |
+| Martin lives at their spouse's home 12 Old Mill Rd | false | true | — | 0 | — | true | true | — | true | — | — | Martin | 12 Old Mill Rd | false | 0 | 0 |
 
 _ƒ menandai kolom terhitung._
 
@@ -344,101 +420,36 @@ _ƒ menandai kolom terhitung._
 
 | Istilah | Deskripsi | Catatan Naratif |
 |------|-------------|-------------------|
-| **Lives At Link** | livesAt: one row per pair it links. | — |
-| Name | Dihitung sebagai subject label, diikuti “ lives at ”, diikuti object label. | _The row in words._ |
+| **Keeps House At Link** | keepsHouseAt: one row per pair it links. | — |
+| Name | Dihitung sebagai subject label, diikuti “ keeps house at ”, diikuti object label. | _The row in words._ |
 | Subject | Atribut terdefinisi. | — |
 | Object | Atribut terdefinisi. | — |
 | Is Stated | Atribut terdefinisi. | — |
 | Reasoning | Atribut terdefinisi. | _The row of Reasoning this row reads its switches from._ |
-| Lives At is in | Bernilai benar jika reasoning yang tertaut pada lives at link tersebut tergolong “in”. | _Whether livesAt is part of the ontology._ |
-| Lives At Stated Here | Bernilai benar jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “lives at is in” aktif. | _TRUE when this row states livesAt from Subject to Object._ |
-| Lives At From Has Home Links Count | Jumlah has home links yang terkait dengan lives at link tersebut. | _How many rows of HasHomeLinks make livesAt true between this row's two ends._ |
-| Lives At From Lives At Paths Count | Jumlah lives at paths yang terkait dengan lives at link tersebut. | _How many rows of LivesAtPaths make livesAt true between this row's two ends._ |
-| Lives At Holds | Bernilai benar jika paling sedikit satu dari kondisi berikut terpenuhi: penanda “lives at stated here” aktif, lives at from has home links count lebih dari 0, atau lives at from lives at paths count lebih dari 0. | _TRUE when livesAt holds from Subject to Object: stated here, or made true by a row of another table._ |
-| Lives At is Concluded | Bernilai benar jika semua kondisi berikut terpenuhi: penanda “lives at holds” aktif dan penanda “stated” tidak aktif. | _TRUE when livesAt holds on this row and nobody stated it: a conclusion._ |
-| Subject Label | Nilai name dari subject yang tertaut pada lives at link tersebut. | _The name of the individual the row begins at._ |
-| Object Label | Nilai name dari object yang tertaut pada lives at link tersebut. | _The name of the individual the row ends at._ |
-| Lives At is Stated and in | Bernilai benar jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “lives at is in” aktif. | _TRUE when this row states livesAt and livesAt is part of the ontology._ |
-| Conclusion Count | Ditentukan menurut prioritas: 1 jika penanda “lives at is concluded” aktif; dalam semua kasus lainnya, 0. | _How many conclusions are counted on this row._ |
-| Stated Count | Ditentukan menurut prioritas: 1 jika penanda “lives at is stated and in” aktif; dalam semua kasus lainnya, 0. | _How many facts this row states._ |
+| Keeps House At is in | Bernilai benar jika reasoning yang tertaut pada keeps house at link tersebut tergolong “in”. | _Whether keepsHouseAt is part of the ontology._ |
+| Keeps House At Stated Here | Bernilai benar jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “keeps house at is in” aktif. | _TRUE when this row states keepsHouseAt from Subject to Object._ |
+| Keeps House At From Has Home Links Count | Jumlah has home links yang terkait dengan keeps house at link tersebut. | _How many rows of HasHomeLinks make keepsHouseAt true between this row's two ends._ |
+| Keeps House At From Spouse Home Links Count | Jumlah spouse home links yang terkait dengan keeps house at link tersebut. | _How many rows of SpouseHomeLinks make keepsHouseAt true between this row's two ends._ |
+| Keeps House At From Spouse Home Paths Count | Jumlah spouse home paths yang terkait dengan keeps house at link tersebut. | _How many rows of SpouseHomePaths make keepsHouseAt true between this row's two ends._ |
+| Keeps House At Holds | Bernilai benar jika paling sedikit satu dari kondisi berikut terpenuhi: penanda “keeps house at stated here” aktif, keeps house at from has home links count lebih dari 0, keeps house at from spouse home links count lebih dari 0, atau keeps house at from spouse home paths count lebih dari 0. | _TRUE when keepsHouseAt holds from Subject to Object: stated here, or made true by a row of another table._ |
+| Lives At is in | Bernilai benar jika reasoning yang tertaut pada keeps house at link tersebut tergolong “in”. | _Whether livesAt is part of the ontology._ |
+| Subproperty is on | Bernilai benar jika reasoning yang tertaut pada keeps house at link tersebut tergolong “on”. | _Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of._ |
+| Lives At Holds | Bernilai benar jika semua kondisi berikut terpenuhi: penanda “stated” aktif, penanda “keeps house at is in” aktif, penanda “lives at is in” aktif, penanda “subproperty is on” aktif, dan subject bukan object. | _TRUE when this row makes livesAt true from Subject to Object: stated, or concluded by the rules subproperty._ |
+| Keeps House At is Concluded | Bernilai benar jika semua kondisi berikut terpenuhi: penanda “keeps house at holds” aktif dan penanda “stated” tidak aktif. | _TRUE when keepsHouseAt holds on this row and nobody stated it: a conclusion._ |
+| Subject Label | Nilai name dari subject yang tertaut pada keeps house at link tersebut. | _The name of the individual the row begins at._ |
+| Object Label | Nilai name dari object yang tertaut pada keeps house at link tersebut. | _The name of the individual the row ends at._ |
+| Keeps House At is Stated and in | Bernilai benar jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “keeps house at is in” aktif. | _TRUE when this row states keepsHouseAt and keepsHouseAt is part of the ontology._ |
+| Conclusion Count | Ditentukan menurut prioritas: 1 jika penanda “keeps house at is concluded” aktif; dalam semua kasus lainnya, 0. | _How many conclusions are counted on this row._ |
+| Stated Count | Ditentukan menurut prioritas: 1 jika penanda “keeps house at is stated and in” aktif; dalam semua kasus lainnya, 0. | _How many facts this row states._ |
 
 <details open>
 <summary>Contoh data</summary>
 
-| Name ƒ | Is Stated | Lives At is in ƒ | Lives At Stated Here ƒ | Lives At From Has Home Links Count ƒ | Lives At From Lives At Paths Count ƒ | Lives At Holds ƒ | Lives At is Concluded ƒ | Subject Label ƒ | Object Label ƒ | Lives At is Stated and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Clara lives at 12 Old Mill Rd | false | true | — | 1 | 0 | true | true | Clara | 12 Old Mill Rd | false | 1 | 0 |
-| Clara lives at 14 Old Mill Rd | false | true | — | 0 | 0 | — | — | Clara | 14 Old Mill Rd | false | 0 | 0 |
-| Cleo lives at 3 Market Sq | false | true | — | 1 | 0 | true | true | Cleo | 3 Market Sq | false | 1 | 0 |
-
-_ƒ menandai kolom terhitung._
-
-</details>
-
-| Istilah | Deskripsi | Catatan Naratif |
-|------|-------------|-------------------|
-| **Parent Home Link** | parentHome: one row per pair it links. | — |
-| Name | Dihitung sebagai subject label, diikuti “ makes their home with their parent ”, diikuti object label. | _The row in words._ |
-| Subject | Atribut terdefinisi. | — |
-| Object | Atribut terdefinisi. | — |
-| Is Stated | Atribut terdefinisi. | — |
-| Reasoning | Atribut terdefinisi. | _The row of Reasoning this row reads its switches from._ |
-| Parent Home is in | Bernilai benar jika reasoning yang tertaut pada parent home link tersebut tergolong “in”. | _Whether parentHome is part of the ontology._ |
-| Parent Home Stated Here | Bernilai benar jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “parent home is in” aktif. | _TRUE when this row states parentHome from Subject to Object._ |
-| Parent Home From Parent Home Paths Count | Jumlah parent home paths yang terkait dengan parent home link tersebut. | _How many rows of ParentHomePaths make parentHome true between this row's two ends._ |
-| Parent Home Holds | Bernilai benar jika paling sedikit satu dari kondisi berikut terpenuhi: penanda “parent home stated here” aktif atau parent home from parent home paths count lebih dari 0. | _TRUE when parentHome holds from Subject to Object: stated here, or made true by a row of another table._ |
-| Home With is in | Bernilai benar jika reasoning yang tertaut pada parent home link tersebut tergolong “in”. | _Whether homeWith is part of the ontology._ |
-| Subproperty is on | Bernilai benar jika reasoning yang tertaut pada parent home link tersebut tergolong “on”. | _Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of._ |
-| Home With Holds | Bernilai benar jika semua kondisi berikut terpenuhi: penanda “stated” aktif, penanda “home with is in” aktif, penanda “parent home is in” aktif, penanda “subproperty is on” aktif, dan subject bukan object. | _TRUE when this row makes homeWith true from Subject to Object: stated, or concluded by the rules subproperty._ |
-| Parent Home is Concluded | Bernilai benar jika semua kondisi berikut terpenuhi: penanda “parent home holds” aktif dan penanda “stated” tidak aktif. | _TRUE when parentHome holds on this row and nobody stated it: a conclusion._ |
-| Subject Label | Nilai name dari subject yang tertaut pada parent home link tersebut. | _The name of the individual the row begins at._ |
-| Object Label | Nilai name dari object yang tertaut pada parent home link tersebut. | _The name of the individual the row ends at._ |
-| Parent Home is Stated and in | Bernilai benar jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “parent home is in” aktif. | _TRUE when this row states parentHome and parentHome is part of the ontology._ |
-| Conclusion Count | Ditentukan menurut prioritas: 1 jika penanda “parent home is concluded” aktif; dalam semua kasus lainnya, 0. | _How many conclusions are counted on this row._ |
-| Stated Count | Ditentukan menurut prioritas: 1 jika penanda “parent home is stated and in” aktif; dalam semua kasus lainnya, 0. | _How many facts this row states._ |
-
-<details open>
-<summary>Contoh data</summary>
-
-| Name ƒ | Is Stated | Parent Home is in ƒ | Parent Home Stated Here ƒ | Parent Home From Parent Home Paths Count ƒ | Parent Home Holds ƒ | Home With is in ƒ | Subproperty is on ƒ | Home With Holds ƒ | Parent Home is Concluded ƒ | Subject Label ƒ | Object Label ƒ | Parent Home is Stated and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Cleo makes their home with their parent Ms. Carter | false | true | — | 0 | — | true | true | — | — | Cleo | Ms. Carter | false | 0 | 0 |
-| Donny makes their home with their parent Martin | false | true | — | 0 | — | true | true | — | — | Donny | Martin | false | 0 | 0 |
-| Martin makes their home with their parent Otto | false | true | — | 0 | — | true | true | — | — | Martin | Otto | false | 0 | 0 |
-
-_ƒ menandai kolom terhitung._
-
-</details>
-
-| Istilah | Deskripsi | Catatan Naratif |
-|------|-------------|-------------------|
-| **Spouse Home Link** | spouseHome: one row per pair it links. | — |
-| Name | Dihitung sebagai subject label, diikuti “ makes their home with their spouse ”, diikuti object label. | _The row in words._ |
-| Subject | Atribut terdefinisi. | — |
-| Object | Atribut terdefinisi. | — |
-| Is Stated | Atribut terdefinisi. | — |
-| Reasoning | Atribut terdefinisi. | _The row of Reasoning this row reads its switches from._ |
-| Spouse Home is in | Bernilai benar jika reasoning yang tertaut pada spouse home link tersebut tergolong “in”. | _Whether spouseHome is part of the ontology._ |
-| Spouse Home Stated Here | Bernilai benar jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “spouse home is in” aktif. | _TRUE when this row states spouseHome from Subject to Object._ |
-| Spouse Home From Spouse Home Paths Count | Jumlah spouse home paths yang terkait dengan spouse home link tersebut. | _How many rows of SpouseHomePaths make spouseHome true between this row's two ends._ |
-| Spouse Home Holds | Bernilai benar jika paling sedikit satu dari kondisi berikut terpenuhi: penanda “spouse home stated here” aktif atau spouse home from spouse home paths count lebih dari 0. | _TRUE when spouseHome holds from Subject to Object: stated here, or made true by a row of another table._ |
-| Home With is in | Bernilai benar jika reasoning yang tertaut pada spouse home link tersebut tergolong “in”. | _Whether homeWith is part of the ontology._ |
-| Subproperty is on | Bernilai benar jika reasoning yang tertaut pada spouse home link tersebut tergolong “on”. | _Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of._ |
-| Home With Holds | Bernilai benar jika semua kondisi berikut terpenuhi: penanda “stated” aktif, penanda “home with is in” aktif, penanda “spouse home is in” aktif, penanda “subproperty is on” aktif, dan subject bukan object. | _TRUE when this row makes homeWith true from Subject to Object: stated, or concluded by the rules subproperty._ |
-| Spouse Home is Concluded | Bernilai benar jika semua kondisi berikut terpenuhi: penanda “spouse home holds” aktif dan penanda “stated” tidak aktif. | _TRUE when spouseHome holds on this row and nobody stated it: a conclusion._ |
-| Subject Label | Nilai name dari subject yang tertaut pada spouse home link tersebut. | _The name of the individual the row begins at._ |
-| Object Label | Nilai name dari object yang tertaut pada spouse home link tersebut. | _The name of the individual the row ends at._ |
-| Spouse Home is Stated and in | Bernilai benar jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “spouse home is in” aktif. | _TRUE when this row states spouseHome and spouseHome is part of the ontology._ |
-| Conclusion Count | Ditentukan menurut prioritas: 1 jika penanda “spouse home is concluded” aktif; dalam semua kasus lainnya, 0. | _How many conclusions are counted on this row._ |
-| Stated Count | Ditentukan menurut prioritas: 1 jika penanda “spouse home is stated and in” aktif; dalam semua kasus lainnya, 0. | _How many facts this row states._ |
-
-<details open>
-<summary>Contoh data</summary>
-
-| Name ƒ | Is Stated | Spouse Home is in ƒ | Spouse Home Stated Here ƒ | Spouse Home From Spouse Home Paths Count ƒ | Spouse Home Holds ƒ | Home With is in ƒ | Subproperty is on ƒ | Home With Holds ƒ | Spouse Home is Concluded ƒ | Subject Label ƒ | Object Label ƒ | Spouse Home is Stated and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Clara makes their home with their spouse Martin | false | true | — | 0 | — | true | true | — | — | Clara | Martin | false | 0 | 0 |
-| Martin makes their home with their spouse Clara | false | true | — | 0 | — | true | true | — | — | Martin | Clara | false | 0 | 0 |
+| Name ƒ | Is Stated | Keeps House At is in ƒ | Keeps House At Stated Here ƒ | Keeps House At From Has Home Links Count ƒ | Keeps House At From Spouse Home Links Count ƒ | Keeps House At From Spouse Home Paths Count ƒ | Keeps House At Holds ƒ | Lives At is in ƒ | Subproperty is on ƒ | Lives At Holds ƒ | Keeps House At is Concluded ƒ | Subject Label ƒ | Object Label ƒ | Keeps House At is Stated and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Clara keeps house at 12 Old Mill Rd | false | true | — | 1 | 0 | 0 | true | true | true | — | true | Clara | 12 Old Mill Rd | false | 1 | 0 |
+| Cleo keeps house at 3 Market Sq | false | true | — | 1 | 0 | 0 | true | true | true | — | true | Cleo | 3 Market Sq | false | 1 | 0 |
+| Dax keeps house at 16 Old Mill Rd | false | true | — | 1 | 0 | 0 | true | true | true | — | true | Dax | 16 Old Mill Rd | false | 1 | 0 |
 
 _ƒ menandai kolom terhitung._
 
@@ -509,6 +520,43 @@ _ƒ menandai kolom terhitung._
 
 | Istilah | Deskripsi | Catatan Naratif |
 |------|-------------|-------------------|
+| **Lives At Link** | livesAt: one row per pair it links. | — |
+| Name | Dihitung sebagai subject label, diikuti “ lives at ”, diikuti object label. | _The row in words._ |
+| Subject | Atribut terdefinisi. | — |
+| Object | Atribut terdefinisi. | — |
+| Is Stated | Atribut terdefinisi. | — |
+| Reasoning | Atribut terdefinisi. | _The row of Reasoning this row reads its switches from._ |
+| Lives At is in | Bernilai benar jika reasoning yang tertaut pada lives at link tersebut tergolong “in”. | _Whether livesAt is part of the ontology._ |
+| Lives At Stated Here | Bernilai benar jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “lives at is in” aktif. | _TRUE when this row states livesAt from Subject to Object._ |
+| Lives At From Has Home Links Count | Jumlah has home links yang terkait dengan lives at link tersebut. | _How many rows of HasHomeLinks make livesAt true between this row's two ends._ |
+| Lives At From Keeps House At Links Count | Jumlah keeps house at links yang terkait dengan lives at link tersebut. | _How many rows of KeepsHouseAtLinks make livesAt true between this row's two ends._ |
+| Lives At From Parent Home Links Count | Jumlah parent home links yang terkait dengan lives at link tersebut. | _How many rows of ParentHomeLinks make livesAt true between this row's two ends._ |
+| Lives At From Parent Home Paths Count | Jumlah parent home paths yang terkait dengan lives at link tersebut. | _How many rows of ParentHomePaths make livesAt true between this row's two ends._ |
+| Lives At From Spouse Home Links Count | Jumlah spouse home links yang terkait dengan lives at link tersebut. | _How many rows of SpouseHomeLinks make livesAt true between this row's two ends._ |
+| Lives At From Spouse Home Paths Count | Jumlah spouse home paths yang terkait dengan lives at link tersebut. | _How many rows of SpouseHomePaths make livesAt true between this row's two ends._ |
+| Lives At Holds | Bernilai benar jika paling sedikit satu dari kondisi berikut terpenuhi: penanda “lives at stated here” aktif, lives at from has home links count lebih dari 0, lives at from keeps house at links count lebih dari 0, lives at from parent home links count lebih dari 0, lives at from parent home paths count lebih dari 0, lives at from spouse home links count lebih dari 0, atau lives at from spouse home paths count lebih dari 0. | _TRUE when livesAt holds from Subject to Object: stated here, or made true by a row of another table._ |
+| Lives At is Concluded | Bernilai benar jika semua kondisi berikut terpenuhi: penanda “lives at holds” aktif dan penanda “stated” tidak aktif. | _TRUE when livesAt holds on this row and nobody stated it: a conclusion._ |
+| Subject Label | Nilai name dari subject yang tertaut pada lives at link tersebut. | _The name of the individual the row begins at._ |
+| Object Label | Nilai name dari object yang tertaut pada lives at link tersebut. | _The name of the individual the row ends at._ |
+| Lives At is Stated and in | Bernilai benar jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “lives at is in” aktif. | _TRUE when this row states livesAt and livesAt is part of the ontology._ |
+| Conclusion Count | Ditentukan menurut prioritas: 1 jika penanda “lives at is concluded” aktif; dalam semua kasus lainnya, 0. | _How many conclusions are counted on this row._ |
+| Stated Count | Ditentukan menurut prioritas: 1 jika penanda “lives at is stated and in” aktif; dalam semua kasus lainnya, 0. | _How many facts this row states._ |
+
+<details open>
+<summary>Contoh data</summary>
+
+| Name ƒ | Is Stated | Lives At is in ƒ | Lives At Stated Here ƒ | Lives At From Has Home Links Count ƒ | Lives At From Keeps House At Links Count ƒ | Lives At From Parent Home Links Count ƒ | Lives At From Parent Home Paths Count ƒ | Lives At From Spouse Home Links Count ƒ | Lives At From Spouse Home Paths Count ƒ | Lives At Holds ƒ | Lives At is Concluded ƒ | Subject Label ƒ | Object Label ƒ | Lives At is Stated and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Clara lives at 12 Old Mill Rd | false | true | — | 1 | 0 | 0 | 0 | 0 | 0 | true | true | Clara | 12 Old Mill Rd | false | 1 | 0 |
+| Cleo lives at 3 Market Sq | false | true | — | 1 | 0 | 0 | 0 | 0 | 0 | true | true | Cleo | 3 Market Sq | false | 1 | 0 |
+| Dax lives at 16 Old Mill Rd | false | true | — | 1 | 0 | 0 | 0 | 0 | 0 | true | true | Dax | 16 Old Mill Rd | false | 1 | 0 |
+
+_ƒ menandai kolom terhitung._
+
+</details>
+
+| Istilah | Deskripsi | Catatan Naratif |
+|------|-------------|-------------------|
 | **Teaches At Link** | teachesAt: one row per pair it links. | — |
 | Name | Dihitung sebagai subject label, diikuti “ teaches at ”, diikuti object label. | _The row in words._ |
 | Subject | Atribut terdefinisi. | — |
@@ -525,45 +573,6 @@ _ƒ menandai kolom terhitung._
 | Teaches At is Stated and in | Bernilai benar jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “teaches at is in” aktif. | _TRUE when this row states teachesAt and teachesAt is part of the ontology._ |
 | Conclusion Count | Ditentukan menurut prioritas: 1 jika penanda “teaches at is concluded” aktif; dalam semua kasus lainnya, 0. | _How many conclusions are counted on this row._ |
 | Stated Count | Ditentukan menurut prioritas: 1 jika penanda “teaches at is stated and in” aktif; dalam semua kasus lainnya, 0. | _How many facts this row states._ |
-
-| Istilah | Deskripsi | Catatan Naratif |
-|------|-------------|-------------------|
-| **Home With Link** | homeWith: one row per pair it links. | — |
-| Name | Dihitung sebagai subject label, diikuti “ makes their home with ”, diikuti object label. | _The row in words._ |
-| Subject | Atribut terdefinisi. | — |
-| Object | Atribut terdefinisi. | — |
-| Is Stated | Atribut terdefinisi. | — |
-| Reasoning | Atribut terdefinisi. | _The row of Reasoning this row reads its switches from._ |
-| Home With is in | Bernilai benar jika reasoning yang tertaut pada home with link tersebut tergolong “in”. | _Whether homeWith is part of the ontology._ |
-| Home With Stated Here | Bernilai benar jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “home with is in” aktif. | _TRUE when this row states homeWith from Subject to Object._ |
-| Home With From Parent Home Links Count | Jumlah parent home links yang terkait dengan home with link tersebut. | _How many rows of ParentHomeLinks make homeWith true between this row's two ends._ |
-| Home With From Parent Home Paths Count | Jumlah parent home paths yang terkait dengan home with link tersebut. | _How many rows of ParentHomePaths make homeWith true between this row's two ends._ |
-| Home With From Spouse Home Links Count | Jumlah spouse home links yang terkait dengan home with link tersebut. | _How many rows of SpouseHomeLinks make homeWith true between this row's two ends._ |
-| Home With From Spouse Home Paths Count | Jumlah spouse home paths yang terkait dengan home with link tersebut. | _How many rows of SpouseHomePaths make homeWith true between this row's two ends._ |
-| Holds Directly | Bernilai benar jika paling sedikit satu dari kondisi berikut terpenuhi: penanda “home with stated here” aktif, home with from parent home links count lebih dari 0, home with from parent home paths count lebih dari 0, home with from spouse home links count lebih dari 0, atau home with from spouse home paths count lebih dari 0. | _TRUE when homeWith holds between this row's two ends without the Transitive rule: stated, or concluded by the other rules. These are the links the closure runs over._ |
-| Home With Closure | Atribut terdefinisi. | _The transitive closure of homeWith: every pair joined by one or more direct links._ |
-| Home With Reach Count | Jumlah vw home with links closure where holds directly yang terkait dengan home with link tersebut. | _1 when the closure of homeWith joins this row's two ends, by any number of links._ |
-| Transitive is on | Bernilai benar jika reasoning yang tertaut pada home with link tersebut tergolong “on”. | _Whether the rule is switched on. Transitive: a transitive property holds over any number of its links._ |
-| Home With Holds | Bernilai benar jika paling sedikit satu dari kondisi berikut terpenuhi: penanda “holds directly” aktif atau semua kondisi berikut terpenuhi: penanda “transitive is on” aktif dan home with reach count lebih dari 0. | _TRUE when homeWith holds between this row's two ends: directly, or over any number of links when the Transitive rule is on._ |
-| Home With is Concluded | Bernilai benar jika semua kondisi berikut terpenuhi: penanda “home with holds” aktif dan penanda “stated” tidak aktif. | _TRUE when homeWith holds on this row and nobody stated it: a conclusion._ |
-| Subject Label | Nilai name dari subject yang tertaut pada home with link tersebut. | _The name of the individual the row begins at._ |
-| Object Label | Nilai name dari object yang tertaut pada home with link tersebut. | _The name of the individual the row ends at._ |
-| Home With is Stated and in | Bernilai benar jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “home with is in” aktif. | _TRUE when this row states homeWith and homeWith is part of the ontology._ |
-| Conclusion Count | Ditentukan menurut prioritas: 1 jika penanda “home with is concluded” aktif; dalam semua kasus lainnya, 0. | _How many conclusions are counted on this row._ |
-| Stated Count | Ditentukan menurut prioritas: 1 jika penanda “home with is stated and in” aktif; dalam semua kasus lainnya, 0. | _How many facts this row states._ |
-
-<details open>
-<summary>Contoh data</summary>
-
-| Name ƒ | Is Stated | Home With is in ƒ | Home With Stated Here ƒ | Home With From Parent Home Links Count ƒ | Home With From Parent Home Paths Count ƒ | Home With From Spouse Home Links Count ƒ | Home With From Spouse Home Paths Count ƒ | Holds Directly ƒ | Home With Reach Count ƒ | Transitive is on ƒ | Home With Holds ƒ | Home With is Concluded ƒ | Subject Label ƒ | Object Label ƒ | Home With is Stated and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Clara makes their home with Martin | false | true | — | 0 | 0 | 0 | 0 | — | 0 | true | — | — | Clara | Martin | false | 0 | 0 |
-| Clara makes their home with Otto | false | true | — | 0 | 0 | 0 | 0 | — | 0 | true | — | — | Clara | Otto | false | 0 | 0 |
-| Cleo makes their home with Ms. Carter | false | true | — | 0 | 0 | 0 | 0 | — | 0 | true | — | — | Cleo | Ms. Carter | false | 0 | 0 |
-
-_ƒ menandai kolom terhitung._
-
-</details>
 
 | Istilah | Deskripsi | Catatan Naratif |
 |------|-------------|-------------------|
@@ -767,7 +776,6 @@ _ƒ menandai kolom terhitung._
 | Disjoint is on | Atribut terdefinisi. | _Disjoint: two properties, or two classes, that are disjoint and both hold are a contradiction._ |
 | Attends is in | Atribut terdefinisi. | _Whether attends is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Has Home is in | Atribut terdefinisi. | _Whether hasHome is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Home With is in | Atribut terdefinisi. | _Whether homeWith is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Is Ancestor of is in | Atribut terdefinisi. | _Whether isAncestorOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Is Child of is in | Atribut terdefinisi. | _Whether isChildOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Is Classmate of is in | Atribut terdefinisi. | _Whether isClassmateOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
@@ -776,6 +784,7 @@ _ƒ menandai kolom terhitung._
 | Is Parent of is in | Atribut terdefinisi. | _Whether isParentOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Is Sibling of is in | Atribut terdefinisi. | _Whether isSiblingOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Is Spouse of is in | Atribut terdefinisi. | _Whether isSpouseOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Keeps House At is in | Atribut terdefinisi. | _Whether keepsHouseAt is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Lives At is in | Atribut terdefinisi. | _Whether livesAt is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Parent Home is in | Atribut terdefinisi. | _Whether parentHome is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Plays At is in | Atribut terdefinisi. | _Whether playsAt is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
@@ -806,8 +815,6 @@ _ƒ menandai kolom terhitung._
 | Attends Links Stated Count | Nilai total stated count pada seluruh attends links yang terkait dengan reasoning tersebut. | _How many facts this row states, over every row of AttendsLinks._ |
 | Has Home Links Conclusion Count | Nilai total conclusion count pada seluruh has home links yang terkait dengan reasoning tersebut. | _How many conclusions are counted on this row, over every row of HasHomeLinks._ |
 | Has Home Links Stated Count | Nilai total stated count pada seluruh has home links yang terkait dengan reasoning tersebut. | _How many facts this row states, over every row of HasHomeLinks._ |
-| Home With Links Conclusion Count | Nilai total conclusion count pada seluruh home with links yang terkait dengan reasoning tersebut. | _How many conclusions are counted on this row, over every row of HomeWithLinks._ |
-| Home With Links Stated Count | Nilai total stated count pada seluruh home with links yang terkait dengan reasoning tersebut. | _How many facts this row states, over every row of HomeWithLinks._ |
 | Individuals Conclusion Count | Nilai total conclusion count pada seluruh individuals yang terkait dengan reasoning tersebut. | _How many conclusions are counted on this row, over every row of Individuals._ |
 | Individuals Contradiction Count | Nilai total contradiction count pada seluruh individuals yang terkait dengan reasoning tersebut. | _How many contradictions this row shows, over every row of Individuals._ |
 | Individuals Stated Count | Nilai total stated count pada seluruh individuals yang terkait dengan reasoning tersebut. | _How many facts this row states, over every row of Individuals._ |
@@ -826,6 +833,8 @@ _ƒ menandai kolom terhitung._
 | Is Sibling of Links Stated Count | Nilai total stated count pada seluruh is sibling of links yang terkait dengan reasoning tersebut. | _How many facts this row states, over every row of IsSiblingOfLinks._ |
 | Is Spouse of Links Conclusion Count | Nilai total conclusion count pada seluruh is spouse of links yang terkait dengan reasoning tersebut. | _How many conclusions are counted on this row, over every row of IsSpouseOfLinks._ |
 | Is Spouse of Links Stated Count | Nilai total stated count pada seluruh is spouse of links yang terkait dengan reasoning tersebut. | _How many facts this row states, over every row of IsSpouseOfLinks._ |
+| Keeps House At Links Conclusion Count | Nilai total conclusion count pada seluruh keeps house at links yang terkait dengan reasoning tersebut. | _How many conclusions are counted on this row, over every row of KeepsHouseAtLinks._ |
+| Keeps House At Links Stated Count | Nilai total stated count pada seluruh keeps house at links yang terkait dengan reasoning tersebut. | _How many facts this row states, over every row of KeepsHouseAtLinks._ |
 | Lives At Links Conclusion Count | Nilai total conclusion count pada seluruh lives at links yang terkait dengan reasoning tersebut. | _How many conclusions are counted on this row, over every row of LivesAtLinks._ |
 | Lives At Links Stated Count | Nilai total stated count pada seluruh lives at links yang terkait dengan reasoning tersebut. | _How many facts this row states, over every row of LivesAtLinks._ |
 | Parent Home Links Conclusion Count | Nilai total conclusion count pada seluruh parent home links yang terkait dengan reasoning tersebut. | _How many conclusions are counted on this row, over every row of ParentHomeLinks._ |
@@ -852,8 +861,8 @@ _ƒ menandai kolom terhitung._
 | School Member Count | Jumlah individuals dari reasoning tersebut yang tergolong “school”. | _How many individuals are a School: stated, concluded or by its definition._ |
 | Student Member Count | Jumlah individuals dari reasoning tersebut yang tergolong “student”. | _How many individuals are a Student: stated, concluded or by its definition._ |
 | Teacher Member Count | Jumlah individuals dari reasoning tersebut yang tergolong “teacher”. | _How many individuals are a Teacher: stated, concluded or by its definition._ |
-| Count of Stated Facts | Dihitung sebagai attends links stated count ditambah has home links stated count ditambah home with links stated count ditambah individuals stated count ditambah is ancestor of links stated count ditambah is classmate of links stated count ditambah is friend of links stated count ditambah is grandparent of links stated count ditambah is parent of links stated count ditambah is sibling of links stated count ditambah is spouse of links stated count ditambah lives at links stated count ditambah parent home links stated count ditambah plays at links stated count ditambah spouse home links stated count ditambah teaches at links stated count ditambah teaches links stated count. | _How many facts are stated._ |
-| Count of Conclusions | Dihitung sebagai attends links conclusion count ditambah has home links conclusion count ditambah home with links conclusion count ditambah individuals conclusion count ditambah is ancestor of links conclusion count ditambah is classmate of links conclusion count ditambah is friend of links conclusion count ditambah is grandparent of links conclusion count ditambah is parent of links conclusion count ditambah is sibling of links conclusion count ditambah is spouse of links conclusion count ditambah lives at links conclusion count ditambah parent home links conclusion count ditambah plays at links conclusion count ditambah spouse home links conclusion count ditambah teaches at links conclusion count ditambah teaches links conclusion count. | _How many facts hold that nobody stated, each counted once._ |
+| Count of Stated Facts | Dihitung sebagai attends links stated count ditambah has home links stated count ditambah individuals stated count ditambah is ancestor of links stated count ditambah is classmate of links stated count ditambah is friend of links stated count ditambah is grandparent of links stated count ditambah is parent of links stated count ditambah is sibling of links stated count ditambah is spouse of links stated count ditambah keeps house at links stated count ditambah lives at links stated count ditambah parent home links stated count ditambah plays at links stated count ditambah spouse home links stated count ditambah teaches at links stated count ditambah teaches links stated count. | _How many facts are stated._ |
+| Count of Conclusions | Dihitung sebagai attends links conclusion count ditambah has home links conclusion count ditambah individuals conclusion count ditambah is ancestor of links conclusion count ditambah is classmate of links conclusion count ditambah is friend of links conclusion count ditambah is grandparent of links conclusion count ditambah is parent of links conclusion count ditambah is sibling of links conclusion count ditambah is spouse of links conclusion count ditambah keeps house at links conclusion count ditambah lives at links conclusion count ditambah parent home links conclusion count ditambah plays at links conclusion count ditambah spouse home links conclusion count ditambah teaches at links conclusion count ditambah teaches links conclusion count. | _How many facts hold that nobody stated, each counted once._ |
 | Count of Contradictions | Dihitung sebagai individuals contradiction count ditambah is parent of links contradiction count. | _How many times two disjoint properties, or two disjoint classes, both hold._ |
 | Count of Violations | Dihitung sebagai 0. | _How many times an irreflexive property holds of a thing and itself, or an asymmetric one both ways._ |
 | Is Consistent | Bernilai benar jika semua kondisi berikut terpenuhi: count of contradictions adalah 0 dan count of violations adalah 0. | _TRUE when nothing that must not hold does._ |
@@ -861,76 +870,9 @@ _ƒ menandai kolom terhitung._
 <details open>
 <summary>Contoh data</summary>
 
-| Inverse is on | Symmetric is on | Subproperty is on | Chain is on | Transitive is on | Domain Range is on | Subclass is on | Disjoint is on | Attends is in | Has Home is in | Home With is in | Is Ancestor of is in | Is Child of is in | Is Classmate of is in | Is Friend of is in | Is Grandparent of is in | Is Parent of is in | Is Sibling of is in | Is Spouse of is in | Lives At is in | Parent Home is in | Plays At is in | Spouse Home is in | Teaches is in | Teaches At is in | Bandstand Class is in | Big School Class is in | Big School Student Class is in | Building Class is in | Child At Home Class is in | Empty Building Class is in | Has No Home Stated Class is in | House Class is in | Juggles Class is in | Not a Parent Class is in | Person Class is in | School Class is in | Student Class is in | Teacher Class is in | Clock Instant | Clock Set At | Clock is Running | Clock Speed | World Now ƒ | Big School Min Size | Attends Links Conclusion Count ƒ | Attends Links Stated Count ƒ | Has Home Links Conclusion Count ƒ | Has Home Links Stated Count ƒ | Home With Links Conclusion Count ƒ | Home With Links Stated Count ƒ | Individuals Conclusion Count ƒ | Individuals Contradiction Count ƒ | Individuals Stated Count ƒ | Is Ancestor of Links Conclusion Count ƒ | Is Ancestor of Links Stated Count ƒ | Is Classmate of Links Conclusion Count ƒ | Is Classmate of Links Stated Count ƒ | Is Friend of Links Conclusion Count ƒ | Is Friend of Links Stated Count ƒ | Is Grandparent of Links Conclusion Count ƒ | Is Grandparent of Links Stated Count ƒ | Is Parent of Links Conclusion Count ƒ | Is Parent of Links Contradiction Count ƒ | Is Parent of Links Stated Count ƒ | Is Sibling of Links Conclusion Count ƒ | Is Sibling of Links Stated Count ƒ | Is Spouse of Links Conclusion Count ƒ | Is Spouse of Links Stated Count ƒ | Lives At Links Conclusion Count ƒ | Lives At Links Stated Count ƒ | Parent Home Links Conclusion Count ƒ | Parent Home Links Stated Count ƒ | Plays At Links Conclusion Count ƒ | Plays At Links Stated Count ƒ | Spouse Home Links Conclusion Count ƒ | Spouse Home Links Stated Count ƒ | Teaches At Links Conclusion Count ƒ | Teaches At Links Stated Count ƒ | Teaches Links Conclusion Count ƒ | Teaches Links Stated Count ƒ | Bandstand Member Count ƒ | Big School Member Count ƒ | Big School Student Member Count ƒ | Building Member Count ƒ | Child At Home Member Count ƒ | Empty Building Member Count ƒ | Has No Home Stated Member Count ƒ | House Member Count ƒ | Juggles Member Count ƒ | Not a Parent Member Count ƒ | Person Member Count ƒ | School Member Count ƒ | Student Member Count ƒ | Teacher Member Count ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Violations ƒ | Is Consistent ƒ |
+| Inverse is on | Symmetric is on | Subproperty is on | Chain is on | Transitive is on | Domain Range is on | Subclass is on | Disjoint is on | Attends is in | Has Home is in | Is Ancestor of is in | Is Child of is in | Is Classmate of is in | Is Friend of is in | Is Grandparent of is in | Is Parent of is in | Is Sibling of is in | Is Spouse of is in | Keeps House At is in | Lives At is in | Parent Home is in | Plays At is in | Spouse Home is in | Teaches is in | Teaches At is in | Bandstand Class is in | Big School Class is in | Big School Student Class is in | Building Class is in | Child At Home Class is in | Empty Building Class is in | Has No Home Stated Class is in | House Class is in | Juggles Class is in | Not a Parent Class is in | Person Class is in | School Class is in | Student Class is in | Teacher Class is in | Clock Instant | Clock Set At | Clock is Running | Clock Speed | World Now ƒ | Big School Min Size | Attends Links Conclusion Count ƒ | Attends Links Stated Count ƒ | Has Home Links Conclusion Count ƒ | Has Home Links Stated Count ƒ | Individuals Conclusion Count ƒ | Individuals Contradiction Count ƒ | Individuals Stated Count ƒ | Is Ancestor of Links Conclusion Count ƒ | Is Ancestor of Links Stated Count ƒ | Is Classmate of Links Conclusion Count ƒ | Is Classmate of Links Stated Count ƒ | Is Friend of Links Conclusion Count ƒ | Is Friend of Links Stated Count ƒ | Is Grandparent of Links Conclusion Count ƒ | Is Grandparent of Links Stated Count ƒ | Is Parent of Links Conclusion Count ƒ | Is Parent of Links Contradiction Count ƒ | Is Parent of Links Stated Count ƒ | Is Sibling of Links Conclusion Count ƒ | Is Sibling of Links Stated Count ƒ | Is Spouse of Links Conclusion Count ƒ | Is Spouse of Links Stated Count ƒ | Keeps House At Links Conclusion Count ƒ | Keeps House At Links Stated Count ƒ | Lives At Links Conclusion Count ƒ | Lives At Links Stated Count ƒ | Parent Home Links Conclusion Count ƒ | Parent Home Links Stated Count ƒ | Plays At Links Conclusion Count ƒ | Plays At Links Stated Count ƒ | Spouse Home Links Conclusion Count ƒ | Spouse Home Links Stated Count ƒ | Teaches At Links Conclusion Count ƒ | Teaches At Links Stated Count ƒ | Teaches Links Conclusion Count ƒ | Teaches Links Stated Count ƒ | Bandstand Member Count ƒ | Big School Member Count ƒ | Big School Student Member Count ƒ | Building Member Count ƒ | Child At Home Member Count ƒ | Empty Building Member Count ƒ | Has No Home Stated Member Count ƒ | House Member Count ƒ | Juggles Member Count ƒ | Not a Parent Member Count ƒ | Person Member Count ƒ | School Member Count ƒ | Student Member Count ƒ | Teacher Member Count ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Violations ƒ | Is Consistent ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| true | true | true | true | true | true | true | true | true | true | true | false | true | false | true | false | true | true | true | true | true | false | true | false | false | true | true | true | true | true | true | true | true | true | true | true | true | true | true | 2026-12-20T12:00:00Z | 2026-12-20T12:00:00Z | true | 1 | 2026-12-25T20:55:57+00:00 | 3 | 0 | 4 | 0 | 8 | 0 | 0 | 23 | 0 | 19 | 0 | 0 | 0 | 0 | 3 | 3 | 0 | 0 | 4 | 0 | 4 | 1 | 1 | 1 | 1 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 4 | 1 | 0 | 0 | 0 | 4 | 0 | 5 | 8 | 1 | 4 | 1 | 40 | 40 | 0 | 0 | true |
-
-_ƒ menandai kolom terhitung._
-
-</details>
-
-| Istilah | Deskripsi | Catatan Naratif |
-|------|-------------|-------------------|
-| **Spouse Home Path** | spouseHome: every row that makes isSpouseOf true. A path holds when it does and it begins at a HasNoHomeStated. | — |
-| Name | Dihitung sebagai path start label, diikuti “ makes their home with their spouse ”, diikuti path end label. | _The row in words._ |
-| Upper | Atribut terdefinisi. | _The row that makes isSpouseOf true._ |
-| Path Start | Nilai subject dari upper yang tertaut pada spouse home path tersebut. | _Where the path begins: who the isSpouseOf fact is said of._ |
-| Path End | Nilai object dari upper yang tertaut pada spouse home path tersebut. | _Where the path ends: what the isSpouseOf fact links to._ |
-| Upper Holds | Bernilai benar jika upper yang tertaut pada spouse home path tersebut tergolong “spouse of holds”. | _Whether the isSpouseOf fact holds._ |
-| Reasoning | Atribut terdefinisi. | _The row of Reasoning this row reads its switches from._ |
-| Meets | Bernilai benar jika path start bukan path end. | _Whether the path does not come back to where it began._ |
-| Chain is on | Bernilai benar jika reasoning yang tertaut pada spouse home path tersebut tergolong “on”. | _Whether the rule is switched on. Property chain: a property follows from one link then another._ |
-| Start is Has No Home Stated | Bernilai benar jika path start yang tertaut pada spouse home path tersebut tergolong “has no home stated”. | _Whether the individual the path begins at (PathStart) is a HasNoHomeStated: the chain is from it._ |
-| Holds | Bernilai benar jika semua kondisi berikut terpenuhi: penanda “meets” aktif, penanda “chain is on” aktif, penanda “upper holds” aktif, dan penanda “start is has no home stated” aktif. | _TRUE when this path makes spouseHome true from PathStart to PathEnd: the isSpouseOf fact holds, it begins at a HasNoHomeStated, and the Property chain rule is on._ |
-| Spouse Home is in | Bernilai benar jika reasoning yang tertaut pada spouse home path tersebut tergolong “in”. | _Whether spouseHome is part of the ontology._ |
-| Spouse Home Holds | Bernilai benar jika semua kondisi berikut terpenuhi: penanda “holds” aktif dan penanda “spouse home is in” aktif. | _TRUE when this row states spouseHome from PathStart to PathEnd._ |
-| Home With is in | Bernilai benar jika reasoning yang tertaut pada spouse home path tersebut tergolong “in”. | _Whether homeWith is part of the ontology._ |
-| Subproperty is on | Bernilai benar jika reasoning yang tertaut pada spouse home path tersebut tergolong “on”. | _Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of._ |
-| Home With Holds | Bernilai benar jika semua kondisi berikut terpenuhi: penanda “holds” aktif, penanda “home with is in” aktif, penanda “spouse home is in” aktif, penanda “subproperty is on” aktif, dan path start bukan path end. | _TRUE when this row makes homeWith true from PathStart to PathEnd: stated, or concluded by the rules subproperty._ |
-| Path Start Label | Nilai subject label dari upper yang tertaut pada spouse home path tersebut. | _The name of the individual the path begins at._ |
-| Path End Label | Nilai object label dari upper yang tertaut pada spouse home path tersebut. | _The name of the individual the path ends at._ |
-
-<details open>
-<summary>Contoh data</summary>
-
-| Name ƒ | Path Start ƒ | Path End ƒ | Upper Holds ƒ | Meets ƒ | Chain is on ƒ | Start is Has No Home Stated ƒ | Holds ƒ | Spouse Home is in ƒ | Spouse Home Holds ƒ | Home With is in ƒ | Subproperty is on ƒ | Home With Holds ƒ | Path Start Label ƒ | Path End Label ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Clara makes their home with their spouse Martin | Clara | Martin | true | true | true | — | — | true | — | true | true | — | Clara | Martin |
-| Martin makes their home with their spouse Clara | Martin | Clara | true | true | true | — | — | true | — | true | true | — | Martin | Clara |
-
-_ƒ menandai kolom terhitung._
-
-</details>
-
-| Istilah | Deskripsi | Catatan Naratif |
-|------|-------------|-------------------|
-| **Parent Home Path** | parentHome: every row that makes isChildOf true. A path holds when it does and it begins at a ChildAtHome. | — |
-| Name | Dihitung sebagai path start label, diikuti “ makes their home with their parent ”, diikuti path end label. | _The row in words._ |
-| Upper | Atribut terdefinisi. | _The row that makes isChildOf true._ |
-| Path Start | Nilai object dari upper yang tertaut pada parent home path tersebut. | _Where the path begins: who the isChildOf fact is said of._ |
-| Path End | Nilai subject dari upper yang tertaut pada parent home path tersebut. | _Where the path ends: what the isChildOf fact links to._ |
-| Upper Holds | Bernilai benar jika upper yang tertaut pada parent home path tersebut tergolong “child of holds reversed”. | _Whether the isChildOf fact holds._ |
-| Reasoning | Atribut terdefinisi. | _The row of Reasoning this row reads its switches from._ |
-| Meets | Bernilai benar jika path start bukan path end. | _Whether the path does not come back to where it began._ |
-| Chain is on | Bernilai benar jika reasoning yang tertaut pada parent home path tersebut tergolong “on”. | _Whether the rule is switched on. Property chain: a property follows from one link then another._ |
-| Start is Child At Home | Bernilai benar jika path start yang tertaut pada parent home path tersebut tergolong “child at home”. | _Whether the individual the path begins at (PathStart) is a ChildAtHome: the chain is from it._ |
-| Holds | Bernilai benar jika semua kondisi berikut terpenuhi: penanda “meets” aktif, penanda “chain is on” aktif, penanda “upper holds” aktif, dan penanda “start is child at home” aktif. | _TRUE when this path makes parentHome true from PathStart to PathEnd: the isChildOf fact holds, it begins at a ChildAtHome, and the Property chain rule is on._ |
-| Parent Home is in | Bernilai benar jika reasoning yang tertaut pada parent home path tersebut tergolong “in”. | _Whether parentHome is part of the ontology._ |
-| Parent Home Holds | Bernilai benar jika semua kondisi berikut terpenuhi: penanda “holds” aktif dan penanda “parent home is in” aktif. | _TRUE when this row states parentHome from PathStart to PathEnd._ |
-| Home With is in | Bernilai benar jika reasoning yang tertaut pada parent home path tersebut tergolong “in”. | _Whether homeWith is part of the ontology._ |
-| Subproperty is on | Bernilai benar jika reasoning yang tertaut pada parent home path tersebut tergolong “on”. | _Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of._ |
-| Home With Holds | Bernilai benar jika semua kondisi berikut terpenuhi: penanda “holds” aktif, penanda “home with is in” aktif, penanda “parent home is in” aktif, penanda “subproperty is on” aktif, dan path start bukan path end. | _TRUE when this row makes homeWith true from PathStart to PathEnd: stated, or concluded by the rules subproperty._ |
-| Path Start Label | Nilai object label dari upper yang tertaut pada parent home path tersebut. | _The name of the individual the path begins at._ |
-| Path End Label | Nilai subject label dari upper yang tertaut pada parent home path tersebut. | _The name of the individual the path ends at._ |
-
-<details open>
-<summary>Contoh data</summary>
-
-| Name ƒ | Path Start ƒ | Path End ƒ | Upper Holds ƒ | Meets ƒ | Chain is on ƒ | Start is Child At Home ƒ | Holds ƒ | Parent Home is in ƒ | Parent Home Holds ƒ | Home With is in ƒ | Subproperty is on ƒ | Home With Holds ƒ | Path Start Label ƒ | Path End Label ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Donny makes their home with their parent Martin | Donny | Martin | true | true | true | — | — | true | — | true | true | — | Donny | Martin |
-| Cleo makes their home with their parent Ms. Carter | Cleo | MsCarter | true | true | true | — | — | true | — | true | true | — | Cleo | Ms. Carter |
-| Rory makes their home with their parent Ms. Carter | Rory | MsCarter | true | true | true | — | — | true | — | true | true | — | Rory | Ms. Carter |
+| true | true | true | true | true | true | true | true | true | true | false | true | false | true | false | true | true | true | true | true | true | false | true | false | false | true | true | true | true | true | true | true | true | true | true | true | true | true | true | 2026-12-20T12:00:00Z | 2026-12-20T12:00:00Z | true | 1 | 2026-12-25T21:38:02+00:00 | 3 | 0 | 4 | 0 | 8 | 23 | 0 | 19 | 0 | 0 | 0 | 0 | 3 | 3 | 0 | 0 | 4 | 0 | 4 | 1 | 1 | 1 | 1 | 8 | 0 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 4 | 1 | 0 | 0 | 0 | 4 | 0 | 5 | 8 | 1 | 4 | 1 | 40 | 48 | 0 | 0 | true |
 
 _ƒ menandai kolom terhitung._
 
@@ -971,34 +913,78 @@ _ƒ menandai kolom terhitung._
 
 | Istilah | Deskripsi | Catatan Naratif |
 |------|-------------|-------------------|
-| **Lives At Path** | livesAt: every pair of rows that meet, a homeWith fact then a hasHome fact. A path holds when both do. | — |
-| Name | Dihitung sebagai path start label, diikuti “ lives at ”, diikuti path end label, diikuti “ through ”, diikuti middle label. | _The row in words._ |
-| Upper | Atribut terdefinisi. | _The row that makes homeWith true._ |
+| **Spouse Home Path** | spouseHome: every pair of rows that meet, a isSpouseOf fact then a hasHome fact. A path holds when both do. | — |
+| Name | Dihitung sebagai path start label, diikuti “ lives at their spouse's home ”, diikuti path end label, diikuti “ through ”, diikuti middle label. | _The row in words._ |
+| Upper | Atribut terdefinisi. | _The row that makes isSpouseOf true._ |
 | Lower | Atribut terdefinisi. | _The row that makes hasHome true._ |
-| Path Start | Nilai subject dari upper yang tertaut pada lives at path tersebut. | _Where the path begins: who the homeWith fact is said of._ |
-| Middle | Nilai object dari upper yang tertaut pada lives at path tersebut. | _Where the homeWith fact ends._ |
-| Lower Start | Nilai subject dari lower yang tertaut pada lives at path tersebut. | _Where the hasHome fact begins._ |
-| Path End | Nilai object dari lower yang tertaut pada lives at path tersebut. | _Where the path ends: what the hasHome fact links to._ |
-| Upper Holds | Bernilai benar jika upper yang tertaut pada lives at path tersebut tergolong “home with holds”. | _Whether the homeWith fact holds._ |
-| Lower Holds | Bernilai benar jika lower yang tertaut pada lives at path tersebut memiliki “home holds”. | _Whether the hasHome fact holds._ |
+| Path Start | Nilai subject dari upper yang tertaut pada spouse home path tersebut. | _Where the path begins: who the isSpouseOf fact is said of._ |
+| Middle | Nilai object dari upper yang tertaut pada spouse home path tersebut. | _Where the isSpouseOf fact ends._ |
+| Lower Start | Nilai subject dari lower yang tertaut pada spouse home path tersebut. | _Where the hasHome fact begins._ |
+| Path End | Nilai object dari lower yang tertaut pada spouse home path tersebut. | _Where the path ends: what the hasHome fact links to._ |
+| Upper Holds | Bernilai benar jika upper yang tertaut pada spouse home path tersebut tergolong “spouse of holds”. | _Whether the isSpouseOf fact holds._ |
+| Lower Holds | Bernilai benar jika lower yang tertaut pada spouse home path tersebut memiliki “home holds”. | _Whether the hasHome fact holds._ |
 | Reasoning | Atribut terdefinisi. | _The row of Reasoning this row reads its switches from._ |
 | Meets | Bernilai benar jika semua kondisi berikut terpenuhi: middle adalah lower start dan path start bukan path end. | _Whether the first fact ends where the second begins, and the path does not come back to where it began._ |
-| Chain is on | Bernilai benar jika reasoning yang tertaut pada lives at path tersebut tergolong “on”. | _Whether the rule is switched on. Property chain: a property follows from one link then another._ |
-| Holds | Bernilai benar jika semua kondisi berikut terpenuhi: penanda “meets” aktif, penanda “chain is on” aktif, penanda “upper holds” aktif, dan penanda “lower holds” aktif. | _TRUE when this path makes livesAt true from PathStart to PathEnd: both facts hold and the Property chain rule is on._ |
-| Lives At is in | Bernilai benar jika reasoning yang tertaut pada lives at path tersebut tergolong “in”. | _Whether livesAt is part of the ontology._ |
-| Lives At Holds | Bernilai benar jika semua kondisi berikut terpenuhi: penanda “holds” aktif dan penanda “lives at is in” aktif. | _TRUE when this row states livesAt from PathStart to PathEnd._ |
-| Path Start Label | Nilai subject label dari upper yang tertaut pada lives at path tersebut. | _The name of the individual the path begins at._ |
-| Middle Label | Nilai object label dari upper yang tertaut pada lives at path tersebut. | _The name of the individual the path passes through._ |
-| Path End Label | Nilai object label dari lower yang tertaut pada lives at path tersebut. | _The name of the individual the path ends at._ |
+| Chain is on | Bernilai benar jika reasoning yang tertaut pada spouse home path tersebut tergolong “on”. | _Whether the rule is switched on. Property chain: a property follows from one link then another._ |
+| Start is Has No Home Stated | Bernilai benar jika path start yang tertaut pada spouse home path tersebut tergolong “has no home stated”. | _Whether the individual the path begins at (PathStart) is a HasNoHomeStated: the chain is from it._ |
+| Holds | Bernilai benar jika semua kondisi berikut terpenuhi: penanda “meets” aktif, penanda “chain is on” aktif, penanda “upper holds” aktif, penanda “lower holds” aktif, dan penanda “start is has no home stated” aktif. | _TRUE when this path makes spouseHome true from PathStart to PathEnd: both facts hold, it begins at a HasNoHomeStated, and the Property chain rule is on._ |
+| Spouse Home is in | Bernilai benar jika reasoning yang tertaut pada spouse home path tersebut tergolong “in”. | _Whether spouseHome is part of the ontology._ |
+| Spouse Home Holds | Bernilai benar jika semua kondisi berikut terpenuhi: penanda “holds” aktif dan penanda “spouse home is in” aktif. | _TRUE when this row states spouseHome from PathStart to PathEnd._ |
+| Keeps House At is in | Bernilai benar jika reasoning yang tertaut pada spouse home path tersebut tergolong “in”. | _Whether keepsHouseAt is part of the ontology._ |
+| Subproperty is on | Bernilai benar jika reasoning yang tertaut pada spouse home path tersebut tergolong “on”. | _Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of._ |
+| Keeps House At Holds | Bernilai benar jika semua kondisi berikut terpenuhi: penanda “holds” aktif, penanda “keeps house at is in” aktif, penanda “spouse home is in” aktif, penanda “subproperty is on” aktif, dan path start bukan path end. | _TRUE when this row makes keepsHouseAt true from PathStart to PathEnd: stated, or concluded by the rules subproperty._ |
+| Lives At is in | Bernilai benar jika reasoning yang tertaut pada spouse home path tersebut tergolong “in”. | _Whether livesAt is part of the ontology._ |
+| Lives At Holds | Bernilai benar jika semua kondisi berikut terpenuhi: penanda “holds” aktif, penanda “keeps house at is in” aktif, penanda “lives at is in” aktif, penanda “spouse home is in” aktif, penanda “subproperty is on” aktif, dan path start bukan path end. | _TRUE when this row makes livesAt true from PathStart to PathEnd: stated, or concluded by the rules subproperty._ |
+| Path Start Label | Nilai subject label dari upper yang tertaut pada spouse home path tersebut. | _The name of the individual the path begins at._ |
+| Middle Label | Nilai object label dari upper yang tertaut pada spouse home path tersebut. | _The name of the individual the path passes through._ |
+| Path End Label | Nilai object label dari lower yang tertaut pada spouse home path tersebut. | _The name of the individual the path ends at._ |
 
 <details open>
 <summary>Contoh data</summary>
 
-| Name ƒ | Path Start ƒ | Middle ƒ | Lower Start ƒ | Path End ƒ | Upper Holds ƒ | Lower Holds ƒ | Meets ƒ | Chain is on ƒ | Holds ƒ | Lives At is in ƒ | Lives At Holds ƒ | Path Start Label ƒ | Middle Label ƒ | Path End Label ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Clara lives at 12 Old Mill Rd through Martin | Clara | Martin | Martin | Home12OldMillRd | — | true | true | true | — | true | — | Clara | Martin | 12 Old Mill Rd |
-| Clara lives at 14 Old Mill Rd through Otto | Clara | Otto | Otto | Home14OldMillRd | — | true | true | true | — | true | — | Clara | Otto | 14 Old Mill Rd |
-| Cleo lives at 3 Market Sq through Ms. Carter | Cleo | MsCarter | MsCarter | Home3MarketSq | — | true | true | true | — | true | — | Cleo | Ms. Carter | 3 Market Sq |
+| Name ƒ | Path Start ƒ | Middle ƒ | Lower Start ƒ | Path End ƒ | Upper Holds ƒ | Lower Holds ƒ | Meets ƒ | Chain is on ƒ | Start is Has No Home Stated ƒ | Holds ƒ | Spouse Home is in ƒ | Spouse Home Holds ƒ | Keeps House At is in ƒ | Subproperty is on ƒ | Keeps House At Holds ƒ | Lives At is in ƒ | Lives At Holds ƒ | Path Start Label ƒ | Middle Label ƒ | Path End Label ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Clara lives at their spouse's home 12 Old Mill Rd through Martin | Clara | Martin | Martin | Home12OldMillRd | true | true | true | true | — | — | true | — | true | true | — | true | — | Clara | Martin | 12 Old Mill Rd |
+| Martin lives at their spouse's home 12 Old Mill Rd through Clara | Martin | Clara | Clara | Home12OldMillRd | true | true | true | true | — | — | true | — | true | true | — | true | — | Martin | Clara | 12 Old Mill Rd |
+
+_ƒ menandai kolom terhitung._
+
+</details>
+
+| Istilah | Deskripsi | Catatan Naratif |
+|------|-------------|-------------------|
+| **Parent Home Path** | parentHome: every pair of rows that meet, a isChildOf fact then a keepsHouseAt fact. A path holds when both do. | — |
+| Name | Dihitung sebagai path start label, diikuti “ lives at a parent's home ”, diikuti path end label, diikuti “ through ”, diikuti middle label. | _The row in words._ |
+| Upper | Atribut terdefinisi. | _The row that makes isChildOf true._ |
+| Lower | Atribut terdefinisi. | _The row that makes keepsHouseAt true._ |
+| Path Start | Nilai object dari upper yang tertaut pada parent home path tersebut. | _Where the path begins: who the isChildOf fact is said of._ |
+| Middle | Nilai subject dari upper yang tertaut pada parent home path tersebut. | _Where the isChildOf fact ends._ |
+| Lower Start | Nilai subject dari lower yang tertaut pada parent home path tersebut. | _Where the keepsHouseAt fact begins._ |
+| Path End | Nilai object dari lower yang tertaut pada parent home path tersebut. | _Where the path ends: what the keepsHouseAt fact links to._ |
+| Upper Holds | Bernilai benar jika upper yang tertaut pada parent home path tersebut tergolong “child of holds reversed”. | _Whether the isChildOf fact holds._ |
+| Lower Holds | Bernilai benar jika lower yang tertaut pada parent home path tersebut memenuhi kondisi “keeps house at holds”. | _Whether the keepsHouseAt fact holds._ |
+| Reasoning | Atribut terdefinisi. | _The row of Reasoning this row reads its switches from._ |
+| Meets | Bernilai benar jika semua kondisi berikut terpenuhi: middle adalah lower start dan path start bukan path end. | _Whether the first fact ends where the second begins, and the path does not come back to where it began._ |
+| Chain is on | Bernilai benar jika reasoning yang tertaut pada parent home path tersebut tergolong “on”. | _Whether the rule is switched on. Property chain: a property follows from one link then another._ |
+| Start is Child At Home | Bernilai benar jika path start yang tertaut pada parent home path tersebut tergolong “child at home”. | _Whether the individual the path begins at (PathStart) is a ChildAtHome: the chain is from it._ |
+| Holds | Bernilai benar jika semua kondisi berikut terpenuhi: penanda “meets” aktif, penanda “chain is on” aktif, penanda “upper holds” aktif, penanda “lower holds” aktif, dan penanda “start is child at home” aktif. | _TRUE when this path makes parentHome true from PathStart to PathEnd: both facts hold, it begins at a ChildAtHome, and the Property chain rule is on._ |
+| Parent Home is in | Bernilai benar jika reasoning yang tertaut pada parent home path tersebut tergolong “in”. | _Whether parentHome is part of the ontology._ |
+| Parent Home Holds | Bernilai benar jika semua kondisi berikut terpenuhi: penanda “holds” aktif dan penanda “parent home is in” aktif. | _TRUE when this row states parentHome from PathStart to PathEnd._ |
+| Lives At is in | Bernilai benar jika reasoning yang tertaut pada parent home path tersebut tergolong “in”. | _Whether livesAt is part of the ontology._ |
+| Subproperty is on | Bernilai benar jika reasoning yang tertaut pada parent home path tersebut tergolong “on”. | _Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of._ |
+| Lives At Holds | Bernilai benar jika semua kondisi berikut terpenuhi: penanda “holds” aktif, penanda “lives at is in” aktif, penanda “parent home is in” aktif, penanda “subproperty is on” aktif, dan path start bukan path end. | _TRUE when this row makes livesAt true from PathStart to PathEnd: stated, or concluded by the rules subproperty._ |
+| Path Start Label | Nilai object label dari upper yang tertaut pada parent home path tersebut. | _The name of the individual the path begins at._ |
+| Middle Label | Nilai subject label dari upper yang tertaut pada parent home path tersebut. | _The name of the individual the path passes through._ |
+| Path End Label | Nilai object label dari lower yang tertaut pada parent home path tersebut. | _The name of the individual the path ends at._ |
+
+<details open>
+<summary>Contoh data</summary>
+
+| Name ƒ | Path Start ƒ | Middle ƒ | Lower Start ƒ | Path End ƒ | Upper Holds ƒ | Lower Holds ƒ | Meets ƒ | Chain is on ƒ | Start is Child At Home ƒ | Holds ƒ | Parent Home is in ƒ | Parent Home Holds ƒ | Lives At is in ƒ | Subproperty is on ƒ | Lives At Holds ƒ | Path Start Label ƒ | Middle Label ƒ | Path End Label ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Donny lives at a parent's home 12 Old Mill Rd through Martin | Donny | Martin | Martin | Home12OldMillRd | true | true | true | true | — | — | true | — | true | true | — | Donny | Martin | 12 Old Mill Rd |
+| Cleo lives at a parent's home 3 Market Sq through Ms. Carter | Cleo | MsCarter | MsCarter | Home3MarketSq | true | true | true | true | — | — | true | — | true | true | — | Cleo | Ms. Carter | 3 Market Sq |
+| Rory lives at a parent's home 3 Market Sq through Ms. Carter | Rory | MsCarter | MsCarter | Home3MarketSq | true | true | true | true | — | — | true | — | true | true | — | Rory | Ms. Carter | 3 Market Sq |
 
 _ƒ menandai kolom terhitung._
 
@@ -1047,7 +1033,7 @@ _ƒ menandai kolom terhitung._
 |---|---|---|---|---|---|---|---|---|---|
 | link | attends | attends | AttendsLinks | Subject | Object | AttendsHolds | IsStated | AttendsIsConcluded | — |
 | link | hasHome | has home | HasHomeLinks | Subject | Object | HasHomeHolds | IsStated | HasHomeIsConcluded | — |
-| link | homeWith | makes their home with | HomeWithLinks | Subject | Object | HomeWithHolds | IsStated | HomeWithIsConcluded | chain, subproperty, transitive |
+| link | isAncestorOf | is ancestor of | IsAncestorOfLinks | Subject | Object | IsAncestorOfHolds | IsStated | IsAncestorOfIsConcluded | inverse, subproperty, transitive |
 
 </details>
 
@@ -1113,23 +1099,23 @@ _ƒ menandai kolom terhitung._
 - Setiap **is friend of links** dapat merujuk pada satu **individual**
 - Setiap **has home link** dapat merujuk pada satu **individual**
 - Setiap **is spouse of links** dapat merujuk pada satu **individual**
-- Setiap **attends link** dapat merujuk pada satu **individual**
-- Setiap **is ancestor of links** dapat merujuk pada satu **individual**
-- Setiap **lives at link** dapat merujuk pada satu **individual**
 - Setiap **parent home link** dapat merujuk pada satu **individual**
 - Setiap **spouse home link** dapat merujuk pada satu **individual**
+- Setiap **attends link** dapat merujuk pada satu **individual**
+- Setiap **is ancestor of links** dapat merujuk pada satu **individual**
+- Setiap **keeps house at link** dapat merujuk pada satu **individual**
 - Setiap **is grandparent of links** dapat merujuk pada satu **individual**
 - Setiap **is sibling of links** dapat merujuk pada satu **individual**
+- Setiap **lives at link** dapat merujuk pada satu **individual**
 - Setiap **teaches at link** dapat merujuk pada satu **individual**
-- Setiap **home with link** dapat merujuk pada satu **individual**
 - Setiap **is classmate of links** dapat merujuk pada satu **individual**
 - Setiap **plays at link** dapat merujuk pada satu **individual**
 - Setiap **teaches link** dapat merujuk pada satu **individual**
-- Setiap **spouse home path** dapat merujuk pada satu **is spouse of links**
-- Setiap **parent home path** dapat merujuk pada satu **is parent of links**
 - Setiap **is grandparent of paths** dapat merujuk pada satu **is parent of links**
-- Setiap **lives at path** dapat merujuk pada satu **home with link**
-- Setiap **lives at path** dapat merujuk pada satu **has home link**
+- Setiap **spouse home path** dapat merujuk pada satu **is spouse of links**
+- Setiap **spouse home path** dapat merujuk pada satu **has home link**
+- Setiap **parent home path** dapat merujuk pada satu **is parent of links**
+- Setiap **parent home path** dapat merujuk pada satu **keeps house at link**
 - Setiap **teaches at path** dapat merujuk pada satu **teaches link**
 - Setiap **teaches at path** dapat merujuk pada satu **attends link**
 
@@ -1147,14 +1133,6 @@ merupakan satu-satunya sumber kebenaran; sisi yang disimpulkan adalah konsekuens
   - **Jarak lompatan** suatu pasangan yang terjangkau adalah panjang rantai terpendek semacam itu
     (1 untuk sisi yang dinyatakan secara langsung).
   - _The transitive closure of isAncestorOf: every pair joined by one or more direct links._
-- **Home With Closure** — suatu home with link dapat dijangkau dari home with link lain melalui relasi **home with**
-  jika yang kedua dapat dicapai dari yang pertama dengan mengikuti satu atau lebih sisi **home with**
-  (dari subject ke object), baik dinyatakan secara langsung maupun dicapai secara transitif.
-  - Suatu sisi bersifat **dinyatakan** jika terdapat langsung dalam home with links; sisi bersifat **disimpulkan**
-    jika tidak ada sisi langsung yang menyatakannya, tetapi sisi itu mengikuti dari rantai sisi yang dinyatakan.
-  - **Jarak lompatan** suatu pasangan yang terjangkau adalah panjang rantai terpendek semacam itu
-    (1 untuk sisi yang dinyatakan secara langsung).
-  - _The transitive closure of homeWith: every pair joined by one or more direct links._
 
 ## 3 Aturan Operatif
 
@@ -1228,375 +1206,380 @@ tetapi kaku — isyarat untuk penyuntingan ulang yang opsional, bukan suatu caca
 | **DR-54 Empty Building Class is in** | Untuk setiap individual, empty building class is in bernilai benar jika reasoning yang tertaut pada individual tersebut tergolong “in”. |
 | **DR-55 Is Empty Building** | Setiap individual dianggap “empty building” jika semua kondisi berikut terpenuhi: penanda “empty building class is in” aktif dan semua kondisi berikut terpenuhi: penanda “building” aktif dan empty building count adalah 0. |
 | **DR-56 Has Home As Object Count** | Untuk setiap individual, has home as object count adalah jumlah has home links dari individual tersebut yang memiliki “home holds”. |
-| **DR-57 Lives At As Object Count** | Untuk setiap individual, lives at as object count adalah jumlah lives at links dari individual tersebut yang memenuhi kondisi “lives at holds”. |
-| **DR-58 Is House by Domain** | Setiap individual dianggap “house by domain” jika semua kondisi berikut terpenuhi: penanda “domain range is on” aktif dan paling sedikit satu dari kondisi berikut terpenuhi: has home as object count lebih dari 0, lives at as object count lebih dari 0, house number memiliki nilai, atau on street memiliki nilai. |
-| **DR-59 House Class is in** | Untuk setiap individual, house class is in bernilai benar jika reasoning yang tertaut pada individual tersebut tergolong “in”. |
-| **DR-60 Is House** | Setiap individual dianggap “house” jika semua kondisi berikut terpenuhi: penanda “house class is in” aktif dan paling sedikit satu dari kondisi berikut terpenuhi: penanda “stated house” aktif atau penanda “house by domain” aktif. |
-| **DR-61 Juggles Class is in** | Untuk setiap individual, juggles class is in bernilai benar jika reasoning yang tertaut pada individual tersebut tergolong “in”. |
-| **DR-62 Is Juggles** | Setiap individual dianggap “juggles” jika semua kondisi berikut terpenuhi: penanda “juggles class is in” aktif dan semua kondisi berikut terpenuhi: is juggler, diikuti teks kosong memiliki nilai dan is juggler adalah benar. |
-| **DR-63 Teacher Class is in** | Untuk setiap individual, teacher class is in bernilai benar jika reasoning yang tertaut pada individual tersebut tergolong “in”. |
-| **DR-64 Is Teacher** | Setiap individual dianggap “teacher” jika semua kondisi berikut terpenuhi: penanda “teacher class is in” aktif dan penanda “stated teacher” aktif. |
-| **DR-65 Is Bandstand Concluded** | Setiap individual dianggap “bandstand concluded” jika semua kondisi berikut terpenuhi: penanda “bandstand” aktif dan penanda “stated bandstand” tidak aktif. |
-| **DR-66 Is Building Concluded** | Setiap individual dianggap “building concluded” jika semua kondisi berikut terpenuhi: penanda “building” aktif dan penanda “stated building” tidak aktif. |
-| **DR-67 Is Child At Home Concluded** | Setiap individual dianggap “child at home concluded” jika semua kondisi berikut terpenuhi: penanda “child at home” aktif dan penanda “stated child at home” tidak aktif. |
-| **DR-68 Is Has No Home Stated Concluded** | Setiap individual dianggap “has no home stated concluded” jika semua kondisi berikut terpenuhi: penanda “has no home stated” aktif dan penanda “stated has no home stated” tidak aktif. |
-| **DR-69 Is House Concluded** | Setiap individual dianggap “house concluded” jika semua kondisi berikut terpenuhi: penanda “house” aktif dan penanda “stated house” tidak aktif. |
-| **DR-70 Is Person Concluded** | Setiap individual dianggap “person concluded” jika semua kondisi berikut terpenuhi: penanda “person” aktif dan penanda “stated person” tidak aktif. |
-| **DR-71 Is School Concluded** | Setiap individual dianggap “school concluded” jika semua kondisi berikut terpenuhi: penanda “school” aktif dan penanda “stated school” tidak aktif. |
-| **DR-72 Is Student Concluded** | Setiap individual dianggap “student concluded” jika semua kondisi berikut terpenuhi: penanda “student” aktif dan penanda “stated student” tidak aktif. |
-| **DR-73 Is Teacher Concluded** | Setiap individual dianggap “teacher concluded” jika semua kondisi berikut terpenuhi: penanda “teacher” aktif dan penanda “stated teacher” tidak aktif. |
-| **DR-74 Disjoint is on** | Untuk setiap individual, disjoint is on bernilai benar jika reasoning yang tertaut pada individual tersebut tergolong “on”. |
-| **DR-75 Is House and Person** | Setiap individual dianggap “house and person” jika semua kondisi berikut terpenuhi: penanda “disjoint is on” aktif, penanda “house” aktif, dan penanda “person” aktif. |
-| **DR-76 Is Stated Bandstand and in** | Setiap individual dianggap “stated bandstand and in” jika semua kondisi berikut terpenuhi: penanda “stated bandstand” aktif dan penanda “bandstand class is in” aktif. |
-| **DR-77 Is Stated Building and in** | Setiap individual dianggap “stated building and in” jika semua kondisi berikut terpenuhi: penanda “stated building” aktif dan penanda “building class is in” aktif. |
-| **DR-78 Is Stated Child At Home and in** | Setiap individual dianggap “stated child at home and in” jika semua kondisi berikut terpenuhi: penanda “stated child at home” aktif dan penanda “child at home class is in” aktif. |
-| **DR-79 Is Stated Has No Home Stated and in** | Setiap individual dianggap “stated has no home stated and in” jika semua kondisi berikut terpenuhi: penanda “stated has no home stated” aktif dan penanda “no home stated class is in” aktif. |
-| **DR-80 Is Stated House and in** | Setiap individual dianggap “stated house and in” jika semua kondisi berikut terpenuhi: penanda “stated house” aktif dan penanda “house class is in” aktif. |
-| **DR-81 Is Stated Person and in** | Setiap individual dianggap “stated person and in” jika semua kondisi berikut terpenuhi: penanda “stated person” aktif dan penanda “person class is in” aktif. |
-| **DR-82 Is Stated School and in** | Setiap individual dianggap “stated school and in” jika semua kondisi berikut terpenuhi: penanda “stated school” aktif dan penanda “school class is in” aktif. |
-| **DR-83 Is Stated Student and in** | Setiap individual dianggap “stated student and in” jika semua kondisi berikut terpenuhi: penanda “stated student” aktif dan penanda “student class is in” aktif. |
-| **DR-84 Is Stated Teacher and in** | Setiap individual dianggap “stated teacher and in” jika semua kondisi berikut terpenuhi: penanda “stated teacher” aktif dan penanda “teacher class is in” aktif. |
-| **DR-85 Conclusion Count** | Untuk setiap individual, conclusion count dihitung sebagai jumlah kondisi berikut yang terpenuhi: penanda “bandstand concluded” aktif, penanda “big school” aktif, penanda “big school student” aktif, penanda “building concluded” aktif, penanda “child at home concluded” aktif, penanda “empty building” aktif, penanda “has no home stated concluded” aktif, penanda “house concluded” aktif, penanda “juggles” aktif, penanda “not a parent” aktif, penanda “person concluded” aktif, penanda “school concluded” aktif, penanda “student concluded” aktif, dan penanda “teacher concluded” aktif. |
-| **DR-86 Contradiction Count** | Untuk setiap individual, contradiction count ditentukan menurut urutan prioritas berikut:<br>1. 1, jika penanda “house and person” aktif;<br>2. dalam semua kasus lainnya, 0. |
-| **DR-87 Stated Count** | Untuk setiap individual, stated count dihitung sebagai jumlah kondisi berikut yang terpenuhi: penanda “stated bandstand and in” aktif; penanda “stated building and in” aktif; penanda “stated child at home and in” aktif; penanda “stated has no home stated and in” aktif; penanda “stated house and in” aktif; penanda “stated person and in” aktif; penanda “stated school and in” aktif; penanda “stated student and in” aktif; penanda “stated teacher and in” aktif; has favorite color memiliki nilai; has grade level memiliki nilai; has role memiliki nilai; house number memiliki nilai; is juggler, diikuti teks kosong memiliki nilai; dan on street memiliki nilai. |
-| **DR-88 Name** | Untuk setiap is parent of links, name dihitung sebagai subject label, diikuti “ is parent of ”, diikuti object label. |
-| **DR-89 Is Child of is in** | Untuk setiap is parent of links, is child of is in bernilai benar jika reasoning yang tertaut pada is parent of links tersebut tergolong “child of is in”. |
-| **DR-90 Is Parent of is in** | Untuk setiap is parent of links, is parent of is in bernilai benar jika reasoning yang tertaut pada is parent of links tersebut tergolong “parent of is in”. |
-| **DR-91 Inverse is on** | Untuk setiap is parent of links, inverse is on bernilai benar jika reasoning yang tertaut pada is parent of links tersebut tergolong “on”. |
-| **DR-92 Is Child of Holds Reversed** | Setiap is parent of links dianggap “child of holds reversed” jika paling sedikit satu dari kondisi berikut terpenuhi: semua kondisi berikut terpenuhi: penanda “stated” aktif, penanda “child of is in” aktif, penanda “parent of is in” aktif, penanda “inverse is on” aktif, dan subject bukan object atau semua kondisi berikut terpenuhi: penanda “stated as inverse” aktif dan penanda “child of is in” aktif. |
-| **DR-93 Is Parent of Holds** | Setiap is parent of links dianggap “parent of holds” jika paling sedikit satu dari kondisi berikut terpenuhi: semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “parent of is in” aktif atau semua kondisi berikut terpenuhi: penanda “stated as inverse” aktif, penanda “child of is in” aktif, penanda “parent of is in” aktif, penanda “inverse is on” aktif, dan subject bukan object. |
-| **DR-94 Is Ancestor of is in** | Untuk setiap is parent of links, is ancestor of is in bernilai benar jika reasoning yang tertaut pada is parent of links tersebut tergolong “ancestor of is in”. |
-| **DR-95 Subproperty is on** | Untuk setiap is parent of links, subproperty is on bernilai benar jika reasoning yang tertaut pada is parent of links tersebut tergolong “on”. |
-| **DR-96 Is Ancestor of Holds** | Setiap is parent of links dianggap “ancestor of holds” jika paling sedikit satu dari kondisi berikut terpenuhi: semua kondisi berikut terpenuhi: penanda “stated” aktif, penanda “ancestor of is in” aktif, penanda “parent of is in” aktif, penanda “subproperty is on” aktif, dan subject bukan object atau semua kondisi berikut terpenuhi: penanda “stated as inverse” aktif, penanda “ancestor of is in” aktif, penanda “child of is in” aktif, penanda “parent of is in” aktif, penanda “inverse is on” aktif, penanda “subproperty is on” aktif, dan subject bukan object. |
-| **DR-97 Is Child of is Concluded Reversed** | Setiap is parent of links dianggap “child of is concluded reversed” jika semua kondisi berikut terpenuhi: penanda “child of holds reversed” aktif dan penanda “stated as inverse” tidak aktif. |
-| **DR-98 Is Parent of is Concluded** | Setiap is parent of links dianggap “parent of is concluded” jika semua kondisi berikut terpenuhi: penanda “parent of holds” aktif dan penanda “stated” tidak aktif. |
-| **DR-99 Is Parent of Meets is Spouse of Count** | Untuk setiap is parent of links, is parent of meets is spouse of count adalah jumlah is spouse of links yang terkait dengan is parent of links tersebut. |
-| **DR-100 Disjoint is on** | Untuk setiap is parent of links, disjoint is on bernilai benar jika reasoning yang tertaut pada is parent of links tersebut tergolong “on”. |
-| **DR-101 Is Parent of Clashes is Spouse of** | Setiap is parent of links dianggap “parent of clashes is spouse of” jika semua kondisi berikut terpenuhi: penanda “disjoint is on” aktif, penanda “parent of holds” aktif, dan is parent of meets is spouse of count lebih dari 0. |
-| **DR-102 Subject Label** | Untuk setiap is parent of links, subject label adalah name dari subject yang tertaut pada is parent of links tersebut. |
-| **DR-103 Object Label** | Untuk setiap is parent of links, object label adalah name dari object yang tertaut pada is parent of links tersebut. |
-| **DR-104 Is Child of is Stated and in** | Setiap is parent of links dianggap “child of is stated and in” jika semua kondisi berikut terpenuhi: penanda “stated as inverse” aktif dan penanda “child of is in” aktif. |
-| **DR-105 Is Parent of is Stated and in** | Setiap is parent of links dianggap “parent of is stated and in” jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “parent of is in” aktif. |
-| **DR-106 Conclusion Count** | Untuk setiap is parent of links, conclusion count dihitung sebagai jumlah kondisi berikut yang terpenuhi: penanda “child of is concluded reversed” aktif dan penanda “parent of is concluded” aktif. |
-| **DR-107 Contradiction Count** | Untuk setiap is parent of links, contradiction count ditentukan menurut urutan prioritas berikut:<br>1. 1, jika penanda “parent of clashes is spouse of” aktif;<br>2. dalam semua kasus lainnya, 0. |
-| **DR-108 Stated Count** | Untuk setiap is parent of links, stated count dihitung sebagai jumlah kondisi berikut yang terpenuhi: penanda “child of is stated and in” aktif dan penanda “parent of is stated and in” aktif. |
-| **DR-109 Name** | Untuk setiap is friend of links, name dihitung sebagai subject label, diikuti “ is friend of ”, diikuti object label. |
-| **DR-110 Is Friend of is in** | Untuk setiap is friend of links, is friend of is in bernilai benar jika reasoning yang tertaut pada is friend of links tersebut tergolong “friend of is in”. |
-| **DR-111 Is Friend of Stated Here** | Setiap is friend of links dianggap “friend of stated here” jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “friend of is in” aktif. |
-| **DR-112 Symmetric is on** | Untuk setiap is friend of links, symmetric is on bernilai benar jika reasoning yang tertaut pada is friend of links tersebut tergolong “on”. |
-| **DR-113 Is Friend of Holds Reversed** | Setiap is friend of links dianggap “friend of holds reversed” jika semua kondisi berikut terpenuhi: penanda “stated” aktif, penanda “friend of is in” aktif, penanda “symmetric is on” aktif, dan subject bukan object. |
-| **DR-114 Is Friend of From is Friend of Links Reversed Count** | Untuk setiap is friend of links, is friend of from is friend of links reversed count adalah jumlah is friend of links yang terkait dengan is friend of links tersebut. |
-| **DR-115 Is Friend of Holds** | Setiap is friend of links dianggap “friend of holds” jika paling sedikit satu dari kondisi berikut terpenuhi: penanda “friend of stated here” aktif atau is friend of from is friend of links reversed count lebih dari 0. |
-| **DR-116 Is Friend of is Concluded** | Setiap is friend of links dianggap “friend of is concluded” jika semua kondisi berikut terpenuhi: penanda “friend of holds” aktif dan penanda “stated” tidak aktif. |
-| **DR-117 Subject Label** | Untuk setiap is friend of links, subject label adalah name dari subject yang tertaut pada is friend of links tersebut. |
-| **DR-118 Object Label** | Untuk setiap is friend of links, object label adalah name dari object yang tertaut pada is friend of links tersebut. |
-| **DR-119 Is Friend of is Stated and in** | Setiap is friend of links dianggap “friend of is stated and in” jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “friend of is in” aktif. |
-| **DR-120 Conclusion Count** | Untuk setiap is friend of links, conclusion count ditentukan menurut urutan prioritas berikut:<br>1. 1, jika penanda “friend of is concluded” aktif;<br>2. dalam semua kasus lainnya, 0. |
-| **DR-121 Stated Count** | Untuk setiap is friend of links, stated count ditentukan menurut urutan prioritas berikut:<br>1. 1, jika penanda “friend of is stated and in” aktif;<br>2. dalam semua kasus lainnya, 0. |
-| **DR-122 Name** | Untuk setiap has home link, name dihitung sebagai subject label, diikuti “ has home ”, diikuti object label. |
-| **DR-123 Has Home is in** | Untuk setiap has home link, has home is in bernilai benar jika reasoning yang tertaut pada has home link tersebut memiliki “home is in”. |
-| **DR-124 Has Home Holds** | Setiap has home link dianggap memiliki “home holds” jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “home is in” aktif. |
-| **DR-125 Lives At is in** | Untuk setiap has home link, lives at is in bernilai benar jika reasoning yang tertaut pada has home link tersebut tergolong “in”. |
-| **DR-126 Subproperty is on** | Untuk setiap has home link, subproperty is on bernilai benar jika reasoning yang tertaut pada has home link tersebut tergolong “on”. |
-| **DR-127 Lives At Holds** | Setiap has home link dianggap memenuhi kondisi “lives at holds” jika semua kondisi berikut terpenuhi: penanda “stated” aktif, penanda “home is in” aktif, penanda “lives at is in” aktif, penanda “subproperty is on” aktif, dan subject bukan object. |
-| **DR-128 Has Home is Concluded** | Setiap has home link dianggap memiliki “home is concluded” jika semua kondisi berikut terpenuhi: penanda “home holds” aktif dan penanda “stated” tidak aktif. |
-| **DR-129 Subject Label** | Untuk setiap has home link, subject label adalah name dari subject yang tertaut pada has home link tersebut. |
-| **DR-130 Object Label** | Untuk setiap has home link, object label adalah name dari object yang tertaut pada has home link tersebut. |
-| **DR-131 Has Home is Stated and in** | Setiap has home link dianggap memiliki “home is stated and in” jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “home is in” aktif. |
-| **DR-132 Conclusion Count** | Untuk setiap has home link, conclusion count ditentukan menurut urutan prioritas berikut:<br>1. 1, jika penanda “home is concluded” aktif;<br>2. dalam semua kasus lainnya, 0. |
-| **DR-133 Stated Count** | Untuk setiap has home link, stated count ditentukan menurut urutan prioritas berikut:<br>1. 1, jika penanda “home is stated and in” aktif;<br>2. dalam semua kasus lainnya, 0. |
-| **DR-134 Name** | Untuk setiap is spouse of links, name dihitung sebagai subject label, diikuti “ is spouse of ”, diikuti object label. |
-| **DR-135 Is Spouse of is in** | Untuk setiap is spouse of links, is spouse of is in bernilai benar jika reasoning yang tertaut pada is spouse of links tersebut tergolong “spouse of is in”. |
-| **DR-136 Is Spouse of Stated Here** | Setiap is spouse of links dianggap “spouse of stated here” jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “spouse of is in” aktif. |
-| **DR-137 Symmetric is on** | Untuk setiap is spouse of links, symmetric is on bernilai benar jika reasoning yang tertaut pada is spouse of links tersebut tergolong “on”. |
-| **DR-138 Is Spouse of Holds Reversed** | Setiap is spouse of links dianggap “spouse of holds reversed” jika semua kondisi berikut terpenuhi: penanda “stated” aktif, penanda “spouse of is in” aktif, penanda “symmetric is on” aktif, dan subject bukan object. |
-| **DR-139 Is Spouse of From is Spouse of Links Reversed Count** | Untuk setiap is spouse of links, is spouse of from is spouse of links reversed count adalah jumlah is spouse of links yang terkait dengan is spouse of links tersebut. |
-| **DR-140 Is Spouse of Holds** | Setiap is spouse of links dianggap “spouse of holds” jika paling sedikit satu dari kondisi berikut terpenuhi: penanda “spouse of stated here” aktif atau is spouse of from is spouse of links reversed count lebih dari 0. |
-| **DR-141 Is Spouse of is Concluded** | Setiap is spouse of links dianggap “spouse of is concluded” jika semua kondisi berikut terpenuhi: penanda “spouse of holds” aktif dan penanda “stated” tidak aktif. |
-| **DR-142 Subject Label** | Untuk setiap is spouse of links, subject label adalah name dari subject yang tertaut pada is spouse of links tersebut. |
-| **DR-143 Object Label** | Untuk setiap is spouse of links, object label adalah name dari object yang tertaut pada is spouse of links tersebut. |
-| **DR-144 Is Spouse of is Stated and in** | Setiap is spouse of links dianggap “spouse of is stated and in” jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “spouse of is in” aktif. |
-| **DR-145 Conclusion Count** | Untuk setiap is spouse of links, conclusion count ditentukan menurut urutan prioritas berikut:<br>1. 1, jika penanda “spouse of is concluded” aktif;<br>2. dalam semua kasus lainnya, 0. |
-| **DR-146 Stated Count** | Untuk setiap is spouse of links, stated count ditentukan menurut urutan prioritas berikut:<br>1. 1, jika penanda “spouse of is stated and in” aktif;<br>2. dalam semua kasus lainnya, 0. |
-| **DR-147 Name** | Untuk setiap attends link, name dihitung sebagai subject label, diikuti “ attends ”, diikuti object label. |
-| **DR-148 Attends is in** | Untuk setiap attends link, attends is in bernilai benar jika reasoning yang tertaut pada attends link tersebut tergolong “in”. |
-| **DR-149 Attends Holds** | Setiap attends link dianggap memenuhi kondisi “attends holds” jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “attends is in” aktif. |
-| **DR-150 Subject is Student** | Untuk setiap attends link, subject is student bernilai benar jika subject yang tertaut pada attends link tersebut tergolong “student”. |
-| **DR-151 Object is Big School** | Untuk setiap attends link, object is big school bernilai benar jika object yang tertaut pada attends link tersebut tergolong “big school”. |
-| **DR-152 Attends is Concluded** | Setiap attends link dianggap memenuhi kondisi “attends is concluded” jika semua kondisi berikut terpenuhi: penanda “attends holds” aktif dan penanda “stated” tidak aktif. |
-| **DR-153 Subject Label** | Untuk setiap attends link, subject label adalah name dari subject yang tertaut pada attends link tersebut. |
-| **DR-154 Object Label** | Untuk setiap attends link, object label adalah name dari object yang tertaut pada attends link tersebut. |
-| **DR-155 Attends is Stated and in** | Setiap attends link dianggap memenuhi kondisi “attends is stated and in” jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “attends is in” aktif. |
-| **DR-156 Conclusion Count** | Untuk setiap attends link, conclusion count ditentukan menurut urutan prioritas berikut:<br>1. 1, jika penanda “attends is concluded” aktif;<br>2. dalam semua kasus lainnya, 0. |
-| **DR-157 Stated Count** | Untuk setiap attends link, stated count ditentukan menurut urutan prioritas berikut:<br>1. 1, jika penanda “attends is stated and in” aktif;<br>2. dalam semua kasus lainnya, 0. |
-| **DR-158 Name** | Untuk setiap is ancestor of links, name dihitung sebagai subject label, diikuti “ is ancestor of ”, diikuti object label. |
-| **DR-159 Is Ancestor of is in** | Untuk setiap is ancestor of links, is ancestor of is in bernilai benar jika reasoning yang tertaut pada is ancestor of links tersebut tergolong “ancestor of is in”. |
-| **DR-160 Is Ancestor of Stated Here** | Setiap is ancestor of links dianggap “ancestor of stated here” jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “ancestor of is in” aktif. |
-| **DR-161 Is Ancestor of From is Parent of Links Count** | Untuk setiap is ancestor of links, is ancestor of from is parent of links count adalah jumlah is parent of links yang terkait dengan is ancestor of links tersebut. |
-| **DR-162 Holds Directly** | Setiap is ancestor of links dianggap memenuhi kondisi “holds directly” jika paling sedikit satu dari kondisi berikut terpenuhi: penanda “ancestor of stated here” aktif atau is ancestor of from is parent of links count lebih dari 0. |
-| **DR-163 Is Ancestor of Reach Count** | Untuk setiap is ancestor of links, is ancestor of reach count adalah jumlah vw is ancestor of links closure where holds directly yang terkait dengan is ancestor of links tersebut. |
-| **DR-164 Transitive is on** | Untuk setiap is ancestor of links, transitive is on bernilai benar jika reasoning yang tertaut pada is ancestor of links tersebut tergolong “on”. |
-| **DR-165 Is Ancestor of Holds** | Setiap is ancestor of links dianggap “ancestor of holds” jika paling sedikit satu dari kondisi berikut terpenuhi: penanda “holds directly” aktif atau semua kondisi berikut terpenuhi: penanda “transitive is on” aktif dan is ancestor of reach count lebih dari 0. |
-| **DR-166 Is Ancestor of is Concluded** | Setiap is ancestor of links dianggap “ancestor of is concluded” jika semua kondisi berikut terpenuhi: penanda “ancestor of holds” aktif dan penanda “stated” tidak aktif. |
-| **DR-167 Subject Label** | Untuk setiap is ancestor of links, subject label adalah name dari subject yang tertaut pada is ancestor of links tersebut. |
-| **DR-168 Object Label** | Untuk setiap is ancestor of links, object label adalah name dari object yang tertaut pada is ancestor of links tersebut. |
-| **DR-169 Is Ancestor of is Stated and in** | Setiap is ancestor of links dianggap “ancestor of is stated and in” jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “ancestor of is in” aktif. |
-| **DR-170 Conclusion Count** | Untuk setiap is ancestor of links, conclusion count ditentukan menurut urutan prioritas berikut:<br>1. 1, jika penanda “ancestor of is concluded” aktif;<br>2. dalam semua kasus lainnya, 0. |
-| **DR-171 Stated Count** | Untuk setiap is ancestor of links, stated count ditentukan menurut urutan prioritas berikut:<br>1. 1, jika penanda “ancestor of is stated and in” aktif;<br>2. dalam semua kasus lainnya, 0. |
-| **DR-172 Name** | Untuk setiap lives at link, name dihitung sebagai subject label, diikuti “ lives at ”, diikuti object label. |
-| **DR-173 Lives At is in** | Untuk setiap lives at link, lives at is in bernilai benar jika reasoning yang tertaut pada lives at link tersebut tergolong “in”. |
-| **DR-174 Lives At Stated Here** | Setiap lives at link dianggap memenuhi kondisi “lives at stated here” jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “lives at is in” aktif. |
-| **DR-175 Lives At From Has Home Links Count** | Untuk setiap lives at link, lives at from has home links count adalah jumlah has home links yang terkait dengan lives at link tersebut. |
-| **DR-176 Lives At From Lives At Paths Count** | Untuk setiap lives at link, lives at from lives at paths count adalah jumlah lives at paths yang terkait dengan lives at link tersebut. |
-| **DR-177 Lives At Holds** | Setiap lives at link dianggap memenuhi kondisi “lives at holds” jika paling sedikit satu dari kondisi berikut terpenuhi: penanda “lives at stated here” aktif, lives at from has home links count lebih dari 0, atau lives at from lives at paths count lebih dari 0. |
-| **DR-178 Lives At is Concluded** | Setiap lives at link dianggap memenuhi kondisi “lives at is concluded” jika semua kondisi berikut terpenuhi: penanda “lives at holds” aktif dan penanda “stated” tidak aktif. |
-| **DR-179 Subject Label** | Untuk setiap lives at link, subject label adalah name dari subject yang tertaut pada lives at link tersebut. |
-| **DR-180 Object Label** | Untuk setiap lives at link, object label adalah name dari object yang tertaut pada lives at link tersebut. |
-| **DR-181 Lives At is Stated and in** | Setiap lives at link dianggap memenuhi kondisi “lives at is stated and in” jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “lives at is in” aktif. |
-| **DR-182 Conclusion Count** | Untuk setiap lives at link, conclusion count ditentukan menurut urutan prioritas berikut:<br>1. 1, jika penanda “lives at is concluded” aktif;<br>2. dalam semua kasus lainnya, 0. |
-| **DR-183 Stated Count** | Untuk setiap lives at link, stated count ditentukan menurut urutan prioritas berikut:<br>1. 1, jika penanda “lives at is stated and in” aktif;<br>2. dalam semua kasus lainnya, 0. |
-| **DR-184 Name** | Untuk setiap parent home link, name dihitung sebagai subject label, diikuti “ makes their home with their parent ”, diikuti object label. |
-| **DR-185 Parent Home is in** | Untuk setiap parent home link, parent home is in bernilai benar jika reasoning yang tertaut pada parent home link tersebut tergolong “in”. |
-| **DR-186 Parent Home Stated Here** | Setiap parent home link ditandai sebagai “parent home stated here” jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “parent home is in” aktif. |
-| **DR-187 Parent Home From Parent Home Paths Count** | Untuk setiap parent home link, parent home from parent home paths count adalah jumlah parent home paths yang terkait dengan parent home link tersebut. |
-| **DR-188 Parent Home Holds** | Setiap parent home link ditandai sebagai “parent home holds” jika paling sedikit satu dari kondisi berikut terpenuhi: penanda “parent home stated here” aktif atau parent home from parent home paths count lebih dari 0. |
-| **DR-189 Home With is in** | Untuk setiap parent home link, home with is in bernilai benar jika reasoning yang tertaut pada parent home link tersebut tergolong “in”. |
-| **DR-190 Subproperty is on** | Untuk setiap parent home link, subproperty is on bernilai benar jika reasoning yang tertaut pada parent home link tersebut tergolong “on”. |
-| **DR-191 Home With Holds** | Setiap parent home link ditandai sebagai “home with holds” jika semua kondisi berikut terpenuhi: penanda “stated” aktif, penanda “home with is in” aktif, penanda “parent home is in” aktif, penanda “subproperty is on” aktif, dan subject bukan object. |
-| **DR-192 Parent Home is Concluded** | Setiap parent home link ditandai sebagai “parent home is concluded” jika semua kondisi berikut terpenuhi: penanda “parent home holds” aktif dan penanda “stated” tidak aktif. |
-| **DR-193 Subject Label** | Untuk setiap parent home link, subject label adalah name dari subject yang tertaut pada parent home link tersebut. |
-| **DR-194 Object Label** | Untuk setiap parent home link, object label adalah name dari object yang tertaut pada parent home link tersebut. |
-| **DR-195 Parent Home is Stated and in** | Setiap parent home link ditandai sebagai “parent home is stated and in” jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “parent home is in” aktif. |
-| **DR-196 Conclusion Count** | Untuk setiap parent home link, conclusion count ditentukan menurut urutan prioritas berikut:<br>1. 1, jika penanda “parent home is concluded” aktif;<br>2. dalam semua kasus lainnya, 0. |
-| **DR-197 Stated Count** | Untuk setiap parent home link, stated count ditentukan menurut urutan prioritas berikut:<br>1. 1, jika penanda “parent home is stated and in” aktif;<br>2. dalam semua kasus lainnya, 0. |
-| **DR-198 Name** | Untuk setiap spouse home link, name dihitung sebagai subject label, diikuti “ makes their home with their spouse ”, diikuti object label. |
-| **DR-199 Spouse Home is in** | Untuk setiap spouse home link, spouse home is in bernilai benar jika reasoning yang tertaut pada spouse home link tersebut tergolong “in”. |
-| **DR-200 Spouse Home Stated Here** | Setiap spouse home link ditandai sebagai “spouse home stated here” jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “spouse home is in” aktif. |
-| **DR-201 Spouse Home From Spouse Home Paths Count** | Untuk setiap spouse home link, spouse home from spouse home paths count adalah jumlah spouse home paths yang terkait dengan spouse home link tersebut. |
-| **DR-202 Spouse Home Holds** | Setiap spouse home link ditandai sebagai “spouse home holds” jika paling sedikit satu dari kondisi berikut terpenuhi: penanda “spouse home stated here” aktif atau spouse home from spouse home paths count lebih dari 0. |
-| **DR-203 Home With is in** | Untuk setiap spouse home link, home with is in bernilai benar jika reasoning yang tertaut pada spouse home link tersebut tergolong “in”. |
-| **DR-204 Subproperty is on** | Untuk setiap spouse home link, subproperty is on bernilai benar jika reasoning yang tertaut pada spouse home link tersebut tergolong “on”. |
-| **DR-205 Home With Holds** | Setiap spouse home link ditandai sebagai “home with holds” jika semua kondisi berikut terpenuhi: penanda “stated” aktif, penanda “home with is in” aktif, penanda “spouse home is in” aktif, penanda “subproperty is on” aktif, dan subject bukan object. |
-| **DR-206 Spouse Home is Concluded** | Setiap spouse home link ditandai sebagai “spouse home is concluded” jika semua kondisi berikut terpenuhi: penanda “spouse home holds” aktif dan penanda “stated” tidak aktif. |
-| **DR-207 Subject Label** | Untuk setiap spouse home link, subject label adalah name dari subject yang tertaut pada spouse home link tersebut. |
-| **DR-208 Object Label** | Untuk setiap spouse home link, object label adalah name dari object yang tertaut pada spouse home link tersebut. |
-| **DR-209 Spouse Home is Stated and in** | Setiap spouse home link ditandai sebagai “spouse home is stated and in” jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “spouse home is in” aktif. |
-| **DR-210 Conclusion Count** | Untuk setiap spouse home link, conclusion count ditentukan menurut urutan prioritas berikut:<br>1. 1, jika penanda “spouse home is concluded” aktif;<br>2. dalam semua kasus lainnya, 0. |
-| **DR-211 Stated Count** | Untuk setiap spouse home link, stated count ditentukan menurut urutan prioritas berikut:<br>1. 1, jika penanda “spouse home is stated and in” aktif;<br>2. dalam semua kasus lainnya, 0. |
-| **DR-212 Name** | Untuk setiap is grandparent of links, name dihitung sebagai subject label, diikuti “ is grandparent of ”, diikuti object label. |
-| **DR-213 Is Grandparent of is in** | Untuk setiap is grandparent of links, is grandparent of is in bernilai benar jika reasoning yang tertaut pada is grandparent of links tersebut tergolong “grandparent of is in”. |
-| **DR-214 Is Grandparent of Stated Here** | Setiap is grandparent of links dianggap “grandparent of stated here” jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “grandparent of is in” aktif. |
-| **DR-215 Is Grandparent of From is Grandparent of Paths Count** | Untuk setiap is grandparent of links, is grandparent of from is grandparent of paths count adalah jumlah is grandparent of paths yang terkait dengan is grandparent of links tersebut. |
-| **DR-216 Is Grandparent of Holds** | Setiap is grandparent of links dianggap “grandparent of holds” jika paling sedikit satu dari kondisi berikut terpenuhi: penanda “grandparent of stated here” aktif atau is grandparent of from is grandparent of paths count lebih dari 0. |
-| **DR-217 Is Grandparent of is Concluded** | Setiap is grandparent of links dianggap “grandparent of is concluded” jika semua kondisi berikut terpenuhi: penanda “grandparent of holds” aktif dan penanda “stated” tidak aktif. |
-| **DR-218 Subject Label** | Untuk setiap is grandparent of links, subject label adalah name dari subject yang tertaut pada is grandparent of links tersebut. |
-| **DR-219 Object Label** | Untuk setiap is grandparent of links, object label adalah name dari object yang tertaut pada is grandparent of links tersebut. |
-| **DR-220 Is Grandparent of is Stated and in** | Setiap is grandparent of links dianggap “grandparent of is stated and in” jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “grandparent of is in” aktif. |
-| **DR-221 Conclusion Count** | Untuk setiap is grandparent of links, conclusion count ditentukan menurut urutan prioritas berikut:<br>1. 1, jika penanda “grandparent of is concluded” aktif;<br>2. dalam semua kasus lainnya, 0. |
-| **DR-222 Stated Count** | Untuk setiap is grandparent of links, stated count ditentukan menurut urutan prioritas berikut:<br>1. 1, jika penanda “grandparent of is stated and in” aktif;<br>2. dalam semua kasus lainnya, 0. |
-| **DR-223 Name** | Untuk setiap is sibling of links, name dihitung sebagai subject label, diikuti “ is sibling of ”, diikuti object label. |
-| **DR-224 Is Sibling of is in** | Untuk setiap is sibling of links, is sibling of is in bernilai benar jika reasoning yang tertaut pada is sibling of links tersebut tergolong “sibling of is in”. |
-| **DR-225 Is Sibling of Stated Here** | Setiap is sibling of links dianggap “sibling of stated here” jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “sibling of is in” aktif. |
-| **DR-226 Symmetric is on** | Untuk setiap is sibling of links, symmetric is on bernilai benar jika reasoning yang tertaut pada is sibling of links tersebut tergolong “on”. |
-| **DR-227 Is Sibling of Holds Reversed** | Setiap is sibling of links dianggap “sibling of holds reversed” jika semua kondisi berikut terpenuhi: penanda “stated” aktif, penanda “sibling of is in” aktif, penanda “symmetric is on” aktif, dan subject bukan object. |
-| **DR-228 Is Sibling of From is Sibling of Links Reversed Count** | Untuk setiap is sibling of links, is sibling of from is sibling of links reversed count adalah jumlah is sibling of links yang terkait dengan is sibling of links tersebut. |
-| **DR-229 Is Sibling of Holds** | Setiap is sibling of links dianggap “sibling of holds” jika paling sedikit satu dari kondisi berikut terpenuhi: penanda “sibling of stated here” aktif atau is sibling of from is sibling of links reversed count lebih dari 0. |
-| **DR-230 Is Sibling of is Concluded** | Setiap is sibling of links dianggap “sibling of is concluded” jika semua kondisi berikut terpenuhi: penanda “sibling of holds” aktif dan penanda “stated” tidak aktif. |
-| **DR-231 Subject Label** | Untuk setiap is sibling of links, subject label adalah name dari subject yang tertaut pada is sibling of links tersebut. |
-| **DR-232 Object Label** | Untuk setiap is sibling of links, object label adalah name dari object yang tertaut pada is sibling of links tersebut. |
-| **DR-233 Is Sibling of is Stated and in** | Setiap is sibling of links dianggap “sibling of is stated and in” jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “sibling of is in” aktif. |
-| **DR-234 Conclusion Count** | Untuk setiap is sibling of links, conclusion count ditentukan menurut urutan prioritas berikut:<br>1. 1, jika penanda “sibling of is concluded” aktif;<br>2. dalam semua kasus lainnya, 0. |
-| **DR-235 Stated Count** | Untuk setiap is sibling of links, stated count ditentukan menurut urutan prioritas berikut:<br>1. 1, jika penanda “sibling of is stated and in” aktif;<br>2. dalam semua kasus lainnya, 0. |
-| **DR-236 Name** | Untuk setiap teaches at link, name dihitung sebagai subject label, diikuti “ teaches at ”, diikuti object label. |
-| **DR-237 Teaches At is in** | Untuk setiap teaches at link, teaches at is in bernilai benar jika reasoning yang tertaut pada teaches at link tersebut tergolong “in”. |
-| **DR-238 Teaches At Stated Here** | Setiap teaches at link dianggap memenuhi kondisi “teaches at stated here” jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “teaches at is in” aktif. |
-| **DR-239 Teaches At From Teaches At Paths Count** | Untuk setiap teaches at link, teaches at from teaches at paths count adalah jumlah teaches at paths yang terkait dengan teaches at link tersebut. |
-| **DR-240 Teaches At Holds** | Setiap teaches at link dianggap memenuhi kondisi “teaches at holds” jika paling sedikit satu dari kondisi berikut terpenuhi: penanda “teaches at stated here” aktif atau teaches at from teaches at paths count lebih dari 0. |
-| **DR-241 Teaches At is Concluded** | Setiap teaches at link dianggap memenuhi kondisi “teaches at is concluded” jika semua kondisi berikut terpenuhi: penanda “teaches at holds” aktif dan penanda “stated” tidak aktif. |
-| **DR-242 Subject Label** | Untuk setiap teaches at link, subject label adalah name dari subject yang tertaut pada teaches at link tersebut. |
-| **DR-243 Object Label** | Untuk setiap teaches at link, object label adalah name dari object yang tertaut pada teaches at link tersebut. |
-| **DR-244 Teaches At is Stated and in** | Setiap teaches at link dianggap memenuhi kondisi “teaches at is stated and in” jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “teaches at is in” aktif. |
-| **DR-245 Conclusion Count** | Untuk setiap teaches at link, conclusion count ditentukan menurut urutan prioritas berikut:<br>1. 1, jika penanda “teaches at is concluded” aktif;<br>2. dalam semua kasus lainnya, 0. |
-| **DR-246 Stated Count** | Untuk setiap teaches at link, stated count ditentukan menurut urutan prioritas berikut:<br>1. 1, jika penanda “teaches at is stated and in” aktif;<br>2. dalam semua kasus lainnya, 0. |
-| **DR-247 Name** | Untuk setiap home with link, name dihitung sebagai subject label, diikuti “ makes their home with ”, diikuti object label. |
-| **DR-248 Home With is in** | Untuk setiap home with link, home with is in bernilai benar jika reasoning yang tertaut pada home with link tersebut tergolong “in”. |
-| **DR-249 Home With Stated Here** | Setiap home with link ditandai sebagai “home with stated here” jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “home with is in” aktif. |
-| **DR-250 Home With From Parent Home Links Count** | Untuk setiap home with link, home with from parent home links count adalah jumlah parent home links yang terkait dengan home with link tersebut. |
-| **DR-251 Home With From Parent Home Paths Count** | Untuk setiap home with link, home with from parent home paths count adalah jumlah parent home paths yang terkait dengan home with link tersebut. |
-| **DR-252 Home With From Spouse Home Links Count** | Untuk setiap home with link, home with from spouse home links count adalah jumlah spouse home links yang terkait dengan home with link tersebut. |
-| **DR-253 Home With From Spouse Home Paths Count** | Untuk setiap home with link, home with from spouse home paths count adalah jumlah spouse home paths yang terkait dengan home with link tersebut. |
-| **DR-254 Holds Directly** | Setiap home with link dianggap memenuhi kondisi “holds directly” jika paling sedikit satu dari kondisi berikut terpenuhi: penanda “home with stated here” aktif, home with from parent home links count lebih dari 0, home with from parent home paths count lebih dari 0, home with from spouse home links count lebih dari 0, atau home with from spouse home paths count lebih dari 0. |
-| **DR-255 Home With Reach Count** | Untuk setiap home with link, home with reach count adalah jumlah vw home with links closure where holds directly yang terkait dengan home with link tersebut. |
-| **DR-256 Transitive is on** | Untuk setiap home with link, transitive is on bernilai benar jika reasoning yang tertaut pada home with link tersebut tergolong “on”. |
-| **DR-257 Home With Holds** | Setiap home with link ditandai sebagai “home with holds” jika paling sedikit satu dari kondisi berikut terpenuhi: penanda “holds directly” aktif atau semua kondisi berikut terpenuhi: penanda “transitive is on” aktif dan home with reach count lebih dari 0. |
-| **DR-258 Home With is Concluded** | Setiap home with link ditandai sebagai “home with is concluded” jika semua kondisi berikut terpenuhi: penanda “home with holds” aktif dan penanda “stated” tidak aktif. |
-| **DR-259 Subject Label** | Untuk setiap home with link, subject label adalah name dari subject yang tertaut pada home with link tersebut. |
-| **DR-260 Object Label** | Untuk setiap home with link, object label adalah name dari object yang tertaut pada home with link tersebut. |
-| **DR-261 Home With is Stated and in** | Setiap home with link ditandai sebagai “home with is stated and in” jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “home with is in” aktif. |
-| **DR-262 Conclusion Count** | Untuk setiap home with link, conclusion count ditentukan menurut urutan prioritas berikut:<br>1. 1, jika penanda “home with is concluded” aktif;<br>2. dalam semua kasus lainnya, 0. |
-| **DR-263 Stated Count** | Untuk setiap home with link, stated count ditentukan menurut urutan prioritas berikut:<br>1. 1, jika penanda “home with is stated and in” aktif;<br>2. dalam semua kasus lainnya, 0. |
-| **DR-264 Name** | Untuk setiap is classmate of links, name dihitung sebagai subject label, diikuti “ is classmate of ”, diikuti object label. |
-| **DR-265 Is Classmate of is in** | Untuk setiap is classmate of links, is classmate of is in bernilai benar jika reasoning yang tertaut pada is classmate of links tersebut tergolong “classmate of is in”. |
-| **DR-266 Is Classmate of Stated Here** | Setiap is classmate of links dianggap “classmate of stated here” jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “classmate of is in” aktif. |
-| **DR-267 Symmetric is on** | Untuk setiap is classmate of links, symmetric is on bernilai benar jika reasoning yang tertaut pada is classmate of links tersebut tergolong “on”. |
-| **DR-268 Is Classmate of Holds Reversed** | Setiap is classmate of links dianggap “classmate of holds reversed” jika semua kondisi berikut terpenuhi: penanda “stated” aktif, penanda “classmate of is in” aktif, penanda “symmetric is on” aktif, dan subject bukan object. |
-| **DR-269 Is Classmate of From is Classmate of Links Reversed Count** | Untuk setiap is classmate of links, is classmate of from is classmate of links reversed count adalah jumlah is classmate of links yang terkait dengan is classmate of links tersebut. |
-| **DR-270 Is Classmate of Holds** | Setiap is classmate of links dianggap “classmate of holds” jika paling sedikit satu dari kondisi berikut terpenuhi: penanda “classmate of stated here” aktif atau is classmate of from is classmate of links reversed count lebih dari 0. |
-| **DR-271 Is Classmate of is Concluded** | Setiap is classmate of links dianggap “classmate of is concluded” jika semua kondisi berikut terpenuhi: penanda “classmate of holds” aktif dan penanda “stated” tidak aktif. |
-| **DR-272 Subject Label** | Untuk setiap is classmate of links, subject label adalah name dari subject yang tertaut pada is classmate of links tersebut. |
-| **DR-273 Object Label** | Untuk setiap is classmate of links, object label adalah name dari object yang tertaut pada is classmate of links tersebut. |
-| **DR-274 Is Classmate of is Stated and in** | Setiap is classmate of links dianggap “classmate of is stated and in” jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “classmate of is in” aktif. |
-| **DR-275 Conclusion Count** | Untuk setiap is classmate of links, conclusion count ditentukan menurut urutan prioritas berikut:<br>1. 1, jika penanda “classmate of is concluded” aktif;<br>2. dalam semua kasus lainnya, 0. |
-| **DR-276 Stated Count** | Untuk setiap is classmate of links, stated count ditentukan menurut urutan prioritas berikut:<br>1. 1, jika penanda “classmate of is stated and in” aktif;<br>2. dalam semua kasus lainnya, 0. |
-| **DR-277 Name** | Untuk setiap plays at link, name dihitung sebagai subject label, diikuti “ plays at ”, diikuti object label. |
-| **DR-278 Plays At is in** | Untuk setiap plays at link, plays at is in bernilai benar jika reasoning yang tertaut pada plays at link tersebut tergolong “in”. |
-| **DR-279 Plays At Holds** | Setiap plays at link dianggap memenuhi kondisi “plays at holds” jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “plays at is in” aktif. |
-| **DR-280 Plays At is Concluded** | Setiap plays at link dianggap memenuhi kondisi “plays at is concluded” jika semua kondisi berikut terpenuhi: penanda “plays at holds” aktif dan penanda “stated” tidak aktif. |
-| **DR-281 Subject Label** | Untuk setiap plays at link, subject label adalah name dari subject yang tertaut pada plays at link tersebut. |
-| **DR-282 Object Label** | Untuk setiap plays at link, object label adalah name dari object yang tertaut pada plays at link tersebut. |
-| **DR-283 Plays At is Stated and in** | Setiap plays at link dianggap memenuhi kondisi “plays at is stated and in” jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “plays at is in” aktif. |
-| **DR-284 Conclusion Count** | Untuk setiap plays at link, conclusion count ditentukan menurut urutan prioritas berikut:<br>1. 1, jika penanda “plays at is concluded” aktif;<br>2. dalam semua kasus lainnya, 0. |
-| **DR-285 Stated Count** | Untuk setiap plays at link, stated count ditentukan menurut urutan prioritas berikut:<br>1. 1, jika penanda “plays at is stated and in” aktif;<br>2. dalam semua kasus lainnya, 0. |
-| **DR-286 Name** | Untuk setiap teaches link, name dihitung sebagai subject label, diikuti “ teaches ”, diikuti object label. |
-| **DR-287 Teaches is in** | Untuk setiap teaches link, teaches is in bernilai benar jika reasoning yang tertaut pada teaches link tersebut tergolong “in”. |
-| **DR-288 Teaches Holds** | Setiap teaches link dianggap memenuhi kondisi “teaches holds” jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “teaches is in” aktif. |
-| **DR-289 Teaches is Concluded** | Setiap teaches link dianggap memenuhi kondisi “teaches is concluded” jika semua kondisi berikut terpenuhi: penanda “teaches holds” aktif dan penanda “stated” tidak aktif. |
-| **DR-290 Subject Label** | Untuk setiap teaches link, subject label adalah name dari subject yang tertaut pada teaches link tersebut. |
-| **DR-291 Object Label** | Untuk setiap teaches link, object label adalah name dari object yang tertaut pada teaches link tersebut. |
-| **DR-292 Teaches is Stated and in** | Setiap teaches link dianggap memenuhi kondisi “teaches is stated and in” jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “teaches is in” aktif. |
-| **DR-293 Conclusion Count** | Untuk setiap teaches link, conclusion count ditentukan menurut urutan prioritas berikut:<br>1. 1, jika penanda “teaches is concluded” aktif;<br>2. dalam semua kasus lainnya, 0. |
-| **DR-294 Stated Count** | Untuk setiap teaches link, stated count ditentukan menurut urutan prioritas berikut:<br>1. 1, jika penanda “teaches is stated and in” aktif;<br>2. dalam semua kasus lainnya, 0. |
-| **DR-295 World Now** | Untuk setiap reasoning, world now dihitung sebagai jumlah detik dari clock set at hingga tanggal dan waktu saat ini dikali clock speed dibulatkan hingga 0 angka di belakang koma detik setelah clock instant jika semua kondisi berikut terpenuhi: penanda “clock is running” aktif dan clock set at memiliki nilai, dan dalam semua kasus lainnya clock instant jika clock instant memiliki nilai, dan dalam semua kasus lainnya nilai kosong. ⚠︎ mekanis <!-- rulespeak:reword --> |
-| **DR-296 Attends Links Conclusion Count** | Untuk setiap reasoning, attends links conclusion count adalah nilai total conclusion count pada seluruh attends links yang terkait dengan reasoning tersebut. |
-| **DR-297 Attends Links Stated Count** | Untuk setiap reasoning, attends links stated count adalah nilai total stated count pada seluruh attends links yang terkait dengan reasoning tersebut. |
-| **DR-298 Has Home Links Conclusion Count** | Untuk setiap reasoning, has home links conclusion count adalah nilai total conclusion count pada seluruh has home links yang terkait dengan reasoning tersebut. |
-| **DR-299 Has Home Links Stated Count** | Untuk setiap reasoning, has home links stated count adalah nilai total stated count pada seluruh has home links yang terkait dengan reasoning tersebut. |
-| **DR-300 Home With Links Conclusion Count** | Untuk setiap reasoning, home with links conclusion count adalah nilai total conclusion count pada seluruh home with links yang terkait dengan reasoning tersebut. |
-| **DR-301 Home With Links Stated Count** | Untuk setiap reasoning, home with links stated count adalah nilai total stated count pada seluruh home with links yang terkait dengan reasoning tersebut. |
-| **DR-302 Individuals Conclusion Count** | Untuk setiap reasoning, individuals conclusion count adalah nilai total conclusion count pada seluruh individuals yang terkait dengan reasoning tersebut. |
-| **DR-303 Individuals Contradiction Count** | Untuk setiap reasoning, individuals contradiction count adalah nilai total contradiction count pada seluruh individuals yang terkait dengan reasoning tersebut. |
-| **DR-304 Individuals Stated Count** | Untuk setiap reasoning, individuals stated count adalah nilai total stated count pada seluruh individuals yang terkait dengan reasoning tersebut. |
-| **DR-305 Is Ancestor of Links Conclusion Count** | Untuk setiap reasoning, is ancestor of links conclusion count adalah nilai total conclusion count pada seluruh is ancestor of links yang terkait dengan reasoning tersebut. |
-| **DR-306 Is Ancestor of Links Stated Count** | Untuk setiap reasoning, is ancestor of links stated count adalah nilai total stated count pada seluruh is ancestor of links yang terkait dengan reasoning tersebut. |
-| **DR-307 Is Classmate of Links Conclusion Count** | Untuk setiap reasoning, is classmate of links conclusion count adalah nilai total conclusion count pada seluruh is classmate of links yang terkait dengan reasoning tersebut. |
-| **DR-308 Is Classmate of Links Stated Count** | Untuk setiap reasoning, is classmate of links stated count adalah nilai total stated count pada seluruh is classmate of links yang terkait dengan reasoning tersebut. |
-| **DR-309 Is Friend of Links Conclusion Count** | Untuk setiap reasoning, is friend of links conclusion count adalah nilai total conclusion count pada seluruh is friend of links yang terkait dengan reasoning tersebut. |
-| **DR-310 Is Friend of Links Stated Count** | Untuk setiap reasoning, is friend of links stated count adalah nilai total stated count pada seluruh is friend of links yang terkait dengan reasoning tersebut. |
-| **DR-311 Is Grandparent of Links Conclusion Count** | Untuk setiap reasoning, is grandparent of links conclusion count adalah nilai total conclusion count pada seluruh is grandparent of links yang terkait dengan reasoning tersebut. |
-| **DR-312 Is Grandparent of Links Stated Count** | Untuk setiap reasoning, is grandparent of links stated count adalah nilai total stated count pada seluruh is grandparent of links yang terkait dengan reasoning tersebut. |
-| **DR-313 Is Parent of Links Conclusion Count** | Untuk setiap reasoning, is parent of links conclusion count adalah nilai total conclusion count pada seluruh is parent of links yang terkait dengan reasoning tersebut. |
-| **DR-314 Is Parent of Links Contradiction Count** | Untuk setiap reasoning, is parent of links contradiction count adalah nilai total contradiction count pada seluruh is parent of links yang terkait dengan reasoning tersebut. |
-| **DR-315 Is Parent of Links Stated Count** | Untuk setiap reasoning, is parent of links stated count adalah nilai total stated count pada seluruh is parent of links yang terkait dengan reasoning tersebut. |
-| **DR-316 Is Sibling of Links Conclusion Count** | Untuk setiap reasoning, is sibling of links conclusion count adalah nilai total conclusion count pada seluruh is sibling of links yang terkait dengan reasoning tersebut. |
-| **DR-317 Is Sibling of Links Stated Count** | Untuk setiap reasoning, is sibling of links stated count adalah nilai total stated count pada seluruh is sibling of links yang terkait dengan reasoning tersebut. |
-| **DR-318 Is Spouse of Links Conclusion Count** | Untuk setiap reasoning, is spouse of links conclusion count adalah nilai total conclusion count pada seluruh is spouse of links yang terkait dengan reasoning tersebut. |
-| **DR-319 Is Spouse of Links Stated Count** | Untuk setiap reasoning, is spouse of links stated count adalah nilai total stated count pada seluruh is spouse of links yang terkait dengan reasoning tersebut. |
-| **DR-320 Lives At Links Conclusion Count** | Untuk setiap reasoning, lives at links conclusion count adalah nilai total conclusion count pada seluruh lives at links yang terkait dengan reasoning tersebut. |
-| **DR-321 Lives At Links Stated Count** | Untuk setiap reasoning, lives at links stated count adalah nilai total stated count pada seluruh lives at links yang terkait dengan reasoning tersebut. |
-| **DR-322 Parent Home Links Conclusion Count** | Untuk setiap reasoning, parent home links conclusion count adalah nilai total conclusion count pada seluruh parent home links yang terkait dengan reasoning tersebut. |
-| **DR-323 Parent Home Links Stated Count** | Untuk setiap reasoning, parent home links stated count adalah nilai total stated count pada seluruh parent home links yang terkait dengan reasoning tersebut. |
-| **DR-324 Plays At Links Conclusion Count** | Untuk setiap reasoning, plays at links conclusion count adalah nilai total conclusion count pada seluruh plays at links yang terkait dengan reasoning tersebut. |
-| **DR-325 Plays At Links Stated Count** | Untuk setiap reasoning, plays at links stated count adalah nilai total stated count pada seluruh plays at links yang terkait dengan reasoning tersebut. |
-| **DR-326 Spouse Home Links Conclusion Count** | Untuk setiap reasoning, spouse home links conclusion count adalah nilai total conclusion count pada seluruh spouse home links yang terkait dengan reasoning tersebut. |
-| **DR-327 Spouse Home Links Stated Count** | Untuk setiap reasoning, spouse home links stated count adalah nilai total stated count pada seluruh spouse home links yang terkait dengan reasoning tersebut. |
-| **DR-328 Teaches At Links Conclusion Count** | Untuk setiap reasoning, teaches at links conclusion count adalah nilai total conclusion count pada seluruh teaches at links yang terkait dengan reasoning tersebut. |
-| **DR-329 Teaches At Links Stated Count** | Untuk setiap reasoning, teaches at links stated count adalah nilai total stated count pada seluruh teaches at links yang terkait dengan reasoning tersebut. |
-| **DR-330 Teaches Links Conclusion Count** | Untuk setiap reasoning, teaches links conclusion count adalah nilai total conclusion count pada seluruh teaches links yang terkait dengan reasoning tersebut. |
-| **DR-331 Teaches Links Stated Count** | Untuk setiap reasoning, teaches links stated count adalah nilai total stated count pada seluruh teaches links yang terkait dengan reasoning tersebut. |
-| **DR-332 Bandstand Member Count** | Untuk setiap reasoning, bandstand member count adalah jumlah individuals dari reasoning tersebut yang tergolong “bandstand”. |
-| **DR-333 Big School Member Count** | Untuk setiap reasoning, big school member count adalah jumlah individuals dari reasoning tersebut yang tergolong “big school”. |
-| **DR-334 Big School Student Member Count** | Untuk setiap reasoning, big school student member count adalah jumlah individuals dari reasoning tersebut yang tergolong “big school student”. |
-| **DR-335 Building Member Count** | Untuk setiap reasoning, building member count adalah jumlah individuals dari reasoning tersebut yang tergolong “building”. |
-| **DR-336 Child At Home Member Count** | Untuk setiap reasoning, child at home member count adalah jumlah individuals dari reasoning tersebut yang tergolong “child at home”. |
-| **DR-337 Empty Building Member Count** | Untuk setiap reasoning, empty building member count adalah jumlah individuals dari reasoning tersebut yang tergolong “empty building”. |
-| **DR-338 Has No Home Stated Member Count** | Untuk setiap reasoning, has no home stated member count adalah jumlah individuals dari reasoning tersebut yang tergolong “has no home stated”. |
-| **DR-339 House Member Count** | Untuk setiap reasoning, house member count adalah jumlah individuals dari reasoning tersebut yang tergolong “house”. |
-| **DR-340 Juggles Member Count** | Untuk setiap reasoning, juggles member count adalah jumlah individuals dari reasoning tersebut yang tergolong “juggles”. |
-| **DR-341 Not a Parent Member Count** | Untuk setiap reasoning, not a parent member count adalah jumlah individuals dari reasoning tersebut yang tergolong “not a parent”. |
-| **DR-342 Person Member Count** | Untuk setiap reasoning, person member count adalah jumlah individuals dari reasoning tersebut yang tergolong “person”. |
-| **DR-343 School Member Count** | Untuk setiap reasoning, school member count adalah jumlah individuals dari reasoning tersebut yang tergolong “school”. |
-| **DR-344 Student Member Count** | Untuk setiap reasoning, student member count adalah jumlah individuals dari reasoning tersebut yang tergolong “student”. |
-| **DR-345 Teacher Member Count** | Untuk setiap reasoning, teacher member count adalah jumlah individuals dari reasoning tersebut yang tergolong “teacher”. |
-| **DR-346 Count of Stated Facts** | Untuk setiap reasoning, count of stated facts dihitung sebagai attends links stated count ditambah has home links stated count ditambah home with links stated count ditambah individuals stated count ditambah is ancestor of links stated count ditambah is classmate of links stated count ditambah is friend of links stated count ditambah is grandparent of links stated count ditambah is parent of links stated count ditambah is sibling of links stated count ditambah is spouse of links stated count ditambah lives at links stated count ditambah parent home links stated count ditambah plays at links stated count ditambah spouse home links stated count ditambah teaches at links stated count ditambah teaches links stated count. |
-| **DR-347 Count of Conclusions** | Untuk setiap reasoning, count of conclusions dihitung sebagai attends links conclusion count ditambah has home links conclusion count ditambah home with links conclusion count ditambah individuals conclusion count ditambah is ancestor of links conclusion count ditambah is classmate of links conclusion count ditambah is friend of links conclusion count ditambah is grandparent of links conclusion count ditambah is parent of links conclusion count ditambah is sibling of links conclusion count ditambah is spouse of links conclusion count ditambah lives at links conclusion count ditambah parent home links conclusion count ditambah plays at links conclusion count ditambah spouse home links conclusion count ditambah teaches at links conclusion count ditambah teaches links conclusion count. |
-| **DR-348 Count of Contradictions** | Untuk setiap reasoning, count of contradictions dihitung sebagai individuals contradiction count ditambah is parent of links contradiction count. |
-| **DR-349 Count of Violations** | Untuk setiap reasoning, count of violations dihitung sebagai 0. |
-| **DR-350 Is Consistent** | Setiap reasoning dianggap “consistent” jika semua kondisi berikut terpenuhi: count of contradictions adalah 0 dan count of violations adalah 0. |
-| **DR-351 Name** | Untuk setiap spouse home path, name dihitung sebagai path start label, diikuti “ makes their home with their spouse ”, diikuti path end label. |
-| **DR-352 Path Start** | Untuk setiap spouse home path, path start adalah subject dari upper yang tertaut pada spouse home path tersebut. |
-| **DR-353 Path End** | Untuk setiap spouse home path, path end adalah object dari upper yang tertaut pada spouse home path tersebut. |
-| **DR-354 Upper Holds** | Untuk setiap spouse home path, upper holds bernilai benar jika upper yang tertaut pada spouse home path tersebut tergolong “spouse of holds”. |
-| **DR-355 Meets** | Setiap spouse home path dianggap memenuhi kondisi “meets” jika path start bukan path end. |
-| **DR-356 Chain is on** | Untuk setiap spouse home path, chain is on bernilai benar jika reasoning yang tertaut pada spouse home path tersebut tergolong “on”. |
-| **DR-357 Start is Has No Home Stated** | Untuk setiap spouse home path, start is has no home stated bernilai benar jika path start yang tertaut pada spouse home path tersebut tergolong “has no home stated”. |
-| **DR-358 Holds** | Setiap spouse home path dianggap memenuhi kondisi “holds” jika semua kondisi berikut terpenuhi: penanda “meets” aktif, penanda “chain is on” aktif, penanda “upper holds” aktif, dan penanda “start is has no home stated” aktif. |
-| **DR-359 Spouse Home is in** | Untuk setiap spouse home path, spouse home is in bernilai benar jika reasoning yang tertaut pada spouse home path tersebut tergolong “in”. |
-| **DR-360 Spouse Home Holds** | Setiap spouse home path ditandai sebagai “spouse home holds” jika semua kondisi berikut terpenuhi: penanda “holds” aktif dan penanda “spouse home is in” aktif. |
-| **DR-361 Home With is in** | Untuk setiap spouse home path, home with is in bernilai benar jika reasoning yang tertaut pada spouse home path tersebut tergolong “in”. |
-| **DR-362 Subproperty is on** | Untuk setiap spouse home path, subproperty is on bernilai benar jika reasoning yang tertaut pada spouse home path tersebut tergolong “on”. |
-| **DR-363 Home With Holds** | Setiap spouse home path ditandai sebagai “home with holds” jika semua kondisi berikut terpenuhi: penanda “holds” aktif, penanda “home with is in” aktif, penanda “spouse home is in” aktif, penanda “subproperty is on” aktif, dan path start bukan path end. |
-| **DR-364 Path Start Label** | Untuk setiap spouse home path, path start label adalah subject label dari upper yang tertaut pada spouse home path tersebut. |
-| **DR-365 Path End Label** | Untuk setiap spouse home path, path end label adalah object label dari upper yang tertaut pada spouse home path tersebut. |
-| **DR-366 Name** | Untuk setiap parent home path, name dihitung sebagai path start label, diikuti “ makes their home with their parent ”, diikuti path end label. |
-| **DR-367 Path Start** | Untuk setiap parent home path, path start adalah object dari upper yang tertaut pada parent home path tersebut. |
-| **DR-368 Path End** | Untuk setiap parent home path, path end adalah subject dari upper yang tertaut pada parent home path tersebut. |
-| **DR-369 Upper Holds** | Untuk setiap parent home path, upper holds bernilai benar jika upper yang tertaut pada parent home path tersebut tergolong “child of holds reversed”. |
-| **DR-370 Meets** | Setiap parent home path dianggap memenuhi kondisi “meets” jika path start bukan path end. |
-| **DR-371 Chain is on** | Untuk setiap parent home path, chain is on bernilai benar jika reasoning yang tertaut pada parent home path tersebut tergolong “on”. |
-| **DR-372 Start is Child At Home** | Untuk setiap parent home path, start is child at home bernilai benar jika path start yang tertaut pada parent home path tersebut tergolong “child at home”. |
-| **DR-373 Holds** | Setiap parent home path dianggap memenuhi kondisi “holds” jika semua kondisi berikut terpenuhi: penanda “meets” aktif, penanda “chain is on” aktif, penanda “upper holds” aktif, dan penanda “start is child at home” aktif. |
-| **DR-374 Parent Home is in** | Untuk setiap parent home path, parent home is in bernilai benar jika reasoning yang tertaut pada parent home path tersebut tergolong “in”. |
-| **DR-375 Parent Home Holds** | Setiap parent home path ditandai sebagai “parent home holds” jika semua kondisi berikut terpenuhi: penanda “holds” aktif dan penanda “parent home is in” aktif. |
-| **DR-376 Home With is in** | Untuk setiap parent home path, home with is in bernilai benar jika reasoning yang tertaut pada parent home path tersebut tergolong “in”. |
-| **DR-377 Subproperty is on** | Untuk setiap parent home path, subproperty is on bernilai benar jika reasoning yang tertaut pada parent home path tersebut tergolong “on”. |
-| **DR-378 Home With Holds** | Setiap parent home path ditandai sebagai “home with holds” jika semua kondisi berikut terpenuhi: penanda “holds” aktif, penanda “home with is in” aktif, penanda “parent home is in” aktif, penanda “subproperty is on” aktif, dan path start bukan path end. |
-| **DR-379 Path Start Label** | Untuk setiap parent home path, path start label adalah object label dari upper yang tertaut pada parent home path tersebut. |
-| **DR-380 Path End Label** | Untuk setiap parent home path, path end label adalah subject label dari upper yang tertaut pada parent home path tersebut. |
-| **DR-381 Name** | Untuk setiap is grandparent of paths, name dihitung sebagai path start label, diikuti “ is grandparent of ”, diikuti path end label, diikuti “ through ”, diikuti middle label. |
-| **DR-382 Path Start** | Untuk setiap is grandparent of paths, path start adalah subject dari upper yang tertaut pada is grandparent of paths tersebut. |
-| **DR-383 Middle** | Untuk setiap is grandparent of paths, middle adalah object dari upper yang tertaut pada is grandparent of paths tersebut. |
-| **DR-384 Lower Start** | Untuk setiap is grandparent of paths, lower start adalah subject dari lower yang tertaut pada is grandparent of paths tersebut. |
-| **DR-385 Path End** | Untuk setiap is grandparent of paths, path end adalah object dari lower yang tertaut pada is grandparent of paths tersebut. |
-| **DR-386 Upper Holds** | Untuk setiap is grandparent of paths, upper holds bernilai benar jika upper yang tertaut pada is grandparent of paths tersebut tergolong “parent of holds”. |
-| **DR-387 Lower Holds** | Untuk setiap is grandparent of paths, lower holds bernilai benar jika lower yang tertaut pada is grandparent of paths tersebut tergolong “parent of holds”. |
-| **DR-388 Meets** | Setiap is grandparent of paths dianggap memenuhi kondisi “meets” jika semua kondisi berikut terpenuhi: middle adalah lower start dan path start bukan path end. |
-| **DR-389 Chain is on** | Untuk setiap is grandparent of paths, chain is on bernilai benar jika reasoning yang tertaut pada is grandparent of paths tersebut tergolong “on”. |
-| **DR-390 Holds** | Setiap is grandparent of paths dianggap memenuhi kondisi “holds” jika semua kondisi berikut terpenuhi: penanda “meets” aktif, penanda “chain is on” aktif, penanda “upper holds” aktif, dan penanda “lower holds” aktif. |
-| **DR-391 Is Grandparent of is in** | Untuk setiap is grandparent of paths, is grandparent of is in bernilai benar jika reasoning yang tertaut pada is grandparent of paths tersebut tergolong “grandparent of is in”. |
-| **DR-392 Is Grandparent of Holds** | Setiap is grandparent of paths dianggap “grandparent of holds” jika semua kondisi berikut terpenuhi: penanda “holds” aktif dan penanda “grandparent of is in” aktif. |
-| **DR-393 Path Start Label** | Untuk setiap is grandparent of paths, path start label adalah subject label dari upper yang tertaut pada is grandparent of paths tersebut. |
-| **DR-394 Middle Label** | Untuk setiap is grandparent of paths, middle label adalah object label dari upper yang tertaut pada is grandparent of paths tersebut. |
-| **DR-395 Path End Label** | Untuk setiap is grandparent of paths, path end label adalah object label dari lower yang tertaut pada is grandparent of paths tersebut. |
-| **DR-396 Name** | Untuk setiap lives at path, name dihitung sebagai path start label, diikuti “ lives at ”, diikuti path end label, diikuti “ through ”, diikuti middle label. |
-| **DR-397 Path Start** | Untuk setiap lives at path, path start adalah subject dari upper yang tertaut pada lives at path tersebut. |
-| **DR-398 Middle** | Untuk setiap lives at path, middle adalah object dari upper yang tertaut pada lives at path tersebut. |
-| **DR-399 Lower Start** | Untuk setiap lives at path, lower start adalah subject dari lower yang tertaut pada lives at path tersebut. |
-| **DR-400 Path End** | Untuk setiap lives at path, path end adalah object dari lower yang tertaut pada lives at path tersebut. |
-| **DR-401 Upper Holds** | Untuk setiap lives at path, upper holds bernilai benar jika upper yang tertaut pada lives at path tersebut tergolong “home with holds”. |
-| **DR-402 Lower Holds** | Untuk setiap lives at path, lower holds bernilai benar jika lower yang tertaut pada lives at path tersebut memiliki “home holds”. |
-| **DR-403 Meets** | Setiap lives at path dianggap memenuhi kondisi “meets” jika semua kondisi berikut terpenuhi: middle adalah lower start dan path start bukan path end. |
-| **DR-404 Chain is on** | Untuk setiap lives at path, chain is on bernilai benar jika reasoning yang tertaut pada lives at path tersebut tergolong “on”. |
-| **DR-405 Holds** | Setiap lives at path dianggap memenuhi kondisi “holds” jika semua kondisi berikut terpenuhi: penanda “meets” aktif, penanda “chain is on” aktif, penanda “upper holds” aktif, dan penanda “lower holds” aktif. |
-| **DR-406 Lives At is in** | Untuk setiap lives at path, lives at is in bernilai benar jika reasoning yang tertaut pada lives at path tersebut tergolong “in”. |
-| **DR-407 Lives At Holds** | Setiap lives at path dianggap memenuhi kondisi “lives at holds” jika semua kondisi berikut terpenuhi: penanda “holds” aktif dan penanda “lives at is in” aktif. |
-| **DR-408 Path Start Label** | Untuk setiap lives at path, path start label adalah subject label dari upper yang tertaut pada lives at path tersebut. |
-| **DR-409 Middle Label** | Untuk setiap lives at path, middle label adalah object label dari upper yang tertaut pada lives at path tersebut. |
-| **DR-410 Path End Label** | Untuk setiap lives at path, path end label adalah object label dari lower yang tertaut pada lives at path tersebut. |
-| **DR-411 Name** | Untuk setiap teaches at path, name dihitung sebagai path start label, diikuti “ teaches at ”, diikuti path end label, diikuti “ through ”, diikuti middle label. |
-| **DR-412 Path Start** | Untuk setiap teaches at path, path start adalah subject dari upper yang tertaut pada teaches at path tersebut. |
-| **DR-413 Middle** | Untuk setiap teaches at path, middle adalah object dari upper yang tertaut pada teaches at path tersebut. |
-| **DR-414 Lower Start** | Untuk setiap teaches at path, lower start adalah subject dari lower yang tertaut pada teaches at path tersebut. |
-| **DR-415 Path End** | Untuk setiap teaches at path, path end adalah object dari lower yang tertaut pada teaches at path tersebut. |
-| **DR-416 Upper Holds** | Untuk setiap teaches at path, upper holds bernilai benar jika upper yang tertaut pada teaches at path tersebut memenuhi kondisi “teaches holds”. |
-| **DR-417 Lower Holds** | Untuk setiap teaches at path, lower holds bernilai benar jika lower yang tertaut pada teaches at path tersebut memenuhi kondisi “attends holds”. |
-| **DR-418 Meets** | Setiap teaches at path dianggap memenuhi kondisi “meets” jika semua kondisi berikut terpenuhi: middle adalah lower start dan path start bukan path end. |
-| **DR-419 Chain is on** | Untuk setiap teaches at path, chain is on bernilai benar jika reasoning yang tertaut pada teaches at path tersebut tergolong “on”. |
-| **DR-420 Holds** | Setiap teaches at path dianggap memenuhi kondisi “holds” jika semua kondisi berikut terpenuhi: penanda “meets” aktif, penanda “chain is on” aktif, penanda “upper holds” aktif, dan penanda “lower holds” aktif. |
-| **DR-421 Teaches At is in** | Untuk setiap teaches at path, teaches at is in bernilai benar jika reasoning yang tertaut pada teaches at path tersebut tergolong “in”. |
-| **DR-422 Teaches At Holds** | Setiap teaches at path dianggap memenuhi kondisi “teaches at holds” jika semua kondisi berikut terpenuhi: penanda “holds” aktif dan penanda “teaches at is in” aktif. |
-| **DR-423 Path Start Label** | Untuk setiap teaches at path, path start label adalah subject label dari upper yang tertaut pada teaches at path tersebut. |
-| **DR-424 Middle Label** | Untuk setiap teaches at path, middle label adalah object label dari upper yang tertaut pada teaches at path tersebut. |
-| **DR-425 Path End Label** | Untuk setiap teaches at path, path end label adalah object label dari lower yang tertaut pada teaches at path tersebut. |
+| **DR-57 Keeps House At As Object Count** | Untuk setiap individual, keeps house at as object count adalah jumlah keeps house at links dari individual tersebut yang memenuhi kondisi “keeps house at holds”. |
+| **DR-58 Lives At As Object Count** | Untuk setiap individual, lives at as object count adalah jumlah lives at links dari individual tersebut yang memenuhi kondisi “lives at holds”. |
+| **DR-59 Parent Home As Object Count** | Untuk setiap individual, parent home as object count adalah jumlah parent home links dari individual tersebut yang tergolong “parent home holds”. |
+| **DR-60 Spouse Home As Object Count** | Untuk setiap individual, spouse home as object count adalah jumlah spouse home links dari individual tersebut yang tergolong “spouse home holds”. |
+| **DR-61 Is House by Domain** | Setiap individual dianggap “house by domain” jika semua kondisi berikut terpenuhi: penanda “domain range is on” aktif dan paling sedikit satu dari kondisi berikut terpenuhi: has home as object count lebih dari 0, keeps house at as object count lebih dari 0, lives at as object count lebih dari 0, parent home as object count lebih dari 0, spouse home as object count lebih dari 0, house number memiliki nilai, atau on street memiliki nilai. |
+| **DR-62 House Class is in** | Untuk setiap individual, house class is in bernilai benar jika reasoning yang tertaut pada individual tersebut tergolong “in”. |
+| **DR-63 Is House** | Setiap individual dianggap “house” jika semua kondisi berikut terpenuhi: penanda “house class is in” aktif dan paling sedikit satu dari kondisi berikut terpenuhi: penanda “stated house” aktif atau penanda “house by domain” aktif. |
+| **DR-64 Juggles Class is in** | Untuk setiap individual, juggles class is in bernilai benar jika reasoning yang tertaut pada individual tersebut tergolong “in”. |
+| **DR-65 Is Juggles** | Setiap individual dianggap “juggles” jika semua kondisi berikut terpenuhi: penanda “juggles class is in” aktif dan semua kondisi berikut terpenuhi: is juggler, diikuti teks kosong memiliki nilai dan is juggler adalah benar. |
+| **DR-66 Teacher Class is in** | Untuk setiap individual, teacher class is in bernilai benar jika reasoning yang tertaut pada individual tersebut tergolong “in”. |
+| **DR-67 Is Teacher** | Setiap individual dianggap “teacher” jika semua kondisi berikut terpenuhi: penanda “teacher class is in” aktif dan penanda “stated teacher” aktif. |
+| **DR-68 Is Bandstand Concluded** | Setiap individual dianggap “bandstand concluded” jika semua kondisi berikut terpenuhi: penanda “bandstand” aktif dan penanda “stated bandstand” tidak aktif. |
+| **DR-69 Is Building Concluded** | Setiap individual dianggap “building concluded” jika semua kondisi berikut terpenuhi: penanda “building” aktif dan penanda “stated building” tidak aktif. |
+| **DR-70 Is Child At Home Concluded** | Setiap individual dianggap “child at home concluded” jika semua kondisi berikut terpenuhi: penanda “child at home” aktif dan penanda “stated child at home” tidak aktif. |
+| **DR-71 Is Has No Home Stated Concluded** | Setiap individual dianggap “has no home stated concluded” jika semua kondisi berikut terpenuhi: penanda “has no home stated” aktif dan penanda “stated has no home stated” tidak aktif. |
+| **DR-72 Is House Concluded** | Setiap individual dianggap “house concluded” jika semua kondisi berikut terpenuhi: penanda “house” aktif dan penanda “stated house” tidak aktif. |
+| **DR-73 Is Person Concluded** | Setiap individual dianggap “person concluded” jika semua kondisi berikut terpenuhi: penanda “person” aktif dan penanda “stated person” tidak aktif. |
+| **DR-74 Is School Concluded** | Setiap individual dianggap “school concluded” jika semua kondisi berikut terpenuhi: penanda “school” aktif dan penanda “stated school” tidak aktif. |
+| **DR-75 Is Student Concluded** | Setiap individual dianggap “student concluded” jika semua kondisi berikut terpenuhi: penanda “student” aktif dan penanda “stated student” tidak aktif. |
+| **DR-76 Is Teacher Concluded** | Setiap individual dianggap “teacher concluded” jika semua kondisi berikut terpenuhi: penanda “teacher” aktif dan penanda “stated teacher” tidak aktif. |
+| **DR-77 Disjoint is on** | Untuk setiap individual, disjoint is on bernilai benar jika reasoning yang tertaut pada individual tersebut tergolong “on”. |
+| **DR-78 Is House and Person** | Setiap individual dianggap “house and person” jika semua kondisi berikut terpenuhi: penanda “disjoint is on” aktif, penanda “house” aktif, dan penanda “person” aktif. |
+| **DR-79 Is Stated Bandstand and in** | Setiap individual dianggap “stated bandstand and in” jika semua kondisi berikut terpenuhi: penanda “stated bandstand” aktif dan penanda “bandstand class is in” aktif. |
+| **DR-80 Is Stated Building and in** | Setiap individual dianggap “stated building and in” jika semua kondisi berikut terpenuhi: penanda “stated building” aktif dan penanda “building class is in” aktif. |
+| **DR-81 Is Stated Child At Home and in** | Setiap individual dianggap “stated child at home and in” jika semua kondisi berikut terpenuhi: penanda “stated child at home” aktif dan penanda “child at home class is in” aktif. |
+| **DR-82 Is Stated Has No Home Stated and in** | Setiap individual dianggap “stated has no home stated and in” jika semua kondisi berikut terpenuhi: penanda “stated has no home stated” aktif dan penanda “no home stated class is in” aktif. |
+| **DR-83 Is Stated House and in** | Setiap individual dianggap “stated house and in” jika semua kondisi berikut terpenuhi: penanda “stated house” aktif dan penanda “house class is in” aktif. |
+| **DR-84 Is Stated Person and in** | Setiap individual dianggap “stated person and in” jika semua kondisi berikut terpenuhi: penanda “stated person” aktif dan penanda “person class is in” aktif. |
+| **DR-85 Is Stated School and in** | Setiap individual dianggap “stated school and in” jika semua kondisi berikut terpenuhi: penanda “stated school” aktif dan penanda “school class is in” aktif. |
+| **DR-86 Is Stated Student and in** | Setiap individual dianggap “stated student and in” jika semua kondisi berikut terpenuhi: penanda “stated student” aktif dan penanda “student class is in” aktif. |
+| **DR-87 Is Stated Teacher and in** | Setiap individual dianggap “stated teacher and in” jika semua kondisi berikut terpenuhi: penanda “stated teacher” aktif dan penanda “teacher class is in” aktif. |
+| **DR-88 Conclusion Count** | Untuk setiap individual, conclusion count dihitung sebagai jumlah kondisi berikut yang terpenuhi: penanda “bandstand concluded” aktif, penanda “big school” aktif, penanda “big school student” aktif, penanda “building concluded” aktif, penanda “child at home concluded” aktif, penanda “empty building” aktif, penanda “has no home stated concluded” aktif, penanda “house concluded” aktif, penanda “juggles” aktif, penanda “not a parent” aktif, penanda “person concluded” aktif, penanda “school concluded” aktif, penanda “student concluded” aktif, dan penanda “teacher concluded” aktif. |
+| **DR-89 Contradiction Count** | Untuk setiap individual, contradiction count ditentukan menurut urutan prioritas berikut:<br>1. 1, jika penanda “house and person” aktif;<br>2. dalam semua kasus lainnya, 0. |
+| **DR-90 Stated Count** | Untuk setiap individual, stated count dihitung sebagai jumlah kondisi berikut yang terpenuhi: penanda “stated bandstand and in” aktif; penanda “stated building and in” aktif; penanda “stated child at home and in” aktif; penanda “stated has no home stated and in” aktif; penanda “stated house and in” aktif; penanda “stated person and in” aktif; penanda “stated school and in” aktif; penanda “stated student and in” aktif; penanda “stated teacher and in” aktif; has favorite color memiliki nilai; has grade level memiliki nilai; has role memiliki nilai; house number memiliki nilai; is juggler, diikuti teks kosong memiliki nilai; dan on street memiliki nilai. |
+| **DR-91 Name** | Untuk setiap is parent of links, name dihitung sebagai subject label, diikuti “ is parent of ”, diikuti object label. |
+| **DR-92 Is Child of is in** | Untuk setiap is parent of links, is child of is in bernilai benar jika reasoning yang tertaut pada is parent of links tersebut tergolong “child of is in”. |
+| **DR-93 Is Parent of is in** | Untuk setiap is parent of links, is parent of is in bernilai benar jika reasoning yang tertaut pada is parent of links tersebut tergolong “parent of is in”. |
+| **DR-94 Inverse is on** | Untuk setiap is parent of links, inverse is on bernilai benar jika reasoning yang tertaut pada is parent of links tersebut tergolong “on”. |
+| **DR-95 Is Child of Holds Reversed** | Setiap is parent of links dianggap “child of holds reversed” jika paling sedikit satu dari kondisi berikut terpenuhi: semua kondisi berikut terpenuhi: penanda “stated” aktif, penanda “child of is in” aktif, penanda “parent of is in” aktif, penanda “inverse is on” aktif, dan subject bukan object atau semua kondisi berikut terpenuhi: penanda “stated as inverse” aktif dan penanda “child of is in” aktif. |
+| **DR-96 Is Parent of Holds** | Setiap is parent of links dianggap “parent of holds” jika paling sedikit satu dari kondisi berikut terpenuhi: semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “parent of is in” aktif atau semua kondisi berikut terpenuhi: penanda “stated as inverse” aktif, penanda “child of is in” aktif, penanda “parent of is in” aktif, penanda “inverse is on” aktif, dan subject bukan object. |
+| **DR-97 Is Ancestor of is in** | Untuk setiap is parent of links, is ancestor of is in bernilai benar jika reasoning yang tertaut pada is parent of links tersebut tergolong “ancestor of is in”. |
+| **DR-98 Subproperty is on** | Untuk setiap is parent of links, subproperty is on bernilai benar jika reasoning yang tertaut pada is parent of links tersebut tergolong “on”. |
+| **DR-99 Is Ancestor of Holds** | Setiap is parent of links dianggap “ancestor of holds” jika paling sedikit satu dari kondisi berikut terpenuhi: semua kondisi berikut terpenuhi: penanda “stated” aktif, penanda “ancestor of is in” aktif, penanda “parent of is in” aktif, penanda “subproperty is on” aktif, dan subject bukan object atau semua kondisi berikut terpenuhi: penanda “stated as inverse” aktif, penanda “ancestor of is in” aktif, penanda “child of is in” aktif, penanda “parent of is in” aktif, penanda “inverse is on” aktif, penanda “subproperty is on” aktif, dan subject bukan object. |
+| **DR-100 Is Child of is Concluded Reversed** | Setiap is parent of links dianggap “child of is concluded reversed” jika semua kondisi berikut terpenuhi: penanda “child of holds reversed” aktif dan penanda “stated as inverse” tidak aktif. |
+| **DR-101 Is Parent of is Concluded** | Setiap is parent of links dianggap “parent of is concluded” jika semua kondisi berikut terpenuhi: penanda “parent of holds” aktif dan penanda “stated” tidak aktif. |
+| **DR-102 Is Parent of Meets is Spouse of Count** | Untuk setiap is parent of links, is parent of meets is spouse of count adalah jumlah is spouse of links yang terkait dengan is parent of links tersebut. |
+| **DR-103 Disjoint is on** | Untuk setiap is parent of links, disjoint is on bernilai benar jika reasoning yang tertaut pada is parent of links tersebut tergolong “on”. |
+| **DR-104 Is Parent of Clashes is Spouse of** | Setiap is parent of links dianggap “parent of clashes is spouse of” jika semua kondisi berikut terpenuhi: penanda “disjoint is on” aktif, penanda “parent of holds” aktif, dan is parent of meets is spouse of count lebih dari 0. |
+| **DR-105 Subject Label** | Untuk setiap is parent of links, subject label adalah name dari subject yang tertaut pada is parent of links tersebut. |
+| **DR-106 Object Label** | Untuk setiap is parent of links, object label adalah name dari object yang tertaut pada is parent of links tersebut. |
+| **DR-107 Is Child of is Stated and in** | Setiap is parent of links dianggap “child of is stated and in” jika semua kondisi berikut terpenuhi: penanda “stated as inverse” aktif dan penanda “child of is in” aktif. |
+| **DR-108 Is Parent of is Stated and in** | Setiap is parent of links dianggap “parent of is stated and in” jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “parent of is in” aktif. |
+| **DR-109 Conclusion Count** | Untuk setiap is parent of links, conclusion count dihitung sebagai jumlah kondisi berikut yang terpenuhi: penanda “child of is concluded reversed” aktif dan penanda “parent of is concluded” aktif. |
+| **DR-110 Contradiction Count** | Untuk setiap is parent of links, contradiction count ditentukan menurut urutan prioritas berikut:<br>1. 1, jika penanda “parent of clashes is spouse of” aktif;<br>2. dalam semua kasus lainnya, 0. |
+| **DR-111 Stated Count** | Untuk setiap is parent of links, stated count dihitung sebagai jumlah kondisi berikut yang terpenuhi: penanda “child of is stated and in” aktif dan penanda “parent of is stated and in” aktif. |
+| **DR-112 Name** | Untuk setiap is friend of links, name dihitung sebagai subject label, diikuti “ is friend of ”, diikuti object label. |
+| **DR-113 Is Friend of is in** | Untuk setiap is friend of links, is friend of is in bernilai benar jika reasoning yang tertaut pada is friend of links tersebut tergolong “friend of is in”. |
+| **DR-114 Is Friend of Stated Here** | Setiap is friend of links dianggap “friend of stated here” jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “friend of is in” aktif. |
+| **DR-115 Symmetric is on** | Untuk setiap is friend of links, symmetric is on bernilai benar jika reasoning yang tertaut pada is friend of links tersebut tergolong “on”. |
+| **DR-116 Is Friend of Holds Reversed** | Setiap is friend of links dianggap “friend of holds reversed” jika semua kondisi berikut terpenuhi: penanda “stated” aktif, penanda “friend of is in” aktif, penanda “symmetric is on” aktif, dan subject bukan object. |
+| **DR-117 Is Friend of From is Friend of Links Reversed Count** | Untuk setiap is friend of links, is friend of from is friend of links reversed count adalah jumlah is friend of links yang terkait dengan is friend of links tersebut. |
+| **DR-118 Is Friend of Holds** | Setiap is friend of links dianggap “friend of holds” jika paling sedikit satu dari kondisi berikut terpenuhi: penanda “friend of stated here” aktif atau is friend of from is friend of links reversed count lebih dari 0. |
+| **DR-119 Is Friend of is Concluded** | Setiap is friend of links dianggap “friend of is concluded” jika semua kondisi berikut terpenuhi: penanda “friend of holds” aktif dan penanda “stated” tidak aktif. |
+| **DR-120 Subject Label** | Untuk setiap is friend of links, subject label adalah name dari subject yang tertaut pada is friend of links tersebut. |
+| **DR-121 Object Label** | Untuk setiap is friend of links, object label adalah name dari object yang tertaut pada is friend of links tersebut. |
+| **DR-122 Is Friend of is Stated and in** | Setiap is friend of links dianggap “friend of is stated and in” jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “friend of is in” aktif. |
+| **DR-123 Conclusion Count** | Untuk setiap is friend of links, conclusion count ditentukan menurut urutan prioritas berikut:<br>1. 1, jika penanda “friend of is concluded” aktif;<br>2. dalam semua kasus lainnya, 0. |
+| **DR-124 Stated Count** | Untuk setiap is friend of links, stated count ditentukan menurut urutan prioritas berikut:<br>1. 1, jika penanda “friend of is stated and in” aktif;<br>2. dalam semua kasus lainnya, 0. |
+| **DR-125 Name** | Untuk setiap has home link, name dihitung sebagai subject label, diikuti “ has home ”, diikuti object label. |
+| **DR-126 Has Home is in** | Untuk setiap has home link, has home is in bernilai benar jika reasoning yang tertaut pada has home link tersebut memiliki “home is in”. |
+| **DR-127 Has Home Holds** | Setiap has home link dianggap memiliki “home holds” jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “home is in” aktif. |
+| **DR-128 Keeps House At is in** | Untuk setiap has home link, keeps house at is in bernilai benar jika reasoning yang tertaut pada has home link tersebut tergolong “in”. |
+| **DR-129 Subproperty is on** | Untuk setiap has home link, subproperty is on bernilai benar jika reasoning yang tertaut pada has home link tersebut tergolong “on”. |
+| **DR-130 Keeps House At Holds** | Setiap has home link dianggap memenuhi kondisi “keeps house at holds” jika semua kondisi berikut terpenuhi: penanda “stated” aktif, penanda “home is in” aktif, penanda “keeps house at is in” aktif, penanda “subproperty is on” aktif, dan subject bukan object. |
+| **DR-131 Lives At is in** | Untuk setiap has home link, lives at is in bernilai benar jika reasoning yang tertaut pada has home link tersebut tergolong “in”. |
+| **DR-132 Lives At Holds** | Setiap has home link dianggap memenuhi kondisi “lives at holds” jika semua kondisi berikut terpenuhi: penanda “stated” aktif, penanda “home is in” aktif, penanda “keeps house at is in” aktif, penanda “lives at is in” aktif, penanda “subproperty is on” aktif, dan subject bukan object. |
+| **DR-133 Has Home is Concluded** | Setiap has home link dianggap memiliki “home is concluded” jika semua kondisi berikut terpenuhi: penanda “home holds” aktif dan penanda “stated” tidak aktif. |
+| **DR-134 Subject Label** | Untuk setiap has home link, subject label adalah name dari subject yang tertaut pada has home link tersebut. |
+| **DR-135 Object Label** | Untuk setiap has home link, object label adalah name dari object yang tertaut pada has home link tersebut. |
+| **DR-136 Has Home is Stated and in** | Setiap has home link dianggap memiliki “home is stated and in” jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “home is in” aktif. |
+| **DR-137 Conclusion Count** | Untuk setiap has home link, conclusion count ditentukan menurut urutan prioritas berikut:<br>1. 1, jika penanda “home is concluded” aktif;<br>2. dalam semua kasus lainnya, 0. |
+| **DR-138 Stated Count** | Untuk setiap has home link, stated count ditentukan menurut urutan prioritas berikut:<br>1. 1, jika penanda “home is stated and in” aktif;<br>2. dalam semua kasus lainnya, 0. |
+| **DR-139 Name** | Untuk setiap is spouse of links, name dihitung sebagai subject label, diikuti “ is spouse of ”, diikuti object label. |
+| **DR-140 Is Spouse of is in** | Untuk setiap is spouse of links, is spouse of is in bernilai benar jika reasoning yang tertaut pada is spouse of links tersebut tergolong “spouse of is in”. |
+| **DR-141 Is Spouse of Stated Here** | Setiap is spouse of links dianggap “spouse of stated here” jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “spouse of is in” aktif. |
+| **DR-142 Symmetric is on** | Untuk setiap is spouse of links, symmetric is on bernilai benar jika reasoning yang tertaut pada is spouse of links tersebut tergolong “on”. |
+| **DR-143 Is Spouse of Holds Reversed** | Setiap is spouse of links dianggap “spouse of holds reversed” jika semua kondisi berikut terpenuhi: penanda “stated” aktif, penanda “spouse of is in” aktif, penanda “symmetric is on” aktif, dan subject bukan object. |
+| **DR-144 Is Spouse of From is Spouse of Links Reversed Count** | Untuk setiap is spouse of links, is spouse of from is spouse of links reversed count adalah jumlah is spouse of links yang terkait dengan is spouse of links tersebut. |
+| **DR-145 Is Spouse of Holds** | Setiap is spouse of links dianggap “spouse of holds” jika paling sedikit satu dari kondisi berikut terpenuhi: penanda “spouse of stated here” aktif atau is spouse of from is spouse of links reversed count lebih dari 0. |
+| **DR-146 Is Spouse of is Concluded** | Setiap is spouse of links dianggap “spouse of is concluded” jika semua kondisi berikut terpenuhi: penanda “spouse of holds” aktif dan penanda “stated” tidak aktif. |
+| **DR-147 Subject Label** | Untuk setiap is spouse of links, subject label adalah name dari subject yang tertaut pada is spouse of links tersebut. |
+| **DR-148 Object Label** | Untuk setiap is spouse of links, object label adalah name dari object yang tertaut pada is spouse of links tersebut. |
+| **DR-149 Is Spouse of is Stated and in** | Setiap is spouse of links dianggap “spouse of is stated and in” jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “spouse of is in” aktif. |
+| **DR-150 Conclusion Count** | Untuk setiap is spouse of links, conclusion count ditentukan menurut urutan prioritas berikut:<br>1. 1, jika penanda “spouse of is concluded” aktif;<br>2. dalam semua kasus lainnya, 0. |
+| **DR-151 Stated Count** | Untuk setiap is spouse of links, stated count ditentukan menurut urutan prioritas berikut:<br>1. 1, jika penanda “spouse of is stated and in” aktif;<br>2. dalam semua kasus lainnya, 0. |
+| **DR-152 Name** | Untuk setiap parent home link, name dihitung sebagai subject label, diikuti “ lives at a parent's home ”, diikuti object label. |
+| **DR-153 Parent Home is in** | Untuk setiap parent home link, parent home is in bernilai benar jika reasoning yang tertaut pada parent home link tersebut tergolong “in”. |
+| **DR-154 Parent Home Stated Here** | Setiap parent home link ditandai sebagai “parent home stated here” jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “parent home is in” aktif. |
+| **DR-155 Parent Home From Parent Home Paths Count** | Untuk setiap parent home link, parent home from parent home paths count adalah jumlah parent home paths yang terkait dengan parent home link tersebut. |
+| **DR-156 Parent Home Holds** | Setiap parent home link ditandai sebagai “parent home holds” jika paling sedikit satu dari kondisi berikut terpenuhi: penanda “parent home stated here” aktif atau parent home from parent home paths count lebih dari 0. |
+| **DR-157 Lives At is in** | Untuk setiap parent home link, lives at is in bernilai benar jika reasoning yang tertaut pada parent home link tersebut tergolong “in”. |
+| **DR-158 Subproperty is on** | Untuk setiap parent home link, subproperty is on bernilai benar jika reasoning yang tertaut pada parent home link tersebut tergolong “on”. |
+| **DR-159 Lives At Holds** | Setiap parent home link dianggap memenuhi kondisi “lives at holds” jika semua kondisi berikut terpenuhi: penanda “stated” aktif, penanda “lives at is in” aktif, penanda “parent home is in” aktif, penanda “subproperty is on” aktif, dan subject bukan object. |
+| **DR-160 Parent Home is Concluded** | Setiap parent home link ditandai sebagai “parent home is concluded” jika semua kondisi berikut terpenuhi: penanda “parent home holds” aktif dan penanda “stated” tidak aktif. |
+| **DR-161 Subject Label** | Untuk setiap parent home link, subject label adalah name dari subject yang tertaut pada parent home link tersebut. |
+| **DR-162 Object Label** | Untuk setiap parent home link, object label adalah name dari object yang tertaut pada parent home link tersebut. |
+| **DR-163 Parent Home is Stated and in** | Setiap parent home link ditandai sebagai “parent home is stated and in” jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “parent home is in” aktif. |
+| **DR-164 Conclusion Count** | Untuk setiap parent home link, conclusion count ditentukan menurut urutan prioritas berikut:<br>1. 1, jika penanda “parent home is concluded” aktif;<br>2. dalam semua kasus lainnya, 0. |
+| **DR-165 Stated Count** | Untuk setiap parent home link, stated count ditentukan menurut urutan prioritas berikut:<br>1. 1, jika penanda “parent home is stated and in” aktif;<br>2. dalam semua kasus lainnya, 0. |
+| **DR-166 Name** | Untuk setiap spouse home link, name dihitung sebagai subject label, diikuti “ lives at their spouse's home ”, diikuti object label. |
+| **DR-167 Spouse Home is in** | Untuk setiap spouse home link, spouse home is in bernilai benar jika reasoning yang tertaut pada spouse home link tersebut tergolong “in”. |
+| **DR-168 Spouse Home Stated Here** | Setiap spouse home link ditandai sebagai “spouse home stated here” jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “spouse home is in” aktif. |
+| **DR-169 Spouse Home From Spouse Home Paths Count** | Untuk setiap spouse home link, spouse home from spouse home paths count adalah jumlah spouse home paths yang terkait dengan spouse home link tersebut. |
+| **DR-170 Spouse Home Holds** | Setiap spouse home link ditandai sebagai “spouse home holds” jika paling sedikit satu dari kondisi berikut terpenuhi: penanda “spouse home stated here” aktif atau spouse home from spouse home paths count lebih dari 0. |
+| **DR-171 Keeps House At is in** | Untuk setiap spouse home link, keeps house at is in bernilai benar jika reasoning yang tertaut pada spouse home link tersebut tergolong “in”. |
+| **DR-172 Subproperty is on** | Untuk setiap spouse home link, subproperty is on bernilai benar jika reasoning yang tertaut pada spouse home link tersebut tergolong “on”. |
+| **DR-173 Keeps House At Holds** | Setiap spouse home link dianggap memenuhi kondisi “keeps house at holds” jika semua kondisi berikut terpenuhi: penanda “stated” aktif, penanda “keeps house at is in” aktif, penanda “spouse home is in” aktif, penanda “subproperty is on” aktif, dan subject bukan object. |
+| **DR-174 Lives At is in** | Untuk setiap spouse home link, lives at is in bernilai benar jika reasoning yang tertaut pada spouse home link tersebut tergolong “in”. |
+| **DR-175 Lives At Holds** | Setiap spouse home link dianggap memenuhi kondisi “lives at holds” jika semua kondisi berikut terpenuhi: penanda “stated” aktif, penanda “keeps house at is in” aktif, penanda “lives at is in” aktif, penanda “spouse home is in” aktif, penanda “subproperty is on” aktif, dan subject bukan object. |
+| **DR-176 Spouse Home is Concluded** | Setiap spouse home link ditandai sebagai “spouse home is concluded” jika semua kondisi berikut terpenuhi: penanda “spouse home holds” aktif dan penanda “stated” tidak aktif. |
+| **DR-177 Subject Label** | Untuk setiap spouse home link, subject label adalah name dari subject yang tertaut pada spouse home link tersebut. |
+| **DR-178 Object Label** | Untuk setiap spouse home link, object label adalah name dari object yang tertaut pada spouse home link tersebut. |
+| **DR-179 Spouse Home is Stated and in** | Setiap spouse home link ditandai sebagai “spouse home is stated and in” jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “spouse home is in” aktif. |
+| **DR-180 Conclusion Count** | Untuk setiap spouse home link, conclusion count ditentukan menurut urutan prioritas berikut:<br>1. 1, jika penanda “spouse home is concluded” aktif;<br>2. dalam semua kasus lainnya, 0. |
+| **DR-181 Stated Count** | Untuk setiap spouse home link, stated count ditentukan menurut urutan prioritas berikut:<br>1. 1, jika penanda “spouse home is stated and in” aktif;<br>2. dalam semua kasus lainnya, 0. |
+| **DR-182 Name** | Untuk setiap attends link, name dihitung sebagai subject label, diikuti “ attends ”, diikuti object label. |
+| **DR-183 Attends is in** | Untuk setiap attends link, attends is in bernilai benar jika reasoning yang tertaut pada attends link tersebut tergolong “in”. |
+| **DR-184 Attends Holds** | Setiap attends link dianggap memenuhi kondisi “attends holds” jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “attends is in” aktif. |
+| **DR-185 Subject is Student** | Untuk setiap attends link, subject is student bernilai benar jika subject yang tertaut pada attends link tersebut tergolong “student”. |
+| **DR-186 Object is Big School** | Untuk setiap attends link, object is big school bernilai benar jika object yang tertaut pada attends link tersebut tergolong “big school”. |
+| **DR-187 Attends is Concluded** | Setiap attends link dianggap memenuhi kondisi “attends is concluded” jika semua kondisi berikut terpenuhi: penanda “attends holds” aktif dan penanda “stated” tidak aktif. |
+| **DR-188 Subject Label** | Untuk setiap attends link, subject label adalah name dari subject yang tertaut pada attends link tersebut. |
+| **DR-189 Object Label** | Untuk setiap attends link, object label adalah name dari object yang tertaut pada attends link tersebut. |
+| **DR-190 Attends is Stated and in** | Setiap attends link dianggap memenuhi kondisi “attends is stated and in” jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “attends is in” aktif. |
+| **DR-191 Conclusion Count** | Untuk setiap attends link, conclusion count ditentukan menurut urutan prioritas berikut:<br>1. 1, jika penanda “attends is concluded” aktif;<br>2. dalam semua kasus lainnya, 0. |
+| **DR-192 Stated Count** | Untuk setiap attends link, stated count ditentukan menurut urutan prioritas berikut:<br>1. 1, jika penanda “attends is stated and in” aktif;<br>2. dalam semua kasus lainnya, 0. |
+| **DR-193 Name** | Untuk setiap is ancestor of links, name dihitung sebagai subject label, diikuti “ is ancestor of ”, diikuti object label. |
+| **DR-194 Is Ancestor of is in** | Untuk setiap is ancestor of links, is ancestor of is in bernilai benar jika reasoning yang tertaut pada is ancestor of links tersebut tergolong “ancestor of is in”. |
+| **DR-195 Is Ancestor of Stated Here** | Setiap is ancestor of links dianggap “ancestor of stated here” jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “ancestor of is in” aktif. |
+| **DR-196 Is Ancestor of From is Parent of Links Count** | Untuk setiap is ancestor of links, is ancestor of from is parent of links count adalah jumlah is parent of links yang terkait dengan is ancestor of links tersebut. |
+| **DR-197 Holds Directly** | Setiap is ancestor of links dianggap memenuhi kondisi “holds directly” jika paling sedikit satu dari kondisi berikut terpenuhi: penanda “ancestor of stated here” aktif atau is ancestor of from is parent of links count lebih dari 0. |
+| **DR-198 Is Ancestor of Reach Count** | Untuk setiap is ancestor of links, is ancestor of reach count adalah jumlah vw is ancestor of links closure where holds directly yang terkait dengan is ancestor of links tersebut. |
+| **DR-199 Transitive is on** | Untuk setiap is ancestor of links, transitive is on bernilai benar jika reasoning yang tertaut pada is ancestor of links tersebut tergolong “on”. |
+| **DR-200 Is Ancestor of Holds** | Setiap is ancestor of links dianggap “ancestor of holds” jika paling sedikit satu dari kondisi berikut terpenuhi: penanda “holds directly” aktif atau semua kondisi berikut terpenuhi: penanda “transitive is on” aktif dan is ancestor of reach count lebih dari 0. |
+| **DR-201 Is Ancestor of is Concluded** | Setiap is ancestor of links dianggap “ancestor of is concluded” jika semua kondisi berikut terpenuhi: penanda “ancestor of holds” aktif dan penanda “stated” tidak aktif. |
+| **DR-202 Subject Label** | Untuk setiap is ancestor of links, subject label adalah name dari subject yang tertaut pada is ancestor of links tersebut. |
+| **DR-203 Object Label** | Untuk setiap is ancestor of links, object label adalah name dari object yang tertaut pada is ancestor of links tersebut. |
+| **DR-204 Is Ancestor of is Stated and in** | Setiap is ancestor of links dianggap “ancestor of is stated and in” jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “ancestor of is in” aktif. |
+| **DR-205 Conclusion Count** | Untuk setiap is ancestor of links, conclusion count ditentukan menurut urutan prioritas berikut:<br>1. 1, jika penanda “ancestor of is concluded” aktif;<br>2. dalam semua kasus lainnya, 0. |
+| **DR-206 Stated Count** | Untuk setiap is ancestor of links, stated count ditentukan menurut urutan prioritas berikut:<br>1. 1, jika penanda “ancestor of is stated and in” aktif;<br>2. dalam semua kasus lainnya, 0. |
+| **DR-207 Name** | Untuk setiap keeps house at link, name dihitung sebagai subject label, diikuti “ keeps house at ”, diikuti object label. |
+| **DR-208 Keeps House At is in** | Untuk setiap keeps house at link, keeps house at is in bernilai benar jika reasoning yang tertaut pada keeps house at link tersebut tergolong “in”. |
+| **DR-209 Keeps House At Stated Here** | Setiap keeps house at link dianggap memenuhi kondisi “keeps house at stated here” jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “keeps house at is in” aktif. |
+| **DR-210 Keeps House At From Has Home Links Count** | Untuk setiap keeps house at link, keeps house at from has home links count adalah jumlah has home links yang terkait dengan keeps house at link tersebut. |
+| **DR-211 Keeps House At From Spouse Home Links Count** | Untuk setiap keeps house at link, keeps house at from spouse home links count adalah jumlah spouse home links yang terkait dengan keeps house at link tersebut. |
+| **DR-212 Keeps House At From Spouse Home Paths Count** | Untuk setiap keeps house at link, keeps house at from spouse home paths count adalah jumlah spouse home paths yang terkait dengan keeps house at link tersebut. |
+| **DR-213 Keeps House At Holds** | Setiap keeps house at link dianggap memenuhi kondisi “keeps house at holds” jika paling sedikit satu dari kondisi berikut terpenuhi: penanda “keeps house at stated here” aktif, keeps house at from has home links count lebih dari 0, keeps house at from spouse home links count lebih dari 0, atau keeps house at from spouse home paths count lebih dari 0. |
+| **DR-214 Lives At is in** | Untuk setiap keeps house at link, lives at is in bernilai benar jika reasoning yang tertaut pada keeps house at link tersebut tergolong “in”. |
+| **DR-215 Subproperty is on** | Untuk setiap keeps house at link, subproperty is on bernilai benar jika reasoning yang tertaut pada keeps house at link tersebut tergolong “on”. |
+| **DR-216 Lives At Holds** | Setiap keeps house at link dianggap memenuhi kondisi “lives at holds” jika semua kondisi berikut terpenuhi: penanda “stated” aktif, penanda “keeps house at is in” aktif, penanda “lives at is in” aktif, penanda “subproperty is on” aktif, dan subject bukan object. |
+| **DR-217 Keeps House At is Concluded** | Setiap keeps house at link dianggap memenuhi kondisi “keeps house at is concluded” jika semua kondisi berikut terpenuhi: penanda “keeps house at holds” aktif dan penanda “stated” tidak aktif. |
+| **DR-218 Subject Label** | Untuk setiap keeps house at link, subject label adalah name dari subject yang tertaut pada keeps house at link tersebut. |
+| **DR-219 Object Label** | Untuk setiap keeps house at link, object label adalah name dari object yang tertaut pada keeps house at link tersebut. |
+| **DR-220 Keeps House At is Stated and in** | Setiap keeps house at link dianggap memenuhi kondisi “keeps house at is stated and in” jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “keeps house at is in” aktif. |
+| **DR-221 Conclusion Count** | Untuk setiap keeps house at link, conclusion count ditentukan menurut urutan prioritas berikut:<br>1. 1, jika penanda “keeps house at is concluded” aktif;<br>2. dalam semua kasus lainnya, 0. |
+| **DR-222 Stated Count** | Untuk setiap keeps house at link, stated count ditentukan menurut urutan prioritas berikut:<br>1. 1, jika penanda “keeps house at is stated and in” aktif;<br>2. dalam semua kasus lainnya, 0. |
+| **DR-223 Name** | Untuk setiap is grandparent of links, name dihitung sebagai subject label, diikuti “ is grandparent of ”, diikuti object label. |
+| **DR-224 Is Grandparent of is in** | Untuk setiap is grandparent of links, is grandparent of is in bernilai benar jika reasoning yang tertaut pada is grandparent of links tersebut tergolong “grandparent of is in”. |
+| **DR-225 Is Grandparent of Stated Here** | Setiap is grandparent of links dianggap “grandparent of stated here” jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “grandparent of is in” aktif. |
+| **DR-226 Is Grandparent of From is Grandparent of Paths Count** | Untuk setiap is grandparent of links, is grandparent of from is grandparent of paths count adalah jumlah is grandparent of paths yang terkait dengan is grandparent of links tersebut. |
+| **DR-227 Is Grandparent of Holds** | Setiap is grandparent of links dianggap “grandparent of holds” jika paling sedikit satu dari kondisi berikut terpenuhi: penanda “grandparent of stated here” aktif atau is grandparent of from is grandparent of paths count lebih dari 0. |
+| **DR-228 Is Grandparent of is Concluded** | Setiap is grandparent of links dianggap “grandparent of is concluded” jika semua kondisi berikut terpenuhi: penanda “grandparent of holds” aktif dan penanda “stated” tidak aktif. |
+| **DR-229 Subject Label** | Untuk setiap is grandparent of links, subject label adalah name dari subject yang tertaut pada is grandparent of links tersebut. |
+| **DR-230 Object Label** | Untuk setiap is grandparent of links, object label adalah name dari object yang tertaut pada is grandparent of links tersebut. |
+| **DR-231 Is Grandparent of is Stated and in** | Setiap is grandparent of links dianggap “grandparent of is stated and in” jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “grandparent of is in” aktif. |
+| **DR-232 Conclusion Count** | Untuk setiap is grandparent of links, conclusion count ditentukan menurut urutan prioritas berikut:<br>1. 1, jika penanda “grandparent of is concluded” aktif;<br>2. dalam semua kasus lainnya, 0. |
+| **DR-233 Stated Count** | Untuk setiap is grandparent of links, stated count ditentukan menurut urutan prioritas berikut:<br>1. 1, jika penanda “grandparent of is stated and in” aktif;<br>2. dalam semua kasus lainnya, 0. |
+| **DR-234 Name** | Untuk setiap is sibling of links, name dihitung sebagai subject label, diikuti “ is sibling of ”, diikuti object label. |
+| **DR-235 Is Sibling of is in** | Untuk setiap is sibling of links, is sibling of is in bernilai benar jika reasoning yang tertaut pada is sibling of links tersebut tergolong “sibling of is in”. |
+| **DR-236 Is Sibling of Stated Here** | Setiap is sibling of links dianggap “sibling of stated here” jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “sibling of is in” aktif. |
+| **DR-237 Symmetric is on** | Untuk setiap is sibling of links, symmetric is on bernilai benar jika reasoning yang tertaut pada is sibling of links tersebut tergolong “on”. |
+| **DR-238 Is Sibling of Holds Reversed** | Setiap is sibling of links dianggap “sibling of holds reversed” jika semua kondisi berikut terpenuhi: penanda “stated” aktif, penanda “sibling of is in” aktif, penanda “symmetric is on” aktif, dan subject bukan object. |
+| **DR-239 Is Sibling of From is Sibling of Links Reversed Count** | Untuk setiap is sibling of links, is sibling of from is sibling of links reversed count adalah jumlah is sibling of links yang terkait dengan is sibling of links tersebut. |
+| **DR-240 Is Sibling of Holds** | Setiap is sibling of links dianggap “sibling of holds” jika paling sedikit satu dari kondisi berikut terpenuhi: penanda “sibling of stated here” aktif atau is sibling of from is sibling of links reversed count lebih dari 0. |
+| **DR-241 Is Sibling of is Concluded** | Setiap is sibling of links dianggap “sibling of is concluded” jika semua kondisi berikut terpenuhi: penanda “sibling of holds” aktif dan penanda “stated” tidak aktif. |
+| **DR-242 Subject Label** | Untuk setiap is sibling of links, subject label adalah name dari subject yang tertaut pada is sibling of links tersebut. |
+| **DR-243 Object Label** | Untuk setiap is sibling of links, object label adalah name dari object yang tertaut pada is sibling of links tersebut. |
+| **DR-244 Is Sibling of is Stated and in** | Setiap is sibling of links dianggap “sibling of is stated and in” jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “sibling of is in” aktif. |
+| **DR-245 Conclusion Count** | Untuk setiap is sibling of links, conclusion count ditentukan menurut urutan prioritas berikut:<br>1. 1, jika penanda “sibling of is concluded” aktif;<br>2. dalam semua kasus lainnya, 0. |
+| **DR-246 Stated Count** | Untuk setiap is sibling of links, stated count ditentukan menurut urutan prioritas berikut:<br>1. 1, jika penanda “sibling of is stated and in” aktif;<br>2. dalam semua kasus lainnya, 0. |
+| **DR-247 Name** | Untuk setiap lives at link, name dihitung sebagai subject label, diikuti “ lives at ”, diikuti object label. |
+| **DR-248 Lives At is in** | Untuk setiap lives at link, lives at is in bernilai benar jika reasoning yang tertaut pada lives at link tersebut tergolong “in”. |
+| **DR-249 Lives At Stated Here** | Setiap lives at link dianggap memenuhi kondisi “lives at stated here” jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “lives at is in” aktif. |
+| **DR-250 Lives At From Has Home Links Count** | Untuk setiap lives at link, lives at from has home links count adalah jumlah has home links yang terkait dengan lives at link tersebut. |
+| **DR-251 Lives At From Keeps House At Links Count** | Untuk setiap lives at link, lives at from keeps house at links count adalah jumlah keeps house at links yang terkait dengan lives at link tersebut. |
+| **DR-252 Lives At From Parent Home Links Count** | Untuk setiap lives at link, lives at from parent home links count adalah jumlah parent home links yang terkait dengan lives at link tersebut. |
+| **DR-253 Lives At From Parent Home Paths Count** | Untuk setiap lives at link, lives at from parent home paths count adalah jumlah parent home paths yang terkait dengan lives at link tersebut. |
+| **DR-254 Lives At From Spouse Home Links Count** | Untuk setiap lives at link, lives at from spouse home links count adalah jumlah spouse home links yang terkait dengan lives at link tersebut. |
+| **DR-255 Lives At From Spouse Home Paths Count** | Untuk setiap lives at link, lives at from spouse home paths count adalah jumlah spouse home paths yang terkait dengan lives at link tersebut. |
+| **DR-256 Lives At Holds** | Setiap lives at link dianggap memenuhi kondisi “lives at holds” jika paling sedikit satu dari kondisi berikut terpenuhi: penanda “lives at stated here” aktif, lives at from has home links count lebih dari 0, lives at from keeps house at links count lebih dari 0, lives at from parent home links count lebih dari 0, lives at from parent home paths count lebih dari 0, lives at from spouse home links count lebih dari 0, atau lives at from spouse home paths count lebih dari 0. |
+| **DR-257 Lives At is Concluded** | Setiap lives at link dianggap memenuhi kondisi “lives at is concluded” jika semua kondisi berikut terpenuhi: penanda “lives at holds” aktif dan penanda “stated” tidak aktif. |
+| **DR-258 Subject Label** | Untuk setiap lives at link, subject label adalah name dari subject yang tertaut pada lives at link tersebut. |
+| **DR-259 Object Label** | Untuk setiap lives at link, object label adalah name dari object yang tertaut pada lives at link tersebut. |
+| **DR-260 Lives At is Stated and in** | Setiap lives at link dianggap memenuhi kondisi “lives at is stated and in” jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “lives at is in” aktif. |
+| **DR-261 Conclusion Count** | Untuk setiap lives at link, conclusion count ditentukan menurut urutan prioritas berikut:<br>1. 1, jika penanda “lives at is concluded” aktif;<br>2. dalam semua kasus lainnya, 0. |
+| **DR-262 Stated Count** | Untuk setiap lives at link, stated count ditentukan menurut urutan prioritas berikut:<br>1. 1, jika penanda “lives at is stated and in” aktif;<br>2. dalam semua kasus lainnya, 0. |
+| **DR-263 Name** | Untuk setiap teaches at link, name dihitung sebagai subject label, diikuti “ teaches at ”, diikuti object label. |
+| **DR-264 Teaches At is in** | Untuk setiap teaches at link, teaches at is in bernilai benar jika reasoning yang tertaut pada teaches at link tersebut tergolong “in”. |
+| **DR-265 Teaches At Stated Here** | Setiap teaches at link dianggap memenuhi kondisi “teaches at stated here” jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “teaches at is in” aktif. |
+| **DR-266 Teaches At From Teaches At Paths Count** | Untuk setiap teaches at link, teaches at from teaches at paths count adalah jumlah teaches at paths yang terkait dengan teaches at link tersebut. |
+| **DR-267 Teaches At Holds** | Setiap teaches at link dianggap memenuhi kondisi “teaches at holds” jika paling sedikit satu dari kondisi berikut terpenuhi: penanda “teaches at stated here” aktif atau teaches at from teaches at paths count lebih dari 0. |
+| **DR-268 Teaches At is Concluded** | Setiap teaches at link dianggap memenuhi kondisi “teaches at is concluded” jika semua kondisi berikut terpenuhi: penanda “teaches at holds” aktif dan penanda “stated” tidak aktif. |
+| **DR-269 Subject Label** | Untuk setiap teaches at link, subject label adalah name dari subject yang tertaut pada teaches at link tersebut. |
+| **DR-270 Object Label** | Untuk setiap teaches at link, object label adalah name dari object yang tertaut pada teaches at link tersebut. |
+| **DR-271 Teaches At is Stated and in** | Setiap teaches at link dianggap memenuhi kondisi “teaches at is stated and in” jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “teaches at is in” aktif. |
+| **DR-272 Conclusion Count** | Untuk setiap teaches at link, conclusion count ditentukan menurut urutan prioritas berikut:<br>1. 1, jika penanda “teaches at is concluded” aktif;<br>2. dalam semua kasus lainnya, 0. |
+| **DR-273 Stated Count** | Untuk setiap teaches at link, stated count ditentukan menurut urutan prioritas berikut:<br>1. 1, jika penanda “teaches at is stated and in” aktif;<br>2. dalam semua kasus lainnya, 0. |
+| **DR-274 Name** | Untuk setiap is classmate of links, name dihitung sebagai subject label, diikuti “ is classmate of ”, diikuti object label. |
+| **DR-275 Is Classmate of is in** | Untuk setiap is classmate of links, is classmate of is in bernilai benar jika reasoning yang tertaut pada is classmate of links tersebut tergolong “classmate of is in”. |
+| **DR-276 Is Classmate of Stated Here** | Setiap is classmate of links dianggap “classmate of stated here” jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “classmate of is in” aktif. |
+| **DR-277 Symmetric is on** | Untuk setiap is classmate of links, symmetric is on bernilai benar jika reasoning yang tertaut pada is classmate of links tersebut tergolong “on”. |
+| **DR-278 Is Classmate of Holds Reversed** | Setiap is classmate of links dianggap “classmate of holds reversed” jika semua kondisi berikut terpenuhi: penanda “stated” aktif, penanda “classmate of is in” aktif, penanda “symmetric is on” aktif, dan subject bukan object. |
+| **DR-279 Is Classmate of From is Classmate of Links Reversed Count** | Untuk setiap is classmate of links, is classmate of from is classmate of links reversed count adalah jumlah is classmate of links yang terkait dengan is classmate of links tersebut. |
+| **DR-280 Is Classmate of Holds** | Setiap is classmate of links dianggap “classmate of holds” jika paling sedikit satu dari kondisi berikut terpenuhi: penanda “classmate of stated here” aktif atau is classmate of from is classmate of links reversed count lebih dari 0. |
+| **DR-281 Is Classmate of is Concluded** | Setiap is classmate of links dianggap “classmate of is concluded” jika semua kondisi berikut terpenuhi: penanda “classmate of holds” aktif dan penanda “stated” tidak aktif. |
+| **DR-282 Subject Label** | Untuk setiap is classmate of links, subject label adalah name dari subject yang tertaut pada is classmate of links tersebut. |
+| **DR-283 Object Label** | Untuk setiap is classmate of links, object label adalah name dari object yang tertaut pada is classmate of links tersebut. |
+| **DR-284 Is Classmate of is Stated and in** | Setiap is classmate of links dianggap “classmate of is stated and in” jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “classmate of is in” aktif. |
+| **DR-285 Conclusion Count** | Untuk setiap is classmate of links, conclusion count ditentukan menurut urutan prioritas berikut:<br>1. 1, jika penanda “classmate of is concluded” aktif;<br>2. dalam semua kasus lainnya, 0. |
+| **DR-286 Stated Count** | Untuk setiap is classmate of links, stated count ditentukan menurut urutan prioritas berikut:<br>1. 1, jika penanda “classmate of is stated and in” aktif;<br>2. dalam semua kasus lainnya, 0. |
+| **DR-287 Name** | Untuk setiap plays at link, name dihitung sebagai subject label, diikuti “ plays at ”, diikuti object label. |
+| **DR-288 Plays At is in** | Untuk setiap plays at link, plays at is in bernilai benar jika reasoning yang tertaut pada plays at link tersebut tergolong “in”. |
+| **DR-289 Plays At Holds** | Setiap plays at link dianggap memenuhi kondisi “plays at holds” jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “plays at is in” aktif. |
+| **DR-290 Plays At is Concluded** | Setiap plays at link dianggap memenuhi kondisi “plays at is concluded” jika semua kondisi berikut terpenuhi: penanda “plays at holds” aktif dan penanda “stated” tidak aktif. |
+| **DR-291 Subject Label** | Untuk setiap plays at link, subject label adalah name dari subject yang tertaut pada plays at link tersebut. |
+| **DR-292 Object Label** | Untuk setiap plays at link, object label adalah name dari object yang tertaut pada plays at link tersebut. |
+| **DR-293 Plays At is Stated and in** | Setiap plays at link dianggap memenuhi kondisi “plays at is stated and in” jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “plays at is in” aktif. |
+| **DR-294 Conclusion Count** | Untuk setiap plays at link, conclusion count ditentukan menurut urutan prioritas berikut:<br>1. 1, jika penanda “plays at is concluded” aktif;<br>2. dalam semua kasus lainnya, 0. |
+| **DR-295 Stated Count** | Untuk setiap plays at link, stated count ditentukan menurut urutan prioritas berikut:<br>1. 1, jika penanda “plays at is stated and in” aktif;<br>2. dalam semua kasus lainnya, 0. |
+| **DR-296 Name** | Untuk setiap teaches link, name dihitung sebagai subject label, diikuti “ teaches ”, diikuti object label. |
+| **DR-297 Teaches is in** | Untuk setiap teaches link, teaches is in bernilai benar jika reasoning yang tertaut pada teaches link tersebut tergolong “in”. |
+| **DR-298 Teaches Holds** | Setiap teaches link dianggap memenuhi kondisi “teaches holds” jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “teaches is in” aktif. |
+| **DR-299 Teaches is Concluded** | Setiap teaches link dianggap memenuhi kondisi “teaches is concluded” jika semua kondisi berikut terpenuhi: penanda “teaches holds” aktif dan penanda “stated” tidak aktif. |
+| **DR-300 Subject Label** | Untuk setiap teaches link, subject label adalah name dari subject yang tertaut pada teaches link tersebut. |
+| **DR-301 Object Label** | Untuk setiap teaches link, object label adalah name dari object yang tertaut pada teaches link tersebut. |
+| **DR-302 Teaches is Stated and in** | Setiap teaches link dianggap memenuhi kondisi “teaches is stated and in” jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan penanda “teaches is in” aktif. |
+| **DR-303 Conclusion Count** | Untuk setiap teaches link, conclusion count ditentukan menurut urutan prioritas berikut:<br>1. 1, jika penanda “teaches is concluded” aktif;<br>2. dalam semua kasus lainnya, 0. |
+| **DR-304 Stated Count** | Untuk setiap teaches link, stated count ditentukan menurut urutan prioritas berikut:<br>1. 1, jika penanda “teaches is stated and in” aktif;<br>2. dalam semua kasus lainnya, 0. |
+| **DR-305 World Now** | Untuk setiap reasoning, world now dihitung sebagai jumlah detik dari clock set at hingga tanggal dan waktu saat ini dikali clock speed dibulatkan hingga 0 angka di belakang koma detik setelah clock instant jika semua kondisi berikut terpenuhi: penanda “clock is running” aktif dan clock set at memiliki nilai, dan dalam semua kasus lainnya clock instant jika clock instant memiliki nilai, dan dalam semua kasus lainnya nilai kosong. ⚠︎ mekanis <!-- rulespeak:reword --> |
+| **DR-306 Attends Links Conclusion Count** | Untuk setiap reasoning, attends links conclusion count adalah nilai total conclusion count pada seluruh attends links yang terkait dengan reasoning tersebut. |
+| **DR-307 Attends Links Stated Count** | Untuk setiap reasoning, attends links stated count adalah nilai total stated count pada seluruh attends links yang terkait dengan reasoning tersebut. |
+| **DR-308 Has Home Links Conclusion Count** | Untuk setiap reasoning, has home links conclusion count adalah nilai total conclusion count pada seluruh has home links yang terkait dengan reasoning tersebut. |
+| **DR-309 Has Home Links Stated Count** | Untuk setiap reasoning, has home links stated count adalah nilai total stated count pada seluruh has home links yang terkait dengan reasoning tersebut. |
+| **DR-310 Individuals Conclusion Count** | Untuk setiap reasoning, individuals conclusion count adalah nilai total conclusion count pada seluruh individuals yang terkait dengan reasoning tersebut. |
+| **DR-311 Individuals Contradiction Count** | Untuk setiap reasoning, individuals contradiction count adalah nilai total contradiction count pada seluruh individuals yang terkait dengan reasoning tersebut. |
+| **DR-312 Individuals Stated Count** | Untuk setiap reasoning, individuals stated count adalah nilai total stated count pada seluruh individuals yang terkait dengan reasoning tersebut. |
+| **DR-313 Is Ancestor of Links Conclusion Count** | Untuk setiap reasoning, is ancestor of links conclusion count adalah nilai total conclusion count pada seluruh is ancestor of links yang terkait dengan reasoning tersebut. |
+| **DR-314 Is Ancestor of Links Stated Count** | Untuk setiap reasoning, is ancestor of links stated count adalah nilai total stated count pada seluruh is ancestor of links yang terkait dengan reasoning tersebut. |
+| **DR-315 Is Classmate of Links Conclusion Count** | Untuk setiap reasoning, is classmate of links conclusion count adalah nilai total conclusion count pada seluruh is classmate of links yang terkait dengan reasoning tersebut. |
+| **DR-316 Is Classmate of Links Stated Count** | Untuk setiap reasoning, is classmate of links stated count adalah nilai total stated count pada seluruh is classmate of links yang terkait dengan reasoning tersebut. |
+| **DR-317 Is Friend of Links Conclusion Count** | Untuk setiap reasoning, is friend of links conclusion count adalah nilai total conclusion count pada seluruh is friend of links yang terkait dengan reasoning tersebut. |
+| **DR-318 Is Friend of Links Stated Count** | Untuk setiap reasoning, is friend of links stated count adalah nilai total stated count pada seluruh is friend of links yang terkait dengan reasoning tersebut. |
+| **DR-319 Is Grandparent of Links Conclusion Count** | Untuk setiap reasoning, is grandparent of links conclusion count adalah nilai total conclusion count pada seluruh is grandparent of links yang terkait dengan reasoning tersebut. |
+| **DR-320 Is Grandparent of Links Stated Count** | Untuk setiap reasoning, is grandparent of links stated count adalah nilai total stated count pada seluruh is grandparent of links yang terkait dengan reasoning tersebut. |
+| **DR-321 Is Parent of Links Conclusion Count** | Untuk setiap reasoning, is parent of links conclusion count adalah nilai total conclusion count pada seluruh is parent of links yang terkait dengan reasoning tersebut. |
+| **DR-322 Is Parent of Links Contradiction Count** | Untuk setiap reasoning, is parent of links contradiction count adalah nilai total contradiction count pada seluruh is parent of links yang terkait dengan reasoning tersebut. |
+| **DR-323 Is Parent of Links Stated Count** | Untuk setiap reasoning, is parent of links stated count adalah nilai total stated count pada seluruh is parent of links yang terkait dengan reasoning tersebut. |
+| **DR-324 Is Sibling of Links Conclusion Count** | Untuk setiap reasoning, is sibling of links conclusion count adalah nilai total conclusion count pada seluruh is sibling of links yang terkait dengan reasoning tersebut. |
+| **DR-325 Is Sibling of Links Stated Count** | Untuk setiap reasoning, is sibling of links stated count adalah nilai total stated count pada seluruh is sibling of links yang terkait dengan reasoning tersebut. |
+| **DR-326 Is Spouse of Links Conclusion Count** | Untuk setiap reasoning, is spouse of links conclusion count adalah nilai total conclusion count pada seluruh is spouse of links yang terkait dengan reasoning tersebut. |
+| **DR-327 Is Spouse of Links Stated Count** | Untuk setiap reasoning, is spouse of links stated count adalah nilai total stated count pada seluruh is spouse of links yang terkait dengan reasoning tersebut. |
+| **DR-328 Keeps House At Links Conclusion Count** | Untuk setiap reasoning, keeps house at links conclusion count adalah nilai total conclusion count pada seluruh keeps house at links yang terkait dengan reasoning tersebut. |
+| **DR-329 Keeps House At Links Stated Count** | Untuk setiap reasoning, keeps house at links stated count adalah nilai total stated count pada seluruh keeps house at links yang terkait dengan reasoning tersebut. |
+| **DR-330 Lives At Links Conclusion Count** | Untuk setiap reasoning, lives at links conclusion count adalah nilai total conclusion count pada seluruh lives at links yang terkait dengan reasoning tersebut. |
+| **DR-331 Lives At Links Stated Count** | Untuk setiap reasoning, lives at links stated count adalah nilai total stated count pada seluruh lives at links yang terkait dengan reasoning tersebut. |
+| **DR-332 Parent Home Links Conclusion Count** | Untuk setiap reasoning, parent home links conclusion count adalah nilai total conclusion count pada seluruh parent home links yang terkait dengan reasoning tersebut. |
+| **DR-333 Parent Home Links Stated Count** | Untuk setiap reasoning, parent home links stated count adalah nilai total stated count pada seluruh parent home links yang terkait dengan reasoning tersebut. |
+| **DR-334 Plays At Links Conclusion Count** | Untuk setiap reasoning, plays at links conclusion count adalah nilai total conclusion count pada seluruh plays at links yang terkait dengan reasoning tersebut. |
+| **DR-335 Plays At Links Stated Count** | Untuk setiap reasoning, plays at links stated count adalah nilai total stated count pada seluruh plays at links yang terkait dengan reasoning tersebut. |
+| **DR-336 Spouse Home Links Conclusion Count** | Untuk setiap reasoning, spouse home links conclusion count adalah nilai total conclusion count pada seluruh spouse home links yang terkait dengan reasoning tersebut. |
+| **DR-337 Spouse Home Links Stated Count** | Untuk setiap reasoning, spouse home links stated count adalah nilai total stated count pada seluruh spouse home links yang terkait dengan reasoning tersebut. |
+| **DR-338 Teaches At Links Conclusion Count** | Untuk setiap reasoning, teaches at links conclusion count adalah nilai total conclusion count pada seluruh teaches at links yang terkait dengan reasoning tersebut. |
+| **DR-339 Teaches At Links Stated Count** | Untuk setiap reasoning, teaches at links stated count adalah nilai total stated count pada seluruh teaches at links yang terkait dengan reasoning tersebut. |
+| **DR-340 Teaches Links Conclusion Count** | Untuk setiap reasoning, teaches links conclusion count adalah nilai total conclusion count pada seluruh teaches links yang terkait dengan reasoning tersebut. |
+| **DR-341 Teaches Links Stated Count** | Untuk setiap reasoning, teaches links stated count adalah nilai total stated count pada seluruh teaches links yang terkait dengan reasoning tersebut. |
+| **DR-342 Bandstand Member Count** | Untuk setiap reasoning, bandstand member count adalah jumlah individuals dari reasoning tersebut yang tergolong “bandstand”. |
+| **DR-343 Big School Member Count** | Untuk setiap reasoning, big school member count adalah jumlah individuals dari reasoning tersebut yang tergolong “big school”. |
+| **DR-344 Big School Student Member Count** | Untuk setiap reasoning, big school student member count adalah jumlah individuals dari reasoning tersebut yang tergolong “big school student”. |
+| **DR-345 Building Member Count** | Untuk setiap reasoning, building member count adalah jumlah individuals dari reasoning tersebut yang tergolong “building”. |
+| **DR-346 Child At Home Member Count** | Untuk setiap reasoning, child at home member count adalah jumlah individuals dari reasoning tersebut yang tergolong “child at home”. |
+| **DR-347 Empty Building Member Count** | Untuk setiap reasoning, empty building member count adalah jumlah individuals dari reasoning tersebut yang tergolong “empty building”. |
+| **DR-348 Has No Home Stated Member Count** | Untuk setiap reasoning, has no home stated member count adalah jumlah individuals dari reasoning tersebut yang tergolong “has no home stated”. |
+| **DR-349 House Member Count** | Untuk setiap reasoning, house member count adalah jumlah individuals dari reasoning tersebut yang tergolong “house”. |
+| **DR-350 Juggles Member Count** | Untuk setiap reasoning, juggles member count adalah jumlah individuals dari reasoning tersebut yang tergolong “juggles”. |
+| **DR-351 Not a Parent Member Count** | Untuk setiap reasoning, not a parent member count adalah jumlah individuals dari reasoning tersebut yang tergolong “not a parent”. |
+| **DR-352 Person Member Count** | Untuk setiap reasoning, person member count adalah jumlah individuals dari reasoning tersebut yang tergolong “person”. |
+| **DR-353 School Member Count** | Untuk setiap reasoning, school member count adalah jumlah individuals dari reasoning tersebut yang tergolong “school”. |
+| **DR-354 Student Member Count** | Untuk setiap reasoning, student member count adalah jumlah individuals dari reasoning tersebut yang tergolong “student”. |
+| **DR-355 Teacher Member Count** | Untuk setiap reasoning, teacher member count adalah jumlah individuals dari reasoning tersebut yang tergolong “teacher”. |
+| **DR-356 Count of Stated Facts** | Untuk setiap reasoning, count of stated facts dihitung sebagai attends links stated count ditambah has home links stated count ditambah individuals stated count ditambah is ancestor of links stated count ditambah is classmate of links stated count ditambah is friend of links stated count ditambah is grandparent of links stated count ditambah is parent of links stated count ditambah is sibling of links stated count ditambah is spouse of links stated count ditambah keeps house at links stated count ditambah lives at links stated count ditambah parent home links stated count ditambah plays at links stated count ditambah spouse home links stated count ditambah teaches at links stated count ditambah teaches links stated count. |
+| **DR-357 Count of Conclusions** | Untuk setiap reasoning, count of conclusions dihitung sebagai attends links conclusion count ditambah has home links conclusion count ditambah individuals conclusion count ditambah is ancestor of links conclusion count ditambah is classmate of links conclusion count ditambah is friend of links conclusion count ditambah is grandparent of links conclusion count ditambah is parent of links conclusion count ditambah is sibling of links conclusion count ditambah is spouse of links conclusion count ditambah keeps house at links conclusion count ditambah lives at links conclusion count ditambah parent home links conclusion count ditambah plays at links conclusion count ditambah spouse home links conclusion count ditambah teaches at links conclusion count ditambah teaches links conclusion count. |
+| **DR-358 Count of Contradictions** | Untuk setiap reasoning, count of contradictions dihitung sebagai individuals contradiction count ditambah is parent of links contradiction count. |
+| **DR-359 Count of Violations** | Untuk setiap reasoning, count of violations dihitung sebagai 0. |
+| **DR-360 Is Consistent** | Setiap reasoning dianggap “consistent” jika semua kondisi berikut terpenuhi: count of contradictions adalah 0 dan count of violations adalah 0. |
+| **DR-361 Name** | Untuk setiap is grandparent of paths, name dihitung sebagai path start label, diikuti “ is grandparent of ”, diikuti path end label, diikuti “ through ”, diikuti middle label. |
+| **DR-362 Path Start** | Untuk setiap is grandparent of paths, path start adalah subject dari upper yang tertaut pada is grandparent of paths tersebut. |
+| **DR-363 Middle** | Untuk setiap is grandparent of paths, middle adalah object dari upper yang tertaut pada is grandparent of paths tersebut. |
+| **DR-364 Lower Start** | Untuk setiap is grandparent of paths, lower start adalah subject dari lower yang tertaut pada is grandparent of paths tersebut. |
+| **DR-365 Path End** | Untuk setiap is grandparent of paths, path end adalah object dari lower yang tertaut pada is grandparent of paths tersebut. |
+| **DR-366 Upper Holds** | Untuk setiap is grandparent of paths, upper holds bernilai benar jika upper yang tertaut pada is grandparent of paths tersebut tergolong “parent of holds”. |
+| **DR-367 Lower Holds** | Untuk setiap is grandparent of paths, lower holds bernilai benar jika lower yang tertaut pada is grandparent of paths tersebut tergolong “parent of holds”. |
+| **DR-368 Meets** | Setiap is grandparent of paths dianggap memenuhi kondisi “meets” jika semua kondisi berikut terpenuhi: middle adalah lower start dan path start bukan path end. |
+| **DR-369 Chain is on** | Untuk setiap is grandparent of paths, chain is on bernilai benar jika reasoning yang tertaut pada is grandparent of paths tersebut tergolong “on”. |
+| **DR-370 Holds** | Setiap is grandparent of paths dianggap memenuhi kondisi “holds” jika semua kondisi berikut terpenuhi: penanda “meets” aktif, penanda “chain is on” aktif, penanda “upper holds” aktif, dan penanda “lower holds” aktif. |
+| **DR-371 Is Grandparent of is in** | Untuk setiap is grandparent of paths, is grandparent of is in bernilai benar jika reasoning yang tertaut pada is grandparent of paths tersebut tergolong “grandparent of is in”. |
+| **DR-372 Is Grandparent of Holds** | Setiap is grandparent of paths dianggap “grandparent of holds” jika semua kondisi berikut terpenuhi: penanda “holds” aktif dan penanda “grandparent of is in” aktif. |
+| **DR-373 Path Start Label** | Untuk setiap is grandparent of paths, path start label adalah subject label dari upper yang tertaut pada is grandparent of paths tersebut. |
+| **DR-374 Middle Label** | Untuk setiap is grandparent of paths, middle label adalah object label dari upper yang tertaut pada is grandparent of paths tersebut. |
+| **DR-375 Path End Label** | Untuk setiap is grandparent of paths, path end label adalah object label dari lower yang tertaut pada is grandparent of paths tersebut. |
+| **DR-376 Name** | Untuk setiap spouse home path, name dihitung sebagai path start label, diikuti “ lives at their spouse's home ”, diikuti path end label, diikuti “ through ”, diikuti middle label. |
+| **DR-377 Path Start** | Untuk setiap spouse home path, path start adalah subject dari upper yang tertaut pada spouse home path tersebut. |
+| **DR-378 Middle** | Untuk setiap spouse home path, middle adalah object dari upper yang tertaut pada spouse home path tersebut. |
+| **DR-379 Lower Start** | Untuk setiap spouse home path, lower start adalah subject dari lower yang tertaut pada spouse home path tersebut. |
+| **DR-380 Path End** | Untuk setiap spouse home path, path end adalah object dari lower yang tertaut pada spouse home path tersebut. |
+| **DR-381 Upper Holds** | Untuk setiap spouse home path, upper holds bernilai benar jika upper yang tertaut pada spouse home path tersebut tergolong “spouse of holds”. |
+| **DR-382 Lower Holds** | Untuk setiap spouse home path, lower holds bernilai benar jika lower yang tertaut pada spouse home path tersebut memiliki “home holds”. |
+| **DR-383 Meets** | Setiap spouse home path dianggap memenuhi kondisi “meets” jika semua kondisi berikut terpenuhi: middle adalah lower start dan path start bukan path end. |
+| **DR-384 Chain is on** | Untuk setiap spouse home path, chain is on bernilai benar jika reasoning yang tertaut pada spouse home path tersebut tergolong “on”. |
+| **DR-385 Start is Has No Home Stated** | Untuk setiap spouse home path, start is has no home stated bernilai benar jika path start yang tertaut pada spouse home path tersebut tergolong “has no home stated”. |
+| **DR-386 Holds** | Setiap spouse home path dianggap memenuhi kondisi “holds” jika semua kondisi berikut terpenuhi: penanda “meets” aktif, penanda “chain is on” aktif, penanda “upper holds” aktif, penanda “lower holds” aktif, dan penanda “start is has no home stated” aktif. |
+| **DR-387 Spouse Home is in** | Untuk setiap spouse home path, spouse home is in bernilai benar jika reasoning yang tertaut pada spouse home path tersebut tergolong “in”. |
+| **DR-388 Spouse Home Holds** | Setiap spouse home path ditandai sebagai “spouse home holds” jika semua kondisi berikut terpenuhi: penanda “holds” aktif dan penanda “spouse home is in” aktif. |
+| **DR-389 Keeps House At is in** | Untuk setiap spouse home path, keeps house at is in bernilai benar jika reasoning yang tertaut pada spouse home path tersebut tergolong “in”. |
+| **DR-390 Subproperty is on** | Untuk setiap spouse home path, subproperty is on bernilai benar jika reasoning yang tertaut pada spouse home path tersebut tergolong “on”. |
+| **DR-391 Keeps House At Holds** | Setiap spouse home path dianggap memenuhi kondisi “keeps house at holds” jika semua kondisi berikut terpenuhi: penanda “holds” aktif, penanda “keeps house at is in” aktif, penanda “spouse home is in” aktif, penanda “subproperty is on” aktif, dan path start bukan path end. |
+| **DR-392 Lives At is in** | Untuk setiap spouse home path, lives at is in bernilai benar jika reasoning yang tertaut pada spouse home path tersebut tergolong “in”. |
+| **DR-393 Lives At Holds** | Setiap spouse home path dianggap memenuhi kondisi “lives at holds” jika semua kondisi berikut terpenuhi: penanda “holds” aktif, penanda “keeps house at is in” aktif, penanda “lives at is in” aktif, penanda “spouse home is in” aktif, penanda “subproperty is on” aktif, dan path start bukan path end. |
+| **DR-394 Path Start Label** | Untuk setiap spouse home path, path start label adalah subject label dari upper yang tertaut pada spouse home path tersebut. |
+| **DR-395 Middle Label** | Untuk setiap spouse home path, middle label adalah object label dari upper yang tertaut pada spouse home path tersebut. |
+| **DR-396 Path End Label** | Untuk setiap spouse home path, path end label adalah object label dari lower yang tertaut pada spouse home path tersebut. |
+| **DR-397 Name** | Untuk setiap parent home path, name dihitung sebagai path start label, diikuti “ lives at a parent's home ”, diikuti path end label, diikuti “ through ”, diikuti middle label. |
+| **DR-398 Path Start** | Untuk setiap parent home path, path start adalah object dari upper yang tertaut pada parent home path tersebut. |
+| **DR-399 Middle** | Untuk setiap parent home path, middle adalah subject dari upper yang tertaut pada parent home path tersebut. |
+| **DR-400 Lower Start** | Untuk setiap parent home path, lower start adalah subject dari lower yang tertaut pada parent home path tersebut. |
+| **DR-401 Path End** | Untuk setiap parent home path, path end adalah object dari lower yang tertaut pada parent home path tersebut. |
+| **DR-402 Upper Holds** | Untuk setiap parent home path, upper holds bernilai benar jika upper yang tertaut pada parent home path tersebut tergolong “child of holds reversed”. |
+| **DR-403 Lower Holds** | Untuk setiap parent home path, lower holds bernilai benar jika lower yang tertaut pada parent home path tersebut memenuhi kondisi “keeps house at holds”. |
+| **DR-404 Meets** | Setiap parent home path dianggap memenuhi kondisi “meets” jika semua kondisi berikut terpenuhi: middle adalah lower start dan path start bukan path end. |
+| **DR-405 Chain is on** | Untuk setiap parent home path, chain is on bernilai benar jika reasoning yang tertaut pada parent home path tersebut tergolong “on”. |
+| **DR-406 Start is Child At Home** | Untuk setiap parent home path, start is child at home bernilai benar jika path start yang tertaut pada parent home path tersebut tergolong “child at home”. |
+| **DR-407 Holds** | Setiap parent home path dianggap memenuhi kondisi “holds” jika semua kondisi berikut terpenuhi: penanda “meets” aktif, penanda “chain is on” aktif, penanda “upper holds” aktif, penanda “lower holds” aktif, dan penanda “start is child at home” aktif. |
+| **DR-408 Parent Home is in** | Untuk setiap parent home path, parent home is in bernilai benar jika reasoning yang tertaut pada parent home path tersebut tergolong “in”. |
+| **DR-409 Parent Home Holds** | Setiap parent home path ditandai sebagai “parent home holds” jika semua kondisi berikut terpenuhi: penanda “holds” aktif dan penanda “parent home is in” aktif. |
+| **DR-410 Lives At is in** | Untuk setiap parent home path, lives at is in bernilai benar jika reasoning yang tertaut pada parent home path tersebut tergolong “in”. |
+| **DR-411 Subproperty is on** | Untuk setiap parent home path, subproperty is on bernilai benar jika reasoning yang tertaut pada parent home path tersebut tergolong “on”. |
+| **DR-412 Lives At Holds** | Setiap parent home path dianggap memenuhi kondisi “lives at holds” jika semua kondisi berikut terpenuhi: penanda “holds” aktif, penanda “lives at is in” aktif, penanda “parent home is in” aktif, penanda “subproperty is on” aktif, dan path start bukan path end. |
+| **DR-413 Path Start Label** | Untuk setiap parent home path, path start label adalah object label dari upper yang tertaut pada parent home path tersebut. |
+| **DR-414 Middle Label** | Untuk setiap parent home path, middle label adalah subject label dari upper yang tertaut pada parent home path tersebut. |
+| **DR-415 Path End Label** | Untuk setiap parent home path, path end label adalah object label dari lower yang tertaut pada parent home path tersebut. |
+| **DR-416 Name** | Untuk setiap teaches at path, name dihitung sebagai path start label, diikuti “ teaches at ”, diikuti path end label, diikuti “ through ”, diikuti middle label. |
+| **DR-417 Path Start** | Untuk setiap teaches at path, path start adalah subject dari upper yang tertaut pada teaches at path tersebut. |
+| **DR-418 Middle** | Untuk setiap teaches at path, middle adalah object dari upper yang tertaut pada teaches at path tersebut. |
+| **DR-419 Lower Start** | Untuk setiap teaches at path, lower start adalah subject dari lower yang tertaut pada teaches at path tersebut. |
+| **DR-420 Path End** | Untuk setiap teaches at path, path end adalah object dari lower yang tertaut pada teaches at path tersebut. |
+| **DR-421 Upper Holds** | Untuk setiap teaches at path, upper holds bernilai benar jika upper yang tertaut pada teaches at path tersebut memenuhi kondisi “teaches holds”. |
+| **DR-422 Lower Holds** | Untuk setiap teaches at path, lower holds bernilai benar jika lower yang tertaut pada teaches at path tersebut memenuhi kondisi “attends holds”. |
+| **DR-423 Meets** | Setiap teaches at path dianggap memenuhi kondisi “meets” jika semua kondisi berikut terpenuhi: middle adalah lower start dan path start bukan path end. |
+| **DR-424 Chain is on** | Untuk setiap teaches at path, chain is on bernilai benar jika reasoning yang tertaut pada teaches at path tersebut tergolong “on”. |
+| **DR-425 Holds** | Setiap teaches at path dianggap memenuhi kondisi “holds” jika semua kondisi berikut terpenuhi: penanda “meets” aktif, penanda “chain is on” aktif, penanda “upper holds” aktif, dan penanda “lower holds” aktif. |
+| **DR-426 Teaches At is in** | Untuk setiap teaches at path, teaches at is in bernilai benar jika reasoning yang tertaut pada teaches at path tersebut tergolong “in”. |
+| **DR-427 Teaches At Holds** | Setiap teaches at path dianggap memenuhi kondisi “teaches at holds” jika semua kondisi berikut terpenuhi: penanda “holds” aktif dan penanda “teaches at is in” aktif. |
+| **DR-428 Path Start Label** | Untuk setiap teaches at path, path start label adalah subject label dari upper yang tertaut pada teaches at path tersebut. |
+| **DR-429 Middle Label** | Untuk setiap teaches at path, middle label adalah object label dari upper yang tertaut pada teaches at path tersebut. |
+| **DR-430 Path End Label** | Untuk setiap teaches at path, path end label adalah object label dari lower yang tertaut pada teaches at path tersebut. |
 
 ## 5 Ketertelusuran ke Skema
 
@@ -1661,8 +1644,11 @@ logika yang sama dengan yang disimpan dalam buku aturan, ditulis untuk pembaca b
 | **Individuals.EmptyBuildingClassIsIn** | pencarian | `Lookup(Reasoning.EmptyBuildingClassIsIn via Reasoning)` |
 | **Individuals.IsEmptyBuilding** | rumus | `If(And(EmptyBuildingClassIsIn, And(IsBuilding, EmptyBuildingCount = 0)), True())` |
 | **Individuals.HasHomeAsObjectCount** | agregasi | `Count(HasHomeLinks via Object)` |
+| **Individuals.KeepsHouseAtAsObjectCount** | agregasi | `Count(KeepsHouseAtLinks via Object)` |
 | **Individuals.LivesAtAsObjectCount** | agregasi | `Count(LivesAtLinks via Object)` |
-| **Individuals.IsHouseByDomain** | rumus | `And(DomainRangeIsOn, Or(HasHomeAsObjectCount > 0, LivesAtAsObjectCount > 0, HouseNumber <> "", OnStreet <> ""))` |
+| **Individuals.ParentHomeAsObjectCount** | agregasi | `Count(ParentHomeLinks via Object)` |
+| **Individuals.SpouseHomeAsObjectCount** | agregasi | `Count(SpouseHomeLinks via Object)` |
+| **Individuals.IsHouseByDomain** | rumus | `And(DomainRangeIsOn, Or(HasHomeAsObjectCount > 0, KeepsHouseAtAsObjectCount > 0, LivesAtAsObjectCount > 0, ParentHomeAsObjectCount > 0, SpouseHomeAsObjectCount > 0, HouseNumber <> "", OnStreet <> ""))` |
 | **Individuals.HouseClassIsIn** | pencarian | `Lookup(Reasoning.HouseClassIsIn via Reasoning)` |
 | **Individuals.IsHouse** | rumus | `If(And(HouseClassIsIn, Or(IsStatedHouse, IsHouseByDomain)), True())` |
 | **Individuals.JugglesClassIsIn** | pencarian | `Lookup(Reasoning.JugglesClassIsIn via Reasoning)` |
@@ -1729,9 +1715,11 @@ logika yang sama dengan yang disimpan dalam buku aturan, ditulis untuk pembaca b
 | **HasHomeLinks.Name** | rumus | `Concat(SubjectLabel, " has home ", ObjectLabel)` |
 | **HasHomeLinks.HasHomeIsIn** | pencarian | `Lookup(Reasoning.HasHomeIsIn via Reasoning)` |
 | **HasHomeLinks.HasHomeHolds** | rumus | `If(And(IsStated, HasHomeIsIn), True())` |
-| **HasHomeLinks.LivesAtIsIn** | pencarian | `Lookup(Reasoning.LivesAtIsIn via Reasoning)` |
+| **HasHomeLinks.KeepsHouseAtIsIn** | pencarian | `Lookup(Reasoning.KeepsHouseAtIsIn via Reasoning)` |
 | **HasHomeLinks.SubpropertyIsOn** | pencarian | `Lookup(Reasoning.SubpropertyIsOn via Reasoning)` |
-| **HasHomeLinks.LivesAtHolds** | rumus | `If(And(IsStated, HasHomeIsIn, LivesAtIsIn, SubpropertyIsOn, Subject <> Object), True())` |
+| **HasHomeLinks.KeepsHouseAtHolds** | rumus | `If(And(IsStated, HasHomeIsIn, KeepsHouseAtIsIn, SubpropertyIsOn, Subject <> Object), True())` |
+| **HasHomeLinks.LivesAtIsIn** | pencarian | `Lookup(Reasoning.LivesAtIsIn via Reasoning)` |
+| **HasHomeLinks.LivesAtHolds** | rumus | `If(And(IsStated, HasHomeIsIn, KeepsHouseAtIsIn, LivesAtIsIn, SubpropertyIsOn, Subject <> Object), True())` |
 | **HasHomeLinks.HasHomeIsConcluded** | rumus | `If(And(HasHomeHolds, Not(IsStated)), True())` |
 | **HasHomeLinks.SubjectLabel** | pencarian | `Lookup(Individuals.Name via Subject)` |
 | **HasHomeLinks.ObjectLabel** | pencarian | `Lookup(Individuals.Name via Object)` |
@@ -1751,6 +1739,36 @@ logika yang sama dengan yang disimpan dalam buku aturan, ditulis untuk pembaca b
 | **IsSpouseOfLinks.IsSpouseOfIsStatedAndIn** | rumus | `And(IsStated, IsSpouseOfIsIn)` |
 | **IsSpouseOfLinks.ConclusionCount** | rumus | `If(IsSpouseOfIsConcluded, 1, 0)` |
 | **IsSpouseOfLinks.StatedCount** | rumus | `If(IsSpouseOfIsStatedAndIn, 1, 0)` |
+| **ParentHomeLinks.Name** | rumus | `Concat(SubjectLabel, " lives at a parent's home ", ObjectLabel)` |
+| **ParentHomeLinks.ParentHomeIsIn** | pencarian | `Lookup(Reasoning.ParentHomeIsIn via Reasoning)` |
+| **ParentHomeLinks.ParentHomeStatedHere** | rumus | `If(And(IsStated, ParentHomeIsIn), True())` |
+| **ParentHomeLinks.ParentHomeFromParentHomePathsCount** | agregasi | `Count(ParentHomePaths via PathStart)` |
+| **ParentHomeLinks.ParentHomeHolds** | rumus | `If(Or(ParentHomeStatedHere, ParentHomeFromParentHomePathsCount > 0), True())` |
+| **ParentHomeLinks.LivesAtIsIn** | pencarian | `Lookup(Reasoning.LivesAtIsIn via Reasoning)` |
+| **ParentHomeLinks.SubpropertyIsOn** | pencarian | `Lookup(Reasoning.SubpropertyIsOn via Reasoning)` |
+| **ParentHomeLinks.LivesAtHolds** | rumus | `If(And(IsStated, LivesAtIsIn, ParentHomeIsIn, SubpropertyIsOn, Subject <> Object), True())` |
+| **ParentHomeLinks.ParentHomeIsConcluded** | rumus | `If(And(ParentHomeHolds, Not(IsStated)), True())` |
+| **ParentHomeLinks.SubjectLabel** | pencarian | `Lookup(Individuals.Name via Subject)` |
+| **ParentHomeLinks.ObjectLabel** | pencarian | `Lookup(Individuals.Name via Object)` |
+| **ParentHomeLinks.ParentHomeIsStatedAndIn** | rumus | `And(IsStated, ParentHomeIsIn)` |
+| **ParentHomeLinks.ConclusionCount** | rumus | `If(ParentHomeIsConcluded, 1, 0)` |
+| **ParentHomeLinks.StatedCount** | rumus | `If(ParentHomeIsStatedAndIn, 1, 0)` |
+| **SpouseHomeLinks.Name** | rumus | `Concat(SubjectLabel, " lives at their spouse's home ", ObjectLabel)` |
+| **SpouseHomeLinks.SpouseHomeIsIn** | pencarian | `Lookup(Reasoning.SpouseHomeIsIn via Reasoning)` |
+| **SpouseHomeLinks.SpouseHomeStatedHere** | rumus | `If(And(IsStated, SpouseHomeIsIn), True())` |
+| **SpouseHomeLinks.SpouseHomeFromSpouseHomePathsCount** | agregasi | `Count(SpouseHomePaths via PathStart)` |
+| **SpouseHomeLinks.SpouseHomeHolds** | rumus | `If(Or(SpouseHomeStatedHere, SpouseHomeFromSpouseHomePathsCount > 0), True())` |
+| **SpouseHomeLinks.KeepsHouseAtIsIn** | pencarian | `Lookup(Reasoning.KeepsHouseAtIsIn via Reasoning)` |
+| **SpouseHomeLinks.SubpropertyIsOn** | pencarian | `Lookup(Reasoning.SubpropertyIsOn via Reasoning)` |
+| **SpouseHomeLinks.KeepsHouseAtHolds** | rumus | `If(And(IsStated, KeepsHouseAtIsIn, SpouseHomeIsIn, SubpropertyIsOn, Subject <> Object), True())` |
+| **SpouseHomeLinks.LivesAtIsIn** | pencarian | `Lookup(Reasoning.LivesAtIsIn via Reasoning)` |
+| **SpouseHomeLinks.LivesAtHolds** | rumus | `If(And(IsStated, KeepsHouseAtIsIn, LivesAtIsIn, SpouseHomeIsIn, SubpropertyIsOn, Subject <> Object), True())` |
+| **SpouseHomeLinks.SpouseHomeIsConcluded** | rumus | `If(And(SpouseHomeHolds, Not(IsStated)), True())` |
+| **SpouseHomeLinks.SubjectLabel** | pencarian | `Lookup(Individuals.Name via Subject)` |
+| **SpouseHomeLinks.ObjectLabel** | pencarian | `Lookup(Individuals.Name via Object)` |
+| **SpouseHomeLinks.SpouseHomeIsStatedAndIn** | rumus | `And(IsStated, SpouseHomeIsIn)` |
+| **SpouseHomeLinks.ConclusionCount** | rumus | `If(SpouseHomeIsConcluded, 1, 0)` |
+| **SpouseHomeLinks.StatedCount** | rumus | `If(SpouseHomeIsStatedAndIn, 1, 0)` |
 | **AttendsLinks.Name** | rumus | `Concat(SubjectLabel, " attends ", ObjectLabel)` |
 | **AttendsLinks.AttendsIsIn** | pencarian | `Lookup(Reasoning.AttendsIsIn via Reasoning)` |
 | **AttendsLinks.AttendsHolds** | rumus | `If(And(IsStated, AttendsIsIn), True())` |
@@ -1776,46 +1794,22 @@ logika yang sama dengan yang disimpan dalam buku aturan, ditulis untuk pembaca b
 | **IsAncestorOfLinks.IsAncestorOfIsStatedAndIn** | rumus | `And(IsStated, IsAncestorOfIsIn)` |
 | **IsAncestorOfLinks.ConclusionCount** | rumus | `If(IsAncestorOfIsConcluded, 1, 0)` |
 | **IsAncestorOfLinks.StatedCount** | rumus | `If(IsAncestorOfIsStatedAndIn, 1, 0)` |
-| **LivesAtLinks.Name** | rumus | `Concat(SubjectLabel, " lives at ", ObjectLabel)` |
-| **LivesAtLinks.LivesAtIsIn** | pencarian | `Lookup(Reasoning.LivesAtIsIn via Reasoning)` |
-| **LivesAtLinks.LivesAtStatedHere** | rumus | `If(And(IsStated, LivesAtIsIn), True())` |
-| **LivesAtLinks.LivesAtFromHasHomeLinksCount** | agregasi | `Count(HasHomeLinks via Subject)` |
-| **LivesAtLinks.LivesAtFromLivesAtPathsCount** | agregasi | `Count(LivesAtPaths via PathStart)` |
-| **LivesAtLinks.LivesAtHolds** | rumus | `If(Or(LivesAtStatedHere, LivesAtFromHasHomeLinksCount > 0, LivesAtFromLivesAtPathsCount > 0), True())` |
-| **LivesAtLinks.LivesAtIsConcluded** | rumus | `If(And(LivesAtHolds, Not(IsStated)), True())` |
-| **LivesAtLinks.SubjectLabel** | pencarian | `Lookup(Individuals.Name via Subject)` |
-| **LivesAtLinks.ObjectLabel** | pencarian | `Lookup(Individuals.Name via Object)` |
-| **LivesAtLinks.LivesAtIsStatedAndIn** | rumus | `And(IsStated, LivesAtIsIn)` |
-| **LivesAtLinks.ConclusionCount** | rumus | `If(LivesAtIsConcluded, 1, 0)` |
-| **LivesAtLinks.StatedCount** | rumus | `If(LivesAtIsStatedAndIn, 1, 0)` |
-| **ParentHomeLinks.Name** | rumus | `Concat(SubjectLabel, " makes their home with their parent ", ObjectLabel)` |
-| **ParentHomeLinks.ParentHomeIsIn** | pencarian | `Lookup(Reasoning.ParentHomeIsIn via Reasoning)` |
-| **ParentHomeLinks.ParentHomeStatedHere** | rumus | `If(And(IsStated, ParentHomeIsIn), True())` |
-| **ParentHomeLinks.ParentHomeFromParentHomePathsCount** | agregasi | `Count(ParentHomePaths via PathStart)` |
-| **ParentHomeLinks.ParentHomeHolds** | rumus | `If(Or(ParentHomeStatedHere, ParentHomeFromParentHomePathsCount > 0), True())` |
-| **ParentHomeLinks.HomeWithIsIn** | pencarian | `Lookup(Reasoning.HomeWithIsIn via Reasoning)` |
-| **ParentHomeLinks.SubpropertyIsOn** | pencarian | `Lookup(Reasoning.SubpropertyIsOn via Reasoning)` |
-| **ParentHomeLinks.HomeWithHolds** | rumus | `If(And(IsStated, HomeWithIsIn, ParentHomeIsIn, SubpropertyIsOn, Subject <> Object), True())` |
-| **ParentHomeLinks.ParentHomeIsConcluded** | rumus | `If(And(ParentHomeHolds, Not(IsStated)), True())` |
-| **ParentHomeLinks.SubjectLabel** | pencarian | `Lookup(Individuals.Name via Subject)` |
-| **ParentHomeLinks.ObjectLabel** | pencarian | `Lookup(Individuals.Name via Object)` |
-| **ParentHomeLinks.ParentHomeIsStatedAndIn** | rumus | `And(IsStated, ParentHomeIsIn)` |
-| **ParentHomeLinks.ConclusionCount** | rumus | `If(ParentHomeIsConcluded, 1, 0)` |
-| **ParentHomeLinks.StatedCount** | rumus | `If(ParentHomeIsStatedAndIn, 1, 0)` |
-| **SpouseHomeLinks.Name** | rumus | `Concat(SubjectLabel, " makes their home with their spouse ", ObjectLabel)` |
-| **SpouseHomeLinks.SpouseHomeIsIn** | pencarian | `Lookup(Reasoning.SpouseHomeIsIn via Reasoning)` |
-| **SpouseHomeLinks.SpouseHomeStatedHere** | rumus | `If(And(IsStated, SpouseHomeIsIn), True())` |
-| **SpouseHomeLinks.SpouseHomeFromSpouseHomePathsCount** | agregasi | `Count(SpouseHomePaths via PathStart)` |
-| **SpouseHomeLinks.SpouseHomeHolds** | rumus | `If(Or(SpouseHomeStatedHere, SpouseHomeFromSpouseHomePathsCount > 0), True())` |
-| **SpouseHomeLinks.HomeWithIsIn** | pencarian | `Lookup(Reasoning.HomeWithIsIn via Reasoning)` |
-| **SpouseHomeLinks.SubpropertyIsOn** | pencarian | `Lookup(Reasoning.SubpropertyIsOn via Reasoning)` |
-| **SpouseHomeLinks.HomeWithHolds** | rumus | `If(And(IsStated, HomeWithIsIn, SpouseHomeIsIn, SubpropertyIsOn, Subject <> Object), True())` |
-| **SpouseHomeLinks.SpouseHomeIsConcluded** | rumus | `If(And(SpouseHomeHolds, Not(IsStated)), True())` |
-| **SpouseHomeLinks.SubjectLabel** | pencarian | `Lookup(Individuals.Name via Subject)` |
-| **SpouseHomeLinks.ObjectLabel** | pencarian | `Lookup(Individuals.Name via Object)` |
-| **SpouseHomeLinks.SpouseHomeIsStatedAndIn** | rumus | `And(IsStated, SpouseHomeIsIn)` |
-| **SpouseHomeLinks.ConclusionCount** | rumus | `If(SpouseHomeIsConcluded, 1, 0)` |
-| **SpouseHomeLinks.StatedCount** | rumus | `If(SpouseHomeIsStatedAndIn, 1, 0)` |
+| **KeepsHouseAtLinks.Name** | rumus | `Concat(SubjectLabel, " keeps house at ", ObjectLabel)` |
+| **KeepsHouseAtLinks.KeepsHouseAtIsIn** | pencarian | `Lookup(Reasoning.KeepsHouseAtIsIn via Reasoning)` |
+| **KeepsHouseAtLinks.KeepsHouseAtStatedHere** | rumus | `If(And(IsStated, KeepsHouseAtIsIn), True())` |
+| **KeepsHouseAtLinks.KeepsHouseAtFromHasHomeLinksCount** | agregasi | `Count(HasHomeLinks via Subject)` |
+| **KeepsHouseAtLinks.KeepsHouseAtFromSpouseHomeLinksCount** | agregasi | `Count(SpouseHomeLinks via Subject)` |
+| **KeepsHouseAtLinks.KeepsHouseAtFromSpouseHomePathsCount** | agregasi | `Count(SpouseHomePaths via PathStart)` |
+| **KeepsHouseAtLinks.KeepsHouseAtHolds** | rumus | `If(Or(KeepsHouseAtStatedHere, KeepsHouseAtFromHasHomeLinksCount > 0, KeepsHouseAtFromSpouseHomeLinksCount > 0, KeepsHouseAtFromSpouseHomePathsCount > 0), True())` |
+| **KeepsHouseAtLinks.LivesAtIsIn** | pencarian | `Lookup(Reasoning.LivesAtIsIn via Reasoning)` |
+| **KeepsHouseAtLinks.SubpropertyIsOn** | pencarian | `Lookup(Reasoning.SubpropertyIsOn via Reasoning)` |
+| **KeepsHouseAtLinks.LivesAtHolds** | rumus | `If(And(IsStated, KeepsHouseAtIsIn, LivesAtIsIn, SubpropertyIsOn, Subject <> Object), True())` |
+| **KeepsHouseAtLinks.KeepsHouseAtIsConcluded** | rumus | `If(And(KeepsHouseAtHolds, Not(IsStated)), True())` |
+| **KeepsHouseAtLinks.SubjectLabel** | pencarian | `Lookup(Individuals.Name via Subject)` |
+| **KeepsHouseAtLinks.ObjectLabel** | pencarian | `Lookup(Individuals.Name via Object)` |
+| **KeepsHouseAtLinks.KeepsHouseAtIsStatedAndIn** | rumus | `And(IsStated, KeepsHouseAtIsIn)` |
+| **KeepsHouseAtLinks.ConclusionCount** | rumus | `If(KeepsHouseAtIsConcluded, 1, 0)` |
+| **KeepsHouseAtLinks.StatedCount** | rumus | `If(KeepsHouseAtIsStatedAndIn, 1, 0)` |
 | **IsGrandparentOfLinks.Name** | rumus | `Concat(SubjectLabel, " is grandparent of ", ObjectLabel)` |
 | **IsGrandparentOfLinks.IsGrandparentOfIsIn** | pencarian | `Lookup(Reasoning.IsGrandparentOfIsIn via Reasoning)` |
 | **IsGrandparentOfLinks.IsGrandparentOfStatedHere** | rumus | `If(And(IsStated, IsGrandparentOfIsIn), True())` |
@@ -1840,6 +1834,22 @@ logika yang sama dengan yang disimpan dalam buku aturan, ditulis untuk pembaca b
 | **IsSiblingOfLinks.IsSiblingOfIsStatedAndIn** | rumus | `And(IsStated, IsSiblingOfIsIn)` |
 | **IsSiblingOfLinks.ConclusionCount** | rumus | `If(IsSiblingOfIsConcluded, 1, 0)` |
 | **IsSiblingOfLinks.StatedCount** | rumus | `If(IsSiblingOfIsStatedAndIn, 1, 0)` |
+| **LivesAtLinks.Name** | rumus | `Concat(SubjectLabel, " lives at ", ObjectLabel)` |
+| **LivesAtLinks.LivesAtIsIn** | pencarian | `Lookup(Reasoning.LivesAtIsIn via Reasoning)` |
+| **LivesAtLinks.LivesAtStatedHere** | rumus | `If(And(IsStated, LivesAtIsIn), True())` |
+| **LivesAtLinks.LivesAtFromHasHomeLinksCount** | agregasi | `Count(HasHomeLinks via Subject)` |
+| **LivesAtLinks.LivesAtFromKeepsHouseAtLinksCount** | agregasi | `Count(KeepsHouseAtLinks via Subject)` |
+| **LivesAtLinks.LivesAtFromParentHomeLinksCount** | agregasi | `Count(ParentHomeLinks via Subject)` |
+| **LivesAtLinks.LivesAtFromParentHomePathsCount** | agregasi | `Count(ParentHomePaths via PathStart)` |
+| **LivesAtLinks.LivesAtFromSpouseHomeLinksCount** | agregasi | `Count(SpouseHomeLinks via Subject)` |
+| **LivesAtLinks.LivesAtFromSpouseHomePathsCount** | agregasi | `Count(SpouseHomePaths via PathStart)` |
+| **LivesAtLinks.LivesAtHolds** | rumus | `If(Or(LivesAtStatedHere, LivesAtFromHasHomeLinksCount > 0, LivesAtFromKeepsHouseAtLinksCount > 0, LivesAtFromParentHomeLinksCount > 0, LivesAtFromParentHomePathsCount > 0, LivesAtFromSpouseHomeLinksCount > 0, LivesAtFromSpouseHomePathsCount > 0), True())` |
+| **LivesAtLinks.LivesAtIsConcluded** | rumus | `If(And(LivesAtHolds, Not(IsStated)), True())` |
+| **LivesAtLinks.SubjectLabel** | pencarian | `Lookup(Individuals.Name via Subject)` |
+| **LivesAtLinks.ObjectLabel** | pencarian | `Lookup(Individuals.Name via Object)` |
+| **LivesAtLinks.LivesAtIsStatedAndIn** | rumus | `And(IsStated, LivesAtIsIn)` |
+| **LivesAtLinks.ConclusionCount** | rumus | `If(LivesAtIsConcluded, 1, 0)` |
+| **LivesAtLinks.StatedCount** | rumus | `If(LivesAtIsStatedAndIn, 1, 0)` |
 | **TeachesAtLinks.Name** | rumus | `Concat(SubjectLabel, " teaches at ", ObjectLabel)` |
 | **TeachesAtLinks.TeachesAtIsIn** | pencarian | `Lookup(Reasoning.TeachesAtIsIn via Reasoning)` |
 | **TeachesAtLinks.TeachesAtStatedHere** | rumus | `If(And(IsStated, TeachesAtIsIn), True())` |
@@ -1851,23 +1861,6 @@ logika yang sama dengan yang disimpan dalam buku aturan, ditulis untuk pembaca b
 | **TeachesAtLinks.TeachesAtIsStatedAndIn** | rumus | `And(IsStated, TeachesAtIsIn)` |
 | **TeachesAtLinks.ConclusionCount** | rumus | `If(TeachesAtIsConcluded, 1, 0)` |
 | **TeachesAtLinks.StatedCount** | rumus | `If(TeachesAtIsStatedAndIn, 1, 0)` |
-| **HomeWithLinks.Name** | rumus | `Concat(SubjectLabel, " makes their home with ", ObjectLabel)` |
-| **HomeWithLinks.HomeWithIsIn** | pencarian | `Lookup(Reasoning.HomeWithIsIn via Reasoning)` |
-| **HomeWithLinks.HomeWithStatedHere** | rumus | `If(And(IsStated, HomeWithIsIn), True())` |
-| **HomeWithLinks.HomeWithFromParentHomeLinksCount** | agregasi | `Count(ParentHomeLinks via Subject)` |
-| **HomeWithLinks.HomeWithFromParentHomePathsCount** | agregasi | `Count(ParentHomePaths via PathStart)` |
-| **HomeWithLinks.HomeWithFromSpouseHomeLinksCount** | agregasi | `Count(SpouseHomeLinks via Subject)` |
-| **HomeWithLinks.HomeWithFromSpouseHomePathsCount** | agregasi | `Count(SpouseHomePaths via PathStart)` |
-| **HomeWithLinks.HoldsDirectly** | rumus | `If(Or(HomeWithStatedHere, HomeWithFromParentHomeLinksCount > 0, HomeWithFromParentHomePathsCount > 0, HomeWithFromSpouseHomeLinksCount > 0, HomeWithFromSpouseHomePathsCount > 0), True())` |
-| **HomeWithLinks.HomeWithReachCount** | agregasi | `Count(vw_home_with_links_closure_where_holds_directly via FromId)` |
-| **HomeWithLinks.TransitiveIsOn** | pencarian | `Lookup(Reasoning.TransitiveIsOn via Reasoning)` |
-| **HomeWithLinks.HomeWithHolds** | rumus | `If(Or(HoldsDirectly, And(TransitiveIsOn, HomeWithReachCount > 0)), True())` |
-| **HomeWithLinks.HomeWithIsConcluded** | rumus | `If(And(HomeWithHolds, Not(IsStated)), True())` |
-| **HomeWithLinks.SubjectLabel** | pencarian | `Lookup(Individuals.Name via Subject)` |
-| **HomeWithLinks.ObjectLabel** | pencarian | `Lookup(Individuals.Name via Object)` |
-| **HomeWithLinks.HomeWithIsStatedAndIn** | rumus | `And(IsStated, HomeWithIsIn)` |
-| **HomeWithLinks.ConclusionCount** | rumus | `If(HomeWithIsConcluded, 1, 0)` |
-| **HomeWithLinks.StatedCount** | rumus | `If(HomeWithIsStatedAndIn, 1, 0)` |
 | **IsClassmateOfLinks.Name** | rumus | `Concat(SubjectLabel, " is classmate of ", ObjectLabel)` |
 | **IsClassmateOfLinks.IsClassmateOfIsIn** | pencarian | `Lookup(Reasoning.IsClassmateOfIsIn via Reasoning)` |
 | **IsClassmateOfLinks.IsClassmateOfStatedHere** | rumus | `If(And(IsStated, IsClassmateOfIsIn), True())` |
@@ -1904,8 +1897,6 @@ logika yang sama dengan yang disimpan dalam buku aturan, ditulis untuk pembaca b
 | **Reasoning.AttendsLinksStatedCount** | agregasi | `Sum(AttendsLinks.StatedCount via Reasoning)` |
 | **Reasoning.HasHomeLinksConclusionCount** | agregasi | `Sum(HasHomeLinks.ConclusionCount via Reasoning)` |
 | **Reasoning.HasHomeLinksStatedCount** | agregasi | `Sum(HasHomeLinks.StatedCount via Reasoning)` |
-| **Reasoning.HomeWithLinksConclusionCount** | agregasi | `Sum(HomeWithLinks.ConclusionCount via Reasoning)` |
-| **Reasoning.HomeWithLinksStatedCount** | agregasi | `Sum(HomeWithLinks.StatedCount via Reasoning)` |
 | **Reasoning.IndividualsConclusionCount** | agregasi | `Sum(Individuals.ConclusionCount via Reasoning)` |
 | **Reasoning.IndividualsContradictionCount** | agregasi | `Sum(Individuals.ContradictionCount via Reasoning)` |
 | **Reasoning.IndividualsStatedCount** | agregasi | `Sum(Individuals.StatedCount via Reasoning)` |
@@ -1924,6 +1915,8 @@ logika yang sama dengan yang disimpan dalam buku aturan, ditulis untuk pembaca b
 | **Reasoning.IsSiblingOfLinksStatedCount** | agregasi | `Sum(IsSiblingOfLinks.StatedCount via Reasoning)` |
 | **Reasoning.IsSpouseOfLinksConclusionCount** | agregasi | `Sum(IsSpouseOfLinks.ConclusionCount via Reasoning)` |
 | **Reasoning.IsSpouseOfLinksStatedCount** | agregasi | `Sum(IsSpouseOfLinks.StatedCount via Reasoning)` |
+| **Reasoning.KeepsHouseAtLinksConclusionCount** | agregasi | `Sum(KeepsHouseAtLinks.ConclusionCount via Reasoning)` |
+| **Reasoning.KeepsHouseAtLinksStatedCount** | agregasi | `Sum(KeepsHouseAtLinks.StatedCount via Reasoning)` |
 | **Reasoning.LivesAtLinksConclusionCount** | agregasi | `Sum(LivesAtLinks.ConclusionCount via Reasoning)` |
 | **Reasoning.LivesAtLinksStatedCount** | agregasi | `Sum(LivesAtLinks.StatedCount via Reasoning)` |
 | **Reasoning.ParentHomeLinksConclusionCount** | agregasi | `Sum(ParentHomeLinks.ConclusionCount via Reasoning)` |
@@ -1950,41 +1943,11 @@ logika yang sama dengan yang disimpan dalam buku aturan, ditulis untuk pembaca b
 | **Reasoning.SchoolMemberCount** | agregasi | `Count(Individuals via Reasoning)` |
 | **Reasoning.StudentMemberCount** | agregasi | `Count(Individuals via Reasoning)` |
 | **Reasoning.TeacherMemberCount** | agregasi | `Count(Individuals via Reasoning)` |
-| **Reasoning.CountOfStatedFacts** | rumus | `AttendsLinksStatedCount + HasHomeLinksStatedCount + HomeWithLinksStatedCount + IndividualsStatedCount + IsAncestorOfLinksStatedCount + IsClassmateOfLinksStatedCount + IsFriendOfLinksStatedCount + IsGrandparentOfLinksStatedCount + IsParentOfLinksStatedCount + IsSiblingOfLinksStatedCount + IsSpouseOfLinksStatedCount + LivesAtLinksStatedCount + ParentHomeLinksStatedCount + PlaysAtLinksStatedCount + SpouseHomeLinksStatedCount + TeachesAtLinksStatedCount + TeachesLinksStatedCount` |
-| **Reasoning.CountOfConclusions** | rumus | `AttendsLinksConclusionCount + HasHomeLinksConclusionCount + HomeWithLinksConclusionCount + IndividualsConclusionCount + IsAncestorOfLinksConclusionCount + IsClassmateOfLinksConclusionCount + IsFriendOfLinksConclusionCount + IsGrandparentOfLinksConclusionCount + IsParentOfLinksConclusionCount + IsSiblingOfLinksConclusionCount + IsSpouseOfLinksConclusionCount + LivesAtLinksConclusionCount + ParentHomeLinksConclusionCount + PlaysAtLinksConclusionCount + SpouseHomeLinksConclusionCount + TeachesAtLinksConclusionCount + TeachesLinksConclusionCount` |
+| **Reasoning.CountOfStatedFacts** | rumus | `AttendsLinksStatedCount + HasHomeLinksStatedCount + IndividualsStatedCount + IsAncestorOfLinksStatedCount + IsClassmateOfLinksStatedCount + IsFriendOfLinksStatedCount + IsGrandparentOfLinksStatedCount + IsParentOfLinksStatedCount + IsSiblingOfLinksStatedCount + IsSpouseOfLinksStatedCount + KeepsHouseAtLinksStatedCount + LivesAtLinksStatedCount + ParentHomeLinksStatedCount + PlaysAtLinksStatedCount + SpouseHomeLinksStatedCount + TeachesAtLinksStatedCount + TeachesLinksStatedCount` |
+| **Reasoning.CountOfConclusions** | rumus | `AttendsLinksConclusionCount + HasHomeLinksConclusionCount + IndividualsConclusionCount + IsAncestorOfLinksConclusionCount + IsClassmateOfLinksConclusionCount + IsFriendOfLinksConclusionCount + IsGrandparentOfLinksConclusionCount + IsParentOfLinksConclusionCount + IsSiblingOfLinksConclusionCount + IsSpouseOfLinksConclusionCount + KeepsHouseAtLinksConclusionCount + LivesAtLinksConclusionCount + ParentHomeLinksConclusionCount + PlaysAtLinksConclusionCount + SpouseHomeLinksConclusionCount + TeachesAtLinksConclusionCount + TeachesLinksConclusionCount` |
 | **Reasoning.CountOfContradictions** | rumus | `IndividualsContradictionCount + IsParentOfLinksContradictionCount` |
 | **Reasoning.CountOfViolations** | rumus | `0` |
 | **Reasoning.IsConsistent** | rumus | `And(CountOfContradictions = 0, CountOfViolations = 0)` |
-| **SpouseHomePaths.Name** | rumus | `Concat(PathStartLabel, " makes their home with their spouse ", PathEndLabel)` |
-| **SpouseHomePaths.PathStart** | pencarian | `Lookup(IsSpouseOfLinks.Subject via Upper)` |
-| **SpouseHomePaths.PathEnd** | pencarian | `Lookup(IsSpouseOfLinks.Object via Upper)` |
-| **SpouseHomePaths.UpperHolds** | pencarian | `Lookup(IsSpouseOfLinks.IsSpouseOfHolds via Upper)` |
-| **SpouseHomePaths.Meets** | rumus | `PathStart <> PathEnd` |
-| **SpouseHomePaths.ChainIsOn** | pencarian | `Lookup(Reasoning.ChainIsOn via Reasoning)` |
-| **SpouseHomePaths.StartIsHasNoHomeStated** | pencarian | `Lookup(Individuals.IsHasNoHomeStated via PathStart)` |
-| **SpouseHomePaths.Holds** | rumus | `If(And(Meets, ChainIsOn, UpperHolds, StartIsHasNoHomeStated), True())` |
-| **SpouseHomePaths.SpouseHomeIsIn** | pencarian | `Lookup(Reasoning.SpouseHomeIsIn via Reasoning)` |
-| **SpouseHomePaths.SpouseHomeHolds** | rumus | `If(And(Holds, SpouseHomeIsIn), True())` |
-| **SpouseHomePaths.HomeWithIsIn** | pencarian | `Lookup(Reasoning.HomeWithIsIn via Reasoning)` |
-| **SpouseHomePaths.SubpropertyIsOn** | pencarian | `Lookup(Reasoning.SubpropertyIsOn via Reasoning)` |
-| **SpouseHomePaths.HomeWithHolds** | rumus | `If(And(Holds, HomeWithIsIn, SpouseHomeIsIn, SubpropertyIsOn, PathStart <> PathEnd), True())` |
-| **SpouseHomePaths.PathStartLabel** | pencarian | `Lookup(IsSpouseOfLinks.SubjectLabel via Upper)` |
-| **SpouseHomePaths.PathEndLabel** | pencarian | `Lookup(IsSpouseOfLinks.ObjectLabel via Upper)` |
-| **ParentHomePaths.Name** | rumus | `Concat(PathStartLabel, " makes their home with their parent ", PathEndLabel)` |
-| **ParentHomePaths.PathStart** | pencarian | `Lookup(IsParentOfLinks.Object via Upper)` |
-| **ParentHomePaths.PathEnd** | pencarian | `Lookup(IsParentOfLinks.Subject via Upper)` |
-| **ParentHomePaths.UpperHolds** | pencarian | `Lookup(IsParentOfLinks.IsChildOfHoldsReversed via Upper)` |
-| **ParentHomePaths.Meets** | rumus | `PathStart <> PathEnd` |
-| **ParentHomePaths.ChainIsOn** | pencarian | `Lookup(Reasoning.ChainIsOn via Reasoning)` |
-| **ParentHomePaths.StartIsChildAtHome** | pencarian | `Lookup(Individuals.IsChildAtHome via PathStart)` |
-| **ParentHomePaths.Holds** | rumus | `If(And(Meets, ChainIsOn, UpperHolds, StartIsChildAtHome), True())` |
-| **ParentHomePaths.ParentHomeIsIn** | pencarian | `Lookup(Reasoning.ParentHomeIsIn via Reasoning)` |
-| **ParentHomePaths.ParentHomeHolds** | rumus | `If(And(Holds, ParentHomeIsIn), True())` |
-| **ParentHomePaths.HomeWithIsIn** | pencarian | `Lookup(Reasoning.HomeWithIsIn via Reasoning)` |
-| **ParentHomePaths.SubpropertyIsOn** | pencarian | `Lookup(Reasoning.SubpropertyIsOn via Reasoning)` |
-| **ParentHomePaths.HomeWithHolds** | rumus | `If(And(Holds, HomeWithIsIn, ParentHomeIsIn, SubpropertyIsOn, PathStart <> PathEnd), True())` |
-| **ParentHomePaths.PathStartLabel** | pencarian | `Lookup(IsParentOfLinks.ObjectLabel via Upper)` |
-| **ParentHomePaths.PathEndLabel** | pencarian | `Lookup(IsParentOfLinks.SubjectLabel via Upper)` |
 | **IsGrandparentOfPaths.Name** | rumus | `Concat(PathStartLabel, " is grandparent of ", PathEndLabel, " through ", MiddleLabel)` |
 | **IsGrandparentOfPaths.PathStart** | pencarian | `Lookup(IsParentOfLinks.Subject via Upper)` |
 | **IsGrandparentOfPaths.Middle** | pencarian | `Lookup(IsParentOfLinks.Object via Upper)` |
@@ -2000,21 +1963,46 @@ logika yang sama dengan yang disimpan dalam buku aturan, ditulis untuk pembaca b
 | **IsGrandparentOfPaths.PathStartLabel** | pencarian | `Lookup(IsParentOfLinks.SubjectLabel via Upper)` |
 | **IsGrandparentOfPaths.MiddleLabel** | pencarian | `Lookup(IsParentOfLinks.ObjectLabel via Upper)` |
 | **IsGrandparentOfPaths.PathEndLabel** | pencarian | `Lookup(IsParentOfLinks.ObjectLabel via Lower)` |
-| **LivesAtPaths.Name** | rumus | `Concat(PathStartLabel, " lives at ", PathEndLabel, " through ", MiddleLabel)` |
-| **LivesAtPaths.PathStart** | pencarian | `Lookup(HomeWithLinks.Subject via Upper)` |
-| **LivesAtPaths.Middle** | pencarian | `Lookup(HomeWithLinks.Object via Upper)` |
-| **LivesAtPaths.LowerStart** | pencarian | `Lookup(HasHomeLinks.Subject via Lower)` |
-| **LivesAtPaths.PathEnd** | pencarian | `Lookup(HasHomeLinks.Object via Lower)` |
-| **LivesAtPaths.UpperHolds** | pencarian | `Lookup(HomeWithLinks.HomeWithHolds via Upper)` |
-| **LivesAtPaths.LowerHolds** | pencarian | `Lookup(HasHomeLinks.HasHomeHolds via Lower)` |
-| **LivesAtPaths.Meets** | rumus | `And(Middle = LowerStart, PathStart <> PathEnd)` |
-| **LivesAtPaths.ChainIsOn** | pencarian | `Lookup(Reasoning.ChainIsOn via Reasoning)` |
-| **LivesAtPaths.Holds** | rumus | `If(And(Meets, ChainIsOn, UpperHolds, LowerHolds), True())` |
-| **LivesAtPaths.LivesAtIsIn** | pencarian | `Lookup(Reasoning.LivesAtIsIn via Reasoning)` |
-| **LivesAtPaths.LivesAtHolds** | rumus | `If(And(Holds, LivesAtIsIn), True())` |
-| **LivesAtPaths.PathStartLabel** | pencarian | `Lookup(HomeWithLinks.SubjectLabel via Upper)` |
-| **LivesAtPaths.MiddleLabel** | pencarian | `Lookup(HomeWithLinks.ObjectLabel via Upper)` |
-| **LivesAtPaths.PathEndLabel** | pencarian | `Lookup(HasHomeLinks.ObjectLabel via Lower)` |
+| **SpouseHomePaths.Name** | rumus | `Concat(PathStartLabel, " lives at their spouse's home ", PathEndLabel, " through ", MiddleLabel)` |
+| **SpouseHomePaths.PathStart** | pencarian | `Lookup(IsSpouseOfLinks.Subject via Upper)` |
+| **SpouseHomePaths.Middle** | pencarian | `Lookup(IsSpouseOfLinks.Object via Upper)` |
+| **SpouseHomePaths.LowerStart** | pencarian | `Lookup(HasHomeLinks.Subject via Lower)` |
+| **SpouseHomePaths.PathEnd** | pencarian | `Lookup(HasHomeLinks.Object via Lower)` |
+| **SpouseHomePaths.UpperHolds** | pencarian | `Lookup(IsSpouseOfLinks.IsSpouseOfHolds via Upper)` |
+| **SpouseHomePaths.LowerHolds** | pencarian | `Lookup(HasHomeLinks.HasHomeHolds via Lower)` |
+| **SpouseHomePaths.Meets** | rumus | `And(Middle = LowerStart, PathStart <> PathEnd)` |
+| **SpouseHomePaths.ChainIsOn** | pencarian | `Lookup(Reasoning.ChainIsOn via Reasoning)` |
+| **SpouseHomePaths.StartIsHasNoHomeStated** | pencarian | `Lookup(Individuals.IsHasNoHomeStated via PathStart)` |
+| **SpouseHomePaths.Holds** | rumus | `If(And(Meets, ChainIsOn, UpperHolds, LowerHolds, StartIsHasNoHomeStated), True())` |
+| **SpouseHomePaths.SpouseHomeIsIn** | pencarian | `Lookup(Reasoning.SpouseHomeIsIn via Reasoning)` |
+| **SpouseHomePaths.SpouseHomeHolds** | rumus | `If(And(Holds, SpouseHomeIsIn), True())` |
+| **SpouseHomePaths.KeepsHouseAtIsIn** | pencarian | `Lookup(Reasoning.KeepsHouseAtIsIn via Reasoning)` |
+| **SpouseHomePaths.SubpropertyIsOn** | pencarian | `Lookup(Reasoning.SubpropertyIsOn via Reasoning)` |
+| **SpouseHomePaths.KeepsHouseAtHolds** | rumus | `If(And(Holds, KeepsHouseAtIsIn, SpouseHomeIsIn, SubpropertyIsOn, PathStart <> PathEnd), True())` |
+| **SpouseHomePaths.LivesAtIsIn** | pencarian | `Lookup(Reasoning.LivesAtIsIn via Reasoning)` |
+| **SpouseHomePaths.LivesAtHolds** | rumus | `If(And(Holds, KeepsHouseAtIsIn, LivesAtIsIn, SpouseHomeIsIn, SubpropertyIsOn, PathStart <> PathEnd), True())` |
+| **SpouseHomePaths.PathStartLabel** | pencarian | `Lookup(IsSpouseOfLinks.SubjectLabel via Upper)` |
+| **SpouseHomePaths.MiddleLabel** | pencarian | `Lookup(IsSpouseOfLinks.ObjectLabel via Upper)` |
+| **SpouseHomePaths.PathEndLabel** | pencarian | `Lookup(HasHomeLinks.ObjectLabel via Lower)` |
+| **ParentHomePaths.Name** | rumus | `Concat(PathStartLabel, " lives at a parent's home ", PathEndLabel, " through ", MiddleLabel)` |
+| **ParentHomePaths.PathStart** | pencarian | `Lookup(IsParentOfLinks.Object via Upper)` |
+| **ParentHomePaths.Middle** | pencarian | `Lookup(IsParentOfLinks.Subject via Upper)` |
+| **ParentHomePaths.LowerStart** | pencarian | `Lookup(KeepsHouseAtLinks.Subject via Lower)` |
+| **ParentHomePaths.PathEnd** | pencarian | `Lookup(KeepsHouseAtLinks.Object via Lower)` |
+| **ParentHomePaths.UpperHolds** | pencarian | `Lookup(IsParentOfLinks.IsChildOfHoldsReversed via Upper)` |
+| **ParentHomePaths.LowerHolds** | pencarian | `Lookup(KeepsHouseAtLinks.KeepsHouseAtHolds via Lower)` |
+| **ParentHomePaths.Meets** | rumus | `And(Middle = LowerStart, PathStart <> PathEnd)` |
+| **ParentHomePaths.ChainIsOn** | pencarian | `Lookup(Reasoning.ChainIsOn via Reasoning)` |
+| **ParentHomePaths.StartIsChildAtHome** | pencarian | `Lookup(Individuals.IsChildAtHome via PathStart)` |
+| **ParentHomePaths.Holds** | rumus | `If(And(Meets, ChainIsOn, UpperHolds, LowerHolds, StartIsChildAtHome), True())` |
+| **ParentHomePaths.ParentHomeIsIn** | pencarian | `Lookup(Reasoning.ParentHomeIsIn via Reasoning)` |
+| **ParentHomePaths.ParentHomeHolds** | rumus | `If(And(Holds, ParentHomeIsIn), True())` |
+| **ParentHomePaths.LivesAtIsIn** | pencarian | `Lookup(Reasoning.LivesAtIsIn via Reasoning)` |
+| **ParentHomePaths.SubpropertyIsOn** | pencarian | `Lookup(Reasoning.SubpropertyIsOn via Reasoning)` |
+| **ParentHomePaths.LivesAtHolds** | rumus | `If(And(Holds, LivesAtIsIn, ParentHomeIsIn, SubpropertyIsOn, PathStart <> PathEnd), True())` |
+| **ParentHomePaths.PathStartLabel** | pencarian | `Lookup(IsParentOfLinks.ObjectLabel via Upper)` |
+| **ParentHomePaths.MiddleLabel** | pencarian | `Lookup(IsParentOfLinks.SubjectLabel via Upper)` |
+| **ParentHomePaths.PathEndLabel** | pencarian | `Lookup(KeepsHouseAtLinks.ObjectLabel via Lower)` |
 | **TeachesAtPaths.Name** | rumus | `Concat(PathStartLabel, " teaches at ", PathEndLabel, " through ", MiddleLabel)` |
 | **TeachesAtPaths.PathStart** | pencarian | `Lookup(TeachesLinks.Subject via Upper)` |
 | **TeachesAtPaths.Middle** | pencarian | `Lookup(TeachesLinks.Object via Upper)` |
