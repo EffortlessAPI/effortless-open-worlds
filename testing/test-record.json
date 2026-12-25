@@ -259,6 +259,13 @@
    "fail": 0,
    "skipped": 0
   },
+  "testing/app/copy-image-frees-disk.test.mjs": {
+   "green": true,
+   "seconds": 1,
+   "pass": 2,
+   "fail": 0,
+   "skipped": 0
+  },
   "testing/app/countdown-is-one.test.mjs": {
    "green": true,
    "seconds": 0,
