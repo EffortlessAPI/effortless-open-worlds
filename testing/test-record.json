@@ -1316,6 +1316,13 @@
    "fail": 0,
    "skipped": 0
   },
+  "testing/app/test-database-per-build.test.mjs": {
+   "green": true,
+   "seconds": 7,
+   "pass": 2,
+   "fail": 0,
+   "skipped": 0
+  },
   "testing/app/test-databases.test.mjs": {
    "green": true,
    "seconds": 1,

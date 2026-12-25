@@ -17,32 +17,59 @@ import { layWorld } from '../../app/lib/layworld.mjs';
 export const SPEED_FACTOR = (() => { const f = Number(process.env.SPEED_FACTOR ?? 1); if (!(f >= 1)) throw new Error(`SPEED_FACTOR must be a number of at least 1, got ${process.env.SPEED_FACTOR}`); return f; })();
 export const PROJECT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const SLUG = path.basename(PROJECT);
-// The tests never touch the database the running app uses: they keep their own.
+// The tests never touch the database the running app uses: they keep their own, every name beginning with this.
 const TEST_DB = `erb_${SLUG.replace(/-/g, '_')}_test`;
-export const TEST_DATABASE_URL = `postgresql://postgres@localhost:5432/${TEST_DB}`;
 
 // ------------------------------------------------------------------ this project's app
 const psql = (db, q) => execFileSync('psql', ['-d', db, '-v', 'ON_ERROR_STOP=1', '-qAt', '-c', q], { encoding: 'utf8' }).trim();
-// The test database, loaded from the current build (reloaded when the build's SQL changes). No app
-// runs on it: it is what each app's own database is made from (freshDatabase).
-export const ensureTestDatabase = () => ensureBuildDatabase(TEST_DB, PROJECT);
-// A database loaded from a project's build (dir/postgres-bootstrap), made again only when the build's SQL changed.
-function ensureBuildDatabase(db, dir) {
+const exists = (db) => psql('postgres', `SELECT 1 FROM pg_database WHERE datname = '${db}'`) === '1';
+// The build's database: this build's SQL (postgres-bootstrap) loaded once, and what each app's own database is copied from
+// (freshDatabase). No app runs on it. Its NAME says which build it holds, and a loaded one is never loaded again or dropped by
+// a copy of the project at another build: until 2026-12-25 it had one name for every build (erb_<folder>_test), a copy whose
+// build differed dropped it and loaded its own, and a film (the app exported at a pinned commit, in a folder of this name)
+// and a test run here took it from each other while one of them was copying it (test-database-per-build.test.mjs).
+// It is loaded under a name of this process's own and renamed when it is whole, so nobody copies half of one; when two
+// processes load one build at once, the second finds the first's and drops its own.
+// Returns its name.
+const DAY = 24 * 3600 * 1000;
+export function ensureTestDatabase(dir = PROJECT) {
   const sql = ['01-drop-and-create-tables.sql', '02-create-functions.sql', '03-create-views.sql']
     .map((f) => fs.readFileSync(path.join(dir, 'postgres-bootstrap', f), 'utf8')).join('\n');
-  const stamp = `build:${crypto.createHash('sha256').update(sql).digest('hex').slice(0, 16)}`;
-  const exists = psql('postgres', `SELECT 1 FROM pg_database WHERE datname = '${db}'`) === '1';
-  const loaded = exists && psql('postgres', `SELECT shobj_description(oid, 'pg_database') FROM pg_database WHERE datname = '${db}'`) === stamp;
-  if (loaded) return;
-  console.log(`(loading the test database ${db} from this build)`);
-  if (exists) psql('postgres', `DROP DATABASE ${db} WITH (FORCE)`);
-  execFileSync('createdb', [db]);
-  execFileSync('bash', [path.join(dir, 'postgres-bootstrap', 'reset-rulebook-db.sh'), `postgresql://postgres@localhost:5432/${db}`], { cwd: dir, stdio: 'ignore' });
-  psql('postgres', `COMMENT ON DATABASE ${db} IS '${stamp}'`);
+  const stamp = crypto.createHash('sha256').update(sql).digest('hex').slice(0, 16);
+  const db = `${TEST_DB}_build_${stamp}`, loading = `${TEST_DB}_loading_${process.pid}`;
+  if (db.length > 63) throw new Error(`The build's database name ${db} is longer than Postgres keeps (63 characters): the project's folder name is too long`);
+  const today = new Date().toISOString().slice(0, 10), says = `build:${stamp} used:${today}`;
+  if (exists(db)) {
+    // (the day it was last copied from: what retires it, below)
+    if (psql('postgres', `SELECT shobj_description(oid, 'pg_database') FROM pg_database WHERE datname = '${db}'`) !== says) psql('postgres', `COMMENT ON DATABASE ${db} IS '${says}'`);
+    return db;
+  }
+  console.log(`(loading the build's database ${db})`);
+  psql('postgres', `DROP DATABASE IF EXISTS ${loading} WITH (FORCE)`);
+  execFileSync('createdb', [loading]);
+  try {
+    execFileSync('bash', [path.join(dir, 'postgres-bootstrap', 'reset-rulebook-db.sh'), `postgresql://postgres@localhost:5432/${loading}`], { cwd: dir, stdio: 'ignore' });
+    psql('postgres', `COMMENT ON DATABASE ${loading} IS '${says}'`);
+    try { psql('postgres', `ALTER DATABASE ${loading} RENAME TO ${db}`); } catch (e) {
+      if (!exists(db)) throw e;   // (another process loaded this same build meanwhile: its database is the one)
+      psql('postgres', `DROP DATABASE ${loading} WITH (FORCE)`);
+    }
+  } catch (e) { psql('postgres', `DROP DATABASE IF EXISTS ${loading} WITH (FORCE)`); throw e; }
+  // A build's database nobody copied from yesterday or today is dropped here, when another build is loaded (17 MB each; whoever
+  // wants that build again loads it again), and so is one a process left half loaded (it has no "build:" yet and its process is gone).
+  const others = psql('postgres', `SELECT datname || ' ' || coalesce(shobj_description(oid, 'pg_database'), '') FROM pg_database WHERE datname LIKE '${TEST_DB.replace(/_/g, '\\_')}\\_build\\_%' OR datname LIKE '${TEST_DB.replace(/_/g, '\\_')}\\_loading\\_%'`);
+  for (const line of others.split('\n').filter(Boolean)) {
+    const [name, , used] = line.split(' ');
+    const pid = Number(name.match(/_loading_(\d+)$/)?.[1]);
+    const stale = pid ? !alive(pid) : name !== db && (!used || Date.parse(today) - Date.parse(used.slice(5)) > DAY);
+    if (stale) psql('postgres', `DROP DATABASE IF EXISTS ${name}`);
+  }
+  return db;
 }
+const alive = (pid) => { try { process.kill(pid, 0); return true; } catch (e) { return e.code === 'EPERM'; } };
 
 // A database as the build loads it from the rulebook file, made again under this name (a copy of the
-// test database, which takes a quarter of a second). Each app a test starts runs on one of its own:
+// build's database, which takes a quarter of a second). Each app a test starts runs on one of its own:
 // the app keeps its versions there (the RulebookVersions table), so two apps on one database would
 // number each other's Saves. Returns its address.
 // Each such database is dropped when the test's process ends (test-databases.test.mjs: 170 were left on 2026-12-17), unless the
@@ -56,9 +83,9 @@ process.on('exit', () => {
 const made = (name, keep) => { if (!keep) testDatabases.add(name); return name; };
 export function freshDatabase(name, { keep = false } = {}) {
   made(name, keep);
-  ensureTestDatabase();
+  const build = ensureTestDatabase();
   psql('postgres', `DROP DATABASE IF EXISTS ${name} WITH (FORCE)`);
-  execFileSync('createdb', ['-T', TEST_DB, name]);
+  execFileSync('createdb', ['-T', build, name]);
   return `postgresql://postgres@localhost:5432/${name}`;
 }
 // The same database made again the slow way, as a build's database step does it (scripts/erb_project.py

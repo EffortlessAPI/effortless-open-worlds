@@ -43,8 +43,9 @@ the tests reads outside this repository.
 
 ## Tests
 
-The tests use databases of their own (`erb_<folder>_test`, made on first use) and temporary copies of the rulebook,
-so they never touch a running app. Run the one that covers what you changed; the whole folder takes about 25 minutes.
+The tests use databases of their own (every name begins `erb_<folder>_test`; the build's SQL is loaded once into
+`erb_<folder>_test_build_<the build's stamp>` and copied for each app a test starts) and temporary copies of the rulebook,
+so they never touch a running app, or a copy of the project at another build. Run the one that covers what you changed; the whole folder takes about 25 minutes.
 
 ```bash
 node --test testing/app/open-world.test.mjs      # the three engines, open world

@@ -31,7 +31,7 @@ node --test testing/app/standalone.test.mjs           # nothing outside this rep
 ```
 
 The app tests run their own server on their own database
-(`erb_effortless_open_worlds_test`, created on first use), so they never disturb a
+(a copy of `erb_effortless_open_worlds_test_build_<the build's stamp>`, loaded on first use), so they never disturb a
 running app, and they save only into temporary copies of the rulebook.
 
 ## Conformance
