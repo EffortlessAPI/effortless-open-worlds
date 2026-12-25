@@ -341,3 +341,6 @@ body.file-over::after { content: ''; position: fixed; inset: 10px; z-index: 90; 
 .house-card > .house-name .house-delete { right: 10px; }
 .house-body .when { margin: 0; font-size: 0.8rem; font-weight: 600; color: var(--fx); letter-spacing: 0.01em; }
 .house-card.pending .house-body .when { color: var(--flare); }
+/* The line that says what a house changed since the one it was saved from is the way to the comparison of the two. */
+.house-body .since a.since-compare { color: inherit; text-decoration: underline dotted; text-underline-offset: 3px; }
+.house-body .since a.since-compare:hover b { color: var(--fx); }

@@ -6,7 +6,7 @@ import { createComparer } from '../lib/compare.mjs';
 import { layWorldInto } from '../lib/layworld.mjs';
 import { syncCandidates } from '../lib/candidates.mjs';
 import { contentHash } from '../lib/versions.mjs';
-import { PROJECT, HUB, RUN_DIR, DATABASE_URL, FRONT } from '../core/env.mjs';
+import { HERE, PROJECT, HUB, RUN_DIR, DATABASE_URL, FRONT } from '../core/env.mjs';
 import { ws, versions, engines, explainer, effortless, engineIdOf, fill } from '../core/rows.mjs';
 import { first, route, versionList } from '../core/state.mjs';
 import { people } from './door.mjs';
@@ -67,7 +67,11 @@ async function houseAsked(who, given) {
   return { rows: fullRows(await people.rowsOf(h.key)), hash: h.hash, says: { ref: h.key, key: h.key, number: h.number, name: h.name ?? null, savedAt: h.savedAt ?? null, slug: await slugOfWorld(who, h.world) } };
 }
 
+// The comparison of two houses has an address of its own, /compare/<world>/v<a>/<world>/v<b> (F5 comes back to it): the page there asks for the answer.
+const COMPARE_ADDRESS = /^\/compare\/[^/]+\/v\d+\/[^/]+\/v\d+\/?$/;
+
 export function mount(app) {
+if (FRONT) app.get(COMPARE_ADDRESS, (req, res) => res.sendFile(path.join(HERE, 'public/compare.html')));
 app.get('/api/versions/compare', route(async (req) => answer(req, 'versions', await versionAsked(req.query.a), await versionAsked(req.query.b))));
 app.get('/api/houses/compare', route(async (req) => {
   if (!FRONT) throw new Error('Houses are compared at the front, where people sign in');

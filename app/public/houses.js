@@ -123,7 +123,8 @@ window.Houses = function ({ T, esc, texts }) {
     return parts;
   }
   // What a house says, in a line each: who and how much, the rules, and what changed since the version it was saved from.
-  function saysLines(v) {
+  // compare: the address of the comparison of this version with the one it was saved from (the line that says what changed since is then the way to it).
+  function saysLines(v, { compare = null } = {}) {
     const people = v.data.people.filter((p) => p.kind !== 'place').length;
     const who = whoIsIn(v, people);
     const stated = v.data.facts === 1 ? T('worlds-facts-one') : T('worlds-facts', { stated: v.data.facts });
@@ -134,7 +135,8 @@ window.Houses = function ({ T, esc, texts }) {
     let since = '';
     if (v.since && !v.mix) {              // (a mix says what it is a mix of, which is more than what it changed)
       const s = v.since, parts = sinceParts(s);
-      since = `<p class="since"><b>${esc(T('worlds-since', { number: s.number }))}</b> ${esc(parts.length ? parts.join(' · ') : T('worlds-since-quiet'))}</p>`;
+      const label = `<b>${esc(T('worlds-since', { number: s.number }))}</b>`;
+      since = `<p class="since">${compare ? `<a class="since-compare" href="${esc(compare)}" draggable="false" title="${esc(T('worlds-since-compare', { number: v.number, base: s.number }))}">${label}</a>` : label} ${esc(parts.length ? parts.join(' · ') : T('worlds-since-quiet'))}</p>`;
     }
     return `<p class="says" title="${esc(factsHover)}">${esc([who, stated, follow].filter(Boolean).join(' · '))}</p><p class="says rules-line" title="${esc(rulesHover)}">${esc(rules)}</p>${since}`;
   }

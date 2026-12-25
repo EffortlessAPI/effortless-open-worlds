@@ -597,7 +597,8 @@ details.pop > summary::-webkit-details-marker { display: none; }
 .versions-list th.says { white-space: nowrap; cursor: help; }
 .versions-list td.says { font-size: 0.86rem; line-height: 1.35; }
 .versions-list td.says-rules div { white-space: nowrap; }
-.versions-list td.says-data { max-width: 62ch; }
+.versions-list td.says-data { max-width: 26vw; }
+.versions-list td.says-data div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .versions-list td.says-data .since { margin-top: 3px; color: var(--ink); }
 .versions-list td.says-data .since b { font-weight: 600; color: var(--quiet); }
 button.danger { border-color: #b3261e; color: #b3261e; }

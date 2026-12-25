@@ -112,7 +112,40 @@ somebody attends) and said "Nobody attends a school" of an election or a brake j
 
 ## Tests
 
-`testing/app/compare-versions.test.mjs` (the answer, on each engine: one fact only; one rule only; a fact and a rule, a conclusion
-under each; one that takes both; what opens is what was compared), `compare-houses.test.mjs` (at home: the Town Hall and A Brake
-Job, the drop's Compare, the address), `compare-page.test.mjs` (the page in a real browser, wide and at a phone's width),
-`version-says-its-own-words.test.mjs` (what a version says, written first: red before the change).
+`testing/app/compare-versions.test.mjs` (the answer, on TypeScript, Postgres and the OWL rules: one fact only; one rule only; a fact and a
+rule, a conclusion under each; one that takes both; each of the four opened is the world compared; the three engines line for line the
+same), `compare-houses.test.mjs` (at home: the Town Hall and A Brake Job, the drop's Compare, a house's "Since" line, the address, a
+reload, the swap, a mix opened from the page), `compare-page.test.mjs` (the page in a real browser from the versions page, at 1920 by
+1080 and at a phone's width, another engine, the unsaved changes), `version-says-its-own-words.test.mjs` (what a version says, written
+first: red before the change).
+
+## Where it stands (2026-12-24)
+
+Built to this note and pushed: the answer and its two routes; `POST /api/versions/open`; what a version says of itself and what changed
+since its base (`saysOf`, `sinceOf` in `app/routes/versions.mjs`; `computeSays` and `changedSince` are gone); the page
+(`app/public/compare.html`, `compare.js`, `compare.css`); Compare in the list a house dropped on a house opens, the "Since v2:" line of
+a house as the way to the comparison with that version, Compare on each row of the versions page and on its unsaved row.
+
+How the page says things, decided while looking at it at 1920 by 1080:
+
+- A class the world works out is said as the name and the class ("June: Elected", "Invoice: Ready"), never "is a Ready": such a class is
+  named after what it finds, usually an adjective. A class somebody states or a rule concludes keeps "is a" with its article.
+- Headline lines that have one cause and are decided by the same differences are said together: the cause and what decides it once,
+  the lines under it. Six lines of one election were six repetitions of "Decided by Tomas votes for June".
+- The four worlds stand under the two sides, beside the conclusions, so the whole of a small comparison is one screen.
+- On the versions page every cell of what a version says is two lines, a longer one cut short and whole on hover: the rows stay as tall
+  as each other (owner, 2026-12-11), which a list of kinds that wrapped did not.
+
+Still open, and said in `PLAN.md`:
+
+- **How many facts of each kind a version states is still counted in the server** (`saysOf`: the stated, current facts of the reading,
+  by kind). The total is the world row's own `CountOfStatedFacts`. The platform's way is a field, `Properties.CountOfStatedFacts`
+  (an aggregation over `Statements`), and a build.
+- **"N more follow" on a house's card is the stored rulebook's count** (`Graphs.CountOfConclusions`), which concludes nothing for a
+  kind of fact a world brings: the Town Hall's card says 16 where its pages say 74. The true figure is the tables' own, which costs
+  a world computed for every house at home (about half a second each on TypeScript): to be asked for lazily, not at every look.
+- **On record means stated and current, read as two fields** (`Statements.IsStated` and the engine's `IsInEffectWhenStated`), put
+  together in `readingOf`. One field of the rulebook should say it.
+- A house of a template (a built-in world nobody saved) cannot be compared: only a person's own houses are dragged.
+- On a published front the comparison is computed by the front itself (its engines, its database's schema `world_tables_compare`),
+  not by a person's copy. Not yet seen on a stage.

@@ -26,8 +26,7 @@ A line leaves this file when it is committed, pushed and green in `testing/test-
 - **Sign-in on a stage**: the Sign in button's link (`login_url`) once the site has its address, and a check against open sign-up.
 - **The chat's key inside a copy**, as a Secret.
 - **Server code that decides something about facts** (found when the server was split into files, 2026-12-23), each a field the
-  rulebook is missing: `computeSays` and `changedSince` in `app/routes/versions.mjs` (a school's size setting by name, a place taken
-  for a school, stated facts counted in code); `sameValue`, `unwornPortrait`, the no-self-link check and the clock's top speed in
+  rulebook is missing: how many facts of each kind a version states, in `saysOf` of `app/routes/versions.mjs` (the comparison's section); `sameValue`, `unwornPortrait`, the no-self-link check and the clock's top speed in
   `app/routes/world.mjs`; the `applies_to` words in `app/routes/discuss.mjs`; `saidByTables` in `app/core/rows.mjs`.
 - **Two `fill` functions that differ**: the one in `app/core/rows.mjs` writes the word "undefined" for a value nobody gave, where
   `app/lib/explainer.mjs`'s throws. Making the first strict needs its callers read first.
@@ -58,15 +57,17 @@ Built, pushed and green (`validator-answer`, `validator-page`, `hermit-anywhere`
 - **A view's column name over 63 bytes** is cut short by Postgres (the hosted `rulebook-to-postgres` writes it whole): the app now finds the column by the
   name as the database kept it (`cutShort` in `app/lib/engines.mjs`); the tool could shorten such a name itself, as it does a function's.
 
-## Comparing two versions (owner, 2026-12-24; the design is `notes/comparing-versions.md`)
+## Comparing two versions (owner, 2026-12-24; `notes/comparing-versions.md`)
 
-Two saved versions of a world, and why their answers differ: what is on record in one only, which rules and settings differ, each
-conclusion that differs under its cause (the facts, the rules, both, either), and the four worlds, each openable. Being built to the
-note. Open until it is committed, pushed and green:
+Built and pushed: the answer on each engine, the page, Compare at home and on the versions page, and a version said in its own
+world's words. Open:
 
-- the answer (`app/lib/compare.mjs`, `GET /api/houses/compare`, `GET /api/versions/compare`) on each engine, and its tests;
-- the page (`/compare/...` at home, Compare on the versions page), its words, a house dropped on a house offering Compare;
-- what a version says of itself, in its own world's words (`computeSays`, `changedSince`), a test first.
+- **How many facts of each kind a version states is counted in the server** (`saysOf` in `app/routes/versions.mjs`); the field the
+  rulebook is missing is `Properties.CountOfStatedFacts`. "On record" is likewise two fields put together in `readingOf`
+  (`IsStated`, `IsInEffectWhenStated`): one field should say it.
+- **A house's "N more follow" is the stored rulebook's count**, which concludes nothing for a kind of fact a world brings (the Town
+  Hall's card says 16, its pages 74): the tables' count, asked for lazily.
+- The comparison on a published front (it is computed by the front, in the schema `world_tables_compare`): not yet seen on a stage.
 
 ## Found by a frame-by-frame review of five films of the app (2026-12-24), the app's to fix once
 

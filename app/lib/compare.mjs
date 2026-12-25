@@ -287,6 +287,9 @@ export function createComparer({ hubPath, liveHub, defaultEngine, projectDir, wo
       const ab = differ ? await world(a, b) : aa, ba = differ ? await world(b, a) : bb;
       const record = sides(a.reading, b.reading, { hub: bench.ws.hub, factTables: factTables() });
       const found = conclusions({ aa, ab, ba, bb }, a.reading, b.reading);
+      // (a fact on record in one version only, which the other version holds all the same: a rule concludes it there)
+      const heldIn = { a: holdingsOf(aa, a.reading, b.reading), b: holdingsOf(bb, a.reading, b.reading) };
+      for (const item of record.facts) if (item.kind === 'fact') item.concludedAnyway = heldIn[item.in === 'a' ? 'b' : 'a'].has(item.key);
 
       // The headline: what the world itself works out (a class one of its ClassDefinitions rows defines) and, when any of those is one its views draw, only those.
       const worked = found.lines.filter((l) => l.defined);
@@ -313,11 +316,14 @@ export function createComparer({ hubPath, liveHub, defaultEngine, projectDir, wo
       const summary = (w, facts, rules) => (w.error ? { facts, rules, error: w.error } : { facts, rules, hash: w.hash, stated: w.totals.CountOfStatedFacts, concluded: w.totals.CountOfConclusions, contradictions: w.totals.CountOfContradictions, consistent: w.totals.IsConsistent !== false,
         holds: headline.filter((h) => h.holds !== null).map((h) => h.key).filter((key) => (holdingsOf(w, a.reading, b.reading).get(key)?.value ?? null) !== null) });
       return { engine: engineId, ms: Date.now() - started, at: [aa, ab, ba, bb].some((w) => w.running) ? pinned : null, same: !differ,
-        record: { facts: record.facts, same: record.sameFacts }, rules: { differ: record.rules },
+        // (isA: the words of the kind of fact that says what somebody is, for a line that says a class: "is a")
+        isA: [...a.reading.properties, ...b.reading.properties].find((p) => p.PropertyKind === 'type')?.Label ?? null,
+        record: { facts: record.facts.map(plain), same: record.sameFacts }, rules: { differ: record.rules.map(plain) },
         conclusions: { same: found.same, lines: found.lines }, headline,
         worlds: { aa: summary(aa, 'a', 'a'), ab: summary(ab, 'a', 'b'), ba: summary(ba, 'b', 'a'), bb: summary(bb, 'b', 'b') } };
     });
   }
+  const plain = ({ rows, ...item }) => item;          // (an item's rows are how it is tried alone, here: a page reads the rest)
   const holdingsOf = (world, A, B) => holdings(world, [...A.properties, ...B.properties].find((p) => p.PropertyKind === 'type')?.PropertyId ?? 'isA');
 
   return { compare };

@@ -177,6 +177,9 @@
   const all = () => [...HOME.worlds.flatMap((t) => t.houses), ...HOME.templates];
   const find = (key) => all().find((h) => h.key === key);
   const mine = (key) => HOME.worlds.some((t) => t.houses.some((h) => h.key === key));
+  // The address of the comparison of two houses of the person's own (compare.html): /compare/<world>/v<a>/<world>/v<b>.
+  const placeOf = (key) => { const world = HOME.worlds.find((t) => t.houses.some((h) => h.key === key)); return `${encodeURIComponent(world.slug)}/v${world.houses.find((h) => h.key === key).number}`; };
+  const compareAt = (a, b) => `/compare/${placeOf(a)}/${placeOf(b)}`;
   function houseCard(h) {
     // A house is opened by a click on it, and dragged onto another to bring its facts into that house's rules (owner, 2026-12-15).
     // The world's name leads the card, large (owner, 2026-12-20: "move the name up to the top of the card, and maybe make it POP just a little bit more"),
@@ -187,7 +190,7 @@
       <div class="house-body">
         <p class="when" title="${esc(h.savedAt ? draw.exactly(h.savedAt) : '')}">${esc(draw.savedLine(h))}</p>
         ${inEngine(h) ? `<p class="engine-mark">${esc(T('home-in-engine'))}</p>` : ''}${parkedIn(h) ? `<p class="engine-mark parked">${esc(T('home-in-engine-unsaved'))}</p>` : ''}
-        ${draw.saysLines(h)}
+        ${draw.saysLines(h, { compare: h.since?.key ? compareAt(h.since.key, h.key) : null })}
         ${draw.engineSwitch(HOME.engines, picked.get(h.key) ?? h.engine ?? HOME.defaultEngine, `data-of="${esc(h.key)}" data-run`)}
       </div>
     </article>`;
@@ -283,7 +286,7 @@
         <p class="drop-line${drop.settings ? '' : ' chosen'}">${esc(setting(into))}</p><p class="drop-line${drop.settings ? ' chosen' : ''}">${esc(setting(from))}</p></section>
       <section data-group="view" class="drop-settings"><h4>${esc(T('home-drop-view'))}</h4>${box('data-view', drop.view, esc(T('home-drop-view-take', v)), T('home-drop-view-hint', v))}
         <p class="drop-line">${esc(differ())}</p></section>
-      <div class="drop-actions"><button type="button" class="primary" id="drop-go">${esc(T('home-drop-go'))}</button><button type="button" id="drop-cancel">${esc(T('home-drop-cancel'))}</button></div></div>`;
+      <div class="drop-actions"><button type="button" class="primary" id="drop-go">${esc(T('home-drop-go'))}</button>${mine(drop.from) && mine(drop.into) ? `<button type="button" id="drop-compare" title="${esc(T('home-drop-compare-hint'))}">${esc(T('home-drop-compare'))}</button>` : ''}<button type="button" id="drop-cancel">${esc(T('home-drop-cancel'))}</button></div></div>`;
   }
   function offerDrop(fromKey, intoKey) {
     if (fromKey === intoKey) return say(T('home-drop-self'));
@@ -384,6 +387,8 @@
         return drawDrop();
       }
       if (t.closest('#drop-cancel')) { drop = null; return drawDrop(); }
+      // The other question the same gesture asks: not "open this house's facts under that one's rules" but "why do the two differ" (the dropped house first).
+      if (t.closest('#drop-compare') && drop) { location.href = compareAt(drop.from, drop.into); return undefined; }
       if (t.closest('#drop-go') && drop) {
         const d = drop, into = find(d.into);
         drop = null; drawDrop();

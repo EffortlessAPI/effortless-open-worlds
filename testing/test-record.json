@@ -196,6 +196,20 @@
    "fail": 0,
    "skipped": 0
   },
+  "testing/app/compare-houses.test.mjs": {
+   "green": true,
+   "seconds": 10,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/compare-page.test.mjs": {
+   "green": true,
+   "seconds": 9,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
   "testing/app/compare-versions.test.mjs": {
    "green": true,
    "seconds": 32,
