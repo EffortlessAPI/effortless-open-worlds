@@ -1062,6 +1062,14 @@
       "portrait": {
         "emoji": "👥"
       }
+    },
+    {
+      "id": "PointsOfView",
+      "label": "Points of view",
+      "name": "Points of view",
+      "portrait": {
+        "emoji": "🔎"
+      }
     }
   ],
   "facts": [
@@ -5834,6 +5842,56 @@
       "Cast",
       "isA",
       "Widget"
+    ],
+    [
+      "PointsOfView",
+      "isA",
+      "Story"
+    ],
+    [
+      "PointsOfView",
+      "isStoryOf",
+      "Town"
+    ],
+    [
+      "PointsOfView",
+      "isStoryOf",
+      "Administration"
+    ],
+    [
+      "PointsOfView",
+      "isStoryOf",
+      "Process"
+    ],
+    [
+      "PointsOfView",
+      "uses",
+      "PointOfView"
+    ],
+    [
+      "PointsOfView",
+      "uses",
+      "Doors"
+    ],
+    [
+      "PointsOfView",
+      "uses",
+      "Vouchers"
+    ],
+    [
+      "PointsOfView",
+      "uses",
+      "Blanks"
+    ],
+    [
+      "PointsOfView",
+      "uses",
+      "Questions"
+    ],
+    [
+      "PointsOfView",
+      "uses",
+      "Cast"
     ]
   ],
   "rules": {

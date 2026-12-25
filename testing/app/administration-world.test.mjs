@@ -23,8 +23,9 @@ test('the file is read with its type, and a type that is no type is refused', ()
   // 2026-12-20: five more visualizers (Garage, Workflow, Fair, Railway, Kitchen), their widgets and stories (59); then the Family Tree and the Town Hall with
   // theirs, the world type Process, and the platform's own pages as visualizers (Graph, OWL and SHACL, LinkML, two form editors, the tables, the rulebook
   // editor, Excel, Docs): 82; and Discuss, the conversation as a view: 83; the Family Map with its four widgets and its story (2026-12-21): 89; then Pets (the widget Family history uses, 5ac506e), Job clock (Garage, ee7ce89) and
-  // Delivery clock (Kitchen, 1eb67e6), each added on purpose by the commit that built it and none of them counted here: 92; then Supplier (the Garage's widget for a parts supplier, 2026-12-22) and three more never counted either: 96
-  assert.equal(file.individuals.length, 96);
+  // Delivery clock (Kitchen, 1eb67e6), each added on purpose by the commit that built it and none of them counted here: 92; then Supplier (the Garage's widget for a parts supplier, 2026-12-22) and three more never counted either: 96;
+  // the HermiT validator, its six widgets and the story that uses them (Points of view: any world, seen from one thing; 2026-12-24): 104
+  assert.equal(file.individuals.length, 104);
   assert.throws(() => readWorldFile({ ...file, type: 'Planet' }), /type is "Planet"/);
   assert.equal(readWorldFile({ ...file, type: undefined }).type, undefined, 'a file that says no type is a Town');
 });
@@ -58,6 +59,6 @@ test('laid into an app, the catalog says what it states and the rules conclude t
     assert.deepEqual(value('Dwelling', 'supportsTerm'), [NS + 'Student', NS + 'hasAddress', NS + 'isParentOf', NS + 'isSpouseOf'].sort());
     // A defined class, closed world: the one widget no story uses (the street's hover on links is drawn by every story's lines, and by none of them as a part)
     assert.deepEqual(world.isA.filter((m) => m.class === 'UnusedWidget').map((m) => m.individual), ['LinksOnHover']);
-    assert.equal(world.individuals.length, 96);
+    assert.equal(world.individuals.length, 104);
   } finally { app.stop(); }
 });
