@@ -67,6 +67,15 @@ jobs:
           npm install -g @effortlessapi/cli
           command -v effortless
 
+      # The two documentation pages the app serves (app/public/rulespeak/ and app/public/world-docs/ documentation.html, 26 MB each) are git-ignored and
+      # made by the build's steps rulebooktorulespeak and worldrulebooktodocumentation (effortless.json): the same two calls, here, in their folders.
+      # Without them the pages answer 404 (concepts, front, lap, stops-page: nightly run 51668418444). The step fails when a page is not made.
+      - name: The documentation pages the build writes
+        run: |
+          (cd app/public/rulespeak && effortless rulebook-to-documentation -i ../../../effortless-rulebook/effortless-rulebook.json -p languages=all -p rulespeak=true)
+          (cd app/public/world-docs && effortless rulebook-to-documentation -i ../../../world-tables/effortless-rulebook.rulebook.json -p languages=all -p rulespeak=true)
+          ls -la app/public/rulespeak/documentation.html app/public/world-docs/documentation.html
+
       - name: The slow tests (every file the quick run leaves out)
         run: node testing/run-all.mjs --over 30
 

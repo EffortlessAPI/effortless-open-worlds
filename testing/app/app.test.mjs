@@ -186,18 +186,20 @@ for (const engine of ['typescript', 'owl', 'postgres']) {
 
 // The TypeScript engine is the generated SDK called inside the app's own process:
 // a click is one evaluate() over the live rows. No Python, no second process, no
-// files. The server runs here with only node, npm and /bin (npm's shell) on its
+// files. The server runs here with only node, npm and sh on its
 // PATH (npm builds the SDK's dist/ if the build left it stale), and a ticked rule
 // must still reach the page, quickly. (Until 2026-11-26 every click went
 // python3 -> node -> temp files, about 0.5 s each.)
 test('the TypeScript engine computes in the app process, with no python3 on the PATH', async () => {
   const bin = tempDir('worlds-bin-');
-  for (const tool of ['node', 'npm']) {
+  // node, npm and sh (what npm runs its scripts with) only: not /bin, which holds python3 on a Linux machine whose python3 is /usr/bin's
+  // (a runner: nightly run 51668418444). `which` is asked by its full path.
+  for (const tool of ['node', 'npm', 'sh']) {
     const found = spawnSync('which', [tool], { encoding: 'utf8' }).stdout.trim();
     assert.ok(found, `${tool} is on this machine`);
     fs.symlinkSync(found, path.join(bin, tool));
   }
-  const PATH = `${bin}:/bin`;
+  const PATH = bin;
   assert.notEqual(spawnSync('/usr/bin/which', ['python3'], { env: { PATH } }).status, 0, 'python3 is not reachable on this PATH');
   const app = await startApp({ engine: 'typescript', port: 43294, env: { RULEBOOK_PATH: copyOfHub(), PATH } });
   try {

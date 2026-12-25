@@ -289,7 +289,7 @@ formulas. `TOWNS-PLAN.md` ("One stored rulebook; the town as tables is generated
     edited in the file is the town's SETTING changed (`Graphs.BigSchoolMinSize`): the row goes on taking its number
     from the setting. A definition taken out of the file is its row removed; one changed is its row changed; a
     closed-world row, which the file never held, stays; a file that names no definition says nothing about them.
-  - `testing/tables/platform.py defined` asks HermiT who is of each class, and `town-tables.test.mjs` holds the tables
+  - `testing/tables/platform_calls.py defined` asks HermiT who is of each class, and `town-tables.test.mjs` holds the tables
     to that on the committed town at settings 1, 2, 3 and 5 and on every built-in town. `owl.test.mjs` holds the file
     and the way back in the running app.
   - **The tables hold the definitions as rows too, and written back as OWL they say them** (since

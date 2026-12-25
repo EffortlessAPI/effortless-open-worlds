@@ -35,7 +35,7 @@ import { drawWorld, readWorldFile, worldRows } from '../../app/lib/worldfile.mjs
 import { stepByStepOf } from '../../app/lib/candidates.mjs';
 
 const TABLES = 'world-tables/effortless-rulebook.rulebook.json';
-const PLATFORM = path.join(PROJECT, 'testing', 'tables', 'platform.py');
+const PLATFORM = path.join(PROJECT, 'testing', 'tables', 'platform_calls.py');
 const HUB = committedHub();
 const ws = new Workspace(HUB);
 const hubEngine = createEngines({ ws, projectDir: PROJECT, databaseUrl: null }).get('typescript');

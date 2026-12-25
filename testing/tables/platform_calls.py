@@ -1,15 +1,15 @@
 """What the generated tables are held to, asked of the platform's own runtime (app/platform).
 
-    python3 platform.py tables <stored-rulebook.json> <out.json>
+    python3 platform_calls.py tables <stored-rulebook.json> <out.json>
         The world as tables with their reasoning, as the build step `worldtables` writes it: the same call, with the same
         options (no rule concludes a self link; a switch for each property).
 
-    python3 platform.py reasoner <stored-rulebook.json> <tables.json>
+    python3 platform_calls.py reasoner <stored-rulebook.json> <tables.json>
         Prints JSON: what an OWL 2 RL reasoner (owlrl, which knows nothing of rulebooks) concludes from the stored
         rulebook written as OWL, in the tables' names; and whether the tables, written back as OWL, are the ontology
         the stored rulebook is (graph for graph, the tool's own notes aside).
 
-    python3 platform.py defined <stored-rulebook.json> [--also-without-distinct]
+    python3 platform_calls.py defined <stored-rulebook.json> [--also-without-distinct]
         Prints JSON: who HermiT (through the platform's owl_reasoner) says is of each class the stored rulebook DEFINES
         as rows (ClassDefinitions), from the rulebook written as OWL with those definitions (the tool's to_owl
         ``definitions``: the number a definition takes from a setting pinned at its value, the individuals declared
