@@ -9,6 +9,8 @@ _Jessica Talisman's ontology explainer, as a rulebook: the page's ten facts, fiv
 
 ## 1 Бизнес-словарь
 
+_Примеры данных не показаны: the formula simulator failed to run: timed out. Значение не отображается вместо возможно неверного._
+
 | Термин | Описание | Пояснение |
 |------|-------------|-------------------|
 | **Graph** | The explainer page as one graph: its wording variables and its totals. | — |
@@ -63,17 +65,6 @@ _Jessica Talisman's ontology explainer, as a rulebook: the page's ten facts, fiv
 | Next House Number | Вычисляется как max house number, если max house number больше 100, во всех остальных случаях — 100 плюс 1. | _The number a new house of the world is given (a person dragged onto the empty lot of the street makes one): the next after the highest a house has, and 101 when none has one higher than 100 (owner, 2026-12-13: 101 Main St when none is stated)._ |
 | Next Candidate Sort Order | Вычисляется как max sort order плюс 1. | _Order 2. The sort order a new candidate fact, or a fact removed from the list, takes._ |
 
-<details open>
-<summary>Примеры данных</summary>
-
-| Label | World ID | World Description | World Source | World Type | Literal Quote | Literal Type Marker | Built in Source Text | User Source Text | No Conclusions Text | Rounds | Big School Min Size | Big School is on | Big School Student is on | Empty Building is on | Street Friends Play is on | Street Juggler is on | Street Sibling Fights is on | Street Favorite Color is on | Street Address is on | Street Student Cap is on | Street Go to School is on | Street Big School is on | Street School Bus is on | Street Empty School is on | Street Speed | Street Note is Closed | Clock Instant | Clock Set At | Clock is Running | Clock Speed | Name ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Violations ƒ | Is Consistent ƒ | Count of Pending Conclusions ƒ | Is Complete ƒ | Conclusions Message ƒ | Count of Facts to Add ƒ | Has Facts to Add ƒ | Next Fact Sort Order ƒ | Max Activation Seq ƒ | Next Activation Seq ƒ | Max Listed Sort Order ƒ | Next Listed Sort Order ƒ | Max Sort Order ƒ | Max House Number ƒ | Next House Number ƒ | Next Candidate Sort Order ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Bremen Musician Town | bremen-musician-town | Four friends in third grade at Bremen Elementary, nicknamed for the donkey, the dog, the cat and the rooster of the old tale, with a family of three generations, their teacher and the bandstand on the square. | After "The Town Musicians of Bremen" (Brothers Grimm, 1819), which is in the public domain. Only the four nicknames come from the tale; every person and place is invented for this project. | Town | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | These facts and selected rules add no further conclusions. Try another fact or rule. | 3 | 3 | true | true | true | true | true | true | true | true | true | true | true | true | true | 2 | true | 2026-12-20T12:00:00Z | 2026-12-20T12:00:00Z | true | 1 | Bremen Musician Town | 40 | 30 | 0 | true | 0 | true | — | 16 | true | 9 | 56 | 57 | 56 | 57 | 1257 | 16 | 101 | 1258 |
-
-_ƒ обозначает вычисляемый столбец._
-
-</details>
-
 | Термин | Описание | Пояснение |
 |------|-------------|-------------------|
 | **Rule** | The rule switches: the five of her page, and the two this rebuild added (IsAddition). | — |
@@ -88,19 +79,6 @@ _ƒ обозначает вычисляемый столбец._
 | Is Required | Определённый атрибут. | _TRUE when a link this rule gives its other end to cannot exist without it (is child of needs Inverse, a friend link needs Symmetric): ticking the link switches the rule on. FALSE for a rule that only adds conclusions._ |
 | Name | Совпадает с label. | _Order 1. The rule's name._ |
 
-<details open>
-<summary>Примеры данных</summary>
-
-| Label | Explanation | Is Enabled | Sort Order | Is Addition | Glyph | Pick Group | Axiom Column | Is Required | Name ƒ |
-|---|---|---|---|---|---|---|---|---|---|
-| Inverse | A parent link also gives a child link between the same two people. | true | 1 | false | ⇄ | family | InverseLabel | true | Inverse |
-| Symmetric | A friend link or a spouse link is true for both people. | true | 2 | false | ↔ | friends | IsSymmetric | true | Symmetric |
-| Property chain | A parent of a parent is a grandparent. | true | 4 | false | ∘ | family | ChainOf | false | Property chain |
-
-_ƒ обозначает вычисляемый столбец._
-
-</details>
-
 | Термин | Описание | Пояснение |
 |------|-------------|-------------------|
 | **Firing Kind** | The ways a rule can apply. Domain and range belong to one rule but are worded apart; 'disjoint' names the rule the disjointness checks answer to; 'subproperty' and 'transitive' are the two kinds this rebuild added. | — |
@@ -109,19 +87,6 @@ _ƒ обозначает вычисляемый столбец._
 | Sort Order | Определённый атрибут. | _Order in which the page's reasoner tries the kinds for one fact._ |
 | Name | Совпадает с wording. | _Order 1. The kind's wording._ |
 | Rule Enabled | Истинно, когда связанный «rule» является «enabled». | _Order 1. Whether the owning rule is switched on._ |
-
-<details open>
-<summary>Примеры данных</summary>
-
-| Wording | Sort Order | Name ƒ | Rule Enabled ƒ |
-|---|---|---|---|
-| inverse rule | 1 | inverse rule | true |
-| symmetric rule | 2 | symmetric rule | true |
-| property chain rule | 3 | property chain rule | true |
-
-_ƒ обозначает вычисляемый столбец._
-
-</details>
 
 | Термин | Описание | Пояснение |
 |------|-------------|-------------------|
@@ -149,19 +114,6 @@ _ƒ обозначает вычисляемый столбец._
 | Is in Graph | Истинно, когда выполняется хотя бы одно из следующего: count as subject больше 0 или count as object больше 0. | _Order 18. True when the graph draws this thing._ |
 | Node Kind | Определяется по приоритету: пустая строка, если kind пусто; «class», если kind равно «class»; «place», если count as place больше 0; во всех остальных случаях — «person». | _Order 18. How the graph draws the thing: a class, a place someone attends, or a person._ |
 
-<details open>
-<summary>Примеры данных</summary>
-
-| Label | Kind | Sort Order | Sub Class of | Disjoint With | Is Carried | Is Out of Ontology | Badge | Portrait Name ƒ | Portrait Page ƒ | Portrait Image ƒ | Name ƒ | Node Key ƒ | Count of Children ƒ | Count of Grandchildren ƒ | Count of Descendants ƒ | Count As Place ƒ | Count As Subject ƒ | Count As Object ƒ | Is in Graph ƒ | Node Kind ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Otto | individual | 1 | — | — | false | — | — | Otto Miller | world:bremen-musician-town | data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bface%26quot%3B%3A%7B%26quot%3Bage%26quot%3B%3A%26quot%3Belder%26quot%3B%2C%26quot%3Bhair%26quot%3B%3A%26quot%3Bbald%26quot%3B%2C%26quot%3Bskin%26quot%3B%3A%26quot%3B%23f2c7a5%26quot%3B%2C%26quot%3Bshirt%26quot%3B%3A%26quot%3B%236b7a5a%26quot%3B%2C%26quot%3Bglasses%26quot%3B%3Atrue%7D%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23f6e7db%22%2F%3E%3Cpath%20d%3D%22M6%2064%20Q8%2050.5%2026%2047.5%20L38%2047.5%20Q56%2050.5%2058%2064%20Z%22%20fill%3D%22%236b7a5a%22%2F%3E%3Crect%20x%3D%2227.5%22%20y%3D%2240.5%22%20width%3D%229%22%20height%3D%229%22%20rx%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2215.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2248.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2229%22%20r%3D%2216.5%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Cpath%20d%3D%22M15.5%2029%20Q12.5%2021%2018.5%2019%20L18.5%2031%20Z%20M48.5%2029%20Q51.5%2021%2045.5%2019%20L45.5%2031%20Z%22%20fill%3D%22%23c9c9cf%22%2F%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Cpath%20d%3D%22M21%2024.5%20h8%20M35%2024.5%20h8%22%20stroke%3D%22%23c9c9cf%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M22%2034.5%20q2%201.4%204%200%20M38%2034.5%20q2%201.4%204%200%22%20stroke%3D%22%2300000033%22%20stroke-width%3D%221%22%20fill%3D%22none%22%2F%3E%3Cpath%20d%3D%22M27%2038%20Q32%2042.5%2037%2038%22%20stroke%3D%22%237a2e2e%22%20stroke-width%3D%221.7%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%232b2b33%22%20stroke-width%3D%221.3%22%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2230%22%20r%3D%224.6%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2230%22%20r%3D%224.6%22%2F%3E%3Cpath%20d%3D%22M30.1%2030%20h3.8%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E | Otto | Otto | 1 | 0 | 0 | 0 | 4 | 1 | true | person |
-| Martin | individual | 2 | — | — | false | — | — | Martin Miller | world:bremen-musician-town | data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bface%26quot%3B%3A%7B%26quot%3Bage%26quot%3B%3A%26quot%3Badult%26quot%3B%2C%26quot%3Bhair%26quot%3B%3A%26quot%3Bshort%26quot%3B%2C%26quot%3BhairColor%26quot%3B%3A%26quot%3B%235a3a22%26quot%3B%2C%26quot%3Bskin%26quot%3B%3A%26quot%3B%23f2c7a5%26quot%3B%2C%26quot%3Bshirt%26quot%3B%3A%26quot%3B%233b6fb6%26quot%3B%2C%26quot%3Bbeard%26quot%3B%3Atrue%7D%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23e2f1df%22%2F%3E%3Cpath%20d%3D%22M6%2064%20Q8%2050.5%2026%2047.5%20L38%2047.5%20Q56%2050.5%2058%2064%20Z%22%20fill%3D%22%233b6fb6%22%2F%3E%3Crect%20x%3D%2227.5%22%20y%3D%2240.5%22%20width%3D%229%22%20height%3D%229%22%20rx%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2215.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2248.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2229%22%20r%3D%2216.5%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Cpath%20d%3D%22M15.5%2026%20Q15.5%209.5%2032%2010.5%20Q48.5%209.5%2048.5%2026%20Q44.5%2018.5%2032%2018.5%20Q19.5%2018.5%2015.5%2026%20Z%22%20fill%3D%22%235a3a22%22%2F%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Cpath%20d%3D%22M18.5%2033%20Q32%2054.5%2045.5%2033%20Q32%2043%2018.5%2033%20Z%22%20fill%3D%22%235a3a22%22%2F%3E%3Cpath%20d%3D%22M27%2038%20Q32%2042.5%2037%2038%22%20stroke%3D%22%237a2e2e%22%20stroke-width%3D%221.7%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E | Martin | Martin | 1 | 0 | 0 | 0 | 6 | 3 | true | person |
-| Clara | individual | 3 | — | — | false | — | — | Clara Miller | world:bremen-musician-town | data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bface%26quot%3B%3A%7B%26quot%3Bage%26quot%3B%3A%26quot%3Badult%26quot%3B%2C%26quot%3Bhair%26quot%3B%3A%26quot%3Bbun%26quot%3B%2C%26quot%3BhairColor%26quot%3B%3A%26quot%3B%238a5a2b%26quot%3B%2C%26quot%3Bskin%26quot%3B%3A%26quot%3B%23f6d3b3%26quot%3B%2C%26quot%3Bshirt%26quot%3B%3A%26quot%3B%23b65b8a%26quot%3B%7D%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23e2f1df%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2210.5%22%20r%3D%226%22%20fill%3D%22%238a5a2b%22%2F%3E%3Cpath%20d%3D%22M6%2064%20Q8%2050.5%2026%2047.5%20L38%2047.5%20Q56%2050.5%2058%2064%20Z%22%20fill%3D%22%23b65b8a%22%2F%3E%3Crect%20x%3D%2227.5%22%20y%3D%2240.5%22%20width%3D%229%22%20height%3D%229%22%20rx%3D%223%22%20fill%3D%22%23f6d3b3%22%2F%3E%3Ccircle%20cx%3D%2215.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23f6d3b3%22%2F%3E%3Ccircle%20cx%3D%2248.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23f6d3b3%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2229%22%20r%3D%2216.5%22%20fill%3D%22%23f6d3b3%22%2F%3E%3Cpath%20d%3D%22M15.5%2026%20Q15.5%209.5%2032%2010.5%20Q48.5%209.5%2048.5%2026%20Q44.5%2018.5%2032%2018.5%20Q19.5%2018.5%2015.5%2026%20Z%22%20fill%3D%22%238a5a2b%22%2F%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Cpath%20d%3D%22M27%2038%20Q32%2042.5%2037%2038%22%20stroke%3D%22%237a2e2e%22%20stroke-width%3D%221.7%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E | Clara | Clara | 0 | 0 | 0 | 0 | 4 | 1 | true | person |
-
-_ƒ обозначает вычисляемый столбец._
-
-</details>
-
 | Термин | Описание | Пояснение |
 |------|-------------|-------------------|
 | **Portrait** | The pictures of the town's people and places, including those of people a reader may add. | — |
@@ -171,37 +123,11 @@ _ƒ обозначает вычисляемый столбец._
 | Sort Order | Определённый атрибут. | _Position in the credits._ |
 | Name | Совпадает с display name. | _Order 1. The portrait's name._ |
 
-<details open>
-<summary>Примеры данных</summary>
-
-| Display Name | Page | Image | Sort Order | Name ƒ |
-|---|---|---|---|---|
-| Otto Miller | world:bremen-musician-town | data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bface%26quot%3B%3A%7B%26quot%3Bage%26quot%3B%3A%26quot%3Belder%26quot%3B%2C%26quot%3Bhair%26quot%3B%3A%26quot%3Bbald%26quot%3B%2C%26quot%3Bskin%26quot%3B%3A%26quot%3B%23f2c7a5%26quot%3B%2C%26quot%3Bshirt%26quot%3B%3A%26quot%3B%236b7a5a%26quot%3B%2C%26quot%3Bglasses%26quot%3B%3Atrue%7D%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23f6e7db%22%2F%3E%3Cpath%20d%3D%22M6%2064%20Q8%2050.5%2026%2047.5%20L38%2047.5%20Q56%2050.5%2058%2064%20Z%22%20fill%3D%22%236b7a5a%22%2F%3E%3Crect%20x%3D%2227.5%22%20y%3D%2240.5%22%20width%3D%229%22%20height%3D%229%22%20rx%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2215.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2248.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2229%22%20r%3D%2216.5%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Cpath%20d%3D%22M15.5%2029%20Q12.5%2021%2018.5%2019%20L18.5%2031%20Z%20M48.5%2029%20Q51.5%2021%2045.5%2019%20L45.5%2031%20Z%22%20fill%3D%22%23c9c9cf%22%2F%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Cpath%20d%3D%22M21%2024.5%20h8%20M35%2024.5%20h8%22%20stroke%3D%22%23c9c9cf%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M22%2034.5%20q2%201.4%204%200%20M38%2034.5%20q2%201.4%204%200%22%20stroke%3D%22%2300000033%22%20stroke-width%3D%221%22%20fill%3D%22none%22%2F%3E%3Cpath%20d%3D%22M27%2038%20Q32%2042.5%2037%2038%22%20stroke%3D%22%237a2e2e%22%20stroke-width%3D%221.7%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%232b2b33%22%20stroke-width%3D%221.3%22%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2230%22%20r%3D%224.6%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2230%22%20r%3D%224.6%22%2F%3E%3Cpath%20d%3D%22M30.1%2030%20h3.8%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E | 1 | Otto Miller |
-| Martin Miller | world:bremen-musician-town | data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bface%26quot%3B%3A%7B%26quot%3Bage%26quot%3B%3A%26quot%3Badult%26quot%3B%2C%26quot%3Bhair%26quot%3B%3A%26quot%3Bshort%26quot%3B%2C%26quot%3BhairColor%26quot%3B%3A%26quot%3B%235a3a22%26quot%3B%2C%26quot%3Bskin%26quot%3B%3A%26quot%3B%23f2c7a5%26quot%3B%2C%26quot%3Bshirt%26quot%3B%3A%26quot%3B%233b6fb6%26quot%3B%2C%26quot%3Bbeard%26quot%3B%3Atrue%7D%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23e2f1df%22%2F%3E%3Cpath%20d%3D%22M6%2064%20Q8%2050.5%2026%2047.5%20L38%2047.5%20Q56%2050.5%2058%2064%20Z%22%20fill%3D%22%233b6fb6%22%2F%3E%3Crect%20x%3D%2227.5%22%20y%3D%2240.5%22%20width%3D%229%22%20height%3D%229%22%20rx%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2215.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2248.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2229%22%20r%3D%2216.5%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Cpath%20d%3D%22M15.5%2026%20Q15.5%209.5%2032%2010.5%20Q48.5%209.5%2048.5%2026%20Q44.5%2018.5%2032%2018.5%20Q19.5%2018.5%2015.5%2026%20Z%22%20fill%3D%22%235a3a22%22%2F%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Cpath%20d%3D%22M18.5%2033%20Q32%2054.5%2045.5%2033%20Q32%2043%2018.5%2033%20Z%22%20fill%3D%22%235a3a22%22%2F%3E%3Cpath%20d%3D%22M27%2038%20Q32%2042.5%2037%2038%22%20stroke%3D%22%237a2e2e%22%20stroke-width%3D%221.7%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E | 2 | Martin Miller |
-| Clara Miller | world:bremen-musician-town | data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bface%26quot%3B%3A%7B%26quot%3Bage%26quot%3B%3A%26quot%3Badult%26quot%3B%2C%26quot%3Bhair%26quot%3B%3A%26quot%3Bbun%26quot%3B%2C%26quot%3BhairColor%26quot%3B%3A%26quot%3B%238a5a2b%26quot%3B%2C%26quot%3Bskin%26quot%3B%3A%26quot%3B%23f6d3b3%26quot%3B%2C%26quot%3Bshirt%26quot%3B%3A%26quot%3B%23b65b8a%26quot%3B%7D%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23e2f1df%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2210.5%22%20r%3D%226%22%20fill%3D%22%238a5a2b%22%2F%3E%3Cpath%20d%3D%22M6%2064%20Q8%2050.5%2026%2047.5%20L38%2047.5%20Q56%2050.5%2058%2064%20Z%22%20fill%3D%22%23b65b8a%22%2F%3E%3Crect%20x%3D%2227.5%22%20y%3D%2240.5%22%20width%3D%229%22%20height%3D%229%22%20rx%3D%223%22%20fill%3D%22%23f6d3b3%22%2F%3E%3Ccircle%20cx%3D%2215.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23f6d3b3%22%2F%3E%3Ccircle%20cx%3D%2248.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23f6d3b3%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2229%22%20r%3D%2216.5%22%20fill%3D%22%23f6d3b3%22%2F%3E%3Cpath%20d%3D%22M15.5%2026%20Q15.5%209.5%2032%2010.5%20Q48.5%209.5%2048.5%2026%20Q44.5%2018.5%2032%2018.5%20Q19.5%2018.5%2015.5%2026%20Z%22%20fill%3D%22%238a5a2b%22%2F%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Cpath%20d%3D%22M27%2038%20Q32%2042.5%2037%2038%22%20stroke%3D%22%237a2e2e%22%20stroke-width%3D%221.7%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E | 3 | Clara Miller |
-
-_ƒ обозначает вычисляемый столбец._
-
-</details>
-
 | Термин | Описание | Пояснение |
 |------|-------------|-------------------|
 | **Portrait Aliase** | The names a portrait answers to. A new thing whose name matches an alias gets that portrait. | — |
 | Portrait | Определённый атрибут. | _The portrait this name selects._ |
 | Name | Совпадает с portrait alias ID. | _Order 1. The alias._ |
-
-<details open>
-<summary>Примеры данных</summary>
-
-| Name ƒ |
-|---|
-| otto |
-| otto miller |
-| martin |
-
-_ƒ обозначает вычисляемый столбец._
-
-</details>
 
 | Термин | Описание | Пояснение |
 |------|-------------|-------------------|
@@ -231,19 +157,6 @@ _ƒ обозначает вычисляемый столбец._
 | Name | Совпадает с label. | _Order 1. The property's wording._ |
 | Count of Stated Facts | Сумма «on record unit» по записям «statements», связанным с property. | _Order 6. How many facts of this kind the version has on record: what a version says of itself lists each kind of fact with it._ |
 
-<details open>
-<summary>Примеры данных</summary>
-
-| Label | Property Kind | Datatype | Is User Addable | Has One Current Value | Is Symmetric | Is Transitive | Is Out of Ontology | Is Carried | Pick Group | Inverse Wording | Lineage | Sort Order | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Value Formula | Is a Working | Name ƒ | Count of Stated Facts ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| is parent of | object | — | true | false | false | false | false | false | family | — | above | 1 | — | — | — | — | — | — | — | is parent of | 4 |
-| is child of | object | — | true | false | false | false | false | false | family | — | below | 2 | — | — | — | — | — | — | — | is child of | 0 |
-| is spouse of | object | — | true | false | true | false | false | false | family | — | — | 3 | — | — | — | — | — | — | — | is spouse of | 1 |
-
-_ƒ обозначает вычисляемый столбец._
-
-</details>
-
 | Термин | Описание | Пояснение |
 |------|-------------|-------------------|
 | **Property Axiom** | Axioms that relate one property to others, as OWL states them: an inverse (owl:inverseOf), a subproperty (rdfs:subPropertyOf), a two-link chain (owl:propertyChainAxiom), which may go through a class (Through), or a disjoint pair (owl:propertyDisjointWith). Property is the axiom's subject, as OWL writes it. The candidate generator reads these rows. | — |
@@ -255,19 +168,6 @@ _ƒ обозначает вычисляемый столбец._
 | From | Определённый атрибут. | _Of a chain: the class it begins from, blank for none. The chain holds only where the individual it begins at is a member of this class (OWL: its first link is the class's own property of being itself, owl:hasSelf). A chain from a class may have one link (First, and no Second): the link restricted to subjects of the class. Where people live when nobody states it: a spouse who states no home lives at the home of the one they are married to (lives at is makes their home with, then lives at, from Has no home stated). The class may be one the world only defines (a ClassDefinitions row), so it is not a link to Things._ |
 | Is Carried | Определённый атрибут. | _TRUE for an axiom the world wrote itself (through the conversation, a page or its world file): it is written into the world's file. Blank for the platform's own axioms._ |
 | Name | Совпадает с property axiom ID. | _Order 1. The axiom's key._ |
-
-<details open>
-<summary>Примеры данных</summary>
-
-| Through | From | Is Carried | Name ƒ |
-|---|---|---|---|
-| — | — | — | inverse:isParentOf |
-| — | — | — | disjoint:isParentOf~isSpouseOf |
-| — | — | — | inverse:isChildOf |
-
-_ƒ обозначает вычисляемый столбец._
-
-</details>
 
 | Термин | Описание | Пояснение |
 |------|-------------|-------------------|
@@ -295,19 +195,6 @@ _ƒ обозначает вычисляемый столбец._
 | Sort Order | Определённый атрибут. | _The order the definitions are listed in._ |
 | Name | Совпадает с class definition ID. | _Order 1. The definition's key._ |
 
-<details open>
-<summary>Примеры данных</summary>
-
-| Label | Meaning | Intersection of | On Inverse | Has Value | Some Values From | Min Count | Min Count From | On Class | Max Count | Is Closed World | Compare Value | Compare Op | Compare to Value | Not in | Switch Field | Badge | Pick Group | Is Carried | Sort Order | Name ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Big school | A school that at least so many students attend; how many is the world's setting. | School | true | — | — | — | Graphs.BigSchoolMinSize | Student | — | — | — | — | — | — | BigSchoolIsOn | big | school | — | 1 | BigSchool |
-| At a big school | Somebody who attends a big school. | — | — | — | BigSchool | — | — | — | — | — | — | — | — | — | BigSchoolStudentIsOn | bus | school | — | 2 | BigSchoolStudent |
-| Empty building | A building nobody attends, as far as the world's facts say. A school is a building. | Building | true | — | — | — | — | — | 0 | true | — | — | — | — | EmptyBuildingIsOn | empty | school | — | 3 | EmptyBuilding |
-
-_ƒ обозначает вычисляемый столбец._
-
-</details>
-
 | Термин | Описание | Пояснение |
 |------|-------------|-------------------|
 | **Pick Group** | The groups of the world's panel: the stories its picks (links, rules, classes the world works out) are listed under. A property, a rule and a defined class each name their group (PickGroup). | — |
@@ -315,19 +202,6 @@ _ƒ обозначает вычисляемый столбец._
 | Description | Определённый атрибут. | _What the group is about, in plain words: the hover over its heading._ |
 | Sort Order | Определённый атрибут. | _Position of the group in the panel._ |
 | Name | Совпадает с label. | _Order 1. The group, as the panel words it._ |
-
-<details open>
-<summary>Примеры данных</summary>
-
-| Label | Description | Sort Order | Name ƒ |
-|---|---|---|---|
-| Family | Who is whose: parents, children, spouses, and what follows down the generations. | 1 | Family |
-| Friends and siblings | Links that hold both ways: who plays with whom, who fights whom. | 2 | Friends and siblings |
-| School | Who attends where, what that makes somebody (a Student) and somewhere (a School), and what a school is that the world works out. | 3 | School |
-
-_ƒ обозначает вычисляемый столбец._
-
-</details>
 
 | Термин | Описание | Пояснение |
 |------|-------------|-------------------|
@@ -337,19 +211,6 @@ _ƒ обозначает вычисляемый столбец._
 | To Pick | Определённый атрибут. | _The other end, named the same way; a setting is setting:<the field of the Graphs row>._ |
 | Is Required | Определённый атрибут. | _TRUE when the first cannot work without the second: ticking the first switches the second on, and the second is locked while the first is ticked._ |
 | Name | Совпадает с pick link ID. | _Order 1. The connection's key._ |
-
-<details open>
-<summary>Примеры данных</summary>
-
-| From Pick | Relation | To Pick | Is Required | Name ƒ |
-|---|---|---|---|---|
-| rule:domain | produces | Student | false | rule:domain\|produces\|Student |
-| rule:domain | produces | School | false | rule:domain\|produces\|School |
-| class:EmptyBuilding | counts | attends | true | class:EmptyBuilding\|counts\|attends |
-
-_ƒ обозначает вычисляемый столбец._
-
-</details>
 
 | Термин | Описание | Пояснение |
 |------|-------------|-------------------|
@@ -407,7 +268,7 @@ _ƒ обозначает вычисляемый столбец._
 | Parent Unit | Определяется по приоритету: 1, если выполняется всё следующее: признак «holds» установлен и property равно «isParentOf»; во всех остальных случаях — 0. | _Order 16. 1 for a holding parent link._ |
 | Grandparent Unit | Определяется по приоритету: 1, если выполняется всё следующее: признак «holds» установлен и property равно «isGrandparentOf»; во всех остальных случаях — 0. | _Order 16. 1 for a holding grandparent link._ |
 | Place Unit | Определяется по приоритету: 1, если выполняется всё следующее: признак «holds» установлен и property равно «attends»; во всех остальных случаях — 0. | _Order 16. 1 for a holding attends link._ |
-| House Number Value | Определяется по приоритету: object value как число, если выполняется всё следующее: property равно «houseNumber» и in effect unit равно 1; во всех остальных случаях — 0. | _The number this fact states of a house, when it is a house's number in effect (has the house number), else 0: what the world's next house number is worked out from._ |
+| House Number Value | Определяется по приоритету: object value, если выполняется всё следующее: property равно «houseNumber» и in effect unit равно 1; во всех остальных случаях — 0. | _The number this fact states of a house, when it is a house's number in effect (has the house number), else 0: what the world's next house number is worked out from. (The value is the fact's text, read as the whole number the field is: rulebook-to-typescript translates no VALUE.)_ |
 | First Round One Order Key | Наименьшее значение «round one order key» по записям «firings» (statement), которые являются «round one single fired unit». | _Order 7. Order key of the first one-premise rule application that concludes this fact from a stated fact, in the first round._ |
 | Snap Position | Определяется по приоритету: sort order, если признак «in effect» установлен; 100000 плюс first round one order key, если first round one order key больше 0; concluded round умножить на 1000000 плюс sort order, если признак «holds» установлен; во всех остальных случаях — 0. | _Order 17. Where the page's reasoner meets this fact as a premise: a stated fact at its list position; a fact a one-premise rule concluded from a stated fact after every stated fact, in the order it was concluded (her page's order); any other conclusion after those, by its round._ |
 | First Fired Order Key | Наименьшее значение «order key» по записям «firings» (statement), которые являются «fired unit». | _Order 20. Order key of the first rule application that concludes this fact, in the page reasoner's order._ |
@@ -421,19 +282,6 @@ _ƒ обозначает вычисляемый столбец._
 | Is in Contradiction | Истинно, когда выполняется хотя бы одно из следующего: count of violations as first больше 0 или count of violations as second больше 0. | _Order 19. Part of a contradiction the disjoint rule found; drawn in the alarm colour._ |
 | Count of Pending Firings | Сумма «pending unit» по записям «firings», связанным с statement. | _Order 18. Rule applications whose premises hold while this fact does not: what a further round would conclude._ |
 | Pending Unit | Определяется по приоритету: 1, если count of pending firings больше 0; во всех остальных случаях — 0. | _Order 19. 1 when the rules that are on conclude this fact, and three rounds did not reach it._ |
-
-<details open>
-<summary>Примеры данных</summary>
-
-| Object Value | Is Listed | Is Built in | Is Detail | Is Stated | Activation Seq | Sort Order | Subject Label ƒ | Property Label ƒ | Object Label ƒ | Property Datatype ƒ | Property Has One Current Value ƒ | Property is Out of Ontology ƒ | Property Domain Class ƒ | Property Range Class ƒ | Literal Quote ƒ | Literal Type Marker ƒ | Built in Source Text ƒ | User Source Text ƒ | Next Fact Sort Order ƒ | Is Literal ƒ | Object Text ƒ | Name ƒ | Words ƒ | Source ƒ | Subject Property Key ƒ | Latest Sibling Activation Seq ƒ | Is in Effect When Stated ƒ | Is in Effect ƒ | Is on Record ƒ | On Record Unit ƒ | Listed Unit ƒ | In Effect Unit ƒ | Listed Off Unit ƒ | Is Next to Add ƒ | Count of Firings in Round1 ƒ | Holds After Round1 ƒ | Count of Firings in Round2 ƒ | Holds After Round2 ƒ | Count of Firings in Round3 ƒ | Holds ƒ | Is Conclusion ƒ | Holds Unit ƒ | Conclusion Unit ƒ | Concluded Round ƒ | Ancestor Unit ƒ | Parent Unit ƒ | Grandparent Unit ƒ | Place Unit ƒ | House Number Value ƒ | First Round One Order Key ƒ | Snap Position ƒ | First Fired Order Key ƒ | Subject Node Key ƒ | Object Node Key ƒ | Object Thing Node Kind ƒ | Object Node Kind ƒ | Object Value Node Label ƒ | Count of Violations As First ƒ | Count of Violations As Second ƒ | Is in Contradiction ƒ | Count of Pending Firings ƒ | Pending Unit ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| — | true | true | false | true | 1 | 1 | Otto | is parent of | Martin | — | false | false | Person | Person | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | 9 | false | Martin | Otto is parent of Martin | Otto is parent of Martin | Stated as a teaching example on this page. | Otto\|isParentOf | 1 | true | true | true | 1 | 1 | 1 | 0 | false | 0 | true | 1 | true | 1 | true | — | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0.0 | 1.0 | 2010001110000000.0 | Otto | Martin | person | person | — | 0 | 0 | false | 0 | 0 |
-| — | true | true | false | true | 2 | 2 | Martin | is parent of | Donny | — | false | false | Person | Person | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | 9 | false | Donny | Martin is parent of Donny | Martin is parent of Donny | Stated as a teaching example on this page. | Martin\|isParentOf | 2 | true | true | true | 1 | 1 | 1 | 0 | false | 0 | true | 1 | true | 1 | true | — | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0.0 | 2.0 | 2010002110000000.0 | Martin | Donny | person | person | — | 0 | 0 | false | 0 | 0 |
-| — | true | true | false | true | 3 | 3 | Martin | is spouse of | Clara | — | false | false | Person | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | 9 | false | Clara | Martin is spouse of Clara | Martin is spouse of Clara | Stated as a teaching example on this page. | Martin\|isSpouseOf | 3 | true | true | true | 1 | 1 | 1 | 0 | false | 0 | true | 1 | true | 1 | true | — | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.0 | 3.0 | 2010003220000000.0 | Martin | Clara | person | person | — | 0 | 0 | false | 0 | 0 |
-
-_ƒ обозначает вычисляемый столбец._
-
-</details>
 
 | Термин | Описание | Пояснение |
 |------|-------------|-------------------|
@@ -486,19 +334,6 @@ _ƒ обозначает вычисляемый столбец._
 | Card Text | Определяется по приоритету: «Worked out by the », затем kind wording, затем « from “», затем first words, затем «”», затем « and “», затем second words, затем «”», если выполняется хотя бы одно из следующего: kind равно «chain» или kind равно «transitive», во всех остальных случаях — « and “», затем first property, затем « has domain », затем first property domain class, затем «”», если kind равно «domain», во всех остальных случаях — « and “», затем first property, затем « has range », затем first property range class, затем «”», если kind равно «range», во всех остальных случаях — « and “», затем first property, затем « is a subproperty of », затем target property, затем «”», затем точка, если признак «chosen» установлен; во всех остальных случаях — пустая строка. ⚠︎ механически <!-- rulespeak:reword --> | _Order 23. The conclusion card's provenance line, in the page's wording._ |
 | Name | Совпадает с firing ID. | _Order 1. The application's key._ |
 
-<details open>
-<summary>Примеры данных</summary>
-
-| Rule Enabled ƒ | Kind Wording ƒ | Kind Sort Order ƒ | Target Subject Label ƒ | Target Property Label ƒ | Target Object Text ƒ | Target is Conclusion ƒ | Target Subject Node Key ƒ | Target Object Node Key ƒ | Target First Fired Order Key ƒ | First Words ƒ | Second Words ƒ | First is in Effect ƒ | First Property ƒ | First Property Domain Class ƒ | First Property Range Class ƒ | First Sort Order ƒ | Second is in Effect ƒ | First Holds After Round1 ƒ | Second Holds After Round1 ƒ | First Holds After Round2 ƒ | Second Holds After Round2 ƒ | First Holds ƒ | Second Holds ƒ | Target Holds ƒ | Target Property ƒ | Target Property is Out of Ontology ƒ | Applies ƒ | First Snap Position ƒ | Second Snap Position ƒ | Fired in Round1 Unit ƒ | Fired in Round2 Unit ƒ | Fired in Round3 Unit ƒ | Round One Single Fired Unit ƒ | Round One Order Key ƒ | Pending Unit ƒ | Fired Unit ƒ | Round ƒ | Order Key ƒ | Is Chosen ƒ | Card Text ƒ | Name ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| true | inverse rule | 1 | Martin | is child of | Otto | true | Martin | Otto | 1000000110000000.0 | Otto is parent of Martin | — | true | isParentOf | Person | Person | 1 | — | true | — | true | — | true | — | true | isChildOf | false | true | 1.0 | — | 1 | 1 | 1 | 1 | 11.0 | 0 | 1 | 1 | 1000000110000000.0 | true | Worked out by the inverse rule from “Otto is parent of Martin”. | inverse:Otto\|isParentOf\|Martin>Martin\|isChildOf\|Otto |
-| true | subproperty rule | 7 | Otto | is ancestor of | Martin | — | Otto | Martin | 0.0 | Otto is parent of Martin | — | true | isParentOf | Person | Person | 1 | — | true | — | true | — | true | — | — | isAncestorOf | true | false | 1.0 | — | 0 | 0 | 0 | 0 | 17.0 | 0 | 0 | 0 | 170000000.0 | false | — | subproperty:Otto\|isParentOf\|Martin>Otto\|isAncestorOf\|Martin |
-| true | domain rule | 4 | Otto | is a | Person | true | Otto | Person | 1000000140000000.0 | Otto is parent of Martin | — | true | isParentOf | Person | Person | 1 | — | true | — | true | — | true | — | true | isA | false | true | 1.0 | — | 1 | 1 | 1 | 1 | 14.0 | 0 | 1 | 1 | 1000000140000000.0 | true | Worked out by the domain rule from “Otto is parent of Martin” and “isParentOf has domain Person”. | domain:Otto\|isParentOf\|Martin>Otto\|isA\|Person |
-
-_ƒ обозначает вычисляемый столбец._
-
-</details>
-
 | Термин | Описание | Пояснение |
 |------|-------------|-------------------|
 | **Disjoint Check** | Every pair the disjointness rule watches: the same two people linked by two disjoint properties. | — |
@@ -515,19 +350,6 @@ _ƒ обозначает вычисляемый столбец._
 | Alarm Text | Определяется по приоритету: «Contradiction found. », затем subject label, затем « is recorded as both parent and spouse of », затем object label, затем «. Check those facts and the selected disjoint rule.», если violation unit равно 1; во всех остальных случаях — пустая строка. | _Order 18. The page's contradiction alert, blank when there is none._ |
 | Name | Совпадает с disjoint check ID. | _Order 1. The check's key._ |
 
-<details open>
-<summary>Примеры данных</summary>
-
-| Rule Enabled ƒ | First Holds ƒ | Second Holds ƒ | Subject Label ƒ | Object Label ƒ | Violation Unit ƒ | Alarm Text ƒ | Name ƒ |
-|---|---|---|---|---|---|---|---|
-| true | true | — | Otto | Martin | 0 | — | Otto\|isParentOf\|Martin~isSpouseOf |
-| true | — | — | Otto | Clara | 0 | — | Otto\|isParentOf\|Clara~isSpouseOf |
-| true | — | — | Otto | Donny | 0 | — | Otto\|isParentOf\|Donny~isSpouseOf |
-
-_ƒ обозначает вычисляемый столбец._
-
-</details>
-
 | Термин | Описание | Пояснение |
 |------|-------------|-------------------|
 | **Vocabulary** | The vocabularies outside this ontology that its terms are written in or linked to. This rebuild added the table; her page links to none. | — |
@@ -536,19 +358,6 @@ _ƒ обозначает вычисляемый столбец._
 | Homepage | Определённый атрибут. | _Where the vocabulary is described._ |
 | Sort Order | Определённый атрибут. | _Position in the list._ |
 | Name | Совпадает с label. | _Order 1. The vocabulary's name._ |
-
-<details open>
-<summary>Примеры данных</summary>
-
-| Label | Namespace | Homepage | Sort Order | Name ƒ |
-|---|---|---|---|---|
-| Schema.org | https://schema.org/ | https://schema.org/ | 2 | Schema.org |
-| FOAF (Friend of a Friend) | http://xmlns.com/foaf/0.1/ | http://xmlns.com/foaf/spec/ | 3 | FOAF (Friend of a Friend) |
-| RELATIONSHIP | http://purl.org/vocab/relationship/ | http://purl.org/vocab/relationship/ | 4 | RELATIONSHIP |
-
-_ƒ обозначает вычисляемый столбец._
-
-</details>
 
 | Термин | Описание | Пояснение |
 |------|-------------|-------------------|
@@ -566,19 +375,6 @@ _ƒ обозначает вычисляемый столбец._
 | Term Label | Определяется по приоритету: property label, если thing пусто; во всех остальных случаях — thing label. | _Order 2. The name of the thing or property the link is about._ |
 | Name | Вычисляется как term label, затем пробел, затем relation, затем пробел, затем curie. | _Order 3. The link in words._ |
 
-<details open>
-<summary>Примеры данных</summary>
-
-| Relation | Local Name | Sort Order | Namespace ƒ | Thing Label ƒ | Property Label ƒ | Curie ƒ | Term Label ƒ | Name ƒ |
-|---|---|---|---|---|---|---|---|---|
-| rdfs:subClassOf | Person | 8 | https://schema.org/ | Person | — | schema:Person | Person | Person rdfs:subClassOf schema:Person |
-| rdfs:subClassOf | Person | 9 | http://xmlns.com/foaf/0.1/ | Person | — | foaf:Person | Person | Person rdfs:subClassOf foaf:Person |
-| rdfs:subClassOf | School | 10 | https://schema.org/ | School | — | schema:School | School | School rdfs:subClassOf schema:School |
-
-_ƒ обозначает вычисляемый столбец._
-
-</details>
-
 | Термин | Описание | Пояснение |
 |------|-------------|-------------------|
 | **Competency Question** | Questions an ontologist would ask of this ontology, written from Talisman's explainer (not from the axioms), each with the answer it expects and the rules it is asked with. orchestration/owl_reasoner.py ask answers them by the engine's values, by HermiT and by SHACL's closed world. | — |
@@ -590,17 +386,6 @@ _ƒ обозначает вычисляемый столбец._
 | Rules on | Определённый атрибут. | _The rules the question is asked with, comma separated (Rules ids): it is asked only when every one is on._ |
 | Source | Определённый атрибут. | _What in Talisman's explainer the question comes from._ |
 | Sort Order | Определённый атрибут. | _Position in the list._ |
-
-<details open>
-<summary>Примеры данных</summary>
-
-| Question | Expected | Rules on | Source | Sort Order |
-|---|---|---|---|---|
-| Is Donny a child of Martin? | holds | inverse | The inverse rule: a parent link read the other way. | 1 |
-| Is Clara Martin's spouse? | holds | symmetric | The symmetric rule: a marriage holds both ways. | 2 |
-| Is Dax Donny's friend? | holds | symmetric | The symmetric rule: a friendship holds both ways. | 3 |
-
-</details>
 
 | Термин | Описание | Пояснение |
 |------|-------------|-------------------|
@@ -621,19 +406,6 @@ _ƒ обозначает вычисляемый столбец._
 | Graph Has Facts to Add | Истинно, когда связанный «graph» имеет «facts to add». | _Order 7. Whether a listed fact can still be added._ |
 | Is Available | Истинно, когда выполняется хотя бы одно из следующего: fact baseline не равно «next» или признак «graph has facts to add» установлен. | _Order 8. False only for Add next fact once every listed fact is in effect._ |
 
-<details open>
-<summary>Примеры данных</summary>
-
-| Label | Note | Sort Order | Button Group | Is Primary | Fact Baseline | Layout | Clears Selection | Clears Form Message | Everyone Leaves | Picks Default | Name ƒ | Graph Has Facts to Add ƒ | Is Available ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Move Donny to grade 5 | This imagined change updates Donny’s grade to 5. His identifier, Person statement and family links stay the same. His other selected details are unchanged. | 1 | subject | false | keep | — | true | true | false | — | Move Donny to grade 5 | true | true |
-| Donny leaves school | This imagined change clears Donny’s current school details. His identifier, Person statement and family links remain. Removing a current fact does not say that its opposite is true; school history needs dates. | 2 | subject | false | keep | — | true | true | false | — | Donny leaves school | true | true |
-| Add next fact | — | 3 | facts | true | next | — | false | false | false | — | Add next fact | true | true |
-
-_ƒ обозначает вычисляемый столбец._
-
-</details>
-
 | Термин | Описание | Пояснение |
 |------|-------------|-------------------|
 | **Scenario Fact Change** | Fact changes a button makes after its baseline. A blank object key matches every listed value of the property. | — |
@@ -646,19 +418,6 @@ _ƒ обозначает вычисляемый столбец._
 | Sort Order | Определённый атрибут. | _Order of the change within the button._ |
 | Name | Совпадает с scenario fact change ID. | _Order 1. The change's key._ |
 
-<details open>
-<summary>Примеры данных</summary>
-
-| Object Key | Action | Adds to List | Sort Order | Name ƒ |
-|---|---|---|---|---|
-| Person | on | true | 1 | subject-grade-five:Donny\|isA\|Person |
-| 5 | on | true | 2 | subject-grade-five:Donny\|hasGradeLevel\|5 |
-| Person | on | true | 3 | subject-leaves-school:Donny\|isA\|Person |
-
-_ƒ обозначает вычисляемый столбец._
-
-</details>
-
 | Термин | Описание | Пояснение |
 |------|-------------|-------------------|
 | **Scenario Rule Setting** | Rule switches a button sets. | — |
@@ -666,19 +425,6 @@ _ƒ обозначает вычисляемый столбец._
 | Rule | Определённый атрибут. | _The rule switch._ |
 | Is Enabled | Определённый атрибут. | _The state the button puts the switch in._ |
 | Name | Совпадает с scenario rule setting ID. | _Order 1. The setting's key._ |
-
-<details open>
-<summary>Примеры данных</summary>
-
-| Is Enabled | Name ƒ |
-|---|---|
-| false | reset-original:inverse |
-| false | reset-original:symmetric |
-| false | reset-original:chain |
-
-_ƒ обозначает вычисляемый столбец._
-
-</details>
 
 | Термин | Описание | Пояснение |
 |------|-------------|-------------------|
@@ -689,36 +435,12 @@ _ƒ обозначает вычисляемый столбец._
 | Is on | Определённый атрибут. | _Whether the template has the pick on. A pick with no row here follows the template's PicksDefault._ |
 | Name | Совпадает с scenario pick ID. | _Order 1. The row's key._ |
 
-<details open>
-<summary>Примеры данных</summary>
-
-| Pick Kind | Pick | Is on | Name ƒ |
-|---|---|---|---|
-| relationship | isParentOf | true | basic-world:isParentOf |
-| relationship | isChildOf | true | basic-world:isChildOf |
-| relationship | isSpouseOf | true | basic-world:isSpouseOf |
-
-_ƒ обозначает вычисляемый столбец._
-
-</details>
-
 | Термин | Описание | Пояснение |
 |------|-------------|-------------------|
 | **Scenario Departure** | An individual who leaves the world when a scenario runs. | — |
 | Scenario | Определённый атрибут. | _The scenario._ |
 | Thing | Определённый атрибут. | _The individual who leaves the world when the scenario runs (a name, not a link: the row stays when they have gone)._ |
 | Name | Совпадает с scenario departure ID. | _Order 1. The row's key._ |
-
-<details open>
-<summary>Примеры данных</summary>
-
-| Thing | Name ƒ |
-|---|---|
-| BremenHigh | basic-world:BremenHigh |
-
-_ƒ обозначает вычисляемый столбец._
-
-</details>
 
 | Термин | Описание | Пояснение |
 |------|-------------|-------------------|
@@ -729,19 +451,6 @@ _ƒ обозначает вычисляемый столбец._
 | Y | Определённый атрибут. | _Vertical position._ |
 | Name | Совпадает с node layout ID. | _Order 1. The position's key._ |
 
-<details open>
-<summary>Примеры данных</summary>
-
-| Layout | Node Key | X | Y | Name ƒ |
-|---|---|---|---|---|
-| default | Otto | 70 | 45 | default:Otto |
-| default | Martin | 195 | 125 | default:Martin |
-| default | Clara | 318 | 55 | default:Clara |
-
-_ƒ обозначает вычисляемый столбец._
-
-</details>
-
 | Термин | Описание | Пояснение |
 |------|-------------|-------------------|
 | **Layout Slot** | Places for nodes no layout positions, used in turn. | — |
@@ -750,56 +459,17 @@ _ƒ обозначает вычисляемый столбец._
 | Y | Определённый атрибут. | _Vertical position._ |
 | Name | Совпадает с layout slot ID. | _Order 1. The slot's key._ |
 
-<details open>
-<summary>Примеры данных</summary>
-
-| Sort Order | X | Y | Name ƒ |
-|---|---|---|---|
-| 1 | 330 | 135 | slot-1 |
-| 2 | 45 | 120 | slot-2 |
-| 3 | 330 | 400 | slot-3 |
-
-_ƒ обозначает вычисляемый столбец._
-
-</details>
-
 | Термин | Описание | Пояснение |
 |------|-------------|-------------------|
 | **Page Text** | The page's wording, one row per string. {name}-style placeholders are filled by the page. | — |
 | Text | Определённый атрибут. | _The string._ |
 | Name | Совпадает с page text ID. | _Order 1. The string's key._ |
 
-<details open>
-<summary>Примеры данных</summary>
-
-| Text | Name ƒ |
-|---|---|
-| Open World Editor: an ontology explainer, on one rulebook | page-title |
-| https://substack.com/@jessicatalisman | byline-author-url |
-| A world’s facts form a knowledge graph | title |
-
-_ƒ обозначает вычисляемый столбец._
-
-</details>
-
 | Термин | Описание | Пояснение |
 |------|-------------|-------------------|
 | **World Text** | The words of the pages that show the world (the street, the graph beside a stop, the world's panel, the cards): a key and its string. They are apart from PageTexts, the words of her page and of the header, because the two name different things with the same keys. | — |
 | Text | Определённый атрибут. | _The string._ |
 | Name | Совпадает с world text ID. | _Order 1. The string's key._ |
-
-<details open>
-<summary>Примеры данных</summary>
-
-| Text | Name ƒ |
-|---|---|
-| The world, from the other side of the coin | title |
-| The same world as Talisman's explainer, said only as what it is: people, parenthoods, marriages, friendships and enrollments, as a rulebook. Each of her rules is a field, and everything that follows about each person is computed. Change anything here and her explainer, on the other side of the coin, changes with it. | lede |
-| Computed by | engine-label |
-
-_ƒ обозначает вычисляемый столбец._
-
-</details>
 
 | Термин | Описание | Пояснение |
 |------|-------------|-------------------|
@@ -811,19 +481,6 @@ _ƒ обозначает вычисляемый столбец._
 | Sort Order | Определённый атрибут. | _Position in the switcher._ |
 | Name | Совпадает с label. | _Order 1. The engine's name._ |
 
-<details open>
-<summary>Примеры данных</summary>
-
-| Label | Substrate | Is Default | Description | Sort Order | Name ƒ |
-|---|---|---|---|---|---|
-| Postgres views | effortless-postgres | false | Every value is a column of a generated view; the database computes it when the page reads it. | 1 | Postgres views |
-| TypeScript | effortless-typescript | true | The generated TypeScript computes every field from the same rows, with no database. | 2 | TypeScript |
-| OWL and SHACL rules | effortless-owl | false | The generated ontology and SHACL rules, run over the same rows by a SPARQL engine. | 3 | OWL and SHACL rules |
-
-_ƒ обозначает вычисляемый столбец._
-
-</details>
-
 | Термин | Описание | Пояснение |
 |------|-------------|-------------------|
 | **Rulebook Tool** | What each rulebook tool adds, for each form of the rulebook. The explainer page and the ontology form's editor list the ontology form's tools; the concept form's editor lists the concept form's. The two forms are the same facts, so they list the same tools. | — |
@@ -834,19 +491,6 @@ _ƒ обозначает вычисляемый столбец._
 | Sort Order | Определённый атрибут. | _Position in the panel._ |
 | Form | Определённый атрибут. | _Which form of the rulebook the tool is about: ontology (things, properties, statements) or concept (tables)._ |
 | Name | Совпадает с label. | _Order 1. The tool's name._ |
-
-<details open>
-<summary>Примеры данных</summary>
-
-| Label | Adds | Href | Link Text | Sort Order | Form | Name ƒ |
-|---|---|---|---|---|---|---|
-| Interchangeable engines | The same page, computed by Postgres views, generated TypeScript or the generated OWL and SHACL rules. Switch with the control above; nothing else changes. | — | — | 1 | ontology | Interchangeable engines |
-| Conformance | Every engine's answers for the current facts, compared value by value with the conformance harness's own rule for when two values are equal. | — | — | 2 | ontology | Conformance |
-| Explainer | Hover a dotted value for its rule in plain words and its witness: the values it came from, down to the stated facts. | /rulebook-explainer-dag/pages/index.html | Open the explainer | 3 | ontology | Explainer |
-
-_ƒ обозначает вычисляемый столбец._
-
-</details>
 
 | Термин | Описание | Пояснение |
 |------|-------------|-------------------|
@@ -862,19 +506,6 @@ _ƒ обозначает вычисляемый столбец._
 | Opens Alone | Определённый атрибут. | _Which side of the stop opens with the whole page, until a reader shares it out in this browser (left or right; blank for both sides). The Graph stop opens on its own left side, her page, because the world's graph on the right is a graph of the same world._ |
 | Name | Совпадает с label. | _Order 1. The stop's name._ |
 
-<details open>
-<summary>Примеры данных</summary>
-
-| Number | Label | Chip Label | Shows | Adds | Editor Path | Form | File Kind | Opens Alone | Name ƒ |
-|---|---|---|---|---|---|---|---|---|---|
-| 1 | Street | Street | The world as a picture, one tab for each visualizer of its type: the Street draws a world (who lives where, who goes to school), the Workflow a process (its steps in order). | A person, a marriage, a parent or a school place, on the graph beside it: the street rearranges itself. | /street/ | tables | — | — | Street |
-| 2 | Graph | Graph | Talisman's explainer: the cast, the links between them and what follows. | A fact, by the form or by dragging one person onto another; a rule, by its switch. | /graph.html?frame=graph | ontology | — | left | Graph |
-| 3 | OWL and SHACL | OWL and SHACL | The Turtle an ontologist opens, edited on the page, and the SHACL checks beside it, which are only read. | An axiom or a fact, typed into the text, or into the file in a tool such as Protégé. | /stop-owl.html?frame=editor | ontology | owl | — | OWL and SHACL |
-
-_ƒ обозначает вычисляемый столбец._
-
-</details>
-
 | Термин | Описание | Пояснение |
 |------|-------------|-------------------|
 | **Street Feature Group** | The groups the street's settings list its drawings under. | — |
@@ -882,19 +513,6 @@ _ƒ обозначает вычисляемый столбец._
 | Description | Определённый атрибут. | _What the group's features have in common: the hover of its heading._ |
 | Sort Order | Определённый атрибут. | _Order of the groups in the street's settings._ |
 | Name | Совпадает с label. | _Order 1. The group's name._ |
-
-<details open>
-<summary>Примеры данных</summary>
-
-| Label | Description | Sort Order | Name ƒ |
-|---|---|---|---|
-| Out and about | What people do on the street: play, juggle, fight. | 1 | Out and about |
-| Who they are | What a person's picture and house say about them: a color, an address, a cap. | 2 | Who they are |
-| Schools | Whether children go to school, and how schools are drawn: big, with a bus, or empty. | 3 | Schools |
-
-_ƒ обозначает вычисляемый столбец._
-
-</details>
 
 | Термин | Описание | Пояснение |
 |------|-------------|-------------------|
@@ -907,19 +525,6 @@ _ƒ обозначает вычисляемый столбец._
 | Sort Order | Определённый атрибут. | _Position in the street's settings._ |
 | Name | Совпадает с label. | _Order 1. The drawing, as the page words it._ |
 
-<details open>
-<summary>Примеры данных</summary>
-
-| Label | Description | Switch Field | Requires Property | Sort Order | Name ƒ |
-|---|---|---|---|---|---|
-| Friends play at the park | Friends (is friend of, both ways) go to the park every afternoon, school or not, and play there together until it is time to go home. Reads is friend of. | StreetFriendsPlayIsOn | isFriendOf | 1 | Friends play at the park |
-| A juggler juggles | Whoever is a juggler (is juggler: true) goes to the spot beside the park in a clown hat and juggles three balls, and ignores their friends. Off, they are a person like any other and play with their friends. | StreetJugglerIsOn | isJuggler | 2 | A juggler juggles |
-| Siblings fight at night | Two people of whom is sibling of is said (from either end) who live in one house fight each night: they shake in a cloud of dust and stars. Reads is sibling of. | StreetSiblingFightsIsOn | isSiblingOf | 3 | Siblings fight at night |
-
-_ƒ обозначает вычисляемый столбец._
-
-</details>
-
 | Термин | Описание | Пояснение |
 |------|-------------|-------------------|
 | **World Template** | The worlds this platform ships with: each is a world file of the worlds folder (worlds/README.md says what a world file is), offered at home when a world is added. A world is data, never part of the rules: these rows say only that the files exist, which one a new person starts with, and in what order they are offered. Any other world file can be dropped onto the home page. | — |
@@ -931,19 +536,6 @@ _ƒ обозначает вычисляемый столбец._
 | Sort Order | Определённый атрибут. | _Position among the worlds offered._ |
 | World Type | Определённый атрибут. | _The type of the open world the file holds: World (a world, reasoned over step by step while it is small), Administration (the platform's own catalog: visualizers, widgets, stories, engines) or Process (no street and no people as such: steps, the skills they need, which leads to which). A file that says no type is a Town._ |
 | Name | Совпадает с label. | _Order 1. The world's name._ |
-
-<details open>
-<summary>Примеры данных</summary>
-
-| Label | Description | File | Is Default | Is Random | Sort Order | World Type | Name ƒ |
-|---|---|---|---|---|---|---|---|
-| Bremen Musician Town | Four friends in third grade, nicknamed for the donkey, the dog, the cat and the rooster of the old tale, with their families, two schools, a teacher and the bandstand on the square. | bremen-musician-town.world.json | true | false | 10 | Town | Bremen Musician Town |
-| St. Petersburg | Tom Sawyer's village on the Mississippi: an aunt who is a guardian and not a parent, a judge and his daughter, a schoolmaster and a boy with no school at all. | st-petersburg.world.json | false | false | 13 | Town | St. Petersburg |
-| Plainville | A plain world of ordinary people that begins differently every time: who lives here and how they are related is drawn by chance. | plainville.world.json | false | true | 14 | Town | Plainville |
-
-_ƒ обозначает вычисляемый столбец._
-
-</details>
 
 | Термин | Описание | Пояснение |
 |------|-------------|-------------------|
@@ -1007,17 +599,6 @@ _ƒ обозначает вычисляемый столбец._
 | Is Tenant Exempt | Определённый атрибут. | _True for a role allowed to see across tenants; tenant-scoped tables then need no row filter for it._ |
 | Sort Order | Определённый атрибут. | _Display order._ |
 
-<details open>
-<summary>Примеры данных</summary>
-
-| Title | Description | Default CRUD | Default Row Filter | Is Admin Equivalent | Is Tenant Exempt | Sort Order |
-|---|---|---|---|---|---|---|
-| Administrator | Sees and changes everything. The project owner holds it. | CRUD | — | true | true | 1 |
-| Reader | A visitor who explores the ontology, adds facts and switches rules to see what follows. | CRUD | — | false | false | 2 |
-| Ontology editor | The person who keeps the cast, facts and rules up to date. | CRUD | — | false | false | 3 |
-
-</details>
-
 | Термин | Описание | Пояснение |
 |------|-------------|-------------------|
 | **ERB User** | The people and service accounts that sign in to the application, each holding one role. Identity helpers can resolve a signed-in user to a row here by email or external id. | — |
@@ -1026,15 +607,6 @@ _ƒ обозначает вычисляемый столбец._
 | ERB Role | Определённый атрибут. | _The role this user holds._ |
 | External User ID | Определённый атрибут. | _The subject (sub) claim of the identity provider token, when the application resolves users by id rather than email._ |
 | Is Active | Определённый атрибут. | _False disables the account without deleting its history._ |
-
-<details open>
-<summary>Примеры данных</summary>
-
-| Email Address | Display Name | External User ID | Is Active |
-|---|---|---|---|
-| ej@effortlessapi.com | Ej effortless | — | true |
-
-</details>
 
 | Термин | Описание | Пояснение |
 |------|-------------|-------------------|
@@ -1060,17 +632,6 @@ _ƒ обозначает вычисляемый столбец._
 | Resolver SQL | Определённый атрибут. | _For resolver: a SQL expression returning one value; may call other helpers such as app.email()._ |
 | Description | Определённый атрибут. | _What this variable represents and where its value ultimately comes from._ |
 
-<details open>
-<summary>Примеры данных</summary>
-
-| Datatype | Source | Claim Path | Resolver SQL | Description |
-|---|---|---|---|---|
-| string | jwt-claim | sub | — | The identity provider subject of the signed-in user. |
-| string | jwt-claim | email | — | The email address of the signed-in user. |
-| string | resolver | — | select erb_role from public.vw_erb_users where lower(email_address) = lower(app.email()) limit 1 | The role of the signed-in user, looked up in ERBUsers by email. |
-
-</details>
-
 | Термин | Описание | Пояснение |
 |------|-------------|-------------------|
 | **ERB Package** | The commercial packages work is sold in. Every epic and feature routes to one package. | — |
@@ -1090,17 +651,6 @@ _ƒ обозначает вычисляемый столбец._
 | ERB Package | Определённый атрибут. | _The package this epic is sold as part of._ |
 | Sort Order | Определённый атрибут. | _Display order within the package._ |
 
-<details open>
-<summary>Примеры данных</summary>
-
-| Title | Description | Price Adjustment | Single Package | Image URL | Sort Order |
-|---|---|---|---|---|---|
-| Her explainer page | Tab one: the page as it was introduced. Readers see the world as a graph, state a fact, switch rules and are told why a conclusion holds. | — | — | — | 1 |
-| The ontology as structured data | Tab two: the same facts, rules and properties as statements and grids an editor can change, instead of text. | — | — | — | 2 |
-| The concept view | Tab three: the same ontology shaped conceptually, as tables of people, places and classes with a column for each property. | — | — | — | 3 |
-
-</details>
-
 | Термин | Описание | Пояснение |
 |------|-------------|-------------------|
 | **ERB Feature** | A concrete capability within an epic. Stories point at a feature, and the feature routes them to a package. | — |
@@ -1116,17 +666,6 @@ _ƒ обозначает вычисляемый столбец._
 | Complexity Weight | Определённый атрибут. | _Multiplier applied per acceptance criterion. Must be non-zero for any band a story uses._ |
 | Sort Order | Определённый атрибут. | _Display order from easiest to hardest._ |
 
-<details open>
-<summary>Примеры данных</summary>
-
-| Title | Complexity Weight | Sort Order |
-|---|---|---|
-| Routine | 1 | 1 |
-| Involved | 1.6 | 2 |
-| Demanding | 2.5 | 3 |
-
-</details>
-
 | Термин | Описание | Пояснение |
 |------|-------------|-------------------|
 | **ERB Delivery Discipline** | How every quoted price divides across kinds of work. The client-visible shares must sum to 100. | — |
@@ -1135,16 +674,6 @@ _ƒ обозначает вычисляемый столбец._
 | Description | Определённый атрибут. | _What this discipline covers._ |
 | Client Visible | Определённый атрибут. | _False hides the discipline from the client-facing report and from the sum-to-100 check._ |
 | Sort Order | Определённый атрибут. | _Display order._ |
-
-<details open>
-<summary>Примеры данных</summary>
-
-| Title | Share Percent | Description | Client Visible | Sort Order |
-|---|---|---|---|---|
-| Build | 70 | Modelling and generation. | true | 1 |
-| Assurance | 30 | Testing and acceptance. | true | 2 |
-
-</details>
 
 | Термин | Описание | Пояснение |
 |------|-------------|-------------------|
@@ -1159,15 +688,6 @@ _ƒ обозначает вычисляемый столбец._
 | Duration Months | Определённый атрибут. | _Planned duration in months._ |
 | Phase Kind | Определённый атрибут. | _fixed-price, time-and-materials or priced-option. Drives the commercial grouping._ |
 | Is Current Bid | Определённый атрибут. | _True for the single phase this document is asking for._ |
-
-<details open>
-<summary>Примеры данных</summary>
-
-| Phase Number | Title | Description | Price Adjustment | Single Package | Image URL | Quoted Price | Duration Months | Phase Kind | Is Current Bid |
-|---|---|---|---|---|---|---|---|---|---|
-| 1 | The first release | One world’s ontology you can look at and change from four sides. It starts on the original explainer page, then the same facts become editable statements, concept tables and one cohesive model, and the same world goes out to Excel and back and is edited in the rulebook editor. A change made anywhere shows up on every other tab, and the home tab always keeps the original layout. | — | — | — | — | — | fixed-price | true |
-
-</details>
 
 | Термин | Описание | Пояснение |
 |------|-------------|-------------------|
@@ -1194,17 +714,6 @@ _ƒ обозначает вычисляемый столбец._
 | Is Included by Default | Определённый атрибут. | _True ticks the story when a prospect first opens the proposal (its prerequisites come with it)._ |
 | Is Required | Определённый атрибут. | _True makes the story part of the base every pick must include: the prospect cannot untick it, and its prerequisites are required with it. Blank counts as optional._ |
 
-<details open>
-<summary>Примеры данных</summary>
-
-| Req ID | Story Text | Short Title | Description | Image URL | Needs New Rulebook Modelling | Spike Coverage Percent | Rulebook Gap Note | Roadblock | Is in Scope | ERB Role | Price | Priority | Is Offered | Is Included by Default | Is Required |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| US-001 | As a Reader, I can see the people, places and classes as a graph with their links, so that I understand who is related to whom. | See the world as a graph | The first thing a reader sees: every person and place with a portrait, and the stated facts drawn as links between them. | — | — | — | — | — | false | customer | 200 | 1 | true | true | true |
-| US-002 | As a Reader, I can state a new fact, so that I see what follows from it. | Add a fact and watch it ripple | A small form to say something new about the cast; the graph updates and anything newly concluded is marked as concluded. | — | — | — | — | — | false | customer | 200 | 2 | true | true | false |
-| US-003 | As a Reader, I can switch each rule on or off, so that I see what each rule contributes. | Switch the rules on and off | One switch per rule. Turning one off removes what only it concluded; turning it on brings it back. | — | — | — | — | — | false | customer | 200 | 3 | true | true | true |
-
-</details>
-
 | Термин | Описание | Пояснение |
 |------|-------------|-------------------|
 | **ERB Acceptance Criterion** | What is being committed to for a story, one testable statement per row. The unit of pricing and the acceptance ledger. | — |
@@ -1216,17 +725,6 @@ _ƒ обозначает вычисляемый столбец._
 | Accepted At | Определённый атрибут. | _When IsAccepted was last set true. Cleared when the acceptance is withdrawn._ |
 | Accepted by | Определённый атрибут. | _Who accepted it: an email address or a name. Blank when the editor does not know._ |
 
-<details open>
-<summary>Примеры данных</summary>
-
-| Criterion | Sort Order | Is Accepted | Accepted At | Accepted by |
-|---|---|---|---|---|
-| Every person and place in the cast appears as a node with a portrait or a label. | 1 | false | — | — |
-| Each stated fact is drawn as a labelled link between its two nodes. | 2 | false | — | — |
-| The graph fits and is readable on a phone screen 360px wide. | 3 | false | — | — |
-
-</details>
-
 | Термин | Описание | Пояснение |
 |------|-------------|-------------------|
 | **ERB Proposal Section** | Your own prose for the proposal, keyed by section. A meta table that drives the document only. | — |
@@ -1236,16 +734,6 @@ _ƒ обозначает вычисляемый столбец._
 | Mode | Определённый атрибут. | _replace, append or prepend; default append._ |
 | Sort Order | Определённый атрибут. | _Order within a section key._ |
 | Client Visible | Определённый атрибут. | _False hides this row from the client-facing document._ |
-
-<details open>
-<summary>Примеры данных</summary>
-
-| Section Key | Title | Body | Mode | Sort Order | Client Visible |
-|---|---|---|---|---|---|
-| masthead | Effortless Open Worlds | — | — | 1 | true |
-| thesis | One world, four tabs, one set of facts | Start on the original explainer page, then edit the same ontology as statements, as concepts and as one cohesive model, through Excel or in the rulebook editor, and watch every change show up everywhere else. You pick from {{stories}} stories; your pick comes to {{total}}. | — | 2 | true |
-
-</details>
 
 | Термин | Описание | Пояснение |
 |------|-------------|-------------------|
@@ -1266,17 +754,6 @@ _ƒ обозначает вычисляемый столбец._
 | ERB User Story | Определённый атрибут. | _The story that has the prerequisite._ |
 | Depends on Story | Определённый атрибут. | _The story it needs first._ |
 | Note | Определённый атрибут. | _Why the dependency exists, when it is not obvious._ |
-
-<details open>
-<summary>Примеры данных</summary>
-
-| Note |
-|---|
-| The concept tables are one of the forms that must show a change. |
-| The model is one of the forms that must show a change. |
-| The concepts it returns are the concept tables. |
-
-</details>
 
 | Термин | Описание | Пояснение |
 |------|-------------|-------------------|
@@ -1314,37 +791,12 @@ _ƒ обозначает вычисляемый столбец._
 | Is Active | Определённый атрибут. | _False keeps the row but lets the person in no more, open sessions included._ |
 | Name | Совпадает с display name. | _Order 1. Display label for this person._ |
 
-<details open>
-<summary>Примеры данных</summary>
-
-| Email Address | Display Name | Is Active | Name ƒ |
-|---|---|---|---|
-| admin@towns.test | Town Admin | true | Town Admin |
-| donny@towns.test | Donny | true | Donny |
-| ej@effortlessapi.com | EJ | true | EJ |
-
-_ƒ обозначает вычисляемый столбец._
-
-</details>
-
 | Термин | Описание | Пояснение |
 |------|-------------|-------------------|
 | **App Role** | What a signed-in person may be. A person's AppRole points here; policies ask app.has_role('<AppRoleId>'). Added by the effortless-magic-links seed because the project had no roles of its own. | — |
 | Title | Определённый атрибут. | _How the app shows the role._ |
 | Description | Определённый атрибут. | _What someone holding it does._ |
 | Name | Совпадает с title. | _Order 1. Display label for this role._ |
-
-<details open>
-<summary>Примеры данных</summary>
-
-| Title | Description | Name ƒ |
-|---|---|---|
-| Admin | Sees and changes everything, manages who may sign in. | Admin |
-| Member | Uses the app. | Member |
-
-_ƒ обозначает вычисляемый столбец._
-
-</details>
 
 | Термин | Описание | Пояснение |
 |------|-------------|-------------------|
@@ -1353,16 +805,6 @@ _ƒ обозначает вычисляемый столбец._
 | Customization Type | Определённый атрибут. | _FunctionOverride or SchemaOverride for an override; anything for a named file._ |
 | SQL Code | Определённый атрибут. | _The SQL._ |
 | SQL Target | Определённый атрибут. | _Empty or Postgres._ |
-
-<details open>
-<summary>Примеры данных</summary>
-
-| Name | Customization Type | SQL Code | SQL Target |
-|---|---|---|---|
-| 02b-customize-functions.sql | Custom | -- >>> effortless-magic-links (02b-customize-functions.sql; written by server/magic-links/scripts/install.mjs from magic-links.config.json: change the config and re-run it, never edit here)<br>-- The database half of sign-in (effortless-magic-links). Becomes the seed's block in the<br>-- project's ERBCustomizations row "02b-customize-functions.sql", so it reaches Dev (the build<br>-- seeds postgres/02b-customize-functions.sql from it) and every published stage (the release<br>-- runs it inside update-effortless-schema.sql, as the database owner). Idempotent.<br>--<br>-- The chain: a person proves an email (magic-links, checked by the project's server), the<br>-- server asks auth.issue_session(email) for this app's own session, and every request runs<br>-- inside auth.sign_in(session), which checks it and keeps the claims for that transaction.<br>-- The policies (the 04b block) read app.session().<br>--<br>-- Sessions are HS256 tokens signed with a key that belongs to THIS database: made here on<br>-- first install, kept in auth.ml_key, which no request role can read. A Dev session is worth<br>-- nothing on Production, and there is no key to copy around.<br>--<br>-- Placeholders {{...}} are filled from magic-links.config.json by server/sql.js.<br><br>CREATE SCHEMA IF NOT EXISTS auth;<br>CREATE SCHEMA IF NOT EXISTS app;<br>GRANT USAGE ON SCHEMA auth TO PUBLIC;<br>GRANT USAGE ON SCHEMA app TO PUBLIC;<br><br>CREATE TABLE IF NOT EXISTS auth.ml_key (<br>  id         integer     PRIMARY KEY DEFAULT 1 CHECK (id = 1),<br>  k_ipad     bytea       NOT NULL,<br>  k_opad     bytea       NOT NULL,<br>  created_at timestamptz NOT NULL DEFAULT now()<br>);<br>-- stage = 'live' once a published stage has started against this database. Never undone.<br>CREATE TABLE IF NOT EXISTS auth.ml_settings (<br>  key   text PRIMARY KEY,<br>  value text NOT NULL<br>);<br>REVOKE ALL ON auth.ml_key, auth.ml_settings FROM PUBLIC;<br><br>-- ---------------------------------------------------------------- bytes<br><br>CREATE OR REPLACE FUNCTION auth.ml_xor(b bytea, pad integer) RETURNS bytea<br>LANGUAGE plpgsql IMMUTABLE AS $f$<br>DECLARE out bytea := b; i integer;<br>BEGIN<br>  FOR i IN 0 .. length(b) - 1 LOOP<br>    out := set_byte(out, i, get_byte(b, i) # pad);<br>  END LOOP;<br>  RETURN out;<br>END $f$;<br><br>CREATE OR REPLACE FUNCTION auth.ml_b64url(b bytea) RETURNS text<br>LANGUAGE sql IMMUTABLE AS $f$ SELECT translate(encode(b, 'base64'), E'+/=\n', '-_') $f$;<br><br>CREATE OR REPLACE FUNCTION auth.ml_b64url_decode(p text) RETURNS bytea<br>LANGUAGE sql IMMUTABLE AS $f$<br>  SELECT decode(translate(p, '-_', '+/') \|\| repeat('=', (4 - length(p) % 4) % 4), 'base64')<br>$f$;<br><br>-- The key: 64 random bytes (the SHA-256 block size), stored as the two padded halves HMAC uses.<br>-- gen_random_uuid() is core since Postgres 13 and draws from the strong random source.<br>INSERT INTO auth.ml_key (id, k_ipad, k_opad)<br>SELECT 1, auth.ml_xor(k, 54), auth.ml_xor(k, 92)<br>  FROM (SELECT sha256(convert_to(gen_random_uuid()::text \|\| gen_random_uuid()::text, 'UTF8'))<br>            \|\| sha256(convert_to(gen_random_uuid()::text \|\| gen_random_uuid()::text, 'UTF8')) AS k) s<br>ON CONFLICT (id) DO NOTHING;<br><br>-- HMAC-SHA256(key, msg) = H(k_opad \|\| H(k_ipad \|\| msg)). Only the owner's own functions call it.<br>CREATE OR REPLACE FUNCTION auth.ml_hmac(msg text) RETURNS bytea<br>LANGUAGE sql STABLE SECURITY DEFINER SET search_path = pg_catalog AS $f$<br>  SELECT sha256(k.k_opad \|\| sha256(k.k_ipad \|\| convert_to(msg, 'UTF8'))) FROM auth.ml_key k WHERE k.id = 1<br>$f$;<br>REVOKE EXECUTE ON FUNCTION auth.ml_hmac(text) FROM PUBLIC;<br><br>-- ---------------------------------------------------------------- live or simulated<br><br>CREATE OR REPLACE FUNCTION auth.is_live() RETURNS boolean<br>LANGUAGE sql STABLE SECURITY DEFINER SET search_path = pg_catalog AS $f$<br>  SELECT coalesce((SELECT s.value = 'live' FROM auth.ml_settings s WHERE s.key = 'stage'), false)<br>$f$;<br><br>-- One way. The project's server calls it when it starts on a published stage.<br>CREATE OR REPLACE FUNCTION auth.go_live() RETURNS void<br>LANGUAGE sql VOLATILE SECURITY DEFINER SET search_path = pg_catalog AS $f$<br>  INSERT INTO auth.ml_settings (key, value) VALUES ('stage', 'live')<br>  ON CONFLICT (key) DO UPDATE SET value = 'live'<br>$f$;<br><br>-- ---------------------------------------------------------------- the people (the mapping)<br><br>-- One approved person, read through the users view as the owner (row security off, so it<br>-- works before anyone is signed in). Late-bound: a project whose users table has not been<br>-- built yet still installs, and finds nobody.<br>CREATE OR REPLACE FUNCTION auth.ml_user(p_email text, p_key text)<br>RETURNS TABLE (user_key text, email text, name text, active boolean, roles text[], extra jsonb)<br>LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path = pg_catalog, public SET row_security = off AS $f$<br>BEGIN<br>  RETURN QUERY<br>  SELECT (u."app_user_id")::text, lower((u."email_address")::text), (u."display_name")::text,<br>         (coalesce(u."is_active", true)), (array_remove(string_to_array(replace(coalesce(u."app_role"::text, ''), ' ', ''), ','), '')), ('{}'::jsonb)<br>    FROM public."vw_app_users" u<br>   WHERE CASE WHEN p_key IS NOT NULL THEN (u."app_user_id")::text = p_key<br>              ELSE lower((u."email_address")::text) = lower(p_email) END<br>   ORDER BY (coalesce(u."is_active", true)) DESC<br>   LIMIT 1;<br>EXCEPTION WHEN undefined_table OR undefined_column THEN<br>  RETURN;<br>END $f$;<br>REVOKE EXECUTE ON FUNCTION auth.ml_user(text, text) FROM PUBLIC;<br><br>-- Before any code is sent: is this an approved, active person? Says nothing else.<br>CREATE OR REPLACE FUNCTION auth.email_is_approved(p_email text) RETURNS boolean<br>LANGUAGE sql STABLE SECURITY DEFINER SET search_path = pg_catalog AS $f$<br>  SELECT coalesce((SELECT u.active FROM auth.ml_user(p_email, NULL) u), false)<br>$f$;<br><br>-- ---------------------------------------------------------------- sessions<br><br>CREATE OR REPLACE FUNCTION auth.ml_sign(claims jsonb) RETURNS text<br>LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path = pg_catalog AS $f$<br>DECLARE input text;<br>BEGIN<br>  input := auth.ml_b64url(convert_to('{"alg":"HS256","typ":"JWT"}', 'UTF8'))<br>        \|\| '.' \|\| auth.ml_b64url(convert_to(claims::text, 'UTF8'));<br>  RETURN input \|\| '.' \|\| auth.ml_b64url(auth.ml_hmac(input));<br>END $f$;<br>REVOKE EXECUTE ON FUNCTION auth.ml_sign(jsonb) FROM PUBLIC;<br><br>CREATE OR REPLACE FUNCTION auth.ml_issue(p_email text, p_simulated boolean) RETURNS text<br>LANGUAGE plpgsql VOLATILE SECURITY DEFINER SET search_path = pg_catalog AS $f$<br>DECLARE u record; now_s bigint := floor(extract(epoch FROM clock_timestamp()));<br>BEGIN<br>  IF p_simulated AND auth.is_live() THEN<br>    RAISE EXCEPTION 'magic_links: this database has run real sign-in; simulated users are refused for good';<br>  END IF;<br>  SELECT * INTO u FROM auth.ml_user(p_email, NULL);<br>  IF NOT FOUND OR NOT u.active THEN RETURN NULL; END IF;<br>  RETURN auth.ml_sign(<br>    u.extra<br>    \|\| jsonb_build_object('iss', 'effortless-magic-links', 'sub', u.user_key, 'email', u.email,<br>                          'name', u.name, 'roles', to_jsonb(u.roles), 'role', u.roles[1],<br>                          'iat', now_s, 'exp', now_s + 2592000)<br>    \|\| CASE WHEN p_simulated THEN '{"simulated": true}'::jsonb ELSE '{}'::jsonb END);<br>END $f$;<br>REVOKE EXECUTE ON FUNCTION auth.ml_issue(text, boolean) FROM PUBLIC;<br><br>-- After the email is proven (the project's server checks the magic-links token). NULL when the<br>-- address is not an approved, active person.<br>CREATE OR REPLACE FUNCTION auth.issue_session(p_email text) RETURNS text<br>LANGUAGE sql VOLATILE SECURITY DEFINER SET search_path = pg_catalog AS $f$ SELECT auth.ml_issue(p_email, false) $f$;<br><br>-- Dev's "pick your user": the same session, marked simulated. Refused on a live database.<br>CREATE OR REPLACE FUNCTION auth.issue_simulated_session(p_email text) RETURNS text<br>LANGUAGE sql VOLATILE SECURITY DEFINER SET search_path = pg_catalog AS $f$ SELECT auth.ml_issue(p_email, true) $f$;<br><br>-- The claims of a good session, refreshed from the person's row (roles, name, extra claims), or<br>-- NULL: a bad signature, expired, simulated on a live database, or the person is gone or inactive.<br>CREATE OR REPLACE FUNCTION auth.read_session(token text) RETURNS jsonb<br>LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path = pg_catalog AS $f$<br>DECLARE parts text[]; claims jsonb; u record;<br>BEGIN<br>  IF token IS NULL OR token !~ '^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$' THEN RETURN NULL; END IF;<br>  parts := string_to_array(token, '.');<br>  IF auth.ml_b64url(auth.ml_hmac(parts[1] \|\| '.' \|\| parts[2])) <> parts[3] THEN RETURN NULL; END IF;<br>  claims := convert_from(auth.ml_b64url_decode(parts[2]), 'UTF8')::jsonb;<br>  IF coalesce((claims ->> 'exp')::numeric, 0) <= extract(epoch FROM clock_timestamp()) THEN RETURN NULL; END IF;<br>  IF coalesce((claims ->> 'simulated')::boolean, false) AND auth.is_live() THEN RETURN NULL; END IF;<br>  SELECT * INTO u FROM auth.ml_user(NULL, claims ->> 'sub');<br>  IF NOT FOUND OR NOT u.active THEN RETURN NULL; END IF;<br>  RETURN claims \|\| u.extra<br>      \|\| jsonb_build_object('email', u.email, 'name', u.name, 'roles', to_jsonb(u.roles), 'role', u.roles[1]);<br>END $f$;<br><br>-- Every request: BEGIN; SELECT auth.sign_in($session); <the query>; COMMIT.<br>-- Keeps the claims for this transaction (app.jwt, which the editor's generated RBAC helpers read<br>-- too) and, on a connection that row-level security does not hold (a superuser, as in Dev, or the<br>-- tables' owner), switches to ml_app so it does. No SET clause on purpose: one would scope the<br>-- role change to the function.<br>CREATE OR REPLACE FUNCTION auth.sign_in(token text) RETURNS text<br>LANGUAGE plpgsql VOLATILE AS $f$<br>DECLARE c jsonb; unheld boolean;<br>BEGIN<br>  c := auth.read_session(token);<br>  IF c IS NULL THEN<br>    RAISE EXCEPTION 'invalid_session: sign in again' USING ERRCODE = '28000';<br>  END IF;<br>  PERFORM pg_catalog.set_config('app.jwt', c::text, true);<br>  SELECT r.rolsuper OR r.rolbypassrls INTO unheld FROM pg_catalog.pg_roles r WHERE r.rolname = current_user;<br>  IF NOT unheld THEN<br>    unheld := EXISTS (SELECT 1 FROM pg_catalog.pg_class t JOIN pg_catalog.pg_namespace n ON n.oid = t.relnamespace<br>                       WHERE n.nspname = 'public' AND t.relkind IN ('r', 'p') AND t.relowner = (SELECT oid FROM pg_catalog.pg_roles WHERE rolname = current_user));<br>  END IF;<br>  IF unheld THEN<br>    IF NOT EXISTS (SELECT 1 FROM pg_catalog.pg_roles WHERE rolname = 'ml_app')<br>       OR NOT pg_catalog.pg_has_role(current_user, 'ml_app', 'MEMBER') THEN<br>      RAISE EXCEPTION 'magic_links: % is not held to row-level security, and there is no ml_app role it may run as', current_user;<br>    END IF;<br>    PERFORM pg_catalog.set_config('role', 'ml_app', true);<br>  END IF;<br>  RETURN c ->> 'email';<br>END $f$;<br><br>-- Code that must act for nobody in particular (a webhook, bookkeeping) on a published stage,<br>-- where the app's connection is held to row-level security: BEGIN; SELECT auth.as_system(); ...<br>CREATE OR REPLACE FUNCTION auth.as_system() RETURNS void<br>LANGUAGE sql VOLATILE AS $f$ SELECT pg_catalog.set_config('app.ml_system', 'on', true) $f$;<br><br>-- Dev's pick-your-user list. Refused on a live database.<br>CREATE OR REPLACE FUNCTION auth.simulated_users()<br>RETURNS TABLE (user_key text, email text, name text, roles text[])<br>LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path = pg_catalog, public SET row_security = off AS $f$<br>BEGIN<br>  IF auth.is_live() THEN RAISE EXCEPTION 'magic_links: simulated users are refused on a live database'; END IF;<br>  RETURN QUERY<br>  SELECT (u."app_user_id")::text, lower((u."email_address")::text), (u."display_name")::text, (array_remove(string_to_array(replace(coalesce(u."app_role"::text, ''), ' ', ''), ','), ''))<br>    FROM public."vw_app_users" u<br>   WHERE (coalesce(u."is_active", true)) AND (u."email_address") IS NOT NULL<br>   ORDER BY 4, 3, 2;<br>EXCEPTION WHEN undefined_table OR undefined_column THEN<br>  RETURN;<br>END $f$;<br><br>-- How many active people hold the admin role (the setup screen's "ready to publish").<br>CREATE OR REPLACE FUNCTION auth.admin_count() RETURNS integer<br>LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path = pg_catalog, public SET row_security = off AS $f$<br>DECLARE n integer;<br>BEGIN<br>  SELECT count(*) INTO n FROM public."vw_app_users" u<br>   WHERE (coalesce(u."is_active", true)) AND EXISTS (SELECT 1 FROM unnest(array_remove(string_to_array(replace(coalesce(u."app_role"::text, ''), ' ', ''), ','), '')) r WHERE lower(r) = lower('admin'));<br>  RETURN n;<br>EXCEPTION WHEN undefined_table OR undefined_column THEN<br>  RETURN 0;<br>END $f$;<br><br>-- ---------------------------------------------------------------- what policies read<br><br>CREATE OR REPLACE FUNCTION app.session() RETURNS jsonb<br>LANGUAGE sql STABLE AS $f$ SELECT coalesce(nullif(current_setting('app.jwt', true), '')::jsonb, '{}'::jsonb) $f$;<br><br>CREATE OR REPLACE FUNCTION app.is_signed_in() RETURNS boolean<br>LANGUAGE sql STABLE AS $f$ SELECT app.session() ? 'sub' $f$;<br><br>CREATE OR REPLACE FUNCTION app.user_key() RETURNS text<br>LANGUAGE sql STABLE AS $f$ SELECT nullif(app.session() ->> 'sub', '') $f$;<br><br>CREATE OR REPLACE FUNCTION app.jwt_email() RETURNS text<br>LANGUAGE sql STABLE AS $f$ SELECT nullif(app.session() ->> 'email', '') $f$;<br><br>CREATE OR REPLACE FUNCTION app.claim(p_name text) RETURNS text<br>LANGUAGE sql STABLE AS $f$ SELECT app.session() ->> p_name $f$;<br><br>-- The parameter keeps bases' name (required_role): bases' core defines app.has_role too, and CREATE OR REPLACE<br>-- cannot rename a parameter, so on a published stage a different name stops the release.<br>CREATE OR REPLACE FUNCTION app.has_role(required_role text) RETURNS boolean<br>LANGUAGE sql STABLE AS $f$<br>  SELECT EXISTS (SELECT 1 FROM jsonb_array_elements_text(coalesce(app.session() -> 'roles', '[]'::jsonb)) r<br>                  WHERE lower(r) = lower(required_role))<br>$f$;<br><br>CREATE OR REPLACE FUNCTION app.is_admin() RETURNS boolean<br>LANGUAGE sql STABLE AS $f$ SELECT app.has_role('admin') $f$;<br><br>CREATE OR REPLACE FUNCTION app.is_system() RETURNS boolean<br>LANGUAGE sql STABLE AS $f$ SELECT coalesce(current_setting('app.ml_system', true), '') = 'on' $f$;<br>-- <<< effortless-magic-links<br> | Postgres |
-| 04b-customize-policies.sql | Custom | -- >>> effortless-magic-links (04b-customize-policies.sql; written by server/magic-links/scripts/install.mjs from magic-links.config.json: change the config and re-run it, never edit here)<br>-- The database enforces (effortless-magic-links). Becomes the seed's block in the project's<br>-- ERBCustomizations row "04b-customize-policies.sql": Dev runs it after every rebuild (the build<br>-- seeds postgres/04b-customize-policies.sql from the row) and every published stage runs it on<br>-- every publish (update-effortless-schema.sql, section 9, as the database owner), so policies a<br>-- rebuild drops come straight back. Idempotent.<br>--<br>--   * Policies apply to every role that is not the tables' owner or a superuser: on a published<br>--     stage that is the app's own connection (<database>_app); in Dev, where the API connects as a<br>--     superuser, auth.sign_in switches to ml_app, made here when this connection may make roles.<br>--   * every table gets ml_require_signed_in, RESTRICTIVE: whatever else a policy says, nobody who<br>--     is not signed in (or system code, auth.as_system) reads or writes a row.<br>--   * a table with no policy of the project's own also gets ml_allow_all, so out of the box any<br>--     signed-in person can do anything. The moment the project writes a policy for a table (any<br>--     name not starting ml_), that default steps aside and never ORs the stricter rule away.<br>--     (effortless_app_all, the platform's own default for the app role, is not the project's.)<br>--   * the people: you read your own row, an admin reads and changes everyone. The roles: anyone<br>--     signed in reads them, an admin changes them.<br>--   * every vw_* view runs as the caller (security_invoker), or it would walk past all of this.<br><br>DO $ml$<br>DECLARE r record; is_super boolean;<br>BEGIN<br>  IF current_setting('server_version_num')::int < 150000 THEN<br>    RAISE EXCEPTION 'effortless-magic-links needs Postgres 15+ (security_invoker views); found %', current_setting('server_version');<br>  END IF;<br><br>  SELECT rolsuper INTO is_super FROM pg_roles WHERE rolname = current_user;<br>  IF is_super AND NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'ml_app') THEN<br>    CREATE ROLE ml_app NOLOGIN;<br>  END IF;<br>  IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'ml_app') AND is_super THEN<br>    GRANT USAGE ON SCHEMA public, app, auth TO ml_app;<br>    GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO ml_app;<br>    GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO ml_app;<br>    GRANT EXECUTE ON ALL FUNCTIONS IN SCHEMA public TO ml_app;<br>    ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO ml_app;<br>    ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT USAGE, SELECT ON SEQUENCES TO ml_app;<br>  END IF;<br><br>  FOR r IN SELECT c.relname, c.relkind<br>             FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace<br>            WHERE n.nspname = 'public' AND c.relkind IN ('r', 'p', 'v') LOOP<br>    IF r.relkind = 'v' THEN<br>      EXECUTE format('ALTER VIEW public.%I SET (security_invoker = true)', r.relname);<br>      CONTINUE;<br>    END IF;<br><br>    EXECUTE format('ALTER TABLE public.%I ENABLE ROW LEVEL SECURITY', r.relname);<br>    EXECUTE format('DROP POLICY IF EXISTS ml_require_signed_in ON public.%I', r.relname);<br>    EXECUTE format('DROP POLICY IF EXISTS ml_allow_all ON public.%I', r.relname);<br>    EXECUTE format('DROP POLICY IF EXISTS ml_people_read ON public.%I', r.relname);<br>    EXECUTE format('DROP POLICY IF EXISTS ml_people_write ON public.%I', r.relname);<br>    EXECUTE format('DROP POLICY IF EXISTS ml_roles_read ON public.%I', r.relname);<br>    EXECUTE format('DROP POLICY IF EXISTS ml_roles_write ON public.%I', r.relname);<br><br>    EXECUTE format($p$CREATE POLICY ml_require_signed_in ON public.%I AS RESTRICTIVE FOR ALL<br>      USING ((SELECT app.is_system() OR app.is_signed_in()))<br>      WITH CHECK ((SELECT app.is_system() OR app.is_signed_in()))$p$, r.relname);<br><br>    IF r.relname = 'app_users' THEN<br>      EXECUTE format($p$CREATE POLICY ml_people_read ON public.%I FOR SELECT<br>        USING ((SELECT app.is_system() OR app.is_admin()) OR ("app_user_id"::text = app.user_key()))$p$, r.relname);<br>      EXECUTE format($p$CREATE POLICY ml_people_write ON public.%I FOR ALL<br>        USING ((SELECT app.is_system() OR app.is_admin()))<br>        WITH CHECK ((SELECT app.is_system() OR app.is_admin()))$p$, r.relname);<br>    ELSIF r.relname = NULL THEN<br>      EXECUTE format($p$CREATE POLICY ml_people_read ON public.%I FOR SELECT<br>        USING ((SELECT app.is_system() OR app.is_admin()) OR (false))$p$, r.relname);<br>      EXECUTE format($p$CREATE POLICY ml_people_write ON public.%I FOR ALL<br>        USING ((SELECT app.is_system() OR app.is_admin()))<br>        WITH CHECK ((SELECT app.is_system() OR app.is_admin()))$p$, r.relname);<br>    ELSIF r.relname = 'app_roles' THEN<br>      EXECUTE format('CREATE POLICY ml_roles_read ON public.%I FOR SELECT USING (true)', r.relname);<br>      EXECUTE format($p$CREATE POLICY ml_roles_write ON public.%I FOR ALL<br>        USING ((SELECT app.is_system() OR app.is_admin()))<br>        WITH CHECK ((SELECT app.is_system() OR app.is_admin()))$p$, r.relname);<br>    ELSIF NOT EXISTS (SELECT 1 FROM pg_policies<br>                       WHERE schemaname = 'public' AND tablename = r.relname<br>                         AND policyname NOT LIKE 'ml\_%' AND policyname <> 'effortless_app_all') THEN<br>      EXECUTE format('CREATE POLICY ml_allow_all ON public.%I FOR ALL USING (true) WITH CHECK (true)', r.relname);<br>    END IF;<br>  END LOOP;<br>END $ml$;<br>-- <<< effortless-magic-links<br> | Postgres |
-
-</details>
 
 | Термин | Описание | Пояснение |
 |------|-------------|-------------------|
@@ -1595,7 +1037,7 @@ _Все утверждения выражают истины предметно�
 | **DR-83 Parent Unit** | Поле «parent unit» (Statement) определяется по следующему приоритету:<br>1. 1, если выполняется всё следующее: признак «holds» установлен и property равно «isParentOf»;<br>2. во всех остальных случаях — 0. |
 | **DR-84 Grandparent Unit** | Поле «grandparent unit» (Statement) определяется по следующему приоритету:<br>1. 1, если выполняется всё следующее: признак «holds» установлен и property равно «isGrandparentOf»;<br>2. во всех остальных случаях — 0. |
 | **DR-85 Place Unit** | Поле «place unit» (Statement) определяется по следующему приоритету:<br>1. 1, если выполняется всё следующее: признак «holds» установлен и property равно «attends»;<br>2. во всех остальных случаях — 0. |
-| **DR-86 House Number Value** | Поле «house number value» (Statement) определяется по следующему приоритету:<br>1. object value как число, если выполняется всё следующее: property равно «houseNumber» и in effect unit равно 1;<br>2. во всех остальных случаях — 0. |
+| **DR-86 House Number Value** | Поле «house number value» (Statement) определяется по следующему приоритету:<br>1. object value, если выполняется всё следующее: property равно «houseNumber» и in effect unit равно 1;<br>2. во всех остальных случаях — 0. |
 | **DR-87 First Round One Order Key** | Statement: «first round one order key» — это наименьшее значение «round one order key» по записям «firings» (statement), которые являются «round one single fired unit». |
 | **DR-88 Snap Position** | Поле «snap position» (Statement) определяется по следующему приоритету:<br>1. sort order, если признак «in effect» установлен;<br>2. 100000 плюс first round one order key, если first round one order key больше 0;<br>3. concluded round умножить на 1000000 плюс sort order, если признак «holds» установлен;<br>4. во всех остальных случаях — 0. |
 | **DR-89 First Fired Order Key** | Statement: «first fired order key» — это наименьшее значение «order key» по записям «firings» (statement), которые являются «fired unit». |
@@ -1781,7 +1223,7 @@ _Колонка выражения — определение правила в 
 | **Statements.ParentUnit** | формула | `If(And(Holds, Property = "isParentOf"), 1, 0)` |
 | **Statements.GrandparentUnit** | формула | `If(And(Holds, Property = "isGrandparentOf"), 1, 0)` |
 | **Statements.PlaceUnit** | формула | `If(And(Holds, Property = "attends"), 1, 0)` |
-| **Statements.HouseNumberValue** | формула | `If(And(Property = "houseNumber", InEffectUnit = 1), Value(ObjectValue), 0)` |
+| **Statements.HouseNumberValue** | формула | `If(And(Property = "houseNumber", InEffectUnit = 1), ObjectValue, 0)` |
 | **Statements.FirstRoundOneOrderKey** | свёртка | `Min(Firings.RoundOneOrderKey via Target)` |
 | **Statements.SnapPosition** | формула | `If(IsInEffect, SortOrder, If(FirstRoundOneOrderKey > 0, 100000 + FirstRoundOneOrderKey, If(Holds, ConcludedRound * 1000000 + SortOrder, 0)))` |
 | **Statements.FirstFiredOrderKey** | свёртка | `Min(Firings.OrderKey via Target)` |

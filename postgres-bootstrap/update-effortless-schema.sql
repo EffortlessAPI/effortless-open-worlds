@@ -1845,7 +1845,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_graphs_max_house_number(p_graph_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT ((SELECT COALESCE(MAX((((SELECT (NULLIF((CASE WHEN (COALESCE(COALESCE(NULLIF(erb_r1.property, ''), '') = 'houseNumber', FALSE) AND COALESCE(COALESCE((calc_statements_in_effect_unit(erb_r1.statement_id))::NUMERIC, 0) = 1, FALSE)) THEN ((NULLIF(erb_r1.object_value, ''))::NUMERIC)::text ELSE (0)::text END)::text, '')::numeric)::integer))::integer)::numeric), 0) FROM statements erb_r1 WHERE graph = p_graph_id))::integer;
+  SELECT ((SELECT COALESCE(MAX((((SELECT (NULLIF((CASE WHEN (COALESCE(COALESCE(NULLIF(erb_r1.property, ''), '') = 'houseNumber', FALSE) AND COALESCE(COALESCE((calc_statements_in_effect_unit(erb_r1.statement_id))::NUMERIC, 0) = 1, FALSE)) THEN (NULLIF(erb_r1.object_value, ''))::text ELSE (0)::text END)::text, '')::numeric)::integer))::integer)::numeric), 0) FROM statements erb_r1 WHERE graph = p_graph_id))::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_graphs_next_house_number
@@ -3231,7 +3231,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_statements_house_number_value(p_statement_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT (NULLIF((CASE WHEN (COALESCE(COALESCE((SELECT NULLIF(property, '') FROM statements WHERE statement_id = p_statement_id), '') = 'houseNumber', FALSE) AND COALESCE(COALESCE((calc_statements_in_effect_unit(p_statement_id))::NUMERIC, 0) = 1, FALSE)) THEN (((SELECT NULLIF(object_value, '') FROM statements WHERE statement_id = p_statement_id))::NUMERIC)::text ELSE (0)::text END)::text, '')::numeric)::integer;
+  SELECT (NULLIF((CASE WHEN (COALESCE(COALESCE((SELECT NULLIF(property, '') FROM statements WHERE statement_id = p_statement_id), '') = 'houseNumber', FALSE) AND COALESCE(COALESCE((calc_statements_in_effect_unit(p_statement_id))::NUMERIC, 0) = 1, FALSE)) THEN ((SELECT NULLIF(object_value, '') FROM statements WHERE statement_id = p_statement_id))::text ELSE (0)::text END)::text, '')::numeric)::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_statements_first_round_one_order_key
@@ -5738,7 +5738,7 @@ SELECT
   calc_statements_parent_unit(t.statement_id) AS parent_unit,                   -- Order 16. 1 for a holding parent link.
   calc_statements_grandparent_unit(t.statement_id) AS grandparent_unit,         -- Order 16. 1 for a holding grandparent link.
   calc_statements_place_unit(t.statement_id) AS place_unit,                     -- Order 16. 1 for a holding attends link.
-  calc_statements_house_number_value(t.statement_id) AS house_number_value,     -- The number this fact states of a house, when it is a house's number in effect (has the house number), else 0: what the world's next house number is worked out from.
+  calc_statements_house_number_value(t.statement_id) AS house_number_value,     -- The number this fact states of a house, when it is a house's number in effect (has the house number), else 0: what the world's next house number is worked out from. (The value is the fact's text, read as the whole number the field is: rulebook-to-typescript translates no VALUE.)
   calc_statements_first_round_one_order_key(t.statement_id) AS first_round_one_order_key,-- Order 7. Order key of the first one-premise rule application that concludes this fact from a stated fact, in the first round.
   calc_statements_snap_position(t.statement_id) AS snap_position,               -- Order 17. Where the page's reasoner meets this fact as a premise: a stated fact at its list position; a fact a one-premise rule concluded from a stated fact after every stated fact, in the order it was concluded (her page's order); any other conclusion after those, by its round.
   calc_statements_first_fired_order_key(t.statement_id) AS first_fired_order_key,-- Order 20. Order key of the first rule application that concludes this fact, in the page reasoner's order.

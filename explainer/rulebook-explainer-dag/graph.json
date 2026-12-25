@@ -4187,8 +4187,8 @@
         "datatype": "integer",
         "type": "calculated",
         "nullable": false,
-        "Description": "The number this fact states of a house, when it is a house's number in effect (has the house number), else 0: what the world's next house number is worked out from.",
-        "formula": "=IF(AND({{Property}} = \"houseNumber\", {{InEffectUnit}} = 1), VALUE({{ObjectValue}}), 0)"
+        "Description": "The number this fact states of a house, when it is a house's number in effect (has the house number), else 0: what the world's next house number is worked out from. (The value is the fact's text, read as the whole number the field is: rulebook-to-typescript translates no VALUE.)",
+        "formula": "=IF(AND({{Property}} = \"houseNumber\", {{InEffectUnit}} = 1), {{ObjectValue}}, 0)"
       },
       {
         "name": "FirstRoundOneOrderKey",

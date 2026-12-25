@@ -1280,7 +1280,7 @@ effortless-open-worlds:houseNumberValue a owl:DatatypeProperty ;
     rdfs:domain effortless-open-worlds:Statements ;
     rdfs:range xsd:integer ;
     rdfs:label "HouseNumberValue" ;
-    rdfs:comment "The number this fact states of a house, when it is a house's number in effect (has the house number), else 0: what the world's next house number is worked out from." .
+    rdfs:comment "The number this fact states of a house, when it is a house's number in effect (has the house number), else 0: what the world's next house number is worked out from. (The value is the fact's text, read as the whole number the field is: rulebook-to-typescript translates no VALUE.)" .
 
 effortless-open-worlds:href a owl:DatatypeProperty ;
     rdfs:domain effortless-open-worlds:RulebookTools ;

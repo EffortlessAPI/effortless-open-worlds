@@ -506,7 +506,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "ParentUnit", "datatype": "integer", "type": "calculated", "nullable": false, "Description": "Order 16. 1 for a holding parent link.", "formula": "=IF(AND({{Holds}}, {{Property}} = \"isParentOf\"), 1, 0)"},
       {"name": "GrandparentUnit", "datatype": "integer", "type": "calculated", "nullable": false, "Description": "Order 16. 1 for a holding grandparent link.", "formula": "=IF(AND({{Holds}}, {{Property}} = \"isGrandparentOf\"), 1, 0)"},
       {"name": "PlaceUnit", "datatype": "integer", "type": "calculated", "nullable": false, "Description": "Order 16. 1 for a holding attends link.", "formula": "=IF(AND({{Holds}}, {{Property}} = \"attends\"), 1, 0)"},
-      {"name": "HouseNumberValue", "datatype": "integer", "type": "calculated", "nullable": false, "Description": "The number this fact states of a house, when it is a house's number in effect (has the house number), else 0: what the world's next house number is worked out from.", "formula": "=IF(AND({{Property}} = \"houseNumber\", {{InEffectUnit}} = 1), VALUE({{ObjectValue}}), 0)"},
+      {"name": "HouseNumberValue", "datatype": "integer", "type": "calculated", "nullable": false, "Description": "The number this fact states of a house, when it is a house's number in effect (has the house number), else 0: what the world's next house number is worked out from. (The value is the fact's text, read as the whole number the field is: rulebook-to-typescript translates no VALUE.)", "formula": "=IF(AND({{Property}} = \"houseNumber\", {{InEffectUnit}} = 1), {{ObjectValue}}, 0)"},
       {"name": "FirstRoundOneOrderKey", "datatype": "number", "type": "aggregation", "nullable": false, "Description": "Order 7. Order key of the first one-premise rule application that concludes this fact from a stated fact, in the first round.", "formula": "=MINIFS(Firings!{{RoundOneOrderKey}}, Firings!{{Target}}, {{StatementId}}, Firings!{{RoundOneSingleFiredUnit}}, 1)"},
       {"name": "SnapPosition", "datatype": "number", "type": "calculated", "nullable": false, "Description": "Order 17. Where the page's reasoner meets this fact as a premise: a stated fact at its list position; a fact a one-premise rule concluded from a stated fact after every stated fact, in the order it was concluded (her page's order); any other conclusion after those, by its round.", "formula": "=IF({{IsInEffect}}, {{SortOrder}}, IF({{FirstRoundOneOrderKey}} > 0, 100000 + {{FirstRoundOneOrderKey}}, IF({{Holds}}, ({{ConcludedRound}} * 1000000) + {{SortOrder}}, 0)))"},
       {"name": "FirstFiredOrderKey", "datatype": "number", "type": "aggregation", "nullable": false, "Description": "Order 20. Order key of the first rule application that concludes this fact, in the page reasoner's order.", "formula": "=MINIFS(Firings!{{OrderKey}}, Firings!{{Target}}, {{StatementId}}, Firings!{{FiredUnit}}, 1)"},
@@ -10395,7 +10395,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HouseNumberValue",
         "kind": "formula",
-        "rule": "The statement's house number value is determined by the following priority:\n1. the object value interpreted as a number, if all of the following hold: the property is “houseNumber” and the in effect unit is 1;\n2. in all other cases, 0.",
+        "rule": "The statement's house number value is determined by the following priority:\n1. the object value, if all of the following hold: the property is “houseNumber” and the in effect unit is 1;\n2. in all other cases, 0.",
         "mechanical": false,
         "refs": [
           {
@@ -10419,7 +10419,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           "headline": "The statement's house number value is determined by the following priority:",
           "cases": [
             {
-              "value": "the object value interpreted as a number",
+              "value": "the object value",
               "when": {
                 "kind": "all",
                 "children": [
@@ -15673,7 +15673,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HouseNumberValue",
         "kind": "formula",
-        "rule": "حقل «house number value» في سجل «statement» يتحدد وفق ترتيب الأولوية الآتي:\n1. حقل «object value» محوّلًا إلى عدد، إذا تحقق أنّ جميع الشروط الآتية متحققة: حقل «property» يساوي «houseNumber» وحقل «in effect unit» يساوي 1؛\n2. 0، في سائر الحالات.",
+        "rule": "حقل «house number value» في سجل «statement» يتحدد وفق ترتيب الأولوية الآتي:\n1. حقل «object value»، إذا تحقق أنّ جميع الشروط الآتية متحققة: حقل «property» يساوي «houseNumber» وحقل «in effect unit» يساوي 1؛\n2. 0، في سائر الحالات.",
         "mechanical": false,
         "refs": [
           {
@@ -15697,7 +15697,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           "headline": "حقل «house number value» في سجل «statement» يتحدد وفق ترتيب الأولوية الآتي:",
           "cases": [
             {
-              "value": "حقل «object value» محوّلًا إلى عدد",
+              "value": "حقل «object value»",
               "when": {
                 "kind": "all",
                 "children": [
@@ -15719,7 +15719,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           ],
           "children": null
         },
-        "plain": "إذا تحقق أنّ property هو \"houseNumber\" وin effect unit يساوي 1 فالناتج value(object value)، وإلا فالناتج 0"
+        "plain": "إذا تحقق أنّ property هو \"houseNumber\" وin effect unit يساوي 1 فالناتج object value، وإلا فالناتج 0"
       },
       "Statements.FirstRoundOneOrderKey": {
         "table": "Statements",
@@ -21044,7 +21044,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HouseNumberValue",
         "kind": "formula",
-        "rule": "Das Feld „House Number Value“ des Statement wird nach folgender Priorität bestimmt:\n1. die Object Value als Zahl interpretiert, wenn alles Folgende gilt: der Property „houseNumber“ ist und der In Effect Unit 1 ist;\n2. andernfalls 0.",
+        "rule": "Das Feld „House Number Value“ des Statement wird nach folgender Priorität bestimmt:\n1. die Object Value, wenn alles Folgende gilt: der Property „houseNumber“ ist und der In Effect Unit 1 ist;\n2. andernfalls 0.",
         "mechanical": false,
         "refs": [
           {
@@ -21068,7 +21068,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           "headline": "Das Feld „House Number Value“ des Statement wird nach folgender Priorität bestimmt:",
           "cases": [
             {
-              "value": "die Object Value als Zahl interpretiert",
+              "value": "die Object Value",
               "when": {
                 "kind": "all",
                 "children": [
@@ -21090,7 +21090,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           ],
           "children": null
         },
-        "plain": "Wenn Property ist \"houseNumber\" und In Effect Unit gleich 1 ist, dann value(Object Value), andernfalls 0"
+        "plain": "Wenn Property ist \"houseNumber\" und In Effect Unit gleich 1 ist, dann Object Value, andernfalls 0"
       },
       "Statements.FirstRoundOneOrderKey": {
         "table": "Statements",
@@ -26415,7 +26415,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HouseNumberValue",
         "kind": "formula",
-        "rule": "El campo «house number value» del statement se determina según la siguiente prioridad:\n1. el object value interpretado como número, si se cumple todo lo siguiente: el property es «houseNumber» y el in effect unit es 1;\n2. en todos los demás casos, 0.",
+        "rule": "El campo «house number value» del statement se determina según la siguiente prioridad:\n1. el object value, si se cumple todo lo siguiente: el property es «houseNumber» y el in effect unit es 1;\n2. en todos los demás casos, 0.",
         "mechanical": false,
         "refs": [
           {
@@ -26439,7 +26439,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           "headline": "El campo «house number value» del statement se determina según la siguiente prioridad:",
           "cases": [
             {
-              "value": "el object value interpretado como número",
+              "value": "el object value",
               "when": {
                 "kind": "all",
                 "children": [
@@ -26461,7 +26461,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           ],
           "children": null
         },
-        "plain": "Si property es \"houseNumber\" y in effect unit es igual a 1, entonces value(object value), de lo contrario 0"
+        "plain": "Si property es \"houseNumber\" y in effect unit es igual a 1, entonces object value, de lo contrario 0"
       },
       "Statements.FirstRoundOneOrderKey": {
         "table": "Statements",
@@ -31786,7 +31786,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HouseNumberValue",
         "kind": "formula",
-        "rule": "Le champ « house number value » du statement est déterminé selon la priorité suivante :\n1. l'object value interprété comme un nombre, si tout ce qui suit est vrai : le property est « houseNumber » et l'in effect unit est 1 ;\n2. dans tous les autres cas, 0.",
+        "rule": "Le champ « house number value » du statement est déterminé selon la priorité suivante :\n1. l'object value, si tout ce qui suit est vrai : le property est « houseNumber » et l'in effect unit est 1 ;\n2. dans tous les autres cas, 0.",
         "mechanical": false,
         "refs": [
           {
@@ -31810,7 +31810,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           "headline": "Le champ « house number value » du statement est déterminé selon la priorité suivante :",
           "cases": [
             {
-              "value": "l'object value interprété comme un nombre",
+              "value": "l'object value",
               "when": {
                 "kind": "all",
                 "children": [
@@ -31832,7 +31832,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           ],
           "children": null
         },
-        "plain": "Si property est \"houseNumber\" et in effect unit est égal à 1, alors value(object value), sinon 0"
+        "plain": "Si property est \"houseNumber\" et in effect unit est égal à 1, alors object value, sinon 0"
       },
       "Statements.FirstRoundOneOrderKey": {
         "table": "Statements",
@@ -37157,7 +37157,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HouseNumberValue",
         "kind": "formula",
-        "rule": "Statement का “house number value” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:\n1. object value, संख्या के रूप में पढ़ा गया, यदि निम्नलिखित सभी सही हैं: property “houseNumber” है और in effect unit 1 है;\n2. अन्य सभी स्थितियों में, 0।",
+        "rule": "Statement का “house number value” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:\n1. object value, यदि निम्नलिखित सभी सही हैं: property “houseNumber” है और in effect unit 1 है;\n2. अन्य सभी स्थितियों में, 0।",
         "mechanical": false,
         "refs": [
           {
@@ -37181,7 +37181,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           "headline": "Statement का “house number value” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:",
           "cases": [
             {
-              "value": "object value, संख्या के रूप में पढ़ा गया",
+              "value": "object value",
               "when": {
                 "kind": "all",
                 "children": [
@@ -37203,7 +37203,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           ],
           "children": null
         },
-        "plain": "यदि property \"houseNumber\" है और in effect unit 1 के बराबर है, तो value(object value), अन्यथा 0"
+        "plain": "यदि property \"houseNumber\" है और in effect unit 1 के बराबर है, तो object value, अन्यथा 0"
       },
       "Statements.FirstRoundOneOrderKey": {
         "table": "Statements",
@@ -42528,7 +42528,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HouseNumberValue",
         "kind": "formula",
-        "rule": "Untuk setiap statement, house number value ditentukan menurut urutan prioritas berikut:\n1. object value yang ditafsirkan sebagai bilangan, jika semua kondisi berikut terpenuhi: property adalah “houseNumber” dan in effect unit adalah 1;\n2. dalam semua kasus lainnya, 0.",
+        "rule": "Untuk setiap statement, house number value ditentukan menurut urutan prioritas berikut:\n1. object value, jika semua kondisi berikut terpenuhi: property adalah “houseNumber” dan in effect unit adalah 1;\n2. dalam semua kasus lainnya, 0.",
         "mechanical": false,
         "refs": [
           {
@@ -42552,7 +42552,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           "headline": "Untuk setiap statement, house number value ditentukan menurut urutan prioritas berikut:",
           "cases": [
             {
-              "value": "object value yang ditafsirkan sebagai bilangan",
+              "value": "object value",
               "when": {
                 "kind": "all",
                 "children": [
@@ -42574,7 +42574,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           ],
           "children": null
         },
-        "plain": "Jika property adalah \"houseNumber\" dan in effect unit sama dengan 1 maka value(object value), selain itu 0"
+        "plain": "Jika property adalah \"houseNumber\" dan in effect unit sama dengan 1 maka object value, selain itu 0"
       },
       "Statements.FirstRoundOneOrderKey": {
         "table": "Statements",
@@ -47899,7 +47899,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HouseNumberValue",
         "kind": "formula",
-        "rule": "Il campo “house number value” del statement è determinato secondo la seguente priorità:\n1. l'object value interpretato come numero, se vale tutto quanto segue: il property è «houseNumber» e l'in effect unit è 1;\n2. in tutti gli altri casi, 0.",
+        "rule": "Il campo “house number value” del statement è determinato secondo la seguente priorità:\n1. l'object value, se vale tutto quanto segue: il property è «houseNumber» e l'in effect unit è 1;\n2. in tutti gli altri casi, 0.",
         "mechanical": false,
         "refs": [
           {
@@ -47923,7 +47923,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           "headline": "Il campo “house number value” del statement è determinato secondo la seguente priorità:",
           "cases": [
             {
-              "value": "l'object value interpretato come numero",
+              "value": "l'object value",
               "when": {
                 "kind": "all",
                 "children": [
@@ -47945,7 +47945,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           ],
           "children": null
         },
-        "plain": "Se property è \"houseNumber\" e in effect unit è uguale a 1, allora value(object value), altrimenti 0"
+        "plain": "Se property è \"houseNumber\" e in effect unit è uguale a 1, allora object value, altrimenti 0"
       },
       "Statements.FirstRoundOneOrderKey": {
         "table": "Statements",
@@ -53270,7 +53270,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HouseNumberValue",
         "kind": "formula",
-        "rule": "Statementの「house number value」は、次の優先順位で決まります:\n1. 次のすべてが成り立つ: property が 「houseNumber」 であるおよびin effect unit が 1 である場合は object value を数値として解釈したもの;\n2. それ以外の場合は 0。",
+        "rule": "Statementの「house number value」は、次の優先順位で決まります:\n1. 次のすべてが成り立つ: property が 「houseNumber」 であるおよびin effect unit が 1 である場合は object value;\n2. それ以外の場合は 0。",
         "mechanical": false,
         "refs": [
           {
@@ -53294,7 +53294,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           "headline": "Statementの「house number value」は、次の優先順位で決まります:",
           "cases": [
             {
-              "value": "object value を数値として解釈したもの",
+              "value": "object value",
               "when": {
                 "kind": "all",
                 "children": [
@@ -53316,7 +53316,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           ],
           "children": null
         },
-        "plain": "Property は \"houseNumber\"およびin effect unit が 1 と等しいなら value(object value)、そうでなければ 0"
+        "plain": "Property は \"houseNumber\"およびin effect unit が 1 と等しいなら object value、そうでなければ 0"
       },
       "Statements.FirstRoundOneOrderKey": {
         "table": "Statements",
@@ -58641,7 +58641,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HouseNumberValue",
         "kind": "formula",
-        "rule": "‘statement’ 레코드의 ‘house number value’ 값은 다음 우선순위에 따라 결정됩니다:\n1. 다음 모두에 해당하는 경우(‘property’ 값이 “houseNumber”인 경우 및 ‘in effect unit’ 값이 1인 경우): ‘object value’의 숫자 해석 결과\n2. 그 밖의 경우: 0.",
+        "rule": "‘statement’ 레코드의 ‘house number value’ 값은 다음 우선순위에 따라 결정됩니다:\n1. 다음 모두에 해당하는 경우(‘property’ 값이 “houseNumber”인 경우 및 ‘in effect unit’ 값이 1인 경우): ‘object value’\n2. 그 밖의 경우: 0.",
         "mechanical": false,
         "refs": [
           {
@@ -58665,7 +58665,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           "headline": "‘statement’ 레코드의 ‘house number value’ 값은 다음 우선순위에 따라 결정됩니다:",
           "cases": [
             {
-              "value": "‘object value’의 숫자 해석 결과",
+              "value": "‘object value’",
               "when": {
                 "kind": "all",
                 "children": [
@@ -58687,7 +58687,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           ],
           "children": null
         },
-        "plain": "조건(property 값이 \"houseNumber\"임 및 in effect unit 값이 1 값과 같음)이 성립하면 value(object value), 그렇지 않으면 0"
+        "plain": "조건(property 값이 \"houseNumber\"임 및 in effect unit 값이 1 값과 같음)이 성립하면 object value, 그렇지 않으면 0"
       },
       "Statements.FirstRoundOneOrderKey": {
         "table": "Statements",
@@ -64012,7 +64012,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HouseNumberValue",
         "kind": "formula",
-        "rule": "Het veld ‘house number value’ van het statement wordt bepaald volgens de volgende prioriteit:\n1. de object value geïnterpreteerd als getal, als al het volgende geldt: de property ‘houseNumber’ is en de in effect unit 1 is;\n2. in alle andere gevallen 0.",
+        "rule": "Het veld ‘house number value’ van het statement wordt bepaald volgens de volgende prioriteit:\n1. de object value, als al het volgende geldt: de property ‘houseNumber’ is en de in effect unit 1 is;\n2. in alle andere gevallen 0.",
         "mechanical": false,
         "refs": [
           {
@@ -64036,7 +64036,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           "headline": "Het veld ‘house number value’ van het statement wordt bepaald volgens de volgende prioriteit:",
           "cases": [
             {
-              "value": "de object value geïnterpreteerd als getal",
+              "value": "de object value",
               "when": {
                 "kind": "all",
                 "children": [
@@ -64058,7 +64058,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           ],
           "children": null
         },
-        "plain": "Als property is \"houseNumber\" en in effect unit is gelijk aan 1, dan value(object value), anders 0"
+        "plain": "Als property is \"houseNumber\" en in effect unit is gelijk aan 1, dan object value, anders 0"
       },
       "Statements.FirstRoundOneOrderKey": {
         "table": "Statements",
@@ -69383,7 +69383,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HouseNumberValue",
         "kind": "formula",
-        "rule": "O campo “house number value” do statement é determinado pela seguinte prioridade:\n1. o object value interpretado como número, se tudo o que segue é verdadeiro: o property é “houseNumber” e o in effect unit é 1;\n2. em todos os outros casos, 0.",
+        "rule": "O campo “house number value” do statement é determinado pela seguinte prioridade:\n1. o object value, se tudo o que segue é verdadeiro: o property é “houseNumber” e o in effect unit é 1;\n2. em todos os outros casos, 0.",
         "mechanical": false,
         "refs": [
           {
@@ -69407,7 +69407,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           "headline": "O campo “house number value” do statement é determinado pela seguinte prioridade:",
           "cases": [
             {
-              "value": "o object value interpretado como número",
+              "value": "o object value",
               "when": {
                 "kind": "all",
                 "children": [
@@ -69429,7 +69429,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           ],
           "children": null
         },
-        "plain": "Se property é \"houseNumber\" e in effect unit é igual a 1, então value(object value), caso contrário 0"
+        "plain": "Se property é \"houseNumber\" e in effect unit é igual a 1, então object value, caso contrário 0"
       },
       "Statements.FirstRoundOneOrderKey": {
         "table": "Statements",
@@ -74754,7 +74754,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HouseNumberValue",
         "kind": "formula",
-        "rule": "Поле «house number value» (Statement) определяется по следующему приоритету:\n1. object value как число, если выполняется всё следующее: property равно «houseNumber» и in effect unit равно 1;\n2. во всех остальных случаях — 0.",
+        "rule": "Поле «house number value» (Statement) определяется по следующему приоритету:\n1. object value, если выполняется всё следующее: property равно «houseNumber» и in effect unit равно 1;\n2. во всех остальных случаях — 0.",
         "mechanical": false,
         "refs": [
           {
@@ -74778,7 +74778,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           "headline": "Поле «house number value» (Statement) определяется по следующему приоритету:",
           "cases": [
             {
-              "value": "object value как число",
+              "value": "object value",
               "when": {
                 "kind": "all",
                 "children": [
@@ -74800,7 +74800,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           ],
           "children": null
         },
-        "plain": "Если property равно \"houseNumber\" и in effect unit равно 1, то value(object value), иначе 0"
+        "plain": "Если property равно \"houseNumber\" и in effect unit равно 1, то object value, иначе 0"
       },
       "Statements.FirstRoundOneOrderKey": {
         "table": "Statements",
@@ -80125,7 +80125,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HouseNumberValue",
         "kind": "formula",
-        "rule": "“statement” kaydının “house number value” alanı, aşağıdaki öncelik sırasına göre belirlenir:\n1. “property” alanı “houseNumber” değerine eşit ve “in effect unit” alanı 1 değerine eşit ise sayı olarak yorumlanan “object value” alanı;\n2. diğer tüm durumlarda 0.",
+        "rule": "“statement” kaydının “house number value” alanı, aşağıdaki öncelik sırasına göre belirlenir:\n1. “property” alanı “houseNumber” değerine eşit ve “in effect unit” alanı 1 değerine eşit ise “object value” alanı;\n2. diğer tüm durumlarda 0.",
         "mechanical": false,
         "refs": [
           {
@@ -80149,7 +80149,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           "headline": "“statement” kaydının “house number value” alanı, aşağıdaki öncelik sırasına göre belirlenir:",
           "cases": [
             {
-              "value": "sayı olarak yorumlanan “object value” alanı",
+              "value": "“object value” alanı",
               "when": {
                 "kind": "all",
                 "children": [
@@ -80171,7 +80171,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           ],
           "children": null
         },
-        "plain": "Property, \"houseNumber\" değerine eşit ve in effect unit, 1 değerine eşit ise value(object value), aksi takdirde 0"
+        "plain": "Property, \"houseNumber\" değerine eşit ve in effect unit, 1 değerine eşit ise object value, aksi takdirde 0"
       },
       "Statements.FirstRoundOneOrderKey": {
         "table": "Statements",
@@ -85496,7 +85496,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HouseNumberValue",
         "kind": "formula",
-        "rule": "Trường “house number value” của mỗi statement được xác định theo thứ tự ưu tiên sau:\n1. object value được diễn giải thành số, nếu tất cả các điều kiện sau đều đúng: property là “houseNumber” và in effect unit là 1;\n2. trong mọi trường hợp còn lại, 0.",
+        "rule": "Trường “house number value” của mỗi statement được xác định theo thứ tự ưu tiên sau:\n1. object value, nếu tất cả các điều kiện sau đều đúng: property là “houseNumber” và in effect unit là 1;\n2. trong mọi trường hợp còn lại, 0.",
         "mechanical": false,
         "refs": [
           {
@@ -85520,7 +85520,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           "headline": "Trường “house number value” của mỗi statement được xác định theo thứ tự ưu tiên sau:",
           "cases": [
             {
-              "value": "object value được diễn giải thành số",
+              "value": "object value",
               "when": {
                 "kind": "all",
                 "children": [
@@ -85542,7 +85542,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           ],
           "children": null
         },
-        "plain": "Nếu property là \"houseNumber\" và in effect unit bằng 1 thì value(object value), nếu không thì 0"
+        "plain": "Nếu property là \"houseNumber\" và in effect unit bằng 1 thì object value, nếu không thì 0"
       },
       "Statements.FirstRoundOneOrderKey": {
         "table": "Statements",
@@ -90867,7 +90867,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HouseNumberValue",
         "kind": "formula",
-        "rule": "Statement的“house number value”按以下优先级确定:\n1. 当以下全部成立:property为“houseNumber”且in effect unit为1时,取 按数字解释的object value;\n2. 其余情况取 0。",
+        "rule": "Statement的“house number value”按以下优先级确定:\n1. 当以下全部成立:property为“houseNumber”且in effect unit为1时,取 object value;\n2. 其余情况取 0。",
         "mechanical": false,
         "refs": [
           {
@@ -90891,7 +90891,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           "headline": "Statement的“house number value”按以下优先级确定:",
           "cases": [
             {
-              "value": "按数字解释的object value",
+              "value": "object value",
               "when": {
                 "kind": "all",
                 "children": [
@@ -90913,7 +90913,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           ],
           "children": null
         },
-        "plain": "若property为\"houseNumber\"且in effect unit等于1,则value(object value),否则0"
+        "plain": "若property为\"houseNumber\"且in effect unit等于1,则object value,否则0"
       },
       "Statements.FirstRoundOneOrderKey": {
         "table": "Statements",
@@ -93769,4 +93769,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Worlds": "world"
     }
   }
-}, stamp: "65f1d63ebbbcf28e" };
+}, stamp: "343592c6e2f8b36a" };

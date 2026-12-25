@@ -1382,12 +1382,12 @@ classes:
           erb:nullable: false
           erb:formula: =IF(AND({{Holds}}, {{Property}} = "attends"), 1, 0)
       HouseNumberValue:
-        description: 'The number this fact states of a house, when it is a house''s number in effect (has the house number), else 0: what the world''s next house number is worked out from.'
+        description: 'The number this fact states of a house, when it is a house''s number in effect (has the house number), else 0: what the world''s next house number is worked out from. (The value is the fact''s text, read as the whole number the field is: rulebook-to-typescript translates no VALUE.)'
         range: integer
         annotations:
           erb:fieldType: calculated
           erb:nullable: false
-          erb:formula: =IF(AND({{Property}} = "houseNumber", {{InEffectUnit}} = 1), VALUE({{ObjectValue}}), 0)
+          erb:formula: =IF(AND({{Property}} = "houseNumber", {{InEffectUnit}} = 1), {{ObjectValue}}, 0)
       FirstRoundOneOrderKey:
         description: Order 7. Order key of the first one-premise rule application that concludes this fact from a stated fact, in the first round.
         range: float

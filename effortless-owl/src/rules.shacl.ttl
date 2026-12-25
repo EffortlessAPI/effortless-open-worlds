@@ -1508,7 +1508,7 @@ effortless-open-worlds-shapes:Graphs_MaxSortOrder a sh:NodeShape ;
     ] .
 effortless-open-worlds-shapes:Graphs_MaxHouseNumber a sh:NodeShape ;
     sh:targetClass effortless-open-worlds:Graphs ;
-    sh:order 1 ;
+    sh:order 6 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Graphs_MaxHouseNumber" ;
@@ -1538,7 +1538,7 @@ effortless-open-worlds-shapes:Graphs_MaxHouseNumber a sh:NodeShape ;
     ] .
 effortless-open-worlds-shapes:Graphs_NextHouseNumber a sh:NodeShape ;
     sh:targetClass effortless-open-worlds:Graphs ;
-    sh:order 2 ;
+    sh:order 7 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Graphs_NextHouseNumber" ;
@@ -2866,6 +2866,27 @@ effortless-open-worlds-shapes:Statements_PlaceUnit a sh:NodeShape ;
             }
         """ ;
     ] .
+effortless-open-worlds-shapes:Statements_HouseNumberValue a sh:NodeShape ;
+    sh:targetClass effortless-open-worlds:Statements ;
+    sh:order 5 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Statements_HouseNumberValue" ;
+        sh:construct """
+            PREFIX effortless-open-worlds: <https://example.org/effortless-open-worlds#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
+            CONSTRUCT {
+                $this effortless-open-worlds:houseNumberValue ?_result .
+            }
+            WHERE {
+    $this a effortless-open-worlds:Statements .
+    OPTIONAL { $this effortless-open-worlds:inEffectUnit ?in_effect_unit . }
+    OPTIONAL { $this effortless-open-worlds:objectValue ?object_value . }
+    OPTIONAL { $this effortless-open-worlds:property ?property . OPTIONAL { ?property erb:key ?property__key . } }
+                BIND(ROUND(IF(COALESCE((COALESCE((COALESCE(?property__key, COALESCE(IF(isIRI(?property), REPLACE(STR(?property), "^.*[#/]", ""), STR(?property)), "")) = "houseNumber"), false) && COALESCE((COALESCE(?in_effect_unit, 0) = 1), false)), false), ?object_value, 0)) AS ?_result)
+            }
+        """ ;
+    ] .
 effortless-open-worlds-shapes:Statements_FirstRoundOneOrderKey a sh:NodeShape ;
     sh:targetClass effortless-open-worlds:Statements ;
     sh:order 7 ;
@@ -3175,7 +3196,6 @@ effortless-open-worlds-shapes:Statements_PendingUnit a sh:NodeShape ;
             }
         """ ;
     ] .
-# Rule for HouseNumberValue - parse error: Unknown function: VALUE
 
 # === Rules for Stops ===
 effortless-open-worlds-shapes:Stops_Name a sh:NodeShape ;
@@ -3906,4 +3926,4 @@ effortless-open-worlds-shapes:WorldsCardinality a sh:NodeShape ;
     sh:targetClass effortless-open-worlds:Worlds ;
     sh:property [ sh:path effortless-open-worlds:appUser ; sh:maxCount 1 ] .
 
-# Generated 177 SHACL rules
+# Generated 178 SHACL rules

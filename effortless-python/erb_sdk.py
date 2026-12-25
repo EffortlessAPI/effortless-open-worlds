@@ -862,11 +862,11 @@ def calc_statements_place_unit(holds, property):
 
 def calc_statements_house_number_value(property, in_effect_unit, object_value):
     """
-    The number this fact states of a house, when it is a house's number in effect (has the house number), else 0: what the world's next house number is worked out from.
+    The number this fact states of a house, when it is a house's number in effect (has the house number), else 0: what the world's next house number is worked out from. (The value is the fact's text, read as the whole number the field is: rulebook-to-typescript translates no VALUE.)
     
-    Formula: =IF(AND({{Property}} = "houseNumber", {{InEffectUnit}} = 1), VALUE({{ObjectValue}}), 0)
+    Formula: =IF(AND({{Property}} = "houseNumber", {{InEffectUnit}} = 1), {{ObjectValue}}, 0)
     """
-    return _erb.erb_integer((_erb.erb_value(object_value) if _erb.erb_bool3(_erb.erb_and(_erb.erb_bool3(_erb.erb_eq(_erb.erb_nullif(property), 'houseNumber')), _erb.erb_bool3(_erb.erb_eq(in_effect_unit, 1)))) else 0))
+    return _erb.erb_integer((object_value if _erb.erb_bool3(_erb.erb_and(_erb.erb_bool3(_erb.erb_eq(_erb.erb_nullif(property), 'houseNumber')), _erb.erb_bool3(_erb.erb_eq(in_effect_unit, 1)))) else 0))
 
 # Level 4
 

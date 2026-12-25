@@ -1209,7 +1209,7 @@ export interface StatementsRow {
   grandparent_unit: number | null;
   /** Order 16. 1 for a holding attends link. */
   place_unit: number | null;
-  /** The number this fact states of a house, when it is a house's number in effect (has the house number), else 0: what the world's next house number is worked out from. */
+  /** The number this fact states of a house, when it is a house's number in effect (has the house number), else 0: what the world's next house number is worked out from. (The value is the fact's text, read as the whole number the field is: rulebook-to-typescript translates no VALUE.) */
   house_number_value: number | null;
   /** Order 7. Order key of the first one-premise rule application that concludes this fact from a stated fact, in the first round. */
   first_round_one_order_key: number | null;
@@ -1487,10 +1487,10 @@ export function calcStatementsPlaceUnit(tc: StatementsRow): number | null {
 }
 
 /** Computes the HouseNumberValue calculated field.
- *  The number this fact states of a house, when it is a house's number in effect (has the house number), else 0: what the world's next house number is worked out from.
- *  Formula: =IF(AND({{Property}} = "houseNumber", {{InEffectUnit}} = 1), VALUE({{ObjectValue}}), 0) */
+ *  The number this fact states of a house, when it is a house's number in effect (has the house number), else 0: what the world's next house number is worked out from. (The value is the fact's text, read as the whole number the field is: rulebook-to-typescript translates no VALUE.)
+ *  Formula: =IF(AND({{Property}} = "houseNumber", {{InEffectUnit}} = 1), {{ObjectValue}}, 0) */
 export function calcStatementsHouseNumberValue(tc: StatementsRow): number | null {
-  throw new Error("Statements.HouseNumberValue: could not compile formula '=IF(AND({{Property}} = \"houseNumber\", {{InEffectUnit}} = 1), VALUE({{ObjectValue}}), 0)': Unknown function: VALUE");
+  return toIntPtr(erbInteger(erbIf(erbBool3(erbAnd(erbBool3(erbEq(erbNullif(vStrPlain(tc.property)), vS("houseNumber"))), erbBool3(erbEq(vInt(tc.in_effect_unit), vI(1))))), () => vStr(tc.object_value), () => vI(0))));
 }
 
 /** Computes the SnapPosition calculated field.

@@ -396,7 +396,7 @@ SELECT
   calc_statements_parent_unit(t.statement_id) AS parent_unit,                   -- Order 16. 1 for a holding parent link.
   calc_statements_grandparent_unit(t.statement_id) AS grandparent_unit,         -- Order 16. 1 for a holding grandparent link.
   calc_statements_place_unit(t.statement_id) AS place_unit,                     -- Order 16. 1 for a holding attends link.
-  calc_statements_house_number_value(t.statement_id) AS house_number_value,     -- The number this fact states of a house, when it is a house's number in effect (has the house number), else 0: what the world's next house number is worked out from.
+  calc_statements_house_number_value(t.statement_id) AS house_number_value,     -- The number this fact states of a house, when it is a house's number in effect (has the house number), else 0: what the world's next house number is worked out from. (The value is the fact's text, read as the whole number the field is: rulebook-to-typescript translates no VALUE.)
   calc_statements_first_round_one_order_key(t.statement_id) AS first_round_one_order_key,-- Order 7. Order key of the first one-premise rule application that concludes this fact from a stated fact, in the first round.
   calc_statements_snap_position(t.statement_id) AS snap_position,               -- Order 17. Where the page's reasoner meets this fact as a premise: a stated fact at its list position; a fact a one-premise rule concluded from a stated fact after every stated fact, in the order it was concluded (her page's order); any other conclusion after those, by its round.
   calc_statements_first_fired_order_key(t.statement_id) AS first_fired_order_key,-- Order 20. Order key of the first rule application that concludes this fact, in the page reasoner's order.
