@@ -120,7 +120,8 @@ function layout() {
   const river0 = riverOf(plan, place, keptRiver);
   keptRiver = river0.right;
   const xr = river0.gap != null ? X0 + (river0.gap + 0.5) * col : W * 0.55;
-  const bez = [[xr + 120, 292], [xr + 40, 380], [xr + 40, 520], [xr - 50, H + 20]];
+  // (the lake at the river's head lies in the near hills: its bank starts below the far hills' lowest crest, 318, never up against the mountains; owner, 2026-12-25)
+  const bez = [[xr + 120, 348], [xr + 40, 404], [xr + 40, 520], [xr - 50, H + 20]];
   const river = [];
   for (let i = 0; i <= 48; i++) {
     const t = i / 48, u = 1 - t;
