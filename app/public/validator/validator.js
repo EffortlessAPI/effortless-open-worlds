@@ -6,7 +6,7 @@
 // out: the thing in the middle, each thing it is linked to once as a door with the lines between the two, doors of the same kinds of link together.
 // What it changes is said as the fact it is (POST /api/world/edit), through the pieces every visualizer shares: the State a fact popup (fact-pop.js),
 // the card (street/scene/card.js) and the world's bar (street/scene/worldbar.js). It names no class, no property and no table.
-import { cardPopup } from '../street/scene/card.js';
+import { cardPopup, visibleBox } from '../street/scene/card.js';
 import { worldBar } from '../street/scene/worldbar.js';
 import { momentWords, instantMs } from '../time-words.js';
 
@@ -189,9 +189,17 @@ function drawDoors() {
   for (const d of doors.values()) { if (!groups.has(d.kinds)) groups.set(d.kinds, { kinds: d.kinds, rank: d.rank, doors: [], title: [...new Map(d.lines.map((l) => [`${l.way}:${l.property}`, words(l.way === 'out' ? 'validator-out' : 'validator-in', { name, words: l.words })])).values()] }); groups.get(d.kinds).doors.push(d); }
   const sorted = [...groups.values()].sort((a, b) => a.rank - b.rank || a.kinds.localeCompare(b.kinds));
   for (const g of sorted) g.doors.sort((a, b) => world.individuals.findIndex((i) => i.id === a.id) - world.individuals.findIndex((i) => i.id === b.id));
-  // The groups are shared between the two sides, in their order, so each side carries about half of the lines.
+  // The groups are shared between the two sides, in their order, so each side carries about half of the lines. A group that is most of them by itself
+  // (a school and everybody who attends it) stands on both sides, half of its doors on each.
   const weight = (g) => 1.2 + g.doors.reduce((n, d) => n + 0.8 + d.lines.length * 0.5, 0);
   const total = sorted.reduce((n, g) => n + weight(g), 0);
+  for (let i = 0; i < sorted.length; i++) {
+    const g = sorted[i];
+    if (g.doors.length < 6 || weight(g) < total * 0.6) continue;
+    const half = Math.ceil(g.doors.length / 2);
+    sorted.splice(i, 1, { ...g, doors: g.doors.slice(0, half) }, { ...g, doors: g.doors.slice(half) });
+    break;
+  }
   const left = [], right = [];
   let at = 0;
   for (const g of sorted) { (at + weight(g) / 2 <= total / 2 ? left : right).push(g); at += weight(g); }
@@ -443,6 +451,13 @@ async function pickEngine(id) {
 }
 window.addEventListener('popstate', (e) => { const id = e.state?.thing ?? new URLSearchParams(location.search).get('thing'); if (id) walk(id, { push: false }); });
 window.addEventListener('resize', () => requestAnimationFrame(drawThreads));
+// In a stop's frame the page around scrolls its own header off, so the frame's foot can be under the window's: the cast stays at the foot of what is on
+// the screen (visibleBox of street/scene/card.js: the part of this frame a person can see).
+function footRoom() { document.documentElement.style.setProperty('--foot', `${Math.max(0, Math.round(innerHeight - visibleBox().y1))}px`); }
+footRoom();
+window.addEventListener('resize', footRoom);
+for (let w = window; ;) { let up = null; try { up = w.parent !== w && w.parent.document ? w.parent : null; } catch { up = null; } if (!up) break; up.addEventListener('scroll', footRoom, { passive: true }); up.addEventListener('resize', footRoom); w = up; }
+setInterval(footRoom, 1000);
 new ResizeObserver(() => requestAnimationFrame(drawThreads)).observe($('stage'));
 window.addEventListener('message', (e) => {
   if (e.origin !== location.origin || e.source !== window.parent || window.parent === window) return;

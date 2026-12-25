@@ -193,7 +193,7 @@ button.blank:hover .plus { background: var(--hermit); color: #fff; }
 .q-said.bad { color: var(--bad); }
 
 /* ---- the cast */
-#cast { position: sticky; bottom: 0; z-index: 5; display: flex; align-items: center; gap: 12px; padding: 8px 70px 10px 20px; border-top: 1px solid var(--line); background: #e6ecf2; font-size: 13px; }
+#cast { position: sticky; bottom: var(--foot, 0px); z-index: 5; display: flex; align-items: center; gap: 12px; padding: 8px 70px 10px 20px; border-top: 1px solid var(--line); background: #e6ecf2; font-size: 13px; }
 #cast:empty { display: none; }
 .cast-title { flex: none; color: var(--quiet); font-weight: 600; }
 .cast-row { display: flex; gap: 4px; overflow-x: auto; flex: 1 1 auto; padding: 3px 2px; scrollbar-width: thin; }
