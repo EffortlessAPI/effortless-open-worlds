@@ -38,11 +38,13 @@ export function readingOf(tables) {
   return {
     world: tables.Graphs[0],
     things: inOrder(tables.Things), properties: inOrder(tables.Properties), rules: inOrder(tables.Rules),
-    axioms: tables.PropertyAxioms, definitions: inOrder(tables.ClassDefinitions),
+    axioms: tables.PropertyAxioms, definitions: inOrder(tables.ClassDefinitions), features: inOrder(tables.StreetFeatures ?? []),
     stated: tables.Statements.filter((s) => s.IsStated === true && s.IsInEffectWhenStated === true).sort((a, b) => (a.ActivationSeq - b.ActivationSeq) || (a.SortOrder - b.SortOrder))
       .map((s) => ({ row: Object.fromEntries(STATED.map((f) => [f, s[f] ?? null])), id: s.StatementId, subject: s.Subject, subjectLabel: s.SubjectLabel, property: s.Property, words: s.PropertyLabel,
         object: s.ObjectThing ?? null, objectLabel: said(s.ObjectThing) ? s.ObjectLabel : null, value: said(s.ObjectThing) ? null : s.ObjectValue,
-        isA: kind.get(s.Property)?.PropertyKind === 'type', single: kind.get(s.Property)?.HasOneCurrentValue === true })),
+        isA: kind.get(s.Property)?.PropertyKind === 'type', single: kind.get(s.Property)?.HasOneCurrentValue === true,
+        // (a yes-or-no value said to be true is said by the kind's words alone: "Test drive is done")
+        flag: kind.get(s.Property)?.Datatype === 'xsd:boolean' && String(s.ObjectValue) === 'true' })),
   };
 }
 
@@ -85,7 +87,7 @@ export function sides(A, B, { hub, factTables }) {
     if (rest.length) add('Things', { kind: 'class', key, in: 'both', what: 'said', label: t.Label, fields: rest, a: Object.fromEntries(rest.map((f) => [f, label.get(a[f]) ?? a[f] ?? null])), b: Object.fromEntries(rest.map((f) => [f, label.get(b[f]) ?? b[f] ?? null])), rows: rowsOf('Things', key, a, b, rest) });
   });
   // what is stated: a fact one has on record and the other has not; a property that keeps one value, said differently, is one line
-  const factOf = (s) => ({ id: s.id, subject: { id: s.subject, label: s.subjectLabel }, property: s.property, words: s.words, isA: s.isA,
+  const factOf = (s) => ({ id: s.id, subject: { id: s.subject, label: s.subjectLabel }, property: s.property, words: s.words, isA: s.isA, flag: s.flag,
     object: s.object === null ? null : { id: s.object, label: s.objectLabel }, value: s.value });
   const statedA = new Map(A.stated.map((s) => [s.id, s])), statedB = new Map(B.stated.map((s) => [s.id, s]));
   const group = (s) => `${s.subject}|${s.property}`;

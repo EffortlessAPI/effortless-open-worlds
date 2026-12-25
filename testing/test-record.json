@@ -1435,9 +1435,9 @@
    "fail": 0,
    "skipped": 0
   },
-  "testing/app/version-schools.test.mjs": {
+  "testing/app/version-says-its-own-words.test.mjs": {
    "green": true,
-   "seconds": 4,
+   "seconds": 6,
    "pass": 2,
    "fail": 0,
    "skipped": 0

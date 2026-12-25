@@ -1,9 +1,9 @@
 // The versions of the rulebook: the list and Switch (mount), and, registered after the front's routes where they always were,
 // Pull facts, the world's resets, Reset to version 1 and Make v1 (mountPullAndReset). What a version says of its world is
-// computed here too (saysOfSchools), for the versions page and for home.
+// computed here too (saysOf, sinceOf), for the versions page and for home.
 import { syncCandidates } from '../lib/candidates.mjs';
 import { contentHash, NAME_KEY } from '../lib/versions.mjs';
-import { readingOf } from '../lib/compare.mjs';
+import { readingOf, sides } from '../lib/compare.mjs';
 import { ws, versions, engines, explainer, runningEngine, runOn, engineOf, fill, worldRow, layRows } from '../core/rows.mjs';
 import { first, remember, versionList, route, write, takeFiles, conflict, pendingVersion, saveConceptFile, hubName } from '../core/state.mjs';
 
@@ -68,85 +68,67 @@ async function takeParts(from, engine) {
 // What the versions page says is unsaved: the rows the reader changed, not the candidate rows the rules read, which a take adds or takes away
 // with a person or a school (a take of version 1 over a world with Maya said "467 changes"). `unsaved` stays every row: it is what a switch refuses over.
 const shownChanges = () => { const c = ws.changes(); return c.mine || c.total; };
-// What a version changed since another: who came and went, which rules were switched, how many more facts. Both sides are what the engine said of each.
-function changedSince(v, was) {
-  const ids = (side) => new Set(side.data.people.map((x) => x.id)), before = ids(was), after = ids(v), wasOn = new Set(was.rules.on);
-  return { number: was.number,
-    came: v.data.people.filter((x) => !before.has(x.id)).map((x) => x.label), left: was.data.people.filter((x) => !after.has(x.id)).map((x) => x.label),
-    rulesOn: v.rules.all.filter((r) => r.on && !wasOn.has(r.id)).map((r) => r.label), rulesOff: v.rules.all.filter((r) => !r.on && wasOn.has(r.id)).map((r) => r.label),
-    facts: v.data.facts - was.data.facts, bigSchoolMinSize: v.rules.bigSchoolMinSize !== was.rules.bigSchoolMinSize ? v.rules.bigSchoolMinSize : null };
-}
 const versionsView = async () => {
   const list = await versionList(), pending = await pendingVersion();
-  for (const v of list) Object.assign(v, await saysOfSchools(() => (v.number === 1 ? first.rows : versions.read(v.number)), v.hash));
-  if (pending) Object.assign(pending, await saysOfSchools(ws.data, contentHash(ws.hub, ws.data)), { baseNumber: ws.rulebookVersion() });
-  // What each version changed since the one it was saved from (its BaseNumber): who came and went, which rules were switched, how many more facts.
-  // The houses page says it under each house. Both sides are what the engine said of each version; nothing is worked out about the world here.
+  const rowsOf = (v) => () => (v.number === 1 ? first.rows : versions.read(v.number));
+  for (const v of list) Object.assign(v, await saysOf(rowsOf(v), v.hash));
+  if (pending) Object.assign(pending, await saysOf(ws.data, contentHash(ws.hub, ws.data)), { baseNumber: ws.rulebookVersion() });
+  // What each version changed since the one it was saved from (its BaseNumber): the facts side and the rules side of the two, as a comparison says them.
   for (const v of [...list, ...(pending ? [pending] : [])]) {
     const was = list.find((o) => o.number === v.baseNumber && o !== v);
     if (!was) continue;
-    v.since = changedSince(v, was);
+    v.since = await sinceOf(v === pending ? { rows: ws.data, hash: contentHash(ws.hub, ws.data) } : { rows: rowsOf(v), hash: v.hash }, { rows: rowsOf(was), hash: was.hash, number: was.number });
   }
   return { current: ws.rulebookVersion(), hash: contentHash(ws.hub, ws.saved), name: ws.get('__meta__', NAME_KEY)?.StringValue ?? null,
     unsaved: ws.changes().total, shown: shownChanges(), versions: list, conflict: conflict(), pending, world: ws.rows('Graphs')[0]?.Label ?? null,
     engine: runningEngine(), engines: (await engines.list()).map((e) => ({ id: e.id, label: e.label, ok: e.ok, reason: e.reason ?? null, description: e.description ?? '' })) };
 };
-// What a version says about its schools (owner, 2026-12-12: "make the setting part of the rules, and the count as part of the data side
-// of things ... the data are the facts"). Its rules: how many students make a school big (Graphs.BigSchoolMinSize; Graphs is one of the
-// version-rule-tables). Its data: each place somebody attends, with how many attend it (Things.CountAsPlace counts the attends facts of
-// Statements, one of the version-fact-tables; NodeKind "place" is a thing somebody attends). The versions page shows both beside each
-// version, so what Just Rules and Just Data would take can be read before either is pressed, and the unsaved row shows the combination.
-// A version is not the live rows, so the default engine computes it over its own rows (laid over today's tables, as a switch lays them).
-// Since 2026-12-13 it also says the whole of what a version picks (the world's one pop-up shows it beside each version, and Pull facts
-// offers its kinds): the rules on, the relationships in the ontology, the defined classes on (the switches the world's defined patterns
-// name), who is in the world, how many facts are stated, and the kinds of stated facts (a property each, with its count).
-// What a version says is a function of its rows alone, and a version's rows are named by their hash: asked again for the same hash (every look at the list
-// of versions, every few seconds) it is not computed again. The key is the hash of the rows and of the rulebook's own text, so nothing here can go stale.
-const said = new Map();
-// What a version's own rows say, as a comparison reads them (lib/compare.mjs readingOf: who is in it, what is stated and current, its rules, kinds of
-// fact, definitions and settings), from the default engine's computed rows. Kept by what the version says, as above.
+// What a version says of itself, in its own world's words (2026-12-24; until then in the first town's: its "schools", how many students make a school
+// big, "Nobody attends a school" of an election or a brake job). Read from what the default engine computes of the version's own rows (readingFor):
+//   its rules: which are on and which off, by name; the kinds of fact in its ontology; each class it works out, with its switch; and each setting such
+//     a class reads while it is on (a ClassDefinitions row names both: SwitchField, MinCountFrom), under the class's own name;
+//   its data: the type of world, who and what is in it (each with the engine's NodeKind), how many facts it states and how many follow (the world row's
+//     own counts), and the kinds of fact it states with how many of each;
+//   how it is shown: the street's features, its speed and its note.
+// A version is not the live rows, so the default engine computes it over its own rows (laid over today's tables, as a switch lays them). What a version
+// says is a function of its rows alone, and a version's rows are named by their hash: asked again for the same hash (every look at the list of versions,
+// every few seconds) it is not computed again. The key is the hash of the rows and of the rulebook's own text, so nothing here can go stale.
 const read = new Map();
 async function readingFor(rows, hash) {
   const key = hash ? `${ws.hub.hash}:${hash}` : null;
   if (key && read.has(key)) return read.get(key);
   const engine = engines.get(engines.defaultId());
   if (typeof engine.evaluateRows !== 'function') throw new Error(`The default engine (${engines.defaultId()}) computes only the live rows, so it cannot say what a version that is not current says: make an engine that computes any rows (TypeScript) the default in the Engines table`);
-  const reading = readingOf(await engine.evaluateRows(Object.fromEntries(Object.keys(ws.tables).map((name) => [name, rows[name] ?? ws.rows(name)]))));
+  const given = typeof rows === 'function' ? await rows() : rows;
+  const reading = readingOf(await engine.evaluateRows(Object.fromEntries(Object.keys(ws.tables).map((name) => [name, given[name] ?? ws.rows(name)]))));
   if (key) { read.set(key, reading); if (read.size > 300) read.delete(read.keys().next().value); }
   return reading;
 }
-async function saysOfSchools(rows, hash) {
-  const key = hash ? `${ws.hub.hash}:${hash}` : null;
-  if (key && said.has(key)) return said.get(key);
-  const says = await computeSays(typeof rows === 'function' ? await rows() : rows);
-  if (key) { said.set(key, says); if (said.size > 300) said.delete(said.keys().next().value); }
-  return says;
-}
-async function computeSays(rows) {
-  const engine = engines.get(engines.defaultId());
-  if (typeof engine.evaluateRows !== 'function') throw new Error(`The default engine (${engines.defaultId()}) computes only the live rows, so it cannot say what a version that is not current says: make an engine that computes any rows (TypeScript) the default in the Engines table`);
-  const tables = await engine.evaluateRows(Object.fromEntries(Object.keys(ws.tables).map((name) => [name, rows[name] ?? ws.rows(name)])));
-  if (tables.Graphs.length !== 1) throw new Error(`A version's Graphs table holds ${tables.Graphs.length} rows; it describes exactly one world`);
-  const world = tables.Graphs[0], rules = [...tables.Rules].sort((a, b) => a.SortOrder - b.SortOrder), properties = [...tables.Properties].sort((a, b) => a.SortOrder - b.SortOrder);
-  const switches = (rows.ClassDefinitions ?? ws.rows('ClassDefinitions')).filter((d) => d.SwitchField).map((d) => ({ id: d.ClassDefinitionId, field: d.SwitchField, on: world[d.SwitchField] === true }));
-  // The big-school size is said only while a defined class that reads it is on (ClassDefinitions.MinCountFrom names the setting, SwitchField its switch): a
-  // world with no big school (a Process: steps and skills) has no such line (2026-12-20). A version's own definitions are read, as above.
-  const readsSize = (rows.ClassDefinitions ?? ws.rows('ClassDefinitions')).some((d) => d.MinCountFrom === 'Graphs.BigSchoolMinSize' && world[d.SwitchField] === true);
-  const stated = tables.Statements.filter((r) => r.IsStated);
-  const people = tables.Things.filter((t) => t.Kind === 'individual').sort((a, b) => a.SortOrder - b.SortOrder);
+const filled = (v) => v !== null && v !== undefined && v !== '';
+async function saysOf(rows, hash) {
+  const r = await readingFor(rows, hash), world = r.world;
+  const switched = r.definitions.filter((d) => filled(d.SwitchField));
   const counts = new Map();
-  for (const r of stated) counts.set(r.Property, (counts.get(r.Property) || 0) + 1);
+  for (const s of r.stated) counts.set(s.property, (counts.get(s.property) || 0) + 1);
   return {
-    view: { features: (rows.StreetFeatures ?? ws.rows('StreetFeatures')).map((f) => ({ id: f.StreetFeatureId, label: f.Label, on: world[f.SwitchField] !== false })),
-      speed: world.StreetSpeed ?? null, noteClosed: world.StreetNoteIsClosed === true },
-    rules: { bigSchoolMinSize: readsSize ? world.BigSchoolMinSize ?? null : null, on: rules.filter((r) => r.IsEnabled).map((r) => r.RuleId), off: rules.filter((r) => !r.IsEnabled).map((r) => r.RuleId), count: rules.length,
-      all: rules.map((r) => ({ id: r.RuleId, label: r.Label, on: !!r.IsEnabled })),
-      properties: properties.filter((r) => r.IsOutOfOntology !== true).map((r) => r.PropertyId), propertyCount: properties.length, defined: switches },
+    view: { features: r.features.map((f) => ({ id: f.StreetFeatureId, label: f.Label, on: world[f.SwitchField] !== false })), speed: world.StreetSpeed ?? null, noteClosed: world.StreetNoteIsClosed === true },
+    rules: { on: r.rules.filter((x) => x.IsEnabled).map((x) => x.RuleId), off: r.rules.filter((x) => !x.IsEnabled).map((x) => x.RuleId), count: r.rules.length,
+      all: r.rules.map((x) => ({ id: x.RuleId, label: x.Label, on: !!x.IsEnabled })),
+      properties: r.properties.filter((x) => x.IsOutOfOntology !== true).map((x) => x.PropertyId), propertyCount: r.properties.length,
+      defined: switched.map((d) => ({ id: d.ClassDefinitionId, field: d.SwitchField, on: world[d.SwitchField] === true })),
+      settings: switched.filter((d) => filled(d.MinCountFrom) && world[d.SwitchField] === true).map((d) => { const field = String(d.MinCountFrom).split('.').pop(); return { id: d.ClassDefinitionId, label: d.Label, field, value: world[field] ?? null }; }) },
     // (type: the type of world, which says what its words call being in it; a world row that says none is a Town, as its field says)
-    data: { type: world.WorldType || 'Town', schools: tables.Things.filter((t) => t.NodeKind === 'place').sort((a, b) => a.SortOrder - b.SortOrder).map((t) => ({ id: t.ThingId, name: t.Label, students: t.CountAsPlace })),
-      people: people.map((t) => ({ id: t.ThingId, label: t.Label, kind: t.NodeKind, image: t.PortraitImage ?? null })), facts: stated.length, concluded: world.CountOfConclusions ?? null,
-      kinds: properties.filter((r) => counts.has(r.PropertyId)).map((r) => ({ id: r.PropertyId, label: r.Label, count: counts.get(r.PropertyId) })) },
+    data: { type: world.WorldType || 'Town', people: r.things.filter((t) => t.Kind === 'individual').map((t) => ({ id: t.ThingId, label: t.Label, kind: t.NodeKind, image: t.PortraitImage ?? null })),
+      facts: world.CountOfStatedFacts ?? null, concluded: world.CountOfConclusions ?? null,
+      kinds: r.properties.filter((x) => counts.has(x.PropertyId)).map((x) => ({ id: x.PropertyId, label: x.Label, count: counts.get(x.PropertyId) })) },
   };
+}
+// What a version changed since another (the one it was saved from): what is on record in one and not in the other, and which rules and settings differ,
+// each in the world's own words (lib/compare.mjs sides; `was` is A and the version B, so a fact stated since is `in: 'b'`). No world is computed for it.
+async function sinceOf(v, was) {
+  const said = sides(await readingFor(was.rows, was.hash), await readingFor(v.rows, v.hash), { hub: ws.hub, factTables: partList('data') });
+  const plain = ({ rows, ...item }) => item;
+  return { number: was.number, facts: said.facts.map(plain), rules: said.rules.map(plain) };
 }
 // Pull facts from a version (owner, 2026-12-13: "Pull facts - which would pop up the kinds of facts we can pick ... maybe we just import
 // school attendance"): of the kinds asked for (a property each), the version's stated facts replace today's facts of that kind, with the
@@ -263,4 +245,4 @@ app.post('/api/versions/:number/make-first', route((req) => write(async () => {
 
 }
 
-export { partTables, changedSince, saysOfSchools, readingFor };
+export { partTables, saysOf, sinceOf, readingFor };

@@ -139,7 +139,7 @@ test('a person has one world engine, started when they are home: every house the
     assert.deepEqual((await wendy.ok('POST', `/api/copies/${id}/pull`)).kept, [2], 'kept as house 2 of her world');
     assert.deepEqual((await wendy.ok('POST', `/api/copies/${id}/pull`)).kept, [], 'asked again, there is nothing new');
     const second = housesOf(await wendy.ok('GET', '/api/home'), 'My first world').find((h) => h.number === 2);
-    assert.deepEqual([second.name, second.baseNumber, second.engine, second.since.came], ['Liam enrols', 1, 'typescript', ['Liam']]);
+    assert.deepEqual([second.name, second.baseNumber, second.engine, second.since.facts.filter((i) => i.kind === 'thing').map((i) => `${i.in}: ${i.label}`)], ['Liam enrols', 1, 'typescript', ['b: Liam']]);
     // a change she does not save, and she goes home: the engine stays, with the world in it
     await copy.ok('POST', '/api/rules/inverse/switch', { on: false });
     assert.deepEqual((await wendy.ok('POST', `/api/copies/${id}/pull`)).kept, [], 'going home keeps nothing more');

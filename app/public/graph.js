@@ -1054,7 +1054,9 @@
     if (!edits.length) return null;
     return edit(edits).then(() => { if (also.length) say(T(on ? 'world-also-on' : 'world-also-off', { rules: also.join(', '), what: pickLabel(pickId) })); });
   }
-  const says = (v) => T('world-says', { people: v.data.people.length, facts: v.data.facts, rules: v.rules.on.length, ruleCount: v.rules.count, props: v.rules.properties.length, propCount: v.rules.propertyCount, min: v.rules.bigSchoolMinSize ?? '' });
+  // (a version in a line: who is in it in its own type's words, and each setting a class it works out reads, under that class's name)
+  const says = (v) => T('world-says', { people: v.data.people.length, in: H.T(`world-in-${v.data.type}`), facts: v.data.facts, rules: v.rules.on.length, ruleCount: v.rules.count, props: v.rules.properties.length, propCount: v.rules.propertyCount,
+    settings: v.rules.settings.map((s) => ` · ${H.T('worlds-setting', s)}`).join('') });
   async function loadVersions() {
     try { [versionsView, resets] = await Promise.all([api('GET', '/api/versions'), resets ? Promise.resolve({ resets }) : api('GET', '/api/world/resets')]).then(([v, r]) => [v, r.resets]); resetsCache = resets; }
     catch (e) { console.error(e); say(e.message, true); return; }

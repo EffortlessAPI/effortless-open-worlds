@@ -263,9 +263,9 @@
     const from = find(drop.from), into = find(drop.into), v = { from: from.number, into: into.number };
     const box = (attrs, on, label, title = '') => `<label class="drop-item"${title ? ` title="${esc(title)}"` : ''}><input type="checkbox" ${attrs}${on ? ' checked' : ''}> ${label}</label>`;
     const bulk = (group) => `<span class="pick-bulk"><button type="button" class="linkish" data-drop-all="${group}">${esc(T('home-drop-all'))}</button><button type="button" class="linkish" data-drop-none="${group}">${esc(T('home-drop-none'))}</button></span>`;
-    // (the big-school size only where the house says one, as its card does: a world no defined class of which reads it has none, a Process for one)
+    // (each setting a class the house works out reads, as its card says them: a world with none, a Process for one, says none)
     const setting = (h) => T('home-drop-settings-line', { number: h.number, rules: h.rules.all.filter((r) => r.on).map((r) => r.label).join(', ') || '–', properties: h.rules.properties.length })
-      + (h.rules.bigSchoolMinSize == null ? '' : T('home-drop-settings-big', { big: h.rules.bigSchoolMinSize }));
+      + (h.rules.settings.length ? T('home-drop-settings-big', { settings: draw.settingsOf(h).join(', ') }) : '');
     // which parts of the street differ between the two houses, as each says it (the rows' own words; nothing is worked out beyond comparing the two)
     const differ = () => {
       const a = into.view, b = from.view, out = [];

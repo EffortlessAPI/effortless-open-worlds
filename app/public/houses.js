@@ -87,24 +87,53 @@ window.Houses = function ({ T, esc, texts }) {
   const savedLine = (v) => `v${v.number} · ${v.savedAt ? T('worlds-saved', { ago: ago(v.savedAt) }) : T('worlds-original')}`;
   // How many are in a world, in the words of its type ("7 in the world", "10 in the process": PageTexts world-in-<type>): a world is not always a world.
   const whoIsIn = (v, n) => { const where = T(`world-in-${v.data.type}`); return n === 0 ? T('worlds-people-none', { in: where }) : n === 1 ? T('worlds-people-one', { in: where }) : T('worlds-people', { count: n, in: where }); };
+  // ------------------------------------------------------------------ what a version says, in its own world's words
+  // A stated fact as a sentence: who, the kind of fact's own words, whom or what ("is a" takes its article from the class's name; a yes-or-no value said
+  // to be true is the words alone: "Test drive is done").
+  const fact = (i) => [i.subject.label, i.isA && window.WorldTools ? window.WorldTools.isWording(i.words, i.object?.label) : i.words, i.object ? i.object.label : i.flag ? '' : i.value].filter((x) => x !== '' && x != null).join(' ');
+  // A few of a list, and how many more.
+  const some = (texts, max = 2) => (texts.length <= max + 1 ? texts.join(', ') : T('worlds-since-more', { shown: texts.slice(0, max).join(', '), count: texts.length - max }));
+  // Which rules are on, by name: the ones that are off when they are the few, else the ones that are on.
+  function rulesLine(v) {
+    const off = v.rules.all.filter((r) => !r.on), on = v.rules.all.filter((r) => r.on), names = (rules) => rules.map((r) => r.label).join(', ');
+    return !off.length ? T('worlds-rules-all') : !on.length ? T('worlds-rules-none') : off.length <= 3 ? T('worlds-rules-but', { names: names(off) }) : T('worlds-rules-only', { names: names(on) });
+  }
+  // Each setting a class the world works out reads, under the class's own name ("Big school from 3").
+  const settingsOf = (v) => v.rules.settings.map((s) => T('worlds-setting', s));
+  // What changed since the version it was saved from (since: the facts side and the rules side of the two, was as `a` and this version as `b`), a part each.
+  function sinceParts(s) {
+    const of = (side, kind, where = () => true) => s[side].filter((i) => i.kind === kind && where(i)), names = (items) => items.map((i) => i.label).join(', ');
+    const parts = [], say = (items, key) => { if (items.length) parts.push(T(key, { names: names(items) })); };
+    say(of('facts', 'thing', (i) => i.in === 'b'), 'worlds-since-came');
+    say(of('facts', 'thing', (i) => i.in === 'a'), 'worlds-since-left');
+    const stated = of('facts', 'fact', (i) => i.in === 'b'), back = of('facts', 'fact', (i) => i.in === 'a');
+    if (stated.length) parts.push(T('worlds-since-stated', { facts: some(stated.map(fact)) }));
+    if (back.length) parts.push(T('worlds-since-taken-back', { facts: some(back.map(fact)) }));
+    for (const i of of('facts', 'value')) parts.push(T('worlds-since-value', { fact: `${i.subject.label} ${i.words}`, a: i.a, b: i.b }));
+    say(of('rules', 'rule', (i) => i.b === true), 'worlds-since-rules-on');
+    say(of('rules', 'rule', (i) => i.b !== true), 'worlds-since-rules-off');
+    const uses = [...of('rules', 'kind'), ...of('facts', 'class', (i) => i.what !== 'said')];
+    say(uses.filter((i) => i.b === true || (i.what === 'only' && i.in === 'b')), 'worlds-since-kinds-in');
+    say(uses.filter((i) => !(i.b === true || (i.what === 'only' && i.in === 'b'))), 'worlds-since-kinds-out');
+    say(of('rules', 'switch', (i) => i.b === true), 'worlds-since-switch-on');
+    say(of('rules', 'switch', (i) => i.b !== true), 'worlds-since-switch-off');
+    for (const i of of('rules', 'setting')) parts.push(T('worlds-since-setting', { label: i.label, value: i.b }));
+    say([...of('rules', 'definition'), ...of('rules', 'property'), ...of('rules', 'axiom'), ...of('facts', 'class', (i) => i.what === 'said')], 'worlds-since-said');
+    if (of('rules', 'clock').length) parts.push(T('worlds-since-clock'));
+    return parts;
+  }
   // What a house says, in a line each: who and how much, the rules, and what changed since the version it was saved from.
   function saysLines(v) {
     const people = v.data.people.filter((p) => p.kind !== 'place').length;
     const who = whoIsIn(v, people);
     const stated = v.data.facts === 1 ? T('worlds-facts-one') : T('worlds-facts', { stated: v.data.facts });
     const follow = v.data.concluded == null ? '' : v.data.concluded === 1 ? T('worlds-follow-one') : T('worlds-follow', { count: v.data.concluded });
-    const rules = [T('worlds-rules', { on: v.rules.on.length, count: v.rules.count }), v.rules.bigSchoolMinSize == null ? '' : T('worlds-big', { count: v.rules.bigSchoolMinSize })].filter(Boolean).join(' · ');
+    const rules = [rulesLine(v), ...settingsOf(v)].join(' · ');
     const rulesHover = v.rules.all.map((r) => `${r.on ? '✓' : '–'} ${r.label}`).join('\n');
     const factsHover = v.data.kinds.map((k) => `${k.count} × ${k.label}`).join('\n');
     let since = '';
     if (v.since && !v.mix) {              // (a mix says what it is a mix of, which is more than what it changed)
-      const s = v.since, list = (names) => names.join(', ');
-      const parts = [
-        s.came.length ? T('worlds-since-came', { names: list(s.came) }) : '', s.left.length ? T('worlds-since-left', { names: list(s.left) }) : '',
-        s.rulesOn.length ? T('worlds-since-rules-on', { names: list(s.rulesOn) }) : '', s.rulesOff.length ? T('worlds-since-rules-off', { names: list(s.rulesOff) }) : '',
-        s.facts > 0 ? T('worlds-since-facts-more', { count: s.facts }) : s.facts < 0 ? T('worlds-since-facts-fewer', { count: -s.facts }) : '',
-        s.bigSchoolMinSize != null ? T('worlds-since-big', { count: s.bigSchoolMinSize }) : '',
-      ].filter(Boolean);
+      const s = v.since, parts = sinceParts(s);
       since = `<p class="since"><b>${esc(T('worlds-since', { number: s.number }))}</b> ${esc(parts.length ? parts.join(' · ') : T('worlds-since-quiet'))}</p>`;
     }
     return `<p class="says" title="${esc(factsHover)}">${esc([who, stated, follow].filter(Boolean).join(' · '))}</p><p class="says rules-line" title="${esc(rulesHover)}">${esc(rules)}</p>${since}`;
@@ -131,5 +160,5 @@ window.Houses = function ({ T, esc, texts }) {
       <span class="mix-actions"><button type="button" class="primary" id="mix-go"${ready ? '' : ' disabled'}>${esc(T('worlds-mix-go'))}</button><button type="button" class="linkish" id="mix-clear">${esc(T('worlds-mix-clear'))}</button></span>
       <p class="mix-hint">${esc(T('worlds-mix-hint'))}</p>`;
   }
-  return { ago, exactly, daysAgo, dayOf, houseSvg, worldFace, ICON, WALLS, engineSwitch, nameOf, whenOf, savedLine, saysLines, drawMix };
+  return { ago, exactly, daysAgo, dayOf, houseSvg, worldFace, ICON, WALLS, engineSwitch, nameOf, whenOf, savedLine, saysLines, drawMix, fact, some, rulesLine, settingsOf, sinceParts };
 };

@@ -30,13 +30,16 @@
     data: '<svg class="take-icon" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><ellipse cx="8" cy="3.6" rx="5" ry="2"/><path d="M3 3.6v8.8c0 1.1 2.2 2 5 2s5-.9 5-2V3.6M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/></svg>',
     rules: '<svg class="take-icon" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M3.5 12.5V3.2c0-.7.5-1.2 1.2-1.2h7.8v9H4.7c-.7 0-1.2.6-1.2 1.3s.5 1.2 1.2 1.2h7.8M6.2 5h3.8M6.2 7.2h3.8"/></svg>',
   };
-  // What a version says about its schools, read from the server (it computes them from the version's own rows): its rules, how many
-  // students make a school big, and its data, each school somebody attends with how many attend it (owner, 2026-12-12: "the setting
-  // part of the rules, and the count as part of the data side"). The cells are the version's: the page counts nothing.
-  const rulesCell = (v) => `<td class="says says-rules">${v.rules.bigSchoolMinSize == null ? '' : esc(T('versions-rules-big', { count: v.rules.bigSchoolMinSize }))}</td>`;
-  const dataCell = (v) => `<td class="says says-data">${v.data.schools.length
-    ? v.data.schools.map((s) => `<div data-school="${esc(s.id)}">${esc(s.students === 1 ? T('versions-data-school-one', { name: s.name }) : T('versions-data-school', { name: s.name, count: s.students }))}</div>`).join('')
-    : `<span class="off">${esc(T('versions-data-none'))}</span>`}</td>`;
+  // What a version says of itself, in its own world's words, read from the server (it reads them from the version's own rows): its rules, which
+  // are on by name and each setting a class it works out reads; and its data, the kinds of fact it states with how many of each, and what
+  // changed since the version it was saved from (owner, 2026-12-12: "the setting part of the rules, and the count as part of the data side";
+  // 2026-12-24: in the world's own terms, never the first town's). The cells are the version's: the page counts nothing. Drawn as a house's card says them (houses.js).
+  const draw = window.Houses({ T, esc, texts: () => texts });
+  const rulesCell = (v) => `<td class="says says-rules"><div>${esc(draw.rulesLine(v))}</div>${draw.settingsOf(v).map((line) => `<div>${esc(line)}</div>`).join('')}</td>`;
+  const sinceLine = (v) => { if (!v.since) return ''; const parts = draw.sinceParts(v.since); return `<div class="since"><b>${esc(T('worlds-since', { number: v.since.number }))}</b> ${esc(parts.length ? parts.join(' · ') : T('worlds-since-quiet'))}</div>`; };
+  const dataCell = (v) => `<td class="says says-data"><div class="kinds">${v.data.kinds.length
+    ? v.data.kinds.map((k) => `<span data-kind="${esc(k.id)}">${esc(T('versions-data-kind', k))}</span>`).join(' · ')
+    : `<span class="off">${esc(T('versions-data-nothing'))}</span>`}</div>${sinceLine(v)}</td>`;
   function render() {
     $('current').textContent = [T('versions-current', { number: V.current, hash: short(V.hash) }), V.unsaved ? T('versions-unsaved', { count: V.shown }) : ''].filter(Boolean).join(' ');
     // Unsaved changes are the next version, as a row of its own at the top: named (it must be) and saved, or discarded.
