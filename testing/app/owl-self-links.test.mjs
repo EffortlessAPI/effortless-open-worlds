@@ -145,3 +145,32 @@ for (const engine of ['typescript', 'postgres', 'owl']) {
     } finally { app.stop(); }
   });
 }
+
+// A real difference, through the app: a class used as an individual. The page refuses a link to a class (Person is a class, not somebody), but an OWL
+// file taken in may state one (the import keeps it: Dax is a friend of Person, a pun in OWL). No rule here concludes anything of it (a class has no
+// candidate facts); HermiT does: Person is a friend of Dax. With friendship symmetric and transitive, HermiT also concludes self links, and until
+// 2026-12-25 every such fact was filed as "may follow from a self link" and the page said the two agree. They differ, and the answer says so.
+test('a class used as an individual: what HermiT concludes of it is a difference, self links or none', { skip, timeout: 10 * 60 * 1000 }, async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT });
+  try {
+    const { api } = app;
+    await herOpening(api);
+    const ttl = await (await fetch(`http://127.0.0.1:${PORT}/api/owl/ontology.ttl`)).text();
+    const ns = ttl.match(/@prefix towns: <([^>]+)>/)[1];
+    const taken = await fetch(`http://127.0.0.1:${PORT}/api/owl/import`, { method: 'POST', headers: { 'Content-Type': 'text/turtle' }, body: `${ttl}\n<${ns}Dax> <${ns}isFriendOf> <${ns}Person> .\n` });
+    assert.equal(taken.status, 200, await taken.text());
+    await api('POST', '/api/rules/symmetric/switch', { on: true });
+    let r = await api('POST', '/api/owl/check');
+    assert.deepEqual([r.agree, r.selfLinks, r.onlyReasoner], [false, [], ['Person isFriendOf Dax']], 'without self links the difference was always said');
+    await api('PATCH', '/api/world-admin/tables/Properties/rows/isFriendOf', { IsTransitive: true });
+    await api('POST', '/api/rules/transitive/switch', { on: true });
+    r = await api('POST', '/api/owl/check');
+    assert.equal(r.ran, true, r.reason);
+    assert.ok(r.selfLinks.some(([s, , o]) => s === 'Dax' && o === 'Dax'), JSON.stringify(r.selfLinks));
+    assert.equal(r.agree, false, `HermiT's self links hid what it concludes of a class used as an individual (filed as may follow: ${JSON.stringify(r.afterSelfLinks)})`);
+    assert.equal(r.askings, 2, 'HermiT was asked again with its self links stated');
+    assert.ok(r.onlyReasoner.includes('Person isFriendOf Dax'), JSON.stringify(r.onlyReasoner));
+    assert.ok(r.onlyReasoner.every((f) => f.includes('Person')), `every difference is a fact about the class used as an individual: ${JSON.stringify(r.onlyReasoner)}`);
+    assert.match(r.message, /^HermiT and this page differ on \d+ facts\. Only HermiT: .*Person isFriendOf Dax/);
+  } finally { app.stop(); }
+});
