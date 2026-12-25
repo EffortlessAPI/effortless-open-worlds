@@ -40,18 +40,21 @@ const fieldsHash = (model) => crypto.createHash('sha256')
 const nameOf = (url) => decodeURIComponent(new URL(url).pathname.replace(/^\//, ''));
 // The schema of the app's database that holds the world's tables, and the same database with that schema the only one a
 // statement finds (what the URL asked of its connections already, a role, is kept). Written with %20, which psql reads too.
-const SCHEMA = 'world_tables';
-const inSchema = (url) => {
+// (the live world's tables are in world_tables; a second tables engine of the same app, the comparison of two versions, names a schema of its own)
+const LIVE_SCHEMA = 'world_tables';
+const inSchema = (url, SCHEMA) => {
   const u = new URL(url), had = u.searchParams.get('options');
   const rest = [...u.searchParams].filter(([k]) => k !== 'options').map(([k, v]) => `${encodeURIComponent(k)}=${encodeURIComponent(v)}`);
   u.search = [...rest, `options=${encodeURIComponent(`${had ? `${had} ` : ''}-c search_path=${SCHEMA}`)}`].join('&');
   return u.toString();
 };
 
-export function createTablesEngine({ tables, ws, projectDir, workDir, effortless, databaseUrl, engineRows }) {
+// schema: the schema of the app's database these tables live in on Postgres. instant: for whoever computes several worlds as of one moment (the comparison
+// of two versions: four worlds at one instant), the instant a running clock is read at, in place of the time of the look.
+export function createTablesEngine({ tables, ws, projectDir, workDir, effortless, databaseUrl, engineRows, schema: SCHEMA = LIVE_SCHEMA, instant = null }) {
   const built = path.join(projectDir, 'world-tables');
   const compilerHome = path.join(projectDir, 'effortless-typescript');
-  const myDatabase = inSchema(databaseUrl);
+  const myDatabase = inSchema(databaseUrl, SCHEMA);
   let own = null;                 // the app's own database, for making the schema: one pool, opened when Postgres is first asked
   let lookingAtSchema = null;     // the schema being looked at or made now
   let builtHash = null;
@@ -158,7 +161,7 @@ export function createTablesEngine({ tables, ws, projectDir, workDir, effortless
     if (await holds()) return;
     const one = await own.connect();
     try {
-      await one.query("SELECT pg_advisory_lock(hashtext('world_tables'))");
+      await one.query('SELECT pg_advisory_lock(hashtext($1::text))', [SCHEMA]);
       try {
         if (await holds()) return;
         await one.query(`DROP SCHEMA IF EXISTS ${SCHEMA} CASCADE`);
@@ -168,7 +171,7 @@ export function createTablesEngine({ tables, ws, projectDir, workDir, effortless
         try { await run('bash', [path.join(sql, 'reset-rulebook-db.sh'), myDatabase], { cwd: sql, env: { ...process.env, DATABASE_URL: myDatabase }, timeout: 240000, maxBuffer: 64 * 1024 * 1024 }); }
         catch (e) { throw new Error(`the world's tables could not be loaded into the schema ${SCHEMA} of ${nameOf(databaseUrl)}: ${String(e.stderr || e.message).trim().split('\n').slice(-4).join(' ')}`); }
         await one.query(`COMMENT ON SCHEMA ${SCHEMA} IS '${fields}'`);        // said last: a schema half loaded is never taken for a whole one
-      } finally { await one.query("SELECT pg_advisory_unlock(hashtext('world_tables'))").catch(() => {}); }
+      } finally { await one.query('SELECT pg_advisory_unlock(hashtext($1::text))', [SCHEMA]).catch(() => {}); }
     } catch (e) {
       if (e.code !== '42501') throw e;
       throw new Error(`The world's tables cannot be computed by Postgres here: this site's database does not let this app make the schema they live in (${SCHEMA} in ${nameOf(databaseUrl)}; it answered "${e.message}"). TypeScript and the rules compute the same tables.`);
@@ -237,7 +240,7 @@ export function createTablesEngine({ tables, ws, projectDir, workDir, effortless
   const instantOf = (model) => {
     const world = model.Reasoning?.data?.[0];
     if (!world || !model.Reasoning.schema.some((f) => f.name === 'WorldNow') || world.ClockIsRunning !== true) return null;
-    return new Date(Math.floor(Date.now() / 1000) * 1000).toISOString();
+    return instant ? instant() : new Date(Math.floor(Date.now() / 1000) * 1000).toISOString();
   };
 
   // The tables for the rows as they are, and every value the engine `id` computes for them. engine: the stored rulebook's

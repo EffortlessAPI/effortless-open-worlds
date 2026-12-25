@@ -370,4 +370,4 @@ app.post('/api/copies/:id/close', route(async (req) => {
 if (copies) onShutdown('the copies', () => copies.closeAll(), { left: () => `copies not closed: ${copies.unfinished().join(', ')}` });
 }
 
-export { frontOf };
+export { frontOf, whoIs, houseFor, houseAt, slugOfWorld };

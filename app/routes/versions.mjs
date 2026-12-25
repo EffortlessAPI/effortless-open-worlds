@@ -3,6 +3,7 @@
 // computed here too (saysOfSchools), for the versions page and for home.
 import { syncCandidates } from '../lib/candidates.mjs';
 import { contentHash, NAME_KEY } from '../lib/versions.mjs';
+import { readingOf } from '../lib/compare.mjs';
 import { ws, versions, engines, explainer, runningEngine, runOn, engineOf, fill, worldRow, layRows } from '../core/rows.mjs';
 import { first, remember, versionList, route, write, takeFiles, conflict, pendingVersion, saveConceptFile, hubName } from '../core/state.mjs';
 
@@ -102,6 +103,18 @@ const versionsView = async () => {
 // What a version says is a function of its rows alone, and a version's rows are named by their hash: asked again for the same hash (every look at the list
 // of versions, every few seconds) it is not computed again. The key is the hash of the rows and of the rulebook's own text, so nothing here can go stale.
 const said = new Map();
+// What a version's own rows say, as a comparison reads them (lib/compare.mjs readingOf: who is in it, what is stated and current, its rules, kinds of
+// fact, definitions and settings), from the default engine's computed rows. Kept by what the version says, as above.
+const read = new Map();
+async function readingFor(rows, hash) {
+  const key = hash ? `${ws.hub.hash}:${hash}` : null;
+  if (key && read.has(key)) return read.get(key);
+  const engine = engines.get(engines.defaultId());
+  if (typeof engine.evaluateRows !== 'function') throw new Error(`The default engine (${engines.defaultId()}) computes only the live rows, so it cannot say what a version that is not current says: make an engine that computes any rows (TypeScript) the default in the Engines table`);
+  const reading = readingOf(await engine.evaluateRows(Object.fromEntries(Object.keys(ws.tables).map((name) => [name, rows[name] ?? ws.rows(name)]))));
+  if (key) { read.set(key, reading); if (read.size > 300) read.delete(read.keys().next().value); }
+  return reading;
+}
 async function saysOfSchools(rows, hash) {
   const key = hash ? `${ws.hub.hash}:${hash}` : null;
   if (key && said.has(key)) return said.get(key);
@@ -189,6 +202,17 @@ app.post('/api/versions/:number/switch', route((req) => write(async () => {
   await becomeVersion(n, engines.get(runOn(picked)));
   return { ...(await versionsView()), message: fill(explainer.text('versions-switched'), { number: n }) };
 })));
+// One of the four worlds a comparison of two versions computes, opened (routes/compare.mjs): the version `rules` whole, as Switch lays it, and, when
+// `facts` is another version, that version's fact tables over it, unsaved (a mix, as a house dropped on another is at home). Refused over unsaved changes.
+app.post('/api/versions/open', route((req) => write(async () => {
+  const rules = Number(req.body?.rules), facts = Number(req.body?.facts);
+  await needVersion(rules, req.body?.rules); await needVersion(facts, req.body?.facts);
+  if (ws.changes().total) throw new Error(fill(explainer.text('versions-unsaved'), { count: ws.changes().total }));
+  const engine = engineOf(req);
+  await becomeVersion(rules, engine);
+  if (facts !== rules) await takeParts({ data: facts }, engine);
+  return { ...(await versionsView()), message: facts === rules ? fill(explainer.text('versions-switched'), { number: rules }) : null };
+})));
 }
 
 export function mountPullAndReset(app) {
@@ -239,4 +263,4 @@ app.post('/api/versions/:number/make-first', route((req) => write(async () => {
 
 }
 
-export { partTables, changedSince, saysOfSchools };
+export { partTables, changedSince, saysOfSchools, readingFor };

@@ -6,14 +6,13 @@ import { spawn } from 'node:child_process';
 import { Workspace } from '../lib/workspace.mjs';
 import { createEngines } from '../lib/engines.mjs';
 import { createExplainer } from '../lib/explainer.mjs';
-import { syncCandidates } from '../lib/candidates.mjs';
 import { createEdits } from '../lib/edits.mjs';
 import { createConcepts } from '../lib/concepts.mjs';
 import { createOwl } from '../lib/owl.mjs';
 import { createTables } from '../lib/tables.mjs';
 import { createTablesEngine } from '../lib/tables-engine.mjs';
 import { createVersions } from '../lib/versions.mjs';
-import { dropOrphans, oneWorld, worldTables } from '../lib/layworld.mjs';
+import { layTablesInto } from '../lib/layworld.mjs';
 import { HERE, PROJECT, HUB, RUN_DIR, DATABASE_URL } from './env.mjs';
 
 // The versions of the rulebook (lib/versions.mjs): version 1 is the rulebook file as this app finds
@@ -140,9 +139,7 @@ const worldRow = () => { const rows = ws.rows('Graphs'); if (rows.length !== 1) 
 // Rows laid over the world as it is, table by table, with the candidate rows the rules read brought in line. Refused, by name, when a stated fact would be
 // left with no person or property to stand on. Unsaved, like any change. said: the words for that refusal ({part} of version {number}).
 async function layRows(sources, engine, said) {
-  ws.replaceAll(oneWorld(ws, Object.fromEntries(Object.keys(ws.tables).map((name) => [name, sources.get(name) ?? ws.rows(name)]))));
-  dropOrphans(ws, worldTables(ws));                // what names somebody or something the mix does not have goes (layworld.mjs)
-  const { lostStated } = syncCandidates(ws, (await explainer.nextNumbers(engine)).candidate);
+  const { lostStated } = await layTablesInto(ws, sources, async () => (await explainer.nextNumbers(engine)).candidate);       // (layworld.mjs)
   if (lostStated.length) throw new Error(fill(explainer.text('versions-take-lost'), { ...said, count: lostStated.length, facts: lostStated.slice(0, 4).join(', ') + (lostStated.length > 4 ? ', ...' : '') }));
   engines.forgetSchema();
   return ws.changes().total;

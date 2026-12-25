@@ -91,6 +91,16 @@ export function oneWorld(ws, rows) {
   return rows;
 }
 
+// Tables of another version laid over the rows of a workspace, with the candidate rows the rules read brought in line: a mix (one version's facts under
+// another's rules), a house dropped on another, and each of the four worlds a comparison of two versions computes (lib/compare.mjs) are laid by this one
+// function, so what is compared is what opens. sources: a Map of table -> rows; nextCandidate(): the sort order the next candidate fact takes, asked once
+// the rows are laid. Returns what syncCandidates says (lostStated: the stated facts left with nobody or no property to stand on, which the caller refuses).
+export async function layTablesInto(ws, sources, nextCandidate) {
+  ws.replaceAll(oneWorld(ws, Object.fromEntries(Object.keys(ws.tables).map((name) => [name, sources.get(name) ?? ws.rows(name)]))));
+  dropOrphans(ws, worldTables(ws));                // what names somebody or something the mix does not have goes
+  return syncCandidates(ws, await nextCandidate());
+}
+
 // A world laid over the rows of a workspace (ws), in memory: the same as layWorld below without the files. The front lays an admin's house into its own
 // running rows this way (routes/front.mjs: an admin's worlds run in the site itself, and its files stay the build's). Returns what was laid.
 export function layWorldInto(ws, world) {
