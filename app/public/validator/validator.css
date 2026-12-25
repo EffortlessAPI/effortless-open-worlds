@@ -3,7 +3,7 @@
 /* The HermiT validator: the thing in the middle, the things it is linked to as doors on both sides, every line with the mark of who vouches for it.
    A stated line is solid and a concluded one dashed, as everywhere in this app. */
 :root { color-scheme: light; --ink: #1c2a3a; --quiet: #5b6b7d; --line: #cdd8e3; --paper: #eef2f6; --card: #fff; --fx: #5b3fd4;
-  --stated: #1c2a3a; --hermit: #17803f; --engines: #1b5fb0; --only: #7a3fc4; --bad: #d7263d; --nobody: #8a96a3; --open: #a3adb8;
+  --stated: #1c2a3a; --hermit: #17803f; --engines: #1b5fb0; --only: #7a3fc4; --bad: #d7263d; --nobody: #8a96a3; --warn: #c27a00; --open: #a3adb8;
   font: 16px/1.4 Figtree, system-ui, sans-serif; }
 * { box-sizing: border-box; }
 html, body { height: 100%; }
@@ -73,6 +73,9 @@ button.crumb:hover { border-color: var(--engines); }
 #verdict[data-state="good"] { border-left-color: var(--hermit); }
 #verdict[data-state="bad"], #verdict[data-state="clash"] { border-left-color: var(--bad); }
 #verdict[data-state="checking"] { border-left-color: var(--engines); }
+#verdict[data-state="partial"] { border-left-color: var(--warn); }
+#verdict[data-state="empty"] { border-left-color: var(--nobody); }
+#verdict[data-state="partial"] .seal { background: var(--warn); }
 .seal { display: grid; place-items: center; width: 62px; height: 62px; border-radius: 50%; background: var(--nobody); color: #fff; font: 800 34px/1 system-ui, sans-serif; }
 #verdict[data-state="good"] .seal { background: var(--hermit); animation: arrive .4s cubic-bezier(.3, 1.6, .5, 1) both; }
 #verdict[data-state="bad"] .seal, #verdict[data-state="clash"] .seal { background: var(--bad); }
@@ -91,10 +94,13 @@ button.crumb:hover { border-color: var(--engines); }
 #tally li.clash { border-color: var(--bad); background: #fff3f4; color: #8f1422; }
 #says li.bad { color: #9c1626; font-weight: 600; }
 #says li.note::before { background: var(--only); }
+#says li.warn::before { background: var(--warn); }
+#says li.warn { color: #7a4a00; }
 #says li.quiet { color: var(--quiet); font-size: 13px; }
 #says li.quiet::before { display: none; }
 #says li.working::after, .q-said.working::after { content: '…'; }
 #message { margin: 0 20px; min-height: 0; font-size: 14px; }
+#message:not(:empty):not(.bad) { margin-top: 8px; padding: 8px 14px; border-radius: 10px; background: #eef3fb; color: #2a3f5c; }
 #message.bad { margin-top: 8px; padding: 8px 14px; border-radius: 10px; background: #fdeef0; color: #9c1626; font-weight: 600; }
 
 /* ---- the stage */
@@ -158,6 +164,7 @@ button.crumb:hover { border-color: var(--engines); }
 .line .value { font: 700 16px/1.2 Figtree, sans-serif; }
 .line .value.worked { padding-bottom: 1px; border-bottom: 1.5px dashed #9aabbd; }
 .line input[type="text"], .line input[type="number"] { width: 11em; max-width: 55%; padding: 4px 10px; border: 1.5px solid var(--stated); border-radius: 9px; font: 600 15px/1.2 Figtree, sans-serif; background: #fff; text-align: right; }
+.line input[data-shape="instant"] { width: 16em; max-width: 62%; font-size: 14px; }
 .line input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--ink); }
 .line .said { flex: 1 1 auto; }
 .line small { color: var(--quiet); font-size: 12.5px; }

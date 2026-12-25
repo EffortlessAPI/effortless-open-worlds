@@ -40,8 +40,8 @@ test('every stop has Ask HermiT on its band, and it opens the validator over the
     assert.ok(box.w >= 1200 && box.h >= 700 && box.left >= 0 && box.top >= 0, `a window over the page, big enough to read: ${JSON.stringify(box)}`);
     assert.equal(await page.run(`document.querySelector('#validator-window .vw-head b').textContent`), 'HermiT validator');
     assert.equal(await page.run(`document.getElementById('conformance').textContent`), '', 'the one line of text in the tray is gone');
-    if (!(await page.run(`${W}.validator.checked()`))) await page.until(`${W}.validator.checked() || /HermiT could not be asked/.test(${W}.document.getElementById('says').textContent)`, 'the check, back');
-    assert.match(await page.run(`${W}.document.getElementById('headline').textContent`), new RegExp(`^\\d+ of \\d+ from ${first.label}’s point of view`));
+    if (!(await page.run(`${W}.validator.checked()`))) await page.until(`${W}.validator.checked() || /HermiT gave no answer/.test(${W}.document.getElementById('says').textContent)`, 'the check, back');
+    assert.match(await page.run(`${W}.document.getElementById('headline').textContent`), new RegExp(`^(\\d+ of \\d+ lines about ${first.label} are vouched for|The one line about ${first.label} is vouched for)`));
     // its cross shuts it
     await page.run(`document.querySelector('#validator-window .vw-close').click()`);
     await page.until(`document.getElementById('validator-window').hidden`, 'the window, shut');
@@ -60,6 +60,6 @@ test('every stop has Ask HermiT on its band, and it opens the validator over the
     await page.until(`location.pathname === '/versions.html' && document.getElementById('ask-hermit')?.textContent === 'Ask HermiT'`, 'the versions page, with its band');
     await page.run(`document.getElementById('ask-hermit').click()`);
     await page.until(`!document.getElementById('validator-window')?.hidden && ${W}?.validator?.thing() === ${JSON.stringify(first.id)}`, 'the validator over the versions page');
-    assert.match(await page.run(`${W}.document.getElementById('headline').textContent`), /point of view/);
+    assert.match(await page.run(`${W}.document.getElementById('headline').textContent`), /vouched for/);
   } finally { await page.close(); app.stop(); }
 });

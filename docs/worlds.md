@@ -71,8 +71,8 @@ shows the class a step is in. A world that defines neither shows no such state.
 Postgres tables, the rulebook editor, Excel, Docs, Discuss and the HermiT validator.
 
 **The HermiT validator** is the one view that walks a world in the first person: one thing in the middle, the things
-it is linked to round it as doors, and on every line a mark for who vouches for it (stated; HermiT agrees; the
-engines agree). It names no class and no property, so it shows any world of any type, and it is what the header's
+it is linked to round it as doors, and on every line a mark for who vouches for it (stated; HermiT agrees; by
+the engines alone). It names no class and no property, so it shows any world of any type, and it is what the header's
 Ask HermiT opens on every page ([The tour](tour.md#the-hermit-validator)). Its parts (the point of view, the doors,
 the vouchers, the blanks, the questions, the cast) are widgets of the catalog like any picture's.
 

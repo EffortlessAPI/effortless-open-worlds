@@ -50365,37 +50365,37 @@ effortless-open-worlds:validator-nobody-here a owl:NamedIndividual , effortless-
 effortless-open-worlds:validator-headline a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "validator-headline" ;
     effortless-open-worlds:worldTextId "validator-headline" ;
-    effortless-open-worlds:text "{verified} of {lines} from {name}’s point of view" .
+    effortless-open-worlds:text "{verified} of {lines} lines about {name} are vouched for" .
 
 effortless-open-worlds:validator-headline-short a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "validator-headline-short" ;
     effortless-open-worlds:worldTextId "validator-headline-short" ;
-    effortless-open-worlds:text "{verified} of {lines} from {name}’s point of view: look at the red ones" .
+    effortless-open-worlds:text "{verified} of {lines} lines about {name} are vouched for: look at the red ones" .
 
 effortless-open-worlds:validator-say-unavailable a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "validator-say-unavailable" ;
     effortless-open-worlds:worldTextId "validator-say-unavailable" ;
-    effortless-open-worlds:text "HermiT could not be asked: {reason}" .
+    effortless-open-worlds:text "HermiT gave no answer: {reason}" .
 
 effortless-open-worlds:validator-say-aside a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "validator-say-aside" ;
     effortless-open-worlds:worldTextId "validator-say-aside" ;
-    effortless-open-worlds:text "Asked again without the axioms that only forbid ({rules}), HermiT holds every one of the {count} conclusions about {name} that it can speak to." .
+    effortless-open-worlds:text "Asked again without the axioms that only forbid ({rules}), HermiT reaches each of the {count} conclusions about {name} that OWL 2 DL can state." .
 
 effortless-open-worlds:validator-say-aside-refused a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "validator-say-aside-refused" ;
     effortless-open-worlds:worldTextId "validator-say-aside-refused" ;
-    effortless-open-worlds:text "Asked again without the axioms that only forbid ({rules}), it still could not answer: {reason}" .
+    effortless-open-worlds:text "Asked again without the axioms that only forbid ({rules}), it still gave no answer: {reason}" .
 
 effortless-open-worlds:validator-say-inconsistent-here a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "validator-say-inconsistent-here" ;
     effortless-open-worlds:worldTextId "validator-say-inconsistent-here" ;
-    effortless-open-worlds:text "HermiT reads this world as inconsistent: the contradiction {name} is part of. Everything follows from a contradiction, so HermiT gives no list. The rules of this world still conclude the rest." .
+    effortless-open-worlds:text "HermiT reads this world as inconsistent: the contradiction {name} is part of. Everything follows from a contradiction, so HermiT gives no list of conclusions." .
 
 effortless-open-worlds:validator-say-inconsistent-elsewhere a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "validator-say-inconsistent-elsewhere" ;
     effortless-open-worlds:worldTextId "validator-say-inconsistent-elsewhere" ;
-    effortless-open-worlds:text "HermiT reads this world as inconsistent: a contradiction somewhere else in it, which {name} is no part of. Everything follows from a contradiction, so HermiT gives no list. The rules of this world still conclude the rest." .
+    effortless-open-worlds:text "HermiT reads this world as inconsistent: a contradiction somewhere else in it, which {name} is no part of. Everything follows from a contradiction, so HermiT gives no list of conclusions." .
 
 effortless-open-worlds:validator-say-inconsistent-only-hermit a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "validator-say-inconsistent-only-hermit" ;
@@ -50410,32 +50410,32 @@ effortless-open-worlds:validator-say-consistent-only-hermit a owl:NamedIndividua
 effortless-open-worlds:validator-say-hermit-agrees a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "validator-say-hermit-agrees" ;
     effortless-open-worlds:worldTextId "validator-say-hermit-agrees" ;
-    effortless-open-worlds:text "HermiT, a reasoner from outside this project, read this world as OWL and holds every one of the {count} conclusions about {name} that it can speak to." .
+    effortless-open-worlds:text "HermiT, a reasoner from outside this project, read this world as OWL 2 DL, finds it consistent, and reaches each of the {count} conclusions about {name} that OWL 2 DL can state." .
 
 effortless-open-worlds:validator-say-hermit-nothing a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "validator-say-hermit-nothing" ;
     effortless-open-worlds:worldTextId "validator-say-hermit-nothing" ;
-    effortless-open-worlds:text "HermiT read this world as OWL. Nothing about {name} is a conclusion it can speak to." .
+    effortless-open-worlds:text "HermiT, a reasoner from outside this project, read this world as OWL 2 DL and finds it consistent. No line about {name} is a conclusion OWL 2 DL can state." .
 
 effortless-open-worlds:validator-say-hermit-differs a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "validator-say-hermit-differs" ;
     effortless-open-worlds:worldTextId "validator-say-hermit-differs" ;
-    effortless-open-worlds:text "HermiT read this world as OWL, and the two differ about {name}: look at the red lines." .
+    effortless-open-worlds:text "HermiT read this world as OWL 2 DL, and the two differ about {name}: look at the red lines." .
 
 effortless-open-worlds:validator-say-self a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "validator-say-self" ;
     effortless-open-worlds:worldTextId "validator-say-self" ;
-    effortless-open-worlds:text "HermiT also holds {count} about {name} that this world does not: a link from a thing to itself, and what may follow from one. No rule of this world concludes that a thing is linked to itself. That is this world’s own decision, and the one place it parts from OWL." .
+    effortless-open-worlds:text "HermiT also concludes {count} facts about {name} that this world does not: a link from a thing to itself, and what may follow from one. No rule of this world concludes that a thing is linked to itself. That is this world’s own decision, and the one place it parts from OWL 2 DL. They are listed under {name} and are not counted above." .
 
 effortless-open-worlds:validator-say-engines-agree a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "validator-say-engines-agree" ;
     effortless-open-worlds:worldTextId "validator-say-engines-agree" ;
-    effortless-open-worlds:text "{engines} each worked the world out and give the same {cells} cells for {name} (and the same {all} for the whole world)." .
+    effortless-open-worlds:text "{engines} each worked this world out, and give the same answer on every line about {name}." .
 
 effortless-open-worlds:validator-say-engines-differ a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "validator-say-engines-differ" ;
     effortless-open-worlds:worldTextId "validator-say-engines-differ" ;
-    effortless-open-worlds:text "{engines} each worked the world out, and {count} of the cells about {name} are not the same on all of them." .
+    effortless-open-worlds:text "{engines} each worked this world out, and do not all give the same answer about {name}: look at the red lines ({count})." .
 
 effortless-open-worlds:validator-say-engines-unavailable a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "validator-say-engines-unavailable" ;
@@ -50495,12 +50495,12 @@ effortless-open-worlds:validator-again-title a owl:NamedIndividual , effortless-
 effortless-open-worlds:validator-checking a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "validator-checking" ;
     effortless-open-worlds:worldTextId "validator-checking" ;
-    effortless-open-worlds:text "Checking {lines} lines from {name}’s point of view" .
+    effortless-open-worlds:text "Checking {lines} lines about {name}" .
 
 effortless-open-worlds:validator-checking-who a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "validator-checking-who" ;
     effortless-open-worlds:worldTextId "validator-checking-who" ;
-    effortless-open-worlds:text "HermiT is reading this world as OWL, and the engines are being held against each other, cell for cell." .
+    effortless-open-worlds:text "HermiT is reading this world as OWL 2 DL, and the engines are being held against each other, cell for cell." .
 
 effortless-open-worlds:validator-checked a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "validator-checked" ;
@@ -50520,12 +50520,12 @@ effortless-open-worlds:validator-tally-hermit a owl:NamedIndividual , effortless
 effortless-open-worlds:validator-tally-engines a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "validator-tally-engines" ;
     effortless-open-worlds:worldTextId "validator-tally-engines" ;
-    effortless-open-worlds:text "the engines agree" .
+    effortless-open-worlds:text "by the engines alone" .
 
 effortless-open-worlds:validator-tally-hermit-only a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "validator-tally-hermit-only" ;
     effortless-open-worlds:worldTextId "validator-tally-hermit-only" ;
-    effortless-open-worlds:text "HermiT also concludes" .
+    effortless-open-worlds:text "HermiT also concludes, not counted" .
 
 effortless-open-worlds:validator-tally-difference a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "validator-tally-difference" ;
@@ -50545,7 +50545,7 @@ effortless-open-worlds:validator-mark-stated a owl:NamedIndividual , effortless-
 effortless-open-worlds:validator-mark-hermit a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "validator-mark-hermit" ;
     effortless-open-worlds:worldTextId "validator-mark-hermit" ;
-    effortless-open-worlds:text "HermiT agrees: the reasoner entails it from this world’s OWL." .
+    effortless-open-worlds:text "HermiT agrees: the reasoner reaches it too, from this world read as OWL 2 DL." .
 
 effortless-open-worlds:validator-mark-hermit-aside a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "validator-mark-hermit-aside" ;
@@ -50555,12 +50555,12 @@ effortless-open-worlds:validator-mark-hermit-aside a owl:NamedIndividual , effor
 effortless-open-worlds:validator-mark-engines a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "validator-mark-engines" ;
     effortless-open-worlds:worldTextId "validator-mark-engines" ;
-    effortless-open-worlds:text "The engines agree: each of them gives the same cell. OWL cannot say this one, or HermiT could not be asked." .
+    effortless-open-worlds:text "The engines alone vouch for this one: each of them gives the same cell. OWL 2 DL cannot state it, or HermiT gave no answer." .
 
 effortless-open-worlds:validator-mark-hermit-only a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "validator-mark-hermit-only" ;
     effortless-open-worlds:worldTextId "validator-mark-hermit-only" ;
-    effortless-open-worlds:text "HermiT concludes this, and this world does not." .
+    effortless-open-worlds:text "HermiT concludes this, and this world does not. It is not counted." .
 
 effortless-open-worlds:validator-mark-difference-hermit a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "validator-mark-difference-hermit" ;
@@ -50655,7 +50655,7 @@ effortless-open-worlds:validator-doors-none a owl:NamedIndividual , effortless-o
 effortless-open-worlds:validator-door-walk a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "validator-door-walk" ;
     effortless-open-worlds:worldTextId "validator-door-walk" ;
-    effortless-open-worlds:text "See the world from {name}’s point of view" .
+    effortless-open-worlds:text "Go to {name}: the world from there" .
 
 effortless-open-worlds:validator-door-came a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "validator-door-came" ;
@@ -50695,7 +50695,7 @@ effortless-open-worlds:validator-workings a owl:NamedIndividual , effortless-ope
 effortless-open-worlds:validator-pencil a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "validator-pencil" ;
     effortless-open-worlds:worldTextId "validator-pencil" ;
-    effortless-open-worlds:text "Open {name}’s card: the name, the picture, a new kind of fact" .
+    effortless-open-worlds:text "Open the card of {name}: the name, the picture, a new kind of fact" .
 
 effortless-open-worlds:validator-cast a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "validator-cast" ;
@@ -50821,3 +50821,148 @@ effortless-open-worlds:validator-tally-contradiction a owl:NamedIndividual , eff
     erb:key "validator-tally-contradiction" ;
     effortless-open-worlds:worldTextId "validator-tally-contradiction" ;
     effortless-open-worlds:text "contradiction" .
+
+effortless-open-worlds:validator-headline-one a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
+    erb:key "validator-headline-one" ;
+    effortless-open-worlds:worldTextId "validator-headline-one" ;
+    effortless-open-worlds:text "The one line about {name} is vouched for" .
+
+effortless-open-worlds:validator-headline-engines-only a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
+    erb:key "validator-headline-engines-only" ;
+    effortless-open-worlds:worldTextId "validator-headline-engines-only" ;
+    effortless-open-worlds:text "{verified} of {lines} lines about {name} are vouched for, by the engines alone" .
+
+effortless-open-worlds:validator-headline-engines-only-one a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
+    erb:key "validator-headline-engines-only-one" ;
+    effortless-open-worlds:worldTextId "validator-headline-engines-only-one" ;
+    effortless-open-worlds:text "The one line about {name} is vouched for, by the engines alone" .
+
+effortless-open-worlds:validator-headline-none a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
+    erb:key "validator-headline-none" ;
+    effortless-open-worlds:worldTextId "validator-headline-none" ;
+    effortless-open-worlds:text "Nothing is said about {name} yet" .
+
+effortless-open-worlds:validator-checking-one a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
+    erb:key "validator-checking-one" ;
+    effortless-open-worlds:worldTextId "validator-checking-one" ;
+    effortless-open-worlds:text "Checking the one line about {name}" .
+
+effortless-open-worlds:validator-is-a-class a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
+    erb:key "validator-is-a-class" ;
+    effortless-open-worlds:worldTextId "validator-is-a-class" ;
+    effortless-open-worlds:text "{name} is a class of this world, and the validator shows the world from one of its things" .
+
+effortless-open-worlds:validator-is-a-kind a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
+    erb:key "validator-is-a-kind" ;
+    effortless-open-worlds:worldTextId "validator-is-a-kind" ;
+    effortless-open-worlds:text "“{name}” is a kind of fact of this world, and the validator shows the world from one of its things" .
+
+effortless-open-worlds:validator-instead a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
+    erb:key "validator-instead" ;
+    effortless-open-worlds:worldTextId "validator-instead" ;
+    effortless-open-worlds:text "{why}. Here is {name}; anybody else is along the foot." .
+
+effortless-open-worlds:validator-go-nobody a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
+    erb:key "validator-go-nobody" ;
+    effortless-open-worlds:worldTextId "validator-go-nobody" ;
+    effortless-open-worlds:text "Nobody in this world is called {name}" .
+
+effortless-open-worlds:validator-say-refused a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
+    erb:key "validator-say-refused" ;
+    effortless-open-worlds:worldTextId "validator-say-refused" ;
+    effortless-open-worlds:text "HermiT was not asked for conclusions about this world as it stands: with these rules on it is outside OWL 2 DL, where its answer would not be complete. What puts it outside: {reason}" .
+
+effortless-open-worlds:validator-say-aside-one a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
+    erb:key "validator-say-aside-one" ;
+    effortless-open-worlds:worldTextId "validator-say-aside-one" ;
+    effortless-open-worlds:text "Asked again without the axioms that only forbid ({rules}), HermiT reaches the one conclusion about {name} that OWL 2 DL can state." .
+
+effortless-open-worlds:validator-say-aside-nothing a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
+    erb:key "validator-say-aside-nothing" ;
+    effortless-open-worlds:worldTextId "validator-say-aside-nothing" ;
+    effortless-open-worlds:text "Asked again without the axioms that only forbid ({rules}), HermiT answers. No line about {name} is a conclusion OWL 2 DL can state." .
+
+effortless-open-worlds:validator-say-hermit-agrees-one a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
+    erb:key "validator-say-hermit-agrees-one" ;
+    effortless-open-worlds:worldTextId "validator-say-hermit-agrees-one" ;
+    effortless-open-worlds:text "HermiT, a reasoner from outside this project, read this world as OWL 2 DL, finds it consistent, and reaches the one conclusion about {name} that OWL 2 DL can state." .
+
+effortless-open-worlds:validator-say-self-one a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
+    erb:key "validator-say-self-one" ;
+    effortless-open-worlds:worldTextId "validator-say-self-one" ;
+    effortless-open-worlds:text "HermiT also concludes one fact about {name} that this world does not: a link from a thing to itself, or what may follow from one. No rule of this world concludes that a thing is linked to itself. That is this world’s own decision, and the one place it parts from OWL 2 DL. It is listed under {name} and is not counted above." .
+
+effortless-open-worlds:validator-say-engines-agree-some a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
+    erb:key "validator-say-engines-agree-some" ;
+    effortless-open-worlds:worldTextId "validator-say-engines-agree-some" ;
+    effortless-open-worlds:text "{engines} each worked this world out, and give the same answer on every line about {name} that an engine works out ({cells} of the {lines}: a value somebody typed is nobody’s to work out)." .
+
+effortless-open-worlds:validator-say-engines-none a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
+    erb:key "validator-say-engines-none" ;
+    effortless-open-worlds:worldTextId "validator-say-engines-none" ;
+    effortless-open-worlds:text "{engines} each worked this world out. No line about {name} is worked out by an engine: all of it was typed." .
+
+effortless-open-worlds:validator-say-engines-whole a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
+    erb:key "validator-say-engines-whole" ;
+    effortless-open-worlds:worldTextId "validator-say-engines-whole" ;
+    effortless-open-worlds:text "The same goes for all {all} cells of the whole world." .
+
+effortless-open-worlds:validator-say-engines-elsewhere a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
+    erb:key "validator-say-engines-elsewhere" ;
+    effortless-open-worlds:worldTextId "validator-say-engines-elsewhere" ;
+    effortless-open-worlds:text "Elsewhere in this world {count} of the {all} cells are not the same on every engine: Compare engines, under More, lists them." .
+
+effortless-open-worlds:validator-say-engines-skipped a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
+    erb:key "validator-say-engines-skipped" ;
+    effortless-open-worlds:worldTextId "validator-say-engines-skipped" ;
+    effortless-open-worlds:text "Left out, because it cannot run here: {engines}." .
+
+effortless-open-worlds:validator-say-nobody-one a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
+    erb:key "validator-say-nobody-one" ;
+    effortless-open-worlds:worldTextId "validator-say-nobody-one" ;
+    effortless-open-worlds:text "One of these lines nobody else could be asked about: it is this engine’s word alone." .
+
+effortless-open-worlds:validator-clock-runs a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
+    erb:key "validator-clock-runs" ;
+    effortless-open-worlds:worldTextId "validator-clock-runs" ;
+    effortless-open-worlds:text "This world’s clock is running: what reads it was held against the other engines at the moment of this check." .
+
+effortless-open-worlds:validator-tally-pending a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
+    erb:key "validator-tally-pending" ;
+    effortless-open-worlds:worldTextId "validator-tally-pending" ;
+    effortless-open-worlds:text "being checked" .
+
+effortless-open-worlds:validator-noes a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
+    erb:key "validator-noes" ;
+    effortless-open-worlds:worldTextId "validator-noes" ;
+    effortless-open-worlds:text "{n} more, worked out as no" .
+
+effortless-open-worlds:validator-seal-good a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
+    erb:key "validator-seal-good" ;
+    effortless-open-worlds:worldTextId "validator-seal-good" ;
+    effortless-open-worlds:text "Every line is vouched for" .
+
+effortless-open-worlds:validator-seal-clash a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
+    erb:key "validator-seal-clash" ;
+    effortless-open-worlds:worldTextId "validator-seal-clash" ;
+    effortless-open-worlds:text "A contradiction" .
+
+effortless-open-worlds:validator-seal-bad a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
+    erb:key "validator-seal-bad" ;
+    effortless-open-worlds:worldTextId "validator-seal-bad" ;
+    effortless-open-worlds:text "Something differs, or nobody else could be asked" .
+
+effortless-open-worlds:validator-seal-partial a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
+    erb:key "validator-seal-partial" ;
+    effortless-open-worlds:worldTextId "validator-seal-partial" ;
+    effortless-open-worlds:text "Vouched for by the engines alone: HermiT gave no answer" .
+
+effortless-open-worlds:validator-seal-empty a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
+    erb:key "validator-seal-empty" ;
+    effortless-open-worlds:worldTextId "validator-seal-empty" ;
+    effortless-open-worlds:text "Nothing to check" .
+
+effortless-open-worlds:validator-seal-checking a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
+    erb:key "validator-seal-checking" ;
+    effortless-open-worlds:worldTextId "validator-seal-checking" ;
+    effortless-open-worlds:text "Being checked" .

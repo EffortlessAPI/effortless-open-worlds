@@ -65,7 +65,7 @@ test('all agreed: every line of Ella\'s point of view says who vouches for it, t
     for (const engine of ENGINES) {
       const a = await w.ask('Ella', engine);
       assert.equal(a.engine, engine, 'the point of view is worked out on the engine the request names');
-      assert.equal(a.audit.headline, '13 of 13 from Ella’s point of view', engine);
+      assert.equal(a.audit.headline, '13 of 13 lines about Ella are vouched for', engine);
       assert.deepEqual(by(a), { lines: 13, stated: 7, hermit: 6, engines: 0, difference: 0, nobody: 0, hermitOnly: 0 }, engine);
       // on record: ground truth, with the change that takes it back
       const parent = line(a, 'link:Ella|isParentOf|Hugo');
@@ -93,10 +93,12 @@ test('all agreed: every line of Ella\'s point of view says who vouches for it, t
       assert.equal(a.audit.counts.cells, a.lines.filter((l) => l.at).length, 'the cells verified are her lines\' cells, and nothing else');
       assert.ok(a.audit.counts.cells === 12 && a.audit.engines.cells > 1000, `12 of the world's ${a.audit.engines.cells} cells are hers`);
       assert.ok(a.audit.says.every((s) => s.tone === 'good'), JSON.stringify(a.audit.says));
+      assert.equal(a.audit.state, 'good');
+      assert.match(a.audit.says[0].text, /^HermiT, a reasoner from outside this project, read this world as OWL 2 DL, finds it consistent, and reaches each of the 6 conclusions about Ella that OWL 2 DL can state\.$/);
     }
     // HermiT is asked once for the rows as they stand: the walk to the next thing reads the answer that is kept, and a change asks again
     const ella = await w.ask('Ella'), hugo = await w.ask('Hugo');
-    assert.equal(hugo.audit.headline, '7 of 7 from Hugo’s point of view');
+    assert.equal(hugo.audit.headline, '7 of 7 lines about Hugo are vouched for');
     assert.equal(hugo.audit.hermit.ms, ella.audit.hermit.ms, 'the same reading of HermiT answers for Hugo: it was not asked again');
     assert.equal(hugo.rowsAt, ella.rowsAt);
     // a blank filled is a line, checked like the others; taken back, it is a blank again
@@ -104,7 +106,7 @@ test('all agreed: every line of Ella\'s point of view says who vouches for it, t
     const visiting = await w.ask('Ella');
     assert.ok(visiting.rowsAt > ella.rowsAt, 'the rows moved, so the answer is for the new rows');
     assert.equal(line(visiting, 'link:Ella|isVisiting|MapleCourt').vouch.by, 'stated');
-    assert.equal(visiting.audit.headline, '14 of 14 from Ella’s point of view');
+    assert.equal(visiting.audit.headline, '14 of 14 lines about Ella are vouched for');
     assert.ok(!visiting.blanks.some((b) => b.property === 'isVisiting'));
     await w.edit(line(visiting, 'link:Ella|isVisiting|MapleCourt').takeBack);
     assert.ok((await w.ask('Ella', 'typescript', { check: false })).blanks.some((b) => b.property === 'isVisiting'));
@@ -130,7 +132,9 @@ test('a contradiction: HermiT gives no list for an inconsistent world; asked aga
       assert.equal(line(a, 'link:Ella|isSpouseOf|Desmond').vouch.by, 'hermit', 'the mirror of the wrong marriage is still concluded');
       assert.deepEqual(a.audit.says.map((s) => s.tone), ['clash', 'good', 'good']);
       assert.match(a.audit.says[0].text, /HermiT reads this world as inconsistent: the contradiction Ella is part of/);
-      assert.match(a.audit.says[1].text, /without the axioms that only forbid \(Disjoint\), HermiT holds every one of the 8 conclusions about Ella/);
+      // (seven: the conclusions it reaches when asked again. The contradiction is its first answer, and is not one of them: until 2026-12-24 the sentence said eight)
+      assert.match(a.audit.says[1].text, /without the axioms that only forbid \(Disjoint\), HermiT reaches each of the 7 conclusions about Ella that OWL 2 DL can state/);
+      assert.equal(a.audit.state, 'clash', 'the seal is the contradiction\'s');
       assert.equal(a.world.consistent, false);
     }
     // somebody who is no part of it is told where it is not
@@ -143,7 +147,7 @@ test('a contradiction: HermiT gives no list for an inconsistent world; asked aga
     await w.edit({ op: 'rule', rule: 'disjoint', on: false });
     const off = await w.ask('Ella');
     assert.ok(!off.lines.some((l) => l.part === 'contradiction'));
-    assert.deepEqual([off.audit.hermit.consistent, off.audit.hermit.aside, off.audit.headline], [true, null, '15 of 15 from Ella’s point of view']);
+    assert.deepEqual([off.audit.hermit.consistent, off.audit.hermit.aside, off.audit.headline], [true, null, '15 of 15 lines about Ella are vouched for']);
   } finally { w.stop(); }
 });
 
@@ -159,8 +163,11 @@ test('outside OWL 2 DL: HermiT refuses the Valley Line\'s day one with every rul
       const terminus = line(a, 'is:Millbrook|Terminus');
       assert.deepEqual([terminus.state, terminus.definition.closedWorld, terminus.vouch.by, terminus.vouch.hermit, terminus.vouch.engines], ['defined', true, 'engines', null, true], 'a class defined over the closed world: OWL cannot say it, the engines agree');
       assert.equal(a.audit.counts.verified, a.audit.counts.lines, JSON.stringify(a.audit.counts));
-      assert.match(a.audit.says[0].text, /HermiT could not be asked: The file is outside OWL 2 DL/);
+      // what puts the world outside OWL 2 DL is said in the world's own words: the kind of fact by its label, never its address
+      assert.match(a.audit.says[0].text, /^HermiT was not asked for conclusions about this world as it stands: with these rules on it is outside OWL 2 DL, where its answer would not be complete\. What puts it outside: .*"can reach"/);
+      assert.ok(!/https?:/.test(a.audit.says[0].text), `no address of a term in the sentence: ${a.audit.says[0].text}`);
       assert.match(a.audit.says[1].text, /Asked again without the axioms that only forbid \(Disjoint\)/);
+      assert.deepEqual([a.audit.says[0].tone, a.audit.state], ['note', 'good'], 'HermiT was heard the second time: the seal is green, and the refusal is a note');
     }
     // the world still finds a contradiction, and with HermiT refusing, the engines are who vouches for it
     await w.edit({ op: 'state', subject: 'Millbrook', property: 'isCutOffFrom', object: 'HollowEnd' });
@@ -180,7 +187,7 @@ test('self links: HermiT also concludes that a station can reach itself, and wha
     await w.edit({ op: 'clock', running: false });        // (a world whose clock stands still: the answer is the same at every look)
     for (const engine of ENGINES) {
       const a = await w.ask('Ashford', engine);
-      assert.equal(a.audit.headline, '17 of 17 from Ashford’s point of view', engine);
+      assert.equal(a.audit.headline, '17 of 17 lines about Ashford are vouched for', engine);
       assert.deepEqual(a.reasonerOnly.map((l) => [l.id, l.why, l.vouch.by]), [['reasoner:Ashford|canReach|Ashford', 'self', 'hermit-only']]);
       assert.equal(a.audit.counts.hermitOnly, 1);
       assert.equal(line(a, 'link:Ashford|canReach|HollowEnd').vouch.by, 'hermit', 'a kind of fact the world brings is concluded by its tables, and HermiT holds it');
@@ -210,12 +217,18 @@ test('what OWL cannot say: a value worked out by a formula and a class defined o
       // Mara: her chains run over kinds of fact this world brings. The stored rulebook's own engine concludes nothing for those (POST /api/owl/check
       // says "HermiT and this page differ on 18 facts" here); the validator holds HermiT against what the pages show, the world's tables.
       const mara = await w.ask('Mara', engine);
-      assert.equal(mara.audit.headline, '18 of 18 from Mara’s point of view', engine);
+      assert.equal(mara.audit.headline, '18 of 18 lines about Mara are vouched for', engine);
       assert.equal(line(mara, 'link:Mara|reliesOn|HillFarm').vouch.by, 'hermit');
       assert.deepEqual(line(mara, 'link:Mara|reliesOn|HillFarm').rules.map((r) => r.id), ['chain']);
       assert.deepEqual([line(mara, 'is:Mara|WorriedCook').state, line(mara, 'is:Mara|WorriedCook').vouch.by], ['defined', 'engines']);
       assert.deepEqual(by(mara), { lines: 18, stated: 5, hermit: 12, engines: 1, difference: 0, nobody: 0, hermitOnly: 0 });
     }
+    // The older question (POST /api/owl/check: HermiT beside the request's engine, for the whole world) reads the same conclusions in a world that
+    // brings kinds of fact of its own. Until 2026-12-24 it held HermiT against the stored rulebook's own engine in a small world, which has no
+    // candidate rows for such a kind and so concludes nothing of it: "HermiT and this page differ on 18 facts", every one a fact the pages show.
+    const whole = await w.app.api('POST', '/api/owl/check');
+    assert.deepEqual([whole.ran, whole.agree, whole.onlyHere, whole.onlyReasoner], [true, true, [], []], whole.message);
+    assert.match(whole.message, /concludes what this page concludes/);
     // a class defined over the closed world (Late: past its due time and not arrived, counted over the facts in hand)
     const world = await w.get('/api/world');
     const lateOne = world.isA.find((m) => m.class === 'LateSupplier').individual;
@@ -243,6 +256,34 @@ test('the competency questions about one thing: the world\'s answer, HermiT\'s a
   } finally { w.stop(); }
 });
 
+// A world whose clock runs works its values out anew at every look, each look at its own instant. The engines' comparison asks each engine in turn, and
+// until 2026-12-24 each engine read whatever instant the latest look had pinned: a page looking at the world while the comparison ran (every page looks
+// every few seconds) moved the instant between two engines, and the cells that read the clock came back "not the same on every engine". The Family Fair's
+// first check said 19 of its 4,308 cells differ, and a line of a point of view could wear a red "the engines differ" over engines that agree.
+test('a world whose clock runs: the engines are held against each other at one instant, whatever looks at the world meanwhile', { skip, timeout: 15 * 60 * 1000 }, async () => {
+  const w = await appOn('family-fair', 44303);
+  try {
+    assert.equal((await w.get('/api/world')).clock.running, true, 'the Fair opens with its clock running');
+    for (const engine of ENGINES) await w.ask('BigWheel', engine);        // (each engine's part for this world's fields is made: the first asking takes seconds)
+    // looks at the world from another page, one after another, on each engine in turn, while the checks below are made
+    let looking = true;
+    const looks = (async () => { for (let i = 0; looking; i++) { await w.get('/api/world', ENGINES[i % 3]); await new Promise((r) => setTimeout(r, 40)); } })();
+    const differing = [];
+    const until = Date.now() + 9000;
+    while (Date.now() < until) {
+      const a = await w.ask('BigWheel', 'typescript', { fresh: true });
+      differing.push(a.audit.engines.differing);
+      assert.equal(a.audit.counts.difference, 0, `no line of the Big Wheel is a difference between engines: ${JSON.stringify(a.lines.filter((l) => l.vouch.by === 'difference').map((l) => [l.id, l.vouch.values]))}`);
+    }
+    looking = false; await looks;
+    assert.ok(differing.length >= 4, `several comparisons were made while the clock ran: ${differing.length}`);
+    assert.deepEqual(differing.filter((n) => n !== 0), [], `every comparison found the engines level, cell for cell: ${differing}`);
+    // and the comparison is made again at each check while the clock runs (what a line wears was compared within the moment)
+    const one = await w.ask('BigWheel'), two = await w.ask('BigWheel');
+    assert.ok(two.audit.engines.at >= one.audit.engines.at && one.audit.engines.at !== null, `each check says the instant it compared at: ${one.audit.engines.at}, ${two.audit.engines.at}`);
+  } finally { w.stop(); }
+});
+
 // What the page shows when the two outsiders do not agree, or cannot be asked: the answers of HermiT and of the engines' comparison are stood in for
 // (a real disagreement is what the app is built never to have), and the looking-up itself is the code under test.
 test('a line HermiT does not hold, a cell the engines differ on, and nobody to ask: each is said, in red, and never passed', { timeout: 5 * 60 * 1000 }, async () => {
@@ -258,7 +299,8 @@ test('a line HermiT does not hold, a cell the engines differ on, and nobody to a
     let pov = of();
     let a = vouch(view, pov, hermit(all.filter((f) => f.join('|') !== 'Ella|isChildOf|Carla')), agreed);
     assert.deepEqual([pov.lines.find((l) => l.id === 'link:Ella|isChildOf|Carla').vouch.by, a.counts.difference, a.counts.verified, a.counts.lines], ['difference', 1, 12, 13]);
-    assert.match(a.headline, /^12 of 13 from Ella’s point of view: look at the red ones$/);
+    assert.match(a.headline, /^12 of 13 lines about Ella are vouched for: look at the red ones$/);
+    assert.equal(a.state, 'bad');
     assert.ok(a.says.some((s) => s.tone === 'bad' && /the two differ about Ella/.test(s.text)));
     // HermiT holds a fact about her that the world does not, with no self link to explain it
     pov = of();
@@ -277,6 +319,73 @@ test('a line HermiT does not hold, a cell the engines differ on, and nobody to a
     a = vouch(view, pov, { failed: 'no reasoner on this machine' }, { failed: 'Only 1 engine is available to compare' });
     assert.deepEqual([a.counts.stated, a.counts.nobody, a.counts.verified, a.counts.lines], [7, 6, 7, 13]);
     assert.ok(a.says.some((s) => s.tone === 'bad' && s.about === 'nobody' && /6 of these lines nobody else could be asked about/.test(s.text)));
-    assert.match(a.says[0].text, /HermiT could not be asked: no reasoner on this machine/);
+    assert.match(a.says[0].text, /HermiT gave no answer: no reasoner on this machine/);
+    assert.equal(a.state, 'bad');
+
+    // HermiT gave no answer and the engines agree on every line: each line is vouched for, and the seal says by whom. Until 2026-12-24 this was a green
+    // seal and "13 of 13" over a world HermiT had said nothing about (a ROBOT run that failed was reported as a refusal, a note).
+    for (const silent of [{ failed: 'no reasoner on this machine' }, { ran: false, refused: false, reason: 'HermiT did not reason over the file: Cannot connect to the Docker daemon', aside: null },
+      { ran: false, refused: true, reason: 'outside OWL 2 DL', violations: ['Use of non-simple property in an axiom "can reach"'], aside: { rules: ['disjoint'], ran: false, refused: true, reason: 'outside OWL 2 DL', violations: [] } }]) {
+      pov = of();
+      a = vouch(view, pov, silent, agreed);
+      assert.deepEqual([a.state, a.counts.verified, a.counts.lines, a.counts.hermit, a.counts.engines], ['partial', 13, 13, 0, 6], JSON.stringify(silent));
+      assert.equal(a.headline, '13 of 13 lines about Ella are vouched for, by the engines alone');
+      assert.equal(a.says[0].tone, 'warn', 'that HermiT gave no answer is a warning, never a note among good news');
+    }
+    // HermiT refused the file and answered when asked again without the axioms that only forbid: it was heard, and the seal is green
+    pov = of();
+    a = vouch(view, pov, { ran: false, refused: true, reason: 'outside OWL 2 DL', violations: ['Use of non-simple property in an axiom "can reach"'], aside: { rules: ['disjoint'], ...hermit(all) } }, agreed);
+    assert.deepEqual([a.state, a.says[0].tone, a.counts.hermit], ['good', 'note', 6]);
+    assert.match(a.says[0].text, /What puts it outside: Use of non-simple property in an axiom "can reach"$/);
+
+    // the engines agree about her, and somewhere else in the world a cell differs: the whole world is not claimed. Until 2026-12-24 the sentence said
+    // "(and the same 100 for the whole world)" whenever her own cells agreed.
+    pov = of();
+    a = vouch(view, pov, hermit(all), { ...agreed, differing: [{ table: 'Individuals', key: 'Pip', field: 'IsPet', values: { postgres: true, typescript: null } }], differingCount: 1 });
+    const engines = a.says.find((x) => x.about === 'engines');
+    assert.deepEqual([a.state, a.counts.difference, engines.tone], ['good', 0, 'note']);
+    assert.match(engines.text, /give the same answer on every line about Ella that an engine works out \(12 of the 13: a value somebody typed is nobody’s to work out\)\. Elsewhere in this world 1 of the 100 cells are not the same on every engine/);
+    assert.ok(!/The same goes for all/.test(engines.text));
+    pov = of();
+    a = vouch(view, pov, hermit(all), agreed);
+    assert.match(a.says.find((x) => x.about === 'engines').text, /\(12 of the 13: a value somebody typed is nobody’s to work out\)\. The same goes for all 100 cells of the whole world\.$/);
+    // an engine that cannot run here is named as left out
+    pov = of();
+    a = vouch(view, pov, hermit(all), { ...agreed, skipped: [{ id: 'owl', label: 'OWL and SHACL rules', reason: 'no Python' }] });
+    assert.match(a.says.find((x) => x.about === 'engines').text, /Left out, because it cannot run here: OWL and SHACL rules\.$/);
+
+    // a count of one is said as one
+    const court = pointOfView(view, 'MapleCourt');
+    a = vouch(view, court, hermit(all), agreed);
+    assert.match(a.says[0].text, /reaches the one conclusion about Maple Court that OWL 2 DL can state/);
+    // somebody of whom nothing is said: nothing was checked, and the seal says so (never a green seal over nothing)
+    const lone = { ...view, individuals: [...view.individuals, { id: 'Zed', label: 'Zed' }] };
+    const zed = pointOfView(lone, 'Zed');
+    a = vouch(lone, zed, hermit(all), agreed);
+    assert.deepEqual([zed.lines.length, a.state, a.headline, a.counts.verified], [0, 'empty', 'Nothing is said about Zed yet', 0]);
+    // a class or a kind of fact is no thing to see the world from, and says what it is
+    assert.throws(() => pointOfView(view, 'Person'), /^Error: Person is a class of this world, and the validator shows the world from one of its things$/);
+    assert.throws(() => pointOfView(view, 'isParentOf'), /^Error: “is parent of” is a kind of fact of this world/);
   } finally { w.stop(); }
+});
+
+// HermiT runs through ROBOT. A run that fails after the OWL 2 DL profile check has passed is ROBOT not getting as far as an answer (its container could
+// not start, it ran out of memory): until 2026-12-24 the reasoner module called that a refusal of the file, the validator said it as a note, and the seal
+// over a world HermiT had said nothing about was green.
+test('a ROBOT run that fails is HermiT not reached, never its refusal of the file', () => {
+  const py = `
+import sys, json, types
+sys.path.insert(0, sys.argv[1])
+import owl_reasoner
+class Done:
+    returncode = 125
+    stdout = ''
+    stderr = 'docker: Cannot connect to the Docker daemon at unix:///var/run/docker.sock. Is the docker daemon running?'
+runner = types.SimpleNamespace(robot_available=lambda: (True, None), _robot=lambda *a: Done(), _RobotCouldNotFinish=RuntimeError, ROBOT_TIMEOUT=1)
+owl_reasoner._runner = lambda: runner
+print(json.dumps(owl_reasoner.reason('@prefix owl: <http://www.w3.org/2002/07/owl#> .')))
+`;
+  const said = JSON.parse(execFileSync('python3', ['-c', py, path.join(PROJECT, 'app/platform/orchestration')], { encoding: 'utf8' }));
+  assert.deepEqual([said.ran, said.refused], [false, false]);
+  assert.match(said.reason, /^HermiT did not reason over the file: .*Cannot connect to the Docker daemon/);
 });

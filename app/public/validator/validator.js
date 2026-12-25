@@ -51,7 +51,9 @@ const face = (id, size = '') => {
 
 // ------------------------------------------------------------------ who vouches: the mark a line wears
 const GLYPH = { stated: '●', hermit: '✓', engines: '≡', 'hermit-only': '+', difference: '≠', nobody: '?', open: '?', pending: '' };
-const vouchOf = (line) => line.vouch ?? marks.get(line.id) ?? null;
+// (a line on record wears its mark before the check is back: that somebody stated it is the world's own answer, and needs nobody else)
+const ON_RECORD = { by: 'stated', hermit: null, engines: null };
+const vouchOf = (line) => line.vouch ?? marks.get(line.id) ?? (line.stated === true ? ON_RECORD : null);
 function markTitle(line, v) {
   if (!v) return words('validator-mark-pending');
   if (v.by === 'open') return words(v.hermit === true ? 'validator-mark-open-hermit' : 'validator-mark-open');
@@ -93,21 +95,24 @@ function drawTop() {
 function drawVerdict() {
   const a = pov.audit, name = pov.thing.label;
   const clashes = pov.lines.filter((l) => l.part === 'contradiction').length;
-  const state = !a ? 'checking' : a.counts.verified !== a.counts.lines || a.says.some((s) => s.tone === 'bad') ? 'bad' : clashes ? 'clash' : 'good';
+  // What the seal says is the server's word (audit.state): good, clash, bad, partial (the engines alone: HermiT gave no answer), empty (nothing is said
+  // of the thing, so nothing was checked). Until the check is back it turns, unless there is nothing to check.
+  const state = a ? a.state : pov.lines.length ? 'checking' : 'empty';
   $('verdict').dataset.state = state;
-  $('seal').textContent = { good: '✓', bad: '≠', clash: '!', checking: '' }[state];
-  $('headline').textContent = a ? a.headline : words('validator-checking', { lines: pov.lines.length, name });
+  $('seal').textContent = { good: '✓', bad: '≠', clash: '!', partial: '~', empty: '–', checking: '' }[state];
+  $('seal').title = words(`validator-seal-${state}`);
+  $('headline').textContent = a ? a.headline : !pov.lines.length ? words('validator-headline-none', { name }) : words(pov.lines.length === 1 ? 'validator-checking-one' : 'validator-checking', { lines: pov.lines.length, name });
   if (!draws('Vouchers')) { $('tally').innerHTML = ''; $('says').innerHTML = ''; return; }
   const all = [...pov.lines, ...(pov.reasonerOnly ?? [])];
   const n = (by) => all.filter((l) => byOf(l) === by).length;
-  const item = (by, key, always) => { const c = n(by); return c || always ? `<li data-by="${by}"${lit === by ? ' class="lit"' : ''} tabindex="0"><span class="mark" data-by="${by}">${GLYPH[by]}</span><b>${c}</b> ${esc(words(key))}</li>` : ''; };
-  $('tally').innerHTML = (clashes ? `<li class="clash" data-by="contradiction"><span class="mark" data-by="difference">!</span><b>${clashes}</b> ${esc(words('validator-tally-contradiction'))}</li>` : '') + item('stated', 'validator-tally-stated', true) + item('hermit', 'validator-tally-hermit', true) + item('engines', 'validator-tally-engines', true)
-    + item('hermit-only', 'validator-tally-hermit-only', false) + item('difference', 'validator-tally-difference', false) + item('nobody', 'validator-tally-nobody', false)
-    + (a ? '' : `<li data-by="pending"><span class="mark" data-by="pending"></span><b>${n('pending')}</b></li>`);
+  // (a chip is a count of lines that wear that mark: a count of none is no chip, so nobody reads "0 the engines agree" as the engines not agreeing)
+  const item = (by, key) => { const c = n(by); return c ? `<li data-by="${by}"${lit === by ? ' class="lit"' : ''} tabindex="0" title="${esc(by === 'pending' ? words('validator-mark-pending') : by === 'difference' ? '' : markTitle({}, { by }))}"><span class="mark" data-by="${by}">${GLYPH[by]}</span><b>${c}</b> ${esc(words(key))}</li>` : ''; };
+  $('tally').innerHTML = (clashes ? `<li class="clash" data-by="contradiction"><span class="mark" data-by="difference">!</span><b>${clashes}</b> ${esc(words('validator-tally-contradiction'))}</li>` : '') + item('stated', 'validator-tally-stated') + item('hermit', 'validator-tally-hermit') + item('engines', 'validator-tally-engines')
+    + item('difference', 'validator-tally-difference') + item('nobody', 'validator-tally-nobody') + item('pending', 'validator-tally-pending') + item('hermit-only', 'validator-tally-hermit-only');
   $('says').innerHTML = a
     ? a.says.map((s) => `<li class="${esc(s.tone)}" data-about="${esc(s.about)}">${esc(s.text)}</li>`).join('')
-      + (a.hermit.ms != null && a.engines.ms != null ? `<li class="quiet" data-about="timing">${esc(words('validator-checked', { hermit: a.hermit.ms, engines: a.engines.ms }))}</li>` : '')
-    : `<li class="quiet working">${esc(words('validator-checking-who'))}</li>`;
+      + (a.hermit.ms != null && a.engines.ms != null ? `<li class="quiet" data-about="timing">${esc(words('validator-checked', { hermit: a.hermit.ms, engines: a.engines.ms }))}${pov.clock?.running && a.engines.compared ? ` ${esc(words('validator-clock-runs'))}` : ''}</li>` : '')
+    : pov.lines.length ? `<li class="quiet working">${esc(words('validator-checking-who'))}</li>` : '';
 }
 
 // ------------------------------------------------------------------ the middle: the thing itself
@@ -126,7 +131,7 @@ function valueRow(line) {
   // (a value on record is changed where it stands: a yes is a ticked box, anything else is typed; a moment is typed as the world reads it and said beside the box as a person reads it)
   const box = line.shape === 'yes-no'
     ? `<input type="checkbox" data-value="${esc(line.property)}" data-was="${String(line.value) === 'true' ? 'true' : ''}"${String(line.value) === 'true' ? ' checked' : ''} aria-label="${esc(label)}">`
-    : `${line.shape === 'instant' && Number.isFinite(instantMs(line.value)) ? `<small class="as-time">${esc(valueText(line))}</small>` : ''}<input type="${line.shape === 'number' ? 'number' : 'text'}" data-value="${esc(line.property)}" data-was="${esc(line.value)}" value="${esc(line.value)}" aria-label="${esc(label)}">`;
+    : `${line.shape === 'instant' && Number.isFinite(instantMs(line.value)) ? `<small class="as-time">${esc(valueText(line))}</small>` : ''}<input type="${line.shape === 'number' ? 'number' : 'text'}" data-shape="${esc(line.shape)}" data-value="${esc(line.property)}" data-was="${esc(line.value)}" value="${esc(line.value)}" aria-label="${esc(label)}">`;
   return `<li class="line" data-line="${esc(line.id)}" data-by="${byOf(line)}"><span class="wording">${esc(line.words)}</span>${box}${mark(line)}</li>`;
 }
 function drawMe() {
@@ -135,7 +140,10 @@ function drawMe() {
   const section = (part, title, body, extra = '') => (body ? `<section class="part" data-part="${part}"><h3>${esc(title)}${extra}</h3>${body}</section>` : '');
   const is = of('is').map((l) => `<span class="chip is ${esc(l.state)}" data-line="${esc(l.id)}" data-by="${byOf(l)}" title="${esc([how(l), l.definition?.meaning].filter(Boolean).join(': '))}">${esc(l.words)}<small>${esc(words(l.state === 'stated' ? 'stated-tag' : l.state === 'defined' ? 'defined-tag' : 'concluded-tag'))}</small>${mark(l)}${l.stated ? '' : why(l)}${cross(l)}</span>`).join('');
   const record = of('record').filter((l) => l.kind === 'value');
-  const worked = of('worked-out'), shown = worked.filter((l) => !l.working), workings = worked.filter((l) => l.working);
+  // (as on a card: a helper value the world's arithmetic reads is folded, and so is a yes or no worked out as no: in an open world a fact is true or
+  // not known, and a list of every "no" hides the lines that say something. Folded lines are checked and counted like the others.)
+  const isNo = (l) => l.shape === 'yes-no' && String(l.value) === 'false';
+  const worked = of('worked-out'), shown = worked.filter((l) => !l.working && !isNo(l)), noes = worked.filter((l) => !l.working && isNo(l)), workings = worked.filter((l) => l.working);
   const clashes = of('contradiction');
   const only = pov.reasonerOnly ?? [];
   const near = pov.blanks.filter((b) => b.near), far = pov.blanks.filter((b) => !b.near);
@@ -162,7 +170,7 @@ function drawMe() {
     </div>
     ${clashes.map((c) => `<section class="part clash" data-part="contradiction" data-line="${esc(c.id)}" data-by="${byOf(c)}"><h3>${esc(words('validator-part-contradiction'))}${mark(c)}${why(c)}</h3><p class="sentence">${esc(c.sentence)}</p>${vouchOf(c) ? `<p class="who">${esc(words(`validator-contradiction-${vouchOf(c).by}`))}</p>` : ''}</section>`).join('')}
     ${draws('PointOfView') ? section('record', words('validator-part-record'), record.length ? `<ul class="lines">${record.map(valueRow).join('')}</ul>` : '') : ''}
-    ${draws('PointOfView') ? section('worked-out', words('validator-part-worked-out'), shown.length || workings.length ? `<ul class="lines">${shown.map(valueRow).join('')}</ul>${workings.length ? `<details class="fold"><summary>${esc(words('validator-workings', { n: workings.length }))}</summary><ul class="lines">${workings.map(valueRow).join('')}</ul></details>` : ''}` : '') : ''}
+    ${draws('PointOfView') ? section('worked-out', words('validator-part-worked-out'), worked.length ? `<ul class="lines">${shown.map(valueRow).join('')}</ul>${noes.length ? `<details class="fold" data-fold="noes"><summary>${esc(words('validator-noes', { n: noes.length }))}</summary><ul class="lines">${noes.map(valueRow).join('')}</ul></details>` : ''}${workings.length ? `<details class="fold" data-fold="workings"><summary>${esc(words('validator-workings', { n: workings.length }))}</summary><ul class="lines">${workings.map(valueRow).join('')}</ul></details>` : ''}` : '') : ''}
     ${draws('Vouchers') ? section('reasoner', words('validator-part-reasoner'), only.length ? `<ul class="lines">${only.map((l) => `<li class="line" data-line="${esc(l.id)}" data-by="${byOf(l)}"><span class="said">${l.kind === 'class' ? `${esc(nameOf(l.subject))} ${esc(Tools.isWording('is a', l.words))} ${esc(l.words)}` : `${l.subject === id ? esc(nameOf(l.subject)) : `<button type="button" class="to" data-walk="${esc(l.subject)}">${esc(nameOf(l.subject))}</button>`} ${esc(l.words)} ${l.object === id ? esc(nameOf(l.object)) : `<button type="button" class="to" data-walk="${esc(l.object)}">${esc(nameOf(l.object))}</button>`}`}</span><small>${esc(words(`validator-why-${l.why}`))}</small>${mark(l)}</li>`).join('')}</ul>` : '') : ''}
     ${draws('Blanks') ? section('not-known', words('validator-part-not-known'), `<div class="blanks">${near.map(blank).join('')}<button type="button" class="blank state" id="state" title="${esc(words('validator-state-title', { name }))}"><span class="plus">+</span>${esc(words('validator-state'))}</button></div>${far.length ? `<details class="fold"><summary>${esc(words('validator-more-kinds', { n: far.length }))}</summary><div class="blanks">${far.map(blank).join('')}</div></details>` : ''}`) : ''}
     ${draws('Questions') ? section('questions', words('validator-part-questions'), pov.questions.length ? `<ul class="questions">${pov.questions.map((row) => `<li data-question="${esc(row.id)}"><p class="q">${esc(row.question)} <small>${esc(words('validator-q-expected', { answer: words(`validator-answer-${row.expected}`) }))}</small></p>${asked(row)}</li>`).join('')}</ul>` : '') : ''}`;
@@ -323,7 +331,7 @@ async function check({ fresh = false } = {}) {
     if (mine !== asking || pov.thing.id !== id) return;
     pov = r; checked = { thing: id, rowsAt: r.rowsAt, boot: r.boot };
     marks.clear(); for (const l of [...r.lines, ...r.blanks]) marks.set(l.id, l.vouch);
-    say('');
+    if ($('message').classList.contains('bad')) say('');
     draw();
     flourish();
     askQuestions();
@@ -426,7 +434,17 @@ document.addEventListener('keydown', (e) => {
   if ((e.key === 'Enter' || e.key === ' ') && e.target.matches?.('.door')) { e.preventDefault(); walk(e.target.dataset.walk, { from: e.target }); }
   if (e.key === 'Enter' && e.target.id === 'go') go(e.target);
 });
-function go(box) { const found = world.individuals.find((i) => i.label.toLowerCase() === box.value.trim().toLowerCase()); if (found) { box.value = ''; walk(found.id, { from: document.querySelector(`.cast-one[data-walk="${CSS.escape(found.id)}"]`) }); } }
+// Go to somebody: by the name as it is written, else by how it begins, else by a part of it, when exactly one fits. Nobody found is said.
+function go(box) {
+  const typed = box.value.trim().toLowerCase();
+  if (!typed) return;
+  const names = world.individuals.map((i) => ({ i, name: i.label.toLowerCase() }));
+  const one = (list) => (list.length === 1 ? list[0].i : null);
+  const found = names.find((x) => x.name === typed)?.i ?? one(names.filter((x) => x.name.startsWith(typed))) ?? one(names.filter((x) => x.name.includes(typed)));
+  if (!found) { say(words('validator-go-nobody', { name: box.value.trim() }), false); box.select(); return; }
+  box.value = ''; say('');
+  walk(found.id, { from: document.querySelector(`.cast-one[data-walk="${CSS.escape(found.id)}"]`) });
+}
 document.addEventListener('change', (e) => {
   const el = e.target;
   if (el.id === 'go') return go(el);
@@ -478,7 +496,10 @@ window.validator = { thing: () => pov?.thing.id ?? null, trail: () => [...trail]
     const [, catalog, list] = await Promise.all([loadWorld(), api('GET', '/api/visualizers/Validator').catch(() => null), api('GET', '/api/engines')]);
     parts = catalog ? new Set(catalog.implements) : null;
     engines = list.engines;
-    await see(params.get('thing'));
+    // (a class or a kind of fact picked on the page around, or a name nobody in this world has: the walk begins at the thing the server opens on, and says why)
+    let instead = null;
+    try { await see(params.get('thing')); } catch (e) { if (!params.get('thing')) throw e; instead = e.message; await see(null); }
+    if (instead) say(words('validator-instead', { why: instead, name: pov.thing.label }), false);
     history.replaceState({ thing: pov.thing.id }, '', address(pov.thing.id));
     tellParent({ type: 'erb-validator-ready', thing: pov.thing.id });
     await check();

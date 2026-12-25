@@ -122,7 +122,7 @@ def reason(turtle_text: str) -> dict:
             report = (out / "profile.txt").read_text(encoding="utf-8") if (out / "profile.txt").is_file() else log
             found = sorted({line.split(" [")[0].strip() for line in report.splitlines()
                             if line.strip() and not line.startswith(("OWL 2 DL Profile Report", "PROFILE VIOLATION"))})
-            return {"ran": False, "refused": True,
+            return {"ran": False, "refused": True, "violations": found,
                     "reason": "The file is outside OWL 2 DL, so HermiT's answer would not be complete: " + "; ".join(found)[:600]}
         result = {"ran": True, "reasoner": "HermiT, through ROBOT"}
         if "inconsistent" in log.lower():
@@ -131,8 +131,11 @@ def reason(turtle_text: str) -> dict:
         if done.returncode != 0 or not reasoned.is_file():
             # HermiT refuses a file that is outside OWL 2 DL (a disjoint pair on a property that is transitive or
             # chained, a chain that feeds itself): that is its answer, in its own words.
+            # The profile check above has already passed, so this is no refusal of a file outside OWL 2 DL: ROBOT did not get as far as an
+            # answer (its container could not start, it ran out of memory, HermiT threw). Said as HermiT not reached, never as its answer
+            # (until 2026-12-24 it was reported as a refusal, and the validator showed a green seal over a world HermiT had said nothing about).
             lines = [line.strip() for line in log.splitlines() if line.strip() and not line.startswith("Use the -")]
-            return {"ran": False, "refused": True, "reason": "HermiT did not reason over the file: " + " ".join(lines[-3:])[:600]}
+            return {"ran": False, "refused": False, "reason": "HermiT did not reason over the file: " + " ".join(lines[-3:])[:600]}
         graph = rdflib.Graph()
         graph.parse(str(reasoned), format="turtle")
         individuals = {str(s) for s in graph.subjects(rdflib.RDF.type, rdflib.OWL.NamedIndividual)}
@@ -237,11 +240,24 @@ def compare(rulebook: dict, what: str = "the rulebook") -> dict:
 FORBIDDING = ("disjoint",)
 
 
+def _in_words(text: str, onto, rulebook: dict) -> str:
+    """A line of the OWL 2 DL profile report with each term of this rulebook said by its label, in quotes, where the report
+    prints its IRI (<https://.../ns/towns#canReach> reads "can reach"). An IRI that is no term of the rulebook stays as it is."""
+    labels = {("property", p["PropertyId"]): p.get("Label") or p["PropertyId"] for p in onto.properties}
+    labels.update({("thing", t["ThingId"]): t.get("Label") or t["ThingId"] for t in rulebook["Things"]["data"]})
+
+    def say(match):
+        term = onto.term_of_iri.get(match.group(1))
+        return f'"{labels[term]}"' if term in labels else match.group(0)
+    return re.sub(r"<([^<>\s]+)>", say, text)
+
+
 def _read(rulebook: dict, onto) -> dict:
     """One asking of HermiT: the rulebook as OWL for the rules that are on, and its answer in the rulebook's own ids."""
     said = reason(ontology_owl.to_owl(rulebook, switched=True))
     if not said["ran"]:
-        return {"ran": False, "refused": said.get("refused") is True, "reason": said["reason"]}
+        return {"ran": False, "refused": said.get("refused") is True, "reason": said["reason"],
+                "violations": [_in_words(v, onto, rulebook) for v in said.get("violations", [])]}
     result = {"ran": True, "reasoner": said["reasoner"], "consistent": said["consistent"]}
     if not said["consistent"]:
         return {**result, "facts": None, "outside": 0}        # everything follows from a contradiction: there is no list

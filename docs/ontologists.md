@@ -95,7 +95,8 @@ nothing of this project, and what it entails is held against what the rulebook c
 
 - **In the app**: **Ask HermiT**, on the header of every page, opens the HermiT validator
   ([The tour](tour.md#the-hermit-validator)): the world as it stands from one thing's point of view, each of that
-  thing's conclusions marked as entailed by HermiT, or, where OWL cannot say it, as the same cell on every engine.
+  thing's conclusions marked as entailed by HermiT, or, where the file HermiT reads does not state it (a value a
+  formula works out, a class a definition works out), as the same cell on every engine.
   It holds HermiT against what the pages show, the world's tables, which also conclude for the kinds of fact a
   world brings.
 - **In the tests**: [`testing/app/owl-reasoner.test.mjs`](../testing/app/owl-reasoner.test.mjs) walks random worlds: facts

@@ -24,7 +24,11 @@ const shapeOf = (p) => ({ 'xsd:boolean': 'yes-no', 'xsd:integer': 'number', 'xsd
 export function pointOfView(view, id, { questions = [] } = {}) {
   const T = (key, values = {}) => { if (view.texts[key] == null) throw new Error(`The rulebook has no world text "${key}"`); return fill(view.texts[key], values); };
   const me = view.individuals.find((i) => i.id === id);
-  if (!me) throw new Error(T('validator-no-such-thing', { id }));
+  if (!me) {
+    // (a class or a kind of fact picked on the page around is said as what it is: the validator shows the world from one of its things)
+    const cls = view.classes.find((c) => c.id === id), kind = view.properties.find((p) => p.PropertyId === id);
+    throw new Error(cls ? T('validator-is-a-class', { name: cls.label ?? id }) : kind ? T('validator-is-a-kind', { name: kind.Label ?? id }) : T('validator-no-such-thing', { id }));
+  }
   const label = new Map([...view.individuals.map((i) => [i.id, i.label]), ...view.classes.map((c) => [c.id, c.label])]);
   const nameOf = (x) => label.get(x) ?? x;
   const property = new Map(view.properties.map((p) => [p.PropertyId, p]));
@@ -179,38 +183,69 @@ export function vouch(view, pov, reading, compared) {
   counts.verified = counts.stated + counts.hermit + counts.engines;
   counts.contradictions = pov.lines.filter((l) => l.part === 'contradiction').length;
 
-  // What there is to say, in the world's words. tone: good | note | clash (a contradiction both find) | bad (a difference, or nobody to ask).
+  // What there is to say, in the world's words. tone: good | note | clash (a contradiction both find) | warn (somebody could not be asked) | bad (a difference,
+  // or nobody to ask). A sentence that counts has a form for one (its key with -one): "the one conclusion", never "the 1 conclusions".
   const says = [];
+  const N = (key, n, values = {}) => T(n === 1 ? `${key}-one` : key, { count: n, ...values });
   const contradictions = pov.lines.filter((l) => l.part === 'contradiction');
-  const hermitLines = counts.hermit;
+  // (the conclusions HermiT vouches for: the contradiction itself is HermiT's first answer, never one of the list it gives when asked again)
+  const conclusions = pov.lines.filter((l) => l.vouch.by === 'hermit' && l.part !== 'contradiction').length;
+  // HermiT was heard when it answered at all: a list, a list without the axioms that only forbid, or "inconsistent". Refused and unreachable are not answers.
+  const heard = asked || list !== null;
   const without = () => (reading.aside?.rules ?? []).map((r) => view.rules.find((x) => x.RuleId === r)?.Label ?? r).join(', ');
-  if (reading.failed) says.push({ tone: 'bad', about: 'hermit', text: T('validator-say-unavailable', { reason: reading.failed }) });
+  const whyNot = (r) => (r.violations?.length ? r.violations.join('; ') : r.reason);
+  const again = () => (conclusions ? N('validator-say-aside', conclusions, { rules: without(), name }) : T('validator-say-aside-nothing', { rules: without(), name }));
+  if (reading.failed) says.push({ tone: 'warn', about: 'hermit', text: T('validator-say-unavailable', { reason: reading.failed }) });
   else if (!reading.ran) {
-    says.push({ tone: 'note', about: 'hermit', text: T('validator-say-unavailable', { reason: reading.reason }) });
-    if (aside) says.push({ tone: 'good', about: 'hermit', text: T('validator-say-aside', { rules: without(), count: hermitLines, name }) });
-    else if (reading.aside && !reading.aside.ran) says.push({ tone: 'note', about: 'hermit', text: T('validator-say-aside-refused', { rules: without(), reason: reading.aside.reason }) });
+    // (refused: the file is outside OWL 2 DL, which is the world's own doing and is said as that; anything else is HermiT not reached)
+    says.push({ tone: heard ? 'note' : 'warn', about: 'hermit', text: T(reading.refused ? 'validator-say-refused' : 'validator-say-unavailable', { reason: whyNot(reading) }) });
+    if (aside) says.push({ tone: 'good', about: 'hermit', text: again() });
+    else if (reading.aside && !reading.aside.ran) says.push({ tone: 'warn', about: 'hermit', text: T('validator-say-aside-refused', { rules: without(), reason: whyNot(reading.aside) }) });
   } else if (!reading.consistent) {
     says.push({ tone: view.totals.IsConsistent === true ? 'bad' : 'clash', about: 'hermit', text: T(view.totals.IsConsistent === true ? 'validator-say-inconsistent-only-hermit' : contradictions.length ? 'validator-say-inconsistent-here' : 'validator-say-inconsistent-elsewhere', { name }) });
-    if (aside) says.push({ tone: 'good', about: 'hermit', text: T('validator-say-aside', { rules: without(), count: hermitLines, name }) });
+    if (aside) says.push({ tone: 'good', about: 'hermit', text: again() });
   } else {
     if (view.totals.IsConsistent !== true) says.push({ tone: 'bad', about: 'hermit', text: T('validator-say-consistent-only-hermit') });
     says.push(counts.difference && all.some((l) => l.vouch.by === 'difference' && l.vouch.hermit !== null && l.vouch.engines !== false)
       ? { tone: 'bad', about: 'hermit', text: T('validator-say-hermit-differs', { name }) }
-      : { tone: 'good', about: 'hermit', text: T(hermitLines ? 'validator-say-hermit-agrees' : 'validator-say-hermit-nothing', { count: hermitLines, name }) });
+      : { tone: 'good', about: 'hermit', text: conclusions ? N('validator-say-hermit-agrees', conclusions, { name }) : T('validator-say-hermit-nothing', { name }) });
   }
-  if (counts.hermitOnly) says.push({ tone: 'note', about: 'self', text: T('validator-say-self', { count: counts.hermitOnly, name }) });
-  if (compared.failed) says.push({ tone: 'note', about: 'engines', text: T('validator-say-engines-unavailable', { reason: compared.failed }) });
+  if (counts.hermitOnly) says.push({ tone: 'note', about: 'self', text: N('validator-say-self', counts.hermitOnly, { name }) });
+  if (compared.failed) says.push({ tone: 'warn', about: 'engines', text: T('validator-say-engines-unavailable', { reason: compared.failed }) });
   else {
     const who = compared.engines.map((e) => e.label).join(', ');
     const off = all.filter((l) => l.vouch.engines === false).length;
-    says.push(off ? { tone: 'bad', about: 'engines', text: T('validator-say-engines-differ', { engines: who, count: off, name }) }
-      : { tone: 'good', about: 'engines', text: T('validator-say-engines-agree', { engines: who, cells, name, all: compared.cells }) });
+    if (off) says.push({ tone: 'bad', about: 'engines', text: T('validator-say-engines-differ', { engines: who, count: off, name }) });
+    else {
+      // What the engines agree on here is said in lines, the unit of the headline: a line the engines work out has a cell, a value somebody typed has none.
+      // The whole world is claimed only when the whole world agreed: a cell that differs somewhere else is said, with how many.
+      const elsewhere = compared.differingCount + compared.missingRowCount;
+      const mine = cells === 0 ? T('validator-say-engines-none', { engines: who, name })
+        : cells === pov.lines.length ? T('validator-say-engines-agree', { engines: who, name })
+        : T('validator-say-engines-agree-some', { engines: who, name, cells, lines: pov.lines.length });
+      const rest = elsewhere ? T('validator-say-engines-elsewhere', { count: elsewhere, all: compared.cells }) : T('validator-say-engines-whole', { all: compared.cells });
+      const left = compared.skipped?.length ? ` ${T('validator-say-engines-skipped', { engines: compared.skipped.map((e) => e.label).join(', ') })}` : '';
+      says.push({ tone: elsewhere ? 'note' : 'good', about: 'engines', text: `${mine} ${rest}${left}` });
+    }
   }
-  if (counts.nobody) says.push({ tone: 'bad', about: 'nobody', text: T('validator-say-nobody', { count: counts.nobody }) });
+  if (counts.nobody) says.push({ tone: 'bad', about: 'nobody', text: N('validator-say-nobody', counts.nobody) });
+
+  // What the seal says, decided here and only drawn by the page:
+  //   empty: nothing is said about the thing, so nothing was checked (never a green seal over nothing);
+  //   bad: a difference, or a line nobody else could be asked about;  clash: a contradiction the thing is part of;
+  //   partial: every line is vouched for, by the engines alone, because HermiT gave no answer (unreachable, or it refused the file both times);
+  //   good: every line is vouched for and HermiT was heard.
+  const state = counts.lines === 0 ? 'empty'
+    : counts.verified !== counts.lines || says.some((s) => s.tone === 'bad') ? 'bad'
+    : contradictions.length ? 'clash'
+    : !heard ? 'partial' : 'good';
+  const headline = state === 'empty' ? T('validator-headline-none', { name })
+    : counts.verified !== counts.lines ? T('validator-headline-short', { verified: counts.verified, lines: counts.lines, name })
+    : state === 'partial' ? N('validator-headline-engines-only', counts.lines, { verified: counts.verified, lines: counts.lines, name })
+    : N('validator-headline', counts.lines, { verified: counts.verified, lines: counts.lines, name });
 
   return {
-    reasonerOnly, counts, says,
-    headline: T(counts.verified === counts.lines ? 'validator-headline' : 'validator-headline-short', { verified: counts.verified, lines: counts.lines, name }),
+    reasonerOnly, counts, says, state, headline,
     hermit: reading.failed ? { asked: false, reason: reading.failed } : { asked: true, ran: reading.ran, refused: reading.refused === true, reason: reading.reason ?? null, consistent: reading.ran ? reading.consistent : null,
       reasoner: reading.reasoner ?? reading.aside?.reasoner ?? null, aside: aside ? reading.aside.rules : null, facts: list ? list.facts.length : null, ms: reading.ms ?? null },
     engines: compared.failed ? { compared: false, reason: compared.failed } : { compared: true, engines: compared.engines, skipped: compared.skipped, cells: compared.cells, differing: compared.differingCount, missingRows: compared.missingRowCount, ms: compared.elapsedMs, at: compared.at ?? null },
@@ -249,6 +284,9 @@ export function createValidator({ ws, owl, tablesEngine, worldNow, engineOf }) {
         if (!check) return { ...base, audit: null };
         const version = view.rowsAt;
         if (fresh && asked === 1) { kept.reading = null; kept.compared = null; }
+        // (a world whose clock runs works its values out anew at every look: the engines are held against each other at each check, so what a line
+        // wears was compared within the moment, never when the rows last moved. HermiT reads no clock: its reading stands while the rows stand.)
+        if (view.clock?.running === true) kept.compared = null;
         const [reading, compared] = await Promise.all([
           once('reading', version, () => owl.reading(engine)).catch(failed),
           once('compared', version, () => tablesEngine.compare(engine, { whole: true })).catch(failed),
@@ -256,7 +294,7 @@ export function createValidator({ ws, owl, tablesEngine, worldNow, engineOf }) {
         // (the rows moved while the outsiders were asked: their answers are for rows that are gone, and all of it is asked again)
         if (ws.version !== version) { if (asked >= 6) throw new Error('The world changed six times while it was being checked: ask again in a moment'); continue; }
         const audit = vouch(view, pov, reading, compared);
-        return { ...base, lines: pov.lines, blanks: pov.blanks, reasonerOnly: audit.reasonerOnly, audit: { headline: audit.headline, counts: audit.counts, says: audit.says, hermit: audit.hermit, engines: audit.engines } };
+        return { ...base, lines: pov.lines, blanks: pov.blanks, reasonerOnly: audit.reasonerOnly, audit: { headline: audit.headline, state: audit.state, counts: audit.counts, says: audit.says, hermit: audit.hermit, engines: audit.engines } };
       }
     },
 

@@ -562,7 +562,10 @@ export function createEngines({ ws, projectDir, databaseUrl, engineRows = () => 
     // Every available engine's answers for the live rows, compared by the
     // conformance harness's own rule (orchestration/live_substrates.py compare).
     // whole: every differing cell and every missing row, for whoever reads the answer cell by cell (the validator); a page's message shows the first of them.
-    async compare({ whole = false } = {}) {
+    // at: the instant the comparison is for, when the rows' holder pins one (a world whose clock runs: tables-engine.mjs). Each engine reads the pinned
+    // instant as it starts (ws.now), so it is set right before each is asked: a look at the world made meanwhile pins an instant of its own, and without
+    // this the engines asked after it answered for another second than the ones asked before (cells that read the clock "differed", 2026-12-24).
+    async compare({ whole = false, at = undefined } = {}) {
       const started = Date.now();
       const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'worlds-compare-'));
       try {
@@ -573,7 +576,9 @@ export function createEngines({ ws, projectDir, databaseUrl, engineRows = () => 
           const status = await engine.status();
           if (!status.ok) { skipped.push({ id: row.EngineId, label: row.Label, reason: status.reason }); continue; }
           const file = path.join(dir, `${row.EngineId}.json`);
-          fs.writeFileSync(file, JSON.stringify(await engine.answers()));
+          if (at !== undefined) ws.now = at;
+          const answering = engine.answers();          // (asked in the same breath as the instant is set: the engine reads it before it first waits)
+          fs.writeFileSync(file, JSON.stringify(await answering));
           // The engine's own time to compute these rows. answers() is often a cache read
           // (the page already computed them), so timing the call here would show that read.
           used.push({ id: row.EngineId, label: row.Label, ms: engine.lastMs });

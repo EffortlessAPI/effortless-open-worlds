@@ -66,11 +66,15 @@ its own (the **+** of the row of views: HermiT validator).
 - **The thing is in the middle**, with what it is, what is on record about it, what is worked out, and what is not
   known. Everything it is linked to stands round it as a door, with the lines between the two. A stated line is solid
   and a concluded one dashed. Click a door and that thing becomes the middle; the trail at the top is the way back.
-- **Every line wears a mark for who vouches for it**, and the header counts them ("13 of 13 from Ella's point of
-  view"): on record (somebody stated it); HermiT agrees (the outside reasoner entails it from the world's OWL); the
-  engines agree (a value worked out by a formula, or a class defined over the closed world, which OWL cannot say:
-  Postgres, TypeScript and the OWL rules give the same cell). The small **i** after a line opens its rule and the
-  values it came from, down to what was stated.
+- **Every line wears a mark for who vouches for it**, and the header counts them ("13 of 13 lines about Ella are
+  vouched for"): on record (somebody stated it); HermiT agrees (the outside reasoner reaches it too, from the world
+  read as OWL 2 DL); by the engines alone (a value worked out by a formula, or a class worked out by a definition,
+  which the file HermiT reads does not state: Postgres, TypeScript and the OWL rules give the same cell). The small
+  **i** after a line opens its rule and the values it came from, down to what was stated.
+- **The seal says what was checked.** Green: every line is vouched for and HermiT answered. Amber: every line is
+  vouched for by the engines alone, because HermiT gave no answer (it could not be reached, or the world is outside
+  OWL 2 DL even without the axioms that only forbid). Red: a contradiction, a difference, or a line nobody else
+  could be asked about. Grey: nothing is said about the thing, so nothing was checked.
 - **What HermiT holds and the world does not** (a link from a thing to itself) is listed as that, with the world's
   own decision beside it. A difference would be red.
 - **A contradiction** is red, in the middle and on the door of the other thing in it. HermiT reads such a world as
@@ -80,8 +84,9 @@ its own (the **+** of the row of views: HermiT validator).
   it stands, and the pencil opens the thing's card. Each change is followed by the same check.
 - **The engine is a switch at its top**: the point of view is worked out again on the engine picked.
 
-Only the lines of the thing in the middle are checked, and the header says how many cells that is. HermiT is asked
-about the whole world once for a state of its rows (about a second), so a walk to the next thing costs nothing.
+Only the lines of the thing in the middle are checked, and the header says how many lines that is. HermiT is asked
+about the whole world once for a state of its rows (about a second), so a walk to the next thing costs nothing. In a
+world whose clock runs the engines are held against each other again at each check, all at one instant.
 [`testing/app/validator-answer.test.mjs`](../testing/app/validator-answer.test.mjs) holds what it answers on each
 engine, and [`validator-page.test.mjs`](../testing/app/validator-page.test.mjs) the page.
 
