@@ -83,6 +83,8 @@
   const pageOf = (v) => {
     const u = new URL(v.page, location.origin);
     if (v.hosting === 'external') u.searchParams.set('platform', location.origin); else if (backend) u.searchParams.set('backend', backend);
+    // (the thing a view is to open on, when the address names one: the validator's "Open it as a view" comes here from its window, on the thing it had in the middle)
+    if (v.hosting !== 'external' && q.get('thing')) u.searchParams.set('thing', q.get('thing'));
     return v.hosting === 'external' ? u.href : u.pathname + u.search;
   };
   const shown = !!view?.canShow;
