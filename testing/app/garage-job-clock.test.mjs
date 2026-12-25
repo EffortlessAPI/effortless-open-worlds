@@ -182,24 +182,40 @@ test('the Garage draws the job: a red ring counting how late, still while the cl
   } finally { await page.close(); app.stop(); }
 });
 
-test('a step that took longer than its estimate updates the expected times of the steps after it, on every engine: source parts took 80 minutes of 5, so repairs are expected from 12:20, the bill from 12:55, the car ready at one, 75 minutes behind its quote', { timeout: 15 * 60 * 1000 }, async () => {
+test('a step that runs over its estimate is late as soon as the estimate has gone by, and the steps after it with it, live; ticked, its actual time replaces the estimate, on every engine', { timeout: 15 * 60 * 1000 }, async () => {
   const port = 43476, app = await startApp({ port, env: { RULEBOOK_PATH: world() } });
+  const at = (t, id, p) => new Date(value(t, id, p)).toISOString();
   try {
+    // at noon, source parts (meant to take 5 minutes from 11:00) is 55 minutes over, and what follows it is that late too: repairs are expected from now, the bill from 12:35, the car at 12:40
     for (const engine of ['typescript', 'postgres', 'owl']) {
       const t = await ask(port, engine, 'GET', '/api/world');
-      assert.equal(String(new Date(value(t, 'PerformRepairs', 'expectedStartAt')).toISOString()), '2026-12-21T11:05:00.000Z', `${engine}: by the estimates, repairs start five minutes after the drop-off`);
-      assert.equal(String(new Date(value(t, 'AnnsCar', 'expectedReadyAt')).toISOString()), '2026-12-21T11:45:00.000Z', `${engine}: the car is expected ready at the promise`);
-      assert.equal(Number(value(t, 'AnnsCar', 'minutesBehindQuote')), 0, engine);
+      assert.equal(Number(value(t, 'SourceParts', 'runningOverMinutes')), 55, `${engine}: source parts is 55 minutes past its 5, still running`);
+      assert.equal(Number(value(t, 'PerformRepairs', 'delayMinutes')), 55, `${engine}: repairs are 55 minutes behind their plan`);
+      assert.equal(at(t, 'PerformRepairs', 'expectedStartAt'), '2026-12-21T12:00:00.000Z', `${engine}: repairs are expected from now`);
+      assert.equal(at(t, 'Pay', 'expectedStartAt'), '2026-12-21T12:35:00.000Z', engine);
+      assert.equal(at(t, 'AnnsCar', 'expectedReadyAt'), '2026-12-21T12:40:00.000Z', engine);
+      assert.equal(Number(value(t, 'AnnsCar', 'minutesBehindQuote')), 55, engine);
     }
-    await edit(port, { op: 'state', subject: 'SourceParts', property: 'finishedAt', value: '2026-12-21T12:20:00Z' }, { op: 'state', subject: 'SourceParts', property: 'isDone', value: true });
+    // twenty minutes on, with nothing ticked, it is 75 over, and everything after it has moved with the clock
+    await edit(port, { op: 'clock', at: '2026-12-21T12:20:00Z' });
+    for (const engine of ['typescript', 'postgres', 'owl']) {
+      const t = await ask(port, engine, 'GET', '/api/world');
+      assert.equal(Number(value(t, 'SourceParts', 'runningOverMinutes')), 75, `${engine}: 75 over at 12:20`);
+      assert.equal(at(t, 'AnnsCar', 'expectedReadyAt'), '2026-12-21T13:00:00.000Z', `${engine}: the car expected at one`);
+      assert.equal(Number(value(t, 'AnnsCar', 'minutesBehindQuote')), 75, engine);
+    }
+    // ticked at 12:20: it stops running, its actual time (80 minutes) replaces the estimate, and the expected times stand where the running lateness left them
+    await edit(port, { op: 'state', subject: 'SourceParts', property: 'finishedAt', value: '2026-12-21T12:20:00Z' }, { op: 'state', subject: 'SourceParts', property: 'isDone', value: true }, { op: 'unstate', subject: 'SourceParts', property: 'runningSince', value: '2026-12-21T11:00:00Z' });
+    await edit(port, { op: 'clock', at: '2026-12-21T12:30:00Z' });
     for (const engine of ['typescript', 'postgres', 'owl']) {
       const t = await ask(port, engine, 'GET', '/api/world');
       assert.equal(Number(value(t, 'SourceParts', 'actualMinutes')), 80, `${engine}: it took 80 minutes`);
       assert.equal(Number(value(t, 'SourceParts', 'overMinutes')), 75, `${engine}: 75 over its 5`);
-      assert.equal(new Date(value(t, 'PerformRepairs', 'expectedStartAt')).toISOString(), '2026-12-21T12:20:00.000Z', `${engine}: repairs are now expected from 12:20`);
-      assert.equal(new Date(value(t, 'Pay', 'expectedStartAt')).toISOString(), '2026-12-21T12:55:00.000Z', `${engine}: the bill from 12:55`);
-      assert.equal(new Date(value(t, 'AnnsCar', 'expectedReadyAt')).toISOString(), '2026-12-21T13:00:00.000Z', `${engine}: the car ready at one`);
-      assert.equal(Number(value(t, 'AnnsCar', 'minutesBehindQuote')), 75, `${engine}: 75 minutes behind its quote`);
+      assert.equal(value(t, 'SourceParts', 'runningOverMinutes'), null, `${engine}: it is no longer running: ten minutes on, nothing climbs`);
+      assert.equal(at(t, 'PerformRepairs', 'expectedStartAt'), '2026-12-21T12:20:00.000Z', `${engine}: repairs are expected from 12:20, the moment the parts were ticked`);
+      assert.equal(at(t, 'Pay', 'expectedStartAt'), '2026-12-21T12:55:00.000Z', engine);
+      assert.equal(at(t, 'AnnsCar', 'expectedReadyAt'), '2026-12-21T13:00:00.000Z', engine);
+      assert.equal(Number(value(t, 'AnnsCar', 'minutesBehindQuote')), 75, engine);
     }
   } finally { app.stop(); }
 });

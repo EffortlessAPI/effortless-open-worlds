@@ -2092,6 +2092,36 @@
       "behind=minutesBehindQuote"
     ],
     [
+      "StepSchedule",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#runningSince"
+    ],
+    [
+      "StepSchedule",
+      "binds",
+      "running=runningSince"
+    ],
+    [
+      "StepSchedule",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#runningOverMinutes"
+    ],
+    [
+      "StepSchedule",
+      "binds",
+      "lateNow=runningOverMinutes"
+    ],
+    [
+      "StepSchedule",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#delayMinutes"
+    ],
+    [
+      "StepSchedule",
+      "binds",
+      "delay=delayMinutes"
+    ],
+    [
       "Workflow",
       "implements",
       "StepSchedule"

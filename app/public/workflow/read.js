@@ -13,6 +13,7 @@ export const termsOf = (CATALOG) => {
     step: termOf('StepCard', 'step'), done: termOf('StepCard', 'done'), minutes: termOf('StepCard', 'minutes'),
     startsAt: termOf('StepSchedule', 'startsAt'), took: termOf('StepSchedule', 'took'), over: termOf('StepSchedule', 'over'), startedAt: termOf('StepSchedule', 'began'), finishedAt: termOf('StepSchedule', 'ended'),
     readyAt: termOf('StepSchedule', 'readyAt'), behind: termOf('StepSchedule', 'behind'),
+    running: termOf('StepSchedule', 'running'), lateNow: termOf('StepSchedule', 'lateNow'), delay: termOf('StepSchedule', 'delay'),
     ready: termOf('StepCard', 'ready'), waiting: termOf('StepCard', 'waiting'), open: termOf('StepCard', 'open'),
     next: termOf('FlowArrows', 'next'), before: termOf('FlowArrows', 'before'),
     needs: termOf('SkillChips', 'needs'), skill: termOf('SkillChips', 'skill'),
@@ -45,6 +46,8 @@ export function readWorld(v, CATALOG) {
   const startsAt = new Map(steps.map((s) => [s.id, valueIf(T.startsAt, s.id)]).filter(([, x]) => x != null && x !== ''));
   const took = new Map(steps.map((s) => [s.id, Number(valueIf(T.took, s.id))]).filter(([, x]) => Number.isFinite(x)));
   const over = new Map(steps.map((s) => [s.id, Number(valueIf(T.over, s.id))]).filter(([, x]) => Number.isFinite(x)));
+  const lateNow = new Map(steps.map((s) => [s.id, Number(valueIf(T.lateNow, s.id))]).filter(([, x]) => Number.isFinite(x) && x > 0));   // (a step that has run past its estimate and is not done: red, and still climbing)
+  const delay = new Map(steps.map((s) => [s.id, Number(valueIf(T.delay, s.id))]).filter(([, x]) => Number.isFinite(x) && x > 0));    // (a step the steps before it have put behind its plan)
   const jobOf = (term) => (hasTerm(v, term) ? v.values.filter((x) => x.property === term && !isStep.has(x.individual) && x.value != null && x.value !== '').at(0)?.value : undefined);
   const job = { readyAt: jobOf(T.readyAt), behind: jobOf(T.behind) == null ? undefined : Number(jobOf(T.behind)) };
   // The skills: what a step needs, and whatever else the world says is of the class of a skill.
@@ -102,5 +105,5 @@ export function readWorld(v, CATALOG) {
   for (const x of v.values) if (!BOUND.has(x.property) || !drawn.has(x.individual)) count(x.property, x.words || x.property);
   for (const m of v.isA) if (!drawn.has(m.individual)) count(`isA:${m.class}`, m.words || m.class);
 
-  return { label, steps, skills, next, before, needs, done, minutes, startsAt, took, over, job, columns, place, depth, circle, earlier, state, waitingFor, carried, kinds: [...kinds.values()] };
+  return { label, steps, skills, next, before, needs, done, minutes, startsAt, took, over, lateNow, delay, job, columns, place, depth, circle, earlier, state, waitingFor, carried, kinds: [...kinds.values()] };
 }

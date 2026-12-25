@@ -27,14 +27,18 @@ test('ticking the step that ran over writes its finish, and the Workflow says wh
   const text = (sel) => page.run(`document.querySelector(${JSON.stringify(sel)})?.textContent ?? null`);
   try {
     await page.size(1500, 900);
+    await app.api('POST', '/api/world/edit', { ops: [{ op: 'clock', at: '2026-12-21T12:00:00Z', running: false }] });
+    await page.until(`document.querySelector('[data-schedule=SourceParts]') && /past its estimate|over its estimate/.test(document.querySelector('[data-schedule=SourceParts]')?.textContent ?? '')`, 'source parts running over its estimate, in red');
+    assert.match(await text('[data-schedule=SourceParts]'), /running 55 min over its estimate/);
+    assert.match(await text('[data-schedule=PerformRepairs]'), /expected to start at 12:00 PM \(55 min behind its plan\)/, 'repairs are expected from now, 55 behind');
+    assert.match(await text('[data-schedule=Pay]'), /12:35 PM/);
+    assert.match(await text('#progress-job'), /still running/);
     await app.api('POST', '/api/world/edit', { ops: [{ op: 'clock', at: '2026-12-21T12:20:00Z', running: false }] });
-    await page.until(`document.querySelector('.step[data-step=PerformRepairs]') && document.querySelector('[data-schedule=PerformRepairs]')`, 'the steps, with the times they are expected to start');
-    assert.match(await text('[data-schedule=PerformRepairs]'), /expected to start at 11:05 AM/, 'by the estimates, repairs start at 11:05');
-    assert.match(await text('[data-schedule=Pay]'), /11:40 AM/);
     await page.run(`document.querySelector('[data-tick=SourceParts]').click(); true`);
     await page.until(`document.querySelector('.step[data-step=SourceParts]')?.dataset.state === 'done'`, 'source parts ticked');
-    await page.until(`/12:20 PM/.test(document.querySelector('[data-schedule=PerformRepairs]')?.textContent ?? '')`, 'repairs now expected from 12:20');
+    await page.until(`/took 80 min/.test(document.querySelector('[data-schedule=SourceParts]')?.textContent ?? '')`, 'what it took');
     assert.match(await text('[data-schedule=SourceParts]'), /took 80 min, 75 over its estimate/);
+    assert.match(await text('[data-schedule=PerformRepairs]'), /12:20 PM/);
     assert.match(await text('[data-schedule=Pay]'), /12:55 PM/);
     assert.match(await text('#progress-job'), /ready around 1:00 PM, 75 minutes behind its quote/);
     // the tick is a fact: the step says when it was finished (the world's clock), and the next step when it started

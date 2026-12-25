@@ -102,12 +102,11 @@ function drawProgress() {
   $('progress-minutes').hidden = !W.minutes.size;
   $('progress-minutes').textContent = W.minutes.size ? words('workflow-minutes', { left, total }) : '';
   // what the world concludes of the job's time (the formulas of the world; the page words them): when it is now expected to be ready, and how far behind its quote
-  const late = [...W.over].filter(([, m]) => m > 0).map(([id, m]) => ({ id, m })), j = W.job;
-  $('progress-job').hidden = !(j.readyAt != null && late.length);
-  $('progress-job').textContent = j.readyAt != null && late.length
-    ? [...late.map(({ id, m }) => words('workflow-over', { step: W.label.get(id), took: W.took.get(id), planned: W.minutes.get(id), over: m })),
-       words('workflow-job-behind', { time: clockTime(j.readyAt, { seconds: false }), behind: j.behind })].join(' ')
-    : '';
+  const over = [...W.over].filter(([, m]) => m > 0).map(([id, m]) => words('workflow-over', { step: W.label.get(id), took: W.took.get(id), planned: W.minutes.get(id), over: m })),
+    running = [...W.lateNow].map(([id, m]) => words('workflow-running-note', { step: W.label.get(id), late: m, planned: W.minutes.get(id) })), j = W.job;
+  const say = j.readyAt != null && j.behind > 0 ? [...over, ...running, words('workflow-job-behind', { time: clockTime(j.readyAt, { seconds: false }), behind: j.behind })] : [];
+  $('progress-job').hidden = !say.length;
+  $('progress-job').textContent = say.join(' ');
 }
 
 function stepHtml(s) {
@@ -123,8 +122,10 @@ function stepHtml(s) {
   const tick = words(st === 'done' ? 'workflow-mark-undone' : 'workflow-mark-done', { step: name });
   const min = W.minutes.get(s.id);
   // when a step is done: what it actually took and how far over its estimate; until then, when the steps before it have it expected to start
+  const late = W.lateNow.get(s.id), behind = W.delay.get(s.id);
   const sched = st === 'done' ? (W.took.has(s.id) && W.over.get(s.id) > 0 ? words('workflow-took', { took: W.took.get(s.id), over: W.over.get(s.id) }) : '')
-    : W.startsAt.has(s.id) ? words('workflow-expected-start', { time: clockTime(W.startsAt.get(s.id), { seconds: false }) }) : '';
+    : late ? words('workflow-running-over', { late })
+    : W.startsAt.has(s.id) ? words('workflow-expected-start', { time: clockTime(W.startsAt.get(s.id), { seconds: false }) }) + (behind ? ' ' + words('workflow-behind-plan', { behind }) : '') : '';
   return `<article class="step ${st}" data-step="${esc(s.id)}" data-state="${st}" tabindex="0" aria-label="${esc(status ? `${name}: ${status}` : name)}" title="${esc(words('workflow-open-card', { step: name }))}">
     ${linking() ? `<button type="button" class="handle" data-handle="${esc(s.id)}" title="${esc(words('workflow-handle', { step: name, link: linkWords() }))}" aria-label="${esc(words('workflow-handle', { step: name, link: linkWords() }))}"></button>` : ''}
     <span class="tag before">${esc(words('workflow-before'))}</span><span class="tag after">${esc(words('workflow-after'))}</span>
@@ -137,7 +138,7 @@ function stepHtml(s) {
     </div>
     <p class="status" title="${esc(st === 'ready' ? words('workflow-ready-hint') : status)}"><i></i>${esc(status)}</p>
     ${chips ? `<div class="chips">${chips}</div>` : ''}
-    ${sched ? `<p class="schedule${st === 'done' && W.over.get(s.id) > 0 ? ' over' : ''}" data-schedule="${esc(s.id)}">${esc(sched)}</p>` : ''}
+    ${sched ? `<p class="schedule${(st === 'done' && W.over.get(s.id) > 0) || late || behind ? ' over' : ''}" data-schedule="${esc(s.id)}">${esc(sched)}</p>` : ''}
     ${min != null ? `<span class="minutes">${esc(words('workflow-minutes-chip', { minutes: min }))}</span>` : ''}
   </article>`;
 }
@@ -432,6 +433,8 @@ async function tick(id) {
       const now = (await (await fetch('/api/world', { headers: headers() })).json()).clock?.now;
       if (now && hasTerm(view, T.finishedAt)) ops.push({ op: 'state', subject: id, property: T.finishedAt, value: now });
       if (now && hasTerm(view, T.startedAt)) for (const n of after) if (!stated(T.startedAt, n)) ops.push({ op: 'state', subject: n, property: T.startedAt, value: now });
+      if (hasTerm(view, T.running) && stated(T.running, id)) ops.push({ op: 'unstate', subject: id, property: T.running, value: stated(T.running, id) });   // (it is no longer running: its lateness stops climbing)
+      if (now && hasTerm(view, T.running)) for (const n of after) if (!stated(T.running, n)) ops.push({ op: 'state', subject: n, property: T.running, value: now });
     } else if (hasTerm(view, T.finishedAt) && stated(T.finishedAt, id)) ops.push({ op: 'unstate', subject: id, property: T.finishedAt, value: stated(T.finishedAt, id) });
     await call(ops);
     writing -= 1;
