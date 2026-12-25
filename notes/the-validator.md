@@ -5,6 +5,19 @@
 > 1st person experience ... it would be verifying N cells from a specific entity's perspective - and nothing else. And this is another
 > place where switching the engine would be an appropriate top level control"). Later paragraphs say what was built and what changed.
 
+## Where it stands (kept current; 2026-12-24)
+
+Built and committed: the server's answer (`app/lib/validator.mjs`, `app/routes/validator.mjs`, `owl_reasoner.py` `reading` and `ask --about`,
+`owl.reading`), the page (`app/public/validator/`), the catalog rows, the words, the header's Ask HermiT as a window (`askReasoner` in
+`admin-shared.js`), the docs, and the three tests (`validator-answer`, `validator-page`, `hermit-anywhere`).
+
+Next, in this order: each test green on this machine and recorded (`node testing/run-all.mjs --unrecorded --record`); the quick suite
+(`--under 30`); the pictures at 1920 by 1080 looked at (Ella; Ella with the wrong marriage; Mara and Hill Farm of the Kitchen; Odile; Ashford;
+Millbrook on day one with the rules on; Clara; the window over the Kitchen), and what reads badly put right; "Measured" below filled in.
+
+Not done, and known: HermiT could vouch for a class whose definition OWL can say (Big school) and today the engines do; a door is not
+dragged onto another to state a link (the State a fact popup does it); `POST /api/owl/check` still answers as before for a small world.
+
 ## What it is
 
 A visualizer of the catalog (`Validator`, page `/validator/`, every type of world, the world's graph not beside it: it is a walk of that
