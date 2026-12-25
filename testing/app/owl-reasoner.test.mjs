@@ -13,11 +13,14 @@
 //    hold it against, and the step is counted as refused by HermiT.
 //  - The rules concluded more than the rounds reach. The rulebook says so itself (Graphs.IsComplete), and every fact
 //    HermiT has beyond it must be one the rulebook marks as pending.
-//  - HermiT concludes a link from a thing to itself, which her page's reasoner never does, and then further facts from
-//    it. The test states those self links in the rulebook (a stated one is read by the rules here too) and asks
-//    again, until HermiT concludes no new one: the two must then agree exactly. So the only difference there ever is
-//    is that one rule of her reasoner, and it is shown to be the only one. (The walk goes on from there, with those
-//    links stated: one more world.)
+//  - HermiT concludes a link from a thing to itself, which her page's reasoner never does, and may conclude further facts
+//    from it. Ask HermiT itself then states those self links on a scratch copy of the rows, has the engine compute it and
+//    asks HermiT again, until HermiT concludes no new one (owl_reasoner.settle, the one implementation: this test does
+//    not restate anything for the comparison). The two must then agree; nothing is filed as "may follow". The walk then
+//    states those links in the world too, as a reader could, and checks that world as well (a stated self link is read
+//    by the rules here too).
+// This shows the two agree on every state the walk reaches, with the differences above named; it does not show there is no
+// other difference in states it never reaches (docs/ontologists.md, "Where it differs from OWL").
 //
 // HermiT runs through ROBOT in Docker. Where that is not there the test is skipped with the reason, never passed.
 //
@@ -110,47 +113,49 @@ async function walk(app, engine, seed, tally, steps) {
     }
     if (!action) continue;
     log.push(action);
-    const where = `${engine}, seed ${seed}, after: ${log.slice(-10).join(' > ')}`;
     let r = await check();
     tally.worlds++;
-    if (!r.ran) {
-      assert.match(r.reason, NOT_DL, `HermiT could not be asked, and not because the file is outside OWL 2 DL: ${r.reason}\n${where}`);
-      tally.refusedByHermit++;
-      continue;
-    }
-    assert.ok(r.agree, `HermiT and the rulebook differ.\nonly HermiT: ${JSON.stringify(r.onlyReasoner)}\nonly here: ${JSON.stringify(r.onlyHere)}\nconsistent: HermiT ${r.consistent}, here ${r.here.consistent}\n${where}`);
-    if (!r.consistent) { tally.contradictions++; continue; }
-    if (r.pending.length) {
-      tally.moreToConclude++;
-      assert.equal(r.here.complete, false, `a fact is pending and the rulebook calls itself complete\n${where}`);
-    } else if (!r.selfLinks.length) {
-      assert.equal(r.here.complete, true, `HermiT has nothing more, and the rulebook says something is pending\n${where}`);
-    }
-    if (r.exact) { tally.sameFacts++; tally.facts += r.facts; continue; }
-    if (!r.selfLinks.length) continue;
-    // HermiT concluded links from a thing to itself. State them here, as a reader could, and ask again: with the same
-    // self links on both sides the two must agree exactly.
-    tally.selfLinks++;
-    const stated = [];
-    for (let round = 0; r.ran && r.consistent && r.selfLinks.length; round++) {
-      assert.ok(round < 12, `stating HermiT's self links never settled\n${where}`);
+    for (let more = 0; ; more++) {
+      const where = `${engine}, seed ${seed}, after: ${log.slice(-10).join(' > ')}`;
+      if (!r.ran) {
+        assert.match(r.reason, NOT_DL, `HermiT could not be asked, and not because the file is outside OWL 2 DL: ${r.reason}\n${where}`);
+        tally.refusedByHermit++;
+        break;
+      }
+      // HermiT's self links, when it concludes any, were stated on a scratch copy and HermiT asked again: by Ask HermiT itself
+      // (owl_reasoner.settle), and r is the comparison after that. Nothing is filed as "may follow from a self link".
+      assert.ok(r.agree, `HermiT and the rulebook differ${r.statedSelfLinks.length ? `, with HermiT's self links stated (${r.statedSelfLinks.map((f) => f.join(' ')).join(', ')})` : ''}.\nonly HermiT: ${JSON.stringify(r.onlyReasoner)}\nonly here: ${JSON.stringify(r.onlyHere)}\nconsistent: HermiT ${r.consistent}, here ${r.here.consistent}\n${where}`);
+      assert.equal(r.afterSelfLinks, undefined, `the answer files facts as following from a self link\n${where}`);
+      if (!r.consistent) { tally.contradictions++; break; }
+      if (r.selfLinks.length) {
+        assert.ok(r.askings >= 2 && r.statedSelfLinks.length >= r.selfLinks.length, `HermiT concluded self links and was not asked again with them stated\n${where}`);
+      } else assert.deepEqual([r.askings, r.statedSelfLinks], [1, []], where);
+      if (r.pending.length) {
+        tally.moreToConclude++;
+        assert.equal(r.here.complete, false, `a fact is pending and the rulebook calls itself complete\n${where}`);
+      } else {
+        assert.equal(r.here.complete, true, `HermiT has nothing more, and the rulebook says something is pending\n${where}`);
+      }
+      if (r.exact && !r.statedSelfLinks.length) { tally.sameFacts++; tally.facts += r.facts; }
+      if (r.statedSelfLinks.length) {
+        tally.selfLinks++;
+        if (r.exact) { tally.sameFactsOnceSelfLinksStated++; tally.facts += r.facts; }
+        if (r.followedOnceStated.length) tally.factsThatFollowedOnceStated += r.followedOnceStated.length;
+      }
+      // The walk goes on in a world where a reader stated those self links (a stated one is read by the rules here too): one more world, checked as
+      // every other is. Only HermiT's first asking's links are stated; a later asking may name more, which the next check states on its copy.
+      if (!r.selfLinks.length || more > 0) break;
       for (const [s, p, o] of r.selfLinks) {
         const id = `${s}|${p}|${o}`;
-        assert.ok(!stated.includes(id), `${id} was stated and HermiT still lists it as only its own\n${where}`);
-        stated.push(id);
         const all = await rows('Statements');
         const seq = Math.max(...all.map((x) => x.ActivationSeq)) + 1, sort = Math.max(...all.map((x) => x.SortOrder)) + 1;
         if (all.some((x) => x.StatementId === id)) await api('PATCH', `/api/world-admin/tables/Statements/rows/${encodeURIComponent(id)}`, { IsStated: true, ActivationSeq: seq });
         else await api('POST', '/api/world-admin/tables/Statements/rows', { StatementId: id, Graph: all[0].Graph, Subject: s, Property: p, ObjectThing: o, ObjectValue: null, IsListed: false, IsBuiltIn: false, IsDetail: false, IsStated: true, ActivationSeq: seq, SortOrder: sort });
       }
+      log.push(`state the self links HermiT concluded (${r.selfLinks.map((f) => f.join('|')).join(', ')})`);
       r = await check();
+      tally.worlds++;
     }
-    log.push(`state the self links HermiT concluded (${stated.join(', ')})`);
-    const then = `${engine}, seed ${seed}, after: ${log.slice(-10).join(' > ')}`;
-    if (!r.ran) { assert.match(r.reason, NOT_DL, then); tally.refusedByHermit++; continue; }
-    assert.ok(r.agree && !r.afterSelfLinks.length && !r.onlyReasoner.length && !r.onlyHere.length,
-      `with HermiT's self links stated the two still differ.\nonly HermiT: ${JSON.stringify([...r.onlyReasoner, ...r.afterSelfLinks])}\nonly here: ${JSON.stringify(r.onlyHere)}\n${then}`);
-    if (r.consistent && !r.pending.length) { tally.sameFactsOnceSelfLinksStated++; tally.facts += r.facts; }
   }
 }
 
@@ -238,9 +243,10 @@ test('a symmetric and transitive property: HermiT links each thing to itself, th
     await api('POST', '/api/rules/symmetric/switch', { on: true });
     await api('POST', '/api/rules/transitive/switch', { on: true });
     const r = await api('POST', '/api/owl/check');
-    assert.deepEqual([r.agree, r.exact], [true, false]);
     assert.deepEqual(r.selfLinks, [['Dax', 'isFriendOf', 'Dax'], ['Donny', 'isFriendOf', 'Donny']]);
-    assert.deepEqual([r.onlyHere, r.onlyReasoner, r.afterSelfLinks, r.pending], [[], [], [], []]);
+    // (asked again with those two stated on a scratch copy: the same facts, exactly; testing/app/owl-self-links.test.mjs on every engine)
+    assert.deepEqual([r.askings, r.statedSelfLinks, r.agree, r.exact], [2, r.selfLinks, true, true]);
+    assert.deepEqual([r.onlyHere, r.onlyReasoner, r.followedOnceStated, r.pending], [[], [], [], []]);
     assert.match(r.message, /HermiT also concludes 2 links from a thing to itself \(Dax isFriendOf Dax; Donny isFriendOf Donny\)/);
   } finally { app.stop(); }
 });
@@ -294,9 +300,10 @@ for (const engine of ['typescript', 'postgres', 'owl']) {
   test(`${engine}: HermiT entails what the rulebook concludes, over ${walks} random walk${walks > 1 ? 's' : ''}`, { skip }, async () => {
     // worlds: states compared. sameFacts: HermiT and the rulebook hold exactly the same facts (facts: how many, in all).
     // moreToConclude: the rulebook said its rounds were not enough, and HermiT's extra facts were the ones it named.
-    // selfLinks: HermiT concluded links from a thing to itself; sameFactsOnceSelfLinksStated: of those, the worlds that
-    // then agreed exactly (the rest also had more to conclude, or became a contradiction).
-    const tally = { worlds: 0, sameFacts: 0, facts: 0, moreToConclude: 0, selfLinks: 0, sameFactsOnceSelfLinksStated: 0, contradictions: 0, refusedByHermit: 0 };
+    // selfLinks: HermiT concluded links from a thing to itself, and was asked again with them stated; sameFactsOnceSelfLinksStated: of those,
+    // the worlds that then agreed exactly (the rest also had more to conclude); factsThatFollowedOnceStated: facts only HermiT held at its first
+    // asking that held here once the self links were stated (each one checked, none assumed).
+    const tally = { worlds: 0, sameFacts: 0, facts: 0, moreToConclude: 0, selfLinks: 0, sameFactsOnceSelfLinksStated: 0, factsThatFollowedOnceStated: 0, contradictions: 0, refusedByHermit: 0 };
     for (let w = 0; w < walks; w++) {
       const app = await startApp({ engine, port: PORT });
       try { await herOpening(app.api); await walk(app, engine, SEED + w * 1000 + (engine === 'typescript' ? 0 : 17), tally, steps); } finally { app.stop(); }

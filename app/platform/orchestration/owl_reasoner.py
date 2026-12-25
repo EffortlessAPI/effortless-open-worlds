@@ -24,19 +24,25 @@ an engine: nothing it says goes into the rulebook.
 Two things are not a disagreement, and both are counted in the result, never dropped in silence:
 
 * A link from a thing to itself. The South Park model's reasoner (her page's own) refuses to conclude one;
-  OWL concludes it, and whatever follows from it. Such links are listed under ``selfLinks``. When HermiT has
-  concluded one, a further fact only HermiT has may follow from it, and is listed under ``afterSelfLinks``:
-  this module applies no rule, so it cannot say which. Whoever needs to know states those self links in the
-  rulebook and asks again (a stated self link is read by the rules here too): the two then agree exactly, or
-  the difference is real. ``testing/app/owl-reasoner.test.mjs`` in the South Park project does exactly that.
+  OWL concludes it. Such links are listed under ``selfLinks``.
 * A conclusion the rulebook's rounds did not reach. The rulebook says so itself (``Graphs.IsComplete``,
   ``Statements.PendingUnit``): a fact HermiT entails and the rulebook marks as pending is listed under ``pending``.
 
-Everything else HermiT entails and the rulebook does not, or the other way round, is a difference.
+Everything else HermiT entails and the rulebook does not, or the other way round, is a difference, self links or
+none. A fact HermiT draws FROM a self link is one: this module applies no rule, so it cannot say that a fact follows
+from one, and never files one as "may follow". ``settle`` is the one way to tell: it has the caller state HermiT's
+self links in a scratch copy of the rows (a stated self link is read by the rules here too), compute that, and asks
+HermiT again, until HermiT concludes no self link the rows do not hold. The answer is then the same facts, the same
+facts once those self links are stated (listed), or a difference with every fact listed each way. The app's Ask
+HermiT and ``testing/app/owl-reasoner.test.mjs`` in the open-worlds project both go through it.
 
 Usage:
     python3 orchestration/owl_reasoner.py reason  <file.ttl>
     python3 orchestration/owl_reasoner.py compare <ontology.json>      (a built rulebook: its computed values are read)
+    python3 orchestration/owl_reasoner.py settle  <ontology.json>      (compare, and with self links ask again with them stated:
+                                                                          for each restatement it prints {"restate": [[s, p, o], ...]}
+                                                                          and reads one line, the path of the rows with those links
+                                                                          stated and computed, or {"error": "..."})
     python3 orchestration/owl_reasoner.py ask     <ontology.json> [--about <thing>]   (its CompetencyQuestions, answered three ways;
                                                                           --about: only the ones a thing is the subject or object of)
     python3 orchestration/owl_reasoner.py reading <ontology.json>      (HermiT's facts in the rulebook's ids, nothing compared)
@@ -193,7 +199,7 @@ def compare(rulebook: dict, what: str = "the rulebook") -> dict:
     if not said["consistent"]:
         # Everything follows from a contradiction, so there is nothing to hold fact against fact.
         return {**result, "agree": here_consistent is False, "exact": here_consistent is False, "facts": None, "onlyHere": [],
-                "onlyReasoner": [], "pending": [], "selfLinks": [], "afterSelfLinks": []}
+                "onlyReasoner": [], "pending": [], "selfLinks": []}
 
     theirs, outside = set(), 0
     for s, p, o in said["assertions"]:
@@ -212,26 +218,92 @@ def compare(rulebook: dict, what: str = "the rulebook") -> dict:
     only_reasoner = theirs - holds
     only_here = holds - theirs
     reached_later = sorted(only_reasoner & pending)
-    further = sorted(only_reasoner - pending)
-    # With a self link among HermiT's conclusions, a further fact of its own may follow from that link.
-    after_self_links = further if self_links else []
-    differences = [] if self_links else further
+    # Every other fact only HermiT holds is a difference, self links or none: a fact that may follow from a self link is
+    # told from one that does not only by stating the links and asking again (settle). Until 2026-12-25 any self link
+    # filed every such fact as "may follow from a self link", and the two were said to agree over a real difference.
+    differences = sorted(only_reasoner - pending)
     say = lambda fact: words.get(fact) or " ".join(fact)
     return {
         **result,
         "facts": len(theirs),
         # Agreement: nothing the rulebook holds is missing from HermiT's answer, and what HermiT adds is a self link
-        # (never concluded here, by her reasoner's rule), a fact that may follow from one, or a fact the rulebook
-        # itself says is pending. `exact` is the plain case: the same facts, and no self link in play.
+        # (never concluded here, by her reasoner's rule) or a fact the rulebook itself says is pending. `exact` is the
+        # plain case: the same facts, and no self link in play.
         "agree": here_consistent and not only_here and not differences,
         "exact": here_consistent and not only_here and not only_reasoner and not self_links,
         "onlyHere": [say(f) for f in sorted(only_here)],
         "onlyReasoner": [say(f) for f in differences],
         "pending": [say(f) for f in reached_later],
         "selfLinks": [list(f) for f in self_links],
-        "afterSelfLinks": [say(f) for f in after_self_links],
         "outsideVocabularyFacts": outside,
     }
+
+
+# How many times HermiT's self links are stated and HermiT asked again before the answer is that it never settled. Each
+# restatement adds only links HermiT concluded and the rows did not hold (a self link of a broader property, of an inverse),
+# so it ends; the bound is for a caller whose restatement does not take.
+SETTLE_LIMIT = 12
+# The start of each line `settle` on the command line writes for its caller (a restatement asked for, the result).
+SETTLE_MARK = "@@owl-settle "
+
+
+def settle(rulebook: dict, restate, what: str = "the rulebook") -> dict:
+    """``compare``, and when HermiT concludes self links, the comparison after they are stated: the one implementation.
+
+    ``restate(links)`` is the caller's: handed every self link to state so far (``[[subject, property, object], ...]``),
+    it returns rows like ``rulebook`` with those links stated (in effect) and with the values the same engine computes
+    for them, from a scratch copy (nothing it does may touch the rows it was handed). HermiT is asked again about those
+    rows and the two compared; again while HermiT concludes a self link the rows do not hold. So a fact HermiT drew from
+    a self link holds here too once the link is stated, or it is a difference: nothing is filed as "may follow".
+
+    The answer is ``compare``'s, of the last asking, with:
+
+    * ``selfLinks``: the self links HermiT concluded at the first asking (as ``compare`` says them);
+    * ``statedSelfLinks``: every self link stated before the last asking (empty when HermiT was asked once);
+    * ``followedOnceStated``: the facts only HermiT held at the first asking that hold here once the links are stated;
+    * ``askings``: how many times HermiT was asked;
+    * ``firstAsking``: ``facts`` and ``here`` of the first asking (the rows as handed over, before anything was stated);
+    * ``agree``/``exact``: of the last asking. ``exact`` is true when the facts are the same, with the self links stated
+      if any were (``statedSelfLinks`` says so).
+
+    A restatement or a later asking that fails, or a self link HermiT still holds alone after it was stated, is never
+    agreement: ``ran`` is False with the ``reason`` for the first two, and the third is a difference.
+    """
+    first = compare(rulebook, what)
+    plain = {**first, "statedSelfLinks": [], "followedOnceStated": [], "askings": 1, "firstAsking": {"facts": first.get("facts"), "here": first["here"]}}
+    if not first["ran"] or not first["consistent"] or not first["selfLinks"]:
+        return plain
+    said_first = lambda links: "; ".join(" ".join(f) for f in links)
+    stated, last, askings = [], first, 1
+    while last["selfLinks"]:
+        again = [f for f in last["selfLinks"] if f not in stated]
+        if not again:
+            # Stated in the rows and still not held there: the engine does not hold a fact somebody stated. A difference.
+            still = [" ".join(f) for f in last["selfLinks"]]
+            last = {**last, "agree": False, "exact": False, "onlyReasoner": sorted(last["onlyReasoner"] + still)}
+            break
+        if askings > SETTLE_LIMIT:
+            return {**plain, "ran": False, "agree": False, "exact": False, "askings": askings, "statedSelfLinks": stated,
+                    "reason": f"HermiT concluded more links from a thing to itself each time those it had concluded were stated, "
+                              f"{askings} askings in all ({said_first(stated)})"}
+        stated = stated + again
+        try:
+            rows = restate([list(f) for f in stated])
+        except Exception as e:     # the restatement is the caller's engine: what it says is the answer's reason, never agreement
+            return {**plain, "ran": False, "agree": False, "exact": False, "askings": askings, "statedSelfLinks": stated,
+                    "reason": f"HermiT concluded {len(stated)} links from a thing to itself ({said_first(stated)}), and the rows with "
+                              f"them stated could not be computed: {e}"}
+        last = compare(rows, f"{what}, with HermiT's self links stated")
+        askings += 1
+        if not last["ran"]:
+            return {**plain, "ran": False, "agree": False, "exact": False, "askings": askings, "statedSelfLinks": stated,
+                    "reason": f"HermiT concluded {len(stated)} links from a thing to itself ({said_first(stated)}); asked again with "
+                              f"them stated, it gave no answer: {last['reason']}"}
+        if not last["consistent"]:
+            break
+    still_only = set(last["onlyReasoner"]) | set(last["pending"])
+    return {**last, "selfLinks": first["selfLinks"], "statedSelfLinks": stated, "askings": askings, "firstAsking": plain["firstAsking"],
+            "followedOnceStated": [f for f in first["onlyReasoner"] + first["pending"] if f not in still_only]}
 
 
 # The rules that conclude no fact: their axioms only say what cannot be (two properties, or two classes, that share nothing).
@@ -424,6 +496,21 @@ def main(argv: list) -> int:
         return 0
     if len(argv) == 2 and argv[0] == "compare":
         print(json.dumps(compare(json.loads(Path(argv[1]).read_text(encoding="utf-8")), Path(argv[1]).name), indent=2, ensure_ascii=False))
+        return 0
+    if len(argv) == 2 and argv[0] == "settle":
+        # The caller computes each restatement (it holds the engine): asked on stdout, answered on stdin, one line each. Lines
+        # of ours carry SETTLE_MARK, so whatever else is printed meanwhile (the ROBOT runner's progress) is no message.
+        def restate(links):
+            print(SETTLE_MARK + json.dumps({"restate": links}, ensure_ascii=False), flush=True)
+            line = sys.stdin.readline()
+            if not line.strip():
+                raise RuntimeError("the caller gave no rows for the restatement")
+            answer = json.loads(line)
+            if isinstance(answer, dict) and "error" in answer:
+                raise RuntimeError(answer["error"])
+            return json.loads(Path(answer["rows"]).read_text(encoding="utf-8"))
+        result = settle(json.loads(Path(argv[1]).read_text(encoding="utf-8")), restate, Path(argv[1]).name)
+        print(SETTLE_MARK + json.dumps({"result": result}, ensure_ascii=False), flush=True)
         return 0
     raise SystemExit(re.split(r"\nUsage:\n", __doc__)[1])
 

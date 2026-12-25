@@ -16,7 +16,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { execFile, execFileSync } from 'node:child_process';
+import { execFile, execFileSync, spawn } from 'node:child_process';
 import { rulebookWithRows } from './hub.mjs';
 import { keepStatedSpellings } from './instants.mjs';
 import { syncCandidates } from './candidates.mjs';
@@ -56,6 +56,42 @@ export function createConcepts({ ws }) {
     });
   }
   const mapping = (args) => platform('ontology_form.py', args);
+  // One run of one of those scripts that asks its caller along the way (owl_reasoner.py settle: the rows with HermiT's self links stated). Each line
+  // of its output that starts with `mark` is a message in JSON; answer(message) gives the reply, written back as one line (an error as
+  // { error }, which the script says in its answer). The message holding `result` is what this returns. What the script refuses it says
+  // on stderr (exit 1), as for platform().
+  function converse(name, args, { mark, answer, timeout = 0, packages = false }) {
+    return new Promise((resolve, reject) => {
+      const child = spawn('python3', [scriptOf(name), ...args], { env: packages && pythonEnv().PYTHONPATH ? { ...env, PYTHONPATH: pythonEnv().PYTHONPATH } : env });
+      let stderr = '', buffer = '', result, killed = false, replies = Promise.resolve();
+      const timer = timeout ? setTimeout(() => { killed = true; child.kill(); }, timeout) : null;
+      child.stdin.on('error', () => {});          // (a script that ended before its reply was written: its exit says why)
+      child.stderr.on('data', (d) => { stderr += d; });
+      child.stdout.on('data', (d) => {
+        buffer += d;
+        for (let at = buffer.indexOf('\n'); at >= 0; at = buffer.indexOf('\n')) {
+          const line = buffer.slice(0, at);
+          buffer = buffer.slice(at + 1);
+          if (!line.startsWith(mark)) continue;
+          const message = JSON.parse(line.slice(mark.length));
+          if ('result' in message) { result = message.result; continue; }
+          replies = replies.then(async () => {
+            let reply;
+            try { reply = await answer(message); } catch (e) { reply = { error: e.message }; }
+            child.stdin.write(`${JSON.stringify(reply)}\n`);
+          });
+        }
+      });
+      child.on('error', (e) => { clearTimeout(timer); reject(e.code === 'ENOENT' ? new Error('the concept form needs Python and the platform\'s mapping, which this published site does not have') : e); });
+      child.on('close', (code) => replies.then(() => {
+        clearTimeout(timer);
+        if (killed) return reject(new Error(`orchestration/${name} ${args[0]} did not finish within ${timeout / 1000} s`));
+        if (code === 0 && result !== undefined) return resolve(result);
+        if (code === 1 && stderr.trim()) return reject(new Error(stderr.trim()));
+        reject(new Error(`orchestration/${name} ${args[0]} failed: ${(stderr || `exit ${code}, no result`).trim().split('\n').slice(-3).join(' ')}`));
+      }));
+    });
+  }
   async function inTemp(fn) {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'worlds-concepts-'));
     try { return await fn(dir); } finally { fs.rmSync(dir, { recursive: true, force: true }); }
@@ -101,7 +137,7 @@ export function createConcepts({ ws }) {
     view,
     // For the ontology's other forms (lib/owl.mjs): the live ontology as the platform's scripts read it, one
     // run of one of them, and the one way an ontology that came back becomes the live rows.
-    ontology, platform, load, inTemp, put,
+    ontology, platform, converse, load, inTemp, put,
 
     // Edits made in the concept form ([{ op, ... }], the mapping's own vocabulary), applied to the live rows.
     edit: (engine, edits) => inTemp(async (dir) => {
