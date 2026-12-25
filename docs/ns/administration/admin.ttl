@@ -19,8 +19,8 @@
     dcterms:description "Generated from a rulebook in the ontology form by the Effortless tool rulebook-to-ontology: every class, property, axiom and fact here is a row of that rulebook." ;
     dcterms:source <https://jessicatalisman.substack.com/p/what-is-an-ontology> ;
     rdfs:comment "Outside OWL 2 RL (inside OWL 2 DL): the chain of parentHome from ChildAtHome (owl:hasSelf); the chain of spouseHome from HasNoHomeStated (owl:hasSelf); the definition of admin:BigSchool (a minimum cardinality); the definition of admin:BigSchoolStudent (an existential, owl:someValuesFrom, in an equivalence)." ;
-    owl:versionIRI <https://effortlessapi.github.io/effortless-open-worlds/ns/administration/version/623239a4711b0e81> ;
-    owl:versionInfo "623239a4711b0e81" .
+    owl:versionIRI <https://effortlessapi.github.io/effortless-open-worlds/ns/administration/version/8869c3b2a372de36> ;
+    owl:versionInfo "8869c3b2a372de36" .
 
 dcterms:title a owl:AnnotationProperty .
 dcterms:description a owl:AnnotationProperty .
@@ -309,7 +309,7 @@ admin:BigSchoolStudent rdfs:comment "BigSchoolStudent is defined: a member is ex
 admin:Juggles owl:equivalentClass [ a owl:Restriction ; owl:onProperty admin:isJuggler ; owl:hasValue "true"^^xsd:boolean ] .
 admin:Juggles rdfs:comment "Juggles is defined: a member is exactly something that has isJuggler \"true\". Membership is concluded, never stated." .
 [] a owl:AllDifferent ;
-    owl:distinctMembers ( admin:Act admin:Administration admin:Badge admin:Ballot admin:Blanks admin:Board admin:BoxesAndArrows admin:BuildingsAndWork admin:Capitol admin:CarRepairs admin:Cast admin:Catalog admin:CivicLife admin:ConceptEditor admin:Concession admin:Constituency admin:Council admin:Couples admin:DailyTrip admin:DayAtTheFair admin:Deliveries admin:DeliveryClock admin:DeliveryDoor admin:DinnerService admin:Discuss admin:Docs admin:Doors admin:Dwelling admin:Excel admin:Fair admin:Fairgoer admin:Families admin:FamilyHistory admin:FamilyMap admin:FamilyTree admin:FamilyVisits admin:FlowArrows admin:Garage admin:Garages admin:Gathering admin:Generations admin:Graph admin:Hoist admin:Homes admin:HostedApp admin:JobClock admin:Kitchen admin:Lane admin:Lineage admin:LinkML admin:LinksOnHover admin:Manager admin:Midway admin:OWL admin:OldestAncestor admin:Onlookers admin:OntologyEditor admin:Ordinance admin:OwlAndShacl admin:Pantry admin:ParkedVehicle admin:ParksAndPlay admin:Pass admin:Pets admin:Place admin:PointOfView admin:PointsOfView admin:Postgres admin:PostgresTables admin:Process admin:Quarrel admin:Questions admin:RailJourneys admin:RailStation admin:RailTrack admin:RailTrain admin:Railway admin:Reach admin:Repair admin:Ride admin:RideQueue admin:Ring admin:RulebookEditor admin:Schooling admin:SiblingBar admin:Sign admin:Signalling admin:SkillChips admin:StepCard admin:StepSchedule admin:Stove admin:Street admin:Supplier admin:Town admin:TownHall admin:Turns admin:TypeScript admin:Unknowns admin:Validator admin:Visit admin:VisitingHours admin:Vouchers admin:WaitingRoom admin:WorkProcesses admin:Workflow admin:Workshop ) .
+    owl:distinctMembers ( admin:Act admin:Administration admin:Badge admin:Ballot admin:Blanks admin:Board admin:BoxesAndArrows admin:BuildingsAndWork admin:Capitol admin:CarRepairs admin:Cast admin:Catalog admin:CivicLife admin:Clashes admin:ClosedCrust admin:ColdCase admin:ConceptEditor admin:Concession admin:Constituency admin:Council admin:CountryOfOrigin admin:Couples admin:DailyTrip admin:DayAtTheFair admin:Deliveries admin:DeliveryClock admin:DeliveryDoor admin:DinnerService admin:Discuss admin:Docs admin:Doors admin:Dwelling admin:Excel admin:Fair admin:Fairgoer admin:Families admin:FamilyHistory admin:FamilyMap admin:FamilyTree admin:FamilyVisits admin:FlowArrows admin:Garage admin:Garages admin:Gathering admin:Generations admin:Graph admin:Hoist admin:Homes admin:HostedApp admin:IngredientList admin:JobClock admin:Kitchen admin:Lane admin:Lineage admin:LinkML admin:LinksOnHover admin:Manager admin:MenuBadges admin:Midway admin:OWL admin:OldestAncestor admin:Onlookers admin:OntologyEditor admin:Ordinance admin:OwlAndShacl admin:Pantry admin:ParkedVehicle admin:ParksAndPlay admin:Pass admin:Pets admin:Pizza admin:PizzaCrust admin:PizzaLessons admin:PizzaOven admin:PizzaPie admin:Pizzeria admin:Place admin:PointOfView admin:PointsOfView admin:Postgres admin:PostgresTables admin:Process admin:Quarrel admin:Questions admin:RailJourneys admin:RailStation admin:RailTrack admin:RailTrain admin:Railway admin:Reach admin:Repair admin:Ride admin:RideQueue admin:Ring admin:RulebookEditor admin:Schooling admin:SiblingBar admin:Sign admin:Signalling admin:SkillChips admin:SpiceRack admin:StepCard admin:StepSchedule admin:Stove admin:Street admin:Supplier admin:ToppingTray admin:Town admin:TownHall admin:Turns admin:TypeScript admin:Unknowns admin:Validator admin:Visit admin:VisitingHours admin:Vouchers admin:WaitingRoom admin:WorkProcesses admin:Workflow admin:Workshop ) .
 
 # Terms of other vocabularies that the links above name
 
@@ -370,7 +370,7 @@ admin:Board a owl:NamedIndividual, admin:Visualizer ;
     rdfs:seeAlso <world:administration> ;
     admin:hasPage "/board/"^^xsd:string ;
     admin:hosting "in-page"^^xsd:string ;
-    admin:shows admin:Town, admin:Garages, admin:Administration, admin:Process ;
+    admin:shows admin:Town, admin:Garages, admin:Administration, admin:Process, admin:Pizza ;
     admin:implements admin:Unknowns, admin:BoxesAndArrows ;
     admin:reads "facts"^^xsd:string ;
     admin:writes "nothing"^^xsd:string ;
@@ -602,17 +602,17 @@ admin:Catalog a owl:NamedIndividual, admin:Story ;
 admin:TypeScript a owl:NamedIndividual, admin:Engine ;
     rdfs:label "TypeScript" ;
     rdfs:seeAlso <world:administration> ;
-    admin:computes admin:Town, admin:Garages, admin:Administration, admin:Process .
+    admin:computes admin:Town, admin:Garages, admin:Administration, admin:Process, admin:Pizza .
 
 admin:Postgres a owl:NamedIndividual, admin:Engine ;
     rdfs:label "Postgres" ;
     rdfs:seeAlso <world:administration> ;
-    admin:computes admin:Town, admin:Garages, admin:Administration, admin:Process .
+    admin:computes admin:Town, admin:Garages, admin:Administration, admin:Process, admin:Pizza .
 
 admin:OWL a owl:NamedIndividual, admin:Engine ;
     rdfs:label "OWL" ;
     rdfs:seeAlso <world:administration> ;
-    admin:computes admin:Town, admin:Garages, admin:Administration, admin:Process .
+    admin:computes admin:Town, admin:Garages, admin:Administration, admin:Process, admin:Pizza .
 
 admin:Workshop a owl:NamedIndividual, admin:Widget ;
     rdfs:label "Workshop" ;
@@ -880,7 +880,7 @@ admin:Graph a owl:NamedIndividual, admin:Visualizer ;
     admin:reads "facts"^^xsd:string ;
     admin:writes "facts"^^xsd:string ;
     admin:hasDescription "The world's graph, the one beside every view, on its own: everybody, the links between them and what follows from them."^^xsd:string ;
-    admin:shows admin:Town, admin:Garages, admin:Administration, admin:Process .
+    admin:shows admin:Town, admin:Garages, admin:Administration, admin:Process, admin:Pizza .
 
 admin:OwlAndShacl a owl:NamedIndividual, admin:Visualizer ;
     rdfs:label "OWL and SHACL" ;
@@ -891,7 +891,7 @@ admin:OwlAndShacl a owl:NamedIndividual, admin:Visualizer ;
     admin:reads "OWL file"^^xsd:string ;
     admin:writes "an import of the ontology form"^^xsd:string ;
     admin:hasDescription "The world as the Turtle an ontologist opens, with the SHACL checks beside it."^^xsd:string ;
-    admin:shows admin:Town, admin:Garages, admin:Administration, admin:Process .
+    admin:shows admin:Town, admin:Garages, admin:Administration, admin:Process, admin:Pizza .
 
 admin:LinkML a owl:NamedIndividual, admin:Visualizer ;
     rdfs:label "LinkML" ;
@@ -902,7 +902,7 @@ admin:LinkML a owl:NamedIndividual, admin:Visualizer ;
     admin:reads "LinkML file"^^xsd:string ;
     admin:writes "an import of the concept form"^^xsd:string ;
     admin:hasDescription "The same model as a LinkML schema and its data; the data is edited on the page."^^xsd:string ;
-    admin:shows admin:Town, admin:Garages, admin:Administration, admin:Process .
+    admin:shows admin:Town, admin:Garages, admin:Administration, admin:Process, admin:Pizza .
 
 admin:OntologyEditor a owl:NamedIndividual, admin:Visualizer ;
     rdfs:label "Ontology editor" ;
@@ -913,7 +913,7 @@ admin:OntologyEditor a owl:NamedIndividual, admin:Visualizer ;
     admin:reads "ontology form"^^xsd:string ;
     admin:writes "the ontology form"^^xsd:string ;
     admin:hasDescription "The ontology as tables: things, properties, statements, axioms and rules."^^xsd:string ;
-    admin:shows admin:Town, admin:Garages, admin:Administration, admin:Process .
+    admin:shows admin:Town, admin:Garages, admin:Administration, admin:Process, admin:Pizza .
 
 admin:ConceptEditor a owl:NamedIndividual, admin:Visualizer ;
     rdfs:label "Concept editor" ;
@@ -924,7 +924,7 @@ admin:ConceptEditor a owl:NamedIndividual, admin:Visualizer ;
     admin:reads "concept form"^^xsd:string ;
     admin:writes "the concept form"^^xsd:string ;
     admin:hasDescription "A table per class and per property, as a domain expert would lay it out."^^xsd:string ;
-    admin:shows admin:Town, admin:Garages, admin:Administration, admin:Process .
+    admin:shows admin:Town, admin:Garages, admin:Administration, admin:Process, admin:Pizza .
 
 admin:PostgresTables a owl:NamedIndividual, admin:Visualizer ;
     rdfs:label "Postgres database" ;
@@ -935,7 +935,7 @@ admin:PostgresTables a owl:NamedIndividual, admin:Visualizer ;
     admin:reads "tables"^^xsd:string ;
     admin:writes "facts"^^xsd:string ;
     admin:hasDescription "The world as the tables the platform writes from its rulebook: a fact is a row, a rule a column."^^xsd:string ;
-    admin:shows admin:Town, admin:Garages, admin:Administration, admin:Process .
+    admin:shows admin:Town, admin:Garages, admin:Administration, admin:Process, admin:Pizza .
 
 admin:RulebookEditor a owl:NamedIndividual, admin:Visualizer ;
     rdfs:label "Rulebook editor" ;
@@ -946,7 +946,7 @@ admin:RulebookEditor a owl:NamedIndividual, admin:Visualizer ;
     admin:reads "tables"^^xsd:string ;
     admin:writes "an import of the tables"^^xsd:string ;
     admin:hasDescription "The general-purpose editor every rulebook gets, on the world's tables."^^xsd:string ;
-    admin:shows admin:Town, admin:Garages, admin:Administration, admin:Process .
+    admin:shows admin:Town, admin:Garages, admin:Administration, admin:Process, admin:Pizza .
 
 admin:Excel a owl:NamedIndividual, admin:Visualizer ;
     rdfs:label "Excel" ;
@@ -957,7 +957,7 @@ admin:Excel a owl:NamedIndividual, admin:Visualizer ;
     admin:reads "Excel file"^^xsd:string ;
     admin:writes "an import of the tables"^^xsd:string ;
     admin:hasDescription "The world's tables as a workbook: every rule a live formula."^^xsd:string ;
-    admin:shows admin:Town, admin:Garages, admin:Administration, admin:Process .
+    admin:shows admin:Town, admin:Garages, admin:Administration, admin:Process, admin:Pizza .
 
 admin:Docs a owl:NamedIndividual, admin:Visualizer ;
     rdfs:label "Docs" ;
@@ -968,7 +968,7 @@ admin:Docs a owl:NamedIndividual, admin:Visualizer ;
     admin:reads "tables"^^xsd:string ;
     admin:writes "nothing"^^xsd:string ;
     admin:hasDescription "The rules of the world's tables in plain language, in 16 languages."^^xsd:string ;
-    admin:shows admin:Town, admin:Garages, admin:Administration, admin:Process .
+    admin:shows admin:Town, admin:Garages, admin:Administration, admin:Process, admin:Pizza .
 
 admin:Discuss a owl:NamedIndividual, admin:Visualizer ;
     rdfs:label "Discuss" ;
@@ -978,7 +978,7 @@ admin:Discuss a owl:NamedIndividual, admin:Visualizer ;
     admin:reads "facts"^^xsd:string ;
     admin:writes "facts"^^xsd:string ;
     admin:hasDescription "A conversation that changes the world: say in your own words what should change, and a language model makes the change."^^xsd:string ;
-    admin:shows admin:Town, admin:Garages, admin:Administration, admin:Process .
+    admin:shows admin:Town, admin:Garages, admin:Administration, admin:Process, admin:Pizza .
 
 admin:TownHall a owl:NamedIndividual, admin:Visualizer ;
     rdfs:label "Town Hall" ;
@@ -1058,7 +1058,7 @@ admin:Validator a owl:NamedIndividual, admin:Visualizer ;
     admin:hasPage "/validator/"^^xsd:string ;
     admin:hosting "in-page"^^xsd:string ;
     admin:showsGraphBeside "false"^^xsd:boolean ;
-    admin:shows admin:Town, admin:Garages, admin:Administration, admin:Process ;
+    admin:shows admin:Town, admin:Garages, admin:Administration, admin:Process, admin:Pizza ;
     admin:implements admin:PointOfView, admin:Doors, admin:Vouchers, admin:Blanks, admin:Questions, admin:Cast ;
     admin:reads "facts"^^xsd:string ;
     admin:writes "facts"^^xsd:string ;
@@ -1093,3 +1093,100 @@ admin:PointsOfView a owl:NamedIndividual, admin:Story ;
     rdfs:seeAlso <world:administration> ;
     admin:isStoryOf admin:Town, admin:Garages, admin:Administration, admin:Process ;
     admin:uses admin:PointOfView, admin:Doors, admin:Vouchers, admin:Blanks, admin:Questions, admin:Cast .
+
+admin:Pizza a owl:NamedIndividual, admin:WorldType ;
+    rdfs:label "Pizza" ;
+    rdfs:seeAlso <world:administration> ;
+    admin:opensIn admin:Pizzeria ;
+    admin:startsWith admin:Graph, admin:OntologyEditor ;
+    admin:offersNext admin:Docs, admin:Discuss .
+
+admin:Pizzeria a owl:NamedIndividual, admin:Visualizer ;
+    rdfs:label "Pizzeria" ;
+    rdfs:seeAlso <world:administration> ;
+    admin:hasPage "/pizzeria/"^^xsd:string ;
+    admin:hosting "in-page"^^xsd:string ;
+    admin:shows admin:Pizza ;
+    admin:reads "facts"^^xsd:string ;
+    admin:writes "facts"^^xsd:string ;
+    admin:hasDescription "A pizzeria: each pizza from above with its toppings and its crust, the topping classes as a tree, and what the world works out of them."^^xsd:string ;
+    admin:implements admin:PizzaPie, admin:PizzaCrust, admin:ClosedCrust, admin:ToppingTray, admin:MenuBadges, admin:SpiceRack, admin:CountryOfOrigin, admin:PizzaOven, admin:IngredientList, admin:ColdCase, admin:Clashes, admin:Unknowns .
+
+admin:PizzaPie a owl:NamedIndividual, admin:Widget ;
+    rdfs:label "Pizza pie" ;
+    rdfs:seeAlso <world:administration> ;
+    admin:requiresTerm "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#Pizza"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#hasTopping"^^xsd:string ;
+    admin:supportsTerm "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#PizzaTopping"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#SauceTopping"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#spreadsAs"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#menuPrice"^^xsd:string ;
+    admin:binds "pizza=Pizza"^^xsd:string, "topping=hasTopping"^^xsd:string, "toppingKind=PizzaTopping"^^xsd:string, "spread=spreadsAs"^^xsd:string, "sauce=SauceTopping"^^xsd:string, "price=menuPrice"^^xsd:string .
+
+admin:PizzaCrust a owl:NamedIndividual, admin:Widget ;
+    rdfs:label "Pizza crust" ;
+    rdfs:seeAlso <world:administration> ;
+    admin:requiresTerm "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#hasBase"^^xsd:string ;
+    admin:supportsTerm "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#PizzaBase"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#ThinAndCrispyBase"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#DeepPanBase"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#isBaseOf"^^xsd:string ;
+    admin:binds "base=hasBase"^^xsd:string, "baseKind=PizzaBase"^^xsd:string, "thin=ThinAndCrispyBase"^^xsd:string, "deep=DeepPanBase"^^xsd:string, "baseOf=isBaseOf"^^xsd:string .
+
+admin:ClosedCrust a owl:NamedIndividual, admin:Widget ;
+    rdfs:label "Closed crust" ;
+    rdfs:seeAlso <world:administration> ;
+    admin:requiresTerm "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#hasOnlyTheToppingsStated"^^xsd:string ;
+    admin:supportsTerm "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#VegetarianPizza"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#NonVegetarianPizza"^^xsd:string ;
+    admin:binds "closed=hasOnlyTheToppingsStated"^^xsd:string, "vegetarian=VegetarianPizza"^^xsd:string, "nonVegetarian=NonVegetarianPizza"^^xsd:string .
+
+admin:ToppingTray a owl:NamedIndividual, admin:Widget ;
+    rdfs:label "Topping tray" ;
+    rdfs:seeAlso <world:administration> ;
+    admin:requiresTerm "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#PizzaTopping"^^xsd:string ;
+    admin:supportsTerm "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#price"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#isToppingOf"^^xsd:string ;
+    admin:binds "topping=PizzaTopping"^^xsd:string, "price=price"^^xsd:string, "toppingOf=isToppingOf"^^xsd:string .
+
+admin:MenuBadges a owl:NamedIndividual, admin:Widget ;
+    rdfs:label "Menu badges" ;
+    rdfs:seeAlso <world:administration> ;
+    admin:requiresTerm "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#Pizza"^^xsd:string ;
+    admin:supportsTerm "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#CheesyPizza"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#MeatyPizza"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#SpicyPizza"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#InterestingPizza"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#RealItalianPizza"^^xsd:string ;
+    admin:binds "pizza=Pizza"^^xsd:string, "cheesy=CheesyPizza"^^xsd:string, "meaty=MeatyPizza"^^xsd:string, "spicy=SpicyPizza"^^xsd:string, "interesting=InterestingPizza"^^xsd:string, "italian=RealItalianPizza"^^xsd:string .
+
+admin:SpiceRack a owl:NamedIndividual, admin:Widget ;
+    rdfs:label "Spice rack" ;
+    rdfs:seeAlso <world:administration> ;
+    admin:requiresTerm "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#hasSpiciness"^^xsd:string ;
+    admin:supportsTerm "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#Spiciness"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#heat"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#SpicyTopping"^^xsd:string ;
+    admin:binds "level=Spiciness"^^xsd:string, "heat=heat"^^xsd:string, "spiciness=hasSpiciness"^^xsd:string, "spicy=SpicyTopping"^^xsd:string .
+
+admin:CountryOfOrigin a owl:NamedIndividual, admin:Widget ;
+    rdfs:label "Country of origin" ;
+    rdfs:seeAlso <world:administration> ;
+    admin:requiresTerm "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#hasCountryOfOrigin"^^xsd:string ;
+    admin:supportsTerm "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#Country"^^xsd:string ;
+    admin:binds "country=Country"^^xsd:string, "origin=hasCountryOfOrigin"^^xsd:string .
+
+admin:PizzaOven a owl:NamedIndividual, admin:Widget ;
+    rdfs:label "Pizza oven" ;
+    rdfs:seeAlso <world:administration> ;
+    admin:requiresTerm "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#wentInAt"^^xsd:string ;
+    admin:supportsTerm "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#bakeMinutes"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#readyAt"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#secondsToReady"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#PizzaInTheOven"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#BakedPizza"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#isBaking"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#isBaked"^^xsd:string ;
+    admin:binds "wentIn=wentInAt"^^xsd:string, "minutes=bakeMinutes"^^xsd:string, "readyAt=readyAt"^^xsd:string, "secondsLeft=secondsToReady"^^xsd:string, "baking=PizzaInTheOven"^^xsd:string, "baked=BakedPizza"^^xsd:string, "isBaking=isBaking"^^xsd:string, "isBaked=isBaked"^^xsd:string .
+
+admin:IngredientList a owl:NamedIndividual, admin:Widget ;
+    rdfs:label "Ingredient list" ;
+    rdfs:seeAlso <world:administration> ;
+    admin:requiresTerm "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#hasIngredient"^^xsd:string ;
+    admin:binds "ingredient=hasIngredient"^^xsd:string, "ingredientOf=isIngredientOf"^^xsd:string ;
+    admin:supportsTerm "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#isIngredientOf"^^xsd:string .
+
+admin:ColdCase a owl:NamedIndividual, admin:Widget ;
+    rdfs:label "Cold case" ;
+    rdfs:seeAlso <world:administration> ;
+    admin:requiresTerm "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#IceCream"^^xsd:string ;
+    admin:binds "dessert=IceCream"^^xsd:string .
+
+admin:Clashes a owl:NamedIndividual, admin:Widget ;
+    rdfs:label "Clashes" ;
+    rdfs:seeAlso <world:administration> .
+
+admin:PizzaLessons a owl:NamedIndividual, admin:Story ;
+    rdfs:label "Pizza lessons" ;
+    rdfs:seeAlso <world:administration> ;
+    admin:isStoryOf admin:Pizza ;
+    admin:uses admin:PizzaPie, admin:PizzaCrust, admin:ClosedCrust, admin:ToppingTray, admin:MenuBadges, admin:SpiceRack, admin:CountryOfOrigin, admin:PizzaOven, admin:IngredientList, admin:ColdCase, admin:Clashes .

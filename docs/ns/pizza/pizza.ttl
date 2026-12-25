@@ -1,0 +1,633 @@
+# Effortless Open Worlds, with a rulebook underneath
+# Generated from the rulebook by rulebook-to-ontology.
+# Change the rulebook, not this file.
+
+@prefix pizza: <https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#> .
+@prefix schema: <https://schema.org/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix rel: <http://purl.org/vocab/relationship/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix erb: <https://effortlessapi.com/ns/erb#> .
+
+<https://effortlessapi.github.io/effortless-open-worlds/ns/pizza> a owl:Ontology ;
+    rdfs:label "Effortless Open Worlds, with a rulebook underneath" ;
+    rdfs:comment "Generated from a rulebook in the ontology form by the Effortless tool rulebook-to-ontology: every class, property, axiom and fact here is a row of that rulebook." ;
+    dcterms:title "Effortless Open Worlds, with a rulebook underneath" ;
+    dcterms:description "Generated from a rulebook in the ontology form by the Effortless tool rulebook-to-ontology: every class, property, axiom and fact here is a row of that rulebook." ;
+    dcterms:source <https://jessicatalisman.substack.com/p/what-is-an-ontology> ;
+    rdfs:comment "Outside OWL 2 RL (inside OWL 2 DL): the chain of parentHome from ChildAtHome (owl:hasSelf); the chain of spouseHome from HasNoHomeStated (owl:hasSelf); the definition of pizza:BigSchool (a minimum cardinality); the definition of pizza:BigSchoolStudent (an existential, owl:someValuesFrom, in an equivalence); the definition of pizza:CheesyPizza (an existential, owl:someValuesFrom, in an equivalence); the definition of pizza:MeatyPizza (an existential, owl:someValuesFrom, in an equivalence); the definition of pizza:SpicyPizza (an existential, owl:someValuesFrom, in an equivalence); the definition of pizza:InterestingPizza (a minimum cardinality); the definition of pizza:ThinAndCrispyPizza (an existential, owl:someValuesFrom, in an equivalence); the definition of pizza:DeepPanPizza (an existential, owl:someValuesFrom, in an equivalence); the definition of pizza:NonVegetarianPizza (an existential, owl:someValuesFrom, in an equivalence)." ;
+    owl:versionIRI <https://effortlessapi.github.io/effortless-open-worlds/ns/pizza/version/b155341275700f4f> ;
+    owl:versionInfo "b155341275700f4f" .
+
+dcterms:title a owl:AnnotationProperty .
+dcterms:description a owl:AnnotationProperty .
+dcterms:source a owl:AnnotationProperty .
+
+# Classes
+
+pizza:Person a owl:Class ;
+    rdfs:label "Person" ;
+    rdfs:subClassOf schema:Person, foaf:Person .
+
+pizza:Building a owl:Class ;
+    rdfs:label "Building" .
+
+pizza:School a owl:Class ;
+    rdfs:label "School" ;
+    rdfs:subClassOf schema:School, pizza:Building .
+
+pizza:Student a owl:Class ;
+    rdfs:label "Student" ;
+    rdfs:subClassOf pizza:Person .
+
+pizza:House a owl:Class ;
+    rdfs:label "House" ;
+    owl:disjointWith pizza:Person .
+
+pizza:Food a owl:Class ;
+    rdfs:label "Food" .
+
+pizza:Pizza a owl:Class ;
+    rdfs:label "Pizza" ;
+    rdfs:subClassOf pizza:Food ;
+    owl:disjointWith pizza:PizzaBase, pizza:PizzaTopping, pizza:IceCream .
+
+pizza:PizzaBase a owl:Class ;
+    rdfs:label "Pizza base" ;
+    rdfs:subClassOf pizza:Food ;
+    owl:disjointWith pizza:PizzaTopping, pizza:IceCream .
+
+pizza:ThinAndCrispyBase a owl:Class ;
+    rdfs:label "Thin and crispy base" ;
+    rdfs:subClassOf pizza:PizzaBase ;
+    owl:disjointWith pizza:DeepPanBase .
+
+pizza:DeepPanBase a owl:Class ;
+    rdfs:label "Deep pan base" ;
+    rdfs:subClassOf pizza:PizzaBase .
+
+pizza:PizzaTopping a owl:Class ;
+    rdfs:label "Pizza topping" ;
+    rdfs:subClassOf pizza:Food ;
+    owl:disjointWith pizza:IceCream .
+
+pizza:SauceTopping a owl:Class ;
+    rdfs:label "Sauce" ;
+    rdfs:subClassOf pizza:PizzaTopping ;
+    owl:disjointWith pizza:CheeseTopping, pizza:VegetableTopping, pizza:MeatTopping, pizza:FishTopping, pizza:HerbTopping, pizza:FruitTopping .
+
+pizza:CheeseTopping a owl:Class ;
+    rdfs:label "Cheese topping" ;
+    rdfs:subClassOf pizza:PizzaTopping ;
+    owl:disjointWith pizza:VegetableTopping, pizza:MeatTopping, pizza:FishTopping, pizza:HerbTopping, pizza:FruitTopping .
+
+pizza:VegetableTopping a owl:Class ;
+    rdfs:label "Vegetable topping" ;
+    rdfs:subClassOf pizza:PizzaTopping ;
+    owl:disjointWith pizza:MeatTopping, pizza:FishTopping, pizza:HerbTopping, pizza:FruitTopping .
+
+pizza:PepperTopping a owl:Class ;
+    rdfs:label "Pepper topping" ;
+    rdfs:subClassOf pizza:VegetableTopping .
+
+pizza:MeatTopping a owl:Class ;
+    rdfs:label "Meat topping" ;
+    rdfs:subClassOf pizza:PizzaTopping ;
+    owl:disjointWith pizza:FishTopping, pizza:HerbTopping, pizza:FruitTopping .
+
+pizza:FishTopping a owl:Class ;
+    rdfs:label "Fish topping" ;
+    rdfs:subClassOf pizza:PizzaTopping ;
+    owl:disjointWith pizza:HerbTopping, pizza:FruitTopping .
+
+pizza:HerbTopping a owl:Class ;
+    rdfs:label "Herb topping" ;
+    rdfs:subClassOf pizza:PizzaTopping ;
+    owl:disjointWith pizza:FruitTopping .
+
+pizza:FruitTopping a owl:Class ;
+    rdfs:label "Fruit topping" ;
+    rdfs:subClassOf pizza:PizzaTopping .
+
+pizza:IceCream a owl:Class ;
+    rdfs:label "Ice cream" ;
+    rdfs:subClassOf pizza:Food .
+
+pizza:Spiciness a owl:Class ;
+    rdfs:label "Spiciness" ;
+    owl:disjointWith pizza:Food, pizza:Country .
+
+pizza:Country a owl:Class ;
+    rdfs:label "Country" ;
+    owl:disjointWith pizza:Food .
+
+pizza:BigSchool a owl:Class ;
+    rdfs:label "Big school" .
+
+pizza:BigSchoolStudent a owl:Class ;
+    rdfs:label "At a big school" .
+
+pizza:CheesyPizza a owl:Class ;
+    rdfs:label "Cheesy" .
+
+pizza:ClosedPizza a owl:Class ;
+    rdfs:label "Closed" .
+
+pizza:DeepPanPizza a owl:Class ;
+    rdfs:label "Deep pan" .
+
+pizza:InterestingPizza a owl:Class ;
+    rdfs:label "Interesting" .
+
+pizza:Juggles a owl:Class ;
+    rdfs:label "Juggler" .
+
+pizza:MeatyPizza a owl:Class ;
+    rdfs:label "Meaty" .
+
+pizza:NonVegetarianPizza a owl:Class ;
+    rdfs:label "Not vegetarian" .
+
+pizza:RealItalianPizza a owl:Class ;
+    rdfs:label "Real Italian" .
+
+pizza:SpicyPizza a owl:Class ;
+    rdfs:label "Spicy" .
+
+pizza:SpicyTopping a owl:Class ;
+    rdfs:label "Spicy topping" .
+
+pizza:ThinAndCrispyPizza a owl:Class ;
+    rdfs:label "Thin and crispy" .
+
+# Properties
+
+pizza:isParentOf a owl:ObjectProperty ;
+    rdfs:label "is parent of" ;
+    rdfs:domain pizza:Person ;
+    rdfs:range pizza:Person ;
+    owl:inverseOf pizza:isChildOf ;
+    rdfs:subPropertyOf pizza:isAncestorOf, schema:children ;
+    owl:propertyDisjointWith pizza:isSpouseOf .
+
+pizza:isChildOf a owl:ObjectProperty ;
+    rdfs:label "is child of" ;
+    owl:inverseOf pizza:isParentOf ;
+    rdfs:subPropertyOf schema:parent .
+
+pizza:isSpouseOf a owl:ObjectProperty, owl:SymmetricProperty ;
+    rdfs:label "is spouse of" ;
+    rdfs:domain pizza:Person ;
+    rdfs:subPropertyOf schema:spouse, rel:spouseOf .
+
+pizza:isFriendOf a owl:ObjectProperty, owl:SymmetricProperty ;
+    rdfs:label "is friend of" ;
+    rdfs:domain pizza:Person ;
+    rdfs:range pizza:Person ;
+    rdfs:subPropertyOf foaf:knows, rel:friendOf .
+
+pizza:attends a owl:ObjectProperty ;
+    rdfs:label "attends" ;
+    rdfs:domain pizza:Student ;
+    rdfs:range pizza:School .
+
+pizza:hasGradeLevel a owl:DatatypeProperty ;
+    rdfs:label "has grade level" ;
+    rdfs:domain pizza:Student ;
+    rdfs:range xsd:integer .
+
+pizza:hasRole a owl:DatatypeProperty ;
+    rdfs:label "has role" ;
+    rdfs:domain pizza:Student ;
+    rdfs:range xsd:string .
+
+pizza:isGrandparentOf a owl:ObjectProperty ;
+    rdfs:label "is grandparent of" ;
+    owl:propertyChainAxiom ( pizza:isParentOf pizza:isParentOf ) .
+
+pizza:isAncestorOf a owl:ObjectProperty, owl:TransitiveProperty ;
+    rdfs:label "is ancestor of" ;
+    rdfs:domain pizza:Person ;
+    rdfs:range pizza:Person .
+
+pizza:hasFavoriteColor a owl:DatatypeProperty ;
+    rdfs:label "has favorite color" ;
+    rdfs:domain pizza:Person ;
+    rdfs:range xsd:string .
+
+pizza:isJuggler a owl:DatatypeProperty ;
+    rdfs:label "is juggler" ;
+    rdfs:domain pizza:Person ;
+    rdfs:range xsd:boolean .
+
+pizza:isSiblingOf a owl:ObjectProperty, owl:SymmetricProperty ;
+    rdfs:label "is sibling of" ;
+    rdfs:domain pizza:Person .
+
+pizza:hasHome a owl:ObjectProperty ;
+    rdfs:label "has home" ;
+    rdfs:domain pizza:Person ;
+    rdfs:range pizza:House ;
+    rdfs:subPropertyOf pizza:keepsHouseAt .
+
+pizza:livesAt a owl:ObjectProperty ;
+    rdfs:label "lives at" ;
+    rdfs:range pizza:House .
+
+pizza:keepsHouseAt a owl:ObjectProperty ;
+    rdfs:label "keeps house at" ;
+    rdfs:range pizza:House ;
+    rdfs:subPropertyOf pizza:livesAt .
+
+pizza:parentHome a owl:ObjectProperty ;
+    rdfs:label "lives at a parent's home" ;
+    rdfs:range pizza:House ;
+    rdfs:subPropertyOf pizza:livesAt ;
+    owl:propertyChainAxiom ( pizza:ChildAtHomeSelf pizza:isChildOf pizza:keepsHouseAt ) .
+
+pizza:houseNumber a owl:DatatypeProperty ;
+    rdfs:label "has house number" ;
+    rdfs:domain pizza:House ;
+    rdfs:range xsd:integer .
+
+pizza:onStreet a owl:DatatypeProperty ;
+    rdfs:label "is on street" ;
+    rdfs:domain pizza:House ;
+    rdfs:range xsd:string .
+
+pizza:spouseHome a owl:ObjectProperty ;
+    rdfs:label "lives at their spouse's home" ;
+    rdfs:range pizza:House ;
+    rdfs:subPropertyOf pizza:keepsHouseAt ;
+    owl:propertyChainAxiom ( pizza:HasNoHomeStatedSelf pizza:isSpouseOf pizza:hasHome ) .
+
+pizza:hasIngredient a owl:ObjectProperty, owl:TransitiveProperty ;
+    rdfs:label "has ingredient" ;
+    rdfs:domain pizza:Food ;
+    rdfs:range pizza:Food ;
+    owl:inverseOf pizza:isIngredientOf .
+
+pizza:isIngredientOf a owl:ObjectProperty ;
+    rdfs:label "is an ingredient of" ;
+    owl:inverseOf pizza:hasIngredient .
+
+pizza:hasTopping a owl:ObjectProperty ;
+    rdfs:label "has topping" ;
+    rdfs:domain pizza:Pizza ;
+    rdfs:range pizza:PizzaTopping ;
+    owl:inverseOf pizza:isToppingOf ;
+    rdfs:subPropertyOf pizza:hasIngredient .
+
+pizza:isToppingOf a owl:ObjectProperty ;
+    rdfs:label "is a topping of" ;
+    owl:inverseOf pizza:hasTopping .
+
+pizza:hasBase a owl:ObjectProperty ;
+    rdfs:label "has base" ;
+    rdfs:domain pizza:Pizza ;
+    rdfs:range pizza:PizzaBase ;
+    owl:inverseOf pizza:isBaseOf ;
+    rdfs:subPropertyOf pizza:hasIngredient .
+
+pizza:isBaseOf a owl:ObjectProperty ;
+    rdfs:label "is the base of" ;
+    owl:inverseOf pizza:hasBase .
+
+pizza:hasSpiciness a owl:ObjectProperty ;
+    rdfs:label "has spiciness" ;
+    rdfs:range pizza:Spiciness .
+
+pizza:hasCountryOfOrigin a owl:ObjectProperty ;
+    rdfs:label "comes from" ;
+    rdfs:range pizza:Country .
+
+pizza:heat a owl:DatatypeProperty ;
+    rdfs:label "heat (1 mild to 3 hot)" ;
+    rdfs:domain pizza:Spiciness ;
+    rdfs:range xsd:integer .
+
+pizza:spreadsAs a owl:DatatypeProperty ;
+    rdfs:label "spreads over the base in the colour" ;
+    rdfs:range xsd:string .
+
+pizza:price a owl:DatatypeProperty ;
+    rdfs:label "costs" ;
+    rdfs:range xsd:decimal .
+
+pizza:menuPrice a owl:DatatypeProperty ;
+    erb:valueFormula "=SUM({{hasBase.price}}) + SUM({{hasTopping.price}})" ;
+    rdfs:label "is on the menu at" ;
+    rdfs:domain pizza:Pizza ;
+    rdfs:range xsd:decimal .
+
+pizza:hasOnlyTheToppingsStated a owl:DatatypeProperty ;
+    rdfs:label "has only the toppings stated" ;
+    rdfs:domain pizza:Pizza ;
+    rdfs:range xsd:boolean .
+
+pizza:bakeMinutes a owl:DatatypeProperty ;
+    rdfs:label "bakes in this many minutes" ;
+    rdfs:range xsd:integer .
+
+pizza:wentInAt a owl:DatatypeProperty ;
+    rdfs:label "went into the oven at" ;
+    rdfs:domain pizza:Pizza ;
+    rdfs:range xsd:dateTime .
+
+pizza:readyAt a owl:DatatypeProperty ;
+    erb:valueFormula "=DATEADD({{wentInAt}}, {{hasBase.bakeMinutes}} * 60, \"seconds\")" ;
+    rdfs:label "is ready at" ;
+    rdfs:range xsd:dateTime .
+
+pizza:secondsToReady a owl:DatatypeProperty ;
+    erb:valueFormula "=DATETIME_DIFF({{readyAt}}, NOW(), \"seconds\")" ;
+    rdfs:label "seconds until it is ready" ;
+    rdfs:range xsd:integer .
+
+pizza:isBaking a owl:DatatypeProperty ;
+    erb:valueFormula "={{secondsToReady}} > 0" ;
+    rdfs:label "is baking" ;
+    rdfs:range xsd:boolean .
+
+pizza:isBaked a owl:DatatypeProperty ;
+    erb:valueFormula "={{secondsToReady}} <= 0" ;
+    rdfs:label "is baked" ;
+    rdfs:range xsd:boolean .
+
+pizza:ChildAtHome a owl:Class ;
+    rdfs:label "Child at home" .
+
+pizza:ChildAtHomeSelf a owl:ObjectProperty ;
+    rdfs:label "is this Child at home itself" ;
+    rdfs:comment "Links a ChildAtHome to itself and nothing else: the first link of the chain of parentHome, which therefore holds only from a ChildAtHome." .
+
+pizza:ChildAtHome owl:equivalentClass [ a owl:Restriction ; owl:onProperty pizza:ChildAtHomeSelf ; owl:hasSelf true ] .
+
+pizza:HasNoHomeStated a owl:Class ;
+    rdfs:label "Has no home stated" .
+
+pizza:HasNoHomeStatedSelf a owl:ObjectProperty ;
+    rdfs:label "is this Has no home stated itself" ;
+    rdfs:comment "Links a HasNoHomeStated to itself and nothing else: the first link of the chain of spouseHome, which therefore holds only from a HasNoHomeStated." .
+
+pizza:HasNoHomeStated owl:equivalentClass [ a owl:Restriction ; owl:onProperty pizza:HasNoHomeStatedSelf ; owl:hasSelf true ] .
+
+# Said by the rulebook beyond the ontology form (class axioms, ERBOntologyAxioms)
+
+pizza:BigSchool owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( pizza:School [ a owl:Restriction ; owl:onProperty [ owl:inverseOf pizza:attends ] ; owl:minQualifiedCardinality "3"^^xsd:nonNegativeInteger ; owl:onClass pizza:Student ] ) ] .
+pizza:BigSchool rdfs:comment "BigSchool is defined: a member is exactly something that is a School, and that is what at least 3 Student have attends to. Membership is concluded, never stated. The number 3 is pinned to the value of Graphs.BigSchoolMinSize when the ontology was built: a change to that setting is a new ontology." .
+pizza:BigSchoolStudent owl:equivalentClass [ a owl:Restriction ; owl:onProperty pizza:attends ; owl:someValuesFrom pizza:BigSchool ] .
+pizza:BigSchoolStudent rdfs:comment "BigSchoolStudent is defined: a member is exactly something that has attends to some BigSchool. Membership is concluded, never stated." .
+pizza:Juggles owl:equivalentClass [ a owl:Restriction ; owl:onProperty pizza:isJuggler ; owl:hasValue "true"^^xsd:boolean ] .
+pizza:Juggles rdfs:comment "Juggles is defined: a member is exactly something that has isJuggler \"true\". Membership is concluded, never stated." .
+pizza:CheesyPizza owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( pizza:Pizza [ a owl:Restriction ; owl:onProperty pizza:hasTopping ; owl:someValuesFrom pizza:CheeseTopping ] ) ] .
+pizza:CheesyPizza rdfs:comment "CheesyPizza is defined: a member is exactly something that is a Pizza, and that has hasTopping to some CheeseTopping. Membership is concluded, never stated." .
+pizza:MeatyPizza owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( pizza:Pizza [ a owl:Restriction ; owl:onProperty pizza:hasTopping ; owl:someValuesFrom pizza:MeatTopping ] ) ] .
+pizza:MeatyPizza rdfs:comment "MeatyPizza is defined: a member is exactly something that is a Pizza, and that has hasTopping to some MeatTopping. Membership is concluded, never stated." .
+pizza:SpicyTopping owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( pizza:PizzaTopping [ a owl:Restriction ; owl:onProperty pizza:hasSpiciness ; owl:hasValue pizza:Hot ] ) ] .
+pizza:SpicyTopping rdfs:comment "SpicyTopping is defined: a member is exactly something that is a PizzaTopping, and that has hasSpiciness Hot. Membership is concluded, never stated." .
+pizza:SpicyPizza owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( pizza:Pizza [ a owl:Restriction ; owl:onProperty pizza:hasTopping ; owl:someValuesFrom pizza:SpicyTopping ] ) ] .
+pizza:SpicyPizza rdfs:comment "SpicyPizza is defined: a member is exactly something that is a Pizza, and that has hasTopping to some SpicyTopping. Membership is concluded, never stated." .
+pizza:InterestingPizza owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( pizza:Pizza [ a owl:Restriction ; owl:onProperty pizza:hasTopping ; owl:minCardinality "3"^^xsd:nonNegativeInteger ] ) ] .
+pizza:InterestingPizza rdfs:comment "InterestingPizza is defined: a member is exactly something that is a Pizza, and that has hasTopping to at least 3 things. Membership is concluded, never stated." .
+pizza:ThinAndCrispyPizza owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( pizza:Pizza [ a owl:Restriction ; owl:onProperty pizza:hasBase ; owl:someValuesFrom pizza:ThinAndCrispyBase ] ) ] .
+pizza:ThinAndCrispyPizza rdfs:comment "ThinAndCrispyPizza is defined: a member is exactly something that is a Pizza, and that has hasBase to some ThinAndCrispyBase. Membership is concluded, never stated." .
+pizza:DeepPanPizza owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( pizza:Pizza [ a owl:Restriction ; owl:onProperty pizza:hasBase ; owl:someValuesFrom pizza:DeepPanBase ] ) ] .
+pizza:DeepPanPizza rdfs:comment "DeepPanPizza is defined: a member is exactly something that is a Pizza, and that has hasBase to some DeepPanBase. Membership is concluded, never stated." .
+pizza:RealItalianPizza owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( pizza:Pizza [ a owl:Restriction ; owl:onProperty pizza:hasCountryOfOrigin ; owl:hasValue pizza:Italy ] ) ] .
+pizza:RealItalianPizza rdfs:comment "RealItalianPizza is defined: a member is exactly something that is a Pizza, and that has hasCountryOfOrigin Italy. Membership is concluded, never stated." .
+pizza:NonVegetarianPizza owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( pizza:Pizza [ a owl:Restriction ; owl:onProperty pizza:hasTopping ; owl:someValuesFrom pizza:MeatTopping ] ) ] .
+pizza:NonVegetarianPizza rdfs:comment "NonVegetarianPizza is defined: a member is exactly something that is a Pizza, and that has hasTopping to some MeatTopping. Membership is concluded, never stated." .
+pizza:ClosedPizza owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( pizza:Pizza [ a owl:Restriction ; owl:onProperty pizza:hasOnlyTheToppingsStated ; owl:hasValue "true"^^xsd:boolean ] ) ] .
+pizza:ClosedPizza rdfs:comment "ClosedPizza is defined: a member is exactly something that is a Pizza, and that has hasOnlyTheToppingsStated \"true\". Membership is concluded, never stated." .
+[] a owl:AllDifferent ;
+    owl:distinctMembers ( pizza:Anchovy pizza:Basil pizza:BellPepper pizza:ButchersBlock pizza:Cheeseboard pizza:DeepPan pizza:Firecracker pizza:GardenParty pizza:Garlic pizza:GoatsCheese pizza:Gorgonzola pizza:Ham pizza:HarbourLights pizza:Hot pizza:Italy pizza:Jalapeno pizza:Margherita pizza:Medium pizza:Mild pizza:Mozzarella pizza:Mushroom pizza:Olive pizza:Onion pizza:Parmesan pizza:Pepperoni pizza:Pineapple pizza:PlainCrust pizza:Postcard pizza:Prawn pizza:Sausage pizza:Sundae pizza:ThinCrust pizza:TomatoSauce pizza:UnitedStates ) .
+
+# What the rulebook says that OWL has no word for
+
+erb:valueFormula a owl:AnnotationProperty ;
+    rdfs:label "derived value" ;
+    rdfs:comment "What an individual's value of this property is: a formula over its own values, the values at the other ends of its links and the world's clock (NOW()), in the ontology's own names. Computed by the rulebook's engines, never by an OWL reasoner, which cannot compute it." .
+
+# Terms of other vocabularies that the links above name
+
+foaf:Person a owl:Class .
+schema:Person a owl:Class .
+schema:School a owl:Class .
+rel:friendOf a owl:ObjectProperty .
+rel:spouseOf a owl:ObjectProperty .
+foaf:knows a owl:ObjectProperty .
+schema:children a owl:ObjectProperty .
+schema:parent a owl:ObjectProperty .
+schema:spouse a owl:ObjectProperty .
+
+# Individuals, and the facts stated about each
+
+pizza:Margherita a owl:NamedIndividual ;
+    rdfs:label "Margherita" ;
+    rdfs:seeAlso <world:open-crust-menu> ;
+    pizza:hasBase pizza:ThinCrust ;
+    pizza:hasTopping pizza:TomatoSauce, pizza:Mozzarella, pizza:Basil ;
+    pizza:hasCountryOfOrigin pizza:Italy ;
+    pizza:hasOnlyTheToppingsStated "true"^^xsd:boolean .
+
+pizza:Firecracker a owl:NamedIndividual ;
+    rdfs:label "Firecracker" ;
+    rdfs:seeAlso <world:open-crust-menu> ;
+    pizza:hasBase pizza:DeepPan ;
+    pizza:hasTopping pizza:TomatoSauce, pizza:Mozzarella, pizza:Pepperoni, pizza:Jalapeno ;
+    pizza:wentInAt "2026-12-25T18:00:00Z"^^xsd:dateTime .
+
+pizza:GardenParty a owl:NamedIndividual ;
+    rdfs:label "Garden Party" ;
+    rdfs:seeAlso <world:open-crust-menu> ;
+    pizza:hasBase pizza:ThinCrust ;
+    pizza:hasTopping pizza:TomatoSauce, pizza:Mushroom, pizza:BellPepper, pizza:Olive, pizza:Onion .
+
+pizza:Cheeseboard a owl:NamedIndividual ;
+    rdfs:label "Cheeseboard" ;
+    rdfs:seeAlso <world:open-crust-menu> ;
+    pizza:hasBase pizza:ThinCrust ;
+    pizza:hasTopping pizza:Mozzarella, pizza:Parmesan, pizza:Gorgonzola, pizza:GoatsCheese ;
+    pizza:hasCountryOfOrigin pizza:Italy ;
+    pizza:hasOnlyTheToppingsStated "true"^^xsd:boolean .
+
+pizza:HarbourLights a owl:NamedIndividual ;
+    rdfs:label "Harbour Lights" ;
+    rdfs:seeAlso <world:open-crust-menu> ;
+    pizza:hasBase pizza:ThinCrust ;
+    pizza:hasTopping pizza:TomatoSauce, pizza:Anchovy, pizza:Prawn, pizza:Olive, pizza:Garlic ;
+    pizza:hasCountryOfOrigin pizza:Italy .
+
+pizza:ButchersBlock a owl:NamedIndividual ;
+    rdfs:label "Butcher's Block" ;
+    rdfs:seeAlso <world:open-crust-menu> ;
+    pizza:hasBase pizza:DeepPan ;
+    pizza:hasTopping pizza:TomatoSauce, pizza:Mozzarella, pizza:Ham, pizza:Sausage, pizza:Pepperoni ;
+    pizza:hasCountryOfOrigin pizza:UnitedStates ;
+    pizza:wentInAt "2026-12-25T17:50:00Z"^^xsd:dateTime .
+
+pizza:Postcard a owl:NamedIndividual ;
+    rdfs:label "Postcard" ;
+    rdfs:seeAlso <world:open-crust-menu> ;
+    pizza:hasBase pizza:DeepPan ;
+    pizza:hasTopping pizza:TomatoSauce, pizza:Mozzarella, pizza:Ham, pizza:Pineapple .
+
+pizza:PlainCrust a owl:NamedIndividual, pizza:Pizza ;
+    rdfs:label "Plain Crust" ;
+    rdfs:seeAlso <world:open-crust-menu> ;
+    pizza:hasBase pizza:ThinCrust ;
+    pizza:hasOnlyTheToppingsStated "true"^^xsd:boolean .
+
+pizza:ThinCrust a owl:NamedIndividual, pizza:ThinAndCrispyBase ;
+    rdfs:label "Thin crust" ;
+    rdfs:seeAlso <world:open-crust-menu> ;
+    pizza:bakeMinutes "6"^^xsd:integer ;
+    pizza:price "5"^^xsd:decimal .
+
+pizza:DeepPan a owl:NamedIndividual, pizza:DeepPanBase ;
+    rdfs:label "Deep pan" ;
+    rdfs:seeAlso <world:open-crust-menu> ;
+    pizza:bakeMinutes "12"^^xsd:integer ;
+    pizza:price "6.5"^^xsd:decimal .
+
+pizza:TomatoSauce a owl:NamedIndividual, pizza:SauceTopping ;
+    rdfs:label "Tomato sauce" ;
+    rdfs:seeAlso <world:open-crust-menu> ;
+    pizza:spreadsAs "#c9412b"^^xsd:string ;
+    pizza:hasSpiciness pizza:Mild ;
+    pizza:price "1"^^xsd:decimal .
+
+pizza:Mozzarella a owl:NamedIndividual, pizza:CheeseTopping ;
+    rdfs:label "Mozzarella" ;
+    rdfs:seeAlso <world:open-crust-menu> ;
+    pizza:spreadsAs "#fbe9b0"^^xsd:string ;
+    pizza:hasSpiciness pizza:Mild ;
+    pizza:price "1.5"^^xsd:decimal .
+
+pizza:Parmesan a owl:NamedIndividual, pizza:CheeseTopping ;
+    rdfs:label "Parmesan" ;
+    rdfs:seeAlso <world:open-crust-menu> ;
+    pizza:hasSpiciness pizza:Mild ;
+    pizza:price "1.5"^^xsd:decimal .
+
+pizza:Gorgonzola a owl:NamedIndividual, pizza:CheeseTopping ;
+    rdfs:label "Gorgonzola" ;
+    rdfs:seeAlso <world:open-crust-menu> ;
+    pizza:hasSpiciness pizza:Medium ;
+    pizza:price "2"^^xsd:decimal .
+
+pizza:GoatsCheese a owl:NamedIndividual, pizza:CheeseTopping ;
+    rdfs:label "Goat's cheese" ;
+    rdfs:seeAlso <world:open-crust-menu> ;
+    pizza:hasSpiciness pizza:Mild ;
+    pizza:price "2"^^xsd:decimal .
+
+pizza:Pepperoni a owl:NamedIndividual, pizza:MeatTopping ;
+    rdfs:label "Pepperoni" ;
+    rdfs:seeAlso <world:open-crust-menu> ;
+    pizza:hasSpiciness pizza:Medium ;
+    pizza:price "2"^^xsd:decimal .
+
+pizza:Sausage a owl:NamedIndividual, pizza:MeatTopping ;
+    rdfs:label "Sausage" ;
+    rdfs:seeAlso <world:open-crust-menu> ;
+    pizza:hasSpiciness pizza:Medium ;
+    pizza:price "2"^^xsd:decimal .
+
+pizza:Ham a owl:NamedIndividual, pizza:MeatTopping ;
+    rdfs:label "Ham" ;
+    rdfs:seeAlso <world:open-crust-menu> ;
+    pizza:hasSpiciness pizza:Mild ;
+    pizza:price "2"^^xsd:decimal .
+
+pizza:Jalapeno a owl:NamedIndividual, pizza:PepperTopping ;
+    rdfs:label "Jalapeño" ;
+    rdfs:seeAlso <world:open-crust-menu> ;
+    pizza:hasSpiciness pizza:Hot ;
+    pizza:price "1"^^xsd:decimal .
+
+pizza:BellPepper a owl:NamedIndividual, pizza:PepperTopping ;
+    rdfs:label "Bell pepper" ;
+    rdfs:seeAlso <world:open-crust-menu> ;
+    pizza:hasSpiciness pizza:Mild ;
+    pizza:price "1"^^xsd:decimal .
+
+pizza:Mushroom a owl:NamedIndividual, pizza:VegetableTopping ;
+    rdfs:label "Mushroom" ;
+    rdfs:seeAlso <world:open-crust-menu> ;
+    pizza:hasSpiciness pizza:Mild ;
+    pizza:price "1"^^xsd:decimal .
+
+pizza:Onion a owl:NamedIndividual, pizza:VegetableTopping ;
+    rdfs:label "Onion" ;
+    rdfs:seeAlso <world:open-crust-menu> ;
+    pizza:hasSpiciness pizza:Medium ;
+    pizza:price "0.5"^^xsd:decimal .
+
+pizza:Olive a owl:NamedIndividual, pizza:VegetableTopping ;
+    rdfs:label "Olive" ;
+    rdfs:seeAlso <world:open-crust-menu> ;
+    pizza:hasSpiciness pizza:Mild ;
+    pizza:price "1"^^xsd:decimal .
+
+pizza:Garlic a owl:NamedIndividual, pizza:VegetableTopping ;
+    rdfs:label "Garlic" ;
+    rdfs:seeAlso <world:open-crust-menu> ;
+    pizza:hasSpiciness pizza:Medium ;
+    pizza:price "0.5"^^xsd:decimal .
+
+pizza:Anchovy a owl:NamedIndividual, pizza:FishTopping ;
+    rdfs:label "Anchovy" ;
+    rdfs:seeAlso <world:open-crust-menu> ;
+    pizza:hasSpiciness pizza:Mild ;
+    pizza:price "2"^^xsd:decimal .
+
+pizza:Prawn a owl:NamedIndividual, pizza:FishTopping ;
+    rdfs:label "Prawn" ;
+    rdfs:seeAlso <world:open-crust-menu> ;
+    pizza:hasSpiciness pizza:Mild ;
+    pizza:price "3"^^xsd:decimal .
+
+pizza:Basil a owl:NamedIndividual, pizza:HerbTopping ;
+    rdfs:label "Basil" ;
+    rdfs:seeAlso <world:open-crust-menu> ;
+    pizza:hasSpiciness pizza:Mild ;
+    pizza:price "0.5"^^xsd:decimal .
+
+pizza:Pineapple a owl:NamedIndividual, pizza:FruitTopping ;
+    rdfs:label "Pineapple" ;
+    rdfs:seeAlso <world:open-crust-menu> ;
+    pizza:hasSpiciness pizza:Mild ;
+    pizza:price "1"^^xsd:decimal .
+
+pizza:Hot a owl:NamedIndividual, pizza:Spiciness ;
+    rdfs:label "Hot" ;
+    rdfs:seeAlso <world:open-crust-menu> ;
+    pizza:heat "3"^^xsd:integer .
+
+pizza:Medium a owl:NamedIndividual, pizza:Spiciness ;
+    rdfs:label "Medium" ;
+    rdfs:seeAlso <world:open-crust-menu> ;
+    pizza:heat "2"^^xsd:integer .
+
+pizza:Mild a owl:NamedIndividual, pizza:Spiciness ;
+    rdfs:label "Mild" ;
+    rdfs:seeAlso <world:open-crust-menu> ;
+    pizza:heat "1"^^xsd:integer .
+
+pizza:Italy a owl:NamedIndividual, pizza:Country ;
+    rdfs:label "Italy" ;
+    rdfs:seeAlso <world:open-crust-menu> .
+
+pizza:UnitedStates a owl:NamedIndividual, pizza:Country ;
+    rdfs:label "United States" ;
+    rdfs:seeAlso <world:open-crust-menu> .
+
+pizza:Sundae a owl:NamedIndividual, pizza:IceCream ;
+    rdfs:label "Sundae" ;
+    rdfs:seeAlso <world:open-crust-menu> .

@@ -19,6 +19,7 @@ const TOWNS = 'https://effortlessapi.github.io/effortless-open-worlds/ns/towns#'
 const ADMIN = 'https://effortlessapi.github.io/effortless-open-worlds/ns/administration#';
 const PROCESS = 'https://effortlessapi.github.io/effortless-open-worlds/ns/process#';
 const GARAGES = 'https://effortlessapi.github.io/effortless-open-worlds/ns/garages#';
+const PIZZA = 'https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#';
 
 const turtleOf = async (port) => {
   const res = await fetch(`http://127.0.0.1:${port}/api/owl/ontology.ttl`, { headers: { 'X-ERB-Backend': 'typescript' } });
@@ -38,7 +39,7 @@ test('the rulebook says the namespace of each type of world, as data', () => {
   const doc = JSON.parse(fs.readFileSync(committedHub(), 'utf8'));
   const row = doc.__meta__.data.find((r) => r.MetaKey === 'type-namespaces');
   assert.ok(row, '__meta__ has the row type-namespaces');
-  assert.deepEqual(JSON.parse(row.JsonValue), { Town: { iri: TOWNS, prefix: 'towns' }, Administration: { iri: ADMIN, prefix: 'admin' }, Process: { iri: PROCESS, prefix: 'process' }, Garages: { iri: GARAGES, prefix: 'garages' } });
+  assert.deepEqual(JSON.parse(row.JsonValue), { Town: { iri: TOWNS, prefix: 'towns' }, Administration: { iri: ADMIN, prefix: 'admin' }, Process: { iri: PROCESS, prefix: 'process' }, Garages: { iri: GARAGES, prefix: 'garages' }, Pizza: { iri: PIZZA, prefix: 'pizza' } });
   for (const t of doc.WorldTemplates.data) assert.ok(JSON.parse(row.JsonValue)[t.WorldType], `${t.WorldTemplateId} is of type ${t.WorldType}, which has a namespace`);
 });
 
@@ -177,6 +178,40 @@ test('the garage worlds are of type Garages: every term is under the garages nam
     assert.equal(fs.readFileSync(published, 'utf8'), text, 'docs/ns/garages/garages.ttl is not the export: python3 tools/publish-namespace.py');
     const page = fs.readFileSync(path.join(PROJECT, 'docs', 'ns', 'garages', 'index.html'), 'utf8');
     assert.ok(page.includes('id="Mechanic"') && page.includes(`${GARAGES}isParkedIn`));
+  } finally { app.stop(); }
+});
+
+// 2026-12-25: a pizza world is of type Pizza from its first day, and every term of it is pizza: (a domain's terms live in a namespace of the domain).
+test('the pizza worlds are of type Pizza: every term is under the pizza namespace (none under towns), the catalog binds only pizza terms, and the published page is the export', { timeout: 20 * 60 * 1000 }, async () => {
+  const doc = JSON.parse(fs.readFileSync(committedHub(), 'utf8'));
+  for (const id of ['open-crust', 'open-crust-menu']) {
+    assert.equal(doc.WorldTemplates.data.find((t) => t.WorldTemplateId === id).WorldType, 'Pizza', `${id} is a world template of type Pizza`);
+    assert.equal(readWorldFile(fs.readFileSync(path.join(PROJECT, 'worlds', `${id}.world.json`), 'utf8')).type, 'Pizza', `${id}.world.json says its type is Pizza`);
+  }
+  const catalog = JSON.parse(fs.readFileSync(path.join(PROJECT, 'worlds', 'administration.world.json'), 'utf8'));
+  assert.ok(catalog.facts.some(([s, p, o]) => s === 'Pizza' && p === 'opensIn' && o === 'Pizzeria'), 'a Pizza world opens in the Pizzeria');
+  const widgets = catalog.facts.filter(([s, p]) => s === 'Pizzeria' && p === 'implements').map((f) => f[2]).filter((w) => w !== 'Unknowns');
+  const terms = catalog.facts.filter(([s, p]) => widgets.includes(s) && ['requiresTerm', 'supportsTerm'].includes(p)).map((f) => f[2]);
+  assert.ok(terms.length > 30);
+  for (const iri of terms) assert.ok(iri.startsWith(PIZZA), `${iri}: a term of the pizza namespace`);
+  const app = await world(44126, 'open-crust-menu');
+  try {
+    const { text, disposition } = await turtleOf(44126);
+    assert.match(disposition, /filename="pizza\.ttl"/);
+    assert.ok(text.includes(`@prefix pizza: <${PIZZA}> .`));
+    assert.doesNotMatch(text, /@prefix (towns|admin|process|garages):/);
+    assert.match(text, /^pizza:PizzaTopping a owl:Class/m);
+    assert.match(text, /^pizza:hasTopping a owl:ObjectProperty/m);
+    assert.match(text, /^pizza:hasIngredient a owl:ObjectProperty,\s+owl:TransitiveProperty/m);
+    const subjects = [...text.matchAll(/^(pizza|garages|process|admin|towns):(\w+) a /gm)];
+    assert.ok(subjects.length > 60 && subjects.every((m) => m[1] === 'pizza'), 'no term of the world is written in another namespace');
+    assert.ok(!text.includes(`<${TOWNS}`));
+    // Every term the catalog binds for the Pizzeria is a term the world's export defines.
+    for (const iri of terms) assert.match(text, new RegExp(`^pizza:${iri.slice(PIZZA.length)} a `, 'm'), `${iri} is a term of the world`);
+    const published = path.join(PROJECT, 'docs', 'ns', 'pizza', 'pizza.ttl');
+    assert.equal(fs.readFileSync(published, 'utf8'), text, 'docs/ns/pizza/pizza.ttl is not the export: python3 tools/publish-namespace.py');
+    const page = fs.readFileSync(path.join(PROJECT, 'docs', 'ns', 'pizza', 'index.html'), 'utf8');
+    assert.ok(page.includes('id="PizzaTopping"') && page.includes(`${PIZZA}hasTopping`));
   } finally { app.stop(); }
 });
 

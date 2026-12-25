@@ -18,6 +18,7 @@ views it starts with. A type is declared in four places, and `testing/app/namesp
 | **Town** | People, families, schools, buildings, a street. The first type, and what the project was first built around. | `towns:` |
 | **Administration** | The platform itself as a world: which visualizers there are, which kinds of world each shows, the widgets and engines. An admin edits it like any other world, and the newest saved version is the catalog every page reads. | `admin:` |
 | **Process** | No street and no people as such: steps, the skills they need, what leads to what. | `process:` |
+| **Pizza** | Pizzas, their bases and their toppings, the topping classes as a tree, and the classes a pizza is worked out to be in. Made for people who know the pizza exercise from an OWL course. | `pizza:` |
 
 ## The worlds that come with it
 
@@ -40,6 +41,8 @@ idea; Four Generations is the one made to be large ([Worlds and versions](worlds
 | The Valley Line, day one | Town | The same railway on its opening morning, still to be built: two stations, one stretch, every rule off, and a train due out at 9:00 by the world's own clock. Grown one rule and one station at a time. |
 | The Corner Kitchen | Town | Dishes, ingredients and suppliers: three chains, one over another. |
 | Town Hall | Town | An election day: wards, a council, a tied race, polls that close at three, and a sidewalk rule that passes only if its champion is elected. |
+| The Open Crust | Pizza | Two pizzas, four toppings, two bases and a sundae. Cheesy, meaty, spicy and interesting are worked out from what is on each pizza, and the margherita is not called vegetarian until somebody says those are all its toppings. |
+| The Open Crust, the whole menu | Pizza | The same pizzeria with eight pizzas and eighteen toppings: 34 individuals, reasoned from the world's tables. |
 | A Brake Job | Process | Six steps of one repair and the skills each needs: "comes before" is concluded from "leads to". |
 | The Platform | Administration | The catalog of visualizers, widgets, stories and engines. |
 
@@ -49,7 +52,7 @@ such names out.
 
 ## A visualizer is a row of the catalog
 
-The visualizers (twenty-four today) are individuals of class Visualizer in the Administration world. Each one states:
+The visualizers (twenty-five today) are individuals of class Visualizer in the Administration world. Each one states:
 
 - its page and where it is hosted (in the platform, or on another site);
 - what it reads (the facts, the tables, a form, a file);
@@ -61,7 +64,7 @@ in the world's file). The **+** after the last tab offers every view the world d
 added to any world. A view that cannot draw something lists it beside the picture as carried.
 
 **Pictures made for a kind of world:** Street, Board (any world, as lanes by class), Garage, Workflow, Fair,
-Railway, Kitchen, Family tree, Family map, Town hall, and one example hosted on another site.
+Railway, Kitchen, Family tree, Family map, Town hall, Pizzeria, and one example hosted on another site.
 
 The Workflow draws a step as done, ready or waiting because the world says so: Ready and Waiting are classes the world's own
 rules conclude (a step is ready when it is not done and no step before it is not done), on every engine, and the picture only

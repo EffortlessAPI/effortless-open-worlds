@@ -141,10 +141,10 @@ term is in this namespace (<code>{e(onto.prefix)}:</code>) and linked, where one
 """
 
 
-# A world of another type (Administration, Process, Garages) is a world file laid over this build; its terms are in the namespace of its type
+# A world of another type (Administration, Process, Garages, Pizza) is a world file laid over this build; its terms are in the namespace of its type
 # (__meta__ type-namespaces): each type's page is published from its built-in world. Its Turtle is what the running app exports for it, on the TypeScript engine (the one place that
 # knows which facts hold in a world past the step-by-step size), made here the way testing/app/namespaces.test.mjs makes it.
-WORLDS = {"Administration": "worlds/administration.world.json", "Process": "worlds/brake-job.world.json", "Garages": "worlds/anns-brakes.world.json"}
+WORLDS = {"Administration": "worlds/administration.world.json", "Process": "worlds/brake-job.world.json", "Garages": "worlds/anns-brakes.world.json", "Pizza": "worlds/open-crust-menu.world.json"}
 EXPORT = """
 import fs from 'node:fs';
 import { startApp } from './testing/her-app/lib.mjs';

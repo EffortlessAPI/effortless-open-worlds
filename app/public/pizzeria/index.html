@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="/ticket.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Pizzeria</title>
+<link rel="stylesheet" href="pizzeria.css">
+<script>if (self !== top) { document.documentElement.classList.add('in-frame'); }</script>
+</head>
+<!-- The Pizzeria, a visualizer of a world of type Pizza: every pizza seen from above with its base, what spreads over it and the pieces of its toppings, the
+     topping classes as the tree they are, the spiciness levels, the bases, the cold case, the oven on the world's own clock, and what the world works out of them (GET
+     /api/world). WHICH classes and kinds of fact it draws are the catalog's (GET /api/visualizers/Pizzeria: its widgets and the terms each binds); plan.js
+     reads the world's answer into a plan and pizzeria.js draws it. It states nothing by itself. Every gesture is one change of the world, said as the fact
+     it is (POST /api/world/edit): a topping dropped on a pizza, a base, a country, a spiciness level, a crust closed (these are all its toppings), a pizza
+     put in the oven. A pizza is drawn vegetarian only when the world says so, and the world says so only once its crust is closed. Every word the page
+     shows is a WorldTexts row (pizzeria-*). -->
+<body>
+<header class="top">
+  <h1 id="title"></h1>
+  <p id="world-name" class="world-name"></p>
+  <p id="lede" class="lede"></p>
+</header>
+<p id="note" class="note" role="status" hidden></p>
+<p id="message" class="message" role="status"></p>
+<main>
+  <!-- What the world found that cannot be: each contradiction, named, with whom it is about. -->
+  <section id="clashes" class="clashes" role="alert" hidden></section>
+  <div class="floor">
+    <section class="counter-wrap">
+      <h2 id="counter-title"></h2>
+      <div id="counter" class="counter" data-drop="counter"></div>
+    </section>
+    <div class="side">
+      <section id="oven" class="panel oven" data-drop="oven" hidden></section>
+      <section id="tray" class="panel tray" hidden></section>
+      <section id="bases" class="panel shelf" hidden></section>
+      <section id="rack" class="panel shelf" hidden></section>
+      <section id="countries" class="panel shelf" hidden></section>
+      <!-- What the world holds that the Pizzeria has no drawing for: its individuals (a face and a name each, opening their card) and its kinds of fact. -->
+      <aside id="carried" class="unknowns pizzeria-carried" aria-label="Not drawn here" hidden><div id="carried-things"></div><div id="carried-kinds"></div></aside>
+    </div>
+  </div>
+  <!-- The links of whatever is pointed at or picked, drawn over the page (the LinksOnHover widget's drawing, shared with the Street). -->
+  <svg id="threads" class="threads" aria-hidden="true"><defs></defs><g id="layer-links"></g><g id="layer-link-words"></g></svg>
+</main>
+<p id="drop-hint" class="drop-hint" role="status" hidden></p>
+<!-- The explainer of the world's tables: a badge's "why" opens its rule and the values it came from, down to what was stated. -->
+<script src="/world-tables/explainer/rulebook-explainer-dag/embedded-graph.js"></script>
+<script src="/world-tables/explainer/rulebook-explainer-dag/dag-resolver.js"></script>
+<script src="/world-tables/explainer/rulebook-explainer-dag/routing.js"></script>
+<script src="/world-tables/explainer/rulebook-explainer-dag/explainer-dag.js"></script>
+<script type="module" src="pizzeria.js"></script>
+</body>
+</html>
