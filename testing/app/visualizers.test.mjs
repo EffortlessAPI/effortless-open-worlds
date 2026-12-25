@@ -24,7 +24,7 @@ test('the default world: Street and Board can show it, each with its page, hosti
     const by = Object.fromEntries(visualizers.map((v) => [v.id, v]));
     assert.deepEqual([by.Street.page, by.Street.hosting, by.Street.canShow], ['/street/', 'in-page', true]);
     assert.deepEqual([by.Board.page, by.Board.hosting, by.Board.canShow], ['/board/', 'in-page', true]);
-    assert.deepEqual(by.Board.shows, ['Town', 'Administration', 'Process']);
+    assert.deepEqual(by.Board.shows, ['Town', 'Garages', 'Administration', 'Process', 'Pizza']);
     assert.ok(by.Street.implements.includes('Dwelling') && by.Board.implements.includes('BoxesAndArrows'));
   } finally { app.stop(); }
 });

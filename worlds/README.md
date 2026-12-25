@@ -50,8 +50,8 @@ a courthouse, who teaches whom).
 }
 ```
 
-- **`type`**: the type of the open world the file holds, `"Town"`, `"Administration"` or `"Process"`; a file that says
-  none is a Town. A world is a world of people and places. A Process world has no street, houses or people as such: steps,
+- **`type`**: the type of the open world the file holds, `"Town"`, `"Administration"`, `"Process"` or `"Garages"`; a file that says
+  none is a Town. A Garages world (Rosa's Garage, Ann's Brakes; 2026-12-25) has every term in the `garages` namespace (`ns/garages#`). A world is a world of people and places. A Process world has no street, houses or people as such: steps,
   the skills they need and what leads to what (`brake-job.world.json`); it opens in the Workflow. An Administration world holds the platform's own catalog (which
   visualizers show which kinds of world, which widgets each implements, which stories plug words into which widgets,
   which engines compute them: `administration.world.json`) as facts like any other, reasoned over by the same rules and
