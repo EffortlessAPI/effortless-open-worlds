@@ -1006,6 +1006,62 @@
       "portrait": {
         "emoji": "🚚"
       }
+    },
+    {
+      "id": "Validator",
+      "label": "HermiT validator",
+      "name": "HermiT validator",
+      "portrait": {
+        "emoji": "🧭"
+      }
+    },
+    {
+      "id": "PointOfView",
+      "label": "PointOfView",
+      "name": "PointOfView",
+      "portrait": {
+        "emoji": "🧍"
+      }
+    },
+    {
+      "id": "Doors",
+      "label": "Doors",
+      "name": "Doors",
+      "portrait": {
+        "emoji": "🚪"
+      }
+    },
+    {
+      "id": "Vouchers",
+      "label": "Vouchers",
+      "name": "Vouchers",
+      "portrait": {
+        "emoji": "✅"
+      }
+    },
+    {
+      "id": "Blanks",
+      "label": "Blanks",
+      "name": "Blanks",
+      "portrait": {
+        "emoji": "▫️"
+      }
+    },
+    {
+      "id": "Questions",
+      "label": "Questions",
+      "name": "Questions",
+      "portrait": {
+        "emoji": "❔"
+      }
+    },
+    {
+      "id": "Cast",
+      "label": "Cast",
+      "name": "Cast",
+      "portrait": {
+        "emoji": "👥"
+      }
     }
   ],
   "facts": [
@@ -5668,6 +5724,116 @@
       "DinnerService",
       "uses",
       "DeliveryClock"
+    ],
+    [
+      "Validator",
+      "isA",
+      "Visualizer"
+    ],
+    [
+      "Validator",
+      "hasPage",
+      "/validator/"
+    ],
+    [
+      "Validator",
+      "hosting",
+      "in-page"
+    ],
+    [
+      "Validator",
+      "showsGraphBeside",
+      false
+    ],
+    [
+      "Validator",
+      "shows",
+      "Town"
+    ],
+    [
+      "Validator",
+      "shows",
+      "Administration"
+    ],
+    [
+      "Validator",
+      "shows",
+      "Process"
+    ],
+    [
+      "Validator",
+      "implements",
+      "PointOfView"
+    ],
+    [
+      "Validator",
+      "implements",
+      "Doors"
+    ],
+    [
+      "Validator",
+      "implements",
+      "Vouchers"
+    ],
+    [
+      "Validator",
+      "implements",
+      "Blanks"
+    ],
+    [
+      "Validator",
+      "implements",
+      "Questions"
+    ],
+    [
+      "Validator",
+      "implements",
+      "Cast"
+    ],
+    [
+      "Validator",
+      "reads",
+      "facts"
+    ],
+    [
+      "Validator",
+      "writes",
+      "facts"
+    ],
+    [
+      "Validator",
+      "hasDescription",
+      "The world from one thing's point of view, walked from thing to thing: every line says who vouches for it (stated, HermiT agrees, the engines agree)."
+    ],
+    [
+      "PointOfView",
+      "isA",
+      "Widget"
+    ],
+    [
+      "Doors",
+      "isA",
+      "Widget"
+    ],
+    [
+      "Vouchers",
+      "isA",
+      "Widget"
+    ],
+    [
+      "Blanks",
+      "isA",
+      "Widget"
+    ],
+    [
+      "Questions",
+      "isA",
+      "Widget"
+    ],
+    [
+      "Cast",
+      "isA",
+      "Widget"
     ]
   ],
   "rules": {

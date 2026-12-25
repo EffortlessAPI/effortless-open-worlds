@@ -1,0 +1,163 @@
+// The HermiT validator as a view of a world, in a real browser (notes/the-validator.md): the world from one thing's point of view, walked from thing to thing.
+//   - the + of the row of views offers it for any world; installed, it is a view like the others, with the whole width (no graph beside it: it walks that graph);
+//   - the header counts ("13 of 13 from Ella's point of view", so many on record, so many HermiT agrees) and every line wears the mark of who vouches for it;
+//   - a door is walked through: the thing behind it becomes the middle, the way back is the trail, and the door it came through says so;
+//   - a line's "why" is the explainer's own mark, opened as a window over the stop's page;
+//   - it is an editor: a value typed where it stands and a stated fact taken back are each one change of the world, followed by the same check;
+//   - a contradiction stated elsewhere is seen at the next look, in red, with what HermiT says of it;
+//   - the engine is a control at its top: the point of view is worked out again on the engine picked;
+//   - on a phone's width it is one column, with nothing off the side.
+// Run: node --test testing/app/validator-page.test.mjs        (ports 44306, 44307)
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { PROJECT, startApp, committedHub, tempDir, shotsDir } from '../her-app/lib.mjs';
+import { worldRows } from '../../app/lib/worldfile.mjs';
+import { layWorld } from '../../app/lib/layworld.mjs';
+import { openPage } from './browser.mjs';
+import { worldOf, holds, valueOf, worldSays } from './world.mjs';
+
+function linden(prefix) {
+  const hubPath = path.join(tempDir(prefix), 'effortless-rulebook.json');
+  fs.copyFileSync(committedHub(), hubPath);
+  const rows = worldRows(fs.readFileSync(path.join(PROJECT, 'worlds/linden-family.world.json'), 'utf8'), hubPath);
+  layWorld({ hubPath, world: Object.fromEntries(Object.entries(rows).map(([name, data]) => [name, { data }])) });
+  return hubPath;
+}
+const hermitMissing = (() => {
+  try {
+    const out = execFileSync('python3', ['-c', 'import sys, json; sys.path.insert(0, sys.argv[1]); import owl_reasoner; print(json.dumps(owl_reasoner.available()))', path.join(PROJECT, 'app/platform/orchestration')], { encoding: 'utf8' });
+    const [ok, why] = JSON.parse(out);
+    return ok ? false : why;
+  } catch (e) { return e.message; }
+})();
+const skip = hermitMissing ? `HermiT is not here: ${hermitMissing}` : false;
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const SHOTS = shotsDir('validator-page');
+
+test('the validator as a view: the count, the marks, the walk and its trail, the why, an edit followed by its check, a contradiction, the engine', { skip, timeout: 10 * 60 * 1000 }, async () => {
+  const PORT = 44306;
+  const app = await startApp({ port: PORT, engine: 'typescript', env: { RULEBOOK_PATH: linden('validator-page-') } });
+  // the + of the row of views offers it, with what it is; a click there is this change
+  const offered = (await app.api('GET', '/api/views')).available.find((v) => v.id === 'Validator');
+  assert.ok(offered, 'the + of the row of views offers the validator');
+  assert.deepEqual([offered.label, offered.graphBeside, offered.reads, offered.writes], ['HermiT validator', false, ['facts'], ['facts']]);
+  await app.api('POST', '/api/world/edit', { ops: [{ op: 'view', id: 'Validator', on: true }] });
+  const page = await openPage(`http://127.0.0.1:${PORT}/?stop=Validator&thing=Ella`, { timeoutMs: 60000 });
+  const V = `document.getElementById('stop-editor')?.contentWindow`;
+  const D = `${V}.document`;
+  // a point of the validator's frame, in the stop page's coordinates
+  const at = (selector, dx = 0.5, dy = 0.5) => page.run(`(() => { const f = document.getElementById('stop-editor').getBoundingClientRect(), el = ${D}.querySelector(${JSON.stringify(selector)}); if (!el) return null; const r = el.getBoundingClientRect(); return { x: f.left + r.left + r.width * ${dx}, y: f.top + r.top + r.height * ${dy} }; })()`);
+  const checked = (thing, what) => page.until(`${V}?.validator?.thing() === ${JSON.stringify(thing)} && ${V}.validator.checked()`, what ?? `${thing}'s point of view, checked`);
+  const headline = () => page.run(`${D}.getElementById('headline').textContent`);
+  const tally = () => page.run(`Object.fromEntries([...${D}.querySelectorAll('#tally li')].map((li) => [li.dataset.by, Number(li.querySelector('b').textContent)]))`);
+  const markOf = (lineId) => page.run(`${D}.querySelector('[data-line=${JSON.stringify(lineId)}] .mark')?.dataset.by ?? null`);
+  try {
+    await page.size(1920, 1080);
+    await checked('Ella');
+    assert.ok(await page.run(`document.body.hasAttribute('data-alone') && !document.getElementById('stop-world').src`), 'the validator has the whole width: no graph stands beside it');
+    // the header counts, and names who vouches for how many
+    assert.equal(await headline(), '13 of 13 from Ella’s point of view');
+    assert.deepEqual(await tally(), { stated: 7, hermit: 6, engines: 0 });
+    assert.equal(await page.run(`${D}.getElementById('verdict').dataset.state`), 'good');
+    assert.match(await page.run(`${D}.getElementById('says').textContent`), /HermiT, a reasoner from outside this project.*holds every one of the 6 conclusions about Ella/);
+    // every line wears its mark: stated solid, concluded dashed, as everywhere
+    assert.equal(await markOf('link:Ella|isParentOf|Hugo'), 'stated');
+    assert.equal(await markOf('link:Ella|isChildOf|Carla'), 'hermit');
+    assert.equal(await markOf('is:Ella|Person'), 'hermit');
+    assert.equal(await markOf('value:Ella|bornIn'), 'stated');
+    assert.ok(await page.run(`${D}.querySelector('[data-line="link:Ella|isChildOf|Carla"]').classList.contains('concluded') && ${D}.querySelector('[data-line="link:Ella|isParentOf|Hugo"]').classList.contains('stated')`));
+    // each thing she is linked to is one door, with the lines between the two both ways round; the kinds of link are the group's words, said from her side
+    assert.deepEqual(await page.run(`[...${D}.querySelectorAll('.door')].map((d) => d.dataset.door).sort()`), ['Carla', 'Desmond', 'Finn', 'Flat4B', 'Hugo', 'Iris']);
+    assert.deepEqual(await page.run(`[...${D}.querySelectorAll('.door[data-door="Carla"] .door-line')].map((l) => l.dataset.line)`), ['link:Ella|isChildOf|Carla', 'link:Carla|isParentOf|Ella']);
+    assert.equal(await page.run(`${D}.querySelector('.door[data-door="Carla"]').closest('.group').querySelector('h3').textContent`), 'Ella is child of·is parent of Ella');
+    assert.equal(await page.run(`${D}.querySelectorAll('#threads .thread').length > 0`), true, 'the middle is joined to its doors');
+    // a blank is a place to fill
+    assert.ok(await page.run(`!!${D}.querySelector('button.blank[data-blank="isVisiting"]')`), 'what is not known of her is a place to fill');
+    await page.shot(path.join(SHOTS, 'ella.png'), { width: 1920, height: 1080 });
+
+    // the why of a concluded line: the explainer's own mark, opened as a window over the stop's page
+    const i = await at('.door[data-door="Carla"] [data-line="link:Ella|isChildOf|Carla"] .why-icon .dag-cell-fx-glyph');
+    assert.ok(i, 'the concluded line has the explainer\'s mark');
+    await page.hover(i.x, i.y);
+    await page.until(`!!document.querySelector('.dag-hovercard-shell .dag-hovercard')`, 'the explainer\'s card, on the stop page');
+    assert.match(await page.run(`document.querySelector('.dag-hovercard').textContent`), /IsChildOf/i);
+    const x = await page.run(`(() => { const r = document.querySelector('.dag-hovercard-x')?.getBoundingClientRect(); return r ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : null; })()`);
+    if (x) await page.click(x.x, x.y); else await page.hover(10, 500);
+    await page.until(`!document.querySelector('.dag-hovercard')`, 'the card, shut');
+
+    // through a door: Hugo becomes the middle, the way back is the trail, and Ella's door says he came from there
+    const door = await at('.door[data-door="Hugo"] .door-name');
+    await page.click(door.x, door.y);
+    await checked('Hugo');
+    assert.equal(await headline(), '7 of 7 from Hugo’s point of view');
+    assert.deepEqual(await page.run(`${V}.validator.trail()`), ['Ella', 'Hugo']);
+    assert.equal(await page.run(`${D}.getElementById('me-name').textContent`), 'Hugo');
+    assert.ok(await page.run(`${D}.querySelector('.door[data-door="Ella"]').classList.contains('came')`), 'the door he came through says so');
+    assert.equal(new URLSearchParams(await page.run(`${V}.location.search`)).get('thing'), 'Hugo', 'the address names the thing in the middle');
+    await page.shot(path.join(SHOTS, 'hugo.png'), { width: 1920, height: 1080 });
+    // and back along the trail
+    const crumb = await at('#trail .crumb[data-walk="Ella"]');
+    await page.click(crumb.x, crumb.y);
+    await checked('Ella');
+    assert.deepEqual(await page.run(`${V}.validator.trail()`), ['Ella']);
+
+    // an edit: a value typed where it stands is one change of the world, and the check follows it
+    const before = (await worldOf(app)).rowsAt;
+    const box = await at('#me input[data-value="bornIn"]');
+    await page.click(box.x, box.y);
+    await page.run(`(() => { const b = ${D}.querySelector('#me input[data-value="bornIn"]'); b.value = '1991'; b.dispatchEvent(new Event('change', { bubbles: true })); return true; })()`);
+    await worldSays(app, (t) => valueOf(t, 'Ella', 'bornIn') === 1991, 'Ella born in 1991');
+    await page.until(`${V}.validator.checked() && ${V}.validator.answer().rowsAt > ${before}`, 'the same check, made again for the rows after the change');
+    assert.equal(await headline(), '13 of 13 from Ella’s point of view');
+    // a stated line's cross takes the fact back: one line fewer on record, and what followed from it is gone with it
+    const cross = await at('[data-line="link:Ella|isSiblingOf|Finn"] .x');
+    await page.click(cross.x, cross.y);
+    await worldSays(app, (t) => !holds(t, 'Ella', 'isSiblingOf', 'Finn'), 'the sibling link taken back');
+    await page.until(`${V}.validator.checked() && ${D}.getElementById('headline').textContent === '11 of 11 from Ella’s point of view'`, 'eleven lines, checked');
+    assert.deepEqual(await tally(), { stated: 6, hermit: 5, engines: 0 });
+    assert.ok(await page.run(`!${D}.querySelector('.door[data-door="Finn"]')`), 'nothing links her to Finn any more: his door is gone');
+
+    // a contradiction stated somewhere else (another page, another person) is seen at the next look: red, with what HermiT says of it
+    await app.api('POST', '/api/world/edit', { ops: [{ op: 'state', subject: 'Desmond', property: 'isSpouseOf', object: 'Ella' }] });
+    await page.until(`${V}.validator.checked() && !!${D}.querySelector('#me .part.clash')`, 'the contradiction, in the middle');
+    assert.equal(await page.run(`${D}.querySelector('#me .part.clash .sentence').textContent`), 'Desmond is parent of and is spouse of Ella');
+    assert.equal(await page.run(`${D}.querySelector('#me .part.clash .who').textContent`), 'HermiT finds it too: it reads this world as inconsistent.');
+    assert.equal(await page.run(`${D}.getElementById('verdict').dataset.state`), 'clash');
+    assert.ok(await page.run(`${D}.querySelector('.door[data-door="Desmond"]').classList.contains('clash')`), 'the door of the other one in it is red');
+    assert.match(await page.run(`${D}.getElementById('says').textContent`), /Asked again without the axioms that only forbid \(Disjoint\), HermiT holds every one of the/);
+    assert.equal((await tally()).contradiction, 1);
+    assert.equal(await headline(), '14 of 14 from Ella’s point of view', 'the rules still conclude the rest, and it is all vouched for');
+    await page.shot(path.join(SHOTS, 'contradiction.png'), { width: 1920, height: 1080 });
+
+    // the engine is a control at the top: the point of view worked out again on Postgres, with its milliseconds
+    const pg = await at('#engines [data-engine="postgres"]');
+    await page.click(pg.x, pg.y);
+    await page.until(`${V}.validator.checked() && ${V}.validator.answer().engine === 'postgres'`, 'the point of view, on Postgres');
+    assert.equal(await page.run(`${D}.querySelector('#engines [aria-pressed="true"]').dataset.engine`), 'postgres');
+    assert.match(await page.run(`${D}.querySelector('#engines [data-engine="postgres"]').textContent`), /Postgres \d+ ms/);
+    assert.equal(await headline(), '14 of 14 from Ella’s point of view');
+    assert.deepEqual(page.errors(), [], 'the page threw nothing');
+  } finally { await page.close(); await app.stop(); }
+});
+
+test('on a phone\'s width the validator is one column, and nothing is off the side', { skip, timeout: 5 * 60 * 1000 }, async () => {
+  const PORT = 44307;
+  const app = await startApp({ port: PORT, engine: 'typescript', env: { RULEBOOK_PATH: linden('validator-phone-') } });
+  const page = await openPage(`http://127.0.0.1:${PORT}/validator/?thing=Ella`, { timeoutMs: 60000 });
+  try {
+    await page.size(390, 844);
+    await page.until(`window.validator?.thing() === 'Ella' && window.validator.checked()`, 'Ella, checked');
+    await sleep(400);
+    const seen = await page.run(`(() => { const me = document.getElementById('me').getBoundingClientRect(), door = document.querySelector('.door').getBoundingClientRect();
+      return { wide: document.documentElement.scrollWidth, window: innerWidth, meLeft: me.left, meRight: me.right, doorTop: door.top, meBottom: me.bottom, doorRight: door.right, threads: getComputedStyle(document.getElementById('threads')).display }; })()`);
+    assert.ok(seen.wide <= seen.window + 1, `nothing is off the side: the page is ${seen.wide} wide in a window of ${seen.window}`);
+    assert.ok(seen.meLeft >= 0 && seen.meRight <= seen.window && seen.doorRight <= seen.window, JSON.stringify(seen));
+    assert.ok(seen.doorTop >= seen.meBottom - 1, 'the doors stand under the middle');
+    assert.equal(seen.threads, 'none');
+    assert.equal(await page.run(`document.getElementById('headline').textContent`), '13 of 13 from Ella’s point of view');
+    await page.shot(path.join(SHOTS, 'phone.png'), { width: 390, height: 844 });
+  } finally { await page.close(); await app.stop(); }
+});

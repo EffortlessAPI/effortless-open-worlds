@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="/ticket.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>HermiT validator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/world-tables/explainer/rulebook-explainer-dag/dag.css">
+<link rel="stylesheet" href="validator.css">
+<script>if (self !== top) { document.documentElement.classList.add('in-frame'); } if (new URLSearchParams(location.search).get('frame') === 'window') { document.documentElement.classList.add('in-window'); }</script>
+</head>
+<!-- The HermiT validator, a visualizer of any world (it names no class and no property): the world from ONE thing's point of view, every line with who
+     vouches for it, walked from thing to thing (notes/the-validator.md). The lines, their marks and every sentence are the server's answer
+     (GET /api/validator); a change is said as the fact it is (POST /api/world/edit) and is followed by the same check. Every word is a WorldTexts row
+     (validator-*); the parts it draws are the widgets the catalog says it implements (GET /api/visualizers/Validator). See validator.js. -->
+<body>
+<header id="top">
+  <nav id="trail"></nav>
+  <div id="controls">
+    <span id="engine-label"></span>
+    <span id="engines" class="seg" role="group"></span>
+    <button type="button" id="again"></button>
+  </div>
+</header>
+<section id="verdict" aria-live="polite">
+  <div id="seal" class="seal" aria-hidden="true"></div>
+  <div class="verdict-main">
+    <h1 id="headline"></h1>
+    <ul id="tally"></ul>
+  </div>
+  <ol id="says"></ol>
+</section>
+<p id="message" role="status"></p>
+<main id="stage">
+  <svg id="threads" aria-hidden="true"></svg>
+  <div id="left" class="doors"></div>
+  <article id="me"></article>
+  <div id="right" class="doors"></div>
+</main>
+<footer id="cast"></footer>
+<!-- The explainer of the world's tables: a line's "why" opens its rule and the values it came from, down to what was stated. -->
+<script src="/world-tables/explainer/rulebook-explainer-dag/embedded-graph.js"></script>
+<script src="/world-tables/explainer/rulebook-explainer-dag/dag-resolver.js"></script>
+<script src="/world-tables/explainer/rulebook-explainer-dag/routing.js"></script>
+<script src="/world-tables/explainer/rulebook-explainer-dag/explainer-dag.js"></script>
+<script src="/world-tools.js"></script>
+<script src="/fact-pop.js"></script>
+<script type="module" src="validator.js"></script>
+</body>
+</html>
